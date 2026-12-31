@@ -83,7 +83,7 @@ theorem velocityPath_norm_sub_le_gradientIntegral (U V : Evolution T hT) (G : â„
   intro t
   have h := U.l2_stability_gradientIntegral V t
   simp only [difference,toLp_fieldSub] at h
-  simpa only [ContinuousMap.sub_apply,velocityPath_apply] using h.trans
+  simpa only [sub_apply,velocityPath_apply] using h.trans
     (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (hG t)) (norm_nonneg _))
 
 end EulerOrdinarySobolev.Evolution

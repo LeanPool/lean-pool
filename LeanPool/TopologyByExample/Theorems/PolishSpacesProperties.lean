@@ -389,8 +389,8 @@ theorem countableDimensionalSpace_of_homeomorph (e : X ≃ₜ Y) [CountableDimen
         invFun := fun y ↦ ⟨e.symm y.val, hmem y⟩
         left_inv := fun x ↦ Subtype.ext (e.symm_apply_apply x.val)
         right_inv := fun y ↦ Subtype.ext (e.apply_symm_apply y.val)
-        continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-        continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk hmem }
+        continuous_toFun := (e.continuous.comp continuous_subtypeVal).subtype_mk _
+        continuous_invFun := (e.symm.continuous.comp continuous_subtypeVal).subtype_mk hmem }
     exact (zeroDimensionalSpace_iff en).1 inferInstance
 
 /-- `CountableDimensionalSpace` is a topological invariant. -/

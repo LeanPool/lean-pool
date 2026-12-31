@@ -207,8 +207,8 @@ theorem isNonPluripolarWellDefined_iff_of_cover {φ : Fin p → M → EReal}
     exact (nonPluripolarProduct_restrict_opens hqp hφ hW U).1
   · intro h e
     refine isWellDefinedOn_of_cover hqp (chartPlurisubharmonicOn hφ e)
-      (fun U : 𝒰 => chartDomain e U.1) (fun U => chartDomain_le e U.1) (fun z hz => ?_)
-      fun U => h U.1 U.2 e
+      (fun U : 𝒰 => chartDomain e U.val) (fun U => chartDomain_le e U.val) (fun z hz => ?_)
+      fun U => h U.val U.property e
     obtain ⟨U, hU, hzU⟩ := h𝒰 (e.val.symm z)
     exact mem_iUnion.mpr ⟨⟨U, hU⟩, hz, hzU⟩
 
@@ -226,7 +226,7 @@ theorem measurableSet_chartImage [MeasurableSpace M] [BorelSpace M] {O : Set M}
   · rintro ⟨hz, hzO⟩
     exact ⟨⟨z, hz⟩, hzO, rfl⟩
   · rintro ⟨w, hw, rfl⟩
-    exact ⟨w.2, hw⟩
+    exact ⟨w.property, hw⟩
 
 /-- **`eq:ppp1` for Borel plurifine open subsets of `M`** (`prop:npp1` (1); the plurifine topology
 of `M` is the verified `def:pftopologygeneral`,
@@ -252,7 +252,7 @@ theorem mulBorel_nonPluripolarProduct_inChart_eq_of_eqOn_plurifineOpen [Measurab
   have hset : (Subtype.val ⁻¹' (e.val.target ∩ e.val.symm ⁻¹' O) : Set (chartTarget e)) =
       (SGPT.PSH.VariableComplexAtlas.ofFixedModel (m + 1) M).chartInverse e ⁻¹' O := by
     ext z
-    exact ⟨fun h => h.2, fun h => ⟨z.2, h⟩⟩
+    exact ⟨fun h => h.2, fun h => ⟨z.property, h⟩⟩
   rw [hset]
   exact hfine
 
@@ -288,37 +288,38 @@ theorem pot_spec {U : Opens M} (hU : U ∈ hT.cover) :
 /-- The local products of the chosen potentials, on the coordinate expressions of the members of
 the cover. -/
 def localProduct (e : ComplexChart (m + 1) M) (U : hT.cover) :
-    LocalProductCurrent (m + 1) (chartDomain e U.1) q :=
-  NonPluripolarCurrent.nonPluripolarProduct hqp (chartDomain e U.1) fun i z => hT.pot U.1 i
+    LocalProductCurrent (m + 1) (chartDomain e U.val) q :=
+  NonPluripolarCurrent.nonPluripolarProduct hqp (chartDomain e U.val) fun i z => hT.pot U.val i
     (e.val.symm z)
 
 theorem isPositive_localProduct (e : ComplexChart (m + 1) M) (U : hT.cover) :
     IsPositive (hT.localProduct e U) :=
-  isPositive_nonPluripolarProduct hqp ((hT.pot_spec U.2).1.chartPsh e) ((hT.pot_spec U.2).2 e)
+  isPositive_nonPluripolarProduct hqp ((hT.pot_spec U.property).1.chartPsh e)
+      ((hT.pot_spec U.property).2 e)
 
 /-- The local products are compatible on overlaps (`prop:npp1` (1) and (2)). -/
 theorem isCompatibleFamily (e : ComplexChart (m + 1) M) :
-    SGPT.Currents.IsCompatibleFamily (fun U : hT.cover => chartDomain e U.1) (hT.localProduct e)
+    SGPT.Currents.IsCompatibleFamily (fun U : hT.cover => chartDomain e U.val) (hT.localProduct e)
       where
   isPositive := hT.isPositive_localProduct e
   agree U V := by
-    have hU := hT.pot_spec U.2
-    have hV := hT.pot_spec V.2
+    have hU := hT.pot_spec U.property
+    have hV := hT.pot_spec V.property
     rw [localProduct, localProduct, restrict_nonPluripolarProduct hqp (hU.1.chartPsh e) (hU.2 e),
       restrict_nonPluripolarProduct hqp (hV.1.chartPsh e) (hV.2 e)]
     exact (hU.1.compare hqp hV.1 e inf_le_left inf_le_right).2
       (isWellDefinedOn_restrict hqp (hU.1.chartPsh e) (hU.2 e) inf_le_left)
 
 theorem chartDomain_cover (e : ComplexChart (m + 1) M) :
-    ∀ z ∈ chartTarget e, ∃ U : hT.cover, z ∈ chartDomain e U.1 := by
+    ∀ z ∈ chartTarget e, ∃ U : hT.cover, z ∈ chartDomain e U.val := by
   intro z hz
   obtain ⟨U, hU, hzU⟩ := hT.cover_spec (e.val.symm z)
   exact ⟨⟨U, hU⟩, hz, hzU⟩
 
 theorem exists_glue (e : ComplexChart (m + 1) M) :
     ∃ S : LocalProductCurrent (m + 1) (chartTarget e) q, IsPositive S ∧
-      ∀ U : hT.cover, restrict (chartDomain_le e U.1) S = hT.localProduct e U :=
-  (hT.isCompatibleFamily e).exists_glue (fun U => chartDomain_le e U.1) (hT.chartDomain_cover e)
+      ∀ U : hT.cover, restrict (chartDomain_le e U.val) S = hT.localProduct e U :=
+  (hT.isCompatibleFamily e).exists_glue (fun U => chartDomain_le e U.val) (hT.chartDomain_cover e)
 
 /-- The chart expression of `T₁ ∧ ⋯ ∧ T_p` in the chart `e`: the glued local products. -/
 def productInChart (e : ComplexChart (m + 1) M) : LocalProductCurrent (m + 1) (chartTarget e) q :=
@@ -329,7 +330,7 @@ theorem isPositive_productInChart (e : ComplexChart (m + 1) M) :
   (hT.exists_glue e).choose_spec.1
 
 theorem restrict_productInChart (e : ComplexChart (m + 1) M) (U : hT.cover) :
-    restrict (chartDomain_le e U.1) (hT.productInChart e) = hT.localProduct e U :=
+    restrict (chartDomain_le e U.val) (hT.productInChart e) = hT.localProduct e U :=
   (hT.exists_glue e).choose_spec.2 U
 
 /-- **Independence of the choices, in a chart**: for every open `O` and every tuple `ψ` of local
@@ -342,15 +343,15 @@ theorem productInChart_restrict {O : Opens M} {ψ : Fin p → M → EReal}
         NonPluripolarCurrent.nonPluripolarProduct hqp (chartDomain e O) fun i z => ψ i (e.val.symm
           z) := by
   -- well-definedness, from the overlaps with the members of the cover
-  have hWloc : ∀ U : hT.cover, IsWellDefinedOn hqp (chartDomain e O ⊓ chartDomain e U.1)
+  have hWloc : ∀ U : hT.cover, IsWellDefinedOn hqp (chartDomain e O ⊓ chartDomain e U.val)
       fun i z => ψ i (e.val.symm z) := by
     intro U
-    have hU := hT.pot_spec U.2
+    have hU := hT.pot_spec U.property
     exact (hU.1.compare hqp hψ e inf_le_right inf_le_left).1.mp
       (isWellDefinedOn_restrict hqp (hU.1.chartPsh e) (hU.2 e) inf_le_right)
   have hW : IsWellDefinedOn hqp (chartDomain e O) fun i z => ψ i (e.val.symm z) := by
     refine isWellDefinedOn_of_cover hqp (hψ.chartPsh e)
-      (fun U : hT.cover => chartDomain e O ⊓ chartDomain e U.1) (fun _ => inf_le_left)
+      (fun U : hT.cover => chartDomain e O ⊓ chartDomain e U.val) (fun _ => inf_le_left)
       (fun z hz => ?_) hWloc
     obtain ⟨U, hzU⟩ := hT.chartDomain_cover e z hz.1
     exact mem_iUnion.mpr ⟨U, hz, hzU⟩
@@ -358,11 +359,11 @@ theorem productInChart_restrict {O : Opens M} {ψ : Fin p → M → EReal}
   apply LocalBedfordTaylorCalculus.eq_of_local
   intro z hz
   obtain ⟨U, hzU⟩ := hT.chartDomain_cover e z hz.1
-  have hU := hT.pot_spec U.2
-  refine ⟨chartDomain e O ⊓ chartDomain e U.1, inf_le_left, ⟨hz, hzU⟩, ?_⟩
-  rw [restrict_restrict, ← restrict_restrict (inf_le_right : chartDomain e O ⊓ chartDomain e U.1 ≤
+  have hU := hT.pot_spec U.property
+  refine ⟨chartDomain e O ⊓ chartDomain e U.val, inf_le_left, ⟨hz, hzU⟩, ?_⟩
+  rw [restrict_restrict, ← restrict_restrict (inf_le_right : chartDomain e O ⊓ chartDomain e U.val ≤
     _)
-    (chartDomain_le e U.1), hT.restrict_productInChart e U, localProduct,
+    (chartDomain_le e U.val), hT.restrict_productInChart e U, localProduct,
     restrict_nonPluripolarProduct hqp (hU.1.chartPsh e) (hU.2 e) inf_le_right,
     restrict_nonPluripolarProduct hqp (hψ.chartPsh e) hW inf_le_left]
   exact (hU.1.compare hqp hψ e inf_le_right inf_le_left).2

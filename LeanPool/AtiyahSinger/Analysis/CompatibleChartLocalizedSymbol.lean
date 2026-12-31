@@ -12,6 +12,7 @@ public import LeanPool.AtiyahSinger.Analysis.AtlasPseudodifferentialOperator
 import LeanPool.AtiyahSinger.Analysis.AtlasGlobalSymbolTopology
 import LeanPool.AtiyahSinger.Analysis.AtlasSmoothingKernel
 import LeanPool.AtiyahSinger.Analysis.CompactKernelSymbol
+import LeanPool.AtiyahSinger.Analysis.CompactLocalSymbolCalculus
 import LeanPool.AtiyahSinger.Analysis.CompactQuantization
 import LeanPool.AtiyahSinger.Analysis.SymbolLocality
 import LeanPool.AtiyahSinger.Analysis.CoordinateChange
@@ -323,6 +324,27 @@ private theorem quantize_localized_action
     simp [Cout, cutoffMatrix, AtlasChartCutoff.localize,
       AtlasChartCutoff.localizedFunction, hDz, hKz]
 
+omit [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M] [T2Space M] in
+private theorem contDiffOn_compatible_transition
+    {c C : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+    (hc : c ∈ maximalAtlas 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M)
+    (hC : C ∈ maximalAtlas 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M) :
+    ContDiffOn ℝ ∞ (C.symm.trans c) (C.symm.trans c).source := by
+  intro y hy
+  exact (((contMDiffAt_of_mem_maximalAtlas hc hy.2).comp y
+    (contMDiffAt_symm_of_mem_maximalAtlas hC hy.1)).contDiffAt).contDiffWithinAt
+
+private theorem matrixSymbol_cutoff_eq_of_one_on_support {r q r' q' : ℕ}
+    (s : SymbolFunction n r q)
+    (out : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℂ (Fin q) →L[ℂ] EuclideanSpace ℂ (Fin q'))
+    (inp : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℂ (Fin r') →L[ℂ] EuclideanSpace ℂ (Fin r))
+    (χ : EuclideanSpace ℝ (Fin n) → ℝ) (hχ : ∀ z ∈ tsupport s, χ z = 1) :
+    matrixSymbol (cutoffMatrix χ out) (cutoffMatrix χ inp) s = matrixSymbol out inp s := by
+  funext z ξ
+  by_cases hz : z ∈ tsupport s
+  · simp [matrixSymbol, cutoffMatrix, hχ z hz]
+  · simp [matrixSymbol, image_eq_zero_of_notMem_tsupport hz]
+
 open scoped Classical in
 /-- Full local action and its intrinsic leading symbol survive a compatible source chart. -/
 theorem exists_localized_symbol_of_mem_maximalAtlas {m : ℝ}
@@ -399,15 +421,8 @@ theorem exists_localized_symbol_of_mem_maximalAtlas {m : ℝ}
         (Din.support_subset hz).2⟩, hio hz⟩
   let t : OpenPartialHomeomorph X X := C.symm.trans c
   have hcM := subset_maximalAtlas (I := IM) (n := ∞) hc
-  have hdM := hC
-  have ht : ContDiffOn ℝ ∞ t t.source := by
-    intro y hy
-    exact (((contMDiffAt_of_mem_maximalAtlas hcM hy.2).comp y
-      (contMDiffAt_symm_of_mem_maximalAtlas hdM hy.1)).contDiffAt).contDiffWithinAt
-  have hts : ContDiffOn ℝ ∞ t.symm t.target := by
-    intro y hy
-    exact (((contMDiffAt_of_mem_maximalAtlas hdM hy.2).comp y
-      (contMDiffAt_symm_of_mem_maximalAtlas hcM hy.1)).contDiffAt).contDiffWithinAt
+  have ht := contDiffOn_compatible_transition hcM hC
+  have hts := contDiffOn_compatible_transition hC hcM
   have hKt : K ⊆ t.source := by
     intro z hz
     have hb := hbase ⟨z, hz, rfl⟩
@@ -421,37 +436,17 @@ theorem exists_localized_symbol_of_mem_maximalAtlas {m : ℝ}
     rintro _ ⟨z, hz, rfl⟩
     exact hone ⟨C.symm z, ⟨z, hz, rfl⟩, rfl⟩
   -- Choose the auxiliary source cutoff to be one on a whole neighborhood of the support.
-  obtain ⟨inside, hOo, hKO, hOt, hOc⟩ :=
-    exists_open_between_and_isCompact_closure hK t.open_source hKt
-  obtain ⟨outside, hO'o, hOO', hO't, hO'c⟩ :=
-    exists_open_between_and_isCompact_closure hOc t.open_source hOt
-  obtain ⟨χ, hχ, _, hsχ, honeχ⟩ := exists_contDiff_support_eq_eq_one_iff
-    (n := (⊤ : ℕ∞)) hO'o hOc.isClosed hOO'
-  have hχsupport : tsupport χ = closure outside := congrArg closure hsχ
-  have hcχ : HasCompactSupport χ := by simpa [HasCompactSupport, hχsupport] using hO'c
-  have hχt : tsupport χ ⊆ t.source := by rwa [hχsupport]
-  have hχone : K ⊆ interior {z | χ z = 1} := by
-    intro z hz
-    apply mem_interior.mpr
-    refine ⟨inside, ?_, hOo, hKO hz⟩
-    intro w hw
-    exact (honeχ w).mp (subset_closure hw)
+  obtain ⟨χ, hχ, hcχ, hχt, hχone⟩ :=
+    exists_compact_cutoff_one_near K t.source hK t.open_source hKt
   let p₀ := cutoffSymbol Dout.cutoff Din.cutoff a
   have hp₀ : IsSymbol univ m p₀ := isSymbol_cutoffSymbol m a ha _ _
     Dout.smooth_cutoff Din.smooth_cutoff Dout.compact_support Din.compact_support
-  let P₀ := amplitudeOperator m (cutoffAmplitude Dout.cutoff Din.cutoff a)
-    (isAmplitude_cutoffAmplitude m a ha _ _
-      Dout.smooth_cutoff Din.smooth_cutoff)
-    (hasCompactSupport_cutoffAmplitude a _ _
-      Dout.compact_support Din.compact_support)
-  have hP₀ : ∀ u z, P₀ u z = quantize p₀ u z := by
-    intro u z
+  have ha₀ := isAmplitude_cutoffAmplitude m a ha _ _ Dout.smooth_cutoff Din.smooth_cutoff
+  have hac₀ := hasCompactSupport_cutoffAmplitude a _ _ Dout.compact_support Din.compact_support
+  let P₀ := amplitudeOperator m (cutoffAmplitude Dout.cutoff Din.cutoff a) ha₀ hac₀
+  have hP₀ (u) (z) : P₀ u z = quantize p₀ u z := by
     rw [amplitudeOperator_apply]
-    exact (congrFun (quantize_amplitudeSymbol m _
-      (isAmplitude_cutoffAmplitude m a ha _ _
-        Dout.smooth_cutoff Din.smooth_cutoff)
-      (hasCompactSupport_cutoffAmplitude a _ _
-        Dout.compact_support Din.compact_support) u) z).symm
+    exact (congrFun (quantize_amplitudeSymbol m _ ha₀ hac₀ u) z).symm
   have hP₀support : HasOperatorSupport K P₀ :=
     hasOperatorSupport_cutoff m a ha _ _
       Dout.smooth_cutoff Din.smooth_cutoff
@@ -529,16 +524,8 @@ theorem exists_localized_symbol_of_mem_maximalAtlas {m : ℝ}
       hCout hcCout hCin hcCin
     have hsK := tsupport_symbol_subset_of_hasOperatorSupport m s hs P hPs
       (t '' K) htarget.isClosed hPK
-    have hsame : matrixSymbol Cout Cin s = matrixSymbol Fout Finp s := by
-      funext z ξ
-      by_cases hz : z ∈ t '' K
-      · have hcut : D₀.cutoff z = 1 :=
-          interior_subset (s := {z : X | D₀.cutoff z = 1}) (htargetOne hz)
-        simp [Cout, Cin, matrixSymbol, cutoffMatrix, hcut]
-      · have hzero : s z = 0 :=
-          image_eq_zero_of_notMem_tsupport (fun h ↦ hz (hsK h))
-        simp [matrixSymbol, hzero]
-    rw [hsame] at h
+    rw [matrixSymbol_cutoff_eq_of_one_on_support s Fout Finp D₀.cutoff
+      (fun z hz ↦ interior_subset (s := {z | D₀.cutoff z = 1}) (htargetOne (hsK hz)))] at h
     exact h.restrict (Set.subset_univ V)
   have h₂ := isSymbol_matrixSymbol V hV (m - 1)
     (s - cotangentSymbol t p₀) (hrem.restrict hVt) Fout Finp hFout hFinp

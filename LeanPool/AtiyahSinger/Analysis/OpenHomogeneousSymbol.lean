@@ -79,6 +79,17 @@ private theorem adjoint_ne_zero_of_rightInverse {A : Type*}
   exact hv h.symm
 
 
+private theorem mfderiv_symm_comp_openDiffeomorph
+    {X U V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [TopologicalSpace U] [ChartedSpace X U] [TopologicalSpace V] [ChartedSpace X V]
+    (e : U ≃ₘ⟮𝓘(ℝ, X), 𝓘(ℝ, X)⟯ V) (x : U) :
+    (mfderiv 𝓘(ℝ, X) 𝓘(ℝ, X) e.symm (e x)).comp (mfderiv 𝓘(ℝ, X) 𝓘(ℝ, X) e x) =
+      ContinuousLinearMap.id ℝ X := by
+  have hc := mfderiv_comp x (e.symm.mdifferentiable (by simp) (e x))
+    (e.mdifferentiable (by simp) x)
+  rw [show (e.symm : V → U) ∘ e = id from funext e.symm_apply_apply, mfderiv_id] at hc
+  exact hc.symm
+
 omit hT hSC hSC' in
 include hL hLV hKL hα hβ in
 -- The original open fibers and the inverse-dual differential are retained throughout gluing.
@@ -111,20 +122,8 @@ theorem exists_openHomogeneousSymbol
     VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin G.rank)) G.Fiber x
   let (x : N) : FiniteDimensional ℂ (H.Fiber x) :=
     VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin H.rank)) H.Fiber x
-  let α₀ (x : U) : E.Fiber x.val ≃ₗ[ℂ] G.Fiber (e x).val :=
-    { toFun := α x
-      invFun := (α x).symm
-      left_inv := (α x).left_inv
-      right_inv := (α x).right_inv
-      map_add' := (α x).map_add
-      map_smul' := (α x).map_smul }
-  let β₀ (x : U) : F.Fiber x.val ≃ₗ[ℂ] H.Fiber (e x).val :=
-    { toFun := β x
-      invFun := (β x).symm
-      left_inv := (β x).left_inv
-      right_inv := (β x).right_inv
-      map_add' := (β x).map_add
-      map_smul' := (β x).map_smul }
+  let α₀ (x : U) : E.Fiber x.val ≃ₗ[ℂ] G.Fiber (e x).val := α x
+  let β₀ (x : U) : F.Fiber x.val ≃ₗ[ℂ] H.Fiber (e x).val := β x
   let P (y : V) := CotangentFiber (n := n) y.val → (G.Fiber y.val →L[ℂ] H.Fiber y.val)
   let T (x : U) : P (e x) := fun η ↦
     (β₀ x).toContinuousLinearEquiv.toContinuousLinearMap.comp
@@ -138,19 +137,12 @@ theorem exists_openHomogeneousSymbol
       J (e x).val η = T x η := by
     simp only [J, (e x).property, ↓reduceDIte]
     exact congrFun (Equiv.piCongrLeft_apply_apply P e.toEquiv T x) η
-  have hleft (x : U) : (mfderiv I I e.symm (e x)).comp (mfderiv I I e x) =
-      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
-    have hc := mfderiv_comp x (e.symm.mdifferentiable (by simp) (e x))
-      (e.mdifferentiable (by simp) x)
-    rw [show (e.symm : V → U) ∘ e = id from funext e.symm_apply_apply, mfderiv_id] at hc
-    exact hc.symm
+  have hleft := mfderiv_symm_comp_openDiffeomorph e
   have hright (x : U) : (mfderiv I I e x).comp (mfderiv I I e.symm (e x)) =
       ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n)) := by
-    have hc := mfderiv_comp (e x) (e.mdifferentiable (by simp) (e.symm (e x)))
-      (e.symm.mdifferentiable (by simp) (e x))
-    rw [show (e : U → V) ∘ e.symm = id from funext e.apply_symm_apply, mfderiv_id,
-      e.symm_apply_apply] at hc
-    exact hc.symm
+    have h := mfderiv_symm_comp_openDiffeomorph e.symm (e x)
+    change (mfderiv I I e (e.symm (e x))).comp (mfderiv I I e.symm (e x)) = _ at h
+    rwa [e.symm_apply_apply] at h
   have hformula (x : U) (ξ : CotangentFiber (n := n) x.val) (v : E.Fiber x.val) :
       J (e x).val (cotangentDiffeomorphMap e ⟨x, ξ⟩).snd (α x v) =
         β x (a.val x.val ξ v) := by

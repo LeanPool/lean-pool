@@ -204,7 +204,7 @@ theorem exists_ne_zero_mul_mem_range_of_finite
     apply hspan
     rw [hs]
     trivial
-  refine ⟨c, mem_nonZeroDivisors_iff_ne_zero.mp c.2, ?_⟩
+  refine ⟨c, mem_nonZeroDivisors_iff_ne_zero.mp c.property, ?_⟩
   intro a
   obtain ⟨r, hr⟩ := hall a
   refine ⟨r, ?_⟩

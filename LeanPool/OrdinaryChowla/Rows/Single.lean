@@ -124,6 +124,6 @@ theorem single_moment (hp : 8 ≤ p) (v : ι → ℕ)
       unfold a
       have hn := (hya i hi).ne'
       exact le_of_eq (by field_simp)
-    _ = _ := by rw [prod_mul_distrib, prod_const, exp_nat_mul]
+    _ = _ := by rw [prod_mul_distrib, prod_const, exp_natCast_mul]
 
 end Chowla.Rows

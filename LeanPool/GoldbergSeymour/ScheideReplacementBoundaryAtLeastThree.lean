@@ -515,7 +515,7 @@ private theorem helper_htreePsi_732.{u_1, u_2} :
         exact ⟨q, hq, by simpa [hcd] using hcEdge⟩
       exact (Finset.disjoint_left.mp
         (ScheideGlobalMaximumUnused G k e0 phi T C.globally_maximum).1)
-          d.2 hused
+          d.property hused
     refine ⟨a, c, hpsiEdge, ?_⟩
     exact (other_missing _ c hca hcd).mpr hcMissing
 
@@ -976,7 +976,7 @@ theorem ScheideReplacementBoundaryAtLeastThree {V E : Type*}
     let Z := X \ {C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1}
     let B :=
       @Finset.filter E (fun f => ∃ w, w ∉ X ∧ Incident G w f)
-        (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.1)
+        (fun _ => Classical.propDecidable _) (BoundaryColorEdges G phi Z d.val)
     3 ≤ B.card := by
   classical
   intro d
@@ -990,11 +990,11 @@ theorem ScheideReplacementBoundaryAtLeastThree {V E : Type*}
   let outsideDec : DecidablePred (fun f : E =>
       ∃ w, w ∉ X ∧ Incident G w f) :=
     fun _ => Classical.propDecidable _
-  let B := (BoundaryColorEdges G phi Z d.1).filter
+  let B := (BoundaryColorEdges G phi Z d.val).filter
     (fun f => ∃ w, w ∉ X ∧ Incident G w f)
   let y0 := C.y ⟨0, lt_of_lt_of_le Nat.zero_lt_two C.p_ge_two⟩
   let alpha := D.alpha0
-  let delta := d.1
+  let delta := d.val
   change 3 ≤ B.card
   have hp0 := ScheideReplacementBoundaryParity G k e0 phi T C D d
   have hp : D.v0 d ∈ Z ∧ y0 ∈ Z ∧

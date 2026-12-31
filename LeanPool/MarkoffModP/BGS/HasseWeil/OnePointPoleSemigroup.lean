@@ -197,12 +197,12 @@ def onePointPoleOrderSemigroup
     rintro m n ⟨x, hx0, hxP, hxAway⟩ ⟨y, hy0, hyP, hyAway⟩
     refine ⟨x * y, mul_ne_zero hx0 hy0, ?_, ?_⟩
     · rw [finiteExtensionPrincipalDivisor_mul K L x y hx0 hy0,
-        Finsupp.add_apply, hxP, hyP]
+        add_apply, hxP, hyP]
       push_cast
       ring
     · intro v hv
       rw [finiteExtensionPrincipalDivisor_mul K L x y hx0 hy0,
-        Finsupp.add_apply]
+        add_apply]
       exact add_nonneg (hxAway v hv) (hyAway v hv)
 
 omit [Fintype K] in
@@ -239,7 +239,7 @@ theorem succ_mem_onePointPoleOrderSemigroup_iff_lt
     rw [heq]
     exact hxSucc
   · intro hstrict
-    obtain ⟨x, hxSucc, hxNot⟩ := IsConcreteLE.exists_of_lt hstrict
+    obtain ⟨x, hxSucc, hxNot⟩ := exists_mem_notMem_of_lt hstrict
     obtain ⟨hx0, hxP⟩ :=
       onePointRiemannSpace_order_eq_neg_succ_of_mem_not_mem K L P n hxSucc hxNot
     rcases (mem_finiteExtensionOnePointRiemannSpace_iff K L P (n + 1) x).mp

@@ -80,8 +80,7 @@ private theorem blowupLimitAssembly_localBox_geometry
 cylinder, by `thm:stability` of the CKN manuscript applied to a tail of the rescaled source
 solutions. -/
 theorem blowupLimitAssembly_limit_suitable
-    {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin 3 → Vec3}
-    {p : ParabolicPoint → ℝ}
+    {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin 3 → Vec3} {p : ParabolicPoint → ℝ}
     (hu : AEStronglyMeasurable u
       (volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
     (hDu : AEStronglyMeasurable Du
@@ -95,23 +94,17 @@ theorem blowupLimitAssembly_limit_suitable
     (hpLp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
       (volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))))
     (hL3 : essSup (fun t : ℝ => ∫⁻ x in vec3Ball (0 : Vec3) 1,
-      ENNReal.ofReal (vec3EuclideanNorm (u (x,t))) ^ (3 : ℝ))
-      (volume.restrict (Ioo (-1) 0)) < ⊤)
+      ENNReal.ofReal (vec3EuclideanNorm (u (x,t))) ^ (3 : ℝ)) (volume.restrict (Ioo (-1) 0)) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict (Ioo (-1) 0)), ∀ i : Fin 3,
-      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x,t) i)
-        (fun x => Du (x,t) i))
-    (hS2 : ∀ ψ ∈ spaceTimeTestFunction (V := ℝ)
-        (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
+      HasWeakGradientOn (vec3Ball (0 : Vec3) 1) (fun x => u (x,t) i) (fun x => Du (x,t) i))
+    (hS2 : ∀ ψ ∈ spaceTimeTestFunction (V := ℝ) (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
         ∑ i : Fin 3, u z i * spatialPartial ψ i z = 0)
-    (hS3 : ∀ φ ∈ spaceTimeTestFunction (V := Vec3)
-        (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
+    (hS3 : ∀ φ ∈ spaceTimeTestFunction (V := Vec3) (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
       ∫ z in spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0),
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
+        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z) - ∑ i : Fin 3, ∑ j : Fin 3,
               u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
     (x₀ : Vec3) (t₀ : ℝ) (r : ℕ → ℝ)
@@ -119,26 +112,21 @@ theorem blowupLimitAssembly_limit_suitable
     (ht₀ : t₀ ∈ Icc (-(1 / 4 : ℝ)) 0)
     (hr : ∀ k, 0 < r k) (hr0 : Tendsto r atTop (nhds 0))
     {um : ParabolicPoint → Vec3} (hum : Measurable um)
-    (hu_um : u =ᵐ[volume.restrict
-      (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))] um)
+    (hu_um : u =ᵐ[volume.restrict (spaceTimeSet (vec3Ball (0 : Vec3) 1) (Ioo (-1) 0))] um)
     (W : Vec3 × Icc (-(3 / 4 : ℝ) ^ 2) 0 → Vec3) (hWmeas : Measurable W)
     (htrace : ∀ᵐ t ∂(volume.restrict (Ioo (-(3 / 4 : ℝ) ^ 2) 0)),
-      ∃ ht : t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0,
-        (fun x => W (x,⟨t,ht⟩)) =ᵐ[volume.restrict
+      ∃ ht : t ∈ Icc (-(3 / 4 : ℝ) ^ 2) 0, (fun x => W (x,⟨t,ht⟩)) =ᵐ[volume.restrict
           (vec3Ball (0 : Vec3) (3 / 4 : ℝ))] (fun x => u (x,t)))
     (Mt : ℝ)
-    (hsourceW : ∀ t,
-      MemLp ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
+    (hsourceW : ∀ t, MemLp ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
         (fun x => W (x,t))) 3 volume ∧
-      eLpNorm (fun x => vec3EuclideanNorm
-        ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
+      eLpNorm (fun x => vec3EuclideanNorm ((vec3Ball (0 : Vec3) (3 / 4 : ℝ)).indicator
           (fun y => W (y,t)) x)) 3 volume ≤ ENNReal.ofReal Mt)
     (Dm : ParabolicPoint → Fin 3 → Vec3)
     (hDmEq : goodPointDomain.indicator Dm =ᵐ[volume] goodPointDomain.indicator Du)
     (U : ParabolicPoint → Vec3) (DU : ParabolicPoint → Fin 3 → Vec3)
     (q : ParabolicPoint → ℝ)
-    (hDU : ∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ Iio 0 →
-      MemLp DU 2 (volume.restrict Q))
+    (hDU : ∀ Q : Set (Vec3 × ℝ), IsCompact Q → Q ⊆ univ ×ˢ Iio 0 → MemLp DU 2 (volume.restrict Q))
     (hconvU : ∀ R : ℝ, 0 < R → ∀ a : ℝ, a < 0 →
       Tendsto (fun k => eLpNorm (fun z => blowupVelocity x₀ t₀ (r k) u z - U z) 3
         (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0))) atTop (nhds 0))
@@ -151,8 +139,7 @@ theorem blowupLimitAssembly_limit_suitable
         (3 / 2 : ℝ≥0∞) (volume.restrict (vec3Ball (0 : Vec3) R ×ˢ Ioo a 0)))
         atTop (nhds 0))
     (R a : ℝ) (hR : 0 < R) (ha : a < 0) :
-    IsSuitableWeakSolution (vec3Ball 0 R) (Ioo a 0) 3 U DU q
-      (0 : ParabolicPoint → Vec3) := by
+    IsSuitableWeakSolution (vec3Ball 0 R) (Ioo a 0) 3 U DU q (0 : ParabolicPoint → Vec3) := by
   obtain ⟨hSuit, -⟩ := blowupLimitAssembly_source_pressure_data hu hDu hpmeas hL2
     henergy hpLp hL3 hgrad hS2 hS3
   have hxnorm : vec3EuclideanNorm x₀ ≤ 1 / 2 := by
@@ -171,8 +158,7 @@ theorem blowupLimitAssembly_limit_suitable
   obtain ⟨K, hK⟩ := eventually_atTop.1 (hspace.and (htime.and hsuitEv))
   set C : Set ParabolicPoint := vec3Ball (0 : Vec3) R ×ˢ Ioo a 0
   have hCm : MeasurableSet C := (isOpen_vec3Ball _ _).measurableSet.prod measurableSet_Ioo
-  have heqOn : ∀ n : ℕ,
-      Set.EqOn (blowupVelocity x₀ t₀ (r (n + K)) u)
+  have heqOn : ∀ n : ℕ, Set.EqOn (blowupVelocity x₀ t₀ (r (n + K)) u)
         (parabolicRescaleVelocity x₀ t₀ (r (n + K)) u) C ∧
       Set.EqOn (blowupGradient x₀ t₀ (r (n + K)) Du)
         (parabolicRescaleGradient x₀ t₀ (r (n + K)) Du) C ∧
@@ -183,8 +169,7 @@ theorem blowupLimitAssembly_limit_suitable
     exact blowupFields_eq_rescale_on_cylinder u Du p x₀ t₀ (r (n + K)) R a hxnorm ht₀
       (hr _) hs (by linarith only [ht])
   have hboxsub := blowupLimitAssembly_localBox_geometry R a hR ha
-  refine stability_suitable_limit
-    (fun n => parabolicRescaleVelocity x₀ t₀ (r (n + K)) u)
+  refine stability_suitable_limit (fun n => parabolicRescaleVelocity x₀ t₀ (r (n + K)) u)
     (fun n => parabolicRescaleGradient x₀ t₀ (r (n + K)) Du)
     (fun n => parabolicRescalePressure x₀ t₀ (r (n + K)) p) U DU q
     (fun n => (hK (n + K) (Nat.le_add_left K n)).2.2) ?_ ?_ ?_ ?_ ?_
@@ -194,8 +179,7 @@ theorem blowupLimitAssembly_limit_suitable
     refine ⟨(ENNReal.ofReal Mt * volume Ω' ^ (1 / 6 : ℝ)) ^ (2 : ℝ), ?_, fun n => ?_⟩
     · have hΩvol : volume Ω' < ⊤ :=
         lt_of_le_of_lt (measure_mono subset_closure) hbox.2.1.measure_lt_top
-      exact ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+      exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
           (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hΩvol.ne)).ne
     obtain ⟨hs, ht, _⟩ := hK (n + K) (Nat.le_add_left K n)
     have hae := blowupLimitAssembly_trace_ae_eq_blowupVelocity hum hu_um W hWmeas
@@ -208,12 +192,10 @@ theorem blowupLimitAssembly_limit_suitable
       filter_upwards [hslices, ae_restrict_mem hbox.2.2.2.1.measurableSet] with t ht' htJ
       have hVmeas : Measurable (fun x : Vec3 =>
           blowupLimitTraceRescaling W x₀ t₀ (r (n + K)) (x,t)) :=
-        (measurable_blowupLimitTraceRescaling W hWmeas x₀ t₀ _).comp
-          measurable_prodMk_right
+        (measurable_blowupLimitTraceRescaling W hWmeas x₀ t₀ _).comp measurable_prodMk_right
       calc
         (∫⁻ x in Ω', ‖parabolicRescaleVelocity x₀ t₀ (r (n + K)) u (x,t)‖ₑ ^ (2 : ℝ)) =
-            ∫⁻ x in Ω', ‖blowupLimitTraceRescaling W x₀ t₀ (r (n + K)) (x,t)‖ₑ ^
-              (2 : ℝ) := by
+            ∫⁻ x in Ω', ‖blowupLimitTraceRescaling W x₀ t₀ (r (n + K)) (x,t)‖ₑ ^ (2 : ℝ) := by
           apply lintegral_congr_ae
           filter_upwards [ht', ae_restrict_mem hbox.1.measurableSet] with x hx hxΩ
           have hxC : ((x,t) : ParabolicPoint) ∈ C := hsubC ⟨hxΩ, htJ⟩
@@ -232,8 +214,7 @@ theorem blowupLimitAssembly_limit_suitable
       calc
         eLpNorm (parabolicRescaleVelocity x₀ t₀ (r (n + K)) u - U) 3
             (volume.restrict (spaceTimeSet Ω' J)) ≤
-            eLpNorm (parabolicRescaleVelocity x₀ t₀ (r (n + K)) u - U) 3
-              (volume.restrict C) :=
+            eLpNorm (parabolicRescaleVelocity x₀ t₀ (r (n + K)) u - U) 3 (volume.restrict C) :=
           eLpNorm_mono_measure _ (Measure.restrict_mono_set volume hsubC)
         _ = eLpNorm (fun z => blowupVelocity x₀ t₀ (r (n + K)) u z - U z) 3
               (volume.restrict C) := by
@@ -252,16 +233,13 @@ theorem blowupLimitAssembly_limit_suitable
     have hprodEq : (volume.restrict Ω').prod (volume.restrict J) =
         (volume : Measure (Vec3 × ℝ)).restrict S := by
       rw [Measure.prod_restrict, ← Measure.volume_eq_prod Vec3 ℝ]
-    have hSm' : MeasurableSet S :=
-      hbox.1.measurableSet.prod hbox.2.2.2.1.measurableSet
+    have hSm' : MeasurableSet S := hbox.1.measurableSet.prod hbox.2.2.2.1.measurableSet
     have hsubQ' : S ⊆ Q := prod_mono subset_closure subset_closure
     rw [hprodEq] at hw ⊢
     have hw' : MemLp (S.indicator w) 2 (volume.restrict Q) :=
       ((memLp_indicator_iff_restrict hSm'.nullMeasurableSet).2 hw).restrict Q
-    have hlim := (hconvD Q hQc hQI i j (S.indicator w) hw').comp
-      (tendsto_add_atTop_nat K)
-    have hind : ∀ F : Vec3 × ℝ → ℝ,
-        (∫ z in Q, F z * S.indicator w z) = ∫ z in S, F z * w z := by
+    have hlim := (hconvD Q hQc hQI i j (S.indicator w) hw').comp (tendsto_add_atTop_nat K)
+    have hind : ∀ F : Vec3 × ℝ → ℝ, (∫ z in Q, F z * S.indicator w z) = ∫ z in S, F z * w z := by
       intro F
       have hpt : (fun z => F z * S.indicator w z) = S.indicator (fun z => F z * w z) := by
         funext z

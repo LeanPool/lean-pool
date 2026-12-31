@@ -177,7 +177,7 @@ theorem lintegral_heat_normalizer (T : ℝ≥0) :
   have hir := intervalIntegral.intervalIntegrable_rpow'
     (a := (0 : ℝ)) (b := (T : ℝ)) (by norm_num : (-1 : ℝ) < -(1 / 2 : ℝ))
   have hi : IntegrableOn (fun u : ℝ => c * u ^ (-(1 / 2 : ℝ))) (Icc 0 (T : ℝ)) :=
-    (intervalIntegrable_iff_integrableOn_Icc_of_le T.2).mp (hir.const_mul c)
+    (intervalIntegrable_iff_integrableOn_Icc_of_le T.val_nonneg).mp (hir.const_mul c)
   calc
     _ = ∫⁻ u in Icc 0 (T : ℝ), ENNReal.ofReal (c * u ^ (-(1 / 2 : ℝ))) := by
       apply setLIntegral_congr_fun measurableSet_Icc
@@ -191,7 +191,7 @@ theorem lintegral_heat_normalizer (T : ℝ≥0) :
       congr 1
       calc
         _ = ∫ t : ℝ in (0 : ℝ)..(T : ℝ), c * t ^ (-(1 / 2 : ℝ)) :=
-          integral_Icc_eq_integral_Ioc.trans (intervalIntegral.integral_of_le T.2).symm
+          integral_Icc_eq_integral_Ioc.trans (intervalIntegral.integral_of_le T.val_nonneg).symm
         _ = c * (((T : ℝ) ^ (-(1 / 2 : ℝ) + 1) - (0 : ℝ) ^ (-(1 / 2 : ℝ) + 1)) /
             (-(1 / 2 : ℝ) + 1)) := by
           rw [intervalIntegral.integral_const_mul]
@@ -205,7 +205,7 @@ theorem lintegral_heat_normalizer (T : ℝ≥0) :
             c * (Real.sqrt (T : ℝ) / (1 / 2 : ℝ)) = Real.sqrt (T : ℝ) / Real.sqrt Real.pi := by
               dsimp [c]
               field_simp
-            _ = _ := (Real.sqrt_div T.2 Real.pi).symm
+            _ = _ := (Real.sqrt_div T.val_nonneg Real.pi).symm
 
 /-- After a deterministic time, integrating the translated heat-density
 maximum over the remaining horizon obeys the same square-root bound.
@@ -444,14 +444,14 @@ theorem scalar_increment_hasLaw
       ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ)) T B P)
     (s t : Iic T) (hst : s ≤ t) :
     HasLaw (fun ω => B t ω 0 - B s ω 0)
-      (gaussianReal 0 (2 * (t.1 - s.1))) P := by
+      (gaussianReal 0 (2 * (t.val - s.val))) P := by
   have hpos := hB.posSemidef.smul
-    (sub_nonneg.mpr (show (s.1 : ℝ) ≤ t.1 from hst))
+    (sub_nonneg.mpr (show (s.val : ℝ) ≤ t.val from hst))
   have h := (measurePreserving_eval_multivariateGaussian hpos (i := (0 : Fin 1))).hasLaw.comp
     (hB.hasLaw_sub s t hst)
-  have hv : ((((t.1 : ℝ) - (s.1 : ℝ)) •
+  have hv : ((((t.val : ℝ) - (s.val : ℝ)) •
       ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ))) 0 0).toNNReal =
-        2 * (t.1 - s.1) := by
+        2 * (t.val - s.val) := by
     simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one]
     rw [mul_comm, Real.toNNReal_mul (by norm_num : (0 : ℝ) ≤ 2),
       ← NNReal.coe_sub hst, Real.toNNReal_coe]
@@ -466,11 +466,11 @@ theorem brownian_condLExp_transition
       ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ)) T B P)
     (s t : Iic T) (hst : s ≤ t) (d : ℝ)
     (f : ℝ → ℝ≥0∞) (hf : Measurable f) :
-    P⁻[fun ω => f (d + B t ω 0) | ℱ s.1] =ᵐ[P]
+    P⁻[fun ω => f (d + B t ω 0) | ℱ s.val] =ᵐ[P]
       fun ω => ∫⁻ y, f (d + B s ω 0 + y)
-        ∂gaussianReal 0 (2 * (t.1 - s.1)) := by
+        ∂gaussianReal 0 (2 * (t.val - s.val)) := by
   let := hB.probability
-  have hU : Measurable[ℱ s.1] (fun ω => d + B s ω 0) :=
+  have hU : Measurable[ℱ s.val] (fun ω => d + B s ω 0) :=
     measurable_const.add ((by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 1) => x 0).comp
       (hB.adapted s))
   have hZ : Measurable (fun ω => B t ω 0 - B s ω 0) := by
@@ -479,7 +479,7 @@ theorem brownian_condLExp_transition
       ((by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 1) => x 0).comp
         ((hB.adapted s).mono (ℱ.le _) le_rfl))
   have hi : Indep (MeasurableSpace.comap (fun ω => B t ω 0 - B s ω 0) inferInstance)
-      (ℱ s.1) P := by
+      (ℱ s.val) P := by
     have hc := (by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 1) => x 0).comap_le
     have hle := MeasurableSpace.comap_mono (g := fun ω => B t ω - B s ω) hc
     rw [MeasurableSpace.comap_comp] at hle
@@ -501,12 +501,12 @@ theorem brownian_weighted_transition
       ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ)) T B P)
     (s t : Iic T) (hst : s ≤ t) (d : ℝ)
     (f : ℝ → ℝ≥0∞) (hf : Measurable f)
-    (g : Ω → ℝ≥0∞) (hg : Measurable[ℱ s.1] g) :
+    (g : Ω → ℝ≥0∞) (hg : Measurable[ℱ s.val] g) :
     (∫⁻ ω, g ω * f (d + B t ω 0) ∂P) =
       ∫⁻ ω, g ω * (∫⁻ y, f (d + B s ω 0 + y)
-        ∂gaussianReal 0 (2 * (t.1 - s.1))) ∂P := by
+        ∂gaussianReal 0 (2 * (t.val - s.val))) ∂P := by
   let := hB.probability
-  have hU : Measurable[ℱ s.1] (fun ω => d + B s ω 0) :=
+  have hU : Measurable[ℱ s.val] (fun ω => d + B s ω 0) :=
     measurable_const.add ((by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 1) => x 0).comp
       (hB.adapted s))
   have hZ : Measurable (fun ω => B t ω 0 - B s ω 0) := by
@@ -515,7 +515,7 @@ theorem brownian_weighted_transition
       ((by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 1) => x 0).comp
         ((hB.adapted s).mono (ℱ.le _) le_rfl))
   have hi : Indep (MeasurableSpace.comap (fun ω => B t ω 0 - B s ω 0) inferInstance)
-      (ℱ s.1) P := by
+      (ℱ s.val) P := by
     have hc := (by fun_prop : Measurable fun x : EuclideanSpace ℝ (Fin 1) => x 0).comap_le
     have hle := MeasurableSpace.comap_mono (g := fun ω => B t ω - B s ω) hc
     rw [MeasurableSpace.comap_comp] at hle
@@ -543,24 +543,25 @@ theorem brownian_weighted_heat_le
     (V : ℝ → ℝ≥0) (hV : Measurable V)
     (hmass : (∫⁻ y : ℝ, (V y : ℝ≥0∞)) = 1)
     (s t : Iic T) (hst : s < t) (d : ℝ)
-    (g : Ω → ℝ≥0∞) (hg : Measurable[ℱ s.1] g) :
+    (g : Ω → ℝ≥0∞) (hg : Measurable[ℱ s.val] g) :
     (∫⁻ ω, g ω * (V (d + B t ω 0) : ℝ≥0∞) ∂P) ≤
-      ENNReal.ofReal ((Real.sqrt (4 * Real.pi * ((t.1 : ℝ) - (s.1 : ℝ))))⁻¹) *
+      ENNReal.ofReal ((Real.sqrt (4 * Real.pi * ((t.val : ℝ) - (s.val : ℝ))))⁻¹) *
         ∫⁻ ω, g ω ∂P := by
   rw [brownian_weighted_transition hB s t hst.le d _ hV.coe_nnreal_ennreal g hg]
-  have hq : 2 * (t.1 - s.1) ≠ 0 := mul_ne_zero (by norm_num) (tsub_pos_iff_lt.mpr (show s.1 < t.1
+  have hq : 2 * (t.val - s.val) ≠ 0 := mul_ne_zero (by norm_num) (tsub_pos_iff_lt.mpr (show s.val <
+      t.val
     from hst)).ne'
-  have hbound (ω : Ω) := gaussian_potential_le V hV hmass (2 * (t.1 - s.1)) hq
+  have hbound (ω : Ω) := gaussian_potential_le V hV hmass (2 * (t.val - s.val)) hq
     (d + B s ω 0)
-  have hvar : (2 * Real.pi * ((2 * (t.1 - s.1) : ℝ≥0) : ℝ)) =
-      4 * Real.pi * ((t.1 : ℝ) - (s.1 : ℝ)) := by
+  have hvar : (2 * Real.pi * ((2 * (t.val - s.val) : ℝ≥0) : ℝ)) =
+      4 * Real.pi * ((t.val : ℝ) - (s.val : ℝ)) := by
     rw [NNReal.coe_mul, NNReal.coe_sub hst.le]
     norm_num
     ring
   simp only [hvar] at hbound
   calc
     _ ≤ ∫⁻ ω, g ω * ENNReal.ofReal
-        ((Real.sqrt (4 * Real.pi * ((t.1 : ℝ) - (s.1 : ℝ))))⁻¹) ∂P :=
+        ((Real.sqrt (4 * Real.pi * ((t.val : ℝ) - (s.val : ℝ))))⁻¹) ∂P :=
       lintegral_mono fun ω => mul_le_mul le_rfl (hbound ω) (by positivity) (by positivity)
     _ = _ := by
       rw [lintegral_mul_const _ (hg.mono (ℱ.le _) le_rfl), mul_comm]

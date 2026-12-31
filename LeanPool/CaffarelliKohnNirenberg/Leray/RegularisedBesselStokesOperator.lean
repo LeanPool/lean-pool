@@ -77,7 +77,7 @@ theorem regularisedBesselStokesOperator_continuousAt_apply
       BesselPotentialSpace L2Vec3 ComplexTensor3 ((2 * k : ℕ) : ℝ) 2)
     (hF : ContinuousAt F ⟨t₀, ht₀⟩) :
     ContinuousAt
-      (fun t : {x : ℝ // 0 < x} => regularisedBesselStokesOperator t.2 k (F t))
+      (fun t : {x : ℝ // 0 < x} => regularisedBesselStokesOperator t.property k (F t))
       ⟨t₀, ht₀⟩ := by
   let eT := BesselPotentialSpace.toLpₗᵢ L2Vec3 ComplexTensor3
     ((2 * k : ℕ) : ℝ) 2
@@ -90,7 +90,7 @@ theorem regularisedBesselStokesOperator_continuousAt_apply
     (fun t => eT (F t)) hFp
   change ContinuousAt
     (fun t : {x : ℝ // 0 < x} =>
-      eV.symm (stokesL2Operator t.2 (eT (F t)))) ⟨t₀, ht₀⟩
+      eV.symm (stokesL2Operator t.property (eT (F t)))) ⟨t₀, ht₀⟩
   exact eV.symm.continuous.continuousAt.tendsto.comp hStokes
 
 end CKN.Leray

@@ -563,7 +563,7 @@ theorem volume_slab_eq_top (θ : ℝ) {m : ℝ} (hm : 0 < m) :
     rintro _ ⟨y, hy, rfl⟩
     have h0 : -m ≤ y 0 := by simpa using hy.1 0
     have h0' : y 0 ≤ m := by simpa using hy.2 0
-    simp only [mem_ofPred_eq, Matrix.toLin'_apply, dir_dotProduct]
+    simp only [mem_ofPred_eq, Matrix.toLin'_apply', Matrix.mulVecLin_apply, dir_dotProduct]
     have e : M.mulVec y 0 = Real.cos θ * y 0 - Real.sin θ * y 1 ∧
         M.mulVec y 1 = Real.sin θ * y 0 + Real.cos θ * y 1 := by
       simp only [M, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
@@ -574,8 +574,8 @@ theorem volume_slab_eq_top (θ : ℝ) {m : ℝ} (hm : 0 < m) :
       abs_le]
     exact ⟨h0, h0'⟩
   refine le_trans ?_ (measure_mono hsub)
-  rw [Measure.addHaar_image_linearMap, LinearMap.det_toLin', hdet, ENNReal.ofReal_one, one_mul,
-    Real.volume_Icc_pi, Fin.prod_univ_two]
+  rw [Measure.addHaar_image_linearMap, Matrix.toLin'_apply', Matrix.det_mulVecLin, hdet,
+    ENNReal.ofReal_one, one_mul, Real.volume_Icc_pi, Fin.prod_univ_two]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [← ENNReal.ofReal_mul (by linarith), ← ENNReal.ofReal_coe_nnreal]
   apply ENNReal.ofReal_le_ofReal

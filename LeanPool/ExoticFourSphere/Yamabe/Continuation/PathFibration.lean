@@ -54,7 +54,7 @@ theorem exists_section (u : Set G) [ContractibleSpace u] (g : G) (hgu : g ∈ u)
     (hg : Joined 1 g) : ∃ s : C(u, BasedPath G), ∀ x : u, endpoint (s x) = x := by
   obtain ⟨a, ⟨H⟩⟩ := id_nullhomotopic u
   have hga : Joined (1 : G) a :=
-    hg.trans ((PathConnectedSpace.joined ⟨g, hgu⟩ a).map continuous_subtype_val)
+    hg.trans ((PathConnectedSpace.joined ⟨g, hgu⟩ a).map continuous_subtypeVal)
   obtain ⟨p⟩ := hga
   let s (x : u) : BasedPath G :=
     ⟨⟨fun t => p t * (a : G)⁻¹ * (H.symm (t, x) : G), by fun_prop⟩, by
@@ -118,15 +118,15 @@ private theorem contractible_stays (U : Set G) (h : 1 ∈ U) [ContractibleSpace 
   let e : stays U := ⟨1, fun _ => h⟩
   obtain ⟨a, ⟨H⟩⟩ := id_nullhomotopic U
   let F (t : I) (f : stays U) (s : I) : U :=
-    H (time (t, s), ⟨f.1 (shift (t, s)), f.2 _⟩)
+    H (time (t, s), ⟨f.val (shift (t, s)), f.property _⟩)
   have hF : Continuous fun p : (I × stays U) × I => F p.1.1 p.1.2 p.2 := by
     unfold F
     refine H.continuous.comp ((by fun_prop : Continuous
       (fun p : (I × stays U) × I => time (p.1.1, p.2))).prodMk (Continuous.subtype_mk ?_ _))
-    exact (continuous_subtype_val.comp continuous_fst.snd).eval (by fun_prop)
+    exact (continuous_subtypeVal.comp continuous_fst.snd).eval (by fun_prop)
   let endo (t : I) (f : stays U) : stays U := by
     refine ⟨⟨⟨fun s => F t f s,
-      continuous_subtype_val.comp (hF.comp ((continuous_const (y := (t, f))).prodMk
+      continuous_subtypeVal.comp (hF.comp ((continuous_const (y := (t, f))).prodMk
         continuous_id))⟩, ?_⟩,
       fun s => (F t f s).property⟩
     rintro _ (rfl | rfl)
@@ -134,10 +134,10 @@ private theorem contractible_stays (U : Set G) (h : 1 ∈ U) [ContractibleSpace 
     · simp [F, (right t).1, (right t).2]
   refine (contractible_iff_id_nullhomotopic _).mpr ⟨endo 1 e,
     ⟨⟨⟨fun p => endo p.1 p.2,
-      (RelativeMap.continuous_of_uncurry (continuous_subtype_val.comp hF)).subtype_mk _⟩,
+      (RelativeMap.continuous_of_uncurry (continuous_subtypeVal.comp hF)).subtype_mk _⟩,
       fun f => Subtype.ext (RelativeMap.ext fun s => ?_),
       fun f => Subtype.ext (RelativeMap.ext fun s => ?_)⟩⟩⟩
-  · change (F 0 f s : G) = f.1 s
+  · change (F 0 f s : G) = f.val s
     simp [F, (beginning s).1, (beginning s).2]
   · change (F 1 f s : G) = F 1 e s
     rcases finish s with h | h | h <;> simp [F, h]

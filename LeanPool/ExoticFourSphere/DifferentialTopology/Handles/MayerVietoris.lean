@@ -29,7 +29,7 @@ lemma lift_kernel_class_to_overlap {f : X → Y} (i : IsEmbedding f) {B : Set Y}
     {x : reducedH₂ X} (r : inducedMapH₂ f x = 0) :
     ∃ y, inducedMapH₂ (Subtype.val : (f ⁻¹' B) → X) y = x := by
  let q : C(X, Y) := ⟨f, i.continuous⟩
- rw [inducedMapH₂_act continuous_subtype_val]
+ rw [inducedMapH₂_act continuous_subtypeVal]
  apply ((pair_seq _).exact_middle (k := ℤ) x).mp
  apply (excision q i (k := ℤ) w 3).injective
  rw [map_zero,←LinearMap.comp_apply,←Hom.homologyMap_comp]

@@ -189,7 +189,7 @@ open Classical in
 theorem avg_pi {n M : ℕ} (hM : 0 < M) (j : Fin n) (G : Fin M → ℝ) :
     (∑ φ : Fin n → Fin M, G (φ j)) / (M : ℝ) ^ n = (∑ x, G x) / M := by
   classical
-  obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by have := j.2; omega⟩
+  obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by have := j.isLt; omega⟩
   have hc : Fintype.card {i : Fin (n' + 1) // i ≠ j} = n' := by simp
   have h1 : ∑ φ : Fin (n' + 1) → Fin M, G (φ j) = (∑ x, G x) * (M : ℝ) ^ n' := by
     calc ∑ φ : Fin (n' + 1) → Fin M, G (φ j)

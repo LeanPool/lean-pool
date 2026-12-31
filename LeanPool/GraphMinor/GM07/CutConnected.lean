@@ -61,7 +61,7 @@ theorem isPreconnected_sdiff_line (hS : IsSurface S) {X : Set S} (hXo : IsOpen X
   obtain ⟨A, hA, hA0, hAf, hfA, -⟩ := exists_tail hc ht0 ht1
   have hne0 : ∀ s', t < s' → s' ≠ 0 := fun s' h h0 => by
     rw [h0] at h
-    exact absurd (show t.1 < 0 from h) (not_lt.mpr t.2.1)
+    exact absurd (show t.val < 0 from h) (not_lt.mpr t.property.1)
   have ht00 : t ≠ 0 := fun h => by
     rw [h] at ht0
     simp at ht0
@@ -212,14 +212,15 @@ theorem isPreconnected_sdiff_growth (hS : IsSurface S) {B : Set S} {l : List (Se
       refine ih X (hb.trans subset_union_left) hXo hXc ?_ (hlines' hl)
       exact disjoint_union_right.mpr ⟨hXB, h1.symm⟩
     · obtain ⟨f⟩ := hA
-      have hL : IsLineWithEnds A (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
+      have hL : IsLineWithEnds A (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
       have hAc := hL.isCompact.isClosed
-      have hc : IsArcMap fun t => (f t).1 := ⟨by fun_prop, fun x y h => f.injective (Subtype.ext h)⟩
-      have hr : range (fun t => (f t).1) = A := by
+      have hc : IsArcMap fun t => (f t).val := ⟨by fun_prop,
+          fun x y h => f.injective (Subtype.ext h)⟩
+      have hr : range (fun t => (f t).val) = A := by
         ext z
-        exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩⟩
-      have hAX : ∀ t, (f t).1 ∈ X := fun t => (h1 (f t).2).resolve_right fun h => by
-        have : (f t).1 ∈ A ∩ B := ⟨(f t).2, h⟩
+        exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩⟩
+      have hAX : ∀ t, (f t).val ∈ X := fun t => (h1 (f t).property).resolve_right fun h => by
+        have : (f t).val ∈ A ∩ B := ⟨(f t).property, h⟩
         rw [hd] at this
         exact this
       have h2 := isPreconnected_sdiff_free hS hXo hXc (hXB.mono_right hb) hc hAX
@@ -236,21 +237,22 @@ theorem isPreconnected_sdiff_growth (hS : IsSurface S) {B : Set S} {l : List (Se
     · obtain ⟨f, h0, h2⟩ := hA
       have hL : IsLineWithEnds A p q := ⟨f, h0, h2⟩
       have hAc := hL.isCompact.isClosed
-      have hc : IsArcMap fun t => (f t).1 := ⟨by fun_prop, fun x y h => f.injective (Subtype.ext h)⟩
-      have hr : range (fun t => (f t).1) = A := by
+      have hc : IsArcMap fun t => (f t).val := ⟨by fun_prop,
+          fun x y h => f.injective (Subtype.ext h)⟩
+      have hr : range (fun t => (f t).val) = A := by
         ext z
-        exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩⟩
-      have hoffB : ∀ s, s ≠ 0 → (f s).1 ∉ B := fun s hs h => by
-        have h3 : (f s).1 ∈ A ∩ B := ⟨(f s).2, h⟩
+        exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩⟩
+      have hoffB : ∀ s, s ≠ 0 → (f s).val ∉ B := fun s hs h => by
+        have h3 : (f s).val ∈ A ∩ B := ⟨(f s).property, h⟩
         rw [hd] at h3
-        have h4 : (f s).1 = (f 0).1 := h3.trans h0.symm
+        have h4 : (f s).val = (f 0).val := h3.trans h0.symm
         exact hs (f.injective (Subtype.ext h4))
-      have hpB : (f 0).1 ∈ B := by
+      have hpB : (f 0).val ∈ B := by
         have : p ∈ A ∩ B := by rw [hd]; rfl
         rw [h0]
         exact this.2
       have h3 := isPreconnected_sdiff_line hS hXo hXc hc (fun h => disjoint_left.mp hXB h hpB)
-        (fun s hs => (h1 (f s).2).resolve_right (hoffB s hs)) fun s hs h => hoffB s hs (hb h)
+        (fun s hs => (h1 (f s).property).resolve_right (hoffB s hs)) fun s hs h => hoffB s hs (hb h)
       rw [hr] at h3
       rw [hset]
       refine ih (X \ A) (hb.trans subset_union_left) (hXo.sdiff hAc) h3 ?_ (hlines hAc hl)
@@ -274,9 +276,9 @@ theorem IsGrowth.isLine {B : Set S} {l : List (Set S)} {k : ℕ} (h : IsGrowth B
 
 theorem IsLine.isPreconnected {A : Set S} (h : IsLine A) : IsPreconnected A := by
   obtain ⟨f⟩ := h
-  have hr : A = range fun t => (f t).1 := by
+  have hr : A = range fun t => (f t).val := by
     ext z
-    exact ⟨fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (f t).2⟩
+    exact ⟨fun hz => ⟨f.symm ⟨z, hz⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (f t).property⟩
   rw [hr]
   exact isPreconnected_range (by fun_prop)
 

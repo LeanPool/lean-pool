@@ -174,9 +174,9 @@ def ModuliDictionary (p : ℕ) [NeZero p] (data : ModularPolynomialData p) : Pro
       ∀ r : RootsAt data E.j, ∃ S : Finset (H × H),
         E.IsOddVeluSet S ∧
         (∀ P ∈ S, ∃ h : E.toAffine.Nonsingular P.1 P.2,
-          WeierstrassCurve.Affine.Point.some P.1 P.2 h ∈ (e r).1) ∧
+          WeierstrassCurve.Affine.Point.some P.1 P.2 h ∈ (e r).val) ∧
         ∃ hQ : (E.veluQuotient S).IsElliptic,
-          @WeierstrassCurve.j H _ (E.veluQuotient S) hQ = r.1}
+          @WeierstrassCurve.j H _ (E.veluQuotient S) hQ = r.val}
 
 end ModularCurve.TatePoint
 

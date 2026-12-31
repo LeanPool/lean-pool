@@ -33,7 +33,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝒯 : RegularityStructure 
 /-- Every `Γ_{xy}` preserves `TBar`. -/
 theorem gammaMap_mem_subspace (M : Model 𝒯 parabolicSemigroup) (x y : ParabolicSpace)
     {p : ι → ℝ} (hp : p ∈ P.subspace) : M.gammaMap x y p ∈ P.subspace :=
-  fun i hi => P.invariant (M.gamma x y).1 (M.gamma x y).2 p hp i hi
+  fun i hi => P.invariant (M.gamma x y).val (M.gamma x y).property p hp i hi
 
 /-- Polynomial-compatible models have the same `Γ` on `TBar`. -/
 theorem gammaMap_eq_of_mem_subspace (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsPolyCompatible P)

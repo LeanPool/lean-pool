@@ -40,7 +40,7 @@ variable [NormedAddCommGroup H₂] [InnerProductSpace ℝ H₂] [CompleteSpace H
 /-- **Spectral projection of `S*S` (over `ℝ`).** The real analogue of
 `exists_spectral_projection_complex`, obtained by complexifying and restricting the conjugation-
 invariant complex projection. -/
-theorem exists_spectral_projection_real [Nontrivial H₁]
+theorem exists_spectral_projection_real
     (S : H₁ →L[ℝ] H₂) {c : ℝ} (hc0 : 0 ≤ c) :
     ∃ E : H₁ →L[ℝ] H₁,
       (∀ x : H₁, c * ‖E x‖ ≤ ‖S (E x)‖) ∧ ‖S.comp (1 - E)‖ ≤ c ∧

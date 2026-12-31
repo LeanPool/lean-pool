@@ -123,7 +123,7 @@ private theorem node_bounds (π : AntipodalPairs X 5) :
   induction π using Quotient.inductionOn with
   | h G =>
     obtain ⟨hv0, hv3, hu0, he0, hg0, -, -, hb, hr, hp, hvu, hz, h1, h2, -, h3⟩ :=
-      hc.sixteen_twenty_facet hX hfull h5 h16 h64 hA hpyr G.2
+      hc.sixteen_twenty_facet hX hfull h5 h16 h64 hA hpyr G.property
     obtain ⟨n1, n2, n3, n4⟩ := node_arith hv0 hv3 hu0 he0 hg0 hb hr hp hvu
       (fun h ↦ ⟨(hz h).1, (hz h).2.1⟩) (fun h ↦ ⟨(h1 h).1, (h1 h).2.1, (h1 h).2.2.2⟩)
       (fun h ↦ ⟨(h2 h).1, (h2 h).2.2.2⟩) h3
@@ -232,10 +232,10 @@ private theorem exists_isFullFacet
   induction π using Quotient.inductionOn with
   | h G =>
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hfF, -⟩ :=
-      hc.sixteen_twenty_facet hX hfull h5 h16 h64 hA hpyr G.2
+      hc.sixteen_twenty_facet hX hfull h5 h16 h64 hA hpyr G.property
     change 2 < vertexSurplus _ at hπ
     change vertexSurplus _ ≤ 3 at hv3
-    exact ⟨G.1, hfF.1 (by omega)⟩
+    exact ⟨G.val, hfF.1 (by omega)⟩
 
 /-- **Tight sum (3)**: if `S + σ = p + H + G_X`, every full facet has `g ≥ e - 2 ≥ 1`, hence
 `κ ≥ 3 g > 0`. -/

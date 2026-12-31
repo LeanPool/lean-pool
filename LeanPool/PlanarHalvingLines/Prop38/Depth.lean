@@ -111,18 +111,18 @@ theorem depth_holds : DepthStmt := by
     rw [Rectangles.Tree.mem_node] at ha hb'
     have hab : (Proc.treeOf hH l g).cell ND a = (Proc.treeOf hH l g).cell ND b :=
       ha.trans hb'.symm
-    have h1 : ⌊(2 : ℝ) ^ ND * (π.x a.1 - π.rootX l (π.hist l g)) / rootW (π.hist l g)⌋ =
-        ⌊(2 : ℝ) ^ ND * (π.x b.1 - π.rootX l (π.hist l g)) / rootW (π.hist l g)⌋ :=
+    have h1 : ⌊(2 : ℝ) ^ ND * (π.x a.val - π.rootX l (π.hist l g)) / rootW (π.hist l g)⌋ =
+        ⌊(2 : ℝ) ^ ND * (π.x b.val - π.rootX l (π.hist l g)) / rootW (π.hist l g)⌋ :=
       congrArg Prod.fst hab
     have h2 := Int.abs_sub_lt_one_of_floor_eq_floor h1
-    have e : (2 : ℝ) ^ ND * (π.x a.1 - π.rootX l (π.hist l g)) / rootW (π.hist l g) -
-        (2 : ℝ) ^ ND * (π.x b.1 - π.rootX l (π.hist l g)) / rootW (π.hist l g) =
-        (2 : ℝ) ^ ND * (π.x a.1 - π.x b.1) / rootW (π.hist l g) := by ring
+    have e : (2 : ℝ) ^ ND * (π.x a.val - π.rootX l (π.hist l g)) / rootW (π.hist l g) -
+        (2 : ℝ) ^ ND * (π.x b.val - π.rootX l (π.hist l g)) / rootW (π.hist l g) =
+        (2 : ℝ) ^ ND * (π.x a.val - π.x b.val) / rootW (π.hist l g) := by ring
     rw [e, abs_div, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 ^ ND), abs_of_pos hw,
       div_lt_one hw, hW] at h2
     by_contra hne
-    have hne' : a.1 ≠ b.1 := fun h => hne (Subtype.ext h)
-    have h3 := hND a.1 b.1 hne'
+    have hne' : a.val ≠ b.val := fun h => hne (Subtype.ext h)
+    have h3 := hND a.val b.val hne'
     rw [← hx] at h3
     linarith
   unfold Proc.leafDepth

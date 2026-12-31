@@ -71,7 +71,7 @@ theorem exists_nonmeagre_of_gap_and_coincidence
   let endOf (f : ℕ → ℕ) (n : ℕ) := wordEnd n (decode (f n))
   let bitsOf (f : ℕ → ℕ) (n i : ℕ) := wordValue n (decode (f n)) i
   choose paste hpaste using fun (t : B) (f : F) =>
-    exists_pasted_blocks t (hB.1 t t.2) (endOf f) (bitsOf f)
+    exists_pasted_blocks t (hB.1 t t.property) (endOf f) (bitsOf f)
   let Y : Set (ℕ → Bool) := Set.range (fun p : B × F => paste p.1 p.2)
   refine ⟨Y, ?_, ?_⟩
   · intro hY

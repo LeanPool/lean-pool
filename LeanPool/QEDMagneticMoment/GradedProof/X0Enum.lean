@@ -68,11 +68,11 @@ theorem gauges5 : ∀ t : Fin 5, gauges 5 t = .gauge := fun _ => rfl
 
 /-- Relabelling keeps every fermion field on the cycle of the external field. -/
 theorem cycle_relabel (ρ : Equiv.Perm (Fin 5)) {C : Contraction 1 1 (gauges 5)}
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) :
-    ∀ x, Equiv.Perm.SameCycle (relabel ρ C).1.1 x (.inl 0) := by
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) :
+    ∀ x, Equiv.Perm.SameCycle (relabel ρ C).val.1 x (.inl 0) := by
   intro x
   have h := (hcyc (((extF ρ : Equiv.Perm _))⁻¹ x)).conj (g := (extF ρ : Equiv.Perm _))
-  have he : (relabel ρ C).1.1 = (extF ρ : Equiv.Perm _) * C.1.1 * (extF ρ : Equiv.Perm _)⁻¹ :=
+  have he : (relabel ρ C).val.1 = (extF ρ : Equiv.Perm _) * C.val.1 * (extF ρ : Equiv.Perm _)⁻¹ :=
     Equiv.ext fun _ => rfl
   rw [he]
   simpa using h
@@ -105,7 +105,7 @@ theorem jointEnergyFirstIntegrable_relabel' (P : Params) {N nf nA : ℕ} (π : E
 /-- (T₉′) at T1 for a normal-form contraction passing the tests. -/
 theorem jointEnergyFirstIntegrable_std (P : Params) (hε : 0 < P.ε) {C : Contraction 1 1 (gauges 5)}
     (hC : C ∈ withSigma sigma0) (hcrit : EdgeCrit (lineData C)) (hsize : EdgeSize (lineData C))
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin 1 → Fin 4 → ℝ) (αOut βIn μ : Fin 1 → Fin 4) :
     QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C) fun ℓ =>
       (((2 * Real.pi) ^ (4 * loopCount C) : ℝ) : ℂ)⁻¹ *
@@ -122,15 +122,15 @@ holds unless the contraction is a relabelling of a member of `sixList`. -/
 theorem jointEnergyFirstIntegrable_open_or_six (P : Params) {F : Type} [Fintype F]
     [DecidableEq F] (Φ : Lepton.Flavors F) (D : QED.Graded.Counterterms F) (hε : 0 < P.ε)
     (C : Contraction 1 1 (gauges 5)) (hA : ExternalsAttached C) (hV : VerticesConnected C)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (pOut pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin 1 → Fin 4 → ℝ) (hmom : pOut 0 = pIn 0 + kIn 0) (αOut βIn μ : Fin 1 → Fin 4) :
     (QED.TwoLoop.jointEnergyFirstIntegrable (loopCount C) fun ℓ =>
       (((2 * Real.pi) ^ (4 * loopCount C) : ℝ) : ℂ)⁻¹ *
         QED.Graded.regulatedAmplitude P Φ D C 0 pIn kIn (lineMomentum₂ C pOut pIn kIn ℓ) αOut βIn
           μ) ∨ ∃ ρ : Equiv.Perm (Fin 5), relabel ρ C ∈ sixList := by
-  obtain ⟨ρ, hρ⟩ := exists_std C.1.1
+  obtain ⟨ρ, hρ⟩ := exists_std C.val.1
   have hcyc' := cycle_relabel ρ hcyc
-  have hσ : (relabel ρ C).1.1 = sigma0 := eq_sigma0_of_mem_stdList _ hρ hcyc'
+  have hσ : (relabel ρ C).val.1 = sigma0 := eq_sigma0_of_mem_stdList _ hρ hcyc'
   have hmem : relabel ρ C ∈ withSigma sigma0 := hσ ▸ mem_withSigma (relabel ρ C)
   rcases withSigma0_classify _ hmem with ⟨hcrit, hsize⟩ | hsix
   · left

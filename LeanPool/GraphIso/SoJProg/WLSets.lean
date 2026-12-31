@@ -189,7 +189,7 @@ theorem cohOn_eq_wlA {m : ℕ} {ps : List ℕ} {cs : List (List ℕ)} (hps : ∀
     · rfl
     · rfl
     · omega
-  · exact absurd ⟨(sqAt m ps cs hps i).2, (sqAt m ps cs hps j).2⟩ hh
+  · exact absurd ⟨(sqAt m ps cs hps i).property, (sqAt m ps cs hps j).property⟩ hh
 
 /-! ### The initial colouring `code A Y` on codes -/
 

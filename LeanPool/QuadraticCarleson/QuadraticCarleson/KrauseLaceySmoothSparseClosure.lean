@@ -51,13 +51,13 @@ private theorem locallyIntegrable_finiteRadiusSmoothHighPassMaxTestOperator
   classical
   have hmeas (ε : densePositiveRadii) : Measurable
       (fun x ↦ smoothQuadraticHighPass lam
-        (dyadicCeilRadius ε.1.1 ε.1.2) f x) := by
+        (dyadicCeilRadius ε.val.val ε.val.property) f x) := by
     unfold smoothQuadraticHighPass
     have hk := (measurable_smoothQuadraticHighPassKernel lam
-      (dyadicCeilRadius ε.1.1 ε.1.2)).comp
+      (dyadicCeilRadius ε.val.val ε.val.property)).comp
         (measurable_fst.sub measurable_snd)
     have hj : StronglyMeasurable (fun z : ℝ × ℝ ↦
-        smoothQuadraticHighPassKernel lam (dyadicCeilRadius ε.1.1 ε.1.2)
+        smoothQuadraticHighPassKernel lam (dyadicCeilRadius ε.val.val ε.val.property)
           (z.1 - z.2) * f z.2) :=
       (hk.mul (f.measurable_toFun.comp measurable_snd)).stronglyMeasurable
     exact hj.integral_prod_right'.measurable
@@ -73,7 +73,7 @@ private theorem locallyIntegrable_finiteRadiusSmoothHighPassMaxTestOperator
   intro K hK
   change IntegrableOn (fun x ↦
     ((finiteRadiusSmoothHighPassMaxNNNorm lam s f x : ℝ) : ℂ)) K volume
-  let C : ℝ := ∑ ε ∈ s, (2 / dyadicCeilRadius ε.1.1 ε.1.2) * ∫ y, ‖f y‖
+  let C : ℝ := ∑ ε ∈ s, (2 / dyadicCeilRadius ε.val.val ε.val.property) * ∫ y, ‖f y‖
   refine IntegrableOn.of_bound hK.measure_lt_top
     ((Complex.measurable_ofReal.comp hmax).aestronglyMeasurable.restrict) C ?_
   filter_upwards with x
@@ -81,26 +81,26 @@ private theorem locallyIntegrable_finiteRadiusSmoothHighPassMaxTestOperator
   rw [abs_of_nonneg (NNReal.coe_nonneg _)]
   unfold finiteRadiusSmoothHighPassMaxNNNorm
   change (↑(s.sup fun ε ↦ ‖smoothQuadraticHighPass lam
-    (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊) : ℝ) ≤ _
+    (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊) : ℝ) ≤ _
   have hsup :
       (s.sup fun ε ↦ ‖smoothQuadraticHighPass lam
-        (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊) ≤
+        (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊) ≤
         ∑ ε ∈ s, ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊ := by
+          (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊ := by
     apply Finset.sup_le
     intro ε hεs
     exact Finset.single_le_sum
       (fun δ _ ↦ (bot_le : (0 : NNReal) ≤
         ‖smoothQuadraticHighPass lam
-          (dyadicCeilRadius δ.1.1 δ.1.2) f x‖₊)) hεs
+          (dyadicCeilRadius δ.val.val δ.val.property) f x‖₊)) hεs
   calc
     _ ≤ ∑ ε ∈ s, ‖smoothQuadraticHighPass lam
-        (dyadicCeilRadius ε.1.1 ε.1.2) f x‖ := by
+        (dyadicCeilRadius ε.val.val ε.val.property) f x‖ := by
       have hcoe :
           (↑(s.sup fun ε ↦ ‖smoothQuadraticHighPass lam
-            (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊) : ℝ) ≤
+            (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊) : ℝ) ≤
             ↑(∑ ε ∈ s, ‖smoothQuadraticHighPass lam
-              (dyadicCeilRadius ε.1.1 ε.1.2) f x‖₊) :=
+              (dyadicCeilRadius ε.val.val ε.val.property) f x‖₊) :=
         NNReal.coe_le_coe.mpr hsup
       rw [NNReal.coe_sum] at hcoe
       exact hcoe
@@ -108,7 +108,7 @@ private theorem locallyIntegrable_finiteRadiusSmoothHighPassMaxTestOperator
       apply Finset.sum_le_sum
       intro ε hε
       have hi : Integrable (fun y ↦ smoothQuadraticHighPassKernel lam
-          (dyadicCeilRadius ε.1.1 ε.1.2) (x - y) * f y) := by
+          (dyadicCeilRadius ε.val.val ε.val.property) (x - y) * f y) := by
         exact integrable_kernel_mul_l0 f x
           (measurable_smoothQuadraticHighPassKernel _ _)
           (fun t ↦ smoothQuadraticHighPassKernel_norm_le lam
@@ -116,17 +116,17 @@ private theorem locallyIntegrable_finiteRadiusSmoothHighPassMaxTestOperator
       rw [smoothQuadraticHighPass]
       calc
         ‖∫ y, smoothQuadraticHighPassKernel lam
-            (dyadicCeilRadius ε.1.1 ε.1.2) (x - y) * f y‖ ≤
+            (dyadicCeilRadius ε.val.val ε.val.property) (x - y) * f y‖ ≤
             ∫ y, ‖smoothQuadraticHighPassKernel lam
-              (dyadicCeilRadius ε.1.1 ε.1.2) (x - y) * f y‖ :=
+              (dyadicCeilRadius ε.val.val ε.val.property) (x - y) * f y‖ :=
           norm_integral_le_integral_norm _
-        _ ≤ (2 / dyadicCeilRadius ε.1.1 ε.1.2) * ∫ y, ‖f y‖ := by
+        _ ≤ (2 / dyadicCeilRadius ε.val.val ε.val.property) * ∫ y, ‖f y‖ := by
           calc
-            _ ≤ ∫ y, (2 / dyadicCeilRadius ε.1.1 ε.1.2) * ‖f y‖ := by
+            _ ≤ ∫ y, (2 / dyadicCeilRadius ε.val.val ε.val.property) * ‖f y‖ := by
               apply integral_mono hi.norm (f.integrable.norm.const_mul _)
               intro y
               change ‖smoothQuadraticHighPassKernel lam
-                (dyadicCeilRadius ε.1.1 ε.1.2) (x - y) * f y‖ ≤ _
+                (dyadicCeilRadius ε.val.val ε.val.property) (x - y) * f y‖ ≤ _
               rw [norm_mul]
               exact mul_le_mul_of_nonneg_right
                 (smoothQuadraticHighPassKernel_norm_le lam (dyadicCeilRadius_pos _ _))

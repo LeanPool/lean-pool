@@ -196,7 +196,7 @@ private theorem ae_field_transform {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (
     have hpos := (X4_mem_Hp.mp hym).2
     refine ⟨Ψ y, hy, |J.det|, abs_nonneg _, (X3_abs_det_le hj).trans hdet,
       hd.trans (mul_le_mul_of_nonneg_right hdet (abs_nonneg _)),
-      K.toLin', K.transpose.toLin', ?_, ?_, ?_, ?_, ?_⟩
+      K.mulVecLin, K.transpose.mulVecLin, ?_, ?_, ?_, ?_, ?_⟩
     · exact fun z => (hk z).trans (mul_le_mul_of_nonneg_right hℓL (len_nonneg _))
     · exact fun z => (X3_len_transpose_le L.coe_nonneg hk z).trans
         (mul_le_mul_of_nonneg_right hℓL (len_nonneg _))
@@ -204,13 +204,13 @@ private theorem ae_field_transform {k : ℕ} {Ω : TopologicalSpace.Opens (Fin (
       have he : J.transpose.mulVec (K.transpose.mulVec z) = z := by
         rw [Matrix.mulVec_mulVec, ← Matrix.transpose_mul, hKJ, Matrix.transpose_one,
             Matrix.one_mulVec]
-      simpa only [Matrix.toLin'_apply, he] using (X3_len_transpose_le L.coe_nonneg hj
+      simpa only [Matrix.mulVecLin_apply, he] using (X3_len_transpose_le L.coe_nonneg hj
         (K.transpose.mulVec z)).trans (mul_le_mul_of_nonneg_right hℓL (len_nonneg _))
     · intro a z
       change ((K *ᵥ a) ⬝ᵥ z) = a ⬝ᵥ (Kᵀ *ᵥ z)
       rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.transpose_transpose]
     · intro B z
-      simp only [foldField, ite_eq_left hpos, Matrix.toLin'_apply, ← hK, J]
+      simp only [foldField, ite_eq_left hpos, Matrix.mulVecLin_apply, ← hK, J]
   refine ⟨upper, upper.mono fun y hy => ?_⟩
   obtain ⟨x, hx, d, hd, hdℓ, hdInv, S, T, hS, hT, hTi, hST, hB⟩ := hy
   let R := (x4ReflL k).toLinearMap

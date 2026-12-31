@@ -369,7 +369,7 @@ theorem scatteredSpace_iff :
   refine ⟨fun _ ↦ ScatteredSpace.of_injective inl_injective continuous_inl,
     fun hS ↦ ⟨fun S hpp ↦ ?_⟩⟩
   by_contra hne
-  obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.1 hne
   by_cases hX : (inl ⁻¹' S).Nonempty
   · obtain ⟨x, hxS, U, hU, hUiso⟩ := ScatteredSpace.exists_isolated hX
     obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.1 hU
@@ -654,7 +654,7 @@ instance locallyArcConnectedSpace [LocallyArcConnectedSpace X] [ArcConnectedSpac
     obtain ⟨q, hq⟩ := hVarc.exists_injective_path ⟨xa, hxaV⟩ ⟨xb, hxbV⟩ hxne
     refine ⟨{ toFun := fun t ↦ ⟨inl (q t).val, ⟨(q t).val, (q t).property, rfl⟩⟩
               continuous_toFun :=
-                (continuous_inl.comp (continuous_subtype_val.comp q.continuous)).subtype_mk _
+                (continuous_inl.comp (continuous_subtypeVal.comp q.continuous)).subtype_mk _
               source' := Subtype.ext (by simpa [q.source] using hxa)
               target' := Subtype.ext (by simpa [q.target] using hxb) },
       fun _ _ h ↦ hq (Subtype.ext (inl_injective (congrArg Subtype.val h)))⟩
@@ -681,10 +681,10 @@ theorem not_locallyArcConnectedSpace_of_not (h : ¬LocallyArcConnectedSpace X) :
           exact z.property⟩
         left_inv := fun y ↦ Subtype.ext (inl_injective (hWU y.property).choose_spec.2)
         right_inv := fun z ↦ Subtype.ext (hWU z.property).choose_spec.2
-        continuous_toFun := (continuous_inl.comp continuous_subtype_val).subtype_mk _
+        continuous_toFun := (continuous_inl.comp continuous_subtypeVal).subtype_mk _
         continuous_invFun := by
           rw [continuous_induced_rng, isOpenEmbedding_inl.isInducing.continuous_iff]
-          convert continuous_subtype_val using 1
+          convert continuous_subtypeVal using 1
           ext z
           exact (hWU z.property).choose_spec.2 }
     exact (Homeomorph.arcConnectedSpace_iff e).2 hWarc
@@ -708,7 +708,7 @@ private theorem exists_injective_continuous_unitInterval_of_arcConnectedSpace
     ⟨t.val * ε, mul_nonneg t.property.1 hεpos.le,
       (mul_le_mul_of_nonneg_right t.property.2 hεpos.le).trans (by simpa using hεle1)⟩
   have hscale_cont : Continuous scale :=
-    (continuous_subtype_val.mul continuous_const).subtype_mk _
+    (continuous_subtypeVal.mul continuous_const).subtype_mk _
   have hscale_inj : Function.Injective scale := fun t₁ t₂ h ↦ by
     have hv : t₁.val * ε = t₂.val * ε := congrArg Subtype.val h
     exact Subtype.ext (mul_right_cancel₀ hεpos.ne' hv)

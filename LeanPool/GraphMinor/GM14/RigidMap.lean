@@ -137,17 +137,17 @@ omit [T2Space X] in
 theorem PH.oArc_image (h : PH A B f f') {L : Set X} (hL : L ⊆ A) (hl : IsOArc L) :
     IsOArc (f '' L) := by
   obtain ⟨g⟩ := hl
-  let e : Circle → Y := fun t => f (g t).1
+  let e : Circle → Y := fun t => f (g t).val
   have hec : Continuous e :=
-    (h.2.2.2.2.1.mono hL).comp_continuous (continuous_subtype_val.comp g.continuous) fun t =>
-      (g t).2
+    (h.2.2.2.2.1.mono hL).comp_continuous (continuous_subtypeVal.comp g.continuous) fun t =>
+      (g t).property
   have hei : Function.Injective e := fun x y he =>
-    g.injective (Subtype.ext (h.injOn (hL (g x).2) (hL (g y).2) he))
+    g.injective (Subtype.ext (h.injOn (hL (g x).property) (hL (g y).property) he))
   have hr : range e = f '' L := by
     ext y
     constructor
     · rintro ⟨t, rfl⟩
-      exact ⟨_, (g t).2, rfl⟩
+      exact ⟨_, (g t).property, rfl⟩
     · rintro ⟨z, hz, rfl⟩
       exact ⟨g.symm ⟨z, hz⟩, by simp [e]⟩
   have hem := hec.isClosedEmbedding hei
@@ -160,19 +160,19 @@ theorem PH.disc_image (h : PH A B f f') {D : Set X} (hD : D ⊆ A) (hd : IsClose
   obtain ⟨g⟩ := hd
   have hr := h.restrict' hD
   let e : D ≃ₜ (f '' D) :=
-    { toFun := fun z => ⟨f z.1, mem_image_of_mem f z.2⟩
-      invFun := fun y => ⟨f' y.1, by
+    { toFun := fun z => ⟨f z.val, mem_image_of_mem f z.property⟩
+      invFun := fun y => ⟨f' y.val, by
         obtain ⟨_, ⟨z, hz, rfl⟩⟩ := y
         simpa [h.left (hD hz)] using hz⟩
-      left_inv := fun z => Subtype.ext (h.left (hD z.2))
-      right_inv := fun y => Subtype.ext (h.right (h.image_sub hD y.2))
+      left_inv := fun z => Subtype.ext (h.left (hD z.property))
+      right_inv := fun y => Subtype.ext (h.right (h.image_sub hD y.property))
       continuous_toFun := by
         refine Continuous.subtype_mk ?_ _
-        exact (h.2.2.2.2.1.mono hD).comp_continuous continuous_subtype_val fun z => z.2
+        exact (h.2.2.2.2.1.mono hD).comp_continuous continuous_subtypeVal fun z => z.property
       continuous_invFun := by
         refine Continuous.subtype_mk ?_ _
-        exact (h.2.2.2.2.2.mono (h.image_sub hD)).comp_continuous continuous_subtype_val
-          fun z => z.2 }
+        exact (h.2.2.2.2.2.mono (h.image_sub hD)).comp_continuous continuous_subtypeVal
+          fun z => z.property }
   exact ⟨g.trans e⟩
 
 section Map
@@ -252,13 +252,13 @@ theorem image_injOn_E {E : Set (Set X)} (hE : ∀ e ∈ E, e ⊆ A) : InjOn (ima
 /-- The drawing and its image are isomorphic. -/
 noncomputable def mapIso : Iso H.toGraph (mapD hP hA H hU).toGraph where
   vertexEquiv :=
-    { toFun := fun v => ⟨f v.1, mem_image_of_mem f v.2⟩
-      invFun := fun w => ⟨f' w.1, by
+    { toFun := fun v => ⟨f v.val, mem_image_of_mem f v.property⟩
+      invFun := fun w => ⟨f' w.val, by
         obtain ⟨_, ⟨z, hz, rfl⟩⟩ := w
         have hzH : z ∈ H.V := hz
         change f' (f z) ∈ H.V
         rwa [hP.left (hU (H.V_subset_U hzH))]⟩
-      left_inv := fun v => Subtype.ext (hP.left (hU (H.V_subset_U v.2)))
+      left_inv := fun v => Subtype.ext (hP.left (hU (H.V_subset_U v.property)))
       right_inv := fun w => Subtype.ext (by
         obtain ⟨_, ⟨z, hz, rfl⟩⟩ := w
         have hzH : z ∈ H.V := hz
@@ -271,15 +271,15 @@ noncomputable def mapIso : Iso H.toGraph (mapD hP hA H hU).toGraph where
     have hm' : ∀ {e'}, e' ∈ (mapD hP hA H hU).E → ∃ e ∈ H.E, f '' e = e' := fun he' => by
       rw [mapD_E] at he'
       exact he'
-    { toFun := fun e => ⟨f '' e.1, hm e.2⟩
-      invFun := fun w => ⟨f' '' w.1, by
-        obtain ⟨e, he, heq⟩ := hm' w.2
+    { toFun := fun e => ⟨f '' e.val, hm e.property⟩
+      invFun := fun w => ⟨f' '' w.val, by
+        obtain ⟨e, he, heq⟩ := hm' w.property
         rw [← heq, hP.back (cap_image H hU he)]
         exact he⟩
-      left_inv := fun e => Subtype.ext (hP.back (cap_image H hU e.2))
+      left_inv := fun e => Subtype.ext (hP.back (cap_image H hU e.property))
       right_inv := fun w => Subtype.ext (by
-        obtain ⟨e, he, heq⟩ := hm' w.2
-        change f '' (f' '' w.1) = w.1
+        obtain ⟨e, he, heq⟩ := hm' w.property
+        change f '' (f' '' w.val) = w.val
         rw [← heq, hP.back (cap_image H hU he)]) }
   isLink_iff := by
     rintro ⟨e, he⟩ ⟨x, hx⟩ ⟨y, hy⟩
@@ -305,10 +305,10 @@ noncomputable def mapIso : Iso H.toGraph (mapD hP hA H hU).toGraph where
       · exact hVA hy
 
 theorem mapIso_vertex (v : V(H.toGraph)) :
-    ((mapIso hP hA H hU).vertexEquiv v).1 = f v.1 := rfl
+    ((mapIso hP hA H hU).vertexEquiv v).val = f v.val := rfl
 
 theorem mapIso_edge (e : E(H.toGraph)) :
-    ((mapIso hP hA H hU).edgeEquiv e).1 = f '' e.1 := rfl
+    ((mapIso hP hA H hU).edgeEquiv e).val = f '' e.val := rfl
 
 end Map
 

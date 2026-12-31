@@ -191,9 +191,9 @@ theorem chernoff {N m : ℕ} (hN : 1 ≤ N) (h : 3 * m ≤ N) : (tl N (m + 1) : 
       _ = _ := by ring
   have s3 : (y + 2) ^ N ≤ 3 ^ N * Real.exp (N * (-t + t ^ 2)) := by
     calc (y + 2) ^ N ≤ (3 * Real.exp (-t + t ^ 2)) ^ N := pow_le_pow_left₀ (by positivity) s2 N
-      _ = _ := by rw [mul_pow, ← Real.exp_nat_mul]
+      _ = _ := by rw [mul_pow, ← Real.exp_natCast_mul]
   have s4 : y ^ m = Real.exp (-(3 * t * m)) := by
-    rw [hy, ← Real.exp_nat_mul]
+    rw [hy, ← Real.exp_natCast_mul]
     congr 1
     ring
   have s5 : 3 ^ N * Real.exp (N * (-t + t ^ 2)) = 3 ^ N * Real.exp (-((N - 3 * m) ^ 2 / (4 * N))) *
@@ -269,7 +269,7 @@ theorem runTail : ∀ r < 71, 2 ≤ r → tgo (n0 r - 2) (r - 1) 0 (2 ^ (n0 r - 
 lemma exp_655 : Real.exp (-(131 / 20)) < 36 / 25000 := by
   have h1 := Real.exp_one_gt_d9
   have e1 : Real.exp (131 / 20) = Real.exp 1 ^ 6 * Real.exp (11 / 20) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     norm_num
   have h2 : (1.7289 : ℝ) ≤ Real.exp (11 / 20) := by
     have := Real.sum_le_exp_of_nonneg (x := 11 / 20) (by norm_num) 4

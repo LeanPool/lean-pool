@@ -373,7 +373,7 @@ theorem hereditarilySeparable_countablyTight [h : HereditarilySeparableSpace X] 
   have hsub : A ⊆ closure (Subtype.val '' D) := by
     intro a ha
     have hmem : (⟨a, ha⟩ : A) ∈ closure D := by rw [hDd.closure_eq]; exact mem_univ _
-    exact image_closure_subset_closure_image continuous_subtype_val (mem_image_of_mem _ hmem)
+    exact image_closure_subset_closure_image continuous_subtypeVal (mem_image_of_mem _ hmem)
   exact closure_minimal hsub isClosed_closure hx⟩
 
 /-- Helper for `linearlyOrderable_separable_hereditarilySeparable`: if `S ∩ U` is infinite inside
@@ -822,14 +822,14 @@ theorem hereditarilyParacompact_t2_completelyNormal [h : HereditarilyParacompact
   have : NormalSpace W := inferInstance
   let s' : Set W := Subtype.val ⁻¹' closure s
   let t' : Set W := Subtype.val ⁻¹' closure t
-  have hs'c : IsClosed s' := isClosed_closure.preimage continuous_subtype_val
-  have ht'c : IsClosed t' := isClosed_closure.preimage continuous_subtype_val
+  have hs'c : IsClosed s' := isClosed_closure.preimage continuous_subtypeVal
+  have ht'c : IsClosed t' := isClosed_closure.preimage continuous_subtypeVal
   have hdisj : Disjoint s' t' := by
     rw [disjoint_left]
     intro x hxs hxt
     exact x.property ⟨hxs, hxt⟩
   obtain ⟨U, V, hUo, hVo, hsU, htV, hUV⟩ := normal_separation hs'c ht'c hdisj
-  have hopen : IsOpenMap (Subtype.val : W → X) := hWo.isOpenMap_subtype_val
+  have hopen : IsOpenMap (Subtype.val : W → X) := hWo.isOpenMap_subtypeVal
   have hsU' : 𝓝ˢ s ≤ 𝓟 (Subtype.val '' U) := le_principal_iff.2 <|
     (hopen U hUo).mem_nhdsSet.2 fun x hxs ↦ ⟨⟨x, hsW hxs⟩, hsU (subset_closure hxs), rfl⟩
   have htV' : 𝓝ˢ t ≤ 𝓟 (Subtype.val '' V) := le_principal_iff.2 <|
@@ -1076,7 +1076,7 @@ theorem compact_t2_countable_scattered [CompactSpace X] [T2Space X] [Countable X
   rw [scatteredSpace_iff]
   intro A hA
   by_contra hne
-  have hneA : A.Nonempty := Set.nonempty_iff_ne_empty.2 hne
+  have hneA : A.Nonempty := Set.ne_empty_iff_nonempty.1 hne
   let K : Set X := closure A
   have hKc : IsClosed K := isClosed_closure
   have : CompactSpace K := isCompact_iff_compactSpace.1 hKc.isCompact
@@ -1196,7 +1196,7 @@ theorem compact_t2_scattered_firstCountable_countable [CompactSpace X] [T2Space 
   have hEempty : E = ∅ := by
     by_contra hne
     obtain ⟨x, hxE, U, hU_nhds, hUE⟩ :=
-      (scatteredSpace_iff_exists_isolated.1 inferInstance) E (Set.nonempty_iff_ne_empty.2 hne)
+      (scatteredSpace_iff_exists_isolated.1 inferInstance) E (Set.ne_empty_iff_nonempty.1 hne)
     obtain ⟨K₀, hK₀nhds, hK₀c, hK₀U⟩ := exists_mem_nhds_isClosed_subset hU_nhds
     obtain ⟨V, hVK₀, hVo, hxV⟩ := mem_nhds_iff.1 hK₀nhds
     have hclV : closure V ⊆ U := (closure_minimal hVK₀ hK₀c).trans hK₀U

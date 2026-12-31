@@ -568,13 +568,13 @@ private theorem sum_piFinset_eq_prod_sums_two
       ∏ i, ∑ a ∈ S i, f i a := by
   classical
   let Sub : Fin 2 → Type := fun i => {a : Site // a ∈ S i}
-  let encode : (∀ i, Sub i) → Fin 2 → Site := fun x i => (x i).1
+  let encode : (∀ i, Sub i) → Fin 2 → Site := fun x i => (x i).val
   have himage : Finset.image encode Finset.univ = Fintype.piFinset S := by
     ext x
     simp only [Finset.mem_image, Finset.mem_univ, true_and, Fintype.mem_piFinset]
     constructor
     · rintro ⟨y, rfl⟩ i
-      exact (y i).2
+      exact (y i).property
     · intro hx
       exact ⟨fun i => ⟨x i, hx i⟩, by funext i; rfl⟩
   have hinj : Function.Injective encode := by
@@ -584,11 +584,11 @@ private theorem sum_piFinset_eq_prod_sums_two
     exact congrFun hxy i
   calc
     _ = ∑ x ∈ Finset.image encode Finset.univ, ∏ i, f i (x i) := by rw [← himage]
-    _ = ∑ x : (∀ i, Sub i), ∏ i, f i (x i).1 := by
+    _ = ∑ x : (∀ i, Sub i), ∏ i, f i (x i).val := by
       rw [Finset.sum_image (fun x hx y hy hxy => hinj hxy)]
-    _ = ∏ i, ∑ a : Sub i, f i a.1 := by
+    _ = ∏ i, ∑ a : Sub i, f i a.val := by
       symm
-      exact Fintype.prod_sum (f := fun (i : Fin 2) (a : Sub i) => f i a.1)
+      exact Fintype.prod_sum (f := fun (i : Fin 2) (a : Sub i) => f i a.val)
     _ = ∏ i, ∑ a ∈ S i, f i a := by
       apply Finset.prod_congr rfl
       intro i hi

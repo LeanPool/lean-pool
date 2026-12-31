@@ -40,7 +40,7 @@ theorem exists_exactOrderRootSum_obstruction_of_not_samePuncturedComponent
     (c x : PuncturedMarkoffSurface (ZMod p))
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z)
     (hfour : 4 ∣ (puncturedComponentComplementFinset p c).card)
@@ -58,7 +58,7 @@ theorem exists_exactOrderRootSum_obstruction_of_not_samePuncturedComponent
   have hbadNonempty : bad.Nonempty := ⟨x, hxBad⟩
   let orderMeasure : PuncturedMarkoffSurface (ZMod p) → ℕ := fun w =>
     maximalCoordinateRotationOrder
-      (normalizedPuncturedPointExactOrderComplement w).1
+      (normalizedPuncturedPointExactOrderComplement w).val
   obtain ⟨z, hzBad, hzMax⟩ :=
     Finset.exists_max_image bad orderMeasure hbadNonempty
   let d := orderMeasure z
@@ -71,12 +71,12 @@ theorem exists_exactOrderRootSum_obstruction_of_not_samePuncturedComponent
   have hdPos : 0 < d := by
     have hfirstPos : 0 <
         rotationOrder
-          (normalizedPuncturedPointExactOrderComplement z).1.u1 :=
+          (normalizedPuncturedPointExactOrderComplement z).val.u1 :=
       rotationOrder_pos _
     exact hfirstPos.trans_le <| by
       simpa [d, orderMeasure] using
         rotationOrder_first_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPointExactOrderComplement z).1
+          (normalizedPuncturedPointExactOrderComplement z).val
   have hnotBaseZ : ¬ SameNormalizedComponent
       (normalizedPuncturedPointExactOrderComplement c)
       (normalizedPuncturedPointExactOrderComplement z) := by
@@ -113,14 +113,14 @@ theorem exists_exactOrderRootSum_obstruction_of_not_samePuncturedComponent
     have hwMax := hmax w hwBad
     have hfirst :
         rotationOrder
-            (normalizedPuncturedPointExactOrderComplement w).1.u1 ≤ d :=
+            (normalizedPuncturedPointExactOrderComplement w).val.u1 ≤ d :=
       (rotationOrder_first_le_maximalCoordinateRotationOrder
-        (normalizedPuncturedPointExactOrderComplement w).1).trans hwMax
+        (normalizedPuncturedPointExactOrderComplement w).val).trans hwMax
     have hsecond :
         rotationOrder
-            (normalizedPuncturedPointExactOrderComplement w).1.u2 ≤ d :=
+            (normalizedPuncturedPointExactOrderComplement w).val.u2 ≤ d :=
       (rotationOrder_second_le_maximalCoordinateRotationOrder
-        (normalizedPuncturedPointExactOrderComplement w).1).trans hwMax
+        (normalizedPuncturedPointExactOrderComplement w).val).trans hwMax
     change w ∈
       puncturedMarkoffPointsWithSmallNonparabolicFirstTwoRotationOrders
         p (d + 1)
@@ -169,7 +169,7 @@ theorem exists_exactOrderRootSum_obstruction_of_not_puncturedTransitive
     (c : PuncturedMarkoffSurface (ZMod p))
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z)
     (hfour : 4 ∣ (puncturedComponentComplementFinset p c).card)

@@ -146,8 +146,9 @@ private theorem natCard_facets_eq_card_filter (hX : PolytopeSet X) {σ : Fin 7 �
     [DecidablePred Q] (hPQ : ∀ G : Face X, G.rank = 4 → (P G ↔ Q (labelSet σ G))) :
     Nat.card {G : Face X // G.rank = 4 ∧ P G} = ((facetLabelSets X σ).filter Q).card := by
   rw [← Nat.card_eq_finsetCard]
-  refine Nat.card_congr (Equiv.ofBijective (fun G ↦ ⟨labelSet σ G.1, Finset.mem_filter.2
-    ⟨mem_facetLabelSets.2 ⟨G.1, G.2.1, rfl⟩, (hPQ G.1 G.2.1).1 G.2.2⟩⟩) ⟨fun G G' h ↦ ?_, ?_⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun G ↦ ⟨labelSet σ G.val, Finset.mem_filter.2
+    ⟨mem_facetLabelSets.2 ⟨G.val, G.property.1, rfl⟩,
+        (hPQ G.val G.property.1).1 G.property.2⟩⟩) ⟨fun G G' h ↦ ?_, ?_⟩)
   · exact Subtype.ext (eq_of_labelSet_eq hX hr (congrArg Subtype.val h))
   · rintro ⟨s, hs⟩
     obtain ⟨hsA, hQ⟩ := Finset.mem_filter.1 hs

@@ -250,7 +250,7 @@ lemma addUnitPairs_subset_generatorsProd (l : Finset (g.NT × g.NT))
     simp only [List.pure_def, List.bind_eq_flatMap, Finset.mem_toList, List.flatMap_subtype,
       List.flatMap_singleton', List.flatMap_cons, List.singleton_append, List.foldr_cons] at ih ⊢
     exact Finset.union_subset
-      (collectUnitPairs_subset_generatorsProd _ hlg (Finset.mem_toList.1 d.2)) ih
+      (collectUnitPairs_subset_generatorsProd _ hlg (Finset.mem_toList.1 d.property)) ih
 
 lemma subset_addUnitPairs (l : Finset (g.NT × g.NT)) : l ⊆ (addUnitPairs l) := by
   unfold addUnitPairs
@@ -298,7 +298,7 @@ lemma mem_addUnitPairs_unitPair (l : Finset (g.NT × g.NT)) (hl : ∀ p ∈ l, U
       Finset.mem_union] at hpl
     cases hpl with
     | inl hpdl =>
-      apply collectUnitPairs_unitPair (Finset.mem_toList.1 a.2) _ _ hpdl
+      apply collectUnitPairs_unitPair (Finset.mem_toList.1 a.property) _ _ hpdl
       simp_all
     | inr hpl =>
       simp_all

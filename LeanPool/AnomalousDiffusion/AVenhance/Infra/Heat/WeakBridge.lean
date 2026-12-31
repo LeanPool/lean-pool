@@ -50,15 +50,15 @@ theorem memLp_frozenCellTransfer {f : Vec 2 → ℝ}
   let μS : Measure HeatCell := volume.comap (Subtype.val : HeatCell → Vec 2)
   have hmpSub : MeasurePreserving (Subtype.val : HeatCell → Vec 2) μS
       (volume.restrict (unitCell 2)) := by
-    refine ⟨measurable_subtype_coe, ?_⟩
-    rw [map_comap_subtype_coe (measurableSet_unitCell 2) volume]
-  have hsub : MemLp (fun x : HeatCell => (f x.1 : ℂ)) 2 μS := by
+    refine ⟨measurable_subtypeVal, ?_⟩
+    rw [map_comap_subtypeVal (measurableSet_unitCell 2) volume]
+  have hsub : MemLp (fun x : HeatCell => (f x.val : ℂ)) 2 μS := by
     exact hcell.ofReal.comp_measurePreserving hmpSub
   have hmp := UnitAddTorus.measurePreserving_equivPiIoc
     (fun _ : Fin 2 => (0 : ℝ))
   have hc := hsub.comp_measurePreserving hmp
   have heq : periodicToTorus (fun x => (f x : ℂ)) =
-      (fun y => (fun x : HeatCell => (f x.1 : ℂ))
+      (fun y => (fun x : HeatCell => (f x.val : ℂ))
         (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ)) y)) := by
     funext y
     rfl

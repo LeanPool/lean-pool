@@ -113,32 +113,22 @@ private theorem normalizedChildDistance_le_comparison
 private theorem exists_roundedOneStepAffineExcessConstants_of_comparison
     (d : ℕ) [NeZero d] (geom : RoundedGenerationAnalyticGeometry d)
     (s Ccomparison : ℝ) (hCcomparison : 0 ≤ Ccomparison) :
-    ∃ N : ℕ, 0 < N ∧ ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (a : CoeffSpace d) (abar : Mat d)
+    ∃ N : ℕ, 0 < N ∧ ∃ C : ℝ, 0 ≤ C ∧ ∀ (a : CoeffSpace d) (abar : Mat d)
         (hS : (symmPart abar).PosDef)
         (aRounded : Book.Ch03.CoeffFamily d),
-        (∀ (k : ℤ)
-          (u : H1Function
-            (Book.Ch02.cubeDomain (originCube d k) : Set (Vec d)))
-          (hu : IsWeakSolutionOn
-            (aRounded.coeffOn (originCube d k)).toCoeffField
+        (∀ (k : ℤ) (u : H1Function (Book.Ch02.cubeDomain (originCube d k) : Set (Vec d)))
+          (hu : IsWeakSolutionOn (aRounded.coeffOn (originCube d k)).toCoeffField
             (Book.Ch02.cubeDomain (originCube d k) : Set (Vec d)) u.grad),
-          let W := geom.harmonicReplacementDatum
-            abar hS aRounded k u hu
+          let W := geom.harmonicReplacementDatum abar hS aRounded k u hu
           Book.Ch03.IsConstantCoeffForcedEquation (originCube d k)
               (geom.referenceConstantCoeffMatrix abar hS)
               W.v (0 : Vec d → Vec d) ∧
-            cubeBesovScaleWeight 1 (originCube d k) *
-                cubeLpNorm (originCube d (k - 1)) 2
+            cubeBesovScaleWeight 1 (originCube d k) * cubeLpNorm (originCube d (k - 1)) 2
                   (fun x ↦ u.toFun x - W.v.toFun x) ≤
-              Ccomparison * geom.spatialWeakError a abar hS s k *
-                Book.Ch03.h1EnergyNormOnCube
+              Ccomparison * geom.spatialWeakError a abar hS s k * Book.Ch03.h1EnergyNormOnCube
                   (originCube d k) aRounded u) →
-        ∀ (m : ℤ) (u : Book.Ch03.CubeSolution
-          (originCube d m) aRounded) (k : ℤ) (hkm : k ≤ m),
-          finiteCenteredCubeBestFitErrorAt aRounded m u
-              (k - (N : ℤ)) (by omega) ≤
-            (1 / 8 : ℝ) *
+        ∀ (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded) (k : ℤ) (hkm : k ≤ m),
+          finiteCenteredCubeBestFitErrorAt aRounded m u (k - (N : ℤ)) (by omega) ≤ (1 / 8 : ℝ) *
                 finiteCenteredCubeBestFitErrorAt aRounded m u k hkm +
               C * geom.spatialWeakError a abar hS s k *
                 finiteCenteredCubeSolutionEnergy aRounded m u k := by
@@ -161,8 +151,7 @@ private theorem exists_roundedOneStepAffineExcessConstants_of_comparison
   intro a abar hS aRounded hcomparison m u k hkm
   let uk : Book.Ch03.CubeSolution (originCube d k) aRounded :=
     finiteCubeSolutionRestriction aRounded hkm u
-  have huk : IsWeakSolutionOn
-      (aRounded.coeffOn (originCube d k)).toCoeffField
+  have huk : IsWeakSolutionOn (aRounded.coeffOn (originCube d k)).toCoeffField
       (Book.Ch02.cubeDomain (originCube d k) : Set (Vec d)) uk.toH1.grad :=
     cubeSolution_isWeakSolutionOn uk
   let W := geom.harmonicReplacementDatum abar hS aRounded k uk.toH1 huk
@@ -171,30 +160,24 @@ private theorem exists_roundedOneStepAffineExcessConstants_of_comparison
   let e : Vec d := finiteLipschitzBestSlope aRounded m u k
   let E : ℝ := finiteLipschitzAffineErrorRow aRounded m u k
   let D : ℝ := finiteLipschitzEnergyRow aRounded m u k
-  let H : ℝ := normalizedCubeL2Distance (originCube d (k - 1))
-    uk.toH1.toFun W.v.toFun
-  have hsub₁ : openCubeSet (originCube d (k - 1)) ⊆
-      openCubeSet (originCube d k) :=
+  let H : ℝ := normalizedCubeL2Distance (originCube d (k - 1)) uk.toH1.toFun W.v.toFun
+  have hsub₁ : openCubeSet (originCube d (k - 1)) ⊆ openCubeSet (originCube d k) :=
     openCubeSet_originCube_subset_of_le (by omega)
   let v₁ : H1Function (openCubeSet (originCube d (k - 1))) :=
     W.v.restrict (isOpen_openCubeSet _) hsub₁
-  have hWweak : IsWeakSolutionOn
-      (constantCoeffField (geom.referenceMatrix abar hS))
+  have hWweak : IsWeakSolutionOn (constantCoeffField (geom.referenceMatrix abar hS))
       (openCubeSet (originCube d k)) W.v.grad := by
     simpa only [geom.referenceConstantCoeffMatrix_matrix] using!
       isWeakSolutionOn_of_constantCoeffForcedEquation_zero
         (originCube d k) (geom.referenceConstantCoeffMatrix abar hS) W.v hWeq
-  have hv₁weak : IsWeakSolutionOn
-      (constantCoeffField (geom.referenceMatrix abar hS))
+  have hv₁weak : IsWeakSolutionOn (constantCoeffField (geom.referenceMatrix abar hS))
       (openCubeSet (originCube d (k - 1))) v₁.grad := by
-    simpa only [v₁, H1Function.restrict] using
-      isWeakSolutionOn_mono_roundStep hsub₁ hWweak
+    simpa only [v₁, H1Function.restrict] using isWeakSolutionOn_mono_roundStep hsub₁ hWweak
   obtain ⟨c', e', hdec⟩ := hdecay abar hS (k - 1) v₁ hv₁weak c e
   have hchildScale : k - (N : ℤ) = (k - 1) - (N₀ : ℤ) := by
     dsimp [N]
     omega
-  have hdec' : normalizedAffineCandidateError
-      (originCube d (k - (N : ℤ))) W.v.toFun c' e' ≤
+  have hdec' : normalizedAffineCandidateError (originCube d (k - (N : ℤ))) W.v.toFun c' e' ≤
         theta * normalizedAffineCandidateError
           (originCube d (k - 1)) W.v.toFun c e := by
     rw [hchildScale]
@@ -338,7 +321,7 @@ theorem exists_printOrderRoundedGenerationOneStepAffineExcess
         (aRounded : Book.Ch03.CoeffFamily d),
         (∀ R : TriadicCube d,
           (aRounded.coeffOn R).toCoeffField =
-            (⇑(geom.centeredCoeffSpace abar hS a).1 : CoeffField d)) →
+            (⇑(geom.centeredCoeffSpace abar hS a).val : CoeffField d)) →
         ∀ (m : ℤ) (u : Book.Ch03.CubeSolution
           (originCube d m) aRounded) (k : ℤ) (hkm : k ≤ m),
           finiteCenteredCubeBestFitErrorAt aRounded m u

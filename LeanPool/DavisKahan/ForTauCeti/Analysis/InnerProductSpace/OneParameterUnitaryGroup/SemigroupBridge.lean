@@ -102,9 +102,9 @@ theorem realQuot_eq_smul_genDiffQuot (U : OneParameterUnitaryGroup H) (x : H)
       = Complex.I • genDiffQuot U x t := by
   rw [toSemigroup_realOperator U ht.le, genDiffQuot_apply, smul_smul]
   have hI : Complex.I * (Complex.I * (t : ℂ))⁻¹ = ((1 / t : ℝ) : ℂ) := by
-    field_simp
+    have ht' : (t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht.ne'
     push_cast
-    ring
+    field_simp
   rw [hI]
   exact RCLike.real_smul_eq_coe_smul (K := ℂ) _ _
 

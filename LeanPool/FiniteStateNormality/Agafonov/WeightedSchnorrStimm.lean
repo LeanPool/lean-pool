@@ -42,7 +42,7 @@ theorem exists_rational_weighted_exponential_gain {b : ℕ} (α : LetterDistribu
       rw [hstart]
       linarith
     have he := Real.exp_le_exp.mpr hh
-    rw [Real.exp_log (H.capital_pos hH _ _), mul_comm, Real.exp_nat_mul] at he
+    rw [Real.exp_log (H.capital_pos hH _ _), mul_comm, Real.exp_natCast_mul] at he
     exact he
 
 namespace WeightedGambler

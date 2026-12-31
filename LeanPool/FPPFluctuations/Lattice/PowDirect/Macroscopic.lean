@@ -43,10 +43,10 @@ theorem pow_direct_exists_macroscopic_gap (μ : PtNorm 1)
       (∀ i : ℕ, ‖point (γ.getVert i) - point (γ.getVert j)‖ ≤ B * n) →
       ∀ i : ℕ,
         let v := point (γ.getVert (max i j)) - point (γ.getVert (min i j))
-        μ.1 v - fderiv ℝ (fun w => μ.1 w) (pt2 1 t) v ≤ δ * n := by
+        μ.val v - fderiv ℝ (fun w => μ.val w) (pt2 1 t) v ≤ δ * n := by
   let d := min (1 / (450 * B)) (δ / (192 * A * B))
   let η := δ / (200 * B)
-  let C := μ.1 (pt2 0 1) + 3
+  let C := μ.val (pt2 0 1) + 3
   have hB₀ : 0 < B := zero_lt_one.trans_le hB
   have hd : 0 < d := lt_min (by positivity) (by positivity)
   have hη : 0 < η := by dsimp [η]; positivity
@@ -57,7 +57,7 @@ theorem pow_direct_exists_macroscopic_gap (μ : PtNorm 1)
   intro n K l t ω f k y γ j hn hMn hl hreg ht hpen hnear hbox i
   let x := γ.getVert j
   let S := B * (n : ℝ)
-  let L := fderiv ℝ (fun w => μ.1 w) (pt2 1 t)
+  let L := fderiv ℝ (fun w => μ.val w) (pt2 1 t)
   have hN : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
   have hNS : (n : ℝ) ≤ S := le_mul_of_one_le_left hN hB
   have hs : InStrip 0 n (vtx 0 k) := ⟨le_rfl, Int.natCast_nonneg n⟩
@@ -100,9 +100,9 @@ theorem pow_direct_exists_macroscopic_gap (μ : PtNorm 1)
     have h := congrArg (fun w : Pt 1 => w.fst) ht'
     change (1 : ℝ) = 0 at h
     exact one_ne_zero h
-  have hL : ∀ w, L w ≤ μ.1 w := fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀)
+  have hL : ∀ w, L w ≤ μ.val w := fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀)
   have hf {u v : Vertex 1} (hu : ‖point u - point x‖ ≤ S) (hv : ‖point v - point x‖ ≤ S) :
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ A * d * S :=
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ A * d * S :=
     (hlocal hx hreg hM₂S hlS hu hv).1
   let q := min i j
   let r := max i j

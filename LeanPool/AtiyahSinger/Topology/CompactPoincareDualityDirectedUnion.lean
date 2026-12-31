@@ -44,13 +44,13 @@ theorem isOrientationPreservingOpenEmbedding_openInclusion
       (homologicalOrientationOpenPullback O (ContinuousMap.subtypeVal (V : Set X))
         V.isOpen.isOpenEmbedding_subtypeVal)
       (ContinuousMap.inclusion hUV)
-      (IsOpenEmbedding.inclusion hUV (U.isOpen.preimage continuous_subtype_val)) := by
+      (IsOpenEmbedding.inclusion hUV (U.isOpen.preimage continuous_subtypeVal)) := by
   intro x
   let f := ContinuousMap.inclusion hUV
   let g := ContinuousMap.subtypeVal (V : Set X)
   let h := ContinuousMap.subtypeVal (U : Set X)
   have hf : IsOpenEmbedding f :=
-    IsOpenEmbedding.inclusion hUV (U.isOpen.preimage continuous_subtype_val)
+    IsOpenEmbedding.inclusion hUV (U.isOpen.preimage continuous_subtypeVal)
   have hg : IsOpenEmbedding g := V.isOpen.isOpenEmbedding_subtypeVal
   have hh : IsOpenEmbedding h := U.isOpen.isOpenEmbedding_subtypeVal
   let OX := homologicalOrientationOpenPullback O h hh
@@ -114,7 +114,7 @@ theorem compactPoincareDuality_bijective_of_directedCover
         (compactPoincareDuality (O' i) p q h b) hb
     let g := ContinuousMap.inclusion hij
     have hg : IsOpenEmbedding g :=
-      IsOpenEmbedding.inclusion hij ((U i).isOpen.preimage continuous_subtype_val)
+      IsOpenEmbedding.inclusion hij ((U i).isOpen.preimage continuous_subtypeVal)
     have hz : compactSupportCohomologyOpenExtension ℚ g hg p b = 0 := by
       apply (hU j).1
       rw [map_zero]

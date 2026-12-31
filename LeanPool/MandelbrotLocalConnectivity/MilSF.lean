@@ -196,7 +196,7 @@ lemma exists_idx (ha : a ≠ 0) (hL : Continuous L)
     log_unique (S := Iic S) isPreconnected_Iic ⟨S, self_mem_Iic⟩ (L := fun s =>
       q * L s + log a) (M := fun s => log (a * exp (L s) ^ q)) (by fun_prop)
       (ContinuousOn.clog (by fun_prop) hsl) fun s hs => by
-      rw [exp_add, exp_log ha, exp_log (slitPlane_ne_zero (hsl s hs)), ← exp_nat_mul,
+      rw [exp_add, exp_log ha, exp_log (slitPlane_ne_zero (hsl s hs)), ← exp_natCast_mul,
         mul_comm]
   refine ⟨k, eventually_atBot.2 ⟨S, fun s hs => ?_⟩⟩
   have h1 := congrArg Complex.im (hk s hs)
@@ -474,7 +474,7 @@ theorem Itf.mil_rotation (I : Itf Φ Y R) (S : SatPar c p q z b) : ∃ s : ℕ �
       D.fix (hK θ h) (hK _ (hdbl θ h)) (hL θ h).log.arc (d := p * Real.log 2) fun s => ?_
     rw [(hL _ (hdbl θ h)).log.eq, (hL θ h).log.eq, add_sub_cancel]
     congr 1
-    rw [pr, pr, rayG, rayG, hΦ.iter p _ (W_one θ s), exp_shift, ← exp_nat_mul]
+    rw [pr, pr, rayG, rayG, hΦ.iter p _ (W_one θ s), exp_shift, ← exp_natCast_mul]
     congr 2; push_cast; ring
   · rcases cases_of I.jan I.rays I.boe I.eq I.land c hc z p θ hp D.per ⟨p * q, hn,
       I.period D hl hq h⟩ h with ⟨h3, -⟩ | h3

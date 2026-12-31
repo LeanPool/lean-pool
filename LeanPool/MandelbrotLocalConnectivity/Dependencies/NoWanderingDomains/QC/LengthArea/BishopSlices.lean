@@ -968,7 +968,7 @@ theorem qc_forward_energy_box_horizontal {f : ℂ → ℂ} {K : ℝ} (hf : AxisR
       calc (eVariationOn (fun x : ℝ => π (f ⟨x, y⟩)) (Set.Icc a b)) ^ 2
           ≤ (ENNReal.ofReal (Real.sqrt (2 * K * (b + 1 - (a - 1))
               * deriv (imageAreaProfileY f (a - 1) (b + 1) (s - 1)) y))) ^ 2 :=
-            pow_le_pow_left' hπ3 2
+            pow_le_pow_left hπ3 2
         _ = ENNReal.ofReal (2 * K * (b + 1 - (a - 1))
               * deriv (imageAreaProfileY f (a - 1) (b + 1) (s - 1)) y) := by
             rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _), Real.sq_sqrt hz0]
@@ -1081,7 +1081,7 @@ theorem qc_forward_energy_box_vertical {f : ℂ → ℂ} {K : ℝ} (hf : AxisRec
       calc (eVariationOn (fun y : ℝ => π (f ⟨x, y⟩)) (Set.Icc s t)) ^ 2
           ≤ (ENNReal.ofReal (Real.sqrt (2 * K * (t + 1 - (s - 1))
               * deriv (imageAreaProfileX f (a - 1) (s - 1) (t + 1)) x))) ^ 2 :=
-            pow_le_pow_left' hπ3 2
+            pow_le_pow_left hπ3 2
         _ = ENNReal.ofReal (2 * K * (t + 1 - (s - 1))
               * deriv (imageAreaProfileX f (a - 1) (s - 1) (t + 1)) x) := by
             rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _), Real.sq_sqrt hz0]

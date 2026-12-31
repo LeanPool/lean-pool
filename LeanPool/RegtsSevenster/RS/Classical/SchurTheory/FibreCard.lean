@@ -45,7 +45,7 @@ theorem sum_count_univ (m : Multiset (Fin N)) :
 
 /-- A fibre's size is the colour's multiplicity in the content. -/
 theorem fibreCard_eq_count (f : Fin n → Fin N) (j : Fin N) :
-    fibreCard f j = (content f).1.count j := by
+    fibreCard f j = (content f).val.count j := by
   classical
   rw [fibreCard, content, Multiset.count_map]
   rw [Multiset.filter_congr
@@ -58,6 +58,6 @@ theorem sum_fibreCard (f : Fin n → Fin N) :
   classical
   rw [Finset.sum_congr rfl (fun j _ => fibreCard_eq_count f j),
     sum_count_univ]
-  exact (content f).2
+  exact (content f).property
 
 end RS

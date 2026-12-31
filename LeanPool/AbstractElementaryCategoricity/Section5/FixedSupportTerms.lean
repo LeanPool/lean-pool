@@ -113,14 +113,14 @@ theorem exists_split {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Linear
         · exact hnot (down ⟨_, hm⟩ i hlt hi)
         · have equalIndex : (⟨Nat.find h, hm⟩ : Fin (arity a)) = i := Fin.ext heq
           exact hnot (equalIndex.symm ▸ hi)
-      · exact i.2
+      · exact i.isLt
     · intro hi
       simp only [k] at hi; split_ifs at hi with h
       · have := Nat.find_min h hi
         by_contra hL
-        exact this ⟨i.2, hL⟩
+        exact this ⟨i.isLt, hL⟩
       · by_contra hL
-        exact h ⟨i, i.2, hL⟩
+        exact h ⟨i, i.isLt, hL⟩
   have hLm : ∀ (m : ℕ) (hm : m < k), L ⟨m, lt_of_lt_of_le hm hk⟩ := fun m hm => (hseg _).2 hm
   have hRm : ∀ (m : ℕ) (hm : m < arity a) (_ : k ≤ m),
       (ofLex (pos ⟨m, hm⟩)).isRight = true := by
@@ -129,18 +129,18 @@ theorem exists_split {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Linear
     simpa [L] using this
   let b : SplitLabel _ arity J :=
     { label := a, k := k, hk := hk
-      fixed := fun j => (ofLex (pos ⟨j, lt_of_lt_of_le j.2 hk⟩)).getLeft (hLm j j.2)
+      fixed := fun j => (ofLex (pos ⟨j, lt_of_lt_of_le j.isLt hk⟩)).getLeft (hLm j j.isLt)
       fixed_mono := by
         intro j j' hjj
-        have e1 := Sum.inl_getLeft _ (hLm j j.2)
-        have e2 := Sum.inl_getLeft _ (hLm j' j'.2)
-        have h := hpos (show (⟨j, lt_of_lt_of_le j.2 hk⟩ : Fin (arity a)) < ⟨j',
-          lt_of_lt_of_le j'.2 hk⟩
+        have e1 := Sum.inl_getLeft _ (hLm j j.isLt)
+        have e2 := Sum.inl_getLeft _ (hLm j' j'.isLt)
+        have h := hpos (show (⟨j, lt_of_lt_of_le j.isLt hk⟩ : Fin (arity a)) < ⟨j',
+          lt_of_lt_of_le j'.isLt hk⟩
           from hjj)
         rw [← toLex_ofLex (pos _), ← toLex_ofLex (pos ⟨j', _⟩), ← e1, ← e2] at h
         exact Lex.inl_lt_inl_iff.1 h }
   have hqlt : ∀ j : Fin b.arity', j.val + k < arity a := fun j => by
-    have := j.2; simp only [SplitLabel.arity', b] at this; omega
+    have := j.isLt; simp only [SplitLabel.arity', b] at this; omega
   let q : Fin b.arity' → H := fun j =>
     (ofLex (pos ⟨j + k, hqlt j⟩)).getRight (hRm _ (hqlt j) (by omega))
   have hposR : ∀ (m : ℕ) (hm : m < arity a) (hkm : k ≤ m) (i : Fin (arity a)), i.val = m →

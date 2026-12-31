@@ -201,11 +201,11 @@ theorem lps_mulFun_bound {M : ℕ} (hM : 2 ≤ M) :
   change ‖(lpsMulFun M hM v w : LpsSlots M)‖ ≤ _
   rw [pi_norm_le_iff_of_nonneg hbound]
   intro α
-  rw [← lpsSlotCLM_of_mem α.2]
-  have hα : α.1.length ≤ M := mem_sobolevWords.1 α.2
+  rw [← lpsSlotCLM_of_mem α.property]
+  have hα : α.val.length ≤ M := mem_sobolevWords.1 α.property
   rw [lpsSlotCLM_mulFun hM v w hα]
   have hfam := (hmul _ _ _ _ (lps_isSobolevFamilyOn_slot v) (lps_isSobolevFamilyOn_slot w)).2
-  have hterm : (∫ x, sobolevLeibnizFamily α.1 (fun β => ⇑(lpsSlotCLM M β v))
+  have hterm : (∫ x, sobolevLeibnizFamily α.val (fun β => ⇑(lpsSlotCLM M β v))
       (fun β => ⇑(lpsSlotCLM M β w)) x ^ 2) ≤
       sobolevNormSqOn M univ (fun α => sobolevLeibnizFamily α (fun β => ⇑(lpsSlotCLM M β v))
         (fun β => ⇑(lpsSlotCLM M β w))) := by
@@ -213,7 +213,7 @@ theorem lps_mulFun_bound {M : ℕ} (hM : 2 ≤ M) :
     rw [Measure.restrict_univ]
     exact Finset.single_le_sum (f := fun α => ∫ x, sobolevLeibnizFamily α
       (fun β => ⇑(lpsSlotCLM M β v)) (fun β => ⇑(lpsSlotCLM M β w)) x ^ 2)
-      (fun γ _ => integral_nonneg fun x => sq_nonneg _) α.2
+      (fun γ _ => integral_nonneg fun x => sq_nonneg _) α.property
   have hv := lps_sobolevNormSq_slot_le v
   have hw := lps_sobolevNormSq_slot_le w
   have hNv : 0 ≤ sobolevNormSqOn M univ (fun α => ⇑(lpsSlotCLM M α v)) :=
@@ -279,7 +279,7 @@ theorem lpsLeraySlotCLM_apply (M : ℕ) (α : List (Fin 3)) (i : Fin 3)
 @[expose] def lpsLerayCLM (M : ℕ) : (Fin 3 → lpsSobolevSpace M) →L[ℝ] (Fin 3 → lpsSobolevSpace M) :=
   ContinuousLinearMap.pi fun i =>
     (ContinuousLinearMap.pi fun α : {α : List (Fin 3) // α ∈ sobolevWords M} =>
-      lpsLeraySlotCLM M α.1 i).codRestrict (lpsSobolevSpace M) fun F =>
+      lpsLeraySlotCLM M α.val i).codRestrict (lpsSobolevSpace M) fun F =>
     mem_lpsSobolevSpace.2 fun α j h => by
       have hα : α.length < M := by
         have := mem_sobolevWords.1 h

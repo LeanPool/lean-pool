@@ -39,7 +39,7 @@ private theorem hcurv₀ :
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C₀ :
             BandCircle), ∀ (T₀ : ProtoTile), (BandOrderedGeneralLayoutCertificate q cfg C₀ T₀) →
-            (1 < C₀.1.1.1) ) := by
+            (1 < C₀.val.val.1) ) := by
   classical
   intro q cfg C₀ T₀ cert
   have hh := cfg.childLarge
@@ -92,7 +92,7 @@ private theorem hgeom :
                   ∀ (q' : Fin (4 : ℕ) → CircleCoordinates),
                     ∀ (i' : Fin (3 : ℕ)),
                       ∀ (e' : Bool),
-                        (q' (0 : Fin (4 : ℕ)) = C₀.1.1) →
+                        (q' (0 : Fin (4 : ℕ)) = C₀.val.val) →
                           (∀ (ra : Fin (3 : ℕ)),
                             let k : Fin 3 := i' + ra;
                             (q' i'.succ = q k.succ) →
@@ -197,7 +197,7 @@ private theorem hNcent :
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C₀ :
             BandCircle), ∀ (T₀ : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
             C₀ T₀), ∀ (N : ProtoTile), ∀ (q' : Fin (4 : ℕ) → CircleCoordinates), ∀ (i' : Fin (3 :
-            ℕ)), ∀ (e' : Bool), (q' (0 : Fin (4 : ℕ)) = C₀.1.1) → ((TileCentroid T₀ -
+            ℕ)), ∀ (e' : Bool), (q' (0 : Fin (4 : ℕ)) = C₀.val.val) → ((TileCentroid T₀ -
             TileCentroid N = (if e' = true then (1 : ℝ) else (-1 : ℝ)) • GaussianRealPoint
             (BandVectors.1 (q' (0 : Fin (4 : ℕ))) (q' i'.succ))) → (∀ (ra : Fin (3 : ℕ)),
         let k : Fin 3 := i' + ra
@@ -548,7 +548,7 @@ private theorem hSlopePeriod :
                   ∀ (q' : Fin (4 : ℕ) → CircleCoordinates),
                     ∀ (i' : Fin (3 : ℕ)),
                       ∀ (e' : Bool),
-                        (q' (0 : Fin (4 : ℕ)) = C₀.1.1) →
+                        (q' (0 : Fin (4 : ℕ)) = C₀.val.val) →
                           (∀ (ra : Fin (3 : ℕ)),
                             let k : Fin 3 := i' + ra;
                             (q' i'.succ = q k.succ) →
@@ -601,7 +601,7 @@ private theorem hAdjSlope :
               ∀ (q' : Fin (4 : ℕ) → CircleCoordinates),
                 ∀ (i' : Fin (3 : ℕ)),
                   ∀ (e' : Bool),
-                    (q' (0 : Fin (4 : ℕ)) = C₀.1.1) →
+                    (q' (0 : Fin (4 : ℕ)) = C₀.val.val) →
                       ((p0.1 - pN.1 =
                           (if e' = true then (1 : ℝ) else (-1 : ℝ)) *
                             (↑(BandVectors.2 (q' (0 : Fin (4 : ℕ)))
@@ -810,15 +810,15 @@ theorem P4261T1RightCoordinates
     (N : ProtoTile) (hN h₀ : PartialOdometer)
     (hadj : RightLatticeAdjacent C₀ N T₀ hN h₀)
     (C : BandCircle) (T : ProtoTile) (h : PartialOdometer)
-    (hsub : TileSubodometer C₀.1.1 C.1.1 N T hN h) :
+    (hsub : TileSubodometer C₀.val.val C.val.val N T hN h) :
     ∃ a : PeriodicSubtileIndex, (a.first ≠ 0 ∨ a.second ≠ 0) ∧
       Nonempty (P4261T1PlacedOdometer cert h₀ C T h a) := by
 -- BODY
   classical
   rcases hadj with ⟨hON, hO0, pN, p0, hpN, hp0, q', i', e', hq', hq'0,
     hcentAdj, hslopeAdj1, hslopeAdj2⟩
-  have hroot : TileOdometer C₀.1.1 N hN := hON
-  have hcurv₀ : 1 < C₀.1.1.1 := RightCoordinateGeometry.hcurv₀ q cfg C₀ T₀ cert
+  have hroot : TileOdometer C₀.val.val N hN := hON
+  have hcurv₀ : 1 < C₀.val.val.1 := RightCoordinateGeometry.hcurv₀ q cfg C₀ T₀ cert
   obtain ⟨q'', i'', s, S', hs', hproper'', hq''0, hq''i,
     hband₀, hchild', hcells', hfoot', hcent', hdom', hvalue', hcompat', hslope',
     hselectedCells, hselectedDomain, hselectedValue⟩ :=
@@ -872,7 +872,7 @@ theorem P4261T1RightCoordinates
       q cfg C₀ T₀ cert T i' e' i'' s r ra hparentNonempty hselectedNonempty hcellsT
   have hchildPositive := RightCoordinateGeometry.hchildPositive q cfg i'' r
   have hdomainT : (h.domain : Set GaussianInt) = FootprintVertices T :=
-    PositiveCurvatureTileOdometerDomain C.1.1 T h C.property hsub.2.1
+    PositiveCurvatureTileOdometerDomain C.val.val T h C.property hsub.2.1
   have hdomainFresh := RightCoordinateGeometry.hdomainFresh q i'' s R rH hrootChildren r
       hchildPositive
   have hdomainSelected := RightCoordinateGeometry.hdomainSelected q q'' i'' s S' hs' hchild' r
@@ -928,8 +928,8 @@ theorem P4261T1RightCoordinates
     rcases hmn with hm | hn
     · exact Or.inl hm
     · exact Or.inr hn
-  · change C.1.1 = q (slot l).1.succ
-    have hCeq : C.1.1 = q j.succ := hq''i.symm.trans hparent
+  · change C.val.val = q (slot l).1.succ
+    have hCeq : C.val.val = q j.succ := hq''i.symm.trans hparent
     simpa only [hl] using hCeq
   · exact hsub.2.1
   · rw [hcellsT, hoccTile]

@@ -127,13 +127,13 @@ theorem integrable_density_of_integrable_condExp_smul {Ω E : Type*} {mΩ : Meas
 theorem measurable_time_integral_of_continuous_adapted {Ω E : Type*} {mΩ : MeasurableSpace Ω}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     [SecondCountableTopology E] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (U : Ω → C(Iic T, E))
-    (hU : ∀ u : Iic T, Measurable[ℱ u.1] (fun ω => U ω u)) (u : Iic T) :
-    Measurable[ℱ u.1] (fun ω => ∫ v in Iic u, U ω v ∂occupationTimeMeasure T) := by
+    (hU : ∀ u : Iic T, Measurable[ℱ u.val] (fun ω => U ω u)) (u : Iic T) :
+    Measurable[ℱ u.val] (fun ω => ∫ v in Iic u, U ω v ∂occupationTimeMeasure T) := by
   -- Extend only the observed past path by holding its value constant after u.
   let V : Ω → C(Iic T, E) := fun ω =>
     (U ω).comp ⟨fun v => min v u, continuous_id.min continuous_const⟩
-  have hV : Measurable[ℱ u.1] V := by
-    let : MeasurableSpace Ω := ℱ u.1
+  have hV : Measurable[ℱ u.val] V := by
+    let : MeasurableSpace Ω := ℱ u.val
     apply ContinuousMap.measurable_iff_eval.mpr
     intro v; exact (hU (min v u)).mono (ℱ.mono (min_le_right v u)) le_rfl
   -- The parameterized Bochner integral is measurable on the continuous path space.
@@ -254,12 +254,12 @@ noncomputable def expLinearC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (r : ℂ 
   continuous_timeDeriv := by fun_prop
   hasDerivWithinAt := by
     intro u x
-    have hd : HasDerivAt (fun t : ℝ => (c * t : ℝ)) c (u.1 : ℝ) := by
-        convert! (hasDerivAt_id (u.1 : ℝ)).const_mul c using 1
+    have hd : HasDerivAt (fun t : ℝ => (c * t : ℝ)) c (u.val : ℝ) := by
+        convert! (hasDerivAt_id (u.val : ℝ)).const_mul c using 1
         simp only [mul_one]
-    have hdc := Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt (u.1 : ℝ) hd
+    have hdc := Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt (u.val : ℝ) hd
     have he := (hdc.add_const (l x)).cexp
-    have hr := r.hasFDerivAt.comp_hasDerivAt (u.1 : ℝ) he
+    have hr := r.hasFDerivAt.comp_hasDerivAt (u.val : ℝ) he
     convert! hr.hasDerivWithinAt using 1
     simp only [Function.comp_def, Complex.ofRealCLM_apply, mul_comm]
 
@@ -267,7 +267,7 @@ noncomputable def expLinearC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (r : ℂ 
 product calculation of [BI-4.5]. -/
 theorem expLinearC12_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (r : ℂ →L[ℝ] ℝ) (c : ℝ) (l :
   EuclideanSpace ℝ ι →L[ℝ] ℂ) (u : Iic T) (x v :
-    EuclideanSpace ℝ ι) : (expLinearC12 T r c l).gradient u x v = r (Complex.exp ((c * (u.1 : ℝ) :
+    EuclideanSpace ℝ ι) : (expLinearC12 T r c l).gradient u x v = r (Complex.exp ((c * (u.val : ℝ) :
       ℝ) + l x) * l v) := by
   dsimp only [C12Function.gradient, expLinearC12]
   rw [fderiv_complex_exp_linear]; rfl
@@ -281,28 +281,29 @@ noncomputable def complexExpLinearC12 {ι : Type*} [Fintype ι] (T : ℝ≥0) (c
 /-- Evaluation of the C12 exponential test is the ordinary complex exponential; [BI-4.5]. -/
 theorem complexExpLinearC12_eval {ι : Type*} [Fintype ι] {T : ℝ≥0} (c : ℝ) (l : EuclideanSpace ℝ ι
   →L[ℝ] ℂ) (u : Iic T) (x : EuclideanSpace ℝ ι) :
-    (complexExpLinearC12 T c l).eval u x = Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) := by
-  change ((Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x)).re : ℂ) + Complex.I * ((Complex.exp ((c * (u.1 :
+    (complexExpLinearC12 T c l).eval u x = Complex.exp ((c * (u.val : ℝ) : ℝ) + l x) := by
+  change ((Complex.exp ((c * (u.val : ℝ) : ℝ) + l x)).re : ℂ) + Complex.I *
+      ((Complex.exp ((c * (u.val :
     ℝ) : ℝ) + l x)).im : ℂ) = _
-  simpa only [mul_comm] using Complex.re_add_im (Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x))
+  simpa only [mul_comm] using Complex.re_add_im (Complex.exp ((c * (u.val : ℝ) : ℝ) + l x))
 
 /-- The differential of a complex linear exponential is the exponential times its linear spatial
 test; [BI-4.5]. -/
 theorem complexExpLinearC12_gradient {ι : Type*} [Fintype ι] {T : ℝ≥0} (c : ℝ) (l : EuclideanSpace ℝ
   ι →L[ℝ] ℂ) (u : Iic T) (x v : EuclideanSpace ℝ ι)
-    : (complexExpLinearC12 T c l).gradient u x v = Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) * l v
+    : (complexExpLinearC12 T c l).gradient u x v = Complex.exp ((c * (u.val : ℝ) : ℝ) + l x) * l v
       := by
   change (((expLinearC12 T Complex.reCLM c l).gradient u x v : ℝ) : ℂ) + Complex.I * (((expLinearC12
     T Complex.imCLM c l).gradient u x v : ℝ) : ℂ) = _
   rw [expLinearC12_gradient, expLinearC12_gradient]
   simpa only [Complex.reCLM_apply, Complex.imCLM_apply, mul_comm] using Complex.re_add_im
-    (Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) * l v)
+    (Complex.exp ((c * (u.val : ℝ) : ℝ) + l x) * l v)
 
 private theorem expLinearC12_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} (r : ℂ
   →L[ℝ] ℝ) (c : ℝ) (l : EuclideanSpace ℝ ι →L[ℝ] ℂ) (a :
     Matrix ι ι ℝ) (u : Iic T) (x : EuclideanSpace ℝ ι) : (expLinearC12 T r c l).generator a u x
-      = r ((c : ℂ) * Complex.exp ((c * (u.1 : ℝ) : ℝ) + l
-    x)) + (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * r (Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) * l
+      = r ((c : ℂ) * Complex.exp ((c * (u.val : ℝ) : ℝ) + l
+    x)) + (1 / 2 : ℝ) * ∑ i, ∑ j, a i j * r (Complex.exp ((c * (u.val : ℝ) : ℝ) + l x) * l
       (EuclideanSpace.single i 1) * l (EuclideanSpace.single j 1))
     := by
   dsimp only [C12Function.generator, expLinearC12, spatialHessian]
@@ -314,8 +315,9 @@ covariance contraction, without complex conjugation; [BI-4.5]. -/
 theorem complexExpLinearC12_generator {ι : Type*} [Fintype ι] [DecidableEq ι] {T : ℝ≥0} (c : ℝ) (l :
   EuclideanSpace ℝ ι →L[ℝ] ℂ) (a : Matrix ι ι ℝ) (u
     : Iic T) (x : EuclideanSpace ℝ ι) : (complexExpLinearC12 T c l).generator a u x = (c : ℂ) *
-      Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) + (1 / 2 : ℂ)
-    * ∑ i, ∑ j, (a i j : ℂ) * (Complex.exp ((c * (u.1 : ℝ) : ℝ) + l x) * l (EuclideanSpace.single i
+      Complex.exp ((c * (u.val : ℝ) : ℝ) + l x) + (1 / 2 : ℂ)
+    * ∑ i, ∑ j, (a i j : ℂ) * (Complex.exp ((c * (u.val : ℝ) : ℝ) + l x) *
+        l (EuclideanSpace.single i
       1) * l (EuclideanSpace.single j 1)) := by
   change (((expLinearC12 T Complex.reCLM c l).generator a u x : ℝ) : ℂ) +
     Complex.I * (((expLinearC12 T Complex.imCLM c l).generator a u x : ℝ) : ℂ) = _
@@ -342,8 +344,9 @@ theorem stieltjes_time_cumulative {E G : Type*} [NormedAddCommGroup E] [NormedSp
   have hc : Continuous A := continuous_time_cumulative_of_integrable g hg
   have hs := TimePartition.tendsto_stieltjesSum p hp A hc hv L hL
   let F := fun n v => (p n).leftStep L v (g v)
-  have hpos : ∀ᵐ v ∂μ, (0 : ℝ≥0) < v.1 := by
-    filter_upwards [μ.ae_ne (⟨0, T.2⟩ : Iic T)] with v hv0 using pos_iff_ne_zero.mpr (fun he => hv0
+  have hpos : ∀ᵐ v ∂μ, (0 : ℝ≥0) < v.val := by
+    filter_upwards [μ.ae_ne (⟨0, T.val_nonneg⟩ : Iic T)] with v hv0 using pos_iff_ne_zero.mpr
+        (fun he => hv0
       (Subtype.ext he))
   have hstep (n : ℕ) : StronglyMeasurable ((p n).leftStep L) := by
     unfold TimePartition.leftStep
@@ -439,13 +442,13 @@ theorem martingale_integrable_sq_time {Ω : Type*} {mΩ : MeasurableSpace Ω} {P
     P) : Integrable (fun z : ℝ≥0 × Ω => if hz : z.1 ≤ T then L ⟨z.1, hz⟩ z.2 ^ 2 else 0)
       (timeProbabilityMeasure T P) := by
   let K := fun v ω => if hv : v ≤ T then L ⟨v, hv⟩ ω else 0
-  have hKu (u : Iic T) : K u.1 = L u := by
+  have hKu (u : Iic T) : K u.val = L u := by
     funext ω
     dsimp only [K]
     split
     · rfl
     · rename_i hu
-      exact (hu u.2).elim
+      exact (hu u.property).elim
   have hKa : IsContinuousAdaptedOn ℱ T P K :=
     ⟨fun u => by rw [hKu]; exact (hL.stronglyMeasurable u).measurable,
       by simpa only [hKu] using hc⟩
@@ -493,7 +496,7 @@ theorem martingale_integrable_sq_time {Ω : Type*} {mΩ : MeasurableSpace Ω} {P
     · simp only [zero_pow (by decide : 2 ≠ 0)])
 /-- The exact product telescope separates the two left sums and cross term; [BI-3.4a]. -/
 theorem TimePartition.product_telescope {T : ℝ≥0} (p : TimePartition T) (F G : Iic T → ℝ) : F ⟨T,
-  le_rfl⟩ * G ⟨T, le_rfl⟩ - F ⟨0, T.2⟩ * G ⟨0, T.2⟩ =
+  le_rfl⟩ * G ⟨T, le_rfl⟩ - F ⟨0, T.val_nonneg⟩ * G ⟨0, T.val_nonneg⟩ =
     (∑ k : Fin p.count, F (p.point k.castSucc) * (G (p.point k.succ) - G (p.point k.castSucc))) + (∑
       k : Fin p.count, G (p.point k.castSucc) * (F
     (p.point k.succ) - F (p.point k.castSucc))) + ∑ k : Fin p.count, (F (p.point k.succ) - F
@@ -503,7 +506,7 @@ theorem TimePartition.product_telescope {T : ℝ≥0} (p : TimePartition T) (F G
   have hl := Fin.sum_univ_castSucc (fun k => F (p.point k) * G (p.point k))
   rw [p.first] at hf
   rw [p.last] at hl
-  have ht : F ⟨T, le_rfl⟩ * G ⟨T, le_rfl⟩ - F ⟨0, T.2⟩ * G ⟨0, T.2⟩ =
+  have ht : F ⟨T, le_rfl⟩ * G ⟨T, le_rfl⟩ - F ⟨0, T.val_nonneg⟩ * G ⟨0, T.val_nonneg⟩ =
       ∑ k : Fin p.count, (F (p.point k.succ) * G (p.point k.succ) -
         F (p.point k.castSucc) * G (p.point k.castSucc)) := by
     rw [Finset.sum_sub_distrib]
@@ -534,7 +537,7 @@ theorem TimePartition.product_identity_of_limits {Ω : Type*} {mΩ : MeasurableS
     atTop V) (hW : TendstoInMeasure P (fun n ω => ∑ k : Fin (p n).count, (M ((p n).point k.succ) ω -
       M ((p n).point k.castSucc) ω) * (Y ((p n).point
     k.succ) ω - Y ((p n).point k.castSucc) ω)) atTop W) : ∀ᵐ ω ∂P, M ⟨T, le_rfl⟩ ω * Y ⟨T,
-      le_rfl⟩ ω - M ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω = (U ω + V ω) + W ω
+      le_rfl⟩ ω - M ⟨0, T.val_nonneg⟩ ω * Y ⟨0, T.val_nonneg⟩ ω = (U ω + V ω) + W ω
     := by
   let A := fun n ω => ∑ k : Fin (p n).count,
     M ((p n).point k.castSucc) ω * (Y ((p n).point k.succ) ω - Y ((p n).point k.castSucc) ω)
@@ -553,8 +556,9 @@ theorem TimePartition.product_identity_of_limits {Ω : Type*} {mΩ : MeasurableS
   have habc := tendstoInMeasure_real_binary (fun n ω => A n ω + B n ω) C (fun ω => U ω + V ω) W
     (fun n => (hAm n).add (hBm n)) hCm hab hW (fun z => z.1 + z.2) (by fun_prop)
   have hconstant : TendstoInMeasure P (fun _ ω => M ⟨T, le_rfl⟩ ω * Y ⟨T, le_rfl⟩ ω -
-      M ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω) atTop
-      (fun ω => M ⟨T, le_rfl⟩ ω * Y ⟨T, le_rfl⟩ ω - M ⟨0, T.2⟩ ω * Y ⟨0, T.2⟩ ω) :=
+      M ⟨0, T.val_nonneg⟩ ω * Y ⟨0, T.val_nonneg⟩ ω) atTop
+      (fun ω => M ⟨T, le_rfl⟩ ω * Y ⟨T, le_rfl⟩ ω - M ⟨0, T.val_nonneg⟩ ω * Y ⟨0,
+          T.val_nonneg⟩ ω) :=
     tendstoInMeasure_of_tendsto_ae (fun _ => (((hMm _).mul (hYm _)).sub ((hMm _).mul (hYm
       _))).aestronglyMeasurable)
       (Eventually.of_forall (fun _ => tendsto_const_nhds))
@@ -568,20 +572,20 @@ bound for the stochastic product coefficients in [BI-4.5]. -/
 theorem integrable_sq_of_continuous_adapted_dominated
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (H : Iic T → Ω → ℝ)
-    (ha : ∀ u, Measurable[ℱ u.1] (H u))
+    (ha : ∀ u, Measurable[ℱ u.val] (H u))
     (hc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω))
     (f : Lp ℝ 2 (timeProbabilityMeasure T P)) (C : ℝ) (hC : 0 ≤ C)
     (hb : ∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T, |H ⟨z.1, hz⟩ z.2| ≤ C * |f z|) :
     Integrable (fun z : ℝ≥0 × Ω => if hz : z.1 ≤ T then H ⟨z.1, hz⟩ z.2 ^ 2 else 0)
       (timeProbabilityMeasure T P) := by
   let K := fun v ω => if hv : v ≤ T then H ⟨v, hv⟩ ω else 0
-  have hKu (u : Iic T) : K u.1 = H u := by
+  have hKu (u : Iic T) : K u.val = H u := by
     funext ω
     dsimp only [K]
     split
     · rfl
     · rename_i hu
-      exact (hu u.2).elim
+      exact (hu u.property).elim
   have hKa : IsContinuousAdaptedOn ℱ T P K :=
     ⟨fun u => by rw [hKu]; exact ha u, by simpa only [hKu] using hc⟩
   have hm : AEStronglyMeasurable (fun z : ℝ≥0 × Ω => K z.1 z.2 ^ 2) (timeProbabilityMeasure T P) :=
@@ -609,18 +613,18 @@ measurable for finite-horizon integration; [BI-3.4a], [BI-4.5]. -/
 theorem aestronglyMeasurable_finiteHorizon_extension
     {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
     {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0} (H : Iic T → Ω → ℝ)
-    (ha : ∀ u, Measurable[ℱ u.1] (H u))
+    (ha : ∀ u, Measurable[ℱ u.val] (H u))
     (hc : ∀ᵐ ω ∂P, Continuous (fun u => H u ω)) :
     AEStronglyMeasurable (fun z : ℝ≥0 × Ω => if hz : z.1 ≤ T then H ⟨z.1, hz⟩ z.2 else 0)
       (timeProbabilityMeasure T P) := by
   let K := fun v ω => if hv : v ≤ T then H ⟨v, hv⟩ ω else 0
-  have hKu (u : Iic T) : K u.1 = H u := by
+  have hKu (u : Iic T) : K u.val = H u := by
     funext ω
     dsimp only [K]
     split
     · rfl
     · rename_i hu
-      exact (hu u.2).elim
+      exact (hu u.property).elim
   exact (aestronglyMeasurable_predictable_of_continuous_adapted
     (show IsContinuousAdaptedOn ℱ T P K from
       ⟨fun u => by rw [hKu]; exact ha u, by simpa only [hKu] using hc⟩)).mono
@@ -632,7 +636,7 @@ theorem density_martingale_of_condExp_provider {Ω : Type*} {mΩ : MeasurableSpa
   [IsProbabilityMeasure P] (ℱ : Filtration ℝ≥0 mΩ)
     (T : ℝ≥0) (ρ : Ω → ℝ) (hρint : Integrable ρ P) (hρpos : ∀ᵐ ω ∂P, 0 < ρ ω) (hρone : (∫ ω, ρ ω ∂P)
       = 1) (L : Iic T → Ω → ℝ) (hLmeas : ∀ u,
-    Measurable[ℱ u.1] (L u)) (hLcond : ∀ u : Iic T, P[ρ | ℱ u.1] =ᵐ[P] L u) : Martingale L
+    Measurable[ℱ u.val] (L u)) (hLcond : ∀ u : Iic T, P[ρ | ℱ u.val] =ᵐ[P] L u) : Martingale L
       (finiteHorizonFiltration ℱ T) P ∧ (∀ u : Iic T, Integrable
     (L u) P ∧ (∫ ω, L u ω ∂P) = 1 ∧ (∀ᵐ ω ∂P, 0 < L u ω)) ∧ IsProbabilityMeasure (P.withDensity (fun
       ω => ENNReal.ofReal (ρ ω))) ∧ P ≪ P.withDensity
@@ -644,9 +648,9 @@ theorem density_martingale_of_condExp_provider {Ω : Type*} {mΩ : MeasurableSpa
   refine ⟨hm, ?_, probability_and_equivalence_of_density hρint hρpos hρone⟩
   intro u
   refine ⟨integrable_condExp.congr (hLcond u), ?_, ?_⟩
-  · calc (∫ ω, L u ω ∂P) = ∫ ω, P[ρ | ℱ u.1] ω ∂P := integral_congr_ae (hLcond u).symm
-      _ = 1 := (integral_condExp (ℱ.le u.1)).trans hρone
-  · filter_upwards [condExp_pos_of_ae_pos (ℱ.le u.1) hρint hρpos, hLcond u] with ω hp he
+  · calc (∫ ω, L u ω ∂P) = ∫ ω, P[ρ | ℱ u.val] ω ∂P := integral_congr_ae (hLcond u).symm
+      _ = 1 := (integral_condExp (ℱ.le u.val)).trans hρone
+  · filter_upwards [condExp_pos_of_ae_pos (ℱ.le u.val) hρint hρpos, hLcond u] with ω hp he
     rwa [← he]
 
 /-- Bayes' conditional-expectation formula for an equivalent positive mean-one density, for real or
@@ -693,13 +697,13 @@ theorem explicitDensity_true_martingale_provider {Ω ι : Type*} {mΩ : Measurab
   [DecidableEq ι] {ℱ : Filtration ℝ≥0 mΩ} {T : ℝ≥0}
     {P : Measure Ω} {a : Matrix ι ι ℝ} {B : Iic T → Ω → EuclideanSpace ℝ ι} (hB : IsBrownianVectorOn
       ℱ a T B P) (L : Iic T → Ω → ℝ) (hLmeas : ∀ u,
-    Measurable[ℱ u.1] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (f : ι
+    Measurable[ℱ u.val] (L u)) (hLpos : ∀ᵐ ω ∂P, ∀ u : Iic T, 0 < L u ω) (f : ι
       → elementaryIntegralDomain ℱ T P) (I : ι → Iic T → Ω → ℝ) (hI : ∀ i,
     IsContinuousBrownianIntegral hB i (f i) (I i)) (hLint : ∀ᵐ ω ∂P, ∀ u : Iic T, L u ω = 1 + ∑ i,
       I i u ω) : Martingale L (finiteHorizonFiltration ℱ
     T) P ∧ (∀ᵐ ω ∂P, Continuous (fun u : Iic T => L u ω)) ∧ (∀ u : Iic T, MemLp (L u) 2 P
       ∧ Integrable (L u) P ∧ (∫ ω, L u ω ∂P) = 1 ∧ P[L ⟨T, le_rfl⟩
-    | ℱ u.1] =ᵐ[P] L u) ∧ IsProbabilityMeasure (P.withDensity (fun ω => ENNReal.ofReal (L ⟨T,
+    | ℱ u.val] =ᵐ[P] L u) ∧ IsProbabilityMeasure (P.withDensity (fun ω => ENNReal.ofReal (L ⟨T,
       le_rfl⟩ ω))) ∧ P ≪ P.withDensity (fun ω =>
     ENNReal.ofReal (L ⟨T, le_rfl⟩ ω)) ∧ P.withDensity (fun ω => ENNReal.ofReal (L ⟨T, le_rfl⟩ ω)) ≪
       P := by
@@ -737,7 +741,7 @@ theorem explicitDensity_true_martingale_provider {Ω ι : Type*} {mΩ : Measurab
     simp only [hmeanI, Finset.sum_const_zero, probReal_univ, smul_eq_mul, one_mul, add_zero]
   refine ⟨hm, hc, ?_, probability_and_equivalence_of_density (hm.integrable ⟨T, le_rfl⟩) (hLpos.mono
     (fun _ h => h ⟨T, le_rfl⟩)) (hmean ⟨T, le_rfl⟩)⟩
-  intro u; exact ⟨hmem u, hm.integrable u, hmean u, hm.condExp_ae_eq u.2⟩
+  intro u; exact ⟨hmem u, hm.integrable u, hmean u, hm.condExp_ae_eq u.property⟩
 
 end PathLaws
 end

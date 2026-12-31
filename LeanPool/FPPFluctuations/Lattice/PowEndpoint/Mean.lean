@@ -83,7 +83,7 @@ private theorem pow_endpoint_expected_strip_error
     rw [IsIIDWeights.mgf_walkCost hP γ hpath.isTrail.edges_nodup]
     change Real.exp (-b * R) * M ^ γ.length = 1
     have harg : -b * R = -(Real.log M * γ.length) := by dsimp [R]; field_simp
-    rw [harg, Real.exp_neg, mul_comm (Real.log M), Real.exp_nat_mul,
+    rw [harg, Real.exp_neg, mul_comm (Real.log M), Real.exp_natCast_mul,
       Real.exp_log (zero_lt_one.trans_le hM), inv_mul_cancel₀ (pow_ne_zero _ (zero_lt_one.trans_le
         hM).ne')]
   have hF := integrable_coe_of_exp hb hexp
@@ -164,7 +164,7 @@ theorem pow_endpoint_mean_error (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     omega
   have hp : point (vtx n y) - point (vtx 0 0) = pt2 (n : ℝ) (y : ℝ) := by
     simpa only [zero_add, Int.cast_natCast] using pow_point_vtx_sub (n : ℤ) y 0
-  have hshape : μ.1 (point (vtx n y) - point (vtx 0 0)) = n * slopeCost μ ((y : ℝ) / n) := by
+  have hshape : μ.val (point (vtx n y) - point (vtx 0 0)) = n * slopeCost μ ((y : ℝ) / n) := by
     rw [hp, ← norm_point_vtx_eq_mul_slopeCost μ n (by omega) y]
     congr 1
   obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ _ _ hxy

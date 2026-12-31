@@ -44,10 +44,10 @@ theorem exists_angle_mem_Ico (u : ℝ) (z : Circle) :
 theorem exists_sorted_list {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {K : Set α} (hK : K.Finite)
     (hne : K.Nonempty) {ν : α → EuclideanPlane} (hinj : InjOn ν K) (hmem : ∀ v ∈ K, ν v ∈ C) :
     ∃ (L : List α) (θ : α → ℝ), L.Nodup ∧ L ≠ [] ∧ {v | v ∈ L} = K ∧ IsValidAngle L θ ∧
-      ∀ v ∈ K, (φ (Circle.exp (θ v))).1 = ν v := by
+      ∀ v ∈ K, (φ (Circle.exp (θ v))).val = ν v := by
   classical
   let θ : α → ℝ := fun v => if h : ν v ∈ C then Complex.arg (φ.symm ⟨ν v, h⟩ : Circle) else 0
-  have hexp : ∀ v ∈ K, (φ (Circle.exp (θ v))).1 = ν v := by
+  have hexp : ∀ v ∈ K, (φ (Circle.exp (θ v))).val = ν v := by
     intro v hv
     simp only [θ, hmem v hv, ↓reduceDIte, Circle.exp_arg, Homeomorph.apply_symm_apply]
   have hrange : ∀ v ∈ K, -Real.pi < θ v ∧ θ v ≤ Real.pi := by
@@ -256,17 +256,17 @@ structure IsCircleCut (C X Y : Set EuclideanPlane) (p q : EuclideanPlane) : Prop
 theorem exists_isCircleCut {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {u s₁ s₂ v s₃ s₄ : ℝ}
     (h₁ : u < s₁) (h₂ : s₁ ≤ s₂) (h₃ : s₂ < v) (h₄ : v < s₃) (h₅ : s₃ ≤ s₄)
     (h₆ : s₄ < u + 2 * Real.pi) :
-    IsCircleCut C ((fun t => (φ (Circle.exp t)).1) '' Icc s₁ s₂)
-      ((fun t => (φ (Circle.exp t)).1) '' Icc s₃ s₄)
-      (φ (Circle.exp v)).1 (φ (Circle.exp u)).1 := by
-  let f : ℝ → EuclideanPlane := fun t => (φ (Circle.exp t)).1
-  have hf : Continuous f := continuous_subtype_val.comp (φ.continuous.comp Circle.exp.continuous)
+    IsCircleCut C ((fun t => (φ (Circle.exp t)).val) '' Icc s₁ s₂)
+      ((fun t => (φ (Circle.exp t)).val) '' Icc s₃ s₄)
+      (φ (Circle.exp v)).val (φ (Circle.exp u)).val := by
+  let f : ℝ → EuclideanPlane := fun t => (φ (Circle.exp t)).val
+  have hf : Continuous f := continuous_subtypeVal.comp (φ.continuous.comp Circle.exp.continuous)
   have hinj : ∀ {s t : ℝ}, s < t → t < s + 2 * Real.pi → f s ≠ f t := by
     intro s t hst hts h
     exact circle_exp_ne hst hts (φ.injective (Subtype.ext h))
-  have hmem : ∀ t, f t ∈ C := fun t => (φ _).2
+  have hmem : ∀ t, f t ∈ C := fun t => (φ _).property
   have hper : f (u + 2 * Real.pi) = f u := by
-    change (φ _).1 = (φ _).1
+    change (φ _).val = (φ _).val
     congr 2
     exact Circle.exp_eq_exp.mpr ⟨1, by push_cast; ring⟩
   refine ⟨isCompact_Icc.image hf, isCompact_Icc.image hf,
@@ -295,7 +295,7 @@ theorem exists_isCircleCut {C : Set EuclideanPlane} (φ : Circle ≃ₜ C) {u s�
       intro w hw
       obtain ⟨t, ⟨ht₁, ht₂⟩, ht⟩ := exists_angle_mem_Ico u (φ.symm ⟨w, hJC hw⟩)
       have hwf : f t = w := by
-        change (φ _).1 = w
+        change (φ _).val = w
         rw [ht, Homeomorph.apply_symm_apply]
       rcases le_total t v with h | h
       · exact Or.inl ⟨t, ⟨ht₁, h⟩, hwf⟩
@@ -365,12 +365,12 @@ theorem exists_cyclicPerm_of_oArc {G : Graph α β} (Γ : GraphDrawing G Euclide
     refine ⟨_, _, _, _, exists_isCircleCut φ h₁ h₂ h₃ h₄ h₅ h₆, fun a ha => ?_, fun b hb => ?_⟩
     · obtain ⟨t, ht, hte⟩ := hAt a ha
       refine ⟨t, ht, ?_⟩
-      change (φ (Circle.exp t)).1 = _
+      change (φ (Circle.exp t)).val = _
       rw [hte]
       exact hexp a (hbar ▸ hF.1 ha)
     · obtain ⟨t, ht, hte⟩ := hBt b hb
       refine ⟨t, ht, ?_⟩
-      change (φ (Circle.exp t)).1 = _
+      change (φ (Circle.exp t)).val = _
       rw [hte]
       exact hexp b (hbar ▸ hF.2.1 hb)
 

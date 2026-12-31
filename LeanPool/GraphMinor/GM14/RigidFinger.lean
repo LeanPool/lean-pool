@@ -68,9 +68,9 @@ theorem exists_last_part (hS : IsClosedSurface T) {E ℓ : Set T} {p x : T} (hE 
     rw [← hfr, frontier, hE.isClosed.closure_eq]
     exact ⟨hy, hn⟩
   obtain ⟨f, h0, h1⟩ := hℓ
-  let γ : ℝ → T := fun t => (f (projIcc 0 1 zero_le_one t)).1
+  let γ : ℝ → T := fun t => (f (projIcc 0 1 zero_le_one t)).val
   have hγc : Continuous γ :=
-    continuous_subtype_val.comp (f.continuous.comp continuous_projIcc)
+    continuous_subtypeVal.comp (f.continuous.comp continuous_projIcc)
   have hγi : InjOn γ (Icc 0 1) := fun s hs t ht h => by
     have := f.injective (Subtype.ext h)
     have h₃ := congrArg Subtype.val this
@@ -108,7 +108,7 @@ theorem exists_last_part (hS : IsClosedSurface T) {E ℓ : Set T} {p x : T} (hE 
   · have := isLine_of_injOn hγc ht₁ (hγi.mono hsubI)
     rwa [hγ1] at this
   · rintro _ ⟨t, -, rfl⟩
-    exact (f _).2
+    exact (f _).property
   · exact image_subset_iff.mpr hin_E
   · apply subset_antisymm
     · rintro _ ⟨⟨t, ht, rfl⟩, htb⟩
@@ -123,11 +123,11 @@ theorem exists_last_part (hS : IsClosedSurface T) {E ℓ : Set T} {p x : T} (hE 
 
 theorem hl_start {L : Set T} {u v : T} (h : IsLineWithEnds L u v) : u ∈ L := by
   obtain ⟨f, h0, -⟩ := h
-  exact h0 ▸ (f 0).2
+  exact h0 ▸ (f 0).property
 
 theorem hl_end {L : Set T} {u v : T} (h : IsLineWithEnds L u v) : v ∈ L := by
   obtain ⟨f, -, h1⟩ := h
-  exact h1 ▸ (f 1).2
+  exact h1 ▸ (f 1).property
 
 /-- The upper rectangle. -/
 def Rect : Set ℂ := Icc (-1 : ℝ) 1 ×ℂ Icc (0 : ℝ) 1
@@ -353,15 +353,15 @@ private theorem base_left_of_tip_avoids_obstacle
     have hpre : IsPreconnected (Complex.re '' (f '' ℓ₁)) := by
       have hlc : IsPreconnected ℓ₁ := by
         obtain ⟨q, -, -⟩ := id hl₁
-        have hr : range (fun c : unitInterval => (q c).1) = ℓ₁ := by
+        have hr : range (fun c : unitInterval => (q c).val) = ℓ₁ := by
           ext z
           constructor
           · rintro ⟨c, rfl⟩
-            exact (q c).2
+            exact (q c).property
           · intro hz
             exact ⟨q.symm ⟨z, hz⟩, by simp⟩
         rw [← hr]
-        exact isPreconnected_range (continuous_subtype_val.comp q.continuous)
+        exact isPreconnected_range (continuous_subtypeVal.comp q.continuous)
       have h₃ := hlc.image f (hf.2.2.2.2.1.mono (subset_union_left.trans hc_sub))
       exact h₃.image _ Complex.continuous_re.continuousOn
     have ho := hpre.ordConnected

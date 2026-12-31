@@ -197,7 +197,7 @@ theorem pow_obstruct_fallback
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {κ eta c₀ : ℝ} (hκ : 0 < κ) (heta : 0 < eta) (hetaκ : eta ≤ κ)
-    (hgap : 4 * κ ≤ μ.1 (pt2 0 1)) (hc₀ : c₀ ≤ 9 / 10) :
+    (hgap : 4 * κ ≤ μ.val (pt2 0 1)) (hc₀ : c₀ ≤ 9 / 10) :
     ∃ (w lam H : ℕ → ℝ) (i : ℕ → ℤ),
       deriv (slopeCost μ) 0 = 0 ∧
       Tendsto (fun n => w n / n) atTop (𝓝 0) ∧ Tendsto (fun n => H n / w n) atTop (𝓝 0) ∧
@@ -286,7 +286,7 @@ theorem pow_obstruct_fallback
   obtain ⟨Ei, hEi, hi⟩ := hpin (i n)
   obtain ⟨E0, hE0, hz⟩ := hpin 0
   have hlam₀ : 0 ≤ lam n := Real.rpow_nonneg (zero_lt_one.trans_le hlog).le _
-  have hgap' : |(0 : ℝ)| + |lam n| ≤ μ.1 (pt2 0 1) - κ := by
+  have hgap' : |(0 : ℝ)| + |lam n| ≤ μ.val (pt2 0 1) - κ := by
     rw [abs_zero, zero_add, abs_of_nonneg hlam₀]
     linarith only [hκ, hgap, hdata.2.2.2.2.2.1.trans hetaκ]
   obtain ⟨hint, hfin⟩ :=

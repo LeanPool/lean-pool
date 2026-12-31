@@ -281,7 +281,7 @@ theorem pathFamily_smul (F : P × ℝ → E) (p : P) (c : ℝ) :
   by_cases hF : Continuous (fun s : Icc a b => F (p, s))
   · have hCF : Continuous (fun s : Icc a b => c • F (p, s)) := continuous_const.smul hF
     ext s
-    rw [SmoothPathFamily.pathFamily_apply _ _ hCF, ContinuousMap.smul_apply,
+    rw [SmoothPathFamily.pathFamily_apply _ _ hCF, smul_apply,
       SmoothPathFamily.pathFamily_apply _ _ hF]
   · have hCF : ¬ Continuous (fun s : Icc a b => c • F (p, s)) := by
       intro hh
@@ -302,10 +302,10 @@ theorem solutionExtension_zero_smul (hab : a ≤ b) (A : ParametricODE.Coefficie
   have he : ParametricODE.applyCoefficient A (c • ParametricODE.solution hab A 0 f) + c • f =
       c • (ParametricODE.applyCoefficient A (ParametricODE.solution hab A 0 f) + f) := by
     ext t
-    simp only [ParametricODE.applyCoefficient, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, ContinuousMap.coe_mk, map_smul, smul_add]
+    simp only [ParametricODE.applyCoefficient, add_apply,
+      smul_apply, ContinuousMap.coe_mk, map_smul, smul_add]
   simp only [ParametricODE.solutionExtension, solution_zero_smul, he, zero_add,
-    ParametricODE.extend, ContinuousMap.smul_apply, intervalIntegral.integral_smul]
+    ParametricODE.extend, smul_apply, intervalIntegral.integral_smul]
 
 theorem anchoredSolve_scaleSource (d : LinearData P V E) (g : Geometry) (hab : a ≤ b)
     (c : ℝ) (j : Frequency) (p : P) (Y : Plane) (s : ℝ) :

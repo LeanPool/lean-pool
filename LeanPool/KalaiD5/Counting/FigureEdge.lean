@@ -47,20 +47,20 @@ theorem natCard_rank_ge_orderIso_Icc {X : Set E} {Y : Set E'} {F G : Face X}
     Nat.card {K : Face Y // K.rank = k ∧ Ψ H ≤ K} =
       Nat.card {K : Face X // K.rank = k + F.rank ∧ (H : Face X) ≤ K ∧ K ≤ G} := by
   refine Nat.card_congr
-    { toFun := fun K ↦ ⟨(Ψ.symm K.1 : Face X), ?_, ?_, (Ψ.symm K.1).2.2⟩
-      invFun := fun K ↦ ⟨Ψ ⟨K.1, H.2.1.trans K.2.2.1, K.2.2.2⟩, ?_, ?_⟩
+    { toFun := fun K ↦ ⟨(Ψ.symm K.val : Face X), ?_, ?_, (Ψ.symm K.val).property.2⟩
+      invFun := fun K ↦ ⟨Ψ ⟨K.val, H.property.1.trans K.property.2.1, K.property.2.2⟩, ?_, ?_⟩
       left_inv := fun K ↦ ?_
       right_inv := fun K ↦ ?_ }
-  · have := hΨ (Ψ.symm K.1)
+  · have := hΨ (Ψ.symm K.val)
     rw [Ψ.apply_symm_apply] at this
     omega
-  · simpa using Ψ.symm.monotone K.2.2
-  · have h1 := hΨ ⟨K.1, H.2.1.trans K.2.2.1, K.2.2.2⟩
-    have h2 := K.2.1
-    change (Ψ ⟨K.1, _⟩).rank + F.rank = K.1.rank at h1
+  · simpa using Ψ.symm.monotone K.property.2
+  · have h1 := hΨ ⟨K.val, H.property.1.trans K.property.2.1, K.property.2.2⟩
+    have h2 := K.property.1
+    change (Ψ ⟨K.val, _⟩).rank + F.rank = K.val.rank at h1
     omega
-  · exact Ψ.monotone K.2.2.1
-  · exact Subtype.ext (Ψ.apply_symm_apply K.1)
+  · exact Ψ.monotone K.property.2.1
+  · exact Subtype.ext (Ψ.apply_symm_apply K.val)
   · exact Subtype.ext (by simp)
 
 namespace PolytopeSet
@@ -102,12 +102,12 @@ private theorem exists_figure_edge (hX : PolytopeSet X) (hvw : IsEdge X v w) :
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
     let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
-    have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).2.2
+    have : Ψ.symm topY ≤ ⟨top, hvf, le_rfl⟩ := (Ψ.symm topY).property.2
     have h2 : topY ≤ Ytop := by
       simpa using Ψ.monotone this
     exact h2
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     have h4 : Ψ ⟨e, hve, het⟩ ≤ Ytop :=
       Ψ.monotone (show (⟨e, hve, het⟩ : Set.Icc vf top) ≤ ⟨top, hvf, le_rfl⟩ from het)
     have h3 := (Face.rank_strictMono hY).monotone h4
@@ -117,15 +117,16 @@ private theorem exists_figure_edge (hX : PolytopeSet X) (hvw : IsEdge X v w) :
   refine ⟨Y, hY, by omega, ?_, ?_⟩
   · rw [← hY.natCard_rank_eq_one]
     let e₁ : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ≃
-        {H : Set.Icc vf top // H.1.rank = 2} :=
-      { toFun := fun K ↦ ⟨⟨K.1, singleton_subset_iff.2 K.2.2, K.1.isFaceOf.isExtreme.subset⟩, K.2.1⟩
-        invFun := fun H ↦ ⟨H.1.1, H.2, H.1.2.1 rfl⟩
+        {H : Set.Icc vf top // H.val.rank = 2} :=
+      { toFun := fun K ↦ ⟨⟨K.val, singleton_subset_iff.2 K.property.2,
+          K.val.isFaceOf.isExtreme.subset⟩, K.property.1⟩
+        invFun := fun H ↦ ⟨H.val.val, H.property, H.val.property.1 rfl⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
     refine (Nat.card_congr (e₁.trans (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ ?_))).symm
     have := hΨ H
-    change (Ψ H).rank + vf.rank = H.1.rank at this
-    change H.1.rank = 2 ↔ (Ψ H).rank = 1
+    change (Ψ H).rank + vf.rank = H.val.rank at this
+    change H.val.rank = 2 ↔ (Ψ H).rank = 1
     omega
   · obtain ⟨y, hy, hyS⟩ := (Face.rank_eq_one_iff hY _).1 hYe
     refine ⟨y, hy, ?_⟩

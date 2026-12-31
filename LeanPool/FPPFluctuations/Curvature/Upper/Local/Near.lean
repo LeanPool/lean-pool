@@ -64,6 +64,161 @@ private theorem upper_local_mesh_rate {b U : ℝ} (hb : 0 < b) (hU : (b⁻¹) ^ 
   norm_num at hp
   simpa only [mul_inv_cancel₀ hb.ne'] using mul_le_mul_of_nonneg_left hp hb.le
 
+private theorem upper_local_near_tail_of_inputs_part1 (μ : PtNorm (1 : ℕ)) (ρ : ℝ)
+    (_hρ : (0 : ℝ) < ρ) (_hρ' : ρ < (1 / 2 : ℝ)) {Cw H T ε q₀ : ℝ} (hCw : (0 : ℝ) < Cw)
+    (hH : (0 : ℝ) < H) (hT : (1 : ℝ) ≤ T) (hε : (0 : ℝ) < ε) (hq₀ : (0 : ℝ) < q₀) :
+    let a : ℝ := T + Cw + (2 : ℝ)
+    ∀ (_ha : (1 : ℝ) ≤ a),
+    ∀ (_ha₀ : (0 : ℝ) < a),
+    ∀ (C : ℝ),
+    ∀ (θ₀ : ℝ),
+    ∀ (_hC : (0 : ℝ) < C),
+    ∀ (_hθ₀ : (0 : ℝ) < θ₀),
+    let θ : ℝ := min θ₀ a⁻¹
+    ∀ (_hθ : (0 : ℝ) < θ),
+    ∀ (N : ℕ),
+    ∀ (_hN : (1 : ℕ) ≤ N),
+    let e : ℝ := θ * a
+    ∀ (_he : (0 : ℝ) < e),
+    ∀ (_he' : e ≤ (1 : ℝ)),
+    let Rmax : ℝ := (2 : ℝ) * H + T + (2 : ℝ) + (2 : ℝ) * a
+    let K : ℝ := (3 : ℝ) * Rmax
+    ∀ (_hK : (0 : ℝ) < K),
+    let M : ℝ := (1 : ℝ) + ((2 : ℝ) * H + (4 : ℝ) * e + Cw + (1 : ℝ)) / e
+    let η : ℝ := min (1 : ℝ) ε
+    ∀ (_hη : (0 : ℝ) < η),
+    let b₀ : ℝ := min (1 : ℝ) (η / ((4 : ℝ) * C * K * M))
+    ∀ (_hb₀ : (0 : ℝ) < b₀),
+    ∀ (_hb₁ : b₀ ≤ (1 : ℝ)),
+    ∀ (_hbM : C * K * b₀ * M ≤ η / (4 : ℝ)),
+    let L : ℝ := (1 : ℝ) + b₀⁻¹ ^ (4 : ℕ) + (2 : ℝ) * ((2 : ℝ) * e + (2 : ℝ) * Rmax + C * e + C /
+      q₀)
+    ∀ (n : ℕ),
+    ∀ (Z : ℝ),
+    ∀ (x : ℝ),
+    ∀ (t : ℝ),
+    ∀ (σ : ℤ),
+    ∀ (_hn : N ≤ n),
+    ∀ (_hx : (1 : ℝ) ≤ x),
+    ∀ (_hσ : |↑σ| ≤ (1 : ℝ)),
+    ∀ (_hlam : (1 : ℝ) ≤ (1 : ℝ) + ↑σ * t),
+    let Q : ℝ := envelopeB μ ρ Z (↑n) t
+    let w : ℝ := upperWidth μ ρ Z n t
+    let p : ℝ := upperSecant μ ρ Z n t
+    ∀ (_hQ : q₀ ≤ Q),
+    ∀ (_hwN : w ≤ Cw * ↑n),
+    ∀ (c : ℝ),
+    ∀ (_hc : c ≤ (1 : ℝ)),
+    ∀ (o : Vertex (1 : ℕ)),
+    ∀ (l : ℝ),
+    ∀ (_hl : L ≤ l),
+    ∀ (_hn₀ : (0 : ℝ) < ↑n),
+    ∀ (_hQ₀ : (0 : ℝ) < Q),
+    ∀ (_hw : (0 : ℝ) < w),
+    ∀ (_hspec : ↑n * secondDiff μ t (w / ↑n) = Q),
+    ∀ (_hd : (0 : ℝ) < secondDiff μ t (w / ↑n)),
+    ∀ (_hlu : (1 : ℝ) ≤ l),
+    ∀ (_hsmall : (2 : ℝ) * e + (2 : ℝ) * Rmax + C * e + C / q₀ ≤ l / (2 : ℝ)),
+    let R : Vertex (1 : ℕ) → ℝ := fun (q : Vertex (1 : ℕ)) ↦ upperAdaptedR σ (↑n) t (q - o)
+    let Y : Vertex (1 : ℕ) → ℝ := fun (q : Vertex (1 : ℕ)) ↦ upperAdaptedY σ (↑n) t w (q - o)
+    let X : Vertex (1 : ℕ) → ℝ := fun (q : Vertex (1 : ℕ)) ↦ scCoordR (↑n) (q - o)
+    ∀ (i : ℤ),
+    ∀ (j : ℤ),
+    ∀ (k : ℤ),
+    ∀ (m : ℤ),
+    let r : ℝ := e * ↑k - e * ↑i + (2 : ℝ) * a
+    let y : ℝ := e * ↑m - e * ↑j
+    let U : ℝ := (1 : ℝ) + l + |↑i| + |↑j| + |↑k| + |↑m|
+    ∀ (_hU : (1 : ℝ) ≤ U),
+    ∀ (_hyU : |y| ≤ U),
+    let v : ℝ := b₀ * U ^ (1 / 4 : ℝ)
+    ∀ (_hv : (1 : ℝ) ≤ v),
+    ∀ (_hr : a ≤ r),
+    ∀ (_hr' : r ≤ Rmax),
+    ∀ (_hr₀ : (0 : ℝ) < r),
+    ∀ (_hshape : |y| - (2 : ℝ) * r ≤ r * reducedSlopeCost μ t (w / ↑n) (y / r)),
+    ∀ (_hW : a ^ ρ + scPairWeight ρ r y ≤ (3 : ℝ) * Rmax * √U),
+    ∀ (_herror : C * max (b₀ * U ^ (1 / 4 : ℝ) / x) ((b₀ * U ^ (1 / 4 : ℝ) / x) ^ (2 : ℕ)) *
+            (a ^ ρ + scPairWeight ρ r y) ≤
+          C * K * b₀ * U),
+    ∀ (ω : Config (1 : ℕ)),
+    ∀ (u₁ : Vertex (1 : ℕ)),
+    ∀ (u₂ : Vertex (1 : ℕ)),
+    ∀ (_hbad : (↑(passageTime ω u₁ u₂) - upperForm μ t p (point (u₂ - u₁))) / Q <
+          c * |Y u₂ - Y u₁| - ε * (|Y u₁| + |Y u₂|) - l),
+    ∀ (_h₁' : -H ≤ R u₁),
+    ∀ (_h₁₂' : R u₁ ≤ R u₂),
+    ∀ (_h₂' : R u₂ ≤ H),
+    ∀ (_hi' : |X u₁ - e * ↑i| ≤ e),
+    ∀ (_hj' : |Y u₁ - e * ↑j| ≤ e),
+    ∀ (_hk' : |X u₂ - e * ↑k| ≤ e),
+    ∀ (_hm' : |Y u₂ - e * ↑m| ≤ e),
+    let S : ℝ := |Y u₁| + |Y u₂|
+    ∀ (_hS : (0 : ℝ) ≤ S),
+    (↑(passageTime ω u₁ u₂) -
+          scLinear μ t (symmSecant μ t (scWidth μ (↑n) t (envelopeB μ ρ Z (↑n) t) / ↑n))
+            (u₂ - u₁)) /
+        envelopeB μ ρ Z (↑n) t <
+      (e * ↑k - e * ↑i + (2 : ℝ) * a) *
+              reducedSlopeCost μ t (scWidth μ (↑n) t (envelopeB μ ρ Z (↑n) t) / ↑n)
+                ((e * ↑m - e * ↑j) / (e * ↑k - e * ↑i + (2 : ℝ) * a)) -
+            C * θ * a -
+          C * max (v / x) ((v / x) ^ (2 : ℕ)) *
+            (a ^ ρ + scPairWeight ρ (e * ↑k - e * ↑i + (2 : ℝ) * a) (e * ↑m - e * ↑j)) -
+        C / envelopeB μ ρ Z (↑n) t := by
+  intro a ha ha₀ C θ₀ hC hθ₀ θ hθ N hN e he he' Rmax K hK M η hη b₀ hb₀ hb₁ hbM L n Z x t σ hn hx
+    hσ hlam Q w p hQ hwN c hc o l hl hn₀ hQ₀ hw hspec hd hlu hsmall R Y X i j k m r y U hU hyU v
+      hv hr hr' hr₀ hshape hW herror ω u₁ u₂ hbad h₁' h₁₂' h₂' hi' hj' hk' hm' S hS
+  have hidx₁ := upper_local_near_index hn₀ hw hCw hwN hσ hlam he
+    (abs_le.mpr ⟨h₁', h₁₂'.trans h₂'⟩) hi' hj'
+  have hidx₂ := upper_local_near_index hn₀ hw hCw hwN hσ hlam he
+    (abs_le.mpr ⟨h₁'.trans h₁₂', h₂'⟩) hk' hm'
+  have hU' : U ≤ M * (1 + l + S) := by
+    let A := (2 * H + 4 * e + Cw + 1) / e
+    have hA : 0 ≤ A := by dsimp [A]; positivity
+    have hsum' : |(i : ℝ)| + |(j : ℝ)| + |(k : ℝ)| + |(m : ℝ)| ≤ A * (1 + S) := by
+      dsimp only [A]
+      rw [mul_comm (_ / e), ← mul_div_assoc, mul_comm (1 + S), le_div_iff₀ he]
+      have h := mul_nonneg (show 0 ≤ 2 * H + 4 * e by positivity) hS
+      change e * (|(i : ℝ)| + |(j : ℝ)|) ≤ H + 2 * e + (Cw + 1) * |Y u₁| at hidx₁
+      change e * (|(k : ℝ)| + |(m : ℝ)|) ≤ H + 2 * e + (Cw + 1) * |Y u₂| at hidx₂
+      dsimp only [S] at h ⊢
+      linarith only [h, hidx₁, hidx₂, hCw, show
+        (|(i : ℝ)| + |(j : ℝ)| + |(k : ℝ)| + |(m : ℝ)|) * e =
+          e * (|(i : ℝ)| + |(j : ℝ)|) + e * (|(k : ℝ)| + |(m : ℝ)|) by ring,
+        show (2 * H + 4 * e + Cw + 1) * (1 + (|Y u₁| + |Y u₂|)) =
+          2 * H + 4 * e + Cw + 1 + (Cw + 1) * |Y u₁| + (Cw + 1) * |Y u₂| +
+            (2 * H + 4 * e) * (|Y u₁| + |Y u₂|) by ring]
+    change U ≤ (1 + A) * (1 + l + S)
+    dsimp only [U]
+    linarith only [hsum', mul_nonneg hA (zero_le_one.trans hlu), hS, show
+      (1 + A) * (1 + l + S) = 1 + l + S + A * (1 + S) + A * l by ring]
+  have hbudget : C * K * b₀ * U ≤ l / 2 + ε * S := calc
+    _ ≤ (C * K * b₀) * (M * (1 + l + S)) :=
+      mul_le_mul_of_nonneg_left hU' (by positivity)
+    _ = (C * K * b₀ * M) * (1 + l + S) := by ring
+    _ ≤ (η / 4) * (1 + l + S) := mul_le_mul_of_nonneg_right hbM (by positivity)
+    _ ≤ _ := by
+      have hh := mul_le_mul_of_nonneg_left (show 1 + l + S ≤ 2 * (l + S) by linarith only [hlu, hS])
+        (show 0 ≤ η / 4 by positivity)
+      have hη₁ := mul_le_mul_of_nonneg_right (min_le_left 1 ε) (zero_le_one.trans hlu)
+      have hη₂ := mul_le_mul_of_nonneg_right (min_le_right 1 ε) hS
+      linarith only [hh, hη₁, hη₂, mul_nonneg hη.le hS, show
+        η / 4 * (2 * (l + S)) = (η * l + η * S) / 2 by ring]
+  have hy' := abs_sub y (y - (Y u₂ - Y u₁))
+  rw [sub_sub_cancel, abs_sub_comm y (Y u₂ - Y u₁)] at hy'
+  have hy'' := (upper_local_mesh_delta hj' hm' : |(Y u₂ - Y u₁) - y| ≤ 2 * e)
+  have hc' := mul_le_mul_of_nonneg_right hc (abs_nonneg (Y u₂ - Y u₁))
+  rw [one_mul] at hc'
+  have hq := div_le_div_of_nonneg_left hC.le hq₀ hQ
+  rw [← upper_local_form_eq_scLinear, mul_assoc C θ a]
+  change ((passageTime ω u₁ u₂ : ℝ) - upperForm μ t p (point (u₂ - u₁))) / Q <
+    r * reducedSlopeCost μ t (w / n) (y / r) - C * e -
+      C * max (v / x) ((v / x) ^ 2) * (a ^ ρ + scPairWeight ρ r y) - C / Q
+  change _ < c * |Y u₂ - Y u₁| - ε * S - l at hbad
+  change C * max (v / x) ((v / x) ^ 2) * (a ^ ρ + scPairWeight ρ r y) ≤ _ at herror
+  linarith only [hshape, herror, hbudget, hsmall, hr', hbad, hc', hy', hy'', hq]
+
 theorem upper_local_near_tail_of_inputs
     (h_extend : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -243,54 +398,9 @@ theorem upper_local_near_tail_of_inputs
     rwa [hY₂]
   let S := |Y u₁| + |Y u₂|
   have hS : 0 ≤ S := by dsimp [S]; positivity
-  have hidx₁ := upper_local_near_index hn₀ hw hCw hwN hσ hlam he
-    (abs_le.mpr ⟨h₁', h₁₂'.trans h₂'⟩) hi' hj'
-  have hidx₂ := upper_local_near_index hn₀ hw hCw hwN hσ hlam he
-    (abs_le.mpr ⟨h₁'.trans h₁₂', h₂'⟩) hk' hm'
-  have hU' : U ≤ M * (1 + l + S) := by
-    let A := (2 * H + 4 * e + Cw + 1) / e
-    have hA : 0 ≤ A := by dsimp [A]; positivity
-    have hsum' : |(i : ℝ)| + |(j : ℝ)| + |(k : ℝ)| + |(m : ℝ)| ≤ A * (1 + S) := by
-      dsimp only [A]
-      rw [mul_comm (_ / e), ← mul_div_assoc, mul_comm (1 + S), le_div_iff₀ he]
-      have h := mul_nonneg (show 0 ≤ 2 * H + 4 * e by positivity) hS
-      change e * (|(i : ℝ)| + |(j : ℝ)|) ≤ H + 2 * e + (Cw + 1) * |Y u₁| at hidx₁
-      change e * (|(k : ℝ)| + |(m : ℝ)|) ≤ H + 2 * e + (Cw + 1) * |Y u₂| at hidx₂
-      dsimp only [S] at h ⊢
-      linarith only [h, hidx₁, hidx₂, hCw, show
-        (|(i : ℝ)| + |(j : ℝ)| + |(k : ℝ)| + |(m : ℝ)|) * e =
-          e * (|(i : ℝ)| + |(j : ℝ)|) + e * (|(k : ℝ)| + |(m : ℝ)|) by ring,
-        show (2 * H + 4 * e + Cw + 1) * (1 + (|Y u₁| + |Y u₂|)) =
-          2 * H + 4 * e + Cw + 1 + (Cw + 1) * |Y u₁| + (Cw + 1) * |Y u₂| +
-            (2 * H + 4 * e) * (|Y u₁| + |Y u₂|) by ring]
-    change U ≤ (1 + A) * (1 + l + S)
-    dsimp only [U]
-    linarith only [hsum', mul_nonneg hA (zero_le_one.trans hlu), hS, show
-      (1 + A) * (1 + l + S) = 1 + l + S + A * (1 + S) + A * l by ring]
-  have hbudget : C * K * b₀ * U ≤ l / 2 + ε * S := calc
-    _ ≤ (C * K * b₀) * (M * (1 + l + S)) :=
-      mul_le_mul_of_nonneg_left hU' (by positivity)
-    _ = (C * K * b₀ * M) * (1 + l + S) := by ring
-    _ ≤ (η / 4) * (1 + l + S) := mul_le_mul_of_nonneg_right hbM (by positivity)
-    _ ≤ _ := by
-      have hh := mul_le_mul_of_nonneg_left (show 1 + l + S ≤ 2 * (l + S) by linarith only [hlu, hS])
-        (show 0 ≤ η / 4 by positivity)
-      have hη₁ := mul_le_mul_of_nonneg_right (min_le_left 1 ε) (zero_le_one.trans hlu)
-      have hη₂ := mul_le_mul_of_nonneg_right (min_le_right 1 ε) hS
-      linarith only [hh, hη₁, hη₂, mul_nonneg hη.le hS, show
-        η / 4 * (2 * (l + S)) = (η * l + η * S) / 2 by ring]
-  have hy' := abs_sub y (y - (Y u₂ - Y u₁))
-  rw [sub_sub_cancel, abs_sub_comm y (Y u₂ - Y u₁)] at hy'
-  have hy'' := (upper_local_mesh_delta hj' hm' : |(Y u₂ - Y u₁) - y| ≤ 2 * e)
-  have hc' := mul_le_mul_of_nonneg_right hc (abs_nonneg (Y u₂ - Y u₁))
-  rw [one_mul] at hc'
-  have hq := div_le_div_of_nonneg_left hC.le hq₀ hQ
-  rw [← upper_local_form_eq_scLinear, mul_assoc C θ a]
-  change ((passageTime ω u₁ u₂ : ℝ) - upperForm μ t p (point (u₂ - u₁))) / Q <
-    r * reducedSlopeCost μ t (w / n) (y / r) - C * e -
-      C * max (v / x) ((v / x) ^ 2) * (a ^ ρ + scPairWeight ρ r y) - C / Q
-  change _ < c * |Y u₂ - Y u₁| - ε * S - l at hbad
-  change C * max (v / x) ((v / x) ^ 2) * (a ^ ρ + scPairWeight ρ r y) ≤ _ at herror
-  linarith only [hshape, herror, hbudget, hsmall, hr', hbad, hc', hy', hy'', hq]
+  exact upper_local_near_tail_of_inputs_part1 μ ρ hρ hρ' hCw hH hT hε hq₀ ha ha₀ C θ₀ hC hθ₀ hθ N
+    hN he he' hK hη hb₀ hb₁ hbM n Z x t σ hn hx hσ hlam hQ hwN c hc o l hl hn₀ hQ₀ hw hspec hd hlu
+    hsmall i j k m hU hyU hv hr hr' hr₀ hshape hW herror ω u₁ u₂ hbad h₁' h₁₂' h₂' hi' hj' hk' hm'
+    hS
 
 end FPPCurvature

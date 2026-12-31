@@ -82,12 +82,12 @@ variable {V : Type*}
 point $x \in |K|$ to $\sum_{v} x(v)\, p(v)$. -/
 noncomputable def realizeMap (K : AbstractSimplicialComplex V)
     (p : V → EuclideanSpace ℝ (Fin 3)) (x : K.Realization) : EuclideanSpace ℝ (Fin 3) :=
-  x.1.sum fun v c ↦ c • p v
+  x.val.sum fun v c ↦ c • p v
 
 /-- Explicit formula for `realizeMap` as a finitely supported barycentric sum. -/
 theorem realizeMap_def (K : AbstractSimplicialComplex V)
     (p : V → EuclideanSpace ℝ (Fin 3)) (x : K.Realization) :
-    realizeMap K p x = x.1.sum fun v c ↦ c • p v :=
+    realizeMap K p x = x.val.sum fun v c ↦ c • p v :=
   rfl
 
 /-- Evaluating `realizeMap` at a canonical vertex of `K.Realization` recovers its spatial position
@@ -106,33 +106,34 @@ theorem continuous_realizeMap (K : AbstractSimplicialComplex V)
   rw [AbstractSimplicialComplex.continuous_iff_faceInclusion]
   intro σ
   have hsum : (realizeMap K p ∘ AbstractSimplicialComplex.faceInclusion K σ) =
-      fun x : AbstractSimplicialComplex.StandardSimplex σ.1 ↦ ∑ v ∈ σ.1, x.1 v • p v := by
+      fun x : AbstractSimplicialComplex.StandardSimplex σ.val ↦ ∑ v ∈ σ.val, x.val v • p v := by
     ext x i
     change ((AbstractSimplicialComplex.faceInclusion K σ x : V →₀ ℝ).sum fun v c ↦ c • p v) i = _
     rw [AbstractSimplicialComplex.faceInclusion_val,
-      Finsupp.sum_of_support_subset x.1 (AbstractSimplicialComplex.StandardSimplex.support_subset x)
+      Finsupp.sum_of_support_subset x.val (AbstractSimplicialComplex.StandardSimplex.support_subset
+          x)
         (fun v c ↦ c • p v) (fun v _ ↦ zero_smul ℝ (p v))]
   rw [hsum]
   have hcoord : ∀ v : V,
-      Continuous (fun x : AbstractSimplicialComplex.StandardSimplex σ.1 ↦ x.1 v) := fun v ↦
+      Continuous (fun x : AbstractSimplicialComplex.StandardSimplex σ.val ↦ x.val v) := fun v ↦
     (continuous_apply v).comp (continuous_induced_dom (f := fun x :
-      AbstractSimplicialComplex.StandardSimplex σ.1 ↦ (x.1 : V → ℝ)))
+      AbstractSimplicialComplex.StandardSimplex σ.val ↦ (x.val : V → ℝ)))
   classical
   have hfin : ∀ s : Finset V,
-      Continuous (fun x : AbstractSimplicialComplex.StandardSimplex σ.1 ↦
-        ∑ v ∈ s, x.1 v • p v) := by
+      Continuous (fun x : AbstractSimplicialComplex.StandardSimplex σ.val ↦
+        ∑ v ∈ s, x.val v • p v) := by
     intro s
     induction s using Finset.induction_on with
     | empty => simpa using continuous_const
     | insert a s ha ih =>
-      have heq : (fun x : AbstractSimplicialComplex.StandardSimplex σ.1 ↦
-          ∑ v ∈ insert a s, x.1 v • p v) =
-          fun x ↦ x.1 a • p a + ∑ v ∈ s, x.1 v • p v := by
+      have heq : (fun x : AbstractSimplicialComplex.StandardSimplex σ.val ↦
+          ∑ v ∈ insert a s, x.val v • p v) =
+          fun x ↦ x.val a • p a + ∑ v ∈ s, x.val v • p v := by
         ext x i
         rw [Finset.sum_insert ha]
       rw [heq]
       exact ((hcoord a).smul continuous_const).add ih
-  exact hfin σ.1
+  exact hfin σ.val
 
 /-- The polyhedral surface $f(|K|) \subseteq \mathbb{R}^3$ determined by an abstract simplicial
 complex $K$ and vertex map $p : V \to \mathbb{R}^3$. -/
@@ -170,13 +171,13 @@ theorem isCompact_polyhedronSet [Finite V] (K : AbstractSimplicialComplex V)
 convex hull of $p(t)$. -/
 theorem realizeMap_mem_convexHull_of_support_subset {K : AbstractSimplicialComplex V}
     {p : V → EuclideanSpace ℝ (Fin 3)} {x : K.Realization} {t : Finset V}
-    (h : x.1.support ⊆ t) :
+    (h : x.val.support ⊆ t) :
     realizeMap K p x ∈ convexHull ℝ (p '' (t : Set V)) := by
-  have hsum1 : ∑ v ∈ t, x.1 v = 1 := by
-    rw [← Finsupp.sum_of_support_subset x.1 h (fun _ r ↦ r) (fun _ _ ↦ rfl)]
+  have hsum1 : ∑ v ∈ t, x.val v = 1 := by
+    rw [← Finsupp.sum_of_support_subset x.val h (fun _ r ↦ r) (fun _ _ ↦ rfl)]
     exact AbstractSimplicialComplex.Realization.sum_eq_one K x
-  have hval : realizeMap K p x = ∑ v ∈ t, x.1 v • p v :=
-    Finsupp.sum_of_support_subset x.1 h (fun v c ↦ c • p v) (fun v _ ↦ zero_smul ℝ (p v))
+  have hval : realizeMap K p x = ∑ v ∈ t, x.val v • p v :=
+    Finsupp.sum_of_support_subset x.val h (fun v c ↦ c • p v) (fun v _ ↦ zero_smul ℝ (p v))
   rw [hval]
   exact (convex_convexHull ℝ (p '' (t : Set V))).sum_mem
     (fun v _ ↦ AbstractSimplicialComplex.Realization.nonneg K x v) hsum1
@@ -187,7 +188,7 @@ theorem polyhedronSet_subset_convexHull_range (K : AbstractSimplicialComplex V)
     (p : V → EuclideanSpace ℝ (Fin 3)) :
     polyhedronSet K p ⊆ convexHull ℝ (Set.range p) := by
   rintro _ ⟨x, rfl⟩
-  refine convexHull_mono (Set.image_subset_range p (x.1.support : Set V)) ?_
+  refine convexHull_mono (Set.image_subset_range p (x.val.support : Set V)) ?_
   exact realizeMap_mem_convexHull_of_support_subset Finset.Subset.rfl
 
 /-- Applying an affine isometry equivalence of $\mathbb{R}^3$ to a realization point commutes with
@@ -197,15 +198,15 @@ theorem affineIsometryEquiv_realizeMap (K : AbstractSimplicialComplex V)
     (p : V → EuclideanSpace ℝ (Fin 3))
     (g : EuclideanSpace ℝ (Fin 3) ≃ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin 3)) (x : K.Realization) :
     g (realizeMap K p x) = realizeMap K (g ∘ p) x := by
-  have hsum1 : ∑ v ∈ x.1.support, x.1 v = 1 :=
+  have hsum1 : ∑ v ∈ x.val.support, x.val v = 1 :=
     AbstractSimplicialComplex.Realization.sum_eq_one K x
   have hcomb : ∀ q : V → EuclideanSpace ℝ (Fin 3),
-      realizeMap K q x = x.1.support.affineCombination ℝ q x.1 := by
+      realizeMap K q x = x.val.support.affineCombination ℝ q x.val := by
     intro q
     rw [Finset.affineCombination_eq_linear_combination _ _ _ hsum1]
     rfl
   rw [hcomb p, hcomb (g ∘ p)]
-  exact x.1.support.map_affineCombination p x.1 hsum1 g.toAffineMap
+  exact x.val.support.map_affineCombination p x.val hsum1 g.toAffineMap
 
 /-- `polyhedronSet` is equivariant with respect to affine isometry equivalences of
 $\mathbb{R}^3$. -/
@@ -347,13 +348,13 @@ theorem nonempty_homeomorph_sphere_of_isCombinatorialSphere [Finite V] [Decidabl
     Nonempty (polyhedronSet K p ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
   obtain ⟨eSphere⟩ := hS.nonempty_homeomorph_sphere (A := K) le_rfl
   let eSub : K.Realization ≃ₜ
-      {x : K.Realization // x.1.support ∈ K.toPreAbstractSimplicialComplex} :=
+      {x : K.Realization // x.val.support ∈ K.toPreAbstractSimplicialComplex} :=
     { toFun := fun x ↦ ⟨x, AbstractSimplicialComplex.support_mem K x⟩
       invFun := Subtype.val
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
       continuous_toFun := continuous_id.subtype_mk _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   have hclosed : Topology.IsClosedEmbedding (realizeMap K p) :=
     (continuous_realizeMap K p).isClosedEmbedding hinj
   let eRange : K.Realization ≃ₜ polyhedronSet K p := hclosed.isEmbedding.toHomeomorph
@@ -367,14 +368,14 @@ theorem hasNoSelfIntersections_of_convexHull_inter [DecidableEq V]
     {K : AbstractSimplicialComplex V} {p : V → EuclideanSpace ℝ (Fin 3)}
     (tris : Finset (Finset V))
     (hcov : ∀ σ ∈ K, ∃ t ∈ tris, σ ⊆ t)
-    (haff : ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ p v.1))
+    (haff : ∀ t ∈ tris, AffineIndependent ℝ (fun v : t ↦ p v.val))
     (hinter : ∀ t₁ ∈ tris, ∀ t₂ ∈ tris,
       convexHull ℝ (p '' (t₁ : Set V)) ∩ convexHull ℝ (p '' (t₂ : Set V)) ⊆
         convexHull ℝ (p '' ((t₁ ∩ t₂ : Finset V) : Set V))) :
     HasNoSelfIntersections K p := by
   intro x y hxy
-  obtain ⟨t₁, ht₁, hx_sub⟩ := hcov x.1.support (AbstractSimplicialComplex.support_mem K x)
-  obtain ⟨t₂, ht₂, hy_sub⟩ := hcov y.1.support (AbstractSimplicialComplex.support_mem K y)
+  obtain ⟨t₁, ht₁, hx_sub⟩ := hcov x.val.support (AbstractSimplicialComplex.support_mem K x)
+  obtain ⟨t₂, ht₂, hy_sub⟩ := hcov y.val.support (AbstractSimplicialComplex.support_mem K y)
   have hz_mem : realizeMap K p x ∈ convexHull ℝ (p '' ((t₁ ∩ t₂ : Finset V) : Set V)) := by
     apply hinter t₁ ht₁ t₂ ht₂
     exact ⟨realizeMap_mem_convexHull_of_support_subset hx_sub,
@@ -399,36 +400,38 @@ theorem hasNoSelfIntersections_of_convexHull_inter [DecidableEq V]
     rw [this, ← Finset.sum_image (f := fun z ↦ u z • z) hp_inj₁₂]
     exact hu_eq
   have eq_of_sub : ∀ (z : K.Realization) (t : Finset V),
-      t ∈ tris → z.1.support ⊆ t → t₁ ∩ t₂ ⊆ t →
-      realizeMap K p z = ∑ v ∈ t₁ ∩ t₂, w v • p v → (z.1 : V → ℝ) = w := by
+      t ∈ tris → z.val.support ⊆ t → t₁ ∩ t₂ ⊆ t →
+      realizeMap K p z = ∑ v ∈ t₁ ∩ t₂, w v • p v → (z.val : V → ℝ) = w := by
     intro z t ht hz_sub hinter_sub hz_eq
-    have hw_sum_t : ∑ v : t, w v.1 = 1 := by
+    have hw_sum_t : ∑ v : t, w v.val = 1 := by
       rw [Finset.sum_coe_sort t w, ← Finset.sum_subset hinter_sub (fun v _ hv ↦ ite_eq_right hv)]
       exact hw_sum
-    have hz_sum_t : ∑ v : t, z.1 v.1 = 1 := by
-      rw [Finset.sum_coe_sort t (fun v ↦ z.1 v)]
-      rw [← Finsupp.sum_of_support_subset z.1 hz_sub (fun _ r ↦ r) (fun _ _ ↦ rfl)]
+    have hz_sum_t : ∑ v : t, z.val v.val = 1 := by
+      rw [Finset.sum_coe_sort t (fun v ↦ z.val v)]
+      rw [← Finsupp.sum_of_support_subset z.val hz_sub (fun _ r ↦ r) (fun _ _ ↦ rfl)]
       exact AbstractSimplicialComplex.Realization.sum_eq_one K z
     have hcomb_eq :
-        (Finset.univ : Finset t).affineCombination ℝ (fun v : t ↦ p v.1) (fun v : t ↦ z.1 v.1) =
-        (Finset.univ : Finset t).affineCombination ℝ (fun v : t ↦ p v.1) (fun v : t ↦ w v.1) := by
+        (Finset.univ : Finset t).affineCombination ℝ (fun v : t ↦ p v.val)
+            (fun v : t ↦ z.val v.val) =
+        (Finset.univ : Finset t).affineCombination ℝ (fun v : t ↦ p v.val)
+            (fun v : t ↦ w v.val) := by
       rw [Finset.affineCombination_eq_linear_combination _ _ _ hz_sum_t,
         Finset.affineCombination_eq_linear_combination _ _ _ hw_sum_t]
-      simp only [Finset.sum_coe_sort t (fun v ↦ z.1 v • p v),
+      simp only [Finset.sum_coe_sort t (fun v ↦ z.val v • p v),
         Finset.sum_coe_sort t (fun v ↦ w v • p v)]
-      have h1 : ∑ v ∈ t, z.1 v • p v = realizeMap K p z :=
-        (Finsupp.sum_of_support_subset z.1 hz_sub (fun v c ↦ c • p v)
+      have h1 : ∑ v ∈ t, z.val v • p v = realizeMap K p z :=
+        (Finsupp.sum_of_support_subset z.val hz_sub (fun v c ↦ c • p v)
           (fun v _ ↦ zero_smul ℝ (p v))).symm
       have h2 : ∑ v ∈ t, w v • p v = ∑ v ∈ t₁ ∩ t₂, w v • p v :=
         (Finset.sum_subset hinter_sub fun v _ hv ↦ by
           rw [show w v = 0 from ite_eq_right hv, zero_smul]).symm
       rw [h1, h2, hz_eq]
     have hfun := (affineIndependent_iff_eq_of_fintype_affineCombination_eq ℝ
-      (fun v : t ↦ p v.1)).mp (haff t ht) _ _ hz_sum_t hw_sum_t hcomb_eq
+      (fun v : t ↦ p v.val)).mp (haff t ht) _ _ hz_sum_t hw_sum_t hcomb_eq
     funext v
     by_cases hv : v ∈ t
     · exact congrFun hfun ⟨v, hv⟩
-    · have hz0 : z.1 v = 0 := Finsupp.notMem_support_iff.mp fun hmem ↦ hv (hz_sub hmem)
+    · have hz0 : z.val v = 0 := Finsupp.notMem_support_iff.mp fun hmem ↦ hv (hz_sub hmem)
       have hw0 : w v = 0 := ite_eq_right fun hmem ↦ hv (hinter_sub hmem)
       rw [hz0, hw0]
   have hx_w := eq_of_sub x t₁ ht₁ hx_sub Finset.inter_subset_left hw_eq.symm

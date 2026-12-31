@@ -98,13 +98,13 @@ theorem hasQualitativeGrowthAt_modelSum {lam : ℝ} (hlam : 0 < lam)
     mul_nonneg hT0 hQ0
   set TQ := t ^ (min β₁ β₂ / 4) * (1 + parabolicNorm (y - z)) ^ (max q₁ q₂) with hTQdef
   rcases s with j | j
-  · have hj : 𝒯.deg j.1 < γ := hs
+  · have hj : 𝒯.deg j.val < γ := hs
     rw [TwoModel.regPi_modelSum, TwoModel.coe_piSum_single_inl, abs_mul,
       abs_of_nonneg hli]
-    have a := k₁ _ (e₁ j.1 hj t ht y)
-    have b := k₂ _ (e₂ j.1 hj t ht y)
-    calc lam⁻¹ * |M₁.regPi z (Pi.single j.1 1) t y - M₂.regPi z (Pi.single j.1 1) t y|
-        ≤ lam⁻¹ * (|M₁.regPi z (Pi.single j.1 1) t y| + |M₂.regPi z (Pi.single j.1 1) t y|) :=
+    have a := k₁ _ (e₁ j.val hj t ht y)
+    have b := k₂ _ (e₂ j.val hj t ht y)
+    calc lam⁻¹ * |M₁.regPi z (Pi.single j.val 1) t y - M₂.regPi z (Pi.single j.val 1) t y|
+        ≤ lam⁻¹ * (|M₁.regPi z (Pi.single j.val 1) t y| + |M₂.regPi z (Pi.single j.val 1) t y|) :=
           mul_le_mul_of_nonneg_left (abs_sub _ _) hli
       _ ≤ lam⁻¹ * (C₁ * TQ + C₂ * TQ) := mul_le_mul_of_nonneg_left (add_le_add a b) hli
       _ = (lam⁻¹ * (C₁ + C₂)) * TQ := by ring
@@ -127,7 +127,7 @@ theorem hdeg_structSumU (P : PolynomialSector 𝒯 N') {γ : ℝ} (hdeg : ∀ j,
     ∀ j, (TwoModel.structSumU P).deg j < γ → -4 < (TwoModel.structSumU P).deg j := by
   intro j hj
   rcases j with j | j
-  · exact hdeg j.1 hj
+  · exact hdeg j.val hj
   · exact hdeg j hj
 
 end RegularityStructures.Potential

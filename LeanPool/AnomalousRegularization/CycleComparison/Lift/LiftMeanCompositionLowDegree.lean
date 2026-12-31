@@ -414,7 +414,7 @@ theorem liftSequence_identity_ambient_data (Q : LiftOperatorData ι h D)
           := by
       funext t
       exact congrArg l (liftSequence_identity_coefficient Q sX sZ a b N H Cc hseq α _
-        (Set.projIcc a b hab t).2 X z v u)
+        (Set.projIcc a b hab t).property X z v u)
     rw [he]
     exact measurable_const
 

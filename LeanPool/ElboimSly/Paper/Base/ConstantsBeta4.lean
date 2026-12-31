@@ -99,7 +99,7 @@ theorem exists_beta0 {d : ℕ} (hd : 1 ≤ d) :
     rw [Real.rpow_def_of_pos hβ0, mul_comm]
   have hsq : Real.sqrt β = Real.exp (t / 2) := by
     have e : Real.exp (t / 2) ^ 2 = β := by
-      rw [← Real.exp_nat_mul, hβt]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul, hβt]; congr 1; push_cast; ring
     rw [← e, Real.sqrt_sq (Real.exp_pos _).le]
   have hn : ∀ n : ℕ, (4 : ℝ) ^ n < β → (n : ℝ) ≤ t := fun n hn4 =>
     le_of_four_pow_lt (by rw [← hβt]; exact hn4)

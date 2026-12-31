@@ -54,27 +54,27 @@ noncomputable def sourceSecondMomentum : SourceHilbert hm U →L[ℝ]
 
 theorem sourceFirstMomentum_coe (u : SourceTestSpace hm U) :
     sourceFirstMomentum hm U (u : SourceHilbert hm U) =
-      (spatialFourierSchwartz u.1.1 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
+      (spatialFourierSchwartz u.val.1 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
   ext φ
   change unweightedMomentumDistribution hm
     (sourceEmbedding hm U (sourceFirst hm U (u : SourceHilbert hm U))) φ = _
   rw [sourceEmbedding_first_coe, unweightedMomentumDistribution_apply, SchwartzMap.coe_apply]
   apply integral_congr_ae
-  filter_upwards [(ae_oneParticleMeasure_iff hm).mp (coeFn_timeZeroL2 hm (u.1.1, 0))]
+  filter_upwards [(ae_oneParticleMeasure_iff hm).mp (coeFn_timeZeroL2 hm (u.val.1, 0))]
     with p hp
   simp only [hp, timeZeroOneParticle, spatialFourier_zero, mul_zero, add_zero,
     spatialFourierSchwartz_apply, smul_eq_mul]
 
 theorem sourceSecondMomentum_coe (u : SourceTestSpace hm U) :
     sourceSecondMomentum hm U (u : SourceHilbert hm U) =
-      (spatialFourierSchwartz u.1.2 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
+      (spatialFourierSchwartz u.val.2 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
   ext φ
   change unweightedMomentumDistribution hm
     (sourceEmbedding hm U (sourceSecond hm U (u : SourceHilbert hm U)))
       (SchwartzMap.smulLeftCLM ℂ (sourceSecondMultiplier m) φ) = _
   rw [sourceEmbedding_second_coe, unweightedMomentumDistribution_apply, SchwartzMap.coe_apply]
   apply integral_congr_ae
-  filter_upwards [(ae_oneParticleMeasure_iff hm).mp (coeFn_timeZeroL2 hm (0, u.1.2))]
+  filter_upwards [(ae_oneParticleMeasure_iff hm).mp (coeFn_timeZeroL2 hm (0, u.val.2))]
     with p hp
   rw [SchwartzMap.smulLeftCLM_apply_apply (hasTemperateGrowth_sourceSecondMultiplier hm)]
   simp only [hp, timeZeroOneParticle, spatialFourier_zero, zero_add,
@@ -82,7 +82,7 @@ theorem sourceSecondMomentum_coe (u : SourceTestSpace hm U) :
   have hω : (dispersion m p : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (hm.trans_le (le_dispersion hm.le p)).ne'
   field_simp [hω]
-  linear_combination -φ p * spatialFourier u.1.2 p * Complex.I_sq
+  linear_combination -φ p * spatialFourier u.val.2 p * Complex.I_sq
 
 /-- The completed first position component, as an actual tempered distribution. -/
 noncomputable def sourceFirstDistribution : SourceHilbert hm U →L[ℝ]
@@ -96,18 +96,18 @@ noncomputable def sourceSecondDistribution : SourceHilbert hm U →L[ℝ]
 
 theorem sourceFirstDistribution_coe (u : SourceTestSpace hm U) :
     sourceFirstDistribution hm U (u : SourceHilbert hm U) =
-      (spatialSchwartz u.1.1 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
+      (spatialSchwartz u.val.1 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
   change sourceInverseFourier (sourceFirstMomentum hm U (u : SourceHilbert hm U)) = _
   rw [sourceFirstMomentum_coe, sourceInverseFourier_spatialFourier]
 
 theorem sourceSecondDistribution_coe (u : SourceTestSpace hm U) :
     sourceSecondDistribution hm U (u : SourceHilbert hm U) =
-      (spatialSchwartz u.1.2 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
+      (spatialSchwartz u.val.2 : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) := by
   change sourceInverseFourier (sourceSecondMomentum hm U (u : SourceHilbert hm U)) = _
   rw [sourceSecondMomentum_coe, sourceInverseFourier_spatialFourier]
 
 private theorem spatialSchwartz_pairing_eq_zero_of_support (f : SpatialTestFunction)
-    (hf : tsupport f.1 ⊆ U)
+    (hf : tsupport f.val ⊆ U)
     (φ : SchwartzMap (EuclideanSpace ℝ (Fin 3)) ℂ)
     (hφ : tsupport φ ⊆ (closure U)ᶜ) :
     (spatialSchwartz f : TemperedDistribution (EuclideanSpace ℝ (Fin 3)) ℂ) φ = 0 := by
@@ -117,7 +117,7 @@ private theorem spatialSchwartz_pairing_eq_zero_of_support (f : SpatialTestFunct
   by_cases hx : φ x = 0
   · simp [hx]
   · have hxout : x ∉ closure U := hφ (subset_tsupport φ hx)
-    have hfx : x ∉ tsupport f.1 := fun h => hxout (subset_closure (hf h))
+    have hfx : x ∉ tsupport f.val := fun h => hxout (subset_closure (hf h))
     simp [spatialSchwartz_apply, image_eq_zero_of_notMem_tsupport hfx]
 
 /-- Continuity propagates vanishing of every exterior test pairing through the actual completion. -/
@@ -130,7 +130,7 @@ theorem sourceFirstDistribution_isVanishingOn (u : SourceHilbert hm U) :
   refine UniformSpace.Completion.induction_on u (isClosed_eq hcont continuous_const) ?_
   intro v
   rw [sourceFirstDistribution_coe]
-  exact spatialSchwartz_pairing_eq_zero_of_support U v.1.1 v.2.1 φ hφ
+  exact spatialSchwartz_pairing_eq_zero_of_support U v.val.1 v.property.1 φ hφ
 
 theorem sourceSecondDistribution_isVanishingOn (u : SourceHilbert hm U) :
     Distribution.IsVanishingOn (sourceSecondDistribution hm U u) (closure U)ᶜ := by
@@ -141,7 +141,7 @@ theorem sourceSecondDistribution_isVanishingOn (u : SourceHilbert hm U) :
   refine UniformSpace.Completion.induction_on u (isClosed_eq hcont continuous_const) ?_
   intro v
   rw [sourceSecondDistribution_coe]
-  exact spatialSchwartz_pairing_eq_zero_of_support U v.1.2 v.2.2 φ hφ
+  exact spatialSchwartz_pairing_eq_zero_of_support U v.val.2 v.property.2 φ hφ
 
 /-- Completion enlarges the support bound to `closure U`, exactly as required. -/
 theorem dsupport_sourceFirstDistribution_subset (u : SourceHilbert hm U) :

@@ -83,7 +83,7 @@ lemma commute_spins {T : End ℤ_[p] H}
     (h : ∀ q, q = p ∨ q ∈ Q → ∀ k, Commute T (roll p H (hereK q k))) (i) :
     Commute T (spins p H Q i) :=
   commute_gust (W := reel p H) (J := facet p H Q)
-    (h p (.inl rfl)) (fun q => h _ (.inr q.2) _) i
+    (h p (.inl rfl)) (fun q => h _ (.inr q.property) _) i
 
 lemma cool_relation {q : Primes} (qp : q ≠ p) (nq : q ∉ Q)
     {d : ℕ} {x y : H} (hx : Cool (spins p H Q) d x)
@@ -98,7 +98,7 @@ lemma cool_relation {q : Primes} (qp : q ≠ p) (nq : q ∉ Q)
   refine ⟨i, ?_⟩
   cases i with
   | inl j => exact rd v p qp.symm _
-  | inr l => exact rd v l (fun e => nq (e ▸ l.2)) _
+  | inr l => exact rd v l (fun e => nq (e ▸ l.property)) _
 
 lemma cool_shift {q : Primes} (qp : q ≠ p) (nq : q ∉ Q)
     {d : ℕ} {x : H} (hx : Cool (spins p H Q) d x) (g : Gq q) :
@@ -155,6 +155,6 @@ lemma GridOK.sail {n} (ok : GridOK p n Q) (ct : ∀ x : H, Centered x)
   rw [← dress_blank ok.np] at lv
   refine ⟨v,mv,kv,bv, fun i => ?_, row Q, row_nodup _, row_cover _, by rw [reel_norm, e]⟩
   rw [facet, ← map_pow]
-  exact dressed_pow lv i.2 (ok.dv _ i.2)
+  exact dressed_pow lv i.property (ok.dv _ i.property)
 
 end OAI.NumberTheory.RankCircuits.XL.Sys

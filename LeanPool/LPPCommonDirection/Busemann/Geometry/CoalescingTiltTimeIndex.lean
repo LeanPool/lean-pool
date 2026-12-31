@@ -172,7 +172,7 @@ theorem timeIndex_isEmbedding
     simpa using hDistance x y
   have hScalarContinuous :
       Continuous (fun x : CoalescingTilt μ => x.val.1 - x.val.2) :=
-    (continuous_fst.sub continuous_snd).comp continuous_subtype_val
+    (continuous_fst.sub continuous_snd).comp continuous_subtypeVal
   have hTimeMembership (x : CoalescingTilt μ) :
       x.val.1 - x.val.2 ∈ timeSet μ := ⟨x, rfl⟩
   have hContinuous : Continuous (timeIndex μ) := by

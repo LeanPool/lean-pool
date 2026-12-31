@@ -151,13 +151,13 @@ theorem lps_strong_separated_identity
   have hψi (i : Fin 3) : HasCompactSupport (fun x => ψ x i) :=
     hψc.comp_left (g := fun v : Vec3 => v i) rfl
   have hMU : MemLp (fun q : Vec3 × ℝ => u (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMu
+    lps_memLp_slab_to_prod_of_memLp hMu
   have hMDU : MemLp (fun q : Vec3 × ℝ => Du (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMDu
+    lps_memLp_slab_to_prod_of_memLp hMDu
   have hMD2U : MemLp (fun q : Vec3 × ℝ => D2u (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMD2
+    lps_memLp_slab_to_prod_of_memLp hMD2
   have hMDtU : MemLp (fun q : Vec3 × ℝ => Dtu (parabolicHomeomorph.symm q)) 2 ν :=
-    lps_memLp_slab_to_prod hMDt
+    lps_memLp_slab_to_prod_of_memLp hMDt
   -- the separated test functions
   have hΦmem (i : Fin 3) := lps_separated_test_mem hχ hχc hχs (hψ i) (hψi i)
   have hφ := lps_sep_vec_mem hχ hχc hχs hψ hψc

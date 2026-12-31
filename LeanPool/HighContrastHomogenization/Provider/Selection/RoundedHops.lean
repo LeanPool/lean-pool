@@ -251,7 +251,7 @@ private theorem normalized_cross_le_exp {m₀ m₁ : Mat d}
     exact mul_le_mul_of_nonneg_right hc (relSize_nonneg _ _)
   have hexp : Real.exp (projDist m₀ m₁) ^ 2 =
       relSize m₀ m₁ * relSize m₁ m₀ := by
-    rw [projDist_def, ← Real.exp_nat_mul]
+    rw [projDist_def, ← Real.exp_natCast_mul]
     have hr₀ := relSize_pos h₀ h₁
     have hr₁ := relSize_pos h₁ h₀
     rw [show ((2 : ℕ) : ℝ) * ((1 / 2) *

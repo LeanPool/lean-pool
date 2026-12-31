@@ -34,7 +34,7 @@ universe u v
 
 variable {α : Type u} {β : Type v} {S : Type} [TopologicalSpace S] [T2Space S] {G : Graph α β} {Seg
   : Set (Society α β)} {D : Society α β → Set S} {ν : α → S} {ρ : ℕ}
-  {V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ}
+  {V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ}
 
 omit [T2Space S] in
 theorem VortexCut.finite_V {s : Society α β} {E : Set S} (W : VortexCut s E ν ρ)
@@ -58,7 +58,7 @@ theorem VortexCut.mem_between {s : Society α β} {E : Set S} (W : VortexCut s E
 variable (V) in
 /-- The graphs of the cells. -/
 def gr : Idx V → Hypergraph α β
-  | .inl a => Hypergraph.ofGraph a.1.G a.1.finite_V a.1.finite_E
+  | .inl a => Hypergraph.ofGraph a.val.G a.val.finite_V a.val.finite_E
   | .inr x => addVertex (Hypergraph.ofGraph ((V x.1).X x.2) ((V x.1).finite_V _)
     ((V x.1).finite_E _)) ((V x.1).t ((V x.1).nx x.2))
 
@@ -77,7 +77,7 @@ theorem gr_vertex_sub (i : Idx V) : (gr V i).vertexSet ⊆ V((soc V i).G) := by
   · rw [gr_inr_vertex]
     refine union_subset ((V m).dec.le_G a).vertexSet_mono ?_
     rintro _ rfl
-    exact m.1.bar_subset (t_mem_bar m _)
+    exact m.val.bar_subset (t_mem_bar m _)
 
 omit [T2Space S] in
 theorem gr_edge_sub (i : Idx V) : (gr V i).edgeSet ⊆ E((soc V i).G) := by
@@ -110,11 +110,11 @@ include hseg
 omit [T2Space S] in
 theorem gr_le (i : Idx V) : gr V i ≤ Hypergraph.ofGraph G hGV hGE := by
   rcases i with a | ⟨m, a⟩
-  · exact ofGraph_le (hseg.le _ a.2.1) _ _ _ _
-  · have h := ofGraph_le (((V m).dec.le_G a).trans (hseg.le _ m.2.1))
+  · exact ofGraph_le (hseg.le _ a.property.1) _ _ _ _
+  · have h := ofGraph_le (((V m).dec.le_G a).trans (hseg.le _ m.property.1))
       ((V m).finite_V a) ((V m).finite_E a) hGV hGE
     refine ⟨?_, ?_, fun e he => h.ends_eq e he⟩
-    · exact (gr_vertex_sub (.inr ⟨m, a⟩)).trans (hseg.le _ m.2.1).vertexSet_mono
+    · exact (gr_vertex_sub (.inr ⟨m, a⟩)).trans (hseg.le _ m.property.1).vertexSet_mono
     · exact h.edgeSet_subset
 
 omit [T2Space S] in

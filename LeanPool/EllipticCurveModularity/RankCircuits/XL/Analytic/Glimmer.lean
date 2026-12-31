@@ -62,7 +62,7 @@ lemma tendsto_of_pow_tail (hn : n ≠ 0) {g : ℂ → ℂ}
   have ef : Set.EqOn (g^n) (f^n) s := by
     intro z hz
     dsimp [f]
-    rw [mul_pow,hr,← exp_nat_mul,mul_div_cancel₀ _ ne,exp_log (slitPlane_ne_zero (bs hz).2)]
+    rw [mul_pow,hr,← exp_natCast_mul,mul_div_cancel₀ _ ne,exp_log (slitPlane_ne_zero (bs hz).2)]
     exact (mul_div_cancel₀ _ hc).symm
   obtain ⟨d,hd,ed⟩ := root_scale hn os (convex_halfSpace_im_gt b).isPreconnected
     (fun _ hz => (bs hz).1) af ef

@@ -142,7 +142,7 @@ theorem normalizedVandermonde_memLp {n : ℕ}
       (complexGaussianMeasure n) :=
     ((continuous_vandermonde.const_mul _).aestronglyMeasurable).mul
       ((Lp.aestronglyMeasurable u).mono_ac hac)
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (p := 2) (by norm_num)]
   rw [eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num) hf,
     eLpNorm'_eq_lintegral_eNorm]
   norm_num only [ENNReal.toReal_ofNat]

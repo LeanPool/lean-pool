@@ -67,7 +67,21 @@ def motion (s : ℝ) : SE2 := (PartC.frame s).inv
 
 theorem motion_zero : motion 0 = SE2.one := by
   change (Romik.frame PartC.params 0).inv = SE2.one
-  simp [Romik.frame, Romik.angle, PartC.pathZero, SE2.inv, SE2.one]
+  have heq : ∀ g₁ g₂ : SE2, g₁.c = g₂.c → g₁.s = g₂.s → g₁.tx = g₂.tx → g₁.ty = g₂.ty →
+      g₁ = g₂ := by
+    rintro ⟨_, _, _, _, _⟩ ⟨_, _, _, _, _⟩ rfl rfl rfl rfl
+    rfl
+  apply heq
+  · change Real.cos (0 * (Real.pi / 2)) = 1
+    simp
+  · change -Real.sin (0 * (Real.pi / 2)) = 0
+    simp
+  · change -(Real.cos (0 * (Real.pi / 2)) * (Romik.path PartC.params (0 * (Real.pi / 2))).1 +
+        Real.sin (0 * (Real.pi / 2)) * (Romik.path PartC.params (0 * (Real.pi / 2))).2) = 0
+    simp [PartC.pathZero]
+  · change Real.sin (0 * (Real.pi / 2)) * (Romik.path PartC.params (0 * (Real.pi / 2))).1 -
+        Real.cos (0 * (Real.pi / 2)) * (Romik.path PartC.params (0 * (Real.pi / 2))).2 = 0
+    simp [PartC.pathZero]
 
 theorem motion_continuous : SE2.ContinuousPath motion :=
   SE2.continuousPath_inv PartC.frameContinuous
@@ -341,7 +355,7 @@ def sofa : Set Plane := toPlane '' PartC.G
 def motion (s : I) : Rigid := ofSE2 (Existing.motion (s : ℝ))
 
 theorem motion_continuous : Continuous motion :=
-  (continuous_ofSE2_path Existing.motion Existing.motion_continuous).comp continuous_subtype_val
+  (continuous_ofSE2_path Existing.motion Existing.motion_continuous).comp continuous_subtypeVal
 
 /-- All seven motion requirements hold for the coordinate image of the
 already certified Gerver set. No additional geometric assumptions occur. -/
@@ -452,7 +466,11 @@ theorem romikFrame_eq_worldFrame (p : Romik.Params) (s : ℝ) :
 theorem romikFrame_zero_act (p : Romik.Params)
     (hzero : Romik.path p 0 = (0, 0)) (q : Point) :
     (Romik.frame p 0).act q = q := by
-  simp [Romik.frame, Romik.angle, hzero, SE2.act]
+  change (Real.cos (0 * (Real.pi / 2)) * q.1 - Real.sin (0 * (Real.pi / 2)) * q.2 +
+      (Romik.path p (0 * (Real.pi / 2))).1,
+      Real.sin (0 * (Real.pi / 2)) * q.1 + Real.cos (0 * (Real.pi / 2)) * q.2 +
+      (Romik.path p (0 * (Real.pi / 2))).2) = q
+  simp [hzero]
 
 /-- The already proved five-phase algebra now uses the canonical rotation. -/
 theorem closedPath_rotation (d : Reduced.Params)

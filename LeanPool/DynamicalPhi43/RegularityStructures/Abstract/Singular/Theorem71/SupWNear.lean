@@ -41,7 +41,7 @@ theorem exists_abs_kGammaRemG_apply_emb_le_win_near (𝒯 : RegularityStructure 
     (P : PolynomialSector 𝒯 N') (hN : N' ≤ N) (kk : PolyIndex N')
     (hk : polyDeg N' kk < γ + 2)
     (hni : ∀ i, i ∉ Set.range P.emb → α ≤ 𝒯.deg i → 𝒯.deg i < γ →
-      (multiDeg kk.1 : ℝ) ≠ 𝒯.deg i + 2) :
+      (multiDeg kk.val : ℝ) ≠ 𝒯.deg i + 2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : Model 𝒯 parabolicSemigroup) (f : ParabolicSpace → ι → ℝ)
       (T Cf CPi CGam : ℝ),
       LayerSettingWNear M f γ η α Cf CPi CGam T →
@@ -51,19 +51,19 @@ theorem exists_abs_kGammaRemG_apply_emb_le_win_near (𝒯 : RegularityStructure 
       |(M.kGammaRemG h r P I γ f x) (P.emb kk)| ≤
         C * (max 1 CGam * CPi) * Cf *
           singularWeight timeZeroDist x ^ (min α η + 2 - polyDeg N' kk) := by
-  have hk' : (multiDeg kk.1 : ℝ) < γ + 2 := hk
+  have hk' : (multiDeg kk.val : ℝ) < γ + 2 := hk
   obtain ⟨C₁, hC₁0, hC₁⟩ := exists_abs_kGammaS_apply_emb_le_win_near 𝒯 γ η α hdeg hγ hαγ hαη
-    hp.shell hp.causal kk.1 hk' P hN hni
+    hp.shell hp.causal kk.val hk' P hN hni
   obtain ⟨C₂, hC₂0, hC₂⟩ := exists_abs_remPairing_le_weight_win_near 𝒯 γ η α hdeg hγ hαγ hαη
-    hp.rem kk.1
+    hp.rem kk.val
   refine ⟨C₁ + C₂, add_nonneg hC₁0 hC₂0,
     fun M f T Cf CPi CGam S hM I V hfV hIp x hx => ?_⟩
   have h1 := hC₁ M f T Cf CPi CGam S hM I V hfV hIp hx kk rfl
   have h2 := hC₂ M f T Cf CPi CGam S x hx
-  have hf1 : (1 : ℝ) ≤ multiFactorial kk.1 := by exact_mod_cast multiFactorial_pos kk.1
+  have hf1 : (1 : ℝ) ≤ multiFactorial kk.val := by exact_mod_cast multiFactorial_pos kk.val
   have h3 : |M.remVecG r P γ f x (P.emb kk)| ≤
       C₂ * (max 1 CGam * CPi) * Cf *
-        singularWeight timeZeroDist x ^ (min α η + 2 - (multiDeg kk.1 : ℝ)) := by
+        singularWeight timeZeroDist x ^ (min α η + 2 - (multiDeg kk.val : ℝ)) := by
     rw [remVecG_apply_emb]
     simp only [hk, ↓reduceIte]
     rw [abs_div, abs_of_pos (lt_of_lt_of_le one_pos hf1)]
@@ -74,10 +74,10 @@ theorem exists_abs_kGammaRemG_apply_emb_le_win_near (𝒯 : RegularityStructure 
   have e : (C₁ + C₂) * (max 1 CGam * CPi) * Cf *
       singularWeight timeZeroDist x ^ (min α η + 2 - polyDeg N' kk) =
       C₁ * (max 1 CGam * CPi) * Cf * singularWeight timeZeroDist x ^
-        (min α η + 2 - (multiDeg kk.1 : ℝ)) +
+        (min α η + 2 - (multiDeg kk.val : ℝ)) +
       C₂ * (max 1 CGam * CPi) * Cf * singularWeight timeZeroDist x ^
-        (min α η + 2 - (multiDeg kk.1 : ℝ)) := by
-    have hpd : polyDeg N' kk = (multiDeg kk.1 : ℝ) := rfl
+        (min α η + 2 - (multiDeg kk.val : ℝ)) := by
+    have hpd : polyDeg N' kk = (multiDeg kk.val : ℝ) := rfl
     rw [hpd]; ring
   rw [e]
   exact add_le_add h1 h3

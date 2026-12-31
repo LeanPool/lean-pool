@@ -55,16 +55,16 @@ theorem exists_uniform_finite_euclidean_ball_cover_with_bounded_overlap
     ∃ N : ℕ, ∀ r : ℝ, 0 < r →
       ∃ s : Fin N → Set {x : Vec3 // x ∈ K},
         (∀ i, (s i).PairwiseDisjoint
-          (fun x => Metric.closedBall (vec3Homeomorph x.1) r)) ∧
+          (fun x => Metric.closedBall (vec3Homeomorph x.val) r)) ∧
         ∃ t : Finset (Σ i : Fin N, {x : {x : Vec3 // x ∈ K} // x ∈ s i}),
-          K ⊆ ⋃ p ∈ t, vec3Ball p.2.1.1 r := by
+          K ⊆ ⋃ p ∈ t, vec3Ball p.2.val.val r := by
   classical
   obtain ⟨N, τ, hτ, hN⟩ :=
     HasBesicovitchCovering.no_satelliteConfig (α := L2Vec3)
   refine ⟨N, fun r hr => ?_⟩
   let β : Type := {x : Vec3 // x ∈ K}
   let q : Besicovitch.BallPackage β L2Vec3 := {
-    c := fun x => vec3Homeomorph x.1
+    c := fun x => vec3Homeomorph x.val
     r := fun _ => r
     rpos := fun _ => hr
     r_bound := r
@@ -72,15 +72,15 @@ theorem exists_uniform_finite_euclidean_ball_cover_with_bounded_overlap
   obtain ⟨s, hsDisjoint, hsCover⟩ :=
     Besicovitch.exist_disjoint_covering_families hτ hN q
   let I : Type := Σ i : Fin N, {x : β // x ∈ s i}
-  have hcover : K ⊆ ⋃ p : I, vec3Ball p.2.1.1 r := by
+  have hcover : K ⊆ ⋃ p : I, vec3Ball p.2.val.val r := by
     intro x hx
     have hxrange : vec3Homeomorph x ∈ Set.range q.c := ⟨⟨x, hx⟩, rfl⟩
     rcases Set.mem_iUnion.mp (hsCover hxrange) with ⟨i, hi⟩
     rcases Set.mem_iUnion.mp hi with ⟨y, hy⟩
     rcases Set.mem_iUnion.mp hy with ⟨hyS, hxy⟩
     let p : I := ⟨i, ⟨y, hyS⟩⟩
-    have hballEq : vec3Ball y.1 r =
-        vec3Homeomorph ⁻¹' Metric.ball (vec3Homeomorph y.1) r := by
+    have hballEq : vec3Ball y.val r =
+        vec3Homeomorph ⁻¹' Metric.ball (vec3Homeomorph y.val) r := by
       ext z
       simp only [mem_preimage, mem_vec3Ball, Metric.mem_ball,
         vec3Homeomorph_apply, dist_eq_norm, ← WithLp.toLp_sub,
@@ -89,11 +89,11 @@ theorem exists_uniform_finite_euclidean_ball_cover_with_bounded_overlap
     refine ⟨p, ?_⟩
     rw [hballEq]
     exact hxy
-  have hopen : ∀ p : I, IsOpen (vec3Ball p.2.1.1 r) := by
+  have hopen : ∀ p : I, IsOpen (vec3Ball p.2.val.val r) := by
     intro p
-    exact CKN.Foundation.Parabolic.isOpen_vec3Ball p.2.1.1 r
+    exact CKN.Foundation.Parabolic.isOpen_vec3Ball p.2.val.val r
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover
-    (fun p : I => vec3Ball p.2.1.1 r) hopen hcover
+    (fun p : I => vec3Ball p.2.val.val r) hopen hcover
   exact ⟨s, hsDisjoint, t, ht⟩
 
 
@@ -108,26 +108,26 @@ theorem exists_weighted_colored_finite_vec3_ball_cover
         Vec3 → ℝ,
       (∀ i, (s i).PairwiseDisjoint
         (fun x => Metric.closedBall
-          (CKN.Foundation.Parabolic.vec3Homeomorph x.1) r)) ∧
-      K ⊆ ⋃ p ∈ t, CKN.Foundation.Parabolic.vec3Ball p.2.1.1 r ∧
+          (CKN.Foundation.Parabolic.vec3Homeomorph x.val) r)) ∧
+      K ⊆ ⋃ p ∈ t, CKN.Foundation.Parabolic.vec3Ball p.2.val.val r ∧
       (∀ p, Measurable (φ p)) ∧
       (∀ p y, 0 ≤ φ p y ∧ φ p y ≤ 1) ∧
       (∀ y ∈ K, ∑ p, φ p y = 1) ∧
       (∀ p y, y ∈ K → φ p y ≠ 0 → y ∈ CKN.Foundation.Parabolic.vec3Ball
-        p.1.2.1.1 r) ∧
+        p.val.2.val.val r) ∧
       (∀ p y, y ∉ K → φ p y = 0) ∧
       (∀ (p q : {p : Σ i : Fin N,
           {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t}),
-        p ≠ q → p.1.1 = q.1.1 →
-         Disjoint (CKN.Foundation.Parabolic.vec3Ball p.1.2.1.1 r)
-           (CKN.Foundation.Parabolic.vec3Ball q.1.2.1.1 r)) := by
+        p ≠ q → p.val.1 = q.val.1 →
+         Disjoint (CKN.Foundation.Parabolic.vec3Ball p.val.2.val.val r)
+           (CKN.Foundation.Parabolic.vec3Ball q.val.2.val.val r)) := by
   classical
   obtain ⟨N, hcoverAll⟩ :=
     exists_uniform_finite_euclidean_ball_cover_with_bounded_overlap hK
   refine ⟨N, fun r hr => ?_⟩
   obtain ⟨s, hsDisjoint, t, hsCover⟩ := hcoverAll r hr
   let ι := {p : Σ i : Fin N, {x : {x : Vec3 // x ∈ K} // x ∈ s i} // p ∈ t}
-  let c : ι → Vec3 := fun p => p.1.2.1.1
+  let c : ι → Vec3 := fun p => p.val.2.val.val
   have hcover : K ⊆ ⋃ p : ι, CKN.Foundation.Parabolic.vec3Ball (c p) r := by
     intro y hy
     rcases Set.mem_iUnion.mp (hsCover hy) with ⟨p, hp⟩
@@ -147,7 +147,7 @@ theorem exists_weighted_colored_finite_vec3_ball_cover
       ← WithLp.toLp_sub, CKN.Foundation.Parabolic.vec3EuclideanNorm_eq_l2]
   have hcenterEq {i j : Fin N} (hij : i = j)
       (a : {x : {x : Vec3 // x ∈ K} // x ∈ s i})
-      (b : {x : {x : Vec3 // x ∈ K} // x ∈ s j}) (hab : a.1 = b.1) :
+      (b : {x : {x : Vec3 // x ∈ K} // x ∈ s j}) (hab : a.val = b.val) :
       (⟨i, a⟩ : Σ k : Fin N,
         {x : {x : Vec3 // x ∈ K} // x ∈ s k}) = ⟨j, b⟩ := by
     apply Sigma.ext hij
@@ -158,30 +158,30 @@ theorem exists_weighted_colored_finite_vec3_ball_cover
     exact hab
   have hmemColor {i j : Fin N} (hij : i = j)
       (b : {x : {x : Vec3 // x ∈ K} // x ∈ s j}) :
-      b.1 ∈ s i := by
+      b.val ∈ s i := by
     cases hij
-    exact b.2
+    exact b.property
   refine ⟨s, t, φ, hsDisjoint, hsCover, hφ, hweight, hsum,
     hsupport', hzero, ?_⟩
   intro p q hpq hcolor
-  have hpcenter : p.1.2.1 ≠ q.1.2.1 := by
+  have hpcenter : p.val.2.val ≠ q.val.2.val := by
     intro heq
     apply hpq
     apply Subtype.ext
-    exact hcenterEq hcolor p.1.2 q.1.2 heq
-  have hqmem : q.1.2.1 ∈ s p.1.1 := by
-    exact hmemColor hcolor q.1.2
-  have hclosed := (hsDisjoint p.1.1).disjoint_of_ne
-    p.1.2.2 hqmem hpcenter
+    exact hcenterEq hcolor p.val.2 q.val.2 heq
+  have hqmem : q.val.2.val ∈ s p.val.1 := by
+    exact hmemColor hcolor q.val.2
+  have hclosed := (hsDisjoint p.val.1).disjoint_of_ne
+    p.val.2.property hqmem hpcenter
   apply Set.disjoint_left.mpr
   intro y hy₁ hy₂
   have hy₁' : CKN.Foundation.Parabolic.vec3Homeomorph y ∈ Metric.ball
-      (CKN.Foundation.Parabolic.vec3Homeomorph p.1.2.1.1) r := by
+      (CKN.Foundation.Parabolic.vec3Homeomorph p.val.2.val.val) r := by
     have h := hy₁
     rw [hballEq] at h
     simpa only [Set.mem_preimage] using h
   have hy₂' : CKN.Foundation.Parabolic.vec3Homeomorph y ∈ Metric.ball
-      (CKN.Foundation.Parabolic.vec3Homeomorph q.1.2.1.1) r := by
+      (CKN.Foundation.Parabolic.vec3Homeomorph q.val.2.val.val) r := by
     have h := hy₂
     rw [hballEq] at h
     simpa only [Set.mem_preimage] using h

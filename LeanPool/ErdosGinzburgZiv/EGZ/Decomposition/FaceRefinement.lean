@@ -183,7 +183,7 @@ noncomputable def upperOrderEmbedding :
   toFun := upper Φ anchor selected hp
   inj' _ _ h :=
     congrArg (fun a : (decomposition Φ anchor selected hp).flag.Node ↦
-      projection Φ anchor a.1) h
+      projection Φ anchor a.val) h
   map_rel_iff' := by
     intro x y
     exact TwoLayer.upper_le_upper anchor x y
@@ -290,7 +290,7 @@ open Classical in
 /-- Both layers retain the old nodewise coordinate bounds. -/
 theorem isKBounded {K : Φ.flag.Node → ℕ} (hK : Φ.IsKBounded K) :
     (decomposition Φ anchor selected hp).IsKBounded
-      (fun x ↦ K (projection Φ anchor x.1)) :=
+      (fun x ↦ K (projection Φ anchor x.val)) :=
   (splitWeights Φ anchor selected).decomposition_isKBounded hp hK
 
 open Classical in
@@ -365,16 +365,16 @@ theorem face_local_layer_zero (Γ : (Φ.flag.polytope anchor).Face)
     (q : (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp).flag.Point)
     (hq : q ∈ (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp).omegaZero)
     (h : q.base ≤ upper Φ anchor (Φ.faceSelector anchor Γ) hp anchor)
-    (hface : q.coord h ∈ Γ.carrier) : q.base.1.1.2 = 0 := by
+    (hface : q.coord h ∈ Γ.carrier) : q.base.val.val.2 = 0 := by
   obtain ⟨z, hz, hmass⟩ := hq
-  have hproj : (projection Φ anchor q.base.1) ≤ anchor := h.1
-  have hraw : (splitWeights Φ anchor (Φ.faceSelector anchor Γ)).localLift q.base.1 z ≠ 0 := hmass
+  have hproj : (projection Φ anchor q.base.val) ≤ anchor := h.1
+  have hraw : (splitWeights Φ anchor (Φ.faceSelector anchor Γ)).localLift q.base.val z ≠ 0 := hmass
   obtain ⟨hc, v, hmap, hv⟩ :=
     (FlagDecompositionRaw.localLift_ne_zero_iff _ _ _ _).mp hraw
-  have hvold : Φ.localWeight (projection Φ anchor q.base.1) v ≠ 0 :=
+  have hvold : Φ.localWeight (projection Φ anchor q.base.val) v ≠ 0 :=
     ne_of_gt ((Nat.pos_of_ne_zero hv).trans_le
-      ((splitWeights Φ anchor (Φ.faceSelector anchor Γ)).weight_le q.base.1 v))
-  have hcum : Φ.cumulativeWeight (projection Φ anchor q.base.1) v ≠ 0 :=
+      ((splitWeights Φ anchor (Φ.faceSelector anchor Γ)).weight_le q.base.val v))
+  have hcum : Φ.cumulativeWeight (projection Φ anchor q.base.val) v ≠ 0 :=
     (Φ.originalWeights.cumulative_ne_zero_iff _ v).mpr ⟨_, le_rfl, hvold⟩
   have hcoordinate : (Φ.flag.transition hproj).real z.real ∈ Γ.carrier := by
     change (Φ.flag.transition hproj).real q.val ∈ Γ.carrier at hface
@@ -383,7 +383,7 @@ theorem face_local_layer_zero (Γ : (Φ.flag.polytope anchor).Face)
     (Φ.faceSelector_iff hp hproj Γ z hc v hmap hcum).mpr hcoordinate
   by_contra hlayer
   apply hv
-  change TwoLayer.splitWeight anchor Φ.localWeight (Φ.faceSelector anchor Γ) q.base.1 v = 0
+  change TwoLayer.splitWeight anchor Φ.localWeight (Φ.faceSelector anchor Γ) q.base.val v = 0
   rw [TwoLayer.splitWeight, ite_eq_right hlayer, ite_eq_left ⟨hproj, hs⟩]
 
 open Classical in
@@ -456,7 +456,7 @@ theorem face_isRealized (Γ : (Φ.flag.polytope anchor).Face) :
     _ _ (lowerAnchor Φ anchor hp Γ) (lowerAnchor_le_upper Φ anchor hp Γ)
   · intro q hq h hface
     have hzero := face_local_layer_zero Φ anchor hp Γ q hq h hface
-    change q.base.1.1.1 ≤ anchor ∧ q.base.1.1.2 ≤ (0 : Fin 2)
+    change q.base.val.val.1 ≤ anchor ∧ q.base.val.val.2 ≤ (0 : Fin 2)
     exact ⟨h.1, by rw [hzero]⟩
   · intro q hq
     change (Φ.flag.transition (le_refl anchor)).real q ∈ Γ.carrier
@@ -477,7 +477,7 @@ theorem face_refinement_lemma (Φ : FlagDecomposition p d f) (hp : Odd p)
     Ψ.retainedWeight = Φ.retainedWeight ∧
     Ψ.retainedMass = Φ.retainedMass ∧
     @Fintype.card Ψ.flag.Node Ψ.flag.nodeFintype ≤ 2 * Fintype.card Φ.flag.Node ∧
-    Ψ.IsKBounded (fun x ↦ K (FaceRefinement.projection Φ anchor x.1)) ∧
+    Ψ.IsKBounded (fun x ↦ K (FaceRefinement.projection Φ anchor x.val)) ∧
     (∀ x, Ψ.cumulativeWeight (FaceRefinement.upper Φ anchor selected hp x) =
       Φ.cumulativeWeight x) ∧
     (∀ x, (Ψ.flag.polytope (FaceRefinement.upper Φ anchor selected hp x)).carrier =

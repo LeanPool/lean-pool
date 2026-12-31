@@ -46,13 +46,13 @@ private theorem contract_dense {U D : Set E} (ho : IsOpen U)
   let r (x : U) := infDist (x : E) Uᶜ
   have rp (x) : 0 < r x := (ho.isClosed_compl.notMem_iff_infDist_pos hh).mp
     (not_not.mpr x.property)
-  have cr : Continuous r := (continuous_infDist_pt _).comp continuous_subtype_val
+  have cr : Continuous r := (continuous_infDist_pt _).comp continuous_subtypeVal
   let b (x : U) := ball x.val (r x)
   have loc (x) : ∃ c, ∀ᶠ y in 𝓝 x, c ∈ b y ∩ D := by
     obtain ⟨c,hc,hx⟩ := h.exists_dist_lt x.val (rp x)
     rw [dist_comm] at hx
     refine ⟨c,?_⟩
-    have op := isOpen_lt (continuous_const.dist continuous_subtype_val) cr
+    have op := isOpen_lt (continuous_const.dist continuous_subtypeVal) cr
       (f := fun y : U => dist c y.val)
     filter_upwards [op.mem_nhds hx] with y hy
     exact ⟨hy,hc⟩

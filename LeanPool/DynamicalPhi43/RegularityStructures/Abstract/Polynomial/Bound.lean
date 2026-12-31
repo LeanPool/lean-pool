@@ -7,6 +7,7 @@ module
 
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.Polynomial.Structure
 public import LeanPool.DynamicalPhi43.RegularityStructures.Abstract.RegularityStructureDegrees
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # The bound on the translations
@@ -41,11 +42,11 @@ theorem polyTranslate_single_le (N : ℕ) :
   refine ⟨2 ^ (4 * N), fun h k l _ => ?_⟩
   have hn := parabolicNorm_nonneg h
   rw [polyTranslate_single_apply]
-  by_cases hle : l.1 ≤ k.1
+  by_cases hle : l.val ≤ k.val
   · simp only [hle, ↓reduceIte]
     have hli := Finsupp.le_def.1 hle
-    have hnat : Finsupp.weight parabolicWeight k.1 = Finsupp.weight parabolicWeight l.1 +
-        (2 * (k.1 - l.1) 0 + (k.1 - l.1) 1 + (k.1 - l.1) 2 + (k.1 - l.1) 3) := by
+    have hnat : Finsupp.weight parabolicWeight k.val = Finsupp.weight parabolicWeight l.val +
+        (2 * (k.val - l.val) 0 + (k.val - l.val) 1 + (k.val - l.val) 2 + (k.val - l.val) 3) := by
       rw [weight_parabolicWeight, weight_parabolicWeight]
       simp only [Finsupp.tsub_apply]
       have h0 := hli 0
@@ -54,18 +55,19 @@ theorem polyTranslate_single_le (N : ℕ) :
       have h3 := hli 3
       omega
     have hexp : polyDeg N k - polyDeg N l =
-        ((2 * (k.1 - l.1) 0 + (k.1 - l.1) 1 + (k.1 - l.1) 2 + (k.1 - l.1) 3 : ℕ) : ℝ) := by
+        ((2 * (k.val - l.val) 0 + (k.val - l.val) 1 +
+          (k.val - l.val) 2 + (k.val - l.val) 3 : ℕ) : ℝ) := by
       have := congrArg (Nat.cast (R := ℝ)) hnat
       simp only [polyDeg]
       push_cast at this ⊢
       linarith
     rw [hexp, Real.rpow_natCast, Finset.prod_mul_distrib, abs_mul]
-    have hmono : ∏ i, parabolicCoords h i ^ (k.1 i - l.1 i) =
-        evalParabolic (MvPolynomial.monomial (k.1 - l.1) 1) h := by
+    have hmono : ∏ i, parabolicCoords h i ^ (k.val i - l.val i) =
+        evalParabolic (MvPolynomial.monomial (k.val - l.val) 1) h := by
       simp [evalParabolic, MvPolynomial.eval_monomial, Finsupp.prod_fintype]
-    have hch : |∏ i, ((k.1 i).choose (l.1 i) : ℝ)| ≤ 2 ^ (4 * N) := by
+    have hch : |∏ i, ((k.val i).choose (l.val i) : ℝ)| ≤ 2 ^ (4 * N) := by
       rw [abs_of_nonneg (Finset.prod_nonneg fun _ _ => by positivity)]
-      exact prod_choose_le _ _ (coord_lt_of_weight_lt k.2)
+      exact prod_choose_le _ _ (coord_lt_of_weight_lt k.property)
     rw [hmono, mul_comm]
     exact mul_le_mul hch (abs_evalParabolic_monomial_le _ _) (abs_nonneg _) (by positivity)
   · simp only [hle, ↓reduceIte, abs_zero]

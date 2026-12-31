@@ -109,13 +109,13 @@ theorem secondCountable_of_manifold [CompactSpace S] (hman : ∀ x : S, IsManifo
     SecondCountableTopology S := by
   choose U V hU hV hx he using hman
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U hU fun x _ => mem_iUnion.mpr ⟨x, hx x⟩
-  have hsc : ∀ i : t, SecondCountableTopology (U i.1) := fun i => by
-    obtain ⟨e⟩ := he i.1
+  have hsc : ∀ i : t, SecondCountableTopology (U i.val) := fun i => by
+    obtain ⟨e⟩ := he i.val
     have : SecondCountableTopology (EuclideanHalfSpace 2) :=
       inferInstanceAs (SecondCountableTopology {x : EuclideanSpace ℝ (Fin 2) // 0 ≤ x 0})
     exact e.secondCountableTopology
-  refine @TopologicalSpace.secondCountableTopology_of_countable_cover S _ t _ (fun i => U i.1) hsc
-    (fun i => hU i.1) ?_
+  refine @TopologicalSpace.secondCountableTopology_of_countable_cover S _ t _ (fun i => U i.val) hsc
+    (fun i => hU i.val) ?_
   rw [eq_univ_iff_forall]
   intro x
   obtain ⟨i, hi⟩ := mem_iUnion.mp (ht (mem_univ x))
@@ -382,25 +382,26 @@ theorem closedBall_subset_inner {P : Set ℂ} (hP : Nonempty (Circle ≃ₜ P))
 
 theorem IsOArc.isCompact {F : Set S} (hF : IsOArc F) : IsCompact F := by
   obtain ⟨φ⟩ := hF
-  have h : range (fun w : Circle => (φ w).1) = F := by
+  have h : range (fun w : Circle => (φ w).val) = F := by
     ext z
     constructor
     · rintro ⟨w, rfl⟩
-      exact (φ w).2
+      exact (φ w).property
     · intro hz
       exact ⟨φ.symm ⟨z, hz⟩, by simp⟩
   rw [← h]
-  exact isCompact_range (continuous_subtype_val.comp φ.continuous)
+  exact isCompact_range (continuous_subtypeVal.comp φ.continuous)
 
 /-- The inclusion of an open set of a space into a subspace that contains it. -/
 theorem isOpenEmbedding_inclusion_of_isOpen {Δ V : Set S} (hV : IsOpen V) (hsub : V ⊆ Δ) :
-    IsOpenEmbedding (fun v : V => (⟨v.1, hsub v.2⟩ : Δ)) := by
+    IsOpenEmbedding (fun v : V => (⟨v.val, hsub v.property⟩ : Δ)) := by
   have he₂ : IsOpenEmbedding (Subtype.val : V → S) := hV.isOpenEmbedding_subtypeVal
   refine .of_continuous_injective_isOpenMap
-    (Continuous.subtype_mk continuous_subtype_val _)
-    (fun a b h => Subtype.ext (show a.1 = b.1 from congrArg (Subtype.val : Δ → S) h)) fun W hW => ?_
+    (Continuous.subtype_mk continuous_subtypeVal _)
+    (fun a b h => Subtype.ext (show a.val = b.val from congrArg (Subtype.val : Δ →
+        S) h)) fun W hW => ?_
   have h2 : IsOpen ((Subtype.val : V → S) '' W) := he₂.isOpenMap _ hW
-  have h3 : (fun v : V => (⟨v.1, hsub v.2⟩ : Δ)) '' W = Subtype.val ⁻¹' ((Subtype.val : V
+  have h3 : (fun v : V => (⟨v.val, hsub v.property⟩ : Δ)) '' W = Subtype.val ⁻¹' ((Subtype.val : V
     → S) '' W) := by
     ext ⟨z, hz⟩
     constructor
@@ -409,7 +410,7 @@ theorem isOpenEmbedding_inclusion_of_isOpen {Δ V : Set S} (hV : IsOpen V) (hsub
     · rintro ⟨w, hw, he⟩
       exact ⟨w, hw, Subtype.ext he⟩
   rw [h3]
-  exact h2.preimage continuous_subtype_val
+  exact h2.preimage continuous_subtypeVal
 
 /-- An open subset of a surface inside a closed disc, made of interior points of the surface, misses
 the boundary of the disc. -/
@@ -420,8 +421,8 @@ theorem subset_discInt_of_isOpen {Δ V : Set S} (hint : ∀ x ∈ V, IsInteriorP
   rintro ⟨y, hy, rfl⟩
   apply hy
   have he₂ : IsOpenEmbedding (Subtype.val : V → S) := hV.isOpenEmbedding_subtypeVal
-  have h1 : IsInteriorPoint (⟨y.1, hx⟩ : V) :=
-    (isInteriorPoint_iff_of_isOpenEmbedding he₂ (x := ⟨y.1, hx⟩)).mp (hint y.1 hx)
+  have h1 : IsInteriorPoint (⟨y.val, hx⟩ : V) :=
+    (isInteriorPoint_iff_of_isOpenEmbedding he₂ (x := ⟨y.val, hx⟩)).mp (hint y.val hx)
   exact isInteriorPoint_of_isOpenEmbedding (isOpenEmbedding_inclusion_of_isOpen hV hsub) h1
 
 /-- A point in the inside of a closed disc of a surface is an interior point of the surface. -/
@@ -505,10 +506,10 @@ theorem exists_tame_curve [CompactSpace S] [T2Space S] (hman : ∀ x : S, IsMani
     have h1 : a₀ s = Circle.exp Real.pi := Circle.ext (by simpa using he)
     rw [ha₀, ← Circle.exp_add] at h1
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp h1
-    have hs0 := s.2.1
-    have hs1 := s.2.2
-    have h2 : -τ ≤ -τ + s.1 * (2 * τ) := by nlinarith
-    have h3 : -τ + s.1 * (2 * τ) ≤ τ := by nlinarith
+    have hs0 := s.property.1
+    have hs1 := s.property.2
+    have h2 : -τ ≤ -τ + s.val * (2 * τ) := by nlinarith
+    have h3 : -τ + s.val * (2 * τ) ≤ τ := by nlinarith
     rcases le_or_gt 0 m with h | h
     · have h4 : (0 : ℝ) ≤ m := by exact_mod_cast h
       nlinarith
@@ -518,11 +519,11 @@ theorem exists_tame_curve [CompactSpace S] [T2Space S] (hman : ∀ x : S, IsMani
     have h1 : b₀ s = Circle.exp 0 := Circle.ext (by simpa using he)
     rw [hb₀, ← Circle.exp_add] at h1
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp h1
-    have hs0 := s.2.1
-    have hs1 := s.2.2
+    have hs0 := s.property.1
+    have hs1 := s.property.2
     have hτ3 : 2 * τ ≤ 2 := by linarith
-    have hlow : 2 * τ ≤ 2 * Real.pi - s.1 * (2 * Real.pi - 2 * τ) := by nlinarith
-    have hup : 2 * Real.pi - s.1 * (2 * Real.pi - 2 * τ) ≤ 2 * Real.pi := by nlinarith
+    have hlow : 2 * τ ≤ 2 * Real.pi - s.val * (2 * Real.pi - 2 * τ) := by nlinarith
+    have hup : 2 * Real.pi - s.val * (2 * Real.pi - 2 * τ) ≤ 2 * Real.pi := by nlinarith
     rcases le_or_gt m 0 with h | h
     · have h4 : (m : ℝ) ≤ 0 := by exact_mod_cast h
       nlinarith
@@ -533,8 +534,8 @@ theorem exists_tame_curve [CompactSpace S] [T2Space S] (hman : ∀ x : S, IsMani
   have hgκc : Continuous fun w => g (κ w) := c.gc.comp_continuous hκc hκb
   have hgκi : Function.Injective fun w => g (κ w) := fun w w' he =>
     hκi (c.hg.injOn.eq_iff (hκb w) (hκb w') |>.mp he)
-  have ha : IsArcMap a := ⟨hgκc.comp hab.1.1, hgκi.comp hab.1.2⟩
-  have hb : IsArcMap b := ⟨hgκc.comp hab.2.1, hgκi.comp hab.2.2⟩
+  have ha : IsArcMap a := ⟨hgκc.comp hab.arc_left.1, hgκi.comp hab.arc_left.2⟩
+  have hb : IsArcMap b := ⟨hgκc.comp hab.arc_right.1, hgκi.comp hab.arc_right.2⟩
   have hp0 : κ (a₀ 0) = (r : ℂ) * Complex.exp (-τ * Complex.I) := by
     simp only [κ, ha₀, Set.Icc.coe_zero, zero_mul, ← Circle.exp_add, Circle.coe_exp]
     congr 2
@@ -579,10 +580,10 @@ theorem exists_tame_curve [CompactSpace S] [T2Space S] (hman : ∀ x : S, IsMani
     exact ⟨_, ⟨hκΩ _, hslit' _ (hb₀ne s)⟩, rfl⟩
   obtain ⟨ε₁, hε₁, hth₁⟩ := (isCompact_range ha.1).exists_thickening_subset_open hNaS haN
   obtain ⟨ε₂, hε₂, hth₂⟩ := (isCompact_range hb.1).exists_thickening_subset_open hNbS hbN
-  have hab' : IsTwoArcs a b := ⟨ha, hb, congrArg (fun w => g (κ w)) hab.3,
-    congrArg (fun w => g (κ w)) hab.4, fun s t he => hab.5 s t (hgκi he)⟩
+  have hab' : IsTwoArcs a b := ⟨ha, hb, congrArg (fun w => g (κ w)) hab.zero,
+    congrArg (fun w => g (κ w)) hab.one, fun s t he => hab.meet s t (hgκi he)⟩
   obtain ⟨a', b', ha', hb', ha'0, ha'1, hb'0, hb'1, hm', hra, hrb, htame⟩ :=
-    exists_tame_pair G hG ha hb hab'.3 hab'.4 hab'.5 hpG hqG (lt_min hε₁ hε₂)
+    exists_tame_pair G hG ha hb hab'.zero hab'.one hab'.meet hpG hqG (lt_min hε₁ hε₂)
   have hra' : range a' ⊆ g '' Na :=
     (hra.trans (thickening_mono (min_le_left _ _) _)).trans hth₁
   have hrb' : range b' ⊆ g '' Nb :=
@@ -716,13 +717,13 @@ theorem exists_disc_cover_union [ConnectedSpace S] (hS : IsSurface S) {Y D E P :
       have hopen : IsOpen ({x}ᶜ : Set S) := isOpen_compl_singleton
       have hother : ∃ w ∈ P, w ≠ x := by
         obtain ⟨φP⟩ := id hPO
-        by_cases h3 : (φP 1).1 = x
-        · refine ⟨(φP (Circle.exp Real.pi)).1, (φP _).2, fun h4 => ?_⟩
+        by_cases h3 : (φP 1).val = x
+        · refine ⟨(φP (Circle.exp Real.pi)).val, (φP _).property, fun h4 => ?_⟩
           have h5 := φP.injective (Subtype.ext (h4.trans h3.symm))
           have h6 := congrArg (fun w : Circle => (w : ℂ)) h5
           simp at h6
           norm_num at h6
-        · exact ⟨_, (φP 1).2, h3⟩
+        · exact ⟨_, (φP 1).property, h3⟩
       obtain ⟨w, hwP, hwx⟩ := hother
       obtain ⟨v, hvP, hv1, hv2⟩ := hPO.isPreconnected _ _ (hD.isOpen_discInt hman) hopen
         (fun y _ => by
@@ -754,14 +755,14 @@ theorem exists_disc_merge_in_chart_aux [ConnectedSpace S] (hS : IsSurface S) {Y 
   -- the boundary of `D` as two arcs
   have hG := hD.isOArc_discBd
   obtain ⟨φG⟩ := id hG
-  have hne : (φG 1).1 ≠ (φG (Circle.exp Real.pi)).1 := fun he => by
+  have hne : (φG 1).val ≠ (φG (Circle.exp Real.pi)).val := fun he => by
     have h1 := φG.injective (Subtype.ext he)
     have h2 := congrArg (fun w : Circle => (w : ℂ)) h1
     simp at h2
     norm_num at h2
-  obtain ⟨α, β, hαβ, -, -, hr⟩ := hG.exists_arcs (φG 1).2 (φG _).2 hne
+  obtain ⟨α, β, hαβ, -, -, hr⟩ := hG.exists_arcs (φG 1).property (φG _).property hne
   obtain ⟨P, E, hPO, htame, hE, hEb, hclosedin, hEU, -⟩ := exists_tame_curve hman c [α, β]
-    (by simpa using ⟨hαβ.1, hαβ.2⟩) hr2 hr3 hρ fun z hz γ hγ h1 => hfree z hz (by
+    (by simpa using ⟨hαβ.arc_left, hαβ.arc_right⟩) hr2 hr3 hρ fun z hz γ hγ h1 => hfree z hz (by
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hγ
       rcases hγ with rfl | rfl
       · exact hr ▸ subset_union_left h1

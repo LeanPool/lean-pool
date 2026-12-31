@@ -56,7 +56,7 @@ theorem sixteen_le_polygonDefect_of_four_le_ncard [FiniteDimensional ℝ E] (hX 
     have hN : ∀ w ∈ 𝒜, {ν : AntipodalPairs X 5 | IsPrismAdjacent w ν}.ncard = 4 := fun w hw ↦ by
       obtain ⟨F, rfl, hA⟩ := h𝒜 w hw
       rw [← Nat.card_coe_set_eq]
-      exact (prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA).1
+      exact (prismNeighbours_of_source hX hfull hc h5 h18 F.property hA).1
     have hNu : ({ν | IsPrismAdjacent u ν} \ {v}).ncard = 3 := by
       rw [Set.ncard_sdiff_singleton_of_mem (s := {ν | IsPrismAdjacent u ν}) (a := v) huv,
         hN u hu]

@@ -64,7 +64,7 @@ open RegularityStructures
 variable {N : ℕ} {ρ : ℝ × (Fin 3 → ℝ) → ℝ} {κ : Kappa} {κbar : ℝ} {q : ℕ}
 
 theorem shiftedPiAtoms_exists (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMollifier ρ)
-    (hκ0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) (hq : 1 ≤ q) :
+    (hκ0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) (hq : 1 ≤ q) :
     ∃ C1 C2 Ci Cg : ℝ, ShiftedPiAtoms.{u} N ρ κ κbar q C1 C2 Ci Cg := by
   obtain ⟨C1, hC1, h1⟩ := exists_piSingleBound_all hmiss hρ hκ0 hκb hq
   obtain ⟨C2, hC2, h2⟩ := exists_piSingleBound_all hmiss hρ hκ0 hκb (q := 2 * q) (by omega)

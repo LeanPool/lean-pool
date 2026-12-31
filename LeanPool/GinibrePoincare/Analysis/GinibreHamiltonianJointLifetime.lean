@@ -60,7 +60,7 @@ theorem ginibreDrivenMaximalLifetime_gt_of_small_joint_perturbation {n : ℕ} (h
   by_contra hnT
   have hle : ginibreDrivenMaximalLifetime n α M w ≤ T := le_of_not_gt hnT
   have hfin : ginibreDrivenMaximalLifetime n α M w ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hle
-  have hz : CollisionFree z := by rw [← hX.2.1]; exact (hX.2.2 0 ⟨le_rfl, T.property⟩).1
+  have hz : CollisionFree z := by rw [← hX.2.1]; exact (hX.2.2 0 ⟨le_rfl, T.val_nonneg⟩).1
   have hH : ContinuousOn (ginibreHamiltonian n) (cthickening r K) := fun y hy =>
     (ginibreHamiltonian_contDiffAt n y (hKfree y hy)).continuousAt.continuousWithinAt
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hH
@@ -79,7 +79,7 @@ theorem ginibreDrivenMaximalLifetime_gt_of_small_joint_perturbation {n : ℕ} (h
   have hYN := ginibreDrivenMaximalPath_segment tN hdomain.2
   have hsmallN : δ*Real.exp ((L : ℝ)*(tN : ℝ)) < r :=
     lt_of_le_of_lt (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
-      (mul_le_mul_of_nonneg_left htN L.property)) hδ) hsmall
+      (mul_le_mul_of_nonneg_left htN L.val_nonneg)) hδ) hsmall
   have hst := ginibreDrivenSegment_joint_stays_tube hXN hYN (fun s hs => hXK s (hsub hs)) hr hg he
       hδ hsmallN
     (fun s hs => hnoise s (hsub hs)) t ⟨ht.1, by rw [Real.coe_toNNReal t ht.1]⟩

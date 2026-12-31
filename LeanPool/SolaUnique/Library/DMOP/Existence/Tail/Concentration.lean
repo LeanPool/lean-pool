@@ -156,11 +156,11 @@ theorem DE1_cutoff_integral_bound {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n 
     (hμ : μ (Subtype.val ⁻¹' S) ≤ ENNReal.ofReal η) :
     (∫ x, φ (x : Fin n → ℝ) ∂μ) ≤ η := by
   have hS : MeasurableSet (Subtype.val ⁻¹' S : Set ↥(Problem.dirichlet.carrier Ω)) :=
-    hSm.preimage measurable_subtype_coe
+    hSm.preimage measurable_subtypeVal
   calc
     _ ≤ ∫ x, (Subtype.val ⁻¹' S : Set ↥(Problem.dirichlet.carrier Ω)).indicator 1 x ∂μ := by
       refine integral_mono (Integrable.of_bound
-        (hφ.comp continuous_subtype_val).aestronglyMeasurable 1
+        (hφ.comp continuous_subtypeVal).aestronglyMeasurable 1
         (ae_of_all _ fun x => by rw [Real.norm_of_nonneg (hφ0 _)]; exact hφ1 _))
         ((integrable_const 1).indicator hS) (fun x => ?_)
       by_cases hx : (x : Fin n → ℝ) ∈ S
@@ -180,56 +180,42 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) {p : ℝ} [Fact (1 ≤ p)] (hp : 1 < p)
     (hpn : p ≤ (n : ℝ)) {a : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)} (ha : IsCaratheodory Ω a)
     {ν Λ : ℝ} (hν : 0 < ν) (hΛ : 0 < Λ) {k₀ : (Fin n → ℝ) → ℝ}
-    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hcoer : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
-      ν * len z ^ p ≤ dot (a x z) z)
-    (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧
-      ∀ z : Fin n → ℝ, len (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1)))
-    {f : (Fin n → ℝ) → ℝ} (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {fj : ℕ → (Fin n → ℝ) → ℝ}
+    (hk₀ : MemLp k₀ (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ)))) (hcoer
+    : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ, ν * len z ^ p ≤ dot (a x z)
+    z) (hgrow : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), 0 ≤ k₀ x ∧ ∀ z : Fin n → ℝ, len
+    (a x z) ≤ Λ * (k₀ x + len z ^ (p - 1))) {f : (Fin n → ℝ) → ℝ}
+    (hf : Integrable f (volume.restrict (Ω : Set (Fin n → ℝ)))) {fj : ℕ → (Fin n → ℝ) → ℝ}
     (hfjm : ∀ j, AEStronglyMeasurable (fj j) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    (hfjle : ∀ j x, |fj j x| ≤ |f x|)
-    (hfjlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => fj j x) atTop (𝓝 (f x)))
-    {g : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hfjle : ∀ j x, |fj j x| ≤ |f x|) (hfjlim : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
+    Tendsto (fun j => fj j x) atTop (𝓝 (f x))) {g : (Fin n → ℝ) → (Fin n → ℝ)}
     (hg : MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (Ω : Set (Fin n → ℝ))))
-    {μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)}
-    {ρP ρM : ℕ → (Fin n → ℝ) → NNReal}
+    {μp μm : FiniteMeasure ↥(Problem.dirichlet.carrier Ω)} {ρP ρM : ℕ → (Fin n → ℝ) → NNReal}
     (hρPm : ∀ j, Measurable (ρP j)) (hρMm : ∀ j, Measurable (ρM j))
     (hiP : ∀ j, Integrable (fun x => (ρP j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hiM : ∀ j, Integrable (fun x => (ρM j x : ℝ)) (volume.restrict (Ω : Set (Fin n → ℝ))))
     (hP : Tendsto (fun j => de1DensityMeasure (ρP j) (hiP j)) atTop (𝓝 μp))
     (hM : Tendsto (fun j => de1DensityMeasure (ρM j) (hiM j)) atTop (𝓝 μm))
-    {w : ℕ → SobolevSpace Ω p}
-    (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
-      Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
-        (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      ∫ x in (Ω : Set (Fin n → ℝ)),
-          dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)) =
-        (∫ x in (Ω : Set (Fin n → ℝ)), (fj j x + (ρP j x : ℝ) - (ρM j x : ℝ)) * z.value x) +
-          ∫ x in (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x)))
-    {C : ℝ}
-    (hC : ∀ j (k : ℝ) (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧
-      v.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧
-      ⇑v.grad =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧
-      ‖v.grad‖ ^ p ≤ C * k)
-    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)}
-    (hu : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
-    (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))),
-      Tendsto (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x)))
-    (hUg : ∀ k : ℝ, 0 < k → ∃ V : SobolevSpace Ω p,
-      (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
-        {x | |u x| < k}.indicator G)
-    (hcar : ∀ η : ℝ, 0 < η → ∃ K : Set (Fin n → ℝ), IsCompact K ∧
-      K ⊆ (Ω : Set (Fin n → ℝ)) ∧ IsPolar p K ∧
-      (μp : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η ∧
-      ∃ V : Set (Fin n → ℝ), IsOpen V ∧ K ⊆ V ∧
-        (μm : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' V) ≤ ENNReal.ofReal η)
-    {M : ℝ} (hM0 : 0 < M) :
-    Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-      {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x) atTop (𝓝 0) := by
+    {w : ℕ → SobolevSpace Ω p} (hw : ∀ j (z : SobolevSpace Ω p), z ∈ zeroTraceSubspace Ω p →
+    Integrable (fun x => dot (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)))
+    (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ ∫ x in (Ω : Set (Fin n → ℝ)), dot
+    (a x (WithLp.ofLp ((w j).grad x))) (WithLp.ofLp (z.grad x)) =
+    (∫ x in (Ω : Set (Fin n → ℝ)), (fj j x + (ρP j x : ℝ) - (ρM j x : ℝ)) * z.value x) + ∫ x in
+    (Ω : Set (Fin n → ℝ)), dot (g x) (WithLp.ofLp (z.grad x))) {C : ℝ} (hC : ∀ j (k : ℝ)
+    (hk : 0 < k), ∃ v : SobolevSpace Ω p, v ∈ zeroTraceSubspace Ω p ∧ v.value
+    =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk ((w j).value x)) ∧ ⇑v.grad
+    =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+    (fun x => if |(w j).value x| < k then (w j).grad x else 0) ∧ ‖v.grad‖ ^ p ≤ C * k)
+    {u : (Fin n → ℝ) → ℝ} {G : (Fin n → ℝ) → (Fin n → ℝ)} (hu : ∀ᵐ x
+    ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto (fun j => (w j).value x) atTop (𝓝 (u x)))
+    (hG : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), Tendsto
+    (fun j => WithLp.ofLp ((w j).grad x)) atTop (𝓝 (G x))) (hUg : ∀ k : ℝ, 0 < k → ∃ V :
+    SobolevSpace Ω p, (fun x => WithLp.ofLp (V.grad x)) =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))]
+    {x | |u x| < k}.indicator G) (hcar : ∀ η : ℝ, 0 < η → ∃ K : Set (Fin n → ℝ), IsCompact K ∧ K ⊆
+    (Ω : Set (Fin n → ℝ)) ∧ IsPolar p K ∧ (μp : Measure ↥(Problem.dirichlet.carrier Ω))
+    (Subtype.val ⁻¹' K)ᶜ ≤ ENNReal.ofReal η ∧ ∃ V : Set (Fin n → ℝ), IsOpen V ∧ K ⊆ V ∧
+    (μm : Measure ↥(Problem.dirichlet.carrier Ω)) (Subtype.val ⁻¹' V) ≤ ENNReal.ofReal η) {M : ℝ}
+    (hM0 : 0 < M) : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
+    {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x) atTop (𝓝 0) := by
   have : IsFiniteMeasure (volume.restrict (Ω : Set (Fin n → ℝ))) :=
     isFiniteMeasure_restrict.2 hΩ.measure_lt_top.ne
   have hn0 : 0 < n := by omega
@@ -252,8 +238,7 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
     rw [ENNReal.toReal_ofReal (by
       have : 0 < p - 1 := by linarith
       positivity)] at h1
-    exact (h1.const_mul cY).congr (Eventually.of_forall fun x => by
-      simp only [hEgdef, norm_len])
+    exact (h1.const_mul cY).congr (Eventually.of_forall fun x => by simp only [hEgdef, norm_len])
   have hY : ∀ᵐ x ∂(volume.restrict (Ω : Set (Fin n → ℝ))), ∀ z : Fin n → ℝ,
       0 ≤ dot (a x z) z - dot (g x) z + Eg x := by
     filter_upwards [hcoer] with x hx z
@@ -278,7 +263,7 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   -- reduction to `∀ ε > 0, eventually < ε`
   have hnn : ∀ j, 0 ≤ ∫ x in (Ω : Set (Fin n → ℝ)),
       {x | (w j).value x < M}.indicator (fun x => (ρP j x : ℝ)) x := fun j =>
-    integral_nonneg fun x => Set.indicator_nonneg (fun x _ => (ρP j x).2) x
+    integral_nonneg fun x => Set.indicator_nonneg (fun x _ => (ρP j x).val_nonneg) x
   refine tendsto_order.2 ⟨fun b hb => Eventually.of_forall fun j => lt_of_lt_of_le hb (hnn j),
     fun ε hε => ?_⟩
   set η : ℝ := ε / 8 with hηdef
@@ -308,22 +293,18 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
   have hψb : ∀ x, |ψ x| ≤ 1 := fun x => abs_le.2 ⟨by linarith [hψ01 x], (hψ01 x).2⟩
   -- the measure side
   have hT1 := DE1_cutoff_integral_bound (φ := fun x => 1 - ψ x) hη.le
-    hKc.isClosed.measurableSet.compl
-    (continuous_const.sub hψ.continuous) (fun x => by linarith [(hψ01 x).2])
-    (fun x => by linarith [(hψ01 x).1])
-    (fun x hx => sub_eq_zero.mpr (hψK x (by simpa using hx)).symm)
-    hKμp
+    hKc.isClosed.measurableSet.compl (continuous_const.sub hψ.continuous)
+    (fun x => by linarith [(hψ01 x).2]) (fun x => by linarith [(hψ01 x).1])
+    (fun x hx => sub_eq_zero.mpr (hψK x (by simpa using hx)).symm) hKμp
   have hχμ := DE1_cutoff_integral_bound hη.le hVo.measurableSet hχ.continuous
     (fun x => (hχ01 x).1) (fun x => (hχ01 x).2)
     (fun x hx => image_eq_zero_of_notMem_tsupport (fun h => hx (hχs h).1)) hVμm
-  have hψμ : ∫ x, ψ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤
-      ∫ x, χ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) :=
-    integral_mono (Integrable.of_bound ((hψ.continuous.comp
-        continuous_subtype_val).aestronglyMeasurable)
-      1 (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hψb _))
-      (Integrable.of_bound ((hχ.continuous.comp continuous_subtype_val).aestronglyMeasurable)
-      1 (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hχb _))
-      fun x => hψχ _
+  have hψμ : ∫ x, ψ (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) ≤ ∫ x, χ
+    (x : Fin n → ℝ) ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)) := integral_mono
+    (Integrable.of_bound ((hψ.continuous.comp continuous_subtypeVal).aestronglyMeasurable) 1
+    (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hψb _)) (Integrable.of_bound
+    ((hχ.continuous.comp continuous_subtypeVal).aestronglyMeasurable) 1
+    (Eventually.of_forall fun x => by rw [Real.norm_eq_abs]; exact hχb _)) fun x => hψχ _
   -- the limits of the terms of the bound
   have t1 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), (ρP j x : ℝ) * (1 - ψ x)) atTop
       (𝓝 (∫ x, (1 - ψ (x : Fin n → ℝ)) ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω)))) :=
@@ -349,25 +330,22 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
       (hθc N₀) (hθb N₀) hχ.continuous.aestronglyMeasurable hχb
   have y1 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
       fj j x * (max (-1) (min 0 ((w j).value x + ((N₀ : ℝ) + 1))) * χ x)) atTop
-      (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)),
-        f x * (max (-1) (min 0 (u x + ((N₀ : ℝ) + 1))) * χ x))) :=
+      (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), f x * (max (-1) (min 0 (u x + ((N₀ : ℝ) + 1))) * χ x))) :=
     DE1_tendsto_fj_mul hf hfjm hfjle hfjlim hwm hu
       (h := fun t => max (-1) (min 0 (t + ((N₀ : ℝ) + 1)))) hθc' hθb'
       hχ.continuous.aestronglyMeasurable hχb
-  have x3 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-      max (-1) (min 0 ((w j).value x + (N₀ : ℝ))) *
-        dot (g x - a x (WithLp.ofLp ((w j).grad x))) (fun i => fderiv ℝ χ x (Pi.single i 1)))
-      atTop (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + (N₀ : ℝ))) *
-        dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1)))) :=
+  have x3 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), max (-1)
+    (min 0 ((w j).value x + (N₀ : ℝ))) * dot (g x - a x (WithLp.ofLp ((w j).grad x)))
+    (fun i => fderiv ℝ χ x (Pi.single i 1))) atTop (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), max (-1)
+    (min 0 (u x + (N₀ : ℝ))) * dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1)))) :=
     (DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀ hgrow hC hu hG hg
-      (h := fun t => max (-1) (min 0 (t + (N₀ : ℝ)))) (hθc N₀) (hθb N₀) hχ hχc).2.2
-  have y3 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-      max (-1) (min 0 ((w j).value x + ((N₀ : ℝ) + 1))) *
-        dot (g x - a x (WithLp.ofLp ((w j).grad x))) (fun i => fderiv ℝ χ x (Pi.single i 1)))
-      atTop (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), max (-1) (min 0 (u x + ((N₀ : ℝ) + 1))) *
-        dot (g x - a x (G x)) (fun i => fderiv ℝ χ x (Pi.single i 1)))) :=
-    (DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀ hgrow hC hu hG hg
-      (h := fun t => max (-1) (min 0 (t + ((N₀ : ℝ) + 1)))) hθc' hθb' hχ hχc).2.2
+    (h := fun t => max (-1) (min 0 (t + (N₀ : ℝ)))) (hθc N₀) (hθb N₀) hχ hχc).2.2
+  have y3 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), max (-1)
+    (min 0 ((w j).value x + ((N₀ : ℝ) + 1))) * dot (g x - a x (WithLp.ofLp ((w j).grad x)))
+    (fun i => fderiv ℝ χ x (Pi.single i 1))) atTop (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), max (-1)
+    (min 0 (u x + ((N₀ : ℝ) + 1))) * dot (g x - a x (G x))
+    (fun i => fderiv ℝ χ x (Pi.single i 1)))) := (DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀
+    hgrow hC hu hG hg (h := fun t => max (-1) (min 0 (t + ((N₀ : ℝ) + 1)))) hθc' hθb' hχ hχc).2.2
   have x4 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
       max 0 (min 1 (1 - (N₀ : ℝ) - (w j).value x)) * Eg x) atTop
       (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - (N₀ : ℝ) - u x)) * Eg x)) :=
@@ -378,22 +356,19 @@ theorem DE1_conc_pos {n : ℕ} (hn : 2 ≤ n) {Ω : TopologicalSpace.Opens (Fin 
       (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)), max 0 (min 1 (1 - ((N₀ : ℝ) + 1) - u x)) * Eg x)) :=
     DE1_tendsto_comp_mul hwm hu (h := fun t => max 0 (min 1 (1 - ((N₀ : ℝ) + 1) - t)))
       (DE1_mcut _).1 (hmb _) hEg
-  have t6 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-      max 0 (min (min 1 ((w j).value x + (N₀ : ℝ) + 2)) (M + 1 - (w j).value x)) *
-        dot (a x (WithLp.ofLp ((w j).grad x)) - g x) (fun i => fderiv ℝ ψ x (Pi.single i 1)))
-      atTop (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)),
-        max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) *
-          dot (a x (G x) - g x) (fun i => fderiv ℝ ψ x (Pi.single i 1)))) :=
-    (DE1_tendsto_flux_sub hn hΩ hp hpn ha hΛ hk₀ hgrow hC hu hG hg
-      (h := fun t => max 0 (min (min 1 (t + (N₀ : ℝ) + 2)) (M + 1 - t))) hSc hSabs hψ hψc).2.1
-  have t7 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)),
-      fj j x * (max 0 (min (min 1 ((w j).value x + (N₀ : ℝ) + 2)) (M + 1 - (w j).value x)) *
-        ψ x)) atTop
-      (𝓝 (∫ x in (Ω : Set (Fin n → ℝ)),
-        f x * (max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) * ψ x))) :=
-    DE1_tendsto_fj_mul hf hfjm hfjle hfjlim hwm hu
-      (h := fun t => max 0 (min (min 1 (t + (N₀ : ℝ) + 2)) (M + 1 - t))) hSc hSabs
-      hψ.continuous.aestronglyMeasurable hψb
+  have t6 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), max 0
+    (min (min 1 ((w j).value x + (N₀ : ℝ) + 2)) (M + 1 - (w j).value x)) * dot
+    (a x (WithLp.ofLp ((w j).grad x)) - g x) (fun i => fderiv ℝ ψ x (Pi.single i 1))) atTop (𝓝 (∫
+    x in (Ω : Set (Fin n → ℝ)), max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) * dot
+    (a x (G x) - g x) (fun i => fderiv ℝ ψ x (Pi.single i 1)))) := (DE1_tendsto_flux_sub hn hΩ hp
+    hpn ha hΛ hk₀ hgrow hC hu hG hg
+    (h := fun t => max 0 (min (min 1 (t + (N₀ : ℝ) + 2)) (M + 1 - t))) hSc hSabs hψ hψc).2.1
+  have t7 : Tendsto (fun j => ∫ x in (Ω : Set (Fin n → ℝ)), fj j x *
+    (max 0 (min (min 1 ((w j).value x + (N₀ : ℝ) + 2)) (M + 1 - (w j).value x)) * ψ x)) atTop (𝓝
+    (∫ x in (Ω : Set (Fin n → ℝ)), f x *
+    (max 0 (min (min 1 (u x + (N₀ : ℝ) + 2)) (M + 1 - u x)) * ψ x))) := DE1_tendsto_fj_mul hf hfjm
+    hfjle hfjlim hwm hu (h := fun t => max 0 (min (min 1 (t + (N₀ : ℝ) + 2)) (M + 1 - t))) hSc
+    hSabs hψ.continuous.aestronglyMeasurable hψb
   have hb := (((((t1.add (((x1.add x2).add x3).add x4)).add (((y1.add x2).add y3).add y4)).add
     (tendsto_const_nhds (x := ∫ x in (Ω : Set (Fin n → ℝ)), ψ x * Eg x))).add t6).sub t7).add t8
   refine (hb.eventually (gt_mem_nhds ?_)).mono fun j hj => lt_of_le_of_lt

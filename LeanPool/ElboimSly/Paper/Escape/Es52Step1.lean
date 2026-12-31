@@ -30,6 +30,16 @@ open ElboimSly ElboimSly.Cyclic ElboimSly.Paper ElboimSly.Brownian
 
 variable {k : ℕ}
 
+private theorem le_inv_two_of_two_mul_mul_le {b x : ℝ≥0∞}
+    (hb0 : b ≠ 0) (hbt : b ≠ ⊤) (h : 2 * b * x ≤ b) : x ≤ 2⁻¹ := by
+  have hmul : b * (2 * x) ≤ b * 1 := by
+    rw [mul_one]
+    calc b * (2 * x) = 2 * b * x := by ring
+      _ ≤ b := h
+  have hle := (ENNReal.mul_le_mul_iff_right hb0 hbt).1 hmul
+  rw [ENNReal.le_inv_iff_mul_le, mul_comm]
+  exact hle
+
 section main
 
 variable {β : ℝ} [Fact (0 < β)] {n₀ n : ℕ} {t₀ : ℝ} {Ω : Type} {𝒢₀ : MeasurableSpace Ω}
@@ -190,15 +200,8 @@ theorem es52_step1_core (hS : Es4Setting (k + 2) β n₀ n t₀ 𝒢₀ Pr N N')
         _ ≤ ∑ i ∈ Finset.Icc 1 I, resampleProb (Pr.map N) M Rg (X i) :=
             Finset.sum_le_sum hterm
         _ ≤ b := hπ'
-    have hx2 : resampleProb (Pr.map N) M Rg (Kset ∩ AU) ≤ 2⁻¹ := by
-      have : b * (2 * resampleProb (Pr.map N) M Rg (Kset ∩ AU)) ≤ b * 1 := by
-        rw [mul_one]; calc _ = 2 * b * resampleProb (Pr.map N) M Rg (Kset ∩ AU) := by ring
-          _ ≤ b := hx
-      have h2 := (ENNReal.mul_le_mul_iff_right hb0 hbt).1 this
-      rw [ENNReal.le_inv_iff_mul_le]
-      calc _ = resampleProb (Pr.map N) M Rg (Kset ∩ AU) * 2 := rfl
-        _ = 2 * resampleProb (Pr.map N) M Rg (Kset ∩ AU) := mul_comm _ _
-        _ ≤ 1 := h2
+    have hx2 : resampleProb (Pr.map N) M Rg (Kset ∩ AU) ≤ 2⁻¹ :=
+      le_inv_two_of_two_mul_mul_le hb0 hbt hx
     have hz : 1 ≤ resampleProb (Pr.map N) M Rg Kset := by
       have := h3 hK
       rw [← hloc 1 Kset] at this

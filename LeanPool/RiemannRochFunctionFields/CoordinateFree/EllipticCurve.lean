@@ -63,14 +63,14 @@ theorem infinityPlace_deg_one : (infinityPlace (k := k) K).degree = 1 := by
 /-- Degree-one intrinsic places are equivalent to degree-one coordinate places. -/
 noncomputable def degreeOnePlaceEquivChart :
     {v : Place k K // v.degree = 1} ≃ {w : PlaceA k K // placeDegree k K w = 1} where
-  toFun v := ⟨(chartToPlace k K).symm v.1, by
+  toFun v := ⟨(chartToPlace k K).symm v.val, by
     rw [placeDegree_eq]
-    simpa using v.2⟩
-  invFun w := ⟨chartToPlace k K w.1, by
+    simpa using v.property⟩
+  invFun w := ⟨chartToPlace k K w.val, by
     rw [← placeDegree_eq]
-    exact w.2⟩
-  left_inv v := Subtype.ext ((chartToPlace k K).apply_symm_apply v.1)
-  right_inv w := Subtype.ext ((chartToPlace k K).symm_apply_apply w.1)
+    exact w.property⟩
+  left_inv v := Subtype.ext ((chartToPlace k K).apply_symm_apply v.val)
+  right_inv w := Subtype.ext ((chartToPlace k K).symm_apply_apply w.val)
 
 omit [IsFullConstantField k K] in
 include W in

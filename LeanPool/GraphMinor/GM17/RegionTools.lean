@@ -69,7 +69,7 @@ theorem eq_compl_of_frontier_finite {S : Type} [TopologicalSpace S] [T2Space S] 
     by_cases hxA : x ∈ A
     · have hem : (N x \ {x}) ∩ W = ∅ := by
         by_contra hne'
-        exact hx (.inr ⟨hxA, nonempty_iff_ne_empty.mpr hne'⟩)
+        exact hx (.inr ⟨hxA, ne_empty_iff_nonempty.mp hne'⟩)
       refine Filter.mem_of_superset ((hNo x).mem_nhds (hNm x)) fun y hy => ?_
       by_cases hyx : y = x
       · exact hyx ▸ hx
@@ -137,11 +137,11 @@ theorem exists_outer {T : Type} [TopologicalSpace T] (hT : IsSurface T) {B V : S
   obtain ⟨Δ', hΔ', hin, -⟩ := exists_disc_around hman hB hint isOpen_univ (subset_univ _)
   obtain ⟨p⟩ := hB.isOArc_discBd
   obtain ⟨c, c', hcc, hc'c, hmc, hmc', hl, hr, hcB, hcb, hcp⟩ := exists_disc_collar hB hΔ' hin p
-  obtain ⟨w₀, rfl⟩ : ∃ w₀ : Circle, (p w₀).1 = a := by
+  obtain ⟨w₀, rfl⟩ : ∃ w₀ : Circle, (p w₀).val = a := by
     obtain ⟨w, hw⟩ := p.surjective ⟨a, ha⟩
     exact ⟨w, congrArg Subtype.val hw⟩
   have hw₀ : ‖(w₀ : ℂ)‖ = 1 := Circle.norm_coe w₀
-  have hcw : c w₀ = (p w₀).1 := hcp w₀
+  have hcw : c w₀ = (p w₀).val := hcp w₀
   have h2 : (w₀ : ℂ) ∈ ball (0 : ℂ) 2 := by simp [hw₀]
   have hcat : ContinuousAt c w₀ := hcc.continuousAt (closedBall_mem_nhds_of_mem h2)
   have hV' : c ⁻¹' V ∈ 𝓝 (w₀ : ℂ) := hcat (by rw [hcw]; exact hV)
@@ -181,7 +181,7 @@ theorem exists_outer {T : Type} [TopologicalSpace T] (hT : IsSurface T) {B V : S
     rw [h3, mem_closedBall_zero_iff] at hz'
     linarith [hAn z hz]
   · refine ⟨by rw [← hcw]; exact hintΔ _ h2, ?_⟩
-    change c' (p w₀).1 ∈ ball (w₀ : ℂ) (min ε ε')
+    change c' (p w₀).val ∈ ball (w₀ : ℂ) (min ε ε')
     rw [← hcw, hc'a]
     exact mem_ball_self (lt_min hε hε')
   · intro y hy
@@ -285,7 +285,7 @@ theorem two_discs_closed {T : Type} [TopologicalSpace T] [ConnectedSpace T]
         · exact Filter.mem_of_superset ((h'.isOpen_discInt hman).mem_nhds ⟨hx,
             hb ▸ hxb⟩) fun y hy => .inr hy.1
     · obtain ⟨φ⟩ := h.isOArc_discBd
-      exact ⟨_, .inl (discBd_subset Δ (φ 1).2)⟩
+      exact ⟨_, .inl (discBd_subset Δ (φ 1).property)⟩
   · apply subset_antisymm
     · rintro x ⟨hx, hx'⟩
       by_contra hn

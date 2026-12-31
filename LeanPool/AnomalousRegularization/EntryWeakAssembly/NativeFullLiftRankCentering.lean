@@ -875,15 +875,15 @@ variable {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ : ℕ}
 /-- The slow-offset law follows from the exact recentering formula of any actual weak passage. -/
 theorem weakPassage_slowOffset (P : ProvParams) (Mn : WeakMenu) (rW : ℝ) (Din : ℕ)
     (hp : IsWeakPassage D P Mn rW Din G G') (hε : D.eps (G'.level - 1) ≠ 0) :
-    ∀ (p : OddSlot) (c c' : StageCtx D bw j₀ G'.level p) (n : Fin 2 → ℤ), c.1.children = [] →
-    c'.1 = c.1.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) t X z,
+    ∀ (p : OddSlot) (c c' : StageCtx D bw j₀ G'.level p) (n : Fin 2 → ℤ), c.val.children = [] →
+    c'.val = c.val.shiftBase n → ∀ v u (γ : G'.fam.Γ v u) d (I : DerivativeWord2 (d - 1)) t X z,
       G'.fam.flux p c v u γ d I t (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n) z =
         G'.fam.flux p c' v u γ d I t X z := by
   intro p c c' n h0 hc v u γ d I t X z
-  have hrec : c.1.recenter D (D.eps (G'.level - 1) •
+  have hrec : c.val.recenter D (D.eps (G'.level - 1) •
       (X + (D.eps (G'.level - 1))⁻¹ • AVenhance.latticeShift n)) =
-      c'.1.recenter D (D.eps (G'.level - 1) • X) := by
-    rw [smul_add, smul_inv_smul₀ hε, hc, RealChain.recenter_add_shiftBase D c.1 h0]
+      c'.val.recenter D (D.eps (G'.level - 1) • X) := by
+    rw [smul_add, smul_inv_smul₀ hε, hc, RealChain.recenter_add_shiftBase D c.val h0]
   by_cases hd : 2 ≤ d
   · obtain ⟨-, -, -, -, -, e, idx, Cc, Cc0, -, -, -, hall⟩ := hp
     rw [(hall v u γ).2.2 p c d I t _ z hd, (hall v u γ).2.2 p c' d I t X z hd, hrec]
@@ -906,16 +906,16 @@ theorem weakPassage_isShiftInvariant (P : ProvParams) (Mn : WeakMenu) (rW : ℝ)
   obtain ⟨-, -, -, -, -, e, idx, Cc, Cc0, hLF, hDL, -, hall⟩ := hp
   rw [(hall v u γ).2.2 p c' d I t X z hd, (hall v u γ).2.2 p c d I t X z hd,
     hc, recenter_shiftBase]
-  let A := c.1.recenter D (D.eps (G'.level - 1) • X)
-  by_cases hA : IsAdmissibleChain D bw j₀ G'.level p.1 A
-  · have hA' : IsAdmissibleChain D bw j₀ G'.level p.1 (A.shiftBase n) := hA
+  let A := c.val.recenter D (D.eps (G'.level - 1) • X)
+  by_cases hA : IsAdmissibleChain D bw j₀ G'.level p.val A
+  · have hA' : IsAdmissibleChain D bw j₀ G'.level p.val (A.shiftBase n) := hA
     rw [ite_eq_left hA', ite_eq_left hA]
-    apply transferAt_shiftBase D G.level p.1 _ _ _ t A z n d I
+    apply transferAt_shiftBase D G.level p.val _ _ _ t A z n d I
     intro k hk d' I'
     exact (weak_source_fluxCoeff_chain_equiv hζ Mn (D.eps (G.level - 1))
-      (e v u γ).1 (Cc (e v u γ).1) Cc0 (hLF _) hDL hτ hcs k t hk _ _
+      (e v u γ).val (Cc (e v u γ).val) Cc0 (hLF _) hDL hτ hcs k t hk _ _
       (weakChainLiftEquiv_shiftBase hG k (A.appendChild D k t z) _ n) d' I').symm
-  · have hA' : ¬ IsAdmissibleChain D bw j₀ G'.level p.1 (A.shiftBase n) := hA
+  · have hA' : ¬ IsAdmissibleChain D bw j₀ G'.level p.val (A.shiftBase n) := hA
     rw [ite_eq_right hA', ite_eq_right hA]
 
 end AVRegularity.WeakEntryProofs

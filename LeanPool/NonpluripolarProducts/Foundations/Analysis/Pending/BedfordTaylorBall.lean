@@ -133,30 +133,25 @@ private theorem exists_shifts_on_closedBall {q : ℕ} {U : Opens (ComplexModel n
   exact ⟨Mi, mi, MG, mw, M, hMi, hmi, hMG, hmw, hM0, hcM, hMG'⟩
 
 /-- **Weighted convergence for tests in a small ball.** -/
-theorem tendsto_weighted_ball {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexModel n)}
-    {u : Fin n → ComplexModel n → ℝ} {μ : Measure (ComplexModel n)}
-    (hμf : ∀ K, IsCompact K → K ⊆ U → μ K < ⊤)
-    (hPμ : ∀ F, IsAdmissible q U u F → TendstoMixed U F μ)
-    {F : Fin n → ℕ → ComplexModel n → ℝ} (hF : IsAdmissible q U u F)
-    {w : ComplexModel n → ℝ} {G : ℕ → ComplexModel n → ℝ} (hG : IsDecApprox U w G)
-    {z₀ : ComplexModel n} {R : ℝ} (hR : 0 < R) (hball : closedBall z₀ (2 * R) ⊆ U)
-    {χ : ComplexModel n → ℝ} (hχ : Continuous χ) (hχ0 : ∀ z, 0 ≤ χ z)
-    (hχs : tsupport χ ⊆ ball z₀ (R / 2)) :
-    Tendsto (fun k ↦ ∫ z, χ z * G k z * mixedDensity (fun i ↦ F i k) z) atTop
-      (𝓝 (∫ z, χ z * w z ∂μ)) := by
+theorem tendsto_weighted_ball {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexModel n)} {u : Fin n →
+    ComplexModel n → ℝ} {μ : Measure (ComplexModel n)} (hμf : ∀ K, IsCompact K → K ⊆ U → μ K < ⊤)
+    (hPμ : ∀ F, IsAdmissible q U u F → TendstoMixed U F μ) {F : Fin n → ℕ → ComplexModel n → ℝ}
+    (hF : IsAdmissible q U u F) {w : ComplexModel n → ℝ} {G : ℕ → ComplexModel n → ℝ} (hG :
+    IsDecApprox U w G) {z₀ : ComplexModel n} {R : ℝ} (hR : 0 < R) (hball : closedBall z₀ (2 * R) ⊆
+    U) {χ : ComplexModel n → ℝ} (hχ : Continuous χ) (hχ0 : ∀ z, 0 ≤ χ z) (hχs : tsupport χ ⊆ ball
+    z₀ (R / 2)) : Tendsto (fun k ↦ ∫ z, χ z * G k z * mixedDensity (fun i ↦ F i k) z) atTop (𝓝 (∫
+    z, χ z * w z ∂μ)) := by
   classical
   -- sets
   set V : Opens (ComplexModel n) := ⟨ball z₀ (2 * R), isOpen_ball⟩ with hV
   have hVU : V ≤ U := fun z hz ↦ hball (ball_subset_closedBall hz)
   set W : Set (ComplexModel n) := ball z₀ R with hW
-  have hWc : IsCompact (closure W) :=
-    (isCompact_closedBall z₀ R).of_isClosed_subset isClosed_closure
-      (closure_ball_subset_closedBall)
+  have hWc : IsCompact (closure W) := (isCompact_closedBall z₀ R).of_isClosed_subset
+    isClosed_closure (closure_ball_subset_closedBall)
   have hWV : closure W ⊆ V := closure_ball_subset_closedBall.trans
     (closedBall_subset_ball (by linarith))
-  have hχc : HasCompactSupport χ :=
-    (isCompact_closedBall z₀ (R / 2)).of_isClosed_subset (isClosed_tsupport χ)
-      (hχs.trans ball_subset_closedBall)
+  have hχc : HasCompactSupport χ := (isCompact_closedBall z₀ (R / 2)).of_isClosed_subset
+    (isClosed_tsupport χ) (hχs.trans ball_subset_closedBall)
   have hsmallV : ball z₀ (R / 2) ⊆ V := ball_subset_ball (by linarith)
   have hχU : tsupport χ ⊆ U := hχs.trans (hsmallV.trans hVU)
   set Kb := closedBall z₀ (2 * R)
@@ -243,17 +238,15 @@ theorem tendsto_weighted_ball {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexMod
         linarith [hFlow i k y (hsmallV hy)]
       rw [MixedHessian.complexHessian_congr hev, complexHessian_sub_const]
     · simp only [hF'_def, hi, ite_false]
-  have hMDnear (k : ℕ) (z : ComplexModel n) (hz : z ∈ ball z₀ (R / 2)) :
-      mixedDensity (fun i ↦ F' i k) z = mixedDensity (fun i ↦ F i k) z :=
-    mixedDensity_congr_hessian fun i ↦ hFnear i k z hz
+  have hMDnear (k : ℕ) (z : ComplexModel n) (hz : z ∈ ball z₀ (R / 2)) : mixedDensity (fun i ↦ F'
+    i k) z = mixedDensity (fun i ↦ F i k) z := mixedDensity_congr_hessian fun i ↦ hFnear i k z hz
   have hwnear (z : ComplexModel n) (hz : z ∈ ball z₀ (R / 2)) : w' z = w z - cG := by
     refine smoothMax_eq_left ?_
     have := hin z (hsmall z hz)
     have := hmw z (hVKb z (hsmallV hz))
     linarith
   -- the cutoff `ζ`
-  obtain ⟨ζs, hζ1, hζ01⟩ := exists_testFunction_eq_one_nhds_compact
-    (Ω := ⟨W, isOpen_ball⟩) hK hKW
+  obtain ⟨ζs, hζ1, hζ01⟩ := exists_testFunction_eq_one_nhds_compact (Ω := ⟨W, isOpen_ball⟩) hK hKW
   have hζK : ∀ z ∈ K, ζs z = 1 := fun z hz ↦ (hζ1.filter_mono (nhds_le_nhdsSet hz)).self_of_nhds
   have hζW : tsupport ζs ⊆ W := ζs.tsupport_subset
   -- the modified limit measure
@@ -304,10 +297,9 @@ theorem tendsto_weighted_ball {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexMod
     · rw [hwnear z (hχs hz)]
     · simp [hχ'_def, image_eq_zero_of_notMem_tsupport hz]
   have hstepb (l : ℕ) : ∫ z, χ' z * (G l z - cG) ∂μ' = ∫ z, χ' z * (G l z - cG) ∂μ := by
-    have hψ : Continuous fun z ↦ χ' z * (G l z - cG) :=
-      continuous_of_continuousOn_of_eq_zero U.isOpen (isClosed_tsupport χ') hχ'U
-        (hχ'c.continuousOn.mul ((hG.1 l).1.continuousOn.sub continuousOn_const))
-        fun z hz ↦ by simp [image_eq_zero_of_notMem_tsupport hz]
+    have hψ : Continuous fun z ↦ χ' z * (G l z - cG) := continuous_of_continuousOn_of_eq_zero
+      U.isOpen (isClosed_tsupport χ') hχ'U (hχ'c.continuousOn.mul ((hG.1 l).1.continuousOn.sub
+      continuousOn_const)) fun z hz ↦ by simp [image_eq_zero_of_notMem_tsupport hz]
     have hψc : HasCompactSupport fun z ↦ χ' z * (G l z - cG) := hχ'cs.mul_right
     have hψs : tsupport (fun z ↦ χ' z * (G l z - cG)) ⊆ tsupport χ' := tsupport_mul_subset_left
     have h1 := hT' _ hψ hψc (hψs.trans hχ'V)
@@ -327,9 +319,8 @@ theorem tendsto_weighted_ball {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexMod
   -- undoing the constant and the rescaling
   have hDc (k : ℕ) := continuousOn_mixedDensity fun i ↦ ((hF.1 i).1 k).1
   have hIa (k : ℕ) : Integrable fun z ↦ χ' z * (G k z - cG) * mixedDensity (fun i ↦ F i k) z := by
-    have := integrable_mul_of_continuousOn
-      (D := fun z ↦ (G k z - cG) * mixedDensity (fun i ↦ F i k) z)
-      (((hG.1 k).1.continuousOn.sub continuousOn_const).mul (hDc k)) hχ'c hχ'cs hχ'U
+    have := integrable_mul_of_continuousOn (D := fun z ↦ (G k z - cG) * mixedDensity (fun i ↦ F i
+      k) z) (((hG.1 k).1.continuousOn.sub continuousOn_const).mul (hDc k)) hχ'c hχ'cs hχ'U
     simpa only [mul_assoc] using this
   have hIb (k : ℕ) : Integrable fun z ↦ χ' z * mixedDensity (fun i ↦ F i k) z :=
     integrable_mul_of_continuousOn (hDc k) hχ'c hχ'cs hχ'U
@@ -337,9 +328,8 @@ theorem tendsto_weighted_ball {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexMod
   have hsum := hmod.add (hconst.const_mul cG)
   have hlimeq : ∫ z, χ' z * (w z - cG) ∂μ + cG * ∫ z, χ' z ∂μ = ∫ z, χ' z * w z ∂μ := by
     have hI1 : Integrable (fun z ↦ χ' z * (w z - cG)) μ := by
-      refine ((hG.integrable_mul hμf hχ'c hχ'cs hχ'U).sub
-        ((integrable_of_tsupport_subset hμf hχ'c hχ'cs hχ'U).const_mul cG)).congr
-        (Eventually.of_forall fun z ↦ ?_)
+      refine ((hG.integrable_mul hμf hχ'c hχ'cs hχ'U).sub ((integrable_of_tsupport_subset hμf hχ'c
+        hχ'cs hχ'U).const_mul cG)).congr (Eventually.of_forall fun z ↦ ?_)
       simp only [Pi.sub_apply]; ring
     rw [← integral_const_mul, ← integral_add hI1
       ((integrable_of_tsupport_subset hμf hχ'c hχ'cs hχ'U).const_mul cG)]
@@ -396,7 +386,7 @@ theorem tendsto_weighted_nonneg {q : ℕ} (hP : PClaim n q) {U : Opens (ComplexM
       simp only [χj, ← Finset.sum_mul, h1, one_mul]
     · simp [χj, image_eq_zero_of_notMem_tsupport hz]
   have hpiece (j : Fin t.card) := tendsto_weighted_ball hP hμf hPμ hF hG
-    (hR _ (htK _ (e.symm j).2)) (hRU _ (htK _ (e.symm j).2)) (hχj j) (hχj0 j) (hχjs j)
+    (hR _ (htK _ (e.symm j).property)) (hRU _ (htK _ (e.symm j).property)) (hχj j) (hχj0 j) (hχjs j)
   have hDc (k : ℕ) := continuousOn_mixedDensity fun i ↦ ((hF.1 i).1 k).1
   have hIk (j : Fin t.card) (k : ℕ) :
       Integrable fun z ↦ χj j z * G k z * mixedDensity (fun i ↦ F i k) z := by

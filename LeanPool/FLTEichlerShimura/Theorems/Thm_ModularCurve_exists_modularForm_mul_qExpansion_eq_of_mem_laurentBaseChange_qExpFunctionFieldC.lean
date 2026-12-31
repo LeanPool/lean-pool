@@ -209,8 +209,8 @@ theorem isRatio_of_mem_intFormRatiosC (hT : ModularGroup.T ∈ Γ) {x : LaurentS
 theorem isRatio_of_mem (hT : ModularGroup.T ∈ Γ) {x : LaurentSeries ℂ}
     (hx : x ∈ laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ)) : IsRatio Γ x := by
   rw [ModularCurve.laurentBaseChange_qExpFunctionFieldC_eq] at hx
-  change x ∈ Subfield.closure
-    (Set.range (algebraMap ℂ (LaurentSeries ℂ)) ∪ intFormRatiosC ℂ Γ) at hx
+  rw [qExpFunctionFieldC, ← IntermediateField.mem_toSubfield,
+    IntermediateField.adjoin_toSubfield] at hx
   induction hx using Subfield.closure_induction with
   | mem z hz =>
       rcases hz with ⟨c, rfl⟩ | hz

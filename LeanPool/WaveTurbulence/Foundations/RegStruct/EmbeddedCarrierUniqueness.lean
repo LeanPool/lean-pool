@@ -20,8 +20,8 @@ The pairing relation is that of the actual decoded ambient code Q. -/
 theorem carrier_eq_of_embedded_pairing (Q : RegCpl) (G H : Garden 2)
     (hG : IsCouple G) (hH : IsCouple H) (htree : G.tree = H.tree)
     (f : (Fin 2 × Path) → (Fin 2 × Path)) (hf : Function.Injective f)
-    (hg : ∀ ℓ : GLeaf G.tree, (f ℓ.1,f (G.pair ℓ).1) ∈ symmPairs Q.raw.2)
-    (hh : ∀ ℓ : GLeaf H.tree, (f ℓ.1,f (H.pair ℓ).1) ∈ symmPairs Q.raw.2) : G = H := by
+    (hg : ∀ ℓ : GLeaf G.tree, (f ℓ.val,f (G.pair ℓ).val) ∈ symmPairs Q.raw.2)
+    (hh : ∀ ℓ : GLeaf H.tree, (f ℓ.val,f (H.pair ℓ).val) ∈ symmPairs Q.raw.2) : G = H := by
   obtain ⟨gs,gt,gp,gm,gpp,geq,gsgn⟩ := G
   obtain ⟨hs,ht,hp,hm,hpp,heq,hsgn⟩ := H
   change gt = ht at htree

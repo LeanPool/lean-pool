@@ -34,14 +34,15 @@ abbrev pointChain (x : X) : ChainGroup k X 1 := basis (ContinuousMap.const _ x)
 abbrev constantPathChain (x : X) : ChainGroup k X 2 := basis (ContinuousMap.const _ x)
 /-- The chain generator obtained by reading a curve as a two-vertex singular simplex. -/
 def pathChain (γ : Curve X) : ChainGroup k X 2 :=
-    basis (γ.comp (show C(Δ 2, I) from
-      ExoticFourSphere.AlgebraicTopology.SimplexGeometry.simplexSetHomeomorphUnitInterval))
+    basis (γ.comp
+      SimplexGeometry.simplexSetHomeomorphUnitInterval.toContinuousMap)
 lemma exists_curve_of_simplex (x : Simplex X 2) : ∃ γ :
     Curve X, x = γ.comp
-      ExoticFourSphere.AlgebraicTopology.SimplexGeometry.simplexSetHomeomorphUnitInterval := by
+      SimplexGeometry.simplexSetHomeomorphUnitInterval.toContinuousMap := by
  let e : Δ 2 ≃ₜ I :=
    ExoticFourSphere.AlgebraicTopology.SimplexGeometry.simplexSetHomeomorphUnitInterval;
-   exact ⟨x.comp e.symm, ContinuousMap.ext fun y => congrArg x (e.symm_apply_apply y).symm⟩
+   exact ⟨x.comp e.symm.toContinuousMap,
+       ContinuousMap.ext fun y => congrArg x (e.symm_apply_apply y).symm⟩
 lemma mapChains_pathChain (x : Curve X) (F : C(X, Y)) : (mapChains F (k := k)).f
     (pathChain x) = pathChain (F.comp x) := by rw [pathChain, pathChain, map_basis]; rfl
 lemma constant_zeroSimplex (w : Simplex X 1) : w = ContinuousMap.const _ (w (vertex 0)) :=
@@ -49,8 +50,8 @@ lemma constant_zeroSimplex (w : Simplex X 1) : w = ContinuousMap.const _ (w (ver
 
 /-- Regard a curve as a singular simplex with two vertices. -/
 abbrev pathSimplex (γ : Curve X) : Simplex X 2 :=
-    γ.comp (show C(Δ 2, I) from
-      ExoticFourSphere.AlgebraicTopology.SimplexGeometry.simplexSetHomeomorphUnitInterval)
+    γ.comp
+      SimplexGeometry.simplexSetHomeomorphUnitInterval.toContinuousMap
 lemma boundary_pathChain (x : Curve X) : (chain k X).d (pathChain x) = pointChain
     (x 1)-pointChain (x 0) := by
  have p : (pathSimplex x).comp (faceInclusion (0 : Fin 2)) (vertex 0) = x 1

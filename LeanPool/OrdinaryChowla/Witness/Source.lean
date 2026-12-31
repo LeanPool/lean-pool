@@ -55,7 +55,7 @@ theorem dyadic_le_length {u H : ℕ} {x : ℝ} (hu : (u : ℝ) ≤ x)
     have he : (2 : ℝ) ≤ exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
     calc
       (2 : ℝ) ^ u ≤ (exp 1) ^ u := pow_le_pow_left₀ (by norm_num) he _
-      _ = exp u := by rw [← Real.exp_nat_mul, mul_one]
+      _ = exp u := by rw [← Real.exp_natCast_mul, mul_one]
       _ ≤ exp x := Real.exp_le_exp.mpr hu
       _ ≤ H := hh
   exact_mod_cast h
@@ -75,7 +75,7 @@ theorem binary_precision (s : ℕ) {c : ℕ} (hc : 2 ≤ c) {p : ℝ} (hp : 0 �
   have hx : 1 ≤ x := h₀.trans h₁
   have hn : 0 < n := by unfold n; positivity
   refine ⟨u, ?_, ?_⟩
-  · rw [← Real.exp_nat_mul, ← Real.exp_add, Nat.cast_pow, Nat.cast_ofNat, mul_neg,
+  · rw [← Real.exp_natCast_mul, ← Real.exp_add, Nat.cast_pow, Nat.cast_ofNat, mul_neg,
       ← neg_add]
     exact dyadic_le_exp_neg (Nat.le_ceil _)
   · have hu : (u : ℝ) < 2 * (n * x + p) + 1 := Nat.ceil_lt_add_one (by positivity)

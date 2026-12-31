@@ -360,10 +360,9 @@ private def paperVariableArityPhysicalIntegerTargetSourceReduction :
     fun input satisfiable => by
       simp only [integerTargetGapCVP400Promise, decide_eq_true_eq]
       apply strengthen input
-      have witness :=
-        paperVariableArityPhysicalSourceReduction.completeness input satisfiable
-      simp only [GapCVP.gapCVP400Promise, decide_eq_true_eq,
-        paperVariableArityPhysicalSourceReduction,
+      have witness := (@decide_eq_true_iff _ (Classical.propDecidable _)).mp
+        (paperVariableArityPhysicalSourceReduction.completeness input satisfiable)
+      simp only [paperVariableArityPhysicalSourceReduction,
         paperVariableArityPhysicalSourceReductionOfMachine_map] at witness
       change ∃ record : GapCVPInstance,
         (binaryFinEncoding GapCVPInstance).encode record =
@@ -372,10 +371,9 @@ private def paperVariableArityPhysicalIntegerTargetSourceReduction :
     fun input unsatisfiable => by
       simp only [integerTargetGapCVP400Promise, decide_eq_true_eq]
       apply strengthen input
-      have witness :=
-        paperVariableArityPhysicalSourceReduction.soundness input unsatisfiable
-      simp only [GapCVP.gapCVP400Promise, decide_eq_true_eq,
-        paperVariableArityPhysicalSourceReduction,
+      have witness := (@decide_eq_true_iff _ (Classical.propDecidable _)).mp
+        (paperVariableArityPhysicalSourceReduction.soundness input unsatisfiable)
+      simp only [paperVariableArityPhysicalSourceReduction,
         paperVariableArityPhysicalSourceReductionOfMachine_map] at witness
       change ∃ record : GapCVPInstance,
         (binaryFinEncoding GapCVPInstance).encode record =
@@ -1647,7 +1645,7 @@ private theorem finitePCanonicalNo_distance (p : ℚ) (hp : 1 ≤ p)
 theorem finitePCanonicalNo_mem_no (p : ℚ) (hp : 1 ≤ p) :
     (finitePGapCVPPromise p hp).no
       finitePCanonicalNoWord := by
-  simp only [GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise, decide_eq_true_eq]
+  apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
   refine ⟨finitePCanonicalNoInstance,
     rfl, finitePCanonicalNoInstance_wellFormed, ?_⟩
   intro z

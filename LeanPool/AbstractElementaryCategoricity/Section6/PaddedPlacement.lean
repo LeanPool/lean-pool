@@ -41,7 +41,7 @@ noncomputable def infra69PadRecursion (σ b β₀ : Cardinal.{u}) : Ordinal.{u} 
   WellFounded.fix (r := (· < · : Ordinal.{u} → Ordinal.{u} → Prop)) wellFounded_lt
     fun i ih =>
       if h : Order.IsSuccPrelimit i then
-        if i = 0 then β₀ else ⨆ j : Set.Iio i, ih j.1 (Set.mem_Iio.mp j.2)
+        if i = 0 then β₀ else ⨆ j : Set.Iio i, ih j.val (Set.mem_Iio.mp j.property)
       else
         have hex : ∃ j, CovBy j i := by
           by_contra hno
@@ -79,7 +79,7 @@ theorem infra_69_pad_recursion_succ (σ b β₀ : Cardinal.{u}) (j : Ordinal.{u}
 theorem infra_69_pad_recursion_limit {σ b β₀ : Cardinal.{u}} {i : Ordinal.{u}}
     (h0 : i ≠ 0) (hsucc : ∀ j, i ≠ Order.succ j) :
     infra69PadRecursion σ b β₀ i =
-      ⨆ j : Set.Iio i, infra69PadRecursion σ b β₀ j.1 := by
+      ⨆ j : Set.Iio i, infra69PadRecursion σ b β₀ j.val := by
   have hlim : Order.IsSuccPrelimit i := fun j hj =>
     hsucc j (by
       -- `CovBy j i` on a successor order is `i = succ j`.
@@ -112,7 +112,7 @@ theorem infra_69_pad_recursion_mono (σ b β₀ : Cardinal.{u}) :
         rw [hk, infra_69_pad_recursion_succ]
         exact hle.trans ((le_of_lt (cantor _)).trans (le_self_add.trans le_self_add))
       · rw [infra_69_pad_recursion_limit h0 (fun k hk => hsuc ⟨k, hk⟩)]
-        exact le_ciSup (f := fun t : Set.Iio j => infra69PadRecursion σ b β₀ t.1)
+        exact le_ciSup (f := fun t : Set.Iio j => infra69PadRecursion σ b β₀ t.val)
           bddAbove_of_small ⟨i, hij⟩
 
 theorem infra_69_pad_recursion_mono_start {σ b a c : Cardinal.{u}} (hac : a ≤ c)
@@ -135,8 +135,8 @@ theorem infra_69_pad_recursion_mono_start {σ b a c : Cardinal.{u}} (hac : a ≤
         infra_69_pad_recursion_limit h0 (fun j hj => hsuc ⟨j, hj⟩)]
       have : Nonempty (Set.Iio i) := ⟨⟨0,
         lt_of_le_of_ne (bot_le : (0 : Ordinal.{u}) ≤ i) (Ne.symm h0)⟩⟩
-      exact ciSup_le fun t => (ih t.1 t.2).trans
-        (le_ciSup (f := fun t : Set.Iio i => infra69PadRecursion σ b c t.1)
+      exact ciSup_le fun t => (ih t.val t.property).trans
+        (le_ciSup (f := fun t : Set.Iio i => infra69PadRecursion σ b c t.val)
           bddAbove_of_small t)
 
 theorem infra_69_pad_recursion_ge_start (σ b β₀ : Cardinal.{u}) (i : Ordinal.{u}) :
@@ -199,8 +199,8 @@ noncomputable def downSetCode (P : Placement lab arity I α) (S : Set I) :
     {x | ∃ (hk : x.1.2 < arity (P.z x.1.1).label) (hl : x.2.2 < arity (P.z x.2.1).label),
       (P.z x.1.1).pos ⟨x.1.2, hk⟩ < (P.z x.2.1).pos ⟨x.2.2, hl⟩},
     fun x => if hk : x.2 < arity (P.z x.1).label then
-        ({s : ↥S | P.f s.1 < (P.z x.1).pos ⟨x.2, hk⟩},
-          {s : ↥S | (P.z x.1).pos ⟨x.2, hk⟩ < P.f s.1})
+        ({s : ↥S | P.f s.val < (P.z x.1).pos ⟨x.2, hk⟩},
+          {s : ↥S | (P.z x.1).pos ⟨x.2, hk⟩ < P.f s.val})
       else (∅, ∅))
 
 end Placement
@@ -308,7 +308,7 @@ theorem infra_69_pad_stage_card {σ b β₀ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ
       #(⋃ i : Below (Order.succ σ), G (stageSet G i)) ≤
         infra69PadRecursion σ b β₀ (Order.succ σ).ord := by
   have hmem (i : Below (Order.succ σ)) : (i : Ordinal) < (Order.succ σ).ord :=
-    (Ordinal.ToType.toOrd i).2
+    (Ordinal.ToType.toOrd i).property
   have hstage : ∀ i : Below (Order.succ σ),
       #(stageSet G i) ≤ infra69PadRecursion σ b β₀ (i : Ordinal) := by
     intro i
@@ -319,33 +319,35 @@ theorem infra_69_pad_stage_card {σ b β₀ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ
     intro i ih
     rw [stageSet_eq]
     refine (mk_iUnion_le _).trans ?_
-    have hsup : (⨆ j : {j : Below (Order.succ σ) // j < i}, #(G (stageSet G j.1))) ≤
+    have hsup : (⨆ j : {j : Below (Order.succ σ) // j < i}, #(G (stageSet G j.val))) ≤
         infra69PadRecursion σ b β₀ (i : Ordinal) := by
       refine ciSup_le' fun j => ?_
-      refine (hG j.1 (stageSet G j.1) (ih j.1 j.2)).trans ?_
-      refine le_trans (infra_69_pad_recursion_two_le σ b β₀ (j.1 : Ordinal)) ?_
+      refine (hG j.val (stageSet G j.val) (ih j.val j.property)).trans ?_
+      refine le_trans (infra_69_pad_recursion_two_le σ b β₀ (j.val : Ordinal)) ?_
       exact infra_69_pad_recursion_mono σ b β₀
-        (Order.succ_le_of_lt ((Ordinal.ToType.mk.symm.lt_iff_lt).mp j.2))
+        (Order.succ_le_of_lt ((Ordinal.ToType.mk.symm.lt_iff_lt).mp j.property))
     have hpred : #{j : Below (Order.succ σ) // j < i} ≤ σ := by
       let f : {j : Below (Order.succ σ) // j < i} → (i : Ordinal).ToType :=
-        fun j => Ordinal.ToType.mk ⟨(j.1 : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j.2⟩
+        fun j => Ordinal.ToType.mk
+          ⟨(j.val : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j.property⟩
       have hinj : Function.Injective f := by
         intro j j' (h : f j = f j')
         have hI : Ordinal.ToType.toOrd (f j) = Ordinal.ToType.toOrd (f j') :=
           congrArg Ordinal.ToType.toOrd h
         have hL := (Ordinal.ToType.mk (o := (i : Ordinal))).symm_apply_apply
-          ⟨(j.1 : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j.2⟩
+          ⟨(j.val : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j.property⟩
         have hR := (Ordinal.ToType.mk (o := (i : Ordinal))).symm_apply_apply
-          ⟨(j'.1 : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j'.2⟩
-        have hord : (j.1 : Ordinal) = (j'.1 : Ordinal) := by
-          have hsub : (⟨(j.1 : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j.2⟩ :
+          ⟨(j'.val : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j'.property⟩
+        have hord : (j.val : Ordinal) = (j'.val : Ordinal) := by
+          have hsub : (⟨(j.val : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j.property⟩ :
               Set.Iio (i : Ordinal)) =
-              ⟨(j'.1 : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j'.2⟩ := by
+              ⟨(j'.val : Ordinal), (Ordinal.ToType.mk.symm.lt_iff_lt).mp j'.property⟩ := by
             rw [← hL, ← hR]; exact hI
           exact congrArg (fun s : Set.Iio (i : Ordinal) => (s : Ordinal)) hsub
         apply Subtype.ext
         exact (Ordinal.ToType.mk (o := (Order.succ σ).ord)).symm.injective
-          (Subtype.ext (show (Ordinal.ToType.toOrd j.1).1 = (Ordinal.ToType.toOrd j'.1).1 from
+          (Subtype.ext (show (Ordinal.ToType.toOrd j.val).val =
+            (Ordinal.ToType.toOrd j'.val).val from
             hord))
       exact (mk_le_of_injective hinj).trans (by
         rw [mk_toType]; exact ord_card_le_of_lt_succ_ord (hmem i))
@@ -504,18 +506,18 @@ theorem infra_69_pad_obstruction {I : Type u} [LinearOrder I] [Nonempty I] {α :
         hGbound i _ (hXcard i)
       have hlt : Order.succ (i : Ordinal) ≤ (Order.succ σ).ord :=
         ((Cardinal.isSuccLimit_ord (hσ.trans (Order.le_succ σ))).succ_lt
-          (Ordinal.ToType.toOrd i).2).le
+          (Ordinal.ToType.toOrd i).property).le
       exact hGi.trans ((infra_69_pad_recursion_two_le σ b β₀ (i : Ordinal)).trans
         (infra_69_pad_recursion_mono σ b β₀ hlt))
     have h1 : Ps.Solves E D (σ + γ) (hjoint hGc)
         (Subtype.val : ↥(G (X i)) → (E.obj I).carrier) (q hGc Subtype.val) :=
       hrestr Ps hXs hGc Subtype.val (Set.inclusion hsubs) hPs
     have h2 : SameNaturalDiagram K E D (σ + γ) (hjoint hGc)
-        (Ps.joint (fun x : ↥(G (X i)) => supportTermOf E x.1))
-        (P'.joint (fun x : ↥(G (X i)) => supportTermOf E x.1)) :=
+        (Ps.joint (fun x : ↥(G (X i)) => supportTermOf E x.val))
+        (P'.joint (fun x : ↥(G (X i)) => supportTermOf E x.val)) :=
       sameNaturalDiagram_of_sameProfile_noEvent hρinf (hjoint hGc) Ps P'
         (paramSupport_mono E (hGsub (X i))) (paramSupport_nonempty E _) hprof hNE
-        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport E x.2)
+        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport E x.property)
     have h3 : P'.Solves E D (σ + γ) (hjoint hGc)
         (Subtype.val : ↥(G (X i)) → (E.obj I).carrier) (q hGc Subtype.val) :=
       (sameNaturalDiagram_symm E D h2).trans hρinf h1

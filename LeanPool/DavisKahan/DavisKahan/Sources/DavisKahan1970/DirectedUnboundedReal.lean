@@ -137,7 +137,7 @@ def complexifyTrialData (data : Theorem63TrialData Z V) :
       rw [mem_complexifySubmodule]
       exact ⟨data.residual_mem_orthogonal _, data.residual_mem_orthogonal _⟩
     rw [complexifySubmodule_orthogonal] at hmem
-    exact Submodule.inner_left_of_mem_orthogonal z'.2 hmem
+    exact Submodule.inner_left_of_mem_orthogonal z'.property hmem
 
 omit [CompleteSpace E] in
 /-- The complexified residual, applied: the real residual complexified and read through the
@@ -508,7 +508,7 @@ theorem le_re_inner_of_mem_orthogonal_realSelfAdjointSpectralSubspace_of_gap
     exact h.symm.trans RealComplexification.complexify_zero
   -- The real copy of `y` lies in the complexified domain.
   have hydC : ofReal y ∈ Ac.domain :=
-    (PartialMapComplexification.ofRealDomain A ⟨y, hy⟩).2
+    (PartialMapComplexification.ofRealDomain A ⟨y, hy⟩).property
   -- The real copy of `y` is orthogonal to the complex spectral subspace of `Iic α`.
   have hyVC : ofReal y ∈
       (_root_.TauCeti.DavisKahan.selfAdjointSpectralSubspace Ac hAc

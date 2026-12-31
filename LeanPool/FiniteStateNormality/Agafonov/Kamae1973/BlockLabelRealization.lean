@@ -59,7 +59,7 @@ private theorem assignedLabel_on_fiber
     (hcount : ∀ v,
       ∑ u, count u v = Fintype.card {i : I // observed i = v})
     (v : V) (i : {j : I // observed j = v}) :
-    assignedLabel observed count hcount i.1 =
+    assignedLabel observed count hcount i.val =
       (fiberSlotEquiv observed count hcount v i).1 := by
   rcases i with ⟨i, rfl⟩
   rfl
@@ -73,9 +73,9 @@ private noncomputable def labelObservedFiberEquiv
     (u : U) (v : V) :
     {i : I // assignedLabel observed count hcount i = u ∧ observed i = v} ≃
       {i : {j : I // observed j = v} //
-        assignedLabel observed count hcount i.1 = u} where
-  toFun i := ⟨⟨i.1, i.2.2⟩, i.2.1⟩
-  invFun i := ⟨i.1.1, i.2, i.1.2⟩
+        assignedLabel observed count hcount i.val = u} where
+  toFun i := ⟨⟨i.val, i.property.2⟩, i.property.1⟩
+  invFun i := ⟨i.val.val, i.property, i.val.property⟩
   left_inv i := by
     apply Subtype.ext
     rfl
@@ -92,7 +92,7 @@ private noncomputable def labelFiberPredicateEquiv
       ∑ u, count u v = Fintype.card {i : I // observed i = v})
     (u : U) (v : V) :
     {i : {j : I // observed j = v} //
-        assignedLabel observed count hcount i.1 = u} ≃
+        assignedLabel observed count hcount i.val = u} ≃
       {i : {j : I // observed j = v} //
         (fiberSlotEquiv observed count hcount v i).1 = u} :=
   Equiv.subtypeEquivRight fun i => by

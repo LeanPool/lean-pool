@@ -204,9 +204,9 @@ depth. -/
 noncomputable def trArity : TrIx d → ℕ
   | Sum.inl i => d.B.arity i
   | Sum.inr (Sum.inl (_, i)) => hm d + d.B.arity i
-  | Sum.inr (Sum.inr (Sum.inl (_, ca))) => hm d + d.B.arity ca.1.2.idx + d.k
-  | Sum.inr (Sum.inr (Sum.inr (Sum.inl (x, _)))) => x.1.1
-  | Sum.inr (Sum.inr (Sum.inr (Sum.inr x))) => x.1.1 + 1
+  | Sum.inr (Sum.inr (Sum.inl (_, ca))) => hm d + d.B.arity ca.val.2.idx + d.k
+  | Sum.inr (Sum.inr (Sum.inr (Sum.inl (x, _)))) => x.val.1
+  | Sum.inr (Sum.inr (Sum.inr (Sum.inr x))) => x.val.1 + 1
 
 /-- The block of the translated program. -/
 noncomputable def trBlock : SOBlock := ⟨TrIx d, trArity d⟩
@@ -276,17 +276,17 @@ noncomputable def nAt (j : Fin (hs d)) (i : d.B.ι) (ts : Fin (hm d) → Fin (kk
 
 /-- An atom `NF j (c, a) (t, x, w)`. -/
 noncomputable def nfAt (j : Fin (hs d)) (ca : HIx d) (ts : Fin (hm d) → Fin (kk d))
-    (xs : Fin (d.B.arity ca.1.2.idx) → Fin (kk d)) (ws : Fin d.k → Fin (kk d)) :
+    (xs : Fin (d.B.arity ca.val.2.idx) → Fin (kk d)) (ws : Fin d.k → Fin (kk d)) :
     SOAtom (trBlock d) (kk d) :=
   ⟨nfIx d j ca, Fin.addCases (Fin.addCases ts xs) ws⟩
 
 /-- A truth or falsity atom of a subformula. -/
-noncomputable def tfAt (x : SubIx d) (b : Bool) (es : Fin x.1.1 → Fin (kk d)) :
+noncomputable def tfAt (x : SubIx d) (b : Bool) (es : Fin x.val.1 → Fin (kk d)) :
     SOAtom (trBlock d) (kk d) :=
   ⟨tfIx d x b, es⟩
 
 /-- An accumulator atom of a subformula. -/
-noncomputable def acAt (x : SubIx d) (es : Fin (x.1.1 + 1) → Fin (kk d)) :
+noncomputable def acAt (x : SubIx d) (es : Fin (x.val.1 + 1) → Fin (kk d)) :
     SOAtom (trBlock d) (kk d) :=
   ⟨acIx d x, es⟩
 
@@ -336,8 +336,8 @@ noncomputable def nStep : HornProgram (L.sum Language.order) (trBlock d) (kk d) 
     (d.B.idxList).map fun i =>
       { guard := stageG d jj.1 jj.2 ⊓ maxTupF (vW1 d)
         body := nAt d jj.1 i (vT1 d) (xa d i) ::
-          (((headed d).attach.filter fun ca => ca.1.2.idx = i).map fun ca =>
-            nfAt d jj.1 ca (vT1 d) (xa d ca.1.2.idx) (vW1 d))
+          (((headed d).attach.filter fun ca => ca.val.2.idx = i).map fun ca =>
+            nfAt d jj.1 ca (vT1 d) (xa d ca.val.2.idx) (vW1 d))
         head := some (nAt d jj.2 i (vT2 d) (xa d i)) }
 
 /-- The non-firing rules for one copy and one headed clause `(c, a)`: walking
@@ -348,28 +348,28 @@ because its head tuple differs from `x`, or because one of its body atoms is
 not derived at the stage. -/
 noncomputable def nfClauses (j : Fin (hs d)) (ca : HIx d) :
     HornProgram (L.sum Language.order) (trBlock d) (kk d) :=
-  [{ guard := minTupF (vW2 d) ⊓ ∼(ca.1.1.guard.relabel (vW2 d))
+  [{ guard := minTupF (vW2 d) ⊓ ∼(ca.val.1.guard.relabel (vW2 d))
      body := []
-     head := some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)) },
-   { guard := minTupF (vW2 d) ⊓ ∼(eqTupF (fun q => vW2 d (ca.1.2.args q)) (xa d ca.1.2.idx))
+     head := some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)) },
+   { guard := minTupF (vW2 d) ⊓ ∼(eqTupF (fun q => vW2 d (ca.val.2.args q)) (xa d ca.val.2.idx))
      body := []
-     head := some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)) },
-   { guard := succTupF (vW1 d) (vW2 d) ⊓ ∼(ca.1.1.guard.relabel (vW2 d))
-     body := [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)]
-     head := some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)) },
+     head := some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)) },
+   { guard := succTupF (vW1 d) (vW2 d) ⊓ ∼(ca.val.1.guard.relabel (vW2 d))
+     body := [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)]
+     head := some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)) },
    { guard := succTupF (vW1 d) (vW2 d) ⊓
-       ∼(eqTupF (fun q => vW2 d (ca.1.2.args q)) (xa d ca.1.2.idx))
-     body := [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)]
-     head := some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)) }] ++
-  (ca.1.1.body.map fun b =>
+       ∼(eqTupF (fun q => vW2 d (ca.val.2.args q)) (xa d ca.val.2.idx))
+     body := [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)]
+     head := some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)) }] ++
+  (ca.val.1.body.map fun b =>
     { guard := minTupF (vW2 d)
       body := [nAt d j b.idx (vT1 d) fun q => vW2 d (b.args q)]
-      head := some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)) }) ++
-  (ca.1.1.body.map fun b =>
+      head := some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)) }) ++
+  (ca.val.1.body.map fun b =>
     { guard := succTupF (vW1 d) (vW2 d)
-      body := [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d),
+      body := [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d),
         nAt d j b.idx (vT1 d) fun q => vW2 d (b.args q)]
-      head := some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)) })
+      head := some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)) })
 
 /-- All non-firing rules. -/
 noncomputable def nfRules : HornProgram (L.sum Language.order) (trBlock d) (kk d) :=
@@ -407,15 +407,16 @@ noncomputable def evalClauses (x : SubIx d) :
        head := some (tfAt d ⟨⟨n, .rel (Sum.inl r) ts⟩, hmem⟩ false
          (eSel d (ctx_le_hX d hmem))) }]
   | ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩ =>
-    [{ guard := listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-         Term.equal (Term.var (xa d r.1 q)) (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.2 q))))
-       body := [rAt d r.1 (xa d r.1)]
+    [{ guard := listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+         Term.equal (Term.var (xa d r.val q))
+           (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.property q))))
+       body := [rAt d r.val (xa d r.val)]
        head := some (tfAt d ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩ true
          (eSel d (ctx_le_hX d hmem))) },
-     { guard := listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-         Term.equal (Term.var (xa d r.1 q))
-           (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.2 q)))) ⊓ maxTupF (vT1 d)
-       body := [nAt d (jTop d) r.1 (vT1 d) (xa d r.1)]
+     { guard := listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+         Term.equal (Term.var (xa d r.val q))
+           (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.property q)))) ⊓ maxTupF (vT1 d)
+       body := [nAt d (jTop d) r.val (vT1 d) (xa d r.val)]
        head := some (tfAt d ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩ false
          (eSel d (ctx_le_hX d hmem))) }]
   | ⟨⟨n, .imp a b⟩, hmem⟩ =>
@@ -451,7 +452,7 @@ noncomputable def evalClauses (x : SubIx d) :
 
 /-- All subformula-evaluation rules. -/
 noncomputable def evalRules : HornProgram (L.sum Language.order) (trBlock d) (kk d) :=
-  (subs d.out).attach.flatMap fun x => evalClauses d ⟨x.1, x.2⟩
+  (subs d.out).attach.flatMap fun x => evalClauses d ⟨x.val, x.property⟩
 
 /-- The unique goal clause: the output sentence must not be false at the fixed
 point. -/
@@ -525,7 +526,7 @@ noncomputable def evalT {n : ℕ}
 /-- The intended accumulator of a universally quantified subformula: the
 quantified subformula holds up to the last argument. Other subformulas have no
 accumulator; theirs is empty. -/
-noncomputable def canonAc : (x : SubIx d) → (Fin (x.1.1 + 1) → A) → Prop :=
+noncomputable def canonAc : (x : SubIx d) → (Fin (x.val.1 + 1) → A) → Prop :=
   fun x =>
     match x with
     | ⟨⟨n, .all χ⟩, _⟩ => fun w =>
@@ -541,12 +542,12 @@ noncomputable def canonAssign : (trBlock d).Assignment A := fun ix =>
   | Sum.inr (Sum.inl (j, i)) => canonN d A j i
   | Sum.inr (Sum.inr (Sum.inl (j, ca))) => fun w =>
       NFsem d A
-        (srank d A j fun q => w (Fin.castAdd d.k (Fin.castAdd (d.B.arity ca.1.2.idx) q)))
-        ca.1.1 ca.1.2
+        (srank d A j fun q => w (Fin.castAdd d.k (Fin.castAdd (d.B.arity ca.val.2.idx) q)))
+        ca.val.1 ca.val.2
         (fun q => w (Fin.castAdd d.k (Fin.natAdd (hm d) q)))
-        (fun q => w (Fin.natAdd (hm d + d.B.arity ca.1.2.idx) q))
-  | Sum.inr (Sum.inr (Sum.inr (Sum.inl (x, true)))) => fun v => evalT d A x.1.2 v
-  | Sum.inr (Sum.inr (Sum.inr (Sum.inl (x, false)))) => fun v => ¬evalT d A x.1.2 v
+        (fun q => w (Fin.natAdd (hm d + d.B.arity ca.val.2.idx) q))
+  | Sum.inr (Sum.inr (Sum.inr (Sum.inl (x, true)))) => fun v => evalT d A x.val.2 v
+  | Sum.inr (Sum.inr (Sum.inr (Sum.inl (x, false)))) => fun v => ¬evalT d A x.val.2 v
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr x))) => canonAc d A x
 
 /-! #### Atom characterizations under the canonical assignment -/
@@ -576,40 +577,41 @@ private theorem nAt_holds {j : Fin (hs d)} {i : d.B.ι} {ts : Fin (hm d) → Fin
   rw [h0, comp_addCases V ts xs, canonN_addCases]
 
 private theorem nfAt_holds {j : Fin (hs d)} {ca : HIx d} {ts : Fin (hm d) → Fin (kk d)}
-    {xs : Fin (d.B.arity ca.1.2.idx) → Fin (kk d)} {ws : Fin d.k → Fin (kk d)}
+    {xs : Fin (d.B.arity ca.val.2.idx) → Fin (kk d)} {ws : Fin d.k → Fin (kk d)}
     {V : Fin (kk d) → A} :
     (nfAt d j ca ts xs ws).Holds (canonAssign d A) V ↔
-      NFsem d A (srank d A j fun q => V (ts q)) ca.1.1 ca.1.2 (fun q => V (xs q))
+      NFsem d A (srank d A j fun q => V (ts q)) ca.val.1 ca.val.2 (fun q => V (xs q))
         (fun q => V (ws q)) := by
   have h1 : (fun q => V (Fin.addCases (Fin.addCases ts xs) ws
-      (Fin.castAdd d.k (Fin.castAdd (d.B.arity ca.1.2.idx) q)))) =
+      (Fin.castAdd d.k (Fin.castAdd (d.B.arity ca.val.2.idx) q)))) =
       fun q => V (ts q) := funext fun q => by rw [Fin.addCases_left, Fin.addCases_left]
   have h2 : (fun q => V (Fin.addCases (Fin.addCases ts xs) ws
       (Fin.castAdd d.k (Fin.natAdd (hm d) q)))) =
       fun q => V (xs q) := funext fun q => by rw [Fin.addCases_left, Fin.addCases_right]
   have h3 : (fun q => V (Fin.addCases (Fin.addCases ts xs) ws
-      (Fin.natAdd (hm d + d.B.arity ca.1.2.idx) q))) =
+      (Fin.natAdd (hm d + d.B.arity ca.val.2.idx) q))) =
       fun q => V (ws q) := funext fun q => by rw [Fin.addCases_right]
   change NFsem d A
       (srank d A j fun q => V (Fin.addCases (Fin.addCases ts xs) ws
-        (Fin.castAdd d.k (Fin.castAdd (d.B.arity ca.1.2.idx) q))))
-      ca.1.1 ca.1.2
+        (Fin.castAdd d.k (Fin.castAdd (d.B.arity ca.val.2.idx) q))))
+      ca.val.1 ca.val.2
       (fun q => V (Fin.addCases (Fin.addCases ts xs) ws
         (Fin.castAdd d.k (Fin.natAdd (hm d) q))))
       (fun q => V (Fin.addCases (Fin.addCases ts xs) ws
-        (Fin.natAdd (hm d + d.B.arity ca.1.2.idx) q))) ↔ _
+        (Fin.natAdd (hm d + d.B.arity ca.val.2.idx) q))) ↔ _
   rw [h1, h2, h3]
 
-private theorem tAt_holds {x : SubIx d} {es : Fin x.1.1 → Fin (kk d)} {V : Fin (kk d) → A} :
-    (tfAt d x true es).Holds (canonAssign d A) V ↔ evalT d A x.1.2 (fun q => V (es q)) :=
+private theorem tAt_holds {x : SubIx d} {es : Fin x.val.1 → Fin (kk d)} {V : Fin (kk d) → A} :
+    (tfAt d x true es).Holds (canonAssign d A) V ↔ evalT d A x.val.2 (fun q => V (es q)) :=
   Iff.rfl
 
-private theorem fAt_holds {x : SubIx d} {es : Fin x.1.1 → Fin (kk d)} {V : Fin (kk d) → A} :
+private theorem fAt_holds {x : SubIx d} {es : Fin x.val.1 → Fin (kk d)} {V : Fin (kk d) → A} :
     (tfAt d x false es).Holds (canonAssign d A) V ↔
-      ¬evalT d A x.1.2 (fun q => V (es q)) :=
+      ¬evalT d A x.val.2 (fun q => V (es q)) :=
   Iff.rfl
 
-private theorem acAt_holds {x : SubIx d} {es : Fin (x.1.1 + 1) → Fin (kk d)} {V : Fin (kk d) → A} :
+private theorem acAt_holds {x : SubIx d} {es : Fin (x.val.1 + 1) → Fin (kk d)}
+    {V : Fin (kk d) → A} :
     (acAt d x es).Holds (canonAssign d A) V ↔ canonAc d A x (fun q => V (es q)) :=
   Iff.rfl
 
@@ -715,8 +717,8 @@ open Classical in
 private theorem nStep_sound {j j' : Fin (hs d)} (hjj : (j, j') ∈ stagePairs d) {i : d.B.ι} :
     (HornClause.mk (stageG d j j' ⊓ maxTupF (vW1 d))
       (nAt d j i (vT1 d) (xa d i) ::
-        (((headed d).attach.filter fun ca => ca.1.2.idx = i).map fun ca =>
-          nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)))
+        (((headed d).attach.filter fun ca => ca.val.2.idx = i).map fun ca =>
+          nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)))
       (some (nAt d j' i (vT2 d) (xa d i)))).Holds (canonAssign d A) V := by
   rintro ⟨hg, hb⟩
   rw [Formula.realize_inf] at hg
@@ -734,7 +736,7 @@ private theorem nStep_sound {j j' : Fin (hs d)} (hjj : (j, j') ∈ stagePairs d)
     subst h1
     have hca : (c, a) ∈ headed d := (mem_headed (d := d)).mpr ⟨hcmem, hha⟩
     have hmemf : (⟨(c, a), hca⟩ : HIx d) ∈
-        (headed d).attach.filter fun ca => ca.1.2.idx = a.idx := by
+        (headed d).attach.filter fun ca => ca.val.2.idx = a.idx := by
       rw [List.mem_filter]
       exact ⟨List.mem_attach _ _, by simp⟩
     have hNF := nfAt_holds.mp (hb _ (List.mem_cons_of_mem _ (List.mem_map_of_mem hmemf)))
@@ -854,7 +856,7 @@ private theorem evalT_rel_inr {n l : ℕ} {r : d.B.lang.Relations l}
     {ts : Fin l → ((L.sum Language.order).sum d.B.lang).Term (Empty ⊕ Fin n)}
     {v : Fin n → A} :
     evalT d A (.rel (Sum.inr r) ts) v ↔
-      Derives d.rules ⟨r.1, fun q => evTermVal v (ts (Fin.cast r.2 q))⟩ :=
+      Derives d.rules ⟨r.val, fun q => evTermVal v (ts (Fin.cast r.property q))⟩ :=
   Iff.rfl
 
 private theorem realize_evTerm {n : ℕ} (hn : n ≤ hX d) {V : Fin (kk d) → A}
@@ -938,9 +940,9 @@ private theorem evalClauses_sound {x : SubIx d}
       · rintro ⟨hg, hb⟩
         have hR := rAt_holds.mp (hb _ (List.mem_cons_self ..))
         refine tAt_holds.mpr (evalT_rel_inr.mpr ?_)
-        have htup : (fun q => V (xa d r.1 q)) =
+        have htup : (fun q => V (xa d r.val q)) =
             fun q => evTermVal (fun p => V (eSel d (ctx_le_hX d hmem) p))
-              (ts (Fin.cast r.2 q)) := by
+              (ts (Fin.cast r.property q)) := by
           funext q
           have h := (realize_listInf _).mp hg _
             (List.mem_map.mpr ⟨q, List.mem_finRange q, rfl⟩)
@@ -953,11 +955,11 @@ private theorem evalClauses_sound {x : SubIx d}
         have hN := nAt_holds.mp (hb _ (List.mem_cons_self ..))
         have hcard := card_le_srank_top d (A := A)
           ((realize_maxTupF (L := L) _).mp hg.2)
-        have hnotder : ¬Derives d.rules ⟨r.1, fun q => V (xa d r.1 q)⟩ := fun h =>
+        have hnotder : ¬Derives d.rules ⟨r.val, fun q => V (xa d r.val q)⟩ := fun h =>
           hN ((derivesIn_iff_derives_of_card_le hcard).mpr h)
-        have htup : (fun q => V (xa d r.1 q)) =
+        have htup : (fun q => V (xa d r.val q)) =
             fun q => evTermVal (fun p => V (eSel d (ctx_le_hX d hmem) p))
-              (ts (Fin.cast r.2 q)) := by
+              (ts (Fin.cast r.property q)) := by
           funext q
           have h := (realize_listInf _).mp hg.1 _
             (List.mem_map.mpr ⟨q, List.mem_finRange q, rfl⟩)
@@ -1209,7 +1211,7 @@ private theorem mem_trProg_evalRules {c} (h : c ∈ evalRules d) : c ∈ trProg 
 
 private theorem mem_evalRules {x : SubIx d} {c} (h : c ∈ evalClauses d x) : c ∈ evalRules d := by
   rw [evalRules]
-  exact List.mem_flatMap.mpr ⟨⟨x.1, x.2⟩, List.mem_attach _ _, h⟩
+  exact List.mem_flatMap.mpr ⟨⟨x.val, x.property⟩, List.mem_attach _ _, h⟩
 
 variable [L.Structure A] [LinearOrder A] [Finite A] [Nonempty A]
 
@@ -1306,20 +1308,20 @@ private theorem mem_trProg_nfClauses {j : Fin (hs d)} {ca : HIx d} {c}
 omit [Finite A] [Nonempty A] in
 /-- Firing one non-firing clause, given its guard and bodies. -/
 private theorem fireNF {j : Fin (hs d)} {ca : HIx d} {t : Fin (hm d) → A}
-    {xt : Fin (d.B.arity ca.1.2.idx) → A} {w : Fin d.k → A} {V : Fin (kk d) → A}
+    {xt : Fin (d.B.arity ca.val.2.idx) → A} {w : Fin d.k → A} {V : Fin (kk d) → A}
     {c : HornClause (L.sum Language.order) (trBlock d) (kk d)}
     (hcmem : c ∈ nfClauses d j ca)
-    (hhead : c.head = some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d)))
+    (hhead : c.head = some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d)))
     (hg : c.guard.Realize V)
     (hb : ∀ b ∈ c.body, Derives (trProg d) ⟨b.idx, fun q => V (b.args q)⟩)
     (ht1 : (fun q => V (vT1 d q)) = t)
-    (hxa : (fun q => V (xa d ca.1.2.idx q)) = xt)
+    (hxa : (fun q => V (xa d ca.val.2.idx q)) = xt)
     (hw2 : (fun q => V (vW2 d q)) = w) :
     Derives (trProg d) ⟨nfIx d j ca, Fin.addCases (Fin.addCases t xt) w⟩ := by
   have key := Derives.rule (rules := trProg d) (mem_trProg_nfClauses hcmem) hhead hg hb
   refine derives_congr_tuple ?_ key
   change (fun q =>
-    V (Fin.addCases (Fin.addCases (vT1 d) (xa d ca.1.2.idx)) (vW2 d) q)) = _
+    V (Fin.addCases (Fin.addCases (vT1 d) (xa d ca.val.2.idx)) (vW2 d) q)) = _
   rw [comp_addCases, comp_addCases, ht1, hxa, hw2]
 
 /-- The non-firing certificates are derivable, walking the valuations. -/
@@ -1327,12 +1329,12 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
     (hN : ∀ (i : d.B.ι) (xt : Fin (d.B.arity i) → A),
       ¬derivesIn d.rules (srank d A j t) ⟨i, xt⟩ →
       Derives (trProg d) ⟨nIx d j i, Fin.addCases t xt⟩)
-    (ca : HIx d) (xt : Fin (d.B.arity ca.1.2.idx) → A) (w : Fin d.k → A)
-    (hnf : NFsem d A (srank d A j t) ca.1.1 ca.1.2 xt w) :
+    (ca : HIx d) (xt : Fin (d.B.arity ca.val.2.idx) → A) (w : Fin d.k → A)
+    (hnf : NFsem d A (srank d A j t) ca.val.1 ca.val.2 xt w) :
     Derives (trProg d) ⟨nfIx d j ca, Fin.addCases (Fin.addCases t xt) w⟩ := by
   revert hnf
   refine order_induction (A := Lex (Fin d.k → A))
-    (P := fun wl => NFsem d A (srank d A j t) ca.1.1 ca.1.2 xt (ofLex wl) →
+    (P := fun wl => NFsem d A (srank d A j t) ca.val.1 ca.val.2 xt (ofLex wl) →
       Derives (trProg d) ⟨nfIx d j ca, Fin.addCases (Fin.addCases t xt) (ofLex wl)⟩)
     ?_ ?_ (toLex w)
   · -- base: the bottom valuation
@@ -1342,22 +1344,22 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
     set V : Fin (kk d) → A := packV t t (padF xt) (fun _ => Classical.arbitrary A)
       (ofLex wl) (fun _ => Classical.arbitrary A) (Classical.arbitrary A) with hV
     have hT1 : (fun q => V (vT1 d q)) = t := by rw [hV, packV_comp_vT1]
-    have hXa : (fun q => V (xa d ca.1.2.idx q)) = xt := by rw [hV, packV_comp_xa]
+    have hXa : (fun q => V (xa d ca.val.2.idx q)) = xt := by rw [hV, packV_comp_xa]
     have hW2 : (fun q => V (vW2 d q)) = ofLex wl := by rw [hV, packV_comp_vW2]
     have hminW : (minTupF (L := L) (vW2 d)).Realize V := by
       refine (realize_minTupF (L := L) _).mpr fun p a' => ?_
       rw [hV, congrFun packV_comp_vW2 p]
       exact hbotc p a'
-    by_cases hgc : ca.1.1.guard.Realize (ofLex wl)
-    · by_cases hxeq : (fun q => (ofLex wl) (ca.1.2.args q)) = xt
-      · have hbods : ¬∀ b ∈ ca.1.1.body,
+    by_cases hgc : ca.val.1.guard.Realize (ofLex wl)
+    · by_cases hxeq : (fun q => (ofLex wl) (ca.val.2.args q)) = xt
+      · have hbods : ¬∀ b ∈ ca.val.1.body,
             derivesIn d.rules (srank d A j t) ⟨b.idx, fun q => (ofLex wl) (b.args q)⟩ :=
           fun hb => hfail ⟨hgc, hb, hxeq⟩
         push Not at hbods
         obtain ⟨b, hbmem, hbnd⟩ := hbods
         refine fireNF (c := HornClause.mk (minTupF (L := L) (vW2 d))
             [nAt d j b.idx (vT1 d) fun q => vW2 d (b.args q)]
-            (some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d))))
+            (some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d))))
           ?_ rfl hminW ?_ ?_ ?_ ?_
         · rw [nfClauses]
           exact List.mem_append_left _ (List.mem_append_right _
@@ -1376,8 +1378,8 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
         · exact hXa
         · exact hW2
       · refine fireNF (c := HornClause.mk (minTupF (L := L) (vW2 d) ⊓
-            ∼(eqTupF (fun q => vW2 d (ca.1.2.args q)) (xa d ca.1.2.idx)))
-            [] (some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d))))
+            ∼(eqTupF (fun q => vW2 d (ca.val.2.args q)) (xa d ca.val.2.idx)))
+            [] (some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d))))
           ?_ rfl ?_ (fun b hb => absurd hb (by simp)) hT1 hXa hW2
         · rw [nfClauses]
           exact List.mem_append_left _ (List.mem_append_left _
@@ -1385,20 +1387,20 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
         · rw [Formula.realize_inf, Formula.realize_not, realize_eqTupF]
           refine ⟨hminW, fun he => hxeq ?_⟩
           rw [hXa] at he
-          have hr : (fun q => V (vW2 d (ca.1.2.args q))) =
-              fun q => (ofLex wl) (ca.1.2.args q) :=
-            funext fun q => congrFun hW2 (ca.1.2.args q)
+          have hr : (fun q => V (vW2 d (ca.val.2.args q))) =
+              fun q => (ofLex wl) (ca.val.2.args q) :=
+            funext fun q => congrFun hW2 (ca.val.2.args q)
           rw [hr] at he
           exact he.symm
     · refine fireNF (c := HornClause.mk (minTupF (L := L) (vW2 d) ⊓
-          ∼(ca.1.1.guard.relabel (vW2 d)))
-          [] (some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d))))
+          ∼(ca.val.1.guard.relabel (vW2 d)))
+          [] (some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d))))
         ?_ rfl ?_ (fun b hb => absurd hb (by simp)) hT1 hXa hW2
       · rw [nfClauses]
         exact List.mem_append_left _ (List.mem_append_left _ (List.mem_cons_self ..))
       · rw [Formula.realize_inf, Formula.realize_not, Formula.realize_relabel]
         refine ⟨hminW, fun hg' => hgc ?_⟩
-        have hg2 : ca.1.1.guard.Realize fun q => V (vW2 d q) := hg'
+        have hg2 : ca.val.1.guard.Realize fun q => V (vW2 d q) := hg'
         rw [hW2] at hg2
         exact hg2
   · -- step: along the successor valuation
@@ -1410,7 +1412,7 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
     set V : Fin (kk d) → A := packV t t (padF xt) (ofLex wpl)
       (ofLex wl) (fun _ => Classical.arbitrary A) (Classical.arbitrary A) with hV
     have hT1 : (fun q => V (vT1 d q)) = t := by rw [hV, packV_comp_vT1]
-    have hXa : (fun q => V (xa d ca.1.2.idx q)) = xt := by rw [hV, packV_comp_xa]
+    have hXa : (fun q => V (xa d ca.val.2.idx q)) = xt := by rw [hV, packV_comp_xa]
     have hW1 : (fun q => V (vW1 d q)) = ofLex wpl := by rw [hV, packV_comp_vW1]
     have hW2 : (fun q => V (vW2 d q)) = ofLex wl := by rw [hV, packV_comp_vW2]
     have hsuccW : (succTupF (L := L) (vW1 d) (vW2 d)).Realize V := by
@@ -1418,26 +1420,26 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
       change TupSucc (fun q => V (vW1 d q)) fun q => V (vW2 d q)
       rw [hW1, hW2]
       exact hsucc
-    have hprevAt : ∀ c' ∈ [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)],
+    have hprevAt : ∀ c' ∈ [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)],
         Derives (trProg d) ⟨c'.idx, fun q => V (c'.args q)⟩ := by
       intro c' hc'
       rw [List.mem_singleton] at hc'
       subst hc'
       refine derives_congr_tuple ?_ hprevD
       change _ = fun q =>
-        V (Fin.addCases (Fin.addCases (vT1 d) (xa d ca.1.2.idx)) (vW1 d) q)
+        V (Fin.addCases (Fin.addCases (vT1 d) (xa d ca.val.2.idx)) (vW1 d) q)
       rw [comp_addCases, comp_addCases, hT1, hXa, hW1]
-    by_cases hgc : ca.1.1.guard.Realize (ofLex wl)
-    · by_cases hxeq : (fun q => (ofLex wl) (ca.1.2.args q)) = xt
-      · have hbods : ¬∀ b ∈ ca.1.1.body,
+    by_cases hgc : ca.val.1.guard.Realize (ofLex wl)
+    · by_cases hxeq : (fun q => (ofLex wl) (ca.val.2.args q)) = xt
+      · have hbods : ¬∀ b ∈ ca.val.1.body,
             derivesIn d.rules (srank d A j t) ⟨b.idx, fun q => (ofLex wl) (b.args q)⟩ :=
           fun hb => hfail ⟨hgc, hb, hxeq⟩
         push Not at hbods
         obtain ⟨b, hbmem, hbnd⟩ := hbods
         refine fireNF (c := HornClause.mk (succTupF (vW1 d) (vW2 d))
-            [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d),
+            [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d),
               nAt d j b.idx (vT1 d) fun q => vW2 d (b.args q)]
-            (some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d))))
+            (some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d))))
           ?_ rfl hsuccW ?_ ?_ ?_ ?_
         · rw [nfClauses]
           exact List.mem_append_right _ (List.mem_map_of_mem hbmem)
@@ -1457,9 +1459,9 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
         · exact hXa
         · exact hW2
       · refine fireNF (c := HornClause.mk (succTupF (vW1 d) (vW2 d) ⊓
-            ∼(eqTupF (fun q => vW2 d (ca.1.2.args q)) (xa d ca.1.2.idx)))
-            [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)]
-            (some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d))))
+            ∼(eqTupF (fun q => vW2 d (ca.val.2.args q)) (xa d ca.val.2.idx)))
+            [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)]
+            (some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d))))
           ?_ rfl ?_ hprevAt hT1 hXa hW2
         · rw [nfClauses]
           exact List.mem_append_left _ (List.mem_append_left _
@@ -1468,22 +1470,22 @@ private theorem derives_nf {j : Fin (hs d)} {t : Fin (hm d) → A}
         · rw [Formula.realize_inf, Formula.realize_not, realize_eqTupF]
           refine ⟨hsuccW, fun he => hxeq ?_⟩
           rw [hXa] at he
-          have hr : (fun q => V (vW2 d (ca.1.2.args q))) =
-              fun q => (ofLex wl) (ca.1.2.args q) :=
-            funext fun q => congrFun hW2 (ca.1.2.args q)
+          have hr : (fun q => V (vW2 d (ca.val.2.args q))) =
+              fun q => (ofLex wl) (ca.val.2.args q) :=
+            funext fun q => congrFun hW2 (ca.val.2.args q)
           rw [hr] at he
           exact he.symm
     · refine fireNF (c := HornClause.mk (succTupF (vW1 d) (vW2 d) ⊓
-          ∼(ca.1.1.guard.relabel (vW2 d)))
-          [nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)]
-          (some (nfAt d j ca (vT1 d) (xa d ca.1.2.idx) (vW2 d))))
+          ∼(ca.val.1.guard.relabel (vW2 d)))
+          [nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)]
+          (some (nfAt d j ca (vT1 d) (xa d ca.val.2.idx) (vW2 d))))
         ?_ rfl ?_ hprevAt hT1 hXa hW2
       · rw [nfClauses]
         exact List.mem_append_left _ (List.mem_append_left _
           (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
       · rw [Formula.realize_inf, Formula.realize_not, Formula.realize_relabel]
         refine ⟨hsuccW, fun hg' => hgc ?_⟩
-        have hg2 : ca.1.1.guard.Realize fun q => V (vW2 d q) := hg'
+        have hg2 : ca.val.1.guard.Realize fun q => V (vW2 d q) := hg'
         rw [hW2] at hg2
         exact hg2
 
@@ -1519,8 +1521,8 @@ theorem derives_n (S : Fin (hs d) ×ₗ Lex (Fin (hm d) → A)) :
       (fun _ => Classical.arbitrary A) (Classical.arbitrary A) with hV
     have hcmem : (HornClause.mk (stageG d (ofLex S₀).1 (ofLex S₁).1 ⊓ maxTupF (vW1 d))
         (nAt d (ofLex S₀).1 i (vT1 d) (xa d i) ::
-          (((headed d).attach.filter fun ca => ca.1.2.idx = i).map fun ca =>
-            nfAt d (ofLex S₀).1 ca (vT1 d) (xa d ca.1.2.idx) (vW1 d)))
+          (((headed d).attach.filter fun ca => ca.val.2.idx = i).map fun ca =>
+            nfAt d (ofLex S₀).1 ca (vT1 d) (xa d ca.val.2.idx) (vW1 d)))
         (some (nAt d (ofLex S₁).1 i (vT2 d) (xa d i)))) ∈ trProg d :=
       mem_trProg_nStep (List.mem_flatMap.mpr ⟨((ofLex S₀).1, (ofLex S₁).1), hjj,
         List.mem_map.mpr ⟨i, d.B.mem_idxList i, rfl⟩⟩)
@@ -1539,8 +1541,8 @@ theorem derives_n (S : Fin (hs d) ×ₗ Lex (Fin (hm d) → A)) :
         rw [congrFun hW1 p]
         exact hmA a'
     have hbV : ∀ b ∈ (nAt d (ofLex S₀).1 i (vT1 d) (xa d i) ::
-        (((headed d).attach.filter fun ca => ca.1.2.idx = i).map fun ca =>
-          nfAt d (ofLex S₀).1 ca (vT1 d) (xa d ca.1.2.idx) (vW1 d))),
+        (((headed d).attach.filter fun ca => ca.val.2.idx = i).map fun ca =>
+          nfAt d (ofLex S₀).1 ca (vT1 d) (xa d ca.val.2.idx) (vW1 d))),
         Derives (trProg d) ⟨b.idx, fun q => V (b.args q)⟩ := by
       intro b' hb'
       rcases List.mem_cons.mp hb' with rfl | hb''
@@ -1549,18 +1551,18 @@ theorem derives_n (S : Fin (hs d) ×ₗ Lex (Fin (hm d) → A)) :
         change _ = fun q => V (Fin.addCases (vT1 d) (xa d i) q)
         rw [comp_addCases, hT1, hV, packV_comp_xa]
       · obtain ⟨ca, hcaf, rfl⟩ := List.mem_map.mp hb''
-        have hidx : ca.1.2.idx = i := by
+        have hidx : ca.val.2.idx = i := by
           have := (List.mem_filter.mp hcaf).2
           simpa using this
         subst hidx
-        obtain ⟨hc', ha'⟩ := (mem_headed (d := d)).mp ca.2
+        obtain ⟨hc', ha'⟩ := (mem_headed (d := d)).mp ca.property
         have hnf : NFsem d A (srank d A (ofLex S₀).1 (ofLex (ofLex S₀).2))
-            ca.1.1 ca.1.2 xt fun _ => mA :=
+            ca.val.1 ca.val.2 xt fun _ => mA :=
           NFsem_of_not_derivesIn hc' ha' hnd _
         have key := derives_nf (fun i' xt' h => ih i' xt' h) ca xt (fun _ => mA) hnf
         refine derives_congr_tuple ?_ key
         change _ = fun q =>
-          V (Fin.addCases (Fin.addCases (vT1 d) (xa d ca.1.2.idx)) (vW1 d) q)
+          V (Fin.addCases (Fin.addCases (vT1 d) (xa d ca.val.2.idx)) (vW1 d) q)
         rw [comp_addCases, comp_addCases, hT1, hW1, hV, packV_comp_xa]
     have key := Derives.rule (rules := trProg d) hcmem
       (a := nAt d (ofLex S₁).1 i (vT2 d) (xa d i)) rfl hgV hbV
@@ -1722,15 +1724,15 @@ private theorem derives_eval_rel {n l : ℕ}
           (eSel d (ctx_le_hX d hmem))) rfl hg (fun b hb => absurd hb (by simp))
       exact derives_congr_tuple hE key
   · -- a fixed-point atom
-    set xt : Fin (d.B.arity r.1) → A :=
-      fun q => evTermVal v (ts (Fin.cast r.2 q)) with hxt
+    set xt : Fin (d.B.arity r.val) → A :=
+      fun q => evTermVal v (ts (Fin.cast r.property q)) with hxt
     constructor
     · intro h
       have hcmem : (HornClause.mk
-          (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-            Term.equal (Term.var (xa d r.1 q))
-              (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.2 q)))))
-          [rAt d r.1 (xa d r.1)]
+          (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+            Term.equal (Term.var (xa d r.val q))
+              (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.property q)))))
+          [rAt d r.val (xa d r.val)]
           (some (tfAt d ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩ true
             (eSel d (ctx_le_hX d hmem))))) ∈ trProg d :=
         mem_trProg_evalClauses (d := d) (x := ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩)
@@ -1741,16 +1743,16 @@ private theorem derives_eval_rel {n l : ℕ}
         (Classical.arbitrary A) with hV
       have hE : (fun q => V (eSel d (ctx_le_hX d hmem) q)) = v := by
         rw [hV, packV_comp_eSel]
-      have hXa : (fun q => V (xa d r.1 q)) = xt := by rw [hV, packV_comp_xa]
-      have hg : (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-          Term.equal (Term.var (xa d r.1 q))
-            (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.2 q))))).Realize V := by
+      have hXa : (fun q => V (xa d r.val q)) = xt := by rw [hV, packV_comp_xa]
+      have hg : (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+          Term.equal (Term.var (xa d r.val q))
+            (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.property q))))).Realize V := by
         rw [realize_listInf]
         intro φ hφ
         obtain ⟨q, -, rfl⟩ := List.mem_map.mp hφ
         rw [Formula.realize_equal, Term.realize_var, realize_evTerm, hE]
         exact congrFun hXa q
-      have hb : ∀ b ∈ [rAt d r.1 (xa d r.1)],
+      have hb : ∀ b ∈ [rAt d r.val (xa d r.val)],
           Derives (trProg d) ⟨b.idx, fun q => V (b.args q)⟩ := by
         intro b hb
         rw [List.mem_singleton] at hb
@@ -1764,10 +1766,10 @@ private theorem derives_eval_rel {n l : ℕ}
     · intro h
       obtain ⟨mA, hmA⟩ := Finite.exists_max (fun a : A => a)
       have hcmem : (HornClause.mk
-          (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-            Term.equal (Term.var (xa d r.1 q))
-              (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.2 q)))) ⊓ maxTupF (vT1 d))
-          [nAt d (jTop d) r.1 (vT1 d) (xa d r.1)]
+          (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+            Term.equal (Term.var (xa d r.val q))
+              (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.property q)))) ⊓ maxTupF (vT1 d))
+          [nAt d (jTop d) r.val (vT1 d) (xa d r.val)]
           (some (tfAt d ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩ false
             (eSel d (ctx_le_hX d hmem))))) ∈ trProg d :=
         mem_trProg_evalClauses (d := d) (x := ⟨⟨n, .rel (Sum.inr r) ts⟩, hmem⟩)
@@ -1778,11 +1780,11 @@ private theorem derives_eval_rel {n l : ℕ}
         (Classical.arbitrary A) with hV
       have hE : (fun q => V (eSel d (ctx_le_hX d hmem) q)) = v := by
         rw [hV, packV_comp_eSel]
-      have hXa : (fun q => V (xa d r.1 q)) = xt := by rw [hV, packV_comp_xa]
+      have hXa : (fun q => V (xa d r.val q)) = xt := by rw [hV, packV_comp_xa]
       have hT1 : (fun q => V (vT1 d q)) = fun _ => mA := by rw [hV, packV_comp_vT1]
-      have hg : (listInf ((List.finRange (d.B.arity r.1)).map fun q =>
-          Term.equal (Term.var (xa d r.1 q))
-            (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.2 q)))) ⊓
+      have hg : (listInf ((List.finRange (d.B.arity r.val)).map fun q =>
+          Term.equal (Term.var (xa d r.val q))
+            (evTerm d (ctx_le_hX d hmem) (ts (Fin.cast r.property q)))) ⊓
           maxTupF (vT1 d)).Realize V := by
         rw [Formula.realize_inf]
         constructor
@@ -1796,18 +1798,18 @@ private theorem derives_eval_rel {n l : ℕ}
           exact hmA a'
       have hcard : Nat.card (BAtom d.B A) ≤ srank d A (jTop d) fun _ => mA :=
         card_le_srank_top d fun p a' => hmA a'
-      have hnd : ¬derivesIn d.rules (srank d A (jTop d) fun _ => mA) ⟨r.1, xt⟩ :=
+      have hnd : ¬derivesIn d.rules (srank d A (jTop d) fun _ => mA) ⟨r.val, xt⟩ :=
         fun hder => h (evalT_rel_inr.mpr
           ((derivesIn_iff_derives_of_card_le hcard).mp hder))
-      have hb : ∀ b ∈ [nAt d (jTop d) r.1 (vT1 d) (xa d r.1)],
+      have hb : ∀ b ∈ [nAt d (jTop d) r.val (vT1 d) (xa d r.val)],
           Derives (trProg d) ⟨b.idx, fun q => V (b.args q)⟩ := by
         intro b hb
         rw [List.mem_singleton] at hb
         subst hb
         have key := derives_n (toLex ((jTop d, toLex fun _ => mA) :
-          Fin (hs d) × Lex (Fin (hm d) → A))) r.1 xt hnd
+          Fin (hs d) × Lex (Fin (hm d) → A))) r.val xt hnd
         refine derives_congr_tuple ?_ key
-        change _ = fun q => V (Fin.addCases (vT1 d) (xa d r.1) q)
+        change _ = fun q => V (Fin.addCases (vT1 d) (xa d r.val) q)
         rw [comp_addCases, hT1, hXa]
         rfl
       have key := Derives.rule (rules := trProg d) hcmem

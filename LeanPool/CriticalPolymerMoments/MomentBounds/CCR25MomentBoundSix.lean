@@ -368,21 +368,7 @@ private theorem ccrMomentBound_six_profile_bound
         t * ‖siteToPlane z‖ / Real.sqrt L := by
       dsimp [tw]
       ring
-    have hfun : (fun z => φ z * Real.exp (tw * ‖siteToPlane z‖)) =
-        (fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) := by
-      funext z
-      rw [hexp z]
-    have hsum : (∑ z ∈ A, φ z * Real.exp (tw * ‖siteToPlane z‖)) =
-        (∑ z ∈ A, φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) := by
-      apply Finset.sum_congr rfl
-      intro z hz
-      rw [hexp z]
-    have hnorm : finiteLpNorm A p
-        (fun z => φ z * Real.exp (tw * ‖siteToPlane z‖)) =
-        finiteLpNorm A p
-          (fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) := by
-      rw [hfun]
-    rw [hsum, hnorm]
+    simp_rw [hexp]
   have htwSq : tw ^ 2 = t ^ 2 / (L : ℝ) := by
     apply (eq_div_iff (ne_of_gt hLpos)).2
     exact htw2
@@ -395,11 +381,8 @@ private theorem ccrMomentBound_six_profile_bound
       field_simp [ne_of_gt hLpos, ht0]
     rw [hbase, Real.mul_rpow (by positivity) (by positivity)]
   have hqleH : q ≤ H := by
-    dsimp [H]
-    have hq0 : 0 ≤ q := (lt_trans zero_lt_one hq1).le
-    calc
-      q = 1 * q := by ring
-      _ ≤ p * q := mul_le_mul_of_nonneg_right (le_of_lt hp1) hq0
+    simpa only [one_mul, H] using
+      mul_le_mul_of_nonneg_right hp1.le (show 0 ≤ q by linarith)
   calc
     |∫ ω, (profileP2Fun β 0 L φ (fun _ => 1) ω -
         ∫ ω', profileP2Fun β 0 L φ (fun _ => 1) ω' ∂disorderLaw) ^ 6 ∂disorderLaw|
@@ -414,14 +397,8 @@ private theorem ccrMomentBound_six_profile_bound
           _ ≤ _ := by
             have hscale : 0 ≤ Real.exp lam * (left * right) :=
               mul_nonneg (Real.exp_nonneg _) (mul_nonneg hleftpos hrightpos)
-            have hmul := mul_le_mul_of_nonneg_left hcoeff hscale
-            calc
-              _ ≤ Real.exp lam * (left * right) *
-                  ((Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 2 * y ^ 3 /
-                    (1 - xpos)) := hmul
-              _ = Real.exp lam * (left * right) *
-                  (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 2 * y ^ 3 /
-                    (1 - xpos) := by ring
+            simpa only [div_eq_mul_inv, mul_assoc] using
+              mul_le_mul_of_nonneg_left hcoeff hscale
     _ ≤ C * xpos ^ 3 / (1 - xpos) *
           (∑ z ∈ A, φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) *
           finiteLpNorm A p
@@ -432,18 +409,10 @@ private theorem ccrMomentBound_six_profile_bound
           (fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L))
         let T : ℝ := ((L : ℝ) / t ^ 2) ^ ((5 : ℝ) / q)
         let E : ℝ := Real.exp lam * (cB * Real.exp (cB * t ^ 2)) * S * N ^ 5 * T
-        have hS : 0 ≤ S := by
-          dsimp [S]
-          apply Finset.sum_nonneg
-          intro z hz
-          exact mul_nonneg (hφ z) (Real.exp_nonneg _)
-        have hN : 0 ≤ N := by
-          dsimp [N]
-          exact finiteLpNorm_nonneg A p _
-        have hT : 0 ≤ T := by
-          dsimp [T]
-          exact Real.rpow_nonneg
-            (div_nonneg (by exact_mod_cast (Nat.zero_le L)) (sq_pos_of_pos ht).le) _
+        have hS : 0 ≤ S :=
+          Finset.sum_nonneg fun z _ => mul_nonneg (hφ z) (Real.exp_nonneg _)
+        have hN : 0 ≤ N := finiteLpNorm_nonneg A p _
+        have hT : 0 ≤ T := Real.rpow_nonneg (by positivity) _
         have hE : 0 ≤ E := by
           dsimp [E]
           positivity
@@ -452,27 +421,11 @@ private theorem ccrMomentBound_six_profile_bound
         have hcoeffPH : q * cColl ^ ((5 : ℝ) / q) *
             (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 2 ≤
             cColl ^ 5 * (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 3 := by
-          calc
-            _ = (q * cColl ^ ((5 : ℝ) / q) *
-                (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2)) * H ^ 2 := by ring
-            _ ≤ (cColl ^ 5 * (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H) * H ^ 2 :=
-              mul_le_mul_of_nonneg_right hcoeffP (sq_nonneg H)
-            _ = cColl ^ 5 * (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 3 := by ring
+          convert mul_le_mul_of_nonneg_right hcoeffP (sq_nonneg H) using 1
+          ring
         have hyDen : 0 ≤ y ^ 3 / (1 - xpos) := div_nonneg (pow_nonneg hypos 3) hxden.le
-        have hcoeffFinal : q * cColl ^ ((5 : ℝ) / q) *
-            (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 2 *
-              (y ^ 3 / (1 - xpos)) ≤
-            cColl ^ 5 * (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 3 *
-              (y ^ 3 / (1 - xpos)) := by
-          calc
-            _ = (q * cColl ^ ((5 : ℝ) / q) *
-                (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 2) *
-                (y ^ 3 / (1 - xpos)) := by ring
-            _ ≤ (cColl ^ 5 * (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 3) *
-                (y ^ 3 / (1 - xpos)) :=
-              mul_le_mul_of_nonneg_right hcoeffPH hyDen
-            _ = _ := by ring
-        have hscaled := mul_le_mul_of_nonneg_left hcoeffFinal hE
+        have hscaled :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcoeffPH hyDen) hE
         have hstart : Real.exp lam * (left * right) *
             (Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2) * H ^ 2 * y ^ 3 /
               (1 - xpos) =
@@ -509,96 +462,19 @@ private theorem ccrMomentBound_six_profile_bound
       rw [← Real.rpow_natCast]
       rfl
 
-private theorem ccrMomentBound_six_word_run_assembly
-    (cB : ℝ)
-    (hcB : (1 : ℝ) ≤ cB)
-    (cI : ℝ)
-    (hcI : (1 : ℝ) ≤ cI)
-    (cQ : ℝ)
-    (hcQ : (1 : ℝ) ≤ cQ)
-    (cColl : ℝ)
-    (hcColl : (1 : ℝ) ≤ cColl) :
-    let Bgauss : ℝ := max (1 : ℝ) (ccr25GaussianMomentUniformConstant (6 : ℕ)) ^ (6 : ℕ) * (2 : ℝ)
-      ^ (36 : ℕ)
-    ∀ (t : ℝ),
-    ∀ (_ : (0 : ℝ) < t),
-    let EU : ℝ := cI * Real.exp (cI * t ^ (2 : ℕ))
-    let EQ : ℝ := cQ * Real.exp (cQ * t ^ (2 : ℕ))
-    let Abar : ℝ := Bgauss * ((1 : ℝ) + EU)
-    let K : ℝ := Abar * EQ
-    let Cbase : ℝ := cB * Real.exp (cB * t ^ (2 : ℕ)) * cColl ^ (5 : ℕ) * (Abar + Abar ^ (2 : ℕ) *
-      EQ + Abar ^ (3 : ℕ) * EQ ^ (2 : ℕ))
-    ∀ (_ : (1 : ℝ) ≤ EQ),
-    ∀ (_ : (1 : ℝ) ≤ Abar),
-    ∀ (_ : (1 : ℝ) ≤ K),
-    ∀ (lam : ℝ),
-    let C : ℝ := Real.exp lam * Cbase
-    ∀ (β : ℝ),
-    ∀ (L : ℕ),
-    ∀ (_ : Polymer.sigmaSq β * dampedOverlap (lam / (↑L : ℝ)) L < (1 : ℝ)),
-    ∀ (p : ℝ),
-    ∀ (q : ℝ),
-    ∀ (φ : Site → ℝ),
-    ∀ (A : Finset Site),
-    ∀ (_ : ∀ (z : Site), (0 : ℝ) ≤ φ z),
-    let sig : ℝ := Polymer.sigmaSq β
-    let D : ℝ := dampedOverlap (lam / (↑L : ℝ)) L
-    let den : ℝ := (1 : ℝ) - sig * D
-    let tw : ℝ := t / √(↑L : ℝ)
-    let H : ℝ := p * q
-    let y : ℝ := K * sig / den
-    let xpos : ℝ := H * y
-    ∀ (_ : (0 : ℝ) < (↑L : ℝ)),
-    ∀ (_ : (t / √(↑L : ℝ)) ^ (2 : ℕ) * (↑L : ℝ) = t ^ (2 : ℕ)),
-    ∀ (_ : (0 : ℝ) ≤ sig),
-    ∀ (_ : (0 : ℝ) < den),
-    ∀ (_ : den ≤ (1 : ℝ)),
-    ∀ (_ : (1 : ℝ) < p),
-    ∀ (_ : (1 : ℝ) < q),
-    ∀ (_ : (1 : ℝ) ≤ p * q),
-    ∀ (_ : (0 : ℝ) < H),
-    ∀ (_ : (0 : ℝ) ≤ xpos),
-    ∀ (_ : xpos < (1 : ℝ)),
-    let cU : ℝ := (1 : ℝ) + cI * Real.exp (cI * tw ^ (2 : ℕ) * (↑L : ℝ)) * (sig * D / den)
-    let cQval : ℝ := cQ * Real.exp (cQ * tw ^ (2 : ℕ) * (↑L : ℝ)) * (p * q)
-    let left : ℝ := (cB * Real.exp (cB * tw ^ (2 : ℕ) * (↑L : ℝ)) * q * ∑ z ∈ A, φ z * Real.exp (tw
-      * ‖siteToPlane z‖)) *
-        (finiteLpNorm A p fun z => φ z * Real.exp (tw * ‖siteToPlane z‖)) ^ (5 : ℕ)
-    let right : ℝ := (cColl / tw ^ (2 : ℕ)) ^ ((5 : ℝ) / q)
-    let A0 : ℝ := ccr25GaussianFiniteWordOperatorScale (6 : ℕ) cU
-    ∀ (_ : (0 : ℝ) ≤ left),
-    ∀ (_ : (0 : ℝ) ≤ right),
-    ∀ (_ : A0 ≤ Abar / den),
-    ∀ (_ : (0 : ℝ) ≤ A0),
-    ∀ (_ : cQval = EQ * H),
-    ∀ (_ : A0 * sig * cQval ≤ xpos),
-    ∀ (_ : |∫ (ω : Disorder),
-            (profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω -
-                ∫ (ω' : Disorder), profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω' ∂disorderLaw) ^
-              (6 : ℕ) ∂disorderLaw| ≤
-        Real.exp lam *
-          (left * right *
-            (A0 * sig ^ (3 : ℕ) + A0 ^ (2 : ℕ) * cQval * sig ^ (3 : ℕ) +
-              A0 ^ (3 : ℕ) * cQval ^ (2 : ℕ) * sig ^ (3 : ℕ) / ((1 : ℝ) - A0 * sig * cQval)))),
-    |∫ (ω : Disorder),
-            (profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω -
-                ∫ (ω' : Disorder), profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω' ∂disorderLaw) ^
-              (6 : ℕ) ∂disorderLaw| ≤
-        (C *
-                  (p * q * (K * Polymer.sigmaSq β / ((1 : ℝ) - Polymer.sigmaSq β * dampedOverlap
-                    (lam / (↑L : ℝ)) L))) ^
-                    ((↑(6 : ℕ) : ℝ) / (2 : ℝ)) /
-                ((1 : ℝ) -
-                  p * q * (K * Polymer.sigmaSq β / ((1 : ℝ) - Polymer.sigmaSq β * dampedOverlap
-                    (lam / (↑L : ℝ)) L))) *
-              ∑ z ∈ A, φ z * Real.exp (t * ‖siteToPlane z‖ / √(↑L : ℝ))) *
-            (finiteLpNorm A p fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / √(↑L : ℝ))) ^ ((6 : ℕ)
-              - (1 : ℕ)) *
-          ((↑L : ℝ) / t ^ (2 : ℕ)) ^ (((↑(6 : ℕ) : ℝ) - (1 : ℝ)) / q) := by
-  intro Bgauss t ht EU EQ Abar K Cbase hEQone hAbarone hKone lam C β L hσD p q φ A hφ sig D den tw
-    H y xpos hLpos htw2 hsigmaNonneg hden hdenLeOne hp1 hq1 hHone hHpos hxpos hxlt cU cQval
-    left right A0 hleftpos hrightpos hA0le hA0nonneg hcQeq hA0run hMomentBound
-  classical
+private theorem ccrMomentBound_six_run_coefficients
+    {A0 Abar EQ H cQval K sig den xpos : ℝ}
+    (hA0le : A0 ≤ Abar / den) (hA0nonneg : 0 ≤ A0)
+    (hAbarone : 1 ≤ Abar) (hEQone : 1 ≤ EQ) (hKone : 1 ≤ K)
+    (hHone : 1 ≤ H) (hHpos : 0 < H) (hsigmaNonneg : 0 ≤ sig)
+    (hden : 0 < den) (hdenLeOne : den ≤ 1) (hcQeq : cQval = EQ * H)
+    (hA0run : (A0 * sig) * cQval ≤ xpos) (hxpos : 0 ≤ xpos) (hxlt : xpos < 1) :
+    let y := K * sig / den
+    0 ≤ y ∧ A0 * sig ^ 3 ≤ Abar * H ^ 2 * y ^ 3 / (1 - xpos) ∧
+      A0 ^ 2 * cQval * sig ^ 3 ≤ Abar ^ 2 * EQ * H ^ 2 * y ^ 3 / (1 - xpos) ∧
+      A0 ^ 3 * cQval ^ 2 * sig ^ 3 / (1 - (A0 * sig) * cQval) ≤
+        Abar ^ 3 * EQ ^ 2 * H ^ 2 * y ^ 3 / (1 - xpos) := by
+  intro y
   have hxden : 0 < 1 - xpos := sub_pos.mpr hxlt
   have hdenCompare : 1 - xpos ≤ 1 - (A0 * sig) * cQval :=
     sub_le_sub_left hA0run 1
@@ -770,6 +646,102 @@ private theorem ccrMomentBound_six_word_run_assembly
         apply div_le_div_of_nonneg_right _ hxden.le
         apply mul_le_mul_of_nonneg_left hsigDivDenCube
         positivity
+  exact ⟨hypos, hAfirst, hAsecond, hAthird⟩
+
+private theorem ccrMomentBound_six_word_run_assembly
+    (cB : ℝ)
+    (hcB : (1 : ℝ) ≤ cB)
+    (cI : ℝ)
+    (hcI : (1 : ℝ) ≤ cI)
+    (cQ : ℝ)
+    (hcQ : (1 : ℝ) ≤ cQ)
+    (cColl : ℝ)
+    (hcColl : (1 : ℝ) ≤ cColl) :
+    let Bgauss : ℝ := max (1 : ℝ) (ccr25GaussianMomentUniformConstant (6 : ℕ)) ^ (6 : ℕ) * (2 : ℝ)
+      ^ (36 : ℕ)
+    ∀ (t : ℝ),
+    ∀ (_ : (0 : ℝ) < t),
+    let EU : ℝ := cI * Real.exp (cI * t ^ (2 : ℕ))
+    let EQ : ℝ := cQ * Real.exp (cQ * t ^ (2 : ℕ))
+    let Abar : ℝ := Bgauss * ((1 : ℝ) + EU)
+    let K : ℝ := Abar * EQ
+    let Cbase : ℝ := cB * Real.exp (cB * t ^ (2 : ℕ)) * cColl ^ (5 : ℕ) * (Abar + Abar ^ (2 : ℕ) *
+      EQ + Abar ^ (3 : ℕ) * EQ ^ (2 : ℕ))
+    ∀ (_ : (1 : ℝ) ≤ EQ),
+    ∀ (_ : (1 : ℝ) ≤ Abar),
+    ∀ (_ : (1 : ℝ) ≤ K),
+    ∀ (lam : ℝ),
+    let C : ℝ := Real.exp lam * Cbase
+    ∀ (β : ℝ),
+    ∀ (L : ℕ),
+    ∀ (_ : Polymer.sigmaSq β * dampedOverlap (lam / (↑L : ℝ)) L < (1 : ℝ)),
+    ∀ (p : ℝ),
+    ∀ (q : ℝ),
+    ∀ (φ : Site → ℝ),
+    ∀ (A : Finset Site),
+    ∀ (_ : ∀ (z : Site), (0 : ℝ) ≤ φ z),
+    let sig : ℝ := Polymer.sigmaSq β
+    let D : ℝ := dampedOverlap (lam / (↑L : ℝ)) L
+    let den : ℝ := (1 : ℝ) - sig * D
+    let tw : ℝ := t / √(↑L : ℝ)
+    let H : ℝ := p * q
+    let y : ℝ := K * sig / den
+    let xpos : ℝ := H * y
+    ∀ (_ : (0 : ℝ) < (↑L : ℝ)),
+    ∀ (_ : (t / √(↑L : ℝ)) ^ (2 : ℕ) * (↑L : ℝ) = t ^ (2 : ℕ)),
+    ∀ (_ : (0 : ℝ) ≤ sig),
+    ∀ (_ : (0 : ℝ) < den),
+    ∀ (_ : den ≤ (1 : ℝ)),
+    ∀ (_ : (1 : ℝ) < p),
+    ∀ (_ : (1 : ℝ) < q),
+    ∀ (_ : (1 : ℝ) ≤ p * q),
+    ∀ (_ : (0 : ℝ) < H),
+    ∀ (_ : (0 : ℝ) ≤ xpos),
+    ∀ (_ : xpos < (1 : ℝ)),
+    let cU : ℝ := (1 : ℝ) + cI * Real.exp (cI * tw ^ (2 : ℕ) * (↑L : ℝ)) * (sig * D / den)
+    let cQval : ℝ := cQ * Real.exp (cQ * tw ^ (2 : ℕ) * (↑L : ℝ)) * (p * q)
+    let left : ℝ := (cB * Real.exp (cB * tw ^ (2 : ℕ) * (↑L : ℝ)) * q * ∑ z ∈ A, φ z * Real.exp (tw
+      * ‖siteToPlane z‖)) *
+        (finiteLpNorm A p fun z => φ z * Real.exp (tw * ‖siteToPlane z‖)) ^ (5 : ℕ)
+    let right : ℝ := (cColl / tw ^ (2 : ℕ)) ^ ((5 : ℝ) / q)
+    let A0 : ℝ := ccr25GaussianFiniteWordOperatorScale (6 : ℕ) cU
+    ∀ (_ : (0 : ℝ) ≤ left),
+    ∀ (_ : (0 : ℝ) ≤ right),
+    ∀ (_ : A0 ≤ Abar / den),
+    ∀ (_ : (0 : ℝ) ≤ A0),
+    ∀ (_ : cQval = EQ * H),
+    ∀ (_ : A0 * sig * cQval ≤ xpos),
+    ∀ (_ : |∫ (ω : Disorder),
+            (profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω -
+                ∫ (ω' : Disorder), profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω' ∂disorderLaw) ^
+              (6 : ℕ) ∂disorderLaw| ≤
+        Real.exp lam *
+          (left * right *
+            (A0 * sig ^ (3 : ℕ) + A0 ^ (2 : ℕ) * cQval * sig ^ (3 : ℕ) +
+              A0 ^ (3 : ℕ) * cQval ^ (2 : ℕ) * sig ^ (3 : ℕ) / ((1 : ℝ) - A0 * sig * cQval)))),
+    |∫ (ω : Disorder),
+            (profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω -
+                ∫ (ω' : Disorder), profileP2Fun β (0 : ℕ) L φ (fun _ => (1 : ℝ)) ω' ∂disorderLaw) ^
+              (6 : ℕ) ∂disorderLaw| ≤
+        (C *
+                  (p * q * (K * Polymer.sigmaSq β / ((1 : ℝ) - Polymer.sigmaSq β * dampedOverlap
+                    (lam / (↑L : ℝ)) L))) ^
+                    ((↑(6 : ℕ) : ℝ) / (2 : ℝ)) /
+                ((1 : ℝ) -
+                  p * q * (K * Polymer.sigmaSq β / ((1 : ℝ) - Polymer.sigmaSq β * dampedOverlap
+                    (lam / (↑L : ℝ)) L))) *
+              ∑ z ∈ A, φ z * Real.exp (t * ‖siteToPlane z‖ / √(↑L : ℝ))) *
+            (finiteLpNorm A p fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / √(↑L : ℝ))) ^ ((6 : ℕ)
+              - (1 : ℕ)) *
+          ((↑L : ℝ) / t ^ (2 : ℕ)) ^ (((↑(6 : ℕ) : ℝ) - (1 : ℝ)) / q) := by
+  intro Bgauss t ht EU EQ Abar K Cbase hEQone hAbarone hKone lam C β L hσD p q φ A hφ sig D den tw
+    H y xpos hLpos htw2 hsigmaNonneg hden hdenLeOne hp1 hq1 hHone hHpos hxpos hxlt cU cQval
+    left right A0 hleftpos hrightpos hA0le hA0nonneg hcQeq hA0run hMomentBound
+  classical
+  have hxden : 0 < 1 - xpos := sub_pos.mpr hxlt
+  obtain ⟨hypos, hAfirst, hAsecond, hAthird⟩ :=
+    ccrMomentBound_six_run_coefficients hA0le hA0nonneg hAbarone hEQone hKone hHone hHpos
+      hsigmaNonneg hden hdenLeOne hcQeq hA0run hxpos hxlt
   have hMnonneg : 0 ≤ Abar + Abar ^ 2 * EQ + Abar ^ 3 * EQ ^ 2 := by positivity
   exact ccrMomentBound_six_profile_bound cB hcB cI cQ cColl hcColl t ht lam β L p q φ A hφ hLpos
       htw2 hp1 hq1 hleftpos hrightpos hMomentBound hxden hypos hAfirst hAsecond hAthird hMnonneg
@@ -937,7 +909,6 @@ private theorem ccrMomentBound_six_operator_assembly
     change cQ * Real.exp (cQ * tw ^ 2 * (L : ℝ)) * (p * q) =
       cQ * Real.exp (cQ * t ^ 2) * (p * q)
     rw [hQarg]
-  have hcQeq' : cQval = EQ * (p * q) := by simpa only [H] using hcQeq
   have hA0run : (A0 * sig) * cQval ≤ xpos := by
     calc
       (A0 * sig) * cQval = (A0 * sig) * (EQ * H) := by rw [hcQeq]
@@ -961,16 +932,7 @@ private theorem ccrMomentBound_six_operator_assembly
         (∏ j, |replicaPartitionDisorderMoment β (J j)|) *
           ccr25FiniteWordPairing s L lamw β J
             (fun I => hattedReplicaBoundaryVector L I A φ) collisionIndicator) =
-        ∑ n ∈ Finset.range L, F n := by
-    apply Finset.sum_congr rfl
-    intro n hn
-    change
-      (∑ J ∈ ccr25AdmissibleWords 6 n,
-        (∏ j, |replicaPartitionDisorderMoment β (J j)|) *
-          ccr25FiniteWordPairing (configBox 6 A L) L lamw β J
-            (fun I => hattedReplicaBoundaryVector L I A φ) collisionIndicator) =
-        ccr25GaussianFiniteWordRun s L lamw β u v n
-    rfl
+        ∑ n ∈ Finset.range L, F n := rfl
   have hMomentBound := ccrMomentBoundSix_geometricRunSum β lam lamw hlamw L φ A hφ hA
     left right A0 sig cQval hW F hFnonneg hRun hFiniteEq hlamwL
   exact ccrMomentBound_six_word_run_assembly cB hcB cI hcI cQ hcQ cColl hcColl t ht hEQone hAbarone

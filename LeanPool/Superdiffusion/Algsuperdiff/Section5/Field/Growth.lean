@@ -84,28 +84,28 @@ def streamTailConst (M : ABKModel d) (omega : FullSample d M.gamma) : ℕ :=
   Classical.choose (fullTailGood_growth M omega)
 
 theorem streamTailConst_spec (M : ABKModel d) (omega : FullSample d M.gamma) :
-    StreamGrowthBounded (streamTailConst M omega) omega.1 :=
+    StreamGrowthBounded (streamTailConst M omega) omega.val :=
   Classical.choose_spec (fullTailGood_growth M omega)
 
 /-! ## 3. The two legs on one cube -/
 
 private theorem abs_cutoff_entry_le_on_cube (M : ABKModel d) (omega : FullSample d M.gamma) {C : ℕ}
-    (hC : StreamGrowthBounded C omega.1) (ell : ℕ) {x : Vec d}
+    (hC : StreamGrowthBounded C omega.val) (ell : ℕ) {x : Vec d}
     (hx : x ∈ openCubeSet (originCube d (ell : ℤ))) (i k : Fin d) :
-    |cutoff (ell : ℤ) omega.1 x i k| ≤ (C : ℝ) * (3 : ℝ) ^ ell := by
-  have habs : ∀ r : ℕ, |omega.1.1 ((ell : ℤ) - (r : ℤ)) x i k| ≤
-      localCubeControl (ell : ℤ) (omega.1.1 ((ell : ℤ) - (r : ℤ))) :=
+    |cutoff (ell : ℤ) omega.val x i k| ≤ (C : ℝ) * (3 : ℝ) ^ ell := by
+  have habs : ∀ r : ℕ, |omega.val.val ((ell : ℤ) - (r : ℤ)) x i k| ≤
+      localCubeControl (ell : ℤ) (omega.val.val ((ell : ℤ) - (r : ℤ))) :=
     fun r => abs_entry_le_localCubeControl (ell : ℤ) _ hx i k
-  have hsummable := summable_localCubeControl_descending omega.1 (ell : ℤ) (ell : ℤ)
-  have hsummable_abs : Summable fun r : ℕ => |omega.1.1 ((ell : ℤ) - (r : ℤ)) x i k| :=
+  have hsummable := summable_localCubeControl_descending omega.val (ell : ℤ) (ell : ℤ)
+  have hsummable_abs : Summable fun r : ℕ => |omega.val.val ((ell : ℤ) - (r : ℤ)) x i k| :=
     Summable.of_nonneg_of_le (fun r => abs_nonneg _) habs hsummable
-  have hnorm : Summable fun r : ℕ => ‖omega.1.1 ((ell : ℤ) - (r : ℤ)) x i k‖ := by
+  have hnorm : Summable fun r : ℕ => ‖omega.val.val ((ell : ℤ) - (r : ℤ)) x i k‖ := by
     simpa only [Real.norm_eq_abs] using hsummable_abs
-  calc |cutoff (ell : ℤ) omega.1 x i k| =
-      |∑' r : ℕ, omega.1.1 ((ell : ℤ) - (r : ℤ)) x i k| := by rw [cutoff_apply_entry]
-    _ ≤ ∑' r : ℕ, |omega.1.1 ((ell : ℤ) - (r : ℤ)) x i k| := by
+  calc |cutoff (ell : ℤ) omega.val x i k| =
+      |∑' r : ℕ, omega.val.val ((ell : ℤ) - (r : ℤ)) x i k| := by rw [cutoff_apply_entry]
+    _ ≤ ∑' r : ℕ, |omega.val.val ((ell : ℤ) - (r : ℤ)) x i k| := by
         simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hnorm
-    _ ≤ ∑' r : ℕ, localCubeControl (ell : ℤ) (omega.1.1 ((ell : ℤ) - (r : ℤ))) :=
+    _ ≤ ∑' r : ℕ, localCubeControl (ell : ℤ) (omega.val.val ((ell : ℤ) - (r : ℤ))) :=
         hsummable_abs.tsum_le_tsum habs hsummable
     _ ≤ (C : ℝ) * (3 : ℝ) ^ ell := tsum_lowerValue_le_of_streamGrowthBounded hC ell
 
@@ -119,14 +119,14 @@ private theorem tsum_succ_le_of_nonneg {f : ℕ → ℝ} (hf : Summable f)
 
 private theorem tsum_localCubeDerivNorm_succ_le (M : ABKModel d) (omega : FullSample d M.gamma) {C
   : ℕ}
-    (hC : StreamGrowthBounded C omega.1) (ell : ℕ) :
+    (hC : StreamGrowthBounded C omega.val) (ell : ℕ) :
     (∑' r : ℕ,
-        localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)))) ≤ (C : ℝ) := by
+        localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)))) ≤ (C : ℝ) := by
   have hstep := tsum_succ_le_of_nonneg
-    (f := fun s : ℕ => localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + (s : ℤ))))
-    (summable_localCubeDerivNorm_ascending_base omega.1 hC ell)
+    (f := fun s : ℕ => localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + (s : ℤ))))
+    (summable_localCubeDerivNorm_ascending_base omega.val hC ell)
     (fun _ => localCubeDerivNorm_nonneg _ _)
-    (tsum_localCubeDerivNorm_ascending_le omega.1 hC ell)
+    (tsum_localCubeDerivNorm_ascending_le omega.val hC ell)
   refine le_trans (le_of_eq (tsum_congr fun r => ?_)) hstep
   have hidx : (ell : ℤ) + 1 + (r : ℤ) = (ell : ℤ) + ((r + 1 : ℕ) : ℤ) := by
     push_cast; ring
@@ -134,44 +134,44 @@ private theorem tsum_localCubeDerivNorm_succ_le (M : ABKModel d) (omega : FullSa
 
 private theorem abs_upperTail_entry_le_on_cube (M : ABKModel d) (omega : FullSample d M.gamma) {C
   : ℕ}
-    (hC : StreamGrowthBounded C omega.1) (ell : ℕ) {x : Vec d}
+    (hC : StreamGrowthBounded C omega.val) (ell : ℕ) {x : Vec d}
     (hx : x ∈ openCubeSet (originCube d (ell : ℤ))) (i k : Fin d) :
-    |∑' r : ℕ, (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-        omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| ≤
+    |∑' r : ℕ, (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+        omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| ≤
       (d : ℝ) * (C : ℝ) * ‖x‖ := by
   have hxnn : (0 : ℝ) ≤ ‖x‖ := norm_nonneg x
   have hmaj : Summable fun r : ℕ =>
-      (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) * ‖x‖ :=
+      (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) * ‖x‖ :=
     ((summable_localCubeDerivNorm_ascending omega ell ((ell : ℤ) + 1)).mul_left
       (d : ℝ)).mul_right _
   have habs : ∀ r : ℕ,
-      |omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-          omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k| ≤
-        (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) *
+      |omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+          omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k| ≤
+        (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) *
           ‖x‖ :=
     fun r => abs_entry_sub_le_of_mem_openOriginCube (ell : ℤ) _ hx i k
   have hsummable_abs : Summable fun r : ℕ =>
-      |omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-        omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k| :=
+      |omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+        omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k| :=
     Summable.of_nonneg_of_le (fun r => abs_nonneg _) habs hmaj
   have hnorm : Summable fun r : ℕ =>
-      ‖omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-        omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k‖ := by
+      ‖omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+        omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k‖ := by
     simpa only [Real.norm_eq_abs] using hsummable_abs
   have htail : (∑' r : ℕ,
-      localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)))) ≤ (C : ℝ) :=
+      localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)))) ≤ (C : ℝ) :=
     tsum_localCubeDerivNorm_succ_le M omega hC ell
-  calc |∑' r : ℕ, (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-        omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| ≤
-      ∑' r : ℕ, |omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-        omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k| := by
+  calc |∑' r : ℕ, (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+        omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| ≤
+      ∑' r : ℕ, |omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+        omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k| := by
         simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hnorm
     _ ≤ ∑' r : ℕ, (d : ℝ) *
-          localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) * ‖x‖ :=
+          localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) * ‖x‖ :=
         hsummable_abs.tsum_le_tsum habs hmaj
     _ = (d : ℝ) *
           (∑' r : ℕ,
-            localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)))) * ‖x‖ := by
+            localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)))) * ‖x‖ := by
         rw [tsum_mul_right, tsum_mul_left]
     _ ≤ (d : ℝ) * (C : ℝ) * ‖x‖ := by
         have hd : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
@@ -206,13 +206,13 @@ theorem matrixOperatorNorm_streamField_le_on_cube (M : ABKModel d) (omega : Full
         (d : ℝ) * (C : ℝ) * ((1 / 2 : ℝ) * (3 : ℝ) ^ ell) :=
       mul_le_mul_of_nonneg_left hxnorm (mul_nonneg hd hCnn)
     rw [hsplit]
-    calc |cutoff (ell : ℤ) omega.1 x i k - cutoff (ell : ℤ) omega.1 0 i k +
-          ∑' r : ℕ, (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-            omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| ≤
-        |cutoff (ell : ℤ) omega.1 x i k - cutoff (ell : ℤ) omega.1 0 i k| +
-          |∑' r : ℕ, (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) x i k -
-            omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| := abs_add_le _ _
-      _ ≤ (|cutoff (ell : ℤ) omega.1 x i k| + |cutoff (ell : ℤ) omega.1 0 i k|) +
+    calc |cutoff (ell : ℤ) omega.val x i k - cutoff (ell : ℤ) omega.val 0 i k +
+          ∑' r : ℕ, (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+            omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| ≤
+        |cutoff (ell : ℤ) omega.val x i k - cutoff (ell : ℤ) omega.val 0 i k| +
+          |∑' r : ℕ, (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) x i k -
+            omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k)| := abs_add_le _ _
+      _ ≤ (|cutoff (ell : ℤ) omega.val x i k| + |cutoff (ell : ℤ) omega.val 0 i k|) +
             (d : ℝ) * (C : ℝ) * ‖x‖ := by
           exact add_le_add (abs_sub _ _) h3
       _ ≤ ((C : ℝ) * (2 + (d : ℝ) / 2)) * (3 : ℝ) ^ ell := by

@@ -60,7 +60,7 @@ open Classical in
 noncomputable def complexPlaceRadialJacobian
     (q : InfinitePlace K → ℝ) : ℝ :=
   mixedEmbedding.norm (mixedSpaceOfRealSpace q) *
-    (∏ w : {w : InfinitePlace K // IsComplex w}, q w.1)⁻¹ *
+    (∏ w : {w : InfinitePlace K // IsComplex w}, q w.val)⁻¹ *
     2⁻¹ ^ nrComplexPlaces K * Module.finrank ℚ K *
     NumberField.Units.regulator K
 
@@ -72,11 +72,11 @@ theorem complexPlaceRadialJacobian_expMapBasis
           (y NumberField.Units.dirichletUnitTheorem.w₀ *
             Module.finrank ℚ K) *
         (∏ w : {w : InfinitePlace K // IsComplex w},
-          expMapBasis y w.1)⁻¹ *
+          expMapBasis y w.val)⁻¹ *
         2⁻¹ ^ nrComplexPlaces K * Module.finrank ℚ K *
         NumberField.Units.regulator K := by
   rw [complexPlaceRadialJacobian, norm_expMapBasis,
-    ← Real.exp_nat_mul]
+    ← Real.exp_natCast_mul]
   grind
 
 open Classical in
@@ -115,13 +115,13 @@ theorem complexPlaceRadialJacobian_expMapBasis_pos
   rw [complexPlaceRadialJacobian_expMapBasis]
   have hprod :
       0 < ∏ w : {w : InfinitePlace K // IsComplex w},
-        expMapBasis y w.1 :=
+        expMapBasis y w.val :=
     Finset.prod_pos fun _ _ ↦ expMapBasis_pos _ _
   have hfin : 0 < (Module.finrank ℚ K : ℝ) := by
     exact_mod_cast Module.finrank_pos
   have hinv :
       0 < (∏ w : {w : InfinitePlace K // IsComplex w},
-        expMapBasis y w.1)⁻¹ :=
+        expMapBasis y w.val)⁻¹ :=
     inv_pos.mpr hprod
   have htwo : 0 < (2⁻¹ : ℝ) ^ nrComplexPlaces K :=
     pow_pos (by positivity) _
@@ -177,7 +177,7 @@ variable [IsTotallyComplex K]
 open Classical in
 theorem prod_complexPlace_apply_unit_eq_one (u : (𝓞 K)ˣ) :
     ∏ w : {w : InfinitePlace K // IsComplex w},
-      w.1 (((u : 𝓞 K) : K)) = 1 := by
+      w.val (((u : 𝓞 K) : K)) = 1 := by
   rw [← prod_infinitePlace_apply_unit_eq_one K u]
   symm
   simpa only [Finset.prod_const_one, Finset.prod_mul_distrib,

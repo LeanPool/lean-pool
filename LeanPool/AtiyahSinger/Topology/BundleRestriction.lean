@@ -43,17 +43,17 @@ theorem isFiniteRank_restrict [IsFiniteRank E] (A : Set X) :
     IsFiniteRank (Restrict E A) := by
   /- Pull the local linear trivializations back along the continuous subtype inclusion.
   The subspace may be neither open nor closed; inverse images of chart domains are open. -/
-  exact isFiniteRank_pullback (E := E) (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))
+  exact isFiniteRank_pullback (E := E) (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))
 
 attribute [local instance] isFiniteRank_restrict
 
 /-- Restrict the actual fiber maps to a subspace. -/
 def Hom.restrict (a : Hom E F) (A : Set X) : Hom (Restrict E A) (Restrict F A) :=
-  a.pullback ⟨Subtype.val, continuous_subtype_val⟩
+  a.pullback ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Restrict both directions of a bundle isomorphism. -/
 def Iso.restrict (e : Iso E F) (A : Set X) : Iso (Restrict E A) (Restrict F A) :=
-  e.pullback ⟨Subtype.val, continuous_subtype_val⟩
+  e.pullback ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Restriction keeps the original fiber action. -/
 theorem Hom.restrict_apply (a : Hom E F) (A : Set X) (x : A) (v : E x) :
@@ -67,7 +67,7 @@ theorem Hom.restrict_comp (a : Hom E F) (b : Hom F G) (A : Set X) :
     (b.comp a).restrict A = (b.restrict A).comp (a.restrict A) := by
   /- Evaluate the two bundle maps at each subspace point and vector. Both composites
   apply a and then b in the original fiber, so bundle-map extensionality applies. -/
-  exact Hom.pullback_comp (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) a b
+  exact Hom.pullback_comp (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) a b
 
 /-- An isomorphism restricts with its specified inverse. -/
 theorem Iso.restrict_symm (e : Iso E F) (A : Set X) :
@@ -83,7 +83,7 @@ theorem exists_restrict_subset_iso (A B : Set X) (h : B ⊆ A) :
   /- Both fibers are E(x). In the iterated induced topology the extra A coordinate is
   the continuous inclusion of B. Remove this redundant coordinate in both directions. -/
   exact exists_pullback_comp_iso (E := E)
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))
     (⟨Set.inclusion h, continuous_inclusion h⟩ : C(B, A))
 
 /-- Compare iterated restriction with direct restriction. -/
@@ -142,7 +142,7 @@ theorem exists_restrict_sum_iso (A : Set X) :
       ∀ x v, e.linearEquiv x v = v := by
   /- Both induced total topologies record the same base point and the two original
   fiber components. The identity on each pair is continuous in both directions. -/
-  let f : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   -- Compare the two given topologies using exactly the same base and original fiber components.
   let e : Iso (Restrict (E ×ᵇ F) A) ((Restrict E A) ×ᵇ (Restrict F A)) :=
     { linearEquiv := fun x ↦ LinearEquiv.refl ℂ (E x × F x)
@@ -185,15 +185,15 @@ attribute [local instance] sectionModule
 /-- Restrict a continuous section by evaluating it on the subspace. -/
 def restrictSection [IsFiniteRank E] (A : Set X) (s : continuousSections E) :
     continuousSections (Restrict E A) :=
-  pullbackSection ⟨Subtype.val, continuous_subtype_val⟩ s
+  pullbackSection ⟨Subtype.val, continuous_subtypeVal⟩ s
 
 /-- Restriction of sections changes scalar functions by restriction. -/
 theorem restrictSection_smul [IsFiniteRank E] (A : Set X)
     (c : C(X, ℂ)) (s : continuousSections E) :
     restrictSection A (c • s) =
-      c.comp ⟨(Subtype.val : A → X), continuous_subtype_val⟩ • restrictSection A s := by
+      c.comp ⟨(Subtype.val : A → X), continuous_subtypeVal⟩ • restrictSection A s := by
   /- Apply the semilinear pullback formula to the subtype inclusion. The scalar
   coefficient at a subspace point is precisely its original value at that point. -/
-  exact pullbackSection_smul (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) c s
+  exact pullbackSection_smul (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) c s
 
 end AtiyahSinger.ComplexBundle

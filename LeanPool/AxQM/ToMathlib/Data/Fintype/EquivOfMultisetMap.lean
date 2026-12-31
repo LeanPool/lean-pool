@@ -64,4 +64,4 @@ theorem exists_equiv_of_map_univ_val_eq [Fintype ι] [Fintype κ] {f : ι → α
     rw [card_fiber_eq_count f c, card_fiber_eq_count g c, h]
   refine ⟨Equiv.ofFiberEquiv (fun c => Fintype.equivOfCardEq (hcard c)), fun i => ?_⟩
   rw [Equiv.ofFiberEquiv_apply]
-  exact ((Fintype.equivOfCardEq (hcard (f i))) _).2
+  exact ((Fintype.equivOfCardEq (hcard (f i))) _).property

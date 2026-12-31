@@ -391,7 +391,7 @@ theorem mem_rint_iff {s : Set V3} {x : V3} :
   · rintro ⟨hxmem, ε, hε, hsub⟩
     have hxaff : x ∈ (affineSpan ℝ s : Set V3) := subset_affineSpan ℝ s hxmem
     exact mem_intrinsicInterior.2 ⟨⟨x, hxaff⟩, mem_interior.2
-      ⟨Metric.ball (⟨x, hxaff⟩ : ↥(affineSpan ℝ s)) ε, fun w hw => hsub ⟨hw, w.2⟩,
+      ⟨Metric.ball (⟨x, hxaff⟩ : ↥(affineSpan ℝ s)) ε, fun w hw => hsub ⟨hw, w.property⟩,
         Metric.isOpen_ball, Metric.mem_ball_self hε⟩, rfl⟩
 
 theorem PolytopeInternal.affineSpan_lineq {s : Set V3} {p p' q : V3}
@@ -445,7 +445,7 @@ theorem faceOf_eq_affineInter {t s : Set V3} (_hs : Convex ℝ s) (hface : FaceO
   · rintro y ⟨hyaff, -⟩
     rw [hte, AffineSubspace.span_empty, AffineSubspace.bot_coe] at hyaff
     exact absurd hyaff (by simp)
-  · obtain ⟨x0i, hx0i⟩ := Set.Nonempty.intrinsicInterior hface.2.1 (Set.nonempty_iff_ne_empty.2 hte)
+  · obtain ⟨x0i, hx0i⟩ := Set.Nonempty.intrinsicInterior hface.2.1 (Set.ne_empty_iff_nonempty.1 hte)
     obtain ⟨hx0mem, ε, hε0, hball⟩ := mem_rint_iff.1 hx0i
     have hx0aff : x0i ∈ (affineSpan ℝ t : Set V3) := subset_affineSpan ℝ t hx0mem
     rintro y ⟨hyaff, hys⟩
@@ -673,8 +673,8 @@ theorem RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT {s : Set V3} {F : Set (Set V3)}
     set O : Set V3 := ⋂ h : F, {y : V3 | a h ⬝ᵥ y < b h}
     have hOopen : IsOpen O := isOpen_iInter_of_finite fun _ =>
       isOpen_lt (continuous_const.dotProduct (PiLp.continuous_ofLp 2 _)) continuous_const
-    obtain ⟨δ, hδ0, hballδ⟩ := Metric.isOpen_iff.1 hOopen x (Set.mem_iInter.2 fun h => hstrict h.1
-      h.2)
+    obtain ⟨δ, hδ0, hballδ⟩ := Metric.isOpen_iff.1 hOopen x (Set.mem_iInter.2 fun h => hstrict h.val
+      h.property)
     refine mem_rint_iff.2 ⟨hxmem, δ, hδ0, fun y hy => hs ▸ ⟨hy.2, fun i hi => ?_⟩⟩
     rw [(hFprop i hi).2]
     have hyi : a i ⬝ᵥ y < b i := Set.mem_iInter.1 (hballδ (Metric.mem_ball.2 hy.1)) ⟨i, hi⟩
@@ -726,7 +726,7 @@ theorem FACE_OF_AFF_DIM_LT {f s : Set V3} (hsc : Convex ℝ s) (hface : FaceOf f
   · have hsne : s ≠ ∅ := fun h => hne (h ▸ hf)
     simp only [hf, affDim, hsne, ↓reduceIte]
     linarith [Nat.cast_nonneg (α := ℤ) (Module.finrank ℝ (vectorSpan ℝ s))]
-  · have hfne : f.Nonempty := Set.nonempty_iff_ne_empty.2 hf
+  · have hfne : f.Nonempty := Set.ne_empty_iff_nonempty.1 hf
     have hsne : s.Nonempty := hfne.mono hface.1
     obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior hsc hsne
     have hxf : x ∉ f := fun hmem => (Set.disjoint_left.1 (faceOf_disjoint_rinterior hface hne)) hmem
@@ -788,7 +788,7 @@ private theorem tight_constraint_of_face {s : Set V3} {F : Set (Set V3)}
     ∃ x ∈ intrinsicInterior ℝ c, ∃ j ∈ F,
       x ∈ c ∧ x ∈ s ∧ a j ⬝ᵥ x = b j := by
   have hrie := RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT a b hF hs hFprop hmin
-  obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior hcf.2.1 (Set.nonempty_iff_ne_empty.2 hcne)
+  obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior hcf.2.1 (Set.ne_empty_iff_nonempty.1 hcne)
   have hxc : x ∈ c := (mem_rint_iff.1 hx).1
   have hxs : x ∈ s := hcf.1 hxc
   have hxnot : x ∉ intrinsicInterior ℝ s :=
@@ -811,7 +811,7 @@ private theorem slice_sides {s : Set V3} {F : Set (Set V3)}
       a h ⬝ᵥ x < b h ∧ b h < a h ⬝ᵥ z := by
   have hrie := RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT a b hF hs hFprop hmin
   obtain ⟨x, hx⟩ := Set.Nonempty.intrinsicInterior
-    (convex_of_minrep a b hF hs hFprop) (Set.nonempty_iff_ne_empty.2 hsne)
+    (convex_of_minrep a b hF hs hFprop) (Set.ne_empty_iff_nonempty.1 hsne)
   rw [hrie] at hx
   have hsdiff : F \ {h} ⊂ F :=
     Set.ssubset_iff_subset_ne.2 ⟨Set.sdiff_subset, fun hEq => (hEq ▸ hh).2 rfl⟩
@@ -881,10 +881,10 @@ private theorem vectorSpan_slice {s : Set V3} {F : Set (Set V3)}
   · intro w hw
     obtain ⟨hwW, hwK⟩ := Submodule.mem_inf.1 hw
     have hwK'' : a h ⬝ᵥ w = 0 := LinearMap.mem_ker.1 hwK
-    set O : Set V3 := ⋂ i : F, {y : V3 | a i.1 ⬝ᵥ y < b i.1 ∨ i.1 = h}
+    set O : Set V3 := ⋂ i : F, {y : V3 | a i.val ⬝ᵥ y < b i.val ∨ i.val = h}
     have hOopen : IsOpen O := isOpen_iInter_of_finite fun i => isOpen_lt_dot_or _ _ _
     have hx0O : x0 ∈ O := Set.mem_iInter.2 fun i =>
-      if hih : i.1 = h then Or.inr hih else Or.inl (hx0st i.1 i.2 hih)
+      if hih : i.val = h then Or.inr hih else Or.inl (hx0st i.val i.property hih)
     obtain ⟨ε, hε0, hballO⟩ := Metric.isOpen_iff.1 hOopen x0 hx0O
     set t := ε / (2 * (‖w‖ + 1))
     have ht0 : 0 < t := div_pos hε0 (by positivity)
@@ -922,7 +922,7 @@ private theorem affDim_slice {s : Set V3} {F : Set (Set V3)}
   classical
   obtain ⟨x0, hx0s, hx0eq, -, -⟩ := slice_cross a b hF hs hFprop hmin hsne h hh
   have hune : s ∩ {x : V3 | a h ⬝ᵥ x = b h} ≠ ∅ :=
-    Set.nonempty_iff_ne_empty.1 ⟨x0, hx0s, hx0eq⟩
+    Set.ne_empty_iff_nonempty.2 ⟨x0, hx0s, hx0eq⟩
   obtain ⟨p, z, hps, -, hzs, hpl, hzg⟩ := slice_sides a b hF hs hFprop hmin hsne h hh
   have hwW : z - p ∈ vectorSpan ℝ s :=
     direction_affineSpan ℝ s ▸ AffineSubspace.vsub_mem_direction hzs.1 (subset_affineSpan ℝ s hps)
@@ -979,7 +979,7 @@ theorem FACET_OF_POLYHEDRON_EXPLICIT {s : Set V3} {F : Set (Set V3)}
       subset_of_faceOf (FACE_OF_POLYHEDRON_SLICE a b hF hs hFprop hmin j hjF)
         hface.1 (Set.not_disjoint_iff.2 ⟨x, ⟨hxs, hjeq⟩, hx⟩)
     have hun : s ∩ {y : V3 | a j ⬝ᵥ y = b j} ≠ ∅ :=
-      Set.nonempty_iff_ne_empty.1 ⟨x, hxs, hjeq⟩
+      Set.ne_empty_iff_nonempty.2 ⟨x, hxs, hjeq⟩
     have hfeq2 : Module.finrank ℝ (vectorSpan ℝ c) =
         Module.finrank ℝ (vectorSpan ℝ (s ∩ {y : V3 | a j ⬝ᵥ y = b j})) := by
       have h1 : affDim c = affDim (s ∩ {y : V3 | a j ⬝ᵥ y = b j}) :=
@@ -1004,7 +1004,7 @@ theorem FACET_OF_POLYHEDRON_EXPLICIT {s : Set V3} {F : Set (Set V3)}
       exact hwT.1
     obtain ⟨x0, hx0s, hx0eq, -, -⟩ := slice_cross a b hF hs hFprop hmin hse j hjF
     exact ⟨FACE_OF_POLYHEDRON_SLICE a b hF hs hFprop hmin j hjF,
-      Set.nonempty_iff_ne_empty.1 ⟨x0, hx0s, hx0eq⟩,
+      Set.ne_empty_iff_nonempty.2 ⟨x0, hx0s, hx0eq⟩,
       affDim_slice a b hF hs hFprop hmin hse j hjF⟩
 
 /-! ## #14 FACE_OF_POLYHEDRON_SUBSET_EXPLICIT kit -/
@@ -1034,7 +1034,7 @@ private theorem faceOf_sInter {s : Set V3} :
   by_cases hG'e : G' = ∅
   · subst hG'e; rw [Set.sInter_empty, Set.inter_univ]; exact hmem u (Set.mem_insert u ∅)
   · exact faceOf_inter (hmem u (Set.mem_insert u G'))
-      (ih (fun v hv => hmem v (Set.mem_insert_of_mem _ hv)) (Set.nonempty_iff_ne_empty.2 hG'e))
+      (ih (fun v hv => hmem v (Set.mem_insert_of_mem _ hv)) (Set.ne_empty_iff_nonempty.1 hG'e))
 
 /-- HOL `FACE_OF_POLYHEDRON_EXPLICIT` (polytope.ml:5065): every nonempty
 proper face of `s` is the intersection of the hyperplane slices (from the
@@ -1069,11 +1069,12 @@ theorem FACE_OF_POLYHEDRON_EXPLICIT {s : Set V3} {F : Set (Set V3)}
   have hfaceI : FaceOf (⋂₀ I') s := faceOf_sInter I' hIfin
     (by rintro _ ⟨h, hHF, rfl, -⟩; exact FACE_OF_POLYHEDRON_SLICE a b hF hs hFprop hmin h hHF) hIne
   have hxmI' : x ∈ ⋂₀ I' := by rintro _ ⟨_, _, rfl, hxT⟩; exact hxT
-  set O : Set V3 := ⋂ i : F, {p : V3 | a i.1 ⬝ᵥ p < b i.1 ∨ a i.1 ⬝ᵥ x = b i.1}
+  set O : Set V3 := ⋂ i : F, {p : V3 | a i.val ⬝ᵥ p < b i.val ∨ a i.val ⬝ᵥ x = b i.val}
   have hOopen : IsOpen O := isOpen_iInter_of_finite fun i => isOpen_lt_dot_or _ _ _
   have hxO : x ∈ O := Set.mem_iInter.2 fun i =>
-    if hih : a i.1 ⬝ᵥ x = b i.1 then Or.inr hih
-    else Or.inl (lt_of_le_of_ne (mem_hF_le hFprop i.2 (Set.mem_sInter.1 (hs ▸ hxs).2 i.1 i.2)) hih)
+    if hih : a i.val ⬝ᵥ x = b i.val then Or.inr hih
+    else Or.inl (lt_of_le_of_ne (mem_hF_le hFprop i.property (Set.mem_sInter.1 (hs ▸
+        hxs).2 i.val i.property)) hih)
   obtain ⟨ε', hε0', hballO⟩ := Metric.isOpen_iff.1 hOopen x hxO
   have hxmI'rint : x ∈ intrinsicInterior ℝ (⋂₀ I') := by
     refine mem_rint_iff.2 ⟨hxmI', ε', hε0', fun y ⟨hyb, hyaff⟩ => ?_⟩

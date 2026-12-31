@@ -174,7 +174,7 @@ theorem tuning_cycle (H : HybHol) {R : ℂ → ℝ → ℝ → ℂ} (hR : Rays R
     | zero => exact fun z hz => hz
     | succ n ih => intro z hz; rw [iterate_succ_apply]; exact ih _ (hK z hz)
   obtain ⟨ζ, hζ, rfl, h1, h2⟩ := hyb_cycle H hψ hK ((differentiable_f c).iterate p) h hl
-  have hne : ζ ≠ β := by rintro rfl; exact not_lands hR y.2 h hl 0 hland
+  have hne : ζ ≠ β := by rintro rfl; exact not_lands hR y.property h hl 0 hland
   have hk := h.pos
   have h3 : (f c)^[p * k] ζ = ζ := by
     have := iterate_minimalPeriod (f := g) (x := ζ)
@@ -362,7 +362,7 @@ theorem chart_lim [T.Quarter] {w : List T.P} (hw : ∀ j ∈ w, T.satellite j) {
     filter_upwards [self_mem_nhdsWithin] with l hl using (hg l hl).symm
   have h3 :
     Tendsto (fun l => ((T.comp w (g l) : M) : ℂ)) (𝓝[ball 0 1] ξ) (𝓝 (T.comp w y : M)) :=
-    (continuous_subtype_val.tendsto _).comp (((continuous_comp T w).tendsto y).comp h2)
+    (continuous_subtypeVal.tendsto _).comp (((continuous_comp T w).tendsto y).comp h2)
   refine h3.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with l hl
   have h4 :=
@@ -1082,17 +1082,17 @@ theorem copy_sub_wake (hΦ : ExtMap Φ) (hM : IsPreconnected (M \ {1 / 4})) (w :
     rw [← Topology.IsInducing.subtypeVal.isPreconnected_image]
     convert hM using 1
     ext x; constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
     · rintro ⟨hx, h⟩; exact ⟨⟨x, hx⟩, h, rfl⟩
   have hI : IsPreconnected ((fun y => ((T.comp w y : M) : ℂ)) '' D) :=
-    hD.image _ (continuous_subtype_val.comp (continuous_comp T w)).continuousOn
+    hD.image _ (continuous_subtypeVal.comp (continuous_comp T w)).continuousOn
   have hne : ∀ y ∈ D, ((T.comp w y : M) : ℂ) ≠ T.root w := fun y hy h =>
     hy (congrArg Subtype.val (T.comp_injective w (Subtype.ext h)))
   have hsub : (fun y => ((T.comp w y : M) : ℂ)) '' D ⊆ (cut Φ t t' (T.root w))ᶜ :=
     by
     rintro _ ⟨y, hy, rfl⟩ hc
-    have h3 : ((T.comp w y : M) : ℂ) ∈ M ∩ cut Φ t t' (T.root w) := ⟨(T.comp w y).2, hc⟩
-    have hrM : T.root w ∈ M := (T.comp w _).2
+    have h3 : ((T.comp w y : M) : ℂ) ∈ M ∩ cut Φ t t' (T.root w) := ⟨(T.comp w y).property, hc⟩
+    have hrM : T.root w ∈ M := (T.comp w _).property
     rw [(line_cut hΦ hrM h1 h2).2] at h3
     exact hne y hy h3
   have h0 : T.center w ∈ (fun y => ((T.comp w y : M) : ℂ)) '' D :=

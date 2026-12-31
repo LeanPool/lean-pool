@@ -51,20 +51,20 @@ structure P4458T1BoundaryFrame (C : BandCircle) (orientation : Bool)
   proper : ProperBandQuadruple q
   /-- The parent slot occupied by the selected boundary circle. -/
   slot : Fin 3
-  child : q 0 = outer.1.1
-  parent : q slot.succ = C.1.1
+  child : q 0 = outer.val.val
+  parent : q slot.succ = C.val.val
   /-- The literal outer prototile. -/
   tile : ProtoTile
   /-- The literal partial odometer on the outer prototile. -/
   odometer : PartialOdometer
-  outer_odo : TileOdometer outer.1.1 tile odometer
-  minus_odo : TileOdometer C.1.1 Rminus hminus
-  plus_odo : TileOdometer C.1.1 Rplus hplus
-  outer_band : BandPrototile outer.1.1 tile
-  base_band : BandPrototile C.1.1 base
+  outer_odo : TileOdometer outer.val.val tile odometer
+  minus_odo : TileOdometer C.val.val Rminus hminus
+  plus_odo : TileOdometer C.val.val Rplus hplus
+  outer_band : BandPrototile outer.val.val tile
+  base_band : BandPrototile C.val.val base
   minus_family : Rminus ∈ RegularTileFamily base (TilingLattice C)
   plus_family : Rplus ∈ RegularTileFamily base (TilingLattice C)
-  chart : C.1.1.1 = 1 → UnitOccurrenceOrientation q slot orientation
+  chart : C.val.val.1 = 1 → UnitOccurrenceOrientation q slot orientation
   minus_centroid : TileCentroid Rminus - TileCentroid tile =
     (1 / 2 : ℝ) • GaussianRealPoint
       (BandVectors.1 (q slot.succ) (q 0) - BandVectors.1 (q 0) (q slot.succ))

@@ -59,20 +59,20 @@ theorem mem_region_cut_iff (δ : CycData I d) (p : CycPath d) (ℓ : ℝ≥0∞)
     (x : I × RingSpace d β) :
     x ∈ CycEntry.region β ((δ, p.cut ℓ) : CycEntry I d) ↔
       ∃ r : ℝ≥0, 0 < r ∧ (r : ℝ≥0∞) ≤ ℓ ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r ∧
-        Edge.Mem (p.1.left r) x.2.1 := by
+        Edge.Mem (p.val.left r) x.2.1 := by
   constructor
   · rintro ⟨r, hr0, hrl, h1, h2, h3⟩
     have hrl' : (r : ℝ≥0∞) ≤ ℓ := by
       have : CycEntry.len ((δ, p.cut ℓ) : CycEntry I d) = ℓ := CPath.cut_len _ _
       rwa [this] at hrl
     refine ⟨r, hr0, hrl', h1, h2, ?_⟩
-    have : (p.cut ℓ).1.left r = p.1.left r := CPath.left_cut _ _ hr0 hrl'
+    have : (p.cut ℓ).val.left r = p.val.left r := CPath.left_cut _ _ hr0 hrl'
     rw [← this]; exact h3
   · rintro ⟨r, hr0, hrl, h1, h2, h3⟩
     have hlen : CycEntry.len ((δ, p.cut ℓ) : CycEntry I d) = ℓ := CPath.cut_len _ _
     refine ⟨r, hr0, by rw [hlen]; exact hrl, h1, h2, ?_⟩
-    have : (p.cut ℓ).1.left r = p.1.left r := CPath.left_cut _ _ hr0 hrl
-    change Edge.Mem ((p.cut ℓ).1.left r) x.2.1
+    have : (p.cut ℓ).val.left r = p.val.left r := CPath.left_cut _ _ hr0 hrl
+    change Edge.Mem ((p.cut ℓ).val.left r) x.2.1
     rw [this]; exact h3
 
 end CycSchemeEnv

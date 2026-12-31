@@ -7,6 +7,7 @@ Authors: OpenAI
 
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass

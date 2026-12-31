@@ -32,7 +32,7 @@ namespace QED.WickModel
 `Ψ_bar(yⱼ)` and `A(zⱼ)` is contracted with a vertex field, so its propagator is an external leg. -/
 def ExternalsAttached {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) :
     Prop :=
-  (∀ i j : Fin nf, C.1.1 (.inl i) ≠ .inl j) ∧ ∀ i j : Fin nA, C.1.2 (.inl i) ≠ .inl j
+  (∀ i j : Fin nf, C.val.1 (.inl i) ≠ .inl j) ∧ ∀ i j : Fin nA, C.val.2 (.inl i) ≠ .inl j
 
 end QED.WickModel
 

@@ -44,7 +44,7 @@ section nonnegative_subtype
 
 /-- `NNeg F` is the subtype of nonnegative elements of `F`. -/
 abbrev NNeg (F : Type*) [Zero F] [LE F] :=
-  { a : F // 0 ≤ a }
+  Nonneg F
 
 /-- `F≥0` is sugar for `NNeg F`, the subtype of nonnegative elements of `F`. -/
 syntax:max ident noWs "≥0" : term
@@ -264,7 +264,7 @@ lemma no_bot_has_top_dotWeig_le {v : I → F∞} (hv : ∀ a, v a ≠ ⊥) {i : 
 lemma no_bot_has_top_dotWeig_nneg_le {v : I → F∞} (hv : ∀ a, v a ≠ ⊥) {i : I} (hvi : v i = ⊤)
     (w : I → F≥0) {f : F} (hq : v ᵥ⬝ w ≤ f) :
     w i = 0 :=
-  le_antisymm (no_bot_has_top_dotWeig_le hv hvi w hq) (w i).property
+  le_antisymm (no_bot_has_top_dotWeig_le hv hvi w hq) (w i).val_nonneg
 
 lemma dotWeig_zero_le_zero (v : I → F∞) :
     v ᵥ⬝ (0 : I → F≥0) ≤ (0 : F∞) := by
@@ -329,7 +329,7 @@ private lemma extendedFarkas.fwd_solution {A : Matrix I J F∞} {b : I → F∞}
     (x : J → F≥0) (ineqalities : A ₘ* x ≤ b) :
     ∃ x' : extendedFarkas.J' A b → F, 0 ≤ x' ∧
       extendedFarkas.A' A b *ᵥ x' ≤ extendedFarkas.b' (A := A) hbot := by
-  refine ⟨(x ·.val), (x ·.val |>.property), fun i' : extendedFarkas.I' A b => ?_⟩
+  refine ⟨(x ·.val), (x ·.val |>.val_nonneg), fun i' : extendedFarkas.I' A b => ?_⟩
   rw [←EF.coe_le_coe_iff]
   convert ineqalities i'.val; swap
   · simp only [extendedFarkas.b']
@@ -419,12 +419,12 @@ private lemma extendedFarkas.fwd_witness {A : Matrix I J F∞} {b : I → F∞}
   use (fun i' : extendedFarkas.I' A b => y i'.val)
   constructor
   · intro i'
-    exact (y i'.val).property
+    exact (y i'.val).val_nonneg
   have h0 : ∀ i : I, ¬ (b i ≠ ⊤ ∧ ∀ j : J, A i j ≠ ⊥) → y i = 0 := by
     intro i i_not_I'
     by_contra contr
     have hyi : 0 < y i := by
-      cases lt_or_eq_of_le (y i).property with
+      cases lt_or_eq_of_le (y i).val_nonneg with
       | inl hpos =>
           exact hpos
       | inr h0 =>

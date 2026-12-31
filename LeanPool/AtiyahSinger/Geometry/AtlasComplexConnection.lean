@@ -155,7 +155,7 @@ private theorem contMDiffOn_atlas_coordChangeL (i j : A.Index) :
   let E := EuclideanSpace.equiv (Fin (A.rank j)) ℂ
   have hcol := (E.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff
     |>.comp_contMDiffOn (A.contMDiffOn_coordChange i j a)
-  exact ((ContinuousLinearMap.smulRightL ℂ source target
+  exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ source target
     ((ContinuousLinearMap.proj a).comp
       (EuclideanSpace.equiv (Fin (A.rank i)) ℂ).toContinuousLinearMap)).restrictScalars ℝ)
     |>.contMDiff.comp_contMDiffOn hcol
@@ -226,7 +226,6 @@ theorem nonempty_atlasComplexConnection : Nonempty (AtlasComplexConnection A) :=
       (A.frameLinearEquiv i x hi ((A.frameLinearEquiv i x hi).symm (e i v)))) at h
     rw [LinearEquiv.apply_symm_apply, ContinuousLinearEquiv.symm_apply_apply] at h
     exact h.symm
-  have hTsmooth (i j : A.Index) := contMDiffOn_atlas_coordChangeL A i j
   -- A section is differentiated in a chosen original frame before returning to its fiber.
   let coord (i : A.Index) (u : A.smoothSections) (x : M) : V i :=
     (e i).symm (A.chart i ⟨x, u.val x⟩).2
@@ -241,9 +240,8 @@ theorem nonempty_atlasComplexConnection : Nonempty (AtlasComplexConnection A) :=
   let : LocallyCompactSpace M :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin n)) M
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate I isClosed_univ
-    (fun i : A.Index ↦ (A.chart i).baseSet) (fun i ↦ (A.chart i).open_baseSet) (by
-      intro x _
-      exact Set.mem_iUnion.mpr (A.covers x))
+    (fun i : A.Index ↦ (A.chart i).baseSet) (fun i ↦ (A.chart i).open_baseSet)
+    (fun x _ ↦ Set.mem_iUnion.mpr (A.covers x))
   let localForm (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
       (i j : A.Index) (z : EuclideanSpace ℝ (Fin n)) :
       EuclideanSpace ℝ (Fin n) →L[ℝ] (V i →L[ℂ] V i) :=
@@ -261,10 +259,10 @@ theorem nonempty_atlasComplexConnection : Nonempty (AtlasComplexConnection A) :=
       ContDiffAt ℝ ∞ (localForm c i j) z := by
     have hsymm := contMDiffAt_symm_of_mem_maximalAtlas
       (I := I) (n := ∞) (IsManifold.subset_maximalAtlas hc) hz.1
-    have hij := ((hTsmooth i j).contMDiffAt
+    have hij := ((contMDiffOn_atlas_coordChangeL A i j).contMDiffAt
       (((A.chart i).open_baseSet.inter (A.chart j).open_baseSet).mem_nhds hz.2)).comp
         z hsymm
-    have hji := ((hTsmooth j i).contMDiffAt
+    have hji := ((contMDiffOn_atlas_coordChangeL A j i).contMDiffAt
       (((A.chart j).open_baseSet.inter (A.chart i).open_baseSet).mem_nhds
         ⟨hz.2.2, hz.2.1⟩)).comp z hsymm
     have hd : ContDiffAt ℝ ∞
@@ -317,7 +315,7 @@ theorem nonempty_atlasComplexConnection : Nonempty (AtlasComplexConnection A) :=
         ((A.chart i).open_baseSet.mem_nhds hx.2)).comp_of_eq hsymm (c.left_inv hx.1)
       exact (contMDiffAt_iff_contDiffAt.mp hs).differentiableAt (by simp)
     have hb : DifferentiableAt ℝ b (c x) := by
-      have hs := ((hTsmooth i j).contMDiffAt
+      have hs := ((contMDiffOn_atlas_coordChangeL A i j).contMDiffAt
         (((A.chart i).open_baseSet.inter (A.chart j).open_baseSet).mem_nhds
           ⟨hx.2, hj⟩)).comp_of_eq hsymm (c.left_inv hx.1)
       exact (contMDiffAt_iff_contDiffAt.mp hs).differentiableAt (by simp)

@@ -188,7 +188,8 @@ theorem forcedFourierGrad_inner_test (v : ComplexVectorL2)
   refine integral_congr_ae ?_
   have h3' : ((hv.toLp (forcedFourierGradHat v) : ComplexTensorL2) :
       L2Vec3 → ComplexTensor3) =ᵐ[volume] forcedFourierGradHat v := hv.coeFn_toLp
-  filter_upwards [(𝓕 Ψ).coeFn_toLp 2, (𝓕 Θ).coeFn_toLp 2, h3'] with ξ h1 h2 h3
+  filter_upwards [(𝓕 Ψ).coeFn_toLp (p := 2) (by norm_num) volume,
+    (𝓕 Θ).coeFn_toLp (p := 2) (by norm_num) volume, h3'] with ξ h1 h2 h3
   rw [h1, h2, h3, hΨ, hΘ, fourier_vecSlot_lineDeriv, fourier_tensorSlot]
   exact inner_vecSlot_freqGrad i j ((𝓕 φC : 𝓢(L2Vec3, ℂ)) ξ) _ ξ
 
@@ -208,14 +209,14 @@ theorem re_inner_vecSlot_test (w : ComplexVectorL2) (j : Fin 3) (φL : 𝓢(L2Ve
   have hint : Integrable (fun y : L2Vec3 =>
       ((φL y : ℝ) : ℂ) * (w : L2Vec3 → ComplexVec3) y j) := by
     refine (L2.integrable_inner (𝕜 := ℂ) (Ψ.toLp 2) w).congr ?_
-    filter_upwards [Ψ.coeFn_toLp 2] with y hy
+    filter_upwards [Ψ.coeFn_toLp (p := 2) (by norm_num) volume] with y hy
     rw [hy, hpt]
   change (inner ℂ (Ψ.toLp 2) w).re = _
   rw [L2.inner_def]
   have heq : ∫ y, inner ℂ ((Ψ.toLp 2 : L2Vec3 → ComplexVec3) y) ((w : L2Vec3 → ComplexVec3) y) =
       ∫ y : L2Vec3, ((φL y : ℝ) : ℂ) * (w : L2Vec3 → ComplexVec3) y j := by
     refine integral_congr_ae ?_
-    filter_upwards [Ψ.coeFn_toLp 2] with y hy
+    filter_upwards [Ψ.coeFn_toLp (p := 2) (by norm_num) volume] with y hy
     rw [hy, hpt]
   rw [heq, ← RCLike.re_to_complex, ← integral_re hint]
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
@@ -237,7 +238,7 @@ theorem re_inner_tensorSlot_test (G : ComplexTensorL2) (i j : Fin 3) (φL : 𝓢
   have hint : Integrable (fun y : L2Vec3 =>
       ((φL y : ℝ) : ℂ) * (G : L2Vec3 → ComplexTensor3) y i j) := by
     refine (L2.integrable_inner (𝕜 := ℂ) (Θ.toLp 2) G).congr ?_
-    filter_upwards [Θ.coeFn_toLp 2] with y hy
+    filter_upwards [Θ.coeFn_toLp (p := 2) (by norm_num) volume] with y hy
     rw [hy, hpt]
   change (inner ℂ (Θ.toLp 2) G).re = _
   rw [L2.inner_def]
@@ -245,7 +246,7 @@ theorem re_inner_tensorSlot_test (G : ComplexTensorL2) (i j : Fin 3) (φL : 𝓢
       ((G : L2Vec3 → ComplexTensor3) y) =
       ∫ y : L2Vec3, ((φL y : ℝ) : ℂ) * (G : L2Vec3 → ComplexTensor3) y i j := by
     refine integral_congr_ae ?_
-    filter_upwards [Θ.coeFn_toLp 2] with y hy
+    filter_upwards [Θ.coeFn_toLp (p := 2) (by norm_num) volume] with y hy
     rw [hy, hpt]
   rw [heq, ← RCLike.re_to_complex, ← integral_re hint]
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)

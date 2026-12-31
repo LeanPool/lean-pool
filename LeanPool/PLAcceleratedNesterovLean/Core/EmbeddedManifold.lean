@@ -921,7 +921,7 @@ private theorem local_tubular_to_general
         ∀ x ∈ Metric.ball m r, ∃! p, p ∈ S ∧ dist x p = Metric.infDist x S) :
     ∃ U' : Set (E d), IsOpen U' ∧ S ⊆ U' ∧ U' ⊆ U ∧
         IsGeneralTubularNeighborhood S U' := by
-  refine ⟨⋃ (m : {m // m ∈ S}), Metric.ball m.1 (hLocalTub m.1 m.2).choose,
+  refine ⟨⋃ (m : {m // m ∈ S}), Metric.ball m.val (hLocalTub m.val m.property).choose,
     ?_, ?_, ?_, ?_⟩
   · exact isOpen_iUnion fun _ => Metric.isOpen_ball
   · intro m hm

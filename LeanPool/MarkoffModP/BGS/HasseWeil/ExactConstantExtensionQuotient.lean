@@ -226,18 +226,18 @@ noncomputable def exactConstantExtensionFrobeniusFiberEquiv
     { toFun := fun g =>
         ⟨e (φ, g), exactConstantExtensionConstantQuotient_combined
           C L N S hExact φ g⟩
-      invFun := fun x => (e.symm x.1).2
+      invFun := fun x => (e.symm x.val).2
       left_inv := fun g => by simp
       right_inv := fun x => by
         apply Subtype.ext
-        have hfirst : (e.symm x.1).1 = φ := x.2
-        have hp : (φ, (e.symm x.1).2) = e.symm x.1 := by
+        have hfirst : (e.symm x.val).1 = φ := x.property
+        have hp : (φ, (e.symm x.val).2) = e.symm x.val := by
           apply Prod.ext
           · exact hfirst.symm
           · rfl
         calc
-          e (φ, (e.symm x.1).2) = e (e.symm x.1) := congrArg e hp
-          _ = x.1 := e.apply_symm_apply x.1 }
+          e (φ, (e.symm x.val).2) = e (e.symm x.val) := congrArg e hp
+          _ = x.val := e.apply_symm_apply x.val }
 
 omit [Finite S] in
 /-- Consequently the Frobenius fiber has the same cardinality as

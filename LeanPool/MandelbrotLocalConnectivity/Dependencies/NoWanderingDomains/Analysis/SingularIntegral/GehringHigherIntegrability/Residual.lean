@@ -88,7 +88,8 @@ private theorem memLpLocOn_of_lintegral_lt_top {G : ℂ → ℂ} {q : ℝ} (hq0 
   have hofReal_ne0 : ENNReal.ofReal q ≠ 0 := by
     simp [ENNReal.ofReal_eq_zero, not_le, hq0]
   have hofReal_ne_top : ENNReal.ofReal q ≠ ⊤ := ENNReal.ofReal_ne_top
-  rw [MemLp, eLpNorm_eq_lintegral_rpow_eNorm_toReal hofReal_ne0 hofReal_ne_top hGae.restrict]
+  rw [memLp_iff_eLpNorm_of_ne_zero hofReal_ne0,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hofReal_ne0 hofReal_ne_top hGae.restrict]
   have htoReal : (ENNReal.ofReal q).toReal = q := ENNReal.toReal_ofReal hq0.le
   rw [htoReal]
   have hfinK : (∫⁻ z, ‖G z‖ₑ ^ q ∂volume.restrict K) < ⊤ := by

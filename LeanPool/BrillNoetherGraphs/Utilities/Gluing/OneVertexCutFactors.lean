@@ -160,7 +160,7 @@ theorem twoEdgeCutCondition_leftGraph
   intro S hNonempty hProper
   by_cases hGlue : cut.leftGlue ∈ S
   · have hComplNonempty : (Sᶜ : Finset cut.leftGraph.V).Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      apply Finset.ne_empty_iff_nonempty.mp
       intro hEmpty
       exact hProper ((Finset.compl_eq_empty_iff S).mp hEmpty)
     have hComplGlue : cut.leftGlue ∉ (Sᶜ : Finset cut.leftGraph.V) := by

@@ -90,7 +90,7 @@ def constIdentity (d : ℕ) : CoeffSpace d :=
   ⟨identityField d, aeUniformlyEllipticField_identityField⟩
 
 theorem coeFn_constIdentity :
-    (⇑(constIdentity d).1 : Vec d → Mat d) =ᵐ[volume] fun _ => (1 : Mat d) :=
+    (⇑(constIdentity d).val : Vec d → Mat d) =ᵐ[volume] fun _ => (1 : Mat d) :=
   coeFn_identityField
 
 /-- The constant identity field is fixed by every integer translation. -/

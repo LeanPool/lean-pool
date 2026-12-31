@@ -237,7 +237,7 @@ private theorem count_measure_success_of_modification
       have hcard : (low ∪ heavy).card ≤ k :=
         (Finset.card_le_card fun e he => (Set.Finite.mem_toFinset _).mpr (hsub he)).trans hk
       calc
-        θ ^ k ≤ θ ^ (low ∪ heavy).card := pow_le_pow_right_of_le_one' hθ hcard
+        θ ^ k ≤ θ ^ (low ∪ heavy).card := pow_le_pow_right_of_le_one hθ hcard
         _ = ∏ _e ∈ low ∪ heavy, θ := (Finset.prod_const _).symm
         _ ≤ ∏ e ∈ low ∪ heavy, G (Icc (a e) (b e)) := by
           apply Finset.prod_le_prod
@@ -382,7 +382,7 @@ private theorem count_exists_mean_of_typical
   have hq : 0 < q := ENNReal.div_pos (pow_ne_zero _ hθ.ne') htwo'
   have hq₁ : q ≤ 1 := (ENNReal.div_le_iff htwo htwo').mpr (by
     rw [one_mul]
-    exact pow_le_pow_left' (hθ₁.trans (by norm_num)) _)
+    exact pow_le_pow_left (hθ₁.trans (by norm_num)) _)
   have hq' := ne_top_of_le_ne_top ENNReal.one_ne_top hq₁
   have hqreal := ENNReal.toReal_pos hq.ne' hq'
   refine ⟨q.toReal * c₀ / ((N : ℝ) * L), q.toReal * C₀ / (L : ℝ) + 2,

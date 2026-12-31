@@ -42,7 +42,7 @@ theorem sectorSum_basis (hVb : ∀ a ∈ V, ∀ j, a j ≠ 0 → (Pi.single j 1 
     {a : NonPoly P ⊕ ι → ℝ} (ha : a ∈ sectorSum P V) (s : NonPoly P ⊕ ι) (hs : a s ≠ 0) :
     (Pi.single s 1 : NonPoly P ⊕ ι → ℝ) ∈ sectorSum P V := by
   rcases s with i | j
-  · have h1 : extendNP P (leftPart P a) i.1 ≠ 0 := by
+  · have h1 : extendNP P (leftPart P a) i.val ≠ 0 := by
       rw [extendNP_apply_val]
       exact hs
     refine ⟨?_, ?_⟩
@@ -59,7 +59,7 @@ theorem sectorSum_basis (hVb : ∀ a ∈ V, ∀ j, a j ≠ 0 → (Pi.single j 1 
 theorem single_mem_sectorSum_iff (s : NonPoly P ⊕ ι) :
     (Pi.single s 1 : NonPoly P ⊕ ι → ℝ) ∈ sectorSum P V ↔
       (match s with
-        | Sum.inl i => (Pi.single i.1 1 : ι → ℝ) ∈ V
+        | Sum.inl i => (Pi.single i.val 1 : ι → ℝ) ∈ V
         | Sum.inr j => (Pi.single j 1 : ι → ℝ) ∈ V) := by
   rcases s with i | j
   · rw [mem_sectorSum, single_inl, leftPart_pairVec, rightPart_pairVec, extendNP_single]
@@ -72,7 +72,7 @@ theorem le_deg_of_single_mem_sectorSum {ζ : ℝ} (hVα : ∀ i, (Pi.single i 1 
     (s : NonPoly P ⊕ ι) (hs : (Pi.single s 1 : NonPoly P ⊕ ι → ℝ) ∈ sectorSum P V) :
     ζ ≤ (structSumU P).deg s := by
   rcases s with i | j
-  · exact hVα i.1 ((single_mem_sectorSum_iff P _).1 hs)
+  · exact hVα i.val ((single_mem_sectorSum_iff P _).1 hs)
   · exact hVα j ((single_mem_sectorSum_iff P _).1 hs)
 
 theorem intSum_apply_emb (hIp : ∀ a ∈ V, ∀ kk : PolyIndex N', I a (P.emb kk) = 0)
@@ -83,24 +83,24 @@ theorem intSum_apply_emb (hIp : ∀ a ∈ V, ∀ kk : PolyIndex N', I a (P.emb k
 theorem abs_intSum_single_le {CI : ℝ} (hCI : ∀ i j, |I (Pi.single i 1) j| ≤ CI)
     (s t : NonPoly P ⊕ ι) : |intSum P I (Pi.single s 1) t| ≤ CI := by
   rcases s with i | i <;> rcases t with j | j
-  · have e : intSum P I (Pi.single (Sum.inl i) 1) (Sum.inl j) = I (Pi.single i.1 1) j.1 := by
+  · have e : intSum P I (Pi.single (Sum.inl i) 1) (Sum.inl j) = I (Pi.single i.val 1) j.val := by
       change leftPart P (intSum P I _) j = _
       rw [leftPart_intSum, single_inl, leftPart_pairVec, extendNP_single]
       rfl
     rw [e]
-    exact hCI i.1 j.1
+    exact hCI i.val j.val
   · have e : intSum P I (Pi.single (Sum.inl i) 1) (Sum.inr j) = 0 := by
       change rightPart P (intSum P I _) j = _
       rw [rightPart_intSum, single_inl, rightPart_pairVec, map_zero]
       rfl
     rw [e, abs_zero]
-    exact (abs_nonneg _).trans (hCI i.1 j)
+    exact (abs_nonneg _).trans (hCI i.val j)
   · have e : intSum P I (Pi.single (Sum.inr i) 1) (Sum.inl j) = 0 := by
       change leftPart P (intSum P I _) j = _
       rw [leftPart_intSum, single_inr, leftPart_pairVec, map_zero, map_zero, map_zero]
       rfl
     rw [e, abs_zero]
-    exact (abs_nonneg _).trans (hCI i j.1)
+    exact (abs_nonneg _).trans (hCI i j.val)
   · have e : intSum P I (Pi.single (Sum.inr i) 1) (Sum.inr j) = I (Pi.single i 1) j := by
       change rightPart P (intSum P I _) j = _
       rw [rightPart_intSum, single_inr, rightPart_pairVec]

@@ -47,7 +47,7 @@ theorem smoothInjectiveChart
   have hopen : IsOpenMap (D.domRestrict f) := by
     intro S hS
     let T : Set E := Subtype.val '' S
-    have hT : IsOpen T := hD.isOpenMap_subtype_val S hS
+    have hT : IsOpen T := hD.isOpenMap_subtypeVal S hS
     apply isOpen_iff_mem_nhds.mpr
     rintro y ⟨x, hx, rfl⟩
     obtain ⟨A, hA⟩ := hd x x.property

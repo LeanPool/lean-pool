@@ -237,7 +237,7 @@ theorem exists_extend {n : ℕ} (x : Fin n → M)
   let G := ((LinearMap.ker π).liftQ combination hker).comp
     (π.quotKerEquivOfSurjective hπsurj).symm.toLinearMap
   have hG : ∀ c, G (π c) = combination c := fun c => by
-    simp only [G, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [G, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [show (π.quotKerEquivOfSurjective hπsurj).symm (π c) = Submodule.Quotient.mk c by
       rw [LinearEquiv.symm_apply_eq, LinearMap.quotKerEquivOfSurjective_apply_mk]]
     rfl

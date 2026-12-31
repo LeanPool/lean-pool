@@ -38,7 +38,7 @@ theorem exists_forwardAt_goodEvent_of_useful
     ∃ β η : ℝ, 0 < β ∧ 0 < η ∧ ∀ a : ℝ, 0 < a →
       ∀ q : ℝ, 0 < q → ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
       ∃ G : Set (Config 1), MeasurableSet G ∧ P Gᶜ ≤ ENNReal.ofReal ((n : ℝ) ^ (-q)) ∧
-      ∀ p : ℝ, |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      ∀ p : ℝ, |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       ∀ ψ : ℤ → ℝ, (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       ∀ ω ∈ G, ∀ (k y : ℤ), |(k : ℝ)| ≤ C₀ * n →
       ∀ (γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)),

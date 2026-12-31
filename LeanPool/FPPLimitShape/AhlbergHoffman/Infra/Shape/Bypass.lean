@@ -84,7 +84,7 @@ theorem length_vBypass_le (i : Fin 4) : (vBypass i).length ≤ 9 := by
 theorem disjoint_walkEdgeSet_of_edges {u v u' v' : ℤ × ℤ} {p : grid.Walk u v}
     {q : grid.Walk u' v'} (h : ∀ s ∈ p.edges, s ∉ q.edges) :
     Disjoint (walkEdgeSet p) (walkEdgeSet q) :=
-  Set.disjoint_left.2 fun e hp hq ↦ h e.1 hp hq
+  Set.disjoint_left.2 fun e hp hq ↦ h e.val hp hq
 
 theorem disjoint_hBypass {i j : Fin 4} (hij : i ≠ j) :
     Disjoint (walkEdgeSet (hBypass i)) (walkEdgeSet (hBypass j)) := by

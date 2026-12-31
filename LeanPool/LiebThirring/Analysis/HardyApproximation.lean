@@ -50,7 +50,8 @@ theorem memLp_two_of_lintegral_norm_sq_lt_top {μ : Measure Position} {f : Posit
     (hf : AEStronglyMeasurable f μ) (h : (∫⁻ x, (‖f x‖₊ : ℝ≥0∞) ^ 2 ∂μ) < ⊤) :
     MemLp f 2 μ := by
   rw [lintegral_norm_sq_eq_eLpNorm_sq hf] at h
-  exact (ENNReal.pow_lt_top_iff.mp h).resolve_right (by decide)
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
+    ((ENNReal.pow_lt_top_iff.mp h).resolve_right (by decide))
 
 /-- Vanishing L² approximation errors give convergence of the associated Lp elements. -/
 theorem tendsto_toLp_of_eLpNorm_sub_le {μ : Measure Position} {v : Position → E}
@@ -115,7 +116,7 @@ theorem exists_schwartz_weighted_approximation (v : Lp E 2 (volume : Measure Pos
   choose g hgK hgC hg using hh
   let f : ℕ → 𝓢(Position, E) := fun n => (hgK n).toSchwartzMap (hgC n)
   have hfν (n : ℕ) : MemLp (f n) 2 ν := (hgC n).continuous.memLp_of_hasCompactSupport (hgK n)
-  have hf₀ (n : ℕ) : MemLp (f n) 2 volume := (f n).memLp 2 volume
+  have hf₀ (n : ℕ) : MemLp (f n) 2 volume := (f n).memLp 2 two_ne_zero volume
   have h₀ := tendsto_toLp_of_eLpNorm_sub_le (Lp.memLp v) hf₀ (fun n =>
     (eLpNorm_mono_measure (f := (fun x => v x) - (f n : Position → E)) (p := 2)
       (show (volume : Measure Position) ≤ μ from Measure.le_add_right le_rfl)).trans (hg n))
@@ -126,7 +127,7 @@ theorem exists_schwartz_weighted_approximation (v : Lp E 2 (volume : Measure Pos
   · have hi : (Lp.memLp v).toLp (fun x => v x) = v := by
       apply Lp.ext
       exact (Lp.memLp v).coeFn_toLp
-    simpa only [SchwartzMap.toLp, hi] using h₀
+    simpa only [SchwartzMap.toLp_of_ne_zero _ two_ne_zero, hi] using h₀
   · have hh := (ENNReal.continuous_pow 2).tendsto _ |>.comp (continuous_eNorm.tendsto _ |>.comp h₁)
     have hn (n : ℕ) : ‖(hfν n).toLp (f n)‖ₑ ^ 2 =
         ∫⁻ x, (‖x‖₊ : ℝ≥0∞) ^ 2 * (‖f n x‖₊ : ℝ≥0∞) ^ 2 := by

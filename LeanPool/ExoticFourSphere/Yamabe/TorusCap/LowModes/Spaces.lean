@@ -50,7 +50,7 @@ theorem subsingleton_spinorSpace {t : TorusAngles} (h : t.res = ∅) : Subsingle
   intro w w'
   ext j
   have hj : j ∉ t.res := by simp [h]
-  rw [mem_spinorSpace.mp w.2 _ hj, mem_spinorSpace.mp w'.2 _ hj]
+  rw [mem_spinorSpace.mp w.property _ hj, mem_spinorSpace.mp w'.property _ hj]
 
 /-- Low-mode basepoint values. -/
 abbrev ModeCoordinates (t : TorusAngles) := axialSpace t × transverseSpace t × spinorSpace t

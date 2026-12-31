@@ -269,8 +269,8 @@ theorem memLp_comp_partialHomeomorph_of_bounded_target
   rcases eLpNorm_comp_partialHomeomorph_le_of_bounded_target
       (n := n) (p := p) hp (E := E) hEsymm hTarget with
     ⟨C, hC, hbound⟩
-  exact lt_of_le_of_lt (hbound f)
-    (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hC) hfLp.eLpNorm_lt_top)
+  exact (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2
+    ((hbound f).trans_lt (ENNReal.mul_lt_top hC.lt_top hfLp.eLpNorm_lt_top))
 
 /-- A compactly supported `Lᵖ` function remains in `Lᵖ` after pullback by a `C¹` partial
 homeomorphism with `C¹` inverse.  The statement includes `p = ∞`: finite exponents use the
@@ -309,8 +309,8 @@ theorem memLp_comp_partialHomeomorph_of_compact_support
       simpa only [hpTop, MeasureTheory.eLpNorm_exponent_top hfLp.aestronglyMeasurable]
         using hfLp.eLpNorm_lt_top
     have hle := MeasureTheory.eLpNormEssSup_le_of_ae_eNorm_bound hcompBound
-    simpa only [MeasureTheory.memLp_iff, hpTop,
-      MeasureTheory.eLpNorm_exponent_top hcompMeas] using hle.trans_lt hfEssTop
+    simpa only [hpTop, MeasureTheory.memLp_exponent_top hcompMeas] using
+      hle.trans_lt hfEssTop
   · have hlocal : MeasureTheory.MemLp (fun x ↦ f (E x)) p (domainMeasure n L) :=
       memLp_comp_partialHomeomorph_of_compact hpTop hEsymm hLcompact hLsub hfLp
     have hμL : (domainMeasure n E.source).restrict L = domainMeasure n L := by

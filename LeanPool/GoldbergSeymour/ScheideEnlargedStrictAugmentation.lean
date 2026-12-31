@@ -35,7 +35,7 @@ theorem ScheideEnlargedStrictAugmentation {V E : Type*}
       (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
       (f : E) (w u : V),
       let phiD := TwoColorComponentSwap G phi
-        (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+        (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
       let Q := TwoColorComponent G phiD D.alpha0 alpha (Sum.inl u)
       let psi := TwoColorComponentSwap G phiD D.alpha0 alpha (Sum.inl u)
       alpha ≠ D.alpha0 ∧
@@ -58,7 +58,7 @@ theorem ScheideEnlargedStrictAugmentation {V E : Type*}
   classical
   rintro ⟨alpha, d, f, w, u, hpack⟩
   let phiD := TwoColorComponentSwap G phi
-    (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+    (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   let Q := TwoColorComponent G phiD D.alpha0 alpha (Sum.inl u)
   let psi := TwoColorComponentSwap G phiD D.alpha0 alpha (Sum.inl u)
   let Td := (R d).replacementTree

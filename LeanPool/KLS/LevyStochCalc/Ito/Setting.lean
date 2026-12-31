@@ -157,7 +157,7 @@ structure JumpDiffusion
   /-- Square-integrable supremum: `𝔼[sup_{t ≤ T} ‖X_t‖²] < ∞` for every `T`. -/
   sup_L2 : ∀ T : ℝ, 0 < T →
     ∫⁻ ω, (⨆ t : Set.Icc (0 : ℝ) T,
-      ∑ i, (‖X t.1 ω i‖₊ : ℝ≥0∞) ^ 2) ∂P < ⊤
+      ∑ i, (‖X t.val ω i‖₊ : ℝ≥0∞) ^ 2) ∂P < ⊤
   /-- Almost-sure càdlàg paths (right-continuous with left limits, a.s.)
   on the SDE time domain `t ≥ 0`.
   Required by the literature jump-diffusion SDE convention: Applebaum 6.2.9 /

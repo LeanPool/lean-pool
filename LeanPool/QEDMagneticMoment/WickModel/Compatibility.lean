@@ -86,7 +86,7 @@ theorem psiMomentum_contractionEquiv (hC : Wick.IsOnePI C) (p' p ℓ : Fin 4 →
     rw [dite_eq_left h]
   · next s h =>
     rw [contractionEquiv_fst_inr, optionEquivFinOneSum_eq_inr_iff] at h
-    have h' : C.1.1 (some t) ≠ none := by
+    have h' : C.val.1 (some t) ≠ none := by
       rw [h]
       exact Option.some_ne_none s
     rw [dite_eq_right h']
@@ -206,8 +206,8 @@ theorem le_three_of_sum_order_le (hκ : ∑ t, (κ t).order ≤ 3) : N ≤ 3 :=
 /-- A flavoring preserved by the transported contraction gives the `Ψ_bar` contracted with a `Ψ`
 field the flavor of that field. -/
 theorem flavor_eq_of_preserves {φ : Flavoring κ} (hφ : Preserves (contractionEquiv κ C) φ)
-    {x : Option (Wick.FermionVertex κ)} {s : Wick.FermionVertex κ} (h : C.1.1 x = some s) :
-    φ.1 s = fermionFlavor φ (optionEquivFinOneSum _ x) := by
+    {x : Option (Wick.FermionVertex κ)} {s : Wick.FermionVertex κ} (h : C.val.1 x = some s) :
+    φ.val s = fermionFlavor φ (optionEquivFinOneSum _ x) := by
   have hx := hφ (optionEquivFinOneSum _ x)
   rw [contractionEquiv_fst, Equiv.permCongr_apply, Equiv.symm_apply_apply, h,
     optionEquivFinOneSum_some] at hx
@@ -226,20 +226,20 @@ theorem eq_electronFlavoring_of_preserves (hκ : ∑ t, (κ t).order ≤ 3) (hC 
     {φ : Flavoring κ} (hφ : Preserves (contractionEquiv κ C) φ) : φ = electronFlavoring κ := by
   apply Subtype.ext
   funext t
-  change φ.1 t = 0
+  change φ.val t = 0
   obtain ⟨s, hs⟩ := Option.ne_none_iff_exists'.mp hC.1
-  have hs0 : φ.1 s = 0 := flavor_eq_of_preserves hφ hs
+  have hs0 : φ.val s = 0 := flavor_eq_of_preserves hφ hs
   obtain rfl | rfl | rfl | rfl : N = 0 ∨ N = 1 ∨ N = 2 ∨ N = 3 := by
     have := le_three_of_sum_order_le hκ
     omega
-  · exact t.1.elim0
-  · rwa [(Subtype.ext (Subsingleton.elim t.1 s.1) : t = s)]
+  · exact t.val.elim0
+  · rwa [(Subtype.ext (Subsingleton.elim t.val s.val) : t = s)]
   · exact absurd hC (Wick.not_isOnePI_of_fin_two κ hκ C)
   · obtain rfl := Wick.eq_gauge3_of_sum_order_le hκ
     obtain ⟨a, b, c, hab, hbc, hac, h1, h2, h3, -, -, -⟩ := hC.exists_isChain
-    have ha : φ.1 (Wick.fv a) = 0 := flavor_eq_of_preserves hφ h1
-    have hb : φ.1 (Wick.fv b) = 0 := (flavor_eq_of_preserves hφ h2).trans ha
-    have hc : φ.1 (Wick.fv c) = 0 := (flavor_eq_of_preserves hφ h3).trans hb
+    have ha : φ.val (Wick.fv a) = 0 := flavor_eq_of_preserves hφ h1
+    have hb : φ.val (Wick.fv b) = 0 := (flavor_eq_of_preserves hφ h2).trans ha
+    have hc : φ.val (Wick.fv c) = 0 := (flavor_eq_of_preserves hφ h3).trans hb
     obtain ⟨t, ht⟩ := t
     rcases fin_three_eq_or_eq_or_eq hab hbc hac t with rfl | rfl | rfl
     · exact ha

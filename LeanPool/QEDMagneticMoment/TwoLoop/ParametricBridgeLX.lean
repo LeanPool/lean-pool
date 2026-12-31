@@ -110,7 +110,7 @@ noncomputable def pvDenom (c : Class5) (P : Params) (p p' : Fin 4 → ℝ) (i : 
 
 theorem preserves_zeroFlavoring {C : Contraction 1 1 (gauges 5)} : Preserves C zeroFlavoring := by
   intro a
-  rcases C.1.1 a with _ | _ <;> rcases a with _ | _ <;> rfl
+  rcases C.val.1 a with _ | _ <;> rcases a with _ | _ <;> rfl
 
 /-! ### The ladder `L`: lines -/
 
@@ -169,17 +169,17 @@ theorem lineIdx_L : lineIdx (.inl (lineL 0) : Line cL) = 0 ∧
 /-! ### The ladder `L`: external momenta and the class routing -/
 
 theorem extPsi_iff_L (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cL.1.1 (.inr t) = .inl 0) ↔ v = 0 := by
+    (∃ t : FV, t.val = v ∧ cL.val.1 (.inr t) = .inl 0) ↔ v = 0 := by
   revert v
   decide +kernel
 
 theorem extA_iff_L (v : Fin 5) :
-    (∃ a : PS, a.1 = v ∧ cL.1.2 (.inl 0) = .inr a) ↔ v = 2 := by
+    (∃ a : PS, a.1 = v ∧ cL.val.2 (.inl 0) = .inr a) ↔ v = 2 := by
   revert v
   decide +kernel
 
 theorem extPsiBar_iff_L (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cL.1.1 (.inl 0) = .inr t) ↔ v = 4 := by
+    (∃ t : FV, t.val = v ∧ cL.val.1 (.inl 0) = .inr t) ↔ v = 4 := by
   revert v
   decide +kernel
 
@@ -318,12 +318,12 @@ theorem intNoSubdivergence_frozenLoopMatrixL_PV :
 
 /-! ### The ladder `L`: flavorings and the amplitude -/
 
-theorem cL_pow_six : cL.1.1 ^ 6 = 1 := by decide +kernel
+theorem cL_pow_six : cL.val.1 ^ 6 = 1 := by decide +kernel
 
-theorem cL_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cL.1.1 ^ (i : ℕ)) x = .inl 0 := by
+theorem cL_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cL.val.1 ^ (i : ℕ)) x = .inl 0 := by
   decide +kernel
 
-theorem sameCycle_cL (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cL.1.1 x (.inl 0) := by
+theorem sameCycle_cL (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cL.val.1 x (.inl 0) := by
   obtain ⟨i, hi⟩ := cL_orbit x
   exact ⟨(i : ℕ), by rw [zpow_natCast]; exact hi⟩
 
@@ -459,17 +459,17 @@ theorem lineIdx_X : lineIdx (.inl (lineX 0) : Line cX) = 0 ∧
 /-! ### The crossed ladder `X`: external momenta and the class routing -/
 
 theorem extPsi_iff_X (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cX.1.1 (.inr t) = .inl 0) ↔ v = 0 := by
+    (∃ t : FV, t.val = v ∧ cX.val.1 (.inr t) = .inl 0) ↔ v = 0 := by
   revert v
   decide +kernel
 
 theorem extA_iff_X (v : Fin 5) :
-    (∃ a : PS, a.1 = v ∧ cX.1.2 (.inl 0) = .inr a) ↔ v = 2 := by
+    (∃ a : PS, a.1 = v ∧ cX.val.2 (.inl 0) = .inr a) ↔ v = 2 := by
   revert v
   decide +kernel
 
 theorem extPsiBar_iff_X (v : Fin 5) :
-    (∃ t : FV, t.1 = v ∧ cX.1.1 (.inl 0) = .inr t) ↔ v = 4 := by
+    (∃ t : FV, t.val = v ∧ cX.val.1 (.inl 0) = .inr t) ↔ v = 4 := by
   revert v
   decide +kernel
 
@@ -609,12 +609,12 @@ theorem intNoSubdivergence_frozenLoopMatrixX_PV :
 
 /-! ### The crossed ladder `X`: flavorings and the amplitude -/
 
-theorem cX_pow_six : cX.1.1 ^ 6 = 1 := by decide +kernel
+theorem cX_pow_six : cX.val.1 ^ 6 = 1 := by decide +kernel
 
-theorem cX_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cX.1.1 ^ (i : ℕ)) x = .inl 0 := by
+theorem cX_orbit : ∀ x : Fin 1 ⊕ FV, ∃ i : Fin 6, (cX.val.1 ^ (i : ℕ)) x = .inl 0 := by
   decide +kernel
 
-theorem sameCycle_cX (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cX.1.1 x (.inl 0) := by
+theorem sameCycle_cX (x : Fin 1 ⊕ FV) : Equiv.Perm.SameCycle cX.val.1 x (.inl 0) := by
   obtain ⟨i, hi⟩ := cX_orbit x
   exact ⟨(i : ℕ), by rw [zpow_natCast]; exact hi⟩
 

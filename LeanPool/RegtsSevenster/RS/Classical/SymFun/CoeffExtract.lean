@@ -28,7 +28,7 @@ variable {k : ℕ}
 theorem sum_single_apply (c : Fin k → ℕ) (j : Fin k) :
     (∑ i, Finsupp.single i (c i)) j = c j := by
   classical
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   have h := Finset.sum_eq_single (s := Finset.univ)
     (f := fun i : Fin k => (Finsupp.single i (c i)) j) j
     (fun b _ hb => Finsupp.single_eq_of_ne (Ne.symm hb))
@@ -86,7 +86,7 @@ theorem alternant_coeff (e : Fin k → ℕ)
       exact hinj h1
     rw [show ((Equiv.Perm.sign τ : ℤ) : MvPolynomial (Fin k) ℂ) =
         MvPolynomial.C ((Equiv.Perm.sign τ : ℤ) : ℂ) from by simp,
-      MvPolynomial.coeff_C_mul, coeff_monomial, ite_eq_right hne,
+      MvPolynomial.coeff_C_mul, coeff_monomial, ite_eq_right hne.symm,
       mul_zero]
 
 end RS

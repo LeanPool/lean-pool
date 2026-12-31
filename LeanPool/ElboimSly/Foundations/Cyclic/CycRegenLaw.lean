@@ -57,23 +57,23 @@ theorem regen_cut_ae {Ω' : Type*} [MeasurableSpace Ω'] {Pd : Measure Ω'}
     ∀ᵐ Ñ ∂(Pd.map fun ω => drvUnit (N₀ ω)),
       regRecProc ((regPlan d β).drivenFinal (J := Unit) (fun _ _ => ())
         (fun j => srwPath Ñ j)) =
-        fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).1.fn t := by
+        fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).val.fn t := by
   have hb : 0 < β.toNNReal := Real.toNNReal_pos.2 Fact.out
   have hWd : IsPoissonPointProcess (fun Ñ : Measure ((Dir d × Unit) × ℝ) => Ñ)
       (drvIntensity d Unit) (Pd.map fun ω => drvUnit (N₀ ω)) := (isPPP_drvUnit hN₀).isPPPLaw_map
   have hae := ae_regRecWalk_cut (β := β) (N := fun Ñ : Measure ((Dir d × Unit) × ℝ) =>
     subProcess (fun Ñ => Ñ) () Ñ) (subProcess_ppp (ι := Unit) hWd ())
   filter_upwards [hae] with Ñ h
-  have h0 : (srwPath Ñ ()).1.fn 0 = 0 := (walkPath_isDriving _).zero
+  have h0 : (srwPath Ñ ()).val.fn 0 = 0 := (walkPath_isDriving _).zero
   funext t
   rw [← drivenRegenWalkCut_eq_drivenRegenFrom hb h0 t]
   exact h t
 
 theorem drivenRegenFrom_drvUnit (N₀ : Measure (Dir d × ℝ)) :
-    (fun t : ℝ≥0 => drivenRegenFrom β.toNNReal (srwPath (drvUnit N₀) ()).1.fn t) =
+    (fun t : ℝ≥0 => drivenRegenFrom β.toNNReal (srwPath (drvUnit N₀) ()).val.fn t) =
       fun t : ℝ≥0 => drivenRegenWalkCut β.toNNReal (fun s : ℝ≥0 => walk d N₀ (s : ℝ)) t := by
   have hb : 0 < β.toNNReal := Real.toNNReal_pos.2 Fact.out
-  have hfn : (srwPath (drvUnit N₀) ()).1.fn = fun s : ℝ≥0 => walk d N₀ (s : ℝ) :=
+  have hfn : (srwPath (drvUnit N₀) ()).val.fn = fun s : ℝ≥0 => walk d N₀ (s : ℝ) :=
     funext (srwPath_drvUnit_fn N₀)
   have h0 : (fun s : ℝ≥0 => walk d N₀ (s : ℝ)) 0 = 0 := by simp [walk_zero]
   funext t
@@ -107,13 +107,13 @@ theorem regen_law_env_cut_map {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableS
   have hNd := isPPP_drvUnit hN₀
   have hmenv := (regPlan d β).measurable_envFinalOr CycRec.empty
   have hB : Measurable fun Ñ : Measure ((Dir d × Unit) × ℝ) =>
-      T (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).1.fn t : ℝ≥0 → Fin d → ℤ) :=
+      T (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).val.fn t : ℝ≥0 → Fin d → ℤ) :=
     hT.comp (measurable_pi_iff.2 fun t => measurable_drivenRegenFrom_at hb
-      (X := fun Ñ => (srwPath Ñ ()).1) (measurable_srwPath ()) t)
+      (X := fun Ñ => (srwPath Ñ ()).val) (measurable_srwPath ()) t)
   have hBd : ∀ᵐ Ñ ∂(Pd.map fun ω => drvUnit (N₀ ω)),
       (T ∘ regRecProc) ((regPlan d β).drivenFinal (J := Unit) (fun _ _ => ())
         (fun j => srwPath Ñ j)) =
-      T (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).1.fn t) := by
+      T (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).val.fn t) := by
     filter_upwards [regen_cut_ae (β := β) hN₀] with Ñ h
     exact congrArg T h
   have key := law_transfer (jx := fun _ _ => ()) () (regPlan d β) (fun _ => measurable_const)

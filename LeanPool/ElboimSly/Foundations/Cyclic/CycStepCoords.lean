@@ -83,7 +83,7 @@ theorem measurableSet_ended : MeasurableSet {ρ : CycRec I d | P.Ended ρ} := by
           ext f; simp [Ended, hK, hk]
         rw [this]
         have hm : Measurable fun f : Fin k → CycEntry I d => (f ⟨k - 1, by omega⟩).len :=
-          (CPath.measurable_len.comp (measurable_subtype_coe.comp measurable_snd)).comp
+          (CPath.measurable_len.comp (measurable_subtypeVal.comp measurable_snd)).comp
             (measurable_pi_apply _)
         exact hm (measurableSet_singleton _)
       · have : {f : Fin k → CycEntry I d | P.Ended (Sum.inl ⟨k, f⟩)} = ∅ := by

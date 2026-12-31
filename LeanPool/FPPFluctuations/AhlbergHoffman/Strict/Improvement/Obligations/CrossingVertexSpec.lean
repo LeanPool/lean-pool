@@ -71,9 +71,9 @@ theorem crossingVertex_spec
       letI := worldMeasurableSpace π.U Λ
       ∀ᵐ x ∂(worldLaw P π.U Λ), ∃ kA kB : ℤ,
         crossingVertex π cA cB o x = some (kA, kB) ∧
-        (copyWalk π cB x).1.1 kB = (copyWalk π cA x).1.1 kA ∧
-        |(copyWalk π cA x).1.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
-        |(copyWalk π cB x).1.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
+        (copyWalk π cB x).val.1 kB = (copyWalk π cA x).val.1 kA ∧
+        |(copyWalk π cA x).val.2 kA - copyParameterAt g n cA o| ≤ 6 * ((g.s : ℝ) / 1000) ∧
+        |(copyWalk π cB x).val.2 kB - copyParameterAt g n cB o| ≤ 6 * ((g.s : ℝ) / 1000) := by
   obtain ⟨M, hM⟩ := exists_nat_ge (latticeConstant g / ((g.s : ℝ) / 1000))
   refine ⟨⟨M + 1, Nat.succ_pos M⟩, ?_⟩
   intro n hn π Λ cA cB o hcA hcB hoA hoB

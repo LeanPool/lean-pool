@@ -28,7 +28,7 @@ public import LeanPool.SolaUnique.Paper.Pure.Foldlem.Vague
 
 Lemma `foldlem`, with the notation of Subsection
 `ssec:fold` (`eq:BPsi`): a boundary chart `(𝒰, Ψ)` (`IsBoundaryChart`),
-`J = DΨ` (`chartJacobian`), a relatively open `O ⊂ 𝒰 ∩ Ω̄` (`IsFoldPatch`), the folded patch
+`J = DΨ` (`chartJacobian`), a relatively open `O ⊂ 𝒰 ∩ Ω‾` (`IsFoldPatch`), the folded patch
 `O_Ψ = Ψ⁻¹(O) ∪ R(Ψ⁻¹(O))` (`foldedPatch`), `R = reflectLast`, and the folds `w_Ψ`
 (`foldFunction`), `α_Ψ` (`foldMeasure`), `B_Ψ` (`foldField`). The open sets `O ∩ Ω` and `O_Ψ` are
 given as `Opens` `OΩ`, `OΨ` with these carriers; `𝒬 = (-1, 1)ⁿ` is `openBox`, `𝒬⁺ = 𝒬 ∩ {y_n > 0}`.
@@ -50,7 +50,7 @@ given as `Opens` `OΩ`, `OΨ` with these carriers; `𝒬 = (-1, 1)ⁿ` is `openB
   `O ∩ Ω` "whenever one side is defined": if one of the two integrands is integrable, both are,
   and the identity holds.
 * (fo4) For a Carathéodory `B` with `(growth)₁` (`|B(x, z)| ≤ Λ(1 + |z|^{p-1})`), an energy measure
-  `α` on `Ω̄` and `U ∈ W^{1,p}(Ω)` solving the Neumann equation with `B` and `α` (the frozen
+  `α` on `Ω‾` and `U ∈ W^{1,p}(Ω)` solving the Neumann equation with `B` and `α` (the frozen
   equation, test space `W^{1,p}(Ω)`): the restriction of `α_Ψ` to every ball `B' ⋐ O_Ψ` is in
   `(W^{1,p}_0(B'))'` (the inequality of the frozen `IsEnergyMeasure` for the Dirichlet problem on
   `B'`, tested with `C_c^∞(B')`), and the folded equation holds on `O_Ψ` for every weak gradient of
@@ -58,8 +58,8 @@ given as `Opens` `OΩ`, `OΨ` with these carriers; `𝒬 = (-1, 1)ⁿ` is `openB
 * (fo5) `E ⊂ O` is polar iff `Ψ⁻¹(E) ∪ R(Ψ⁻¹(E))` is polar; `α_Ψ` does not charge polar sets if
   `α ⌞ O` does not, and is carried by a polar set if `α ⌞ O` is (read with total variations); for
   `w ∈ W^{1,p}(Ω) ∩ L^∞(Ω)`, every quasi-continuous representative of `w_Ψ` on `O_Ψ` agrees q.e. on
-  `O_Ψ` with the fold of every quasi-continuous representative of `w` on `Ω̄` (`IsQuasiRepOn`).
-* (fo6) If `α_j → α` weakly on `C(Ω̄)`, then `(α_j)_Ψ → α_Ψ` vaguely on `O_Ψ` (tested with
+  `O_Ψ` with the fold of every quasi-continuous representative of `w` on `Ω‾` (`IsQuasiRepOn`).
+* (fo6) If `α_j → α` weakly on `C(Ω‾)`, then `(α_j)_Ψ → α_Ψ` vaguely on `O_Ψ` (tested with
 continuous
   compactly supported functions with support in `O_Ψ`).
 -/

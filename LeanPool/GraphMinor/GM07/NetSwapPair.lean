@@ -126,42 +126,27 @@ private theorem replacement_ranges_subset_boundary
 /-- Construct the two replacement side maps in the cut-and-paste
 configuration of VII (2.6), page 218. They remain injective and
 paired under the associated map, with the old endpoint images. -/
-theorem Net.exists_replacement_pair
-    {S T : Type*} [TopologicalSpace S] [TopologicalSpace T]
-    (N : Net S) (i : Fin N.r) (u v : unitInterval)
-    (hu : 0 < u) (huv : u < v) (hv : v < 1)
-    {F C A B : Set N.D} (hF : IsLineWithEnds F (N.f i u) (N.f i v))
-    (hFbd : F ∩ bd N.D = {N.f i u, N.f i v}) (hI : A ∩ B = F)
-    (hAd : discBd A = range (pieceA (N.f i) u.val v.val) ∪ F)
-    (hcover : range (pieceA (N.f i) u.val v.val) ∪ C = bd N.D)
-    (hBd : discBd B = C ∪ F)
-    (α : A → T) (β : B → T) (hcα : Continuous α) (hcβ : Continuous β)
-    (hiα : Function.Injective α) (hiβ : Function.Injective β)
-    (hcross : ∀ (x : A) (y : B), α x = β y ↔
-      ∃ t, x.val = pieceA (N.f i) u.val v.val t ∧ y.val = pieceA (N.g i) u.val v.val t)
-    (hαbd : ∀ x : A, α x ∈ bd T ↔ x.val ∈ discBd A ∧
-      x.val ∉ pieceA (N.f i) u.val v.val '' Ioo (0 : unitInterval) 1)
-    (hβbd : ∀ y : B, β y ∈ bd T ↔ y.val ∈ discBd B ∧
-      y.val ∉ pieceA (N.g i) u.val v.val '' Ioo (0 : unitInterval) 1)
-    (φ : T → S) (hφA : ∀ x : A, φ (α x) = N.φ x.val)
-    (hφB : ∀ y : B, φ (β y) = N.φ y.val) :
-    ∃ p q : Curve T, Function.Injective p ∧ Function.Injective q ∧
-      (∀ t, φ (p t) = φ (q t)) ∧
-      φ (p 0) = N.φ (N.f i 0) ∧ φ (p 1) = N.φ (N.f i 1) ∧
-      φ (q 0) = N.φ (N.g i 0) ∧ φ (q 1) = N.φ (N.g i 1) ∧
-      range p = (β '' {x : B | x.val ∈ N.f i '' Icc 0 u} ∪
-        β '' {x : B | x.val ∈ F}) ∪ β '' {x : B | x.val ∈ N.f i '' Icc v 1} ∧
-      range q = (β '' {x : B | x.val ∈ N.g i '' Icc 0 u} ∪
-        α '' {x : A | x.val ∈ F}) ∪ β '' {x : B | x.val ∈ N.g i '' Icc v 1} ∧
-      range p ⊆ bd T ∧ range q ⊆ bd T ∧
-      p 0 ∈ β '' {x : B | x.val = N.f i 0} ∧ p 1 ∈ β '' {x : B | x.val = N.f i 1} ∧
-      q 0 ∈ β '' {x : B | x.val = N.g i 0} ∧ q 1 ∈ β '' {x : B | x.val = N.g i 1} ∧
-      (∀ t ∈ Ioo (0 : unitInterval) 1, p t ∉ range q) ∧
-      (∀ t ∈ Ioo (0 : unitInterval) 1, q t ∉ range p) := by
-  let a : Path (N.f i 0) (N.f i 1) :=
-    { toContinuousMap := N.f i, source' := rfl, target' := rfl }
-  let b : Path (N.g i 0) (N.g i 1) :=
-    { toContinuousMap := N.g i, source' := rfl, target' := rfl }
+theorem Net.exists_replacement_pair {S T : Type*} [TopologicalSpace S] [TopologicalSpace T] (N :
+    Net S) (i : Fin N.r) (u v : unitInterval) (hu : 0 < u) (huv : u < v) (hv : v < 1) {F C A B :
+    Set N.D} (hF : IsLineWithEnds F (N.f i u) (N.f i v)) (hFbd : F ∩ bd N.D = {N.f i u, N.f i v})
+    (hI : A ∩ B = F) (hAd : discBd A = range (pieceA (N.f i) u.val v.val) ∪ F) (hcover : range
+    (pieceA (N.f i) u.val v.val) ∪ C = bd N.D) (hBd : discBd B = C ∪ F) (α : A → T) (β : B → T)
+    (hcα : Continuous α) (hcβ : Continuous β) (hiα : Function.Injective α) (hiβ :
+    Function.Injective β) (hcross : ∀ (x : A) (y : B), α x = β y ↔ ∃ t, x.val = pieceA (N.f i)
+    u.val v.val t ∧ y.val = pieceA (N.g i) u.val v.val t) (hαbd : ∀ x : A, α x ∈ bd T ↔ x.val ∈
+    discBd A ∧ x.val ∉ pieceA (N.f i) u.val v.val '' Ioo (0 : unitInterval) 1) (hβbd : ∀ y : B, β
+    y ∈ bd T ↔ y.val ∈ discBd B ∧ y.val ∉ pieceA (N.g i) u.val v.val '' Ioo (0 : unitInterval) 1)
+    (φ : T → S) (hφA : ∀ x : A, φ (α x) = N.φ x.val) (hφB : ∀ y : B, φ (β y) = N.φ y.val) : ∃ p q
+    : Curve T, Function.Injective p ∧ Function.Injective q ∧ (∀ t, φ (p t) = φ (q t)) ∧ φ (p 0) =
+    N.φ (N.f i 0) ∧ φ (p 1) = N.φ (N.f i 1) ∧ φ (q 0) = N.φ (N.g i 0) ∧ φ (q 1) = N.φ (N.g i 1) ∧
+    range p = (β '' {x : B | x.val ∈ N.f i '' Icc 0 u} ∪ β '' {x : B | x.val ∈ F}) ∪ β '' {x : B |
+    x.val ∈ N.f i '' Icc v 1} ∧ range q = (β '' {x : B | x.val ∈ N.g i '' Icc 0 u} ∪ α '' {x : A |
+    x.val ∈ F}) ∪ β '' {x : B | x.val ∈ N.g i '' Icc v 1} ∧ range p ⊆ bd T ∧ range q ⊆ bd T ∧ p 0
+    ∈ β '' {x : B | x.val = N.f i 0} ∧ p 1 ∈ β '' {x : B | x.val = N.f i 1} ∧ q 0 ∈ β '' {x : B |
+    x.val = N.g i 0} ∧ q 1 ∈ β '' {x : B | x.val = N.g i 1} ∧ (∀ t ∈ Ioo (0 : unitInterval) 1, p t
+    ∉ range q) ∧ (∀ t ∈ Ioo (0 : unitInterval) 1, q t ∉ range p) := by
+  let a : Path (N.f i 0) (N.f i 1) := { toContinuousMap := N.f i, source' := rfl, target' := rfl }
+  let b : Path (N.g i 0) (N.g i 1) := { toContinuousMap := N.g i, source' := rfl, target' := rfl }
   have ha : IsArcMap a := ⟨a.continuous, N.injective_f i⟩
   have hb : IsArcMap b := ⟨b.continuous, N.injective_g i⟩
   obtain ⟨k, hk, hkF, hk0, hk1⟩ := hF.exists_arc
@@ -221,8 +206,7 @@ theorem Net.exists_replacement_pair
       ∃ t, x.val = (a.subpath u v) t ∧ y.val = (b.subpath u v) t := by
     intro x y
     have h := hcross x y
-    change α x = β y ↔ ∃ t, x.val = pieceA a u.val v.val t ∧
-      y.val = pieceA b u.val v.val t at h
+    change α x = β y ↔ ∃ t, x.val = pieceA a u.val v.val t ∧ y.val = pieceA b u.val v.val t at h
     simpa only [pieceA_eq_subpath] using h
   have h0 : attached 0 = base u := by
     change α ⟨c 0, hcA 0⟩ = β ⟨b u, hbB u⟩
@@ -292,14 +276,12 @@ theorem Net.exists_replacement_pair
     replacement_ranges_subset_boundary N i hu huv hv hFbd hAd hBd α β hαbd hβbd
       (hmates i) hleft hright
   have hFg := (N.cutting_line_disjoint_other_sides i hu huv hv hFbd).2 i
-  have hP : Disjoint (β '' {x : B | x.val ∈ F})
-      (β '' {x : B | x.val ∈ range (N.g i)}) := by
+  have hP : Disjoint (β '' {x : B | x.val ∈ F}) (β '' {x : B | x.val ∈ range (N.g i)}) := by
     apply disjoint_left.mpr
     rintro z ⟨x, hx, rfl⟩ ⟨y, hy, heq⟩
     have hxy : y = x := hiβ heq
     exact disjoint_left.mp hFg hx (hxy ▸ hy)
-  have hQ : Disjoint (α '' {x : A | x.val ∈ F})
-      (β '' {x : B | x.val ∈ range (N.f i)}) := by
+  have hQ : Disjoint (α '' {x : A | x.val ∈ F}) (β '' {x : B | x.val ∈ range (N.f i)}) := by
     exact ((N.attached_piece_disjoint_other_sides i hu huv hv α β hcross).1 i).mono_left
       (image_subset_range _ _)
   have hPQ : Disjoint (β '' {x : B | x.val ∈ F}) (α '' {x : A | x.val ∈ F}) := by
@@ -310,15 +292,13 @@ theorem Net.exists_replacement_pair
       have hseg := range_pieceA_unitInterval (N.g i) u v huv.le
       exact image_subset_range _ _ (hseg.subset ⟨t, hxt.symm⟩)
     exact disjoint_left.mp hFg hx hxg
-  have hpCoarse : range p ⊆ β '' {x : B | x.val ∈ range (N.f i)} ∪
-      β '' {x : B | x.val ∈ F} := by
+  have hpCoarse : range p ⊆ β '' {x : B | x.val ∈ range (N.f i)} ∪ β '' {x : B | x.val ∈ F} := by
     rw [hpRange]
     rintro z ((⟨x, hx, rfl⟩ | hz) | ⟨x, hx, rfl⟩)
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
     · exact Or.inr hz
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
-  have hqCoarse : range q ⊆ β '' {x : B | x.val ∈ range (N.g i)} ∪
-      α '' {x : A | x.val ∈ F} := by
+  have hqCoarse : range q ⊆ β '' {x : B | x.val ∈ range (N.g i)} ∪ α '' {x : A | x.val ∈ F} := by
     rw [hqRange]
     rintro z ((⟨x, hx, rfl⟩ | hz) | ⟨x, hx, rfl⟩)
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
@@ -326,8 +306,7 @@ theorem Net.exists_replacement_pair
     · exact Or.inl ⟨x, image_subset_range _ _ hx, rfl⟩
   have hpqDisj := internally_disjoint_replacement_sides (N.f i) (N.g i) β hiβ
     (N.internally_disjoint_fg i i) (N.internally_disjoint_gf i i) p q hpArc.2 hqArc.2
-    hpCoarse hqCoarse hP hQ hPQ
-    ⟨_, rfl, p.source.symm⟩ ⟨_, rfl, p.target.symm⟩
+    hpCoarse hqCoarse hP hQ hPQ ⟨_, rfl, p.source.symm⟩ ⟨_, rfl, p.target.symm⟩
     ⟨_, rfl, q.source.symm⟩ ⟨_, rfl, q.target.symm⟩
   refine ⟨p.toContinuousMap, q.toContinuousMap, hpArc.2, hqArc.2, hpq, ?_, ?_, ?_, ?_,
     hpRange, hqRange, hpRange ▸ hpbd, hqRange ▸ hqbd, ?_, ?_, ?_, ?_, hpqDisj.1, hpqDisj.2⟩

@@ -75,7 +75,7 @@ theorem interior_range_pow_eq_empty {π : K} (hπ : π ∉ Set.range (· ^ p : K
     interior (Set.range (· ^ p : K → K)) = ∅ := by
   have hp1 : 1 ≤ p := hp.out.one_lt.le
   by_contra hne
-  obtain ⟨a, ha⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨a, ha⟩ := Set.ne_empty_iff_nonempty.1 hne
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 isOpen_interior a ha
   obtain ⟨c, hc⟩ := NormedField.exists_lt_norm K (max 1 (‖π‖ / r))
   have hc1 : 1 < ‖c‖ := lt_of_le_of_lt (le_max_left _ _) hc
@@ -143,7 +143,7 @@ theorem hasDerivAt_eq_zero_of_mem_range_pow (hS : IsClosed (Set.range (· ^ p : 
 /-- The subfield `Kᵖ`, as the field range of Frobenius. -/
 private theorem mem_fieldRange_frobenius_iff {a : K} :
     a ∈ (frobenius K p).fieldRange ↔ a ∈ Set.range (· ^ p : K → K) := by
-  simp [RingHom.mem_fieldRange, frobenius_def]
+  simp [frobenius_def]
 
 omit [CharP K p] hp in
 /-- Taylor's formula along `y = cᵖ w`: if `g` has the power series `P = Σ aₙ yⁿ` at `x`, then

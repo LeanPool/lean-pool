@@ -75,7 +75,7 @@ private theorem neZeroFromModelSlot (M : ABKModel d) : NeZero d :=
 /-- Local re-derivation (distinct name) of `LambdaIndexUpscale.coarseTwoValue`
 and `Annular.LambdaBudget.coarseTwo_val`. -/
 private theorem coarseTwoSlot :
-    Support.coarseEllipticityExponentTwo.1 = (Ch02.MultiscaleExponent.finite 2) := rfl
+    Support.coarseEllipticityExponentTwo.val = (Ch02.MultiscaleExponent.finite 2) := rfl
 
 /-! ## 1. The pointwise carrier bridge -/
 

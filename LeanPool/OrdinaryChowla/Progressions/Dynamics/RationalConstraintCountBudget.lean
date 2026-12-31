@@ -44,11 +44,11 @@ theorem rational_height_count_exp_bound (H N : ℕ) {A : ℝ}
       _ ≤ Real.exp (A + 1) ^ 3 := by
         apply pow_le_pow_left₀ (by positivity)
         simpa only [Nat.cast_add, Nat.cast_one] using hH1
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   rw [Nat.cast_pow]
   calc
     _ ≤ Real.exp (3 * (A + 1)) ^ N := pow_le_pow_left₀ (by positivity) hcount N
-    _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+    _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
 
 theorem rational_log_height_count_exp_bound (N : ℕ) {A : ℝ} (hA : 0 ≤ A) :
     ((((2 * ⌈Real.exp A⌉₊ + 1) * (⌈Real.exp A⌉₊ + 1)) ^ N : ℕ) : ℝ) ≤
@@ -126,7 +126,7 @@ theorem rationalConstraint_list_count_le_exp (m n d N : ℕ) {p : ℝ}
   rw [Nat.cast_pow]
   calc
     _ ≤ (Real.exp (F + 1)) ^ (N + 1) := pow_le_pow_left₀ (Nat.cast_nonneg _) hM1 _
-    _ = Real.exp (((N + 1 : ℕ) : ℝ) * (F + 1)) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp (((N + 1 : ℕ) : ℝ) * (F + 1)) := (Real.exp_natCast_mul _ _).symm
     _ ≤ Real.exp ((p + 8) ^ 5) := by
       apply Real.exp_le_exp.mpr
       calc

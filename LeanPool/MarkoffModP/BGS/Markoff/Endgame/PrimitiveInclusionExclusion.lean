@@ -170,19 +170,19 @@ def powerTraceRangeSolutionsEquivTracePowerKernelSolutions
         (powMonoidHom kernelExponent : H →* H).ker) :
     powerTraceRangeSolutions leftTrace rightTrace leftExponent rightExponent ≃
       ↥(tracePowerKernelSolutions leftTrace rightTrace leftExponent kernelExponent) where
-  toFun z := ⟨(z.1.1, z.1.2.1), by
+  toFun z := ⟨(z.val.1, z.val.2.val), by
     rw [mem_tracePowerKernelSolutions_iff]
-    refine ⟨z.2, ?_⟩
-    have hzker : z.1.2.1 ∈ (powMonoidHom kernelExponent : H →* H).ker := by
+    refine ⟨z.property, ?_⟩
+    have hzker : z.val.2.val ∈ (powMonoidHom kernelExponent : H →* H).ker := by
       rw [← hsubgroup]
-      exact z.1.2.2
+      exact z.val.2.property
     exact hzker⟩
-  invFun z := ⟨(z.1.1, ⟨z.1.2, by
+  invFun z := ⟨(z.val.1, ⟨z.val.2, by
     rw [hsubgroup]
     exact (mem_tracePowerKernelSolutions_iff
-      leftTrace rightTrace leftExponent kernelExponent z.1).mp z.2 |>.2⟩),
+      leftTrace rightTrace leftExponent kernelExponent z.val).mp z.property |>.2⟩),
     (mem_tracePowerKernelSolutions_iff
-      leftTrace rightTrace leftExponent kernelExponent z.1).mp z.2 |>.1⟩
+      leftTrace rightTrace leftExponent kernelExponent z.val).mp z.property |>.1⟩
   left_inv z := by rfl
   right_inv z := by rfl
 
@@ -238,8 +238,8 @@ def powerTraceRangeSolutionsSwapEquiv
     (leftTrace : G → T) (rightTrace : H → T) (leftExponent rightExponent : ℕ) :
     powerTraceRangeSolutions leftTrace rightTrace leftExponent rightExponent ≃
       powerTraceRangeSolutions rightTrace leftTrace rightExponent leftExponent where
-  toFun z := ⟨(z.1.2, z.1.1), z.2.symm⟩
-  invFun z := ⟨(z.1.2, z.1.1), z.2.symm⟩
+  toFun z := ⟨(z.val.2, z.val.1), z.property.symm⟩
+  invFun z := ⟨(z.val.2, z.val.1), z.property.symm⟩
   left_inv z := by rfl
   right_inv z := by rfl
 

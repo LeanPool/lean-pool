@@ -197,11 +197,8 @@ theorem eq_zero_of_anticommutator_nonpos {A K : H →L[ℂ] H}
     intro z
     rw [ENNReal.iSup_eq_zero]
     intro hz
-    exact_mod_cast hzero z hz
-  have hnn : ‖K‖₊ = 0 := by
-    have := (K.spectralRadius_eq_nnNorm hKsa).symm.trans hrad
-    exact_mod_cast this
-  exact nnNorm_eq_zero.mp hnn
+    exact eNorm_eq_zero.mpr (nnNorm_eq_zero.mp (hzero z hz))
+  exact eNorm_eq_zero.mp ((K.spectralRadius_eq_eNorm hKsa).symm.trans hrad)
 
 /-- The anticommutator of two self-adjoint operators is self-adjoint. -/
 theorem anticommutator_isSelfAdjoint (S T : H →L[ℂ] H)

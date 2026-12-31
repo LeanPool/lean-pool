@@ -81,7 +81,7 @@ private theorem pow_direct_measure_wrong_free_direction_le
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hW : AssumptionW 1 F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, 0 < q → ∃ Cq : ℝ, 0 < Cq ∧
       ∀ z : Vertex 1, z ≠ 0 →
@@ -116,7 +116,7 @@ private theorem pow_direct_measure_wrong_free_direction_le
       walkCost ω γ = passageTime ω 0 z ∧ N ≤ γ.length}
     let E : Set (Config 1) := {ω | ∃ u ∈ S, ∃ v ∈ S,
       K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ) <
-        |(passageTime ω u v : ℝ) - μ.1 (point v - point u)|}
+        |(passageTime ω u v : ℝ) - μ.val (point v - point u)|}
     have hN : (N : ℝ) ≤ (M + 1) * l := by
       have hh := Nat.ceil_lt_add_one (show 0 ≤ M * l by positivity)
       linarith only [hh.le, hl₁, add_mul M 1 l, one_mul l]
@@ -158,7 +158,7 @@ private theorem pow_direct_measure_wrong_free_direction_le
         dsimp only [B]
         linarith only [hh, hdist u hu, hdist v hv, hN]
       have htest (u : Vertex 1) (hu : u ∈ γ.support) (v : Vertex 1) (hv : v ∈ γ.support) :
-          |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+          |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
             K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ) :=
         le_of_not_gt fun hh => hbad.2 ⟨u, stripCompare_mem_box (hdist u hu),
           v, stripCompare_mem_box (hdist v hv), hh⟩

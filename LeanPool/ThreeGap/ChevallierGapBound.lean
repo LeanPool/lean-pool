@@ -72,16 +72,16 @@ is the smallest `q > qₙ` with `r q < r qₙ`. -/
 noncomputable def bestDenomAux (hr : RecordsContinue r) : ℕ → {q : ℕ // 1 ≤ q}
   | 0 => ⟨1, le_refl 1⟩
   | (n + 1) =>
-    ⟨Nat.find (hr (bestDenomAux hr n).1 (bestDenomAux hr n).2), by
+    ⟨Nat.find (hr (bestDenomAux hr n).val (bestDenomAux hr n).property), by
       simp_all⟩
 
 /-- **The best-approximation denominators** `qₙ` (Shutov's Sequence 2): the record minima of the
 cost `r`. `q₀ = 1`; `qₙ₊₁` is the *smallest* `q > qₙ` with `r q < r qₙ`. -/
-noncomputable def bestDenom (hr : RecordsContinue r) (n : ℕ) : ℕ := (bestDenomAux r hr n).1
+noncomputable def bestDenom (hr : RecordsContinue r) (n : ℕ) : ℕ := (bestDenomAux r hr n).val
 
 /-- Every best-approximation denominator is `≥ 1` (carried by the subtype). -/
 theorem bestDenom_pos (hr : RecordsContinue r) (n : ℕ) : 1 ≤ bestDenom r hr n :=
-  (bestDenomAux r hr n).2
+  (bestDenomAux r hr n).property
 
 /-- The defining unfolding of `bestDenom` at a successor (with the positivity proof discharged). -/
 theorem bestDenom_succ (hr : RecordsContinue r) (n : ℕ) :

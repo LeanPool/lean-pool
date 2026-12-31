@@ -65,11 +65,11 @@ theorem nonnegativeDensities_limit_normalized_of_secondMoment_bound
     Integrable D P ∧ (0≤ᵐ[P] D) ∧ (∫ ω, D ω ∂P)=1 ∧
       Tendsto (fun n => eLpNorm (f n-D) 1 P) atTop (𝓝 0) := by
   have hUI := nonnegativeDensities_uniformIntegrable_of_secondMoment_bound P f hm hp R hR h2
-  have hDL := hUI.memLp_of_tendstoInMeasure hlim
+  have hDL := hUI.memLp_of_tendstoInMeasure hlim one_ne_zero
   have hDi : Integrable D P := memLp_one_iff_integrable.mp hDL
   have hL := tendsto_Lp_finite_of_tendstoInMeasure (by norm_num : (1 : ℝ≥0∞)≤1)
     (by norm_num : (1 : ℝ≥0∞)≠∞) (fun n => (hm n).aestronglyMeasurable) hDL hUI.unifIntegrable hlim
-  have hfn (n : ℕ) : Integrable (f n) P := memLp_one_iff_integrable.mp (hUI.memLp n)
+  have hfn (n : ℕ) : Integrable (f n) P := memLp_one_iff_integrable.mp (hUI.memLp one_ne_zero n)
   have hfi (n : ℕ) : (∫ ω, f n ω ∂P)=1 := by
     have hh := h1 n
     rw [← ofReal_integral_eq_lintegral_ofReal (hfn n) (Eventually.of_forall (hp n))] at hh

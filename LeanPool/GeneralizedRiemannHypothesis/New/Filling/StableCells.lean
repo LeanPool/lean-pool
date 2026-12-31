@@ -30,37 +30,38 @@ lemma splitGram_mulVec v : T.splitGram *ᵥ v =
 
 @[simp↓]
 lemma linkMatrix_mulVec t : linkMatrix γ *ᵥ t = (t <| inr <| inl ·) ⊕ᵥ
-    (γ⁻¹.1.1 *ᵥ t <| inr <| inl ·) := funext (by simp [mulVec_eq_sum, linkMatrix])
+    (γ⁻¹.val.val *ᵥ t <| inr <| inl ·) := funext (by simp [mulVec_eq_sum, linkMatrix])
 
 @[simp↓]
 lemma isotropicFramePair_mulVec_eq_zero_iff {t} :
   t ∈ ((isotropicFramePair γ)ᴴ * T.splitGram).mulVecLin.ker ↔ (∀ a, t (eStar a) = 0) ∧
-    ∀ a, (γ⁻¹.1.1 *ᵥ t) (eStar a) = 0 := by
+    ∀ a, (γ⁻¹.val.val *ᵥ t) (eStar a) = 0 := by
   have rows : ((isotropicFramePair γ)ᴴ * T.splitGram) *ᵥ t =
       (fun a : Fin 𝔰.ϱ ↦ (T.splitGram *ᵥ t) (inl a)) ⊕ᵥ
-        fun a : Fin 𝔰.ϱ ↦ ((γ.1.1ᴴ * T.splitGram) *ᵥ t) (inl a) := by
+        fun a : Fin 𝔰.ϱ ↦ ((γ.val.valᴴ * T.splitGram) *ᵥ t) (inl a) := by
     simp only [← mulVec_mulVec]
     ext (a | a) <;> simp [mulVec_apply_eq_sum, Matrix.one_apply]
   rw [LinearMap.mem_ker, mulVecLin_apply, rows, ← U.form_mul_inv_eq γ, ← mulVec_mulVec]
   simp [-mulVec_mulVec, splitGram_mulVec, funext_iff]
 
-attribute [local simp ↓] SetLike.mem_coe
+attribute [local simp↓] SetLike.mem_coe
 
-lemma mem_link {p} : p ∈ link γ ↔ ∃ a, (γ.1.1 *ᵥ (a ⊕ᵥ (p ∘ inr ⊕ᵥ 0))) ∘ inr = p ∘ inl ⊕ᵥ 0 := by
+lemma mem_link {p} : p ∈ link γ ↔ ∃ a, (γ.val.val *ᵥ (a ⊕ᵥ (p ∘ inr ⊕ᵥ 0))) ∘ inr =
+    p ∘ inl ⊕ᵥ 0 := by
   constructor
   · rintro ⟨t, orthogonal, rfl⟩
     obtain ⟨ht, hγt⟩ := isotropicFramePair_mulVec_eq_zero_iff.1 orthogonal
-    change ∃ a, (γ.1.1 *ᵥ (a ⊕ᵥ ((linkMatrix γ *ᵥ t) ∘ inr ⊕ᵥ 0))) ∘ inr =
+    change ∃ a, (γ.val.val *ᵥ (a ⊕ᵥ ((linkMatrix γ *ᵥ t) ∘ inr ⊕ᵥ 0))) ∘ inr =
       (linkMatrix γ *ᵥ t) ∘ inl ⊕ᵥ 0
-    have blocks : (fun a : Fin 𝔰.ϱ ↦ (γ⁻¹.1.1 *ᵥ t) (inl a)) ⊕ᵥ
-        ((linkMatrix γ *ᵥ t) ∘ inr ⊕ᵥ 0) = γ⁻¹.1.1 *ᵥ t := by
+    have blocks : (fun a : Fin 𝔰.ϱ ↦ (γ⁻¹.val.val *ᵥ t) (inl a)) ⊕ᵥ
+        ((linkMatrix γ *ᵥ t) ∘ inr ⊕ᵥ 0) = γ⁻¹.val.val *ᵥ t := by
       ext (a | b | a)
       exacts [rfl, by simp, (hγt a).symm]
-    refine ⟨fun a ↦ (γ⁻¹.1.1 *ᵥ t) (inl a), ?_⟩
+    refine ⟨fun a ↦ (γ⁻¹.val.val *ᵥ t) (inl a), ?_⟩
     rw [blocks]
     ext (b | a) <;> simp [ht]
   · rintro ⟨a, ha⟩
-    refine ⟨γ.1.1 *ᵥ (a ⊕ᵥ (p ∘ inr ⊕ᵥ 0)), isotropicFramePair_mulVec_eq_zero_iff.2
+    refine ⟨γ.val.val *ᵥ (a ⊕ᵥ (p ∘ inr ⊕ᵥ 0)), isotropicFramePair_mulVec_eq_zero_iff.2
       ⟨fun a' ↦ congrFun ha (inr a'), by simp⟩, ?_⟩
     ext (b | b)
     exacts [by simpa using congrFun ha (inl b), by simp]
@@ -70,7 +71,8 @@ lemma IsNormalForm.inv : IsNormalForm j γ → IsNormalForm j γ⁻¹ := .imp' s
     simp_all [↓frameImage_mulVec (Units.val _), mul_comm]⟩)
 
 lemma Filling.exists_frameImage_eq_of_isNormalForm {j : Fin (𝔰.ϱ + 2)} (h : IsNormalForm j γ) (y :
-  _ → F) : ∃ x y', (∀ a, ↑j ≤ a.1 → y' a = y a) ∧ frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y' := by
+  _ → F) : ∃ x y', (∀ a, ↑j ≤ a.val → y' a = y a) ∧ frameImage 1 *ᵥ x =
+  frameImage γ.val.val *ᵥ y' := by
   choose! _ _ X Y _ using h
   induction j using reverseInduction with
   | last => exact ⟨0, 0, by grind, by simp⟩
@@ -82,7 +84,7 @@ lemma Filling.exists_frameImage_eq_of_isNormalForm {j : Fin (𝔰.ϱ + 2)} (h : 
 
 lemma IsNormalForm.besselU_mul (h : u ∈ besselU) : IsNormalForm j γ → IsNormalForm j (u * γ) :=
   .imp fun _ ↦ .imp_right (forall₂_imp fun a _ ⟨x, y, _⟩ ↦ ⟨frameMatrix u *ᵥ x,
-  y, by simp_all [← submatrix_mul_besselFrame, frameImage_mulVec u.1.1]; rfl, by
+  y, by simp_all [← submatrix_mul_besselFrame, frameImage_mulVec u.val.val]; rfl, by
     grind [mulVec_apply_eq_sum, sum_eq_single a, Matrix.one_apply, frameMatrix_unitriangular]⟩)
 
 lemma Filling.link_besselU_mul (a : u ∈ besselU) (b : u' ∈ besselU) : link (u⁻¹ * γ * u') = link
@@ -92,7 +94,7 @@ lemma Filling.link_besselU_mul (a : u ∈ besselU) (b : u' ∈ besselU) : link (
   (l (inv_mem a) (inv_mem b)).antisymm' ((l a b).trans_eq (by group))
 
 lemma Filling.frameDisc_frameGram_besselU_mul (a : u ∈ besselU) (b : u' ∈ besselU) N :
-  frameDisc N (T.frameGram (u⁻¹ * γ * u').1.1) = frameDisc
+  frameDisc N (T.frameGram (u⁻¹ * γ * u').val.val) = frameDisc
   N (T.frameGram γ) := by erw [frameDisc, leadingMinor_frameGram_besselU_mul,
   @id (det _ = _) (leadingMinor_frameGram_besselU_mul a b ⊤)] <;> tauto
 
@@ -115,11 +117,11 @@ lemma mem_link_iff_orthogonal {γ : S.G E} {p} : p ∈ link γ ↔ ∀ q ∈ lin
     let left : Fin 𝔰.ϱ → 𝔰.BesselIndex := inl
     let I : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E := 1
     have condition (f : 𝔰.BesselIndex → E) (a : ∀ b ∈ Set.range left, (f ᵥ* I) b = 0)
-        (b : ∀ b ∈ Set.range left, (f ᵥ* γ.1.1) b = 0) :
+        (b : ∀ b ∈ Set.range left, (f ᵥ* γ.val.val) b = 0) :
         f ᵥ* I ⬝ᵥ (0 ⊕ᵥ (p ∘ inl ⊕ᵥ 0)) =
-          f ᵥ* γ.1.1 ⬝ᵥ (0 ⊕ᵥ (p ∘ inr ⊕ᵥ 0)) := by
+          f ᵥ* γ.val.val ⬝ᵥ (0 ⊕ᵥ (p ∘ inr ⊕ᵥ 0)) := by
       obtain ⟨t, rfl⟩ := exists_star_vecMul_eq S.ratGram f
-      have rows : (star t ᵥ* S.ratGram) ᵥ* γ.1.1 = star (γ⁻¹.1.1 *ᵥ t) ᵥ* S.ratGram := by
+      have rows : (star t ᵥ* S.ratGram) ᵥ* γ.val.val = star (γ⁻¹.val.val *ᵥ t) ᵥ* S.ratGram := by
         erw [vecMul_vecMul, U.form_mul_inv_eq γ⁻¹, ← vecMul_vecMul, ← star_mulVec]
       rw [rows] at b ⊢
       have orthogonal : t ∈ ((isotropicFramePair γ)ᴴ * S.ratGram).mulVecLin.ker := by
@@ -146,7 +148,7 @@ lemma mem_link_iff_orthogonal {γ : S.G E} {p} : p ∈ link γ ↔ ∀ q ∈ lin
       have equality := h (linkMatrix γ *ᵥ t) ⟨t, orthogonal, rfl⟩
       rw [product, linkMatrix_mulVec] at equality
       have difference : star (mid t) ⬝ᵥ ((S.ratMiddle E) *ᵥ (p ∘ inl)) -
-          star (mid (γ⁻¹.1.1 *ᵥ t)) ⬝ᵥ ((S.ratMiddle E) *ᵥ (p ∘ inr)) = 0 := by
+          star (mid (γ⁻¹.val.val *ᵥ t)) ⬝ᵥ ((S.ratMiddle E) *ᵥ (p ∘ inr)) = 0 := by
         simpa only [mid, dotProduct, Fintype.sum_sum_type, Pi.star_apply, Sum.elim_inl,
           Sum.elim_inr, Function.comp_apply, Pi.neg_apply, mul_neg, Finset.sum_neg_distrib,
           sub_eq_add_neg] using equality
@@ -173,8 +175,8 @@ variable {A : Type} [Field A] [StarRing A] {T : 𝔰.Form A} {σ τ :
 ϱ units of p, `frameDisc` N of Z(w_p σ) is d dBar (t tBar − N²); Z = `Shape.Form.frameGram`,
 w_p = `weylElem` ϱ p. -/
 lemma Filling.frameDisc_weylElem_mul (hσ : σ ∈ GT 𝔰.ϱ) N :
-    let t := T.frameGram σ 𝔰.top 𝔰.top; let d := ∏ a : Fin 𝔰.ϱ, (p a).1
-      frameDisc N (T.frameGram (weylElem 𝔰.ϱ p * σ).1.1) =
+    let t := T.frameGram σ 𝔰.top 𝔰.top; let d := ∏ a : Fin 𝔰.ϱ, (p a).val
+      frameDisc N (T.frameGram (weylElem 𝔰.ϱ p * σ).val.val) =
         d * star d * (t * star t - N ^ 2) := by simp [field, ↓frameGram_weylElem_mul hσ, frameDisc,
   leadingMinor, submatrix_diagonal, castLE_injective, prod_univ_castSucc, snoc]
 

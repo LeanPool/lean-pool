@@ -167,15 +167,15 @@ theorem ultra_norm_coeff_lt (f : K[X]) (hf : f.natDegree < Nat.totient (p ^ (n +
   have e : ‖ζ - 1‖^Nat.totient (p^(n+1)) = (p : ℝ)⁻¹ := by
     rw [h.ultra_norm_sub_one_pow, ← map_natCast (algebraMap K L), norm_algebraMap', hpn]
   refine hj.trans_lt ?_
-  have ht := norm_coeff_lt (by exact_mod_cast hp.1.one_lt) hd
-    (Nat.totient_pos.mpr (pow_pos hp.1.pos _)) e (taylor 1 f) (by rwa [natDegree_taylor]) j
+  have ht := norm_coeff_lt (by exact_mod_cast hp.out.one_lt) hd
+    (Nat.totient_pos.mpr (pow_pos hp.out.pos _)) e (taylor 1 f) (by rwa [natDegree_taylor]) j
     (norm_pos_iff.mp ((norm_pos_iff.mpr hi).trans_le hj))
   simpa [taylor_apply, aeval_comp] using ht
 
 theorem ultra_norm_coeff_le_one (f : K[X]) (hf : f.natDegree < Nat.totient (p ^ (n + 1)))
     (hf' : ‖aeval ζ f‖ ≤ 1) (i : ℕ) : ‖f.coeff i‖ ≤ 1 := by
   by_contra! hgt
-  have hpn' : 1 < (p : ℝ) := by exact_mod_cast hp.1.one_lt
+  have hpn' : 1 < (p : ℝ) := by exact_mod_cast hp.out.one_lt
   apply (h.ultra_norm_coeff_lt hpn hd f hf i (norm_pos_iff.mp (zero_lt_one.trans hgt))).not_ge
   rw [← norm_one (α := K)] at hf' hgt
   exact (mul_le_mul_of_nonneg_right hf' (Nat.cast_nonneg _)).trans (discrete_scale_le hpn' hd hgt)
@@ -183,7 +183,7 @@ theorem ultra_norm_coeff_le_one (f : K[X]) (hf : f.natDegree < Nat.totient (p ^ 
 omit [IsUltrametricDist K] [IsUltrametricDist L] hpn hd in
 private theorem cyclo_zero : aeval ζ (cyclotomic (p^(n+1)) K) = 0 := by
   rw [aeval_def, ← eval_map, map_cyclotomic]
-  exact h.isRoot_cyclotomic (pow_pos hp.1.pos _)
+  exact h.isRoot_cyclotomic (pow_pos hp.out.pos _)
 
 theorem ultra_minpoly : minpoly K ζ = cyclotomic (p^(n+1)) K := by
   have he := cyclo_zero (K := K) h
@@ -211,29 +211,29 @@ theorem ultra_exists_aeval (x : L) (hx : x ∈ K⟮ζ⟯) :
 variable [FiniteDimensional K L]
 
 theorem ultra_trace (hn : 0 < n) : Algebra.trace K L ζ = 0 := by
-  have hpos := Nat.totient_pos.mpr (pow_pos hp.1.pos (n+1))
+  have hpos := Nat.totient_pos.mpr (pow_pos hp.out.pos (n+1))
   suffices hs : (cyclotomic (p^(n+1)) K).nextCoeff = 0 by
     rw [trace_eq_finrank_mul_minpoly_nextCoeff, h.ultra_minpoly hpn hd, hs, neg_zero, mul_zero]
   rw [nextCoeff_of_natDegree_pos (by rwa [natDegree_cyclotomic]),
-    natDegree_cyclotomic, cyclotomic_prime_pow_eq_geom_sum hp.1, finsetSum_coeff]
+    natDegree_cyclotomic, cyclotomic_prime_pow_eq_geom_sum hp.out, finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro i _
   rw [← pow_mul, coeff_X_pow, ite_eq_right]
   intro he
-  have hd₁ : p^n ∣ (p^(n+1)).totient := Nat.totient_prime_pow_succ hp.1 _ ▸ dvd_mul_right _ _
+  have hd₁ : p^n ∣ (p^(n+1)).totient := Nat.totient_prime_pow_succ hp.out _ ▸ dvd_mul_right _ _
   have hd₂ : p^n ∣ (p^(n+1)).totient - 1 := he.symm ▸ dvd_mul_right _ _
   have := Nat.dvd_sub hd₁ hd₂
   rw [Nat.sub_sub_self hpos, Nat.dvd_one] at this
-  exact (one_lt_pow₀ hp.1.one_lt hn.ne').ne' this
+  exact (one_lt_pow₀ hp.out.one_lt hn.ne').ne' this
 
 theorem ultra_trace_pow (i : ℕ) (hi : ¬ p^n ∣ i) : Algebra.trace K L (ζ ^ i) = 0 := by
-  obtain ⟨k,_,hk⟩ := (Nat.dvd_prime_pow hp.1).mp
+  obtain ⟨k,_,hk⟩ := (Nat.dvd_prime_pow hp.out).mp
     (orderOf_dvd_of_pow_eq_one (show (ζ ^ i) ^ (p^(n+1)) = 1 by
       rw [pow_right_comm, h.pow_eq_one, one_pow]))
   have hk' : 1 < k := by
     by_contra! hle
     apply hi
-    refine Nat.dvd_of_mul_dvd_mul_right hp.1.pos ?_
+    refine Nat.dvd_of_mul_dvd_mul_right hp.out.pos ?_
     rw [← pow_succ]
     apply h.dvd_of_pow_eq_one
     rw [pow_mul, ← orderOf_dvd_iff_pow_eq_one, hk]

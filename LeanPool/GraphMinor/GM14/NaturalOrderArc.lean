@@ -94,7 +94,7 @@ theorem interval_empty_of_arc {ν : α → S} {Ω : CyclicPerm α} {F L : Set S}
     rwa [Subtype.image_preimage_coe, inter_eq_right.mpr hLF]
   let T : Set Circle := φ.symm '' K
   have hT : IsPreconnected T := hK.image _ φ.symm.continuous.continuousOn
-  have hmem : ∀ r : ℝ, Circle.exp r ∈ T ↔ (φ (Circle.exp r)).1 ∈ L := by
+  have hmem : ∀ r : ℝ, Circle.exp r ∈ T ↔ (φ (Circle.exp r)).val ∈ L := by
     intro r
     constructor
     · rintro ⟨y, hy, hyr⟩
@@ -102,7 +102,7 @@ theorem interval_empty_of_arc {ν : α → S} {Ω : CyclicPerm α} {F L : Set S}
       exact hy
     · intro h
       exact ⟨φ (Circle.exp r), h, φ.symm_apply_apply _⟩
-  have hinj : ∀ {x y : ℝ}, (φ (Circle.exp x)).1 = (φ (Circle.exp y)).1 →
+  have hinj : ∀ {x y : ℝ}, (φ (Circle.exp x)).val = (φ (Circle.exp y)).val →
       ∃ m : ℤ, x = y + m * (2 * π) := fun h =>
     Circle.exp_eq_exp.mp (φ.injective (Subtype.ext h))
   obtain ⟨m, hm₁⟩ := hinj (f₁.trans e₃.symm)

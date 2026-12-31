@@ -54,11 +54,11 @@ theorem IsBrownianVectorOn.condExp_increment_four_provider
         (B t ω k - B s ω k) * (B t ω l - B s ω l)) P ∧
       P[(fun ω =>
         (B t ω i - B s ω i) * (B t ω j - B s ω j) *
-          (B t ω k - B s ω k) * (B t ω l - B s ω l)) | ℱ s.1] =ᵐ[P]
+          (B t ω k - B s ω k) * (B t ω l - B s ω l)) | ℱ s.val] =ᵐ[P]
         (fun _ => (a i j * a k l + a i k * a j l + a i l * a j k) *
-          ((t.1 : ℝ) - (s.1 : ℝ)) ^ 2) := by
+          ((t.val : ℝ) - (s.val : ℝ)) ^ 2) := by
   have : IsProbabilityMeasure P := hB.probability
-  let S := (((t.1 : ℝ) - (s.1 : ℝ)) • a)
+  let S := (((t.val : ℝ) - (s.val : ℝ)) • a)
   have hS : S.PosSemidef := hB.posSemidef.smul
     (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst))
   let f := fun x : EuclideanSpace ℝ ι => x i * x j * x k * x l
@@ -73,10 +73,10 @@ theorem IsBrownianVectorOn.condExp_increment_four_provider
   dsimp only [S, Matrix.smul_apply, smul_eq_mul] at hm
   have hmoment : (∫ x, f x ∂multivariateGaussian 0 S) =
       (a i j * a k l + a i k * a j l + a i l * a j k) *
-        ((t.1 : ℝ) - (s.1 : ℝ)) ^ 2 := by
+        ((t.val : ℝ) - (s.val : ℝ)) ^ 2 := by
     rw [hm]
     ring
-  change P[(fun ω => f (B t ω - B s ω)) | ℱ s.1] =ᵐ[P]
+  change P[(fun ω => f (B t ω - B s ω)) | ℱ s.val] =ᵐ[P]
     (fun _ => ∫ x, f x ∂multivariateGaussian 0 S) at hc
   rw [hmoment] at hc
   simpa only [f, WithLp.ofLp_sub, Pi.sub_apply] using hc
@@ -91,16 +91,16 @@ theorem IsBrownianVectorOn.condExp_centered_increment_product_sq_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     (s t : Set.Iic T) (hst : s ≤ t) (i j : ι) :
     let Z := fun ω => (B t ω i - B s ω i) * (B t ω j - B s ω j) -
-      a i j * ((t.1 : ℝ) - (s.1 : ℝ))
+      a i j * ((t.val : ℝ) - (s.val : ℝ))
     Integrable Z P ∧ Integrable (fun ω => (Z ω) ^ 2) P ∧
-      P[Z | ℱ s.1] =ᵐ[P] (fun _ => 0) ∧
-      P[(fun ω => (Z ω) ^ 2) | ℱ s.1] =ᵐ[P]
+      P[Z | ℱ s.val] =ᵐ[P] (fun _ => 0) ∧
+      P[(fun ω => (Z ω) ^ 2) | ℱ s.val] =ᵐ[P]
         (fun _ => (a i i * a j j + (a i j) ^ 2) *
-          ((t.1 : ℝ) - (s.1 : ℝ)) ^ 2) := by
+          ((t.val : ℝ) - (s.val : ℝ)) ^ 2) := by
   have : IsProbabilityMeasure P := hB.probability
-  let S := (((t.1 : ℝ) - (s.1 : ℝ)) • a)
+  let S := (((t.val : ℝ) - (s.val : ℝ)) • a)
   let μ := multivariateGaussian 0 S
-  let d := a i j * ((t.1 : ℝ) - (s.1 : ℝ))
+  let d := a i j * ((t.val : ℝ) - (s.val : ℝ))
   let f := fun x : EuclideanSpace ℝ ι => x i * x j
   let g := fun x : EuclideanSpace ℝ ι => f x - d
   have hS : S.PosSemidef := hB.posSemidef.smul
@@ -126,7 +126,7 @@ theorem IsBrownianVectorOn.condExp_centered_increment_product_sq_provider
     rw [integral_sub hfi (integrable_const d), integral_const, probReal_univ,
       one_smul, hfmean, sub_self]
   have hfsecond : (∫ x, (f x) ^ 2 ∂μ) =
-      (a i i * a j j + 2 * (a i j) ^ 2) * ((t.1 : ℝ) - (s.1 : ℝ)) ^ 2 := by
+      (a i i * a j j + 2 * (a i j) ^ 2) * ((t.val : ℝ) - (s.val : ℝ)) ^ 2 := by
     have hm := (integral_mul_four_multivariateGaussian hS i j i j).2
     have hsym : a j i = a i j := hB.posSemidef.isHermitian.apply i j
     calc
@@ -138,7 +138,7 @@ theorem IsBrownianVectorOn.condExp_centered_increment_product_sq_provider
         rw [hsym]
         ring
   have hgsqmean : (∫ x, (g x) ^ 2 ∂μ) =
-      (a i i * a j j + (a i j) ^ 2) * ((t.1 : ℝ) - (s.1 : ℝ)) ^ 2 := by
+      (a i i * a j j + (a i j) ^ 2) * ((t.val : ℝ) - (s.val : ℝ)) ^ 2 := by
     calc
       _ = ∫ x, (f x) ^ 2 - (2 * d) * f x + d ^ 2 ∂μ := by
         congr 1; ext x; dsimp only [g]; ring
@@ -152,12 +152,12 @@ theorem IsBrownianVectorOn.condExp_centered_increment_product_sq_provider
   refine ⟨(hB.hasLaw_sub s t hst).integrable_comp hgi,
     (hB.hasLaw_sub s t hst).integrable_comp hgsqi, ?_, ?_⟩
   · have hc := condExp_increment_eq_integral hB s t hst g (by fun_prop) hgi
-    change P[(fun ω => g (B t ω - B s ω)) | ℱ s.1] =ᵐ[P] (fun _ => ∫ x, g x ∂μ) at hc
+    change P[(fun ω => g (B t ω - B s ω)) | ℱ s.val] =ᵐ[P] (fun _ => ∫ x, g x ∂μ) at hc
     rw [hgmean] at hc
     simpa only [g, f, d, PiLp.sub_apply] using hc
   · have hc := condExp_increment_eq_integral hB s t hst (fun x => (g x) ^ 2)
       (by fun_prop) hgsqi
-    change P[(fun ω => (g (B t ω - B s ω)) ^ 2) | ℱ s.1] =ᵐ[P]
+    change P[(fun ω => (g (B t ω - B s ω)) ^ 2) | ℱ s.val] =ᵐ[P]
       (fun _ => ∫ x, (g x) ^ 2 ∂μ) at hc
     rw [hgsqmean] at hc
     simpa only [g, f, d, PiLp.sub_apply] using hc
@@ -180,12 +180,12 @@ theorem IsBrownianVectorOn.integral_sq_centeredQuadraticSum_le_provider
       (∫ ω, (p.centeredQuadraticSum B a H i j ω) ^ 2 ∂P) ≤
         C ^ 2 * (a i i * a j j + (a i j) ^ 2) *
           ∑ k : Fin p.count,
-            ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ) ^ 2 := by
+            ((p.point k.succ).val - (p.point k.castSucc).val : ℝ) ^ 2 := by
   have : IsProbabilityMeasure P := hB.probability
   let Z := fun k : Fin p.count => fun ω =>
     (B (p.point k.succ) ω i - B (p.point k.castSucc) ω i) *
     (B (p.point k.succ) ω j - B (p.point k.castSucc) ω j) -
-    a i j * ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ)
+    a i j * ((p.point k.succ).val - (p.point k.castSucc).val : ℝ)
   let W := fun k : Fin p.count => fun ω => H (p.point k.castSucc) ω * Z k ω
   let K := a i i * a j j + (a i j) ^ 2
   have hord (k : Fin p.count) : p.point k.castSucc ≤ p.point k.succ :=
@@ -198,7 +198,7 @@ theorem IsBrownianVectorOn.integral_sq_centeredQuadraticSum_le_provider
     MemLp.of_bound (((hH.1 k).mono (ℱ.le _) le_rfl).aestronglyMeasurable) C
       (by simpa only [Real.norm_eq_abs] using hH.2 k)
   have hW (k : Fin p.count) : MemLp (W k) 2 P := (hHtop k).fun_mul (hZ k)
-  have hmW (k : Fin p.count) : Measurable[ℱ (p.point k.succ).1] (W k) := by
+  have hmW (k : Fin p.count) : Measurable[ℱ (p.point k.succ).val] (W k) := by
     have hmr := hB.adapted (p.point k.succ)
     have hml := (hB.adapted (p.point k.castSucc)).mono (ℱ.mono (hord k)) le_rfl
     exact ((hH.1 k).mono (ℱ.mono (hord k)) le_rfl).mul
@@ -207,15 +207,15 @@ theorem IsBrownianVectorOn.integral_sq_centeredQuadraticSum_le_provider
         (((EuclideanSpace.proj j).measurable.comp hmr).sub
           ((EuclideanSpace.proj j).measurable.comp hml)) |>.sub measurable_const)
   -- Conditioning each cell at its left endpoint kills its centered product.
-  have hce (k : Fin p.count) : P[W k | ℱ (p.point k.castSucc).1] =ᵐ[P] (fun _ => 0) := by
+  have hce (k : Fin p.count) : P[W k | ℱ (p.point k.castSucc).val] =ᵐ[P] (fun _ => 0) := by
     have hpull := condExp_mul_of_stronglyMeasurable_left (hH.1 k).stronglyMeasurable
       ((hW k).integrable one_le_two) (hc k).1
     simp only [Pi.mul_def] at hpull
     filter_upwards [hpull, (hc k).2.2.1] with ω hp hz
-    change P[Z k | ℱ (p.point k.castSucc).1] ω = 0 at hz
+    change P[Z k | ℱ (p.point k.castSucc).val] ω = 0 at hz
     simpa only [W, hz, mul_zero] using hp
   have hmean (k : Fin p.count) : (∫ ω, W k ω ∂P) = 0 := by
-    rw [← integral_condExp (ℱ.le (p.point k.castSucc).1)]
+    rw [← integral_condExp (ℱ.le (p.point k.castSucc).val)]
     exact integral_eq_zero_of_ae (hce k)
   -- Distinct cells are orthogonal, including repeated partition points.
   have hordered (k l : Fin p.count) (hkl : k < l) :
@@ -226,7 +226,7 @@ theorem IsBrownianVectorOn.integral_sq_centeredQuadraticSum_le_provider
       ((hmW k).mono (ℱ.mono htime) le_rfl).stronglyMeasurable
       ((hW k).integrable_mul (hW l)) ((hW l).integrable one_le_two)
     simp only [Pi.mul_def] at hpull
-    rw [← integral_condExp (ℱ.le (p.point l.castSucc).1)]
+    rw [← integral_condExp (ℱ.le (p.point l.castSucc).val)]
     apply integral_eq_zero_of_ae
     filter_upwards [hpull, hce l] with ω hp hz
     simpa only [hz, mul_zero, Pi.zero_apply] using hp
@@ -237,10 +237,10 @@ theorem IsBrownianVectorOn.integral_sq_centeredQuadraticSum_le_provider
   have hsum := integral_sq_sum_of_orthogonal W hW hoff
   -- Bound each diagonal term by C² times the Gaussian cell variance.
   have hdiag (k : Fin p.count) : (∫ ω, (W k ω) ^ 2 ∂P) ≤
-      C ^ 2 * K * ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ) ^ 2 := by
+      C ^ 2 * K * ((p.point k.succ).val - (p.point k.castSucc).val : ℝ) ^ 2 := by
     have hvar : (∫ ω, (Z k ω) ^ 2 ∂P) =
-        K * ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ) ^ 2 := by
-      rw [← integral_condExp (ℱ.le (p.point k.castSucc).1),
+        K * ((p.point k.succ).val - (p.point k.castSucc).val : ℝ) ^ 2 := by
+      rw [← integral_condExp (ℱ.le (p.point k.castSucc).val),
         integral_congr_ae (hc k).2.2.2, integral_const, probReal_univ, one_smul]
     calc
       _ ≤ ∫ ω, C ^ 2 * (Z k ω) ^ 2 ∂P := by
@@ -260,17 +260,17 @@ theorem IsBrownianVectorOn.integral_sq_centeredQuadraticSum_le_provider
     exact Finset.sum_le_sum fun k _ => hdiag k
 
 private theorem cell_length_le_mesh {T : ℝ≥0} (p : TimePartition T) (k : Fin p.count) :
-    ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ) ≤ (p.mesh : ℝ) := by
-  have hle : (p.point k.castSucc).1 ≤ (p.point k.succ).1 :=
+    ((p.point k.succ).val - (p.point k.castSucc).val : ℝ) ≤ (p.mesh : ℝ) := by
+  have hle : (p.point k.castSucc).val ≤ (p.point k.succ).val :=
     p.monotone_point (Fin.castSucc_le_succ k)
   rw [← NNReal.coe_sub hle]
   exact_mod_cast (Finset.le_sup (f := fun k : Fin p.count =>
-    (p.point k.succ).1 - (p.point k.castSucc).1) (Finset.mem_univ k))
+    (p.point k.succ).val - (p.point k.castSucc).val) (Finset.mem_univ k))
 
 private theorem sum_cell_length {T : ℝ≥0} (p : TimePartition T) :
-    (∑ k : Fin p.count, ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ)) = T := by
-  have hfirst := Fin.sum_univ_succ (fun k : Fin (p.count + 1) => ((p.point k).1 : ℝ))
-  have hlast := Fin.sum_univ_castSucc (fun k : Fin (p.count + 1) => ((p.point k).1 : ℝ))
+    (∑ k : Fin p.count, ((p.point k.succ).val - (p.point k.castSucc).val : ℝ)) = T := by
+  have hfirst := Fin.sum_univ_succ (fun k : Fin (p.count + 1) => ((p.point k).val : ℝ))
+  have hlast := Fin.sum_univ_castSucc (fun k : Fin (p.count + 1) => ((p.point k).val : ℝ))
   rw [p.first] at hfirst
   rw [p.last] at hlast
   simp only [NNReal.coe_zero, zero_add] at hfirst
@@ -278,11 +278,11 @@ private theorem sum_cell_length {T : ℝ≥0} (p : TimePartition T) :
   linarith only [hfirst, hlast]
 
 private theorem sum_sq_cell_length_le {T : ℝ≥0} (p : TimePartition T) :
-    (∑ k : Fin p.count, ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ) ^ 2) ≤
+    (∑ k : Fin p.count, ((p.point k.succ).val - (p.point k.castSucc).val : ℝ) ^ 2) ≤
       (p.mesh : ℝ) * T := by
   calc
     _ ≤ ∑ k : Fin p.count, (p.mesh : ℝ) *
-        ((p.point k.succ).1 - (p.point k.castSucc).1 : ℝ) := by
+        ((p.point k.succ).val - (p.point k.castSucc).val : ℝ) := by
       apply Finset.sum_le_sum
       intro k _
       rw [pow_two]
@@ -372,7 +372,7 @@ theorem TimePartition.tendsto_sum_norm_mul_norm_of_boundedVariation_provider
   have hord : (p n).point k.castSucc ≤ (p n).point k.succ :=
     (p n).monotone_point (Fin.castSucc_le_succ k)
   have hd : dist ((p n).point k.succ) ((p n).point k.castSucc) =
-      (((p n).point k.succ).1 - ((p n).point k.castSucc).1 : ℝ) := by
+      (((p n).point k.succ).val - ((p n).point k.castSucc).val : ℝ) := by
     rw [Subtype.dist_eq, NNReal.dist_eq, abs_of_nonneg
       (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hord))]
   rw [hd]
@@ -410,7 +410,7 @@ theorem IsBrownianVectorOn.tendsto_sum_sq_norm_add_finiteVariation_provider
     change Measurable (fun ω => ∑ k : Fin (p n).count, (1 : ℝ) *
       ((B ((p n).point k.succ) ω i - B ((p n).point k.castSucc) ω i) *
         (B ((p n).point k.succ) ω i - B ((p n).point k.castSucc) ω i) -
-        a i i * (((p n).point k.succ).1 - ((p n).point k.castSucc).1 : ℝ)))
+        a i i * (((p n).point k.succ).val - ((p n).point k.castSucc).val : ℝ)))
     fun_prop
   have hQ i : TendstoInMeasure P (Q i) atTop (fun _ => 0) :=
     (hB.tendsto_centeredQuadraticSum_provider p hmesh (fun _ _ _ => 1) 1 (by norm_num)

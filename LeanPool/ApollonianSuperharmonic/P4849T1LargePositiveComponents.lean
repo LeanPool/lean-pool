@@ -432,7 +432,7 @@ theorem P4849T1LargePositiveComponents (q : IntegerLatticeFunction) (M : ℤ)
     omega
   · let V := {y : GaussianInt // y ∈ C}
     let G : SimpleGraph V := SimpleGraph.fromRel (fun y w =>
-      FourNeighborAdjacent y.1 w.1)
+      FourNeighborAdjacent y.val w.val)
     have rootReach : ∀ {y : GaussianInt} (hy : reach x y),
         G.Reachable ⟨x, hxC⟩ ⟨y, hy⟩ := by
       intro y hy
@@ -463,7 +463,7 @@ theorem P4849T1LargePositiveComponents (q : IntegerLatticeFunction) (M : ℤ)
     have hFsub : (↑F : Set GaussianInt) ⊆ C := by
       intro y hy
       rcases Finset.mem_image.mp hy with ⟨w, hw, rfl⟩
-      exact w.2
+      exact w.property
     have hFsize : F.card = p.support.length := by
       rw [Finset.card_image_iff.mpr (by
         intro u hu v hv heq
@@ -474,7 +474,7 @@ theorem P4849T1LargePositiveComponents (q : IntegerLatticeFunction) (M : ℤ)
       rw [hFsize, SimpleGraph.Walk.length_support] at h
       omega
     have graphAdjToGrid {u v : V} (h : G.Adj u v) :
-        FourNeighborAdjacent u.1 v.1 := by
+        FourNeighborAdjacent u.val v.val := by
       have h' := (SimpleGraph.fromRel_adj _ _ _).1 h
       rcases h'.2 with huv | hvu
       · exact huv
@@ -493,12 +493,12 @@ theorem P4849T1LargePositiveComponents (q : IntegerLatticeFunction) (M : ℤ)
       · subst v
         nlinarith [hq (u + 1), hq (u - 1), hq (u + ⟨0, 1⟩)]
     have walkBound {u v : V} (t : ℕ) (p : G.Walk u v)
-        (hu : q u.1 ≤ B t) : q v.1 ≤ B (t + p.length) := by
+        (hu : q u.val ≤ B t) : q v.val ≤ B (t + p.length) := by
       induction p generalizing t with
       | nil => simpa using hu
       | @cons u v w huv p ih =>
         have hqv := neighborBound (graphAdjToGrid huv)
-        have hv : q v.1 ≤ B (t + 1) := by
+        have hv : q v.val ≤ B (t + 1) := by
           rw [Bsucc]
           nlinarith
         have hw := ih (t + 1) hv

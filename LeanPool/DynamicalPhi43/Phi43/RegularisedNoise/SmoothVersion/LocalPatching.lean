@@ -82,22 +82,22 @@ theorem smoothVersion_patch_of_countable_dense
     fun n m => TopologicalSpace.exists_countable_dense
       {z : SpaceTime // z ∈ U n ∩ U m}
   let E : Set Ω := {w | ∀ n m, ∀ z : D n m,
-    xi n w z.1.1 = xi m w z.1.1}
+    xi n w z.val.val = xi m w z.val.val}
   let G' : Set Ω := G ∩ E
   have hE_meas : MeasurableSet E := by
     rw [show E = ⋂ n, ⋂ m, ⋂ z : D n m,
-        {w | xi n w z.1.1 = xi m w z.1.1} by
+        {w | xi n w z.val.val = xi m w z.val.val} by
       ext w
       simp only [E, mem_ofPred_eq, mem_iInter]]
     refine MeasurableSet.iInter fun n => MeasurableSet.iInter fun m => ?_
     let _ : Countable (D n m) := hD_countable n m |>.to_subtype
     refine MeasurableSet.iInter fun z => ?_
-    exact measurableSet_eq_fun (hxi_meas n z.1.1 z.1.2.1)
-      (hxi_meas m z.1.1 z.1.2.2)
+    exact measurableSet_eq_fun (hxi_meas n z.val.val z.val.property.1)
+      (hxi_meas m z.val.val z.val.property.2)
   have hG'_meas : MeasurableSet G' := hG.inter hE_meas
   have hE_ae : ∀ᵐ w ∂P, w ∈ E := by
     have h : ∀ᵐ w ∂P, ∀ n m, ∀ z : D n m,
-        xi n w z.1.1 = xi m w z.1.1 := by
+        xi n w z.val.val = xi m w z.val.val := by
       rw [ae_all_iff]
       intro n
       rw [ae_all_iff]
@@ -105,9 +105,9 @@ theorem smoothVersion_patch_of_countable_dense
       let _ : Countable (D n m) := hD_countable n m |>.to_subtype
       rw [ae_all_iff]
       intro z
-      exact hxi_overlap n m z.1.1 z.1.2.1 z.1.2.2
+      exact hxi_overlap n m z.val.val z.val.property.1 z.val.property.2
     change ∀ᵐ w ∂P, ∀ n m, ∀ z : D n m,
-      xi n w z.1.1 = xi m w z.1.1
+      xi n w z.val.val = xi m w z.val.val
     exact h
   have hG'_ae : ∀ᵐ w ∂P, w ∈ G' := hGae.and hE_ae
   have h_overlap_on_G (w : Ω) (hw : w ∈ G') (n m : ℕ) {z : SpaceTime}
@@ -116,20 +116,20 @@ theorem smoothVersion_patch_of_countable_dense
     let _ : Countable (D n m) := hD_countable n m |>.to_subtype
     have hwE : w ∈ E := hw.2
     have hw_all : ∀ n m, ∀ q : D n m,
-        xi n w q.1.1 = xi m w q.1.1 := by
+        xi n w q.val.val = xi m w q.val.val := by
       dsimp [E] at hwE
       exact hwE
-    have heqD : ∀ q : D n m, xi n w q.1.1 = xi m w q.1.1 := by
+    have heqD : ∀ q : D n m, xi n w q.val.val = xi m w q.val.val := by
       intro q
       exact hw_all n m q
-    have hcont_n : Continuous (fun q : S => xi n w q.1) :=
+    have hcont_n : Continuous (fun q : S => xi n w q.val) :=
       (Continuous.continuous_of_isSmoothOnSpaceTime (hxi_smooth n w)).comp
-        continuous_subtype_val
-    have hcont_m : Continuous (fun q : S => xi m w q.1) :=
+        continuous_subtypeVal
+    have hcont_m : Continuous (fun q : S => xi m w q.val) :=
       (Continuous.continuous_of_isSmoothOnSpaceTime (hxi_smooth m w)).comp
-        continuous_subtype_val
-    have heq_sub : (fun q : S => xi n w q.1) = (fun q : S => xi m w q.1) := by
-      apply hD_dense n m |>.denseRange_val.equalizer hcont_n hcont_m
+        continuous_subtypeVal
+    have heq_sub : (fun q : S => xi n w q.val) = (fun q : S => xi m w q.val) := by
+      apply hD_dense n m |>.denseRange_subtypeVal.equalizer hcont_n hcont_m
       funext q
       exact heqD q
     exact congrFun heq_sub ⟨z, ⟨hzn, hzm⟩⟩

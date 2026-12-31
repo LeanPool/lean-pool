@@ -173,7 +173,7 @@ theorem State.vonNeumannEntropy_mix_orthogonalSupport {ι : Type*} [Fintype ι]
           (W x : ℂ) • (InnerProductSpace.rankOne ℂ (b x.1 x.2)) (b x.1 x.2) :=
     State.mix_op_eq_sum_sigma_rankOne p hp hsum ρ b lam hspec
   -- The eigenfamily is orthonormal on the non-zero weights: orthogonal supports do the work.
-  have horthfam : Orthonormal ℂ (fun x : {x : Σ _ : ι, Fin d // W x ≠ 0} => b x.1.1 x.1.2) := by
+  have horthfam : Orthonormal ℂ (fun x : {x : Σ _ : ι, Fin d // W x ≠ 0} => b x.val.1 x.val.2) := by
     rw [orthonormal_iff_ite]
     rintro ⟨⟨i, j⟩, hx⟩ ⟨⟨k, l⟩, hy⟩
     have hlij : lam i j ≠ 0 := fun h => hx (by simp [hW, h])

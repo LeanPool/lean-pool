@@ -84,7 +84,7 @@ theorem realOrientationRelativeChain_mem_cycles {r : ℕ} {V : Type u}
       intro hz
       have heq (j : Fin (n + 1)) : t.weights j.succ = t.weights 0 := by
         have h := congrArg (fun v ↦ b.repr v j) hz
-        simp only [Module.Basis.repr_sum_self, map_zero, Finsupp.zero_apply] at h
+        simp only [Module.Basis.repr_sum_self, map_zero, zero_apply] at h
         exact sub_eq_zero.mp h
       have hall (j : Fin (n + 2)) : t.weights j = t.weights 0 :=
         Fin.cases rfl heq j
@@ -106,7 +106,7 @@ theorem realOrientationRelativeChain_mem_cycles {r : ℕ} {V : Type u}
         (⟨fun t ↦ ⟨face t, hpunctured t⟩, face.continuous.subtype_mk _⟩ :
           C(StdSimplex ℝ (Fin (n + 1)), A))
       let f := TopCat.toSSet.map
-        (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, V)))
+        (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, V)))
       have heq : f.app (op ⦋n⦌) τ = S.δ i (realOrientationSimplex b) := rfl
       rw [← heq, ← SSet.ι_chainComplexMap_f]
       erw [Category.assoc]

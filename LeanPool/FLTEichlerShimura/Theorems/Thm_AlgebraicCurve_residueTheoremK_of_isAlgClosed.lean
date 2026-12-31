@@ -36,6 +36,7 @@ import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Nat.Choose.Multinomial
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.RingTheory.RegularLocalRing.Defs
 
 /-!
@@ -277,7 +278,7 @@ theorem kw_ffgc_isIntegral_adicCompletionIntegers_of_algebraic
   have hr : (0 : ℝ) < ((W.ramificationIndex F : ℝ))⁻¹ :=
     inv_pos.mpr (Nat.cast_pos.mpr (W.ramificationIndex_pos (F := F)))
   have hxn : ‖(x : W.adicCompletion)‖ ≤ 1 :=
-    (Valued.toNormedField.norm_le_one_iff).mpr x.2
+    (Valued.toNormedField.norm_le_one_iff).mpr x.property
   have hsn : spectralNorm (W.restrict F).adicCompletion W.adicCompletion
         (x : W.adicCompletion)
       = ‖(x : W.adicCompletion)‖ ^ ((W.ramificationIndex F : ℝ))⁻¹ :=
@@ -1025,8 +1026,8 @@ theorem gf24a9r_exists_ord_pos_ord_neg {w₁ w₂ : Place K F} (h : w₁ ≠ w�
     h (Cotpk43T3.cotpk43_t3_place_eq_of_toValuationSubring_le w₁ w₂ hle)
   have h21 : ¬(w₂.toValuationSubring ≤ w₁.toValuationSubring) := fun hle =>
     h.symm (Cotpk43T3.cotpk43_t3_place_eq_of_toValuationSubring_le w₂ w₁ hle)
-  obtain ⟨x, hx1, hx2⟩ := IsConcreteLE.not_le_iff_exists.mp h12
-  obtain ⟨y, hy2, hy1⟩ := IsConcreteLE.not_le_iff_exists.mp h21
+  obtain ⟨x, hx1, hx2⟩ := not_le_iff_exists_mem_notMem.mp h12
+  obtain ⟨y, hy2, hy1⟩ := not_le_iff_exists_mem_notMem.mp h21
   have hx0 : x ≠ 0 := by rintro rfl; exact hx2 (zero_mem _)
   have hy0 : y ≠ 0 := by rintro rfl; exact hy1 (zero_mem _)
   have hx1o : 0 ≤ w₁.ord x := w₁.ord_nonneg_of_mem hx1
@@ -1805,14 +1806,14 @@ variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
 
 scoped instance kwF4R1V384a_instAlgebraFiberCompletion (v : Place K E) (w' : v.fiber F) :
-    Algebra v.adicCompletion w'.1.adicCompletion := by
+    Algebra v.adicCompletion w'.val.adicCompletion := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
   exact kwFfgcAlgebraAdicCompletionComap E w'
 
 scoped instance kwF4R1V384a_instIsScalarTowerFiberCompletion (v : Place K E) (w' : v.fiber F) :
-    IsScalarTower E v.adicCompletion w'.1.adicCompletion := by
+    IsScalarTower E v.adicCompletion w'.val.adicCompletion := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
@@ -1823,7 +1824,7 @@ scoped instance kwF4R1V384a_instIsScalarTowerFiberCompletion (v : Place K E) (w'
 
 scoped instance kwF4R1V384a_instFiniteDimensionalFiberCompletion [FiniteDimensional E F]
     (v : Place K E) (w' : v.fiber F) :
-    FiniteDimensional v.adicCompletion w'.1.adicCompletion := by
+    FiniteDimensional v.adicCompletion w'.val.adicCompletion := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
@@ -1837,22 +1838,22 @@ variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
 
 def kwF4R1V384a_semilocalComponent (v : Place K E) (w' : v.fiber F) :
-    v.adicCompletion ⊗[E] F →ₐ[v.adicCompletion] w'.1.adicCompletion :=
-  Algebra.TensorProduct.lift (Algebra.ofId v.adicCompletion w'.1.adicCompletion)
-    (IsScalarTower.toAlgHom E F w'.1.adicCompletion) (fun _ _ => mul_comm _ _)
+    v.adicCompletion ⊗[E] F →ₐ[v.adicCompletion] w'.val.adicCompletion :=
+  Algebra.TensorProduct.lift (Algebra.ofId v.adicCompletion w'.val.adicCompletion)
+    (IsScalarTower.toAlgHom E F w'.val.adicCompletion) (fun _ _ => mul_comm _ _)
 
 omit [HasPrincipalDivisors K E] in
 @[scoped simp]
 theorem kwF4R1V384a_semilocalComponent_tmul (v : Place K E) (w' : v.fiber F)
     (c : v.adicCompletion) (g : F) :
     kwF4R1V384a_semilocalComponent F v w' (c ⊗ₜ[E] g)
-      = algebraMap v.adicCompletion w'.1.adicCompletion c
-          * algebraMap F w'.1.adicCompletion g := by
+      = algebraMap v.adicCompletion w'.val.adicCompletion c
+          * algebraMap F w'.val.adicCompletion g := by
   rfl
 
 def kwF4R1V384a_semilocalDiag (v : Place K E) :
     v.adicCompletion ⊗[E] F →ₐ[v.adicCompletion]
-      ((w' : v.fiber F) → w'.1.adicCompletion) :=
+      ((w' : v.fiber F) → w'.val.adicCompletion) :=
   AlgHom.pi (kwF4R1V384a_semilocalComponent F v)
 
 variable {F}
@@ -1866,7 +1867,7 @@ theorem kwF4R1V384a_semilocalDiag_apply (v : Place K E) (x : v.adicCompletion �
 omit [HasPrincipalDivisors K E] in
 theorem kwF4R1V384a_semilocalDiag_one_tmul (v : Place K E) (g : F) (w' : v.fiber F) :
     kwF4R1V384a_semilocalDiag F v ((1 : v.adicCompletion) ⊗ₜ[E] g) w'
-      = algebraMap F w'.1.adicCompletion g := by
+      = algebraMap F w'.val.adicCompletion g := by
   rw [kwF4R1V384a_semilocalDiag_apply, kwF4R1V384a_semilocalComponent_tmul,
     map_one, one_mul]
 
@@ -1934,8 +1935,8 @@ def KwF4R1V384aDistinctKernels : Prop :=
 def KwF4R1V384aFinrankCompletionEF : Prop :=
   ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
     (v : Place K E) (w' : v.fiber F),
-    (Module.finrank v.adicCompletion w'.1.adicCompletion : ℤ)
-      = (w'.1.ramificationIndex E : ℤ) * (w'.1.inertiaDeg E : ℤ)
+    (Module.finrank v.adicCompletion w'.val.adicCompletion : ℤ)
+      = (w'.val.ramificationIndex E : ℤ) * (w'.val.inertiaDeg E : ℤ)
 
 end SpecificMints
 section BijEngine
@@ -1980,7 +1981,7 @@ theorem kwF4R1V384a_semilocalDiag_surjective_of_distinctKernels
 scoped instance kwF4R1V384a_instModuleFiberCompletion
     [HasPrincipalDivisors K F]
     (v : Place K E) (w' : v.fiber F) :
-    Module v.adicCompletion w'.1.adicCompletion :=
+    Module v.adicCompletion w'.val.adicCompletion :=
   Algebra.toModule
 
 theorem kwF4R1V384a_completionSemilocalBij_of_distinctKernels_finrankEF
@@ -1991,24 +1992,24 @@ theorem kwF4R1V384a_completionSemilocalBij_of_distinctKernels_finrankEF
   intro _ _ _ v
   have hsurj := kwF4R1V384a_semilocalDiag_surjective_of_distinctKernels hdist v
   refine ⟨?_, hsurj⟩
-  let srPi : Semiring ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
-  let algPi : Algebra v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
+  let srPi : Semiring ((w' : v.fiber F) → w'.val.adicCompletion) := inferInstance
+  let algPi : Algebra v.adicCompletion ((w' : v.fiber F) → w'.val.adicCompletion) :=
     inferInstance
-  let modPi : Module v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
+  let modPi : Module v.adicCompletion ((w' : v.fiber F) → w'.val.adicCompletion) :=
     @Algebra.toModule _ _ _ srPi algPi
-  have hdimcod : Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion)
+  have hdimcod : Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.val.adicCompletion)
       = Module.finrank E F := by
-    have hpi : (Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) : ℕ)
-        = ∑ w' : v.fiber F, Module.finrank v.adicCompletion w'.1.adicCompletion := by
+    have hpi : (Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.val.adicCompletion) : ℕ)
+        = ∑ w' : v.fiber F, Module.finrank v.adicCompletion w'.val.adicCompletion := by
       convert Module.finrank_pi_fintype v.adicCompletion using 2 <;>
         exact fun i => inferInstance
     rw [hpi]
     have hsum := Place.sum_ramificationIndex_mul_inertiaDeg (K := K) (F := E) (F' := F) v
     rw [← Nat.cast_inj (R := ℤ), Nat.cast_sum]
     calc ∑ w' : v.fiber F,
-          ((Module.finrank v.adicCompletion w'.1.adicCompletion : ℤ))
+          ((Module.finrank v.adicCompletion w'.val.adicCompletion : ℤ))
         = ∑ w' : v.fiber F,
-            ((w'.1.ramificationIndex E : ℤ) * (w'.1.inertiaDeg E : ℤ)) :=
+            ((w'.val.ramificationIndex E : ℤ) * (w'.val.inertiaDeg E : ℤ)) :=
           Finset.sum_congr rfl fun w' _ => hef v w'
       _ = ∑ w' ∈ v.fiber F,
             ((w'.ramificationIndex E : ℤ) * (w'.inertiaDeg E : ℤ)) :=
@@ -2021,10 +2022,10 @@ theorem kwF4R1V384a_completionSemilocalBij_of_distinctKernels_finrankEF
   have hsurj' : Function.Surjective
       (kwF4R1V384a_semilocalDiag F v).toLinearMap := hsurj
   have fdPi : FiniteDimensional v.adicCompletion
-      ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
+      ((w' : v.fiber F) → w'.val.adicCompletion) := inferInstance
   exact (@LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     v.adicCompletion (v.adicCompletion ⊗[E] F) _ _ _
-    ((w' : v.fiber F) → w'.1.adicCompletion) _ modPi _ fdPi
+    ((w' : v.fiber F) → w'.val.adicCompletion) _ modPi _ fdPi
     (hdimdom.trans hdimcod.symm)
     (kwF4R1V384a_semilocalDiag F v).toLinearMap).mpr hsurj'
 
@@ -2040,8 +2041,8 @@ open FLT.Gapsw7X3xCrossPlaceTraceDecomposition
 theorem kwF4R1V384a_trace_algebraMap_eq_completionTraceAt
     [HasPrincipalDivisors K F]
     (v : Place K E) (w' : v.fiber F) (g : F) :
-    Algebra.trace v.adicCompletion w'.1.adicCompletion (algebraMap F w'.1.adicCompletion g)
-      = AlgebraicCurve.kwHgfV352CompletionTraceAt v w'.1 w'.2 g := by
+    Algebra.trace v.adicCompletion w'.val.adicCompletion (algebraMap F w'.val.adicCompletion g)
+      = AlgebraicCurve.kwHgfV352CompletionTraceAt v w'.val w'.property g := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
@@ -2053,12 +2054,12 @@ theorem kwF4R1V384a_completionTraceSum_of_semilocalBij
   classical
   intro _ _ _ v g
   let e : v.adicCompletion ⊗[E] F ≃ₐ[v.adicCompletion]
-      ((w' : v.fiber F) → w'.1.adicCompletion) :=
+      ((w' : v.fiber F) → w'.val.adicCompletion) :=
     AlgEquiv.ofBijective (kwF4R1V384a_semilocalDiag F v) (hbij v)
-  have : ∀ w' : v.fiber F, Module.Free v.adicCompletion w'.1.adicCompletion :=
+  have : ∀ w' : v.fiber F, Module.Free v.adicCompletion w'.val.adicCompletion :=
     fun _ => Module.Free.of_divisionRing _ _
   rw [gapsw7_x3x_trace_decomposition_of_prod_iso E v.adicCompletion F
-        (fun w' : v.fiber F => w'.1.adicCompletion) e g]
+        (fun w' : v.fiber F => w'.val.adicCompletion) e g]
   refine Finset.sum_congr rfl fun w' _ => ?_
   rw [show e ((1 : v.adicCompletion) ⊗ₜ[E] g) w'
       = kwF4R1V384a_semilocalDiag F v ((1 : v.adicCompletion) ⊗ₜ[E] g) w' from rfl,
@@ -2095,13 +2096,13 @@ theorem kwF4R1V386a_isSeparable_algebraMap_fiberCompletion
     [HasPrincipalDivisors K F]
     [Algebra.IsSeparable E F]
     (v : Place K E) (w' : v.fiber F) (g : F) :
-    IsSeparable v.adicCompletion (algebraMap F w'.1.adicCompletion g) := by
+    IsSeparable v.adicCompletion (algebraMap F w'.val.adicCompletion g) := by
   have hroot : Polynomial.aeval (R := v.adicCompletion)
-      (algebraMap F w'.1.adicCompletion g)
+      (algebraMap F w'.val.adicCompletion g)
       ((minpoly E g).map (algebraMap E v.adicCompletion)) = 0 := by
     rw [Polynomial.aeval_map_algebraMap,
-      show algebraMap F w'.1.adicCompletion g
-          = IsScalarTower.toAlgHom E F w'.1.adicCompletion g from rfl,
+      show algebraMap F w'.val.adicCompletion g
+          = IsScalarTower.toAlgHom E F w'.val.adicCompletion g from rfl,
       Polynomial.aeval_algHom_apply, minpoly.aeval, _root_.map_zero]
   have hmapsep : ((minpoly E g).map (algebraMap E v.adicCompletion)).Separable :=
     Polynomial.Separable.map (Algebra.IsSeparable.isSeparable E g)
@@ -2111,9 +2112,9 @@ theorem kwF4R1V386a_isSeparable_fiberCompletion
     [HasPrincipalDivisors K F]
     [FiniteDimensional E F] [Algebra.IsSeparable E F]
     (v : Place K E) (w' : v.fiber F) :
-    Algebra.IsSeparable v.adicCompletion w'.1.adicCompletion := by
+    Algebra.IsSeparable v.adicCompletion w'.val.adicCompletion := by
   have hgen : Algebra.adjoin v.adicCompletion
-      (Set.range (algebraMap F w'.1.adicCompletion)) = ⊤ := by
+      (Set.range (algebraMap F w'.val.adicCompletion)) = ⊤ := by
     rw [Algebra.eq_top_iff]
     intro y
     obtain ⟨x, rfl⟩ := kwF4R1V384a_semilocalComponent_surjective v w' y
@@ -2122,24 +2123,24 @@ theorem kwF4R1V386a_isSeparable_fiberCompletion
       rw [kwF4R1V384a_semilocalComponent_tmul, ← Algebra.smul_def]
       exact Subalgebra.smul_mem _ (Algebra.subset_adjoin (Set.mem_range_self g)) c
     | add x y hx hy => rw [map_add]; exact add_mem hx hy
-  have hsep : ∀ x ∈ Set.range (algebraMap F w'.1.adicCompletion),
+  have hsep : ∀ x ∈ Set.range (algebraMap F w'.val.adicCompletion),
       IsSeparable v.adicCompletion x := by
     rintro _ ⟨g, rfl⟩
     exact kwF4R1V386a_isSeparable_algebraMap_fiberCompletion v w' g
   have hgenI : IntermediateField.adjoin v.adicCompletion
-      (Set.range (algebraMap F w'.1.adicCompletion)) = ⊤ := by
+      (Set.range (algebraMap F w'.val.adicCompletion)) = ⊤ := by
     rw [eq_top_iff]; intro x _
     exact IntermediateField.algebra_adjoin_le_adjoin _ _ (hgen ▸ Algebra.mem_top)
   have hsepAdj : Algebra.IsSeparable v.adicCompletion
       (IntermediateField.adjoin v.adicCompletion
-        (Set.range (algebraMap F w'.1.adicCompletion))) :=
+        (Set.range (algebraMap F w'.val.adicCompletion))) :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable v.adicCompletion
-      w'.1.adicCompletion).mpr hsep
+      w'.val.adicCompletion).mpr hsep
   rw [hgenI] at hsepAdj
   exact Algebra.IsSeparable.of_algHom v.adicCompletion
-    (⊤ : IntermediateField v.adicCompletion w'.1.adicCompletion)
+    (⊤ : IntermediateField v.adicCompletion w'.val.adicCompletion)
     (IntermediateField.topEquiv (F := v.adicCompletion)
-      (E := w'.1.adicCompletion)).symm.toAlgHom
+      (E := w'.val.adicCompletion)).symm.toAlgHom
 
 end IsSeparableLift
 section DistinctKernels
@@ -2168,12 +2169,12 @@ theorem kwF4R1V386a_spectralNorm_eq_absoluteValue [FiniteDimensional E F]
 
 theorem kwF4R1V386a_spectralNorm_eq_absoluteValue_fiber
     [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (v : Place K E) (w' : v.fiber F) (y : w'.1.adicCompletion) :
+    (v : Place K E) (w' : v.fiber F) (y : w'.val.adicCompletion) :
     letI := kwFfgcRankOneAdicCompletion v
     letI : NontriviallyNormedField v.adicCompletion :=
       Valued.toNontriviallyNormedField v.adicCompletion ℤᵐ⁰
-    spectralNorm v.adicCompletion w'.1.adicCompletion y
-      = kwFfgcAbsoluteValue E w'.1 y := by
+    spectralNorm v.adicCompletion w'.val.adicCompletion y
+      = kwFfgcAbsoluteValue E w'.val y := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
@@ -2231,7 +2232,7 @@ theorem kwF4R1V386a_distinctKernels :
     have : a ∈ RingHom.ker (kwF4R1V384a_semilocalComponent F v w'').toRingHom :=
       hker ▸ ha
     exact this
-  let σ : w'.1.adicCompletion →ₐ[v.adicCompletion] w''.1.adicCompletion :=
+  let σ : w'.val.adicCompletion →ₐ[v.adicCompletion] w''.val.adicCompletion :=
     (Ideal.Quotient.liftₐ _ (kwF4R1V384a_semilocalComponent F v w'') hann).comp
       (Ideal.quotientKerAlgEquivOfSurjective hsurj').symm.toAlgHom
   have hσcomp : ∀ x, σ (kwF4R1V384a_semilocalComponent F v w' x)
@@ -2243,8 +2244,8 @@ theorem kwF4R1V386a_distinctKernels :
           = Ideal.quotientKerAlgEquivOfSurjective hsurj' (Ideal.Quotient.mk _ x) from rfl,
         AlgEquiv.symm_apply_apply]
     exact congrArg (Ideal.Quotient.liftₐ _ (kwF4R1V384a_semilocalComponent F v w'') hann) hstep1
-  have hσF : ∀ g : F, σ (algebraMap F w'.1.adicCompletion g)
-      = algebraMap F w''.1.adicCompletion g := by
+  have hσF : ∀ g : F, σ (algebraMap F w'.val.adicCompletion g)
+      = algebraMap F w''.val.adicCompletion g := by
     intro g
     have h' := hσcomp ((1 : v.adicCompletion) ⊗ₜ[E] g)
     rwa [kwF4R1V384a_semilocalComponent_tmul, map_one, one_mul,
@@ -2253,20 +2254,20 @@ theorem kwF4R1V386a_distinctKernels :
   let : NontriviallyNormedField v.adicCompletion :=
     Valued.toNontriviallyNormedField v.adicCompletion ℤᵐ⁰
   have hσinj : Function.Injective σ := σ.toRingHom.injective
-  have hσspec : ∀ y, spectralNorm v.adicCompletion w''.1.adicCompletion (σ y)
-      = spectralNorm v.adicCompletion w'.1.adicCompletion y := by
+  have hσspec : ∀ y, spectralNorm v.adicCompletion w''.val.adicCompletion (σ y)
+      = spectralNorm v.adicCompletion w'.val.adicCompletion y := by
     intro y
     unfold spectralNorm
     congr 1
     exact minpoly.algHom_eq σ hσinj y
   refine Subtype.ext ?_
   refine AlgebraicCurve.Place.ext (K := K) (F := F) (SetLike.ext fun g => ?_)
-  rw [← kwF4R1V386a_absoluteValue_algebraMap_le_one_iff (K := K) (E := E) w'.1 g,
-    ← kwF4R1V386a_absoluteValue_algebraMap_le_one_iff (K := K) (E := E) w''.1 g,
+  rw [← kwF4R1V386a_absoluteValue_algebraMap_le_one_iff (K := K) (E := E) w'.val g,
+    ← kwF4R1V386a_absoluteValue_algebraMap_le_one_iff (K := K) (E := E) w''.val g,
     ← kwF4R1V386a_spectralNorm_eq_absoluteValue_fiber (K := K) (E := E) v w'
-      (algebraMap F w'.1.adicCompletion g),
+      (algebraMap F w'.val.adicCompletion g),
     ← kwF4R1V386a_spectralNorm_eq_absoluteValue_fiber (K := K) (E := E) v w''
-      (algebraMap F w''.1.adicCompletion g),
+      (algebraMap F w''.val.adicCompletion g),
     ← hσF g, hσspec]
 
 end DistinctKernels
@@ -2280,8 +2281,8 @@ variable [Algebra.IsIntegral E F]
 
 theorem kwF4R1V386a_ramificationIdx_completion_eq
     (w' : Place K F) :
-    (maximalIdeal (w'.restrict E).adicCompletionIntegers).ramificationIdx'
-      (maximalIdeal w'.adicCompletionIntegers) = w'.ramificationIndex E := by
+    (maximalIdeal w'.adicCompletionIntegers).ramificationIdx
+      (w'.restrict E).adicCompletionIntegers = w'.ramificationIndex E := by
   set e := w'.ramificationIndex E with he
   have hepos : 0 < e := w'.ramificationIndex_pos (F := E)
   obtain ⟨π, hπval⟩ := IsDedekindDomain.HeightOneSpectrum.adicCompletion.exists_uniformizer E
@@ -2306,7 +2307,25 @@ theorem kwF4R1V386a_ramificationIdx_completion_eq
       (kw_ffgc_adicCompletionComapIntegers_coe E w' π).symm,
       kw_ffgc_valued_adicCompletionComap, hπval', ← WithZero.coe_pow, WithZero.coe_inj,
       ← ofAdd_nsmul, nsmul_eq_mul, mul_neg_one, he]
-  refine Ideal.ramificationIdx'_spec ?_ ?_
+  have : IsLocalHom (algebraMap (w'.restrict E).adicCompletionIntegers
+      w'.adicCompletionIntegers) :=
+    kw_ffgc_isLocalHom_adicCompletionComapIntegers E w'
+  have hcomap : (maximalIdeal w'.adicCompletionIntegers).comap
+      (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers)
+      = maximalIdeal (w'.restrict E).adicCompletionIntegers :=
+    ((IsLocalRing.local_hom_tfae (algebraMap (w'.restrict E).adicCompletionIntegers
+      w'.adicCompletionIntegers)).out 1 5).mp ‹IsLocalHom _›
+  have : (maximalIdeal w'.adicCompletionIntegers).LiesOver
+      (maximalIdeal (w'.restrict E).adicCompletionIntegers) := ⟨hcomap.symm⟩
+  have hne : (maximalIdeal (w'.restrict E).adicCompletionIntegers).map
+      (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers) ≠ ⊥ := by
+    rw [hmap, Ne, Ideal.span_singleton_eq_bot]
+    intro h0
+    rw [h0, ZeroMemClass.coe_zero, map_zero] at hval
+    exact WithZero.coe_ne_zero hval.symm
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
+    (maximalIdeal (w'.restrict E).adicCompletionIntegers) _ hne]
+  refine multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_) (mt Ideal.dvd_iff_le.mp ?_)
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       show maximalIdeal (w'.adicCompletionIntegers : Type _)
         = w'.heightOneSpectrum.completionIdeal F from rfl,
@@ -2359,8 +2378,8 @@ theorem kwF4R1V386a_inertiaDeg_completion_eq
 theorem kwF4R1V386a_finrankCompletionEF [Algebra.IsSeparable E F] :
     KwF4R1V384aFinrankCompletionEF K F E := by
   intro _ _ _ v wfib
-  have hv : wfib.1.restrict E = v := Place.mem_fiber.mp wfib.2
-  have hsep : Algebra.IsSeparable v.adicCompletion wfib.1.adicCompletion :=
+  have hv : wfib.val.restrict E = v := Place.mem_fiber.mp wfib.property
+  have hsep : Algebra.IsSeparable v.adicCompletion wfib.val.adicCompletion :=
     kwF4R1V386a_isSeparable_fiberCompletion v wfib
   rcases wfib with ⟨w', hw'⟩
   dsimp only at hv hsep ⊢
@@ -2399,20 +2418,17 @@ theorem kwF4R1V386a_finrankCompletionEF [Algebra.IsSeparable E F] :
     exact IsDiscreteValuationRing.not_isField _
       ((IsLocalRing.isField_iff_maximalIdeal_eq).mpr h)
   have hef :
-      (maximalIdeal (w'.restrict E).adicCompletionIntegers).ramificationIdx'
-          (maximalIdeal w'.adicCompletionIntegers) *
+      (maximalIdeal w'.adicCompletionIntegers).ramificationIdx
+          (w'.restrict E).adicCompletionIntegers *
         (maximalIdeal w'.adicCompletionIntegers).inertiaDeg
           (w'.restrict E).adicCompletionIntegers =
             Module.finrank (w'.restrict E).adicCompletion w'.adicCompletion := by
-    rw [Ideal.ramificationIdx'_eq_ramificationIdx
-      (maximalIdeal (w'.restrict E).adicCompletionIntegers)
-      (maximalIdeal w'.adicCompletionIntegers) hpne]
     calc
       _ = ∑ q : (maximalIdeal
             (w'.restrict E).adicCompletionIntegers).primesOver
               w'.adicCompletionIntegers,
-          q.1.ramificationIdx (w'.restrict E).adicCompletionIntegers *
-            q.1.inertiaDeg (w'.restrict E).adicCompletionIntegers := by
+          q.val.ramificationIdx (w'.restrict E).adicCompletionIntegers *
+            q.val.inertiaDeg (w'.restrict E).adicCompletionIntegers := by
               symm
               let q : (maximalIdeal
                   (w'.restrict E).adicCompletionIntegers).primesOver
@@ -2424,10 +2440,10 @@ theorem kwF4R1V386a_finrankCompletionEF [Algebra.IsSeparable E F] :
               · intro b _ hb
                 have : b = q := by
                   apply Subtype.ext
-                  have hb : b.1 ∈ ({maximalIdeal w'.adicCompletionIntegers} :
+                  have hb : b.val ∈ ({maximalIdeal w'.adicCompletionIntegers} :
                       Set (Ideal w'.adicCompletionIntegers)) := by
                     rw [← IsLocalRing.primesOver_eq w'.adicCompletionIntegers hpne]
-                    exact b.2
+                    exact b.property
                   simpa using hb
                 exact (hb this).elim
               · simp
@@ -2486,18 +2502,18 @@ theorem kw_es_fiberKaehlerCotraceResidueIdentity_of_RTCC_CTS
       = ∑ w' ∈ (v.fiber F).attach,
           Algebra.trace K v.ResidueField
             (kwHgfV352LocalResidueCompletion v
-              (kwHgfV352CompletionTraceAt v w'.1 w'.2 f
+              (kwHgfV352CompletionTraceAt v w'.val w'.property f
                 * algebraMap E v.adicCompletion (v.differentialCoeff ωE))) := by
         rw [← Finset.sum_attach (v.fiber F)
           (fun w => kaehlerResidueTerm (kaehlerPullback K F E ωE) (diagonalHom K F f) w)]
         refine Finset.sum_congr rfl fun w' _ => ?_
-        rw [kaehlerResidueTerm_kaehlerPullback_diagonal_eq_dCoord_shift v w'.1 ωE f,
-          hRTCC v w'.1 w'.2 (f * algebraMap E F (v.differentialCoeff ωE)),
-          kwF4R1V391a_completionTraceAt_mul_algebraMap v w'.1 w'.2 f
+        rw [kaehlerResidueTerm_kaehlerPullback_diagonal_eq_dCoord_shift v w'.val ωE f,
+          hRTCC v w'.val w'.property (f * algebraMap E F (v.differentialCoeff ωE)),
+          kwF4R1V391a_completionTraceAt_mul_algebraMap v w'.val w'.property f
             (v.differentialCoeff ωE)]
     _ = Algebra.trace K v.ResidueField
           (kwHgfV352LocalResidueCompletion v
-            ((∑ w' ∈ (v.fiber F).attach, kwHgfV352CompletionTraceAt v w'.1 w'.2 f)
+            ((∑ w' ∈ (v.fiber F).attach, kwHgfV352CompletionTraceAt v w'.val w'.property f)
               * algebraMap E v.adicCompletion (v.differentialCoeff ωE))) := by
         rw [Finset.sum_mul,
           kwHgfV352_localResidueCompletion_sum v (v.fiber F).attach _,

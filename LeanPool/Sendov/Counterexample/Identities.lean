@@ -7,6 +7,7 @@ module
 
 public import LeanPool.Sendov.Counterexample.Factor
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # The centroid and second origin identities

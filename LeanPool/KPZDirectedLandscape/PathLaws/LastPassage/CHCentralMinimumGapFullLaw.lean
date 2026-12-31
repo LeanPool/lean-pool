@@ -29,14 +29,14 @@ theorem ch_central_reconstructed_observe {s t T : ℝ} (hs : 0 < s)
     (p : Fin (n + 1) → C(Icc (0 : ℝ) T, ℝ))
     (i : Fin (n + 1)) (u : Icc s t) :
     chCentralReconstructed hs hst htT (chExteriorCentralObserve hs hst htT p) i u =
-      p i ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ := by
+      p i ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ := by
   let q := chExteriorCentralObserve hs hst htT p
   let q' : {q : CHExteriorCentralCoordinates n s t T // CHExteriorCentralCompatible hst q} :=
     ⟨q, chExteriorCentralObserve_compatible hs hst htT p⟩
   have hp : chExteriorCentralReconstruct hs hst htT q' = p :=
     chExteriorCentralReconstruct_observe hs hst htT p
-  let v : Icc (0 : ℝ) T := ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩
-  have h := chExteriorCentralReconstruct_middle hs hst htT q' i v u.2.1 u.2.2
+  let v : Icc (0 : ℝ) T := ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩
+  have h := chExteriorCentralReconstruct_middle hs hst htT q' i v u.property.1 u.property.2
   rw [hp] at h
   exact h.symm
 
@@ -47,8 +47,8 @@ theorem ch_reconstructed_smallGap_preimage {s t T : ℝ} (hs : 0 < s)
     chExteriorCentralObserve (n := n) hs hst htT ⁻¹'
         chCentralReconstructedSmallGap hs hst htT n δ =
       {p | ∃ i : Fin n, ∃ u : Icc s t,
-        p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ -
-          p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans htT.le⟩ ≤ δ} := by
+        p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ -
+          p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans htT.le⟩ ≤ δ} := by
   ext p
   simp only [mem_preimage, chCentralReconstructedSmallGap, chCentralSmallGap,
     mem_ofPred_eq, ch_central_reconstructed_observe]
@@ -112,8 +112,8 @@ private theorem strip_cut_order (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : ℕ)
   intro hs hm ht I μ S A E B
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, hA, _, _, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hS f g hfg hxg hyg
   have hA' : NullMeasurableSet A μ := hA
@@ -180,12 +180,12 @@ private theorem physical_gap_bound (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : ℕ
     let a := fun ω : X => (Measure.pi fun i =>
       (brownianBridgeLaw hm (left ω i) (right ω i) standardWienerPathLaw : Measure C(J, ℝ)))
       {p | (∀ u : J, StrictMono (fun i => p i u)) ∧
-        ∀ u : J, f ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ < p 0 u}
+        ∀ u : J, f ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ < p 0 u}
     let Good : Set X := {ω | ENNReal.ofReal η < a ω ∧
       ∀ i, |left ω i| ≤ H ∧ |right ω i| ≤ H}
     (cond μ D) {p | ∃ i : Fin n, ∃ u : J,
-      p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-        p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ ≤ δ} ≤
+      p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+        p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ ≤ δ} ≤
       ENNReal.ofReal ((16 * n * Real.sqrt (δ * H / Real.pi)) / η) + P Goodᶜ := by
   intro hs hm ht I J X μ D F P left right a Good
   let S : Set I := {u | (u : ℝ) ≤ 1 ∨ (T : ℝ) - 1 ≤ u}
@@ -196,13 +196,13 @@ private theorem physical_gap_bound (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : ℕ
     (brownianBridgeLaw hm 0 0 standardWienerPathLaw : Measure C(J, ℝ))
   let G : Set (CHExteriorCentralCoordinates n 1 ((T : ℝ) - 1) T) := {q |
     (∀ u, StrictMono (fun i => chCentralReconstructed hs hm ht q i u)) ∧
-      ∀ u : J, f ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ <
+      ∀ u : J, f ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ <
         chCentralReconstructed hs hm ht q 0 u}
   let E := chCentralReconstructedSmallGap hs hm ht n δ
   have hS : IsCompact S := by
     apply isCompact_univ.of_isClosed_subset _ (subset_univ _)
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   obtain ⟨_, _, _, hApos, _⟩ := ch_bridge_product_measurable_wall_conditioning
     T (by linarith) n x y hx hy S hS f g hfg hxg hyg
   have hApos' : 0 < μ A := hApos
@@ -238,7 +238,7 @@ private theorem physical_gap_bound (T : ℝ≥0) (hT : (3 : ℝ) ≤ T) (n : ℕ
   have horder' : ∀ᵐ ω ∂B, StrictMono (left ω) ∧ StrictMono (right ω) := horder
   have hsection (ω : X) : ν (Prod.mk ω ⁻¹' G) = a ω := by
     exact ch_central_section_mass hs hm ht n
-      (fun u => f ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩) ω
+      (fun u => f ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩) ω
   -- The section mass is the acceptance at the observed cuts, so (56) applies.
   have hbound : ∀ᵐ ω ∂B, ω ∈ Good →
       ν (Prod.mk ω ⁻¹' (G ∩ E)) ≤
@@ -313,16 +313,16 @@ theorem ch_central_minimum_gap_uniform_threshold
       let D : Set (Fin (n + 1) → C(I, ℝ)) :=
         {p | (∀ u : I, StrictMono (fun i => p i u)) ∧ ∀ u : I, f u < p 0 u}
       (cond μ D) {p | ∃ i : Fin n, ∃ u : J,
-        p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-          p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ < δ} <
+        p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+          p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ < δ} <
         ENNReal.ofReal ε := by
   by_cases hn : n = 0
   · subst n
     refine ⟨1, by norm_num, ?_⟩
     intro T hT hTU f hf hCM x y hx hy hfx hfy hXY hs ht I J μ D
     have hempty : {p : Fin (0 + 1) → C(I, ℝ) | ∃ i : Fin 0, ∃ u : J,
-        p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-          p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ < (1 : ℝ)} = ∅ := by
+        p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+          p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ < (1 : ℝ)} = ∅ := by
       ext p
       simp
     rw [hempty, measure_empty]
@@ -378,8 +378,8 @@ theorem ch_central_minimum_gap_uniform_threshold
   have hbound := physical_gap_bound T hT n x y hx hy (fun u => f u) g' hfg' hxg hyg
     δ H η hδ hH hη
   have hbound' : (cond μ D) {p | ∃ i : Fin n, ∃ u : J,
-      p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-        p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ ≤ δ} ≤
+      p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+        p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ ≤ δ} ≤
       ENNReal.ofReal ((16 * n * Real.sqrt (δ * H / Real.pi)) / η) + P Goodᶜ := hbound
   have hsmall : ENNReal.ofReal ((16 * n * Real.sqrt (δ * H / Real.pi)) / η) ≤ ENNReal.ofReal (b / 2)
     :=
@@ -388,11 +388,11 @@ theorem ch_central_minimum_gap_uniform_threshold
     rw [← ENNReal.ofReal_add (by positivity : 0 ≤ b / 2) hb.le]
     exact (ENNReal.ofReal_lt_ofReal_iff hε).2 (by linarith)
   have hsubset : {p : Fin (n + 1) → C(I, ℝ) | ∃ i : Fin n, ∃ u : J,
-      p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-        p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ < δ} ⊆
+      p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+        p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ < δ} ⊆
       {p | ∃ i : Fin n, ∃ u : J,
-      p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-        p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ ≤ δ} := by
+      p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+        p i.castSucc ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ ≤ δ} := by
     rintro p ⟨i, u, hu⟩
     exact ⟨i, u, hu.le⟩
   have hadd : ENNReal.ofReal (b / 2) + P Goodᶜ <
@@ -468,8 +468,9 @@ theorem ch_central_acceptance_and_gap_uniform_threshold
           {b | (∀ u : J, StrictMono (fun i => b i u)) ∧ ∀ u : J, f u < b 0 u}
       (cond μ D) {p | a p < ENNReal.ofReal δ} < ENNReal.ofReal ε ∧
       (cond μ D) {p | ∃ i : Fin n, ∃ u : J,
-        p i.succ ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ -
-          p i.castSucc ⟨u, hs.le.trans u.2.1, u.2.2.trans ht.le⟩ < δ} < ENNReal.ofReal ε := by
+        p i.succ ⟨u, hs.le.trans u.property.1, u.property.2.trans ht.le⟩ -
+          p i.castSucc ⟨u, hs.le.trans u.property.1,
+              u.property.2.trans ht.le⟩ < δ} < ENNReal.ofReal ε := by
   obtain ⟨δ₁, hδ₁, h31⟩ := ch_central_acceptance_uniform_threshold n K M U hK hM hU ε hε
   obtain ⟨δ₂, hδ₂, h32⟩ := ch_central_minimum_gap_uniform_threshold n K M U hK hM hU ε hε
   refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, ?_⟩
@@ -489,8 +490,8 @@ theorem ch_central_acceptance_and_gap_uniform_threshold
 `map_affineBridgeRescale_brownianBridgeLaw`. -/
 def chGapShiftTime {a b c d : ℝ} (e : ℝ) (ha : e + a = c) (hb : e + b = d) :
     C(Icc a b, Icc c d) :=
-  ⟨fun u => ⟨e + u, by rw [← ha]; exact add_le_add_right u.2.1 e,
-    by rw [← hb]; exact add_le_add_right u.2.2 e⟩,
+  ⟨fun u => ⟨e + u, by rw [← ha]; exact add_le_add_right u.property.1 e,
+    by rw [← hb]; exact add_le_add_right u.property.2 e⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
 
 /-- Translate every row to elapsed time, as in the unit-scale transport of
@@ -517,7 +518,7 @@ private theorem ch_gap_map_shiftBridge {a b c d : ℝ} (hab : a < b) (hcd : c < 
     ext u
     have hu : affineIntervalTime 1 e u = chGapShiftTime e ha hb u := by
       apply Subtype.ext
-      change e + (1 : NNReal) * u.1 = e + u.1
+      change e + (1 : NNReal) * u.val = e + u.val
       rw [NNReal.coe_one, one_mul]
     simp only [affineBridgeRescale, ContinuousMap.coe_mk, NNReal.coe_one, Real.sqrt_one,
       inv_one, one_mul, zero_mul, add_zero]

@@ -100,7 +100,7 @@ theorem complexifiedTangentExteriorEquiv_wedge
     rw [Matrix.det_succ_row_zero, ContinuousAlternatingMap.alternatizeUncurryFin_apply]
     apply Finset.sum_congr rfl
     intro j _
-    rw [ContinuousLinearMap.smulRight_apply, ContinuousAlternatingMap.smul_apply,
+    rw [ContinuousLinearMap.smulRight_apply, smul_apply,
       hT]
     have hentry : complexifiedTangentCovectorMap g x
         (Matrix.vecCons ((1 : ℂ) ⊗ₜ[ℝ] v) u 0) (w j) = (ξ (w j) : ℂ) := hξ (w j)
@@ -166,7 +166,7 @@ theorem complexifiedTangentExteriorEquiv_contractLeft
     change (∑ j : Fin (p + 1), ((-1 : ℤ) ^ j.val) •
       (d₀ (u j) • T p (exteriorPower.ιMulti ℂ p (j.removeNth u)))) w =
         T (p + 1) (exteriorPower.ιMulti ℂ (p + 1) u) (Matrix.vecCons v w)
-    simp only [ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply, hT]
+    simp only [sum_apply, smul_apply, hT]
     conv_rhs => rw [Matrix.det_succ_column_zero]
     apply Finset.sum_congr rfl
     intro j _

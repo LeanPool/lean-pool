@@ -72,7 +72,7 @@ lemma sumAlgEquiv_monomial_sumElim (x : R) :
     Finsupp.sumFinsuppEquivProdFinsupp.symm.injective.eq_iff.trans
       (iff_of_eq (Prod.mk.injEq a b i j))
   simp only [this]
-  by_cases h : a = i <;> simp [h]
+  by_cases h : a = i <;> simp [h, eq_comm (a := b)]
 
 lemma sumAlgEquiv_symm_monomial_monomial (x : R) :
     (sumAlgEquiv R σ τ).symm (monomial a (monomial b x)) = monomial (a.sumElim b) x := by

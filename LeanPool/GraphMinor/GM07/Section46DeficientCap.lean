@@ -42,7 +42,7 @@ theorem exists_disc_chord [T2Space T] {E : Set T} (hE : IsClosedDisc E) {a b : T
   let B : Set ℂ := Metric.closedBall (0 : ℂ) 1
   obtain ⟨e₀⟩ := (isClosedDisc_closedBall.1 : IsClosedDisc B)
   let e : B ≃ₜ E := e₀.symm.trans eE
-  have hb₀ : ∀ z : B, (e z).1 ∈ discBd E ↔ z.1 ∈ discBd B := by
+  have hb₀ : ∀ z : B, (e z).val ∈ discBd E ↔ z.val ∈ discBd B := by
     intro z
     have h := image_bd_homeomorph e
     constructor
@@ -53,32 +53,32 @@ theorem exists_disc_chord [T2Space T] {E : Set T} (hE : IsClosedDisc E) {a b : T
     · rintro ⟨w, hw, hwz⟩
       have hzw : z = w := Subtype.ext hwz.symm
       exact ⟨e z, h ▸ mem_image_of_mem e (hzw ▸ hw), rfl⟩
-  have hbE : ∀ {p : T}, p ∈ discBd E → ∃ z : B, z.1 ∈ discBd B ∧ (e z).1 = p := by
+  have hbE : ∀ {p : T}, p ∈ discBd E → ∃ z : B, z.val ∈ discBd B ∧ (e z).val = p := by
     intro p hp
     obtain ⟨q, _, rfl⟩ := hp
-    have hq : ∃ q' : E, q'.1 = q.1 := ⟨q, rfl⟩
+    have hq : ∃ q' : E, q'.val = q.val := ⟨q, rfl⟩
     refine ⟨e.symm q, ?_, by simp⟩
     rw [← hb₀, e.apply_symm_apply]
     exact ⟨q, by assumption, rfl⟩
   obtain ⟨za, hza, hea⟩ := hbE ha
   obtain ⟨zb, hzb, heb⟩ := hbE hb
-  have hne : za.1 ≠ zb.1 := fun h => hab (by rw [← hea, ← heb, Subtype.ext h])
+  have hne : za.val ≠ zb.val := fun h => hab (by rw [← hea, ← heb, Subtype.ext h])
   obtain ⟨F₀, hF₀, hsub, hcap⟩ := Surface.exists_chord (Δ := B) isClosedDisc_closedBall.1 hza hzb
     hne
   obtain ⟨k, hk, hkr, hk0, hk1⟩ := hF₀.exists_arc
   have hkB : ∀ t, k t ∈ B := fun t => hsub (hkr ▸ mem_range_self t)
-  let k' : unitInterval → T := fun t => (e ⟨k t, hkB t⟩).1
-  have hk' : IsArcMap k' := ⟨continuous_subtype_val.comp (e.continuous.comp
+  let k' : unitInterval → T := fun t => (e ⟨k t, hkB t⟩).val
+  have hk' : IsArcMap k' := ⟨continuous_subtypeVal.comp (e.continuous.comp
     (hk.1.subtype_mk hkB)), fun x y h => hk.2 (congrArg Subtype.val (e.injective (Subtype.ext h)))⟩
   have h0 : k' 0 = a := by
-    change (e ⟨k 0, _⟩).1 = a
+    change (e ⟨k 0, _⟩).val = a
     rw [show (⟨k 0, hkB 0⟩ : B) = za from Subtype.ext hk0, hea]
   have h1 : k' 1 = b := by
-    change (e ⟨k 1, _⟩).1 = b
+    change (e ⟨k 1, _⟩).val = b
     rw [show (⟨k 1, hkB 1⟩ : B) = zb from Subtype.ext hk1, heb]
   refine ⟨range k', by simpa only [h0, h1] using hk'.isLineWithEnds, ?_, ?_⟩
   · rintro _ ⟨t, rfl⟩
-    exact (e ⟨k t, hkB t⟩).2
+    exact (e ⟨k t, hkB t⟩).property
   ext x
   constructor
   · rintro ⟨⟨t, rfl⟩, hx⟩
@@ -86,10 +86,10 @@ theorem exists_disc_chord [T2Space T] {E : Set T} (hE : IsClosedDisc E) {a b : T
     rw [hcap] at hb'
     rcases hb' with h | h
     · refine Or.inl ?_
-      change (e ⟨k t, hkB t⟩).1 = a
+      change (e ⟨k t, hkB t⟩).val = a
       rw [show (⟨k t, hkB t⟩ : B) = za from Subtype.ext h, hea]
     · refine Or.inr ?_
-      change (e ⟨k t, hkB t⟩).1 = b
+      change (e ⟨k t, hkB t⟩).val = b
       rw [show (⟨k t, hkB t⟩ : B) = zb from Subtype.ext h, heb]
   · rintro (rfl | hx)
     · exact ⟨h0 ▸ mem_range_self 0, ha⟩
@@ -101,7 +101,7 @@ theorem exists_mem_line_ne {a b : T} {c : Set T} (hc : IsLineWithEnds c a b) (_h
     ∃ p ∈ c, p ≠ a ∧ p ≠ b := by
   obtain ⟨f, f0, f1⟩ := hc
   let m : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
-  refine ⟨(f m).1, (f m).2, ?_, ?_⟩
+  refine ⟨(f m).val, (f m).property, ?_, ?_⟩
   · intro h
     have : f m = f 0 := Subtype.ext (h.trans f0.symm)
     have h2 := congrArg Subtype.val (f.injective this)

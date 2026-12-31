@@ -686,7 +686,7 @@ theorem betheOracle_baseDimension_le_baseCodeLength {m : ℕ}
         (machineBetheOracleCanonicalWord tau A p delta upper E) =
       List.replicate
         (finalBetheFloorScanSemanticState delta
-          (epigraphBase E.center)).row.1 true := by
+          (epigraphBase E.center)).row.val true := by
   rw [machineBetheOracleFloorRow,
     machineBetheOracleFloorScanResult_encode]
   simp [betheFloorScanSemanticResultCode]
@@ -699,7 +699,7 @@ theorem betheOracle_baseDimension_le_baseCodeLength {m : ℕ}
         (machineBetheOracleCanonicalWord tau A p delta upper E) =
       List.replicate
         (finalBetheFloorScanSemanticState delta
-          (epigraphBase E.center)).column.1 true := by
+          (epigraphBase E.center)).column.val true := by
   rw [machineBetheOracleFloorColumn,
     machineBetheOracleFloorScanResult_encode]
   simp [betheFloorScanSemanticResultCode]
@@ -996,7 +996,7 @@ theorem scannedBetheBoundedEpigraphOracle_valid {m : ℕ} (hm : 0 < m)
         (delta.value : ℝ) (upper.value : ℝ))
       (scannedBetheBoundedEpigraphOracle tau A p delta upper) := by
   intro E a hresponse
-  rw [scannedBetheBoundedEpigraphOracle] at hresponse
+  dsimp only [scannedBetheBoundedEpigraphOracle] at hresponse
   split at hresponse <;> rename_i hfloor
   · let state := finalBetheFloorScanSemanticState delta
       (epigraphBase E.center)
@@ -1050,12 +1050,12 @@ theorem scannedBetheBoundedEpigraphOracle_acceptsOnly {m : ℕ}
       (BetheEpigraphOracleAccepted tau A p delta.value upper.value)
       (scannedBetheBoundedEpigraphOracle tau A p delta upper) := by
   intro E hresponse
-  rw [scannedBetheBoundedEpigraphOracle] at hresponse
+  dsimp only [scannedBetheBoundedEpigraphOracle] at hresponse
   split at hresponse <;> rename_i hfloor
   · contradiction
   · split at hresponse <;> rename_i hheight
     · contradiction
-    · rw [directedEpigraphOracle] at hresponse
+    · dsimp only [directedEpigraphOracle] at hresponse
       split at hresponse <;> rename_i hnonlinear
       · contradiction
       · cases hresponse

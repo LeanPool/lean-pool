@@ -210,7 +210,7 @@ theorem vacuumPolarization_existsUnique_of_twoPoint (P : Params) (hm : 0 < P.m) 
     refine h2.congr fun ε => ?_
     rw [onePIFunction_vacuumPolarization]
     rfl
-  refine ⟨fun s => -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.1 : ℂ), hPol, fun Pol' hPol' => ?_⟩
+  refine ⟨fun s => -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.val : ℂ), hPol, fun Pol' hPol' => ?_⟩
   -- uniqueness
   funext ⟨s, hs⟩
   set k : Fin 4 → ℝ := ![(1 - s) / 2, (1 + s) / 2, 0, 0] with hkdef

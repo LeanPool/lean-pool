@@ -52,7 +52,8 @@ quotients by nonzero ideals: the integer ring of a finite extension of ℚ_ℓ. 
 class PadicIntegerRing O (ℓ : outParam ℕ) [Fact ℓ.Prime] [CommRing O] extends Algebra ℤ_[ℓ] O,
   DVR O, CharZero O, Free ℤ_[ℓ] O, Module.Finite ℤ_[ℓ] O, Ring.HasFiniteQuotients O
 
-instance [h : Ring.HasFiniteQuotients O] [NeZero a] : Finite (QuotSpan a) := h.1 (by aesop)
+instance [h : Ring.HasFiniteQuotients O] [NeZero a] : Finite (QuotSpan a) :=
+    h.finiteQuotient (by aesop)
 
 /-- For a finitely supported f from Γ to n × n matrices over O, the O-linear map c ↦ Σ_γ
 f(γ)c(γ) from functions Γ → B^n to B^n. -/
@@ -118,7 +119,7 @@ lemma mem_obeying_cocycleRels [Mul Γ] {ρ : Γ → Matrix n n O} : c ∈ obeyin
   h, c (g * h) = c g + ρ g • c h := by aesop (add simp [obeying, cocycleRels, sub_eq_iff_eq_add'])
 
 lemma relLength_le_of_inj (h : ∀ x ∈ S, f x ∈ S') (h' : ∀ x ∈ S, f x ∈ T' → x ∈ T) : relLength S T ≤
-    relLength S' T' := (length_le_of_surjective _ (factor_surjective (h' _ ·.2))).trans
+    relLength S' T' := (length_le_of_surjective _ (factor_surjective (h' _ ·.property))).trans
     (length_le_of_injective (mapQ _ _ (f.restrict h) le_rfl) (by simp [← ker_eq_bot, ker_mapQ]))
 
 lemma relLength_mono {S' T'} : S ≤ S' → T' ≤ T → relLength S T ≤ relLength S' T' :=
@@ -148,7 +149,7 @@ lemma length_obeying_relationsOn_le (h : Module.Finite O Z) (i : n) :
   Ring.ord_eq_addVal a
 
 lemma addVal_prod (f : m → O) : addVal O (∏ i, f i) = ∑ i, addVal O (f i) := by
-  erw [map_prod (addVal O).1]; rfl'
+  erw [map_prod (addVal O).toMonoidWithZeroHom]; rfl'
 
 /-- For a square matrix M over a discrete valuation ring O and p in O, the kernel of M acting on
 (O/p)^n has O-length at most the valuation of det M, normalised so that a uniformiser has
@@ -171,7 +172,7 @@ lemma length_le_of_detecting_points {n q : m → _} {Z : Submodule O (Γ → B)}
     (h : ∀ z ∈ Z, ∀ i, n i • z (q i) = 0) (h' : ∀ z ∈ Z, (∀ i, z (q i) = 0) → z = 0) :
     length O Z ≤ addVal O (∏ i, n i : ℕ) := by
   grw [Nat.cast_prod, ← det_diagonal, ← length_ker_le_addVal_det]
-  apply length_le_of_injective (.restrict (pi ((e.1 ∘ₗ proj ·) ∘ q)) _) <;>
+  apply length_le_of_injective (.restrict (pi ((e.toLinearMap ∘ₗ proj ·) ∘ q)) _) <;>
     simp_all! [funext_iff, Nat.cast_smul_eq_nsmul, ← e.map_smul, disjoint_def, diagonal]
 
 /-- Let O be a discrete valuation ring and aO^n ⊆ L ⊆ O^n, a ≠ 0. There are a square matrix M
@@ -219,7 +220,7 @@ lemma relLength_le_of_relations t (e : ∀ x ∈ L, p ^ t • x ∈ L') (h : ∀
   | zero => simpa using! e
   | succ t ih =>
     let T := L ⊓ L'.comap (.lsmul _ V p)
-    let := ((isTorsionBy_quotient_iff (L'.submoduleOf T) _).2 (·.2.2)).module
+    let := ((isTorsionBy_quotient_iff (L'.submoduleOf T) _).2 (·.property.2)).module
     let := @Ideal.Quotient.field ℤ_[p] _ _ PadicInt.prime_p.isMaximal_span_singleton
     grw [add_one_mul, relLength_trans (@ih T (by simp_all [T, nsmul_mem, mul_smul, pow_add,
          Nat.cast_smul_eq_nsmul]) fun x l ↦ by simpa [T, sum_smul_mem, l] using h _ (l · |>.2))]
@@ -227,7 +228,7 @@ lemma relLength_le_of_relations t (e : ∀ x ∈ L, p ^ t • x ∈ L') (h : ∀
       (ℤ_[p] ∙ ↑p)), length_eq_rank, natCast_le_toENat, le_rank_iff,
       (mkQ_surjective _).comp_left.exists]
     intro ⟨x, y⟩
-    choose a j n k using h _ (x · |>.2)
+    choose a j n k using h _ (x · |>.property)
     simpa [n] using Fintype.linearIndependent_iff.1
       y (a ·) ((map_sum ..).symm.trans ((ker_mkQ _).ge (mod_cast k))) j
 
@@ -264,7 +265,7 @@ lemma fittingIdeal.triangle {J} [LinearOrder J] {I : Finset J} {v} r :
   → r j • v j ∈ K) → ∃ K ≥ N, ↑I ⊆ v ⁻¹' K ∧ ∀ d ∈ fittingIdeal K, d * I.prod r ∈ fittingIdeal N :=
   I.induction_on_max (by aesop) fun e s _ ih h ↦ (ih (by grind)).imp' (· ⊔ R ∙ v e) (by
     simp_all [Set.subset_def, mem_sup_right]
-    grind [IsConcreteLE.le_iff, → mul_mem_of_smul_mem, le_sup_left])
+    grind [IsMemLE.le_iff_mem_imp_mem, → mul_mem_of_smul_mem, le_sup_left])
 
 variable {O R G n ι : Type} [CommRing O] [DVR O] [CommRing R] [Algebra O R]
   (Φ : (n → O) →ₗ[O] ι → R) (z : G → _) (N : Submodule R (ι → R)) (p : O)

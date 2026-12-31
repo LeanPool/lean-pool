@@ -103,18 +103,18 @@ private theorem covariance_log_profile_le_joint (β : ℝ)
   classical
   let Ix := {w : Site // w ∈ A}
   let Iy := {w : Site // w ∈ B}
-  let wx : Ix → Site := fun z => z.1
-  let wy : Iy → Site := fun z => z.1
+  let wx : Ix → Site := fun z => z.val
+  let wy : Iy → Site := fun z => z.val
   let cx : Ix × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   let cy : Iy × (Fin (d - c) → Fin 4) → ℝ := fun p =>
-    μ p.1.1 * ((4 : ℝ)⁻¹ ^ (d - c))
+    μ p.1.val * ((4 : ℝ)⁻¹ ^ (d - c))
   have hcx : ∀ p, 0 ≤ cx p := by
     intro p
-    exact mul_nonneg (hν0 p.1.1) (by positivity)
+    exact mul_nonneg (hν0 p.1.val) (by positivity)
   have hcy : ∀ p, 0 ≤ cy p := by
     intro p
-    exact mul_nonneg (hμ0 p.1.1) (by positivity)
+    exact mul_nonneg (hμ0 p.1.val) (by positivity)
   have hcxpos : ∃ p, 0 < cx p := by
     rcases hνpos with ⟨w, hw, hwpos⟩
     refine ⟨(⟨w, hw⟩, fun _ => 0), ?_⟩
@@ -525,14 +525,14 @@ private theorem covariance_log_profile_nonneg (β γ : ℝ)
   classical
   let Ix := {w : Site // w ∈ A}
   let Iy := {w : Site // w ∈ B}
-  let wx : Ix → Site := fun z => z.1
-  let wy : Iy → Site := fun z => z.1
+  let wx : Ix → Site := fun z => z.val
+  let wy : Iy → Site := fun z => z.val
   let cx : Ix × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a))
   let cy : Iy × (Fin (d - c) → Fin 4) → ℝ := fun p =>
-    μ p.1.1 * ((4 : ℝ)⁻¹ ^ (d - c))
-  have hcx : ∀ p, 0 ≤ cx p := fun p => mul_nonneg (hν0 p.1.1) (by positivity)
-  have hcy : ∀ p, 0 ≤ cy p := fun p => mul_nonneg (hμ0 p.1.1) (by positivity)
+    μ p.1.val * ((4 : ℝ)⁻¹ ^ (d - c))
+  have hcx : ∀ p, 0 ≤ cx p := fun p => mul_nonneg (hν0 p.1.val) (by positivity)
+  have hcy : ∀ p, 0 ≤ cy p := fun p => mul_nonneg (hμ0 p.1.val) (by positivity)
   have hcxpos : ∃ p, 0 < cx p := by
     rcases hνpos with ⟨w, hw, hwpos⟩
     refine ⟨(⟨w, hw⟩, fun _ => 0), ?_⟩
@@ -792,6 +792,21 @@ private theorem heatStart_mixed_product_log_le_green (ϑ : ℝ) (N : ℕ)
   exact Real.log_le_log (by linarith only [hcollision, hcollisionNonneg])
     (by linarith only [hcollision, hbound])
 
+private theorem exists_pos_heatStart_kernel (m : ℕ) (x : Site) :
+    ∃ w ∈ Polymer.endpoints x m, 0 < srwKernel m (w - x) := by
+  have hsum : ∑ w ∈ Polymer.endpoints x m, srwKernel m (w - x) = 1 :=
+    Polymer.sum_srwKernel_endpoints m x
+  apply (Finset.sum_pos_iff_of_nonneg (fun w _ => Polymer.kernel_nonneg m (w - x))).1
+  simp [hsum]
+
+private theorem even_evenCeil_gap (r s : ℝ) :
+    Even (max (evenCeil r) (evenCeil s) - min (evenCeil r) (evenCeil s)) := by
+  by_cases h : evenCeil r ≤ evenCeil s
+  · simpa [max_eq_right h, min_eq_left h] using Critical2DKPZ.SHF.Moments.even_evenCeil_sub r s
+  · have h' : evenCeil s ≤ evenCeil r := le_of_not_ge h
+    simpa [max_eq_left h', min_eq_right h'] using
+      Critical2DKPZ.SHF.Moments.even_evenCeil_sub s r
+
 /-- Heat-start lattice log masses have a uniform logarithmic spatial covariance bound.
 The logarithms are in `L²` by `Smoothing.memLp_log_profileP2Fun_of_bounded_terminal`;
 the covariance estimate itself uses the defect bound and the mixed-time collision identity. -/
@@ -940,41 +955,16 @@ theorem heatStart_lattice_covariance_le_of (hVD : Smoothing.PropVDBound) (ϑ : �
     exact Polymer.srwKernel_eq_zero_of_not_mem l sy w hw
   have hν0 : ∀ w, 0 ≤ ν w := fun w => Polymer.kernel_nonneg m (w - sx)
   have hμ0 : ∀ w, 0 ≤ μ w := fun w => Polymer.kernel_nonneg l (w - sy)
-  have hνsum : ∑ w ∈ A, ν w = 1 := by
-    dsimp [A, ν]
-    exact Polymer.sum_srwKernel_endpoints m sx
-  have hμsum : ∑ w ∈ Bset, μ w = 1 := by
-    dsimp [Bset, μ]
-    exact Polymer.sum_srwKernel_endpoints l sy
-  have hνpos : ∃ w ∈ A, 0 < ν w := by
-    apply (Finset.sum_pos_iff_of_nonneg (fun w _ => hν0 w)).1
-    simp [hνsum]
-  have hμpos : ∃ w ∈ Bset, 0 < μ w := by
-    apply (Finset.sum_pos_iff_of_nonneg (fun w _ => hμ0 w)).1
-    simp [hμsum]
+  have hνpos : ∃ w ∈ A, 0 < ν w := exists_pos_heatStart_kernel m sx
+  have hμpos : ∃ w ∈ Bset, 0 < μ w := exists_pos_heatStart_kernel l sy
   have hcovNonneg : 0 ≤ covariance (fun ω => Real.log (profX ω))
-      (fun ω => Real.log (profY ω)) disorderLaw := by
-    have hXlog : (fun ω => Real.log (profX ω)) =
-        fun ω => Real.log (profileP2Fun β a b ν (fun _ => 1) ω) := rfl
-    have hYlog : (fun ω => Real.log (profY ω)) =
-        fun ω => Real.log (profileP2Fun β a' b μ (fun _ => 1) ω) := rfl
-    rw [hXlog, hYlog]
-    exact covariance_log_profile_nonneg β β hβpos hβpos a b a' b ν μ A Bset
+      (fun ω => Real.log (profY ω)) disorderLaw :=
+    covariance_log_profile_nonneg β β hβpos hβpos a b a' b ν μ A Bset
       hνA hμB hν0 hμ0 hνpos hμpos
   have hjoint := covariance_log_profile_le_joint β a b a' b ν μ A Bset
     hνA hμB hν0 hμ0 hνpos hμpos
   let gap := max a a' - min a a'
-  have hgapEven : Even gap := by
-    by_cases haa' : a ≤ a'
-    · dsimp [gap]
-      simpa [max_eq_right haa', min_eq_left haa'] using
-        (Critical2DKPZ.SHF.Moments.even_evenCeil_sub
-          ((N : ℝ) * (T - t + δ)) ((N : ℝ) * (T - t + δ')))
-    · have ha'a : a' ≤ a := le_of_not_ge haa'
-      dsimp [gap]
-      simpa [max_eq_left ha'a, min_eq_right ha'a] using
-        (Critical2DKPZ.SHF.Moments.even_evenCeil_sub
-          ((N : ℝ) * (T - t + δ')) ((N : ℝ) * (T - t + δ)))
+  have hgapEven : Even gap := even_evenCeil_gap _ _
   have hdoubleEven : Even (m + l + gap) := Even.add (Even.add hmEven hlEven) hgapEven
   obtain ⟨k, hk⟩ := hdoubleEven
   have hk' : m + l + (max a a' - min a a') = 2 * k := by

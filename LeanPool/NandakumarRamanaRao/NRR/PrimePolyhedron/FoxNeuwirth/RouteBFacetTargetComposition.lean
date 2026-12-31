@@ -146,16 +146,16 @@ theorem lowerFacetTargets_combined_left
       obtain ⟨target, hfixed, hdet⟩ := hC q k
       refine ⟨target, ?_, hdet⟩
       intro i j hi
-      have hi0 : (C.vertex q i).time.1 = 0 := by
-        change (C.vertex q i).time.1 / 2 = 0 at hi
+      have hi0 : (C.vertex q i).time.val = 0 := by
+        change (C.vertex q i).time.val / 2 = 0 at hi
         linarith
       simpa [localVertexMap_combinedAssignment_left] using hfixed i j hi0
   | inr q =>
       refine ⟨facetWitnessTarget hp k, ?_,
         facetWitnessTarget_determinant_ne_zero hp k⟩
       intro i j hi
-      have hnonneg := (D.vertex q i).time.2.1
-      change (1 + (D.vertex q i).time.1) / 2 = 0 at hi
+      have hnonneg := (D.vertex q i).time.property.1
+      change (1 + (D.vertex q i).time.val) / 2 = 0 at hi
       exfalso
       linarith
 
@@ -165,7 +165,7 @@ def UpperFacetTargets
     (a : Assignment hp C) : Prop :=
   ∀ (q : C.Cell) (k : Fin (p + 1)),
     ∃ target : Fin (p + 1) → Fin p → Real,
-      (∀ i j, (C.vertex q i).time.1 = 1 →
+      (∀ i j, (C.vertex q i).time.val = 1 →
         target i j = (localVertexMap hp C a q).value i j) ∧
       facetDeterminant hp (⟨target⟩ : VertexMap p) k ≠ 0
 
@@ -179,8 +179,8 @@ theorem upperFacetTargets_reverse
   obtain ⟨target, hfixed, hdet⟩ := hC q k
   refine ⟨target, ?_, hdet⟩
   intro i j hi
-  have hi0 : (C.vertex q i).time.1 = 0 := by
-    change 1 - (C.vertex q i).time.1 = 1 at hi
+  have hi0 : (C.vertex q i).time.val = 0 := by
+    change 1 - (C.vertex q i).time.val = 1 at hi
     linarith
   simpa [localVertexMap_reverseAssignment] using hfixed i j hi0
 
@@ -213,14 +213,14 @@ theorem frozenFacetTargets_combined
       have hh := (isFrozenParameter_localParameter_iff hp
         (combinedCells C D) (Sum.inl q) i j).1 hfrozen
       rcases hh with hlower | hupper
-      · have hi0 : (C.vertex q i).time.1 = 0 := by
-          change (C.vertex q i).time.1 / 2 = 0 at hlower
+      · have hi0 : (C.vertex q i).time.val = 0 := by
+          change (C.vertex q i).time.val / 2 = 0 at hlower
           linarith
         change target i j =
           a (RelativeGenericity.localParameter hp C q i j)
         exact hfixed i j hi0
-      · have hle := (C.vertex q i).time.2.2
-        change (C.vertex q i).time.1 / 2 = 1 at hupper
+      · have hle := (C.vertex q i).time.property.2
+        change (C.vertex q i).time.val / 2 = 1 at hupper
         exfalso
         linarith
   | inr q =>
@@ -230,12 +230,12 @@ theorem frozenFacetTargets_combined
       have hh := (isFrozenParameter_localParameter_iff hp
         (combinedCells C D) (Sum.inr q) i j).1 hfrozen
       rcases hh with hlower | hupper
-      · have hge := (D.vertex q i).time.2.1
-        change (1 + (D.vertex q i).time.1) / 2 = 0 at hlower
+      · have hge := (D.vertex q i).time.property.1
+        change (1 + (D.vertex q i).time.val) / 2 = 0 at hlower
         exfalso
         linarith
-      · have hi1 : (D.vertex q i).time.1 = 1 := by
-          change (1 + (D.vertex q i).time.1) / 2 = 1 at hupper
+      · have hi1 : (D.vertex q i).time.val = 1 := by
+          change (1 + (D.vertex q i).time.val) / 2 = 1 at hupper
           linarith
         change target i j =
           b (RelativeGenericity.localParameter hp D q i j)

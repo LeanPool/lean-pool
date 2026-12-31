@@ -184,7 +184,7 @@ theorem completelyRegularSpace [CompletelyRegularSpace X] :
       have h1 : 1 ≤ (p.2.val - t) / (p.2.val - a) := (one_le_div hpos).mpr (by linarith)
       rw [min_eq_left h1, max_eq_right zero_le_one]
     let F : X × ConeHeight → unitInterval := fun q ↦ max (f q) (g q.2.val)
-    have hF : Continuous F := hf.max (hg.comp (continuous_subtype_val.comp continuous_snd))
+    have hF : Continuous F := hf.max (hg.comp (continuous_subtypeVal.comp continuous_snd))
     have hF1 : ∀ q : X × ConeHeight, q.2.val < a → F q = 1 := by
       intro q hq
       change max (f q) (g q.2.val) = 1
@@ -243,7 +243,7 @@ theorem t25Space [T25Space X] : T25Space (UniformCone X) := by
       let δ := min p.2.val q.2.val / 2
       have hδ : 0 < δ := half_pos (lt_min p.2.property.1 q.2.property.1)
       have hc : Continuous (fun r : X × ConeHeight ↦ r.2.val) :=
-        continuous_subtype_val.comp continuous_snd
+        continuous_subtypeVal.comp continuous_snd
       let U' := U ∩ {r : X × ConeHeight | δ < r.2.val}
       let V' := V ∩ {r : X × ConeHeight | δ < r.2.val}
       have hU' : U' ∈ 𝓝 p := inter_mem hU
@@ -312,14 +312,14 @@ theorem functionallyHausdorffSpace [FunctionallyHausdorffSpace X] :
           rw [min_eq_left h1, max_eq_right zero_le_one]
         let F : X × ConeHeight → unitInterval := fun r ↦ max (φ r.1) (g r.2.val)
         have hF : Continuous F := (φ.continuous.comp continuous_fst).max
-          (hg.comp (continuous_subtype_val.comp continuous_snd))
+          (hg.comp (continuous_subtypeVal.comp continuous_snd))
         have hF1 : ∀ r : X × ConeHeight, r.2.val < a → F r = 1 := by
           intro r hr
           change max (φ r.1) (g r.2.val) = 1
           rw [hg1 r.2.val hr.le]
           exact max_eq_right (unitInterval.le_one _)
         refine ⟨⟨fun u ↦ (extendOne F u : ℝ),
-          continuous_subtype_val.comp (continuous_extendOne hF ha hF1)⟩, ?_⟩
+          continuous_subtypeVal.comp (continuous_extendOne hF ha hF1)⟩, ?_⟩
         change (max (φ p.1) (g p.2.val) : unitInterval).val ≠
           (max (φ q.1) (g q.2.val) : unitInterval).val
         have hqp_h : q.2.val = p.2.val := hh.symm
@@ -335,7 +335,7 @@ private def radialTo (p : X × ConeHeight) : Path apex (of p) where
     (mul_le_mul_of_nonneg_right t.property.2 p.2.property.1.le).trans
       ((one_mul _).le.trans p.2.property.2)⟩
   continuous_toFun := (continuous_radial p.1).comp
-    ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+    ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
   source' := by simp [radial]
   target' := by simp [radial, p.2.property.1]
 
@@ -389,8 +389,8 @@ theorem exists_injective_path_height_le (z w : UniformCone X) (hzw : z ≠ w) :
                   (mul_nonneg t.property.1 q.2.property.1.le),
                 by nlinarith [t.property.1, t.property.2, p.2.property.2, q.2.property.2]⟩
             continuous_toFun := (continuous_radial p.1).comp
-              ((((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-                (continuous_subtype_val.mul continuous_const)).subtype_mk _)
+              ((((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+                (continuous_subtypeVal.mul continuous_const)).subtype_mk _)
             source' := by simp [radial, p.2.property.1]
             target' := by simp [radial, q.2.property.1, hpx] }
         refine ⟨γ, ?_, ?_⟩
@@ -506,7 +506,7 @@ theorem locallyArcConnectedSpace [LocallyArcConnectedSpace X] :
     have htW : t.val ∈ W := by rwa [← hWU] at ht
     obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hWo t.val htW
     let V : Set ConeHeight := {s | s.val ∈ Ioo (t.val - δ) (t.val + δ)}
-    have hVo : IsOpen V := isOpen_Ioo.preimage continuous_subtype_val
+    have hVo : IsOpen V := isOpen_Ioo.preimage continuous_subtypeVal
     have htV : t ∈ V := ⟨by linarith, by linarith⟩
     have hVU : V ⊆ U := by
       intro s hs
@@ -552,8 +552,8 @@ theorem locallyArcConnectedSpace [LocallyArcConnectedSpace X] :
           exact lt_of_le_of_lt hle hmax
         refine ⟨⟨⟨fun u ↦ ⟨⟨(1 - u.val) * a.val.val + u.val * b.val.val,
             ⟨hpos u, hle1 u⟩⟩, ⟨hlo u, hhi u⟩⟩,
-          ((((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-            (continuous_subtype_val.mul continuous_const)).subtype_mk _).subtype_mk _⟩,
+          ((((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+            (continuous_subtypeVal.mul continuous_const)).subtype_mk _).subtype_mk _⟩,
           by ext; simp, by ext; simp⟩⟩
       exact arcConnectedSpace_of_t2_pathPreconnected
     exact ⟨V, hVo, htV, hVU, hVarc⟩
@@ -575,7 +575,7 @@ theorem locallyArcConnectedSpace [LocallyArcConnectedSpace X] :
       hab (Subtype.ext (congrArg (fun x : V ↦ of x.val) h))
     obtain ⟨γ, hγ⟩ := hVarc.exists_injective_path ⟨pa, hpa⟩ ⟨pb, hpb⟩ hne
     refine ⟨⟨⟨fun t ↦ ⟨of (γ t).val, mem_image_of_mem of (γ t).property⟩,
-        (continuous_of.comp continuous_subtype_val).comp γ.continuous |>.subtype_mk _⟩,
+        (continuous_of.comp continuous_subtypeVal).comp γ.continuous |>.subtype_mk _⟩,
       Subtype.ext (congrArg (fun x : V ↦ of x.val) γ.source),
       Subtype.ext (congrArg (fun x : V ↦ of x.val) γ.target)⟩, ?_⟩
     intro s t hst

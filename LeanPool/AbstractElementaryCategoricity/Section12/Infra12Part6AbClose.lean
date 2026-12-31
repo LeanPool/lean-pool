@@ -82,7 +82,7 @@ theorem infra_12_6_ab_close {J Jstar : Type u} [LinearOrder J] [LinearOrder Jsta
     fun x hx => hx.2, ?_, ?_⟩
   · refine le_trans ?_ hSc
     refine Cardinal.mk_le_of_injective (f := fun x : {x | incl x ∈ Sst ∧ x ∉ V} =>
-      (⟨incl x.1, x.2.1⟩ : Sst)) ?_
+      (⟨incl x.val, x.property.1⟩ : Sst)) ?_
     intro a b hab
     exact Subtype.ext (incl.injective (congrArg Subtype.val hab))
   · intro ι hι p hp ρ hρ q hq

@@ -86,10 +86,10 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
       Nat.min_eq_left hprev, OCData.eps, hDα, hDq, hDΛ, hDζ] using hscl.2
   rw [← hlev] at key
   obtain ⟨hρ, hcell, hlam⟩ := key
-  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.1 :=
-    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.1 (hroot v)).1
-  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.1 ≤ 2 :=
-    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.1 (hroot v)).2
+  have hres : ∀ v : CompIn Gw.comps, 0 ≤ compReserve kW v.val :=
+    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.val (hroot v)).1
+  have hres2 : ∀ v : CompIn Gw.comps, compReserve kW v.val ≤ 2 :=
+    fun v => (QuietEntrance.qe_compReserve_bounds kW hG0 v.val (hroot v)).2
   have hlen : ∀ v u γ, 1 ≤ (Gw.fam.identity v u γ).record.birthExcess →
       (Gw.fam.identity v u γ).record.length ≤ D.eps Gw.level := by
     intro v u γ _
@@ -106,11 +106,11 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
   have hinv0 := hinv
   obtain ⟨hnat, -, -, -, hpar, hcert, -, -⟩ := hinv
   have hπ : ∀ v : CompIn Gw.comps, 0 < Gw.mass lawW v :=
-    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.1
+    fun v => Construction.Preservation.Buffer.birth_compMass_pos hqD hΛD lawW v.val
   have hεpos : 0 ≤ D.eps (Gw.level - 1) :=
     le_of_lt (Construction.Stream.ocEpsilon_pos (q := D.q) (Λ := D.Λ) (by omega))
   have hex : ∀ (k : ℤ) (hk : Odd k), ∃ Cc : ℕ → ℕ → LiftCoeff (CompIn Gw.comps)
-      (fun v => ScalarH v.1.root),
+      (fun v => ScalarH v.val.root),
       IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
         sXT sZT (D.slotStart M k / D.cellScaleSq M)
@@ -122,11 +122,11 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
       ((cr * liftLength D Gw.level) / D.eps (Gw.level - 1)) (div_nonneg hρ.le hεpos)
       (fun _ => 1) (Or.inl rfl)
     simp only [one_pow, div_one] at hsrc'
-    have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.1 →
+    have hz : ∀ v u (d : Finset.Icc 2 A.Dt), A.Dt < d.val →
         (familyLiftData D Gw.level k (nativeChain Gw.level k) (cr * liftLength D Gw.level)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩))).edge v u d = [] := by
       intro v u d hd
-      exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.2).2 hd)
+      exact False.elim (Nat.not_lt_of_ge (Finset.mem_Icc.mp d.property).2 hd)
     have hset := hmain ScalarH D hDα hDq hDΛ hDζ hseq
       (by rw [hDα, hDq, hDΛ, hDζ]; exact hbandD) A.Dt j₀ (M + A.Jw) A.bw Gw kW hbw hcert hpar
       hnat (by omega) (by omega) (by omega) hdepth hres hres2 ⟨k, hk⟩ (cr * liftLength D Gw.level)
@@ -139,7 +139,7 @@ theorem terminalLiftSeq : TerminalLiftSeqStatement := by
     rw [e1, e2] at hamb
     rw [← hlev]
     exact ⟨Cc, hamb⟩
-  have hdef : ∃ C0 : ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root), True := by
+  have hdef : ∃ C0 : ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root), True := by
     obtain ⟨C, -⟩ := hex 1 odd_one
     exact ⟨C, trivial⟩
   classical

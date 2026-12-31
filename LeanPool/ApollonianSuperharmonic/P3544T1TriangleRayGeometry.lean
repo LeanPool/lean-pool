@@ -1422,8 +1422,8 @@ private theorem hOeqH :
         exact ⟨fun hy => ⟨y.property, hy⟩, And.right⟩
       have hcompopen : IsOpen ((Subtype.val ⁻¹' P3544T1RayParity p : Set H)ᶜ) := by
         rw [hcomp]
-        exact hHminusOopen.preimage continuous_subtype_val
-      exact ⟨⟨hcompopen⟩, hOpenO.preimage continuous_subtype_val⟩
+        exact hHminusOopen.preimage continuous_subtypeVal
+      exact ⟨⟨hcompopen⟩, hOpenO.preimage continuous_subtypeVal⟩
     let : PathConnectedSpace H := (isPathConnected_iff_pathConnectedSpace.mp hSpath)
     obtain ⟨r, hr, hnear, _⟩ := hvertex (0 : Fin 3)
     obtain ⟨y, hy⟩ := hnear.nonempty

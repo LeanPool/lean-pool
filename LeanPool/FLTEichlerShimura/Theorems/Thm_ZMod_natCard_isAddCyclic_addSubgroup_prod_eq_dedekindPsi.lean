@@ -231,9 +231,9 @@ variable (N : ℕ) [NeZero N]
 
 def unimodularRowToCyclicAddSubgroup (v : UnimodularRow (ZMod N)) :
     {H : AddSubgroup (ZMod N × ZMod N) // IsAddCyclic H ∧ Nat.card H = N} :=
-  ⟨AddSubgroup.zmultiples v.1,
-    (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq _).mpr ⟨v.1, rfl⟩,
-    by rw [Nat.card_zmultiples, IsUnimodularRow.addOrderOf_eq N v.2]⟩
+  ⟨AddSubgroup.zmultiples v.val,
+    (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq _).mpr ⟨v.val, rfl⟩,
+    by rw [Nat.card_zmultiples, IsUnimodularRow.addOrderOf_eq N v.property]⟩
 
 def projectiveLineToCyclicAddSubgroup :
     ProjectiveLine (ZMod N) → {H : AddSubgroup (ZMod N × ZMod N) // IsAddCyclic H ∧ Nat.card H = N}
@@ -241,8 +241,8 @@ def projectiveLineToCyclicAddSubgroup :
   Quotient.lift (unimodularRowToCyclicAddSubgroup N) <| by
     rintro v w ⟨u, h1, h2⟩
     refine Subtype.ext ?_
-    change AddSubgroup.zmultiples v.1 = AddSubgroup.zmultiples w.1
-    have hw : w.1 = (((u : ZMod N) * v.1.1, (u : ZMod N) * v.1.2) : ZMod N × ZMod N) := by
+    change AddSubgroup.zmultiples v.val = AddSubgroup.zmultiples w.val
+    have hw : w.val = (((u : ZMod N) * v.val.1, (u : ZMod N) * v.val.2) : ZMod N × ZMod N) := by
       rw [h1, h2]
     rw [hw, zmultiples_unit_mul]
 
@@ -251,22 +251,22 @@ theorem projectiveLineToCyclicAddSubgroup_injective :
   intro q₁ q₂
   refine Quotient.inductionOn₂ q₁ q₂ ?_
   intro v w hvw
-  have hsub : AddSubgroup.zmultiples v.1 = AddSubgroup.zmultiples w.1 :=
+  have hsub : AddSubgroup.zmultiples v.val = AddSubgroup.zmultiples w.val :=
     congrArg Subtype.val hvw
   obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.mp
-    (hsub ▸ AddSubgroup.mem_zmultiples w.1)
+    (hsub ▸ AddSubgroup.mem_zmultiples w.val)
   obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.mp
-    (hsub.symm ▸ AddSubgroup.mem_zmultiples v.1)
-  have hk1 : ((k : ZMod N)) * v.1.1 = w.1.1 := by
+    (hsub.symm ▸ AddSubgroup.mem_zmultiples v.val)
+  have hk1 : ((k : ZMod N)) * v.val.1 = w.val.1 := by
     have h := congrArg Prod.fst hk; rwa [zsmul_pair_fst, zsmul_eq_mul] at h
-  have hk2 : ((k : ZMod N)) * v.1.2 = w.1.2 := by
+  have hk2 : ((k : ZMod N)) * v.val.2 = w.val.2 := by
     have h := congrArg Prod.snd hk; rwa [zsmul_pair_snd, zsmul_eq_mul] at h
-  have hm1 : ((m : ZMod N)) * w.1.1 = v.1.1 := by
+  have hm1 : ((m : ZMod N)) * w.val.1 = v.val.1 := by
     have h := congrArg Prod.fst hm; rwa [zsmul_pair_fst, zsmul_eq_mul] at h
-  have hm2 : ((m : ZMod N)) * w.1.2 = v.1.2 := by
+  have hm2 : ((m : ZMod N)) * w.val.2 = v.val.2 := by
     have h := congrArg Prod.snd hm; rwa [zsmul_pair_snd, zsmul_eq_mul] at h
   have hmk : ((m : ZMod N)) * ((k : ZMod N)) = 1 := by
-    refine eq_of_mul_unimodularRow_eq N v.2 ?_ ?_
+    refine eq_of_mul_unimodularRow_eq N v.property ?_ ?_
     · rw [mul_assoc, hk1, hm1, one_mul]
     · rw [mul_assoc, hk2, hm2, one_mul]
   refine Quotient.sound ⟨⟨(k : ZMod N), (m : ZMod N), by rw [mul_comm]; exact hmk, hmk⟩, ?_, ?_⟩

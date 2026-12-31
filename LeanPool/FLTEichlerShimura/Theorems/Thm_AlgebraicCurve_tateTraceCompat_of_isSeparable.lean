@@ -26,6 +26,7 @@ import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
@@ -191,7 +192,7 @@ theorem kw_ffgc_isIntegral_adicCompletionIntegers_of_algebraic
   have hr : (0 : ℝ) < ((W.ramificationIndex F : ℝ))⁻¹ :=
     inv_pos.mpr (Nat.cast_pos.mpr (W.ramificationIndex_pos (F := F)))
   have hxn : ‖(x : W.adicCompletion)‖ ≤ 1 :=
-    (Valued.toNormedField.norm_le_one_iff).mpr x.2
+    (Valued.toNormedField.norm_le_one_iff).mpr x.property
   have hsn : spectralNorm (W.restrict F).adicCompletion W.adicCompletion
         (x : W.adicCompletion)
       = ‖(x : W.adicCompletion)‖ ^ ((W.ramificationIndex F : ℝ))⁻¹ :=
@@ -293,7 +294,7 @@ private def _root_.AlgebraicCurve.Place.uniformizerSubring : v.toValuationSubrin
 
 private theorem _root_.AlgebraicCurve.Place.uniformizer_mem :
     v.uniformizer ∈ v.toValuationSubring :=
-  v.uniformizerSubring.2
+  v.uniformizerSubring.property
 
 end Place
 end AlgebraicCurve
@@ -385,7 +386,7 @@ theorem mem_poleWindowKSubmod_iff (πh : u.adicCompletionIntegers) (M : ℕ)
 
 theorem adicIntegersKSubmod_le_poleWindowKSubmod (πh : u.adicCompletionIntegers) (M : ℕ) :
     adicIntegersKSubmod u ≤ poleWindowKSubmod u πh M :=
-  fun _ hx => mul_mem (pow_mem πh.2 M) hx
+  fun _ hx => mul_mem (pow_mem πh.property M) hx
 
 theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducible πh)
     (fh : u.adicCompletion) :
@@ -410,7 +411,7 @@ theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducib
     simp only [map_mul, map_pow] at this
     exact this
   rw [← hπheqK, mul_assoc, hbfh]
-  exact mul_mem (Subtype.coe_prop _) a.2
+  exact mul_mem (Subtype.coe_prop _) a.property
 
 variable (K L) in
 def KwF4gRRTatePoleWindowFinite : Prop :=
@@ -477,7 +478,7 @@ scoped instance kwF4R1V410a_subsingletonHeightOneSpectrumDVR
     Subsingleton (HeightOneSpectrum O) :=
   ⟨fun a b => IsDedekindDomain.HeightOneSpectrum.ext
     (((IsDiscreteValuationRing.iff_pid_with_one_nonzero_prime O).mp
-      inferInstance).2.unique ⟨a.3, a.2⟩ ⟨b.3, b.2⟩)⟩
+      inferInstance).2.unique ⟨a.ne_bot, a.isPrime⟩ ⟨b.ne_bot, b.isPrime⟩)⟩
 
 section Bridge
 
@@ -524,14 +525,14 @@ theorem kwF4R1V410a_exists_sub_mem_completionIdeal_pow (n : ℕ) (y : O_W) :
             Valuation.map_add _ _ _
         _ ≤ (1 : ℤᵐ⁰) := max_le
             (hz.trans (by rw [← WithZero.exp_zero]; exact WithZero.exp_le_exp.mpr (by omega)))
-            y.2
+            y.property
     rwa [valuedAdicCompletion_eq_valuation'] at hzhat
   have hz_mem : z ∈ (O_w : ValuationSubring F) := by
     obtain ⟨r, hr⟩ := mem_integers_of_valuation_le_one F z
       (fun v' => by
         obtain rfl : v' = w.heightOneSpectrum := Subsingleton.elim _ _
         exact hz_val_le)
-    exact hr ▸ r.2
+    exact hr ▸ r.property
   refine ⟨⟨z, hz_mem⟩, ?_⟩
   rw [adicCompletion.mem_completionIdeal_pow, ← WithZero.exp_eq_coe_ofAdd]
   have hsub : (y - algebraMap (O_w) (O_W) ⟨z, hz_mem⟩ : O_W).val
@@ -589,7 +590,7 @@ theorem coe_smul_K (c : K) (x : u.adicCompletionIntegers) :
 
 def poleWindowShift (πh : u.adicCompletionIntegers) (M : ℕ) :
     poleWindowKSubmod u πh M →ₗ[K] u.adicCompletionIntegers where
-  toFun x := ⟨(πh : u.adicCompletion) ^ M * (x : u.adicCompletion), x.2⟩
+  toFun x := ⟨(πh : u.adicCompletion) ^ M * (x : u.adicCompletion), x.property⟩
   map_add' x y := by apply Subtype.ext; push_cast; ring
   map_smul' c x := by
     apply Subtype.ext
@@ -620,7 +621,7 @@ theorem poleWindowShift_surjective (πh : u.adicCompletionIntegers) (hπh : Irre
     refine pow_ne_zero M ?_
     intro hz; exact hπh.ne_zero (Subtype.ext hz)
   refine ⟨⟨(y : u.adicCompletion) / (πh : u.adicCompletion) ^ M, ?_⟩, ?_⟩
-  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.2
+  · rw [mem_poleWindowKSubmod_iff, mul_div_cancel₀ _ hπhM0]; exact y.property
   · apply Subtype.ext
     change (πh : u.adicCompletion) ^ M * ((y : u.adicCompletion) / (πh : u.adicCompletion) ^ M)
         = (y : u.adicCompletion)
@@ -651,7 +652,7 @@ theorem poleWindowShift_image_integers (πh : u.adicCompletionIntegers) (M : ℕ
     apply Subtype.ext; push_cast; rfl
   · rintro ⟨x, rfl⟩
     refine ⟨⟨(x : u.adicCompletion),
-      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.2⟩, x.2, ?_⟩
+      adicIntegersKSubmod_le_poleWindowKSubmod u πh M x.property⟩, x.property, ?_⟩
     apply Subtype.ext; push_cast; rfl
 
 variable (K L) in
@@ -707,7 +708,7 @@ theorem tateCommRestrict_single_term
       = tateProj u (gh * (fh * (a : u.adicCompletion)
           - tateProj u (fh * (a : u.adicCompletion)))) := by
   have haInt : (a : u.adicCompletion) ∈ u.adicCompletionIntegers :=
-    (range_tateProj u ▸ a.2 : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
+    (range_tateProj u ▸ a.property : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
   have hcomm : lmulK u fh ∘ₗ lmulK u gh = lmulK u gh ∘ₗ lmulK u fh := by
     refine LinearMap.ext fun x => ?_; change fh * (gh * x) = gh * (fh * x); ring
   rw [tateCommRestrict_apply, tateComm_eq_of_commute hcomm]
@@ -841,7 +842,7 @@ theorem tateCommRestrict_diff
       = (tateProj u - pA') (gh * fh * (a : u.adicCompletion))
         - gh * (tateProj u - pA') (fh * (a : u.adicCompletion)) := by
   have haO : (a : u.adicCompletion) ∈ u.adicCompletionIntegers :=
-    (range_tateProj u ▸ a.2 : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
+    (range_tateProj u ▸ a.property : (a : u.adicCompletion) ∈ adicIntegersKSubmod u)
   have hmemO_of_rangeP : ∀ {x : u.adicCompletion},
       x ∈ LinearMap.range (tateProj u) → x ∈ u.adicCompletionIntegers := fun {x} hx =>
     (range_tateProj u ▸ hx : x ∈ adicIntegersKSubmod u)
@@ -1117,16 +1118,15 @@ theorem span_irreducible_eq_completionIdeal_pow_one
 def quotientEquivKAlg (n : ℕ) :
     (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n)
       ≃ₐ[K] (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n) :=
-  { kwF4R1V410a_quotientEquiv u n with
-    commutes' := fun k => by
-      change kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
-      rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
-          (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
-        Ideal.Quotient.algebraMap_eq, kwF4R1V410a_quotientEquiv_mk,
-        IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
-          (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
-        Ideal.Quotient.algebraMap_eq,
-        IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers] }
+  .ofCommutes (kwF4R1V410a_quotientEquiv u n) fun k => by
+    change kwF4R1V410a_quotientEquiv u n (algebraMap K _ k) = algebraMap K _ k
+    rw [IsScalarTower.algebraMap_apply K u.toValuationSubring
+        (u.toValuationSubring ⧸ (IsLocalRing.maximalIdeal u.toValuationSubring) ^ n),
+      Ideal.Quotient.algebraMap_eq, kwF4R1V410a_quotientEquiv_mk,
+      IsScalarTower.algebraMap_apply K u.adicCompletionIntegers
+        (u.adicCompletionIntegers ⧸ (u.heightOneSpectrum.completionIdeal L) ^ n),
+      Ideal.Quotient.algebraMap_eq,
+      IsScalarTower.algebraMap_apply K u.toValuationSubring u.adicCompletionIntegers]
 
 def quotSpanIrreducibleEquivResidueField (πh : u.adicCompletionIntegers) (hπh : Irreducible πh) :
     (u.adicCompletionIntegers ⧸ (Ideal.span {πh} : Ideal u.adicCompletionIntegers))
@@ -1356,7 +1356,7 @@ theorem finiteDimensional_principalPart_pA'_range
   · simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
       Submodule.subtype_apply]
     refine sub_mem ?_ ?_
-    · exact lmul_adicIntegers_subset_poleWindow u fh πh M hfhM ⟨a, a.2, rfl⟩
+    · exact lmul_adicIntegers_subset_poleWindow u fh πh M hfhM ⟨a, a.property, rfl⟩
     · refine adicIntegersKSubmod_le_poleWindowKSubmod u πh M ?_
       have heq : LinearMap.range pA' = adicIntegersKSubmod u := by
         rw [← h.range_eq, range_tateProj u]
@@ -1389,7 +1389,7 @@ theorem kwF4gRRTate_commFiniteGen :
   obtain ⟨a, rfl⟩ := hyR
   have heq : LinearMap.range pA' = adicIntegersKSubmod u := by
     rw [← h.range_eq, range_tateProj u]
-  have haO : (a : u.adicCompletion) ∈ adicIntegersKSubmod u := heq.le a.2
+  have haO : (a : u.adicCompletion) ∈ adicIntegersKSubmod u := heq.le a.property
   set aO : adicIntegersKSubmod u := ⟨(a : u.adicCompletion), haO⟩
   have hcomm : lmulK u fh ∘ₗ lmulK u gh = lmulK u gh ∘ₗ lmulK u fh := by
     refine LinearMap.ext fun y' => ?_; change fh * (gh * y') = gh * (fh * y'); ring
@@ -1473,10 +1473,10 @@ theorem finrankTrace_conj (e : M ≃ₗ[K] N) (φ : M →ₗ[K] M)
     finrankTrace (e.conj φ) = finrankTrace φ := by
   have hgf : ((e : M →ₗ[K] N) ∘ₗ φ) ∘ₗ (e.symm : N →ₗ[K] M) = e.conj φ := by
     apply LinearMap.ext; intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.conj_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.conj_apply]
   have hfg : (e.symm : N →ₗ[K] M) ∘ₗ ((e : M →ₗ[K] N) ∘ₗ φ) = φ := by
     apply LinearMap.ext; intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   have : FiniteDimensional K
       (LinearMap.range (((e : M →ₗ[K] N) ∘ₗ φ) ∘ₗ (e.symm : N →ₗ[K] M))) := by
     rw [hgf, range_conj_eq_map]
@@ -1531,7 +1531,7 @@ theorem finiteDimensional_range_alphaMap (c : u.adicCompletion) :
     · rintro x ⟨y, hy, rfl⟩
       obtain ⟨a, rfl⟩ := hy
       refine ⟨c * (a : u.adicCompletion), ⟨(a : u.adicCompletion), ?_, rfl⟩, ?_⟩
-      · exact (range_tateProj u) ▸ a.2
+      · exact (range_tateProj u) ▸ a.property
       · rfl
     · rintro x ⟨y, ⟨av, hav, rfl⟩, rfl⟩
       refine ⟨alphaMap u c ⟨av, (range_tateProj u).symm ▸ hav⟩, ⟨_, rfl⟩, ?_⟩
@@ -1632,7 +1632,7 @@ theorem kwF4gRRTate_projectorIndep : KwF4gRRTateProjectorIndep K L := by
     have hΨv : (Ψ a : u.adicCompletion) = tateComm pA' (lmulK u fh) (lmulK u gh)
         (a : u.adicCompletion) := by
       change ((e.conj Ψ') a : u.adicCompletion) = _
-      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       have he_coe : ∀ (x : LinearMap.range pA'), ((e x : LinearMap.range (tateProj u)) :
           u.adicCompletion) = (x : u.adicCompletion) := fun x => rfl
       have hesymm_coe : ∀ (x : LinearMap.range (tateProj u)),
@@ -2042,7 +2042,7 @@ theorem tateCommDual_conj (e : M ≃ₗ[K] N) (pA φ ψ : M →ₗ[K] M) :
     e.conj (tateCommDual pA φ ψ) = tateCommDual (e.conj pA) (e.conj φ) (e.conj ψ) := by
   apply LinearMap.ext; intro x
   simp only [LinearEquiv.conj_apply, tateCommDual_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, map_sub, LinearEquiv.symm_apply_apply]
+    LinearEquiv.coe_toLinearMap, map_sub, LinearEquiv.symm_apply_apply]
 
 end ConjNaturality
 
@@ -2283,7 +2283,7 @@ def integralProdProj : w.adicCompletion →ₗ[K] w.adicCompletion :=
 theorem integralProdProj_idem (y : w.adicCompletion) :
     integralProdProj w D (integralProdProj w D y) = integralProdProj w D y := by
   unfold integralProdProj
-  simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rw [prodTateProj_idem]
 
@@ -2298,7 +2298,7 @@ theorem range_integralProdProj :
       have hipp : integralProdProj w D z
           = D.basis.equivFun.symm (prodTateProj (w.restrict E) _ (D.basis.equivFun z)) := by
         unfold integralProdProj
-        simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+        simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
           LinearEquiv.symm_symm, integralBasisEquivFunK, LinearEquiv.restrictScalars_apply,
           LinearEquiv.restrictScalars_symm_apply]
       rw [hipp, ← Module.Basis.equivFun_apply, LinearEquiv.apply_symm_apply,
@@ -2309,7 +2309,7 @@ theorem range_integralProdProj :
     refine ⟨y, ?_⟩
     have hrepr := (D.mem_integers_iff y).mp ((mem_adicIntegersKSubmod_iff w y).mp hy)
     unfold integralProdProj
-    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_symm]
     rw [show prodTateProj (w.restrict E) _ ((integralBasisEquivFunK w D) y)
       = (integralBasisEquivFunK w D) y from ?_]
@@ -2341,7 +2341,7 @@ theorem integralBasisEquivFunK_conj_lmulK_algebraMap (w : Place K F) [FiniteDime
               (algebraMap F w.adicCompletion g))) := by
   apply LinearMap.ext; intro x; funext i
   rw [matMulLin_apply, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap]
   change D.basis.equivFun (algebraMap F w.adicCompletion g * (D.basis.equivFun.symm x)) i
     = ∑ j, (LinearMap.toMatrix D.basis D.basis
         (Algebra.lmul (w.restrict E).adicCompletion w.adicCompletion
@@ -2362,7 +2362,7 @@ theorem integralBasisEquivFunK_conj_lmulK_scalar (w : Place K F) [FiniteDimensio
       = scalarLin (w.restrict E) (algebraMap E (w.restrict E).adicCompletion e) := by
   apply LinearMap.ext; intro x; funext i
   rw [scalarLin_apply, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap]
   change D.basis.equivFun (algebraMap F w.adicCompletion (algebraMap E F e)
       * (D.basis.equivFun.symm x)) i
     = algebraMap E (w.restrict E).adicCompletion e * x i
@@ -2421,7 +2421,7 @@ theorem kwF4gRRTate_blockSum_of_integralBasisCompat
   have hPconj : eD.conj pI = P := by
     apply LinearMap.ext; intro x
     simp only [heD, hpI, integralProdProj, hP, LinearEquiv.conj_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.symm_symm, LinearEquiv.apply_symm_apply]
+      LinearEquiv.coe_toLinearMap, LinearEquiv.symm_symm, LinearEquiv.apply_symm_apply]
     rfl
   have hTCDconj : eD.conj (tateCommDual pI (lmulK w (algebraMap F W₀ g)) (lmulK w ghF))
       = tateCommDual P (matMulLin (w.restrict E) M') (scalarLin (w.restrict E) πv) := by
@@ -2577,7 +2577,7 @@ def integralBasisDataOf : IntegralBasisData (E := E) w := by
   · intro i
     rw [show c'' i = c' (e.symm i) from Module.Basis.reindex_apply c' e i,
       Module.Basis.localizationLocalization_apply]
-    exact (c (e.symm i)).2
+    exact (c (e.symm i)).property
   · intro y
     constructor
     · intro hy i
@@ -2585,7 +2585,7 @@ def integralBasisDataOf : IntegralBasisData (E := E) w := by
           algebraMap w.adicCompletionIntegers w.adicCompletion z = y := ⟨⟨y, hy⟩, rfl⟩
       rw [← hz, Module.Basis.repr_reindex_apply,
         Module.Basis.localizationLocalization_repr_algebraMap]
-      exact (c.repr z (e.symm i)).2
+      exact (c.repr z (e.symm i)).property
     · intro hrepr
       have hsum : y = ∑ i, c''.repr y i • c'' i := (c''.sum_repr y).symm
       rw [hsum]
@@ -2593,7 +2593,7 @@ def integralBasisDataOf : IntegralBasisData (E := E) w := by
       have hci : c'' i ∈ w.adicCompletionIntegers := by
         rw [show c'' i = c' (e.symm i) from Module.Basis.reindex_apply c' e i,
           Module.Basis.localizationLocalization_apply]
-        exact (c (e.symm i)).2
+        exact (c (e.symm i)).property
       rw [show c''.repr y i • c'' i
         = algebraMap (w.restrict E).adicCompletion w.adicCompletion (c''.repr y i) * c'' i
         from Algebra.smul_def _ _]
@@ -2601,7 +2601,7 @@ def integralBasisDataOf : IntegralBasisData (E := E) w := by
       obtain ⟨a, ha⟩ : ∃ a : (w.restrict E).adicCompletionIntegers,
           (a : (w.restrict E).adicCompletion) = c''.repr y i := ⟨⟨_, hrepr i⟩, rfl⟩
       rw [← ha]
-      exact (algebraMap (w.restrict E).adicCompletionIntegers w.adicCompletionIntegers a).2
+      exact (algebraMap (w.restrict E).adicCompletionIntegers w.adicCompletionIntegers a).property
 
 end Construct
 end KwF4gRRTate
@@ -2626,14 +2626,14 @@ variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
 
 scoped instance kwF4R1V384a_instAlgebraFiberCompletion (v : Place K E) (w' : v.fiber F) :
-    Algebra v.adicCompletion w'.1.adicCompletion := by
+    Algebra v.adicCompletion w'.val.adicCompletion := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
   exact kwFfgcAlgebraAdicCompletionComap E w'
 
 scoped instance kwF4R1V384a_instIsScalarTowerFiberCompletion (v : Place K E) (w' : v.fiber F) :
-    IsScalarTower E v.adicCompletion w'.1.adicCompletion := by
+    IsScalarTower E v.adicCompletion w'.val.adicCompletion := by
   rcases w' with ⟨w', hw'⟩
   have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
   subst hv
@@ -2651,17 +2651,17 @@ variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
 
 def kwF4R1V384a_semilocalComponent (v : Place K E) (w' : v.fiber F) :
-    v.adicCompletion ⊗[E] F →ₐ[v.adicCompletion] w'.1.adicCompletion :=
-  Algebra.TensorProduct.lift (Algebra.ofId v.adicCompletion w'.1.adicCompletion)
-    (IsScalarTower.toAlgHom E F w'.1.adicCompletion) (fun _ _ => mul_comm _ _)
+    v.adicCompletion ⊗[E] F →ₐ[v.adicCompletion] w'.val.adicCompletion :=
+  Algebra.TensorProduct.lift (Algebra.ofId v.adicCompletion w'.val.adicCompletion)
+    (IsScalarTower.toAlgHom E F w'.val.adicCompletion) (fun _ _ => mul_comm _ _)
 
 omit [HasPrincipalDivisors K E] in
 @[scoped simp]
 theorem kwF4R1V384a_semilocalComponent_tmul (v : Place K E) (w' : v.fiber F)
     (c : v.adicCompletion) (g : F) :
     kwF4R1V384a_semilocalComponent F v w' (c ⊗ₜ[E] g)
-      = algebraMap v.adicCompletion w'.1.adicCompletion c
-          * algebraMap F w'.1.adicCompletion g := by
+      = algebraMap v.adicCompletion w'.val.adicCompletion c
+          * algebraMap F w'.val.adicCompletion g := by
   rfl
 
 end SemilocalDiag
@@ -2712,7 +2712,7 @@ variable [Algebra.IsIntegral E F]
 scoped instance kwF4R1V384a_instModuleFiberCompletion
     [HasPrincipalDivisors K F]
     (v : Place K E) (w' : v.fiber F) :
-    Module v.adicCompletion w'.1.adicCompletion :=
+    Module v.adicCompletion w'.val.adicCompletion :=
   Algebra.toModule
 
 end BijEngine
@@ -2744,13 +2744,13 @@ theorem kwF4R1V386a_isSeparable_algebraMap_fiberCompletion
     [HasPrincipalDivisors K F]
     [Algebra.IsSeparable E F]
     (v : Place K E) (w' : v.fiber F) (g : F) :
-    IsSeparable v.adicCompletion (algebraMap F w'.1.adicCompletion g) := by
+    IsSeparable v.adicCompletion (algebraMap F w'.val.adicCompletion g) := by
   have hroot : Polynomial.aeval (R := v.adicCompletion)
-      (algebraMap F w'.1.adicCompletion g)
+      (algebraMap F w'.val.adicCompletion g)
       ((minpoly E g).map (algebraMap E v.adicCompletion)) = 0 := by
     rw [Polynomial.aeval_map_algebraMap,
-      show algebraMap F w'.1.adicCompletion g
-          = IsScalarTower.toAlgHom E F w'.1.adicCompletion g from rfl,
+      show algebraMap F w'.val.adicCompletion g
+          = IsScalarTower.toAlgHom E F w'.val.adicCompletion g from rfl,
       Polynomial.aeval_algHom_apply, minpoly.aeval, _root_.map_zero]
   have hmapsep : ((minpoly E g).map (algebraMap E v.adicCompletion)).Separable :=
     Polynomial.Separable.map (Algebra.IsSeparable.isSeparable E g)
@@ -2760,9 +2760,9 @@ theorem kwF4R1V386a_isSeparable_fiberCompletion
     [HasPrincipalDivisors K F]
     [FiniteDimensional E F] [Algebra.IsSeparable E F]
     (v : Place K E) (w' : v.fiber F) :
-    Algebra.IsSeparable v.adicCompletion w'.1.adicCompletion := by
+    Algebra.IsSeparable v.adicCompletion w'.val.adicCompletion := by
   have hgen : Algebra.adjoin v.adicCompletion
-      (Set.range (algebraMap F w'.1.adicCompletion)) = ⊤ := by
+      (Set.range (algebraMap F w'.val.adicCompletion)) = ⊤ := by
     rw [Algebra.eq_top_iff]
     intro y
     obtain ⟨x, rfl⟩ := kwF4R1V384a_semilocalComponent_surjective v w' y
@@ -2771,24 +2771,24 @@ theorem kwF4R1V386a_isSeparable_fiberCompletion
       rw [kwF4R1V384a_semilocalComponent_tmul, ← Algebra.smul_def]
       exact Subalgebra.smul_mem _ (Algebra.subset_adjoin (Set.mem_range_self g)) c
     | add x y hx hy => rw [map_add]; exact add_mem hx hy
-  have hsep : ∀ x ∈ Set.range (algebraMap F w'.1.adicCompletion),
+  have hsep : ∀ x ∈ Set.range (algebraMap F w'.val.adicCompletion),
       IsSeparable v.adicCompletion x := by
     rintro _ ⟨g, rfl⟩
     exact kwF4R1V386a_isSeparable_algebraMap_fiberCompletion v w' g
   have hgenI : IntermediateField.adjoin v.adicCompletion
-      (Set.range (algebraMap F w'.1.adicCompletion)) = ⊤ := by
+      (Set.range (algebraMap F w'.val.adicCompletion)) = ⊤ := by
     rw [eq_top_iff]; intro x _
     exact IntermediateField.algebra_adjoin_le_adjoin _ _ (hgen ▸ Algebra.mem_top)
   have hsepAdj : Algebra.IsSeparable v.adicCompletion
       (IntermediateField.adjoin v.adicCompletion
-        (Set.range (algebraMap F w'.1.adicCompletion))) :=
+        (Set.range (algebraMap F w'.val.adicCompletion))) :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable v.adicCompletion
-      w'.1.adicCompletion).mpr hsep
+      w'.val.adicCompletion).mpr hsep
   rw [hgenI] at hsepAdj
   exact Algebra.IsSeparable.of_algHom v.adicCompletion
-    (⊤ : IntermediateField v.adicCompletion w'.1.adicCompletion)
+    (⊤ : IntermediateField v.adicCompletion w'.val.adicCompletion)
     (IntermediateField.topEquiv (F := v.adicCompletion)
-      (E := w'.1.adicCompletion)).symm.toAlgHom
+      (E := w'.val.adicCompletion)).symm.toAlgHom
 
 end IsSeparableLift
 end KwF4R1V386a

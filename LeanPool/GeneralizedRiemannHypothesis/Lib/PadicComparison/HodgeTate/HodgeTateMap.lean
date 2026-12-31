@@ -281,7 +281,7 @@ lemma HodgeTatePair.contractionPow_cup l (x : H M _ a) (y : TotalH L _) :
       ⟨fun X ↦ AddCommGrpCat.uliftFunctor.map (ofHom
         (@ExteriorAlgebra.algebraMapInv X.GenericRing _ (Fin X.rank → X.GenericRing) _ _
           ).toAddMonoidHom), fun _ _ f ↦ ext
-        (congr(⟨$(algebraMapInv_exteriorMap (toHodgeTest.map f).2 ·.1)⟩))⟩
+        (congr(⟨$(algebraMapInv_exteriorMap (toHodgeTest.map f).2 ·.down)⟩))⟩
     let multiply : abTensor scalarCoeff scalarCoeff ⟶ scalarCoeff :=
       toTest.whiskerLeft (PadicTest.genericAlg ⋙ forget₂ ..).mulPairing
     have degreeZero : contractionPow 0 = .homClass project := rfl

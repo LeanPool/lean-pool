@@ -44,9 +44,18 @@ theorem spatial_word (Y : ι → Field J X) (w : Word ι) (z : D) :
     have t (v : Word ι) := (hasFDerivAt_const (𝕜 := ℝ) (0 : ℝ) z).prodMk
       ((g v z.2).hasFDerivAt.comp z (hasFDerivAt_snd (𝕜 := ℝ)))
     simp only [Function.comp_def] at t
-    rw [word,coordinate_bracket]
-    simp only [bracket,VectorField.lieBracket,funext i,funext j,(t u).fderiv,(t w).fderiv]
-    simp
+    rw [word]
+    have hu : (word (spatial Y) u).val = fun z : D =>
+      (0,coordinateWord Y u z.2) := funext i
+    have hw : (word (spatial Y) w).val = fun z : D =>
+      (0,coordinateWord Y w z.2) := funext j
+    change VectorField.lieBracket ℝ (word (spatial Y) u).val
+      (word (spatial Y) w).val z = _
+    rw [hu,hw]
+    simp only [VectorField.lieBracket,(t u).fderiv,(t w).fderiv]
+    simp only [ContinuousLinearMap.prod_apply, zero_apply, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.coe_snd', Prod.mk_sub_mk, sub_self, Prod.mk.injEq, true_and]
+    rw [coordinate_bracket]
 
 theorem rank (s : ∀ z ∈ K, BracketRank Y z.2) : Rank temporal (spatial Y) K := by
   intro z i l h

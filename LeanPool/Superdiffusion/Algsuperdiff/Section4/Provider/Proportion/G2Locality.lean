@@ -330,7 +330,7 @@ theorem annularErrorObservable_comp_translate_ae_eq_functional (M : ABKModel d)
   let : NeZero d := neZero_of_model M
   exact (annularErrorObservable_comp_translate_ae_eq_literal M n s v).trans
     (homogenizationErrorOnCube_two_two_ae_eq_errorFunctionalAtCube M (n - 2)
-      (Localize.latticeCube n v) s.2 (Annealed.sigmaBar M (n - 2)))
+      (Localize.latticeCube n v) s.property (Annealed.sigmaBar M (n - 2)))
 
 /-! ## 5. Locality of the `𝒢₂` atom, the annular maximum, and `X_j` -/
 

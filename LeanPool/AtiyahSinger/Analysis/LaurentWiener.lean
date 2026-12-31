@@ -26,19 +26,18 @@ namespace AtiyahSinger
 
 universe u
 
-variable {A : Type u} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+variable {A : Type u} [NormedRing A]
 
 /-- The finite-coefficient inclusion into the actual bilateral Wiener space. -/
 def laurentPolynomialWiener (p : LaurentPolynomial A) : WienerLoop A :=
   p.coeff.sum (fun n a ↦ lp.single 1 n a)
 
-omit [NormedAlgebra ℂ A] [CompleteSpace A] in
 /-- The Wiener inclusion preserves exactly the coefficients of the specified polynomial. -/
 theorem laurentPolynomialWiener_coeff (p : LaurentPolynomial A) (n : ℤ) :
     laurentPolynomialWiener p n = p.coeff n := by
   -- Evaluation of the finite coefficient sum keeps only the nth coordinate.
   classical
-  simp only [laurentPolynomialWiener, Finsupp.sum, lp.coeFn_sum, Finset.sum_apply,
+  simp only [laurentPolynomialWiener, Finsupp.sum, FunLike.coe_sum, Finset.sum_apply,
     lp.coeFn_single]
   simp only [Pi.single_apply]
   rw [Finset.sum_eq_single n]
@@ -48,7 +47,8 @@ theorem laurentPolynomialWiener_coeff (p : LaurentPolynomial A) (n : ℤ) :
   · intro hn
     simp [Finsupp.notMem_support_iff.mp hn]
 
-omit [CompleteSpace A] in
+variable [NormedAlgebra ℂ A]
+
 /-- The finite and absolutely summable models give the same circle map. -/
 theorem laurentPolynomialWiener_eval (p : LaurentPolynomial A) (z : Circle) :
     (laurentPolynomialWiener p).eval z = laurentPolynomialCircleValue p z := by

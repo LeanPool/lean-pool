@@ -33,8 +33,8 @@ private theorem integrable_sq_of_continuous_compact
     (hs.comp_left (g := fun a : ℝ => a ^ 2) (zero_pow (by decide)))
 
 theorem integrable_spacetimeTest_sq (F : RealTestFunction) :
-    Integrable (fun y : Spacetime => F.1 y ^ 2) :=
-  integrable_sq_of_continuous_compact volume F.1 F.2.1.continuous F.2.2
+    Integrable (fun y : Spacetime => F.val y ^ 2) :=
+  integrable_sq_of_continuous_compact volume F.val F.property.1.continuous F.property.2
 
 theorem integrable_spacetimePartialFourier_sq {m : ℝ} (hm : 0 < m)
     (F : RealTestFunction) :
@@ -46,7 +46,7 @@ theorem integrable_spacetimePartialFourier_sq {m : ℝ} (hm : 0 < m)
       (volume.prod (oneParticleMeasure m)) :=
     ((continuous_spacetimePartialFourier F).norm.pow 2).aestronglyMeasurable
   have hbound : Integrable (fun t : ℝ => (1 / (2 * m)) *
-      ∫ x : EuclideanSpace ℝ (Fin 3), F.1 (t, x) ^ 2) :=
+      ∫ x : EuclideanSpace ℝ (Fin 3), F.val (t, x) ^ 2) :=
     (integrable_spacetimeTest_sq F).integral_prod_left.const_mul _
   have hout : Integrable (fun t : ℝ =>
       ∫ p, ‖spacetimePartialFourier F t p‖ ^ 2 ∂oneParticleMeasure m) := by

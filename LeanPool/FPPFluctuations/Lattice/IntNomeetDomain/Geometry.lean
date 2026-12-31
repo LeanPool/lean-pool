@@ -30,7 +30,7 @@ theorem int_nomeet_reduced_norm_lower (μ : PtNorm 1) (n : ℕ+) (N : ℕ) (hN :
     (t γ : ℝ) (hγ : |γ| ≤ 1) (z : ℝ) :
     let q := scaleR μ (n : ℕ) t
     (-(2 * q * ((N : ℝ) / (n : ℕ)))) ≤
-      μ.1 (pt2 N z) - ((N : ℝ) * slopeCost μ t + intNomeetTilt μ n t γ * (z - t * N)) := by
+      μ.val (pt2 N z) - ((N : ℝ) * slopeCost μ t + intNomeetTilt μ n t γ * (z - t * N)) := by
   let s : ℝ := (n : ℕ)
   let q := scaleR μ s t
   let r : ℝ := N / s
@@ -62,13 +62,13 @@ theorem int_nomeet_reduced_norm_lower (μ : PtNorm 1) (n : ℕ+) (N : ℕ) (hN :
     calc
       _ = q * (γ * x) := by field_simp [hq.ne']
       _ ≤ _ := mul_le_mul_of_nonneg_left hmul hq.le
-  change -(2 * q * r) ≤ μ.1 (pt2 N z) -
+  change -(2 * q * r) ≤ μ.val (pt2 N z) -
     ((N : ℝ) * slopeCost μ t + (symmSecant μ t (q ^ 2 / s) + γ / q) * (z - t * N))
   linarith only [hshape, hqmul, htilt]
 
 theorem int_nomeet_rounded_norm_upper (μ : PtNorm 1) {N : ℕ} (hN : 0 < N) (t : ℝ) :
-    μ.1 (pt2 N (round (t * N) : ℤ)) ≤
-      (N : ℝ) * slopeCost μ t + μ.1 (pt2 0 1) / 2 := by
+    μ.val (pt2 N (round (t * N) : ℤ)) ≤
+      (N : ℝ) * slopeCost μ t + μ.val (pt2 0 1) / 2 := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   let j : ℤ := round (t * N)
   have hr : |(j : ℝ) - t * N| ≤ 1 / 2 :=
@@ -82,10 +82,10 @@ theorem int_nomeet_rounded_norm_upper (μ : PtNorm 1) {N : ℕ} (hN : 0 < N) (t 
     field_simp
   rw [hh] at hl
   have hu := mul_le_mul_of_nonneg_left ((le_abs_self _).trans hl) hN'.le
-  rw [show (N : ℝ) * (μ.1 (pt2 0 1) * (|(j : ℝ) - t * N| / N)) =
-    μ.1 (pt2 0 1) * |(j : ℝ) - t * N| by field_simp] at hu
+  rw [show (N : ℝ) * (μ.val (pt2 0 1) * (|(j : ℝ) - t * N| / N)) =
+    μ.val (pt2 0 1) * |(j : ℝ) - t * N| by field_simp] at hu
   change (N : ℝ) * slopeCost μ ((j : ℝ) / N) - (N : ℝ) * slopeCost μ t ≤ _
-  have hv := mul_le_mul_of_nonneg_left hr (apply_nonneg μ.1 (pt2 0 1))
+  have hv := mul_le_mul_of_nonneg_left hr (apply_nonneg μ.val (pt2 0 1))
   linarith only [hu, hv]
 
 theorem int_nomeet_infDist_lower {a b : ℝ} (hab : a ≤ b) (x : ℝ) :
@@ -118,7 +118,7 @@ theorem int_nomeet_penalty_bounds {q M a b x : ℝ} (hq : 0 < q) (hM : 0 ≤ M) 
     simpa only [sub_zero, zero_sub, abs_neg, mul_add, hmul] using hh
 
 theorem int_nomeet_scale_inv_le (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t : ℝ) :
-    (scaleR μ s t)⁻¹ ≤ μ.1 (pt2 0 1) := by
+    (scaleR μ s t)⁻¹ ≤ μ.val (pt2 0 1) := by
   obtain ⟨hq, hqeq⟩ := scaleR_spec μ hs t
   let u := scaleR μ s t ^ 2 / s
   have hu : 0 ≤ u := by positivity
@@ -127,7 +127,7 @@ theorem int_nomeet_scale_inv_le (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t : ℝ)
   have hh := mul_le_mul_of_nonneg_left hd hs.le
   change s * secondDiff μ t (scaleR μ s t ^ 2 / s) ≤ _ at hh
   rw [hqeq] at hh
-  have he : s * (μ.1 (pt2 0 1) * u) = μ.1 (pt2 0 1) * scaleR μ s t ^ 2 := by
+  have he : s * (μ.val (pt2 0 1) * u) = μ.val (pt2 0 1) * scaleR μ s t ^ 2 := by
     dsimp [u]
     field_simp
   rw [he] at hh

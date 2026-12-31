@@ -67,7 +67,7 @@ theorem le_or_le (hP : P.IsPrime) (hPmin : ∀ Q : Ideal R, Q.IsPrime → P ≤ 
   by_cases hIP : I ≤ P
   · exact Or.inl hIP
   right
-  rw [IsConcreteLE.not_le_iff_exists] at hIP
+  rw [not_le_iff_exists_mem_notMem] at hIP
   obtain ⟨a, haI, haP⟩ := hIP
   intro b hb
   obtain ⟨d, hd⟩ := (IsBezout.isPrincipal_of_FG (Ideal.span {a, b})

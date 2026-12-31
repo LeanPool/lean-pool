@@ -39,7 +39,7 @@ theorem seam_line_end_mem {F : Set S} {s t u v : S} (h₁ : IsLineWithEnds F s t
   have hc : Continuous c := f.symm.continuous.comp g.continuous
   have hA : IsPreconnected (c '' Ioc 0 1) := isPreconnected_Ioc.image c hc.continuousOn
   have hord := hA.ordConnected
-  have hin : ∀ r : unitInterval, (f r).1 ≠ s → r ∈ c '' Ioc 0 1 := by
+  have hin : ∀ r : unitInterval, (f r).val ≠ s → r ∈ c '' Ioc 0 1 := by
     intro r hr
     refine ⟨g.symm (f r), ?_, by simp [c]⟩
     refine ⟨lt_of_le_of_ne unitInterval.nonneg' fun h => hr ?_, unitInterval.le_one'⟩

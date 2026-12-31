@@ -74,12 +74,12 @@ theorem exists_edgeFigure_card (hX : PolytopeSet X) {v w : E} (hvw : IsEdge X v 
     change Ytop.rank + e.rank = top.rank at hrk
     omega
   have hYne : (Ytop : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   have hYtopY : (Ytop : Set E) = Y := by
     refine subset_antisymm Ytop.isFaceOf.isExtreme.subset ?_
     let topY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
-    have : Ψ.symm topY ≤ ⟨top, het, le_rfl⟩ := (Ψ.symm topY).2.2
+    have : Ψ.symm topY ≤ ⟨top, het, le_rfl⟩ := (Ψ.symm topY).property.2
     have h2 : topY ≤ Ytop := by
       simpa using Ψ.monotone this
     exact h2
@@ -87,15 +87,15 @@ theorem exists_edgeFigure_card (hX : PolytopeSet X) {v w : E} (hvw : IsEdge X v 
   rw [hYtopY] at hvs
   refine ⟨Y, hY, by omega, fun k ↦ ?_⟩
   let e₁ : {K : Face X // K.rank = k + 2 ∧ segment ℝ v w ⊆ (K : Set E)} ≃
-      {H : Set.Icc e top // H.1.rank = k + 2} :=
-    { toFun := fun K ↦ ⟨⟨K.1, K.2.2, K.1.isFaceOf.isExtreme.subset⟩, K.2.1⟩
-      invFun := fun H ↦ ⟨H.1.1, H.2, H.1.2.1⟩
+      {H : Set.Icc e top // H.val.rank = k + 2} :=
+    { toFun := fun K ↦ ⟨⟨K.val, K.property.2, K.val.isFaceOf.isExtreme.subset⟩, K.property.1⟩
+      invFun := fun H ↦ ⟨H.val.val, H.property, H.val.property.1⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
   refine Nat.card_congr (e₁.trans (Equiv.subtypeEquiv Ψ.toEquiv fun H ↦ ?_))
   have := hΨ H
-  change (Ψ H).rank + e.rank = H.1.rank at this
-  change H.1.rank = k + 2 ↔ (Ψ H).rank = k
+  change (Ψ H).rank + e.rank = H.val.rank at this
+  change H.val.rank = k + 2 ↔ (Ψ H).rank = k
   omega
 
 /-! ### (a), (b) -/
@@ -108,7 +108,7 @@ theorem three_le_natCard_facets_supset_edge (hX : PolytopeSet X)
   obtain ⟨Y, hY, hdY, hcard⟩ := hX.exists_edgeFigure_card hvw (d := 2) h4
   rw [hcard 2, hY.natCard_polygon_edges hdY]
   have hYne : Y.Nonempty := by
-    refine nonempty_iff_ne_empty.2 fun h0 ↦ ?_
+    refine ne_empty_iff_nonempty.1 fun h0 ↦ ?_
     rw [h0, vectorSpan_empty, finrank_bot] at hdY
     omega
   have := hY.finrank_vectorSpan_add_one_le_ncard hYne
@@ -144,15 +144,16 @@ private theorem natCard_eq_finsum_fiber {α β : Type*} [Finite α] [Finite β] 
 /-- The flags `K ≤ G` of ranks `(2, 4)`, grouped by the edge `K`. -/
 private theorem natCard_flag_two_four_eq_finsum (hX : PolytopeSet X) :
     (Nat.card {p : Face X × Face X // p.1.rank = 2 ∧ p.2.rank = 4 ∧ p.1 ≤ p.2} : ℤ) =
-      ∑ᶠ K : {K : Face X // K.rank = 2}, (Nat.card {G : Face X // G.rank = 4 ∧ K.1 ≤ G} : ℤ) := by
+      ∑ᶠ K : {K : Face X // K.rank = 2}, (Nat.card {G : Face X // G.rank = 4 ∧ K.val ≤ G} : ℤ) := by
   have := hX.finite_face
   let f : {p : Face X × Face X // p.1.rank = 2 ∧ p.2.rank = 4 ∧ p.1 ≤ p.2} →
-      {K : Face X // K.rank = 2} := fun p ↦ ⟨p.1.1, p.2.1⟩
+      {K : Face X // K.rank = 2} := fun p ↦ ⟨p.val.1, p.property.1⟩
   rw [natCard_eq_finsum_fiber f, Nat.cast_finsum]
   refine finsum_congr fun K ↦ congrArg _ (Nat.card_congr ?_)
   exact
-    { toFun := fun p ↦ ⟨p.1.1.2, p.1.2.2.1, (congrArg Subtype.val p.2).symm.trans_le p.1.2.2.2⟩
-      invFun := fun G ↦ ⟨⟨(K.1, G.1), K.2, G.2.1, G.2.2⟩, rfl⟩
+    { toFun := fun p ↦ ⟨p.val.val.2, p.val.property.2.1,
+        (congrArg Subtype.val p.property).symm.trans_le p.val.property.2.2⟩
+      invFun := fun G ↦ ⟨⟨(K.val, G.val), K.property, G.property.1, G.property.2⟩, rfl⟩
       left_inv := fun ⟨⟨⟨K', G⟩, hp⟩, hK⟩ ↦ by subst hK; rfl
       right_inv := fun _ ↦ rfl }
 
@@ -160,7 +161,7 @@ private theorem natCard_flag_two_four_eq_finsum (hX : PolytopeSet X) :
 the defects `δ_K = φ(K) - 3`, with `φ(K)` the number of facets through `K`. -/
 theorem flagDefect_eq_finsum_edges (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSpan ℝ X) = 4) :
     flagDefect X = ∑ᶠ K : {K : Face X // K.rank = 2},
-      ((Nat.card {G : Face X // G.rank = 4 ∧ K.1 ≤ G} : ℤ) - 3) := by
+      ((Nat.card {G : Face X // G.rank = 4 ∧ K.val ≤ G} : ℤ) - 3) := by
   classical
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2}
@@ -233,15 +234,15 @@ theorem flagDefect_le_one_of_charge_eq_one (hX : PolytopeSet X)
     norm_num
   -- the defect `δ_K` of an edge
   set δ : {K : Face X // K.rank = 2} → ℤ := fun K ↦
-    (Nat.card {G : Face X // G.rank = 4 ∧ K.1 ≤ G} : ℤ) - 3 with hδ
+    (Nat.card {G : Face X // G.rank = 4 ∧ K.val ≤ G} : ℤ) - 3 with hδ
   have hends : ∀ K : {K : Face X // K.rank = 2}, ∃ a ∈ V, ∃ b ∈ V, a ≠ b ∧
-      (K.1 : Set E) = segment ℝ a b := fun K ↦ by
-    obtain ⟨a, ha, b, hb, hab, hK⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
+      (K.val : Set E) = segment ℝ a b := fun K ↦ by
+    obtain ⟨a, ha, b, hb, hab, hK⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
     exact ⟨a, hX.extremePoints_finite.mem_toFinset.2 ha, b,
       hX.extremePoints_finite.mem_toFinset.2 hb, hab, hK⟩
   have hbound : ∀ (K : {K : Face X // K.rank = 2}) (a b : E), a ≠ b →
-      (K.1 : Set E) = segment ℝ a b → 0 ≤ δ K ∧ δ K ≤ α a ∧ δ K ≤ α b := fun K a b hab hK ↦ by
-    obtain ⟨h1, h2, h3⟩ := hX.edge_defect_bounds h4 K.2 hK
+      (K.val : Set E) = segment ℝ a b → 0 ≤ δ K ∧ δ K ≤ α a ∧ δ K ≤ α b := fun K a b hab hK ↦ by
+    obtain ⟨h1, h2, h3⟩ := hX.edge_defect_bounds h4 K.property hK
     simp only [hδ, hα]
     omega
   rw [hX.flagDefect_eq_finsum_edges h4]
@@ -352,7 +353,7 @@ theorem five_vertex_counts {Y : Set E} (hY : PolytopeSet Y)
   have hnn : 0 ≤ ∑ᶠ C : {C : Face Y // C.rank = 3},
       (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3) := by
     refine finsum_nonneg fun C ↦ ?_
-    have := three_le_ncard_extremePoints_twoFace hY C.1 C.2
+    have := three_le_ncard_extremePoints_twoFace hY C.val C.property
     omega
   have heul := hY.euler_three h3
   rw [hY.natCard_rank_eq_one, h5] at heul

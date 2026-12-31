@@ -29,25 +29,25 @@ variable {F : ℂ → ℂ} {x₀ : ℂ} {p : ℕ} {K : ZMod p → Set ℂ} {n : 
 
 omit [NeZero p] in
 lemma hole_eq {m : ℕ} (hm : m ≤ n) {Y : R.Disk} (hY : Y ∈ Ct R m) :
-    Y.1.2 ∩ Tn F K m = Y.1.2 ∩ Tn F K n :=
+    Y.val.2 ∩ Tn F K m = Y.val.2 ∩ Tn F K n :=
   Subset.antisymm (inter_subset_inter_right _ (Tn_mono R hm)) (hole_sub hm hY)
 
 omit [NeZero p] in
-lemma hole_im {Y : R.Disk} {z : ℂ} (hz : z ∈ Y.1.2 ∩ Tn F K n) : F^[n] z ∈ K Y.1.1 := by
-  refine (R.nbds.inter Y.1.1).subset ⟨?_, hz.2⟩
-  obtain ⟨u, hu, h1⟩ := Y.2
+lemma hole_im {Y : R.Disk} {z : ℂ} (hz : z ∈ Y.val.2 ∩ Tn F K n) : F^[n] z ∈ K Y.val.1 := by
+  refine (R.nbds.inter Y.val.1).subset ⟨?_, hz.2⟩
+  obtain ⟨u, hu, h1⟩ := Y.property
   have := hz.1; rw [← h1] at this
-  exact (connectedComponentIn_subset _ _ this : z ∈ F^[n] ⁻¹' R.W Y.1.1)
+  exact (connectedComponentIn_subset _ _ this : z ∈ F^[n] ⁻¹' R.W Y.val.1)
 
 omit [NeZero p] in
-lemma hole_conn (Y : R.Disk) : IsConnected (Y.1.2 ∩ Tn F K n) := by
-  obtain ⟨u, hu, h1⟩ := Y.2
-  rw [← h1]; exact (level R.dbl R.cyc R.nbds Y.1.1 n u hu).2
+lemma hole_conn (Y : R.Disk) : IsConnected (Y.val.2 ∩ Tn F K n) := by
+  obtain ⟨u, hu, h1⟩ := Y.property
+  rw [← h1]; exact (level R.dbl R.cyc R.nbds Y.val.1 n u hu).2
 
 omit [NeZero p] in
-lemma hole_compact (Y : R.Disk) : IsCompact (Y.1.2 ∩ Tn F K n) :=
+lemma hole_compact (Y : R.Disk) : IsCompact (Y.val.2 ∩ Tn F K n) :=
   by
-  have h1 : Y.1.2 ∩ Tn F K n = Y.1.2 ∩ F^[n] ⁻¹' K Y.1.1 :=
+  have h1 : Y.val.2 ∩ Tn F K n = Y.val.2 ∩ F^[n] ⁻¹' K Y.val.1 :=
     Subset.antisymm (fun z hz => ⟨hz.1, hole_im hz⟩) fun z hz =>
       ⟨hz.1, mem_iUnion.2 ⟨_, hz.2⟩⟩
   rw [h1]
@@ -58,38 +58,38 @@ lemma hole_compact (Y : R.Disk) : IsCompact (Y.1.2 ∩ Tn F K n) :=
 omit [NeZero p] in
 /-- The holes are not points. -/
 lemma hole_nontrivial (hK : ∀ i, (K i).Nontrivial) (Y : R.Disk) :
-    (Y.1.2 ∩ Tn F K n).Nontrivial :=
+    (Y.val.2 ∩ Tn F K n).Nontrivial :=
   by
   obtain ⟨b, hb⟩ := (hole_conn Y).nonempty
-  have h1 : F^[n] '' Y.1.2 ∈ 𝓝 (F^[n] b) :=
+  have h1 : F^[n] '' Y.val.2 ∈ 𝓝 (F^[n] b) :=
     (R.dbl.isOpenMap_iter n _ (disk_open Y)).mem_nhds ⟨b, hb.1, rfl⟩
-  have h2 : AccPt (F^[n] b) (𝓟 (K Y.1.1)) :=
-    (R.cyc.conn Y.1.1).isPreconnected.preperfect_of_nontrivial (hK _) _ (hole_im hb)
+  have h2 : AccPt (F^[n] b) (𝓟 (K Y.val.1)) :=
+    (R.cyc.conn Y.val.1).isPreconnected.preperfect_of_nontrivial (hK _) _ (hole_im hb)
   obtain ⟨v, ⟨⟨z, hz, rfl⟩, h3⟩, h4⟩ := accPt_iff_nhds.1 h2 _ h1
   exact ⟨b, hb, z, ⟨hz, mem_iUnion.2 ⟨_, h3⟩⟩, fun h => h4 (h ▸ rfl)⟩
 
 omit [NeZero p] in
 /-- **The holes are full**, by the maximum principle for the open map `F^[n]`. -/
-theorem hole_full (hK : ∀ i, IsPreconnected (K i)ᶜ) (Y : R.Disk) : IsPreconnected (Y.1.2 ∩ Tn F K
+theorem hole_full (hK : ∀ i, IsPreconnected (K i)ᶜ) (Y : R.Disk) : IsPreconnected (Y.val.2 ∩ Tn F K
     n)ᶜ := by
   refine compl_conn (hole_compact Y) fun O hO hne hb hd hf => ?_
   have hg : Continuous F^[n] := R.dbl.cont.iterate n
   have hcl : closure O = O ∪ frontier O := closure_eq_self_union_frontier O
   have hcpt : IsCompact (F^[n] '' closure O) := hb.isCompact_closure.image hg
-  have h1 : F^[n] '' closure O ⊆ F^[n] '' O ∪ K Y.1.1 := by
+  have h1 : F^[n] '' closure O ⊆ F^[n] '' O ∪ K Y.val.1 := by
     rw [hcl, image_union]; exact union_subset_union_right _ (by
       rintro _ ⟨z, hz, rfl⟩; exact hole_im (hf hz))
   have h2 : F^[n] '' O ⊆ F^[n] '' closure O := image_mono subset_closure
   -- `F^[n] '' O` is open and closed in the complement of `K i`
-  have h3 : (K Y.1.1)ᶜ ⊆ F^[n] '' O ∨ (K Y.1.1)ᶜ ⊆ (F^[n] '' closure O)ᶜ := by
-    refine (hK Y.1.1).subset_or_subset (R.dbl.isOpenMap_iter n _ hO) hcpt.isClosed.isOpen_compl
+  have h3 : (K Y.val.1)ᶜ ⊆ F^[n] '' O ∨ (K Y.val.1)ᶜ ⊆ (F^[n] '' closure O)ᶜ := by
+    refine (hK Y.val.1).subset_or_subset (R.dbl.isOpenMap_iter n _ hO) hcpt.isClosed.isOpen_compl
         (disjoint_left.2 fun z hz hz' => hz' (h2 hz)) fun z hz => ?_
     by_cases h : z ∈ F^[n] '' closure O
     · exact .inl ((h1 h).resolve_right hz)
     · exact .inr h
   rcases h3 with h3 | h3
   · have h4 : Bornology.IsBounded (univ : Set ℂ) := by
-      rw [← union_compl_self (K Y.1.1)]; exact (R.cyc.compact _).isBounded.union
+      rw [← union_compl_self (K Y.val.1)]; exact (R.cyc.compact _).isBounded.union
           (hcpt.isBounded.subset (h3.trans h2))
     exact NormedSpace.unbounded_univ ℂ ℂ h4
   · have h4 : ∀ z ∈ O, z ∈ Tn F K n := fun z hz => by
@@ -103,11 +103,11 @@ theorem hole_full (hK : ∀ i, IsPreconnected (K i)ᶜ) (Y : R.Disk) : IsPreconn
 
 omit [NeZero p] in
 lemma hole_disj {Y Y' : R.Disk} (h : Y ≠ Y') (s t : Set ℂ) :
-    Disjoint (Y.1.2 ∩ s) (Y'.1.2 ∩ t) :=
+    Disjoint (Y.val.2 ∩ s) (Y'.val.2 ∩ t) :=
   disjoint_left.2 fun _ h1 h2 => h (disk_unique h1.1 h2.1)
 
 omit [NeZero p] in
-lemma hole_union {m : ℕ} (hm : m ≤ n) : ⋃ Y ∈ Ct R m, Y.1.2 ∩ Tn F K m = Tn F K m := by
+lemma hole_union {m : ℕ} (hm : m ≤ n) : ⋃ Y ∈ Ct R m, Y.val.2 ∩ Tn F K m = Tn F K m := by
   refine Subset.antisymm (iUnion₂_subset fun _ _ => inter_subset_right) fun z hz => ?_
   have h1 := hz; rw [← Hole_Ct R hm] at h1
   obtain ⟨Y, h2, h3⟩ := mem_iUnion₂.1 h1.2
@@ -119,7 +119,7 @@ lemma finite_disk (R : Frame F x₀ K n) : Finite R.Disk :=
   have h1 : IsCompact (Tn F K n) :=
     (R.dbl.proper_iter n).isCompact_preimage (isCompact_iUnion R.cyc.compact)
   obtain ⟨t, ht⟩ :=
-    h1.elim_finite_subcover (fun Y : R.Disk => Y.1.2) disk_open fun z hz =>
+    h1.elim_finite_subcover (fun Y : R.Disk => Y.val.2) disk_open fun z hz =>
       by
       rw [← hole_union (R := R) le_rfl] at hz
       obtain ⟨Y, -, h2⟩ := mem_iUnion₂.1 hz

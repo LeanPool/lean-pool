@@ -322,7 +322,7 @@ theorem exists_inverse_symbol_of_isEllipticFullSymbol (hU : IsOpen U)
   let : LocallyCompactSpace U := hU.locallyCompactSpace
   let e : CompactExhaustion U := CompactExhaustion.choice U
   let K : ℕ → Set X := fun j ↦ Subtype.val '' e j
-  have hK (j : ℕ) : IsCompact (K j) := (e.isCompact j).image continuous_subtype_val
+  have hK (j : ℕ) : IsCompact (K j) := (e.isCompact j).image continuous_subtypeVal
   have hKU (j : ℕ) : K j ⊆ U := by
     rintro x ⟨y, _, rfl⟩
     exact y.property

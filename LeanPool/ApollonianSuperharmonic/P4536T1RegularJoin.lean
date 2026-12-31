@@ -39,8 +39,8 @@ theorem P4536T1RegularJoin
       J ∈ RegularTileFamily base (TilingLattice C) ∧
       TileCentroid J = TileCentroid (D.tiles F.slot false) ∧
       J.cells = (D.tiles F.slot false).cells ∧
-      TileOdometer C.1.1 J (D.functions F.slot false) ∧
-      AncestorOdometer C.1.1 F.outer.1.1
+      TileOdometer C.val.val J (D.functions F.slot false) ∧
+      AncestorOdometer C.val.val F.outer.val.val
         J F.tile (D.functions F.slot false) F.odometer ∧
       BandSubtileOccurrence F.q F.tile F.slot false J := by
 -- BODY
@@ -51,8 +51,8 @@ theorem P4536T1RegularJoin
   let J := TileTranslation base (r + y)
   have hfamily : J ∈ RegularTileFamily base (TilingLattice C) :=
     ⟨r + y, (TilingLattice C).add_mem hr hy, rfl⟩
-  have hband : BandPrototile C.1.1 J :=
-    BandPrototileTranslation C.1.1 base (r + y) F.base_band
+  have hband : BandPrototile C.val.val J :=
+    BandPrototileTranslation C.val.val base (r + y) F.base_band
   have hJcenter : TileCentroid J - TileCentroid Rminus = GaussianRealPoint y := by
     rw [hR]
     change TileCentroid (TileTranslation base (r + y)) -
@@ -66,26 +66,26 @@ theorem P4536T1RegularJoin
           TileCentroid Rminus := (sub_add_cancel _ _).symm
       _ = GaussianRealPoint y + TileCentroid Rminus := by rw [hJcenter]
       _ = TileCentroid (D.tiles F.slot false) := by rw [← hcenter]; abel
-  have hpos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.2
-  have hNband : BandPrototile C.1.1 (D.tiles F.slot false) :=
+  have hpos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.property
+  have hNband : BandPrototile C.val.val (D.tiles F.slot false) :=
     F.parent ▸ (D.occurrences F.slot false).1
   have hcells : (D.tiles F.slot false).cells = J.cells :=
-    (BandPrototileCentroidUnique C.1.1 _ J hNband hband hcent.symm).1
-  have hodo : TileOdometer C.1.1 J (D.functions F.slot false) :=
-    PositiveCurvatureTileOdometerSupportTransport C.1.1 _ J _ C.2
+    (BandPrototileCentroidUnique C.val.val _ J hNband hband hcent.symm).1
+  have hodo : TileOdometer C.val.val J (D.functions F.slot false) :=
+    PositiveCurvatureTileOdometerSupportTransport C.val.val _ J _ C.property
       (F.parent ▸ D.odometers F.slot false) hband hcells
-  have hstrict : (F.q F.slot.succ).1 < F.outer.1.1.1 :=
+  have hstrict : (F.q F.slot.succ).1 < F.outer.val.val.1 :=
     F.child ▸ F.proper.2 F.slot
-  have hanc : AncestorOdometer C.1.1 F.outer.1.1
+  have hanc : AncestorOdometer C.val.val F.outer.val.val
       J F.tile (D.functions F.slot false) F.odometer := by
     have h := AncestorOdometerInnerSupportNormalization
-      (F.q F.slot.succ) F.outer.1.1 (D.tiles F.slot false) J F.tile
+      (F.q F.slot.succ) F.outer.val.val (D.tiles F.slot false) J F.tile
       (D.functions F.slot false) F.odometer hpos hstrict
       (D.ancestors F.slot false hpos) (F.parent.symm ▸ hband) hcells
     exact F.parent ▸ h
-  have hdom := PositiveCurvatureTileOdometerDomain C.1.1 J _ C.2 hodo
-  have houterdom := PositiveCurvatureTileOdometerDomain F.outer.1.1 F.tile _
-    F.outer.2 F.outer_odo
+  have hdom := PositiveCurvatureTileOdometerDomain C.val.val J _ C.property hodo
+  have houterdom := PositiveCurvatureTileOdometerDomain F.outer.val.val F.tile _
+    F.outer.property F.outer_odo
   have hfoot : FootprintVertices J ⊆ FootprintVertices F.tile := by
     intro z hz
     rw [← houterdom]

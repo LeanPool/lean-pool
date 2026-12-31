@@ -89,7 +89,7 @@ private def SpecialPeriods.Triangle.outerPositiveCircle (R : ℝ) (hR : 2 ≤ R)
     Path (outerCircleBasepoint R hR) (outerCircleBasepoint R hR)
     where
   toFun t := ⟨outerCircleValue R t, outerCircleValue_avoids_punctures R hR t⟩
-  continuous_toFun := ((continuous_outerCircleValue R).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_outerCircleValue R).comp continuous_subtypeVal).subtype_mk _
   source' := Subtype.ext (outerCircleValue_zero R)
   target' := Subtype.ext (outerCircleValue_one R)
 

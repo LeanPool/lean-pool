@@ -74,10 +74,10 @@ theorem ball_bounds_of_vague {n : ℕ} (D : TopologicalSpace.Opens (Fin n → �
     (euclidBall x t).isOpen.measurableSet
   have hC : MeasurableSet {y : Fin n → ℝ | len (y - x) ≤ t} :=
     (isClosed_le (PLaplace.continuous_len_sub x) continuous_const).measurableSet
-  simp only [Measure.map_apply measurable_subtype_coe hO,
-    Measure.map_apply measurable_subtype_coe hC]
+  simp only [Measure.map_apply measurable_subtypeVal hO,
+    Measure.map_apply measurable_subtypeVal hC]
   exact ⟨Radon.open_le_liminf_of_vague hm
-      ((euclidBall x t).isOpen.preimage continuous_subtype_val),
+      ((euclidBall x t).isOpen.preimage continuous_subtypeVal),
     Radon.compact_limsup_of_vague hm (PLaplace.isCompact_preimage D x t hB)⟩
 
 /-- Under the same local vague convergence, if the limit does not charge the sphere `S(x, t)`

@@ -172,7 +172,7 @@ theorem sh_childOf (hO : MeetsContractOn DV transferOps X.O)
     (htr : IsTransOn (GensData.denote (n + k) r.1.2.1) (r.2.1.denote (n + k)))
     (hθ : ∃ θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote (n + k) r.1.2.1),
       ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < n),
-        ((θ g : Perm (Fin (n + k))) ⟨j, by omega⟩).val = (g.1 ⟨j, by omega⟩).val)
+        ((θ g : Perm (Fin (n + k))) ⟨j, by omega⟩).val = (g.val ⟨j, by omega⟩).val)
     (hw : r.2.1.1 = w.1)
     (hP : P (childHInst xy.1 xy.2 σd n₀ n r.1 r.2.1 (some r.2.2)))
     {Blift Bgen : ℕ}

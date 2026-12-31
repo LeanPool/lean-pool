@@ -232,7 +232,7 @@ theorem jqNModC_not_mem_adjoin_of_not_mem_adjoin (p : ℕ) [hp : Fact (Nat.Prime
           (Polynomial.aeval (jA K) Q) :=
     Polynomial.aeval_algebraMap_apply (LaurentSeries K) (jA K) Q
   rw [← hval, h3]
-  exact (Polynomial.aeval (jA K) Q).2
+  exact (Polynomial.aeval (jA K) Q).property
 
 theorem coeffMap_mem_adjoin {x : LaurentSeries K}
     (hx : x ∈ IntermediateField.adjoin K ({jqModC K} : Set (LaurentSeries K))) :
@@ -256,7 +256,7 @@ theorem coeffMap_mem_adjoin {x : LaurentSeries K}
 
 def tauAdjoin : (IntermediateField.adjoin K ({jqModC K} : Set (LaurentSeries K)))
     →+* (IntermediateField.adjoin K' ({jqModC K'} : Set (LaurentSeries K'))) where
-  toFun x := ⟨coeffMap σ (x : LaurentSeries K), coeffMap_mem_adjoin σ x.2⟩
+  toFun x := ⟨coeffMap σ (x : LaurentSeries K), coeffMap_mem_adjoin σ x.property⟩
   map_one' := Subtype.ext (by simp)
   map_mul' _ _ := Subtype.ext (by simp)
   map_zero' := Subtype.ext (by simp)

@@ -398,15 +398,15 @@ noncomputable def polydiskToKer (hf : f.Monic) (hdeg : 0 < f.natDegree)
     (hsq : Squarefree (u.map (residue O)))
     (z : {z : Fin n → O // ∀ j, z j ∈ maximalIdeal O}) :
     (redJHom (K := FractionRing O) (f := f) hf hdeg).ker :=
-  ⟨chartClass hu hne hv hw hbez z.2 * (tauClass (f := f) (v := v) hu)⁻¹,
+  ⟨chartClass hu hne hv hw hbez z.property * (tauClass (f := f) (v := v) hu)⁻¹,
     MonoidHom.mem_ker.mpr
-      (redJ_chartClass_mul_inv hu hne hv hw hbez hf hdeg hsq z.2)⟩
+      (redJ_chartClass_mul_inv hu hne hv hw hbez hf hdeg hsq z.property)⟩
 
 @[simp] theorem polydiskToKer_coe (hf : f.Monic) (hdeg : 0 < f.natDegree)
     (hsq : Squarefree (u.map (residue O)))
     (z : {z : Fin n → O // ∀ j, z j ∈ maximalIdeal O}) :
     (polydiskToKer hu hne hv hw hbez hf hdeg hsq z : HypJac (FractionRing O) _)
-      = chartClass hu hne hv hw hbez z.2 * (tauClass (f := f) (v := v) hu)⁻¹ :=
+      = chartClass hu hne hv hw hbez z.property * (tauClass (f := f) (v := v) hu)⁻¹ :=
   rfl
 
 /-- **The polydisk parametrizes the kernel of the reduction bijectively** (blueprint
@@ -419,10 +419,10 @@ theorem polydiskToKer_bijective (hf : f.Monic) (hdeg : 0 < f.natDegree)
   · intro z z' h
     have h1 := congrArg Subtype.val h
     rw [polydiskToKer_coe, polydiskToKer_coe] at h1
-    exact Subtype.ext (chartClass_injective hu hne hv hw hbez hfdeg z.2 z'.2
+    exact Subtype.ext (chartClass_injective hu hne hv hw hbez hfdeg z.property z'.property
       (mul_right_cancel h1))
   · intro c
-    have hc : redJ c.1 = 1 := MonoidHom.mem_ker.mp c.2
+    have hc : redJ c.val = 1 := MonoidHom.mem_ker.mp c.property
     obtain ⟨z, hz, heq⟩ := exists_chartClass_eq hu hne hv hw hbez hf hfdeg hsq hc
     refine ⟨⟨z, hz⟩, Subtype.ext ?_⟩
     rw [polydiskToKer_coe, ← heq, mul_inv_cancel_right]

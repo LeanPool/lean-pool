@@ -83,16 +83,16 @@ private theorem normalized_face_coordinate_liminf_bounds
     (hDirected : IsFaceDirectedSequence g ξ v)
     (faceLeft faceRight : Direction → Direction)
     (hInterval : ∀ ζ : Direction, ζ ∈ gFace g ξ ↔
-      (faceLeft ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (faceRight ξ).1.1) :
+      (faceLeft ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (faceRight ξ).val.1) :
     (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·)
         (fun n => (normalizedLatticePoint (v n)).1) ∧
       (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·)
         (fun n => (normalizedLatticePoint (v n)).2) ∧
-      (((faceLeft ξ).1.1 : ℝ) ≤
+      (((faceLeft ξ).val.1 : ℝ) ≤
           liminf (fun n => (normalizedLatticePoint (v n)).1) atTop ∧
         limsup (fun n => (normalizedLatticePoint (v n)).1) atTop ≤
-          ((faceRight ξ).1.1 : ℝ)) ∧
-      ((faceRight ξ).1.2 : ℝ) ≤
+          ((faceRight ξ).val.1 : ℝ)) ∧
+      ((faceRight ξ).val.2 : ℝ) ≤
         liminf (fun n => (normalizedLatticePoint (v n)).2) atTop := by
   rcases hDirected with ⟨_, hFaces⟩
   let p : ℕ → ℝ × ℝ := fun n => normalizedLatticePoint (v n)
@@ -102,38 +102,38 @@ private theorem normalized_face_coordinate_liminf_bounds
     simpa [normalizedBox] using normalizedLatticePoint_mem_box (v n)
   have hClusterBounds (η : ℝ × ℝ)
       (hη : MapClusterPt η atTop p) :
-      ((faceLeft ξ).1.1 : ℝ) ≤ η.1 ∧ η.1 ≤ ((faceRight ξ).1.1 : ℝ) ∧
-        ((faceRight ξ).1.2 : ℝ) ≤ η.2 := by
+      ((faceLeft ξ).val.1 : ℝ) ≤ η.1 ∧ η.1 ≤ ((faceRight ξ).val.1 : ℝ) ∧
+        ((faceRight ξ).val.2 : ℝ) ≤ η.2 := by
     obtain ⟨q, hq, hqEq⟩ := hFaces η hη
     obtain ⟨ζ, hζ, hζEq⟩ := hq
     have hqFirst : (q.1 : ℝ) = η.1 := by
       have h := congrArg Prod.fst hqEq
       change (q.1 : ℝ) = η.1 at h
       exact h
-    have hζFirst : (ζ.1.1 : ℝ) = (q.1 : ℝ) :=
+    have hζFirst : (ζ.val.1 : ℝ) = (q.1 : ℝ) :=
       congrArg (fun w : Quadrant => (w.1 : ℝ)) hζEq
-    have hζSecond : (ζ.1.2 : ℝ) = η.2 := by
+    have hζSecond : (ζ.val.2 : ℝ) = η.2 := by
       have hqSecond : (q.2 : ℝ) = η.2 := by
         have h := congrArg Prod.snd hqEq
         change (q.2 : ℝ) = η.2 at h
         exact h
-      have hζqSecond : (ζ.1.2 : ℝ) = (q.2 : ℝ) :=
+      have hζqSecond : (ζ.val.2 : ℝ) = (q.2 : ℝ) :=
         congrArg (fun w : Quadrant => (w.2 : ℝ)) hζEq
       exact hζqSecond.trans hqSecond
     have hζBounds := (hInterval ζ).mp hζ
-    have hLeft : ((faceLeft ξ).1.1 : ℝ) ≤ (ζ.1.1 : ℝ) := by
+    have hLeft : ((faceLeft ξ).val.1 : ℝ) ≤ (ζ.val.1 : ℝ) := by
       exact_mod_cast hζBounds.1
-    have hRightFirst : (ζ.1.1 : ℝ) ≤ ((faceRight ξ).1.1 : ℝ) := by
+    have hRightFirst : (ζ.val.1 : ℝ) ≤ ((faceRight ξ).val.1 : ℝ) := by
       exact_mod_cast hζBounds.2
-    have hηRight : η.1 ≤ ((faceRight ξ).1.1 : ℝ) := by
+    have hηRight : η.1 ≤ ((faceRight ξ).val.1 : ℝ) := by
       calc
-        η.1 = (ζ.1.1 : ℝ) := (hζFirst.trans hqFirst).symm
-        _ ≤ ((faceRight ξ).1.1 : ℝ) := hRightFirst
-    have hζSum : (ζ.1.1 : ℝ) + (ζ.1.2 : ℝ) = 1 := by
-      exact_mod_cast ζ.2.2.2
-    have hRightSum : ((faceRight ξ).1.1 : ℝ) +
-        ((faceRight ξ).1.2 : ℝ) = 1 := (faceRight ξ).2.2.2
-    have hRightSecond : ((faceRight ξ).1.2 : ℝ) ≤ (ζ.1.2 : ℝ) := by
+        η.1 = (ζ.val.1 : ℝ) := (hζFirst.trans hqFirst).symm
+        _ ≤ ((faceRight ξ).val.1 : ℝ) := hRightFirst
+    have hζSum : (ζ.val.1 : ℝ) + (ζ.val.2 : ℝ) = 1 := by
+      exact_mod_cast ζ.property.2.2
+    have hRightSum : ((faceRight ξ).val.1 : ℝ) +
+        ((faceRight ξ).val.2 : ℝ) = 1 := (faceRight ξ).property.2.2
+    have hRightSecond : ((faceRight ξ).val.2 : ℝ) ≤ (ζ.val.2 : ℝ) := by
       linarith
     exact ⟨hLeft.trans_eq (hζFirst.trans hqFirst), hηRight,
       hRightSecond.trans_eq hζSecond⟩
@@ -161,11 +161,11 @@ private theorem normalized_face_coordinate_liminf_bounds
     clusterPair_of_clusterFst p r₁ (limsup r₁ atTop) (fun _ => rfl) hpBox hSup₁
   obtain ⟨ηInf₂, hηInf₂, hηInf₂Coord⟩ :=
     clusterPair_of_clusterSnd p r₂ (liminf r₂ atTop) (fun _ => rfl) hpBox hInf₂
-  have hliminf₁ : ((faceLeft ξ).1.1 : ℝ) ≤ liminf r₁ atTop := by
+  have hliminf₁ : ((faceLeft ξ).val.1 : ℝ) ≤ liminf r₁ atTop := by
     simpa only [hηInf₁Coord] using (hClusterBounds ηInf₁ hηInf₁).1
-  have hlimsup₁ : limsup r₁ atTop ≤ ((faceRight ξ).1.1 : ℝ) := by
+  have hlimsup₁ : limsup r₁ atTop ≤ ((faceRight ξ).val.1 : ℝ) := by
     simpa only [hηSup₁Coord] using (hClusterBounds ηSup₁ hηSup₁).2.1
-  have hliminf₂ : ((faceRight ξ).1.2 : ℝ) ≤ liminf r₂ atTop := by
+  have hliminf₂ : ((faceRight ξ).val.2 : ℝ) ≤ liminf r₂ atTop := by
     simpa only [hηInf₂Coord] using (hClusterBounds ηInf₂ hηInf₂).2.2
   exact ⟨hBelow₁, hBelow₂, ⟨hliminf₁, hlimsup₁⟩, hliminf₂⟩
 
@@ -199,7 +199,7 @@ are formed. -/
 theorem faceDirectedSequence_coordinates_tendsto
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (v : ℕ → Lattice)
     (hDirected : IsFaceDirectedSequence g ξ v) :
     Tendsto (fun n => (v n).1) atTop atTop ∧
@@ -214,12 +214,12 @@ theorem faceDirectedSequence_coordinates_tendsto
   let r₁ : ℕ → ℝ := fun n => (normalizedLatticePoint (v n)).1
   let r₂ : ℕ → ℝ := fun n => (normalizedLatticePoint (v n)).2
   -- Both face endpoints stay away from the coordinate axes (`eq:buslim`).
-  have hleftPos : (0 : ℝ) < ((faceLeft ξ).1.1 : ℝ) := by
-    exact_mod_cast (faceLeft ξ).2.1
-  have hrightSecondPos : (0 : ℝ) < ((faceRight ξ).1.2 : ℝ) := by
-    exact_mod_cast (faceRight ξ).2.2.1
-  let a₁ : ℝ := ((faceLeft ξ).1.1 : ℝ) / 2
-  let a₂ : ℝ := ((faceRight ξ).1.2 : ℝ) / 2
+  have hleftPos : (0 : ℝ) < ((faceLeft ξ).val.1 : ℝ) := by
+    exact_mod_cast (faceLeft ξ).property.1
+  have hrightSecondPos : (0 : ℝ) < ((faceRight ξ).val.2 : ℝ) := by
+    exact_mod_cast (faceRight ξ).property.2.1
+  let a₁ : ℝ := ((faceLeft ξ).val.1 : ℝ) / 2
+  let a₂ : ℝ := ((faceRight ξ).val.2 : ℝ) / 2
   have ha₁ : 0 < a₁ := by dsimp [a₁]; linarith
   have ha₂ : 0 < a₂ := by dsimp [a₂]; linarith
   have ha₁lim : a₁ < liminf r₁ atTop := by dsimp [a₁]; linarith
@@ -252,12 +252,12 @@ original targets (`eq:buslim`). The sequence keeps its original arbitrary indice
 theorem faceDirectedSequence_approachesFaceInterval
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (v : ℕ → Lattice)
     (hDirected : IsFaceDirectedSequence g ξ v) :
     ∃ left right : Direction,
       (∀ η : Direction, η ∈ gFace g ξ ↔
-        left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1) ∧
+        left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1) ∧
       approachesFaceInterval
           (fun n : ℕ => ((v n).1.toNat, (v n).2.toNat)) left right ∧
         ∀ᶠ n : ℕ in atTop,
@@ -318,10 +318,10 @@ theorem faceDirectedSequence_approachesFaceInterval
     Filter.liminf_congr hTargetRatioEq
   have hTargetLimsupEq : limsup targetRatio atTop = limsup r₁ atTop :=
     Filter.limsup_congr hTargetRatioEq
-  have hTargetLiminf : ((faceLeft ξ).1.1 : ℝ) ≤ liminf targetRatio atTop := by
+  have hTargetLiminf : ((faceLeft ξ).val.1 : ℝ) ≤ liminf targetRatio atTop := by
     rw [hTargetLiminfEq]
     exact hliminf₁
-  have hTargetLimsup : limsup targetRatio atTop ≤ ((faceRight ξ).1.1 : ℝ) := by
+  have hTargetLimsup : limsup targetRatio atTop ≤ ((faceRight ξ).val.1 : ℝ) := by
     rw [hTargetLimsupEq]
     exact hlimsup₁
   have hAgreement : ∀ᶠ n : ℕ in atTop,
@@ -338,12 +338,12 @@ eventually recover the original signed targets (`eq:buslim`). -/
 theorem faceDirectedSequence_translated_targets
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (v : ℕ → Lattice)
     (hDirected : IsFaceDirectedSequence g ξ v) (x : Lattice) :
     ∃ left right : Direction,
       (∀ η : Direction, η ∈ gFace g ξ ↔
-        left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1) ∧
+        left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1) ∧
       let targets : ℕ → ℕ × ℕ := fun n => ((v n).1.toNat, (v n).2.toNat)
       let d : ℕ → ℕ × ℕ := fun n =>
         ((((targets n).1 : ℤ) - x.1).toNat, (((targets n).2 : ℤ) - x.2).toNat)
@@ -382,18 +382,18 @@ theorem faceDirectedSequence_translated_targets
     isBoundedUnder_of_eventually_ge (Eventually.of_forall fun n => (hBaseBounds n).1)
   have hBaseAbove : (atTop : Filter ℕ).IsBoundedUnder (· ≤ ·) baseRatio :=
     isBoundedUnder_of_eventually_le (Eventually.of_forall fun n => (hBaseBounds n).2)
-  have hBaseLiminf : ((faceLeft.1.1 : ℝ)) ≤ liminf baseRatio atTop := by
+  have hBaseLiminf : ((faceLeft.val.1 : ℝ)) ≤ liminf baseRatio atTop := by
     simpa only [baseRatio] using hBase.2.1
-  have hBaseLimsup : limsup baseRatio atTop ≤ ((faceRight.1.1 : ℝ)) := by
+  have hBaseLimsup : limsup baseRatio atTop ≤ ((faceRight.val.1 : ℝ)) := by
     simpa only [baseRatio] using hBase.2.2
   have hErrorLiminf : liminf error atTop = 0 := hError.liminf_eq
   have hErrorLimsup : limsup error atTop = 0 := hError.limsup_eq
   have hTranslatedEqSum : translatedRatio =ᶠ[atTop]
       (fun n : ℕ => baseRatio n + error n) :=
     Eventually.of_forall hRatioIdentity
-  have hTranslatedLiminf : ((faceLeft.1.1 : ℝ)) ≤ liminf translatedRatio atTop := by
+  have hTranslatedLiminf : ((faceLeft.val.1 : ℝ)) ≤ liminf translatedRatio atTop := by
     calc
-      ((faceLeft.1.1 : ℝ)) ≤ liminf baseRatio atTop + liminf error atTop := by
+      ((faceLeft.val.1 : ℝ)) ≤ liminf baseRatio atTop + liminf error atTop := by
         rw [hErrorLiminf]
         simpa using hBaseLiminf
       _ ≤ liminf (fun n : ℕ => baseRatio n + error n) atTop :=
@@ -401,7 +401,7 @@ theorem faceDirectedSequence_translated_targets
           hError.isCoboundedUnder_ge
       _ = liminf translatedRatio atTop :=
         (Filter.liminf_congr hTranslatedEqSum).symm
-  have hTranslatedLimsup : limsup translatedRatio atTop ≤ ((faceRight.1.1 : ℝ)) := by
+  have hTranslatedLimsup : limsup translatedRatio atTop ≤ ((faceRight.val.1 : ℝ)) := by
     calc
       limsup translatedRatio atTop =
           limsup (fun n : ℕ => baseRatio n + error n) atTop :=
@@ -409,7 +409,7 @@ theorem faceDirectedSequence_translated_targets
       _ ≤ limsup baseRatio atTop + limsup error atTop :=
         limsup_add_le hBaseBelow hBaseAbove hError.isCoboundedUnder_le
           hError.isBoundedUnder_le
-      _ ≤ ((faceRight.1.1 : ℝ)) := by
+      _ ≤ ((faceRight.val.1 : ℝ)) := by
         rw [hErrorLimsup]
         simpa using hBaseLimsup
   -- The translated natural endpoint eventually equals the original signed target.
@@ -429,7 +429,7 @@ Both signed coordinate comparisons hold on one tail. -/
 theorem faceDirectedSequence_eventually_reaches
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (v : ℕ → Lattice)
     (hDirected : IsFaceDirectedSequence g ξ v) (x : Lattice) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → x ≤ v n := by

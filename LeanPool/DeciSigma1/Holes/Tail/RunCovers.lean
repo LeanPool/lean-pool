@@ -228,10 +228,10 @@ theorem exists_hole_with_run_cover (C : LevelBounds (Fintype.card α) k (Fintype
   have heD : ∀ l, l ≤ F.level → C.periodBound l ≤ C.periodBound (levelCount k) :=
       fun l hl => C.periodBound_mono (hl.trans F.le_top)
   -- the ray lengths: a solution of the ray system above the required lower bounds
-  let st : {i // i ∈ F.rays} → S := fun i => M.start i.1
-  let J : {i // i ∈ F.rays} → ℕ := fun i => M.firstRejection W i.1
+  let st : {i // i ∈ F.rays} → S := fun i => M.start i.val
+  let J : {i // i ∈ F.rays} → ℕ := fun i => M.firstRejection W i.val
   obtain ⟨L, hsat, hlow⟩ := Arithmetic.DifferenceSystem.exists_long_solution _ F.no_positive_cycle
-    (fun i : {i // i ∈ F.rays} => F.endCut i.1 + J i + maxOnset F.ray + 2 * maxPeriod F.ray +
+    (fun i : {i // i ∈ F.rays} => F.endCut i.val + J i + maxOnset F.ray + 2 * maxPeriod F.ray +
         totalLength W + 1)
   let W' : Fin k → List α := fun i =>
     if h : i ∈ F.rays then streamPrefix (F.ray ⟨i, h⟩).stream (L ⟨i, h⟩) else W i
@@ -266,12 +266,13 @@ theorem exists_hole_with_run_cover (C : LevelBounds (Fintype.card α) k (Fintype
   have hK : ∀ (j : {i // i ∈ F.rays}) b p, b ≤ L j →
       M.admitted p (rayState M (st j) (F.ray j) b) = true → b ≤ J j := by
     intro j b p hb hadm
-    have hq : rayState M (st j) (F.ray j) b = M.runPrefix W' j.1 b := by
-      simp only [rayState, Table.runPrefix, hWr j.1 j.2, take_streamPrefix, min_eq_left hb, st]
+    have hq : rayState M (st j) (F.ray j) b = M.runPrefix W' j.val b := by
+      simp only [rayState, Table.runPrefix, hWr j.val j.property, take_streamPrefix,
+        min_eq_left hb, st]
     rw [hq] at hadm
     have :=
-        StructuralReader.admitted_target_le_firstRejection (helig j.1)
-            (by rw [hlenr j.1 j.2]; exact hb) hadm
+        StructuralReader.admitted_target_le_firstRejection (helig j.val)
+            (by rw [hlenr j.val j.property]; exact hb) hadm
     rw [hJ] at this
     exact this
   have hchan : ∀ i j, ∀ pq ∈ M.channel W' i j, M.admitted pq.1 pq.2 = false := by
@@ -280,7 +281,7 @@ theorem exists_hole_with_run_cover (C : LevelBounds (Fintype.card α) k (Fintype
     · -- ray host, ray target
       have key := ray_prefix_hole (M := M) st F.ray J L hK
         (fun j => by have := hlow j; simp only [J] at this ⊢; omega)
-        (fun i a b => F.no_self_admission i.1 i.2 a b) hsat ⟨i, hi⟩ ⟨j, hj⟩ pq
+        (fun i a b => F.no_self_admission i.val i.property a b) hsat ⟨i, hi⟩ ⟨j, hj⟩ pq
       apply key
       simp only [Table.channel] at hpq
       rw [hWr i hi, hWr j hj] at hpq

@@ -157,9 +157,9 @@ lemma rise (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
       rw [Amp.integral_swap _ d]
       exact integral_congr_ae (.of_forall fun x => by dsimp only; rw [Amp.eval_left _ _ (c x),eval])
   let H x (g : pos ℝ) := flag g * f x g
-  have flg := flag_cont.comp (continuous_subtype_val (p := fun x => x ∈ pos ℝ))
+  have flg := flag_cont.comp (continuous_subtypeVal (p := fun x => x ∈ pos ℝ))
   have ch : Continuous (Function.uncurry H) := (flg.comp continuous_snd).mul
-    (cf.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)))
+    (cf.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))
   refine (Gram.holo μ sky_cont (continuous_stair.subtype_mk stair_pos) sky_stair ch ?bd ?cross
       a).elim ?_main
   case _main =>
@@ -178,7 +178,8 @@ lemma rise (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
     exact mul_le_mul ((b g hg).trans (le_abs_self _)) (bd x g) (norm_nonneg _) (abs_nonneg _)
   · intro g
     refine ⟨_,beam_holo N (sky g),fun h => ?_⟩
-    rw [← glow_sky g.2 h.2, mul_left_comm, ← coefficient _ (mul_mem (inv_mem g.2) h.2)]
+    rw [← glow_sky g.property h.property, mul_left_comm,
+        ← coefficient _ (mul_mem (inv_mem g.property) h.property)]
     unfold W
     rw [← stationary, ← integral_const_mul]
     exact integral_congr_ae (.of_forall fun x => by simp only [H,map_mul]; ring)

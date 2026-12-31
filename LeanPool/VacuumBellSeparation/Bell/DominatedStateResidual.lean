@@ -26,20 +26,20 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-- Dominated state residual given by `(1 - t)⁻¹ • (ω.1 - t • φ.1)`. -/
 def dominatedStateResidual (M : VonNeumannAlgebra H) (ω φ : StateSpace M) (t : ℝ) :
-    StrongDual ℂ M.toStarSubalgebra := (1 - t)⁻¹ • (ω.1 - t • φ.1)
+    StrongDual ℂ M.toStarSubalgebra := (1 - t)⁻¹ • (ω.val - t • φ.val)
 
 theorem dominatedStateResidual_isState (M : VonNeumannAlgebra H)
     (ω φ : StateSpace M) {t : ℝ} (ht1 : t < 1)
-    (hdom : ∀ T : M.toStarSubalgebra, 0 ≤ T → t • φ.1 T ≤ ω.1 T) :
+    (hdom : ∀ T : M.toStarSubalgebra, 0 ≤ T → t • φ.val T ≤ ω.val T) :
     IsStateFunctional M (dominatedStateResidual M ω φ t) := by
   let ψ : M.toStarSubalgebra →ₚ[ℂ] ℂ := {
     toLinearMap := (dominatedStateResidual M ω φ t).toLinearMap
     monotone' := by
       intro X Y hXY
-      have hp : 0 ≤ ω.1 (Y - X) - t • φ.1 (Y - X) :=
+      have hp : 0 ≤ ω.val (Y - X) - t • φ.val (Y - X) :=
         sub_nonneg.mpr (hdom (Y - X) (sub_nonneg.mpr hXY))
       have he : dominatedStateResidual M ω φ t Y - dominatedStateResidual M ω φ t X =
-          (1 - t)⁻¹ • (ω.1 (Y - X) - t • φ.1 (Y - X)) := by
+          (1 - t)⁻¹ • (ω.val (Y - X) - t • φ.val (Y - X)) := by
         simp only [dominatedStateResidual, smul_apply,
           sub_apply, map_sub, smul_sub]
         abel
@@ -48,15 +48,15 @@ theorem dominatedStateResidual_isState (M : VonNeumannAlgebra H)
       rw [he]
       exact smul_nonneg (inv_nonneg.mpr (sub_pos.mpr ht1).le) hp }
   refine ⟨ψ, ?_, fun _ => rfl⟩
-  change (1 - t)⁻¹ • (ω.1 1 - t • φ.1 1) = (1 : ℂ)
-  have he : ω.1 1 - t • φ.1 1 = (1 - t) • (1 : ℂ) := by
-    rw [ω.2.apply_one, φ.2.apply_one, sub_smul, one_smul]
+  change (1 - t)⁻¹ • (ω.val 1 - t • φ.val 1) = (1 : ℂ)
+  have he : ω.val 1 - t • φ.val 1 = (1 - t) • (1 : ℂ) := by
+    rw [ω.property.apply_one, φ.property.apply_one, sub_smul, one_smul]
   rw [he, smul_smul, inv_mul_cancel₀ (sub_pos.mpr ht1).ne', one_smul]
 
 theorem dominatedStateResidual_decomposition (M : VonNeumannAlgebra H)
     (ω φ : StateSpace M) {t : ℝ} (ht1 : t < 1) (T : M.toStarSubalgebra) :
-    t • φ.1 T + (1 - t) • dominatedStateResidual M ω φ t T = ω.1 T := by
-  change t • φ.1 T + (1 - t) • ((1 - t)⁻¹ • (ω.1 T - t • φ.1 T)) = ω.1 T
+    t • φ.val T + (1 - t) • dominatedStateResidual M ω φ t T = ω.val T := by
+  change t • φ.val T + (1 - t) • ((1 - t)⁻¹ • (ω.val T - t • φ.val T)) = ω.val T
   rw [smul_smul, mul_inv_cancel₀ (sub_pos.mpr ht1).ne', one_smul]
   abel
 
@@ -64,15 +64,15 @@ theorem dominatedStateResidual_decomposition (M : VonNeumannAlgebra H)
 original joint algebra. The complementary state is proved to exist. -/
 theorem jointBellCorrelation_maximal_of_dominated (A B : VonNeumannAlgebra H)
     (hcomm : Commuting A B) (ω φ : StateSpace (jointAlgebra A B))
-    (hmax : jointBellCorrelation A B ω.1 = Real.sqrt 2)
+    (hmax : jointBellCorrelation A B ω.val = Real.sqrt 2)
     {t : ℝ} (ht : 0 < t) (ht1 : t < 1)
     (hdom : ∀ T : (jointAlgebra A B).toStarSubalgebra,
-      0 ≤ T → t • φ.1 T ≤ ω.1 T) :
-    jointBellCorrelation A B φ.1 = Real.sqrt 2 := by
+      0 ≤ T → t • φ.val T ≤ ω.val T) :
+    jointBellCorrelation A B φ.val = Real.sqrt 2 := by
   let ψ : StateSpace (jointAlgebra A B) :=
     ⟨dominatedStateResidual (jointAlgebra A B) ω φ t,
       dominatedStateResidual_isState _ ω φ ht1 hdom⟩
-  have he : (fun T => t • φ.1 T + (1 - t) • ψ.1 T) = ω.1 := by
+  have he : (fun T => t • φ.val T + (1 - t) • ψ.val T) = ω.val := by
     funext T
     exact dominatedStateResidual_decomposition _ ω φ ht1 T
   exact (jointBellCorrelation_state_maximal_components A B hcomm φ ψ ht ht1

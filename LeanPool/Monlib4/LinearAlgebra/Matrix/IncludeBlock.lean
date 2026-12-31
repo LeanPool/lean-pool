@@ -88,7 +88,8 @@ def includeBlock {o : Type _} [DecidableEq o] {m' : o → Type _} {α : Type _} 
 theorem includeBlock_apply {o : Type _} [DecidableEq o] {m' : o → Type _} {α : Type _}
     [CommSemiring α] {i : o} (x : Matrix (m' i) (m' i) α) :
     (includeBlock : Matrix (m' i) (m' i) α →ₗ[α] PiMat α o m') x = fun j : o =>
-      dite (i = j) (fun h => Eq.mp (by rw [h]) x) fun _ => 0 := by
+      dite (i = j) (fun h => Eq.mp (congrArg (fun k => Matrix (m' k) (m' k) α) h) x)
+        fun _ => 0 := by
   ext j₁ j₂ j₃
   simp only [includeBlock, LinearMap.coe_single, Pi.single, Function.update, eq_comm,
     Pi.zero_apply]
@@ -425,7 +426,7 @@ theorem mul {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
 def hasMul {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)] :
     Mul (BlockDiagonals R k s)
-    where mul x y := ⟨↑x * ↑y, IsBlockDiagonal.mul x.2 y.2⟩
+    where mul x y := ⟨↑x * ↑y, IsBlockDiagonal.mul x.property y.property⟩
 
 theorem coe_mul {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)]
@@ -470,7 +471,7 @@ theorem npow {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
 def hasNpow {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)] [∀ i, DecidableEq (s i)] :
     Pow (BlockDiagonals R k s) ℕ
-    where pow x n := ⟨(x : Matrix (Σ i, s i) (Σ i, s i) R) ^ n, IsBlockDiagonal.npow n x.2⟩
+    where pow x n := ⟨(x : Matrix (Σ i, s i) (Σ i, s i) R) ^ n, IsBlockDiagonal.npow n x.property⟩
 
 theorem coe_npow {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
     [∀ i, Fintype (s i)] [∀ i, DecidableEq (s i)] (n : ℕ)
@@ -557,7 +558,7 @@ end IsBlockDiagonal
 /-- Block-diagonal matrices are algebra-equivalent to block-indexed matrix families. -/
 @[simps]
 def isBlockDiagonalPiAlgEquiv {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _}
-    [∀ i, Fintype (s i)] [∀ i, DecidableEq (s i)] :
+    [∀ i, Fintype (s i)] :
     (BlockDiagonals R k s) ≃ₐ[R] PiMat R k s
     where
   toFun x := blockDiag' (x : Matrix (Σ i, s i) (Σ i, s i) R)
@@ -573,10 +574,9 @@ def isBlockDiagonalPiAlgEquiv {k : Type _} [Fintype k] [DecidableEq k] {s : k �
       blockDiag' (x : Matrix (Σ i, s i) (Σ i, s i) R) +
         blockDiag' (y : Matrix (Σ i, s i) (Σ i, s i) R)
     exact blockDiag'_add _ _
-  commutes' r := by
+  map_smul' r x := by
     ext i a b
-    simp only [Algebra.algebraMap_eq_smul_one, IsBlockDiagonal.coe_smul,
-      IsBlockDiagonal.coe_one, blockDiag'_smul, blockDiag'_one, Pi.smul_apply]
+    simp only [IsBlockDiagonal.coe_smul, blockDiag'_smul, Pi.smul_apply]
   map_mul' x y := by
     apply blockDiagonal'_injective
     calc
@@ -625,7 +625,7 @@ namespace isBlockDiagonalPiAlgEquiv
 
 theorem map_star {R : Type _} [CommSemiring R] [StarAddMonoid R]
     {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _} [∀ i, Fintype (s i)]
-    [∀ i, DecidableEq (s i)] (x : (BlockDiagonals R k s)) :
+    (x : (BlockDiagonals R k s)) :
     Matrix.isBlockDiagonalPiAlgEquiv (star x) = star (Matrix.isBlockDiagonalPiAlgEquiv x) := by
   ext1
   simp_rw [Pi.star_apply, isBlockDiagonalPiAlgEquiv_apply, IsBlockDiagonal.coe_star,
@@ -634,7 +634,7 @@ theorem map_star {R : Type _} [CommSemiring R] [StarAddMonoid R]
 
 theorem symm_map_star {R : Type _} [CommSemiring R] [StarAddMonoid R]
     {k : Type _} [Fintype k] [DecidableEq k] {s : k → Type _} [∀ i, Fintype (s i)]
-    [∀ i, DecidableEq (s i)] (x : PiMat R k s) :
+    (x : PiMat R k s) :
     Matrix.isBlockDiagonalPiAlgEquiv.symm (star x) =
       star (Matrix.isBlockDiagonalPiAlgEquiv.symm x) := by
   ext1
@@ -685,7 +685,7 @@ theorem apply_of_ne {R : Type _} [CommSemiring R] {k : Type _} [DecidableEq k]
 theorem apply_of_ne_coe {R : Type _} [CommSemiring R] {k : Type _} [DecidableEq k] {s : k → Type _}
     (x : (BlockDiagonals R k s)) (i j : Σ i, s i)
     (h : i.fst ≠ j.fst) : (x : Matrix (Σ i, s i) (Σ i, s i) R) i j = 0 :=
-  IsBlockDiagonal.apply_of_ne x.2 i j h
+  IsBlockDiagonal.apply_of_ne x.property i j h
 
 open scoped Kronecker
 

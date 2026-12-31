@@ -113,6 +113,35 @@ def TubeOn {E : Type*} [TopologicalSpace E]
     (∀ k : ℕ, k ≤ w.length → PositiveWord.LegalOn (W.take k) V) ∧
     (∀ A Z : PositiveWord, W = A ++ Z → A.LegalOn V ∧ Z.LegalOn (A.eval '' V)))
 
+private theorem rawEval_regular_at (d : ℕ) :
+    ∀ (w : List (Coefficients (Fin d → ℝ))) (z : (Fin d → ℝ) × ℝ),
+      (∀ k, k ≤ w.length → 0 < rawEval (w.take k) z.1 z.2) →
+      ((∀ s ∈ w, ContinuousAt s.a z.1 ∧ ContinuousAt s.c z.1 ∧ ContinuousAt s.nu z.1) →
+        ContinuousAt (fun q ↦ rawEval w q.1 q.2) z) ∧
+      ((∀ s ∈ w, AnalyticAt ℝ s.a z.1 ∧ AnalyticAt ℝ s.c z.1 ∧ AnalyticAt ℝ s.nu z.1) →
+        AnalyticAt ℝ (fun q ↦ rawEval w q.1 q.2) z) := by
+  classical
+  intro w
+  induction w using List.reverseRecOn with
+  | nil => intro z hz; exact ⟨fun _ ↦ continuousAt_snd, fun _ ↦ analyticAt_snd⟩
+  | append_singleton w s ih =>
+    intro z hz
+    have hw : ∀ k, k ≤ w.length → 0 < rawEval (w.take k) z.1 z.2 := by
+      intro k hk
+      simpa [List.take_append_of_le_length hk] using hz k (by simp; omega)
+    have hp : 0 < rawEval w z.1 z.2 := by simpa using hw w.length le_rfl
+    have hatom := positive_power_atom_regularity d s.a s.c s.nu
+      (fun q ↦ rawEval w q.1 q.2) z hp
+    constructor
+    · intro hc
+      have hs := hc s (by simp)
+      have hwc := (ih z hw).1 (fun t ht ↦ hc t (by simp [ht]))
+      simpa [rawEval, List.foldl_append] using hatom.1 hs.1 hs.2.1 hs.2.2 hwc
+    · intro hc
+      have hs := hc s (by simp)
+      have hwa := (ih z hw).2 (fun t ht ↦ hc t (by simp [ht]))
+      simpa [rawEval, List.foldl_append] using hatom.2 hs.1 hs.2.1 hs.2.2 hwa
+
 /-- Finitely many locally positive power words admit one common open legal tube.
 
 Source: `literature/source/Hilbert16_PowerLowerBound_Proof.tex`, §1.1, lines 53–78,
@@ -201,32 +230,7 @@ theorem uniform_legal_tube (d : ℕ)
         ∃ l r : ℝ, 0 < l ∧ l < a ∧ b < r ∧ Ioo l r ⊆ V ∧
           TubeOn inventory extra U (Ioo l r)) := by
   classical
-  have reg : ∀ (w : List (Coefficients (Fin d → ℝ))) (z : (Fin d → ℝ) × ℝ),
-      (∀ k, k ≤ w.length → 0 < rawEval (w.take k) z.1 z.2) →
-      ((∀ s ∈ w, ContinuousAt s.a z.1 ∧ ContinuousAt s.c z.1 ∧ ContinuousAt s.nu z.1) →
-        ContinuousAt (fun q ↦ rawEval w q.1 q.2) z) ∧
-      ((∀ s ∈ w, AnalyticAt ℝ s.a z.1 ∧ AnalyticAt ℝ s.c z.1 ∧ AnalyticAt ℝ s.nu z.1) →
-        AnalyticAt ℝ (fun q ↦ rawEval w q.1 q.2) z) := by
-    intro w
-    induction w using List.reverseRecOn with
-    | nil => intro z hz; exact ⟨fun _ ↦ continuousAt_snd, fun _ ↦ analyticAt_snd⟩
-    | append_singleton w s ih =>
-      intro z hz
-      have hw : ∀ k, k ≤ w.length → 0 < rawEval (w.take k) z.1 z.2 := by
-        intro k hk
-        simpa [List.take_append_of_le_length hk] using hz k (by simp; omega)
-      have hp : 0 < rawEval w z.1 z.2 := by simpa using hw w.length le_rfl
-      have hatom := positive_power_atom_regularity d s.a s.c s.nu
-        (fun q ↦ rawEval w q.1 q.2) z hp
-      constructor
-      · intro hc
-        have hs := hc s (by simp)
-        have hwc := (ih z hw).1 (fun t ht ↦ hc t (by simp [ht]))
-        simpa [rawEval, List.foldl_append] using hatom.1 hs.1 hs.2.1 hs.2.2 hwc
-      · intro hc
-        have hs := hc s (by simp)
-        have hwa := (ih z hw).2 (fun t ht ↦ hc t (by simp [ht]))
-        simpa [rawEval, List.foldl_append] using hatom.2 hs.1 hs.2.1 hs.2.2 hwa
+  have reg := rawEval_regular_at d
   have pref_eq : ∀ (w : List (Coefficients (Fin d → ℝ))) p (h : PositiveAt w p) k x,
       (toWord w p h).prefixEval k x = rawEval (w.take k) p x := by
     intro w

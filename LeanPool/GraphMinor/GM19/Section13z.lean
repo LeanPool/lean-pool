@@ -36,10 +36,11 @@ namespace TangleDatum
 structure IsSkPart (D : TangleDatum cap χ) (Δ : Set Shat) (Sk : Drawing Shat)
   (G : Drawing Δ) : Prop where
   sk : IsSkHat cap D.P.Γ Sk
-  mem_U : ∀ z : Δ, z ∈ G.U ↔ z.1 ∈ Sk.U
-  mem_V : ∀ z : Δ, z ∈ G.V ↔ z.1 ∈ D.P.Γ.hatV cap
+  mem_U : ∀ z : Δ, z ∈ G.U ↔ z.val ∈ Sk.U
+  mem_V : ∀ z : Δ, z ∈ G.V ↔ z.val ∈ D.P.Γ.hatV cap
   proper : G.IsProper
-  link : ∀ e (x y : Δ), G.toGraph.IsLink e x y → x = y ∨ ∃ a b, cap.emb a = x.1 ∧ cap.emb b = y.1
+  link : ∀ e (x y : Δ), G.toGraph.IsLink e x y → x = y ∨ ∃ a b, cap.emb a = x.val ∧ cap.emb b =
+      y.val
     ∧ D.P.Γ.skAdj.Adj a b
 
 variable {D : TangleDatum cap χ} {Δ : Set Shat} {Sk : Drawing Shat} {G : Drawing Δ}
@@ -69,19 +70,19 @@ theorem exists_isSkPart (D : TangleDatum cap χ) (hΔ : IsClosedDisc Δ)
     rw [hU'] at hx
     exact ⟨⟨x, hx.2⟩, rfl⟩
   refine ⟨Sk, D'.comap hj hP, hSk, fun z ↦ ?_, fun z ↦ ?_, ?_, ?_⟩
-  · change z.1 ∈ D'.U ↔ _
+  · change z.val ∈ D'.U ↔ _
     rw [hU']
-    exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, z.2⟩⟩
-  · change z.1 ∈ D'.V ↔ _
+    exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, z.property⟩⟩
+  · change z.val ∈ D'.V ↔ _
     rw [hV', hSk.hV]
-    exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, z.2⟩⟩
+    exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, z.property⟩⟩
   · rintro z ⟨hz₁, hz₂⟩
-    have hb : z.1 ∈ discBd Δ := ⟨z, hz₁, rfl⟩
-    change z.1 ∈ D'.U at hz₂
+    have hb : z.val ∈ discBd Δ := ⟨z, hz₁, rfl⟩
+    change z.val ∈ D'.U at hz₂
     rw [hU'] at hz₂
-    change z.1 ∈ D'.V
+    change z.val ∈ D'.V
     rw [hV', hSk.hV]
-    exact ⟨hrad _ hz₂.1 (hbd hb), z.2⟩
+    exact ⟨hrad _ hz₂.1 (hbd hb), z.property⟩
   · intro e x y hl
     by_cases hxy : x = y
     · exact .inl hxy
@@ -93,12 +94,12 @@ theorem exists_isSkPart (D : TangleDatum cap χ) (hΔ : IsClosedDisc Δ)
     obtain ⟨heS, -⟩ := (hE' _).mp heE
     obtain ⟨f, hf, hfe⟩ := hSk.edge_iff.mp heS
     obtain ⟨c, hc'⟩ := D.P.Γ.exists_isSkEdgeIn hf
-    have hmem : ∀ z : Δ, z ∈ closure e → z ∈ (D'.comap hj hP).V → ∃ a, cap.emb a = z.1
+    have hmem : ∀ z : Δ, z ∈ closure e → z ∈ (D'.comap hj hP).V → ∃ a, cap.emb a = z.val
       ∧ a ∈ D.P.Γ.V ∧ a ∈ tilde c := fun z hz hzV ↦ by
-      have hz₁ : z.1 ∈ D'.V := hzV
+      have hz₁ : z.val ∈ D'.V := hzV
       rw [hV', hSk.hV] at hz₁
       obtain ⟨a, ha, haz⟩ := hz₁.1
-      have hzcl : z.1 ∈ closure (Subtype.val '' e) := by
+      have hzcl : z.val ∈ closure (Subtype.val '' e) := by
         rw [hj.closure_image_eq]
         exact mem_image_of_mem _ hz
       rw [← hfe, (cap.isClosedEmbedding hS).closure_image_eq] at hzcl
@@ -119,10 +120,10 @@ theorem IsSkPart.exists_region (h : D.IsSkPart Δ Sk G) {R : Set Δ} (hR : R ∈
   Subtype.val '' R ⊆ q := by
   obtain ⟨y, hy, rfl⟩ := (mem_R_iff G).mp hR
   have hyR : y ∈ connectedComponentIn (univ \ G.U) y := mem_connectedComponentIn ⟨mem_univ _, hy⟩
-  have hoff : y.1 ∉ Sk.U := fun hn ↦ hy ((h.mem_U y).mpr hn)
+  have hoff : y.val ∉ Sk.U := fun hn ↦ hy ((h.mem_U y).mpr hn)
   obtain ⟨q, hq, hyq⟩ := exists_region_of_notMem hoff
   refine ⟨q, hq, subset_region hq (isPreconnected_connectedComponentIn.image _
-    continuous_subtype_val.continuousOn) ?_ (mem_image_of_mem _ hyR) hyq⟩
+    continuous_subtypeVal.continuousOn) ?_ (mem_image_of_mem _ hyR) hyq⟩
   refine disjoint_left.mpr ?_
   rintro _ ⟨z, hz, rfl⟩ hzU
   exact (connectedComponentIn_subset _ _ hz).2 ((h.mem_U z).mpr hzU)

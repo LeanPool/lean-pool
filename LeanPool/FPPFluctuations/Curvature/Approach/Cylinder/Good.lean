@@ -57,15 +57,15 @@ theorem cylinder_close_of_good {M K : ℕ} {H v C R d δ : ℝ} {ω : Config 1}
         (cylinderBandStart κ m (m / M) i.val * L) ((m / M) * L)
         (h + ((j.val : ℝ) - K) * δ) R d)
     (w w' : CylinderCandidate μ t L m κ h D φ)
-    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.1.2.2)
-    (hw' : IsCylinderTestWalk μ t L m κ h D φ H v ω w'.1.2.2)
-    {z z' : Vertex 1} (hz : z ∈ w.1.2.2.support) (hz' : z' ∈ w'.1.2.2.support)
+    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.val.2.2)
+    (hw' : IsCylinderTestWalk μ t L m κ h D φ H v ω w'.val.2.2)
+    {z z' : Vertex 1} (hz : z ∈ w.val.2.2.support) (hz' : z' ∈ w'.val.2.2.support)
     (hzz' : z.1 = z'.1) :
     |((z.2 0 - z'.2 0 : ℤ) : ℝ)| ≤ 100 * δ := by
   classical
   rw [← cylinder_same_column_offset t h hzz']
   by_contra! hsep
-  have hzreg := w.2.2.2.1 z hz
+  have hzreg := w.property.2.2.1 z hz
   obtain ⟨i, hi₀, hi₁⟩ := cylinder_band_cover hM hm hzreg.1 hzreg.2.1 hL
   let b := cylinderBandStart κ m (m / M) i.val
   have hb := cylinder_bandStart_bounds κ (Nat.div_le_self m M) i.val
@@ -93,9 +93,9 @@ theorem cylinder_tight_from_bands {M Mt : ℕ} {n γ H v C B : ℝ} {ω : Config
     (hpos : H * scaleW μ (m * L) t ≤ n ^ γ * scaleW μ ((m / Mt) * L : ℕ) t)
     (hcost : C * H * scaleR μ (m * L) t ≤ n ^ γ * scaleR μ ((m / Mt) * L : ℕ) t)
     (hclose : ∀ w w' : CylinderCandidate μ t L m κ h D φ,
-      IsCylinderTestWalk μ t L m κ h D φ H v ω w.1.2.2 →
-      IsCylinderTestWalk μ t L m κ h D φ H v ω w'.1.2.2 →
-      ∀ z ∈ w.1.2.2.support, ∀ z' ∈ w'.1.2.2.support, z.1 = z'.1 →
+      IsCylinderTestWalk μ t L m κ h D φ H v ω w.val.2.2 →
+      IsCylinderTestWalk μ t L m κ h D φ H v ω w'.val.2.2 →
+      ∀ z ∈ w.val.2.2.support, ∀ z' ∈ w'.val.2.2.support, z.1 = z'.1 →
         |((z.2 0 - z'.2 0 : ℤ) : ℝ)| ≤ B)
     (htwin : ∀ i : Fin (2 * Mt + 1), ω ∉ twinEvent μ t h
       (cylinderBandStart κ m (m / Mt) i.val * L) ((m / Mt) * L) n γ) :
@@ -122,10 +122,10 @@ theorem cylinder_tight_from_bands {M Mt : ℕ} {n γ H v C B : ℝ} {ω : Config
   · intro k hk hk'
     have h₀ := hbounds hk
     have h₁ := hbounds' hk'
-    have ha := compact_walkCutHeight_mem_support hL h₀ h₁ w.1.2.2 w.2.1
-    have ha' := compact_walkCutHeight_mem_support hL h₀ h₁ w'.1.2.2 w'.2.1
+    have ha := compact_walkCutHeight_mem_support hL h₀ h₁ w.val.2.2 w.property.1
+    have ha' := compact_walkCutHeight_mem_support hL h₀ h₁ w'.val.2.2 w'.property.1
     have hle := hclose w w' hw hw' _ ha _ ha' rfl
-    change |((walkCutHeight L k w.1.2.2 - walkCutHeight L k w'.1.2.2 : ℤ) : ℝ)| ≤ B at hle
+    change |((walkCutHeight L k w.val.2.2 - walkCutHeight L k w'.val.2.2 : ℤ) : ℝ)| ≤ B at hle
     rw [hheight k h₀ h₁, hheight' k h₀ h₁] at hle
     exact hle.trans hb
   · intro a b ha hb'₁ hlen

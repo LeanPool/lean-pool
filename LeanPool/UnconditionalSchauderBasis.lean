@@ -206,7 +206,7 @@ private theorem exists_perm_subseq_range_image_of_monotone_finset
       simpa [← hL_toFinset n, List.mem_toFinset] using hxA
     obtain ⟨i, hix⟩ := List.mem_iff_get.mp hxL
     refine ⟨i, ?_⟩
-    rw [hσFun_eq_get n i i.2, hix]
+    rw [hσFun_eq_get n i i.isLt, hix]
   let σ : Equiv.Perm ℕ := Equiv.ofBijective σFun ⟨hσFun_inj, hσFun_surj⟩
   refine ⟨σ, ?_⟩
   intro n
@@ -229,9 +229,9 @@ private theorem exists_perm_subseq_range_image_of_monotone_finset
     obtain ⟨i, hix⟩ := List.mem_iff_get.mp hxL
     rw [Finset.mem_image]
     refine ⟨i, ?_, ?_⟩
-    · simpa [hL_length n] using i.2
+    · simpa [hL_length n] using i.isLt
     · change σFun i = x
-      rw [hσFun_eq_get n i i.2, hix]
+      rw [hσFun_eq_get n i i.isLt, hix]
 
 omit [CompleteSpace E] in
 /--
@@ -1017,7 +1017,7 @@ private lemma exists_coordMaps_of_finiteProjectionBound
   let S : Submodule 𝕜 E := Submodule.span 𝕜 (Set.range x)
   let e : S →ₗ[𝕜] E := Submodule.subtype S
   let coordLin : Index → S →ₗ[𝕜] 𝕜 :=
-    fun i => (Finsupp.lapply i : (Index →₀ 𝕜) →ₗ[𝕜] 𝕜).comp h_li.repr
+    fun i => (FunLike.evalLinearMap 𝕜 (Index →₀ 𝕜) i : (Index →₀ 𝕜) →ₗ[𝕜] 𝕜).comp h_li.repr
   have h_dense : DenseRange e := by
     rw [denseRange_iff_closure_range]
     simpa [HasDenseSpan, S, e, LinearMap.range_eq_map, Submodule.range_subtype] using hx_dense

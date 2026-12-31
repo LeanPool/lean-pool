@@ -100,7 +100,7 @@ variable {Ω ι β : Type*}
 /-- The value of a process `u` at a random time `τ` that may be infinite, with the terminal
 variable `ξ` on `{τ = ⊤}`. -/
 def stoppedValueTerminal (u : ι → Ω → β) (ξ : Ω → β) (τ : Ω → WithTop ι) : Ω → β :=
-  fun ω ↦ WithTop.recTopCoe (C := fun _ ↦ β) (ξ ω) (u · ω) (τ ω)
+  fun ω ↦ WithTop.recTopCoe (motive := fun _ ↦ β) (ξ ω) (u · ω) (τ ω)
 
 variable {u : ι → Ω → β} {ξ : Ω → β} {σ τ : Ω → WithTop ι} {ω : Ω}
 

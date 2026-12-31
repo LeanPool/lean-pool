@@ -61,10 +61,10 @@ private lemma glow_tri (h : Knob) (k : rots ℝ) (z t : ℝ) :
     rw [night_on (tri_pos ..), night_on (tri_pos ..), ← spin_tri_pair z t u]
     ring
   have e : radial (tri z t (-u)) = radial (tri z t u) := by simp [radial_tri]
-  have ne := night.ne (mul_mem (tri_pos z t u) k.2.2)
+  have ne := night.ne (mul_mem (tri_pos z t u) k.property.2)
   have : (Real.cosh (t/2) : ℂ) ≠ 0 := by exact_mod_cast (Real.cosh_pos _).ne'
-  simp only [Shade.kernel, recipe, depth_mul, depth_orth k.2.1, depth_tri, add_zero,
-    radial_mul_orth _ k.2.1, e, glow, smul_eq_mul]
+  simp only [Shade.kernel, recipe, depth_mul, depth_orth k.property.1, depth_tri, add_zero,
+    radial_mul_orth _ k.property.1, e, glow, smul_eq_mul]
   rw [← mul_add, pair]
   field_simp
 
@@ -98,8 +98,8 @@ lemma trim {g : GL2 ℝ} (hg : g ∈ pos ℝ) (D : ℝ) :
   obtain ⟨z,t,u,k,hk,rfl⟩ := exists_tri_rots hg
   let l : rots ℝ := ⟨k,hk⟩
   refine ⟨tri D t u * l, mul_mem (tri_pos ..) hk.2, ?_, ?_, ?_, D-z, ?_⟩
-  · rw [depth_mul, depth_tri, depth_orth l.2.1, add_zero]
-  · rw [radial_mul_orth _ l.2.1, radial_mul_orth _ hk.1, radial_tri, radial_tri]
+  · rw [depth_mul, depth_tri, depth_orth l.property.1, add_zero]
+  · rw [radial_mul_orth _ l.property.1, radial_mul_orth _ hk.1, radial_tri, radial_tri]
   · rw [night.right, night.right _ l, night_on (tri_pos ..), night_on (tri_pos ..)]
     congr 1
     simp only [spin, tri_a, tri_b, tri_c, tri_d, sqrt_det_tri, val_real_ray,

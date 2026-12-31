@@ -49,8 +49,8 @@ variable {B : Type*} [TopologicalSpace B]
   [FiberBundle F E] [VectorBundle ℝ F E] [IsContinuousRiemannianBundle F E]
 
 /-- The fiber norm is continuous on the total space of a continuous metric bundle. -/
-theorem continuous_fiber_norm : Continuous (fun q : TotalSpace F E => ‖q.2‖) := by
-  have h : Continuous (fun q : TotalSpace F E => inner ℝ q.2 q.2) :=
+theorem continuous_fiber_norm : Continuous (fun q : TotalSpace F E => ‖q.snd‖) := by
+  have h : Continuous (fun q : TotalSpace F E => inner ℝ q.snd q.snd) :=
     Continuous.inner_bundle (F := F) continuous_id continuous_id
   simpa only [Function.comp_def, real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm] using
     Real.continuous_sqrt.comp h
@@ -59,7 +59,7 @@ theorem continuous_fiber_norm : Continuous (fun q : TotalSpace F E => ‖q.2‖)
 base is compact. The radius can be any real number. -/
 theorem isCompact_disk_over [T2Space B] [LocallyCompactSpace B]
     [FiniteDimensional ℝ F] {K : Set B} (hK : IsCompact K) (R : ℝ) :
-    IsCompact {q : TotalSpace F E | q.1 ∈ K ∧ ‖q.2‖ ≤ R} := by
+    IsCompact {q : TotalSpace F E | q.proj ∈ K ∧ ‖q.snd‖ ≤ R} := by
   classical
   choose C hCpos hC using eventually_norm_trivializationAt_lt F E
   let e := fun x : B => trivializationAt F E x
@@ -75,7 +75,7 @@ theorem isCompact_disk_over [T2Space B] [LocallyCompactSpace B]
     apply (e x).toOpenPartialHomeomorph.continuousOn_symm.mono
     intro z hz
     exact (e x).mem_target.mpr (hLsub x hz.1).1
-  have hclosed : IsClosed {q : TotalSpace F E | q.1 ∈ K ∧ ‖q.2‖ ≤ R} :=
+  have hclosed : IsClosed {q : TotalSpace F E | q.proj ∈ K ∧ ‖q.snd‖ ≤ R} :=
     (hK.isClosed.preimage (FiberBundle.continuous_proj F E)).inter
       (isClosed_le continuous_fiber_norm continuous_const)
   apply (s.isCompact_biUnion fun x _ => hA x).of_isClosed_subset hclosed
@@ -83,17 +83,17 @@ theorem isCompact_disk_over [T2Space B] [LocallyCompactSpace B]
   obtain ⟨x, hx, hqx⟩ := mem_iUnion₂.mp (hs hq.1)
   apply mem_iUnion₂.mpr
   refine ⟨x, hx, e x q, ?_, (e x).symm_apply_apply ((e x).mem_source.mpr (hLsub x hqx).1)⟩
-  have hbase : q.1 ∈ (e x).baseSet := (hLsub x hqx).1
+  have hbase : q.proj ∈ (e x).baseSet := (hLsub x hqx).1
   refine ⟨?_, ?_⟩
   · simpa only [(e x).coe_fst ((e x).mem_source.mpr hbase)] using hqx
   · rw [Metric.mem_closedBall, dist_zero_right]
-    have heval : (e x q).2 = (e x).continuousLinearMapAt ℝ q.1 q.2 := by
+    have heval : (e x q).2 = (e x).continuousLinearMapAt ℝ q.proj q.snd := by
       simp only [Trivialization.continuousLinearMapAt_apply,
         Trivialization.linearMapAt_apply, hbase, ite_true]
     rw [heval]
     calc
-      _ ≤ ‖(e x).continuousLinearMapAt ℝ q.1‖ * ‖q.2‖ :=
-        (e x).continuousLinearMapAt ℝ q.1 |>.le_opNorm q.2
+      _ ≤ ‖(e x).continuousLinearMapAt ℝ q.proj‖ * ‖q.snd‖ :=
+        (e x).continuousLinearMapAt ℝ q.proj |>.le_opNorm q.snd
       _ ≤ C x * max R 0 :=
         mul_le_mul (hLsub x hqx).2.le (hq.2.trans (le_max_left _ _))
           (norm_nonneg _) (hCpos x).le
@@ -101,7 +101,7 @@ theorem isCompact_disk_over [T2Space B] [LocallyCompactSpace B]
 /-- Metric spheres of any real radius over a compact base subset form a compact set. -/
 theorem isCompact_sphere_over [T2Space B] [LocallyCompactSpace B]
     [FiniteDimensional ℝ F] {K : Set B} (hK : IsCompact K) (R : ℝ) :
-    IsCompact {q : TotalSpace F E | q.1 ∈ K ∧ ‖q.2‖ = R} := by
+    IsCompact {q : TotalSpace F E | q.proj ∈ K ∧ ‖q.snd‖ = R} := by
   apply (isCompact_disk_over hK R).of_isClosed_subset
     ((hK.isClosed.preimage (FiberBundle.continuous_proj F E)).inter
       (isClosed_eq continuous_fiber_norm continuous_const))

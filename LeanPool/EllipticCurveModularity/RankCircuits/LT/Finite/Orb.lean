@@ -73,7 +73,7 @@ lemma orb (s : v.F →+* v.F) (hn : ∀ x, ‖s x‖ = ‖x‖) {d : ℕ}
   have iso : Isometry s := AddMonoidHomClass.isometry_of_norm _ hn
   have ir : Isometry r := fun x y => iso (q x) (q y)
   have lock (x) : GL2.map q (GL2.map r x) = GL2.map s (GL2.map q x) := rfl
-  have cq : Continuous q := continuous_subtype_val
+  have cq : Continuous q := continuous_subtypeVal
   have : CompactSpace v.int := isCompact_iff_compactSpace.mp v.int_compact
   have : CompactSpace (GL2 v.int) :=
     GL.closedEmbedding_coords.compactSpace
@@ -89,7 +89,7 @@ lemma orb (s : v.F →+* v.F) (hn : ∀ x, ‖s x‖ = ‖x‖) {d : ℕ}
     exact (avg_sub v.ballG_compact).unique
       (eq ▸ avg_haar.push (GL2.continuous_map cq))
   let down := (GL2.map q).comp H.subtype
-  have cd : Continuous down := (GL2.continuous_map cq).comp continuous_subtype_val
+  have cd : Continuous down := (GL2.continuous_map cq).comp continuous_subtypeVal
   have be : B = (haar _).push down := by
     have eq : Subgroup.map down ⊤ = J := by
       ext y
@@ -101,7 +101,7 @@ lemma orb (s : v.F →+* v.F) (hn : ∀ x, ‖s x‖ = ‖x‖) {d : ℕ}
       · rintro ⟨⟨x,rfl⟩,hx⟩
         exact ⟨⟨x, GL2.map_injective _ qi ((lock x).trans hx)⟩, trivial, rfl⟩
     exact b.unique (eq ▸ avg_haar.push cd)
-  have loom : (haar H).push (fun x => traceDet x.1) =
+  have loom : (haar H).push (fun x => traceDet x.val) =
       (haar _).push (stamp r d) := by
     have ju y : IsUnit y ↔ ‖q y‖ = 1 := v.int_unit _
     refine compact_loom (R := v.int) (fun x => (mem_int (v := v)).mp x.property) v.int_unit r ir pos

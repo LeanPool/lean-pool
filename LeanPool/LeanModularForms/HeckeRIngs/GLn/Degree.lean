@@ -346,11 +346,11 @@ private lemma a1_eq_a0_mul_pk {p : ℕ} {a : Fin 2 → ℕ} {k : ℕ}
 
 private lemma conj_diagMat_mem_of_Gamma0 (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a i) (k : ℕ)
     (h_ratio : a 1 / a 0 = p ^ k) (h_dvd_a : a 0 ∣ a 1)
-    (σ : SL(2, ℤ)) (hσ : (↑(p ^ k) : ℤ) ∣ σ.1 1 0) :
+    (σ : SL(2, ℤ)) (hσ : (↑(p ^ k) : ℤ) ∣ σ.val 1 0) :
     (diagMat 2 a)⁻¹ * (σ : GL (Fin 2) ℚ) * diagMat 2 a ∈ SLnZSubgroup 2 := by
   obtain ⟨c, hc⟩ := hσ
   let τ_mat : Matrix (Fin 2) (Fin 2) ℤ :=
-    !![σ.1 0 0, ↑(p ^ k) * σ.1 0 1; c, σ.1 1 1]
+    !![σ.val 0 0, ↑(p ^ k) * σ.val 0 1; c, σ.val 1 1]
   have h_det : τ_mat.det = 1 := by
     simp only [τ_mat, Matrix.det_fin_two, Matrix.of_apply, Matrix.cons_val',
       Matrix.cons_val_zero, Matrix.cons_val_one]
@@ -359,7 +359,7 @@ private lemma conj_diagMat_mem_of_Gamma0 (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a 
   rw [MonoidHom.mem_range]
   refine ⟨τ, ?_⟩
   have ha1 := a1_eq_a0_mul_pk h_ratio h_dvd_a
-  have hcQ : (σ.1 1 0 : ℚ) = (↑(p ^ k) : ℚ) * (c : ℚ) := by exact_mod_cast hc
+  have hcQ : (σ.val 1 0 : ℚ) = (↑(p ^ k) : ℚ) * (c : ℚ) := by exact_mod_cast hc
   push_cast at ha1 hcQ
   suffices h : diagMat 2 a * (τ : GL (Fin 2) ℚ) = (σ : GL (Fin 2) ℚ) * diagMat 2 a by
     have h' := congr_arg ((diagMat 2 a)⁻¹ * ·) h
@@ -381,7 +381,7 @@ private lemma conj_diagMat_mem_of_Gamma0 (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a 
 private lemma Gamma0_of_conj_diagMat_mem (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a i) (k : ℕ)
     (h_ratio : a 1 / a 0 = p ^ k) (h_dvd_a : a 0 ∣ a 1) (σ : SL(2, ℤ))
     (hmem : (diagMat 2 a)⁻¹ * (σ : GL (Fin 2) ℚ) * diagMat 2 a ∈ SLnZSubgroup 2) :
-    (↑(p ^ k) : ℤ) ∣ σ.1 1 0 := by
+    (↑(p ^ k) : ℤ) ∣ σ.val 1 0 := by
   rw [MonoidHom.mem_range] at hmem
   obtain ⟨τ, hτ⟩ := hmem
   have ha1 := a1_eq_a0_mul_pk h_ratio h_dvd_a
@@ -389,7 +389,7 @@ private lemma Gamma0_of_conj_diagMat_mem (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a 
   have h_mul : diagMat 2 a * (τ : GL (Fin 2) ℚ) = (σ : GL (Fin 2) ℚ) * diagMat 2 a := by
     have h := congr_arg (diagMat 2 a * ·) hτ; simp only [← mul_assoc, mul_inv_cancel, one_mul] at h
     exact h
-  have h_entry : (a 1 : ℚ) * (τ.1 1 0 : ℚ) = (σ.1 1 0 : ℚ) * (a 0 : ℚ) := by
+  have h_entry : (a 1 : ℚ) * (τ.val 1 0 : ℚ) = (σ.val 1 0 : ℚ) * (a 0 : ℚ) := by
     have h10 : ∀ i j, (↑(diagMat 2 a * (τ : GL (Fin 2) ℚ)) :
         Matrix (Fin 2) (Fin 2) ℚ) i j =
       (↑((σ : GL (Fin 2) ℚ) * diagMat 2 a) : Matrix (Fin 2) (Fin 2) ℚ) i j := by
@@ -399,9 +399,9 @@ private lemma Gamma0_of_conj_diagMat_mem (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a 
       diagMat_val 2 a ha, Matrix.diagonal_mul, Matrix.mul_diagonal,
       Matrix.map_apply] at this
     exact this
-  have h_σ₁₀ : (σ.1 1 0 : ℚ) = ↑(p ^ k) * (τ.1 1 0 : ℚ) := by
+  have h_σ₁₀ : (σ.val 1 0 : ℚ) = ↑(p ^ k) * (τ.val 1 0 : ℚ) := by
     rw [ha1] at h_entry; field_simp at h_entry ⊢; linarith only [h_entry]
-  exact ⟨τ.1 1 0, by exact_mod_cast h_σ₁₀⟩
+  exact ⟨τ.val 1 0, by exact_mod_cast h_σ₁₀⟩
 
 private lemma conjDiag_relIndex_eq_Gamma0_index
     (p : ℕ) (a : Fin 2 → ℕ) (ha : ∀ i, 0 < a i) (k : ℕ)

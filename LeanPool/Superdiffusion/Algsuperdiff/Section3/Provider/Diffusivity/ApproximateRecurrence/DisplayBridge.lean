@@ -135,7 +135,7 @@ theorem sigmaBar_le_of_forward_display (M : ABKModel d) {Erec : ℝ} {n m : ℤ}
       (1 + Erec * M.gamma) * (Annealed.sigmaBar M n : ℝ) +
         recurrenceIncrement (Disorder.cstar M) M.gamma n m *
           ((Annealed.sigmaBar M n : ℝ))⁻¹ := by
-  have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hposn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hne : (Annealed.sigmaBar M n : ℝ) ≠ 0 := ne_of_gt hposn
   have hmul := mul_le_mul_of_nonneg_right hdisp hposn.le
   have hleft :
@@ -185,7 +185,7 @@ theorem sigmaBar_ge_of_reverse_display (M : ABKModel d) {Erec Frec K : ℝ}
           (3 : ℝ) ^ (4 * M.gamma * (m : ℝ)) ≤
       (Annealed.sigmaBar M m : ℝ) := by
   have hgamma : (0 : ℝ) ≤ M.gamma := M.shellPrefix.gamma_pos.le
-  have hposm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hposm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hne : (Annealed.sigmaBar M m : ℝ) ≠ 0 := ne_of_gt hposm
   have hmul := mul_le_mul_of_nonneg_right hdisp hposm.le
   have hleft :

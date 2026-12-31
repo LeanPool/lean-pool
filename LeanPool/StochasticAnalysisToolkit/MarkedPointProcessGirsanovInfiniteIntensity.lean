@@ -266,7 +266,7 @@ private theorem one_add_le_exp_coe_ennreal (a : ℝ≥0∞) : 1 + a ≤ EReal.ex
   rw [EReal.coe_nnreal_eq_coe_real, EReal.exp_coe, ← ENNReal.ofReal_coe_nnreal]
   calc 1 + ENNReal.ofReal (a : ℝ) = ENNReal.ofReal (1 + (a : ℝ)) := by
         rw [← ENNReal.ofReal_one]
-        exact (ENNReal.ofReal_add zero_le_one a.2).symm
+        exact (ENNReal.ofReal_add zero_le_one a.val_nonneg).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith [Real.add_one_le_exp (a : ℝ)])
 
 /-- `1 - e^{-a} ≤ a` in `[0, ∞]`. -/
@@ -280,7 +280,7 @@ private theorem one_sub_expNeg_le (a : ℝ≥0∞) : 1 - (ENNReal.expNeg a : ℝ
   calc (1 : ℝ≥0∞) = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
     _ ≤ ENNReal.ofReal (a + Real.exp (-a)) :=
         ENNReal.ofReal_le_ofReal (by linarith [Real.add_one_le_exp (-(a : ℝ))])
-    _ = _ := ENNReal.ofReal_add a.2 (Real.exp_pos _).le
+    _ = _ := ENNReal.ofReal_add a.val_nonneg (Real.exp_pos _).le
 
 /-- `e^{-a} exp a ≤ 1` in `[0, ∞]`, an equality at finite `a`. -/
 private theorem expNeg_mul_exp_le_one (a : ℝ≥0∞) :
@@ -306,7 +306,8 @@ private theorem le_logPlusENN_one_add {s r : ℝ≥0} (hsr : s * (1 + r) = r) {h
   push_cast
   have hpos : (0 : ℝ) < 1 + r * h := by positivity
   have h1 : (s : ℝ) * r * h * h ≤ s * r * h := by
-    have := mul_le_mul_of_nonneg_left hh1 (mul_nonneg (mul_nonneg s.2 r.2) h.2)
+    have := mul_le_mul_of_nonneg_left hh1 (mul_nonneg (mul_nonneg s.val_nonneg r.val_nonneg)
+        h.val_nonneg)
     rwa [mul_one] at this
   have key : (s : ℝ) * h * (1 + r * h) ≤ r * h := by nlinarith [h1, hsr']
   have e2 : (r : ℝ) * h / (1 + r * h) = 1 - (1 + (r : ℝ) * h)⁻¹ := by
@@ -342,7 +343,8 @@ private theorem logMinusENN_one_sub_le {s r : ℝ≥0} (hsr : s * (1 + r) = r) {
   push_cast
   have hpos : (0 : ℝ) < 1 - s * h := by linarith
   have h1 : (r : ℝ) * s * h * h ≤ r * s * h := by
-    have := mul_le_mul_of_nonneg_left hh1 (mul_nonneg (mul_nonneg r.2 s.2) h.2)
+    have := mul_le_mul_of_nonneg_left hh1 (mul_nonneg (mul_nonneg r.val_nonneg s.val_nonneg)
+        h.val_nonneg)
     rwa [mul_one] at this
   have key : (s : ℝ) * h ≤ r * h * (1 - s * h) := by nlinarith [h1, hsr']
   have e2 : (1 - (s : ℝ) * h)⁻¹ - 1 = s * h / (1 - s * h) := by
@@ -706,7 +708,7 @@ private theorem lintegral_mul_lintegral_eq_of_le_one [IsProbabilityMeasure P] [S
         rw [← hbox n hn ω, ← lintegral_const_mul _ (hφH ω), ← lintegral_add_left hφg]
         refine lintegral_congr fun x => ?_
         have hle1 : (s k : ℝ≥0∞) * H ((x.1, ω), x.2) ≤ 1 :=
-          mul_le_one' (by exact_mod_cast hs1.le) (hH1 _)
+          mul_le_one (by exact_mod_cast hs1.le) (hH1 _)
         simp only [hgdef]
         calc φ ((x.1, ω), x.2) = φ ((x.1, ω), x.2) *
             ((1 - s k * H ((x.1, ω), x.2)) + s k * H ((x.1, ω), x.2)) := by

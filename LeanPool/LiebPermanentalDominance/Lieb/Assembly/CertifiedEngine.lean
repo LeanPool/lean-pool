@@ -843,7 +843,7 @@ section Constants
 
 theorem exp_one_pow_lt {m : ℕ} (hm : m ≠ 0) :
     Real.exp m < (2.7182818286 : ℝ) ^ m := by
-  rw [show (m : ℝ) = m * 1 by ring, Real.exp_nat_mul]
+  rw [show (m : ℝ) = m * 1 by ring, Real.exp_natCast_mul]
   exact pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le hm
 
 theorem log_ten_gt : (23 / 10 : ℝ) < Real.log 10 := by
@@ -859,7 +859,7 @@ theorem log_ten_gt : (23 / 10 : ℝ) < Real.log 10 := by
 /-- If `exp (m x) < c^m` with `c > 0` then `exp x < c`. -/
 theorem exp_lt_of_pow {x c : ℝ} {m : ℕ} (hc : 0 ≤ c)
     (h : Real.exp (m * x) < c ^ m) : Real.exp x < c := by
-  rw [Real.exp_nat_mul] at h
+  rw [Real.exp_natCast_mul] at h
   exact lt_of_pow_lt_pow_left₀ m hc h
 
 theorem exp_euler_le_two : Real.exp Real.eulerMascheroniConstant ≤ 2 := by
@@ -904,7 +904,7 @@ theorem tau_facts {n : ℕ} (hn : 10 ^ 240 ≤ n) {ℓ τ : ℝ} (hℓ : ℓ = R
     linarith
   have hτ0 : 0 ≤ τ := by rw [hτ]; exact (Real.exp_pos _).le
   have h240 : τ ^ 240 = n := by
-    rw [hτ, ← Real.exp_nat_mul]
+    rw [hτ, ← Real.exp_natCast_mul]
     push_cast
     rw [← hlogn, Real.exp_log hnpos]
   refine ⟨?_, by linarith [log_ten_gt], ?_, h240, ?_, ?_, hlogn, by rw [hτ, Real.log_exp]⟩
@@ -1140,7 +1140,7 @@ theorem prefix_rhs_le_0423 {kg Mt : ℝ} (hτ : 10 ≤ τ) (hℓ : 23 / 10 ≤ �
   have hC0 : 0 ≤ C := (Real.exp_pos _).le
   have hC6 : C ≤ 6 := exp_one_add_euler_le_six
   have he12 : Real.exp (24 * ℓ / 2) = τ ^ 12 := by
-    rw [show 24 * ℓ / 2 = ((12 : ℕ) : ℝ) * ℓ by push_cast; ring, Real.exp_nat_mul, hexp]
+    rw [show 24 * ℓ / 2 = ((12 : ℕ) : ℝ) * ℓ by push_cast; ring, Real.exp_natCast_mul, hexp]
   rw [he12]
   have hT0 : 0 ≤ T := le_trans (by positivity) hkg
   have hkgP : kg * τ ^ 28 ≤ 1024 / 10000 * P := hkg.trans hT

@@ -106,7 +106,7 @@ theorem exists_deep_punctured_clopen {U : Set PuncturedTree} (hU : IsClopen U)
     (ClopenTransversalSeed.projection_root_ne_childPort k).symm
   let g : PuncturedTree → Horizontal := fun x ↦ coreProjection s x.val
   refine ⟨U ∩ g ⁻¹' V,
-    hU.inter (hV.preimage ((continuous_coreProjection s).comp continuous_subtype_val)),
+    hU.inter (hV.preimage ((continuous_coreProjection s).comp continuous_subtypeVal)),
       ⟨puncturedNode (k :: s), hk, ?_⟩, inter_subset_left, ?_⟩
   · change coreProjection s (node (k :: s)) ∈ V
     rw [node_cons, coreProjection_ofSeed_self]

@@ -98,11 +98,11 @@ theorem powTree_exists_far_bad_event
   let x := vtx 0 k
   let z (j : ℤ) := vtx n (k + j)
   let D (j : ℤ) : Set (Config 1) :=
-    {ω | δ ^ 2 * r j < |(passageTime ω x (z j) : ℝ) - μ.1 (point (z j) - point x)|}
+    {ω | δ ^ 2 * r j < |(passageTime ω x (z j) : ℝ) - μ.val (point (z j) - point x)|}
   let B := ⋃ j : ℤ, D j
   have hD (j : ℤ) : MeasurableSet (D j) :=
     measurableSet_lt measurable_const (continuous_abs.measurable.comp
-      (((continuous_subtype_val : Continuous ((↑) : ℝ≥0 → ℝ)).measurable.comp
+      ((NNReal.continuous_coe.measurable.comp
         (measurable_passageTime x (z j))).sub_const _))
   have hDprob (j : ℤ) : P (D j) ≤ ENNReal.ofReal (Real.exp (-(γ * n)) * W j) := by
     have hr : (n : ℝ) ≤ r j := le_add_of_nonneg_right (abs_nonneg _)
@@ -138,7 +138,7 @@ theorem powTree_exists_far_bad_event
     let j := y - k
     have hy' : z j = vtx n y := by dsimp [z, j]; rw [add_sub_cancel]
     have hno : ω ∉ D j := fun hj => hω (Set.mem_iUnion.mpr ⟨j, hj⟩)
-    have hh : |(passageTime ω x (z j) : ℝ) - μ.1 (point (z j) - point x)| ≤ δ ^ 2 * r j :=
+    have hh : |(passageTime ω x (z j) : ℝ) - μ.val (point (z j) - point x)| ≤ δ ^ 2 * r j :=
       le_of_not_gt hno
     have he := pow_point_vtx_sub (n : ℤ) j k
     change point (z j) - point x = _ at he
@@ -148,7 +148,8 @@ theorem powTree_exists_far_bad_event
       rw [Int.cast_sub, mul_comm t]
       exact hy.le
     have hs := hgap ht hdiff hn₀.le hfar
-    have hg : powTangent μ t (point (z j) - point x) + δ ^ 2 * r j ≤ μ.1 (point (z j) - point x) :=
+    have hg : powTangent μ t (point (z j) - point x) + δ ^ 2 * r j ≤
+        μ.val (point (z j) - point x) :=
       by
       rw [he]
       have hr : 0 ≤ r j := by dsimp [r]; positivity

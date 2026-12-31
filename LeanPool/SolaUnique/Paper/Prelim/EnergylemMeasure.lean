@@ -19,7 +19,7 @@ import LeanPool.SolaUnique.Paper.Prelim.EnergylemMeasure.Step3
 import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 
 /-!
-# Energy measures are diffuse and act through `w̃` (`energylem-measure`)
+# Energy measures are diffuse and act through `w~` (`energylem-measure`)
 
 The standing assumptions
 are explicit hypotheses.
@@ -27,7 +27,7 @@ are explicit hypotheses.
 Global part: `λ` is an energy measure on `𝓜 = P.carrier Ω` (`IsEnergyMeasure`). "`|λ|` does not
 charge polar sets" is stated for Borel subsets of `𝓜` with polar image, and "`λ = λ_d`" as
 `(λ, 0, 0)` being the capacitary decomposition of `λ`. The pairing `⟨λ, ·⟩` is every `L ∈ V'` with
-`IsEnergyPairing`, and `w̃` is every quasi continuous representative of `w` on `𝓜`.
+`IsEnergyPairing`, and `w~` is every quasi continuous representative of `w` on `𝓜`.
 
 Local part: a signed Radon measure `m` on the open set `Q` is a `Radon.LocalSigned Q` (its Jordan
 pair, as in `IsRecordRadius`), and `∫ φ dm = ∫ φ dm⁺ - ∫ φ dm⁻`. A ball `B ⋐ Q` is a Euclidean ball
@@ -36,7 +36,7 @@ bound of `IsEnergyMeasure` for the Dirichlet problem on `B`, written for `m⁺ -
 `⟨m, w⟩` of a bounded `w ∈ W^{1,p}(Q)` with compact support in `Q` is defined in the proof
 through a partition of unity; it is stated here by what determines it: it is the limit
 of `∫ φ_i dm` along every sequence of smooth `φ_i` supported in one compact subset of `Q` with
-`φ_i → w` in `W^{1,p}(Q)`, and the conclusion is that this limit is `∫_Q w̃ dm`.
+`φ_i → w` in `W^{1,p}(Q)`, and the conclusion is that this limit is `∫_Q w~ dm`.
 -/
 
 public section
@@ -47,9 +47,9 @@ open scoped ContDiff
 namespace PLaplace.Paper
 
 /-- `energylem-measure`: an energy measure `λ` on `𝓜` does not charge
-polar sets, so `λ = λ_d`, and `⟨λ, w⟩ = ∫_𝓜 w̃ dλ` for `w ∈ V ∩ L^∞(Ω)`; a signed Radon measure
+polar sets, so `λ = λ_d`, and `⟨λ, w⟩ = ∫_𝓜 w~ dλ` for `w ∈ V ∩ L^∞(Ω)`; a signed Radon measure
 `m` on an open `Q` whose restrictions to balls `B ⋐ Q` lie in `(W^{1,p}_0(B))'` does not charge
-polar sets, and `⟨m, w⟩ = ∫_Q w̃ dm` for bounded `w ∈ W^{1,p}(Q)` with compact support in `Q`. -/
+polar sets, and `⟨m, w⟩ = ∫_Q w~ dm` for bounded `w ∈ W^{1,p}(Q)` with compact support in `Q`. -/
 theorem energylem_measure {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))

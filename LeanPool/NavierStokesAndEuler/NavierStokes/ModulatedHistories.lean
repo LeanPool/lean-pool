@@ -57,7 +57,7 @@ noncomputable def Window.clamp (W : Window) (X : ℝ) : ℝ :=
   projIcc W.left W.right W.ordered.le X
 
 theorem Window.clamp_mem (W : Window) (X : ℝ) : W.clamp X ∈ Icc W.left W.right :=
-  (projIcc W.left W.right W.ordered.le X).2
+  (projIcc W.left W.right W.ordered.le X).property
 
 /-- Density at, given by `![U, 2 * X * f, U * (2 * X * f), U ^ 2 - X * f ^ 2, f ^ 2]`. -/
 noncomputable def densityAt (X f U : ℝ) : Debt :=

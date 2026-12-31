@@ -80,7 +80,7 @@ theorem coarseBlock_adaptedCell_le_average [NeZero d] {q : Mat d} (hq : q.PosDef
         ∑ w ∈ Z, 1 / 2 *
           blockVecDot X (blockMatVecMul (coarseBlock (adaptedCellAt q j w) a) X) := by
   obtain ⟨lam, Lam, f, _hlam, _hle, hfm, hfell, hae⟩ :=
-    exists_pointwise_elliptic_representative a.2
+    exists_pointwise_elliptic_representative a.property
       (isOpenBoundedConvexDomain_adaptedCell hq p).isBoundedDomain.isBounded
   have hrep : ∀ U : Set (Vec d), coarseBlock U a = coarseBlockMatrix U f :=
     fun U => coarseBlock_eq_of_ae_eq a hae

@@ -37,20 +37,22 @@ open PathLaws PathLaws.DL
 /-- The chord of a bridge on `[s, t]` from `x` to `y`: the bridge path of the zero noise. -/
 theorem dau24_brownianBridgePath_zero_apply {s t : ℝ} (h : s < t) (x y : ℝ)
     (u : Set.Icc s t) :
-    brownianBridgePath h x y 0 u = x + (u.1 - s) / (t - s) * (y - x) := by
-  change (0 : ℝ) - (u.1 - s) / (t - s) * 0 + x + (u.1 - s) / (t - s) * (y - x) = _
+    brownianBridgePath h x y 0 u = x + (u.val - s) / (t - s) * (y - x) := by
+  change (0 : ℝ) - (u.val - s) / (t - s) * 0 + x + (u.val - s) / (t - s) * (y - x) = _
   ring
 
 /-- The bridge path in coordinates, with elapsed times written through `Real.toNNReal`. -/
 theorem dau24_brownianBridgePath_apply {s t : ℝ} (h : s < t) (x y : ℝ) (w : C(ℝ≥0, ℝ))
     (u : Set.Icc s t) :
-    brownianBridgePath h x y w u = w (u.1 - s).toNNReal - (u.1 - s) / (t - s) * w (t - s).toNNReal +
-      x + (u.1 - s) / (t - s) * (y - x) := by
-  have e1 : (⟨u.1 - s, sub_nonneg.mpr u.2.1⟩ : ℝ≥0) = (u.1 - s).toNNReal :=
-    NNReal.eq (Real.coe_toNNReal _ (sub_nonneg.mpr u.2.1)).symm
+    brownianBridgePath h x y w u =
+      w (u.val - s).toNNReal - (u.val - s) / (t - s) * w (t - s).toNNReal +
+      x + (u.val - s) / (t - s) * (y - x) := by
+  have e1 : (⟨u.val - s, sub_nonneg.mpr u.property.1⟩ : ℝ≥0) = (u.val - s).toNNReal :=
+    NNReal.eq (Real.coe_toNNReal _ (sub_nonneg.mpr u.property.1)).symm
   have e2 : (⟨t - s, sub_nonneg.mpr h.le⟩ : ℝ≥0) = (t - s).toNNReal :=
     NNReal.eq (Real.coe_toNNReal _ (sub_nonneg.mpr h.le)).symm
-  change w ⟨u.1 - s, _⟩ - (u.1 - s) / (t - s) * w ⟨t - s, _⟩ + x + (u.1 - s) / (t - s) * (y - x) = _
+  change w ⟨u.val - s, _⟩ - (u.val - s) / (t - s) * w ⟨t - s, _⟩ + x +
+    (u.val - s) / (t - s) * (y - x) = _
   rw [e1, e2]
 
 /-- A bridge from `x` to `y` is the centered bridge plus the chord from `x` to `y`. -/
@@ -58,17 +60,17 @@ theorem dau24_brownianBridgePath_eq_add_chord {s t : ℝ} (h : s < t) (x y : ℝ
     (w : C(ℝ≥0, ℝ)) :
     brownianBridgePath h x y w = brownianBridgePath h 0 0 w + brownianBridgePath h x y 0 := by
   ext u
-  change w _ - (u.1 - s) / (t - s) * w _ + x + (u.1 - s) / (t - s) * (y - x) =
-    (w _ - (u.1 - s) / (t - s) * w _ + 0 + (u.1 - s) / (t - s) * (0 - 0)) +
-      ((0 : ℝ) - (u.1 - s) / (t - s) * 0 + x + (u.1 - s) / (t - s) * (y - x))
+  change w _ - (u.val - s) / (t - s) * w _ + x + (u.val - s) / (t - s) * (y - x) =
+    (w _ - (u.val - s) / (t - s) * w _ + 0 + (u.val - s) / (t - s) * (0 - 0)) +
+      ((0 : ℝ) - (u.val - s) / (t - s) * 0 + x + (u.val - s) / (t - s) * (y - x))
   ring
 
 /-- The centered bridge path is linear in the noise. -/
 theorem dau24_brownianBridgePath_zero_smul {s t : ℝ} (h : s < t) (c : ℝ) (w : C(ℝ≥0, ℝ)) :
     brownianBridgePath h 0 0 (c • w) = c • brownianBridgePath h 0 0 w := by
   ext u
-  change c * w _ - (u.1 - s) / (t - s) * (c * w _) + 0 + (u.1 - s) / (t - s) * (0 - 0) =
-    c * (w _ - (u.1 - s) / (t - s) * w _ + 0 + (u.1 - s) / (t - s) * (0 - 0))
+  change c * w _ - (u.val - s) / (t - s) * (c * w _) + 0 + (u.val - s) / (t - s) * (0 - 0) =
+    c * (w _ - (u.val - s) / (t - s) * w _ + 0 + (u.val - s) / (t - s) * (0 - 0))
   ring
 
 /-- The centered bridge path is additive in the noise. -/
@@ -76,9 +78,9 @@ theorem dau24_brownianBridgePath_zero_add {s t : ℝ} (h : s < t) (w w' : C(ℝ�
     brownianBridgePath h 0 0 (w + w') =
       brownianBridgePath h 0 0 w + brownianBridgePath h 0 0 w' := by
   ext u
-  change (w _ + w' _) - (u.1 - s) / (t - s) * (w _ + w' _) + 0 + (u.1 - s) / (t - s) * (0 - 0) =
-    (w _ - (u.1 - s) / (t - s) * w _ + 0 + (u.1 - s) / (t - s) * (0 - 0)) +
-      (w' _ - (u.1 - s) / (t - s) * w' _ + 0 + (u.1 - s) / (t - s) * (0 - 0))
+  change (w _ + w' _) - (u.val - s) / (t - s) * (w _ + w' _) + 0 + (u.val - s) / (t - s) * (0 - 0) =
+    (w _ - (u.val - s) / (t - s) * w _ + 0 + (u.val - s) / (t - s) * (0 - 0)) +
+      (w' _ - (u.val - s) / (t - s) * w' _ + 0 + (u.val - s) / (t - s) * (0 - 0))
   ring
 
 /-- The bridge of scaled noise is measurable in the noise. -/

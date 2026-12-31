@@ -44,7 +44,7 @@ theorem AtMostTwoPunctureComponents.trace_image {q : X} (hq : AtMostTwoPunctureC
     (f : C(X, Y)) (hf : Function.Injective f) : TraceAtMostTwo (f q) (range f) := by
   let g : ({q}ᶜ : Set X) → ({f q}ᶜ : Set Y) := fun x ↦
     ⟨f x.val, fun he ↦ x.property (hf (mem_singleton_iff.mp he))⟩
-  have hg : Continuous g := (f.continuous.comp continuous_subtype_val).subtype_mk _
+  have hg : Continuous g := (f.continuous.comp continuous_subtypeVal).subtype_mk _
   intro x y z hx hy hz
   obtain ⟨u, hu⟩ := hx
   obtain ⟨v, hv⟩ := hy

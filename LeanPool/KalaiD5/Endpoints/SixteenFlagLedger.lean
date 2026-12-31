@@ -44,9 +44,9 @@ nonnegative, because `g₂^tor ≥ 0` on every facet (`PolytopeSet.toricG2_nonne
 theorem finsum_pairLift_toricG2_nonneg {X : Set E} (hX : PolytopeSet X) :
     0 ≤ ∑ᶠ π : AntipodalPairs X 5, pairLift toricG2 toricG2_neg π :=
   finsum_nonneg fun π ↦ Quotient.inductionOn π fun G ↦ by
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
-    exact (G.1.isFaceOf.polytopeSet hX).toricG2_nonneg
-      (by change 3 ≤ finrank ℝ (vectorSpan ℝ (G.1 : Set E)); omega)
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
+    exact (G.val.isFaceOf.polytopeSet hX).toricG2_nonneg
+      (by change 3 ≤ finrank ℝ (vectorSpan ℝ (G.val : Set E)); omega)
 
 end PolytopeSet
 

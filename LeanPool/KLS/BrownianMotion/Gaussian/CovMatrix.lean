@@ -57,7 +57,7 @@ lemma covarianceBilin_apply_prod {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
 lemma isSymm_covarianceBilin :
     LinearMap.BilinForm.IsSymm (covarianceBilin μ).toBilinForm :=
- isPosSemidef_covarianceBilin.1
+ isPosSemidef_covarianceBilin.isSymm
 
 variable [FiniteDimensional ℝ E]
 

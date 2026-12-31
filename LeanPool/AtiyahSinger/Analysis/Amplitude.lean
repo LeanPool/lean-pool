@@ -2773,8 +2773,7 @@ private theorem expansion_integral_amplitude_taylorTerm {n r q : ℕ} (m : ℝ)
     have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     field_simp
     ring_nf
-    rw [show j * 2 = 2 * j by omega, pow_mul, Complex.I_sq, mul_assoc,
-      ← mul_pow]
+    rw [show j * 2 = 2 * j by omega, pow_mul, Complex.I_sq, ← mul_pow]
     simp
   rw [hcoeff]
   congr 1

@@ -25,15 +25,15 @@ open CurvatureVariance FPPLattice Set
 -/
 theorem side_incoming_below {μ : PtNorm 1} {q v W : Pt 1} {θ S : ℝ} (hθ : 0 ≤ θ)
     (hS : 0 < S) (hξ : inner ℝ q W ≤ -(S / 2))
-    (hgap : μ.1 (-W) - inner ℝ q (-W) ≤ θ * S)
-    (hmin : ∀ u : Pt 1, μ.1 u ≤ 1 + 2 * θ → inner ℝ q u = 1 →
+    (hgap : μ.val (-W) - inner ℝ q (-W) ≤ θ * S)
+    (hmin : ∀ u : Pt 1, μ.val u ≤ 1 + 2 * θ → inner ℝ q u = 1 →
       inner ℝ (ccwNormal q) v ≤ inner ℝ (ccwNormal q) u) :
     inner ℝ (ccwNormal q) W ≤ inner ℝ q W * inner ℝ (ccwNormal q) v := by
   let t := -(inner ℝ q W)
   have htS : S / 2 ≤ t := by dsimp only [t]; linarith only [hξ]
   have ht : 0 < t := (by positivity : 0 < S / 2).trans_le htS
   have he : inner ℝ q (-W) = t := inner_neg_right _ _
-  have hu : μ.1 (t⁻¹ • (-W)) ≤ 1 + 2 * θ := by
+  have hu : μ.val (t⁻¹ • (-W)) ≤ 1 + 2 * θ := by
     rw [map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr ht.le), ← div_eq_inv_mul]
     apply (div_le_iff₀ ht).mpr
     rw [he] at hgap

@@ -69,15 +69,15 @@ def rightPowerTraceCoverEquivSigmaFiber
     (leftTrace : A → T) (rightTrace : H → T) (exponent : ℕ) :
     rightPowerTraceCoverSolutions leftTrace rightTrace exponent ≃
       Σ s : rightPowerTraceRangeSolutions leftTrace rightTrace exponent,
-        ((powMonoidHom exponent : H →* H) ⁻¹' {(s.1.2 : H)} : Set H) where
+        ((powMonoidHom exponent : H →* H) ⁻¹' {(s.val.2 : H)} : Set H) where
   toFun z :=
-    ⟨⟨(z.1.1, ⟨z.1.2 ^ exponent, ⟨z.1.2, by simp⟩⟩), z.2⟩,
-      ⟨z.1.2, by simp⟩⟩
-  invFun z := ⟨(z.1.1.1, z.2.1), by
-    have hz : (powMonoidHom exponent : H →* H) z.2.1 = (z.1.1.2 : H) := z.2.2
-    change leftTrace z.1.1.1 = rightTrace (z.2.1 ^ exponent)
-    rw [show z.2.1 ^ exponent = z.1.1.2 by exact hz]
-    exact z.1.2⟩
+    ⟨⟨(z.val.1, ⟨z.val.2 ^ exponent, ⟨z.val.2, by simp⟩⟩), z.property⟩,
+      ⟨z.val.2, by simp⟩⟩
+  invFun z := ⟨(z.1.val.1, z.2.val), by
+    have hz : (powMonoidHom exponent : H →* H) z.2.val = (z.1.val.2 : H) := z.2.property
+    change leftTrace z.1.val.1 = rightTrace (z.2.val ^ exponent)
+    rw [show z.2.val ^ exponent = z.1.val.2 by exact hz]
+    exact z.1.property⟩
   left_inv z := by rfl
   right_inv z := by
     rcases z with ⟨⟨⟨a, ⟨u, huRange⟩⟩, htrace⟩, ⟨root, hroot⟩⟩
@@ -182,19 +182,19 @@ def rightPowerTraceRangeSolutionsEquivPowerKernelSolutions
         (powMonoidHom kernelExponent : H →* H).ker) :
     rightPowerTraceRangeSolutions leftTrace rightTrace rangeExponent ≃
       ↥(rightTracePowerKernelSolutions leftTrace rightTrace kernelExponent) where
-  toFun z := ⟨(z.1.1, z.1.2.1), by
+  toFun z := ⟨(z.val.1, z.val.2.val), by
     rw [mem_rightTracePowerKernelSolutions_iff]
-    refine ⟨z.2, ?_⟩
-    have hzker : z.1.2.1 ∈ (powMonoidHom kernelExponent : H →* H).ker := by
+    refine ⟨z.property, ?_⟩
+    have hzker : z.val.2.val ∈ (powMonoidHom kernelExponent : H →* H).ker := by
       rw [← hsubgroup]
-      exact z.1.2.2
+      exact z.val.2.property
     exact hzker⟩
-  invFun z := ⟨(z.1.1, ⟨z.1.2, by
+  invFun z := ⟨(z.val.1, ⟨z.val.2, by
     rw [hsubgroup]
     exact (mem_rightTracePowerKernelSolutions_iff
-      leftTrace rightTrace kernelExponent z.1).mp z.2 |>.2⟩),
+      leftTrace rightTrace kernelExponent z.val).mp z.property |>.2⟩),
     (mem_rightTracePowerKernelSolutions_iff
-      leftTrace rightTrace kernelExponent z.1).mp z.2 |>.1⟩
+      leftTrace rightTrace kernelExponent z.val).mp z.property |>.1⟩
   left_inv z := by rfl
   right_inv z := by rfl
 

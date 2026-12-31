@@ -186,7 +186,7 @@ theorem coarea_critical_le {u : ℂ → ℝ} {K : ℝ≥0} (hu : LipschitzWith K
           rw [hEempty]; simp only [Set.empty_inter]
           exact lipschitzOnWith_empty δ u
         · -- `A n = fderiv u y n = 0` for `y n ∈ E ⊆ Crit`.
-          obtain ⟨y, hyE, hAy⟩ := hAval (Set.nonempty_iff_ne_empty.2 hEne) n
+          obtain ⟨y, hyE, hAy⟩ := hAval (Set.ne_empty_iff_nonempty.1 hEne) n
           have hA0 : A n = 0 := by rw [hAy]; exact hEcrit hyE
           -- `ApproximatesLinearOn u 0 (E ∩ t n) δ` ⟹ `LipschitzOnWith δ u (E ∩ t n)`.
           have hap : ApproximatesLinearOn u (A n) (E ∩ t n) δ := happrox n

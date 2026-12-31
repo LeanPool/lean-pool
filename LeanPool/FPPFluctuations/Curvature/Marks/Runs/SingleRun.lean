@@ -73,8 +73,7 @@ theorem runs_read_single (r : ChannelRun p.length (T.visitAt p) (T.insideAt p))
     (hlast : ∀ i, r.last < i → i < p.length → ∀ l, ¬ T.visitAt p i l)
     {H ε ξ : ℝ} (hH : 0 ≤ H) (hη : η ≤ 1) (hε : 5 * η ≤ ε)
     (hξ : (H + 2 * T.base.D + 7 * η) * η ≤ T.base.c₁ * ξ)
-    (hsmall : η + ξ ≤ 1) (hε' : 2 * η + ξ ≤ ε)
-    (hlarge : H + 2 * T.base.D + 4 * η < M)
+    (hsmall : η + ξ ≤ 1) (hε' : 2 * η + ξ ≤ ε) (hlarge : H + 2 * T.base.D + 4 * η < M)
     (hcost : T.base.scaledCost T.field p ≤ -T.S + H) :
     T.base.time u ≤ ε ∧ T.base.α - ε ≤ T.base.time v ∧
       (∀ z ∈ p.support, |T.base.height z - T.f r.curve (T.base.time z)| ≤ ε) ∧
@@ -117,8 +116,7 @@ theorem runs_read_single (r : ChannelRun p.length (T.visitAt p) (T.insideAt p))
     change T.prefixCost p p.length + T.base.missedCharge * T.base.K ≤ H
     rw [T.runs_prefixCost_end, ← A.choiceCost]
     linarith only [hcost]
-  have he₁' : C r.first + g * a ≤ H + T.base.D + 2 * η := by
-    linarith only [hcost', hrun, hgc₂]
+  have he₁' : C r.first + g * a ≤ H + T.base.D + 2 * η := by linarith only [hcost', hrun, hgc₂]
   have he₂' : C p.length - C (r.last + 1) + g * (T.base.K - (b : ℝ) - 1) ≤ H + T.base.D + 2 * η :=
     by
     linarith only [hcost', hrun, hgc₁]
@@ -145,8 +143,7 @@ theorem runs_read_single (r : ChannelRun p.length (T.visitAt p) (T.insideAt p))
     have hh := div_nonneg (Nat.cast_nonneg (T.base.K - b)) hK.le
     nlinarith only [h, hh, A.Dpos]
   have hstart := (A.runs_short_gap_time (Nat.zero_lt_succ a) ha (by simpa only [Nat.sub_zero] using
-    hs₁)
-    (Nat.zero_le a) le_rfl _ hql (Walk.end_mem_support _) hfa (Walk.start_mem_support _)).2.1
+    hs₁) (Nat.zero_le a) le_rfl _ hql (Walk.end_mem_support _) hfa (Walk.start_mem_support _)).2.1
   have hfinish := (A.runs_short_gap_time hb le_rfl hs₂ le_rfl hb _ hqr (Walk.start_mem_support _)
     hfb (Walk.end_mem_support _)).1
   rw [p.getVert_zero] at hstart
@@ -160,8 +157,7 @@ theorem runs_read_single (r : ChannelRun p.length (T.visitAt p) (T.insideAt p))
       field_simp
     rw [he]
     exact (div_le_div_of_nonneg_right (mul_le_of_le_one_right (sub_nonneg.mpr (Nat.cast_le.mpr
-      hb.le))
-      A.αle) hK.le).trans htime₂
+      hb.le)) A.αle) hK.le).trans htime₂
   refine ⟨by linarith only [hstart, hstart', htime₁, A.ηpos, hε],
     by linarith only [hfinish, hfinish', A.ηpos, hε], ?_, ?_⟩
   · have hcharge := T.base.runs_step_nonneg A.scales
@@ -180,8 +176,7 @@ theorem runs_read_single (r : ChannelRun p.length (T.visitAt p) (T.insideAt p))
     obtain ⟨k, rfl, hk⟩ := Walk.mem_support_iff_exists_getVert.mp hz
     by_cases hkl : k ≤ r.first
     · have hmem := (p.runs_segment_support (Nat.zero_le r.first) (r.ordered.trans
-      r.beforeEnd.le)).mpr
-        ⟨k, Nat.zero_le _, hkl, rfl⟩
+      r.beforeEnd.le)).mpr ⟨k, Nat.zero_le _, hkl, rfl⟩
       exact (A.runs_gap_stays_close (Nat.zero_lt_succ a) ha (by simpa only [Nat.sub_zero] using hs₁)
         (Nat.zero_le a) le_rfl _ hql hcost₁ hBη hBξ hsmall (Or.inr hfa) _ hmem).trans hε'
     by_cases hkr : r.last + 1 ≤ k

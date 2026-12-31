@@ -2137,7 +2137,8 @@ theorem labelled_turn (hP : LeauFatou) (hq : 2 ≤ q) (hξ : IsPrimitiveRoot ξ 
   set τ : ℂ → ℂ := fun s => exp (s / q) * R (exp s)
   have hτq : ∀ s, τ s ^ q = g (1 + exp s) - ξ := fun s => by
     simp only [τ]
-    rw [mul_pow, hRq, ← Complex.exp_nat_mul, mul_div_cancel₀ _ hqC, hkE _ (exp_ne_zero _), pow_one]
+    rw [mul_pow, hRq, ← Complex.exp_natCast_mul, mul_div_cancel₀ _ hqC, hkE _ (exp_ne_zero _),
+        pow_one]
   -- what holds near `0` for `x = e^s`
   have hx : ∀ᶠ x in 𝓝 0, AnalyticAt ℂ R x ∧ AnalyticAt ℂ ψ₁ (1 + x) ∧ ψ₁ (1 + x) = Ψ (g (1 + x)) ∧
       (∀ t, t ^ q = g (1 + x) - ξ → AnalyticAt ℂ ζ t ∧ (∀ j : ℕ, ζ (ξ ^ j * t) = (f (Ψ (g (1 +

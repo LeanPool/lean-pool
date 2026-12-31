@@ -49,7 +49,7 @@ theorem measure_exists_isPath_walkCost_le_mul_length_le (F : Measure ℝ≥0)
   have hj (j : ℕ) : P (B j) ≤
       ENNReal.ofReal (Real.exp (-(c * l)) * Real.exp (-c) ^ j) := by
     refine (hcheap P hP x (l + j)).trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     push_cast
     ring
@@ -104,7 +104,7 @@ theorem measure_sum_weight_gt_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     ((lattice_measure_ge_sum_weight_le hP hb.le hi S (C * S.card + s)).trans
       (ENNReal.ofReal_le_ofReal ?_))
   change Real.exp (-b * (C * S.card + s)) * M ^ S.card ≤ _
-  rw [← Real.exp_log (by linarith : 0 < M), ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_log (by linarith : 0 < M), ← Real.exp_natCast_mul, ← Real.exp_add]
   calc Real.exp (-b * (C * S.card + s) + S.card * Real.log M)
       ≤ Real.exp (-(b * (S.card + s))) := by
         apply Real.exp_le_exp.mpr

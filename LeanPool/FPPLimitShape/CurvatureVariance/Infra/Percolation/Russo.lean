@@ -83,7 +83,7 @@ theorem toReal_bernoulliProduct_eq_cylinderPoly (D : Finset ι) {A : Set (ι →
     rw [MeasureTheory.sum_measure_singleton]; simp [Set.preimage]
   rw [h1, h2, ENNReal.toReal_sum (fun _ _ => measure_ne_top _ _), cylinderPoly]
   simp only [Measure.pi_singleton, bernoulliMeasure_singleton]
-  have hp : (p : ℝ) ∈ Set.Icc (0 : ℝ) 1 := p.2
+  have hp : (p : ℝ) ∈ Set.Icc (0 : ℝ) 1 := p.property
   have h3 : ∀ η : D → Bool, (∏ i : D, ENNReal.ofReal (coordWeight p (η i))).toReal =
       ∏ i : D, coordWeight p (η i) := fun η => by
     rw [ENNReal.toReal_prod]
@@ -298,7 +298,7 @@ theorem monotone_bernoulliProduct_of_isUpperSet (D : Finset ι) {A : Set (ι →
     rw [(hasDerivAt_cylinderPoly_eq_sum_pivotal D hA hdep hup (⟨x, hx'⟩ : unitInterval)).deriv]
     exact Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg
   intro p q hpq
-  have h := hmono p.2 q.2 hpq
+  have h := hmono p.property q.property hpq
   rw [← toReal_bernoulliProduct_eq_cylinderPoly D hA hdep,
     ← toReal_bernoulliProduct_eq_cylinderPoly D hA hdep] at h
   exact (ENNReal.toReal_le_toReal (measure_ne_top _ _) (measure_ne_top _ _)).1 h

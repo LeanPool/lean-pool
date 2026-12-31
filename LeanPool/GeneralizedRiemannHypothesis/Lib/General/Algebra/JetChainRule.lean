@@ -27,12 +27,12 @@ open scoped PowerSeries
 variable {p : ℕ} [Fact p.Prime] {σ R S} [CommRing R] [CommRing S] {ι} [Fintype ι]
 
 lemma mem_range_seriesToCp {f : ℂ_[p]⟦X⟧} : f ∈ seriesToCp.range ↔ ∀ n, ‖f.coeff n‖ ≤ 1 :=
-    ⟨fun ⟨g, e⟩ _ ↦ e ▸ (g _).2, (⟨fun d ↦ ⟨_, d.unique_single ▸ · _⟩, rfl⟩)⟩
+    ⟨fun ⟨g, e⟩ _ ↦ e ▸ (g _).property, (⟨fun d ↦ ⟨_, d.unique_single ▸ · _⟩, rfl⟩)⟩
 
 lemma map_pderiv (Ψ : R →+* S) (i : σ) f : MvPowerSeries.map Ψ (pderiv i f) = pderiv i
     (MvPowerSeries.map Ψ f) := MvPowerSeries.ext (by simp [coeff_pderiv])
 
-@[simp] lemma isUnit_integer_iff_norm_eq_one {c : valRingCp p} : IsUnit c ↔ ‖c.1‖ = 1 :=
+@[simp] lemma isUnit_integer_iff_norm_eq_one {c : valRingCp p} : IsUnit c ↔ ‖c.val‖ = 1 :=
   Valued.integer.isUnit_iff_norm_eq_one
 
 @[simp] lemma constantCoeff_linearSeries [Fintype σ] (c : σ → R) :

@@ -55,16 +55,16 @@ variable {d : ℕ}
 /-- Coordinates of `h ∇v` are square integrable. -/
 theorem memScalarL2_matVecMul_grad {U : Domain d} (h : LInfSkewMatrixFieldOn U)
     (v : H1Function ((U : Set (Vec d)))) (i : Fin d) :
-    MemScalarL2 ((U : Set (Vec d))) fun x => matVecMul (h.1.1 x) (v.grad x) i :=
-  memScalarL2_matVecMul_coord (fun i j => h.1.2 i j) (fun j => v.gradMemL2 j) i
+    MemScalarL2 ((U : Set (Vec d))) fun x => matVecMul (h.val.val x) (v.grad x) i :=
+  memScalarL2_matVecMul_coord (fun i j => h.val.property i j) (fun j => v.gradMemL2 j) i
 
 /-- The `∇u · h ∇v` integrand is integrable. -/
 theorem integrable_vecDot_matVecMul_grad {U : Domain d}
     (h : LInfSkewMatrixFieldOn U) (u v : H1Function ((U : Set (Vec d)))) :
-    Integrable (fun x => vecDot (u.grad x) (matVecMul (h.1.1 x) (v.grad x)))
+    Integrable (fun x => vecDot (u.grad x) (matVecMul (h.val.val x) (v.grad x)))
       (volumeMeasureOn ((U : Set (Vec d)))) := by
-  have hpt : (fun x => vecDot (u.grad x) (matVecMul (h.1.1 x) (v.grad x))) =
-      fun x => ∑ i, u.grad x i * matVecMul (h.1.1 x) (v.grad x) i := rfl
+  have hpt : (fun x => vecDot (u.grad x) (matVecMul (h.val.val x) (v.grad x))) =
+      fun x => ∑ i, u.grad x i * matVecMul (h.val.val x) (v.grad x) i := rfl
   rw [hpt]
   exact integrable_finsetSum Finset.univ fun i _ =>
     (u.gradMemL2 i).integrable_mul (memScalarL2_matVecMul_grad h v i)
@@ -73,12 +73,12 @@ theorem integrable_vecDot_matVecMul_grad {U : Domain d}
 theorem integrable_vecDot_const_matVecMul_grad {U : Domain d}
     (h : LInfSkewMatrixFieldOn U) (v : H1Function ((U : Set (Vec d))))
     (p : Vec d) :
-    Integrable (fun x => vecDot p (matVecMul (h.1.1 x) (v.grad x)))
+    Integrable (fun x => vecDot p (matVecMul (h.val.val x) (v.grad x)))
       (volumeMeasureOn ((U : Set (Vec d)))) := by
   have : IsFiniteMeasure (volumeMeasureOn ((U : Set (Vec d)))) :=
     U.isDomain.isFiniteMeasure_restrict_volume
-  have hpt : (fun x => vecDot p (matVecMul (h.1.1 x) (v.grad x))) =
-      fun x => ∑ i, p i * matVecMul (h.1.1 x) (v.grad x) i := rfl
+  have hpt : (fun x => vecDot p (matVecMul (h.val.val x) (v.grad x))) =
+      fun x => ∑ i, p i * matVecMul (h.val.val x) (v.grad x) i := rfl
   rw [hpt]
   refine integrable_finsetSum Finset.univ fun i _ => ?_
   exact ((memScalarL2_matVecMul_grad h v i).integrable one_le_two).const_mul (p i)
@@ -144,7 +144,7 @@ theorem quadForm_coarseMatrixDerivative_eq_split
     (hDmem : ∀ k i j, MemLp (fun x => Dh k x i j) ∞
       (volumeMeasureOn ((U : Set (Vec d)))))
     (hweak : ∀ k i j, HasWeakPartialDerivOn ((U : Set (Vec d))) k
-      (fun x => h.1.1 x i j) (fun x => Dh k x i j))
+      (fun x => h.val.val x i j) (fun x => Dh k x i j))
     (p q : Vec d) (vAdj : Solution U a.transpose) (v : Solution U a)
     (hvAdj : IsResponseMaximizer U a.transpose p (-q) vAdj)
     (hv : IsResponseMaximizer U a p q v)
@@ -153,10 +153,10 @@ theorem quadForm_coarseMatrixDerivative_eq_split
       u.toH1Function.grad x =
         (2 : ℝ)⁻¹ • (vAdj.toH1.grad x + v.toH1.grad x) + p) :
     blockVecDot (p, -q)
-        (blockMatVecMul (coarseMatrixDerivative U a h.1) (p, -q)) =
+        (blockMatVecMul (coarseMatrixDerivative U a h.val) (p, -q)) =
       -2 * vecDot p
           (Book.Ch02.averageVec U
-            (fun x => matVecMul (h.1.1 x) (v.toH1.grad x)))
+            (fun x => matVecMul (h.val.val x) (v.toH1.grad x)))
         - 2 * Book.Ch02.average U (fun x => u.toH1Function.toFun x *
             vecDot (matWeakDiv Dh x) (v.toH1.grad x)) := by
   classical
@@ -164,11 +164,11 @@ theorem quadForm_coarseMatrixDerivative_eq_split
     quadForm_coarseMatrixDerivative_eq_average_sum_pairing U a h p q vAdj v hvAdj hv
   -- pointwise rewriting of the summed gradient through the `H¹₀` witness
   have hpt : (fun x => vecDot (vAdj.toH1.grad x + v.toH1.grad x)
-        (matVecMul (h.1.1 x) (v.toH1.grad x)))
+        (matVecMul (h.val.val x) (v.toH1.grad x)))
       =ᵐ[volumeMeasureOn ((U : Set (Vec d)))]
       fun x => 2 * vecDot (u.toH1Function.grad x)
-            (matVecMul (h.1.1 x) (v.toH1.grad x)) -
-          2 * vecDot p (matVecMul (h.1.1 x) (v.toH1.grad x)) := by
+            (matVecMul (h.val.val x) (v.toH1.grad x)) -
+          2 * vecDot p (matVecMul (h.val.val x) (v.toH1.grad x)) := by
     filter_upwards [hu] with x hx
     have hcoord : ∀ i : Fin d, vAdj.toH1.grad x i + v.toH1.grad x i =
         2 * (u.toH1Function.grad x i - p i) := by
@@ -178,46 +178,46 @@ theorem quadForm_coarseMatrixDerivative_eq_split
           2⁻¹ * (vAdj.toH1.grad x i + v.toH1.grad x i) + p i := hxi
       linarith
     change (∑ i, (vAdj.toH1.grad x i + v.toH1.grad x i) *
-          matVecMul (h.1.1 x) (v.toH1.grad x) i) =
+          matVecMul (h.val.val x) (v.toH1.grad x) i) =
         2 * (∑ i, u.toH1Function.grad x i *
-            matVecMul (h.1.1 x) (v.toH1.grad x) i) -
-          2 * ∑ i, p i * matVecMul (h.1.1 x) (v.toH1.grad x) i
+            matVecMul (h.val.val x) (v.toH1.grad x) i) -
+          2 * ∑ i, p i * matVecMul (h.val.val x) (v.toH1.grad x) i
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hcoord i]
     ring
   have haverage : Book.Ch02.average U (fun x =>
       vecDot (vAdj.toH1.grad x + v.toH1.grad x)
-        (matVecMul (h.1.1 x) (v.toH1.grad x))) =
+        (matVecMul (h.val.val x) (v.toH1.grad x))) =
       Book.Ch02.average U (fun x => 2 * vecDot (u.toH1Function.grad x)
-            (matVecMul (h.1.1 x) (v.toH1.grad x)) -
-          2 * vecDot p (matVecMul (h.1.1 x) (v.toH1.grad x))) := by
+            (matVecMul (h.val.val x) (v.toH1.grad x)) -
+          2 * vecDot p (matVecMul (h.val.val x) (v.toH1.grad x))) := by
     unfold Book.Ch02.average
     congr 1
     exact MeasureTheory.integral_congr_ae hpt
   have hiA : Integrable (fun x => (2 : ℝ) * vecDot (u.toH1Function.grad x)
-      (matVecMul (h.1.1 x) (v.toH1.grad x)))
+      (matVecMul (h.val.val x) (v.toH1.grad x)))
       (volumeMeasureOn ((U : Set (Vec d)))) :=
     (integrable_vecDot_matVecMul_grad h u.toH1Function v.toH1).const_mul 2
   have hiB : Integrable (fun x => (2 : ℝ) *
-      vecDot p (matVecMul (h.1.1 x) (v.toH1.grad x)))
+      vecDot p (matVecMul (h.val.val x) (v.toH1.grad x)))
       (volumeMeasureOn ((U : Set (Vec d)))) :=
     (integrable_vecDot_const_matVecMul_grad h v.toH1 p).const_mul 2
   have hsplit := average_sub (U := U) hiA hiB
   have hconst : Book.Ch02.average U (fun x =>
-      (2 : ℝ) * vecDot p (matVecMul (h.1.1 x) (v.toH1.grad x))) =
+      (2 : ℝ) * vecDot p (matVecMul (h.val.val x) (v.toH1.grad x))) =
       2 * vecDot p
         (Book.Ch02.averageVec U
-          (fun x => matVecMul (h.1.1 x) (v.toH1.grad x))) := by
+          (fun x => matVecMul (h.val.val x) (v.toH1.grad x))) := by
     rw [average_const_mul,
       average_vecDot_const_eq_vecDot_averageVec (U := U)
-        (G := fun x => matVecMul (h.1.1 x) (v.toH1.grad x))
+        (G := fun x => matVecMul (h.val.val x) (v.toH1.grad x))
         (fun i => (memScalarL2_matVecMul_grad h v.toH1 i).integrable one_le_two) p]
   have hibp := integral_grad_dot_matVecMul_grad_eq_neg_of_hasWeakDeriv
-    U.isDomain U.nonempty h.2 (fun i j => h.1.2 i j) hDmem hweak u v.toH1
+    U.isDomain U.nonempty h.property (fun i j => h.val.property i j) hDmem hweak u v.toH1
   have hibpAvg : Book.Ch02.average U (fun x =>
       (2 : ℝ) * vecDot (u.toH1Function.grad x)
-        (matVecMul (h.1.1 x) (v.toH1.grad x))) =
+        (matVecMul (h.val.val x) (v.toH1.grad x))) =
       -2 * Book.Ch02.average U (fun x => u.toH1Function.toFun x *
         vecDot (matWeakDiv Dh x) (v.toH1.grad x)) := by
     rw [average_const_mul]
@@ -246,9 +246,9 @@ theorem quadForm_coarseMatrixDerivative_unitCube_eq_split
         (2 : ℝ)⁻¹ • (vAdj.toH1.grad x + v.toH1.grad x) + p) :
     blockVecDot (p, -q)
         (blockMatVecMul (coarseMatrixDerivative (cubeDomain (originCube d 0)) a
-          h.toLInfSkewMatrixFieldOn.1) (p, -q)) =
+          h.toLInfSkewMatrixFieldOn.val) (p, -q)) =
       -2 * vecDot p (Book.Ch02.averageVec (cubeDomain (originCube d 0))
-            (fun x => matVecMul (h.toLInfSkewMatrixFieldOn.1.1 x) (v.toH1.grad x)))
+            (fun x => matVecMul (h.toLInfSkewMatrixFieldOn.val.val x) (v.toH1.grad x)))
         - 2 * Book.Ch02.average (cubeDomain (originCube d 0)) (fun x =>
             u.toH1Function.toFun x *
               vecDot (matWeakDiv (unitCubeDerivData h) x) (v.toH1.grad x)) :=

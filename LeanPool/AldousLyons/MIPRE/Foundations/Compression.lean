@@ -781,8 +781,7 @@ theorem compressibility_criterion_nested
             (encode ((c, (e, (R, R))), R))) .nil (Nat.size (levels R j))).isSome with
         | true =>
           rw [hb₂, ite_eq_left rfl] at hd
-          rw [hd]
-          exact hno _ (hlev _)
+          exact hd.symm ▸ hno _ (hlev _)
         | false =>
           rw [hb₂, ite_eq_right Bool.false_ne_true] at hd
           rw [hd]

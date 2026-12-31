@@ -41,18 +41,18 @@ theorem hasSum_spatial_source_weighted_cross
     (hn : Summable fun i => ‖(spatialCrossCoefficient μ s R i : ℂ) • u i‖ * ‖v i‖)
     (hu : ∀ i (x : SourceTestSpace hμ U),
       inner ℂ (ofReal (x : SourceHilbert hμ U)) ((sourceReserve hμ U ^ b) (u i)) =
-        (spatialCrossLeftMoment i x.1 : ℂ))
+        (spatialCrossLeftMoment i x.val : ℂ))
     (hv : ∀ i (y : SourceTestSpace hμ W),
       inner ℂ (ofReal (y : SourceHilbert hμ W)) ((sourceReserve hμ W ^ b) (v i)) =
-        (spatialCrossRightMoment s i y.1 : ℂ)) :
+        (spatialCrossRightMoment s i y.val : ℂ)) :
     HasSum (fun i => crossRankOne
       ((sourceReserve hμ U ^ b) ((spatialCrossCoefficient μ s R i : ℂ) • u i))
       ((sourceReserve hμ W ^ b) (v i)))
       ((productSourceComplexEquiv hμ U W).conjStarAlgEquiv
         (complexify (productSourceCovariancePerturbation hμ U W))) := by
   apply hasSum_productSource_cross_of_test_moments hμ U W _ _
-    (fun i x => spatialCrossCoefficient μ s R i * spatialCrossLeftMoment i x.1)
-    (fun i y => spatialCrossRightMoment s i y.1)
+    (fun i x => spatialCrossCoefficient μ s R i * spatialCrossLeftMoment i x.val)
+    (fun i y => spatialCrossRightMoment s i y.val)
     (summable_norm_product_map hn (sourceReserve hμ U ^ b) (sourceReserve hμ W ^ b))
   · intro i x
     rw [map_smul, inner_smul_right, hu, Complex.ofReal_mul]
@@ -69,10 +69,10 @@ theorem exists_spatial_source_reserve_factor
     (hn : Summable fun i => ‖(spatialCrossCoefficient μ s R i : ℂ) • u i‖ * ‖v i‖)
     (hu : ∀ i (x : SourceTestSpace hμ U),
       inner ℂ (ofReal (x : SourceHilbert hμ U)) ((sourceReserve hμ U ^ b) (u i)) =
-        (spatialCrossLeftMoment i x.1 : ℂ))
+        (spatialCrossLeftMoment i x.val : ℂ))
     (hv : ∀ i (y : SourceTestSpace hμ W),
       inner ℂ (ofReal (y : SourceHilbert hμ W)) ((sourceReserve hμ W ^ b) (v i)) =
-        (spatialCrossRightMoment s i y.1 : ℂ)) :
+        (spatialCrossRightMoment s i y.val : ℂ)) :
     ∃ Y : HilbertComplexification (WithLp 2 (SourceHilbert hμ U × SourceHilbert hμ W)) →L[ℂ]
         HilbertComplexification (WithLp 2 (SourceHilbert hμ U × SourceHilbert hμ W)),
       complexify (productSourceCovariancePerturbation hμ U W) =

@@ -29,11 +29,11 @@ open scoped NNReal ENNReal Topology BigOperators
 
 theorem int_chain_measure_total_le (P : Measure (Config 1)) (μ : PtNorm 1)
     (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) (t b q w C : ℝ)
-    (hq : 1 ≤ q) (hw : 1 ≤ w) (hC : 0 < C) (hb : |b| ≤ μ.1 (pt2 0 1)) :
+    (hq : 1 ≤ q) (hw : 1 ≤ w) (hC : 0 < C) (hb : |b| ≤ μ.val (pt2 0 1)) :
     let m := k * n
     let j := round ((m : ℝ) * t)
     let y := vtx m j
-    let H := 2 * C * (32 : ℝ) ^ 2 + μ.1 (pt2 0 1)
+    let H := 2 * C * (32 : ℝ) ^ 2 + μ.val (pt2 0 1)
     P {ω | C * q * (32 : ℝ) ^ 2 * (intTimeFactor ((m : ℝ) / n) +
         Real.sqrt (|(j - t * m) / w|)) <
       |(passageTime ω 0 y : ℝ) - m * slopeCost μ ((j : ℝ) / m)|} ≤
@@ -46,7 +46,7 @@ theorem int_chain_measure_total_le (P : Measure (Config 1)) (μ : PtNorm 1)
   have hkR : 1 ≤ (k : ℝ) := by exact_mod_cast hk
   have hsk : 1 ≤ Real.sqrt (k : ℝ) := by simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hkR
   have hq₀ := zero_lt_one.trans_le hq
-  have hV : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg _ _
+  have hV : 0 ≤ μ.val (pt2 0 1) := apply_nonneg _ _
   have hr : |(j : ℝ) - t * m| ≤ 1 / 2 := intCut_round_error m t
   have ht : intTimeFactor ((m : ℝ) / n) ≤ Real.sqrt k := by
     have he : (m : ℝ) / n = k := by simp [m, hnR.ne']
@@ -61,14 +61,14 @@ theorem int_chain_measure_total_le (P : Measure (Config 1)) (μ : PtNorm 1)
     rw [abs_div, abs_of_nonneg (zero_le_one.trans hw), div_le_iff₀ (zero_lt_one.trans_le hw),
       one_mul]
     linarith only [hr, hw]
-  have hnorm : (m : ℝ) * slopeCost μ ((j : ℝ) / m) - m * slopeCost μ t ≤ μ.1 (pt2 0 1) / 2 := by
+  have hnorm : (m : ℝ) * slopeCost μ ((j : ℝ) / m) - m * slopeCost μ t ≤ μ.val (pt2 0 1) / 2 := by
     have hd := abs_slopeCost_sub_le μ ((j : ℝ) / m) t
     have he : (m : ℝ) * ((j : ℝ) / m - t) = (j : ℝ) - t * m := by field_simp
     have hh := mul_le_mul_of_nonneg_left hd hm.le
     have he' : (m : ℝ) * |(j : ℝ) / m - t| = |(j : ℝ) - t * m| := by
       conv_lhs => lhs; rw [← abs_of_nonneg hm.le]
       rw [← abs_mul, he]
-    rw [← mul_assoc, mul_comm (m : ℝ) (μ.1 (pt2 0 1)), mul_assoc, he'] at hh
+    rw [← mul_assoc, mul_comm (m : ℝ) (μ.val (pt2 0 1)), mul_assoc, he'] at hh
     have hh' := hh.trans (mul_le_mul_of_nonneg_left hr hV)
     linarith only [hh',
       mul_le_mul_of_nonneg_left (le_abs_self (slopeCost μ ((j : ℝ) / m) - slopeCost μ t)) hm.le]
@@ -83,7 +83,7 @@ theorem int_chain_measure_total_le (P : Measure (Config 1)) (μ : PtNorm 1)
     have hbound := mul_le_mul_of_nonneg_left (add_le_add ht (hy.trans hsk))
       (show 0 ≤ C * q * (32 : ℝ) ^ 2 by positivity)
     have hc : (passageTime ω 0 y : ℝ) - m * slopeCost μ t ≤
-        (2 * C * (32 : ℝ) ^ 2) * q * Real.sqrt k + μ.1 (pt2 0 1) / 2 := by
+        (2 * C * (32 : ℝ) ^ 2) * q * Real.sqrt k + μ.val (pt2 0 1) / 2 := by
       linarith only [h.trans hbound, le_abs_self ((passageTime ω 0 y : ℝ) -
         m * slopeCost μ ((j : ℝ) / m)), hnorm]
     have hh := intCut_centered_le μ m t b (passageTime ω 0 y) _ hb hc

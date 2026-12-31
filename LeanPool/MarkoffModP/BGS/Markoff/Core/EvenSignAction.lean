@@ -101,14 +101,14 @@ theorem isMarkoff_evenSignPoint {R : Type u} [CommRing R]
 
 instance evenSignMulActionMarkoffSurface {R : Type u} [CommRing R] :
     MulAction EvenSign (MarkoffSurface R) where
-  smul s x := ⟨evenSignPoint s x.1, (isMarkoff_evenSignPoint s x.1).2 x.2⟩
-  one_smul x := Subtype.ext (evenSignPoint_id x.1)
-  mul_smul s t x := Subtype.ext (evenSignPoint_mul s t x.1)
+  smul s x := ⟨evenSignPoint s x.val, (isMarkoff_evenSignPoint s x.val).2 x.property⟩
+  one_smul x := Subtype.ext (evenSignPoint_id x.val)
+  mul_smul s t x := Subtype.ext (evenSignPoint_mul s t x.val)
 
 @[simp]
 theorem evenSign_smul_surface_coe {R : Type u} [CommRing R]
     (s : EvenSign) (x : MarkoffSurface R) :
-    ((s • x : MarkoffSurface R) : Point R) = evenSignPoint s x.1 := rfl
+    ((s • x : MarkoffSurface R) : Point R) = evenSignPoint s x.val := rfl
 
 @[simp]
 theorem evenSign_smul_surfaceOrigin {R : Type u} [CommRing R] (s : EvenSign) :
@@ -131,14 +131,14 @@ theorem evenSign_smul_ne_surfaceOrigin_iff {R : Type u} [CommRing R]
 
 instance evenSignMulActionPuncturedMarkoffSurface {R : Type u} [CommRing R] :
     MulAction EvenSign (PuncturedMarkoffSurface R) where
-  smul s x := ⟨s • x.1, (evenSign_smul_ne_surfaceOrigin_iff s x.1).2 x.2⟩
-  one_smul x := Subtype.ext (one_smul EvenSign x.1)
-  mul_smul s t x := Subtype.ext (mul_smul s t x.1)
+  smul s x := ⟨s • x.val, (evenSign_smul_ne_surfaceOrigin_iff s x.val).2 x.property⟩
+  one_smul x := Subtype.ext (one_smul EvenSign x.val)
+  mul_smul s t x := Subtype.ext (mul_smul s t x.val)
 
 @[simp]
 theorem evenSign_smul_punctured_coe {R : Type u} [CommRing R]
     (s : EvenSign) (x : PuncturedMarkoffSurface R) :
-    ((s • x : PuncturedMarkoffSurface R) : MarkoffSurface R) = s • x.1 := rfl
+    ((s • x : PuncturedMarkoffSurface R) : MarkoffSurface R) = s • x.val := rfl
 
 /-- The permutation representation of the even-sign action on the Markoff surface. -/
 def evenSignSurfacePermHom (R : Type u) [CommRing R] :
@@ -220,7 +220,7 @@ theorem vieta1SurfacePerm_commute_evenSign {R : Type u} [CommRing R]
       evenSignSurfacePermHom R s * vieta1SurfacePerm R := by
   apply perm_ext_of_point_coe_eq
   intro x
-  exact vieta1_evenSignPoint s x.1
+  exact vieta1_evenSignPoint s x.val
 
 theorem vieta2SurfacePerm_commute_evenSign {R : Type u} [CommRing R]
     (s : EvenSign) :
@@ -228,7 +228,7 @@ theorem vieta2SurfacePerm_commute_evenSign {R : Type u} [CommRing R]
       evenSignSurfacePermHom R s * vieta2SurfacePerm R := by
   apply perm_ext_of_point_coe_eq
   intro x
-  exact vieta2_evenSignPoint s x.1
+  exact vieta2_evenSignPoint s x.val
 
 theorem vieta3SurfacePerm_commute_evenSign {R : Type u} [CommRing R]
     (s : EvenSign) :
@@ -236,7 +236,7 @@ theorem vieta3SurfacePerm_commute_evenSign {R : Type u} [CommRing R]
       evenSignSurfacePermHom R s * vieta3SurfacePerm R := by
   apply perm_ext_of_point_coe_eq
   intro x
-  exact vieta3_evenSignPoint s x.1
+  exact vieta3_evenSignPoint s x.val
 
 theorem swap12SurfacePerm_mul_evenSign {R : Type u} [CommRing R]
     (s : EvenSign) :
@@ -244,7 +244,7 @@ theorem swap12SurfacePerm_mul_evenSign {R : Type u} [CommRing R]
       evenSignSurfacePermHom R s.swap12 * swap12SurfacePerm R := by
   apply perm_ext_of_point_coe_eq
   intro x
-  exact swap12_evenSignPoint s x.1
+  exact swap12_evenSignPoint s x.val
 
 theorem swap23SurfacePerm_mul_evenSign {R : Type u} [CommRing R]
     (s : EvenSign) :
@@ -252,7 +252,7 @@ theorem swap23SurfacePerm_mul_evenSign {R : Type u} [CommRing R]
       evenSignSurfacePermHom R s.swap23 * swap23SurfacePerm R := by
   apply perm_ext_of_point_coe_eq
   intro x
-  exact swap23_evenSignPoint s x.1
+  exact swap23_evenSignPoint s x.val
 
 private theorem vieta1SurfacePerm_conj_evenSign {R : Type u} [CommRing R]
     (s : EvenSign) :
@@ -367,11 +367,11 @@ theorem exists_evenSign_smul_Gamma_smul
     ∃ t : EvenSign, ∀ x : PuncturedMarkoffSurface R,
       s • (g • x) = g • (t • x) := by
   have hnormal :
-      (g⁻¹ : Gamma R).1 ∈
+      (g⁻¹ : Gamma R).val ∈
         Subgroup.normalizer (evenSignSurfaceSubgroup R : Set _) :=
-    Gamma_le_evenSignSurfaceSubgroup_normalizer R g⁻¹.2
+    Gamma_le_evenSignSurfaceSubgroup_normalizer R g⁻¹.property
   have hsign :
-      (g⁻¹ : Gamma R).1 * evenSignSurfacePermHom R s * g.1 ∈
+      (g⁻¹ : Gamma R).val * evenSignSurfacePermHom R s * g.val ∈
         evenSignSurfaceSubgroup R := by
     simpa using
       (Subgroup.mem_set_normalizer_iff.mp hnormal
@@ -380,13 +380,13 @@ theorem exists_evenSign_smul_Gamma_smul
   refine ⟨t, fun x => ?_⟩
   apply Subtype.ext
   have hperm :
-      evenSignSurfacePermHom R s * g.1 =
-        g.1 * evenSignSurfacePermHom R t := by
+      evenSignSurfacePermHom R s * g.val =
+        g.val * evenSignSurfacePermHom R t := by
     calc
-      evenSignSurfacePermHom R s * g.1 =
-          g.1 * ((g⁻¹ : Gamma R).1 * evenSignSurfacePermHom R s * g.1) := by
+      evenSignSurfacePermHom R s * g.val =
+          g.val * ((g⁻¹ : Gamma R).val * evenSignSurfacePermHom R s * g.val) := by
             simp [mul_assoc]
-      _ = g.1 * evenSignSurfacePermHom R t := by rw [← ht]
-  exact Equiv.congr_fun hperm x.1
+      _ = g.val * evenSignSurfacePermHom R t := by rw [← ht]
+  exact Equiv.congr_fun hperm x.val
 
 end BGS.Markoff

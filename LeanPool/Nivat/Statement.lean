@@ -58,7 +58,7 @@ theorem nivat {A : Type u} [Finite A] (c : (ℤ × ℤ) → A)
       (Set.range (fun t : ℤ × ℤ =>
         fun z : (Finset.Ico (0 : ℤ) (m : ℤ)).product
           (Finset.Ico (0 : ℤ) (n : ℤ)) =>
-            c (z.1 + t))).ncard ≤ m * n) :
+            c (z.val + t))).ncard ≤ m * n) :
     ∃ h : ℤ × ℤ, h ≠ (0, 0) ∧
       ∀ z : ℤ × ℤ, c (z + h) = c z := by
   obtain ⟨m, n, hm, hn, hcomplexity⟩ := hlow

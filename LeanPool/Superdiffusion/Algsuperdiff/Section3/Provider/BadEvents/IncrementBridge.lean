@@ -123,7 +123,7 @@ theorem memLp_top_on_unitCube {f : Vec d → ℝ} (hf : Continuous f) :
 
 theorem continuous_entry (g : ShellField d) (i j : Fin d) :
     Continuous fun x : Vec d => g x i j := by
-  exact (entryCLM i j).continuous.comp g.1.1.continuous
+  exact (entryCLM i j).continuous.comp g.val.1.continuous
 
 theorem continuous_deriv_entry (g : ShellField d) (k i j : Fin d) :
     Continuous fun x : Vec d => ShellField.deriv g x (basisVec k) i j := by
@@ -219,7 +219,7 @@ theorem shellFieldUnitCube_secondDeriv (g : ShellField d) (x : Vec d) :
 
 @[simp]
 theorem shellFieldUnitCube_value (g : ShellField d) (x : Vec d) :
-    (shellFieldUnitCube g).toLInfSkewMatrixFieldOn.1.1 x = g x :=
+    (shellFieldUnitCube g).toLInfSkewMatrixFieldOn.val.val x = g x :=
   rfl
 
 /-! ## The frozen Section 2.4 matrix-derivative norms are the shell-field ones -/
@@ -231,15 +231,15 @@ theorem frozen_matrixDerivativeNorm_eq (D : ShellField.MatrixDerivative d) :
     Algsuperdiff.Frozen.Section24.matrixDerivativeNorm D =
       ShellField.matrixDerivativeNorm D := by
   have hbdd : BddAbove (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} =>
-      matrixNorm (D v.1)) := by
+      matrixNorm (D v.val)) := by
     refine ⟨ShellField.matrixDerivativeNorm D, ?_⟩
     rintro r ⟨v, rfl⟩
-    exact ShellField.matrixOperatorNorm_apply_le_matrixDerivativeNorm D v.1 v.2
+    exact ShellField.matrixOperatorNorm_apply_le_matrixDerivativeNorm D v.val v.property
   refine le_antisymm ?_ ?_
   · rw [Algsuperdiff.Frozen.Section24.matrixDerivativeNorm]
     refine csSup_le ⟨matrixNorm (D 0), ⟨⟨0, vecNorm_zero_le_one⟩, rfl⟩⟩ ?_
     rintro r ⟨v, rfl⟩
-    exact ShellField.matrixOperatorNorm_apply_le_matrixDerivativeNorm D v.1 v.2
+    exact ShellField.matrixOperatorNorm_apply_le_matrixDerivativeNorm D v.val v.property
   · rw [matrixDerivativeNorm_le_iff]
     constructor
     · have h0 : matrixNorm (D 0) ≤
@@ -257,21 +257,21 @@ theorem frozen_matrixSecondDerivativeNorm_eq
     Algsuperdiff.Frozen.Section24.matrixSecondDerivativeNorm H =
       ShellField.matrixSecondDerivativeNorm H := by
   have hbdd : BddAbove (Set.range fun v : {v : Vec d // vecNorm v ≤ 1} =>
-      Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H v.1)) := by
+      Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H v.val)) := by
     refine ⟨ShellField.matrixSecondDerivativeNorm H, ?_⟩
     rintro r ⟨v, rfl⟩
-    change Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H v.1) ≤ _
+    change Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H v.val) ≤ _
     rw [frozen_matrixDerivativeNorm_eq]
-    exact ShellField.matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm H v.1 v.2
+    exact ShellField.matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm H v.val v.property
   refine le_antisymm ?_ ?_
   · rw [Algsuperdiff.Frozen.Section24.matrixSecondDerivativeNorm]
     refine csSup_le
       ⟨Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H 0),
         ⟨⟨0, vecNorm_zero_le_one⟩, rfl⟩⟩ ?_
     rintro r ⟨v, rfl⟩
-    change Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H v.1) ≤ _
+    change Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H v.val) ≤ _
     rw [frozen_matrixDerivativeNorm_eq]
-    exact ShellField.matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm H v.1 v.2
+    exact ShellField.matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm H v.val v.property
   · rw [ShellField.matrixSecondDerivativeNorm_le_iff]
     constructor
     · have h0 : Algsuperdiff.Frozen.Section24.matrixDerivativeNorm (H 0) ≤

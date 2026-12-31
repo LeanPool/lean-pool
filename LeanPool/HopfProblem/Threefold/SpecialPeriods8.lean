@@ -1109,9 +1109,9 @@ private theorem SpecialPeriods.EllipticFilling.zeroStarAction_coe {j : Elliptic.
     (x : Elliptic.LogGauge.FamilyStar D.periods) :
     letI := Elliptic.LogGauge.starAction D 0 (Matrix.mulVec_zero j.matrix)
     ((g • x : Elliptic.LogGauge.FamilyStar D.periods) : D.TotalSpace) =
-      ((Elliptic.familyRotation j)^[g.toAdd.val] x.1.1,
+      ((Elliptic.familyRotation j)^[g.toAdd.val] x.val.1,
         SpecialPeriods.triangleTorusHomeomorph
-          (SpecialPeriods.Triangle.ellipticGenerator j ^ g.toAdd.val) x.1.2) := by
+          (SpecialPeriods.Triangle.ellipticGenerator j ^ g.toAdd.val) x.val.2) := by
   let := D.action 0 (Matrix.mulVec_zero j.matrix)
   let := Elliptic.LogGauge.starAction D 0 (Matrix.mulVec_zero j.matrix)
   rw [Elliptic.LogGauge.starAction_coe, zeroAction_apply]
@@ -1120,8 +1120,8 @@ private theorem SpecialPeriods.EllipticFilling.zeroStarAction_fst {j : Elliptic.
     (D : Elliptic.Equivariant.Data j) (g : Elliptic.CyclicGroup j)
     (x : Elliptic.LogGauge.FamilyStar D.periods) :
     letI := Elliptic.LogGauge.starAction D 0 (Matrix.mulVec_zero j.matrix)
-    (g • x : Elliptic.LogGauge.FamilyStar D.periods).1.1 =
-      (Elliptic.familyRotation j)^[g.toAdd.val] x.1.1 := by
+    (g • x : Elliptic.LogGauge.FamilyStar D.periods).val.1 =
+      (Elliptic.familyRotation j)^[g.toAdd.val] x.val.1 := by
   let := Elliptic.LogGauge.starAction D 0 (Matrix.mulVec_zero j.matrix)
   exact congrArg Prod.fst (zeroStarAction_coe D g x)
 
@@ -1129,9 +1129,9 @@ private theorem SpecialPeriods.EllipticFilling.zeroStarAction_snd {j : Elliptic.
     (D : Elliptic.Equivariant.Data j) (g : Elliptic.CyclicGroup j)
     (x : Elliptic.LogGauge.FamilyStar D.periods) :
     letI := Elliptic.LogGauge.starAction D 0 (Matrix.mulVec_zero j.matrix)
-    (g • x : Elliptic.LogGauge.FamilyStar D.periods).1.2 =
+    (g • x : Elliptic.LogGauge.FamilyStar D.periods).val.2 =
       SpecialPeriods.triangleTorusHomeomorph
-        (SpecialPeriods.Triangle.ellipticGenerator j ^ g.toAdd.val) x.1.2 := by
+        (SpecialPeriods.Triangle.ellipticGenerator j ^ g.toAdd.val) x.val.2 := by
   let := Elliptic.LogGauge.starAction D 0 (Matrix.mulVec_zero j.matrix)
   exact congrArg Prod.snd (zeroStarAction_coe D g x)
 
@@ -1139,7 +1139,7 @@ private def SpecialPeriods.EllipticFilling.localTotalMap (P : HolomorphicPeriodM
     (j : Elliptic.Kind) :
     Elliptic.LogGauge.FamilyStar (localPeriods P j) →
       (PeriodFamily.regularPeriods P).TotalSpace :=
-  fun x => (localBase j ⟨x.1.1, x.2⟩, x.1.2)
+  fun x => (localBase j ⟨x.val.1, x.property⟩, x.val.2)
 
 private theorem
     SpecialPeriods.EllipticFilling.localTotalMap_injective (P : HolomorphicPeriodMap ℂ ℍ)
@@ -1202,20 +1202,21 @@ private theorem SpecialPeriods.EllipticFilling.localTotalMap_smul (P : Holomorph
   let := Elliptic.LogGauge.starAction L 0 (Matrix.mulVec_zero j.matrix)
   let := D.totalAction
   have hb :
-    (⟨(g • x : Elliptic.LogGauge.FamilyStar L.periods).1.1,
-          (g • x : Elliptic.LogGauge.FamilyStar L.periods).2⟩ :
+    (⟨(g • x : Elliptic.LogGauge.FamilyStar L.periods).val.1,
+          (g • x : Elliptic.LogGauge.FamilyStar L.periods).property⟩ :
         Elliptic.LogGauge.BaseStar) =
-      (puncturedRotation j)^[g.toAdd.val] ⟨x.1.1, x.2⟩ := by
+      (puncturedRotation j)^[g.toAdd.val] ⟨x.val.1, x.property⟩ := by
     apply Subtype.ext
     exact
       (zeroStarAction_fst L g x).trans
-        (puncturedRotation_iterate_coe j g.toAdd.val ⟨x.1.1, x.2⟩).symm
+        (puncturedRotation_iterate_coe j g.toAdd.val ⟨x.val.1, x.property⟩).symm
   apply Prod.ext
   · change
       localBase j
-          ⟨(g • x : Elliptic.LogGauge.FamilyStar L.periods).1.1,
-            (g • x : Elliptic.LogGauge.FamilyStar L.periods).2⟩ =
-        SpecialPeriods.Triangle.ellipticGenerator j ^ g.toAdd.val • localBase j ⟨x.1.1, x.2⟩
+          ⟨(g • x : Elliptic.LogGauge.FamilyStar L.periods).val.1,
+            (g • x : Elliptic.LogGauge.FamilyStar L.periods).property⟩ =
+        SpecialPeriods.Triangle.ellipticGenerator j ^ g.toAdd.val • localBase j ⟨x.val.1,
+            x.property⟩
     rw [hb, localBase_rotation_iterate]
   · exact zeroStarAction_snd L g x
 
@@ -1233,7 +1234,7 @@ private theorem SpecialPeriods.EllipticFilling.regularMap_base (P : HolomorphicP
     (h₂ : ∀ z : ℍ, P.point (SpecialPeriods.Triangle.generatorTwoSL • z) = (P.point z).step₂)
     (x : Elliptic.LogGauge.FamilyStar (localPeriods P j)) :
     (PeriodFamily.regularData P h₁ h₂).projection (regularMap P j h₁ h₂ x) =
-      baseQuotient j ⟨x.1.1, x.2⟩ :=
+      baseQuotient j ⟨x.val.1, x.property⟩ :=
   rfl
 
 private theorem SpecialPeriods.EllipticFilling.regularMap_smul (P : HolomorphicPeriodMap ℂ ℍ)
@@ -1295,7 +1296,7 @@ private theorem SpecialPeriods.EllipticFilling.regularMap_mem_overlap (P : Holom
     (x : Elliptic.LogGauge.FamilyStar (localPeriods P j)) :
     regularMap P j h₁ h₂ x ∈ regularOverlap P j h₁ h₂ := by
   rw [regularOverlap_mem, regularMap_base]
-  exact baseQuotient_mem_regularBasePatch j ⟨x.1.1, x.2⟩
+  exact baseQuotient_mem_regularBasePatch j ⟨x.val.1, x.property⟩
 
 private theorem SpecialPeriods.EllipticFilling.regularMap_range (P : HolomorphicPeriodMap ℂ ℍ)
     (j : Elliptic.Kind)
@@ -1339,8 +1340,10 @@ private theorem SpecialPeriods.EllipticFilling.regularMap_eq_iff (P : Holomorphi
   constructor
   · intro h
     obtain ⟨g, hg⟩ := (D.quotient_eq_iff (localTotalMap P j x) (localTotalMap P j y)).mp h
-    have hb : g • localBase j ⟨y.1.1, y.2⟩ = localBase j ⟨x.1.1, x.2⟩ := congrArg Prod.fst hg
-    obtain ⟨n, hn, hgn, _⟩ := localBase_orbit_classification j g ⟨y.1.1, y.2⟩ ⟨x.1.1, x.2⟩ hb
+    have hb : g • localBase j ⟨y.val.1, y.property⟩ = localBase j ⟨x.val.1,
+        x.property⟩ := congrArg Prod.fst hg
+    obtain ⟨n, hn, hgn, _⟩ := localBase_orbit_classification j g ⟨y.val.1, y.property⟩ ⟨x.val.1,
+        x.property⟩ hb
     let c : Elliptic.CyclicGroup j := Multiplicative.ofAdd (n : ZMod j.order)
     refine ⟨c, localTotalMap_injective P j ?_⟩
     calc
@@ -1500,9 +1503,9 @@ private theorem SpecialPeriods.EllipticFilling.tautologicalOverlapBiholomorph_co
       x
   change
     SpecialPeriods.Triangle.ellipticFullChart j
-        (SpecialPeriods.triangleRegularToOrbit (baseQuotient j ⟨y.1.1, y.2⟩)) =
-      (y.1.1 : ℂ) ^ j.order
-  exact ellipticFullChart_baseQuotient j ⟨y.1.1, y.2⟩
+        (SpecialPeriods.triangleRegularToOrbit (baseQuotient j ⟨y.val.1, y.property⟩)) =
+      (y.val.1 : ℂ) ^ j.order
+  exact ellipticFullChart_baseQuotient j ⟨y.val.1, y.property⟩
 
 private abbrev SpecialPeriods.EllipticFilling.MainFillingStar (P : HolomorphicPeriodMap ℂ ℍ)
     (j : Elliptic.Kind)
@@ -2578,8 +2581,8 @@ private def SpecialPeriods.Threefold.subspacePreimageHomeomorph {X : Type*} [Top
   invFun x := ⟨⟨x.val, hBA x.property⟩, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 private def
     SpecialPeriods.Threefold.subspacePreimageInterHomeomorph {X : Type*} [TopologicalSpace X]
@@ -2589,11 +2592,11 @@ private def
 
 private def SpecialPeriods.Threefold.attachmentLeft (s : Finset Puncture) (i : Puncture) :
     TopologicalSpace.Opens (partialPatch (Insert.insert i s)) :=
-  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (partialPatch s)
+  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ (partialPatch s)
 
 private def SpecialPeriods.Threefold.attachmentRight (s : Finset Puncture) (i : Puncture) :
     TopologicalSpace.Opens (partialPatch (Insert.insert i s)) :=
-  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtype_val⟩ (liftedPatch (Option.some i))
+  TopologicalSpace.Opens.comap ⟨Subtype.val, continuous_subtypeVal⟩ (liftedPatch (Option.some i))
 
 private def SpecialPeriods.Threefold.attachmentBase (s : Finset Puncture) (i : Puncture) :
     partialPatch (Insert.insert i s) :=
@@ -2692,11 +2695,11 @@ private abbrev SpecialPeriods.Threefold.RegularOverlapGroup (i : Puncture) :=
 
 private def SpecialPeriods.Threefold.previousStageInclusion (s : Finset Puncture) (i : Puncture) :
     C(partialPatch s, partialPatch (Insert.insert i s)) :=
-  ⟨fun x => ⟨x.val, partialPatch_le_insert s i x.property⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, partialPatch_le_insert s i x.property⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def SpecialPeriods.Threefold.overlapFillingInclusion (i : Puncture) :
     C(RegularOverlap i, liftedPatch (Option.some i)) :=
-  ⟨fun x => ⟨x.val, x.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x => ⟨x.val, x.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def SpecialPeriods.Threefold.previousStageHom (s : Finset Puncture) (i : Puncture) :
     PreviousStageGroup s i →* AttachmentGroup s i :=
@@ -2755,7 +2758,7 @@ private def SpecialPeriods.Threefold.fullStageHomeomorph : partialPatch Finset.u
   invFun x := ⟨x, by rw [partialPatch_univ]; trivial⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val
+  continuous_toFun := continuous_subtypeVal
   continuous_invFun :=
     continuous_id.subtype_mk (fun x : Space => by rw [partialPatch_univ]; trivial)
 

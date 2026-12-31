@@ -111,10 +111,10 @@ theorem decodeOut_addPieceD (m : ℕ) (D : List ℕ) (o : OutD) :
     simp only [addPieceOut, addPiece, cpartOf, Option.some.injEq, Sum.inl.injEq, CPart.mk.injEq]
     constructor
     · funext x
-      rw [ld_get_map_range m _ x.2]
+      rw [ld_get_map_range m _ x.isLt]
       simp [mem_setOf]
     · funext x
-      rw [ld_getD_map_range m _ _ x.2]
+      rw [ld_getD_map_range m _ _ x.isLt]
       by_cases hx : x.val ∈ D
       · simp [hx, mem_setOf]
       · simp [hx, mem_setOf]
@@ -142,12 +142,12 @@ theorem decodeOut_extendD (m : ℕ) (V₁ : List ℕ) {col : ℕ → ℕ} {colF 
       CPart.mk.injEq]
     constructor
     · funext y
-      rw [ld_get_map_range m _ y.2]
+      rw [ld_get_map_range m _ y.isLt]
       by_cases hy : y.val ∈ V₁
       · simp [hy, mem_setOf]
       · simp [hy, mem_setOf, hcol]
     · funext y
-      rw [ld_getD_map_range m _ _ y.2]
+      rw [ld_getD_map_range m _ _ y.isLt]
       by_cases hy : y.val ∈ V₁
       · simp [hy, mem_setOf]
       · simp only [hy, ite_false, mem_setOf]
@@ -170,7 +170,7 @@ theorem setEqD_iff (m : ℕ) (l l' : List ℕ) : setEqD m l l' = true ↔ setOf 
   · intro h
     ext x
     rw [mem_setOf, mem_setOf]
-    exact h x.val x.2
+    exact h x.val x.isLt
   · intro h i hi
     have := congrArg (fun s : Finset (Fin m) => (⟨i, hi⟩ : Fin m) ∈ s) h
     simpa [mem_setOf] using this
@@ -230,7 +230,7 @@ theorem outEqD_iff (m : ℕ) (o o' : OutD) :
     · rintro ⟨h₁, h₂⟩ x hx
       exact ⟨h₁ ⟨x, hx⟩, h₂ ⟨x, hx⟩⟩
     · intro h
-      exact ⟨fun x => (h x x.2).1, fun x => (h x x.2).2⟩
+      exact ⟨fun x => (h x x.isLt).1, fun x => (h x x.isLt).2⟩
   have hfam : ∀ cs : List (List ℕ), famIdx m cs (List.range cs.length) = famOf m cs := by
     intro cs
     rw [famOf_eq_image]
@@ -247,7 +247,7 @@ theorem outEqD_iff (m : ℕ) (o o' : OutD) :
     · rintro ⟨h₁, h₂, h₃, h₄⟩
       exact ⟨h₁, h₂, h₃, fun x hx => h₄ ⟨x, hx⟩⟩
     · rintro ⟨h₁, h₂, h₃, h₄⟩
-      exact ⟨h₁, h₂, h₃, fun x => h₄ x x.2⟩
+      exact ⟨h₁, h₂, h₃, fun x => h₄ x x.isLt⟩
   unfold outEqD
   by_cases h₁ : o.1 = 1
   · rw [ite_eq_left h₁, ld_decodeOut_one h₁]
@@ -313,7 +313,7 @@ theorem ld_setOf_mapPtsD {m : ℕ} {σ : PermData} (hσ : σ.Valid m) (l : List 
     rw [PermData.val_denote_apply hσ]
     exact hiy
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨x.val, ⟨hx, x.2⟩, (PermData.val_denote_apply hσ x).symm⟩
+    exact ⟨x.val, ⟨hx, x.isLt⟩, (PermData.val_denote_apply hσ x).symm⟩
 
 theorem ld_cellAt_map {m : ℕ} {σ : PermData} (hσ : σ.Valid m) (cs : List (List ℕ)) (j : ℕ) :
     cellAt m (cs.map (mapPtsD m σ)) j = PermData.denote m σ • cellAt m cs j := by
@@ -368,10 +368,10 @@ theorem decodeOut_actOutD {m : ℕ} {σ : PermData} (hσ : σ.Valid m) (o : OutD
     refine congrArg (fun p => some (Sum.inl p)) (ld_cpart_ext (fun v => ?_) (fun v => ?_))
     · rw [CPart.smul_col]
       simp only [cpartOf]
-      rw [ld_get_map_range m _ v.2, hinv v]
+      rw [ld_get_map_range m _ v.isLt, hinv v]
     · rw [CPart.smul_blk]
       simp only [cpartOf]
-      rw [ld_getD_map_range m _ _ v.2, ld_setOf_mapPtsD hσ, hinv v]
+      rw [ld_getD_map_range m _ _ v.isLt, ld_setOf_mapPtsD hσ, hinv v]
   · rw [ite_eq_right h₁]
     by_cases h₂ : o.1 = 2
     · rw [ite_eq_left h₂, decodeOut_johnD, ld_decodeOut_two h₂, Option.smul_some,
@@ -383,7 +383,7 @@ theorem decodeOut_actOutD {m : ℕ} {σ : PermData} (hσ : σ.Valid m) (o : OutD
         exact ld_famOf_map hσ _
       · rw [JEmb.smul_f]
         simp only [jembOf]
-        rw [ld_getD_map_range m _ _ v.2, ld_famIdx_map hσ, hinv v]
+        rw [ld_getD_map_range m _ _ v.isLt, ld_famIdx_map hσ, hinv v]
     · rw [ite_eq_right h₂, ld_decodeOut_other h₁ h₂]
       rfl
 

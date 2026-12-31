@@ -115,7 +115,7 @@ theorem continuous_glue (S : ι → Set X) (hcov : ⋃ i, S i = univ)
   have hKi : IsCompact ((Subtype.val : S i → X) ⁻¹' K) :=
     (hcl i).isClosedEmbedding_subtypeVal.isCompact_preimage hK
   have hc : Continuous (fun f : compatible (Y := Y) S ↦ f.val i) :=
-    (continuous_apply i).comp continuous_subtype_val
+    (continuous_apply i).comp continuous_subtypeVal
   exact (ContinuousMap.isOpen_setOfPred_mapsTo hKi hU).preimage hc
 
 /-- A locally finite closed cover identifies functions with compatible tuples. -/

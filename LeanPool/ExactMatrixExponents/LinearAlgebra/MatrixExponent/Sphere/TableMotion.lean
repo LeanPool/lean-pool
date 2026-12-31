@@ -141,14 +141,14 @@ theorem weight_list {e : A → ℕ} (x : States r e) (l : List A) :
   | nil => rfl
   | cons i l ih =>
     have h : weight (marksAt x i) = e i := by
-      simpa [weight, marksAt, Function.comp_def] using (x i).2
+      simpa [weight, marksAt, Function.comp_def] using (x i).property
     simpa [weight, energy] using congrArg₂ (· + ·) h ih
 
 open scoped Classical in
 private theorem sign_weight {e : A → ℕ} (x : States r e) (i j : A) :
     (-1 : R) ^ ((marksAt x i).length * (marksAt x j).length) = (-1) ^ (e i * e j) := by
   have he (a : A) : (marksAt x a).length % 2 = e a % 2 := by
-    rw [marksAt, List.length_map, ← energy_mod_two, (x a).2]
+    rw [marksAt, List.length_map, ← energy_mod_two, (x a).property]
   rw [neg_one_pow_eq_pow_mod_two, neg_one_pow_eq_pow_mod_two (e i * e j), Nat.mul_mod,
     he, he, ← Nat.mul_mod]
 

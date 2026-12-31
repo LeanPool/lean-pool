@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ExtendedRiemannHypothesis.Transcendence.Arith.Artin.Basic
+public import Mathlib.LinearAlgebra.DirectSum.Finite
 
 /-!
 # Finite direct sums of Artin representations

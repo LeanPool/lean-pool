@@ -1888,20 +1888,16 @@ private theorem helper_continuation_1992.{u_1, u_2} :
       (@hqcolor) (@hgamma_beta) (@hf1ends') (@hf2ends') (@hv10') (@hv11') (@hv12') (@hv13')
       (@hv14') (@hv20') (@hv21') (@hv22') (@hv23') (@hv24') (@p1) (@hK8card) (@iv2) (@b)
       (@hf2inc) (@hbcolor) (@w) (@hbends') (@hab) (@pmax) (@hpmaxsupport) (@hchangedata)
-theorem ScheideHeightFiveOutsideLinks {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq E]
+theorem ScheideHeightFiveOutsideLinks {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
     (phi : PartialEdgeColoring E k) (T : TreeSequence G e0)
     (N : NormalGlobalMaximumTriple G k e0 phi T)
     (hNheight : N.height = 5) (hGheight : ScheideGraphHeight G = 5)
     (gamma : Fin k)
-    (hgamma : gamma ∈ MissingColors G phi
-      (T.vertex ⟨0, Nat.zero_lt_succ T.length⟩))
+    (hgamma : gamma ∈ MissingColors G phi (T.vertex ⟨0, Nat.zero_lt_succ T.length⟩))
     (f1 f2 : E) (v1 v2 : V)
-    (hf1ends : G.ends f1 =
-      s(T.vertex ⟨1, by have := N.height_upper; omega⟩, v1))
-    (hf2ends : G.ends f2 =
-      s(T.vertex ⟨4, by have := N.height_upper; omega⟩, v2))
+    (hf1ends : G.ends f1 = s(T.vertex ⟨1, by have := N.height_upper; omega⟩, v1))
+    (hf2ends : G.ends f2 = s(T.vertex ⟨4, by have := N.height_upper; omega⟩, v2))
     (hf1color : phi f1 = some gamma) (hf2color : phi f2 = some gamma)
     (_ : v1 ∈ TreeSequenceVertexSet T)
     (_ : v2 ∈ TreeSequenceVertexSet T)
@@ -1916,8 +1912,7 @@ theorem ScheideHeightFiveOutsideLinks {V E : Type*}
     (hv23 : v2 ≠ T.vertex ⟨3, by have := N.height_upper; omega⟩)
     (hv24 : v2 ≠ T.vertex ⟨4, by have := N.height_upper; omega⟩) :
     ∃ alphaEdge betaEdge : E,
-    G.ends alphaEdge = s(v1, v2) ∧
-      phi alphaEdge = some N.alpha ∧
+    G.ends alphaEdge = s(v1, v2) ∧ phi alphaEdge = some N.alpha ∧
         G.ends betaEdge = s(v1, v2) ∧ phi betaEdge = some N.beta ∧ alphaEdge ≠ betaEdge := by
   classical
   let y0 : V := T.vertex ⟨0, by have := N.height_upper; omega⟩
@@ -1991,8 +1986,7 @@ theorem ScheideHeightFiveOutsideLinks {V E : Type*}
       phi f ≠ some c := by
     exact @helper_missing_excludes_146 (@V) (@E) inferInstance inferInstance (@G) (@k) (@phi)
         (@c) (@v) (@f) (@hc) (@hinc)
-  have edge_color_of_closing_support (f : E)
-      (hf : Sum.inr f ∈ N.closingPath.support) :
+  have edge_color_of_closing_support (f : E) (hf : Sum.inr f ∈ N.closingPath.support) :
       phi f = some N.alpha ∨ phi f = some N.beta := by
     exact TwoColorIncidenceGraph.edge_colors_of_mem_walk_support N.closingPath hf
   have ha1support : Sum.inr a1 ∈ N.closingPath.support := by

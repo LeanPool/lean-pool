@@ -135,7 +135,7 @@ private theorem partition {t : Fam L.K X} (hb : b.Sep) (ht : b.Gen t)
     (by rw [es]; exact total_ne_zero ht hb)
   refine ⟨j,s j,?_,fun x hx => (Finset.mem_filter.mp hx).2,?_⟩
   · by_contra k
-    have : IsEmpty (s j) := ⟨fun x => k ⟨x,x.2⟩⟩
+    have : IsEmpty (s j) := ⟨fun x => k ⟨x,x.property⟩⟩
     exact hn (funext fun i => (Fam.total_apply ..).trans (Fintype.sum_empty ..))
   · rw [ord_eq ht,ord_eq (ht.comap _)]
     rw [es] at h; exact h

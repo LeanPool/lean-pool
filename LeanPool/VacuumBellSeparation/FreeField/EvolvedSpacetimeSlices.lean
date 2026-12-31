@@ -34,7 +34,7 @@ namespace VacuumBellSeparation
 
 theorem evolvedSpatialSource_spacetimeSlice_mem {m r : ℝ} (hm : 0 < m)
     (x₀ : EuclideanSpace ℝ (Fin 3)) (F : RealTestFunction)
-    (hF : ∀ y ∈ tsupport F.1, |y.1| + ‖y.2 - x₀‖ ≤ r) (t : ℝ) :
+    (hF : ∀ y ∈ tsupport F.val, |y.1| + ‖y.2 - x₀‖ ≤ r) (t : ℝ) :
     evolvedSpatialSource hm t (spacetimeSpatialSlice F t) ∈
       localizedTimeZeroSources (Metric.closedBall x₀ r) := by
   by_cases ht : |t| ≤ r
@@ -54,7 +54,7 @@ theorem evolvedSpatialSource_spacetimeSlice_mem {m r : ℝ} (hm : 0 < m)
 
 theorem evolvedSpatialSource_spacetimeSlice_mem_ball {m r R : ℝ} (hm : 0 < m)
     (hrR : r < R) (x₀ : EuclideanSpace ℝ (Fin 3)) (F : RealTestFunction)
-    (hF : ∀ y ∈ tsupport F.1, |y.1| + ‖y.2 - x₀‖ ≤ r) (t : ℝ) :
+    (hF : ∀ y ∈ tsupport F.val, |y.1| + ‖y.2 - x₀‖ ≤ r) (t : ℝ) :
     evolvedSpatialSource hm t (spacetimeSpatialSlice F t) ∈
       localizedTimeZeroSources (Metric.ball x₀ R) :=
   localizedTimeZeroSources_mono (Metric.closedBall_subset_ball hrR)
@@ -64,7 +64,7 @@ theorem evolvedSpatialSource_spacetimeSlice_mem_ball {m r R : ℝ} (hm : 0 < m)
 same time-zero algebra. The source F itself is localized in the open cone. -/
 theorem evolvedSpatialSource_spacetimeSlice_mem_ball_of_doubleCone {m R : ℝ}
     (hm : 0 < m) (hR : 0 < R) (x₀ : EuclideanSpace ℝ (Fin 3))
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ doubleCone (0, x₀) R) (t : ℝ) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ doubleCone (0, x₀) R) (t : ℝ) :
     evolvedSpatialSource hm t (spacetimeSpatialSlice F t) ∈
       localizedTimeZeroSources (Metric.ball x₀ R) := by
   obtain ⟨r, _, hrR, hs⟩ := exists_doubleCone_support_margin hR x₀ F hF

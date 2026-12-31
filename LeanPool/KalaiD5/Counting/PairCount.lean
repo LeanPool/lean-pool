@@ -198,7 +198,8 @@ private theorem finsum_sign_mem_eq (hH : PolytopeSet H) {k : ℕ}
     (hk : finrank ℝ (vectorSpan ℝ H) = k + 2) {x y : E} (hx : x ∈ extremePoints ℝ H)
     (hy : y ∈ extremePoints ℝ H) (hxy : x ≠ y) (hne : ¬ IsEdge H x y) :
     ∑ᶠ X : {X : Face H // 3 ≤ X.rank},
-        (-1 : ℤ) ^ (X.1.rank + k + 1) * (if x ∈ (X.1 : Set E) ∧ y ∈ (X.1 : Set E) then 1 else 0) =
+        (-1 : ℤ) ^ (X.val.rank + k + 1) * (if x ∈ (X.val : Set E) ∧
+            y ∈ (X.val : Set E) then 1 else 0) =
       if ∀ G : Face H, x ∈ (G : Set E) → y ∈ (G : Set E) → (G : Set E) = H then 1 else 0 := by
   have := hH.finite_face
   have := Fintype.ofFinite (Face H)
@@ -264,10 +265,10 @@ theorem ncard_noncofacial_eq_finsum (hH : PolytopeSet H) {k : ℕ}
     (hk : finrank ℝ (vectorSpan ℝ H) = k + 2) :
     (({p : E × E | p.1 ∈ extremePoints ℝ H ∧ p.2 ∈ extremePoints ℝ H ∧ p.1 ≠ p.2 ∧
         ∀ G : Face H, p.1 ∈ (G : Set E) → p.2 ∈ (G : Set E) → (G : Set E) = H}.ncard : ℕ) : ℤ) =
-      ∑ᶠ X : {X : Face H // 3 ≤ X.rank}, (-1 : ℤ) ^ (X.1.rank + k + 1) *
-        (((extremePoints ℝ (X.1 : Set E)).ncard : ℤ) *
-            (((extremePoints ℝ (X.1 : Set E)).ncard : ℤ) - 1) -
-          2 * (Nat.card {G : Face (X.1 : Set E) // G.rank = 2} : ℤ)) := by
+      ∑ᶠ X : {X : Face H // 3 ≤ X.rank}, (-1 : ℤ) ^ (X.val.rank + k + 1) *
+        (((extremePoints ℝ (X.val : Set E)).ncard : ℤ) *
+            (((extremePoints ℝ (X.val : Set E)).ncard : ℤ) - 1) -
+          2 * (Nat.card {G : Face (X.val : Set E) // G.rank = 2} : ℤ)) := by
   have := hH.finite_face
   have := Fintype.ofFinite (Face H)
   have hV := hH.extremePoints_finite
@@ -330,13 +331,13 @@ theorem ncard_noncofacial_eq_of_finrank_eq_four (hH : PolytopeSet H)
       (((extremePoints ℝ H).ncard : ℤ) * (((extremePoints ℝ H).ncard : ℤ) - 1) -
           2 * (Nat.card {G : Face H // G.rank = 2} : ℤ)) -
         ∑ᶠ K : {K : Face H // K.rank = 4},
-          (((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) *
-              (((extremePoints ℝ (K.1 : Set E)).ncard : ℤ) - 1) -
-            2 * (Nat.card {G : Face (K.1 : Set E) // G.rank = 2} : ℤ)) +
+          (((extremePoints ℝ (K.val : Set E)).ncard : ℤ) *
+              (((extremePoints ℝ (K.val : Set E)).ncard : ℤ) - 1) -
+            2 * (Nat.card {G : Face (K.val : Set E) // G.rank = 2} : ℤ)) +
         ∑ᶠ T : {T : Face H // T.rank = 3},
-          (((extremePoints ℝ (T.1 : Set E)).ncard : ℤ) *
-              (((extremePoints ℝ (T.1 : Set E)).ncard : ℤ) - 1) -
-            2 * (Nat.card {G : Face (T.1 : Set E) // G.rank = 2} : ℤ)) := by
+          (((extremePoints ℝ (T.val : Set E)).ncard : ℤ) *
+              (((extremePoints ℝ (T.val : Set E)).ncard : ℤ) - 1) -
+            2 * (Nat.card {G : Face (T.val : Set E) // G.rank = 2} : ℤ)) := by
   have := hH.finite_face
   have := Fintype.ofFinite (Face H)
   rw [hH.ncard_noncofacial_eq_finsum (k := 2) (by omega)]
@@ -360,9 +361,10 @@ theorem ncard_noncofacial_eq_of_finrank_eq_four (hH : PolytopeSet H)
     have := (Face.coe_eq_iff_rank_eq hH hne X).2 (by rw [h4]; omega)
     exact SetLike.coe_injective this
   -- split the sum over the faces of rank at least `3` by rank
-  have hsplit : ∑ᶠ X : {X : Face H // 3 ≤ X.rank}, (-1 : ℤ) ^ (X.1.rank + 2 + 1) * M X.1 =
-      (∑ᶠ X : {X : Face H // X.rank = 5}, M X.1) -
-        ∑ᶠ X : {X : Face H // X.rank = 4}, M X.1 + ∑ᶠ X : {X : Face H // X.rank = 3}, M X.1 := by
+  have hsplit : ∑ᶠ X : {X : Face H // 3 ≤ X.rank}, (-1 : ℤ) ^ (X.val.rank + 2 + 1) * M X.val =
+      (∑ᶠ X : {X : Face H // X.rank = 5}, M X.val) -
+        ∑ᶠ X : {X : Face H // X.rank = 4}, M X.val + ∑ᶠ X : {X : Face H // X.rank =
+            3}, M X.val := by
     rw [finsum_subtype_eq_finsum_cond (f := fun X : Face H ↦ (-1 : ℤ) ^ (X.rank + 2 + 1) * M X)
       (fun X : Face H ↦ 3 ≤ X.rank), finsum_subtype_eq_finsum_cond (f := M)
       (fun X : Face H ↦ X.rank = 5), finsum_subtype_eq_finsum_cond (f := M)
@@ -388,7 +390,7 @@ theorem ncard_noncofacial_eq_of_finrank_eq_four (hH : PolytopeSet H)
     have : ¬ 3 ≤ X.rank := by omega
     simp [h5, h4', h3, this]
   rw [hsplit]
-  have h5 : ∑ᶠ X : {X : Face H // X.rank = 5}, M X.1 = M T := by
+  have h5 : ∑ᶠ X : {X : Face H // X.rank = 5}, M X.val = M T := by
     rw [finsum_eq_single _ ⟨T, hTrank⟩]
     · rintro ⟨X, hX⟩ hne'
       exact absurd (Subtype.ext ((hr5 X).1 hX)) hne'

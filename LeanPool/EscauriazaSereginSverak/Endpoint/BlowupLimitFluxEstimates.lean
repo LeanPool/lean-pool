@@ -133,26 +133,18 @@ theorem blowup_limit_momentum_flux_memLp_three_halves
     (Dw : Fin 3 → Fin 3 → ParabolicPoint → ℝ)
     (divw : ParabolicPoint → ℝ)
     (Mvel Mgrad Mpress Mtest Mdiv : ℝ≥0∞)
-    (hU : ∀ n i, MemLp (fun z => U n z i) 3 μ ∧
-      eLpNorm (fun z => U n z i) 3 μ ≤ Mvel)
-    (hDU : ∀ n i j, MemLp (fun z => DU n z i j) 2 μ ∧
-      eLpNorm (fun z => DU n z i j) 2 μ ≤ Mgrad)
-    (hP : ∀ n, MemLp (P n) (3 / 2 : ℝ≥0∞) μ ∧
-      eLpNorm (P n) (3 / 2 : ℝ≥0∞) μ ≤ Mpress)
-    (hDw : ∀ i j, MemLp (Dw i j) ⊤ μ ∧
-      eLpNorm (Dw i j) ⊤ μ ≤ Mtest)
+    (hU : ∀ n i, MemLp (fun z => U n z i) 3 μ ∧ eLpNorm (fun z => U n z i) 3 μ ≤ Mvel)
+    (hDU : ∀ n i j, MemLp (fun z => DU n z i j) 2 μ ∧ eLpNorm (fun z => DU n z i j) 2 μ ≤ Mgrad)
+    (hP : ∀ n, MemLp (P n) (3 / 2 : ℝ≥0∞) μ ∧ eLpNorm (P n) (3 / 2 : ℝ≥0∞) μ ≤ Mpress)
+    (hDw : ∀ i j, MemLp (Dw i j) ⊤ μ ∧ eLpNorm (Dw i j) ⊤ μ ≤ Mtest)
     (hdivw : MemLp divw ⊤ μ ∧ eLpNorm divw ⊤ μ ≤ Mdiv) :
     ∀ n, MemLp (fun z =>
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        U n z i * U n z j * Dw i j z) -
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        DU n z i j * Dw i j z) +
+      (∑ i : Fin 3, ∑ j : Fin 3, U n z i * U n z j * Dw i j z) -
+      (∑ i : Fin 3, ∑ j : Fin 3, DU n z i j * Dw i j z) +
       P n z * divw z) (3 / 2 : ℝ≥0∞) μ ∧
       eLpNorm (fun z =>
-        (∑ i : Fin 3, ∑ j : Fin 3,
-          U n z i * U n z j * Dw i j z) -
-        (∑ i : Fin 3, ∑ j : Fin 3,
-          DU n z i j * Dw i j z) +
+        (∑ i : Fin 3, ∑ j : Fin 3, U n z i * U n z j * Dw i j z) -
+        (∑ i : Fin 3, ∑ j : Fin 3, DU n z i j * Dw i j z) +
         P n z * divw z) (3 / 2 : ℝ≥0∞) μ ≤
         (∑ _i : Fin 3, ∑ _j : Fin 3, Mvel * Mvel * Mtest) +
       (∑ _i : Fin 3, ∑ _j : Fin 3,
@@ -194,9 +186,7 @@ theorem blowup_limit_momentum_flux_memLp_three_halves
     apply memLp_finsetSum Finset.univ
     intro j hj
     exact hconvTerm i j
-  have hdiffTerm (i j : Fin 3) :
-      MemLp (fun z => DU n z i j * Dw i j z)
-        (3 / 2 : ℝ≥0∞) μ := by
+  have hdiffTerm (i j : Fin 3) : MemLp (fun z => DU n z i j * Dw i j z) (3 / 2 : ℝ≥0∞) μ := by
     have hlow : MemLp (fun z => DU n z i j) (3 / 2 : ℝ≥0∞) μ :=
       (hDU n i j).1.mono_exponent (p := (3 / 2 : ℝ≥0∞))
         (q := (2 : ℝ≥0∞)) hThreeHalvesLeTwo
@@ -248,18 +238,14 @@ theorem blowup_limit_momentum_flux_memLp_three_halves
                 (p := (3 / 2 : ℝ≥0∞)) (q := (2 : ℝ≥0∞))
                 hThreeHalvesLeTwo (hDU n i j).1.aestronglyMeasurable using 1;
                   norm_num
-            have htop : eLpNorm
-                (fun z => DU n z i j * Dw i j z)
-                (3 / 2 : ℝ≥0∞) μ ≤
+            have htop : eLpNorm (fun z => DU n z i j * Dw i j z) (3 / 2 : ℝ≥0∞) μ ≤
                 eLpNorm (fun z => DU n z i j) (3 / 2 : ℝ≥0∞) μ *
                   eLpNorm (Dw i j) ⊤ μ := by
               have hlow0 : MemLp (fun z => DU n z i j)
                   (3 / 2 : ℝ≥0∞) μ :=
                 (hDU n i j).1.mono_exponent (p := (3 / 2 : ℝ≥0∞))
                   (q := (2 : ℝ≥0∞)) hThreeHalvesLeTwo
-              have hraw : eLpNorm
-                  (fun z => DU n z i j * Dw i j z)
-                  (3 / 2 : ℝ≥0∞) μ ≤
+              have hraw : eLpNorm (fun z => DU n z i j * Dw i j z) (3 / 2 : ℝ≥0∞) μ ≤
                   eLpNorm (fun z => DU n z i j) (3 / 2 : ℝ≥0∞) μ *
                     eLpNorm (Dw i j) ⊤ μ := by
                 simpa using (eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm
@@ -278,9 +264,7 @@ theorem blowup_limit_momentum_flux_memLp_three_halves
                   (3 / 2 : ℝ≥0∞) μ ≤
                   eLpNorm (fun z => DU n z i j) 2 μ *
                     μ Set.univ ^ (1 / 6 : ℝ) := by
-                have hpow :
-                    1 / (3 / 2 : ℝ≥0∞).toReal -
-                      1 / (2 : ℝ≥0∞).toReal = (1 / 6 : ℝ) := by
+                have hpow : 1 / (3 / 2 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal = (1 / 6 : ℝ) := by
                   norm_num
                 simpa [hpow] using hlow
               exact hcompare.trans (mul_le_mul_of_nonneg_right

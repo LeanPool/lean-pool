@@ -167,18 +167,18 @@ theorem persist : Tun.Persist := fun c n U V hn hQ _ _ => by
   obtain ⟨ρ, hρ0, hρ1, hρU⟩ : ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧ closure U ⊆ φ '' ball 0 ρ := by
     have hop : ∀ r : ℝ, r ≤ 1 → IsOpen (φ '' ball 0 r) := fun r hr => Two.open_image' isOpen_ball
       h2.diff h2.inj isOpen_ball (ball_subset_ball hr)
-    obtain ⟨T, hT2⟩ := h4.elim_finite_subcover (fun r : Ioo (0 : ℝ) 1 => φ '' ball 0 r.1)
-      (fun r => hop _ r.2.2.le) fun z hz => by
+    obtain ⟨T, hT2⟩ := h4.elim_finite_subcover (fun r : Ioo (0 : ℝ) 1 => φ '' ball 0 r.val)
+      (fun r => hop _ r.property.2.le) fun z hz => by
       have h6 := h5 hz
       rw [← h2.image] at h6
       obtain ⟨t, ht, rfl⟩ := h6
       obtain ⟨r, hr1, hr2⟩ := exists_between (mem_ball_zero_iff.1 ht)
       exact mem_iUnion.2 ⟨⟨r, (norm_nonneg t).trans_lt hr1, hr2⟩, mem_image_of_mem _
         (mem_ball_zero_iff.2 hr1)⟩
-    have h6 : ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧ ∀ r ∈ T, r.1 ≤ ρ := by
+    have h6 : ∃ ρ : ℝ, 0 < ρ ∧ ρ < 1 ∧ ∀ r ∈ T, r.val ≤ ρ := by
       refine T.induction_on ⟨1 / 2, by norm_num, by norm_num, by simp⟩ ?_
       rintro a S - ⟨ρ, a1, a2, a3⟩
-      refine ⟨max ρ a.1, lt_max_of_lt_left a1, max_lt a2 a.2.2, fun r hr => ?_⟩
+      refine ⟨max ρ a.val, lt_max_of_lt_left a1, max_lt a2 a.property.2, fun r hr => ?_⟩
       rcases Finset.mem_insert.1 hr with h | h
       · rw [h]; exact le_max_right _ _
       · exact (a3 r h).trans (le_max_left _ _)

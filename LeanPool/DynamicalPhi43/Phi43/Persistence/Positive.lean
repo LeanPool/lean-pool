@@ -36,7 +36,7 @@ namespace RegularityStructures.Phi43.Persistence
 open RegularityStructures.Inhomogeneity
 
 theorem persist_positive (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - (η : ℝ)) (N : ℕ) (hN : 3 ≤ N) :
+    (hκη : κ.val < -1 / 2 - (η : ℝ)) (N : ℕ) (hN : 3 ≤ N) :
     ∀ L B : ℝ, 1 ≤ L → 1 ≤ B → ∃ t₀ R : ℝ, 0 < t₀ ∧ t₀ ≤ 1 ∧
       ∀ (f : SpaceTime → ℝ) (C : RenormalisationConstants)
         (Z : Model (phi43RegularityStructure κ) parabolicSemigroup)
@@ -89,8 +89,9 @@ theorem persist_positive (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η 
   have hpsi := perSmooth_phi43PsiAt N κ noise C
   have hVb : ∀ s' : ℝ, s ≤ s' → s' ≤ s + 1 → s' ≤ T + 1 →
       holderBesovENorm η (forcePath hpsi s') ≤ ENNReal.ofReal C8 := fun s' h0 h1 h2 =>
-    persist_conv_bound Cg q hg hZ hnz hgrowth hψ hB0 hs0 hsize η.2.le h0 h1 h2 _ (fun xt => by
-      rw [forcePath_apply, phi43PsiAt_eq])
+    persist_conv_bound Cg q hg hZ hnz hgrowth hψ hB0 hs0 hsize η.property.le h0 h1 h2 _
+      (fun xt => by
+        rw [forcePath_apply, phi43PsiAt_eq])
   have hV0 := hVb s le_rfl (by linarith) (by linarith [hs.2])
   set ws : C(Torus3, ℝ) := u s - forcePath hpsi s with hws
   have hwsb : holderBesovENorm η ws ≤ ENNReal.ofReal L' := by
@@ -102,7 +103,7 @@ theorem persist_positive (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η 
   have hws' : ∀ x : Fin 3 → ℝ, ws (torusProj x) = u s (torusProj x) - phi43PsiAt N κ noise C (s, x)
     :=
     fun x => by
-      rw [hws, ContinuousMap.sub_apply, forcePath_apply]
+      rw [hws, sub_apply, forcePath_apply]
   -- the forcing
   have hgs := Potential.perSmooth_zeta_restart noise N s
   have hBg0 := persistBg_nonneg hB0

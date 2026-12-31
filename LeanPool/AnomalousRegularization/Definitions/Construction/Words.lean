@@ -57,10 +57,10 @@ def layerEntry (Cc : ℕ → ℕ → LiftCoeff ι h) (hh N K L : ℕ) (J : Set �
     (v u : ι) : ℝ≥0∞ :=
   ∑ n ∈ Finset.Icc 1 N, ∑ d ∈ Finset.Icc 1 n, ∑ α : DerivativeWord2 d, ∑ j ∈ Finset.range (K + 1),
     ENNReal.ofReal ((j.factorial : ℝ)⁻¹) * ∑' ξ : NZMode,
-      ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) * ⨆ X : Vec 2,
+      ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) * ⨆ X : Vec 2,
         match trace with
-        | none => modeE ξ.1 (fun s => modeJet (fun X' z => Cc hh n d α s X' z v u) ξ.1 j X) J
-        | some a => modeJet (fun X' z => Cc hh n d α a X' z v u) ξ.1 j X
+        | none => modeE ξ.val (fun s => modeJet (fun X' z => Cc hh n d α s X' z v u) ξ.val j X) J
+        | some a => modeJet (fun X' z => Cc hh n d α a X' z v u) ξ.val j X
 
 /-- The Schur norm `max{sup_v ∑_u √(π_u/π_v) M_vu, sup_u ∑_v √(π_u/π_v) M_vu}`. -/
 def schurPi (π : ι → ℝ) (M : ι → ι → ℝ≥0∞) : ℝ≥0∞ :=

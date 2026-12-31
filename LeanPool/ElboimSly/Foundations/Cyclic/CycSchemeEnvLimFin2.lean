@@ -65,14 +65,14 @@ theorem Traj.stage_form' (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycSche
 theorem Traj.limGood' (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P) {k : ℕ}
     (hk : (k : ℕ∞) < numLim T.recSeq ()) : LimGood T.recSeq junk k () := by
   intro M
-  refine ⟨(pth P ν k).1.cnt (M : ℝ≥0) + 1, ?_⟩
-  have h1 : ((M : ℝ≥0) : ℝ≥0∞) < (pth P ν k).1.jt ((pth P ν k).1.cnt (M : ℝ≥0) + 1) :=
+  refine ⟨(pth P ν k).val.cnt (M : ℝ≥0) + 1, ?_⟩
+  have h1 : ((M : ℝ≥0) : ℝ≥0∞) < (pth P ν k).val.jt ((pth P ν k).val.cnt (M : ℝ≥0) + 1) :=
     lt_jt_cnt_succ _ _
   refine lt_of_lt_of_le (by simpa using h1) (le_iInf fun j => ?_)
   obtain ⟨ρ', -, hρ⟩ := T.stage_form' junk hν hK h0 hk j
   change _ ≤ (stageEntry T.recSeq junk k j ()).path.jt _
   rw [hρ]
-  change _ ≤ ((pth P ν k).1.cut ρ').jt _
+  change _ ≤ ((pth P ν k).val.cut ρ').jt _
   rw [CPath.jt_cut]
   split_ifs
   · exact le_rfl

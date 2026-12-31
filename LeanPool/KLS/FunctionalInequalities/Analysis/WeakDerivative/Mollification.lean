@@ -264,7 +264,7 @@ theorem exists_hasWeakDerivAlong_of_sq_difference_le
     exact (quotient_pairing_tendsto hf v hψ hψc).congr'
       (.of_forall fun t => (heq t).symm)
   have hc : MapClusterPt (L P) (𝓝[≠] (0 : ℝ)) (fun t => W t P) :=
-    MapClusterPt.continuousAt_comp (WeakDual.eval_continuous P).continuousAt hL
+    MapClusterPt.continuousAt_comp (WeakDual.continuous_eval continuous_id P).continuousAt hL
   have hvalue : L P = ∫ x, f x * fderiv ℝ ψ x v :=
     eq_of_nhds_neBot (hc.clusterPt.mono ht).neBot
   have hrepr : (∫ x, G x * ψ x) = L P := by

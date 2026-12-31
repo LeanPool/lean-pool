@@ -61,11 +61,11 @@ def CubeScheme.FixingAt {K : AbstractElementaryClass.{u}} {n : ℕ} (C : CubeSch
     #α < μ → aleph0 ≤ σ → σ < μ →
     ∃ (β : Type u) (a : β → BoundaryElt (C.faces hμ J)), #β < μ ∧
       ∀ (h : BoundaryMap K (C.faces hμ J) (C.faces hμ J)), IsBoundaryIso h →
-        (∀ i, h.onFace (a i).1.2 (a i).2 = (a i).2) →
+        (∀ i, h.onFace (a i).1.property (a i).2 = (a i).2) →
         ∀ {ι : Type u} (t : ι → BoundaryElt (C.faces hμ J)), #ι ≤ σ →
           C.W.DiagramEq (X := J) (Y := J)
-            (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (t k).2))
-            (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2)))
+            (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val (t k).2))
+            (Sum.elim z (fun k => C.boundaryOcc J (t k).1.val (h.onFace (t k).1.property (t k).2)))
 
 /-- The inverse of a mark-preserving boundary isomorphism preserves marks. -/
 theorem BoundaryMap.PreservesMarks.of_leftInverse {K : AbstractElementaryClass.{u}} {n : ℕ}
@@ -84,7 +84,7 @@ theorem BoundaryMap.PreservesMarks.of_leftInverse {K : AbstractElementaryClass.{
   refine ⟨σ.symm, fun i => ?_⟩
   have hj := hσ (σ.symm i)
   rw [Equiv.apply_symm_apply] at hj
-  exact ⟨hj.1.symm, move _ i.2 _ (σ.symm i).2 hj.2⟩
+  exact ⟨hj.1.symm, move _ i.property _ (σ.symm i).property hj.2⟩
 
 /-- **The forth step of Theorem 9.8** (text.md:234-250): a match satisfying (BF) extends over
 every bounded list of `J`, with images in `K` itself. -/
@@ -96,14 +96,15 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
     (compl : C.BoundaryCompletionAt hμ) (fix : C.FixingAt hμ)
     (J Kf : C.W.Object μ hμ) (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf))
     (hiso : IsBoundaryIso h) (hm : h.PreservesMarks C) :
-    ExactStepAt C.W J Kf (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
-      (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) := by
+    ExactStepAt C.W J Kf (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.val x.2)
+      (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc Kf x.1.val
+        (h.onFace x.1.property x.2)) := by
   classical
   intro α γ a a' z hα hγ hCa
   let pJ : BoundaryElt (C.faces hμ J) → Occurrence K _ (C.W.asSystem hμ J) :=
-    fun x => C.boundaryOcc J x.1.1 x.2
+    fun x => C.boundaryOcc J x.1.val x.2
   let pK : BoundaryElt (C.faces hμ J) → Occurrence K _ (C.W.asSystem hμ Kf) :=
-    fun x => C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)
+    fun x => C.boundaryOcc Kf x.1.val (h.onFace x.1.property x.2)
   have hμinf : ℵ₀ ≤ μ := hμ0.le
   have hsum : ∀ {a b : Type u}, #a < μ → #b < μ → #(a ⊕ b) < μ := by
     intro a b ha hb
@@ -123,7 +124,7 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
   have hHp := C.W.structural_iso J Kf H hH
   have hHb := C.W.isStructIso_bijective J Kf H hH
   have hHa : ∀ i, a' i = H.mapOcc (a i) := fun i => hHv (Sum.inl i)
-  have hHc : ∀ i, H.onVertex ⟨(c i).1.1⟩ (c i).2 = h.onFace (c i).1.2 (c i).2 := fun i =>
+  have hHc : ∀ i, H.onVertex ⟨(c i).1.val⟩ (c i).2 = h.onFace (c i).1.property (c i).2 := fun i =>
     (eq_of_heq (Sigma.mk.inj_iff.mp (hHv (Sum.inr i))).2).symm
   -- the boundary automorphism `α = (∂H)⁻¹ h`
   obtain ⟨am, ham⟩ := BoundaryMap.factor h (C.boundaryMap H)
@@ -135,8 +136,8 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
     refine ⟨(am.onFace hs).injective, fun y => ?_⟩
     obtain ⟨x, hx⟩ := (hiso hs).2 (H.onVertex ⟨s⟩ y)
     exact ⟨x, (H.onVertex ⟨s⟩).injective ((ham' hs x).trans hx)⟩
-  have hamfix : ∀ i, am.onFace (c i).1.2 (c i).2 = (c i).2 := fun i =>
-    (H.onVertex ⟨(c i).1.1⟩).injective ((ham' _ _).trans (hHc i).symm)
+  have hamfix : ∀ i, am.onFace (c i).1.property (c i).2 = (c i).2 := fun i =>
+    (H.onVertex ⟨(c i).1.val⟩).injective ((ham' _ _).trans (hHc i).symm)
   let z' : γ → Occurrence K _ (C.W.asSystem hμ Kf) := fun i => H.mapOcc (z i)
   let w' : α ⊕ γ → Occurrence K _ (C.W.asSystem hμ Kf) := Sum.elim a' z'
   have hw' : ∀ i, H.mapOcc (w i) = w' i := by
@@ -152,15 +153,16 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
     have h1 := hfix am hamiso hamfix t hι
     have hlen : #((α ⊕ γ) ⊕ ι) < μ := hsum hαγ (hι.trans_lt hσμ)
     have h2 := C.W.diagramEq_mapOcc J Kf H hHp
-      (Sum.elim w (fun k => C.boundaryOcc J (t k).1.1 (am.onFace (t k).1.2 (t k).2))) hlen hlen
+      (Sum.elim w (fun k => C.boundaryOcc J (t k).1.val
+        (am.onFace (t k).1.property (t k).2))) hlen hlen
     refine C.W.diagramEq_congr (C.W.diagram_trans _ _ _ _ _ _ h1 h2) (fun _ => rfl) ?_
     rintro (i | k)
     · exact hw' i
-    · exact congrArg (Sigma.mk _) (ham' (t k).1.2 (t k).2)
+    · exact congrArg (Sigma.mk _) (ham' (t k).1.property (t k).2)
   -- Theorem 9.6: `J` embeds over `h` into a same-level extension of `Kf`
   obtain ⟨Star, toJ, toK, htoJ, htoK, hcomm⟩ := compl J Kf h hm
   have hcommOcc : ∀ x : BoundaryElt (C.faces hμ J), toJ.mapOcc (pJ x) = toK.mapOcc (pK x) :=
-    fun x => congrArg (Sigma.mk _) (hcomm x.1.1 x.1.2 x.2)
+    fun x => congrArg (Sigma.mk _) (hcomm x.1.val x.1.property x.2)
   -- Proposition 6.3 on the boundary sorts of `Kf`, for the tuples `j(w)` and `H(w)` in `K*`
   have hall : ∀ {β' : Type u} (t : β' → Occurrence K _ (C.W.asSystem hμ Kf)),
       (∀ b, (t b).1 ∈ {v : (cubeShape.{u} n).Vertex | IsProper v.down}) → #β' < μ →
@@ -195,7 +197,7 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
       exact C.W.diagramEq_swap h5)
   -- preservation along the two arrows into `K*` returns the comparison to `J` and `Kf`
   intro β' u hβ'
-  have hfin := hall (fun b => pK (u b)) (fun b => (u b).1.2) hβ'
+  have hfin := hall (fun b => pK (u b)) (fun b => (u b).1.property) hβ'
   have hlen : #(β' ⊕ (α ⊕ γ)) < μ := hsum hβ' hαγ
   have h6 : C.W.DiagramEq (X := Star) (Y := Star)
       (fun i => toJ.mapOcc (Sum.elim (fun b => pJ (u b)) w i))
@@ -266,25 +268,25 @@ theorem infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         ⟨(g.onFace hs).injective, fun y => ⟨h.onFace hs y, hgh hs y⟩⟩
       have hgm : g.PreservesMarks C := hm.of_leftInverse hhg
       have forth : ExactStepAt C.W J Kf
-          (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
+          (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.val x.2)
           (fun x : BoundaryElt (C.faces hμ J) =>
-            C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) :=
+            C.boundaryOcc Kf x.1.val (h.onFace x.1.property x.2)) :=
         C.exact_step hμ0 hGle hGμ htest hcompl hfix J Kf h hiso hm
       have forth' : ExactStepAt C.W Kf J
-          (fun y : BoundaryElt (C.faces hμ Kf) => C.boundaryOcc Kf y.1.1 y.2)
+          (fun y : BoundaryElt (C.faces hμ Kf) => C.boundaryOcc Kf y.1.val y.2)
           (fun y : BoundaryElt (C.faces hμ Kf) =>
-            C.boundaryOcc J y.1.1 (g.onFace y.1.2 y.2)) :=
+            C.boundaryOcc J y.1.val (g.onFace y.1.property y.2)) :=
         C.exact_step hμ0 hGle hGμ htest hcompl hfix Kf J g hgiso hgm
       have back : ExactBackStepAt C.W J Kf
-          (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
+          (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.val x.2)
           (fun x : BoundaryElt (C.faces hμ J) =>
-            C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) := forth'.back
+            C.boundaryOcc Kf x.1.val (h.onFace x.1.property x.2)) := forth'.back
         (fun y : BoundaryElt (C.faces hμ Kf) =>
-          ⟨(⟨y.1, g.onFace y.1.2 y.2⟩ : BoundaryElt (C.faces hμ J)), rfl,
-            congrArg (C.boundaryOcc Kf y.1.1) (hhg y.1.2 y.2)⟩)
+          ⟨(⟨y.1, g.onFace y.1.property y.2⟩ : BoundaryElt (C.faces hμ J)), rfl,
+            congrArg (C.boundaryOcc Kf y.1.val) (hhg y.1.property y.2)⟩)
         (fun x : BoundaryElt (C.faces hμ J) =>
-          ⟨(⟨x.1, h.onFace x.1.2 x.2⟩ : BoundaryElt (C.faces hμ Kf)),
-            congrArg (C.boundaryOcc J x.1.1) (hgh x.1.2 x.2), rfl⟩)
+          ⟨(⟨x.1, h.onFace x.1.property x.2⟩ : BoundaryElt (C.faces hμ Kf)),
+            congrArg (C.boundaryOcc J x.1.val) (hgh x.1.property x.2), rfl⟩)
       obtain ⟨e, he, hsurj, hext⟩ := H₄ μ hμ hμT.2 J Kf _ _ forth back
         (fun u hβ => hjoint J Kf h hm (fun i => u i) hβ)
       refine ⟨e, (hC.componentwiseIso J Kf e).2

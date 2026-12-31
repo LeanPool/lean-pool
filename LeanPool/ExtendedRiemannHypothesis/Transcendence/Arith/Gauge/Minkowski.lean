@@ -82,7 +82,7 @@ private theorem minkowskiBound_le (I : (FracIdeal K)ˣ) :
     refine (le_exp_log _).trans (exp_le_exp.mpr ?_)
     rw [log_sqrt (abs_nonneg _), log_abs]
     linarith [le_abs_self (log (discr K)), abs_nonneg (log (discr K))]
-  · rw [← mul_one (finrank ℚ K : ℝ), exp_nat_mul]
+  · rw [← mul_one (finrank ℚ K : ℝ), exp_natCast_mul]
     exact pow_le_pow_left₀ zero_le_two (by linarith [add_one_le_exp (1:ℝ)]) _
 
 open scoped Classical in
@@ -91,7 +91,7 @@ private theorem exp_le_volume (f : InfinitePlace K → ℝ) :
       (volume (convexBodyLT K fun w => (exp (f w)).toNNReal)).toReal := by
   rw [convexBodyLT_volume, ENNReal.toReal_mul, ENNReal.coe_toReal, ENNReal.coe_toReal,
     NNReal.coe_prod]
-  simp_rw [NNReal.coe_pow, Real.coe_toNNReal _ (exp_pos _).le, exp_sum, exp_nat_mul]
+  simp_rw [NNReal.coe_pow, Real.coe_toNNReal _ (exp_pos _).le, exp_sum, exp_natCast_mul]
   exact le_mul_of_one_le_left (by positivity) (one_le_convexBodyLTFactor _)
 
 open scoped Classical in
@@ -173,7 +173,7 @@ theorem many_integral_near_inf (c : InfinitePlace K → K) {t : ℝ} (ht : 0 ≤
     simpa [z] using this
   refine ⟨Finset.univ.image x, ?_, ?_⟩
   · rw [Finset.card_image_of_injective _ inj, Finset.card_univ, Fintype.card_fun,
-      Fintype.card_fin, Fintype.card_fin, exp_nat_mul]
+      Fintype.card_fin, Fintype.card_fin, exp_natCast_mul]
     push_cast
     exact pow_lt_pow_left₀ (Nat.lt_floor_add_one _) (exp_pos _).le Module.finrank_pos.ne'
   rintro _ hx
@@ -186,16 +186,16 @@ theorem many_integral_near_inf (c : InfinitePlace K → K) {t : ℝ} (ht : 0 ≤
   intro w
   have h : w (x n - y) ≤ exp (t + (spanLoss K + 1)) := by
     rw [exp_add, ← b.sum_repr (x n - y)]
-    refine le_trans (b := ∑ i, w _) (w.1.sum_le ..) ?_
+    refine le_trans (b := ∑ i, w _) (w.val.sum_le ..) ?_
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (hw w) (exp_pos _).le)
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ => ?_
-    rw [Rat.smul_def, map_mul, InfinitePlace.map_ratCast, map_sub, Finsupp.sub_apply, repr]
+    rw [Rat.smul_def, map_mul, InfinitePlace.map_ratCast, map_sub, sub_apply, repr]
     exact mul_le_mul_of_nonneg_right
-      (floor_shift _ (one_le_exp ht) (n i)) (w.1.nonneg _)
+      (floor_shift _ (one_le_exp ht) (n i)) (w.val.nonneg _)
   rw [← sub_add_sub_cancel (x n) y,
     show t + spanLoss K + 2 = t + (spanLoss K + 1) + 1 by ring, exp_add]
-  refine le_trans (b := w (x n - y) + w (y - c w)) (w.1.add_le ..) ?_
+  refine le_trans (b := w (x n - y) + w (y - c w)) (w.val.add_le ..) ?_
   have h1 := one_le_exp (show 0 ≤ t + (spanLoss K + 1) by linarith [spanLoss_nonneg K])
   linear_combination h + (hy w).le + h1 + exp (t + (spanLoss K + 1)) * add_one_le_exp 1
 
@@ -241,7 +241,7 @@ theorem cover_many {R : Place K → ℝ} (hR : Light R)
     have he (b : K) : y + a*z - b = a * (z - (b-y)/a) := by
       rw [mul_sub, mul_div_cancel₀ _ ha0]; abel
     rw [he, map_mul]
-    refine (mul_le_mul ha ((hs z hz).2 w) (w.1.nonneg _) (exp_pos _).le).trans ?_
+    refine (mul_le_mul ha ((hs z hz).2 w) (w.val.nonneg _) (exp_pos _).le).trans ?_
     rw [← exp_add, sub_add_cancel]
   | .fin w =>
     have hw : ¬ (Place.fin w).IsInf := by simp
@@ -666,7 +666,7 @@ theorem Good.bound (hg : Good g) (t) :
       rw [minHeight, hg.discrete.range_filter, Finset.card_range]
       exact hg.finrank_ball s) t
   intro Y hY h
-  rw [exp_nat_mul, profile, exp_sum]
+  rw [exp_natCast_mul, profile, exp_sum]
   refine (hsplit.ncard_le hY h).trans_eq (congrArg (· ^ finrank ℚ K)
     (Finset.prod_congr rfl (fun i _ => ?_)))
   rw [exp_monotone.map_max, exp_zero, add_comm t, add_sub_assoc, exp_add, exp_log (by norm_num)]

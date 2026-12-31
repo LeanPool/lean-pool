@@ -37,8 +37,8 @@ theorem exists_fin_integer_closure_elimination_step {n m : ℕ}
       (∀ i j, |c i j| ≤ d + 1) ∧ 0 < e ∧ e ≤ d ∧
       let a := fun i => integerLinearForm (c i)
       let ψ := projectionCoordinateMap I a
-      ψ.IsIntegral ∧ (RingHom.ker ψ).IsPrime ∧
-      HasProjectiveDimensionDegree (RingHom.ker ψ) m e ∧
+      ψ.IsIntegral ∧ (RingHom.ker ψ.toRingHom).IsPrime ∧
+      HasProjectiveDimensionDegree (RingHom.ker ψ.toRingHom) m e ∧
       (projectionCoordinateMap (projectiveClosureIdeal I)
         (closureProjectionCoordinates a)).IsIntegral := by
   obtain ⟨f, hf, hfi, hfd⟩ := exists_mem_ideal_degree_le_multiplicity I d hdimdeg

@@ -224,7 +224,7 @@ theorem jointEnergyFirstIntegrable_blockSum (Φ : Lepton.Flavors F) (rep : F →
       (4 + d < 2 * (Fintype.card L + 2) ∨ ∀ k, E k = 0) → ∀ (z : ℂ) (S : Finset L),
       2 ≤ S.card → QED.TwoLoop.jointEnergyFirstIntegrable 1 fun ℓ =>
         z * (E (ℓ 0) * (A (ℓ 0) * ∏ l ∈ S, g M l (ℓ 0))) := fun hd hE h z S hS => by
-    have := jointEnergyFirstIntegrable_term (T := L ⊕ S) c hc q (Sum.elim id fun x => x.1)
+    have := jointEnergyFirstIntegrable_term (T := L ⊕ S) c hc q (Sum.elim id fun x => x.val)
       (Sum.elim (fun _ => 0) fun _ => M) hε hd hE (by
         rcases h with h | h
         · left; simp only [Fintype.card_sum, Fintype.card_coe]; omega

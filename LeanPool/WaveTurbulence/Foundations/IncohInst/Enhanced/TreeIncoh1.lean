@@ -95,7 +95,7 @@ theorem ite_fin_one {α : Type*} (x : Fin 1) (a b : α) : (if x = 0 then a else 
   by simp [fin_one_eq x]
 
 theorem tree_pair_eq_iff (hX : X.DecodesTree G) (ℓ : GLeaf G.tree) :
-    G.pair ℓ = ℓ ↔ ℓ.1.2 = X.lonePath := by
+    G.pair ℓ = ℓ ↔ ℓ.val.2 = X.lonePath := by
   rw [G.pair_eq_iff, hX.2.1 ℓ]
   split_ifs with h <;> simp [h]
 
@@ -123,9 +123,9 @@ theorem markedLeaves_eq (hX : X.DecodesTree G) : markedLeaves G = {loneLeaf hX} 
 
 /-- `pathSign 1 p = ζ · ζ_ℓ` in a tree of sign `ζ`. -/
 theorem pathSign_one_eq (ℓ : GLeaf G.tree) :
-    ((pathSign 1 ℓ.1.2 : ℤˣ) : ℤ) = (G.sig 0 : ℤ) * (G.sign ℓ.toNode : ℤ) := by
-  change _ = _ * ((pathSign (G.sig ℓ.1.1) ℓ.1.2 : ℤˣ) : ℤ)
-  rw [fin_one_eq ℓ.1.1]
+    ((pathSign 1 ℓ.val.2 : ℤˣ) : ℤ) = (G.sig 0 : ℤ) * (G.sign ℓ.toNode : ℤ) := by
+  change _ = _ * ((pathSign (G.sig ℓ.val.1) ℓ.val.2 : ℤˣ) : ℤ)
+  rw [fin_one_eq ℓ.val.1]
   simp only [pathSign, Units.val_mul, one_mul]
   rw [← mul_assoc, ← Units.val_mul, Int.units_mul_self, Units.val_one, one_mul]
 
@@ -133,8 +133,8 @@ theorem tree_root_eq_pathSign_lone (hX : X.DecodesTree G) {κ : GNode G.tree →
     (hκ : IsDecoration G κ) :
     κ (GNode.root G.tree 0) = ((pathSign 1 X.lonePath : ℤˣ) : ℤ) • κ (loneLeaf hX).toNode := by
   rw [root_eq_sum_leaves hκ, sum_fold_pairs_marked hκ, markedLeaves_eq hX, sum_singleton]
-  have h0 : ∑ ℓ ∈ plusPaired G, ((if ℓ.1.1 = 0 then ((pathSign 1 ℓ.1.2 : ℤˣ) : ℤ) else 0) +
-      (if (G.pair ℓ).1.1 = 0 then ((pathSign 1 (G.pair ℓ).1.2 : ℤˣ) : ℤ) else 0)) •
+  have h0 : ∑ ℓ ∈ plusPaired G, ((if ℓ.val.1 = 0 then ((pathSign 1 ℓ.val.2 : ℤˣ) : ℤ) else 0) +
+      (if (G.pair ℓ).val.1 = 0 then ((pathSign 1 (G.pair ℓ).val.2 : ℤˣ) : ℤ) else 0)) •
         κ ℓ.toNode = 0 := by
     refine Finset.sum_eq_zero fun ℓ hℓ => ?_
     have hℓ' : G.sign ℓ.toNode = 1 ∧ G.pair ℓ ≠ ℓ := by simpa [plusPaired] using hℓ
@@ -188,7 +188,7 @@ theorem treeParamFun_chosen (X : RegChain) (ζ : ℤˣ) (θ : Fin (X.treeLinks �
   split_ifs with h
   · congr 1
     exact Fin.ext hidx
-  · exact absurd (hidx ▸ j.2) h
+  · exact absurd (hidx ▸ j.isLt) h
 
 /-- The decorations of a tree carrier with root value `r`. -/
 def DecRT (G : Garden 1) (V : Type*) [AddCommGroup V] (r : V) : Type _ :=
@@ -213,14 +213,14 @@ theorem tree_mem_nodes_iff (hX : X.DecodesTree G) (x : Fin 1 × Path) :
 
 /-- **A code decoration of a tree code restricts to a decoration of the carrier.** -/
 theorem isDecoration_of_chainDec (hX : X.DecodesTree G) {f : Fin 1 × Path → V}
-    (h : ChainDec f X (G.sig 0) (0, [])) : IsDecoration G (fun a : GNode G.tree => f a.1) := by
+    (h : ChainDec f X (G.sig 0) (0, [])) : IsDecoration G (fun a : GNode G.tree => f a.val) := by
   constructor
   · intro b
-    have hx : b.1 ∈ pairEndpoints (X.treeLinks (G.sig 0)) :=
-      (tree_mem_pairEndpoints_links_iff hX b.1).2 b.2
+    have hx : b.val ∈ pairEndpoints (X.treeLinks (G.sig 0)) :=
+      (tree_mem_pairEndpoints_links_iff hX b.val).2 b.property
     exact chainDec_nodeRel f X _ _ h _ hx
   · intro ℓ
-    by_cases hl : ℓ.1.2 = X.lonePath
+    by_cases hl : ℓ.val.2 = X.lonePath
     · rw [(tree_pair_eq_iff hX ℓ).2 hl]
     · have hm := hX.2.2 ℓ hl
       have hp := chainDec_pairs f X _ _ h
@@ -235,24 +235,24 @@ theorem isDecoration_of_chainDec (hX : X.DecodesTree G) {f : Fin 1 × Path → V
 
 theorem xv_extend_restrict' {w : ℕ} {G' : Garden w} (g : Fin w × Path → V) {x : Fin w × Path}
     (hx : x.2 ∈ (G'.tree x.1).branching) :
-    xv (extend (fun a : GNode G'.tree => g a.1)) x = xv g x ∧
-      yv (extend (fun a : GNode G'.tree => g a.1)) x = yv g x := by
+    xv (extend (fun a : GNode G'.tree => g a.val)) x = xv g x ∧
+      yv (extend (fun a : GNode G'.tree => g a.val)) x = yv g x := by
   constructor
-  · have := xv_extend (fun a : GNode G'.tree => g a.1) ⟨x, hx⟩
+  · have := xv_extend (fun a : GNode G'.tree => g a.val) ⟨x, hx⟩
     rw [this]; rfl
-  · have := yv_extend (fun a : GNode G'.tree => g a.1) ⟨x, hx⟩
+  · have := yv_extend (fun a : GNode G'.tree => g a.val) ⟨x, hx⟩
     rw [this]; rfl
 
 /-- The link parameters of a tree decoration. -/
 def treeDecParams (X : RegChain) {r : V} (κ : DecRT G V r) :
     Fin (X.treeLinks (G.sig 0)).length → V × V :=
-  fun j => (xv (extend κ.1) (treeChosen X _ j), yv (extend κ.1) (treeChosen X _ j))
+  fun j => (xv (extend κ.val) (treeChosen X _ j), yv (extend κ.val) (treeChosen X _ j))
 
 /-- The tree decoration with root value `r` and link parameters `θ`. -/
 def treeDecOfParams (hX : X.DecodesTree G) (r : V) (θ : Fin (X.treeLinks (G.sig 0)).length →
     V × V) :
     DecRT G V r :=
-  ⟨fun a => chainVal (treeParamFun X (G.sig 0) θ) X (G.sig 0) (0, []) r (fun _ => r) a.1,
+  ⟨fun a => chainVal (treeParamFun X (G.sig 0) θ) X (G.sig 0) (0, []) r (fun _ => r) a.val,
     isDecoration_of_chainDec hX (chainDec_chainVal _ X _ _ r _ rfl),
     chainVal_root _ X _ _ r _ rfl⟩
 
@@ -271,28 +271,29 @@ def treeDecEquiv (hX : X.DecodesTree G) (r : V) :
   left_inv κ := by
     apply Subtype.ext
     funext a
-    have hd := chainDec_of_decoration hX κ.2.1
-    have hr : extend κ.1 ((0 : Fin 1), ([] : Path)) = r :=
-      (extend_node κ.1 (GNode.root G.tree 0)).trans κ.2.2
+    have hd := chainDec_of_decoration hX κ.property.1
+    have hr : extend κ.val ((0 : Fin 1), ([] : Path)) = r :=
+      (extend_node κ.val (GNode.root G.tree 0)).trans κ.property.2
     have hθ : ∀ l ∈ X.treeLinks (G.sig 0),
-        xv (extend κ.1) l.1 = (treeParamFun X (G.sig 0) (treeDecParams X κ) l.1).1 ∧
-        yv (extend κ.1) l.1 = (treeParamFun X (G.sig 0) (treeDecParams X κ) l.1).2 := by
+        xv (extend κ.val) l.1 = (treeParamFun X (G.sig 0) (treeDecParams X κ) l.1).1 ∧
+        yv (extend κ.val) l.1 = (treeParamFun X (G.sig 0) (treeDecParams X κ) l.1).2 := by
       intro l hl
       obtain ⟨j, rfl⟩ := List.get_of_mem hl
       rw [show ((X.treeLinks (G.sig 0)).get j).1 = treeChosen X (G.sig 0) j from rfl,
         treeParamFun_chosen]
       exact ⟨rfl, rfl⟩
-    have hmem := (tree_mem_nodes_iff hX a.1).1 a.2
+    have hmem := (tree_mem_nodes_iff hX a.val).1 a.property
     rw [Finset.mem_union, Finset.mem_singleton] at hmem
     rcases hmem with hmem | hmem
     · have := chainDec_determined (treeParamFun X (G.sig 0) (treeDecParams X κ)) X _ _ r
-        (fun _ => r) rfl (extend κ.1) hd hr hθ a.1 hmem
+        (fun _ => r) rfl (extend κ.val) hd hr hθ a.val hmem
       rw [extend_node] at this
       exact this.symm
     · have ha : a = (loneLeaf hX).toNode := Subtype.ext hmem
       subst ha
       change chainVal _ X _ _ r (fun _ => r) ((0 : Fin 1), X.lonePath) = _
-      rw [chainVal_lone _ X _ _ r _ _ (lone_under X), ← tree_root_eq_lone hX κ.2.1, κ.2.2]
+      rw [chainVal_lone _ X _ _ r _ _ (lone_under X), ← tree_root_eq_lone hX κ.property.1,
+          κ.property.2]
   right_inv θ := by
     funext j
     have hl : (X.treeLinks (G.sig 0)).get j ∈ X.treeLinks (G.sig 0) := List.get_mem _ _

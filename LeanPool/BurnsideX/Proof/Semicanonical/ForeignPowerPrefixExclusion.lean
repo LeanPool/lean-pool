@@ -77,8 +77,9 @@ variable {m n r N M : ℕ} {A B : FreeGroup (Fin m)}
       otherSideCores otherSideCoreRoots otherCost otherInteracts otherAllowedLeft
           otherAllowedRight otherMinimum otherCorners otherChoice)
 
-include hRun hOtherRun in
-theorem rank_prefix_tested_power_impossible_of_actual_reverse_cut
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -104,7 +105,147 @@ theorem rank_prefix_tested_power_impossible_of_actual_reverse_cut
         u <+: (List.replicate K b.toWord).flatten ∧ 78 * b.toWord.length ≤ u.length))
     (reverseBase : Finset (Fin M)) (hBack : otherWords reverseBase = A)
     (hProcessed : ∀ y ∈ reverseBase, ∃ x : Fin N,
-      familyOcc ∅ x = otherSignedOcc reverseBase y ∧ choice x.val = true) : False := by
+      familyOcc ∅ x = otherSignedOcc reverseBase y ∧ choice x.val = true)
+
+namespace rank_prefix_tested_power_impossible_of_actual_reverse_cut
+
+include hRun hOtherRun hm hn hbound hr hprev D p₀ e₃ p hCanonical hCut hPrefix hFree a copies
+    hCopies P Q hP reverseBase hBack hProcessed in
+private theorem contradiction_of_prepared_head_bound
+    (hCore : ∀ t ≤ r + 1 - 1, RankCoreHypotheses m n t triangles)
+    (hNoInside : ∀ (y : Fin M),
+      ¬(P.length < (otherFamilyOcc ∅ y).1.length ∧
+          (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length <
+            P.length + (List.replicate copies a.toWord).flatten.length))
+    (hLeftEnd : ∀ (y : Fin M),
+      (otherFamilyOcc ∅ y).1.length ≤ P.length →
+        (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length < P.length + 2 *
+      a.toWord.length)
+    (hRightStart : ∀ (y : Fin M),
+      P.length + (List.replicate copies a.toWord).flatten.length ≤
+          (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length →
+        P.length + (copies - 2) * a.toWord.length < (otherFamilyOcc ∅ y).1.length)
+    (hBoth : ¬∃ i j,
+        (otherFamilyOcc ∅ i).1.length ≤ P.length ∧
+          P.length + (List.replicate copies a.toWord).flatten.length ≤
+            (otherFamilyOcc ∅ j).1.length + (otherFamilyOcc ∅ j).2.1.length)
+    (b : FreeGroup (Fin m)) (a' : FreeGroup (Fin m)) (U : List (Fin m × Bool))
+    (V : List (Fin m × Bool))
+    (hb : b ^ n ∈ relators n (r + 1)) (hPrim' : IsPrimitive a')
+    (hCan' : IsCyclicallyCanonical n (r + 1 - 1) a')
+    (hNot' : a' ^ n ∉ ⋃ j, ⋃ (_ : j ≤ r + 1), relators n j) (_ : U.length ≤ a.toWord.length)
+    (hRotLength : a'.toWord.length = a.toWord.length) :
+    let P' : List (Fin m × Bool) := P ++ U
+    let Q' : List (Fin m × Bool) := V ++ Q
+    ∀ (_ : B.toWord = P' ++ (List.replicate (copies - 1) a'.toWord).flatten ++ Q'),
+    ∀ (_ : (List.replicate 15 b.toWord).flatten <:+: a'.toWord),
+    ∀ (_ : ¬∃ L u R,
+        L ≠ [] ∧
+          R ≠ [] ∧
+            IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate 8
+      a'.toWord).flatten) L u R ∧
+              ∃ d K,
+                d ^ n ∈ relators n (r + 1) ∧ u <+: (List.replicate K d.toWord).flatten ∧ 78 *
+      d.toWord.length ≤ u.length),
+    ∀ (_ : ∀ (HEAD : List (Fin m × Bool)),
+      p.toWord.length ≤ HEAD.length →
+        HEAD ++ (List.replicate 9 a'.toWord).flatten <+: A.toWord →
+          HEAD ++ (List.replicate 9 a'.toWord).flatten <+: B.toWord → False),
+    ∀ (_ : P' ++ (List.replicate 9 a'.toWord).flatten <+: B.toWord),
+    False := by
+  classical
+  intro P' Q' hPhaseWord hMarker hSmallEight hImpossibleCommon hNineB
+  have hHead : p.toWord.length ≤ P'.length := by
+    simp only [P', List.length_append]
+    omega
+  by_cases hInitial : ∃ i : Fin M, (otherFamilyOcc ∅ i).1.length ≤ P.length
+  · obtain ⟨i, hi⟩ := hInitial
+    have hNoTerminal : ∀ y : Fin M, (otherFamilyOcc ∅ y).1.length +
+        (otherFamilyOcc ∅ y).2.1.length < P.length + (List.replicate copies
+            a.toWord).flatten.length := by
+      intro y
+      by_contra hNot
+      exact hBoth ⟨i, y, hi, le_of_not_gt hNot⟩
+    have hStarts (y : Fin M) : (otherFamilyOcc ∅ y).1.length ≤ P.length := by
+      by_contra hNot
+      exact hNoInside y ⟨lt_of_not_ge hNot, hNoTerminal y⟩
+    let HEAD := P' ++ (List.replicate 2 a'.toWord).flatten
+    have hEnds (y : Fin M) : (otherFamilyOcc ∅ y).1.length +
+        (otherFamilyOcc ∅ y).2.1.length ≤ HEAD.length := by
+      have h := hLeftEnd y (hStarts y)
+      simp only [HEAD, P', List.length_append, PowerRemainder.length_flatten_replicate,
+          hRotLength]
+      omega
+    have hPhaseSplit : (List.replicate (copies - 1) a'.toWord).flatten =
+        (List.replicate 2 a'.toWord).flatten ++ (List.replicate (copies - 3) a'.toWord).flatten
+            := by
+      rw [show copies - 1 = 2 + (copies - 3) by omega, List.replicate_add, List.flatten_append]
+    obtain ⟨Pnew, Qnew, hRestored, hAllStarts⟩ :=
+      rank_foreign_power_after_all_original_ends_retained_at_actual_cut
+        hm hn hbound (by omega) hCore hOtherRun.family hOtherRun.signed a' b hb hMarker
+          (copies - 3) (by omega) HEAD Q'
+          (by simpa only [HEAD, hPhaseSplit, List.append_assoc] using hPhaseWord) hEnds
+              reverseBase
+    rw [hBack] at hRestored
+    have hFinalSplit : (List.replicate (copies - 3 - 1) a'.toWord).flatten =
+        (List.replicate 9 a'.toWord).flatten ++ (List.replicate (copies - 13) a'.toWord).flatten
+            := by
+      rw [show copies - 3 - 1 = 9 + (copies - 13) by omega,
+        List.replicate_add, List.flatten_append]
+    have hNineWord : A.toWord = Pnew ++ (List.replicate 9 a'.toWord).flatten ++
+        ((List.replicate (copies - 13) a'.toWord).flatten ++ Qnew) := by
+      simpa only [hFinalSplit, List.append_assoc] using hRestored
+    by_cases hEmpty : reverseBase = ∅
+    · have hAB : A = B := by simpa only [hEmpty, hOtherRun.family.source] using hBack.symm
+      exact hImpossibleCommon P' hHead (by simpa only [hAB] using hNineB) hNineB
+    · obtain ⟨y, hy⟩ := Finset.ne_empty_iff_nonempty.mp hEmpty
+      obtain ⟨x, hMap, hTrue⟩ := hProcessed y hy
+      have hXStart : (familyOcc ∅ x).1.length ≤ Pnew.length := by
+        rw [hMap]
+        exact hAllStarts y hy
+      have hFalse := rank_winner_choice_false_before_nine_foreign_periods_and_free_suffix
+        hRun hm hn hbound hr hprev hCanonical a' b hPrim' hCan' hNot' hb hMarker
+          Pnew ((List.replicate (copies - 13) a'.toWord).flatten ++ Qnew) p₀ e₃
+          hNineWord hCut hPrefix hFree hSmallEight x hXStart
+      simp only [hFalse, Bool.false_eq_true] at hTrue
+  · have hEnds (y : Fin M) : P.length + (List.replicate copies a.toWord).flatten.length ≤
+        (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length := by
+      by_contra hNot
+      have hStart : P.length < (otherFamilyOcc ∅ y).1.length := by
+        by_contra hNo
+        exact hInitial ⟨y, le_of_not_gt hNo⟩
+      exact hNoInside y ⟨hStart, lt_of_not_ge hNot⟩
+    have hStarts (y : Fin M) : P'.length +
+        (List.replicate (copies - 3) a'.toWord).flatten.length ≤ (otherFamilyOcc ∅ y).1.length :=
+            by
+      have h := hRightStart y (hEnds y)
+      have hCoefficient : (copies - 2) * a.toWord.length =
+          (copies - 3) * a.toWord.length + a.toWord.length := by
+        rw [show copies - 2 = (copies - 3) + 1 by omega, Nat.add_mul, Nat.one_mul]
+      simp only [P', List.length_append, PowerRemainder.length_flatten_replicate, hRotLength]
+      omega
+    have hPhaseSplit : (List.replicate (copies - 1) a'.toWord).flatten =
+        (List.replicate (copies - 3) a'.toWord).flatten ++ (List.replicate 2 a'.toWord).flatten
+            := by
+      rw [show copies - 1 = (copies - 3) + 2 by omega, List.replicate_add, List.flatten_append]
+    have hKept := rank_foreign_power_before_all_original_starts_retained_at_any_mask
+      hbound (by omega) hOtherRun.family hOtherRun.signed a' b hb hMarker
+        (copies - 3) (by omega) P' ((List.replicate 2 a'.toWord).flatten ++ Q')
+        (by simpa only [hPhaseSplit, List.append_assoc] using hPhaseWord) hStarts reverseBase
+    rw [hBack] at hKept
+    have hNineA : P' ++ (List.replicate 9 a'.toWord).flatten <+: A.toWord :=
+      ((List.prefix_append_right_inj P').mpr
+        (flatten_replicate_prefix a'.toWord (show 9 ≤ copies - 3 - 1 by omega))).trans hKept
+    exact hImpossibleCommon P' hHead hNineA hNineB
+
+end rank_prefix_tested_power_impossible_of_actual_reverse_cut
+
+open rank_prefix_tested_power_impossible_of_actual_reverse_cut
+
+include hRun hOtherRun hm hn hbound hr hprev D p₀ e₃ p hCanonical hCut hPrefix hFree hMaxPrefix
+    a c ha hcan hnot hc hCyclic copies hCopies P Q hP hWord hSmall reverseBase hBack hProcessed
+    in
+theorem rank_prefix_tested_power_impossible_of_actual_reverse_cut : False := by
   classical
   have hCore : ∀ t, t ≤ (r + 1) - 1 → RankCoreHypotheses m n t triangles :=
     fun t ht => (hprev t (by omega)).toRankCoreHypotheses
@@ -260,137 +401,13 @@ theorem rank_prefix_tested_power_impossible_of_actual_reverse_cut
     ((List.prefix_append_right_inj P').mpr
       (flatten_replicate_prefix a'.toWord (show 9 ≤ copies - 1 by omega))).trans ⟨Q',
           hPhaseWord.symm⟩
-  exact contradiction_of_prepared_head_bound hCore hNoInside hLeftEnd hRightStart hBoth b a' U
+  exact contradiction_of_prepared_head_bound
+    hRun hOtherRun hm hn hbound hr hprev D p₀ e₃ p hCanonical hCut hPrefix hFree a copies
+    hCopies P Q hP reverseBase hBack hProcessed hCore hNoInside hLeftEnd hRightStart hBoth b a' U
     V hb hPrim' hCan' hNot' hULength hRotLength hPhaseWord hMarker hSmallEight
     hImpossibleCommon hNineB
-where
-  contradiction_of_prepared_head_bound
-      (hCore : ∀ t ≤ r + 1 - 1, RankCoreHypotheses m n t triangles)
-      (hNoInside : ∀ (y : Fin M),
-        ¬(P.length < (otherFamilyOcc ∅ y).1.length ∧
-            (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length <
-              P.length + (List.replicate copies a.toWord).flatten.length))
-      (hLeftEnd : ∀ (y : Fin M),
-        (otherFamilyOcc ∅ y).1.length ≤ P.length →
-          (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length < P.length + 2 *
-        a.toWord.length)
-      (hRightStart : ∀ (y : Fin M),
-        P.length + (List.replicate copies a.toWord).flatten.length ≤
-            (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length →
-          P.length + (copies - 2) * a.toWord.length < (otherFamilyOcc ∅ y).1.length)
-      (hBoth : ¬∃ i j,
-          (otherFamilyOcc ∅ i).1.length ≤ P.length ∧
-            P.length + (List.replicate copies a.toWord).flatten.length ≤
-              (otherFamilyOcc ∅ j).1.length + (otherFamilyOcc ∅ j).2.1.length)
-      (b : FreeGroup (Fin m)) (a' : FreeGroup (Fin m)) (U : List (Fin m × Bool))
-      (V : List (Fin m × Bool))
-      (hb : b ^ n ∈ relators n (r + 1)) (hPrim' : IsPrimitive a')
-      (hCan' : IsCyclicallyCanonical n (r + 1 - 1) a')
-      (hNot' : a' ^ n ∉ ⋃ j, ⋃ (_ : j ≤ r + 1), relators n j) (_ : U.length ≤ a.toWord.length)
-      (hRotLength : a'.toWord.length = a.toWord.length) :
-      let P' : List (Fin m × Bool) := P ++ U
-      let Q' : List (Fin m × Bool) := V ++ Q
-      ∀ (_ : B.toWord = P' ++ (List.replicate (copies - 1) a'.toWord).flatten ++ Q'),
-      ∀ (_ : (List.replicate 15 b.toWord).flatten <:+: a'.toWord),
-      ∀ (_ : ¬∃ L u R,
-          L ≠ [] ∧
-            R ≠ [] ∧
-              IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate 8
-        a'.toWord).flatten) L u R ∧
-                ∃ d K,
-                  d ^ n ∈ relators n (r + 1) ∧ u <+: (List.replicate K d.toWord).flatten ∧ 78 *
-        d.toWord.length ≤ u.length),
-      ∀ (_ : ∀ (HEAD : List (Fin m × Bool)),
-        p.toWord.length ≤ HEAD.length →
-          HEAD ++ (List.replicate 9 a'.toWord).flatten <+: A.toWord →
-            HEAD ++ (List.replicate 9 a'.toWord).flatten <+: B.toWord → False),
-      ∀ (_ : P' ++ (List.replicate 9 a'.toWord).flatten <+: B.toWord),
-      False := by
-    classical
-    intro P' Q' hPhaseWord hMarker hSmallEight hImpossibleCommon hNineB
-    have hHead : p.toWord.length ≤ P'.length := by
-      simp only [P', List.length_append]
-      omega
-    by_cases hInitial : ∃ i : Fin M, (otherFamilyOcc ∅ i).1.length ≤ P.length
-    · obtain ⟨i, hi⟩ := hInitial
-      have hNoTerminal : ∀ y : Fin M, (otherFamilyOcc ∅ y).1.length +
-          (otherFamilyOcc ∅ y).2.1.length < P.length + (List.replicate copies
-              a.toWord).flatten.length := by
-        intro y
-        by_contra hNot
-        exact hBoth ⟨i, y, hi, le_of_not_gt hNot⟩
-      have hStarts (y : Fin M) : (otherFamilyOcc ∅ y).1.length ≤ P.length := by
-        by_contra hNot
-        exact hNoInside y ⟨lt_of_not_ge hNot, hNoTerminal y⟩
-      let HEAD := P' ++ (List.replicate 2 a'.toWord).flatten
-      have hEnds (y : Fin M) : (otherFamilyOcc ∅ y).1.length +
-          (otherFamilyOcc ∅ y).2.1.length ≤ HEAD.length := by
-        have h := hLeftEnd y (hStarts y)
-        simp only [HEAD, P', List.length_append, PowerRemainder.length_flatten_replicate,
-            hRotLength]
-        omega
-      have hPhaseSplit : (List.replicate (copies - 1) a'.toWord).flatten =
-          (List.replicate 2 a'.toWord).flatten ++ (List.replicate (copies - 3) a'.toWord).flatten
-              := by
-        rw [show copies - 1 = 2 + (copies - 3) by omega, List.replicate_add, List.flatten_append]
-      obtain ⟨Pnew, Qnew, hRestored, hAllStarts⟩ :=
-        rank_foreign_power_after_all_original_ends_retained_at_actual_cut
-          hm hn hbound (by omega) hCore hOtherRun.family hOtherRun.signed a' b hb hMarker
-            (copies - 3) (by omega) HEAD Q'
-            (by simpa only [HEAD, hPhaseSplit, List.append_assoc] using hPhaseWord) hEnds
-                reverseBase
-      rw [hBack] at hRestored
-      have hFinalSplit : (List.replicate (copies - 3 - 1) a'.toWord).flatten =
-          (List.replicate 9 a'.toWord).flatten ++ (List.replicate (copies - 13) a'.toWord).flatten
-              := by
-        rw [show copies - 3 - 1 = 9 + (copies - 13) by omega,
-          List.replicate_add, List.flatten_append]
-      have hNineWord : A.toWord = Pnew ++ (List.replicate 9 a'.toWord).flatten ++
-          ((List.replicate (copies - 13) a'.toWord).flatten ++ Qnew) := by
-        simpa only [hFinalSplit, List.append_assoc] using hRestored
-      by_cases hEmpty : reverseBase = ∅
-      · have hAB : A = B := by simpa only [hEmpty, hOtherRun.family.source] using hBack.symm
-        exact hImpossibleCommon P' hHead (by simpa only [hAB] using hNineB) hNineB
-      · obtain ⟨y, hy⟩ := Finset.nonempty_iff_ne_empty.mpr hEmpty
-        obtain ⟨x, hMap, hTrue⟩ := hProcessed y hy
-        have hXStart : (familyOcc ∅ x).1.length ≤ Pnew.length := by
-          rw [hMap]
-          exact hAllStarts y hy
-        have hFalse := rank_winner_choice_false_before_nine_foreign_periods_and_free_suffix
-          hRun hm hn hbound hr hprev hCanonical a' b hPrim' hCan' hNot' hb hMarker
-            Pnew ((List.replicate (copies - 13) a'.toWord).flatten ++ Qnew) p₀ e₃
-            hNineWord hCut hPrefix hFree hSmallEight x hXStart
-        simp only [hFalse, Bool.false_eq_true] at hTrue
-    · have hEnds (y : Fin M) : P.length + (List.replicate copies a.toWord).flatten.length ≤
-          (otherFamilyOcc ∅ y).1.length + (otherFamilyOcc ∅ y).2.1.length := by
-        by_contra hNot
-        have hStart : P.length < (otherFamilyOcc ∅ y).1.length := by
-          by_contra hNo
-          exact hInitial ⟨y, le_of_not_gt hNo⟩
-        exact hNoInside y ⟨hStart, lt_of_not_ge hNot⟩
-      have hStarts (y : Fin M) : P'.length +
-          (List.replicate (copies - 3) a'.toWord).flatten.length ≤ (otherFamilyOcc ∅ y).1.length :=
-              by
-        have h := hRightStart y (hEnds y)
-        have hCoefficient : (copies - 2) * a.toWord.length =
-            (copies - 3) * a.toWord.length + a.toWord.length := by
-          rw [show copies - 2 = (copies - 3) + 1 by omega, Nat.add_mul, Nat.one_mul]
-        simp only [P', List.length_append, PowerRemainder.length_flatten_replicate, hRotLength]
-        omega
-      have hPhaseSplit : (List.replicate (copies - 1) a'.toWord).flatten =
-          (List.replicate (copies - 3) a'.toWord).flatten ++ (List.replicate 2 a'.toWord).flatten
-              := by
-        rw [show copies - 1 = (copies - 3) + 2 by omega, List.replicate_add, List.flatten_append]
-      have hKept := rank_foreign_power_before_all_original_starts_retained_at_any_mask
-        hbound (by omega) hOtherRun.family hOtherRun.signed a' b hb hMarker
-          (copies - 3) (by omega) P' ((List.replicate 2 a'.toWord).flatten ++ Q')
-          (by simpa only [hPhaseSplit, List.append_assoc] using hPhaseWord) hStarts reverseBase
-      rw [hBack] at hKept
-      have hNineA : P' ++ (List.replicate 9 a'.toWord).flatten <+: A.toWord :=
-        ((List.prefix_append_right_inj P').mpr
-          (flatten_replicate_prefix a'.toWord (show 9 ≤ copies - 3 - 1 by omega))).trans hKept
-      exact hImpossibleCommon P' hHead hNineA hNineB
 
+end
 end
 
 end BurnsideX.Proof

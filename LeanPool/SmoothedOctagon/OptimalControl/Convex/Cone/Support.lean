@@ -173,7 +173,7 @@ theorem exists_forall_hull_eq_top_of_dist_lt {k : ℕ} {v : Fin k → E}
       | add x y _ _ hx hy => rw [map_add]; linarith
       | smul c x _ hx =>
         rw [← Nonneg.coe_smul, map_smul, smul_eq_mul]
-        exact mul_nonpos_of_nonneg_of_nonpos c.2 hx
+        exact mul_nonpos_of_nonneg_of_nonpos c.val_nonneg hx
     have : ξ₀ = 0 := by
       ext x
       exact le_antisymm (hall x) (by simpa using hall (-x))

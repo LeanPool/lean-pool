@@ -59,7 +59,7 @@ carrier. -/
 noncomputable def cutoffSampleLaw (M : ABKModel d) :
     ProbabilityMeasure (CutoffSample d) :=
   ⟨Measure.comap (Subtype.val : CutoffSample d → ShellSeq d) M.P.toMeasure,
-    (MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).isProbabilityMeasure_comap
+    (MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).isProbabilityMeasure_comap
       (by exact ae_mem_range_cutoffSample_val M)⟩
 
 /-- Pushing the induced cutoff-sample law forward along `Subtype.val` recovers
@@ -71,7 +71,7 @@ theorem map_cutoffSampleLaw_val (M : ABKModel d) :
     Measure.map (Subtype.val : CutoffSample d → ShellSeq d)
         (cutoffSampleLaw M).toMeasure =
         M.P.toMeasure.restrict {omega | LowerTailGood omega} := by
-      exact map_comap_subtype_coe (measurableSet_lowerTailGoodSet d) M.P.toMeasure
+      exact map_comap_subtypeVal (measurableSet_lowerTailGoodSet d) M.P.toMeasure
     _ = M.P.toMeasure :=
       Measure.restrict_eq_self_of_ae_mem (ae_lowerTailGood M)
 

@@ -108,8 +108,7 @@ theorem minlos_theorem {E : Type*} [AddCommGroup E] [Module ℝ E]
         Complex.exp (Complex.I * ↑(y idx)) := by
       intro y
       simp only [g, finsetPiMeasEquiv, trans_symm_apply_eq',
-        MeasurableEquiv.coe_toLp_symm, finsetReindexEquiv,
-        MeasurableEquiv.symm_mk, MeasurableEquiv.coe_mk]
+        MeasurableEquiv.coe_toLp_symm]
       rfl
     simp_rw [h_simp, mul_comm Complex.I _]
     -- Step 4: Connect y idx to inner product ⟪y, single idx 1⟫
@@ -157,8 +156,7 @@ theorem minlos_theorem {E : Type*} [AddCommGroup E] [Module ℝ E]
         g ((finsetPiMeasEquiv J).symm y) =
         Complex.exp (Complex.I * ↑(∑ i : Fin n, s i * y (fi i))) := by
       intro y; simp only [g, finsetPiMeasEquiv, trans_symm_apply_eq',
-        MeasurableEquiv.coe_toLp_symm, finsetReindexEquiv,
-        MeasurableEquiv.symm_mk, MeasurableEquiv.coe_mk, fi_def]; rfl
+        MeasurableEquiv.coe_toLp_symm, fi_def]; rfl
     simp_rw [h_simp, mul_comm Complex.I _]
     -- Step 3: Define ξ = ∑ i, s i • single (fi i) 1 and rewrite sum as inner product
     set ξ : EuclideanSpace ℝ (Fin J.card) :=

@@ -71,7 +71,7 @@ private theorem killedLaw_reference_survival_iff {Ω : Type*} (n : ℕ) (z : Con
   rw [bakryEmeryGibbsCompactSurvival_mem]
   constructor
   · intro h t ht
-    have h' := h ⟨(t : ℝ), ⟨t.property, by exact_mod_cast ht⟩⟩
+    have h' := h ⟨(t : ℝ), ⟨t.val_nonneg, by exact_mod_cast ht⟩⟩
     rw [killedLaw_referenceHorizon_apply] at h'
     simpa only [Real.toNNReal_coe] using h'
   · intro h t
@@ -114,7 +114,7 @@ theorem bakryEmeryGibbs_fixed_initial_killed_law_inside {Ω : Type*} [Measurable
   let G := bakryEmeryGibbsCompactSurvival n T R
   let S := O ⁻¹' G
   let e := fun sample => ENNReal.ofReal (Real.exp (bakryEmeryGibbsRelativePotential W z)) *
-    bakryEmeryGibbsOUAction W T T.property (O sample)
+    bakryEmeryGibbsOUAction W T T.val_nonneg (O sample)
   have hNm : Measurable N := bakryEmeryCorrectedCompactDriver_measurable n W hW B P hB T Y hYC hY
   have hCm : Measurable C := (bakryEmeryGibbsPath_measurable W hW κ hκ hc T).comp
     (measurable_const.prodMk hNm)
@@ -137,9 +137,11 @@ theorem bakryEmeryGibbs_fixed_initial_killed_law_inside {Ω : Type*} [Measurable
       ‖ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t sample‖ < R :=
     killedLaw_reference_survival_iff n z B T R sample
   have hEnd (sample : Ω) (hSurv : sample ∈ S) : θ sample = T := by
-    have he := congrFun hExit sample
+    have he : θ sample = Function.hittingBtwn
+        (fun t => ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t sample-z)
+        {x | r ≤ ‖x‖} 0 T := congrFun hExit sample
     rw [he]
-    unfold hittingBtwn
+    unfold Function.hittingBtwn
     rw [ite_eq_right]
     rintro ⟨t, ht, hmem⟩
     have htNorm := (hOStay sample).mp hSurv t ht.2
@@ -160,16 +162,16 @@ theorem bakryEmeryGibbs_fixed_initial_killed_law_inside {Ω : Type*} [Measurable
     constructor
     · intro hC
       let U := fun t => ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t sample
-      let X := fun t : ℝ≥0 => C sample (projIcc (0 : ℝ) (T : ℝ) T.property (t : ℝ))
-      have hPrefix : ∀ t ≤ hittingBtwn (fun s (_ : Unit) => U s-z) {v | r ≤ ‖v‖} 0 T (),
+      let X := fun t : ℝ≥0 => C sample (projIcc (0 : ℝ) (T : ℝ) T.val_nonneg (t : ℝ))
+      have hPrefix : ∀ t ≤ Function.hittingBtwn (fun s => U s-z) {v | r ≤ ‖v‖} 0 T,
           X t = U t := by
         intro t ht
         have he := congrFun hExit sample
-        change θ sample = hittingBtwn (fun s (_ : Unit) => U s-z) {v | r ≤ ‖v‖} 0 T () at he
+        change θ sample = Function.hittingBtwn (fun s => U s-z) {v | r ≤ ‖v‖} 0 T at he
         have htt : t ≤ θ sample := by rw [he]; exact ht
         have htT : (t : ℝ) ∈ Icc (0 : ℝ) (T : ℝ) :=
-          ⟨t.property, by exact_mod_cast htt.trans (hθ sample).2⟩
-        exact (congrArg (C sample) (projIcc_of_mem T.property htT)).trans (hCouple sample t htt)
+          ⟨t.val_nonneg, by exact_mod_cast htt.trans (hθ sample).2⟩
+        exact (congrArg (C sample) (projIcc_of_mem T.val_nonneg htT)).trans (hCouple sample t htt)
       have hb : ∀ v ∈ {v : Configuration n | ‖v‖ < R}, ‖v-z‖ < r := by
         intro v hv
         have hnle := norm_sub_le v z
@@ -198,11 +200,11 @@ theorem bakryEmeryGibbs_fixed_initial_killed_law_inside {Ω : Type*} [Measurable
     have hd := hA T (by rw [hEnd sample hSurv])
     change ENNReal.ofReal (D sample) =
       ENNReal.ofReal (Real.exp (bakryEmeryGibbsRelativePotential W z))*
-      bakryEmeryGibbsOUAction W T T.property (O sample)
+      bakryEmeryGibbsOUAction W T T.val_nonneg (O sample)
     dsimp only [D, F]
     rw [hd, ENNReal.ofReal_mul (Real.exp_pos _).le]
     change _ = ENNReal.ofReal (Real.exp (bakryEmeryGibbsRelativePotential W z))*
-      bakryEmeryGibbsOUAction W T T.property
+      bakryEmeryGibbsOUAction W T T.val_nonneg
         (ginibreHamiltonianOUReferenceHorizon n ((n : ℝ)^2) z B T sample)
     rw [hAeq]
     congr 1
@@ -256,8 +258,8 @@ theorem bakryEmeryGibbs_fixed_initial_killed_law {Ω : Type*} [MeasurableSpace �
     have hXnot (sample : Ω) : X sample ∉ G := by
       intro h
       have hz := (bakryEmeryGibbsCompactSurvival_mem n T R (X sample)).mp h
-        ⟨0, ⟨le_rfl, T.property⟩⟩
-      have hN0 : bakryEmeryOriginalCompactDriver n B T sample ⟨0, ⟨le_rfl, T.property⟩⟩ = 0 := by
+        ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩
+      have hN0 : bakryEmeryOriginalCompactDriver n B T sample ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩ = 0 := by
         change (configurationEuclideanEquiv n)
           ((ginibreBrownianFullContinuousNoise n B ((n : ℝ)^2) sample).val 0) = 0
         rw [(ginibreBrownianFullContinuousNoise n B ((n : ℝ)^2) sample).property, map_zero]
@@ -266,9 +268,9 @@ theorem bakryEmeryGibbs_fixed_initial_killed_law {Ω : Type*} [MeasurableSpace �
     have hOnot (sample : Ω) : O sample ∉ G := by
       intro h
       have hz := (bakryEmeryGibbsCompactSurvival_mem n T R (O sample)).mp h
-        ⟨0, ⟨le_rfl, T.property⟩⟩
+        ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩
       have hzero := ginibreHamiltonianOUReferenceProcess_zero n ((n : ℝ)^2) z B sample
-      have hOz : O sample ⟨0, ⟨le_rfl, T.property⟩⟩ = z :=
+      have hOz : O sample ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩ = z :=
         (killedLaw_referenceHorizon_apply n z B T sample _).trans
           ((congrArg (fun s => ginibreHamiltonianOUReferenceProcess n ((n : ℝ) ^ 2) z B s sample)
             Real.toNNReal_zero).trans hzero)

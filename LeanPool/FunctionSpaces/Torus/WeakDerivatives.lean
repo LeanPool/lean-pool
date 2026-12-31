@@ -147,6 +147,7 @@ theorem exists_hasWeakDeriv {α : d → ℕ} {f : Lp ℂ 2 (volume : Measure (Un
     (h : Memℓp (fun k => derivSymbol α k * mFourierCoeff f k) 2) : ∃ g, HasWeakDeriv α f g := by
   refine ⟨mFourierBasis.repr.symm ⟨_, h⟩, fun k => ?_⟩
   rw [← mFourierBasis_repr, LinearIsometryEquiv.apply_symm_apply]
+  rfl
 
 /-- The coefficients of a weak derivative are square-summable. -/
 theorem HasWeakDeriv.mem_l2 {α : d → ℕ} {f g : Lp ℂ 2 (volume : Measure (UnitAddTorus d))}

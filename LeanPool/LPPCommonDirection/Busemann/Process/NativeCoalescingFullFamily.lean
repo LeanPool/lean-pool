@@ -45,10 +45,10 @@ theorem exists_native_full_family_with_coalescing_rightmost_paths
       (∀ h : SupportTilt g, ∀ x y : Lattice,
         Integrable (Bminus h x y) P ∧ Integrable (Bplus h x y) P) ∧
       (∀ h : SupportTilt g, ∀ x : Lattice,
-        (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧
-        (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.1.1 ∧
-        (∫ s, Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2 ∧
-        (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.1.2) ∧
+        (∫ s, Bminus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.val.1 ∧
+        (∫ s, Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∂P) = -h.val.1 ∧
+        (∫ s, Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.val.2 ∧
+        (∫ s, Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ∂P) = -h.val.2) ∧
       MeasurableSet C ∧ P C = 1 ∧
       (∀ z : Lattice, ∀ s ∈ C, processShift z s ∈ C) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y z : Lattice,
@@ -64,19 +64,19 @@ theorem exists_native_full_family_with_coalescing_rightmost_paths
           Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bminus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤
           Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
-      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.1.1 < h'.1.1 → ∀ x : Lattice,
+      (∀ s ∈ C, ∀ h h' : SupportTilt g, h.val.1 < h'.val.1 → ∀ x : Lattice,
         Bplus h x (x + ((1 : ℤ), (0 : ℤ))) s ≥
           Bminus h' x (x + ((1 : ℤ), (0 : ℤ))) s ∧
         Bplus h x (x + ((0 : ℤ), (1 : ℤ))) s ≤
           Bminus h' x (x + ((0 : ℤ), (1 : ℤ))) s) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
         ∀ hs : ℕ → SupportTilt g,
-          (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+          (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
             Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bminus h x y s)) ∧
             Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bminus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,
         ∀ hs : ℕ → SupportTilt g,
-          (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+          (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
             Tendsto (fun n => Bminus (hs n) x y s) atTop (𝓝 (Bplus h x y s)) ∧
             Tendsto (fun n => Bplus (hs n) x y s) atTop (𝓝 (Bplus h x y s))) ∧
       (∀ s ∈ C, ∀ h : SupportTilt g, ∀ x y : Lattice,

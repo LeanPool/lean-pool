@@ -35,11 +35,11 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 theorem rc_envWalk (ν : Measure (CycS Unit d β)) (δ : CycData Unit d) (s : ℝ≥0) :
     ∀ᶠ u in 𝓝[≥] s, envWalk ν δ u = envWalk ν δ s := by
   by_cases hν : CycGood ν
-  · have e : envWalk ν δ = (envPath ν δ).1.fn := by
+  · have e : envWalk ν δ = (envPath ν δ).val.fn := by
       unfold envWalk
       rw [ite_eq_left hν, (envPath_len (hν δ.copy)).2]
     rw [e]
-    exact (envPath ν δ).1.rc s
+    exact (envPath ν δ).val.rc s
   · have e : envWalk ν δ = fun _ => δ.start := by
       unfold envWalk
       rw [ite_eq_right hν]

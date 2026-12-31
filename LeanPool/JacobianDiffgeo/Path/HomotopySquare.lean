@@ -106,9 +106,9 @@ theorem exists_gridChain (H : C(↥unitInterval × ↥unitInterval, X)) : Nonemp
     have hp1' : (t j : ℝ) ≤ p.1 ∧ p.1 ≤ (t (j+1) : ℝ) := hp1
     have hp2' : (t k : ℝ) ≤ p.2 ∧ p.2 ≤ (t (k+1) : ℝ) := hp2
     have hu1 : p.1 ∈ (unitInterval : Set ℝ) :=
-      ⟨(t j).2.1.trans hp1'.1, hp1'.2.trans (t (j+1)).2.2⟩
+      ⟨(t j).property.1.trans hp1'.1, hp1'.2.trans (t (j+1)).property.2⟩
     have hu2 : p.2 ∈ (unitInterval : Set ℝ) :=
-      ⟨(t k).2.1.trans hp2'.1, hp2'.2.trans (t (k+1)).2.2⟩
+      ⟨(t k).property.1.trans hp2'.1, hp2'.2.trans (t (k+1)).property.2⟩
     have hmem : ((⟨p.1, hu1⟩ : ↥unitInterval), (⟨p.2, hu2⟩ : ↥unitInterval)) ∈
         Icc (t j) (t (j+1)) ×ˢ Icc (t k) (t (k+1)) := ⟨hp1', hp2'⟩
     have hres := hmaps (iOf j k) _ (hiOf j k hmem)
@@ -327,7 +327,7 @@ private theorem gridK_edge_fst (H : C(↥unitInterval × ↥unitInterval, X)) (c
     {x' y' : X} (γ : Path x' y') (hev : ∀ u : ↥unitInterval, H (c, u) = γ u) (v : ℝ) :
     gridK H ((c : ℝ), v) = γ.extend v := by
   change H (projIcc 0 1 zero_le_one (c : ℝ), projIcc 0 1 zero_le_one v) = γ.extend v
-  rw [show projIcc (0:ℝ) 1 zero_le_one (c : ℝ) = c from projIcc_of_mem zero_le_one c.2]
+  rw [show projIcc (0:ℝ) 1 zero_le_one (c : ℝ) = c from projIcc_of_mem zero_le_one c.property]
   by_cases hv : v ≤ 0
   · rw [show projIcc (0:ℝ) 1 zero_le_one v = 0 from projIcc_of_le_left zero_le_one hv,
       γ.extend_of_le_zero hv]
@@ -349,7 +349,7 @@ private theorem gridK_edge_snd (H : C(↥unitInterval × ↥unitInterval, X)) (c
     {x' y' : X} (γ : Path x' y') (hev : ∀ t : ↥unitInterval, H (t, c) = γ t) (v : ℝ) :
     gridK H (v, (c : ℝ)) = γ.extend v := by
   change H (projIcc 0 1 zero_le_one v, projIcc 0 1 zero_le_one (c : ℝ)) = γ.extend v
-  rw [show projIcc (0:ℝ) 1 zero_le_one (c : ℝ) = c from projIcc_of_mem zero_le_one c.2]
+  rw [show projIcc (0:ℝ) 1 zero_le_one (c : ℝ) = c from projIcc_of_mem zero_le_one c.property]
   by_cases hv : v ≤ 0
   · rw [show projIcc (0:ℝ) 1 zero_le_one v = 0 from projIcc_of_le_left zero_le_one hv,
       γ.extend_of_le_zero hv]

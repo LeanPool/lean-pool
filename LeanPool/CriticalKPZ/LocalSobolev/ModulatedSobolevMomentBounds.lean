@@ -50,7 +50,7 @@ theorem exists_uniform_sobolev_bound_mulCos (χ : TestFn) (s R : ℝ) :
   let α := {ξ : Plane // ξ ∈ Metric.closedBall (0 : Plane) R}
   let K : Compacts Plane := ⟨tsupport χ, χ.hasCompactSupport.isCompact⟩
   let g : {ξ : Plane // ξ ∈ Metric.closedBall (0 : Plane) R} → Plane → ℝ :=
-    fun ξ => χ.mulCos ξ.1
+    fun ξ => χ.mulCos ξ.val
   have hK : IsCompact (tsupport χ) := χ.hasCompactSupport.isCompact
   let gK : Plane → 𝓓_{K}(Plane, ℝ) := fun ξ =>
     ⟨χ.mulCos ξ, (χ.mulCos ξ).contDiff, fun x hx =>
@@ -62,31 +62,31 @@ theorem exists_uniform_sobolev_bound_mulCos (χ : TestFn) (s R : ℝ) :
     exact contDiff_mulCos_family χ
   have hsm : ∀ ξ, ContDiff ℝ (⊤ : ℕ∞) (g ξ) := by
     intro ξ
-    simpa [g] using (χ.mulCos ξ.1).contDiff
+    simpa [g] using (χ.mulCos ξ.val).contDiff
   have hsupp : ∀ ξ, tsupport (g ξ) ⊆ tsupport χ := by
     intro ξ
-    change tsupport (fun x : Plane => χ x * Real.cos (inner ℝ ξ.1 x)) ⊆ tsupport χ
+    change tsupport (fun x : Plane => χ x * Real.cos (inner ℝ ξ.val x)) ⊆ tsupport χ
     exact tsupport_mul_subset_left
   have hcont (n : ℕ) : Continuous (fun z : α × Plane =>
       iteratedFDeriv ℝ n (g z.1) z.2) := by
     let D := fun ξ : Plane => ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ n (gK ξ)
     have hD : Continuous D :=
       (ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ n).continuous.comp hgK
-    have hD' : Continuous (fun ξ : α => D ξ.1) := hD.comp continuous_subtype_val
+    have hD' : Continuous (fun ξ : α => D ξ.val) := hD.comp continuous_subtypeVal
     have hev : Continuous (fun z :
         BoundedContinuousFunction Plane
           (ContinuousMultilinearMap ℝ (fun _ : Fin n => Plane) ℝ) × Plane => z.1 z.2) :=
       continuous_eval
-    have hmap : Continuous (fun z : α × Plane => (D z.1.1, z.2)) :=
+    have hmap : Continuous (fun z : α × Plane => (D z.1.val, z.2)) :=
       (hD'.comp continuous_fst).prodMk continuous_snd
-    have hevalBall : Continuous (fun z : α × Plane => D z.1.1 z.2) := by
+    have hevalBall : Continuous (fun z : α × Plane => D z.1.val z.2) := by
       change Continuous ((fun p :
         BoundedContinuousFunction Plane
           (ContinuousMultilinearMap ℝ (fun _ : Fin n => Plane) ℝ) × Plane => p.1 p.2) ∘
-        (fun z : α × Plane => (D z.1.1, z.2)))
+        (fun z : α × Plane => (D z.1.val, z.2)))
       exact hev.comp hmap
     have hEq : (fun z : α × Plane => iteratedFDeriv ℝ n (g z.1) z.2) =
-        (fun z => D z.1.1 z.2) := by
+        (fun z => D z.1.val z.2) := by
       funext z
       simp only [D, ContDiffMapSupportedIn.structureMapCLM_top_apply]
       rfl
@@ -110,7 +110,7 @@ theorem exists_uniform_sobolev_bound_mulSin (χ : TestFn) (s R : ℝ) :
   let α := {ξ : Plane // ξ ∈ Metric.closedBall (0 : Plane) R}
   let K : Compacts Plane := ⟨tsupport χ, χ.hasCompactSupport.isCompact⟩
   let g : {ξ : Plane // ξ ∈ Metric.closedBall (0 : Plane) R} → Plane → ℝ :=
-    fun ξ => χ.mulSin ξ.1
+    fun ξ => χ.mulSin ξ.val
   have hK : IsCompact (tsupport χ) := χ.hasCompactSupport.isCompact
   let gK : Plane → 𝓓_{K}(Plane, ℝ) := fun ξ =>
     ⟨χ.mulSin ξ, (χ.mulSin ξ).contDiff, fun x hx =>
@@ -122,31 +122,31 @@ theorem exists_uniform_sobolev_bound_mulSin (χ : TestFn) (s R : ℝ) :
     exact contDiff_mulSin_family χ
   have hsm : ∀ ξ, ContDiff ℝ (⊤ : ℕ∞) (g ξ) := by
     intro ξ
-    simpa [g] using (χ.mulSin ξ.1).contDiff
+    simpa [g] using (χ.mulSin ξ.val).contDiff
   have hsupp : ∀ ξ, tsupport (g ξ) ⊆ tsupport χ := by
     intro ξ
-    change tsupport (fun x : Plane => χ x * Real.sin (inner ℝ ξ.1 x)) ⊆ tsupport χ
+    change tsupport (fun x : Plane => χ x * Real.sin (inner ℝ ξ.val x)) ⊆ tsupport χ
     exact tsupport_mul_subset_left
   have hcont (n : ℕ) : Continuous (fun z : α × Plane =>
       iteratedFDeriv ℝ n (g z.1) z.2) := by
     let D := fun ξ : Plane => ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ n (gK ξ)
     have hD : Continuous D :=
       (ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ n).continuous.comp hgK
-    have hD' : Continuous (fun ξ : α => D ξ.1) := hD.comp continuous_subtype_val
+    have hD' : Continuous (fun ξ : α => D ξ.val) := hD.comp continuous_subtypeVal
     have hev : Continuous (fun z :
         BoundedContinuousFunction Plane
           (ContinuousMultilinearMap ℝ (fun _ : Fin n => Plane) ℝ) × Plane => z.1 z.2) :=
       continuous_eval
-    have hmap : Continuous (fun z : α × Plane => (D z.1.1, z.2)) :=
+    have hmap : Continuous (fun z : α × Plane => (D z.1.val, z.2)) :=
       (hD'.comp continuous_fst).prodMk continuous_snd
-    have hevalBall : Continuous (fun z : α × Plane => D z.1.1 z.2) := by
+    have hevalBall : Continuous (fun z : α × Plane => D z.1.val z.2) := by
       change Continuous ((fun p :
         BoundedContinuousFunction Plane
           (ContinuousMultilinearMap ℝ (fun _ : Fin n => Plane) ℝ) × Plane => p.1 p.2) ∘
-        (fun z : α × Plane => (D z.1.1, z.2)))
+        (fun z : α × Plane => (D z.1.val, z.2)))
       exact hev.comp hmap
     have hEq : (fun z : α × Plane => iteratedFDeriv ℝ n (g z.1) z.2) =
-        (fun z => D z.1.1 z.2) := by
+        (fun z => D z.1.val z.2) := by
       funext z
       simp only [D, ContDiffMapSupportedIn.structureMapCLM_top_apply]
       rfl

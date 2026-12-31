@@ -135,7 +135,7 @@ lemma LogJac.envelope_raw [Countable K] (hj : G.LogJac k τ) (hs : G.Steps τ)
   let Good (y : ι → E) := b.det (fun i => dlog k (y i)) ≠ 0
   have nz (y : Subtype Good) (i : ι) : y.val i ≠ 0 := by
     intro h
-    exact y.2 (b.det.map_coord_zero i (by simp [h]))
+    exact y.property (b.det.map_coord_zero i (by simp [h]))
   let f (y : Subtype Good) := G.logJacAt τ b y.val
   have hf y : Integrable (f y) G.μ :=
     (G.integrable _).sub (hs.integrable_charge _ (fun i => by exact_mod_cast nz y i))

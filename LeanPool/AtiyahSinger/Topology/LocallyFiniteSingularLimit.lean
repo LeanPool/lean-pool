@@ -73,7 +73,8 @@ theorem locallyFiniteSingularChainRestriction_coordinates
       exact map_zero _
     · exact (hτ rfl).elim
   let ev : (relativeSingularChains R ((K : Set X)ᶜ)).X n →ₗ[R] R :=
-    (Finsupp.lapply σ).comp (relativeSingularChainCoordinates R ((K : Set X)ᶜ) n).toLinearMap
+    (FunLike.evalLinearMap R (_ →₀ R) σ).comp
+      (relativeSingularChainCoordinates R ((K : Set X)ᶜ) n).toLinearMap
   change ev (∑ᶠ τ, term τ) = c.val σ.val
   rw [map_finsum _ hfinite]
   have hterm (τ : S.obj (op ⦋n⦌)) :
@@ -84,11 +85,13 @@ theorem locallyFiniteSingularChainRestriction_coordinates
         ((relativeSingularChainsProjection R ((K : Set X)ᶜ)).f n
           (S.ιChainComplex (R := singularCoefficient R) τ (ULift.up (c.val τ))))) σ = _
       rw [relativeSingularChainCoordinates_apply_generator]
-      simp [(hmeet τ).mp hm, Finsupp.single_apply, Subtype.ext_iff]
+      simp only [dite_eq_left ((hmeet τ).mp hm), Finsupp.single_apply, Subtype.ext_iff]
+      rw [eq_comm (a := σ.val)]
     · have hne : τ ≠ σ.val := by
         intro h
         exact hm (h ▸ (hmeet σ.val).mpr σ.property)
-      simp [term, hm, hne]
+      rw [ite_eq_right hne]
+      simp only [term, ite_eq_right hm, map_zero]
   simp_rw [hterm]
   rw [finsum_eq_single _ σ.val (fun τ hτ ↦ by simp [hτ])]
   simp

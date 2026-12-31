@@ -55,7 +55,7 @@ theorem integrable_noise_sq {β : PositiveReal} {n : ℕ+}
       d z.2 * z.1.val.val i (x - z.2)) := by
     have hp : Continuous (fun z : PolyModel β n.val × ℝ => z.1.val.val i) :=
       (continuous_apply i).comp
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst))
     exact (hdcont.comp continuous_snd).mul (hp.eval (continuous_const.sub continuous_snd))
   have hnm : Measurable (fun M : PolyModel β n.val => noiseε M φ ε i x) := by
     simp_rw [hnoise]

@@ -43,65 +43,44 @@ theorem exists_positive_shielded_ray_event_of_finite_block_condExp
     (K : ℝ)
     (hFiniteBlock : ∀ V : Finset Lattice, ∀ᵐ s ∂P,
         0 < (MeasureTheory.condExp (outsideSigma weights B V) P
-          (Set.indicator {s : Ω | ∀ z ∈ V, weights s z ≤ K}
-            (fun _ => (1 : ℝ)))) s)
+          (Set.indicator {s : Ω | ∀ z ∈ V, weights s z ≤ K} (fun _ => (1 : ℝ)))) s)
     (m ell M1 M2 : ℕ) (hm : 0 < m) (hmell : m < ell)
     (hM1 : 0 < M1) (hTop : ell < M2)
     (A : Set Ω) (hAMeas : MeasurableSet A) (hAPos : 0 < P A)
-    (hGeometry : ∀ s ∈ A,
-      (∀ r t : ℕ,
-        rightmostCocyclePath (fun x y => B x y s) 0 r ≠
+    (hGeometry : ∀ s ∈ A, (∀ r t : ℕ, rightmostCocyclePath (fun x y => B x y s) 0 r ≠
           rightmostCocyclePath (fun x y => B x y s) (0, (m : ℤ)) t) ∧
-      (∀ r t : ℕ,
-        rightmostCocyclePath (fun x y => B x y s) (0, (m : ℤ)) r ≠
+      (∀ r t : ℕ, rightmostCocyclePath (fun x y => B x y s) (0, (m : ℤ)) r ≠
           rightmostCocyclePath (fun x y => B x y s) (0, (ell : ℤ)) t) ∧
-      rightmostCocyclePath (fun x y => B x y s) 0 (M1 + M2) =
-        ((M1 : ℤ), (M2 : ℤ)) ∧
-      ∃ (a1 a2 H : ℤ) (nM nU nE : ℕ),
-        rightmostCocyclePath (fun x y => B x y s) (0, (m : ℤ)) nM =
+      rightmostCocyclePath (fun x y => B x y s) 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
+      ∃ (a1 a2 H : ℤ) (nM nU nE : ℕ), rightmostCocyclePath (fun x y => B x y s) (0, (m : ℤ)) nM =
           (a2, (M2 : ℤ)) ∧
-        rightmostCocyclePath (fun x y => B x y s) (0, (ell : ℤ)) nU =
-          (a1, (M2 : ℤ)) ∧
-        rightmostCocyclePath (fun x y => B x y s) (0, (ell : ℤ)) nE =
-          ((M1 : ℤ), H))
-    (hWeights : ∀ s ∈ A,
-      (∀ j : ℤ, 0 ≤ j → j < (ell : ℤ) → K ≤ weights s (0, j)) ∧
+        rightmostCocyclePath (fun x y => B x y s) (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+        rightmostCocyclePath (fun x y => B x y s) (0, (ell : ℤ)) nE = ((M1 : ℤ), H))
+    (hWeights : ∀ s ∈ A, (∀ j : ℤ, 0 ≤ j → j < (ell : ℤ) → K ≤ weights s (0, j)) ∧
       ((((M2 : ℤ) - (ell : ℤ) : ℤ) : ℝ) * K <
         ∑ j ∈ Finset.Ico (ell : ℤ) (M2 : ℤ), weights s (0, j)) ∧
       (∀ i : ℤ, 0 ≤ i → i ≤ (M1 : ℤ) → K ≤ weights s (i, (M2 : ℤ)))) :
-    let F : Finset Lattice :=
-      (Finset.Icc (1 : ℤ) ((M1 : ℤ) - 1)).product
+    let F : Finset Lattice := (Finset.Icc (1 : ℤ) ((M1 : ℤ) - 1)).product
         (Finset.Icc (1 : ℤ) ((M2 : ℤ) - 1))
-    ∃ V : Finset Lattice, ∃ D : Set Ω,
-      MeasurableSet D ∧ 0 < P D ∧
-      (∀ᵐ sNew ∂P, sNew ∈ D → ∃ sOld ∈ A,
-        isAdditive (fun x y => B x y sOld) ∧
+    ∃ V : Finset Lattice, ∃ D : Set Ω, MeasurableSet D ∧ 0 < P D ∧
+      (∀ᵐ sNew ∂P, sNew ∈ D → ∃ sOld ∈ A, isAdditive (fun x y => B x y sOld) ∧
         recoversEnvironment (weights sOld) (fun x y => B x y sOld) ∧
-        (∀ z : Lattice, z ∈ V ↔
-          z ∈ F ∧ 0 < z.1 ∧ z.2 < (M2 : ℤ) ∧
-          (∃ n : ℕ, (n : ℤ) = z.1 + z.2 ∧
+        (∀ z : Lattice, z ∈ V ↔ z ∈ F ∧ 0 < z.1 ∧ z.2 < (M2 : ℤ) ∧ (∃ n : ℕ, (n : ℤ) = z.1 + z.2 ∧
             (rightmostCocyclePath (fun x y => B x y sOld) 0 n).2 < z.2 ∧
-            (n < ell ∨ z.2 <
-              (rightmostCocyclePath (fun x y => B x y sOld)
+            (n < ell ∨ z.2 < (rightmostCocyclePath (fun x y => B x y sOld)
                 (0, (ell : ℤ)) (n - ell)).2)) ∧
           K < weights sOld z) ∧
         outsideWeightsAndCocycleIncrements weights B V sOld =
           outsideWeightsAndCocycleIncrements weights B V sNew) ∧
-      (∀ sNew ∈ D,
-        (∀ z ∈ V, weights sNew z ≤ K) ∧
-        isAdditive (fun x y => B x y sNew) ∧
+      (∀ sNew ∈ D, (∀ z ∈ V, weights sNew z ≤ K) ∧ isAdditive (fun x y => B x y sNew) ∧
         recoversEnvironment (weights sNew) (fun x y => B x y sNew) ∧
-        ∃ a2 : ℤ, 0 < a2 ∧ a2 < (M1 : ℤ) ∧
-          ∀ v : Lattice,
+        ∃ a2 : ℤ, 0 < a2 ∧ a2 < (M1 : ℤ) ∧ ∀ v : Lattice,
             v ∉ Set.Icc (0 : Lattice) ((M1 : ℤ), (M2 : ℤ)) →
-            (v.1 ≤ 0 ∨ v.2 ≤ 0) → ∀ N k : ℕ,
-              rightmostCocyclePath (fun x y => B x y sNew) v N ≠
-                rightmostCocyclePath (fun x y => B x y sNew)
-                  (a2, (M2 : ℤ)) k) := by
+            (v.1 ≤ 0 ∨ v.2 ≤ 0) → ∀ N k : ℕ, rightmostCocyclePath (fun x y => B x y sNew) v N ≠
+                rightmostCocyclePath (fun x y => B x y sNew) (a2, (M2 : ℤ)) k) := by
   classical
   dsimp only
-  let F : Finset Lattice :=
-    (Finset.Icc (1 : ℤ) ((M1 : ℤ) - 1)).product
+  let F : Finset Lattice := (Finset.Icc (1 : ℤ) ((M1 : ℤ) - 1)).product
       (Finset.Icc (1 : ℤ) ((M2 : ℤ) - 1))
   have hWeightCoordinate (z : Lattice) : Measurable (fun s => weights s z) :=
     (measurable_pi_apply z).comp hWeightsMeas
@@ -117,8 +96,7 @@ theorem exists_positive_shielded_ray_event_of_finite_block_condExp
       recoversEnvironment (weights s) (fun x y => B x y s)} := by
     simp only [recoversEnvironment, Set.ofPred_forall]
     exact MeasurableSet.iInter fun x =>
-      measurableSet_eq_fun
-        ((hBMeas x (x + (1, 0))).min (hBMeas x (x + (0, 1))))
+      measurableSet_eq_fun ((hBMeas x (x + (1, 0))).min (hBMeas x (x + (0, 1))))
         (hWeightCoordinate x)
   have hGMeas : MeasurableSet G := hAddMeas.inter hRecoverMeas
   have hGAE : ∀ᵐ s ∂P, s ∈ G := by
@@ -128,8 +106,7 @@ theorem exists_positive_shielded_ray_event_of_finite_block_condExp
     rw [Measure.measure_inter_eq_of_ae hGAE]
     exact hAPos
   -- The partition keeps the OLD high-site characteristic pointwise.
-  let characteristic (s : Ω) (z : Lattice) : Prop :=
-    z ∈ F ∧ 0 < z.1 ∧ z.2 < (M2 : ℤ) ∧
+  let characteristic (s : Ω) (z : Lattice) : Prop := z ∈ F ∧ 0 < z.1 ∧ z.2 < (M2 : ℤ) ∧
       (∃ n : ℕ, (n : ℤ) = z.1 + z.2 ∧
         (rightmostCocyclePath (fun x y => B x y s) 0 n).2 < z.2 ∧
         (n < ell ∨ z.2 <

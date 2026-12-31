@@ -38,7 +38,7 @@ local notation "E" => ParabolicSpace
 variable {κ : Kappa} (D : CanonicalData κ)
 
 private theorem gammaRec_iPsi_gt_one : 1 < homogeneity κ .iPsi := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity]; linarith
 
 variable (hT : ∀ f z, D.kernel.taylorConstant f z = CanonicalKernel.convolution D.kernel f z)

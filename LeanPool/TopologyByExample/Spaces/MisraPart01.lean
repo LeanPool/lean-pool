@@ -705,12 +705,18 @@ theorem Patch.disjoint {X ι : Type*} {t : ι → Bool → X} (P Q : Patch t)
     | inl x => exact fun hp hq ↦ disjoint_left.1 ho hp hq
     | inr p => exact fun hp hq ↦ disjoint_left.1 (hf p.1) hp hq
 
+/-- An apex lies in the selected apex tails exactly when its old point is selected. -/
+theorem apex_mem_iUnion_apexNhd {X ι : Type*} (t : ι → Bool → X) (U : Set X)
+    (δ : OmegaOne) (i : ι) (s : Bool) :
+    MisraE0.apex s ∈ (⋃ r, ⋃ (_ : t i r ∈ U), MisraE0.apexNhd r δ) ↔ t i s ∈ U := by
+  simp [MisraE0.apexNhd]
+
 /-- Extend an old subset by the selected apex tails in every copy. -/
 noncomputable def tailPatch {X ι : Type*} (t : ι → Bool → X) (U : Set X)
     (δ : OmegaOne) : Patch t where
   old := U
   fresh i := ⋃ s, ⋃ (_ : t i s ∈ U), MisraE0.apexNhd s δ
-  agrees i s := by simp [MisraE0.apexNhd]
+  agrees := apex_mem_iUnion_apexNhd t U δ
 
 /-- Open old subsets have open tail extensions. -/
 theorem isOpen_tailPatch {X ι : Type*} [TopologicalSpace X] (t : ι → Bool → X)
@@ -771,14 +777,19 @@ theorem isEmbedding_base {X ι : Type*} [TopologicalSpace X] (t : ι → Bool �
     IsEmbedding (base t) := ⟨isInducing_base t, base_injective t⟩
 
 open scoped Classical in
+/-- A subset of one copy that avoids both apices contains no apex of any copy. -/
+theorem apex_mem_ite_iff {X ι : Type*} (t : ι → Bool → X) (i : ι)
+    {U : Set MisraE0} (hU : ∀ s, MisraE0.apex s ∉ U) (j : ι) (s : Bool) :
+    MisraE0.apex s ∈ (if j = i then U else ∅) ↔ t j s ∈ (∅ : Set X) := by
+  by_cases hj : j = i <;> simp [hj, hU s]
+
+open scoped Classical in
 /-- A subset of one new copy, avoiding both attachment points. -/
 noncomputable def singlePatch {X ι : Type*} (t : ι → Bool → X) (i : ι)
     (U : Set MisraE0) (hU : ∀ s, MisraE0.apex s ∉ U) : Patch t where
   old := ∅
   fresh j := if j = i then U else ∅
-  agrees j s := by
-    classical
-    by_cases hj : j = i <;> simp [hj, hU s]
+  agrees := apex_mem_ite_iff t i hU
 
 /-- A clopen set in a copy that avoids both apices remains clopen after attachment. -/
 theorem isClopen_singlePatch {X ι : Type*} [TopologicalSpace X] (t : ι → Bool → X)

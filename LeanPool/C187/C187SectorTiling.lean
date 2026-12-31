@@ -87,7 +87,7 @@ noncomputable def relabelNonzero {f : Configuration N M → ℝ}
 theorem continuous_relabelNonzero {f : Configuration N M → ℝ}
     (hf : SeparatelyAntisymmetric f) (p : SpeciesPermutations N M) :
     Continuous (relabelNonzero hf p) :=
-  ((relabel p).continuous.comp continuous_subtype_val).subtype_mk _
+  ((relabel p).continuous.comp continuous_subtypeVal).subtype_mk _
 
 theorem relabelNonzero_one {f : Configuration N M → ℝ}
     (hf : SeparatelyAntisymmetric f) (x : {x : Configuration N M // f x ≠ 0}) :

@@ -90,7 +90,7 @@ theorem discounted_occupation_le {X : Type*} [MeasurableSpace X]
   have horigin (n : ℕ) :
       ENNReal.ofReal (Real.exp (-rate * (↑n * T))) = ((2 : ℝ≥0∞)⁻¹) ^ n := by
     rw [show -rate * (↑n * T) = (n : ℝ) * (-rate * T) by ring,
-      Real.exp_nat_mul, ENNReal.ofReal_pow (Real.exp_nonneg _), hbase]
+      Real.exp_natCast_mul, ENNReal.ofReal_pow (Real.exp_nonneg _), hbase]
   change (∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-rate * t)) * Q (t, x)) ≤ _
   rw [← hJ]
   refine (lintegral_iUnion_le J _).trans ?_

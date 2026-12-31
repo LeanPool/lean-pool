@@ -29,7 +29,7 @@ theorem brownianBridgePath_start :
     (s - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
     y + (s - s) / (t - s) * (x - y) = y
   have hz : (⟨s - s, sub_nonneg.mpr le_rfl⟩ : ℝ≥0) = 0 := by
-    apply Subtype.ext
+    apply NNReal.eq
     exact sub_self s
   rw [hz]
   change w (0 : ℝ≥0) -

@@ -61,7 +61,7 @@ theorem exists_indep_mod_Omega (η : Fin ℓ → E d0 d1) (s : E d0 d1 →ₗ[�
     rw [← hdim, ← hbspan, ← finrank_span_eq_card hli, Subtype.range_coe]
   let e : Fin (finrank ℚ Y' - finrank ℚ ↥(Y' ⊓ Ω)) ≃ b := (Fintype.equivFinOfCardEq hcard).symm
   have hpre : ∀ x : b, ∃ j, π (η j) = x := fun x => by
-    obtain ⟨j, hj⟩ := hbt x.2
+    obtain ⟨j, hj⟩ := hbt x.property
     exact ⟨j, hj⟩
   choose f hf using hpre
   refine ⟨fun k => f (e k), fun c hc => ?_⟩

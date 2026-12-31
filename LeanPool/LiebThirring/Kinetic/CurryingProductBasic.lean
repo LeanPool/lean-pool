@@ -62,10 +62,11 @@ theorem memLp_l2_slice_ae [SFinite ν] (f : α × β → E)
     rw [← lintegral_prod _ (hf.eNorm.pow_const 2).aemeasurable]
     simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two] using
       lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top
-        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hLp
+        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hLp.eLpNorm_lt_top
   filter_upwards [ae_lt_top hm hmass.ne] with x hx
   have hsm : AEStronglyMeasurable (fun y => f (x, y)) ν :=
     (hf.comp_measurable measurable_prodMk_left).aestronglyMeasurable
+  apply (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr
   apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) hsm).mpr
   simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two] using hx

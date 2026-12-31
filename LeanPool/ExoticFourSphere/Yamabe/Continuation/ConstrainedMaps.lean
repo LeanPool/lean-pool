@@ -178,17 +178,17 @@ def Loop.incl : Loop G →ₜ* BasedPath G where
 /-- The kernel of the path fibration homomorphism is the loop group. -/
 def Loop.equivKer : Loop G ≃ₜ* (BasedPath.endpoint (G := G)).ker where
   toFun f := ⟨Loop.incl f, f.apply_one⟩
-  invFun f := ⟨f.1.val, by
+  invFun f := ⟨f.val.val, by
     rintro _ (rfl | rfl)
-    · exact BasedMap.apply_basept f.1
-    · exact f.2⟩
+    · exact BasedMap.apply_basept f.val
+    · exact f.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
   continuous_toFun := Loop.incl.continuous.subtype_mk _
   continuous_invFun := RelativeMap.isEmbedding_val.continuous_iff.mpr
     (show Continuous ((RelativeMap.val : BasedPath G → _) ∘ Subtype.val)
-      from RelativeMap.isEmbedding_val.continuous.comp continuous_subtype_val)
+      from RelativeMap.isEmbedding_val.continuous.comp continuous_subtypeVal)
 
 theorem Loop.equivKer_apply (f : Loop G) : (Loop.equivKer f).val = Loop.incl f := rfl
 

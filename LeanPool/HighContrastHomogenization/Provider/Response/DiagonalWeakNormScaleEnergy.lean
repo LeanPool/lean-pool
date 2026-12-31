@@ -166,7 +166,7 @@ theorem blockAvsumL2_metricRoot_diagonalWeakState_le [NeZero d]
   let G : (Fin d → ℤ) → ℝ := fun w =>
     Book.Ch02.average (adaptedDomainAt hq k w) (fun x =>
       blockVecDot (F x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x)) (F x)))
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x)) (F x)))
   have hK0 : 0 ≤ K := diagonalWeakMetricFactor_nonneg m E
   have hB0 : 0 ≤ B := by
     exact add_nonneg zero_le_one (mul_nonneg (Real.sqrt_nonneg _)

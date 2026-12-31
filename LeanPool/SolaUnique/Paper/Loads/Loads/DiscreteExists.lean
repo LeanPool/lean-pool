@@ -76,7 +76,7 @@ private theorem discretized_density_energy {n : ℕ} (P : Problem)
     · exact hφ
   obtain ⟨M, hM⟩ := hΩb.isCompact_closure.bddAbove_image hφs.continuous.norm.continuousOn
   have hφi : σ.Integrable (fun x : ↥(P.carrier Ω) => φ x) :=
-    Integrable.of_bound (hφs.continuous.comp continuous_subtype_val).aestronglyMeasurable M
+    Integrable.of_bound (hφs.continuous.comp continuous_subtypeVal).aestronglyMeasurable M
       (ae_of_all _ fun x => hM (Set.mem_image_of_mem _ (hCcl x.property)))
   have memLp_restrict {E : Type} [NormedAddCommGroup E] {g : (Fin n → ℝ) → E}
       (hg : Continuous g) : MemLp g (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := by
@@ -106,7 +106,7 @@ private theorem discretized_density_energy {n : ℕ} (P : Problem)
         simpa only [one_mul] using (mul_le_mul_of_nonneg_right hL hI)
     _ = ∫ x in (Ω : Set (Fin n → ℝ)), ‖f x‖ * ‖φ x‖ := by
       have hfm : Measurable (fun x : ↥(P.carrier Ω) => ‖f x.val‖ₑ) :=
-        (hf.continuous.comp continuous_subtype_val).eNorm.measurable
+        (hf.continuous.comp continuous_subtypeVal).eNorm.measurable
       rw [hσvar, integral_withDensity_eq_integral_toReal_smul hfm
         (ae_of_all _ fun _ => eNorm_lt_top) (fun x => ‖φ x.val‖)]
       simp only [toReal_eNorm, smul_eq_mul]
@@ -149,7 +149,7 @@ theorem prop_loads.discrete_exists {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n
       | .neumann, lam, ℒ => IsNeumannBalanced Ω hΩb p lam ℒ
     let datum (h : ℝ) (hh : 0 < h) :=
       (volume.comap (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-        (fun x => (smoothMeasureDiscretization Ω hΩb h hh).1 P lam (x : Fin n → ℝ))
+        (fun x => (smoothMeasureDiscretization Ω hΩb h hh).val P lam (x : Fin n → ℝ))
     let Prescribed : SobolevSpace Ω p → Prop := match P, g with
       | .dirichlet, g => fun U => Submodule.Quotient.mk U = g
       | .neumann, _ => fun U => ∫ x in (Ω : Set (Fin n → ℝ)), U.value x = 0

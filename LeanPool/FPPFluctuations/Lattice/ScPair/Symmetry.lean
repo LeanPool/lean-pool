@@ -109,8 +109,8 @@ private theorem scPair_point_vtx (a b : ℤ) : point (vtx a b) = pt2 a b := by
 
 /-- The deterministic center agrees before and after the signed coordinate swap. -/
 theorem scPair_center_swap (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (s : ℕ) (k : ℤ) (hs : 1 ≤ s) (hk : 1 ≤ k.natAbs) :
     (s : ℝ) * slopeCost μ ((k : ℝ) / s) =
       (k.natAbs : ℝ) * slopeCost μ ((s : ℝ) / k.natAbs) := by
@@ -122,8 +122,8 @@ theorem scPair_center_swap (μ : PtNorm 1)
   · rw [abs_of_nonneg h]
   · rw [abs_of_nonpos h]
     calc
-      μ.1 (pt2 (k : ℝ) s) = μ.1 (pt2 s (k : ℝ)) := hswap _ _
-      _ = μ.1 (pt2 s (-(k : ℝ))) := hrefl _ _
-      _ = μ.1 (pt2 (-(k : ℝ)) s) := hswap _ _
+      μ.val (pt2 (k : ℝ) s) = μ.val (pt2 s (k : ℝ)) := hswap _ _
+      _ = μ.val (pt2 s (-(k : ℝ))) := hrefl _ _
+      _ = μ.val (pt2 (-(k : ℝ)) s) := hswap _ _
 
 end FPPLattice

@@ -87,8 +87,8 @@ theorem IsArmTo.exists_arw (h : IsArmTo A a b) : ∃ f : Cl a b, Arw A f := by
   rcases h with ⟨rfl, rfl⟩ | h
   · exact ⟨Cl.rf a, arw_refl rfl⟩
   · obtain ⟨g, g0, g1⟩ := h
-    have hg : Continuous fun t : I => (g t).1 := by fun_prop
-    exact ⟨Cl.mk ⟨⟨fun t => (g t).1, hg⟩, g0, g1⟩, _, fun u => (g u).2, rfl⟩
+    have hg : Continuous fun t : I => (g t).val := by fun_prop
+    exact ⟨Cl.mk ⟨⟨fun t => (g t).val, hg⟩, g0, g1⟩, _, fun u => (g u).property, rfl⟩
 
 theorem IsArmTo.isSimplyConnected (h : IsArmTo A a b) : IsSimplyConnectedSet A := by
   rcases h with ⟨-, rfl⟩ | ⟨f, -, -⟩
@@ -147,7 +147,7 @@ theorem arc_cut {e : I → T} (he : IsArcMap e) (t : I) :
     ext y
     constructor
     · rintro ⟨s, hs, rfl⟩
-      exact ⟨s, ⟨s.2.1, hs⟩, extI_coe e s⟩
+      exact ⟨s, ⟨s.property.1, hs⟩, extI_coe e s⟩
     · rintro ⟨s, hs, rfl⟩
       exact ⟨⟨s, hs.1, hs.2.trans h1'.le⟩, hs.2, (extI_of_mem e _).symm⟩
   have r2 : e '' Ici t = range (pieceA e t 1) := by
@@ -155,7 +155,7 @@ theorem arc_cut {e : I → T} (he : IsArcMap e) (t : I) :
     ext y
     constructor
     · rintro ⟨s, hs, rfl⟩
-      exact ⟨s, ⟨hs, s.2.2⟩, extI_coe e s⟩
+      exact ⟨s, ⟨hs, s.property.2⟩, extI_coe e s⟩
     · rintro ⟨s, hs, rfl⟩
       exact ⟨⟨s, h0'.le.trans hs.1, hs.2⟩, hs.1, (extI_of_mem e _).symm⟩
   refine ⟨Or.inr ?_, Or.inr ?_⟩

@@ -136,8 +136,8 @@ theorem theorem_7_2_push_away_of_notMem (hS : IsClosedSurface S)
   obtain ⟨L, a, b, hL, hLF, hvL, hLC, _, _, _⟩ :=
     exists_small_boundary_line hΔ.isOArc_discBd hv hCc hvn
   obtain ⟨e, hea, heb⟩ := hL
-  have haL : a ∈ L := hea ▸ (e 0).2
-  have hbL : b ∈ L := heb ▸ (e 1).2
+  have haL : a ∈ L := hea ▸ (e 0).property
+  have hbL : b ∈ L := heb ▸ (e 1).property
   let Y := G ∪ {a, b}
   have hYc : IsClosed Y := hG.union ((finite_singleton b).insert a).isClosed
   have hYD : Y ∩ Δ ⊆ L := by

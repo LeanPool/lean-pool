@@ -190,7 +190,7 @@ theorem bandCutoff_eq_zero {l r d t : ℝ} (hd : 0 < d) (ht : t ∈ gapExterior 
 def bandSymbol (B : H →L[ℂ] H) (l r d : ℝ) : C(spectrum ℂ B, ℝ) :=
   ⟨fun w => bandCutoff l r d (TauCeti.BorelCalculus.reCoord w),
     (continuous_bandCutoff l r d).comp
-      (Complex.continuous_re.comp continuous_subtype_val)⟩
+      (Complex.continuous_re.comp continuous_subtypeVal)⟩
 
 omit [CompleteSpace H] in
 /-- Evaluating the band symbol is evaluating the cutoff at the real part. -/
@@ -274,9 +274,9 @@ theorem re_inner_le_of_mem_centralBandSubspace
     ⟨fun w => (r - TauCeti.BorelCalculus.reCoord w) *
         bandCutoff l r d (TauCeti.BorelCalculus.reCoord w),
       ((continuous_const.sub
-        (Complex.continuous_re.comp continuous_subtype_val)).mul
+        (Complex.continuous_re.comp continuous_subtypeVal)).mul
         ((continuous_bandCutoff l r d).comp
-          (Complex.continuous_re.comp continuous_subtype_val)))⟩ with hgdef
+          (Complex.continuous_re.comp continuous_subtypeVal)))⟩ with hgdef
   have hgnonneg : ∀ w : spectrum ℂ B, 0 ≤ g w := by
     intro w
     have hmem := hgap (reCoord_mem_realSpectrum B hB w)
@@ -302,7 +302,7 @@ theorem re_inner_le_of_mem_centralBandSubspace
         (r - TauCeti.BorelCalculus.reCoord v) *
           bandCutoff l r d (TauCeti.BorelCalculus.reCoord v) := fun _ => rfl
     simp only [TauCeti.BorelCalculus.ofRealLM_apply, hgapp,
-      ContinuousMap.sub_apply, ContinuousMap.smul_apply, ContinuousMap.mul_apply,
+      _root_.sub_apply, _root_.smul_apply, _root_.mul_apply,
       ContinuousMap.restrict_apply, ContinuousMap.id_apply, smul_eq_mul,
       bandSymbol_apply]
     rw [← hre]
@@ -340,10 +340,10 @@ theorem le_re_inner_of_mem_centralBandSubspace
   set g : C(spectrum ℂ B, ℝ) :=
     ⟨fun w => (TauCeti.BorelCalculus.reCoord w - l) *
         bandCutoff l r d (TauCeti.BorelCalculus.reCoord w),
-      (((Complex.continuous_re.comp continuous_subtype_val).sub
+      (((Complex.continuous_re.comp continuous_subtypeVal).sub
         continuous_const).mul
         ((continuous_bandCutoff l r d).comp
-          (Complex.continuous_re.comp continuous_subtype_val)))⟩ with hgdef
+          (Complex.continuous_re.comp continuous_subtypeVal)))⟩ with hgdef
   have hgnonneg : ∀ w : spectrum ℂ B, 0 ≤ g w := by
     intro w
     have hmem := hgap (reCoord_mem_realSpectrum B hB w)
@@ -369,7 +369,7 @@ theorem le_re_inner_of_mem_centralBandSubspace
         (TauCeti.BorelCalculus.reCoord v - l) *
           bandCutoff l r d (TauCeti.BorelCalculus.reCoord v) := fun _ => rfl
     simp only [TauCeti.BorelCalculus.ofRealLM_apply, hgapp,
-      ContinuousMap.sub_apply, ContinuousMap.smul_apply, ContinuousMap.mul_apply,
+      _root_.sub_apply, _root_.smul_apply, _root_.mul_apply,
       ContinuousMap.restrict_apply, ContinuousMap.id_apply, smul_eq_mul,
       bandSymbol_apply]
     rw [← hre]
@@ -435,11 +435,11 @@ theorem norm_shiftedOperator_ge_of_mem_centralBandSubspace_orthogonal
   set g : C(spectrum ℂ B, ℝ) :=
     ⟨fun w => ((TauCeti.BorelCalculus.reCoord w - c) ^ 2 - K ^ 2) *
         (1 - bandCutoff l r d (TauCeti.BorelCalculus.reCoord w)),
-      ((((Complex.continuous_re.comp continuous_subtype_val).sub
+      ((((Complex.continuous_re.comp continuous_subtypeVal).sub
           continuous_const).pow 2).sub continuous_const).mul
         (continuous_const.sub
           ((continuous_bandCutoff l r d).comp
-            (Complex.continuous_re.comp continuous_subtype_val)))⟩ with hgdef
+            (Complex.continuous_re.comp continuous_subtypeVal)))⟩ with hgdef
   have hgnonneg : ∀ w : spectrum ℂ B, 0 ≤ g w := by
     intro w
     have hmem := hgap (reCoord_mem_realSpectrum B hB w)
@@ -471,8 +471,8 @@ theorem norm_shiftedOperator_ge_of_mem_centralBandSubspace_orthogonal
         ((TauCeti.BorelCalculus.reCoord v - c) ^ 2 - K ^ 2) *
           (1 - bandCutoff l r d (TauCeti.BorelCalculus.reCoord v)) := fun _ => rfl
     simp only [TauCeti.BorelCalculus.ofRealLM_apply, hgapp,
-      ContinuousMap.sub_apply, ContinuousMap.smul_apply, ContinuousMap.mul_apply,
-      ContinuousMap.one_apply, ContinuousMap.restrict_apply,
+      _root_.sub_apply, _root_.smul_apply, _root_.mul_apply,
+      _root_.one_apply, ContinuousMap.restrict_apply,
       ContinuousMap.id_apply, smul_eq_mul, bandSymbol_apply]
     rw [← hre]
     push_cast

@@ -188,16 +188,16 @@ end Jets
 
 /-- A sum over a subtype splits along a filter when the other terms vanish. -/
 theorem sum_subtype_filter_eq {M : Type*} [AddCommMonoid M] (s : Finset ℕ) (p : ℕ → Prop)
-    [DecidablePred p] (f : ↥s → M) (hf : ∀ d : ↥s, ¬ p d.1 → f d = 0) :
-    ∑ d : ↥s, f d = ∑ d : ↥(s.filter p), f ⟨d.1, (Finset.mem_filter.mp d.2).1⟩ := by
+    [DecidablePred p] (f : ↥s → M) (hf : ∀ d : ↥s, ¬ p d.val → f d = 0) :
+    ∑ d : ↥s, f d = ∑ d : ↥(s.filter p), f ⟨d.val, (Finset.mem_filter.mp d.property).1⟩ := by
   classical
-  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun d : ↥s => p d.1),
-    Finset.sum_eq_zero (s := Finset.univ.filter (fun d : ↥s => ¬ p d.1))
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun d : ↥s => p d.val),
+    Finset.sum_eq_zero (s := Finset.univ.filter (fun d : ↥s => ¬ p d.val))
       (fun d hd => hf d (Finset.mem_filter.mp hd).2), add_zero]
-  exact Finset.sum_bij' (fun d hd => ⟨d.1, Finset.mem_filter.mpr ⟨d.2, (Finset.mem_filter.mp
-    hd).2⟩⟩)
-    (fun d _ => ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) (fun _ _ => Finset.mem_univ _)
-    (fun d _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp d.2).2⟩)
+  exact Finset.sum_bij'
+    (fun d hd => ⟨d.val, Finset.mem_filter.mpr ⟨d.property, (Finset.mem_filter.mp hd).2⟩⟩)
+    (fun d _ => ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) (fun _ _ => Finset.mem_univ _)
+    (fun d _ => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp d.property).2⟩)
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
 
 end AVRegularity.EntryTerminal.Ingredients

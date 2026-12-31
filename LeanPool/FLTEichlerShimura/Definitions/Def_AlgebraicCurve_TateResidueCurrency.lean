@@ -233,7 +233,7 @@ def KwHgfV352CompletionTraceSum : Prop :=
   ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
     (v : Place K E) (g : F),
     algebraMap E v.adicCompletion (Algebra.trace E F g)
-      = ∑ w' ∈ (v.fiber F).attach, kwHgfV352CompletionTraceAt v w'.1 w'.2 g
+      = ∑ w' ∈ (v.fiber F).attach, kwHgfV352CompletionTraceAt v w'.val w'.property g
 
 /-- For each upstairs residue-data family and nonzero differential, there is a downstairs family
 making the fiberwise residue sum equal the residue of the trace. -/

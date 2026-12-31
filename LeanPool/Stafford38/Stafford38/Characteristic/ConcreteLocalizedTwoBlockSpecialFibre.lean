@@ -142,9 +142,9 @@ theorem concreteLocalizedTwoBlockSpecialFibreHom_mk
 theorem concreteLocalizedTwoBlockSpecialFibreHom_injective (q : ℕ) :
     Function.Injective (concreteLocalizedTwoBlockSpecialFibreHom k I S q) := by
   intro x y hxy
-  induction x using Quotient.inductionOn' with
+  induction x using Quotient.inductionOn with
   | _ a =>
-    induction y using Quotient.inductionOn' with
+    induction y using Quotient.inductionOn with
     | _ b =>
       apply Quotient.sound'
       apply (concreteLocalizedTwoBlockParameterIdeal k I S q).rel_iff a b |>.2

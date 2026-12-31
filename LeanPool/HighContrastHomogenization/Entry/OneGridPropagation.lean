@@ -55,98 +55,47 @@ Assembled from the eight conjunct proofs by taking one `Csrc` and one `C` above 
 The proposition's own `C` is a single `C(d,γ)`; the printed proof's "`C` may change from line to
 line" is realized by the per-conjunct existentials, never by a constant that sees the law, the
 geometry, `h`, `L` or `j_*`. -/
-theorem fixed_geometry_one_grid_propagation_full
-    (d : ℕ) (hd : 2 ≤ d)
-    (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
-        (S : CoeffSpace d → ℝ),
-        IsProbabilityMeasure P →
-        IsStationaryLaw P →
-        IsUnitRangeLaw P →
-        CoarseEllipticityDagger P γ E Ψ K S →
-        ∀ (h : ℕ), 2 * bigQ d γ ≤ h →
-          ∀ L : ℤ, 1 ≤ L →
-            ∀ (jStar : ℕ), 2 * d ≤ 3 ^ jStar →
-              ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
-              ∀ (metric : Mat d), metric.PosDef →
-                ∀ n m : ℤ, (jStar : ℤ) ≤ n → n ≤ m →
-                  history P γ (Geometry.explicitRoundedGrid jStar metric) jStar m ≤
-                      C * profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m ∧
-                    (n + (h : ℤ) ≤ m →
-                      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + (h :
-                        ℤ)) ≤
-                        1 / 8 *
-                            Real.exp ((bigQ d γ : ℝ) *
-                              synchCharge P (Geometry.explicitRoundedGrid jStar metric)
-                                (h : ℤ) m) *
-                            profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                          C *
-                            (Real.exp ((bigQ d γ : ℝ) *
-                                synchCharge P (Geometry.explicitRoundedGrid jStar metric)
-                                  (h : ℤ) m) - 1)) ∧
-                    (n + (h : ℤ) ≤ m →
-                      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m ≤ 1 →
-                        profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + L) ≤
-                          C * (L : ℝ) *
-                            (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                              Real.exp ((bigQ d γ : ℝ) *
-                                detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m
-                                  + L)) - 1)) ∧
-                    (m = n →
-                      history P γ (Geometry.explicitRoundedGrid jStar metric) jStar n ≤ 1 →
-                        profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (n + L) ≤
-                          C * (L : ℝ) *
-                            (history P γ (Geometry.explicitRoundedGrid jStar metric) jStar n +
-                              Real.exp ((bigQ d γ : ℝ) *
-                                detIncrement P (Geometry.explicitRoundedGrid jStar metric) n (n
-                                  + L)) - 1)) ∧
-                    fluctuationHistory P γ (Geometry.explicitRoundedGrid jStar metric) jStar m +
-                          meanHistory P γ (Geometry.explicitRoundedGrid jStar metric) (jStar :
-                            ℤ) m +
-                          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m ≤
-                        C * (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar
-                            m) ∧
-                    (n + (h : ℤ) ≤ m →
-                      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + (h :
-                        ℤ)) +
-                          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar
-                            (m + (h : ℤ)) ≤
-                        1 / 8 *
-                            Real.exp ((bigQ d γ : ℝ) *
-                              synchCharge P (Geometry.explicitRoundedGrid jStar metric)
-                                (h : ℤ) m) *
-                            (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                              determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric)
-                                jStar m) +
-                          C *
-                            (Real.exp ((bigQ d γ : ℝ) *
-                                synchCharge P (Geometry.explicitRoundedGrid jStar metric)
-                                  (h : ℤ) m) - 1)) ∧
-                    (∀ m₀ : ℤ, (jStar : ℤ) + (h : ℤ) ≤ m₀ →
-                      ∀ Ksteps : ℕ, 1 ≤ Ksteps →
-                        ∑ k ∈ Finset.range Ksteps,
-                            synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ)
-                              (m₀ + (k : ℤ) * (h : ℤ)) ≤
-                          (h : ℝ) *
-                            detIncrement P (Geometry.explicitRoundedGrid jStar metric)
-                              (m₀ + 1 - (h : ℤ)) (m₀ + (Ksteps : ℤ) * (h : ℤ))) ∧
-                    ((m = n ∨ n + (h : ℤ) ≤ m) →
-                      profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar
-                            m ≤ 1 →
-                        profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + L) +
-                            determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric)
-                              jStar (m + L) ≤
-                          C * (L : ℝ) *
-                            (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                              determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric)
-                                jStar m +
-                              Real.exp ((bigQ d γ : ℝ) *
-                                detIncrement P (Geometry.explicitRoundedGrid jStar metric) m
-                                  (m + L)) - 1)) := by
+theorem fixed_geometry_one_grid_propagation_full (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0
+    : ℝ) 1) : ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (CoeffSpace d)) (E : BlockMat
+    d) (Ψ : ℝ → ℝ) (K : ℝ) (S : CoeffSpace d → ℝ), IsProbabilityMeasure P → IsStationaryLaw P →
+    IsUnitRangeLaw P → CoarseEllipticityDagger P γ E Ψ K S → ∀ (h : ℕ), 2 * bigQ d γ ≤ h → ∀ L :
+    ℤ, 1 ≤ L → ∀ (jStar : ℕ), 2 * d ≤ 3 ^ jStar → ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) → ∀
+    (metric : Mat d), metric.PosDef → ∀ n m : ℤ, (jStar : ℤ) ≤ n → n ≤ m → history P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m ≤ C * profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m ∧ (n + (h : ℤ) ≤ m → profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n (m + (h : ℤ)) ≤ 1 / 8 * Real.exp ((bigQ d
+    γ : ℝ) * synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) * profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + C * (Real.exp ((bigQ d γ : ℝ) *
+    synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1)) ∧ (n + (h : ℤ) ≤ m
+    → profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m ≤ 1 → profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n (m + L) ≤ C * (L : ℝ) * (profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + Real.exp ((bigQ d γ : ℝ) *
+    detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + L)) - 1)) ∧ (m = n → history
+    P γ (Geometry.explicitRoundedGrid jStar metric) jStar n ≤ 1 → profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n (n + L) ≤ C * (L : ℝ) * (history P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n + Real.exp ((bigQ d γ : ℝ) * detIncrement
+    P (Geometry.explicitRoundedGrid jStar metric) n (n + L)) - 1)) ∧ fluctuationHistory P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m + meanHistory P γ
+    (Geometry.explicitRoundedGrid jStar metric) (jStar : ℤ) m + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m ≤ C * (profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m) ∧ (n + (h : ℤ) ≤ m → profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n (m + (h : ℤ)) + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar (m + (h : ℤ)) ≤ 1 / 8 * Real.exp ((bigQ d γ
+    : ℝ) * synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) * (profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m) + C * (Real.exp ((bigQ d γ : ℝ) *
+    synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1)) ∧ (∀ m₀ : ℤ, (jStar
+    : ℤ) + (h : ℤ) ≤ m₀ → ∀ Ksteps : ℕ, 1 ≤ Ksteps → ∑ k ∈ Finset.range Ksteps, synchCharge P
+    (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) (m₀ + (k : ℤ) * (h : ℤ)) ≤ (h : ℝ) *
+    detIncrement P (Geometry.explicitRoundedGrid jStar metric) (m₀ + 1 - (h : ℤ)) (m₀ + (Ksteps :
+    ℤ) * (h : ℤ))) ∧ ((m = n ∨ n + (h : ℤ) ≤ m) → profile P γ (Geometry.explicitRoundedGrid jStar
+    metric) jStar n m + determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m ≤
+    1 → profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + L) + determinantDrift
+    P γ (Geometry.explicitRoundedGrid jStar metric) jStar (m + L) ≤ C * (L : ℝ) * (profile P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar n m + determinantDrift P γ
+    (Geometry.explicitRoundedGrid jStar metric) jStar m + Real.exp ((bigQ d γ : ℝ) * detIncrement
+    P (Geometry.explicitRoundedGrid jStar metric) m (m + L)) - 1)) := by
   obtain ⟨C1, hC1, hhist⟩ := Multiscale.history_le_profile d hd γ hγ
   obtain ⟨Csrc2, hCs2, C2, hC2, hcontr⟩ := Multiscale.profile_contraction d hd γ hγ
   obtain ⟨Csrc3, hCs3, C3, hC3, hfix⟩ := Multiscale.profile_fixed_span d hd γ hγ
@@ -160,8 +109,7 @@ theorem fixed_geometry_one_grid_propagation_full
     by linarith only [hC1, hC2, hC3, hC4, hC5, hC6, hC8], ?_⟩
   intro P E Ψ K S hP hstat hunit hdag h hh L hL jStar hjStar hsrc metric hmetric n m hn hnm
   let := hP
-  have hlogb : 0 ≤ Real.logb 3 (2 * K) :=
-    Real.logb_nonneg (by norm_num : (1 : ℝ) < 3)
+  have hlogb : 0 ≤ Real.logb 3 (2 * K) := Real.logb_nonneg (by norm_num : (1 : ℝ) < 3)
       (by linarith only [hdag.one_lt_growthWitness] : (1 : ℝ) ≤ 2 * K)
   have hmono : ∀ c : ℝ, c ≤ max Csrc2 (max Csrc3 (max Csrc4 (max Csrc6 Csrc8))) →
       ⌈c * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) := fun c hc =>
@@ -227,16 +175,14 @@ theorem fixed_geometry_one_grid_propagation_full
     linarith only [this]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hA := hhist P E Ψ K S hP hstat hunit hdag jStar hjStar metric hmetric n m hn hnm
-    have hB : 0 ≤ (C2 + C3 + C4 + C5 + C6 + C8) *
-        profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m :=
-      mul_nonneg (by linarith only [hC2, hC3, hC4, hC5, hC6, hC8]) hp0
+    have hB : 0 ≤ (C2 + C3 + C4 + C5 + C6 + C8) * profile P γ (Geometry.explicitRoundedGrid jStar
+      metric) jStar n m := mul_nonneg (by linarith only [hC2, hC3, hC4, hC5, hC6, hC8]) hp0
     linarith only [hA, hB]
   · intro hnhm
     have hA := hcontr P E Ψ K S hP hstat hunit hdag h hh jStar hjStar hsrc2 metric hmetric
       n m hn hnhm
-    have hsyncle := Multiscale.logDetLoss_le_synchronizedLogDetLoss d hd γ hγ P E Ψ K S
-      hP hstat hunit hdag h hh1 jStar hjStar metric hmetric m (m + (h : ℤ))
-      (by omega) (by omega) le_rfl
+    have hsyncle := Multiscale.logDetLoss_le_synchronizedLogDetLoss d hd γ hγ P E Ψ K S hP hstat
+      hunit hdag h hh1 jStar hjStar metric hmetric m (m + (h : ℤ)) (by omega) (by omega) le_rfl
     rw [add_sub_cancel_right] at hsyncle
     have hlog0 : 0 ≤ detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + (h : ℤ)) :=
       Annealed.logDetLoss_nonneg d hd P γ E Ψ K S hstat hdag jStar hjStar metric hmetric
@@ -247,44 +193,39 @@ theorem fixed_geometry_one_grid_propagation_full
         synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1 := by
       have := Real.one_le_exp (mul_nonneg hQ0 hDhat0)
       linarith only [this]
-    have hB : 0 ≤ (C1 + C3 + C4 + C5 + C6 + C8) *
-        (Real.exp ((bigQ d γ : ℝ) *
+    have hB : 0 ≤ (C1 + C3 + C4 + C5 + C6 + C8) * (Real.exp ((bigQ d γ : ℝ) *
           synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1) :=
       mul_nonneg (by linarith only [hC1, hC3, hC4, hC5, hC6, hC8]) hexph
     linarith only [hA, hB]
   · intro hnhm hple
     have hA := hfix P E Ψ K S hP hstat hunit hdag h hh L hL jStar hjStar hsrc3 metric hmetric
       n m hn hnhm hple
-    have hB : 0 ≤ (C1 + C2 + C4 + C5 + C6 + C8) * (L : ℝ) *
-        (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-          Real.exp ((bigQ d γ : ℝ) *
-            detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + L)) - 1) :=
-      mul_nonneg (mul_nonneg (by linarith only [hC1, hC2, hC4, hC5, hC6, hC8]) hL0)
-        (by linarith only [hp0, hexpmL])
+    have hB : 0 ≤ (C1 + C2 + C4 + C5 + C6 + C8) * (L : ℝ) * (profile P γ
+      (Geometry.explicitRoundedGrid jStar metric) jStar n m + Real.exp ((bigQ d γ : ℝ) *
+      detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + L)) - 1) := mul_nonneg
+      (mul_nonneg (by linarith only [hC1, hC2, hC4, hC5, hC6, hC8]) hL0) (by linarith only [hp0,
+      hexpmL])
     linarith only [hA, hB]
   · intro _hmn hhle
     have hA := hstart P E Ψ K S hP hstat hunit hdag L hL jStar hjStar hsrc4 metric hmetric
       n hn hhle
-    have hB : 0 ≤ (C1 + C2 + C3 + C5 + C6 + C8) * (L : ℝ) *
-        (history P γ (Geometry.explicitRoundedGrid jStar metric) jStar n +
-          Real.exp ((bigQ d γ : ℝ) *
-            detIncrement P (Geometry.explicitRoundedGrid jStar metric) n (n + L)) - 1) :=
-      mul_nonneg (mul_nonneg (by linarith only [hC1, hC2, hC3, hC5, hC6, hC8]) hL0)
-        (by linarith only [hH0, hexpnL])
+    have hB : 0 ≤ (C1 + C2 + C3 + C5 + C6 + C8) * (L : ℝ) * (history P γ
+      (Geometry.explicitRoundedGrid jStar metric) jStar n + Real.exp ((bigQ d γ : ℝ) *
+      detIncrement P (Geometry.explicitRoundedGrid jStar metric) n (n + L)) - 1) := mul_nonneg
+      (mul_nonneg (by linarith only [hC1, hC2, hC3, hC5, hC6, hC8]) hL0) (by linarith only [hH0,
+      hexpnL])
     linarith only [hA, hB]
   · have hA := hcarry P E Ψ K S hP hstat hunit hdag jStar hjStar metric hmetric n m hn hnm
     have hB : 0 ≤ (C1 + C2 + C3 + C4 + C6 + C8) *
         (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
           determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m) :=
-      mul_nonneg (by linarith only [hC1, hC2, hC3, hC4, hC6, hC8])
-        (by linarith only [hp0, hD0])
+      mul_nonneg (by linarith only [hC1, hC2, hC3, hC4, hC6, hC8]) (by linarith only [hp0, hD0])
     linarith only [hA, hB]
   · intro hnhm
     have hA := hsync P E Ψ K S hP hstat hunit hdag h hh jStar hjStar hsrc6 metric hmetric
       n m hn hnhm
-    have hsyncle := Multiscale.logDetLoss_le_synchronizedLogDetLoss d hd γ hγ P E Ψ K S
-      hP hstat hunit hdag h hh1 jStar hjStar metric hmetric m (m + (h : ℤ))
-      (by omega) (by omega) le_rfl
+    have hsyncle := Multiscale.logDetLoss_le_synchronizedLogDetLoss d hd γ hγ P E Ψ K S hP hstat
+      hunit hdag h hh1 jStar hjStar metric hmetric m (m + (h : ℤ)) (by omega) (by omega) le_rfl
     rw [add_sub_cancel_right] at hsyncle
     have hlog0 : 0 ≤ detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + (h : ℤ)) :=
       Annealed.logDetLoss_nonneg d hd P γ E Ψ K S hstat hdag jStar hjStar metric hmetric
@@ -295,8 +236,7 @@ theorem fixed_geometry_one_grid_propagation_full
         synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1 := by
       have := Real.one_le_exp (mul_nonneg hQ0 hDhat0)
       linarith only [this]
-    have hB : 0 ≤ (C1 + C2 + C3 + C4 + C5 + C8) *
-        (Real.exp ((bigQ d γ : ℝ) *
+    have hB : 0 ≤ (C1 + C2 + C3 + C4 + C5 + C8) * (Real.exp ((bigQ d γ : ℝ) *
           synchCharge P (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1) :=
       mul_nonneg (by linarith only [hC1, hC2, hC3, hC4, hC5, hC8]) hexph
     linarith only [hA, hB]
@@ -304,13 +244,12 @@ theorem fixed_geometry_one_grid_propagation_full
   · intro hcase hle1
     have hA := hspan P E Ψ K S hP hstat hunit hdag h hh L hL jStar hjStar hsrc8 metric hmetric
       n m hn hnm hcase hle1
-    have hB : 0 ≤ (C1 + C2 + C3 + C4 + C5 + C6) * (L : ℝ) *
-        (profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-          determinantDrift P γ (Geometry.explicitRoundedGrid jStar metric) jStar m +
-          Real.exp ((bigQ d γ : ℝ) *
-            detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + L)) - 1) :=
-      mul_nonneg (mul_nonneg (by linarith only [hC1, hC2, hC3, hC4, hC5, hC6]) hL0)
-        (by linarith only [hp0, hD0, hexpmL])
+    have hB : 0 ≤ (C1 + C2 + C3 + C4 + C5 + C6) * (L : ℝ) * (profile P γ
+      (Geometry.explicitRoundedGrid jStar metric) jStar n m + determinantDrift P γ
+      (Geometry.explicitRoundedGrid jStar metric) jStar m + Real.exp ((bigQ d γ : ℝ) *
+      detIncrement P (Geometry.explicitRoundedGrid jStar metric) m (m + L)) - 1) := mul_nonneg
+      (mul_nonneg (by linarith only [hC1, hC2, hC3, hC4, hC5, hC6]) hL0) (by linarith only [hp0,
+      hD0, hexpmL])
     linarith only [hA, hB]
 
 /-- **The statement proved for `p.fixed.geometry.one.grid.propagation`**: the four printed

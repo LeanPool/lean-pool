@@ -263,35 +263,35 @@ private theorem shellW1InfGradNorm_sum_le_of_mem_largeScaleEventBase
     {M : ABKModel d} {n : ℤ} {theta : ℝ} {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ largeScaleEventBase M n theta) (htheta : 0 ≤ theta)
     (s : Finset ℤ) (hs : ∀ k ∈ s, n ≤ k) :
-    ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n (omega.1 k)
+    ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n (omega.val k)
       ≤ theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ)) := by
   classical
   have hwpos : (0 : ℝ) < Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) :=
     Real.rpow_pos_of_pos (by norm_num) _
   have hmem' : ∑' k : {k : ℤ // n ≤ k},
       ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-        Section4.Support.shellW1InfGradNorm n (omega.1 k.1)) ≤ ENNReal.ofReal theta := hmem
+        Section4.Support.shellW1InfGradNorm n (omega.val k.val)) ≤ ENNReal.ofReal theta := hmem
   have hsub := sum_le_tsum (f := fun k : {k : ℤ // n ≤ k} =>
       ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-        Section4.Support.shellW1InfGradNorm n (omega.1 k.1)))
+        Section4.Support.shellW1InfGradNorm n (omega.val k.val)))
     (s.subtype (fun k => n ≤ k))
   have hfil : ∑ i ∈ s.subtype (fun k => n ≤ k),
         ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-          Section4.Support.shellW1InfGradNorm n (omega.1 i.1))
+          Section4.Support.shellW1InfGradNorm n (omega.val i.val))
       = ∑ k ∈ s, ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-          Section4.Support.shellW1InfGradNorm n (omega.1 k)) := by
+          Section4.Support.shellW1InfGradNorm n (omega.val k)) := by
     rw [Finset.sum_subtype_eq_sum_filter
         (fun k : ℤ => ENNReal.ofReal (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-          Section4.Support.shellW1InfGradNorm n (omega.1 k))),
+          Section4.Support.shellW1InfGradNorm n (omega.val k))),
       Finset.filter_true_of_mem hs]
   have hle : ENNReal.ofReal (∑ k ∈ s, Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) *
-        Section4.Support.shellW1InfGradNorm n (omega.1 k)) ≤ ENNReal.ofReal theta := by
+        Section4.Support.shellW1InfGradNorm n (omega.val k)) ≤ ENNReal.ofReal theta := by
     rw [ENNReal.ofReal_sum_of_nonneg fun i _ =>
       mul_nonneg hwpos.le (Section4.Support.shellW1InfGradNorm_nonneg n _), ← hfil]
     exact hsub.trans hmem'
   have hreal := (ENNReal.ofReal_le_ofReal_iff htheta).1 hle
   rw [← Finset.mul_sum] at hreal
-  have hfinal : ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n (omega.1 k)
+  have hfinal : ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n (omega.val k)
       ≤ theta / Real.rpow 3 ((2 - M.gamma) * (n : ℝ)) := (le_div_iff₀' hwpos).2 hreal
   have hinv : Real.rpow 3 ((M.gamma - 2) * (n : ℝ))
       = (Real.rpow 3 ((2 - M.gamma) * (n : ℝ)))⁻¹ := by
@@ -309,7 +309,7 @@ theorem shellW1InfGradNorm_translate_sum_le_of_mem_largeScaleEvent
     {M : ABKModel d} {n : ℤ} {y : Vec d} {theta : ℝ} {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta)
     (s : Finset ℤ) (hs : ∀ k ∈ s, n ≤ k) :
-    ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.1 k))
+    ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.val k))
       ≤ theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ)) := by
   have h := shellW1InfGradNorm_sum_le_of_mem_largeScaleEventBase
     ((mem_largeScaleEvent_iff M n y theta omega).1 hmem) htheta s hs
@@ -320,7 +320,7 @@ theorem localCubeSecondDerivNorm_sum_le_of_mem_largeScaleEvent
     {M : ABKModel d} {n : ℤ} {y : Vec d} {theta : ℝ} {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta)
     (s : Finset ℤ) (hs : ∀ k ∈ s, n ≤ k) :
-    ∑ k ∈ s, localCubeSecondDerivNorm n (ShellField.translate y (omega.1 k))
+    ∑ k ∈ s, localCubeSecondDerivNorm n (ShellField.translate y (omega.val k))
       ≤ theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ)) :=
   (Finset.sum_le_sum fun _ _ =>
       Section4.Support.localCubeSecondDerivNorm_le_shellW1InfGradNorm n _).trans
@@ -333,22 +333,22 @@ theorem localCubeDerivNorm_sum_le_of_mem_largeScaleEvent
     {M : ABKModel d} {n : ℤ} {y : Vec d} {theta : ℝ} {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta)
     (s : Finset ℤ) (hs : ∀ k ∈ s, n ≤ k) :
-    ∑ k ∈ s, localCubeDerivNorm n (ShellField.translate y (omega.1 k))
+    ∑ k ∈ s, localCubeDerivNorm n (ShellField.translate y (omega.val k))
       ≤ theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ)) := by
   have h3 : (0 : ℝ) < (3 : ℝ) ^ n := zpow_pos (by norm_num) n
-  have hstep : ∀ k ∈ s, localCubeDerivNorm n (ShellField.translate y (omega.1 k))
+  have hstep : ∀ k ∈ s, localCubeDerivNorm n (ShellField.translate y (omega.val k))
       ≤ (3 : ℝ) ^ n *
-        Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.1 k)) := by
+        Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.val k)) := by
     intro k _
     have h := Section4.Support.three_zpow_mul_localCubeDerivNorm_le_shellW1InfGradNorm n
-      (ShellField.translate y (omega.1 k))
-    calc localCubeDerivNorm n (ShellField.translate y (omega.1 k))
+      (ShellField.translate y (omega.val k))
+    calc localCubeDerivNorm n (ShellField.translate y (omega.val k))
         = (3 : ℝ) ^ n *
-            ((3 : ℝ) ^ (-n) * localCubeDerivNorm n (ShellField.translate y (omega.1 k))) := by
+            ((3 : ℝ) ^ (-n) * localCubeDerivNorm n (ShellField.translate y (omega.val k))) := by
           rw [← mul_assoc, ← zpow_add₀ (by norm_num : (3 : ℝ) ≠ 0), add_neg_cancel,
             zpow_zero, one_mul]
       _ ≤ (3 : ℝ) ^ n *
-            Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.1 k)) :=
+            Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.val k)) :=
           mul_le_mul_of_nonneg_left h h3.le
   have hzpow : (3 : ℝ) ^ n = Real.rpow 3 (n : ℝ) := (Real.rpow_intCast 3 n).symm
   have hadd : Real.rpow 3 (n : ℝ) * Real.rpow 3 ((M.gamma - 2) * (n : ℝ))
@@ -361,13 +361,13 @@ theorem localCubeDerivNorm_sum_le_of_mem_largeScaleEvent
       = theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ)) := by
     rw [hzpow, ← hadd]
     ring
-  calc ∑ k ∈ s, localCubeDerivNorm n (ShellField.translate y (omega.1 k))
+  calc ∑ k ∈ s, localCubeDerivNorm n (ShellField.translate y (omega.val k))
       ≤ ∑ k ∈ s, (3 : ℝ) ^ n *
-          Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.1 k)) :=
+          Section4.Support.shellW1InfGradNorm n (ShellField.translate y (omega.val k)) :=
         Finset.sum_le_sum hstep
     _ = (3 : ℝ) ^ n *
           ∑ k ∈ s, Section4.Support.shellW1InfGradNorm n
-            (ShellField.translate y (omega.1 k)) := (Finset.mul_sum _ _ _).symm
+            (ShellField.translate y (omega.val k)) := (Finset.mul_sum _ _ _).symm
     _ ≤ (3 : ℝ) ^ n * (theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ))) :=
         mul_le_mul_of_nonneg_left
           (shellW1InfGradNorm_translate_sum_le_of_mem_largeScaleEvent hmem htheta s hs) h3.le
@@ -388,8 +388,8 @@ Fréchet derivative of that map, so the bounds below are bounds on
 theorem hasFDerivAt_cutoff_sub (omega : Cutoff.CutoffSample d) {n m : ℤ} (hnm : n ≤ m)
     (x : Vec d) :
     HasFDerivAt (fun z : Vec d => Cutoff.cutoff m omega z - Cutoff.cutoff n omega z)
-      (ShellField.deriv (shellIncrement omega.1 n m) x) x :=
-  ((shellIncrement omega.1 n m).hasFDerivAt x).congr_of_eventuallyEq
+      (ShellField.deriv (shellIncrement omega.val n m) x) x :=
+  ((shellIncrement omega.val n m).hasFDerivAt x).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun z =>
       (shellIncrement_apply_eq_cutoff_sub omega hnm z).symm)
 
@@ -401,16 +401,16 @@ theorem matrixDerivativeNorm_deriv_shellIncrement_le
     {M : ABKModel d} {n m : ℤ} {y : Vec d} {theta : ℝ} {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta)
     {x : Vec d} (hx : x ∈ cubeSetAt y n) :
-    ShellField.matrixDerivativeNorm (ShellField.deriv (shellIncrement omega.1 n m) x)
+    ShellField.matrixDerivativeNorm (ShellField.deriv (shellIncrement omega.val n m) x)
       ≤ theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ)) := by
   rw [shellIncrement_eq_sum]
   calc ShellField.matrixDerivativeNorm
-        (ShellField.deriv (ShellField.sum (Finset.Ioc n m) omega.1) x)
+        (ShellField.deriv (ShellField.sum (Finset.Ioc n m) omega.val) x)
       ≤ ∑ k ∈ Finset.Ioc n m,
-          ShellField.matrixDerivativeNorm (ShellField.deriv (omega.1 k) x) :=
+          ShellField.matrixDerivativeNorm (ShellField.deriv (omega.val k) x) :=
         matrixDerivativeNorm_deriv_sum_le _ _ _
     _ ≤ ∑ k ∈ Finset.Ioc n m,
-          localCubeDerivNorm n (ShellField.translate y (omega.1 k)) :=
+          localCubeDerivNorm n (ShellField.translate y (omega.val k)) :=
         Finset.sum_le_sum fun k _ =>
           matrixDerivativeNorm_deriv_le_localCubeDerivNorm_at y n _ hx
     _ ≤ theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ)) :=
@@ -425,16 +425,16 @@ theorem matrixSecondDerivativeNorm_secondDeriv_shellIncrement_le
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta)
     {x : Vec d} (hx : x ∈ cubeSetAt y n) :
     ShellField.matrixSecondDerivativeNorm
-        (ShellField.secondDeriv (shellIncrement omega.1 n m) x)
+        (ShellField.secondDeriv (shellIncrement omega.val n m) x)
       ≤ theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ)) := by
   rw [shellIncrement_eq_sum]
   calc ShellField.matrixSecondDerivativeNorm
-        (ShellField.secondDeriv (ShellField.sum (Finset.Ioc n m) omega.1) x)
+        (ShellField.secondDeriv (ShellField.sum (Finset.Ioc n m) omega.val) x)
       ≤ ∑ k ∈ Finset.Ioc n m,
-          ShellField.matrixSecondDerivativeNorm (ShellField.secondDeriv (omega.1 k) x) :=
+          ShellField.matrixSecondDerivativeNorm (ShellField.secondDeriv (omega.val k) x) :=
         matrixSecondDerivativeNorm_secondDeriv_sum_le _ _ _
     _ ≤ ∑ k ∈ Finset.Ioc n m,
-          localCubeSecondDerivNorm n (ShellField.translate y (omega.1 k)) :=
+          localCubeSecondDerivNorm n (ShellField.translate y (omega.val k)) :=
         Finset.sum_le_sum fun k _ =>
           matrixSecondDerivativeNorm_secondDeriv_le_localCubeSecondDerivNorm_at y n _ hx
     _ ≤ theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ)) :=
@@ -445,7 +445,7 @@ dimensional cost `√d` of the change of metric. -/
 theorem supNormOn_deriv_shellIncrement_le
     {M : ABKModel d} {n m : ℤ} {y : Vec d} {theta : ℝ} {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta) :
-    supNormOn (cubeSetAt y n) (fun x => ShellField.deriv (shellIncrement omega.1 n m) x)
+    supNormOn (cubeSetAt y n) (fun x => ShellField.deriv (shellIncrement omega.val n m) x)
       ≤ ENNReal.ofReal
           (Real.sqrt d * (theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ)))) := by
   have hnn : (0 : ℝ) ≤ Real.sqrt d * (theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ))) :=
@@ -464,10 +464,10 @@ theorem holderSeminormBoundOn_one_deriv_shellIncrement
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta) :
     Section4.Support.HolderSeminormBoundOn (cubeSetAt y n) 1
       ((d : ℝ) * (theta * Real.rpow 3 ((M.gamma - 2) * (n : ℝ))))
-      (fun x => ShellField.deriv (shellIncrement omega.1 n m) x) := by
+      (fun x => ShellField.deriv (shellIncrement omega.val n m) x) := by
   refine holderSeminormBoundOn_one_of_hasFDerivAt (convex_cubeSetAt y n)
-    (F' := fun x => ShellField.secondDeriv (shellIncrement omega.1 n m) x)
-    (fun x _ => (shellIncrement omega.1 n m).deriv_hasFDerivAt x) fun x hx => ?_
+    (F' := fun x => ShellField.secondDeriv (shellIncrement omega.val n m) x)
+    (fun x _ => (shellIncrement omega.val n m).deriv_hasFDerivAt x) fun x hx => ?_
   exact (norm_le_dim_mul_matrixSecondDerivativeNorm _).trans
     (mul_le_mul_of_nonneg_left
       (matrixSecondDerivativeNorm_secondDeriv_shellIncrement_le hmem htheta hx)
@@ -483,9 +483,9 @@ theorem holderSeminormBoundOn_half_deriv_shellIncrement
     (hmem : omega ∈ largeScaleEvent M n y theta) (htheta : 0 ≤ theta) :
     Section4.Support.HolderSeminormBoundOn (cubeSetAt y n) (1 / 2)
       (Real.sqrt 2 * ((d : ℝ) * (theta * Real.rpow 3 ((M.gamma - 3 / 2) * (n : ℝ)))))
-      (fun x => ShellField.deriv (shellIncrement omega.1 n m) x) := by
+      (fun x => ShellField.deriv (shellIncrement omega.val n m) x) := by
   have hS : ∀ x ∈ cubeSetAt y n,
-      ‖ShellField.deriv (shellIncrement omega.1 n m) x‖
+      ‖ShellField.deriv (shellIncrement omega.val n m) x‖
         ≤ (d : ℝ) * (theta * Real.rpow 3 ((M.gamma - 1) * (n : ℝ))) := by
     intro x hx
     exact (norm_le_dim_mul_matrixDerivativeNorm _).trans

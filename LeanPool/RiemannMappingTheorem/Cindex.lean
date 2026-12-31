@@ -5,7 +5,10 @@ Authors: Vincent Beffara
 -/
 module
 
+public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
+import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!

@@ -540,8 +540,7 @@ enlarged balls `ball c (4ρ_c) ⊆ ball x₀ s` are fed to the Carleson Vitali e
 `A_dbl² = 16`), which internalizes the bounded overlap.  This is `w,b`-uniform. -/
 theorem gehring_goodLambda_measure {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
     {w b : ℂ → ℝ≥0∞} (hwmeas : AEMeasurable w volume) (_hbmeas : AEMeasurable b volume)
-    (hRH : ∀ (x : ℂ) (r : ℝ), 0 < r →
-      (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤
+    (hRH : ∀ (x : ℂ) (r : ℝ), 0 < r → (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤
         ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), w z ∂volume) +
           ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), b z ^ q ∂volume) ^ (1 / q))
     (x₀ : ℂ) (R₀ : ℝ) (_hR₀ : 0 < R₀)
@@ -564,8 +563,7 @@ theorem gehring_goodLambda_measure {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   have hÃpos : 0 < Ã := by rw [hÃdef]; linarith
   have hÃ0 : 0 ≤ Ã := hÃpos.le
   -- `hRH` upgraded to the larger constant `Ã = A + 1` (RHS only grows).
-  have hRHÃ : ∀ (x : ℂ) (r : ℝ), 0 < r →
-      (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤
+  have hRHÃ : ∀ (x : ℂ) (r : ℝ), 0 < r → (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤
         ENNReal.ofReal Ã * (⨍⁻ z in Metric.ball x (4 * r), w z ∂volume) +
           ENNReal.ofReal Ã * (⨍⁻ z in Metric.ball x (4 * r), b z ^ q ∂volume) ^ (1 / q) := by
     intro x r hr
@@ -574,13 +572,11 @@ theorem gehring_goodLambda_measure {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   -- The localized weight `g = wᵠ · 1_{ball x₀ 16R₀}` (globally integrable).
   set B16 : Set ℂ := Metric.ball x₀ (16 * R₀) with hB16
   set g : ℂ → ℝ≥0∞ := B16.indicator (fun z => w z ^ q) with hgdef
-  have hgmeas : AEMeasurable g volume :=
-    (hwmeas.pow_const q).indicator measurableSet_ball
+  have hgmeas : AEMeasurable g volume := (hwmeas.pow_const q).indicator measurableSet_ball
   have hgfin : ∫⁻ z, g z < ⊤ := by
     rw [hgdef, lintegral_indicator measurableSet_ball]; exact hWfin
   -- The super-level set.
-  set S : Set ℂ := {z : ℂ | z ∈ Metric.ball x₀ t ∧ lam < (min (w z) (N : ℝ≥0∞)).toReal}
-    with hSdef
+  set S : Set ℂ := {z : ℂ | z ∈ Metric.ball x₀ t ∧ lam < (min (w z) (N : ℝ≥0∞)).toReal} with hSdef
   -- Heights for the density witness: `Λ = (ofReal lam)^q`.
   set Λ : ℝ≥0∞ := ENNReal.ofReal lam ^ q with hΛdef
   -- Capping radius and geometry.
@@ -613,8 +609,7 @@ theorem gehring_goodLambda_measure {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   -- Per-point dichotomy.  For `c ∈ S ∩ Good`: a capped radius `ρ` whose enlarged ball
   -- `ball c (4ρ) ⊆ ball x₀ s` is either `w`-good (`lw·vol ≤ ∫ w`) or `b`-good
   -- (`lb·vol ≤ ∫ bᵠ`).
-  have hdich : ∀ c ∈ S ∩ Good, ∃ ρ : ℝ, 0 < ρ ∧
-      Metric.ball c (4 * ρ) ⊆ Metric.ball x₀ s ∧
+  have hdich : ∀ c ∈ S ∩ Good, ∃ ρ : ℝ, 0 < ρ ∧ Metric.ball c (4 * ρ) ⊆ Metric.ball x₀ s ∧
       (lw * volume (Metric.ball c (4 * ρ)) ≤ ∫⁻ z in Metric.ball c (4 * ρ), w z ∨
        lb * volume (Metric.ball c (4 * ρ)) ≤ ∫⁻ z in Metric.ball c (4 * ρ), b z ^ q) ∧
       4 * ρ ≤ (s - t) / 2 := by
@@ -676,8 +671,7 @@ theorem gehring_goodLambda_measure {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   set Rfun : ℂ → ℝ := fun c => if h : c ∈ S ∩ Good then 4 * (hdich c h).choose else 0
     with hRfundef
   -- Spec of the choice on `S ∩ Good`.
-  have hRspec : ∀ c (h : c ∈ S ∩ Good), 0 < Rfun c ∧
-      Metric.ball c (Rfun c) ⊆ Metric.ball x₀ s ∧
+  have hRspec : ∀ c (h : c ∈ S ∩ Good), 0 < Rfun c ∧ Metric.ball c (Rfun c) ⊆ Metric.ball x₀ s ∧
       (lw * volume (Metric.ball c (Rfun c)) ≤ ∫⁻ z in Metric.ball c (Rfun c), w z ∨
        lb * volume (Metric.ball c (Rfun c)) ≤ ∫⁻ z in Metric.ball c (Rfun c), b z ^ q) ∧
       Rfun c ≤ (s - t) / 2 := by
@@ -794,14 +788,11 @@ ambient squares assemble into a single countable, pairwise-disjoint family that 
 super-level set `{lam < w} ∩ ball x₀ t` (for any `t ≤ s`), with each cube nested in `ball x₀ s` and
 satisfying the two-sided bound `Λ < ⨍_{Qᵢ} f ≤ 4Λ`, where the average is of the LOCALIZED `f`, so
 `∫_{Qᵢ} f = ∫_{Qᵢ ∩ ball s} wᵠ ≤ ∫_{Qᵢ} wᵠ` and the lower bound forces `Qᵢ ∩ ball s ≠ ∅`. -/
-theorem gehring_dyadic_global_cover {q : ℝ} (hq0 : 0 < q) {w : ℂ → ℝ≥0∞}
-    (hwmeas : AEMeasurable w volume) (x₀ : ℂ) (s : ℝ) (hs : 0 < s)
-    (M : ℤ) (hM : 2 * s ≤ (2 : ℝ) ^ M)
-    (lam : ℝ) (hlam : 0 < lam)
-    (hlam0cond : (⨍⁻ z in Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q) :
-    ∃ (B : Set (ℤ × (ℤ × ℤ))),
-      B.Countable ∧
-      (B.Pairwise (fun i j => Disjoint (dyadicSquare i.1 i.2) (dyadicSquare j.1 j.2))) ∧
+theorem gehring_dyadic_global_cover {q : ℝ} (hq0 : 0 < q) {w : ℂ → ℝ≥0∞} (hwmeas : AEMeasurable w
+    volume) (x₀ : ℂ) (s : ℝ) (hs : 0 < s) (M : ℤ) (hM : 2 * s ≤ (2 : ℝ) ^ M) (lam : ℝ) (hlam : 0 <
+    lam) (hlam0cond : (⨍⁻ z in Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q) : ∃
+    (B : Set (ℤ × (ℤ × ℤ))), B.Countable ∧ (B.Pairwise (fun i j => Disjoint (dyadicSquare i.1 i.2)
+    (dyadicSquare j.1 j.2))) ∧
       -- every cube has scale `≤ M` (so `2^{i.1} ≤ 2^M`) and meets `ball x₀ s`:
       (∀ i ∈ B, i.1 ≤ M) ∧
       (∀ i ∈ B, (dyadicSquare i.1 i.2 ∩ Metric.ball x₀ s).Nonempty) ∧
@@ -809,12 +800,10 @@ theorem gehring_dyadic_global_cover {q : ℝ} (hq0 : 0 < q) {w : ℂ → ℝ≥0
       (volume ((Metric.ball x₀ s ∩ {z : ℂ | lam < (w z).toReal}) \
         ⋃ i ∈ B, dyadicSquare i.1 i.2) = 0) ∧
       -- two-sided dyadic average bounds for the localized weight:
-      (∀ i ∈ B,
-        (∫⁻ z in dyadicSquare i.1 i.2 ∩ Metric.ball x₀ s, w z ^ q)
+      (∀ i ∈ B, (∫⁻ z in dyadicSquare i.1 i.2 ∩ Metric.ball x₀ s, w z ^ q)
           ≤ ENNReal.ofReal (4 * lam ^ q) * volume (dyadicSquare i.1 i.2)) ∧
-      (∀ i ∈ B, (ENNReal.ofReal lam) ^ q <
-        (∫⁻ z in dyadicSquare i.1 i.2 ∩ Metric.ball x₀ s, w z ^ q) /
-          volume (dyadicSquare i.1 i.2)) := by
+      (∀ i ∈ B, (ENNReal.ofReal lam) ^ q < (∫⁻ z in dyadicSquare i.1 i.2 ∩ Metric.ball x₀ s, w z ^
+        q) / volume (dyadicSquare i.1 i.2)) := by
   classical
   -- The localized weight `f = (ball x₀ s).indicator wᵠ`.
   set Bs : Set ℂ := Metric.ball x₀ s with hBsdef
@@ -877,17 +866,14 @@ theorem gehring_dyadic_global_cover {q : ℝ} (hq0 : 0 < q) {w : ℂ → ℝ≥0
       have hvolQgtBs : volume Bs < volume Q := by rw [hvolQ]; exact hvolBs_lt
       calc (∫⁻ z in Q, f z) / volume Q
           ≤ (∫⁻ z in Bs, w z ^ q) / volume Q := ENNReal.div_le_div_right hintf_le _
-        _ < (∫⁻ z in Bs, w z ^ q) / volume Bs :=
-            ENNReal.div_lt_div_left hIpos hIfin hvolQgtBs
+        _ < (∫⁻ z in Bs, w z ^ q) / volume Bs := ENNReal.div_lt_div_left hIpos hIfin hvolQgtBs
         _ = ⨍⁻ z in Bs, w z ^ q ∂volume := by rw [setLAverage_eq]
         _ ≤ Λ := hAvBs
   -- Per-ambient stopping data, chosen via `Exists.choose`.
-  have hstop : ∀ j : ℤ × ℤ, ∃ (ι : Type) (B : Set ι) (n : ι → ℤ) (k : ι → ℤ × ℤ),
-      B.Countable ∧
+  have hstop : ∀ j : ℤ × ℤ, ∃ (ι : Type) (B : Set ι) (n : ι → ℤ) (k : ι → ℤ × ℤ), B.Countable ∧
       (∀ i ∈ B, dyadicSquare (n i) (k i) ⊆ dyadicSquare M j) ∧
       (Pairwise (fun i₁ i₂ => Disjoint (dyadicSquare (n i₁) (k i₁)) (dyadicSquare (n i₂) (k i₂)))) ∧
-      (volume ({z ∈ dyadicSquare M j | Λ < f z} \
-        ⋃ i ∈ B, dyadicSquare (n i) (k i)) = 0) ∧
+      (volume ({z ∈ dyadicSquare M j | Λ < f z} \ ⋃ i ∈ B, dyadicSquare (n i) (k i)) = 0) ∧
       (∀ i ∈ B, Λ < ⨍⁻ z in dyadicSquare (n i) (k i), f z ∂volume ∧
         (⨍⁻ z in dyadicSquare (n i) (k i), f z ∂volume) ≤ 4 * Λ) :=
     fun j => exists_dyadic_CZ_stopping hfmeas M j (hambient j) hΛfin
@@ -904,8 +890,7 @@ theorem gehring_dyadic_global_cover {q : ℝ} (hq0 : 0 < q) {w : ℂ → ℝ≥0
   have hcubeEq : ∀ (j : ℤ × ℤ) (i : ιj j),
       dyadicSquare (gj j i).1 (gj j i).2 = dyadicSquare (nj j i) (kj j i) := fun j i => rfl
   -- The localized-integral identity `∫_{cube} f = ∫_{cube ∩ ball s} wᵠ` for any dyadic cube.
-  have hfint : ∀ (m : ℤ) (idx : ℤ × ℤ),
-      ∫⁻ z in dyadicSquare m idx, f z
+  have hfint : ∀ (m : ℤ) (idx : ℤ × ℤ), ∫⁻ z in dyadicSquare m idx, f z
         = ∫⁻ z in dyadicSquare m idx ∩ Bs, w z ^ q := by
     intro m idx
     rw [hfdef, setLIntegral_indicator (measurableSet_ball), Set.inter_comm Bs _]
@@ -974,8 +959,7 @@ theorem gehring_dyadic_global_cover {q : ℝ} (hq0 : 0 < q) {w : ℂ → ℝ≥0
     exact absurd havg (not_lt.mpr (zero_le))
   · -- a.e.-cover of `{lam < w.toReal} ∩ ball s`.
     have hbad_sub : (Metric.ball x₀ s ∩ {z : ℂ | lam < (w z).toReal}) \
-        ⋃ i ∈ B, dyadicSquare i.1 i.2
-        ⊆ ⋃ j : ℤ × ℤ, ({z ∈ dyadicSquare M j | Λ < f z} \
+        ⋃ i ∈ B, dyadicSquare i.1 i.2 ⊆ ⋃ j : ℤ × ℤ, ({z ∈ dyadicSquare M j | Λ < f z} \
             ⋃ i ∈ Bj j, dyadicSquare (nj j i) (kj j i)) := by
       rintro z ⟨⟨hzs, hzlam⟩, hznotcov⟩
       simp only [Set.mem_ofPred_eq] at hzlam
@@ -1312,25 +1296,18 @@ super-level concentration (`β < γ`: `∫_{Eᵢ}w ≤ βlam·vol(Eᵢ) + ∫_{E
 `Eᵢ ⊆ ball s` (the `4×` enlargement of the at-most-`vol(ball s)`-sized stopping cubes need not, in
 general, fit inside `ball s`), via the metric capped covering shared with the companion
 super-level MEASURE bound `gehring_goodLambda_measure`. -/
-theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
-    {w b : ℂ → ℝ≥0∞} (hwmeas : AEMeasurable w volume) (hbmeas : AEMeasurable b volume)
-    (hRH : ∀ (x : ℂ) (r : ℝ), 0 < r →
-      (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤
-        ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), w z ∂volume) +
-          ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), b z ^ q ∂volume) ^ (1 / q))
-    (x₀ : ℂ) (R₀ : ℝ) (hR₀ : 0 < R₀)
-    (hWfin : ∫⁻ z in Metric.ball x₀ (16 * R₀), w z ^ q < ⊤)
-    (hBfin : ∫⁻ z in Metric.ball x₀ (16 * R₀), b z ^ q < ⊤)
-    (t s : ℝ) (ht : 4 * R₀ ≤ t) (hts : t < s) (hs : s ≤ 16 * R₀)
-    (lam : ℝ) (hlam : 0 < lam)
-    (hlam0cond : (⨍⁻ z in Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q) :
-    ∫⁻ z in Metric.ball x₀ t ∩ {z | lam < (w z).toReal}, w z ^ q
-      ≤ ENNReal.ofReal (256 * (Real.pi ^ (1 / q) * A + 1) * lam ^ (q - 1))
-          * (∫⁻ z in Metric.ball x₀ s ∩
-              {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (w z).toReal}, w z)
-        + ENNReal.ofReal (64 * (4 * (Real.pi ^ (1 / q) * A + 1)) ^ q)
-          * (∫⁻ z in Metric.ball x₀ s ∩
-              {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (b z).toReal}, b z ^ q)
+theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A) {w b : ℂ → ℝ≥0∞}
+    (hwmeas : AEMeasurable w volume) (hbmeas : AEMeasurable b volume) (hRH : ∀ (x : ℂ) (r : ℝ), 0
+    < r → (⨍⁻ z in Metric.ball x r, w z ^ q ∂volume) ^ (1 / q) ≤ ENNReal.ofReal A * (⨍⁻ z in
+    Metric.ball x (4 * r), w z ∂volume) + ENNReal.ofReal A * (⨍⁻ z in Metric.ball x (4 * r), b z ^
+    q ∂volume) ^ (1 / q)) (x₀ : ℂ) (R₀ : ℝ) (hR₀ : 0 < R₀) (hWfin : ∫⁻ z in Metric.ball x₀ (16 *
+    R₀), w z ^ q < ⊤) (hBfin : ∫⁻ z in Metric.ball x₀ (16 * R₀), b z ^ q < ⊤) (t s : ℝ) (ht : 4 *
+    R₀ ≤ t) (hts : t < s) (hs : s ≤ 16 * R₀) (lam : ℝ) (hlam : 0 < lam) (hlam0cond : (⨍⁻ z in
+    Metric.ball x₀ s, w z ^ q ∂volume) ≤ (ENNReal.ofReal lam) ^ q) : ∫⁻ z in Metric.ball x₀ t ∩ {z
+    | lam < (w z).toReal}, w z ^ q ≤ ENNReal.ofReal (256 * (Real.pi ^ (1 / q) * A + 1) * lam ^ (q
+    - 1)) * (∫⁻ z in Metric.ball x₀ s ∩ {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (w
+    z).toReal}, w z) + ENNReal.ofReal (64 * (4 * (Real.pi ^ (1 / q) * A + 1)) ^ q) * (∫⁻ z in
+    Metric.ball x₀ s ∩ {z | 1 / (4 * (Real.pi ^ (1 / q) * A + 1)) * lam < (b z).toReal}, b z ^ q)
         -- BOUNDARY COLLAR: the contribution of the (few, large) stopping cubes whose `4×`
         -- enlargement spills outside `ball x₀ s`; bounded by `4·lamᵠ·vol(ball s)`.  This term
         -- vanishes for `lam` above the structural threshold `λ₁` (any boundary cube would force
@@ -1379,11 +1356,9 @@ theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   -- Full (un-restricted) reverse-Hölder levels `lwf = lam/(2Ã)`, `lbf = (lam/(2Ã))^q`.
   set lwf : ℝ≥0∞ := ENNReal.ofReal (lam / (2 * Ã)) with hlwfdef
   set lbf : ℝ≥0∞ := ENNReal.ofReal ((lam / (2 * Ã)) ^ q) with hlbfdef
-  have hdich : ∀ i ∈ B,
-      (lwf * volume (Metric.ball (cI i) (4 * ρI i))
-        ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), w z) ∨
-      (lbf * volume (Metric.ball (cI i) (4 * ρI i))
-        ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), b z ^ q) := by
+  have hdich : ∀ i ∈ B, (lwf * volume (Metric.ball (cI i) (4 * ρI i)) ≤ ∫⁻ z in Metric.ball (cI i)
+      (4 * ρI i), w z) ∨ (lbf * volume (Metric.ball (cI i) (4 * ρI i)) ≤ ∫⁻ z in Metric.ball (cI
+      i) (4 * ρI i), b z ^ q) := by
     intro i hi
     have hlowfull : (ENNReal.ofReal lam) ^ q < ⨍⁻ z in dyadicSquare i.1 i.2, w z ^ q ∂volume := by
       refine lt_of_lt_of_le (hBlow i hi) ?_
@@ -1402,11 +1377,9 @@ theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   set Inn : Set (ℤ × (ℤ × ℤ)) :=
     {i ∈ B | Metric.ball (cI i) (4 * ρI i) ⊆ Metric.ball x₀ s} with hInndef
   -- The w-good and b-good inner subfamilies.
-  set Sw : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn |
-      lwf * volume (Metric.ball (cI i) (4 * ρI i))
+  set Sw : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn | lwf * volume (Metric.ball (cI i) (4 * ρI i))
         ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), w z} with hSwdef
-  set Sb : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn |
-      lbf * volume (Metric.ball (cI i) (4 * ρI i))
+  set Sb : Set (ℤ × (ℤ × ℤ)) := {i ∈ Inn | lbf * volume (Metric.ball (cI i) (4 * ρI i))
         ≤ ∫⁻ z in Metric.ball (cI i) (4 * ρI i), b z ^ q} with hSbdef
   have hSwsub : Sw ⊆ B := fun i hi => hi.1.1
   have hSbsub : Sb ⊆ B := fun i hi => hi.1.1
@@ -1491,8 +1464,7 @@ theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
     refine measure_mono_null ?_ hBcov
     intro z hz
     obtain ⟨hzS, hznotcov⟩ := hz
-    have hzs : z ∈ Metric.ball x₀ s ∩ {z : ℂ | lam < (w z).toReal} :=
-      ⟨htsub hzS.1, hzS.2⟩
+    have hzs : z ∈ Metric.ball x₀ s ∩ {z : ℂ | lam < (w z).toReal} := ⟨htsub hzS.1, hzS.2⟩
     refine ⟨hzs, ?_⟩
     intro hzcov
     apply hznotcov
@@ -1509,8 +1481,7 @@ theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   have hLHS := lintegral_le_of_cover_with_collar hBct hInnsubB
     (fun i => measurableSet_dyadicSquare i.1 i.2) hBdisj measurableSet_ball hScov hBup hDcap
   -- Step (b): `vol(⋃_{Inn} Qᵢ) ≤ vol(⋃_{Sw} Eᵢ) + vol(⋃_{Sb} Eᵢ)`.
-  have hQcover : (⋃ i ∈ Inn, dyadicSquare i.1 i.2)
-      ⊆ (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
+  have hQcover : (⋃ i ∈ Inn, dyadicSquare i.1 i.2) ⊆ (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
         ∪ (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) := by
     apply Set.iUnion₂_subset
     intro i hi
@@ -1525,10 +1496,9 @@ theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
     · have hiSb : i ∈ Sb := ⟨hi, hb⟩
       exact hQE.trans (Set.subset_union_of_subset_right
         (Set.subset_biUnion_of_mem (u := fun i => Metric.ball (cI i) (4 * ρI i)) hiSb) _)
-  have hQvol : volume (⋃ i ∈ Inn, dyadicSquare i.1 i.2)
-      ≤ volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
-        + volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) :=
-    le_trans (measure_mono hQcover) (measure_union_le _ _)
+  have hQvol : volume (⋃ i ∈ Inn, dyadicSquare i.1 i.2) ≤ volume (⋃ i ∈ Sw, Metric.ball (cI i) (4
+    * ρI i)) + volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)) := le_trans (measure_mono hQcover)
+    (measure_union_le _ _)
   -- ============================================================================
   -- COEFFICIENT TRANSFER.  `ofReal(4lamᵠ)·vol(⋃_{Sw}Eᵢ) ≤ ofReal(Cw)·∫_{ball s∩Esub}w`,
   -- and similarly for `Sb`.
@@ -1549,15 +1519,13 @@ theorem gehring_goodLambda_integral_core {q A : ℝ} (hq : 1 < q) (hA : 0 ≤ A)
   have hCb_goal : (64 : ℝ) * (4 * (Real.pi ^ (1 / q) * A + 1)) ^ q = Cb := by
     rw [hCbdef, hÃdef, hPdef]
   -- The goal coincides (definitionally + via `hβeq`/`hCw_goal`/`hCb_goal`) with the bound below.
-  have hgoal : ∫⁻ z in S, w z ^ q
-      ≤ (ENNReal.ofReal Cw * (∫⁻ z in Metric.ball x₀ s ∩ Esub, w z)
+  have hgoal : ∫⁻ z in S, w z ^ q ≤ (ENNReal.ofReal Cw * (∫⁻ z in Metric.ball x₀ s ∩ Esub, w z)
           + ENNReal.ofReal Cb * (∫⁻ z in Metric.ball x₀ s ∩ Fsub, b z ^ q))
           + ENNReal.ofReal (4 * lam ^ q) * volume (Metric.ball x₀ s) :=
     calc ∫⁻ z in S, w z ^ q
         ≤ ENNReal.ofReal (4 * lam ^ q) * volume (⋃ i ∈ Inn, dyadicSquare i.1 i.2)
             + ENNReal.ofReal (lam ^ q) * volume (Metric.ball x₀ s) := hLHS
-      _ ≤ ENNReal.ofReal (4 * lam ^ q)
-              * (volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
+      _ ≤ ENNReal.ofReal (4 * lam ^ q) * (volume (⋃ i ∈ Sw, Metric.ball (cI i) (4 * ρI i))
                 + volume (⋃ i ∈ Sb, Metric.ball (cI i) (4 * ρI i)))
             + ENNReal.ofReal (4 * lam ^ q) * volume (Metric.ball x₀ s) := by
           apply add_le_add (mul_le_mul_right hQvol _)

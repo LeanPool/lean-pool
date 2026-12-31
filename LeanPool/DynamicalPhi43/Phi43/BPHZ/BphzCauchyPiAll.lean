@@ -45,23 +45,23 @@ private theorem false_of_deg_ge {i : Symbol} (hlt : (phi43RegularityStructure κ
   linarith
 
 private theorem gamma_le_iPsi : gamma κ ≤ homogeneity κ Symbol.iPsi := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity, gamma]
   linarith
 
 private theorem gamma_le_x0 : gamma κ ≤ homogeneity κ Symbol.x0 := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity, gamma]
   linarith
 
 private theorem gamma_le_xMul (p : Sym2 (Fin 3)) : gamma κ ≤ homogeneity κ (Symbol.xMul p) := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity, gamma]
   linarith
 
 /-- Every symbol off `Dπ` and below `γ` has a uniform single `Π`-bound. -/
 theorem exists_piSingleBound_of_lt (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMollifier ρ)
-    (hκ0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) (hq : 1 ≤ q) {i : Symbol}
+    (hκ0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) (hq : 1 ≤ q) {i : Symbol}
     (hi : i ∉ piDeterministic) (hlt : (phi43RegularityStructure κ).deg i < gamma κ) :
     ∃ C : ℝ, 0 ≤ C ∧ PiSingleBound.{u} N ρ κ κbar q i C := by
   cases i with
@@ -88,7 +88,7 @@ theorem exists_piSingleBound_of_lt (hmiss : BphzCauchyMoments.{u} N κ) (hρ : I
 
 /-- Every symbol off `Dπ` and below `γ` has a uniform difference `Π`-bound. -/
 theorem exists_piSubBound_of_lt (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMollifier ρ)
-    (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1 / 2)
+    (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val / 2)
     (hq : 1 ≤ q) {i : Symbol} (hi : i ∉ piDeterministic)
     (hlt : (phi43RegularityStructure κ).deg i < gamma κ) :
     ∃ C : ℝ, 0 ≤ C ∧ PiSubBound.{u} N ρ ρ' κ κbar θ q i C := by
@@ -119,7 +119,7 @@ theorem exists_piSubBound_of_lt (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMo
 
 /-- One constant for all symbols: single bounds. -/
 theorem exists_piSingleBound_all (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMollifier ρ)
-    (hκ0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) (hq : 1 ≤ q) :
+    (hκ0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic → (phi43RegularityStructure κ).deg i < gamma κ →
       PiSingleBound.{u} N ρ κ κbar q i C₀ := by
   classical
@@ -137,7 +137,7 @@ theorem exists_piSingleBound_all (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsM
 
 /-- One constant for all symbols: difference bounds. -/
 theorem exists_piSubBound_all (hmiss : BphzCauchyMoments.{u} N κ) (hρ : IsMollifier ρ)
-    (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.1 / 2)
+    (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ) (hκθ : κbar + θ ≤ κ.val / 2)
     (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ i, i ∉ piDeterministic → (phi43RegularityStructure κ).deg i < gamma κ →
       PiSubBound.{u} N ρ ρ' κ κbar θ q i C₀ := by

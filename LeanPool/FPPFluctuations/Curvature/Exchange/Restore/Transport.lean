@@ -83,7 +83,7 @@ theorem restore_inBands_shift {L d : ℕ} (hL : 1 ≤ L) (r : ℝ) (o o' : Site)
     InBands L r o' (edgeShift (siteShift L d o o') x) ↔ InBands L r o x := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     let dart : (latticeGraph 1).Dart := ⟨(u, v), by simpa only [SimpleGraph.mem_edgeSet] using hx⟩
     let k : ℤ := (o'.1 : ℤ) - o.1
     let w : ℤ := (o'.2 - o.2) * d

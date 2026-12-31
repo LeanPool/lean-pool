@@ -48,7 +48,7 @@ variable {κ : Kappa} {N : ℕ} {η : NegExponent}
 
 /-- **Spatial periodicity of the unit coordinate of the fixed point.** -/
 theorem phi43_unit_periodic (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hN : 3 ≤ N)
-    (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.1 < -1 / 2 - (η : ℝ))
+    (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.val < -1 / 2 - (η : ℝ))
     (noise : CanonicalNoise) (Cg : ℝ) (q : ℕ)
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
       ‖iteratedFDeriv ℝ k noise.zeta z‖ ≤ Cg * (1 + parabolicNorm z) ^ q)
@@ -59,7 +59,7 @@ theorem phi43_unit_periodic (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ�
     ∀ t ∈ Ioc 0 T, ∀ (x c : Fin 3 → ℝ), torusProj c = 0 →
       S.U.val (t, x + c) (.old .one) = S.U.val (t, x) (.old .one) := by
   intro t₀ ht₀ x₀ c hc
-  have hη0 : (η : ℝ) < 0 := η.2
+  have hη0 : (η : ℝ) < 0 := η.property
   set massShift := 3 * C₁ C - 9 * C₂ C with hmassShift
   have hψ := perSmooth_phi43PsiAt N κ noise C
   have hψc : Continuous (phi43PsiAt N κ noise C) := hψ.smooth.continuous

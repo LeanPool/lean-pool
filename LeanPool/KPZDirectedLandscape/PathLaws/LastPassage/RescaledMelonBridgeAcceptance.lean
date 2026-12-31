@@ -32,8 +32,8 @@ theorem rescaledMelonTopBlock_proper_normalized_acceptance_pos {N k : ℕ}
     (hX : ∀ y, StrictMono fun i : Fin (N + 1) => X i.rev y)
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     (T : ℝ≥0) (hT : (0 : ℝ) < T) :
-    let rows := fun i : Fin k => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p
-    let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).1) p
+    let rows := fun i : Fin k => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p
+    let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).val) p
     let x := fun i => rows i ⟨0, by norm_num⟩
     let y := fun i => rows i ⟨1, by norm_num⟩
     0 < (Measure.pi fun i => unitBridgeKernel standardWienerPathLaw
@@ -56,7 +56,7 @@ theorem rescaledMelonTopBlock_full_normalized_acceptance_pos {N k : ℕ}
     (hX : ∀ y, StrictMono fun i : Fin (N + 1) => X i.rev y)
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     (T : ℝ≥0) (hT : (0 : ℝ) < T) :
-    let rows := fun i : Fin k => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) p
+    let rows := fun i : Fin k => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) p
     let x := fun i => rows i ⟨0, by norm_num⟩
     let y := fun i => rows i ⟨1, by norm_num⟩
     0 < (Measure.pi fun i => unitBridgeKernel standardWienerPathLaw
@@ -150,7 +150,7 @@ theorem ae_normalizedBridge_full_order_eventually {n : ℕ}
       filter_upwards [normalized_window_gap_eventually Filter.atTop _ _
         ((hpath j).sub (hpath i)) hgood] with k hk
       intro _
-      simpa only [ContinuousMap.sub_apply, sub_pos] using hk
+      simpa only [sub_apply, sub_pos] using hk
     · filter_upwards [] with k
       intro h
       exact (hij h).elim
@@ -330,12 +330,12 @@ theorem tendsto_physicalBridge_full_expectation {n : ℕ}
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) 1, ℝ) |
         ∀ u, StrictMono (fun i => X i u)}
     let Q := fun (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ) =>
-      let H : (z : ℝ) + (l.1 : ℝ) * 0 < z + (l.1 : ℝ) * 1 := by
-        have hp : (0 : ℝ) < l.1 := by exact_mod_cast l.2
+      let H : (z : ℝ) + (l.val : ℝ) * 0 < z + (l.val : ℝ) * 1 := by
+        have hp : (0 : ℝ) < l.val := by exact_mod_cast l.property
         linarith
       (Measure.pi (fun i => (brownianBridgeLaw H (a i) (b i) standardWienerPathLaw :
-        Measure C(Set.Icc (z + (l.1 : ℝ) * 0) (z + (l.1 : ℝ) * 1), ℝ)))).map
-        (fun p i => (p i).comp (BrownianBridgeGibbs.affineIntervalTime l.1 z))
+        Measure C(Set.Icc (z + (l.val : ℝ) * 0) (z + (l.val : ℝ) * 1), ℝ)))).map
+        (fun p i => (p i).comp (BrownianBridgeGibbs.affineIntervalTime l.val z))
     Integrable (fun _ => (1 : ℝ)) ((Q L t x y).restrict A) ∧
     (0 < (∫ _X in A, (1 : ℝ) ∂(Q L t x y)) →
       (∀ k, Integrable test ((Q (Ls k) (ts k) (xs k) (ys k)).restrict A) ∧
@@ -353,16 +353,16 @@ theorem tendsto_physicalBridge_full_expectation {n : ℕ}
   let R := fun (a b : Fin n → ℝ) (s : ℝ) (w : Fin n → NonnegativePath) i =>
     normalizedBridgePath (a i) (b i) s (w i)
   have hQ (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ) :
-      Q l z a b = μ.map (R a b (Real.sqrt l.1)) :=
-    map_physicalBridge_product_eq_normalized l.1 l.2 z a b
+      Q l z a b = μ.map (R a b (Real.sqrt l.val)) :=
+    map_physicalBridge_product_eq_normalized l.val l.property z a b
   have hi (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ)
       (f : (Fin n → C(Set.Icc (0 : ℝ) 1, ℝ)) → ℝ)
       (hf : Continuous f) (B : ℝ) (hB : ∀ X, ‖f X‖ ≤ B) :
       Integrable f ((Q l z a b).restrict A) ∧
-      (∫ w, A.indicator f (R a b (Real.sqrt l.1) w) ∂μ) =
+      (∫ w, A.indicator f (R a b (Real.sqrt l.val) w) ∂μ) =
         ∫ X in A, f X ∂(Q l z a b) := by
     rw [hQ]
-    exact (normalizedBridge_full_indicator_integrals a b (Real.sqrt l.1) f hf B hB).2
+    exact (normalizedBridge_full_indicator_integrals a b (Real.sqrt l.val) f hf B hB).2
   have hone := hi L t x y (fun _ => 1) continuous_const 1 (by simp)
   refine ⟨hone.1, fun hp => ?_⟩
   -- The numerator and acceptance integrals are those of the coupled law.
@@ -372,28 +372,28 @@ theorem tendsto_physicalBridge_full_expectation {n : ℕ}
     continuous_const 1 (by simp)
   refine ⟨fun k => ⟨(hseq k).1, (hseqone k).1⟩, htesteq.1, ?_⟩
   -- Continuity of the square root converts convergence of positive lengths.
-  have hs : Filter.Tendsto (fun k => Real.sqrt (Ls k).1) Filter.atTop
-      (nhds (Real.sqrt L.1)) :=
-    Real.continuous_sqrt.continuousAt.tendsto.comp (continuous_subtype_val.continuousAt.tendsto.comp
-      hL)
-  have hspos : 0 < Real.sqrt (L.1 : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast L.2)
-  have hm := (tendsto_normalizedBridge_full_numerator x y (Real.sqrt L.1)
-    xs ys (fun k => Real.sqrt (Ls k).1) hx hy hs hspos hxo hyo
+  have hs : Filter.Tendsto (fun k => Real.sqrt (Ls k).val) Filter.atTop
+      (nhds (Real.sqrt L.val)) :=
+    Real.continuous_sqrt.continuousAt.tendsto.comp
+      (NNReal.continuous_coe.continuousAt.tendsto.comp hL)
+  have hspos : 0 < Real.sqrt (L.val : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast L.property)
+  have hm := (tendsto_normalizedBridge_full_numerator x y (Real.sqrt L.val)
+    xs ys (fun k => Real.sqrt (Ls k).val) hx hy hs hspos hxo hyo
     (fun _ => 1) continuous_const 1 (by simp)).2.2
   change Filter.Tendsto (fun k => ∫ w, A.indicator (fun _ => (1 : ℝ))
-    (R (xs k) (ys k) (Real.sqrt (Ls k).1) w) ∂μ) Filter.atTop
-      (nhds (∫ w, A.indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.1) w) ∂μ)) at hm
+    (R (xs k) (ys k) (Real.sqrt (Ls k).val) w) ∂μ) Filter.atTop
+      (nhds (∫ w, A.indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.val) w) ∂μ)) at hm
   simp only [(hseqone _).2, hone.2] at hm
   refine ⟨hm.eventually (eventually_gt_nhds hp), ?_⟩
-  have ht := tendsto_normalizedBridge_full_expectation x y (Real.sqrt L.1)
-    xs ys (fun k => Real.sqrt (Ls k).1) hx hy hs hspos hxo hyo test htest M hM
+  have ht := tendsto_normalizedBridge_full_expectation x y (Real.sqrt L.val)
+    xs ys (fun k => Real.sqrt (Ls k).val) hx hy hs hspos hxo hyo test htest M hM
     (by rw [hone.2]; exact hp)
   have ht := ht.2.2.2
   change Filter.Tendsto (fun k =>
-    (∫ w, A.indicator test (R (xs k) (ys k) (Real.sqrt (Ls k).1) w) ∂μ) /
-    (∫ w, A.indicator (fun _ => (1 : ℝ)) (R (xs k) (ys k) (Real.sqrt (Ls k).1) w) ∂μ))
-    Filter.atTop (nhds ((∫ w, A.indicator test (R x y (Real.sqrt L.1) w) ∂μ) /
-    (∫ w, A.indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.1) w) ∂μ))) at ht
+    (∫ w, A.indicator test (R (xs k) (ys k) (Real.sqrt (Ls k).val) w) ∂μ) /
+    (∫ w, A.indicator (fun _ => (1 : ℝ)) (R (xs k) (ys k) (Real.sqrt (Ls k).val) w) ∂μ))
+    Filter.atTop (nhds ((∫ w, A.indicator test (R x y (Real.sqrt L.val) w) ∂μ) /
+    (∫ w, A.indicator (fun _ => (1 : ℝ)) (R x y (Real.sqrt L.val) w) ∂μ))) at ht
   simp only [(hseq _).2, (hseqone _).2, htesteq.2, hone.2] at ht
   exact ht
 
@@ -477,12 +477,12 @@ theorem tendsto_physicalBridge_full_normalized_expectation {n : ℕ}
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) 1, ℝ) |
         ∀ u, StrictMono (fun i => X i u)}
     let Q := fun (l : {l : ℝ≥0 // 0 < l}) (z : ℝ) (a b : Fin n → ℝ) =>
-      let H : (z : ℝ) + (l.1 : ℝ) * 0 < z + (l.1 : ℝ) * 1 := by
-        have hp : (0 : ℝ) < l.1 := by exact_mod_cast l.2
+      let H : (z : ℝ) + (l.val : ℝ) * 0 < z + (l.val : ℝ) * 1 := by
+        have hp : (0 : ℝ) < l.val := by exact_mod_cast l.property
         linarith
       (Measure.pi (fun i => (brownianBridgeLaw H (a i) (b i) standardWienerPathLaw :
-        Measure C(Set.Icc (z + (l.1 : ℝ) * 0) (z + (l.1 : ℝ) * 1), ℝ)))).map
-        (fun p i => (p i).comp (BrownianBridgeGibbs.affineIntervalTime l.1 z))
+        Measure C(Set.Icc (z + (l.val : ℝ) * 0) (z + (l.val : ℝ) * 1), ℝ)))).map
+        (fun p i => (p i).comp (BrownianBridgeGibbs.affineIntervalTime l.val z))
     0 < (Q L t x y A) →
     (∀ k, Integrable test (((Q (Ls k) (ts k) (xs k) (ys k)) A)⁻¹ •
       (Q (Ls k) (ts k) (xs k) (ys k)).restrict A)) ∧
@@ -516,14 +516,14 @@ noncomputable def rescaledMelonTopBlockBridgeLaw {N k : ℕ} (hk : k ≤ N + 1)
     {A B : ℝ} (X : Fin (N + 1) → C(Icc A B, ℝ))
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B}) :
     Measure (Fin k → C(Icc (0 : ℝ) 1, ℝ)) :=
-  let q := ⟨p.1, p.2.1, p.2.2.1.le, p.2.2.2⟩
-  let z := fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) q
-  let d : ℝ≥0 := ⟨p.1.2 - p.1.1, (sub_pos.mpr p.2.2.1).le⟩
+  let q := ⟨p.val, p.property.1, p.property.2.1.le, p.property.2.2⟩
+  let z := fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) q
+  let d : ℝ≥0 := ⟨p.val.2 - p.val.1, (sub_pos.mpr p.property.2.1).le⟩
   let Q := Measure.pi fun i => unitBridgeKernel standardWienerPathLaw
-    (⟨(d : ℝ), sub_pos.mpr p.2.2.1⟩, (z i ⟨0, by norm_num⟩, z i ⟨1, by norm_num⟩))
+    (⟨(d : ℝ), sub_pos.mpr p.property.2.1⟩, (z i ⟨0, by norm_num⟩, z i ⟨1, by norm_num⟩))
   let E := {z : Fin k → C(Icc (0 : ℝ) 1, ℝ) |
     if hb : k < N + 1 then
-      (∀ i u, rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).1) q u < z i u) ∧
+      (∀ i u, rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).val) q u < z i u) ∧
         ∀ u, StrictMono fun i => z i u
     else ∀ u, StrictMono fun i => z i u}
   (Q E)⁻¹ • Q.restrict E
@@ -548,7 +548,7 @@ theorem tendsto_rescaledMelonTopBlockBridgeLaw {N k : ℕ}
     (X : Fin (N + 1) → C(Icc A B, ℝ)) (hX : ∀ u, StrictMono fun j => X (Fin.rev j) u)
     (p : ℕ → {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B})
     (q : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B})
-    (hp : Filter.Tendsto (fun m => (p m).1) Filter.atTop (nhds q.1))
+    (hp : Filter.Tendsto (fun m => (p m).val) Filter.atTop (nhds q.val))
     (f : (Fin k → C(Icc (0 : ℝ) 1, ℝ)) → ℝ) (hf : Continuous f)
     (C₀ : ℝ) (hf₀ : ∀ z, ‖f z‖ ≤ C₀) :
     (∀ m, Integrable f (rescaledMelonTopBlockBridgeLaw hk X (p m))) ∧
@@ -558,11 +558,13 @@ theorem tendsto_rescaledMelonTopBlockBridgeLaw {N k : ℕ}
   refine ⟨fun m => integrable_rescaledMelonTopBlockBridgeLaw hk X (p m) f hf C₀ hf₀,
     integrable_rescaledMelonTopBlockBridgeLaw hk X q f hf C₀ hf₀, ?_⟩
   let relax := fun (v : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B}) =>
-    (⟨v.1, v.2.1, v.2.2.1.le, v.2.2.2⟩ : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
+    (⟨v.val, v.property.1, v.property.2.1.le, v.property.2.2⟩ : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧
+        p.2 ≤ B})
   let d := fun (v : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B}) =>
-    (⟨⟨v.1.2 - v.1.1, (sub_pos.mpr v.2.2.1).le⟩, by exact_mod_cast sub_pos.mpr v.2.2.1⟩ :
+    (⟨⟨v.val.2 - v.val.1, (sub_pos.mpr v.property.2.1).le⟩,
+        by exact_mod_cast sub_pos.mpr v.property.2.1⟩ :
       {l : ℝ≥0 // 0 < l})
-  let rows := fun v i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) (relax v)
+  let rows := fun v i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) (relax v)
   let x := fun v i => rows v i ⟨0, by norm_num⟩
   let y := fun v i => rows v i ⟨1, by norm_num⟩
   -- Uniform readout convergence supplies the endpoint vectors and the lower wall.
@@ -573,19 +575,19 @@ theorem tendsto_rescaledMelonTopBlockBridgeLaw {N k : ℕ}
     apply tendsto_pi_nhds.mpr
     intro i
     have he : Continuous (fun g : C(Icc (0 : ℝ) 1, ℝ) => g u) := by fun_prop
-    exact he.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hr) (rescaledMelonTopRow hk i).1)
-  have hd : Filter.Tendsto (fun m => (d (p m)).1) Filter.atTop (nhds (d q).1) :=
-    tendsto_subtype_rng.mpr ((continuous_snd.tendsto _ |>.comp hp).sub
+    exact he.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hr) (rescaledMelonTopRow hk i).val)
+  have hd : Filter.Tendsto (fun m => (d (p m)).val) Filter.atTop (nhds (d q).val) :=
+    NNReal.tendsto_coe.mp ((continuous_snd.tendsto _ |>.comp hp).sub
       (continuous_fst.tendsto _ |>.comp hp))
   obtain ⟨ho, hw⟩ := rescaledMelonTopBlock_readout_ordered hk X hX (relax q)
   by_cases hb : k < N + 1
   · -- The proper block uses the actual lower row and positive acceptance.
-    let wall := fun v => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).1) (relax v)
+    let wall := fun v => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).val) (relax v)
     have h := tendsto_rescaledMelon_proper_unit_expectation (d q) (d ∘ p) (x q) (y q)
       (x ∘ p) (y ∘ p) (wall q) (wall ∘ p) hd (hend _) (hend _)
-      ((tendsto_pi_nhds.mp hr) (rescaledMelonLowerRow hb).1) (ho _) (ho _) (hw hb · _) (hw hb · _)
+      ((tendsto_pi_nhds.mp hr) (rescaledMelonLowerRow hb).val) (ho _) (ho _) (hw hb · _) (hw hb · _)
       f hf C₀ hf₀ (rescaledMelonTopBlock_proper_normalized_acceptance_pos hk hkpos hb X hX
-        (relax q) (d q).1 (by exact_mod_cast (d q).2))
+        (relax q) (d q).val (by exact_mod_cast (d q).property))
     simpa only [rescaledMelonTopBlockBridgeLaw, dite_eq_left hb, d, x, y, rows, wall, relax,
       Function.comp_def] using h.2.2
   · -- The full block uses mutual order with no lower row, retaining the actual duration.
@@ -594,7 +596,7 @@ theorem tendsto_rescaledMelonTopBlockBridgeLaw {N k : ℕ}
     dsimp only at h
     simp_rw [rescaledMelon_affineBridgeProduct_eq_unit] at h
     have hp₀ := rescaledMelonTopBlock_full_normalized_acceptance_pos hk X hX (relax q)
-      (d q).1 (by exact_mod_cast (d q).2)
+      (d q).val (by exact_mod_cast (d q).property)
     specialize h (by simpa only [x, y, rows] using hp₀)
     simpa only [rescaledMelonTopBlockBridgeLaw, dite_eq_right hb, d, x, y, rows, relax,
       Function.comp_def] using h.2.2

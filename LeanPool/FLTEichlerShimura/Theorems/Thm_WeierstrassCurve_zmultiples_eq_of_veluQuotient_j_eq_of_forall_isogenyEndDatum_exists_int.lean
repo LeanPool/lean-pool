@@ -106,7 +106,7 @@ theorem cmm5_dp_natCard_ker_comp {A B C : Type*} [AddCommGroup A] [AddCommGroup 
   have hmem : ∀ x : AddMonoidHom.ker (g.comp f),
       (f.domRestrict (AddMonoidHom.ker (g.comp f))) x ∈ AddMonoidHom.ker g := by
     intro x
-    have hx := x.2
+    have hx := x.property
     rw [AddMonoidHom.mem_ker] at hx
     rw [AddMonoidHom.mem_ker]
     exact hx
@@ -125,7 +125,7 @@ theorem cmm5_dp_natCard_ker_comp {A B C : Type*} [AddCommGroup A] [AddCommGroup 
         (AddMonoidHom.ker g) hmem) := by
     intro y
     have hy : g (y : B) = 0 := by
-      have h := y.2
+      have h := y.property
       rwa [AddMonoidHom.mem_ker] at h
     obtain ⟨x, hx⟩ := hf (y : B)
     have hxK : x ∈ AddMonoidHom.ker (g.comp f) := by

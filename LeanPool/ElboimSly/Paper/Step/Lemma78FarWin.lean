@@ -89,17 +89,17 @@ theorem step78_far_window (hp : Es4Params d β n₀ n t₀)
     rw [← NNReal.coe_le_coe, hbR]; exact hg.2.2.le
   have : Countable I := (step78Grid_countable.mono fun g (hg : g ∈ I) => hg.1).to_subtype
   set S : Set (Set.Icc (0 : ℝ≥0) b → Fin d → ℤ) :=
-    {w | ∃ g : I, ∃ z ∈ c, ‖w ⟨(g : ℝ≥0), bot_le, hIb g g.2⟩ - z‖ ≤ ρ} with hS
+    {w | ∃ g : I, ∃ z ∈ c, ‖w ⟨(g : ℝ≥0), bot_le, hIb g g.property⟩ - z‖ ≤ ρ} with hS
   have hSm : MeasurableSet S := by
     have : S = ⋃ g : I, {w : Set.Icc (0 : ℝ≥0) b → Fin d → ℤ |
-        ∃ z ∈ c, ‖w ⟨(g : ℝ≥0), bot_le, hIb g g.2⟩ - z‖ ≤ ρ} := by
+        ∃ z ∈ c, ‖w ⟨(g : ℝ≥0), bot_le, hIb g g.property⟩ - z‖ ≤ ρ} := by
       ext w; simp [hS]
     rw [this]
     have hm : MeasurableSet {v : Fin d → ℤ | ∃ z ∈ c, ‖v - z‖ ≤ ρ} :=
       (Set.to_countable _).measurableSet
     exact MeasurableSet.iUnion fun g =>
       (measurable_pi_apply (X := fun _ : Set.Icc (0 : ℝ≥0) b => Fin d → ℤ)
-        (⟨(g : ℝ≥0), bot_le, hIb g g.2⟩ : Set.Icc (0 : ℝ≥0) b)) hm
+        (⟨(g : ℝ≥0), bot_le, hIb g g.property⟩ : Set.Icc (0 : ℝ≥0) b)) hm
   set Φ : Ω → Set.Icc (0 : ℝ≥0) b → Fin d → ℤ := fun ω t => avoidWalk N ω ((t : ℝ≥0) : ℝ)
     with hΦ
   have hΦm : AEMeasurable Φ Pr := by
@@ -116,43 +116,43 @@ theorem step78_far_window (hp : Es4Params d β n₀ n t₀)
       exact ⟨g, hg, h1, h2, z, hz, h⟩
   rw [Measure.map_apply_of_aemeasurable (aemeasurable_avoidPath hN)
     (measurableSet_step78FarCyl n ρ c), hev]
-  have hf : Measurable (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) :=
-    measurable_subtype_coe.comp measurable_fst
-  have h1 : Pr (Φ ⁻¹' S) = Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' S) := by
+  have hf : Measurable (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) :=
+    measurable_subtypeVal.comp measurable_fst
+  have h1 : Pr (Φ ⁻¹' S) = Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' S) := by
     calc Pr (Φ ⁻¹' S) = (Pr.map Φ) S := (Measure.map_apply_of_aemeasurable hΦm hSm).symm
-      _ = (Q.map (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1)) S :=
+      _ = (Q.map (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val)) S :=
         (congrArg (fun m => m S) hlaw).symm
       _ = _ := Measure.map_apply hf hSm
   rw [h1]
   set Bz := Bridge.zeroMod (Prod.snd : WalkPath d b × C(ℝ≥0, Fin d → ℝ) → _) with hBz
   set G : Set (WalkPath d b × C(ℝ≥0, Fin d → ℝ)) := {p | ENNReal.ofReal ε ≤
     ⨆ t : Set.Icc (0 : ℝ≥0) b,
-      ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖} with hG
+      ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖} with hG
   set K : (Fin d → ℤ) → Set (WalkPath d b × C(ℝ≥0, Fin d → ℝ)) := fun z =>
     {p | ⨅ (t : ℝ≥0) (_ : s ^ 2 ≤ (t : ℝ)),
       ((‖(-(fun i => ((z i : ℤ) : ℝ))) + σ • Bz t p‖ : ℝ) : EReal) ≤ (r : EReal)} with hK
-  have hsub : (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' S ⊆ G ∪ ⋃ z ∈ c, K z := by
+  have hsub : (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' S ⊆ G ∪ ⋃ z ∈ c, K z := by
     intro p hp'
     by_cases hg : p ∈ G
     · exact Or.inl hg
     right
     obtain ⟨⟨g, hgI⟩, z, hz, hqL⟩ := hp'
     have hgt : ∀ t : Set.Icc (0 : ℝ≥0) b,
-        ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ε := by
+        ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ε := by
       intro t
       have h2 : ⨆ t : Set.Icc (0 : ℝ≥0) b, ENNReal.ofReal
-          ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ENNReal.ofReal ε :=
+          ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ENNReal.ofReal ε :=
         not_le.1 hg
       have := lt_of_le_of_lt (le_iSup _ t) h2
       exact (ENNReal.ofReal_lt_ofReal_iff hε0).1 this
     have hn := hgt ⟨g, bot_le, hIb g hgI⟩
     have hqq : ‖(-(fun i => ((z i : ℤ) : ℝ))) + σ • Bz g p‖ < ρ + ε := by
-      set a : Fin d → ℝ := fun i => ((p.1.1 ⟨g, bot_le, hIb g hgI⟩ i : ℤ) : ℝ) with ha
+      set a : Fin d → ℝ := fun i => ((p.1.val ⟨g, bot_le, hIb g hgI⟩ i : ℤ) : ℝ) with ha
       have e : (-(fun i => ((z i : ℤ) : ℝ))) + σ • Bz g p =
           (a - (fun i => ((z i : ℤ) : ℝ))) - (a - σ • Bz g p) := by abel
       have h3 : ‖a - (fun i => ((z i : ℤ) : ℝ))‖ ≤ ρ := by
         have : a - (fun i => ((z i : ℤ) : ℝ)) =
-            fun i => (((p.1.1 ⟨g, bot_le, hIb g hgI⟩ - z) i : ℤ) : ℝ) := by
+            fun i => (((p.1.val ⟨g, bot_le, hIb g hgI⟩ - z) i : ℤ) : ℝ) := by
           funext i; simp [ha]
         rw [this, avoid_norm_intCast_pi]; exact hqL
       rw [e]
@@ -175,7 +175,7 @@ theorem step78_far_window (hp : Es4Params d β n₀ n t₀)
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
       (div_le_div_of_nonneg_left hr0.le hs (le_mul_of_one_le_left hs.le hσ.1)) _)
       (ElboimSly.Brownian.Cfar_pos d).le
-  calc Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' S) ≤ Q (G ∪ ⋃ z ∈ c, K z) :=
+  calc Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' S) ≤ Q (G ∪ ⋃ z ∈ c, K z) :=
         measure_mono hsub
     _ ≤ Q G + Q (⋃ z ∈ c, K z) := measure_union_le _ _
     _ ≤ ENNReal.ofReal (Real.exp (-(((n - 1 : ℕ) : ℝ) ^ 2))) +

@@ -56,7 +56,7 @@ theorem toPlane_injective : Function.Injective toPlane := fun _ _ h ↦
 
 /-- The map `Level → ℝ × ℝ` is continuous. -/
 theorem continuous_toPlane : Continuous toPlane :=
-  Niemytzki.continuous_toPlane.comp continuous_subtype_val
+  Niemytzki.continuous_toPlane.comp continuous_subtypeVal
 
 /-- Every point of `Level` has nonnegative second coordinate. -/
 theorem snd_nonneg (p : Level) : 0 ≤ (toPlane p).2 := p.val.snd_nonneg
@@ -92,7 +92,7 @@ theorem isClosed_axis_image (A : Set ℝ) : IsClosed (axis '' A) := by
     · rintro ⟨x, hxA, rfl⟩
       exact ⟨x, hxA, rfl⟩
   rw [← hpre]
-  exact (BernsteinNiemytzkiCorkscrew.isClosed_axisPt_image A).preimage continuous_subtype_val
+  exact (BernsteinNiemytzkiCorkscrew.isClosed_axisPt_image A).preimage continuous_subtypeVal
 
 /-- The cardinality of `Level` is the continuum. -/
 theorem cardinal_level : #Level = 𝔠 := by
@@ -151,7 +151,7 @@ theorem isPreconnected_preimage_open_convex {O : Set (ℝ × ℝ)} (hO : IsOpen 
     · intro hpO
       exact ⟨⟨p, hpos (toPlane p) hpO⟩, hpO, rfl⟩
   rw [← hval_img]
-  exact hU_pre.image Subtype.val continuous_subtype_val.continuousOn
+  exact hU_pre.image Subtype.val continuous_subtypeVal.continuousOn
 
 /-- Every open tangent disc `Niemytzki.planeDisc x r` is convex in `ℝ × ℝ`. -/
 theorem convex_planeDisc (x r : ℝ) : Convex ℝ (Niemytzki.planeDisc x r) := by
@@ -350,7 +350,7 @@ theorem countablyMetacompactSpace_level : CountablyMetacompactSpace Level := by
           · rintro rfl ⟨x, hne, hxeq⟩
             exact hne (congrArg (fun z : Level ↦ (toPlane z).1) hxeq)
         rw [← hpre]
-        exact hcl.isOpen_compl.preimage continuous_subtype_val
+        exact hcl.isOpen_compl.preimage continuous_subtypeVal
       refine ⟨fun U _ _ hU ↦ ?_⟩
       refine ⟨range (fun x : C 0 ↦ ({x} : Set (C 0))), ?_, ?_, ?_, ?_⟩
       · rintro _ ⟨x, rfl⟩; exact isOpen_discrete _
@@ -382,7 +382,7 @@ theorem totallyPathDisconnectedSpace_upper :
   let f : {p : Level // 0 < (toPlane p).2} → BernsteinPlane.carrier :=
     fun p ↦ ⟨toPlane p.val, p.val.property.resolve_left (ne_of_gt p.property)⟩
   have hf_cont : Continuous f :=
-    (continuous_toPlane.comp continuous_subtype_val).subtype_mk _
+    (continuous_toPlane.comp continuous_subtypeVal).subtype_mk _
   have hf_inj : Function.Injective f := fun _ _ h ↦
     Subtype.ext (toPlane_injective (congrArg (fun z : BernsteinPlane.carrier ↦ z.val) h))
   refine ⟨fun x y ⟨γ⟩ ↦ hf_inj ?_⟩
@@ -641,8 +641,8 @@ theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Space := by
         rw [hdiff, abs_mul, abs_of_nonneg (unitInterval.nonneg u)]
         nlinarith [unitInterval.le_one u, abs_nonneg ((s : ℝ) - (t : ℝ))]
       have hseg_cont : Continuous seg :=
-        (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)).subtype_mk _
+        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)).subtype_mk _
       have hchart_emb : IsEmbedding (gluing.chart n ∘ Subtype.val :
           {p : Level // 0 < (toPlane p).2} → Space) :=
         (gluing.closedEmbedding_chart n).isEmbedding.comp IsEmbedding.subtypeVal

@@ -209,8 +209,8 @@ private lemma positive_orderContinuous_of_decreasing_abs_glb_zero {S : OrderBoun
   let rangeIdx : Type v := Set.range fun k => S (r k)
   let lambdaIdx : Type v := OrderDual rangeIdx
   let : IsDirected lambdaIdx (· ≤ ·) := ⟨fun a b => by
-    rcases (OrderDual.ofDual a : rangeIdx).2 with ⟨ka, hka⟩
-    rcases (OrderDual.ofDual b : rangeIdx).2 with ⟨kb, hkb⟩
+    rcases (OrderDual.ofDual a : rangeIdx).property with ⟨ka, hka⟩
+    rcases (OrderDual.ofDual b : rangeIdx).property with ⟨kb, hkb⟩
     obtain ⟨m, hkam, hkbm⟩ := directed_of (· ≤ ·) ka kb
     refine ⟨OrderDual.toDual (⟨S (r m), ⟨m, rfl⟩⟩ : rangeIdx), ?_, ?_⟩
     · change (⟨S (r m), ⟨m, rfl⟩⟩ : rangeIdx) ≤ OrderDual.ofDual a
@@ -232,7 +232,7 @@ private lemma positive_orderContinuous_of_decreasing_abs_glb_zero {S : OrderBoun
       ext y
       constructor
       · rintro ⟨k, rfl⟩
-        exact (OrderDual.ofDual k : rangeIdx).2
+        exact (OrderDual.ofDual k : rangeIdx).property
       · rintro ⟨k, rfl⟩
         exact ⟨OrderDual.toDual (⟨S (r k), ⟨k, rfl⟩⟩ : rangeIdx), rfl⟩
     rwa [hrange]
@@ -241,12 +241,12 @@ private lemma positive_orderContinuous_of_decreasing_abs_glb_zero {S : OrderBoun
   · intro k l hkl
     exact hkl
   · intro k
-    rcases (OrderDual.ofDual k : rangeIdx).2 with ⟨m, hm⟩
+    rcases (OrderDual.ofDual k : rangeIdx).property with ⟨m, hm⟩
     change 0 ≤ ((OrderDual.ofDual k : rangeIdx) : Y)
     rw [← hm]
     exact hSpos (r m) (hrnn m)
   · intro k
-    rcases (OrderDual.ofDual k : rangeIdx).2 with ⟨m, hmk⟩
+    rcases (OrderDual.ofDual k : rangeIdx).property with ⟨m, hmk⟩
     exact (hrevent m).mono fun i hi => by
       calc
         |S.toLinearMap (x i) - S.toLinearMap a| = |S.toLinearMap (x i - a)| := by
@@ -281,13 +281,13 @@ private lemma posPart_decreasing_abs_glb_zero (T : OrderBoundedHom X Y)
         let τ : Type u := {j : ι // i0 ≤ j}
         let : Preorder τ := inferInstance
         let : IsDirected τ (· ≤ ·) := ⟨fun a b => by
-          obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) a.1 b.1
-          exact ⟨⟨k, le_trans a.2 hak⟩, hak, hbk⟩⟩
+          obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) a.val b.val
+          exact ⟨⟨k, le_trans a.property hak⟩, hak, hbk⟩⟩
         let : Nonempty τ := ⟨⟨i0, le_rfl⟩⟩
-        let y : τ → X := fun j => u ⊓ x j.1
+        let y : τ → X := fun j => u ⊓ x j.val
         have hy_anti : Antitone y := fun a b hab => by
           exact inf_le_inf_left u (hanti hab)
-        have hy_nn : ∀ j, 0 ≤ y j := fun j => le_inf hu0 (hnn j.1)
+        have hy_nn : ∀ j, 0 ≤ y j := fun j => le_inf hu0 (hnn j.val)
         have hy_glb : IsGLB (Set.range y) 0 := by
           refine ⟨?_, ?_⟩
           · rintro _ ⟨j, rfl⟩
@@ -305,33 +305,33 @@ private lemma posPart_decreasing_abs_glb_zero (T : OrderBoundedHom X Y)
         have hz_lower :
             z - (T⁺ x0 - T u) ∈ lowerBounds (Set.range fun j : τ => |T (y j)|) := by
           rintro _ ⟨j, rfl⟩
-          have hxj_le_x0 : x j.1 ≤ x0 := hanti j.2
+          have hxj_le_x0 : x j.val ≤ x0 := hanti j.property
           have hy_le_u : y j ≤ u := inf_le_left
           have hdiff_nn : 0 ≤ u - y j := sub_nonneg.mpr hy_le_u
-          have hdiff_le : u - y j ≤ x0 - x j.1 := by
-            rw [show u - y j = (u - x j.1)⁺ from sub_inf_eq_posPart u (x j.1)]
-            have hmono : (u - x j.1)⁺ ≤ (x0 - x j.1)⁺ :=
-              posPart_mono (sub_le_sub_right hux (x j.1))
+          have hdiff_le : u - y j ≤ x0 - x j.val := by
+            rw [show u - y j = (u - x j.val)⁺ from sub_inf_eq_posPart u (x j.val)]
+            have hmono : (u - x j.val)⁺ ≤ (x0 - x j.val)⁺ :=
+              posPart_mono (sub_le_sub_right hux (x j.val))
             rwa [posPart_of_nonneg (sub_nonneg.mpr hxj_le_x0)] at hmono
-          have hTdiff : T (u - y j) ≤ T⁺ (x0 - x j.1) := by
+          have hTdiff : T (u - y j) ≤ T⁺ (x0 - x j.val) := by
             calc
               T (u - y j) ≤ T⁺ (u - y j) :=
                 OrderBoundedHom.le_iff.mp (le_posPart T) (u - y j) hdiff_nn
-              _ ≤ T⁺ (x0 - x j.1) := hTpos_mono hdiff_le
-          have hlin : T u - T (y j) ≤ T⁺ x0 - T⁺ (x j.1) := by
+              _ ≤ T⁺ (x0 - x j.val) := hTpos_mono hdiff_le
+          have hlin : T u - T (y j) ≤ T⁺ x0 - T⁺ (x j.val) := by
             change T.toLinearMap u - T.toLinearMap (y j) ≤
-              T⁺.toLinearMap x0 - T⁺.toLinearMap (x j.1)
+              T⁺.toLinearMap x0 - T⁺.toLinearMap (x j.val)
             rw [← map_sub T.toLinearMap, ← map_sub T⁺.toLinearMap]
             exact hTdiff
-          have hsum : T⁺ (x j.1) + T u ≤ T⁺ x0 + T (y j) := by
-            have hTu : T u ≤ T⁺ x0 - T⁺ (x j.1) + T (y j) :=
+          have hsum : T⁺ (x j.val) + T u ≤ T⁺ x0 + T (y j) := by
+            have hTu : T u ≤ T⁺ x0 - T⁺ (x j.val) + T (y j) :=
               sub_le_iff_le_add.mp hlin
             calc
-              T⁺ (x j.1) + T u = T u + T⁺ (x j.1) := by abel
-              _ ≤ (T⁺ x0 - T⁺ (x j.1) + T (y j)) + T⁺ (x j.1) :=
+              T⁺ (x j.val) + T u = T u + T⁺ (x j.val) := by abel
+              _ ≤ (T⁺ x0 - T⁺ (x j.val) + T (y j)) + T⁺ (x j.val) :=
                 add_le_add_left hTu _
               _ = T⁺ x0 + T (y j) := by abel
-          have hzj : z ≤ T⁺ (x j.1) := hz ⟨j.1, rfl⟩
+          have hzj : z ≤ T⁺ (x j.val) := hz ⟨j.val, rfl⟩
           have hz_to : z ≤ T⁺ x0 + T (y j) - T u := by
             exact hzj.trans (le_sub_iff_add_le.mpr hsum)
           have hz_sub : z - (T⁺ x0 - T u) ≤ T (y j) := by
@@ -573,11 +573,11 @@ private lemma exists_orderIdeal_coe_eq_OrderContinuousOperator :
 private lemma isGLB_range_sub_apply_of_isLUB {S : Set (OrderBoundedHom X Y)}
     {T : OrderBoundedHom X Y} {x : X}
     (hLUB : IsLUB ((fun A : OrderBoundedHom X Y => A x) '' S) (T x)) :
-    IsGLB (Set.range fun A : S => (T - A.1) x) 0 := by
+    IsGLB (Set.range fun A : S => (T - A.val) x) 0 := by
   refine ⟨?_, ?_⟩
   · rintro _ ⟨A, rfl⟩
-    change 0 ≤ T.toLinearMap x - A.1.toLinearMap x
-    exact sub_nonneg.mpr (hLUB.1 ⟨A.1, A.2, rfl⟩)
+    change 0 ≤ T.toLinearMap x - A.val.toLinearMap x
+    exact sub_nonneg.mpr (hLUB.1 ⟨A.val, A.property, rfl⟩)
   · intro y hy
     have hub : T x - y ∈ upperBounds ((fun A : OrderBoundedHom X Y => A x) '' S) := by
       rintro _ ⟨A, hA, rfl⟩
@@ -627,16 +627,16 @@ private lemma positive_directed_isLUB_mem_OrderContinuousOperator
       apply hdiff_glb.2
       intro d hd
       rcases hd with ⟨A, rfl⟩
-      have hAoc : IsOrderContinuousOp A.1.toLinearMap :=
-        (mem_OrderContinuousOperator A.1).mp (hS A.2)
-      have hA_nonneg : (0 : OrderBoundedHom X Y) ≤ A.1 := hpos A.1 A.2
-      have hApos_fun : Positive A.1.toLinearMap := fun z hz => by
+      have hAoc : IsOrderContinuousOp A.val.toLinearMap :=
+        (mem_OrderContinuousOperator A.val).mp (hS A.property)
+      have hA_nonneg : (0 : OrderBoundedHom X Y) ≤ A.val := hpos A.val A.property
+      have hApos_fun : Positive A.val.toLinearMap := fun z hz => by
         simpa only [OrderBoundedHom.zero_apply, OrderBoundedHom.toLinearMap_apply] using
           OrderBoundedHom.le_iff.mp hA_nonneg z hz
       have hA_glb_abs := decreasing_abs_glb_zero_of_orderContinuous hAoc hanti hnn hglb
-      have hA_glb : IsGLB (Set.range fun i => A.1 (x i)) 0 := by
-        have hrange : Set.range (fun i => |A.1 (x i)|) =
-            Set.range (fun i => A.1 (x i)) := by
+      have hA_glb : IsGLB (Set.range fun i => A.val (x i)) 0 := by
+        have hrange : Set.range (fun i => |A.val (x i)|) =
+            Set.range (fun i => A.val (x i)) := by
           ext z
           constructor
           · rintro ⟨i, rfl⟩
@@ -645,30 +645,30 @@ private lemma positive_directed_isLUB_mem_OrderContinuousOperator
             exact ⟨i, abs_of_nonneg (hApos_fun (x i) (hnn i))⟩
         rwa [hrange] at hA_glb_abs
       have hy_lower :
-          y - (T - A.1) (x i0) ∈ lowerBounds (Set.range fun i => A.1 (x i)) := by
+          y - (T - A.val) (x i0) ∈ lowerBounds (Set.range fun i => A.val (x i)) := by
         rintro _ ⟨k, rfl⟩
         obtain ⟨m, hi0m, hkm⟩ := directed_of (· ≤ ·) i0 k
         have hx0m_nonneg : 0 ≤ x i0 - x m := sub_nonneg.mpr (hanti hi0m)
-        have hA_le_T := hT.1 A.2
-        have hAT_diff : A.1 (x i0 - x m) ≤ T (x i0 - x m) :=
+        have hA_le_T := hT.1 A.property
+        have hAT_diff : A.val (x i0 - x m) ≤ T (x i0 - x m) :=
           OrderBoundedHom.le_iff.mp hA_le_T _ hx0m_nonneg
-        have hTm_le : T (x m) ≤ (T - A.1) (x i0) + A.1 (x m) := by
+        have hTm_le : T (x m) ≤ (T - A.val) (x i0) + A.val (x m) := by
           have hAT_diff' :
-              A.1.toLinearMap (x i0) - A.1.toLinearMap (x m) ≤
+              A.val.toLinearMap (x i0) - A.val.toLinearMap (x m) ≤
                 T.toLinearMap (x i0) - T.toLinearMap (x m) := by
-            change A.1.toLinearMap (x i0 - x m) ≤ T.toLinearMap (x i0 - x m) at hAT_diff
+            change A.val.toLinearMap (x i0 - x m) ≤ T.toLinearMap (x i0 - x m) at hAT_diff
             simpa [map_sub] using hAT_diff
           change T.toLinearMap (x m) ≤
-            T.toLinearMap (x i0) - A.1.toLinearMap (x i0) + A.1.toLinearMap (x m)
-          rw [show T.toLinearMap (x i0) - A.1.toLinearMap (x i0) +
-                A.1.toLinearMap (x m) =
+            T.toLinearMap (x i0) - A.val.toLinearMap (x i0) + A.val.toLinearMap (x m)
+          rw [show T.toLinearMap (x i0) - A.val.toLinearMap (x i0) +
+                A.val.toLinearMap (x m) =
               T.toLinearMap (x i0) -
-                (A.1.toLinearMap (x i0) - A.1.toLinearMap (x m)) by abel]
+                (A.val.toLinearMap (x i0) - A.val.toLinearMap (x m)) by abel]
           exact le_sub_iff_add_le.mpr (by
             rw [add_comm]
             exact le_sub_iff_add_le.mp hAT_diff')
         have hy_m : y ≤ T (x m) := hy ⟨m, rfl⟩
-        have hy_to_m : y - (T - A.1) (x i0) ≤ A.1 (x m) :=
+        have hy_to_m : y - (T - A.val) (x i0) ≤ A.val (x m) :=
           sub_le_iff_le_add.mpr (by simpa [add_comm] using hy_m.trans hTm_le)
         exact hy_to_m.trans (Positive.monotone_iff.mpr hApos_fun (hanti hkm))
       exact sub_nonpos.mp (hA_glb.2 hy_lower)

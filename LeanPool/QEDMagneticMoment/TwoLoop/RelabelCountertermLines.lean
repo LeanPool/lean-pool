@@ -53,10 +53,10 @@ theorem kind_symm_apply (s : Fin N) : κ (π.symm s) = κ' s := by
 
 /-- Relabelling the fermion vertices across kind sequences. -/
 def fvMap : Wick.FermionVertex κ ≃ Wick.FermionVertex κ' where
-  toFun t := ⟨π t.1, by rw [hκ]; exact t.2⟩
-  invFun s := ⟨π.symm s.1, by rw [kind_symm_apply π hκ]; exact s.2⟩
-  left_inv t := Subtype.ext (π.symm_apply_apply t.1)
-  right_inv s := Subtype.ext (π.apply_symm_apply s.1)
+  toFun t := ⟨π t.val, by rw [hκ]; exact t.property⟩
+  invFun s := ⟨π.symm s.val, by rw [kind_symm_apply π hκ]; exact s.property⟩
+  left_inv t := Subtype.ext (π.symm_apply_apply t.val)
+  right_inv s := Subtype.ext (π.apply_symm_apply s.val)
 
 /-- Relabelling the photon fields across kind sequences: the field `k` of vertex `t` becomes the
 field `k` of vertex `π t`. -/
@@ -66,7 +66,7 @@ def psMap : Wick.PhotonSlot κ ≃ Wick.PhotonSlot κ' where
   left_inv a := Sigma.ext (π.symm_apply_apply a.1) ((Fin.heq_ext_iff (by simp)).mpr rfl)
   right_inv b := Sigma.ext (π.apply_symm_apply b.1) ((Fin.heq_ext_iff (by simp)).mpr rfl)
 
-@[simp] theorem fvMap_val (t : Wick.FermionVertex κ) : (fvMap π hκ t).1 = π t.1 := rfl
+@[simp] theorem fvMap_val (t : Wick.FermionVertex κ) : (fvMap π hκ t).val = π t.val := rfl
 
 @[simp] theorem psMap_fst (a : Wick.PhotonSlot κ) : (psMap π hκ a).1 = π a.1 := rfl
 
@@ -103,20 +103,22 @@ def extPK : Fin nA ⊕ Wick.PhotonSlot κ ≃ Fin nA ⊕ Wick.PhotonSlot κ' :=
 /-- **Relabelling a contraction across kind sequences**: vertex `t` of `κ` becomes vertex `π t`
 of `κ'`, where `κ' (π t) = κ t`. -/
 def relabelK (C : Contraction nf nA κ) : Contraction nf nA κ' :=
-  ⟨((extFK π hκ).permCongr C.1.1, (extPK π hκ).permCongr C.1.2), fun b => by
-    simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, (C.2 _).1, Equiv.apply_symm_apply,
+  ⟨((extFK π hκ).permCongr C.val.1, (extPK π hκ).permCongr C.val.2), fun b => by
+    simp only [Equiv.permCongr_apply, Equiv.symm_apply_apply, (C.property _).1,
+        Equiv.apply_symm_apply,
       true_and]
     intro h
-    exact (C.2 _).2 ((extPK π hκ).injective (h.trans ((extPK π hκ).apply_symm_apply b).symm))⟩
+    exact (C.property _).2 ((extPK π hκ).injective (h.trans
+        ((extPK π hκ).apply_symm_apply b).symm))⟩
 
 variable (C : Contraction nf nA κ)
 
 theorem relabelK_fst_apply (x : Fin nf ⊕ Wick.FermionVertex κ) :
-    (relabelK π hκ C).1.1 (extFK π hκ x) = extFK π hκ (C.1.1 x) := by
+    (relabelK π hκ C).val.1 (extFK π hκ x) = extFK π hκ (C.val.1 x) := by
   simp [relabelK]
 
 theorem relabelK_snd_apply (x : Fin nA ⊕ Wick.PhotonSlot κ) :
-    (relabelK π hκ C).1.2 (extPK π hκ x) = extPK π hκ (C.1.2 x) := by
+    (relabelK π hκ C).val.2 (extPK π hκ x) = extPK π hκ (C.val.2 x) := by
   simp [relabelK]
 
 /-- Relabelling preserves the fermionic sign (X₅). -/
@@ -137,16 +139,16 @@ theorem extPK_eq_inr_iff (y : Fin nA ⊕ Wick.PhotonSlot κ) (a : Wick.PhotonSlo
   cases y <;> simp [Equiv.eq_symm_apply]
 
 theorem relabelK_fst_inl (i : Fin nf) :
-    (relabelK π hκ C).1.1 (.inl i) = extFK π hκ (C.1.1 (.inl i)) :=
+    (relabelK π hκ C).val.1 (.inl i) = extFK π hκ (C.val.1 (.inl i)) :=
   relabelK_fst_apply π hκ C (.inl i)
 
 theorem relabelK_fst_inr (t : Wick.FermionVertex κ') :
-    (relabelK π hκ C).1.1 (.inr t) = extFK π hκ (C.1.1 (.inr ((fvMap π hκ).symm t))) := by
+    (relabelK π hκ C).val.1 (.inr t) = extFK π hκ (C.val.1 (.inr ((fvMap π hκ).symm t))) := by
   have := relabelK_fst_apply π hκ C (.inr ((fvMap π hκ).symm t))
   simpa using this
 
 theorem relabelK_snd_inl (j : Fin nA) :
-    (relabelK π hκ C).1.2 (.inl j) = extPK π hκ (C.1.2 (.inl j)) :=
+    (relabelK π hκ C).val.2 (.inl j) = extPK π hκ (C.val.2 (.inl j)) :=
   relabelK_snd_apply π hκ C (.inl j)
 
 /-- The external momentum flowing into `π v` in `relabelK π hκ C` is that flowing into `v` in
@@ -196,19 +198,19 @@ def fermionLineEquivK : FermionLine C ≃ FermionLine (relabelK π hκ C) :=
     have := relabelK_fst_apply π hκ C (.inr t)
     simp only [extFK_inr] at this
     rw [this]
-    cases C.1.1 (.inr t) <;> rfl
+    cases C.val.1 (.inr t) <;> rfl
 
 theorem fermionLineEquivK_val (f : FermionLine C) :
-    (fermionLineEquivK π hκ C f).1 = fvMap π hκ f.1 :=
+    (fermionLineEquivK π hκ C f).val = fvMap π hκ f.val :=
   rfl
 
 theorem fermionLineEquivK_ends (f : FermionLine C) :
     Line.ends (Sum.inl (fermionLineEquivK π hκ C f) : Line (relabelK π hκ C)) =
       (π (Line.ends (Sum.inl f : Line C)).1, π (Line.ends (Sum.inl f : Line C)).2) := by
-  obtain ⟨s, hs⟩ : ∃ s, C.1.1 (.inr f.1) = .inr s := Sum.isRight_iff.mp f.2
-  have h' : (relabelK π hκ C).1.1 (.inr (fermionLineEquivK π hκ C f).1) =
+  obtain ⟨s, hs⟩ : ∃ s, C.val.1 (.inr f.val) = .inr s := Sum.isRight_iff.mp f.property
+  have h' : (relabelK π hκ C).val.1 (.inr (fermionLineEquivK π hκ C f).val) =
       .inr (fvMap π hκ s) := by
-    have := relabelK_fst_apply π hκ C (.inr f.1)
+    have := relabelK_fst_apply π hκ C (.inr f.val)
     simp only [extFK_inr, hs] at this
     exact this
   simp only [Line.ends, tail_eq _ h', tail_eq _ hs]
@@ -218,34 +220,34 @@ theorem tail_fermionLineEquivK (f : FermionLine C) :
     (fermionLineEquivK π hκ C f).tail = fvMap π hκ f.tail :=
   Subtype.ext (congrArg Prod.fst (fermionLineEquivK_ends π hκ C f))
 
-theorem relabelK_snd_inr (a b : Wick.PhotonSlot κ) (h : C.1.2 (.inr a) = .inr b) :
-    (relabelK π hκ C).1.2 (.inr (psMap π hκ a)) = .inr (psMap π hκ b) := by
+theorem relabelK_snd_inr (a b : Wick.PhotonSlot κ) (h : C.val.2 (.inr a) = .inr b) :
+    (relabelK π hκ C).val.2 (.inr (psMap π hκ a)) = .inr (psMap π hκ b) := by
   have := relabelK_snd_apply π hκ C (.inr a)
   simp only [extPK_inr, h] at this
   exact this
 
-theorem psMap_ne {a b : Wick.PhotonSlot κ} (h : C.1.2 (.inr a) = .inr b) :
+theorem psMap_ne {a b : Wick.PhotonSlot κ} (h : C.val.2 (.inr a) = .inr b) :
     Wick.photonKey (psMap π hκ a) ≠ Wick.photonKey (psMap π hκ b) := fun hk => by
   have hab := (psMap π hκ).injective (Chord.photonKey_injective hk)
   subst hab
-  exact (C.2 _).2 h
+  exact (C.property _).2 h
 
 /-- The image of a photon line: the line of the two relabelled fields. -/
 def photonLineMapK (g : PhotonLine C) : PhotonLine (relabelK π hκ C) :=
-  if h : Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head) then
-    ⟨psMap π hκ g.1, psMap π hκ g.head,
+  if h : Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head) then
+    ⟨psMap π hκ g.val, psMap π hκ g.head,
       relabelK_snd_inr π hκ C _ _ (LoopBound.apply_inr_photonLine g), h⟩
   else
-    ⟨psMap π hκ g.head, psMap π hκ g.1,
+    ⟨psMap π hκ g.head, psMap π hκ g.val,
       relabelK_snd_inr π hκ C _ _ (LoopBound.apply_inr_head g),
       lt_of_le_of_ne (not_lt.mp h)
         (psMap_ne π hκ C (LoopBound.apply_inr_photonLine g)).symm⟩
 
 theorem photonLineMapK_of_lt (g : PhotonLine C)
-    (h : Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head)) :
-    (photonLineMapK π hκ C g).1 = psMap π hκ g.1 ∧
+    (h : Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head)) :
+    (photonLineMapK π hκ C g).val = psMap π hκ g.val ∧
       (photonLineMapK π hκ C g).head = psMap π hκ g.head := by
-  have e : photonLineMapK π hκ C g = ⟨psMap π hκ g.1, psMap π hκ g.head,
+  have e : photonLineMapK π hκ C g = ⟨psMap π hκ g.val, psMap π hκ g.head,
       relabelK_snd_inr π hκ C _ _ (LoopBound.apply_inr_photonLine g), h⟩ := by
     unfold photonLineMapK
     simp only [h, ↓reduceDIte]
@@ -253,10 +255,10 @@ theorem photonLineMapK_of_lt (g : PhotonLine C)
   exact ⟨rfl, head_eq _ (relabelK_snd_inr π hκ C _ _ (LoopBound.apply_inr_photonLine g))⟩
 
 theorem photonLineMapK_of_not_lt (g : PhotonLine C)
-    (h : ¬ Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head)) :
-    (photonLineMapK π hκ C g).1 = psMap π hκ g.head ∧
-      (photonLineMapK π hκ C g).head = psMap π hκ g.1 := by
-  have e : photonLineMapK π hκ C g = ⟨psMap π hκ g.head, psMap π hκ g.1,
+    (h : ¬ Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head)) :
+    (photonLineMapK π hκ C g).val = psMap π hκ g.head ∧
+      (photonLineMapK π hκ C g).head = psMap π hκ g.val := by
+  have e : photonLineMapK π hκ C g = ⟨psMap π hκ g.head, psMap π hκ g.val,
       relabelK_snd_inr π hκ C _ _ (LoopBound.apply_inr_head g),
       lt_of_le_of_ne (not_lt.mp h)
         (psMap_ne π hκ C (LoopBound.apply_inr_photonLine g)).symm⟩ := by
@@ -266,11 +268,11 @@ theorem photonLineMapK_of_not_lt (g : PhotonLine C)
   exact ⟨rfl, head_eq _ (relabelK_snd_inr π hκ C _ _ (LoopBound.apply_inr_head g))⟩
 
 theorem photonLineMapK_cases (g : PhotonLine C) :
-    ((photonLineMapK π hκ C g).1 = psMap π hκ g.1 ∧
+    ((photonLineMapK π hκ C g).val = psMap π hκ g.val ∧
         (photonLineMapK π hκ C g).head = psMap π hκ g.head) ∨
-      ((photonLineMapK π hκ C g).1 = psMap π hκ g.head ∧
-        (photonLineMapK π hκ C g).head = psMap π hκ g.1) := by
-  by_cases h : Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head)
+      ((photonLineMapK π hκ C g).val = psMap π hκ g.head ∧
+        (photonLineMapK π hκ C g).head = psMap π hκ g.val) := by
+  by_cases h : Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head)
   · exact Or.inl (photonLineMapK_of_lt π hκ C g h)
   · exact Or.inr (photonLineMapK_of_not_lt π hκ C g h)
 
@@ -284,43 +286,43 @@ theorem photonLineMapK_injective : Function.Injective (photonLineMapK π hκ C) 
   rcases photonLineMapK_cases π hκ C g₁ with ⟨a₁, b₁⟩ | ⟨a₁, b₁⟩ <;>
     rcases photonLineMapK_cases π hκ C g₂ with ⟨a₂, b₂⟩ | ⟨a₂, b₂⟩
   · exact (psMap π hκ).injective (a₁.symm.trans (h₁.trans a₂))
-  · have x : g₁.1 = g₂.head := (psMap π hκ).injective (a₁.symm.trans (h₁.trans a₂))
-    have y : g₁.head = g₂.1 := (psMap π hκ).injective (b₁.symm.trans (hh.trans b₂))
+  · have x : g₁.val = g₂.head := (psMap π hκ).injective (a₁.symm.trans (h₁.trans a₂))
+    have y : g₁.head = g₂.val := (psMap π hκ).injective (b₁.symm.trans (hh.trans b₂))
     rw [x, y] at k₁
     exact absurd (k₁.trans k₂) (lt_irrefl _)
-  · have x : g₁.head = g₂.1 := (psMap π hκ).injective (a₁.symm.trans (h₁.trans a₂))
-    have y : g₁.1 = g₂.head := (psMap π hκ).injective (b₁.symm.trans (hh.trans b₂))
+  · have x : g₁.head = g₂.val := (psMap π hκ).injective (a₁.symm.trans (h₁.trans a₂))
+    have y : g₁.val = g₂.head := (psMap π hκ).injective (b₁.symm.trans (hh.trans b₂))
     rw [x, y] at k₁
     exact absurd (k₁.trans k₂) (lt_irrefl _)
   · exact (psMap π hκ).injective (b₁.symm.trans (hh.trans b₂))
 
 theorem photonLineMapK_surjective : Function.Surjective (photonLineMapK π hκ C) := by
   intro g'
-  obtain ⟨b', hb', hk'⟩ := g'.2
-  obtain ⟨a, ha⟩ := (psMap π hκ).surjective g'.1
+  obtain ⟨b', hb', hk'⟩ := g'.property
+  obtain ⟨a, ha⟩ := (psMap π hκ).surjective g'.val
   have h1 := relabelK_snd_apply π hκ C (.inr a)
   rw [extPK_inr, ha, hb'] at h1
-  obtain ⟨c, hc⟩ : ∃ c, C.1.2 (.inr a) = .inr c := by
-    rcases hC : C.1.2 (.inr a) with i | c
+  obtain ⟨c, hc⟩ : ∃ c, C.val.2 (.inr a) = .inr c := by
+    rcases hC : C.val.2 (.inr a) with i | c
     · rw [hC] at h1
       cases h1
     · exact ⟨c, rfl⟩
   rw [hc, extPK_inr] at h1
   have hgb : psMap π hκ c = b' := (Sum.inr_injective h1).symm
   have hkac : Wick.photonKey a ≠ Wick.photonKey c := fun hk =>
-    (C.2 _).2 (hc.trans (congrArg _ (Chord.photonKey_injective hk).symm))
+    (C.property _).2 (hc.trans (congrArg _ (Chord.photonKey_injective hk).symm))
   rcases lt_or_gt_of_ne hkac with hlt | hlt
   · have hhead : PhotonLine.head (C := C) ⟨a, c, hc, hlt⟩ = c := head_eq _ hc
-    have hcond : Wick.photonKey (psMap π hκ (⟨a, c, hc, hlt⟩ : PhotonLine C).1) <
+    have hcond : Wick.photonKey (psMap π hκ (⟨a, c, hc, hlt⟩ : PhotonLine C).val) <
         Wick.photonKey (psMap π hκ (PhotonLine.head (C := C) ⟨a, c, hc, hlt⟩)) := by
       rw [hhead, hgb]
       exact ha ▸ hk'
     refine ⟨⟨a, c, hc, hlt⟩, Subtype.ext ?_⟩
     rw [(photonLineMapK_of_lt π hκ C _ hcond).1]
     exact ha
-  · have hca : C.1.2 (.inr c) = .inr a := by rw [← hc, (C.2 _).1]
+  · have hca : C.val.2 (.inr c) = .inr a := by rw [← hc, (C.property _).1]
     have hhead : PhotonLine.head (C := C) ⟨c, a, hca, hlt⟩ = a := head_eq _ hca
-    have hcond : ¬ Wick.photonKey (psMap π hκ (⟨c, a, hca, hlt⟩ : PhotonLine C).1) <
+    have hcond : ¬ Wick.photonKey (psMap π hκ (⟨c, a, hca, hlt⟩ : PhotonLine C).val) <
         Wick.photonKey (psMap π hκ (PhotonLine.head (C := C) ⟨c, a, hca, hlt⟩)) := by
       rw [hhead]
       change ¬ Wick.photonKey (psMap π hκ c) < _
@@ -342,11 +344,11 @@ theorem lineEquivK_ends (f : Line C) :
   · exact Or.inl (fermionLineEquivK_ends π hκ C f)
   · rcases photonLineMapK_cases π hκ C g with ⟨a, b⟩ | ⟨a, b⟩
     · left
-      change ((photonLineMapK π hκ C g).1.1, (photonLineMapK π hκ C g).head.1) = _
+      change ((photonLineMapK π hκ C g).val.1, (photonLineMapK π hκ C g).head.1) = _
       rw [a, b]
       rfl
     · right
-      change ((photonLineMapK π hκ C g).1.1, (photonLineMapK π hκ C g).head.1) = _
+      change ((photonLineMapK π hκ C g).val.1, (photonLineMapK π hκ C g).head.1) = _
       rw [a, b]
       rfl
 
@@ -389,7 +391,7 @@ theorem reflTransGen_relabelK_iff (S : Set (Line C)) (u w : Fin N) :
 /-- The lines reversed by relabelling: the photon lines whose indexing field changes. -/
 def relabelRevK : Line C → Bool
   | .inl _ => false
-  | .inr g => !decide (Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head))
+  | .inr g => !decide (Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head))
 
 /-- **The line correspondence of a relabelling across kind sequences**: ends moved by `π`, the
 photon lines whose indexing field changes reversed. -/
@@ -401,15 +403,15 @@ noncomputable def relabelCorrK : LineCorr C (relabelK π hκ C) where
     rcases f with f | g
     · simp only [relabelRevK, Bool.false_eq_true, ↓reduceIte]
       exact fermionLineEquivK_ends π hκ C f
-    · by_cases h : Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head)
+    · by_cases h : Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head)
       · obtain ⟨h1, h2⟩ := photonLineMapK_of_lt π hκ C g h
         simp only [relabelRevK, h, decide_true, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-        change ((photonLineMapK π hκ C g).1.1, (photonLineMapK π hκ C g).head.1) = _
+        change ((photonLineMapK π hκ C g).val.1, (photonLineMapK π hκ C g).head.1) = _
         rw [h1, h2]
         rfl
       · obtain ⟨h1, h2⟩ := photonLineMapK_of_not_lt π hκ C g h
         simp only [relabelRevK, h, decide_false, Bool.not_false, ↓reduceIte]
-        change ((photonLineMapK π hκ C g).1.1, (photonLineMapK π hκ C g).head.1) = _
+        change ((photonLineMapK π hκ C g).val.1, (photonLineMapK π hκ C g).head.1) = _
         rw [h1, h2]
         rfl
 

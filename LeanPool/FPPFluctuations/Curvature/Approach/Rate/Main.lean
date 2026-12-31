@@ -38,7 +38,7 @@ private theorem rate_trial_power {ε : ℝ} (hε : 0 < ε) (K J : ℕ) :
   rw [← ENNReal.ofReal_pow hε.le]
   congr 1
   rw [show -(-((J : ℝ) * Real.log ε) * K) = ((K * J : ℕ) : ℝ) * Real.log ε by push_cast; ring,
-    Real.exp_nat_mul, Real.exp_log hε]
+    Real.exp_natCast_mul, Real.exp_log hε]
 
 private theorem rate_trial_amplification {μ : PtNorm 1} {t s l c₁ B : ℝ} {K J : ℕ}
     (hQl : 0 ≤ scaleR μ l t) (hJ : 2 * B ≤ c₁ * Real.sqrt J)
@@ -218,7 +218,7 @@ private theorem approach_rate_bad_witness_bound {F : Measure ℝ≥0} [IsProbabi
   apply add_le_add hbad
   have hd := measure_disjointSegmentSavingEvent_le hP μ t L κ (κ + b)
     (bandRegion μ t L ρ b κ y 3) hsav
-  exact hd.trans (pow_le_pow_left' hup 2)
+  exact hd.trans (pow_le_pow_left hup 2)
 
 private theorem approach_rate_grid_estimates {K N : ℕ} {CB γ B B₁ Hmax M₀ T₀ Qr : ℝ}
     (hKpos : 0 < (K : ℝ)) (hγ : 0 < γ) (hNgrid : CB ≤ (N : ℝ) * (γ / 2))
@@ -369,7 +369,7 @@ private theorem approach_rate_choose_parameters {c C c₁ C₁ M₀ ξ : ℝ}
   let η := Real.exp (-(γ * (K : ℝ) / 2))
   have herr : 1250 * η + 3 * pmin ^ 2 ≤ ξ / 2 := by
     dsimp only [η, pmin]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     have he : (2 : ℕ) * (-(CB * (K : ℝ))) = -(2 * CB * K) := by push_cast; ring
     rw [he]
     exact hKc K (by dsimp only [K]; omega)
@@ -379,10 +379,10 @@ private theorem approach_rate_choose_parameters {c C c₁ C₁ M₀ ξ : ℝ}
   exact ⟨J, hJ, hJgain, N, hN, hNgrid, K, hK, hCB, hθ, hB₁, hD, hDB,
     hgB, hgθ, hhalf, herr, hsmall, hlarge⟩
 
-/-- The uniform saving and conditional failure estimates of e:make, conditional on
-the published layered trial, regional span, and scale growth estimates. -/
-theorem approach_rate_of_useful_of_inputs
-    (h_layered_trial_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_layered_trial_of_useful` in `approach_rate_of_useful_of_inputs`.
+-/
+private abbrev LayeredTrialOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ c₁ C₁ : ℝ, 0 < c₁ ∧ 0 < C₁ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
@@ -393,8 +393,12 @@ theorem approach_rate_of_useful_of_inputs
             (cutSite (k ^ 19) (κ + m) y₁),
           IsLayeredWalk (k ^ 19) κ (κ + m) π ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ -(c₁ * scaleR μ (m * k ^ 19 : ℕ) t) ∧
-          ∀ v ∈ π.support, |lineOffset t h v| ≤ C₁ * scaleW μ (m * k ^ 19 : ℕ) t})
-    (h_region_reducedCost_span_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+          ∀ v ∈ π.support, |lineOffset t h v| ≤ C₁ * scaleW μ (m * k ^ 19 : ℕ) t}
+
+/-- The statement assumed as `h_region_reducedCost_span_of_useful` in
+`approach_rate_of_useful_of_inputs`. -/
+private abbrev RegionReducedCostSpanOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
     UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -405,17 +409,21 @@ theorem approach_rate_of_useful_of_inputs
             b ≤ lineOffset t 0 z ∧ lineOffset t 0 z ≤ b + D * k * scaleW μ s t) ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω π <
             c * transverseSpan t π / scaleR μ s t - C * v * k * scaleR μ s t} ≤
-        ENNReal.ofReal (C * (1 + D) * k ^ 2 * Real.exp (-(c * v * k))))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        ENNReal.ofReal (C * (1 + D) * k ^ 2 * Real.exp (-(c * v * k)))
+
+/-- The statement assumed as `h_scaleR_growth` in `approach_rate_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The conclusion of `approach_rate_of_useful_of_inputs`. -/
+private abbrev ApproachRateOfUsefulOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∀ M₀ : ℝ, 1 ≤ M₀ → ∀ ξ : ℝ, 0 < ξ → ∃ Hmax CF : ℝ, 0 < Hmax ∧ 1 ≤ CF ∧ ∃ k₀ ρ₀ : ℕ,
     ∃ (b : ℕ → ℝ → ℕ → ℕ) (hgt : ℕ → ℝ → ℕ → ℝ),
     ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ ρ : ℕ, ρ₀ ≤ ρ →
@@ -433,7 +441,210 @@ theorem approach_rate_of_useful_of_inputs
           {ω | ¬ MakeGood μ t (k ^ 19) ρ (b k t ρ) κ y (hgt k t ρ) Hmax M₀ ω}) ≤
         ENNReal.ofReal (ξ / 2) * P {ω | ∃ (u v : Vertex 1) (π : (latticeGraph 1).Walk u v),
           IsSegmentIn (k ^ 19) κ (κ + b k t ρ) (bandRegion μ t (k ^ 19) ρ (b k t ρ) κ y 1) π ∧
-          hgt k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π} := by
+          hgt k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π}
+
+private theorem approach_rate_of_useful_of_inputs_core_part1 (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (M₀ ξ : ℝ) (hξ : (0 : ℝ) < ξ) (c₁ C₁ : ℝ)
+    (_hc₁ : (0 : ℝ) < c₁) (kt : ℕ)
+    (_htrial : ∀ (k : ℕ), kt ≤ k → ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (m : ℕ), (1 : ℕ) ≤ m → (↑(m * k
+        ^ (19 : ℕ)) : ℝ) ≤ (4 : ℝ) * (↑(k ^ (20 : ℕ)) : ℝ) ^ (1.01 : ℝ) → ∀ (κ : ℤ) (h : ℝ) (y₀ y₁
+        : ℤ), |lineOffset t h (cutSite (k ^ (19 : ℕ)) κ y₀)| ≤ (1 : ℝ) → |lineOffset t h (cutSite
+        (k ^ (19 : ℕ)) (κ + (↑m : ℤ)) y₁)| ≤ (1 : ℝ) → ENNReal.ofReal c₁ ≤ (P : Set (Config (1 :
+        ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ∃ (π : (latticeGraph (1 : ℕ)).Walk (cutSite (k ^ (19 :
+        ℕ)) κ y₀) (cutSite (k ^ (19 : ℕ)) (κ + (↑m : ℤ)) y₁)), IsLayeredWalk (k ^ (19 : ℕ)) κ (κ +
+        (↑m : ℤ)) π ∧ reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ -(c₁ * scaleR μ (↑(m * k ^ (19
+        : ℕ)) : ℝ) t) ∧ ∀ v ∈ π.support, |lineOffset t h v| ≤ C₁ * scaleW μ (↑(m * k ^ (19 : ℕ)) :
+        ℝ) t}) (c C : ℝ) (hc : (0 : ℝ) < c) (_hC : (0 : ℝ) < C)
+    (_hregional : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (s : ℝ), (1 : ℝ) ≤ s → ∀ (k D v : ℝ), (1 : ℝ) ≤
+        k → (1 : ℝ) ≤ D → (1 : ℝ) ≤ v → ∀ (a b : ℝ), (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config
+        (1 : ℕ) | ∃ (x : Vertex (1 : ℕ)) (y : Vertex (1 : ℕ)) (π : (latticeGraph (1 : ℕ)).Walk x
+        y), (∀ z ∈ π.support, a ≤ (↑z.1 : ℝ) ∧ (↑z.1 : ℝ) ≤ a + k * s ∧ b ≤ lineOffset t (0 : ℝ) z
+        ∧ lineOffset t (0 : ℝ) z ≤ b + D * k * scaleW μ s t) ∧ reducedCost μ t (deriv (slopeCost
+        μ) t) ω π < c * transverseSpan t π / scaleR μ s t - C * v * k * scaleR μ s t} ≤
+        ENNReal.ofReal (C * ((1 : ℝ) + D) * k ^ (2 : ℕ) * Real.exp (-(c * v * k)))) (g : ℝ)
+    (_hg : (0 : ℝ) < g)
+    (_hgrowth : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → g * (s / r) ^ (1
+        / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ g * s ^
+        (1 / 4 : ℝ) ≤ scaleR μ s t) :
+    let B : ℝ := C + (2 : ℝ)
+    ∀ (J : ℕ) (_hJ : (1 : ℕ) ≤ J) (_hJgain : (2 : ℝ) * (C + (2 : ℝ)) ≤ c₁ * √(↑J : ℝ)) (N : ℕ)
+      (_hN : (1 : ℕ) ≤ N) (K : ℕ) (_hK : (1 : ℕ) ≤ K)
+      (_hCB : (0 : ℝ) < -((↑J : ℝ) * Real.log (min (1 / 2 : ℝ) c₁)))
+      (_hθ : (0 : ℝ) < (C + (2 : ℝ)) / (↑N : ℝ))
+      (_hD : (2 : ℝ) ≤ max (2 : ℝ) (max C₁ ((18 : ℝ) * max ((2 : ℝ) * (C + (2 : ℝ))) (C * max (1 :
+          ℝ) ((6 : ℝ) * -((↑J : ℝ) * Real.log (min (1 / 2 : ℝ) c₁)) / c)) / c)))
+      (_herr :
+          have pmin := Real.exp (-(-((↑J : ℝ) * Real.log (min (1 / 2 : ℝ) c₁)) * (↑K : ℝ)));
+          have η := Real.exp (-(c / (2 : ℝ) * (↑K : ℝ) / (2 : ℝ)));
+          (1250 : ℝ) * η + (3 : ℝ) * pmin ^ (2 : ℕ) ≤ ξ / (2 : ℝ))
+      (_hlarge : ENNReal.ofReal (C * ((1 : ℝ) + (12 : ℝ) * max (2 : ℝ) (max C₁ ((18 : ℝ) * max ((2
+          : ℝ) * (C + (2 : ℝ))) (C * max (1 : ℝ) ((6 : ℝ) * -((↑J : ℝ) * Real.log (min (1 / 2 : ℝ)
+          c₁)) / c)) / c))) * (↑K : ℝ) ^ (2 : ℕ) * Real.exp (-(c * max (1 : ℝ) ((6 : ℝ) * -((↑J :
+          ℝ) * Real.log (min (1 / 2 : ℝ) c₁)) / c) * (↑K : ℝ)))) ≤ ENNReal.ofReal (Real.exp (-((3
+          : ℝ) * -((↑J : ℝ) * Real.log (min (1 / 2 : ℝ) c₁)) * (↑K : ℝ))))) (_hB : (0 : ℝ) < B),
+    let ε : ℝ := min (1 / 2 : ℝ) c₁
+    ∀ (_hε : (0 : ℝ) < ε) (_hεc : ε ≤ c₁),
+    let CB : ℝ := -((↑J : ℝ) * Real.log ε)
+    let γ : ℝ := c / (2 : ℝ)
+    let θ : ℝ := B / (↑N : ℝ)
+    let v : ℝ := max (1 : ℝ) ((6 : ℝ) * CB / c)
+    ∀ (_hv : (1 : ℝ) ≤ v),
+    let B₁ : ℝ := max ((2 : ℝ) * B) (C * v)
+    ∀ (_hB₁C : C * v ≤ B₁),
+    let D : ℝ := max (2 : ℝ) (max C₁ ((18 : ℝ) * B₁ / c))
+    ∀ (_hDpos : (0 : ℝ) < D) (_hDC : C₁ ≤ D),
+    let A : ℝ := C * ((1 : ℝ) + (12 : ℝ) * D)
+    ∀ (_hKreal : (1 : ℝ) ≤ (↑K : ℝ)),
+    let Hmax : ℝ := B₁ * √((↑K : ℝ) / D)
+    let pmin : ℝ := Real.exp (-(CB * (↑K : ℝ)))
+    let δ : ℝ := Real.exp (-((3 : ℝ) * CB * (↑K : ℝ)))
+    let η : ℝ := Real.exp (-(γ * (↑K : ℝ) / (2 : ℝ)))
+    ∀ (_hpmin : (0 : ℝ) < pmin) (_hpmin₁ : pmin ≤ (1 : ℝ)) (_hδeq : δ = pmin ^ (3 : ℕ)) (ρ₀ : ℕ)
+      (kw : ℕ) (_hkw : ∀ k ≥ kw, (2 : ℝ) ≤ g * ((↑k : ℝ) ^ (19 : ℕ)) ^ (1 / 4 : ℝ)),
+    let k₀ : ℕ := max (1 : ℕ) (max kt kw)
+    let ρmin : ℕ := max (1 : ℕ) ρ₀
+    let M : ℕ → ℝ → ℕ → ℕ := fun (k : ℕ) (t : ℝ) (ρ : ℕ) ↦ approachTrialBlockCount μ t (k ^ (19 :
+        ℕ)) ρ J D (↑K : ℝ)
+    let band : ℕ → ℝ → ℕ → ℕ := fun (k : ℕ) (t : ℝ) (ρ : ℕ) ↦ K * J * M k t ρ
+    let T : ℕ → ℝ → ℕ → ℝ := fun (k : ℕ) (t : ℝ) (ρ : ℕ) ↦ (↑K : ℝ) * scaleR μ ((↑(M k t ρ * J) :
+        ℝ) * (↑(k ^ (19 : ℕ)) : ℝ)) t
+    let a : ℕ → ℝ := fun (i : ℕ) ↦ B + (↑i : ℝ) * θ
+    let saving : ℕ → ℝ → ℕ → ℕ → Set (Config (1 : ℕ)) := fun (k : ℕ) (t : ℝ) (ρ i : ℕ) ↦
+        segmentSavingEvent μ t (k ^ (19 : ℕ)) (0 : ℤ) (↑(band k t ρ) : ℤ) (bandRegion μ t (k ^ (19
+        : ℕ)) ρ (band k t ρ) (0 : ℤ) (0 : ℤ) (1 : ℝ)) (a i * T k t ρ)
+    let index : ℕ → ℝ → ℕ → ℕ := fun (k : ℕ) (t : ℝ) (ρ : ℕ) ↦ Nat.findGreatest (fun (i : ℕ) ↦ i <
+        N ∧ ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ i)).toReal ^ (2 : ℕ) ≤ η * ((P : Set
+        (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (i + (1 : ℕ)))).toReal) N
+    let height : ℕ → ℝ → ℕ → ℝ := fun (k : ℕ) (t : ℝ) (ρ : ℕ) ↦ a (index k t ρ + (1 : ℕ)) * T k t
+        ρ
+    ∀ (k : ℕ) (_hk : k₀ ≤ k) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ)) (ρ : ℕ) (_hρ : ρmin ≤ ρ)
+      (_hrCap : (↑(ρ * k ^ (19 : ℕ)) : ℝ) ≤ (4 : ℝ) * (↑(k ^ (20 : ℕ)) : ℝ) ^ (1.01 : ℝ)),
+    let L : ℕ := k ^ (19 : ℕ)
+    let m : ℕ := M k t ρ
+    let b : ℕ := band k t ρ
+    let s : ℝ := (↑(m * J) : ℝ) * (↑L : ℝ)
+    let l : ℝ := (↑m : ℝ) * (↑L : ℝ)
+    let r : ℝ := (↑ρ : ℝ) * (↑L : ℝ)
+    let Q : ℝ := scaleR μ s t
+    let Qr : ℝ := scaleR μ r t
+    let T₀ : ℝ := T k t ρ
+    ∀ (_hk₁ : (1 : ℕ) ≤ k) (_hL : (1 : ℕ) ≤ L) (_hLpos : (0 : ℝ) < (↑L : ℝ)) (_hρ₁ : (1 : ℕ) ≤ ρ)
+      (_hr₁ : (1 : ℝ) ≤ r) (_hrpos : (0 : ℝ) < r) (_hT : T₀ = (↑K : ℝ) * Q)
+      (_hW : (4 : ℝ) ≤ scaleW μ r t) (_hm : (1 : ℕ) ≤ m) (_hs : (1 : ℝ) ≤ s)
+      (_hWlo : D * (↑K : ℝ) * scaleW μ s t ≤ scaleW μ r t)
+      (_hWhi : scaleW μ r t ≤ (2 : ℝ) * D * (↑K : ℝ) * scaleW μ s t)
+      (_hQ : (0 : ℝ) < scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t)
+      (_hTpos : (0 : ℝ) < (↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t)
+      (_hb₂ : (2 : ℕ) * (K * J * m) ≤ ρ)
+      (_hlen : (↑(K * J * m) : ℝ) * (↑L : ℝ) = (↑K : ℝ) * ((↑(m * J) : ℝ) * (↑L : ℝ)))
+      (_hHlo : max ((2 : ℝ) * (C + (2 : ℝ))) (C * max (1 : ℝ) ((6 : ℝ) * -((↑J : ℝ) * Real.log
+          (min (1 / 2 : ℝ) c₁)) / c)) * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t) ≤ max
+          ((2 : ℝ) * (C + (2 : ℝ))) (C * max (1 : ℝ) ((6 : ℝ) * -((↑J : ℝ) * Real.log (min (1 / 2
+          : ℝ) c₁)) / c)) * √((↑K : ℝ) / D) * scaleR μ ((↑ρ : ℝ) * (↑L : ℝ)) t)
+      (_hHhi : max ((2 : ℝ) * (C + (2 : ℝ))) (C * max (1 : ℝ) ((6 : ℝ) * -((↑J : ℝ) * Real.log
+          (min (1 / 2 : ℝ) c₁)) / c)) * √((↑K : ℝ) / D) * scaleR μ ((↑ρ : ℝ) * (↑L : ℝ)) t ≤ (2 :
+          ℝ) * max ((2 : ℝ) * (C + (2 : ℝ))) (C * max (1 : ℝ) ((6 : ℝ) * -((↑J : ℝ) * Real.log
+          (min (1 / 2 : ℝ) c₁)) / c)) * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t))
+      (_hwidthCost : (8 : ℝ) * max ((2 : ℝ) * (C + (2 : ℝ))) (C * max (1 : ℝ) ((6 : ℝ) * -((↑J :
+          ℝ) * Real.log (min (1 / 2 : ℝ) c₁)) / c)) * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L :
+          ℝ)) t) ≤ c * (scaleW μ ((↑ρ : ℝ) * (↑L : ℝ)) t / (2 : ℝ)) / scaleR μ ((↑(m * J) : ℝ) *
+          (↑L : ℝ)) t - C * v * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t))
+      (_hspan_pos : (0 : ℝ) < c * (scaleW μ ((↑ρ : ℝ) * (↑L : ℝ)) t / (2 : ℝ)) / scaleR μ ((↑(m *
+          J) : ℝ) * (↑L : ℝ)) t - C * v * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t))
+      (_hBad : ∀ (κ y : ℤ) (v' : ℝ), (1 : ℝ) ≤ v' → (P : Set (Config (1 : ℕ)) → ℝ≥0∞)
+          (approachSpanBadEvent μ t (bandRegion μ t L ρ b κ y (3 : ℝ)) c Q (C * v' * T₀)) ≤
+          ENNReal.ofReal (A * (↑K : ℝ) ^ (2 : ℕ) * Real.exp (-(c * v' * (↑K : ℝ)))))
+      (_hBadLarge : ∀ (κ y : ℤ), (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (approachSpanBadEvent μ t
+          (bandRegion μ t L ρ b κ y (3 : ℝ)) c Q (C * v * T₀)) ≤ ENNReal.ofReal δ)
+      (_haLo : ∀ (i : ℕ), B ≤ a i) (_haHi : ∀ i ≤ N, a i ≤ (2 : ℝ) * B) (_hl₁ : (1 : ℝ) ≤ l)
+      (_hlpos : (0 : ℝ) < l) (_hsForm : s = (↑J : ℝ) * l) (_hls : l ≤ s) (_hlr : l ≤ r)
+      (_hlCap : (↑(m * k ^ (19 : ℕ)) : ℝ) ≤ (4 : ℝ) * (↑(k ^ (20 : ℕ)) : ℝ) ^ (1.01 : ℝ))
+      (_hWall : C₁ * scaleW μ l t ≤ scaleW μ r t) (_hQlratio : Q ≤ √(↑J : ℝ) * scaleR μ l t)
+      (_hglue : (∀ (i : ℤ) (h : ℝ) (y₀ y₁ : ℤ), |lineOffset t h (cutSite L i y₀)| ≤ (1 : ℝ) →
+          |lineOffset t h (cutSite L (i + (↑m : ℤ)) y₁)| ≤ (1 : ℝ) → ENNReal.ofReal ε ≤ (P : Set
+          (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ∃ (p : (latticeGraph (1 : ℕ)).Walk
+          (cutSite L i y₀) (cutSite L (i + (↑m : ℤ)) y₁)), IsLayeredWalk L i (i + (↑m : ℤ)) p ∧
+          reducedCost μ t (deriv (slopeCost μ) t) ω p ≤ -(c₁ * scaleR μ l t) ∧ ∀ v ∈ p.support,
+          |lineOffset t h v| ≤ C₁ * scaleW μ l t}) → ENNReal.ofReal ε ^ (K * J) ≤ (P : Set (Config
+          (1 : ℕ)) → ℝ≥0∞) (segmentSavingEvent μ t L (0 : ℤ) ((0 : ℤ) + (↑(K * J * m) : ℤ))
+          (bandRegion μ t L ρ (K * J * m) (0 : ℤ) (0 : ℤ) (1 : ℝ)) ((↑(K * J) : ℝ) * (c₁ * scaleR
+          μ l t))))
+      (_hTrialBound : ENNReal.ofReal ε ^ (K * J) ≤ (P : Set (Config (1 : ℕ)) → ℝ≥0∞)
+          (segmentSavingEvent μ t L (0 : ℤ) (↑b : ℤ) (bandRegion μ t L ρ b (0 : ℤ) (0 : ℤ) (1 :
+          ℝ)) ((↑(K * J) : ℝ) * (c₁ * scaleR μ l t))))
+      (_hLo : ∀ i ≤ N, ENNReal.ofReal pmin ≤ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ i))
+      (_hi : Nat.findGreatest (fun (i : ℕ) ↦ i < N ∧ ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k
+          t ρ i)).toReal ^ (2 : ℕ) ≤ Real.exp (-(γ * (↑K : ℝ) / (2 : ℝ))) * ((P : Set (Config (1 :
+          ℕ)) → ℝ≥0∞) (saving k t ρ (i + (1 : ℕ)))).toReal) N < N)
+      (_hgrid : ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (Nat.findGreatest (fun (i : ℕ) ↦
+          i < N ∧ ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ i)).toReal ^ (2 : ℕ) ≤ Real.exp
+          (-(γ * (↑K : ℝ) / (2 : ℝ))) * ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (i + (1 :
+          ℕ)))).toReal) N))).toReal ^ (2 : ℕ) ≤ Real.exp (-(γ * (↑K : ℝ) / (2 : ℝ))) * ((P : Set
+          (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (Nat.findGreatest (fun (i : ℕ) ↦ i < N ∧ ((P :
+          Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ i)).toReal ^ (2 : ℕ) ≤ Real.exp (-(γ * (↑K :
+          ℝ) / (2 : ℝ))) * ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (i + (1 :
+          ℕ)))).toReal) N + (1 : ℕ)))).toReal)
+      (_hsav : (fun (i : ℕ) ↦ B + (↑i : ℝ) * (B / (↑N : ℝ))) (Nat.findGreatest (fun (i : ℕ) ↦ i <
+          N ∧ ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ i)).toReal ^ (2 : ℕ) ≤ Real.exp
+          (-(γ * (↑K : ℝ) / (2 : ℝ))) * ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (i + (1 :
+          ℕ)))).toReal) N) * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t) < (fun (i : ℕ) ↦
+          B + (↑i : ℝ) * (B / (↑N : ℝ))) (Nat.findGreatest (fun (i : ℕ) ↦ i < N ∧ ((P : Set
+          (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ i)).toReal ^ (2 : ℕ) ≤ Real.exp (-(γ * (↑K : ℝ) /
+          (2 : ℝ))) * ((P : Set (Config (1 : ℕ)) → ℝ≥0∞) (saving k t ρ (i + (1 : ℕ)))).toReal) N +
+          (1 : ℕ)) * ((↑K : ℝ) * scaleR μ ((↑(m * J) : ℝ) * (↑L : ℝ)) t) - M₀ * Qr),
+    let _i : ℕ := index k t ρ
+    let _h : ℝ := height k t ρ
+    ∀ (κ y : ℤ), ENNReal.ofReal (Real.exp (CB * (↑K : ℝ)))⁻¹ ≤ (P : Set (Config (1 : ℕ)) → ℝ≥0∞)
+        {ω : Config (1 : ℕ) | ∃ (u : Vertex (1 : ℕ)) (v : Vertex (1 : ℕ)) (π : (latticeGraph (1 :
+        ℕ)).Walk u v), IsSegmentIn (k ^ (19 : ℕ)) κ (κ + (↑(band k t ρ) : ℤ)) (bandRegion μ t (k ^
+        (19 : ℕ)) ρ (band k t ρ) κ y (1 : ℝ)) π ∧ height k t ρ ≤ -reducedCost μ t (deriv
+        (slopeCost μ) t) ω π} ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) ({ω : Config (1 : ℕ) | ∃ (u :
+        Vertex (1 : ℕ)) (v : Vertex (1 : ℕ)) (π : (latticeGraph (1 : ℕ)).Walk u v), IsSegmentIn (k
+        ^ (19 : ℕ)) κ (κ + (↑(band k t ρ) : ℤ)) (bandRegion μ t (k ^ (19 : ℕ)) ρ (band k t ρ) κ y
+        (1 : ℝ)) π ∧ height k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π} ∩ {ω : Config (1
+        : ℕ) | ¬MakeGood μ t (k ^ (19 : ℕ)) ρ (band k t ρ) κ y (height k t ρ) Hmax M₀ ω}) ≤
+        ENNReal.ofReal (ξ / (2 : ℝ)) * (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ∃
+        (u : Vertex (1 : ℕ)) (v : Vertex (1 : ℕ)) (π : (latticeGraph (1 : ℕ)).Walk u v),
+        IsSegmentIn (k ^ (19 : ℕ)) κ (κ + (↑(band k t ρ) : ℤ)) (bandRegion μ t (k ^ (19 : ℕ)) ρ
+        (band k t ρ) κ y (1 : ℝ)) π ∧ height k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π}
+          := by
+  intro B J hJ hJgain N hN K hK hCB hθ hD herr hlarge hB ε hε hεc CB γ θ v hv B₁ hB₁C D hDpos hDC
+    A hKreal Hmax pmin δ η hpmin hpmin₁ hδeq ρ₀ kw hkw k₀ ρmin M band T a saving index height k hk
+      t ht ρ hρ hrCap L m b s l r Q Qr T₀ hk₁ hL hLpos hρ₁ hr₁ hrpos hT hW hm hs hWlo hWhi hQ
+        hTpos hb₂ hlen hHlo hHhi hwidthCost hspan_pos hBad hBadLarge haLo haHi hl₁ hlpos hsForm
+          hls hlr hlCap hWall hQlratio hglue hTrialBound hLo hi hgrid hsav i h κ y
+  let S := segmentSavingEvent μ t L κ (κ + b) (bandRegion μ t L ρ b κ y 1) h
+  have htrans : P S = P (saving k t ρ (i + 1)) :=
+    measure_segmentSavingEvent_band_translate hP μ t hL ρ b κ y 1 h
+  have hSlo : ENNReal.ofReal pmin ≤ P S := htrans ▸ hLo (i + 1) hi
+  constructor
+  · change ENNReal.ofReal (Real.exp (CB * K))⁻¹ ≤ P S
+    rw [← Real.exp_neg]
+    exact hSlo
+  · let E := S ∩ {ω | ¬ MakeGood μ t L ρ b κ y h Hmax M₀ ω}
+    change P E ≤ ENNReal.ofReal (ξ / 2) * P S
+    have hfail := approach_rate_bad_witness_bound hP μ κ y hL hc.le hQ
+      (mul_nonneg (hB.le.trans (haLo i)) hTpos.le) hW hspan_pos
+      ((mul_le_mul_of_nonneg_right hB₁C hTpos.le).trans hHlo)
+      (by
+        have hh := mul_le_mul_of_nonneg_left hHhi (by norm_num : (0 : ℝ) ≤ 4)
+        linarith only [hh, hwidthCost]) hsav (hBadLarge κ y)
+    exact rate_failure_measure E S (saving k t ρ i) (Real.exp_pos _).le hξ.le hpmin.le hpmin₁
+      (by simpa only [ENNReal.toReal_ofReal hpmin.le] using
+        ENNReal.toReal_mono (measure_ne_top P S) hSlo)
+      hδeq.le (by rw [htrans]; exact hgrid) herr hfail
+
+/-- The proof of `approach_rate_of_useful_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem approach_rate_of_useful_of_inputs_core
+    (h_layered_trial_of_useful : LayeredTrialOfUsefulInput)
+    (h_region_reducedCost_span_of_useful : RegionReducedCostSpanOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ApproachRateOfUsefulOfInputsConclusion P μ := by
+  unfold ApproachRateOfUsefulOfInputsConclusion
   classical
   intro M₀ hM ξ hξ
   obtain ⟨c₁, C₁, hc₁, hC₁, kt, htrial⟩ := h_layered_trial_of_useful F hU P hP μ hμ
@@ -472,7 +683,7 @@ theorem approach_rate_of_useful_of_inputs
   have hpmin₁ : pmin ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))
   have hδeq : δ = pmin ^ 3 := by
     dsimp only [δ, pmin]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     push_cast
     ring_nf
   obtain ⟨ρ₀, hpick⟩ := approachTrialBlockCount_spec μ g D K hg hD hKreal hJ
@@ -613,26 +824,68 @@ theorem approach_rate_of_useful_of_inputs
   refine ⟨hb₁, hb₂, ?_, ?_, ?_⟩
   · simpa only [height, index, a, θ, η, T₀, T, Qr, r, L, s, m, Nat.cast_mul] using hheightLo
   · simpa only [height, index, a, θ, η, T₀, T, Qr, r, L, s, m, Nat.cast_mul] using hheightHi
-  intro κ y
-  let S := segmentSavingEvent μ t L κ (κ + b) (bandRegion μ t L ρ b κ y 1) h
-  have htrans : P S = P (saving k t ρ (i + 1)) :=
-    measure_segmentSavingEvent_band_translate hP μ t hL ρ b κ y 1 h
-  have hSlo : ENNReal.ofReal pmin ≤ P S := htrans ▸ hLo (i + 1) hi
-  constructor
-  · change ENNReal.ofReal (Real.exp (CB * K))⁻¹ ≤ P S
-    rw [← Real.exp_neg]
-    exact hSlo
-  · let E := S ∩ {ω | ¬ MakeGood μ t L ρ b κ y h Hmax M₀ ω}
-    change P E ≤ ENNReal.ofReal (ξ / 2) * P S
-    have hfail := approach_rate_bad_witness_bound hP μ κ y hL hc.le hQ
-      (mul_nonneg (hB.le.trans (haLo i)) hTpos.le) hW hspan_pos
-      ((mul_le_mul_of_nonneg_right hB₁C hTpos.le).trans hHlo)
-      (by
-        have hh := mul_le_mul_of_nonneg_left hHhi (by norm_num : (0 : ℝ) ≤ 4)
-        linarith only [hh, hwidthCost]) hsav (hBadLarge κ y)
-    exact rate_failure_measure E S (saving k t ρ i) (Real.exp_pos _).le hξ.le hpmin.le hpmin₁
-      (by simpa only [ENNReal.toReal_ofReal hpmin.le] using
-        ENNReal.toReal_mono (measure_ne_top P S) hSlo)
-      hδeq.le (by rw [htrans]; exact hgrid) herr hfail
+  exact approach_rate_of_useful_of_inputs_core_part1 F P hP μ M₀ ξ hξ c₁ C₁ hc₁ kt htrial c C hc
+    hC hregional g hg hgrowth J hJ hJgain N hN K hK hCB hθ hD herr hlarge hB hε hεc hv hB₁C hDpos
+    hDC hKreal hpmin hpmin₁ hδeq ρ₀ kw hkw k hk t ht ρ hρ hrCap hk₁ hL hLpos hρ₁ hr₁ hrpos hT hW
+    hm hs hWlo hWhi hQ hTpos hb₂ hlen hHlo hHhi hwidthCost hspan_pos hBad hBadLarge haLo haHi hl₁
+    hlpos hsForm hls hlr hlCap hWall hQlratio hglue hTrialBound hLo hi hgrid hsav
+
+/-- The uniform saving and conditional failure estimates of e:make, conditional on
+the published layered trial, regional span, and scale growth estimates. -/
+theorem approach_rate_of_useful_of_inputs
+    (h_layered_trial_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c₁ C₁ : ℝ, 0 < c₁ ∧ 0 < C₁ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+      ∀ m : ℕ, 1 ≤ m → ((m * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      ∀ (κ : ℤ) (h : ℝ) (y₀ y₁ : ℤ), |lineOffset t h (cutSite (k ^ 19) κ y₀)| ≤ 1 →
+        |lineOffset t h (cutSite (k ^ 19) (κ + m) y₁)| ≤ 1 →
+        ENNReal.ofReal c₁ ≤ P {ω | ∃ π : (latticeGraph 1).Walk (cutSite (k ^ 19) κ y₀)
+            (cutSite (k ^ 19) (κ + m) y₁),
+          IsLayeredWalk (k ^ 19) κ (κ + m) π ∧
+          reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ -(c₁ * scaleR μ (m * k ^ 19 : ℕ) t) ∧
+          ∀ v ∈ π.support, |lineOffset t h v| ≤ C₁ * scaleW μ (m * k ^ 19 : ℕ) t})
+    (h_region_reducedCost_span_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+    UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℝ, 1 ≤ s →
+      ∀ k D v : ℝ, 1 ≤ k → 1 ≤ D → 1 ≤ v → ∀ a b : ℝ,
+      P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+          (∀ z ∈ π.support, a ≤ z.1 ∧ (z.1 : ℝ) ≤ a + k * s ∧
+            b ≤ lineOffset t 0 z ∧ lineOffset t 0 z ≤ b + D * k * scaleW μ s t) ∧
+          reducedCost μ t (deriv (slopeCost μ) t) ω π <
+            c * transverseSpan t π / scaleR μ s t - C * v * k * scaleR μ s t} ≤
+        ENNReal.ofReal (C * (1 + D) * k ^ 2 * Real.exp (-(c * v * k))))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∀ M₀ : ℝ, 1 ≤ M₀ → ∀ ξ : ℝ, 0 < ξ → ∃ Hmax CF : ℝ, 0 < Hmax ∧ 1 ≤ CF ∧ ∃ k₀ ρ₀ : ℕ,
+    ∃ (b : ℕ → ℝ → ℕ → ℕ) (hgt : ℕ → ℝ → ℕ → ℝ),
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ ρ : ℕ, ρ₀ ≤ ρ →
+      ((ρ * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      1 ≤ b k t ρ ∧ 2 * b k t ρ ≤ ρ ∧
+      2 * M₀ * scaleR μ (ρ * k ^ 19 : ℕ) t ≤ hgt k t ρ ∧
+      hgt k t ρ ≤ Hmax * scaleR μ (ρ * k ^ 19 : ℕ) t ∧
+      ∀ κ y : ℤ,
+        ENNReal.ofReal CF⁻¹ ≤ P {ω | ∃ (u v : Vertex 1) (π : (latticeGraph 1).Walk u v),
+          IsSegmentIn (k ^ 19) κ (κ + b k t ρ) (bandRegion μ t (k ^ 19) ρ (b k t ρ) κ y 1) π ∧
+          hgt k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π} ∧
+        P ({ω | ∃ (u v : Vertex 1) (π : (latticeGraph 1).Walk u v),
+            IsSegmentIn (k ^ 19) κ (κ + b k t ρ) (bandRegion μ t (k ^ 19) ρ (b k t ρ) κ y 1) π ∧
+            hgt k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π} ∩
+          {ω | ¬ MakeGood μ t (k ^ 19) ρ (b k t ρ) κ y (hgt k t ρ) Hmax M₀ ω}) ≤
+        ENNReal.ofReal (ξ / 2) * P {ω | ∃ (u v : Vertex 1) (π : (latticeGraph 1).Walk u v),
+          IsSegmentIn (k ^ 19) κ (κ + b k t ρ) (bandRegion μ t (k ^ 19) ρ (b k t ρ) κ y 1) π ∧
+          hgt k t ρ ≤ -reducedCost μ t (deriv (slopeCost μ) t) ω π} :=
+  approach_rate_of_useful_of_inputs_core h_layered_trial_of_useful
+    h_region_reducedCost_span_of_useful h_scaleR_growth F hU P hP μ hμ
 
 end FPPCurvature

@@ -52,22 +52,22 @@ variable {w : E}
 /-- The segment face of the edge `[w, b]` of `X`, as a face of rank `2` through `w`. -/
 private noncomputable def edgeFaceAt (X : Set E) (w : E) (b : {b // IsEdge X w b}) :
     {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} :=
-  ⟨⟨segment ℝ w b.1, (isEdge_iff_isFaceOf_segment.1 b.2).2⟩,
-    (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 b.2).1,
-    left_mem_segment ℝ w b.1⟩
+  ⟨⟨segment ℝ w b.val, (isEdge_iff_isFaceOf_segment.1 b.property).2⟩,
+    (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 b.property).1,
+    left_mem_segment ℝ w b.val⟩
 
 /-- The edges of `X` through a vertex `w` are the segments `[w, b]` to its neighbours `b`. -/
 private theorem edgeFaceAt_bijective (hX : PolytopeSet X) (hw : w ∈ extremePoints ℝ X) :
     Function.Bijective (edgeFaceAt X w) := by
   have := hX.finite_face
   refine Function.Injective.bijective_of_nat_card_le (fun b b' h ↦ ?_) ?_
-  · have hseg : segment ℝ w b.1 = segment ℝ w b'.1 :=
-      congrArg (fun K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ↦ (K.1 : Set E)) h
-    have hmem : b.1 ∈ extremePoints ℝ (segment ℝ w b'.1) := by
+  · have hseg : segment ℝ w b.val = segment ℝ w b'.val :=
+      congrArg (fun K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)} ↦ (K.val : Set E)) h
+    have hmem : b.val ∈ extremePoints ℝ (segment ℝ w b'.val) := by
       rw [← hseg, extremePoints_segment]
       exact mem_insert_of_mem _ rfl
     rw [extremePoints_segment, mem_insert_iff, mem_singleton_iff] at hmem
-    exact Subtype.ext (hmem.resolve_left (isEdge_iff_isFaceOf_segment.1 b.2).1.symm)
+    exact Subtype.ext (hmem.resolve_left (isEdge_iff_isFaceOf_segment.1 b.property).1.symm)
   · rw [hX.natCard_edges_mem_eq_ncard_isEdge hw, ← Nat.card_coe_set_eq]
     rfl
 

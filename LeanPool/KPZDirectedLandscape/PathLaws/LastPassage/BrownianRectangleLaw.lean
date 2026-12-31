@@ -59,10 +59,10 @@ input coordinates, including the horizontal branch at time zero
 noncomputable def rateOneRectangleValue (n : ℕ+) (T : ℝ≥0)
     (eg : (Fin n.val → ℝ) × (Fin (n.val + 1) → C(ℝ≥0, ℝ))) : ℝ :=
   sSup (insert
-    (lastPassage (rateOneHorizontalProfiles n eg.2) (horizontalInterval T T.2))
+    (lastPassage (rateOneHorizontalProfiles n eg.2) (horizontalInterval T T.val_nonneg))
     (Set.range (fun q : {q : Fin (n.val + 1) // q < Fin.last n.val} =>
       (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩) +
-        lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.2))))
+        lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.val_nonneg))))
 
 /-- The finite stationary rectangle readout is Borel measurable in the actual
 input coordinates (`eq:BDPstatcoupling`). -/
@@ -85,9 +85,10 @@ theorem measurable_rateOneRectangleValue (n : ℕ+) (T : ℝ≥0) :
   let b : Unit ⊕ {q : Fin (n.val + 1) // q < Fin.last n.val} →
       ((Fin n.val → ℝ) × (Fin (n.val + 1) → C(ℝ≥0, ℝ))) → ℝ :=
     Sum.elim
-      (fun _ eg => lastPassage (rateOneHorizontalProfiles n eg.2) (horizontalInterval T T.2))
+      (fun _ eg => lastPassage (rateOneHorizontalProfiles n eg.2)
+          (horizontalInterval T T.val_nonneg))
       (fun q eg => (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩) +
-        lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.2))
+        lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval T T.val_nonneg))
   have hb (a) : Measurable (b a) := by
     cases a with
     | inl u => exact (measurable_lastPassage_profiles _).comp (hh.measurable.comp measurable_snd)
@@ -114,19 +115,19 @@ theorem measurable_rateOneRectangleValue (n : ℕ+) (T : ℝ≥0) :
 
 private theorem lastPassage_congr_nonnegative {k : ℕ} (T : ℝ≥0)
     (f g : RowProfiles k) (h : ∀ i s, 0 ≤ s → f i s = g i s) :
-    lastPassage f (horizontalInterval T T.2) =
-      lastPassage g (horizontalInterval T T.2) := by
+    lastPassage f (horizontalInterval T T.val_nonneg) =
+      lastPassage g (horizontalInterval T T.val_nonneg) := by
   -- Every endpoint-extended coordinate of a weak tuple is nonnegative.
-  have hlength (γ : jumpSimplex k (horizontalInterval T T.2)) :
-      pathLength f (horizontalInterval T T.2) γ =
-        pathLength g (horizontalInterval T T.2) γ := by
+  have hlength (γ : jumpSimplex k (horizontalInterval T T.val_nonneg)) :
+      pathLength f (horizontalInterval T T.val_nonneg) γ =
+        pathLength g (horizontalInterval T T.val_nonneg) γ := by
     have ht (j : Fin (k + 2)) :
         0 ≤ Simplex.withEndpoints k 0 (T : ℝ) γ.val j := by
       refine Fin.cases ?_ (fun i => ?_) j
       · simp only [Simplex.withEndpoints, Fin.cons_zero, le_refl]
       · refine Fin.lastCases ?_ (fun i => ?_) i
         · simp only [Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_last]
-          exact_mod_cast T.2
+          exact_mod_cast T.val_nonneg
         · simpa only [Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_castSucc,
             horizontalInterval] using γ.property.1.1 i
     apply Finset.sum_congr rfl
@@ -148,21 +149,21 @@ theorem rateOneRectangleValue_eq (n : ℕ+) (T : ℝ≥0)
       (T : ℝ) + StationaryOCY.L M (-(T : ℝ)) 0 - M.val (Fin.last n.val) 0 := by
   -- On the weak simplex the horizontal profiles agree at every evaluation.
   have hh : lastPassage (rateOneHorizontalProfiles n (rectangleBrownianInput M))
-      (horizontalInterval T T.2) =
-      lastPassage (horizontalProfiles M.val 0) (horizontalInterval T T.2) := by
+      (horizontalInterval T T.val_nonneg) =
+      lastPassage (horizontalProfiles M.val 0) (horizontalInterval T T.val_nonneg) := by
     apply lastPassage_congr_nonnegative
     intro i s hs
     lift s to ℝ≥0 using hs
     rw [horizontalProfiles_eq_rectangleBrownianInput]
-    simp only [rateOneHorizontalProfiles, ContinuousMap.add_apply, ContinuousMap.comp_apply,
+    simp only [rateOneHorizontalProfiles, add_apply, ContinuousMap.comp_apply,
       ContinuousMap.coe_mk, Real.toNNReal_coe]
     split_ifs <;> rfl
   -- The vertical offset is strictly positive, so its first row has no drift.
   have hv (q : Fin (n.val + 1)) (hq : q < Fin.last n.val) :
       lastPassage (rateOneVerticalProfiles n (rectangleBrownianInput M) q)
-          (horizontalInterval T T.2) =
+          (horizontalInterval T T.val_nonneg) =
         lastPassage (verticalProfiles M.val 0 q (Fin.zero_le q))
-          (horizontalInterval T T.2) := by
+          (horizontalInterval T T.val_nonneg) := by
     apply lastPassage_congr_nonnegative
     intro i s hs
     lift s to ℝ≥0 using hs
@@ -172,17 +173,17 @@ theorem rateOneRectangleValue_eq (n : ℕ+) (T : ℝ≥0)
   have hbranch (q : Fin (n.val + 1)) (hq : q < Fin.last n.val) :
       (∑ i : Fin (n.val - q.val), boundaryIncrement ⟨i.val, by omega⟩ M) +
           lastPassage (rateOneVerticalProfiles n (rectangleBrownianInput M) q)
-            (horizontalInterval T T.2) =
+            (horizontalInterval T T.val_nonneg) =
         StationaryOCY.L M 0 q - M.val (Fin.last n.val) 0 +
           lastPassage (verticalProfiles M.val 0 q (Fin.zero_le q))
-            (horizontalInterval T T.2) := by
+            (horizontalInterval T T.val_nonneg) := by
     rw [boundaryIncrement_sum n M q, hv q hq]
   -- Apply the accepted decomposition and match its restricted KH row subtype.
-  rw [rectangle_sSup M 0 (T : ℝ) T.2]
+  rw [rectangle_sSup M 0 (T : ℝ) T.val_nonneg]
   unfold rateOneRectangleValue
   rw [hh]
   apply congrArg (fun S : Set ℝ => sSup (insert
-    (lastPassage (horizontalProfiles M.val 0) (horizontalInterval T T.2)) S))
+    (lastPassage (horizontalProfiles M.val 0) (horizontalInterval T T.val_nonneg)) S))
   ext z
   constructor
   · rintro ⟨q, rfl⟩

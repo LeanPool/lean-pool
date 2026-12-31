@@ -53,7 +53,7 @@ theorem conj_assoc_tmul (T : (E ⊗[𝕜] F) ⊗[𝕜] G →ₗ[𝕜] (E ⊗[�
     (TensorProduct.assoc 𝕜 E F G).conj T (x ⊗ₜ[𝕜] (y ⊗ₜ[𝕜] z)) =
       (TensorProduct.assoc 𝕜 E F G) (T ((x ⊗ₜ[𝕜] y) ⊗ₜ[𝕜] z)) := by
   rw [LinearEquiv.conj_apply]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, TensorProduct.assoc_symm_tmul]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, TensorProduct.assoc_symm_tmul]
 
 /-- `restrictLeft` over the composite factor `E ⊗ F` factors as iterated `restrictLeft`s after
 re-association: pairing out the `bE i ⊗ bF j` slot equals pairing out `bE i` then `bF j`. The

@@ -116,7 +116,7 @@ theorem equivariantGlobalSymbolLinearMap_weighted_reciprocalTensor
       j.toLinearMap.comp ((c • u).comp i.symm.toLinearMap) = c • v := by
     ext w
     have hh := LinearMap.congr_fun h (i.symm w)
-    simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.apply_symm_apply, LinearMap.smul_apply, map_smul] using
         congrArg (c • ·) hh.symm
   have hfixed (c d : ℝ) : ∀ g,

@@ -704,7 +704,7 @@ theorem AnalyticOnNhd.exists_canonicalZeroFactor_on_ball_zero
     simp [D, centeredCanonicalZeroFactor, canonicalZeroFactor]
   have hevent : f =ᶠ[codiscreteWithin U] B * g := by
     filter_upwards [hg.eventuallyEq] with z hz
-    simp_all
+    simp_all [Function.factorizedRational]
   have heq : EqOn f (B * g) U := by
     intro z hz
     have hprod : MeromorphicAt (B * g) z :=
@@ -715,7 +715,7 @@ theorem AnalyticOnNhd.exists_canonicalZeroFactor_on_ball_zero
         (U := U) hprod hz (by
           dsimp [U]
           rw [← closure_ball (0 : ℂ) hR.ne']
-          exact isOpen_ball.perfect_closure.2) hevent
+          exact isOpen_ball.perfect_closure.preperfect) hevent
     have hnhds : f =ᶠ[𝓝 z] B * g :=
       ((hf z hz).continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE
         ((hBanalytic.mul hg.analyticOnNhd) z hz).continuousAt).1 hne

@@ -54,7 +54,7 @@ theorem infra_713s_wt_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   intro μ hμT hμ X N g hg idx _ b'
   let p : TupleOver K S W hμ X := ⟨μ, hμ, N, g, hg, idx, b'⟩
   have hfin : Finite p.idx := inferInstanceAs (Finite idx)
-  have hidx : #p.idx < μ := (Cardinal.lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite μ hμ)
+  have hidx : #p.idx < μ := (Cardinal.mk_lt_aleph0 p.idx).trans_le (W.eligible_infinite μ hμ)
   -- "Theorem 7.9 supplies an all-dominated realization over M_i + b_i."
   obtain ⟨Y, f, hf, b, hAll, hS⟩ := (H μ hμT X p).1 rfl hfin
   -- "Primeness embeds it into a compatible actual ambient over this tuple."

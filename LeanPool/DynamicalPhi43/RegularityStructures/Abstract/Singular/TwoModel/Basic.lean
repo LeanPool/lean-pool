@@ -37,11 +37,11 @@ instance (P : PolynomialSector 𝒯 N') : Fintype (NonPoly P) := Fintype.ofFinit
 
 /-- The degrees on `ι⊕ = ι₀ ⊕ ι`: `deg⊕ (inl i) = deg i`, `deg⊕ (inr j) = deg j`. -/
 def degSum (P : PolynomialSector 𝒯 N') : NonPoly P ⊕ ι → ℝ :=
-  Sum.elim (fun i => 𝒯.deg i.1) 𝒯.deg
+  Sum.elim (fun i => 𝒯.deg i.val) 𝒯.deg
 
 /-- The restriction `Q : (ι → ℝ) → (ι₀ → ℝ)` to the non-polynomial coordinates. -/
 def restrictNP (P : PolynomialSector 𝒯 N') : (ι → ℝ) →ₗ[ℝ] (NonPoly P → ℝ) where
-  toFun w i := w i.1
+  toFun w i := w i.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -109,11 +109,11 @@ namespace TwoModel
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝒯 : RegularityStructure ι} {N' : ℕ}
   (P : PolynomialSector 𝒯 N')
 
-@[simp] theorem degSum_inl (i : NonPoly P) : degSum P (Sum.inl i) = 𝒯.deg i.1 := rfl
+@[simp] theorem degSum_inl (i : NonPoly P) : degSum P (Sum.inl i) = 𝒯.deg i.val := rfl
 
 @[simp] theorem degSum_inr (j : ι) : degSum P (Sum.inr j) = 𝒯.deg j := rfl
 
-@[simp] theorem restrictNP_apply (w : ι → ℝ) (i : NonPoly P) : restrictNP P w i = w i.1 := rfl
+@[simp] theorem restrictNP_apply (w : ι → ℝ) (i : NonPoly P) : restrictNP P w i = w i.val := rfl
 
 theorem extendNP_apply_of_notMem (a : NonPoly P → ℝ) {i : ι} (hi : i ∉ Set.range P.emb) :
     extendNP P a i = a ⟨i, hi⟩ := by
@@ -124,8 +124,8 @@ theorem extendNP_apply_of_mem (a : NonPoly P → ℝ) {i : ι} (hi : i ∈ Set.r
   simp [extendNP, hi]
 
 @[simp] theorem extendNP_apply_val (a : NonPoly P → ℝ) (i : NonPoly P) :
-    extendNP P a i.1 = a i :=
-  extendNP_apply_of_notMem P a i.2
+    extendNP P a i.val = a i :=
+  extendNP_apply_of_notMem P a i.property
 
 @[simp] theorem restrictNP_extendNP (a : NonPoly P → ℝ) : restrictNP P (extendNP P a) = a := by
   funext i
@@ -205,7 +205,7 @@ theorem sub_extendNP_restrictNP_mem (w : ι → ℝ) :
 theorem restrictNP_eq_zero_of_mem_subspace {p : ι → ℝ} (hp : p ∈ P.subspace) :
     restrictNP P p = 0 := by
   funext i
-  exact hp i.1 i.2
+  exact hp i.val i.property
 
 end TwoModel
 

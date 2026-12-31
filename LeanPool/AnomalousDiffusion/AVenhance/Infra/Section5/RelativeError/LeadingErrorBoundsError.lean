@@ -51,16 +51,16 @@ theorem ansatz_error_sub_Hm_component_le (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm 
           (4 * (h 0 + h 1) + 16 * (2 ^ 16 * (epsilon β I.Λ (m - 1))⁻¹) * gT) with hB
   simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have hterm : ∀ k ∈ U, |I.xiMK m k.1 t *
-      (leadingErrFlowInv I hΦ m κm T k.1 t x + leadingErrFlowFwd I hΦ m κm T k.1 t x +
-        leadingErrHessian I hΦ m κm T k.1 t x) i| ≤ I.xiMK m k.1 t * B := by
+  have hterm : ∀ k ∈ U, |I.xiMK m k.val t *
+      (leadingErrFlowInv I hΦ m κm T k.val t x + leadingErrFlowFwd I hΦ m κm T k.val t x +
+        leadingErrHessian I hΦ m κm T k.val t x) i| ≤ I.xiMK m k.val t * B := by
     intro k hk
-    have hk' : I.xiMK m k.1 t ≠ 0 := by simpa [hU] using hk
-    rw [abs_mul, abs_of_nonneg (xiMK_nonneg' I m k.1 t)]
+    have hk' : I.xiMK m k.val t ≠ 0 := by simpa [hU] using hk
+    rw [abs_mul, abs_of_nonneg (xiMK_nonneg' I m k.val t)]
     exact mul_le_mul_of_nonneg_left
       (by simpa only [Pi.add_apply] using
-        leadingErr_sum_component_le hΦ hm hκ T k.1 hk' x hg hh i)
-      (xiMK_nonneg' I m k.1 t)
+        leadingErr_sum_component_le hΦ hm hκ T k.val hk' x hg hh i)
+      (xiMK_nonneg' I m k.val t)
   refine (Finset.sum_le_sum hterm).trans_eq ?_
   rw [← Finset.sum_mul, Infra.Section3.xiMK_odd_partition_finset I hm1 t, one_mul]
 

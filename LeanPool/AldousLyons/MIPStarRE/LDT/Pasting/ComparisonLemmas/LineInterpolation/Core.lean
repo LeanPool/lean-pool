@@ -143,7 +143,7 @@ lemma restrictToVerticalLine_eval_eq_restrictAtHeight_eval
       (fun i => MvPolynomial.eval (decodePoint u) (coord i)) =
         decodePoint (appendPoint params u x) := by
     funext i
-    by_cases hi : i.1 < params.m
+    by_cases hi : i.val < params.m
     · simp [coord, Polynomial.restrictAtHeightCoordinateMap, decodePoint, appendPoint, hi]
       rfl
     · simp [coord, Polynomial.restrictAtHeightCoordinateMap, decodePoint, appendPoint, hi]
@@ -230,18 +230,18 @@ lemma interpolateCompletedSlicesFromSupport_restrictAtHeight_poly_eq_get_of_mem
       MvPolynomial.eval₂Hom MvPolynomial.C
         (Polynomial.restrictAtHeightCoordinateMap params (xs i))
         (_root_.Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X (lastCoord params))
-            (Lagrange.basis σ (fun i : Fin k => decodeScalar (xs i)) idx.1) *
+            (Lagrange.basis σ (fun i : Fin k => decodeScalar (xs i)) idx.val) *
           (MvPolynomial.rename (embedCoord params))
-            (extractSlicePoly gs idx.1 (hσsubset idx.2)).poly)
+            (extractSlicePoly gs idx.val (hσsubset idx.property)).poly)
   · exact map_sum
       (g := MvPolynomial.eval₂Hom MvPolynomial.C
         (Polynomial.restrictAtHeightCoordinateMap params (xs i)))
       (s := σ.attach)
       (f := fun idx : {j // j ∈ σ} =>
         _root_.Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X (lastCoord params))
-            (Lagrange.basis σ (fun i : Fin k => decodeScalar (xs i)) idx.1) *
+            (Lagrange.basis σ (fun i : Fin k => decodeScalar (xs i)) idx.val) *
           (MvPolynomial.rename (embedCoord params))
-            (extractSlicePoly gs idx.1 (hσsubset idx.2)).poly)
+            (extractSlicePoly gs idx.val (hσsubset idx.property)).poly)
   rw [Finset.sum_eq_single ⟨i, hi⟩]
   · simp_rw [map_mul]
     have hslice :
@@ -249,13 +249,14 @@ lemma interpolateCompletedSlicesFromSupport_restrictAtHeight_poly_eq_get_of_mem
           (Polynomial.restrictAtHeightCoordinateMap params (xs i))
           (MvPolynomial.rename (embedCoord params) (extractSlicePoly gs i (hσsubset hi)).poly) =
           (extractSlicePoly gs i (hσsubset hi)).poly := by
-      rw [MvPolynomial.eval₂Hom_rename, MvPolynomial.eval₂Hom_C_eq_bind₁]
+      rw [MvPolynomial.eval₂Hom_rename, ← MvPolynomial.algebraMap_eq,
+        ← MvPolynomial.coe_aeval_eq_eval₂Hom]
       have hmap :
           Polynomial.restrictAtHeightCoordinateMap params (xs i) ∘ embedCoord params =
             MvPolynomial.X := by
         funext j
         simp [Function.comp, Polynomial.restrictAtHeightCoordinateMap, embedCoord]
-      rw [hmap, MvPolynomial.bind₁_X_left]
+      rw [hmap, MvPolynomial.aeval_X_left]
       rfl
     have hLi :
         MvPolynomial.eval₂Hom MvPolynomial.C
@@ -269,7 +270,7 @@ lemma interpolateCompletedSlicesFromSupport_restrictAtHeight_poly_eq_get_of_mem
     rw [hLi, hslice]
     simp [extractSlicePoly]
   · intro j hj hji
-    have hji' : j.1 ≠ i := by
+    have hji' : j.val ≠ i := by
       intro hEq
       apply hji
       exact Subtype.ext hEq
@@ -277,24 +278,26 @@ lemma interpolateCompletedSlicesFromSupport_restrictAtHeight_poly_eq_get_of_mem
     have hslice :
         MvPolynomial.eval₂Hom MvPolynomial.C
           (Polynomial.restrictAtHeightCoordinateMap params (xs i))
-          (MvPolynomial.rename (embedCoord params) (extractSlicePoly gs j.1 (hσsubset j.2)).poly) =
-          (extractSlicePoly gs j.1 (hσsubset j.2)).poly := by
-      rw [MvPolynomial.eval₂Hom_rename, MvPolynomial.eval₂Hom_C_eq_bind₁]
+          (MvPolynomial.rename (embedCoord params)
+            (extractSlicePoly gs j.val (hσsubset j.property)).poly) =
+          (extractSlicePoly gs j.val (hσsubset j.property)).poly := by
+      rw [MvPolynomial.eval₂Hom_rename, ← MvPolynomial.algebraMap_eq,
+        ← MvPolynomial.coe_aeval_eq_eval₂Hom]
       have hmap :
           Polynomial.restrictAtHeightCoordinateMap params (xs i) ∘ embedCoord params =
             MvPolynomial.X := by
         funext m
         simp [Function.comp, Polynomial.restrictAtHeightCoordinateMap, embedCoord]
-      rw [hmap, MvPolynomial.bind₁_X_left]
+      rw [hmap, MvPolynomial.aeval_X_left]
       rfl
     have hLi :
         MvPolynomial.eval₂Hom MvPolynomial.C
           (Polynomial.restrictAtHeightCoordinateMap params (xs i))
           ((_root_.Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X (lastCoord params))
-            (Lagrange.basis σ (fun j' : Fin k => decodeScalar (xs j')) j.1))) = 0 := by
+            (Lagrange.basis σ (fun j' : Fin k => decodeScalar (xs j')) j.val))) = 0 := by
       rw [restrictAtHeight_evalUnivariate]
       have hscalar := Lagrange.eval_basis_of_ne (s := σ) (v := v) hji' hi
-      change MvPolynomial.C (_root_.Polynomial.eval (v i) (Lagrange.basis σ v j.1)) = 0
+      change MvPolynomial.C (_root_.Polynomial.eval (v i) (Lagrange.basis σ v j.val)) = 0
       simp [hscalar]
     rw [hLi, hslice]
     simp
@@ -318,7 +321,7 @@ lemma interpolateCompletedSlices_restrictAtHeight_eq_get_of_mem_supportSubset
   let σ := interpolationSupportSubset gs hEligible
   have hσcard : σ.card = params.d + 1 := interpolationSupportSubset_card gs hEligible
   cases k with
-  | zero => cases i.2
+  | zero => cases i.isLt
   | succ k =>
       simpa [interpolateCompletedSlices, hEligible, σ, interpolationSupportSubset, hσcard,
         Polynomial.restrictAtHeight] using

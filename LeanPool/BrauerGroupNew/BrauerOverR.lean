@@ -81,7 +81,7 @@ abbrev toEnd : ℍ[ℝ] ⊗[ℝ] ℍ[ℝ] →ₐ[ℝ] Module.End ℝ (ℍ[ℝ]) 
 instance : Algebra.IsCentral ℝ ℍ[ℝ] := ⟨fun q hq ↦ by
   rw [Subalgebra.mem_center_iff] at hq
   change ∃(_ : _), _ = _
-  use q.1
+  use q.re
   let eq1 := hq ⟨0, 1, 0, 0⟩
   let eq2 := hq ⟨0, 0, 1, 0⟩
   let eq3 := hq ⟨0, 0, 0, 1⟩
@@ -129,7 +129,7 @@ lemma BrauerOverR (A : CSA.{0, 0} ℝ) :
   else
   right
   obtain ⟨n, hn, D, _, _, ⟨e⟩⟩ := WedderburnArtin_algebra_version.{0, 0} ℝ A
-  let := A.4
+  let := A.fin_dim
   let : FiniteDimensional ℝ D := is_fin_dim_of_wdb ℝ A hn D e
   obtain ⟨⟨e'⟩⟩ | hD2 | hD3 := FrobeniusTheorem D
   · have := is_central_of_wdb ℝ A n D hn e|>.center_eq_bot
@@ -151,7 +151,7 @@ lemma BrauerOverR (A : CSA.{0, 0} ℝ) :
           rw [← e'.symm_apply_apply d, ← e'.symm_apply_apply d']
           conv_lhs => rw [← _root_.map_mul e'.symm, mul_comm, map_mul]
       rw [this]
-      exact IsConcreteLE.lt_iff_le_and_exists.2 ⟨fun _ _ ↦ ⟨⟩, ⟨e'.symm Complex.I, ⟨⟨⟩, by
+      exact lt_iff_le_and_exists_mem_notMem.2 ⟨fun _ _ ↦ ⟨⟩, ⟨e'.symm Complex.I, ⟨⟨⟩, by
         by_contra mem
         change ∃(_ : _), _ = _ at mem
         obtain ⟨r, eq⟩ := mem
@@ -190,8 +190,8 @@ abbrev toC2 : Additive (BrauerGroup ℝ) →+ ZMod 2 where
       Decidable.not_not]
     exact IsBrauerEquivalent.refl _
   map_add' A B := by
-    induction A using Quotient.inductionOn' with | h A
-    induction B using Quotient.inductionOn' with | h B
+    induction A using Quotient.inductionOn with | h A
+    induction B using Quotient.inductionOn with | h B
     have hab' : @HAdd.hAdd (Additive (BrauerGroup ℝ)) _
       _ instHAdd (Quotient.mk'' A) (Quotient.mk'' B)=
       (Quotient.mk'' (mul A B) : Additive _) := rfl
@@ -256,7 +256,7 @@ abbrev C2toBrauerOverR : ZMod 2 →+ Additive (BrauerGroup ℝ) where
 
 lemma toC2.left_inv : Function.LeftInverse C2toBrauerOverR toC2 := fun A ↦ by
   classical
-  induction A using Quotient.inductionOn' with | h A
+  induction A using Quotient.inductionOn with | h A
   obtain h1 | h2 := BrauerOverR A
   · change IsBrauerEquivalent A oneIn' at h1
     change C2toBrauerOverR

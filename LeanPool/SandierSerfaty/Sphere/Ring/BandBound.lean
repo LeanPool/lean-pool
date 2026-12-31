@@ -119,7 +119,7 @@ theorem summable_ringS2 :
   have h := summable_pow_mul_geometric_of_norm_lt_one 2 (r := Real.exp (-(3 / 56)))
     (by rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]; exact he1)
   refine ((summable_nat_add_iff 1).2 h).congr fun m => ?_
-  rw [← Real.exp_nat_mul]; push_cast; ring_nf
+  rw [← Real.exp_natCast_mul]; push_cast; ring_nf
 
 theorem sum_le_ringS2 (d : ℕ) :
     ∑ m ∈ range d, ((m + 1 : ℕ) : ℝ) ^ 2 * Real.exp (-(3 / 56 * ((m + 1 : ℕ) : ℝ))) ≤ ringS2 :=

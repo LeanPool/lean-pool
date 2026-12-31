@@ -127,7 +127,7 @@ theorem origin_force_components_memLp_ae_on_local_box
     (hsol.2.2.2.2.1 B J hbox j).aestronglyMeasurable.aemeasurable
   have ht := lintegral_force_slice_eLpNorm_lt_top_of_sws hsol hbox j
   filter_upwards [ae_lt_top' hm ht.ne] with s hs
-  exact memLp_iff.mpr hs
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr hs
 
 /-- The actual harmonic force constant is bounded a.e. by the force envelope
 on any interior origin ball-times-window box. -/

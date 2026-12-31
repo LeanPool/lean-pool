@@ -95,30 +95,31 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (hr r)] [(
   (hr r)] in
 /-- The readout of a field supported on the own components of a stage. -/
 theorem readout_self (G Gr : GenStage D hr Dm b j₀) (m : ℕ) (E η : ℝ) (k : ℕ)
-    (X : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.1.root))
+    (X : ∀ v' : CompIn Gr.comps, TorusHk k (hr v'.val.root))
     (hpar : ∀ c ∈ G.comps, compParent m c = c ∧ compWord m c = [])
-    (hmem : ∀ c ∈ G.comps, c ∈ Gr.comps) (hzero : ∀ v' : CompIn Gr.comps, v'.1 ∉ G.comps → X v' = 0)
+    (hmem : ∀ c ∈ G.comps, c ∈ Gr.comps) (hzero : ∀ v' : CompIn Gr.comps,
+      v'.val ∉ G.comps → X v' = 0)
     (v : CompIn G.comps) :
-    succReadout (S := G.comps) m E η k X v = X ⟨v.1, hmem v.1 v.2⟩ := by
+    succReadout (S := G.comps) m E η k X v = X ⟨v.val, hmem v.val v.property⟩ := by
   unfold succReadout
-  rw [Finset.sum_eq_single (⟨v.1, hmem v.1 v.2⟩ : CompIn Gr.comps)]
-  · rw [dite_eq_left_of_eq_true (eq_true (hpar v.1 v.2).1)]
-    have hw : (compWord m v.1).length = 0 := by rw [(hpar v.1 v.2).2]; rfl
+  rw [Finset.sum_eq_single (⟨v.val, hmem v.val v.property⟩ : CompIn Gr.comps)]
+  · rw [dite_eq_left_of_eq_true (eq_true (hpar v.val v.property).1)]
+    have hw : (compWord m v.val).length = 0 := by rw [(hpar v.val v.property).2]; rfl
     simp only [hw, Nat.cast_zero, mul_zero, Real.rpow_zero, one_smul, cast_eq]
   · intro v' _ hne
-    by_cases hv : v'.1 ∈ G.comps
-    · have hneq : ¬ compParent m v'.1 = v.1 := by
+    by_cases hv : v'.val ∈ G.comps
+    · have hneq : ¬ compParent m v'.val = v.val := by
         intro h
         apply hne
         apply Subtype.ext
-        rw [← h, (hpar v'.1 hv).1]
+        rw [← h, (hpar v'.val hv).1]
       rw [dite_eq_right_of_eq_false (eq_false hneq)]
     · have hc : ∀ {a a' : ℕ} (e : a = a'),
           cast (congrArg (fun r => TorusHk k (hr r)) e) (0 : TorusHk k (hr a)) = 0 := by
         rintro a _ rfl; rfl
       rw [hzero v' hv]
       split_ifs with h
-      · rw [hc ((compParent_root m v'.1).symm.trans (congrArg Comp.root h)), smul_zero]
+      · rw [hc ((compParent_root m v'.val).symm.trans (congrArg Comp.root h)), smul_zero]
       · rfl
   · intro h; exact absurd (Finset.mem_univ _) h
 
@@ -179,34 +180,35 @@ theorem successor_initial_value (α s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root))
-      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.1.root))
-      (Uk : ∀ v u (_ : G.fam.Γ v u), ℝ → TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+    ∀ (U : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root))
+      (Uw : ∀ v : CompIn G.comps, ℝ → TorusHk 1 (hr v.val.root))
+      (Uk : ∀ v u (_ : G.fam.Γ v u),
+        ℝ → TorusHk (0 + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
       G.IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀ hφ₀
         (D.κ m) (streamVel (D.Φ m)) 0 s₀ tf f (fun _ _ => 0) (fun _ _ => 0) U Uw Uk →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
       IsLiftedField G (G'.retained m H J) m p Naux N (succSchedR r₀ J H) sX sZ (succEta0 α q s) tp
         tf Y CcT PZ aRep û →
-    ∃ Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.1.root),
+    ∃ Qh : ∀ v : CompIn G.comps, TorusHk Naux (hr v.val.root),
       (∀ v, IsCovImage (covPolyQ (covPrimitive D m tp) p) (Preg f v) (Qh v)) ∧
       (∀ v, IsCovImage (covPolyP (covPrimitive D m tp) p) (Qh v) (PZ v tp)) ∧
       ∀ v, U v tp - û v tp =
@@ -242,7 +244,7 @@ theorem successor_initial_value (α s : ℝ) (_hα₀ : 0 < α) (_hα₁ : α < 
   subst hY0
   refine ⟨fun v => succReadout m (D.eps (m - 1)) (succEta0 α q s) Naux (fun v' => Y v' tp) v,
     fun v => ?_, fun v => (hlift.2.1 v tp htp).1, fun v => InitialValue.sub_eq_telescope _ _ _ _⟩
-  have h1 := htrace.1 ⟨v.1, hmem v.1 v.2⟩ v.2
+  have h1 := htrace.1 ⟨v.val, hmem v.val v.property⟩ v.property
   have h2 := InitialValue.readout_self G (G'.retained m H J) m (D.eps (m - 1)) (succEta0 α q s)
     Naux (fun v' => Y v' tp) hpar hmem htrace.2 v
   exact (congrArg (IsCovImage _ (Preg f v)) h2).mpr h1
@@ -423,7 +425,7 @@ open scoped Classical in
 /-- **Path decomposition of the full lift**. -/
 theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (G : GenStage D hr Dm b j₀) (m : ℕ) (hm : G.level = m) (k : ℤ) (hk : Odd k)
-    (hnat : (G.actual ⟨k, hk⟩).1 = nativeChain m k) (sX sZ N : ℕ)
+    (hnat : (G.actual ⟨k, hk⟩).val = nativeChain m k) (sX sZ N : ℕ)
     (h : ℕ)
     (π : CompIn G.comps → ℝ) (e ν B ρ E ℓ dstar εc lam : ℝ) (par : Fin 2) (V : ℝ → ℝ → ℝ)
     (K kk L qs qf : ℕ) (CG Cw : ℕ → ℝ) (Cj : ℕ → ℕ → ℝ) (bb : CompIn G.comps → CompIn G.comps → ℝ)
@@ -433,7 +435,7 @@ theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m)
         e ν B ρ E ℓ dstar εc lam par V h N K kk L qs qf CG Cw Cj bb Θ)
     (hsX : sX ≤ qs) (hsZ : sZ ≤ qf) (hsX₂ : Dm + 2 ≤ sX) (hsZ₂ : Dm + 2 ≤ sZ)
-    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hT : IsLiftSequence (familyLiftData D m k (nativeChain m k) (liftLength D m)
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
       sX sZ (D.slotStart m k / D.cellScaleSq m)
@@ -444,7 +446,7 @@ theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
         (pathEdges G σ ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
       sX sZ (D.slotStart m k / D.cellScaleSq m)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m) N h' (Ccπ h' σ))
-    (u v : CompIn G.comps) (f : Vec 2 → ℝ) (ev : hr u.1.root) (n : ℕ) (t : ℝ)
+    (u v : CompIn G.comps) (f : Vec 2 → ℝ) (ev : hr u.val.root) (n : ℕ) (t : ℝ)
     (ht : t ∈ Set.Icc (D.slotStart m k / D.cellScaleSq m)
       ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ m) / D.cellScaleSq m))
     (X : Vec 2) (j : Fin 2)
@@ -455,13 +457,13 @@ theorem lift_path_decomposition {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
         (fun _ Y => Pi.single u (f (liftLength D m • Y) • ev)) h' n t X z j v) =
       ∑ st : Fin h' → (Σ (v' u' : CompIn G.comps), G.fam.Γ v' u'),
         if hj : ∀ (i : ℕ) (hi : i + 1 < h'), (st ⟨i + 1, hi⟩).2.1 = (st ⟨i, by omega⟩).1 then
-          if (StagePath.src ⟨st, hj⟩ = u.1 ∧ StagePath.tgt ⟨st, hj⟩ = v.1) then
+          if (StagePath.src ⟨st, hj⟩ = u.val ∧ StagePath.tgt ⟨st, hj⟩ = v.val) then
             fieldCellMean (fun z => liftFluxX (familyLiftData D m k (nativeChain m k)
                 (liftLength D m) (pathEdges G ⟨st, hj⟩ ⟨k, hk⟩ (G.actual ⟨k, hk⟩)))
                 (Ccπ h' ⟨st, hj⟩)
                 (fun _ Y => Pi.single (0 : Fin (h' + 1)) (f (liftLength D m • Y))) h' n t X z j
                 (Fin.last h')) •
-              rootPathMap hr u.1.root (StagePath.mapList ⟨st, hj⟩) v.1.root ev
+              rootPathMap hr u.val.root (StagePath.mapList ⟨st, hj⟩) v.val.root ev
           else 0
         else 0 := by
   exact lift_path_decomposition_of_smooth G m hm k hk hnat sX sZ N h π e ν B ρ E ℓ dstar εc lam
@@ -489,10 +491,10 @@ theorem successor_flux_unique {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ} (P 
     (hold : ∀ v ∈ G.comps, ∀ e ∈ v.births, G.level ≤ e.scale)
     (h₁ : IsActualSuccessor D P Mn G G₁)
     (h₂ : IsActualSuccessor D P Mn G G₂) (v₁ u₁ : CompIn G₁.comps) (γ₁ : G₁.fam.Γ v₁ u₁)
-    (v₂ u₂ : CompIn G₂.comps) (γ₂ : G₂.fam.Γ v₂ u₂) (hv : v₁.1 = v₂.1) (hu : u₁.1 = u₂.1)
+    (v₂ u₂ : CompIn G₂.comps) (γ₂ : G₂.fam.Γ v₂ u₂) (hv : v₁.val = v₂.val) (hu : u₁.val = u₂.val)
     (hγ : G₁.prov v₁ u₁ γ₁ = G₂.prov v₂ u₂ γ₂)
     (hnd : ∀ m', G₁.prov v₁ u₁ γ₁ ≠ Prov.letter m' .diag []) (p : OddSlot)
-    (c₁ : StageCtx D b j₀ G₁.level p) (c₂ : StageCtx D b j₀ G₂.level p) (hc : c₁.1 = c₂.1)
+    (c₁ : StageCtx D b j₀ G₁.level p) (c₂ : StageCtx D b j₀ G₂.level p) (hc : c₁.val = c₂.val)
     (d : ℕ) (I : DerivativeWord2 (d - 1)) (t : ℝ) (X z : Vec 2) (hd : 2 ≤ d) :
     G₁.fam.flux p c₁ v₁ u₁ γ₁ d I t X z = G₂.fam.flux p c₂ v₂ u₂ γ₂ d I t X z :=
 by

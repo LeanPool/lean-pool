@@ -132,15 +132,13 @@ abbrev PGHypotheses (G m0 : ℝ) (m a : Fin 2 → ℝ) (η : ℝ)
       (∀ μ ∈ Icc (0 : ℝ) 1, ∀ I ∈ V, (β μ I).IsSymm)
 
 /-- Common construction for either physical perturbation certified by the planar Birkhoff map. -/
-theorem pg_hypotheses_of_chart (G m0 : ℝ) (m a : Fin 2 → ℝ)
-    (hG : 0 < G) (hm0 : 0 < m0) (hm : ∀ i, 0 < m i)
-    (ha : ∀ i, 0 < a i) (hsep : a 0 < a 1) (η : ℝ) (hη : 0 < η)
-    (hamiltonian : ℝ → Phase 4 → ℝ) (physicalPerturbation : Phase 4 → ℝ)
-    (hfhat : physicalPerturbation ∘ poincareProd m (G * m0) ∈
-      ({p11cHatFix ⟨G, m0, m⟩, p11cHatMov ⟨G, m0, m⟩} : Set (Phase 4 → ℝ)))
-    (hHamiltonian : ∀ (μ : ℝ) (w : Phase 4), w ∈ poincareProdDom 2 →
-      hamiltonian μ (poincareProd m (G * m0) w) =
-        hProd (G * m0) m w + μ * physicalPerturbation (poincareProd m (G * m0) w)) :
+theorem pg_hypotheses_of_chart (G m0 : ℝ) (m a : Fin 2 → ℝ) (hG : 0 < G) (hm0 : 0 < m0)
+    (hm : ∀ i, 0 < m i) (ha : ∀ i, 0 < a i) (hsep : a 0 < a 1) (η : ℝ) (hη : 0 < η)
+    (hamiltonian : ℝ → Phase 4 → ℝ) (physicalPerturbation : Phase 4 → ℝ) (hfhat :
+    physicalPerturbation ∘ poincareProd m (G * m0) ∈
+    ({p11cHatFix ⟨G, m0, m⟩, p11cHatMov ⟨G, m0, m⟩} : Set (Phase 4 → ℝ))) (hHamiltonian : ∀
+    (μ : ℝ) (w : Phase 4), w ∈ poincareProdDom 2 → hamiltonian μ (poincareProd m (G * m0) w) =
+    hProd (G * m0) m w + μ * physicalPerturbation (poincareProd m (G * m0) w)) :
     PGHypotheses G m0 m a η hamiltonian physicalPerturbation := by
   classical
   set p : PlanarData := ⟨G, m0, m⟩ with hpdef
@@ -215,14 +213,12 @@ theorem pg_hypotheses_of_chart (G m0 : ℝ) (m a : Fin 2 → ℝ)
     ⟨hVK0 hz.1, mem_iInter.2 fun j => (hz.2 j).le⟩
   have hCO : C ⊆ O := fun z hz => ⟨hK0O' hz.1, slowLength_lt hrS hr0pos.le hr0S fun j =>
     mem_iInter.1 hz.2 j⟩
-  have hclO : closure (cylinder (b := 2) V r0) ⊆ O :=
-    (closure_minimal hcylC hCclosed).trans hCO
+  have hclO : closure (cylinder (b := 2) V r0) ⊆ O := (closure_minimal hcylC hCclosed).trans hCO
   -- the chart
   have hTm : MapsTo T O (poincareProdDom 2) := fun w hw => (hdom w hw).1
   obtain ⟨hTan, hTsy⟩ := chart_of_birkhoff (G := G) (m0 := m0) hm hκ hch.1 hch.2 hTm
-  have hshift : ∀ z ∈ O, ∀ k : Fin 2 → ℤ,
-      T (z + fastShift (a := 2) (b := 2) k) = T z + fastShift (a := 2) (b := 2) k :=
-    fun z hz k => htr z hz (fun i => 2 * π * (k i : ℝ))
+  have hshift : ∀ z ∈ O, ∀ k : Fin 2 → ℤ, T (z + fastShift (a := 2) (b := 2) k) = T z + fastShift
+    (a := 2) (b := 2) k := fun z hz k => htr z hz (fun i => 2 * π * (k i : ℝ))
   have hper : ∀ z ∈ O, ∀ k : Fin 2 → ℤ,
       totalChart G m0 m T (z + fastShift (a := 2) (b := 2) k) = totalChart G m0 m T z := by
     intro z hz k
@@ -275,8 +271,7 @@ theorem pg_hypotheses_of_chart (G m0 : ℝ) (m a : Fin 2 → ℝ)
   · -- Hamiltonian identity
     intro μ z hz
     have hI : fast (a := 2) (b := 2) (T z).2 = fast (a := 2) (b := 2) z.2 := hact z hz
-    have hKepler : hProd (G * m0) m (T z) =
-        keplerH (G * m0) m (fast (a := 2) (b := 2) z.2) := by
+    have hKepler : hProd (G * m0) m (T z) = keplerH (G * m0) m (fast (a := 2) (b := 2) z.2) := by
       rw [(product_chart (n := 2) (by norm_num) (G * m0) m hκ hm).2.2.1 (T z), hI]
     exact (hHamiltonian μ (T z) (hTm hz)).trans (by rw [hKepler]; rfl)
   · -- tube

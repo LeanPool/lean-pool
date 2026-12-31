@@ -124,7 +124,7 @@ theorem sum_sgn (S : Finset (Fin m)) :
   split_ifs with hS
   · subst hS
     simp [sum_const, card_univ, Fintype.card_units_int]
-  · obtain ⟨j, hj⟩ := nonempty_iff_ne_empty.2 hS
+  · obtain ⟨j, hj⟩ := ne_empty_iff_nonempty.1 hS
     refine sum_ninvolution (fun ε ↦ Function.update ε j (-ε j)) ?_ ?_ (fun _ ↦ mem_univ _) ?_
     · intro ε
       rw [sgn_update_of_mem ε hj, sgn, ← mul_prod_erase S _ hj, Units.val_neg]

@@ -12,6 +12,7 @@
 // stop the others; run it alone for its own exit code and message.
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 
 const argv = process.argv.slice(2);
@@ -28,8 +29,8 @@ const require = createRequire(import.meta.url);
 const builder = require(
   path.join(repoRoot, "python/lean_pool/exposition/static/assets/minimal.js"));
 
-const shard = JSON.parse(
-  fs.readFileSync(path.join(siteDir, "data/projects", `${project}.json`)));
+const shard = JSON.parse(zlib.gunzipSync(
+  fs.readFileSync(path.join(siteDir, "data/projects", `${project}.json.gz`))));
 
 function findTarget(declName) {
   const target = shard.decls.findIndex(

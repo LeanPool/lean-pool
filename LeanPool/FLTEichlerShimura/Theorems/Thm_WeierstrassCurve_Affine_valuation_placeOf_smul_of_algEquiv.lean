@@ -152,7 +152,7 @@ omit [IsDedekindDomain R] [IsDedekindDomain S] in
 theorem mem_comap_pow_iff (e : R ≃+* S) (v : HeightOneSpectrum S) (r : R) (n : ℕ) :
     r ∈ (v.comap (e : R →+* S) e.surjective).asIdeal ^ n ↔ e r ∈ v.asIdeal ^ n := by
   change r ∈ (v.asIdeal.comap e) ^ n ↔ e r ∈ v.asIdeal ^ n
-  rw [← Ideal.map_symm, ← Ideal.map_pow, Ideal.map_symm, Ideal.mem_comap]
+  rw [← Ideal.map_symm, ← Ideal.map_pow, Ideal.map_symm, Ideal.mem_comap, RingHom.coe_coe]
 
 theorem intValuation_comap_ringEquiv (e : R ≃+* S) (v : HeightOneSpectrum S) (r : R) :
     (v.comap (e : R →+* S) e.surjective).intValuation r = v.intValuation (e r) := by

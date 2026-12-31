@@ -31,18 +31,18 @@ abbrev ShellLorentzFrame := {Λ : Spacetime ≃L[ℝ] Spacetime // IsLorentzMap 
 
 /-- Regular shell region. -/
 def regularShellRegion (m : ℝ) : Set (complexShell m) :=
-  ⋃ Λ : ShellLorentzFrame, inducedShellPatch m Λ.1
+  ⋃ Λ : ShellLorentzFrame, inducedShellPatch m Λ.val
 
 theorem isOpen_regularShellRegion (m : ℝ) : IsOpen (regularShellRegion m) :=
-  isOpen_iUnion (fun Λ => isOpen_inducedShellPatch m Λ.1)
+  isOpen_iUnion (fun Λ => isOpen_inducedShellPatch m Λ.val)
 
 theorem exists_countable_regularShellAtlas (m : ℝ) :
     ∃ Λ : ℕ → ShellLorentzFrame,
-      inducedShellAtlasDomain m (fun n => (Λ n).1) = regularShellRegion m := by
+      inducedShellAtlasDomain m (fun n => (Λ n).val) = regularShellRegion m := by
   classical
   obtain ⟨s, hs, hcover⟩ := TopologicalSpace.isOpen_iUnion_countable
-    (fun Λ : ShellLorentzFrame => inducedShellPatch m Λ.1)
-    (fun Λ => isOpen_inducedShellPatch m Λ.1)
+    (fun Λ : ShellLorentzFrame => inducedShellPatch m Λ.val)
+    (fun Λ => isOpen_inducedShellPatch m Λ.val)
   let d : ShellLorentzFrame := ⟨ContinuousLinearEquiv.refl ℝ Spacetime, fun _ _ => rfl⟩
   let Λ : ℕ → ShellLorentzFrame := enumerateCountable hs d
   refine ⟨Λ, Set.Subset.antisymm ?_ ?_⟩
@@ -50,7 +50,7 @@ theorem exists_countable_regularShellAtlas (m : ℝ) :
     obtain ⟨n, hn⟩ := mem_iUnion.mp hz
     exact mem_iUnion.mpr ⟨Λ n, hn⟩
   · intro z hz
-    have hz' : z ∈ ⋃ L ∈ s, inducedShellPatch m L.1 := by
+    have hz' : z ∈ ⋃ L ∈ s, inducedShellPatch m L.val := by
       rw [hcover]
       exact hz
     obtain ⟨L, hL⟩ := mem_iUnion.mp hz'
@@ -63,14 +63,14 @@ noncomputable def regularShellAtlas (m : ℝ) : ℕ → ShellLorentzFrame :=
   Classical.choose (exists_countable_regularShellAtlas m)
 
 theorem regularShellAtlas_covers (m : ℝ) :
-    inducedShellAtlasDomain m (fun n => (regularShellAtlas m n).1) = regularShellRegion m :=
+    inducedShellAtlasDomain m (fun n => (regularShellAtlas m n).val) = regularShellRegion m :=
   Classical.choose_spec (exists_countable_regularShellAtlas m)
 
 /-- Induced regular shell volume defined as `inducedShellAtlasVolume m (fun n => (regularShellAtlas
 m n).1) (fun n => (regularShellAtlas m n).2)`. -/
 noncomputable def inducedRegularShellVolume (m : ℝ) : Measure (complexShell m) :=
-  inducedShellAtlasVolume m (fun n => (regularShellAtlas m n).1)
-    (fun n => (regularShellAtlas m n).2)
+  inducedShellAtlasVolume m (fun n => (regularShellAtlas m n).val)
+    (fun n => (regularShellAtlas m n).property)
 
 /-- Exact local formula for the global measure in every actual regular
 chart, including charts outside the chosen countable list. -/
@@ -80,7 +80,7 @@ theorem inducedRegularShellVolume_restrict_chart (m : ℝ)
       inducedShellPatchVolume m Λ hΛ := by
   apply inducedShellAtlasVolume_restrict_covered_chart
   rw [regularShellAtlas_covers]
-  exact subset_iUnion (fun L : ShellLorentzFrame => inducedShellPatch m L.1) ⟨Λ, hΛ⟩
+  exact subset_iUnion (fun L : ShellLorentzFrame => inducedShellPatch m L.val) ⟨Λ, hΛ⟩
 
 theorem inducedRegularShellVolume_supported (m : ℝ) :
     (inducedRegularShellVolume m).restrict (regularShellRegion m) =

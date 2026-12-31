@@ -26,7 +26,7 @@ namespace ApollonianSuperharmonic
 
 theorem BandPeriodicOdometer (C : BandCircle) :
     ∃ (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction),
-      BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h ∧
+      BandPrototile C.val.val T ∧ TileOdometer C.val.val T h ∧
       GlobalOdometerExtends g h ∧
       (∀ v, v ∈ TilingLattice C → ∃ a : GaussianInt,
         Matrix.mulVec (CircleMatrix C) ![(v.re : ℝ), (v.im : ℝ)] =
@@ -38,7 +38,7 @@ theorem BandPeriodicOdometer (C : BandCircle) :
           (g x : ℝ) - LatticeQuadraticForm (CircleMatrix C) x -
             (b.1 * x.re + b.2 * x.im) := by
 -- BODY
-  by_cases hc : C.1.1.1 = 1
+  by_cases hc : C.val.val.1 = 1
   · obtain ⟨z, hz⟩ := CurvatureOneBandCircleClassification C hc
     let T : ProtoTile := ⟨{0}, 0⟩
     let h : PartialOdometer := CurvatureOneOdometer z
@@ -49,8 +49,8 @@ theorem BandPeriodicOdometer (C : BandCircle) :
     dsimp at result
     obtain ⟨hT, htile, hdomain, hvalue, hext, hrep, hcocycle, hperiod⟩ := result
     exact ⟨T, h, g, hT, htile, hext, hcocycle, hperiod⟩
-  · have hpos := C.2
-    have hcurv : 1 < C.1.1.1 := by omega
+  · have hpos := C.property
+    have hcurv : 1 < C.val.val.1 := by omega
     obtain ⟨q, T, h, g, hq, hqC, hT, htile, hext, hzero, hgen⟩ :=
       PositiveCurvatureGeneratorCocycles C hcurv
     have hcocycle := TilingLatticeCocycleExtension C q hq hqC g hgen

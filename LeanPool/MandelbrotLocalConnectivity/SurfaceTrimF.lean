@@ -35,7 +35,7 @@ lemma enum (s : Finset ℝ) :
   · simp only [hij.trans hj, hj, dite_true]; exact (s.orderEmbOfFin rfl).strictMono hij
   · have : x ∈ Set.range (s.orderEmbOfFin rfl) := by rw [Finset.range_orderEmbOfFin]; exact hx
     obtain ⟨i, rfl⟩ := this
-    exact ⟨i, i.2, by simp⟩
+    exact ⟨i, i.isLt, by simp⟩
 
 open scoped Classical in
 /-- the disk at the height `y` -/
@@ -85,7 +85,7 @@ lemma triv_same {γ : ℝ → ℂ} {c d : ℝ} (hcd : c < d) (hγ : ContinuousAt
       (hψ.eq d hdI) with
     h1 | h1
   · exact h1.1
-  · linarith [H.le_η, H.η_le, H.pos, H.thin.lt Y.1.1]
+  · linarith [H.le_η, H.η_le, H.pos, H.thin.lt Y.val.1]
 
 /-- Between two passages without a non-trivial gap the disk does not change. -/
 lemma dk_const {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Ioo 0 1)) {a b : ℝ} (ha : 0 < a)
@@ -216,7 +216,7 @@ lemma first_NT : ∃ d, NT R h P C t (fun y => lp D.qh (ℓ, y)) b a d :=
   rcases Z.stop with h9 | ⟨j, h9, -, h10⟩
   · exact h9 (H.Vc_sub _ hY'.2).2
   · have h11 : R.prim hn (D.hs ℓ.1) = R.prim hn j := disk_unique hY'.1 h9
-    have h12 : D.hs ℓ.1 = j := congrArg (fun Y : R.Disk => Y.1.1) h11
+    have h12 : D.hs ℓ.1 = j := congrArg (fun Y : R.Disk => Y.val.1) h11
     linarith [h10 h12.symm, H.η_le, H.pos, H.le_η]
 
 theorem exists_walk : Nonempty (Walk R h P U C η t (fun y => lp D.qh (ℓ, y)) a b) := by
@@ -309,7 +309,7 @@ theorem exists_walk : Nonempty (Walk R h P U C η t (fun y => lp D.qh (ℓ, y)) 
   have hlift : ∀ i, ∃ (Y : R.Disk) (J : Set ℝ) (φ : ℝ → ℂ), IsOpen J ∧ (i < N → InDisk R P t Y (γ
       (c i)) ∧ (Ico (c i) (d i) ⊆ J ∧ J ⊆ Ioo 0 1) ∧ ((∃ Y', InDisk R P t Y' (γ (d i))) → d i ∈ J) ∧
       LiftOn h C.Q Y γ J φ ∧ (φ (c i)).im = t ∧ ((∃ Y', InDisk R P t Y' (γ (d i)))
-          → h Y.1.1 - η < (φ (d i)).im)) := fun i => by
+          → h Y.val.1 - η < (φ (d i)).im)) := fun i => by
     by_cases hi : i < N
     swap
     · exact ⟨R.prim hn 0, ∅, fun _ => 0, isOpen_empty, fun h => absurd h hi⟩

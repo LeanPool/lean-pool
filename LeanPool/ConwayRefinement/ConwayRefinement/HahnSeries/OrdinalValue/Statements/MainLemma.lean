@@ -49,52 +49,52 @@ variable {K : Type v} [Field K]
 /-- The germ identity of Berarducci, Lemma 8.2 (6): multiply the product-rule estimate by `c`. -/
 private theorem germ_mul_powerRemainder
     (b c : SeriesWithOrdinalValueAboveOne K) (m : ℕ) (γ : ℝ) :
-    toGerm c.1 * germAt ((b.1 ^ (m + 1) * c.1 : Series K) : K⟦ℝ⟧) γ
-      = (m + 1) • (germAt (b.1 : K⟦ℝ⟧) γ * toGerm (b.1 ^ m * c.1 ^ 2))
-        + toGerm (b.1 ^ (m + 1) * c.1) * germAt (c.1 : K⟦ℝ⟧) γ
-        + toGerm c.1 * powerRemainder b c m γ := by
+    toGerm c.val * germAt ((b.val ^ (m + 1) * c.val : Series K) : K⟦ℝ⟧) γ
+      = (m + 1) • (germAt (b.val : K⟦ℝ⟧) γ * toGerm (b.val ^ m * c.val ^ 2))
+        + toGerm (b.val ^ (m + 1) * c.val) * germAt (c.val : K⟦ℝ⟧) γ
+        + toGerm c.val * powerRemainder b c m γ := by
   rw [germAt_powerProduct_decomp b c m γ]
-  have h1 : toGerm c.1 * toGerm (b.1 ^ m * c.1) = toGerm (b.1 ^ m * c.1 ^ 2) := by
+  have h1 : toGerm c.val * toGerm (b.val ^ m * c.val) = toGerm (b.val ^ m * c.val ^ 2) := by
     rw [← map_mul]
     congr 1
     ring
-  have h2 : toGerm c.1 * toGerm (b.1 ^ (m + 1)) = toGerm (b.1 ^ (m + 1) * c.1) := by
+  have h2 : toGerm c.val * toGerm (b.val ^ (m + 1)) = toGerm (b.val ^ (m + 1) * c.val) := by
     rw [← map_mul]
     congr 1
     ac_rfl
-  rw [mul_add, mul_add, mul_smul_comm, ← mul_assoc, mul_comm (toGerm c.1) (germAt _ γ),
+  rw [mul_add, mul_add, mul_smul_comm, ← mul_assoc, mul_comm (toGerm c.val) (germAt _ γ),
     mul_assoc, h1, ← mul_assoc, h2]
 
 /-- Berarducci, Lemma 8.2. -/
 theorem ordinalValue_pow_mul_eq_of_eventually [CharZero K]
     (b c : SeriesWithOrdinalValueAboveOne K) (hp : b.principalValue ≤ c.principalValue) (m : ℕ)
     (hyp : ∀ᶠ γ in nhdsWithin (0 : ℝ) (Set.Iio 0), γ ∈ residualPointSet b →
-      ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ * b.1 ^ m * c.1 ^ 2)
-        = ordinalValue b.1 ^ m * ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ)
-            * ordinalValue c.1 * ordinalValue c.1) :
-    ordinalValue (b.1 ^ (m + 1) * c.1) = ordinalValue b.1 ^ (m + 1) * ordinalValue c.1 := by
+      ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ * b.val ^ m * c.val ^ 2)
+        = ordinalValue b.val ^ m * ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ)
+            * ordinalValue c.val * ordinalValue c.val) :
+    ordinalValue (b.val ^ (m + 1) * c.val) = ordinalValue b.val ^ (m + 1) * ordinalValue c.val := by
   classical
   set X := powerRemainderBound b c m with hXdef
-  set W := ordinalValue c.1 with hWdef
-  have hZ : X * b.principalValue = ordinalValue b.1 ^ (m + 1) * W := by
+  set W := ordinalValue c.val with hWdef
+  have hZ : X * b.principalValue = ordinalValue b.val ^ (m + 1) * W := by
     rw [hXdef, powerRemainderBound_eq, ← b.residualValue_mul_principalValue]
     ring
-  refine le_antisymm (ordinalValue_pow_mul_le b.1 c.1 (m + 1)) ?_
+  refine le_antisymm (ordinalValue_pow_mul_le b.val c.val (m + 1)) ?_
   by_contra hcon
   rw [not_le] at hcon
   rw [← hZ] at hcon
   obtain ⟨α₁, hα₁, hα₁le⟩ := exists_le_mul_of_lt_powerRemainderBound_mul b c hp m hcon
-  have hWpos : (0 : NatOrdinal) < W := lt_trans zero_lt_one c.2
+  have hWpos : (0 : NatOrdinal) < W := lt_trans zero_lt_one c.property
   have hXpos : (0 : NatOrdinal) < X := by
     rw [hXdef, powerRemainderBound_eq]
-    exact mul_pos (mul_pos (pow_pos (lt_trans zero_lt_one b.2) m)
+    exact mul_pos (mul_pos (pow_pos (lt_trans zero_lt_one b.property) m)
       (pos_iff_ne_zero.mpr b.residualValue_ne_zero)) hWpos
   have hσpos : (0 : NatOrdinal) < c.residualValue :=
     pos_iff_ne_zero.mpr c.residualValue_ne_zero
   -- the eventual statement feeding Lemma 6.9
   have hkey : ∀ᶠ γ in nhdsWithin (0 : ℝ) (Set.Iio 0), γ ∈ residualPointSet b →
       NatOrdinal.of X.val ≤
-        ordinalValue (translatedTruncation ((b.1 ^ (m + 1) * c.1 : Series K) : K⟦ℝ⟧) γ) := by
+        ordinalValue (translatedTruncation ((b.val ^ (m + 1) * c.val : Series K) : K⟦ℝ⟧) γ) := by
     obtain ⟨ηR, hηR, hR⟩ := exists_powerRemainder_lt b c hp m
     obtain ⟨ηc, hηc, hcutc⟩ := exists_ordinalValue_translatedTruncation_le c
     rw [eventually_nhdsLT_iff_exists] at hyp ⊢
@@ -105,12 +105,12 @@ theorem ordinalValue_pow_mul_eq_of_eventually [CharZero K]
     have hγc : ηc < γ := ((le_max_left ηc ηh).trans (le_max_right ηR _)).trans_lt hlow
     have hγh : ηh < γ := ((le_max_right ηc ηh).trans (le_max_right ηR _)).trans_lt hlow
     obtain ⟨α₂, hα₂, hα₂le⟩ := hcutc γ hγc hhigh
-    set g := germAt ((b.1 ^ (m + 1) * c.1 : Series K) : K⟦ℝ⟧) γ with hgdef
+    set g := germAt ((b.val ^ (m + 1) * c.val : Series K) : K⟦ℝ⟧) γ with hgdef
     set main :=
-      (m + 1) • (germAt (b.1 : K⟦ℝ⟧) γ * toGerm (b.1 ^ m * c.1 ^ 2)) with hmaindef
-    set s1 := toGerm (b.1 ^ (m + 1) * c.1) * germAt (c.1 : K⟦ℝ⟧) γ with hs1def
-    set s2 := toGerm c.1 * powerRemainder b c m γ with hs2def
-    have hid : toGerm c.1 * g = main + s1 + s2 := germ_mul_powerRemainder b c m γ
+      (m + 1) • (germAt (b.val : K⟦ℝ⟧) γ * toGerm (b.val ^ m * c.val ^ 2)) with hmaindef
+    set s1 := toGerm (b.val ^ (m + 1) * c.val) * germAt (c.val : K⟦ℝ⟧) γ with hs1def
+    set s2 := toGerm c.val * powerRemainder b c m γ with hs2def
+    have hid : toGerm c.val * g = main + s1 + s2 := germ_mul_powerRemainder b c m γ
     have hcast : ((m + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero m)
     have hmainval : germOrdinalValue main = X * W := by
       rw [hmaindef, germOrdinalValue_nsmul hcast, germAt_apply, ← map_mul, toGerm_apply,
@@ -139,16 +139,17 @@ theorem ordinalValue_pow_mul_eq_of_eventually [CharZero K]
     have hs2 : germOrdinalValue s2 < X * W := by
       have hle : germOrdinalValue s2 ≤ W * germOrdinalValue (powerRemainder b c m γ) :=
         (germOrdinalValue_mul_le_naturalMul _ _).trans
-          (mul_le_mul_left (le_of_eq (germOrdinalValue_toGerm c.1)) _)
+          (mul_le_mul_left (le_of_eq (germOrdinalValue_toGerm c.val)) _)
       refine hle.trans_lt ?_
       rw [mul_comm X W]
       exact mul_lt_mul_of_pos_left (hR γ hγR hhigh) hWpos
-    have hge : X * W ≤ germOrdinalValue (toGerm c.1 * g) := by
+    have hge : X * W ≤ germOrdinalValue (toGerm c.val * g) := by
       by_contra hlt
       rw [not_le] at hlt
-      have hmain_eq : main = toGerm c.1 * g + -s1 + -s2 := by rw [hid]; abel
+      have hmain_eq : main = toGerm c.val * g + -s1 + -s2 := by rw [hid]; abel
       have hbound : germOrdinalValue main ≤
-          max (max (germOrdinalValue (toGerm c.1 * g)) (germOrdinalValue s1)) (germOrdinalValue s2)
+          max (max (germOrdinalValue (toGerm c.val * g))
+            (germOrdinalValue s1)) (germOrdinalValue s2)
               := by
         rw [hmain_eq]
         refine (germOrdinalValue_add_le_max _ _).trans (max_le ?_ ?_)
@@ -161,9 +162,9 @@ theorem ordinalValue_pow_mul_eq_of_eventually [CharZero K]
       rw [hmainval] at hbound
       exact absurd hbound (not_le.mpr (max_lt (max_lt hlt hs1) hs2))
     have hdiv : X ≤ germOrdinalValue g := by
-      have hstep : germOrdinalValue (toGerm c.1 * g) ≤ W * germOrdinalValue g :=
+      have hstep : germOrdinalValue (toGerm c.val * g) ≤ W * germOrdinalValue g :=
         (germOrdinalValue_mul_le_naturalMul _ _).trans
-          (mul_le_mul_left (le_of_eq (germOrdinalValue_toGerm c.1)) _)
+          (mul_le_mul_left (le_of_eq (germOrdinalValue_toGerm c.val)) _)
       have hmul : W * X ≤ W * germOrdinalValue g := by
         rw [mul_comm W X]
         exact hge.trans hstep
@@ -175,7 +176,7 @@ theorem ordinalValue_pow_mul_eq_of_eventually [CharZero K]
     (isAdditivelyPrincipal_iff_ne_zero_and_isPrincipal_add.mp
       (isAdditivelyPrincipal_powerRemainderBound b c hp m)).2
   have h69 := ordinalValue_ge_of_eventually_ordinalValue_translatedTruncation_ge b
-    (b.1 ^ (m + 1) * c.1) hXprincipal hkey
+    (b.val ^ (m + 1) * c.val) hXprincipal hkey
   rw [← powerRemainderBound_mul_principalValue_val b c hp m, NatOrdinal.of_val] at h69
   exact absurd h69 (not_le.mpr hcon)
 
@@ -184,27 +185,27 @@ principal values disappears with the term it controlled, and so does the divisio
 theorem ordinalValue_pow_eq_of_eventually [CharZero K]
     (b : SeriesWithOrdinalValueAboveOne K) (m : ℕ)
     (hyp : ∀ᶠ γ in nhdsWithin (0 : ℝ) (Set.Iio 0), γ ∈ residualPointSet b →
-      ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ * b.1 ^ m)
-        = ordinalValue b.1 ^ m * ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ)) :
-    ordinalValue (b.1 ^ (m + 1)) = ordinalValue b.1 ^ (m + 1) := by
+      ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ * b.val ^ m)
+        = ordinalValue b.val ^ m * ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ)) :
+    ordinalValue (b.val ^ (m + 1)) = ordinalValue b.val ^ (m + 1) := by
   classical
   set X := powerRemainderBoundOne b m with hXdef
-  have hZ : X * b.principalValue = ordinalValue b.1 ^ (m + 1) := by
+  have hZ : X * b.principalValue = ordinalValue b.val ^ (m + 1) := by
     rw [hXdef, powerRemainderBoundOne_eq, mul_assoc, b.residualValue_mul_principalValue, pow_succ]
-  refine le_antisymm (ordinalValue_pow_le b.1 (m + 1)) ?_
+  refine le_antisymm (ordinalValue_pow_le b.val (m + 1)) ?_
   by_contra hcon
   rw [not_le, ← hZ] at hcon
   have hkey : ∀ᶠ γ in nhdsWithin (0 : ℝ) (Set.Iio 0), γ ∈ residualPointSet b →
       NatOrdinal.of X.val ≤
-        ordinalValue (translatedTruncation ((b.1 ^ (m + 1) : Series K) : K⟦ℝ⟧) γ) := by
+        ordinalValue (translatedTruncation ((b.val ^ (m + 1) : Series K) : K⟦ℝ⟧) γ) := by
     obtain ⟨ηR, hηR, hR⟩ := exists_powerRemainderOne_lt b m
     rw [eventually_nhdsLT_iff_exists] at hyp ⊢
     obtain ⟨ηh, hηh, hhyp⟩ := hyp
     refine ⟨max ηR ηh, max_lt hηR hηh, fun γ hlow hhigh hγX ↦ ?_⟩
     have hγR : ηR < γ := (le_max_left _ _).trans_lt hlow
     have hγh : ηh < γ := (le_max_right _ _).trans_lt hlow
-    set g := germAt ((b.1 ^ (m + 1) : Series K) : K⟦ℝ⟧) γ with hgdef
-    set main := (m + 1) • (germAt (b.1 : K⟦ℝ⟧) γ * toGerm (b.1 ^ m)) with hmaindef
+    set g := germAt ((b.val ^ (m + 1) : Series K) : K⟦ℝ⟧) γ with hgdef
+    set main := (m + 1) • (germAt (b.val : K⟦ℝ⟧) γ * toGerm (b.val ^ m)) with hmaindef
     set s := powerRemainderOne b m γ with hsdef
     have hid : g = main + s := germAt_purePower_decomp b m γ
     have hcast : ((m + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero m)
@@ -231,7 +232,7 @@ theorem ordinalValue_pow_eq_of_eventually [CharZero K]
     (isAdditivelyPrincipal_iff_ne_zero_and_isPrincipal_add.mp
       (isAdditivelyPrincipal_powerRemainderBoundOne b m)).2
   have h69 := ordinalValue_ge_of_eventually_ordinalValue_translatedTruncation_ge b
-    (b.1 ^ (m + 1)) hXprincipal hkey
+    (b.val ^ (m + 1)) hXprincipal hkey
   rw [← powerRemainderBoundOne_mul_principalValue_val b m, NatOrdinal.of_val] at h69
   exact absurd h69 (not_le.mpr hcon)
 

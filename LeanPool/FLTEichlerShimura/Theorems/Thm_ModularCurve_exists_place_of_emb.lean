@@ -218,15 +218,15 @@ theorem exists_forall_hasRamBound (j₀ : AlgebraicClosure ℚ)
   exact (hS _).mp (hle IntermediateField.mem_top)
 
 theorem exists_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀) :
-    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.1 w := by
-  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.1 ψ.2
-  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.1 x).order ≠ 0 := by
+    ∃ w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N), Induces ψ.val w := by
+  obtain ⟨e, he, hall⟩ := exists_forall_hasRamBound N j₀ ψ.val ψ.property
+  have hnt : ∃ x : ↥(modularFunctionFieldBar N), (ψ.val x).order ≠ 0 := by
     refine ⟨jBar N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) j₀, ?_⟩
-    rw [map_sub, ψ.2, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
+    rw [map_sub, ψ.property, AlgHom.commutes, algebraMap_hahn_eq_C, add_sub_cancel_left,
       HahnSeries.order_single (one_ne_zero)]
     exact one_ne_zero
   obtain ⟨w, g, hg, h⟩ :=
-    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.1 he hall hnt
+    AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound ψ.val he hall hnt
   exact ⟨w, g, hg, h⟩
 
 end S12P
@@ -237,7 +237,7 @@ open ModularCurve AlgebraicCurve in
 theorem solution (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ)
     (ψ : Emb N j₀) :
     ∃ (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) (g : ℚ), 0 < g ∧
-      ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.1 x).order := by
+      ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.val x).order := by
   obtain ⟨w, g, hg, h⟩ := S12P.exists_induces N j₀ ψ
   exact ⟨w, g, hg, h⟩
 
@@ -253,7 +253,7 @@ open Polynomial
 theorem ModularCurve.exists_place_of_emb (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ)
     (ψ : Emb N j₀) :
     ∃ (w : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) (g : ℚ), 0 < g ∧
-      ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.1 x).order :=
+      ∀ x : ↥(modularFunctionFieldBar N), (w.ord x : ℚ) * g = (ψ.val x).order :=
   solution N j₀ ψ
 
 end publicSection

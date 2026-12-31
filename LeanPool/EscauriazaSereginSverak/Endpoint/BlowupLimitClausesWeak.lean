@@ -195,7 +195,8 @@ theorem blowupLimitClauses_weak_L2_of_exhaustion
     intro n
     rw [← ENNReal.ofReal_toReal (hG n).eLpNorm_ne_top]
     exact ENNReal.ofReal_le_ofReal (hGn n)
-  have hGmem : MemLp G 2 (μ.restrict Q) := memLp_iff.2 (hGQ.trans_lt ENNReal.ofReal_lt_top)
+  have hGmem : MemLp G 2 (μ.restrict Q) :=
+    (memLp_iff_eLpNorm_of_pos (p := 2) (by norm_num)).2 (hGQ.trans_lt ENNReal.ofReal_lt_top)
   have hGQreal : (eLpNorm G 2 (μ.restrict Q)).toReal ≤ M := by
     rw [← ENNReal.toReal_ofReal hM]
     exact ENNReal.toReal_mono ENNReal.ofReal_ne_top hGQ

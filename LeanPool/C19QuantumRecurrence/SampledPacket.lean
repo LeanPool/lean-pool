@@ -63,7 +63,7 @@ private theorem sampledSpatialOverlap_eq (L : ℕ) [NeZero L] {h : ℝ} (hp : St
         oscillation n (angle h (torusSample L k)) := by
     rw [core_root_eq_exp hp.1.le ((by norm_num : (0 : ℝ) ≤ 361).trans (modalRate_lower L k))
       (stable_packet_modes L hp (k, 0))]
-    rw [← Complex.exp_conj, ← Complex.exp_nat_mul]
+    rw [← Complex.exp_conj, ← Complex.exp_natCast_mul]
     unfold oscillation angle arccosArgument
     rw [sampled_rate]
     congr 1

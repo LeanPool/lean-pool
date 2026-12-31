@@ -35,7 +35,7 @@ theorem partial_apply (q : ℕ → ℚ) (n k : ℕ) :
     inclusion (initialSum q n) k = if k < n then (q k : ℝ) else 0 := by
   unfold initialSum
   rw [inclusion_sum]
-  simp only [inclusion_single, lp.coeFn_sum, Finset.sum_apply, lp.single_apply]
+  simp only [inclusion_single, FunLike.coe_sum, Finset.sum_apply, lp.single_apply]
   simp
 
 /-- Bounded rational initial segments converge in the norm to a rational-coordinate point. -/

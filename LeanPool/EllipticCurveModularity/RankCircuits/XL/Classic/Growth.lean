@@ -77,7 +77,7 @@ theorem pp_bound (q : Nat.Primes) (k : ℕ) :
   · have ht : |(A.trace q : ℝ)| ≤ 1 := by exact_mod_cast A.bad q h
     rw [A.pp_bad q h, Int.cast_pow, abs_pow]
     exact (pow_le_one₀ (abs_nonneg _) ht).trans (one_le_mul_of_one_le_of_one_le
-      (by simp) (one_le_pow₀ (Real.one_le_sqrt.mpr (by exact_mod_cast q.2.one_le))))
+      (by simp) (one_le_pow₀ (Real.one_le_sqrt.mpr (by exact_mod_cast q.property.one_le))))
 
 theorem coeff_bound (n : ℕ) :
     |(A.coeff n : ℝ)| ≤ n.divisors.card * √(n : ℝ) := by
@@ -119,7 +119,7 @@ theorem trace_excludes (q : Nat.Primes) : A.trace q ≠ q + (1 : ℤ) := by
   intro h
   have hs := A.hasse q
   rw [h] at hs
-  have : (2:ℤ) ≤ q := by exact_mod_cast q.2.two_le
+  have : (2:ℤ) ≤ q := by exact_mod_cast q.property.two_le
   nlinarith
 
 end Atlas

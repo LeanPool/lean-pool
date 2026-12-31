@@ -246,9 +246,9 @@ theorem place_mem_supportedOperators (K : Matrix (RegionConfig X D) (RegionConfi
   · rw [place_apply, ite_eq_right fun h ↦ hne (h v hv)]
   · rw [place_apply, place_apply, ite_eq_left h3, ite_eq_left h4,
       show (fun v : {v // v ∈ D} ↦ σ v) = fun v : {v // v ∈ D} ↦ σ' v from
-        funext fun v ↦ h1 v.1 v.2,
+        funext fun v ↦ h1 v.val v.property,
       show (fun v : {v // v ∈ D} ↦ τ v) = fun v : {v // v ∈ D} ↦ τ' v from
-        funext fun v ↦ h2 v.1 v.2]
+        funext fun v ↦ h2 v.val v.property]
 
 /-- Every operator supported on a region is the placement of a matrix on that region. -/
 theorem exists_eq_place_of_mem_supportedOperators {A : Matrix (Config X) (Config X) ℂ}
@@ -316,8 +316,9 @@ omit [∀ v, DecidableEq (X v)] [∀ v, Fintype (X v)] in
 of `D` tensored with the product over the other sites. -/
 theorem reindex_cutEquiv_piKronecker (m : (v : V) → Matrix (X v) (Y v) ℂ) :
     reindex (cutEquiv X D) (cutEquiv Y D) (piKronecker m) =
-      piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1) ⊗ₖ
-        piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1) := by
+      piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.val) (κ := fun w ↦ Y w.val) (fun w ↦ m w.val) ⊗ₖ
+        piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.val) (κ :=
+            fun w ↦ Y w.val) (fun w ↦ m w.val) := by
   ext ⟨a, x⟩ ⟨b, y⟩
   simp only [reindex_apply, submatrix_apply, kroneckerMap_apply, piKronecker_apply]
   rw [← Finset.prod_mul_prod_compl D,
@@ -325,17 +326,19 @@ theorem reindex_cutEquiv_piKronecker (m : (v : V) → Matrix (X v) (Y v) ℂ) :
     Finset.prod_subtype (F := inferInstance) Dᶜ (fun _ ↦ Finset.mem_compl)]
   congr 1
   · refine Finset.prod_congr rfl fun w _ ↦ ?_
-    rw [cutEquiv_symm_apply_mem a x w.2, cutEquiv_symm_apply_mem b y w.2]
+    rw [cutEquiv_symm_apply_mem a x w.property, cutEquiv_symm_apply_mem b y w.property]
   · refine Finset.prod_congr rfl fun w _ ↦ ?_
-    rw [cutEquiv_symm_apply_not_mem a x w.2, cutEquiv_symm_apply_not_mem b y w.2]
+    rw [cutEquiv_symm_apply_not_mem a x w.property, cutEquiv_symm_apply_not_mem b y w.property]
 
 /-- **Intertwining placements.** If the product of the on-site matrices over the sites of `D`
 intertwines `K'` with `K`, the product over all sites intertwines their placements. -/
 theorem piKronecker_mul_place [∀ v, Fintype (Y v)] [∀ v, DecidableEq (Y v)]
     (m : (v : V) → Matrix (X v) (Y v) ℂ) {K : Matrix (RegionConfig X D) (RegionConfig X D) ℂ}
     {K' : Matrix (RegionConfig Y D) (RegionConfig Y D) ℂ}
-    (h : piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1) * K' =
-      K * piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1)) :
+    (h : piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.val) (κ :=
+        fun w ↦ Y w.val) (fun w ↦ m w.val) * K' =
+      K * piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.val) (κ :=
+          fun w ↦ Y w.val) (fun w ↦ m w.val)) :
     piKronecker m * place D K' = place D K * piKronecker m := by
   apply (reindex (cutEquiv X D) (cutEquiv Y D)).injective
   rw [reindex_apply, reindex_apply,
@@ -351,25 +354,30 @@ omit [∀ v, Fintype (X v)] in
 /-- A product operator `⊗_v m_v` with `m_v = 1` outside `D` is the placement of the product over
 the sites of `D`. -/
 theorem piKronecker_eq_place (m : (v : V) → Matrix (X v) (X v) ℂ) (hm : ∀ v ∉ D, m v = 1) :
-    piKronecker m = place D (piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) fun w ↦ m w.1) := by
+    piKronecker m = place D (piKronecker (ι :=
+        fun w : {v // v ∈ D} ↦ X w.val) fun w ↦ m w.val) := by
   apply (reindex (cutEquiv X D) (cutEquiv X D)).injective
   rw [reindex_cutEquiv_piKronecker,
     show reindex (cutEquiv X D) (cutEquiv X D) (place D _) = _ from cutOperator_place _,
-    show (fun w : {v // v ∉ D} ↦ m w.1) = fun (w : {v // v ∉ D}) ↦ (1 : Matrix (X w.1) (X w.1) ℂ)
-      from funext fun w ↦ hm w.1 w.2, piKronecker_one]
+    show (fun w : {v // v ∉ D} ↦ m w.val) = fun (w : {v // v ∉ D}) ↦ (1 : Matrix (X w.val)
+        (X w.val) ℂ)
+      from funext fun w ↦ hm w.val w.property, piKronecker_one]
 
 /-- A nonzero product over the sites outside `D` cancels: a placed matrix times a product
 operator vanishes exactly when the regional matrix times the product over `D` does. -/
 theorem place_mul_piKronecker_eq_zero_iff (m : (v : V) → Matrix (X v) (Y v) ℂ)
     (K : Matrix (RegionConfig X D) (RegionConfig X D) ℂ)
-    (hm : piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.1) (κ := fun w ↦ Y w.1)
-      (fun w ↦ m w.1) ≠ 0) :
+    (hm : piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.val) (κ := fun w ↦ Y w.val)
+      (fun w ↦ m w.val) ≠ 0) :
     place D K * piKronecker m = 0 ↔
-      K * piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1) =
+      K * piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.val) (κ :=
+          fun w ↦ Y w.val) (fun w ↦ m w.val) =
         0 := by
   have hcut : reindex (cutEquiv X D) (cutEquiv Y D) (place D K * piKronecker m) =
-      (K * piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1)) ⊗ₖ
-        piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.1) (κ := fun w ↦ Y w.1) (fun w ↦ m w.1) := by
+      (K * piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.val) (κ :=
+          fun w ↦ Y w.val) (fun w ↦ m w.val)) ⊗ₖ
+        piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.val) (κ :=
+            fun w ↦ Y w.val) (fun w ↦ m w.val) := by
     rw [reindex_apply, ← submatrix_mul_equiv (place D K) (piKronecker m) _ (cutEquiv X D).symm _,
       ← reindex_apply, ← reindex_apply, reindex_cutEquiv_piKronecker,
       show reindex (cutEquiv X D) (cutEquiv X D) (place D K) = _ from cutOperator_place K,
@@ -379,8 +387,8 @@ theorem place_mul_piKronecker_eq_zero_iff (m : (v : V) → Matrix (X v) (Y v) �
   rw [← (reindex (cutEquiv X D) (cutEquiv Y D)).injective.eq_iff, hcut, h0]
   constructor
   · intro h
-    obtain ⟨τ, ρ, hτρ⟩ : ∃ τ ρ, piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.1)
-        (κ := fun w ↦ Y w.1) (fun w ↦ m w.1) τ ρ ≠ 0 := by
+    obtain ⟨τ, ρ, hτρ⟩ : ∃ τ ρ, piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.val)
+        (κ := fun w ↦ Y w.val) (fun w ↦ m w.val) τ ρ ≠ 0 := by
       by_contra! hz
       exact hm (Matrix.ext hz)
     ext α β
@@ -410,11 +418,11 @@ theorem place_single (a b : RegionConfig X D) :
         exact ⟨congrFun ha ⟨v, hv⟩, congrFun hb ⟨v, hv⟩⟩
       · rw [dite_eq_right hv]
         exact hout v hv
-    · have hv := h v.1
-      rw [dite_eq_left v.2] at hv
+    · have hv := h v.val
+      rw [dite_eq_left v.property] at hv
       exact hv.1
-    · have hv := h v.1
-      rw [dite_eq_left v.2] at hv
+    · have hv := h v.val
+      rw [dite_eq_left v.property] at hv
       exact hv.2
   · push Not at hout
     obtain ⟨v, hv, hne⟩ := hout
@@ -518,11 +526,11 @@ theorem exists_eq_one_kronecker_of_mem_supportedOperators {D R : Finset V} (h : 
         (cutEquiv X D) (cutEquiv X D) := by
   induction hB using supportedOperators_induction with
   | prod m hm =>
-    refine ⟨piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.1) fun w ↦ m w.1, ?_⟩
-    have h1 : piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.1) (fun w ↦ m w.1) = 1 := by
-      rw [show (fun w : {v // v ∈ D} ↦ m w.1) =
-          fun w : {v // v ∈ D} ↦ (1 : Matrix (X w.1) (X w.1) ℂ) from
-        funext fun w ↦ hm w.1 fun hw ↦ Finset.disjoint_left.mp h hw w.2, piKronecker_one]
+    refine ⟨piKronecker (ι := fun w : {v // v ∉ D} ↦ X w.val) fun w ↦ m w.val, ?_⟩
+    have h1 : piKronecker (ι := fun w : {v // v ∈ D} ↦ X w.val) (fun w ↦ m w.val) = 1 := by
+      rw [show (fun w : {v // v ∈ D} ↦ m w.val) =
+          fun w : {v // v ∈ D} ↦ (1 : Matrix (X w.val) (X w.val) ℂ) from
+        funext fun w ↦ hm w.val fun hw ↦ Finset.disjoint_left.mp h hw w.property, piKronecker_one]
     rw [← h1, ← reindex_cutEquiv_piKronecker, reindex_apply]
     simp
   | add A B _ _ ihA ihB =>

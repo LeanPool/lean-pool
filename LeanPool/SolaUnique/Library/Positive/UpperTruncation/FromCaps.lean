@@ -111,7 +111,7 @@ theorem UT4_lowerSemicontinuous_envelope {n : ℕ} (Q : TopologicalSpace.Opens (
       essInf f (volume.restrict ((Q : Set (Fin n → ℝ)) ∩ euclidBall x r.val))) := by
   intro x c hc
   obtain ⟨r, hr⟩ := lt_iSup_iff.1 hc
-  have hr2 : 0 < r.val / 2 := half_pos r.2
+  have hr2 : 0 < r.val / 2 := half_pos r.property
   have hx : x ∈ ((euclidBall x (r.val / 2) : TopologicalSpace.Opens (Fin n → ℝ)) :
       Set (Fin n → ℝ)) := by
     change len (x - x) < r.val / 2
@@ -155,7 +155,7 @@ theorem UT4_envelope_le_ae {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)
       have hxB : x ∈ ((euclidBall x r.val : TopologicalSpace.Opens (Fin n → ℝ)) :
           Set (Fin n → ℝ)) := by
         change len (x - x) < r.val
-        simpa [len, dot] using r.2
+        simpa [len, dot] using r.property
       have hpos := (Measure.mem_support_iff_forall x).1 hx _
         ((euclidBall x r.val).isOpen.mem_nhds hxB)
       have hmeas : MeasurableSet ((Q : Set (Fin n → ℝ)) ∩ euclidBall x r.val) :=

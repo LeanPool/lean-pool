@@ -39,13 +39,13 @@ lemma Scales.pq (h : Scales M D r k p q) : p ≤ (r : ℝ) * q :=
 
 lemma Scales.low (h : Scales M D r k p q) :
     exp (p / 2) * exp (-p) + (exp (-q)) ^ r ≤ 2 * exp (-p / 16) := by
-  rw [← exp_add, ← exp_nat_mul, two_mul]
+  rw [← exp_add, ← exp_natCast_mul, two_mul]
   exact add_le_add (exp_le_exp.mpr (by linarith only [h.p_pos]))
     (exp_le_exp.mpr (by linarith only [h.pq, h.p_pos]))
 
 lemma Scales.tail (h : Scales M D r k p q) :
     exp (p * k / 4) ≤ (exp (-q)) ^ r * (exp (p / 2)) ^ k := by
-  rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add, exp_le_exp]
+  rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add, exp_le_exp]
   linarith only [h.moment]
 
 lemma Scales.detector (h : Scales M D r k p q) :
@@ -95,7 +95,7 @@ lemma Scales.recombine (h : Scales M D r k p q) {n W Y G : ℝ} (hn : 0 ≤ n)
     apply (mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right (inv_anti₀ (by positivity) hstep)
         (show 0 ≤ n * exp (-4 * r * q) by positivity)) (by positivity)).trans
-    rw [mul_left_comm _ n, mul_left_comm _ n, ← exp_nat_mul, ← exp_neg, ← exp_neg,
+    rw [mul_left_comm _ n, mul_left_comm _ n, ← exp_natCast_mul, ← exp_neg, ← exp_neg,
       ← exp_add, ← exp_add]
     exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr
       (by linarith only [h.pq, h.p_pos])) hn

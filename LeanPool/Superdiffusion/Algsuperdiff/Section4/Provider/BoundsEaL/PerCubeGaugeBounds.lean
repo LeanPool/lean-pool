@@ -227,11 +227,11 @@ theorem exists_sigmaBar_gaugePackage (d : ℕ) :
         hgam0.le
       linarith only [h]
     have hinv : (0 : ℝ) ≤ ((Annealed.sigmaBar M m : ℝ))⁻¹ :=
-      (inv_pos.mpr (Annealed.sigmaBar M m).2).le
+      (inv_pos.mpr (Annealed.sigmaBar M m).property).le
     exact le_trans (mul_le_mul_of_nonneg_right hmono hinv) hm2
   · intro j
     have hpos : (0 : ℝ) < (Annealed.sigmaBar M (j - 2) : ℝ) :=
-      (Annealed.sigmaBar M (j - 2)).2
+      (Annealed.sigmaBar M (j - 2)).property
     have hstep := mul_le_mul_of_nonneg_left (h4 j) hpos.le
     have hid : (Annealed.sigmaBar M (j - 2) : ℝ) *
         (4 * ((Annealed.sigmaBar M (j - 2) : ℝ))⁻¹) = 4 := by

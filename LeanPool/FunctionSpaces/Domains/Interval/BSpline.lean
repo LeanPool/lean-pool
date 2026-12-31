@@ -245,7 +245,7 @@ theorem sum_bcoord {r : ℕ} (hr : 1 ≤ r) {P : ℂ[X]} (hP : P ∈ degreeLT �
   simp only [Submodule.coe_sum, Submodule.coe_smul, bsplineBasis_apply, bsplineVec] at h
   rw [← Fin.sum_univ_eq_sum_range (fun j => bcoord hr P j • bsplineLocal r j)]
   refine (sum_congr rfl fun j _ => ?_).trans h
-  rw [bcoord, dite_eq_left ⟨hP, j.2⟩]
+  rw [bcoord, dite_eq_left ⟨hP, j.isLt⟩]
 
 /-- **The coordinates are unique**: if `P = ∑_{j < r} c_j β_j`, then the `c_j` are the
 coordinates. -/
@@ -412,7 +412,7 @@ theorem bcoord_add {r : ℕ} (hr : 1 ≤ r) {P Q : ℂ[X]} (hP : P ∈ degreeLT 
     have h3 : Q ∈ degreeLT ℂ r ∧ j < r := ⟨hQ, hj⟩
     simp only [bcoord, h1, h2, h3, and_self, ↓reduceDIte]
     rw [show (⟨P + Q, h1.1⟩ : degreeLT ℂ r) = ⟨P, hP⟩ + ⟨Q, hQ⟩ from rfl, map_add,
-      Finsupp.add_apply]
+      add_apply]
   · have h : ∀ R : ℂ[X], ¬ (R ∈ degreeLT ℂ r ∧ j < r) := fun R h => hj h.2
     simp only [bcoord, h, ↓reduceDIte, add_zero]
 
@@ -426,7 +426,7 @@ theorem bcoord_C_mul {r : ℕ} (hr : 1 ≤ r) (c : ℂ) {P : ℂ[X]} (hP : P ∈
     have h2 : P ∈ degreeLT ℂ r ∧ j < r := ⟨hP, hj⟩
     simp only [bcoord, h1, h2, and_self, ↓reduceDIte]
     rw [show (⟨C c * P, h1.1⟩ : degreeLT ℂ r) = c • ⟨P, hP⟩ from
-      Subtype.ext (by simp [smul_eq_C_mul]), map_smul, Finsupp.smul_apply, smul_eq_mul]
+      Subtype.ext (by simp [smul_eq_C_mul]), map_smul, smul_apply, smul_eq_mul]
   · have h : ∀ R : ℂ[X], ¬ (R ∈ degreeLT ℂ r ∧ j < r) := fun R h => hj h.2
     simp only [bcoord, h, ↓reduceDIte, mul_zero]
 

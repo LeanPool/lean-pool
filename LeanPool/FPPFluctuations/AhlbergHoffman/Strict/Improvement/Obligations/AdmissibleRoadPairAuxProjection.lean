@@ -124,7 +124,7 @@ noncomputable def Projection.road (p : Projection V U)
     apply (R.locality a b hab).comp
     apply measurable_comap_iff.mpr
     let tube : Set Plane := {x | ∃ t ∈ Set.Icc a b, ‖frame (x - t • d)‖ ≤ 10}
-    let E : Set Edge := {e | ∃ x y : ℤ × ℤ, e.1 = s(x, y) ∧
+    let E : Set Edge := {e | ∃ x y : ℤ × ℤ, e.val = s(x, y) ∧
       ∃ t : unitInterval,
         (1 / (N : ℝ)) • ((1 - (t : ℝ)) • toPlane x + (t : ℝ) • toPlane y) ∈ tube}
     let JU : Set U.Index := {i | (1 / (N : ℝ)) • U.location i ∈ tube}
@@ -134,12 +134,12 @@ noncomputable def Projection.road (p : Projection V U)
       rw [p.location]
       exact i.property⟩
     let f : ((E → ℝ≥0) × (JV → V.Sample)) → ((E → ℝ≥0) × (JU → U.Sample)) :=
-      fun q => (q.1, fun i => p.decode i.1 (q.2 (e i)))
+      fun q => (q.1, fun i => p.decode i.val (q.2 (e i)))
     have hf : Measurable f := measurable_fst.prodMk (measurable_pi_iff.mpr fun i =>
-      (p.measurable_decode i.1).comp ((measurable_pi_apply (e i)).comp measurable_snd))
+      (p.measurable_decode i.val).comp ((measurable_pi_apply (e i)).comp measurable_snd))
     exact hf.comp (comap_measurable
       (fun q : Config × (V.Index → V.Sample) =>
-        ((fun e : E => q.1 e.1), fun i : JV => q.2 i.1)))
+        ((fun e : E => q.1 e.val), fun i : JV => q.2 i.val)))
   covariance := by
     let := V.sampleMeasurable
     let := U.sampleMeasurable

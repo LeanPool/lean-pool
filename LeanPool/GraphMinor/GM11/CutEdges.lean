@@ -45,13 +45,13 @@ theorem isLine_spoke_end {γ : Set S → I → S} (hγ : EdgePar Γ γ) {x : Set
     (hτ : τ < 1) : IsLineWithEnds (spoke γ x '' Icc τ 1) (spoke γ x τ) (spoke γ x 1) := by
   have hc := continuous_spoke hγ hx
   let p : ℝ → S := fun u => spoke γ x (Set.projIcc 0 1 zero_le_one u)
-  have hp : ∀ u : I, p u.1 = spoke γ x u := fun u => by
+  have hp : ∀ u : I, p u.val = spoke γ x u := fun u => by
     simp only [p]
     congr 1
     exact Set.projIcc_val zero_le_one u
-  have hsub : ∀ u ∈ Icc τ.1 1, u ∈ Icc (0 : ℝ) 1 := fun u hu => ⟨τ.2.1.trans hu.1, hu.2⟩
-  have hl := isLine_of_injOn (p := p) (a := τ.1) (b := 1) (hc.comp continuous_projIcc)
-    (lt_of_le_of_ne τ.2.2 fun h => hτ.ne (Subtype.ext h)) (fun u hu v hv h => by
+  have hsub : ∀ u ∈ Icc τ.val 1, u ∈ Icc (0 : ℝ) 1 := fun u hu => ⟨τ.property.1.trans hu.1, hu.2⟩
+  have hl := isLine_of_injOn (p := p) (a := τ.val) (b := 1) (hc.comp continuous_projIcc)
+    (lt_of_le_of_ne τ.property.2 fun h => hτ.ne (Subtype.ext h)) (fun u hu v hv h => by
       have := spoke_injective hγ hx h
       have h' := congrArg Subtype.val this
       rwa [Set.projIcc_of_mem zero_le_one (hsub u hu), Set.projIcc_of_mem zero_le_one
@@ -60,22 +60,22 @@ theorem isLine_spoke_end {γ : Set S → I → S} (hγ : EdgePar Γ γ) {x : Set
   rw [hp τ] at hl
   have h1' : p 1 = spoke γ x 1 := h1
   rw [h1'] at hl
-  have hi : p '' Icc τ.1 1 = spoke γ x '' Icc τ 1 := by
+  have hi : p '' Icc τ.val 1 = spoke γ x '' Icc τ 1 := by
     ext z
     constructor
     · rintro ⟨u, hu, rfl⟩
       exact ⟨⟨u, hsub u hu⟩, hu, (hp ⟨u, hsub u hu⟩).symm⟩
     · rintro ⟨u, hu, rfl⟩
-      exact ⟨u.1, hu, hp u⟩
+      exact ⟨u.val, hu, hp u⟩
   rwa [hi] at hl
 
 /-- Each parameter is on one of the two halves. -/
 theorem exists_halfPar_eq (w : I) : ∃ b u, halfPar b u = w := by
-  rcases le_total w.1 (1 / 2) with h | h
-  · refine ⟨false, ⟨2 * w.1, by have := w.2.1; positivity, by linarith⟩, Subtype.ext ?_⟩
+  rcases le_total w.val (1 / 2) with h | h
+  · refine ⟨false, ⟨2 * w.val, by have := w.property.1; positivity, by linarith⟩, Subtype.ext ?_⟩
     rw [halfPar_coe]
     simp
-  · refine ⟨true, ⟨2 * (1 - w.1), by have := w.2.2; linarith, by linarith⟩, Subtype.ext ?_⟩
+  · refine ⟨true, ⟨2 * (1 - w.val), by have := w.property.2; linarith, by linarith⟩, Subtype.ext ?_⟩
     rw [halfPar_coe]
     simp
 
@@ -181,7 +181,8 @@ theorem exists_cut_edges {γ : Set S → I → S}
     obtain ⟨b, u, hu⟩ := exists_halfPar_eq w
     let x : Set S × Bool := (e, b)
     by_cases hut : t x ≤ u
-    · refine (hzQ (hU ▸ Or.inr (mem_iUnion₂.mpr ⟨x, (hE₀ x).mpr he, u, ⟨hut, u.2.2⟩, ?_⟩))).elim
+    · refine (hzQ (hU ▸ Or.inr (mem_iUnion₂.mpr ⟨x, (hE₀ x).mpr he, u, ⟨hut, u.property.2⟩,
+          ?_⟩))).elim
       simp only [spoke, x, hu]
     · have := htD x he u (not_le.mp hut)
       simpa only [spoke, x, hu] using this

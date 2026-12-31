@@ -42,7 +42,7 @@ theorem IsMIntegralCurveOn.lipschitzOnWith_of_bounded
     simpa using (inferInstance : IsManifold I 1 M)
   have hregular : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Ioo a b) := by
     simpa only [Nat.zero_add, Nat.cast_one] using
-      (TauCeti.Manifold.contMDiffOn_succ_of_isMIntegralCurveOn 0 isOpen_Ioo.uniqueDiffOn hγ
+      (TauCeti.Manifold.contMDiffOn_succ_of_isMIntegralCurveOn 0 hγ
         (fun _ _ ↦ BoundarylessManifold.isInteriorPoint)
         (fun _ _ ↦ (contMDiff_zero_iff.mpr hX).contMDiffAt))
   refine TauCeti.IsRiemannianManifold.lipschitzOnWith_of_norm_curveVelocity_le (I := I)

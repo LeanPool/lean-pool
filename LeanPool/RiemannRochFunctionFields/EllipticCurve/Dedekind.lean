@@ -54,21 +54,22 @@ lemma xPolynomial_monic (W : WeierstrassCurve.Affine k) : (xPolynomial W).Monic 
 affine coordinate ring. -/
 noncomputable def xAdjoinRootEquiv (W : WeierstrassCurve.Affine k) :
     AdjoinRoot (xPolynomial W) ≃ₐ[k] W.CoordinateRing :=
-  { Ideal.quotientEquiv
+  .ofCommutes
+    (Ideal.quotientEquiv
       (Ideal.span {xPolynomial W}) (Ideal.span {W.polynomial})
       Polynomial.Bivariate.swap.toRingEquiv (by
       rw [Ideal.map_span, Set.image_singleton, xPolynomial_eq_neg_swap,
         map_neg, Ideal.span_singleton_neg]
       exact congrArg (fun p => Ideal.span ({p} : Set k[X][Y]))
-        (Polynomial.Bivariate.swap_swap_apply W.polynomial).symm) with
-    commutes' := fun r => by
+        (Polynomial.Bivariate.swap_swap_apply W.polynomial).symm))
+    fun r => by
       rw [IsScalarTower.algebraMap_apply k k[X] (AdjoinRoot (xPolynomial W)),
         IsScalarTower.algebraMap_apply k k[X] W.CoordinateRing]
       change (Ideal.quotientEquiv _ _ Polynomial.Bivariate.swap.toRingEquiv _)
         (Ideal.Quotient.mk _ (C (C r))) = Ideal.Quotient.mk _ (C (C r))
       rw [Ideal.quotientEquiv_mk]
       exact congrArg (Ideal.Quotient.mk (Ideal.span {W.polynomial}))
-        (Polynomial.Bivariate.swap_C_C r) }
+        (Polynomial.Bivariate.swap_C_C r)
 
 
 lemma xAdjoinRootEquiv_mk (W : WeierstrassCurve.Affine k) (q : k[X][Y]) :

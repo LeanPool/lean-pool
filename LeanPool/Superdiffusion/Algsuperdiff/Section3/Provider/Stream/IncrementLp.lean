@@ -169,7 +169,7 @@ private theorem continuous_finiteShellIncrement_apply (omega : ShellSeq d) (n m 
     rw [finiteShellIncrement_apply]
     rfl
   rw [h]
-  exact continuous_finsetSum _ fun k _ => (omega k).1.1.continuous
+  exact continuous_finsetSum _ fun k _ => (omega k).val.1.continuous
 
 /-- The `L^p` density is continuous in the point. -/
 theorem continuous_streamIncrementLpDensity {p : ℝ} (hp : 0 < p) (n m : ℤ)

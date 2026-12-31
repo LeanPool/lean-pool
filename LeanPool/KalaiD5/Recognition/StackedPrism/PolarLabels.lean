@@ -52,7 +52,7 @@ theorem exists_polar_stackedPrism_labels {F Y G : Set W} {w : W} (hF : PolytopeS
     (hs : IsStacking F Y G w) (hM : CombEquiv Y (pyrModel h (simplexModel p ×ˢ simplexModel 1))) :
     ∃ (ev : Option (Bool × Fin 4) ≃ extremePoints ℝ (polar F))
       (ef : Option (Fin 4 ⊕ Fin (p + 1)) ≃ {K : Face (polar F) // K.rank = 4}),
-      ∀ k u, (ev k : Module.Dual ℝ W) ∈ ((ef u).1 : Set (Module.Dual ℝ W)) ↔
+      ∀ k u, (ev k : Module.Dual ℝ W) ∈ ((ef u).val : Set (Module.Dual ℝ W)) ↔
         stackedPrismInc p u k := by
   obtain ⟨hd, ev₀, ef₀, -, -, hinc₀⟩ := hs.exists_stackedPrism_labels hp hph hM
   have h4 : finrank ℝ W = 4 := by
@@ -62,11 +62,11 @@ theorem exists_polar_stackedPrism_labels {F Y G : Set W} {w : W} (hF : PolytopeS
   -- a vertex lies in a face iff its rank-`1` face lies below it
   set vF := hF.extremePointsEquivRankOne
   set vQ := hQ.extremePointsEquivRankOne
-  have hvF : ∀ (v : extremePoints ℝ F) (K : Face F), (v : W) ∈ (K : Set W) ↔ (vF v).1 ≤ K :=
-    fun v K ↦ (Face.ofExtremePoint_le_iff v.2 K).symm
+  have hvF : ∀ (v : extremePoints ℝ F) (K : Face F), (v : W) ∈ (K : Set W) ↔ (vF v).val ≤ K :=
+    fun v K ↦ (Face.ofExtremePoint_le_iff v.property K).symm
   have hvQ : ∀ (v : extremePoints ℝ (polar F)) (K : Face (polar F)),
-      (v : Module.Dual ℝ W) ∈ (K : Set (Module.Dual ℝ W)) ↔ (vQ v).1 ≤ K :=
-    fun v K ↦ (Face.ofExtremePoint_le_iff v.2 K).symm
+      (v : Module.Dual ℝ W) ∈ (K : Set (Module.Dual ℝ W)) ↔ (vQ v).val ≤ K :=
+    fun v K ↦ (Face.ofExtremePoint_le_iff v.property K).symm
   set Φ := polarFaceEquiv hF h0 with hΦ
   -- rank duality: `rk G + rk G^◇ = 5`
   have hrank : ∀ G : Face F, G.rank + (OrderDual.ofDual (Φ G)).rank = 5 := fun G ↦ by
@@ -128,9 +128,9 @@ theorem combEquiv_polar_of_stackedPrism_zero {F : Set W} (hF : PolytopeSet F)
     (ι.trans (ef₁.symm.trans (σ.symm.trans (ef₀.trans ι')))) fun v K ↦ ?_
   obtain ⟨k, rfl⟩ := ev₁.surjective v
   obtain ⟨u, hu⟩ := ef₁.surjective (ι K)
-  have hK : (K.1 : Set (Module.Dual ℝ W)) = (ef₁ u).1 := by rw [hu]; rfl
-  have hK' : ((ι.trans (ef₁.symm.trans (σ.symm.trans (ef₀.trans ι')))) K).1 =
-      (ef₀ (σ.symm u)).1 := by
+  have hK : (K.val : Set (Module.Dual ℝ W)) = (ef₁ u).val := by rw [hu]; rfl
+  have hK' : ((ι.trans (ef₁.symm.trans (σ.symm.trans (ef₀.trans ι')))) K).val =
+      (ef₀ (σ.symm u)).val := by
     simp only [Equiv.trans_apply, ← hu, Equiv.symm_apply_apply]
     rfl
   rw [hK, hK', Equiv.trans_apply, Equiv.symm_apply_apply, hinc₁]

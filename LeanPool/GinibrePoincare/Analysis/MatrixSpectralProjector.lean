@@ -84,8 +84,8 @@ theorem matrixBasis_twoSided_eigenmatrix {n : ℕ}
     have hz : (eig k - eig j) * e T i k = 0 := by linear_combination h
     exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr (hinj.ne hk))
   have ht : Matrix.trace (e T) = Matrix.trace T := by
-    change Matrix.trace (LinearMap.toMatrix b b T.toLin') = _
-    rw [← LinearMap.trace_eq_matrix_trace ℂ b, Matrix.trace_toLin'_eq]
+    change Matrix.trace (LinearMap.toMatrix b b T.mulVecLin) = _
+    rw [← LinearMap.trace_eq_matrix_trace ℂ b, Matrix.trace_mulVecLin_eq]
   have hc : e T j j = Matrix.trace T := by
     rw [← ht]
     simp only [Matrix.trace, Matrix.diag_apply]
@@ -102,7 +102,7 @@ theorem matrixBasis_twoSided_eigenmatrix {n : ℕ}
     rw [matrixRankOneProjector_mulVec, matrixBasisLeftVector_biorthogonal]
     by_cases hk : k = j
     · subst k
-      simp [Matrix.single, Finsupp.single_apply]
+      simp [Matrix.single, Finsupp.single_apply, eq_comm]
     · simp [Ne.symm hk, Matrix.single]
   apply e.injective
   rw [map_smul, hP]

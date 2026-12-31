@@ -93,7 +93,7 @@ def greenPath (f : AccelerationPath) : PhasePath :=
   ⟨fun t => (greenPosition f t, greenVelocity f t),
     ((continuous_iff_continuousAt.mpr fun t => (hasDerivAt_greenPosition f t).continuousAt).prodMk
     (continuous_iff_continuousAt.mpr fun t => (hasDerivAt_greenVelocity f t).continuousAt)).comp
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
 
 theorem norm_greenPath_le (f : AccelerationPath) : ‖greenPath f‖ ≤ ‖f‖ := by
   apply (ContinuousMap.norm_le _ (norm_nonneg _)).mpr

@@ -52,11 +52,11 @@ polynomials in `n + 1` variables all of whose homogeneous components dehomogeniz
 `X 0 = 1`) into `I`, defined as the kernel of `projectiveClosureMap I`. -/
 def projectiveClosureIdeal {K : Type*} [Field K] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin n) K)) : Ideal (MvPolynomial (Fin (n + 1)) K) :=
-  RingHom.ker (projectiveClosureMap I)
+  RingHom.ker (projectiveClosureMap I).toRingHom
 
 instance projectiveClosureIdeal_isPrime {K : Type*} [Field K] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin n) K)) [I.IsPrime] :
-    (projectiveClosureIdeal I).IsPrime := RingHom.ker_isPrime _
+    (projectiveClosureIdeal I).IsPrime := RingHom.ker_isPrime (projectiveClosureMap I).toRingHom
 
 /-- A polynomial lies in the projective closure ideal of `I` if and only if the dehomogenization
 of each of its homogeneous components lies in `I`. -/

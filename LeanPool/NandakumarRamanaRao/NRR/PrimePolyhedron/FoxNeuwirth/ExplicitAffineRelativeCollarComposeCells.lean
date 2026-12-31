@@ -51,11 +51,12 @@ theorem cylinderPoint_ext {z w : CylinderPoint p}
 
 /-- Place a cylinder point in the lower half-cylinder. -/
 noncomputable def leftPoint (z : CylinderPoint p) : CylinderPoint p :=
-  ⟨z.spatial, ⟨z.time.1 / 2, by constructor <;> linarith [z.time.2.1, z.time.2.2]⟩⟩
+  ⟨z.spatial, ⟨z.time.val / 2, by constructor <;> linarith [z.time.property.1, z.time.property.2]⟩⟩
 
 /-- Place a cylinder point in the upper half-cylinder. -/
 noncomputable def rightPoint (z : CylinderPoint p) : CylinderPoint p :=
-  ⟨z.spatial, ⟨(1 + z.time.1) / 2, by constructor <;> linarith [z.time.2.1, z.time.2.2]⟩⟩
+  ⟨z.spatial, ⟨(1 + z.time.val) / 2, by constructor <;> linarith [z.time.property.1,
+                                          z.time.property.2]⟩⟩
 
 @[simp] theorem leftPoint_spatial (z : CylinderPoint p) :
     (leftPoint z).spatial = z.spatial := rfl
@@ -64,10 +65,10 @@ noncomputable def rightPoint (z : CylinderPoint p) : CylinderPoint p :=
     (rightPoint z).spatial = z.spatial := rfl
 
 @[simp] theorem leftPoint_time (z : CylinderPoint p) :
-    (leftPoint z).time.1 = z.time.1 / 2 := rfl
+    (leftPoint z).time.val = z.time.val / 2 := rfl
 
 @[simp] theorem rightPoint_time (z : CylinderPoint p) :
-    (rightPoint z).time.1 = (1 + z.time.1) / 2 := rfl
+    (rightPoint z).time.val = (1 + z.time.val) / 2 := rfl
 
 @[simp] theorem leftPoint_smul (g : PrimeSymmetry p) (z : CylinderPoint p) :
     leftPoint (g • z) = g • leftPoint z := rfl
@@ -81,7 +82,7 @@ theorem leftPoint_injective : Function.Injective (@leftPoint p) := by
   refine cylinderPoint_ext ?_ ?_
   · have hspatial := congrArg CylinderPoint.spatial h
     exact hspatial
-  · have ht := congrArg (fun z : CylinderPoint p => z.time.1) h
+  · have ht := congrArg (fun z : CylinderPoint p => z.time.val) h
     simp only [leftPoint_time] at ht
     linarith
 
@@ -91,7 +92,7 @@ theorem rightPoint_injective : Function.Injective (@rightPoint p) := by
   refine cylinderPoint_ext ?_ ?_
   · have hspatial := congrArg CylinderPoint.spatial h
     exact hspatial
-  · have ht := congrArg (fun z : CylinderPoint p => z.time.1) h
+  · have ht := congrArg (fun z : CylinderPoint p => z.time.val) h
     simp only [rightPoint_time] at ht
     linarith
 
@@ -163,9 +164,9 @@ noncomputable def combinedCells
           ∑ i : Fin (p + 1), w i * ((rightPoint (D.vertex q i)).time : Real)
         simp only [rightPoint_time]
         rw [D.chart_time_affine]
-        have hw : ∑ i : Fin (p + 1), w i * ((1 + (D.vertex q i).time.1) / 2) =
+        have hw : ∑ i : Fin (p + 1), w i * ((1 + (D.vertex q i).time.val) / 2) =
             ((∑ i : Fin (p + 1), (w : Fin (p + 1) → Real) i) +
-              ∑ i : Fin (p + 1), w i * (D.vertex q i).time.1) / 2 := by
+              ∑ i : Fin (p + 1), w i * (D.vertex q i).time.val) / 2 := by
           rw [← Finset.sum_add_distrib, Finset.sum_div]
           exact Finset.sum_congr rfl (fun i _ => by ring)
         rw [hw, SphereOddDegree.FiniteSimplex.sum_eq_one]

@@ -8,6 +8,7 @@ module
 
 public import LeanPool.NavierStokesAndEuler.NavierStokes.IntegratedMeanBalances
 import LeanPool.NavierStokesAndEuler.NavierStokes.SmoothParameterIntegral
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Actual slow moments of flat weighted mean fields

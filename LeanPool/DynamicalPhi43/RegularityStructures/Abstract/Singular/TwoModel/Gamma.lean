@@ -56,7 +56,7 @@ theorem gammaSum_pairVec (x y : ParabolicSpace) (a : NonPoly P → ℝ) (b : ι 
 
 theorem gammaSum_apply_inl (x y : ParabolicSpace) (v : NonPoly P ⊕ ι → ℝ) (i : NonPoly P) :
     gammaSum P lam M₁ M₂ x y v (Sum.inl i) =
-      M₁.gammaMap x y (extendNP P (leftPart P v)) i.1 := rfl
+      M₁.gammaMap x y (extendNP P (leftPart P v)) i.val := rfl
 
 theorem gammaSum_apply_inr (x y : ParabolicSpace) (v : NonPoly P ⊕ ι → ℝ) (j : ι) :
     gammaSum P lam M₁ M₂ x y v (Sum.inr j) =

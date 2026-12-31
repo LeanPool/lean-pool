@@ -304,7 +304,7 @@ private theorem weakReconEdge_eq_sum (c : WeakPassageInstance plan R)
     (d : admissibleOrders K c.Dm v u) (t : ℝ) (x : Vec 2) :
     edgeCoefficient (c.stage i).actualFamily (c.D.κ c.M) (c.D.eps i)
       (c.D.eps (i - 1)) (fun _ => ()) K v u d t x =
-      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 t x := by
+      ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val t x := by
   rw [(c.stage i).edgeCoefficient_actualFamily]
   have hl := EntryWeakProofs.weakConstruction_level c.P _ c.M A.Jw 0 _ c.stage
     c.construction i hi.le hiJ
@@ -331,25 +331,25 @@ theorem weakReconBounds (plan : WeakPassagePlan) : WeakReconBoundsStatement plan
   · intro t ht v u d x
     rw [weakReconEdge_eq_sum c i hi hiJ]
     calc
-      ‖∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 t x‖ ≤
-          ∑ γ : (c.stage i).fam.Γ v u, ‖(c.stage i).physCoeff v u γ d.1 t x‖ :=
+      ‖∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val t x‖ ≤
+          ∑ γ : (c.stage i).fam.Γ v u, ‖(c.stage i).physCoeff v u γ d.val t x‖ :=
         norm_sum_le _ _
       _ ≤ ∑ γ : (c.stage i).fam.Γ v u,
           (coefficientSeminorm (c.D.eps (i - 1)) 0 (r.tq i) (r.a + A.T₀)
-            ((c.stage i).physCoeff v u γ d.1)).toReal := by
+            ((c.stage i).physCoeff v u γ d.val)).toReal := by
         apply Finset.sum_le_sum
         intro γ _
-        have hf := (weakReconPhysCoeff_regular hok c i hi hiJ v u γ d.1
+        have hf := (weakReconPhysCoeff_regular hok c i hi hiJ v u γ d.val
           (r.tq i) (r.a + A.T₀)).2
         have h := ENNReal.toReal_mono hf (CycleJointProofs.coefficient_value_le_seminorm
           (c.D.eps (i - 1)) 0 (r.tq i) (r.a + A.T₀)
-          ((c.stage i).physCoeff v u γ d.1) t ht x)
+          ((c.stage i).physCoeff v u γ d.val) t ht x)
         simpa only [ENNReal.toReal_ofReal (norm_nonneg _)] using h
       _ ≤ ∑ d' ∈ Finset.Icc 2 c.Dm, ∑ γ : (c.stage i).fam.Γ v u,
           (coefficientSeminorm (c.D.eps (i - 1)) 0 (r.tq i) (r.a + A.T₀)
             ((c.stage i).physCoeff v u γ d')).toReal :=
         Finset.single_le_sum (fun d' _ => hsum0 v u d') (by
-          exact (Finset.mem_filter.mp d.2).1)
+          exact (Finset.mem_filter.mp d.property).1)
       _ ≤ ∑ u', ∑ d' ∈ Finset.Icc 2 c.Dm, ∑ γ : (c.stage i).fam.Γ v u',
           (coefficientSeminorm (c.D.eps (i - 1)) 0 (r.tq i) (r.a + A.T₀)
             ((c.stage i).physCoeff v u' γ d')).toReal :=
@@ -361,11 +361,11 @@ theorem weakReconBounds (plan : WeakPassagePlan) : WeakReconBoundsStatement plan
   · intro t _ v u d
     have heq : edgeCoefficient (c.stage i).actualFamily (c.D.κ c.M) (c.D.eps i)
         (c.D.eps (i - 1)) (fun _ => ()) K v u d t =
-        fun x => ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 t x :=
+        fun x => ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val t x :=
       funext fun x => weakReconEdge_eq_sum c i hi hiJ K v u d t x
     rw [heq]
     exact (continuous_finsetSum _ fun γ _ =>
-      (weakReconPhysCoeff_regular hok c i hi hiJ v u γ d.1 (r.tq i) (r.a + A.T₀)).1 t
+      (weakReconPhysCoeff_regular hok c i hi hiJ v u γ d.val (r.tq i) (r.a + A.T₀)).1 t
       ).aestronglyMeasurable
 end
 
@@ -453,7 +453,7 @@ def weakReconPartitionFactor (O : WeakReconPartitionOrders A)
 
 /-- The literal partition sum in the free-length reconstruction window. -/
 def weakReconPartitionField (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ)
-    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root))
+    (Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root))
     (f : WeakField (c.stage i)) : WeakField (c.stage i) :=
   fun t x => ∑ k ∈ ocObsPulses c.D.α c.D.q c.D.Λ i (r.tq i) (r.a + A.T₀),
     deriv (ocCutoff c.D.α c.D.q c.D.Λ i k) t •
@@ -474,7 +474,7 @@ def WeakReconPartitionStatement (plan : WeakPassagePlan)
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw → ∀ sX sZ : ℕ,
-  ∀ Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.1.root),
+  ∀ Cc : ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage i).comps) (fun v => ScalarH v.val.root),
     IsWeakReadoutLifts i A.Nw (A.Jw * A.Rw) sX sZ (c.stage i) Cc →
   ∀ rs : ℝ, 0 < rs → rs ≤ c.D.eps i → ∀ f : WeakField (c.stage i),
     (∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
@@ -484,12 +484,12 @@ def WeakReconPartitionStatement (plan : WeakPassagePlan)
       then f z.1 z.2 else 0) →
     ∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀),
       (∑ j ∈ Finset.range ((orders R).Kmax + 1), ∑ w : DerivativeWord2 j,
-        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        scalInt (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (fun x => rs ^ j • orderedDerivative w (weakReconPartitionField c r i Cc f t) x)) ^
             (1 / 2 : ℝ) ≤
       ENNReal.ofReal (weakReconPartitionFactor (orders R) c r i) *
         classicalStrongEnergy (c.D.eps (i - 1)) (c.D.κ c.M)
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (Set.Icc (r.tq i) (r.a + A.T₀)) (weakReconPartitionOrder (orders R)) f
 
 end AVRegularity.Providers.WeakGen.Residual

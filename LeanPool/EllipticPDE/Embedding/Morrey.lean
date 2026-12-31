@@ -202,9 +202,8 @@ theorem exists_kernel_bound (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p) :
     fun_prop
   have hKmem : MemLp (fun y => (dist x y ^ n)⁻¹) (ENNReal.ofReal q)
       (volume.restrict (ball x R)) := by
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
-        (by rw [Ne, ENNReal.ofReal_eq_zero, not_le]; exact hq0) ENNReal.ofReal_ne_top
-        hKmeas,
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top (ENNReal.ofReal_pos.mpr hq0).ne'
+        ENNReal.ofReal_ne_top hKmeas,
       ENNReal.toReal_ofReal hq0.le, lintegral_congr hpe]
     exact hasFiniteIntegral_iff_eNorm.mp hKint.2
   -- Hölder's inequality at the Bochner level.
@@ -928,8 +927,9 @@ theorem morrey_ball (hd : 0 < d) {p : ℝ} (hp : (d : ℝ) < p)
         (φ n).hasCompactSupport_normed.contDiff_convolution_right (L := L) hgBk_li
           (φ n).contDiff_normed
       have hconvMemLp : MemLp ((Metric.ball c r).indicator (g k)
-          ⋆[L, volume] (φ n).normed volume) (ENNReal.ofReal p) volume :=
-        lt_of_le_of_lt (eLpNorm_convolution_le hp1 hρ0 hρm hρ1 (hgBk k))
+          ⋆[L, volume] (φ n).normed volume) (ENNReal.ofReal p) volume := by
+        rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hpge1]
+        exact lt_of_le_of_lt (eLpNorm_convolution_le hp1 hρ0 hρm hρ1 (hgBk k))
           (hgBk k).eLpNorm_lt_top
       exact (memLp_congr_ae (hcongr k)).mpr (hconvMemLp.restrict (Metric.ball c r'))
     have hsum : (∑ k, (eLpNorm (fun y => partialD k (U n) y) (ENNReal.ofReal p)

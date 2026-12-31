@@ -45,7 +45,8 @@ factor G_i. -/
 lemma asAlgebraHom_piTensorElem_mulSingle i x : ρ.asAlgebraHom (piTensorElem (Pi.mulSingle i x)) =
   asAlgebraHom (ρ.comp (.mulSingle G i)) x := by rw [asAlgebraHom_eq_sum, asAlgebraHom_eq_sum,
   Fintype.sum_of_injective _ (Pi.mulSingle_injective i)] <;> simp_all [Finset.prod_congr rfl,
-  Fintype.prod_eq_mul_prod_compl i, Pi.mulSingle, update_eq_iff, -not_forall]
+  Fintype.prod_eq_mul_prod_compl i, Pi.mulSingle, update_eq_iff, -not_forall,
+  eq_comm (a := (1 : G _))]
 
 lemma piTensorElem_apply_eq_zero {v} i (h : asAlgebraHom (ρ.comp (.mulSingle G i)) (x i) v = 0) :
     ρ.asAlgebraHom (piTensorElem x) v = 0 := (by simpa [-one_def] using! update_mul x 1 i 1 (x i) :

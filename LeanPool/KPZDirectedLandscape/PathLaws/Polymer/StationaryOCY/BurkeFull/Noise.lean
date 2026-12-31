@@ -339,7 +339,7 @@ theorem interval_coordinate {β : PositiveReal} {n : ℕ}
     exact (hg.continuous.memLp_of_hasCompactSupport hc (p := 2)).coeFn_toLp.trans
       (φ.tests_coeFn_provider δ t).2.symm
   have hm : Measurable (fun M : PolyModel β n => M.val.val i) :=
-    (measurable_pi_apply i).comp (measurable_subtype_coe.comp measurable_subtype_coe)
+    (measurable_pi_apply i).comp (measurable_subtypeVal.comp measurable_subtypeVal)
   have he := brownian_isometry_compact_test P (fun M => M.val.val i) hm T hT g hg hc
   rw [htest] at he
   filter_upwards [he] with M hM
@@ -406,7 +406,7 @@ theorem slope_coordinate {β : PositiveReal} {n : ℕ}
     exact (hg.continuous.memLp_of_hasCompactSupport hc (p := 2)).coeFn_toLp.trans
       (φ.tests_coeFn_provider δ t).1.symm
   have hm : Measurable (fun M : PolyModel β n => M.val.val i) :=
-    (measurable_pi_apply i).comp (measurable_subtype_coe.comp measurable_subtype_coe)
+    (measurable_pi_apply i).comp (measurable_subtypeVal.comp measurable_subtypeVal)
   have he := brownian_isometry_compact_test P (fun M => M.val.val i) hm T hT g hg hc
   rw [htest] at he
   filter_upwards [he] with M hM
@@ -581,8 +581,8 @@ theorem noise_continuous {β : PositiveReal} {n : ℕ} (φ : RealMollifier)
     (ε : Scale) (i : Fin (n + 1)) :
     Continuous (fun z : PolyModel β n × ℝ => noiseε z.1 φ ε i z.2) := by
   have hpaths : Continuous (fun M : PolyModel β n => fun _ : Fin 2 => M.val.val i) :=
-    continuous_pi fun _ => (continuous_apply i).comp (continuous_subtype_val.comp
-      continuous_subtype_val)
+    continuous_pi fun _ => (continuous_apply i).comp (continuous_subtypeVal.comp
+      continuous_subtypeVal)
   have hc := (StationaryOneLevel.continuous_mollification_provider φ.toFun
     (mollifier_domain φ) ⟨ε.val, ε.property.1⟩).2.2.1
   have h := (continuous_apply 0).comp (hc.comp ((hpaths.comp continuous_fst).prodMk continuous_snd))

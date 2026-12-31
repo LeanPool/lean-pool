@@ -476,33 +476,25 @@ private theorem goodPoint_top_ball_subset_past
 
 /-- A good point has a local representative with Hölder bounds on both the
 open past and the closed top portion of its neighborhood. -/
-theorem goodPoint_local_holder_patch
-    {ε₀ γ₀ C₄ : ℝ}
-    (hC₄ : 0 ≤ C₄)
+theorem goodPoint_local_holder_patch {ε₀ γ₀ C₄ : ℝ} (hC₄ : 0 ≤ C₄)
     (hTop : ∀ (x₀ : Vec3) (t₀ ρ r : ℝ)
       (u : ParabolicPoint → Vec3) (Du : ParabolicPoint → Fin 3 → Vec3)
       (p : ParabolicPoint → ℝ),
       0 < r → r < ρ →
-      IsSuitableWeakSolution (vec3Ball x₀ ρ) (Ioo (t₀ - ρ ^ 2) t₀) 3
-        u Du p (fun _ => 0) →
-      ENNReal.ofReal (r⁻¹ ^ 2) * goodPointEnergy u p x₀ t₀ r <
-        ENNReal.ofReal (ε₀ / 8) →
-      ∃ w : ParabolicPoint → Vec3,
-        w =ᵐ[volume.restrict (goodPointPastCylinder x₀ t₀ (r / 2))] u ∧
+      IsSuitableWeakSolution (vec3Ball x₀ ρ) (Ioo (t₀ - ρ ^ 2) t₀) 3 u Du p (fun _ => 0) →
+      ENNReal.ofReal (r⁻¹ ^ 2) * goodPointEnergy u p x₀ t₀ r < ENNReal.ofReal (ε₀ / 8) →
+      ∃ w : ParabolicPoint → Vec3, w =ᵐ[volume.restrict (goodPointPastCylinder x₀ t₀ (r / 2))] u ∧
         (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
           vec3EuclideanNorm (w z) ≤ 2 * C₄ * r⁻¹) ∧
         (∀ z ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
-          ∀ z' ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)),
-            vec3EuclideanNorm (w z - w z') ≤
+          ∀ z' ∈ closure (goodPointPastCylinder x₀ t₀ (r / 2)), vec3EuclideanNorm (w z - w z') ≤
               4 * C₄ * r⁻¹ * (8 * r⁻¹) ^ γ₀ * parabolicDist z z' ^ γ₀))
     {u : ParabolicPoint → Vec3} {Du : ParabolicPoint → Fin 3 → Vec3}
     {p : ParabolicPoint → ℝ}
-    (hSuitable : IsSuitableWeakSolution (vec3Ball 0 1) (Ioo (-1) 0) 3
-      u Du p (fun _ => 0))
+    (hSuitable : IsSuitableWeakSolution (vec3Ball 0 1) (Ioo (-1) 0) 3 u Du p (fun _ => 0))
     {z : ParabolicPoint} (hz : z ∈ goodPointClosedTopDomain)
     (hgood : IsGoodPoint ε₀ u p z) :
-    ∃ δ Cpatch : ℝ, ∃ w : ParabolicPoint → Vec3,
-      0 < δ ∧ 0 ≤ Cpatch ∧
+    ∃ δ Cpatch : ℝ, ∃ w : ParabolicPoint → Vec3, 0 < δ ∧ 0 ≤ Cpatch ∧
       w =ᵐ[volume.restrict (Metric.ball z δ ∩ goodPointDomain)] u ∧
       ParabolicHolderVecNormLE (Metric.ball z δ ∩ goodPointDomain) w γ₀ Cpatch ∧
       ParabolicHolderVecNormLE (Metric.ball z δ ∩ goodPointClosedTopDomain)
@@ -536,22 +528,18 @@ theorem goodPoint_local_holder_patch
   rcases htopCenter with htop | hinterior
   · let δ : ℝ := r / 4
     have hδpos : 0 < δ := by dsimp [δ]; positivity
-    have hUsub : Metric.ball z δ ∩ goodPointDomain ⊆
-        goodPointPastCylinder z.1 z.2 (r / 2) := by
+    have hUsub : Metric.ball z δ ∩ goodPointDomain ⊆ goodPointPastCylinder z.1 z.2 (r / 2) := by
       simpa only [δ] using goodPoint_top_ball_subset_past hrpos htop
     have hSuitableρ := suitable_on_goodPointPastCylinder hSuitable hρpos hdomρ.1
-    obtain ⟨w, hwae, hwbound, hwsemi⟩ :=
-      hTop z.1 z.2 ρ r u Du p hrpos hrρ hSuitableρ hsmallr
+    obtain ⟨w, hwae, hwbound, hwsemi⟩ := hTop z.1 z.2 ρ r u Du p hrpos hrρ hSuitableρ hsmallr
     have hUae : w =ᵐ[volume.restrict (Metric.ball z δ ∩ goodPointDomain)] u :=
       ae_restrict_of_ae_restrict_of_subset hUsub hwae
-    have hHolder : ParabolicHolderVecNormLE
-        (Metric.ball z δ ∩ goodPointDomain) w γ₀ (B + H) := by
+    have hHolder : ParabolicHolderVecNormLE (Metric.ball z δ ∩ goodPointDomain) w γ₀ (B + H) := by
       refine ⟨B, H, hB, hH, le_rfl, ?_, ?_⟩
       · intro q hq
         exact (hwbound q (subset_closure (hUsub hq)))
       · intro q hq q' hq'
-        exact hwsemi q (subset_closure (hUsub hq))
-          q' (subset_closure (hUsub hq'))
+        exact hwsemi q (subset_closure (hUsub hq)) q' (subset_closure (hUsub hq'))
     have hTopSub : Metric.ball z δ ∩ goodPointClosedTopDomain ⊆
         closure (goodPointPastCylinder z.1 z.2 (r / 2)) :=
       goodPoint_top_neighborhood_in_closure_past hrpos rfl htop
@@ -785,15 +773,15 @@ theorem goodPoint_set_relative_open
     (hSuitable : IsSuitableWeakSolution (vec3Ball 0 1) (Ioo (-1) 0) 3
       u Du p (fun _ => 0)) :
     IsOpen {z : {q : ParabolicPoint // q ∈ goodPointClosedTopDomain} |
-      IsGoodPoint ε₀ u p z.1} := by
+      IsGoodPoint ε₀ u p z.val} := by
   rw [Metric.isOpen_iff]
   rintro ⟨z, hz⟩ hgood
   obtain ⟨δ, hδ, hnear⟩ := goodPoint_isLocallyOpen hSuitable hz hgood
   refine ⟨δ, hδ, ?_⟩
   intro c hc
-  have hdist : parabolicDist c.1 z < δ := by
+  have hdist : parabolicDist c.val z < δ := by
     have hd : dist c ⟨z, hz⟩ < δ := Metric.mem_ball.mp hc
     simpa only [Subtype.dist_eq, dist_eq_parabolicDist] using hd
-  exact hnear c.1 hdist c.2
+  exact hnear c.val hdist c.property
 
 end ESS

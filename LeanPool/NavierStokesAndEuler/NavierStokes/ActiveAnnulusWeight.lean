@@ -12,6 +12,7 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.TerminalEdgeFactor
 import LeanPool.NavierStokesAndEuler.NavierStokes.EdgeWeightJets
 import LeanPool.NavierStokesAndEuler.NavierStokes.UniformCone
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # One flat weight on the active annulus

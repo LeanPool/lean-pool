@@ -94,18 +94,8 @@ lemma evaluatedSlice_phaseSix_first_reverse_bound
       avgOver 𝒟 (fun q =>
         qSDDCore strategy.state (fun a => (Aop q a)ᴴ) (fun a => (Bop q a)ᴴ)) ≤
         4 * zeta := by
-    calc
-      avgOver 𝒟 (fun q =>
-          qSDDCore strategy.state (fun a => (Aop q a)ᴴ) (fun a => (Bop q a)ᴴ))
-          = avgOver 𝒟 (fun q => qSDDCore strategy.state (Aop q) (Bop q)) := by
-            apply avgOver_congr
-            intro q
-            simp only [qSDDCore, hAop_herm q, hBop_herm q]
-      _ ≤ 4 * zeta := by
-          have hbound := hcombined_fst.squaredDistanceBound
-          change avgOver 𝒟 (fun q => qSDDCore strategy.state (Aop q) (Bop q)) ≤
-            4 * zeta at hbound
-          exact hbound
+    simp only [hAop_herm, hBop_herm]
+    exact hcombined_fst.squaredDistanceBound
   have hC :
       ∀ q,
         ∑ a : Fq params, (∑ b : Fq params, C q a b)ᴴ * (∑ b : Fq params, C q a b) ≤ 1 := by

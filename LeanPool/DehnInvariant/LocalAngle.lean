@@ -395,8 +395,9 @@ lemma theta_cut [Fact (finrank ℝ E = 3)] {T : Set E} {L : Submodule ℝ E}
         push Not at hno
         exact hsub fun v hv => Submodule.mem_orthogonal_singleton_iff_inner_right.2 (hno v hv)
       obtain ⟨u, hu0, hspan⟩ := finrank_eq_one_iff'.1 h2
-      have huL : (u : E) ∈ L := u.2.1
-      have huc : ⟪c, (u : E)⟫ = 0 := Submodule.mem_orthogonal_singleton_iff_inner_right.1 u.2.2
+      have huL : (u : E) ∈ L := u.property.1
+      have huc : ⟪c, (u : E)⟫ = 0 :=
+        Submodule.mem_orthogonal_singleton_iff_inner_right.1 u.property.2
       have hu0' : (u : E) ≠ 0 := fun h => hu0 (Subtype.ext h)
       have huu : ⟪(u : E), (u : E)⟫ ≠ 0 := fun h => hu0' (inner_self_eq_zero.1 h)
       set w0 : E := v1 - (⟪(u : E), v1⟫ / ⟪(u : E), (u : E)⟫) • (u : E) with hw0def

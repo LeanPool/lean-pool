@@ -74,7 +74,7 @@ theorem CentralAt.eq_convexHull_union_neg_add_segment_of_isFullFacet
     (hVu : Disjoint V (ℝ ∙ u)) (hFA : (F : Set E) = A₀ + segment ℝ (-u) u) :
     P = convexHull ℝ (A₀ ∪ -A₀) + segment ℝ (-u) u ∧ IsCompl V (ℝ ∙ u) := by
   have hP' : P = convexHull ℝ ((F : Set E) ∪ -(F : Set E)) :=
-    hc.eq_convexHull_union_neg_of_extremePoints_subset hP F.isFaceOf.isExtreme.1 hF.2
+    hc.eq_convexHull_union_neg_of_extremePoints_subset hP F.isFaceOf.isExtreme.subset hF.2
   have hsum : P = convexHull ℝ (A₀ ∪ -A₀) + segment ℝ (-u) u := by
     rw [hP', hFA, union_neg_add_segment, convexHull_add, (convex_segment (-u) u).convexHull_eq]
   refine ⟨hsum, hVu, ?_⟩
@@ -232,7 +232,7 @@ theorem CentralAt.hanner_of_isFullFacet_combEquiv_three_one [FiniteDimensional �
   obtain ⟨hdimF, -⟩ := hFpoly.exists_facetEquiv_of_combEquiv_simplexModel_prod
     (p := 3) (q := 1) (by norm_num) (by norm_num) hT
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro h
     rw [h, vectorSpan_empty, finrank_bot] at hdimF
     omega

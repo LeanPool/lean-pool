@@ -36,7 +36,7 @@ lemma inflate [IsTopologicalGroup G] [CompactSpace G]
   let a := (q.comp f).codRestrict K hu
   have ac : Continuous a := (qc.comp fc).subtype_mk _
   refine ⟨χ.comp a ac,fun t x e => congrArg χ (Subtype.ext e),
-    χ.toArtin.character_inflation f K.subtype a q fc _ continuous_subtype_val _ ac
+    χ.toArtin.character_inflation f K.subtype a q fc _ continuous_subtypeVal _ ac
       (fun _ _ => isOpen_discrete _) _ (fun _ _ => isOpen_discrete _) ?_ hq rfl ?_⟩
   · intro x
     obtain ⟨g,he⟩ := hq x
@@ -65,7 +65,7 @@ lemma quotient (q : G →* Q) (hq : Function.Surjective q) :
   rintro K hK χ ⟨x,⟨g,hg,e⟩,hne⟩
   let H := K.comap q
   obtain ⟨ψ,hψ,he⟩ := inflate q continuous_of_discreteTopology hq K χ H.subtype
-    continuous_subtype_val (fun _ _ => isOpen_discrete _) H.range_subtype
+    continuous_subtypeVal (fun _ _ => isOpen_discrete _) H.range_subtype
   have hg' : g ∈ H := by rw [show H = K.comap q from rfl, Subgroup.mem_comap, e]; exact x.prop
   refine (hd.congr he.symm).trans (h H ?_ ψ ⟨⟨g,hg'⟩,hg, (hψ ⟨g,hg'⟩ x e).symm ▸ hne⟩)
   intro z hz

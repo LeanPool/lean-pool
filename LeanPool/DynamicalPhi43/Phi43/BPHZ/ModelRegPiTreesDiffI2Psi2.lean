@@ -37,7 +37,7 @@ open RegularityStructures RegularityStructures.Phi43
 /-- **Difference of the `q`-th moments of the regularised `I(Ψ²)Ψ²`-coordinate of two models.** -/
 theorem regPi_iPsiSqPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ}
-    (hκbar : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκbar : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       (Z Z' : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -55,8 +55,8 @@ theorem regPi_iPsiSqPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × 
           ENNReal.ofReal (C * (max ε ε') ^ θ *
             t ^ (((phi43RegularityStructure κ).deg Symbol.iPsiSqPsiSq + κbar) /
               parabolicSemigroup.order)) ^ q := by
-  have hκ1 : κ.1 < 1 / 16 := κ.2.2
-  have hκ0 : 0 < κ.1 := κ.2.1
+  have hκ1 : κ.val < 1 / 16 := κ.property.2
+  have hκ0 : 0 < κ.val := κ.property.1
   obtain ⟨C₀, hC₀, h2⟩ := hairerI2Psi2Field_sub_semigroupPeriodised_second_moment_le N hρ hρ' hκ0
     hκ1.le hθ hθκ
   obtain ⟨A, hA, hAm⟩ := hairerI2Psi2Field_sub_semigroupPeriodised_integrable_pow_le.{u} q hq
@@ -78,12 +78,12 @@ theorem regPi_iPsiSqPsiSq_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × 
       (measurable_hairerI2Psi2Field_uncurry N hξ (spaceTimeProj x)) t x hint₁)
     (ae_integrable_semigroupPeriodised_mul
       (measurable_hairerI2Psi2Field_uncurry N hξ' (spaceTimeProj x)) t x hint₂) hq hA hC₀
-    (le_max_of_le_left hε.1.le) (e := 2 * (-4 * κ.1) + κ.1) ?_ hint hmom
+    (le_max_of_le_left hε.1.le) (e := 2 * (-4 * κ.val) + κ.val) ?_ hint hmom
     (h2 hW hε hε' hξ hξ' ht0 ht1 x)
   have h : parabolicSemigroup.order = 4 := rfl
   rw [h, phi43RegularityStructure_deg]
   simp only [homogeneity]
-  linarith [hκbar, κ.2.1]
+  linarith [hκbar, κ.property.1]
 
 end RegularityStructures.Phi43
 

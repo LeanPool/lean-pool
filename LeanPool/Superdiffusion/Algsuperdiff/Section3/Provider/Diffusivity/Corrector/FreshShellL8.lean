@@ -211,7 +211,7 @@ theorem continuous_finiteShellIncrement (omega : Cutoff.ShellSeq d) (n m : ℤ) 
     rw [Cutoff.finiteShellIncrement_apply]
     rfl
   rw [h]
-  exact continuous_finsetSum _ fun k _ => (omega k).1.1.continuous
+  exact continuous_finsetSum _ fun k _ => (omega k).val.1.continuous
 
 /-- The forcing of `e.def.w` is continuous. -/
 theorem continuous_streamForcing (sigmaInv : ℝ) (omega : Cutoff.ShellSeq d)

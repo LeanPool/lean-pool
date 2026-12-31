@@ -250,7 +250,7 @@ theorem card_filter_rowOf_eq_colOf_lt (b : α) :
       colOf cell b := by
   have h := card_filter_cell cell (fun x : ℕ × ℕ => x.1 = rowOf cell b ∧ x.2 < colOf cell b)
   refine h.trans ?_
-  have hb : (rowOf cell b, colOf cell b) ∈ μ := (cell b).2
+  have hb : (rowOf cell b, colOf cell b) ∈ μ := (cell b).property
   have heq : μ.cells.filter (fun x : ℕ × ℕ => x.1 = rowOf cell b ∧ x.2 < colOf cell b) =
       (Finset.range (colOf cell b)).map
         ⟨fun k => (rowOf cell b, k), fun _ _ h => (Prod.ext_iff.1 h).2⟩ := by
@@ -272,7 +272,7 @@ theorem card_filter_colOf_eq_rowOf_lt (b : α) :
       rowOf cell b := by
   have h := card_filter_cell cell (fun x : ℕ × ℕ => x.2 = colOf cell b ∧ x.1 < rowOf cell b)
   refine h.trans ?_
-  have hb : (rowOf cell b, colOf cell b) ∈ μ := (cell b).2
+  have hb : (rowOf cell b, colOf cell b) ∈ μ := (cell b).property
   have heq : μ.cells.filter (fun x : ℕ × ℕ => x.2 = colOf cell b ∧ x.1 < rowOf cell b) =
       (Finset.range (rowOf cell b)).map
         ⟨fun k => (k, colOf cell b), fun _ _ h => (Prod.ext_iff.1 h).1⟩ := by
@@ -384,13 +384,13 @@ theorem trace_spechtAct_swapSum (p : Nat.Partition n) :
     LinearMap.trace ℂ (spechtSpace p) (spechtAct p (swapSum n)) =
       ∑ a : Fin n, ∑ b : Fin n, spechtChar p (swap a b) := by
   rw [trace_spechtAct, swapSum]
-  simp_rw [coeff_sum, Finsupp.finsetSum_apply, coeff_single, Finsupp.single_apply,
+  simp_rw [coeff_sum, sum_apply, coeff_single, Finsupp.single_apply,
     Finset.sum_mul, ite_mul, one_mul, zero_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.sum_ite_eq]
+  rw [Finset.sum_ite_eq']
   simp
 
 /-- `∑_{a, b} (a b)` acts on the Specht module `V^p` by `n + 2 ∑_{x ∈ p} c(x)`. -/
@@ -456,7 +456,7 @@ theorem blockLeftAlg_transpositionSum {m : ℕ} (hm : m ≤ n) :
   · intro j₁ hj₁ j₂ hj₂ h
     exact Fin.ext (by simpa using congrArg Fin.val h)
   · intro j _
-    exact ⟨Fin.castLE hm j, Finset.mem_filter.2 ⟨Finset.mem_univ _, j.2⟩, Fin.ext rfl⟩
+    exact ⟨Fin.castLE hm j, Finset.mem_filter.2 ⟨Finset.mem_univ _, j.isLt⟩, Fin.ext rfl⟩
   · intro j hj
     rw [jucysMurphy, jucysMurphy, map_sum]
     have hjm : j.val < m := (Finset.mem_filter.1 hj).2
@@ -535,7 +535,7 @@ theorem prod_jucysMurphy_mul_eq_smul (t p : ℕ) (β : (m : ℕ) → Nat.Partiti
           jucysMurphy (t + p) (Fin.natAdd t i)).prod * v =
       (∏ i : Fin p, (z + ((contentSum (β (t + i + 1)) : ℂ) - contentSum (β (t + i))))) • v := by
   refine ofFn_prod_mul_eq_smul _ _ fun i => ?_
-  have hlt : t + i.val < t + p := Nat.add_lt_add_left i.2 t
+  have hlt : t + i.val < t + p := Nat.add_lt_add_left i.isLt t
   have hJ := jucysMurphy_mul_eq_smul hlt (β (t + i)) (β (t + i + 1))
     (hv _ hlt.le (Nat.le_add_right t i)) (hv _ hlt (by omega))
   rw [add_mul, ← Algebra.smul_def, show Fin.natAdd t i = ⟨t + i.val, hlt⟩ from rfl, hJ, ← add_smul]

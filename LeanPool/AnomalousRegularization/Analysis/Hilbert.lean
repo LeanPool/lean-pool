@@ -42,8 +42,9 @@ theorem exists_strictMono_tendsto_inner_of_norm_le
   let v : H :=
     (InnerProductSpace.toDual ℝ H).symm (WeakDual.toStrongDual ℓ)
   refine ⟨v, φ, hφ, fun z => ?_⟩
-  simpa [f, v, Function.comp_def] using
-    ((WeakDual.eval_continuous z).tendsto ℓ).comp hlim
+  have heval : Continuous (fun w : WeakDual ℝ H => w z) :=
+    WeakDual.continuous_eval continuous_id z
+  simpa [f, v, Function.comp_def] using (heval.tendsto ℓ).comp hlim
 
 /-- A norm-bounded sequence in a separable real Hilbert space has a strictly monotone
 subsequence converging against every continuous linear functional. -/
@@ -126,7 +127,7 @@ theorem lions_representation_with_norm_bound (J T : V →ₗ[ℝ] X) {α : ℝ} 
         Submodule.Quotient.mk φ := by
       rw [LinearEquiv.symm_apply_eq]
       rfl
-    simp only [ℓ₀, LinearMap.comp_apply, LinearEquiv.coe_coe, hquot, Submodule.liftQ_apply]
+    simp only [ℓ₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hquot, Submodule.liftQ_apply]
   have hbound : ∀ y : LinearMap.range T', ‖ℓ₀ y‖ ≤ (‖f‖ / α) * ‖y‖ := by
     rintro ⟨y, φ, rfl⟩
     rw [hℓ₀ φ]

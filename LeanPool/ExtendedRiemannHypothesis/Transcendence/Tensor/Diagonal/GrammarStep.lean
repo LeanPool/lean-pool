@@ -174,8 +174,8 @@ theorem fiber (hw : 0 < w) (hg : GateOK G S)
     (ha : G.Accept j (bill c)) (hv : volume p.q c ≤ N) :
     Near (err (4 * patchBits w * N))
       (G.coeff j (bill c) * ((∏ i, (L i).weight (c i) : ℤ) : ℝ))
-      (∑ u : Fiber A c, (p.gate w N G).coeff j (bill (fun i => (u i).1)) *
-        ((∏ i, (A i).output.weight (u i).1 : ℤ) : ℝ)) := by
+      (∑ u : Fiber A c, (p.gate w N G).coeff j (bill (fun i => (u i).val)) *
+        ((∏ i, (A i).output.weight (u i).val : ℤ) : ℝ)) := by
   rw [← (equiv A P).sum_comp]
   change Near _ _
     (∑ z : Choices A P, (p.gate w N G).coeff j (bill (nextTuple A P z)) *
@@ -214,7 +214,7 @@ theorem bound_next (hw : 0 < w)
 
 open Classical in
 theorem descend (u : Fiber A c)
-    (ha : (p.gate w N G).Accept j (bill (fun i => (u i).1))) :
+    (ha : (p.gate w N G).Accept j (bill (fun i => (u i).val))) :
     G.Accept j (bill c) ∧ volume p.q c ≤ N := by
   let P (i : I) := Classical.choice (exhibit (c i))
   obtain ⟨z,rfl⟩ := (equiv A P).surjective u
@@ -224,9 +224,9 @@ theorem descend (u : Fiber A c)
 
 open Classical in
 theorem bounds (hw : 0 < w) (ht : 4 * p.a * p.K * ∑ i, b i ≤ N)
-    (u : Fiber A c) (ha : (p.gate w N G).Accept j (bill (fun i => (u i).1))) :
-    p.a * volume p.q (fun i => (u i).1) ≤ N ∧
-      -(p.depth w N : ℤ) ≤ (p.gate w N G).exponent j (bill (fun i => (u i).1)) := by
+    (u : Fiber A c) (ha : (p.gate w N G).Accept j (bill (fun i => (u i).val))) :
+    p.a * volume p.q (fun i => (u i).val) ≤ N ∧
+      -(p.depth w N : ℤ) ≤ (p.gate w N G).exponent j (bill (fun i => (u i).val)) := by
   let P (i : I) := Classical.choice (exhibit (c i))
   obtain ⟨z,rfl⟩ := (equiv A P).surjective u
   exact bound_next P h hw ht z ha

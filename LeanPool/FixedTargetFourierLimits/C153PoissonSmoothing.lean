@@ -32,7 +32,7 @@ theorem hasSum_norm_mass (f : Mass) : HasSum (fun x ↦ ‖f x‖) ‖f‖ := by
 theorem tv_eq_tsum_abs (f g : Mass) :
     tv f g = (∑' x, |f x - g x|) / 2 := by
   rw [tv, ← (hasSum_norm_mass (f - g)).tsum_eq]
-  simp only [lp.coeFn_sub, Pi.sub_apply, Real.norm_eq_abs]
+  simp only [FunLike.coe_sub, Pi.sub_apply, Real.norm_eq_abs]
 
 /-- Integer translation as a continuous linear map on ℓ¹ masses. -/
 def shiftCLM (a : ℤ) : Mass →L[ℝ] Mass :=

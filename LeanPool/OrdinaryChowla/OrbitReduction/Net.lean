@@ -64,7 +64,7 @@ theorem adjust_row (H : Grid F b Γ ω B) (p : F.PolynomialOrbit w) (j : Fin d) 
   by_cases ha : α ∈ (coefficients p.log).support
   · exact hb _ ha
   · rw [hu _ _ le_rfl (.inr ha), coord, Finsupp.notMem_support_iff.mp ha]
-    simpa only [map_zero, Finsupp.zero_apply, abs_zero] using H.pos.le
+    simpa only [map_zero, zero_apply, abs_zero] using H.pos.le
 
 theorem adjust_first (H : Grid F b Γ ω B) (p : F.PolynomialOrbit w)
     (n : ℕ) (hn : n ≤ d) :

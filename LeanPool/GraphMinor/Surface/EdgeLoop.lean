@@ -139,7 +139,7 @@ theorem IsOArc.exists_iota {P : Set X} (hP : IsOArc P) {v : X} (hv : v ∈ P) :
       ∧ ι '' Ico 0 1 = P := by
   obtain ⟨φ⟩ := id hP
   obtain ⟨θ0, hθ0⟩ : ∃ θ : ℝ, Circle.exp θ = φ.symm ⟨v, hv⟩ := ⟨Complex.arg _, Circle.exp_arg _⟩
-  let ι : ℝ → X := fun t => (φ (Circle.exp (θ0 + 2 * Real.pi * t))).1
+  let ι : ℝ → X := fun t => (φ (Circle.exp (θ0 + 2 * Real.pi * t))).val
   have hpi := Real.pi_pos
   have hinj : ∀ x y : ℝ, |x - y| < 1 → ι x = ι y → x = y := fun x y hxy he => by
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (φ.injective (Subtype.ext he))
@@ -161,7 +161,7 @@ theorem IsOArc.exists_iota {P : Set X} (hP : IsOArc P) {v : X} (hv : v ∈ P) :
     simp only [ι, this, hθ0]
     simp
   refine ⟨ι, ?_, h0, h1, ?_, ?_, ?_⟩
-  · exact continuous_subtype_val.comp (φ.continuous.comp (Circle.exp.continuous.comp (by fun_prop)))
+  · exact continuous_subtypeVal.comp (φ.continuous.comp (Circle.exp.continuous.comp (by fun_prop)))
   · intro x hx y hy he
     exact hinj x y (abs_lt.mpr ⟨by linarith [hx.1, hy.2], by linarith [hx.2, hy.1]⟩) he
   · intro x hx y hy he
@@ -169,7 +169,7 @@ theorem IsOArc.exists_iota {P : Set X} (hP : IsOArc P) {v : X} (hv : v ∈ P) :
   · ext z
     constructor
     · rintro ⟨t, -, rfl⟩
-      exact (φ _).2
+      exact (φ _).property
     · intro hz
       obtain ⟨t, ht, e⟩ := exists_circle_angle (Circle.exp θ0) (φ.symm ⟨z, hz⟩)
       rw [← Circle.exp_add] at e
@@ -304,12 +304,12 @@ theorem exists_edge_sides (hg : IsGraph V E) {P : Set X} (hP : IsOArc P) (hPG : 
     exact this.2
   obtain ⟨v0, hv0P, hv0V⟩ : ∃ v ∈ P, v ∈ V := by
     obtain ⟨φ⟩ := id hP
-    obtain ⟨e, he, hxe⟩ := hPG (φ 1).2
-    by_cases hx : (φ 1).1 ∈ V
-    · exact ⟨_, (φ 1).2, hx⟩
+    obtain ⟨e, he, hxe⟩ := hPG (φ 1).property
+    by_cases hx : (φ 1).val ∈ V
+    · exact ⟨_, (φ 1).property, hx⟩
     · rcases hg.edge_or hP hPg he with h1 | h1
       · exact ⟨A e 0, h1 ((hline e he).left_mem), hmemV0 e he⟩
-      · exact absurd (φ 1).2 (Set.disjoint_left.mp h1 ⟨hxe, hx⟩)
+      · exact absurd (φ 1).property (Set.disjoint_left.mp h1 ⟨hxe, hx⟩)
   obtain ⟨ι, hιc, hι0, hι1, hinj, hinj', hιim⟩ := hP.exists_iota hv0P
   have hIcc : ι '' Icc 0 1 = P := by
     apply subset_antisymm

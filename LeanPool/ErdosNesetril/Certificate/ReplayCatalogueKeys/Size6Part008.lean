@@ -688,8 +688,8 @@ theorem keys762_valid (k : PatternKey) (hk : k ∈ keys762) : ∃ K, serialize K
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 763. -/
-def keys763 : List PatternKey := [
+/-- Consecutive entries of keys763, part 0. -/
+def keys763Chunk0 : List PatternKey := [
   ⟨6, 763, 0, 0, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 763, 0, 0, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 763, 0, 0, #[0, 0, 0, 0, 1, 0]⟩,
@@ -880,7 +880,11 @@ def keys763 : List PatternKey := [
   ⟨6, 763, 5, 5, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 763, 5, 5, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 763, 5, 6, #[0, 0, 0, 0, 0, 0]⟩,
-  ⟨6, 763, 5, 6, #[0, 0, 0, 0, 0, 1]⟩,
+  ⟨6, 763, 5, 6, #[0, 0, 0, 0, 0, 1]⟩
+]
+
+/-- Consecutive entries of keys763, part 1. -/
+def keys763Chunk1 : List PatternKey := [
   ⟨6, 763, 5, 6, #[0, 0, 0, 0, 1, 0]⟩,
   ⟨6, 763, 5, 6, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 763, 5, 6, #[0, 0, 1, 0, 0, 0]⟩,
@@ -943,6 +947,10 @@ def keys763 : List PatternKey := [
   ⟨6, 763, 9, 9, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 763, 9, 9, #[1, 0, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 763. -/
+def keys763 : List PatternKey :=
+  keys763Chunk0 ++ keys763Chunk1
 
 theorem keys763_eq : compactKeysOfMask (763 : ActiveMask 4)
     (compactStabilizer (763 : ActiveMask 4)) = keys763 := by

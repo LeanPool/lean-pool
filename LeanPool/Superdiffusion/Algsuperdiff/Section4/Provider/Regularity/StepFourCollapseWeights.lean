@@ -112,7 +112,7 @@ theorem inv_sigmaBar_le_mul_inv_sigmaBar_of_inductionState {M : ABKModel d} {m0 
     ((Annealed.sigmaBar M j : ℝ))⁻¹ ≤
       4 * (3 : ℝ) ^ (M.gamma * ((n : ℝ) - (j : ℝ))) *
         ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-  inv_le_mul_inv_of_le_mul (Annealed.sigmaBar M j).2 (Annealed.sigmaBar M n).2
+  inv_le_mul_inv_of_le_mul (Annealed.sigmaBar M j).property (Annealed.sigmaBar M n).property
     (sigmaBar_le_rpow_mul_sigmaBar_of_inductionState hS hjn hn)
 
 /-- **The shom-weight conversion at the excess-decay gap**: the one-step
@@ -135,7 +135,7 @@ theorem inv_sigmaBar_sub_two_le_eight_mul_inv_sigmaBar {M : ABKModel d} {m0 : �
   rw [hexp] at hbase
   have h2 := three_rpow_two_mul_le_two (gamma := M.gamma) hgamma
   have hinv : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   have hstep := mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left h2 (by norm_num : (0 : ℝ) ≤ 4)) hinv
   linarith only [hbase, hstep]

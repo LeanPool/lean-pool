@@ -113,11 +113,12 @@ with terminal exponential density, by `brownianChamberPathsKernel_map_drift`. -/
 theorem drifted_chamber_killed_path_density {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (x ξ : Fin n → ℝ) :
     ((brownianChamberPathsKernel n T x).map
-      (fun p i => p i + ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩)).restrict
+      (fun p i => p i + ⟨fun s => ξ i * s.val,
+          continuous_const.mul continuous_subtypeVal⟩)).restrict
         (brownianChamberSurvival T) =
     ((brownianChamberPathsKernel n T x).restrict (brownianChamberSurvival T)).withDensity
       (fun p => ENNReal.ofReal (Real.exp (∑ i, (ξ i *
-        (p i ⟨T, T.2, le_rfl⟩ - x i) - ξ i ^ 2 * (T : ℝ) / 2)))) := by
+        (p i ⟨T, T.val_nonneg, le_rfl⟩ - x i) - ξ i ^ 2 * (T : ℝ) / 2)))) := by
   -- Apply the compact drift tilt and commute restriction with the density.
   have hA : MeasurableSet (brownianChamberSurvival (n := n) T) := measurableSet_ordered_paths
   rw [brownianChamberPathsKernel_map_drift T hT x ξ,
@@ -149,7 +150,7 @@ theorem equispaced_drift_survival_mass_ne_zero {n : ℕ} (x : Fin n → ℝ)
 `continuous_brownianChamberPath_joint` and coordinatewise drift addition. -/
 theorem measurable_drift_prefix {n : ℕ} (T : ℝ≥0) (x ξ : Fin n → ℝ) :
     Measurable (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x i) (w i) +
-      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) := by
+      ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) := by
   -- The shifted prefix is continuous in the Wiener path.
   apply measurable_pi_iff.mpr
   intro i
@@ -165,7 +166,7 @@ theorem measurableSet_drifted_chamber_survival {n : ℕ} (x ξ : Fin n → ℝ) 
     {w | ∀ t : ℝ≥0, t ≤ k → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
   let F := fun (T : ℝ≥0) (w : Fin n → C(ℝ≥0, ℝ)) i =>
     brownianChamberPath T (x i) (w i) +
-      ⟨fun s => ξ i * s.1, continuous_const.mul continuous_subtype_val⟩
+      ⟨fun s => ξ i * s.val, continuous_const.mul continuous_subtypeVal⟩
   -- Each finite-time event is the pullback of compact path survival.
   have hF (T : ℝ≥0) : Measurable (F T) := measurable_drift_prefix T x ξ
   have hE (k : ℕ) : MeasurableSet (E k) := by
@@ -173,9 +174,9 @@ theorem measurableSet_drifted_chamber_survival {n : ℕ} (x ξ : Fin n → ℝ) 
       ext w
       constructor
       · intro hw u
-        exact hw ⟨u.1, u.2.1⟩ u.2.2
+        exact hw ⟨u.val, u.property.1⟩ u.property.2
       · intro hw t ht
-        exact hw ⟨t, t.2, ht⟩
+        exact hw ⟨t, t.val_nonneg, ht⟩
     rw [heq]
     exact measurableSet_ordered_paths.preimage (hF k)
   -- Every nonnegative time belongs to one of the integer horizons.
@@ -244,22 +245,22 @@ theorem drifted_chamber_prefix_event_measurable {n : ℕ} (s : ℝ≥0)
     MeasurableSet[brownianVectorNaturalFiltration (ι := Fin n) s]
       {w : Fin n → C(ℝ≥0, ℝ) |
         (fun i => brownianChamberPath s (x i) (w i) +
-          ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) ∈ E ∧
+          ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) ∈ E ∧
         ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))} := by
   -- Every evaluation of the drifted prefix uses only a past Brownian evaluation.
   have hp : Measurable[brownianVectorNaturalFiltration (ι := Fin n) s]
       (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath s (x i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) := by
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) := by
     let : MeasurableSpace (Fin n → C(ℝ≥0, ℝ)) := brownianVectorNaturalFiltration s
     apply Measurable.of_eval
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro u
     have he : Measurable[brownianVectorNaturalFiltration (ι := Fin n) s]
-        (fun w : Fin n → C(ℝ≥0, ℝ) => w i ⟨u.1, u.2.1⟩) := by
+        (fun w : Fin n → C(ℝ≥0, ℝ) => w i ⟨u.val, u.property.1⟩) := by
       rw [brownianVectorNaturalFiltration_eq_iSup_provider]
-      exact (((comap_measurable (fun w : Fin n → C(ℝ≥0, ℝ) => w i ⟨u.1, u.2.1⟩)).iSup'
-        u.2.2).iSup' ⟨u.1, u.2.1⟩).iSup' i
+      exact (((comap_measurable (fun w : Fin n → C(ℝ≥0, ℝ) => w i ⟨u.val, u.property.1⟩)).iSup'
+        u.property.2).iSup' ⟨u.val, u.property.1⟩).iSup' i
     exact (he.const_add (x i)).add_const _
   -- Strict survival is the pullback of the compact ordered-path event.
   have hs := measurableSet_ordered_paths.preimage hp
@@ -270,9 +271,9 @@ theorem drifted_chamber_prefix_event_measurable {n : ℕ} (s : ℝ≥0)
     ext w
     constructor
     · intro hw u
-      exact hw ⟨u.1, u.2.1⟩ u.2.2
+      exact hw ⟨u.val, u.property.1⟩ u.property.2
     · intro hw t ht
-      exact hw ⟨t, t.2, ht⟩
+      exact hw ⟨t, t.val_nonneg, ht⟩
   exact (hp hE).inter hs'
 
 /-- At the end of a surviving drifted prefix, the cut position and future
@@ -283,7 +284,7 @@ theorem drifted_chamber_prefix_increment_restrict {n : ℕ} (s q : ℝ≥0)
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let A := {w : Fin n → C(ℝ≥0, ℝ) |
       (fun i => brownianChamberPath s (x i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) ∈ E ∧
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) ∈ E ∧
       ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
     let U := fun w : Fin n → C(ℝ≥0, ℝ) => fun i => x i + w i s + ξ i * (s : ℝ)
     ((P.restrict A).map (fun w => (U w, brownianVectorIncrementPathOn q s w))) =
@@ -309,7 +310,7 @@ private theorem measurableSet_drift_suffix {n : ℕ} (q : ℝ≥0) (ξ : Fin n �
   -- Regard the suffix with drift as a compact path starting at the cut position.
   let f (p : (Fin n → ℝ) × (Fin n → C(Set.Iic q, ℝ))) i :
       C(Set.Icc (0 : ℝ) q, ℝ) :=
-    ⟨fun t => p.1 i + p.2 i ⟨⟨t.1, t.2.1⟩, t.2.2⟩ + ξ i * t.1, by fun_prop⟩
+    ⟨fun t => p.1 i + p.2 i ⟨⟨t.val, t.property.1⟩, t.property.2⟩ + ξ i * t.val, by fun_prop⟩
   have hf : Measurable f := by
     apply Measurable.of_eval
     intro i
@@ -323,9 +324,9 @@ private theorem measurableSet_drift_suffix {n : ℕ} (q : ℝ≥0) (ξ : Fin n �
   ext p
   constructor
   · intro h t
-    exact h ⟨t.1, t.2.1⟩ t.2.2
+    exact h ⟨t.val, t.property.1⟩ t.property.2
   · intro h t ht
-    exact h ⟨t, t.2, ht⟩
+    exact h ⟨t, t.val_nonneg, ht⟩
 
 /-- Integrate the actual infinite suffix survival event against an independent
 fresh Wiener row, by `drifted_chamber_prefix_increment_restrict` and
@@ -335,7 +336,7 @@ theorem drifted_chamber_prefix_suffix_mass {n : ℕ} (s : ℝ≥0)
     (hE : MeasurableSet E) :
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath s (x i) (w i) +
-      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩
+      ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩
     let A := {w | F w ∈ E ∧
       ∀ t : ℝ≥0, t ≤ s → StrictMono (fun i => x i + w i t + ξ i * (t : ℝ))}
     let U := fun (w : Fin n → C(ℝ≥0, ℝ)) i => x i + w i s + ξ i * (s : ℝ)
@@ -416,31 +417,31 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
     let S := {w : Fin n → C(ℝ≥0, ℝ) |
-      ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
+      ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
     (ProbabilityTheory.cond P S).map
-      (fun w i => brownianChamberPath T (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) =
-    (brownianChamberPathsKernel n T x.1).withDensity
+      (fun w i => brownianChamberPath T (x.val i) (w i) +
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) =
+    (brownianChamberPathsKernel n T x.val).withDensity
       ((brownianChamberSurvival T).indicator fun p =>
         ENNReal.ofReal (Real.exp (∑ i, (ξ i *
-          (brownianChamberEndpoint T p i - x.1 i) - ξ i ^ 2 * (T : ℝ) / 2))) *
+          (brownianChamberEndpoint T p i - x.val i) - ξ i ^ 2 * (T : ℝ) / 2))) *
         (ENNReal.ofReal (∏ j, ∏ i ∈ Finset.Iio j,
           (1 - Real.exp (-r * (brownianChamberEndpoint T p j - brownianChamberEndpoint T p i))))) /
         ENNReal.ofReal (∏ j, ∏ i ∈ Finset.Iio j,
-          (1 - Real.exp (-r * (x.1 j - x.1 i))))) := by
+          (1 - Real.exp (-r * (x.val j - x.val i))))) := by
   intro P ξ S
-  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.1 i) (w i) +
-    ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩
+  let F := fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath T (x.val i) (w i) +
+    ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩
   let G := fun (p : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) i =>
-    p i + ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩
+    p i + ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩
   let U := brownianChamberEndpoint (n := n) T
-  let K := brownianChamberPathsKernel n T x.1
+  let K := brownianChamberPathsKernel n T x.val
   let H := brownianChamberSurvival (n := n) T
   let h := fun y : Fin n → ℝ => ENNReal.ofReal
     (∏ j, ∏ i ∈ Finset.Iio j, (1 - Real.exp (-r * (y j - y i))))
   let g := fun p => ENNReal.ofReal (Real.exp (∑ i, (ξ i *
-    (U p i - x.1 i) - ξ i ^ 2 * (T : ℝ) / 2)))
-  have hF := measurable_drift_prefix T x.1 ξ
+    (U p i - x.val i) - ξ i ^ 2 * (T : ℝ) / 2)))
+  have hF := measurable_drift_prefix T x.val ξ
   have hG : Measurable G := measurable_pi_iff.mpr fun i => (measurable_pi_apply i).add_const _
   have hU : Measurable U := Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
@@ -458,7 +459,7 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
       ((((measurable_pi_apply i).comp hU).sub_const _).const_mul _).sub_const _
   have hP : P.map F = K.map G := by
     -- The free shifted prefix is the drift map of the free compact kernel.
-    rw [show K = _ from brownianChamberPathsKernel_apply n T x.1, ← Measure.pi_map_pi]
+    rw [show K = _ from brownianChamberPathsKernel_apply n T x.val, ← Measure.pi_map_pi]
     · rw [Measure.map_map hG]
       · rfl
       · exact (continuous_brownianChamberPaths_joint T).measurable.comp
@@ -467,19 +468,19 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
       exact (((continuous_brownianChamberPath_joint T).measurable.comp
         (measurable_const.prodMk measurable_id)).aemeasurable)
   change (ProbabilityTheory.cond P S).map F =
-    K.withDensity (H.indicator fun p => g p * h (U p) / h x.1)
+    K.withDensity (H.indicator fun p => g p * h (U p) / h x.val)
   rw [withDensity_indicator hH]
   ext E hE
   let A := F ⁻¹' (E ∩ H)
   have hA : MeasurableSet A := hF (hE.inter hH)
   -- Replace suffix survival by its gap product at each surviving endpoint.
-  have hs := drifted_chamber_prefix_suffix_mass T x.1 ξ E hE
+  have hs := drifted_chamber_prefix_suffix_mass T x.val ξ E hE
   have hAeq : {w | F w ∈ E ∧ ∀ t : ℝ≥0, t ≤ T →
-      StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))} = A := by
+      StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))} = A := by
     ext w
     change (_ ∧ _) ↔ (_ ∧ _)
-    exact and_congr_right fun _ => ⟨fun h u => h ⟨u.1, u.2.1⟩ u.2.2,
-      fun h t ht => h ⟨t, t.2, ht⟩⟩
+    exact and_congr_right fun _ => ⟨fun h u => h ⟨u.val, u.property.1⟩ u.property.2,
+      fun h t ht => h ⟨t, t.val_nonneg, ht⟩⟩
   dsimp only at hs
   rw [hAeq] at hs
   change P (F ⁻¹' E ∩ S) = ∫⁻ y, P {w | ∀ t : ℝ≥0,
@@ -489,7 +490,7 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
   have he : ∀ᵐ y ∂((P.restrict A).map (U ∘ F)), StrictMono y := by
     rw [ae_map_iff (hU.comp hF).aemeasurable hstrict]
     filter_upwards [ae_restrict_mem hA] with w hw
-    exact hw.2 ⟨T, T.2, le_rfl⟩
+    exact hw.2 ⟨T, T.val_nonneg, le_rfl⟩
   have hm : P (F ⁻¹' E ∩ S) = ∫⁻ y, h y ∂((P.restrict A).map (U ∘ F)) := by
     rw [hs]
     apply lintegral_congr_ae
@@ -499,20 +500,20 @@ theorem equispaced_drift_conditioned_prefix_density {n : ℕ} (T : ℝ≥0)
   have hF' : Measurable F := hF
   rw [← Measure.map_map hU hF', lintegral_map hh hU,
     ← Measure.restrict_map hF' (hE.inter hH), hP,
-    ← Measure.restrict_restrict hE, drifted_chamber_killed_path_density T hT x.1 ξ,
+    ← Measure.restrict_restrict hE, drifted_chamber_killed_path_density T hT x.val ξ,
     restrict_withDensity hE, Measure.restrict_restrict hE] at hm
   change P (F ⁻¹' E ∩ S) = ∫⁻ p, (h ∘ U) p ∂((K.restrict (E ∩ H)).withDensity g) at hm
   rw [lintegral_withDensity_eq_lintegral_mul _ hg (hh.comp hU)] at hm
   -- Divide by the actual survival probability and combine the densities.
-  have hmass : P S = h x.1 := equispaced_drift_survival_mass x.1 x.2 r hr
-  have hS : MeasurableSet S := measurableSet_drifted_chamber_survival x.1 ξ
+  have hmass : P S = h x.val := equispaced_drift_survival_mass x.val x.property r hr
+  have hS : MeasurableSet S := measurableSet_drifted_chamber_survival x.val ξ
   rw [Measure.map_apply hF' hE, ProbabilityTheory.cond_apply hS,
     Set.inter_comm S, hm, hmass,
     withDensity_apply _ hE, Measure.restrict_restrict hE,
     ← lintegral_const_mul _ ((hg.mul (hh.comp hU)))]
   apply lintegral_congr
   intro p
-  rw [div_eq_mul_inv, mul_comm (h x.1)⁻¹]
+  rw [div_eq_mul_inv, mul_comm (h x.val)⁻¹]
   rfl
 
 
@@ -523,10 +524,10 @@ theorem equispaced_drift_conditioned_prefix_zero {n : ℕ}
     let P : Measure (Fin n → C(ℝ≥0, ℝ)) := DL.brownianRowLaw n
     let ξ : Fin n → ℝ := fun i => r * (i : ℝ)
     let S := {w : Fin n → C(ℝ≥0, ℝ) |
-      ∀ t : ℝ≥0, StrictMono (fun i => x.1 i + w i t + ξ i * (t : ℝ))}
+      ∀ t : ℝ≥0, StrictMono (fun i => x.val i + w i t + ξ i * (t : ℝ))}
     (ProbabilityTheory.cond P S).map
-      (fun w i => brownianChamberPath 0 (x.1 i) (w i) +
-        ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) =
+      (fun w i => brownianChamberPath 0 (x.val i) (w i) +
+        ⟨fun u => ξ i * u.val, continuous_const.mul continuous_subtypeVal⟩) =
       brownianChamberDoobPathLaw 0 x := by
   intro P ξ S
   -- Wiener rows start at zero almost surely, also under conditioning.
@@ -543,19 +544,20 @@ theorem equispaced_drift_conditioned_prefix_zero {n : ℕ}
   have hc : ∀ᵐ w ∂ProbabilityTheory.cond P S, ∀ i, w i 0 = 0 :=
     cond_absolutelyContinuous.ae_le hzero
   -- Every compact evaluation is at zero, so the prefix equals the initial path.
-  have hp : (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath 0 (x.1 i) (w i) +
-      ⟨fun u => ξ i * u.1, continuous_const.mul continuous_subtype_val⟩) =ᵐ[ProbabilityTheory.cond P
+  have hp : (fun (w : Fin n → C(ℝ≥0, ℝ)) i => brownianChamberPath 0 (x.val i) (w i) +
+      ⟨fun u => ξ i * u.val,
+          continuous_const.mul continuous_subtypeVal⟩) =ᵐ[ProbabilityTheory.cond P
         S]
-      fun _ i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.1 i) := by
+      fun _ i => ContinuousMap.const (Set.Icc (0 : ℝ) (0 : ℝ≥0)) (x.val i) := by
     filter_upwards [hc] with w hw
     funext i
     ext u
-    have hu : u.1 = 0 := le_antisymm u.2.2 u.2.1
-    have ht : (⟨u.1, u.2.1⟩ : ℝ≥0) = 0 := Subtype.ext hu
-    change x.1 i + w i ⟨u.1, u.2.1⟩ + ξ i * u.1 = x.1 i
+    have hu : u.val = 0 := le_antisymm u.property.2 u.property.1
+    have ht : (⟨u.val, u.property.1⟩ : ℝ≥0) = 0 := NNReal.eq hu
+    change x.val i + w i ⟨u.val, u.property.1⟩ + ξ i * u.val = x.val i
     have hv := (congrArg (fun t : ℝ≥0 => w i t) ht).trans (hw i)
     rw [hv, hu, mul_zero, add_zero, add_zero]
-  let := cond_isProbabilityMeasure (equispaced_drift_survival_mass_ne_zero x.1 x.2 r hr)
+  let := cond_isProbabilityMeasure (equispaced_drift_survival_mass_ne_zero x.val x.property r hr)
   rw [Measure.map_congr hp, Measure.map_const, measure_univ, one_smul,
     brownianChamberDoobPathLaw_zero]
 

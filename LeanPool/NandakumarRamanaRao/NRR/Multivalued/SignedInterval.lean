@@ -47,7 +47,7 @@ def center : SignedInterval :=
   ⟨0, by constructor <;> norm_num⟩
 
 /-- The coordinate projection sending a signed-interval point to its underlying real number. -/
-def coord : SignedInterval → ℝ := fun y => y.1
+def coord : SignedInterval → ℝ := fun y => y.val
 
 instance : Nonempty SignedInterval := ⟨center⟩
 
@@ -80,7 +80,7 @@ theorem right_ne_left : (right : SignedInterval) ≠ left :=
 
 /-- The coordinate projection is continuous (it is the subtype coercion). -/
 theorem continuous_coord : Continuous (coord : SignedInterval → ℝ) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- The whole signed interval is compact. -/
 theorem compact_univ : IsCompact (Set.univ : Set SignedInterval) :=

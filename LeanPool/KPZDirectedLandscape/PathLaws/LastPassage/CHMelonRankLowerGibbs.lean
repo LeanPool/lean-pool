@@ -106,10 +106,10 @@ private theorem interval_no_wall_down_crossing (A a b c : ℝ) (hA : 0 < A)
   let T : ℝ≥0 := ⟨2 * A, by linarith⟩
   have hT : (0 : ℝ) < T := by change 0 < 2 * A; linarith
   let j : C(Icc (0 : ℝ) (T : ℝ), Icc (-A) A) := ⟨fun t =>
-    ⟨-A + t.1, by linarith [t.2.1], by have ht : t.1 ≤ 2 * A := t.2.2; linarith⟩,
+    ⟨-A + t.val, by linarith [t.property.1], by have ht : t.val ≤ 2 * A := t.property.2; linarith⟩,
     by fun_prop⟩
   let k : C(Icc (-A) A, Icc (0 : ℝ) (T : ℝ)) := ⟨fun t =>
-    ⟨A + t.1, by linarith [t.2.1], by change A + t.1 ≤ 2 * A; linarith [t.2.2]⟩,
+    ⟨A + t.val, by linarith [t.property.1], by change A + t.val ≤ 2 * A; linarith [t.property.2]⟩,
     by fun_prop⟩
   have hkj (t : Icc (0 : ℝ) (T : ℝ)) : k (j t) = t := by ext; simp [j, k]
   have hjk (t : Icc (-A) A) : j (k t) = t := by ext; simp [j, k]
@@ -175,10 +175,10 @@ theorem interval_free_to_ceiling_crossing (A x b u a d : ℝ) (hA : 0 < A)
   let T : ℝ≥0 := ⟨2 * A, by linarith⟩
   have hT : (0 : ℝ) < T := by change 0 < 2 * A; linarith
   let j : C(Icc (0 : ℝ) (T : ℝ), Icc (-A) A) := ⟨fun t =>
-    ⟨-A + t.1, by linarith [t.2.1], by have ht : t.1 ≤ 2 * A := t.2.2; linarith⟩,
+    ⟨-A + t.val, by linarith [t.property.1], by have ht : t.val ≤ 2 * A := t.property.2; linarith⟩,
     by fun_prop⟩
   let k : C(Icc (-A) A, Icc (0 : ℝ) (T : ℝ)) := ⟨fun t =>
-    ⟨A + t.1, by linarith [t.2.1], by change A + t.1 ≤ 2 * A; linarith [t.2.2]⟩,
+    ⟨A + t.val, by linarith [t.property.1], by change A + t.val ≤ 2 * A; linarith [t.property.2]⟩,
     by fun_prop⟩
   have hkj (t : Icc (0 : ℝ) (T : ℝ)) : k (j t) = t := by ext; simp [j, k]
   let H : C(Icc (0 : ℝ) (T : ℝ), ℝ) → C(Icc (-A) A, ℝ) := fun p => p.comp k
@@ -310,12 +310,12 @@ private theorem adjacent_wall_crossing (m : ℕ) (i : Fin (m + 2))
     (hi : i.val + 1 < m + 2) (A x b u a d : ℝ) (hA : 0 < A)
     (hgap : Real.sqrt A ≤ b - x) (hu : 0 < u) (ha : -b ≤ a) (hd : -b ≤ d)
     (w : {j // j ∉ ({i} : Finset (Fin (m + 2)))} → C(Icc (-A) A, ℝ))
-    (hw : ∀ j, j.1.val + 1 = i.val → ∀ t, -x ≤ w j t) :
+    (hw : ∀ j, j.val.val + 1 = i.val → ∀ t, -x ≤ w j t) :
     let h : -A < A := by linarith
     let B := (brownianBridgeLaw h a d standardWienerPathLaw : Measure C(Icc (-A) A, ℝ))
     let F := {p : C(Icc (-A) A, ℝ) |
-      (∀ j, j.1.val = i.val + 1 → ∀ t, w j t < p t) ∧
-      (∀ j, j.1.val + 1 = i.val → ∀ t, p t < w j t)}
+      (∀ j, j.val.val = i.val + 1 → ∀ t, w j t < p t) ∧
+      (∀ j, j.val.val + 1 = i.val → ∀ t, p t < w j t)}
     0 < B F →
       (cond B F).real {p | ∃ t, p t < -b - u} ≤ Real.exp 2 * Real.exp (-(u ^ 2) / A) := by
   intro h B F hpos
@@ -327,7 +327,7 @@ private theorem adjacent_wall_crossing (m : ℕ) (i : Fin (m + 2))
       change i.val + 1 = i.val at hv
       omega⟩
   have lower (p : C(Icc (-A) A, ℝ)) :
-      (∀ j, j.1.val = i.val + 1 → ∀ t, w j t < p t) ↔ ∀ t, w succRow t < p t := by
+      (∀ j, j.val.val = i.val + 1 → ∀ t, w j t < p t) ↔ ∀ t, w succRow t < p t := by
     constructor
     · exact fun hp => hp succRow rfl
     · intro hp j hj
@@ -347,7 +347,7 @@ private theorem adjacent_wall_crossing (m : ℕ) (i : Fin (m + 2))
         have hv := congrArg Fin.val he
         change i.val - 1 = i.val at hv
         omega⟩
-    have hpred : predRow.1.val + 1 = i.val := by change i.val - 1 + 1 = i.val; omega
+    have hpred : predRow.val.val + 1 = i.val := by change i.val - 1 + 1 = i.val; omega
     have hF : F = {p | ∀ t, w succRow t < p t ∧ p t < w predRow t} := by
       ext p
       constructor
@@ -356,7 +356,7 @@ private theorem adjacent_wall_crossing (m : ℕ) (i : Fin (m + 2))
       · intro hp
         refine ⟨(lower p).2 (fun t => (hp t).1), ?_⟩
         intro j hj
-        have he : j = predRow := Subtype.ext (Fin.ext (by change j.1.val = i.val - 1; omega))
+        have he : j = predRow := Subtype.ext (Fin.ext (by change j.val.val = i.val - 1; omega))
         exact he.symm ▸ (fun t => (hp t).2)
     rw [hF] at hpos ⊢
     exact two_wall_reference_crossing A x b u a d hA hgap hu (w succRow) (w predRow)
@@ -392,7 +392,7 @@ theorem rescaledMelon_rank_lower_step
   let Ω := Fin (m + 2) → C(Icc U V, ℝ)
   let Obs := RescaledMelonSubwindowObservation I U V (-A) A
   let s : C(J, Icc U V) :=
-    ⟨fun t => ⟨t.1, hL.trans t.2.1, t.2.2.trans hR⟩, by fun_prop⟩
+    ⟨fun t => ⟨t.val, hL.trans t.property.1, t.property.2.trans hR⟩, by fun_prop⟩
   let O : Ω → Obs := rescaledMelonSubwindowObserve I U V (-A) A
   let Y : Ω → C(J, ℝ) := fun X => (X i).comp s
   let D : Set C(J, ℝ) := {p | ∃ t, p t < -b - u}
@@ -400,12 +400,12 @@ theorem rescaledMelon_rank_lower_step
   let a : Obs → ℝ := fun o => o.1 row ⟨-A, Or.inl le_rfl, hL, h.le.trans hR⟩
   let d : Obs → ℝ := fun o => o.1 row ⟨A, Or.inr le_rfl, hL.trans h.le, hR⟩
   let w := fun (o : Obs) (j : {j // j ∉ I}) => (o.2 j).comp s
-  let H : Set Obs := {o | (∀ j, j.1.val + 1 = i.val → ∀ t : J, -x ≤ w o j t) ∧
+  let H : Set Obs := {o | (∀ j, j.val.val + 1 = i.val → ∀ t : J, -x ≤ w o j t) ∧
     -b ≤ a o ∧ -b ≤ d o}
   -- The good exterior depends only on complementary rows and the two pins.
   have hH : MeasurableSet H := by
     have hclosed : IsClosed H := by
-      change IsClosed ({o : Obs | ∀ j, j.1.val + 1 = i.val →
+      change IsClosed ({o : Obs | ∀ j, j.val.val + 1 = i.val →
         ∀ t : J, -x ≤ w o j t} ∩ ({o | -b ≤ a o} ∩ {o | -b ≤ d o}))
       have ha : Continuous a := (continuous_eval_const _).comp
         ((continuous_apply row).comp continuous_fst)
@@ -427,8 +427,8 @@ theorem rescaledMelon_rank_lower_step
     ((ContinuousMap.continuous_precomp s).comp (continuous_apply i)).measurable
   have hG : O ⁻¹' H = G := by
     ext X
-    change ((∀ (j : {j // j ∉ I}), j.1.val + 1 = i.val →
-      ∀ t : J, -x ≤ X j.1 (s t)) ∧ -b ≤ X i l ∧ -b ≤ X i r) ↔ _
+    change ((∀ (j : {j // j ∉ I}), j.val.val + 1 = i.val →
+      ∀ t : J, -x ≤ X j.val (s t)) ∧ -b ≤ X i l ∧ -b ≤ X i r) ↔ _
     constructor
     · rintro ⟨hw, hl, hr⟩
       refine ⟨fun j hj t ht => ?_, hl, hr⟩
@@ -438,12 +438,12 @@ theorem rescaledMelon_rank_lower_step
         omega
       exact hw ⟨j, hn⟩ hj ⟨t.val, ht⟩
     · rintro ⟨hw, hl, hr⟩
-      exact ⟨fun j hj t => hw j.1 hj (s t) t.2, hl, hr⟩
+      exact ⟨fun j hj t => hw j.val hj (s t) t.property, hl, hr⟩
   have hcross : Y ⁻¹' D = {X : Ω | ∃ t : Icc U V,
       t.val ∈ Icc (-A) A ∧ X i t < -b - u} := by
     ext X
     change (∃ t : J, X i (s t) < -b - u) ↔ _
-    exact ⟨fun ⟨t, ht⟩ => ⟨s t, t.2, ht⟩,
+    exact ⟨fun ⟨t, ht⟩ => ⟨s t, t.property, ht⟩,
       fun ⟨t, ht, hc⟩ => ⟨⟨t.val, ht⟩, hc⟩⟩
   let : IsProbabilityMeasure P := (Measure.isProbabilityMeasure_map_iff
     (measurable_rescaledMelonNormalizedWindow U V).aemeasurable).2
@@ -453,8 +453,8 @@ theorem rescaledMelon_rank_lower_step
   let B : Obs → Measure C(J, ℝ) := fun o =>
     brownianBridgeLaw h (a o) (d o) standardWienerPathLaw
   let F : Obs → Set C(J, ℝ) := fun o => {p |
-    (∀ j, j.1.val = i.val + 1 → ∀ t, w o j t < p t) ∧
-    (∀ j, j.1.val + 1 = i.val → ∀ t, p t < w o j t)}
+    (∀ j, j.val.val = i.val + 1 → ∀ t, w o j t < p t) ∧
+    (∀ j, j.val.val + 1 = i.val → ∀ t, p t < w o j t)}
   have hgibbs : ∃ K : Kernel Obs C(J, ℝ), IsMarkovKernel K ∧
       (∀ᵐ o ∂P.map O, 0 < B o (F o) ∧ K o = cond (B o) (F o)) ∧
       P.map (fun X => (O X, Y X)) = (P.map O) ⊗ₘ K :=

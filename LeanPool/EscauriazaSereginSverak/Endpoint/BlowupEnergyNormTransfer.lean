@@ -72,7 +72,7 @@ theorem blowupFields_eventually_energy_norms
     rw [← hk.2]
     exact hkp
   constructor
-  · exact ⟨(memLp_iff).2 (hv.trans_lt hBᵤ), hv⟩
-  · exact ⟨(memLp_iff).2 (hp.trans_lt hBₚ), hp⟩
+  · exact ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hv.trans_lt hBᵤ), hv⟩
+  · exact ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hp.trans_lt hBₚ), hp⟩
 
 end ESS

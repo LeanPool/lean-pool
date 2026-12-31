@@ -170,7 +170,7 @@ theorem coefficients_band (B N0 : ℕ) : CorrectionStep.CoefficientBands (coeffi
     exact ((gaussianBlock_band l).1 n i).mono (by norm_num [coefficients])
   · intro l n i j hj
     simp only [coefficients, Pi.zero_apply, Finsupp.mem_support_iff, AddMonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, ne_eq, not_true_eq_false] at hj
+        FunLike.coe_zero, ne_eq, not_true_eq_false] at hj
 
 theorem gaussian_coefficientField (l : Index B N0) :
     CorrectionStep.coefficientField (primaryBlock l) (gaussianBlock l).velocity =
@@ -676,9 +676,9 @@ theorem linearGood_uniform_of_identity (B N0 : ℕ) {γ : ℝ}
     (fun l n j => ((pressure_coefficients_uniform B N0 j).each l).smooth n)
     hphi angularMode_ne_zero
     (fun _ _ _ _ _ => by simp only [zeroBlock, Pi.zero_apply, AddMonoidAlgebra.coeff_zero,
-        Finsupp.coe_zero, map_zero]) goodBlock_symmetric hgood ?_
+        FunLike.coe_zero, map_zero]) goodBlock_symmetric hgood ?_
   · intro i j hj
-    simpa only [zeroBlock, Pi.zero_apply, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+    simpa only [zeroBlock, Pi.zero_apply, AddMonoidAlgebra.coeff_zero, zero_apply,
         zero_add] using hh i j hj
   · intro l n x hx theta i
     change CorrectionStep.linearBlockField _ (primaryBlock l) (primaryBlock l) n (x,theta) i +

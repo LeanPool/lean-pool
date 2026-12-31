@@ -38,46 +38,46 @@ JR arXiv:1810.03580v3, Theorem 4.8. -/
 theorem unit_envelope_means_and_fixed_tilt_equality
 (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
 (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-  StrictMono (fun n => (D (a n)).1.1) ∧ StrictAnti (fun n => (D (b n)).1.1) ∧
-  (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-  Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-  Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1))
+  StrictMono (fun n => (D (a n)).val.1) ∧ StrictAnti (fun n => (D (b n)).val.1) ∧
+  (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+  Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+  Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val))
 (P : Measure ProcessSample) [IsProbabilityMeasure P]
 (hInt : ∀ j x i, Integrable (fun s : ProcessSample => s.2 j x i) P)
-(hMean : ∀ j x i, (∫ s : ProcessSample, s.2 j x i ∂P) = -finiteTiltCoordinate (D j).1 i)
-(hQ : P {s : ProcessSample | ∀ j k x, (D j).1.1 ≤ (D k).1.1 →
+(hMean : ∀ j x i, (∫ s : ProcessSample, s.2 j x i ∂P) = -finiteTiltCoordinate (D j).val i)
+(hQ : P {s : ProcessSample | ∀ j k x, (D j).val.1 ≤ (D k).val.1 →
   s.2 k x 0 ≤ s.2 j x 0 ∧ s.2 j x 1 ≤ s.2 k x 1} = 1) :
 let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
 let Q : Set ProcessSample := {s | ∀ j k x,
-  (D j).1.1 ≤ (D k).1.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
+  (D j).val.1 ≤ (D k).val.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
 let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
   fun h x i s => if i = 0 then
-    ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-  else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+    ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+  else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
 let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
   fun h x i s => if i = 0 then
-    ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-  else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+    ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+  else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
 let eMinus := fun h x i s => (Eminus h x i s).toReal
 let ePlus := fun h x i s => (Eplus h x i s).toReal
 (∀ h x i, Integrable (eMinus h x i) P ∧ Integrable (ePlus h x i) P ∧
-  (∫ s, eMinus h x i s ∂P) = -finiteTiltCoordinate h.1 i ∧
-  (∫ s, ePlus h x i s ∂P) = -finiteTiltCoordinate h.1 i) ∧
+  (∫ s, eMinus h x i s ∂P) = -finiteTiltCoordinate h.val i ∧
+  (∫ s, ePlus h x i s ∂P) = -finiteTiltCoordinate h.val i) ∧
 (∀ h, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ Q ∧ P E = 1 ∧
   ∀ s ∈ E, ∀ x i, eMinus h x i s = ePlus h x i s)
  := by
   classical
   let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ := fun j x i s => s.2 j x i
   let Q : Set ProcessSample := {s | ∀ j k x,
-    (D j).1.1 ≤ (D k).1.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
+    (D j).val.1 ≤ (D k).val.1 → X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-    else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+      ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+    else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-    else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+    else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   have hknown := countable_unit_envelopes_measurable_finite_and_cofinal g D happrox
@@ -90,14 +90,14 @@ let ePlus := fun h x i s => (Eplus h x i s).toReal
     have hm : Measurable (fun s : ProcessSample => (h, x, i, s)) := by fun_prop
     exact hPm.comp hm
   change (∀ h x i, Integrable (eMinus h x i) P ∧ Integrable (ePlus h x i) P ∧
-    (∫ s, eMinus h x i s ∂P) = -finiteTiltCoordinate h.1 i ∧
-    (∫ s, ePlus h x i s ∂P) = -finiteTiltCoordinate h.1 i) ∧
+    (∫ s, eMinus h x i s ∂P) = -finiteTiltCoordinate h.val i ∧
+    (∫ s, ePlus h x i s ∂P) = -finiteTiltCoordinate h.val i) ∧
     (∀ h, ∃ E : Set ProcessSample, MeasurableSet E ∧ E ⊆ Q ∧ P E = 1 ∧
       ∀ s ∈ E, ∀ x i, eMinus h x i s = ePlus h x i s)
   have hresult (h : SupportTilt g) (x : Lattice) (i : Fin 2) :
       Integrable (eMinus h x i) P ∧ Integrable (ePlus h x i) P ∧
-      (∫ s, eMinus h x i s ∂P) = -finiteTiltCoordinate h.1 i ∧
-      (∫ s, ePlus h x i s ∂P) = -finiteTiltCoordinate h.1 i := by
+      (∫ s, eMinus h x i s ∂P) = -finiteTiltCoordinate h.val i ∧
+      (∫ s, ePlus h x i s ∂P) = -finiteTiltCoordinate h.val i := by
     obtain ⟨a, b, hma, hmb, hab, hla, hlb⟩ := happrox h
     let bound : ProcessSample → ℝ := fun s => |X (a 0) x i s| + |X (b 0) x i s|
     have hboundInt : Integrable bound P := ((hInt (a 0) x i).abs).add ((hInt (b 0) x i).abs)
@@ -107,10 +107,10 @@ let ePlus := fun h x i s => (Eplus h x i s).toReal
           (X (b 0) x i s ≤ X (a n) x i s ∧ X (a n) x i s ≤ X (a 0) x i s)) ∧
         ((X (a 0) x i s ≤ X (b n) x i s ∧ X (b n) x i s ≤ X (b 0) x i s) ∨
           (X (b 0) x i s ≤ X (b n) x i s ∧ X (b n) x i s ≤ X (a 0) x i s)) := by
-      have haa : (D (a 0)).1.1 ≤ (D (a n)).1.1 := hma.monotone (Nat.zero_le n)
-      have hbb : (D (b n)).1.1 ≤ (D (b 0)).1.1 := hmb.antitone (Nat.zero_le n)
-      have hab0 : (D (a 0)).1.1 ≤ (D (b n)).1.1 := ((hab 0).1.trans (hab n).2).le
-      have hanb : (D (a n)).1.1 ≤ (D (b 0)).1.1 := ((hab n).1.trans (hab 0).2).le
+      have haa : (D (a 0)).val.1 ≤ (D (a n)).val.1 := hma.monotone (Nat.zero_le n)
+      have hbb : (D (b n)).val.1 ≤ (D (b 0)).val.1 := hmb.antitone (Nat.zero_le n)
+      have hab0 : (D (a 0)).val.1 ≤ (D (b n)).val.1 := ((hab 0).1.trans (hab n).2).le
+      have hanb : (D (a n)).val.1 ≤ (D (b 0)).val.1 := ((hab n).1.trans (hab 0).2).le
       fin_cases i
       · exact ⟨Or.inr ⟨(hs (a n) (b 0) x hanb).1, (hs (a 0) (a n) x haa).1⟩,
           Or.inr ⟨(hs (b n) (b 0) x hbb).1, (hs (a 0) (b n) x hab0).1⟩⟩
@@ -168,20 +168,20 @@ let ePlus := fun h x i s => (Eplus h x i s).toReal
         filter_upwards [hQae] with s hs
         intro n m hnm
         exact (hs (b m) (b n) x (hmb.antitone hnm)).2
-    have htiltA : Tendsto (fun n => -finiteTiltCoordinate (D (a n)).1 i) atTop
-        (𝓝 (-finiteTiltCoordinate h.1 i)) := by
+    have htiltA : Tendsto (fun n => -finiteTiltCoordinate (D (a n)).val i) atTop
+        (𝓝 (-finiteTiltCoordinate h.val i)) := by
       fin_cases i
-      · simpa [finiteTiltCoordinate] using ((continuous_fst.tendsto h.1).comp hla).neg
-      · simpa [finiteTiltCoordinate] using ((continuous_snd.tendsto h.1).comp hla).neg
-    have htiltB : Tendsto (fun n => -finiteTiltCoordinate (D (b n)).1 i) atTop
-        (𝓝 (-finiteTiltCoordinate h.1 i)) := by
+      · simpa [finiteTiltCoordinate] using ((continuous_fst.tendsto h.val).comp hla).neg
+      · simpa [finiteTiltCoordinate] using ((continuous_snd.tendsto h.val).comp hla).neg
+    have htiltB : Tendsto (fun n => -finiteTiltCoordinate (D (b n)).val i) atTop
+        (𝓝 (-finiteTiltCoordinate h.val i)) := by
       fin_cases i
-      · simpa [finiteTiltCoordinate] using ((continuous_fst.tendsto h.1).comp hlb).neg
-      · simpa [finiteTiltCoordinate] using ((continuous_snd.tendsto h.1).comp hlb).neg
+      · simpa [finiteTiltCoordinate] using ((continuous_fst.tendsto h.val).comp hlb).neg
+      · simpa [finiteTiltCoordinate] using ((continuous_snd.tendsto h.val).comp hlb).neg
     have hseqA : (fun n => ∫ s, X (a n) x i s ∂P) =
-        (fun n => -finiteTiltCoordinate (D (a n)).1 i) := by funext n; exact hMean (a n) x i
+        (fun n => -finiteTiltCoordinate (D (a n)).val i) := by funext n; exact hMean (a n) x i
     have hseqB : (fun n => ∫ s, X (b n) x i s ∂P) =
-        (fun n => -finiteTiltCoordinate (D (b n)).1 i) := by funext n; exact hMean (b n) x i
+        (fun n => -finiteTiltCoordinate (D (b n)).val i) := by funext n; exact hMean (b n) x i
     rw [hseqA] at hmeanA_lim
     rw [hseqB] at hmeanB_lim
     exact ⟨hMi, hPi, tendsto_nhds_unique hmeanA_lim htiltA,

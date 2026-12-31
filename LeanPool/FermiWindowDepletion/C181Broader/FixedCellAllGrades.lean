@@ -87,7 +87,7 @@ theorem fixedCell_all_positive_grade_floor_of_large {d N : ℕ}
     have lo := (Real.le_log_iff_exp_le pos).mp low
     have join := lo.trans hi
     have e : Real.exp (-C * ((m * n : ℕ) : ℝ)) = (Real.exp (-C * (n : ℝ)))^m := by
-      rw [← Real.exp_nat_mul, Nat.cast_mul]
+      rw [← Real.exp_natCast_mul, Nat.cast_mul]
       congr 1
       ring
     rw [e] at join

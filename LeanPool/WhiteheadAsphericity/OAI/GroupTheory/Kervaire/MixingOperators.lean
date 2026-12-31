@@ -76,8 +76,8 @@ open scoped Classical in
     mixingMatrix (I := I) (X : Matrix K K ℂ) * mixingMatrix (X : Matrix K K ℂ) = 1 := by
   simp only [mixingMatrix, ← blockDiagonal_mul, fromBlocks_multiply,
     zero_mul, mul_zero, add_zero, zero_add]
-  rw [show (X : Matrix K K ℂ)ᴴ * (X : Matrix K K ℂ) = 1 from X.2.1,
-    show (X : Matrix K K ℂ) * (X : Matrix K K ℂ)ᴴ = 1 from X.2.2]
+  rw [show (X : Matrix K K ℂ)ᴴ * (X : Matrix K K ℂ) = 1 from X.property.1,
+    show (X : Matrix K K ℂ) * (X : Matrix K K ℂ)ᴴ = 1 from X.property.2]
   convert (blockDiagonal_one (m := K ⊕ K) (o := I) (α := ℂ)) using 1
   ext ⟨p, i⟩ ⟨q, j⟩
   simp [blockDiagonal_apply, fromBlocks_one, Matrix.one_apply]

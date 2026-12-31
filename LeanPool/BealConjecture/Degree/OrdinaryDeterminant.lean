@@ -61,7 +61,7 @@ theorem Symmetry.act (h : C.Symmetry q S) (hw : C.Near q w)
     unfold w'
     rw [e.symm_apply_apply, ← sub_add_sub_cancel _ ((m i *ᵥ C.data n x i) r)]
     exact (L.ultra _ _).trans (max_le
-      (close_mul L.ultra (G.2 i).1 (exp_pos _).le (hw x i) _) (hg x i r))
+      (close_mul L.ultra (G.property i).1 (exp_pos _).le (hw x i) _) (hg x i r))
   have g := C.stage_gen n
   refine ⟨⟨w',ne⟩,e,(g.le_iff (g.comap e)).mp he,fun j x => ?_⟩
   rw [Lines.act, block_eq, block_eq, rep_action]
@@ -122,11 +122,11 @@ theorem Good.gain {q ε a t : ℝ}
   have b := (C.stage n).det
     (fun w : {w : Data L X I n // C.Near q w} => block s d w.val)
     (fun G : Mixers L.av S I n => fun j => rep (d j) G.val)
-    (fun G j => rep_iso L.int (fun _ => Iff.rfl) _ _ (fun i => (G.2 i).1))
-    (fun w G => sym.act w.2 s d G)
+    (fun G j => rep_iso L.int (fun _ => Iff.rfl) _ _ (fun i => (G.property i).1))
+    (fun w G => sym.act w.property s d G)
     _ (fun j => rep_span L.ultra (fun _ hx => hs hx) ha hu (d j) hp hl ht)
     (mat L g n d) ⟨_,nw⟩ h
-    (fun w => Near.val_bound w.2 hq M load hm d)
+    (fun w => Near.val_bound w.property hq M load hm d)
   simp_rw [lcd_mat] at b
   have pn : 0 < (n:ℝ) := Nat.cast_pos.mpr (NeZero.pos _)
   rw [← mul_le_mul_iff_right₀ pn, mul_add, Finset.mul_sum]

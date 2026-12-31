@@ -61,7 +61,8 @@ theorem windowInBox
     hi : ℝ),
       (∀ t ∈ Icc lo hi, ‖abCoord g (copyNominal g n c t - o)‖ ≤ ρ) →
       letI := worldMeasurableSpace π.U Λ
-      ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ u : ℝ, lo ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi →
+      ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ u : ℝ,
+        lo ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi →
         ∀ i : Fin 2, |walkPoint (copyWalk π c x) u i - ((n : ℝ) • o) i| ≤ C₁ * (n : ℝ) := by
   have hK : 0 < ‖f.a‖ + ‖f.b‖ + 2 * (1 : ℝ) := by
     have := norm_nonneg f.a
@@ -81,11 +82,11 @@ theorem windowInBox
   have hy := hbox _ ⟨hlo, hhi⟩
   have he : ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift
   -
-      (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ 1 := (hx u).trans (by linarith)
+      (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ 1 := (hx u).trans (by linarith)
   have hcoord := coord_add_le hg hy he i
-  have hsum : (copyNominal g n c ((copyWalk π c x).1.2 u) - o) +
+  have hsum : (copyNominal g n c ((copyWalk π c x).val.2 u) - o) +
       ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift -
-        (copyWalk π c x).1.2 u • copyDirection g c) =
+        (copyWalk π c x).val.2 u • copyDirection g c) =
       (1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - o := by
     simp only [copyNominal]
     abel

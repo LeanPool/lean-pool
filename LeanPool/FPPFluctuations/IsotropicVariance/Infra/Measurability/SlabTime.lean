@@ -72,8 +72,8 @@ lemma cumulativeLength_mapCurve_sub_le (f : E → E) (hf : LipschitzWith 1 f)
     (mapCurve f hf γ).cumulativeLength t - (mapCurve f hf γ).cumulativeLength s ≤
       γ.cumulativeLength t - γ.cumulativeLength s := by
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.2 zero_le_one
-  have hs' := (projIcc 0 1 zero_le_one s).2
-  have ht' := (projIcc 0 1 zero_le_one t).2
+  have hs' := (projIcc 0 1 zero_le_one s).property
+  have ht' := (projIcc 0 1 zero_le_one t).property
   have hst' : (projIcc 0 1 zero_le_one s : ℝ) ≤ projIcc 0 1 zero_le_one t :=
     monotone_projIcc zero_le_one hst
   have hγ := γ.boundedVariationOn.locallyBoundedVariationOn
@@ -106,7 +106,7 @@ lemma arcLengthMeasure_mapCurve_le (f : E → E) (hf : LipschitzWith 1 f)
           |>.continuousWithinAt }
   have hsum : γ.lengthFunction = δ.lengthFunction + H := by
     refine StieltjesFunction.ext fun t => ?_
-    rw [StieltjesFunction.add_apply]
+    rw [add_apply]
     change γ.cumulativeLength t = δ.cumulativeLength t +
       (γ.cumulativeLength t - δ.cumulativeLength t)
     ring

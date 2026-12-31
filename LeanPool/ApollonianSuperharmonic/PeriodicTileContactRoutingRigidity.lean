@@ -415,7 +415,7 @@ theorem PeriodicTileContactRoutingRigidity {ι : Type}
       obtain ⟨h, hstart, hend⟩ := D.edgeArc_homeomorph a b saved_contact
       by_contra hn
       let g : Set.Icc (0 : Real) 1 → Real × Real := fun t => h t
-      have gc : Continuous g := continuous_subtype_val.comp h.continuous
+      have gc : Continuous g := continuous_subtypeVal.comp h.continuous
       have gi : Function.Injective g := fun s t hst =>
         h.injective (Subtype.ext hst)
       have different {c d : ι} (hcd : P.plane.adjacent c d) := ContactRoutingGeometry.different ι

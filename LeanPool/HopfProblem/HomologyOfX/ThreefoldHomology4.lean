@@ -521,7 +521,7 @@ private theorem ThreefoldHomology.TopDegree.homologySixGroupedKernelEquiv_val
 private theorem ThreefoldHomology.TopDegree.triangleTopHomologyMap_identity
     (g : SpecialPeriods.TriangleGroup) :
     SingularMayerVietoris.singularHomologyMap
-        (SpecialPeriods.triangleTorusHomeomorph g : C(RealTorus₄, RealTorus₄)) 4 =
+        ((SpecialPeriods.triangleTorusHomeomorph g).toContinuousMap : C(RealTorus₄, RealTorus₄)) 4 =
       LinearMap.id := by
   change (PeriodFamily.Homology.triangleHomologyEquiv g 4).toLinearMap = _
   rw [PeriodFamily.HomologyDifference.triangleHomologyFour_identity]
@@ -536,7 +536,8 @@ private theorem ThreefoldHomology.TopDegree.boundaryMonodromy_four_identity
     none =>
     change
       SingularMayerVietoris.singularHomologyMap
-          (SpecialPeriods.CuspFamily.cuspTorusHomeomorph 1 : C(RealTorus₄, RealTorus₄)) 4 =
+          ((SpecialPeriods.CuspFamily.cuspTorusHomeomorph 1).toContinuousMap : C(RealTorus₄,
+              RealTorus₄)) 4 =
         _
     rw [← SpecialPeriods.triangleTorusHomeomorph_cusp_zpow 1]
     exact triangleTopHomologyMap_identity _
@@ -544,7 +545,7 @@ private theorem ThreefoldHomology.TopDegree.boundaryMonodromy_four_identity
     j =>
     change
       SingularMayerVietoris.singularHomologyMap
-          (Elliptic.flatTorusAffine j j.twist : C(RealTorus₄, RealTorus₄)) 4 =
+          ((Elliptic.flatTorusAffine j j.twist).toContinuousMap : C(RealTorus₄, RealTorus₄)) 4 =
         _
     rw [PeriodFamily.Boundary.flatTorusAffine_homology_triangle,
       PeriodFamily.HomologyDifference.triangleHomologyFour_identity]

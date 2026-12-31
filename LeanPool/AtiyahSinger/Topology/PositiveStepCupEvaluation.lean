@@ -35,7 +35,7 @@ variable (R : Type) [CommRing R]
 def positiveStepBoundaryClass {X : Type u} [TopologicalSpace X] (f : C(X, ℝ)) :
     relativeSingularCohomology R {x : X | f x ≠ 0} 1 :=
   let B : Set X := {x | f x ≠ 0}
-  let t : C(B, ℝ) := ⟨fun x ↦ f x.val, f.continuous.comp continuous_subtype_val⟩
+  let t : C(B, ℝ) := ⟨fun x ↦ f x.val, f.continuous.comp continuous_subtypeVal⟩
   (shortExact_singularSubspaceCochains R B).δ 0 1 rfl
     (locallyConstantSingularCohomologyClass R B
       (positiveStepLocallyConstant R t (fun x ↦ x.property)))
@@ -71,7 +71,7 @@ theorem positiveStepBoundaryClass_cup_evaluation (E : Type u) [NormedAddCommGrou
   let AB : Set B := (Subtype.val : B → X) ⁻¹' A
   let LP : Set P := (Subtype.val : P → X) ⁻¹' L
   let LU : Set U := (Subtype.val : U → X) ⁻¹' L
-  let t : C(B, ℝ) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtype_val⟩
+  let t : C(B, ℝ) := ⟨fun z ↦ z.val.1, continuous_fst.comp continuous_subtypeVal⟩
   let s := locallyConstantSingularCohomologyClass R B
     (positiveStepLocallyConstant R t (fun z ↦ z.property))
   let π : C(X, E) := ⟨Prod.snd, continuous_snd⟩
@@ -99,11 +99,11 @@ theorem positiveStepBoundaryClass_cup_evaluation (E : Type u) [NormedAddCommGrou
     · exact Or.inr hy
   have hLP := euclideanPuncturedHalfSpace_subset E (-1)
   let i : C(B, P) := ⟨fun z ↦ ⟨z.val, fun h ↦ z.property (congrArg Prod.fst h)⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let j : C(U, P) := ⟨fun z ↦ ⟨z.val, hUP z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   let iU : C(B, U) := ⟨fun z ↦ ⟨z.val, Or.inl z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   obtain ⟨b, hb, hbH⟩ := exists_positiveStep_suspension_lift R E k a
   have hb' : relativeSingularCohomologyPullback R i (A := AB) (B := LP)
       (fun _ h ↦ Or.inr h) k b =
@@ -112,7 +112,7 @@ theorem positiveStepBoundaryClass_cup_evaluation (E : Type u) [NormedAddCommGrou
       (A := AB) (B := A) (C := {y : E | y ≠ 0}) (fun _ h ↦ h) (fun _ h ↦ h) k
     have hvalue := congrArg (fun f ↦ f a) hcomp
     change relativeSingularCohomologyPullback R
-      (⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtype_val⟩ : C(B, E))
+      (⟨fun z ↦ z.val.2, continuous_snd.comp continuous_subtypeVal⟩ : C(B, E))
       (A := AB) (B := {y : E | y ≠ 0}) (fun _ h ↦ h) k a =
         relativeSingularCohomologyPullback R (ContinuousMap.subtypeVal B)
           (A := AB) (B := A) (fun _ h ↦ h) k aX at hvalue

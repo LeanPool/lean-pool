@@ -94,7 +94,7 @@ theorem corRate_small_secants_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
   intro k hk z s t hs hst ht
   obtain ⟨w, hw₁, hw₂, hwcost, hwclose⟩ := hround k hk z n hn₈
   obtain ⟨cover, hcount, hpath⟩ := hcover k hk η n hη hη' hηlog
-  let τ := μ.1 (point w) + (n.val : ℝ) ^ (3 / 5 : ℝ)
+  let τ := μ.val (point w) + (n.val : ℝ) ^ (3 / 5 : ℝ)
   obtain ⟨σ, A, hσ₁, hσ₂, hA, hmass⟩ :=
     corSavings_exists_fixed_cover n cover hcount (hpath w) (hpaths n.val (by exact_mod_cast hnN) w
       hw₁ hw₂)
@@ -103,7 +103,7 @@ theorem corRate_small_secants_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
   obtain ⟨hα, hα₁, htrial, herr, hcost, ha, hwindow, hprice⟩ := hnum σ hσ₁ hσ₂
   let α : Icc (0 : ℝ≥0) 1 := ⟨⟨αr, hα.le⟩, ⟨bot_le, by exact_mod_cast hα₁⟩⟩
   let B := C * (n.val / σ) * Real.log (C / η) + Real.log (2 * ((n.val : ℝ) + 1))
-  have hsave : 2 * H ≤ ((v : ℝ) - u) * (θ * n.val * ((α.1 : ℝ) * p) / 2) := by
+  have hsave : 2 * H ≤ ((v : ℝ) - u) * (θ * n.val * ((α.val : ℝ) * p) / 2) := by
     apply le_of_eq
     change 2 * (κ * αr * n.val) =
       ((v : ℝ) - u) * (θ * n.val * (αr * p) / 2)
@@ -121,10 +121,10 @@ theorem corRate_small_secants_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
     exact (mul_le_mul' hmass le_rfl).trans hthin
   let B' := 2 * (B + Real.log 2) + (A.card : ℝ) * αr ^ 2
   have hbase := corSavings_undo_thinning F P hP A α _ (corFreeEvent_measurable 0 w _) hprob
-  have hblock : ENNReal.ofReal (Real.exp (-B')) ≤ P (corFreeEvent 0 w (μ.1 (point w) - H)) :=
+  have hblock : ENNReal.ofReal (Real.exp (-B')) ≤ P (corFreeEvent 0 w (μ.val (point w) - H)) :=
     hbase.trans (measure_mono (corFreeEvent_mono _ _ (by dsimp only [τ]; linarith only [herr])))
-  have hbudget' : μ.1 (point w) + L + H / 2 ≤
-      (n.val : ℝ) / (corRadius k z.1 : ℝ) * μ.1 (point z.1) + H := by
+  have hbudget' : μ.val (point w) + L + H / 2 ≤
+      (n.val : ℝ) / (corRadius k z.val : ℝ) * μ.val (point z.val) + H := by
     linarith only [hwcost, hcost]
   have hrate := corSavings_rate_of_block hP μ k z n w hbudget' hblock hwclose
   have hfin : ∀ b < aMax, corRate P μ k z b < ⊤ := fun _ hb => ((hproperties k hk z).1 _ hb).2.1

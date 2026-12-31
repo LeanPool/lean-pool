@@ -80,11 +80,11 @@ variable {d : ℕ}
 private theorem vecNormSq_inverseSqrtLoad_eq (sigma : PositiveScalar) (x : Vec d) :
     vecNormSq (inverseSqrtLoad sigma x) = (sigma : ℝ)⁻¹ * vecNormSq x := by
   rw [inverseSqrtLoad, vecNormSq_smul, ← Real.sqrt_inv,
-    Real.sq_sqrt (inv_pos.2 sigma.2).le]
+    Real.sq_sqrt (inv_pos.2 sigma.property).le]
 
 private theorem vecNormSq_sqrtLoad_eq (sigma : PositiveScalar) (x : Vec d) :
     vecNormSq (sqrtLoad sigma x) = (sigma : ℝ) * vecNormSq x := by
-  rw [sqrtLoad, vecNormSq_smul, Real.sq_sqrt sigma.2.le]
+  rw [sqrtLoad, vecNormSq_smul, Real.sq_sqrt sigma.property.le]
 
 /-- **The integrand, collapsed.**  The weights `shom_{m-h}` and `shom_{m-h}^{-1}`
 cancel the two legs of the normalization `bfAhom_{m-h}^{-1/2}` in `e.Pz.def`
@@ -103,7 +103,7 @@ theorem ellipticityBudget_eq (sigma : PositiveScalar) (omega : Cutoff.ShellSeq d
         vecNormSq
           (e + cubeAverageVec R
             (neumannFluxField sigma omega lowScale highScale e' wN)) := by
-  have hne : (sigma : ℝ) ≠ 0 := ne_of_gt sigma.2
+  have hne : (sigma : ℝ) ≠ 0 := ne_of_gt sigma.property
   rw [principalPz_fst, principalPz_snd, vecNormSq_inverseSqrtLoad_eq,
     vecNormSq_sqrtLoad_eq, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hne,
     inv_mul_cancel₀ hne, one_mul, one_mul]

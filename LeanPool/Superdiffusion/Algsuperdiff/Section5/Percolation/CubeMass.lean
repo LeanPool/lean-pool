@@ -166,11 +166,11 @@ private theorem iIndepFun_centeredInflatedCubeIndicator_of_sameColor
     (hB : ∀ L z, MeasurableSet (B L z)) (s : Finset (Site d))
     (b : Fin d → ZMod 3) (hcolor : ∀ v ∈ s, centerColor v = b) :
     ProbabilityTheory.iIndepFun
-      (fun v : {v // v ∈ s} => centeredInflatedCubeIndicator P B L v.1) P := by
+      (fun v : {v // v ∈ s} => centeredInflatedCubeIndicator P B L v.val) P := by
   have hraw := iIndepFun_inflatedIndicator_of_sameColor (L := L)
     P B hsep hB s b hcolor
   have hcomp := hraw.comp
-    (g := fun i (x : ℝ) => x - P.real (inflatedBadEvent B L i.1))
+    (g := fun i (x : ℝ) => x - P.real (inflatedBadEvent B L i.val))
     (fun _ => measurable_id.sub measurable_const)
   simpa only [centeredInflatedCubeIndicator, Function.comp_apply] using! hcomp
 
@@ -221,7 +221,7 @@ theorem isBigO_gammaTwo_average_centeredInflatedCubeIndicator
   let X : Site d → Ω → ℝ := fun v => centeredInflatedCubeIndicator P B L v
   have hindep : ∀ b ∈ s.image centerColor,
       ProbabilityTheory.iIndepFun
-        (fun (i : {i // i ∈ s.filter (fun j => centerColor j = b)}) => X i.1) P := by
+        (fun (i : {i // i ∈ s.filter (fun j => centerColor j = b)}) => X i.val) P := by
     intro b hb
     have hcentered := iIndepFun_centeredInflatedCubeIndicator_of_sameColor (L := L)
       P B hsep hB (s.filter fun j => centerColor j = b) b

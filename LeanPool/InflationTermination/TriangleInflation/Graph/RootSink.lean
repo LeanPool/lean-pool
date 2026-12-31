@@ -139,10 +139,10 @@ theorem conn_restrict {S T : Finset (GObs Γ t)} {a b : GObs Γ t}
       exact ih.tail ⟨hcl c hac, hcl d (hac.tail hcd), hcd.2.2⟩
 
 theorem conn_of_sharedComponent {S : Finset (GObs Γ t)} {x y : S} (h : sharedComponent S x y) :
-    conn S x.1 y.1 := by
+    conn S x.val y.val := by
   induction h with
   | refl => exact conn_refl _ _
-  | @tail b c _ hbc ih => exact ih.tail ⟨b.2, c.2, hbc⟩
+  | @tail b c _ hbc ih => exact ih.tail ⟨b.property, c.property, hbc⟩
 
 theorem sharedComponent_of_conn {S : Finset (GObs Γ t)} {a b : GObs Γ t} (h : conn S a b) :
     ∀ (ha : a ∈ S) (hb : b ∈ S), sharedComponent S ⟨a, ha⟩ ⟨b, hb⟩ := by
@@ -371,7 +371,7 @@ theorem not_conn_of_dsep {X Y Z : Finset (GObs Γ t)} (hXY : Disjoint X Y) (hd :
 /-! ### Injectability -/
 
 theorem mem_copySet_iff {ι : Γ.Edge → Fin t} {o : GObs Γ t} :
-    o ∈ copySet ι ↔ ∀ e : Γ.inc o.1, o.2 e = ι e.1 := by
+    o ∈ copySet ι ↔ ∀ e : Γ.inc o.1, o.2 e = ι e.val := by
   constructor
   · intro h
     obtain ⟨v, -, hv⟩ := Finset.mem_image.1 h
@@ -380,8 +380,8 @@ theorem mem_copySet_iff {ι : Γ.Edge → Fin t} {o : GObs Γ t} :
     rfl
   · intro h
     refine Finset.mem_image.2 ⟨o.1, Finset.mem_univ _, ?_⟩
-    change (⟨o.1, fun e => ι e.1⟩ : GObs Γ t) = o
-    have hf : (fun e : Γ.inc o.1 => ι e.1) = o.2 := by funext e; exact (h e).symm
+    change (⟨o.1, fun e => ι e.val⟩ : GObs Γ t) = o
+    have hf : (fun e : Γ.inc o.1 => ι e.val) = o.2 := by funext e; exact (h e).symm
     rw [hf]
 
 /-- AUDIT-NOTES A1/A2: for `1 ≤ t` the working definition of injectability agrees with the
@@ -392,7 +392,7 @@ theorem gInjectable_iff_raw_of_one_le (ht : 1 ≤ t) (S : Finset (GObs Γ t)) :
   classical
   constructor
   · rintro ⟨ι, hS⟩
-    have hmem : ∀ o ∈ S, ∀ e : Γ.inc o.1, o.2 e = ι e.1 :=
+    have hmem : ∀ o ∈ S, ∀ e : Γ.inc o.1, o.2 e = ι e.val :=
       fun o ho => mem_copySet_iff.1 (hS ho)
     refine ⟨?_, ?_⟩
     · rintro ⟨v, f⟩ ho ⟨w, g⟩ hp hv
@@ -409,9 +409,9 @@ theorem gInjectable_iff_raw_of_one_le (ht : 1 ≤ t) (S : Finset (GObs Γ t)) :
       h.choose.2 ⟨e, h.choose_spec.2⟩ else ⟨0, ht⟩, ?_⟩
     intro o ho
     refine mem_copySet_iff.2 (fun e => ?_)
-    have hex : ∃ p : GObs Γ t, p ∈ S ∧ (e : Γ.Edge) ∈ Γ.inc p.1 := ⟨o, ho, e.2⟩
+    have hex : ∃ p : GObs Γ t, p ∈ S ∧ (e : Γ.Edge) ∈ Γ.inc p.1 := ⟨o, ho, e.property⟩
     rw [dite_eq_left hex]
-    exact hshare o ho _ hex.choose_spec.1 e.1 e.2 hex.choose_spec.2
+    exact hshare o ho _ hex.choose_spec.1 e.val e.property hex.choose_spec.2
 
 /-! ### Pushforward helpers -/
 
@@ -455,7 +455,7 @@ theorem pushforward_mono_of_subset {S T : Finset (GObs Γ t)} (hST : S ⊆ T)
   by_cases h : gRestrict T ω = φ
   · have h' : gRestrict S ω = subRestrict hST φ := by
       funext o
-      have := congrFun h ⟨o.1, hST o.2⟩
+      have := congrFun h ⟨o.val, hST o.property⟩
       exact this
     rw [ite_eq_left h, ite_eq_left h']
   · rw [ite_eq_right h]
@@ -468,13 +468,13 @@ theorem pushforward_mono_of_subset {S T : Finset (GObs Γ t)} (hST : S ⊆ T)
 theorem readOnBlock_self {S : Finset (GObs Γ t)} (φ : S → Bool) :
     readOnBlock S S φ = φ := by
   funext o
-  simp only [readOnBlock, dite_eq_left o.2]
+  simp only [readOnBlock, dite_eq_left o.property]
 
 theorem readOnBlock_sub {B A W : Finset (GObs Γ t)} (hBA : B ⊆ A) (hAW : A ⊆ W)
     (φ : W → Bool) :
     readOnBlock B A (subRestrict hAW φ) = readOnBlock B W φ := by
   funext o
-  have ho : o.1 ∈ A := hBA o.2
+  have ho : o.val ∈ A := hBA o.property
   simp only [readOnBlock, dite_eq_left ho, dite_eq_left (hAW ho), subRestrict]
 
 /-- Under a witness satisfying the ancestral-independence prescriptions, the marginal on a
@@ -490,15 +490,15 @@ theorem marginal_eq_aiProduct {Δ : GAssign Γ t → ℝ} {P : GTarget Γ}
     fun φ m => readOnBlock (D.block m) S φ with hΦ
   have hfac : (fun ω m => gRestrict (D.block m) ω) = fun ω => Φ (gRestrict S ω) := by
     funext ω m o
-    simp only [hΦ, readOnBlock, dite_eq_left (hbs m o.2), gRestrict]
+    simp only [hΦ, readOnBlock, dite_eq_left (hbs m o.property), gRestrict]
   have hinjΦ : Function.Injective Φ := by
     intro φ φ' h
     funext o
-    have hmem : o.1 ∈ (Finset.univ : Finset (Fin D.n)).biUnion D.block := by
-      rw [← D.cover]; exact o.2
+    have hmem : o.val ∈ (Finset.univ : Finset (Fin D.n)).biUnion D.block := by
+      rw [← D.cover]; exact o.property
     obtain ⟨m, -, hm⟩ := Finset.mem_biUnion.1 hmem
-    have := congrFun (congrFun h m) ⟨o.1, hm⟩
-    simpa only [hΦ, readOnBlock, dite_eq_left o.2] using this
+    have := congrFun (congrFun h m) ⟨o.val, hm⟩
+    simpa only [hΦ, readOnBlock, dite_eq_left o.property] using this
   funext φ
   have h1 : pushforward Δ (fun ω m => gRestrict (D.block m) ω) (Φ φ)
       = pushforward (pushforward Δ (gRestrict S)) Φ (Φ φ) := by
@@ -760,7 +760,7 @@ theorem expPrescriptions_of_ai {Δ : GAssign Γ t → ℝ} {P : GTarget Γ} (hla
 theorem readOnBlock_eq_subRestrict {B W : Finset (GObs Γ t)} (h : B ⊆ W) (φ : W → Bool) :
     readOnBlock B W φ = subRestrict h φ := by
   funext o
-  simp only [readOnBlock, dite_eq_left (h o.2), subRestrict]
+  simp only [readOnBlock, dite_eq_left (h o.property), subRestrict]
 
 /-- Transport of membership along an equality of sets. -/
 theorem castMem {S T : Finset (GObs Γ t)} (h : S = T) {p : GObs Γ t} (hp : p ∈ S) : p ∈ T := by
@@ -769,20 +769,20 @@ theorem castMem {S T : Finset (GObs Γ t)} (h : S = T) {p : GObs Γ t} (hp : p �
 /-- Expressibility transports along an equality of sets. -/
 theorem Expressible.reindex {P : GTarget Γ} {S T : Finset (GObs Γ t)} (h : S = T)
     {μ : (S → Bool) → ℝ} (hμ : Expressible t P S μ) :
-    Expressible t P T (fun ψ : T → Bool => μ (fun o : S => ψ ⟨o.1, castMem h o.2⟩)) := by
+    Expressible t P T (fun ψ : T → Bool => μ (fun o : S => ψ ⟨o.val, castMem h o.property⟩)) := by
   subst h
   exact hμ
 
 theorem pushforward_gRestrict_reindex {S T : Finset (GObs Γ t)} (h : S = T)
     (Δ : GAssign Γ t → ℝ) (ψ : T → Bool) :
-    pushforward Δ (gRestrict S) (fun o : S => ψ ⟨o.1, castMem h o.2⟩)
+    pushforward Δ (gRestrict S) (fun o : S => ψ ⟨o.val, castMem h o.property⟩)
       = pushforward Δ (gRestrict T) ψ := by
   subst h
   rfl
 
 theorem eq_of_empty_fun (a b : (∅ : Finset (GObs Γ t)) → Bool) : a = b := by
   funext o
-  exact absurd o.2 (Finset.notMem_empty _)
+  exact absurd o.property (Finset.notMem_empty _)
 
 theorem pushforward_to_empty {S : Finset (GObs Γ t)} (ν : (S → Bool) → ℝ)
     (h : (∅ : Finset (GObs Γ t)) ⊆ S) (χ : (∅ : Finset (GObs Γ t)) → Bool) :
@@ -832,15 +832,15 @@ theorem marginal_union_of_ai {Δ : GAssign Γ t → ℝ} {P : GTarget Γ} (hlaw 
     (Finset.disjoint_empty_right B) (dsep_empty_of_ai hAB)
   have hset : A ∪ B ∪ ∅ = A ∪ B := Finset.union_empty _
   have hval := congrFun (hexp _ _ hg)
-    (fun o : (A ∪ B ∪ ∅ : Finset (GObs Γ t)) => φ ⟨o.1, castMem hset o.2⟩)
+    (fun o : (A ∪ B ∪ ∅ : Finset (GObs Γ t)) => φ ⟨o.val, castMem hset o.property⟩)
   rw [pushforward_gRestrict_reindex hset Δ φ] at hval
   rw [hval]
   -- the `Z = ∅` fibre mass is the total mass of `Δ`, namely one
   have hmass : pushforward (fun ψ : ((A ∪ ∅ : Finset (GObs Γ t)) → Bool) =>
-      νA (fun o : A => ψ ⟨o.1, castMem (Finset.union_empty A).symm o.2⟩))
+      νA (fun o : A => ψ ⟨o.val, castMem (Finset.union_empty A).symm o.property⟩))
       (subRestrict (sub_mid_left A ∅))
       (subRestrict (sub_mid_union A B ∅)
-        (fun o : (A ∪ B ∪ ∅ : Finset (GObs Γ t)) => φ ⟨o.1, castMem hset o.2⟩)) = 1 := by
+        (fun o : (A ∪ B ∪ ∅ : Finset (GObs Γ t)) => φ ⟨o.val, castMem hset o.property⟩)) = 1 := by
     rw [pushforward_to_empty]
     rw [← hexp _ _ h1]
     rw [sum_pushforward']

@@ -68,10 +68,10 @@ lemma sheets_disk (h : Comp κ ψ n) (hκ : 0 < κ) :
   · obtain ⟨⟨a1, -⟩, -⟩ := hU hs
     rw [a1.2]; ext z;
     simp only [cyc, Finset.coe_image, Finset.coe_range, mem_image, mem_Iio, mem_range]
-    exact ⟨fun ⟨i, hi, he⟩ => ⟨⟨i, hi⟩, he⟩, fun ⟨i, he⟩ => ⟨i, i.2, he⟩⟩
+    exact ⟨fun ⟨i, hi, he⟩ => ⟨⟨i, hi⟩, he⟩, fun ⟨i, he⟩ => ⟨i, i.isLt, he⟩⟩
   · obtain ⟨⟨a1, -⟩, -⟩ := hU hs
     have := iter_inj a1.1 hij
-    rw [Nat.ModEq, Nat.mod_eq_of_lt i.2, Nat.mod_eq_of_lt j.2] at this
+    rw [Nat.ModEq, Nat.mod_eq_of_lt i.isLt, Nat.mod_eq_of_lt j.isLt] at this
     exact Fin.ext this
 
 /-- the cycle of multiplier `μ` over the disk, labelled, through a given point -/

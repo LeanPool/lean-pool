@@ -31,7 +31,7 @@ noncomputable def crystallineTestReductionTwist {p : ℕ} [ThePrime p]
       (crystallineComparison (p := p) (WittVector p k)).φ :=
   let τ := crystallineTestRingTwist a γ hA
   let hτ := @crystallineTestRingTwist_tmul p _ _ a γ hA
-  ⟨fun c ↦ ⟨ofHom ⟨(τ c).hom, fun _ ↦ hτ (fixed _) (map_one _)⟩⟩,
+  ⟨fun c ↦ ⟨ofHom { toRingHom := (τ c).hom, commutes' := fun _ ↦ hτ (fixed _) (map_one _) }⟩,
     by intros; ext; apply τ.naturality_apply⟩
 
 /-- Crystalline period comparison commutes with a twist fixing the base Witt vectors. -/

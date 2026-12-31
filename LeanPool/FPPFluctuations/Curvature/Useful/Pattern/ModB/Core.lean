@@ -46,7 +46,7 @@ private theorem modB_mem_highwayLow_iff {u v : Vertex 1}
 
 private theorem modB_highwayLow_index {u v : Vertex 1} (π : (latticeGraph 1).Walk u v)
     {e : Edge 1} (he : e ∈ highwayLow π) :
-    ∃ i : ℕ, 0 < i ∧ i < π.length ∧ e.1 = s(π.getVert i, π.getVert (i + 1)) := by
+    ∃ i : ℕ, 0 < i ∧ i < π.length ∧ e.val = s(π.getVert i, π.getVert (i + 1)) := by
   obtain ⟨d, hd, rfl⟩ := (modB_mem_highwayLow_iff π).mp he
   obtain ⟨j, hj, rfl⟩ := List.getElem_of_mem hd
   have hjlen : j + 1 < π.length := by
@@ -58,8 +58,8 @@ private theorem modB_highwayLow_index {u v : Vertex 1} (π : (latticeGraph 1).Wa
 
 private theorem modB_highwayLow_vertices {u v : Vertex 1} (π : (latticeGraph 1).Walk u v)
     (hπ : π.IsPath) {e : Edge 1} (he : e ∈ highwayLow π) :
-    (∀ w ∈ e.1, w ∈ π.support ∧ w ≠ u) ∧
-      ∃ w ∈ e.1, w ∈ π.support ∧ w ≠ u ∧ w ≠ v := by
+    (∀ w ∈ e.val, w ∈ π.support ∧ w ≠ u) ∧
+      ∃ w ∈ e.val, w ∈ π.support ∧ w ≠ u ∧ w ≠ v := by
   obtain ⟨i, hi₀, hilen, hiedge⟩ := modB_highwayLow_index π he
   have hnotStart (j : ℕ) (hj : 0 < j) (hjlen : j ≤ π.length) : π.getVert j ≠ u :=
     fun h => hj.ne' ((hπ.getVert_eq_start_iff hjlen).mp h)
@@ -134,7 +134,7 @@ theorem walkCost_replaceOn_highway_le (ω ξ : Config 1) (τ δ' M' : ℝ≥0)
     have eLow : e ∉ highwayLow π := by
       intro he
       obtain ⟨d, hd, hde⟩ := hlow_iff.mp he
-      have hedge : e.1 ∈ p.edges := List.mem_map.mpr ⟨d, hd, congrArg Subtype.val hde⟩
+      have hedge : e.val ∈ p.edges := List.mem_map.mpr ⟨d, hd, congrArg Subtype.val hde⟩
       have hnd := hπ.isTrail.edges_nodup
       exact (List.nodup_cons.mp hnd).1 hedge
     have eHeavy : e ∈ highwayHeavy B hB π :=
@@ -217,7 +217,7 @@ theorem eq_or_eq_of_mem_support_highway (B : Set (Vertex 1)) (hB : (edgesIn B).F
     have heLow : e ∈ highwayLow π := by
       by_contra hlo
       exact havoid d hd (Finset.mem_sdiff.mpr ⟨hB.mem_toFinset.mpr heB, hlo⟩)
-    have hbEdge : b ∈ e.1 := by
+    have hbEdge : b ∈ e.val := by
       change b ∈ d.edge
       rw [hedge]
       exact Sym2.mem_mk_right _ _

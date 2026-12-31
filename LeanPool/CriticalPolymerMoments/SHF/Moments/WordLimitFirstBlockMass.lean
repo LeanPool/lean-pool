@@ -42,7 +42,7 @@ theorem sum_free_run_total_mass {h : ℕ} (β : ℝ) (α : CollisionPair h)
     (∑ v ∈ collisionWordConfigurationEndpointSet (s + r) x,
       ∑ u ∈ collisionWordConfigurationEndpointSet s x,
         (∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) =
-      srwKernel (2 * s) (x α.1.2 - x α.1.1) *
+      srwKernel (2 * s) (x α.val.2 - x α.val.1) *
         (sigmaSq β * Renewal.renewalMass
           (fun k => sigmaSq β * Renewal.returnWeight k) r) := by
   have hin (u : LatticeConfiguration h) (hu : u ∈ collisionWordConfigurationEndpointSet s x) :

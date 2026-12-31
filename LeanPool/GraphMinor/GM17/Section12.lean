@@ -133,16 +133,16 @@ private theorem cyclicDist_end_le_of_lt {k : ℕ} (hk2 : 2 ≤ k) {i j b : Fin k
   have hk0 : 0 < k := by omega
   rcases hm with rfl | rfl
   · exact hlt.le
-  · have hi := i.2; have hj := j.2; have hb := b.2
+  · have hi := i.isLt; have hj := j.isLt; have hb := b.isLt
     rw [cyclicDist_eq_ite i j, cyclicDist_eq_ite i b] at hlt
     rw [cyclicDist_eq_ite i (cyclicSucc hk0 j), cyclicDist_eq_ite i b]
     dsimp [cyclicSucc]
-    by_cases hj1 : j.1 + 1 < k
-    · have hmod : (j.1 + 1) % k = j.1 + 1 := Nat.mod_eq_of_lt hj1
+    by_cases hj1 : j.val + 1 < k
+    · have hmod : (j.val + 1) % k = j.val + 1 := Nat.mod_eq_of_lt hj1
       simp only [hmod]
       split_ifs at hlt ⊢ <;> omega
-    · have hmod : (j.1 + 1) % k = 0 := by
-        have : j.1 + 1 = k := by omega
+    · have hmod : (j.val + 1) % k = 0 := by
+        have : j.val + 1 = k := by omega
         rw [this, Nat.mod_self]
       simp only [hmod]
       split_ifs at hlt ⊢ <;> omega
@@ -151,7 +151,7 @@ private theorem cyclicDist_three_sum_le {k : ℕ} (hk : 0 < k) {i x b y : Fin k}
     (hxb : cyclicDist i x ≤ cyclicDist i b) (hby : cyclicDist i b ≤ cyclicDist i y)
     (hx_pos : 0 < cyclicDist i x) :
     cyclicDist x b + cyclicDist b y + cyclicDist y i ≤ k := by
-  have hi := i.2; have hx := x.2; have hb := b.2; have hy := y.2
+  have hi := i.isLt; have hx := x.isLt; have hb := b.isLt; have hy := y.isLt
   rw [cyclicDist_eq_ite i x, cyclicDist_eq_ite i b] at hxb
   rw [cyclicDist_eq_ite i b, cyclicDist_eq_ite i y] at hby
   rw [cyclicDist_eq_ite i x] at hx_pos
@@ -217,17 +217,17 @@ private theorem mem_borderPlus_of_cyclicDist_lt {α : Type u} {β : Type v} {G :
   have hd_jb_le : cyclicDist i jb ≤ cyclicDist i mc := by
     rcases hmc_cases with rfl | rfl
     · exact hbc.le
-    · have hi := i.2; have hjc := jc.2; have hjb := jb.2
+    · have hi := i.isLt; have hjc := jc.isLt; have hjb := jb.isLt
       rw [cyclicDist_eq_ite i jb, cyclicDist_eq_ite i jc] at hbc
       rw [cyclicDist_eq_ite i (cyclicSucc hk0 jc)] at hd_mc_pos
       rw [cyclicDist_eq_ite i jb, cyclicDist_eq_ite i (cyclicSucc hk0 jc)]
       dsimp [cyclicSucc] at hd_mc_pos ⊢
-      by_cases hj1 : jc.1 + 1 < k
-      · have hmod : (jc.1 + 1) % k = jc.1 + 1 := Nat.mod_eq_of_lt hj1
+      by_cases hj1 : jc.val + 1 < k
+      · have hmod : (jc.val + 1) % k = jc.val + 1 := Nat.mod_eq_of_lt hj1
         simp only [hmod] at hd_mc_pos ⊢
         split_ifs at hbc hd_mc_pos ⊢ <;> omega
-      · have hmod : (jc.1 + 1) % k = 0 := by
-          have : jc.1 + 1 = k := by omega
+      · have hmod : (jc.val + 1) % k = 0 := by
+          have : jc.val + 1 = k := by omega
           rw [this, Nat.mod_self]
         simp only [hmod] at hd_mc_pos ⊢
         split_ifs at hbc hd_mc_pos ⊢ <;> omega
@@ -487,17 +487,17 @@ theorem theorem_12_1_proof
         rcases hn_range with ⟨i, rfl⟩
         have hd12 : cyclicDist i j₁ ≠ cyclicDist i j₂ := by
           intro hEq
-          have hi := i.2; have h1 := j₁.2; have h2 := j₂.2
+          have hi := i.isLt; have h1 := j₁.isLt; have h2 := j₂.isLt
           rw [cyclicDist_eq_ite i j₁, cyclicDist_eq_ite i j₂] at hEq
           apply hj12; ext; split_ifs at hEq <;> omega
         have hd13 : cyclicDist i j₁ ≠ cyclicDist i j₃ := by
           intro hEq
-          have hi := i.2; have h1 := j₁.2; have h3 := j₃.2
+          have hi := i.isLt; have h1 := j₁.isLt; have h3 := j₃.isLt
           rw [cyclicDist_eq_ite i j₁, cyclicDist_eq_ite i j₃] at hEq
           apply hj13; ext; split_ifs at hEq <;> omega
         have hd23 : cyclicDist i j₂ ≠ cyclicDist i j₃ := by
           intro hEq
-          have hi := i.2; have h2 := j₂.2; have h3 := j₃.2
+          have hi := i.isLt; have h2 := j₂.isLt; have h3 := j₃.isLt
           rw [cyclicDist_eq_ite i j₂, cyclicDist_eq_ite i j₃] at hEq
           apply hj23; ext; split_ifs at hEq <;> omega
         have hperm :
@@ -971,38 +971,39 @@ private theorem eq_last_of_mem_support_of_linkage {α : Type u} {K : SimpleGraph
 
 private theorem cyclicDist_chain {k : ℕ} {a b c : Fin k} (h : cyclicDist a b
   ≤ cyclicDist a c) : cyclicDist a b + cyclicDist b c = cyclicDist a c := by
-  have ha := a.2
-  have hb := b.2
-  have hc := c.2
+  have ha := a.isLt
+  have hb := b.isLt
+  have hc := c.isLt
   rw [cyclicDist_eq_ite a b, cyclicDist_eq_ite a c] at h
   rw [cyclicDist_eq_ite a b, cyclicDist_eq_ite b c, cyclicDist_eq_ite a c]
   split_ifs at h ⊢ <;> omega
 
 private theorem cyclicDist_add_swap {k : ℕ} {a b : Fin k} (h : a ≠ b) : cyclicDist a b + cyclicDist
   b a = k := by
-  have ha := a.2
-  have hb := b.2
-  have hne : a.1 ≠ b.1 := fun e => h (Fin.ext e)
+  have ha := a.isLt
+  have hb := b.isLt
+  have hne : a.val ≠ b.val := fun e => h (Fin.ext e)
   rw [cyclicDist_eq_ite a b, cyclicDist_eq_ite b a]
   split_ifs <;> omega
 
 private theorem cyclicDist_succ {k : ℕ} (hk : 0 < k) (a t : Fin k) (hne : cyclicSucc hk t ≠ a) :
   cyclicDist a (cyclicSucc hk t) = cyclicDist a t + 1 := by
-  have ha := a.2
-  have ht := t.2
-  have hne' : (cyclicSucc hk t).1 ≠ a.1 := fun e => hne (Fin.ext e)
-  have hs : ((cyclicSucc hk t).1 = t.1 + 1 ∧ t.1 + 1 < k) ∨ ((cyclicSucc hk t).1 = 0 ∧ t.1 + 1 = k)
+  have ha := a.isLt
+  have ht := t.isLt
+  have hne' : (cyclicSucc hk t).val ≠ a.val := fun e => hne (Fin.ext e)
+  have hs : ((cyclicSucc hk t).val = t.val + 1 ∧ t.val + 1 < k) ∨ ((cyclicSucc hk t).val = 0 ∧
+      t.val + 1 = k)
     := by
-    by_cases h : t.1 + 1 < k
+    by_cases h : t.val + 1 < k
     · exact .inl ⟨Nat.mod_eq_of_lt h, h⟩
-    · have h2 : t.1 + 1 = k := by omega
+    · have h2 : t.val + 1 = k := by omega
       refine .inr ⟨?_, h2⟩
-      change (t.1 + 1) % k = 0
+      change (t.val + 1) % k = 0
       rw [h2]
       exact Nat.mod_self k
-  have hs2 := (cyclicSucc hk t).2
+  have hs2 := (cyclicSucc hk t).isLt
   rw [cyclicDist_eq_ite a t, cyclicDist_eq_ite a (cyclicSucc hk t)]
-  generalize (cyclicSucc hk t).1 = u at *
+  generalize (cyclicSucc hk t).val = u at *
   rcases hs with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> subst h1 <;> split_ifs <;> omega
 
 /-- Cyclic-order helper for Claim (1) in the proof of (12.3) (page 199): the two vertices `w₁`, `w₂`
@@ -1075,12 +1076,12 @@ private theorem borderPlus_nonempty_of_two_ends_in_other_cell
     := fun {a b} ha hb hab e => by
     have h1 := cyclicDist_add_swap ha.symm
     have h2 := cyclicDist_add_swap hb.symm
-    have h3 : a.1 ≠ b.1 := fun e' => hab (Fin.ext e')
-    have ha' : a.1 ≠ j₀.1 := fun e' => ha (Fin.ext e')
-    have hb' : b.1 ≠ j₀.1 := fun e' => hb (Fin.ext e')
-    have h4 := a.2
-    have h5 := b.2
-    have h6 := j₀.2
+    have h3 : a.val ≠ b.val := fun e' => hab (Fin.ext e')
+    have ha' : a.val ≠ j₀.val := fun e' => ha (Fin.ext e')
+    have hb' : b.val ≠ j₀.val := fun e' => hb (Fin.ext e')
+    have h4 := a.isLt
+    have h5 := b.isLt
+    have h6 := j₀.isLt
     rw [cyclicDist_eq_ite j₀ a, cyclicDist_eq_ite j₀ b] at e
     split_ifs at e <;> omega
   have hp_i : 1 < cyclicDist j₀ i := by

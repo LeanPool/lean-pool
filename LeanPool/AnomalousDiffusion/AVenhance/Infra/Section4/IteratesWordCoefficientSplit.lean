@@ -28,7 +28,7 @@ theorem iterateSpatialWord_const (c : ℝ) (w : List (Fin 2)) :
     simp only [iterateSpatialWord, ih, List.cons_ne_nil, ↓reduceIte]
     funext x
     unfold spaceGrad
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
 
 /-- A spatial constant matrix has no lower-order Leibniz flux. -/
 theorem iterateLowerWordFlux_constant

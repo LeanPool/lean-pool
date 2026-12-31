@@ -76,7 +76,7 @@ theorem trunc_regPlan_nth {ν : Measure (ℕ × RingSpace d β)} (hν : CycGood 
 theorem regenSigma_le_iff {ν : Measure (ℕ × RingSpace d β)} (t : ℝ≥0) (k : ℕ) :
     ElboimSly.regenSigma (slices ν) k ≤ (t : ℝ≥0∞) ↔
       k ≤ ElboimSly.regenCount (slices ν) (t : ℝ) := by
-  have := le_regenCount_iff (slices ν) t.2 k
+  have := le_regenCount_iff (slices ν) t.val_nonneg k
   simpa using this.symm
 
 end ElboimSly.Cyclic

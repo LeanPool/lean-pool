@@ -59,16 +59,16 @@ private theorem field_projection_nndist_le {S : Type*}
     (E : ℕ → Finset (S × S))
     (hE : ∀ n x, x ∈ v (n + 1) → (x, parent n x) ∈ E n)
     (g : S → ℝ) (n : ℕ) (x : S) (hx : x ∈ v n) :
-    nndist (g x) (g (fieldProjection parent n x)) ≤
-      ∑ i ∈ Finset.range n, (E i).sup (fun e => nndist (g e.1) (g e.2)) := by
+    nnDist (g x) (g (fieldProjection parent n x)) ≤
+      ∑ i ∈ Finset.range n, (E i).sup (fun e => nnDist (g e.1) (g e.2)) := by
   induction n generalizing x with
   | zero => simp [fieldProjection]
   | succ n ih =>
       rw [fieldProjection, Finset.sum_range_succ]
-      have hstep : nndist (g x) (g (parent n x)) ≤
-          (E n).sup (fun e => nndist (g e.1) (g e.2)) :=
-        Finset.le_sup (f := fun e => nndist (g e.1) (g e.2)) (hE n x hx)
-      exact (nndist_triangle _ (g (parent n x)) _).trans
+      have hstep : nnDist (g x) (g (parent n x)) ≤
+          (E n).sup (fun e => nnDist (g e.1) (g e.2)) :=
+        Finset.le_sup (f := fun e => nnDist (g e.1) (g e.2)) (hE n x hx)
+      exact (nnDist_triangle _ (g (parent n x)) _).trans
         (by rw [add_comm]; exact add_le_add (ih _ (hparent n x)) hstep)
 
 /-- Internal dyadic nets with one parent edge per finer net point. -/
@@ -84,8 +84,8 @@ theorem exists_fieldDyadicProjections {K : Type*} [MetricSpace K] (s : Finset K)
         ((E n).card : ℝ) ≤ C₀ * (δ * (1 / 2 : ℝ) ^ (n + 2)) ^ (-Q) ∧
         ∀ e ∈ E n, dist e.1 e.2 ≤ δ * (1 / 2 : ℝ) ^ n) ∧
       ∀ (g : s → ℝ) (x : s),
-        nndist (g x) (g (π x)) ≤
-          ∑ n ∈ Finset.range N, (E n).sup (fun e => nndist (g e.1) (g e.2)) := by
+        nnDist (g x) (g (π x)) ≤
+          ∑ n ∈ Finset.range N, (E n).sup (fun e => nnDist (g e.1) (g e.2)) := by
   classical
   let radius (n : ℕ) := δ * (1 / 2 : ℝ) ^ n
   have hpos (n : ℕ) : 0 < radius n := mul_pos hδ (pow_pos (by norm_num) _)

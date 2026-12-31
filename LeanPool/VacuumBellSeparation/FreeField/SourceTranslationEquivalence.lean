@@ -29,9 +29,9 @@ variable {m : ℝ} (hm : 0 < m) (a : EuclideanSpace ℝ (Fin 3))
 
 /-- Translated source test. -/
 noncomputable def translatedSourceTest (x : SourceTestSpace hm U) : SourceTestSpace hm W :=
-  ⟨timeZeroTranslate a x.1,
-    spatialTestTranslate_support_subset hUW x.1.1 x.2.1,
-    spatialTestTranslate_support_subset hUW x.1.2 x.2.2⟩
+  ⟨timeZeroTranslate a x.val,
+    spatialTestTranslate_support_subset hUW x.val.1 x.property.1,
+    spatialTestTranslate_support_subset hUW x.val.2 x.property.2⟩
 
 include hUW in
 theorem sourceTranslation_forward_range (z : SourceHilbert hm U) :
@@ -64,7 +64,7 @@ theorem sourceSpatialTranslation_coe (x : SourceTestSpace hm U) :
   apply (sourceEmbedding hm W).injective
   rw [sourceSpatialTranslation, sourceEmbedding_unitaryRangeEquiv, sourceEmbedding_coe,
     sourceEmbedding_coe]
-  exact (timeZeroL2_translate hm a x.1).symm
+  exact (timeZeroL2_translate hm a x.val).symm
 
 theorem complexSourceSpatialTranslation_ofReal (z : SourceHilbert hm U) :
     complexSourceSpatialTranslation hm a hUW hWU (ofReal z) =

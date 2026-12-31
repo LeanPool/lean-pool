@@ -39,8 +39,8 @@ attribute [local simp] star_eq_conjTranspose levi_mul_iAdelic levi_mul_kAdelic l
 /-- For a in GL_p(𝔸) and x the point of the space `hypSpace` of p hyperbolic planes, some g₁ in
 the adelic unitary group has matrix x⁻¹ diag(a*⁻¹, a) x, and Δ(g₁)υ(det a) is a nonnegative
 real number. -/
-lemma exists_hyp_levi_multiplier_nonneg : ∃ g₁ : G E (hypSigns p), 0 ≤ weilMultiplier g₁ * υ.1
-  a.det ∧ g₁.mat = (hypSpace E p).x⁻¹.1 * fromBlocks a⁻¹.1ᴴ 0 0 a.1 * (hypSpace E p).x := by
+lemma exists_hyp_levi_multiplier_nonneg : ∃ g₁ : G E (hypSigns p), 0 ≤ weilMultiplier g₁ * υ.val
+  a.det ∧ g₁.mat = (hypSpace E p).x⁻¹.val * fromBlocks a⁻¹.valᴴ 0 0 a.val * (hypSpace E p).x := by
   refine ⟨(hypSpace ..).toRatCoords.symm ⟨blockGL (star a⁻¹, a), by simp [U]⟩, ?_, ?m⟩
   · erw [upsilon_eq_prod_mul_of_v_eq (a.map (.snd ..)).det (by simp [a.map_det]), mul_mul_mul_comm,
       ← prod_mul_distrib]
@@ -55,7 +55,7 @@ lemma exists_hyp_levi_multiplier_nonneg : ∃ g₁ : G E (hypSigns p), 0 ≤ wei
       simp [fromBlocks_smul, ← smul_add, ← det_mul, field, div_nonneg,
         conjTranspose_map (evalInf w) (by tauto),
         (PosSemidef.one.add (posSemidef_conjTranspose_mul_self _)).det_nonneg]
-    · simp only [MulEquiv.toEquiv_eq_coe, star_inv, MulEquiv.coe_toEquiv_symm,
+    · simp only [MulEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe, star_inv, MulEquiv.coe_toEquiv_symm,
         Subgroup.subtype_apply, U.conj_symm_apply_coe, map_mul, map_inv]
       rw [glMultiplier_mul_of_mem _ (inv_mem ?hx) ?hx, glMultiplier_fromBlocks _ _ (.refl _),
         glMultiplier_star_inv_mul]
@@ -107,7 +107,7 @@ lemma zeroTerm_omega_levi f : D.zeroTerm (V.ω (D.levi (a, g₀)) f) =
     V.dataInner_omega g u u ▸ hC .., left_ne_zero_of_mul_eq_one
     (conj_delta_mul_weilRep_vacElem adelicAction (k⁻¹ * g * k)), volume_map_mulVec_adele (star a) ▸
     (integral_map (by fun_prop) ((cont (adelicHeis E 1)).norm.pow 4).aestronglyMeasurable).symm
-  simp [by simpa [↓ω_ϱ, ↓mulVec_mulVec] using fun x ↦ hc (V.ϱ (D.lAdelic *ᵥ a.1ᴴ *ᵥ x) u), u, g,
+  simp [by simpa [↓ω_ϱ, ↓mulVec_mulVec] using fun x ↦ hc (V.ϱ (D.lAdelic *ᵥ a.valᴴ *ᵥ x) u), u, g,
     ↓dataInner_omega, dataInner_omega_left, *, chiAdelic] at *
   ring_nf at *; simp [mul_assoc, *] at *; norm_cast at *
   simp [*, field, mul_conj] at *
@@ -120,7 +120,7 @@ ev(ω(g)f) = υ(det a)⁻¹ |det a|^{1/2} ω(g₀) ev(f) for all f.
 Known result: Schrödinger and mixed models of the Weil representation; action of parabolic
 subgroups. -/
 lemma zeroTerm_omega (hi : D.iCoord * (g.mat * D.iAdelic) = g₀.mat) {a} (hk : D.ActsOnFrame g a) d
-  (h : a.det = d.1) f : D.zeroTerm (V.ω g f) = (chiAdelic d)⁻¹ • V₀.ω g₀ (D.zeroTerm f) := by
+  (h : a.det = d.val) f : D.zeroTerm (V.ω g f) = (chiAdelic d)⁻¹ • V₀.ω g₀ (D.zeroTerm f) := by
   obtain ⟨c, b, t, _, rfl, rfl, e⟩ := D.exists_eq_radicalElt_mul_levi hk
   choose d _ using (D.exists_zeroTerm_omega_eq_smul 1 (by simp) 1 <| D.radicalElt_mul_kAdelic c ·)
   obtain ⟨⟨⟩, ⟨⟩, _, _, e⟩ := t.det.ext h, ext_mat (hi ▸ e), D.exists_levi_mul_radicalElt_eq c b

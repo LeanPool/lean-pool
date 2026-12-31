@@ -47,7 +47,7 @@ theorem finite_lattice_translates (c x : ℂ) (R : ℝ) :
       (by exact DiscreteTopology.isDiscrete) isBounded_closedBall (isClosed_lattice Γ)
   refine (hfin.preimage (f := fun γ : Γ => (γ : ℂ)) (Subtype.val_injective.injOn)).subset ?_
   intro γ hγ
-  refine ⟨?_, γ.2⟩
+  refine ⟨?_, γ.property⟩
   rw [mem_closedBall, dist_eq_norm]
   have : (γ : ℂ) - (c - x) = (γ : ℂ) + x - c := by ring
   rw [this]; exact hγ
@@ -150,7 +150,7 @@ theorem integral_periodize_mul [IsZLattice ℝ Γ] {f F : ℂ → ℝ}
     unfold periodize
     rw [← tsum_mul_right]
     refine tsum_congr fun γ => ?_
-    rw [add_comm (γ : ℂ) x, hper γ γ.2 x]
+    rw [add_comm (γ : ℂ) x, hper γ γ.property x]
   simp_rw [h]
   rw [integral_torusDomain_tsum Γ hint]
 
@@ -166,7 +166,7 @@ theorem integrableOn_periodize_mul [IsZLattice ℝ Γ] {f F : ℂ → ℝ}
     unfold periodize
     rw [← tsum_mul_right]
     refine tsum_congr fun γ => ?_
-    rw [add_comm (γ : ℂ) x, hper γ γ.2 x]
+    rw [add_comm (γ : ℂ) x, hper γ γ.property x]
   have hmp : ∀ γ : Γ, MeasurePreserving (fun x : ℂ => (γ : ℂ) + x) volume volume := fun γ =>
     measurePreserving_add_left volume (γ : ℂ)
   refine ⟨(hfc.aestronglyMeasurable.mul hFm).mono_measure Measure.restrict_le_self, ?_⟩

@@ -86,7 +86,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith_confine
   · rw [hα']
     beta_reduce
     rw [dite_eq_left hx, FunSpace.compProj_apply]
-    apply hasDerivWithinAt_picard_Icc t₀.2 hf.continuousOn_uncurry
+    apply hasDerivWithinAt_picard_Icc t₀.property hf.continuousOn_uncurry
       (α x hx |>.continuous_compProj.continuousOn)
       (fun _ ht' ↦ α x hx |>.compProj_mem_closedBall hf.mul_max_le)
       x ht |>.congr_of_mem _ ht

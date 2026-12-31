@@ -87,7 +87,7 @@ private theorem finsum_pairLift_squareBound {X : Set E} (hX : PolytopeSet X)
       3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
         ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-          pairLift squareCost squareCost_neg π.1 := by
+          pairLift squareCost squareCost_neg π.val := by
   have : Finite (AntipodalPairs X 5) := by
     have := hX.finite_face
     exact Quotient.finite _
@@ -97,7 +97,7 @@ private theorem finsum_pairLift_squareBound {X : Set E} (hX : PolytopeSet X)
       (if pairLift vertexSurplus vertexSurplus_neg π = 0 then 3 else 0) +
         if 2 ≤ pairCharge π then pairLift squareCost squareCost_neg π else 0 := by
     refine Quotient.ind fun G ↦ ?_
-    have hG := G.2
+    have hG := G.property
     have hFp : PolytopeSet ((G : Face X) : Set E) := (G : Face X).isFaceOf.polytopeSet hX
     simp only [pairCharge_eq_pairLift, pairLift_mk, squareBound]
     by_cases hv : vertexSurplus ((G : Face X) : Set E) = 0
@@ -126,7 +126,7 @@ private theorem ridge_square_eq_of_le {X : Set E} (hX : PolytopeSet X) (hfull : 
     (hle : 3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
           ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-            pairLift squareCost squareCost_neg π.1 ≤
+            pairLift squareCost squareCost_neg π.val ≤
         ∑ᶠ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π -
           (Nat.card (AntipodalPairs X 5) : ℤ) +
           ∑ᶠ π : AntipodalPairs X 5, pairLift toricG2 toricG2_neg π)
@@ -162,7 +162,7 @@ private theorem ridge_square_eq_of_le {X : Set E} (hX : PolytopeSet X) (hfull : 
     squareBound ((F : Face X) : Set E) -
       (facetSurplus ((F : Face X) : Set E) - 1 + toricG2 ((F : Face X) : Set E))
   have ht : ∀ F : {F : Face X // F.rank = 5}, η[((F : Face X) : Set E)] ≤ t F := fun F ↦ by
-    have := hc.ridge_square_local hX hfull h5 h16 h60 hA hpyr hκ F.2
+    have := hc.ridge_square_local hX hfull h5 h16 h60 hA hpyr hκ F.property
     simp only [t, squareBound]
     linarith
   have hnn : ∀ F : {F : Face X // F.rank = 5}, 0 ≤ t F := fun F ↦
@@ -398,7 +398,7 @@ theorem CentralAt.ridge_square_price {X : Set E} (hX : PolytopeSet X) (hfull : F
         3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
           ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-            pairLift squareCost squareCost_neg π.1 ∧
+            pairLift squareCost squareCost_neg π.val ∧
       ((∃ F : Face X, IsFullFacet F) → fv X 2 < 60 →
         ∑ᶠ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π -
             (Nat.card (AntipodalPairs X 5) : ℤ) +
@@ -406,7 +406,7 @@ theorem CentralAt.ridge_square_price {X : Set E} (hX : PolytopeSet X) (hfull : F
           3 * (Nat.card {π : AntipodalPairs X 5 //
               pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
             ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-              pairLift squareCost squareCost_neg π.1) := by
+              pairLift squareCost squareCost_neg π.val) := by
   have hb := hc.ridge_square_price_bipyramids hX hfull h5 h16 h60 hA hpyr hκ
   have hη0 : (0 : ℤ) ≤ ∑ᶠ F : {F : Face X // F.rank = 5}, η[((F : Face X) : Set E)] :=
     finsum_nonneg fun _ ↦ Int.natCast_nonneg _
@@ -431,7 +431,7 @@ theorem CentralAt.ridge_square_price_of_fv_five_le_sixteen {X : Set E} (hX : Pol
         3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
           ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-            pairLift squareCost squareCost_neg π.1 ∧
+            pairLift squareCost squareCost_neg π.val ∧
       ((∃ F : Face X, IsFullFacet F) → fv X 2 < 60 →
         ∑ᶠ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π -
             (Nat.card (AntipodalPairs X 5) : ℤ) +
@@ -439,7 +439,7 @@ theorem CentralAt.ridge_square_price_of_fv_five_le_sixteen {X : Set E} (hX : Pol
           3 * (Nat.card {π : AntipodalPairs X 5 //
               pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
             ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-              pairLift squareCost squareCost_neg π.1) :=
+              pairLift squareCost squareCost_neg π.val) :=
   hc.ridge_square_price hX hfull h5 h16 (by omega) h60 hA hpyr fun F hF ↦
     lt_of_lt_of_le (by norm_num) (hc.three_le_squareCost_of_isFullFacet hX hfull h5 h16 hm
       (by omega) hF (hA F hF) (hpyr F hF))
@@ -459,7 +459,7 @@ theorem CentralAt.ridge_square_price_of_fv_five_le_eighteen {X : Set E} (hX : Po
         3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
           ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-            pairLift squareCost squareCost_neg π.1 ∧
+            pairLift squareCost squareCost_neg π.val ∧
       ((∃ F : Face X, IsFullFacet F) → fv X 2 < 60 →
         ∑ᶠ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π -
             (Nat.card (AntipodalPairs X 5) : ℤ) +
@@ -467,7 +467,7 @@ theorem CentralAt.ridge_square_price_of_fv_five_le_eighteen {X : Set E} (hX : Po
           3 * (Nat.card {π : AntipodalPairs X 5 //
               pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
             ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-              pairLift squareCost squareCost_neg π.1) :=
+              pairLift squareCost squareCost_neg π.val) :=
   hc.ridge_square_price hX hfull h5 h16 (by omega) h60 hA hpyr fun F hF ↦
     lt_of_lt_of_le (by norm_num) (hc.three_le_squareCost_of_isFullFacet_of_fv_five_le_eighteen
       hX hfull h5 h16 h18 (by omega) hA hpyr hF)

@@ -92,12 +92,9 @@ theorem ext_neumann {n : ℕ} (B : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) (h
   have hu' : (u : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) = ContinuousLinearMap.id ℂ _ + B := by
     rw [hu]; simp [sub_neg_eq_add]; rfl
   let A : (Fin n → ℂ) ≃L[ℂ] (Fin n → ℂ) :=
-    ContinuousLinearEquiv.equivOfInverse (u : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))
+    ContinuousLinearEquiv.ofContinuousLinearMap (u : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))
       ((u⁻¹ : ((Fin n → ℂ) →L[ℂ] (Fin n → ℂ))ˣ) : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))
-      (fun v => by
-        rw [← mul_apply_eq_comp, u.inv_mul]; rfl)
-      (fun v => by
-        rw [← mul_apply_eq_comp, u.mul_inv]; rfl)
+      u.mul_inv u.inv_mul
   have hA : (A : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)) = ContinuousLinearMap.id ℂ _ + B := hu'
   refine ⟨A, hA, ?_⟩
   refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) fun w => ?_

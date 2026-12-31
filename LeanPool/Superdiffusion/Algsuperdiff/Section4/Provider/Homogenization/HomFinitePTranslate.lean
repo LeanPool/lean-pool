@@ -228,7 +228,7 @@ private theorem pairwise_disjoint_openCubeSet_maximal (V : Set (Vec d)) :
       openCubeSet (Q : TriadicCube d)) := by
   intro Q R hne
   refine Disjoint.mono (openCubeSet_subset_cubeSet _) (openCubeSet_subset_cubeSet _) ?_
-  exact disjoint_cubeSet_of_maximalCubeIn Q.2 R.2 fun h => hne (Subtype.ext h)
+  exact disjoint_cubeSet_of_maximalCubeIn Q.property R.property fun h => hne (Subtype.ext h)
 
 /-- The maximal cubes' open realizations cover the off-grid cube up to the
 countable union of the cubes' boundaries, hence up to a null set. -/
@@ -259,7 +259,7 @@ private theorem offGridCube_ae_eq_iUnion (w : Vec d) (P : TriadicCube d) :
     refine Set.eq_empty_of_forall_notMem ?_
     rintro x ⟨hxU, hxV⟩
     obtain ⟨Q, hxQ⟩ := Set.mem_iUnion.1 hxU
-    exact hxV (Q.2.1 (openCubeSet_subset_cubeSet _ hxQ))
+    exact hxV (Q.property.1 (openCubeSet_subset_cubeSet _ hxQ))
   rw [hsub]
   simp
 
@@ -325,7 +325,7 @@ theorem abs_setIntegral_offGridCube_le (w : Vec d) (P : TriadicCube d) {s' A : �
     rw [setIntegral_openCubeSet_eq (Q : TriadicCube d) f, abs_mul,
       abs_of_nonneg (cubeVolume_pos (Q : TriadicCube d)).le]
     have hstep := mul_le_mul_of_nonneg_left
-      (hgrid (Q : TriadicCube d) (scale_le_of_maximalCubeIn_offGridCube Q.2))
+      (hgrid (Q : TriadicCube d) (scale_le_of_maximalCubeIn_offGridCube Q.property))
       (cubeVolume_pos (Q : TriadicCube d)).le
     refine hstep.trans (le_of_eq ?_)
     have hpow : (3 : ℝ) ^ (-(s' * (((Q : TriadicCube d).scale : ℤ) : ℝ))) =
@@ -351,7 +351,7 @@ theorem abs_setIntegral_offGridCube_le (w : Vec d) (P : TriadicCube d) {s' A : �
         MaximalCubeIn V R := by
       intro R hR
       obtain ⟨Q, _, rfl⟩ := Finset.mem_image.mp hR
-      exact Q.2
+      exact Q.property
     have hinj : Set.InjOn (fun Q : maximalCubes V => (Q : TriadicCube d))
         (u : Set (maximalCubes V)) := fun _ _ _ _ h => Subtype.ext h
     have hpack : (∑ Q ∈ u, cubeVolume (Q : TriadicCube d) *

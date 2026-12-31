@@ -135,7 +135,7 @@ theorem cubeFamilyAverage_integral_sq_stripCellPotentialDatum_le_of_majorant
       4 * ((Annealed.sigmaBar M n : ℝ))⁻¹ ^ (2 : ℕ) *
         ∫ omega, G omega ∂(cutoffSampleLaw M).toMeasure := by
   classical
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hjle : (K : ℤ) - (j : ℤ) ≤ (K : ℤ) := by omega
   have hconst : (0 : ℝ) ≤ 4 * ((Annealed.sigmaBar M n : ℝ))⁻¹ ^ (2 : ℕ) := by positivity
   have hmem8 : ∀ omega : CutoffSample d,
@@ -241,7 +241,7 @@ theorem cubeFamilyAverage_integral_sq_stripCellFluxDatum_le_of_majorant
       4 * ((Annealed.sigmaBar M n : ℝ)) ^ (2 : ℕ) *
         ∫ omega, G omega ∂(cutoffSampleLaw M).toMeasure := by
   classical
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hjle : (K : ℤ) - (j : ℤ) ≤ (K : ℤ) := by omega
   have hconst : (0 : ℝ) ≤ 4 * ((Annealed.sigmaBar M n : ℝ)) ^ (2 : ℕ) := by positivity
   have hmem8 : ∀ omega : CutoffSample d,
@@ -386,7 +386,7 @@ theorem closureStripRemainder_of_majorant (d : ℕ) [NeZero d] (hd : 2 ≤ d)
   intro M n h e e'
   obtain ⟨B, hB0, hmajK⟩ := hmaj M n h e e'
   have hgamma : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hnu : (0 : ℝ) < M.nu := M.nu_pos
   have hdpos : 0 < d := lt_of_lt_of_le (by norm_num) hd
   have hdR : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hdpos

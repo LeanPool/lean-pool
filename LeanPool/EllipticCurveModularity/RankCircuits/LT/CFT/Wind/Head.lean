@@ -41,12 +41,12 @@ lemma runs_none {S : Parcel} : none ∈ runs S := trivial
 open scoped Classical in
 /-- The product of the local unit groups `(B K r)ˣ` over the rows in `runs S`. -/
 abbrev Trunk (S : Parcel) (K : Type) [Field K] [NumberField K] :=
-  (r : runs S) → (B K r.1)ˣ
+  (r : runs S) → (B K r.val)ˣ
 
 open scoped Classical in
 /-- The projection of an idele to its components at the rows in `runs S`. -/
 @[expose] def trunk (S : Parcel) : Ide K →* Trunk S K :=
-  MonoidHom.pi (fun r => Ade.getU r.1)
+  MonoidHom.pi (fun r => Ade.getU r.val)
 
 open scoped Classical in
 /-- Tending to one in the rows runs S (including infinity). -/

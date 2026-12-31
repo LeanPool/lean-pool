@@ -53,14 +53,16 @@ theorem portionExcess_ge {μ : PlaneNorm} (f : FlatFace μ) (n : ℕ+) (ω : Con
       ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
               (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤
                 C₁ * (n : ℝ))},
-            ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2
+            ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+                (metricGraphPassageTime ω xy.val.1 xy.val.2
               : ℝ)) := by
   refine (ENNReal.ofReal_le_ofReal (neg_forwardExcess_le f n ω p huu')).trans ?_
   exact le_iSup
     (fun xy : {xy : MetricGraphPoint × MetricGraphPoint //
         (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧
           (∀ i : Fin 2, |xy.2.val i - a i| ≤ C₁ * (n : ℝ))} =>
-      ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2 : ℝ)))
+      ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+          (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ)))
     ⟨(Roads.walkPointGraph p u, Roads.walkPointGraph p u'), hu, hu'⟩
 
 end AhlbergHoffman.Strict.Improvement

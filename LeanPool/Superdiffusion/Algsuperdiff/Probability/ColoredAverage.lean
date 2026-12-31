@@ -159,7 +159,7 @@ theorem isBigO_gammaSigma_average_colored
     (hσ₀ : 0 < σ) (hσ₂ : σ ≤ 2) (hK : 0 < K)
     (h_indep : ∀ b ∈ s.image c,
       ProbabilityTheory.iIndepFun
-        (fun (i : {i // i ∈ s.filter (fun j => c j = b)}) => X i.1) P)
+        (fun (i : {i // i ∈ s.filter (fun j => c j = b)}) => X i.val) P)
     (h_meas : ∀ i ∈ s, Measurable (X i))
     (hX : ∀ i ∈ s, IsBigO P (gammaSigma σ) (X i) K)
     (h_mean : ∀ i ∈ s, ∫ ω, X i ω ∂P = 0)
@@ -183,13 +183,13 @@ theorem isBigO_gammaSigma_average_colored
         (Finset.attach_nonempty_iff).mpr ⟨i₀, Finset.mem_filter.mpr ⟨hi₀, hci₀⟩⟩
       have hsum :=
         isBigO_gammaSigma_finset_sum_of_iIndepFun_of_isBigO_of_integral_eq_zero
-          (μ := P) (X := fun i : {i // i ∈ s.filter (fun j => c j = b)} => X i.1)
+          (μ := P) (X := fun i : {i // i ∈ s.filter (fun j => c j = b)} => X i.val)
           (s := (s.filter (fun j => c j = b)).attach) (σ := σ) (K := K)
           (h_indep b hb)
-          (fun i => h_meas i.1 (Finset.mem_of_mem_filter i.1 i.2))
+          (fun i => h_meas i.val (Finset.mem_of_mem_filter i.val i.property))
           hne hσ₀ hσ₂ hK
-          (fun i _ => hX i.1 (Finset.mem_of_mem_filter i.1 i.2))
-          (fun i _ => h_mean i.1 (Finset.mem_of_mem_filter i.1 i.2))
+          (fun i _ => hX i.val (Finset.mem_of_mem_filter i.val i.property))
+          (fun i _ => h_mean i.val (Finset.mem_of_mem_filter i.val i.property))
       have hfun :
           (fun ω => ∑ x ∈ (s.filter (fun j => c j = b)).attach, X (↑x) ω)
             = (fun ω => ∑ i ∈ s.filter (fun j => c j = b), X i ω) := by

@@ -68,7 +68,7 @@ theorem le_integral_inf'_skeletonFamily
       (integrable_finsetSum _ (fun e _ => hE e))
       (measurable_inf'_edgeSum _ _).aestronglyMeasurable (Filter.Eventually.of_forall fun ω => ?_)
     have h0 : 0 ≤ (skeletonFamily v q K).inf' ⟨F₀, hF₀⟩ (fun F => ∑ e ∈ F, (ω e : ℝ)) :=
-      Finset.le_inf' _ _ (fun F _ => Finset.sum_nonneg (fun e _ => (ω e).2))
+      Finset.le_inf' _ _ (fun F _ => Finset.sum_nonneg (fun e _ => (ω e).val_nonneg))
     rw [Real.norm_of_nonneg h0]
     exact Finset.inf'_le (fun F => ∑ e ∈ F, (ω e : ℝ)) hF₀
   calc ∑ i ∈ Finset.range q, meanTime P (v (i + 1) - v i)

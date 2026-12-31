@@ -46,8 +46,7 @@ theorem encodePolynomial_decodePolynomial (ψ : Core V) :
     by_cases hkn : k = n
     · subst k
       simp [decodePolynomial, encodePolynomial_apply, ket, normFactor_nonzero]
-    · have hnk : n ≠ k := Ne.symm hkn
-      simp [decodePolynomial, encodePolynomial_apply, ket, hkn, hnk]
+    · simp [decodePolynomial, encodePolynomial_apply, ket, hkn]
   exact LinearMap.congr_fun heq ψ
 
 theorem encodePolynomial_injective : Function.Injective (encodePolynomial (V := V)) := by
@@ -116,7 +115,7 @@ theorem finiteOccupationHamiltonian_domain (G : SimpleGraph (Option V)) (J U : �
     rw [map_sum]
     ext n
     change (∑ m ∈ hψ.toFinset, sectorEmbed m (sectorRepr ψ m)) n = ψ n
-    simp only [lp.coeFn_sum, Finset.sum_apply]
+    simp only [FunLike.coe_sum, Finset.sum_apply]
     rw [Finset.sum_eq_single (total n)]
     · let ns : Sector V (total n) := ⟨n, rfl⟩
       change sectorEmbed (total n) (sectorRepr ψ (total n)) ns.val = ψ ns.val
@@ -127,7 +126,7 @@ theorem finiteOccupationHamiltonian_domain (G : SimpleGraph (Option V)) (J U : �
       have hmzero : sectorRepr ψ (total n) = 0 := by
         by_contra hm
         exact hn (hψ.mem_toFinset.mpr hm)
-      simp only [hmzero, map_zero, lp.coeFn_zero, Pi.zero_apply]
+      simp only [hmzero, map_zero, FunLike.coe_zero, Pi.zero_apply]
   · rintro ⟨φ, rfl⟩
     exact finite_support_sectorRepr_embedCore φ
 
@@ -157,7 +156,7 @@ theorem occupationCoreAction_sectorCore (G : SimpleGraph (Option V)) (J U : ℝ)
     occupationCoreAction G J U (sectorCore m x) =
       sectorEmbed m (blockOperator m G J U x) := by
   apply sectorRepr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext k
   change sectorRepr (occupationHamiltonian G J U (coreDomainMap G J U (sectorCore m x))) k = _
   rw [occupationHamiltonian_sector_action]

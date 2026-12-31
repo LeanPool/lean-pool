@@ -129,7 +129,7 @@ lemma cell_mellin (J : FI K) {s : ℝ} (hs : 0 < s) :
   rw [integral_const_mul, integral_fintype_prod_volume_eq_prod
     (f := fun (_ : InfinitePlace K) x ↦ exp (2*a*x - r*(exp x)^2))]
   rw [Finset.prod_const, Finset.card_univ, log_integral ha hr, mul_div_assoc, mul_pow,
-    ← exp_nat_mul, ← mul_assoc, ← exp_add, infFactor, mul_right_comm (exp (C K * s)),
+    ← exp_natCast_mul, ← mul_assoc, ← exp_add, infFactor, mul_right_comm (exp (C K * s)),
     ← exp_add]
   congr 2
   rw [← copies, copies_eq]

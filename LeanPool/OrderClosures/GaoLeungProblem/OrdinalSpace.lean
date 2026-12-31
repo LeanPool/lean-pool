@@ -30,32 +30,32 @@ noncomputable abbrev GaoIndex (ξ : Ordinal.{u}) := Set.Iic (Ordinal.omega0 ^ ξ
 `thm:solid-iterations`. -/
 def GaoCompactSpace (ξ : Ordinal.{u}) :=
   {x : GaoIndex ξ → Bool |
-    ∀ a b : GaoIndex ξ, cnfExtensionLT a.1 b.1 → x a ≤ x b}
+    ∀ a b : GaoIndex ξ, cnfExtensionLT a.val b.val → x a ≤ x b}
 
 /-- Coordinate projection `π_ζ` on the Gao compact space. -/
 noncomputable def ordinalProjection (ξ : Ordinal.{u}) (ζ : GaoIndex ξ) :
     C(GaoCompactSpace ξ, ℝ) where
-  toFun := fun x ↦ if x.1 ζ then 1 else 0
+  toFun := fun x ↦ if x.val ζ then 1 else 0
   continuous_toFun := by
     exact (continuous_of_discreteTopology :
       Continuous (fun b : Bool ↦ if b then (1 : ℝ) else 0)).comp
-        ((continuous_apply ζ).comp continuous_subtype_val)
+        ((continuous_apply ζ).comp continuous_subtypeVal)
 
 /-- Extracts finitely many Cantor-cube coordinates controlling a continuous
 real map; used to prove the incomparable-projection infimum formula. -/
 theorem continuousMap_exists_finite_coordinates
     {I : Type u} {K : Set (I → Bool)} (f : C(K, ℝ)) (x : K)
     {V : Set ℝ} (hV : IsOpen V) (hxV : f x ∈ V) :
-    ∃ F : Finset I, ∀ y : K, (∀ i ∈ F, y.1 i = x.1 i) → f y ∈ V := by
+    ∃ F : Finset I, ∀ y : K, (∀ i ∈ F, y.val i = x.val i) → f y ∈ V := by
   have hopen : IsOpen (f ⁻¹' V) := hV.preimage f.continuous
   rcases isOpen_induced_iff.mp hopen with ⟨W, hW, hWeq⟩
-  have hxW : x.1 ∈ W := by
+  have hxW : x.val ∈ W := by
     have : x ∈ f ⁻¹' V := hxV
     rw [← hWeq] at this
     exact this
-  rcases isOpen_pi_iff.mp hW x.1 hxW with ⟨F, v, hv, hvW⟩
+  rcases isOpen_pi_iff.mp hW x.val hxW with ⟨F, v, hv, hvW⟩
   refine ⟨F, fun y hy ↦ ?_⟩
-  have hyv : y.1 ∈ (F : Set I).pi v := by
+  have hyv : y.val ∈ (F : Set I).pi v := by
     intro i hi
     rw [hy i (Finset.mem_coe.mp hi)]
     exact (hv i (Finset.mem_coe.mp hi)).2
@@ -71,7 +71,7 @@ noncomputable def leastCNFExponent (ζ : Ordinal.{u}) : Ordinal.{u} :=
 
 /-- The index set `Z_β` from Claim 3. -/
 def GaoStageIndices (ξ β : Ordinal.{u}) : Set (GaoIndex ξ) :=
-  {ζ | ζ.1 ≤ Ordinal.omega0 ^ ξ ∧ leastCNFExponent ζ.1 < β}
+  {ζ | ζ.val ≤ Ordinal.omega0 ^ ξ ∧ leastCNFExponent ζ.val < β}
 
 /-- The solid set `S_β` from Claim 3. -/
 def GaoStageSet (ξ β : Ordinal.{u}) : Set C(GaoCompactSpace ξ, ℝ) :=
@@ -88,7 +88,7 @@ theorem isSolid_gaoStageSet (ξ β : Ordinal.{u}) :
 /-- Claim 1 in the proof of Theorem `thm:solid-iterations`. -/
 theorem ordinalProjection_incomparable_iInf
     (ξ : Ordinal.{u}) (Z : Set (GaoIndex ξ)) (hZ : Z.Infinite)
-    (hinc : Z.Pairwise fun ζ ζ' ↦ ¬ cnfExtensionLE ζ.1 ζ'.1) :
+    (hinc : Z.Pairwise fun ζ ζ' ↦ ¬ cnfExtensionLE ζ.val ζ'.val) :
     IsGLB (ordinalProjection ξ '' Z) 0 := by
   classical
   constructor
@@ -101,7 +101,7 @@ theorem ordinalProjection_incomparable_iInf
     obtain ⟨F, hF⟩ := continuousMap_exists_finite_coordinates f x
       isOpen_Ioi hfxpos
     let bad : Set (GaoIndex ξ) := ⋃ i ∈ (F : Set (GaoIndex ξ)),
-      {ζ | ζ ∈ Z ∧ x.1 i = true ∧ cnfExtensionLE i.1 ζ.1}
+      {ζ | ζ ∈ Z ∧ x.val i = true ∧ cnfExtensionLE i.val ζ.val}
     have hbad : bad.Finite := by
       apply F.finite_toSet.biUnion
       intro i _
@@ -119,47 +119,47 @@ theorem ordinalProjection_incomparable_iInf
       · have : i = ζ' := Subtype.ext hiζ'
         subst i
         exact (hinc hζ'Z hζZ (Ne.symm hne)) (Or.inr hiζ)
-      · rcases lt_trichotomy ζ.1 ζ'.1 with hlt | heq | hgt
+      · rcases lt_trichotomy ζ.val ζ'.val with hlt | heq | hgt
         · exact hnot (Or.inr
-            ((cnfExtensionLT_linear_above i.1 hiζ hiζ').mpr hlt))
+            ((cnfExtensionLT_linear_above i.val hiζ hiζ').mpr hlt))
         · exact hne (Subtype.ext heq)
         · exact (hinc hζ'Z hζZ (Ne.symm hne))
-            (Or.inr ((cnfExtensionLT_linear_above i.1 hiζ' hiζ).mpr hgt))
+            (Or.inr ((cnfExtensionLT_linear_above i.val hiζ' hiζ).mpr hgt))
     obtain ⟨ζ, hζZ, hζbad⟩ := hZ.exists_notMem_finite hbad
     let y : GaoIndex ξ → Bool := fun a ↦
-      if cnfExtensionLE a.1 ζ.1 then false else x.1 a
+      if cnfExtensionLE a.val ζ.val then false else x.val a
     have hy_mono : ∀ a b : GaoIndex ξ,
-        cnfExtensionLT a.1 b.1 → y a ≤ y b := by
+        cnfExtensionLT a.val b.val → y a ≤ y b := by
       intro a b hab
       dsimp [y]
-      by_cases ha : cnfExtensionLE a.1 ζ.1
+      by_cases ha : cnfExtensionLE a.val ζ.val
       · rw [ite_eq_left ha]
         exact Bool.false_le _
       · rw [ite_eq_right ha]
-        by_cases hb : cnfExtensionLE b.1 ζ.1
+        by_cases hb : cnfExtensionLE b.val ζ.val
         · exact (ha (cnfExtensionLE_partialOrder_and_subrelation.1.trans
-            a.1 b.1 ζ.1 (Or.inr hab) hb)).elim
+            a.val b.val ζ.val (Or.inr hab) hb)).elim
         · rw [ite_eq_right hb]
-          exact x.2 a b hab
+          exact x.property a b hab
     let yK : GaoCompactSpace ξ := ⟨y, hy_mono⟩
-    have hyF : ∀ i ∈ F, yK.1 i = x.1 i := by
+    have hyF : ∀ i ∈ F, yK.val i = x.val i := by
       intro i hi
       dsimp [yK, y]
-      by_cases hxi : x.1 i = true
+      by_cases hxi : x.val i = true
       · rw [ite_eq_right]
         intro hiζ
         apply hζbad
         simp only [bad, Set.mem_iUnion]
         exact ⟨i, Finset.mem_coe.mpr hi, hζZ, hxi, hiζ⟩
-      · have hxi' : x.1 i = false := Bool.eq_false_of_not_eq_true hxi
-        by_cases hiζ : cnfExtensionLE i.1 ζ.1
+      · have hxi' : x.val i = false := Bool.eq_false_of_not_eq_true hxi
+        by_cases hiζ : cnfExtensionLE i.val ζ.val
         · rw [ite_eq_left hiζ, hxi']
         · rw [ite_eq_right hiζ, hxi']
     have hfy : 0 < f yK := hF yK hyF
     have hfζ := hf ⟨ζ, hζZ, rfl⟩ yK
-    have hyζ : yK.1 ζ = false := by
+    have hyζ : yK.val ζ = false := by
       dsimp [yK, y]
-      rw [ite_eq_left (show cnfExtensionLE ζ.1 ζ.1 from Or.inl rfl)]
+      rw [ite_eq_left (show cnfExtensionLE ζ.val ζ.val from Or.inl rfl)]
     simp only [ordinalProjection, hyζ, Bool.false_eq_true, ↓reduceIte] at hfζ
     exact not_lt_of_ge hfζ hfy
 
@@ -167,28 +167,28 @@ theorem ordinalProjection_incomparable_iInf
 used in all dominator and strict-stage arguments. -/
 theorem ordinalProjection_le_iff
     (ξ : Ordinal.{u}) (a b : GaoIndex ξ) :
-    ordinalProjection ξ a ≤ ordinalProjection ξ b ↔ cnfExtensionLE a.1 b.1 := by
+    ordinalProjection ξ a ≤ ordinalProjection ξ b ↔ cnfExtensionLE a.val b.val := by
   classical
   constructor
   · intro hab
     by_contra hrel
     let x : GaoIndex ξ → Bool := fun c ↦
-      if cnfExtensionLE a.1 c.1 then true else false
+      if cnfExtensionLE a.val c.val then true else false
     have hxmono : ∀ c d : GaoIndex ξ,
-        cnfExtensionLT c.1 d.1 → x c ≤ x d := by
+        cnfExtensionLT c.val d.val → x c ≤ x d := by
       intro c d hcd
       dsimp [x]
-      by_cases hac : cnfExtensionLE a.1 c.1
+      by_cases hac : cnfExtensionLE a.val c.val
       · rw [ite_eq_left hac, ite_eq_left]
         exact cnfExtensionLE_partialOrder_and_subrelation.1.trans
-          a.1 c.1 d.1 hac (Or.inr hcd)
+          a.val c.val d.val hac (Or.inr hcd)
       · rw [ite_eq_right hac]
         exact Bool.false_le _
     let xK : GaoCompactSpace ξ := ⟨x, hxmono⟩
     have habx := hab xK
-    have hxa : xK.1 a = true := by
+    have hxa : xK.val a = true := by
       simp [xK, x, cnfExtensionLE]
-    have hxb : xK.1 b = false := by
+    have hxb : xK.val b = false := by
       simp [xK, x, hrel]
     simp only [ordinalProjection, hxa, hxb, Bool.false_eq_true, ↓reduceIte] at habx
     norm_num at habx
@@ -198,10 +198,10 @@ theorem ordinalProjection_le_iff
       subst b
       exact le_rfl
     · dsimp [ordinalProjection]
-      by_cases hxa : x.1 a = true
-      · have hxb : x.1 b = true := by
-          have hx := Bool.le_iff_imp.mp (x.2 a b hab)
-          have hx' : True → x.1 b = true := by
+      by_cases hxa : x.val a = true
+      · have hxb : x.val b = true := by
+          have hx := Bool.le_iff_imp.mp (x.property a b hab)
+          have hx' : True → x.val b = true := by
             simpa only [hxa, Bool.true_eq] using hx
           exact hx' trivial
         simp only [hxa, hxb, ite_true]
@@ -428,33 +428,33 @@ theorem CNFListLT.eq_dropLast_of_length_eq
 private theorem exists_chain_CNF_prefix
     (ξ : Ordinal.{u}) (Z : Set (GaoIndex ξ)) (ζ : GaoIndex ξ)
     (hchain : ∀ ⦃η⦄, η ∈ Z → ∀ ⦃η'⦄, η' ∈ Z →
-      cnfExtensionLE η.1 η'.1 ∨ cnfExtensionLE η'.1 η.1)
-    (habove : ∃ η : GaoIndex ξ, η ∈ Z ∧ ζ.1 < η.1) :
-    ∃ η₀ ∈ Z, ζ.1 < η₀.1 ∧ ∃ pre : List (Ordinal.{u} × Ordinal.{u}),
-      ∀ η ∈ Z, η₀.1 ≤ η.1 → ∃ δ d,
-        Ordinal.CNF Ordinal.omega0 η.1 = pre ++ [(δ, d)] := by
+      cnfExtensionLE η.val η'.val ∨ cnfExtensionLE η'.val η.val)
+    (habove : ∃ η : GaoIndex ξ, η ∈ Z ∧ ζ.val < η.val) :
+    ∃ η₀ ∈ Z, ζ.val < η₀.val ∧ ∃ pre : List (Ordinal.{u} × Ordinal.{u}),
+      ∀ η ∈ Z, η₀.val ≤ η.val → ∃ δ d,
+        Ordinal.CNF Ordinal.omega0 η.val = pre ++ [(δ, d)] := by
   classical
-  let U : GaoIndex ξ → Prop := fun η ↦ η ∈ Z ∧ ζ.1 < η.1
+  let U : GaoIndex ξ → Prop := fun η ↦ η ∈ Z ∧ ζ.val < η.val
   have hU : ∃ η, U η := habove
   obtain ⟨η₀, hη₀U, hη₀min⟩ := exists_minimalFor_of_wellFoundedLT U
-    (fun η : GaoIndex ξ ↦ (Ordinal.CNF Ordinal.omega0 η.1).length) hU
+    (fun η : GaoIndex ξ ↦ (Ordinal.CNF Ordinal.omega0 η.val).length) hU
   have hη₀Z : η₀ ∈ Z := hη₀U.1
-  let V : Set (GaoIndex ξ) := {η | η ∈ Z ∧ η₀.1 ≤ η.1}
+  let V : Set (GaoIndex ξ) := {η | η ∈ Z ∧ η₀.val ≤ η.val}
   have hη₀V : η₀ ∈ V := ⟨hη₀Z, le_rfl⟩
-  have hrelV : ∀ η ∈ V, cnfExtensionLE η₀.1 η.1 := by
+  have hrelV : ∀ η ∈ V, cnfExtensionLE η₀.val η.val := by
     intro η hηV
     rcases hchain hη₀Z hηV.1 with h | h
     · exact h
     · exact Or.inl (le_antisymm hηV.2
         (cnfExtensionLE_partialOrder_and_subrelation.2 h))
   have hlenV : ∀ η ∈ V,
-      (Ordinal.CNF Ordinal.omega0 η.1).length =
-        (Ordinal.CNF Ordinal.omega0 η₀.1).length := by
+      (Ordinal.CNF Ordinal.omega0 η.val).length =
+        (Ordinal.CNF Ordinal.omega0 η₀.val).length := by
     intro η hηV
     rcases hrelV η hηV with heq | hlt
     · rw [heq]
-    · have hle : (Ordinal.CNF Ordinal.omega0 η.1).length ≤
-          (Ordinal.CNF Ordinal.omega0 η₀.1).length := by
+    · have hle : (Ordinal.CNF Ordinal.omega0 η.val).length ≤
+          (Ordinal.CNF Ordinal.omega0 η₀.val).length := by
         rcases cnfExtensionLT_iff_CNFListLT.mp hlt with
           ⟨pre, tail, x, y, hη₀cnf, hηcnf, _⟩
         rw [hη₀cnf, hηcnf]
@@ -462,21 +462,21 @@ private theorem exists_chain_CNF_prefix
         omega
       exact le_antisymm hle
         (hη₀min ⟨hηV.1, hη₀U.2.trans_le hηV.2⟩ hle)
-  let pre := (Ordinal.CNF Ordinal.omega0 η₀.1).dropLast
-  have hη₀ne : Ordinal.CNF Ordinal.omega0 η₀.1 ≠ [] := by
-    have hη₀pos : 0 < η₀.1 :=
-      (zero_le : (0 : Ordinal) ≤ ζ.1).trans_lt hη₀U.2
+  let pre := (Ordinal.CNF Ordinal.omega0 η₀.val).dropLast
+  have hη₀ne : Ordinal.CNF Ordinal.omega0 η₀.val ≠ [] := by
+    have hη₀pos : 0 < η₀.val :=
+      (zero_le : (0 : Ordinal) ≤ ζ.val).trans_lt hη₀U.2
     intro h
-    have hfold := Ordinal.CNF.foldr Ordinal.omega0 η₀.1
+    have hfold := Ordinal.CNF.foldr Ordinal.omega0 η₀.val
     rw [h] at hfold
     exact hη₀pos.ne' hfold.symm
   have hcnfV : ∀ η ∈ V, ∃ δ d,
-      Ordinal.CNF Ordinal.omega0 η.1 = pre ++ [(δ, d)] := by
+      Ordinal.CNF Ordinal.omega0 η.val = pre ++ [(δ, d)] := by
     intro η hηV
     rcases hrelV η hηV with heq | hlt
     · have hsub : η₀ = η := Subtype.ext heq
       subst η
-      let p := (Ordinal.CNF Ordinal.omega0 η₀.1).getLast hη₀ne
+      let p := (Ordinal.CNF Ordinal.omega0 η₀.val).getLast hη₀ne
       refine ⟨p.1, p.2, ?_⟩
       simpa only [pre, p] using (List.dropLast_append_getLast hη₀ne).symm
     · obtain ⟨x, y, _, hηcnf, _⟩ :=
@@ -517,15 +517,15 @@ can be recovered by addition. -/
 private theorem chain_subtraction_isLUB
     {ξ : Ordinal.{u}} {Z : Set (GaoIndex ξ)} {α η₀ : GaoIndex ξ} (ρ : Ordinal.{u})
     (hchain : ∀ ⦃η⦄, η ∈ Z → ∀ ⦃η'⦄, η' ∈ Z →
-      cnfExtensionLE η.1 η'.1 ∨ cnfExtensionLE η'.1 η.1)
-    (hsup : IsLUB ((fun η : GaoIndex ξ ↦ η.1) '' Z) α.1) (hη₀Z : η₀ ∈ Z)
-    (hrecover : ∀ η ∈ Z, η₀.1 ≤ η.1 → ρ + (η.1 - ρ) = η.1) :
-    IsLUB ((fun η : GaoIndex ξ ↦ η.1 - ρ) '' {η | η ∈ Z ∧ η₀.1 ≤ η.1})
-      (α.1 - ρ) := by
+      cnfExtensionLE η.val η'.val ∨ cnfExtensionLE η'.val η.val)
+    (hsup : IsLUB ((fun η : GaoIndex ξ ↦ η.val) '' Z) α.val) (hη₀Z : η₀ ∈ Z)
+    (hrecover : ∀ η ∈ Z, η₀.val ≤ η.val → ρ + (η.val - ρ) = η.val) :
+    IsLUB ((fun η : GaoIndex ξ ↦ η.val - ρ) '' {η | η ∈ Z ∧ η₀.val ≤ η.val})
+      (α.val - ρ) := by
   have hρaddη₀ := hrecover η₀ hη₀Z le_rfl
-  have hρleη₀ : ρ ≤ η₀.1 := hρaddη₀ ▸ le_self_add
+  have hρleη₀ : ρ ≤ η₀.val := hρaddη₀ ▸ le_self_add
   have hρleα := hρleη₀.trans (hsup.1 ⟨η₀, hη₀Z, rfl⟩)
-  have hρadda : ρ + (α.1 - ρ) = α.1 := Ordinal.add_sub_cancel_of_le hρleα
+  have hρadda : ρ + (α.val - ρ) = α.val := Ordinal.add_sub_cancel_of_le hρleα
   constructor
   · rintro _ ⟨η, hηV, rfl⟩
     rw [Ordinal.sub_le, hρadda]
@@ -536,12 +536,12 @@ private theorem chain_subtraction_isLUB
     rintro _ ⟨η, hηZ, rfl⟩
     rcases hchain hηZ hη₀Z with hηη₀ | hη₀η
     · calc
-        η.1 ≤ η₀.1 := cnfExtensionLE_partialOrder_and_subrelation.2 hηη₀
-        _ = ρ + (η₀.1 - ρ) := hρaddη₀.symm
+        η.val ≤ η₀.val := cnfExtensionLE_partialOrder_and_subrelation.2 hηη₀
+        _ = ρ + (η₀.val - ρ) := hρaddη₀.symm
         _ ≤ ρ + b := add_le_add_right (hb ⟨η₀, ⟨hη₀Z, le_rfl⟩, rfl⟩) ρ
     · have hle := cnfExtensionLE_partialOrder_and_subrelation.2 hη₀η
       calc
-        η.1 = ρ + (η.1 - ρ) := (hrecover η hηZ hle).symm
+        η.val = ρ + (η.val - ρ) := (hrecover η hηZ hle).symm
         _ ≤ ρ + b := add_le_add_right (hb ⟨η, ⟨hηZ, hle⟩, rfl⟩) ρ
 
 /-- Proves that the ordinary supremum of a nonempty extension chain remains
@@ -549,9 +549,9 @@ above every member in `cnfExtensionLE`; used by `ordinalProjection_chain_iSup`. 
 theorem cnfExtensionLE_chain_lub
     (ξ : Ordinal.{u}) (Z : Set (GaoIndex ξ)) (α : GaoIndex ξ)
     (hchain : ∀ ⦃ζ⦄, ζ ∈ Z → ∀ ⦃ζ'⦄, ζ' ∈ Z →
-      cnfExtensionLE ζ.1 ζ'.1 ∨ cnfExtensionLE ζ'.1 ζ.1)
-    (hsup : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z) α.1) :
-    ∀ ζ ∈ Z, cnfExtensionLE ζ.1 α.1 := by
+      cnfExtensionLE ζ.val ζ'.val ∨ cnfExtensionLE ζ'.val ζ.val)
+    (hsup : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z) α.val) :
+    ∀ ζ ∈ Z, cnfExtensionLE ζ.val α.val := by
   classical
   intro ζ hζZ
   by_cases hαZ : α ∈ Z
@@ -560,25 +560,25 @@ theorem cnfExtensionLE_chain_lub
     · exact Or.inl (le_antisymm
         (hsup.1 ⟨ζ, hζZ, rfl⟩)
         (cnfExtensionLE_partialOrder_and_subrelation.2 hαζ))
-  have hζαle : ζ.1 ≤ α.1 := hsup.1 ⟨ζ, hζZ, rfl⟩
-  have hζα : ζ.1 < α.1 := hζαle.lt_of_ne fun h ↦ by
+  have hζαle : ζ.val ≤ α.val := hsup.1 ⟨ζ, hζZ, rfl⟩
+  have hζα : ζ.val < α.val := hζαle.lt_of_ne fun h ↦ by
     have hsub : ζ = α := Subtype.ext h
     exact hαZ (hsub ▸ hζZ)
-  let U : GaoIndex ξ → Prop := fun η ↦ η ∈ Z ∧ ζ.1 < η.1
+  let U : GaoIndex ξ → Prop := fun η ↦ η ∈ Z ∧ ζ.val < η.val
   have hU : ∃ η, U η := by
     by_contra h
-    have hαζle : α.1 ≤ ζ.1 := hsup.2 (by
+    have hαζle : α.val ≤ ζ.val := hsup.2 (by
       rintro _ ⟨η, hηZ, rfl⟩
       exact le_of_not_gt fun hζη ↦ h ⟨η, hηZ, hζη⟩)
     exact (not_le_of_gt hζα) hαζle
   obtain ⟨η₀, hη₀Z, hζη₀_lt, pre, hcommon⟩ :=
     exists_chain_CNF_prefix ξ Z ζ hchain hU
-  let V : Set (GaoIndex ξ) := {η | η ∈ Z ∧ η₀.1 ≤ η.1}
+  let V : Set (GaoIndex ξ) := {η | η ∈ Z ∧ η₀.val ≤ η.val}
   have hη₀V : η₀ ∈ V := ⟨hη₀Z, le_rfl⟩
   have hcnfV : ∀ η ∈ V, ∃ δ d,
-      Ordinal.CNF Ordinal.omega0 η.1 = pre ++ [(δ, d)] :=
+      Ordinal.CNF Ordinal.omega0 η.val = pre ++ [(δ, d)] :=
     fun η hηV => hcommon η hηV.1 hηV.2
-  have hζη₀ : cnfExtensionLT ζ.1 η₀.1 := by
+  have hζη₀ : cnfExtensionLT ζ.val η₀.val := by
     rcases hchain hζZ hη₀Z with h | h
     · rcases h with heq | hlt
       · exact (hζη₀_lt.ne' heq.symm).elim
@@ -587,29 +587,29 @@ theorem cnfExtensionLE_chain_lub
         (cnfExtensionLE_partialOrder_and_subrelation.2 h)).elim
   let ρ : Ordinal.{u} := cnfValue pre
   have residual_of_common : ∀ (η : GaoIndex ξ) (γ d : Ordinal.{u}),
-      Ordinal.CNF Ordinal.omega0 η.1 = pre ++ [(γ, d)] →
-      Ordinal.CNF Ordinal.omega0 (η.1 - ρ) = [(γ, d)] ∧
-        ρ + (η.1 - ρ) = η.1 := by
+      Ordinal.CNF Ordinal.omega0 η.val = pre ++ [(γ, d)] →
+      Ordinal.CNF Ordinal.omega0 (η.val - ρ) = [(γ, d)] ∧
+        ρ + (η.val - ρ) = η.val := by
     intro η δ d hηcnf
     exact cnf_residual_of_common_prefix pre δ d hηcnf
   let Q : Set (Ordinal.{u}) :=
-    (fun η : GaoIndex ξ ↦ η.1 - ρ) '' V
-  have hQne : Q.Nonempty := ⟨η₀.1 - ρ, ⟨η₀, hη₀V, rfl⟩⟩
+    (fun η : GaoIndex ξ ↦ η.val - ρ) '' V
+  have hQne : Q.Nonempty := ⟨η₀.val - ρ, ⟨η₀, hη₀V, rfl⟩⟩
   have hsingleQ : ∀ q ∈ Q, ∃ γ d,
       Ordinal.CNF Ordinal.omega0 q = [(γ, d)] := by
     rintro q ⟨η, hηV, rfl⟩
     obtain ⟨γ, d, hηcnf⟩ := hcnfV η hηV
     exact ⟨γ, d, (residual_of_common η γ d hηcnf).1⟩
   obtain ⟨β, c, hη₀cnf⟩ := hcnfV η₀ hη₀V
-  have hq₀cnf : Ordinal.CNF Ordinal.omega0 (η₀.1 - ρ) = [(β, c)] :=
+  have hq₀cnf : Ordinal.CNF Ordinal.omega0 (η₀.val - ρ) = [(β, c)] :=
     (residual_of_common η₀ β c hη₀cnf).1
-  have hρaddη₀ : ρ + (η₀.1 - ρ) = η₀.1 :=
+  have hρaddη₀ : ρ + (η₀.val - ρ) = η₀.val :=
     (residual_of_common η₀ β c hη₀cnf).2
-  have hρleη₀ : ρ ≤ η₀.1 := hρaddη₀ ▸ le_self_add
-  have hη₀αle : η₀.1 ≤ α.1 := hsup.1 ⟨η₀, hη₀Z, rfl⟩
-  have hρleα : ρ ≤ α.1 := hρleη₀.trans hη₀αle
-  let a : Ordinal.{u} := α.1 - ρ
-  have hρadda : ρ + a = α.1 := Ordinal.add_sub_cancel_of_le hρleα
+  have hρleη₀ : ρ ≤ η₀.val := hρaddη₀ ▸ le_self_add
+  have hη₀αle : η₀.val ≤ α.val := hsup.1 ⟨η₀, hη₀Z, rfl⟩
+  have hρleα : ρ ≤ α.val := hρleη₀.trans hη₀αle
+  let a : Ordinal.{u} := α.val - ρ
+  have hρadda : ρ + a = α.val := Ordinal.add_sub_cancel_of_le hρleα
   have hlubQ : IsLUB Q a := by
     apply chain_subtraction_isLUB ρ hchain hsup hη₀Z
     intro η hηZ hle
@@ -619,12 +619,12 @@ theorem cnfExtensionLE_chain_lub
     rintro ⟨η, hηV, hηsub⟩
     obtain ⟨γ', d', hηcnf⟩ := hcnfV η hηV
     have hρaddη := (residual_of_common η γ' d' hηcnf).2
-    change η.1 - ρ = a at hηsub
-    have hηα : η.1 = α.1 := by
+    change η.val - ρ = a at hηsub
+    have hηα : η.val = α.val := by
       calc
-        η.1 = ρ + (η.1 - ρ) := hρaddη.symm
+        η.val = ρ + (η.val - ρ) := hρaddη.symm
         _ = ρ + a := by rw [hηsub]
-        _ = α.1 := hρadda
+        _ = α.val := hρadda
     have hsub : η = α := Subtype.ext hηα
     exact hαZ (hsub ▸ hηV.1)
   obtain ⟨γ, d, hacnf⟩ :=
@@ -633,7 +633,7 @@ theorem cnfExtensionLE_chain_lub
     Q a hsingleQ hlubQ haQ ⟨η₀, hη₀V, rfl⟩ hq₀cnf hacnf
   obtain ⟨hq₀eq, _, _, hlogq₀⟩ := cnf_singleton_spec hq₀cnf
   obtain ⟨haeq, hdpos, _, _⟩ := cnf_singleton_spec hacnf
-  have hq₀a : (η₀.1 - ρ) + a = a := by
+  have hq₀a : (η₀.val - ρ) + a = a := by
     apply Ordinal.add_of_omega0_opow_le
     · apply (Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 ?_).2
       · simpa only [hlogq₀] using hβγ
@@ -642,17 +642,17 @@ theorem cnfExtensionLE_chain_lub
           (ne_of_gt (cnf_singleton_spec hq₀cnf).2.1)
     · rw [haeq]
       exact Ordinal.le_mul_left _ hdpos
-  have hη₀adda : η₀.1 + a = α.1 := by
+  have hη₀adda : η₀.val + a = α.val := by
     calc
-      η₀.1 + a = (ρ + (η₀.1 - ρ)) + a := by rw [hρaddη₀]
-      _ = ρ + ((η₀.1 - ρ) + a) := add_assoc _ _ _
+      η₀.val + a = (ρ + (η₀.val - ρ)) + a := by rw [hρaddη₀]
+      _ = ρ + ((η₀.val - ρ) + a) := add_assoc _ _ _
       _ = ρ + a := by rw [hq₀a]
-      _ = α.1 := hρadda
-  have hη₀α : cnfExtensionLT η₀.1 α.1 := by
+      _ = α.val := hρadda
+  have hη₀α : cnfExtensionLT η₀.val α.val := by
     rw [← hη₀adda]
     exact cnfExtensionLT_add_singleton_of_last hη₀cnf hacnf hβγ.le
   exact cnfExtensionLE_partialOrder_and_subrelation.1.trans
-    ζ.1 η₀.1 α.1 (Or.inr hζη₀) (Or.inr hη₀α)
+    ζ.val η₀.val α.val (Or.inr hζη₀) (Or.inr hη₀α)
 
 /-- Controls the least CNF exponent of a chain supremum; used to keep the
 supremum projection inside the required Gao stage. -/
@@ -660,40 +660,40 @@ theorem leastCNFExponent_chain_lub_le
     (ξ γ : Ordinal.{u}) (Z : Set (GaoIndex ξ)) (α : GaoIndex ξ)
     (hne : Z.Nonempty)
     (hchain : ∀ ⦃ζ⦄, ζ ∈ Z → ∀ ⦃ζ'⦄, ζ' ∈ Z →
-      cnfExtensionLE ζ.1 ζ'.1 ∨ cnfExtensionLE ζ'.1 ζ.1)
-    (hsup : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z) α.1)
-    (hleast : ∀ ζ ∈ Z, leastCNFExponent ζ.1 < γ) :
-    leastCNFExponent α.1 ≤ γ := by
+      cnfExtensionLE ζ.val ζ'.val ∨ cnfExtensionLE ζ'.val ζ.val)
+    (hsup : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z) α.val)
+    (hleast : ∀ ζ ∈ Z, leastCNFExponent ζ.val < γ) :
+    leastCNFExponent α.val ≤ γ := by
   classical
   by_cases hαZ : α ∈ Z
   · exact (hleast α hαZ).le
   obtain ⟨ζ, hζZ⟩ := hne
-  have hζα : ζ.1 < α.1 := (hsup.1 ⟨ζ, hζZ, rfl⟩).lt_of_ne fun h ↦ by
+  have hζα : ζ.val < α.val := (hsup.1 ⟨ζ, hζZ, rfl⟩).lt_of_ne fun h ↦ by
     have hsub : ζ = α := Subtype.ext h
     exact hαZ (hsub ▸ hζZ)
-  let U : GaoIndex ξ → Prop := fun η ↦ η ∈ Z ∧ ζ.1 < η.1
+  let U : GaoIndex ξ → Prop := fun η ↦ η ∈ Z ∧ ζ.val < η.val
   have hU : ∃ η, U η := by
     by_contra h
-    have hαζ : α.1 ≤ ζ.1 := hsup.2 (by
+    have hαζ : α.val ≤ ζ.val := hsup.2 (by
       rintro _ ⟨η, hηZ, rfl⟩
       exact le_of_not_gt fun hζη ↦ h ⟨η, hηZ, hζη⟩)
     exact (not_le_of_gt hζα) hαζ
   obtain ⟨η₀, hη₀Z, _hζη₀_lt, pre, hcommon⟩ :=
     exists_chain_CNF_prefix ξ Z ζ hchain hU
-  let V : Set (GaoIndex ξ) := {η | η ∈ Z ∧ η₀.1 ≤ η.1}
+  let V : Set (GaoIndex ξ) := {η | η ∈ Z ∧ η₀.val ≤ η.val}
   have hη₀V : η₀ ∈ V := ⟨hη₀Z, le_rfl⟩
   have hcnfV : ∀ η ∈ V, ∃ δ d,
-      Ordinal.CNF Ordinal.omega0 η.1 = pre ++ [(δ, d)] :=
+      Ordinal.CNF Ordinal.omega0 η.val = pre ++ [(δ, d)] :=
     fun η hηV => hcommon η hηV.1 hηV.2
   let ρ : Ordinal.{u} := cnfValue pre
   have residual_of_common : ∀ (η : GaoIndex ξ) (δ d : Ordinal.{u}),
-      Ordinal.CNF Ordinal.omega0 η.1 = pre ++ [(δ, d)] →
-      Ordinal.CNF Ordinal.omega0 (η.1 - ρ) = [(δ, d)] ∧
-        ρ + (η.1 - ρ) = η.1 := by
+      Ordinal.CNF Ordinal.omega0 η.val = pre ++ [(δ, d)] →
+      Ordinal.CNF Ordinal.omega0 (η.val - ρ) = [(δ, d)] ∧
+        ρ + (η.val - ρ) = η.val := by
     intro η δ d hηcnf
     exact cnf_residual_of_common_prefix pre δ d hηcnf
-  let Q : Set (Ordinal.{u}) := (fun η : GaoIndex ξ ↦ η.1 - ρ) '' V
-  have hQne : Q.Nonempty := ⟨η₀.1 - ρ, ⟨η₀, hη₀V, rfl⟩⟩
+  let Q : Set (Ordinal.{u}) := (fun η : GaoIndex ξ ↦ η.val - ρ) '' V
+  have hQne : Q.Nonempty := ⟨η₀.val - ρ, ⟨η₀, hη₀V, rfl⟩⟩
   have hsingleQ : ∀ q ∈ Q, ∃ δ d,
       Ordinal.CNF Ordinal.omega0 q = [(δ, d)] ∧ δ < γ := by
     rintro q ⟨η, hηV, rfl⟩
@@ -703,10 +703,10 @@ theorem leastCNFExponent_chain_lub_le
     simpa [leastCNFExponent, hηcnf] using this
   obtain ⟨δ₀, d₀, hη₀cnf⟩ := hcnfV η₀ hη₀V
   have hρaddη₀ := (residual_of_common η₀ δ₀ d₀ hη₀cnf).2
-  have hρleη₀ : ρ ≤ η₀.1 := hρaddη₀ ▸ le_self_add
-  have hρleα : ρ ≤ α.1 := hρleη₀.trans (hsup.1 ⟨η₀, hη₀Z, rfl⟩)
-  let a : Ordinal.{u} := α.1 - ρ
-  have hρadda : ρ + a = α.1 := Ordinal.add_sub_cancel_of_le hρleα
+  have hρleη₀ : ρ ≤ η₀.val := hρaddη₀ ▸ le_self_add
+  have hρleα : ρ ≤ α.val := hρleη₀.trans (hsup.1 ⟨η₀, hη₀Z, rfl⟩)
+  let a : Ordinal.{u} := α.val - ρ
+  have hρadda : ρ + a = α.val := Ordinal.add_sub_cancel_of_le hρleα
   have hlubQ : IsLUB Q a := by
     apply chain_subtraction_isLUB ρ hchain hsup hη₀Z
     intro η hηZ hle
@@ -732,7 +732,7 @@ theorem leastCNFExponent_chain_lub_le
     exact (Ordinal.opow_le_opow_iff_right Ordinal.one_lt_omega0).mp
       (hΓa.trans haPow)
   have hsortedPre : (pre.map Prod.fst).Pairwise (fun x y ↦ y < x) := by
-    have h := (Ordinal.CNF.sortedGT Ordinal.omega0 η₀.1).pairwise
+    have h := (Ordinal.CNF.sortedGT Ordinal.omega0 η₀.val).pairwise
     rw [hη₀cnf, List.map_append, List.pairwise_append] at h
     exact h.1
   have hposPre : ∀ p ∈ pre, 0 < p.2 := by
@@ -743,7 +743,7 @@ theorem leastCNFExponent_chain_lub_le
     exact Ordinal.CNF.snd_lt Ordinal.one_lt_omega0 (by
       rw [hη₀cnf]
       exact List.mem_append_left _ hp)
-  have hαcnf : Ordinal.CNF Ordinal.omega0 α.1 = cnfAddMonomial pre Γ D := by
+  have hαcnf : Ordinal.CNF Ordinal.omega0 α.val = cnfAddMonomial pre Γ D := by
     rw [← hρadda, haeq]
     exact CNF_cnfValue_add_monomial pre hsortedPre hposPre hltPre Γ D hDpos
       (cnf_singleton_spec hacnf).2.2.1
@@ -755,8 +755,8 @@ theorem ordinalProjection_chain_iSup
     (ξ : Ordinal.{u}) (Z : Set (GaoIndex ξ)) (α : GaoIndex ξ)
     (hne : Z.Nonempty)
     (hchain : ∀ ⦃ζ⦄, ζ ∈ Z → ∀ ⦃ζ'⦄, ζ' ∈ Z →
-      cnfExtensionLE ζ.1 ζ'.1 ∨ cnfExtensionLE ζ'.1 ζ.1)
-    (hsup : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.1) '' Z) α.1) :
+      cnfExtensionLE ζ.val ζ'.val ∨ cnfExtensionLE ζ'.val ζ.val)
+    (hsup : IsLUB ((fun ζ : GaoIndex ξ ↦ ζ.val) '' Z) α.val) :
     IsLUB (ordinalProjection ξ '' Z) (ordinalProjection ξ α) := by
   classical
   constructor
@@ -767,99 +767,99 @@ theorem ordinalProjection_chain_iSup
     by_cases hαZ : α ∈ Z
     · exact hf ⟨α, hαZ, rfl⟩
     · intro x
-      by_cases hx : x.1 α = true
-      · change (if x.1 α = true then 1 else 0) ≤ f x
+      by_cases hx : x.val α = true
+      · change (if x.val α = true then 1 else 0) ≤ f x
         rw [ite_eq_left hx]
         by_contra hle
         have hfx : f x < 1 := lt_of_not_ge hle
         obtain ⟨F, hF⟩ := continuousMap_exists_finite_coordinates f x
           isOpen_Iio hfx
-        have hαpos : 0 < α.1 := by
+        have hαpos : 0 < α.val := by
           rw [pos_iff_ne_zero]
           intro hαzero
           obtain ⟨ζ, hζ⟩ := hne
-          have hζα : ζ.1 ≤ α.1 := hsup.1 ⟨ζ, hζ, rfl⟩
-          have hζzero : ζ.1 = 0 :=
-            le_antisymm (hαzero ▸ hζα) (zero_le : (0 : Ordinal) ≤ ζ.1)
+          have hζα : ζ.val ≤ α.val := hsup.1 ⟨ζ, hζ, rfl⟩
+          have hζzero : ζ.val = 0 :=
+            le_antisymm (hαzero ▸ hζα) (zero_le : (0 : Ordinal) ≤ ζ.val)
           apply hαZ
           have hζeq : ζ = α := Subtype.ext (hζzero.trans hαzero.symm)
           exact hζeq ▸ hζ
-        let Fα := F.filter fun i ↦ i.1 < α.1
-        let δ : Ordinal.{u} := Fα.sup fun i ↦ i.1
-        have hδα : δ < α.1 := by
+        let Fα := F.filter fun i ↦ i.val < α.val
+        let δ : Ordinal.{u} := Fα.sup fun i ↦ i.val
+        have hδα : δ < α.val := by
           apply (Finset.sup_lt_iff hαpos).2
           intro i hi
           exact (Finset.mem_filter.mp hi).2
-        have hex : ∃ ζ ∈ Z, δ < ζ.1 := by
+        have hex : ∃ ζ ∈ Z, δ < ζ.val := by
           by_contra h
           push Not at h
-          have hαδ : α.1 ≤ δ := hsup.2 (by
+          have hαδ : α.val ≤ δ := hsup.2 (by
             rintro _ ⟨ζ, hζ, rfl⟩
             exact h ζ hζ)
           exact (not_le_of_gt hδα) hαδ
         obtain ⟨ζ₀, hζ₀Z, hδζ₀⟩ := hex
         let y : GaoIndex ξ → Bool := fun a ↦
-          if cnfExtensionLE ζ₀.1 a.1 then true else x.1 a
+          if cnfExtensionLE ζ₀.val a.val then true else x.val a
         have hy_mono : ∀ a b : GaoIndex ξ,
-            cnfExtensionLT a.1 b.1 → y a ≤ y b := by
+            cnfExtensionLT a.val b.val → y a ≤ y b := by
           intro a b hab
           dsimp [y]
-          by_cases ha : cnfExtensionLE ζ₀.1 a.1
-          · have hb : cnfExtensionLE ζ₀.1 b.1 :=
+          by_cases ha : cnfExtensionLE ζ₀.val a.val
+          · have hb : cnfExtensionLE ζ₀.val b.val :=
               cnfExtensionLE_partialOrder_and_subrelation.1.trans
-                ζ₀.1 a.1 b.1 ha (Or.inr hab)
+                ζ₀.val a.val b.val ha (Or.inr hab)
             rw [ite_eq_left ha, ite_eq_left hb]
           · rw [ite_eq_right ha]
-            by_cases hb : cnfExtensionLE ζ₀.1 b.1
+            by_cases hb : cnfExtensionLE ζ₀.val b.val
             · rw [ite_eq_left hb]
               exact Bool.le_true _
             · rw [ite_eq_right hb]
-              exact x.2 a b hab
-        have hζ₀α : cnfExtensionLT ζ₀.1 α.1 := by
+              exact x.property a b hab
+        have hζ₀α : cnfExtensionLT ζ₀.val α.val := by
           rcases cnfExtensionLE_chain_lub ξ Z α hchain hsup ζ₀ hζ₀Z with
             heq | hlt
           · have hsubeq : ζ₀ = α := Subtype.ext heq
             exact (hαZ (hsubeq ▸ hζ₀Z)).elim
           · exact hlt
-        have hζ₀αOrd : ζ₀.1 < α.1 :=
+        have hζ₀αOrd : ζ₀.val < α.val :=
           CNFListLT.ordinal_lt (cnfExtensionLT_iff_CNFListLT.mp hζ₀α)
         let yK : GaoCompactSpace ξ := ⟨y, hy_mono⟩
-        have hyF : ∀ i ∈ F, yK.1 i = x.1 i := by
+        have hyF : ∀ i ∈ F, yK.val i = x.val i := by
           intro i hi
           dsimp [yK, y]
-          by_cases hζ₀i : cnfExtensionLE ζ₀.1 i.1
+          by_cases hζ₀i : cnfExtensionLE ζ₀.val i.val
           · rw [ite_eq_left hζ₀i]
-            have hζ₀iOrd : ζ₀.1 ≤ i.1 :=
+            have hζ₀iOrd : ζ₀.val ≤ i.val :=
               cnfExtensionLE_partialOrder_and_subrelation.2 hζ₀i
-            by_cases hiα : i.1 < α.1
+            by_cases hiα : i.val < α.val
             · have hiFα : i ∈ Fα := Finset.mem_filter.mpr ⟨hi, hiα⟩
-              have hiδ : i.1 ≤ δ := Finset.le_sup (f := fun j ↦ j.1) hiFα
+              have hiδ : i.val ≤ δ := Finset.le_sup (f := fun j ↦ j.val) hiFα
               exact (not_lt_of_ge hiδ (hδζ₀.trans_le hζ₀iOrd)).elim
-            · have hαi : α.1 ≤ i.1 := le_of_not_gt hiα
+            · have hαi : α.val ≤ i.val := le_of_not_gt hiα
               rcases hαi.eq_or_lt with hαeqi | hαi
               · have hsubeq : α = i := Subtype.ext hαeqi
                 subst i
                 exact hx.symm
-              · have hζ₀iLT : cnfExtensionLT ζ₀.1 i.1 := by
+              · have hζ₀iLT : cnfExtensionLT ζ₀.val i.val := by
                   rcases hζ₀i with hζ₀eqi | hζ₀i
                   · exact (not_lt_of_ge hαi.le (hζ₀eqi ▸ hζ₀αOrd)).elim
                   · exact hζ₀i
-                have hαiLT : cnfExtensionLT α.1 i.1 :=
-                  (cnfExtensionLT_linear_above ζ₀.1 hζ₀α hζ₀iLT).mpr hαi
-                exact (Bool.le_iff_imp.mp (x.2 α i hαiLT) hx).symm
+                have hαiLT : cnfExtensionLT α.val i.val :=
+                  (cnfExtensionLT_linear_above ζ₀.val hζ₀α hζ₀iLT).mpr hαi
+                exact (Bool.le_iff_imp.mp (x.property α i hαiLT) hx).symm
           · rw [ite_eq_right hζ₀i]
         have hfy : f yK < 1 := hF yK hyF
         have hupper := hf ⟨ζ₀, hζ₀Z, rfl⟩ yK
-        have hyζ₀ : yK.1 ζ₀ = true := by
+        have hyζ₀ : yK.val ζ₀ = true := by
           dsimp [yK, y]
-          rw [ite_eq_left (show cnfExtensionLE ζ₀.1 ζ₀.1 from Or.inl rfl)]
-        change (if yK.1 ζ₀ = true then 1 else 0) ≤ f yK at hupper
+          rw [ite_eq_left (show cnfExtensionLE ζ₀.val ζ₀.val from Or.inl rfl)]
+        change (if yK.val ζ₀ = true then 1 else 0) ≤ f yK at hupper
         rw [ite_eq_left hyζ₀] at hupper
         exact (not_lt_of_ge hupper hfy).elim
       · have hnonneg : 0 ≤ f x := by
           obtain ⟨ζ, hζ⟩ := hne
           have hproj : 0 ≤ ordinalProjection ξ ζ x := by
-            change 0 ≤ if x.1 ζ = true then 1 else 0
+            change 0 ≤ if x.val ζ = true then 1 else 0
             split_ifs <;> norm_num
           exact hproj.trans (hf ⟨ζ, hζ, rfl⟩ x)
         simp only [ordinalProjection, hx]

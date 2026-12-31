@@ -468,7 +468,7 @@ private theorem apBlock_piece_lower_tail
     let E' := {ω | ∃ y ∈ c.cell μ z' (1 / 1000), C * v <
       c.reduced μ b y w (passageTime ω y w : ℝ)}
     let H := {ω | A * apertureQ t₀ n ((j : ℝ) / n) v <
-      |(passageTime ω u w : ℝ) - μ.1 (point w - point u)|}
+      |(passageTime ω u w : ℝ) - μ.val (point w - point u)|}
     have hE : P E ≤ ENNReal.ofReal (Real.exp (-v)) := by
       simpa only [Bool.false_eq_true, ite_false, E, z₀, u, sub_eq_add_neg, b] using
         apBlock_connector_cell c μ P z false C v hL hW (hconnector u false v hv)
@@ -484,10 +484,10 @@ private theorem apBlock_piece_lower_tail
       have hn₃ : ω ∉ H := fun h => hn (Or.inr h)
       have hh₁ := le_of_not_gt (fun h => hn₁ ⟨x, hx, h⟩)
       have hh₂ := le_of_not_gt (fun h => hn₂ ⟨y, hy, h⟩)
-      have hh₃ : |(passageTime ω u w : ℝ) - μ.1 (point w - point u)| ≤ L * G * c.Q * v :=
+      have hh₃ : |(passageTime ω u w : ℝ) - μ.val (point w - point u)| ≤ L * G * c.Q * v :=
         (le_of_not_gt hn₃).trans hthreshold
       have hh₃' : -(L * G * v) ≤
-          ((passageTime ω u w : ℝ) - μ.1 (point w - point u)) / c.Q := by
+          ((passageTime ω u w : ℝ) - μ.val (point w - point u)) / c.Q := by
         apply (le_div_iff₀ c.Q_pos).mpr
         have h := (abs_le.mp hh₃).1
         nlinarith only [h]
@@ -823,7 +823,7 @@ private theorem apBlock_lower_lists
         linarith only [hω]
       · congr 1
         dsimp only [threshold, J, η]
-        rw [mul_pow (D₂ * 3), ← Real.exp_nat_mul]
+        rw [mul_pow (D₂ * 3), ← Real.exp_natCast_mul]
         have he : -(d * (c.Q * ((R : ℝ) * m / 2 + R * k)) / (A * c.Q)) =
             -(d * (R : ℝ) * k / A) + (m : ℝ) * -(d * ((R : ℝ) / 2) / A) := by
           field_simp [hA.ne', c.Q_pos.ne']

@@ -47,7 +47,7 @@ noncomputable def lorentzWedgeContourUnitary :
 
 theorem timeZero_lorentzWedge_graph_ae
     (F : RealTestFunction) (u : TimeZeroSource) (heq : oneParticleL2 hm F = timeZeroL2 hm u)
-    (hF : tsupport F.1 ⊆ Λ '' leftWedge ℓ)
+    (hF : tsupport F.val ⊆ Λ '' leftWedge ℓ)
     {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
       (timeZeroL2 hm u, χ) ∈
@@ -58,7 +58,7 @@ theorem timeZero_lorentzWedge_graph_ae
           complexSourceWave u (complexifiedSpacetimeMap Λ
             (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)) := by
   let G := spacetimeSpatialTranslate (-(ℓ • e₁)) (F.compCLE Λ)
-  have hG : tsupport G.1 ⊆ leftWedge 0 := spacetimeSpatialTranslate_support_wedge_zero ℓ
+  have hG : tsupport G.val ⊆ leftWedge 0 := spacetimeSpatialTranslate_support_wedge_zero ℓ
     (F.compCLE Λ) (tsupport_compLorentz_subset_wedge Λ ℓ F hF)
   let ζ : ℂ := ((2 * Real.pi * c : ℝ) : ℂ) * Complex.I
   have hζ := wedgeWave_angle_mem_strip hc hc2
@@ -87,23 +87,23 @@ include hR hU hregion in
 theorem complexTest_lorentzWedge_contour_norm
     (u v : SourceTestSpace hm U) {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
     ∃ χ : Lp ℂ 2 (oneParticleMeasure m),
-      (timeZeroL2 hm u.1 + Complex.I • timeZeroL2 hm v.1, χ) ∈
+      (timeZeroL2 hm u.val + Complex.I • timeZeroL2 hm v.val, χ) ∈
         (unitaryPartialTransport (oneParticleLorentz hm Λ hΛ hfuture)
           (shiftedWedgeExponential hm ℓ c)).graph ∧
       ‖χ‖ ^ 2 = ∫ p, Real.exp (-2 * ℓ * dispersion m p * Real.sin (2 * Real.pi * c)) *
-        ‖complexSourceWave u.1 (complexifiedSpacetimeMap Λ
+        ‖complexSourceWave u.val (complexifiedSpacetimeMap Λ
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)) +
-          Complex.I * complexSourceWave v.1 (complexifiedSpacetimeMap Λ
+          Complex.I * complexSourceWave v.val (complexifiedSpacetimeMap Λ
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p))‖ ^ 2
         ∂oneParticleMeasure m := by
-  obtain ⟨F, hF, hFu⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.1
-    (u.2.1.trans hU) (u.2.2.trans hU)
-  obtain ⟨G, hG, hGv⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 v.1
-    (v.2.1.trans hU) (v.2.2.trans hU)
+  obtain ⟨F, hF, hFu⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.val
+    (u.property.1.trans hU) (u.property.2.trans hU)
+  obtain ⟨G, hG, hGv⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 v.val
+    (v.property.1.trans hU) (v.property.2.trans hU)
   obtain ⟨χ, hχ, haeχ⟩ := timeZero_lorentzWedge_graph_ae hm ℓ Λ hΛ hfuture
-    F u.1 hFu (hF.trans hregion) hc hc2
+    F u.val hFu (hF.trans hregion) hc hc2
   obtain ⟨ψ, hψ, haeψ⟩ := timeZero_lorentzWedge_graph_ae hm ℓ Λ hΛ hfuture
-    G v.1 hGv (hG.trans hregion) hc hc2
+    G v.val hGv (hG.trans hregion) hc hc2
   let A := unitaryPartialTransport (oneParticleLorentz hm Λ hΛ hfuture)
     (shiftedWedgeExponential hm ℓ c)
   let V := lorentzWedgeContourUnitary hm ℓ Λ hΛ hfuture
@@ -118,15 +118,15 @@ theorem complexTest_lorentzWedge_contour_norm
     rw [hχp, hψp]
     simp only [smul_eq_mul]
     rw [show wedgeContourPhase m ℓ (2 * Real.pi * c) p *
-        complexSourceWave u.1 (complexifiedSpacetimeMap Λ
+        complexSourceWave u.val (complexifiedSpacetimeMap Λ
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)) +
         Complex.I * (wedgeContourPhase m ℓ (2 * Real.pi * c) p *
-        complexSourceWave v.1 (complexifiedSpacetimeMap Λ
+        complexSourceWave v.val (complexifiedSpacetimeMap Λ
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p))) =
         wedgeContourPhase m ℓ (2 * Real.pi * c) p *
-        (complexSourceWave u.1 (complexifiedSpacetimeMap Λ
+        (complexSourceWave u.val (complexifiedSpacetimeMap Λ
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)) +
-        Complex.I * complexSourceWave v.1 (complexifiedSpacetimeMap Λ
+        Complex.I * complexSourceWave v.val (complexifiedSpacetimeMap Λ
           (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p))) by ring,
       norm_mul, mul_pow, norm_wedgeContourPhase_sq]
 
@@ -135,9 +135,9 @@ include hΛ hfuture hR hU hregion in
 theorem complexTest_lorentzContour_le_sourceWeight
     (u v : SourceTestSpace hm U) {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
     (∫ p, Real.exp (-2 * ℓ * dispersion m p * Real.sin (2 * Real.pi * c)) *
-      ‖complexSourceWave u.1 (complexifiedSpacetimeMap Λ
+      ‖complexSourceWave u.val (complexifiedSpacetimeMap Λ
         (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)) +
-        Complex.I * complexSourceWave v.1 (complexifiedSpacetimeMap Λ
+        Complex.I * complexSourceWave v.val (complexifiedSpacetimeMap Λ
         (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p))‖ ^ 2
       ∂oneParticleMeasure m) ≤
       ‖sourceModularWeight hm U c

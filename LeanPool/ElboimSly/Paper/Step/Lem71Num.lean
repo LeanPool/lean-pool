@@ -46,7 +46,7 @@ theorem exists_const_mul_pow_le_exp {c : ℝ} (hc : 0 < c) (Q : ℝ) (hQ : 1 ≤
   have h2 : Real.log Q + Real.log 16 ≤ c * n := by
     rw [div_le_iff₀ hc] at h1; linarith
   have e16 : (16 : ℝ) ^ n = Real.exp (n * Real.log 16) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have eQ : Q = Real.exp (Real.log Q) := (Real.exp_log (by linarith)).symm
   rw [e16]
   conv_lhs => rw [eQ]

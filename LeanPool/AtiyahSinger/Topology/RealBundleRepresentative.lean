@@ -99,7 +99,7 @@ theorem exists_relative_zero_pullback_iso
   let f : C(B, Z) :=
     ⟨fun z ↦ ⟨z.1.proj, (z.2 : ℝ) • z.1.snd⟩,
       (continuous_scaling G V).comp
-        ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)⟩
+        ((continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst)⟩
   let Q := P.pullback f
   let p₀ : C(Z, B) := ⟨fun z ↦ (z, 0), continuous_id.prodMk continuous_const⟩
   let p₁ : C(Z, B) := ⟨fun z ↦ (z, 1), continuous_id.prodMk continuous_const⟩

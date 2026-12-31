@@ -9,6 +9,7 @@ public import LeanPool.LocalComplexGeometry.Germs.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 import LeanPool.LocalComplexGeometry.Analytic.LocalBiholomorph
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!

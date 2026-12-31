@@ -63,25 +63,19 @@ noncomputable def localizedMulContDiffHasCompactSupportToAmbient
   · exact memScalarL2_mul_of_contDiff_hasCompactSupport_tsupport_subset
       (U := U) (V := V) hV_meas hφ hφ_compact hφ_sub w.memL2
   · intro i
-    have hfirst :
-        MemScalarL2 U (fun x => φ x * w.grad x i) :=
+    have hfirst : MemScalarL2 U (fun x => φ x * w.grad x i) :=
       memScalarL2_mul_of_contDiff_hasCompactSupport_tsupport_subset
         (U := U) (V := V) hV_meas hφ hφ_compact hφ_sub (w.gradMemL2 i)
-    have hsecond :
-        MemScalarL2 U (fun x => w x * Dφ x i) := by
-      have hdφ_top :
-          MeasureTheory.MemLp (fun x => euclideanGradient φ x i) ⊤
+    have hsecond : MemScalarL2 U (fun x => w x * Dφ x i) := by
+      have hdφ_top : MeasureTheory.MemLp (fun x => euclideanGradient φ x i) ⊤
             (MeasureTheory.volume.restrict V) :=
         (contDiff_euclideanCoordDeriv hφ i).continuous.memLp_top_of_hasCompactSupport
           (hasCompactSupport_euclideanCoordDeriv hφ_compact i)
           (MeasureTheory.volume.restrict V)
-      have hprodV :
-          MeasureTheory.MemLp (fun x => euclideanGradient φ x i * w x) 2
+      have hprodV : MeasureTheory.MemLp (fun x => euclideanGradient φ x i * w x) 2
             (MeasureTheory.volume.restrict V) := by
-        simpa [MemScalarL2, volumeMeasureOn, mul_comm] using
-          hdφ_top.fun_mul (r := 2) w.memL2
-      have hcoord_support :
-          Function.support (fun x => euclideanGradient φ x i) ⊆ tsupport φ := by
+        simpa [MemScalarL2, volumeMeasureOn, mul_comm] using hdφ_top.fun_mul (r := 2) w.memL2
+      have hcoord_support : Function.support (fun x => euclideanGradient φ x i) ⊆ tsupport φ := by
         intro x hx
         by_contra hxt
         have hzero : euclideanGradient φ x i = 0 := by
@@ -89,14 +83,11 @@ noncomputable def localizedMulContDiffHasCompactSupportToAmbient
           rw [fderiv_of_notMem_tsupport (𝕜 := ℝ) hxt]
           simp
         exact hx hzero
-      have hsupport :
-          Function.support (fun x => euclideanGradient φ x i * w x) ⊆ V :=
+      have hsupport : Function.support (fun x => euclideanGradient φ x i * w x) ⊆ V :=
         (Function.support_mul_subset_left (fun x => euclideanGradient φ x i) w).trans
           (hcoord_support.trans hφ_sub)
-      have hderiv :
-          MemScalarL2 U (fun x => euclideanGradient φ x i * w x) := by
-        simpa [MemScalarL2, volumeMeasureOn] using
-          memLp_restrict_of_support_subset_of_memLp
+      have hderiv : MemScalarL2 U (fun x => euclideanGradient φ x i * w x) := by
+        simpa [MemScalarL2, volumeMeasureOn] using memLp_restrict_of_support_subset_of_memLp
             (U := U) (V := V) hV_meas hsupport hprodV
       simpa [Dφ, euclideanGradient, euclideanCoordDeriv, mul_comm] using hderiv
     simpa [Dφ, Pi.add_apply, MemScalarL2, volumeMeasureOn] using! hfirst.add hsecond
@@ -105,16 +96,11 @@ noncomputable def localizedMulContDiffHasCompactSupportToAmbient
     let dφ : Vec d → ℝ := fun x => (fderiv ℝ φ x) ei
     let dψ : Vec d → ℝ := fun x => (fderiv ℝ ψ x) ei
     let ψφ : Vec d → ℝ := fun x => φ x * ψ x
-    change
-      ∫ x in U, (φ x * w x) * dψ x ∂MeasureTheory.volume =
-        -∫ x in U, (φ x * w.grad x i + w x * dφ x) * ψ x
-          ∂MeasureTheory.volume
-    have hleft_support :
-        Function.support (fun x => (φ x * w x) * dψ x) ⊆ V := by
-      exact
-        (Function.support_mul_subset_left (fun x => φ x * w x) dψ).trans
-          ((Function.support_mul_subset_left φ w.toFun).trans
-            (subset_tsupport φ |>.trans hφ_sub))
+    change ∫ x in U, (φ x * w x) * dψ x ∂MeasureTheory.volume =
+        -∫ x in U, (φ x * w.grad x i + w x * dφ x) * ψ x ∂MeasureTheory.volume
+    have hleft_support : Function.support (fun x => (φ x * w x) * dψ x) ⊆ V := by
+      exact (Function.support_mul_subset_left (fun x => φ x * w x) dψ).trans
+          ((Function.support_mul_subset_left φ w.toFun).trans (subset_tsupport φ |>.trans hφ_sub))
     have hdφ_support : Function.support dφ ⊆ tsupport φ := by
       intro x hx
       by_contra hxt
@@ -130,18 +116,15 @@ noncomputable def localizedMulContDiffHasCompactSupportToAmbient
       refine (Function.support_add _ _).trans (Set.union_subset ?_ ?_)
       · exact (Function.support_mul_subset_left φ (fun x => w.grad x i)).trans
           (subset_tsupport φ |>.trans hφ_sub)
-      · exact (Function.support_mul_subset_right w.toFun dφ).trans
-          (hdφ_support.trans hφ_sub)
+      · exact (Function.support_mul_subset_right w.toFun dφ).trans (hdφ_support.trans hφ_sub)
     rw [integral_subset_of_support_subset (U := U) (V := V) hVU hleft_support,
       integral_subset_of_support_subset (U := U) (V := V) hVU hright_support]
     have hψ_cont : Continuous ψ := hψ_smooth.continuous
     have hφ_cont : Continuous φ := hφ.continuous
     have hdφ_cont : Continuous dφ := by
-      simpa [dφ, ei] using
-        (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
+      simpa [dφ, ei] using (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
     have hdψ_cont : Continuous dψ := by
-      simpa [dψ, ei] using
-        (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
+      simpa [dψ, ei] using (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
     have hdφ_compact : HasCompactSupport dφ := by
       simpa [dφ, ei] using hφ_compact.fderiv_apply (𝕜 := ℝ) ei
     have hdψ_compact : HasCompactSupport dψ := by
@@ -149,79 +132,61 @@ noncomputable def localizedMulContDiffHasCompactSupportToAmbient
     have hψφ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψφ := hφ.mul hψ_smooth
     have hψφ_compact : HasCompactSupport ψφ := by
       simpa [ψφ] using! hψ_compact.mul_left (f := φ)
-    have hψφ_sub : tsupport ψφ ⊆ V :=
-      (tsupport_mul_subset_left (f := φ) (g := ψ)).trans hφ_sub
+    have hψφ_sub : tsupport ψφ ⊆ V := (tsupport_mul_subset_left (f := φ) (g := ψ)).trans hφ_sub
     have hdψφ_cont : Continuous (fun x => (fderiv ℝ ψφ x) ei) := by
-      simpa [ei] using
-        (hψφ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
+      simpa [ei] using (hψφ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
     have hdψφ_compact : HasCompactSupport (fun x => (fderiv ℝ ψφ x) ei) := by
       simpa [ei] using hψφ_compact.fderiv_apply (𝕜 := ℝ) ei
-    have hw_eq :
-        ∫ x in V, w x * ((fderiv ℝ ψφ x) ei) ∂MeasureTheory.volume =
+    have hw_eq : ∫ x in V, w x * ((fderiv ℝ ψφ x) ei) ∂MeasureTheory.volume =
           -∫ x in V, w.grad x i * ψφ x ∂MeasureTheory.volume := by
       simpa using w.hasWeakGradient i ψφ hψφ_smooth hψφ_compact hψφ_sub
     have hw_loc : MeasureTheory.LocallyIntegrable w (MeasureTheory.volume.restrict V) :=
       w.memL2.locallyIntegrable (by norm_num)
-    have hgrad_loc :
-        MeasureTheory.LocallyIntegrable (fun x => w.grad x i)
+    have hgrad_loc : MeasureTheory.LocallyIntegrable (fun x => w.grad x i)
           (MeasureTheory.volume.restrict V) :=
       (w.gradMemL2 i).locallyIntegrable (by norm_num)
-    have hmul1_cont : Continuous (fun x => φ x * dψ x) :=
-      hφ_cont.mul hdψ_cont
+    have hmul1_cont : Continuous (fun x => φ x * dψ x) := hφ_cont.mul hdψ_cont
     have hmul1_compact : HasCompactSupport (fun x => φ x * dψ x) := by
       simpa using! hdψ_compact.mul_left (f := φ)
-    have hw_mul1_int :
-        MeasureTheory.Integrable (fun x => w x * (φ x * dψ x))
+    have hw_mul1_int : MeasureTheory.Integrable (fun x => w x * (φ x * dψ x))
           (MeasureTheory.volume.restrict V) := by
       simpa [smul_eq_mul, mul_assoc] using
         hw_loc.integrable_smul_right_of_hasCompactSupport hmul1_cont hmul1_compact
-    have hmul2_cont : Continuous (fun x => ψ x * dφ x) :=
-      hψ_cont.mul hdφ_cont
+    have hmul2_cont : Continuous (fun x => ψ x * dφ x) := hψ_cont.mul hdφ_cont
     have hmul2_compact : HasCompactSupport (fun x => ψ x * dφ x) := by
       simpa [mul_comm] using! hdφ_compact.mul_left (f := ψ)
-    have hw_mul2_int :
-        MeasureTheory.Integrable (fun x => w x * (ψ x * dφ x))
+    have hw_mul2_int : MeasureTheory.Integrable (fun x => w x * (ψ x * dφ x))
           (MeasureTheory.volume.restrict V) := by
       simpa [smul_eq_mul, mul_assoc] using
         hw_loc.integrable_smul_right_of_hasCompactSupport hmul2_cont hmul2_compact
-    have hw_ψφ_int :
-        MeasureTheory.Integrable (fun x => w x * ((fderiv ℝ ψφ x) ei))
+    have hw_ψφ_int : MeasureTheory.Integrable (fun x => w x * ((fderiv ℝ ψφ x) ei))
           (MeasureTheory.volume.restrict V) := by
       simpa [smul_eq_mul] using
         hw_loc.integrable_smul_right_of_hasCompactSupport hdψφ_cont hdψφ_compact
-    have hgrad_mul1_int :
-        MeasureTheory.Integrable (fun x => w.grad x i * (φ x * ψ x))
+    have hgrad_mul1_int : MeasureTheory.Integrable (fun x => w.grad x i * (φ x * ψ x))
           (MeasureTheory.volume.restrict V) := by
-      simpa [smul_eq_mul, mul_assoc] using
-        hgrad_loc.integrable_smul_right_of_hasCompactSupport
+      simpa [smul_eq_mul, mul_assoc] using hgrad_loc.integrable_smul_right_of_hasCompactSupport
           (hφ_cont.mul hψ_cont) hψφ_compact
-    have hw_mul2ψ_int :
-        MeasureTheory.Integrable (fun x => (w x * dφ x) * ψ x)
+    have hw_mul2ψ_int : MeasureTheory.Integrable (fun x => (w x * dφ x) * ψ x)
           (MeasureTheory.volume.restrict V) := by
       simpa [smul_eq_mul, mul_assoc, mul_left_comm, mul_comm] using
         hw_loc.integrable_smul_right_of_hasCompactSupport hmul2_cont hmul2_compact
-    have hprod_deriv :
-        ∀ x, (fderiv ℝ ψφ x) ei = φ x * dψ x + ψ x * dφ x := by
+    have hprod_deriv : ∀ x, (fderiv ℝ ψφ x) ei = φ x * dψ x + ψ x * dφ x := by
       intro x
-      have hφ_diff : DifferentiableAt ℝ φ x :=
-        (hφ.contDiffAt).differentiableAt (by simp)
-      have hψ_diff : DifferentiableAt ℝ ψ x :=
-        (hψ_smooth.contDiffAt).differentiableAt (by simp)
+      have hφ_diff : DifferentiableAt ℝ φ x := (hφ.contDiffAt).differentiableAt (by simp)
+      have hψ_diff : DifferentiableAt ℝ ψ x := (hψ_smooth.contDiffAt).differentiableAt (by simp)
       rw [show ψφ = φ * ψ by rfl, fderiv_mul hφ_diff hψ_diff]
       simp [dφ, dψ, ei, add_apply, smul_eq_mul]
-    have hleft_eq :
-        ∫ x in V, (φ x * w x) * dψ x ∂MeasureTheory.volume =
+    have hleft_eq : ∫ x in V, (φ x * w x) * dψ x ∂MeasureTheory.volume =
           ∫ x in V, w x * (φ x * dψ x) ∂MeasureTheory.volume := by
       refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
       intro x
       ring
-    have hsplit :
-          ∫ x in V, w x * (φ x * dψ x) ∂MeasureTheory.volume =
+    have hsplit : ∫ x in V, w x * (φ x * dψ x) ∂MeasureTheory.volume =
           ∫ x in V, w x * ((fderiv ℝ ψφ x) ei) ∂MeasureTheory.volume -
             ∫ x in V, w x * (ψ x * dφ x) ∂MeasureTheory.volume := by
       calc
-        ∫ x in V, w x * (φ x * dψ x) ∂MeasureTheory.volume
-            = ∫ x in V,
+        ∫ x in V, w x * (φ x * dψ x) ∂MeasureTheory.volume = ∫ x in V,
                 (w x * ((fderiv ℝ ψφ x) ei)) - w x * (ψ x * dφ x)
                 ∂MeasureTheory.volume := by
                 refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
@@ -254,15 +219,11 @@ noncomputable def localizedMulContDiffHasCompactSupportToAmbient
         refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
         intro x
         ring
-      have hsum :
-          ∫ x in V, (φ x * w.grad x i + w x * dφ x) * ψ x
-              ∂MeasureTheory.volume =
+      have hsum : ∫ x in V, (φ x * w.grad x i + w x * dφ x) * ψ x ∂MeasureTheory.volume =
             ∫ x in V, w.grad x i * (φ x * ψ x) ∂MeasureTheory.volume +
               ∫ x in V, (w x * dφ x) * ψ x ∂MeasureTheory.volume := by
         calc
-          ∫ x in V, (φ x * w.grad x i + w x * dφ x) * ψ x
-              ∂MeasureTheory.volume
-              = ∫ x in V,
+          ∫ x in V, (φ x * w.grad x i + w x * dφ x) * ψ x ∂MeasureTheory.volume = ∫ x in V,
                   w.grad x i * (φ x * ψ x) + (w x * dφ x) * ψ x
                   ∂MeasureTheory.volume := by
                   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
@@ -616,7 +577,7 @@ theorem memH10_localizedMul_of_contDiff_hasCompactSupport_tsupport_subset
   by_cases hts : tsupport φ = ∅
   · have hφ_zero : φ = 0 := tsupport_eq_empty_iff.mp hts
     simpa [hφ_zero] using! (memH10_zero (U := U))
-  · obtain ⟨x0, hx0⟩ : (tsupport φ).Nonempty := Set.nonempty_iff_ne_empty.mpr hts
+  · obtain ⟨x0, hx0⟩ : (tsupport φ).Nonempty := Set.ne_empty_iff_nonempty.mp hts
     have hx0V : x0 ∈ V := hφ_sub hx0
     rcases Metric.mem_nhds_iff.mp (hV.isOpen.mem_nhds hx0V) with ⟨r, hr_pos, hr_sub⟩
     let r0 : ℝ := r / 2

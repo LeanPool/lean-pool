@@ -80,7 +80,7 @@ theorem pow_measure_free_pair_bad (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       ∀ (μ : PtNorm 1), IsTimeConstant P μ →
       ∀ (r δ : ℝ), R₀ ≤ r → r ^ (-1 / 10 : ℝ) ≤ δ → δ ≤ 1 →
       ∀ u v : Vertex 1, ‖point v - point u‖ ≤ 8 * r →
-        P {ω | δ ^ 2 * r < |(passageTime ω u v : ℝ) - μ.1 (point v - point u)|} ≤
+        P {ω | δ ^ 2 * r < |(passageTime ω u v : ℝ) - μ.val (point v - point u)|} ≤
           ENNReal.ofReal (Real.exp (-(c * δ ^ 4 * r))) := by
   obtain ⟨A, hA, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨B, hB, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -112,7 +112,7 @@ theorem pow_measure_free_pair_bad (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       ((le_max_right 1 _).trans hr))).trans (pow_rpow_four_lower hr₁ hδ)) hc.le
     rw [mul_inv_cancel₀ hc.ne'] at hh
     simpa only [q, mul_assoc] using hh
-  have hshift : |(∫ ω, (passageTime ω u v : ℝ) ∂P) - μ.1 (point v - point u)| ≤
+  have hshift : |(∫ ω, (passageTime ω u v : ℝ) ∂P) - μ.val (point v - point u)| ≤
       δ ^ 2 * r / 2 := by
     obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ u v huv
     rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
@@ -149,11 +149,11 @@ theorem pow_measure_free_pair_bad (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       show 0 ≤ δ ^ 2 * r by positivity]
   refine (measure_mono ?_).trans (hconc P hP u v huv q hq)
   intro ω hω
-  change δ ^ 2 * r < |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| at hω
+  change δ ^ 2 * r < |(passageTime ω u v : ℝ) - μ.val (point v - point u)| at hω
   change A * (Real.sqrt (d * q) + q) <
     |(passageTime ω u v : ℝ) - ∫ ξ, (passageTime ξ u v : ℝ) ∂P|
   linarith only [hω, hshift, hscale,
     abs_sub_le (passageTime ω u v : ℝ) (∫ ξ, (passageTime ξ u v : ℝ) ∂P)
-      (μ.1 (point v - point u))]
+      (μ.val (point v - point u))]
 
 end FPPLattice

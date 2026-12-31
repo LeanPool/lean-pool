@@ -93,7 +93,7 @@ variable {L : Language.{u, v}} {P : FamilyPresentation.{u, v, uCode, uIndex} L} 
 
 /-- The infinitary certificate, recovered from the code's subdomain membership.  Kept as a named
 accessor because "HF has no coded families" is proved by contradicting exactly this. -/
-theorem CodedFamily.infinitary (F : CodedFamily P n) : P.IsFamilyCode F.code.1 := F.code.2
+theorem CodedFamily.infinitary (F : CodedFamily P n) : P.IsFamilyCode F.code.val := F.code.property
 
 /-- The conjunction a coded family names.  The encoding is the **presentation's**, installed
 locally, so the resulting syntax depends on the code rather than on ambient instance search. -/
@@ -139,9 +139,9 @@ discharged by the empty code subdomain. -/
 def hfFamily (L : Language.{u, v}) : FamilyPresentation.{u, v, 0, 0} L where
   Element := ℕ
   IsFamilyCode _ := False
-  Index c := c.2.elim
-  indexEncodable c := c.2.elim
-  DecodesFamily _ c _ := c.2.elim
-  decodes_unique {_} {c} {_} {_} _ _ := c.2.elim
+  Index c := c.property.elim
+  indexEncodable c := c.property.elim
+  DecodesFamily _ c _ := c.property.elim
+  decodes_unique {_} {c} {_} {_} _ _ := c.property.elim
 
 end FirstOrder.Language

@@ -86,8 +86,8 @@ recovery supplies the `Mu` quadratic form for that representative, and `Mu` is i
 changing the field on a null set. -/
 theorem isCoarseBlockMatrix_adaptedCellAtCenter [NeZero d] (q : Mat d) (hq : IsUnit q)
     (k : ℤ) (w : Fin d → ℤ) (a : CoeffSpace d) :
-    IsCoarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.1 : CoeffField d)
-      (coarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.1 : CoeffField d)) := by
+    IsCoarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.val : CoeffField d)
+      (coarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.val : CoeffField d)) := by
   obtain ⟨lam, Lam, f, _, _, hEll, hae⟩ :=
     Annealed.exists_elliptic_representative_adapted q hq k (adaptedCellCenter q k w) a
   have hConv : IsOpenBoundedConvexDomain (adaptedCellAtCenter q k w) :=
@@ -143,15 +143,15 @@ theorem isCoarseBlockMatrix_respCoeffPlus [NeZero d] (q : Mat d) (hq : IsUnit q)
       = blockCongr (blockD d)
           (blockCongr (respG F) (coarseBlock (adaptedCellAtCenter q k w) a)) := by
   rw [coarseBlockMatrix_domain_eq_set aU, adaptedDomainAt_carrier, haU]
-  have hA_a : IsCoarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.1 : CoeffField d)
-      (coarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.1 : CoeffField d)) :=
+  have hA_a : IsCoarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.val : CoeffField d)
+      (coarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.val : CoeffField d)) :=
     isCoarseBlockMatrix_adaptedCellAtCenter q hq k w a
   have hex : ∃ A : BlockMat d,
-      IsCoarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.1 : CoeffField d) A :=
+      IsCoarseBlockMatrix (adaptedCellAtCenter q k w) (⇑a.val : CoeffField d) A :=
     ⟨_, hA_a⟩
   have hA_b : IsCoarseBlockMatrix (adaptedCellAtCenter q k w)
-      (adjointCoeffField (⇑a.1 : CoeffField d))
-      (coarseBlockMatrix (adaptedCellAtCenter q k w) (adjointCoeffField (⇑a.1 : CoeffField d)))
+      (adjointCoeffField (⇑a.val : CoeffField d))
+      (coarseBlockMatrix (adaptedCellAtCenter q k w) (adjointCoeffField (⇑a.val : CoeffField d)))
         := by
     have h := IsCoarseBlockMatrix.adjointCoeffField_symm hA_a
     rw [← blockCongr_blockD] at h
@@ -162,11 +162,11 @@ theorem isCoarseBlockMatrix_respCoeffPlus [NeZero d] (q : Mat d) (hq : IsUnit q)
     rw [Matrix.transpose_neg]
     exact congrArg Neg.neg (respg_isSkew F)
   have hplus : respCoeffPlus F a
-      = fun x => adjointCoeffField (⇑a.1 : CoeffField d) x - (-(respg F)) := by
+      = fun x => adjointCoeffField (⇑a.val : CoeffField d) x - (-(respg F)) := by
     funext x
     simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
   rw [hplus, coarseBlockMatrix_sub_skew_of_isCoarseBlockMatrix (U := adaptedCellAtCenter q k w)
-      (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew hA_b,
+      (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew hA_b,
     coarseBlockMatrix_adjointCoeffField_of_exists hex, ← blockCongr_blockD,
     blockCongr_blockCongr, blockD_mul_shear_neg, ← blockCongr_blockCongr]
   rfl

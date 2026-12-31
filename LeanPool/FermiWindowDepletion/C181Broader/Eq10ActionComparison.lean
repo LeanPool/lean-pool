@@ -141,12 +141,12 @@ theorem eq10_aperture_action_comparison
   let shallow := s.filter fun i => ¬p i
   obtain ⟨f, f_inj, paired⟩ := finite_prefix_pairing S D T hC bs bd ls ld se de
     (fun i => (hs i).le) hphys e (fun i hi => (Finset.mem_filter.mp hi).2)
-  have hDeep : (∑ i : e, costS i.1) ≤ (∑ i : e, costD (f i)) + c * ∑ i : e, ls i.1 := by
+  have hDeep : (∑ i : e, costS i.val) ≤ (∑ i : e, costD (f i)) + c * ∑ i : e, ls i.val := by
     rw [Finset.mul_sum, ← Finset.sum_add_distrib]
     apply Finset.sum_le_sum
     intro i _
-    exact eq10ModeAction_deep hz hz' (hs i.1) (hd (f i)) hC
-      (Finset.mem_filter.mp i.2).2 (paired i)
+    exact eq10ModeAction_deep hz hz' (hs i.val) (hd (f i)) hC
+      (Finset.mem_filter.mp i.property).2 (paired i)
   have hShallow : (∑ i ∈ shallow, costS i) ≤ c * ∑ i ∈ shallow, ls i := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum (fun i hi =>

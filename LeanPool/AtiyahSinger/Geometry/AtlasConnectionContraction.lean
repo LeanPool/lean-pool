@@ -434,7 +434,7 @@ theorem existsUnique_atlasConnectionContraction :
         (show atlasSymbolChartDomain A B d i j ⊆
           d.target ∩ d.symm ⁻¹' (A.chart i).baseSet from fun _ hz ↦ hz.1)).clm_apply
         contDiffOn_const
-    let μ := (ContinuousLinearMap.compL ℂ (VA i) (VA i) (VB j)).bilinearRestrictScalars ℝ
+    let μ := (ContinuousLinearMap.compL ℂ (VA i) (VA i) (VB j)).bilinearRestrictScalars ℝ ℝ
     exact (μ.contDiff.comp_contDiffOn (hTsmooth d hd i j a)).clm_apply hΓ
   let Q (d : OpenPartialHomeomorph M H) (hd : d ∈ atlas H M)
       (i : A.Index) (j : B.Index) :
@@ -575,10 +575,7 @@ theorem atlasConnectionContraction_principalSymbol (x : M)
   have hTsmooth (d : OpenPartialHomeomorph M H) (hd : d ∈ atlas H M)
       (i : A.Index) (j : B.Index) (a : Fin n) :
       ContDiffOn ℝ ∞ (T d i j a) (atlasSymbolChartDomain A B d i j) := by
-    have hne : e a ≠ 0 := by
-      intro hh
-      have hh' : (1 : ℝ) = 0 := (PiLp.single_eq_zero_iff 2 a).mp hh
-      exact one_ne_zero hh'
+    have hne : e a ≠ 0 := fun h ↦ one_ne_zero ((PiLp.single_eq_zero_iff 2 a).mp h)
     exact (hs d hd i j).comp (contDiffOn_id.prodMk contDiffOn_const)
       (fun _ hz ↦ ⟨hz, hne⟩)
   -- In D_j = -i partial_j coordinates the first coefficients are +i times T.
@@ -596,7 +593,7 @@ theorem atlasConnectionContraction_principalSymbol (x : M)
         (show atlasSymbolChartDomain A B d i j ⊆
           d.target ∩ d.symm ⁻¹' (A.chart i).baseSet from fun _ hz ↦ hz.1)).clm_apply
         contDiffOn_const
-    let μ := (ContinuousLinearMap.compL ℂ (VA i) (VA i) (VB j)).bilinearRestrictScalars ℝ
+    let μ := (ContinuousLinearMap.compL ℂ (VA i) (VA i) (VB j)).bilinearRestrictScalars ℝ ℝ
     exact (μ.contDiff.comp_contDiffOn (hTsmooth d hd i j a)).clm_apply hΓ
   let Q (d : OpenPartialHomeomorph M H) (hd : d ∈ atlas H M)
       (i : A.Index) (j : B.Index) :

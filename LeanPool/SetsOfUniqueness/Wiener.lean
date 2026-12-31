@@ -30,41 +30,42 @@ theorem wiener_integrable_aux (f : C(𝕋, ℂ)) :
 
 /-- A continuous function with absolutely summable coefficients is the sum of its Fourier series. -/
 theorem wiener_hasSum_aux (f : C(𝕋, ℂ))
-    (hf : Summable fun k : ℤ => ‖fourierCoeff f k‖) (x : 𝕋) :
-    HasSum (fun k : ℤ => fourierCoeff f k * fourier k x) (f x) :=
-  has_pointwise_sum_fourier_series_of_summable hf.of_norm x
+    (hf : Summable fun k : ℤ => ‖AddCircle.fourierCoeff f k‖) (x : 𝕋) :
+    HasSum (fun k : ℤ => AddCircle.fourierCoeff f k * AddCircle.fourier k x) (f x) :=
+  AddCircle.hasSum_fourier_series_apply_of_summable hf.of_norm x
 
 /-- For continuous functions `f` and `g` the Fourier coefficients of `f + g` are `f̂(n) + ĝ(n)`. -/
 theorem wiener_coeff_add_aux (f g : C(𝕋, ℂ)) (n : ℤ) :
-    fourierCoeff ((f + g : C(𝕋, ℂ)) : 𝕋 → ℂ) n =
-      fourierCoeff f n + fourierCoeff g n := by
-  change fourierCoeff ((f : 𝕋 → ℂ) + (g : 𝕋 → ℂ)) n = fourierCoeff f n + fourierCoeff g n
-  exact congrFun (fourierCoeff.add (wiener_integrable_aux f) (wiener_integrable_aux g)) n
+    AddCircle.fourierCoeff ((f + g : C(𝕋, ℂ)) : 𝕋 → ℂ) n =
+      AddCircle.fourierCoeff f n + AddCircle.fourierCoeff g n := by
+  change AddCircle.fourierCoeff ((f : 𝕋 → ℂ) + (g : 𝕋 → ℂ)) n = AddCircle.fourierCoeff f n +
+      AddCircle.fourierCoeff g n
+  exact congrFun (AddCircle.fourierCoeff_add (wiener_integrable_aux f) (wiener_integrable_aux g)) n
 
 /-- The workhorse (1.1) for `C(𝕋, ℂ)`: if `∑ |a_j| < ∞`, then `∑ a_j exp (i n_j x)` is a continuous
 function `g` with `∑ |ĝ(k)| ≤ ∑ |a_j|` and `ĝ(k) = ∑_{n_j = k} a_j`. -/
 theorem wiener_series_aux {ι : Type*} (a : ι → ℂ) (n : ι → ℤ)
     (h : Summable fun i => ‖a i‖) :
-    ∃ g : C(𝕋, ℂ), (Summable fun k : ℤ => ‖fourierCoeff g k‖) ∧
-      ∑' k : ℤ, ‖fourierCoeff g k‖ ≤ ∑' i, ‖a i‖ ∧
-      (∀ x : 𝕋, HasSum (fun i => a i * fourier (n i) x) (g x)) ∧
-      ∀ k : ℤ, HasSum (fun i => if n i = k then a i else 0) (fourierCoeff g k) := by
-  have hs : Summable fun i => a i • (fourier (n i) : C(𝕋, ℂ)) :=
-    .of_norm (by simpa only [norm_smul, fourier_norm, mul_one] using h)
+    ∃ g : C(𝕋, ℂ), (Summable fun k : ℤ => ‖AddCircle.fourierCoeff g k‖) ∧
+      ∑' k : ℤ, ‖AddCircle.fourierCoeff g k‖ ≤ ∑' i, ‖a i‖ ∧
+      (∀ x : 𝕋, HasSum (fun i => a i * AddCircle.fourier (n i) x) (g x)) ∧
+      ∀ k : ℤ, HasSum (fun i => if n i = k then a i else 0) (AddCircle.fourierCoeff g k) := by
+  have hs : Summable fun i => a i • (AddCircle.fourier (n i) : C(𝕋, ℂ)) :=
+    .of_norm (by simpa only [norm_smul, AddCircle.fourier_norm, mul_one] using h)
   obtain ⟨g, hg⟩ := hs
-  have hx (x : 𝕋) : HasSum (fun i => a i * fourier (n i) x) (g x) :=
+  have hx (x : 𝕋) : HasSum (fun i => a i * AddCircle.fourier (n i) x) (g x) :=
     (ContinuousMap.evalCLM ℂ x).hasSum hg
   have hn := h.hasSum.tsum_fiberwise n
   have hc (k : ℤ) : ‖∑' i : n ⁻¹' {k}, a i‖ ≤ ∑' i : n ⁻¹' {k}, ‖a i‖ :=
     norm_tsum_le_tsum_norm (h.subtype _)
   have hcs : Summable fun k : ℤ => ‖∑' i : n ⁻¹' {k}, a i‖ :=
     .of_nonneg_of_le (fun _ => norm_nonneg _) hc hn.summable
-  have hcoeff : fourierCoeff g = fun k : ℤ => ∑' i : n ⁻¹' {k}, a i := by
-    refine fourierCoeff_eq_of_hasSum_of_summable_norm (fun x => ?_) hcs
-    have hk (k : ℤ) : ∑' i : n ⁻¹' {k}, a i * fourier (n i) x =
-        fourier k x • ∑' i : n ⁻¹' {k}, a i := by
-      rw [smul_eq_mul, mul_comm (fourier k x), ← tsum_mul_right]
-      exact tsum_congr fun i => by rw [show n i = k from i.2]
+  have hcoeff : AddCircle.fourierCoeff g = fun k : ℤ => ∑' i : n ⁻¹' {k}, a i := by
+    refine AddCircle.fourierCoeff_eq_of_hasSum_of_summable_norm (fun x => ?_) hcs
+    have hk (k : ℤ) : ∑' i : n ⁻¹' {k}, a i * AddCircle.fourier (n i) x =
+        AddCircle.fourier k x • ∑' i : n ⁻¹' {k}, a i := by
+      rw [smul_eq_mul, mul_comm (AddCircle.fourier k x), ← tsum_mul_right]
+      exact tsum_congr fun i => by rw [show n i = k from i.property]
     simpa only [hk] using (hx x).tsum_fiberwise n
   refine ⟨g, ?_, ?_, hx, fun k => ?_⟩
   · rw [hcoeff]; exact hcs
@@ -80,21 +81,21 @@ theorem wiener_series_aux {ι : Type*} (a : ι → ℂ) (n : ι → ℤ)
 /-- If `f` and `g` have absolutely summable coefficients, so has `f g`: its coefficients are their
 convolution, and its norm is at most the product of the norms ((1.1) for `ℤ × ℤ`). -/
 theorem wiener_mul_aux (f g : C(𝕋, ℂ))
-    (hf : Summable fun k : ℤ => ‖fourierCoeff f k‖)
-    (hg : Summable fun k : ℤ => ‖fourierCoeff g k‖) :
-    (Summable fun k : ℤ => ‖fourierCoeff ((f * g : C(𝕋, ℂ)) : 𝕋 → ℂ) k‖) ∧
-      ∑' k : ℤ, ‖fourierCoeff ((f * g : C(𝕋, ℂ)) : 𝕋 → ℂ) k‖ ≤
-        (∑' k : ℤ, ‖fourierCoeff f k‖) * ∑' k : ℤ, ‖fourierCoeff g k‖ ∧
-      ∀ n : ℤ, HasSum (fun k : ℤ => fourierCoeff f k * fourierCoeff g (n - k))
-        (fourierCoeff ((f * g : C(𝕋, ℂ)) : 𝕋 → ℂ) n) := by
+    (hf : Summable fun k : ℤ => ‖AddCircle.fourierCoeff f k‖)
+    (hg : Summable fun k : ℤ => ‖AddCircle.fourierCoeff g k‖) :
+    (Summable fun k : ℤ => ‖AddCircle.fourierCoeff ((f * g : C(𝕋, ℂ)) : 𝕋 → ℂ) k‖) ∧
+      ∑' k : ℤ, ‖AddCircle.fourierCoeff ((f * g : C(𝕋, ℂ)) : 𝕋 → ℂ) k‖ ≤
+        (∑' k : ℤ, ‖AddCircle.fourierCoeff f k‖) * ∑' k : ℤ, ‖AddCircle.fourierCoeff g k‖ ∧
+      ∀ n : ℤ, HasSum (fun k : ℤ => AddCircle.fourierCoeff f k * AddCircle.fourierCoeff g (n - k))
+        (AddCircle.fourierCoeff ((f * g : C(𝕋, ℂ)) : 𝕋 → ℂ) n) := by
   obtain ⟨h, h1, h2, h3, h4⟩ := wiener_series_aux
-    (fun p : ℤ × ℤ => fourierCoeff f p.1 * fourierCoeff g p.2)
+    (fun p : ℤ × ℤ => AddCircle.fourierCoeff f p.1 * AddCircle.fourierCoeff g p.2)
     (fun p => p.1 + p.2) (hf.mul_norm hg)
   have e : f * g = h := by
     ext x
     refine (wiener_hasSum_aux f hf x).mul_eq (wiener_hasSum_aux g hg x) ?_
     convert h3 x using 2 with p
-    rw [fourier_add]; ring
+    rw [AddCircle.fourier_add]; ring
   rw [e]
   refine ⟨h1, h2.trans_eq ?_, fun n => ?_⟩
   · simp only [norm_mul]
@@ -110,15 +111,15 @@ theorem wiener_mul_aux (f g : C(𝕋, ℂ))
 
 /-- Constants have absolutely summable Fourier coefficients. -/
 theorem wiener_const_aux (r : ℂ) :
-    Summable fun k : ℤ => ‖fourierCoeff (algebraMap ℂ C(𝕋, ℂ) r : 𝕋 → ℂ) k‖ := by
-  have h : fourierCoeff (algebraMap ℂ C(𝕋, ℂ) r : 𝕋 → ℂ) = Pi.single 0 r :=
-    fourierCoeff_const r
+    Summable fun k : ℤ => ‖AddCircle.fourierCoeff (algebraMap ℂ C(𝕋, ℂ) r : 𝕋 → ℂ) k‖ := by
+  have h : AddCircle.fourierCoeff (algebraMap ℂ C(𝕋, ℂ) r : 𝕋 → ℂ) = Pi.single 0 r :=
+    AddCircle.fourierCoeff_const r
   rw [h]
   exact (hasSum_single (0 : ℤ) fun k hk => by simp [hk]).summable
 
 /-- The Wiener algebra: continuous functions with absolutely summable Fourier coefficients. -/
 def Wiener : Subalgebra ℂ C(𝕋, ℂ) where
-  carrier := {f | Summable fun n : ℤ => ‖fourierCoeff f n‖}
+  carrier := {f | Summable fun n : ℤ => ‖AddCircle.fourierCoeff f n‖}
   mul_mem' := by exact fun hf hg => (wiener_mul_aux _ _ hf hg).1
   add_mem' := by
     exact fun hf hg => .of_nonneg_of_le (fun _ => norm_nonneg _)
@@ -129,7 +130,7 @@ def Wiener : Subalgebra ℂ C(𝕋, ℂ) where
 noncomputable def ev (f : Wiener) (x : 𝕋) : ℂ := (f : C(𝕋, ℂ)) x
 
 /-- The `n`-th Fourier coefficient `f̂(n)` of an element of the Wiener algebra. -/
-noncomputable def coeff (f : Wiener) (n : ℤ) : ℂ := fourierCoeff (f : C(𝕋, ℂ)) n
+noncomputable def coeff (f : Wiener) (n : ℤ) : ℂ := AddCircle.fourierCoeff (f : C(𝕋, ℂ)) n
 
 /-- The norm `‖f‖_A = ∑ |f̂(n)|` of the Wiener algebra. -/
 noncomputable def wnorm (f : Wiener) : ℝ := ∑' n, ‖coeff f n‖
@@ -153,27 +154,27 @@ theorem ev_ext {f g : Wiener} (h : ∀ x, ev f x = ev g x) : f = g :=
 theorem continuous_ev (f : Wiener) : Continuous (ev f) := (f : C(𝕋, ℂ)).continuous
 
 /-- The Fourier coefficients of an element of the Wiener algebra are absolutely summable. -/
-theorem summable_norm_coeff (f : Wiener) : Summable fun n : ℤ => ‖coeff f n‖ := f.2
+theorem summable_norm_coeff (f : Wiener) : Summable fun n : ℤ => ‖coeff f n‖ := f.property
 
 /-- The norm `∑ |f̂(n)|` is not negative. -/
 theorem wnorm_nonneg (f : Wiener) : 0 ≤ wnorm f := tsum_nonneg fun _ => norm_nonneg _
 
 /-- Every element of the Wiener algebra is the sum of its Fourier series. -/
 theorem hasSum_ev (f : Wiener) (x : 𝕋) :
-    HasSum (fun n : ℤ => coeff f n * fourier n x) (ev f x) := by
-  exact wiener_hasSum_aux _ f.2 x
+    HasSum (fun n : ℤ => coeff f n * AddCircle.fourier n x) (ev f x) := by
+  exact wiener_hasSum_aux _ f.property x
 
 /-- Every value is bounded by the norm: `|f(x)| ≤ ∑ |f̂(n)|`. -/
 theorem norm_ev_le_wnorm (f : Wiener) (x : 𝕋) : ‖ev f x‖ ≤ wnorm f := by
   refine (hasSum_ev f x).norm_le_of_bounded (summable_norm_coeff f).hasSum fun n => ?_
-  rw [norm_mul, fourier_apply, Circle.norm_coe, mul_one]
+  rw [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, mul_one]
 
 /-- (1.1) If `∑ |a_j| < ∞`, the series `∑ a_j exp (i n_j x)` with arbitrary frequencies is in the
 Wiener algebra, with norm at most `∑ |a_j|`; its `k`-th coefficient is `∑_{n_j = k} a_j`. -/
 theorem exists_wiener_of_series {ι : Type*} (a : ι → ℂ) (n : ι → ℤ)
     (h : Summable fun i => ‖a i‖) :
     ∃ g : Wiener, wnorm g ≤ ∑' i, ‖a i‖ ∧
-      (∀ x : 𝕋, HasSum (fun i => a i * fourier (n i) x) (ev g x)) ∧
+      (∀ x : 𝕋, HasSum (fun i => a i * AddCircle.fourier (n i) x) (ev g x)) ∧
       ∀ k : ℤ, HasSum (fun i => if n i = k then a i else 0) (coeff g k) := by
   obtain ⟨g, h1, h2, h3, h4⟩ := wiener_series_aux a n h
   exact ⟨⟨g, h1⟩, h2, h3, h4⟩
@@ -184,12 +185,12 @@ theorem coeff_add (f g : Wiener) (n : ℤ) : coeff (f + g) n = coeff f n + coeff
 
 /-- The coefficients of the scalar multiple `c f` are `c f̂(n)`. -/
 theorem coeff_smul (c : ℂ) (f : Wiener) (n : ℤ) : coeff (c • f) n = c * coeff f n := by
-  exact fourierCoeff.const_smul ((f : C(𝕋, ℂ)) : 𝕋 → ℂ) c n
+  exact AddCircle.fourierCoeff_const_smul ((f : C(𝕋, ℂ)) : 𝕋 → ℂ) c n
 
 /-- The coefficients of a product are the convolution `∑_k f̂(k) ĝ(n - k)` of the coefficients. -/
 theorem hasSum_coeff_mul (f g : Wiener) (n : ℤ) :
     HasSum (fun k : ℤ => coeff f k * coeff g (n - k)) (coeff (f * g) n) := by
-  exact (wiener_mul_aux f g f.2 g.2).2.2 n
+  exact (wiener_mul_aux f g f.property g.property).2.2 n
 
 /-- The triangle inequality for the Wiener norm. -/
 theorem wnorm_add_le (f g : Wiener) : wnorm (f + g) ≤ wnorm f + wnorm g := by
@@ -205,12 +206,12 @@ theorem wnorm_smul (c : ℂ) (f : Wiener) : wnorm (c • f) = ‖c‖ * wnorm f 
 
 /-- The Wiener norm is submultiplicative: `‖f g‖_A ≤ ‖f‖_A ‖g‖_A`. -/
 theorem wnorm_mul_le (f g : Wiener) : wnorm (f * g) ≤ wnorm f * wnorm g := by
-  exact (wiener_mul_aux f g f.2 g.2).2.1
+  exact (wiener_mul_aux f g f.property g.property).2.1
 
 /-- The character `x ↦ exp (i m x)` is in the Wiener algebra, with norm `1`. Its `m`-th coefficient
 is `1`, all others are `0`. -/
 theorem exists_character (m : ℤ) :
-    ∃ e : Wiener, wnorm e = 1 ∧ (∀ x, ev e x = fourier m x) ∧
+    ∃ e : Wiener, wnorm e = 1 ∧ (∀ x, ev e x = AddCircle.fourier m x) ∧
     ∀ k : ℤ, coeff e k = if k = m then 1 else 0 := by
   obtain ⟨e, -, h2, h3⟩ := exists_wiener_of_series (fun _ : Unit => (1 : ℂ)) (fun _ => m)
     .of_finite
@@ -230,7 +231,7 @@ theorem exists_dilation (f : Wiener) (m : ℤ) : ∃ g : Wiener, wnorm g ≤ wno
     (summable_norm_coeff f)
   refine ⟨g, h1, fun x => (h2 x).unique ?_, h3⟩
   convert hasSum_ev f (m • x) using 3 with k
-  rw [fourier_apply, fourier_apply, smul_smul, mul_comm m k]
+  rw [AddCircle.fourier_apply, AddCircle.fourier_apply, smul_smul, mul_comm m k]
 
 /-- (1.2) A uniform limit of elements of the Wiener algebra with norms at most `B` is in the
 algebra, with norm at most `B`. -/
@@ -241,15 +242,15 @@ theorem exists_wiener_of_tendsto (f : ℕ → Wiener) (g : 𝕋 → ℂ) (B : �
   have hg : Continuous g :=
     h.continuous (Eventually.of_forall fun j => continuous_ev (f j)).frequently
   have hlim (k : ℤ) :
-      Tendsto (fun j => coeff (f j) k) atTop (𝓝 (fourierCoeff g k)) := by
+      Tendsto (fun j => coeff (f j) k) atTop (𝓝 (AddCircle.fourierCoeff g k)) := by
     refine tendsto_integral_of_dominated_convergence (fun _ => B) (fun j => ?_)
       (integrable_const _) (fun j => ?_) ?_
-    · exact ((fourier (-k)).continuous.smul (continuous_ev (f j))).aestronglyMeasurable
+    · exact ((AddCircle.fourier (-k)).continuous.smul (continuous_ev (f j))).aestronglyMeasurable
     · refine Eventually.of_forall fun x => ?_
-      rw [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+      rw [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       exact (norm_ev_le_wnorm (f j) x).trans (hB j)
     · exact Eventually.of_forall fun x => (h.tendsto_at x).const_smul _
-  have hs (s : Finset ℤ) : ∑ k ∈ s, ‖fourierCoeff g k‖ ≤ B :=
+  have hs (s : Finset ℤ) : ∑ k ∈ s, ‖AddCircle.fourierCoeff g k‖ ≤ B :=
     le_of_tendsto' (tendsto_finsetSum s fun k _ => (hlim k).norm) fun j =>
       ((summable_norm_coeff (f j)).sum_le_tsum s fun _ _ => norm_nonneg _).trans (hB j)
   exact ⟨⟨⟨g, hg⟩, summable_of_sum_le (fun _ => norm_nonneg _) hs⟩,
@@ -266,7 +267,7 @@ theorem wiener_wnorm_pow_aux (a : Wiener) (j : ℕ) : wnorm (a ^ j) ≤ wnorm a 
   induction j with
   | zero =>
     obtain ⟨e, h1, h2, -⟩ := exists_character 0
-    have he : e = 1 := ev_ext fun x => by rw [h2, ev_one, fourier_zero]
+    have he : e = 1 := ev_ext fun x => by rw [h2, ev_one, AddCircle.fourier_zero]
     rw [pow_zero, pow_zero, ← he, h1]
   | succ j ih =>
     rw [pow_succ, pow_succ]

@@ -29,7 +29,7 @@ lemma LocalChart.shrink {E : Type*} [TopologicalSpace E] {f : X → E} (h : Loca
   obtain ⟨W, hW, hW', hx'⟩ := mem_nhds_iff.mp (inter_mem hs (hV.mem_nhds hx))
   have hWV : W ⊆ V := hW.trans inter_subset_right
   exact ⟨⟨W, hW'⟩, hx', hW.trans inter_subset_left, hf.comp
-    (.inclusion hWV (hW'.preimage continuous_subtype_val))⟩
+    (.inclusion hWV (hW'.preimage continuous_subtypeVal))⟩
 
 lemma LocalChart.box {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E}
     (h : LocalChart f x) (hs : s ∈ 𝓝 x) :
@@ -48,7 +48,7 @@ lemma LocalChart.box {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f :
     refine Subset.antisymm (range_subset_iff.mpr fun y => y.property.2) ?_
     intro y hy
     obtain ⟨z, rfl⟩ := hr' hy
-    exact ⟨⟨z.1, z.2, hy⟩, rfl⟩
+    exact ⟨⟨z.val, z.property, hy⟩, rfl⟩
   rw [he]
   exact convex_ball _ _
 

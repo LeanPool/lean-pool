@@ -241,7 +241,7 @@ private theorem active_bound (hR : 1 ≤ R)
     linarith only [h]
   have he : exp (R/4) ≤ exp (-2*R) * len R ^ 3 := by
     rw [show R/4 = -2*R + (3:ℕ)* (0.75*R) by push_cast; ring,
-      exp_add, exp_nat_mul]
+      exp_add, exp_natCast_mul]
     gcongr
     exact le_add_of_nonneg_left zero_le_one
   calc

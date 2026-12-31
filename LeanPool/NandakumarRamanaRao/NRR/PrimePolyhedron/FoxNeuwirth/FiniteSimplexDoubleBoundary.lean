@@ -39,15 +39,15 @@ def DeletedVertexPair (n : Nat) :=
 /-- The index of `b` after deleting the distinct index `a`. This is the total inverse of
 `a.succAbove` on the complement of `a`, expressed without the newer partial `Fin.predAbove` API. -/
 def deletedIndex {m : Nat} (a b : Fin (m + 1)) (hab : a ≠ b) : Fin m := by
-  have habv : a.1 ≠ b.1 := by
+  have habv : a.val ≠ b.val := by
     intro h
     exact hab (Fin.ext h)
-  by_cases hba : b.1 < a.1
-  · exact ⟨b.1, by omega⟩
-  · exact ⟨b.1 - 1, by omega⟩
+  by_cases hba : b.val < a.val
+  · exact ⟨b.val, by omega⟩
+  · exact ⟨b.val - 1, by omega⟩
 
 @[simp] theorem deletedIndex_val {m : Nat} (a b : Fin (m + 1)) (hab : a ≠ b) :
-    (deletedIndex a b hab).1 = if b.1 < a.1 then b.1 else b.1 - 1 := by
+    (deletedIndex a b hab).val = if b.val < a.val then b.val else b.val - 1 := by
   unfold deletedIndex
   split <;> rfl
 
@@ -57,7 +57,7 @@ def deletedIndex {m : Nat} (a b : Fin (m + 1)) (hab : a ≠ b) : Fin m := by
   apply Fin.ext
   rw [fin_succAbove_val]
   simp only [deletedIndex_val]
-  have habv : a.1 ≠ b.1 := by
+  have habv : a.val ≠ b.val := by
     intro h
     exact hab (Fin.ext h)
   split_ifs <;> omega
@@ -76,7 +76,7 @@ def sequentialDeletionEquiv (n : Nat) :
   toFun z :=
     ⟨(z.1, z.1.succAbove z.2), (Fin.succAbove_ne z.1 z.2).symm⟩
   invFun z :=
-    ⟨z.1.1, deletedIndex z.1.1 z.1.2 z.2⟩
+    ⟨z.val.1, deletedIndex z.val.1 z.val.2 z.property⟩
   left_inv := by
     rintro ⟨j, k⟩
     simp
@@ -97,7 +97,7 @@ noncomputable instance deletedVertexPairDecidableEq (n : Nat) :
 
 /-- Swap the two deleted original vertices. -/
 def swapDeletedVertexPair (n : Nat) : DeletedVertexPair n → DeletedVertexPair n :=
-  fun z => ⟨(z.1.2, z.1.1), Ne.symm z.2⟩
+  fun z => ⟨(z.val.2, z.val.1), Ne.symm z.property⟩
 
 /-- Swapping deleted vertices is an involution. -/
 theorem swapDeletedVertexPair_involutive (n : Nat) :
@@ -110,8 +110,8 @@ theorem swapDeletedVertexPair_involutive (n : Nat) :
 theorem swapDeletedVertexPair_ne (n : Nat) (z : DeletedVertexPair n) :
     swapDeletedVertexPair n z ≠ z := by
   intro h
-  have hfirst := congrArg (fun w : DeletedVertexPair n => w.1.1) h
-  exact z.2 hfirst.symm
+  have hfirst := congrArg (fun w : DeletedVertexPair n => w.val.1) h
+  exact z.property hfirst.symm
 
 /-- The two orders of deleting distinct vertices induce the same ordered codimension-two face. -/
 theorem double_succAbove_eq
@@ -123,7 +123,7 @@ theorem double_succAbove_eq
   funext i
   apply Fin.ext
   simp only [fin_succAbove_val, deletedIndex_val]
-  have habv : a.1 ≠ b.1 := by
+  have habv : a.val ≠ b.val := by
     intro h
     exact hab (Fin.ext h)
   split_ifs <;> omega
@@ -155,37 +155,37 @@ theorem double_faceSign_swap
       -(SimplicialChain.faceSign b *
         SimplicialChain.faceSign (deletedIndex b a hab.symm) : R) := by
   simp only [SimplicialChain.faceSign]
-  by_cases h : a.1 < b.1
-  · have habv : (deletedIndex a b hab).1 = b.1 - 1 := by
+  by_cases h : a.val < b.val
+  · have habv : (deletedIndex a b hab).val = b.val - 1 := by
       rw [deletedIndex_val]
       simp [Nat.not_lt.mpr (Nat.le_of_lt h)]
-    have hbav : (deletedIndex b a hab.symm).1 = a.1 := by
+    have hbav : (deletedIndex b a hab.symm).val = a.val := by
       rw [deletedIndex_val]
       simp [h]
     rw [habv, hbav]
     rw [← pow_add, ← pow_add]
-    have hexp : a.1 + (b.1 - 1) + 1 = b.1 + a.1 := by omega
+    have hexp : a.val + (b.val - 1) + 1 = b.val + a.val := by omega
     calc
-      (-1 : R) ^ (a.1 + (b.1 - 1)) =
-          -((-1 : R) ^ (a.1 + (b.1 - 1) + 1)) := by ring
-      _ = -((-1 : R) ^ (b.1 + a.1)) := by rw [hexp]
-  · have hba : b.1 < a.1 := lt_of_le_of_ne (Nat.le_of_not_gt h) (by
+      (-1 : R) ^ (a.val + (b.val - 1)) =
+          -((-1 : R) ^ (a.val + (b.val - 1) + 1)) := by ring
+      _ = -((-1 : R) ^ (b.val + a.val)) := by rw [hexp]
+  · have hba : b.val < a.val := lt_of_le_of_ne (Nat.le_of_not_gt h) (by
       intro heq
       exact hab (Fin.ext heq.symm))
-    have habv : (deletedIndex a b hab).1 = b.1 := by
+    have habv : (deletedIndex a b hab).val = b.val := by
       rw [deletedIndex_val]
       simp [hba]
-    have hbav : (deletedIndex b a hab.symm).1 = a.1 - 1 := by
+    have hbav : (deletedIndex b a hab.symm).val = a.val - 1 := by
       rw [deletedIndex_val]
       simp [Nat.not_lt.mpr (Nat.le_of_lt hba)]
     rw [habv, hbav]
     rw [← pow_add, ← pow_add]
-    have hexp : a.1 + b.1 = b.1 + (a.1 - 1) + 1 := by omega
+    have hexp : a.val + b.val = b.val + (a.val - 1) + 1 := by omega
     calc
-      (-1 : R) ^ (a.1 + b.1) =
-          -((-1 : R) ^ (a.1 + b.1 + 1)) := by ring
-      _ = -((-1 : R) ^ (b.1 + (a.1 - 1))) := by
-        have : a.1 + b.1 + 1 = b.1 + (a.1 - 1) + 2 := by omega
+      (-1 : R) ^ (a.val + b.val) =
+          -((-1 : R) ^ (a.val + b.val + 1)) := by ring
+      _ = -((-1 : R) ^ (b.val + (a.val - 1))) := by
+        have : a.val + b.val + 1 = b.val + (a.val - 1) + 2 := by omega
         rw [this, pow_add]
         ring
 

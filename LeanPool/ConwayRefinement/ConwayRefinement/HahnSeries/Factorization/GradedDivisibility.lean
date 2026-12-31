@@ -79,7 +79,7 @@ theorem isPrincipalRVImage_iff (x : DegreeGraded K) :
     have hBHomogeneous :
         w.rvInitialFormHom B ∈ w.homogeneousClasses := by
       rw [← w.coe_rvHomogeneous]
-      exact (w.rvHomogeneous B).2
+      exact (w.rvHomogeneous B).property
     refine ⟨?_, hBHomogeneous, ?_⟩
     · rw [hBInitial]
       intro hzero

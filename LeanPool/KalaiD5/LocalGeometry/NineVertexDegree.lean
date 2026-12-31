@@ -240,11 +240,11 @@ theorem natCard_edges_mem_eq_four_or_eight (hX : PolytopeSet X)
     omega
   have h2 : 2 * Nat.card {G : Face X // G.rank = 3 ∧ w ∈ (G : Set E)} ≤ edgePairs X N N := by
     have hT := fun C : {G : Face X // G.rank = 3 ∧ w ∈ (G : Set E)} ↦
-      exists_triangle hX hw C.2.1 C.2.2 (htri C.1 C.2.1 C.2.2)
+      exists_triangle hX hw C.property.1 C.property.2 (htri C.val C.property.1 C.property.2)
     choose a b hab haw hbw hext hwa hwb hab' using hT
     let f : {G : Face X // G.rank = 3 ∧ w ∈ (G : Set E)} × Bool → E × E :=
       fun p ↦ if p.2 then (a p.1, b p.1) else (b p.1, a p.1)
-    have hfext : ∀ p, extremePoints ℝ (p.1.1 : Set E) = {w, (f p).1, (f p).2} := by
+    have hfext : ∀ p, extremePoints ℝ (p.1.val : Set E) = {w, (f p).1, (f p).2} := by
       rintro ⟨C, i⟩
       cases i
       · simp only [f, Bool.false_eq_true, ite_false, hext C]
@@ -267,7 +267,7 @@ theorem natCard_edges_mem_eq_four_or_eight (hX : PolytopeSet X)
       rintro ⟨C, i⟩ - ⟨C', j⟩ - hpq
       have hpoly : ∀ G : Face X, PolytopeSet (G : Set E) := fun G ↦ G.isFaceOf.polytopeSet hX
       have hCC : C = C' := Subtype.ext (SetLike.coe_injective
-        ((hpoly C.1).eq_of_extremePoints_eq (hpoly C'.1)
+        ((hpoly C.val).eq_of_extremePoints_eq (hpoly C'.val)
           (by rw [hfext (C, i), hfext (C', j), hpq])))
       subst hCC
       cases i <;> cases j <;> simp only [f, Bool.false_eq_true, ite_false, ite_true,

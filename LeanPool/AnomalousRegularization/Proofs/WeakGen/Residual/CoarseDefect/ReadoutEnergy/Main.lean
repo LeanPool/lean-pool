@@ -350,15 +350,15 @@ def WeakReadoutWindowEnergyStatement (plan : WeakPassagePlan) : Prop :=
     -- the clauses exported by `WeakCoarseHighEnergyAt`: the top family and the truncations
     (∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
       ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
         r.Ur (c.M + A.Jw) v t) →
     (∀ j, c.M < j → j ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (j - 1)).comps,
       ∀ t ∈ Set.Icc (r.tq j) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (j - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (j - 1) v t) =
           r.Ur (j - 1) v t) →
     ∀ (i : ℕ) (_hi : c.M < i) (_hit : i ≤ c.M + A.Jw) (h : WeakComparisonInput r i),
     strongEnergyUpTo (c.D.eps (i - 1)) (c.D.κ c.M)
-        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (r.tq i) (r.a + A.T₀) ord
         (cdW c m (k + 1 + Dc) (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi) ≤
       ENNReal.ofReal (weakReadoutWindowConst (plan.radius R) R m ord * h.Φ)
@@ -427,30 +427,30 @@ children of the squared readout weight times the form of the child. -/
 theorem rweQ_readout_le {ω : ℕ → ℝ} (hω : ∀ j, 0 ≤ ω j) (c : WeakPassageInstance plan R)
     (m K' : ℕ) (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i : ℕ)
     (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root))
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root))
     (v : CompIn (c.stage i).comps) (n : ℕ)
     (hn : (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v.1).card ≤ n) :
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v.val).card ≤ n) :
     rweQ ω (cdReadout c m K' hK i (fun _ => True) U v).val ≤
       (n : ℝ) * ∑ v' : CompIn (c.stage (i - 1)).comps,
-        if compParent i v'.1 = v.1 then cdWeight c i v'.1 ^ 2 * rweQ ω (U v').val else 0 := by
-  have key := rwe_sum_ite_le (E := ScalarH v.1.root) (K := K') hω
-    (fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v.1 ∧ True)
-    (fun v' => cdWeight c i v'.1) (fun v' => truncateTorusHk (hK v'.1) (U v')) n
+        if compParent i v'.val = v.val then cdWeight c i v'.val ^ 2 * rweQ ω (U v').val else 0 := by
+  have key := rwe_sum_ite_le (E := ScalarH v.val.root) (K := K') hω
+    (fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v.val ∧ True)
+    (fun v' => cdWeight c i v'.val) (fun v' => truncateTorusHk (hK v'.val) (U v')) n
     (by simpa only [and_true] using hn)
   have hdef : rweQ ω (cdReadout c m K' hK i (fun _ => True) U v).val =
       rweQ ω (∑ v' : CompIn (c.stage (i - 1)).comps,
-        if compParent i v'.1 = v.1 ∧ True then
-          cdWeight c i v'.1 • truncateTorusHk (hK v'.1) (U v') else (0 : TorusHk K' (ScalarH
-            v.1.root))).val := by
+        if compParent i v'.val = v.val ∧ True then
+          cdWeight c i v'.val • truncateTorusHk (hK v'.val) (U v') else (0 : TorusHk K' (ScalarH
+            v.val.root))).val := by
     unfold cdReadout
     congr!
   rw [hdef]
   refine key.trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
   refine Finset.sum_le_sum fun v' _ => ?_
-  by_cases h : compParent i v'.1 = v.1
+  by_cases h : compParent i v'.val = v.val
   · simp only [h, and_self, ite_true]
-    exact mul_le_mul_of_nonneg_left (rweQ_truncate_le hω (hK v'.1) (U v').val) (sq_nonneg _)
+    exact mul_le_mul_of_nonneg_left (rweQ_truncate_le hω (hK v'.val) (U v').val) (sq_nonneg _)
   · simp [h]
 
 open scoped Classical in
@@ -460,24 +460,25 @@ theorem rweTransfer_parent (hMass : WeakReadoutMassStatement plan) {ω : ℕ →
     (hω : ∀ j, 0 ≤ ω j)
     (c : WeakPassageInstance plan R) (m K' : ℕ) (hK : ∀ w, K' ≤ weakReductionReserve R m w)
     (i : ℕ) (U : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      TorusHk (weakReductionReserve R m v'.1) (ScalarH v'.1.root)) (n : ℕ)
+      TorusHk (weakReductionReserve R m v'.val) (ScalarH v'.val.root)) (n : ℕ)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (v : CompIn (c.stage i).comps) :
-    (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ *
+    (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
       rweQ ω (cdReadout c m K' hK i (fun _ => True) U v).val ≤
     (n : ℝ) * ∑ v' : CompIn (c.stage (i - 1)).comps,
-        (weakMass c.D A.Nw A.Jw A.η₀ v'.1)⁻¹ * rweQ ω (U v').val := by
+        (weakMass c.D A.Nw A.Jw A.η₀ v'.val)⁻¹ * rweQ ω (U v').val := by
   have hπ : ∀ v : Comp, 0 < weakMass c.D A.Nw A.Jw A.η₀ v := fun v => PartB.partB_mass_pos c v
-  have h1 := rweQ_readout_le hω c m K' hK i U v n (hfib v.1)
-  have hpv : 0 ≤ (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ := inv_nonneg.2 (hπ _).le
-  calc (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * rweQ ω (cdReadout c m K' hK i (fun _ => True) U v).val
-      ≤ (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * ((n : ℝ) * ∑ v' : CompIn (c.stage (i - 1)).comps,
-          if compParent i v'.1 = v.1 then cdWeight c i v'.1 ^ 2 * rweQ ω (U v').val else 0) :=
+  have h1 := rweQ_readout_le hω c m K' hK i U v n (hfib v.val)
+  have hpv : 0 ≤ (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ := inv_nonneg.2 (hπ _).le
+  calc (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ *
+      rweQ ω (cdReadout c m K' hK i (fun _ => True) U v).val
+      ≤ (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * ((n : ℝ) * ∑ v' : CompIn (c.stage (i - 1)).comps,
+          if compParent i v'.val = v.val then cdWeight c i v'.val ^ 2 * rweQ ω (U v').val else 0) :=
         mul_le_mul_of_nonneg_left h1 hpv
     _ = (n : ℝ) * ∑ v' : CompIn (c.stage (i - 1)).comps,
-          if compParent i v'.1 = v.1 then
-            (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * cdWeight c i v'.1 ^ 2 * rweQ ω (U v').val
+          if compParent i v'.val = v.val then
+            (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * cdWeight c i v'.val ^ 2 * rweQ ω (U v').val
           else 0 := by
         rw [mul_left_comm, Finset.mul_sum]
         congr 1
@@ -486,11 +487,11 @@ theorem rweTransfer_parent (hMass : WeakReadoutMassStatement plan) {ω : ℕ →
         · ring
         · simp
     _ ≤ (n : ℝ) * ∑ v' : CompIn (c.stage (i - 1)).comps,
-        (weakMass c.D A.Nw A.Jw A.η₀ v'.1)⁻¹ * rweQ ω (U v').val := by
+        (weakMass c.D A.Nw A.Jw A.η₀ v'.val)⁻¹ * rweQ ω (U v').val := by
         refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun v' _ => ?_) (Nat.cast_nonneg _)
-        by_cases h : compParent i v'.1 = v.1
+        by_cases h : compParent i v'.val = v.val
         · simp only [h, ite_true]
-          have hm := (hMass c i v'.1).1
+          have hm := (hMass c i v'.val).1
           rw [h] at hm
           exact mul_le_mul_of_nonneg_right hm (rweQ_nonneg hω _)
         · simp only [h, ite_false]
@@ -533,24 +534,24 @@ theorem rwe_partA (hcommon : WeakPassageCommonOK plan) (hok : WeakCoarsePlanOK p
       WeakStagePassage (weakPassageRawSetting c) (weakPassageRawClock r) m Uhi Whi j)
     (hvr : ∀ v : CompIn (c.stage (c.M + A.Jw)).comps,
       ∀ t ∈ Set.Icc (r.tq (c.M + A.Jw + 1)) (r.a + A.T₀),
-      truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (c.M + A.Jw) v t) =
+      truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (c.M + A.Jw) v t) =
         r.Ur (c.M + A.Jw) v t)
     (hval : ∀ j, c.M < j → j ≤ c.M + A.Jw → ∀ v : CompIn (c.stage (j - 1)).comps,
       ∀ t ∈ Set.Icc (r.tq j) (r.a + A.T₀),
-        truncateTorusHk (weakReductionReserve_kw_le R m v.1) (Uhi (j - 1) v t) =
+        truncateTorusHk (weakReductionReserve_kw_le R m v.val) (Uhi (j - 1) v t) =
           r.Ur (j - 1) v t)
     (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw) (Φ : ℝ)
     (hΦ : ∀ t ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀),
-      weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+      weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
         (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ Φ)
     (t : ℝ) (ht : t ∈ Set.Icc (r.tq i) (r.a + A.T₀)) :
     ENNReal.ofReal (massNormSq (plan.radius R * c.D.eps (i - 1))
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (Uhi (i - 1) v t).val)) +
       ENNReal.ofReal (c.D.κ c.M / 2) *
         ∫⁻ τ in Set.Icc (r.tq i) (r.a + A.T₀),
           ENNReal.ofReal (massGradNormSq (plan.radius R * c.D.eps (i - 1))
-            (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+            (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
             (fun v => (Whi (i - 1) v τ).val)) ≤
       ENNReal.ofReal (weakCoarseHighConst (plan.radius R) R m * Φ ^ 2) := by
   classical
@@ -584,13 +585,13 @@ open scoped Classical in
 theorem rwe_sup_bound (hMass : WeakReadoutMassStatement plan) (c : WeakPassageInstance plan R)
     (m K' : ℕ) (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i ord n : ℕ)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j) (ρ₂ s : ℝ) (hs0 : 0 ≤ s)
     (hρ : c.D.eps (i - 1) = s * ρ₂) (v : CompIn (c.stage i).comps) (t : ℝ) :
-    (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * factorialNormSqUpTo (c.D.eps (i - 1)) ord
+    (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * factorialNormSqUpTo (c.D.eps (i - 1)) ord
         (cdW c m K' hK i Uhi v t).val ≤
       (n : ℝ) * (radiusChangeFactor s ord ^ 2 * massNormSq ρ₂
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (Uhi (i - 1) v t).val)) := by
   have hπ : ∀ v : Comp, 0 < weakMass c.D A.Nw A.Jw A.η₀ v := fun v => PartB.partB_mass_pos c v
   have e : factorialNormSqUpTo (c.D.eps (i - 1)) ord (cdW c m K' hK i Uhi v t).val =
@@ -606,9 +607,9 @@ theorem rwe_sup_bound (hMass : WeakReadoutMassStatement plan) (c : WeakPassageIn
   refine Finset.sum_le_sum fun v' _ => ?_
   have h1 := rweQ_up_radius_le ρ₂ s hs0 ord (Uhi (i - 1) v' t).val
   rw [← hρ] at h1
-  calc (weakMass c.D A.Nw A.Jw A.η₀ v'.1)⁻¹ * rweQ (rweWUp (c.D.eps (i - 1)) ord)
+  calc (weakMass c.D A.Nw A.Jw A.η₀ v'.val)⁻¹ * rweQ (rweWUp (c.D.eps (i - 1)) ord)
         (Uhi (i - 1) v' t).val
-      ≤ (weakMass c.D A.Nw A.Jw A.η₀ v'.1)⁻¹ *
+      ≤ (weakMass c.D A.Nw A.Jw A.η₀ v'.val)⁻¹ *
           (radiusChangeFactor s ord ^ 2 * factorialNormSq ρ₂ (Uhi (i - 1) v' t).val) :=
         mul_le_mul_of_nonneg_left h1 (inv_nonneg.2 (hπ _).le)
     _ = _ := by ring
@@ -618,17 +619,17 @@ open scoped Classical in
 theorem rwe_grad_bound (hMass : WeakReadoutMassStatement plan) (c : WeakPassageInstance plan R)
     (m K' : ℕ) (hK : ∀ w, K' ≤ weakReductionReserve R m w) (i ord n : ℕ)
     (hfib : ∀ v : Comp, (Finset.univ.filter
-      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.1 = v).card ≤ n)
+      fun v' : CompIn (c.stage (i - 1)).comps => compParent i v'.val = v).card ≤ n)
     (Uhi : ∀ j, WeakStageFamily (weakPassageRawSetting c) m j)
     (Whi : ∀ j, WeakStageLift (weakPassageRawSetting c) m j) (ρ₂ s : ℝ) (hs0 : 0 ≤ s)
     (hρ : c.D.eps (i - 1) = s * ρ₂) (v : CompIn (c.stage i).comps) (τ : ℝ)
     (hτ : ∀ v' : CompIn (c.stage (i - 1)).comps,
-      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v'.1)) (Whi (i - 1) v' τ) =
+      truncateTorusHk (Nat.le_succ (weakReductionReserve R m v'.val)) (Whi (i - 1) v' τ) =
         Uhi (i - 1) v' τ) :
-    (weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹ * gradFactorialNormSqUpTo (c.D.eps (i - 1)) ord
+    (weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹ * gradFactorialNormSqUpTo (c.D.eps (i - 1)) ord
         (cdW c m K' hK i Uhi v τ).val ≤
       (n : ℝ) * (radiusChangeFactor s ord ^ 2 * massGradNormSq ρ₂
-        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+        (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
         (fun v => (Whi (i - 1) v τ).val)) := by
   have hπ : ∀ v : Comp, 0 < weakMass c.D A.Nw A.Jw A.η₀ v := fun v => PartB.partB_mass_pos c v
   have e : gradFactorialNormSqUpTo (c.D.eps (i - 1)) ord (cdW c m K' hK i Uhi v τ).val =
@@ -649,9 +650,9 @@ theorem rwe_grad_bound (hMass : WeakReadoutMassStatement plan) (c : WeakPassageI
     rw [← hτ v']
     exact rweQ_truncate_le (rweWGr_nonneg _ ord) (Nat.le_succ _) (Whi (i - 1) v' τ).val
   rw [rweQ_gradFactorialNormSq]
-  calc (weakMass c.D A.Nw A.Jw A.η₀ v'.1)⁻¹ * rweQ (rweWGr (c.D.eps (i - 1)) ord)
+  calc (weakMass c.D A.Nw A.Jw A.η₀ v'.val)⁻¹ * rweQ (rweWGr (c.D.eps (i - 1)) ord)
         (Uhi (i - 1) v' τ).val
-      ≤ (weakMass c.D A.Nw A.Jw A.η₀ v'.1)⁻¹ *
+      ≤ (weakMass c.D A.Nw A.Jw A.η₀ v'.val)⁻¹ *
           (radiusChangeFactor s ord ^ 2 * rweQ (rweWGrFull ρ₂) (Whi (i - 1) v' τ).val) :=
         mul_le_mul_of_nonneg_left (h2.trans h1) (inv_nonneg.2 (hπ _).le)
     _ = _ := by ring
@@ -676,13 +677,14 @@ theorem weakReadoutWindowEnergy (hcommon : WeakPassageCommonOK plan) (hok : Weak
   have hI : (Set.Icc (r.tq i) (r.a + A.T₀)).Nonempty := ⟨r.tq i, le_rfl, hwin.2.1⟩
   have hae : ∀ᵐ τ ∂(volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀))),
       ∀ v' : CompIn (c.stage (i - 1)).comps,
-        truncateTorusHk (Nat.le_succ (weakReductionReserve R m v'.1)) (Whi (i - 1) v' τ) =
+        truncateTorusHk (Nat.le_succ (weakReductionReserve R m v'.val)) (Whi (i - 1) v' τ) =
           Uhi (i - 1) v' τ :=
     ae_all_iff.2 fun v' => (hpass i hi hit).2.2.1 v'
   have hA := fun t ht => rwe_partA hcommon hok m hm c r hstart Uhi Whi hpass hvr hval i hi hit
     h.Φ h.mass_bound t ht
   unfold strongEnergyUpTo
-  refine (rwe_energy_abstract (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+  refine (rwe_energy_abstract
+    (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
     (fun v => (hπ _).le)
     (fun v t => factorialNormSqUpTo (c.D.eps (i - 1)) ord
       (cdW c m (k + 1 + Dc) (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi v t).val)
@@ -690,11 +692,11 @@ theorem weakReadoutWindowEnergy (hcommon : WeakPassageCommonOK plan) (hok : Weak
       (cdW c m (k + 1 + Dc) (fun w => hk.trans (weakReductionReserve_kw R m w)) i Uhi v t).val)
     (fun t => radiusChangeFactor (plan.radius R)⁻¹ ord ^ 2 * massNormSq
       (plan.radius R * c.D.eps (i - 1))
-      (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (fun v => (Uhi (i - 1) v t).val))
     (fun τ => radiusChangeFactor (plan.radius R)⁻¹ ord ^ 2 * massGradNormSq
       (plan.radius R * c.D.eps (i - 1))
-      (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+      (fun v : CompIn (c.stage (i - 1)).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (fun v => (Whi (i - 1) v τ).val))
     (Set.Icc (r.tq i) (r.a + A.T₀)) hI (c.D.κ c.M)
     (radiusChangeFactor (plan.radius R)⁻¹ ord ^ 2 *

@@ -147,7 +147,7 @@ private theorem band_boundary_term_bound {n : ℕ} {Q : TopologicalSpace.Opens (
     (hCη : ∀ x, |η x| ≤ |Cη|) (F : (Fin n → ℝ) → (Fin n → ℝ))
     (N : Ici (1 : ℝ)) :
     let w := fun x => v 0 x - v 1 x
-    let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.2)
+    let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.property)
     let fN := fun (N : Ici (1 : ℝ)) x =>
       if |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N then len (F x) else 0
     let gN := fun (i : Fin 2) (N : Ici (1 : ℝ)) x =>
@@ -167,12 +167,13 @@ private theorem band_boundary_term_bound {n : ℕ} {Q : TopologicalSpace.Opens (
     dsimp [gN]
     split_ifs <;> simp [len_nonneg]
   have hχ0 (N : Ici (1 : ℝ)) (s : ℝ) (hs : 2 * N ≤ |s|) : χ N s = 0 :=
-    (evenCutoff_spec N N (zero_lt_one.trans_le N.2) (zero_lt_one.trans_le N.2)).2.2.1 s
+    (evenCutoff_spec N N (zero_lt_one.trans_le N.property) (zero_lt_one.trans_le N.property)).2.2.1
+        s
       (by linarith)
   have hz := (lem_chain Q p hp hpn).1 (v i) (H i) hv1
     {(N : ℝ), -(N : ℝ), 2 * (N : ℝ), -(2 * (N : ℝ))}
     ((Set.finite_singleton _).insert _ |>.insert _ |>.insert _ |>.measure_zero volume)
-  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+  have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
   filter_upwards [ae_mono hμ hz] with x hx
   by_cases he : |v i x| = (N : ℝ) ∨ |v i x| = 2 * N
   · have hG : H i x = 0 := hx (by
@@ -220,8 +221,7 @@ private theorem band_boundary_term_bound {n : ℕ} {Q : TopologicalSpace.Opens (
 each differentiated cutoff produces an integrable term whose integral tends to zero by
 Hölder's inequality and the corresponding single-band estimate. -/
 theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
-    (p : ℝ) (hp : 2 < p) (hpn : p < n)
-    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
+    (p : ℝ) (hp : 2 < p) (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
     (mSeq : Fin 2 → ℕ → Radon.LocalSigned Q) (vSeq : Fin 2 → ℕ → (Fin n → ℝ) → ℝ)
     (hL : SatisfiesLocalFluxAssumptions Q p hp hpn b 2 (by omega) mSeq vSeq)
     (hpos : ∀ i j, (mSeq i j).neg = 0)
@@ -229,15 +229,14 @@ theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (v : Fin 2 → (Fin n → ℝ) → ℝ) (H : Fin 2 → (Fin n → ℝ) → (Fin n → ℝ))
     (hv : ∀ i, IsLocalFluxLimit Q p hp hpn (vSeq i) (v i) (H i))
     (k : ℝ) (hk : 0 < k) (η : (Fin n → ℝ) → ℝ)
-    (hη : ∃ C : ℝ≥0, LipschitzWith C η) (hηc : HasCompactSupport η)
-    (hηQ : tsupport η ⊆ Q) :
+    (hη : ∃ C : ℝ≥0, LipschitzWith C η) (hηc : HasCompactSupport η) (hηQ : tsupport η ⊆ Q) :
     let K := tsupport η
     let B := fun (i : Fin 2) (N : Ici (1 : ℝ)) => K ∩ {x | (N : ℝ) < |v i x| ∧ |v i x| < 2 * N}
     (∀ i : Fin 2, (∀ N, IntegrableOn (fun x => len (H i x) ^ p) (B i N)) ∧
       Tendsto (fun N : Ici (1 : ℝ) => (1 / (N : ℝ)) * ∫ x in B i N, len (H i x) ^ p) atTop (𝓝 0)) →
     let F := fun x => b x (H 0 x) - b x (H 1 x)
     let w := fun x => v 0 x - v 1 x
-    let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.2)
+    let χ := fun (N : Ici (1 : ℝ)) => evenCutoffN N (zero_lt_one.trans_le N.property)
     let Bjoint := fun (N : Ici (1 : ℝ)) =>
       K ∩ {x | |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N}
     (∃ CK : ℝ, 0 ≤ CK ∧ ∀ N : Ici (1 : ℝ),
@@ -269,18 +268,14 @@ theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       (locallyIntegrableOn_of_memLpLoc (hv1 0).2.1).aestronglyMeasurable).mono_measure hμ).sub
       ((aestronglyMeasurable_caratheodory_comp hb.1
       (locallyIntegrableOn_of_memLpLoc (hv1 1).2.1).aestronglyMeasurable).mono_measure hμ)
-  have hBf (N : Ici (1 : ℝ)) :
-      NullMeasurableSet {x | |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N} μ :=
+  have hBf (N : Ici (1 : ℝ)) : NullMeasurableSet {x | |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N} μ :=
     (nullMeasurableSet_lt (continuous_abs.comp_aestronglyMeasurable (hvm 0)).aemeasurable
-        aemeasurable_const).inter
-      (nullMeasurableSet_lt (continuous_abs.comp_aestronglyMeasurable (hvm 1)).aemeasurable
-          aemeasurable_const)
-  have hBg (i : Fin 2) (N : Ici (1 : ℝ)) :
-      NullMeasurableSet {x | (N : ℝ) < |v i x| ∧ |v i x| < 2 * N} μ :=
-    (nullMeasurableSet_lt aemeasurable_const (continuous_abs.comp_aestronglyMeasurable (hvm
-        i)).aemeasurable).inter
-      (nullMeasurableSet_lt (continuous_abs.comp_aestronglyMeasurable (hvm i)).aemeasurable
-          aemeasurable_const)
+    aemeasurable_const).inter (nullMeasurableSet_lt
+    (continuous_abs.comp_aestronglyMeasurable (hvm 1)).aemeasurable aemeasurable_const)
+  have hBg (i : Fin 2) (N : Ici (1 : ℝ)) : NullMeasurableSet
+    {x | (N : ℝ) < |v i x| ∧ |v i x| < 2 * N} μ := (nullMeasurableSet_lt aemeasurable_const
+    (continuous_abs.comp_aestronglyMeasurable (hvm i)).aemeasurable).inter (nullMeasurableSet_lt
+    (continuous_abs.comp_aestronglyMeasurable (hvm i)).aemeasurable aemeasurable_const)
   have hfn (N : Ici (1 : ℝ)) (x) : 0 ≤ fN N x := by
     dsimp [fN]
     split_ifs
@@ -311,7 +306,7 @@ theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   have hT (N : Ici (1 : ℝ)) :
       (Integrable (fun x => len (J 0 N x) ^ p) μ ∧ ∫ x, len (J 0 N x) ^ p ∂μ ≤ C₀ * (2 * N)) ∧
       (Integrable (fun x => len (J 1 N x) ^ p) μ ∧ ∫ x, len (J 1 N x) ^ p ∂μ ≤ C₁ * (2 * N)) := by
-    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.2
+    have hN : 0 < (N : ℝ) := zero_lt_one.trans_le N.property
     exact ⟨hT₀ _ (by positivity) _ (trunc_locJet le_rfl _ (by positivity) (hv1 0)),
       hT₁ _ (by positivity) _ (trunc_locJet le_rfl _ (by positivity) (hv1 1))⟩
   let c := (2 * Λ) ^ q
@@ -337,14 +332,13 @@ theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     refine ⟨hf, (integral_mono_ae hf hg hdom).trans ?_⟩
     rw [integral_const_mul]; simp only [Pi.add_apply]; rw [integral_add (hT N).1.1 (hT N).2.1]
     change c * _ ≤ c * (2 * (|C₀| + |C₁|)) * (N : ℝ)
-    have hN : 0 ≤ 2 * (N : ℝ) := by have := show 1 ≤ (N : ℝ) from N.2; linarith
+    have hN : 0 ≤ 2 * (N : ℝ) := by have := show 1 ≤ (N : ℝ) from N.property; linarith
     rw [mul_assoc, show 2 * (|C₀| + |C₁|) * (N : ℝ) =
       |C₀| * (2 * (N : ℝ)) + |C₁| * (2 * (N : ℝ)) by ring]
     exact mul_le_mul_of_nonneg_left (add_le_add
       ((hT N).1.2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hN))
       ((hT N).2.2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) hN))) hc
-  have hband (N : Ici (1 : ℝ)) :
-      IntegrableOn (fun x => len (F x) ^ q) (Bjoint N) ∧
+  have hband (N : Ici (1 : ℝ)) : IntegrableOn (fun x => len (F x) ^ q) (Bjoint N) ∧
       ∫ x in Bjoint N, len (F x) ^ q = ∫ x, fN N x ^ q ∂μ := by
     let S := {x | |v 0 x| < 2 * N ∧ |v 1 x| < 2 * N}
     have he : (fun x => fN N x ^ q) = S.indicator (fun x => len (F x) ^ q) := by
@@ -401,7 +395,7 @@ theorem localprop.stepb3 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
         ).aestronglyMeasurable
       have hdot := continuous_dot.comp_aestronglyMeasurable (hFm.prodMk (hHm i))
       exact (((hηm.mul htm).mul hdm).mul (hχm.comp_aestronglyMeasurable (hvm (1 - i)))).mul hdot
-    have h := band_term_holder hpq (zero_lt_one.trans_le N.2) hAη (hfn N) (hgn i N)
+    have h := band_term_holder hpq (zero_lt_one.trans_le N.property) hAη (hfn N) (hgn i N)
       (hfm N) (hgm i N) htm (hfE N) (hgE N).1 (hbterm N)
     rwa [(hgE N).2] at h
   have hvan (N : Ici (1 : ℝ)) (x) (hx : x ∉ K) : term N x = 0 := by

@@ -66,7 +66,7 @@ theorem CentralAt.two_le_charge_of_isFullFacet {X : Set E} (hX : PolytopeSet X)
   have hFp : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hX
   have h5F : F.rank = 5 := by rw [hF.1, h5]
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne
     omega
@@ -96,7 +96,7 @@ theorem CentralAt.three_le_squareCost_of_isFullFacet {X : Set E} (hX : PolytopeS
   have hFp : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hX
   have h5F : F.rank = 5 := by rw [hF.1, h5]
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, h5F]; omega
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne
     omega
@@ -272,10 +272,10 @@ theorem CentralAt.excess_polar_le_thirty_two_of_excess_eq_thirty_six {X : Set E}
     (if pairLift vertexSurplus vertexSurplus_neg π = 0 then 3 else 0) +
       (if 2 ≤ pairCharge π then pairLift squareCost squareCost_neg π else 0)
   let d : AntipodalPairs X 5 → ℤ := fun π ↦ 3 - pairLift vertexSurplus vertexSurplus_neg π
-  have ha : ∀ G : {G : Face X // G.rank = 5}, a (Quotient.mk _ G) = nodeBudget (G.1 : Set E) :=
+  have ha : ∀ G : {G : Face X // G.rank = 5}, a (Quotient.mk _ G) = nodeBudget (G.val : Set E) :=
     fun G ↦ rfl
   have hd : ∀ G : {G : Face X // G.rank = 5},
-      d (Quotient.mk _ G) = 3 - vertexSurplus (G.1 : Set E) := fun G ↦ rfl
+      d (Quotient.mk _ G) = 3 - vertexSurplus (G.val : Set E) := fun G ↦ rfl
   have hS' : 3 * incidenceSurplus X + ∑ π, a π ≤ 3 * (excess X - 32) := by
     have e1 : (Nat.card {π : AntipodalPairs X 5 //
           pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) =
@@ -285,7 +285,7 @@ theorem CentralAt.excess_polar_le_thirty_two_of_excess_eq_thirty_six {X : Set E}
       push_cast
       rfl
     have e2 : ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-          pairLift squareCost squareCost_neg π.1 =
+          pairLift squareCost squareCost_neg π.val =
         ∑ π : AntipodalPairs X 5, if 2 ≤ pairCharge π then pairLift squareCost squareCost_neg π
           else 0 := by
       rw [finsum_eq_sum_of_fintype, ← Finset.sum_filter (fun π : AntipodalPairs X 5 ↦ 2 ≤
@@ -310,7 +310,7 @@ theorem CentralAt.excess_polar_le_thirty_two_of_excess_eq_thirty_six {X : Set E}
     induction π using Quotient.inductionOn with
     | h G =>
       rw [ha, hd]
-      exact three_le_nodeBudget_add hX hfull hc h5 h16 hm h64 hA hpyr G.2
+      exact three_le_nodeBudget_add hX hfull hc h5 h16 hm h64 hA hpyr G.property
   have hcard : (Fintype.card (AntipodalPairs X 5) : ℤ) = 8 := by
     have h2 := hc.natCard_eq_two_mul_natCard_antipodalPairs hX (k := 5) (by omega)
       (by rw [vectorSpan_eq_top_of_core (hc.core_zero hX hfull), finrank_top, h5])
@@ -336,8 +336,8 @@ theorem CentralAt.excess_polar_le_thirty_two_of_excess_eq_thirty_six {X : Set E}
     | h G =>
       have h := hzero (Quotient.mk _ G)
       rw [ha, hd] at h
-      have := facetSurplus_le_of_nodeBudget_add_le hX hfull hc h5 h16 hm h64 hA hpyr G.2 h
-      change facetSurplus (G.1 : Set E) ≤ 3 - 2 * d (Quotient.mk _ G)
+      have := facetSurplus_le_of_nodeBudget_add_le hX hfull hc h5 h16 hm h64 hA hpyr G.property h
+      change facetSurplus (G.val : Set E) ≤ 3 - 2 * d (Quotient.mk _ G)
       rw [hd]
       omega
   have hle : ∑ π : AntipodalPairs X 5, pairLift facetSurplus facetSurplus_neg π ≤ 16 := by

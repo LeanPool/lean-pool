@@ -83,7 +83,7 @@ theorem measurableSet_exists_orientedConnected (A : Set (Sym2 (Vertex 1))) (x : 
   exact MeasurableSet.iUnion fun w : W => measurableSet_orientedConnected_in A x w.val
 
 theorem dependsOn_orientedConnected (A : Set (Sym2 (Vertex 1))) (x y : Vertex 1) :
-    DependsOn (· ∈ {ω : Edge 1 → Bool | OrientedConnected ω A x y}) {e : Edge 1 | e.1 ∈ A} := by
+    DependsOn (· ∈ {ω : Edge 1 → Bool | OrientedConnected ω A x y}) {e : Edge 1 | e.val ∈ A} := by
   intro ω ω' h
   exact propext ⟨fun ⟨q, hq, ho⟩ => ⟨q, hq, ho.congr h⟩,
     fun ⟨q, hq, ho⟩ => ⟨q, hq, ho.congr fun e he => (h e he).symm⟩⟩
@@ -91,7 +91,7 @@ theorem dependsOn_orientedConnected (A : Set (Sym2 (Vertex 1))) (x y : Vertex 1)
 theorem dependsOn_exists_orientedConnected (A : Set (Sym2 (Vertex 1))) (x : Vertex 1)
     (W : Set (Vertex 1)) :
     DependsOn (· ∈ {ω : Edge 1 → Bool | ∃ w ∈ W, OrientedConnected ω A x w})
-      {e : Edge 1 | e.1 ∈ A} := by
+      {e : Edge 1 | e.val ∈ A} := by
   intro ω ω' h
   exact propext ⟨fun ⟨w, hw, hc⟩ => ⟨w, hw, (iff_of_eq (dependsOn_orientedConnected A x w h)).1 hc⟩,
     fun ⟨w, hw, hc⟩ => ⟨w, hw, (iff_of_eq (dependsOn_orientedConnected A x w h)).2 hc⟩⟩
@@ -173,7 +173,8 @@ inside `S` touching `T`. -/
 theorem oriented_walk_stays {ω ω' : Edge 1 → Bool} {S : Finset (Vertex 1)} {T : Set (Vertex 1)}
     (hT : ∀ a b (h : IsOrientedStep a b), a ∈ T → b ∈ S → ω ⟨s(a, b), isOrientedStep_adj h⟩ = true →
     b ∈ T)
-    (hagree : ∀ e : Edge 1, e.1 ∈ edgesWithin (S : Set (Vertex 1)) → (∃ z ∈ e.1, z ∈ T) → ω e = ω'
+    (hagree : ∀ e : Edge 1, e.val ∈ edgesWithin (S : Set (Vertex 1)) → (∃ z ∈ e.val, z ∈ T) → ω e =
+        ω'
     e) :
     ∀ {a b : Vertex 1} (p : (latticeGraph 1).Walk a b), IsOrientedWalk p → IsOpenIn ω (edgesWithin
     (S : Set (Vertex 1))) p → a ∈ T →
@@ -193,7 +194,7 @@ theorem oriented_walk_stays {ω ω' : Edge 1 → Bool} {S : Finset (Vertex 1)} {
 theorem orientedClusterIn_eq_of_agree {ω ω' : Edge 1 → Bool} {S : Finset (Vertex 1)} {v : Vertex 1}
 (hv : v ∈ S)
     {A : Finset (Vertex 1)} (hA : orientedClusterIn ω S v = A)
-    (hagree : ∀ e : Edge 1, e.1 ∈ edgesWithin (S : Set (Vertex 1)) → (∃ z ∈ e.1, z ∈ A) →
+    (hagree : ∀ e : Edge 1, e.val ∈ edgesWithin (S : Set (Vertex 1)) → (∃ z ∈ e.val, z ∈ A) →
       ω e = ω' e) :
     orientedClusterIn ω' S v = A := by
   have hclosed : ∀ a b (h : IsOrientedStep a b), a ∈ (A : Set (Vertex 1)) → b ∈ S → ω ⟨s(a, b),
@@ -231,7 +232,7 @@ theorem orientedClusterIn_eq_of_agree {ω ω' : Edge 1 → Bool} {S : Finset (Ve
 theorem dependsOn_orientedClusterIn_eq {S : Finset (Vertex 1)} {v : Vertex 1} (hv : v ∈ S) (A :
 Finset (Vertex 1)) :
     DependsOn (· ∈ {ω : Edge 1 → Bool | orientedClusterIn ω S v = A})
-      {e : Edge 1 | e.1 ∈ orientedClusterEdges S A} := by
+      {e : Edge 1 | e.val ∈ orientedClusterEdges S A} := by
   intro ω ω' h
   simp only [Set.mem_ofPred_eq]
   exact propext ⟨fun hA => orientedClusterIn_eq_of_agree hv hA fun e he hz => h e ⟨he, hz⟩,

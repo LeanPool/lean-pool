@@ -552,9 +552,6 @@ section «lp_section_5»
 
 variable [DecidableEq α] [DecidableEq β]
 
-lemma toFinset_map {f : α → β} (l : List α) : (l.map f).toFinset = Finset.image f l.toFinset := by
-  induction l <;> simp [*]
-
 lemma toFinset_mono {l l' : List α} (h : l ⊆ l') : l.toFinset ⊆ l'.toFinset :=
   fun _ ha => mem_toFinset.mpr (h (mem_toFinset.mp ha))
 

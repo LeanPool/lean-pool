@@ -73,7 +73,7 @@ instance : DiscreteTopology (range branchPoint) := by
   apply discreteTopology_iff_isOpen_singleton.mpr
   rintro ⟨_, f, rfl⟩
   refine isOpen_induced_iff.mpr ⟨{x : Carrier | range (branchCode f) ∈ x.val},
-    (ultrafilter_isOpen_basic _).preimage continuous_subtype_val, ?_⟩
+    (ultrafilter_isOpen_basic _).preimage continuous_subtypeVal, ?_⟩
   ext ⟨_, g, rfl⟩
   simp [branchPoint_mem_iff, Subtype.ext_iff, branchPoint_injective.eq_iff, eq_comm]
 

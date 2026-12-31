@@ -306,7 +306,7 @@ public theorem assemblyStep : Hermite where
     rintro H ⟨hH, hi, hun⟩
     refine ⟨H.map U.subtype, ⟨?_, ?_, ?_⟩,
       Subgroup.comap_map_eq_self_of_injective U.subtype_injective H⟩
-    · exact (isOpen_GK K).isOpenMap_subtype_val _ hH
+    · exact (isOpen_GK K).isOpenMap_subtypeVal _ hH
     · rw [Subgroup.index_map_subtype]
       exact Nat.mul_le_mul_right _ hi
     · intro p hp ι g hg

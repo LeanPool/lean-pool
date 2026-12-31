@@ -57,21 +57,21 @@ theorem line_facts [T2Space S] {L : Set S} {a b : S} (h : IsLineWithEnds L a b) 
     constructor
     · rintro ⟨v, g', h₀, -⟩
       let φ : unitInterval ≃ₜ unitInterval := g'.trans f.symm
-      have hφ : Continuous fun s ↦ (φ s).1 := continuous_subtype_val.comp φ.continuous
-      have hinj : Function.Injective fun s ↦ (φ s).1 := fun s s' h ↦ φ.injective (Subtype.ext h)
-      have hu : u = (f (φ 0)).1 := by simp [φ, h₀]
+      have hφ : Continuous fun s ↦ (φ s).val := continuous_subtypeVal.comp φ.continuous
+      have hinj : Function.Injective fun s ↦ (φ s).val := fun s s' h ↦ φ.injective (Subtype.ext h)
+      have hu : u = (f (φ 0)).val := by simp [φ, h₀]
       rcases Continuous.strictMono_of_inj hφ hinj with hm | hm
       · have h₁ : φ 0 = 0 := by
           apply Subtype.ext
-          apply le_antisymm _ (φ 0).2.1
-          have h₂ := hm.monotone (show (0 : unitInterval) ≤ φ.symm 0 from (φ.symm 0).2.1)
+          apply le_antisymm _ (φ 0).property.1
+          have h₂ := hm.monotone (show (0 : unitInterval) ≤ φ.symm 0 from (φ.symm 0).property.1)
           simpa using h₂
         left
         rw [hu, h₁, ha]
       · have h₁ : φ 0 = 1 := by
           apply Subtype.ext
-          apply le_antisymm (φ 0).2.2
-          have h₂ := hm.antitone (show (0 : unitInterval) ≤ φ.symm 1 from (φ.symm 1).2.1)
+          apply le_antisymm (φ 0).property.2
+          have h₂ := hm.antitone (show (0 : unitInterval) ≤ φ.symm 1 from (φ.symm 1).property.1)
           simpa using h₂
         exact Or.inr (by rw [mem_singleton_iff, hu, h₁, hb])
     · rintro (rfl | rfl)
@@ -108,10 +108,10 @@ theorem exists_chordData [T2Space S] (Γ : Painting S) : ∃ L, IsChordData Γ L
       by_cases hb : Painting.IsBorder c
       · obtain ⟨-, ⟨f⟩, h₄⟩ := Γ.border_cell c hc hb
         refine ⟨closure c ∩ bd S, fun _ _ ↦ ?_⟩
-        have hend : IsLineWithEnds (closure c ∩ bd S) (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
+        have hend : IsLineWithEnds (closure c ∩ bd S) (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
         have h₅ := (line_facts hend).2.2.2
         rw [h₄, hset] at h₅
-        exact ⟨(f 0).1, (f 1).1, hend, by rw [hset, h₅], inter_subset_left,
+        exact ⟨(f 0).val, (f 1).val, hend, by rw [hset, h₅], inter_subset_left,
           Or.inr ⟨hb, rfl⟩⟩
       · have ha' : a ∈ discBd (closure c) := Γ.tilde_subset c hc (by rw [hset]; exact Or.inl rfl)
         have hb' : b ∈ discBd (closure c) := Γ.tilde_subset c hc (by rw [hset]; exact Or.inr rfl)

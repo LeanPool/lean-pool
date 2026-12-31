@@ -1047,7 +1047,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem isCoupledWeakSolutionPlane_restrict_right {K : ι → ℕ} {D : ℕ} {ν a b c : ℝ}
     (hcb : c ≤ b) {v : ℝ → Vec 2 → Vec 2}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {f : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}

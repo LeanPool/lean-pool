@@ -117,8 +117,8 @@ theorem le_mul_scaleR_mul_envelopeB_pow_three_of_inputs
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1)
         (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ) (_hρ' : ρ < 1 / 3),
         ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 1 →
-          ∀ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.1 (pt2 0 1)) ∨
-              (7 / 8 * μ.1 (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) →
+          ∀ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.val (pt2 0 1)) ∨
+              (7 / 8 * μ.val (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) →
           (3 / 4 : ℝ≥0∞) ≤ P {ω | ∀ (γ : (latticeGraph 1).Walk 0 (vtx n (round ((n : ℝ) * t)))),
             γ.IsPath → (walkCost ω γ : ℝ≥0∞) =
               (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) →
@@ -141,8 +141,8 @@ theorem le_mul_scaleR_mul_envelopeB_pow_three_of_inputs
         ∃ v : ℝ≥0, minWeight F < v ∧ 0 < F (Ici v) ∧ ∃ c : ℝ, 0 < c ∧
           ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
             ∀ μ μp : PtNorm 1, IsTimeConstant P μ → IsTimeConstant (P.map (bumpConfig v)) μp →
-              ∀ a b : ℝ, μ.1 (pt2 a b) + c * ‖pt2 a b‖ ≤ μp.1 (pt2 a b) ∧
-                (minWeight F : ℝ) * (|a| + |b|) + c * ‖pt2 a b‖ ≤ μ.1 (pt2 a b))
+              ∀ a b : ℝ, μ.val (pt2 a b) + c * ‖pt2 a b‖ ≤ μp.val (pt2 a b) ∧
+                (minWeight F : ℝ) * (|a| + |b|) + c * ‖pt2 a b‖ ≤ μ.val (pt2 a b))
     (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
@@ -153,7 +153,7 @@ theorem le_mul_scaleR_mul_envelopeB_pow_three_of_inputs
   obtain ⟨v, hv, _, c, hc, hcmp⟩ := h_exists_strictComparison_of_useful F hF
   obtain ⟨μp, hμp⟩ := exists_isTimeConstant_map_bumpConfig F hF.assumptionW P hP v
   have hgap (x y : Vertex 1) :
-      μ.1 (point y - point x) + c * ‖point y - point x‖ ≤ μp.1 (point y - point x) := by
+      μ.val (point y - point x) + c * ‖point y - point x‖ ≤ μp.val (point y - point x) := by
     rw [← point_sub, force_point_eq_pt2]
     exact (hcmp P hP μ μp hμ hμp _ _).1
   obtain ⟨C₀, hC₀, n₀, hloc⟩ := h_upper_tube F hF P hP μ hμ ρ hρ hρ'

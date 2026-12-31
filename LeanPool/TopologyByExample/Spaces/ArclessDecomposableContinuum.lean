@@ -57,14 +57,14 @@ attribute [instance] Stage.metric Stage.compact Stage.connected Stage.nontrivial
 /-- The initial interval and its explicit rational-coordinate selected set. -/
 def initialStage : Stage := by
   let D := CountableLinearCover.ofRealInjection
-    (⟨Subtype.val, continuous_subtype_val⟩ : C(unitInterval, ℝ)) Subtype.val_injective
+    (⟨Subtype.val, continuous_subtypeVal⟩ : C(unitInterval, ℝ)) Subtype.val_injective
   exact {
     carrier := unitInterval
     selected := D.rationalSet
     countable := D.countable_rationalSet
     dense := fun S hSc hS hSn ↦ D.rationalSet_meets_subcontinuum hSc hS hSn
     decomposable := hereditarilyDecomposableSpace_of_injective_real
-      continuous_subtype_val Subtype.val_injective }
+      continuous_subtypeVal Subtype.val_injective }
 
 /-- Actual simultaneous resolution and the next countable selected set. -/
 def nextStage (A : Stage) : Stage := by

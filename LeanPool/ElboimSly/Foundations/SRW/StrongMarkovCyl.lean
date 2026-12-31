@@ -112,7 +112,7 @@ theorem IsSRW.strong_markov_cylinder (hZ : IsSRW P Z) (hF : IsAdmissible P Z F)
       have : I.restrict (theta (dt m (k m)) (Z ω)) = I.restrict (theta r (Z ω)) := by
         funext i
         simp only [Finset.restrict, theta]
-        rw [hm i i.2, hm0]
+        rw [hm i i.property, hm0]
       rw [this]
     · refine Filter.Eventually.of_forall fun m => ?_
       have h1 : ω ∉ Dm m := fun h => by

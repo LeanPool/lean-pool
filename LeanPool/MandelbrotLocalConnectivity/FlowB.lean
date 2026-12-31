@@ -184,7 +184,7 @@ lemma psi_step (hN : 0 < N) (v : ℂ) :
   have hZ0 := slitPlane_ne_zero (V_slit le_rfl hZ)
   set l := log (1 + h) with hl
   have h6 : Z * ((1 + h) ^ N)⁻¹ = exp (log Z - N * l) := by
-    rw [exp_sub, exp_log hZ0, exp_nat_mul, hl, exp_log h5]; rfl
+    rw [exp_sub, exp_log hZ0, exp_natCast_mul, hl, exp_log h5]; rfl
   have h7 : |(N * l).im| < Real.pi / 4 :=
     by
     have h8 := abs_im_le_norm (N * l)

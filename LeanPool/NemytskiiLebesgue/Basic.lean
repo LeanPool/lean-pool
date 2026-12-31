@@ -165,8 +165,8 @@ open MeasureTheory
 lemma memLp_iff_measurable_and_finite
     {Ω E : Type*} [MeasurableSpace Ω] [TopologicalSpace E] [ENorm E]
     {μ : Measure Ω} {p : ℝ≥0∞} {f : Ω → E} :
-    MemLp f p μ ↔ AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤ :=
-  ⟨fun h => ⟨h.aestronglyMeasurable, h⟩, fun h => h.2⟩
+    eLpNorm f p μ < ⊤ ↔ AEStronglyMeasurable f μ ∧ eLpNorm f p μ < ⊤ :=
+  ⟨fun h => ⟨aestronglyMeasurable_of_eLpNorm_lt_top h, h⟩, fun h => h.right⟩
 
 lemma eLpNorm'_norm_rpow_div_eq
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -199,7 +199,8 @@ lemma memLp_norm_rpow_div_of_memLp
     {α : ℝ} (hα : 0 < α)
     {u : Ω → E} {p : ℝ} (hup : MemLp u ↱p μ) :
     MemLp (‖u ·‖ ^ α) ↱(p / α) μ := by
-  convert hup.norm_rpow_div ↱α using 1
+  convert hup.norm_rpow_div (q := ↱α) (.inr (ENNReal.ofReal_pos.mpr hα).ne')
+    ENNReal.ofReal_ne_top using 1
   · simp [ENNReal.toReal_ofReal hα.le]
   · rw [ENNReal.ofReal_div_of_pos hα]
 

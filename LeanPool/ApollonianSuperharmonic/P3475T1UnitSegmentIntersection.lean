@@ -24,6 +24,19 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem overlapping_unit_intervals (u v : Int) (x : Real) (hu : (u : Real) ≤ x)
+    (hu' : x ≤ (u : Real) + 1) (hv : (v : Real) ≤ x)
+    (hv' : x ≤ (v : Real) + 1) (hne : u ≠ v) :
+    (x = (u : Real) ∨ x = (u : Real) + 1) ∧
+      (x = (v : Real) ∨ x = (v : Real) + 1) := by
+  by_cases hlt : u < v
+  · have hgap : (u : Real) + 1 ≤ (v : Real) := by
+      exact_mod_cast (show u + 1 ≤ v by omega)
+    exact ⟨Or.inr (by linarith), Or.inl (by linarith)⟩
+  · have hgap : (v : Real) + 1 ≤ (u : Real) := by
+      exact_mod_cast (show v + 1 ≤ u by omega)
+    exact ⟨Or.inl (by linarith), Or.inr (by linarith)⟩
+
 theorem P3475T1UnitSegmentIntersection (a b c d : GaussianInt)
     (hab : FourNeighborAdjacent a b) (hcd : FourNeighborAdjacent c d)
     (hne : ({a, b} : Finset GaussianInt) ≠ {c, d}) :
@@ -72,18 +85,6 @@ theorem P3475T1UnitSegmentIntersection (a b c d : GaussianInt)
       · simp only [GaussianRealPoint, Zsqrtd.im_add, Int.cast_add, Int.cast_one,
           Prod.smul_snd, Prod.snd_add, smul_eq_mul]
         ring
-  have integer_interval (u v : Int) (x : Real) (hu : (u : Real) ≤ x)
-      (hu' : x ≤ (u : Real) + 1) (hv : (v : Real) ≤ x)
-      (hv' : x ≤ (v : Real) + 1) (hne : u ≠ v) :
-      (x = (u : Real) ∨ x = (u : Real) + 1) ∧
-        (x = (v : Real) ∨ x = (v : Real) + 1) := by
-    by_cases hlt : u < v
-    · have hgap : (u : Real) + 1 ≤ (v : Real) := by
-        exact_mod_cast (show u + 1 ≤ v by omega)
-      exact ⟨Or.inr (by linarith), Or.inl (by linarith)⟩
-    · have hgap : (v : Real) + 1 ≤ (u : Real) := by
-        exact_mod_cast (show v + 1 ≤ u by omega)
-      exact ⟨Or.inl (by linarith), Or.inr (by linarith)⟩
   have cross (a c : GaussianInt) (z : Real × Real)
       (ha : z ∈ segment Real (GaussianRealPoint a) (GaussianRealPoint (a + 1)))
       (hc : z ∈ segment Real (GaussianRealPoint c)
@@ -136,7 +137,7 @@ theorem P3475T1UnitSegmentIntersection (a b c d : GaussianInt)
         intro h
         have heq : a = c := Zsqrtd.ext h him
         exact hne (by rw [heq])
-      rcases integer_interval a.re c.re z.1 hA0 hA1 hC0 hC1 hre with ⟨hA, hC⟩
+      rcases overlapping_unit_intervals a.re c.re z.1 hA0 hA1 hC0 hC1 hre with ⟨hA, hC⟩
       constructor
       · rcases hA with h | h
         · left; exact Prod.ext h hyA
@@ -161,7 +162,7 @@ theorem P3475T1UnitSegmentIntersection (a b c d : GaussianInt)
         intro h
         have heq : a = c := Zsqrtd.ext hre h
         exact hne (by rw [heq])
-      rcases integer_interval a.im c.im z.2 hA0 hA1 hC0 hC1 him with ⟨hA, hC⟩
+      rcases overlapping_unit_intervals a.im c.im z.2 hA0 hA1 hC0 hC1 him with ⟨hA, hC⟩
       constructor
       · rcases hA with h | h
         · left; exact Prod.ext hxA h

@@ -51,17 +51,17 @@ theorem dampedSpatialSlice_ofReal {m : ℝ} (a : ℝ)
 
 theorem integral_dampedSpatialFourier_spatialTest {m a : ℝ} (hm : 0 < m) (ha : 0 < a)
     (ψ : Lp ℂ 2 (oneParticleMeasure m)) (g : SpatialTestFunction) :
-    (∫ x, (g.1 x : ℂ) * dampedSpatialFourier a ψ x) =
+    (∫ x, (g.val x : ℂ) * dampedSpatialFourier a ψ x) =
       positiveEnergyLaplace (oneParticleMeasure m) (dispersion m)
         (spatialLaplaceAmplitude ψ g) ((a : ℂ) * Complex.I) := by
   let := oneParticleMeasure_isLocallyFinite hm
-  have hg : Integrable (fun x => (g.1 x : ℂ)) :=
-    (Complex.continuous_ofReal.comp g.2.1.continuous).integrable_of_hasCompactSupport
-      (g.2.2.comp_left Complex.ofReal_zero)
+  have hg : Integrable (fun x => (g.val x : ℂ)) :=
+    (Complex.continuous_ofReal.comp g.property.1.continuous).integrable_of_hasCompactSupport
+      (g.property.2.comp_left Complex.ofReal_zero)
   have h := integral_scalarSpatialFourier_pairing
     (integrable_dampedShellAmplitude hm ha ψ) hg 1
   simp only [one_smul, one_mul] at h
-  change (∫ x, (g.1 x : ℂ) * scalarSpatialFourier (oneParticleMeasure m)
+  change (∫ x, (g.val x : ℂ) * scalarSpatialFourier (oneParticleMeasure m)
     (dampedShellAmplitude a ψ) x) = _
   rw [h]
   unfold positiveEnergyLaplace

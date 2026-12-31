@@ -51,7 +51,7 @@ lemma ψ_small {x : Bin K s} (h : ‖x‖ ≤ 1) : ψ x = 1 := by
     B.ψ_of_norm_le_one ((norm_le _ zero_le_one).mp h p)
 
 lemma row_bound {u : Set (Bin K s)} (hu : u ∈ 𝓝 0)
-    (p : s) (v : Spot K (some p.1)) :
+    (p : s) (v : Spot K (some p.val)) :
     ∃ C, ∀ x : Bin K s, (∀ y ∈ u, ψ (x*y) = 1) → ‖v.read (atRow p x)‖ ≤ C := by
   let w := v.place
   have ht := ((continuous_read s (K := K)).comp w.continuous_send).tendsto 0
@@ -72,7 +72,7 @@ lemma row_bound {u : Set (Bin K s)} (hu : u ∈ 𝓝 0)
 
 lemma bound {u : Set (Bin K s)} (hu : u ∈ 𝓝 0) :
     ∃ C, ∀ x : Bin K s, (∀ y ∈ u, ψ (x*y) = 1) → ‖x‖ ≤ C := by
-  have h : ∀ᶠ C in atTop, ∀ (p : s) (v : Spot K (some p.1)) (x : Bin K s),
+  have h : ∀ᶠ C in atTop, ∀ (p : s) (v : Spot K (some p.val)) (x : Bin K s),
       (∀ y ∈ u, ψ (x*y) = 1) → ‖v.read (atRow p x)‖ ≤ C := by
     refine eventually_all.mpr fun p => eventually_all.mpr fun v => ?_
     obtain ⟨C,hC⟩ := row_bound hu p v

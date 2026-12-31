@@ -1409,8 +1409,8 @@ private theorem factor400BinarySourceModularReductionFiniteWordBits_take
     omega
   · intro index hleft hright
     simp only [finiteWordBits, List.getElem_take, List.getElem_map, List.getElem_finRange,
-        Fin.cast_mk,
-        truncateWord]
+        Fin.cast_mk]
+    rfl
 
 private def factor400BinarySourceModularReductionLowPreparation
     (input : List Bool) : List Bool :=
@@ -2076,14 +2076,13 @@ private theorem gaussianPackedIndexedPivotOutput_word
         (List.replicate column.val true ++
           false :: binaryGaussianPivotBatchStream records) =
       effectiveGaussianStatePivotWord state column
-  have hselect := binaryGaussianIndexedBatchOutput_valid
-    records [] column.val hindex
-  simp only [List.append_nil] at hselect
-  change
-    binaryGaussianIndexedBatchOutput
-        (List.replicate column.val true ++
-          false :: binaryGaussianPivotBatchStream records) =
-      records[column.val] at hselect
+  have hselect :
+      binaryGaussianIndexedBatchOutput
+          (List.replicate column.val true ++
+            false :: (binaryGaussianPivotBatchStream records ++ [])) =
+        records[column.val] :=
+    binaryGaussianIndexedBatchOutput_valid records [] column.val hindex
+  rw [List.append_nil] at hselect
   rw [hselect]
   simp only [List.getElem_map, List.getElem_finRange, Fin.cast_mk, Fin.eta, records]
 
@@ -2774,8 +2773,12 @@ theorem gaussianPackedStatePivotCellWord_query
         (unaryBoundedFoldWord column.val
           (binaryGaussianPivotBatchStream trace)) =
       effectiveGaussianStatePivotWord state column
-  have hread := binaryGaussianIndexedBatchOutput_valid
-    trace [] column.val hindex
+  have hread :
+      binaryGaussianIndexedBatchOutput
+          (unaryBoundedFoldWord column.val
+            (binaryGaussianPivotBatchStream trace ++ [])) =
+        (trace)[column.val] :=
+    binaryGaussianIndexedBatchOutput_valid trace [] column.val hindex
   simpa [trace] using hread
 
 end GaussianAdaptivePackedStateLookupTM

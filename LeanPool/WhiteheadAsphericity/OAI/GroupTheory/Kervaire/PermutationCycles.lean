@@ -36,7 +36,7 @@ def cycleList (σ : Equiv.Perm D) (x : D) : List D :=
 lemma cycleList_ne_nil (σ : Equiv.Perm D) (x : D) : cycleList σ x ≠ [] := by
   by_cases hx : σ x = x
   · simp [cycleList,hx]
-  · simp [cycleList,hx,Equiv.Perm.toList_eq_nil_iff,Equiv.Perm.mem_support]
+  · simp [cycleList,hx,Equiv.Perm.toList_eq_nil_iff,Equiv.Perm.mem_supportFinset_iff]
 lemma cycleList_nodup (σ : Equiv.Perm D) (x : D) : (cycleList σ x).Nodup := by
   by_cases hx : σ x = x
   · simp [cycleList,hx]
@@ -45,7 +45,7 @@ lemma mem_cycleList (σ : Equiv.Perm D) (x y : D) : y ∈ cycleList σ x ↔ σ.
   by_cases hx : σ x = x
   · simp only [cycleList,ite_eq_left hx,List.mem_singleton]
     exact ⟨fun h ↦ h ▸ SameCycle.rfl,fun h ↦ (h.eq_of_left hx).symm⟩
-  · simp [cycleList,hx,Equiv.Perm.mem_toList_iff,Equiv.Perm.mem_support]
+  · simp [cycleList,hx,Equiv.Perm.mem_toList_iff,Equiv.Perm.mem_supportFinset_iff]
 lemma cycleList_next (σ : Equiv.Perm D) (x y : D) (hy : y ∈ cycleList σ x) :
     (cycleList σ x).next y hy = σ y := by
   by_cases hx : σ x = x
@@ -161,7 +161,7 @@ lemma sameCycle_swap_separates [Finite D] (σ : Equiv.Perm D) {x y : D}
     ¬ (swap x y * σ).SameCycle x y := by
   let := Fintype.ofFinite D
   have hx : σ x ≠ x := fun hx ↦ hne (hxy.eq_of_left hx)
-  have hs : x ∈ σ.support := Equiv.Perm.mem_support.mpr hx
+  have hs : x ∈ σ.supportFinset := Equiv.Perm.mem_supportFinset_iff.mpr hx
   have hl : σ.toList x ≠ [] := fun he ↦ (Equiv.Perm.toList_eq_nil_iff.mp he) hs
   obtain ⟨a,t,ht⟩ := List.exists_cons_of_ne_nil hl
   have ha : a = x := by
@@ -203,7 +203,7 @@ lemma sameCycle_swap_separates [Finite D] (σ : Equiv.Perm D) {x y : D}
         apply hc
         rw [Equiv.Perm.mem_toList_iff]
         exact ⟨sameCycle_apply_right.mp (he ▸ hxy),hs⟩
-      rw [mul_apply,swap_apply_of_ne_of_ne hx' hy']
+      rw [Perm.mul_apply,swap_apply_of_ne_of_ne hx' hy']
       have hdn : d ∉ x::l := fun hd' ↦ hc (ht ▸ (List.mem_append_left (y::m) hd'))
       have hσn : σ d ∉ x::l := by
         intro hh

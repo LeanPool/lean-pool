@@ -29,8 +29,8 @@ include B hL
 /-- Let n ≥ 1 and l = 2λ be a parameter of gap 500n³ + B with all |l_a| ≤ L. For x, g in U(diag
 ε): |ψ_λ(xg) − ψ_λ(x)| ≤ 100(n+L+1)⁵‖g − 1‖, in the operator norm. -/
 lemma norm_dsCoeff_sub_le : ‖l.dsCoeff (x * g :) - l.dsCoeff x‖ ≤ 100 *
-  (card n + L + 1) ^ 5 * ‖g.1.1 - 1‖ := by
-  let A := g.1.1 - 1
+  (card n + L + 1) ^ 5 * ‖g.val.val - 1‖ := by
+  let A := g.val.val - 1
   by_cases! a : 1 ≤ ‖A‖
   · grw [norm_sub_le, norm_dsCoeff_le_one, norm_dsCoeff_le_one, ← a] <;> norm_cast
     lia
@@ -41,10 +41,10 @@ lemma norm_dsCoeff_sub_le : ‖l.dsCoeff (x * g :) - l.dsCoeff x‖ ≤ 100 *
     simp [A, mem_U.1]; module)
   refine (forall₂_and.1 ?_).elim
     (by simpa [A, c] using (convex_Icc ..).norm_image_sub_le_of_norm_deriv_le (f :=
-    (l.dsCoeffSmooth.1 <| x * c ·)) · · unitInterval.zero_mem unitInterval.one_mem)
+    (l.dsCoeffSmooth.val <| x * c ·)) · · unitInterval.zero_mem unitInterval.one_mem)
   intro t ⟨_, ht⟩; have b : ‖((t - 1) * 2⁻¹) • A‖ ≤ 2⁻¹ := by grw [norm_smul, a]; simp; grind
   let u := Units.oneSub _ (b.trans_lt (by bound))
-  obtain ⟨j : ‖u⁻¹.1‖ ≤ 2, ⟨v, _, w⟩, _⟩ := tsum_of_norm_bounded hasSum_geometric_two (by
+  obtain ⟨j : ‖u⁻¹.val‖ ≤ 2, ⟨v, _, w⟩, _⟩ := tsum_of_norm_bounded hasSum_geometric_two (by
     grw [norm_pow_le _ ·, b]; simp), hg.isUnitaryCasimirGe_dsAction,
     hasFDerivAt_ringInverse (𝕜 := ℝ) u
   refine (fun d ↦ ⟨d.differentiableAt, d.deriv ▸ (w ..).trans
@@ -70,17 +70,17 @@ lemma norm_dsCoeff_sub_le : ‖l.dsCoeff (x * g :) - l.dsCoeff x‖ ≤ 100 *
   ring_nf
   bound
 
-lemma half_le_norm_dsCoeff {β : ℝ} (b : card n + L + 1 ≤ β) {g : USign ε} (h : ‖g.1.1 - 1‖ ≤
+lemma half_le_norm_dsCoeff {β : ℝ} (b : card n + L + 1 ≤ β) {g : USign ε} (h : ‖g.val.val - 1‖ ≤
   (200 * β ^ 5)⁻¹) : 2⁻¹ ≤ ‖l.dsCoeff g‖ := have t := norm_dsCoeff_sub_le hL 1 g
   by grw [← abs_norm_sub_norm_le, h, ← b] at t
      simp [field] at t; grind
 
 lemma measure_ball_le_integral_dsCoeff {S} [Group.{0} S] [MeasurableSpace S] [MeasurableMul S] (ν :
   Measure S) [ν.IsMulRightInvariant] (j : S →* USign ε) (i : Integrable (‖l.dsCoeff <| j ·‖ ^ 2) ν)
-  r (hr : r ≥ 1) : ν {s | ‖(j s).1.1‖ ≤ r} ≤ .ofReal ((2000 * (card n + L + 1) ^ 6 * r ^ 2) ^
+  r (hr : r ≥ 1) : ν {s | ‖(j s).val.val‖ ≤ r} ≤ .ofReal ((2000 * (card n + L + 1) ^ 6 * r ^ 2) ^
   (2 * card n ^ 2)) * .ofReal (∫ s, 4 * ‖l.dsCoeff (j s)‖ ^ 2 ∂ν) := by
   let β : ℝ := card n + L + 1
-  let small : Set S := {s | ‖(j s).1.1 - 1‖ ≤ (200 * β ^ 5)⁻¹}
+  let small : Set S := {s | ‖(j s).val.val - 1‖ ≤ (200 * β ^ 5)⁻¹}
   have integralBound : ν small ≤ ENNReal.ofReal (∫ s, 4 * ‖l.dsCoeff (j s)‖ ^ 2 ∂ν) := by
     refine (i.const_mul 4).measure_le_integral
       (.of_forall fun _ ↦ mul_nonneg (by norm_num) (sq_nonneg _)) ?_
@@ -102,7 +102,7 @@ lemma measure_ball_le_integral_dsCoeff {S} [Group.{0} S] [MeasurableSpace S] [Me
 /-- For l=2λ of gap 500n³+B with all |l_a| ≤ L and a natural number c > 8n², the function
 deg_λ·(2/‖g‖)^c is integrable on U(diag ε), with integral at most 8(2000(n+L+1)⁶)^{2n²}·2^c. -/
 lemma integral_tail_le c (hc : 8 * card n ^ 2 < c) : let f (g : USign ε) :=
-    l.formalDegree * (2 / ‖g.1.1‖) ^
+    l.formalDegree * (2 / ‖g.val.val‖) ^
     c; Integrable f ∧ ∫ g, f g ≤ 8 * (2000 * (card n + L + 1) ^ 6) ^ (2 * card n ^ 2) * 2 ^ c := by
   rcases formalDegree_pos hg, integral_rpow_neg_le_of_layers c (one_le_norm ·)
     (measure_ball_le_integral_dsCoeff hL _ (.id _)

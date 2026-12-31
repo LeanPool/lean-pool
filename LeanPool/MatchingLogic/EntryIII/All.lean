@@ -10,7 +10,6 @@ module
 public import LeanPool.MatchingLogic.EntryIII.Conclusion
 public import LeanPool.MatchingLogic.EntryIII.Regression
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike

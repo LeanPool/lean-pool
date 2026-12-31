@@ -83,7 +83,7 @@ private theorem pa18_affsign_mem_affSpan {s t : Set V3} {sgn : ℝ → Prop} {v 
   obtain ⟨f, hfin, hvec, -, hone⟩ := hv
   by_cases hF : hfin.toFinset = ∅
   · rw [hF, Finset.sum_empty] at hone; norm_num at hone
-  · obtain ⟨w₀, hw₀F⟩ := Finset.nonempty_iff_ne_empty.mpr hF
+  · obtain ⟨w₀, hw₀F⟩ := Finset.ne_empty_iff_nonempty.mp hF
     have hw₀S : w₀ ∈ (s ∪ t : Set V3) := (Set.Finite.mem_toFinset hfin).1 hw₀F
     have key : v - w₀ = ∑ w ∈ hfin.toFinset, f w • (w - w₀) := by
       rw [Finset.sum_congr rfl fun w _ => smul_sub (f w) w w₀,
@@ -384,7 +384,7 @@ private theorem pa18w4_swap_via_CFFONNL {V : Set V3} {X : Set V3} {u0 u1 v : V3}
     X = ccCell V [u1, u0, v] := by
   obtain ⟨e0, e1, e2⟩ := EL_CC_UH (V := V) (ul := [u0, u1, v]) hp hs hl'
   have hA : X ∩ ccA0 [u0, u1, v] ≠ ∅ :=
-    Set.nonempty_iff_ne_empty.mp ⟨x, hxX, by simpa [ccA0] using hxaffGt⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨x, hxX, by simpa [ccA0] using hxaffGt⟩
   have hE : {(ccUh V [u0, u1, v]).getD 0 0, (ccUh V [u0, u1, v]).getD 1 0} ∈ edgeX V X := by
     rwa [e0, e1, pa18_getD3_0, pa18_getD3_1]
   have hcc := CFFONNL (V := V) (ul := [u0, u1, v]) hp hs hl' hX hE hA hne
@@ -433,7 +433,7 @@ theorem BDXKHTW {V : Set V3} {X : Set V3} {u0 u1 v1 v2 : V3}
       rw [AffineMap.lineMap_apply_module, show (1 - d : ℝ) = c by linarith, hxdef]⟩
   have hxnotline : x ∉ (affineSpan ℝ ({u0, u1} : Set V3) : Set V3) := fun hcon =>
     hcopq (AFF_INTER_IMP_COPLANAR p q u0 u1
-      (Set.nonempty_iff_ne_empty.mp ⟨x, hxspanpq, hcon⟩))
+      (Set.ne_empty_iff_nonempty.mpr ⟨x, hxspanpq, hcon⟩))
   have hxaffGt : x ∈ affGt ({u0, u1} : Set V3) ({v} : Set V3) :=
     pa18w4_affGe_affGt hncv hxC hxnotline
   have hcontra : ∀ a b : V3, ({a, b} : Set V3) = {u0, u1} →
@@ -1041,7 +1041,7 @@ theorem SUM_GAMMAX_LMFUN_ESTIMATE : SUMGAMMAXLMFUNESTIMATEConcl := by
       intro X ⟨hXB, hne⟩
       have hfinC := p18_criticalEdgeX_finite V X
       have hpos : (0 : ℝ) < (Nat.card (criticalEdgeX V X) : ℝ) := Nat.cast_pos.mpr <| by
-        obtain ⟨e, he⟩ := Set.nonempty_iff_ne_empty.mpr hne
+        obtain ⟨e, he⟩ := Set.ne_empty_iff_nonempty.mp hne
         rw [Nat.card_coe_set_eq, Set.ncard_eq_toFinset_card _ hfinC]
         exact Finset.card_pos.mpr ⟨e, hfinC.mem_toFinset.mpr he⟩
       have h1 : setSum (criticalEdgeX V X) (fun _ => gammaX V X lmfun * criticalWeight V X) =

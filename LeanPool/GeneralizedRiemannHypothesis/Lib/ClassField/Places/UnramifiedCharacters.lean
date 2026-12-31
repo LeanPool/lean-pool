@@ -35,7 +35,7 @@ lemma norm_le_one_of_isIntegral {R} [CommRing R] (ι : R →+* F) {x} : IsIntegr
     ((integer.integers (valuation.comap ι)).mem_of_integral ·.tower_top)
 
 omit [NumberField E] in
-lemma norm_ringOfIntegers_le (x : 𝓞 E) : ‖σ x‖ ≤ 1 := norm_le_one_of_isIntegral _ x.2
+lemma norm_ringOfIntegers_le (x : 𝓞 E) : ‖σ x‖ ≤ 1 := norm_le_one_of_isIntegral _ x.property
 
 /-- The prime of E above p induced by an embedding σ of E into an ultrametric normed field F
 over ℚ_p: the integers x of E with ‖σ x‖ < 1. -/
@@ -47,7 +47,7 @@ lemma isEquiv_placeOfEmb : (valuation.comap σ).IsEquiv ((placeOfEmb σ).valuati
 
 /-- An integer x of the number field E lies in the prime `placeOfEmb` σ induced by an embedding σ
 of E into an ultrametric normed field over ℚ_p if and only if ‖σ x‖ < 1. -/
-@[simp] lemma mem_placeOfEmb x : x ∈ (placeOfEmb σ).1 ↔ ‖σ x‖ < 1 := mem_maximalIdeal_iff ..
+@[simp] lemma mem_placeOfEmb x : x ∈ (placeOfEmb σ).asIdeal ↔ ‖σ x‖ < 1 := mem_maximalIdeal_iff ..
 
 end
 
@@ -64,7 +64,7 @@ noncomputable abbrev inducedPrime [PadicIso p] (σ : E →+* ℂ) := placeOfEmb 
 omit [CharZero F] in
 /-- The rational prime p lies in the prime of E induced by an embedding σ of E into an
 ultrametric normed field F over ℚ_p. -/
-@[simp high] lemma natCast_mem_placeOfEmb : ↑p ∈ (placeOfEmb σ).1 := by simp [norm_p_lt_one]
+@[simp high] lemma natCast_mem_placeOfEmb : ↑p ∈ (placeOfEmb σ).asIdeal := by simp [norm_p_lt_one]
 
 instance instFiniteDimensionalPadicSubtypeMemIntermediateFieldAdjoinRangeCoeRingHom_new
     : FiniteDimensional ℚ_[p] (adjoin ℚ_[p] (.range σ)) := rank_lt_aleph0_iff.1 (let :=
@@ -86,7 +86,7 @@ lemma exists_placeOfEmb_extension : ∃ φ : LocField (placeOfEmb σ) →+* F, C
   have := (uniformContinuous_uniformly_extend ⟨rfl⟩ D u).continuous
   ⟨(algebraMap ..).comp (extendRingHom ⟨rfl⟩ D u), by
     refine ⟨?_, ?_⟩
-    · exact continuous_subtype_val.comp this
+    · exact continuous_subtypeVal.comp this
     · have := D.eq ?_ this.norm (.rpow_const (p := c) continuous_norm (by grind)) <;>
         simp_all [extendRingHom, extend_eq, u.continuous, funext_iff, Valuation.IsEquiv,
           ← coe_le_coe, Real.rpow_le_rpow_iff]⟩
@@ -133,22 +133,25 @@ lemma exists_openNormalSubgroup_apply_eq {Y X} [IsProGalois Γ k Ω] [Topologica
   [TopologicalSpace X] [DiscreteTopology X] {f : Γ × Y → X} (hf : Continuous f) : ∃ U :
   OpenNormalSubgroup Γ, ∀ u ∈ U, ∀ y, f (u, y) = f (1, y) := by simpa [Set.subset_def]
   using ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one (isClosedMap_fst_of_compactSpace
-  _ ((isClosed_discrete (.offDiag ⊤)).preimage (f := fun p ↦ (f p, f (1, p.2))) (by fun_prop))).1
+  _ ((isClosed_discrete (.offDiag ⊤)).preimage (f := fun p ↦ (f p, f (1, p.2))) (by
+  fun_prop))).isOpen_compl
 
 /-- Let Γ be the absolute Galois group of a local field k and φ an arithmetic Frobenius. For
 every r in ℚ/ℤ there is exactly one continuous character χ : Γ → ℚ/ℤ that is trivial on
 inertia and has χ(φ) = r. -/
 lemma existsUnique_unramified_char {φ} (hφ : IsFrob A (residueCard k A) φ) r :
-    ∃! χ : QZChar Γ, (∀ g ∈ inertiaGroup Γ A, χ.1 g = 0) ∧ χ.1 φ = r := have := L.6
+    ∃! χ : QZChar Γ, (∀ g ∈ inertiaGroup Γ A, χ.val g = 0) ∧ χ.val φ = r := have := L.finite_residue
   let N : ℕ+ := ⟨residueCard k A ^ addOrderOf r - 1, by simp [this.one_lt_card, r.isAddTorsion]⟩
-  have hN : A N = 1 := by simp [N, map_sub_eq_of_lt_right, pow_lt_one', r.isAddTorsion,
+  have hN : A N = 1 := by simp [N, map_sub_eq_of_lt_right, pow_lt_one, r.isAddTorsion,
     valuation_residueCard_lt_one]
   (QZ.exists_extend (zmultiplesHom _ (Additive.ofMul (cycCharMod Ω N φ))) (zmultiplesHom _ r) (by
     simpa [Nat.dvd_iff_mod_eq_zero, Nat.sub_eq_iff_eq_add NeZero.one_le, N, this.one_lt_card.ne',
     ↓zmultiplesHom_ker_eq, Int.mem_zmultiples_iff, Int.ofNat_dvd] using! (((hφ.pow (orderOf
       (cycCharMod Ω N φ))).mem_ker_cycCharMod_iff hN).1 (by simp)).symm.dvd')).rec fun e he ↦
-    .imp (fun b h ↦ ⟨h, fun ⟨_, a, _⟩ _ ↦ Subtype.ext ((L.frobenius_spec.2.1 hφ).equalizer a b.2.1
-    (by ext ⟨n⟩; induction n <;> simp_all [pow_add, b.2.2]))⟩) ⟨⟨(e ∘ .ofMul) ∘ cycCharMod Ω N,
+    .imp (fun b h ↦ ⟨h, fun ⟨_, a, _⟩ _ ↦
+        Subtype.ext ((L.frobenius_spec.2.1 hφ).equalizer a b.property.1
+    (by ext ⟨n⟩; induction n <;> simp_all [pow_add, b.property.2]))⟩)
+    ⟨⟨(e ∘ .ofMul) ∘ cycCharMod Ω N,
     .comp (by fun_prop) (.of_isOpen_ker _ Fact.out), by simp⟩,
     by simpa +contextual [cycCharMod_of_mem_inertiaGroup _ hN] using he 1⟩
 

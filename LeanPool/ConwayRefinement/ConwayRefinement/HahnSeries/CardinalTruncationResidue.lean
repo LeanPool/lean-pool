@@ -80,8 +80,8 @@ def constantCoeffAlgHom :
   toFun x := (x : L⟦G⟧).coeff 0
   map_one' := by simp
   map_mul' x y := by
-    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := (⊤ : Subring L))).mp x.2
-    have hy := (mem_cardSuppLTTruncationIntegerPart (Z := (⊤ : Subring L))).mp y.2
+    have hx := (mem_cardSuppLTTruncationIntegerPart (Z := (⊤ : Subring L))).mp x.property
+    have hy := (mem_cardSuppLTTruncationIntegerPart (Z := (⊤ : Subring L))).mp y.property
     let x' : HahnSeries.Nonpositive G L := ⟨x, hx.1⟩
     let y' : HahnSeries.Nonpositive G L := ⟨y, hy.1⟩
     exact HahnSeries.Nonpositive.coeff_zero_mul x' y'
@@ -105,14 +105,14 @@ def truncationIntegerPartEquivResidueSubring (S : Subring L) :
         (constantCoeffAlgHom (G := G) (L := L) (κ := κ)) S where
   toFun x := ⟨⟨x, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    exact ⟨((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp x.2).1,
+    exact ⟨((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp x.property).1,
       Subring.mem_top _⟩⟩, by
         rw [Subring.mem_residueSubring, constantCoeffAlgHom_apply]
-        exact ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp x.2).2⟩
-  invFun x := ⟨x.1.1, by
+        exact ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp x.property).2⟩
+  invFun x := ⟨x.val.val, by
     rw [mem_cardSuppLTTruncationIntegerPart]
-    exact ⟨((mem_cardSuppLTTruncationIntegerPart (Z := (⊤ : Subring L))).mp x.1.2).1,
-      x.2⟩⟩
+    exact ⟨((mem_cardSuppLTTruncationIntegerPart (Z := (⊤ : Subring L))).mp x.val.property).1,
+      x.property⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -135,7 +135,7 @@ theorem exists_refinement_truncationIntegerPart_of_ambient
     {a b c d : cardSuppLTTruncationIntegerPart
       (G := G) (R := L) (κ := κ) S}
     (haS : IsPrimal (⟨(a : L⟦G⟧).coeff 0,
-      ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp a.2).2⟩ : S))
+      ((mem_cardSuppLTTruncationIntegerPart (Z := S)).mp a.property).2⟩ : S))
     (hfrac : Subring.fracSubring S = ⊤) (ha0 : a ≠ 0)
     (habcd : a * b = c * d)
     {e f g h : CardSuppLTNonpositive (G := G) (L := L) (κ := κ)}
@@ -158,7 +158,7 @@ theorem exists_refinement_truncationIntegerPart_of_ambient
     (G := G) (L := L) (κ := κ) S
   have haS' : IsPrimal
       (⟨constantCoeffAlgHom ((Φ a : Subring.residueSubring constantCoeffAlgHom S) :
-          CardSuppLTNonpositive (G := G) (L := L) (κ := κ)), (Φ a).2⟩ : S) := by
+          CardSuppLTNonpositive (G := G) (L := L) (κ := κ)), (Φ a).property⟩ : S) := by
     convert haS using 1
     apply Subtype.ext
     rfl
@@ -240,7 +240,7 @@ theorem isPrimal_of_order_eq_zero
     exact isUnit_map_of_isUnit (algebraMap L A).toMonoidHom hcoeffUnit
   have hπ : π (Φ x : A) = (x : HahnSeries G L).coeff 0 := rfl
   have hΦ : IsPrimal (Φ x) :=
-    isPrimal_residueSubring_of_isUnit π S (Φ x).2 (hπ ▸ hcoeff) hunit
+    isPrimal_residueSubring_of_isUnit π S (Φ x).property (hπ ▸ hcoeff) hunit
   exact isPrimal_equiv_preimage Φ hΦ
 
 end CardSuppLTTruncationIntegerPart

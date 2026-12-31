@@ -77,7 +77,7 @@ theorem exists_dir {n : ℝ → ℝ} (hc : ContinuousOn n (Icc 0 1)) (h : Strict
 
 theorem inj_of_lift {T : Type*} [TopologicalSpace T] {C : Set T} {φ : Circle ≃ₜ C} {m : ℝ
   → ℝ} {ξ : ℝ → T}
-    (hm : ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m u))).1 = ξ u) (hi : InjOn ξ (Icc 0 1)) : InjOn (fun u
+    (hm : ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m u))).val = ξ u) (hi : InjOn ξ (Icc 0 1)) : InjOn (fun u
       => ee (m u)) (Icc 0 1) := by
   intro x hx y hy he
   simp only at he
@@ -96,7 +96,7 @@ theorem orient_lift (L : ArcLift ψ F a₀ ξ η) {C : Set Y} (φ : Circle ≃�
       ∨ (a' 0 = a₀ 1 ∧ a' 1 = a₀ 0)) ∧
       ξ' '' Icc 0 1 = ξ '' Icc 0 1 ∧ η' '' Icc 0 1 = η '' Icc 0 1 ∧ InjOn ξ' (Icc 0 1) ∧ InjOn η'
         (Icc 0 1) ∧
-      ContinuousOn m (Icc 0 1) ∧ StrictMonoOn m (Icc 0 1) ∧ ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m u))).1
+      ContinuousOn m (Icc 0 1) ∧ StrictMonoOn m (Icc 0 1) ∧ ∀ u ∈ Icc (0 : ℝ) 1, (φ (ee (m u))).val
         = ξ' u := by
   obtain ⟨m, h1, h2⟩ := exists_lift φ L.cξ hξ
   rcases lift_mono h1 (inj_of_lift h2 hi) with h3 | h3
@@ -225,11 +225,12 @@ theorem arc_two_aux (hS : IsSurface Y) (L₀ : ArcLift ψ F a₀ ξ η) (hψc : 
       (φ : Circle ≃ₜ C) (φ' : Circle ≃ₜ C')
     (hij : i ≠ j) (hi : i < c) (hj : j < c) (hL : ∀ m ∈ L, m < c ∧ m ≠ i ∧ m ≠ j) {g₀ : ℕ × ℂ → Y}
     (hg : Presents (sW (hB a b j ++ (hB a b i ++ rW a b c L))) g₀)
-    (h1 : SideVal (sW (hB a b j ++ (hB a b i ++ rW a b c L))) g₀ (rL a b i).1 fun u => (φ (ee u)).1)
+    (h1 : SideVal (sW (hB a b j ++ (hB a b i ++ rW a b c L))) g₀ (rL a b i).1 fun u =>
+        (φ (ee u)).val)
     (h2 : SideVal (sW (hB a b j ++ (hB a b i ++ rW a b c L))) g₀ (rL a b j).1 fun u => (φ'
-      (ee u)).1)
+      (ee u)).val)
     {m : ℝ → ℝ} (hmc : ContinuousOn m (Icc 0 1)) (hmm : StrictMonoOn m (Icc 0 1)) (hmξ : ∀ u ∈ Icc
-      (0 : ℝ) 1, (φ (ee (m u))).1 = ξ u)
+      (0 : ℝ) 1, (φ (ee (m u))).val = ξ u)
     (hη : ∀ u ∈ Icc (0 : ℝ) 1, η u ∈ C') (hiξ : InjOn ξ (Icc 0 1)) (hiη : InjOn η (Icc 0 1)) :
     ∃ (σ : Bool) (g : ℕ × ℂ → Y), Presents (sW (blkA a b c i j σ ++ rW a b c L)) (ψ ∘ g) ∧
       SideVal (sW (blkA a b c i j σ ++ rW a b c L)) (ψ ∘ g) (rL a b i).1 a₀ := by
@@ -264,7 +265,7 @@ theorem arc_two_aux (hS : IsSurface Y) (L₀ : ArcLift ψ F a₀ ξ η) (hψc : 
       (continuousOn_lin _ _) hmm (strictMonoOn_lin hlt)
     (lin_zero _ _).symm (lin_one _ _)
   have p4 := p3 (rL a b j).1 (by simp [rL]; omega) (by simp [rL, frL]; omega) _ h2 fun u _ h => h
-    (φ' _).2
+    (φ' _).property
   have e1 : (hB a b j ++ [tL a b i]) ++ ((rL a b i).1, true) :: (frL a b c, true) :: (linv
     (tL a b i) :: rW a b c L) =
       [tL a b j] ++ ((rL a b j).1, true) :: (linv (tL a b j) :: tL a b i :: rL a b i ::
@@ -277,10 +278,10 @@ theorem arc_two_aux (hS : IsSurface Y) (L₀ : ArcLift ψ F a₀ ξ η) (hψc : 
       (continuousOn_lin _ _) s' (strictMonoOn_lin hlt')
     (lin_zero _ _).symm (lin_one _ _)
   have p8 := p7 (rL a b i).1 (by simp [rL]; omega) (by simp [rL, frL]; omega) _ p2 fun u _ h => h
-    (φ _).2
+    (φ _).property
   obtain ⟨h5, h6⟩ := glue_word (p₁ := 5) L₀ hψc hsurj (A := [tL a b j]) (q := (rL a b j).1) (p :=
     (rL a b i).1) (σ := σ) rfl (by simp)
-    (by ct) (by ct) p5 (p8.congr hmξ) (ζ := fun u => (φ' (ee (n' u))).1) p6
+    (by ct) (by ct) p5 (p8.congr hmξ) (ζ := fun u => (φ' (ee (n' u))).val) p6
     (fun u hu => by simp only [h3 u hu]; exact n2 u hu)
   exact ⟨σ, g₂, h5, h6⟩
 
@@ -289,22 +290,22 @@ theorem arc_one_aux (hS : IsSurface Y) (L₀ : ArcLift ψ F a₀ ξ η) (hψc : 
   (hsurj : Surjective ψ) {C : Set Y}
     (hC : IsCuff C) (φ : Circle ≃ₜ C) (hi : i < c) (hL : ∀ m ∈ L, m < c ∧ m ≠ i) {g₀ : ℕ × ℂ → Y}
     (hg : Presents (sW (hB a b i ++ rW a b c L)) g₀)
-    (h1 : SideVal (sW (hB a b i ++ rW a b c L)) g₀ (rL a b i).1 fun u => (φ (ee u)).1)
+    (h1 : SideVal (sW (hB a b i ++ rW a b c L)) g₀ (rL a b i).1 fun u => (φ (ee u)).val)
     {m : ℝ → ℝ} (hmc : ContinuousOn m (Icc 0 1)) (hmm : StrictMonoOn m (Icc 0 1)) (hmξ : ∀ u ∈ Icc
-      (0 : ℝ) 1, (φ (ee (m u))).1 = ξ u)
+      (0 : ℝ) 1, (φ (ee (m u))).val = ξ u)
     (hη : ∀ u ∈ Icc (0 : ℝ) 1, η u ∈ C) (hiξ : InjOn ξ (Icc 0 1)) (hiη : InjOn η (Icc 0 1))
     (hdj : ∀ u ∈ Icc (0 : ℝ) 1, ∀ v ∈ Icc (0 : ℝ) 1, ξ u ≠ η v) :
     ∃ (σ : Bool) (g : ℕ × ℂ → Y), Presents (sW (blkB a b c i σ ++ rW a b c L)) (ψ ∘ g) ∧
       SideVal (sW (blkB a b c i σ ++ rW a b c L)) (ψ ∘ g) (rL a b i).1 a₀ ∧
-      ∃ p q : ℝ, p < q ∧ (φ (ee p)).1 = ξ 1 ∧ (φ (ee q)).1 = η (ofs σ 0) ∧
-        ∀ v ∈ Ioo p q, (∀ u ∈ Icc (0 : ℝ) 1, (φ (ee v)).1 ≠ ξ u ∧ (φ (ee v)).1 ≠ η u) := by
+      ∃ p q : ℝ, p < q ∧ (φ (ee p)).val = ξ 1 ∧ (φ (ee q)).val = η (ofs σ 0) ∧
+        ∀ v ∈ Ioo p q, (∀ u ∈ Icc (0 : ℝ) 1, (φ (ee v)).val ≠ ξ u ∧ (φ (ee v)).val ≠ η u) := by
   obtain ⟨n, n1, n2⟩ := exists_lift φ L₀.cη hη
   obtain ⟨σ, n', c', s', h3, h4⟩ := exists_dir n1 (lift_mono n1 (inj_of_lift n2 hiη))
     (inj_of_lift n2 hiη)
   have hlt := lift_lt_add_one hmc (inj_of_lift hmξ hiξ)
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
   have h1' : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  have hn' : ∀ v ∈ Icc (0 : ℝ) 1, (φ (ee (n' v))).1 = η (ofs σ v) := fun v hv => by
+  have hn' : ∀ v ∈ Icc (0 : ℝ) 1, (φ (ee (n' v))).val = η (ofs σ v) := fun v hv => by
     rw [← n2 _ (ofs_mem hv), ← h3 _ (ofs_mem hv), ofs_ofs]
   obtain ⟨k, hk1, hk2⟩ := exists_shift hmc c'
     fun u hu v hv he => hdj u hu _ (ofs_mem hv) (by rw [← hmξ u hu, he, hn' v hv])
@@ -333,7 +334,7 @@ theorem arc_one_aux (hS : IsSurface Y) (L₀ : ArcLift ψ F a₀ ξ η) (hψc : 
     have := s' hx hy hxy
     simp only
     linarith
-  have hn2 : ∀ v ∈ Icc (0 : ℝ) 1, (φ (ee (n' v + k))).1 = η (ofs σ v) := fun v hv => by
+  have hn2 : ∀ v ∈ Icc (0 : ℝ) 1, (φ (ee (n' v + k))).val = η (ofs σ v) := fun v hv => by
     rw [ee_add_int, hn' v hv]
   obtain ⟨g₁, p1, p2, p3, p4, p5⟩ := exists_pieces4 (U := univ) hS hC isOpen_univ (subset_univ _) φ
     (q₁ := frL a b c) (q₂ := frL a b c + 1)

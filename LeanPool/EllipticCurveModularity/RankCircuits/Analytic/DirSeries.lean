@@ -67,7 +67,7 @@ lemma summable_geo {a : ℝ} (ha : 0 < a) (b : ℝ) :
   refine ((h.mul_right (Real.exp (a*b))).comp_injective
     (show Function.Injective (fun n : ℕ+ ↦ n.val) from Subtype.val_injective)).congr fun n ↦ ?_
   dsimp
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   cash
 

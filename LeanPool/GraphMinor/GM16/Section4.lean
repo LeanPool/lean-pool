@@ -143,7 +143,7 @@ theorem theorem_4_3_proof :
 theorem IsRhoVortex.mono {S : Society α β} {ρ₁ ρ₂ : ℕ} (h : IsRhoVortex S ρ₁) (hle : ρ₁ ≤ ρ₂) :
     IsRhoVortex S ρ₂ := by
   intro u hu v hv huv ⟨P, hdisj, hends⟩
-  refine h u hu v hv huv ⟨fun i => P ⟨i.1, by omega⟩, ?_, fun i => hends ⟨i.1, by omega⟩⟩
+  refine h u hu v hv huv ⟨fun i => P ⟨i.val, by omega⟩, ?_, fun i => hends ⟨i.val, by omega⟩⟩
   intro i j hij
   exact hdisj (fun h_eq => hij (Fin.ext (Fin.mk.inj h_eq)))
 

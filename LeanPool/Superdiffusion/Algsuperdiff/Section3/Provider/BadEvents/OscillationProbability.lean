@@ -109,10 +109,10 @@ theorem isBigOWith_gammaSigma_shellOscGauge (M : ABKModel d) (Q : TriadicCube d)
         (IndependentSums.gammaSigma 2)
         (fun omega : CutoffSample d =>
           localCubeDerivNorm Q.scale
-              (ShellField.translate (cubeBasePoint Q) (omega.1 L)) +
+              (ShellField.translate (cubeBasePoint Q) (omega.val L)) +
             (3 : ℝ) ^ Q.scale *
               localCubeSecondDerivNorm Q.scale
-                (ShellField.translate (cubeBasePoint Q) (omega.1 L)))
+                (ShellField.translate (cubeBasePoint Q) (omega.val L)))
         ((3 : ℝ) ^ ((M.gamma - 1) * (L : ℝ))) :=
     isBigOWith_cutoffSampleLaw_comp_val hshell
   have hscaled := hcut.const_mul

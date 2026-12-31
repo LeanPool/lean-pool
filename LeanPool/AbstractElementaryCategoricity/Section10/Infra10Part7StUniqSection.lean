@@ -61,7 +61,7 @@ theorem infra_10_7_st_uniq_section (K : AbstractElementaryClass.{u}) [Categorica
     refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ ?_)
     · refine (Cardinal.mk_union_le _ _).trans (Cardinal.add_le_of_le hinf ?_ hU)
       exact Cardinal.mk_range_le.trans hAc.le
-    · exact (List.finite_toSet u).lt_aleph0.le.trans hinf
+    · exact (List.finite_toSet u).mk_lt_aleph0.le.trans hinf
   have hXc : D.lam0 ≤ Model.card X := by
     rw [← hAc]; exact Cardinal.mk_le_of_injective a.injective
   obtain ⟨S, s, hS, hs, hSc, hcov⟩ := exists_strong_hull_exact_card K D.lam0 hls0 hinf X hX hXc
@@ -78,11 +78,11 @@ theorem infra_10_7_st_uniq_section (K : AbstractElementaryClass.{u}) [Categorica
   have hk' : ∀ i, K.Strong (k' i) := fun i => strongFactorEmbedding (k i) s (hk i) hs (ck i)
   have hks : ∀ i x, s (k' i x) = k i x := fun i x =>
     congrArg (fun e => e x) (factorEmbedding_comp (k i) s (ck i))
-  let u' : List S.carrier := u.attach.map fun y => Classical.choose (cu y.1 y.2)
+  let u' : List S.carrier := u.attach.map fun y => Classical.choose (cu y.val y.property)
   have hu'm : u'.map s = u := by
     simp only [u', List.map_map]
     conv_rhs => rw [← List.attach_map_subtype_val u]
-    exact List.map_congr_left fun y _ => Classical.choose_spec (cu y.1 y.2)
+    exact List.map_congr_left fun y _ => Classical.choose_spec (cu y.val y.property)
   have hlen : u'.length = u.length := by simp [u']
   have hget : ∀ (j : ℕ) (h1 : j < u'.length) (h2 : j < u.length), s u'[j] = u[j] := by
     intro j h1 h2

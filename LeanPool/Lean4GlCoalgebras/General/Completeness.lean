@@ -62,7 +62,7 @@ lemma rewind_history_one_step_in_cone {Γ} (g : coalgebraGame.Pos)
     · cases hturn
   case myStep q q_in_cone q_has_moves P_turn_q =>
     rw [rewind_history_one_step_of_move
-      (move_iff_in_moves.2 (strat q P_turn_q q_has_moves).2) h]
+      (move_iff_in_moves.2 (strat q P_turn_q q_has_moves).property) h]
     exact q_in_cone
   case oStep q q_in_cone B_turn_q g_in_moves_q =>
     rw [rewind_history_one_step_of_move (move_iff_in_moves.2 g_in_moves_q) h]
@@ -73,7 +73,7 @@ def rewindHistory
   (g : coalgebraGame.Pos)
   (n : Fin ((if coalgebraGame.turn g = Prover then min (2 * g.2.1.length + 1) (2 * g.2.2.length)
              else min (2 * g.2.1.length) (2 * g.2.2.length + 1)) + 1)) : coalgebraGame.Pos :=
-  match n_def : n.1 with
+  match n_def : n.val with
     | 0 => g
     | m + 1 => rewindHistory (rewindHistoryOneStep g (by
       rcases g with ⟨Γ | R, Γs, Rs⟩
@@ -83,7 +83,7 @@ def rewindHistory
         · intro hRs
           subst hRs
           have hn := n.isLt
-          change n.1 < 1 at hn
+          change n.val < 1 at hn
           omega
       · right
         constructor
@@ -91,7 +91,7 @@ def rewindHistory
         · intro hΓs
           subst hΓs
           have hn := n.isLt
-          change n.1 < 1 at hn
+          change n.val < 1 at hn
           omega)) ⟨m, by
             have ⟨n_val, n_prop⟩ := n
             simp_all only [Nat.lt_add_one_iff, ge_iff_le]
@@ -104,7 +104,7 @@ def rewindHistory
               change n_val < min (2 * Γs.length) (2 * Rs.length + 1) + 1 at n_prop
               change m ≤ min (2 * (Γs.length - 1) + 1) (2 * Rs.length)
               omega⟩
-termination_by n.1
+termination_by n.val
 decreasing_by
   omega
 
@@ -139,11 +139,11 @@ def builderRuleApp (g : coalgebraGame.Pos) (h : coalgebraGame.turn g = Builder) 
 
 /-- Defines the premise when we do not have a repeat. -/
 def nextNext {Γ Δ : Sequent} {strat : Strategy coalgebraGame Prover} (g : proof_type Γ strat)
-  (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.1.2.1)
-  (pos : Δ ∈ (builderRuleApp g.1 g.2.2).sequents) : proof_type Γ strat :=
-  let next : GamePos := ⟨Sum.inl <| Δ, g.1.2.1, builderRuleApp g.1 g.2.2 :: g.1.2.2⟩
+  (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.val.2.1)
+  (pos : Δ ∈ (builderRuleApp g.val g.property.2).sequents) : proof_type Γ strat :=
+  let next : GamePos := ⟨Sum.inl <| Δ, g.val.2.1, builderRuleApp g.val g.property.2 :: g.val.2.2⟩
   have P_next : coalgebraGame.turn next = Prover := by unfold Game.turn next; simp
-  have next_in_moves : next ∈ coalgebraGame.moves g.1 := by
+  have next_in_moves : next ∈ coalgebraGame.moves g.val := by
     rcases g with ⟨⟨Γ | R, Γs, Rs⟩, _, b_move⟩
     · change Prover = Builder at b_move
       cases b_move
@@ -153,33 +153,33 @@ def nextNext {Γ Δ : Sequent} {strat : Strategy coalgebraGame Prover} (g : proo
       dsimp [coalgebraGame]
       exact (Finset.mem_filterMap _).mpr ⟨Δ, pos, by simp [nrep]; rfl⟩
   have still_winning_next : winning strat next := by
-    have g_winning := winning_of_in_cone_winning g.2.1 h
-    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.1 g.2.2
+    have g_winning := winning_of_in_cone_winning g.property.1 h
+    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.val g.property.2
       g_winning ⟨next, next_in_moves⟩
   have P_has_moves_next : (coalgebraGame.moves next).Nonempty :=
     winning_has_moves P_next still_winning_next
   let nextNext := strat next P_next P_has_moves_next
-  have B_next_next : coalgebraGame.turn nextNext.1 = Builder := by
-    have next_next_in_moves := nextNext.2
+  have B_next_next : coalgebraGame.turn nextNext.val = Builder := by
+    have next_next_in_moves := nextNext.property
     unfold next Game.Pos.moves Game.moves at next_next_in_moves
     dsimp [coalgebraGame] at next_next_in_moves
     rcases (Finset.mem_map).mp next_next_in_moves with ⟨R, _, hR⟩
     rw [← hR]
     rfl
   have next_next_in_cone : inMyCone strat (Sum.inl Γ, [], []) nextNext := by
-    have := @inMyCone.oStep _ _ strat _ _ _ g.2.1 g.2.2 next_in_moves
+    have := @inMyCone.oStep _ _ strat _ _ _ g.property.1 g.property.2 next_in_moves
     exact inMyCone.myStep this P_has_moves_next P_next
   ⟨nextNext, next_next_in_cone, B_next_next⟩
 
 /-- The sequent at the premise defined by `nextNext` is the sequent `Δ` which we expect. -/
 lemma next_next_cor {Γ Δ : Sequent} {strat : Strategy coalgebraGame Prover}
     (g : proof_type Γ strat)
-  (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.1.2.1)
-  (pos : Δ ∈ (builderRuleApp g.1 g.2.2).sequents) :
-  f (builderRuleApp (nextNext g h nrep pos).1 (nextNext g h nrep pos).2.2) = Δ := by
-  let next : GamePos := ⟨Sum.inl <| Δ, g.1.2.1, builderRuleApp g.1 g.2.2 :: g.1.2.2⟩
+  (h : winning strat (startPos Γ)) (nrep : Δ ∉ g.val.2.1)
+  (pos : Δ ∈ (builderRuleApp g.val g.property.2).sequents) :
+  f (builderRuleApp (nextNext g h nrep pos).val (nextNext g h nrep pos).property.2) = Δ := by
+  let next : GamePos := ⟨Sum.inl <| Δ, g.val.2.1, builderRuleApp g.val g.property.2 :: g.val.2.2⟩
   have P_next : coalgebraGame.turn next = Prover := by unfold Game.turn next; simp
-  have next_in_moves : next ∈ coalgebraGame.moves g.1 := by
+  have next_in_moves : next ∈ coalgebraGame.moves g.val := by
     rcases g with ⟨⟨Γ | R, Γs, Rs⟩, _, b_move⟩
     · change Prover = Builder at b_move
       cases b_move
@@ -189,15 +189,15 @@ lemma next_next_cor {Γ Δ : Sequent} {strat : Strategy coalgebraGame Prover}
       dsimp [coalgebraGame]
       exact (Finset.mem_filterMap _).mpr ⟨Δ, pos, by simp [nrep]; rfl⟩
   have still_winning_next : winning strat next := by
-    have g_winning := winning_of_in_cone_winning g.2.1 h
-    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.1 g.2.2
+    have g_winning := winning_of_in_cone_winning g.property.1 h
+    exact @winning_of_whatever_other_move Prover coalgebraGame strat g.val g.property.2
       g_winning ⟨next, next_in_moves⟩
   have P_has_moves_next : (coalgebraGame.moves next).Nonempty :=
     winning_has_moves P_next still_winning_next
   let next_next' := strat next P_next P_has_moves_next
-  have h : next_next'.1 = (nextNext g h nrep pos).1 := by grind [nextNext]
+  have h : next_next'.val = (nextNext g h nrep pos).val := by grind [nextNext]
   simp only [← h]
-  have next_next_in_moves := next_next'.2
+  have next_next_in_moves := next_next'.property
   unfold next Game.Pos.moves Game.moves coalgebraGame at next_next_in_moves
   simp only [Finset.mem_map] at next_next_in_moves
   have ⟨R, R_prop, R_eq⟩ := next_next_in_moves
@@ -245,12 +245,12 @@ lemma history_length_in_cone {Γ : Sequent} (strat : Strategy coalgebraGame Prov
 
 /-- Defines the premise when we do not have a repeat. -/
 def repPos {Γ Δ : Sequent} {strat : Strategy coalgebraGame Prover} (g : proof_type Γ strat)
- (rep : Δ ∈ g.1.2.1) : coalgebraGame.Pos :=
+ (rep : Δ ∈ g.val.2.1) : coalgebraGame.Pos :=
   let n := Fin.find _ (List.mem_iff_get.1 rep)
-  rewindHistory g.1 ⟨2 * n.1, by
-    have := (history_length_in_cone strat g.1 g.2.1).2 g.2.2
+  rewindHistory g.val ⟨2 * n.val, by
+    have := (history_length_in_cone strat g.val g.property.1).2 g.property.2
     unfold instMinNat min minOfLe
-    simp [g.2.2]
+    simp [g.property.2]
     split <;> grind⟩
 
 /-- Rewinding the game one step changes the player. -/
@@ -271,7 +271,7 @@ lemma rewind_turn_one_step {g n h1 h2} :
 /-- Rewinding an even number of moves is the same players turn, rewinding an odd number is other
     players turn. -/
 lemma rewind_turn {g n} :
-    if Even n.1 then coalgebraGame.turn (rewindHistory g n) = coalgebraGame.turn g
+    if Even n.val then coalgebraGame.turn (rewindHistory g n) = coalgebraGame.turn g
     else coalgebraGame.turn (rewindHistory g n) = other (coalgebraGame.turn g) := by
   induction n using Fin.induction
   case zero => simp
@@ -310,8 +310,8 @@ lemma rewind_history_one_step_correspondence {Γ g} (strat : Strategy coalgebraG
   : f (builderRuleApp (rewindHistoryOneStep g h0) h1) = g.2.1[0]'h2 := by
   cases in_cone <;> try simp at h2
   case myStep q q_in_cone q_has_moves P_turn_q =>
-    have mv : Move q (strat q P_turn_q q_has_moves).1 :=
-      move_iff_in_moves.2 (strat q P_turn_q q_has_moves).2
+    have mv : Move q (strat q P_turn_q q_has_moves).val :=
+      move_iff_in_moves.2 (strat q P_turn_q q_has_moves).property
     rw [rewind_history_one_step_of_move mv h0] at h1
     simp_all
   case oStep q q_in_cone B_turn_q g_in_moves_q =>
@@ -322,7 +322,7 @@ lemma rewind_history_one_step_correspondence {Γ g} (strat : Strategy coalgebraG
     case nil =>
       simp_all
     case myStep q' q_in_cone' q_has_moves' P_turn_q' =>
-      have q_mem := (strat q' P_turn_q' q_has_moves').2
+      have q_mem := (strat q' P_turn_q' q_has_moves').property
       rcases q' with ⟨Δ0 | R0, Δs, Rs⟩
       · unfold Game.Pos.moves Game.moves at q_mem
         dsimp [coalgebraGame] at q_mem
@@ -354,7 +354,7 @@ lemma builder_RuleApp_head_of_in_cone {Γ g} (strat : Strategy coalgebraGame Pro
     change Prover = Builder at h
     cases h
   case myStep q q_in_cone q_has_moves P_turn_q =>
-    have q_mem := (strat q P_turn_q q_has_moves).2
+    have q_mem := (strat q P_turn_q q_has_moves).property
     rcases q with ⟨Δ0 | R0, Δs, Rs⟩
     · unfold Game.Pos.moves Game.moves at q_mem
       dsimp [coalgebraGame] at q_mem
@@ -499,31 +499,32 @@ lemma rewind_history_correspondence (Γ g) (strat : Strategy coalgebraGame Prove
 
 /-- Defines the premise when we have a repeat. -/
 def repNext (Γ : Sequent) {Δ : Sequent} {strat : Strategy coalgebraGame Prover}
-  (g : proof_type Γ strat) (rep : Δ ∈ g.1.2.1) : (proof_type Γ strat) :=
+  (g : proof_type Γ strat) (rep : Δ ∈ g.val.2.1) : (proof_type Γ strat) :=
   ⟨repPos g rep,
-   rewind_history_in_cone g.1 ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).1), _⟩ strat g.2.1,
+   rewind_history_in_cone g.val ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).val), _⟩
+      strat g.property.1,
     by
       have hbound :
-          2 * (Fin.find _ (List.mem_iff_get.1 rep)).1 <
-            (if coalgebraGame.turn g.1 = Prover then
-              min (2 * g.1.2.1.length + 1) (2 * g.1.2.2.length)
+          2 * (Fin.find _ (List.mem_iff_get.1 rep)).val <
+            (if coalgebraGame.turn g.val = Prover then
+              min (2 * g.val.2.1.length + 1) (2 * g.val.2.2.length)
             else
-              min (2 * g.1.2.1.length) (2 * g.1.2.2.length + 1)) + 1 := by
-        have length := history_length_in_cone strat g.1 g.2.1
-        have hlen := length.2 g.2.2
-        have hfind := (Fin.find _ (List.mem_iff_get.1 rep)).2
-        simp only [g.2.2, reduceCtorEq, ite_false]
+              min (2 * g.val.2.1.length) (2 * g.val.2.2.length + 1)) + 1 := by
+        have length := history_length_in_cone strat g.val g.property.1
+        have hlen := length.2 g.property.2
+        have hfind := (Fin.find _ (List.mem_iff_get.1 rep)).isLt
+        simp only [g.property.2, reduceCtorEq, ite_false]
         omega
-      have turn := @rewind_turn g.1 ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).1), hbound⟩
-      simp only [g.2.2, Nat.even_mul, even_two, true_or, ite_true] at turn
-      have hpos : repPos g rep = rewindHistory g.1
-          ⟨2 * (Fin.find _ (List.mem_iff_get.1 rep)).1, hbound⟩ := rfl
+      have turn := @rewind_turn g.val ⟨(2 * (Fin.find _ (List.mem_iff_get.1 rep)).val), hbound⟩
+      simp only [g.property.2, Nat.even_mul, even_two, true_or, ite_true] at turn
+      have hpos : repPos g rep = rewindHistory g.val
+          ⟨2 * (Fin.find _ (List.mem_iff_get.1 rep)).val, hbound⟩ := rfl
       simp_all⟩
 
 /-- The sequent at the premise defined by `repNext` is the sequent `Δ` which we expect. -/
 lemma rep_next_cor (Γ : Sequent) {Δ : Sequent} {strat : Strategy coalgebraGame Prover}
-  (g : proof_type Γ strat) (rep : Δ ∈ g.1.2.1) :
-  f (builderRuleApp (repNext Γ g rep).1 (repNext Γ g rep).2.2) = Δ := by
+  (g : proof_type Γ strat) (rep : Δ ∈ g.val.2.1) :
+  f (builderRuleApp (repNext Γ g rep).val (repNext Γ g rep).property.2) = Δ := by
   have Δ_eq := Fin.find_spec (List.mem_iff_get.1 rep)
   conv =>
   · congr
@@ -532,15 +533,15 @@ lemma rep_next_cor (Γ : Sequent) {Δ : Sequent} {strat : Strategy coalgebraGame
   let n := Fin.find _ (List.mem_iff_get.1 rep)
   simp only [repNext, repPos, List.get_eq_getElem, Fin.val_find]
   convert
-    (rewind_history_correspondence Γ g.1 strat
-      (Fin.find _ (List.mem_iff_get.1 rep)).1 _ _ _ _ g.2.1).1 _ <;>
+    (rewind_history_correspondence Γ g.val strat
+      (Fin.find _ (List.mem_iff_get.1 rep)).val _ _ _ _ g.property.1).1 _ <;>
     (simp_all; try grind)
-  · have length := history_length_in_cone strat g.1 g.2.1
-    simp only [g.2.2, reduceCtorEq, ite_false] at *
+  · have length := history_length_in_cone strat g.val g.property.1
+    simp only [g.property.2, reduceCtorEq, ite_false] at *
     have := Fin.find_spec (List.mem_iff_get.1 rep)
     grind
-  · have length := history_length_in_cone strat g.1 g.2.1
-    simp only [g.2.2, reduceCtorEq, ite_false, gt_iff_lt] at *
+  · have length := history_length_in_cone strat g.val g.property.1
+    simp only [g.property.2, reduceCtorEq, ite_false, gt_iff_lt] at *
     have := Fin.find_spec (List.mem_iff_get.1 rep)
     grind
 
@@ -594,7 +595,7 @@ theorem prover_win_builds_proof {Γ : Sequent} (strat : Strategy coalgebraGame P
     (h : winning strat (startPos Γ)) : ⊢ Γ := by
   use {
     X := proof_type Γ strat
-    α g := ⟨builderRuleApp g.1 g.2.2, builderMovePremises g h⟩
+    α g := ⟨builderRuleApp g.val g.property.2, builderMovePremises g h⟩
     step := by  -- scary!!!!
       intro g
       rcases g_def : g with ⟨⟨Γ | R, Γs, Rs⟩, in_cone, b_move⟩
@@ -691,14 +692,14 @@ theorem prover_win_builds_proof {Γ : Sequent} (strat : Strategy coalgebraGame P
               (by simp [RuleApp.sequents, builderRuleApp])}
   have turn_P : coalgebraGame.turn (startPos Γ) = Prover := rfl
   let next_move := strat (startPos Γ) turn_P (winning_has_moves turn_P h)
-  have turn_next_move_B : coalgebraGame.turn next_move.1 = Builder := by
-    have next_move_in_moves := next_move.2
+  have turn_next_move_B : coalgebraGame.turn next_move.val = Builder := by
+    have next_move_in_moves := next_move.property
     unfold Game.Pos.moves Game.moves at next_move_in_moves
     dsimp [coalgebraGame] at next_move_in_moves
     rcases (Finset.mem_map).mp next_move_in_moves with ⟨R, _, hR⟩
     rw [← hR]
     rfl
-  have next_in_cone : inMyCone strat (Sum.inl Γ, [], []) next_move.1 := by
+  have next_in_cone : inMyCone strat (Sum.inl Γ, [], []) next_move.val := by
     apply inMyCone.myStep
     exact inMyCone.nil
   use ⟨next_move, next_in_cone, turn_next_move_B⟩
@@ -793,7 +794,7 @@ lemma maximal_path_ends_in_prover_turn {Γ : Sequent} {strat : Strategy coalgebr
     have B_turn : coalgebraGame.turn ⟨Sum.inr R, Γs, Rs⟩ = Builder := by rfl
     have has_moves := winning_has_moves B_turn is_winning
     let z := strat ⟨Sum.inr R, Γs, Rs⟩ B_turn has_moves
-    refine ⟨z.1, ?_, ?_⟩
+    refine ⟨z.val, ?_, ?_⟩
     · apply move_iff_in_moves.2
       simp_all
     · have ⟨z, z_in⟩ := z
@@ -819,7 +820,7 @@ noncomputable def makePathFrom (strat : Strategy coalgebraGame Builder)
         move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)⟩)
     else [⟨Sum.inr R, Γs, Rs⟩]
 termination_by
-  coalgebraGame.wf.2.wrap g
+  coalgebraGame.wf.wf.wrap g
 decreasing_by
   · apply coalgebraGame.move_rel
     exact move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)
@@ -873,7 +874,7 @@ lemma make_path_from_is_chain (strat : Strategy coalgebraGame Builder) (g : coal
         intro g g_in
         have in_moves := (strat (Sum.inr R, Γs, Rs) (by rfl)
           ⟨exists_non_box_move.choose,
-            move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).2
+            move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).property
         have := make_path_from_head? strat (strat (Sum.inr R, Γs, Rs) (by rfl)
           ⟨exists_non_box_move.choose,
             move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩)
@@ -890,14 +891,14 @@ lemma make_path_from_is_chain (strat : Strategy coalgebraGame Builder) (g : coal
             have strat_eq :
                 (strat (Sum.inr R, Γs, Rs) (by rfl)
                     ⟨exists_non_box_move.choose,
-                      move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).1 =
+                      move_iff_in_moves.1 exists_non_box_move.choose_spec.1⟩).val =
                   (Sum.inl Γ, Γs, R :: Rs) :=
               move_eq.symm
             rw [strat_eq]
             simp [isBox]
     else by simp_all [makePathFrom]
 termination_by
-  coalgebraGame.wf.2.wrap g
+  coalgebraGame.wf.wf.wrap g
 decreasing_by
   · apply coalgebraGame.move_rel
     exact move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)
@@ -929,7 +930,7 @@ lemma make_path_is_max (strat : Strategy coalgebraGame Builder) (g : coalgebraGa
             move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)⟩)))]
     else by simp_all [makePathFrom]
 termination_by
-  coalgebraGame.wf.2.wrap g
+  coalgebraGame.wf.wf.wrap g
 decreasing_by
   · apply coalgebraGame.move_rel
     exact move_iff_in_moves.1 (g_def ▸ exists_non_box_move.choose_spec.1)
@@ -1085,7 +1086,7 @@ def gameBModel (Γ : Sequent) {strat : Strategy coalgebraGame Builder}
         · simp_all}
     apply @RelHomClass.wellFounded _ _ (Function.swap (pathRelation Γ strat))
       (Relation.TransGen (Function.swap Move)) Unit instFunLike instRelHome ()
-      (WellFounded.transGen coalgebraGame.wf.2)
+      (WellFounded.transGen coalgebraGame.wf.wf)
 -- using RelHomClass.wellFounded feels like overkill, but it works.
 
 lemma move_from_last_implies_box {Γ : Sequent} {strat : Strategy coalgebraGame Builder}

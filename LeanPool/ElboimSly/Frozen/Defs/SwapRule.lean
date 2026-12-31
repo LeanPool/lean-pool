@@ -37,7 +37,7 @@ variable {d β}
 position `w`: if an edge containing `z` rings at `t` then `w` is its other endpoint; if no edge
 containing `z` rings at `t` then `w = z`. ν-paths. -/
 @[expose] def SwapRule (ν : Measure (RingSpace d β)) (t : ℝ) (z w : Fin d → ℤ) : Prop :=
-  (∀ e : Edge d, e.Mem z → Rings ν e t → e.1 = s(z, w)) ∧
+  (∀ e : Edge d, e.Mem z → Rings ν e t → e.val = s(z, w)) ∧
   ((¬ ∃ e : Edge d, e.Mem z ∧ Rings ν e t) → w = z)
 
 end ElboimSly

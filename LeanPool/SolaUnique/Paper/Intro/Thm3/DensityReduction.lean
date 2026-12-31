@@ -33,10 +33,10 @@ private theorem density_totalVariation_univ {n : ℕ}
   let m := volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))
   have hmap : Measure.map (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ)) m =
       volume.restrict (Ω : Set (Fin n → ℝ)) :=
-    map_comap_subtype_coe Ω.isOpen.measurableSet _
+    map_comap_subtypeVal Ω.isOpen.measurableSet _
   have he : MeasurableEmbedding
       (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ)) :=
-    MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hf' : MemLp (fun x : ↥(Problem.dirichlet.carrier Ω) => f x) 1 m :=
     he.memLp_map_measure_iff.mp (hmap.symm ▸ hf)
   change SignedMeasure.totalVariation (m.withDensityᵥ (fun x => f (x : Fin n → ℝ))) Set.univ = _
@@ -85,7 +85,7 @@ theorem thm3.density_reduction {n : ℕ}
     obtain ⟨M, hM⟩ := hf.2.1
     refine ⟨M, fun j => ?_⟩
     have hfj : MemLp (f j) 1 (volume.restrict (Ω : Set (Fin n → ℝ))) :=
-      (hM j).trans_lt ENNReal.coe_lt_top
+      (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ((hM j).trans_lt ENNReal.coe_lt_top)
     exact (density_totalVariation_univ Ω (f j) hfj).le.trans (hM j)
   obtain ⟨uμ, huμ, huniq, hselect⟩ := selects_of_vague_dirichlet Ω hΩb hΩc hΩL p hp hpn
     ν Λ hν hνΛ a A ha hgrowth hA hhom hrate μ 0 0 measures henergy

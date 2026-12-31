@@ -380,9 +380,43 @@ private theorem WU2_shell_integral_bound {n : ℕ} {p κ ν Λ Mc Ac Cq CZ Vb δ
     ring
   exact hT3''
 
+/-- A lower bound of `v` on `B` is at most every level whose upper level set does not fill `B`. -/
+private theorem WU2_le_level_of_volume {n : ℕ} {v : (Fin n → ℝ) → ℝ} {B : Set (Fin n → ℝ)}
+    (hBm : MeasurableSet B) (hB0 : 0 < volume.real B) (hBfin : volume B ≠ ⊤) {a M δ : ℝ}
+    (hδ : δ < 1) (hM : ∀ᵐ y ∂(volume.restrict B), M ≤ v y)
+    (ha : volume.real ({y | a < v y} ∩ B) ≤ δ * volume.real B) : M ≤ a := by
+  by_contra hlt
+  push Not at hlt
+  have h1 : volume B ≤ volume ({y | a < v y} ∩ B) := by
+    refine measure_mono_ae ?_
+    rw [ae_restrict_iff' hBm] at hM
+    filter_upwards [hM] with y hy hyB
+    exact ⟨show a < v y by linarith [hy hyB], hyB⟩
+  have h2 : volume.real B ≤ volume.real ({y | a < v y} ∩ B) :=
+    ENNReal.toReal_mono (measure_ne_top_of_subset Set.inter_subset_right hBfin) h1
+  have h4 := mul_lt_mul_of_pos_right hδ hB0
+  linarith
+
+private theorem WU2_small_absorb {K ν c δ α : ℝ} (hδ0 : 0 < δ) (hK : 0 < K)
+    (h : δ ^ (1 - α) ≤ ν * c / (4 * K)) : K * δ ≤ ν / 4 * c * δ ^ α := by
+  have h1 : δ = δ ^ (1 - α) * δ ^ α := by
+    rw [← Real.rpow_add hδ0, sub_add_cancel, Real.rpow_one]
+  calc K * δ = K * (δ ^ (1 - α) * δ ^ α) := by rw [← h1]
+    _ = K * δ ^ (1 - α) * δ ^ α := by ring
+    _ ≤ K * (ν * c / (4 * K)) * δ ^ α := by gcongr
+    _ = ν / 4 * c * δ ^ α := by field_simp
+
+/-- The cutoff and shell terms of the flux inequality, moved to the right-hand side. -/
+private theorem WU2_flux_absorb {ν D J F₂ F₃ μ₀ K a δ R S : ℝ} (hK : 0 ≤ K) (hD : 0 ≤ D)
+    (h : ν * D / 2 * J - K * D * F₂ - F₃ ≤ μ₀) (h₂ : F₂ ≤ a * δ * R) (h₃ : F₃ ≤ S) :
+    ν * D / 2 * J ≤ μ₀ + K * a * D * δ * R + S := by
+  have h' := mul_le_mul_of_nonneg_left h₂ (mul_nonneg hK hD)
+  have e : K * D * (a * δ * R) = K * a * D * δ * R := by ring
+  linarith
+
 /-- The level increment (Korte–Kuusi (3.4)–(3.18) at one scale `ρ`): for a supersolution `v ≥ M`
 on `B(x, 4ρ)`, a solution on the annulus `ρ < |y - x| < 3ρ/2`, with the mass bound `μ₀` for tests
-supported in `B̄(x, 4ρ/3)`, and levels `a < a'` with `|{v > a} ∩ B(x, 2ρ)| ≤ δ |B(x, 2ρ)|` and
+supported in `B‾(x, 4ρ/3)`, and levels `a < a'` with `|{v > a} ∩ B(x, 2ρ)| ≤ δ |B(x, 2ρ)|` and
 `|{v ≥ a'} ∩ B(x, ρ)| ≥ δ |B(x, ρ)|`,
 `a' - a ≤ C₁ (μ₀ / ρ^{n-p})^{1/(p-1)} + m/2` with `m = ess inf_{B(x, 2ρ)} (v - M)`. -/
 theorem WU2_level_step {n : ℕ} (p ν Λ : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) (hν : 0 < ν)
@@ -521,24 +555,10 @@ theorem WU2_level_step {n : ℕ} (p ν Λ : ℝ) (hp : 2 < p) (hpn : p < (n : �
     rw [PLaplace.volume_euclidBall x hs]
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top measure_ball_lt_top
   -- `a ≥ M`
-  have haM : M ≤ a := by
-    by_contra hlt
-    push Not at hlt
-    have h1 : volume (B2 : Set (Fin n → ℝ)) ≤ volume ({y | a < v y} ∩ (B2 : Set (Fin n → ℝ))) := by
-      refine measure_mono_ae ?_
-      have hM2 := ae_restrict_of_ae_restrict_of_subset hB24 hM
-      rw [ae_restrict_iff' B2.isOpen.measurableSet] at hM2
-      filter_upwards [hM2] with y hy hyB
-      exact ⟨show a < v y by linarith [hy hyB], hyB⟩
-    have h2 : volume.real (B2 : Set (Fin n → ℝ)) ≤
-        volume.real ({y | a < v y} ∩ (B2 : Set (Fin n → ℝ))) :=
-      ENNReal.toReal_mono (measure_ne_top_of_subset Set.inter_subset_right
-        (hfin _ (by positivity)).ne) h1
-    have h3 : 0 < volume.real (B2 : Set (Fin n → ℝ)) := by
-      rw [hB2, hvol _ (by positivity)]
-      positivity
-    have h4 := mul_lt_mul_of_pos_right hδ1 h3
-    linarith
+  have haM : M ≤ a :=
+    WU2_le_level_of_volume B2.isOpen.measurableSet
+      (by rw [hB2, hvol _ (by positivity)]; positivity) (hfin _ (by positivity)).ne hδ1
+      (ae_restrict_of_ae_restrict_of_subset hB24 hM) ha
   have ha'M : M ≤ a' := by linarith
   let L : ℝ := 6 * Mc / ρ
   have hLdef : L = 6 * Mc / ρ := rfl
@@ -597,26 +617,13 @@ theorem WU2_level_step {n : ℕ} (p ν Λ : ℝ) (hp : 2 < p) (hpn : p < (n : �
       hcut hCacc hq0 hq1 hqdef hsupb hAB hAann hbA hvm hsubA hjet hZint hm'avg ha
       hφs hφL hDφK hDφin hvol hfin
   -- the final algebra
-  have hc2 : KY' * δ ≤ ν / 4 * c₀ * δ ^ α := by
-    have h1 : δ = δ ^ (1 - α) * δ ^ α := by
-      rw [← Real.rpow_add hδ0, sub_add_cancel, Real.rpow_one]
-    calc KY' * δ = KY' * (δ ^ (1 - α) * δ ^ α) := by rw [← h1]
-      _ = KY' * δ ^ (1 - α) * δ ^ α := by ring
-      _ ≤ KY' * T₂ * δ ^ α := by gcongr
-      _ = ν / 4 * c₀ * δ ^ α := by rw [hT₂def]; field_simp
+  have hc2 : KY' * δ ≤ ν / 4 * c₀ * δ ^ α := WU2_small_absorb hδ0 hKY' hδT₂
   have hc3 : 4 * K₃ / (ν * c₀) * δ ^ (1 - α) ≤ 2 ^ (1 - p) := by
     calc 4 * K₃ / (ν * c₀) * δ ^ (1 - α) ≤ 4 * K₃ / (ν * c₀) * T₃ := by gcongr
       _ = 2 ^ (1 - p) := by rw [hT₃def]; field_simp
   have hflux' : ν * Δ ^ (p - 1) / 2 * J ≤ μ₀ + KY' * Δ ^ (p - 1) * δ * ρ ^ ((n : ℝ) - p) +
-      K₃ * δ * ρ ^ ((n : ℝ) - p) * m ^ (p - 1) := by
-    have hKYT2 : KY * Δ ^ (p - 1) * (∫ y in (B4 : Set (Fin n → ℝ)), F2 y) ≤
-        KY' * Δ ^ (p - 1) * δ * ρ ^ ((n : ℝ) - p) := by
-      have := mul_le_mul_of_nonneg_left hT2
-        (by have := Real.rpow_pos_of_pos hΔ0 (p - 1); positivity : (0 : ℝ) ≤ KY * Δ ^ (p - 1))
-      refine this.trans (le_of_eq ?_)
-      rw [hKY'def]
-      ring
-    linarith
+      K₃ * δ * ρ ^ ((n : ℝ) - p) * m ^ (p - 1) :=
+    WU2_flux_absorb hKY.le (Real.rpow_nonneg hΔ0.le _) hflux hT2 hT3''
   have hfinal := WU2_level_algebra (p := p) hp.le hν hc₀ hδ0 (Real.rpow_pos_of_pos hρ _) hΔ0
     hμ₀ hK₃.le hm'0 hJlow hflux' hc2 hc3
   rw [← hC₁def] at hfinal

@@ -106,7 +106,7 @@ theorem mcLaw_map_succAbove {v : ℝ≥0} (hv : 0 < v) :
     ∀ {n : ℕ} {lam : Fin (n + 1) → ℝ}, StrictMono lam → ∀ i : Fin (n + 1),
       (mcLaw v lam).map (fun η j => η (Fin.succAbove i j)) = mcLaw v (lam ∘ Fin.succAbove i)
   | 0, lam, hlam, i => by
-    have hi : i = 0 := Fin.ext (Nat.lt_one_iff.1 i.2)
+    have hi : i = 0 := Fin.ext (Nat.lt_one_iff.1 i.isLt)
     subst hi
     exact mcLaw_map_tail hv hlam
   | n + 1, lam, hlam, i => by

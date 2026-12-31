@@ -204,23 +204,23 @@ theorem blockWordKernel_zero_of_start_endpoint_not_mem {h : ℕ} (σ2 : ℝ) :
         dsimp [m]
         omega
       have hterm_zero (u v : Fin h → Site) :
-          (if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 then (1 : ℝ) else 0) *
+          (if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 then (1 : ℝ) else 0) *
             (∏ i, srwKernel s (u i - x i)) * σ2 *
-            Collision.spatialRenewal σ2 r (v α.1.1 - u α.1.1) *
-            (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+            Collision.spatialRenewal σ2 r (v α.val.1 - u α.val.1) *
+            (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
               srwKernel r (v i - u i)) * blockWordKernel σ2 w m v y = 0 := by
         by_contra hne
-        have hpair : u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 := by
+        have hpair : u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 := by
           by_contra hp
           simp [hp] at hne
         have hfree : (∏ i, srwKernel s (u i - x i)) ≠ 0 := by
           intro hz
           simp [hz] at hne
         have hrenew : Collision.spatialRenewal σ2 r
-            (v α.1.1 - u α.1.1) ≠ 0 := by
+            (v α.val.1 - u α.val.1) ≠ 0 := by
           intro hz
           simp [hz] at hne
-        have hspectator : (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+        have hspectator : (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
             srwKernel r (v i - u i)) ≠ 0 := by
           intro hz
           simp [hz] at hne
@@ -239,14 +239,14 @@ theorem blockWordKernel_zero_of_start_endpoint_not_mem {h : ℕ} (σ2 : ℝ) :
         have hvRun : v ∈ configurationEndpointSet r u := by
           apply Fintype.mem_piFinset.mpr
           intro i
-          by_cases hia : i = α.1.1
+          by_cases hia : i = α.val.1
           · subst i
             exact spatialRenewal_nonzero_endpoint hrenew
-          · by_cases hib : i = α.1.2
+          · by_cases hib : i = α.val.2
             · subst i
               simpa [hpair.1, hpair.2] using
                 (spatialRenewal_nonzero_endpoint hrenew)
-            · have hfactor : (if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+            · have hfactor : (if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
                   srwKernel r (v i - u i)) ≠ 0 := by
                 intro hz
                 exact hspectator (Finset.prod_eq_zero (Finset.mem_univ i) hz)
@@ -272,16 +272,16 @@ theorem blockWordKernel_zero_of_start_endpoint_not_mem {h : ℕ} (σ2 : ℝ) :
         exact hx hxReach
       have hsumV (u₀ : Fin h → Site) :
           (∑' v₀ : Fin h → Site,
-            (if u₀ α.1.1 = u₀ α.1.2 ∧ v₀ α.1.1 = v₀ α.1.2 then (1 : ℝ) else 0) *
+            (if u₀ α.val.1 = u₀ α.val.2 ∧ v₀ α.val.1 = v₀ α.val.2 then (1 : ℝ) else 0) *
               (∏ i, srwKernel s (u₀ i - x i)) * σ2 *
-              Collision.spatialRenewal σ2 r (v₀ α.1.1 - u₀ α.1.1) *
-              (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+              Collision.spatialRenewal σ2 r (v₀ α.val.1 - u₀ α.val.1) *
+              (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
                 srwKernel r (v₀ i - u₀ i)) * blockWordKernel σ2 w m v₀ y) = 0 := by
         have hfun : (fun v₀ : Fin h → Site =>
-            (if u₀ α.1.1 = u₀ α.1.2 ∧ v₀ α.1.1 = v₀ α.1.2 then (1 : ℝ) else 0) *
+            (if u₀ α.val.1 = u₀ α.val.2 ∧ v₀ α.val.1 = v₀ α.val.2 then (1 : ℝ) else 0) *
               (∏ i, srwKernel s (u₀ i - x i)) * σ2 *
-              Collision.spatialRenewal σ2 r (v₀ α.1.1 - u₀ α.1.1) *
-              (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+              Collision.spatialRenewal σ2 r (v₀ α.val.1 - u₀ α.val.1) *
+              (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
                 srwKernel r (v₀ i - u₀ i)) * blockWordKernel σ2 w m v₀ y) =
             fun _ => (0 : ℝ) := by
           funext v₀
@@ -290,10 +290,10 @@ theorem blockWordKernel_zero_of_start_endpoint_not_mem {h : ℕ} (σ2 : ℝ) :
         simp
       have hfun : (fun u₀ : Fin h → Site =>
           ∑' v₀ : Fin h → Site,
-            (if u₀ α.1.1 = u₀ α.1.2 ∧ v₀ α.1.1 = v₀ α.1.2 then (1 : ℝ) else 0) *
+            (if u₀ α.val.1 = u₀ α.val.2 ∧ v₀ α.val.1 = v₀ α.val.2 then (1 : ℝ) else 0) *
               (∏ i, srwKernel s (u₀ i - x i)) * σ2 *
-              Collision.spatialRenewal σ2 r (v₀ α.1.1 - u₀ α.1.1) *
-              (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+              Collision.spatialRenewal σ2 r (v₀ α.val.1 - u₀ α.val.1) *
+              (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
                 srwKernel r (v₀ i - u₀ i)) * blockWordKernel σ2 w m v₀ y) =
             fun _ => (0 : ℝ) := by
         funext u₀
@@ -306,8 +306,8 @@ theorem wordSumFrom_eq_sum_range {h : ℕ} (σ2 : ℝ)
     (L : Finset (CollisionPair h)) (n : ℕ) (x y : Fin h → Site) :
     wordSumFrom σ2 L n x y =
       ∑ m ∈ Finset.range (n + 1), ∑ w : CollisionWord h m,
-        if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ∈ L then
-          blockWordKernel σ2 (List.ofFn w.1) n x y else 0 := by
+        if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ∈ L then
+          blockWordKernel σ2 (List.ofFn w.val) n x y else 0 := by
   classical
   unfold wordSumFrom
   rw [tsum_eq_sum (s := Finset.range (n + 1))]
@@ -327,15 +327,15 @@ with `L = univ.erase α` and time `k`. -/
 theorem filteredTailWordSum_eq_wordSumFrom {h : ℕ} (σ2 : ℝ)
     (α : CollisionPair h) {k n : ℕ} (hkn : k < n) (x y : Fin h → Site) :
     (∑ m ∈ Finset.range n, ∑ w : CollisionWord h m,
-      if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-        blockWordKernel σ2 (List.ofFn w.1) k x y else 0) =
+      if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+        blockWordKernel σ2 (List.ofFn w.val) k x y else 0) =
       wordSumFrom σ2 (Finset.univ.erase α) k x y := by
   classical
   have hsmall :
       wordSumFrom σ2 (Finset.univ.erase α) k x y =
         ∑ m ∈ Finset.range (k + 1), ∑ w : CollisionWord h m,
-          if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-            blockWordKernel σ2 (List.ofFn w.1) k x y else 0 := by
+          if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+            blockWordKernel σ2 (List.ofFn w.val) k x y else 0 := by
     rw [wordSumFrom_eq_sum_range]
     apply Finset.sum_congr rfl
     intro m hm
@@ -345,11 +345,11 @@ theorem filteredTailWordSum_eq_wordSumFrom {h : ℕ} (σ2 : ℝ)
     simp [Finset.mem_erase]
   have hlarge :
       (∑ m ∈ Finset.range n, ∑ w : CollisionWord h m,
-        if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-          blockWordKernel σ2 (List.ofFn w.1) k x y else 0) =
+        if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+          blockWordKernel σ2 (List.ofFn w.val) k x y else 0) =
       ∑ m ∈ Finset.range (k + 1), ∑ w : CollisionWord h m,
-        if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-          blockWordKernel σ2 (List.ofFn w.1) k x y else 0 := by
+        if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+          blockWordKernel σ2 (List.ofFn w.val) k x y else 0 := by
     symm
     apply Finset.sum_subset (Finset.range_mono (by omega))
     intro m hm hnot
@@ -372,8 +372,8 @@ theorem wordSumFrom_length_decomp {h : ℕ} (σ2 : ℝ)
       (∏ i, srwKernel n (y i - x i)) +
         ∑ m ∈ Finset.range n, ∑ α ∈ L,
           ∑ w : CollisionWord h m,
-            if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-              blockWordKernel σ2 (α :: List.ofFn w.1) n x y else 0 := by
+            if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+              blockWordKernel σ2 (α :: List.ofFn w.val) n x y else 0 := by
   classical
   rw [wordSumFrom_eq_sum_range, Finset.sum_range_succ']
   let w0 : CollisionWord h 0 := ⟨Fin.elim0, by intro i; exact Fin.elim0 i⟩
@@ -389,23 +389,23 @@ theorem wordSumFrom_length_decomp {h : ℕ} (σ2 : ℝ)
       trivial
   have hbase :
       (∑ w : CollisionWord h 0,
-        if ∀ hm : 0 < 0, w.1 ⟨0, hm⟩ ∈ L then
-          blockWordKernel σ2 (List.ofFn w.1) n x y else 0) =
+        if ∀ hm : 0 < 0, w.val ⟨0, hm⟩ ∈ L then
+          blockWordKernel σ2 (List.ofFn w.val) n x y else 0) =
         ∏ i, srwKernel n (y i - x i) := by
     rw [huniv, Finset.sum_singleton]
     simp [w0, blockWordKernel]
   have hsucc :
       (∑ m ∈ Finset.range n, ∑ w : CollisionWord h (m + 1),
-        if ∀ hm : 0 < m + 1, w.1 ⟨0, hm⟩ ∈ L then
-          blockWordKernel σ2 (List.ofFn w.1) n x y else 0) =
+        if ∀ hm : 0 < m + 1, w.val ⟨0, hm⟩ ∈ L then
+          blockWordKernel σ2 (List.ofFn w.val) n x y else 0) =
       ∑ m ∈ Finset.range n, ∑ α ∈ L,
         ∑ w : CollisionWord h m,
-          if ∀ hm : 0 < m, w.1 ⟨0, hm⟩ ≠ α then
-            blockWordKernel σ2 (α :: List.ofFn w.1) n x y else 0 := by
+          if ∀ hm : 0 < m, w.val ⟨0, hm⟩ ≠ α then
+            blockWordKernel σ2 (α :: List.ofFn w.val) n x y else 0 := by
     apply Finset.sum_congr rfl
     intro m hm
     have hcond (w : CollisionWord h (m + 1)) :
-        (∀ hm' : 0 < m + 1, w.1 ⟨0, hm'⟩ ∈ L) ↔ w.1 0 ∈ L := by
+        (∀ hm' : 0 < m + 1, w.val ⟨0, hm'⟩ ∈ L) ↔ w.val 0 ∈ L := by
       constructor
       · intro hw
         exact hw (by omega)
@@ -417,8 +417,8 @@ theorem wordSumFrom_length_decomp {h : ℕ} (σ2 : ℝ)
   calc
     _ = (∏ i, srwKernel n (y i - x i)) +
         (∑ m ∈ Finset.range n, ∑ w : CollisionWord h (m + 1),
-          if ∀ hm : 0 < m + 1, w.1 ⟨0, hm⟩ ∈ L then
-            blockWordKernel σ2 (List.ofFn w.1) n x y else 0) := by
+          if ∀ hm : 0 < m + 1, w.val ⟨0, hm⟩ ∈ L then
+            blockWordKernel σ2 (List.ofFn w.val) n x y else 0) := by
       rw [hbase]
       ring
     _ = _ := congrArg (fun z : ℝ => (∏ i, srwKernel n (y i - x i)) + z) hsucc
@@ -434,7 +434,7 @@ theorem weighted_firstRun_coefficient_eq {h : ℕ} (σ2 : ℝ)
         collisionSubsetCoefficient (s + r + m) h
           (runEdges α s S ∪ shiftEdges (s + r) A') x y =
       ∑' u : Fin h → Site, ∑' v : Fin h → Site,
-        (if u α.1.1 = u α.1.2 then (1 : ℝ) else 0) *
+        (if u α.val.1 = u α.val.2 then (1 : ℝ) else 0) *
           (∏ i, srwKernel s (u i - x i)) *
           (σ2 * σ2 ^ S.card) * σ2 ^ A'.card *
           collisionSubsetCoefficient r h (S.image fun t => (t, α)) u v *

@@ -62,15 +62,15 @@ theorem finrank_le_natCard_edges_mem (hX : PolytopeSet X) {v : E}
     (injOn_lineMap_cut hδ hW).ncard_image] at hcard
   -- the edges `[v, w]` at `v` inject into the faces of rank `2` through `v`
   let f : {w | IsEdge X v w} → {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} := fun w ↦
-    ⟨⟨segment ℝ v w, (isEdge_iff_isFaceOf_segment.1 w.2).2⟩,
-      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.2).1,
+    ⟨⟨segment ℝ v w, (isEdge_iff_isFaceOf_segment.1 w.property).2⟩,
+      (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (isEdge_iff_isFaceOf_segment.1 w.property).1,
       left_mem_segment ℝ v w⟩
   have hf : Function.Injective f := by
     intro w w' h
     have hseg : segment ℝ v w = segment ℝ v w' :=
-      congrArg (fun K : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ↦ (K.1 : Set E)) h
-    obtain ⟨hvw, hface⟩ := isEdge_iff_isFaceOf_segment.1 w.2
-    have hvw' := (isEdge_iff_isFaceOf_segment.1 w'.2).1
+      congrArg (fun K : {K : Face X // K.rank = 2 ∧ v ∈ (K : Set E)} ↦ (K.val : Set E)) h
+    obtain ⟨hvw, hface⟩ := isEdge_iff_isFaceOf_segment.1 w.property
+    have hvw' := (isEdge_iff_isFaceOf_segment.1 w'.property).1
     have hw : (w : E) ∈ Set.extremePoints ℝ (segment ℝ v w') := by
       rw [← hseg, extremePoints_segment]; exact mem_insert_of_mem _ rfl
     rw [extremePoints_segment, mem_insert_iff, mem_singleton_iff] at hw
@@ -159,7 +159,7 @@ private theorem faceCount_eq_sum_natCard_rank (hX : PolytopeSet X)
       (Finset.univ.filter fun K : Face X ↦ K.rank = k).card := fun k ↦ by
     rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   have hne : ∀ K : Face X, (K : Set E).Nonempty ↔ K.rank ≠ 0 := fun K ↦ by
-    rw [Ne, Face.rank_eq_zero_iff, ← Ne, nonempty_iff_ne_empty]
+    rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← ne_empty_iff_nonempty]
   have h1 : faceCount X = (Finset.univ.filter fun K : Face X ↦ K.rank ≠ 0).card := by
     rw [faceCount, Nat.card_eq_fintype_card, Fintype.card_subtype]
     simp only [hne]
@@ -185,7 +185,7 @@ theorem faceCount_eq_of_finrank_eq_four (hX : PolytopeSet X)
     (faceCount X : ℤ) = 1 + 2 * Nat.card {K : Face X // K.rank = 2} +
       2 * Nat.card {K : Face X // K.rank = 4} := by
   have hne : X.Nonempty :=
-    nonempty_iff_ne_empty.2 fun h0 ↦ by
+    ne_empty_iff_nonempty.1 fun h0 ↦ by
       rw [h0, vectorSpan_empty, finrank_bot] at h; exact absurd h (by norm_num)
   have h5 : Nat.card {K : Face X // K.rank = 5} = 1 := natCard_rank_eq_finrank_add_one hX hne h
   have hE := hX.euler_four h

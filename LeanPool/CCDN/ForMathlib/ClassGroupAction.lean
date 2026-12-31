@@ -34,7 +34,8 @@ lemma fractionalIdeal_ringEquiv_coeIdeal (K L : Type*) [CommRing K] [CommRing L]
   · rintro ⟨x, hx, rfl⟩
     obtain ⟨a, ha, rfl⟩ := (FractionalIdeal.mem_coeIdeal A⁰).mp hx
     apply (FractionalIdeal.mem_coeIdeal B⁰).mpr
-    refine ⟨g a, Ideal.mem_map_of_mem g ha, ?_⟩
+    have hga : g a ∈ Ideal.map (g : A →+* B) I := Ideal.mem_map_of_mem (g : A →+* B) ha
+    refine ⟨g a, hga, ?_⟩
     exact (IsFractionRing.semilinearEquivOfRingEquiv_algebraMap K L g a).symm
   · intro hy
     obtain ⟨a, ha, rfl⟩ := (FractionalIdeal.mem_coeIdeal B⁰).mp hy
@@ -47,10 +48,10 @@ lemma classGroup_mulEquiv_mk0 {R S : Type*} [CommRing R] [CommRing S]
     [IsDedekindDomain R] [IsDedekindDomain S]
     (g : R ≃+* S) (I : (Ideal R)⁰) :
     ClassGroup.mulEquiv g (ClassGroup.mk0 I) =
-      ClassGroup.mk0 ⟨I.1.map g,
+      ClassGroup.mk0 ⟨I.val.map g,
         mem_nonZeroDivisors_iff_ne_zero.mpr <|
           (Ideal.map_eq_bot_iff_of_injective g.injective).not.mpr
-            (mem_nonZeroDivisors_iff_ne_zero.mp I.2)⟩ := by
+            (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
   exact ClassGroup.mulEquiv_mk0 g I
 
 /-- An involutive ring automorphism acts involutively on the class group. -/

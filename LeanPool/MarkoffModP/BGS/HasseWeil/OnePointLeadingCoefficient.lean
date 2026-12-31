@@ -229,54 +229,54 @@ the constant-field dimension of the residue field. -/
 theorem finiteExtensionInfinityPlace_degree_eq_finrank_residueField
     (P : FiniteExtensionInfinityPlace K L) :
     finiteExtensionPlaceDegree K L (.inr P) =
-      Module.finrank K P.1.ResidueField := by
+      Module.finrank K P.val.ResidueField := by
   let p := (ratFuncInfinityPlace K).asIdeal
-  let : P.1.LiesOver p := by
+  let : P.val.LiesOver p := by
     simpa [p] using Ideal.primesOver.liesOver
       (ratFuncInfinityPlace K).asIdeal P
-  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.1) :=
-    Localization.AtPrime.algebraOfLiesOver p P.1
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime P.val) :=
+    Localization.AtPrime.algebraOfLiesOver p P.val
   let : CommRing (RatFuncInfinityIntegralClosure K L) :=
     Subalgebra.toCommRing (integralClosure (RatFuncInfinityIntegers K) L)
   let : Algebra (RatFuncInfinityIntegers K)
       (RatFuncInfinityIntegralClosure K L) :=
     SubalgebraClass.toAlgebra (integralClosure (RatFuncInfinityIntegers K) L)
-  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : Algebra (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     RingHom.toAlgebra
       ((algebraMap (RatFuncInfinityIntegralClosure K L)
-        (Localization.AtPrime P.1)).comp
+        (Localization.AtPrime P.val)).comp
         (algebraMap (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L)))
   let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime p) :=
     Algebra.toSMul
-  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.1) :=
+  let : SMul (Localization.AtPrime p) (Localization.AtPrime P.val) :=
     Algebra.toSMul
-  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.1) :=
+  let : SMul (RatFuncInfinityIntegers K) (Localization.AtPrime P.val) :=
     Algebra.toSMul
   let : IsScalarTower (RatFuncInfinityIntegers K) (Localization.AtPrime p)
-      (Localization.AtPrime P.1) :=
+      (Localization.AtPrime P.val) :=
     by
       refine IsScalarTower.of_algebraMap_eq
         (R := RatFuncInfinityIntegers K)
         (S := Localization.AtPrime p)
-        (A := Localization.AtPrime P.1) (fun x => ?_)
+        (A := Localization.AtPrime P.val) (fun x => ?_)
       simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply,
         Localization.localRingHom_to_map]
-  let : Algebra p.ResidueField P.1.ResidueField :=
+  let : Algebra p.ResidueField P.val.ResidueField :=
     IsLocalRing.ResidueField.instAlgebra
-  let : Module p.ResidueField P.1.ResidueField := Algebra.toModule
-  let : IsScalarTower K p.ResidueField P.1.ResidueField := inferInstance
-  rw [finiteExtensionPlaceDegree, Ideal.inertiaDeg_eq p P.1]
+  let : Module p.ResidueField P.val.ResidueField := Algebra.toModule
+  let : IsScalarTower K p.ResidueField P.val.ResidueField := inferInstance
+  rw [finiteExtensionPlaceDegree, Ideal.inertiaDeg_eq p P.val]
   have hbase : Module.finrank K p.ResidueField = 1 := by
     simpa [p] using
       (ratFuncInfinityPlaceResidueEquiv K).toLinearEquiv.finrank_eq
   calc
-    Module.finrank p.ResidueField P.1.ResidueField =
-        1 * Module.finrank p.ResidueField P.1.ResidueField := by simp
+    Module.finrank p.ResidueField P.val.ResidueField =
+        1 * Module.finrank p.ResidueField P.val.ResidueField := by simp
     _ = Module.finrank K p.ResidueField *
-        Module.finrank p.ResidueField P.1.ResidueField := by rw [hbase]
-    _ = Module.finrank K P.1.ResidueField :=
-      Module.finrank_mul_finrank K p.ResidueField P.1.ResidueField
+        Module.finrank p.ResidueField P.val.ResidueField := by rw [hbase]
+    _ = Module.finrank K P.val.ResidueField :=
+      Module.finrank_mul_finrank K p.ResidueField P.val.ResidueField
 
 omit [Fintype K] in
 /-- Degree one forces constants to fill the residue field at a finite
@@ -297,8 +297,8 @@ extension place. -/
 theorem finiteExtensionInfinityPlace_constantResidue_surjective_of_degree_one
     (P : FiniteExtensionInfinityPlace K L)
     (hP : finiteExtensionPlaceDegree K L (.inr P) = 1) :
-    Function.Surjective (algebraMap K P.1.ResidueField) := by
-  have hfinrank : Module.finrank K P.1.ResidueField = 1 := by
+    Function.Surjective (algebraMap K P.val.ResidueField) := by
+  have hfinrank : Module.finrank K P.val.ResidueField = 1 := by
     rw [← finiteExtensionInfinityPlace_degree_eq_finrank_residueField K L P]
     exact hP
   exact (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp hfinrank).2
@@ -332,7 +332,7 @@ theorem exists_constant_finitePlaceOrder_sub_mul_eq_zero_or_lt_of_residue
       (S := S) (M := q.asIdeal.primeCompl)
       (g := algebraMap R L) fun d =>
         IsLocalization.map_units L
-          ⟨d.1, q.asIdeal.primeCompl_le_nonZeroDivisors d.2⟩
+          ⟨d.val, q.asIdeal.primeCompl_le_nonZeroDivisors d.property⟩
   let : Algebra S L := toField.toAlgebra
   let : IsScalarTower R S L := by
     apply IsScalarTower.of_algebraMap_eq'
@@ -469,6 +469,12 @@ local instance onePointCancellationInfinityConstantTowerToField :
   rw [IsScalarTower.algebraMap_apply K (RatFunc K) L]
   rfl
 
+/-- A height-one order on a fraction field agrees with the order on the canonical fraction ring. -/
+private theorem finitePlaceOrder_fractionRing_symm {R F : Type*} [CommRing R] [IsDedekindDomain R]
+    [Field F] [Algebra R F] [IsFractionRing R F] (q : HeightOneSpectrum R) (x : F) :
+    finitePlaceOrder q ((FractionRing.algEquiv R F).symm x) = finitePlaceOrder q x := by
+  rw [← fractionRingAlgEquiv_finitePlaceOrder_eq (L := F) q, AlgEquiv.apply_symm_apply]
+
 omit [DecidableEq K] in
 omit [Fintype K] in
 private theorem finiteExtensionPrincipalDivisor_inr_eq_finitePlaceOrder
@@ -478,12 +484,7 @@ private theorem finiteExtensionPrincipalDivisor_inr_eq_finitePlaceOrder
         (primeOverHeightOne (ratFuncInfinityPlace K) P) x := by
   classical
   rw [finiteExtensionPrincipalDivisor_inr]
-  symm
-  simpa [ratFuncInfinityIntegralClosureFractionRingEquiv] using
-    fractionRingAlgEquiv_finitePlaceOrder_eq
-      (R := RatFuncInfinityIntegralClosure K L) (L := L)
-      (primeOverHeightOne (ratFuncInfinityPlace K) P)
-      ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm x)
+  exact finitePlaceOrder_fractionRing_symm (primeOverHeightOne (ratFuncInfinityPlace K) P) x
 
 omit [Fintype K] in
 /-- At a degree-one exhaustive place, equal-order nonzero functions admit a
@@ -522,7 +523,7 @@ theorem exists_constant_finiteExtensionPlaceOrder_sub_mul_eq_zero_or_lt
         (ratFuncInfinityPlace K) P
       have hresidue : Function.Surjective
           (algebraMap K q.asIdeal.ResidueField) := by
-        change Function.Surjective (algebraMap K P.1.ResidueField)
+        change Function.Surjective (algebraMap K P.val.ResidueField)
         exact
           finiteExtensionInfinityPlace_constantResidue_surjective_of_degree_one
             K L P hP

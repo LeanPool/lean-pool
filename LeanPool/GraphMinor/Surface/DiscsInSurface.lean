@@ -317,10 +317,10 @@ theorem isNullHomotopicOArcIn_of_subset_disc {Z F Δ : Set S} (hF : IsOArc F) (h
   obtain ⟨φ⟩ := hF
   refine ⟨φ, ?_⟩
   obtain ⟨c, hc, ψ, h1, h2, h3⟩ := hΔ.isSimplyConnectedSet.2
-    ⟨fun x => (φ x).1, continuous_subtype_val.comp φ.continuous⟩
+    ⟨fun x => (φ x).val, continuous_subtypeVal.comp φ.continuous⟩
     (by
       rintro _ ⟨x, rfl⟩
-      exact hFΔ (φ x).2)
+      exact hFΔ (φ x).property)
   exact ⟨c, hΔZ hc, ψ, fun p => hΔZ (h1 p), h2, h3⟩
 
 end GraphMinor.Surface

@@ -71,7 +71,7 @@ def actRestrict [AddCommGroup A] [Module ℂ A] [AddCommGroup E] [Module ℂ E]
     A →ₗ[ℂ] p →ₗ[ℂ] q where
   toFun a :=
     LinearMap.codRestrict q ((φ a).comp p.subtype)
-      fun e => h a e e.2
+      fun e => h a e e.property
   map_add' a b := by
     refine LinearMap.ext fun e => Subtype.ext ?_
     simp
@@ -257,16 +257,16 @@ def kerMod : S.Mod.{u, u, u, u} where
   actEO := actRestrict M.actEO (actEO_mem_ker f)
   actOE := actRestrict M.actOE (actOE_mem_ker f)
   actOO := actRestrict M.actOO (actOO_mem_ker f)
-  one_act_e m := Subtype.ext (M.one_act_e m.1)
-  one_act_o m := Subtype.ext (M.one_act_o m.1)
-  assoc_eee x y m := Subtype.ext (M.assoc_eee x y m.1)
-  assoc_eeo x y m := Subtype.ext (M.assoc_eeo x y m.1)
-  assoc_eoe x v m := Subtype.ext (M.assoc_eoe x v m.1)
-  assoc_eoo x v m := Subtype.ext (M.assoc_eoo x v m.1)
-  assoc_oee v x m := Subtype.ext (M.assoc_oee v x m.1)
-  assoc_oeo v x m := Subtype.ext (M.assoc_oeo v x m.1)
-  assoc_ooe v w m := Subtype.ext (M.assoc_ooe v w m.1)
-  assoc_ooo v w m := Subtype.ext (M.assoc_ooo v w m.1)
+  one_act_e m := Subtype.ext (M.one_act_e m.val)
+  one_act_o m := Subtype.ext (M.one_act_o m.val)
+  assoc_eee x y m := Subtype.ext (M.assoc_eee x y m.val)
+  assoc_eeo x y m := Subtype.ext (M.assoc_eeo x y m.val)
+  assoc_eoe x v m := Subtype.ext (M.assoc_eoe x v m.val)
+  assoc_eoo x v m := Subtype.ext (M.assoc_eoo x v m.val)
+  assoc_oee v x m := Subtype.ext (M.assoc_oee v x m.val)
+  assoc_oeo v x m := Subtype.ext (M.assoc_oeo v x m.val)
+  assoc_ooe v w m := Subtype.ext (M.assoc_ooe v w m.val)
+  assoc_ooo v w m := Subtype.ext (M.assoc_ooo v w m.val)
 
 /-- The inclusion of the kernel of a morphism of super modules. -/
 def kerIncl : kerMod f ⟶ M where
@@ -280,8 +280,8 @@ def kerIncl : kerMod f ⟶ M where
 theorem kerIncl_comp : kerIncl f ≫ f = 0 := by
   refine Hom.ext (LinearMap.ext fun z => ?_)
     (LinearMap.ext fun z => ?_)
-  · exact LinearMap.mem_ker.1 z.2
-  · exact LinearMap.mem_ker.1 z.2
+  · exact LinearMap.mem_ker.1 z.property
+  · exact LinearMap.mem_ker.1 z.property
 
 /-- The inclusion of the kernel is a monomorphism. -/
 theorem mono_kerIncl : Mono (kerIncl f) :=

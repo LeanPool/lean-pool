@@ -231,7 +231,7 @@ theorem condExp_expCell_eq_one {c : Ω → ℝ} {r : ℝ≥0}
   have hXt : Measurable (X t) := ((hX.stronglyAdapted t).mono (𝓕.le t)).measurable
   have hXr : Measurable (X r) := ((hX.stronglyAdapted r).mono (𝓕.le r)).measurable
   have h_meas_diff : Measurable (fun ω ↦ X t ω - X r ω) := hXt.sub hXr
-  have hΔlaw : HasLaw (fun ω ↦ X t ω - X r ω) (gaussianReal 0 (nndist (t : ℝ) (r : ℝ))) P :=
+  have hΔlaw : HasLaw (fun ω ↦ X t ω - X r ω) (gaussianReal 0 (nnDist (t : ℝ) (r : ℝ))) P :=
     hX.hasLaw_sub t r
   have htr : (0 : ℝ) ≤ (t : ℝ) - (r : ℝ) := sub_nonneg.mpr (NNReal.coe_le_coe.mpr hrt)
   set ft : Ω → ℝ := fun ω ↦ Real.exp (c ω * (X t ω - X r ω)) with hftdef
@@ -314,7 +314,7 @@ lemma integrable_cellIncrement {c : Ω → ℝ} (hc_meas : Measurable c) {K : �
       - (c ω) ^ 2 * (NNReal.toReal q - NNReal.toReal p) / 2)) P := by
   have hXq : Measurable (X q) := ((hX.stronglyAdapted q).mono (𝓕.le q)).measurable
   have hXp : Measurable (X p) := ((hX.stronglyAdapted p).mono (𝓕.le p)).measurable
-  have hΔlaw : HasLaw (fun ω ↦ X q ω - X p ω) (gaussianReal 0 (nndist (q : ℝ) (p : ℝ))) P :=
+  have hΔlaw : HasLaw (fun ω ↦ X q ω - X p ω) (gaussianReal 0 (nnDist (q : ℝ) (p : ℝ))) P :=
     hX.hasLaw_sub q p
   have hpqr : (0 : ℝ) ≤ NNReal.toReal q - NNReal.toReal p :=
       sub_nonneg.mpr (NNReal.coe_le_coe.mpr hpq)
@@ -364,9 +364,7 @@ theorem cellExp_isMartingale {a b : ℝ≥0} (hab : a ≤ b) {c : Ω → ℝ}
         ((((continuous_pow 2).comp_stronglyMeasurable hcu).mul stronglyMeasurable_const).div
           stronglyMeasurable_const))
     · rw [funext fun ω ↦ cellExp_of_le_left hab hua ω]; exact stronglyMeasurable_const
-  refine ⟨hadapt, fun s t hst ↦ ?_⟩
-  change P[fun ω ↦ cellExp (X := X) a b c t ω | (𝓕 s : MeasurableSpace Ω)]
-    =ᵐ[P] fun ω ↦ cellExp (X := X) a b c s ω
+  refine ⟨hadapt, fun {s t} hst ↦ ?_⟩
   rcases le_total t a with hta | hta
   · -- (A) `t ≤ a`: both `1`.
     rw [funext fun ω ↦ cellExp_of_le_left hab hta ω,
@@ -434,7 +432,7 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
     {K : ℝ} (hK : ∀ ω, |c ω| ≤ K) :
     Martingale (fun t ω ↦ M t ω * cellExp (X := X) p q c t ω) 𝓕 P := by
   have hc_meas : Measurable c := (hc.mono (𝓕.le p)).measurable
-  have hMp_meas : Measurable (M p) := ((hM.1 p).mono (𝓕.le p)).measurable
+  have hMp_meas : Measurable (M p) := ((hM.stronglyAdapted p).mono (𝓕.le p)).measurable
   have hG_mart := cellExp_isMartingale (X := X) (P := P) hpq hc hK
   -- Integrability at each time, in the frozen `M_p` form used by every case.
   have hMpG_int : ∀ t : ℝ≥0, Integrable (fun ω ↦ M p ω * cellExp (X := X) p q c t ω) P := by
@@ -452,11 +450,11 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
             - (c ω) ^ 2 * (NNReal.toReal (min q t) - NNReal.toReal p) / 2) := by
         funext ω; rw [cellExp, min_eq_left hpt]
       have hΔlaw : HasLaw (fun ω ↦ X (min q t) ω - X p ω)
-          (gaussianReal 0 (nndist ((min q t : ℝ≥0) : ℝ) ((p : ℝ≥0) : ℝ))) P :=
+          (gaussianReal 0 (nnDist ((min q t : ℝ≥0) : ℝ) ((p : ℝ≥0) : ℝ))) P :=
         hX.hasLaw_sub (min q t) p
       have hindepΔ : IndepFun (M p) (fun ω ↦ X (min q t) ω - X p ω) P :=
         Indep.symm (indep_of_indep_of_le_right (hX.indep p (min q t) hpqt)
-          (hM.1 p).measurable.comap_le)
+          (hM.stronglyAdapted p).measurable.comap_le)
       have hindepK : IndepFun (fun ω ↦ |M p ω|)
           (fun ω ↦ Real.exp (K * (X (min q t) ω - X p ω))) P :=
         hindepΔ.comp (ψ := fun x ↦ Real.exp (K * x)) measurable_abs (by fun_prop)
@@ -494,9 +492,7 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
               + Real.exp (-K * (X (min q t) ω - X p ω))) :=
             mul_le_mul_of_nonneg_left hGle (abs_nonneg _)
         _ = _ := by ring
-  refine ⟨fun t ↦ (hM.1 t).mul (hG_mart.1 t), fun s t hst ↦ ?_⟩
-  change P[fun ω ↦ M t ω * cellExp (X := X) p q c t ω | (𝓕 s : MeasurableSpace Ω)]
-    =ᵐ[P] fun ω ↦ M s ω * cellExp (X := X) p q c s ω
+  refine ⟨fun t ↦ (hM.stronglyAdapted t).mul (hG_mart.stronglyAdapted t), fun {s t} hst ↦ ?_⟩
   rcases le_total p s with hps | hsp
   · -- (I) `p ≤ s`: `M` frozen, pull out the `𝓕_s`-measurable `M_p`, `cellExp` martingale.
     rw [show (fun ω ↦ M t ω * cellExp (X := X) p q c t ω)
@@ -506,8 +502,8 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
           = fun ω ↦ M p ω * cellExp (X := X) p q c s ω from
         funext fun ω ↦ by rw [hMfroz s ω hps]]
     refine (condExp_mul_of_stronglyMeasurable_left (m := (𝓕 s : MeasurableSpace Ω))
-      ((hM.1 p).mono (𝓕.mono hps)) (hMpG_int t) (hG_mart.integrable t)).trans ?_
-    filter_upwards [hG_mart.2 s t hst] with ω hgw
+      ((hM.stronglyAdapted p).mono (𝓕.mono hps)) (hMpG_int t) (hG_mart.integrable t)).trans ?_
+    filter_upwards [hG_mart.condExp_ae_eq hst] with ω hgw
     rw [Pi.mul_apply, hgw]
   · rcases le_total t p with htp | hpt
     · -- (II) `t ≤ p`: both cells are `1`, `M` martingale.
@@ -515,7 +511,7 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
           funext fun ω ↦ by rw [cellExp_of_le_left hpq htp ω, mul_one],
         show (fun ω ↦ M s ω * cellExp (X := X) p q c s ω) = M s from
           funext fun ω ↦ by rw [cellExp_of_le_left hpq (hst.trans htp) ω, mul_one]]
-      exact hM.2 s t hst
+      exact hM.condExp_ae_eq hst
     · -- (III) `s ≤ p ≤ t`: tower through `𝓕_p`; inner pull-out gives `M_p` (cell at `p` is `1`).
       rw [show (fun ω ↦ M s ω * cellExp (X := X) p q c s ω) = M s from
           funext fun ω ↦ by rw [cellExp_of_le_left hpq hsp ω, mul_one],
@@ -524,16 +520,17 @@ theorem mul_cellExp_isMartingale {M : ℝ≥0 → Ω → ℝ} (hM : Martingale M
           funext fun ω ↦ by rw [hMfroz t ω hpt]]
       have hinner : P[(fun ω ↦ M p ω * cellExp (X := X) p q c t ω) |
           (𝓕 p : MeasurableSpace Ω)] =ᵐ[P] M p := by
-        refine (condExp_mul_of_stronglyMeasurable_left (m := (𝓕 p : MeasurableSpace Ω)) (hM.1 p)
+        refine (condExp_mul_of_stronglyMeasurable_left (m := (𝓕 p : MeasurableSpace Ω))
+            (hM.stronglyAdapted p)
           (hMpG_int t) (hG_mart.integrable t)).trans ?_
-        filter_upwards [hG_mart.2 p t hpt] with ω hgw
+        filter_upwards [hG_mart.condExp_ae_eq hpt] with ω hgw
         rw [Pi.mul_apply, hgw, cellExp_of_le_left hpq (le_refl p) ω, mul_one]
       calc P[(fun ω ↦ M p ω * cellExp (X := X) p q c t ω) | (𝓕 s : MeasurableSpace Ω)]
           =ᵐ[P] P[P[(fun ω ↦ M p ω * cellExp (X := X) p q c t ω) |
               (𝓕 p : MeasurableSpace Ω)] | (𝓕 s : MeasurableSpace Ω)] :=
             (condExp_condExp_of_le (𝓕.mono hsp) (𝓕.le p)).symm
         _ =ᵐ[P] P[M p | (𝓕 s : MeasurableSpace Ω)] := condExp_congr_ae hinner
-        _ =ᵐ[P] M s := hM.2 s p hsp
+        _ =ᵐ[P] M s := hM.condExp_ae_eq hsp
 
 /-- **The running simple Doléans exponential** over the first `N` cells of a partition
 `s : ℕ → ℝ≥0` with multipliers `d : ℕ → Ω → ℝ`: the product `∏_{i<N} cellExp (s i) (s (i+1))

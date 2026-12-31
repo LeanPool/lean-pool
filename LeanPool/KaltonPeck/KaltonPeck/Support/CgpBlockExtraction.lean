@@ -291,7 +291,7 @@ private lemma exists_finiteBlock
   have hv_nonempty : Set.Nonempty {k | v k ≠ 0} := by
     by_contra hempty
     have hvzero : v = 0 := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_contra hvk
       exact hempty ⟨k, hvk⟩
@@ -405,7 +405,7 @@ private lemma extractedBlock_basis_bound
   have heq :
       canonicalL2BlockEmbedding w hw (lp.single 2 n 1) =
         blockVec T hT n := by
-    apply Subtype.ext
+    apply lp.ext
     funext k
     exact canonicalL2BlockEmbedding_single_apply w hw n k
   rw [heq]

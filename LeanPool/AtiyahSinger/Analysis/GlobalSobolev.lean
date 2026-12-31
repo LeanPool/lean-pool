@@ -125,7 +125,7 @@ theorem sobolevCoordinates_injective (s : ℝ) :
     have hdist := congrArg (besselRealization n r s) hcoord
     rw [besselRealization_schwartzSobolevCoordinate,
       besselRealization_schwartzSobolevCoordinate] at hdist
-    apply (SchwartzMap.injective_toLp 2 volume)
+    apply (SchwartzMap.injective_toLp (p := 2) (by norm_num) volume)
     apply (LinearMap.ker_eq_bot.mp Lp.ker_toTemperedDistributionCLM_eq_bot)
     change ((A.localize j u).toLp 2 volume :
         𝓢'(EuclideanSpace ℝ (Fin n), EuclideanSpace ℂ (Fin r))) =
@@ -274,7 +274,7 @@ theorem isSupportedIn_localDistribution (s : ℝ) (j : Fin A.size)
     (PointwiseConvergenceCLM.evalCLM (RingHom.id ℂ) _ φ).comp
       ((besselRealization n r s).comp (PiLp.proj 2 _ j))
   have heval : Continuous (fun w : A.SobolevSpace s ↦ A.localDistribution s j w φ) :=
-    T.continuous.comp continuous_subtype_val
+    T.continuous.comp continuous_subtypeVal
   refine (A.denseRange_smoothToSobolev s).induction_on u
     (isClosed_eq heval continuous_const)
     ?_

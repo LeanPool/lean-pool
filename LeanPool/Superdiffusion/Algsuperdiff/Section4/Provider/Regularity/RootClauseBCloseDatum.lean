@@ -133,7 +133,7 @@ theorem memLp_two_gagliardoKernel_of_holderHalf {m : ℤ} {K s : ℝ} {f : Vec d
   have hbound := normalizedGagliardoESeminormOn_cube_le (E := Vec d) (m := m) (g := f)
     (K := K) (s := s) hd hs0 hs hK hf
   rw [Support.normalizedGagliardoESeminormOn_def] at hbound
-  exact lt_of_le_of_lt hbound ENNReal.ofReal_lt_top
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hbound.trans_lt ENNReal.ofReal_lt_top)
 
 /-! ## 4. The pair at the §4.4 pin `s = 1/4` -/
 

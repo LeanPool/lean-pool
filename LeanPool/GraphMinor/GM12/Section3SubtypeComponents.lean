@@ -39,7 +39,7 @@ theorem arcComponentsIn_subtype_preimage {S : Type*} [TopologicalSpace S]
     have hEF : E ⊆ F := by
       rintro x ⟨y, hy, rfl⟩
       exact hsub hy
-    refine ⟨E, ⟨hne.image Subtype.val, hEF, hpc.image continuous_subtype_val, ?_⟩, ?_⟩
+    refine ⟨E, ⟨hne.image Subtype.val, hEF, hpc.image continuous_subtypeVal, ?_⟩, ?_⟩
     · intro E' hE'F hE'pc hEE'
       have hpre : (Subtype.val : C → S) ⁻¹' E' = D := by
         apply hmax
@@ -70,7 +70,7 @@ theorem arcComponentsIn_subtype_preimage {S : Type*} [TopologicalSpace S]
         apply hmax
         · rintro x ⟨y, hy, rfl⟩
           exact hD'F hy
-        · exact hD'pc.image continuous_subtype_val
+        · exact hD'pc.image continuous_subtypeVal
         · intro x hx
           let y : C := ⟨x, hFC (hEF hx)⟩
           exact ⟨y, hDD' hx, rfl⟩

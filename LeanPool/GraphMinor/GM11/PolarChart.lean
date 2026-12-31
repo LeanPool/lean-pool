@@ -51,9 +51,9 @@ noncomputable def polarCentre : ClosedUnitDisc := ⟨0, by simp [ClosedUnitDisc]
 
 /-- The point of the closed disc at distance `1 - t` from the centre, in direction `z`. -/
 noncomputable def coneMap (p : Circle × I) : ClosedUnitDisc :=
-  ⟨(1 - p.2.1 : ℝ) • planeOf (p.1 : ℂ), by
-    have h₀ := p.2.2.1
-    have h₁ := p.2.2.2
+  ⟨(1 - p.2.val : ℝ) • planeOf (p.1 : ℂ), by
+    have h₀ := p.2.property.1
+    have h₁ := p.2.property.2
     simp only [ClosedUnitDisc, Metric.mem_closedBall, dist_zero_right, norm_smul,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one, Real.norm_eq_abs]
     rw [abs_of_nonneg (by linarith)]
@@ -61,18 +61,18 @@ noncomputable def coneMap (p : Circle × I) : ClosedUnitDisc :=
 
 /-- Multiply a point of the closed disc by `c ∈ [0, 1]`. -/
 noncomputable def discScale (c : I) (x : ClosedUnitDisc) : ClosedUnitDisc :=
-  ⟨(c.1 : ℝ) • x.1, by
-    have h₀ := c.2.1
-    have h₁ := c.2.2
-    have hx : ‖x.1‖ ≤ 1 := mem_closedBall_zero_iff.mp x.2
+  ⟨(c.val : ℝ) • x.val, by
+    have h₀ := c.property.1
+    have h₁ := c.property.2
+    have hx : ‖x.val‖ ≤ 1 := mem_closedBall_zero_iff.mp x.property
     simp only [ClosedUnitDisc, Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs]
     rw [abs_of_nonneg h₀]
-    nlinarith [norm_nonneg x.1]⟩
+    nlinarith [norm_nonneg x.val]⟩
 
 theorem continuous_coneMap : Continuous coneMap := by
   refine Continuous.subtype_mk ?_ _
   have : Continuous fun z : Circle => planeOf (z : ℂ) :=
-    planeOf.continuous.comp continuous_subtype_val
+    planeOf.continuous.comp continuous_subtypeVal
   fun_prop
 
 theorem continuous_discScale : Continuous fun p : I × ClosedUnitDisc => discScale p.1 p.2 := by
@@ -81,15 +81,15 @@ theorem continuous_discScale : Continuous fun p : I × ClosedUnitDisc => discSca
 
 theorem discScale_coneMap (c : I) (hc : 0 < c) (p : Circle × I) (hp : p.2 < 1) :
     ∃ t : I, t < 1 ∧ discScale c (coneMap p) = coneMap (p.1, t) := by
-  have h₀ := p.2.2.1
-  have h₁ := p.2.2.2
-  have hc₀ := c.2.1
-  have hc₁ := c.2.2
-  have hlt : p.2.1 < 1 := hp
-  have hcp : 0 < c.1 := hc
-  have hmem : (1 - c.1 * (1 - p.2.1) : ℝ) ∈ I := ⟨by nlinarith, by nlinarith⟩
+  have h₀ := p.2.property.1
+  have h₁ := p.2.property.2
+  have hc₀ := c.property.1
+  have hc₁ := c.property.2
+  have hlt : p.2.val < 1 := hp
+  have hcp : 0 < c.val := hc
+  have hmem : (1 - c.val * (1 - p.2.val) : ℝ) ∈ I := ⟨by nlinarith, by nlinarith⟩
   refine ⟨⟨_, hmem⟩, ?_, Subtype.ext ?_⟩
-  · have : (1 - c.1 * (1 - p.2.1) : ℝ) < 1 := by nlinarith
+  · have : (1 - c.val * (1 - p.2.val) : ℝ) < 1 := by nlinarith
     exact this
   · simp only [discScale, coneMap, smul_smul]
     congr 1
@@ -129,22 +129,22 @@ theorem coneMap_surjective : Function.Surjective coneMap := by
   rw [hsmul, map_smul, smul_smul, mul_inv_cancel₀ hpos.ne', one_smul]
   exact planeOf.apply_symm_apply x
 
-private theorem coneMap_norm (p : Circle × I) : ‖(coneMap p).1‖ = 1 - p.2.1 := by
-  have h₁ := p.2.2.2
+private theorem coneMap_norm (p : Circle × I) : ‖(coneMap p).val‖ = 1 - p.2.val := by
+  have h₁ := p.2.property.2
   simp only [coneMap, norm_smul, LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one,
     Real.norm_eq_abs]
   exact abs_of_nonneg (by linarith)
 
 private theorem coneMap_eq {p q : Circle × I} (h : coneMap p = coneMap q) (hp : p.2 < 1) : p = q
   := by
-  have hn := congrArg (fun x : ClosedUnitDisc => ‖x.1‖) h
+  have hn := congrArg (fun x : ClosedUnitDisc => ‖x.val‖) h
   simp only [coneMap_norm] at hn
   have ht : p.2 = q.2 := Subtype.ext (by linarith)
   have hv := congrArg Subtype.val h
   simp only [coneMap] at hv
   rw [← ht] at hv
-  have hne : (1 - p.2.1 : ℝ) ≠ 0 := by
-    have : p.2.1 < 1 := hp
+  have hne : (1 - p.2.val : ℝ) ≠ 0 := by
+    have : p.2.val < 1 := hp
     linarith
   have := smul_right_injective _ hne hv
   refine Prod.ext ?_ ht
@@ -219,19 +219,19 @@ private theorem exists_small {f : I → S} (hf : Continuous f) {O : Set S} (hO :
     (h0 : f 0 ∈ O) {τ : I} (hτ : 0 < τ) : ∃ t : I, 0 < t ∧ t < 1 ∧ t ≤ τ ∧ ∀ u, u ≤ t → f u ∈ O
       := by
   obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp (hO.preimage hf) 0 h0
-  have hτ' : 0 < τ.1 := hτ
-  let r : ℝ := min (ε / 2) (min τ.1 (1 / 2))
+  have hτ' : 0 < τ.val := hτ
+  let r : ℝ := min (ε / 2) (min τ.val (1 / 2))
   have hr : 0 < r := by positivity
-  have hr₁ : r ≤ τ.1 := (min_le_right _ _).trans (min_le_left _ _)
+  have hr₁ : r ≤ τ.val := (min_le_right _ _).trans (min_le_left _ _)
   have hr₂ : r ≤ 1 / 2 := (min_le_right _ _).trans (min_le_right _ _)
   have hr₃ : r ≤ ε / 2 := min_le_left _ _
   refine ⟨⟨r, hr.le, by linarith⟩, hr, ?_, hr₁, fun u hu => ?_⟩
   · change r < 1
     linarith
-  · have hu' : u.1 ≤ r := hu
+  · have hu' : u.val ≤ r := hu
     refine hb ?_
     rw [Metric.mem_ball, Subtype.dist_eq]
-    have hu0 := u.2.1
+    have hu0 := u.property.1
     simp only [Set.Icc.coe_zero, Real.dist_eq, sub_zero]
     rw [abs_of_nonneg hu0]
     linarith
@@ -252,6 +252,34 @@ private theorem adjacent_spokes_inter {H : Type*} {next : H → H} {v : S}
     exact hnext k (hspeq _ _ _ _ hr'' hr hr').1
   · rintro rfl
     exact ⟨⟨1, hsp1 k⟩, ⟨1, hsp1 _⟩⟩
+
+private theorem exists_polar_of_fan_aux {H : Type*} (s : H → ↑I → S) (B : H → Set S)
+    (par : H → ↑I → ↑I) (hparlt : ∀ (k : H) (r : ↑I), par k r < 1)
+    (hparpos : ∀ (k : H), ∀ r < 1, 0 < par k r) (G : H → ↑I × ↑I → S) (n : ℕ) (κ : ℕ → H)
+    (h : C(Circle × ↑I, S))
+    (hpar : ∀ (z : Circle), ∃ i < n, ∃ u < 1, z = Circle.exp (2 * Real.pi * ((↑i + Subtype.val u) /
+      ↑n)) ∧ ∀ (r : ↑I), h (z, r) = G (κ i) (u, r)) (Φ : C(↑ClosedUnitDisc, S))
+    (hΦ : ∀ (p : Circle × ↑I), Φ (coneMap p) = h p) :
+    let sp : H → ↑I → S := fun k r ↦ s k (par k r)
+    (∀ (k : H) (p : ↑I × ↑I), p.2 < 1 → p.1 < 1 → 0 < p.1 ∧ G k p ∈ B k ∨ p.1 = 0 ∧ G k p = sp k
+      p.2) →
+    ∀ (x : ↑ClosedUnitDisc), x ≠ polarCentre → ∀ (c : ↑I), 0 < c → (∃ k, Φ x ∈ B k ∧ Φ (discScale c
+      x) ∈ B k) ∨ ∃ k t t', 0 < t ∧ t < 1 ∧ 0 < t' ∧ t' < 1 ∧ Φ x = s k t ∧ Φ (discScale c x) = s k
+      t' := by
+  classical
+  intro sp hclass x hx c hc
+  obtain ⟨⟨z, r⟩, rfl⟩ := coneMap_surjective x
+  have hr : r < 1 := unitInterval.lt_one_iff_ne_one.mpr fun h' => hx (by rw [h', coneMap_top])
+  obtain ⟨r', hr', he'⟩ := discScale_coneMap c hc (z, r) hr
+  obtain ⟨i, -, u, hu, -, hz⟩ := hpar z
+  simp only at he'
+  rw [he', hΦ, hΦ, hz, hz]
+  rcases hclass (κ i) (u, r) hr hu with ⟨h₀, hb⟩ | ⟨h₀, hb⟩ <;>
+    rcases hclass (κ i) (u, r') hr' hu with ⟨h₀', hb'⟩ | ⟨h₀', hb'⟩
+  · exact Or.inl ⟨_, hb, hb'⟩
+  · exact absurd h₀' h₀.ne'
+  · exact absurd h₀ h₀'.ne'
+  · refine Or.inr ⟨κ i, _, _, hparpos _ _ hr, hparlt _ _, hparpos _ _ hr', hparlt _ _, hb, hb'⟩
 
 theorem exists_polar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosedSurface S)
     {next : H → H} {v : S} {s : H → I → S} {Q B : H → Set S} {W : Set S} {τ : H → I}
@@ -274,13 +302,13 @@ theorem exists_polar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosedSu
   let par : H → I → I := fun k r => t k * σ r
   have hparc : ∀ k, Continuous (par k) := fun k => by fun_prop
   have hparinj : ∀ k, Function.Injective (par k) := fun k a b h => by
-    have h' : (t k).1 * (1 - a.1) = (t k).1 * (1 - b.1) := congrArg Subtype.val h
-    have := mul_left_cancel₀ (ne_of_gt (show 0 < (t k).1 from ht0 k)) h'
+    have h' : (t k).val * (1 - a.val) = (t k).val * (1 - b.val) := congrArg Subtype.val h
+    have := mul_left_cancel₀ (ne_of_gt (show 0 < (t k).val from ht0 k)) h'
     exact Subtype.ext (by linarith)
   have hparle : ∀ k r, par k r ≤ t k := fun k r => unitInterval.mul_le_left
   have hparlt : ∀ k r, par k r < 1 := fun k r => (hparle k r).trans_lt (ht1 k)
   have hparpos : ∀ k r, r < 1 → 0 < par k r := fun k r hr => by
-    have h₁ : 0 < 1 - r.1 := sub_pos.mpr hr
+    have h₁ : 0 < 1 - r.val := sub_pos.mpr hr
     exact mul_pos (ht0 k) h₁
   let sp : H → I → S := fun k r => s k (par k r)
   have hspc : ∀ k, Continuous (sp k) := fun k => (hf.cont k).comp (hparc k)
@@ -400,7 +428,7 @@ theorem exists_polar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosedSu
       rw [zero_add] at this
       rw [this])
   have hpar : ∀ z : Circle, ∃ i, i < n ∧ ∃ u : I, u < 1 ∧
-      z = Circle.exp (2 * Real.pi * ((i + u.1) / n)) ∧ ∀ r, h (z, r) = G (κ i) (u, r) := by
+      z = Circle.exp (2 * Real.pi * ((i + u.val) / n)) ∧ ∀ r, h (z, r) = G (κ i) (u, r) := by
     intro z
     obtain ⟨i, hi, u, hu, rfl⟩ := exists_circle_param hn z
     exact ⟨i, hi, u, hu, rfl, fun r => hh i hi u r⟩
@@ -451,18 +479,6 @@ theorem exists_polar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosedSu
     obtain ⟨i, -, u, -, -, hz⟩ := hpar z
     rw [hΦ, hz]
     exact hQ₁W _ (hGR _ ▸ mem_range_self _)
-  · intro x hx c hc
-    obtain ⟨⟨z, r⟩, rfl⟩ := coneMap_surjective x
-    have hr : r < 1 := unitInterval.lt_one_iff_ne_one.mpr fun h' => hx (by rw [h', coneMap_top])
-    obtain ⟨r', hr', he'⟩ := discScale_coneMap c hc (z, r) hr
-    obtain ⟨i, -, u, hu, -, hz⟩ := hpar z
-    simp only at he'
-    rw [he', hΦ, hΦ, hz, hz]
-    rcases hclass (κ i) (u, r) hr hu with ⟨h₀, hb⟩ | ⟨h₀, hb⟩ <;>
-      rcases hclass (κ i) (u, r') hr' hu with ⟨h₀', hb'⟩ | ⟨h₀', hb'⟩
-    · exact Or.inl ⟨_, hb, hb'⟩
-    · exact absurd h₀' h₀.ne'
-    · exact absurd h₀ h₀'.ne'
-    · refine Or.inr ⟨κ i, _, _, hparpos _ _ hr, hparlt _ _, hparpos _ _ hr', hparlt _ _, hb, hb'⟩
+  · exact exists_polar_of_fan_aux s B par hparlt hparpos G n κ h hpar Φ hΦ hclass
 
 end GraphMinor.GM11

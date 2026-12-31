@@ -60,39 +60,39 @@ theorem weak_gluing_slot_lift_original_gaps {plan : WeakPassagePlan}
     (c : WeakPassageInstance plan R) {i : ℕ} (hi : c.M < i) (hiJ : i ≤ c.M + A.Jw)
     {U : ℕ} {P : WeakPositiveParameters A.Nw (A.Jw * A.Rw) U}
     (slotLifts : ∀ slot : OddSlot, WeakPositiveSlot P i (c.stage i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot) :
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot) :
     ∀ slot : OddSlot, ∀ σ : Bool, IsQuietOn (slotLifts slot).Q.edge
       (fun t z => Real.sqrt (slotLifts slot).Q.η • (slotLifts slot).Q.v t z)
-      (Set.Icc (weakGluingGapLeft (ocTau c.D.α c.D.q c.D.Λ i) slot.1 σ /
+      (Set.Icc (weakGluingGapLeft (ocTau c.D.α c.D.q c.D.Λ i) slot.val σ /
         (c.D.eps i / Real.sqrt (c.D.kap i)) ^ 2)
-        (weakGluingGapRight (ocTau c.D.α c.D.q c.D.Λ i) slot.1 σ /
+        (weakGluingGapRight (ocTau c.D.α c.D.q c.D.Λ i) slot.val σ /
           (c.D.eps i / Real.sqrt (c.D.kap i)) ^ 2)) := by
   intro slot σ
   have hΛ : 1 ≤ c.D.Λ := by rw [c.base_eq]; have := (plan.base_ge B).trans c.base_ge; omega
   have hζ : IsFastProfile c.D.ζ := c.profile_eq.symm ▸ B.hζ
   let τ := ocTau c.D.α c.D.q c.D.Λ i
-  let g := weakGluingGapLeft τ slot.1 σ
-  let z := weakGluingGapRight τ slot.1 σ
+  let g := weakGluingGapLeft τ slot.val σ
+  let z := weakGluingGapRight τ slot.val σ
   have hτ : 0 < τ := Construction.Stream.ocTau_pos hΛ
-  obtain ⟨hd, _, _, hleft, hright⟩ := weak_gluing_original_gap_geometry hτ slot.1 σ
+  obtain ⟨hd, _, _, hleft, hright⟩ := weak_gluing_original_gap_geometry hτ slot.val σ
   have hcs : c.D.cellScaleSq i = (c.D.eps i / Real.sqrt (c.D.kap i)) ^ 2 := by
     dsimp only [OCData.cellScaleSq]
     rw [div_pow, Real.sq_sqrt (slotLifts slot).setting.ν_pos.le]
   have hcspos : 0 < c.D.cellScaleSq i :=
     weakData_cellScaleSq_pos c.D hΛ hζ
       (by rw [c.alpha, c.q_eq, c.base_eq, c.profile_eq, c.terminal]; exact c.band) i
-  have hstart : c.D.cellScaleSq i * weakSlotLeft c.D i slot.1 =
-      (((slot.1 : ℝ) - 61 / 48) * τ) := by
+  have hstart : c.D.cellScaleSq i * weakSlotLeft c.D i slot.val =
+      (((slot.val : ℝ) - 61 / 48) * τ) := by
     dsimp only [weakSlotLeft, OCData.slotStart]
     rw [mul_div_cancel₀ _ hcspos.ne']
-  have hend : c.D.cellScaleSq i * weakSlotRight c.D i slot.1 =
-      (((slot.1 : ℝ) + 61 / 48) * τ) := by
+  have hend : c.D.cellScaleSq i * weakSlotRight c.D i slot.val =
+      (((slot.val : ℝ) + 61 / 48) * τ) := by
     dsimp only [weakSlotRight]
     rw [mul_div_cancel₀ _ hcspos.ne']
   have hgdz : g + (z - g) = z := by ring
   have hq := weak_gluing_slot_lift_quiet_of_native hnative c hi hiJ slotLifts slot g (z - g)
     hd (by rw [hstart]; exact hleft) (by rw [hgdz, hend]; exact hright)
-    (by rw [hgdz]; exact weak_gluing_original_gap_trimmed hΛ hζ i slot.2 σ)
+    (by rw [hgdz]; exact weak_gluing_original_gap_trimmed hΛ hζ i slot.property σ)
   rw [hgdz, hcs] at hq
   exact hq
 

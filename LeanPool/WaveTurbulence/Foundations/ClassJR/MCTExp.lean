@@ -156,11 +156,10 @@ theorem MCExpT.chain {θ a b A θ' a' δ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1
   have hN : ∀ j ∈ Set.Ico 0 c.size, 0 ≤ N j := fun j hj =>
     ((hGp j hj).1 ∅ (Finset.empty_subset _)).nonneg
   -- the symbols of the pair masks
-  have hPex : ∀ (j : ℕ) (Z : Finset V), ∃ Pj : PSym V, SymReg Pj.C ∧
-      (j ∈ Set.Ico 0 c.size → Z ⊆ S j →
-        (Function.Injective Pj.f ∧ Set.range Pj.f = ↑(S j \ Z) ∧ SRep θ' a' b A (N j) Pj.C) ∧
-        ∀ α t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 →
-          Gp j Z α t s = ∫ lam, Pj.C (α ∘ Pj.f) lam * e2 lam t s) := by
+  have hPex : ∀ (j : ℕ) (Z : Finset V), ∃ Pj : PSym V, SymReg Pj.C ∧ (j ∈ Set.Ico 0 c.size → Z ⊆ S
+      j → (Function.Injective Pj.f ∧ Set.range Pj.f = ↑(S j \ Z) ∧ SRep θ' a' b A (N j) Pj.C) ∧ ∀
+      α t s, t ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 → Gp j Z α t s = ∫ lam, Pj.C (α ∘ Pj.f) lam *
+      e2 lam t s) := by
     intro j Z
     by_cases h : j ∈ Set.Ico 0 c.size ∧ Z ⊆ S j
     · obtain ⟨ι, hι, f, C, hf, hr, hS, he⟩ := ((hGp j h.1).1 Z h.2).exists_srep
@@ -169,29 +168,25 @@ theorem MCExpT.chain {θ a b A θ' a' δ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1
         fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
   choose P hPreg hP using hPex
   -- the fixed-mask theorem for every mask of the pairs
-  have hT1 : ∀ Zp : Finset V, ∃ T : Finset ℕ → Finset ℕ → Bool → (V → ℝ) → ℝ → ℝ → ℂ,
-      (∀ Y ⊆ adjSet c 0, ∀ Y' ⊆ Y, ∀ pc, MCRep θ a b A (Ntree θ a b a' δ c N (N1 θ))
-        ((⋃ j ∈ Set.Ico 0 c.size, (↑(S j \ (Zp ∩ S j)) : Set V)) ∪ ∅ ∪
-          σ '' (Set.Ico 0 c.size \ ↑Y')) (T Y Y' pc)) ∧
-      ∀ α τ s, τ ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 →
-        chainT σ ε c 0 (fun j β u v => ∫ lam, (P j (Zp ∩ S j)).C (β ∘ (P j (Zp ∩ S j)).f) lam *
-          e2 lam (u + s) (v + s)) α τ (fun _ => 1) =
-          ∑ Y ∈ (adjSet c 0).powerset, ∑ Y' ∈ Y.powerset,
-            (∏ j ∈ Y', PhiZ ζ (σ j) (α (σ j))) * (T Y Y' true α τ s + T Y Y' false α τ s) :=
-    fun Zp => MCRep.treeOne hθ0 hθ1 ha hb hab1 hab hA ha' hab' hθ'1 hδ hδθ hδa hδb hε hζ hc hinj
-      (S := fun j => ↑(S j \ (Zp ∩ S j))) (N := N) (P := fun j => P j (Zp ∩ S j))
-      (fun j => hPreg j _) (fun j hj => (hP j _ hj Finset.inter_subset_right).1)
-      (fun j hj k hk hjk => Finset.disjoint_coe.2
-        ((hSS j hj k hk hjk).mono Finset.sdiff_subset Finset.sdiff_subset))
-      (fun j hj k hk h => hσS j hj k hk (Finset.mem_sdiff.1 (Finset.mem_coe.1 h)).1)
+  have hT1 : ∀ Zp : Finset V, ∃ T : Finset ℕ → Finset ℕ → Bool → (V → ℝ) → ℝ → ℝ → ℂ, (∀ Y ⊆
+    adjSet c 0, ∀ Y' ⊆ Y, ∀ pc, MCRep θ a b A (Ntree θ a b a' δ c N (N1 θ))
+    ((⋃ j ∈ Set.Ico 0 c.size, (↑(S j \ (Zp ∩ S j)) : Set V)) ∪ ∅ ∪ σ '' (Set.Ico 0 c.size \ ↑Y'))
+    (T Y Y' pc)) ∧ ∀ α τ s, τ ∈ Icc (0 : ℝ) 1 → s ∈ Icc (0 : ℝ) 1 → chainT σ ε c 0 (fun j β u v =>
+    ∫ lam, (P j (Zp ∩ S j)).C (β ∘ (P j (Zp ∩ S j)).f) lam * e2 lam (u + s) (v + s)) α τ
+    (fun _ => 1) = ∑ Y ∈ (adjSet c 0).powerset, ∑ Y' ∈ Y.powerset,
+    (∏ j ∈ Y', PhiZ ζ (σ j) (α (σ j))) * (T Y Y' true α τ s + T Y Y' false α τ s) := fun Zp =>
+    MCRep.treeOne hθ0 hθ1 ha hb hab1 hab hA ha' hab' hθ'1 hδ hδθ hδa hδb hε hζ hc hinj
+    (S := fun j => ↑(S j \ (Zp ∩ S j))) (N := N) (P := fun j => P j (Zp ∩ S j))
+    (fun j => hPreg j _) (fun j hj => (hP j _ hj Finset.inter_subset_right).1) (fun j hj k hk hjk
+    => Finset.disjoint_coe.2 ((hSS j hj k hk hjk).mono Finset.sdiff_subset Finset.sdiff_subset))
+    (fun j hj k hk h => hσS j hj k hk (Finset.mem_sdiff.1 (Finset.mem_coe.1 h)).1)
   choose T hTr hTe using hT1
   -- every term rebased back to `(t, s)`
-  have hT2 : ∀ (Zp : Finset V) (Y Y' : Finset ℕ) (pc : Bool), ∃ T' : (V → ℝ) → ℝ → ℝ → ℂ,
-      (Y ⊆ adjSet c 0 → Y' ⊆ Y → MCRep θ a b A (2 * Ntree θ a b a' δ c N (N1 θ))
-        ((⋃ j ∈ Set.Ico 0 c.size, (↑(S j \ (Zp ∩ S j)) : Set V)) ∪ ∅ ∪
-          σ '' (Set.Ico 0 c.size \ ↑Y')) T') ∧
-      (Y ⊆ adjSet c 0 → Y' ⊆ Y → ∀ α t s, 0 ≤ s → s ≤ t → t ≤ 1 →
-        T' α t s = T Zp Y Y' pc α (t - s) s) := by
+  have hT2 : ∀ (Zp : Finset V) (Y Y' : Finset ℕ) (pc : Bool), ∃ T' : (V → ℝ) → ℝ → ℝ → ℂ, (Y ⊆
+      adjSet c 0 → Y' ⊆ Y → MCRep θ a b A (2 * Ntree θ a b a' δ c N (N1 θ))
+      ((⋃ j ∈ Set.Ico 0 c.size, (↑(S j \ (Zp ∩ S j)) : Set V)) ∪ ∅ ∪ σ ''
+      (Set.Ico 0 c.size \ ↑Y')) T') ∧ (Y ⊆ adjSet c 0 → Y' ⊆ Y → ∀ α t s, 0 ≤ s → s ≤ t → t ≤ 1 →
+      T' α t s = T Zp Y Y' pc α (t - s) s) := by
     intro Zp Y Y' pc
     by_cases h : Y ⊆ adjSet c 0 ∧ Y' ⊆ Y
     · obtain ⟨T', h1, h2⟩ := (hTr Zp Y h.1 Y' h.2 pc).sub_time hθ0 hθ1.le ha.le (by linarith)
@@ -200,9 +195,8 @@ theorem MCExpT.chain {θ a b A θ' a' δ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1
   choose T' hT'r hT'e using hT2
   -- the index set
   set U := unionS S 0 c.size with hU
-  set K : Finset (Finset V × (Σ _ : Finset ℕ, Finset ℕ) × Bool) :=
-    U.powerset ×ˢ (((adjSet c 0).powerset.sigma fun Y => Y.powerset) ×ˢ
-      (Finset.univ : Finset Bool)) with hK
+  set K : Finset (Finset V × (Σ _ : Finset ℕ, Finset ℕ) × Bool) := U.powerset ×ˢ
+    (((adjSet c 0).powerset.sigma fun Y => Y.powerset) ×ˢ (Finset.univ : Finset Bool)) with hK
   have hmemK : ∀ k : Finset V × (Σ _ : Finset ℕ, Finset ℕ) × Bool, k ∈ K ↔
       k.1 ⊆ U ∧ k.2.1.1 ⊆ adjSet c 0 ∧ k.2.1.2 ⊆ k.2.1.1 := by
     intro k
@@ -296,12 +290,11 @@ theorem MCExpT.chain {θ a b A θ' a' δ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1
       ∑ Z ∈ (S j).powerset, (∏ z ∈ Z, w z) * Rint j Z u v) α hs
       (g := fun t' => if s < t' then 1 else 0) (fun t' ht' => by simp [not_lt.2 ht']) hst.le
     -- step 3: the continuation of the rebased chain is `1` at positive times
-    have h3 : chainT σ ε c 0 (fun j (_ : V → ℝ) u v => ∑ Z ∈ (S j).powerset,
-          (∏ z ∈ Z, w z) * Rint j Z (u + s) (v + s)) α (t - s)
-          (fun u => if s < u + s then (1 : ℂ) else 0) =
-        chainT σ ε c 0 (fun j (_ : V → ℝ) u v => ∑ Z ∈ (S j).powerset,
-          (∏ z ∈ Z, w z) * Rint j Z (u + s) (v + s)) α (t - s) (fun _ => 1) :=
-      chainT_congr_pos c 0 _ α (fun u hu => by simp [hu]) (by linarith)
+    have h3 : chainT σ ε c 0
+      (fun j (_ : V → ℝ) u v => ∑ Z ∈ (S j).powerset, (∏ z ∈ Z, w z) * Rint j Z (u + s) (v + s)) α
+      (t - s) (fun u => if s < u + s then (1 : ℂ) else 0) = chainT σ ε c 0
+      (fun j (_ : V → ℝ) u v => ∑ Z ∈ (S j).powerset, (∏ z ∈ Z, w z) * Rint j Z (u + s) (v + s)) α
+      (t - s) (fun _ => 1) := chainT_congr_pos c 0 _ α (fun u hu => by simp [hu]) (by linarith)
     -- step 4: the masks of the pairs
     have h4 := chainT_expand (σ := σ) (ε := ε) α w (S := S)
       (R := fun j Z (_ : V → ℝ) u v => Rint j Z (u + s) (v + s)) (fun j Z => hRc j Z) c 0
@@ -340,8 +333,7 @@ theorem MCExpT.chain {θ a b A θ' a' δ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1
     have hYa := Finset.mem_powerset.1 hY
     have hY'a := Finset.mem_powerset.1 hY'
     have hmem : ∀ pc : Bool, ((Zp, ⟨Y, Y'⟩, pc) : Finset V × (Σ _ : Finset ℕ, Finset ℕ) × Bool)
-      ∈ K :=
-      fun pc => (hmemK _).2 ⟨Finset.mem_powerset.1 hZp, hYa, hY'a⟩
+      ∈ K := fun pc => (hmemK _).2 ⟨Finset.mem_powerset.1 hZp, hYa, hY'a⟩
     rw [Fintype.sum_bool, hprod _ (hmem true), hT'e Zp Y Y' true hYa hY'a α t s hs hst.le ht1,
       hT'e Zp Y Y' false hYa hY'a α t s hs hst.le ht1]
     simp only [hw]

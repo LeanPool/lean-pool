@@ -75,21 +75,21 @@ private theorem palette_node_le {X : Set E} (hX : PolytopeSet X) (hfull : FullDi
       6 * (if IsSourcePair π then 1 else 0) - (if π ∈ typeENodes X then 1 else 0) := by
   induction π using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
-    have h9 : (extremePoints ℝ (G.1 : Set E)).ncard ≤ 9 := by
-      have : 2 * (extremePoints ℝ (G.1 : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
-        two_mul_ncard_extremePoints_le_of_isFaceOf hX hc G.1.isFaceOf fun h ↦ by
-        change (G.1 : Set E) = X at h
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
+    have h9 : (extremePoints ℝ (G.val : Set E)).ncard ≤ 9 := by
+      have : 2 * (extremePoints ℝ (G.val : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
+        two_mul_ncard_extremePoints_le_of_isFaceOf hX hc G.val.isFaceOf fun h ↦ by
+        change (G.val : Set E) = X at h
         rw [h, ← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5] at h4
         omega
       omega
-    obtain ⟨hD, hE2, hH6, hPC⟩ := hred G.1 G.2
+    obtain ⟨hD, hE2, hH6, hPC⟩ := hred G.val G.property
     have hE : Quotient.mk _ G ∈ typeENodes X ↔
-        CombEquiv (G.1 : Set E) (pyrModel 2 (simplexModel 1 ×ˢ simplexModel 1)) :=
+        CombEquiv (G.val : Set E) (pyrModel 2 (simplexModel 1 ×ˢ simplexModel 1)) :=
       (mk_mem_typeENodes_iff hX G).trans (hG.combEquiv_typeE_iff h4).symm
-    change 3 * facetSurplus (G.1 : Set E) + vertexSurplus (G.1 : Set E) -
-        5 * charge (G.1 : Set E) ≤ _
+    change 3 * facetSurplus (G.val : Set E) + vertexSurplus (G.val : Set E) -
+        5 * charge (G.val : Set E) ≤ _
     have hS := isSourcePair_mk_iff G
     rcases hG.reduced_palette h4 h9 hD hE2 hH6 hPC with ⟨hw, hA, hE'⟩ | ⟨hA, hE', hw⟩ |
         ⟨hE', hA, hw⟩ <;> split_ifs with h1 h2 h2 <;>

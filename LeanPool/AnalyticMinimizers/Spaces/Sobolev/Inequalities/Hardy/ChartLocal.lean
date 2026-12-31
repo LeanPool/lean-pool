@@ -79,7 +79,7 @@ noncomputable def flattenedBoundaryPiece
   fun y ↦
     (targetSupportCutoff (n := n) (Ω := Ω) i).toFun y *
       (hΩ.boundaryCutoff i).toFun ((hΩ.chart i).symm y) *
-      φ.1.toFun ((hΩ.chart i).symm y)
+      φ.val.toFun ((hΩ.chart i).symm y)
 
 /-- A `C¹` chart transports a smooth domain test function to a `C¹` function. -/
 theorem flattenedBoundaryPiece_contDiff
@@ -87,7 +87,7 @@ theorem flattenedBoundaryPiece_contDiff
     ContDiff ℝ 1 (flattenedBoundaryPiece (n := n) (Ω := Ω) i φ) :=
   (((targetSupportCutoff i).contDiff.of_le (by simp)).mul
     (((hΩ.boundaryCutoff i).contDiff.of_le (by simp)).comp (hΩ.chart_symm_contDiff i))).mul
-    ((φ.1.contDiff.of_le (by simp)).comp (hΩ.chart_symm_contDiff i))
+    ((φ.val.contDiff.of_le (by simp)).comp (hΩ.chart_symm_contDiff i))
 
 /-- The target cutoff gives every flattened boundary piece compact support. -/
 theorem flattenedBoundaryPiece_hasCompactSupport
@@ -98,12 +98,12 @@ theorem flattenedBoundaryPiece_hasCompactSupport
 private noncomputable def flattenedBoundarySupport
     (i : Fin hΩ.N) (φ : GraphSpace.TestFunctionOn n Ω) : Set (ℝ^n) :=
   hΩ.chart i ''
-    (boundarySupport (n := n) (Ω := Ω) i ∩ tsupport φ.1.toFun)
+    (boundarySupport (n := n) (Ω := Ω) i ∩ tsupport φ.val.toFun)
 
 private theorem isCompact_flattenedBoundarySupport
     (i : Fin hΩ.N) (φ : GraphSpace.TestFunctionOn n Ω) :
     IsCompact (flattenedBoundarySupport (n := n) (Ω := Ω) i φ) :=
-  ((isCompact_boundarySupport i).inter φ.1.hasCompactSupport).image_of_continuousOn <|
+  ((isCompact_boundarySupport i).inter φ.val.hasCompactSupport).image_of_continuousOn <|
     (hΩ.chart i).continuousOn.mono fun _ hx ↦ boundarySupport_subset_source i hx.1
 
 private theorem support_flattenedBoundaryPiece_subset
@@ -136,7 +136,8 @@ theorem flattenedBoundaryPiece_tsupport_subset_chartOnΩ_target
   obtain ⟨x, hx, rfl⟩ := flattenedBoundaryPiece_tsupport_subset_supportSet i φ hy
   rw [Boundary.C1ExtensionAtlas.Charts.chartOnΩ_target_eq_target_inter_upper]
   have hxSource := boundarySupport_subset_source (n := n) (Ω := Ω) i hx.1
-  exact ⟨(hΩ.chart i).map_source hxSource, (hΩ.chart_mem_iff_upper i x hxSource).1 (φ.2 hx.2)⟩
+  have hxUpper := (hΩ.chart_mem_iff_upper i x hxSource).1 (φ.property hx.2)
+  exact ⟨(hΩ.chart i).map_source hxSource, hxUpper⟩
 
 /-- The flattened boundary piece is supported inside the upper half-space. -/
 theorem flattenedBoundaryPiece_tsupport_subset_upper
@@ -154,7 +155,7 @@ theorem flattenedBoundaryPiece_chart_apply
     (i : Fin hΩ.N) (φ : GraphSpace.TestFunctionOn n Ω) {x : ℝ^n}
     (hx : x ∈ (hΩ.chart i).source ∩ Ω) :
     flattenedBoundaryPiece (n := n) (Ω := Ω) i φ (hΩ.chart i x) =
-      (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x := by
+      (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x := by
   by_cases hψ : (hΩ.boundaryCutoff i).toFun x = 0
   · simp [flattenedBoundaryPiece, (hΩ.chart i).left_inv hx.1, hψ]
   · simp [flattenedBoundaryPiece, (hΩ.chart i).left_inv hx.1,
@@ -200,15 +201,15 @@ theorem flattenedNormalCoordinate_eq_partialDeriv_ae
     (GraphSpace.singleDerivIndex n (PDE.Common.lastIndex (n := n))) :
       GraphSpace.DerivLp n p (HalfSpace.upper n))
   have hU : ((((U : GraphSpace.WkpAmbientOn n 1 p Ω) (GraphSpace.baseIndex n 1) :
-      GraphSpace.DerivLp n p Ω) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ω] φ.1.toFun := by
+      GraphSpace.DerivLp n p Ω) : ℝ^n → ℝ)) =ᵐ[domainMeasure n Ω] φ.val.toFun := by
     simpa [U, GraphSpace.baseIndex_toList, iteratedPartialDeriv] using
       GraphSpace.testFunctionToWkp_coordinate_ae (n := n) (k := 1) (p := p) (Ω := Ω) φ
         (GraphSpace.baseIndex n 1)
   have hbase : base =ᵐ[domainMeasure n (HalfSpace.upper n)] q := by
     filter_upwards [Extension.C1.BoundaryPiece.flattenCLM_base_eq_classical_ae
-      (n := n) (p := p) (Ω := Ω) i U φ.1.toFun hU] with y hy
+      (n := n) (p := p) (Ω := Ω) i U φ.val.toFun hU] with y hy
     rw [show base y = ((targetSupportCutoff (n := n) (Ω := Ω) i).toFun y *
-        (hΩ.boundaryCutoff i).toFun ((hΩ.chart i).symm y)) * φ.1.toFun ((hΩ.chart i).symm y) by
+        (hΩ.boundaryCutoff i).toFun ((hΩ.chart i).symm y)) * φ.val.toFun ((hΩ.chart i).symm y) by
       simpa [base, F, GraphSpace.baseRepresentative] using hy]
     simp only [q, flattenedBoundaryPiece]
   have hweakF : HasWeakDerivativeOn (n := n) (HalfSpace.upper n)
@@ -246,7 +247,7 @@ theorem norm_flattenedNormalCoordinate_le
 noncomputable def boundaryDistanceQuotient
     (i : Fin hΩ.N) (φ : GraphSpace.TestFunctionOn n Ω) : ℝ^n → ℝ :=
   fun x ↦
-    (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x /
+    (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x /
       Metric.infDist x (frontier Ω)
 
 /-- The flattened boundary-partition piece divided by normal height. -/
@@ -274,13 +275,13 @@ theorem exists_norm_boundaryDistanceQuotient_le_flattenedHeightQuotient
   obtain ⟨C, hC, hheight⟩ :=
     Trace.C1.chart_height_le_mul_infDist_frontier_on_boundarySupport (n := n) (Ω := Ω) i
   refine ⟨C, hC, fun φ x hxSource ↦ ?_⟩
-  change |(hΩ.boundaryCutoff i).toFun x * φ.1.toFun x / Metric.infDist x (frontier Ω)| ≤ _
-  set a := (hΩ.boundaryCutoff i).toFun x * φ.1.toFun x with ha_def
+  change |(hΩ.boundaryCutoff i).toFun x * φ.val.toFun x / Metric.infDist x (frontier Ω)| ≤ _
+  set a := (hΩ.boundaryCutoff i).toFun x * φ.val.toFun x with ha_def
   by_cases ha : a = 0
   · rw [ha, zero_div, abs_zero]
     exact mul_nonneg hC (abs_nonneg _)
   obtain ⟨hψne, hφne⟩ := mul_ne_zero_iff.1 ha
-  have hxΩ : x ∈ Ω := φ.2 (subset_tsupport _ hφne)
+  have hxΩ : x ∈ Ω := φ.property (subset_tsupport _ hφne)
   have hxChartSource : x ∈ (hΩ.chart i).source := by
     rw [Boundary.C1ExtensionAtlas.Charts.chartOnΩ_source] at hxSource
     exact hxSource.1
@@ -340,7 +341,7 @@ theorem exists_eLpNorm_boundaryDistanceQuotient_le_flattenedHeightQuotient
   calc _ ≤ ENNReal.ofReal Cdist * eLpNorm (fun x ↦ flattenedHeightQuotient i φ (E x)) p
         (domainMeasure n E.source) :=
       eLpNorm_le_mul_eLpNorm_of_ae_le_mul (((hΩ.boundaryCutoff i).continuous.measurable.mul
-        φ.1.continuous.measurable).div
+        φ.val.continuous.measurable).div
           (Metric.continuous_infDist_pt (frontier Ω)).measurable).aestronglyMeasurable hAE p
     _ ≤ ENNReal.ofReal Cdist *
         (Cchart * eLpNorm (flattenedHeightQuotient i φ) p (domainMeasure n E.target)) := by

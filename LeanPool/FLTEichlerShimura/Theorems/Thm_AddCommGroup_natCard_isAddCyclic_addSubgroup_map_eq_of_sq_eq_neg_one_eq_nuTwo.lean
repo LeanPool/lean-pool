@@ -101,14 +101,15 @@ theorem l3x_transport {A : Type*} [AddCommGroup A] (n : ℕ)
   symm
   refine Nat.card_eq_of_bijective
     (fun L : {H : AddSubgroup M // IsAddCyclic H ∧ Nat.card H = n ∧ H.map T = H} =>
-      (⟨L.1.map ι, hΦ L.1 L.2⟩ : {H : AddSubgroup A // IsAddCyclic H ∧ Nat.card H = n ∧ H.map σ =
+      (⟨L.val.map ι, hΦ L.val L.property⟩ : {H : AddSubgroup A // IsAddCyclic H ∧ Nat.card H = n ∧
+          H.map σ =
         H}))
     ⟨?_, ?_⟩
   · intro L₁ L₂ h
     exact Subtype.ext (AddSubgroup.map_injective hι (congrArg Subtype.val h))
   · intro H
-    obtain ⟨hmc, hrest⟩ := hΨ H.1 H.2
-    exact ⟨⟨H.1.comap ι, hrest⟩, Subtype.ext hmc⟩
+    obtain ⟨hmc, hrest⟩ := hΨ H.val H.property
+    exact ⟨⟨H.val.comap ι, hrest⟩, Subtype.ext hmc⟩
 
 theorem solution
     {A : Type*} [AddCommGroup A] (n : ℕ) [NeZero n]
@@ -129,7 +130,7 @@ theorem solution
     ⟨e.symm ⟨a, (memV a).mpr ha⟩, by rw [ι_apply, AddEquiv.apply_symm_apply]⟩
   let σr : Submodule.torsionBy ℤ A n →+ Submodule.torsionBy ℤ A n :=
     (σ.comp (Submodule.torsionBy ℤ A n).subtype.toAddMonoidHom).codRestrict
-      (Submodule.torsionBy ℤ A n) (fun x => σV x.1 x.2)
+      (Submodule.torsionBy ℤ A n) (fun x => σV x.val x.property)
   have σr_apply : ∀ x, ((σr x : Submodule.torsionBy ℤ A n) : A) = σ x := fun x => rfl
   let T : ZMod n × ZMod n →+ ZMod n × ZMod n :=
     e.symm.toAddMonoidHom.comp (σr.comp e.toAddMonoidHom)

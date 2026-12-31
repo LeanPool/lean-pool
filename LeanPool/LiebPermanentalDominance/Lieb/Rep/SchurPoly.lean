@@ -59,7 +59,7 @@ variable {μ : YoungDiagram} {d : ℕ}
 
 /-- The label of a cell of `μ` in a bounded tableau, as an element of `Fin d`. -/
 def label (T : ssytBounded μ d) (c : μ.cells) : Fin d :=
-  ⟨T.1 c.1.1 c.1.2, T.2 c.1 c.2⟩
+  ⟨T.val c.val.1 c.val.2, T.property c.val c.property⟩
 
 theorem label_injective : Function.Injective (label (μ := μ) (d := d)) := by
   intro T T' h
@@ -68,7 +68,7 @@ theorem label_injective : Function.Injective (label (μ := μ) (d := d)) := by
   by_cases hc : (i, j) ∈ μ
   · have := congrArg Fin.val (congrFun h ⟨(i, j), (μ.mem_cells _).2 hc⟩)
     simpa [label] using this
-  · rw [T.1.zeros hc, T'.1.zeros hc]
+  · rw [T.val.zeros hc, T'.val.zeros hc]
 
 noncomputable instance : Fintype (ssytBounded μ d) :=
   Fintype.ofInjective _ label_injective
@@ -104,8 +104,8 @@ theorem ssytBounded.isEmpty_of_lt_colLen {μ : YoungDiagram} {d : ℕ} (h : d < 
     IsEmpty (ssytBounded μ d) := by
   refine ⟨fun T => ?_⟩
   have hc : (d, 0) ∈ μ := μ.mem_iff_lt_colLen.2 h
-  have h1 := ssyt_row_le_entry T.1 hc
-  have h2 := T.2 (d, 0) ((μ.mem_cells _).2 hc)
+  have h1 := ssyt_row_le_entry T.val hc
+  have h2 := T.property (d, 0) ((μ.mem_cells _).2 hc)
   exact absurd h2 (not_lt.2 h1)
 
 section CommSemiring
@@ -119,7 +119,7 @@ theorem schurPoly_zero_of_lt_colLen {μ : YoungDiagram} (h : d < μ.colLen 0) (x
 
 theorem schurPoly_empty (x : Fin d → R) : schurPoly (⊥ : YoungDiagram) x = 1 := by
   have hc : ∀ c : (⊥ : YoungDiagram).cells, False := fun c =>
-    YoungDiagram.notMem_bot c.1 ((YoungDiagram.mem_cells _).1 c.2)
+    YoungDiagram.notMem_bot c.val ((YoungDiagram.mem_cells _).1 c.property)
   have : IsEmpty (⊥ : YoungDiagram).cells := ⟨hc⟩
   have hb : (⊥ : YoungDiagram).colLen 0 ≤ d := by
     rw [YoungDiagram.colLen_eq_card]
@@ -191,25 +191,25 @@ def ofMonotone (f : Fin m → Fin d) (hf : Monotone f) : ssytBounded (rowDiagram
        exact fun h => hc (mem_rowDiagram.2 h) },
     fun c hc => by
       have h := mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 hc)
-      simp only [SemistandardYoungTableau.to_fun_eq_coe.symm]
+      simp only [SemistandardYoungTableau.entry_eq_coe.symm]
       change (if h : c.1 = 0 ∧ c.2 < m then (f ⟨c.2, h.2⟩ : ℕ) else 0) < d
       rw [dite_eq_left h]
-      exact (f _).2⟩
+      exact (f _).isLt⟩
 
 /-- The row of a one-row tableau, read left to right. -/
 def rowEntries (T : ssytBounded (rowDiagram m) d) (k : Fin m) : Fin d :=
-  T.label ⟨(0, k), (YoungDiagram.mem_cells _).2 (mem_rowDiagram.2 ⟨rfl, k.2⟩)⟩
+  T.label ⟨(0, k), (YoungDiagram.mem_cells _).2 (mem_rowDiagram.2 ⟨rfl, k.isLt⟩)⟩
 
 theorem rowEntries_monotone (T : ssytBounded (rowDiagram m) d) : Monotone T.rowEntries := by
   intro a b hab
-  exact T.1.row_weak_of_le (Fin.le_def.1 hab) (mem_rowDiagram.2 ⟨rfl, b.2⟩)
+  exact T.val.row_weak_of_le (Fin.le_def.1 hab) (mem_rowDiagram.2 ⟨rfl, b.isLt⟩)
 
 theorem rowEntries_ofMonotone (f : Fin m → Fin d) (hf : Monotone f) :
     (ofMonotone f hf).rowEntries = f := by
   funext k
   apply Fin.ext
   change (if h : 0 = 0 ∧ (k : ℕ) < m then (f ⟨k, h.2⟩ : ℕ) else 0) = f k
-  rw [dite_eq_left ⟨rfl, k.2⟩]
+  rw [dite_eq_left ⟨rfl, k.isLt⟩]
 
 theorem rowEntries_injective : Function.Injective (rowEntries (m := m) (d := d)) := by
   intro T T' h
@@ -220,20 +220,20 @@ theorem rowEntries_injective : Function.Injective (rowEntries (m := m) (d := d))
     simp only at hi hj
     subst hi
     exact congrArg Fin.val (congrFun h ⟨j, hj⟩)
-  · rw [T.1.zeros hc, T'.1.zeros hc]
+  · rw [T.val.zeros hc, T'.val.zeros hc]
 
 theorem prod_label_eq_prod_rowEntries {R : Type*} [CommMonoid R] (x : Fin d → R)
     (T : ssytBounded (rowDiagram m) d) :
     ∏ c : (rowDiagram m).cells, x (T.label c) = ∏ k : Fin m, x (T.rowEntries k) := by
   refine Fintype.prod_equiv
-    { toFun := fun c => ⟨c.1.2, (mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 c.2)).2⟩
-      invFun := fun k => ⟨(0, k), (YoungDiagram.mem_cells _).2 (mem_rowDiagram.2 ⟨rfl, k.2⟩)⟩
+    { toFun := fun c => ⟨c.val.2, (mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 c.property)).2⟩
+      invFun := fun k => ⟨(0, k), (YoungDiagram.mem_cells _).2 (mem_rowDiagram.2 ⟨rfl, k.isLt⟩)⟩
       left_inv := fun c => by
-        have h := (mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 c.2)).1
+        have h := (mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 c.property)).1
         apply Subtype.ext
         exact Prod.ext h.symm rfl
       right_inv := fun k => rfl } _ _ fun c => ?_
-  have h := (mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 c.2)).1
+  have h := (mem_rowDiagram.1 ((YoungDiagram.mem_cells _).1 c.property)).1
   obtain ⟨⟨i, j⟩, hc⟩ := c
   simp only at h
   subst h
@@ -685,12 +685,12 @@ namespace ssytBounded
 def labelCount (T : ssytBounded μ d) (v : Fin d) : ℕ := #{c | T.label c = v}
 
 theorem labelCount_eq_content (T : ssytBounded μ d) (v : Fin d) :
-    T.labelCount v = BenderKnuth.content T.1 v := by
+    T.labelCount v = BenderKnuth.content T.val v := by
   unfold labelCount BenderKnuth.content
-  refine card_bij (fun c _ => c.1) (fun c hc => ?_) (fun c _ c' _ h => Subtype.ext h)
+  refine card_bij (fun c _ => c.val) (fun c hc => ?_) (fun c _ c' _ h => Subtype.ext h)
     fun c hc => ?_
   · rw [mem_filter] at hc ⊢
-    exact ⟨c.2, congrArg Fin.val hc.2⟩
+    exact ⟨c.property, congrArg Fin.val hc.2⟩
   · rw [mem_filter] at hc
     refine ⟨⟨c, hc.1⟩, ?_, rfl⟩
     rw [mem_filter]
@@ -703,15 +703,15 @@ theorem prod_label_eq_prod_pow (x : Fin d → R) (T : ssytBounded μ d) :
 
 /-- The Bender–Knuth involution on tableaux bounded by `d`, for labels `a` and `a + 1`. -/
 def bk (a : ℕ) (ha : a + 1 < d) (T : ssytBounded μ d) : ssytBounded μ d :=
-  ⟨BenderKnuth.bk T.1 a, fun c hc => by
+  ⟨BenderKnuth.bk T.val a, fun c hc => by
     rw [BenderKnuth.bk_apply]
     unfold BenderKnuth.bkEntry
-    have := T.2 c hc
+    have := T.property c hc
     split_ifs <;> omega⟩
 
 theorem bk_involutive (a : ℕ) (ha : a + 1 < d) :
     Function.Involutive (bk (μ := μ) a ha) :=
-  fun T => Subtype.ext (BenderKnuth.bk_bk T.1 a)
+  fun T => Subtype.ext (BenderKnuth.bk_bk T.val a)
 
 end ssytBounded
 
@@ -731,17 +731,17 @@ theorem schurPoly_swap_succ (μ : YoungDiagram) (x : Fin d → R) (k : Fin d)
   congr 1
   · rw [hσ, Equiv.swap_apply_self]
   rw [ssytBounded.labelCount_eq_content, ssytBounded.labelCount_eq_content]
-  change BenderKnuth.content (BenderKnuth.bk T.1 k.val) (σ v).val = _
+  change BenderKnuth.content (BenderKnuth.bk T.val k.val) (σ v).val = _
   by_cases h1 : v = k
   · subst h1
     rw [hσ, Equiv.swap_apply_left]
-    exact BenderKnuth.content_bk_a1 T.1 _
+    exact BenderKnuth.content_bk_a1 T.val _
   · by_cases h2 : v = ⟨k.val + 1, hk⟩
     · subst h2
       rw [hσ, Equiv.swap_apply_right]
-      exact BenderKnuth.content_bk_a T.1 _
+      exact BenderKnuth.content_bk_a T.val _
     · rw [hσ, Equiv.swap_apply_of_ne_of_ne h1 h2]
-      exact BenderKnuth.content_bk_of_ne T.1 (fun h => h1 (Fin.ext h))
+      exact BenderKnuth.content_bk_of_ne T.val (fun h => h1 (Fin.ext h))
         fun h => h2 (Fin.ext h)
 
 /-- **Symmetry of Schur polynomials**, via Bender–Knuth involutions. -/
@@ -795,25 +795,25 @@ theorem ssytBounded.card_label_eq_le {μ : YoungDiagram} (T : ssytBounded μ d) 
     #{c | T.label c = j} ≤ μ.rowLen 0 := by
   classical
   rw [← card_range (μ.rowLen 0)]
-  refine card_le_card_of_injOn (fun c : μ.cells => c.1.2) (fun c _ => ?_) ?_
-  · have hc : c.1 ∈ μ := (μ.mem_cells _).1 c.2
-    have h1 : c.1.2 < μ.rowLen c.1.1 := μ.mem_iff_lt_rowLen.1 hc
-    exact mem_coe.2 (mem_range.2 (h1.trans_le (μ.rowLen_anti 0 c.1.1 (Nat.zero_le _))))
+  refine card_le_card_of_injOn (fun c : μ.cells => c.val.2) (fun c _ => ?_) ?_
+  · have hc : c.val ∈ μ := (μ.mem_cells _).1 c.property
+    have h1 : c.val.2 < μ.rowLen c.val.1 := μ.mem_iff_lt_rowLen.1 hc
+    exact mem_coe.2 (mem_range.2 (h1.trans_le (μ.rowLen_anti 0 c.val.1 (Nat.zero_le _))))
   · intro c hc c' hc' hcol
     simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hc hc'
-    have hlab : T.1 c.1.1 c.1.2 = T.1 c'.1.1 c'.1.2 := by
+    have hlab : T.val c.val.1 c.val.2 = T.val c'.val.1 c'.val.2 := by
       have := congrArg Fin.val (hc.trans hc'.symm)
       simpa [ssytBounded.label] using this
     simp only at hcol
-    have hmem : c.1 ∈ μ := (μ.mem_cells _).1 c.2
-    have hmem' : c'.1 ∈ μ := (μ.mem_cells _).1 c'.2
-    have hrow : c.1.1 = c'.1.1 := by
-      rcases lt_trichotomy c.1.1 c'.1.1 with h | h | h
-      · have := T.1.col_strict h (j := c.1.2) (by rw [hcol]; exact hmem')
+    have hmem : c.val ∈ μ := (μ.mem_cells _).1 c.property
+    have hmem' : c'.val ∈ μ := (μ.mem_cells _).1 c'.property
+    have hrow : c.val.1 = c'.val.1 := by
+      rcases lt_trichotomy c.val.1 c'.val.1 with h | h | h
+      · have := T.val.col_strict h (j := c.val.2) (by rw [hcol]; exact hmem')
         rw [hcol] at this hlab
         omega
       · exact h
-      · have := T.1.col_strict h (j := c'.1.2) (by rw [← hcol]; exact hmem)
+      · have := T.val.col_strict h (j := c'.val.2) (by rw [← hcol]; exact hmem)
         rw [hcol] at hlab
         omega
     exact Subtype.ext (Prod.ext hrow hcol)

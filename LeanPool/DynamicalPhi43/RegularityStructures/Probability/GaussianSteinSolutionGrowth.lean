@@ -42,14 +42,8 @@ theorem gaussianSteinSolution_polynomial_bound_of_datum {q : ℝ → ℝ}
   rcases hqbound with ⟨K, N, hK, hqbound⟩
   rcases gaussian_tail_integral_bound_of_polynomial_weight hq
       ⟨K, N, hK, hqbound⟩ with ⟨Dpos, Npos, hDpos, htailpos⟩
-  have hqneg : Integrable (fun x : ℝ => q (-x)) (volume : Measure ℝ) := by
-    have hneg : Integrable (q ∘ (fun x : ℝ => -x)) (volume : Measure ℝ) ↔
-        Integrable q (volume : Measure ℝ) := by
-      simpa using ((Measure.measurePreserving_neg (volume : Measure ℝ)).integrable_comp_emb
-        (Homeomorph.neg ℝ).measurableEmbedding :
-        Integrable (q ∘ (fun x : ℝ => -x)) (volume : Measure ℝ) ↔
-          Integrable q (volume : Measure ℝ))
-    exact by simpa [Function.comp_def] using hneg.mpr hq
+  have hqneg : Integrable (fun x : ℝ => q (-x)) (volume : Measure ℝ) :=
+    (Measure.measurePreserving_neg (volume : Measure ℝ)).integrable_comp_of_integrable hq
   have hqnegbound : ∃ K : ℝ, ∃ N : ℕ, 0 ≤ K ∧
       ∀ x : ℝ, |q (-x)| ≤ K * (1 + |x|) ^ N * rexp (-x ^ 2 / 2) := by
     refine ⟨K, N, hK, ?_⟩

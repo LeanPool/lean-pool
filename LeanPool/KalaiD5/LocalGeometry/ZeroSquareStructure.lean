@@ -353,17 +353,17 @@ private theorem exists_labelling_of_enumeration (hX : PolytopeSet X)
     SetLike.coe_injective ((G.isFaceOf.polytopeSet hX).eq_of_extremePoints_eq
       (G'.isFaceOf.polytopeSet hX)
       (by change V (G : Set E) = V (G' : Set E); rw [hVG, hVG, h]))
-  let f : {G : Face X // G.rank = 4} → Fin 8 := fun G ↦ (hpat G.1 G.2).choose
-  have hf : ∀ G, facetPattern (f G) = S G.1 := fun G ↦ (hpat G.1 G.2).choose_spec
+  let f : {G : Face X // G.rank = 4} → Fin 8 := fun G ↦ (hpat G.val G.property).choose
+  have hf : ∀ G, facetPattern (f G) = S G.val := fun G ↦ (hpat G.val G.property).choose_spec
   have hfinj : Function.Injective f := fun G G' h ↦
     Subtype.ext (hSinj _ _ (by rw [← hf, ← hf, h]))
   have hfbij : Function.Bijective f :=
     hfinj.bijective_of_nat_card_le (by rw [hf8, Nat.card_eq_fintype_card, Fintype.card_fin])
   let e := Equiv.ofBijective f hfbij
-  have hτ : ∀ i, S (e.symm i).1 = facetPattern i := fun i ↦ by
+  have hτ : ∀ i, S (e.symm i).val = facetPattern i := fun i ↦ by
     rw [← hf, show f (e.symm i) = i from e.apply_symm_apply i]
-  refine ⟨fun i ↦ (e.symm i).1, fun i j h ↦ e.symm.injective (Subtype.ext h),
-    fun i ↦ (e.symm i).2, fun G hG ↦ ⟨e ⟨G, hG⟩, by simp⟩, fun s ↦ ?_⟩
+  refine ⟨fun i ↦ (e.symm i).val, fun i j h ↦ e.symm.injective (Subtype.ext h),
+    fun i ↦ (e.symm i).property, fun G hG ↦ ⟨e ⟨G, hG⟩, by simp⟩, fun s ↦ ?_⟩
   rw [mem_zeroSquarePolarFacets_iff]
   constructor
   · rintro ⟨k, hk⟩

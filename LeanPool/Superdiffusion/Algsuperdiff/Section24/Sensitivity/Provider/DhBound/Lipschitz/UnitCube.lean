@@ -89,14 +89,14 @@ theorem matrixDerivativeNorm_le_add_sq_mul_norm_sub (D E : Vec d →L[ℝ] Mat d
     matrixDerivativeNorm D ≤ matrixDerivativeNorm E + (d : ℝ) ^ 2 * ‖D - E‖ := by
   refine csSup_le (matrixDerivativeNorm_range_nonempty D) ?_
   rintro c ⟨v, rfl⟩
-  calc matrixNorm (D v.1) = matrixNorm (E v.1 + (D - E) v.1) := by
-        rw [show (D - E) v.1 = D v.1 - E v.1 from rfl]
+  calc matrixNorm (D v.val) = matrixNorm (E v.val + (D - E) v.val) := by
+        rw [show (D - E) v.val = D v.val - E v.val from rfl]
         congr 1
         abel
-    _ ≤ matrixNorm (E v.1) + matrixNorm ((D - E) v.1) := matrixNorm_add_le _ _
+    _ ≤ matrixNorm (E v.val) + matrixNorm ((D - E) v.val) := matrixNorm_add_le _ _
     _ ≤ matrixDerivativeNorm E + matrixDerivativeNorm (D - E) :=
-        add_le_add (matrixNorm_apply_le_matrixDerivativeNorm E v.1 v.2)
-          (matrixNorm_apply_le_matrixDerivativeNorm (D - E) v.1 v.2)
+        add_le_add (matrixNorm_apply_le_matrixDerivativeNorm E v.val v.property)
+          (matrixNorm_apply_le_matrixDerivativeNorm (D - E) v.val v.property)
     _ ≤ matrixDerivativeNorm E + (d : ℝ) ^ 2 * ‖D - E‖ :=
         add_le_add le_rfl (matrixDerivativeNorm_le_sq_mul_norm (D - E))
 
@@ -112,15 +112,15 @@ theorem matrixSecondDerivativeNorm_le_add_sq_mul_norm_sub
     matrixSecondDerivativeNorm H ≤ matrixSecondDerivativeNorm K + (d : ℝ) ^ 2 * ‖H - K‖ := by
   refine csSup_le (matrixSecondDerivativeNorm_range_nonempty H) ?_
   rintro c ⟨v, rfl⟩
-  have hv : ‖v.1‖ ≤ 1 := (norm_vec_le_vecNorm v.1).trans v.2
-  have hHK : ‖H v.1 - K v.1‖ ≤ ‖H - K‖ := by
-    rw [show H v.1 - K v.1 = (H - K) v.1 from rfl]
-    exact ((H - K).le_opNorm v.1).trans (mul_le_of_le_one_right (norm_nonneg _) hv)
-  calc matrixDerivativeNorm (H v.1)
-      ≤ matrixDerivativeNorm (K v.1) + (d : ℝ) ^ 2 * ‖H v.1 - K v.1‖ :=
+  have hv : ‖v.val‖ ≤ 1 := (norm_vec_le_vecNorm v.val).trans v.property
+  have hHK : ‖H v.val - K v.val‖ ≤ ‖H - K‖ := by
+    rw [show H v.val - K v.val = (H - K) v.val from rfl]
+    exact ((H - K).le_opNorm v.val).trans (mul_le_of_le_one_right (norm_nonneg _) hv)
+  calc matrixDerivativeNorm (H v.val)
+      ≤ matrixDerivativeNorm (K v.val) + (d : ℝ) ^ 2 * ‖H v.val - K v.val‖ :=
         matrixDerivativeNorm_le_add_sq_mul_norm_sub _ _
     _ ≤ matrixSecondDerivativeNorm K + (d : ℝ) ^ 2 * ‖H - K‖ :=
-        add_le_add (matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm K v.1 v.2)
+        add_le_add (matrixDerivativeNorm_apply_le_matrixSecondDerivativeNorm K v.val v.property)
           (mul_le_mul_of_nonneg_left hHK (sq_nonneg _))
 
 theorem continuous_matrixSecondDerivativeNorm :
@@ -301,15 +301,15 @@ theorem exists_lipschitz_ae_eq_unitCubeSkewW2Infinity_value
     ∃ v : Vec d → ℝ,
       (∀ x y : Vec d, ‖v x - v y‖ ≤ (d : ℝ) * h.w1Infinity * ‖x - y‖) ∧
         v =ᵐ[volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))]
-          fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j :=
+          fun x => h.toLInfSkewMatrixFieldOn.val.val x i j :=
   exists_lipschitz_ae_eq_of_hasWeakPartialDeriv_bound
     (U := ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))
-    (u := fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j)
+    (u := fun x => h.toLInfSkewMatrixFieldOn.val.val x i j)
     (g := fun k x => h.firstDeriv x (basisVec k) i j)
     (B := h.w1Infinity)
     (cubeDomain (originCube d 0)).isDomain
     (w1Infinity_nonneg h)
-    (h.toLInfSkewMatrixFieldOn.1.2 i j)
+    (h.toLInfSkewMatrixFieldOn.val.property i j)
     (fun k => h.firstDeriv_memLp k i j)
     (fun k => ae_abs_firstDeriv_le_w1Infinity h k i j)
     (fun k => h.hasWeakPartialDeriv_value k i j)
@@ -346,7 +346,7 @@ theorem exists_lipschitz_ae_eq_cubeSet_unitCubeSkewW2Infinity_value
     ∃ v : Vec d → ℝ,
       (∀ x y : Vec d, ‖v x - v y‖ ≤ (d : ℝ) * h.w1Infinity * ‖x - y‖) ∧
         v =ᵐ[volumeMeasureOn (cubeSet (originCube d 0))]
-          fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j := by
+          fun x => h.toLInfSkewMatrixFieldOn.val.val x i j := by
   obtain ⟨v, hlip, heq⟩ := exists_lipschitz_ae_eq_unitCubeSkewW2Infinity_value h i j
   refine ⟨v, hlip, ?_⟩
   rwa [volumeMeasureOn, HCPolySupport.volume_restrict_cubeSet_eq_volume_restrict_openCubeSet]

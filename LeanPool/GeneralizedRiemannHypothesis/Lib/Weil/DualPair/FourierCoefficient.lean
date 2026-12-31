@@ -35,7 +35,7 @@ open Matrix NumberField WeilData Space Splitting Prod MatMul Heisenberg IsVacuum
 variable {E} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p]
   {s s₀} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t} (h : D.IsAdapted 1 t)
 
-@[simp] lemma scaleIdele_ne_zero v : (scaleIdele E).1.1 v ≠ 0 := Units.ne_zero _
+@[simp] lemma scaleIdele_ne_zero v : (scaleIdele E).val.1 v ≠ 0 := Units.ne_zero _
 
 /-- For an adapted splitting, the non-zero constant c by which the mixed model sends the vacuum
 to c times a Gaussian factor times the vacuum of the smaller space. -/
@@ -62,9 +62,10 @@ basis t, are orthonormal at infinity and integral. -/
   have e (v) (f : 𝒮 V) : D.zeroTerm (V.integrated v f) =
       V₀.integrated (T v) (D.zeroTerm (V.projReal f)) := by
     simpa [T, zeroTerm] using existence.choose_spec v f
-  use realMatrix (D.lAdelic * t⁻¹.1ᴴ), realMatrix (D.kAdelic * t.1), realMatrix D.iAdelic,
-    (T.comp <| realHeisOp <| realMatrix (D.lAdelic * t⁻¹.1ᴴ) *ᵥ ·), ⟨realMatrix (t.1ᴴ * D.lCoord),
-    realMatrix D.iCoord, realMatrix (t⁻¹.1 * D.kCoord),
+  use realMatrix (D.lAdelic * t⁻¹.valᴴ), realMatrix (D.kAdelic * t.val), realMatrix D.iAdelic,
+    (T.comp <| realHeisOp <| realMatrix (D.lAdelic * t⁻¹.valᴴ) *ᵥ ·),
+        ⟨realMatrix (t.valᴴ * D.lCoord),
+    realMatrix D.iCoord, realMatrix (t⁻¹.val * D.kCoord),
     fun y ↦ Function.Injective.of_ker realVec (by
     simp_all [realVec, funext_iff])
     (by simpa [↓map_add] using! congr($D.symm.sum_frame_mul_coord_eq_one *ᵥ _))⟩
@@ -73,11 +74,12 @@ basis t, are orthonormal at infinity and integral. -/
     apply eq_of_integrated_zeroTerm_eq h
     have character (y b : InfinitePlace E × p → ℂ) :
         (adelicHeis E 1).β (realVec y) (realVec b) = (realHeis 1).β y b := by
-      simpa [realHeis, signMatrix, adelicHeis] using (adelicSum E (n := p) 1).2 (y, 0) (b, 0)
+      simpa [realHeis, signMatrix, adelicHeis] using (adelicSum E (n := p) 1).beta_equiv (y, 0) (b,
+          0)
     rw [← character]
-    simpa [← e, -Rep.mul] using fun f ↦ D.isMixedLaw_mixedTerm (t⁻¹.1ᴴ *ᵥ realVec a)
-      (D.lAdelic *ᵥ t⁻¹.1ᴴ *ᵥ realVec a' + D.iAdelic *ᵥ realVec w +
-        D.kAdelic *ᵥ t.1 *ᵥ realVec b) (V.integrated v f)
+    simpa [← e, -Rep.mul] using fun f ↦ D.isMixedLaw_mixedTerm (t⁻¹.valᴴ *ᵥ realVec a)
+      (D.lAdelic *ᵥ t⁻¹.valᴴ *ᵥ realVec a' + D.iAdelic *ᵥ realVec w +
+        D.kAdelic *ᵥ t.val *ᵥ realVec b) (V.integrated v f)
   case slice_vac =>
     intro a
     apply eq_of_integrated_zeroTerm_eq h
@@ -89,8 +91,8 @@ lemma zeroTerm_integrated : ∀ v f, D.zeroTerm (V.integrated v f) =
   V₀.integrated (h.mixedModel.slice 0 v) (D.zeroTerm (V.projReal f)) := by
   simpa using (h.exists_real_zeroTerm isMixedLaw_mixedTerm).choose_spec
 
-lemma mixedTerm_integrated x v f : D.mixedTerm (t⁻¹.1ᴴ *ᵥ x) (V.integrated v f) =
-  V₀.integrated (h.mixedModel.slice (realCoord x) v) (D.mixedTerm (t⁻¹.1ᴴ *ᵥ (0, x · |>.2))
+lemma mixedTerm_integrated x v f : D.mixedTerm (t⁻¹.valᴴ *ᵥ x) (V.integrated v f) =
+  V₀.integrated (h.mixedModel.slice (realCoord x) v) (D.mixedTerm (t⁻¹.valᴴ *ᵥ (0, x · |>.2))
   (V.projReal f)) := by simp (disch := simp [mulVec_eq_sum]) [← rho_integrated _ v, rho_integrated _
   IsVacuum.vacElem, ← by simpa using zeroTerm_integrated h, ← mulVec_add, realVec_realCoord_add]
 
@@ -106,7 +108,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
 /-- For split S and a rational matrix x, the term θ((ω_{a,b}(g,h)f)[x_T⁻¹x]) of the theta
 kernel, x_T the point of T, [·] being the mixed model along the isotropic subspace spanned by k. -/
 noncomputable def thetaTerm :=
-  θ _ (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele) (pairWeil S T a b (g, h) f))
+  θ _ (D.sourceTerm T (T.x⁻¹.val * x.map toAdele) (pairWeil S T a b (g, h) f))
 
 /-- The property that h ↦ Σ_x |θ((ω_{a,b}(g,h)f)[x_T⁻¹x])·y(h)|, summed over rational matrices x,
 has finite integral over [U(T)]; by default y = 1. -/
@@ -116,14 +118,14 @@ abbrev HasIntegrableTerms (y : _ → ℂ :=
 /-- For split S and a rational n′×p matrix x put T_x(h) = θ((ω_{a,b}(g,h)f)[x_T⁻¹x]), x_T the
 point of T (`Space.Splitting.thetaTerm`). Then T_{γx}(γh) = T_x(h) for every rational γ in U(T),
 embedded in the adelic group, and every adelic h. -/
-lemma thetaTerm_ratEmbed_mul : (delta% D.thetaTerm T a b f g (γ.1.1 * x)
+lemma thetaTerm_ratEmbed_mul : (delta% D.thetaTerm T a b f g (γ.val.val * x)
   (T.ratEmbed γ * h)) = delta% D.thetaTerm T a b f g x h :=
   by
-    have coordinate : (T.ratEmbed γ)⁻¹.mat * (T.x⁻¹.1 * (γ.1.1 * x).map toAdele) =
-        T.x⁻¹.1 * x.map toAdele := by
+    have coordinate : (T.ratEmbed γ)⁻¹.mat * (T.x⁻¹.val * (γ.val.val * x).map toAdele) =
+        T.x⁻¹.val * x.map toAdele := by
       rw [← map_inv, T.mat_ratEmbed]
       simpa [Space.ratMap, ← coe_units_inv, ← Matrix.mul_assoc] using
-        (T.ratMap_mul_toAdele T γ⁻¹.1.1 (γ.1.1 * x))
+        (T.ratMap_mul_toAdele T γ⁻¹.val.val (γ.val.val * x))
     erw [← one_mul g, ← Prod.mk_mul_mk, ← rep_apply_apply, ← div_mul_cancel a,
       ← D.levi.map_one, sourceTerm_levi, ← map_inv, map_smul]
     simp only [Units.val_one, Matrix.mul_one]
@@ -150,19 +152,20 @@ lemma exists_tsum_thetaTerm_le : ∃ C B, ∀ f h, tsum (‖delta% D.thetaTerm T
 
 private lemma theta_sourceTerm_varrho_ratMap (x : Matrix n' p E) (y : Matrix n' n E)
     (hk : y * D.k = 0) (f : 𝒮 (S.hom T)) :
-    θ _ (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele) (ϱ _ (matToVec (T.ratMap S y)) f)) =
-      θ _ (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele) f) := by
+    θ _ (D.sourceTerm T (T.x⁻¹.val * x.map toAdele) (ϱ _ (matToVec (T.ratMap S y)) f)) =
+      θ _ (D.sourceTerm T (T.x⁻¹.val * x.map toAdele) f) := by
   have kCoordinate : T.ratMap S y * D.kAdelic = 0 := by
     simpa [kAdelic, ← coe_units_inv, hk] using (T.ratMap_mul_toAdele S y D.k)
   have lCoordinate : T.ratMap S y * D.lAdelic =
-      T.x⁻¹.1 * (y * D.l).map toAdele := by
+      T.x⁻¹.val * (y * D.l).map toAdele := by
     simpa [lAdelic, ← coe_units_inv] using (T.ratMap_mul_toAdele S y D.l)
   have iCoordinate : T.ratMap S y * D.iAdelic = T.ratMap S₀ (y * D.i) :=
     T.ratMap_mul_ratMap S y D.i
   have character :
       (stdAddChar E (toAdele (WeilData.j / 2) *
         ((T.ratMap S y * D.lAdelic)ᴴ * stdForm E s' *
-          (T.x⁻¹.1 * x.map toAdele + T.x⁻¹.1 * x.map toAdele + T.ratMap S y * D.kAdelic)).trace))
+          (T.x⁻¹.val * x.map toAdele + T.x⁻¹.val * x.map toAdele + T.ratMap S y *
+          D.kAdelic)).trace))
         = 1 := by
     rw [lCoordinate, kCoordinate, add_zero, ← Matrix.mul_add, ← Matrix.map_add,
       T.gram_at_point_eq_map, ← AddMonoidHom.map_trace, ← map_mul, psi_toAdele]
@@ -203,7 +206,7 @@ lemma hasIntegrableTerms_integrated_name {P} (hP : P.IsConjDisjoint) {Ψ} (hΨ :
         Matrix.smul_mul, Matrix.mul_smul, Matrix.fromRows_mul, Matrix.mul_assoc]
     simp only [sum_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply]
     refine Finset.sum_congr rfl fun x _ ↦ ?_
-    let coefficient : ℂ := u (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele)
+    let coefficient : ℂ := u (D.sourceTerm T (T.x⁻¹.val * x.map toAdele)
       (pairWeil S T a b (g, k) (integrated _ v (name _ P Ψ (vacElem _)))) 0)
     simpa only [coe_units_inv, coefficient, y] using congrArg (fun r : ℂ ↦ coefficient • r)
       (theta_sourceTerm_varrho_ratMap D T x y kills f), .inl (by
@@ -225,11 +228,11 @@ include hi
 U(W) is the sum, over rational x with xᴴJx = β, of the integrals of the x-term times y. -/
 lemma centreCoeff_integral_eq_tsum β (hy : Continuous y := by fun_prop) :
   D.centreCoeff (H.j • β) (∫ h, pairTheta W V a b f ⟨·, h⟩ * y h ∂V.quotMeasure) g = ∑' x :
-  {x | xᴴ * V.J * x = β}, ∫ h, (delta% D.thetaTerm V a b f g x.1 h) * y h ∂V.quotMeasure := by
+  {x | xᴴ * V.J * x = β}, ∫ h, (delta% D.thetaTerm V a b f g x.val h) * y h ∂V.quotMeasure := by
   rw [isDualFamily_ratMatrices.tsum_coeff_eq_quotMean (fun x ↦ -H.j • (xᴴ * V.J * x) + H.j • β)
     (by simp [neg_add_eq_zero]) (hasSum_integral_of_lintegral hi).summable]
   simp_rw [centreCoeff, pairTheta, ← (D.hasSum_theta_sourceTerm ..).tsum_eq, ← tsum_mul_right,
-    ← integral_const_mul, ← tsum_mul_left, isDualFamily_ratMatrices.2]
+    ← integral_const_mul, ← tsum_mul_left, isDualFamily_ratMatrices.add_left]
   congr with z; rw [(hasSum_integral_of_lintegral (by
     simp_all [← ofReal_norm])).tsum_eq]; congr! 4 with _ h
   erw [← one_mul h, ← Prod.mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt,
@@ -243,7 +246,7 @@ coefficient at jβ and g of y's lift.
 
 Known result: Fourier coefficients of theta lifts as periods over stabilisers. -/
 lemma centreCoeff_eq_integral_stabilizer {x₀} (h₀ : IsUnit (x₀ᴴ * V.J * x₀)) {S : Subgroup _} (hS :
-  ∀ k, k ∈ S ↔ ∃ γ, γ.1.1 * x₀ = x₀ ∧ V.ratEmbed γ = k) (hy : Continuous y := by fun_prop)
+  ∀ k, k ∈ S ↔ ∃ γ, γ.val.val * x₀ = x₀ ∧ V.ratEmbed γ = k) (hy : Continuous y := by fun_prop)
   (hΓ : V.Γ.FixesLeft y := by simp) : let F h := D.thetaTerm V a b f g x₀ h * y h
   S.FixesLeft F ∧ Integrable F S.qms ∧ D.centreCoeff (H.j • (x₀ᴴ * V.J * x₀))
         (∫ h, pairTheta W V a b f ⟨·, h⟩ * y h ∂V.quotMeasure) g = ∫ h, F h ∂S.qms :=

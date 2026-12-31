@@ -332,7 +332,7 @@ theorem memLp_cubeFaceReflectionBlockSet_cubeDirichletOddReflectionVectorField
     MeasureTheory.MemLp
       (fun x => HilbertVec.ofVec (cubeDirichletOddReflectionVectorField Q G x))
       p.exponent (MeasureTheory.volume.restrict (cubeFaceReflectionBlockSet Q)) := by
-  rw [MeasureTheory.memLp_iff,
+  rw [MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne',
     eLpNorm_cubeFaceReflectionBlockSet_cubeDirichletOddReflectionVectorField Q G p]
   refine ENNReal.mul_lt_top ?_ hG.eLpNorm_lt_top
   exact ENNReal.rpow_lt_top_of_nonneg

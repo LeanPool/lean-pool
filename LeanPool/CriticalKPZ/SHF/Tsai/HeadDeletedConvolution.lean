@@ -57,8 +57,8 @@ private theorem collisionKernel_nonneg_of_pos {n : ℕ} (α : CollisionPair n) (
   (collisionKernel_pos α θ ht z z').le
 
 private theorem headFactorReindex {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ r v q : ℝ)
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ r v q : ℝ)
     (hr : 0 < r) (hv : 0 < v) (hq : 0 < q)
     (x : Configuration 4) (w : FusedConfiguration β)
     (z z' : FusedConfiguration α) :
@@ -290,7 +290,7 @@ theorem headKernel_eq_lintegral_headSpatialSlice (θ s : ℝ) (α β : Collision
 
 /-- The reduced three-particle block obtained after deleting one free label. -/
 noncomputable def deletedHeadSpatialSlice {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
     (θ r v q : ℝ) (x : Configuration 4) (w : FusedConfiguration β) : ℝ≥0∞ :=
     let γ := omittedCollisionPair i α hi₁ hi₂
     let x' := omittedFullPart i x
@@ -305,8 +305,8 @@ coordinates collapses the heat strands on a label outside `α` to the single
 total-time heat kernel. The remaining integral is the literal three-particle
 incoming/collision/free block. -/
 theorem lintegral_headSpatial_deleted_eq {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ r v q : ℝ)
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ r v q : ℝ)
     (hr : 0 < r) (hv : 0 < v) (hq : 0 < q)
     (x : Configuration 4) (w : FusedConfiguration β) :
     @headSpatialSlice α β θ r v q x w =
@@ -367,8 +367,8 @@ theorem lintegral_headSpatial_deleted_eq {α β : CollisionPair 4}
 /-- The literal head is a time-simplex integral of the total-time deleted
 coordinate heat strand times the reduced three-particle block. -/
 theorem headKernel_eq_lintegral_deletedSpatial {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ s : ℝ)
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ s : ℝ)
     (x : Configuration 4) (w : FusedConfiguration β) :
     headKernel θ α β s x w =
       ∫⁻ r in Set.Ioo 0 s, ∫⁻ u in Set.Ioo r s,

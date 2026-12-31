@@ -93,10 +93,11 @@ theorem wellBehaved_S3 (hS : IsSurface S) {K : Drawing S} (hF : IsFeature χ.Φ 
       → Nonempty (Shat₁ ≃ₜ Shat))
     (hc : numCuffs (connectedComponent y) < numCuffs S) (hO : IsOrientableSurface
       (connectedComponent y) → IsOrientableSurface S) :
-    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X ∧ X.P ∈ 𝒮}
+    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X ∧
+        X.P ∈ 𝒮}
       := by
   have : Nonempty (connectedComponent y) := ⟨⟨y, mem_connectedComponent⟩⟩
-  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.1) hF l m a₀
+  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.val) hF l m a₀
     (fun a b hab hoff ↦ Subtype.ext (hψ.2.2.1 hoff (fun h ↦ hoff (hab ▸ h)) hab))
     (fun X hX ↦ frameData_of_cut hS X.P.fits hX.inter hlines hY hψ hsheet y)
   intro seq hq h flip hflip

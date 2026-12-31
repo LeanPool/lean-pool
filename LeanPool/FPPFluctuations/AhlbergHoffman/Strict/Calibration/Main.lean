@@ -43,7 +43,7 @@ theorem exists_calibration_of_moment {P : Measure Config} [IsProbabilityMeasure 
     {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hPF : IsIIDWeights P F)
     (p : ℝ) (hp : 1 < p) (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
     {μ : PlaneNorm} (hμ : IsShapeNorm P μ)
-    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.1 x) :
+    (h : Plane →L[ℝ] ℝ) (hdom : ∀ x, h x ≤ μ.val x) :
     ∃ B : Config → (ℤ × ℤ) → (ℤ × ℤ) → ℝ, IsCalibration P h B :=
   exists_calibration hPF (minEdge_sq_integral_lt_top hPF p hp hMoment) hμ h hdom
 

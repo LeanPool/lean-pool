@@ -43,7 +43,7 @@ theorem amnrExtendCurve_eq_of_mem {a b : ℝ} (hab : a ≤ b) (u : C(Icc a b, E)
 def amnrCurvePrimitive {a b : ℝ} (hab : a ≤ b) (s : ℝ) (u : C(Icc a b, E)) : C(Icc a b, E) :=
   ⟨fun t => ∫ r in s..(t : ℝ), amnrExtendCurve hab u r,
     (intervalIntegral.differentiable_integral_of_continuous
-      (amnrExtendCurve_continuous hab u)).continuous.comp continuous_subtype_val⟩
+      (amnrExtendCurve_continuous hab u)).continuous.comp continuous_subtypeVal⟩
 
 /-- The true compact-time integral has the interval-length operator cost. -/
 theorem amnrCurvePrimitive_norm_le {a b s : ℝ} (hab : a ≤ b) (hs : s ∈ Icc a b)

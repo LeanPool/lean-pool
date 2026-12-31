@@ -19,7 +19,7 @@ import Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure
 
 In the paper: for an energy measure `λ` and a load `ℒ ∈ V'`, an energy solution
 satisfies (energy-sol), "with `Tr U = g` in the Dirichlet problem. In the Neumann problem this
-requires the balance condition `λ(Ω̄) + ℒ(1) = 0`, and the energy solution is then unique up to
+requires the balance condition `λ(Ω‾) + ℒ(1) = 0`, and the energy solution is then unique up to
 additive constants, while it is unique in the Dirichlet problem, see Lemma `energylem`." The proof
 applies `energylem` to `F(φ) = ⟨λ, φ⟩ + ℒ(φ)`.
 
@@ -66,7 +66,7 @@ private theorem energy_pairing_one {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n
   simp
 
 /-- `energy-sol#well-posedness`: unique Dirichlet energy solutions with
-prescribed trace; Neumann energy solutions exist iff `λ(Ω̄) + ℒ(1) = 0`, and then exactly one has
+prescribed trace; Neumann energy solutions exist iff `λ(Ω‾) + ℒ(1) = 0`, and then exactly one has
 zero mean and all are its translates. -/
 theorem energy_sol.well_posedness {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))

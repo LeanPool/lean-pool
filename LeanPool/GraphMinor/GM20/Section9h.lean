@@ -172,7 +172,7 @@ include hR hnode H in
 theorem claim_8 {n a b : X.S} (hn : n ∈ A.Γ.N) (ha : a ∈ ζn n) (hb : b ∈ ζn n) :
     sameComponent R (A'.h.node a) (A'.h.node b) := by
   have key : ∀ w : ζn n, (A'.Γ.sk.induce (ζn n)).Reachable ⟨a, ha⟩ w →
-      sameComponent R (A'.h.node a) (A'.h.node w.1) := by
+      sameComponent R (A'.h.node a) (A'.h.node w.val) := by
     intro w hw
     rw [SimpleGraph.reachable_iff_reflTransGen] at hw
     induction hw with
@@ -182,7 +182,7 @@ theorem claim_8 {n a b : X.S} (hn : n ∈ A.Γ.N) (ha : a ∈ ζn n) (hb : b ∈
         exact A'.h.node_mem _ (H.infl.node_subset _ hn ha)
       exact sameComponent_iff.mpr ⟨hV, hV, SimpleGraph.Reachable.refl _⟩
     | @tail z w _ hzw ih =>
-      exact ih.trans (sameComponent_of_adj (hnode n hn _ z.2 _ w.2 hzw))
+      exact ih.trans (sameComponent_of_adj (hnode n hn _ z.property _ w.property hzw))
   exact key ⟨b, hb⟩ (H.infl.node_connected n hn _ _)
 
 include hR hnode hterm H in

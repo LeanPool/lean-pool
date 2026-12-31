@@ -174,13 +174,13 @@ theorem continuous_testHat (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCom
     (fun p => Eventually.of_forall fun y => ?_) hb (Eventually.of_forall fun y => ?_)
   · refine Continuous.aestronglyMeasurable ?_
     simp only [Circle.smul_def]
-    refine (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    refine (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_inner.comp (continuous_id.prodMk continuous_const)).neg)).smul ?_
     exact hcf.comp (continuous_id.prodMk continuous_const)
   · rw [Circle.norm_smul]
     exact hbd p.2 y
   · simp only [Circle.smul_def]
-    refine (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    refine (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_inner.comp (continuous_const.prodMk continuous_fst)).neg)).smul ?_
     exact hcf.comp (continuous_const.prodMk continuous_snd)
 
@@ -198,7 +198,7 @@ theorem hasDerivAt_testHat (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCom
     intro g hg s
     refine Continuous.aestronglyMeasurable ?_
     simp only [Circle.smul_def]
-    refine (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    refine (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_inner.comp (continuous_id.prodMk continuous_const)).neg)).smul ?_
     exact coordComplexify.continuous.comp (hg.comp
       ((PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).continuous.prodMk continuous_const))
@@ -261,13 +261,13 @@ theorem integrable_testHat_sq (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : Has
   refine integrable_sq_jointRep_prod (testHat φ) (continuous_testHat hφ hφc).stronglyMeasurable
     (fun t => (𝓕 (S t)).toLp 2) (fun s _ => ?_) (fun _ => ∫ y, b y ^ 2)
     (integrableOn_const (by simp)) (fun s _ => ?_)
-  · filter_upwards [(𝓕 (S s)).coeFn_toLp 2 (volume : Measure L2Vec3)] with ξ hξ
+  · filter_upwards [(𝓕 (S s)).coeFn_toLp (p := 2) (by norm_num) volume] with ξ hξ
     rw [hξ]
     rfl
   · rw [SchwartzMap.norm_fourier_toL2_eq, ← integral_norm_sq_eq_norm_sq_Lp]
     have hae : (fun y => ‖((S s).toLp 2 : L2Vec3 → ComplexVec3) y‖ ^ 2) =ᵐ[volume]
         fun y => ‖testField (fun x => φ (x, s)) y‖ ^ 2 := by
-      filter_upwards [(S s).coeFn_toLp 2 (volume : Measure L2Vec3)] with y hy
+      filter_upwards [(S s).coeFn_toLp (p := 2) (by norm_num) volume] with y hy
       rw [hy]
       rfl
     rw [integral_congr_ae hae]

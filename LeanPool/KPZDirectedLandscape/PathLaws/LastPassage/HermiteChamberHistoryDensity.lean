@@ -29,27 +29,27 @@ unit-variance Hermite kernel density, by `brownianChamberEntranceHistoryLaw_one`
 theorem brownianChamberEntranceHistoryLaw_one_normalized (n : ℕ) (t : ℕ → ℝ≥0)
     (ht : 0 < t 0) :
     (brownianChamberEntranceHistoryLaw n t 1).map
-      (fun Y i => (Y 0).1 i / Real.sqrt (t 0 : ℝ)) =
+      (fun Y i => (Y 0).val i / Real.sqrt (t 0 : ℝ)) =
       ((volume : Measure (Fin n → ℝ)).withDensity (fun y =>
         ENNReal.ofReal ((Matrix.of fun i j => hermiteKernel n (y i) (y j)).det))).restrict
           {y | StrictMono y} := by
   let a : ℝ := Real.sqrt (t 0 : ℝ)
   have ha : 0 < a := Real.sqrt_pos.mpr (show (0 : ℝ) < t 0 from ht)
   let f : BrownianChamber n → BrownianChamber n := fun x =>
-    ⟨fun i => a * x.1 i, fun _ _ hij => mul_lt_mul_of_pos_left (x.2 hij) ha⟩
+    ⟨fun i => a * x.val i, fun _ _ hij => mul_lt_mul_of_pos_left (x.property hij) ha⟩
   let g : (Fin 1 → BrownianChamber n) → Fin n → ℝ :=
-    fun Y i => (Y 0).1 i / a
+    fun Y i => (Y 0).val i / a
   let h : BrownianChamber n → Fin 1 → BrownianChamber n := fun x _ => x
   have hf : Measurable f := by
     apply Measurable.subtype_mk
     exact Measurable.of_eval (fun i => measurable_const.mul
-      ((measurable_pi_apply i).comp measurable_subtype_coe))
+      ((measurable_pi_apply i).comp measurable_subtypeVal))
   have hg : Measurable g := by
     dsimp only [g]
     apply Measurable.of_eval
     intro i
-    have he : Measurable (fun Y : Fin 1 → BrownianChamber n => (Y 0).1 i) :=
-      (measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply 0))
+    have he : Measurable (fun Y : Fin 1 → BrownianChamber n => (Y 0).val i) :=
+      (measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply 0))
     exact he.div measurable_const
   have hh : Measurable h := Measurable.of_eval (fun _ => measurable_id)
   -- Represent the entrance law at time t as the scaled unit-time law.
@@ -62,7 +62,7 @@ theorem brownianChamberEntranceHistoryLaw_one_normalized (n : ℕ) (t : ℕ → 
   have hc : (g ∘ h) ∘ f = Subtype.val := by
     funext x i
     simp only [Function.comp_apply, g, h, f]
-    exact mul_div_cancel_left₀ (x.1 i) (ne_of_gt ha)
+    exact mul_div_cancel_left₀ (x.val i) (ne_of_gt ha)
   rw [hc, brownianChamberEntranceMeasure_map_hermiteKernel]
 
 /-- Brownian transition normalization under division by the later square-root
@@ -175,7 +175,7 @@ theorem brownianChamberEntranceHistoryLaw_block_scaled_density (n k : ℕ)
     (hs : StrictMono (fun i : Fin (k + 1) => t i))
     (a : Fin (k + 1) → ℝ) (ha : ∀ j, 0 < a j) :
     (brownianChamberEntranceHistoryLaw n t (k + 1)).map
-      (fun Y j i => a j * (Y j).1 i) =
+      (fun Y j i => a j * (Y j).val i) =
     (volume.restrict {z : Fin (k + 1) → Fin n → ℝ | ∀ j, StrictMono (z j)}).withDensity
       (fun z => (∏ j, ENNReal.ofReal ((a j ^ n)⁻¹)) * ENNReal.ofReal
         (((∏ i : Fin n, gaussianPDFReal 0 (t 0) (z 0 i / a 0)) *
@@ -233,13 +233,13 @@ theorem brownianChamberEntranceHistoryLaw_block_scaled_density (n k : ℕ)
         (measurable_pi_apply l.succ))
     exact (hk.mul (hV.measurable.comp (measurable_pi_apply l.succ))).div
       (hV.measurable.comp (measurable_pi_apply l.castSucc))
-  have hc : Measurable (fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).1) :=
-    Measurable.of_eval fun j => measurable_subtype_coe.comp (measurable_pi_apply j)
+  have hc : Measurable (fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).val) :=
+    Measurable.of_eval fun j => measurable_subtypeVal.comp (measurable_pi_apply j)
   have hf : Measurable (fun x : Fin (k + 1) → Fin n → ℝ => fun j i => a j * x j i) := by
     fun_prop
   -- Push the actual ambient history density through the block map.
   change Measure.map ((fun x : Fin (k + 1) → Fin n → ℝ => fun j i => a j * x j i) ∘
-    (fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).1)) _ = _
+    (fun Y : Fin (k + 1) → BrownianChamber n => fun j => (Y j).val)) _ = _
   rw [← Measure.map_map hf hc, brownianChamberEntranceHistoryLaw_ambient_density n k t ht hs]
   change Measure.map (fun x : Fin (k + 1) → Fin n → ℝ => fun j i => a j * x j i)
     ((volume.restrict {x | ∀ j, StrictMono (x j)}).withDensity
@@ -292,7 +292,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_density (n k : ℕ)
     (t : ℕ → ℝ≥0) (ht : 0 < t 0)
     (hs : StrictMono (fun i : Fin (k + 1) => t i)) :
     (brownianChamberEntranceHistoryLaw n t (k + 1)).map
-      (fun Y (j : Fin (k + 1)) i => (Y j).1 i / Real.sqrt (t j : ℝ)) =
+      (fun Y (j : Fin (k + 1)) i => (Y j).val i / Real.sqrt (t j : ℝ)) =
     (volume.restrict {z : Fin (k + 1) → Fin n → ℝ | ∀ j, StrictMono (z j)}).withDensity
       (fun z => ENNReal.ofReal
         ((Matrix.of fun i j => hermiteKernel n (z 0 i) (z 0 j)).det *
@@ -314,9 +314,9 @@ theorem brownianChamberEntranceHistoryLaw_hermite_density (n k : ℕ)
   have h := brownianChamberEntranceHistoryLaw_block_scaled_density n k t ht hs a
     (fun j => inv_pos.mpr (hp j))
   have hmap : (fun Y : Fin (k + 1) → BrownianChamber n => fun j i =>
-      a j * (Y j).1 i) =
+      a j * (Y j).val i) =
       (fun (Y : Fin (k + 1) → BrownianChamber n) (j : Fin (k + 1)) i =>
-        (Y j).1 i / Real.sqrt (t j : ℝ)) := by
+        (Y j).val i / Real.sqrt (t j : ℝ)) := by
     funext Y j i
     simp only [a, s, div_eq_mul_inv, mul_comm]
   rw [hmap] at h
@@ -397,7 +397,7 @@ theorem brownian_normalized_correlation_clock {a b : ℝ≥0}
 history, by `brownianChamberEntranceHistoryLaw_ambient_empty`. -/
 theorem brownianChamberEntranceHistoryLaw_normalized_empty (n : ℕ) (t : ℕ → ℝ≥0) :
     (brownianChamberEntranceHistoryLaw n t 0).map
-      (fun Y (j : Fin 0) i => (Y j).1 i / Real.sqrt (t j : ℝ)) =
+      (fun Y (j : Fin 0) i => (Y j).val i / Real.sqrt (t j : ℝ)) =
         Measure.dirac (Fin.elim0 : Fin 0 → Fin n → ℝ) := by
   -- There are no coordinates to scale.
   rw [brownianChamberEntranceHistoryLaw, Measure.map_dirac]

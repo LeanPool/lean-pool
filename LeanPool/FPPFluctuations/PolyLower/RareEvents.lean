@@ -71,7 +71,7 @@ theorem measure_crowded_cover_le {Ω ι χ : Type*} [MeasurableSpace Ω] [Fintyp
       calc
         _ ≤ ∏ _ ∈ t, p := Finset.prod_le_prod fun i hi => hProb i (Finset.mem_powerset.mp hsub hi)
         _ = p ^ t.card := Finset.prod_const _
-        _ ≤ p ^ k := pow_le_pow_right_of_le_one' hp hsize
+        _ ≤ p ^ k := pow_le_pow_right_of_le_one hp hsize
     _ ≤ _ := by
       rw [Finset.sum_const, nsmul_eq_mul, ← Nat.cast_ofNat (R := ℝ≥0∞) (n := 2), ← Nat.cast_pow]
       refine mul_le_mul' ?_ le_rfl

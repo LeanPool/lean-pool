@@ -423,7 +423,7 @@ theorem walkWinding_symExt_of_mem {D₀ : Finset (LatticeModels.Site 2)} {ω₀ 
       omega
     · -- a reflected edge lies in the columns `≥ j + 1`
       induction e₀ using Sym2.ind with
-      | h x y =>
+      | mk x y =>
         have hx := mem_rectangle_iff.1 (h.subset x (π.fst_mem_support_of_mem_edges he₀))
         have := hsep (reflX (2 * j + 1) x)
           (by rw [heq, Sym2.map_mk]; exact Sym2.mem_mk_left _ _)

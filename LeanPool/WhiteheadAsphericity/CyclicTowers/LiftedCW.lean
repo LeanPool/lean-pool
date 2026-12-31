@@ -101,7 +101,7 @@ namespace EilenbergGanea.CWCover
 abbrev Disk (n : ℕ) := closedBall (0 : Fin n → ℝ) 1
 
 /-- The origin of the characteristic disk. -/
-def diskCenter (n : ℕ) : Disk n := ⟨0,by simp⟩
+def diskCenter (n : ℕ) : Disk n := ⟨0,mem_closedBall_self zero_le_one⟩
 
 instance diskContractible (n : ℕ) : ContractibleSpace (Disk n) :=
   contractibleSpace_closedBall (by norm_num)

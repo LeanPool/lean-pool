@@ -478,7 +478,7 @@ theorem isTwoTermBigOWith_Xcal (M : ABKModel d) (s : {s : ℝ // 0 < s}) (j : �
         (annulusPenalty d 1 (i + 1) * (2 * A1 ^ 2)))
       (gammaTriangleConst (1 / 4) * ∑' i : ℕ, weightThird ((s : ℝ) / 4) (i + 1) *
         (annulusPenalty d (1 / 4) (i + 1) * (2 * A2 ^ 2))) := by
-  have hs4 : (0 : ℝ) < (s : ℝ) / 4 := by have := s.2; linarith only [this]
+  have hs4 : (0 : ℝ) < (s : ℝ) / 4 := by have := s.property; linarith only [this]
   have hpen1pos : ∀ i : ℕ, (0 : ℝ) < annulusPenalty d 1 (i + 1) * (2 * A1 ^ 2) := by
     intro i
     have h1 := one_le_annulusPenalty d (by norm_num : (0 : ℝ) < 1) (i + 1)

@@ -173,7 +173,7 @@ lemma fn_line (h e : Tan U) (l : ℂ) {w : ℂ} (hw : w ∈ closure U) :
     fn (h + l • e) w = fn h w + l * (fn e w - w ^ 2) :=
   by
   rw [fn_of _ hw, fn_of _ hw, fn_of _ hw]
-  change h.1 ⟨w, hw⟩ + l * e.1 ⟨w, hw⟩ + w ^ 2 = _
+  change h.val ⟨w, hw⟩ + l * e.val ⟨w, hw⟩ + w ^ 2 = _
   ring
 
 /-- one quotient -/

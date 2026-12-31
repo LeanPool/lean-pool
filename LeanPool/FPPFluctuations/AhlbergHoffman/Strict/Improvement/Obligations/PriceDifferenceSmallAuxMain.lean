@@ -52,8 +52,8 @@ def ExcSet (V : Finset (ℤ × ℤ)) (m : ℕ) (θ : ℝ) (bHi : ℝ≥0) : Set 
 /-- A near-minimizing admissible crossing exists. -/
 theorem exists_candidate (π : RoadPair P g n) (φ : ℝ) (j k : ℤ) {w : World π.U (Bool × ℤ)} {ℓ₀ : ℝ}
     (hlink : link π φ j k w = (ℓ₀ : EReal)) {ε : ℝ} (hε : 0 < ε) :
-    ∃ (x y : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 x)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 y)),
+    ∃ (x y : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 x)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 y)),
       IsAdmissibleCrossing g n φ j k γ ∧ linkCost π φ j k w x y γ < ℓ₀ + ε := by
   have h : link π φ j k w < ((ℓ₀ + ε : ℝ) : EReal) := by
     rw [hlink]; exact EReal.coe_lt_coe_iff.mpr (by linarith)
@@ -115,10 +115,11 @@ Prop}
     push Not at hlt'
     refine hexc ⟨a', (hV a').mpr (hsupp a' γ'.start_mem_support), b', γ', hpath, ?_, hlt'⟩
     exact Nat.ceil_le.mpr hlen
-  refine ⟨Finset.univ.filter (fun i : Fam V => bHi < w.1 i.1 ∧ i.1.1 ∈ γ'.edges), ?_, ?_⟩
+  refine ⟨Finset.univ.filter (fun i : Fam V => bHi < w.1 i.val ∧ i.val.val ∈ γ'.edges), ?_, ?_⟩
   · have h1 : θ * (c₀ * n) ≤ θ * (γ'.length : ℝ) := mul_le_mul_of_nonneg_left hlen hθ.le
     have h2 : ((γ'.darts.filter fun d => bHi < w.1 ⟨d.edge, d.edge_mem⟩).length : ℝ) ≤
-        ((Finset.univ.filter (fun i : Fam V => bHi < w.1 i.1 ∧ i.1.1 ∈ γ'.edges)).card : ℝ) := by
+        ((Finset.univ.filter (fun i : Fam V => bHi < w.1 i.val ∧
+            i.val.val ∈ γ'.edges)).card : ℝ) := by
       exact_mod_cast hcount
     calc θ * c₀ * n = θ * (c₀ * n) := by ring
       _ ≤ _ := by linarith
@@ -187,7 +188,7 @@ P g n)
   have hE : Geom g n φ j (Set.range (Subtype.val : Fam V → Edge)) :=
     geom_of_region g n φ j hR hex hKs (fun e he v hv => by
       obtain ⟨i, rfl⟩ := he
-      exact (hV v).mp (mem_edgeFinset.mp i.2 v hv))
+      exact (hV v).mp (mem_edgeFinset.mp i.property v hv))
   have hroadA := ae_roadOK F hPF π (Set.range (Subtype.val : Fam V → Edge)) _ hE.disjA htrA
   have hroadB := ae_roadOK F hPF π (Set.range (Subtype.val : Fam V → Edge)) _ hE.disjB htrB
   have hgood : ∀ᵐ w ∂(worldLaw P π.U (Bool × ℤ)), Good π φ j (Set.range (Subtype.val : Fam V →

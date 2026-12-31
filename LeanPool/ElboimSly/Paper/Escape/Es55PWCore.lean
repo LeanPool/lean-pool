@@ -40,9 +40,9 @@ variable {k : ℕ} {β : ℝ} [Fact (0 < β)]
 /-- The event `E₅₆` on `[0, t_*]` for the walk `Ptilde` (real-time form). -/
 structure PWPath (β : ℝ) (j : ℕ) (u : EscV k) (v w : EscV k) (tstar : ℝ)
     (Pt : CycPath (k + 2)) : Prop where
-  mem : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar → Pt.1.fn s ∈ escBlockMinus j u
-  ne_v : ∀ s : ℝ≥0, β ≤ (s : ℝ) → (s : ℝ) ≤ tstar → Pt.1.fn s ≠ v
-  ne_w : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar - β → Pt.1.fn s ≠ w
+  mem : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar → Pt.val.fn s ∈ escBlockMinus j u
+  ne_v : ∀ s : ℝ≥0, β ≤ (s : ℝ) → (s : ℝ) ≤ tstar → Pt.val.fn s ≠ v
+  ne_w : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar - β → Pt.val.fn s ≠ w
 
 /-- The geometry of the explored region `R` of the record at `S₃` as seen from `B⁻`:
 every point has an endpoint outside `B⁻`, and the only atoms of `ν` in `R` on an edge through a
@@ -51,22 +51,22 @@ structure PWReg (j : ℕ) (u : EscV k) (ν : Measure (CycS ℕ (k + 2) β)) (R :
     (v w : EscV k) (ξ : ℝ) (c : AddCircle β) : Prop where
   out : ∀ x ∈ R, ∃ q, Edge.Mem q x.2.1 ∧ q ∉ escBlockMinus j u
   atoms : ∀ x ∈ R, 1 ≤ ν {x} → ∀ z ∈ escBlockMinus j u, Edge.Mem z x.2.1 →
-    (z = v ∧ x.2.2 = ((ξ : ℝ) : AddCircle β) ∧ ∃ a, a ∉ escBlock j u ∧ x.2.1.1 = s(a, v)) ∨
+    (z = v ∧ x.2.2 = ((ξ : ℝ) : AddCircle β) ∧ ∃ a, a ∉ escBlock j u ∧ x.2.1.val = s(a, v)) ∨
     (z = w ∧ x.2.2 = c)
 
 theorem pw_left_mem {Pt : CycPath (k + 2)} {S : Set (EscV k)} {tstar : ℝ}
-    (hS : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar → Pt.1.fn s ∈ S) {r : ℝ≥0} (hr : 0 < r)
-    (hrt : (r : ℝ) ≤ tstar) : Pt.1.left r ∈ S := by
+    (hS : ∀ s : ℝ≥0, (s : ℝ) ≤ tstar → Pt.val.fn s ∈ S) {r : ℝ≥0} (hr : 0 < r)
+    (hrt : (r : ℝ) ≤ tstar) : Pt.val.left r ∈ S := by
   have : (𝓝[<] r).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, hr⟩
-  obtain ⟨s, hs, hsr⟩ := ((Pt.1.eventually_left hr).and (self_mem_nhdsWithin (a := r)
+  obtain ⟨s, hs, hsr⟩ := ((Pt.val.eventually_left hr).and (self_mem_nhdsWithin (a := r)
     (s := Iio r))).exists
   rw [← hs]
   exact hS s (le_trans (by exact_mod_cast le_of_lt hsr) hrt)
 
 theorem pw_left_eq_fn {Pt : CycPath (k + 2)} {r : ℝ≥0} (hr : 0 < r) :
-    ∃ s : ℝ≥0, s < r ∧ Pt.1.fn s = Pt.1.left r := by
+    ∃ s : ℝ≥0, s < r ∧ Pt.val.fn s = Pt.val.left r := by
   have : (𝓝[<] r).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, hr⟩
-  obtain ⟨s, hs, hsr⟩ := ((Pt.1.eventually_left hr).and (self_mem_nhdsWithin (a := r)
+  obtain ⟨s, hs, hsr⟩ := ((Pt.val.eventually_left hr).and (self_mem_nhdsWithin (a := r)
     (s := Iio r))).exists
   exact ⟨s, hsr, hs⟩
 
@@ -98,7 +98,7 @@ theorem pw_mem_region_cut {d : ℕ} (δ : CycData ℕ d) (p : CycPath d) (ℓ : 
     (x : CycS ℕ d β) :
     x ∈ CycEntry.region β ((δ, p.cut ℓ) : CycEntry ℕ d) ↔
       ∃ r : ℝ≥0, 0 < r ∧ (r : ℝ≥0∞) ≤ ℓ ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r ∧
-        Edge.Mem (p.1.left r) x.2.1 := by
+        Edge.Mem (p.val.left r) x.2.1 := by
   constructor
   · rintro ⟨r, hr, hl, h1, h2, h3⟩
     have hl' : (r : ℝ≥0∞) ≤ ℓ := by

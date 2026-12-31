@@ -42,9 +42,9 @@ the face poset of a polytope of vector-span dimension `2`. -/
 private theorem exists_polygon_model {X : Set E} (hX : PolytopeSet X) {d : ℕ}
     (hd : finrank ℝ (vectorSpan ℝ X) = d) {C : Face X} (hC : C.rank + 2 = d) :
     ∃ Y : Set E, PolytopeSet Y ∧ finrank ℝ (vectorSpan ℝ Y) = 2 ∧
-      ∃ Ψ : {H : Face X // C ≤ H} ≃o Face Y, ∀ H, (Ψ H).rank + C.rank = H.1.rank := by
+      ∃ Ψ : {H : Face X // C ≤ H} ≃o Face Y, ∀ H, (Ψ H).rank + C.rank = H.val.rank := by
   have hXne : X.Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     rintro rfl
     rw [vectorSpan_empty, finrank_bot] at hd
     omega
@@ -55,23 +55,23 @@ private theorem exists_polygon_model {X : Set E} (hX : PolytopeSet X) {d : ℕ}
   have hCT : C ≤ T := C.isFaceOf.isExtreme.subset
   obtain ⟨Y, hY, Ψ, hΨ⟩ := hX.exists_orderIso_Icc hCT
   let Ψ' : {H : Face X // C ≤ H} ≃o Face Y :=
-    { toFun := fun H ↦ Ψ ⟨H.1, H.2, H.1.isFaceOf.isExtreme.subset⟩
-      invFun := fun K ↦ ⟨(Ψ.symm K).1, (Ψ.symm K).2.1⟩
+    { toFun := fun H ↦ Ψ ⟨H.val, H.property, H.val.isFaceOf.isExtreme.subset⟩
+      invFun := fun K ↦ ⟨(Ψ.symm K).val, (Ψ.symm K).property.1⟩
       left_inv := fun H ↦ by simp
       right_inv := fun K ↦ Ψ.apply_symm_apply K
       map_rel_iff' := Ψ.le_iff_le }
-  have hrk : ∀ H, (Ψ' H).rank + C.rank = H.1.rank := fun H ↦ hΨ _
+  have hrk : ∀ H, (Ψ' H).rank + C.rank = H.val.rank := fun H ↦ hΨ _
   -- the top face of `Y` is the image of `X`, hence has rank `3`
   set TY : Face Y := ⟨Y, IsFaceOf.self hY.convex⟩
   have hTY : TY = Ψ' ⟨T, hCT⟩ :=
-    le_antisymm (Ψ.symm_apply_le.1 (Ψ.symm TY).2.2)
+    le_antisymm (Ψ.symm_apply_le.1 (Ψ.symm TY).property.2)
       (Ψ' ⟨T, hCT⟩).isFaceOf.isExtreme.subset
   have h3 : TY.rank = 3 := by
     have := hrk ⟨T, hCT⟩
     rw [← hTY] at this
     change TY.rank + C.rank = T.rank at this
     omega
-  have hYne : Y.Nonempty := nonempty_iff_ne_empty.2 fun h ↦ by
+  have hYne : Y.Nonempty := ne_empty_iff_nonempty.1 fun h ↦ by
     have := (Face.rank_eq_zero_iff TY).2 h
     omega
   refine ⟨Y, hY, ?_, Ψ', hrk⟩
@@ -193,48 +193,48 @@ theorem PolytopeSet.exists_polygonLink {X : Set E} (hX : PolytopeSet X) {d : ℕ
         Nat.card {H : Face X // C ≤ H ∧ H.rank = d} ∧
       ∃ e : ZMod (Nat.card {H : Face X // C ≤ H ∧ H.rank = d}) ≃
           {H : Face X // C ≤ H ∧ H.rank = d},
-        ∀ i, ∃ R : Face X, C ≤ R ∧ R.rank + 1 = d ∧ ((e i).1 : Set E) ∩ (e (i + 1)).1 = R := by
+        ∀ i, ∃ R : Face X, C ≤ R ∧ R.rank + 1 = d ∧ ((e i).val : Set E) ∩ (e (i + 1)).val = R := by
   obtain ⟨Y, hY, h2, Ψ, hΨ⟩ := exists_polygon_model hX hd hC
   obtain ⟨n, x, hinj, hrange, hedge⟩ := hY.exists_polygon_labelling h2
   have hcons : ∀ i : Fin (n + 3), IsEdge Y (x i) (x (i + 1)) :=
     fun i ↦ (hedge _ _).2 ⟨i, Or.inl ⟨rfl, rfl⟩⟩
   -- facets and ridges containing `C`, indexed by edges and vertices of the polygon
   let Φ : Fin (n + 3) → {H : Face X // C ≤ H ∧ H.rank = d} := fun i ↦
-    ⟨(Ψ.symm (polyEdge hcons i)).1, (Ψ.symm _).2, by
+    ⟨(Ψ.symm (polyEdge hcons i)).val, (Ψ.symm _).property, by
       have := hΨ (Ψ.symm (polyEdge hcons i))
       rw [Ψ.apply_symm_apply, rank_polyEdge hinj hcons] at this
       omega⟩
   let Θ : Fin (n + 3) → {R : Face X // C ≤ R ∧ R.rank + 1 = d} := fun k ↦
-    ⟨(Ψ.symm (polyVertex hrange k)).1, (Ψ.symm _).2, by
+    ⟨(Ψ.symm (polyVertex hrange k)).val, (Ψ.symm _).property, by
       have := hΨ (Ψ.symm (polyVertex hrange k))
       rw [Ψ.apply_symm_apply, rank_polyVertex hY hrange] at this
       omega⟩
   have hΦ : Function.Bijective Φ := by
     refine ⟨fun i j h ↦ polyEdge_injective hinj hrange hcons (Ψ.symm.injective ?_), fun H ↦ ?_⟩
-    · have h' : (Ψ.symm (polyEdge hcons i)).1 = (Ψ.symm (polyEdge hcons j)).1 :=
-        congrArg (fun H : {H : Face X // C ≤ H ∧ H.rank = d} ↦ H.1) h
+    · have h' : (Ψ.symm (polyEdge hcons i)).val = (Ψ.symm (polyEdge hcons j)).val :=
+        congrArg (fun H : {H : Face X // C ≤ H ∧ H.rank = d} ↦ H.val) h
       exact Subtype.ext h'
-    have hr : (Ψ ⟨H.1, H.2.1⟩).rank = 2 := by
-      have := hΨ ⟨H.1, H.2.1⟩
-      change _ + C.rank = H.1.rank at this
+    have hr : (Ψ ⟨H.val, H.property.1⟩).rank = 2 := by
+      have := hΨ ⟨H.val, H.property.1⟩
+      change _ + C.rank = H.val.rank at this
       omega
     obtain ⟨i, hi⟩ := exists_polyEdge_eq hY hedge hcons hr
     refine ⟨i, Subtype.ext ?_⟩
-    change (Ψ.symm (polyEdge hcons i)).1 = H.1
+    change (Ψ.symm (polyEdge hcons i)).val = H.val
     rw [hi]
     exact congrArg Subtype.val (Ψ.symm_apply_apply _)
   have hΘ : Function.Bijective Θ := by
     refine ⟨fun i j h ↦ polyVertex_injective hinj hrange (Ψ.symm.injective ?_), fun R ↦ ?_⟩
-    · have h' : (Ψ.symm (polyVertex hrange i)).1 = (Ψ.symm (polyVertex hrange j)).1 :=
-        congrArg (fun R : {R : Face X // C ≤ R ∧ R.rank + 1 = d} ↦ R.1) h
+    · have h' : (Ψ.symm (polyVertex hrange i)).val = (Ψ.symm (polyVertex hrange j)).val :=
+        congrArg (fun R : {R : Face X // C ≤ R ∧ R.rank + 1 = d} ↦ R.val) h
       exact Subtype.ext h'
-    have hr : (Ψ ⟨R.1, R.2.1⟩).rank = 1 := by
-      have := hΨ ⟨R.1, R.2.1⟩
-      change _ + C.rank = R.1.rank at this
+    have hr : (Ψ ⟨R.val, R.property.1⟩).rank = 1 := by
+      have := hΨ ⟨R.val, R.property.1⟩
+      change _ + C.rank = R.val.rank at this
       omega
     obtain ⟨k, hk⟩ := exists_polyVertex_eq hY hrange hr
     refine ⟨k, Subtype.ext ?_⟩
-    change (Ψ.symm (polyVertex hrange k)).1 = R.1
+    change (Ψ.symm (polyVertex hrange k)).val = R.val
     rw [hk]
     exact congrArg Subtype.val (Ψ.symm_apply_apply _)
   have hqF : Nat.card {H : Face X // C ≤ H ∧ H.rank = d} = n + 3 := by
@@ -243,18 +243,18 @@ theorem PolytopeSet.exists_polygonLink {X : Set E} (hX : PolytopeSet X) {d : ℕ
     rw [← Nat.card_congr (Equiv.ofBijective Θ hΘ), Nat.card_eq_fintype_card, Fintype.card_fin]
   -- consecutive facets meet in the ridge at the shared vertex
   have hmeet : ∀ j : Fin (n + 3), ∃ R : Face X, C ≤ R ∧ R.rank + 1 = d ∧
-      ((Φ j).1 : Set E) ∩ (Φ (j + 1)).1 = R := by
+      ((Φ j).val : Set E) ∩ (Φ (j + 1)).val = R := by
     intro j
-    refine ⟨(Θ (j + 1)).1, (Θ (j + 1)).2.1, (Θ (j + 1)).2.2, ?_⟩
-    have hle₁ : (Θ (j + 1)).1 ≤ (Φ j).1 :=
+    refine ⟨(Θ (j + 1)).val, (Θ (j + 1)).property.1, (Θ (j + 1)).property.2, ?_⟩
+    have hle₁ : (Θ (j + 1)).val ≤ (Φ j).val :=
       (Ψ.symm.le_iff_le (x := polyVertex hrange (j + 1)) (y := polyEdge hcons j)).2
         ((polyVertex_le_polyEdge_iff hinj hrange hcons j (j + 1)).2 (Or.inr rfl))
-    have hle₂ : (Θ (j + 1)).1 ≤ (Φ (j + 1)).1 :=
+    have hle₂ : (Θ (j + 1)).val ≤ (Φ (j + 1)).val :=
       (Ψ.symm.le_iff_le (x := polyVertex hrange (j + 1)) (y := polyEdge hcons (j + 1))).2
         ((polyVertex_le_polyEdge_iff hinj hrange hcons (j + 1) (j + 1)).2 (Or.inl rfl))
     exact Face.coe_inter_eq_of_rank_eq_add_one hX hle₁ hle₂
-      (by have := (Φ j).2.2; have := (Θ (j + 1)).2.2; omega)
-      (by have := (Φ (j + 1)).2.2; have := (Θ (j + 1)).2.2; omega)
+      (by have := (Φ j).property.2; have := (Θ (j + 1)).property.2; omega)
+      (by have := (Φ (j + 1)).property.2; have := (Θ (j + 1)).property.2; omega)
       (fun h ↦ fin_ne_add_one j (hΦ.1 (Subtype.ext h)))
   refine ⟨by omega, hqR.trans hqF.symm, ?_⟩
   rw [hqF]

@@ -47,9 +47,10 @@ lemma diameter_iterate (t) : iterateTuples n t (k := k) ∈ carrier (A := Tuple 
  induction t with
  | zero =>
    rw [iterateTuples, pow_zero]; apply basis_mem_support; intro i j
-   change dist (vertex i).1 (vertex j).1 ≤ _
-   exact le_trans (Metric.dist_le_diam_of_mem (bounded_simplexSet (Fin n)) (vertex i).2 (vertex
-     j).2) diam_simplexSet_le
+   change dist (vertex i).val (vertex j).val ≤ _
+   exact le_trans (Metric.dist_le_diam_of_mem (bounded_simplexSet (Fin n)) (vertex i).property
+       (vertex
+     j).property) diam_simplexSet_le
  | succ t ih =>
    rw [iterateTuples, pow_succ']
    apply maps_support _ (L := carrier (A := Tuple (Δ n)) {a | DiameterBound (meshRatio

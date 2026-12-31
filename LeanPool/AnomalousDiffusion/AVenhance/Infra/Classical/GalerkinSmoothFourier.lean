@@ -605,7 +605,7 @@ theorem classicalGalerkinSmoothLift_eq_continuousLimit
           simp [g, classicalGalerkinFourierSeriesTerm,
             AVenhance.Infra.Torus.torusCharacter, UnitAddTorus.mFourier]
     _ = (∑' k : Fin 2 → ℤ, g k)
-        (AVenhance.Infra.Torus.toUnitTorus 2 x) := ContinuousMap.tsum_apply hg _
+        (AVenhance.Infra.Torus.toUnitTorus 2 x) := (tsum_apply hg _).symm
     _ = _ := rfl
 
 theorem classicalGalerkinSmoothLift_periodic

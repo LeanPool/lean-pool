@@ -257,9 +257,9 @@ theorem sum_of_a_decomp_cutoff [NeZero d] {m : ℤ} {hn : ℕ → ℕ}
     (fun T => cellCutoffCoeffOn M L omega (T : KuhnCell d))
     (fun T => haS_cellCutoffCoeffOn M m L omega (T : KuhnCell d))
     p q F G (fun T => Fc (T : KuhnCell d)) (fun T => Gc (T : KuhnCell d))
-    hF hG (fun T => hFc (T : KuhnCell d) T.2) (fun T => hGc (T : KuhnCell d) T.2)
-    (fun T => hbadF (T : KuhnCell d) T.2) (fun T => hbadG (T : KuhnCell d) T.2)
-    (fun T => hoffF (T : KuhnCell d) T.2) (fun T => hoffG (T : KuhnCell d) T.2)
+    hF hG (fun T => hFc (T : KuhnCell d) T.property) (fun T => hGc (T : KuhnCell d) T.property)
+    (fun T => hbadF (T : KuhnCell d) T.property) (fun T => hbadG (T : KuhnCell d) T.property)
+    (fun T => hoffF (T : KuhnCell d) T.property) (fun T => hoffG (T : KuhnCell d) T.property)
   refine hmain.trans (le_of_eq ?_)
   rw [tsum_add]
   refine congrArg₂ (· + ·) (tsum_congr fun T => ?_) (tsum_congr fun T => ?_)

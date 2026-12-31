@@ -62,7 +62,7 @@ private def negFace (hc : CentralAt 0 X) (G : Face X) : Face X :=
 /-- The antipode of a facet, as a facet. -/
 private def negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     {G : Face X // G.rank = 5} :=
-  ⟨negFace hc G.1, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨negFace hc G.val, (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     (Quotient.mk (antipodalSetoid X 5) (negRk hc G)) = Quotient.mk _ G :=
@@ -167,9 +167,9 @@ theorem sixteen_le_polygonDefect_of_isPrismAdjacent (hX : PolytopeSet X) (hfull 
   have hcs := ncard_commonSquares_of_not_isPrismAdjacent hX hfull hc h5 h18 hπ hπ'' hne hnot
   obtain ⟨F, rfl⟩ := Quotient.exists_rep π'
   obtain ⟨R, ⟨G, hG⟩, hR, hRF, hR6, hRG, hGF, rfl⟩ :=
-    (isPrismAdjacent_mk_iff hX hfull hc h5 F.2 _).1 h
+    (isPrismAdjacent_mk_iff hX hfull hc h5 F.property _).1 h
   obtain ⟨R'', ⟨G'', hG''⟩, hR'', hR''F, hR''6, hR''G'', hG''F, rfl⟩ :=
-    (isPrismAdjacent_mk_iff hX hfull hc h5 F.2 _).1 h'
+    (isPrismAdjacent_mk_iff hX hfull hc h5 F.property _).1 h'
   have hFA := (isSourcePair_mk_iff F).1 hπ'
   have hGA := (isSourcePair_mk_iff ⟨G, hG⟩).1 hπ
   have hG''A := (isSourcePair_mk_iff ⟨G'', hG''⟩).1 hπ''
@@ -177,21 +177,22 @@ theorem sixteen_le_polygonDefect_of_isPrismAdjacent (hX : PolytopeSet X) (hfull 
   -- the two ridges differ, since the neighbour across a ridge is unique
   have hRR'' : R ≠ R'' := by
     rintro rfl
-    exact hGG'' ((existsUnique_ridge_neighbour hX hfull (by omega) (F := F.1) (R := R)
-      (F.2.trans h5.symm) (by rw [h5]; omega) hRF).unique ⟨hG.trans h5.symm, hRG, hGF⟩
+    exact hGG'' ((existsUnique_ridge_neighbour hX hfull (by omega) (F := F.val) (R := R)
+      (F.property.trans h5.symm) (by rw [h5]; omega) hRF).unique ⟨hG.trans h5.symm, hRG, hGF⟩
       ⟨hG''.trans h5.symm, hR''G'', hG''F⟩)
   -- the common square `C = R ∩ R''`
   obtain ⟨C, hC, hC4, hCRR, -⟩ :=
-    hX.exists_square_eq_inter_of_typeA F.2 hFA hR hR'' hRF hR''F hR6 hR''6 hRR''
+    hX.exists_square_eq_inter_of_typeA F.property hFA hR hR'' hRF hR''F hR6 hR''6 hRR''
   have hmemC : ∀ x ∈ (C : Set E), x ∈ (R : Set E) ∧ x ∈ (R'' : Set E) := fun x hx ↦ by
     rwa [hCRR] at hx
   -- five nontriangular squares at each end
-  have hN := five_le_natCard_nontriangular_of_path hX hfull hc h5 h18 F.2 hG hG'' hFA hGA hG''A
+  have hN := five_le_natCard_nontriangular_of_path hX hfull hc h5 h18 F.property hG hG'' hFA hGA
+      hG''A
     hGF (Ne.symm hGG'')
     (fun R₁ hR₁ hR₁6 ↦ ⟨fun e ↦ hnot ⟨hne, ⟨G, hG⟩, ⟨G'', hG''⟩, rfl, rfl, R₁, hR₁, hR₁6, e⟩,
       fun e ↦ hnot ⟨hne, ⟨G, hG⟩, negRk hc ⟨G'', hG''⟩, rfl, mk_negRk hc _, R₁, hR₁, hR₁6, e⟩⟩)
     hR hRF hRG hR6 hC hC4 (fun x hx ↦ (hmemC x hx).1) (fun x hx ↦ hR''G'' (hmemC x hx).2)
-  have hN'' := five_le_natCard_nontriangular_of_path hX hfull hc h5 h18 F.2 hG'' hG hFA hG''A
+  have hN'' := five_le_natCard_nontriangular_of_path hX hfull hc h5 h18 F.property hG'' hG hFA hG''A
     hGA hG''F hGG''
     (fun R₁ hR₁ hR₁6 ↦
       ⟨fun e ↦ hnot (IsPrismAdjacent.symm ⟨hne.symm, ⟨G'', hG''⟩, ⟨G, hG⟩, rfl, rfl, R₁, hR₁,

@@ -63,7 +63,7 @@ theorem alt_le_iff (P : Subgroup (Perm Γ)) :
     rw [Nat.card_eq_fintype_card] at hA
     refine ⟨fun x y => ?_⟩
     obtain ⟨a, ha⟩ := hA.exists_smul_eq x y
-    exact ⟨⟨a, h a.2⟩, ha⟩
+    exact ⟨⟨a, h a.property⟩, ha⟩
   · intro h
     apply IsMultiplyPretransitive.alternatingGroup_le
     rwa [Nat.card_eq_fintype_card]
@@ -75,7 +75,7 @@ theorem exists_smul_eq_of_alt_le {P : Subgroup (Perm Γ)} (hP : alternatingGroup
   have hA := Set.powersetCard.isPretransitive_alternatingGroup (α := Γ) (n := T.card)
     (by rw [Nat.card_eq_fintype_card]; exact h3)
   obtain ⟨a, ha⟩ := hA.exists_smul_eq (⟨T, rfl⟩ : Set.powersetCard Γ T.card) ⟨T', hT.symm⟩
-  refine ⟨a, hP a.2, ?_⟩
+  refine ⟨a, hP a.property, ?_⟩
   have := congrArg Subtype.val ha
   simpa [Subgroup.smul_def] using this
 

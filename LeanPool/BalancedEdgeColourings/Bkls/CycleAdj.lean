@@ -47,6 +47,21 @@ private theorem val_sub_lt_pred {r : ℕ} [NeZero r] (e t : ZMod r)
   rw [sub_eq_iff_eq_add] at h2
   rw [h2]; ring
 
+private theorem predecessor_ne_self {r : ℕ} (hr : 1 < r) (t : ZMod r) : t - 1 ≠ t := by
+  let : Fact (1 < r) := ⟨hr⟩
+  intro h
+  apply (one_ne_zero : (1 : ZMod r) ≠ 0)
+  simpa only [sub_sub_cancel, sub_self] using congrArg (t - ·) h
+
+private theorem cast_shifted_val_sub_two {r r' : ℕ} [NeZero r']
+    (hr4 : 4 ≤ r) (hr' : r' = r - 1) (t : ZMod r) :
+    ((t - 1 - 1 - t).val : ZMod r') = -1 := by
+  have h : t - 1 - 1 - t = ((r - 2 : ℕ) : ZMod r) := by
+    have hcast : ((r - 2 : ℕ) : ZMod r) = (r : ZMod r) - 2 := by
+      rw [Nat.cast_sub (by omega)]; norm_num
+    rw [hcast, ZMod.natCast_self]; ring
+  rw [h, val_cast_of_lt (by omega), show r - 2 = r' - 1 by omega, cast_pred]
+
 private theorem identify_cycle_pair (r : ℕ)
   (ih :
     ∀ m < r,
@@ -170,38 +185,14 @@ private theorem identify_cycle_pair (r : ℕ)
   have hfφ : ∀ j, f (φ j) = f' j := fun j => by
     by_cases hj : j = 0
     · subst hj
-      have : φ 0 ≠ t - 1 := by
-        rw [hφ0]; intro h
-        have : (1 : ZMod r) = 0 := by
-          have := congrArg (· - t) h
-          simp only [sub_self] at this
-          rw [show t - 1 - t = -1 by ring] at this
-          exact neg_eq_zero.1 this.symm
-        have h1 : ((1 : ℕ) : ZMod r) = 0 := by exact_mod_cast this
-        rw [ZMod.natCast_eq_zero_iff] at h1
-        have := Nat.le_of_dvd one_pos h1
-        omega
-      simp only [f, ite_eq_right this, hψφ]
+      have hne : φ 0 ≠ t - 1 := by
+        rw [hφ0]
+        exact (predecessor_ne_self (by omega) t).symm
+      simp only [f, ite_eq_right hne, hψφ]
     · simp only [f, ite_eq_right (hφne j hj).2, hψφ]
-  have hψm1 : ψ (t - 1 - 1) = -1 := by
-    change ((((t - 1 - 1 - t).val : ℕ)) : ZMod r') = -1
-    have h2 : t - 1 - 1 - t = ((r - 2 : ℕ) : ZMod r) := by
-      have : ((r - 2 : ℕ) : ZMod r) = ((r : ℕ) : ZMod r) - 2 := by
-        rw [Nat.cast_sub (by omega)]; norm_num
-      rw [this, ZMod.natCast_self]; ring
-    rw [h2, val_cast_of_lt (by omega), show r - 2 = r' - 1 by omega, cast_pred]
+  have hψm1 : ψ (t - 1 - 1) = -1 := cast_shifted_val_sub_two hr4 hr' t
   have hφm1 : φ (-1) = t - 1 - 1 := by
-    rw [← hψm1, hφψ]
-    intro h
-    have : (1 : ZMod r) = 0 := by
-      have := congrArg (· - (t - 1)) h
-      simp only [sub_self] at this
-      rw [show t - 1 - 1 - (t - 1) = -1 by ring] at this
-      exact neg_eq_zero.1 this
-    have h1 : ((1 : ℕ) : ZMod r) = 0 := by exact_mod_cast this
-    rw [ZMod.natCast_eq_zero_iff] at h1
-    have := Nat.le_of_dvd one_pos h1
-    omega
+    rw [← hψm1, hφψ _ (predecessor_ne_self (by omega) (t - 1))]
   have hφsub : ∀ j : ZMod r', j ≠ 0 → φ j - 1 = φ (j - 1) := by
     intro j hj
     change t + (j.val : ZMod r) - 1 = t + ((j - 1).val : ZMod r)

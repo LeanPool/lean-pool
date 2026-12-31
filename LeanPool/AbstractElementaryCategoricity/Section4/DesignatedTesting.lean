@@ -217,7 +217,7 @@ theorem exists_embedding {v w : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W :
       (∀ t, W.ιT t = W.e i → W'.e i' = W'.ιT t) ∧
       (∀ (h : W.e i ∉ Set.range W.ιT) (c : LowerSet ↥F.F.T) (col : Fin m)
         (hc : OrderAmalgam.cut W.ιT (W.e i) = c) (hcol : W.κ i = col),
-        i' = (ψ c col ⟨i, h, hc, hcol⟩).1) ∧ W'.κ i' = W.κ i := by
+        i' = (ψ c col ⟨i, h, hc, hcol⟩).val) ∧ W'.κ i' = W.κ i := by
     intro i
     by_cases h : W.e i ∈ Set.range W.ιT
     · obtain ⟨t, ht⟩ := h
@@ -226,8 +226,8 @@ theorem exists_embedding {v w : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W :
       refine ⟨i', fun t' ht' => ?_, fun h' => absurd ⟨t, ht⟩ h', ?_⟩
       · rw [hi', W.ιT.injective (ht'.trans ht.symm)]
       · rw [W'.base_col i' t hb hi', W.base_col i t hb ht.symm]
-    · refine ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).1, fun t ht => absurd ⟨t, ht⟩ h,
-        fun h' c col hc hcol => ?_, (ψ _ _ ⟨i, h, rfl, rfl⟩).2.2.2⟩
+    · refine ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).val, fun t ht => absurd ⟨t, ht⟩ h,
+        fun h' c col hc hcol => ?_, (ψ _ _ ⟨i, h, rfl, rfl⟩).property.2.2⟩
       subst hc
       subst hcol
       rfl
@@ -236,7 +236,7 @@ theorem exists_embedding {v w : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W :
       OrderAmalgam.cut W'.ιT (W'.e (hI i)) = OrderAmalgam.cut W.ιT (W.e i) := by
     intro i h
     rw [hI_N i h _ _ rfl rfl]
-    exact ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).2.1, (ψ _ _ ⟨i, h, rfl, rfl⟩).2.2.1⟩
+    exact ⟨(ψ _ _ ⟨i, h, rfl, rfl⟩).property.1, (ψ _ _ ⟨i, h, rfl, rfl⟩).property.2.1⟩
   -- the map of the joint orders
   have hLex : ∀ x : W.L, ∃ y : W'.L,
       (∀ t, W.ιT t = x → y = W'.ιT t) ∧ (∀ i, W.e i = x → y = W'.e (hI i)) := by
@@ -326,7 +326,7 @@ theorem mk_terms_le {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrd
   classical
   let f : {t : SupportTerm lab arity I // termSupport t ⊆ X} →
       Σ l : lab, (Fin (arity l) → ↥X) := fun t =>
-    ⟨t.1.label, fun k => ⟨t.1.pos k, t.2 (Set.mem_range_self k)⟩⟩
+    ⟨t.val.label, fun k => ⟨t.val.pos k, t.property (Set.mem_range_self k)⟩⟩
   have hf : Function.Injective f := by
     rintro ⟨⟨l₁, p₁, m₁⟩, ht⟩ ⟨⟨l₂, p₂, m₂⟩, hs⟩ h
     have hl : l₁ = l₂ := congrArg Sigma.fst h

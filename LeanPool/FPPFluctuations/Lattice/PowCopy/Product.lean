@@ -75,9 +75,9 @@ private theorem measurePreserving_copyJoin (ν : Measure Ξ) [IsProbabilityMeasu
     · rintro ⟨hleft, hright⟩ (j | j) hj
       · exact hleft j (Finset.mem_toLeft.mpr hj)
       · exact hright j (Finset.mem_toRight.mpr hj)
-  rw [Measure.map_apply hm (.pi s.countable_toSet fun i _ => ht i), hpre, Measure.prod_prod,
-    Measure.infinitePi_pi _ (fun j _ => ht (.inl j)),
-    Measure.infinitePi_pi _ (fun j _ => ht (.inr j))]
+  rw [Measure.map_apply hm (.pi s.countable_toSet ht), hpre, Measure.prod_prod,
+    Measure.infinitePi_pi _ (fun j hj => ht (.inl j) (Finset.mem_toLeft.mp hj)),
+    Measure.infinitePi_pi _ (fun j hj => ht (.inr j) (Finset.mem_toRight.mp hj))]
   calc
     _ = ∏ i ∈ s.toLeft.disjSum s.toRight, ν (t i) :=
       (Finset.prod_disjSum s.toLeft s.toRight (fun i => ν (t i))).symm

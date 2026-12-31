@@ -129,12 +129,12 @@ noncomputable def ofLimit (j : RI) (hj : Order.IsSuccLimit j)
 /-- Restrict a bounded prefix to an earlier closed initial segment. -/
 noncomputable def restriction {i : RI} (hij : i ≤ j) : ProtectedPrefix i where
   chain := P.chain.reindex
-    ⟨⟨fun k ↦ (⟨k.1, k.2.trans hij⟩ : Set.Iic j),
+    ⟨⟨fun k ↦ (⟨k.val, k.property.trans hij⟩ : Set.Iic j),
       fun x y h ↦ Subtype.ext
-        (congrArg (fun z : Set.Iic j ↦ z.1) h)⟩,
+        (congrArg (fun z : Set.Iic j ↦ z.val) h)⟩,
       by intro x y; rfl⟩
-  source_mk_le k := P.source_mk_le ⟨k.1, k.2.trans hij⟩
-  target_mk_le k := P.target_mk_le ⟨k.1, k.2.trans hij⟩
+  source_mk_le k := P.source_mk_le ⟨k.val, k.property.trans hij⟩
+  target_mk_le k := P.target_mk_le ⟨k.val, k.property.trans hij⟩
 
 @[simp]
 theorem restriction_refl :
@@ -160,9 +160,9 @@ theorem successor_restriction (P : ProtectedPrefix j) (y : P.topStage.target) :
   let e := (successorSegmentWithTop j (not_isMax j)).toOrderEmbedding
   let f : Set.Iic j ↪o Set.Iic (Order.succ j) :=
     { toFun := fun k =>
-        (⟨k.1, k.2.trans (Order.le_succ j)⟩ : Set.Iic (Order.succ j))
+        (⟨k.val, k.property.trans (Order.le_succ j)⟩ : Set.Iic (Order.succ j))
       inj' := fun x y h => Subtype.ext
-        (congrArg (fun z : Set.Iic (Order.succ j) => z.1) h)
+        (congrArg (fun z : Set.Iic (Order.succ j) => z.val) h)
       map_rel_iff' := by intro x z; rfl }
   rw [ProtectedChain.reindex_comp]
   rw [ProtectedChain.reindex_congr _ (f.trans e)

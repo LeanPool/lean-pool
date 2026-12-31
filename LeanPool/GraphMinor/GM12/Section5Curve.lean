@@ -65,7 +65,7 @@ theorem exists_replace {c : C(Circle, S)} {a b : 𝕀 → Circle} (hab : IsTwoAr
   obtain ⟨h, g, ch⟩ := hΔ.exists_isChart
   obtain ⟨r, hr, hra⟩ := exists_continuousOn_inv hab.arc_left.1 hab.arc_left.2
   let mix : Circle × 𝕀 → ℂ := fun p =>
-    ((1 - p.2.1 : ℝ) : ℂ) * h (c p.1) + ((p.2.1 : ℝ) : ℂ) * h (γ (r p.1))
+    ((1 - p.2.val : ℝ) : ℂ) * h (c p.1) + ((p.2.val : ℝ) : ℂ) * h (γ (r p.1))
   have hclosed_a : IsClosed (range a) := (isCompact_range hab.arc_left.1).isClosed
   have hclosed_b : IsClosed (range b) := (isCompact_range hab.arc_right.1).isClosed
   have hdiscA : ∀ x ∈ range a, c x ∈ Δ := by
@@ -75,7 +75,7 @@ theorem exists_replace {c : C(Circle, S)} {a b : 𝕀 → Circle} (hab : IsTwoAr
   have hmixmem : ∀ p : Circle × 𝕀, p.1 ∈ range a → mix p ∈ closedBall (0 : ℂ) 1 := by
     intro p hp
     have h1' := (convex_closedBall (0 : ℂ) 1) (ch.hm (hdiscA _ hp)) (ch.hm (hdiscγ _ hp))
-      (a := 1 - p.2.1) (b := p.2.1) (by linarith [p.2.2.2]) p.2.2.1 (by ring)
+      (a := 1 - p.2.val) (b := p.2.val) (by linarith [p.2.property.2]) p.2.property.1 (by ring)
     simpa [mix, Complex.real_smul] using h1'
   have hmixc : ContinuousOn mix (range a ×ˢ univ) := by
     have ch1 : ContinuousOn (fun p : Circle × 𝕀 => h (c p.1)) (range a ×ˢ univ) :=
@@ -84,8 +84,8 @@ theorem exists_replace {c : C(Circle, S)} {a b : 𝕀 → Circle} (hab : IsTwoAr
       hr.comp continuous_fst.continuousOn fun p hp => hp.1
     have ch3 : ContinuousOn (fun p : Circle × 𝕀 => h (γ (r p.1))) (range a ×ˢ univ) :=
       ch.hc.comp (hγ.comp_continuousOn ch2) fun p hp => hdiscγ _ hp.1
-    have c1 : Continuous fun p : Circle × 𝕀 => ((1 - p.2.1 : ℝ) : ℂ) := by fun_prop
-    have c2 : Continuous fun p : Circle × 𝕀 => ((p.2.1 : ℝ) : ℂ) := by fun_prop
+    have c1 : Continuous fun p : Circle × 𝕀 => ((1 - p.2.val : ℝ) : ℂ) := by fun_prop
+    have c2 : Continuous fun p : Circle × 𝕀 => ((p.2.val : ℝ) : ℂ) := by fun_prop
     exact (c1.continuousOn.mul ch1).add (c2.continuousOn.mul ch3)
   let H : Circle × 𝕀 → S := fun p => if p.1 ∈ range a then g (mix p) else c p.1
   have hHa : ContinuousOn H (range a ×ˢ univ) :=

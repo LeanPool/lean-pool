@@ -113,7 +113,7 @@ noncomputable instance facetHasPositiveRayIntersectionDecidable
 noncomputable def facetIndex
     (hp : Nat.Prime p) (V : VertexMap p) (k : Fin (p + 1)) : ZMod p :=
   if FacetHasPositiveRayIntersection hp V k then
-    (-1 : ZMod p) ^ k.1 *
+    (-1 : ZMod p) ^ k.val *
       FoxNeuwirthOrderComplex.AffineVertexMap.determinantIndex
         (facetDeterminant hp V k)
   else 0
@@ -176,7 +176,7 @@ noncomputable def augmentedDeviationMatrix
 /-- The signed maximal minor of a `p × (p+1)` matrix obtained by deleting column `k`. -/
 noncomputable def signedMaximalMinor
     (A : Matrix (Fin p) (Fin (p + 1)) Real) (k : Fin (p + 1)) : Real :=
-  (-1 : Real) ^ k.1 * Matrix.det (A.submatrix id k.succAbove)
+  (-1 : Real) ^ k.val * Matrix.det (A.submatrix id k.succAbove)
 
 /-- Laplace expansion with a repeated row: every row of a `p × (p+1)` matrix annihilates its
 vector of signed maximal minors.  This is the rectangular cofactor-kernel identity used below. -/
@@ -216,7 +216,7 @@ theorem augmentedDeviationMatrix_minor
 /-- Cofactor direction of the affine deviation-zero line. -/
 noncomputable def cofactorDirection
     (hp : Nat.Prime p) (V : VertexMap p) (k : Fin (p + 1)) : Real :=
-  (-1 : Real) ^ k.1 * facetDeterminant hp V k
+  (-1 : Real) ^ k.val * facetDeterminant hp V k
 
 /-- The project cofactor direction is exactly the signed-maximal-minor vector of the augmented
 deviation matrix. -/
@@ -370,13 +370,13 @@ theorem eq_constantRow_or_eq_deviationRow
     (hp : Nat.Prime p) (r : Fin p) :
     r = constantRow hp ∨ ∃ q : Fin (p - 1), r = deviationRow hp q := by
   have hp0 : 0 < p := hp.pos
-  by_cases hlast : r.1 = p - 1
+  by_cases hlast : r.val = p - 1
   · left
     apply Fin.ext
     simp [constantRow, augmentedRowEquiv, hlast]
   · right
-    have hrlt : r.1 < p - 1 := by omega
-    let q : Fin (p - 1) := ⟨r.1, hrlt⟩
+    have hrlt : r.val < p - 1 := by omega
+    let q : Fin (p - 1) := ⟨r.val, hrlt⟩
     refine ⟨q, ?_⟩
     apply Fin.ext
     simp [deviationRow, augmentedRowEquiv, q]
@@ -2239,15 +2239,15 @@ inductive RayBoundaryCertificate
 /-- The alternating determinant sign is the sign of the cofactor direction. -/
 theorem faceSign_mul_determinantIndex_eq_directionIndex
     (hp : Nat.Prime p) (V : VertexMap p) (k : Fin (p + 1)) :
-    (-1 : ZMod p) ^ k.1 *
+    (-1 : ZMod p) ^ k.val *
         FoxNeuwirthOrderComplex.AffineVertexMap.determinantIndex
           (facetDeterminant hp V k) =
       FoxNeuwirthOrderComplex.AffineVertexMap.determinantIndex
         (cofactorDirection hp V k) := by
   classical
-  rcases Nat.even_or_odd k.1 with heven | hodd
-  · have hpowR : ((-1 : Real) ^ k.1) = 1 := Even.neg_one_pow heven
-    have hpowZ : ((-1 : ZMod p) ^ k.1) = 1 := Even.neg_one_pow heven
+  rcases Nat.even_or_odd k.val with heven | hodd
+  · have hpowR : ((-1 : Real) ^ k.val) = 1 := Even.neg_one_pow heven
+    have hpowZ : ((-1 : ZMod p) ^ k.val) = 1 := Even.neg_one_pow heven
     rcases lt_trichotomy (facetDeterminant hp V k) 0 with hneg | hzero | hpos
     · simp [ cofactorDirection,
         FoxNeuwirthOrderComplex.AffineVertexMap.determinantIndex,
@@ -2258,8 +2258,8 @@ theorem faceSign_mul_determinantIndex_eq_directionIndex
     · simp [ cofactorDirection,
         FoxNeuwirthOrderComplex.AffineVertexMap.determinantIndex,
         hpowR, hpowZ, hpos]
-  · have hpowR : ((-1 : Real) ^ k.1) = -1 := Odd.neg_one_pow hodd
-    have hpowZ : ((-1 : ZMod p) ^ k.1) = -1 := Odd.neg_one_pow hodd
+  · have hpowR : ((-1 : Real) ^ k.val) = -1 := Odd.neg_one_pow hodd
+    have hpowZ : ((-1 : ZMod p) ^ k.val) = -1 := Odd.neg_one_pow hodd
     rcases lt_trichotomy (facetDeterminant hp V k) 0 with hneg | hzero | hpos
     · have hprod : 0 < (-1 : Real) * facetDeterminant hp V k := by linarith
       have hnpos : ¬ 0 < facetDeterminant hp V k := by linarith

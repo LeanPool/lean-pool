@@ -345,20 +345,17 @@ lemma integrable_comp_mulVec {M : Matrix (Fin n) (Fin n) ℝ} (hdet : |M.det| = 
     {G : (Fin n → ℝ) → ℝ} (hG : Continuous G) (hGi : Integrable G) :
     Integrable (fun x => G (M.mulVec x)) := by
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (det_ne_zero_of_abs_det_eq_one hdet)
-  have h2 : Integrable G (Measure.map (Matrix.toLin' M) volume) := by
+  have h2 : Integrable G (Measure.map M.mulVecLin volume) := by
     rw [hmap]; exact hGi.smul_measure (by simp)
-  have h3 := (integrable_map_measure hG.aestronglyMeasurable
-    (Matrix.toLin' M).continuous_of_finiteDimensional.aemeasurable).mp h2
-  simpa [Function.comp_def, Matrix.toLin'_apply] using h3
+  exact (integrable_map_measure hG.aestronglyMeasurable
+    M.mulVecLin.continuous_of_finiteDimensional.aemeasurable).mp h2
 
 lemma integral_comp_mulVec {M : Matrix (Fin n) (Fin n) ℝ} (hdet : |M.det| = 1)
     {G : (Fin n → ℝ) → ℝ} (hG : Continuous G) :
     ∫ x, G (M.mulVec x) = ∫ y, G y := by
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (det_ne_zero_of_abs_det_eq_one hdet)
-  have h1 : ∫ y, G y ∂(Measure.map (Matrix.toLin' M) volume) = ∫ x, G (M.mulVec x) := by
-    rw [integral_map (Matrix.toLin' M).continuous_of_finiteDimensional.aemeasurable
-      hG.aestronglyMeasurable]
-    simp [Matrix.toLin'_apply]
+  have h1 : ∫ y, G y ∂(Measure.map M.mulVecLin volume) = ∫ x, G (M.mulVec x) :=
+    integral_map M.mulVecLin.continuous_of_finiteDimensional.aemeasurable hG.aestronglyMeasurable
   rw [← h1, hmap, integral_smul_measure]
   have : |M.det⁻¹| = 1 := by rw [abs_inv, hdet, inv_one]
   rw [this]; simp
@@ -484,7 +481,7 @@ theorem exists_bump_gram_approx {B : Matrix (Fin n) (Fin n) ℝ} (hB : B.PosSemi
   classical
   set hH := hB.isHermitian with hHdef
   set U : Matrix (Fin n) (Fin n) ℝ := (hH.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ) with hUdef
-  have hU : U ∈ Matrix.unitaryGroup (Fin n) ℝ := hH.eigenvectorUnitary.2
+  have hU : U ∈ Matrix.unitaryGroup (Fin n) ℝ := hH.eigenvectorUnitary.property
   set lam : Fin n → ℝ := hH.eigenvalues with hlam
   have hlam_nn : ∀ k, 0 ≤ lam k := fun k => hB.eigenvalues_nonneg k
   -- spectral decomposition entrywise

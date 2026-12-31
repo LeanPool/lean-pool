@@ -47,21 +47,21 @@ theorem norm_map_apply_sq_eq_inner (f : (adjointComp T).domain) {r : ℝ} (hr : 
     ⟨apply T hT hd r f, preserves_domain T hT hd f hr⟩
   have hinner :
       ⟪adjointComp T x, (x : H₀)⟫ =
-        ‖T ⟨(x : H₀), x.2.2⟩‖ ^ 2 := by
+        ‖T ⟨(x : H₀), x.property.2⟩‖ ^ 2 := by
     simpa only [real_inner_self_eq_norm_sq] using
-      (inner_adjointComp (T := T) hd x x.2.2)
+      (inner_adjointComp (T := T) hd x x.property.2)
   have hgen :
       adjointComp T x = apply T hT hd r (adjointComp T f) := by
     dsimp [x]
     exact generator_comm T hT hd f hr
   have hsub :
       (⟨apply T hT hd r f, (preserves_domain T hT hd f hr).2⟩ : T.domain) =
-        ⟨(x : H₀), x.2.2⟩ := by
+        ⟨(x : H₀), x.property.2⟩ := by
     apply Subtype.ext
     rfl
   calc
     ‖T ⟨apply T hT hd r f, (preserves_domain T hT hd f hr).2⟩‖ ^ 2 =
-        ‖T ⟨(x : H₀), x.2.2⟩‖ ^ 2 := by rw [hsub]
+        ‖T ⟨(x : H₀), x.property.2⟩‖ ^ 2 := by rw [hsub]
     _ = ⟪adjointComp T x, (x : H₀)⟫ := hinner.symm
     _ = ⟪apply T hT hd r (adjointComp T f), apply T hT hd r f⟫ := by
       rw [hgen]
@@ -97,12 +97,12 @@ theorem hasDerivAt_inner_apply (f : (adjointComp T).domain) {s : ℝ} (hs : 0 < 
         ⟪(z : H₀), adjointComp T y⟫ := by
     calc
       ⟪adjointComp T z, (y : H₀)⟫ =
-          ⟪T ⟨(z : H₀), z.2.2⟩, T ⟨(y : H₀), y.2.2⟩⟫ :=
-        inner_adjointComp (T := T) hd z y.2.2
-      _ = ⟪T ⟨(y : H₀), y.2.2⟩, T ⟨(z : H₀), z.2.2⟩⟫ := by
+          ⟪T ⟨(z : H₀), z.property.2⟩, T ⟨(y : H₀), y.property.2⟩⟫ :=
+        inner_adjointComp (T := T) hd z y.property.2
+      _ = ⟪T ⟨(y : H₀), y.property.2⟩, T ⟨(z : H₀), z.property.2⟩⟫ := by
         rw [real_inner_comm]
       _ = ⟪adjointComp T y, (z : H₀)⟫ :=
-        (inner_adjointComp (T := T) hd y z.2.2).symm
+        (inner_adjointComp (T := T) hd y z.property.2).symm
       _ = ⟪(z : H₀), adjointComp T y⟫ := by
         rw [real_inner_comm]
   have hfirst :
@@ -211,10 +211,10 @@ theorem continuousOn_inner_apply (f : (adjointComp T).domain) :
 
 /-- Exponential energy decay on `D(A)` under the curvature bound `ρ ‖T y‖² ≤ ‖A y‖²`. -/
 theorem norm_map_apply_sq_le_exp_of_mem_adjointComp {ρ : ℝ}
-    (hcurv : ∀ y : (adjointComp T).domain, ρ * ‖T ⟨y, y.2.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2)
+    (hcurv : ∀ y : (adjointComp T).domain, ρ * ‖T ⟨y, y.property.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2)
     (f : (adjointComp T).domain) {t : ℝ} (ht : 0 ≤ t) :
     ‖T ⟨apply T hT hd t f, (preserves_domain T hT hd f ht).2⟩‖ ^ 2 ≤
-      Real.exp (-2 * ρ * t) * ‖T ⟨f, f.2.2⟩‖ ^ 2 := by
+      Real.exp (-2 * ρ * t) * ‖T ⟨f, f.property.2⟩‖ ^ 2 := by
   let E : ℝ → ℝ :=
     fun r => ⟪apply T hT hd r (adjointComp T f), apply T hT hd r f⟫
   let E' : ℝ → ℝ := fun s =>
@@ -236,15 +236,15 @@ theorem norm_map_apply_sq_le_exp_of_mem_adjointComp {ρ : ℝ}
       simp [E', hs]]
     let y : (adjointComp T).domain :=
       ⟨apply T hT hd s f, preserves_domain T hT hd f hs.le⟩
-    have hnorm : ‖T ⟨y, y.2.2⟩‖ ^ 2 = E s := by
+    have hnorm : ‖T ⟨y, y.property.2⟩‖ ^ 2 = E s := by
       simpa [E, y] using
         (norm_map_apply_sq_eq_inner T hT hd f hs.le)
     have hcurv' :
-        ρ * ‖T ⟨y, y.2.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2 :=
+        ρ * ‖T ⟨y, y.property.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2 :=
       hcurv y
     have hmain :
         -2 * ‖adjointComp T y‖ ^ 2 ≤
-          (-2 * ρ) * ‖T ⟨y, y.2.2⟩‖ ^ 2 := by
+          (-2 * ρ) * ‖T ⟨y, y.property.2⟩‖ ^ 2 := by
       linarith
     calc
       -2 *
@@ -252,7 +252,7 @@ theorem norm_map_apply_sq_le_exp_of_mem_adjointComp {ρ : ℝ}
             ⟨apply T hT hd s f, preserves_domain T hT hd f hs.le⟩‖ ^ 2
           ≤ -2 * ‖adjointComp T y‖ ^ 2 := by
             rfl
-      _ ≤ (-2 * ρ) * ‖T ⟨y, y.2.2⟩‖ ^ 2 := hmain
+      _ ≤ (-2 * ρ) * ‖T ⟨y, y.property.2⟩‖ ^ 2 := hmain
       _ = (-2 * ρ) * E s := by
         rw [hnorm]
   have hgronwall :
@@ -261,14 +261,14 @@ theorem norm_map_apply_sq_le_exp_of_mem_adjointComp {ρ : ℝ}
       (E := E) (E' := E') (c := -2 * ρ)
       (continuousOn_inner_apply T hT hd f)
       hderiv hle ht
-  have hzero : E 0 = ‖T ⟨f, f.2.2⟩‖ ^ 2 := by
+  have hzero : E 0 = ‖T ⟨f, f.property.2⟩‖ ^ 2 := by
     calc
       E 0 = ⟪adjointComp T f, (f : H₀)⟫ := by
         dsimp [E]
         rw [Generated.zero_time T hT hd (adjointComp T f)]
         rw [Generated.zero_time T hT hd (f : H₀)]
-      _ = ‖T ⟨f, f.2.2⟩‖ ^ 2 := by
-        rw [inner_adjointComp (T := T) hd f f.2.2]
+      _ = ‖T ⟨f, f.property.2⟩‖ ^ 2 := by
+        rw [inner_adjointComp (T := T) hd f f.property.2]
         rw [real_inner_self_eq_norm_sq]
   calc
     ‖T ⟨apply T hT hd t f, (preserves_domain T hT hd f ht).2⟩‖ ^ 2 =
@@ -276,19 +276,19 @@ theorem norm_map_apply_sq_le_exp_of_mem_adjointComp {ρ : ℝ}
           simpa [E] using
             (norm_map_apply_sq_eq_inner T hT hd f ht)
     _ ≤ Real.exp ((-2 * ρ) * t) * E 0 := hgronwall
-    _ = Real.exp (-2 * ρ * t) * ‖T ⟨f, f.2.2⟩‖ ^ 2 := by
+    _ = Real.exp (-2 * ρ * t) * ‖T ⟨f, f.property.2⟩‖ ^ 2 := by
       rw [hzero]
 
 /-- Exponential energy decay on the whole form domain `D(T)` under the curvature bound. -/
 theorem norm_map_apply_sq_le_exp {ρ : ℝ}
-    (hcurv : ∀ y : (adjointComp T).domain, ρ * ‖T ⟨y, y.2.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2)
+    (hcurv : ∀ y : (adjointComp T).domain, ρ * ‖T ⟨y, y.property.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2)
     (f : T.domain) {t : ℝ} (ht : 0 ≤ t) :
     ‖T ⟨apply T hT hd t f, preserves_form_domain T hT hd f ht⟩‖ ^ 2 ≤
       Real.exp (-2 * ρ * t) * ‖T f‖ ^ 2 := by
   obtain ⟨u, hu, hu₁, hu₂⟩ :=
     exists_seq_mem_adjointComp_domain_tendsto_graph T hT hd f
   let v : ℕ → T.domain := fun n =>
-    ⟨u n - (f : H₀), T.domain.sub_mem (hu n).2 f.2⟩
+    ⟨u n - (f : H₀), T.domain.sub_mem (hu n).2 f.property⟩
   let q : ℕ → T.domain := fun n =>
     ⟨apply T hT hd t (u n),
       preserves_form_domain T hT hd ⟨u n, (hu n).2⟩ ht⟩
@@ -387,7 +387,7 @@ theorem norm_map_apply_sq_le_exp {ρ : ℝ}
 /-- The finite-time Poincaré bound under the curvature bound with `ρ > 0`: for `f ∈ D(T)` and
 `t ≥ 0`, `‖f‖² - ‖P_t f‖² ≤ (1 - e^{-2ρt}) / ρ · ‖T f‖²`. -/
 theorem norm_sq_sub_norm_apply_sq_le {ρ : ℝ} (hρ : 0 < ρ)
-    (hcurv : ∀ y : (adjointComp T).domain, ρ * ‖T ⟨y, y.2.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2)
+    (hcurv : ∀ y : (adjointComp T).domain, ρ * ‖T ⟨y, y.property.2⟩‖ ^ 2 ≤ ‖adjointComp T y‖ ^ 2)
     (f : T.domain) {t : ℝ} (ht : 0 ≤ t) :
     ‖(f : H₀)‖ ^ 2 - ‖apply T hT hd t f‖ ^ 2 ≤
       (1 - Real.exp (-2 * ρ * t)) / ρ * ‖T f‖ ^ 2 := by
@@ -431,23 +431,23 @@ theorem norm_sq_sub_norm_apply_sq_le {ρ : ℝ} (hρ : 0 < ρ)
         mem_adjointComp_domain_apply_of_pos T hT hd (f : H₀) hs⟩
     have hinner :
         ⟪apply T hT hd s (f : H₀), -adjointComp T z⟫ =
-          -‖T ⟨apply T hT hd s (f : H₀), z.2.2⟩‖ ^ 2 := by
+          -‖T ⟨apply T hT hd s (f : H₀), z.property.2⟩‖ ^ 2 := by
       calc
         ⟪apply T hT hd s (f : H₀), -adjointComp T z⟫ =
             -⟪apply T hT hd s (f : H₀), adjointComp T z⟫ := by
               rw [inner_neg_right]
         _ = -⟪adjointComp T z, apply T hT hd s (f : H₀)⟫ := by
               rw [real_inner_comm]
-        _ = -⟪T ⟨(z : H₀), z.2.2⟩, T ⟨(z : H₀), z.2.2⟩⟫ := by
-              rw [inner_adjointComp (T := T) hd z z.2.2]
-        _ = -‖T ⟨(z : H₀), z.2.2⟩‖ ^ 2 := by
+        _ = -⟪T ⟨(z : H₀), z.property.2⟩, T ⟨(z : H₀), z.property.2⟩⟫ := by
+              rw [inner_adjointComp (T := T) hd z z.property.2]
+        _ = -‖T ⟨(z : H₀), z.property.2⟩‖ ^ 2 := by
               rw [real_inner_self_eq_norm_sq]
-        _ = -‖T ⟨apply T hT hd s (f : H₀), z.2.2⟩‖ ^ 2 := by
+        _ = -‖T ⟨apply T hT hd s (f : H₀), z.property.2⟩‖ ^ 2 := by
               rfl
     have hnorm :
         HasDerivAt
           (fun r : ℝ => ‖apply T hT hd r (f : H₀)‖ ^ 2)
-          (-2 * ‖T ⟨apply T hT hd s (f : H₀), z.2.2⟩‖ ^ 2) s := by
+          (-2 * ‖T ⟨apply T hT hd s (f : H₀), z.property.2⟩‖ ^ 2) s := by
       have h :=
         (hasDerivAt_apply_of_pos T hT hd (f : H₀) hs).norm_sq
       exact h.congr_deriv (by
@@ -478,7 +478,7 @@ theorem norm_sq_sub_norm_apply_sq_le {ρ : ℝ} (hρ : 0 < ρ)
           (fun r : ℝ =>
             ‖apply T hT hd r (f : H₀)‖ ^ 2 -
               Real.exp (-(2 * ρ * r)) * (E0 / ρ))
-          (-2 * ‖T ⟨apply T hT hd s (f : H₀), z.2.2⟩‖ ^ 2 +
+          (-2 * ‖T ⟨apply T hT hd s (f : H₀), z.property.2⟩‖ ^ 2 +
             2 * Real.exp (-(2 * ρ * s)) * E0) s :=
       hsub.congr_deriv (by ring)
     simpa [φ, D, hs, z] using hsub'

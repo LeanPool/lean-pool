@@ -190,13 +190,13 @@ theorem exists_paths_of_walks (G : Drawing S) {A B : Set S} (hAB : Disjoint A B)
     simp only [this, empty_disjoint]
   -- There is no edge from `A` to `B`.
   let H : SimpleGraph G.V :=
-    { Adj := fun x y => x ≠ y ∧ x.1 ∉ A ∪ B ∧ y.1 ∉ A ∪ B ∧ ∃ e, G.toGraph.IsLink e x.1 y.1
+    { Adj := fun x y => x ≠ y ∧ x.val ∉ A ∪ B ∧ y.val ∉ A ∪ B ∧ ∃ e, G.toGraph.IsLink e x.val y.val
       symm := ⟨fun x y h => ⟨h.1.symm, h.2.2.1, h.2.1, h.2.2.2.imp fun _ hl => hl.symm⟩⟩
       loopless := ⟨fun x h => h.1 rfl⟩ }
-  let NA : Set G.V := {x | x.1 ∉ A ∪ B ∧ ∃ a ∈ A, ∃ e, G.toGraph.IsLink e a x.1}
-  let NB : Set G.V := {x | x.1 ∉ A ∪ B ∧ ∃ b ∈ B, ∃ e, G.toGraph.IsLink e x.1 b}
+  let NA : Set G.V := {x | x.val ∉ A ∪ B ∧ ∃ a ∈ A, ∃ e, G.toGraph.IsLink e a x.val}
+  let NB : Set G.V := {x | x.val ∉ A ∪ B ∧ ∃ b ∈ B, ∃ e, G.toGraph.IsLink e x.val b}
   have hfin : Finite G.V := G.finite_V
-  have hoff : ∀ {p q : G.V} (w : H.Walk p q), p.1 ∉ A ∪ B → ∀ u ∈ w.support, u.1 ∉ A ∪ B := by
+  have hoff : ∀ {p q : G.V} (w : H.Walk p q), p.val ∉ A ∪ B → ∀ u ∈ w.support, u.val ∉ A ∪ B := by
     intro p q w
     induction w with
     | nil =>
@@ -211,9 +211,9 @@ theorem exists_paths_of_walks (G : Drawing S) {A B : Set S} (hAB : Disjoint A B)
       · exact ih h'.2.2.1 u hu
   have key : ∀ {x y : S} (W : GraphWalk G.toGraph x y), y ∈ B →
       (x ∉ A ∪ B → (∃ (hx : x ∈ G.V) (z : G.V), z ∈ NB ∧ ∃ w : H.Walk ⟨x, hx⟩ z, ∀ u ∈ w.support,
-        u.1 ∈ W.support) ∨
-        ∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.1 ∈ W.support) ∧
-      (x ∈ A → ∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.1 ∈ W.support) := by
+        u.val ∈ W.support) ∨
+        ∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.val ∈ W.support) ∧
+      (x ∈ A → ∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.val ∈ W.support) := by
     intro x y W
     induction W with
     | nil hv =>
@@ -226,8 +226,8 @@ theorem exists_paths_of_walks (G : Drawing S) {A B : Set S} (hAB : Disjoint A B)
         simp [GraphWalk.support, hu]
       have hpV : p ∈ G.V := hl.2.1
       have hqV : q ∈ G.V := hl.2.2.1
-      have hE : (∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.1 ∈ rest.support)
-        → ∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.1 ∈
+      have hE : (∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.val ∈ rest.support)
+        → ∃ x₁ ∈ NA, ∃ z ∈ NB, ∃ w : H.Walk x₁ z, ∀ u ∈ w.support, u.val ∈
           (GraphWalk.cons hl rest).support := by
         rintro ⟨x₁, h1, z, h2, w, hw⟩
         exact ⟨x₁, h1, z, h2, w, fun u hu => hup _ (hw u hu)⟩
@@ -263,19 +263,19 @@ theorem exists_paths_of_walks (G : Drawing S) {A B : Set S} (hAB : Disjoint A B)
     refine Menger.exists_disjointPaths H NA NB hfin (v + 1) fun T hT => ?_
     by_contra hlt
     have hTc : T.ncard ≤ v := by omega
-    let T' : Set G.V := T ∩ {x | x.1 ∉ A ∪ B}
+    let T' : Set G.V := T ∩ {x | x.val ∉ A ∪ B}
     have hT'c : (Subtype.val '' T').ncard ≤ v := by
       rw [ncard_image_of_injective _ Subtype.val_injective]
       exact (ncard_le_ncard inter_subset_left (toFinite T)).trans hTc
     obtain ⟨a, ha, b, hb, W, hW⟩ := h (Subtype.val '' T')
-      (by rintro _ ⟨x, -, rfl⟩; exact x.2) (disjoint_left.mpr fun z hz => by
+      (by rintro _ ⟨x, -, rfl⟩; exact x.property) (disjoint_left.mpr fun z hz => by
       obtain ⟨x, hx, rfl⟩ := hz
       exact hx.2) hT'c
     obtain ⟨x₁, hx₁, z, hz, w, hw⟩ := (key W hb).2 ha
     obtain ⟨u, hu, huT⟩ := hT ⟨x₁, z, w.bypass, w.bypass_isPath, hx₁, hz⟩
     have hu' := w.support_bypass_subset_support hu
-    exact hW u.1 (hw u hu') ⟨u, ⟨huT, hoff w hx₁.1 u hu'⟩, rfl⟩
-  have hlift : ∀ {p q : G.V} (w : H.Walk p q), ∃ W : GraphWalk G.toGraph p.1 q.1, W.support
+    exact hW u.val (hw u hu') ⟨u, ⟨huT, hoff w hx₁.1 u hu'⟩, rfl⟩
+  have hlift : ∀ {p q : G.V} (w : H.Walk p q), ∃ W : GraphWalk G.toGraph p.val q.val, W.support
     = w.support.map Subtype.val := by
     intro p q w
     induction w with
@@ -286,7 +286,7 @@ theorem exists_paths_of_walks (G : Drawing S) {A B : Set S} (hAB : Disjoint A B)
       exact ⟨.cons he W, by simp [GraphWalk.support, hW]⟩
   obtain ⟨Q, hQ⟩ := hMenger
   have hbuild : ∀ i, ∃ (s t : S) (W : GraphWalk G.toGraph s t), s ∈ A ∧ t ∈ B ∧ W.IsSimple
-    ∧ ∀ z ∈ W.support, z = s ∨ z = t ∨ ∃ u ∈ (Q i).walk.support, u.1 = z := by
+    ∧ ∀ z ∈ W.support, z = s ∨ z = t ∨ ∃ u ∈ (Q i).walk.support, u.val = z := by
     intro i
     obtain ⟨hx₁, a, ha, e, he⟩ := (Q i).first_mem
     obtain ⟨hz₁, b, hb, f, hf⟩ := (Q i).last_mem
@@ -294,14 +294,14 @@ theorem exists_paths_of_walks (G : Drawing S) {A B : Set S} (hAB : Disjoint A B)
     have hnd : W.support.Nodup := by
       rw [hW]
       exact (Q i).isPath.support_nodup.map Subtype.val_injective
-    have hmem : ∀ z ∈ W.support, ∃ u ∈ (Q i).walk.support, u.1 = z := fun z hz => by
+    have hmem : ∀ z ∈ W.support, ∃ u ∈ (Q i).walk.support, u.val = z := fun z hz => by
       rw [hW, List.mem_map] at hz
       exact hz
     have hnot : ∀ c, c ∈ A ∪ B → c ∉ W.support := fun c hc hc' => by
       obtain ⟨u, hu, rfl⟩ := hmem c hc'
       exact hoff (Q i).walk hx₁ u hu hc
     have hab : a ≠ b := fun h => disjoint_left.mp hAB ha (h ▸ hb)
-    let W₁ : GraphWalk G.toGraph (Q i).last.1 b := .cons hf (.nil hf.2.2.1)
+    let W₁ : GraphWalk G.toGraph (Q i).last.val b := .cons hf (.nil hf.2.2.1)
     have hsup : (GraphWalk.cons he (W.append W₁)).support = a :: (W.support ++ [b]) := by
       change a :: (W.append W₁).support = _
       rw [GraphWalk.support_append]
@@ -466,10 +466,10 @@ theorem exists_paths_from_vertex (hS : IsSurface S) [ConnectedSpace S] {G : Draw
           · exact hyb.2 h.1.2
     have hflat2 := isFlat_union_edges hS hG hX'V hflat
     obtain ⟨φ⟩ := hF'O
-    refine ⟨φ, hflat2 ⟨fun x => (φ x).1, continuous_subtype_val.comp φ.continuous⟩ ?_⟩
+    refine ⟨φ, hflat2 ⟨fun x => (φ x).val, continuous_subtypeVal.comp φ.continuous⟩ ?_⟩
     rintro _ ⟨x, rfl⟩
-    have hyF : (φ x).1 ∈ F' := (φ x).2
-    set y := (φ x).1
+    have hyF : (φ x).val ∈ F' := (φ x).property
+    set y := (φ x).val
     have hyb : y ∉ bd S := fun h => (eq_empty_iff_forall_notMem.mp hF'b) y ⟨hyF, h⟩
     by_cases hyU : y ∈ G.U
     · rw [G.U_eq] at hyU

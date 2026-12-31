@@ -204,7 +204,7 @@ private lemma incidence_bounds
   have hLm : ∀ k ∈ L, k ∈ κ ∧ 2 < (R k).W ∧ (A k).e ≠ none :=
     fun k hk => Finset.mem_filter.1 hk
   have hVm : ∀ a, (kv a : Fin m) ∈ L ∧ (A (kv a)).f = none := fun a => by
-    obtain ⟨ha, hf⟩ := Finset.mem_filter.1 (kv a).2
+    obtain ⟨ha, hf⟩ := Finset.mem_filter.1 (kv a).property
     exact ⟨ha, not_not.1 hf⟩
   -- sums over the listed arcs
   have sumh : ∀ g : Fin m → ℝ, ∑ a, g (kh a) = ∑ k ∈ Hs, g k := fun g => (Equiv.sum_comp kh fun x
@@ -284,6 +284,16 @@ private lemma incidence_bounds
   · simp only [T]
     exact herr'
 
+private lemma ends_ne_none_of_ori {ι : Type*} {P' : Option ι → ℂ → ℂ} {h' : Option ι → ℝ}
+    (hp : ∀ e, 0 < h' e) {m : ℕ} (A : Fin m → Arc P' h') {k : Fin m} {s : Bool} {i j : ι}
+    (he : (ori hp A (k, s)).e = some i) (hf : (ori hp A (k, s)).f = some j) :
+    (A k).e ≠ none ∧ (A k).f ≠ none := by
+  constructor <;> cases s
+  · intro h; rw [show (A k).e = some j from hf] at h; cases h
+  · intro h; rw [show (A k).e = some i from he] at h; cases h
+  · intro h; rw [show (A k).f = some i from he] at h; cases h
+  · intro h; rw [show (A k).f = some j from hf] at h; cases h
+
 open scoped Classical in
 /-- **Assembly.** -/
 theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) (allh h h₀)) {m : ℕ}
@@ -299,9 +309,10 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
   let kh : Fin Hs.card ≃ Hs := Hs.equivFin.symm
   let kv : Fin Vs.card ≃ Vs := Vs.equivFin.symm
   have hLm : ∀ k ∈ L, k ∈ κ ∧ 2 < (R k).W ∧ (A k).e ≠ none := fun k hk => Finset.mem_filter.1 hk
-  have hHm : ∀ a, (kh a : Fin m) ∈ L ∧ (A (kh a)).f ≠ none := fun a => Finset.mem_filter.1 (kh a).2
+  have hHm : ∀ a, (kh a : Fin m) ∈ L ∧ (A (kh a)).f ≠ none :=
+      fun a => Finset.mem_filter.1 (kh a).property
   have hVm : ∀ a, (kv a : Fin m) ∈ L ∧ (A (kv a)).f = none :=
-      fun a => by simpa using Finset.mem_filter.1 (kv a).2
+      fun a => by simpa using Finset.mem_filter.1 (kv a).property
   choose hs hse using fun a => Option.ne_none_iff_exists'.1 (hLm _ (hHm a).1).2.2
   choose ht hte using fun a => Option.ne_none_iff_exists'.1 (hHm a).2
   choose vs vse using fun a => Option.ne_none_iff_exists'.1 (hLm _ (hVm a).1).2.2
@@ -315,8 +326,8 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
   have nb : ∀ i O, IsOpen O → K i ⊆ O → O ∈ allF U K (some i) := fun i O o1 o2 => o1.mem_nhdsSet.2
       o2
   obtain ⟨hcard', hinc, herr'⟩ := incidence_bounds H G R κ hcard herr kh kv hs ht vs hse hte vse
-  let D : Canon U K (fun i => 1 / h i) C :=
-    { m := Hs.card
+  let D : Canon U K (fun i => 1 / h i) C := {
+      m := Hs.card
       n := Vs.card
       XH := fun a => (R (kh a)).W - 2
       XV := fun a => (R (kv a)).W - 2
@@ -371,8 +382,8 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     change (orr H A R (kh α.1, !α.2)).Φ (rot ((R (kh α.1)).W - 2) _ + 1) = _
     rw [rot_shift, sub_add_cancel, orr_bar H A R (kh α.1) α.2 h1]
     exact congrArg _ ((orr H A R (u α)).r z hz')
-  let Q : D.Quads h P :=
-    { Φ := Φ
+  let Q : D.Quads h P := {
+      Φ := Φ
       lo := fun α => (orr H A R (u α)).lo
       hi := fun α => (orr H A R (u α)).hi
       lt := fun α => (orr H A R (u α)).lt
@@ -440,9 +451,7 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
         have h2 : α = β := by by_contra h2; exact ori_neq H G.neq _ _ (fun h => h2 (hu h)) h1
         subst h2
         have h3 := H.trans_disj (ori H.pos A (u α)).L (ori H.pos A (u α)).N k1 k2
-        rcases hn with hn | hn
-        · exact hn rfl
-        · exact hn (by omega) }
+        exact hn.elim (fun hn => hn rfl) fun hn => hn (by omega) }
   refine ⟨D, Q, fun a => by have := (hLm _ (hHm a).1).2.1; change 0 < (R (kh a)).W - 2; linarith,
       fun α => ?_, fun b ⟨k, hk, hr⟩ hb => ?_⟩
   · obtain ⟨b, b1, b2, b3⟩ := exists_down (ori H.pos A (u α)) (hsrc α) (htgt α)
@@ -454,18 +463,13 @@ theorem build (hQ : QuadMap) (H : Sys (U \ ⋃ i, K i) (allF U K) (allP P P₀) 
     · refine (hM α z hz).trans ?_
       rw [← b3]; rfl
   · obtain ⟨s, hs'⟩ : ∃ s, (up P₀ h₀ b).Eqv (ori H.pos A (k, s)) := by
-      rcases hr with hr | hr
-      exacts [⟨true, hr⟩, ⟨false, hr⟩]
+      exact hr.elim (fun hr => ⟨true, hr⟩) fun hr => ⟨false, hr⟩
     have hW : (R k).W = b.wid := by rw [← (R k).wid, ← hr.wid H hQ]; rfl
     have he : (ori H.pos A (k, s)).e = some b.e := hs'.1.symm
     have hf : (ori H.pos A (k, s)).f = some b.f := hs'.2.1.symm
-    have hk' : k ∈ Hs := by
-      refine Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨hk, by rw [hW]; exact hb, ?_⟩, ?_⟩
-          <;> cases s
-      · intro h; rw [show (A k).e = some b.f from hf] at h; cases h
-      · intro h; rw [show (A k).e = some b.e from he] at h; cases h
-      · intro h; rw [show (A k).f = some b.e from he] at h; cases h
-      · intro h; rw [show (A k).f = some b.f from hf] at h; cases h
+    obtain ⟨he', hf'⟩ := ends_ne_none_of_ori H.pos A he hf
+    have hk' : k ∈ Hs :=
+      Finset.mem_filter.2 ⟨Finset.mem_filter.2 ⟨hk, by rw [hW]; exact hb, he'⟩, hf'⟩
     have hu0 : u (kh.symm ⟨k, hk'⟩, s) = (k, s) := by simp only [u, Equiv.apply_symm_apply]
     obtain ⟨n, hn⟩ := hs'.J
     refine ⟨(kh.symm ⟨k, hk'⟩, s), ⟨?_, ?_, ?_, -n, ?_⟩, ?_⟩

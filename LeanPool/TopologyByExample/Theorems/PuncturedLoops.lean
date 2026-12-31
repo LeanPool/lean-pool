@@ -62,14 +62,14 @@ def squareDiscHomeoFin2I : SquareDisc ≃ₜ (Fin 2 → I) where
     fin_cases i <;> dsimp <;> ring
   continuous_toFun := continuous_pi fun i ↦ by
     fin_cases i
-    · exact (((continuous_fst.comp continuous_subtype_val).add
+    · exact (((continuous_fst.comp continuous_subtypeVal).add
         continuous_const).div_const 2).subtype_mk _
-    · exact (((continuous_snd.comp continuous_subtype_val).add
+    · exact (((continuous_snd.comp continuous_subtypeVal).add
         continuous_const).div_const 2).subtype_mk _
   continuous_invFun := Continuous.subtype_mk
-    (((continuous_const.mul (continuous_subtype_val.comp (continuous_apply 0))).sub
+    (((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply 0))).sub
       continuous_const).prodMk
-      ((continuous_const.mul (continuous_subtype_val.comp (continuous_apply 1))).sub
+      ((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply 1))).sub
         continuous_const)) fun f ↦ by
     dsimp only [Pi.sub_apply, Pi.mul_apply, Function.comp_apply]
     rw [max_le_iff, abs_le, abs_le]
@@ -192,8 +192,8 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       have hδ₀ : 0 < δ₀ := (Finset.lt_inf'_iff hFne).2 fun u _ ↦ hδ u
       have hnhds : {q : SquareDisc | normInf q.val < δ₀} ∈ 𝓝 p := by
         have hopen : IsOpen {q : SquareDisc | normInf q.val < δ₀} :=
-          isOpen_lt ((continuous_fst.comp continuous_subtype_val).abs.max
-            (continuous_snd.comp continuous_subtype_val).abs) continuous_const
+          isOpen_lt ((continuous_fst.comp continuous_subtypeVal).abs.max
+            (continuous_snd.comp continuous_subtypeVal).abs) continuous_const
         exact hopen.mem_nhds (by simp [normInf, hp, hδ₀])
       filter_upwards [hnhds] with q hq
       have hRp : R p = rad c := by simp [R, hp]
@@ -208,7 +208,7 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
           by linarith [hnorm_pos q.val hq0]⟩ (by dsimp; linarith) v hvW
     · -- Continuity away from `(0, 0)`
       have hnhds : {q : SquareDisc | q.val ≠ (0, 0)} ∈ 𝓝 p :=
-        (isClosed_singleton.isOpen_compl.preimage continuous_subtype_val).mem_nhds hp
+        (isClosed_singleton.isOpen_compl.preimage continuous_subtypeVal).mem_nhds hp
       let f0 : SquareDisc → ℝ × ℝ := fun q ↦
         G (⟨max 0 (min 1 (1 - normInf q.val)), le_max_left _ _,
             max_le zero_le_one (min_le_left _ _)⟩,
@@ -222,12 +222,12 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
           (if hq : q.val = (0, 0) then (⟨(1, 0), by norm_num⟩ : SquareBdy)
            else ⟨rad q.val, hrad_norm q.val hq⟩).val) p
         have hnorm_cont : Continuous (fun q : SquareDisc ↦ normInf q.val) :=
-          (continuous_fst.comp continuous_subtype_val).abs.max
-            (continuous_snd.comp continuous_subtype_val).abs
+          (continuous_fst.comp continuous_subtypeVal).abs.max
+            (continuous_snd.comp continuous_subtypeVal).abs
         have hrad_at : ContinuousAt (fun q : SquareDisc ↦ rad q.val) p :=
-          ((continuous_fst.comp continuous_subtype_val).continuousAt.div hnorm_cont.continuousAt
+          ((continuous_fst.comp continuous_subtypeVal).continuousAt.div hnorm_cont.continuousAt
             (hnorm_pos p.val hp).ne').prodMk
-          ((continuous_snd.comp continuous_subtype_val).continuousAt.div hnorm_cont.continuousAt
+          ((continuous_snd.comp continuous_subtypeVal).continuousAt.div hnorm_cont.continuousAt
             (hnorm_pos p.val hp).ne')
         refine hrad_at.congr ?_
         filter_upwards [hnhds] with q hq
@@ -236,8 +236,8 @@ theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
           (⟨max 0 (min 1 (1 - normInf q.val)), le_max_left _ _,
             max_le zero_le_one (min_le_left _ _)⟩ : I)) := by
         have hnorm_cont : Continuous (fun q : SquareDisc ↦ normInf q.val) :=
-          (continuous_fst.comp continuous_subtype_val).abs.max
-            (continuous_snd.comp continuous_subtype_val).abs
+          (continuous_fst.comp continuous_subtypeVal).abs.max
+            (continuous_snd.comp continuous_subtypeVal).abs
         exact (continuous_const.max (continuous_const.min
           (continuous_const.sub hnorm_cont))).subtype_mk _
       have hf0_at : ContinuousAt f0 p :=
@@ -321,7 +321,7 @@ theorem closedHalfPlane_boundary_loops (x : ℝ) :
   let V : Set (ℝ × Set.Ico (0 : ℝ) 1) :=
     Ioo (x - ε) (x + ε) ×ˢ {t : Set.Ico (0 : ℝ) 1 | (t : ℝ) < ε}
   have hVo : IsOpen V :=
-    isOpen_Ioo.prod (isOpen_Iio.preimage continuous_subtype_val)
+    isOpen_Ioo.prod (isOpen_Iio.preimage continuous_subtypeVal)
   have hVmem : (x, (⟨0, le_rfl, zero_lt_one⟩ : Set.Ico (0 : ℝ) 1)) ∈ V :=
     ⟨⟨by linarith, by linarith⟩, hε⟩
   have hVU : V ⊆ U := by
@@ -341,12 +341,12 @@ theorem closedHalfPlane_boundary_loops (x : ℝ) :
         nlinarith [p.1.property.1, p.1.property.2, hεhalf]⟩)
   have hHcont : Continuous H := by
     refine Continuous.prodMk ?_ (Continuous.subtype_mk ?_ _)
-    · exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    · exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         (continuous_fst.comp (hf.comp continuous_snd))).add
-        ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
-    · exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-        (continuous_subtype_val.comp (continuous_snd.comp (hf.comp continuous_snd)))).add
-        ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
+        ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
+    · exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+        (continuous_subtypeVal.comp (continuous_snd.comp (hf.comp continuous_snd)))).add
+        ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
   refine ⟨H, hHcont, fun t u ↦ ⟨hVU ?_, ?_⟩, fun u ↦ ?_, c, fun u ↦ ?_⟩
   · refine ⟨⟨?_, ?_⟩, ?_⟩
     · have h1 := (hfm u).1.1.1; dsimp [H]
@@ -387,7 +387,7 @@ theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : ℝ) 1)
     ¬HasNullHomotopicPuncturedLoops (ℝ × Set.Ico (0 : ℝ) 1) (x, y) := by
   intro hloops
   let U : Set (ℝ × Set.Ico (0 : ℝ) 1) := univ ×ˢ {t : Set.Ico (0 : ℝ) 1 | 0 < (t : ℝ)}
-  have hUo : IsOpen U := isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtype_val)
+  have hUo : IsOpen U := isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtypeVal)
   obtain ⟨V, hV, hVU, hnull⟩ := hloops U (hUo.mem_nhds ⟨trivial, hy⟩)
   obtain ⟨U₁, hU₁, U₂, hU₂, hVsub⟩ := mem_nhds_prod_iff.1 hV
   obtain ⟨ε₁, hε₁, hball₁⟩ := Metric.mem_nhds_iff.1 hU₁
@@ -417,9 +417,9 @@ theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : ℝ) 1)
       constructor <;> nlinarith⟩)
   have hf_cont : Continuous f :=
     (continuous_const.add (continuous_const.mul
-      (continuous_fst.comp continuous_subtype_val))).prodMk
+      (continuous_fst.comp continuous_subtypeVal))).prodMk
       ((continuous_const.add (continuous_const.mul
-        (continuous_snd.comp continuous_subtype_val))).subtype_mk _)
+        (continuous_snd.comp continuous_subtypeVal))).subtype_mk _)
   have hf_mem : ∀ u : SquareBdy, f u ∈ V \ {(x, y)} := fun u ↦ by
     have hu1 : |u.val.1| ≤ 1 := le_trans (le_max_left _ _) u.property.le
     have hu2 : |u.val.2| ≤ 1 := le_trans (le_max_right _ _) u.property.le
@@ -443,7 +443,7 @@ theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : ℝ) 1)
     (((H p).1 - x) / δ, (((H p).2 : ℝ) - (y : ℝ)) / δ)
   have hH'cont : Continuous H' :=
     (((continuous_fst.comp hHcont).sub continuous_const).div_const δ).prodMk
-      (((continuous_subtype_val.comp (continuous_snd.comp hHcont)).sub
+      (((continuous_subtypeVal.comp (continuous_snd.comp hHcont)).sub
         continuous_const).div_const δ)
   refine ⟨H', hH'cont, fun t u heq ↦ ?_, fun u ↦ ?_, (((c.1 - x) / δ), ((c.2 : ℝ) - (y : ℝ)) / δ),
     fun u ↦ by simp [H', hH1 u]⟩

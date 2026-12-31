@@ -176,16 +176,16 @@ def pathBlock {d : ℕ} (L : ℕ) (Γ : List (Site d)) (b : ℕ) : List (Site d)
   (Γ.drop (b * 3 ^ L)).take (3 ^ L)
 
 private theorem get_mem_pathBlock {d L : ℕ} (Γ : List (Site d))
-    (t : Fin Γ.length) : Γ.get t ∈ pathBlock L Γ (t.1 / 3 ^ L) := by
+    (t : Fin Γ.length) : Γ.get t ∈ pathBlock L Γ (t.val / 3 ^ L) := by
   let q := 3 ^ L
-  let b := t.1 / q
-  let r := t.1 % q
+  let b := t.val / q
+  let r := t.val % q
   have hq : 0 < q := pow_pos (by norm_num) L
   have hrq : r < q := Nat.mod_lt _ hq
-  have hindex : b * q + r = t.1 := by
+  have hindex : b * q + r = t.val := by
     dsimp only [b, r]
     rw [Nat.mul_comm]
-    exact Nat.div_add_mod t.1 q
+    exact Nat.div_add_mod t.val q
   have hrDrop : r < (Γ.drop (b * q)).length := by
     rw [List.length_drop]
     omega
@@ -196,7 +196,7 @@ private theorem get_mem_pathBlock {d L : ℕ} (Γ : List (Site d))
   refine ⟨⟨r, hrTake⟩, ?_⟩
   simp only [pathBlock, List.get_eq_getElem,
     List.getElem_take, List.getElem_drop]
-  have hindexFull : t.1 / 3 ^ L * 3 ^ L + r = t.1 := by
+  have hindexFull : t.val / 3 ^ L * 3 ^ L + r = t.val := by
     simpa only [q, b] using hindex
   simp only [hindexFull]
 
@@ -215,9 +215,9 @@ theorem card_touchingCenters_le_three_pow_mul_blocks {d L : ℕ}
     have hzList : z ∈ Γ := List.mem_toFinset.mp hz
     obtain ⟨t, ht⟩ := List.mem_iff_get.mp hzList
     apply Finset.mem_biUnion.mpr
-    have hdiv : t.1 / 3 ^ L ≤ Γ.length / 3 ^ L :=
+    have hdiv : t.val / 3 ^ L ≤ Γ.length / 3 ^ L :=
       Nat.div_le_div_right t.isLt.le
-    refine ⟨t.1 / 3 ^ L, Finset.mem_range.mpr (by omega), ?_⟩
+    refine ⟨t.val / 3 ^ L, Finset.mem_range.mpr (by omega), ?_⟩
     apply Finset.mem_image.mpr
     refine ⟨z, List.mem_toFinset.mpr ?_, hvz⟩
     rw [← ht]

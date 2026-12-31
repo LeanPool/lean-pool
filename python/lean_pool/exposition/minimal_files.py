@@ -9,6 +9,7 @@ building a file from it.
 from __future__ import annotations
 
 import logging
+import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -20,6 +21,10 @@ from lean_pool.registry import load_document
 logger = logging.getLogger(__name__)
 
 FAILURE_CHARACTERS = 200
+# A shard compiles several files at once, and one this large can take the memory of
+# the whole runner. On December 29, 2026 the targets of ErdosNesetril had 144 MB each,
+# and no other file had more than 8 MB.
+MAXIMUM_FILE_BYTES = 32 * 1024**2
 IMPORT = "import "
 # Modules that come with the toolchain; no Lake package builds them.
 TOOLCHAIN_ROOTS = frozenset({"Init", "Lake", "Lean", "Std"})
@@ -54,7 +59,14 @@ def registered_targets(repo_root: Path) -> list[Target]:
 
 def project_data(site_dir: Path, project: str) -> Path:
     """Locate the data that a project's minimal files are built from."""
-    return site_dir / "data" / "projects" / f"{project}.json"
+    return site_dir / "data" / "projects" / f"{project}.json.gz"
+
+
+def _json_bytes(path: Path) -> int:
+    """Read how long a file was before compression, which ends a gzip file."""
+    with path.open("rb") as compressed:
+        compressed.seek(-4, os.SEEK_END)
+        return int.from_bytes(compressed.read(4), "little")
 
 
 def target_path(out_dir: Path, index: int, target: Target) -> Path:
@@ -101,13 +113,18 @@ def _assemble_project(
         _run_builder(repo_root, site_dir, project, files)
     failures = {}
     for target, path in files:
-        if path.is_file():
-            continue
-        result = _run_builder(repo_root, site_dir, project, [(target, path)])
-        if result.returncode != 0:
-            stage = "resolve" if result.returncode == 2 else "build"
-            detail = result.stderr.strip()[:FAILURE_CHARACTERS]
-            failures[path] = AssemblyFailure(stage, detail)
+        if not path.is_file():
+            result = _run_builder(repo_root, site_dir, project, [(target, path)])
+            if result.returncode != 0:
+                stage = "resolve" if result.returncode == 2 else "build"
+                detail = result.stderr.strip()[:FAILURE_CHARACTERS]
+                failures[path] = AssemblyFailure(stage, detail)
+                continue
+        size = path.stat().st_size
+        if size > MAXIMUM_FILE_BYTES:
+            detail = f"{size / 1e6:.0f} MB is too large to compile"
+            failures[path] = AssemblyFailure("build", detail)
+            path.unlink()
     return failures
 
 
@@ -127,7 +144,7 @@ def assemble(
         by_project.setdefault(target.project, []).append((target, path))
     largest_first = sorted(
         by_project,
-        key=lambda project: project_data(site_dir, project).stat().st_size,
+        key=lambda project: _json_bytes(project_data(site_dir, project)),
         reverse=True,
     )
     failures: dict[Path, AssemblyFailure] = {}

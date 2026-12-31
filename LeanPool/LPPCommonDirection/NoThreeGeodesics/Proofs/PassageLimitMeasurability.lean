@@ -48,13 +48,13 @@ private theorem faceDirectedSequence_iff_tendsto_targetFilter
     (g : DifferentiableShape) (ξ : Direction)
     (hCompact : IsCompact (gFace g ξ)) (v : ℕ → Lattice) :
     IsFaceDirectedSequence g ξ v ↔ Tendsto v atTop (faceTargetFilter g ξ) := by
-  have hContinuous : Continuous (fun η : Direction => quadrantInclusion η.1) := by
+  have hContinuous : Continuous (fun η : Direction => quadrantInclusion η.val) := by
     dsimp only [quadrantInclusion]
     fun_prop
   have hK : IsCompact (gFaceInRealPlane g ξ) := by
     simpa only [gFaceInRealPlane, Set.image_image] using hCompact.image hContinuous
   have hNonempty : (gFaceInRealPlane g ξ).Nonempty :=
-    ⟨quadrantInclusion ξ.1, ⟨ξ.1, ⟨ξ, rfl, rfl⟩, rfl⟩⟩
+    ⟨quadrantInclusion ξ.val, ⟨ξ.val, ⟨ξ, rfl, rfl⟩, rfl⟩⟩
   change _ ↔ Tendsto v atTop
     (comap latticeNorm atTop ⊓
       comap (fun z => Metric.infDist (normalizedLatticePoint z) (gFaceInRealPlane g ξ)) (𝓝 0))
@@ -89,7 +89,7 @@ any sequence is selected.
 theorem measurableSet_face_directed_passage_limits
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) (ξ : Direction) :
     MeasurableSet {ω : WeightEnvironment | ∀ v : ℕ → Lattice,
       IsFaceDirectedSequence g ξ v → ∀ x y : Lattice,

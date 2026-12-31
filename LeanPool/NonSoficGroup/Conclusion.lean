@@ -774,42 +774,28 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
     (hV : Tendsto (fun n => Fintype.card (V n)) atTop atTop)
     (root : (n : ℕ) → ℕ → Finset (V n))
     (source : (n : ℕ) → Finset (V n))
-    (hroot : ∀ r : ℕ,
-      Tendsto
-        (fun n => ((root n r).card : ℝ) / Fintype.card (V n))
-        atTop (𝓝 0))
-    (hsource : Tendsto
-      (fun n => ((source n).card : ℝ) / Fintype.card (V n))
-      atTop (𝓝 0))
+    (hroot : ∀ r : ℕ, Tendsto (fun n => ((root n r).card : ℝ) / Fintype.card (V n)) atTop (𝓝 0))
+    (hsource : Tendsto (fun n => ((source n).card : ℝ) / Fintype.card (V n)) atTop (𝓝 0))
     (δ : ℕ → ℝ)
     (hδpositive : ∀ j, 0 < δ j)
     (hδ : Tendsto δ atTop (𝓝 0))
     (R : ℕ → ℕ) (hR : ∀ j, j ≤ R j)
     (d : ℕ) (hd : 0 < d)
     (ell q : ℝ) (hell : 0 < ell) (hq : q < 1) :
-    ∃ m rootError t : ℕ → ℕ,
-      Tendsto m atTop atTop ∧
-      Tendsto (fun n => R (m n)) atTop atTop ∧
+    ∃ m rootError t : ℕ → ℕ, Tendsto m atTop atTop ∧ Tendsto (fun n => R (m n)) atTop atTop ∧
       Tendsto (fun n => δ (m n)) atTop (𝓝 0) ∧
       Tendsto
         (fun n =>
           (((root n (R (m n)) ∪ source n).card : ℝ) /
             (δ (m n) * (Fintype.card (V n) : ℝ))))
         atTop (𝓝 0) ∧
-      (∀ n,
-        rootError n =
-          Nat.ceil (δ (m n) * (Fintype.card (V n) : ℝ))) ∧
-      (∀ n,
-        δ (m n) ≤
-          (rootError n : ℝ) / (Fintype.card (V n) : ℝ)) ∧
+      (∀ n, rootError n = Nat.ceil (δ (m n) * (Fintype.card (V n) : ℝ))) ∧
+      (∀ n, δ (m n) ≤ (rootError n : ℝ) / (Fintype.card (V n) : ℝ)) ∧
       Tendsto
         (fun n =>
           (rootError n : ℝ) / (Fintype.card (V n) : ℝ))
         atTop (𝓝 0) ∧
-      (∀ n,
-        t n =
-          2 * d * (root n (R (m n)) ∪ source n).card +
-            rootError n + 1) ∧
+      (∀ n, t n = 2 * d * (root n (R (m n)) ∪ source n).card + rootError n + 1) ∧
       (∀ n, 0 < t n) ∧
       (∀ n,
         2 * d * (root n (R (m n))).card ≤ t n) ∧
@@ -820,18 +806,11 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
         (fun n =>
           (t n : ℝ) / (Fintype.card (V n) : ℝ))
         atTop (𝓝 0) ∧
-      (∀ n,
-        ell * δ (m n) / (2 * (ell + 8 * (d : ℝ))) ≤
-          ell * (t n : ℝ) /
+      (∀ n, ell * δ (m n) / (2 * (ell + 8 * (d : ℝ))) ≤ ell * (t n : ℝ) /
             (2 * (ell + 8 * (d : ℝ)) *
               (Fintype.card (V n) : ℝ))) ∧
-      (∀ᶠ n in atTop,
-        (10 : ℝ) * (t n : ℝ) <
-          ell * (Fintype.card (V n) : ℝ)) ∧
-      (∀ᶠ n in atTop,
-        (5 : ℝ) *
-            (4 + ell *
-              (216 / ((d : ℝ) * (1 - q) ^ 2) +
+      (∀ᶠ n in atTop, (10 : ℝ) * (t n : ℝ) < ell * (Fintype.card (V n) : ℝ)) ∧
+      (∀ᶠ n in atTop, (5 : ℝ) * (4 + ell * (216 / ((d : ℝ) * (1 - q) ^ 2) +
                 1 / (d : ℝ))) * (t n : ℝ) ≤
           ell * (Fintype.card (V n) : ℝ)) := by
   classical
@@ -840,10 +819,7 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
     fun n j => root n (R j) ∪ source n
   have hNpositive (n : ℕ) : (0 : ℝ) < N n := by
     exact_mod_cast hVpositive n
-  have hunion (j : ℕ) :
-      Tendsto
-        (fun n => ((B n j).card : ℝ) / (N n : ℝ))
-        atTop (𝓝 0) := by
+  have hunion (j : ℕ) : Tendsto (fun n => ((B n j).card : ℝ) / (N n : ℝ)) atTop (𝓝 0) := by
     simpa only [B, N] using
       union_card_ratio_tendsto_zero V hVpositive
         (fun n => root n (R j)) source (hroot (R j)) hsource
@@ -851,9 +827,7 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
     (((B n j).card : ℝ) / (N n : ℝ)) / δ j
   have hepositive (n j : ℕ) : 0 ≤ e n j := by
     dsimp [e]
-    exact div_nonneg
-      (div_nonneg (Nat.cast_nonneg _) (hNpositive n).le)
-      (hδpositive j).le
+    exact div_nonneg (div_nonneg (Nat.cast_nonneg _) (hNpositive n).le) (hδpositive j).le
   have hevanishes (j : ℕ) :
       Tendsto (fun n => e n j) atTop (𝓝 0) := by
     simpa only [zero_div] using (hunion j).div_const (δ j)
@@ -873,9 +847,7 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
     funext n
     dsimp [e]
     ring
-  have hbadselected : Tendsto
-      (fun n => ((B n (m n)).card : ℝ) / (N n : ℝ))
-      atTop (𝓝 0) := by
+  have hbadselected : Tendsto (fun n => ((B n (m n)).card : ℝ) / (N n : ℝ)) atTop (𝓝 0) := by
     have hp := hrelative.mul hδm
     convert hp using 1
     · funext n
@@ -883,9 +855,7 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
       rw [div_mul_eq_mul_div, mul_comm _ (δ (m n)),
         mul_div_mul_left _ _ hne]
     · norm_num
-  have honeover : Tendsto
-      (fun n => (1 : ℝ) / (N n : ℝ))
-      atTop (𝓝 0) :=
+  have honeover : Tendsto (fun n => (1 : ℝ) / (N n : ℝ)) atTop (𝓝 0) :=
     (tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).comp hV
   let rootError : ℕ → ℕ :=
     fun n => Nat.ceil (δ (m n) * (N n : ℝ))
@@ -893,25 +863,16 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
       δ (m n) ≤ (rootError n : ℝ) / (N n : ℝ) := by
     apply (le_div_iff₀ (hNpositive n)).2
     exact Nat.le_ceil _
-  have hrootupper (n : ℕ) :
-      (rootError n : ℝ) / (N n : ℝ) ≤
-        δ (m n) + 1 / (N n : ℝ) := by
+  have hrootupper (n : ℕ) : (rootError n : ℝ) / (N n : ℝ) ≤ δ (m n) + 1 / (N n : ℝ) := by
     apply (div_le_iff₀ (hNpositive n)).2
-    have hceil :=
-      (Nat.ceil_lt_add_one
-        (mul_nonneg (hδpositive (m n)).le
-          (hNpositive n).le)).le
+    have hceil := (Nat.ceil_lt_add_one (mul_nonneg (hδpositive (m n)).le (hNpositive n).le)).le
     have hone : (1 / (N n : ℝ)) * (N n : ℝ) = 1 := by
       field_simp [ne_of_gt (hNpositive n)]
     change (rootError n : ℝ) ≤ _
     dsimp [rootError] at hceil ⊢
     linarith only [hceil, hone]
-  have hrootlimit : Tendsto
-      (fun n => (rootError n : ℝ) / (N n : ℝ))
-      atTop (𝓝 0) := by
-    have hupper : Tendsto
-        (fun n => δ (m n) + 1 / (N n : ℝ))
-        atTop (𝓝 0) := by
+  have hrootlimit : Tendsto (fun n => (rootError n : ℝ) / (N n : ℝ)) atTop (𝓝 0) := by
+    have hupper : Tendsto (fun n => δ (m n) + 1 / (N n : ℝ)) atTop (𝓝 0) := by
       simpa only [one_div, add_zero] using hδm.add honeover
     exact squeeze_zero (fun n => by positivity) hrootupper hupper
   let t : ℕ → ℕ :=
@@ -932,9 +893,7 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
   have hrooterrorbudget (n : ℕ) : rootError n ≤ t n := by
     dsimp [t]
     omega
-  have htzero : Tendsto
-      (fun n => (t n : ℝ) / (N n : ℝ))
-      atTop (𝓝 0) := by
+  have htzero : Tendsto (fun n => (t n : ℝ) / (N n : ℝ)) atTop (𝓝 0) := by
     have hscaled : Tendsto
         (fun n =>
           ((2 * d : ℕ) : ℝ) *
@@ -953,9 +912,7 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
     exact_mod_cast hd
   have hden : 0 < (2 : ℝ) * (ell + 8 * (d : ℝ)) := by
     positivity
-  have htarget (n : ℕ) :
-      ell * δ (m n) / (2 * (ell + 8 * (d : ℝ))) ≤
-        ell * (t n : ℝ) /
+  have htarget (n : ℕ) : ell * δ (m n) / (2 * (ell + 8 * (d : ℝ))) ≤ ell * (t n : ℝ) /
           (2 * (ell + 8 * (d : ℝ)) * (N n : ℝ)) := by
     have hratio : δ (m n) ≤ (t n : ℝ) / (N n : ℝ) := by
       calc
@@ -974,12 +931,8 @@ private theorem exists_prescribed_radius_union_source_completed_tolerance
       _ = ell * (t n : ℝ) /
             (2 * (ell + 8 * (d : ℝ)) * (N n : ℝ)) := by
         field_simp [ne_of_gt (hNpositive n), ne_of_gt hden]
-  have hten :
-      ∀ᶠ n in atTop,
-        (10 : ℝ) * (t n : ℝ) < ell * (N n : ℝ) :=
-    eventually_scaled_tolerance_lt
-      N t (fun n => hVpositive n) htzero
-      10 ell (by norm_num) hell
+  have hten : ∀ᶠ n in atTop, (10 : ℝ) * (t n : ℝ) < ell * (N n : ℝ) :=
+    eventually_scaled_tolerance_lt N t (fun n => hVpositive n) htzero 10 ell (by norm_num) hell
   let c : ℝ :=
     5 * (4 + ell *
       (216 / ((d : ℝ) * (1 - q) ^ 2) + 1 / (d : ℝ)))
@@ -2215,39 +2168,23 @@ private theorem sourceAmbientActualInverse_crossing_density_tendsto_zero
           hinverse
 
 private theorem exists_source_common_log_rank_with_ambient_midrank_variance
-    (A : SoficApproximation
-      (prefixElementaryGroup ninePrefixCode))
-    (SΓ : Finset
-      (prefixElementaryGroup alphaPrefixCode))
-    (SG : Finset
-      (prefixElementaryGroup ninePrefixCode))
-    (QΓ QG : (n : ℕ) →
-      Finpartition (Finset.univ : Finset (Fin (A.model n).size)))
+    (A : SoficApproximation (prefixElementaryGroup ninePrefixCode))
+    (SΓ : Finset (prefixElementaryGroup alphaPrefixCode))
+    (SG : Finset (prefixElementaryGroup ninePrefixCode))
+    (QΓ QG : (n : ℕ) → Finpartition (Finset.univ : Finset (Fin (A.model n).size)))
     (γG : ℝ)
     (hsymmetricG : ∀ g ∈ SG, g⁻¹ ∈ SG)
-    (hgeneratesG : Subgroup.closure
-      (SG : Set
-        (prefixElementaryGroup ninePrefixCode)) =
-          ⊤)
-    (hpositive : Subgroup.closure
-      (Set.range
-        (KunExactActualSourceAmbientGenerators.sourcePositiveGeneratorMap
-          SΓ)) = ⊤)
+    (hgeneratesG : Subgroup.closure (SG : Set (prefixElementaryGroup ninePrefixCode)) = ⊤)
+    (hpositive : Subgroup.closure (Set.range
+        (KunExactActualSourceAmbientGenerators.sourcePositiveGeneratorMap SΓ)) = ⊤)
     (hγG : 0 < γG)
     (hexpandG : ∀ n C, C ∈ (QG n).parts →
       ∀ E : Finset (Fin (A.model n).size), E ⊆ C →
-        2 * E.card ≤ C.card →
-          γG * (E.card : ℝ) ≤
-            (boundary
-              (fun i : ↥SG =>
-                (A.model n).action
-                  (i : prefixElementaryGroup
-                    ninePrefixCode)) E : ℝ))
+        2 * E.card ≤ C.card → γG * (E.card : ℝ) ≤ (boundary (fun i : ↥SG =>
+                (A.model n).action (i : prefixElementaryGroup ninePrefixCode)) E : ℝ))
     (hboundaryΓ : Tendsto
       (fun n =>
-        (∑ C ∈ (QΓ n).parts,
-          (boundary
-            (fun i : ↥SΓ =>
+        (∑ C ∈ (QΓ n).parts, (boundary (fun i : ↥SΓ =>
               (A.model n).action
                 (SourceGeneratedWordCrossing.sourceAlphaInclusion
                   (i : prefixElementaryGroup
@@ -2256,12 +2193,8 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
       atTop (𝓝 0))
     (hboundaryG : Tendsto
       (fun n =>
-        (∑ C ∈ (QG n).parts,
-          (boundary
-            (fun i : ↥SG =>
-              (A.model n).action
-                (i : prefixElementaryGroup
-                  ninePrefixCode)) C : ℝ)) /
+        (∑ C ∈ (QG n).parts, (boundary (fun i : ↥SG =>
+              (A.model n).action (i : prefixElementaryGroup ninePrefixCode)) C : ℝ)) /
               (A.model n).size)
       atTop (𝓝 0))
     (eta H : ℕ → ℝ)
@@ -2272,35 +2205,20 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
     (hratio : Tendsto (fun n => eta n / H n) atTop (𝓝 0))
     (hoverlap : ∀ j : Fin 2, Tendsto
       (fun n =>
-        (∑ C ∈ insufficientOverlapComponents
-          (transportedUnivFinpartition
-            (QΓ n)
-            ((A.model n).action
-              (KunExactActualSourceAmbientGenerators.sourceCompressionTable
-                j)))
+        (∑ C ∈ insufficientOverlapComponents (transportedUnivFinpartition (QΓ n)
+            ((A.model n).action (KunExactActualSourceAmbientGenerators.sourceCompressionTable j)))
           (QΓ n) (eta n), (C.card : ℝ)) /
             (A.model n).size)
       atTop (𝓝 0))
     (hloss : ∀ j : Fin 2, Tendsto
       (fun n =>
-        (∑ C ∈
-          (transportedUnivFinpartition
-            (QΓ n)
-            ((A.model n).action
+        (∑ C ∈ (transportedUnivFinpartition (QΓ n) ((A.model n).action
               (KunExactActualSourceAmbientGenerators.sourceCompressionTable
                 j))).parts,
-          ((C.card : ℝ) -
-            ((C ∩ maximumOverlapPart (QΓ n) C).card : ℝ))) /
-              (A.model n).size)
+          ((C.card : ℝ) - ((C ∩ maximumOverlapPart (QΓ n) C).card : ℝ))) / (A.model n).size)
       atTop (𝓝 0)) :
-    ∃ r : ℕ → ℝ,
-      (∀ n, r n ∈ Set.Ico 0 (H n)) ∧
-      Tendsto
-        (fun n =>
-          (∑ C ∈ (QG n).parts,
-            (C.card : ℝ) *
-              midrankVariance
-                (componentRankMassList C
+    ∃ r : ℕ → ℝ, (∀ n, r n ∈ Set.Ico 0 (H n)) ∧ Tendsto (fun n =>
+          (∑ C ∈ (QG n).parts, (C.card : ℝ) * midrankVariance (componentRankMassList C
                   (SourceCommonOffsetMidrankEnergy.componentLogRank
                     (QΓ n) (H n) (r n)))) /
                 (A.model n).size)
@@ -2324,19 +2242,13 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
             alphaPrefixCode))
   let T : (n : ℕ) → Fin 2 → Equiv.Perm (Fin (A.model n).size) :=
     fun n j =>
-      (A.model n).action
-        (KunExactActualSourceAmbientGenerators.sourceCompressionTable
-          j)
+      (A.model n).action (KunExactActualSourceAmbientGenerators.sourceCompressionTable j)
   have hcrossΓ : ∀ i : ↥SΓ, Tendsto
       (fun n =>
-        ((partitionWordCrossing (QΓ n)
-          (σ n i)).card : ℝ) /
-            Fintype.card (Fin (A.model n).size))
+        ((partitionWordCrossing (QΓ n) (σ n i)).card : ℝ) / Fintype.card (Fin (A.model n).size))
       atTop (𝓝 0) := by
     intro i
-    exact
-      SourceGeneratedWordCrossing.generator_crossing_density_tendsto_zero
-        QΓ σ
+    exact SourceGeneratedWordCrossing.generator_crossing_density_tendsto_zero QΓ σ
         (by simpa only [σ, Fintype.card_fin] using hboundaryΓ)
         i
   have haction (n : ℕ) (i : ↥SΓ ⊕ Fin 2) :
@@ -2347,9 +2259,7 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
     cases i <;> rfl
   have hcrossG : Tendsto
       (fun n =>
-        (∑ i : ↥SΓ ⊕ Fin 2,
-          ((partitionWordCrossing
-            (QG n) (Sum.elim (σ n) (T n) i)).card : ℝ)) /
+        (∑ i : ↥SΓ ⊕ Fin 2, ((partitionWordCrossing (QG n) (Sum.elim (σ n) (T n) i)).card : ℝ)) /
               Fintype.card (Fin (A.model n).size))
       atTop (𝓝 0) := by
     simpa only [haction, Fintype.card_fin]
@@ -2392,9 +2302,7 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
     simpa only [f, b, Fintype.card_fin] using hmidpoint
   have hpositiveEnergy : Tendsto
       (fun n =>
-        (∑ i : ↥SΓ ⊕ Fin 2,
-          KunPositiveWordMidrankEnergy.squaredPermutationEnergy
-            (f n)
+        (∑ i : ↥SΓ ⊕ Fin 2, KunPositiveWordMidrankEnergy.squaredPermutationEnergy (f n)
             ((A.model n).action
               (KunExactActualSourceAmbientGenerators.sourcePositiveGeneratorMap
                 SΓ i))) /
@@ -2417,26 +2325,16 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
       (KunExactActualSourceAmbientGenerators.sourcePositiveGeneratorMap
         SΓ)
       hpositive f hf0 hf1 hpositiveEnergy SG
-  have hgeneratorSum (n : ℕ) :
-      (∑ g ∈ SG,
-        KunPositiveWordMidrankEnergy.squaredPermutationEnergy
+  have hgeneratorSum (n : ℕ) : (∑ g ∈ SG, KunPositiveWordMidrankEnergy.squaredPermutationEnergy
           (f n) ((A.model n).action g)) =
-      ∑ i : ↥SG,
-        KunPositiveWordMidrankEnergy.squaredPermutationEnergy
-          (f n)
-          ((A.model n).action
+      ∑ i : ↥SG, KunPositiveWordMidrankEnergy.squaredPermutationEnergy (f n) ((A.model n).action
             (i : prefixElementaryGroup
               ninePrefixCode)) := by
     rw [← Finset.sum_coe_sort SG]
   have hsubtypeEnergy : Tendsto
       (fun n =>
-        (∑ i : ↥SG,
-          KunPositiveWordMidrankEnergy.squaredPermutationEnergy
-            (f n)
-            ((A.model n).action
-              (i : prefixElementaryGroup
-                ninePrefixCode))) /
-                (A.model n).size)
+        (∑ i : ↥SG, KunPositiveWordMidrankEnergy.squaredPermutationEnergy (f n)
+            ((A.model n).action (i : prefixElementaryGroup ninePrefixCode))) / (A.model n).size)
       atTop (𝓝 0) := by
     simpa only [hgeneratorSum] using hgenerators
   have hgeneratorEnergy : Tendsto
@@ -2454,9 +2352,7 @@ private theorem exists_source_common_log_rank_with_ambient_midrank_variance
     weighted_component_midrankVariance_tendsto_zero_of_source_half_expansion
       (fun n => Fin (A.model n).size) (↥SG) QG
       (fun n i =>
-        (A.model n).action
-          (i : prefixElementaryGroup
-            ninePrefixCode))
+        (A.model n).action (i : prefixElementaryGroup ninePrefixCode))
       b γG hγG hexpandG
       (by simpa only [Fintype.card_fin] using hboundaryG)
       (by simpa only [f] using hgeneratorEnergy)
@@ -3112,91 +3008,59 @@ private noncomputable def guardedCanonicalProductRadiusBad
 
 private theorem exists_source_guarded_canonical_selected_components_of_retained_matching
     [DecidableEq SourceK] [DecidableEq SourceJ]
-    (A : SoficApproximation
-      (prefixElementaryGroup ninePrefixCode))
-    (SΓ : Finset
-      (prefixElementaryGroup alphaPrefixCode))
+    (A : SoficApproximation (prefixElementaryGroup ninePrefixCode))
+    (SΓ : Finset (prefixElementaryGroup alphaPrefixCode))
     (hone : 1 ∈ SΓ)
     (hsymmetric : ∀ g ∈ SΓ, g⁻¹ ∈ SΓ)
-    (hgenerates : Subgroup.closure
-      (SΓ : Set
-        (prefixElementaryGroup alphaPrefixCode)) =
-          ⊤)
-    (P Q : (n : ℕ) → Finpartition
-      (Finset.univ : Finset (Fin (A.model n).size)))
+    (hgenerates : Subgroup.closure (SΓ : Set (prefixElementaryGroup alphaPrefixCode)) = ⊤)
+    (P Q : (n : ℕ) → Finpartition (Finset.univ : Finset (Fin (A.model n).size)))
     {κ : Type*} [Fintype κ]
     (σ : (n : ℕ) → κ → Equiv.Perm (Fin (A.model n).size))
     (R : (n : ℕ) → Finset (Finset (Fin (A.model n).size)))
     (hR : ∀ n, R n ⊆ (P n).parts)
-    (D : (n : ℕ) → Finset (Fin (A.model n).size) →
-      Finset (Fin (A.model n).size))
+    (D : (n : ℕ) → Finset (Fin (A.model n).size) → Finset (Fin (A.model n).size))
     (hD : ∀ n C, C ∈ R n → D n C ∈ (Q n).parts)
     (H eta : ℕ → ℝ)
     (hH : Tendsto H atTop (nhds 0))
     (heta : Tendsto eta atTop (nhds 0))
-    (hmajor : ∀ n,
-      eta n ≤ (1 : ℝ) / 2 →
-      2 * (Real.exp (H n) - 1 + 2 * eta n) < 1 →
-        ∀ C, C ∈ R n →
+    (hmajor : ∀ n, eta n ≤ (1 : ℝ) / 2 → 2 * (Real.exp (H n) - 1 + 2 * eta n) < 1 → ∀ C, C ∈ R n →
           (D n C).card < 2 * (C ∩ D n C).card)
-    (hdiscard : Tendsto
-      (fun n =>
+    (hdiscard : Tendsto (fun n =>
         ((((Finset.univ : Finset (Fin (A.model n).size)) \
-          matchedRetainedSupport (R n)).card : ℝ) /
-            (A.model n).size))
+          matchedRetainedSupport (R n)).card : ℝ) / (A.model n).size))
       atTop (nhds 0))
-    (hsymm : Tendsto
-      (fun n =>
-        ((∑ C ∈ R n, (C ∆ D n C).card : ℕ) : ℝ) /
-          (A.model n).size)
+    (hsymm : Tendsto (fun n =>
+        ((∑ C ∈ R n, (C ∆ D n C).card : ℕ) : ℝ) / (A.model n).size)
       atTop (nhds 0))
     (F : Finset SourceJ)
     (E : (n : ℕ) → ℕ → Finset (Fin (A.model n).size))
-    (hE : ∀ k, Tendsto
-      (fun n => ((E n k).card : ℝ) / (A.model n).size)
-      atTop (nhds 0))
-    (hsource : Tendsto
-      (fun n =>
-        (∑ C ∈ (Q n).parts,
-          (boundary
-            (fun i : ↥SΓ =>
-              (A.model n).action
-                (SourceGeneratedWordCrossing.sourceAlphaInclusion
-                  i)) C : ℝ)) /
+    (hE : ∀ k, Tendsto (fun n => ((E n k).card : ℝ) / (A.model n).size) atTop (nhds 0))
+    (hsource : Tendsto (fun n =>
+        (∑ C ∈ (Q n).parts, (boundary (fun i : ↥SΓ =>
+              (A.model n).action (SourceGeneratedWordCrossing.sourceAlphaInclusion i)) C : ℝ)) /
             (A.model n).size)
       atTop (nhds 0))
-    (hboundary : Tendsto
-      (fun n =>
-        (∑ C ∈ (P n).parts, (boundary (σ n) C : ℝ)) /
-          (A.model n).size)
+    (hboundary : Tendsto (fun n =>
+        (∑ C ∈ (P n).parts, (boundary (σ n) C : ℝ)) / (A.model n).size)
       atTop (nhds 0))
     (N₀ : ℕ) :
-    ∃ (N : ℕ) (r : ℕ → ℕ)
-      (C : (n : ℕ) → Finset (Fin (A.model (n + N)).size)),
-      N₀ ≤ N ∧
+    ∃ (N : ℕ) (r : ℕ → ℕ) (C : (n : ℕ) → Finset (Fin (A.model (n + N)).size)), N₀ ≤ N ∧
       (∀ n, eta (n + N) ≤ (1 : ℝ) / 2) ∧
-      (∀ n,
-        2 * (Real.exp (H (n + N)) - 1 +
-          2 * eta (n + N)) < 1) ∧
+      (∀ n, 2 * (Real.exp (H (n + N)) - 1 + 2 * eta (n + N)) < 1) ∧
       Tendsto r atTop atTop ∧
       (∀ n, C n ∈ R (n + N)) ∧
-      Tendsto
-        (fun n =>
-          (boundary (σ (n + N)) (C n) : ℝ) /
-            (C n).card)
+      Tendsto (fun n =>
+          (boundary (σ (n + N)) (C n) : ℝ) / (C n).card)
         atTop (nhds 0) ∧
-      Tendsto
-        (fun n =>
-          (((C n ∩ matchedRadiusBad
-            (P (n + N))
+      Tendsto (fun n =>
+          (((C n ∩ matchedRadiusBad (P (n + N))
             (CanonicalProductRadiusBadMatchedCapture.sourceProductRadiusLabels
               (SourceProductThroughAlpha.sourceCompressedGeneratingFinset SΓ)
               F (r n))
             (((SourceProductThroughAlpha.sourceCompressedLocalProductApproximation
               A).model (n + N)).action)
             (guardedCanonicalProductRadiusBad
-              A SΓ hsymmetric hgenerates F E (n + N) (r n))).card : ℝ) /
-                (C n).card))
+              A SΓ hsymmetric hgenerates F E (n + N) (r n))).card : ℝ) / (C n).card))
         atTop (nhds 0) ∧
       Tendsto (fun n => (C n).card) atTop atTop := by
   classical
@@ -3205,36 +3069,26 @@ private theorem exists_source_guarded_canonical_selected_components_of_retained_
   have hnonempty (n : ℕ) : Nonempty (Fin (A.model n).size) :=
     Fin.pos_iff_nonempty.mp (A.model n).size_pos
   let : ∀ n, Nonempty (Fin (A.model n).size) := hnonempty
-  let SK : Finset SourceK :=
-    SourceProductThroughAlpha.sourceCompressedGeneratingFinset SΓ
+  let SK : Finset SourceK := SourceProductThroughAlpha.sourceCompressedGeneratingFinset SΓ
   let Ap : SoficApproximation (SourceK × SourceJ) :=
     SourceProductThroughAlpha.sourceCompressedLocalProductApproximation A
   let I : ℕ → Finset (SourceK × SourceJ) := fun k =>
-    CanonicalProductRadiusBadMatchedCapture.sourceProductRadiusLabels
-      SK F k
-  let w : (n : ℕ) → SourceK × SourceJ →
-      Equiv.Perm (Fin (A.model n).size) :=
+    CanonicalProductRadiusBadMatchedCapture.sourceProductRadiusLabels SK F k
+  let w : (n : ℕ) → SourceK × SourceJ → Equiv.Perm (Fin (A.model n).size) :=
     fun n z => (Ap.model n).action z
   let B : (n : ℕ) → ℕ → Finset (Fin (A.model n).size) :=
-    fun n k => guardedCanonicalProductRadiusBad
-      A SΓ hsymmetric hgenerates F E n k
-  have hSKone : 1 ∈ SK :=
-    SourceProductThroughAlpha.sourceCompressedGeneratingFinset_one_mem
+    fun n k => guardedCanonicalProductRadiusBad A SΓ hsymmetric hgenerates F E n k
+  have hSKone : 1 ∈ SK := SourceProductThroughAlpha.sourceCompressedGeneratingFinset_one_mem
       SΓ hone
   have hSKsym : ∀ g ∈ SK, g⁻¹ ∈ SK :=
-    SourceProductThroughAlpha.sourceCompressedGeneratingFinset_inv_mem
-      SΓ hsymmetric
+    SourceProductThroughAlpha.sourceCompressedGeneratingFinset_inv_mem SΓ hsymmetric
   have hSKgen : Subgroup.closure (SK : Set SourceK) = ⊤ :=
     SourceProductThroughAlpha.sourceCompressedGeneratingFinset_closure
       SΓ hgenerates
-  have hU (n : ℕ) :
-      (Finset.univ : Finset (Fin (A.model n).size)).Nonempty :=
-    Finset.univ_nonempty
+  have hU (n : ℕ) : (Finset.univ : Finset (Fin (A.model n).size)).Nonempty := Finset.univ_nonempty
   have hword (k : ℕ) : Tendsto
       (fun n =>
-        ((∑ z ∈ I k,
-          (partitionWordCrossing
-            (Q n) (w n z)).card : ℕ) : ℝ) /
+        ((∑ z ∈ I k, (partitionWordCrossing (Q n) (w n z)).card : ℕ) : ℝ) /
             (Finset.univ : Finset (Fin (A.model n).size)).card)
       atTop (nhds 0) := by
     simpa only [I, w, Ap, SK, Finset.card_univ,
@@ -3299,19 +3153,13 @@ private theorem exists_source_guarded_canonical_selected_components_of_retained_
             Ap SK hSKsym hSKgen F n k).card : ℝ) /
               (A.model n).size +
             ((E n k).card : ℝ) / (A.model n).size := by ring
-  have hrealize :
-      ∀ n k (C : Finset (Fin (A.model n).size)), C ∈ R n →
-        ∀ x ∈ C,
-          x ∉ matchedRadiusBad
-            (P n) (I k) (w n) (B n k) →
-            ∃ f : SourceK → Fin (A.model n).size,
+  have hrealize : ∀ n k (C : Finset (Fin (A.model n).size)), C ∈ R n → ∀ x ∈ C,
+          x ∉ matchedRadiusBad (P n) (I k) (w n) (B n k) → ∃ f : SourceK → Fin (A.model n).size,
               Set.MapsTo f (↑(SK ^ (k / 2)) : Set SourceK)
                 (↑C : Set (Fin (A.model n).size)) ∧
               Set.InjOn f (↑(SK ^ (k / 2)) : Set SourceK) := by
     intro n k C hCR x hx hgood
-    have hgoodcanonical :
-        x ∉ matchedRadiusBad
-          (P n) (I k) (w n)
+    have hgoodcanonical : x ∉ matchedRadiusBad (P n) (I k) (w n)
           (CanonicalProductRadiusBadMatchedCapture.canonicalProductRadiusBad
             Ap SK hSKsym hSKgen F n k) := by
       intro hxcan
@@ -3367,37 +3215,24 @@ open scoped BigOperators symmDiff
 private theorem exists_actual_source_u_retained_matching
     (A : SoficApproximation
       (prefixElementaryGroup ninePrefixCode)) :
-    ∃ (SΓ : Finset
-          (prefixElementaryGroup
-            alphaPrefixCode))
-      (QΓ : (n : ℕ) →
+    ∃ (SΓ : Finset (prefixElementaryGroup alphaPrefixCode)) (QΓ : (n : ℕ) →
         Finpartition (Finset.univ : Finset (Fin (A.model n).size)))
       (γΓ : ℝ)
       (H eta r : ℕ → ℝ)
       (R : (n : ℕ) → Finset (Finset (Fin (A.model n).size))),
       1 ∈ SΓ ∧
       (∀ g ∈ SΓ, g⁻¹ ∈ SΓ) ∧
-      Subgroup.closure
-        (SΓ : Set
-          (prefixElementaryGroup
-            alphaPrefixCode)) = ⊤ ∧
+      Subgroup.closure (SΓ : Set (prefixElementaryGroup alphaPrefixCode)) = ⊤ ∧
       0 < γΓ ∧
-      (∀ n, ∀ C ∈ (QΓ n).parts,
-        ∀ E : Finset (Fin (A.model n).size),
-          E ⊆ C →
-          2 * E.card ≤ C.card →
-          γΓ * (E.card : ℝ) ≤
-            (boundary
-              (fun i : ↥SΓ =>
+      (∀ n, ∀ C ∈ (QΓ n).parts, ∀ E : Finset (Fin (A.model n).size), E ⊆ C → 2 * E.card ≤ C.card →
+          γΓ * (E.card : ℝ) ≤ (boundary (fun i : ↥SΓ =>
                 (A.model n).action
                   (SourceBothCompressionNormalization.sourceAlphaElement
                     (i : prefixElementaryGroup
                       alphaPrefixCode))) E : ℝ)) ∧
       Tendsto
         (fun n =>
-          (∑ C ∈ (QΓ n).parts,
-            (boundary
-              (fun i : ↥SΓ =>
+          (∑ C ∈ (QΓ n).parts, (boundary (fun i : ↥SΓ =>
                 (A.model n).action
                   (SourceBothCompressionNormalization.sourceAlphaElement
                     (i : prefixElementaryGroup
@@ -3410,27 +3245,16 @@ private theorem exists_actual_source_u_retained_matching
       (∀ n, eta n < 1) ∧
       Tendsto eta atTop (𝓝 0) ∧
       (∀ n, r n ∈ Set.Ico 0 (H n)) ∧
-      (∀ n,
-        R n =
-          SourceRetainedActualMatching.retainedTransportedComponents
-            (QΓ n)
+      (∀ n, R n = SourceRetainedActualMatching.retainedTransportedComponents (QΓ n)
             ((A.model n).action
               SourceBothCompressionNormalization.sourceCompressionUElement)
             (H n) (r n) (eta n)) ∧
-      (∀ n,
-        R n ⊆
-          (transportedUnivFinpartition
-            (QΓ n)
-            ((A.model n).action
+      (∀ n, R n ⊆ (transportedUnivFinpartition (QΓ n) ((A.model n).action
               SourceBothCompressionNormalization.sourceCompressionUElement)).parts) ∧
       (∀ n C, C ∈ R n →
         maximumOverlapPart (QΓ n) C ∈ (QΓ n).parts) ∧
-      (∀ n, eta n ≤ (1 : ℝ) / 2 →
-        2 * (Real.exp (H n) - 1 + 2 * eta n) < 1 →
-          ∀ C, C ∈ R n →
-            (maximumOverlapPart (QΓ n) C).card <
-              2 * (C ∩ maximumOverlapPart
-                (QΓ n) C).card) ∧
+      (∀ n, eta n ≤ (1 : ℝ) / 2 → 2 * (Real.exp (H n) - 1 + 2 * eta n) < 1 → ∀ C, C ∈ R n →
+            (maximumOverlapPart (QΓ n) C).card < 2 * (C ∩ maximumOverlapPart (QΓ n) C).card) ∧
       Tendsto
         (fun n =>
           (((Finset.univ : Finset (Fin (A.model n).size)) \
@@ -3439,10 +3263,7 @@ private theorem exists_actual_source_u_retained_matching
         atTop (𝓝 0) ∧
       Tendsto
         (fun n =>
-          ((∑ C ∈ R n,
-            (C ∆ maximumOverlapPart
-              (QΓ n) C).card : ℕ) : ℝ) /
-                (A.model n).size)
+          ((∑ C ∈ R n, (C ∆ maximumOverlapPart (QΓ n) C).card : ℕ) : ℝ) / (A.model n).size)
         atTop (𝓝 0) ∧
       (∀ n, 2 * (Real.exp (H n) - 1 + 2 * eta n) < 1 →
         Set.InjOn (maximumOverlapPart (QΓ n))
@@ -3456,22 +3277,15 @@ private theorem exists_actual_source_u_retained_matching
       hγΓ, hγG, hexpandΓ, hexpandG,
       hboundaryΓ, hboundaryG⟩ :=
     exists_unconditional_actual_source_dual_finpartition_sequences A
-  have hexpandΓ' :
-      ∀ n, ∀ C ∈ (QΓ n).parts,
-        ∀ E : Finset (Fin (A.model n).size),
-          E ⊆ C →
+  have hexpandΓ' : ∀ n, ∀ C ∈ (QΓ n).parts, ∀ E : Finset (Fin (A.model n).size), E ⊆ C →
           2 * E.card ≤ C.card →
-          γΓ * (E.card : ℝ) ≤
-            (boundary
-              (fun i : ↥SΓ =>
+          γΓ * (E.card : ℝ) ≤ (boundary (fun i : ↥SΓ =>
                 (A.model n).action
                   (SourceBothCompressionNormalization.sourceAlphaElement
                     (i : prefixElementaryGroup
                       alphaPrefixCode))) E : ℝ) :=
     hexpandΓ
-  have hboundaryΓ' :
-      Tendsto
-        (fun n =>
+  have hboundaryΓ' : Tendsto (fun n =>
           (∑ C ∈ (QΓ n).parts,
             (boundary
               (fun i : ↥SΓ =>
@@ -3503,16 +3317,10 @@ private theorem exists_actual_source_u_retained_matching
   have hloss' :
       ∀ j : Fin 2, Tendsto
         (fun n =>
-          (∑ C ∈
-            (transportedUnivFinpartition
-              (QΓ n)
-              ((A.model n).action
+          (∑ C ∈ (transportedUnivFinpartition (QΓ n) ((A.model n).action
                 (KunExactActualSourceAmbientGenerators.sourceCompressionTable
                   j))).parts,
-            ((C.card : ℝ) -
-              ((C ∩ maximumOverlapPart
-                (QΓ n) C).card : ℝ))) /
-                (A.model n).size)
+            ((C.card : ℝ) - ((C ∩ maximumOverlapPart (QΓ n) C).card : ℝ))) / (A.model n).size)
         atTop (𝓝 0) :=
     hloss
   obtain ⟨r, hr, hvariance, hinverse⟩ :=
@@ -3531,10 +3339,7 @@ private theorem exists_actual_source_u_retained_matching
   have hvariance' :
       Tendsto
         (fun n =>
-          (∑ C ∈ (QG n).parts,
-            (C.card : ℝ) *
-              midrankVariance
-                (componentRankMassList C
+          (∑ C ∈ (QG n).parts, (C.card : ℝ) * midrankVariance (componentRankMassList C
                   (SourceRetainedActualMatching.logarithmicComponentRank
                     (QΓ n) (H n) (r n)))) /
               Fintype.card (Fin (A.model n).size))
@@ -3930,74 +3735,45 @@ private theorem exists_actual_uniformly_expanding_pruned_selected_components
     (γ : ℝ) (hγ : 0 < γ)
     (a : ℕ → ℝ)
     (ha : Tendsto a atTop (nhds 0))
-    (hadd : ∀ n,
-      ∀ E : Finset {x : Fin (A.model (ν n)).size // x ∈ C n},
-        γ * min (E.card : ℝ)
-            ((Fintype.card
-              {x : Fin (A.model (ν n)).size // x ∈ C n} : ℝ) -
-                E.card) -
+    (hadd : ∀ n, ∀ E : Finset {x : Fin (A.model (ν n)).size // x ∈ C n}, γ * min (E.card : ℝ)
+            ((Fintype.card {x : Fin (A.model (ν n)).size // x ∈ C n} : ℝ) - E.card) -
           a n * Fintype.card
             {x : Fin (A.model (ν n)).size // x ∈ C n} ≤
           (boundary
             (fun i : ↥S =>
-              completedRestriction
-                ((A.model (ν n)).action ((i : K), (1 : J)))
-                (C n)) E : ℝ)) :
-    ∃ (N : ℕ)
-      (D : (n : ℕ) → Finset
-        {x : Fin (A.model (ν (n + N))).size // x ∈ C (n + N)})
-      (τ : (n : ℕ) → ↥S → Equiv.Perm
-        {x : {y : Fin (A.model (ν (n + N))).size //
-                y ∈ C (n + N)} //
+              completedRestriction ((A.model (ν n)).action ((i : K), (1 : J))) (C n)) E : ℝ)) :
+    ∃ (N : ℕ) (D : (n : ℕ) → Finset {x : Fin (A.model (ν (n + N))).size // x ∈ C (n + N)})
+      (τ : (n : ℕ) → ↥S → Equiv.Perm {x : {y : Fin (A.model (ν (n + N))).size // y ∈ C (n + N)} //
           x ∈ (Finset.univ \ D n :
             Finset {y : Fin (A.model (ν (n + N))).size //
               y ∈ C (n + N)})}),
-      (∀ n,
-        (Finset.univ \ D n :
-          Finset {x : Fin (A.model (ν (n + N))).size //
+      (∀ n, (Finset.univ \ D n : Finset {x : Fin (A.model (ν (n + N))).size //
             x ∈ C (n + N)}).Nonempty) ∧
-      Tendsto
-        (fun n => ((D n).card : ℝ) / (C (n + N)).card)
-        atTop (nhds 0) ∧
+      Tendsto (fun n => ((D n).card : ℝ) / (C (n + N)).card) atTop (nhds 0) ∧
       Tendsto
         (fun n =>
-          (Finset.univ \ D n :
-            Finset {x : Fin (A.model (ν (n + N))).size //
-              x ∈ C (n + N)}).card)
+          (Finset.univ \ D n : Finset {x : Fin (A.model (ν (n + N))).size // x ∈ C (n + N)}).card)
         atTop atTop ∧
-      (∀ n (i : ↥S)
-        (x : {y : Fin (A.model (ν (n + N))).size //
-          y ∈ C (n + N)})
+      (∀ n (i : ↥S) (x : {y : Fin (A.model (ν (n + N))).size // y ∈ C (n + N)})
         (hx : x ∈ (Finset.univ \ D n :
           Finset {y : Fin (A.model (ν (n + N))).size //
             y ∈ C (n + N)}))
         (_hi : completedRestriction
           ((A.model (ν (n + N))).action ((i : K), (1 : J)))
-          (C (n + N)) x ∈
-            (Finset.univ \ D n :
-              Finset {y : Fin (A.model (ν (n + N))).size //
+          (C (n + N)) x ∈ (Finset.univ \ D n : Finset {y : Fin (A.model (ν (n + N))).size //
                 y ∈ C (n + N)})),
-        ((τ n i ⟨x, hx⟩ :
-          {z : {y : Fin (A.model (ν (n + N))).size //
-                    y ∈ C (n + N)} //
+        ((τ n i ⟨x, hx⟩ : {z : {y : Fin (A.model (ν (n + N))).size // y ∈ C (n + N)} //
             z ∈ (Finset.univ \ D n :
               Finset {y : Fin (A.model (ν (n + N))).size //
                 y ∈ C (n + N)})}) :
-          {y : Fin (A.model (ν (n + N))).size //
-            y ∈ C (n + N)}) =
-            completedRestriction
+          {y : Fin (A.model (ν (n + N))).size // y ∈ C (n + N)}) = completedRestriction
               ((A.model (ν (n + N))).action ((i : K), (1 : J)))
               (C (n + N)) x) ∧
-      (∀ n,
-        ∀ E : Finset
-          {x : {y : Fin (A.model (ν (n + N))).size //
-                  y ∈ C (n + N)} //
+      (∀ n, ∀ E : Finset {x : {y : Fin (A.model (ν (n + N))).size // y ∈ C (n + N)} //
             x ∈ (Finset.univ \ D n :
               Finset {y : Fin (A.model (ν (n + N))).size //
                 y ∈ C (n + N)})},
-          (γ / 2) * min (E.card : ℝ)
-            ((Fintype.card
-              {x : {y : Fin (A.model (ν (n + N))).size //
+          (γ / 2) * min (E.card : ℝ) ((Fintype.card {x : {y : Fin (A.model (ν (n + N))).size //
                       y ∈ C (n + N)} //
                 x ∈ (Finset.univ \ D n :
                   Finset {y : Fin (A.model (ν (n + N))).size //
@@ -4018,13 +3794,9 @@ private theorem exists_actual_uniformly_expanding_pruned_selected_components
     nlinarith
   have htarget : 0 < (γ - ell) ^ 2 / c :=
     div_pos (sq_pos_of_pos hgapPositive) hc
-  have hsmallEvent : ∀ᶠ n in atTop,
-      a n < (γ - ell) ^ 2 / c :=
-    ha.eventually (gt_mem_nhds htarget)
+  have hsmallEvent : ∀ᶠ n in atTop, a n < (γ - ell) ^ 2 / c := ha.eventually (gt_mem_nhds htarget)
   obtain ⟨N, hN⟩ := eventually_atTop.1 hsmallEvent
-  have hsmall (n : ℕ) :
-      2 * a (n + N) *
-          (2 * (γ - ell) + (Fintype.card ↥S : ℝ)) ≤
+  have hsmall (n : ℕ) : 2 * a (n + N) * (2 * (γ - ell) + (Fintype.card ↥S : ℝ)) ≤
         (γ - ell) ^ 2 := by
     have hratio : a (n + N) < (γ - ell) ^ 2 / c :=
       hN (n + N) (by omega)
@@ -4037,10 +3809,7 @@ private theorem exists_actual_uniformly_expanding_pruned_selected_components
           dsimp [c]
           ring
       _ ≤ (γ - ell) ^ 2 := hbound.le
-  have hstage (n : ℕ) :
-      ∃ (D : Finset
-          {x : Fin (A.model (ν (n + N))).size //
-            x ∈ C (n + N)})
+  have hstage (n : ℕ) : ∃ (D : Finset {x : Fin (A.model (ν (n + N))).size // x ∈ C (n + N)})
         (τ : ↥S → Equiv.Perm
           {x : {y : Fin (A.model (ν (n + N))).size //
                   y ∈ C (n + N)} //
@@ -4120,10 +3889,7 @@ private theorem exists_actual_uniformly_expanding_pruned_selected_components
   have hdeleted : Tendsto
       (fun n => ((D n).card : ℝ) / (C (n + N)).card)
       atTop (nhds 0) := by
-    apply squeeze_zero
-      (fun n => by positivity)
-      (fun n => ?_)
-      haupper
+    apply squeeze_zero (fun n => by positivity) (fun n => ?_) haupper
     have hCpositive : (0 : ℝ) < (C (n + N)).card := by
       exact_mod_cast
         ((Q (n + N)).nonempty_of_mem_parts (hC (n + N))).card_pos
@@ -4683,22 +4449,14 @@ private theorem nonempty_expandingCentralizerFiniteModel_of_actual_selected_prun
     (hlarge : Tendsto (fun n => (Z n).card) atTop atTop)
     (τ : (n : ℕ) → ↥S →
       Equiv.Perm {x : W n // x ∈ Z n})
-    (hτ : ∀ n i (x : W n) (hx : x ∈ Z n)
-      (_hi : σ n i x ∈ Z n),
-        ((τ n i ⟨x, hx⟩ :
+    (hτ : ∀ n i (x : W n) (hx : x ∈ Z n) (_hi : σ n i x ∈ Z n), ((τ n i ⟨x, hx⟩ :
           {x : W n // x ∈ Z n}) : W n) = σ n i x)
     (ρ : (n : ℕ) → G →
       Equiv.Perm {x : W n // x ∈ Z n})
     (hρone : ∀ n, ρ n 1 = 1)
-    (hρmul : ∀ a g : G,
-      Tendsto
-        (fun n => normalizedHamming
-          (ρ n (a * g)) (ρ n a * ρ n g))
+    (hρmul : ∀ a g : G, Tendsto (fun n => normalizedHamming (ρ n (a * g)) (ρ n a * ρ n g))
         atTop (𝓝 0))
-    (hρgenerator : ∀ i : ↥S,
-      Tendsto
-        (fun n => normalizedHamming
-          (τ n i) (ρ n (i : G)))
+    (hρgenerator : ∀ i : ↥S, Tendsto (fun n => normalizedHamming (τ n i) (ρ n (i : G)))
         atTop (𝓝 0))
     (ell : ℝ) (hell : 0 < ell)
     (hexp : ∀ n, ∀ E : Finset {x : W n // x ∈ Z n},
@@ -4716,9 +4474,7 @@ private theorem nonempty_expandingCentralizerFiniteModel_of_actual_selected_prun
   let V : ℕ → Type := fun n => {x : W n // x ∈ Z n}
   let (n : ℕ) : Nonempty (V n) :=
     ⟨⟨(hZ n).choose, (hZ n).choose_spec⟩⟩
-  let w : G → List ↥S :=
-    KunActualSoficRootRadius.symmetricGeneratorWord
-      S hsymmetric hgenerates
+  let w : G → List ↥S := KunActualSoficRootRadius.symmetricGeneratorWord S hsymmetric hgenerates
   have hw (g : G) :
       ((w g).map fun i : ↥S => (i : G)).prod = g := by
     exact KunActualSoficRootRadius.symmetricGeneratorWord_prod
@@ -4737,10 +4493,7 @@ private theorem nonempty_expandingCentralizerFiniteModel_of_actual_selected_prun
     · simp only [KunActualSoficRootRadius.symmetricGeneratorWord_generator S hsymmetric
       hgenerates i hi,
         List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, φ, w]
-  have hφmul (a g : G) :
-      Tendsto
-        (fun n => normalizedHamming
-          (φ n (a * g)) (φ n a * φ n g))
+  have hφmul (a g : G) : Tendsto (fun n => normalizedHamming (φ n (a * g)) (φ n a * φ n g))
         atTop (𝓝 0) := by
     simpa only [CompletedChosenWordLocalRoot.chosenWordEvaluation] using
       CompletedChosenWordLocalRoot.chosenWordEvaluation_multiplicative_tendsto V ρ hρone
@@ -4750,22 +4503,15 @@ private theorem nonempty_expandingCentralizerFiniteModel_of_actual_selected_prun
     fun n k =>
       CompletedPrescribedSpectralRadiusSchedule.fixedRadiusRootBad
         (φ n) S k
-  have hroot (k : ℕ) :
-      Tendsto
-        (fun n => ((root n k).card : ℝ) / Fintype.card (V n))
+  have hroot (k : ℕ) : Tendsto (fun n => ((root n k).card : ℝ) / Fintype.card (V n))
         atTop (𝓝 0) := by
     exact
       CompletedPrescribedSpectralRadiusSchedule.fixedRadiusRootBad_density_tendsto_zero
       V φ S hφmul k
-  let source : (n : ℕ) → Finset (V n) :=
-    fun n => MatchedComponentCompletion.subtypeBad
-      (Z n)
+  let source : (n : ℕ) → Finset (V n) := fun n => MatchedComponentCompletion.subtypeBad (Z n)
       (MatchedComponentCompletion.sourceCompletionBad
         (σ n) (p n) F (Z n))
-  have hsource :
-      Tendsto
-        (fun n => ((source n).card : ℝ) / Fintype.card (V n))
-        atTop (𝓝 0) := by
+  have hsource : Tendsto (fun n => ((source n).card : ℝ) / Fintype.card (V n)) atTop (𝓝 0) := by
     simpa [source, V,
       MatchedComponentCompletion.card_subtype_sourceCompletionBad,
       Fintype.card_coe] using hbad
@@ -4822,10 +4568,7 @@ private theorem nonempty_expandingCentralizerFiniteModel_of_actual_selected_prun
         (MatchedComponentCompletion.sourceCompletionBad
           (σ n) (p n) F (Z n)).card ≤ t n := by
     have hbudget := htsource n
-    change
-      2 * S.card *
-        (MatchedComponentCompletion.subtypeBad
-          (Z n)
+    change 2 * S.card * (MatchedComponentCompletion.subtypeBad (Z n)
           (MatchedComponentCompletion.sourceCompletionBad
             (σ n) (p n) F (Z n))).card ≤ t n at hbudget
     rw [MatchedComponentCompletion.card_subtype_sourceCompletionBad]
@@ -4840,16 +4583,12 @@ private theorem nonempty_expandingCentralizerFiniteModel_of_actual_selected_prun
           (τ n) (pZ n j) ≤ t n := by
     filter_upwards [htable] with n hn
     simpa only using hn.2.2
-  have hmulJ : ∀ᶠ n in atTop,
-      ∀ a ∈ F, ∀ b ∈ F,
-        5 * permutationDistance
+  have hmulJ : ∀ᶠ n in atTop, ∀ a ∈ F, ∀ b ∈ F, 5 * permutationDistance
           (pZ n (a * b)) (pZ n a * pZ n b) ≤
             Fintype.card (V n) := by
     filter_upwards [htable] with n hn
     simpa [pZ, V] using hn.1
-  have hsepJ : ∀ᶠ n in atTop,
-      ∀ a ∈ F, ∀ b ∈ F, a ≠ b →
-        Fintype.card (V n) <
+  have hsepJ : ∀ᶠ n in atTop, ∀ a ∈ F, ∀ b ∈ F, a ≠ b → Fintype.card (V n) <
           5 * permutationDistance (pZ n a) (pZ n b) := by
     filter_upwards [htable] with n hn
     simpa [pZ, V] using hn.2.1

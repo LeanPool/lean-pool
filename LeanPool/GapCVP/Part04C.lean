@@ -336,7 +336,7 @@ def polynomialRowMarkerHornerTrace
         have hpred :
             (polynomialRowMarkerPredStage polynomial stage hnot).val + 1 =
               remaining := by
-          simp only [polynomialRowMarkerPredStage]
+          change stage.val - 1 + 1 = remaining
           omega
         have hrest := ih
           (stage := polynomialRowMarkerPredStage polynomial stage hnot)

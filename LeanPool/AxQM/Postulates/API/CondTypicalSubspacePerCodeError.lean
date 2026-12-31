@@ -118,26 +118,26 @@ theorem State.re_inner_proj_genInvSqrt_piTensorEigenbasis_eq_re_inner_cfc_sqrt_g
     (P : (QSystem.piTensor S).space →L[ℂ] (QSystem.piTensor S).space)
     (hPsa : IsSelfAdjoint P) (hPidem : P.comp P = P)
     (p : Σ M : Fin K, {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) :
-    RCLike.re (inner ℂ (P (State.piTensorEigenbasis (σ p.1) p.2.1))
+    RCLike.re (inner ℂ (P (State.piTensorEigenbasis (σ p.1) p.2.val))
         ((∑ M', P.comp ((State.condTypicalSubspaceProj (σ M') s ε).comp P)).genInvSqrt
-          (State.piTensorEigenbasis (σ p.1) p.2.1)))
+          (State.piTensorEigenbasis (σ p.1) p.2.val)))
       = RCLike.re (inner ℂ
           (EuclideanSpace.basisFun (Σ M : Fin K,
             {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) ℂ p)
           ((cfc Real.sqrt ((adjoint (synthesisMap
               (fun q : (Σ M : Fin K,
                 {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) =>
-                P (State.piTensorEigenbasis (σ q.1) q.2.1)))).comp
+                P (State.piTensorEigenbasis (σ q.1) q.2.val)))).comp
             (synthesisMap (fun q : (Σ M : Fin K,
                 {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) =>
-                P (State.piTensorEigenbasis (σ q.1) q.2.1)))))
+                P (State.piTensorEigenbasis (σ q.1) q.2.val)))))
             (EuclideanSpace.basisFun (Σ M : Fin K,
               {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) ℂ p))) := by
   classical
   -- The global compressed-eigenvector family, its synthesis operator, and the total operator.
   set ψ : (Σ M : Fin K, {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}) →
       (QSystem.piTensor S).space :=
-    fun q => P (State.piTensorEigenbasis (σ q.1) q.2.1) with hψ
+    fun q => P (State.piTensorEigenbasis (σ q.1) q.2.val) with hψ
   set V := synthesisMap (𝕜 := ℂ) ψ with hV
   set Ssum := ∑ M', P.comp ((State.condTypicalSubspaceProj (σ M') s ε).comp P) with hS
   have hPadj : adjoint P = P := by rw [← star_eq_adjoint]; exact hPsa
@@ -240,7 +240,7 @@ theorem State.avgError_prettyGood_le_re_trace_percode
   -- Regrouping any message×typical double sum over the global sigma index `Σ_M {κ ∈ T_M}`.
   have hregroup : ∀ g : (M : Fin K) → ((i : ι) → Fin (Module.finrank ℂ (S i).space)) → ℝ,
       (∑ p : (Σ M : Fin K,
-          {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}), g p.1 p.2.1)
+          {κ // κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε}), g p.1 p.2.val)
         = ∑ M : Fin K, ∑ κ ∈ Real.condTypicalSeq (fun i => (σ M i).eigenvalueDist) s ε, g M κ := by
     intro g
     rw [Fintype.sum_sigma]

@@ -69,20 +69,16 @@ theorem nativeProfile_actual_theorem6_fixed_box
     (Su : ∀ θ : NativeGraphParams, 0 < θ.1 → 0 ≤ θ.2.1 → 0 ≤ θ.2.2 →
       GibbsQuarticPath QS (harmonicGraphMatrix (pairSimpleGraph .shrikhande) θ.1 θ.2.1)
         (fun _ ↦ θ.2.2) 0 T) :
-    let Γ := pairSimpleGraph .shrikhande
-    let K₀ := harmonicGraphMatrix Γ α κ
-    let μ := Q.map (S.stateSegment H)
-    let ν := homogeneousObservedLaw (H := H) S
+    let Γ := pairSimpleGraph .shrikhande; let K₀ := harmonicGraphMatrix Γ α κ
+    let μ := Q.map (S.stateSegment H); let ν := homogeneousObservedLaw (H := H) S
     let master := nativeGraphRectangle (alo, klo, 0) (ahi, khi, U)
     let q₄ := nativePathFourth (H := H) R S
     let J (w : List NativeGraphParams) (θ : NativeGraphParams) (y : Call34.BrightPath H) : ℝ := by
       classical
       exact if θ ∈ master then nativeGraphConditionalMixedRootJet Γ H.coe_nonneg μ K₀ T w θ y else 0
     ∃ (hJ : ∀ w θ, MemLp (J w θ) 2 ν) (hq : MemLp q₄ 2 ν),
-      let x : NativeGraphParams := (α, κ, 0)
-      let B w θ := (hJ w θ).toLp (J w θ)
-      let A := B [nativeGraphBasis 0] x
-      let U₀ := B [nativeGraphBasis 2] x
+      let x : NativeGraphParams := (α, κ, 0); let B w θ := (hJ w θ).toLp (J w θ)
+      let A := B [nativeGraphBasis 0] x; let U₀ := B [nativeGraphBasis 2] x
       let K := (1/2 : ℝ) • B [nativeGraphBasis 2, nativeGraphBasis 2, nativeGraphBasis 1] x -
         (3 * nativeProfileDarkSpringSlope α κ T) • B [nativeGraphBasis 2, nativeGraphBasis 0] x
       let q := (1/2 : ℝ) • hq.toLp q₄
@@ -101,10 +97,8 @@ theorem nativeProfile_actual_theorem6_fixed_box
             Tendsto Cost (𝓝[Ioi (0 : ℝ)] 0) (𝓝 (m ^ 2)) ∧
             ∀ᶠ g in 𝓝[Ioi (0 : ℝ)] 0, m ^ 2/2 < Cost g := by
   classical
-  let Γ := pairSimpleGraph .shrikhande
-  let K₀ := harmonicGraphMatrix Γ α κ
-  let μ := Q.map (S.stateSegment H)
-  let ν := homogeneousObservedLaw (H := H) S
+  let Γ := pairSimpleGraph .shrikhande; let K₀ := harmonicGraphMatrix Γ α κ
+  let μ := Q.map (S.stateSegment H); let ν := homogeneousObservedLaw (H := H) S
   let master := nativeGraphRectangle (alo, klo, 0) (ahi, khi, U)
   let q₄ := nativePathFourth (H := H) R S
   let x : NativeGraphParams := (α, κ, 0)
@@ -116,18 +110,13 @@ theorem nativeProfile_actual_theorem6_fixed_box
   let D := min (ahi-α) (min (khi-κ) U)/2
   have hd₀ : 0 < min (ahi-α) (min (khi-κ) U) := lt_min (sub_pos.mpr hah)
     (lt_min (sub_pos.mpr hkh) hU)
-  have hd : 0 < D := half_pos hd₀
-  have hdA : α + D ≤ ahi := by
-    have h := (half_lt_self hd₀).le.trans (min_le_left (ahi-α) (min (khi-κ) U))
-    change D ≤ ahi-α at h
-    linarith
+  have hd : 0 < D := half_pos hd₀; have hdA : α + D ≤ ahi := by
+    have h := (half_lt_self hd₀).le.trans (min_le_left _ _)
+    change D ≤ ahi-α at h; linarith
   have hdK : κ + D ≤ khi := by
-    have h := (half_lt_self hd₀).le.trans ((min_le_right (ahi-α) (min (khi-κ) U)).trans
-      (min_le_left (khi-κ) U))
-    change D ≤ khi-κ at h
-    linarith
-  have hdU : D ≤ U := (half_lt_self hd₀).le.trans ((min_le_right (ahi-α) (min (khi-κ) U)).trans
-    (min_le_right (khi-κ) U))
+    have h := (half_lt_self hd₀).le.trans ((min_le_right _ _).trans (min_le_left _ _))
+    change D ≤ khi-κ at h; linarith
+  have hdU : D ≤ U := (half_lt_self hd₀).le.trans ((min_le_right _ _).trans (min_le_right _ _))
   have ax (t : ℝ) (ht : t ∈ Icc 0 D) :
       (α + t, κ, 0) ∈ master ∧ (α, κ, t) ∈ master :=
     ⟨⟨⟨hal.le.trans (le_add_of_nonneg_right ht.1), (add_le_add_right ht.2 α).trans hdA⟩,
@@ -142,8 +131,7 @@ theorem nativeProfile_actual_theorem6_fixed_box
     (hNear .shrikhande) (hMoment .shrikhande) ax S hS
     (fun t ↦ Su (α + t.val, κ, 0) (add_pos_of_pos_of_nonneg hα t.property.1) hκ.le le_rfl)
     (fun t ↦ Su (α, κ, t.val) hα hκ.le t.property.1)
-  let B w θ := (hJ w θ).toLp (J w θ)
-  let A := B [nativeGraphBasis 0] x
+  let B w θ := (hJ w θ).toLp (J w θ); let A := B [nativeGraphBasis 0] x
   let U₀ := B [nativeGraphBasis 2] x
   let K := (1/2 : ℝ) • B [nativeGraphBasis 2, nativeGraphBasis 2, nativeGraphBasis 1] x -
     (3 * nativeProfileDarkSpringSlope α κ T) • B [nativeGraphBasis 2, nativeGraphBasis 0] x
@@ -153,11 +141,9 @@ theorem nativeProfile_actual_theorem6_fixed_box
   obtain ⟨_, hq, _, hF9⟩ := nativeProfile_actual_F9_graded_expansion hα hκ hT hmin hU hd hρ hρsmall
     hH hal hah hkl hdK hBox (hNear .shrikhande) (hMoment .shrikhande)
     R S hR hS hk (fun k hk' ↦ hiHar α k hα hk') Ru qt fR hRword
-  let q := (1/2 : ℝ) • hq.toLp q₄
-  have eqS (θ : NativeGraphParams) (hθ : θ ∈ master) :
+  let q := (1/2 : ℝ) • hq.toLp q₄; have eqS (θ : NativeGraphParams) (hθ : θ ∈ master) :
       fS θ =ᵐ[ν] nativeGraphConditionalMixedRootJet Γ H.coe_nonneg μ K₀ T [] θ := by
-    have e : fS θ = B [] θ := ite_eq_left hθ.2.2.1
-    rw [e]
+    have e : fS θ = B [] θ := ite_eq_left hθ.2.2.1; rw [e]
     exact (hJ [] θ).coeFn_toLp.trans (Eventually.of_forall fun _ ↦ ite_eq_left hθ)
   have base : fR 0 = fS x := by
     apply Lp.ext

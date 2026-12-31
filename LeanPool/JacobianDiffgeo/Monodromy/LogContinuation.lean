@@ -129,7 +129,7 @@ theorem contMDiff_holoRepr_poleZeroLocus (f : ℳ X) (hf : f ≠ 0) :
   intro p
   rw [contMDiffAt_subtype_iff]
   exact RS.MeroGermOn.holoRepr_contMDiffAt isOpen_univ (mem_univ (p : X))
-    (le_of_eq (mem_poleZeroLocus_iff hf |>.mp p.2).symm)
+    (le_of_eq (mem_poleZeroLocus_iff hf |>.mp p.property).symm)
 
 omit [T2Space X] [CompactSpace X] [ConnectedSpace X] in
 /-- `f.holoRepr` does not vanish anywhere on the order-zero locus (a helper for the general
@@ -157,7 +157,7 @@ theorem holoRepr_ne_zero_of_ord_eq_zero {f : ℳ X} {x : X} (h0 : f.ord x = 0) :
 
 theorem holoRepr_poleZeroLocus_ne_zero (f : ℳ X) (hf : f ≠ 0) (p : poleZeroLocus f) :
     f.holoRepr (p : X) ≠ 0 :=
-  holoRepr_ne_zero_of_ord_eq_zero (mem_poleZeroLocus_iff hf |>.mp p.2)
+  holoRepr_ne_zero_of_ord_eq_zero (mem_poleZeroLocus_iff hf |>.mp p.property)
 
 /-! ### `dlogForm`: the logarithmic-derivative 1-form on the locus -/
 

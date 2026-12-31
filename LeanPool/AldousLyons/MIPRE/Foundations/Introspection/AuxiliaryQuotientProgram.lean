@@ -43,7 +43,7 @@ theorem quotient_correct {n : ℕ} (S : Finset (Fin n)) (L : CL.RegLinear CL.�
   change AuxiliaryDual.rowSpaceCheck (matrixBits (LinearMap.toMatrix' L.toLinearMap),
     vectorBits (CL.proj S (x + y))) = true ↔ _
   have hm : (LinearMap.toMatrix' L.toLinearMap).mulVecLin = L.toLinearMap :=
-    Matrix.toLin'_toMatrix' L.toLinearMap
+    LinearMap.mulVecLin_toMatrix' L.toLinearMap
   rw [AuxiliaryDual.rowSpaceCheck_matrix, hm]
 
 end MIPRE.Introspection.AuxiliaryBits

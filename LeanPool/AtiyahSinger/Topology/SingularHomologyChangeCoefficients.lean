@@ -193,7 +193,7 @@ theorem existsUnique_relativeSingularChainsChangeCoefficients
     (RResC).map (relativeSingularChainsProjection R A)
   have hzero : singularSubspaceChains ℤ A ≫ q = 0 := by
     have h := singularChainsChangeCoefficients_naturality R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))
     change singularSubspaceChains ℤ A ≫ singularChainsChangeCoefficients R X =
       singularChainsChangeCoefficients R A ≫ (RResC).map (singularSubspaceChains R A) at h
     dsimp only [q]

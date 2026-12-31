@@ -35,7 +35,7 @@ private theorem geometric (l n : ℕ) (d : ℝ) :
     rw [exp_neg, inv_le_iff_one_le_mul₀ (exp_pos _)]
     linarith only [add_one_le_exp (1/30)]
   rw [show -(l/15 + 2*d*n) = (↑(2:ℕ):ℝ) * ((l:ℝ)*(-(1/30)) + -(d*n)) by norm_num; ring,
-    exp_nat_mul, exp_add, exp_nat_mul]
+    exp_natCast_mul, exp_add, exp_natCast_mul]
   exact pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (exp_pos _).le he _) (exp_pos _).le) _
 
@@ -56,7 +56,7 @@ theorem paid_of_product (μ : Nat.Partition n) (hl : l ≤ n) (hn : 2 ≤ n)
     apply (mul_le_mul hs (hm k) (by positivity) (exp_pos _).le).trans
     apply le_trans _ (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) he l)
       (pow_nonneg (exp_pos _).le r))
-    rw [mul_pow M, ← exp_nat_mul, ← exp_nat_mul, mul_left_comm _ (M^l),
+    rw [mul_pow M, ← exp_natCast_mul, ← exp_natCast_mul, mul_left_comm _ (M^l),
       ← exp_add, mul_comm _ (M^l)]
     apply le_of_eq
     congr 1

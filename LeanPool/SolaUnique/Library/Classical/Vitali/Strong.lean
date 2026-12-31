@@ -37,12 +37,15 @@ open MeasureTheory Filter Topology
 
 namespace PLaplace
 
-/-- A uniformly integrable sequence converging in measure has its limit in `Lˢ`. -/
+/-- A uniformly integrable sequence converging in measure has a limit of finite `Lˢ` seminorm. -/
 theorem memLp_of_ui_convergence {α E : Type*} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] {u : ℕ → α → E} {v : α → E} (s : ENNReal)
     (hu : UniformIntegrable u s μ) (hc : TendstoInMeasure μ u atTop v) :
-    MemLp v s μ := by
-  exact hu.memLp_of_tendstoInMeasure hc
+    eLpNorm v s μ < ⊤ := by
+  rcases eq_or_ne s 0 with rfl | hs
+  · rw [eLpNorm_exponent_zero (hc.aestronglyMeasurable hu.aestronglyMeasurable)]
+    exact ENNReal.zero_lt_top
+  · exact (hu.memLp_of_tendstoInMeasure hc hs).eLpNorm_lt_top
 
 /-- Vitali's convergence theorem on a finite measure space. -/
 theorem tendsto_eLpNorm_of_vitali {α E : Type*} [MeasurableSpace α] {μ : Measure α}
@@ -84,16 +87,17 @@ theorem vec_vitali_of_power_tails {n m : ℕ} {D : Set (Fin n → ℝ)}
   have hUI : UniformIntegrable G (ENNReal.ofReal s) (volume.restrict D) := by
     refine uniformIntegrable_of_tails hGm s hs ?_
     simpa only [hGn] using ht
-  have hHm : MemLp H (ENNReal.ofReal s) (volume.restrict D) :=
-    memLp_of_ui_convergence _ hUI hGc
   have hp1 : 1 ≤ ENNReal.ofReal s := by simpa using ENNReal.ofReal_le_ofReal hs
+  have hs0 : ENNReal.ofReal s ≠ 0 := (zero_lt_one.trans_le hp1).ne'
+  have hHm : MemLp H (ENNReal.ofReal s) (volume.restrict D) :=
+    (memLp_iff_eLpNorm_of_ne_zero hs0).2 (memLp_of_ui_convergence _ hUI hGc)
   refine ⟨fun j => ⟨hmeas j, ?_⟩, ⟨?_, ?_⟩, ?_⟩
-  · simpa only [hGn] using (hUI.memLp j).norm
+  · simpa only [hGn] using (hUI.memLp hs0 j).norm
   · exact (PiLp.lipschitzWith_ofLp 2 fun _ : Fin m => ℝ).continuous.comp_aestronglyMeasurable
       hHm.aestronglyMeasurable
   · simpa only [hHn] using hHm.norm
-  · refine (tendsto_eLpNorm_of_vitali hp1 ENNReal.ofReal_ne_top hGm hHm hUI.1 hGc).congr
-      fun j => ?_
+  · refine (tendsto_eLpNorm_of_vitali hp1 ENNReal.ofReal_ne_top hGm hHm hUI.unifIntegrable
+      hGc).congr fun j => ?_
     rw [← eLpNorm_norm _ ((hGm j).sub hHm.aestronglyMeasurable)]
     simp only [hdiff]
 

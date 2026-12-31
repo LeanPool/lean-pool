@@ -187,19 +187,8 @@ theorem exists_collarSat (hS : Near.Schottky) (hB : BasinFact) (hP : ParabolicFa
     (hJ : JordanFact) (hL : LeauFatou) (hU : CuspUniformization)
     (hU' : _root_.MLC.Cusp.Uniformization) (hGB : GaussBonnet) {κ εF : ℝ}
     (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hεF : 0 < εF) (hFκ : εF ≤ κ) :
-    ∃ C : ℝ,
-      1 ≤ C ∧
-        ∃ ε₀ : ℝ,
-          0 < ε₀ ∧
-            ∀ ε : ℝ,
-              0 < ε →
-                ε ≤ ε₀ →
-                  ∃ Cδ a₀ : ℝ,
-                    0 < Cδ ∧
-                      1 ≤ a₀ ∧
-                        ∃ k₁ : ℕ,
-                          ∀ (S : SatComp κ εF) (U : ℝ),
-                            1 ≤ U →
+    ∃ C : ℝ, 1 ≤ C ∧ ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ → ∃ Cδ a₀ : ℝ, 0 < Cδ ∧ 1 ≤ a₀ ∧
+                        ∃ k₁ : ℕ, ∀ (S : SatComp κ εF) (U : ℝ), 1 ≤ U →
                               ∃ (X : Near.Cyc.Sat Cδ (Real.log ε)) (D : Near.Cyc.Disks X),
                                 Nonempty (Near.Cyc.Mid X D) ∧
                                   X.U = U ∧

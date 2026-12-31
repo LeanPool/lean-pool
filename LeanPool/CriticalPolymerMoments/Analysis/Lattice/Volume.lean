@@ -60,8 +60,8 @@ theorem volume_nearestEven_fiber {r : ℝ} (hr : 0 < r) (a b : ℤ) :
     ring
   have hM0 : M.det ≠ 0 := by rw [hM]; exact neg_ne_zero.mpr (div_ne_zero (pow_ne_zero 2 hr.ne') (by
       norm_num))
-  have hm : Measurable (Matrix.toLin' M) := (LinearMap.continuous_on_pi _).measurable
-  have hBM : MeasurableSet ((Matrix.toLin' M) ⁻¹' B) := hm hB
+  have hm : Measurable M.mulVecLin := (LinearMap.continuous_on_pi _).measurable
+  have hBM : MeasurableSet (M.mulVecLin ⁻¹' B) := hm hB
   have hv : volume B = 1 := by
     rw [volume_pi_pi]
     simp only [Real.volume_Ico]
@@ -70,11 +70,11 @@ theorem volume_nearestEven_fiber {r : ℝ} (hr : 0 < r) (a b : ℤ) :
     rw [hM, abs_neg, abs_of_nonneg (by positivity : 0 ≤ r ^ 2 / 2)]
     field_simp
   have he : {x : Plane | nearestEven (r • x) = ![a + b, a - b]} =
-      WithLp.ofLp ⁻¹' ((Matrix.toLin' M) ⁻¹' B) := by
+      WithLp.ofLp ⁻¹' (M.mulVecLin ⁻¹' B) := by
     ext x
     rw [mem_ofPred_eq, nearestEven_eq_iff]
     simp only [mem_preimage, B, mem_pi, mem_univ, forall_const, round_eq_iff,
-      Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     constructor
     · rintro ⟨ha, hb⟩ i
       fin_cases i

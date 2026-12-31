@@ -91,14 +91,15 @@ lemma v_big : ∃ x ∈ snow p, 1 < v p x := by
 
 lemma rise_onto (f : Gal(ℂ/ℚ)) (hf : ∀ x ∈ snow p, f x = x) :
     ∃ g ∈ inertia p, rise p g = f := by
-  let f₀ : Gal(ℂ/snow p) := { f with commutes' := fun x => hf _ x.2 }
+  let f₀ : Gal(ℂ/snow p) := AlgEquiv.ofCommutes f.toRingEquiv fun x => hf _ x.property
   have norm : ∀ x, v p (f x) = v p x :=
     (total_transfer _ (v_nonarch p) (complete_snow p) (v_big p)).1 f₀
   let := (pour p).toAlgebra
   let := ((pour p).comp (algebraMap ℚ_[p] (QL p))).toAlgebra
   have : IsScalarTower ℚ_[p] (QL p) ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let f₁ : Gal(ℂ/ℚ_[p]) :=
-    { f with commutes' := fun x => hf _ (pour_mem_snow p (fun g _ => g.commutes x)) }
+    AlgEquiv.ofCommutes f.toRingEquiv fun x =>
+      hf _ (pour_mem_snow p (fun g _ => g.commutes x))
   let g : GLoc p := f₁.restrictNormal (QL p)
   have comm (x : QL p) : pour p (g x) = f (pour p x) := f₁.restrictNormal_commutes _ x
   refine ⟨g,?_,?_⟩
@@ -120,7 +121,7 @@ lemma mem_snow_iff (x : ℂ) : x ∈ snow p ↔ ∀ g ∈ inertia p, rise p g x 
     change f.restrictScalars ℚ x = x
     rw [← he, h g hg]
   obtain ⟨c,rfl⟩ := of_gal_fixed (snow p) fix
-  exact c.2
+  exact c.property
 
 scoped instance : IsAlgClosure (snow p) ℂ := ⟨inferInstance, inferInstance⟩
 scoped instance : IsGalois (snow p) ℂ := ⟨⟩
@@ -128,7 +129,7 @@ scoped instance : IsGalois (snow p) ℂ := ⟨⟩
 lemma locally_rise (x : ℂ) :
     IsLocallyConstant (fun g : inertia p => rise p g x) := by
   let f (g : inertia p) : Gal(ℂ/snow p) :=
-    { rise p g with commutes' := fun y => rise_fix p g.2 y.2 }
+    AlgEquiv.ofCommutes (rise p g).toRingEquiv fun y => rise_fix p g.property y.property
   have onto : Surjective f := by
     intro h
     obtain ⟨g,hg,he⟩ := rise_onto p (h.restrictScalars ℚ) fun z hz => h.commutes ⟨z,hz⟩
@@ -148,7 +149,7 @@ lemma locally_rise (x : ℂ) :
     exact fun h => congrArg f (Subtype.ext (injective_loc p h))
   have : Continuous f := emb.continuous_iff.mpr (by
     rw [show b ∘ f = _ from funext bf]
-    exact (continuous_loc p).comp continuous_subtype_val)
+    exact (continuous_loc p).comp continuous_subtypeVal)
   have h := (locally_eval (snow p) x).comp_continuous this
   exact h
 

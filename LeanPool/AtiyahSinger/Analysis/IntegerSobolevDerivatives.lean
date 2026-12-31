@@ -63,7 +63,7 @@ theorem norm_schwartzSobolevCoordinate_add_one_sq (s : ℝ)
     simp only [SchwartzMap.fourierMultiplierCLM_apply,
       FourierTransform.fourier_fourierInv_eq, F, w]
   have hint (t : ℝ) (v : 𝓢(X, V)) : Integrable (fun ξ ↦ ‖F t v ξ‖ ^ 2) :=
-    ((F t v).memLp 2).integrable_norm_pow (by norm_num)
+    ((F t v).memLp 2 (by norm_num)).integrable_norm_pow (by norm_num)
   -- A coordinate derivative has multiplier 2πi times that original frequency coordinate.
   have hfourier (a : Fin n) (ξ : X) :
       F s (D a) ξ = (2 * Real.pi * Complex.I) • ((ξ a : ℝ) • F s u ξ) := by

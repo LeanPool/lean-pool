@@ -171,9 +171,9 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- The pulse-local lift `T_k g` at the menu `Mn`: the `k`th summand of `menuLiftedRep` before its
 partition weight. -/
 def pulseLiftRep (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) (k : ℤ)
-    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
-    ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (k : ℤ)
+    (g : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
+    ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root :=
   fun t x => pulsePhysicalLift (D.cellScaleSq m) (Mn.lenFactor * liftLength D m) (D.eps m)
     (ocDStar D.q D.Λ m (D.κ m) (D.κ (m - 1)) / (Mn.lenFactor * liftLength D m)) N depth (CcT k)
     (fun s' y => D.flowOf (m - 1) s' y (D.slotAnchor m k))
@@ -182,10 +182,10 @@ def pulseLiftRep (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
 /-- The glued time-derivative representative `∑_k (ϖ_k' T_k P_pZ + ϖ_k dT_k)` of `û`, from
 pulse-local representatives `dT k` of `T_k P_pZ`. -/
 def gluedTimeDeriv (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (dT : ℤ → ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
-    ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (dT : ℤ → ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
+    ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root :=
   fun t x => ∑ k ∈ ocObsPulses D.α D.q D.Λ m t t,
     (deriv (ocCutoff D.α D.q D.Λ m k) t • pulseLiftRep Mn G m N depth CcT k aRep t x +
       ocCutoff D.α D.q D.Λ m k t • dT k t x)
@@ -263,9 +263,9 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 /-- **Covariance truncation at a menu**: `(I - P_pQ_p)G - (J - BI)∇(𝒞^p/p!)Z` with the
 covariance primitive and the lift of the menu `Mn`. -/
 def menuCovTruncFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   (menuGFlux Mn G m N p depth CcT aZ v t x -
       covPolyP (menuCovPrimitive D Mn m t) p
         (covPolyQ (menuCovPrimitive D Mn m t) p
@@ -278,8 +278,8 @@ def menuCovTruncFlux (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth 
 the successor `G'`. -/
 def menuFilterFlux (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' : GenStage D hr Dm b j₀) (m p : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   covPolyP (menuCovPrimitive D Mn m t) p (fun y => WithLp.ofLp (readoutFlux m E η₀ (fun _ => True)
     (fun v' s y' => rootFluxDefect P seedK freshK φ₀ G G' aZ v' s y') v t y)) x
 
@@ -287,8 +287,8 @@ def menuFilterFlux (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → Kern
 omitted rows (`¬ IsRetained m H J`). -/
 def menuFrontierFlux (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' Gr : GenStage D hr Dm b j₀) (m p H J : ℕ) (E η₀ : ℝ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ)
-    (x : Vec 2) : Fin 2 → hr v.1.root :=
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ)
+    (x : Vec 2) : Fin 2 → hr v.val.root :=
   covPolyP (menuCovPrimitive D Mn m t) p (fun y => WithLp.ofLp
     (readoutFlux (S := G.comps) m E η₀ (fun c => ¬ IsRetained m H J c)
       (fun v' s y' => omittedFluxClassical P seedK freshK φ₀ G' Gr aY v' s y') v t y)) x
@@ -306,9 +306,9 @@ def MenuMeanFluxSplitStatement : Prop :=
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G G' Gr : GenStage D hr Dm b j₀) (m N p depth H J : ℕ) (E η₀ : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (v : CompIn G.comps) (t : ℝ),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (v : CompIn G.comps) (t : ℝ),
     ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (fun y => WithLp.ofLp (readoutFlux m E η₀ (fun _ => True)
       (fun v' s y' => rootFluxDefect P seedK freshK φ₀ G G' aZ v' s y') v t y)) →
     ContDiff ℝ ((2 * p : ℕ) : ℕ∞) (fun y => WithLp.ofLp (readoutFlux (S := G.comps) m E η₀
@@ -441,12 +441,12 @@ residual pair `(RK, qK)`, whose truncations to the common order `k` have mass bo
 radius `r_s`. This is the conclusion of `ReconWindowAt.physical_lift` at the actual family of the
 stage, with the bounds read at the common order. -/
 structure IsStageRecon (G : GenStage D hr Dm b j₀) (m k : ℕ) (π : CompIn G.comps → ℝ)
-    (tp tf rs : ℝ) (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (Xr : ℝ)
+    (tp tf rs : ℝ) (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (Xr : ℝ)
     (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v)
-    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)) : Prop where
+    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)) : Prop where
   /-- The slots are descending. -/
   desc : G.fam.IsDescending K
   /-- The value of the trajectory is the lifted field. -/
@@ -454,29 +454,29 @@ structure IsStageRecon (G : GenStage D hr Dm b j₀) (m k : ℕ) (π : CompIn G.
     (uK v t).toFunction.jet (valueIndex2 (K v)) =ᵐ[volume.restrict AVenhance.unitCube]
       fun x => uh t x v
   /-- The plain coupled system of the stage with the residual pair. -/
-  plain : IsCoupledWeakSolutionTorus (ι := CompIn G.comps) (h := fun v => hr v.1.root) (D.κ m)
+  plain : IsCoupledWeakSolutionTorus (ι := CompIn G.comps) (h := fun v => hr v.val.root) (D.κ m)
     tp tf (streamVel (D.Φ m)) Dm K
     (edgeCoefficient G.fam (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) G.actual K)
     (fun v => uK v tp) RK qK uK wK
   /-- The flux of the residual at the common order. -/
-  flux : FluxMassLe (ι := CompIn G.comps) (h := fun v => hr v.1.root) (K := fun _ => k) (D.κ m)
+  flux : FluxMassLe (ι := CompIn G.comps) (h := fun v => hr v.val.root) (K := fun _ => k) (D.κ m)
     rs π (Set.Icc tp tf) (fun v t => truncateTorusHk (hK v) (RK v t)) Xr
   /-- The scalar part of the residual at the common order. -/
-  scalar : ScalarMassLe (ι := CompIn G.comps) (h := fun v => hr v.1.root) (K := fun _ => k) rs π
+  scalar : ScalarMassLe (ι := CompIn G.comps) (h := fun v => hr v.val.root) (K := fun _ => k) rs π
     (Set.Icc tp tf) (fun v t => truncateTorusHk (hK v) (qK v t)) Xr
 
 /-- **Form of the reconstruction bound (groups 1, 5, 6)**: the lifted field `menuLiftedRep` of
 `aRep` has a reconstruction at the common order `k` with the bound `Xr`. The bills instantiate
 `Xr = C·[ε_c^N(1 + Z_cl) + (√(B/ν) + ε_c²(1 + Z_cl))·𝔱 + ℓ√(B_p/d_gap)e^{-c d_gap/ℓ²}]·M`. -/
 def ReconBound (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth k : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf rs Xr : ℝ) : Prop :=
   ∃ (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v)
-    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)),
+    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)),
     IsStageRecon G m k π tp tf rs (menuLiftedRep Mn G m N depth CcT aRep) Xr K hK uK wK RK qK
 
 /-! ### The flux pieces (groups 2, 3) and the fine tail (group 4) -/
@@ -486,10 +486,10 @@ in
 `L²(I; H_{ρ,k_c;π})`. Prices: `ω^p + ω^{p+1}` (cascade), `E^{δp_T}` (terminal).
 -/
 def CovTruncBound (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth kc : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) kc (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) kc (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π (fun v t x => toFluxL (menuCovTruncFlux Mn G m N p depth CcT aZ v t x)) Y
 
 /-- **Form of the response boundary bound**: `B^{-1/2}‖P_pRF_om‖ ≤ Y` on the omitted rows. Prices:
@@ -497,9 +497,9 @@ def CovTruncBound (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N p depth kc 
 `E^{δ(R_T+1)/2}` (terminal). -/
 def FrontierBound (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' Gr : GenStage D hr Dm b j₀) (m p H J kc : ℕ) (E η₀ : ℝ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) kc (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) kc (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π
     (fun v t x => toFluxL (menuFrontierFlux Mn P seedK freshK φ₀ G G' Gr m p H J E η₀ aY v t x)) Y
 
@@ -509,9 +509,9 @@ Prices: `ε_o^{L_c}` (cascade), `E^{b_T + t_TL_c} + x^{χ_w}(r_w/ρ)^{L_o}` (ter
 filters). -/
 def FilterBound (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (G G' : GenStage D hr Dm b j₀) (m p kc : ℕ) (E η₀ : ℝ)
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf ρ Y : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) kc (Set.Icc tp tf)
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) kc (Set.Icc tp tf)
     (D.κ (m - 1)) ρ π
     (fun v t x => toFluxL (menuFilterFlux Mn P seedK freshK φ₀ G G' m p E η₀ aZ v t x)) Y
 
@@ -520,10 +520,10 @@ def FilterBound (Mn : SuccMenu) (P : ProvParams) (seedK freshK : ℕ → KernelS
 `x^{χ_w + σ_wL_f}` (terminal, by the kernel bounds). -/
 def FineTailBound (P : ProvParams) (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (m N depth k : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (π : CompIn G.comps → ℝ)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (π : CompIn G.comps → ℝ)
     (tp tf rs Y : ℝ) : Prop :=
-  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.1.root) k (Set.Icc tp tf) (D.κ m) rs π
+  HasFluxBound (ι := CompIn G.comps) (h := fun v => hr v.val.root) k (Set.Icc tp tf) (D.κ m) rs π
     (fineFluxF P seedK freshK φ₀ G (menuLiftedRep Mn G m N depth CcT aRep)) Y
 
 /-! ### The generic assembly -/
@@ -538,10 +538,10 @@ forcing of
 the error `e = V - û` in the kernel system; `(R + F_f, q)` is the forcing of `û` itself. -/
 def ErrorResidualClause (G : GenStage D hr Dm b j₀) (m k : ℕ) (π : CompIn G.comps → ℝ)
     (tp tf rs Xtot : ℝ) (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v)
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))) : Prop :=
-  ResidualWordsClause (ι := CompIn G.comps) (h := fun v => hr v.1.root) k (D.κ m) rs π
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))) : Prop :=
+  ResidualWordsClause (ι := CompIn G.comps) (h := fun v => hr v.val.root) k (D.κ m) rs π
     (Set.Icc tp tf) (fun v t => truncateTorusHk (hK v) (RK v t)) Ff
     (fun v t => truncateTorusHk (hK v) (qK v t)) Xtot
 
@@ -551,9 +551,9 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem ErrorResidualClause.congr {G : GenStage D hr Dm b j₀} {m k : ℕ}
     {π : CompIn G.comps → ℝ} {tp tf rs Xtot Xtot' : ℝ} {K : CompIn G.comps → ℕ}
     {hK : ∀ v, k ≤ K v}
-    {RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
-    {qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root)}
-    {Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root))}
+    {RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
+    {qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root)}
+    {Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root))}
     (h : ErrorResidualClause G m k π tp tf rs Xtot K hK RK qK Ff) (hX : Xtot = Xtot') :
     ErrorResidualClause G m k π tp tf rs Xtot' K hK RK qK Ff := hX ▸ h
 
@@ -562,15 +562,15 @@ and a trajectory `Ff` of the common order with the mass bound `Xf` (a realizatio
 matrix tail) give the residual clause of the error with the bound `3·k!·(Xr + Xf)`. -/
 theorem errorResidualClause_of_recon_fine (hW : ResidualWordsOfMassStatement)
     (G : GenStage D hr Dm b j₀) (m k : ℕ) (π : CompIn G.comps → ℝ) (hπ : ∀ v, 0 < π v)
-    (tp tf rs : ℝ) (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (Xr Xf : ℝ)
+    (tp tf rs : ℝ) (uh : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (Xr Xf : ℝ)
     (K : CompIn G.comps → ℕ) (hK : ∀ v, k ≤ K v)
-    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
-    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.1.root))
-    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.1.root))
+    (uK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
+    (wK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v + 1) (hr v.val.root))
+    (RK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (qK : ∀ v : CompIn G.comps, ℝ → TorusHk (K v) (hr v.val.root))
     (hrec : IsStageRecon G m k π tp tf rs uh Xr K hK uK wK RK qK)
-    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.1.root)))
-    (hF : FluxMassLe (ι := CompIn G.comps) (h := fun v => hr v.1.root) (K := fun _ => k)
+    (Ff : ∀ v : CompIn G.comps, ℝ → TorusHk k (PiLp 2 (fun _ : Fin 2 => hr v.val.root)))
+    (hF : FluxMassLe (ι := CompIn G.comps) (h := fun v => hr v.val.root) (K := fun _ => k)
       (D.κ m) rs π (Set.Icc tp tf) Ff Xf) :
     ErrorResidualClause G m k π tp tf rs (3 * (k.factorial : ℝ) * (Xr + Xf)) K hK RK qK Ff :=
   hW k (D.κ m) rs π hπ tp tf (fun v t => truncateTorusHk (hK v) (RK v t)) Ff

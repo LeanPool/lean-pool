@@ -224,7 +224,7 @@ theorem complexSpinorDoublingEndEquiv_spin (m : ℕ)
     apply LinearMap.ext
     intro x
     obtain ⟨y, rfl⟩ := (complexSpinRepresentation m g).surjective x
-    simp only [TensorProduct.map_tmul, LinearEquiv.coe_coe,
+    simp only [TensorProduct.map_tmul, LinearEquiv.coe_toLinearMap,
       complexSpinorDoublingEndEquiv_tmul_apply, mul_apply_eq_comp,
       LinearEquiv.symm_apply_apply, hcomm]
     have hphase : complexSpinRepresentation m g y +

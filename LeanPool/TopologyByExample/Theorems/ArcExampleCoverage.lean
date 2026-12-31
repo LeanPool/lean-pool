@@ -37,7 +37,7 @@ theorem cofinite_subspace {X : Type*} (hX : 𝔠 ≤ #X)
     Uᶜ ∪ {(x : _root_.CofiniteTopology X), (y : _root_.CofiniteTopology X)}
   have hG : G.Finite := hU.union (toFinite _)
   have hcard : #(Gᶜ : Set (_root_.CofiniteTopology X)) = #(_root_.CofiniteTopology X) :=
-    mk_compl_of_infinite G (hG.lt_aleph0.trans_le (aleph0_le_continuum.trans hc))
+    mk_compl_of_infinite G (hG.mk_lt_aleph0.trans_le (aleph0_le_continuum.trans hc))
   obtain ⟨e⟩ : Nonempty (unitInterval ↪ (Gᶜ : Set (_root_.CofiniteTopology X))) := by
     rw [← lift_mk_le', mk_unitInterval, lift_continuum, hcard, lift_uzero]
     exact hc
@@ -93,7 +93,7 @@ theorem indiscrete_local_general {X : Type*} [TopologicalSpace X] [IndiscreteTop
     [ArcConnectedSpace X] : LocallyArcConnectedSpace X := by
   refine ⟨fun x U hU hx => ?_⟩
   have he : U = univ := ((IndiscreteTopology.isOpen_iff U).mp hU).resolve_left
-    (Set.nonempty_iff_ne_empty.mp ⟨x, hx⟩)
+    (Set.ne_empty_iff_nonempty.mpr ⟨x, hx⟩)
   refine ⟨univ, isOpen_univ, mem_univ _, by rw [he], ?_⟩
   exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ X)).mpr inferInstance
 
@@ -108,7 +108,7 @@ theorem radialPlane_arc : ArcConnectedSpace RadialPlane := by
   let p : Path x y :=
     { toFun := fun t => RadialPlane.line (RadialPlane.toPlane x)
         (RadialPlane.toPlane y - RadialPlane.toPlane x) t
-      continuous_toFun := (RadialPlane.continuous_line _ _).comp continuous_subtype_val
+      continuous_toFun := (RadialPlane.continuous_line _ _).comp continuous_subtypeVal
       source' := by simp [RadialPlane.line]
       target' := by simp [RadialPlane.line] }
   have hne : RadialPlane.toPlane x ≠ RadialPlane.toPlane y := hxy

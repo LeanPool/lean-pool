@@ -52,7 +52,7 @@ namespace SeriesWithOrdinalValueAboveOne
 
 private def factorOrdinal (b : SeriesWithOrdinalValueAboveOne K) :
     Ordinal.AdditivePrincipalAboveOne :=
-  ⟨(ordinalValue b.1).val, ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩
+  ⟨(ordinalValue b.val).val, ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩
 
 /-- The final factor in the canonical multiplicative factorisation of `v_J(b)`. -/
 noncomputable def principalValue (b : SeriesWithOrdinalValueAboveOne K) : NatOrdinal :=
@@ -101,16 +101,16 @@ theorem residualValue_ne_zero (b : SeriesWithOrdinalValueAboveOne K) :
 /-- Ordinary ordinal multiplication of the residual and principal values recovers `v_J(b)`. -/
 theorem residualValue_val_mul_principalValue_val
     (b : SeriesWithOrdinalValueAboveOne K) :
-    b.residualValue.val * b.principalValue.val = (ordinalValue b.1).val := by
+    b.residualValue.val * b.principalValue.val = (ordinalValue b.val).val := by
   simpa only [residualValue, principalValue, NatOrdinal.val_of, factorOrdinal] using
     b.factorOrdinal.residualFactor_mul_principalFactor
 
 /-- Hessenberg multiplication of the residual and principal values also recovers `v_J(b)`. -/
 theorem residualValue_mul_principalValue
     (b : SeriesWithOrdinalValueAboveOne K) :
-    b.residualValue * b.principalValue = ordinalValue b.1 := by
+    b.residualValue * b.principalValue = ordinalValue b.val := by
   change NatOrdinal.of b.factorOrdinal.residualFactor *
-      NatOrdinal.of b.factorOrdinal.principalFactor = ordinalValue b.1
+      NatOrdinal.of b.factorOrdinal.principalFactor = ordinalValue b.val
   rw [b.factorOrdinal.naturalResidual_mul_naturalPrincipal]
   simp [factorOrdinal]
 
@@ -118,7 +118,7 @@ theorem residualValue_mul_principalValue
 read on Cantor terms of the logarithm. -/
 theorem log_principalValue_le_of_mem_terms_ordinalValue
     (b : SeriesWithOrdinalValueAboveOne K) {t : Ordinal}
-    (ht : t ∈ (Ordinal.log Ordinal.omega0 (ordinalValue b.1).val).additivePrincipalTerms) :
+    (ht : t ∈ (Ordinal.log Ordinal.omega0 (ordinalValue b.val).val).additivePrincipalTerms) :
     Ordinal.log Ordinal.omega0 b.principalValue.val ≤ t := by
   have h := b.factorOrdinal.log_principalFactor_le_of_mem_terms ht
   simpa [principalValue] using h
@@ -129,7 +129,7 @@ theorem log_principalValue_le_of_mem_terms_residualValue
     (ht : t ∈ (Ordinal.log Ordinal.omega0 b.residualValue.val).additivePrincipalTerms) :
     Ordinal.log Ordinal.omega0 b.principalValue.val ≤ t := by
   have hmem : t ∈
-      (Ordinal.log Ordinal.omega0 b.factorOrdinal.1).additivePrincipalTerms :=
+      (Ordinal.log Ordinal.omega0 b.factorOrdinal.val).additivePrincipalTerms :=
     b.factorOrdinal.mem_terms_of_mem_terms_log_residualFactor (by simpa [residualValue] using ht)
   have h := b.factorOrdinal.log_principalFactor_le_of_mem_terms hmem
   simpa [principalValue] using h
@@ -149,7 +149,7 @@ theorem principalValue_val_eq_opow_log (b : SeriesWithOrdinalValueAboveOne K) :
 
 /-- The residual value is strictly smaller than the ordinal value. -/
 theorem residualValue_lt_ordinalValue (b : SeriesWithOrdinalValueAboveOne K) :
-    b.residualValue < ordinalValue b.1 := by
+    b.residualValue < ordinalValue b.val := by
   rw [← b.residualValue_mul_principalValue]
   simpa only [mul_one] using
     mul_lt_mul_of_pos_left b.one_lt_principalValue
@@ -158,10 +158,10 @@ theorem residualValue_lt_ordinalValue (b : SeriesWithOrdinalValueAboveOne K) :
 /-- Berarducci, Remark 6.7: a series whose ordinal value is the residual value of `b` has
 principal value at least that of `b`. -/
 theorem principalValue_le_of_ordinalValue_eq_residualValue
-    (b d : SeriesWithOrdinalValueAboveOne K) (hd : ordinalValue d.1 = b.residualValue) :
+    (b d : SeriesWithOrdinalValueAboveOne K) (hd : ordinalValue d.val = b.residualValue) :
     b.principalValue ≤ d.principalValue := by
-  have hval : d.factorOrdinal.1 = b.factorOrdinal.residualFactor := by
-    change (ordinalValue d.1).val = b.factorOrdinal.residualFactor
+  have hval : d.factorOrdinal.val = b.factorOrdinal.residualFactor := by
+    change (ordinalValue d.val).val = b.factorOrdinal.residualFactor
     rw [hd]
     rfl
   exact NatOrdinal.of.le_iff_le.mpr
@@ -171,8 +171,8 @@ theorem principalValue_le_of_ordinalValue_eq_residualValue
 /-- When `v_J(b)` is already infinite multiplicatively principal, it is the principal value. -/
 theorem principalValue_eq_ordinalValue_of_isInfiniteMultiplicativelyPrincipal
     (b : SeriesWithOrdinalValueAboveOne K)
-    (hb : Ordinal.IsInfiniteMultiplicativelyPrincipal (ordinalValue b.1).val) :
-    b.principalValue = ordinalValue b.1 := by
+    (hb : Ordinal.IsInfiniteMultiplicativelyPrincipal (ordinalValue b.val).val) :
+    b.principalValue = ordinalValue b.val := by
   apply NatOrdinal.val.injective
   simp only [principalValue, NatOrdinal.val_of]
   exact
@@ -181,7 +181,7 @@ theorem principalValue_eq_ordinalValue_of_isInfiniteMultiplicativelyPrincipal
 /-- When `v_J(b)` is already infinite multiplicatively principal, the residual value is one. -/
 theorem residualValue_eq_one_of_isInfiniteMultiplicativelyPrincipal
     (b : SeriesWithOrdinalValueAboveOne K)
-    (hb : Ordinal.IsInfiniteMultiplicativelyPrincipal (ordinalValue b.1).val) :
+    (hb : Ordinal.IsInfiniteMultiplicativelyPrincipal (ordinalValue b.val).val) :
     b.residualValue = 1 := by
   apply NatOrdinal.val.injective
   simp only [residualValue, NatOrdinal.val_of, NatOrdinal.val_one]
@@ -190,29 +190,29 @@ theorem residualValue_eq_one_of_isInfiniteMultiplicativelyPrincipal
 
 private theorem ordinalValue_isInfiniteMultiplicativelyPrincipal_of_isMultiplicativelyPrincipal
     (b : SeriesWithOrdinalValueAboveOne K)
-    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.1).val) :
-    Ordinal.IsInfiniteMultiplicativelyPrincipal (ordinalValue b.1).val := by
+    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.val).val) :
+    Ordinal.IsInfiniteMultiplicativelyPrincipal (ordinalValue b.val).val := by
   rw [Ordinal.isInfiniteMultiplicativelyPrincipal_iff_two_lt_and_isMultiplicativelyPrincipal]
   refine ⟨?_, hb⟩
-  have hone : (1 : Ordinal) < (ordinalValue b.1).val :=
-    NatOrdinal.of_lt_iff.mp b.2
-  have homega : Ordinal.omega0 ≤ (ordinalValue b.1).val :=
-    (ordinalValue_isAdditivelyPrincipal_of_one_lt b.2).omega0_le_of_one_lt hone
+  have hone : (1 : Ordinal) < (ordinalValue b.val).val :=
+    NatOrdinal.of_lt_iff.mp b.property
+  have homega : Ordinal.omega0 ≤ (ordinalValue b.val).val :=
+    (ordinalValue_isAdditivelyPrincipal_of_one_lt b.property).omega0_le_of_one_lt hone
   exact (Ordinal.natCast_lt_omega0 2).trans_le homega
 
 /-- Under Berarducci's exact multiplicative-principality hypothesis, the principal value is the
 ordinal value itself. -/
 theorem principalValue_eq_ordinalValue_of_isMultiplicativelyPrincipal
     (b : SeriesWithOrdinalValueAboveOne K)
-    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.1).val) :
-    b.principalValue = ordinalValue b.1 :=
+    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.val).val) :
+    b.principalValue = ordinalValue b.val :=
   b.principalValue_eq_ordinalValue_of_isInfiniteMultiplicativelyPrincipal
     (ordinalValue_isInfiniteMultiplicativelyPrincipal_of_isMultiplicativelyPrincipal b hb)
 
 /-- Under Berarducci's exact multiplicative-principality hypothesis, the residual value is one. -/
 theorem residualValue_eq_one_of_isMultiplicativelyPrincipal
     (b : SeriesWithOrdinalValueAboveOne K)
-    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.1).val) :
+    (hb : Ordinal.IsMultiplicativelyPrincipal (ordinalValue b.val).val) :
     b.residualValue = 1 :=
   b.residualValue_eq_one_of_isInfiniteMultiplicativelyPrincipal
     (ordinalValue_isInfiniteMultiplicativelyPrincipal_of_isMultiplicativelyPrincipal b hb)
@@ -220,11 +220,11 @@ theorem residualValue_eq_one_of_isMultiplicativelyPrincipal
 /-- Conversely, a lower bound on every canonical multiplicative factor of `v_J(c)` is a lower
 bound on `v_J^p(c)`. -/
 theorem le_principalValue_of_forall_mem_terms (b c : SeriesWithOrdinalValueAboveOne K)
-    (h : ∀ t ∈ (Ordinal.log Ordinal.omega0 (ordinalValue c.1).val).additivePrincipalTerms,
+    (h : ∀ t ∈ (Ordinal.log Ordinal.omega0 (ordinalValue c.val).val).additivePrincipalTerms,
       Ordinal.log Ordinal.omega0 b.principalValue.val ≤ t) :
     b.principalValue ≤ c.principalValue := by
   have hmem : Ordinal.log Ordinal.omega0 c.principalValue.val
-      ∈ (Ordinal.log Ordinal.omega0 (ordinalValue c.1).val).additivePrincipalTerms := by
+      ∈ (Ordinal.log Ordinal.omega0 (ordinalValue c.val).val).additivePrincipalTerms := by
     simpa [principalValue, factorOrdinal] using c.factorOrdinal.log_principalFactor_mem_terms
   refine NatOrdinal.val.le_iff_le.mp ?_
   rw [← b.principalValue_val_eq_opow_log, ← c.principalValue_val_eq_opow_log]
@@ -232,7 +232,7 @@ theorem le_principalValue_of_forall_mem_terms (b c : SeriesWithOrdinalValueAbove
 
 /-- Principal and residual values depend only on the ordinal value of the series. -/
 theorem principalValue_eq_and_residualValue_eq_of_ordinalValue_eq
-    (b c : SeriesWithOrdinalValueAboveOne K) (hbc : ordinalValue b.1 = ordinalValue c.1) :
+    (b c : SeriesWithOrdinalValueAboveOne K) (hbc : ordinalValue b.val = ordinalValue c.val) :
     b.principalValue = c.principalValue ∧ b.residualValue = c.residualValue := by
   have hfactor : b.factorOrdinal = c.factorOrdinal := by
     apply Subtype.ext
@@ -245,114 +245,114 @@ theorem principalValue_eq_and_residualValue_eq_of_ordinalValue_eq
 multiplicative factor of `v_J(b)` is `ω`. -/
 theorem principalValue_eq_wpow_one_of_ordinalValue_eq_wpow
     (b : SeriesWithOrdinalValueAboveOne K) (alpha : NatOrdinal)
-    (halpha : 0 < alpha.constantCoeff) (hb : ordinalValue b.1 = ω^ alpha) :
+    (halpha : 0 < alpha.constantCoeff) (hb : ordinalValue b.val = ω^ alpha) :
     b.principalValue = ω^ (1 : NatOrdinal) := by
   apply NatOrdinal.val.injective
   simp only [principalValue, NatOrdinal.val_of, NatOrdinal.val_wpow,
     NatOrdinal.val_one, Ordinal.opow_one]
   change Ordinal.AdditivePrincipalAboveOne.principalFactor
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) = Ordinal.omega0
-  have hbval : (ordinalValue b.1).val = Ordinal.omega0 ^ alpha.val := by
+  have hbval : (ordinalValue b.val).val = Ordinal.omega0 ^ alpha.val := by
     simpa only [NatOrdinal.val_wpow] using congrArg NatOrdinal.val hb
   let q : Ordinal.AdditivePrincipalAboveOne :=
     ⟨Ordinal.omega0 ^ alpha.val,
       Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val,
-      hbval ▸ b.2⟩
+      hbval ▸ b.property⟩
   have hfactor :
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) = q :=
     Subtype.ext hbval
   rw [hfactor]
   dsimp only [q]
   exact Ordinal.AdditivePrincipalAboveOne.principalFactor_wpow_of_constantCoeff_pos
     alpha halpha (Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val)
-      (hbval ▸ b.2)
+      (hbval ▸ b.property)
 
 /-- If `v_J(b) = ω^α` and `α` has positive constant Cantor coefficient, deleting the
 final multiplicative factor leaves `ω^(α.removeNat 1)`. -/
 theorem residualValue_eq_wpow_removeNat_of_ordinalValue_eq_wpow
     (b : SeriesWithOrdinalValueAboveOne K) (alpha : NatOrdinal)
-    (halpha : 0 < alpha.constantCoeff) (hb : ordinalValue b.1 = ω^ alpha) :
+    (halpha : 0 < alpha.constantCoeff) (hb : ordinalValue b.val = ω^ alpha) :
     b.residualValue = ω^ (alpha.removeNat 1) := by
   apply NatOrdinal.val.injective
   simp only [residualValue, NatOrdinal.val_of, NatOrdinal.val_wpow]
   change Ordinal.AdditivePrincipalAboveOne.residualFactor
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) =
       Ordinal.omega0 ^ (alpha.removeNat 1).val
-  have hbval : (ordinalValue b.1).val = Ordinal.omega0 ^ alpha.val := by
+  have hbval : (ordinalValue b.val).val = Ordinal.omega0 ^ alpha.val := by
     simpa only [NatOrdinal.val_wpow] using congrArg NatOrdinal.val hb
   let q : Ordinal.AdditivePrincipalAboveOne :=
     ⟨Ordinal.omega0 ^ alpha.val,
       Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val,
-      hbval ▸ b.2⟩
+      hbval ▸ b.property⟩
   have hfactor :
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) = q :=
     Subtype.ext hbval
   rw [hfactor]
   dsimp only [q]
   exact Ordinal.AdditivePrincipalAboveOne.residualFactor_wpow_of_constantCoeff_pos
     alpha halpha (Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val)
-      (hbval ▸ b.2)
+      (hbval ▸ b.property)
 
 theorem residualValue_eq_wpow_removeLeastTerm
     (b : SeriesWithOrdinalValueAboveOne K) (alpha : NatOrdinal)
-    (hb : ordinalValue b.1 = ω^ alpha) :
+    (hb : ordinalValue b.val = ω^ alpha) :
     b.residualValue = ω^ (NatOrdinal.removeLeastTerm alpha) := by
   apply NatOrdinal.val.injective
   simp only [residualValue, NatOrdinal.val_of, NatOrdinal.val_wpow]
-  have hbval : (ordinalValue b.1).val = Ordinal.omega0 ^ alpha.val := by
+  have hbval : (ordinalValue b.val).val = Ordinal.omega0 ^ alpha.val := by
     simpa only [NatOrdinal.val_wpow] using congrArg NatOrdinal.val hb
   change Ordinal.AdditivePrincipalAboveOne.residualFactor
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) = _
   have hfactor :
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) =
       (⟨Ordinal.omega0 ^ alpha.val,
-        Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val, hbval ▸ b.2⟩ :
+        Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val, hbval ▸ b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) :=
     Subtype.ext hbval
   rw [hfactor, Ordinal.residualFactor_omega0_opow alpha.val
-      (Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val) (hbval ▸ b.2),
+      (Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val) (hbval ▸ b.property),
     NatOrdinal.val_removeLeastTerm]
 
 theorem principalValue_eq_wpow_leastTerm
     (b : SeriesWithOrdinalValueAboveOne K) (alpha : NatOrdinal)
-    (hb : ordinalValue b.1 = ω^ alpha) :
+    (hb : ordinalValue b.val = ω^ alpha) :
     b.principalValue = ω^ (NatOrdinal.leastTerm alpha) := by
   have halpha : alpha ≠ 0 := by
     intro hzero
     rw [hzero, NatOrdinal.wpow_zero] at hb
-    exact absurd hb b.2.ne'
+    exact absurd hb b.property.ne'
   have hne : alpha.val.additivePrincipalTerms ≠ [] :=
     NatOrdinal.additivePrincipalTerms_ne_nil halpha
   apply NatOrdinal.val.injective
   simp only [principalValue, NatOrdinal.val_of, NatOrdinal.val_wpow]
-  have hbval : (ordinalValue b.1).val = Ordinal.omega0 ^ alpha.val := by
+  have hbval : (ordinalValue b.val).val = Ordinal.omega0 ^ alpha.val := by
     simpa only [NatOrdinal.val_wpow] using congrArg NatOrdinal.val hb
   change Ordinal.AdditivePrincipalAboveOne.principalFactor
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) = _
   have hfactor :
-      (⟨(ordinalValue b.1).val,
-        ordinalValue_isAdditivelyPrincipal_of_one_lt b.2, b.2⟩ :
+      (⟨(ordinalValue b.val).val,
+        ordinalValue_isAdditivelyPrincipal_of_one_lt b.property, b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) =
       (⟨Ordinal.omega0 ^ alpha.val,
-        Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val, hbval ▸ b.2⟩ :
+        Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val, hbval ▸ b.property⟩ :
         Ordinal.AdditivePrincipalAboveOne) :=
     Subtype.ext hbval
   rw [hfactor, Ordinal.principalFactor_omega0_opow alpha.val
-      (Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val) (hbval ▸ b.2) hne,
+      (Ordinal.isAdditivelyPrincipal_omega0_opow alpha.val) (hbval ▸ b.property) hne,
     NatOrdinal.val_leastTerm hne]
 
 end SeriesWithOrdinalValueAboveOne

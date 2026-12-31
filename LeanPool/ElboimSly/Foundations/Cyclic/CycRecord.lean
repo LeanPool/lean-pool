@@ -82,9 +82,9 @@ variable {I : Type*} {d : ℕ}
 /-- The walk data. -/
 def data (e : CycEntry I d) : CycData I d := e.1
 /-- The path. -/
-def path (e : CycEntry I d) : CPath (Fin d → ℤ) := e.2.1
+def path (e : CycEntry I d) : CPath (Fin d → ℤ) := e.2.val
 /-- The length `ℓ`. -/
-def len (e : CycEntry I d) : ℝ≥0∞ := e.2.1.len
+def len (e : CycEntry I d) : ℝ≥0∞ := e.2.val.len
 
 /-- The world-line condition `p(0) = u`. -/
 def IsStart (e : CycEntry I d) : Prop := e.path.fn 0 = e.data.start
@@ -102,7 +102,7 @@ def region (β : ℝ) (e : CycEntry I d) : Set (I × RingSpace d β) :=
 `{(ι, {p(r-), p(r)}, c_δ(r)) : 0 < r ≤ ℓ, p(r) ≠ p(r-)}`. -/
 def ringSet (β : ℝ) (e : CycEntry I d) : Set (I × RingSpace d β) :=
   {x | ∃ r : ℝ≥0, 0 < r ∧ (r : ℝ≥0∞) ≤ e.len ∧ e.path.left r ≠ e.path.fn r ∧
-    x.1 = e.data.copy ∧ x.2.2 = e.data.clock β r ∧ x.2.1.1 = s(e.path.left r, e.path.fn r)}
+    x.1 = e.data.copy ∧ x.2.2 = e.data.clock β r ∧ x.2.1.val = s(e.path.left r, e.path.fn r)}
 
 end CycEntry
 

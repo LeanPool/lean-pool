@@ -21,15 +21,15 @@ public section
 namespace RegularityStructures.Phi43
 
 theorem phi43DegreeF_planted_ge (κ : Kappa) (τ : Phi43PlantSource) :
-    3 / 2 - 5 * κ.1 ≤ phi43DegreeF κ (.planted τ) := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+    3 / 2 - 5 * κ.val ≤ phi43DegreeF κ (.planted τ) := by
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   cases τ <;> simp only [phi43DegreeF, Phi43PlantSource.symbol, homogeneity] <;> linarith
 
 theorem phi43DegreeF_V_ge (κ : Kappa) {j : SymbolF} (hj : phi43VBool j = true) :
-    -1 / 2 - κ.1 ≤ phi43DegreeF κ j := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+    -1 / 2 - κ.val ≤ phi43DegreeF κ j := by
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   cases j with
   | planted τ =>
     have := phi43DegreeF_planted_ge κ τ
@@ -38,9 +38,9 @@ theorem phi43DegreeF_V_ge (κ : Kappa) {j : SymbolF} (hj : phi43VBool j = true) 
       linarith
 
 theorem phi43DegreeF_W_ge (κ : Kappa) {j : SymbolF} (hj : phi43WBool j = true) :
-    (-1 / 2 - κ.1) + (-1 / 2 - κ.1) ≤ phi43DegreeF κ j := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+    (-1 / 2 - κ.val) + (-1 / 2 - κ.val) ≤ phi43DegreeF κ j := by
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   by_cases hv : phi43VBool j = true
   · have := phi43DegreeF_V_ge κ hv
     linarith
@@ -51,7 +51,7 @@ theorem phi43DegreeF_W_ge (κ : Kappa) {j : SymbolF} (hj : phi43WBool j = true) 
 
 theorem phi43SectorV_ofRegularity (κ : Kappa) :
     RegularityStructure.IsSector.OfRegularity (phi43RegularityStructureF κ) phi43SectorV
-      (-1 / 2 - κ.1) := by
+      (-1 / 2 - κ.val) := by
   intro β hβ a ha
   funext j
   rw [homogeneousProj_apply]
@@ -67,7 +67,7 @@ theorem phi43SectorV_ofRegularity (κ : Kappa) :
 
 theorem phi43SectorW_ofRegularity (κ : Kappa) :
     RegularityStructure.IsSector.OfRegularity (phi43RegularityStructureF κ) phi43SectorW
-      ((-1 / 2 - κ.1) + (-1 / 2 - κ.1)) := by
+      ((-1 / 2 - κ.val) + (-1 / 2 - κ.val)) := by
   intro β hβ a ha
   funext j
   rw [homogeneousProj_apply]

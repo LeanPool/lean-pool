@@ -141,16 +141,17 @@ variable {ι : Type*} {F : Set (CellRec T ι)} {Φ : CellRec T ι → ℝ × ℝ
 /-- The boxes, brought back to `Σ`, are a box system. -/
 theorem isBoxSystem_of_lift (hc : IsCappedCuff C T j D) (hb : IsCuffBoxes D E₀ Δ' q tx tt F Φ Sd μ)
   (hman : ∀ x : T, IsManifoldPoint x) (hΔ : IsClosedDisc Δ') (hφ : ∀ c p, p ∈ cuffBox → j (φ c p)
-    = Φ c.1 p) : IsBoxSystem φ := by
+    = Φ c.val p) : IsBoxSystem φ := by
   have hj := hc.isEmbedding.continuous
   have hji := hc.isEmbedding.injective
-  refine ⟨fun c => ?_, fun c p hp p' hp' he => hb.inj c.1 c.2 hp hp' ?_,
+  refine ⟨fun c => ?_, fun c p hp p' hp' he => hb.inj c.val c.property hp hp' ?_,
     fun c c' p p' hp hp' he => ?_, ?_⟩
   · rw [hc.isEmbedding.isInducing.continuousOn_iff]
-    exact (hb.cont c.1 c.2).congr fun p hp => hφ c p hp
+    exact (hb.cont c.val c.property).congr fun p hp => hφ c p hp
   · rw [← hφ c p hp, ← hφ c p' hp', he]
-  · have he' : Φ c.1 p = Φ c'.1 p' := by rw [← hφ c p hp, ← hφ c' p' hp', he]
-    rcases hb.meet c.1 c.2 c'.1 c'.2 p p' hp hp' he' with ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩
+  · have he' : Φ c.val p = Φ c'.val p' := by rw [← hφ c p hp, ← hφ c' p' hp', he]
+    rcases hb.meet c.val c.property c'.val c'.property p p' hp hp' he' with ⟨h1, h2⟩ | ⟨h1, h2, h3,
+        h4⟩
     · exact .inl ⟨Subtype.ext h1, h2⟩
     · refine .inr ⟨h1, h2, h3, fun w hw => hji ?_⟩
       rw [hφ c (p.1, w) ⟨hp.1, hw⟩, hφ c' (p'.1, w) ⟨hp'.1, hw⟩]
@@ -161,7 +162,8 @@ theorem isBoxSystem_of_lift (hc : IsCappedCuff C T j D) (hb : IsCuffBoxes D E₀
       constructor
       · rintro ⟨c, p, ⟨hp, hlt⟩, rfl⟩
         rw [hφ c p hp]
-        exact ⟨hb.mapsΔ c.1 c.2 hp, fun h1 => hlt.ne ((hb.bdΔ c.1 c.2 p hp).mp h1)⟩
+        exact ⟨hb.mapsΔ c.val c.property hp,
+            fun h1 => hlt.ne ((hb.bdΔ c.val c.property p hp).mp h1)⟩
       · intro hz
         obtain ⟨c, hcF, p, hp, he⟩ := hb.cover (j z) ⟨hz.1, not_mem_discInt_cap hc z⟩
         refine ⟨⟨c, hcF⟩, p, ⟨hp, lt_of_le_of_ne hp.2.2 fun h1 => hz.2 (he ▸

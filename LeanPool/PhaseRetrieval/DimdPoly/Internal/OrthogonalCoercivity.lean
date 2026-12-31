@@ -122,7 +122,7 @@ private theorem norm_smul_pkappa_wip
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl ?_
       intro alpha halpha
-      simp [Finsupp.smul_apply, mul_pow]
+      simp [smul_apply, mul_pow]
     simp_all
 
 private theorem orthogonalToPk_smul_right_wip
@@ -135,7 +135,7 @@ private theorem orthogonalToPk_smul_right_wip
   dsimp [orthogonalToPk, pkappaInner] at horth ⊢
   by_cases hc : c = 0
   · simp [hc]
-  · simp only [Finsupp.sum, Finsupp.smul_apply] at horth ⊢
+  · simp only [Finsupp.sum, smul_apply] at horth ⊢
     rw [Finsupp.support_smul_eq hc]
     calc
       Finset.sum G.support (fun alpha => c * G alpha * star (F alpha))

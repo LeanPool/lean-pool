@@ -121,7 +121,7 @@ private lemma le_mvGauss_pderiv [CharP K p] (hv : BaseGeneric v)
   rw [hx, add_zero] at ew
   rw [coeff_pderiv, he, ew, v.map_mul, ← Nat.cast_add_one] at h
   have en := DFunLike.congr_fun he x
-  rw [Finsupp.add_apply, Finsupp.single_eq_same] at en
+  rw [add_apply, Finsupp.single_eq_same] at en
   have hn : (m x : K) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff K p]
     exact fun hd => hlt.not_ge (Nat.le_of_dvd (Nat.pos_of_ne_zero hne) hd)

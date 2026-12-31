@@ -117,7 +117,7 @@ theorem DT9_core (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
   obtain ⟨hΦfin, hΦlim⟩ := DT9_Φ_prop hn1 hp hβm hslobo
   have hβfin : ∫⁻ y, ‖β y‖ₑ ^ p ∂μ < ⊤ := by
     have := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top (by simpa using hp0)
-      ENNReal.ofReal_ne_top hβp
+      ENNReal.ofReal_ne_top hβp.eLpNorm_lt_top
     rwa [ENNReal.toReal_ofReal hp0.le] at this
   have hvalfin : ∀ s' : ℝ, s' ≤ 1 →
       ∫⁻ x in (Ω : Set (Fin n → ℝ)), ‖dt9G μ B β s' x‖ₑ ^ p < ⊤ := fun s' hs' =>

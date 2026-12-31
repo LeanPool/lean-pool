@@ -524,7 +524,7 @@ theorem exists_many_large_gowers_derivatives (s : ℕ) (f : G → ℂ)
     calc
       a = Real.exp (-p) ^ (2 ^ (s + 2)) := by
         dsimp [a]
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
       _ ≤ _ := pow_le_pow_left₀ (Real.exp_nonneg _) hG _

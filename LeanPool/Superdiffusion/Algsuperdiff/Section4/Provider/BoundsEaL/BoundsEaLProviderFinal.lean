@@ -97,22 +97,10 @@ private theorem perCubeMoments_admissibleExponent :
 private theorem boundsEaLProviderFinal_comparisonBounds1 :
     ∀ (d : ℕ) (cstar Cd : ℝ) (_ : (0 : ℝ) < Cd) (Cr1 A1 : ℝ) (_ : (0 : ℝ) < Cr1)
       (_ : (0 : ℝ) < A1)
-      (_ :
-        ∀ (M : ABKModel d),
-          Disorder.cstar M = cstar →
-            M.gamma ≤ Cr1⁻¹ ^ (10 : ℕ) →
-              M.gamma ≤ (1 / 8 : ℝ) →
-                ∀ (Cd : ℝ),
-                  (0 : ℝ) ≤ Cd →
-                    ∀ (s : ℝ),
-                      (0 : ℝ) < s →
-                        s ≤ (1 / 4 : ℝ) →
-                          (8 : ℝ) * M.gamma ≤ s →
-                            ∀ (m : ℤ) (R : TriadicCube d),
-                              R.scale ≤ m →
-                                ∀ (q : ℝ),
-                                  (1 : ℝ) ≤ q →
-                                    (8 : ℝ) * q ≤ M.gamma⁻¹ →
+      (_ : ∀ (M : ABKModel d), Disorder.cstar M = cstar → M.gamma ≤ Cr1⁻¹ ^ (10 : ℕ) →
+              M.gamma ≤ (1 / 8 : ℝ) → ∀ (Cd : ℝ), (0 : ℝ) ≤ Cd → ∀ (s : ℝ), (0 : ℝ) < s →
+                        s ≤ (1 / 4 : ℝ) → (8 : ℝ) * M.gamma ≤ s → ∀ (m : ℤ) (R : TriadicCube d),
+                              R.scale ≤ m → ∀ (q : ℝ), (1 : ℝ) ≤ q → (8 : ℝ) * q ≤ M.gamma⁻¹ →
                                       ∫⁻ (omega : Cutoff.CutoffSample d),
                                           ENNReal.ofReal
                                               (step3FirstTerm Cd M m R omega s
@@ -122,18 +110,9 @@ private theorem boundsEaLProviderFinal_comparisonBounds1 :
                                         ENNReal.ofReal (Cd * A1 * (q * (M.gamma * (s⁻¹ * s⁻¹)))) ^
                                           q)
       (Cr2 A2 : ℝ) (_ : (0 : ℝ) < Cr2)
-      (_ :
-        ∀ (M : ABKModel d),
-          Disorder.cstar M = cstar →
-            M.gamma ≤ Cr2⁻¹ ^ (10 : ℕ) →
-              M.gamma ≤ (1 / 8 : ℝ) →
-                ∀ (Cd : ℝ),
-                  (0 : ℝ) ≤ Cd →
-                    ∀ (m : ℤ) (R : TriadicCube d),
-                      R.scale ≤ m →
-                        ∀ (q : ℝ),
-                          (1 : ℝ) ≤ q →
-                            (8 : ℝ) * q ≤ M.gamma⁻¹ →
+      (_ : ∀ (M : ABKModel d), Disorder.cstar M = cstar → M.gamma ≤ Cr2⁻¹ ^ (10 : ℕ) →
+              M.gamma ≤ (1 / 8 : ℝ) → ∀ (Cd : ℝ), (0 : ℝ) ≤ Cd → ∀ (m : ℤ) (R : TriadicCube d),
+                      R.scale ≤ m → ∀ (q : ℝ), (1 : ℝ) ≤ q → (8 : ℝ) * q ≤ M.gamma⁻¹ →
                               ∫⁻ (omega : Cutoff.CutoffSample d),
                                   ENNReal.ofReal
                                       (step3SecondTerm Cd M m R omega (lFreeGradSlot m
@@ -149,18 +128,9 @@ private theorem boundsEaLProviderFinal_comparisonBounds1 :
                                             ℝ))))))) ^
                                   q)
       (Cr3 A3 : ℝ) (_ : (0 : ℝ) < Cr3)
-      (_ :
-        ∀ (M : ABKModel d),
-          Disorder.cstar M = cstar →
-            M.gamma ≤ Cr3⁻¹ ^ (10 : ℕ) →
-              M.gamma ≤ (1 / 8 : ℝ) →
-                ∀ (Cd : ℝ),
-                  (0 : ℝ) ≤ Cd →
-                    ∀ (m : ℤ) (R : TriadicCube d),
-                      R.scale ≤ m →
-                        ∀ (q : ℝ),
-                          (1 : ℝ) ≤ q →
-                            (8 : ℝ) * q ≤ M.gamma⁻¹ →
+      (_ : ∀ (M : ABKModel d), Disorder.cstar M = cstar → M.gamma ≤ Cr3⁻¹ ^ (10 : ℕ) →
+              M.gamma ≤ (1 / 8 : ℝ) → ∀ (Cd : ℝ), (0 : ℝ) ≤ Cd → ∀ (m : ℤ) (R : TriadicCube d),
+                      R.scale ≤ m → ∀ (q : ℝ), (1 : ℝ) ≤ q → (8 : ℝ) * q ≤ M.gamma⁻¹ →
                               ∫⁻ (omega : Cutoff.CutoffSample d),
                                   ENNReal.ofReal
                                       (step3ThirdTerm Cd M m R omega (lFreeGradSlot m
@@ -185,10 +155,7 @@ private theorem boundsEaLProviderFinal_comparisonBounds1 :
               M.gamma⁻¹ * s))
       (l : ℕ) (R : TriadicCube d) (_ : R ∈ descendantsAtScale (originCube d m) (n - (↑l : ℤ))) (_
         : (2 : ℕ) ≤ d),
-      (0 : ℝ) < M.gamma ∧
-        M.gamma ≤ (1 / 8 : ℝ) ∧
-          (0 : ℝ) < s ∧
-            (4 : ℝ) ≤ s⁻¹ ∧
+      (0 : ℝ) < M.gamma ∧ M.gamma ≤ (1 / 8 : ℝ) ∧ (0 : ℝ) < s ∧ (4 : ℝ) ≤ s⁻¹ ∧
               (1 : ℝ) ≤ p / (2 : ℝ) ∧
                 (0 : ℝ) < p / (2 : ℝ) ∧
                   (↑m : ℝ) - (↑R.scale : ℝ) = (↑m : ℝ) - (↑n : ℝ) + (↑l : ℝ) ∧

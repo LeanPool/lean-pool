@@ -87,7 +87,7 @@ noncomputable def heatFourierSequence (s : ℝ) (hs : 0 ≤ s) (f : TorusL2 2) :
   let a : Frequency → ℂ := fun k => UnitAddTorus.mFourierBasis.repr f k
   have ha : Memℓp a 2 := by
     change Memℓp (fun k => UnitAddTorus.mFourierBasis.repr f k) 2
-    exact (UnitAddTorus.mFourierBasis.repr f).2
+    exact (UnitAddTorus.mFourierBasis.repr f).memℓp'
   exact ⟨Semigroup.heatSequence s a, Semigroup.memℓp_heatSequence hs a ha⟩
 
 /-- The torus heat semigroup, defined by the multiplier `exp(-4π²s|k|²)`. -/
@@ -99,10 +99,9 @@ theorem mFourierCoeff_heatTorusL2 {s : ℝ} (hs : 0 ≤ s) (f : TorusL2 2)
     (k : Frequency) :
     UnitAddTorus.mFourierCoeff (heatTorusL2 s hs f) k =
       (heatMultiplier s k : ℂ) * UnitAddTorus.mFourierCoeff f k := by
-  rw [← UnitAddTorus.mFourierBasis_repr (heatTorusL2 s hs f) k]
-  simp only [heatTorusL2, LinearIsometryEquiv.apply_symm_apply,
-    heatFourierSequence, Semigroup.heatSequence]
-  rw [← UnitAddTorus.mFourierBasis_repr f k]
+  rw [← UnitAddTorus.mFourierBasis_repr (heatTorusL2 s hs f) k,
+    heatTorusL2, LinearIsometryEquiv.apply_symm_apply]
+  exact congrArg ((heatMultiplier s k : ℂ) * ·) (UnitAddTorus.mFourierBasis_repr f k)
 
 /-- Heat flow preserves the integral, since its zero Fourier mode is unchanged. -/
 theorem integral_heatTorusL2 {s : ℝ} (hs : 0 ≤ s) (f : TorusL2 2) :

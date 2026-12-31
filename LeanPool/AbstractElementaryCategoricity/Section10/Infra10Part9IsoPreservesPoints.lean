@@ -39,16 +39,16 @@ theorem infra_10_9_iso_preserves_points (K : AbstractElementaryClass.{u})
     rw [← h]
     exact e.symm_apply_apply (pN.copy a)
   let toM : {x // InPointSet D pN.M pN.copy x} → {y // InPointSet D pM.M pM.copy y} :=
-    fun x => ⟨e x.1, by
-      obtain ⟨S, f0, g, b, hmem, hf0, hg, hcard, hcomp, hb, hreal⟩ := x.2
+    fun x => ⟨e x.val, by
+      obtain ⟨S, f0, g, b, hmem, hf0, hg, hcard, hcomp, hb, hreal⟩ := x.property
       refine ⟨S, f0, e.toEmbedding.comp g, b, hmem, hf0,
         K.strong_trans g e.toEmbedding hg hS, hcard, ?_, ?_, hreal⟩
       · rw [Language.Embedding.comp_assoc, hcomp, hcopy]
       · rw [Language.Embedding.comp_apply, hb]
         simp [Language.Equiv.coe_toEmbedding]⟩
   let toN : {y // InPointSet D pM.M pM.copy y} → {x // InPointSet D pN.M pN.copy x} :=
-    fun y => ⟨e.symm y.1, by
-      obtain ⟨S, f0, g, b, hmem, hf0, hg, hcard, hcomp, hb, hreal⟩ := y.2
+    fun y => ⟨e.symm y.val, by
+      obtain ⟨S, f0, g, b, hmem, hf0, hg, hcard, hcomp, hb, hreal⟩ := y.property
       refine ⟨S, f0, e.symm.toEmbedding.comp g, b, hmem, hf0,
         K.strong_trans g e.symm.toEmbedding hg hSsymm, hcard, ?_, ?_, hreal⟩
       · rw [Language.Embedding.comp_assoc, hcomp, hcopySymm]
@@ -58,8 +58,8 @@ theorem infra_10_9_iso_preserves_points (K : AbstractElementaryClass.{u})
   exact
     { toFun := toM
       invFun := toN
-      left_inv := fun x => Subtype.ext (e.symm_apply_apply x.1)
-      right_inv := fun y => Subtype.ext (e.apply_symm_apply y.1) }
+      left_inv := fun x => Subtype.ext (e.symm_apply_apply x.val)
+      right_inv := fun y => Subtype.ext (e.apply_symm_apply y.val) }
 
 end
 end AEC

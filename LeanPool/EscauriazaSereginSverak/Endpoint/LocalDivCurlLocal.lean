@@ -76,6 +76,38 @@ theorem sobolevNormSqOn_neg {m : ℕ} {W : Set Vec3} (A : List (Fin 3) → Vec3 
   simp only
   ring
 
+/-- The squared Sobolev norm of a sum of three families. -/
+private theorem sobolevNormSqOn_add_add_le {m : ℕ} {W : Set Vec3}
+    {A B C : List (Fin 3) → Vec3 → ℝ}
+    (hA : ∀ α ∈ sobolevWords m, MemLp (A α) 2 (volume.restrict W))
+    (hB : ∀ α ∈ sobolevWords m, MemLp (B α) 2 (volume.restrict W))
+    (hC : ∀ α ∈ sobolevWords m, MemLp (C α) 2 (volume.restrict W)) :
+    sobolevNormSqOn m W (fun α x => (A α x + B α x) + C α x) ≤
+      4 * sobolevNormSqOn m W A + 4 * sobolevNormSqOn m W B + 2 * sobolevNormSqOn m W C := by
+  have hAB := sobolevNormSqOn_add_le hA hB
+  have hABC : sobolevNormSqOn m W (fun α x => (A α x + B α x) + C α x) ≤
+      2 * sobolevNormSqOn m W (fun α x => A α x + B α x) + 2 * sobolevNormSqOn m W C :=
+    sobolevNormSqOn_add_le (fun α hα => (hA α hα).add (hB α hα)) hC
+  linarith only [hAB, hABC]
+
+/-- The squared Sobolev norm of a family plus the difference of two others. -/
+private theorem sobolevNormSqOn_add_sub_le {m : ℕ} {W : Set Vec3}
+    {A B C : List (Fin 3) → Vec3 → ℝ}
+    (hA : ∀ α ∈ sobolevWords m, MemLp (A α) 2 (volume.restrict W))
+    (hB : ∀ α ∈ sobolevWords m, MemLp (B α) 2 (volume.restrict W))
+    (hC : ∀ α ∈ sobolevWords m, MemLp (C α) 2 (volume.restrict W)) :
+    sobolevNormSqOn m W (fun α x => A α x + (B α x + (-1) * C α x)) ≤
+      2 * sobolevNormSqOn m W A + 4 * sobolevNormSqOn m W B + 4 * sobolevNormSqOn m W C := by
+  have h1 : sobolevNormSqOn m W (fun α x => A α x + (B α x + (-1) * C α x)) ≤
+      2 * sobolevNormSqOn m W A +
+        2 * sobolevNormSqOn m W (fun α x => B α x + (-1) * C α x) :=
+    sobolevNormSqOn_add_le hA (fun α hα => (hB α hα).add ((hC α hα).const_mul (-1)))
+  have h2 : sobolevNormSqOn m W (fun α x => B α x + (-1) * C α x) ≤
+      2 * sobolevNormSqOn m W B + 2 * sobolevNormSqOn m W (fun α x => (-1) * C α x) :=
+    sobolevNormSqOn_add_le hB (fun α hα => (hC α hα).const_mul (-1))
+  rw [sobolevNormSqOn_neg] at h2
+  linarith only [h1, h2]
+
 theorem sobolevNormSqOn_mono_set {m : ℕ} {W₁ W₂ : Set Vec3} (h : W₁ ⊆ W₂)
     {A : List (Fin 3) → Vec3 → ℝ} (hA : ∀ α ∈ sobolevWords m, MemLp (A α) 2 (volume.restrict W₂)) :
     sobolevNormSqOn m W₁ A ≤ sobolevNormSqOn m W₂ A :=
@@ -255,46 +287,23 @@ theorem localDivCurl_of_whole (m : ℕ) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
       funext α x
       simp only [Ddf, Fin.sum_univ_three]
     rw [e]
-    have h01 : sobolevNormSqOn m univ (fun α x => Lb (g 0) (Dv 0) α x + Lb (g 1) (Dv 1) α x) ≤
-        2 * sobolevNormSqOn m univ (Lb (g 0) (Dv 0)) +
-          2 * sobolevNormSqOn m univ (Lb (g 1) (Dv 1)) :=
-      sobolevNormSqOn_add_le (hLg 0 0) (hLg 1 1)
-    have h012 : sobolevNormSqOn m univ (fun α x =>
-        (Lb (g 0) (Dv 0) α x + Lb (g 1) (Dv 1) α x) + Lb (g 2) (Dv 2) α x) ≤
-        2 * sobolevNormSqOn m univ (fun α x => Lb (g 0) (Dv 0) α x + Lb (g 1) (Dv 1) α x) +
-          2 * sobolevNormSqOn m univ (Lb (g 2) (Dv 2)) :=
-      sobolevNormSqOn_add_le (fun α hα => (hLg 0 0 α hα).add (hLg 1 1 α hα)) (hLg 2 2)
+    have h012 := sobolevNormSqOn_add_add_le (hLg 0 0) (hLg 1 1) (hLg 2 2)
     have hPe : P = sobolevNormSqOn m U (Dv 0) + sobolevNormSqOn m U (Dv 1) +
         sobolevNormSqOn m U (Dv 2) := by rw [hP, Fin.sum_univ_three]
     rw [hPe]
-    linarith only [h01, h012, hbg 0 0, hbg 1 1, hbg 2 2, hCLL, hPi0 0, hPi0 1, hPi0 2,
+    linarith only [h012, hbg 0 0, hbg 1 1, hbg 2 2, hCLL, hPi0 0, hPi0 1, hPi0 2,
       mul_nonneg hCLL (hPi0 0), mul_nonneg hCLL (hPi0 1), mul_nonneg hCLL (hPi0 2)]
   -- the curls
   have hbω (k : Fin 3) : sobolevNormSqOn m univ (Dωf k) ≤
       2 * (CL * L ^ 2) * sobolevNormSqOn m U (Dζ k) +
         4 * (CL * L ^ 2) * (sobolevNormSqOn m U (Dv (k + 2)) +
           sobolevNormSqOn m U (Dv (k + 1))) := by
-    have h1 : sobolevNormSqOn m univ (fun α x => Lb χ (Dζ k) α x +
-        (Lb (g (k + 1)) (Dv (k + 2)) α x + (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x)) ≤
-        2 * sobolevNormSqOn m univ (Lb χ (Dζ k)) +
-          2 * sobolevNormSqOn m univ (fun α x => Lb (g (k + 1)) (Dv (k + 2)) α x +
-            (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) :=
-      sobolevNormSqOn_add_le (hLζ k) (fun α hα =>
-        (hLg (k + 1) (k + 2) α hα).add ((hLg (k + 2) (k + 1) α hα).const_mul (-1)))
-    have h2 : sobolevNormSqOn m univ (fun α x => Lb (g (k + 1)) (Dv (k + 2)) α x +
-        (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) ≤
-        2 * sobolevNormSqOn m univ (Lb (g (k + 1)) (Dv (k + 2))) +
-          2 * sobolevNormSqOn m univ (fun α x => (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) :=
-      sobolevNormSqOn_add_le (hLg (k + 1) (k + 2))
-        (fun α hα => (hLg (k + 2) (k + 1) α hα).const_mul (-1))
-    have h3 : sobolevNormSqOn m univ (fun α x => (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x) =
-        sobolevNormSqOn m univ (Lb (g (k + 2)) (Dv (k + 1))) := sobolevNormSqOn_neg _
-    change sobolevNormSqOn m univ (fun α x => Lb χ (Dζ k) α x +
-      (Lb (g (k + 1)) (Dv (k + 2)) α x + (-1) * Lb (g (k + 2)) (Dv (k + 1)) α x)) ≤ _
+    have h1 : sobolevNormSqOn m univ (Dωf k) ≤ _ :=
+      sobolevNormSqOn_add_sub_le (hLζ k) (hLg (k + 1) (k + 2)) (hLg (k + 2) (k + 1))
     have hb1 := hbζ k
     have hb2 := hbg (k + 1) (k + 2)
     have hb3 := hbg (k + 2) (k + 1)
-    nlinarith only [h1, h2, h3, hb1, hb2, hb3]
+    nlinarith only [h1, hb1, hb2, hb3]
   have hsumω : ∑ k, sobolevNormSqOn m univ (Dωf k) ≤
       2 * (CL * L ^ 2) * Q + 8 * (CL * L ^ 2) * P := by
     refine (Finset.sum_le_sum fun k _ => hbω k).trans (le_of_eq ?_)
@@ -371,7 +380,7 @@ theorem localDivCurl_time_of_pointwise (m : ℕ) {r R C : ℝ}
     refine lintegral_mono_ae ?_
     filter_upwards [hpt] with t ht
     rw [← mul_pow]
-    exact pow_le_pow_left' ht 2
+    exact pow_le_pow_left ht 2
   · rw [← ENNReal.essSup_const_mul]
     exact essSup_mono_ae hpt
 

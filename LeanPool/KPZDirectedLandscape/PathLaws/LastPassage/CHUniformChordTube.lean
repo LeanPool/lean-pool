@@ -115,7 +115,7 @@ theorem ch_bridge_chord_tube_uniform_lower (U ρ : ℝ) (hU : 0 < U) (hρ : 0 < 
         rw [heq, norm_div] at hp'
         simp only [Real.norm_eq_abs, abs_of_pos hs] at hp'
         have := (div_lt_iff₀ hs).mp hp'
-        simpa only [ContinuousMap.sub_apply, Real.norm_eq_abs] using lt_of_lt_of_le this hrad
+        simpa only [sub_apply, Real.norm_eq_abs] using lt_of_lt_of_le this hrad
       calc
         q = _ := hm
         _ ≤ _ := measure_mono hsub

@@ -61,7 +61,7 @@ identically near `t`. -/
 theorem tc_odd_contDiffOn_tsum (m : ℕ) {n : WithTop ℕ∞} {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : {k : ℤ // Odd k} → ℝ × Vec 2 → F}
     (hg : ∀ k, ContDiffOn ℝ n (g k) tcU)
-    (hz : ∀ k : {k : ℤ // Odd k}, ∀ t : ℝ, (∀ᶠ s in 𝓝 t, I.xiMK m k.1 s = 0) →
+    (hz : ∀ k : {k : ℤ // Odd k}, ∀ t : ℝ, (∀ᶠ s in 𝓝 t, I.xiMK m k.val s = 0) →
       ∀ x : Vec 2, g k (t, x) = 0) :
     ContDiffOn ℝ n (fun p => ∑' k, g k p) tcU := by
   classical
@@ -71,18 +71,18 @@ theorem tc_odd_contDiffOn_tsum (m : ℕ) {n : WithTop ℕ∞} {F : Type*} [Norme
   have hopen : IsOpen {q : ℝ × Vec 2 | |q.1 - p.1| < 1} :=
     isOpen_lt (by fun_prop) continuous_const
   filter_upwards [hopen.mem_nhds (show |p.1 - p.1| < 1 by simp)] with q hq k hk
-  have hkS : k.1 ∉ S := fun h => hk (Finset.mem_subtype.mpr h)
-  have hev : ∀ᶠ s in 𝓝 q.1, I.xiMK m k.1 s = 0 := by
+  have hkS : k.val ∉ S := fun h => hk (Finset.mem_subtype.mpr h)
+  have hev : ∀ᶠ s in 𝓝 q.1, I.xiMK m k.val s = 0 := by
     have hopen' : IsOpen {s : ℝ | |s - p.1| < 1} :=
       isOpen_lt (by fun_prop) continuous_const
-    filter_upwards [hopen'.mem_nhds hq] with s hs using hS k.1 hkS s hs
+    filter_upwards [hopen'.mem_nhds hq] with s hs using hS k.val hkS s hs
   exact hz k q.1 hev q.2
 
 /-- Continuity version of `tc_odd_contDiffOn_tsum`. -/
 theorem tc_odd_continuousOn_tsum (m : ℕ) {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : {k : ℤ // Odd k} → ℝ × Vec 2 → F}
     (hg : ∀ k, ContinuousOn (g k) tcU)
-    (hz : ∀ k : {k : ℤ // Odd k}, ∀ t : ℝ, (∀ᶠ s in 𝓝 t, I.xiMK m k.1 s = 0) →
+    (hz : ∀ k : {k : ℤ // Odd k}, ∀ t : ℝ, (∀ᶠ s in 𝓝 t, I.xiMK m k.val s = 0) →
       ∀ x : Vec 2, g k (t, x) = 0) :
     ContinuousOn (fun p => ∑' k, g k p) tcU :=
   (tc_odd_contDiffOn_tsum I m (n := 0) (fun k => contDiffOn_zero.mpr (hg k)) hz).continuousOn

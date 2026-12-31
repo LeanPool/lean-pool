@@ -35,7 +35,7 @@ SOFTWARE.
 
 module
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Correspondence GUE convexity

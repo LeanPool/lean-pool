@@ -122,19 +122,14 @@ private theorem shape_gap_le (g : Quadrant → ℝ)
 
 /-- Steps 3–4: connector events between the exit interval of a site and the
 entry interval of a forward neighbour have probability at least `p s → 1`. -/
-theorem exists_rarefast_connector_scale
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
-    (hneg : ∃ p : ℝ, 1 < p ∧
-      (∫⁻ x, ENNReal.ofReal ((max (-x) 0) ^ p) ∂μ) < ∞)
-    (hpos : (∫⁻ t in Ioi (0 : ℝ), (μ (Ioi t)) ^ (1 / 2 : ℝ)) < ∞)
-    (g : Quadrant → ℝ) (hgcont : Continuous g)
-    (hghom : ∀ (c : ℝ≥0) (x : Quadrant), g (c * x.1, c * x.2) = (c : ℝ) * g x)
-    (hgconc : ∀ (x y : Quadrant) (r t : ℝ≥0), r + t = 1 →
-      (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r * x.1 + t * y.1, r * x.2 + t * y.2))
-    (hgshape : ∀ᵐ ω ∂environmentLaw μ, ∀ ε : ℝ, 0 < ε →
-      ∃ N : ℕ, 1 ≤ N ∧ ∀ d : ℕ × ℕ, N ≤ d.1 + d.2 →
-        |lastPassage ω 0 d - g ((d.1 : ℝ≥0), (d.2 : ℝ≥0))| ≤
-          ε * ((d.1 + d.2 : ℕ) : ℝ))
+theorem exists_rarefast_connector_scale (μ : Measure ℝ) [IsProbabilityMeasure μ] (hneg : ∃ p : ℝ,
+    1 < p ∧ (∫⁻ x, ENNReal.ofReal ((max (-x) 0) ^ p) ∂μ) < ∞) (hpos : (∫⁻ t in Ioi (0 : ℝ), (μ
+    (Ioi t)) ^ (1 / 2 : ℝ)) < ∞) (g : Quadrant → ℝ) (hgcont : Continuous g) (hghom : ∀ (c : ℝ≥0)
+    (x : Quadrant), g (c * x.1, c * x.2) = (c : ℝ) * g x) (hgconc : ∀ (x y : Quadrant) (r t :
+    ℝ≥0), r + t = 1 → (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r * x.1 + t * y.1, r * x.2 + t * y.2))
+    (hgshape : ∀ᵐ ω ∂environmentLaw μ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧ ∀ d : ℕ × ℕ, N ≤ d.1 +
+    d.2 →
+        |lastPassage ω 0 d - g ((d.1 : ℝ≥0), (d.2 : ℝ≥0))| ≤ ε * ((d.1 + d.2 : ℕ) : ℝ))
     (a : ℝ) (ha₀ : 0 < a) (ha₁ : a < 1)
     (ε σ C₀ : ℝ) (hε : 0 < ε) (hσ : σ = 1 ∨ σ = -1) (hC₀ : 1 ≤ C₀) :
     let H : ℝ → ℝ := fun h => quadrantExtension g (a + h, 1 - a - h)
@@ -142,40 +137,32 @@ theorem exists_rarefast_connector_scale
       if σ = 1 then derivWithin H (Ioi 0) 0 else derivWithin H (Iio 0) 0
     let rho : Lattice → ℝ := fun z => (1 - a) * (z.1 : ℝ) - a * (z.2 : ℝ)
     let f : Lattice → ℝ := fun z => H 0 * ((z.1 : ℝ) + (z.2 : ℝ)) + slope * rho z
-    ∃ D₀ : ℝ, C₀ / 2 ≤ D₀ ∧ ∃ s₁ : ℝ, 1 ≤ s₁ ∧ ∃ p : ℝ → ℝ,
-      (∀ s, 0 ≤ p s ∧ p s ≤ 1) ∧ Tendsto p atTop (𝓝 1) ∧
-      ∀ (s S Y Y' : ℝ) (I : ℤ), s₁ ≤ s → s ≤ S → S ≤ C₀ * s →
-        (Y' = Y + σ * S ∨ Y' = Y + 2 * σ * S) →
-        let C : Set Environment := {ω | ∀ u u' : Lattice,
-          u.1 + u.2 = I → |rho u - Y| ≤ S / 4 →
+    ∃ D₀ : ℝ, C₀ / 2 ≤ D₀ ∧ ∃ s₁ : ℝ, 1 ≤ s₁ ∧ ∃ p : ℝ → ℝ, (∀ s, 0 ≤ p s ∧ p s ≤ 1) ∧ Tendsto p
+      atTop (𝓝 1) ∧ ∀ (s S Y Y' : ℝ) (I : ℤ), s₁ ≤ s → s ≤ S → S ≤ C₀ * s → (Y' = Y + σ * S ∨ Y' =
+      Y + 2 * σ * S) →
+        let C : Set Environment := {ω | ∀ u u' : Lattice, u.1 + u.2 = I → |rho u - Y| ≤ S / 4 →
           u'.1 + u'.2 = I + (⌈D₀ * s⌉₊ : ℤ) → |rho u' - Y'| ≤ S / 4 →
           ∃ e : ℕ × ℕ, ∃ q : Path u e, q.vertex (Fin.last (e.1 + e.2)) = u' ∧
-            f (u' - u) - pathWeight ω q ≤ ε * s / 2 ∧
-            ∀ i, |rho (q.vertex i) - Y| ≤ 4 * S}
+            f (u' - u) - pathWeight ω q ≤ ε * s / 2 ∧ ∀ i, |rho (q.vertex i) - Y| ≤ 4 * S}
         MeasurableSet C ∧ p s ≤ (environmentLaw μ).real C := by
   intro H slope rho f
   -- One shape: the interval-lemma shape is `g` by uniqueness.
   obtain ⟨g', hg', -⟩ := exists_unique_shape_with_general_intervals μ hneg hpos
-  obtain ⟨g₀, -, huniq⟩ :=
-    exists_unique_shape_of_negative_moment_and_positive_tail μ hneg hpos
-  have hgg : g' = g :=
-    (huniq g' ⟨hg'.1, hg'.2.1, hg'.2.2.1, hg'.2.2.2.1⟩).trans
+  obtain ⟨g₀, -, huniq⟩ := exists_unique_shape_of_negative_moment_and_positive_tail μ hneg hpos
+  have hgg : g' = g := (huniq g' ⟨hg'.1, hg'.2.1, hg'.2.2.1, hg'.2.2.2.1⟩).trans
       (huniq g ⟨hgcont, hghom, hgconc, hgshape⟩).symm
   have hint := hg'.2.2.2.2
   rw [hgg] at hint
-  have hconc' : ∀ (x y : Quadrant) (r t : ℝ≥0), r + t = 1 →
-      (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r • x + t • y) :=
-    fun x y r t h => hgconc x y r t h
-  have hhom' : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z :=
-    fun c z => hghom c z
+  have hconc' : ∀ (x y : Quadrant) (r t : ℝ≥0), r + t = 1 → (r : ℝ) * g x + (t : ℝ) * g y ≤ g (r •
+    x + t • y) := fun x y r t h => hgconc x y r t h
+  have hhom' : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z := fun c z => hghom c z
   have hC0 : 0 < C₀ := zero_lt_one.trans_le hC₀
   have hθ : 0 < min a (1 - a) := lt_min ha₀ (by linarith)
   -- Step 4: the contact radius `h₀` for `κ = ε / (12 C₀)`.
   obtain ⟨κ, hκdef⟩ : ∃ κ : ℝ, κ = ε / (12 * C₀) := ⟨_, rfl⟩
   have hκ : 0 < κ := by rw [hκdef]; exact div_pos hε (mul_pos (by norm_num) hC0)
   have hκC : κ * C₀ = ε / 12 := by
-    rw [hκdef, div_mul_eq_mul_div, div_eq_div_iff (mul_pos (by norm_num) hC0).ne'
-      (by norm_num)]
+    rw [hκdef, div_mul_eq_mul_div, div_eq_div_iff (mul_pos (by norm_num) hC0).ne' (by norm_num)]
     ring
   obtain ⟨h₀, hh₀, hc₀⟩ := exists_contact_radius g hconc' hhom' a σ κ ha₀ ha₁ hσ hκ
   have hcontact : ∀ h : ℝ, 0 < σ * h → σ * h ≤ h₀ →
@@ -196,9 +183,8 @@ theorem exists_rarefast_connector_scale
   -- Lemma `lem:intervals` of the differentiability preprint with `D = D₀ + 1`, `θ = θ₀/2`, `η =
   -- ε/4`,
   -- `δ = 1/2`.
-  obtain ⟨s₁', -, p, hp, hpt, hall⟩ := hint a ha₀ ha₁ (D₀ + 1) (by linarith)
-    (min a (1 - a) / 2) (half_pos hθ) (by linarith) (ε / 4) (1 / 2) (div_pos hε (by norm_num))
-    (by norm_num)
+  obtain ⟨s₁', -, p, hp, hpt, hall⟩ := hint a ha₀ ha₁ (D₀ + 1) (by linarith) (min a (1 - a) / 2)
+    (half_pos hθ) (by linarith) (ε / 4) (1 / 2) (div_pos hε (by norm_num)) (by norm_num)
   refine ⟨D₀, hDC, max s₁' 1, le_max_right _ _, p, hp, hpt, ?_⟩
   intro s S Y Y' I hs hsS hSC hY C
   have hs1 : s₁' ≤ s := (le_max_left _ _).trans hs
@@ -211,8 +197,7 @@ theorem exists_rarefast_connector_scale
   have hdhi : (⌈D₀ * s⌉₊ : ℝ) < D₀ * s + 1 := Nat.ceil_lt_add_one (mul_pos hD0 hspos).le
   have hdpos : 0 < ⌈D₀ * s⌉₊ := Nat.ceil_pos.mpr (mul_pos hD0 hspos)
   have hDs : s ≤ D₀ * s := le_mul_of_one_le_left hspos.le hD1
-  have hCD : C₀ * s ≤ 2 * D₀ * s :=
-    mul_le_mul_of_nonneg_right (by linarith only [hDC]) hspos.le
+  have hCD : C₀ * s ≤ 2 * D₀ * s := mul_le_mul_of_nonneg_right (by linarith only [hDC]) hspos.le
   have hJI : (((I + (⌈D₀ * s⌉₊ : ℤ)) - I : ℤ) : ℝ) = (⌈D₀ * s⌉₊ : ℝ) := by
     push_cast
     ring
@@ -226,15 +211,12 @@ theorem exists_rarefast_connector_scale
   -- Cone condition: `|r(u' - u)| ≤ 5S/2 ≤ (θ₀/2) d`.
   have hθd : min a (1 - a) * (D₀ * s) ≤ min a (1 - a) * (⌈D₀ * s⌉₊ : ℝ) :=
     mul_le_mul_of_nonneg_left hdlo hθ.le
-  have hθs : 6 * C₀ * s ≤ min a (1 - a) * D₀ * s :=
-    mul_le_mul_of_nonneg_right hDθ hspos.le
-  have hcone : ∀ u v : Lattice,
-      (u.1 + u.2 = I ∧ (1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ) ∈ Icc (Y - S / 4) (Y + S / 4)) →
-      (v.1 + v.2 = I + (⌈D₀ * s⌉₊ : ℤ) ∧
-        (1 - a) * (v.1 : ℝ) - a * (v.2 : ℝ) ∈ Icc (Y' - S / 4) (Y' + S / 4)) →
+  have hθs : 6 * C₀ * s ≤ min a (1 - a) * D₀ * s := mul_le_mul_of_nonneg_right hDθ hspos.le
+  have hcone : ∀ u v : Lattice, (u.1 + u.2 = I ∧ (1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ) ∈ Icc (Y - S
+      / 4) (Y + S / 4)) → (v.1 + v.2 = I + (⌈D₀ * s⌉₊ : ℤ) ∧ (1 - a) * (v.1 : ℝ) - a * (v.2 : ℝ) ∈
+      Icc (Y' - S / 4) (Y' + S / 4)) →
       |(1 - a) * ((v.1 : ℝ) - (u.1 : ℝ)) - a * ((v.2 : ℝ) - (u.2 : ℝ))| ≤
-        (min a (1 - a) - min a (1 - a) / 2) *
-          (((I + (⌈D₀ * s⌉₊ : ℤ)) - I : ℤ) : ℝ) := by
+        (min a (1 - a) - min a (1 - a) / 2) * (((I + (⌈D₀ * s⌉₊ : ℤ)) - I : ℤ) : ℝ) := by
     intro u v hu hv
     rw [hJI]
     obtain ⟨-, hu1, hu2⟩ := hu
@@ -263,9 +245,8 @@ theorem exists_rarefast_connector_scale
   have hur₁ : |(1 - a) * (u'.1 : ℝ) - a * (u'.2 : ℝ) - Y'| ≤ S / 4 := hur'
   have hu0 := abs_le.mp hur₀
   have hu1 := abs_le.mp hur₁
-  obtain ⟨q, hend, hwt, hloc⟩ := hω u u'
-    ⟨hu, Set.mem_Icc.mpr ⟨by linarith [hu0.1], by linarith [hu0.2]⟩⟩
-    ⟨hu', Set.mem_Icc.mpr ⟨by linarith [hu1.1], by linarith [hu1.2]⟩⟩
+  obtain ⟨q, hend, hwt, hloc⟩ := hω u u' ⟨hu, Set.mem_Icc.mpr ⟨by linarith [hu0.1], by linarith
+    [hu0.2]⟩⟩ ⟨hu', Set.mem_Icc.mpr ⟨by linarith [hu1.1], by linarith [hu1.2]⟩⟩
   refine ⟨_, q, hend, ?_, ?_⟩
   · -- Step 4 defect bound ((3.12) of the differentiability preprint).
     have hfin : u' = u + (((u'.1 - u.1).toNat : ℤ), ((u'.2 - u.2).toNat : ℤ)) :=
@@ -288,10 +269,9 @@ theorem exists_rarefast_connector_scale
     have hur₂ : |Y - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ))| ≤ S / 4 := by
       rw [abs_sub_comm]; exact hur₀
     have hB := abs_le.mp ((hσabs (Y - ((1 - a) * (u.1 : ℝ) - a * (u.2 : ℝ)))).le.trans hur₂)
-    have hσρ : S / 2 ≤ σ * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a *
-      (((u'.2 - u.2).toNat : ℕ) : ℝ)) ∧
-        σ * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a * (((u'.2 - u.2).toNat : ℕ) : ℝ)) ≤
-          5 * S / 2 := by
+    have hσρ : S / 2 ≤ σ * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a * (((u'.2 - u.2).toNat :
+      ℕ) : ℝ)) ∧ σ * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a * (((u'.2 - u.2).toNat : ℕ) :
+      ℝ)) ≤ 5 * S / 2 := by
       rw [hρ]
       constructor <;> linarith only [hYf.1, hYf.2.1, hA.1, hA.2, hB.1, hB.2]
     have hh₀d : h₀ * (D₀ * s) ≤ h₀ * (⌈D₀ * s⌉₊ : ℝ) := mul_le_mul_of_nonneg_left hdlo hh₀.le
@@ -304,13 +284,11 @@ theorem exists_rarefast_connector_scale
       rw [← hσabs, abs_of_pos (by linarith [hσρ.1])]
     rw [habs] at hgap
     have hk1 : κ * (σ * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a *
-      (((u'.2 - u.2).toNat : ℕ) : ℝ))) ≤ κ * (5 * S / 2) :=
-      mul_le_mul_of_nonneg_left hσρ.2 hκ.le
+      (((u'.2 - u.2).toNat : ℕ) : ℝ))) ≤ κ * (5 * S / 2) := mul_le_mul_of_nonneg_left hσρ.2 hκ.le
     have hk2 : κ * S ≤ κ * (C₀ * s) := mul_le_mul_of_nonneg_left hSC hκ.le
     have hk3 : κ * (C₀ * s) = ε / 12 * s := by rw [← mul_assoc, hκC]
     have hfz : f (u' - u) = H 0 * ((((u'.1 - u.1).toNat : ℕ) : ℝ) +
-      (((u'.2 - u.2).toNat : ℕ) : ℝ)) +
-        slope * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a *
+      (((u'.2 - u.2).toNat : ℕ) : ℝ)) + slope * ((1 - a) * (((u'.1 - u.1).toNat : ℕ) : ℝ) - a *
           (((u'.2 - u.2).toNat : ℕ) : ℝ)) := by
       change H 0 * ((((u' - u).1 : ℤ) : ℝ) + (((u' - u).2 : ℤ) : ℝ)) +
           slope * ((1 - a) * (((u' - u).1 : ℤ) : ℝ) - a * (((u' - u).2 : ℤ) : ℝ)) = _
@@ -347,8 +325,7 @@ theorem exists_rarefast_connector_scale
       mul_le_mul_of_nonneg_left hQ.1 ht0
     have hTS : t * S ≤ S := mul_le_of_le_one_left hS0.le ht1
     have hTS0 : 0 ≤ t * S := mul_nonneg ht0 hS0.le
-    exact abs_le.mpr
-      ⟨by linarith [hX1''.1, hX1''.2, hX2''.1, hX2''.2],
+    exact abs_le.mpr ⟨by linarith [hX1''.1, hX1''.2, hX2''.1, hX2''.2],
         by linarith [hX1''.1, hX1''.2, hX2''.1, hX2''.2]⟩
 
 end LPPDifferentiability

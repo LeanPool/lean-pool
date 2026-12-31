@@ -60,7 +60,7 @@ def relativeSingularChainCoordinates (A : Set X) (n : ℕ) :
     apply SSet.chainComplex_hom_ext
     intro σ
     let inc := TopCat.toSSet.map
-      (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+      (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
     have hcontained : ¬ P (inc.app (op ⦋n⦌) σ) := by
       intro h
       apply h
@@ -88,7 +88,7 @@ def relativeSingularChainCoordinates (A : Set X) (n : ℕ) :
         (((TopCat.of X).toSSetObjEquiv (op ⦋n⦌) σ).continuous).subtype_mk _⟩ :
           C(_, A))
     let inc := TopCat.toSSet.map
-      (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)))
+      (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)))
     have hτ : inc.app (op ⦋n⦌) τ = σ := rfl
     have h := congrArg (fun F ↦ F.f n
       ((TopCat.toSSet.obj (TopCat.of A)).ιChainComplex
@@ -194,7 +194,7 @@ theorem relativeSingularChainCoordinates_inclusion_apply
   induction v using Finsupp.induction_linear with
   | zero => simp
   | add v w hv hw =>
-    simpa only [map_add, Finsupp.add_apply] using congrArg₂ (· + ·) hv hw
+    simpa only [map_add, add_apply] using congrArg₂ (· + ·) hv hw
   | single τ a =>
     rw [relativeSingularChainCoordinates_symm_single]
     have hgen := congrArg (fun g ↦ g.f n

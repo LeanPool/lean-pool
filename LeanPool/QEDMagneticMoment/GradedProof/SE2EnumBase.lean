@@ -72,13 +72,13 @@ instance {κ : Fin N → Wick.VertexKind} : DecidablePred (IsInvol0 (κ := κ)) 
 def withSigma0 {κ : Fin N → Wick.VertexKind}
     (invs : List (Equiv.Perm (Fin 0 ⊕ Wick.PhotonSlot κ))) (hinv : ∀ τ ∈ invs, IsInvol0 τ)
     (σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex κ)) : List (Contraction 1 0 κ) :=
-  invs.attach.map fun τ => ⟨(σ, τ.1), fun b => hinv τ.1 τ.2 b⟩
+  invs.attach.map fun τ => ⟨(σ, τ.val), fun b => hinv τ.val τ.property b⟩
 
 theorem mem_withSigma0 {κ : Fin N → Wick.VertexKind}
     {invs : List (Equiv.Perm (Fin 0 ⊕ Wick.PhotonSlot κ))} (hinv : ∀ τ ∈ invs, IsInvol0 τ)
     (hcomp : ∀ τ, IsInvol0 τ → τ ∈ invs) (C : Contraction 1 0 κ) :
-    C ∈ withSigma0 invs hinv C.1.1 :=
-  List.mem_map.mpr ⟨⟨C.1.2, hcomp _ C.2⟩, List.mem_attach _ _, rfl⟩
+    C ∈ withSigma0 invs hinv C.val.1 :=
+  List.mem_map.mpr ⟨⟨C.val.2, hcomp _ C.property⟩, List.mem_attach _ _, rfl⟩
 
 end QED.GradedProof.SE2
 

@@ -199,13 +199,13 @@ theorem continuous_binaryDual_eq_evaluation
     exact h
   obtain ⟨I, u, hu, hsubset⟩ := (isOpen_pi_iff.mp hU) 0 hzeroU
   have hkernels :
-      (⨅ i : {i // i ∈ I}, (Module.Dual.eval F M i.1).ker) ≤ φ.ker := by
+      (⨅ i : {i // i ∈ I}, (Module.Dual.eval F M i.val).ker) ≤ φ.ker := by
     intro ℓ hℓ
     have hv : ∀ i ∈ I, ℓ i = 0 := by
       intro i hi
       have hi' :=
         (Submodule.mem_iInf
-          (fun i : {i // i ∈ I} => (Module.Dual.eval F M i.1).ker)).mp hℓ
+          (fun i : {i // i ∈ I} => (Module.Dual.eval F M i.val).ker)).mp hℓ
           (⟨i, hi⟩ : {i // i ∈ I})
       exact LinearMap.mem_ker.mp hi'
     have hcylinder : (fun m => ℓ m) ∈ (I : Set M).pi u := by
@@ -220,10 +220,10 @@ theorem continuous_binaryDual_eq_evaluation
     exact hmem
   have hspan :
       φ ∈ Submodule.span F (Set.range fun i : {i // i ∈ I} =>
-        Module.Dual.eval F M i.1) :=
+        Module.Dual.eval F M i.val) :=
     mem_span_of_iInf_ker_le_ker hkernels
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun F).mp hspan
-  refine ⟨∑ i, c i • i.1, ?_⟩
+  refine ⟨∑ i, c i • i.val, ?_⟩
   intro ℓ
   rw [← hc]
   simp only [Finset.univ_eq_attach, LinearMap.coe_sum, LinearMap.coe_smul,

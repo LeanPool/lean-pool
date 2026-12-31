@@ -138,7 +138,7 @@ theorem weighted_kernel_borel_test_integral_eq
 of complementary rows. -/
 def finiteExteriorEvaluation (k m : ℕ) (a b : ℝ)
     (F : Finset (ExteriorIndex k m a b)) (L : LineEnsemble) : F → ℝ :=
-  fun p => L p.1.1.1 p.1.1.2
+  fun p => L p.val.val.1 p.val.val.2
 
 /-- Finite exterior evaluations are measurable, by the generators in
 `lineEnsembleExterior_eq_comap`. -/
@@ -147,7 +147,7 @@ theorem measurable_finiteExteriorEvaluation (k m : ℕ) (a b : ℝ)
     Measurable (finiteExteriorEvaluation k m a b F) := by
   apply measurable_pi_iff.mpr
   intro p
-  exact (ContinuousMap.measurable_eval p.1.1.2).comp (measurable_pi_apply p.1.1.1)
+  exact (ContinuousMap.measurable_eval p.val.val.2).comp (measurable_pi_apply p.val.val.1)
 
 /-- The weighted tests in `finiteExterior_weighted_borel_interior` are
 integrable for finite ensemble laws and probability kernels. -/
@@ -283,7 +283,7 @@ theorem finiteExterior_event_measure_eq
   let φ : BoundedContinuousFunction (F → ℝ) ℝ :=
     ⟨⟨fun x => (ψ x).toReal, Continuous.comp' NNReal.continuous_coe ψ.continuous⟩,
       ψ.map_bounded'⟩
-  have hφ : ∀ x, 0 ≤ φ x := fun x => (ψ x).property
+  have hφ : ∀ x, 0 ≤ φ x := fun x => (ψ x).val_nonneg
   -- Test the interior event with its indicator, retaining the nonnegative weight.
   have htest := finiteExterior_weighted_borel_interior k m a b P K F φ hφ
     (h φ) (B.indicator (1 : (Fin (m + 1) → C(Set.Icc a b, ℝ)) → ℝ))
@@ -336,7 +336,7 @@ theorem exteriorPath_event_measure_eq
   have hU : Measurable U := by
     apply measurable_pi_iff.mpr
     intro p
-    exact (ContinuousMap.measurable_eval p.1.2).comp (measurable_pi_apply p.1.1)
+    exact (ContinuousMap.measurable_eval p.val.2).comp (measurable_pi_apply p.val.1)
   have hO : Measurable O := measurable_exteriorPathObservation k m a b
   have hd1 : ∀ L, K (O L) B ≤ 1 := fun L =>
     (measure_mono (Set.subset_univ B)).trans (by simp)

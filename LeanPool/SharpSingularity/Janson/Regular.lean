@@ -356,29 +356,30 @@ pairing of `Fin n × Fin d` is simple tends to `exp (-(d² - 1)/4)` as `n → �
 theorem tendsto_pairProb_simple (d : ℕ) (hd : 1 ≤ d) :
     Tendsto (fun n => pairProb n d IsSimplePairing) (evenAtTop d)
       (𝓝 (Real.exp (-(((d : ℝ) ^ 2 - 1) / 4)))) := by
-  have hlim : Tendsto (fun i : {n // Even (n * d)} => Fintype.card (Stub i.1 d))
+  have hlim : Tendsto (fun i : {n // Even (n * d)} => Fintype.card (Stub i.val d))
       (comap Subtype.val atTop) atTop := by
     refine tendsto_atTop_mono (fun i => ?_) tendsto_comap
     rw [card_stub]
     exact Nat.le_mul_of_pos_right _ hd
   have hL : Tendsto (fun i : {n // Even (n * d)} =>
-      (numLoops (stubVertex (n := i.1) (d := d)) : ℝ) / Fintype.card (Stub i.1 d))
+      (numLoops (stubVertex (n := i.val) (d := d)) : ℝ) / Fintype.card (Stub i.val d))
       (comap Subtype.val atTop) (𝓝 (((d : ℝ) - 1) / 2)) := by
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [tendsto_comap.eventually (eventually_ge_atTop 1)] with i hi
-    have h := numLoops_stubVertex (n := i.1) (d := d)
-    have h' : (2 * numLoops (stubVertex (n := i.1) (d := d)) : ℝ) + i.1 * d = i.1 * d ^ 2 := by
+    have h := numLoops_stubVertex (n := i.val) (d := d)
+    have h' : (2 * numLoops (stubVertex (n := i.val) (d := d)) : ℝ) + i.val * d =
+        i.val * d ^ 2 := by
       exact_mod_cast h
     rw [card_stub]
-    have hn : (0 : ℝ) < i.1 := by exact_mod_cast hi
+    have hn : (0 : ℝ) < i.val := by exact_mod_cast hi
     have hdr : (0 : ℝ) < d := by exact_mod_cast hd
     push_cast
     rw [eq_div_iff (by positivity)]
     nlinarith
   have key := tendsto_prob_badCount_eq_zero (ι := {n // Even (n * d)})
-    (l := comap Subtype.val atTop) (α := fun i => Stub i.1 d) (V := fun i => Fin i.1)
+    (l := comap Subtype.val atTop) (α := fun i => Stub i.val d) (V := fun i => Fin i.val)
     (fun i => stubVertex) d (fun i v => (card_fiber_stubVertex v).le)
-    (fun i => by rw [card_stub]; exact i.2) hlim _ hL
+    (fun i => by rw [card_stub]; exact i.property) hlim _ hL
   have hexp : -((((d : ℝ) - 1) / 2) + (((d : ℝ) - 1) / 2) ^ 2) = -(((d : ℝ) ^ 2 - 1) / 4) := by
     ring
   rw [hexp] at key
@@ -386,6 +387,6 @@ theorem tendsto_pairProb_simple (d : ℕ) (hd : 1 ≤ d) :
   rw [show {n : ℕ | Even (n * d)} = Set.range (Subtype.val : {n // Even (n * d)} → ℕ) from
     Subtype.range_coe_subtype.symm, ← Filter.map_comap, tendsto_map'_iff]
   refine key.congr fun i => ?_
-  exact (pairProb_simple_eq i.1 d).symm
+  exact (pairProb_simple_eq i.val d).symm
 
 end SharpSingularity

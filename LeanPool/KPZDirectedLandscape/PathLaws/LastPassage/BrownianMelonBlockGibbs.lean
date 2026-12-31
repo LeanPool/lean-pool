@@ -81,16 +81,16 @@ theorem mem_melonBlockReverseRows {N : ℕ} (I : Finset (Fin (N + 1))) (i : Fin 
 labels, by `Fin.rev_rev`. -/
 def melonBlockSelectedReverse {N : ℕ} (I : Finset (Fin (N + 1))) :
     {i // i ∈ I} ≃ {i // i ∈ melonBlockReverseRows I} where
-  toFun i := ⟨i.1.rev, (mem_melonBlockReverseRows I i.1.rev).2 (by simp [i.2])⟩
-  invFun i := ⟨i.1.rev, (mem_melonBlockReverseRows I i.1).1 i.2⟩
+  toFun i := ⟨i.val.rev, (mem_melonBlockReverseRows I i.val.rev).2 (by simp [i.property])⟩
+  invFun i := ⟨i.val.rev, (mem_melonBlockReverseRows I i.val).1 i.property⟩
   left_inv i := by ext; simp
   right_inv i := by ext; simp
 
 /-- Reversal also identifies the complementary rows, by `Fin.rev_rev`. -/
 def melonBlockComplementReverse {N : ℕ} (I : Finset (Fin (N + 1))) :
     {i // i ∉ I} ≃ {i // i ∉ melonBlockReverseRows I} where
-  toFun i := ⟨i.1.rev, by simpa [mem_melonBlockReverseRows] using i.2⟩
-  invFun i := ⟨i.1.rev, by simpa [mem_melonBlockReverseRows] using i.2⟩
+  toFun i := ⟨i.val.rev, by simpa [mem_melonBlockReverseRows] using i.property⟩
+  invFun i := ⟨i.val.rev, by simpa [mem_melonBlockReverseRows] using i.property⟩
   left_inv i := by ext; simp
   right_inv i := by ext; simp
 

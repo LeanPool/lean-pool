@@ -53,15 +53,15 @@ abbrev pairFactorIndex (r s : ℕ) (F G : Finset (ℕ × ℕ)) :=
 def pairComponentStart (r s : ℕ) (F G : Finset (ℕ × ℕ))
     (x : pairFactorIndex r s F G) : ℕ :=
   match x with
-  | Sum.inl c => c.1.1
-  | Sum.inr i => i.1
+  | Sum.inl c => c.val.1
+  | Sum.inr i => i.val
 
 /-- End block for an independent pair-integral factor. -/
 def pairComponentStop (r s : ℕ) (F G : Finset (ℕ × ℕ))
     (x : pairFactorIndex r s F G) : ℕ :=
   match x with
-  | Sum.inl c => c.1.2
-  | Sum.inr i => i.1
+  | Sum.inl c => c.val.2
+  | Sum.inr i => i.val
 
 /-- The indicator of the one-block good event as a real-valued factor. -/
 noncomputable def pairGoodBlockFactor (β : ℝ) (t : ℕ → ℕ) (i : ℕ) (ω : Disorder) : ℝ :=
@@ -81,8 +81,8 @@ noncomputable def pairFactorValue {r s : ℕ} (β : ℝ) (t : ℕ → ℕ) (F G 
     (x : pairFactorIndex r s F G) (ω : Disorder) : ℝ := by
   classical
   cases x with
-  | inl c => exact pairComponentFactor β t F G c.1 ω
-  | inr i => exact pairGoodBlockFactor β t i.1 ω
+  | inl c => exact pairComponentFactor β t F G c.val ω
+  | inr i => exact pairGoodBlockFactor β t i.val ω
 
 /-- A component factor only sees the disorder in its span. -/
 theorem measurable_pairComponentFactor_block (β : ℝ) (t : ℕ → ℕ) (ht : Monotone t)
@@ -137,15 +137,15 @@ theorem measurable_pairFactorValue_block {r s : ℕ} (β : ℝ) (t : ℕ → ℕ
       (t (pairComponentStop r s F G x))] (pairFactorValue β t F G x) := by
   cases x with
   | inl c =>
-      change Measurable[Gaussian.disorderBlock (t (c.1.1 - 1)) (t c.1.2)]
-        (pairComponentFactor β t F G c.1)
-      exact measurable_pairComponentFactor_block β t ht hF hG c.1
+      change Measurable[Gaussian.disorderBlock (t (c.val.1 - 1)) (t c.val.2)]
+        (pairComponentFactor β t F G c.val)
+      exact measurable_pairComponentFactor_block β t ht hF hG c.val
   | inr i =>
-      change Measurable[Gaussian.disorderBlock (t (i.1 - 1)) (t i.1)]
-        (pairGoodBlockFactor β t i.1)
-      change Measurable[Gaussian.disorderBlock (t (i.1 - 1)) (t i.1)]
-        (fun ω => if |blockMass β t i.1 ω - 1| ≤ 1 / 2 then (1 : ℝ) else 0)
-      exact measurable_goodBlockIndicator β t i.1
+      change Measurable[Gaussian.disorderBlock (t (i.val - 1)) (t i.val)]
+        (pairGoodBlockFactor β t i.val)
+      change Measurable[Gaussian.disorderBlock (t (i.val - 1)) (t i.val)]
+        (fun ω => if |blockMass β t i.val ω - 1| ≤ 1 / 2 then (1 : ℝ) else 0)
+      exact measurable_goodBlockIndicator β t i.val
 
 /-- Component and uncovered-block time intervals are pairwise disjoint. -/
 theorem pairFactorIndex_time_disjoint {r s : ℕ} {F G : Finset (ℕ × ℕ)}
@@ -160,60 +160,60 @@ theorem pairFactorIndex_time_disjoint {r s : ℕ} {F G : Finset (ℕ × ℕ)}
     cases y with
     | inl d =>
       simp only [pairComponentStart, pairComponentStop]
-      have hcd : c.1 ≠ d.1 := by
+      have hcd : c.val ≠ d.val := by
         intro h
         apply hxy
         exact congrArg Sum.inl (Subtype.ext h)
       simpa [pairComponentStart, pairComponentStop] using
-        pairComponents_time_disjoint t ht c.2 d.2 hcd
+        pairComponents_time_disjoint t ht c.property d.property hcd
     | inr i =>
       simp only [pairComponentStart, pairComponentStop]
-      have hi := Finset.mem_filter.mp i.2
-      have houtside : i.1 < c.1.1 ∨ c.1.2 < i.1 := by
+      have hi := Finset.mem_filter.mp i.property
+      have houtside : i.val < c.val.1 ∨ c.val.2 < i.val := by
         by_contra h
         apply hi.2
-        exact ⟨c.1, c.2, by omega, by omega⟩
+        exact ⟨c.val, c.property, by omega, by omega⟩
       rcases houtside with hleft | hright
       · apply Set.disjoint_left.mpr
         intro z hzComp hzI
-        have htime : t i.1 ≤ t (c.1.1 - 1) := ht (by omega)
+        have htime : t i.val ≤ t (c.val.1 - 1) := ht (by omega)
         exact (not_lt_of_ge (hzI.2.trans htime)) hzComp.1
       · apply Set.disjoint_left.mpr
         intro z hzComp hzI
-        have htime : t c.1.2 ≤ t (i.1 - 1) := ht (by omega)
+        have htime : t c.val.2 ≤ t (i.val - 1) := ht (by omega)
         exact (not_lt_of_ge (hzComp.2.trans htime)) hzI.1
   | inr i =>
     cases y with
     | inl c =>
       simp only [pairComponentStart, pairComponentStop]
-      have hi := Finset.mem_filter.mp i.2
-      have houtside : i.1 < c.1.1 ∨ c.1.2 < i.1 := by
+      have hi := Finset.mem_filter.mp i.property
+      have houtside : i.val < c.val.1 ∨ c.val.2 < i.val := by
         by_contra h
         apply hi.2
-        exact ⟨c.1, c.2, by omega, by omega⟩
+        exact ⟨c.val, c.property, by omega, by omega⟩
       rcases houtside with hleft | hright
       · apply Set.disjoint_left.mpr
         intro z hzI hzComp
-        have htime : t i.1 ≤ t (c.1.1 - 1) := ht (by omega)
+        have htime : t i.val ≤ t (c.val.1 - 1) := ht (by omega)
         exact (not_lt_of_ge (hzI.2.trans htime)) hzComp.1
       · apply Set.disjoint_left.mpr
         intro z hzI hzComp
-        have htime : t c.1.2 ≤ t (i.1 - 1) := ht (by omega)
+        have htime : t c.val.2 ≤ t (i.val - 1) := ht (by omega)
         exact (not_lt_of_ge (hzComp.2.trans htime)) hzI.1
     | inr j =>
       simp only [pairComponentStart, pairComponentStop]
-      have hij : i.1 ≠ j.1 := by
+      have hij : i.val ≠ j.val := by
         intro h
         apply hxy
         exact congrArg Sum.inr (Subtype.ext h)
       rcases Nat.lt_or_gt_of_ne hij with hlt | hgt
       · apply Set.disjoint_left.mpr
         intro z hzi hzj
-        have htime : t i.1 ≤ t (j.1 - 1) := ht (by omega)
+        have htime : t i.val ≤ t (j.val - 1) := ht (by omega)
         exact (not_lt_of_ge (hzi.2.trans htime)) hzj.1
       · apply Set.disjoint_left.mpr
         intro z hzi hzj
-        have htime : t j.1 ≤ t (i.1 - 1) := ht (by omega)
+        have htime : t j.val ≤ t (i.val - 1) := ht (by omega)
         exact (not_lt_of_ge (hzj.2.trans htime)) hzi.1
 
 /-- The factors indexed by components and uncovered blocks are jointly independent. -/
@@ -334,37 +334,37 @@ theorem integral_pairFamilyCorrectorProduct_sq_eq (β : ℝ) (t : ℕ → ℕ)
       ∏ I ∈ F, ∫ ω, truncatedCorrector β t I.1 I.2 ω ^ 2 ∂disorderLaw := by
   classical
   let ι := {I : ℕ × ℕ // I ∈ F}
-  let f : ι → Disorder → ℝ := fun I => truncatedCorrector β t I.1.1 I.1.2
+  let f : ι → Disorder → ℝ := fun I => truncatedCorrector β t I.val.1 I.val.2
   have hdisj : Pairwise (fun I J : ι =>
-      Disjoint (Set.Ioc (t (I.1.1 - 1)) (t I.1.2))
-        (Set.Ioc (t (J.1.1 - 1)) (t J.1.2))) := by
+      Disjoint (Set.Ioc (t (I.val.1 - 1)) (t I.val.2))
+        (Set.Ioc (t (J.val.1 - 1)) (t J.val.2))) := by
     intro I J hIJ
-    have hIJ' : I.1 ≠ J.1 := by
+    have hIJ' : I.val ≠ J.val := by
       intro h
       apply hIJ
       exact Subtype.ext h
-    have hsep := (intervalFamilies_mem_iff r s F).mp hF |>.2 I.1 I.2 J.1 J.2 hIJ'
+    have hsep := (intervalFamilies_mem_iff r s F).mp hF |>.2 I.val I.property J.val J.property hIJ'
     rcases hsep with hIJ' | hJI'
     · apply Set.disjoint_left.mpr
       intro x hxI hxJ
-      have htime : t I.1.2 ≤ t (J.1.1 - 1) := ht (by omega)
+      have htime : t I.val.2 ≤ t (J.val.1 - 1) := ht (by omega)
       exact (not_lt_of_ge (hxI.2.trans htime)) hxJ.1
     · apply Set.disjoint_left.mpr
       intro x hxI hxJ
-      have htime : t J.1.2 ≤ t (I.1.1 - 1) := ht (by omega)
+      have htime : t J.val.2 ≤ t (I.val.1 - 1) := ht (by omega)
       exact (not_lt_of_ge (hxJ.2.trans htime)) hxI.1
   have hmeas : ∀ I : ι,
-      Measurable[Gaussian.disorderBlock (t (I.1.1 - 1)) (t I.1.2)] (f I) := by
+      Measurable[Gaussian.disorderBlock (t (I.val.1 - 1)) (t I.val.2)] (f I) := by
     intro I
-    have hbounds := (intervalFamilies_mem_iff r s F).mp hF |>.1 I.1 I.2
-    exact measurable_truncatedCorrector_block β t ht I.1.1 I.1.2 hbounds.2.2.2.2
+    have hbounds := (intervalFamilies_mem_iff r s F).mp hF |>.1 I.val I.property
+    exact measurable_truncatedCorrector_block β t ht I.val.1 I.val.2 hbounds.2.2.2.2
   have hind : iIndepFun f disorderLaw :=
     Polymer.independent_of_blockMeasurable
-      (fun I : ι => t (I.1.1 - 1)) (fun I => t I.1.2) hdisj f hmeas
+      (fun I : ι => t (I.val.1 - 1)) (fun I => t I.val.2) hdisj f hmeas
   have hindSq : iIndepFun (fun I : ι => fun ω => f I ω ^ 2) disorderLaw := by
     exact hind.comp (fun _ : ι => fun x : ℝ => x ^ 2) (fun _ => by fun_prop)
   have hprodAttach (g : ℕ × ℕ → ℝ) :
-      (∏ I : ι, g I.1) = ∏ I ∈ F, g I := by
+      (∏ I : ι, g I.val) = ∏ I ∈ F, g I := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   have hpoint (ω : Disorder) :
       (∏ I ∈ F, truncatedCorrector β t I.1 I.2 ω) ^ 2 =
@@ -376,8 +376,8 @@ theorem integral_pairFamilyCorrectorProduct_sq_eq (β : ℝ) (t : ℕ → ℕ)
         ∏ I : ι, ∫ ω, f I ω ^ 2 ∂disorderLaw := by
     apply hindSq.integral_fun_prod_eq_prod_integral
     intro I
-    exact (measurable_truncatedCorrector_block β t ht I.1.1 I.1.2
-      ((intervalFamilies_mem_iff r s F).mp hF |>.1 I.1 I.2).2.2.2.2).pow_const 2
+    exact (measurable_truncatedCorrector_block β t ht I.val.1 I.val.2
+      ((intervalFamilies_mem_iff r s F).mp hF |>.1 I.val I.property).2.2.2.2).pow_const 2
       |>.mono (Gaussian.disorderBlock_le _ _) le_rfl |>.aestronglyMeasurable
   calc
     ∫ ω, (∏ I ∈ F, truncatedCorrector β t I.1 I.2 ω) ^ 2 ∂disorderLaw =
@@ -618,10 +618,10 @@ theorem pairFactorValue_prod_eq_global_indicator {r s : ℕ} (β : ℝ)
   let C := pairComponents r s F G
   let U := pairUncoveredBlocks r s F G
   have hCattach (f : ℕ × ℕ → ℝ) :
-      ∏ c : pairComponentIndex r s F G, f c.1 = ∏ c ∈ C, f c := by
+      ∏ c : pairComponentIndex r s F G, f c.val = ∏ c ∈ C, f c := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   have hUattach (f : ℕ → ℝ) :
-      ∏ i : pairUncoveredIndex r s F G, f i.1 = ∏ i ∈ U, f i := by
+      ∏ i : pairUncoveredIndex r s F G, f i.val = ∏ i ∈ U, f i := by
     rw [Finset.univ_eq_attach, Finset.prod_attach]
   have hdecomp :
       ∏ x : pairFactorIndex r s F G, pairFactorValue β t F G x ω =

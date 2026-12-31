@@ -152,7 +152,7 @@ def resO : integralO →+* Qbar where
     rw [OneMemClass.coe_one, HahnSeries.coeff_one, ite_eq_left rfl]
   map_mul' x y := by
     rw [Subring.coe_mul]
-    exact coeff_zero_mul_of_integral (mem_integralO.mp x.2) (mem_integralO.mp y.2)
+    exact coeff_zero_mul_of_integral (mem_integralO.mp x.property) (mem_integralO.mp y.property)
   map_zero' := by
     rw [ZeroMemClass.coe_zero, HahnSeries.coeff_zero]
   map_add' x y := by

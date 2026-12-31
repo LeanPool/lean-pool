@@ -52,7 +52,7 @@ lemma ray_change (x : ℝ) (f : 𝕜 → ℂ) :
     (∫ u, f u) = (Real.exp x : ℂ) * ∫ u, f ((ray 𝕜 x : 𝕜) * u) := by
   simp only [val_ray, ← Algebra.smul_def]
   rw [Measure.integral_comp_smul_of_nonneg _ _ _ (hR := (Real.exp_pos _).le),
-    ← Real.exp_nat_mul, ← dim, mul_div_cancel₀ _ (dim_pos 𝕜).ne',
+    ← Real.exp_natCast_mul, ← dim, mul_div_cancel₀ _ (dim_pos 𝕜).ne',
     Complex.real_smul, Complex.ofReal_inv]
   field_simp
 

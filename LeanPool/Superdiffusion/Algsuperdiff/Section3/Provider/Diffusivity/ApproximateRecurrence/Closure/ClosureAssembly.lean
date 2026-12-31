@@ -237,7 +237,7 @@ theorem lowerDisplay_of_junctionFamilies (M : ABKModel d) {n : ℤ} {h : ℕ}
       (3 : ℝ) ^ (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ)) := by
     have hr := Real.rpow_pos_of_pos (show (0 : ℝ) < 3 by norm_num)
       (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ))
-    have hs : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+    have hs : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
     positivity
   have hosc0 : (0 : ℝ) ≤ M.gamma ^ (15 : ℕ) := by positivity
   have hchain : ∀ᶠ K : ℕ in Filter.atTop,
@@ -284,7 +284,7 @@ theorem lowerDisplay_of_junctionFamilies (M : ABKModel d) {n : ℤ} {h : ℕ}
   · have hC : 2 * Fend ≤ max closureConstant (2 * Fend) := le_max_right _ _
     have hr := Real.rpow_pos_of_pos (show (0 : ℝ) < 3 by norm_num)
       (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ))
-    have hs : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+    have hs : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
     have hbase : (0 : ℝ) ≤ ((h : ℝ)) ^ 2 * (((Annealed.sigmaBar M n : ℝ)) ^ 4)⁻¹ *
         (3 : ℝ) ^ (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ)) := by positivity
     calc 2 * (Fend * ((h : ℝ)) ^ 2 * (((Annealed.sigmaBar M n : ℝ)) ^ 4)⁻¹ *

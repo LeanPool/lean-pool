@@ -70,7 +70,7 @@ def intermediateTensorEquiv (L : IntermediateField K K_bar) :
 omit [IsAlgClosure K K_bar] in
 @[simp]
 lemma intermediateTensorEquiv_apply_tmul (L : IntermediateField K K_bar)
-      (x : L) (a : A) (h : x.1 ⊗ₜ[K] a ∈ intermediateTensor K K_bar A L) :
+      (x : L) (a : A) (h : x.val ⊗ₜ[K] a ∈ intermediateTensor K K_bar A L) :
     intermediateTensorEquiv K K_bar A L ⟨_, h⟩ =
     x ⊗ₜ a := by
   simp only [intermediateTensorEquiv]
@@ -302,7 +302,8 @@ lemma comm_triangle :
     (inclusion n k k_bar A iso).toLinearMap := by
   ext a
   simp only [AlgebraTensorModule.curry_apply, curry_apply, LinearMap.coe_restrictScalars,
-    LinearMap.coe_comp, Submodule.coe_subtype, LinearEquiv.coe_coe, Function.comp_apply, inclusion]
+    LinearMap.coe_comp, Submodule.coe_subtype, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+    inclusion]
   simp only [intermediateTensorEquiv', intermediateTensorEquiv]
   rfl
 
@@ -323,8 +324,9 @@ lemma comm_square' :
   conv_lhs => simp only [AlgEquiv.toLinearEquiv_toLinearMap, eHat,
     basisOfLinearIndependentOfCardEqFinrank,
     Basis.coe_mk, eHat', LinearMap.coe_comp, LinearMap.coe_restrictScalars, Submodule.coe_subtype,
-    Function.comp_apply, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_coe, AlgHom.toLinearMap_apply]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    Function.comp_apply, AlgEquiv.toLinearMap_apply, LinearEquiv.coe_toLinearMap,
+    AlgHom.toLinearMap_apply]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     Basis.equiv_apply, Equiv.refl_apply, AlgHom.toLinearMap_apply]
   change iso (e i) = (inclusion' n k k_bar A iso) ((Matrix.stdBasis ℒ (Fin n) (Fin n)) i)
   rw [ee_apply n k k_bar A iso i]
@@ -374,6 +376,6 @@ lemma isoRestrict_map_mul (x y : ℒ ⊗[k] A) :
 /-- The restricted algebra equivalence over the finite intermediate field `ℒ`. -/
 def isoRestrict : ℒ ⊗[k] A ≃ₐ[ℒ] Matrix (Fin n) (Fin n) ℒ :=
   AlgEquiv.ofLinearEquiv (isoRestrict' n k k⁻ A iso)
-    (isoRestrict_map_one n k k⁻ A iso) (isoRestrict_map_mul n k k⁻ A iso)
+    (isoRestrict_map_mul n k k⁻ A iso)
 
 end lemmaTto

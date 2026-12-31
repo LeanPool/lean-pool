@@ -54,7 +54,7 @@ theorem t1Space_aux {a : AffineAction G E} (hp : a.SequentiallyProper)
 /-- Distance profiles of an orbit, restricted to bounded balls for uniform convergence. -/
 private def profile (qx : a.OrbitSpace) (n : ℕ) : {x : E // ‖x‖ ≤ n} →ᵇ ℝ where
   toFun z := infDist z.val (a.orbitProjection ⁻¹' {qx})
-  continuous_toFun := (continuous_infDist_pt _).comp continuous_subtype_val
+  continuous_toFun := (continuous_infDist_pt _).comp continuous_subtypeVal
   map_bounded' := by
     refine ⟨n + (n : ℝ), fun x y => ?_⟩
     apply ((lipschitz_infDist_pt _).dist_le_mul x.val y.val).trans

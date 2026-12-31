@@ -168,7 +168,7 @@ theorem CellInv.drift (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hκ : ∀ m
     unfold driftW
     split_ifs
     · exact (Complex.continuous_ofReal.comp ((hc.div_const 2).comp
-        continuous_subtype_val)).measurable
+        continuous_subtypeVal)).measurable
     · exact measurable_const
   indep h dd n t x z := rfl
   agree ch t ht hch η := by

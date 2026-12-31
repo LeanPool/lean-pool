@@ -151,10 +151,10 @@ theorem pvLocalMap_memLp {a : Vec3 → Vec3} (ha2 : MemLp a 2 volume) (ha3 : Mem
   have h52 := hfin _ (one_le_ofReal_of_one_le (by norm_num)) fun i j => (hGU i j).1
   have h2 := hfin _ one_le_two fun i j => (hGU i j).2
   have hZ5' : MemLp (forcedHeat (pvSlabForce σ U)) 5 (μQ σ) := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact hZ5.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top h52)
   have hZ4' : MemLp (forcedHeat (pvSlabForce σ U)) 4 (μQ σ) := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact hZ4.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.add_lt_top.2 ⟨h52, h2⟩))
   have e5 : ENNReal.ofReal 5 = 5 := by simp
   have e4 : ENNReal.ofReal 4 = 4 := by simp

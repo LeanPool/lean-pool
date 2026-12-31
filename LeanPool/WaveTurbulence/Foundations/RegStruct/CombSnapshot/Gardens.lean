@@ -31,7 +31,7 @@ theorem pair_ne_of_plain (h : G.IsPlain) (ℓ : GLeaf G.tree) : G.pair ℓ ≠ �
 theorem sum_signed_completelyPaired {V : Type*} [AddCommGroup V]
     {S : Finset (GLeaf G.tree)} (hS : G.CompletelyPaired S)
     (κ : GNode G.tree → V) (hp : ∀ ℓ, κ ℓ.toNode = κ (G.pair ℓ).toNode) :
-    ∑ ℓ ∈ S, ((nodeSign G.sig ℓ.1 : ℤˣ) : ℤ) • κ ℓ.toNode = 0 := by
+    ∑ ℓ ∈ S, ((nodeSign G.sig ℓ.val : ℤˣ) : ℤ) • κ ℓ.toNode = 0 := by
   classical
   refine Finset.sum_involution (fun ℓ _ => G.pair ℓ) (fun ℓ hℓ => ?_)
     (fun ℓ hℓ _ => (hS ℓ hℓ).1) (fun ℓ hℓ => (hS ℓ hℓ).2) (fun ℓ _ => G.pair_pair ℓ)
@@ -47,17 +47,23 @@ theorem sum_roots_eq_sum_leaves {V : Type*} [AddCommGroup V]
     (κ : GNode G.tree → V)
     (hκ : ∀ b : GBranch G.tree, κ b.toNode = κ (b.child 0) - κ (b.child 1) + κ (b.child 2)) :
     ∑ j, ((G.sig j : ℤˣ) : ℤ) • κ (GNode.root G.tree j) =
-      ∑ ℓ : GLeaf G.tree, ((nodeSign G.sig ℓ.1 : ℤˣ) : ℤ) • κ ℓ.toNode := by
+      ∑ ℓ : GLeaf G.tree, ((nodeSign G.sig ℓ.val : ℤˣ) : ℤ) • κ ℓ.toNode := by
   classical
   have hr : ∀ j, ((G.sig j : ℤˣ) : ℤ) • κ (GNode.root G.tree j) =
-      ∑ ℓ ∈ Finset.univ.filter (fun ℓ : GLeaf G.tree => ℓ.1.1 = j),
-        ((nodeSign G.sig ℓ.1 : ℤˣ) : ℤ) • κ ℓ.toNode := by
+      ∑ ℓ ∈ Finset.univ.filter (fun ℓ : GLeaf G.tree => ℓ.val.1 = j),
+        ((nodeSign G.sig ℓ.val : ℤˣ) : ℤ) • κ ℓ.toNode := by
     intro j
     have h := sum_rule G.sig κ hκ (GNode.root G.tree j)
-    simpa [nodeSign, GNode.root, pathSign, GNode.leavesBelow, GNode.IsDesc, GLeaf.toNode, eq_comm]
-      using h
+    have hleaves : (GNode.root G.tree j).leavesBelow =
+        Finset.univ.filter (fun ℓ : GLeaf G.tree => ℓ.val.1 = j) := by
+      ext ℓ
+      simp only [GNode.leavesBelow, Finset.mem_filter, Finset.mem_univ, true_and]
+      exact ⟨fun hd => hd.1.symm, fun hj => ⟨hj.symm, List.nil_prefix⟩⟩
+    have hsign : nodeSign G.sig (GNode.root G.tree j).val = G.sig j := by
+      simp [nodeSign, GNode.root, pathSign]
+    rwa [hleaves, hsign] at h
   simp_rw [hr]
-  exact Finset.sum_fiberwise Finset.univ (fun ℓ : GLeaf G.tree => ℓ.1.1) _
+  exact Finset.sum_fiberwise Finset.univ (fun ℓ : GLeaf G.tree => ℓ.val.1) _
 
 /-- The signed root values of a plain garden sum to zero (TARGET L643). -/
 theorem sum_signed_roots_eq_zero (hG : G.IsPlain) {V : Type*} [AddCommGroup V]

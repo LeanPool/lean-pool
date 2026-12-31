@@ -30,6 +30,21 @@ open scoped Topology ContDiff
 namespace Hilbert16.SeparatrixGap
 open Hilbert16Target (Plane)
 
+private theorem perpendicular_ne_zero {v : ℝ × ℝ} (hv : v ≠ 0) : (-v.2, v.1) ≠ (0 : ℝ × ℝ) := by
+  intro h
+  apply hv
+  have h1 : -v.2 = 0 := congrArg Prod.fst h
+  have h2 : v.1 = 0 := congrArg Prod.snd h
+  exact Prod.ext h2 (neg_eq_zero.1 h1)
+
+private theorem perpendicular_det_ne_zero {v : ℝ × ℝ} (hv : v ≠ 0) :
+    -v.2 * v.2 - v.1 * v.1 ≠ 0 := by
+  intro h
+  apply hv
+  have h1 : v.1 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
+  have h2 : v.2 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
+  exact Prod.ext h1 h2
+
 /-- Finite regular continuation from a moving seed, retaining the smooth time,
 coordinate, and path. Source: the regular passage in §2.3–§2.4.
 
@@ -101,12 +116,7 @@ theorem movingSeedFiniteCrossing
   have hv : v ≠ 0 := by
     simpa [v] using hγregular (-T) (show -T ∈ Icc (-T) 0 from ⟨le_rfl, by linarith⟩)
   let n : ℝ × ℝ := (-v.2, v.1)
-  have hn : n ≠ 0 := by
-    intro h
-    apply hv
-    have h1 := congrArg Prod.fst h
-    have h2 := congrArg Prod.snd h
-    ext <;> simp_all [n]
+  have hn : n ≠ 0 := perpendicular_ne_zero hv
   let i : Q → ℝ → ℝ × ℝ := fun q x ↦ E (b q) + x • n
   let o : Q → ℝ → ℝ × ℝ := fun _ y ↦ E (S.parametrization y)
   have hb0 : ContinuousAt b 0 := hb.continuousOn.continuousAt (hU.mem_nhds hzero)
@@ -165,12 +175,7 @@ theorem movingSeedFiniteCrossing
       simpa [i] using (((hasDerivAt_id (0 : ℝ)).smul_const n).const_add (E (b 0))).deriv
     rw [hd]
     simp only [X', γ', zero_sub, E.symm_apply_apply]
-    change -v.2 * v.2 - v.1 * v.1 ≠ 0
-    intro h
-    apply hv
-    have h1 : v.1 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
-    have h2 : v.2 = 0 := by nlinarith [sq_nonneg v.1, sq_nonneg v.2]
-    exact Prod.ext h1 h2
+    exact perpendicular_det_ne_zero hv
   have ho_trans : (deriv (o 0) 0).1 * (X' 0 (γ' T)).2 -
       (deriv (o 0) 0).2 * (X' 0 (γ' T)).1 ≠ 0 := by
     have hd : deriv (o 0) 0 = E (deriv S.parametrization 0) := by

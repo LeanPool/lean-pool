@@ -53,6 +53,37 @@ private theorem distortion_bound {ν R : ℝ} {w D second : ℂ}
       rw [div_le_div_iff₀ hnormW hR]
       linarith only [hw]
 
+private theorem quantitative_inverse_log_deriv
+    {ν : ℝ} {J ζ D χ : ℂ → ℂ} {w : ℂ}
+    (hνc : (ν : ℂ) ≠ 0) (hwne : w ≠ 0) (hDne : D w ≠ 0) (hχne : χ w ≠ 0)
+    (hχd : HasDerivAt χ (χ w / ((ν : ℂ) * w * D w)) w)
+    (hDd : HasDerivAt D (deriv (deriv J) (ζ w) * ((D w)⁻¹ * w⁻¹)) w) :
+    let q : ℂ → ℂ := fun u => χ u / ((ν : ℂ) * u * D u)
+    DifferentiableAt ℂ q w ∧
+      deriv q w / q w =
+        1 / ((ν : ℂ) * w * D w) - 1 / w - deriv (deriv J) (ζ w) / (w * (D w)^2) := by
+  dsimp only
+  let νw : ℂ → ℂ := fun u => (ν : ℂ) * u
+  have hνw : HasDerivAt νw ((ν : ℂ) * 1) w := (hasDerivAt_id w).const_mul (ν : ℂ)
+  have hνwne : νw w ≠ 0 := mul_ne_zero hνc hwne
+  have hden := mul_ne_zero hνwne hDne
+  have hχdifferentiable := hχd.differentiableAt
+  have hdenDifferentiable := (hνw.mul hDd).differentiableAt
+  refine ⟨hχdifferentiable.div hdenDifferentiable hden, ?_⟩
+  change logDeriv (χ / (νw * D)) w = _
+  rw [logDeriv_div w hχne hden hχdifferentiable hdenDifferentiable,
+    logDeriv_mul w hνwne hDne hνw.differentiableAt hDd.differentiableAt]
+  have first : logDeriv χ w = 1 / ((ν : ℂ) * w * D w) := by
+    rw [logDeriv_apply, hχd.deriv]
+    change (χ w / ((ν : ℂ) * w * D w)) / χ w = _
+    field_simp [hχne]
+  have last : logDeriv D w = deriv (deriv J) (ζ w) / (w * (D w) ^ 2) := by
+    rw [logDeriv_apply, hDd.deriv]
+    field_simp [hwne, hDne]
+  rw [first, last, show logDeriv νw w = 1 / w from
+    (logDeriv_const_mul (f := id) w _ hνc).trans (logDeriv_id w)]
+  ring
+
 /-- Pointwise bounds and derivative information for a quantitative inverse branch. -/
 structure InverseBranchData (h χ q : ℂ → ℂ) (pointBound radius : ℝ) (w : ℂ) : Prop where
   /-- Bound on the norm of the inverse image. -/
@@ -200,31 +231,10 @@ theorem exists_quantitative_inverse {h : ℂ → ℂ}
       DifferentiableAt ℂ q w ∧
         deriv q w / q w =
           1 / ((ν : ℂ) * w * D w) - 1 / w - deriv (deriv J) (ζ w) / (w * (D w)^2) := by
-    have hζd : HasDerivAt ζ ((D w)⁻¹ * w⁻¹) w :=
-      (hB _ (hL w hw)).hasDerivAt.comp w (hLderiv w hw)
-    have hDd : HasDerivAt D (deriv (deriv J) (ζ w) * ((D w)⁻¹ * w⁻¹)) w :=
-      (((hJ _ (hζ w hw)).differentiable_deriv).hasDerivAt.comp w hζd).const_add 1
-    let νw : ℂ → ℂ := fun u => (ν : ℂ) * u
-    have hνw : HasDerivAt νw ((ν : ℂ) * 1) w := (hasDerivAt_id w).const_mul (ν : ℂ)
-    have hνwne : νw w ≠ 0 := mul_ne_zero hνc (hwne w hw)
-    have hden := mul_ne_zero hνwne (hDne w hw)
-    have hχd := hχD w hw
-    have hχdifferentiable := hχd.differentiableAt
-    have hdenDifferentiable := (hνw.mul hDd).differentiableAt
-    refine ⟨hχdifferentiable.div hdenDifferentiable hden, ?_⟩
-    change logDeriv (χ / (νw * D)) w = _
-    rw [logDeriv_div w (hχne w) hden hχdifferentiable hdenDifferentiable,
-      logDeriv_mul w hνwne (hDne w hw) hνw.differentiableAt hDd.differentiableAt]
-    have first : logDeriv χ w = 1 / ((ν : ℂ) * w * D w) := by
-      rw [logDeriv_apply, hχd.deriv]
-      change (χ w / ((ν : ℂ) * w * D w)) / χ w = _
-      field_simp [hχne w]
-    have last : logDeriv D w = deriv (deriv J) (ζ w) / (w * (D w) ^ 2) := by
-      rw [logDeriv_apply, hDd.deriv]
-      field_simp [hwne w hw, hDne w hw]
-    rw [first, last, show logDeriv νw w = 1 / w from
-      (logDeriv_const_mul (f := id) w _ hνc).trans (logDeriv_id w)]
-    ring
+    apply quantitative_inverse_log_deriv (J := J) hνc (hwne w hw) (hDne w hw) (hχne w)
+    · simpa only [q] using hχD w hw
+    · exact (((hJ _ (hζ w hw)).differentiable_deriv).hasDerivAt.comp w
+        ((hB _ (hL w hw)).hasDerivAt.comp w (hLderiv w hw))).const_add 1
   have hdistortion (w : ℂ) (hw : w ∈ ball c (R / 10)) :
       ‖deriv q w / q w‖ ≤ 10 / R := by
     rw [(hderivQ w hw).2]

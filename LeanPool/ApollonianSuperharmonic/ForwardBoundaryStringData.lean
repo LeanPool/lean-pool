@@ -174,19 +174,19 @@ end ForwardBoundaryGeometry
 theorem ForwardBoundaryStringData
     (q : Fin 4 -> CircleCoordinates) (hq : ProperBandQuadruple q)
     (C₀ Cᵢ : BandCircle) (i : Fin 3)
-    (hC₀ : q 0 = C₀.1.1) (hCᵢ : q i.succ = Cᵢ.1.1)
+    (hC₀ : q 0 = C₀.val.val) (hCᵢ : q i.succ = Cᵢ.val.val)
     (orientation : Bool)
     (T₀ : ProtoTile) (h₀ : PartialOdometer)
-    (hO₀ : TileOdometer C₀.1.1 T₀ h₀)
-    (hpositive : 0 < Cᵢ.1.1.1)
-    (horientation : Cᵢ.1.1.1 = 1 -> UnitOccurrenceOrientation q i orientation) :
+    (hO₀ : TileOdometer C₀.val.val T₀ h₀)
+    (hpositive : 0 < Cᵢ.val.val.1)
+    (horientation : Cᵢ.val.val.1 = 1 -> UnitOccurrenceOrientation q i orientation) :
     exists base Rminus Rplus : ProtoTile,
     exists tiles : List ProtoTile, exists hseed : PartialOdometer,
     exists pseed pouter : Real × Real,
-      BandPrototile Cᵢ.1.1 base /\
+      BandPrototile Cᵢ.val.val base /\
       Rminus ∈ RegularTileFamily base (TilingLattice Cᵢ) /\
       Rplus ∈ RegularTileFamily base (TilingLattice Cᵢ) /\
-      TileOdometer Cᵢ.1.1 Rminus hseed /\
+      TileOdometer Cᵢ.val.val Rminus hseed /\
       PartialOdometerSlope hseed = some pseed /\
       PartialOdometerSlope h₀ = some pouter /\
       pseed + GaussianRealPoint
@@ -207,10 +207,10 @@ theorem ForwardBoundaryStringData
     TileOdometerReindexedDecomposition q hq T₀ h₀ hroot houter
   let B := S i false
   let g := hs i false
-  have hBodometer : TileOdometer Cᵢ.1.1 B g := by
+  have hBodometer : TileOdometer Cᵢ.val.val B g := by
     simpa only [B, g, hCᵢ] using hsub i false
-  have hB : BandPrototile Cᵢ.1.1 B :=
-    TileOdometerBandPrototile Cᵢ.1.1 B g hBodometer
+  have hB : BandPrototile Cᵢ.val.val B :=
+    TileOdometerBandPrototile Cᵢ.val.val B g hBodometer
   obtain ⟨pouter, pseed, hpouter, hpseed, hpre, hpim⟩ :=
     (hslope i false).resolve_left (ne_of_gt hparent)
   -- Rotate the recursion laws to the displayed parent occurrence.
@@ -250,8 +250,8 @@ theorem ForwardBoundaryStringData
   have hRplus : Rplus ∈ RegularTileFamily B (TilingLattice Cᵢ) :=
     ⟨uplus, huplus, rfl⟩
   let hseed := PartialOdometerAffineTranslate g uminus 0 0
-  have hseedO : TileOdometer Cᵢ.1.1 Rminus hseed :=
-    TileOdometerAffineTranslation Cᵢ.1.1 B g uminus 0 0 hBodometer
+  have hseedO : TileOdometer Cᵢ.val.val Rminus hseed :=
+    TileOdometerAffineTranslation Cᵢ.val.val B g uminus 0 0 hBodometer
   have hseedSlope : PartialOdometerSlope hseed = some pseed := ForwardBoundaryGeometry.hseedSlope
       q i hs pseed hpseed
   -- Apply the centroid formula to the two literal translated records.

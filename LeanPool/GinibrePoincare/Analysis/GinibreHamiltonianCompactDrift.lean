@@ -87,7 +87,7 @@ theorem ginibreDrivenSegment_noise_stability_in_extension {n : ℕ} {α : ℝ}
     intro u hu
     rw [uIcc_of_le ht.1] at hu
     exact (he (hYK u ⟨hu.1, hu.2.trans ht.2⟩)).symm
-  exact drivenVolterra_lipschitz_stability_on g L hg z N M X Y T δ T.property hδ
+  exact drivenVolterra_lipschitz_stability_on g L hg z N M X Y T δ T.val_nonneg hδ
     hX.1 hY.1 hXg hYg hnoise
 
 end

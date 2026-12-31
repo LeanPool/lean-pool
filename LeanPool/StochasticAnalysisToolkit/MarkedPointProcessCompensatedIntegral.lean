@@ -614,7 +614,7 @@ theorem HasRandomMeasureIntensity.martingale_compensatedProcess [IsFiniteMeasure
     fun t => condExp_of_aestronglyMeasurable' (ℱ.le t)
       (h.aestronglyMeasurable_compensatedProcess hξ hW (hWi t))
       (h.integrable_compensatedProcess hξ hW (hWi t))
-  refine ⟨⟨fun t => stronglyMeasurable_condExp, fun s t hst => ?_⟩, hv⟩
+  refine ⟨⟨fun t => stronglyMeasurable_condExp, fun {s t} hst => ?_⟩, hv⟩
   exact (condExp_condExp_of_le (ℱ.mono hst) (ℱ.le t)).trans
     ((h.condExp_compensatedProcess hξ hW hst (hWi t)).trans (hv s).symm)
 
@@ -1053,8 +1053,8 @@ theorem exists_lintegral_sq_compensatedIntegral_ne [SigmaFinite ν] [IsProbabili
   have hfin : ∫⁻ y, ‖H y‖ₑ ∂compensatorMeasure P ν 1 < ∞ := by
     simpa using (hp 1 one_ne_zero).trans_lt hAt.lt_top
   refine ⟨H, hH, ⟨hHm.aestronglyMeasurable, hfin⟩, ?_, ?_, hp 2 two_ne_zero⟩
-  · change eLpNorm H 2 _ < ∞
-    rw [← (ENNReal.pow_right_strictMono two_ne_zero).lt_iff_lt, ENNReal.top_pow two_ne_zero,
+  · rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+      ←(ENNReal.pow_right_strictMono two_ne_zero).lt_iff_lt, ENNReal.top_pow two_ne_zero,
       ← lintegral_eNorm_sq_eq_eLpNorm_sq hHm.aestronglyMeasurable, hp 2 two_ne_zero]
     exact hAt.lt_top
   · have : ∀ ω, compensatedIntegral (fun _ => nnvolume.prod ν) ν 1 H ω = 0 := fun ω => by
@@ -1420,7 +1420,7 @@ theorem tendsto_eLpNorm_compensatorTruncation_sub (hψ : Measurable ψ) (hHm : M
   set T := compensatorTruncation ν ψ H
   have hH2' : ∫⁻ y, ‖H y‖ₑ ^ 2 ∂μψ ≠ ∞ := by
     rw [lintegral_eNorm_sq_eq_eLpNorm_sq hH2.aestronglyMeasurable]
-    exact ENNReal.pow_ne_top hH2.ne
+    exact ENNReal.pow_ne_top hH2.eLpNorm_ne_top
   have hconv := ae_tendsto_compensatorTruncation hψ hHm hH2'
   have hdom : ∀ n y, ‖T n y - H y‖ₑ ≤ ‖H y‖ₑ := eNorm_compensatorTruncation_sub_self_le
   have hTm : ∀ n, Measurable (T n) := fun n => hHm.indicator (by
@@ -1502,7 +1502,7 @@ theorem HasRandomMeasureIntensity.eLpNorm_compensatedIntegral [IsFiniteMeasure P
   set T := compensatorTruncation ν ψ H
   have hH2' : ∫⁻ y, ‖H y‖ₑ ^ 2 ∂μψ ≠ ∞ := by
     rw [lintegral_eNorm_sq_eq_eLpNorm_sq hH2.aestronglyMeasurable]
-    exact ENNReal.pow_ne_top hH2.ne
+    exact ENNReal.pow_ne_top hH2.eLpNorm_ne_top
   have hT : ∀ n, Measurable[ℱ.predictable.prod inferInstance] (T n) := fun n =>
     measurable_compensatorTruncation hψp hH n
   set C : ℕ → ℝ≥0∞ := fun n => (n : ℝ≥0∞) * n * (n * ν (spanningSets ν n))
@@ -1745,9 +1745,8 @@ theorem HasRandomMeasureIntensity.tendsto_compensatedL2Integral_truncation
   have hiso : ∀ n, eLpNorm (M (T n)) 2 P = eLpNorm (T n) 2 μψ := fun n =>
     h.eLpNorm_compensatedIntegral hξ hs (hT n) (hTi n) (hT2 n)
   have hmem : ∀ n, MemLp (M (T n)) 2 P := fun n => by
-    change eLpNorm (M (T n)) 2 P < ∞
-    rw [hiso n]
-    exact hT2 n
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, hiso n]
+    exact (hT2 n).eLpNorm_lt_top
   have hdiff : ∀ n k, eLpNorm (M (T n) - M (T k)) 2 P = eLpNorm (T n - T k) 2 μψ := by
     intro n k
     rw [eLpNorm_congr_ae (h.compensatedIntegral_sub hξ (hT n) (hT k) (hTi n) (hTi k)).symm]
@@ -1970,10 +1969,10 @@ theorem HasRandomMeasureIntensity.aestronglyMeasurable_compensatedL2Process {t :
   have hKti : ∀ n, Integrable (Kt n) (compensatorMeasure P ν ψ) := fun n =>
     integrable_compensatorTruncation hψ (hWt.mono hle le_rfl) n
   have hmem : ∀ n, MemLp (compensatedIntegral ξ ν ψ (Kt n)) 2 P := fun n => by
-    change eLpNorm _ 2 P < ∞
-    rw [h.eLpNorm_compensatedIntegral hξ hs (hKt n) (hKti n)
-      (memLp_compensatorTruncation hW2 ((hKt n).mono hle le_rfl))]
-    exact memLp_compensatorTruncation hW2 ((hKt n).mono hle le_rfl)
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+      h.eLpNorm_compensatedIntegral hξ hs (hKt n) (hKti n)
+        (memLp_compensatorTruncation hW2 ((hKt n).mono hle le_rfl))]
+    exact (memLp_compensatorTruncation hW2 ((hKt n).mono hle le_rfl)).eLpNorm_lt_top
   have hδ := h.tendsto_compensatedL2Integral_truncation hξ hs hWt hW2
   have hu : Tendsto (fun n => (hmem n).toLp _) atTop (𝓝 (compensatedL2Process P ξ ν ψ W t)) :=
     (Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ _).2 (hδ.congr fun n =>
@@ -2003,7 +2002,7 @@ theorem HasRandomMeasureIntensity.martingale_compensatedL2Process
       compensatedL2Process P ξ ν ψ W t := fun t =>
     condExp_of_aestronglyMeasurable' (ℱ.le t)
       (h.aestronglyMeasurable_compensatedL2Process hξ hs hW (hW2 t)) (hint t)
-  refine ⟨⟨fun t => stronglyMeasurable_condExp, fun s t hst => ?_⟩, hv⟩
+  refine ⟨⟨fun t => stronglyMeasurable_condExp, fun {s t} hst => ?_⟩, hv⟩
   refine (condExp_condExp_of_le (ℱ.mono hst) (ℱ.le t)).trans ?_
   refine ae_eq_of_forall_setIntegral_eq_of_sigmaFinite' (ℱ.le s)
     (fun _ _ _ => integrable_condExp.integrableOn) (fun _ _ _ => integrable_condExp.integrableOn)

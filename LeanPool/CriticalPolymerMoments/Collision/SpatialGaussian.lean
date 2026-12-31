@@ -1137,21 +1137,22 @@ theorem hatGaussian_sq_diff_near {c C : ℝ} (hc : 0 < c)
         mul_le_mul_of_nonneg_left hmass'
           (mul_nonneg (by positivity) (hgnn l w))
       _ = _ := by ring
+  have hdiffPointwise (y : Site) :
+      hatGaussian c k y * (srwKernel n (w - y) - srwKernel l w) ^ 2 ≤
+        2 * (hatGaussian c k y * (srwKernel n (w - y)) ^ 2 +
+          hatGaussian c k y * (srwKernel l w) ^ 2) := by
+    have hsq : (srwKernel n (w - y) - srwKernel l w) ^ 2 ≤
+        2 * ((srwKernel n (w - y)) ^ 2 + (srwKernel l w) ^ 2) := by
+      nlinarith [sq_nonneg (srwKernel n (w - y) + srwKernel l w)]
+    calc
+      _ ≤ hatGaussian c k y * (2 * ((srwKernel n (w - y)) ^ 2 + (srwKernel l w) ^ 2)) :=
+        mul_le_mul_of_nonneg_left hsq (hgnn k y)
+      _ = _ := by ring
   have hdiffSummable : Summable (fun y : Site => hatGaussian c k y *
       (srwKernel n (w - y) - srwKernel l w) ^ 2) := by
     apply (hterm1Summable.add hterm2Summable).mul_left 2 |>.of_nonneg_of_le
-    · intro y
-      exact mul_nonneg (hgnn k y) (sq_nonneg _)
-    · intro y
-      have hsq : (srwKernel n (w - y) - srwKernel l w) ^ 2 ≤
-          2 * ((srwKernel n (w - y)) ^ 2 + (srwKernel l w) ^ 2) := by
-        nlinarith [sq_nonneg (srwKernel n (w - y) + srwKernel l w)]
-      calc
-        _ ≤ hatGaussian c k y *
-              (2 * ((srwKernel n (w - y)) ^ 2 + (srwKernel l w) ^ 2)) :=
-                mul_le_mul_of_nonneg_left hsq (hgnn k y)
-        _ = 2 * (hatGaussian c k y * (srwKernel n (w - y)) ^ 2 +
-              hatGaussian c k y * (srwKernel l w) ^ 2) := by ring
+    · exact fun y => mul_nonneg (hgnn k y) (sq_nonneg _)
+    · exact hdiffPointwise
   have hsumdiff :
       ∑' y : Site, hatGaussian c k y *
         (srwKernel n (w - y) - srwKernel l w) ^ 2 ≤
@@ -1159,18 +1160,8 @@ theorem hatGaussian_sq_diff_near {c C : ℝ} (hc : 0 < c)
         2 * (∑' y : Site, hatGaussian c k y * (srwKernel l w) ^ 2) := by
     calc
       _ ≤ ∑' y : Site, 2 * (hatGaussian c k y * (srwKernel n (w - y)) ^ 2 +
-          hatGaussian c k y * (srwKernel l w) ^ 2) := by
-            apply hdiffSummable.tsum_le_tsum
-            · intro y
-              have hsq : (srwKernel n (w - y) - srwKernel l w) ^ 2 ≤
-                  2 * ((srwKernel n (w - y)) ^ 2 + (srwKernel l w) ^ 2) := by
-                nlinarith [sq_nonneg (srwKernel n (w - y) + srwKernel l w)]
-              calc
-                _ ≤ hatGaussian c k y *
-                    (2 * ((srwKernel n (w - y)) ^ 2 + (srwKernel l w) ^ 2)) :=
-                  mul_le_mul_of_nonneg_left hsq (hgnn k y)
-                _ = _ := by ring
-            · exact (hterm1Summable.add hterm2Summable).mul_left _
+          hatGaussian c k y * (srwKernel l w) ^ 2) :=
+        hdiffSummable.tsum_le_tsum hdiffPointwise ((hterm1Summable.add hterm2Summable).mul_left _)
       _ = 2 * (∑' y : Site, hatGaussian c k y * (srwKernel n (w - y)) ^ 2) +
           2 * (∑' y : Site, hatGaussian c k y * (srwKernel l w) ^ 2) := by
             calc

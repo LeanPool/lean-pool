@@ -632,7 +632,7 @@ namespace AVRegularity.CycleComparison.Lift
 
 theorem unitProfileFourierCoeff_zero_eq_integral (f : ℝ → ℂ) :
     unitProfileFourierCoeff f 0 = ∫ x in (0 : ℝ)..1, f x := by
-  simp [unitProfileFourierCoeff, fourierCoeffOn_eq_integral]
+  simp [unitProfileFourierCoeff, AddCircle.fourierCoeffOn_eq_integral]
 
 end AVRegularity.CycleComparison.Lift
 end
@@ -650,10 +650,10 @@ theorem fourier_parameter_jet_continuous (p q : ℕ) (hq : q ≤ p)
     (V : ℕ → ℤ → ℝ) (hV : ∀ r ≤ p, Summable (V r))
     (hb : ∀ r ≤ p, ∀ m X, ‖iteratedFDeriv ℝ r (F m) X‖ ≤ V r m) :
     Continuous (fun x : Vec 2 × ℝ => iteratedFDeriv ℝ q
-      (fun X => ∑' m : ℤ, fourier m (x.2 : AddCircle (1 : ℝ)) * F m X) x.1) := by
+      (fun X => ∑' m : ℤ, AddCircle.fourier m (x.2 : AddCircle (1 : ℝ)) * F m X) x.1) := by
   have he : (fun x : Vec 2 × ℝ => iteratedFDeriv ℝ q
-      (fun X => ∑' m : ℤ, fourier m (x.2 : AddCircle (1 : ℝ)) * F m X) x.1) =
-      fun x => ∑' m : ℤ, fourier m (x.2 : AddCircle (1 : ℝ)) •
+      (fun X => ∑' m : ℤ, AddCircle.fourier m (x.2 : AddCircle (1 : ℝ)) * F m X) x.1) =
+      fun x => ∑' m : ℤ, AddCircle.fourier m (x.2 : AddCircle (1 : ℝ)) •
         iteratedFDeriv ℝ q (F m) x.1 := by
     funext x
     rw [iteratedFDeriv_tsum_apply
@@ -661,21 +661,21 @@ theorem fourier_parameter_jet_continuous (p q : ℕ) (hq : q ≤ p)
       (fun r hr => hV r (by exact_mod_cast hr))
       (fun r m X hr => (norm_iteratedFDeriv_unit_complex_mul_le p r
         (by exact_mod_cast hr) _ (hF m) _
-        (by simp only [fourier_apply, Circle.norm_coe]) X).trans
+        (by simp only [AddCircle.fourier_apply, Circle.norm_coe]) X).trans
         (hb r (by exact_mod_cast hr) m X)) (by exact_mod_cast hq)]
     apply tsum_congr
     intro m
     simpa only [smul_eq_mul] using
-      iteratedFDeriv_const_smul_apply' (a := (fourier m (x.2 : AddCircle (1 : ℝ)) : ℂ))
+      iteratedFDeriv_const_smul_apply' (a := (AddCircle.fourier m (x.2 : AddCircle (1 : ℝ)) : ℂ))
         ((hF m).of_le (by exact_mod_cast hq)).contDiffAt
   rw [he]
   refine continuous_tsum ?_ (hV q hq) ?_
   · intro m
-    exact (((fourier m).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).comp
+    exact (((AddCircle.fourier m).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))).comp
       continuous_snd).smul ((hF m).continuous_iteratedFDeriv
         (by exact_mod_cast hq) |>.comp continuous_fst)
   · intro m x
-    simpa only [norm_smul, fourier_apply, Circle.norm_coe, one_mul] using hb q hq m x.1
+    simpa only [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul] using hb q hq m x.1
 
 end AVRegularity.CycleComparison.Lift
 end

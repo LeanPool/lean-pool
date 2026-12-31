@@ -155,8 +155,8 @@ private lemma near_flow_bound {d : ℕ} (M : ABKModel d) {n m : ℤ} {dl : ℝ}
       8 * (M.gamma * ((m : ℝ) - (n : ℝ))) + 24 * dl := by
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
-  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
-  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
+  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hcast : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
   have hgeo0 : (0 : ℝ) ≤ M.gamma * ((m : ℝ) - (n : ℝ)) :=
     mul_nonneg hgamma0.le (by linarith)
@@ -262,8 +262,8 @@ private lemma near_recurrence_bound {d : ℕ} (M : ABKModel d) {n m : ℤ} {Eint
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcs32 : Disorder.cstar M ≤ 3 / 2 := Provider.Disorder.cstar_le_three_halves M
-  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
-  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
+  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hsnne : (Annealed.sigmaBar M n : ℝ) ≠ 0 := ne_of_gt hsn
   have hcast : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
   have hdmn : (0 : ℝ) ≤ (m : ℝ) - (n : ℝ) := by linarith
@@ -413,7 +413,7 @@ private lemma window_binders {d : ℕ} (M : ABKModel d) {m0 : ℤ}
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcs32 : Disorder.cstar M ≤ 3 / 2 := Provider.Disorder.cstar_le_three_halves M
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   have hCr1 : (1 : ℝ) ≤ max 1 Crec := le_max_left _ _
   have hCrecCr : Crec ≤ max 1 Crec := le_max_right _ _
@@ -472,7 +472,7 @@ private lemma slack_bounds {d : ℕ} (M : ABKModel d) {E : {E : ℝ // 1 ≤ E}}
         ≤ (1 + (2 + ApproximateRecurrence.Closure.shellIncrementCap) * max 1 Crec) *
           ((E : ℝ) ^ 2 * (M.gamma * |Real.log M.gamma| ^ 2)) := by
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   have hcap0 : (0 : ℝ) ≤ ApproximateRecurrence.Closure.shellIncrementCap :=
     ApproximateRecurrence.Closure.shellIncrementCap_pos.le
@@ -572,10 +572,10 @@ private lemma defect_display {d : ℕ} (M : ABKModel d) {m0 n m : ℤ}
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcs32 : Disorder.cstar M ≤ 3 / 2 := Provider.Disorder.cstar_le_three_halves M
   have hcinv0 : (0 : ℝ) < (Disorder.cstar M)⁻¹ := inv_pos.2 hcstar0
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
-  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
-  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
+  have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hcast : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
   have hgeo0 : (0 : ℝ) ≤ M.gamma * ((m : ℝ) - (n : ℝ)) :=
     mul_nonneg hgamma0.le (by linarith [hcast])
@@ -765,11 +765,11 @@ theorem shom_continuity (d : ℕ) :
     have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
     have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
     have hcinv0 : (0 : ℝ) < (Disorder.cstar M)⁻¹ := inv_pos.2 hcstar0
-    have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+    have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
     have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
     have hn : n ≤ m0 := le_trans hnm hm
-    have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
-    have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+    have hsm : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
+    have hsn : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
     have hcast : (n : ℝ) ≤ (m : ℝ) := by exact_mod_cast hnm
     have hCflowE : Cflow * (Disorder.cstar M)⁻¹ ≤ (E : ℝ) := by
       have hstep : Cflow * (Disorder.cstar M)⁻¹ ≤ Cbig * (Disorder.cstar M)⁻¹ :=

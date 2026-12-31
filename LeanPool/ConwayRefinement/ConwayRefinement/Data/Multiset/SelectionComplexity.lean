@@ -51,10 +51,7 @@ structure IsSelected (w : Multiset α) (x : α) : Prop where
 theorem existsUnique_isSelected {w : Multiset α} (hw : w ≠ 0) :
     ∃! x, s.IsSelected w x := by
   classical
-  have hne : w.toFinset.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
-    intro h
-    exact hw (Multiset.toFinset_eq_empty.mp h)
+  have hne : w.toFinset.Nonempty := Multiset.toFinset_nonempty.mpr hw
   obtain ⟨x₀, hx₀, hx₀min⟩ :=
     w.toFinset.exists_min_image (fun y ↦ s.priority y) hne
   set A := w.toFinset.filter fun y ↦ s.priority y = s.priority x₀ with hAdef

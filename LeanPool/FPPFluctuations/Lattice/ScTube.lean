@@ -71,19 +71,19 @@ private theorem scTube_round_error (n : ℕ) (t : ℝ) :
   exact abs_sub_round _
 
 private theorem scTube_reduced_le (c : ScStripFrame) (μ : PtNorm 1) {cost K k : ℝ}
-    (hk : 0 < k) (hkQ : k ≤ c.Q) (hb : |c.secant μ| ≤ μ.1 (pt2 0 1))
+    (hk : 0 < k) (hkQ : k ≤ c.Q) (hb : |c.secant μ| ≤ μ.val (pt2 0 1))
     (hcost : cost - c.n * slopeCost μ c.t ≤ K * c.Q) :
     c.reduced μ 0 (vtx c.n (round ((c.n : ℝ) * c.t))) cost ≤
-      K + (μ.1 (pt2 0 1) / 2) / k := by
+      K + (μ.val (pt2 0 1) / 2) / k := by
   let y := round ((c.n : ℝ) * c.t)
-  have hcorr : -(c.secant μ * ((y : ℝ) - c.t * c.n)) ≤ μ.1 (pt2 0 1) / 2 := calc
+  have hcorr : -(c.secant μ * ((y : ℝ) - c.t * c.n)) ≤ μ.val (pt2 0 1) / 2 := calc
     _ ≤ |c.secant μ * ((y : ℝ) - c.t * c.n)| := neg_le_abs _
-    _ ≤ μ.1 (pt2 0 1) * (1 / 2) := by
+    _ ≤ μ.val (pt2 0 1) * (1 / 2) := by
       rw [abs_mul]
       exact mul_le_mul hb (scTube_round_error c.n c.t) (abs_nonneg _) (apply_nonneg _ _)
     _ = _ := by ring
-  have hcorrQ : μ.1 (pt2 0 1) / 2 ≤ ((μ.1 (pt2 0 1) / 2) / k) * c.Q := calc
-    _ = ((μ.1 (pt2 0 1) / 2) / k) * k := (div_mul_cancel₀ _ hk.ne').symm
+  have hcorrQ : μ.val (pt2 0 1) / 2 ≤ ((μ.val (pt2 0 1) / 2) / k) * c.Q := calc
+    _ = ((μ.val (pt2 0 1) / 2) / k) * k := (div_mul_cancel₀ _ hk.ne').symm
     _ ≤ _ := mul_le_mul_of_nonneg_left hkQ (by positivity)
   unfold ScStripFrame.reduced
   simp only [sub_zero, scLinear, vtx, Int.cast_natCast]
@@ -152,7 +152,7 @@ theorem sc_tube_of_atom_lt_half_of_inputs
   obtain ⟨k, hk, hbounds⟩ := scWidth_bounds μ hρ hρ'.le
   -- The amplified width is uniformly at least k², so one window fits both rounded endpoints.
   let B := max 1 (1 / 2 / (k * k))
-  let D := C * 8 ^ 2 + (μ.1 (pt2 0 1) / 2) / k
+  let D := C * 8 ^ 2 + (μ.val (pt2 0 1) / 2) / k
   have hB : 0 < B := zero_lt_one.trans_le (le_max_left _ _)
   have hD : 0 < D := by dsimp only [D]; positivity
   obtain ⟨L, ε₀, n₁, hL, hε₀, hn₁, hloc⟩ :=
@@ -192,7 +192,7 @@ theorem sc_tube_of_atom_lt_half_of_inputs
   have hkQ' := hkQ.trans hQQ'
   have hwlow : k * k ≤ c.width μ :=
     (mul_le_mul_of_nonneg_left hkQ' hk.le).trans (hbounds n A t hn1 hA ht4).2.1
-  have hb : |c.secant μ| ≤ μ.1 (pt2 0 1) :=
+  have hb : |c.secant μ| ≤ μ.val (pt2 0 1) :=
     (le_add_of_nonneg_right (div_nonneg hQ'.le hwpos.le)).trans
       (hbounds n A t hn1 hA ht4).2.2.2
   have hwsmall : c.width μ ≤ ε₀ * n := calc

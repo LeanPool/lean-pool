@@ -64,7 +64,7 @@ theorem project_continuationValue_le {v y : ℤ}
   iInf_le_of_le v (iInf_le_of_le p (iInf_le _ hp))
 
 private theorem project_arrival_iInf (y : ℤ) :
-    A y = ⨅ p : (u : ℤ) × OptionsLayerWalk L a c u y, f p.1 + (rc p.2.1 : EReal) := by
+    A y = ⨅ p : (u : ℤ) × OptionsLayerWalk L a c u y, f p.1 + (rc p.2.val : EReal) := by
   rw [iInf_sigma]
   unfold arrivalValue
   congr 1
@@ -73,7 +73,7 @@ private theorem project_arrival_iInf (y : ℤ) :
   exact options_walk_iInf (fun p => f x + (rc p : EReal))
 
 private theorem project_continuation_iInf (y : ℤ) :
-    B y = ⨅ p : (v : ℤ) × OptionsLayerWalk L d b y v, (rc p.2.1 : EReal) + g p.1 := by
+    B y = ⨅ p : (v : ℤ) × OptionsLayerWalk L d b y v, (rc p.2.val : EReal) + g p.1 := by
   rw [iInf_sigma]
   unfold continuationValue
   congr 1
@@ -96,8 +96,8 @@ theorem project_exterior_values_finite (hL : 2 ≤ L) (hac : a < c) (hcb : c < b
       (project_continuationValue_le q hq), ?_⟩⟩
   · have hlower : V ≤ A y + ((rc q + (g v).toReal : ℝ) : EReal) := by
       rw [project_arrival_iInf, options_iInf_add_coe]
-      refine le_iInf fun ⟨u', p'⟩ => (approach_layeredValue_le (p'.1.append q)
-        (p'.2.append hac.le hcb.le hq)).trans_eq ?_
+      refine le_iInf fun ⟨u', p'⟩ => (approach_layeredValue_le (p'.val.append q)
+        (p'.property.append hac.le hcb.le hq)).trans_eq ?_
       rw [pricedCost, reducedCost_append, EReal.coe_add, EReal.coe_add,
         EReal.coe_toReal hgv.1 hgv.2]
       simp only [add_assoc]
@@ -107,8 +107,8 @@ theorem project_exterior_values_finite (hL : 2 ≤ L) (hac : a < c) (hcb : c < b
   · have hlower : V ≤ (continuationValue μ t L b g c ω y) +
         (((f u).toReal + rc p : ℝ) : EReal) := by
       rw [project_continuation_iInf, options_iInf_add_coe]
-      refine le_iInf fun ⟨v', q'⟩ => (approach_layeredValue_le (p.append q'.1)
-        (hp.append hac.le hcb.le q'.2)).trans_eq ?_
+      refine le_iInf fun ⟨v', q'⟩ => (approach_layeredValue_le (p.append q'.val)
+        (hp.append hac.le hcb.le q'.property)).trans_eq ?_
       rw [pricedCost, reducedCost_append, EReal.coe_add, EReal.coe_add,
         EReal.coe_toReal hfu.1 hfu.2]
       ac_rfl
@@ -127,9 +127,9 @@ theorem project_layeredValue_le_priced_middle (hac : a ≤ c) (hcd : c ≤ d) (h
   rw [project_arrival_iInf, project_continuation_iInf, options_iInf_add_coe,
     options_add_iInf_of_ne_bot _ _ _ hb]
   · refine le_iInf fun ⟨u, p⟩ => le_iInf fun ⟨v, s⟩ =>
-      (approach_layeredValue_le (p.1.append (q.append s.1))
-        (IsLayeredWalk.append hac (hcd.trans hdb) p.2 (IsLayeredWalk.append hcd hdb hq
-        s.2))).trans_eq ?_
+      (approach_layeredValue_le (p.val.append (q.append s.val))
+        (IsLayeredWalk.append hac (hcd.trans hdb) p.property (IsLayeredWalk.append hcd hdb hq
+        s.property))).trans_eq ?_
     rw [pricedCost, reducedCost_append, reducedCost_append, EReal.coe_add, EReal.coe_add]
     simp only [add_assoc]
   · rw [← options_iInf_add_coe]

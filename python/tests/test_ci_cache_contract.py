@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import runpy
 import shlex
 import subprocess
 from pathlib import Path
@@ -11,13 +12,15 @@ from pathlib import Path
 import pytest
 import yaml
 
-from lean_pool.ci_cache import ARTIFACT_PREFIX
+from lean_pool.ci_cache import ARTIFACT_PREFIX, cache_family
 from lean_pool.validation_cache import GLOBAL_INPUTS
 from lean_pool.workflow_disk import COMPRESSION_SCRIPT
 
 WORKFLOWS = Path(__file__).resolve().parents[2] / ".github/workflows"
 ACTIONS = WORKFLOWS.parent / "actions"
 RESTORE_POOL = "./.github/actions/restore-pool-build"
+# The largest depth Git knows, which it reads as no limit.
+ALL_HISTORY = 2147483647
 
 
 DEPENDENCY_PIN = (
@@ -395,23 +398,36 @@ def test_gate_passes_only_when_the_planned_jobs_do(mode: str, jobs: list[str]) -
             assert not passes(**{name: result}), (name, result)
 
 
-def test_main_rebuilds_passes_whenever_a_checker_input_changes() -> None:
-    """A merge that changes only a checker input must still run CI on main.
+def test_main_runs_whenever_something_its_lean_jobs_read_changes() -> None:
+    """A merge that changes a checker, an action or a module must run CI on main.
 
-    Otherwise main's saved passes go stale and the next small PR validates the
-    whole pool in one job.
+    Otherwise main's saved passes go stale, and a fault in a step that only main
+    takes, such as saving the pool build, stays hidden.
     """
     workflow = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())
     patterns = workflow.get("on", workflow.get(True))["push"]["paths"]
 
     def covered(name: str) -> bool:
+        folder = name.rpartition("/")[0]
         return any(
             name == pattern
             or (pattern.endswith("/**") and name.startswith(pattern[:-2]))
+            or (pattern == f"{folder}/*.py" and name.endswith(".py"))
             for pattern in patterns
         )
 
-    assert [name for name in GLOBAL_INPUTS if not covered(name)] == []
+    root = WORKFLOWS.parents[1]
+    planner = runpy.run_path(str(root / "scripts/ci/plan-build-shards.py"))
+    modules = [
+        name
+        for name in planner["lean_job_python"]()
+        if name.startswith("python/lean_pool/") and (root / name).is_file()
+    ]
+    actions = [str(path.relative_to(root)) for path in ACTIONS.rglob("*.*")]
+    assert "python/lean_pool/slim_setup.py" in modules
+    assert ".github/actions/restore-pool-build/fetch.py" in actions
+    inputs = [*GLOBAL_INPUTS, *modules, *actions]
+    assert [name for name in inputs if not covered(name)] == []
 
 
 def test_shards_validate_their_projects_and_assembly_decides() -> None:
@@ -632,6 +648,60 @@ def test_minimal_verifier_pr_has_an_explicit_project_build_producer(scope_reposi
     assert "--baseline 214" in steps["Verify minimal files"]["run"]
 
 
+def test_shards_build_the_modules_that_the_plan_lists() -> None:
+    """The plan alone knows a divided project's parts, and hands them over."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}
+    names = list(plan)
+    assert "$RUNNER_TEMP/shard-modules" in plan["Plan the build"]["run"]
+    handed = plan["Hand the shards their modules"]
+    assert handed["if"] == "steps.plan.outputs.mode == 'sharded'"
+    assert handed["with"]["if-no-files-found"] == "error"
+    assert names.index("Plan the build") < names.index("Hand the shards their modules")
+    # Dividing needs the imports: in every cold build, and in a dispatched run,
+    # which builds the whole pool because it has no diff.
+    parser = plan["Install the pinned Lean import parser"]
+    assert "cache-matched-key == ''" in parser["if"]
+    assert "github.event_name == 'workflow_dispatch'" in parser["if"]
+    assert names.index("Check for a warm build cache") < names.index(
+        "Install the pinned Lean import parser"
+    )
+
+    shard = {step.get("name"): step for step in jobs["shard"]["steps"]}
+    taken = shard["Download this run's module lists"]
+    assert taken["with"]["name"] == handed["with"]["name"]
+    assert "continue-on-error" not in taken
+    # The assembling job merges `ci-oleans-*` and `ci-validation-*` only.
+    assert not handed["with"]["name"].startswith(("ci-oleans-", "ci-validation-"))
+    validation = shard["Lint and audit this shard's projects"]
+    assert "matrix.projects != ''" in validation["if"]
+    assert validation["env"]["PROJECTS"] == "${{ matrix.projects }}"
+
+
+def test_main_saves_the_build_times_that_the_plan_reads() -> None:
+    """Every job that can build main's pool saves its times, and only for main."""
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    plan = {step.get("name"): step for step in jobs["plan"]["steps"]}
+    restored = plan["Restore build times"]
+    prefix = restored["with"]["restore-keys"].strip()
+    assert restored["continue-on-error"] is True
+    # Cache maintenance keeps only the newest of a family it knows.
+    assert cache_family(prefix + "1-1") == prefix
+    for job in ("build", "finalize"):
+        steps = {step.get("name"): step for step in jobs[job]["steps"]}
+        names = list(steps)
+        for name in ("Collect build times", "Save build times"):
+            assert "github.ref == 'refs/heads/main'" in steps[name]["if"]
+            assert steps[name]["continue-on-error"] is True
+        saved = steps["Save build times"]["with"]
+        assert saved["path"] == restored["with"]["path"]
+        assert saved["key"].startswith(prefix)
+        # The run id makes each key new; a cache is never overwritten.
+        assert "github.run_id" in saved["key"]
+        assert names.index("Collect build times") < names.index("Save pool build")
+    assert "Save build times" not in {s.get("name") for s in jobs["shard"]["steps"]}
+
+
 def test_assembly_restores_projects_once_and_main_owns_full_cache():
     """Shards and assembly recover PR outputs before fresh shard files are applied."""
     jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
@@ -641,9 +711,15 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
     assert shard.index(
         "Reuse compiled files from this PR's successful runs"
     ) < shard.index("Build this shard's projects")
-    assert not any(
-        "lean_pool.queue_build" in step.get("run", "")
-        for step in jobs["shard"]["steps"]
+    # The queue drops a group after 360 minutes, less than a cold pool needs, so
+    # its shards take over what the queued PRs' green runs compiled.
+    queued = jobs["shard"]["steps"][shard.index("Reuse successful queued PR builds")]
+    assert "lean_pool.queue_build" in queued["run"]
+    assert "--receipts" not in queued["run"]
+    assert "github.event_name == 'merge_group'" in queued["if"]
+    assert queued["continue-on-error"] is True
+    assert shard.index("Reuse successful queued PR builds") < shard.index(
+        "Build this shard's projects"
     )
     steps = jobs["finalize"]["steps"]
     names = [step.get("name") for step in steps]
@@ -659,6 +735,87 @@ def test_assembly_restores_projects_once_and_main_owns_full_cache():
                 key = step["with"]["key"]
                 if key.startswith(("LeanPoolBuild-", "LeanDependencies-")):
                     assert "github.ref == 'refs/heads/main'" in step["if"]
+
+
+@pytest.mark.parametrize(
+    ("workflow", "checkouts"),
+    [
+        ("content-pr-guard.yml", 1),
+        ("docs.yml", 1),
+        ("exposition-verify.yml", 1),
+        ("lean_action_ci.yml", 6),
+        ("python_ci.yml", 1),
+    ],
+)
+def test_checks_fetch_the_history_of_their_own_commit_only(
+    workflow: str, checkouts: int
+) -> None:
+    """Depth 0 fetches over a thousand branches, which takes twice as long."""
+    jobs = yaml.safe_load((WORKFLOWS / workflow).read_text())["jobs"]
+    depths = [
+        step["with"]["fetch-depth"]
+        for job in jobs.values()
+        for step in job.get("steps", [])
+        if "fetch-depth" in step.get("with", {})
+    ]
+    assert depths == [ALL_HISTORY] * checkouts
+
+
+def test_that_history_is_complete_and_leads_back_to_main(tmp_path: Path) -> None:
+    """The depth cuts nothing off, and a queue group still finds where main is."""
+    origin, clone = tmp_path / "origin", tmp_path / "clone"
+
+    def git(root: Path, *arguments: str) -> str:
+        identity = ("-c", "user.name=T", "-c", "user.email=t@example.com")
+        command = ["git", *identity, *arguments]
+        return subprocess.check_output(command, cwd=root, text=True).strip()
+
+    def commit(name: str) -> str:
+        git(origin, "commit", "--quiet", "--allow-empty", "-m", name)
+        return git(origin, "rev-parse", "HEAD")
+
+    for root in (origin, clone):
+        root.mkdir()
+        git(root, "init", "--quiet", "--initial-branch=main")
+    git(origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+    first, main = commit("first"), commit("second")
+    git(origin, "checkout", "--quiet", "-b", "unrelated")
+    unrelated = commit("unrelated")
+    git(origin, "checkout", "--quiet", "-b", "queue", "main")
+    ahead, group = commit("group ahead"), commit("group")
+    git(origin, "checkout", "--quiet", "main")
+    git(clone, "remote", "add", "origin", f"file://{origin}")
+    git(
+        clone,
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        f"--depth={ALL_HISTORY}",
+        "origin",
+        group,
+    )
+    git(clone, "checkout", "--quiet", "--detach", group)
+    assert git(clone, "rev-parse", "--is-shallow-repository") == "false"
+    known = git(clone, "rev-list", "--all", "HEAD").splitlines()
+    assert known == [group, ahead, main, first]
+    assert unrelated not in known
+
+    jobs = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"]
+    checkers = {step.get("id"): step for step in jobs["plan"]["steps"]}["checkers"]
+    script = checkers["run"].split('echo "revision=$revision" >> "$GITHUB_OUTPUT"')[1]
+    output = tmp_path / "output"
+    subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", script],
+        cwd=clone,
+        env={
+            "PATH": os.environ["PATH"],
+            "BASE_SHA": ahead,
+            "GITHUB_EVENT_NAME": "merge_group",
+            "GITHUB_OUTPUT": str(output),
+        },
+        check=True,
+    )
+    assert output.read_text() == f"receipts_base={main}\n"
 
 
 def test_queue_groups_hand_their_projects_from_pull_request_to_main() -> None:
@@ -802,6 +959,8 @@ def scope_repository(tmp_path: Path) -> tuple[Path, str]:
         ("docs.yml", "LeanPool/projects/example.yaml", False),
         ("docs.yml", "README.md", False),
         ("docs.yml", "docbuild/lakefile.toml", True),
+        ("docs.yml", "python/lean_pool/documentation_search.py", True),
+        ("docs.yml", "python/lean_pool/documents.py", False),
         ("docs.yml", "docbuild/名前.lean", True),
         ("docs.yml", "docbuild/line\nbreak.lean", True),
         ("docs.yml", "lean-toolchain", True),
@@ -1368,3 +1527,55 @@ def test_pool_cache_check_asks_again_before_reporting_a_missing_cache(
     assert result.returncode == status, result.stderr
     assert (tmp_path / "requests").read_text().strip() == str(requests)
     assert ("was not saved" in result.stdout) == (status == 1)
+
+
+@pytest.mark.parametrize(
+    ("job", "build"),
+    [
+        ("build", "Build project"),
+        ("shard", "Build this shard's projects"),
+        ("finalize", "Build project"),
+    ],
+)
+def test_cold_jobs_fetch_tau_ceti_before_they_build(job: str, build: str) -> None:
+    """Mathlib's cache lacks Tau Ceti, which would otherwise be compiled per job."""
+    steps = yaml.safe_load((WORKFLOWS / "lean_action_ci.yml").read_text())["jobs"][job][
+        "steps"
+    ]
+    names = [step.get("name") for step in steps]
+    fetch = names.index("Fetch Tau Ceti's build")
+    assert steps[fetch]["uses"] == "./.github/actions/fetch-tau-ceti"
+    assert names.index("Install Mathlib cache") < fetch < names.index(build)
+
+
+@pytest.mark.parametrize("published", [True, False])
+def test_tau_ceti_fetch_configures_lake_only_when_a_build_is_published(
+    tmp_path: Path, published: bool
+) -> None:
+    """A pin without a published build is compiled, and the step still passes."""
+    action = yaml.safe_load((ACTIONS / "fetch-tau-ceti/action.yml").read_text())
+    (step,) = action["runs"]["steps"]
+    lake = tmp_path / ".elan/bin/lake"
+    lake.parent.mkdir(parents=True)
+    status = 0 if published else 1
+    lake.write_text(
+        '#!/bin/sh\necho "$LAKE_CACHE_DIR $*" > "$HOME/call"\n' + f"exit {status}\n"
+    )
+    lake.chmod(0o755)
+    settings = tmp_path / "github-env"
+    settings.touch()
+    subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        env={
+            "PATH": os.environ["PATH"],
+            "HOME": str(tmp_path),
+            "RUNNER_TEMP": "/runner-temp",
+            "GITHUB_ENV": str(settings),
+        },
+        check=True,
+    )
+    cache = "/runner-temp/lake-artifact-cache"
+    call = (tmp_path / "call").read_text().strip()
+    assert call == f"{cache} cache get --package=TauCeti --mappings-only"
+    expected = [f"LAKE_CACHE_DIR={cache}", "LAKE_RESTORE_ARTIFACTS=true"]
+    assert settings.read_text().splitlines() == (expected if published else [])

@@ -470,7 +470,7 @@ theorem exists_cycle_of_even {E : Finset (Sym2 V)} (hne : E.Nonempty)
   obtain ⟨e₀, he₀⟩ := hne
   obtain ⟨a, b, hab, rfl⟩ : ∃ a b, a ≠ b ∧ e₀ = s(a, b) := by
     induction e₀ with
-    | h a b =>
+    | mk a b =>
       refine ⟨a, b, ?_, rfl⟩
       intro h
       exact hdiag _ he₀ (by simp [h])
@@ -531,7 +531,7 @@ theorem exists_cycle_of_even {E : Finset (Sym2 V)} (hne : E.Nonempty)
       intro e he
       obtain ⟨heE, hv₀⟩ := Finset.mem_filter.1 he
       induction e with
-      | h x y =>
+      | mk x y =>
         have hxy : x ≠ y := fun h => hdiag _ heE (by simp [h])
         rcases Sym2.mem_iff.1 hv₀ with rfl | rfl
         · exact ⟨y, fun h => hxy h.symm, rfl⟩

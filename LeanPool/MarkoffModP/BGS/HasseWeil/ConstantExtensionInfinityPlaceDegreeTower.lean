@@ -148,7 +148,7 @@ theorem exactConstantExtensionPresentedInfinityPlace_degree_baseChange
       Module.finrank C S *
         finiteExtensionPlaceDegree S (ExactConstantExtension C N S)
           (.inr (exactConstantExtensionUpstairsInfinityPlace
-            C S N hExact q.1 q.2)) := by
+            C S N hExact q.val q.property)) := by
   let : DecidableEq C := infinityBridgeDecidableEqConstants C
   let : DecidableEq (RatFunc C) :=
     infinityBridgeDecidableEqRatFuncConstants C
@@ -183,16 +183,16 @@ theorem exactConstantExtensionPresentedInfinityPlace_degree_baseChange
       (ExactConstantExtension C N S) :=
     isSeparable_over_extendedRatFunc C S N hExact
   let : Fintype S := Fintype.ofFinite S
-  let : Finite q.1.asIdeal.ResidueField :=
+  let : Finite q.val.asIdeal.ResidueField :=
     exactConstantExtensionInfinityTensorResidueField_finite
-      C S N hExact q.1 q.2
-  let : q.1.asIdeal.IsMaximal :=
+      C S N hExact q.val q.property
+  let : q.val.asIdeal.IsMaximal :=
     exactConstantExtensionInfinityTensorIdeal_isMaximal
-      C S N hExact q.1 q.2
+      C S N hExact q.val q.property
   let QC := exactConstantExtensionPresentedInfinityPlaceEquiv
     C S N hExact q
   let QS := exactConstantExtensionUpstairsInfinityPlace
-    C S N hExact q.1 q.2
+    C S N hExact q.val q.property
   let BC := RatFuncInfinityIntegralClosure C
     (ExactConstantExtension C N S)
   let BS := RatFuncInfinityIntegralClosure S
@@ -203,36 +203,36 @@ theorem exactConstantExtensionPresentedInfinityPlace_degree_baseChange
   let : Algebra S BS :=
     onePointInfinityClosureConstantAlgebra S
       (ExactConstantExtension C N S)
-  let : Algebra C QC.1.ResidueField := by infer_instance
-  let : Algebra S QS.1.ResidueField := by infer_instance
+  let : Algebra C QC.val.ResidueField := by infer_instance
+  let : Algebra S QS.val.ResidueField := by infer_instance
   let eC := exactConstantExtensionPresentedInfinityResidueFieldRingEquiv
     C S N hExact q
-  let : Finite QC.1.ResidueField :=
+  let : Finite QC.val.ResidueField :=
     Finite.of_injective eC.symm eC.symm.injective
-  let : Finite QS.1.ResidueField :=
+  let : Finite QS.val.ResidueField :=
     exactConstantExtensionUpstairsInfinityResidueField_finite
-      C S N hExact q.1 q.2
-  have hC : Module.finrank C q.1.asIdeal.ResidueField =
-      Module.finrank C QC.1.ResidueField :=
-    finrank_eq_of_finite_ringEquiv C q.1.asIdeal.ResidueField
-      QC.1.ResidueField eC
-  have hS : Module.finrank S q.1.asIdeal.ResidueField =
-      Module.finrank S QS.1.ResidueField :=
-    finrank_eq_of_finite_ringEquiv S q.1.asIdeal.ResidueField
-      QS.1.ResidueField
+      C S N hExact q.val q.property
+  have hC : Module.finrank C q.val.asIdeal.ResidueField =
+      Module.finrank C QC.val.ResidueField :=
+    finrank_eq_of_finite_ringEquiv C q.val.asIdeal.ResidueField
+      QC.val.ResidueField eC
+  have hS : Module.finrank S q.val.asIdeal.ResidueField =
+      Module.finrank S QS.val.ResidueField :=
+    finrank_eq_of_finite_ringEquiv S q.val.asIdeal.ResidueField
+      QS.val.ResidueField
       (exactConstantExtensionUpstairsResidueFieldRingEquiv
-        C S N hExact q.1 q.2)
+        C S N hExact q.val q.property)
   rw [finiteExtensionInfinityPlace_degree_eq_finrank_residueField C
       (ExactConstantExtension C N S) QC,
     finiteExtensionInfinityPlace_degree_eq_finrank_residueField S
       (ExactConstantExtension C N S) QS]
   calc
-    Module.finrank C QC.1.ResidueField =
-        Module.finrank C q.1.asIdeal.ResidueField := hC.symm
+    Module.finrank C QC.val.ResidueField =
+        Module.finrank C q.val.asIdeal.ResidueField := hC.symm
     _ = Module.finrank C S *
-        Module.finrank S q.1.asIdeal.ResidueField :=
-      (Module.finrank_mul_finrank C S q.1.asIdeal.ResidueField).symm
-    _ = Module.finrank C S * Module.finrank S QS.1.ResidueField := by
+        Module.finrank S q.val.asIdeal.ResidueField :=
+      (Module.finrank_mul_finrank C S q.val.asIdeal.ResidueField).symm
+    _ = Module.finrank C S * Module.finrank S QS.val.ResidueField := by
       rw [hS]
 
 omit [DecidableEq C] [DecidableEq S] [DecidableEq (RatFunc C)] [DecidableEq (RatFunc S)] in
@@ -268,7 +268,7 @@ theorem exactConstantExtensionPresentedInfinityPlace_relativeInertiaDeg_eq_div_g
         Nat.gcd (Module.finrank C S)
           (finiteExtensionPlaceDegree C N
             (.inr (exactConstantExtensionDownstairsInfinityPlace
-              C S N q.1 q.2))) := by
+              C S N q.val q.property))) := by
   let : DecidableEq C := infinityBridgeDecidableEqConstants C
   let : DecidableEq (RatFunc C) :=
     infinityBridgeDecidableEqRatFuncConstants C
@@ -310,11 +310,11 @@ theorem exactConstantExtensionPresentedInfinityPlace_relativeInertiaDeg_eq_div_g
       (ExactConstantExtension C N S) :=
     exactConstantExtensionBaseTower C (RatFunc C) N S
   let P := exactConstantExtensionDownstairsInfinityPlace
-    C S N q.1 q.2
+    C S N q.val q.property
   let Q := exactConstantExtensionPresentedInfinityPlaceEquiv
     C S N hExact q
   let QS := exactConstantExtensionUpstairsInfinityPlace
-    C S N hExact q.1 q.2
+    C S N hExact q.val q.property
   let r := Module.finrank C S
   let d := finiteExtensionPlaceDegree C N (.inr P)
   have hUnder : infinityPlaceUnder C N (ExactConstantExtension C N S) Q = P :=
@@ -324,7 +324,7 @@ theorem exactConstantExtensionPresentedInfinityPlace_relativeInertiaDeg_eq_div_g
       (ExactConstantExtension C N S) (.inr QS) =
         d / Nat.gcd r d := by
     exact exactConstantExtensionInfinityPlace_degree_eq_div_gcd
-      C S N hExact q.1 q.2
+      C S N hExact q.val q.property
   have hTop : finiteExtensionPlaceDegree C
       (ExactConstantExtension C N S) (.inr Q) =
         r * (d / Nat.gcd r d) := by
@@ -377,11 +377,11 @@ theorem exactConstantExtensionInfinityPlace_fiber_card_eq_gcd
     Fintype.card (InfinityPlaceUnderFiber C N
         (ExactConstantExtension C N S)
         (exactConstantExtensionDownstairsInfinityPlace
-          C S N q.1 q.2)) =
+          C S N q.val q.property)) =
       Nat.gcd (Module.finrank C S)
         (finiteExtensionPlaceDegree C N
           (.inr (exactConstantExtensionDownstairsInfinityPlace
-            C S N q.1 q.2))) := by
+            C S N q.val q.property))) := by
   let : Fintype C := Fintype.ofFinite C
   let : DecidableEq C := infinityBridgeDecidableEqConstants C
   let : DecidableEq (RatFunc C) :=
@@ -414,7 +414,7 @@ theorem exactConstantExtensionInfinityPlace_fiber_card_eq_gcd
   let : IsGalois N (ExactConstantExtension C N S) :=
     exactConstantExtension_isGalois C N N S hExact
   let P := exactConstantExtensionDownstairsInfinityPlace
-    C S N q.1 q.2
+    C S N q.val q.property
   let Q := exactConstantExtensionPresentedInfinityPlaceEquiv
     C S N hExact q
   let r := Module.finrank C S
@@ -476,7 +476,7 @@ noncomputable def exactConstantExtensionPresentedInfinityPlaceFiberEquiv :
     (P : FiniteExtensionInfinityPlace C N) →
     {q : ExactConstantExtensionPresentedInfinityPlace C S N //
       exactConstantExtensionDownstairsInfinityPlace
-        C S N q.1 q.2 = P} ≃
+        C S N q.val q.property = P} ≃
       InfinityPlaceUnderFiber C N (ExactConstantExtension C N S) P := by
   letI : DecidableEq C := infinityBridgeDecidableEqConstants C
   letI : DecidableEq (RatFunc C) :=
@@ -511,23 +511,23 @@ noncomputable def exactConstantExtensionPresentedInfinityPlaceFiberEquiv :
     C S N hExact
   exact
     { toFun := fun q =>
-        ⟨e q.1, by
+        ⟨e q.val, by
           rw [exactConstantExtensionPresentedInfinityPlaceEquiv_under]
-          exact q.2⟩
+          exact q.property⟩
       invFun := fun Q =>
-        ⟨e.symm Q.1, by
+        ⟨e.symm Q.val, by
           have hUnder :=
             exactConstantExtensionPresentedInfinityPlaceEquiv_under
-              C S N hExact (e.symm Q.1)
-          have he : e (e.symm Q.1) = Q.1 := e.apply_symm_apply Q.1
+              C S N hExact (e.symm Q.val)
+          have he : e (e.symm Q.val) = Q.val := e.apply_symm_apply Q.val
           rw [he] at hUnder
-          exact hUnder.symm.trans Q.2⟩
+          exact hUnder.symm.trans Q.property⟩
       left_inv := fun q => by
         apply Subtype.ext
-        exact e.symm_apply_apply q.1
+        exact e.symm_apply_apply q.val
       right_inv := fun Q => by
         apply Subtype.ext
-        exact e.apply_symm_apply Q.1 }
+        exact e.apply_symm_apply Q.val }
 
 include hExact
 
@@ -547,13 +547,13 @@ theorem exactConstantExtensionPresentedInfinityPlaceFiber_natCard_eq_gcd
       infinityBridgeDecidableEqRatFuncConstants S
     Nat.card {q' : ExactConstantExtensionPresentedInfinityPlace C S N //
       exactConstantExtensionDownstairsInfinityPlace
-          C S N q'.1 q'.2 =
+          C S N q'.val q'.property =
         exactConstantExtensionDownstairsInfinityPlace
-          C S N q.1 q.2} =
+          C S N q.val q.property} =
       Nat.gcd (Module.finrank C S)
         (finiteExtensionPlaceDegree C N
           (.inr (exactConstantExtensionDownstairsInfinityPlace
-            C S N q.1 q.2))) := by
+            C S N q.val q.property))) := by
   let : Fintype C := Fintype.ofFinite C
   let : DecidableEq C := infinityBridgeDecidableEqConstants C
   let : DecidableEq (RatFunc C) :=
@@ -586,10 +586,10 @@ theorem exactConstantExtensionPresentedInfinityPlaceFiber_natCard_eq_gcd
   let : IsGalois N (ExactConstantExtension C N S) :=
     exactConstantExtension_isGalois C N N S hExact
   let P := exactConstantExtensionDownstairsInfinityPlace
-    C S N q.1 q.2
+    C S N q.val q.property
   calc
     Nat.card {q' : ExactConstantExtensionPresentedInfinityPlace C S N //
-      exactConstantExtensionDownstairsInfinityPlace C S N q'.1 q'.2 = P} =
+      exactConstantExtensionDownstairsInfinityPlace C S N q'.val q'.property = P} =
         Nat.card (InfinityPlaceUnderFiber C N
           (ExactConstantExtension C N S) P) :=
       Nat.card_congr

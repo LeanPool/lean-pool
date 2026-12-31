@@ -52,7 +52,7 @@ theorem native_window_initial_law (G : PairGraph) {α κ T u : ℝ}
     AEMeasurable.map_map_of_aemeasurable hRead.aemeasurable R.state_initial.aemeasurable]
   apply Measure.map_congr
   filter_upwards [R.stateSegment_ae_extend hHp] with w hw
-  have he := hw 0 t.2
+  have he := hw 0 t.property
   have hzero : (0 : ℝ) ∈ Icc 0 (H : ℝ) := ⟨le_rfl,hHp.le⟩
   simp only [extendPath, projIcc_of_mem hHp.le hzero] at he
   change initialBright (R.stateSegment H w t) = initialBright (R.state 0 w)

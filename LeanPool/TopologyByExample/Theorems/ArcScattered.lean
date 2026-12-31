@@ -42,7 +42,7 @@ theorem discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace
     LocallyArcConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
   let := hV
   let : ScatteredSpace V :=
-    ScatteredSpace.of_injective Subtype.val_injective continuous_subtype_val
+    ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
   let := subsingleton_of_arcConnectedSpace_of_scatteredSpace (X := V)
   have he : V = {x} := by
     ext y

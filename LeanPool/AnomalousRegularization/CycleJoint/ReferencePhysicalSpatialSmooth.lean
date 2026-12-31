@@ -464,7 +464,7 @@ theorem positive_reference_constituentPhysical_jet_assembly (F : ChartedFamily �
       have hh := mul_le_mul_of_nonneg_left (hjet p hout y) (F.weight_nonneg p t)
       convert hh using 1; ring
     · rw [hz p hout, iteratedFDeriv_fun_zero, F.weight_zero p t hout]
-      simp only [Pi.zero_apply, norm_zero, mul_zero, zero_mul, le_refl]
+      simp only [norm_zero, mul_zero, zero_mul, le_refl]
 
 end AVRegularity.CycleJointProofs
 end
@@ -959,7 +959,7 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 /-- Each weighted coupling term consumes its coefficient budget and a finite full-lift reserve. -/
 theorem planeCoupledFluxTerm_weighted_factorialEnergy_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -967,18 +967,18 @@ theorem planeCoupledFluxTerm_weighted_factorialEnergy_le (ρ : ℝ) (hρ : 0 < �
     (q : Vec 2 → ℝ) (hq : Continuous q)
     (hD : JetMemL2On Set.univ (fun β x => q x • w.toFunction.jet β x))
     (hT : JetMemL2On Set.univ (fun β x => q x •
-      (planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+      (planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
         (admissibleOrders_reserve K D i i' d).2 w).toFunction.jet β x)) :
     storedChartFactorialEnergy ρ (fun x => q x ^ 2)
         (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC w) ≤
       (ENNReal.ofReal ((coefficientSeminorm ρ (K i) a b A).toReal ^ 2) *
-        ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.1 - 1)) ^ 2)) *
+        ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.val - 1)) ^ 2)) *
         storedChartFactorialEnergy ρ (fun x => q x ^ 2) w := by
   have hc := planeMultiplyIntervalCoefficient_weighted_factorialEnergy_le
     ρ hρ (K i) a b A hA t ht hC
-    (planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 w) q hT
-  have hd := planePositiveDerivativeTensor_weighted_factorialEnergy_le ρ hρ (d.1 - 1)
+  have hd := planePositiveDerivativeTensor_weighted_factorialEnergy_le ρ hρ (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1
     (admissibleOrders_reserve K D i i' d).2 w q hq hD
   have hh := mul_le_mul
@@ -991,7 +991,7 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 theorem planeCoupledFluxTerm_weighted_factorialEnergy_le_of_finite (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ)
   (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -1001,13 +1001,13 @@ theorem planeCoupledFluxTerm_weighted_factorialEnergy_le_of_finite (ρ : ℝ) (h
     storedChartFactorialEnergy ρ (fun x => q x ^ 2)
         (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC w) ≤
       (ENNReal.ofReal ((coefficientSeminorm ρ (K i) a b A).toReal ^ 2) *
-        ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.1 - 1)) ^ 2)) *
+        ENNReal.ofReal ((derivativeReserveFactor ρ (K i) (d.val - 1)) ^ 2)) *
         storedChartFactorialEnergy ρ (fun x => q x ^ 2) w := by
   have hD := weighted_raw_jets_memL2On_of_stored_energy ρ hρ q hq w he
-  let T := planePositiveDerivativeTensor (d.1 - 1)
+  let T := planePositiveDerivativeTensor (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1
     (admissibleOrders_reserve K D i i' d).2 w
-  have hb := planePositiveDerivativeTensor_weighted_factorialEnergy_le ρ hρ (d.1 - 1)
+  have hb := planePositiveDerivativeTensor_weighted_factorialEnergy_le ρ hρ (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1
     (admissibleOrders_reserve K D i i' d).2 w q hq hD
   have hTe : storedChartFactorialEnergy ρ (fun x => q x ^ 2) T ≠ ⊤ :=
@@ -1080,7 +1080,7 @@ theorem reference_edgeCoefficient_spatial_smooth
       (edgeCoefficient (referenceChartedFamily F hφ s) ν e E actual K v u d t) := by
   unfold edgeCoefficient physicalCoefficient
   exact ContDiff.sum (fun γ _ =>
-    reference_constituentPhysical_spatial_smooth F hc ν e E hE n hs actual v u γ d.1 s t ht)
+    reference_constituentPhysical_spatial_smooth F hc ν e E hE n hs actual v u γ d.val s t ht)
 
 end AVRegularity.CycleJointProofs
 end

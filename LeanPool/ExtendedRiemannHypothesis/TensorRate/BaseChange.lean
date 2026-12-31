@@ -109,9 +109,9 @@ lemma scaled_lone [Subsingleton S] (p : Obj K S → ℝ) :
   · exact g x
   rw [g]
   by_cases z : x = 0
-  · simp [z,φ.2.zero]
+  · simp [z,φ.property.zero]
   rw [show φ x = φ 1 from le_antisymm (φ.res (res_lone one_ne_zero x)) (φ.res (res_lone z 1)),
-    φ.2.one,Real.logb_one,mul_zero]
+    φ.property.one,Real.logb_one,mul_zero]
 
 open scoped Classical in
 lemma Scaled.base (σ : K →+* F) {p : Obj F S → ℝ} (h : Scaled p) :
@@ -143,7 +143,7 @@ lemma Rates.big (p : Rates K S) :
       (_ : Infinite E) (q : Price E S),
       PriceLift σ (p : Obj K S → ℝ) q := by
   obtain ⟨E,_,σ,nf,ie⟩ := exists_big K
-  exact ⟨E,_,σ,nf,ie,p.2.lift σ nf⟩
+  exact ⟨E,_,σ,nf,ie,p.property.lift σ nf⟩
 
 open scoped Classical in
 lemma IsRates.base (σ : K →+* F) {p : Obj F S → ℝ} (h : IsRates p) :
@@ -186,9 +186,9 @@ lemma finite_rates [Finite S] (p : Obj K S → ℝ) :
 open scoped Classical in
 theorem priceCorrespondence : PriceCorrespondence where
   rates := Full.rates
-  price h p := price_id (p.2.lift _ h)
-  lift σ h p := p.2.lift σ h
-  base σ p := p.2.base σ
+  price h p := price_id (p.property.lift _ h)
+  lift σ h p := p.property.lift σ h
+  base σ p := p.property.base σ
   pull := Rates.is_pull
   direct p L t g := Full.direct p L t g
 
@@ -232,7 +232,7 @@ lemma width_homeo {w : ℝ} (hw : 0 < w) :
     intro x
     by_cases z : x = 0
     · have hzero (φ : Point K S) : φ.atWidth w 0 = 0 := by
-        rw [Point.atWidth, φ.2.zero, Real.logb_zero, mul_zero]
+        rw [Point.atWidth, φ.property.zero, Real.logb_zero, mul_zero]
       simpa only [z, hzero] using (continuous_const : Continuous fun _ : Point K S => (0 : ℝ))
     exact continuous_const.mul (((Point.continuous_eval x).log
       (fun φ => (φ.pos z).ne')).div_const _)
@@ -242,7 +242,7 @@ lemma width_homeo {w : ℝ} (hw : 0 < w) :
       apply Subtype.ext
       funext x
       by_cases z : x = 0
-      · rw [z,φ.2.zero,ψ.2.zero]
+      · rw [z,φ.property.zero,ψ.property.zero]
       have h : φ.atWidth w x = ψ.atWidth w x :=
         congrArg (fun p => p.val x) e
       have logeq := (div_left_inj₀ (Real.log_pos (by norm_num : (1:ℝ)<2)).ne').mp

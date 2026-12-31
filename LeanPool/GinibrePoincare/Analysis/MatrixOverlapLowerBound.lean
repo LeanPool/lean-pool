@@ -77,8 +77,7 @@ theorem matrixHSNormSq_ge_eigenbasis {n : ℕ}
   have hmat : LinearMap.toMatrix s.toBasis s.toBasis f = A := by
     ext i j
     simp [LinearMap.toMatrix_apply, s, f, e, EuclideanSpace.basisFun_apply,
-      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr,
-      Matrix.toLin'_apply]
+      OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
   have hA : A = Q * T * Qᴴ := hmat ▸ he
   rw [hA, matrixHSNormSq_unitary_conjugation n T Q hQ, matrixHSNormSq_eq_sum]
   apply Finset.sum_le_sum

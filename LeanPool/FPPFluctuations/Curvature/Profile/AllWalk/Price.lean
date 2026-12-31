@@ -75,7 +75,7 @@ theorem allWalk_reducedNorm_bounds (μ : PtNorm 1) {m t c p U D : ℝ} (hm : 0 <
     let q := scaleR μ m t
     let d := regTransverse t x y
     m / 2 ≤ n → n ≤ 6 * m → |d| / n ≤ U →
-    let R := μ.1 (point y - point x) - regLinear μ t (deriv (slopeCost μ) t) x y
+    let R := μ.val (point y - point x) - regLinear μ t (deriv (slopeCost μ) t) x y
     0 ≤ R ∧ (D / 2 * q ^ 2 ≤ |d| → c ^ 2 / 24 * D * q ≤ R) := by
   intro n q d hn₀ hn₁ hu R
   have hn : 0 < n := by linarith

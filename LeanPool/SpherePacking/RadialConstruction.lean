@@ -1156,12 +1156,8 @@ private theorem horizontalStrip_norm_extension_majorization
       w.im ∈ Ioo a b → N w = ‖f w‖)
     (hbottom : ∀ w : ℂ, w.im = a → N w ≤ C)
     (htop : ∀ w : ℂ, w.im = b → N w ≤ C)
-    (hgrowth :
-      ∃ c < Real.pi / (b - a), ∃ B : ℝ,
-        Asymptotics.IsBigO
-          (Filter.comap (fun w : ℂ => |w.re|)
-              Filter.atTop ⊓
-            Filter.principal
+    (hgrowth : ∃ c < Real.pi / (b - a), ∃ B : ℝ, Asymptotics.IsBigO
+          (Filter.comap (fun w : ℂ => |w.re|) Filter.atTop ⊓ Filter.principal
               (Complex.im ⁻¹' Ioo a b))
           f
           (fun w : ℂ =>
@@ -1183,10 +1179,7 @@ private theorem horizontalStrip_norm_extension_majorization
   have hπr : 0 < Real.pi / 2 / r :=
     div_pos Real.pi_div_two_pos hr
   rcases hgrowth with ⟨c, hc, B, hO⟩
-  obtain ⟨q, ⟨hcq, hq⟩, hqr⟩ :
-      ∃ q : ℝ,
-        (c < q ∧ 0 < q) ∧
-          q < Real.pi / 2 / r := by
+  obtain ⟨q, ⟨hcq, hq⟩, hqr⟩ : ∃ q : ℝ, (c < q ∧ 0 < q) ∧ q < Real.pi / 2 / r := by
     simpa only [max_lt_iff] using!
       exists_between (max_lt hc hπr)
   have hqr' : q * r < Real.pi / 2 :=
@@ -1213,18 +1206,10 @@ private theorem horizontalStrip_norm_extension_majorization
   filter_upwards [self_mem_nhdsWithin]
     with ε hε
   change ε < 0 at hε
-  obtain ⟨δ, hδ, hδbound⟩ :
-      ∃ δ : ℝ,
-        δ < 0 ∧
-          ∀ ⦃w : ℂ⦄,
-            w.im ∈ Icc (m - r) (m + r) →
-              ‖damp ε w‖ ≤
+  obtain ⟨δ, hδ, hδbound⟩ : ∃ δ : ℝ, δ < 0 ∧ ∀ ⦃w : ℂ⦄, w.im ∈ Icc (m - r) (m + r) → ‖damp ε w‖ ≤
                 Real.exp
                   (δ * Real.exp (q * |w.re|)) := by
-    refine ⟨ε * Real.cos (q * r),
-      mul_neg_of_neg_of_pos hε
-        (Real.cos_pos_of_mem_Ioo
-          (abs_lt.mp
+    refine ⟨ε * Real.cos (q * r), mul_neg_of_neg_of_pos hε (Real.cos_pos_of_mem_Ioo (abs_lt.mp
             ((abs_of_pos (mul_pos hq hr)).symm ▸ hqr'))),
       ?_⟩
     intro w hw
@@ -1242,10 +1227,7 @@ private theorem horizontalStrip_norm_extension_majorization
       zero_mul, neg_zero, sub_zero, damp] using!
         norm_exp_mul_exp_add_exp_neg_le_of_abs_im_le
           hε.le hwaff hqr'.le
-  have hdampedge :
-      ∀ w : ℂ,
-        w.im = m - r ∨ w.im = m + r →
-          ‖damp ε w‖ ≤ 1 := by
+  have hdampedge : ∀ w : ℂ, w.im = m - r ∨ w.im = m + r → ‖damp ε w‖ ≤ 1 := by
     intro w hw
     apply le_trans (hδbound
       (hw.by_cases
@@ -1266,10 +1248,7 @@ private theorem horizontalStrip_norm_extension_majorization
     Bornology.IsBounded.reProdIm
       (isBounded_Ioo _ _) (isBounded_Ioo _ _)
   have hUconvex : Convex ℝ U := by
-    have hset : U =
-        ({w : ℂ | -R < w.re} ∩
-          {w : ℂ | w.re < R}) ∩
-        ({w : ℂ | m - r < w.im} ∩
+    have hset : U = ({w : ℂ | -R < w.re} ∩ {w : ℂ | w.re < R}) ∩ ({w : ℂ | m - r < w.im} ∩
           {w : ℂ | w.im < m + r}) := by
       ext w
       simp only [mem_reProdIm, mem_Ioo, mem_inter_iff, mem_ofPred_eq, U]
@@ -2216,10 +2195,7 @@ private theorem harmonic_bottom_far_joint_tendsto_zero
         (𝓝[U] z₀) (𝓝 (-1 : ℝ)) := by
     exact harmonic_bottom_normalized_height_tendsto
       hℓ s
-  have hsreal :
-      Tendsto Complex.re
-        (𝓝[U] z₀) (𝓝 s) :=
-    harmonic_bottom_real_tendsto s
+  have hsreal : Tendsto Complex.re (𝓝[U] z₀) (𝓝 s) := harmonic_bottom_real_tendsto s
   have hlower :
       ∀ᶠ z : ℂ in 𝓝[U] z₀,
         -1 < z.im / ℓ := by
@@ -2257,10 +2233,7 @@ private theorem harmonic_bottom_far_joint_tendsto_zero
     harmonic_stripPoissonKernel_zero_abs_integrable
   have hmajor : Integrable majorant := by
     dsimp only [majorant]
-    exact
-      ((hkzero.const_mul
-        (A * (2 + |s|))).add
-        (hmoment.const_mul (A * ℓ))).const_mul C
+    exact ((hkzero.const_mul (A * (2 + |s|))).add (hmoment.const_mul (A * ℓ))).const_mul C
   have hmeas :
       ∀ᶠ z : ℂ in 𝓝[U] z₀,
         AEStronglyMeasurable (integrand z) := by
@@ -2275,10 +2248,7 @@ private theorem harmonic_bottom_far_joint_tendsto_zero
         (fun T : ℝ => b (z.re - ℓ * T)) := by
       exact hb.measurable.comp (by fun_prop)
     exact ((hk.mul hbT).aestronglyMeasurable).indicator hS
-  have hdom :
-      ∀ᶠ z : ℂ in 𝓝[U] z₀,
-        ∀ᵐ T : ℝ,
-          ‖integrand z T‖ ≤ majorant T := by
+  have hdom : ∀ᶠ z : ℂ in 𝓝[U] z₀, ∀ᵐ T : ℝ, ‖integrand z T‖ ≤ majorant T := by
     filter_upwards [hlower, hupper, hrealbound]
       with z hzbelow hzupper hzreal
     filter_upwards [] with T
@@ -2341,11 +2311,7 @@ private theorem harmonic_bottom_far_joint_tendsto_zero
                     (abs_nonneg s)))) hzero.le)
           (mul_nonneg (by exact mul_nonneg hA (le_of_lt hℓ))
             (mul_nonneg hzero.le (abs_nonneg T))))
-  have hpoint :
-      ∀ᵐ T : ℝ,
-        Tendsto
-          (fun z : ℂ => integrand z T)
-          (𝓝[U] z₀) (𝓝 (0 : ℝ)) := by
+  have hpoint : ∀ᵐ T : ℝ, Tendsto (fun z : ℂ => integrand z T) (𝓝[U] z₀) (𝓝 (0 : ℝ)) := by
     filter_upwards [] with T
     dsimp only [integrand]
     by_cases hT : T ∈ S
@@ -2362,11 +2328,7 @@ private theorem harmonic_bottom_far_joint_tendsto_zero
       have hcont : Continuous
           (fun z : ℂ => b (z.re - ℓ * T)) := by
         exact hb.comp (by fun_prop)
-      have hdatum :
-          Tendsto
-            (fun z : ℂ => b (z.re - ℓ * T))
-            (𝓝[U] z₀)
-            (𝓝 (b (s - ℓ * T))) := by
+      have hdatum : Tendsto (fun z : ℂ => b (z.re - ℓ * T)) (𝓝[U] z₀) (𝓝 (b (s - ℓ * T))) := by
         convert hcont.continuousAt.tendsto.mono_left
           nhdsWithin_le_nhds using 1;
             simp only [sub_re, ofReal_re, mul_re, I_re, zero_mul, I_im, ofReal_im, mul_zero,
@@ -5454,10 +5416,7 @@ private theorem lowerStripPoissonMajorant_core_tail_split
     by_cases hT : T ∈ Icc (-1 : ℝ) 1
     · simp only [Set.indicator_of_mem hT]
       have h := hnear T hT
-      linarith only [
-        mul_nonneg hkernel hpnonneg,
-        mul_nonneg hkernel (sub_nonneg.mpr h),
-        hkernel,
+      linarith only [ mul_nonneg hkernel hpnonneg, mul_nonneg hkernel (sub_nonneg.mpr h), hkernel,
         hpnonneg,
         h
       ]
@@ -5470,10 +5429,7 @@ private theorem lowerStripPoissonMajorant_core_tail_split
           (Icc (-1 : ℝ) 1).indicator (fun _ : ℝ => L) T) =
         L * stripPoissonCoreMass σ := by
     calc
-      (∫ T : ℝ,
-        stripPoissonKernel σ T *
-          (Icc (-1 : ℝ) 1).indicator (fun _ : ℝ => L) T) =
-        ∫ T : ℝ,
+      (∫ T : ℝ, stripPoissonKernel σ T * (Icc (-1 : ℝ) 1).indicator (fun _ : ℝ => L) T) = ∫ T : ℝ,
           (Icc (-1 : ℝ) 1).indicator
             (fun T => L * stripPoissonKernel σ T) T := by
           apply integral_congr_ae

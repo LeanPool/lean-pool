@@ -69,7 +69,7 @@ theorem mem_graph_iff (x : m.src.carrier) :
 /-- Restrict the model map on the source graph to the lower part of the target attachment. -/
 def graphMap : C(EdgeMap.graph m.src.carrier, P.tgt.disks.lower) :=
   ⟨fun x => ⟨m.f x.val, P.graph_image x⟩,
-    (m.f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (m.f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
 
 theorem graphMap_val (x : EdgeMap.graph m.src.carrier) :
     (P.graphMap x).val = m.f x.val := rfl

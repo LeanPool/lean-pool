@@ -51,7 +51,7 @@ variable (R : Type) [CommRing R]
 /-- The chain map induced by the actual inclusion of the subspace A into X. -/
 def singularSubspaceChains {X : Type u} [TopologicalSpace X] (A : Set X) :
     singularChains R A ⟶ singularChains R X :=
-  (singularChainsFunctor R).map (TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩)
+  (singularChainsFunctor R).map (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩)
 
 /-- The relative singular chains C_*(X,A;R), the cokernel of the subspace-chain inclusion. -/
 abbrev relativeSingularChains {X : Type u} [TopologicalSpace X] (A : Set X) :
@@ -70,7 +70,7 @@ def relativeSingularChainsMap {X Y : Type u} [TopologicalSpace X] [TopologicalSp
   cokernel.map (singularSubspaceChains R A) (singularSubspaceChains R B)
     ((singularChainsFunctor R).map (TopCat.ofHom
       ⟨fun a : A ↦ ⟨f a, hf a.property⟩,
-        (f.continuous.comp continuous_subtype_val).subtype_mk _⟩))
+        (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩))
     ((singularChainsFunctor R).map (TopCat.ofHom f)) (by
       simp only [singularSubspaceChains, ← Functor.map_comp]
       rfl)

@@ -66,7 +66,7 @@ theorem graph_motion (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) (hK :
           ∀ s : N, (range fun x => Φ (s, x)) = graph R Θ s :=
   Pseudo.graph_motion_of hN hNM hR (l := fun _ => L) (k := fun _ => K)
     (fun θ h => ⟨hK, hΘ θ h⟩) fun θ h c =>
-    let ⟨w, h1, h2, h3, h4⟩ := hW c c.2 θ h;
+    let ⟨w, h1, h2, h3, h4⟩ := hW c c.property θ h;
     ⟨w, h1, h2, land_all hK h3 h4⟩
 
 /-- the point of potential `1/2` on the ray `s` is not on the graph -/
@@ -103,10 +103,10 @@ theorem stay (hN : IsPreconnected N) (hNM : N ⊆ M) (hR : Rays R) (hK : 0 < K)
   have :=
     separated_const h1 h2 (u := fun s' : N => R s' s (1 / 2)) (v := fun s' : N => z s' i)
       (hR.cont.comp_continuous (f := fun s' : N => ((s' : ℂ), s, (1 / 2 : ℝ))) (by fun_prop)
-        fun s' => ⟨hNM s'.2, mem_univ _, show (0 : ℝ) < 1 / 2 by norm_num⟩)
-      ((MLC.Thurston.continuous_z i).comp continuous_subtype_val)
-      (fun s' x hx => base_notMem hR (hNM s'.2) hs (hF s' s'.2) (hx ▸ hin s' x))
-      (fun s' x hx => hi s' s'.2 (hx ▸ hin s' x)) (s₀ := ⟨y, hy⟩) (by rw [h3]; exact hcon)
+        fun s' => ⟨hNM s'.property, mem_univ _, show (0 : ℝ) < 1 / 2 by norm_num⟩)
+      ((MLC.Thurston.continuous_z i).comp continuous_subtypeVal)
+      (fun s' x hx => base_notMem hR (hNM s'.property) hs (hF s' s'.property) (hx ▸ hin s' x))
+      (fun s' x hx => hi s' s'.property (hx ▸ hin s' x)) (s₀ := ⟨y, hy⟩) (by rw [h3]; exact hcon)
       ⟨c, hc⟩
   rw [h3] at this
   have hcl : IsClosed (graph R Θ c) := by

@@ -26,11 +26,11 @@ open scoped ComplexConjugate
 theorem integrable_spatialFourier_norm_sq (f : SpatialTestFunction) :
     Integrable (fun p => ‖spatialFourier f p‖ ^ 2) := by
   simpa only [spatialFourierSchwartz_apply] using
-    ((spatialFourierSchwartz f).memLp 2).norm.integrable_sq
+    ((spatialFourierSchwartz f).memLp 2 two_ne_zero).norm.integrable_sq
 
 theorem integral_spatialFourier_norm_sq (f : SpatialTestFunction) :
     (∫ p, ‖spatialFourier f p‖ ^ 2) =
-      (2 * Real.pi) ^ 3 * ∫ x, (f.1 x) ^ 2 := by
+      (2 * Real.pi) ^ 3 * ∫ x, (f.val x) ^ 2 := by
   apply Complex.ofReal_injective
   calc
     ((∫ p, ‖spatialFourier f p‖ ^ 2 : ℝ) : ℂ) =
@@ -42,8 +42,8 @@ theorem integral_spatialFourier_norm_sq (f : SpatialTestFunction) :
           conj (spatialFourier f p) * spatialFourier f p
         rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
     _ = (((2 * Real.pi) ^ 3 : ℝ) : ℂ) *
-        ∫ x, (f.1 x : ℂ) * (f.1 x : ℂ) := integral_spatialFourier_product f f
-    _ = (((2 * Real.pi) ^ 3 * ∫ x, (f.1 x) ^ 2 : ℝ) : ℂ) := by
+        ∫ x, (f.val x : ℂ) * (f.val x : ℂ) := integral_spatialFourier_product f f
+    _ = (((2 * Real.pi) ^ 3 * ∫ x, (f.val x) ^ 2 : ℝ) : ℂ) := by
       rw [Complex.ofReal_mul]
       congr 1
       rw [← integral_complex_ofReal]
@@ -77,7 +77,7 @@ at most `(2m)⁻¹` times the spatial real L² norm squared. -/
 theorem integral_spatialFourier_norm_sq_massShell_le {m : ℝ} (hm : 0 < m)
     (f : SpatialTestFunction) :
     (∫ p, ‖spatialFourier f p‖ ^ 2 ∂oneParticleMeasure m) ≤
-      (1 / (2 * m)) * ∫ x, (f.1 x) ^ 2 := by
+      (1 / (2 * m)) * ∫ x, (f.val x) ^ 2 := by
   rw [oneParticleMeasure,
     integral_withDensity_eq_integral_smul (measurable_oneParticleWeight hm)]
   have h : (∫ p, oneParticleWeight m p • ‖spatialFourier f p‖ ^ 2) ≤

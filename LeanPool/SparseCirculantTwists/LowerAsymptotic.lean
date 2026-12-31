@@ -61,7 +61,7 @@ theorem mass_estimate {N : ℝ} (hC : 2 ≤ C) (hε : 0 ≤ ε)
       linarith only [Real.quadratic_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 2)]
     _ ≤ _ := Real.exp_le_exp.mpr hlog
     _ = 4 ^ d * Real.exp (-3 * C) * t ^ d := by
-      rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log (by positivity),
+      rw [Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by positivity),
         show 1 + 4 * ε = 4 * t by linarith only [ht], mul_pow, mul_comm (Real.exp _), mul_assoc]
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hP (pow_nonneg (by linarith) _)

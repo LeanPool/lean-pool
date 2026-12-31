@@ -7,6 +7,7 @@ module
 
 public import LeanPool.FunctionSpaces.Analysis.Fourier.LittlewoodPaleyKernels
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import TauCeti.Analysis.Fourier.Continuous
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -19,13 +20,13 @@ Mathlib's Fourier transform of `f : ℝ → ℂ` is `𝓕 f(ξ) = ∫ e^(-2πix�
 `𝓕⁻ f(x) = ∫ e^(2πixξ) f(ξ) dξ` (`Real.fourier_real_eq`, `Real.fourierInv_eq`). This file proves
 the facts about the transform that the Daubechies scaling function `φ = 𝓕⁻ Φ` needs. The
 analytic hypotheses are integrability and continuity conditions. Continuity, the uniform bound,
-the value at `0`, conjugation and the multiplication formula are the cases `V = ℝ` of the
+conjugation and the multiplication formula are the cases `V = ℝ` of the
 lemmas of `FunctionSpaces.Analysis.Fourier.LittlewoodPaleyKernels`.
 
 * **Continuity and the uniform bound.** For integrable `f`, `𝓕 f` and `𝓕⁻ f` are continuous
   (`Real.continuous_fourier_of_integrable`), and `‖𝓕 f(ξ)‖ ≤ ∫ ‖f‖`
   (Mathlib's `Real.norm_fourier_le_integral_norm`).
-* **The value at `0`**: `𝓕 f(0) = ∫ f` for every `f` (`Real.fourier_apply_zero`).
+* **The value at `0`**: `𝓕 f(0) = ∫ f` for every `f` (Tau Ceti's `Real.fourier_apply_zero`).
 * **Linearity**: `𝓕[c f] = c 𝓕 f` for every `f` (`Real.fourier_const_mul_apply`) and finite sums
   of integrable functions (`Real.fourier_sum_apply`), each with its `𝓕⁻` version.
 * **Translation, modulation, dilation, conjugation**:
@@ -76,13 +77,6 @@ theorem continuous_fourierInv_of_integrable (hf : Integrable f) : Continuous (�
 (`Rd.norm_fourierInv_le_integral_norm` on `ℝ`). -/
 theorem norm_fourierInv_le_integral_norm (f : ℝ → ℂ) (x : ℝ) : ‖𝓕⁻ f x‖ ≤ ∫ ξ, ‖f ξ‖ :=
   Rd.norm_fourierInv_le_integral_norm f x
-
-/-! ### The Fourier transform at `0` -/
-
-/-- **The Fourier transform at `0` is the integral**: `𝓕 f(0) = ∫ f(x) dx` for every
-`f : ℝ → ℂ` (`Rd.fourier_apply_zero` on `ℝ`). -/
-theorem fourier_apply_zero (f : ℝ → ℂ) : 𝓕 f 0 = ∫ x, f x :=
-  Rd.fourier_apply_zero f
 
 /-! ### Linearity -/
 

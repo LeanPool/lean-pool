@@ -93,7 +93,7 @@ def IsParallelotope {d : ℕ} (K : ConvexBody (EuclideanSpace ℝ (Fin d))) : Pr
 noncomputable def worstCaseCoveringNumber (d : ℕ) : ℕ∞ :=
   ⨆ K : {K : ConvexBody (EuclideanSpace ℝ (Fin d)) //
     (interior (K : Set (EuclideanSpace ℝ (Fin d)))).Nonempty},
-    homotheticCoveringNumber K.1
+    homotheticCoveringNumber K.val
 
 end
 

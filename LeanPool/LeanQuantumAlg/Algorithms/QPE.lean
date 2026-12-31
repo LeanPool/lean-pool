@@ -79,7 +79,7 @@ theorem controlled_pow_kickback {n : Nat} (U : Gate n) (u : PureState n) (phi : 
   have hpow : (U ^ (2 ^ s)).applyVec (u : StateVector n)
       = Complex.exp ((2 * Real.pi * (phi * (2 : Real) ^ s) : Real) * Complex.I)
           • (u : StateVector n) := by
-    rw [Gate.applyVec_pow_eigenstate hu (2 ^ s), ← Complex.exp_nat_mul]
+    rw [Gate.applyVec_pow_eigenstate hu (2 ^ s), ← Complex.exp_natCast_mul]
     congr 1
     congr 1
     push_cast
@@ -147,7 +147,7 @@ theorem phaseState_eq_qftApplyKet (t : Nat) (j : Fin (2 ^ t)) :
   funext k
   change phaseState t ((j.val : Real) / (2 : Real) ^ t) k
       = ((QFT t).apply (ket j) : StateVector t) k
-  rw [phaseState_apply, QFT_apply_ket, omega, ← Complex.exp_nat_mul]
+  rw [phaseState_apply, QFT_apply_ket, omega, ← Complex.exp_natCast_mul]
   congr 1
   congr 1
   push_cast

@@ -223,11 +223,11 @@ theorem F_eq_F_zero_act (X : Setting m) (b : ℝ) (K : ℕ) (n : ℝ) {v : Pt m}
     (ω : X.Ω) : X.F b K n v ω = X.F b K n 0 (X.act (shiftBy v) ω) := by
   let e : {x : Fin (K + 1) → Pt m // IsAdmissible K n 0 x} ≃
       {x : Fin (K + 1) → Pt m // IsAdmissible K n v x} :=
-    { toFun := fun x => ⟨fun i => x.1 i + v, by
-        simpa using (isAdmissible_add_iff (M := K) (s := n) 0 v x.1).2 x.2⟩
-      invFun := fun y => ⟨fun i => y.1 i - v, by
+    { toFun := fun x => ⟨fun i => x.val i + v, by
+        simpa using (isAdmissible_add_iff (M := K) (s := n) 0 v x.val).2 x.property⟩
+      invFun := fun y => ⟨fun i => y.val i - v, by
         refine (isAdmissible_add_iff (M := K) (s := n) 0 v _).1 ?_
-        simpa using y.2⟩
+        simpa using y.property⟩
       left_inv := fun x => Subtype.ext (funext fun i => add_sub_cancel_right _ _)
       right_inv := fun y => Subtype.ext (funext fun i => sub_add_cancel _ _) }
   unfold Setting.F slabMinimum

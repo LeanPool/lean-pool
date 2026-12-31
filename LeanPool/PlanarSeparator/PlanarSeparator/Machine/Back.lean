@@ -107,8 +107,8 @@ theorem back_exec {D Q : Type*} [Fintype D] [DecidableEq D] [Fintype Q] [Decidab
   generalize ha : c₂.nreg 53 = a at hout
   have haδ : a < 3 * m ∧ (0 < mode → δ < 3 * m) := by
     rcases hout with ⟨h0, a', ha', -⟩ | ⟨h1, δ', a', hδ', ha', -⟩
-    · exact ⟨by rw [← ha']; exact (cd a').2, fun h => absurd h (by omega)⟩
-    · exact ⟨by rw [← ha']; exact (cd a').2, fun _ => by rw [← hδ']; exact (cd δ').2⟩
+    · exact ⟨by rw [← ha']; exact (cd a').isLt, fun h => absurd h (by omega)⟩
+    · exact ⟨by rw [← ha']; exact (cd a').isLt, fun _ => by rw [← hδ']; exact (cd δ').isLt⟩
   have hAa : c.nmem a < 3 * m := hC.tri.A_lt a haδ.1
   -- the copy
   obtain ⟨c₃, k₃, e₃, h127, h128, h129, hr₃, hm₃, ho₃, rfl⟩ : ∃ c₃ k₃, Exec P W copyOut c₂ c₃ k₃ ∧

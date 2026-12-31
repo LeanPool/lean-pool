@@ -136,7 +136,7 @@ theorem ae_coveringCubeCapsPair_le_gapThree (d : ℕ) [NeZero d] :
   have hs1 : s ≤ 1 := hsrange.2
   have hs6 : (0 : ℝ) < s / 6 := by linarith only [hs]
   have hs3 : (0 : ℝ) < s / 3 := by linarith only [hs]
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M (n + 3) : ℝ) := (Annealed.sigmaBar M (n + 3)).property
   filter_upwards [hC M s hsrange hregime hsmall hs n z,
     ae_coveringCubeError_le_representative_gapThree M L n m z hs
       (by linarith only [hs] : s / 8 < s / 6) (by linarith only [hs1] : s / 6 ≤ 1 / 2),
@@ -213,11 +213,11 @@ theorem ae_coveringCubeCapsPair_le_gapThree (d : ℕ) [NeZero d] :
   have hratio6 := max_ellipticityRatio_le_homogenizationError (d := d)
     (originCube d (n + 2))
     (parentRebasedFamily M L (n + 3) (wellPlacedCentre x m (n + 2)) z omega) hs6
-    (Annealed.sigmaBar M (n + 3)).2
+    (Annealed.sigmaBar M (n + 3)).property
   have hratio4 := max_ellipticityRatio_le_homogenizationError (d := d)
     (originCube d (n + 2))
     (parentRebasedFamily M L (n + 3) (wellPlacedCentre x m (n + 2)) z omega)
-    (by norm_num : (0 : ℝ) < 1 / 4) (Annealed.sigmaBar M (n + 3)).2
+    (by norm_num : (0 : ℝ) < 1 / 4) (Annealed.sigmaBar M (n + 3)).property
   rw [← isotropicComparator_eq_scalarMatrix_boundaryPair] at hratio6 hratio4
   have hmax6 := hratio6.trans (two_mul_dim_mul_sq_add_one_le_of_le hE6nn hE6)
   have hmax4 := hratio4.trans (two_mul_dim_mul_sq_add_one_le_of_le hE4nn hE4)

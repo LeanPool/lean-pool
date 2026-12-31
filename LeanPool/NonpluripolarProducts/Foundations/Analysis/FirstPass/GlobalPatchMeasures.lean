@@ -50,7 +50,7 @@ variable [MeasurableSpace M] [BorelSpace M]
 
 theorem measurableEmbedding_toManifold (P : Patch θ u) :
     MeasurableEmbedding P.toManifold :=
-  (MeasurableEmbedding.subtype_coe P.source.isOpen.measurableSet).comp
+  (MeasurableEmbedding.subtypeVal P.source.isOpen.measurableSet).comp
     P.homeomorph.symm.measurableEmbedding
 
 /-- Restrict a coordinate measure to the domain subtype, then transport it to
@@ -63,7 +63,7 @@ chart's values on the actual coordinate domain occur on the right. -/
 theorem pushMeasure_apply (P : Patch θ u) (μ : Measure (ComplexModel n)) (s : Set M) :
     P.pushMeasure μ s = μ ((P.domain : Set (ComplexModel n)) ∩ P.chart.val.symm ⁻¹' s) := by
   have hsub : MeasurableEmbedding (Subtype.val : P.domain → ComplexModel n) :=
-    MeasurableEmbedding.subtype_coe P.domain.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal P.domain.isOpen.measurableSet
   rw [pushMeasure, P.measurableEmbedding_toManifold.map_apply, hsub.comap_apply]
   congr 1
   ext z

@@ -97,7 +97,7 @@ theorem brownian_entrance_density_sqrt_scale {n : ℕ} (t : ℝ≥0) (ht : 0 < t
   -- The square-root time and the ordered-pair factors cancel.
   have hp := brownian_entrance_pair_factors_scale (Real.sqrt t)
     (Real.sqrt_pos.2 (show (0 : ℝ) < t from ht)) x
-  rw [Real.sq_sqrt (show (0 : ℝ) ≤ t from t.2)] at hp
+  rw [Real.sq_sqrt (show (0 : ℝ) ≤ t from t.val_nonneg)] at hp
   rw [hg]
   calc
     _ = ((Real.sqrt t)⁻¹) ^ n * (∏ j : Fin n, gaussianPDFReal 0 1 (x j)) *
@@ -186,25 +186,25 @@ onto the time-`t` entrance measure, as in `brownianChamberEntranceMeasure_map`. 
 theorem brownianChamberEntranceMeasure_sqrt_scale (n : ℕ) (t : ℝ≥0) (ht : 0 < t) :
     (brownianChamberEntranceMeasure n 1).map
       (fun x : BrownianChamber n =>
-        (⟨fun i => Real.sqrt t * x.1 i,
-          fun _ _ hij => mul_lt_mul_of_pos_left (x.2 hij)
+        (⟨fun i => Real.sqrt t * x.val i,
+          fun _ _ hij => mul_lt_mul_of_pos_left (x.property hij)
             (Real.sqrt_pos.2 (show (0 : ℝ) < t from ht))⟩ : BrownianChamber n)) =
       brownianChamberEntranceMeasure n t := by
   let f : BrownianChamber n → BrownianChamber n := fun x =>
-    ⟨fun i => Real.sqrt t * x.1 i,
-      fun _ _ hij => mul_lt_mul_of_pos_left (x.2 hij)
+    ⟨fun i => Real.sqrt t * x.val i,
+      fun _ _ hij => mul_lt_mul_of_pos_left (x.property hij)
         (Real.sqrt_pos.2 (show (0 : ℝ) < t from ht))⟩
   let g : (Fin n → ℝ) → (Fin n → ℝ) := fun x i => Real.sqrt t * x i
   have hg : Measurable g := by dsimp [g]; fun_prop
   have hf : Measurable f := by
     apply Measurable.subtype_mk
-    exact hg.comp measurable_subtype_coe
+    exact hg.comp measurable_subtypeVal
   -- Compare the pushforwards under the measurable chamber embedding.
-  apply (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).map_injective
+  apply (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).map_injective
   change Measure.map Subtype.val (Measure.map f (brownianChamberEntranceMeasure n 1)) = _
-  rw [Measure.map_map measurable_subtype_coe hf]
+  rw [Measure.map_map measurable_subtypeVal hf]
   have hcomp : Subtype.val ∘ f = g ∘ Subtype.val := rfl
-  rw [hcomp, ← Measure.map_map hg measurable_subtype_coe,
+  rw [hcomp, ← Measure.map_map hg measurable_subtypeVal,
     brownianChamberEntranceMeasure_map, brownianChamberEntranceMeasure_map]
   -- Transfer the established ambient density scaling back to the subtype.
   simpa only [g, NNReal.coe_one, one_mul] using
@@ -215,8 +215,8 @@ theorem brownianChamberEntranceMeasure_sqrt_scale (n : ℕ) (t : ℝ≥0) (ht : 
 theorem brownianChamberEntranceMeasure_sq_scale (n : ℕ) (a : ℝ≥0) (ha : 0 < a) :
     (brownianChamberEntranceMeasure n 1).map
       (fun x : BrownianChamber n =>
-        (⟨fun i => (a : ℝ) * x.1 i,
-          fun _ _ hij => mul_lt_mul_of_pos_left (x.2 hij)
+        (⟨fun i => (a : ℝ) * x.val i,
+          fun _ _ hij => mul_lt_mul_of_pos_left (x.property hij)
             (show (0 : ℝ) < a from ha)⟩ : BrownianChamber n)) =
       brownianChamberEntranceMeasure n (a ^ 2) := by
   -- The positive square root of the squared scale is the scale itself.

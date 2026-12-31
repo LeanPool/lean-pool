@@ -80,7 +80,7 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
  have i:∀ᶠ g in compactOpenNhds closedUnitDisk r,MapsTo g closedUnitDisk V:=
       compactOpenNhds_open isCompact_closedUnitDisk le_rfl v w.mapsTo
  have a := (compactOpenNhds_pull (K := closedUnitDisk) (L := (univ : Set unitCircle)) Subtype.val
-      continuous_subtype_val.continuousOn (fun t _ => circle_mem_closedDisk t)).eventually
+      continuous_subtypeVal.continuousOn (fun t _ => circle_mem_closedDisk t)).eventually
     (compactOpenNhds_rel isCompact_univ
       (f := r ∘ (Subtype.val : unitCircle → ℂ))
       (continuousInto_disk_boundary w.continuousOn w.mapsTo).continuous.continuousOn
@@ -88,7 +88,7 @@ lemma SpanningDisk.exists_disk_with_homotopic_boundary {x : unitCircle → compl
  exact (i.and a).mono fun g h c => by
    refine ⟨h.1, ?_⟩
    have continuousBoundary : ContinuousOn (restrictedFamily g) (univ : Set unitCircle) :=
-     c.comp continuous_subtype_val.continuousOn fun z _ => circle_mem_closedDisk z
+     c.comp continuous_subtypeVal.continuousOn fun z _ => circle_mem_closedDisk z
    have homotopy := h.2 continuousBoundary (∅ : Set unitCircle) (fun _ t => t.2.elim)
    exact homotopy.congrNear (fun _ _ => (congr_fun w.boundary_eq _).symm) (fun _ _ => rfl)
 

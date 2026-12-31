@@ -218,7 +218,7 @@ theorem ker_dProj : LinearMap.ker (dProj K) = dSpan F (K : Set E) := by
       rw [← span_range_derivation, Submodule.span_le]
       rintro _ ⟨x, rfl⟩
       erw [SetLike.mem_coe, Submodule.mem_comap, KaehlerDifferential.map_D]
-      exact D_mem_dSpan (x := (x : E)) (s := (K : Set E)) x.2
+      exact D_mem_dSpan (x := (x : E)) (s := (K : Set E)) x.property
     rw [dProj, ← range_mapBaseChange]
     rintro _ ⟨x, rfl⟩
     induction x with

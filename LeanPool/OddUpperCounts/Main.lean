@@ -3126,7 +3126,7 @@ lemma log_lower_finite (n : ℕ) (pick : Layers.Labelling n → Word n)
     rw [Fintype.card_mul_expect, hcard] at h
     push_cast at h
     apply h.trans
-    simp only [g, Real.exp_nat_mul]
+    simp only [g, Real.exp_natCast_mul]
     have hw := Labels.weighted_bound (D n) (Real.exp (-β)) (Real.exp_pos _).le pick hpick
     rwa [hcount, site_card] at hw
   have hf : (0:ℝ) < (OMA.OddUpperCounts.F n).card := by exact_mod_cast count_pos n
@@ -3258,7 +3258,7 @@ lemma rank_transpose [Finite α] (R V : Finset α) :
   have he : Set.range A.row = row M V '' (R : Set α) := range_row M R V
   have he' : Set.range A.col = row (fun j i => M i j) R '' (V : Set α) :=
     range_row (fun j i => M i j) V R
-  have h := A.rank_eq_finrank_span_row.symm.trans A.rank_eq_finrank_span_cols
+  have h := A.finrank_span_range_row.trans A.finrank_span_range_col.symm
   rw [he, he'] at h
   exact h
 
@@ -5245,7 +5245,7 @@ private lemma profile_step (n : ℕ) (h : ℝ) (k : ℕ) :
     by_cases he : i = ∅
     · subst i
       simpa [profile] using (m_bounds h (∅ : Site n)).2
-    obtain ⟨z, hz⟩ := Finset.nonempty_iff_ne_empty.mpr he
+    obtain ⟨z, hz⟩ := Finset.ne_empty_iff_nonempty.mp he
     have hc : (i.erase z).card + 1 = i.card := card_erase_add_one hz
     have hm := profile_at h (i.erase z)
     rw [hc] at hm
@@ -5375,7 +5375,7 @@ lemma count_le_partition (n : ℕ) :
       refine Fintype.sum_bijective (fun T : Family n => Tᶜ)
         (Function.Involutive.bijective (fun T => compl_compl T)) _ _ fun T => ?_
       unfold weight
-      rw [mul_comm (-Real.log 2), Real.exp_nat_mul, Real.exp_neg, Real.exp_log (by norm_num),
+      rw [mul_comm (-Real.log 2), Real.exp_natCast_mul, Real.exp_neg, Real.exp_log (by norm_num),
         inv_pow, ← card_add_card_compl T, pow_add]
       field_simp
 
@@ -5383,13 +5383,13 @@ private lemma site_factor (k : ℕ) (hk : k ≤ 2) :
     1 + Real.exp (k * Real.log 2 - Real.log 2) ≤
       Real.exp (Real.log (3/2) + k * Real.log 2 / 2) := by
   have hx : Real.exp (k * Real.log 2 - Real.log 2) = (2:ℝ)^k / 2 := by
-    rw [Real.exp_sub, Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_sub, Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have hy : Real.exp (Real.log (3/2) + k * Real.log 2 / 2) ^ 2 =
       (3/2 : ℝ)^2 * 2^k := by
     rw [sq, ← Real.exp_add, show Real.log (3/2) + k * Real.log 2 / 2 +
         (Real.log (3/2) + k * Real.log 2 / 2) =
         (Real.log (3/2) + Real.log (3/2)) + k * Real.log 2 by ring,
-      Real.exp_add, Real.exp_add, Real.exp_nat_mul, Real.exp_log (by norm_num),
+      Real.exp_add, Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by norm_num),
       Real.exp_log (by norm_num), sq]
   rw [hx]
   apply le_of_sq_le_sq _ (Real.exp_pos _).le
@@ -5427,7 +5427,7 @@ lemma entropy (h : ℝ) (hh : h ≤ -Real.log 2) (d : Site n → ℕ) (hd : ∀ 
         Real.exp (L + A * Real.log 2 / 2) := by
     apply le_trans (mul_le_mul_of_nonneg_left (Real.add_one_le_exp _) (law_pos h S).le)
     have hw : law h S = Real.exp (h * S.card + r S * Real.log 2 - Real.log (partition n h)) := by
-      rw [Real.exp_sub, Real.exp_add, Real.exp_nat_mul, Real.exp_log (by norm_num),
+      rw [Real.exp_sub, Real.exp_add, Real.exp_natCast_mul, Real.exp_log (by norm_num),
         Real.exp_log (partition_pos _ _)]
       rfl
     rw [hw, ← Real.exp_add, ← Real.exp_sub, Real.exp_le_exp, sum_sub_distrib,

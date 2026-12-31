@@ -57,7 +57,7 @@ private theorem closed_piece_relation (U : countableBasis X) :
       obtain ⟨b, hb, rfl⟩ := hy
       exact ⟨(⟨x, hx⟩, b), ConnectedComponents.coe_eq_coe.mpr (connectedComponent_eq hb), rfl⟩
   rw [← he]
-  exact (hD.isCompact.image (continuous_subtype_val.prodMap continuous_subtype_val)).isClosed
+  exact (hD.isCompact.image (continuous_subtypeVal.prodMap continuous_subtypeVal)).isClosed
 
 private structure Region (X : Type) [TopologicalSpace X] where
   val : Set X

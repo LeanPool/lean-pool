@@ -121,7 +121,7 @@ theorem exists_criticalWindow_convolutionPower_clock_tail_le
     Finset.sum_nonneg fun n hn => convolutionPower_nonneg hw₀ k n
   have hfactorPow : factor ^ k ≤ Real.exp (A * k / Real.log N) := by
     have h := pow_le_pow_left₀ hfactorNonneg hfactorLe k
-    rw [← Real.exp_nat_mul] at h
+    rw [← Real.exp_natCast_mul] at h
     have harg : (k : ℝ) * (A / Real.log N) = A * k / Real.log N := by ring
     simpa only [harg] using h
   calc

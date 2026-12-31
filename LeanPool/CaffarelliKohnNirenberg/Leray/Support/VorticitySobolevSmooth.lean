@@ -292,12 +292,9 @@ theorem vorticitySobolevSmooth_sup {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
         exact hc.restrict _
       hasWeakGradient :=
         HasWeakGradientOn.of_contDiff ((contDiff_spatialDeriv_smooth hg i).of_le (by simp)) }
-  have hgradmeas (i : Fin 3) : AEStronglyMeasurable (H i).grad volume := by
-    have hcont : Continuous (H i).grad := by
-      apply continuous_pi
-      intro k
-      exact (contDiff_spatialDeriv_smooth (contDiff_spatialDeriv_smooth hg i) k).continuous
-    exact hcont.aestronglyMeasurable
+  have hgradmeas (i : Fin 3) : AEStronglyMeasurable (H i).grad volume :=
+    Continuous.aestronglyMeasurable (continuous_pi fun k =>
+      (contDiff_spatialDeriv_smooth (contDiff_spatialDeriv_smooth hg i) k).continuous)
   have hgradpt (i : Fin 3) (y : Vec3) : ‖(H i).grad y‖ ^ 2 ≤ B y := by
     have hn := norm_le_vec3EuclideanNorm ((H i).grad y)
     have hsq : ‖(H i).grad y‖ ^ 2 ≤
@@ -337,8 +334,7 @@ theorem vorticitySobolevSmooth_sup {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
   have hmem2 : MemLp g 2 volume := hg.continuous.memLp_of_hasCompactSupport hgc
   have hmain := hlinf hg hmem2 hmem6 x
   -- the cutoff equals one at the point
-  have hgx : g x = f x := by
-    simp only [g, φ, hφ₀one (x - x₀) hx, one_mul]
+  have hgx : g x = f x := by simp only [g, φ, hφ₀one (x - x₀) hx, one_mul]
   rw [hgx] at hmain
   have hsumL6 : ∑ i : Fin 3, lpNorm (fun y => (fderiv ℝ g y) (basisVec i)) 6 volume ≤
       3 * (C₆.toReal * Real.sqrt (∫ y, B y)) := by

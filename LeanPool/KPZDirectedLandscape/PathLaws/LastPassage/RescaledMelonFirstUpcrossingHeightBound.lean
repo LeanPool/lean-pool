@@ -106,7 +106,7 @@ theorem rescaledMelon_firstUpcrossing_joint_integral {N : ℕ} {A B j x : ℝ}
         (rescaledMelonNormalizedWindow A B)
     let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N 1) A B left right stop
     let times := fun X => (left X, right X)
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (guard X).1.le, (guard X).2.1.le, (guard X).2.2.le⟩
     ∃ κ : @Kernel (Fin (N + 1) → C(Icc A B, ℝ))
         (Fin 1 → C(Icc (0 : ℝ) 1, ℝ)) m inferInstance,
@@ -162,8 +162,8 @@ theorem rescaledMelon_firstUpcrossing_good_fiber {N : ℕ} {A B j x M : ℝ}
   let pp := (⟨(l, r), hlA, hlr.le, hrB⟩ :
     {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
   -- Clamp physical time to obtain a continuous representative of the lower wall.
-  let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hp).1) pp
-  let top := rescaledMelonAffineReadout (X (rescaledMelonTopRow hk 0).1) pp
+  let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hp).val) pp
+  let top := rescaledMelonAffineReadout (X (rescaledMelonTopRow hk 0).val) pp
   let g : ℝ → ℝ := fun s => wall ⟨max 0 (min 1 (s / (r - l))),
     le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
   have hg : ContinuousOn g (Icc 0 (r - l)) := by
@@ -179,7 +179,7 @@ theorem rescaledMelon_firstUpcrossing_good_fiber {N : ℕ} {A B j x M : ℝ}
     apply Subtype.ext
     simp only [BrownianBridgeGibbs.bridgeUnitTime, ContinuousMap.coe_mk, zero_add,
       sub_zero]
-    rw [mul_div_cancel_left₀ _ (ne_of_gt hT), min_eq_right u.2.2, max_eq_right u.2.1]
+    rw [mul_div_cancel_left₀ _ (ne_of_gt hT), min_eq_right u.property.2, max_eq_right u.property.1]
   have htop0 : top ⟨0, by norm_num⟩ = X 0 ⟨l, hlA, (hlr.trans_le hrB).le⟩ := by
     simp [top, pp, rescaledMelonAffineReadout, rescaledMelonTopRow]
   have htop1 : top ⟨1, by norm_num⟩ = X 0 ⟨r, hlA.trans hlr.le, hrB⟩ := by
@@ -209,11 +209,11 @@ strictly before it. Source: Corwin–Hammond Lemma 5.1, (26), and
 `chFirstUpcrossing_le_iff`. -/
 theorem firstUpcrossing_lt_cap_of_strict_max {A B j x : ℝ}
     (hA : A ≤ j) (hB : j + 1 ≤ B) (f : C(Icc A B, ℝ))
-    (hmax : x < sSup (f '' {t : Icc A B | t.1 ∈ Icc j (j + 1)})) :
+    (hmax : x < sSup (f '' {t : Icc A B | t.val ∈ Icc j (j + 1)})) :
     chFirstUpcrossing j x hA hB f < j + 1 := by
-  let K : Set (Icc A B) := {t | t.1 ∈ Icc j (j + 1)}
+  let K : Set (Icc A B) := {t | t.val ∈ Icc j (j + 1)}
   have hc : IsCompact K := isCompact_univ.of_isClosed_subset
-    (isClosed_Icc.preimage continuous_subtype_val) (subset_univ _)
+    (isClosed_Icc.preimage continuous_subtypeVal) (subset_univ _)
   have hn : K.Nonempty := ⟨⟨j, hA, by linarith⟩, by simp [K]⟩
   -- Compactness gives an actual strict exceedance.
   obtain ⟨t, ht, hval, _⟩ := hc.exists_sSup_image_eq_and_ge hn f.continuous.continuousOn
@@ -222,10 +222,10 @@ theorem firstUpcrossing_lt_cap_of_strict_max {A B j x : ℝ}
     rwa [hval] at hmax
   let g : ℝ → ℝ := fun u => f (Set.projIcc A B (hA.trans (by linarith)) u)
   have hg : Continuous g := f.continuous.comp continuous_projIcc
-  have htAB : t.1 ∈ Icc A B := t.2
-  have hgt : x < g t.1 := by simpa [g, Set.projIcc_of_mem _ htAB] using hxt
+  have htAB : t.val ∈ Icc A B := t.property
+  have hgt : x < g t.val := by simpa [g, Set.projIcc_of_mem _ htAB] using hxt
   -- The half-open search interval is dense in the closed interval.
-  have hclosure : t.1 ∈ closure (Ico j (j + 1)) := by
+  have hclosure : t.val ∈ closure (Ico j (j + 1)) := by
     rw [closure_Ico (by linarith : j ≠ j + 1)]
     exact ht
   have hopen : IsOpen {u : ℝ | x < g u} := isOpen_lt continuous_const hg
@@ -243,7 +243,7 @@ Source: Corwin–Hammond Lemma 5.1, (26), and
 `chFirstUpcrossing_hit_iff`. -/
 theorem firstUpcrossing_hit_and_lt_cap_of_strict_max {A B j x : ℝ}
     (hA : A ≤ j) (hB : j + 1 ≤ B) (f : C(Icc A B, ℝ))
-    (hmax : x < sSup (f '' {t : Icc A B | t.1 ∈ Icc j (j + 1)})) :
+    (hmax : x < sSup (f '' {t : Icc A B | t.val ∈ Icc j (j + 1)})) :
     x ≤ f ⟨chFirstUpcrossing j x hA hB f,
       hA.trans (chFirstUpcrossing_mem_Icc j x hA hB f).1,
       (chFirstUpcrossing_mem_Icc j x hA hB f).2.trans hB⟩ ∧
@@ -281,7 +281,7 @@ theorem rescaledMelon_firstUpcrossing_goodEvent_height_bound {N : ℕ} {A B j x 
     A B j x 0 hA.le (by linarith)
   let hk : 1 ≤ N + 1 := by omega
   let times := fun X => (left X, right X)
-  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
     ⟨(left X, right X), (guard X).1.le, (guard X).2.1.le, (guard X).2.2.le⟩
   let S := {p : (ℝ × ℝ) × (Fin 1 → C(Icc (0 : ℝ) 1, ℝ)) |
     (x - M) / 2 < p.2 0 ⟨max 0 (min 1 ((j + 1 - p.1.1) / (p.1.2 - p.1.1))),
@@ -335,8 +335,8 @@ theorem rescaledMelon_firstUpcrossing_goodEvent_height_bound {N : ℕ} {A B j x 
         max 0 (min 1 ((j + 1 - left X) / (right X - left X))) = j + 1 := by
       rw [hf, mul_div_cancel₀ _ (sub_ne_zero.mpr (ne_of_gt (guard X).2.1))]
       ring
-    change (x - M) / 2 < X (rescaledMelonTopRow hk 0).1 ⟨_, _⟩ ↔ X ∈ H
-    have hrow : (rescaledMelonTopRow hk 0).1 = 0 := rfl
+    change (x - M) / 2 < X (rescaledMelonTopRow hk 0).val ⟨_, _⟩ ↔ X ∈ H
+    have hrow : (rescaledMelonTopRow hk 0).val = 0 := rfl
     rw [hrow]
     exact Iff.of_eq (congrArg (fun t : Icc A B => (x - M) / 2 < X 0 t)
       (Subtype.ext htime))
@@ -369,7 +369,7 @@ theorem rescaledMelon_firstUpcrossing_height_bound {N : ℕ} {A B j x M : ℝ}
       (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).toMeasure.map
         (rescaledMelonNormalizedWindow A B)
     (1 / 2 : ℝ) * P.real {X |
-      x < sSup (X 0 '' {t : Icc A B | t.1 ∈ Icc j (j + 1)}) ∧
+      x < sSup (X 0 '' {t : Icc A B | t.val ∈ Icc j (j + 1)}) ∧
       -M ≤ X 0 ⟨j + 2, by linarith, hB.le⟩} ≤
       P.real {X | (x - M) / 2 < X 0 ⟨j + 1, by linarith, by linarith⟩} := by
   intro P

@@ -50,10 +50,10 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     {α β : Type u} (a : α → (X.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier)
     (repX : (X.vertex Finset.univ).carrier → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrepX : ∀ x, Tm.E.realize (repX x) = pX.iso Finset.univ x)
-    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α →
+    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) ⊕ α →
       SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrep : ∀ o, Tm.E.realize (rep (Sum.inl o)) =
-      pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
+      pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2)))
     (b : α → (Y.vertex Finset.univ).carrier) (rb : α →
       SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrb : ∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) (hrepr : ∀ i,
@@ -61,7 +61,7 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     (μ : Cardinal.{u}) (hμ0 : aleph0 < μ) (ht : ∀ σ, σ < μ → SD.t σ < μ)
     (hls : ls K < μ) (hcard : #(d.Vertex Finset.univ) = μ)
     (hloc : ∀ {γ : Type u} (occ : γ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier)), #((α ⊕ β) ⊕ γ) < μ →
+      (X.vertex s.val).carrier)), #((α ⊕ β) ⊕ γ) < μ →
           ∃ c : β → (Y.vertex Finset.univ).carrier,
             ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (_hσinf : aleph0 ≤ σ)
               (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
@@ -69,9 +69,10 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
               SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
                 (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
                 (Sum.elim (Sum.elim b c) (fun i =>
-                  Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))) :
+                  Y.le (Finset.subset_univ _)
+                    (h.onFace (occ i).1.val (occ i).1.property (occ i).2)))) :
     ∀ {γ : Type u} (p : γ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier) ⊕ α), #((α ⊕ β) ⊕ γ) < μ →
+      (X.vertex s.val).carrier) ⊕ α), #((α ⊕ β) ⊕ γ) < μ →
       ∃ c : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
         Tm.E.NatDiagAll SD
           (Sum.elim (fun i => repX (Sum.elim a v i))
@@ -82,8 +83,8 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   let I := d.Vertex Finset.univ
   -- the boundary entries of the list
   let γ₀ := {j : γ // (p j).isLeft = true}
-  let occ : γ₀ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) :=
-    fun j => Sum.getLeft (p j.1) j.2
+  let occ : γ₀ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) :=
+    fun j => Sum.getLeft (p j.val) j.property
   have hγ₀ : #((α ⊕ β) ⊕ γ₀) < μ :=
     (mk_le_of_injective (f := Sum.map id Subtype.val)
       (Sum.map_injective.2 ⟨Function.injective_id, Subtype.val_injective⟩)).trans_lt hp
@@ -103,7 +104,7 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   -- transport both lists into E(J)
   let XL := Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2)
   let YL := Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _)
-    (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+    (h.onFace (occ i).1.val (occ i).1.property (occ i).2))
   have hsX := SD.of_strong (le_max_left _ _) (X.inK _) hME (hXc ▸ htσ) hEt XL
     (fun k => (pX.iso Finset.univ).toEmbedding (XL k)) (pX.iso Finset.univ).toEmbedding
       (le_max_right _ _) (strong_of_equiv K _ (X.inK _))
@@ -127,7 +128,7 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       funext k; rcases k with (i | i) | j <;> simp [L1, hrepX]
     have e2 : (fun k => Tm.E.realize (L2 k)) = fun k => (pY.iso Finset.univ).toEmbedding
         ((Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _)
-          (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) k) := by
+          (h.onFace (occ i).1.val (occ i).1.property (occ i).2))) k) := by
       funext k; rcases k with (i | i) | j <;> simp [L2, hrb, hcT, hrep]
     rw [e1, e2]; exact hsE
   have hN : Tm.E.NatDiagAll SD L1 L2 :=

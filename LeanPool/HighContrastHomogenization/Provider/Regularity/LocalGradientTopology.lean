@@ -198,13 +198,13 @@ namespace LocalGradientCarrier
 @[expose]
 def component {d : ℕ} (g : LocalGradientCarrier d) (n : ℕ) :
     LocalGradientL2 d n :=
-  g.1 n
+  g.val n
 
 /-- Components agree under restriction to every smaller exhaustion cube. -/
 theorem restrict_component {d : ℕ} (g : LocalGradientCarrier d)
     {m n : ℕ} (hmn : m ≤ n) :
     localGradientRestrict hmn (component g n) = component g m :=
-  g.2 m n hmn
+  g.property m n hmn
 
 /-- A projective local gradient is determined by its local components. -/
 @[ext] theorem ext {d : ℕ} {f g : LocalGradientCarrier d}

@@ -54,7 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 theorem cube_memLp {f : Space → E} (h6 : MemLp f 6 volume) :
     MemLp (fun x => ‖f x‖^3) 2 volume := by
-  have h := h6.norm_rpow_div (3 : ℝ≥0∞)
+  have h := h6.norm_rpow_div (q := 3) (by norm_num) (by finiteness)
   have he : (6 : ℝ≥0∞)/3=2 := by
     apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)).mp
     norm_num [ENNReal.toReal_div]

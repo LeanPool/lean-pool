@@ -31,12 +31,12 @@ theorem vec_cont : Continuous (vec (ι := ι)) := by
   apply continuous_pi
   intro i
   exact (continuous_const.mul
-    ((continuous_apply _).comp continuous_subtype_val)).sub continuous_const
+    ((continuous_apply _).comp continuous_subtypeVal)).sub continuous_const
 
 theorem mat_cont (d : ℝ) (i j : ι) : Continuous (fun x : Params ι => mat d x i j) :=
   by
     have c (z : ι ⊕ ι × ι) : Continuous (fun x : Params ι => x.val z) :=
-      (continuous_apply z).comp continuous_subtype_val
+      (continuous_apply z).comp continuous_subtypeVal
     exact continuous_const.mul (((c (.inr (i, j))).add (c (.inr (j, i)))).sub continuous_const)
 
 theorem vec_bound (x : Params ι) (i : ι) : |vec x i| ≤ 1 := by

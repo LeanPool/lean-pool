@@ -134,7 +134,7 @@ lemma brownianMotion_memLp_2
     MeasureTheory.MemLp (W.W s) 2 P := by
   by_cases hs_neg : s < 0
   · -- s < 0: W_s = 0 a.s.
-    rw [MeasureTheory.memLp_iff,
+    rw [MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0),
       MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by simp)
         (W.measurable_eval s).aestronglyMeasurable]
     have h_zero : ∀ᵐ ω ∂P, ‖W.W s ω‖ₑ ^ ((2 : ℝ≥0∞).toReal) = 0 := by
@@ -146,7 +146,7 @@ lemma brownianMotion_memLp_2
   have hs := hs_neg
   by_cases hs_zero : s = 0
   · subst hs_zero
-    rw [MeasureTheory.memLp_iff,
+    rw [MeasureTheory.memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0),
       MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by simp)
         (W.measurable_eval 0).aestronglyMeasurable]
     have h_zero : ∀ᵐ ω ∂P, ‖W.W 0 ω‖ₑ ^ ((2 : ℝ≥0∞).toReal) = 0 := by

@@ -320,7 +320,7 @@ theorem derivativeWordIndex_injective
       (a.toList : Multiset (Fin n)) =
         (b.toList : Multiset (Fin n)) := by
     have hfull := congrArg
-      (fun c : DerivIndex n m ↦ c.2.1) hab
+      (fun c : DerivIndex n m ↦ c.2.val) hab
     change
       (α : Multiset (Fin n)) + (a.toList : Multiset (Fin n)) =
         (α : Multiset (Fin n)) + (b.toList : Multiset (Fin n)) at hfull
@@ -332,7 +332,7 @@ theorem derivativeWordIndex_injective
     exact congrArg Multiset.card hrows
   apply Sigma.ext hord
   have hpq : ∀ s : Multiset (Fin n),
-      Multiset.card s = a.1.1 ↔ Multiset.card s = b.1.1 := by
+      Multiset.card s = a.1.val ↔ Multiset.card s = b.1.val := by
     intro s
     rw [congrArg Fin.val hord]
   exact (Subtype.heq_iff_coe_eq hpq).2 (by

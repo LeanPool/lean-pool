@@ -15,8 +15,9 @@ public meta import LeanPool.TernaryGoldbachCompletion.FastHex
 
 namespace SmallGoldbach.PilotPrimeProduct
 
-/-- The upstream product used for the modular inverse certificates. -/
-def modulus : Nat := packedHex% "\
+/-- Page 0 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage0%" : term =>
+  `("\
     2785ba776d8995038e036ee6f00e7af61fc577eb76ae85dac24644014c2824df0d8f7678\
     0d83e86a8f20637747ebadd80d4b7affc6b826f69ee1b706cb94100c5a88d3c9052e8ae6\
     4be7c689322d4640e358e40ac05ad0afd58ded8480efa2f2a5f65be113486ec0c41462a7\
@@ -196,7 +197,11 @@ def modulus : Nat := packedHex% "\
     0ff96a3544eaefae350404ab88b1fd29de51d0e92ef91a850ada7ceff4f2aac18f6ab845\
     154590309ca9c5b2e03b9d6461836f56b93a026a4d9cbc8e07b9dd9368695a80043dc1b8\
     d6fd32c29d00309e4c5de39e262df27418f00532e03cbe519dde502c4c740be6107eea35\
-    a4284fa60e9d333c9b8fc3b8a288d3f0069f34f0119f65c0025fe4a4ab6df3c296b7b9b6\
+    a4284fa60e9d333c9b8fc3b8a288d3f0069f34f0119f65c0025fe4a4ab6df3c296b7b9b6")
+
+/-- Page 1 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage1%" : term =>
+  `("\
     ea7eccd5f068f14c3804a89e0ff9dfcca9d59f0aaaca5dab097deb7ae823d7d47431e915\
     f41f74ab2b28b54183f80eef3b5276fadb61f83d35ae3c08e586c60ff509bc7b0de31f8c\
     6332b09c51c9d3315d6fb9878e5db46257d49023f6a0c8fc33c4284033a23c0bf9faae90\
@@ -376,7 +381,11 @@ def modulus : Nat := packedHex% "\
     b33c9d35305a0e321abfe5dab88d3c3e7c015396f11ef01cb3c7581619ac093a0669c2fe\
     0cc2a628b4c37183cb402876daf2b3055c3e8e088e9697552476d57999cba78f4ad31f8c\
     f94895d53a710cdd90c7714e08f3c91469326862244917d3799fa2843b10eb6bf81b2e3d\
-    55b9bd2641f01a1cbfd4635d5732159f7ab0da87346f0947224595c758fea234703e1520\
+    55b9bd2641f01a1cbfd4635d5732159f7ab0da87346f0947224595c758fea234703e1520")
+
+/-- Page 2 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage2%" : term =>
+  `("\
     cae688f3581dacde77150e3cb945da96d44709ff195a3538ceca78f3071732df7a538782\
     d70f25154e67ac1871896b3067cbfd57747014201a49bd516855074fda8651f47f7d1aaa\
     54957065f98258555af996f3edcc11eff4ad80cc8879122134c48a4a191283d69b5d2376\
@@ -556,7 +565,11 @@ def modulus : Nat := packedHex% "\
     2cdfce3dafdde5354f962b00e45ea008d615c9444cfd58af603a210d6561d02a62c519fb\
     165f7cf1bf55b2f7341b4ebe5a0d6375d943fbd369efb6155960c4d2c2dbf0dca97b8b80\
     00fbc95c62151c78419058333f58dbeb2e4e768e55d0585a9cba050ca4efc7e9b8e0f4d6\
-    2559ab2d1ebfef3c96cfcb37bc900442b9d5b4f1b952a79352330450a1765f8514f16434\
+    2559ab2d1ebfef3c96cfcb37bc900442b9d5b4f1b952a79352330450a1765f8514f16434")
+
+/-- Page 3 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage3%" : term =>
+  `("\
     af62f00bf0e72b2f2afe1b85e2bba139670a9d7541623cf74480caab31cf9e6b22bc3e30\
     5f091e981e445580724a3b305611e56cb082e72c8492b2f935bcca6576e11f16f0798b83\
     cbc56315ed1685518799adde31c156cc8564b8fcca8bee30223cc0da28e3a57449d176c2\
@@ -736,7 +749,11 @@ def modulus : Nat := packedHex% "\
     1321ad1b99ab1c601d105a9b488e85f66ea72c6c1cbf5835a4862a29a9dafb08cf456635\
     155e4621a73f2574c4a1552e5f23d3c65d409701ad1cfd7ebcef3cbe77c7374225be932f\
     d4d165ebb942e9b0cccbfc9941b8e9ef4035583752d5ea7e54f8ed9e3b898d7a945da9e4\
-    ecad78cf936a6354decdcc388f3b8710bd2d61d9702c9c72633c3226c14ca02795577537\
+    ecad78cf936a6354decdcc388f3b8710bd2d61d9702c9c72633c3226c14ca02795577537")
+
+/-- Page 4 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage4%" : term =>
+  `("\
     64e2c0b1ef5babfff19a7aef3b1c75b4c19d118a11b68bf56ebc7ef604707cfa474022d1\
     62898aba2b312c520360825ad0d09d4ff65f685a0fee7ed8f8020ee192cacffe49b6a0a3\
     5604ea07534dacc067187e27bc1a5a340d7a36a45b1934eb33e52282539d04bade71ecc3\
@@ -916,7 +933,11 @@ def modulus : Nat := packedHex% "\
     e460322a524619bcb74d195483ab7ed1abe7801c5579de330bd56f401fb054cc8150aed5\
     52e1d9a30296382d944d59afa4e3973d61192e2fdfbadfb702c97d74bba8449fcf265731\
     4d09a0ed6eec993826b735cd844c796dc86fc06b5098cda0c48927da1c34a4e9c762f604\
-    997cde15b2bdd6c5b9f1bc4d41310dc1b23eceea7d2e37a3deb7f28d367b147976ec2d17\
+    997cde15b2bdd6c5b9f1bc4d41310dc1b23eceea7d2e37a3deb7f28d367b147976ec2d17")
+
+/-- Page 5 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage5%" : term =>
+  `("\
     68583c537359379444ffcca89724ada608cea98e7e15e8a7676cd572d570058d739f9373\
     8f10a88b97e66e546a3038ccce74dbf2fcd824633d47ff8ced4d03c7337523c319cf8881\
     cfd9f62c5941d4ac776fc4de6d55961d46e25db389d51377e2f391ae028257677a3c8f2b\
@@ -1096,7 +1117,11 @@ def modulus : Nat := packedHex% "\
     44b78c4acc8d157da0b8e3f3ae4096867570e100c97e1cb260587d4e7bcf89cdf7d0646b\
     f70b670c805653b679a8202c6a7036296f4ef8540c1c65c292c4a69afafdb76219a20d24\
     2dc36226068d8492e8ca40b17827f18f8d4058bb5d3344e4061447e661a86d316624f15a\
-    d06858df47f36b812c1118dea7a5c7bed125e4cabc24c036d6963c89dcce8577690f4653\
+    d06858df47f36b812c1118dea7a5c7bed125e4cabc24c036d6963c89dcce8577690f4653")
+
+/-- Page 6 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage6%" : term =>
+  `("\
     ebe7e155fac00ed165fb06a134d46bafc302a5f9ef3f26119feb514876bdadd803fd3750\
     61f534709e1517a9824c7d86b0ec49b17a28f7e864ca6d6797e25425d05d0824da7afe1a\
     a2bdee4ab5a3a469662605fb33709e44946cd7dad13d1f65ea1ddf2083778f176ecdc996\
@@ -1276,7 +1301,11 @@ def modulus : Nat := packedHex% "\
     101bf3ecfb9c8b63e62e89b43cda676315a01faa91c0978ebffa925342006f1a8427431b\
     8c57e89e9ba437b2efb34375e8a161b3afb1e8babade2841a7ce15d935d9e0866a80faa9\
     0d5dab674fe3b7cb7a68f8592216538aec8faa2f4aef53be4596e5a43f7e1df5b2b48883\
-    4c4ce9fc71df26cdb96023ba0f2d005f6010d52079a97bd234cb69e1d11283b64242b83d\
+    4c4ce9fc71df26cdb96023ba0f2d005f6010d52079a97bd234cb69e1d11283b64242b83d")
+
+/-- Page 7 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage7%" : term =>
+  `("\
     781714dc1341198d1cf576f5c1e5deb24f0bccf0c7186584da4d5a85a8336897b54b3703\
     22a6ec4ccad1fe432a4e79d559371034f7b833a0738a896956b9b55200a1639ac4d42711\
     f91ba6bebdc30ee633c12d3e83c681b81febb33bb07fd9aba04d412b21319b40445df8ef\
@@ -1456,7 +1485,11 @@ def modulus : Nat := packedHex% "\
     dcc8005e99dbc3dcaf6a31eedb79fff69518742ce80dd883c7cdf0867cb71846b9fa18a9\
     eafb1d1880d10f544eb9714f8b9871fe4127918c2007558dfdf92432a930b1885ee0e34a\
     87f8f758851d910bb63354794f6e62e76e06080e727e5085f0938fb71fbbf7a751f40016\
-    7d4416b10eb168ce928cbdf1506dfac9369f03eb6fd4ac32ce2044052bf2ea7545bf75a7\
+    7d4416b10eb168ce928cbdf1506dfac9369f03eb6fd4ac32ce2044052bf2ea7545bf75a7")
+
+/-- Page 8 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage8%" : term =>
+  `("\
     1649f76ce178fdb993725e4ffbeccf1da64698e8706a66fe337a63664ab25bad9c303868\
     53aadb1fda0d52c0cc748c26c5ea4311679feb2e5b092178e7473f3e952cb675579837b8\
     e964ee10138ed0c59e71c1ba985baad0d8c0f93457ad670fa881c65545750c111f492a98\
@@ -1636,7 +1669,11 @@ def modulus : Nat := packedHex% "\
     ab9798ce9c32b09b7726beb6ded46711ad2bc8167a11ad27cf6af641d5e89fa25248b0b1\
     e5cd262b9cef36f8b40e68bf6a72f676fbee6c2d2bd7b45c403d4c9b1287c1f18d322eef\
     2970b629e69da4531bfa7e3c57d7357bfc1c7798f046d609541dd5f44bc6ccc877ede179\
-    f2f9378c24edcd218222f7225a4f5b669e029dcbb57396bc16fe098b49b8b57c2fcbf5a8\
+    f2f9378c24edcd218222f7225a4f5b669e029dcbb57396bc16fe098b49b8b57c2fcbf5a8")
+
+/-- Page 9 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage9%" : term =>
+  `("\
     e045817d15214e0e4edcccf303f280a59668da93c4cd79bbaae10f467dda10257f8b4632\
     24208ce52dff58626b95d6e7cb6cb1e6624637997fcc733288cdcd20c47d8ce7a1872137\
     4e43b49c2d9a5e3593668ea67952090a41e40eb28f594346d74312fb70ff2a67e06d3ee4\
@@ -1816,7 +1853,11 @@ def modulus : Nat := packedHex% "\
     b41a81d0d82032e2106bc1b1f452443c965dbe64b9ca6eee736a7a6a6b149d74af2dfa7e\
     9a2084c80253794be063b3f66e38a10883bbda8390038a97d1bdb1b066dc7b05a9b327d2\
     3ed039411c498b23ee062129705d82b7194be74c9991cf9774fe2e1ee14c9cdf5f2b4cad\
-    19ae05d6281774e1c9c243f6599955a023fc070dff670f5164fd37c94b59e66be3149649\
+    19ae05d6281774e1c9c243f6599955a023fc070dff670f5164fd37c94b59e66be3149649")
+
+/-- Page 10 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage10%" : term =>
+  `("\
     24c96dc30fcf7f1505b6b7771bd5af8f5e26f964eaf09d70f2c0373ed6c421a5fcff234f\
     804db67f453665cd346925f34f276375c83d7fc21a1717588a338d59185549840b0efe8b\
     c7eadc123e1bfa23e6c50c1c6863f14cd5a01157a6a30ca51d06f241b66df4180918e4c8\
@@ -1996,7 +2037,11 @@ def modulus : Nat := packedHex% "\
     8efeda9ef748245556c522626b1c2101be960f832ab75b96878e4d25ffebf6911526bd4d\
     b80d5e7ec48b7a78282d1f086ac7af5f303b34ba4866fc76972095bf3bd14f9d5da809f4\
     a087a681aac1466fce7919594b143f49b5ea07ca131c298cc2e9db91636c89ce51c8c237\
-    d9cc01fedcbc56ca5969818371a20a3a75bcf14a6eb2fdcc8fb6deb973f5c20edb6beb02\
+    d9cc01fedcbc56ca5969818371a20a3a75bcf14a6eb2fdcc8fb6deb973f5c20edb6beb02")
+
+/-- Page 11 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage11%" : term =>
+  `("\
     c4792f75ec4dfe6afeb1a5ad540a74f7b5036c87aaec1a1a6e09f1994a14bda849fa512f\
     97d0cfe9680c31f9907d2f8a1e8af9b831ef0e6bb4eb0cc6ad777a9f6777c64af8d38eff\
     bd66a946d824ad11dddf2fbe64980b27596ba90dfb413a784fc826a2de7dc9c022befcbc\
@@ -2176,7 +2221,11 @@ def modulus : Nat := packedHex% "\
     e4ec2ed557c3d98c27ee2fb21245a4f7615dd394d12719ebee23861e7b7af5ee0ba6fd7c\
     792de3244d5ef7c189b5337276a8baf2e2ef66251e0ea1019b82b73b73cdff31f7aa3cc3\
     b0d9da87d897e245689de330b23fbda7ca9a3fda5d63255ebb15e1b9ee948b4611275e3c\
-    03136be3314aba7a61b51dfb77af1f75eb31dd1eb5fd84f94c956c51ea6e5385a6f6d598\
+    03136be3314aba7a61b51dfb77af1f75eb31dd1eb5fd84f94c956c51ea6e5385a6f6d598")
+
+/-- Page 12 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage12%" : term =>
+  `("\
     2d9ab0487a649eb935775c2f86ef1811eb40455e5367e704dfadb75ce54361b13a8dc9e3\
     8b6a82b169ba2080c95a4f04b806b696e07b016ace93f8399be55d14c2165ce29a956d73\
     3eba939522d493d8e5af08f8c09a8ed018323da5bde1997a516a2dcba2dadb6ece6c3492\
@@ -2356,7 +2405,11 @@ def modulus : Nat := packedHex% "\
     b6a80cfd89c43af698bc4123755e263a24722f06ca6ba84b3d46253ade5e216f250b6281\
     e5dee4caa853b534bdc46649fb80bb00c633e7ec45bd30ffd1ef2c2d32fef46c6fa496b0\
     c7f45673b02671c3ba7fa1524b513c9b9e2b307701febb5fb914a7433f1b7d8a2a618cd9\
-    d2cf9ba1f8258da748baf2a662fd04205af764f2766b67f631567ddba7a6c779a3562ec8\
+    d2cf9ba1f8258da748baf2a662fd04205af764f2766b67f631567ddba7a6c779a3562ec8")
+
+/-- Page 13 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage13%" : term =>
+  `("\
     0b91caa570d2f3ee987f048816fccc3f744aeb198a8818c6bf074a53f803d3bc1c65a59f\
     acbe811fa6fe7afe0000410e43e0a349f39e8c9a0d6d586f0fe653f4620f32d64d2685e1\
     e872c3a41f719982f76ff779f0ecb52f52ac223d34c56f297cbf4aabe8071909d74627fd\
@@ -2536,7 +2589,11 @@ def modulus : Nat := packedHex% "\
     e4ecd404696a42397d0f01313a711bf9b2b9bbbf4adf47335aaf5c94ae195b30052424fe\
     a891f45718821d43407acfab8a5bdbf4d7ef8c29fc5fbe87102c9dece8ac737425c74118\
     87ef578e3089a06e41fea2be8566137acbc473992f57879f6f4a7ad752c4583730fb1c2b\
-    cff80d0799afce8fef283dacac70996f4bcdaa0e1ac5775bbcb7331244dff18065b2a3c3\
+    cff80d0799afce8fef283dacac70996f4bcdaa0e1ac5775bbcb7331244dff18065b2a3c3")
+
+/-- Page 14 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage14%" : term =>
+  `("\
     14613ef57d65ce02cb26b3d4a054d9e46c85173a88e1d39b749ae7dda76aa1c1072ecbd2\
     eb6e9107892568422f9aa20aa0ad24acac3cbc92b1ccc060cda142580cd01754747427b8\
     7df69ce9a9cd543a7b80dc6e114d0a55784373d465f085a10530f0220540aa9ba5556c6f\
@@ -2716,7 +2773,11 @@ def modulus : Nat := packedHex% "\
     263d44964d5168b2cba35b82d92408f5e8925c8021192fd0db5cd80977eefd28852095da\
     a304c6167b89eb36de9f9a0a911724fa61620458937f9423379a893f4ffcb31746a41993\
     b05ebbe8b1965732546d70d8f3b7b1015f099f97f868da91747e2cd58d0a1089820eb244\
-    82cdb7898b8fd3dce102f7c5b2102fadd9fa03787b452b24d4757698985bbff716e70cd6\
+    82cdb7898b8fd3dce102f7c5b2102fadd9fa03787b452b24d4757698985bbff716e70cd6")
+
+/-- Page 15 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage15%" : term =>
+  `("\
     c283f0ef70e9762da389b0b2a2fd58c842ffd34f9fdc27a058f3bd82f704dc6b2f943fa0\
     dcaf70b5152694cffd42235e5ec8c4e6194eee806e31809acf2ad4b2b1aaa66a400fd3ce\
     f75158f6817aa9d5393fd442079aff107c6e1512799ea935bdceff73f319f6e7ef0059e5\
@@ -2896,7 +2957,11 @@ def modulus : Nat := packedHex% "\
     cd094d488d5598392e92446349ba77f97cba3e3b6a4112e0f26d81e2e0c51317d1138054\
     a7da633a30c364fe56b49931fc238af6b42fafcc5018898b33d054fe709a86c5876923d4\
     5f16036a3e9acb2d8a5f2e9a6fec95b2158aa0fc2588ac8fdc7ae8c00651c72fa92918e8\
-    b534c201698b20490333b56793067c97fbf1ba62a47270bad941a6d42e693fca774be18a\
+    b534c201698b20490333b56793067c97fbf1ba62a47270bad941a6d42e693fca774be18a")
+
+/-- Page 16 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage16%" : term =>
+  `("\
     f6cbc7d096f35ca12ba82e1f3ed654b9fe365af434dbdf8864f040973863904c124f5bcb\
     8d979906cb3affe9769e6e57dc3a2d445f927a67954a025d0255138f4b5b661f73ce8f2b\
     08cb8a763b113aa347b7436889dd2b0f22a70829135fb847a8769370973082d47ed87b97\
@@ -3076,7 +3141,11 @@ def modulus : Nat := packedHex% "\
     940c61f5fd632462834023b65b272d8f059aa18a2c959004e81dcc2c053e47a49455778e\
     d21539e5e5501334266e153b198dd35823960e5f7b7d0cc47cdba177a913d0a77c50676b\
     ba97a3971a2c42cba68087db93330e26d2439b69bbf567e0d9a1644aaf992e0ad719dda4\
-    114bf99636975fbfeb012ced635e392966ec1dd62dc24077c648b3930fd470ef21ac5942\
+    114bf99636975fbfeb012ced635e392966ec1dd62dc24077c648b3930fd470ef21ac5942")
+
+/-- Page 17 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage17%" : term =>
+  `("\
     c29df044e3436d1690608142d14da30063393a507e5e5cc677fedbf574ac542745cacfd1\
     8b1eb83a0aaca51ee788583c2f7a2eca75def91c2b46ed21a10c53933f46100e4844e0bc\
     c60b5174b1857a372533c900e4c7effaa0fc2f85c3b6beadd9ee07cea8ed969ac80b2a88\
@@ -3256,7 +3325,11 @@ def modulus : Nat := packedHex% "\
     53332afeede04a992d4ab5923a4010670e403c83e93af525dc2b4df70b764899380beedf\
     db8f0bb42dd0db45ec3577c5e00930e541523eeecf8ce30d7a2a9a4cdb2ae85d404d44c2\
     c9de6760e2c7bdb6464787536d64e9023761e8f273dfc47642f954835c399fc3e2dc7482\
-    f6f19956c4a95580363ebf68b0a1ba7b32681bc8bf11fede9cb4121cb0441a5834a405e6\
+    f6f19956c4a95580363ebf68b0a1ba7b32681bc8bf11fede9cb4121cb0441a5834a405e6")
+
+/-- Page 18 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage18%" : term =>
+  `("\
     46da5f59fc7ea24ba582b12f974c63360874419466ac9c2ec3c9ae1eefe28747768df7d3\
     2088c83cf75df86c47ecfb3ef0634da23e06b7ac8fffacf6ea4841e48685d2fc53ee9c71\
     6ccae863b569d473ea8f21d508f973dc7bc25e4901298241fa7a8c5053d078f5f0b87123\
@@ -3436,7 +3509,11 @@ def modulus : Nat := packedHex% "\
     339bf0f042c0a307b7ff8c3812a8252d0518741025c55b0c6ffcf7a8bf8c857dedf8b337\
     061eb2e6f9fba89526c64c6b1e2193621865d27508c99317a8a48ce5f37a86823f871f62\
     7e59f7dcda7c5e97012c6700c7a8ee16ef4774cff8dd662a89808cd09af6d97c8c92bafa\
-    12039c747bb7d7f0d1616423e82e2c2b58100090aebc54bce7309bab59a8a4062c3dcdc4\
+    12039c747bb7d7f0d1616423e82e2c2b58100090aebc54bce7309bab59a8a4062c3dcdc4")
+
+/-- Page 19 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage19%" : term =>
+  `("\
     e8ece42145019f67fca86891d8fe11a856b50929614615cdcd491721dae61f2d5cd8c730\
     88803749bcfac4a0ba97141b040385c46718073438dd81f43715c831253842923f5dae2f\
     69db569d7300a0afc7b8965e59838322c38f04fc319513ad32611bc282d3beaedc5fa10c\
@@ -3616,7 +3693,11 @@ def modulus : Nat := packedHex% "\
     93eb520e3a7e7348abe5257be3c746bb00bdd68ae354718fb82b36d54d11bc7205839fbe\
     fdbd02b36b94f1d0165aea081554da87d8dac74d8a710a8950d9dad098fc5a08f4b87e72\
     e9fbf5b5b1e3c70c364284b61ae4d223b20cb7acde6a354f4c887af2f028330b598e754a\
-    58b7897065929f956df752494916d23c9a9e54fe6ae4034186ac0cfd9340c6c1e0718fc4\
+    58b7897065929f956df752494916d23c9a9e54fe6ae4034186ac0cfd9340c6c1e0718fc4")
+
+/-- Page 20 of the hexadecimal digits of `modulus`. -/
+local macro "modulusPage20%" : term =>
+  `("\
     dc826f0c3f582c60f0e152cf4964c6209f37012fb189d906770171aac0c52574b17ff9c6\
     a214bcd3b336a7a0b1ffb06e41e2ae7031708bc728600eb5cce7f131dd42f5c3a22b14f1\
     2d4420dea55e0b34c1480f67f7a874ff570be2a7ee7c892f0226c4ffdd31d9570a62bddc\
@@ -3778,6 +3859,12 @@ def modulus : Nat := packedHex% "\
     cbfb0f57b30604899cb9b707c00485a38c54086787dd4cff29526d6a07b7bb775e3b57bc\
     ac3451c6ac799467a5020adaffa899cdda73f6be75eec5602a68299af7c53372cb4d03a8\
     5cc1bada3f9d0fae2b7d997320183815852c427f6d9892e2f803ca104c2302f9f0fac60b\
-    7f6"
+    7f6")
+
+/-- The upstream product used for the modular inverse certificates. -/
+def modulus : Nat := packedHexPages% [modulusPage0%, modulusPage1%, modulusPage2%, modulusPage3%,
+  modulusPage4%, modulusPage5%, modulusPage6%, modulusPage7%, modulusPage8%, modulusPage9%,
+  modulusPage10%, modulusPage11%, modulusPage12%, modulusPage13%, modulusPage14%, modulusPage15%,
+  modulusPage16%, modulusPage17%, modulusPage18%, modulusPage19%, modulusPage20%]
 
 end SmallGoldbach.PilotPrimeProduct

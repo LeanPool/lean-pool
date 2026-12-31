@@ -306,8 +306,8 @@ theorem isQualitativeEllipticField_of_aeUniformlyEllipticField
 /-- Every field of the coefficient space `Ω` satisfies the analytic local
 integrability condition. -/
 theorem isQualitativeEllipticField_coeffSpace (a : CoeffSpace d) :
-    IsQualitativeEllipticField (⇑a.1) :=
-  isQualitativeEllipticField_of_aeUniformlyEllipticField a.2
+    IsQualitativeEllipticField (⇑a.val) :=
+  isQualitativeEllipticField_of_aeUniformlyEllipticField a.property
 
 end
 

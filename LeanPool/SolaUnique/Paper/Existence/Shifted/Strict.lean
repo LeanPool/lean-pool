@@ -149,7 +149,7 @@ theorem lem_shifted.strict {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ
   have hq := shifted_qe_finite Ω hΩb hΩL p hp hpn a₀ μ v hv G vt hrep
   have hpolar : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) | ¬ (vt x ≠ ⊤ ∧ vt
       x ≠ ⊥)}) :=
-    isPolar_mono (by rintro x ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩) hq
+    isPolar_mono (by rintro x ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩) hq
   have hfiniteAE : ∀ᵐ x : ↥(Problem.dirichlet.carrier Ω) ∂μd.totalVariation, vt x ≠ ⊤ ∧ vt x ≠ ⊥ :=
     ae_of_isPolar_exception hdec.2.1 hpolar
   have hevent : ∀ᵐ x : ↥(Problem.dirichlet.carrier Ω) ∂μd.variation, ∀ᶠ m : ℕ in atTop, x ∈ E m

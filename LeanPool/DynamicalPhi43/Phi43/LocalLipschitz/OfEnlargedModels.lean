@@ -56,9 +56,9 @@ private theorem exists_small_dist_sol {c : ℝ} {f : SpaceTime → ℝ} {u₀ : 
     {u : ℝ → C(Torus3, ℝ)} (hu : IsClassicalSolution c f u₀ u) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ s : ℝ, 0 ≤ s → s < δ → ‖u s - u 0‖ < ε := by
   let F : C(Set.Ici (0 : ℝ) × Torus3, ℝ) :=
-    ⟨fun p => u p.1.1 p.2, hu.continuousOn.comp_continuous
-      (by fun_prop : Continuous fun p : Set.Ici (0 : ℝ) × Torus3 => (p.1.1, p.2))
-      (fun p => ⟨p.1.2, Set.mem_univ _⟩)⟩
+    ⟨fun p => u p.1.val p.2, hu.continuousOn.comp_continuous
+      (by fun_prop : Continuous fun p : Set.Ici (0 : ℝ) × Torus3 => (p.1.val, p.2))
+      (fun p => ⟨p.1.property, Set.mem_univ _⟩)⟩
   have hc : Continuous (ContinuousMap.curry F) := (ContinuousMap.curry F).continuous
   obtain ⟨δ, hδ, h⟩ := Metric.continuousAt_iff.1
     (hc.continuousAt (x := ⟨0, Set.mem_Ici.2 le_rfl⟩)) ε hε
@@ -84,7 +84,7 @@ private theorem exists_pos_sub_le {c c' : ℝ} {f g : SpaceTime → ℝ} {u₀ :
   have hs1 : s' < δ₁ := (min_le_right _ _).trans_lt (hm.trans_le (min_le_left _ _))
   have hs2 : s' < δ₂ := (min_le_right _ _).trans_lt (hm.trans_le (min_le_right _ _))
   refine ⟨s', hs0, min_le_left _ _, ?_⟩
-  have hη : (η : ℝ) ≤ 0 := η.2.le
+  have hη : (η : ℝ) ≤ 0 := η.property.le
   have e : u s' - v s' = (u s' - u 0) - (v s' - v 0) := by
     rw [hu.initial, hv.initial]; abel
   refine (holderBesovENorm_le hη _).trans ?_
@@ -93,7 +93,7 @@ private theorem exists_pos_sub_le {c c' : ℝ} {f g : SpaceTime → ℝ} {u₀ :
   linarith [h₁ s' hs0.le hs1, h₂ s' hs0.le hs2]
 
 theorem one_le_stepK (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) {L B : ℝ} (hL : 0 ≤ L) (hB : 0 ≤ B) :
+    (hκη : κ.val < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) {L B : ℝ} (hL : 0 ≤ L) (hB : 0 ≤ B) :
     1 ≤ stepK κ η hη₁ hκη N hN L B := by
   have h1 : 0 ≤ Composition.compK' κ η hη₁ hκη N hN (forcingGc N κ) (stepL N κ L B)
       (stepB B) :=
@@ -113,7 +113,7 @@ theorem one_le_stepK (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : �
 /-- **The local Lipschitz step from a family of enlarged models.** -/
 theorem phi43LocalLipschitz_of_enlargedFamily {κ : Kappa} {N : ℕ} (hN : 5 ≤ N)
     {η : NegExponent} (hη : (η : ℝ) ∈ Set.Ioo (-(2 / 3 : ℝ)) (-(1 / 2 : ℝ)))
-    (hκη : κ.1 < -(1 / 2 : ℝ) - η)
+    (hκη : κ.val < -(1 / 2 : ℝ) - η)
     (F : (noise : CanonicalNoise) → (Cg : ℝ) → (q : ℕ) →
       (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
         ‖iteratedFDeriv ℝ k noise.zeta z‖ ≤ Cg * (1 + parabolicNorm z) ^ q) →
@@ -145,7 +145,7 @@ theorem phi43LocalLipschitz_of_enlargedFamily {κ : Kappa} {N : ℕ} (hN : 5 ≤
               ψ') := by
   have hN3 : 3 ≤ N := by omega
   have hη₁ : -2 / 3 < (η : ℝ) := by linarith [hη.1]
-  have hκη' : κ.1 < -1 / 2 - η := by linarith
+  have hκη' : κ.val < -1 / 2 - η := by linarith
   intro T L B hT hL hB
   set t₀ := stepTime κ η hη₁ hκη' N hN3 L B with ht₀
   set K := stepK κ η hη₁ hκη' N hN3 L B with hK

@@ -121,10 +121,10 @@ theorem exists_time {f : 𝕀 → T} (hf : Continuous f) {O : Set T} (hO : IsOpe
   obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp (hO.preimage hf) 0 h0
   have hpos : 0 < min 1 (ε / 2) := lt_min one_pos (by positivity)
   refine ⟨⟨min 1 (ε / 2), hpos.le, min_le_left _ _⟩, hpos, fun s hs => hb ?_⟩
-  have hs' : s.1 ≤ ε / 2 := le_trans hs (min_le_right _ _)
+  have hs' : s.val ≤ ε / 2 := le_trans hs (min_le_right _ _)
   rw [mem_ball, Subtype.dist_eq]
-  have h₁ := s.2.1
-  change dist s.1 0 < ε
+  have h₁ := s.property.1
+  change dist s.val 0 < ε
   rw [Real.dist_eq, sub_zero, abs_of_nonneg h₁]
   linarith
 
@@ -143,26 +143,26 @@ theorem path_split_aux (f : C(𝕀, T)) {u v : T} (h0 : f 0 = u) (h1 : f 1 = v) 
       simp [seg]
     rw [e]
     exact subP_trans f 0 t 1
-  · change ((1 - s.1) * (0 : 𝕀).1 + s.1 * t.1) ≤ t.1
-    have := s.2.2
-    have := t.2.1
+  · change ((1 - s.val) * (0 : 𝕀).val + s.val * t.val) ≤ t.val
+    have := s.property.2
+    have := t.property.1
     simp only [Icc.coe_zero, mul_zero, zero_add]
     nlinarith
   · intro h₁ h₂
-    change 0 < ((1 - s.1) * (0 : 𝕀).1 + s.1 * t.1)
-    have h₁' : 0 < s.1 := h₁
-    have h₂' : 0 < t.1 := h₂
+    change 0 < ((1 - s.val) * (0 : 𝕀).val + s.val * t.val)
+    have h₁' : 0 < s.val := h₁
+    have h₂' : 0 < t.val := h₂
     simp only [Icc.coe_zero, mul_zero, zero_add]
     positivity
-  · change t.1 ≤ ((1 - s.1) * t.1 + s.1 * (1 : 𝕀).1)
-    have := s.2.1
-    have := t.2.2
+  · change t.val ≤ ((1 - s.val) * t.val + s.val * (1 : 𝕀).val)
+    have := s.property.1
+    have := t.property.2
     simp only [Icc.coe_one, mul_one]
     nlinarith
   · intro h₁ h₂
-    change ((1 - s.1) * t.1 + s.1 * (1 : 𝕀).1) < 1
-    have h₁' : s.1 < 1 := h₁
-    have h₂' : t.1 < 1 := h₂
+    change ((1 - s.val) * t.val + s.val * (1 : 𝕀).val) < 1
+    have h₁' : s.val < 1 := h₁
+    have h₂' : t.val < 1 := h₂
     simp only [Icc.coe_one, mul_one]
     nlinarith
 
@@ -179,8 +179,8 @@ theorem trans_mem_of_pos {a b c : T} {p : Path a b} {q : Path b c} {ρ : Set T}
   rw [Path.trans_apply]
   split_ifs with h
   · refine hp _ ?_
-    have ht' : 0 < t.1 := ht
-    change 0 < 2 * t.1
+    have ht' : 0 < t.val := ht
+    change 0 < 2 * t.val
     positivity
   · exact hq _
 
@@ -198,11 +198,11 @@ theorem paths_homotopic_in_open {Λ : Set T} (hΛ : IsOpenDisc Λ) {a b : T} (p 
   let q' : Path (⟨a, ha⟩ : Λ) ⟨b, hb⟩ := ⟨⟨fun t => ⟨q t, hq ⟨t, rfl⟩⟩, by fun_prop⟩, by simp, by
     simp⟩
   have h : p'.Homotopic q' := SimplyConnectedSpace.paths_homotopic _ _
-  have h2 := h.map ⟨Subtype.val, continuous_subtype_val⟩
-  have e1 : p'.map continuous_subtype_val = p := by
+  have h2 := h.map ⟨Subtype.val, continuous_subtypeVal⟩
+  have e1 : p'.map continuous_subtypeVal = p := by
     ext t
     rfl
-  have e2 : q'.map continuous_subtype_val = q := by
+  have e2 : q'.map continuous_subtypeVal = q := by
     ext t
     rfl
   have e3 := h2

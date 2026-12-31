@@ -146,6 +146,13 @@ private lemma horizon_inverse_weight_le_budget (p eps M D : ℝ) (hp : 1 < p)
   rw [div_le_div_iff₀ hden hMD]
   linarith only [hcore]
 
+private theorem recoverPhysicalPoint (center x : Point d) (D : ℝ) (hD : 0 < D) :
+    center + D • ((1 / D) • (x - center)) = x := by
+  ext i
+  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  field_simp [hD.ne']
+  ring
+
 theorem terminal_gradient_le (p eps M D : ℝ) (hp : 1 < p) (hp2 : p < 2)
     (heps : 0 < eps) (hM : 0 < M) (hD : 0 < D)
     (inst : PositiveInstance p d x0) (hDR : inst.R ≤ D)
@@ -162,12 +169,7 @@ theorem terminal_gradient_le (p eps M D : ℝ) (hp : 1 < p) (hp2 : p < 2)
   obtain ⟨xstar, hxstar, hradius⟩ := exists_minimizer_at_radius inst hp
   have hxD : lpNorm p (xstar - x0) ≤ D := hradius.trans_le hDR
   let z : Point d := (1 / D) • (xstar - x0)
-  have hzphys : x0 + D • z = xstar := by
-    dsimp [z]
-    ext i
-    simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-    field_simp [hD.ne']
-    ring
+  have hzphys : x0 + D • z = xstar := recoverPhysicalPoint x0 xstar D hD
   have hznorm : lpNorm p z ≤ 1 := by
     change O3.lpNorm p ((1 / D) • (xstar - x0)) ≤ 1
     rw [O3.Stage2RouteC.lpNorm_smul hp.le, abs_of_pos (one_div_pos.mpr hD)]
@@ -233,12 +235,7 @@ theorem terminal_gradient_le (p eps M D : ℝ) (hp : 1 < p) (hp2 : p < 2)
   let oracle₂ := phaseTwoOracle p eps M D x0 inst.oracle
   let ddata := dualData p n oracle₂
   let z₂ : Point d := (1 / D) • (xstar - center)
-  have hz₂phys : center + D • z₂ = xstar := by
-    dsimp [z₂]
-    ext i
-    simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-    field_simp [hD.ne']
-    ring
+  have hz₂phys : center + D • z₂ = xstar := recoverPhysicalPoint center xstar D hD
   have hzmin₂ : ∀ y, oracle₂.value z₂ ≤ oracle₂.value y := by
     intro y
     dsimp [oracle₂, phaseTwoOracle, normalizedPairOracle]

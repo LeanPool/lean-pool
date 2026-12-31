@@ -127,7 +127,7 @@ private lemma exists_ne_modEq_of_infinite {A : Set ℕ} (hinf : A.Infinite) {m :
     (hm : 0 < m) :
     ∃ x ∈ A, ∃ y ∈ A, x ≠ y ∧ (x : ℤ) ≡ (y : ℤ) [ZMOD (m : ℤ)] := by
   have hinfA : Infinite ↥A := Set.infinite_coe_iff.mpr hinf
-  let f : ↥A → Fin m := fun n ↦ ⟨n.1 % m, Nat.mod_lt n.1 hm⟩
+  let f : ↥A → Fin m := fun n ↦ ⟨n.val % m, Nat.mod_lt n.val hm⟩
   obtain ⟨⟨x, hxA⟩, ⟨y, hyA⟩, hne, hfeq⟩ := Finite.exists_ne_map_eq_of_infinite f
   have hxy : x ≠ y := fun h ↦ hne (Subtype.ext h)
   have hmod : x % m = y % m := congrArg Fin.val hfeq

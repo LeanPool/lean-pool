@@ -121,7 +121,7 @@ private theorem CuspBoundaryTopVanishing.overlapPhaseHomeomorph_symm_second_zero
   apply hexagon_second_eq_zero_of_baseFirstZero
   · exact
       (CuspCentralHomology.Radial.mem_baseCell_iff _).mpr
-        ((CuspCentralHomology.overlapPhaseHomeomorph C r hr hr1 hC hR a).symm q).2.2.2.le
+        ((CuspCentralHomology.overlapPhaseHomeomorph C r hr hr1 hC hR a).symm q).2.property.2.le
   · rw [baseTorusPoint_overlapPhaseHomeomorph_symm]
     exact hzero
 
@@ -130,12 +130,12 @@ private abbrev CuspBoundaryTopVanishing.AxisAnnulus (a : ℝ) :=
 
 private def CuspBoundaryTopVanishing.axisAnnulusInclusion (a : ℝ) :
     C(AxisAnnulus a, CuspCentralHomology.Radial.Annulus a) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem
     CuspBoundaryTopVanishing.axisAnnulus_ne_zero (a : ℝ) (ha : 0 ≤ a) (x : AxisAnnulus a) :
-    (x.1 : (CuspHoneycombTiling.Plane)) ≠ 0 :=
-  (CuspCentralHomology.Radial.cellGauge_pos_iff _).mp (ha.trans_lt x.1.2.1)
+    (x.val : (CuspHoneycombTiling.Plane)) ≠ 0 :=
+  (CuspCentralHomology.Radial.cellGauge_pos_iff _).mp (ha.trans_lt x.val.property.1)
 
 private def CuspBoundaryTopVanishing.axisAnnulusDirection : (CuspHoneycombTiling.Plane) :=
   ![0, (1 / 2 : ℝ)]
@@ -148,11 +148,11 @@ private theorem CuspBoundaryTopVanishing.axisAnnulusDirection_gauge :
 private def
     CuspBoundaryTopVanishing.axisAnnulusBlend (a : ℝ) (s : unitInterval) (x : AxisAnnulus a) :
     (CuspHoneycombTiling.Plane) :=
-  (1 - (s : ℝ)) • (x.1 : (CuspHoneycombTiling.Plane)) + (s : ℝ) • axisAnnulusDirection
+  (1 - (s : ℝ)) • (x.val : (CuspHoneycombTiling.Plane)) + (s : ℝ) • axisAnnulusDirection
 
 @[simp]
 private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_zero (a : ℝ) (x : AxisAnnulus a) :
-    axisAnnulusBlend a 0 x = (x.1 : (CuspHoneycombTiling.Plane)) := by simp [axisAnnulusBlend]
+    axisAnnulusBlend a 0 x = (x.val : (CuspHoneycombTiling.Plane)) := by simp [axisAnnulusBlend]
 
 @[simp]
 private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_one (a : ℝ) (x : AxisAnnulus a) :
@@ -160,7 +160,7 @@ private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_one (a : ℝ) (x : Axi
 
 private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_second (a : ℝ) (s : unitInterval)
     (x : AxisAnnulus a) : axisAnnulusBlend a s x 1 = (s : ℝ) / 2 := by
-  simp [axisAnnulusBlend, axisAnnulusDirection, x.2, div_eq_mul_inv]
+  simp [axisAnnulusBlend, axisAnnulusDirection, x.property, div_eq_mul_inv]
 
 private theorem
     CuspBoundaryTopVanishing.axisAnnulusBlend_ne_zero (a : ℝ) (ha : 0 ≤ a) (s : unitInterval)
@@ -182,22 +182,22 @@ private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_gauge_pos (a : ℝ) (h
 private theorem CuspBoundaryTopVanishing.axisAnnulusBlend_continuous (a : ℝ) :
     Continuous (fun p : unitInterval × AxisAnnulus a => axisAnnulusBlend a p.1 p.2) := by
   have hx :
-    Continuous (fun p : unitInterval × AxisAnnulus a => (p.2.1 : (CuspHoneycombTiling.Plane))) :=
-    continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    Continuous (fun p : unitInterval × AxisAnnulus a => (p.2.val : (CuspHoneycombTiling.Plane))) :=
+    continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
   exact
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul hx).add
-      ((continuous_subtype_val.comp continuous_fst).smul continuous_const)
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul hx).add
+      ((continuous_subtypeVal.comp continuous_fst).smul continuous_const)
 
 private def
     CuspBoundaryTopVanishing.axisAnnulusRadius (a : ℝ) (s : unitInterval) (x : AxisAnnulus a) :
     ℝ :=
   CuspCentralHomology.Radial.radiusBlend ((a + 1) / 2) s
-    (CuspCentralHomology.Radial.cellGauge (x.1 : (CuspHoneycombTiling.Plane)))
+    (CuspCentralHomology.Radial.cellGauge (x.val : (CuspHoneycombTiling.Plane)))
 
 @[simp]
 private theorem CuspBoundaryTopVanishing.axisAnnulusRadius_zero (a : ℝ) (x : AxisAnnulus a) :
     axisAnnulusRadius a 0 x =
-      CuspCentralHomology.Radial.cellGauge (x.1 : (CuspHoneycombTiling.Plane)) := by
+      CuspCentralHomology.Radial.cellGauge (x.val : (CuspHoneycombTiling.Plane)) := by
   simp [axisAnnulusRadius, CuspCentralHomology.Radial.radiusBlend]
 
 @[simp]
@@ -209,17 +209,17 @@ private theorem
     CuspBoundaryTopVanishing.axisAnnulusRadius_mem (a : ℝ) (ha1 : a < 1) (s : unitInterval)
     (x : AxisAnnulus a) : axisAnnulusRadius a s x ∈ Set.Ioo a 1 :=
   CuspCentralHomology.Radial.radiusBlend_mem (convex_Ioo a 1) ((a + 1) / 2)
-    ⟨by linarith, by linarith⟩ s _ x.1.2
+    ⟨by linarith, by linarith⟩ s _ x.val.property
 
 private theorem CuspBoundaryTopVanishing.axisAnnulusRadius_continuous (a : ℝ) :
     Continuous (fun p : unitInterval × AxisAnnulus a => axisAnnulusRadius a p.1 p.2) := by
   have hx :
-    Continuous (fun p : unitInterval × AxisAnnulus a => (p.2.1 : (CuspHoneycombTiling.Plane))) :=
-    continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    Continuous (fun p : unitInterval × AxisAnnulus a => (p.2.val : (CuspHoneycombTiling.Plane))) :=
+    continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd)
   exact
-    ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
           (CuspCentralHomology.Radial.cellGauge_continuous.comp hx)).add
-      ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
+      ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
 
 private def
     CuspBoundaryTopVanishing.axisAnnulusContractionPoint (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
@@ -276,10 +276,10 @@ private theorem CuspBoundaryTopVanishing.axisAnnulusContract_continuous (a : ℝ
 
 @[simp]
 private theorem CuspBoundaryTopVanishing.axisAnnulusContract_zero (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
-    (x : AxisAnnulus a) : axisAnnulusContract a ha ha1 0 x = x.1 := by
+    (x : AxisAnnulus a) : axisAnnulusContract a ha ha1 0 x = x.val := by
   apply Subtype.ext
   simp only [axisAnnulusContract_coe, axisAnnulusRadius_zero, axisAnnulusBlend_zero,
-    div_self (ha.trans_lt x.1.2.1).ne', one_smul]
+    div_self (ha.trans_lt x.val.property.1).ne', one_smul]
 
 @[simp]
 private theorem CuspBoundaryTopVanishing.axisAnnulusContract_one (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
@@ -494,7 +494,7 @@ private theorem CuspBoundaryTopVanishing.baseFirstZero_overlap_homotopic_phase
       AxisAnnulus a) :=
     ⟨fun x =>
       ⟨(e.symm (i x)).2,
-        overlapPhaseHomeomorph_symm_second_zero C r hr hr1 hC hR a (i x) (hzero x.1)⟩,
+        overlapPhaseHomeomorph_symm_second_zero C r hr hr1 hC hR a (i x) (hzero x.val)⟩,
       (e.symm.continuous.comp i.continuous).snd.subtype_mk _⟩
   let k : C(ToricSpace.CompactFibreTorus, CuspCentralHomology.overlapRegion C r hr a) :=
     ⟨fun z => e (z, axisAnnulusContractionPoint a ha ha1),
@@ -655,14 +655,14 @@ private theorem CuspBoundaryTopVanishing.baseTorusProjection_prescribedCollapse
         (CuspCollapse.centralProject C r hr
           (CuspControlledRetraction.prescribedCollapse (C 0) η x)) =
       CuspCentralHomology.baseTorusPoint
-        (CuspControlledRetraction.normalizedPosition (C 0) (x.1 : ToricSpace.Space)) := by
+        (CuspControlledRetraction.normalizedPosition (C 0) (x.val : ToricSpace.Space)) := by
   rw [baseTorusProjection_centralProject, CuspControlledRetraction.prescribedCollapse_modulus]
   change
     CuspCentralHomology.baseTorusPoint
         ((CuspHoneycomb.honeycombHomeomorph (C 0)).symm
           (CuspHoneycomb.honeycombHomeomorph (C 0)
             (CuspControlledRetraction.normalizedPosition (C 0)
-              (((CuspControlledRetraction.puncturedPolarHomeomorph η).symm x).2.1.1 :
+              (((CuspControlledRetraction.puncturedPolarHomeomorph η).symm x).2.val.val :
                 ToricSpace.Space)))) =
       _
   rw [Homeomorph.symm_apply_apply,
@@ -670,9 +670,9 @@ private theorem CuspBoundaryTopVanishing.baseTorusProjection_prescribedCollapse
   change
     CuspCentralHomology.baseTorusPoint
         (CuspControlledRetraction.normalizedPosition (C 0)
-          (ToricSpace.modulus (x.1 : ToricSpace.Space))) =
+          (ToricSpace.modulus (x.val : ToricSpace.Space))) =
       _
-  rw [normalizedPosition_modulus (C 0) x.2]
+  rw [normalizedPosition_modulus (C 0) x.property]
 
 private theorem CuspBoundaryTopVanishing.inverseDisplacement_positiveTwist_frozen
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (t : ℂ) :
@@ -769,7 +769,7 @@ private theorem CuspBoundaryTopVanishing.periodEquiv_split (D : SpecialPeriods.C
 private def CuspBoundaryTopVanishing.periodLogCover (D : SpecialPeriods.CuspFamily.Data)
     (s : SpecialPeriods.CuspFamily.LogBase D.radius) (x : RealPlane₄) :
     CuspUniformization.LogCover D.radius :=
-  ⟨((s : ℂ), D.periods.periodEquiv s x), s.2⟩
+  ⟨((s : ℂ), D.periods.periodEquiv s x), s.property⟩
 
 private def
     CuspBoundaryTopVanishing.periodPointPunctured (D : SpecialPeriods.CuspFamily.Data) (η : ℝ)
@@ -790,7 +790,7 @@ private theorem
     CuspBoundaryTopVanishing.periodPointPunctured_coe (D : SpecialPeriods.CuspFamily.Data)
     (η : ℝ) (s : SpecialPeriods.CuspFamily.LogBase D.radius)
     (hη : ‖CuspUniformization.exponential (s : ℂ)‖ ≤ η) (x : RealPlane₄) :
-    ((periodPointPunctured D η s hη x).1 : ToricSpace.Space) =
+    ((periodPointPunctured D η s hη x).val : ToricSpace.Space) =
       CuspUniformization.totalExponentialPoint (periodLogCover D s x) :=
   rfl
 
@@ -798,8 +798,8 @@ private theorem CuspBoundaryTopVanishing.periodPointPunctured_quotient
     (D : SpecialPeriods.CuspFamily.Data) (η : ℝ) (hηr : η < D.radius)
     (s : SpecialPeriods.CuspFamily.LogBase D.radius)
     (hη : ‖CuspUniformization.exponential (s : ℂ)‖ ≤ η) (x : RealPlane₄) :
-    (CuspRetraction.closedQuotientMap D.correction hηr (periodPointPunctured D η s hη x).1).1 =
-      (CuspUniformization.puncturedCuspCover D.correction D.radius (periodLogCover D s x)).1 :=
+    (CuspRetraction.closedQuotientMap D.correction hηr (periodPointPunctured D η s hη x).val).val =
+      (CuspUniformization.puncturedCuspCover D.correction D.radius (periodLogCover D s x)).val :=
   rfl
 
 private theorem CuspBoundaryTopVanishing.periodPointPunctured_eq_markedPoint
@@ -877,14 +877,14 @@ private abbrev
 private def CuspBoundaryTopVanishingCircle.normCircleIntoClosed (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (r η ρ : ℝ) (hρη : ρ ≤ η) : C(NormCircle C r ρ, CuspRetraction.ClosedQuotient C r η)
     where
-  toFun q := ⟨q.1, q.2.trans_le hρη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun q := ⟨q.val, q.property.trans_le hρη⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem CuspBoundaryTopVanishingCircle.normCircle_projection_ne_zero
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r ρ : ℝ) (hρ : 0 < ρ) (q : NormCircle C r ρ) :
     CuspQuotient.projection C r q ≠ 0 := by
   apply norm_pos_iff.mp
-  rw [q.2]
+  rw [q.property]
   exact hρ
 
 private def
@@ -892,8 +892,9 @@ private def
     (r : ℝ) (hr : 0 < r) (η ρ : ℝ) (hρ : 0 < ρ) (hρη : ρ ≤ η) (hηr : η < r)
     (q : NormCircle C r ρ) : CuspRetraction.QuotientCentralFibre C r :=
   CuspControlledRetraction.prescribedActualFibreCollapse C r hr hηr
-    (CuspQuotient.projection C r q) (normCircle_projection_ne_zero C r ρ hρ q) (q.2.trans_le hρη)
-    ⟨q.1, rfl⟩
+    (CuspQuotient.projection C r q) (normCircle_projection_ne_zero C r ρ hρ q)
+        (q.property.trans_le hρη)
+    ⟨q.val, rfl⟩
 
 private def
     CuspBoundaryTopVanishingCircle.HasPrescribedCircleEndpoint (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -901,8 +902,8 @@ private def
     (R : C(CuspRetraction.ClosedQuotient C r η, CuspRetraction.QuotientCentralFibre C r)) :
     Prop :=
   ∀ (hηr : η < r) (x : CuspControlledRetraction.PuncturedClosedTube η),
-    ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = ρ →
-      R (CuspRetraction.closedQuotientMap C hηr x.1) =
+    ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = ρ →
+      R (CuspRetraction.closedQuotientMap C hηr x.val) =
         CuspCollapse.centralProject C r hr
           (CuspControlledRetraction.straightenedPrescribedCollapse C η x)
 
@@ -913,7 +914,7 @@ private theorem CuspBoundaryTopVanishingCircle.controlledRetraction_actualFibre_
     (q : CuspControlledRetraction.ActualQuotientFibre C r t) :
     R
         ((CuspControlledRetraction.quotientLevelFibreHomeomorph C r η t (hnorm.trans_le hρη)).symm
-            q).1 =
+            q).val =
       CuspControlledRetraction.prescribedActualFibreCollapse C r hr hηr t ht (hnorm.trans_le hρη)
         q := by
   have he :=
@@ -931,7 +932,7 @@ private theorem CuspBoundaryTopVanishingCircle.controlledRetraction_normCircle_e
     (hEnd : HasPrescribedCircleEndpoint C r hr η ρ R) (q : NormCircle C r ρ) :
     R (normCircleIntoClosed C r η ρ hρη q) = prescribedCircleCollapse C r hr η ρ hρ hρη hηr q :=
   controlledRetraction_actualFibre_eq C r hr η ρ hρη hηr R hEnd (CuspQuotient.projection C r q)
-    (normCircle_projection_ne_zero C r ρ hρ q) q.2 ⟨q.1, rfl⟩
+    (normCircle_projection_ne_zero C r ρ hρ q) q.property ⟨q.val, rfl⟩
 
 private theorem CuspBoundaryTopVanishingCircle.prescribedCircleCollapse_continuous_of_endpoint
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r : ℝ) (hr : 0 < r) (η ρ : ℝ) (hρ : 0 < ρ) (hρη : ρ ≤ η)
@@ -959,13 +960,13 @@ private theorem
         R
           ((CuspControlledRetraction.quotientLevelFibreHomeomorph C r η t
                   (hnorm.trans_le hρη)).symm
-              q).1) =
+              q).val) =
       CuspControlledRetraction.prescribedActualFibreCollapse C r hr hηr t ht
         (hnorm.trans_le hρη) :=
     funext (controlledRetraction_actualFibre_eq C r hr η ρ hρη hηr R hEnd t ht hnorm)
   rw [← he]
   exact
-    (R.continuous.comp continuous_subtype_val).comp
+    (R.continuous.comp continuous_subtypeVal).comp
       (CuspControlledRetraction.quotientLevelFibreHomeomorph C r η t
           (hnorm.trans_le hρη)).symm.continuous
 
@@ -1006,7 +1007,7 @@ private theorem CuspBoundaryTopVanishingCircle.exists_controlled_circle_retracti
                                         R
                                             ((CuspControlledRetraction.quotientLevelFibreHomeomorph
                                                     C r η t (hnorm.trans_le hρη)).symm
-                                                q).1 =
+                                                q).val =
                                           CuspControlledRetraction.prescribedActualFibreCollapse C
                                             r hr hηr t ht (hnorm.trans_le hρη) q := by
   obtain ⟨η₀, hη₀, hη₀r, hη₀1, hret⟩ :=
@@ -1065,7 +1066,7 @@ private theorem CuspBoundaryGammaZero.restrictedMonodromy_coordinateProjection (
 private def
     CuspBoundaryGammaZero.fibreMap : C(PeriodTorusHigherHomology.ProductTorus 3, RealTorus₄) :=
   PeriodFamily.GammaZero.fibreInclusion.comp
-    (PeriodFamily.GammaZero.fibreHomeomorph.symm :
+    (PeriodFamily.GammaZero.fibreHomeomorph.symm.toContinuousMap :
       C(PeriodTorusHigherHomology.ProductTorus 3, PeriodFamily.GammaZero.Fibre))
 
 @[simp]
@@ -1171,7 +1172,7 @@ private def CuspBoundaryTopVanishing.gammaBoundaryToPunctured (D : SpecialPeriod
 private def CuspBoundaryTopVanishing.gammaBoundaryToFull (D : SpecialPeriods.CuspFamily.Data)
     (h : ThreefoldOverlapMappingTorus.Cusp.Height D.radius) :
     C(CuspBoundaryGammaZero.Boundary, CuspQuotient.QuotientSpace D.correction D.radius) :=
-  (⟨Subtype.val, continuous_subtype_val⟩ :
+  (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(CuspUniformization.PuncturedQuotient D.correction D.radius,
           CuspQuotient.QuotientSpace D.correction D.radius)).comp
     (gammaBoundaryToPunctured D h)
@@ -1273,7 +1274,7 @@ private def
         (ThreefoldOverlapMappingTorus.Cusp.heightContraction D.radius h₀ (p.1, h₁),
           CuspBoundaryGammaZero.boundaryMap p.2)).val
   continuous_toFun :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       ((ThreefoldOverlapMappingTorus.Cusp.puncturedProductHomeomorph D).symm.continuous.comp
         (((ThreefoldOverlapMappingTorus.Cusp.heightContraction D.radius h₀).continuous.comp
               (continuous_fst.prodMk continuous_const)).prodMk
@@ -1318,7 +1319,7 @@ private theorem CuspBoundaryTopVanishing.gammaBoundaryToClosed_realCoordinates
       CuspRetraction.closedQuotientMap D.correction hηr
         (periodPointPunctured D η
             (ThreefoldOverlapMappingTorus.Cusp.logPoint D.radius D.radius_pos t h)
-            ((logPoint_exponential_norm D h t).trans_le hη) (Fin.cons 0 x)).1 := by
+            ((logPoint_exponential_norm D h t).trans_le hη) (Fin.cons 0 x)).val := by
   apply Subtype.ext
   rw [gammaBoundaryToClosed_coe, periodPointPunctured_quotient]
   exact gammaBoundaryToFull_realCoordinates D h t x
@@ -1397,7 +1398,7 @@ private def
     where
   toFun p := (H (p.1, gammaBoundaryToClosed D h η hη p.2)).val
   continuous_toFun :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (H.continuous.comp
         (continuous_fst.prodMk ((gammaBoundaryToClosed D h η hη).continuous.comp continuous_snd)))
   map_zero_left q := congrArg Subtype.val (H.map_zero_left (gammaBoundaryToClosed D h η hη q))
@@ -2028,14 +2029,14 @@ private def CuspNegation.tubeNegation (D : TopologicalSpace.Opens ℂ) (x : Tori
   ⟨toricNegation x, by
     change ToricSpace.time (toricNegation x) ∈ D
     rw [time_toricNegation]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem CuspNegation.tubeNegation_involutive (D : TopologicalSpace.Opens ℂ) :
     Function.Involutive (tubeNegation D) := fun x => Subtype.ext (toricNegation_involutive x)
 
 private theorem CuspNegation.tubeNegation_continuous (D : TopologicalSpace.Opens ℂ) :
     Continuous (tubeNegation D) :=
-  (toricNegation_holomorphic.continuous.comp continuous_subtype_val).subtype_mk _
+  (toricNegation_holomorphic.continuous.comp continuous_subtypeVal).subtype_mk _
 
 private theorem CuspNegation.tubeNegation_translate (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     (D : TopologicalSpace.Opens ℂ) (v : Fin 2 → ℤ) (x : ToricSpace.Tube D) :
@@ -2188,7 +2189,7 @@ private theorem
 
 private def CuspNegation.logCoverNegation (ε : ℝ) (p : CuspUniformization.LogCover ε) :
     CuspUniformization.LogCover ε :=
-  ⟨logNeg p, p.2⟩
+  ⟨logNeg p, p.property⟩
 
 private theorem CuspNegation.totalExponentialPoint_logNeg (p : ℂ × ComplexPlane₂) :
     toricNegation (CuspUniformization.totalExponentialPoint p) =

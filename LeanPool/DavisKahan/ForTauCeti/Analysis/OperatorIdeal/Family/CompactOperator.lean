@@ -181,7 +181,7 @@ noncomputable def compactOperatorIdealFamilyElemEquiv :
   toFun A := ⟨A.val, mem_carrier_compactOperatorIdealFamily.mp A.val_mem⟩
   invFun A := OperatorIdealFamily.Elem.mk
     (N := compactOperatorIdealFamily 𝕜)
-    (mem_carrier_compactOperatorIdealFamily.mpr A.2)
+    (mem_carrier_compactOperatorIdealFamily.mpr A.property)
   left_inv A := by
     refine OperatorIdealFamily.Elem.ext ?_
     exact OperatorIdealFamily.Elem.val_mk
@@ -190,7 +190,7 @@ noncomputable def compactOperatorIdealFamilyElemEquiv :
     refine Subtype.ext ?_
     exact OperatorIdealFamily.Elem.val_mk
       (N := compactOperatorIdealFamily 𝕜)
-      (mem_carrier_compactOperatorIdealFamily.mpr A.2)
+      (mem_carrier_compactOperatorIdealFamily.mpr A.property)
   map_add' A B := by
     refine Subtype.ext ?_
     exact OperatorIdealFamily.Elem.val_add A B

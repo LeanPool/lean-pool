@@ -242,9 +242,9 @@ def equivLinearEquiv [DecidableEq m] [DecidableEq n] :
   invFun f := of (LinearMap.toMatrix' f) (LinearMap.toMatrix' f.symm)
     (by rw [← LinearMap.toMatrix'_comp]; simp)
     (by rw [← LinearMap.toMatrix'_comp]; simp)
-  left_inv G := ext (LinearMap.toMatrix'_toLin' G.mat)
+  left_inv G := ext (Matrix.toMatrix'_mulVecLin G.mat)
   right_inv f := LinearEquiv.ext fun v =>
-    LinearMap.congr_fun (Matrix.toLin'_toMatrix' f.toLinearMap) v
+    LinearMap.congr_fun (LinearMap.mulVecLin_toMatrix' f.toLinearMap) v
 
 theorem card [StrongRankCondition K] (G : Coord m n K) :
     Fintype.card m = Fintype.card n := by

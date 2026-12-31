@@ -87,7 +87,7 @@ theorem measurePreserving_transverseIocRepresentative :
   have hfun :
       (MeasurableEquiv.finTwoArrow : (Fin 2 → ℝ) → (ℝ × ℝ)) ∘
           (fun q : TransverseTorus ↦
-            (TorusChartL2.rawFundamentalRepresentative q).1) =
+            (TorusChartL2.rawFundamentalRepresentative q).val) =
         transverseIocRepresentative := by
     funext q
     ext <;> rfl

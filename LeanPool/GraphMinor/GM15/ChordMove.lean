@@ -253,11 +253,11 @@ theorem exists_step {m : ℕ} {x y : Fin m → ℝ} (hxy : ∀ j, x j ^ 2 + y j 
     (hy : ∀ j, 0 < y j) {M : Fin m → Set ℂ} (hMB : ∀ j, M j ⊆ closedBall (0 : ℂ) 1)
     (hM : ∀ j, IsLineWithEnds (M j) ⟨x j, y j⟩ ⟨x j, -y j⟩)
     (hMs : ∀ j, M j ∩ sphere (0 : ℂ) 1 = {⟨x j, y j⟩, ⟨x j, -y j⟩})
-    {Φ Φ' : ℂ → ℂ} (hΦ : IsBallHomeo Φ Φ') {n : ℕ} (j₀ : Fin m) (hj₀ : j₀.1 = n)
-    (hprev : ∀ j : Fin m, j.1 < n → Φ '' vertChord (x j) = M j) {r : ℝ} (hxr : x j₀ < r)
-    (hr : ∀ j : Fin m, j.1 < n → r ≤ x j) (hr1' : r ≤ 1) (hNr : Disjoint (Φ' '' M j₀)
+    {Φ Φ' : ℂ → ℂ} (hΦ : IsBallHomeo Φ Φ') {n : ℕ} (j₀ : Fin m) (hj₀ : j₀.val = n)
+    (hprev : ∀ j : Fin m, j.val < n → Φ '' vertChord (x j) = M j) {r : ℝ} (hxr : x j₀ < r)
+    (hr : ∀ j : Fin m, j.val < n → r ≤ x j) (hr1' : r ≤ 1) (hNr : Disjoint (Φ' '' M j₀)
       (vertChord r)) :
-    ∃ Θ Θ' : ℂ → ℂ, IsBallHomeo Θ Θ' ∧ ∀ j : Fin m, j.1 < n + 1 → Θ '' vertChord (x j) = M j := by
+    ∃ Θ Θ' : ℂ → ℂ, IsBallHomeo Θ Θ' ∧ ∀ j : Fin m, j.val < n + 1 → Θ '' vertChord (x j) = M j := by
   classical
   set e₁ : ℂ := ⟨x j₀, y j₀⟩
   set e₂ : ℂ := ⟨x j₀, -y j₀⟩
@@ -361,9 +361,9 @@ theorem exists_ballHomeo_moving_chords {m : ℕ} {x y : Fin m → ℝ} (hx : Str
     (hdisj : Pairwise fun i j => Disjoint (M i) (M j)) :
     ∃ Φ Φ' : ℂ → ℂ, IsBallHomeo Φ Φ' ∧ ∀ j, Φ '' vertChord (x j) = M j := by
   suffices h : ∀ n ≤ m, ∃ Φ Φ' : ℂ → ℂ, IsBallHomeo Φ Φ' ∧
-      ∀ j : Fin m, j.1 < n → Φ '' vertChord (x j) = M j by
+      ∀ j : Fin m, j.val < n → Φ '' vertChord (x j) = M j by
     obtain ⟨Φ, Φ', hΦ, h⟩ := h m le_rfl
-    exact ⟨Φ, Φ', hΦ, fun j => h j j.2⟩
+    exact ⟨Φ, Φ', hΦ, fun j => h j j.isLt⟩
   intro n
   induction n with
   | zero => exact fun _ => ⟨_, _, IsBallHomeo.id, fun j hj => absurd hj (Nat.not_lt_zero _)⟩

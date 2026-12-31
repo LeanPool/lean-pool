@@ -51,7 +51,7 @@ theorem tpWitB_nonempty (hc : ∀ (n : ℕ) (κ : Cardinal.{u}), Joint (TpSample
   obtain ⟨s, hs⟩ : ∃ s : Finset S.α, s.card = m := by
     obtain ⟨t, ht⟩ := Cardinal.le_mk_iff_exists_set.mp hκ
     have hfin : t.Finite :=
-      Cardinal.lt_aleph0_iff_set_finite.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
+      Cardinal.mk_set_lt_aleph0_iff.mp (by rw [ht]; exact Cardinal.natCast_lt_aleph0)
     refine ⟨hfin.toFinset, ?_⟩
     have h1 : #(↥(hfin.toFinset : Set S.α)) = (hfin.toFinset.card : Cardinal) :=
       Cardinal.mk_coe_finset

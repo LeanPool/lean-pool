@@ -51,8 +51,9 @@ variable {m n r Ns : ℕ} {C : FreeGroup (Fin m)}
       familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft signedRight
       sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners choice)
 
-include hRun in
-theorem current_marker_product_source_prefix_contradiction
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -77,7 +78,12 @@ theorem current_marker_product_source_prefix_contradiction
     (hSmall : ¬(∃ L u R : List (Fin m × Bool), L ≠ [] ∧ R ≠ [] ∧
       IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate 14 a.toWord).flatten) L u R ∧
       ∃ b : FreeGroup (Fin m), ∃ K : ℕ, b ^ n ∈ relators n (r + 1) ∧
-        u <+: (List.replicate K b.toWord).flatten ∧ 78 * b.toWord.length ≤ u.length)) : False := by
+        u <+: (List.replicate K b.toWord).flatten ∧ 78 * b.toWord.length ≤ u.length))
+
+include hRun hm hn hbound hr hprev A a c hCanonical ha hcan hnot hc hMarker common tailC tailA
+    hSource hCompare hProcessedLong T i j hij hNoInterior hi hSourceEnd P S hPower hStart hEnd
+    hSmall in
+theorem current_marker_product_source_prefix_contradiction : False := by
   classical
   have hCore : ∀ k, k ≤ (r + 1) - 1 → RankCoreHypotheses m n k triangles :=
     fun k hk => (hprev k (by omega)).toRankCoreHypotheses
@@ -259,6 +265,8 @@ theorem current_marker_product_source_prefix_contradiction
     hSourceEight hCompareEight hSmall8 i
     (by simp only [sourcePrefix, hSourceI, List.length_append]; omega)
   cases hi.symm.trans hFalse
+
+end
 
 include hRun in
 theorem current_marker_product_source_suffix_contradiction

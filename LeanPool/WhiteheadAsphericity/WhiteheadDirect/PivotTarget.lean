@@ -84,7 +84,7 @@ theorem expandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess)
       f ((P.expand H ess).walk S.G a t) =
         (P.expandTarget H ess).walk T.G (m.expandLabel a) t := edge a t
   let l : C(S.A.disks.lower, T.A.stage.carrier) :=
-    ⟨fun x => (T.A.base (f (S.A.base.symm x))).val, continuous_subtype_val.comp
+    ⟨fun x => (T.A.base (f (S.A.base.symm x))).val, continuous_subtypeVal.comp
       (T.A.base.continuous.comp (f.continuous.comp S.A.base.symm.continuous))⟩
   have base (x : S.G.space) : l (S.A.base x) = (T.A.base (f x)).val := by
     change (T.A.base (f (S.A.base.symm (S.A.base x)))).val = _
@@ -93,7 +93,8 @@ theorem expandedMap (S : (P.expand H ess).Space.{u}) (T : (P.expandTarget H ess)
       ∃ x : S.G.space, S.A.disks.chart j (Rose.square s 0) = (S.A.base x).val ∧
         T.A.disks.chart j.1 (Rose.square s 0) = (T.A.base (f x)).val := by
     obtain ⟨p, u, v, t, w, time⟩ := divide _ ((P.expand H ess).positions_ne j.1) _
-      (mul_nonneg s.2.1 (Nat.cast_nonneg _)) (mul_le_of_le_one_left (Nat.cast_nonneg _) s.2.2)
+      (mul_nonneg s.property.1 (Nat.cast_nonneg _)) (mul_le_of_le_one_left
+          (Nat.cast_nonneg _) s.property.2)
     have own := ((P.expand H ess).cycle.mem j.1 p).mp (by simp [w])
     have read : m.expandLabel ((P.expand H ess).ends p j.2.val) =
         (P.expand H ess).start p :=

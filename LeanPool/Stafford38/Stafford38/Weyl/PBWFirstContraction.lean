@@ -55,7 +55,7 @@ private theorem weightedHomogeneousComponent_monomial_mul_eq_zero_of_lt
       rw [← hsplit]
       simp [monomialWeight, Finsupp.sum_add_index, add_mul]
     have hne : monomialWeight w q ≠ T := by omega
-    rw [finsupp_weight_eq_monomialWeight, ite_eq_right hne, Finsupp.zero_apply]
+    rw [finsupp_weight_eq_monomialWeight, ite_eq_right hne, zero_apply]
   · rw [ite_eq_right hsq]
     simp
 

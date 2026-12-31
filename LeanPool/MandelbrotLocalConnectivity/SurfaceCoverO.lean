@@ -60,7 +60,7 @@ lemma isle_of {y : ℝ} (hy : y ∈ Icc (Z.a ℓ.1) (Z.b ℓ.1)) {W : R.Disk}
     (h1 : InDisk R P t W (lp D.qh (ℓ.1, y))) :
     ∃ I, R.down o I = W ∧ gm o Z pos ℓ y ∈ 𝐘.arch.isle I :=
   by
-  have h2 : 𝐘.G (gm o Z pos ℓ y) ∈ 𝐘.Vb 𝐘.t W.1.1 := by rw [gm_G T H hRU hpos ℓ hy]; exact h1.2
+  have h2 : 𝐘.G (gm o Z pos ℓ y) ∈ 𝐘.Vb 𝐘.t W.val.1 := by rw [gm_G T H hRU hpos ℓ hy]; exact h1.2
   obtain ⟨I, hI, h3⟩ := 𝐘.ile_at _ _ (𝐘.Vb_W 𝐘.t_lt' _ h2)
   refine
     ⟨I, disk_unique (z := lp D.qh (ℓ.1, y)) ?_ h1.1, h3, by rw [mem_preimage, hI]; exact h2⟩
@@ -90,7 +90,7 @@ lemma lift_up {c d : ℝ} (hcd : c ≤ d) (hs : Icc c d ⊆ Icc (Z.a ℓ.1) (Z.b
           (∀ y ∈ Icc c d, φ (ψ y) = gm o Z pos ℓ y) ∧ R.down o I = W :=
   by
   have hc : c ∈ Icc c d := ⟨le_rfl, hcd⟩
-  have hG : ∀ y ∈ Icc c d, 𝐘.G (gm o Z pos ℓ y) = 𝐘.P W.1.1 (ψ y) := fun y hy => by
+  have hG : ∀ y ∈ Icc c d, 𝐘.G (gm o Z pos ℓ y) = 𝐘.P W.val.1 (ψ y) := fun y hy => by
     rw [gm_G T H hRU hpos ℓ (hs hy), ← hψ.eq y hy]; exact Z.g_Q W _ (hψ.mem y hy)
   obtain ⟨φ, h1, h2⟩ := 𝐘.exists_Lf (hψ.mem c hc) (hG c hc)
   obtain ⟨I, hI, h3⟩ := h1.isl
@@ -112,7 +112,7 @@ lemma gm_U {y : ℝ} (hy : y ∈ Icc (Z.a ℓ.1) (Z.b ℓ.1))
     𝐘.G (gm o Z pos ℓ y) ∈ U := by
   rw [gm_G T H hRU hpos ℓ hy]
   rcases h1 with h1 | ⟨W, hW⟩
-  · exact (Z.trim _ ℓ.1.2).dom y ⟨(ab01 ℓ hy).1, h1⟩
+  · exact (Z.trim _ ℓ.1.property).dom y ⟨(ab01 ℓ hy).1, h1⟩
   · exact (H.Vc_sub _ hW.2).2
 
 section
@@ -120,28 +120,28 @@ variable {i : ℕ} (hi : i < Z.N ℓ.1)
 include hi
 omit hpos in
 lemma cd_sub : Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i) ⊆ Icc (Z.a ℓ.1) (Z.b ℓ.1) :=
-  Icc_subset_Icc (Z.le_c _ ℓ.1.2 i hi) (Z.d_le _ ℓ.1.2 i hi)
+  Icc_subset_Icc (Z.le_c _ ℓ.1.property i hi) (Z.d_le _ ℓ.1.property i hi)
 omit hpos in
-lemma c_mem : Z.c ℓ.1 i ∈ Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i) := ⟨le_rfl, (Z.c_lt_d _ ℓ.1.2 i hi).le⟩
+lemma c_mem : Z.c ℓ.1 i ∈ Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i) := ⟨le_rfl, (Z.c_lt_d _ ℓ.1.property i hi).le⟩
 omit hpos in
-lemma d_mem : Z.d ℓ.1 i ∈ Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i) := ⟨(Z.c_lt_d _ ℓ.1.2 i hi).le, le_rfl⟩
+lemma d_mem : Z.d ℓ.1 i ∈ Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i) := ⟨(Z.c_lt_d _ ℓ.1.property i hi).le, le_rfl⟩
 
 lemma seg_free {y : ℝ} (hy : y ∈ Ioo (Z.c ℓ.1 i) (Z.d ℓ.1 i)) : 𝐘.G (gm o Z pos ℓ y) ∉ 𝐘.VV := by
   rw [VV_iff T H hRU hpos ℓ (cd_sub ℓ hi (Ioo_subset_Icc_self hy))]
-  rintro ⟨W, hW⟩; exact Z.free _ ℓ.1.2 i hi y hy W hW
+  rintro ⟨W, hW⟩; exact Z.free _ ℓ.1.property i hi y hy W hW
 
 lemma seg_S0 (h1 : (Z.tgt ℓ.1 i).isSome) {y : ℝ} (hy : y ∈ Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i)) :
     gm o Z pos ℓ y ∈ 𝐘.arch.S ∅ :=
   by
-  have hcd := Z.c_lt_d _ ℓ.1.2 i hi
+  have hcd := Z.c_lt_d _ ℓ.1.property i hi
   have hs := cd_sub ℓ hi
   have hW : ∀ y ∈ Icc (Z.c ℓ.1 i) (Z.d ℓ.1 i), 𝐘.G (gm o Z pos ℓ y) ∈ U := fun y hy =>
     by
     refine gm_U T H hRU hpos ℓ (hs hy) ?_
     rcases eq_or_lt_of_le hy.2 with h2 | h2
     · obtain ⟨W, hW⟩ := Option.isSome_iff_exists.1 h1
-      exact .inr ⟨W, h2 ▸ Z.tgt_mem _ ℓ.1.2 i hi W hW⟩
-    · exact .inl (h2.trans_le (Z.d_le _ ℓ.1.2 i hi))
+      exact .inr ⟨W, h2 ▸ Z.tgt_mem _ ℓ.1.property i hi W hW⟩
+    · exact .inl (h2.trans_le (Z.d_le _ ℓ.1.property i hi))
   have hc := (gm_cont hpos ℓ).mono hs
   rcases eq_or_lt_of_le hy.1 with h2 | h2
   · subst h2
@@ -163,17 +163,17 @@ lemma seg_S0 (h1 : (Z.tgt ℓ.1 i).isSome) {y : ℝ} (hy : y ∈ Icc (Z.c ℓ.1 
 
 /-- the island where the segment starts -/
 lemma exists_src : ∃ I, R.down o I = Z.src ℓ.1 i ∧ gm o Z pos ℓ (Z.c ℓ.1 i) ∈ 𝐘.arch.isle I :=
-  isle_of T H hRU hpos ℓ (cd_sub ℓ hi (c_mem ℓ hi)) (Z.src_mem _ ℓ.1.2 i hi)
+  isle_of T H hRU hpos ℓ (cd_sub ℓ hi (c_mem ℓ hi)) (Z.src_mem _ ℓ.1.property i hi)
 
 lemma exists_tgt {W : R.Disk} (h1 : Z.tgt ℓ.1 i = some W) :
     ∃ I, R.down o I = W ∧ gm o Z pos ℓ (Z.d ℓ.1 i) ∈ 𝐘.arch.isle I :=
-  isle_of T H hRU hpos ℓ (cd_sub ℓ hi (d_mem ℓ hi)) (Z.tgt_mem _ ℓ.1.2 i hi W h1)
+  isle_of T H hRU hpos ℓ (cd_sub ℓ hi (d_mem ℓ hi)) (Z.tgt_mem _ ℓ.1.property i hi W h1)
 
 /-- the lifted segment as a path -/
 def sp (h1 : (Z.tgt ℓ.1 i).isSome) : Pth 𝐘.arch :=
   ⟨⟨cut (gm o Z pos ℓ) (Z.c ℓ.1 i) (Z.d ℓ.1 i),
-      cut_cont (Z.c_lt_d _ ℓ.1.2 i hi).le ((gm_cont hpos ℓ).mono (cd_sub ℓ hi))⟩,
-    fun y => seg_S0 T H hRU hpos ℓ hi h1 (cut_mem (Z.c_lt_d _ ℓ.1.2 i hi).le y), by
+      cut_cont (Z.c_lt_d _ ℓ.1.property i hi).le ((gm_cont hpos ℓ).mono (cd_sub ℓ hi))⟩,
+    fun y => seg_S0 T H hRU hpos ℓ hi h1 (cut_mem (Z.c_lt_d _ ℓ.1.property i hi).le y), by
     obtain ⟨I, -, h2⟩ := exists_src T H hRU hpos ℓ hi; exact ⟨I, by simpa using h2⟩, by
     obtain ⟨W, h1⟩ := Option.isSome_iff_exists.1 h1;
     obtain ⟨I, -, h2⟩ := exists_tgt T H hRU hpos ℓ hi h1; exact ⟨I, by simpa using h2⟩⟩
@@ -233,8 +233,9 @@ omit hi
 omit hpos in
 lemma dc_sub (hi : i + 1 < Z.N ℓ.1) :
     Icc (Z.d ℓ.1 i) (Z.c ℓ.1 (i + 1)) ⊆ Ico (Z.a ℓ.1) (Z.b ℓ.1) := fun y hy =>
-  ⟨((Z.le_c _ ℓ.1.2 i (by omega)).trans (Z.c_lt_d _ ℓ.1.2 i (by omega)).le).trans hy.1,
-    hy.2.trans_lt ((Z.c_lt_d _ ℓ.1.2 _ hi).trans_le (Z.d_le _ ℓ.1.2 _ hi))⟩
+  ⟨((Z.le_c _ ℓ.1.property i (by omega)).trans (Z.c_lt_d _ ℓ.1.property i (by omega)).le).trans
+      hy.1,
+    hy.2.trans_lt ((Z.c_lt_d _ ℓ.1.property _ hi).trans_le (Z.d_le _ ℓ.1.property _ hi))⟩
 
 /-- **The passages upstairs** -/
 theorem pass_up (hi : i + 1 < Z.N ℓ.1) {J : R.Isl o}
@@ -244,20 +245,20 @@ theorem pass_up (hi : i + 1 < Z.N ℓ.1) {J : R.Isl o}
   by
   have hs := dc_sub ℓ hi
   have hs' := hs.trans Ico_subset_Icc_self
-  have hdc := Z.d_le_c _ ℓ.1.2 i hi
+  have hdc := Z.d_le_c _ ℓ.1.property i hi
   refine
     𝐘.passage hdc ((gm_cont hpos ℓ).mono hs')
       (fun y hy => gm_U T H hRU hpos ℓ (hs' hy) (.inl (hs hy).2)) hJ ?_
       fun c d hc hcd hd h1 h2 h3 => ?_
-  · exact (VV_iff T H hRU hpos ℓ (hs' ⟨hdc, le_rfl⟩)).2 ⟨_, Z.src_mem _ ℓ.1.2 _ hi⟩
+  · exact (VV_iff T H hRU hpos ℓ (hs' ⟨hdc, le_rfl⟩)).2 ⟨_, Z.src_mem _ ℓ.1.property _ hi⟩
   · have hs2 : Icc c d ⊆ Icc (Z.a ℓ.1) (Z.b ℓ.1) := (Icc_subset_Icc hc hd).trans hs'
     obtain ⟨W, hW⟩ := (VV_iff T H hRU hpos ℓ (hs2 ⟨le_rfl, hcd.le⟩)).1 h1
     obtain ⟨W', hW'⟩ := (VV_iff T H hRU hpos ℓ (hs2 ⟨hcd.le, le_rfl⟩)).1 h2
-    have e := Z.pass _ ℓ.1.2 i hi c ⟨hc, hcd.le.trans hd⟩ W hW
-    have e' := Z.pass _ ℓ.1.2 i hi d ⟨hc.trans hcd.le, hd⟩ W' hW'
+    have e := Z.pass _ ℓ.1.property i hi c ⟨hc, hcd.le.trans hd⟩ W hW
+    have e' := Z.pass _ ℓ.1.property i hi d ⟨hc.trans hcd.le, hd⟩ W' hW'
     obtain rfl : W' = W := e'.trans e.symm
     obtain ⟨ψ, k1, k2, k3⟩ :=
-      Z.triv _ ℓ.1.2 i (by omega) c d W' hc hcd (by rw [ite_eq_left hi]; exact hd) hW hW'
+      Z.triv _ ℓ.1.property i (by omega) c d W' hc hcd (by rw [ite_eq_left hi]; exact hd) hW hW'
         fun y hy W'' hW'' =>
         h3 y hy ((VV_iff T H hRU hpos ℓ (hs2 (Ioo_subset_Icc_self hy))).2 ⟨_, hW''⟩)
     obtain ⟨I, φ, l1, l2, l3, l4⟩ := lift_up T H hRU hpos ℓ hcd.le hs2 k1 k2
@@ -268,10 +269,10 @@ theorem pass_up (hi : i + 1 < Z.N ℓ.1) {J : R.Isl o}
 theorem uchain (hi : i + 1 < Z.N ℓ.1) :
     (useg T H hRU hpos ℓ i).tgt = some (useg T H hRU hpos ℓ (i + 1)).src :=
   by
-  have h1 := Z.tgt_src _ ℓ.1.2 i hi
+  have h1 := Z.tgt_src _ ℓ.1.property i hi
   obtain ⟨J, -, hJ⟩ := exists_tgt T H hRU hpos ℓ (by omega) h1
   obtain ⟨I, -, hI⟩ := exists_src T H hRU hpos ℓ hi
-  obtain rfl := (pass_up T H hRU hpos ℓ hi hJ).1 _ ⟨Z.d_le_c _ ℓ.1.2 i hi, le_rfl⟩ I hI
+  obtain rfl := (pass_up T H hRU hpos ℓ hi hJ).1 _ ⟨Z.d_le_c _ ℓ.1.property i hi, le_rfl⟩ I hI
   rw [useg_tgt T H hRU hpos ℓ (by omega) (by rw [h1]; rfl) hJ,
     useg_src T H hRU hpos ℓ hi hI]
 

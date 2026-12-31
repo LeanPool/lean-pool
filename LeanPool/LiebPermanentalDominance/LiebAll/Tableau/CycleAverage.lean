@@ -65,10 +65,10 @@ theorem markedY_fixed_average (p : Nat.Partition n) (z : ℂ) (Q : ℂ[X])
       n * z ^ 2 * markedTrace p z i Q 1 * unmarkedY p z cs -
         z ^ 2 * ∑ j : Fin cs.length, (cs[j].length : ℂ) *
           markedY p z (cs[j].head (hne j)) Q cs[j].tail (cs.eraseIdx j) := by
-  have hs : (cycles cs).support ⊆ cs.flatten.toFinset := by
+  have hs : (cycles cs).supportFinset ⊆ cs.flatten.toFinset := by
     intro a ha
     by_contra h
-    exact Perm.mem_support.mp ha (cycles_fixed (fun he => h (List.mem_toFinset.mpr he)))
+    exact Perm.mem_supportFinset_iff.mp ha (cycles_fixed (fun he => h (List.mem_toFinset.mpr he)))
   have ha := markedTrace_fixed_average p z Q (cycles cs) _ hs (j := i)
     (fun e => hi (List.mem_toFinset.mp e))
   rw [List.toFinset_card_of_nodup hc, sum_over_flatten cs hc,

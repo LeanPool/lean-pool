@@ -36,7 +36,8 @@ namespace FPPLattice
 open CurvatureVariance CurvatureVariance.Infra.FPP SimpleGraph
 
 theorem pow_switch_patch_of_regularFrom
-    (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ
+        (1 / 4))
     (K : ℕ) (A a : ℝ) (hA : 0 < A) (ha : 0 < a) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ →
     ∃ η S₀ : ℝ, 0 < η ∧ 1 ≤ S₀ ∧ ∀ S : ℝ, S₀ ≤ S →

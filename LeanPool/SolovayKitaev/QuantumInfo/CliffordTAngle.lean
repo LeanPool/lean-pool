@@ -76,7 +76,7 @@ theorem isIntegral_two_mul_cos_of_eq_two_pi_mul {θ : ℝ} {q : ℚ} (hθ : θ =
     have hne : (q.den : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hd0
     field_simp
   have hζd : ζ ^ q.den = 1 := by
-    rw [hζdef, ← Complex.exp_nat_mul]
+    rw [hζdef, ← Complex.exp_natCast_mul]
     have hcast : ((q.den : ℂ)) * ((θ : ℂ) * Complex.I)
         = (q.num : ℂ) * (2 * (π : ℂ) * Complex.I) := by
       have h := congrArg (fun x : ℝ => (x : ℂ)) hdθ
@@ -84,7 +84,7 @@ theorem isIntegral_two_mul_cos_of_eq_two_pi_mul {θ : ℝ} {q : ℚ} (hθ : θ =
       calc ((q.den : ℂ)) * ((θ : ℂ) * Complex.I) = ((q.den : ℂ) * (θ : ℂ)) * Complex.I := by ring
         _ = (2 * (π : ℂ) * (q.num : ℂ)) * Complex.I := by rw [h]
         _ = (q.num : ℂ) * (2 * (π : ℂ) * Complex.I) := by ring
-    rw [hcast, Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
+    rw [hcast, Complex.exp_intCast_mul, Complex.exp_two_pi_mul_I, one_zpow]
   -- a root of unity is an algebraic integer
   have hζint : IsIntegral ℤ ζ := by
     refine ⟨X ^ q.den - 1, ?_, ?_⟩
@@ -231,7 +231,7 @@ theorem det_htht : htht.det = tPhase ^ 2 := by
 noncomputable def tPhase8 : ℂ := Complex.exp (((π / 8 : ℝ) : ℂ) * Complex.I)
 
 theorem tPhase8_sq : tPhase8 ^ 2 = tPhase := by
-  rw [tPhase8, tPhase, ← Complex.exp_nat_mul]
+  rw [tPhase8, tPhase, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

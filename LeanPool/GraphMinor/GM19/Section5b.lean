@@ -84,12 +84,13 @@ theorem image_oArc {F₁ : Set S₁} (hO : IsOArc F₁) (hn : F₁ ∩ pullU Γ 
   refine ⟨?_, ?_, (hfin.image ψ).subset hb, ?_⟩
   · obtain ⟨f⟩ := hO
     have : CompactSpace F₁ := f.compactSpace
-    have hcont : Continuous fun x : F₁ ↦ (⟨ψ x.1, mem_image_of_mem ψ x.2⟩ : ↥(ψ '' F₁)) :=
-      (d.frag.continuous_ψ.comp continuous_subtype_val).subtype_mk _
-    have hbij : Function.Bijective fun x : F₁ ↦ (⟨ψ x.1, mem_image_of_mem ψ x.2⟩ : ↥(ψ '' F₁)) := by
+    have hcont : Continuous fun x : F₁ ↦ (⟨ψ x.val, mem_image_of_mem ψ x.property⟩ : ↥(ψ '' F₁)) :=
+      (d.frag.continuous_ψ.comp continuous_subtypeVal).subtype_mk _
+    have hbij : Function.Bijective fun x : F₁ ↦ (⟨ψ x.val,
+        mem_image_of_mem ψ x.property⟩ : ↥(ψ '' F₁)) := by
       constructor
       · intro a b hab
-        exact Subtype.ext (hinj a.2 b.2 (congrArg Subtype.val hab))
+        exact Subtype.ext (hinj a.property b.property (congrArg Subtype.val hab))
       · rintro ⟨_, x, hx, rfl⟩
         exact ⟨⟨x, hx⟩, rfl⟩
     exact ⟨f.trans (Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ hbij) hcont)⟩
@@ -123,21 +124,21 @@ end PullData
 /-- The interior of the unit disc, seen in the disc, is connected near each point of the circle: the
 intersection of the open disc with a small ball is convex. -/
 theorem connected_near_disc (p : ClosedUnitDisc) :
-    ∀ W ∈ 𝓝 p, ∃ B ⊆ {x : ClosedUnitDisc | x.1 ∉ UnitCircle} ∩ W, IsPreconnected B ∧
-      ∃ W' ∈ 𝓝 p, {x : ClosedUnitDisc | x.1 ∉ UnitCircle} ∩ W' ⊆ B := by
+    ∀ W ∈ 𝓝 p, ∃ B ⊆ {x : ClosedUnitDisc | x.val ∉ UnitCircle} ∩ W, IsPreconnected B ∧
+      ∃ W' ∈ 𝓝 p, {x : ClosedUnitDisc | x.val ∉ UnitCircle} ∩ W' ⊆ B := by
   intro W hW
   obtain ⟨ε, hε, hsub⟩ := Metric.mem_nhds_iff.mp hW
-  have hopen : ∀ x : ClosedUnitDisc, x.1 ∉ UnitCircle → x.1 ∈ Metric.ball (0 : EuclideanPlane) 1
+  have hopen : ∀ x : ClosedUnitDisc, x.val ∉ UnitCircle → x.val ∈ Metric.ball (0 : EuclideanPlane) 1
     := by
     intro x hx
-    have h₁ : dist x.1 0 ≤ 1 := x.2
+    have h₁ : dist x.val 0 ≤ 1 := x.property
     exact Metric.mem_ball.mpr (lt_of_le_of_ne h₁ hx)
-  refine ⟨Metric.ball p ε ∩ {x | x.1 ∉ UnitCircle}, ?_, ?_, Metric.ball p ε,
+  refine ⟨Metric.ball p ε ∩ {x | x.val ∉ UnitCircle}, ?_, ?_, Metric.ball p ε,
     Metric.ball_mem_nhds p hε, ?_⟩
   · exact fun x hx ↦ ⟨hx.2, hsub hx.1⟩
   · rw [← IsInducing.subtypeVal.isPreconnected_image]
-    have himg : Subtype.val '' (Metric.ball p ε ∩ {x : ClosedUnitDisc | x.1 ∉ UnitCircle}) =
-        Metric.ball (0 : EuclideanPlane) 1 ∩ Metric.ball p.1 ε := by
+    have himg : Subtype.val '' (Metric.ball p ε ∩ {x : ClosedUnitDisc | x.val ∉ UnitCircle}) =
+        Metric.ball (0 : EuclideanPlane) 1 ∩ Metric.ball p.val ε := by
       ext x
       constructor
       · rintro ⟨y, ⟨hy, hyc⟩, rfl⟩
@@ -160,11 +161,11 @@ theorem isConnectedNear_discInt.{u} {S : Type u} [TopologicalSpace S] [T2Space S
   obtain ⟨p, hp, rfl⟩ := hv
   have : CompactSpace ClosedUnitDisc :=
     isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
-  have himg : (fun x ↦ (φ x).1) '' {x : ClosedUnitDisc | x.1 ∉ UnitCircle} = discInt Δ := by
+  have himg : (fun x ↦ (φ x).val) '' {x : ClosedUnitDisc | x.val ∉ UnitCircle} = discInt Δ := by
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
-      refine ⟨(φ x).2, ?_⟩
+      refine ⟨(φ x).property, ?_⟩
       rw [hbd]
       rintro ⟨x', hx', he⟩
       have : x' = x := φ.injective (Subtype.ext he)
@@ -217,7 +218,7 @@ theorem PullData.exists_disc_lift (d : PullData Γ K ψ) {F₁ : Set S₁}
   have hcl : closure (discInt Δ) = Δ :=
     Subset.antisymm (closure_minimal hAsub hΔ.isClosed) hΔ.subset_closure_discInt
   obtain ⟨x₀, hx₀⟩ : (F₁ \ bd S₁).Nonempty :=
-    closure_nonempty_iff.mp ⟨_, hnear _ (f 1).2⟩
+    closure_nonempty_iff.mp ⟨_, hnear _ (f 1).property⟩
   have hbdΔ : ψ x₀ ∈ Δ := Surface.discBd_subset _ (hF ▸ mem_image_of_mem ψ hx₀.1)
   have hAR : discInt Δ ⊆ IsCuttingFragment.R ψ := by
     refine d.subset_R_of_preconnected hΔ.isPreconnected_discInt hoff ?_
@@ -238,7 +239,7 @@ theorem PullData.exists_disc_lift (d : PullData Γ K ψ) {F₁ : Set S₁}
       (Subtype.ext hxy)
     exact congrArg Subtype.val h
   let H := (d.frag.homeoClosure hbd hR hAR hloc).trans (Homeomorph.setCongr hcl)
-  have hH : ∀ x, (H x).1 = ψ x.1 := fun _ ↦ rfl
+  have hH : ∀ x, (H x).val = ψ x.val := fun _ ↦ rfl
   -- The points of `F₁` off the boundary lie in the closed disc, and so does the rest.
   have hin : F₁ ⊆ closure (ψ ⁻¹' discInt Δ) := by
     have hoffb : F₁ \ bd S₁ ⊆ closure (ψ ⁻¹' discInt Δ) := by
@@ -260,11 +261,11 @@ theorem PullData.exists_disc_lift (d : PullData Γ K ψ) {F₁ : Set S₁}
       have hb' : H b ∈ bd Δ := by
         rw [← image_bd H]
         exact mem_image_of_mem _ hb
-      have hm : ψ b.1 ∈ ψ '' F₁ := by
+      have hm : ψ b.val ∈ ψ '' F₁ := by
         rw [← hF, ← hH]
         exact ⟨_, hb', rfl⟩
       obtain ⟨x, hx, hxb⟩ := hm
-      rw [← hinj (hin hx) b.2 hxb]
+      rw [← hinj (hin hx) b.property hxb]
       exact hx
     · intro hz
       have hm : ψ z ∈ discBd Δ := hF ▸ mem_image_of_mem ψ hz
@@ -311,7 +312,7 @@ theorem PullData.exists_disc (d : PullData Γ K ψ)
       rw [hs ⟨ha, ha'⟩ ⟨hb, hb'⟩]
       rfl
     · obtain ⟨f⟩ := hO
-      exact ⟨_, mem_image_of_mem ψ (f 1).2, fun z hz ↦ (hne ⟨z, hz⟩).elim⟩
+      exact ⟨_, mem_image_of_mem ψ (f 1).property, fun z hz ↦ (hne ⟨z, hz⟩).elim⟩
   have hoffK : Disjoint (discInt Δ) K.U := by
     refine disjoint_left.mpr fun x hx hxK ↦ ?_
     have hxF : x ∉ ψ '' F₁ := hbdΔ ▸ hx.2

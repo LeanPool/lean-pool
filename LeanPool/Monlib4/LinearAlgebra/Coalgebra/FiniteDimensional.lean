@@ -146,7 +146,7 @@ theorem Coalgebra.rTensor_mul_comp_lTensor_comul
   simp_rw [comp_apply, lTensor_tmul]
   obtain ⟨σ, h⟩ := h
   obtain ⟨α, β, hy⟩ := TensorProduct.eq_span (comul y : A ⊗[R] A)
-  simp_rw [← hy, tmul_sum, _root_.map_sum, sum_inner, LinearEquiv.coe_coe, assoc_symm_tmul,
+  simp_rw [← hy, tmul_sum, _root_.map_sum, sum_inner, LinearEquiv.coe_toLinearMap, assoc_symm_tmul,
     rTensor_tmul, mul'_apply, inner_tmul, h, ← inner_tmul, ← sum_inner, hy,
     comul_eq_mul_adjoint, LinearMap.adjoint_inner_left, mul'_apply, mul_assoc, h]
 
@@ -206,7 +206,7 @@ lemma LinearMap.isCoalgHom_iff {R A B : Type*}
   [CommSemiring R] [AddCommMonoid A] [Module R A] [AddCommMonoid B] [Module R B]
   [CoalgebraStruct R A] [CoalgebraStruct R B] (x : A →ₗ[R] B) :
     x.IsCoalgHom ↔ counit ∘ₗ x = counit ∧ TensorProduct.map x x ∘ₗ comul = comul ∘ₗ x :=
-⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+⟨fun h => ⟨h.counit_comp, h.map_comp_comul⟩, fun h => ⟨h.1, h.2⟩⟩
 
 /-- Predicate for linear maps that preserve the unit and multiplication. -/
 structure LinearMap.IsAlgHom {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
@@ -218,7 +218,7 @@ lemma LinearMap.isAlgHom_iff {R A B : Type*} [CommSemiring R] [Semiring A] [Semi
     x.IsAlgHom ↔
       x ∘ₗ Algebra.linearMap R A = Algebra.linearMap R B
         ∧ (mul' R B) ∘ₗ (TensorProduct.map x x) = x ∘ₗ (mul' R A) :=
-⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+⟨fun h => ⟨h.comp_unit, h.mul'_comp_map⟩, fun h => ⟨h.1, h.2⟩⟩
 
 lemma AlgHom.isAlgHom
   {R A B : Type*} [CommSemiring R] [Semiring A]

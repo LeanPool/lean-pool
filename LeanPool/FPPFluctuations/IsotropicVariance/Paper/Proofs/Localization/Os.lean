@@ -166,7 +166,7 @@ lemma sum_exp_neg_sq_le_one {c : ℝ} (hc : 0 < c) (M : ℕ) :
   have hterm : ∀ k : ℕ, ∀ z : ℤ, (z : ℝ) ^ 2 = (k : ℝ) ^ 2 → f z ≤ Real.exp (-c) ^ k := by
     intro k z hz
     simp only [f, hz]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     have : (k : ℝ) ≤ (k : ℝ) ^ 2 := by
       rcases Nat.eq_zero_or_pos k with h | h

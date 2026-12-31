@@ -164,8 +164,8 @@ private lemma gradient_convolution_normed {U : E → ℝ} (hU : ContDiff ℝ 1 U
   let g : E → ℝ := fun s => U (x - s)
   have htrans : ∀ s : E, (fderiv ℝ g s) v = -((fderiv ℝ U (x - s)) v) := by
     intro s
-    have ht : HasFDerivAt (fun z : E => x - z) (-ContinuousLinearMap.id ℝ E) s := by
-      convert (hasFDerivAt_const (x := s) x).sub (hasFDerivAt_id s) using 1 <;> ext z <;> simp
+    have ht : HasFDerivAt (fun z : E => x - z) (-ContinuousLinearMap.id ℝ E) s :=
+      (hasFDerivAt_id s).const_sub x
     have hcomp := (hU.differentiable (by norm_num) (x - s)).hasFDerivAt.comp s ht
     have hg : g = U ∘ HSub.hSub x := by
       funext z

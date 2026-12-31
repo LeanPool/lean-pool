@@ -41,7 +41,7 @@ abbrev Active (s : Mark L) := {e : Bond L // flux s e ≠ 0}
 open Classical Finset C183Cold C183X C183Dipole in
 /-- The connectivity relation on active bonds, using shared dual vertices. -/
 def wallSetoid (s : Mark L) : Setoid (Active s) :=
-  Relation.EqvGen.setoid (fun e f : Active s=>meet e.1 f.1)
+  Relation.EqvGen.setoid (fun e f : Active s=>meet e.val f.val)
 open Classical Finset C183Cold C183X C183Dipole in
 /-- A connected component of active bonds in the dual lattice. -/
 def Wall (s : Mark L) := Quotient (wallSetoid s)

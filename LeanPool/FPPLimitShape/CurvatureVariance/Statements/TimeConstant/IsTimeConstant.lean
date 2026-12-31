@@ -39,6 +39,6 @@ namespace CurvatureVariance
 under (W) it is satisfiable (`exists_isTimeConstant`). -/
 def IsTimeConstant {m : ℕ} (P : Measure (Config m)) (μ : PtNorm m) : Prop :=
   ∀ x : Vertex m, ∀ᵐ ω ∂P,
-    Tendsto (fun n : ℕ => (passageTime ω 0 (n • x) : ℝ) / n) atTop (𝓝 (μ.1 (point x)))
+    Tendsto (fun n : ℕ => (passageTime ω 0 (n • x) : ℝ) / n) atTop (𝓝 (μ.val (point x)))
 
 end CurvatureVariance

@@ -227,9 +227,9 @@ def entryLetter (Lb : ℤ → ℕ → ℕ → MeanCoeff ι h) (r : ℕ) (v u : �
 def ceLetter (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (c ρ εc : ℝ) (M : ℕ)
     (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ) (Lb : ℤ → ℕ → ℕ → MeanCoeff ι h)
     (r : ℕ) (v u : ι) (d : Finset.Icc 2 M) (t : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h v) :=
   -arrayOp (fun β k' => gluedKernel kset ϖ c ρ εc M chart label s₀ s₁
-    (entryLetter Lb r v u) (d.1 - 1) β k' t x)
+    (entryLetter Lb r v u) (d.val - 1) β k' t x)
 
 /-- The reference-flux entry of the diagonal letter: `J_{k', β₀}` on words of length one. -/
 def jmEntry (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (t : ℝ) (m : ℕ) (β : DerivativeWord2 m)
@@ -241,31 +241,31 @@ def adLetter (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (c ρ εc : ℝ) (M 
     (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ)
     (Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ → Vec 2 → ℝ)
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (d : Finset.Icc 2 M) (t : ℝ) (x : Vec 2) :
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ) :=
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ) :=
   -arrayOp (fun β k' =>
-    (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' t x +
-      jmEntry Jm t (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ)
+    (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' t x +
+      jmEntry Jm t (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ)
 
 theorem ceLetter_apply (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (c ρ εc : ℝ) (M : ℕ)
     (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ) (Lb : ℤ → ℕ → ℕ → MeanCoeff ι h)
     (r : ℕ) (v u : ι) (d : Finset.Icc 2 M) (t : ℝ) (x : Vec 2)
-    (w : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) (k' : Fin 2) :
+    (w : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) (k' : Fin 2) :
     ceLetter kset ϖ c ρ εc M chart label s₀ s₁ Lb r v u d t x w k' =
-      -∑ β : DerivativeWord2 (d.1 - 1), gluedKernel kset ϖ c ρ εc M chart label s₀ s₁
-        (entryLetter Lb r v u) (d.1 - 1) β k' t x (w β) := by
+      -∑ β : DerivativeWord2 (d.val - 1), gluedKernel kset ϖ c ρ εc M chart label s₀ s₁
+        (entryLetter Lb r v u) (d.val - 1) β k' t x (w β) := by
   rw [ceLetter, neg_apply, PiLp.neg_apply, arrayOp_apply]
 
 theorem adLetter_single (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (c ρ εc : ℝ) (M : ℕ)
     (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ)
     (Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ → Vec 2 → ℝ)
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (d : Finset.Icc 2 M) (t : ℝ) (x : Vec 2)
-    (α : DerivativeWord2 (d.1 - 1)) (k' : Fin 2) :
+    (α : DerivativeWord2 (d.val - 1)) (k' : Fin 2) :
     adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm d t x
         (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k' =
-      -(gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) α k' t x +
-        jmEntry Jm t (d.1 - 1) α k') := by
-  have hs : ∀ β : DerivativeWord2 (d.1 - 1),
-      (WithLp.toLp 2 (Pi.single α (1 : ℝ)) : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ)) β =
+      -(gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) α k' t x +
+        jmEntry Jm t (d.val - 1) α k') := by
+  have hs : ∀ β : DerivativeWord2 (d.val - 1),
+      (WithLp.toLp 2 (Pi.single α (1 : ℝ)) : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ)) β =
         if β = α then 1 else 0 := fun β => Pi.single_apply α 1 β
   rw [adLetter, neg_apply, PiLp.neg_apply, arrayOp_apply, Finset.sum_eq_single α]
   · rw [smul_apply, ContinuousLinearMap.id_apply, hs, ite_eq_left rfl, smul_eq_mul, mul_one]
@@ -288,7 +288,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem sum_coe_dsum {A : Type*} [AddCommMonoid A] (S : Finset ℕ)
     (F : (d' : ℕ) → DerivativeWord2 (d' - 1) → A) :
-    ∑ d : S, ∑ β : DerivativeWord2 (d.1 - 1), F d.1 β = dsum S F :=
+    ∑ d : S, ∑ β : DerivativeWord2 (d.val - 1), F d.val β = dsum S F :=
   Finset.sum_coe_sort S (fun d' => ∑ β : DerivativeWord2 (d' - 1), F d' β)
 
 theorem orderedDerivative_word_one (β : DerivativeWord2 1) (g : Vec 2 → E) (x : Vec 2) :
@@ -364,7 +364,7 @@ theorem sum_component_flux (kset : Finset ℤ) (w : ℤ → ℝ) (cn : ℕ → �
 theorem classicalGradeFlux_edge (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (c ρ εc : ℝ) (M : ℕ)
     (chart label : ℤ → ℝ → Vec 2 → Vec 2) (s₀ s₁ : ℤ → ℝ) (Lb : ℤ → ℕ → ℕ → MeanCoeff ι h)
     (AD : ∀ d : Finset.Icc 2 M, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {r : ℕ} (hr : r ≠ 0) (a : ℝ → Vec 2 → ∀ i, h i)
     (t : ℝ) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t))
     (hchart : ∀ k ∈ kset, ContDiff ℝ (⊤ : ℕ∞) (chart k t))
@@ -444,7 +444,7 @@ theorem classicalGradeFlux_diag (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (
     (Lsc : ℤ → (n d : ℕ) → DerivativeWord2 (d - 1) → Fin 2 → ℝ → Vec 2 → ℝ)
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 M), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (a : ℝ → Vec 2 → ∀ i, h i) (t : ℝ) (ha : ContDiff ℝ (⊤ : ℕ∞) (a t))
     (hchart : ∀ k ∈ kset, ContDiff ℝ (⊤ : ℕ∞) (chart k t))
@@ -465,14 +465,14 @@ theorem classicalGradeFlux_diag (kset : Finset ℤ) (ϖ : ℤ → ℝ → ℝ) (
   have hflux : classicalGradeFlux M 0 (adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm) CE Jm
       a v t x k' =
       (∑ l : Fin 2, Jm t k' l • fderiv ℝ (fun y => a t y v) x (basisVec l)) +
-        ∑ d : Finset.Icc 2 M, ∑ α : DerivativeWord2 (d.1 - 1),
+        ∑ d : Finset.Icc 2 M, ∑ α : DerivativeWord2 (d.val - 1),
           (adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm d t x
             (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k') •
             orderedDerivative α (fun y => a t y v) x := by
     unfold classicalGradeFlux
     exact ite_eq_left rfl
   -- the letter sum splits into the kernel part and the reference-flux part
-  have hsum : ∑ d : Finset.Icc 2 M, ∑ α : DerivativeWord2 (d.1 - 1),
+  have hsum : ∑ d : Finset.Icc 2 M, ∑ α : DerivativeWord2 (d.val - 1),
       (adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm d t x
         (WithLp.toLp 2 (Pi.single α (1 : ℝ))) k') • orderedDerivative α (fun y => a t y v) x =
       -dsum (Finset.Icc 2 M) (fun d' β =>
@@ -771,13 +771,14 @@ jointly measurable in time and position, and `ℤ²`-periodic (the fields `AD_sm
 section
 /-- Restriction of a jointly measurable function to a time window. -/
 theorem measurable_window {G : Type*} [MeasurableSpace G] (T₀ T₁ : ℝ) {f : ℝ × Vec 2 → G}
-    (hf : Measurable f) : Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 => f ((q.1 : ℝ), q.2)) :=
-  hf.comp ((measurable_subtype_coe.comp measurable_fst).prodMk measurable_snd)
+    (hf : Measurable f) : Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 => f ((q.1 : ℝ),
+      q.2)) :=
+  hf.comp ((measurable_subtypeVal.comp measurable_fst).prodMk measurable_snd)
 
 /-- A measurable function of time, on a time window times the plane. -/
 theorem measurable_window_time {G : Type*} [MeasurableSpace G] (T₀ T₁ : ℝ) {g : ℝ → G}
     (hg : Measurable g) : Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 => g (q.1 : ℝ)) :=
-  hg.comp (measurable_subtype_coe.comp measurable_fst)
+  hg.comp (measurable_subtypeVal.comp measurable_fst)
 
 /-! ### The diagonal letters -/
 
@@ -795,11 +796,11 @@ theorem contDiff_adLetter (Kt : ℕ) (d : Finset.Icc 2 M) (t : ℝ)
       ∀ (α : DerivativeWord2 (d' - 1)) (l : Fin 2), ∀ s ∈ Set.Icc (s₀ k) (s₁ k),
         ContDiff ℝ (Kt : ℕ∞) (Lsc k n d' α l s)) :
     ContDiff ℝ (Kt : ℕ∞) (adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm d t) := by
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), ContDiff ℝ (Kt : ℕ∞)
-      (fun x => (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' t x +
-        jmEntry Jm t (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := fun β k' =>
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), ContDiff ℝ (Kt : ℕ∞)
+      (fun x => (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' t x +
+        jmEntry Jm t (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := fun β k' =>
     contDiff_adEntry (contDiff_gluedKernel kset ϖ c ρ εc M Kt chart label s₀ s₁ Lsc t hchart
-      hlabel hscC (d.1 - 1) β k') (jmEntry Jm t (d.1 - 1) β k')
+      hlabel hscC (d.val - 1) β k') (jmEntry Jm t (d.val - 1) β k')
   exact contDiff_neg_arrayOp hK
 
 theorem measurable_adLetter (T₀ T₁ : ℝ) (d : Finset.Icc 2 M)
@@ -814,18 +815,18 @@ theorem measurable_adLetter (T₀ T₁ : ℝ) (d : Finset.Icc 2 M)
         Continuous (Lsc k n d' α l s)) :
     Measurable fun q : Set.Icc T₀ T₁ × Vec 2 =>
       adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm d q.1 q.2 := by
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2),
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2),
       Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 =>
-        (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' (q.1 : ℝ) q.2 +
-          jmEntry Jm (q.1 : ℝ) (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := by
+        (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' (q.1 : ℝ) q.2 +
+          jmEntry Jm (q.1 : ℝ) (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := by
     intro β k'
     have h1 : Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 =>
-        gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' (q.1 : ℝ) q.2) :=
+        gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' (q.1 : ℝ) q.2) :=
       measurable_window T₀ T₁ (measurable_gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc hϖ
-        hchart hlabel hscM hscC (d.1 - 1) β k')
+        hchart hlabel hscM hscC (d.val - 1) β k')
     have h2 : Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 =>
-        jmEntry Jm (q.1 : ℝ) (d.1 - 1) β k') :=
-      measurable_window_time T₀ T₁ (measurable_jmEntry Jm hJm (d.1 - 1) β k')
+        jmEntry Jm (q.1 : ℝ) (d.val - 1) β k') :=
+      measurable_window_time T₀ T₁ (measurable_jmEntry Jm hJm (d.val - 1) β k')
     exact measurable_adEntry h1 h2
   exact measurable_neg_arrayOp hK
 
@@ -839,17 +840,17 @@ theorem isZ2Periodic_adLetter (d : Finset.Icc 2 M) (t : ℝ)
         ∀ (p : Fin 2 → ℤ) (X : Vec 2),
           Lsc k n d' α l s (X + ρ⁻¹ • AVenhance.latticeShift p) = Lsc k n d' α l s X) :
     AVenhance.IsZ2Periodic (adLetter kset ϖ c ρ εc M chart label s₀ s₁ Lsc Jm d t) := by
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), AVenhance.IsZ2Periodic
-      (fun x => (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' t x +
-        jmEntry Jm t (d.1 - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := by
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), AVenhance.IsZ2Periodic
+      (fun x => (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' t x +
+        jmEntry Jm t (d.val - 1) β k') • ContinuousLinearMap.id ℝ ℝ) := by
     intro β k' p x
-    have hper : gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' t
+    have hper : gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' t
         (x + AVenhance.latticeShift p) =
-        gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' t x :=
+        gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' t x :=
       isZ2Periodic_gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc t hchart hlabel hscP
-        (d.1 - 1) β k' p x
-    change (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.1 - 1) β k' t
-        (x + AVenhance.latticeShift p) + jmEntry Jm t (d.1 - 1) β k') •
+        (d.val - 1) β k' p x
+    change (gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ Lsc (d.val - 1) β k' t
+        (x + AVenhance.latticeShift p) + jmEntry Jm t (d.val - 1) β k') •
           ContinuousLinearMap.id ℝ ℝ = _
     rw [hper]
   exact isZ2Periodic_neg_arrayOp hK
@@ -872,12 +873,12 @@ theorem contDiff_ceLetter (Kt : ℕ) (r : ℕ) (v u : ι) (d : Finset.Icc 2 M) (
       ∀ (α : DerivativeWord2 (d' - 1)) (l : Fin 2), ∀ s ∈ Set.Icc (s₀ k) (s₁ k),
         ContDiff ℝ (Kt : ℕ∞) (fun X => Lb k r n d' α s X l v u)) :
     ContDiff ℝ (Kt : ℕ∞) (ceLetter kset ϖ c ρ εc M chart label s₀ s₁ Lb r v u d t) := by
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), ContDiff ℝ (Kt : ℕ∞)
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), ContDiff ℝ (Kt : ℕ∞)
       (fun x => gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ (entryLetter Lb r v u)
-        (d.1 - 1) β k' t x) := fun β k' =>
+        (d.val - 1) β k' t x) := fun β k' =>
     contDiff_gluedKernel kset ϖ c ρ εc M Kt chart label s₀ s₁ (entryLetter Lb r v u) t hchart
       hlabel (fun k hk n hn hnM d' hd hdn α l s hs => hLbC k hk n hn hnM d' hd hdn α l s hs)
-      (d.1 - 1) β k'
+      (d.val - 1) β k'
   exact contDiff_neg_arrayOp hK
 
 theorem measurable_ceLetter [∀ i, FiniteDimensional ℝ (h i)] (T₀ T₁ : ℝ) (r : ℕ) (v u : ι)
@@ -892,15 +893,15 @@ theorem measurable_ceLetter [∀ i, FiniteDimensional ℝ (h i)] (T₀ T₁ : �
         Continuous (fun X => Lb k r n d' α s X l v u)) :
     Measurable fun q : Set.Icc T₀ T₁ × Vec 2 =>
       ceLetter kset ϖ c ρ εc M chart label s₀ s₁ Lb r v u d q.1 q.2 := by
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2),
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2),
       Measurable (fun q : Set.Icc T₀ T₁ × Vec 2 =>
-        gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ (entryLetter Lb r v u) (d.1 - 1) β k'
+        gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ (entryLetter Lb r v u) (d.val - 1) β k'
           (q.1 : ℝ) q.2) := fun β k' =>
     measurable_window T₀ T₁ (measurable_gluedKernel kset ϖ c ρ εc M chart label s₀ s₁
       (entryLetter Lb r v u) hϖ hchart hlabel
       (fun k hk n hn hnM d' hd hdn α l X => hLbM k hk n hn hnM d' hd hdn α l X)
       (fun k hk n hn hnM d' hd hdn α l s hs => hLbC k hk n hn hnM d' hd hdn α l s hs)
-      (d.1 - 1) β k')
+      (d.val - 1) β k')
   exact measurable_neg_arrayOp hK
 
 theorem isZ2Periodic_ceLetter (r : ℕ) (v u : ι) (d : Finset.Icc 2 M) (t : ℝ)
@@ -913,12 +914,12 @@ theorem isZ2Periodic_ceLetter (r : ℕ) (v u : ι) (d : Finset.Icc 2 M) (t : ℝ
         ∀ (p : Fin 2 → ℤ) (X : Vec 2),
           Lb k r n d' α s (X + ρ⁻¹ • AVenhance.latticeShift p) l v u = Lb k r n d' α s X l v u) :
     AVenhance.IsZ2Periodic (ceLetter kset ϖ c ρ εc M chart label s₀ s₁ Lb r v u d t) := by
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), AVenhance.IsZ2Periodic
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), AVenhance.IsZ2Periodic
       (fun x => gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ (entryLetter Lb r v u)
-        (d.1 - 1) β k' t x) := fun β k' =>
+        (d.val - 1) β k' t x) := fun β k' =>
     isZ2Periodic_gluedKernel kset ϖ c ρ εc M chart label s₀ s₁ (entryLetter Lb r v u) t hchart
       hlabel (fun k hk n hn hnM d' hd hdn α l s hs p X =>
-        hLbP k hk n hn hnM d' hd hdn α l s hs p X) (d.1 - 1) β k'
+        hLbP k hk n hn hnM d' hd hdn α l s hs p X) (d.val - 1) β k'
   exact isZ2Periodic_neg_arrayOp hK
 
 end Edge
@@ -963,7 +964,7 @@ theorem ceLetter_transfer (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
         ‖coefficientDerivativeArray
             (ceLetter kset ϖ c ρ εc (N + D) chart label s₀ s₁ Lb r v u d t) j x‖ ≤
           C * Mb * (∑ k ∈ kset, |ϖ k t|) *
-            ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1) := by
+            ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val) := by
   obtain ⟨C₀, hC₀, hbound⟩ := pulseKernel_jet_bound (N + D) Kt
     (1 + ∑ p ∈ Finset.range (Kt + (N + D) + 1), |Cχ p|)
     (ChartTransport.one_le_jetConst Cχ (Kt + (N + D)))
@@ -973,7 +974,7 @@ theorem ceLetter_transfer (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
   have hlam0 : 0 < lam := by
     rw [hlam]
     exact div_pos hρ hRχ
-  have hd2 := Finset.mem_Icc.1 d.2
+  have hd2 := Finset.mem_Icc.1 d.property
   -- the chart jets, in the normalized form
   have hJBc : ∀ k ∈ kset, c⁻¹ * t ∈ Set.Icc (s₀ k) (s₁ k) →
       ChartTransport.JetBound (chart k t) (Kt + (N + D))
@@ -1002,27 +1003,27 @@ theorem ceLetter_transfer (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
       (fun s hs => hLjet k hk n hn hnM d' hd hdn α l i hi s hs X)
     calc _ ≤ |ϖ k t| * (Mb * lam ^ (n - d' + i)) := h1
       _ = |ϖ k t| * Mb * lam ^ (n - d' + i) := by ring
-  have hpk : ∀ k ∈ kset, ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), ContDiff ℝ (Kt : ℕ∞)
+  have hpk : ∀ k ∈ kset, ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), ContDiff ℝ (Kt : ℕ∞)
       (pulseKernel c ρ εc (N + D) (chart k t) (label k t)
         (fun n d' α l => windowLetter (ϖ k) c (s₀ k) (s₁ k)
-          (entryLetter Lb r v u k n d' α l) t) (d.1 - 1) β k') := fun k hk β k' =>
+          (entryLetter Lb r v u k n d' α l) t) (d.val - 1) β k') := fun k hk β k' =>
     contDiff_pulseKernel c ρ εc (N + D) Kt (hchart k hk) (hlabel k hk)
-      (fun n hn hnM d' hd hdn α l => hWC k hk n hn hnM d' hd hdn α l) (d.1 - 1) β k'
+      (fun n hn hnM d' hd hdn α l => hWC k hk n hn hnM d' hd hdn α l) (d.val - 1) β k'
   have hjK : ((j : ℕ) : WithTop ℕ∞) ≤ ((Kt : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast hj
-  have hS0 : 0 ≤ ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1) :=
+  have hS0 : 0 ≤ ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val) :=
     Finset.sum_nonneg fun n _ => mul_nonneg (mul_nonneg (inv_nonneg.2 hc.le)
       (pow_nonneg (mul_nonneg hεc hρ.le) _)) (pow_nonneg (inv_nonneg.2 hRχ.le) _)
   -- one entry
-  have hentry : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2),
+  have hentry : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2),
       ‖iteratedFDeriv ℝ j (fun x => gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁
-        (entryLetter Lb r v u) (d.1 - 1) β k' t x) x‖ ≤
+        (entryLetter Lb r v u) (d.val - 1) β k' t x) x‖ ≤
       C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
-        ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1) := by
+        ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val) := by
     intro β k'
     have hb := norm_iteratedFDeriv_gluedKernel_le kset ϖ c ρ εc (N + D) chart label s₀ s₁
-      (entryLetter Lb r v u) t j (d.1 - 1) β k' x
+      (entryLetter Lb r v u) t j (d.val - 1) β k' x
       (fun k => C₀ * (|ϖ k t| * Mb) *
-        ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1))
+        ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val))
       (fun k hk => (hpk k hk β k').of_le hjK)
       (fun k hk => by
         by_cases hwin : c⁻¹ * t ∈ Set.Icc (s₀ k) (s₁ k)
@@ -1033,54 +1034,53 @@ theorem ceLetter_transfer (N D Kt : ℕ) (Cχ : ℕ → ℝ) :
             (hJBc k hk hwin) (hJBl k hk hwin)
             (fun n hn hnM d' hd hdn α l => hWC k hk n hn hnM d' hd hdn α l)
             (fun n hn hnM d' hd hdn α l i hi X => hWJ k hk n hn hnM d' hd hdn α l i hi X)
-            d.1 hd2.1 hd2.2 β k' j hj x
+            d.val hd2.1 hd2.2 β k' j hj x
         · rw [pulseKernel_of_notMem c ρ εc (N + D) (chart k t) (label k t) (ϖ k) (s₀ k) (s₁ k)
-            (entryLetter Lb r v u k) hwin (d.1 - 1) β k', iteratedFDeriv_fun_zero,
-            Pi.zero_apply, norm_zero]
+            (entryLetter Lb r v u k) hwin (d.val - 1) β k', iteratedFDeriv_fun_zero, norm_zero]
           exact mul_nonneg (mul_nonneg hC₀ (mul_nonneg (abs_nonneg _) hMb)) hS0)
     refine hb.trans (le_of_eq ?_)
     have hk : ∀ k : ℤ, C₀ * (|ϖ k t| * Mb) *
-        ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1) =
-        (C₀ * Mb * ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1)) *
+        ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val) =
+        (C₀ * Mb * ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val)) *
           |ϖ k t| := fun k => by ring
     rw [Finset.sum_congr rfl fun k _ => hk k, ← Finset.mul_sum]
     ring
-  have hK : ∀ (β : DerivativeWord2 (d.1 - 1)) (k' : Fin 2), ContDiff ℝ (j : WithTop ℕ∞)
+  have hK : ∀ (β : DerivativeWord2 (d.val - 1)) (k' : Fin 2), ContDiff ℝ (j : WithTop ℕ∞)
       (fun x => gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁
-        (entryLetter Lb r v u) (d.1 - 1) β k' t x) := fun β k' =>
+        (entryLetter Lb r v u) (d.val - 1) β k' t x) := fun β k' =>
     (contDiff_gluedKernel kset ϖ c ρ εc (N + D) Kt chart label s₀ s₁ (entryLetter Lb r v u) t
       hchart hlabel (fun k hk n hn hnM d' hd hdn α l s hs => hLbC k hk n hn hnM d' hd hdn α l s hs)
-      (d.1 - 1) β k').of_le hjK
+      (d.val - 1) β k').of_le hjK
   have h1 := norm_coefficientDerivativeArray_neg_arrayOp_le
     (K := fun x β k' => gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁
-      (entryLetter Lb r v u) (d.1 - 1) β k' t x) j hK x
+      (entryLetter Lb r v u) (d.val - 1) β k' t x) j hK x
   refine h1.trans ?_
   have hX : 0 ≤ C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
-      ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1) :=
+      ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val) :=
     mul_nonneg (mul_nonneg (mul_nonneg hC₀ hMb)
       (Finset.sum_nonneg fun k _ => abs_nonneg _)) hS0
   have h2j : (2 : ℝ) ^ j ≤ 2 ^ Kt := pow_le_pow_right₀ (by norm_num) hj
-  have h2d : (2 : ℝ) ^ (d.1 - 1) ≤ 2 ^ (N + D) := pow_le_pow_right₀ (by norm_num) (by omega)
-  calc 2 ^ j * ∑ β : DerivativeWord2 (d.1 - 1), ∑ k' : Fin 2,
+  have h2d : (2 : ℝ) ^ (d.val - 1) ≤ 2 ^ (N + D) := pow_le_pow_right₀ (by norm_num) (by omega)
+  calc 2 ^ j * ∑ β : DerivativeWord2 (d.val - 1), ∑ k' : Fin 2,
         ‖iteratedFDeriv ℝ j (fun x => gluedKernel kset ϖ c ρ εc (N + D) chart label s₀ s₁
-          (entryLetter Lb r v u) (d.1 - 1) β k' t x) x‖
-      ≤ 2 ^ j * ∑ _β : DerivativeWord2 (d.1 - 1), ∑ _k' : Fin 2,
+          (entryLetter Lb r v u) (d.val - 1) β k' t x) x‖
+      ≤ 2 ^ j * ∑ _β : DerivativeWord2 (d.val - 1), ∑ _k' : Fin 2,
           (C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
-            ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1)) :=
+            ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val)) :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun β _ => Finset.sum_le_sum fun k' _ =>
           hentry β k') (by positivity)
-    _ = 2 ^ j * (2 ^ (d.1 - 1) * 2) * (C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
-          ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1)) := by
+    _ = 2 ^ j * (2 ^ (d.val - 1) * 2) * (C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
+          ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val)) := by
         rw [Finset.sum_const, Finset.sum_const, ChartTransport.card_derivativeWord2,
           Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, nsmul_eq_mul]
         push_cast
         ring
     _ ≤ 2 ^ Kt * (2 ^ (N + D) * 2) * (C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
-          ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1)) :=
+          ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val)) :=
         mul_le_mul_of_nonneg_right (mul_le_mul h2j
           (mul_le_mul_of_nonneg_right h2d (by norm_num)) (by positivity) (by positivity)) hX
     _ = 2 ^ Kt * (2 ^ (N + D) * 2) * C₀ * Mb * (∑ k ∈ kset, |ϖ k t|) *
-          ∑ n ∈ Finset.Icc d.1 (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.1) := by ring
+          ∑ n ∈ Finset.Icc d.val (N + D), c⁻¹ * (εc * ρ) ^ n * Rχ⁻¹ ^ (n + j - d.val) := by ring
 
 end AVRegularity.CycleComparison.ActualMeans
 end

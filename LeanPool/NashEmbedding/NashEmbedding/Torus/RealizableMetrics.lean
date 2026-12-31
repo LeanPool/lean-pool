@@ -110,7 +110,7 @@ theorem realizable_nonneg_smul {n : ℕ}
           unfold partialDeriv;
           intro i x; erw [ fderiv_pi ]
           · norm_num [ hsp.smooth.contDiffAt.differentiableAt ]
-            ext j; erw [ fderiv_mul ] <;> norm_num [ hsp.smooth.contDiffAt.differentiableAt ] ;
+            ext j; erw [ fderiv_mul ] <;> norm_num [ hsp.smooth.contDiffAt.differentiableAt ];
             · rw [ fderiv_pi ]
               · aesop
               exact fun i => DifferentiableAt.comp x ( differentiableAt_pi.1 (
@@ -136,8 +136,9 @@ theorem realizable_translate {n : ℕ}
       obtain ⟨ N, u, hu, h ⟩ := hg;
       refine ⟨ N, fun x => u ( x - y ), ?_, ?_ ⟩;
       · constructor;
-        · exact hu.1.comp ( contDiff_id.sub contDiff_const );
-        · intro x k; have := hu.2 ( x - y ) k; simp_all +decide [ sub_eq_add_neg, add_assoc ] ;
+        · exact hu.smooth.comp ( contDiff_id.sub contDiff_const );
+        · intro x k; have := hu.periodic ( x - y ) k;
+          simp_all +decide [ sub_eq_add_neg, add_assoc ];
           simpa only [ add_comm, add_left_comm, add_assoc ] using this;
       · intro x i j;
         change _ = g (x - y) i j
@@ -238,7 +239,7 @@ theorem injRealizable_posDef {n : ℕ}
             positivity ) ( Finset.single_le_sum ( fun k _ => sq_nonneg ( ∑ i, v i * partialDeriv
               i u x k ) ) ( Finset.mem_univ k ) );
         constructor;
-        · ext i j; have := hu' x i j; have := hu' x j i; simp_all +decide [ dotProduct, mul_comm ] ;
+        · ext i j; have := hu' x i j; have := hu' x j i; simp_all +decide [ dotProduct, mul_comm ];
         · intro v hv; specialize h_pos_def v; simp_all +decide [ Finsupp.sum_fintype,
             mul_comm, mul_left_comm ];
 
@@ -328,7 +329,7 @@ theorem injRealizable_promotion {n : ℕ}
         · have := hsp₁.smooth;
           have := hsp₂.smooth;
           rw [ contDiff_pi ] at *;
-          intro i; refine Fin.addCases ?_ ?_ i <;> simp +decide [ * ] ;
+          intro i; refine Fin.addCases ?_ ?_ i <;> simp +decide [ * ];
         · intro x k; simp +decide only ;
           rw [ hsp₁.periodic, hsp₂.periodic ];
       · intro x y hxy; specialize hinj₁ x y; simp_all +decide only [funext_iff, Pi.sub_apply,
@@ -373,7 +374,7 @@ theorem flatTorusEmb_smoothPeriodic {n : ℕ} :
         split_ifs <;> [ exact ContDiff.cos ( contDiff_pi.1 contDiff_id _ ) ; exact ContDiff.sin
             ( contDiff_pi.1 contDiff_id _ ) ];
       · intro x k;
-        ext i; unfold flatTorusEmb; simp +decide [ periodicShift ] ;
+        ext i; unfold flatTorusEmb; simp +decide [ periodicShift ];
         split_ifs <;> simp +decide [ mul_comm ( 2 * Real.pi ) ]
 
 /-
@@ -405,7 +406,7 @@ theorem flatTorusEmb_isInjectiveEmbedding {n : ℕ} :
             h_eq.1; obtain ⟨ k₂, hk₂ ⟩ := h_eq.2; exact ⟨ k₁, by
             linarith ⟩;
         generalize_proofs at *;
-        choose k hk using h_eq; use k; ext i; simp +decide [ hk, periodicShift ] ;
+        choose k hk using h_eq; use k; ext i; simp +decide [ hk, periodicShift ];
       · intro x
         have h_deriv : ∀ i : Fin n, partialDeriv i (flatTorusEmb n) x = fun k => if k.val = 2 *
             i.val then -Real.sin (x i) else if k.val = 2 * i.val + 1 then Real.cos (x i) else 0
@@ -431,7 +432,7 @@ theorem flatTorusEmb_isInjectiveEmbedding {n : ℕ} :
                 split_ifs <;> [ exact DifferentiableAt.cos ( differentiableAt_pi.1
                     differentiableAt_id _ ); exact DifferentiableAt.sin ( differentiableAt_pi.1
                     differentiableAt_id _ ) ];
-              · intro j; by_cases h : j = i <;> simp +decide [ h ] ;
+              · intro j; by_cases h : j = i <;> simp +decide [ h ];
             generalize_proofs at *;
             split_ifs <;> simp_all +decide [ flatTorusEmb ];
             · norm_num [ Real.cos_add ];
@@ -643,12 +644,12 @@ theorem posDefSmoothMetric_stability {n : ℕ}
               apply sub_le_iff_le_add'.2
               nlinarith [Int.lt_floor_add_one (x i / (2 * Real.pi)), Real.pi_pos,
                 mul_div_cancel₀ (x i) (by positivity : (2 * Real.pi) ≠ 0)]
-          · have := hg.smoothPeriodic.2; simp_all +decide only [IsPeriodic2Pi, ge_iff_le] ;
+          · have := hg.smoothPeriodic.periodic; simp_all +decide only [IsPeriodic2Pi, ge_iff_le];
             convert hK using 3;
             rw [ ← this ];
             swap;
             · exact fun i => -⌊x i / ( 2 * Real.pi ) ⌋
-            unfold periodicShift; norm_num [ sub_eq_add_neg ] ;
+            unfold periodicShift; norm_num [ sub_eq_add_neg ];
             congr 1
             ext i
             simp only [Pi.add_apply]
@@ -669,7 +670,7 @@ theorem posDefSmoothMetric_stability {n : ℕ}
                   unfold matOpNorm
                   have := ContinuousLinearMap.le_opNorm ( h x |> Matrix.toLin' |>
                       LinearMap.toContinuousLinearMap ) v
-                  simpa [LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply] using this
+                  simpa [LinearMap.coe_toContinuousLinearMap', Matrix.mulVecLin_apply] using this
                 exact le_trans ( norm_le_pi_norm ( h x *ᵥ v ) i ) h_pos;
               have h_pos : |dotProduct v (Matrix.mulVec (h x) v)| ≤ ∑ i : Fin n, |v i| * |(h
                   x).mulVec v i| := by

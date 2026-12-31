@@ -38,7 +38,7 @@ structure StandardLP (I J R : Type*) where
 variable {I R : Type*}
 
 /-- Coerce a vector of nonnegative values into a vector of the underlying ring. -/
-@[coe] def coeNN [Zero R] [LE R] : (I → R≥0) → (I → R) := (Subtype.val ∘ ·)
+@[coe] def coeNN [Zero R] [LE R] : (I → R≥0) → (I → R) := (Nonneg.val ∘ ·)
 
 instance [Zero R] [LE R] : Coe (I → R≥0) (I → R) :=
   ⟨coeNN⟩
@@ -98,9 +98,9 @@ theorem StandardLP.weakDuality [Fintype I] [CommRing R] [PartialOrder R] [IsOrde
   obtain ⟨x, hxb, rfl⟩ := hP
   obtain ⟨y, hyc, rfl⟩ := hQ
   have hyxx : (-P.Aᵀ) *ᵥ ↑y ⬝ᵥ ↑x ≤ P.c ⬝ᵥ ↑x :=
-    dotProduct_le_dotProduct_of_nonneg_right hyc (x ·|>.property)
+    dotProduct_le_dotProduct_of_nonneg_right hyc (x ·|>.val_nonneg)
   have hxyy : P.A *ᵥ ↑x ⬝ᵥ ↑y ≤ P.b ⬝ᵥ ↑y :=
-    dotProduct_le_dotProduct_of_nonneg_right hxb (y ·|>.property)
+    dotProduct_le_dotProduct_of_nonneg_right hxb (y ·|>.val_nonneg)
   rw [←neg_le_iff_add_nonneg']
   rw [Matrix.neg_mulVec, neg_dotProduct, neg_le, Matrix.transpose_mulVec_dotProduct] at hyxx
   exact (hyxx.trans hxyy)
@@ -130,14 +130,20 @@ omit [IsStrictOrderedRing R] in
 private lemma StandardLP.toE_dotProduct_apply (P : StandardLP I J R) (x : J → R≥0) :
     toE (P.c ⬝ᵥ x) = (toE ∘ P.c ᵥ⬝ x) := by
   simp_rw [dotProduct, dotWeig, mul_comm]
-  apply Finset.sum_toE
+  rw [Finset.sum_toE]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rfl
 
 omit [IsStrictOrderedRing R] in
 private lemma StandardLP.toE_mulVec_apply (P : StandardLP I J R) (x : J → R≥0) (i : I) :
     toE ((P.A *ᵥ x) i) = (P.A.map toE ₘ* x) i := by
   simp_rw [Matrix.mulVec, Matrix.mulWeig, Matrix.map, dotProduct, dotWeig, Matrix.of_apply,
     mul_comm]
-  apply Finset.sum_toE
+  rw [Finset.sum_toE]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rfl
 
 private lemma StandardLP.toValidELP.isSolution_iff (P : StandardLP I J R) (x : J → R≥0) :
     P.toValidELP.IsSolution x ↔ P.IsSolution x := by

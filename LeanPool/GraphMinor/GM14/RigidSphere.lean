@@ -46,33 +46,35 @@ omit [T2Space S] in
 /-- Two unions with a wheel are isomorphic if the parts are, and the isomorphism fixes the wheel. -/
 theorem exists_glueIso {H₁ H₂ W J₁ J₂ : Drawing S} (hu₁ : IsUnion H₁ W J₁) (hu₂ : IsUnion H₂ W J₂)
     (φ : Iso H₁.toGraph H₂.toGraph)
-    (hfix : ∀ v : V(H₁.toGraph), v.1 ∈ W.V → (φ.vertexEquiv v).1 = v.1)
-    (hfix' : ∀ v : V(H₂.toGraph), v.1 ∈ W.V → (φ.vertexEquiv.symm v).1 = v.1)
+    (hfix : ∀ v : V(H₁.toGraph), v.val ∈ W.V → (φ.vertexEquiv v).val = v.val)
+    (hfix' : ∀ v : V(H₂.toGraph), v.val ∈ W.V → (φ.vertexEquiv.symm v).val = v.val)
     (hd₁ : Disjoint H₁.E W.E) (hd₂ : Disjoint H₂.E W.E) :
     ∃ φ' : Iso J₁.toGraph J₂.toGraph,
-      (∀ (v : V(J₁.toGraph)) (h : v.1 ∈ H₁.V), (φ'.vertexEquiv v).1 = (φ.vertexEquiv ⟨v.1, h⟩).1) ∧
-      (∀ v : V(J₁.toGraph), v.1 ∈ W.V → (φ'.vertexEquiv v).1 = v.1) ∧
-      (∀ (e : E(J₁.toGraph)) (h : e.1 ∈ H₁.E), (φ'.edgeEquiv e).1 = (φ.edgeEquiv ⟨e.1, h⟩).1) ∧
-      (∀ e : E(J₁.toGraph), e.1 ∈ W.E → (φ'.edgeEquiv e).1 = e.1) := by
+      (∀ (v : V(J₁.toGraph)) (h : v.val ∈ H₁.V), (φ'.vertexEquiv v).val = (φ.vertexEquiv ⟨v.val,
+          h⟩).val) ∧
+      (∀ v : V(J₁.toGraph), v.val ∈ W.V → (φ'.vertexEquiv v).val = v.val) ∧
+      (∀ (e : E(J₁.toGraph)) (h : e.val ∈ H₁.E), (φ'.edgeEquiv e).val = (φ.edgeEquiv ⟨e.val,
+          h⟩).val) ∧
+      (∀ e : E(J₁.toGraph), e.val ∈ W.E → (φ'.edgeEquiv e).val = e.val) := by
   classical
-  let fv : S → S := fun v => if h : v ∈ H₁.V then (φ.vertexEquiv ⟨v, h⟩).1 else v
-  let gv : S → S := fun v => if h : v ∈ H₂.V then (φ.vertexEquiv.symm ⟨v, h⟩).1 else v
-  let fe : Set S → Set S := fun e => if h : e ∈ H₁.E then (φ.edgeEquiv ⟨e, h⟩).1 else e
-  let ge : Set S → Set S := fun e => if h : e ∈ H₂.E then (φ.edgeEquiv.symm ⟨e, h⟩).1 else e
-  have fv₁ : ∀ {v} (h : v ∈ H₁.V), fv v = (φ.vertexEquiv ⟨v, h⟩).1 := fun h => dite_eq_left h
+  let fv : S → S := fun v => if h : v ∈ H₁.V then (φ.vertexEquiv ⟨v, h⟩).val else v
+  let gv : S → S := fun v => if h : v ∈ H₂.V then (φ.vertexEquiv.symm ⟨v, h⟩).val else v
+  let fe : Set S → Set S := fun e => if h : e ∈ H₁.E then (φ.edgeEquiv ⟨e, h⟩).val else e
+  let ge : Set S → Set S := fun e => if h : e ∈ H₂.E then (φ.edgeEquiv.symm ⟨e, h⟩).val else e
+  have fv₁ : ∀ {v} (h : v ∈ H₁.V), fv v = (φ.vertexEquiv ⟨v, h⟩).val := fun h => dite_eq_left h
   have fv₂ : ∀ {v}, v ∉ H₁.V → fv v = v := fun h => dite_eq_right h
-  have gv₁ : ∀ {v} (h : v ∈ H₂.V), gv v = (φ.vertexEquiv.symm ⟨v, h⟩).1 := fun h => dite_eq_left h
+  have gv₁ : ∀ {v} (h : v ∈ H₂.V), gv v = (φ.vertexEquiv.symm ⟨v, h⟩).val := fun h => dite_eq_left h
   have gv₂ : ∀ {v}, v ∉ H₂.V → gv v = v := fun h => dite_eq_right h
-  have fe₁ : ∀ {e} (h : e ∈ H₁.E), fe e = (φ.edgeEquiv ⟨e, h⟩).1 := fun h => dite_eq_left h
+  have fe₁ : ∀ {e} (h : e ∈ H₁.E), fe e = (φ.edgeEquiv ⟨e, h⟩).val := fun h => dite_eq_left h
   have fe₂ : ∀ {e}, e ∉ H₁.E → fe e = e := fun h => dite_eq_right h
-  have ge₁ : ∀ {e} (h : e ∈ H₂.E), ge e = (φ.edgeEquiv.symm ⟨e, h⟩).1 := fun h => dite_eq_left h
+  have ge₁ : ∀ {e} (h : e ∈ H₂.E), ge e = (φ.edgeEquiv.symm ⟨e, h⟩).val := fun h => dite_eq_left h
   have ge₂ : ∀ {e}, e ∉ H₂.E → ge e = e := fun h => dite_eq_right h
   have hfH : ∀ {v}, v ∈ H₁.V → fv v ∈ H₂.V := fun h => by
     rw [fv₁ h]
-    exact (φ.vertexEquiv ⟨_, h⟩).2
+    exact (φ.vertexEquiv ⟨_, h⟩).property
   have hgH : ∀ {v}, v ∈ H₂.V → gv v ∈ H₁.V := fun h => by
     rw [gv₁ h]
-    exact (φ.vertexEquiv.symm ⟨_, h⟩).2
+    exact (φ.vertexEquiv.symm ⟨_, h⟩).property
   have hfW : ∀ {v}, v ∈ W.V → fv v = v := fun {v} h => by
     by_cases h₁ : v ∈ H₁.V
     · rw [fv₁ h₁]
@@ -113,10 +115,10 @@ theorem exists_glueIso {H₁ H₂ W J₁ J₂ : Drawing S} (hu₁ : IsUnion H₁
     · exact Or.inr (by rw [hgW h₁]; exact h₁)
   have hfeH : ∀ {e}, e ∈ H₁.E → fe e ∈ H₂.E := fun h => by
     rw [fe₁ h]
-    exact (φ.edgeEquiv ⟨_, h⟩).2
+    exact (φ.edgeEquiv ⟨_, h⟩).property
   have hgeH : ∀ {e}, e ∈ H₂.E → ge e ∈ H₁.E := fun h => by
     rw [ge₁ h]
-    exact (φ.edgeEquiv.symm ⟨_, h⟩).2
+    exact (φ.edgeEquiv.symm ⟨_, h⟩).property
   have hfeW : ∀ {e}, e ∈ W.E → fe e = e := fun h => fe₂ fun h₁ => disjoint_left.mp hd₁ h₁ h
   have hgeW : ∀ {e}, e ∈ W.E → ge e = e := fun h => ge₂ fun h₁ => disjoint_left.mp hd₂ h₁ h
   have hgfe : ∀ {e}, e ∈ J₁.E → ge (fe e) = e := fun {e} he => by
@@ -152,10 +154,10 @@ theorem exists_glueIso {H₁ H₂ W J₁ J₂ : Drawing S} (hu₁ : IsUnion H₁
   have hbackH : ∀ {x}, x ∈ J₁.V → fv x ∈ H₂.V → x ∈ H₁.V := fun {x} hx hH => by
     have := hgH hH
     rwa [hgf hx] at this
-  refine ⟨⟨⟨fun v => ⟨fv v.1, hfJ v.2⟩, fun v => ⟨gv v.1, hgJ v.2⟩,
-    fun v => Subtype.ext (hgf v.2), fun v => Subtype.ext (hfg v.2)⟩,
-    ⟨fun e => ⟨fe e.1, hfeJ e.2⟩, fun e => ⟨ge e.1, hgeJ e.2⟩,
-    fun e => Subtype.ext (hgfe e.2), fun e => Subtype.ext (hfge e.2)⟩, ?_⟩,
+  refine ⟨⟨⟨fun v => ⟨fv v.val, hfJ v.property⟩, fun v => ⟨gv v.val, hgJ v.property⟩,
+    fun v => Subtype.ext (hgf v.property), fun v => Subtype.ext (hfg v.property)⟩,
+    ⟨fun e => ⟨fe e.val, hfeJ e.property⟩, fun e => ⟨ge e.val, hgeJ e.property⟩,
+    fun e => Subtype.ext (hgfe e.property), fun e => Subtype.ext (hfge e.property)⟩, ?_⟩,
     fun v h => fv₁ h, fun v h => hfW h, fun e h => fe₁ h, fun e h => hfeW h⟩
   rintro ⟨e, he⟩ ⟨x, hx⟩ ⟨y, hy⟩
   change J₁.toGraph.IsLink e x y ↔ J₂.toGraph.IsLink (fe e) (fv x) (fv y)
@@ -258,12 +260,12 @@ theorem exists_frame [ConnectedSpace S] (hS : IsClosedSurface S) (hsph : IsSpher
   have hJE : (PaintingOrDrawing.drawing (H.glue W hm)).E.Nonempty := by
     obtain ⟨T, -, hT4, hT3⟩ := hw.four
     obtain ⟨t, ht⟩ : T.Nonempty := by
-      refine nonempty_iff_ne_empty.mpr fun h₁ => ?_
+      refine ne_empty_iff_nonempty.mp fun h₁ => ?_
       rw [h₁, ncard_empty] at hT4
       omega
     have h₃ := hT3 t ht
     obtain ⟨g, hg⟩ : {e | W.toGraph.Inc e t}.Nonempty := by
-      refine nonempty_iff_ne_empty.mpr fun h₁ => ?_
+      refine ne_empty_iff_nonempty.mp fun h₁ => ?_
       rw [h₁, ncard_empty] at h₃
       omega
     refine ⟨g, ?_⟩
@@ -282,10 +284,10 @@ theorem sphere_core [ConnectedSpace S] (hSurf : IsSurface S) (hS : IsClosedSurfa
     (hb₂ : discBd D₂ = C) (hcov : D₁ ∪ D₂ = univ) (hcap : D₁ ∩ D₂ = C) {H₁ H₂ : Drawing S}
     (hU₁ : H₁.U ⊆ D₁) (hU₂ : H₂.U ⊆ D₁) (hn₁ : H₁.U ∩ C ⊆ H₁.V) (hn₂ : H₂.U ∩ C ⊆ H₂.V)
     (hV : H₁.V ∩ C = H₂.V ∩ C) (φ : Iso H₁.toGraph H₂.toGraph)
-    (hφ : ∀ v : V(H₁.toGraph), v.1 ∈ C → (φ.vertexEquiv v).1 = v.1) (hr : IsRigidIn H₁ D₁) :
-    ∃ h : S ≃ₜ S, h '' D₁ = D₁ ∧ (∀ x ∈ C, h x = x) ∧ (∀ v : V(H₁.toGraph), h v.1 =
-      (φ.vertexEquiv v).1) ∧
-      ∀ e : E(H₁.toGraph), h '' e.1 = (φ.edgeEquiv e).1 := by
+    (hφ : ∀ v : V(H₁.toGraph), v.val ∈ C → (φ.vertexEquiv v).val = v.val) (hr : IsRigidIn H₁ D₁) :
+    ∃ h : S ≃ₜ S, h '' D₁ = D₁ ∧ (∀ x ∈ C, h x = x) ∧ (∀ v : V(H₁.toGraph), h v.val =
+      (φ.vertexEquiv v).val) ∧
+      ∀ e : E(H₁.toGraph), h '' e.val = (φ.edgeEquiv e).val := by
   classical
   obtain ⟨W, a, Γ', hm₁, hw, hf, hrr, haV, haD, haD₁, hpre, -⟩ :=
     exists_frame hS hsph hd₁ hd₂ hb₁ hb₂ hcov hcap hU₁ hn₁ hr
@@ -317,21 +319,21 @@ theorem sphere_core [ConnectedSpace S] (hSurf : IsSurface S) (hS : IsClosedSurfa
     have hzW : z ∈ W.U := W.closure_subset_U he' (subset_closure hz)
     exact edge_notMem_V he hz (hH ⟨hzU, hzW⟩).1
   obtain ⟨φ', hφ₁, hφ₂, hφ₃, hφ₄⟩ := exists_glueIso hu₁ hu₂ φ
-    (fun v hv => hφ v (hVC₁ v.2 hv))
+    (fun v hv => hφ v (hVC₁ v.property hv))
     (fun v hv => by
-      have hvC := hVC₂ v.2 hv
-      have hv₁ : v.1 ∈ H₁.V := (hV.symm.subset ⟨v.2, hvC⟩).1
-      have h₁ := hφ ⟨v.1, hv₁⟩ hvC
-      have h₂ : φ.vertexEquiv ⟨v.1, hv₁⟩ = v := Subtype.ext h₁
-      have h₃ := congrArg Subtype.val (φ.vertexEquiv.symm_apply_apply ⟨v.1, hv₁⟩)
+      have hvC := hVC₂ v.property hv
+      have hv₁ : v.val ∈ H₁.V := (hV.symm.subset ⟨v.property, hvC⟩).1
+      have h₁ := hφ ⟨v.val, hv₁⟩ hvC
+      have h₂ : φ.vertexEquiv ⟨v.val, hv₁⟩ = v := Subtype.ext h₁
+      have h₃ := congrArg Subtype.val (φ.vertexEquiv.symm_apply_apply ⟨v.val, hv₁⟩)
       rw [h₂] at h₃
       exact h₃)
     (hdE hm₁) (hdE hm₂)
   obtain ⟨h, hhV, hhE, hhW⟩ := whitney_fixing hSurf hsph _ _ hsub φ' W.E (by
     intro e he
     refine ⟨hφ₄ e he, fun v hv => hφ₂ v ?_⟩
-    have hvW : v.1 ∈ W.U := W.closure_subset_U he hv
-    have hvV : v.1 ∈ H₁.V ∪ W.V := hu₁.hV ▸ v.2
+    have hvW : v.val ∈ W.U := W.closure_subset_U he hv
+    have hvV : v.val ∈ H₁.V ∪ W.V := hu₁.hV ▸ v.property
     rcases hvV with h₁ | h₁
     · exact (hm₁ ⟨H₁.V_subset_U h₁, hvW⟩).2
     · exact h₁)
@@ -359,15 +361,15 @@ theorem sphere_core [ConnectedSpace S] (hSurf : IsSurface S) (hS : IsClosedSurfa
     have := congrArg compl hc
     rwa [compl_compl, ← image_compl_eq h.bijective, compl_compl] at this
   · intro v
-    have hvJ : v.1 ∈ V((H₁.glue W hm₁).toGraph) := Or.inl v.2
-    rw [hhV ⟨v.1, hvJ⟩]
-    exact hφ₁ ⟨v.1, hvJ⟩ v.2
+    have hvJ : v.val ∈ V((H₁.glue W hm₁).toGraph) := Or.inl v.property
+    rw [hhV ⟨v.val, hvJ⟩]
+    exact hφ₁ ⟨v.val, hvJ⟩ v.property
   · intro e
-    have heJ : e.1 ∈ E((H₁.glue W hm₁).toGraph) := by
-      change e.1 ∈ (H₁.glue W hm₁).E
+    have heJ : e.val ∈ E((H₁.glue W hm₁).toGraph) := by
+      change e.val ∈ (H₁.glue W hm₁).E
       rw [hu₁.hE]
-      exact Or.inl e.2
-    rw [hhE ⟨e.1, heJ⟩]
-    exact hφ₃ ⟨e.1, heJ⟩ e.2
+      exact Or.inl e.property
+    rw [hhE ⟨e.val, heJ⟩]
+    exact hφ₃ ⟨e.val, heJ⟩ e.property
 
 end GraphMinor.GM14.Whitney

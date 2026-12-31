@@ -114,7 +114,7 @@ theorem sc_violator_le_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasu
     have hsr : Real.sqrt r ≤ 2 * Real.sqrt n := by
       simpa only [mul_one] using scWidth_sqrt_length_le hr hn₀ zero_le_one
     obtain ⟨hmlo, hmhi⟩ := hmean P hP μ hμ 0 (vtx n y) hv
-    have hcenter : μ.1 (point (vtx n y) - point (0 : Vertex 1)) = n * slopeCost μ t := by
+    have hcenter : μ.val (point (vtx n y) - point (0 : Vertex 1)) = n * slopeCost μ t := by
       rw [point_zero, sub_zero, norm_point_vtx_eq_mul_slopeCost μ n hn y]
     rw [hcenter] at hmlo hmhi
     have hmean' : |m - n * slopeCost μ t| ≤ K * a := calc

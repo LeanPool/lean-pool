@@ -92,7 +92,7 @@ theorem existsUnique_cohomologyThomClass :
   let S (n : ℕ) (a : Fin (n + 1) → X) : Set X := {x | ∀ i, x ∈ V (a i)}
   let res (B D : Set X) (hBD : B ⊆ D) :
       C(BundleTotalOver r E B, BundleTotalOver r E D) :=
-    ⟨fun z ↦ ⟨z.val, hBD z.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun z ↦ ⟨z.val, hBD z.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let l (n : ℕ) (a : Fin (n + 1) → X) :
       relativeSingularCohomology R (bundleNonzeroOver r E (S n a)) r :=
     relativeSingularCohomologyPullback R
@@ -195,7 +195,7 @@ theorem existsUnique_cohomologyThomClass :
   obtain ⟨z, hz, huniq⟩ := existsUnique_relativeSingularCohomology_of_cech R U
     (bundleNonzero r E) hOpen hCover r hvan b hclosed
   let inc (a : Fin 1 → X) : C(BundleTotalOver r E (S 0 a),
-      TotalSpace (EuclideanSpace ℝ (Fin r)) E) := ⟨Subtype.val, continuous_subtype_val⟩
+      TotalSpace (EuclideanSpace ℝ (Fin r)) E) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hprojection (w : relativeSingularCohomology R (bundleNonzero r E) r)
       (a : Fin 1 → X) :
       HomologicalComplex.homologyMap (pr 0 a) r
@@ -301,11 +301,11 @@ theorem cohomologyThomMap_bijective (p : ℕ) :
         relativeSingularCohomologyAction R
           ((Subtype.val : singularCechIntersection U a → _) ⁻¹' A) q r z
           (relativeSingularCohomologyPullback R
-            (⟨Subtype.val, continuous_subtype_val⟩ : C(singularCechIntersection U a, _))
+            (⟨Subtype.val, continuous_subtypeVal⟩ : C(singularCechIntersection U a, _))
             (fun _ hx ↦ hx) r (relativeSingularCocycleClass R A r c))) := by
     rw [hct]
     let inc : C(BundleTotalOver r E (S m a), TotalSpace (EuclideanSpace ℝ (Fin r)) E) :=
-      ⟨Subtype.val, continuous_subtype_val⟩
+      ⟨Subtype.val, continuous_subtypeVal⟩
     change Function.Bijective (fun z : singularCohomology R (BundleTotalOver r E (S m a)) q ↦
       relativeSingularCohomologyAction R (bundleNonzeroOver r E (S m a)) q r z
         (relativeSingularCohomologyPullback R inc

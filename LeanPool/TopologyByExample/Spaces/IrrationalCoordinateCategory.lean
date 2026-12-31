@@ -42,7 +42,7 @@ theorem not_mem_nhds_of_isCompact {K : Set IrrationalCoordinatePlane}
   obtain ⟨t, ht, htK⟩ := (mem_nhds_subtype _ _ _).mp hx
   obtain ⟨U, hUt, hU, hxU⟩ := mem_nhds_iff.mp ht
   have hc : IsClosed (Subtype.val '' K : Set (ℝ × ℝ)) :=
-    (hK.image continuous_subtype_val).isClosed
+    (hK.image continuous_subtypeVal).isClosed
   have hsub : U ⊆ Subtype.val '' K := by
     calc
       U ⊆ closure (U ∩ irrationalCoordinateSet) := dense_set.open_subset_closure_inter hU

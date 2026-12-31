@@ -82,42 +82,25 @@ noncomputable def conditionallyCompleteLatticeOfHasLUB
     exact ⟨-x, Set.mem_neg.mpr (by rwa [neg_neg])⟩
   let sSup_fn : Set X → X := fun S =>
     if h : S.Nonempty ∧ BddAbove S then Classical.choose (hLUB h.1 h.2) else 0
+  have hsSupOf (s : Set X) (a : X) (h : IsLUB s a) : IsLUB s (sSup_fn s) := by
+    obtain rfl | hne := s.eq_empty_or_nonempty
+    · rw [isLUB_empty_iff] at h ⊢
+      have hzero : IsBot (0 : X) := fun b =>
+        (add_le_add_iff_left a).mp (by simpa only [add_zero] using h (a + b))
+      simpa [sSup_fn] using hzero
+    · have hb := h.bddAbove
+      simpa only [sSup_fn, dite_eq_left (And.intro hne hb)] using
+        (Classical.choose_spec (hLUB hne hb))
   exact
-  { (inferInstance : Lattice X) with
-    sSup := sSup_fn
-    sInf := fun S => -sSup_fn (-S)
-    isLUB_csSup := fun s hne hb => by
-      refine ⟨?_, ?_⟩
-      · intro a ha
-        change a ≤ sSup_fn s
-        simp only [sSup_fn, dite_eq_left (⟨hne, hb⟩ : s.Nonempty ∧ BddAbove s)]
-        exact (Classical.choose_spec (hLUB hne hb)).1 ha
-      · intro a ha
-        change sSup_fn s ≤ a
-        simp only [sSup_fn, dite_eq_left (⟨hne, ⟨a, ha⟩⟩ : s.Nonempty ∧ BddAbove s)]
-        exact (Classical.choose_spec (hLUB hne ⟨a, ha⟩)).2 ha
-    isGLB_csInf := fun s hne hb => by
-      refine ⟨?_, ?_⟩
-      · intro a ha
-        change -sSup_fn (-s) ≤ a
-        have hne' : (-s).Nonempty := hne_neg s hne
-        have hbdd' : BddAbove (-s) := bddAbove_neg.mpr hb
-        simp only [sSup_fn, dite_eq_left (⟨hne', hbdd'⟩ : (-s).Nonempty ∧ BddAbove (-s))]
-        rw [neg_le]
-        exact (Classical.choose_spec (hLUB hne' hbdd')).1
-          (Set.mem_neg.mpr (by rwa [neg_neg]))
-      · intro a ha
-        change a ≤ -sSup_fn (-s)
-        have hb' : BddBelow s := ⟨a, ha⟩
-        have hne' : (-s).Nonempty := hne_neg s hne
-        have hbdd' : BddAbove (-s) := bddAbove_neg.mpr hb'
-        simp only [sSup_fn, dite_eq_left (⟨hne', hbdd'⟩ : (-s).Nonempty ∧ BddAbove (-s))]
-        rw [le_neg]
-        apply (Classical.choose_spec (hLUB hne' hbdd')).2
-        intro y hy
-        rw [Set.mem_neg] at hy
-        rw [le_neg]
-        exact ha hy }
+    { (inferInstance : Lattice X) with
+      sSup := sSup_fn
+      sInf := fun s => -sSup_fn (-s)
+      isLUB_sSup_of_isLUB := hsSupOf
+      isGLB_sInf_of_isGLB := fun s a h => isLUB_neg.mp (hsSupOf (-s) (-a) h.neg)
+      exists_isLUB_of_nonempty_bddAbove := fun _ hne hb => hLUB hne hb
+      exists_isGLB_of_nonempty_bddBelow := fun s hne hb => by
+        obtain ⟨a, ha⟩ := hLUB (hne_neg s hne) (bddAbove_neg.mpr hb)
+        exact ⟨-a, isLUB_neg.mp ha⟩ }
 
 /-- From the existence of a least upper bound for every increasing bounded
 above net of positive elements, deduce the same conclusion for any non-empty
@@ -134,24 +117,24 @@ lemma exists_isLUB_pos_set_of_pos_net
   let ι : Type u := {F : Finset X // F.Nonempty ∧ ↑F ⊆ S}
   let : Preorder ι := inferInstance
   let : IsDirected ι (· ≤ ·) := ⟨fun F G =>
-    ⟨⟨F.1 ∪ G.1, Finset.Nonempty.mono Finset.subset_union_left F.2.1, by
-      rw [Finset.coe_union]; exact Set.union_subset F.2.2 G.2.2⟩,
+    ⟨⟨F.val ∪ G.val, Finset.Nonempty.mono Finset.subset_union_left F.property.1, by
+      rw [Finset.coe_union]; exact Set.union_subset F.property.2 G.property.2⟩,
       Finset.subset_union_left, Finset.subset_union_right⟩⟩
   let : Nonempty ι := by
     obtain ⟨s₀, hs₀⟩ := hne
     exact ⟨⟨{s₀}, Finset.singleton_nonempty _, by simpa using hs₀⟩⟩
-  let u : ι → X := fun F => F.1.sup' F.2.1 id
+  let u : ι → X := fun F => F.val.sup' F.property.1 id
   have hmono : Monotone u := fun F G h =>
-    Finset.sup'_mono id h F.2.1
+    Finset.sup'_mono id h F.property.1
   have hu_pos : ∀ F, 0 ≤ u F := fun F => by
-    obtain ⟨x, hx⟩ := F.2.1
-    calc (0 : X) ≤ x := hpos (F.2.2 hx)
+    obtain ⟨x, hx⟩ := F.property.1
+    calc (0 : X) ≤ x := hpos (F.property.2 hx)
       _ ≤ u F := Finset.le_sup' id hx
   have hu_bdd : BddAbove (range u) := by
     obtain ⟨c, hc⟩ := hbdd
     refine ⟨c, ?_⟩
     rintro _ ⟨F, rfl⟩
-    refine Finset.sup'_le F.2.1 id fun i hi => hc (F.2.2 ?_)
+    refine Finset.sup'_le F.property.1 id fun i hi => hc (F.property.2 ?_)
     exact Finset.mem_coe.mpr hi
   obtain ⟨w, hw⟩ := H hmono hu_pos hu_bdd
   refine ⟨w, ?_, ?_⟩
@@ -163,7 +146,7 @@ lemma exists_isLUB_pos_set_of_pos_net
   · intro c hc
     apply hw.2
     rintro _ ⟨F, rfl⟩
-    refine Finset.sup'_le F.2.1 id fun i hi => hc (F.2.2 ?_)
+    refine Finset.sup'_le F.property.1 id fun i hi => hc (F.property.2 ?_)
     exact Finset.mem_coe.mpr hi
 
 /-! ### Characterisations of `ConditionallyCompleteLattice` -/

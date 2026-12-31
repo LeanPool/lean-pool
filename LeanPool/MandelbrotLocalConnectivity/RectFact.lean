@@ -116,8 +116,8 @@ private lemma projected_disk_mem_push {S Y : Set X} {p : ℂ → Y} {g : X ≃�
   have hpl := hp.isLocalHomeomorph
   intro x hx
   by_contra hxS
-  obtain ⟨A, A1, A2, A3, A4, r, r1, r2⟩ := g3 _ (hYS (p x).2) hxS
-  have hAY : A ⊆ Y := hYsub A A1 A3 ⟨_, A2, (p x).2⟩
+  obtain ⟨A, A1, A2, A3, A4, r, r1, r2⟩ := g3 _ (hYS (p x).property) hxS
+  have hAY : A ⊆ Y := hYsub A A1 A3 ⟨_, A2, (p x).property⟩
   have h1 : Subtype.val '' (Subtype.val ⁻¹' A : Set Y) = A :=
       by rw [Subtype.image_preimage_coe]; exact inter_eq_right.2 hAY
   have h2 : (Subtype.val ⁻¹' A : Set Y) ⊆ p '' (k '' Metric.ball 0 1) := clopen_sub hpl
@@ -126,11 +126,11 @@ private lemma projected_disk_mem_push {S Y : Set X} {p : ℂ → Y} {g : X ≃�
       rw [kJ] at hw; obtain ⟨z, hz, rfl⟩ := hw
       exact disjoint_left.1 A4 h (by rw [hBq]; exact mem_image_of_mem _ (hqS z hz))) ⟨x, hx, A2⟩
   have h3 : IsClosed (Subtype.val '' (p '' (k '' Metric.closedBall 0 1)) : Set X) :=
-      (((disk_compact k).image hp.continuous).image continuous_subtype_val).isClosed
+      (((disk_compact k).image hp.continuous).image continuous_subtypeVal).isClosed
   have h4 : A ⊆ Subtype.val '' (p '' (k '' Metric.closedBall 0 1)) :=
       by rw [← h1]; exact image_mono (h2.trans (image_mono (disk_sub k)))
   obtain ⟨w, -, rfl⟩ := closure_minimal h4 h3 r1
-  exact r2 (hYS w.2)
+  exact r2 (hYS w.property)
 
 private lemma preconnected_subset_projected_disk [T2Space X] {S Y : Set X} {p : ℂ → Y} {g : X ≃ₜ X}
     {k : ℂ ≃ₜ ℂ} {B : Sq → ℂ} {q : Sq → X} {Op : Set X} (hpl : IsLocalHomeomorph p)
@@ -149,7 +149,7 @@ private lemma preconnected_subset_projected_disk [T2Space X] {S Y : Set X} {p : 
   have h0 : g '' interior S ⊆ interior S := interior_maximal (by
     rintro _ ⟨y, hy, rfl⟩; exact g1 y (interior_subset hy)) (g.isOpenMap _ isOpen_interior)
   have h1 : IsPreconnected (g '' A) := A1.image _ g.continuous.continuousOn
-  have hAY : g '' A ⊆ Y := hYsub _ h1 ((image_mono A2).trans h0) ⟨_, hw', (p w).2⟩
+  have hAY : g '' A ⊆ Y := hYsub _ h1 ((image_mono A2).trans h0) ⟨_, hw', (p w).property⟩
   have h2 : Subtype.val '' (Subtype.val ⁻¹' (g '' A) : Set Y) = g '' A :=
       by rw [Subtype.image_preimage_coe]; exact inter_eq_right.2 hAY
   have h3 : (Subtype.val ⁻¹' (g '' A) : Set Y) ⊆ p '' (k '' Metric.ball 0 1) :=
@@ -291,7 +291,7 @@ theorem rectFact (hS : Annul.Schoenflies) (_ : CovFact) (_ : PlaneUniformization
   have d1 := projected_disk_mem_push hp hYS hYsub g3 kJ hBq hqS
   obtain ⟨Op, hOd⟩ : ∃ Op : Set X, Op = g.symm '' (Subtype.val '' (p '' (k '' Metric.ball 0 1)))
       := ⟨_, rfl⟩
-  have Oo : IsOpen Op := hOd ▸ g.symm.isOpenMap _ (hYo.isOpenMap_subtype_val _ (hpl.isOpenMap _
+  have Oo : IsOpen Op := hOd ▸ g.symm.isOpenMap _ (hYo.isOpenMap_subtypeVal _ (hpl.isOpenMap _
       (disk_open k)))
   have Om : ∀ x ∈ k '' Metric.ball 0 1, g.symm (p x) ∈ Op := fun x hx => hOd ▸ mem_image_of_mem _
       (mem_image_of_mem _ (mem_image_of_mem _ hx))
@@ -314,7 +314,7 @@ theorem rectFact (hS : Annul.Schoenflies) (_ : CovFact) (_ : PlaneUniformization
   have hinj := inj_disk hpl hJ d3
   -- 4. the rectangle
   obtain ⟨Φ, hΦd⟩ : ∃ Φ : Sq → X, Φ = fun z => g.symm (p (Ψ z)) := ⟨_, rfl⟩
-  have Φc : Continuous Φ := hΦd ▸ g.symm.continuous.comp (continuous_subtype_val.comp
+  have Φc : Continuous Φ := hΦd ▸ g.symm.continuous.comp (continuous_subtypeVal.comp
       (hp.continuous.comp Ψc))
   have Φq : ∀ z ∈ Osᶜ, Φ z = q z := fun z hz => by rw [hΦd]; dsimp only; rw [ΨB z hz, hBq,
       g.symm_apply_apply]
@@ -330,8 +330,9 @@ theorem rectFact (hS : Annul.Schoenflies) (_ : CovFact) (_ : PlaneUniformization
       lin_image huv', image_image]
   have Φcl : ∀ z, Φ z ∈ closure Op := fun z => by
     have h1 : closure Os = univ := by
-      rw [Os, closure_prod_eq, closure_Ioo zero_ne_one]; exact eq_univ_of_forall fun w => ⟨w.1.2,
-          w.2.2⟩
+      rw [Os, closure_prod_eq,
+          closure_Ioo zero_ne_one]; exact eq_univ_of_forall fun w => ⟨w.1.property,
+          w.2.property⟩
     rw [← ΦO]; exact image_closure_subset_closure_image Φc (mem_image_of_mem _ (h1 ▸ mem_univ z))
   -- connected sets that meet the open rectangle
   have hAO := preconnected_subset_projected_disk hpl g1 hYsub kJ hBq hOd Om

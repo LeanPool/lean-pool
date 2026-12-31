@@ -93,8 +93,8 @@ theorem check_of_typedPred (x : Fin (V.sampler.dim n) → 𝔽₂) (w : Coord P 
       check ((roleFamily (V.sampler.cl n) .oracle).eval x) ((regs6 P).ptOf w) (rd6all P hk B b)
         = true := by
   obtain ⟨u, v, hu, hv, hacc⟩ := accepts_of_typedPred V n P hk S S' check h
-  have hu' : parse (fld P hk) ((5 : Fin 6), .point) a.1 = some u := hu
-  have hv' : parse (fld P hk) ((5 : Fin 6), .point) b.1 = some v := hv
+  have hu' : parse (fld P hk) ((5 : Fin 6), .point) a.val = some u := hu
+  have hv' : parse (fld P hk) ((5 : Fin 6), .point) b.val = some v := hv
   simp only [rd6all, hu', hv', Option.getD_some]
   rw [decodeQ_tq] at hacc
   simp only [accepts, Bool.and_eq_true] at hacc

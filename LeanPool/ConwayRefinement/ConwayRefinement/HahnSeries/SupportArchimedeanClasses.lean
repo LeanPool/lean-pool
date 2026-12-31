@@ -117,7 +117,7 @@ theorem wellFounded_supportArchimedeanClasses {R : Type*} [Zero R] (x : R⟦G⟧
     exact ⟨c, c, hc, rfl⟩
   have hVsub : V ⊆ ArchimedeanClass.mk '' x.support := by
     rintro _ ⟨c, -, rfl⟩
-    exact c.2
+    exact c.property
   obtain ⟨c, hcV, hcmin⟩ := exists_min_mem_image_mk_support x hx hVsub hVne
   obtain ⟨c', hc'U, hc'c⟩ := hcV
   refine ⟨c', hc'U, ?_⟩

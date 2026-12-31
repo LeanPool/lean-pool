@@ -269,11 +269,12 @@ theorem level_mul_integral_le_shape_of_negative_moment_and_positive_tail
         g (c * (a : ℝ≥0), c * (b : ℝ≥0)) := by
     rw [hgh c ((a : ℝ≥0), (b : ℝ≥0))]
     simp only [NNReal.coe_mul, NNReal.coe_natCast, ← mul_add, mul_assoc]
-    exact mul_le_mul_of_nonneg_left (hnat a b) c.2
+    exact mul_le_mul_of_nonneg_left (hnat a b) c.val_nonneg
   -- Rational grid points converge to x in both coordinates, including on the axes.
   let r (a : ℝ≥0) (n : ℕ) : ℝ≥0 := (n : ℝ≥0)⁻¹ * (⌊(a : ℝ) * (n : ℝ)⌋₊ : ℝ≥0)
   have hfloor (a : ℝ≥0) : Tendsto (fun n : ℕ => (r a n : ℝ)) atTop (𝓝 (a : ℝ)) := by
-    have h := (tendsto_nat_floor_mul_div_atTop (R := ℝ) a.2).comp tendsto_natCast_atTop_atTop
+    have h := (tendsto_nat_floor_mul_div_atTop (R :=
+        ℝ) a.val_nonneg).comp tendsto_natCast_atTop_atTop
     refine h.congr fun n => ?_
     change ((⌊(a : ℝ) * (n : ℝ)⌋₊ : ℕ) : ℝ) / (n : ℝ) =
       (((n : ℝ≥0)⁻¹ * (⌊(a : ℝ) * (n : ℝ)⌋₊ : ℝ≥0) : ℝ≥0) : ℝ)

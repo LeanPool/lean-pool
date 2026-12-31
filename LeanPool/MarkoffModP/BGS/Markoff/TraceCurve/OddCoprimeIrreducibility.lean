@@ -238,7 +238,7 @@ theorem splitTraceBaseResidueEvaluation_residueBlock
   | add p q hp hq =>
       rw [splitTracePolynomialResidueBlocks_add,
         splitTracePolynomialSyntacticNormalForm_add]
-      simp only [Finsupp.add_apply, map_add, hp, hq]
+      simp only [add_apply, map_add, hp, hq]
 
 end ResidueBlocks
 

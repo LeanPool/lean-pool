@@ -133,6 +133,125 @@ what was cut off.
 `finalize` is one job. It can finish a few shards that ran out of time, not a
 pool that is too slow everywhere: that is what the shard count is for.
 
+### Projects too large for one job
+
+A shard used to build whole projects, so one project's compile time was a floor for
+the run. On December 29, 2026 six projects needed more than a job's share of 12
+hours of summed file times (about 3 hours 15 minutes on a runner). SandierSerfaty,
+the slowest, takes 326 minutes on one runner, and a job stops building after 310.
+A pull request for one project ran in a single job whatever it cost: the import of
+ErdosNesetril took 355 of the 360 minutes a job may last.
+
+The planner now divides such a project (`lean_pool.project_split`). A part is a set
+of modules closed under imports, so a shard can build it alone. Modules that two
+parts import are compiled twice. The few that need most of the project, such as its
+index, are left to `finalize`. The number of parts follows from the times and the
+imports of the tree at hand, so there is no list of large projects to maintain. A
+project whose modules form one long chain of imports stays whole, because more
+runners would not make it faster.
+
+| Project | One job | Slowest part + rest in `finalize` | Compiled twice |
+|---|---|---|---|
+| SandierSerfaty | 326 min | 165 min | 1% |
+| ErdosNesetril | 299 min | 191 min | 23% |
+| YuHalfStability | 265 min | 133 min | 1% |
+| AtiyahSinger (chain of 177 min) | 214 min | 177 min | 43% |
+| Freely290 | 210 min | 121 min | 14% |
+| TernaryGoldbach | 199 min | 104 min | 0% |
+
+What all divided projects leave over is compiled in the one `finalize` job, after the
+slowest shard, so it adds up. The planner therefore chooses the divisions together
+(`_worth_dividing`): it minimizes the slowest job plus everything left over, and keeps
+a project whole when the build waits that long for another job anyway. Judged one by
+one, the v4.37.0 bump's projects would have left 201 minutes of compiling to
+`finalize` when only their totals were known; chosen together they leave 25.
+
+Projects that import each other had a hidden cost too. A shard compiles what its
+projects import from other shards, and the planner did not count that:
+TernaryGoldbachCompletion has 6 hours of files, but imports another 12 hours' worth.
+Its shard was planned at 11 hours and would have taken 24, or 384 minutes. Projects
+that share more than 10 minutes of files are now planned as one item, which is
+divided when it is too large. For the pool of that day (265 hours) this gives 22
+shards of 188 minutes each, where the old plan had 19 with up to 384.
+
+These are predictions from the file times of CI runs. One division was measured:
+BlaschkeLebesgue, 119 minutes of file times, forced into two parts. They compiled for
+11 and 20 minutes (runs
+[52650437988](https://github.com/LeanPool/lean-pool/actions/runs/52650437988) and
+[52657394637](https://github.com/LeanPool/lean-pool/actions/runs/52657394637)), and
+`finalize` compiled the 23 files left, none of them again. Compiling a
+module twice is safe: in the last cold run
+([46969653516](https://github.com/LeanPool/lean-pool/actions/runs/46969653516)) two
+shards each compiled 3,088 modules, and `finalize` compiled nothing again.
+
+- *Pull requests.* A change is sharded when the files it makes Lake compile, the
+  changed ones and all that import them, need more than a job's share. An edit near
+  the end of a large project therefore still runs in one job. A new project has no
+  times, so it counts at four times what its size suggests.
+- *Validation.* No shard has all of a divided project. `finalize` lints and audits it.
+- *Module lists.* `plan` uploads one list per shard as `ci-shard-modules`, because
+  thousands of names do not fit into the job matrix.
+
+### Where the build times come from
+
+After every build, `lean_pool.build_times record` writes each compiled module's time
+beside its outputs. Whatever hands on the outputs hands on the times: a shard to
+`finalize`, a pull request to the queue, the queue to main. Main then collects the
+times of the whole pool into one small cache, `LeanBuildTimes-v1`, which `plan`
+reads. A merged change thus updates the times of the files it compiled, and nobody
+has to run a script. The weekly source profile was no substitute: it lags by a week,
+and its times were off by 1.27 times at the median, against 1.11 times between two
+runners of the same run.
+
+Times only balance the shards. If they are missing or wrong, a shard takes longer
+than planned, stops at 310 minutes, and `finalize` compiles the rest. A module
+without a time gets an equal share of its project's cost, which comes from the
+project's other modules, else from `scripts/ci/build-costs.json`, now only a
+fallback, else from the project's size. Equal shares divide projects better than
+shares by file size do: with the project's total known but no file's, SandierSerfaty
+takes 167 minutes divided equally, against 325 by size and 165 with real times.
+
+### Cold runs in the merge queue
+
+The queue drops a group whose checks take more than 360 minutes in all, the
+longest GitHub allows. After a toolchain bump there is no pool build to restore,
+so a queue run repeated the PR's whole build: at least 4 h 34 min for the slowest
+shard on 2026-12-29, before assembly.
+
+The shards of a queue run now restore what the green runs of the queued PRs
+compiled (`queue_build`, as `build` and `finalize` already did). The v4.37.0 bump
+changes 551 of 672 projects, which hold 98% of the predicted compile time.
+Lake checks every restored file against its inputs, and every check still runs.
+This needs the PR's artifact `rebase-project-build`, and the same pinned inputs as
+in its last green run. A project of the PR may have changed on main since: its
+edited files and those that import them are compiled again. Until December 30, 2026
+one such edit made the queue discard the PR's whole build.
+
+That artifact has 37 GB after a bump: 1.4 million files of more than 83 GB. The
+first restore of one, on December 30, 2026, took 30 minutes where it worked, and
+12 of 22 shards gave up on the download after its limit of ten minutes and compiled
+everything. It was one request, for a zip archive that stayed on the disk beside
+the file inside it, and Python read that file twice. `rebase_fastpath` now uses the
+downloader of the pool build image (see below) and reads the archive once, while
+`pigz` decompresses it. A shard unpacks only what it builds and what that imports
+(`--projects`). On three runners with the same 37 GB:
+
+| | Restore |
+|---|---|
+| TernaryGoldbachCompletion, 24 CPU hours to compile | 9 min 54 s |
+| 43 small projects | 8 min 16 s |
+| All 551 projects, as in `finalize` | 20 min 28 s |
+
+Lake then compiled no file of TernaryGoldbachCompletion again. The download took about three of these minutes, and decompressing most of the
+others. `finalize` unpacks the PR's build before the shards' outputs, which are
+newer where an import has changed.
+
+Tau Ceti is not in Mathlib's cache. Cold jobs compiled it from source: 16 minutes
+a shard on average, 50 at worst, and again in assembly. The `fetch-tau-ceti`
+action lets Lake download it from the cache that Tau Ceti publishes for its tags
+(Lean v4.37.0 and later). The 4,284 modules that the bump imports took 1 min 22 s
+on four cores, and none was compiled. A module whose download fails is compiled.
+
 ### Changes the Lean jobs never read
 
 Until December 28, 2026 only an exact README-only change skipped the Lean jobs.
@@ -234,8 +353,10 @@ ones has the same inputs there, and passed. The argument has three conditions:
   project, so such a group builds or replays the pool as before. So does a cold
   group, because main takes over its build.
 
-Of the 186 merges between December 19 and 29 that changed only pool content, 150
-would have qualified. The others need imports that cost over 2400 CPU seconds.
+Between December 19 and 29, 235 merges changed only pool content. Of these, 50
+touched projects that have since been removed, so their cost is unknown. Of the
+other 185, 150 would have qualified, and the rest need imports that cost over 2400
+CPU seconds.
 
 Merges now arrive faster than main can check them, and a new push replaces main's
 waiting run. A run of main therefore picks up the compiled projects and the results
@@ -291,14 +412,28 @@ to 502 seconds, and a squashfs image was not finished after 100 minutes.
 saved no image. The last archive is kept until `exposition-verify.yml` reads images
 too. The archives and the fallback, there and in `proof-profile.yml`, can then go.
 
+The Lean dependencies stay in an archive. A read-only squashfs image of the same
+files restored in 13 to 76 seconds instead of 73 to 91, depending on how far the
+runner is from the artifact storage. But the first build then reads Mathlib from the
+compressed image. Counting that build, the image took 91 to 123 seconds and the
+archive 112 to 159, about 30 seconds less on average, which does not pay for a second
+format.
+
 ### Packing and checkout
 
 Packing the projects of a pull request walked the whole build output, for 80 to
 96 seconds. It now visits only those projects.
 
-Fetching less Git history does not help. On the same day a full fetch took 40 to
-54 seconds, a fetch of one commit 43 to 70, and a fetch without old file contents
-90 once the files were written.
+`actions/checkout` fetches every branch when it is asked for all history, and the
+repository has over 1,100. The jobs that need history ask for a depth that no
+history reaches, `2147483647`, which Git reads as "all". They get the complete
+history of the commit under test and no other branch. On December 29, 2026, on an
+Azure machine, that took 33 to 38 seconds instead of 64 to 67. Older commits that a
+step compares with are in that history, or the step fetches them by their ID.
+
+Fetching less history than that does not help: one commit took 37 to 39 seconds,
+because GitHub then has to pack its files anew. A fetch without old file contents
+took one second, and writing the files then 63 to 69 instead of 15.
 
 Documentation retains its separate, integrity-checked SQLite checkpoints. They
 still depend on available cache capacity; this change reduces duplicate data
@@ -357,7 +492,9 @@ under `.lake/exposition-cache/v1/<project>/<fingerprint>/`. Each key covers:
 
 - All Lean sources under the project, including its entry module.
 - Local transitive imports from the entry module's Lake `.setup.json` inventory.
-- The toolchain, dependency manifest, Lake configuration, extractor, and driver.
+- The toolchain, dependency manifest, Lake configuration, and extractor.
+- The driver's version, `DRIVER_DIGEST` in `extract.py`. Editing the driver keeps the
+  saved outputs, unless the edit also changes this value.
 
 Run after `lake build LeanPool` so compiler inventories reflect the current
 source tree. A missing or malformed inventory conservatively hashes the entire
@@ -376,7 +513,30 @@ CI uploads `exposition-extraction-diagnostics`, containing per-project wall time
 cache-hit flags, and extraction logs. Local timings are in
 `.lake/exposition-timings.json`; failed process logs are retained next to the
 project's cache generations. This makes cold-run hotspots measurable without
-changing extraction semantics or skipping projects.
+changing extraction semantics.
+
+By default every project must be extracted, with no time limit; the
+verification workflow runs this way. `--project-seconds` (or
+`EXTRACT_PROJECT_SECONDS`) sets a positive, finite limit for one Lean process.
+`--max-omitted` (or `EXTRACT_MAX_OMITTED`) lets daily publication omit a limited
+number of projects that time out or return unusable output after a successful
+Lean exit. Their records are excluded from both assembled streams, including
+records produced by a successful transitive importer. Each omission appears
+in the run warnings and in the `failed` timings, and is retried on the next run.
+A nonzero Lean exit fails the run because the status alone cannot distinguish
+a project error from an extractor I/O error. Strict verification requires every
+project to succeed.
+
+The daily publisher sets a two-hour project limit and uses two workers. On a
+warm run, three stalled projects can occupy two two-hour groups; a cold run
+also has to extract the rest of the pool. On December 28, setup took 21 minutes
+and cancelled extraction was followed by a one-minute cache save. The successful
+December 22 job used roughly 17 minutes after extraction for cache saving, site
+generation, and uploads. The 330-minute job ends extraction by minute 285 from
+the start of its steps, with setup counted against that budget. If this deadline
+expires, the job saves completed generations for the next run and leaves the
+deployed site online. [December 28 job](https://github.com/LeanPool/lean-pool/actions/runs/52208052149/job/161445766033)
+[December 22 job](https://github.com/LeanPool/lean-pool/actions/runs/50952122729/job/157294482118)
 
 The local SumDifferenceExponent smoke test produced identical SHA-256 hashes
 for both output files on cold extraction, cache reuse, and forced refresh.
@@ -427,6 +587,18 @@ their output, measured on another machine:
   `source_reader.py` skips to the next comment or string instead, which took a
   site of 92 projects from 353 to 215 seconds. It is separate from
   `source_text.py` because an edit to that file extracts every project again.
+
+The site generator builds three projects at a time, the largest ones first.
+ErdosNesetril holds a third of the pool's dependencies, so its own time and memory
+set the limit. Measured on it alone, with the same output:
+
+- Reading a statement went on through the proof after the statement had ended.
+  Stopping there, and skipping to the next token that matters, took this step from
+  202 to 5 seconds.
+- Counting what each declaration depends on hands on only the cones that are not
+  empty: from 118 to 32 seconds.
+- One source file is in memory at a time instead of all of them, which lowered the
+  peak from 9.6 to 6.1 GB. Three projects have to fit into a runner's 16 GB.
 
 A sample of 240 files took 5 seconds of processor time per file to compile, so
 the ten shards of a run that reuses nothing compile for about ten minutes each.

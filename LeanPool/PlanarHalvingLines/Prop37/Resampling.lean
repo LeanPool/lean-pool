@@ -227,8 +227,8 @@ open Classical in
 omit [Fintype Φ] in
 theorem sum_sub_fiber {L : Finset (Fin N)} {A : Finset Φ} (P : Φ → Fin N)
     (hA : ∀ g ∈ A, P g ∈ L) (R : Fin N → Prop) (f : Φ → ℝ) :
-    ∑ q ∈ (univ : Finset {q // q ∈ L}).filter (fun q => R q.1),
-        ∑ g ∈ A.filter (fun g => P g = q.1), f g =
+    ∑ q ∈ (univ : Finset {q // q ∈ L}).filter (fun q => R q.val),
+        ∑ g ∈ A.filter (fun g => P g = q.val), f g =
       ∑ g ∈ A.filter (fun g => R (P g)), f g := by
   rw [Finset.sum_filter]
   rw [Finset.sum_coe_sort L (fun p => if R p then ∑ g ∈ A.filter (fun g => P g = p), f g else 0)]
@@ -253,7 +253,7 @@ variable (hH : π.Hyp)
 
 open Classical in
 theorem tree_sum_eq {l : ℕ} {g : Φ} (hs : π.selected l g) (R : Fin N → Prop) :
-    ∑ q ∈ (univ : Finset {q // q ∈ π.locOf l g}).filter (fun q => R q.1),
+    ∑ q ∈ (univ : Finset {q // q ∈ π.locOf l g}).filter (fun q => R q.val),
         (Proc.treeOf hH l g).σ q =
       (∑ g' ∈ (π.atom l g).filter (fun g' => R (π.P g')), π.μ g') /
         ∑ g' ∈ π.atom l g, π.μ g' := by
@@ -298,10 +298,10 @@ theorem px_eq {l : ℕ} {g : Φ} (hs : π.selected l g) (j : ℕ) :
       (Proc.treeOf hH l g).cell j q = (Proc.treeOf hH l g).cell j (Proc.ptOf hH l g) ∧
         ((Proc.treeOf hH l g).cell (j + 1) q).1 =
           ((Proc.treeOf hH l g).cell (j + 1) (Proc.ptOf hH l g)).1)) =
-      Finset.univ.filter (fun q => R1 q.1) := by
+      Finset.univ.filter (fun q => R1 q.val) := by
     ext q; simp only [mem_filter, mem_univ, true_and, hR1]; exact Iff.rfl
   have e2 : (Proc.treeOf hH l g).node j (Proc.ptOf hH l g) =
-      Finset.univ.filter (fun q => R2 q.1) := by
+      Finset.univ.filter (fun q => R2 q.val) := by
     ext q; simp only [Rectangles.Tree.mem_node, mem_filter, mem_univ, true_and, hR2]; exact Iff.rfl
   have e3 : (π.atom l g).filter (fun g' => R1 (π.P g')) = sameV π l g j := by
     ext x; unfold sameV Qc; rw [mem_filter, mem_filter, hR1]
@@ -319,7 +319,7 @@ theorem mass_eq {l : ℕ} {g : Φ} (hs : π.selected l g) (j : ℕ) :
         π.cellAt l (π.hist l g) (π.cOf l g) (π.vOf l g) j (π.P g) := ⟨_, rfl⟩
   have h2 := tree_sum_eq hH hs R2
   have e2 : (Proc.treeOf hH l g).node j (Proc.ptOf hH l g) =
-      Finset.univ.filter (fun q => R2 q.1) := by
+      Finset.univ.filter (fun q => R2 q.val) := by
     ext q; simp only [Rectangles.Tree.mem_node, mem_filter, mem_univ, true_and, hR2]; exact Iff.rfl
   have e4 : (π.atom l g).filter (fun g' => R2 (π.P g')) = Qat π l g j := by
     ext x; unfold Qat Qc; rw [mem_filter, mem_filter, hR2]
@@ -369,28 +369,28 @@ theorem leaf_mass_le {l : ℕ} {g : Φ} (hs : π.selected l g) :
     Proc.leafMass hH l g * (∑ x ∈ π.atom l g, π.μ x) ≤ ∑ g' ∈ leafset hH l g, π.μ g' := by
   have hZ := atom_mass_pos hs
   have e1 : Proc.leafMass hH l g = ∑ q ∈ (Proc.treeOf hH l g).node (Proc.leafDepth hH l g)
-      (Proc.ptOf hH l g), (∑ g' ∈ (π.atom l g).filter (fun g' => π.P g' = q.1), π.μ g') /
+      (Proc.ptOf hH l g), (∑ g' ∈ (π.atom l g).filter (fun g' => π.P g' = q.val), π.μ g') /
         ∑ x ∈ π.atom l g, π.μ x := by
     unfold Proc.leafMass Rectangles.Tree.mass
     exact Finset.sum_congr rfl fun q _ => Proc.sigmaE_eq hH l g hs q
   rw [e1, ← Finset.sum_div, div_mul_cancel₀ _ hZ.ne']
   calc ∑ q ∈ (Proc.treeOf hH l g).node (Proc.leafDepth hH l g) (Proc.ptOf hH l g),
-        ∑ g' ∈ (π.atom l g).filter (fun g' => π.P g' = q.1), π.μ g'
+        ∑ g' ∈ (π.atom l g).filter (fun g' => π.P g' = q.val), π.μ g'
       = ∑ q ∈ (Proc.treeOf hH l g).node (Proc.leafDepth hH l g) (Proc.ptOf hH l g),
-          ∑ g' ∈ π.atom l g, (if π.P g' = q.1 then π.μ g' else 0) :=
+          ∑ g' ∈ π.atom l g, (if π.P g' = q.val then π.μ g' else 0) :=
         Finset.sum_congr rfl fun q _ => Finset.sum_filter _ _
     _ = ∑ g' ∈ π.atom l g, ∑ q ∈ (Proc.treeOf hH l g).node (Proc.leafDepth hH l g)
-          (Proc.ptOf hH l g), (if π.P g' = q.1 then π.μ g' else 0) := Finset.sum_comm
+          (Proc.ptOf hH l g), (if π.P g' = q.val then π.μ g' else 0) := Finset.sum_comm
     _ ≤ ∑ g' ∈ π.atom l g, (if Qc π l g (Proc.leafDepth hH l g) g' =
           Qc π l g (Proc.leafDepth hH l g) g then π.μ g' else 0) := by
         refine Finset.sum_le_sum fun g' hg' => ?_
         have hmem : π.P g' ∈ π.locOf l g := Proc.atom_sub_loc hH l g g' hg'
-        have e2 : ∀ q : {q // q ∈ π.locOf l g}, (if π.P g' = q.1 then π.μ g' else 0) =
+        have e2 : ∀ q : {q // q ∈ π.locOf l g}, (if π.P g' = q.val then π.μ g' else 0) =
             if (⟨π.P g', hmem⟩ : {q // q ∈ π.locOf l g}) = q then π.μ g' else 0 := by
           intro q
-          have hiff : (π.P g' = q.1) ↔ ((⟨π.P g', hmem⟩ : {q // q ∈ π.locOf l g}) = q) :=
+          have hiff : (π.P g' = q.val) ↔ ((⟨π.P g', hmem⟩ : {q // q ∈ π.locOf l g}) = q) :=
             ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
-          by_cases h : π.P g' = q.1
+          by_cases h : π.P g' = q.val
           · rw [ite_eq_left h, ite_eq_left (hiff.1 h)]
           · rw [ite_eq_right h, ite_eq_right (mt hiff.2 h)]
         rw [Finset.sum_congr rfl fun q _ => e2 q, Finset.sum_ite_eq]

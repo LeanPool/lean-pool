@@ -131,7 +131,7 @@ lemma charG_expand (p q : ℕ) (x y θ : ℝ) :
     rw [h, ← mul_assoc, ← mul_pow, ← Complex.exp_add]; simp
   rw [h2, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   rw [mul_left_comm, ← Complex.exp_add]
   congr 2
   push_cast; ring

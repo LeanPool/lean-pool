@@ -123,7 +123,7 @@ theorem isElectronOnShell_iff (P : Params) (hm : 0 < P.m) (hmγ : 0 < P.mγ) (h�
   have hx : -P.m ∈ Set.Ioo (-P.m - min P.mγ P.Λ / 2) (-P.m + min P.mγ P.Λ / 2) := by
     constructor <;> linarith
   have hAB : selfEnergyAB P hm hmγ hΛ =
-      fun s => (selfEnergyLoopA P s.1 - P.δ₂, selfEnergyLoopB P s.1 - P.δm) :=
+      fun s => (selfEnergyLoopA P s.val - P.δ₂, selfEnergyLoopB P s.val - P.δm) :=
     eq_selfEnergyLoop_of_tendsto P hm hmγ hΛ (selfEnergyAB_spec P hm hmγ hΛ).1
   have hslash : ∀ z hz, selfEnergySlash P hm hmγ hΛ z hz =
       (selfEnergyLoopA P (-z ^ 2) - P.δ₂) * z + (selfEnergyLoopB P (-z ^ 2) - P.δm) * P.m := by
@@ -182,7 +182,7 @@ theorem isPhotonOnShell_iff (P : Params) (hm : 0 < P.m) (hM₁ : P.m < P.M₁) (
     (hPV₁ : 1 + P.c₁ + P.c₂ = 0) (hPV₂ : P.m ^ 2 + P.c₁ * P.M₁ ^ 2 + P.c₂ * P.M₂ ^ 2 = 0) :
     IsPhotonOnShell P hm hM₁ hM₂ hPV₁ hPV₂ ↔ P.δ₃ = vacuumPolarizationLoop P 0 := by
   have hPol : vacuumPolarization P hm hM₁ hM₂ hPV₁ hPV₂ =
-      fun s => -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.1 : ℂ) :=
+      fun s => -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.val : ℂ) :=
     eq_vacuumPolarizationLoop_of_tendsto P hm hM₁ hM₂ hPV₁ hPV₂
       (vacuumPolarization_spec P hm hM₁ hM₂ hPV₁ hPV₂).1
   unfold IsPhotonOnShell

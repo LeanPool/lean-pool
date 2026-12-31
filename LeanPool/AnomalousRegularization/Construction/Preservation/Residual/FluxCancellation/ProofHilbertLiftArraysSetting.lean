@@ -834,7 +834,7 @@ structure Setting (G : GenStage D hr Dm b j₀) (m : ℕ) (k : ℤ) (A : RealCha
 families are, on the window, the path-candidate arrays of the top entries of the path lifts. -/
 structure Decomposed (G : GenStage D hr Dm b j₀) (m : ℕ) (ρ : ℝ)
     (p : OddSlot) (c : StageCtx D b j₀ G.level p) (t₀ t₁ : ℝ) (h : ℕ)
-    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (Ccπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)) : Prop where
   stage : ∀ g ≤ h, ∀ n, CoeffEq CcT
     (cand (stageFam G (D.cellScaleSq m) (ρ / D.eps (m - 1)) p c) (hlTop G m ρ p c h Ccπ)) t₀ t₁ g n
@@ -952,7 +952,7 @@ theorem chainHyps
 /-- **The path decomposition of a stage with global path lifts**, for `2 ≤ Dm`. -/
 theorem decomposed [∀ r, FiniteDimensional ℝ (hr r)]
     (H : Setting G m k A ρ p c t₀ t₁ h N sX sZ Ccπ) (hD2 : 2 ≤ Dm)
-    {CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {CcT : ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hT : IsLiftSequence (familyLiftData D m k A ρ (G.fam.fiber p c)) sX sZ t₀ t₁ N h CcT) :
     Decomposed G m ρ p c t₀ t₁ h CcT Ccπ where
   stage := decomp (H.stageHyp hD2) (fun L cd hA _ => H.chainHyps hD2 L cd hA) hT

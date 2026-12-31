@@ -80,7 +80,7 @@ theorem leQD_iff {k m : ℕ} : leQD k m = true ↔ 4 * k ≤ 3 * m := by
 theorem dv_setOf_interO (n N : ℕ) (l : List ℕ) :
     SoJProg.setOf (N - n) (interO n (basePts n N) l) = SoJProg.setOf (N - n) l := by
   ext x
-  have := x.2
+  have := x.isLt
   simp only [SoJProg.mem_setOf, mem_interO, mem_basePts]
   exact ⟨fun h => h.1, fun h => ⟨h, by omega, by omega⟩⟩
 
@@ -136,7 +136,7 @@ theorem oinv : IsInvariant (GensData.denote N gs) ((WinData.ofPoints N O).denote
   intro g hg u hu
   change u.val ∈ O at hu
   change (g u).val ∈ O
-  exact (h.orbit u.val hu (g u).val).2 ⟨u.2, (g u).2, g, hg, rfl⟩
+  exact (h.orbit u.val hu (g u).val).2 ⟨u.isLt, (g u).isLt, g, hg, rfl⟩
 
 theorem otrans : IsTransOn (GensData.denote N gs) ((WinData.ofPoints N O).denote N) := by
   intro u hu v hv
@@ -167,7 +167,7 @@ theorem half (hc : ncBD n N L O = false) : 2 * O.length ≤ w.1.length := by
   have hW : Invariant ↥(GensData.denote N gsG) (winFinset N w) := by
     intro g u hu
     rw [mem_winFinset] at hu ⊢
-    exact h.inv g.1 g.2 u hu
+    exact h.inv g.val g.property u hu
   have hT : Transitive ↥(GensData.denote N gsG) (winFinset N w) := by
     intro u hu v hv
     rw [mem_winFinset] at hu hv
@@ -260,7 +260,7 @@ structure ChildOK (DV : ℕ → GensData → D.denote → Prop) (n N : ℕ) (gs 
   faithful : ∀ g ∈ GensData.denote N' gs', (∀ j : Fin N', j.val < n → g j = j) → g = 1
   iso : ∃ θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote N' gs'),
     ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val
+      ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val
 
 /-- The output of `deriveProg`: a tag, the reduction `(P, (R, reps))` and the child
 `(G', (w', L'))`. -/
@@ -321,7 +321,7 @@ inductive DOutcome (DV : ℕ → GensData → D.denote → Prop) (n N : ℕ) (w 
       (hinv : IsInvariant (GensData.denote N' gs') ((WinData.ofPoints N' O).denote N'))
       (hiso : ∃ θ : ↥(GensData.denote N₁ Rgs) ≃* ↥(GensData.denote N' gs'),
         ∀ (g : ↥(GensData.denote N₁ Rgs)) (j : ℕ) (hj : j < N₁) (hj' : j < N'), j < n →
-          ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+          ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
       (hhint : ∀ wO : WinData, (∀ i ∈ wO.1, i ∈ O) → wO.1 ≠ [] →
         IsInvariant (GensData.denote N₁ Rgs) (wO.denote N₁) → HintValid n N' gs' wO L')
       (hlab : labLen L' ≤ labLen L) :
@@ -351,7 +351,7 @@ inductive DOutcome (DV : ℕ → GensData → D.denote → Prop) (n N : ℕ) (w 
       (hPinv : IsInvariant (GensData.denote N' Pgs) ((WinData.ofPoints N' O).denote N'))
       (hPiso : ∃ θ : ↥(GensData.denote N gs) ≃* ↥(GensData.denote N' Pgs),
         ∀ (g : ↥(GensData.denote N gs)) (j : ℕ) (hj : j < N) (hj' : j < N'), j < n →
-          ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+          ((θ g : Perm (Fin N')) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
       (hR : GroupValid DV N' Rgs Rd) (hRP : GensData.denote N' Rgs ≤ GensData.denote N' Pgs)
       (hreps : ∀ r ∈ reps, PermData.Valid N' r)
       (hcov : IsLeftCover (GensData.denote N' Pgs) (GensData.denote N' Rgs)
@@ -429,7 +429,7 @@ theorem dv_rebase_facts {N n : ℕ} {G : Subgroup (Perm (Fin N))} {wb : WinData}
         (∀ j : Fin (n + bs.length), j.val < n → g j = j) → g = 1) ∧
       ∃ θ : ↥G ≃* ↥(GensData.denote (n + bs.length) hs),
         ∀ (g : ↥G) (j : ℕ) (hj : j < N) (hj' : j < n + bs.length), j < n →
-          ((θ g : Perm (Fin (n + bs.length))) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val := by
+          ((θ g : Perm (Fin (n + bs.length))) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val := by
   have hstr := isInvariant_strSet hbase
   refine ⟨WinData.valid_ofPoints hOnd fun i hi => by have := hOn i hi; omega, ?_, ?_, ?_, ?_⟩
   · intro π hπ x hx
@@ -438,7 +438,7 @@ theorem dv_rebase_facts {N n : ℕ} {G : Subgroup (Perm (Fin N))} {wb : WinData}
     change x.val ∈ O at hx
     change (rebaseHom hn hstr hwb hbs hGb g x).val ∈ O
     rw [rebaseHom_lt hn hstr hwb hbs hGb g (show x.val < n from hOn _ hx)]
-    exact hOinv g.1 g.2 ⟨x.val, by have := hOn _ hx; omega⟩ hx
+    exact hOinv g.val g.property ⟨x.val, by have := hOn _ hx; omega⟩ hx
   · intro htr x hx y hy
     change x.val ∈ O at hx
     change y.val ∈ O at hy
@@ -505,8 +505,8 @@ theorem dv_m1_trans (hO : MeetsContractOn DV m1Ops X.O) {n N : ℕ} {gs : GensDa
   intro u hu v hv
   change n ≤ u.val at hu
   change n ≤ v.val at hv
-  have hu' : u.val - n < Ob.length := by have := u.2; omega
-  have hv' : v.val - n < Ob.length := by have := v.2; omega
+  have hu' : u.val - n < Ob.length := by have := u.isLt; omega
+  have hv' : v.val - n < Ob.length := by have := v.isLt; omega
   have hOt := hb _ (List.getElem_mem hu')
   obtain ⟨h1, h2, g, hg, e⟩ := (horb _ (List.getElem_mem hu') Ob[v.val - n]).1
     (List.getElem_mem hv')
@@ -1037,12 +1037,12 @@ theorem dv_iso_trans {N N₁ N₂ n : ℕ} {G : Subgroup (Perm (Fin N))}
     {G₁ : Subgroup (Perm (Fin N₁))} {G₂ : Subgroup (Perm (Fin N₂))} (hn : n ≤ N₁)
     (h1 : ∃ θ : ↥G ≃* ↥G₁,
       ∀ (g : ↥G) (j : ℕ) (hj : j < N) (hj' : j < N₁), j < n →
-      ((θ g : Perm (Fin N₁)) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val)
+      ((θ g : Perm (Fin N₁)) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val)
     (h2 : ∃ θ : ↥G₁ ≃* ↥G₂,
       ∀ (g : ↥G₁) (j : ℕ) (hj : j < N₁) (hj' : j < N₂), j < n →
-      ((θ g : Perm (Fin N₂)) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val) :
+      ((θ g : Perm (Fin N₂)) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val) :
     ∃ θ : ↥G ≃* ↥G₂, ∀ (g : ↥G) (j : ℕ) (hj : j < N) (hj' : j < N₂), j < n →
-      ((θ g : Perm (Fin N₂)) ⟨j, hj'⟩).val = (g.1 ⟨j, hj⟩).val := by
+      ((θ g : Perm (Fin N₂)) ⟨j, hj'⟩).val = (g.val ⟨j, hj⟩).val := by
   obtain ⟨θ₁, h₁⟩ := h1
   obtain ⟨θ₂, h₂⟩ := h2
   exact ⟨θ₁.trans θ₂, fun g j hj hj' hjn => by
@@ -1076,19 +1076,16 @@ theorem blockList_nonempty_of_family_card {n N : ℕ} {bs : List (List ℕ)}
 /-- **The block step.** On a hinted M1 child `(N₁, gs₁, w₁, L₁)` of `K` whose base action is
 transitive, the result is M2a's child (`blockLab`), M2b's reduction and child (`blockStab`),
 or `stuck` when the maximal blocks are not proper. -/
-theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
-    (hPre : ∀ op x, blockStabOps op → GroupPre DV op x → X.Pre op x)
-    {n N : ℕ} {gs : GensData} {w : WinData} {L : LabelData} {d : D.denote} {O : List ℕ}
-    {N₁ : ℕ} {gs₁ : GensData} {d₁ : D.denote} {w₁ : WinData} {L₁ : LabelData}
-    (hc : ChildOK DV n N gs N₁ gs₁ d₁ w₁ L₁) (hw₁ : w₁.1 = O) (hO0 : O ≠ [])
-    (hN₁ : N₁ ≤ N) (hLs : L₁.size ≤ n) (hLL : labLen L₁ ≤ labLen L)
-    (htrB : IsTransOn (GensData.denote N₁ gs₁) (baseSet n N₁))
-    {s₁ Bgen₂ Bge Bst Btr Bgt sS Lt sH Bgen₃ : ℕ}
-    (hB : BlkCharges X n N₁ gs₁ s₁ Bgen₂ Bge Bst Btr Bgt sS Lt sH Bgen₃) :
-    RunsWithin X body (Main.blocksProg n (N₁, gs₁, d₁) w₁ L₁)
-        (blocksD X.O n (N₁, gs₁, d₁) w₁ L₁)
-        (blocksCost n N O.length s₁ sS Lt sH Bgen₂ Bge Bst Btr Bgt Bgen₃) ∧
-      DOutcome DV n N w L gs d O (blocksD X.O n (N₁, gs₁, d₁) w₁ L₁) := by
+theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O) (hPre : ∀ op x,
+    blockStabOps op → GroupPre DV op x → X.Pre op x) {n N : ℕ} {gs : GensData} {w : WinData} {L :
+    LabelData} {d : D.denote} {O : List ℕ} {N₁ : ℕ} {gs₁ : GensData} {d₁ : D.denote} {w₁ :
+    WinData} {L₁ : LabelData} (hc : ChildOK DV n N gs N₁ gs₁ d₁ w₁ L₁) (hw₁ : w₁.1 = O) (hO0 : O ≠
+    []) (hN₁ : N₁ ≤ N) (hLs : L₁.size ≤ n) (hLL : labLen L₁ ≤ labLen L) (htrB : IsTransOn
+    (GensData.denote N₁ gs₁) (baseSet n N₁)) {s₁ Bgen₂ Bge Bst Btr Bgt sS Lt sH Bgen₃ : ℕ} (hB :
+    BlkCharges X n N₁ gs₁ s₁ Bgen₂ Bge Bst Btr Bgt sS Lt sH Bgen₃) : RunsWithin X body
+    (Main.blocksProg n (N₁, gs₁, d₁) w₁ L₁) (blocksD X.O n (N₁, gs₁, d₁) w₁ L₁) (blocksCost n N
+    O.length s₁ sS Lt sH Bgen₂ Bge Bst Btr Bgt Bgen₃) ∧ DOutcome DV n N w L gs d O (blocksD X.O n
+    (N₁, gs₁, d₁) w₁ L₁) := by
   subst hw₁
   have hn : n ≤ N₁ := hc.hint.le
   have hbase := hc.hint.base_inv
@@ -1104,8 +1101,7 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
     baseBlocksCost_mono hN₁ (by omega) hB.gens
   cases hok' : blkOKD (N₁ - n) (mbD n N₁ gs₁)
   · -- not proper: stuck
-    have hm : blocksD X.O n (N₁, gs₁, d₁) w₁ L₁ =
-        outD 6 (N₁, gs₁, d₁) (N₁, gs₁, d₁) []
+    have hm : blocksD X.O n (N₁, gs₁, d₁) w₁ L₁ = outD 6 (N₁, gs₁, d₁) (N₁, gs₁, d₁) []
         (N₁, gs₁, d₁) w₁ L₁ := by
       simp only [blocksD, hok', Bool.cond_false]
     rw [hm]
@@ -1146,8 +1142,7 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
     have hbs0 := blockList_nonempty_of_family_card hcard
     obtain ⟨u₀, hu₀⟩ := List.exists_mem_of_ne_nil _ hO0
     have hu₀N : u₀ < N₁ := hc.win.lt u₀ hu₀
-    have heq : Equidist (blockFam n N₁ (mbD n N₁ gs₁))
-        (labOf n N₁ L₁ ⟨u₀, hu₀N⟩) := by
+    have heq : Equidist (blockFam n N₁ (mbD n N₁ gs₁)) (labOf n N₁ L₁ ⟨u₀, hu₀N⟩) := by
       rw [← mf_blockFamily_eq hbs]
       exact (equidistB_iff (hc.hint.lab_nodup u₀ hu₀) (fun x => mem_labOf)
         (hc.hint.lab_lt u₀ hu₀)).1 (hall u₀ hu₀)
@@ -1158,8 +1153,7 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
     obtain ⟨hrun3, hHN, hHv, hHden, hrv, hcov, hrl, hdeg3, hval3, hHb, hGb', hw', hden3⟩ :=
       RunsWithin.m2bProg (X := X) (body := body) (DV := DV) hO hPre hn hbase hwbv hwbn hbs hGb
         hgs hbs0 hB.ge hB.st hB.tr hB.gt hB.gen3 L₁ w₁.1 hT1
-    have hm : blocksD X.O n (N₁, gs₁, d₁) w₁ L₁ =
-        m2bOutD (N₁, gs₁, d₁) w₁.1
+    have hm : blocksD X.O n (N₁, gs₁, d₁) w₁ L₁ = m2bOutD (N₁, gs₁, d₁) w₁.1
           (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1) := by
       simp only [blocksD, hok', hne, Bool.cond_true, Bool.cond_false]
     have hB0 : ((mbD n N₁ gs₁).toArray.getD 0 []).length ≤ N₁ - n := by
@@ -1190,20 +1184,18 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
         run_step hrun3
         exact RunsWithin.m2bOutProg _ _ _
       case hc =>
-        have h3 := m2bCost_mono (n := n) (Bge := Bge) (Bst := Bst) (Btr := Btr) (Bgt := Bgt)
-          (B := Bgen₃) (wl := w₁.1.length) hN₁
-          (show (mbD n N₁ gs₁).flatten.length ≤ N - n by omega)
-          (show (mbD n N₁ gs₁).length ≤ N - n by omega) hB.gens hB.sS hB.Lt
-          (show ((mbD n N₁ gs₁).toArray.getD 0 []).length ≤ N - n by omega) hB.sH
-          (show N₁ - n ≤ N - n by omega) hLs
+        have h3 := m2bCost_mono (n := n) (Bge := Bge) (Bst := Bst) (Btr := Btr) (Bgt := Bgt) (B :=
+          Bgen₃) (wl := w₁.1.length) hN₁ (show (mbD n N₁ gs₁).flatten.length ≤ N - n by omega)
+          (show (mbD n N₁ gs₁).length ≤ N - n by omega) hB.gens hB.sS hB.Lt (show ((mbD n N₁
+          gs₁).toArray.getD 0 []).length ≤ N - n by omega) hB.sH (show N₁ - n ≤ N - n by omega)
+          hLs
         have h4 : (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.1 ≤ N := by
           rw [hdeg3]
           omega
         simp only [Prim.cost, blocksCost]
         omega
-    · have e1 : (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).1.1 = (N₁,
-          (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.1,
-          (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.2) :=
+    · have e1 : (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).1.1 = (N₁, (blockStabModel X.O N₁
+        (mbD n N₁ gs₁) gs₁ 0).1.2.1, (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.2) :=
         Prod.ext hHN rfl
       unfold m2bOutD outD
       rw [e1]
@@ -1212,14 +1204,12 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
         hGb' (fun g hg => hc.faithful g (hRP hg)) hden3 hOn hc.win.nodup
         (fun g hg => hc.inv g (hRP hg))
       rw [List.length_map] at hinv' hfa' hiso'
-      refine DOutcome.blockStab (Rgs := (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.1)
-        (Rd := (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.2)
-        (reps := (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).2)
-        (N' := (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.1)
-        (gs' := (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.2.1)
-        (d' := (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.2.2)
-        (L' := (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.2)
-        hc rfl hHv hRP hrv hcov (by
+      refine DOutcome.blockStab (Rgs := (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.1) (Rd :=
+        (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).1.2.2) (reps := (blockStabModel X.O N₁ (mbD n
+        N₁ gs₁) gs₁ 0).2) (N' := (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.1) (gs' :=
+        (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.2.1) (d' := (m2bModel X.O n N₁ gs₁
+        (mbD n N₁ gs₁) 0 L₁ w₁.1).2.1.2.2) (L' := (m2bModel X.O n N₁ gs₁ (mbD n N₁ gs₁) 0 L₁
+        w₁.1).2.2) hc rfl hHv hRP hrv hcov (by
           have hrl' : (blockStabModel X.O N₁ (mbD n N₁ gs₁) gs₁ 0).2.length ≤
             (mbD n N₁ gs₁).length := hrl
           omega) ?_ ?_ ?_ ?_ ?_ ?_ ?_
@@ -1238,14 +1228,12 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
           obtain ⟨g, hg, e⟩ := hc.trans u hu v hv
           exact ⟨⟨g, hg⟩, e⟩
         exact m2b_hintValid hc.hint hgs hc.win hc.inv hT htrB' hbs hΨ
-          (u₀ := ⟨u₀, hu₀N⟩) hu₀ heq hbs0 hHden hHb hGb' hw' hval3.1 hden3 hwO hwO0
-          hOinv
+          (u₀ := ⟨u₀, hu₀N⟩) hu₀ heq hbs0 hHden hHb hGb' hw' hval3.1 hden3 hwO hwO0 hOinv
       · exact (labLen_m2bLabels_le hc.win.nodup n N₁ _ 0 L₁).trans hLL
   · -- some label is not equidistributed: M2a
     obtain ⟨u, hu, hu'⟩ := List.any_eq_true.1 hne
-    have hne' : ∃ u ∈ w₁.1, equidistB (mbD n N₁ gs₁).length (m2aIdx n N₁ (mbD n N₁ gs₁))
-        (L₁.getD u []) = false :=
-      ⟨u, hu, by simpa using hu'⟩
+    have hne' : ∃ u ∈ w₁.1, equidistB (mbD n N₁ gs₁).length (m2aIdx n N₁ (mbD n N₁ gs₁)) (L₁.getD
+      u []) = false := ⟨u, hu, by simpa using hu'⟩
     obtain ⟨hrun2, hdeg2, hval2, hhint2, hfa2, hwv2, hinv2, htr2, h2k2, θ2, hθ2⟩ :=
       RunsWithin.m2aProg (X := X) (body := body) (DV := DV)
         (fun op x hop hx => hO op x (Or.inl hop) hx) (fun op x hop hx => hPre op x (Or.inl hop) hx)
@@ -1273,9 +1261,8 @@ theorem RunsWithin.blocksProg (hO : MeetsContractOn DV blockStabOps X.O)
         run_step hrun2
         exact RunsWithin.m2aOutProg _
       case hc =>
-        have h2 : m2aCost n N₁ w₁.1.length gs₁.length L₁.size Bgen₂ ≤
-            m2aCost n N w₁.1.length s₁ n Bgen₂ :=
-          m2aCost_mono hN₁ hB.gens hLs
+        have h2 : m2aCost n N₁ w₁.1.length gs₁.length L₁.size Bgen₂ ≤ m2aCost n N w₁.1.length s₁ n
+          Bgen₂ := m2aCost_mono hN₁ hB.gens hLs
         simp only [Prim.cost, blocksCost]
         omega
     · refine .blockLab ?_ rfl ?_ ?_
@@ -1522,7 +1509,7 @@ theorem dv_baseHom_val {N n : ℕ} {G : Subgroup (Perm (Fin N))}
     (baseHom G n hinv ⟨π, hπ⟩ γ).val = pAt π (n + γ.val) - n := by
   have h := congrArg Fin.val (baseHom_apply (hG := hinv) ⟨π, hπ⟩ γ)
   change n + (baseHom G n hinv ⟨π, hπ⟩ γ).val = (π (basePos γ)).val at h
-  rw [pAt_of_lt _ (show n + γ.val < N by have := γ.2; omega)]
+  rw [pAt_of_lt _ (show n + γ.val < N by have := γ.isLt; omega)]
   change _ = (π (basePos γ)).val - n
   omega
 
@@ -1558,7 +1545,7 @@ theorem dv_v0_inv {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseSet n
     SoJProg.mem_setOf
   have h2 : σ ⟨j, hj⟩ ∈ (Align.jdec (N - n) jd).V0 ↔ (σ ⟨j, hj⟩).val ∈ jd.1 :=
     SoJProg.mem_setOf
-  have hlt := (σ ⟨j, hj⟩).2
+  have hlt := (σ ⟨j, hj⟩).isLt
   rw [hval] at h2 hlt
   apply Bool.eq_iff_iff.2
   rw [getB_markArr, getB_markArr]
@@ -1620,7 +1607,7 @@ theorem dv_labDiff_const (hS : DSetting DV n N gsG w L gs d O) {jd : Align.JData
       List.mem_filter]
     have : γ ∈ (Align.jdec (N - n) jd).V0 ↔ γ.val ∈ jd.1 := SoJProg.mem_setOf
     rw [this, Bool.not_eq_true', ← Bool.not_eq_true, getB_markArr]
-    have := γ.2
+    have := γ.isLt
     tauto
   change labOf n N L u \ _ = labOf n N L v \ _
   rw [key u hu, key v hv, hconst]
@@ -1654,7 +1641,7 @@ theorem dv_mem_jUnionData {m : ℕ} {jd : Align.JData} (hJv : Align.JValid m jd)
     (fun x hx c hc => ?_) (fun x _ => ?_)
     (fun c hc c' hc' h => Align.jcells_distinct hJv c hc c' hc' h) hc
   · rw [getB_markArr]
-    exact ⟨fun h => ⟨x.2, SoJProg.mem_setOf.1 h⟩, fun h => SoJProg.mem_setOf.2 h.2⟩
+    exact ⟨fun h => ⟨x.isLt, SoJProg.mem_setOf.1 h⟩, fun h => SoJProg.mem_setOf.2 h.2⟩
   · exact hJv.f_lt x.val (SoJProg.mem_setOf.1 hx) c hc
   · simp only [Align.jdec, SoJProg.jembOf, SoJProg.famIdx]
     ext a
@@ -1736,7 +1723,7 @@ theorem dv_pAt_base {G : Subgroup (Perm (Fin N))} (hinv : IsInvariant G (baseSet
     {π : Perm (Fin N)} (hπ : π ∈ G) (γ : Fin (N - n)) :
     pAt π (n + γ.val) = n + (baseHom G n hinv ⟨π, hπ⟩ γ).val := by
   rw [dv_baseHom_val hinv hπ γ]
-  have hlt : n + γ.val < N := by have := γ.2; omega
+  have hlt : n + γ.val < N := by have := γ.isLt; omega
   have : n ≤ pAt π (n + γ.val) := by
     rw [pAt_of_lt _ hlt]
     exact hinv π hπ ⟨n + γ.val, hlt⟩ (show n ≤ n + γ.val by omega)
@@ -1967,7 +1954,7 @@ theorem dv_cells_child (hO : MeetsContractOn DV rebaseOps X.O)
     rw [pAt_rebaseHom_lt hn hstr hw hbs hGb g hin]
     ext c
     simp only [List.mem_toFinset, List.mem_map]
-    rw [dv_labJU_equivar hS hJv hK g.2 hi hiN c]
+    rw [dv_labJU_equivar hS hJv hK g.property hi hiN c]
     constructor
     · rintro ⟨c', hc', rfl⟩
       refine ⟨c', hc', ?_⟩
@@ -2083,8 +2070,8 @@ theorem dv_jfallback (hO : MeetsContractOn DV stabOps X.O)
     have hcl' := hcllt c hc
     rw [rebaseHom_ge hn hstr hw hbs hGb g (show n ≤ u.val by omega)]
     refine List.mem_map.2 ⟨_, ?_, rfl⟩
-    have hgc := (dv_labJU_equivar hS hJv hK g.2 hu₀ hu₀N _).2 ⟨c, hc, rfl⟩
-    have hgu₀ : (g.1 ⟨u₀, hu₀N⟩).val ∈ O := hS.oinv g.1 g.2 ⟨u₀, hu₀N⟩ hu₀
+    have hgc := (dv_labJU_equivar hS hJv hK g.property hu₀ hu₀N _).2 ⟨c, hc, rfl⟩
+    have hgu₀ : (g.val ⟨u₀, hu₀N⟩).val ∈ O := hS.oinv g.val g.property ⟨u₀, hu₀N⟩ hu₀
     rw [show u.val - n = c by omega]
     refine (hconst _ hgu₀ _ ?_).1 hgc
     exact ((dv_mem_labJU hS hJv hgu₀ _).1 hgc).1
@@ -2115,7 +2102,7 @@ theorem dv_jfallback (hO : MeetsContractOn DV stabOps X.O)
     have hOinv : Invariant ↥(GensData.denote N gs) Ofin := by
       intro g u hu
       rw [mem_winFinset] at hu ⊢
-      exact hS.oinv g.1 g.2 u hu
+      exact hS.oinv g.val g.property u hu
     have hT : Transitive ↥(GensData.denote N gs) Ofin := by
       intro u hu v hv
       rw [mem_winFinset] at hu hv
@@ -2142,8 +2129,8 @@ theorem dv_jfallback (hO : MeetsContractOn DV stabOps X.O)
       have hv := congrArg Fin.val hfx
       rw [rebaseHom_ge hn hstr hw hbs hGb g (show n ≤ n + c by omega)] at hv
       simp only [Nat.add_sub_cancel_left] at hv
-      obtain ⟨-, hbme⟩ := dv_blockMap_cell hbase hJv hn hK g.2 hc
-      have hbm : blockMap N (cellPosD n jd.2.1) g.1 c = c := by omega
+      obtain ⟨-, hbme⟩ := dv_blockMap_cell hbase hJv hn hK g.property hc
+      have hbm : blockMap N (cellPosD n jd.2.1) g.val c = c := by omega
       rw [hbm] at hbme
       exact hbme.symm
     -- the part as a set of positions of degree `N`
@@ -2360,37 +2347,43 @@ theorem dv_cellPos_flatten_length_le {m n : ℕ} {jd : Align.JData}
     obtain ⟨c, hc, hac⟩ := List.mem_flatten.1 ha
     exact hJv.cell_lt c hc a hac
 
+/-- The Johnson union labels are at most as long as the number of cells. -/
+private theorem dv_labJU_length_le {nc : ℕ} {v0 : Array Bool} {fA : Array (List ℕ)}
+    {L : LabelData} {O : List ℕ} (hO : O.Nodup) :
+    ∀ i ∈ O, ((labJUD nc v0 fA L O).getD i []).length ≤ nc := by
+  intro i hi
+  rw [dv_getD_labJU hO hi]
+  refine mf_length_le_of_nodup (nodup_jUnionData _ _ _ _) fun c hc => ?_
+  exact ((mem_jUnionData _ _ _ _ c).1 hc).1
+
+/-- Reading the first point of a list, with default `0`. -/
+private theorem dv_runsWithin_headD (O : List ℕ) : RunsWithin X body
+    (Prog.caseList (a := .nat) O (.op0 (.natLit 0)) fun u _ => .ret u) (O.headD 0) 2 := by
+  cases O with
+  | nil => exact (RunsWithin.caseList_nil (RunsWithin.prim _ _)).mono (by simp [Prim.cost])
+  | cons u rest => exact (RunsWithin.caseList_cons (RunsWithin.ret _)).mono (by omega)
+
 /-- **The Johnson step.** When the labels, but not those outside `V₀`, are not constant on
 `O`: the Johnson union re-based onto the cells (`johnUnion`), the Johnson fallback in the group
 re-based onto the cells (`johnFallback`, at most `u!` cosets for `u ≤ uB` union cells), or
 `stuck` when there are more than `3m/4` cells. `BackendBounds` is needed at the degree of the
 group re-based onto the cells, for that group. -/
-theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O)
-    (hPre : ∀ op x, deriveOps op → GroupPre DV op x → X.Pre op x)
-    (hS : DSetting DV n N gsG w L gs d O) {jd : Align.JData} (hJv : Align.JValid (N - n) jd)
-    {V : Finset (Fin (N - n))} {t : ℕ} (hJ : IsJohnson V t (Align.jdec (N - n) jd))
-    (hK : ∀ g : ↥(GensData.denote N gs),
-      baseHom (GensData.denote N gs) n hS.base_inv g • Align.jdec (N - n) jd =
-        Align.jdec (N - n) jd)
-    (hc : ncBD n N L O = true)
-    (hcA : ncBD n N (labDiffD (markArr (N - n) jd.1) L O) O = false)
-    {uB Bgen₄ : ℕ}
-    (hB4 : X.B.call GroupOp.generate (n + (cellPosD n jd.2.1).length,
-      rebaseGens n N (cellPosD n jd.2.1) gs) (rebaseModel X.O n N (cellPosD n jd.2.1) gs) ≤
-        Bgen₄)
-    (hu : ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD (O.headD 0)
-      []).length ≤ uB)
-    {s' : ℕ} {G₀ : Subgroup (Perm (Fin (n + (cellPosD n jd.2.1).length)))}
-    (B : BackendBounds X DV (n + (cellPosD n jd.2.1).length) s' G₀)
-    (hs' : (rebaseModel X.O n N (cellPosD n jd.2.1) gs).2.1.length ≤ s')
-    (hG₀ : GensData.denote (n + (cellPosD n jd.2.1).length)
-      (rebaseModel X.O n N (cellPosD n jd.2.1) gs).2.1 ≤ G₀) :
-    RunsWithin X body
-        (Main.johnStepProg n N (N, gs, d) O L (WinData.ofPoints N O) (markArr (N - n) jd.1)
-          jd.2.1 jd.2.2.2)
-        (johnStepD X.O n N (N, gs, d) O L jd)
-        (johnStepCost n N O.length L.size gs.length uB B.Btr B.Bstab Bgen₄) ∧
-      DOutcome DV n N w L gs d O (johnStepD X.O n N (N, gs, d) O L jd) := by
+theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O) (hPre : ∀ op x, deriveOps
+    op → GroupPre DV op x → X.Pre op x) (hS : DSetting DV n N gsG w L gs d O) {jd : Align.JData}
+    (hJv : Align.JValid (N - n) jd) {V : Finset (Fin (N - n))} {t : ℕ} (hJ : IsJohnson V t
+    (Align.jdec (N - n) jd)) (hK : ∀ g : ↥(GensData.denote N gs), baseHom (GensData.denote N gs) n
+    hS.base_inv g • Align.jdec (N - n) jd = Align.jdec (N - n) jd) (hc : ncBD n N L O = true) (hcA
+    : ncBD n N (labDiffD (markArr (N - n) jd.1) L O) O = false) {uB Bgen₄ : ℕ} (hB4 : X.B.call
+    GroupOp.generate (n + (cellPosD n jd.2.1).length, rebaseGens n N (cellPosD n jd.2.1) gs)
+    (rebaseModel X.O n N (cellPosD n jd.2.1) gs) ≤ Bgen₄) (hu : ((labJUD jd.2.1.length (markArr (N
+    - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) []).length ≤ uB) {s' : ℕ} {G₀ : Subgroup (Perm (Fin
+    (n + (cellPosD n jd.2.1).length)))} (B : BackendBounds X DV (n + (cellPosD n jd.2.1).length)
+    s' G₀) (hs' : (rebaseModel X.O n N (cellPosD n jd.2.1) gs).2.1.length ≤ s') (hG₀ :
+    GensData.denote (n + (cellPosD n jd.2.1).length) (rebaseModel X.O n N (cellPosD n jd.2.1)
+    gs).2.1 ≤ G₀) : RunsWithin X body (Main.johnStepProg n N (N, gs, d) O L (WinData.ofPoints N O)
+    (markArr (N - n) jd.1) jd.2.1 jd.2.2.2) (johnStepD X.O n N (N, gs, d) O L jd) (johnStepCost n
+    N O.length L.size gs.length uB B.Btr B.Bstab Bgen₄) ∧ DOutcome DV n N w L gs d O (johnStepD
+    X.O n N (N, gs, d) O L jd) := by
   have hn := hS.hint.le
   have hbase := hS.base_inv
   have hnc := dv_nc_le hJv
@@ -2414,31 +2407,21 @@ theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O)
     fun c hc => mf_length_le_of_nodup (hJv.cell_nodup c hc) (hJv.cell_lt c hc)
   have hcpc : jd.2.1.length * (4 * (N - n) + 5) ≤ (N - n) * (4 * (N - n) + 5) :=
     Nat.mul_le_mul_right _ hnc
-  have hrLU : RunsWithin X body
-      (mapLabelsProg L O fun li => jUnionProg jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 li)
-      (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O)
-      (O.length * (jUnionCost jd.2.1.length (N - n) jd.2.1.length + 6) + L.size + 3) := by
+  have hrLU : RunsWithin X body (mapLabelsProg L O fun li => jUnionProg jd.2.1.length (markArr (N
+      - n) jd.1) jd.2.2.2 li) (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) (O.length
+      * (jUnionCost jd.2.1.length (N - n) jd.2.1.length + 6) + L.size + 3) := by
     refine RunsWithin.mapLabelsProg
       (F := jUnionData jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2) fun i hi => ?_
     refine (RunsWithin.jUnionProg _ _ jd.2.2.2 (L.getD i [])
       (s := jd.2.1.length) fun j _ => dv_fl_len hJv j).mono ?_
     exact jUnionCost_mono le_rfl (hS.lab_len i hi) le_rfl
-  have hLUlen : ∀ i ∈ O, ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD i
-      []).length ≤ jd.2.1.length := by
-    intro i hi
-    rw [dv_getD_labJU hS.nodup hi]
-    refine mf_length_le_of_nodup (nodup_jUnionData _ _ _ _) fun c hc => ?_
-    exact ((mem_jUnionData _ _ _ _ c).1 hc).1
   have hncU := RunsWithin.ncBProg (X := X) (body := body) n (n + jd.2.1.length)
-    (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) O hLUlen
-  have hncUc : ncBCost n (n + jd.2.1.length) O.length jd.2.1.length ≤
-      ncBCost n N O.length (N - n) :=
-    ncBCost_mono (by omega) hnc
+    (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) O (dv_labJU_length_le hS.nodup)
+  have hncUc : ncBCost n (n + jd.2.1.length) O.length jd.2.1.length ≤ ncBCost n N O.length (N - n)
+    := ncBCost_mono (by omega) hnc
   have hLUc : O.length * (jUnionCost jd.2.1.length (N - n) jd.2.1.length + 6) ≤
-      O.length * (jUnionCost (N - n) (N - n) (N - n) + 6) := by
-    have := jUnionCost_mono (nc := jd.2.1.length) (nc' := N - n) (t := N - n) (t' := N - n)
-      (s := jd.2.1.length) (s' := N - n) hnc le_rfl hnc
-    gcongr
+      O.length * (jUnionCost (N - n) (N - n) (N - n) + 6) :=
+    Nat.mul_le_mul_left _ (Nat.add_le_add_right (jUnionCost_mono hnc le_rfl hnc) _)
   have hmk := RunsWithin.mkWindow (X := X) (body := body) (n + (cellPosD n jd.2.1).length) O
   cases hcU : ncBD n (n + jd.2.1.length)
       (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) O
@@ -2448,24 +2431,19 @@ theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O)
       fun op x h => hPre op x (deriveOps_of_stab h)
     obtain ⟨hrunF, houtF⟩ := dv_jfallback (body := body) (w := w) hO3 hPre3 hS hJv hJ hK hc
       hcA hcU hval4 hden4 B hs' hG₀
-    have hm : johnStepD X.O n N (N, gs, d) O L jd = outD 5
-        (rebaseModel X.O n N (cellPosD n jd.2.1) gs)
-        (jfallbackModel X.O n (rebaseModel X.O n N (cellPosD n jd.2.1) gs)
-          ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) [])).1
-        (jfallbackModel X.O n (rebaseModel X.O n N (cellPosD n jd.2.1) gs)
-          ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) [])).2
-        (jfallbackModel X.O n (rebaseModel X.O n N (cellPosD n jd.2.1) gs)
-          ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) [])).1
-        (WinData.ofPoints (rebaseModel X.O n N (cellPosD n jd.2.1) gs).1 O) #[] := by
+    have hm : johnStepD X.O n N (N, gs, d) O L jd = outD 5 (rebaseModel X.O n N (cellPosD n
+        jd.2.1) gs) (jfallbackModel X.O n (rebaseModel X.O n N (cellPosD n jd.2.1) gs) ((labJUD
+        jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) [])).1 (jfallbackModel
+        X.O n (rebaseModel X.O n N (cellPosD n jd.2.1) gs) ((labJUD jd.2.1.length (markArr (N - n)
+        jd.1) jd.2.2.2 L O).getD (O.headD 0) [])).2 (jfallbackModel X.O n (rebaseModel X.O n N
+        (cellPosD n jd.2.1) gs) ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD
+        (O.headD 0) [])).1 (WinData.ofPoints (rebaseModel X.O n N (cellPosD n jd.2.1) gs).1 O) #[]
+        := by
       simp only [johnStepD, hcU, Bool.cond_false]
     rw [hm, e4]
     refine ⟨?_, houtF⟩
     rw [hcU] at hncU
-    have hhead : RunsWithin X body
-        (Prog.caseList (a := .nat) O (.op0 (.natLit 0)) fun u _ => .ret u) (O.headD 0) 2 := by
-      cases O with
-      | nil => exact (RunsWithin.caseList_nil (RunsWithin.prim _ _)).mono (by simp [Prim.cost])
-      | cons u rest => exact (RunsWithin.caseList_cons (RunsWithin.ret _)).mono (by omega)
+    have hhead := dv_runsWithin_headD (X := X) (body := body) O
     have hFc := jfallbackCost_mono (Bt := B.Btr) (Bs := B.Bstab)
       (show n + (cellPosD n jd.2.1).length ≤ N by rw [hk]; omega) hu
     apply RunsWithin.mono
@@ -2498,9 +2476,8 @@ theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O)
       exact RunsWithin.outProg _ _ _ _ _ _ _
     case hc =>
       simp only [Prim.cost, johnStepCost, Args.head_cons, Prim.eval, List.length_nil]
-      generalize jfallbackCost (n + (cellPosD n jd.2.1).length)
-        ((labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) []).length
-        B.Btr B.Bstab = F₁ at hFc ⊢
+      generalize jfallbackCost (n + (cellPosD n jd.2.1).length) ((labJUD jd.2.1.length (markArr (N
+        - n) jd.1) jd.2.2.2 L O).getD (O.headD 0) []).length B.Btr B.Bstab = F₁ at hFc ⊢
       generalize jfallbackCost N uB B.Btr B.Bstab = F₂ at hFc ⊢
       clear hrunF houtF hrun4 hmk hhead e4 hu hcU hcA hc hrLU hncU hcp hS hK hJ hJv hden4 hval4
         hB4 hs' hG₀ hO hPre hO' hPre' hO3 hPre3 hw hbs hGb hbase hm
@@ -2543,12 +2520,10 @@ theorem RunsWithin.johnStepProg (hO : MeetsContractOn DV deriveOps X.O)
         omega
     · -- the Johnson union, re-based onto the cells
       have hch4 := dv_cells_child (X := X) hO' hS hJv hK hcU
-      have hm : johnStepD X.O n N (N, gs, d) O L jd =
-          outD 4 (rebaseModel X.O n N (cellPosD n jd.2.1) gs)
-            (rebaseModel X.O n N (cellPosD n jd.2.1) gs) []
-            (rebaseModel X.O n N (cellPosD n jd.2.1) gs)
-            (WinData.ofPoints (rebaseModel X.O n N (cellPosD n jd.2.1) gs).1 O)
-            (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) := by
+      have hm : johnStepD X.O n N (N, gs, d) O L jd = outD 4 (rebaseModel X.O n N (cellPosD n
+          jd.2.1) gs) (rebaseModel X.O n N (cellPosD n jd.2.1) gs) [] (rebaseModel X.O n N
+          (cellPosD n jd.2.1) gs) (WinData.ofPoints (rebaseModel X.O n N (cellPosD n jd.2.1) gs).1
+          O) (labJUD jd.2.1.length (markArr (N - n) jd.1) jd.2.2.2 L O) := by
         simp only [johnStepD, hcU, hq, Bool.cond_true]
       rw [hm, e4]
       refine ⟨?_, DOutcome.johnUnion hch4 rfl ?_ ?_⟩
@@ -2885,7 +2860,7 @@ theorem dv_not_prim {N n : ℕ} {G : Subgroup (Perm (Fin N))} (hn : n ≤ N)
   subst hden
   -- the base points of the orbit
   have hlt : ∀ (z : Fin (n + (singD Ob).length - n)), z.val < Ob.length := fun z => by
-    have := z.2; omega
+    have := z.isLt; omega
   have hgetD : ∀ {s : ℕ} (hs : s < Ob.length), Ob.getD s 0 = Ob[s] := fun hs => by
     simp [List.getD_eq_getElem?_getD, hs]
   let e : Fin (n + (singD Ob).length - n) → Fin (N - n) := fun z =>
@@ -2914,16 +2889,16 @@ theorem dv_not_prim {N n : ℕ} {G : Subgroup (Perm (Fin N))} (hn : n ≤ N)
     intro g z
     apply Fin.ext
     have hz := hlt z
-    obtain ⟨hbm, hbmeq⟩ := mf_blockMap_sing hwO hGb g.2 hz
+    obtain ⟨hbm, hbmeq⟩ := mf_blockMap_sing hwO hGb g.property hz
     have hv := dv_baseHom_val hinv1 (hmemR g) z
     rw [pAt_rebaseHom_ge hn hstr hwO mf_sing_isBlockList hGb g (lt_of_lt_of_eq hz hk.symm)] at hv
-    rw [he', hv, dv_baseHom_val hbase g.2 (e z), he', hgetD hbm, hgetD hz]
+    rw [he', hv, dv_baseHom_val hbase g.property (e z), he', hgetD hbm, hgetD hz]
     have hOz := hb _ (List.getElem_mem hz)
     rw [show n + (Ob[z.val] - n) = Ob[z.val] by omega, pAt_of_lt _ hOz.2, ← hbmeq]
   have hall : ∀ σ ∈ (baseHom G1 n hinv1).range, ∃ g : ↥G, ∀ z, e (σ z) =
       baseHom G n hbase g (e z) := by
     rintro σ ⟨π, rfl⟩
-    obtain ⟨g, hg⟩ := π.2
+    obtain ⟨g, hg⟩ := π.property
     refine ⟨g, fun z => ?_⟩
     have hπ : π = ⟨_, hmemR g⟩ := Subtype.ext hg.symm
     rw [hπ]
@@ -2947,8 +2922,8 @@ theorem dv_not_prim {N n : ℕ} {G : Subgroup (Perm (Fin N))} (hn : n ≤ N)
       intro σ
       ext z
       rw [Set.mem_smul_set_iff_inv_smul_mem]
-      have h1 := hRinv σ.1 σ.2 a₀ (σ⁻¹ • z)
-      have h2 : σ.1 (σ⁻¹ • z) = z := by
+      have h1 := hRinv σ.val σ.property a₀ (σ⁻¹ • z)
+      have h2 : σ.val (σ⁻¹ • z) = z := by
         change (σ * σ⁻¹) • z = z
         rw [mul_inv_cancel, one_smul]
       rw [h2] at h1
@@ -2992,17 +2967,17 @@ theorem dv_not_prim {N n : ℕ} {G : Subgroup (Perm (Fin N))} (hn : n ≤ N)
   have hOinvP : ∀ σ ∈ (baseHom G n hbase).range, ∀ γ ∈ Obf, σ γ ∈ Obf := by
     rintro σ ⟨g, rfl⟩ γ hγ
     simp only [hObf, Finset.mem_filter, Finset.mem_univ, true_and] at hγ ⊢
-    have hp' := dv_pAt_base hbase g.2 γ
-    rw [pAt_of_lt _ (by have := γ.2; omega)] at hp'
+    have hp' := dv_pAt_base hbase g.property γ
+    rw [pAt_of_lt _ (by have := γ.isLt; omega)] at hp'
     rw [← hp']
-    exact (horb _ hγ _).2 ⟨by have := γ.2; omega, (g.1 _).2, g.1, g.2, rfl⟩
+    exact (horb _ hγ _).2 ⟨by have := γ.isLt; omega, (g.val _).isLt, g.val, g.property, rfl⟩
   have hOtrP : ∀ γ ∈ Obf, ∀ δ ∈ Obf, ∃ σ ∈ (baseHom G n hbase).range, σ γ = δ := by
     intro γ hγ δ hδ
     simp only [hObf, Finset.mem_filter, Finset.mem_univ, true_and] at hγ hδ
     obtain ⟨hγN, hδN, g, hg, e'⟩ := (horb _ hγ _).1 hδ
     refine ⟨_, ⟨⟨g, hg⟩, rfl⟩, Fin.ext ?_⟩
     have hp' := dv_pAt_base hbase hg γ
-    rw [pAt_of_lt _ (by have := γ.2; omega), e'] at hp'
+    rw [pAt_of_lt _ (by have := γ.isLt; omega), e'] at hp'
     simp only at hp'
     omega
   rcases colPart_orbit hp hP (Finset.subset_univ _) hOinvP hOtrP (by omega) with h1 | h2 | h3
@@ -3168,7 +3143,7 @@ theorem dv_m1_colour {X : Ctx (groupSig D)} (hO : MeetsContractOn DV m1Ops X.O) 
     rw [hLAdef, dv_getD_labDiff hS.nodup hk, List.mem_filter] at hγk
     intro hV
     have : getB (markArr (N - n) e.1.1) γ.val = true :=
-      (getB_markArr _ _ _).2 ⟨γ.2, SoJProg.mem_setOf.1 hV⟩
+      (getB_markArr _ _ _).2 ⟨γ.isLt, SoJProg.mem_setOf.1 hV⟩
     rw [this] at hγk
     simp at hγk
   -- the orbit lies in the colour class of `γ` outside `V₀`
@@ -3180,7 +3155,7 @@ theorem dv_m1_colour {X : Ctx (groupSig D)} (hO : MeetsContractOn DV m1Ops X.O) 
     obtain ⟨hγN, hyN, g, hg, he⟩ := (horb _ hγOb y).1 hy
     set σ := baseHom (GensData.denote N gs) n hS.base_inv ⟨g, hg⟩
     have hv := dv_baseHom_val hS.base_inv hg γ
-    rw [pAt_of_lt _ (by have := γ.2; omega), he] at hv
+    rw [pAt_of_lt _ (by have := γ.isLt; omega), he] at hv
     have hyn := (hb y hy).1
     refine Finset.mem_image.2 ⟨σ γ, ?_, ?_⟩
     · simp only [hC, Finset.mem_filter, Finset.mem_univ, true_and]

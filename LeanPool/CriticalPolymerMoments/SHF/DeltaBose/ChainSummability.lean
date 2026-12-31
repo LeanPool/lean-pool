@@ -171,10 +171,10 @@ theorem collisionListNoAdjacentRepeat_iff_isChain {n : ℕ}
 /-- Every finite collision word has no adjacent repeat, in list form. -/
 theorem collisionListNoAdjacentRepeat_of_collisionWord {n k : ℕ}
     (w : CollisionWord n k) :
-    collisionListNoAdjacentRepeat (List.ofFn w.1) := by
+    collisionListNoAdjacentRepeat (List.ofFn w.val) := by
   rw [collisionListNoAdjacentRepeat_iff_isChain, List.isChain_ofFn]
   intro i hi
-  exact w.2 ⟨i, by omega⟩ ⟨i + 1, by omega⟩ rfl
+  exact w.property ⟨i, by omega⟩ ⟨i + 1, by omega⟩ rfl
 
 /-- The finite endpoint-trace constant in a Laplace-damped word estimate. -/
 noncomputable def laplaceEndpointTraceConstant (rate : ℝ) : ℝ≥0∞ :=

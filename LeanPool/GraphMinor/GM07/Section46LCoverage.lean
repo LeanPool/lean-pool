@@ -38,7 +38,7 @@ theorem hasNoIsolatedVertices_L {S : Type*} [TopologicalSpace S]
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hsmall : (G.V ∩ bd S).ncard < 2 * μ + w + 2)
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLV : L.V = J'.V) (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t)) :
@@ -64,13 +64,13 @@ theorem hasNoIsolatedVertices_L {S : Type*} [TopologicalSpace S]
       have hc := hcuts e
       rw [hc.2.2.2] at hve
       rcases hve with rfl | rfl
-      · refine ⟨γ e.1 '' Ioo 0 (s e),
+      · refine ⟨γ e.val '' Ioo 0 (s e),
           linking_edge_mem_forestSeamEdges hS N hJ hγ s t W hcuts hsmall hU hV (.inl ⟨e, rfl⟩), ?_⟩
-        rw [closure_image_Ioo_eq_Icc hγ e.2.1 hc.1.1 (.inr hc.1.2)]
+        rw [closure_image_Ioo_eq_Icc hγ e.property.1 hc.1.1 (.inr hc.1.2)]
         exact ⟨s e, ⟨hc.1.1.le, le_rfl⟩, rfl⟩
-      · refine ⟨γ e.1 '' Ioo (t e) 1,
+      · refine ⟨γ e.val '' Ioo (t e) 1,
           linking_edge_mem_forestSeamEdges hS N hJ hγ s t W hcuts hsmall hU hV (.inr ⟨e, rfl⟩), ?_⟩
-        rw [closure_image_Ioo_eq_Icc hγ e.2.1 hc.2.1.2 (.inl hc.2.1.1)]
+        rw [closure_image_Ioo_eq_Icc hγ e.property.1 hc.2.1.2 (.inl hc.2.1.1)]
         exact ⟨t e, ⟨le_rfl, hc.2.1.2.le⟩, rfl⟩
   obtain ⟨f, hf, hvcl⟩ := hex
   have hfL : f ∈ L.E := by rw [hLE]; exact hf

@@ -34,9 +34,9 @@ theorem joint_optimizer_closed_limit {k : ℕ} {ι : Type*}
   have htcoord (i : Fin k) : Filter.Tendsto (fun n => (t n).val i) l (nhds (u i)) :=
     (continuous_apply i).tendsto u |>.comp ht
   have hx₁ : Filter.Tendsto (fun n => (x n).val.1) l (nhds xy.val.1) :=
-    (continuous_fst.comp continuous_subtype_val).tendsto xy |>.comp hx
+    (continuous_fst.comp continuous_subtypeVal).tendsto xy |>.comp hx
   have hx₂ : Filter.Tendsto (fun n => (x n).val.2) l (nhds xy.val.2) :=
-    (continuous_snd.comp continuous_subtype_val).tendsto xy |>.comp hx
+    (continuous_snd.comp continuous_subtypeVal).tendsto xy |>.comp hx
   have hu : u ∈ jumpSimplex k xy := by
     refine ⟨⟨?_, ?_⟩, ?_⟩
     · intro i

@@ -227,8 +227,7 @@ private theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
 
 private theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restrict F = v) :
     w.ramificationIndex F =
-      (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-        (fiberCenter F' v hw).asIdeal := by
+      (fiberCenter F' v hw).asIdeal.ramificationIdx v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπ0 : π ≠ 0 := hπ.ne_zero
   have hπC : algebraMap v.toValuationSubring (integralClosureAt F' v) π ≠ 0 :=
@@ -242,7 +241,13 @@ private theorem ramificationIndex_eq_ramificationIdx_fiberCenter (hw : w.restric
         = w.ramificationIndex F := by
     rw [ord_algebraMap_integralClosureAt hw, ValuationSubring.algebraMap_apply,
       v.ord_coe_irreducible hπ, mul_one]
-  refine (Ideal.ramificationIdx'_spec ?_ ?_).symm
+  have := (fiberCenter F' v hw).isPrime
+  have := fiberCenter_liesOver hw
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity
+    (IsLocalRing.maximalIdeal v.toValuationSubring) _
+    (by rwa [hmap, Ne, Ideal.span_singleton_eq_bot])]
+  refine (multiplicity_eq_of_dvd_of_not_dvd (Ideal.dvd_iff_le.mpr ?_)
+    (mt Ideal.dvd_iff_le.mp ?_)).symm
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
       ← le_ord_iff_mem_pow_fiberCenter hw hπC, hord]
   · rw [hmap, Ideal.span_singleton_le_iff_mem,
@@ -284,7 +289,7 @@ private theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
   have hx : (x : F') ∈ HeightOneSpectrum.valuationSubringAtPrime F' (fiberCenter F' v hw) := by
     rw [← toValuationSubring_eq_of_restrict_eq hw]
-    exact x.2
+    exact x.property
   obtain ⟨a, s, hs, hxas⟩ := hx
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
@@ -346,8 +351,8 @@ private def residueFieldEquivQuotientCenter (hw : w.restrict F = v) :
 
 private def placeCongrEquiv {u u' : Place K F} (h : u = u') :
     u.toValuationSubring ≃+* u'.toValuationSubring where
-  toFun x := ⟨x.1, h ▸ x.2⟩
-  invFun x := ⟨x.1, h.symm ▸ x.2⟩
+  toFun x := ⟨x.val, h ▸ x.property⟩
+  invFun x := ⟨x.val, h.symm ▸ x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

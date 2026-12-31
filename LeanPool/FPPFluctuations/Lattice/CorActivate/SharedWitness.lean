@@ -51,7 +51,7 @@ open CurvatureVariance CurvatureVariance.Infra.FPP SimpleGraph
 
 private theorem corActivate_exists_chart_norm_bounds (μ : PtNorm 1) :
     ∃ m B : ℝ, 0 < m ∧ 0 < B ∧ ∀ k : ℤ, |k| ≤ 1 → ∀ z : Vertex 1,
-      m * corRadius k z ≤ μ.1 (point z) ∧ μ.1 (point z) ≤ B * corRadius k z := by
+      m * corRadius k z ≤ μ.val (point z) ∧ μ.val (point z) ≤ B * corRadius k z := by
   obtain ⟨a, A, ha, hA, hnorm⟩ := PtNorm.exists_bounds μ
   refine ⟨a / 2, 3 * A, by positivity, by positivity, fun k hk z => ⟨?_, ?_⟩⟩
   · have H := corCross_radius_le_norm hk (point z)
@@ -67,13 +67,13 @@ private theorem corActivate_exists_chart_norm_bounds (μ : PtNorm 1) :
 
 private theorem corActivate_norm_separation {μ : PtNorm 1} {k : ℤ}
     {m B h : ℝ} (hm : 0 < m) (hB : 0 ≤ B)
-    (hnorm : ∀ z : Vertex 1, m * corRadius k z ≤ μ.1 (point z) ∧
-      μ.1 (point z) ≤ B * corRadius k z)
+    (hnorm : ∀ z : Vertex 1, m * corRadius k z ≤ μ.val (point z) ∧
+      μ.val (point z) ≤ B * corRadius k z)
     {K l : ℕ} (_hK : 3 ≤ K) (hKl : 6 * B + 1 < m * ((K : ℝ) - 3))
     (hl : 0 < l) (hh : h ≤ l) {x a b v w : Vertex 1}
     (ha : a ∈ corBox k x (3 * l)) (hb : b ∈ corBox k x (3 * l))
     (hv : v ∈ corBox k x (3 * l)) (hw : corRadius k (w - x) = K * l) :
-    μ.1 (point (b - a)) < μ.1 (point (w - v)) - h := by
+    μ.val (point (b - a)) < μ.val (point (w - v)) - h := by
   have hrad : (corRadius k (b - a) : ℝ) ≤ 6 * l := by
     exact_mod_cast show corRadius k (b - a) ≤ 6 * l from
       (corCoarse_chord_radius_le ha hb).trans (by omega)
@@ -353,16 +353,9 @@ private theorem cor_activate_shift_radius_cost {B h r value : ℝ} (hB : 0 ≤ B
   exact hvalue.trans (by nlinarith only [mul_le_mul_of_nonneg_left hr hB,
     mul_le_mul_of_nonneg_left hceil.le hB, mul_le_mul_of_nonneg_left hh hB])
 
-theorem ae_cor_exists_activation_with_badChain_tail
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
-    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
-      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
-        [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (κ : ℝ) (hκ : 0 < κ) :
+/-- The conclusion of `ae_cor_exists_activation_with_badChain_tail`. -/
+private abbrev AeCorExistsActivationWithBadChainTailConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) (κ : ℝ) : Prop :=
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
     ∀ K₀ : ℕ, 2 ≤ K₀ →
     ∃ (K K' : ℕ) (U aMax C D M Cb cb Db : ℝ),
@@ -374,7 +367,7 @@ theorem ae_cor_exists_activation_with_badChain_tail
           ∀ (b L h : ℝ) (R : ℕ), 0 < b → b ≤ 1 → 2 ≤ L → C * (L / b) ^ D ≤ h →
             let ℓ := ⌈L * h⌉₊
             C * ℓ ≤ (R : ℝ) →
-            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
               ∃ a ∈ Ioo 0 aMax,
                 corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
                 ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
@@ -397,7 +390,66 @@ theorem ae_cor_exists_activation_with_badChain_tail
           MeasurableSet A ∧
           (∀ ω ξ : Config 1, (∀ e ∈ corInternalEdges (corBox k p ((K' + 2) * R)),
               ω e = ξ e) → (ω ∈ A ↔ ξ ∈ A)) ∧
-          P A ≤ ENNReal.ofReal (Cb * Real.exp (-(cb * R / L ^ Db)))) := by
+          P A ≤ ENNReal.ofReal (Cb * Real.exp (-(cb * R / L ^ Db))))
+
+private theorem ae_cor_exists_activation_with_badChain_tail_core_hDp (μ : PtNorm (1 : ℕ)) (κ : ℝ)
+    (_K₀ _J _K' : ℕ) (k N : ℤ) (hk : |k| ≤ (1 : ℤ)) (hN : (2 : ℤ) ≤ N) (S T : Finset ℤ)
+    (G H f : ℤ → ℝ) (_hST : corOrderedOffers S T G H (corVertical μ k - κ)) (_L h : ℝ) (_R : ℕ)
+    (hST' : S.Nonempty ∧ T.Nonempty) (ω : Config (1 : ℕ)) (c : ℝ) (p : Vertex (1 : ℕ))
+    (hp : corContact k N S T G H f h c ω p) :
+    ∃ (d : ℝ), corArrivalMin k N (↑S : Set ℤ) (↑T : Set ℤ) G H c ω p = (↑d : EReal) := by
+  have hfin (I : Finset ℤ) (hI : I.Nonempty) (g : ℤ → ℝ) (lag : ℝ) :
+      ∃ d : ℝ, corArrival k N (↑I) g lag ω p = (d : EReal) := by
+    obtain ⟨i, _, he⟩ := exists_corArrival_eq_offer k N ω hI g lag p
+    have ht := corTime_lt_top hk (by omega : 0 + 2 ≤ N) ω
+      (cor_contact_inStrip_left (by omega) i) hp.1
+    refine ⟨g i + lag + (corTime k 0 N ω (corVtx k 0 i) p).toReal, ?_⟩
+    rw [EReal.coe_add, EReal.coe_ennreal_toReal ht.ne, he]
+  obtain ⟨d₁, hd₁⟩ := hfin S hST'.1 G 0
+  obtain ⟨d₂, hd₂⟩ := hfin T hST'.2 H c
+  exact ⟨min d₁ d₂, by rw [corArrivalMin, hd₁, hd₂,
+    Monotone.map_min (f := fun z : ℝ => (z : EReal)) (fun _ _ h => EReal.coe_le_coe_iff.mpr h)]⟩
+
+private theorem ae_cor_exists_activation_with_badChain_tail_core_hgap (m B : ℝ) (hm : (0 : ℝ) < m)
+    (hB : (0 : ℝ) < B) (C₀ : ℝ) (J : ℕ) :
+    let K : ℕ := max (10 : ℕ) J
+    ∀ (_hK : (10 : ℕ) ≤ K) (U : ℝ) (Cf : ℝ) (cf : ℝ) (_hU : (0 : ℝ) < U),
+    let g : ℝ := (5 : ℝ) + (2 : ℝ) * U + (4 : ℝ) * B
+    ∀ (Cc : ℝ),
+    let A : ℝ := (2 : ℝ) / m * (B * (↑K : ℝ) + U + (3 : ℝ))
+    let C : ℝ := (10 : ℝ) + Cf + Cc + (100 : ℝ) * Cf / cf + (2 : ℝ) * B * (↑K : ℝ) + U + A + ((6 :
+        ℝ) * C₀ + (1 : ℝ)) + g
+    ∀
+      (_hCA : A ≤ (10 : ℝ) + Cf + Cc + (100 : ℝ) * Cf / cf + (2 : ℝ) * B * (↑K : ℝ) + U + A + ((6
+          : ℝ) * C₀ + (1 : ℝ)) + g) (L : ℝ) (h : ℝ) (R : ℕ),
+    let l : ℕ := ⌈L * h⌉₊
+    ∀ (_hR : C * (↑l : ℝ) ≤ (↑R : ℝ)) (_hl₀ : (0 : ℝ) < (↑⌈L * h⌉₊ : ℝ))
+      (_hhl : h ≤ (↑⌈L * h⌉₊ : ℝ)),
+    let r : ℕ := K * l
+    B * (↑r : ℝ) + U * h + (3 : ℝ) * h ≤ m / (2 : ℝ) * (↑R : ℝ) := by
+  intro K hK U Cf cf hU g Cc A C hCA L h R l hR hl₀ hhl r
+  have H : B * K + U + 3 ≤ m / 2 * C := by
+    have H' := mul_le_mul_of_nonneg_left hCA (show 0 ≤ m / 2 by positivity)
+    have He : m / 2 * A = B * K + U + 3 := by dsimp only [A]; field_simp
+    rwa [He] at H'
+  push_cast [r]
+  nlinarith only [mul_le_mul_of_nonneg_left hhl hU.le,
+    mul_le_mul_of_nonneg_right H hl₀.le,
+    mul_le_mul_of_nonneg_left hR (show 0 ≤ m / 2 by positivity), hhl]
+
+/-- The proof of `ae_cor_exists_activation_with_badChain_tail`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem ae_cor_exists_activation_with_badChain_tail_core (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (κ : ℝ) (hκ : 0 < κ) :
+    AeCorExistsActivationWithBadChainTailConclusion P μ κ := by
+  unfold AeCorExistsActivationWithBadChainTailConclusion
   obtain ⟨m, B, hm, hB, hnorm⟩ := corActivate_exists_chart_norm_bounds μ
   refine ⟨m / 8, by positivity, ?_⟩
   intro ε C₀ hε hεm hC₀ K₀ hK₀
@@ -444,17 +496,8 @@ theorem ae_cor_exists_activation_with_badChain_tail
     rw [he]
     exact EReal.coe_ne_bot _
   have hDp : ∃ d : ℝ, corArrivalMin k N (↑S) (↑T) G H c ω p = (d : EReal) := by
-    have hfin (I : Finset ℤ) (hI : I.Nonempty) (g : ℤ → ℝ) (lag : ℝ) :
-        ∃ d : ℝ, corArrival k N (↑I) g lag ω p = (d : EReal) := by
-      obtain ⟨i, _, he⟩ := exists_corArrival_eq_offer k N ω hI g lag p
-      have ht := corTime_lt_top hk (by omega : 0 + 2 ≤ N) ω
-        (cor_contact_inStrip_left (by omega) i) hp.1
-      refine ⟨g i + lag + (corTime k 0 N ω (corVtx k 0 i) p).toReal, ?_⟩
-      rw [EReal.coe_add, EReal.coe_ennreal_toReal ht.ne, he]
-    obtain ⟨d₁, hd₁⟩ := hfin S hST'.1 G 0
-    obtain ⟨d₂, hd₂⟩ := hfin T hST'.2 H c
-    exact ⟨min d₁ d₂, by rw [corArrivalMin, hd₁, hd₂,
-      Monotone.map_min (f := fun z : ℝ => (z : EReal)) (fun _ _ h => EReal.coe_le_coe_iff.mpr h)]⟩
+    exact ae_cor_exists_activation_with_badChain_tail_core_hDp μ κ K₀ J K' k N hk hN S T G H f hST
+      L h R hST' ω c p hp
   obtain ⟨d, hd⟩ := hDp
   obtain ⟨x, hxbox, hxp, hxGood, y, α, β, δ, htail, hz⟩ :=
     corActivate_exists_good_chord hk hl (by omega : l ≤ R) γ hγ hγin hp.1 hfar hbad
@@ -483,7 +526,7 @@ theorem ae_cor_exists_activation_with_badChain_tail
   let r := K * l
   let s := K' * l
   let Fill := corFillEdges k N x r
-  let Tube := {v : Vertex 1 | v - (x + e) ∈ corTube k z.1 h}
+  let Tube := {v : Vertex 1 | v - (x + e) ∈ corTube k z.val h}
   have h₃r : 3 * l ≤ r := Nat.mul_le_mul_right l (by omega)
   have hTubeFill v (hv : v ∈ Tube) := hTube v hv
   have hA : corInternalEdges Tube ⊆ Fill :=
@@ -505,22 +548,22 @@ theorem ae_cor_exists_activation_with_badChain_tail
     corActivate_norm_separation hm hB.le (hnorm k hk)
       (show 3 ≤ K by omega) hsepK hl hhl
       (hTubeFill a ha).2 (hTubeFill b hb).2 (hTubeFill v hv).2 hw
-  obtain ⟨h₀z, hzEnd⟩ := corActivate_tube_zero_right (k := k) (z := z.1) hh₀.le
-  have hxe : x + e ∈ Tube := by change x + e - (x + e) ∈ corTube k z.1 h; rwa [sub_self]
-  have hyShift : z.1 + (x + e) = y + e := by change y - x + (x + e) = _; abel
+  obtain ⟨h₀z, hzEnd⟩ := corActivate_tube_zero_right (k := k) (z := z.val) hh₀.le
+  have hxe : x + e ∈ Tube := by change x + e - (x + e) ∈ corTube k z.val h; rwa [sub_self]
+  have hyShift : z.val + (x + e) = y + e := by change y - x + (x + e) = _; abel
   have hye : y + e ∈ Tube := by
     rw [← hyShift]
-    change z.1 + (x + e) - (x + e) ∈ corTube k z.1 h
+    change z.val + (x + e) - (x + e) ∈ corTube k z.val h
     rwa [add_sub_cancel_right]
   have hFastNew : ENNReal.ofReal (Real.exp (-(11 / 10 * (b * h)))) ≤
-      P (corCheapPath (corInternalEdges Tube) (x + e) (y + e) (μ.1 (point (y - x)) - save + h)) :=
+      P (corCheapPath (corInternalEdges Tube) (x + e) (y + e) (μ.val (point (y - x)) - save + h)) :=
       by
     rw [← hyShift, show -(11 / 10 * (b * h)) = -(11 / 10 * b * h) by ring]
     exact hFast.trans (corActivate_measure_fast_translate hP _ _ h₀z _)
   let Q := corCheapPair μ Fill Tube (save - M₀ * h)
   have hQ : P Q ≤ ENNReal.ofReal (Real.exp (-(17 / 10 * (b * h)))) := by
     rw [show -(17 / 10 * (b * h)) = -(17 / 10 * b * h) by ring]
-    exact (corActivate_measure_pair_translate hP μ (x + e) z.1 k h _ Fill).trans hPair
+    exact (corActivate_measure_pair_translate hP μ (x + e) z.val k h _ Fill).trans hPair
   have hUpper : (99 / 100 : ℝ≥0∞) ≤ P {ξ | corFineUpper μ k N x r (U * h) ξ} := by
     have hm := (hgood k N hk L h hL hfillSize hNell x hxs)
     let E := {ξ | corFineUpper μ k N x r (U * h) ξ}
@@ -562,15 +605,9 @@ theorem ae_cor_exists_activation_with_badChain_tail
   have htime : 6 * C₀ * R + C * l ≤ C * R := by
     nlinarith only [hR, mul_le_mul_of_nonneg_right hCt (Nat.cast_nonneg (α := ℝ) R)]
   have hgap : B * (r : ℝ) + U * h + 3 * h ≤ m / 2 * R := by
-    have H : B * K + U + 3 ≤ m / 2 * C := by
-      have H' := mul_le_mul_of_nonneg_left hCA (show 0 ≤ m / 2 by positivity)
-      have He : m / 2 * A = B * K + U + 3 := by dsimp only [A]; field_simp
-      rwa [He] at H'
-    push_cast [r]
-    nlinarith only [mul_le_mul_of_nonneg_left hhl hU.le,
-      mul_le_mul_of_nonneg_right H hl₀.le,
-      mul_le_mul_of_nonneg_left hR (show 0 ≤ m / 2 by positivity), hhl]
-  have hshiftCost : μ.1 (point e) ≤ 2 * B * h :=
+    exact ae_cor_exists_activation_with_badChain_tail_core_hgap m B hm hB C₀ J hK U Cf cf hU Cc
+      hCA L h R hR hl₀ hhl
+  have hshiftCost : μ.val (point e) ≤ 2 * B * h :=
     cor_activate_shift_radius_cost hB.le hh₂
       (by rw [corActivate_radius_horizontal]; exact_mod_cast hshift) (hnorm k hk e).2
   have hxb : x ∈ corBox k x r := by simp [corBox, corRadius, corColumn]
@@ -594,5 +631,52 @@ theorem ae_cor_exists_activation_with_badChain_tail
     hout hxGood.1 hxGood.2.1 hUnew hlower hno hp hreg hd hopt hexitBot
     α β δ hα hβ hδ (by rwa [htail]) (hfast.mono (hA.trans inter_subset_left))
     hfc (by dsimp only [saving]; ring)
+
+theorem ae_cor_exists_activation_with_badChain_tail
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
+        [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (κ : ℝ) (hκ : 0 < κ) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
+    ∀ K₀ : ℕ, 2 ≤ K₀ →
+    ∃ (K K' : ℕ) (U aMax C D M Cb cb Db : ℝ),
+      10 ≤ K ∧ K < K' ∧ 0 < U ∧ 0 < aMax ∧ 2 ≤ C ∧ 1 ≤ D ∧ 1 ≤ M ∧ 2 ≤ Cb ∧ 0 < cb ∧ 1 ≤ Db ∧
+      (∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
+          corOrderedOffers S T G H (corVertical μ k - κ) →
+          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
+          ∀ (b L h : ℝ) (R : ℕ), 0 < b → b ≤ 1 → 2 ≤ L → C * (L / b) ^ D ≤ h →
+            let ℓ := ⌈L * h⌉₊
+            C * ℓ ≤ (R : ℝ) →
+            (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
+              ∃ a ∈ Ioo 0 aMax,
+                corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
+                ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
+                  corRate P μ k z t ≤ corRate P μ k z s +
+                    ((b / (100 * M) * (t - s) : ℝ) : EReal)) →
+            ∀ᵐ ω ∂P, ∀ (c : ℝ) (p : Vertex 1),
+              corContact k N S T G H f h c ω p →
+              corRegularAbove μ k N ε C₀ K₀ ω p R →
+              4 * (R : ℤ) ≤ N - corColumn k p →
+              ¬corBadChain P μ k N p R (K * ℓ) (K' * ℓ) h (U * h) ω →
+              ∃ x ∈ corBox k p (2 * R), ∃ saving : ℝ, 0 < saving ∧
+                ENNReal.ofReal (Real.exp (-((6 / 5 : ℝ) * b * h))) ≤
+                  P {ξ | corActivated k N S T G H f h c saving (C * ℓ) (C * h) (C * R) p ω
+                    (corRefill (corFillEdges k N x (K * ℓ)) ω ξ)}) ∧
+      (∀ (k N : ℤ), |k| ≤ 1 → ∀ (L h : ℝ), 2 ≤ L → Cb * L ^ Db ≤ h →
+        let ℓ := ⌈L * h⌉₊
+        10 * (ℓ : ℤ) ≤ N → ∀ (p : Vertex 1) (R : ℕ), 100 * ℓ ≤ R →
+          let A : Set (Config 1) :=
+            {ω | corBadChain P μ k N p R (K * ℓ) (K' * ℓ) h (U * h) ω}
+          MeasurableSet A ∧
+          (∀ ω ξ : Config 1, (∀ e ∈ corInternalEdges (corBox k p ((K' + 2) * R)),
+              ω e = ξ e) → (ω ∈ A ↔ ξ ∈ A)) ∧
+          P A ≤ ENNReal.ofReal (Cb * Real.exp (-(cb * R / L ^ Db)))) :=
+  ae_cor_exists_activation_with_badChain_tail_core F hexp hzero hgap P hP μ hμ κ hκ
 
 end FPPLattice

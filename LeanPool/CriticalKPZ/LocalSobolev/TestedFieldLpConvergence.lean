@@ -91,16 +91,13 @@ private theorem kpzRegularized_pairing_eLpNorm_eq_of_process
     (X : ℝ → (Plane →ᵇ ℝ) → TestFn → Ω → ℝ)
     (hXmeas : ∀ u (h₀ : Plane →ᵇ ℝ) (φ : TestFn), 0 ≤ u → u < T →
       Measurable[shfSigma Z] (X u h₀ φ))
-    (hXLp : ∀ u (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (p : ℝ≥0∞),
-      0 ≤ u → u < T → 1 ≤ p → p ≠ ⊤ →
-        Tendsto (fun δ => eLpNorm
-          (fun ω => (∫ x, φ x * kpzRegularizedReversed P Z u T δ h₀ x ω) -
+    (hXLp : ∀ u (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (p : ℝ≥0∞), 0 ≤ u → u < T → 1 ≤ p → p ≠ ⊤ →
+        Tendsto (fun δ => eLpNorm (fun ω => (∫ x, φ x * kpzRegularizedReversed P Z u T δ h₀ x ω) -
             X u h₀ φ ω) p P)
           (nhdsWithin 0 (Set.Ioi 0)) (𝓝 0))
     {t δ : ℝ} (ht : 0 < t) (htT : t < T) (hδ : 0 < δ) (hδt : δ < t)
     (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (p : ℝ≥0∞) (hp : 1 ≤ p) (hpTop : p ≠ ⊤) :
-    eLpNorm (fun ω => (∫ x, φ x * kpzRegularized P Z t δ h₀ x ω) -
-      H t h₀ ω φ) p P =
+    eLpNorm (fun ω => (∫ x, φ x * kpzRegularized P Z t δ h₀ x ω) - H t h₀ ω φ) p P =
     eLpNorm (fun ω => (∫ x, φ x * kpzRegularizedReversed P Z (T - t) T δ h₀ x ω) -
       X (T - t) h₀ φ ω) p P := by
   let u : ℝ := T - t
@@ -144,8 +141,7 @@ private theorem kpzRegularized_pairing_eLpNorm_eq_of_process
     exact (hg.mono hSigma le_rfl).aemeasurable.congr hgeq
   have hfwdAEMeas (η : ℝ) : AEMeasurable (fwd η) P := by
     by_cases hη : 0 < η ∧ η < t
-    · exact (hfwdRep η hη.1 hη.2).congr
-        (Filter.Eventually.of_forall fun ω => by simp [fwd, hη])
+    · exact (hfwdRep η hη.1 hη.2).congr (Filter.Eventually.of_forall fun ω => by simp [fwd, hη])
     · have hzero : fwd η = fun _ : Ω => (0 : ℝ) := by
         funext ω
         simp [fwd, hη]
@@ -153,15 +149,13 @@ private theorem kpzRegularized_pairing_eLpNorm_eq_of_process
       exact measurable_const.aemeasurable
   have hrevAEMeas (η : ℝ) : AEMeasurable (rev η) P := by
     by_cases hη : 0 < η ∧ η < t
-    · exact (hrevRep η hη.1 hη.2).congr
-        (Filter.Eventually.of_forall fun ω => by simp [rev, hη])
+    · exact (hrevRep η hη.1 hη.2).congr (Filter.Eventually.of_forall fun ω => by simp [rev, hη])
     · have hzero : rev η = fun _ : Ω => (0 : ℝ) := by
         funext ω
         simp [rev, hη]
       rw [hzero]
       exact measurable_const.aemeasurable
-  have hHmeasFull (u : ℝ) (hu : 0 < u) (ψ : TestFn) :
-      AEMeasurable (fun ω => H u h₀ ω ψ) P :=
+  have hHmeasFull (u : ℝ) (hu : 0 < u) (ψ : TestFn) : AEMeasurable (fun ω => H u h₀ ω ψ) P :=
     ((hHmeas u hu h₀ ψ).mono hSigma le_rfl).aemeasurable
   have hXmeasFull (v : ℝ) (hv : 0 ≤ v) (hvT : v < T) (ψ : TestFn) :
       AEMeasurable (fun ω => X v h₀ ψ ω) P :=
@@ -183,8 +177,7 @@ private theorem kpzRegularized_pairing_eLpNorm_eq_of_process
   have hrevRawMeasure : TendstoInMeasure P
       (fun η ω => ∫ x, φ x * kpzRegularizedReversed P Z u T η h₀ x ω)
       (nhdsWithin 0 (Set.Ioi 0)) (fun ω => X u h₀ φ ω) :=
-    tendstoInMeasure_of_tendsto_eLpNorm
-      (lt_of_lt_of_le zero_lt_one hp).ne'
+    tendstoInMeasure_of_tendsto_eLpNorm (lt_of_lt_of_le zero_lt_one hp).ne'
       (hXLp u h₀ φ p hu huT hp hpTop)
   have hrevTMeasure : TendstoInMeasure P rev (nhdsWithin 0 (Set.Ioi 0))
       (fun ω => X u h₀ φ ω) := by
@@ -200,11 +193,9 @@ private theorem kpzRegularized_pairing_eLpNorm_eq_of_process
       (fun η ω => rev η ω - X u h₀ φ ω) (nhdsWithin 0 (Set.Ioi 0)) (fun _ => 0) := by
     rw [tendstoInMeasure_iff_norm] at hrevTMeasure ⊢
     simpa using hrevTMeasure
-  have hfirstFwd : AEMeasurable
-      (fun ω => ∫ x, φ x * kpzRegularized P Z t δ h₀ x ω) P :=
+  have hfirstFwd : AEMeasurable (fun ω => ∫ x, φ x * kpzRegularized P Z t δ h₀ x ω) P :=
     hfwdRep δ hδ hδt
-  have hfirstRev : AEMeasurable
-      (fun ω => ∫ x, φ x * kpzRegularizedReversed P Z u T δ h₀ x ω) P :=
+  have hfirstRev : AEMeasurable (fun ω => ∫ x, φ x * kpzRegularizedReversed P Z u T δ h₀ x ω) P :=
     hrevRep δ hδ hδt
   have hforwardPair := tendstoInDistribution_pair_of_tendstoInMeasure P
     (nhdsWithin 0 (Set.Ioi 0)) _ _ fwd hfirstFwd (hHmeasFull t ht φ) hfwdAEMeas hfwdDiffMeasure
@@ -215,8 +206,7 @@ private theorem kpzRegularized_pairing_eLpNorm_eq_of_process
     ∫ x, φ x * kpzRegularized P Z t (if i = 0 then δ else η) h₀ x ω
   let vR (η : ℝ) (ω : Ω) (i : Fin 2) : ℝ :=
     ∫ x, φ x * kpzRegularizedReversed P Z u T (if i = 0 then δ else η) h₀ x ω
-  let pairF (η : ℝ) (ω : Ω) : ℝ × ℝ :=
-    (∫ x, φ x * kpzRegularized P Z t δ h₀ x ω,
+  let pairF (η : ℝ) (ω : Ω) : ℝ × ℝ := (∫ x, φ x * kpzRegularized P Z t δ h₀ x ω,
       ∫ x, φ x * kpzRegularized P Z t η h₀ x ω)
   let pairR (η : ℝ) (ω : Ω) : ℝ × ℝ :=
     (∫ x, φ x * kpzRegularizedReversed P Z u T δ h₀ x ω,

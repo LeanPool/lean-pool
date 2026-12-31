@@ -405,7 +405,7 @@ theorem abs_spaced_gaussian_chamber_density_le {n : ℕ} {t : ℝ≥0}
       mul_le_mul (mul_le_mul_of_nonneg_right hrow hg) hprod (abs_nonneg _) (by positivity)
     _ = _ := by
       rw [one_mul]
-      simp only [u, mul_pow, ← pow_mul, ← Real.exp_nat_mul]
+      simp only [u, mul_pow, ← pow_mul, ← Real.exp_natCast_mul]
       rw [show (2 * (2 * n)) = 4 * n by omega]
       rw [show (∏ i : Fin n, gaussianPDFReal 0 t (y i)) *
           ((∏ i : Fin n, ∏ j ∈ Finset.Ioi i,

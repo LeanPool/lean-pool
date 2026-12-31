@@ -58,7 +58,7 @@ theorem exists_matrix_of_subspace {d : ℕ} (W : Submodule K (Fin d → K)) :
       simp [b, b0]
     have h3 : (fun α => (Matrix.of fun α j => b j α) α (σ (Sum.inl i))) = b (σ (Sum.inl i)) := rfl
     rw [h3, h2]
-    exact (bW i).2
+    exact (bW i).property
 
 /-- combinations `lam` with `∑ lam_α φ_α` vanishing to order `T` at `x0` -/
 def vanishSub {d : ℕ} (ω : Fin d → K) (P : Fin d → K[X]) (x0 : K) (T : ℕ) :

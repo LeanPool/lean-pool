@@ -467,12 +467,12 @@ same map, read at the two index orders; `connMap_connMap` is both inverse laws. 
 def connEquiv {F : JordanFrame J n} {i j k : Fin n} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     {c : J} (hc : IsConnector F i j c) :
     ↥(frameBlockRaw F j k) ≃ₗ[ℝ] ↥(frameBlockRaw F i k) where
-  toFun y := ⟨connMap c y, connMap_mem hij hjk hik hc y.2⟩
+  toFun y := ⟨connMap c y, connMap_mem hij hjk hik hc y.property⟩
   map_add' y z := Subtype.ext (by simp only [Submodule.coe_add, map_add])
   map_smul' r y := Subtype.ext (by simp only [SetLike.val_smul, map_smul, RingHom.id_apply])
-  invFun z := ⟨connMap c z, connMap_mem (Ne.symm hij) hik hjk hc.symm z.2⟩
-  left_inv y := Subtype.ext (connMap_connMap hij hjk hik hc y.2)
-  right_inv z := Subtype.ext (connMap_connMap (Ne.symm hij) hik hjk hc.symm z.2)
+  invFun z := ⟨connMap c z, connMap_mem (Ne.symm hij) hik hjk hc.symm z.property⟩
+  left_inv y := Subtype.ext (connMap_connMap hij hjk hik hc y.property)
+  right_inv z := Subtype.ext (connMap_connMap (Ne.symm hij) hik hjk hc.symm z.property)
 
 /-- **Connected blocks have the same dimension.** -/
 theorem finrank_frameBlockRaw_eq {F : JordanFrame J n} {i j k : Fin n}

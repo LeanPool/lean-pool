@@ -146,7 +146,7 @@ theorem mem_h1EnvBad {ν : Measure (RingSpace d β)} (hν : Good ν) {T c T' : �
       obtain ⟨a, b, ha, hb, hab, hac, hbc, hGa, hGb⟩ := exists_rat_approx hrc hT hcT hh hs.1 hss
         hs'.2 (by rw [abs_sub_comm, abs_of_nonneg (by linarith)] at hd; exact hd)
       refine mem_iUnion₂.2 ⟨(a, b), ⟨ha, hb, hab, hac, hbc⟩, ?_⟩
-      change r < ‖trajProc ν 0 0 a.1 - trajProc ν 0 0 b.1‖
+      change r < ‖trajProc ν 0 0 a.val - trajProc ν 0 0 b.val‖
       rw [← cycWalk_eq_trajProc hν, ← cycWalk_eq_trajProc hν, hGa, hGb]
       exact hlt
     rcases le_total s s' with h1 | h1

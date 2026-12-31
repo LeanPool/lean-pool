@@ -79,7 +79,7 @@ theorem tsum_exp_tail (c : ℝ) (hc : 0 < c) (m : ℕ) :
       Real.exp (-c * m) * Real.exp (-c) ^ k := by
     intro k
     have he : -(c * ((m : ℝ) + k)) = -c * m + k * (-c) := by ring
-    rw [Nat.cast_add, he, Real.exp_add, Real.exp_nat_mul]
+    rw [Nat.cast_add, he, Real.exp_add, Real.exp_natCast_mul]
   simp_rw [hfactor, ENNReal.ofReal_mul (Real.exp_nonneg _),
     ENNReal.ofReal_pow (Real.exp_nonneg _)]
   rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric,

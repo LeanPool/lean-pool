@@ -111,7 +111,7 @@ def supClosure (C : PointedCone ℝ X) : PointedCone ℝ X where
   zero_mem' := subset_supClosure C.zero_mem
   add_mem' hx hy := add_mem_supClosure_of_addClosed (fun _ hx _ hy => C.add_mem hx hy) hx hy
   smul_mem' c _ hx :=
-    smul_mem_supClosure_of_smulClosed (fun _ ha _ hx => C.smul_mem ha hx) c.2 hx
+    smul_mem_supClosure_of_smulClosed (fun _ ha _ hx => C.smul_mem ha hx) c.val_nonneg hx
 
 @[simp]
 theorem coe_supClosure (C : PointedCone ℝ X) :
@@ -123,7 +123,7 @@ def infClosure (C : PointedCone ℝ X) : PointedCone ℝ X where
   zero_mem' := subset_infClosure C.zero_mem
   add_mem' hx hy := add_mem_infClosure_of_addClosed (fun _ hx _ hy => C.add_mem hx hy) hx hy
   smul_mem' c _ hx :=
-    smul_mem_infClosure_of_smulClosed (fun _ ha _ hx => C.smul_mem ha hx) c.2 hx
+    smul_mem_infClosure_of_smulClosed (fun _ ha _ hx => C.smul_mem ha hx) c.val_nonneg hx
 
 @[simp]
 theorem coe_infClosure (C : PointedCone ℝ X) :
@@ -226,7 +226,7 @@ convex cone. -/
 instance : CoeHead (VectorSublattice X) (PointedCone ℝ X) where
   coe Y :=
     { toAddSubmonoid := Y.toSubmodule.toAddSubmonoid
-      smul_mem' := fun c _ hx => Y.toSubmodule.smul_mem c.1 hx }
+      smul_mem' := fun c _ hx => Y.toSubmodule.smul_mem c.val hx }
 
 theorem coe_toPointedCone (Y : VectorSublattice X) :
     ((Y : PointedCone ℝ X) : Set X) = (Y : Set X) := rfl
@@ -245,16 +245,16 @@ noncomputable instance instLatticeSubtype : Lattice ↥Y.toSubmodule :=
 instance instIsOrderedAddMonoidSubtype :
     IsOrderedAddMonoid ↥Y.toSubmodule where
   add_le_add_left := by
-    intro a b (h : a.1 ≤ b.1) c; exact add_le_add_left h c.1
+    intro a b (h : a.val ≤ b.val) c; exact add_le_add_left h c.val
   add_le_add_right := by
-    intro a b (h : a.1 ≤ b.1) c; exact add_le_add_right h c.1
+    intro a b (h : a.val ≤ b.val) c; exact add_le_add_right h c.val
 
 /-- Scalar multiplication by non-negative reals is monotone on the subtype of
 a vector sublattice. -/
 instance instPosSMulMonoSubtype : PosSMulMono ℝ ↥Y.toSubmodule where
   smul_le_smul_of_nonneg_left := by
     intro a ha b₁ b₂ h
-    change (a • b₁).1 ≤ (a • b₂).1
+    change (a • b₁).val ≤ (a • b₂).val
     exact smul_le_smul_of_nonneg_left h ha
 
 /-- The subtype of a vector sublattice is itself a vector lattice. -/
@@ -700,7 +700,7 @@ theorem generated_eq_iUnion_combinations (s : Set X) :
       rwa [generated_range_eq_combinations ((Subtype.val : s → X) ∘ x)]
     exact VectorSublattice.generated_le (Y := VectorSublattice.generated s) (fun y hy => by
       obtain ⟨i, rfl⟩ := hy
-      exact VectorSublattice.subset_generated s (x i).2) hxgen
+      exact VectorSublattice.subset_generated s (x i).property) hxgen
 
 end Combinations
 
@@ -723,9 +723,9 @@ instance instNormedVectorLatticeSubtype :
     NormedVectorLattice ↥Y.toSubmodule where
   solid := by
     intro x y h
-    change ‖x.1‖ ≤ ‖y.1‖
+    change ‖x.val‖ ≤ ‖y.val‖
     exact HasSolidNorm.solid h
-  norm_smul a x := norm_smul a x.1
+  norm_smul a x := norm_smul a x.val
 
 /-- The closure of a vector sublattice in a normed vector lattice is again a
 vector sublattice. -/
@@ -817,7 +817,7 @@ private lemma supClosure_subset_closure_supClosure {s D : Set X}
       rfl
   have h_eq : t.attach.sup' ht_attach (Subtype.val : {a // a ∈ t} → X) = t.sup' ht id := by
     refine le_antisymm ?_ ?_
-    · exact Finset.sup'_le _ _ fun y _ => Finset.le_sup' (f := id) y.2
+    · exact Finset.sup'_le _ _ fun y _ => Finset.le_sup' (f := id) y.property
     · refine Finset.sup'_le _ _ fun a ha => ?_
       exact Finset.le_sup' (f := Subtype.val) (Finset.mem_attach t ⟨a, ha⟩)
   have h_tendsto : Filter.Tendsto xn Filter.atTop
@@ -851,7 +851,7 @@ private lemma infClosure_subset_closure_infClosure {s D : Set X}
     refine le_antisymm ?_ ?_
     · refine Finset.le_inf' _ _ fun a ha => ?_
       exact Finset.inf'_le (f := Subtype.val) (Finset.mem_attach t ⟨a, ha⟩)
-    · exact Finset.le_inf' _ _ fun y _ => Finset.inf'_le (f := id) y.2
+    · exact Finset.le_inf' _ _ fun y _ => Finset.inf'_le (f := id) y.property
   have h_tendsto : Filter.Tendsto xn Filter.atTop
       (nhds (t.attach.inf' ht_attach (Subtype.val : {a // a ∈ t} → X))) :=
     Filter.Tendsto.finset_inf'_nhds_apply ht_attach (fun y _ => hf_tendsto y)

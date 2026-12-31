@@ -40,7 +40,7 @@ theorem coordinateWedgeSum_apply {p q : ℕ}
       ∑ σ : Equiv.Perm (Fin p ⊕ Fin q),
         ((Equiv.Perm.sign σ : ℤ) : ℝ) * (A (v ∘ σ ∘ Sum.inl) * B (v ∘ σ ∘ Sum.inr)) := by
   unfold coordinateWedgeSum
-  rw [ContinuousAlternatingMap.smul_apply, smul_eq_mul]
+  rw [smul_apply, smul_eq_mul]
   congr 1
   simp only [ContinuousMultilinearMap.alternatization, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
     ContinuousAlternatingMap.coe_mk, _root_.sum_apply,

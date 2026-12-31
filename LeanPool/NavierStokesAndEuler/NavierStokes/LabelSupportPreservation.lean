@@ -382,7 +382,7 @@ theorem modeBlock_inputSupport {U : Set D} {K : ℕ → Set D}
     intro x hx hn
     simp only [hg n x hx hn, Pi.zero_apply]
   · intro n i m hm x hx hn
-    simp only [Pi.zero_apply, realCoefficients_apply, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+    simp only [Pi.zero_apply, realCoefficients_apply, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
         map_zero, add_zero, mul_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
@@ -425,7 +425,7 @@ theorem real_supported_sum {ι : Type} {U K : Set D} (L : Finset ι)
   | empty =>
       intro j hj x hx hn
       simp only [Finset.sum_empty, realCoefficients_apply, AddMonoidAlgebra.coeff_zero,
-          Finsupp.coe_zero, Pi.zero_apply, map_zero, add_zero, mul_zero]
+          FunLike.coe_zero, Pi.zero_apply, map_zero, add_zero, mul_zero]
   | @insert l L hl ih =>
       rw [Finset.sum_insert hl, realCoefficients_add]
       exact (hf l (Finset.mem_insert_self _ _)).add
@@ -447,7 +447,7 @@ theorem inputSupport_sumBlock {ι : Type} {U : Set D} {K : ℕ → Set D}
   · intro n i
     exact real_supported_sum L (fun l => gaussians l n i) (fun l hl => (hs l hl).gaussian n i)
   · intro n i m hm x hx hn
-    simp only [Pi.zero_apply, realCoefficients_apply, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+    simp only [Pi.zero_apply, realCoefficients_apply, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
         map_zero, add_zero, mul_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in

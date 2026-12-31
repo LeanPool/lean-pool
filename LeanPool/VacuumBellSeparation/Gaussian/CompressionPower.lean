@@ -93,7 +93,7 @@ theorem compression_rpow_of_commute (ι : E →ₗᵢ[ℂ] F) {A : F →L[ℂ] F
   have hi := (StarAlgebra.elemental ℂ A).subtype.map_cfc
     (fun x : ℝ => x ^ p) X
     (hf := (Real.continuous_rpow_const hp.le).continuousOn)
-    (hφ := continuous_subtype_val)
+    (hφ := continuous_subtypeVal)
     (ha := hX) (hφa := hA.isSelfAdjoint)
   have hφ : Continuous φ := by
     change Continuous (fun X : StarAlgebra.elemental ℂ A =>

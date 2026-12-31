@@ -86,7 +86,7 @@ theorem scalar_mode_variation_of_shift_integral {«λ» t : ℝ} (ht : 0 ≤ t)
   intro s hs
   let f : ℝ → ℝ := fun u ↦ «λ» * (z u + b u)
   have hf : ContinuousOn f (Icc 0 t) := continuous_const.continuousOn.mul (hz.add hb)
-  let fext : ℝ → ℝ := fun u ↦ f (projIcc 0 t ht u).1
+  let fext : ℝ → ℝ := fun u ↦ f (projIcc 0 t ht u).val
   have hc : Continuous fext :=
     (continuousOn_iff_continuous_domRestrict.mp hf).comp continuous_projIcc
   have hext {u : ℝ} (hu : u ∈ Icc (0 : ℝ) t) : fext u = f u := by

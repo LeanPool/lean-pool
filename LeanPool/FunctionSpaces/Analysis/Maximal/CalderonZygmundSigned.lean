@@ -106,18 +106,18 @@ variable {G : V → ℝ≥0∞} {t : ℝ≥0∞}
 at height `t` the mean `⨍_Q f`, and `0` outside the exceptional set `Ω`. -/
 noncomputable def czAverageC (G : V → ℝ≥0∞) (t : ℝ≥0∞) (f : V → E) (x : V) : E :=
   ∑' km : czMaximal G t,
-    (zcell km.1.1 km.1.2).indicator (fun _ => ⨍ z in zcell km.1.1 km.1.2, f z) x
+    (zcell km.val.1 km.val.2).indicator (fun _ => ⨍ z in zcell km.val.1 km.val.2, f z) x
 
 /-- At every point the series defining the signed averages converges, since at most one of its
 terms is nonzero. -/
 theorem hasSum_czAverageC (f : V → E) (x : V) :
     HasSum (fun km : czMaximal G t =>
-      (zcell km.1.1 km.1.2).indicator (fun _ => ⨍ z in zcell km.1.1 km.1.2, f z) x)
+      (zcell km.val.1 km.val.2).indicator (fun _ => ⨍ z in zcell km.val.1 km.val.2, f z) x)
       (czAverageC G t f x) := by
   refine (summable_of_hasFiniteSupport ((subsingleton_czMaximal_mem_zcell x).finite.subset
     fun km hkm => ?_)).hasSum
   by_contra hx
-  exact hkm (Set.indicator_of_notMem (show x ∉ zcell km.1.1 km.1.2 from hx) _)
+  exact hkm (Set.indicator_of_notMem (show x ∉ zcell km.val.1 km.val.2 from hx) _)
 
 /-- On a maximal big cube `Q`, the signed average of `f` is `⨍_Q f`. -/
 theorem czAverageC_eq_of_mem {k : ℤ} {m : Fin (finrank ℝ V) → ℤ} (hkm : (k, m) ∈ czMaximal G t)
@@ -132,7 +132,7 @@ theorem czAverageC_eq_of_mem {k : ℤ} {m : Fin (finrank ℝ V) → ℤ} (hkm : 
 theorem czAverageC_eq_zero_of_notMem (f : V → E) {x : V} (hx : x ∉ czSet G t) :
     czAverageC G t f x = 0 :=
   (tsum_congr fun km =>
-    Set.indicator_of_notMem (fun hx' => hx (zcell_subset_czSet km.2 hx')) _).trans tsum_zero
+    Set.indicator_of_notMem (fun hx' => hx (zcell_subset_czSet km.property hx')) _).trans tsum_zero
 
 /-- The signed averages are strongly measurable: they are the pointwise limit of the finite
 partial sums, which are finite sums of constants times indicators of cubes. -/
@@ -249,21 +249,21 @@ theorem czBadC_eq_of_mem {k : ℤ} {m : Fin (finrank ℝ V) → ℤ} (hkm : (k, 
 /-- **The bad part is the sum of the bad pieces** on the maximal big cubes, at every point; at
 most one piece is nonzero there. -/
 theorem hasSum_czBadPart (f : V → E) (x : V) :
-    HasSum (fun km : czMaximal G t => czBadPart f km.1 x) (czBadC G t f x) := by
+    HasSum (fun km : czMaximal G t => czBadPart f km.val x) (czBadC G t f x) := by
   by_cases hx : x ∈ czSet G t
   · obtain ⟨km, hkm, hxkm⟩ := Set.mem_iUnion₂.1 hx
-    have h1 := hasSum_single (f := fun km : czMaximal G t => czBadPart f km.1 x)
+    have h1 := hasSum_single (f := fun km : czMaximal G t => czBadPart f km.val x)
       (⟨km, hkm⟩ : czMaximal G t) fun km' hne => czBadPart_of_notMem f fun hx' => hne
         (subsingleton_czMaximal_mem_zcell x hx' (show x ∈ zcell km.1 km.2 from hxkm))
     rw [czBadC_eq_of_mem hkm f hxkm, ← czBadPart_of_mem f hxkm]
     exact h1
   · rw [czBadC_eq_zero_of_notMem f hx]
     convert hasSum_zero with km
-    exact czBadPart_of_notMem f fun hx' => hx (zcell_subset_czSet km.2 hx')
+    exact czBadPart_of_notMem f fun hx' => hx (zcell_subset_czSet km.property hx')
 
 /-- The bad part as the series of the bad pieces, `czBadC f = ∑_Q czBadPart_Q f`. -/
 theorem czBadC_eq_tsum (f : V → E) (x : V) :
-    czBadC G t f x = ∑' km : czMaximal G t, czBadPart f km.1 x :=
+    czBadC G t f x = ∑' km : czMaximal G t, czBadPart f km.val x :=
   (hasSum_czBadPart f x).tsum_eq.symm
 
 /-- **The bad pieces have mean zero**: `∫ czBadPart_Q f = 0` for every function `f : V → E` and
@@ -302,8 +302,8 @@ theorem lintegral_enorm_czBadPart_le (f : V → E) (km : ℤ × (Fin (finrank �
 /-- **The total mass of the bad pieces**: `∑_Q ∫ ‖czBadPart_Q f‖ ≤ 2 ∫ ‖f‖`, the sum over the
 maximal big cubes `Q` of `G` at height `t`, for every `f : V → E`. -/
 theorem tsum_lintegral_enorm_czBadPart_le (f : V → E) :
-    ∑' km : czMaximal G t, ∫⁻ z, ‖czBadPart f km.1 z‖ₑ ≤ 2 * ∫⁻ z, ‖f z‖ₑ :=
-  tsum_le_mul_lintegral_of_le_setLIntegral 2 fun km => lintegral_enorm_czBadPart_le f km.1
+    ∑' km : czMaximal G t, ∫⁻ z, ‖czBadPart f km.val z‖ₑ ≤ 2 * ∫⁻ z, ‖f z‖ₑ :=
+  tsum_le_mul_lintegral_of_le_setLIntegral 2 fun km => lintegral_enorm_czBadPart_le f km.val
 
 /-- The bad part of an integrable function is integrable. -/
 theorem integrable_czBadC {f : V → E} (hf : Integrable f volume) :
@@ -375,8 +375,8 @@ strongly measurable `g_j`, `∑_Q ∫ ‖(‖czBadPart_Q g_j‖)_j‖_{ℓ_q} �
 sum over the maximal big cubes `Q` of any function at any height. -/
 theorem tsum_lintegral_lqNorm_czBadPart_le (hq : 1 ≤ q)
     (hg : ∀ j, AEStronglyMeasurable (g j) volume) :
-    ∑' km : czMaximal G t, ∫⁻ z, lqNorm q (fun j => ‖czBadPart (g j) km.1 z‖ₑ) ≤
+    ∑' km : czMaximal G t, ∫⁻ z, lqNorm q (fun j => ‖czBadPart (g j) km.val z‖ₑ) ≤
       2 * ∫⁻ z, lqNorm q (fun j => ‖g j z‖ₑ) :=
-  tsum_le_mul_lintegral_of_le_setLIntegral 2 fun km => lintegral_lqNorm_czBadPart_le hq hg km.1
+  tsum_le_mul_lintegral_of_le_setLIntegral 2 fun km => lintegral_lqNorm_czBadPart_le hq hg km.val
 
 end Rd

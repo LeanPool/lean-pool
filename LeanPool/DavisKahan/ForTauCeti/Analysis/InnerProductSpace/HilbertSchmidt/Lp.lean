@@ -169,12 +169,12 @@ noncomputable def ofLp (b : HilbertBasis ι 𝕜 F) (f : lp (fun _ : ι => E) 2)
         have hy := (summable_norm_columnSeries b f y).of_norm
         rw [← Summable.tsum_add hx hy]
         exact tsum_congr fun i => by
-          rw [map_add, lp.coeFn_add, Pi.add_apply, add_smul]
+          rw [map_add, FunLike.coe_add, Pi.add_apply, add_smul]
       map_smul' := fun c x => by
         have hx := (summable_norm_columnSeries b f x).of_norm
         rw [RingHom.id_apply, ← Summable.tsum_const_smul c hx]
         exact tsum_congr fun i => by
-          rw [map_smul, lp.coeFn_smul, Pi.smul_apply, smul_assoc] }
+          rw [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_assoc] }
     ‖f‖ (by
       intro x
       have hsum := summable_norm_columnSeries b f x

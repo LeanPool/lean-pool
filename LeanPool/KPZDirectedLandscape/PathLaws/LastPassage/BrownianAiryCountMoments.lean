@@ -71,7 +71,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_fredholm (N : ℕ)
     let X := Fin 1 × ℝ
     let μ : MeasureTheory.Measure X := MeasureTheory.Measure.count.prod MeasureTheory.volume
     let H (Y : Fin 1 → BrownianChamber N) := z ^
-      (Finset.univ.filter (fun i : Fin N => (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card
+      (Finset.univ.filter (fun i : Fin N => (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card
     let K (x y : X) := hermiteExtendedFiniteKernel N 0 x.2 y.2 *
       (if y.2 ∈ B then 1 - z else 0)
     MeasureTheory.Integrable H (brownianChamberEntranceHistoryLaw N t 1) ∧
@@ -101,7 +101,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_fredholm (N : ℕ)
     brownianChamberEntranceHistoryLaw_hermite_signed_fredholm_identity N 0 t ht hs 1 le_rfl q hq hb
   -- Multiplying the mask over particles gives the interval count power.
   have hH (Y : Fin 1 → BrownianChamber N) :
-      (∏ l : Fin 1, ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))) = H Y := by
+      (∏ l : Fin 1, ∏ i : Fin N, q l ((Y l).val i / Real.sqrt (t l : ℝ))) = H Y := by
     simp only [Fin.prod_univ_one, q, H]
     rw [← Finset.prod_filter]
     simp
@@ -129,11 +129,11 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_shifted_fredholm (N : �
       hermiteExtendedFiniteKernel N 0 (x i).2 (x j).2 *
         (if (x j).2 ∈ B then 1 else 0)).det
     MeasureTheory.Integrable (fun Y => z ^ (Finset.univ.filter (fun i : Fin N =>
-      (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card)
+      (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card)
         (brownianChamberEntranceHistoryLaw N t 1) ∧
     (∀ m, MeasureTheory.Integrable (D m) (MeasureTheory.Measure.pi fun _ => μ)) ∧
     (∫ Y, z ^ (Finset.univ.filter (fun i : Fin N =>
-      (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card ∂
+      (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card ∂
         brownianChamberEntranceHistoryLaw N t 1) =
       ∑' m : ℕ, (z - 1)^m / m.factorial *
         ∫ x : Fin m → X, D m x ∂(MeasureTheory.Measure.pi fun _ => μ) := by
@@ -215,11 +215,11 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_finite_fredholm (N : �
       hermiteExtendedFiniteKernel N 0 (x i).2 (x j).2 *
         (if (x j).2 ∈ B then 1 else 0)).det
     MeasureTheory.Integrable (fun Y => z ^ (Finset.univ.filter (fun i : Fin N =>
-      (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card)
+      (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card)
         (brownianChamberEntranceHistoryLaw N t 1) ∧
     (∀ m, MeasureTheory.Integrable (D m) (MeasureTheory.Measure.pi fun _ => μ)) ∧
     (∫ Y, z ^ (Finset.univ.filter (fun i : Fin N =>
-      (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card ∂
+      (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card ∂
         brownianChamberEntranceHistoryLaw N t 1) =
       ∑ m ∈ Finset.range (N + 1), (z - 1)^m / m.factorial *
         ∫ x : Fin m → X, D m x ∂(MeasureTheory.Measure.pi fun _ => μ) := by
@@ -289,7 +289,7 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_moments (N : ℕ)
     let μ : MeasureTheory.Measure X := MeasureTheory.Measure.count.prod MeasureTheory.volume
     let ν := brownianChamberEntranceHistoryLaw N t 1
     let C (Y : Fin 1 → BrownianChamber N) := (Finset.univ.filter (fun i : Fin N =>
-      (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B)).card
+      (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B)).card
     let D (m : ℕ) (x : Fin m → X) := (Matrix.of fun i j =>
       hermiteExtendedFiniteKernel N 0 (x i).2 (x j).2 *
         (if (x j).2 ∈ B then 1 else 0)).det
@@ -307,20 +307,20 @@ theorem brownianChamberEntranceHistoryLaw_interval_count_moments (N : ℕ)
   -- The count is a finite sum of measurable membership indicators.
   have hC : Measurable C := by
     have hi (i : Fin N) : MeasurableSet {Y : Fin 1 → BrownianChamber N |
-        (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B} := by
+        (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B} := by
       have hm : Measurable (fun Y : Fin 1 → BrownianChamber N =>
-          (Y 0).1 i / Real.sqrt (t 0 : ℝ)) :=
-        ((measurable_pi_apply i).comp (measurable_subtype_coe.comp
+          (Y 0).val i / Real.sqrt (t 0 : ℝ)) :=
+        ((measurable_pi_apply i).comp (measurable_subtypeVal.comp
           (measurable_pi_apply (0 : Fin 1)))).div_const _
       exact hB.preimage hm
-    have he : C = fun Y => ∑ i : Fin N, if (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
+    have he : C = fun Y => ∑ i : Fin N, if (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B then 1 else 0 := by
       funext Y
       simp only [C, Finset.card_filter]
     rw [he]
     exact Finset.measurable_sum _ (fun i _ => measurable_const.piecewise (hi i) measurable_const)
   have hCN (Y) : C Y ≤ N := by
     simpa [C] using (Finset.card_filter_le (s := Finset.univ)
-      (p := fun i : Fin N => (Y 0).1 i / Real.sqrt (t 0 : ℝ) ∈ B))
+      (p := fun i : Fin N => (Y 0).val i / Real.sqrt (t 0 : ℝ) ∈ B))
   let p (j : ℕ) := ν.real {Y | C Y = j}
   let a (j : ℕ) := (1 / (j.factorial : ℝ)) *
     ∫ x : Fin j → X, D j x ∂(MeasureTheory.Measure.pi fun _ => μ)
@@ -467,14 +467,14 @@ theorem brownianMelonLaw_interval_count_moments_normalized (N : ℕ)
   let : DecidablePred (fun v : ℝ => v ∈ B) := Classical.decPred _
   let E (w : Fin N → NonnegativePath) (l : Fin 1) (i : Fin N) :=
     w (Fin.rev i) (t l)
-  let V (Y : Fin 1 → BrownianChamber N) (l : Fin 1) := (Y l).1
+  let V (Y : Fin 1 → BrownianChamber N) (l : Fin 1) := (Y l).val
   let Q (v : Fin 1 → Fin N → ℝ) := (Finset.univ.filter (fun i : Fin N =>
     v 0 i / Real.sqrt (t 0 : ℝ) ∈ B)).card
   let R (Y : Fin 1 → BrownianChamber N) := Q (V Y)
   have hE : Measurable E := Measurable.of_eval fun _ => Measurable.of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply (Fin.rev i))
   have hV : Measurable V := Measurable.of_eval fun l =>
-    measurable_subtype_coe.comp (measurable_pi_apply l)
+    measurable_subtypeVal.comp (measurable_pi_apply l)
   -- The interval count is a finite sum of measurable indicators on the common carrier.
   have hQ : Measurable Q := by
     have hi (i : Fin N) : MeasurableSet {v : Fin 1 → Fin N → ℝ |

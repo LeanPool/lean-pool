@@ -306,10 +306,10 @@ open Classical in
 theorem card_node_eq {π : Proc N Φ C} (hH : π.Hyp) (l : ℕ) (g : Φ) (j : ℕ) :
     ((Proc.treeOf hH l g).node j (Proc.ptOf hH l g)).card = (ptsQ π l g j).card := by
   unfold Rectangles.Tree.node ptsQ
-  refine Finset.card_bij (fun q _ => q.1) ?_ ?_ ?_
+  refine Finset.card_bij (fun q _ => q.val) ?_ ?_ ?_
   · intro q hq
     rw [mem_filter] at hq ⊢
-    exact ⟨q.2, hq.2⟩
+    exact ⟨q.property, hq.2⟩
   · intro q1 _ q2 _ h
     exact Subtype.ext h
   · intro p hp

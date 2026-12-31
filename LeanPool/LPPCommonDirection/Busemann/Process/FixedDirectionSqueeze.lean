@@ -74,19 +74,19 @@ theorem right_ray_bounds_transfer
       else
         passageDifferenceOnTail ω x i v T hreachVT n ≤
           passageDifferenceOnTail ω x i w T hreachWT n := by
-    have hlevelZ : (latticeEndpoint (v n.1)).1 + (latticeEndpoint (v n.1)).2 =
-        (latticeEndpoint (w n.1)).1 + (latticeEndpoint (w n.1)).2 := by
-      change (((v n.1).1 : ℤ) + ((v n.1).2 : ℤ) =
-        ((w n.1).1 : ℤ) + ((w n.1).2 : ℤ))
-      exact_mod_cast hlevel n.1
-    have horderZ : (latticeEndpoint (v n.1)).1 ≤
-        (latticeEndpoint (w n.1)).1 := by
-      change ((v n.1).1 : ℤ) ≤ ((w n.1).1 : ℤ)
-      exact_mod_cast horderT n.1 n.2
+    have hlevelZ : (latticeEndpoint (v n.val)).1 + (latticeEndpoint (v n.val)).2 =
+        (latticeEndpoint (w n.val)).1 + (latticeEndpoint (w n.val)).2 := by
+      change (((v n.val).1 : ℤ) + ((v n.val).2 : ℤ) =
+        ((w n.val).1 : ℤ) + ((w n.val).2 : ℤ))
+      exact_mod_cast hlevel n.val
+    have horderZ : (latticeEndpoint (v n.val)).1 ≤
+        (latticeEndpoint (w n.val)).1 := by
+      change ((v n.val).1 : ℤ) ≤ ((w n.val).1 : ℤ)
+      exact_mod_cast horderT n.val n.property
     simpa only [passageDifferenceOnTail] using
       LPP.passage_difference_antidiagonal_order ω x i
-        (latticeEndpoint (v n.1)) (latticeEndpoint (w n.1))
-        (hreachVT n.1 n.2) (hreachWT n.1 n.2) hlevelZ horderZ
+        (latticeEndpoint (v n.val)) (latticeEndpoint (w n.val))
+        (hreachVT n.val n.property) (hreachWT n.val n.property) hlevelZ horderZ
   have hcutV := passageDifferenceOnTail_liminf_limsup_eq
     ω x i v N T hreachV hreachVT
   have hcutW := passageDifferenceOnTail_liminf_limsup_eq
@@ -146,19 +146,19 @@ theorem left_ray_bounds_transfer
       else
         passageDifferenceOnTail ω x i w T hreachWT n ≤
           passageDifferenceOnTail ω x i v T hreachVT n := by
-    have hlevelZ : (latticeEndpoint (w n.1)).1 + (latticeEndpoint (w n.1)).2 =
-        (latticeEndpoint (v n.1)).1 + (latticeEndpoint (v n.1)).2 := by
-      change (((w n.1).1 : ℤ) + ((w n.1).2 : ℤ) =
-        ((v n.1).1 : ℤ) + ((v n.1).2 : ℤ))
-      exact_mod_cast hlevel n.1
-    have horderZ : (latticeEndpoint (w n.1)).1 ≤
-        (latticeEndpoint (v n.1)).1 := by
-      change ((w n.1).1 : ℤ) ≤ ((v n.1).1 : ℤ)
-      exact_mod_cast horderT n.1 n.2
+    have hlevelZ : (latticeEndpoint (w n.val)).1 + (latticeEndpoint (w n.val)).2 =
+        (latticeEndpoint (v n.val)).1 + (latticeEndpoint (v n.val)).2 := by
+      change (((w n.val).1 : ℤ) + ((w n.val).2 : ℤ) =
+        ((v n.val).1 : ℤ) + ((v n.val).2 : ℤ))
+      exact_mod_cast hlevel n.val
+    have horderZ : (latticeEndpoint (w n.val)).1 ≤
+        (latticeEndpoint (v n.val)).1 := by
+      change ((w n.val).1 : ℤ) ≤ ((v n.val).1 : ℤ)
+      exact_mod_cast horderT n.val n.property
     simpa only [passageDifferenceOnTail] using
       LPP.passage_difference_antidiagonal_order ω x i
-        (latticeEndpoint (w n.1)) (latticeEndpoint (v n.1))
-        (hreachWT n.1 n.2) (hreachVT n.1 n.2) hlevelZ horderZ
+        (latticeEndpoint (w n.val)) (latticeEndpoint (v n.val))
+        (hreachWT n.val n.property) (hreachVT n.val n.property) hlevelZ horderZ
   have hcutV := passageDifferenceOnTail_liminf_limsup_eq
     ω x i v N T hreachV hreachVT
   have hcutW := passageDifferenceOnTail_liminf_limsup_eq

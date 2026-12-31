@@ -59,12 +59,12 @@ lemma tail_cost (L : Loop p) (c : ℕ → ℕ) (hc : ∀ n, c n ≤ c (n * p)) :
   have h : ∑ n ∈ Ioc 0 L.d, c n ≤ ∑ n ∈ Ioc 0 L.cut with (p : ℕ) ∣ n, c n := by
     refine (sum_le_sum (fun n (_ : n ∈ Ioc 0 L.d) => hc n)).trans ?_
     rw [← sum_image (g := fun n => n * (p : ℕ))
-      (fun _ _ _ _ e => mul_right_cancel₀ p.2.ne_zero e)]
+      (fun _ _ _ _ e => mul_right_cancel₀ p.property.ne_zero e)]
     refine sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => Nat.zero_le _)
     intro k hk
     obtain ⟨n,hn,rfl⟩ := mem_image.mp hk
     obtain ⟨npos,le⟩ := mem_Ioc.mp hn
-    exact mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.mul_pos npos p.2.pos, Nat.mul_le_mul_right _ le⟩,
+    exact mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.mul_pos npos p.property.pos, Nat.mul_le_mul_right _ le⟩,
       dvd_mul_left _ _⟩
   have he : ∑ n ∈ Ioc 0 L.d, c n + ∑ n ∈ Ioc L.d L.cut, c n = ∑ n ∈ Ioc 0 L.cut, c n := by
     rw [← sum_union (Ioc_disjoint_Ioc_of_le le_rfl),

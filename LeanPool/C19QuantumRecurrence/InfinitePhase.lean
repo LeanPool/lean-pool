@@ -25,33 +25,33 @@ abbrev Slice := Fin 2 → UnitAddCircle
 def fiber (x : UnitAddCircle) (y : Slice) : Torus := Fin.cons x y
 
 /-- The real part of the fundamental unit-circle character. -/
-def qcos (x : UnitAddCircle) : ℝ := (fourier 1 x).re
+def qcos (x : UnitAddCircle) : ℝ := (AddCircle.fourier 1 x).re
 /-- The imaginary part of the fundamental unit-circle character. -/
-def qsin (x : UnitAddCircle) : ℝ := (fourier 1 x).im
+def qsin (x : UnitAddCircle) : ℝ := (AddCircle.fourier 1 x).im
 
 theorem qcos_lift (t : ℝ) : qcos t = Real.cos (2 * Real.pi * t) := by
-  have he : fourier 1 (t : UnitAddCircle) =
+  have he : AddCircle.fourier 1 (t : UnitAddCircle) =
       Complex.exp (↑(2 * Real.pi * t) * I) := by
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     push_cast
     congr 1
     ring
   rw [qcos, he, Complex.exp_ofReal_mul_I_re]
 
 private theorem qsin_lift (t : ℝ) : qsin t = Real.sin (2 * Real.pi * t) := by
-  have he : fourier 1 (t : UnitAddCircle) =
+  have he : AddCircle.fourier 1 (t : UnitAddCircle) =
       Complex.exp (↑(2 * Real.pi * t) * I) := by
-    rw [fourier_coe_apply]
+    rw [AddCircle.fourier_coe_apply]
     push_cast
     congr 1
     ring
   rw [qsin, he, Complex.exp_ofReal_mul_I_im]
 
 private theorem continuous_qcos : Continuous qcos :=
-  Complex.continuous_re.comp (fourier 1).continuous
+  Complex.continuous_re.comp (AddCircle.fourier 1).continuous
 
 private theorem continuous_qsin : Continuous qsin :=
-  Complex.continuous_im.comp (fourier 1).continuous
+  Complex.continuous_im.comp (AddCircle.fourier 1).continuous
 
 /-- Coefficient of the first-axis cosine in the C19 stencil symbol. -/
 def sliceCoefficient (y : Slice) : ℝ := 1 + qcos (y 0) + qcos (y 1)

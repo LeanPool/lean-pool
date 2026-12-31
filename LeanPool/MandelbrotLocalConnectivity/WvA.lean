@@ -271,7 +271,7 @@ lemma root {c x : ℂ} {s s' : ℝ} (hc : c ∈ M) (hx : x ∈ fill c) (l : Ld (
     exact ((L1.mono hsub).div_const 2).cexp.congr fun v hv => ite_eq_right (hsub hv)
   · by_cases h : v ∈ G
     · simp only [ite_eq_left h]; rw [one_div]; exact Complex.cpow_nat_inv_pow _ two_ne_zero
-    · simp only [ite_eq_right h]; rw [← exp_nat_mul, ← L2 v h]; congr 1; push_cast; ring
+    · simp only [ite_eq_right h]; rw [← exp_natCast_mul, ← L2 v h]; congr 1; push_cast; ring
 
 /-- the preimage of a sector without the critical value consists of two sectors -/
 def PullSec : Prop :=

@@ -66,7 +66,7 @@ theorem matrixPullback_form_eq (A : Matrix (Fin d) (Fin d) ℤ)
     (matrixPullback A T).toQuadraticForm' = A.toQuadraticForm'.comp T.toLin' := by
   unfold matrixPullback Matrix.toQuadraticForm'
   rw [← Matrix.toLinearMap₂'_comp A T T,
-    LinearMap.BilinMap.toQuadraticMap_comp_same]
+    LinearMap.BilinMap.toQuadraticMap_comp_same, Matrix.toLin'_apply']
 
 theorem matrixPullback_value (A : Matrix (Fin d) (Fin d) ℤ)
     (T : Matrix (Fin d) (Fin e) ℤ) (x : Fin e → ℤ) :
@@ -124,7 +124,7 @@ theorem unimodularCheck_surjective {T : Matrix (Fin d) (Fin d) ℤ}
     Matrix.mulVec_surjective_iff_isUnit.mpr (unimodularCheck_isUnit h)
   intro y
   obtain ⟨x, hx⟩ := hm y
-  exact ⟨x, by simpa only [Matrix.toLin'_apply] using hx⟩
+  exact ⟨x, by simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply] using hx⟩
 
 theorem unimodularCheck_injective {T : Matrix (Fin d) (Fin d) ℤ}
     (h : unimodularCheck T = true) : Function.Injective T.toLin' := by
@@ -132,7 +132,7 @@ theorem unimodularCheck_injective {T : Matrix (Fin d) (Fin d) ℤ}
     Matrix.mulVec_injective_of_isUnit (unimodularCheck_isUnit h)
   intro x y hxy
   apply hm
-  simpa only [Matrix.toLin'_apply] using hxy
+  simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply] using hxy
 
 /-- Check the coordinate substitution and its invertibility over the integers. -/
 def matrixChangeOfBasisCheck (A B T : Matrix (Fin d) (Fin d) ℤ) : Bool :=

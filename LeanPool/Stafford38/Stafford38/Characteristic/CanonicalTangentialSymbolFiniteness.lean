@@ -36,7 +36,7 @@ abbrev NormalVar (n : ℕ) :=
   {v : PhaseVar (n + 1) // v ≠ Sum.inr (0 : Fin (n + 1))}
 /-- The phase variables remaining after removing the distinguished normal position and momentum. -/
 abbrev TangentialVar (n : ℕ) :=
-  {v : NormalVar n // v ≠ ⟨Sum.inl (0 : Fin (n + 1)), by simp⟩}
+  {v : NormalVar n // v ≠ ⟨Sum.inl (0 : Fin (n + 1)), Sum.inl_ne_inr⟩}
 
 /-- The polynomial ring in the tangential phase variables. -/
 abbrev tangentialCoeffRing (n : ℕ) :=
@@ -46,7 +46,7 @@ abbrev tangentialCoeffRing (n : ℕ) :=
 def tangentialVariableEquiv (n : ℕ) :
     Option (TangentialVar n) ≃ NormalVar n :=
   Equiv.optionSubtypeNe
-    (⟨Sum.inl (0 : Fin (n + 1)), by simp⟩ : NormalVar n)
+    (⟨Sum.inl (0 : Fin (n + 1)), Sum.inl_ne_inr⟩ : NormalVar n)
 
 /-- The normal coefficient ring expressed as polynomials in the distinguished position. -/
 def normalCoeffTangentialAlgEquiv (n : ℕ) :

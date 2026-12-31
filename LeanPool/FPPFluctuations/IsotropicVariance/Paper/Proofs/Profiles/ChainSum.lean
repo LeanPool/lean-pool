@@ -141,7 +141,7 @@ theorem lintegral_sum_selected_le {M : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P
     filter_upwards [hfin] with ω hω
     set k : Fin M → Fin m → ℤ := fun i => J ω i.succ with hk
     have hpath : ∀ i : Fin M, Infra.Arrays.pathPt 0 k (i : ℕ) = J ω i.castSucc :=
-      fun i => Responses.pathPt_rows (J ω) (hJ0 ω) (Nat.le_of_lt i.2)
+      fun i => Responses.pathPt_rows (J ω) (hJ0 ω) (Nat.le_of_lt i.isLt)
     have hsum : ∑ i : Fin M, z i ω (Infra.Arrays.pathPt 0 k i) (k i) =
         ∑ i : Fin M, (c i ω (J ω i.castSucc) (J ω i.succ)).toReal :=
       Finset.sum_congr rfl fun i _ => by rw [hpath i]

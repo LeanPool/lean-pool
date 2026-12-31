@@ -149,15 +149,11 @@ private theorem chainInsP_mul_left
     (M'.X ◁ tensorμ (symPow A M'.X (p + 1))
         (symPow A M.X (q + 1)) (symPow A M'.X (r + 1))
         (symPow A M.X (s + 1))) ≫
-      (M'.X ◁
-        ((symMul A M'.X (p + 1) (r + 1) ⊗ₘ
-          symMul A M.X (q + 1) (s + 1)) ≫
+      (M'.X ◁ ((symMul A M'.X (p + 1) (r + 1) ⊗ₘ symMul A M.X (q + 1) (s + 1)) ≫
         modTensorπ A (symPowMod A M'.X (p + 1 + r))
           (symPowMod A M.X (q + 1 + s)))) :=
     MonoidalCategory.whiskerLeft_comp M'.X _ _
-  have l3w2 : M'.X ◁
-      ((symMul A M'.X (p + 1) (r + 1) ⊗ₘ
-        symMul A M.X (q + 1) (s + 1)) ≫
+  have l3w2 : M'.X ◁ ((symMul A M'.X (p + 1) (r + 1) ⊗ₘ symMul A M.X (q + 1) (s + 1)) ≫
         modTensorπ A (symPowMod A M'.X (p + 1 + r))
           (symPowMod A M.X (q + 1 + s))) =
     (M'.X ◁ (symMul A M'.X (p + 1) (r + 1) ⊗ₘ
@@ -202,9 +198,7 @@ private theorem chainInsP_mul_left
           symPow A M.X (q + 1 + s + 1)) ≫
         modTensorπ A (symPowMod A M'.X (p + 1 + r + 1))
           (symPowMod A M.X (q + 1 + s))) :=
-    congrArg (fun t :
-        M'.X ⊗ (symPow A M'.X (p + 1 + r + 1) ⊗
-            symPow A M.X (q + 1 + s + 1)) ⟶
+    congrArg (fun t : M'.X ⊗ (symPow A M'.X (p + 1 + r + 1) ⊗ symPow A M.X (q + 1 + s + 1)) ⟶
           chainStage2 A M M' (p + 1 + r + 1) (q + 1 + s) =>
       (M'.X ◁ tensorμ (symPow A M'.X (p + 1))
           (symPow A M.X (q + 1)) (symPow A M'.X (r + 1))
@@ -297,40 +291,29 @@ private theorem chainInsP_mul_rightCover
     (p q r s : ℕ)
     (hp₀ : p + 1 + 1 + r = p + 1 + r + 1)
     (hq₀ : q + 1 + s = q + 1 + s) :
-    (M'.X ◁
-      (modTensorπ A (symPowMod A M'.X p) (symPowMod A M.X q) ⊗ₘ
-        modTensorπ A (symPowMod A M'.X r)
-          (symPowMod A M.X s))) ≫
-      ((α_ M'.X (chainStage2 A M M' p q)
-        (chainStage2 A M M' r s)).inv ≫
+    (M'.X ◁ (modTensorπ A (symPowMod A M'.X p) (symPowMod A M.X q) ⊗ₘ
+        modTensorπ A (symPowMod A M'.X r) (symPowMod A M.X s))) ≫
+      ((α_ M'.X (chainStage2 A M M' p q) (chainStage2 A M M' r s)).inv ≫
       (chainInsP A M M' p q ▷ chainStage2 A M M' r s) ≫
       chainMul2 A M M' (p + 1) q r s ≫
       chainStage2Cast A M M' hp₀ hq₀) =
     (α_ M'.X (symPow A M'.X (p + 1) ⊗ symPow A M.X (q + 1))
         (symPow A M'.X (r + 1) ⊗ symPow A M.X (s + 1))).inv ≫
-      (((α_ M'.X (symPow A M'.X (p + 1))
-          (symPow A M.X (q + 1))).inv ≫
+      (((α_ M'.X (symPow A M'.X (p + 1)) (symPow A M.X (q + 1))).inv ≫
         (symInsL A M'.X p ▷ symPow A M.X (q + 1))) ⊗ₘ
         𝟙 (symPow A M'.X (r + 1) ⊗ symPow A M.X (s + 1))) ≫
       tensorμ (symPow A M'.X (p + 1 + 1)) (symPow A M.X (q + 1))
         (symPow A M'.X (r + 1)) (symPow A M.X (s + 1)) ≫
-      (symMul A M'.X (p + 1 + 1) (r + 1) ⊗ₘ
-        symMul A M.X (q + 1) (s + 1)) ≫
-      modTensorπ A (symPowMod A M'.X (p + 1 + 1 + r))
-        (symPowMod A M.X (q + 1 + s)) ≫
+      (symMul A M'.X (p + 1 + 1) (r + 1) ⊗ₘ symMul A M.X (q + 1) (s + 1)) ≫
+      modTensorπ A (symPowMod A M'.X (p + 1 + 1 + r)) (symPowMod A M.X (q + 1 + s)) ≫
       chainStage2Cast A M M' hp₀ hq₀ := by
-  have hα1 : (M'.X ◁
-      (modTensorπ A (symPowMod A M'.X p) (symPowMod A M.X q) ⊗ₘ
-        modTensorπ A (symPowMod A M'.X r)
-          (symPowMod A M.X s))) ≫
-      (α_ M'.X (chainStage2 A M M' p q)
-        (chainStage2 A M M' r s)).inv =
+  have hα1 : (M'.X ◁ (modTensorπ A (symPowMod A M'.X p) (symPowMod A M.X q) ⊗ₘ
+        modTensorπ A (symPowMod A M'.X r) (symPowMod A M.X s))) ≫
+      (α_ M'.X (chainStage2 A M M' p q) (chainStage2 A M M' r s)).inv =
     (α_ M'.X (symPow A M'.X (p + 1) ⊗ symPow A M.X (q + 1))
         (symPow A M'.X (r + 1) ⊗ symPow A M.X (s + 1))).inv ≫
-      ((M'.X ◁ modTensorπ A (symPowMod A M'.X p)
-          (symPowMod A M.X q)) ⊗ₘ
-        modTensorπ A (symPowMod A M'.X r)
-          (symPowMod A M.X s)) := by
+      ((M'.X ◁ modTensorπ A (symPowMod A M'.X p) (symPowMod A M.X q)) ⊗ₘ
+        modTensorπ A (symPowMod A M'.X r) (symPowMod A M.X s)) := by
     have h := associator_inv_naturality (𝟙 M'.X)
       (modTensorπ A (symPowMod A M'.X p) (symPowMod A M.X q))
       (modTensorπ A (symPowMod A M'.X r) (symPowMod A M.X s))

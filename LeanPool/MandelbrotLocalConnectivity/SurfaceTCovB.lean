@@ -58,11 +58,11 @@ theorem exists_tcov (hU1 : CoverFacts.PlaneUnif) (hE : Annul.ExtRiemann) (hUo : 
       (Ct R m)
         -- the holes, numbered
   let B : ℕ → Set ℂ := fun i =>
-    if hi : i < N then w '' ((e.symm ⟨i, hi⟩).1.1.2 ∩ Tn F K m) else ∅
-  have hB : ∀ i (hi : i < N), B i = w '' ((e.symm ⟨i, hi⟩).1.1.2 ∩ Tn F K m) := fun i hi =>
+    if hi : i < N then w '' ((e.symm ⟨i, hi⟩).val.val.2 ∩ Tn F K m) else ∅
+  have hB : ∀ i (hi : i < N), B i = w '' ((e.symm ⟨i, hi⟩).val.val.2 ∩ Tn F K m) := fun i hi =>
     dite_eq_left hi
-  have hB' : ∀ i (hi : i < N), B i = w '' ((e.symm ⟨i, hi⟩).1.1.2 ∩ Tn F K n) := fun i hi =>
-    by rw [hB i hi, hole_eq hm (e.symm ⟨i, hi⟩).2]
+  have hB' : ∀ i (hi : i < N), B i = w '' ((e.symm ⟨i, hi⟩).val.val.2 ∩ Tn F K n) := fun i hi =>
+    by rw [hB i hi, hole_eq hm (e.symm ⟨i, hi⟩).property]
   have hTU : Tn F K n ⊆ F^[n] ⁻¹' U := fun z hz => by
     obtain ⟨j, hj⟩ := mem_iUnion.1 hz
     exact hKU j hj
@@ -89,10 +89,10 @@ theorem exists_tcov (hU1 : CoverFacts.PlaneUnif) (hE : Annul.ExtRiemann) (hUo : 
     · rintro _ ⟨z, hz, rfl⟩
       rw [← hole_union (R := R) hm] at hz
       obtain ⟨Y, h1, h2⟩ := mem_iUnion₂.1 hz
-      refine mem_iUnion₂.2 ⟨e ⟨Y, h1⟩, (e ⟨Y, h1⟩).2, ?_⟩
-      rw [hB _ (e ⟨Y, h1⟩).2]
+      refine mem_iUnion₂.2 ⟨e ⟨Y, h1⟩, (e ⟨Y, h1⟩).isLt, ?_⟩
+      rw [hB _ (e ⟨Y, h1⟩).isLt]
       refine ⟨z, ?_, rfl⟩
-      rw [show (⟨(e ⟨Y, h1⟩ : ℕ), (e ⟨Y, h1⟩).2⟩ : Fin N) = e ⟨Y, h1⟩ from rfl,
+      rw [show (⟨(e ⟨Y, h1⟩ : ℕ), (e ⟨Y, h1⟩).isLt⟩ : Fin N) = e ⟨Y, h1⟩ from rfl,
         e.symm_apply_apply];
       exact h2
   have hset : w '' (F^[n] ⁻¹' U) \ ⋃ j ∈ Iio N, B j = w '' (F^[n] ⁻¹' U \ Tn F K m) := by
@@ -101,9 +101,9 @@ theorem exists_tcov (hU1 : CoverFacts.PlaneUnif) (hE : Annul.ExtRiemann) (hUo : 
   have key : ∀ Y : R.Disk, ∃ (G : ℂ → ℂ) (h' : ℝ), Y ∈ Ct R m → TCov R U m Y G h' :=
     fun Y => by
     by_cases hY : Y ∈ Ct R m
-    · have h1 := H (e ⟨Y, hY⟩) (e ⟨Y, hY⟩).2
-      rw [hset, hB _ (e ⟨Y, hY⟩).2,
-        show (⟨(e ⟨Y, hY⟩ : ℕ), (e ⟨Y, hY⟩).2⟩ : Fin N) = e ⟨Y, hY⟩ from rfl,
+    · have h1 := H (e ⟨Y, hY⟩) (e ⟨Y, hY⟩).isLt
+      rw [hset, hB _ (e ⟨Y, hY⟩).isLt,
+        show (⟨(e ⟨Y, hY⟩ : ℕ), (e ⟨Y, hY⟩).isLt⟩ : Fin N) = e ⟨Y, hY⟩ from rfl,
         e.symm_apply_apply] at h1
       exact
         ⟨_, _, fun _ => tcov_of_AC w (hVo.sdiff hTc) (hw.mono (image_mono sdiff_subset)) h1⟩

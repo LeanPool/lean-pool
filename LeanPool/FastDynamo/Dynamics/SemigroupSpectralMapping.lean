@@ -138,7 +138,7 @@ theorem IsAnalyticSemigroup.exists_cexp_eq_of_mem_spectrum {X : Type u}
   have hid : (id : E → E) = μ⁻¹ • ⇑(((S t : X →L[ℂ] X) : X →ₗ[ℂ] X).restrict hSE) := by
     funext x
     apply Subtype.ext
-    simp [LinearMap.restrict_apply, (hmemE x).1 x.2, smul_smul, inv_mul_cancel₀ hμ0]
+    simp [LinearMap.restrict_apply, (hmemE x).1 x.property, smul_smul, inv_mul_cancel₀ hμ0]
   have : FiniteDimensional ℂ E :=
     FiniteDimensional.of_isCompactOperator_id (hid ▸ hcE.smul μ⁻¹)
   have : Nontrivial E := Submodule.nontrivial_iff_ne_bot.mpr hev
@@ -147,7 +147,7 @@ theorem IsAnalyticSemigroup.exists_cexp_eq_of_mem_spectrum {X : Type u}
   have hv1 : G' (v : X) = ν • (v : X) := by
     have := congrArg Subtype.val hv.apply_eq_smul
     simpa using this
-  have hv2 : S t (v : X) = μ • (v : X) := (hmemE _).1 v.2
+  have hv2 : S t (v : X) = μ • (v : X) := (hmemE _).1 v.property
   have hv0 : (v : X) ≠ 0 := by
     have := (Module.End.hasEigenvector_iff.mp hv).2
     simpa using this
@@ -224,11 +224,11 @@ theorem IsAnalyticSemigroup.growthBound_eq_iSup {X : Type u}
     rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _)
       (by positivity), Real.rpow_def_of_pos (hpos _), mul_comm, one_div]
   obtain ⟨μ₀, hμ₀, hnorm⟩ :=
-    spectrum.exists_nnNorm_eq_spectralRadius_of_nonempty (spectrum.nonempty (S 1))
+    exists_eNorm_spectrum_eq_spectralRadius_of_nonempty (spectrum.nonempty (S 1))
   rw [hrad] at hnorm
   have hnorm' : ‖μ₀‖ = Real.exp L := by
     have := congrArg ENNReal.toReal hnorm
-    rwa [ENNReal.coe_toReal, coe_nnNorm, ENNReal.toReal_ofReal (Real.exp_pos _).le] at this
+    rwa [toReal_eNorm, ENNReal.toReal_ofReal (Real.exp_pos _).le] at this
   have hμ0 : μ₀ ≠ 0 := norm_pos_iff.mp (hnorm' ▸ Real.exp_pos _)
   obtain ⟨lam, hlam, hlam_eq⟩ :=
     hS.exists_cexp_eq_of_mem_spectrum hR hc one_pos hμ₀ hμ0

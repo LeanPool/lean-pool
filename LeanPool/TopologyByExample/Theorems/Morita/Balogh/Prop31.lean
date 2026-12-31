@@ -193,7 +193,7 @@ theorem exists_step (hκ : ℵ₁ ≤ κ) (p : VP Mo)
   have hF : #F < κ := by
     refine (Cardinal.mk_iUnion_le _).trans_lt (Cardinal.mul_lt_of_lt hκ0 hP ?_)
     refine lt_of_le_of_lt (ciSup_le' fun q ↦ ?_) hκ1
-    exact (newSt_finite Mo _ _).lt_aleph0.le
+    exact (newSt_finite Mo _ _).mk_lt_aleph0.le
   let X1 : Set (Pt κ) := range fun q : P ↦ prev q.val q.property
   let X2 : Set (Pt κ) := {y ∈ cand Mo p | ¬ Disjoint F (newSt Mo p.val y)}
   have h1 : #X1 < κ := Cardinal.mk_range_le.trans_lt hP

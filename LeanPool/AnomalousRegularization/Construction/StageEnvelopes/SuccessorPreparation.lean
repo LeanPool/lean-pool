@@ -73,8 +73,8 @@ theorem stage_envelopes_with_ledger_of_context
         (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1)) ρ k.Cm k.Jm
         (recordMajorant (G.mass law) G.fam)) := by
   have hmarker v : 0 < G.marker law v :=
-    Buffer.birth_compMarker_pos hinput.q_pos hinput.large law v.1
-  have hmass v : 0 < G.mass law v := Buffer.birth_compMass_pos hinput.q_pos hinput.large law v.1
+    Buffer.birth_compMarker_pos hinput.q_pos hinput.large law v.val
+  have hmass v : 0 < G.mass law v := Buffer.birth_compMass_pos hinput.q_pos hinput.large law v.val
   have h := E.bound hr D Dm j₀ b G k k.mEnv ρ hinput hlevel hCa hCm law (Set.Icc tA tB)
   have h1 := h (fun _ => 1) (fun _ => zero_lt_one)
   dsimp only at h1
@@ -283,7 +283,7 @@ theorem actual_successor_higher_lengths {P : ProvParams} {Mn : SuccMenu}
   obtain ⟨hprov, _⟩ := hall v u γ
   rw [hT.2.2.1, hprov] at hbe
   rw [hT.2.2.2.1, hprov]
-  generalize (e v u γ).1 = s at hbe ⊢
+  generalize (e v u γ).val = s at hbe ⊢
   cases s with
   | copyDir t v₀ u₀ γ₀ =>
     simp only [SuccSource.prov] at hbe ⊢
@@ -382,7 +382,8 @@ theorem successor_higher_lengths (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1
     change G'.level = m - 1
     rw [hactual.2.1, hlevel]
   conv_rhs => rw [hGrlevel]
-  exact hout ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ h3
+  exact hout ⟨v.val, Finset.filter_subset _ _ v.property⟩
+    ⟨u.val, Finset.filter_subset _ _ u.property⟩ γ h3
 
 end AVRegularity.Construction.StageEnvelopes
 end
@@ -547,7 +548,7 @@ theorem successor_context_envelope_preparation
            inner_nonneg := henvnonneg
            inner_le := ?_
            reserve_le := ?_
-           reserve_upper := fun v => (Buffer.compReserve_le_one kI v.1).trans (by norm_num)
+           reserve_upper := fun v => (Buffer.compReserve_le_one kI v.val).trans (by norm_num)
            slot_order := hKs
            slow_order := hKan
            fast_order := hLan
@@ -558,9 +559,9 @@ theorem successor_context_envelope_preparation
     rw [← hHprod]
     exact henvlt.le
   · intro v
-    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.1
+    change 2 / ((kS.Hprod : ℝ) + 1) ≤ compReserve kI v.val
     rw [← hHprod]
-    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.2).2.1
+    exact retained_compReserve_ge hprod (Finset.mem_filter.mp v.property).2.1
 
 open scoped Classical in
 /-- The successor geometry adapter has no remaining ingredient. -/

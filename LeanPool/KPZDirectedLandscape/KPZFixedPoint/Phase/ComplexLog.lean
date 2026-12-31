@@ -38,6 +38,6 @@ theorem exp_discreteAiryPhase (bar : Bool) (ε r : TASEP.Positive)
     have hz : z = 1 := (sub_eq_zero.mp h).symm
     simp only [hz, norm_one, lt_self_iff_false] at hζ
   rw [discreteAiryPhase, discreteAiryWeight, Complex.exp_add, Complex.exp_add,
-    Complex.exp_int_mul, Complex.exp_int_mul, Complex.exp_log hp, Complex.exp_log hm]
+    Complex.exp_intCast_mul, Complex.exp_intCast_mul, Complex.exp_log hp, Complex.exp_log hm]
 
 end KPZDirectedLandscape.KPZFixedPoint

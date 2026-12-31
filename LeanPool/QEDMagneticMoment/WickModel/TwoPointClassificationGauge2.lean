@@ -53,7 +53,7 @@ def fv2 (t : Fin 2) : Wick.FermionVertex gauge2 := ⟨t, nofun⟩
 def ps2 (t : Fin 2) : Wick.PhotonSlot gauge2 := ⟨t, ⟨0, Nat.zero_lt_one⟩⟩
 
 /-- Every fermion vertex of `gauge2` is `fv2 t`. -/
-theorem fv2_val_eq (x : Wick.FermionVertex gauge2) : fv2 x.1 = x := rfl
+theorem fv2_val_eq (x : Wick.FermionVertex gauge2) : fv2 x.val = x := rfl
 
 /-- Every photon field of `gauge2` is `ps2 t`. -/
 theorem ps2_fst_eq (x : Wick.PhotonSlot gauge2) : ps2 x.1 = x := by
@@ -62,7 +62,7 @@ theorem ps2_fst_eq (x : Wick.PhotonSlot gauge2) : ps2 x.1 = x := by
 
 /-- The vertex of `fv2 t` is `t`. -/
 @[simp]
-theorem fv2_val (t : Fin 2) : (fv2 t).1 = t := rfl
+theorem fv2_val (t : Fin 2) : (fv2 t).val = t := rfl
 
 /-- The vertex of `ps2 t` is `t`. -/
 @[simp]

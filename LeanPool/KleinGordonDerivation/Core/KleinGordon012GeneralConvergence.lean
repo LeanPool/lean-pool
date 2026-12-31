@@ -108,7 +108,7 @@ theorem growth_power_exp_bound (dt T : ℝ) (n : ℕ)
     unfold growthFactor
     positivity
   have hp := pow_le_pow_left₀ hbase0 hbase n
-  rw [← Real.exp_nat_mul] at hp
+  rw [← Real.exp_natCast_mul] at hp
   calc
     growthFactor dt ^ n ≤ Real.exp ((n : ℝ) * (C * dt)) := hp
     _ ≤ Real.exp (C * T) := by

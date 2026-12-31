@@ -37,20 +37,20 @@ abbrev AffinePlaneCurvePoint (f : MvPolynomial (Fin 2) K) :=
 def planeCurvePointEval (f : MvPolynomial (Fin 2) K)
     (z : AffinePlaneCurvePoint f) : PlaneCurveCoordinateRing f →+* K :=
   Ideal.Quotient.lift (Ideal.span {f})
-    (MvPolynomial.eval₂Hom (RingHom.id K) ![z.1.1, z.1.2]) (by
+    (MvPolynomial.eval₂Hom (RingHom.id K) ![z.val.1, z.val.2]) (by
       intro g hg
       obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp hg
       rw [map_mul]
       have hfzero :
-          (MvPolynomial.eval₂Hom (RingHom.id K) ![z.1.1, z.1.2]) f = 0 := by
-        change (MvPolynomial.eval ![z.1.1, z.1.2]) f = 0
-        exact z.2
+          (MvPolynomial.eval₂Hom (RingHom.id K) ![z.val.1, z.val.2]) f = 0 := by
+        change (MvPolynomial.eval ![z.val.1, z.val.2]) f = 0
+        exact z.property
       rw [hfzero, zero_mul])
 
 @[simp]
 theorem planeCurvePointEval_coordinate (f : MvPolynomial (Fin 2) K)
     (z : AffinePlaneCurvePoint f) (i : Fin 2) :
-    planeCurvePointEval f z (planeCurveCoordinate f i) = ![z.1.1, z.1.2] i := by
+    planeCurvePointEval f z (planeCurveCoordinate f i) = ![z.val.1, z.val.2] i := by
   simp [planeCurvePointEval, planeCurveCoordinate, planeCurveQuotientMap]
 
 @[simp]
@@ -84,38 +84,38 @@ theorem affinePlaneCurvePointMaximalIdeal_injective (f : MvPolynomial (Fin 2) K)
   apply Subtype.ext
   apply Prod.ext
   · have hzmem : planeCurveCoordinate f 0 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.1 ∈
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.1 ∈
         RingHom.ker (planeCurvePointEval f z) := by
       change planeCurvePointEval f z
         (planeCurveCoordinate f 0 -
-          algebraMap K (PlaneCurveCoordinateRing f) z.1.1) = 0
+          algebraMap K (PlaneCurveCoordinateRing f) z.val.1) = 0
       simp
     have hwmem : planeCurveCoordinate f 0 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.1 ∈
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.1 ∈
         RingHom.ker (planeCurvePointEval f w) := by
       rw [← hker]
       exact hzmem
     change planeCurvePointEval f w
       (planeCurveCoordinate f 0 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.1) = 0 at hwmem
-    have heval : w.1.1 - z.1.1 = 0 := by simpa using hwmem
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.1) = 0 at hwmem
+    have heval : w.val.1 - z.val.1 = 0 := by simpa using hwmem
     exact (sub_eq_zero.mp heval).symm
   · have hzmem : planeCurveCoordinate f 1 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.2 ∈
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.2 ∈
         RingHom.ker (planeCurvePointEval f z) := by
       change planeCurvePointEval f z
         (planeCurveCoordinate f 1 -
-          algebraMap K (PlaneCurveCoordinateRing f) z.1.2) = 0
+          algebraMap K (PlaneCurveCoordinateRing f) z.val.2) = 0
       simp
     have hwmem : planeCurveCoordinate f 1 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.2 ∈
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.2 ∈
         RingHom.ker (planeCurvePointEval f w) := by
       rw [← hker]
       exact hzmem
     change planeCurvePointEval f w
       (planeCurveCoordinate f 1 -
-        algebraMap K (PlaneCurveCoordinateRing f) z.1.2) = 0 at hwmem
-    have heval : w.1.2 - z.1.2 = 0 := by simpa using hwmem
+        algebraMap K (PlaneCurveCoordinateRing f) z.val.2) = 0 at hwmem
+    have heval : w.val.2 - z.val.2 = 0 := by simpa using hwmem
     exact (sub_eq_zero.mp heval).symm
 
 variable [Fintype K] [DecidableEq K]
@@ -132,8 +132,8 @@ def torsionPointToAffinePlaneCurvePoint
     (f : MvPolynomial (Fin 2) K) (firstOrder secondOrder : ℕ)
     (z : TorusCurveTorsionPoint f firstOrder secondOrder) :
     AffinePlaneCurvePoint f :=
-  ⟨((z.1.1 : K), (z.1.2 : K)),
-    (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2).1⟩
+  ⟨((z.val.1 : K), (z.val.2 : K)),
+    (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property).1⟩
 
 theorem torsionPointToAffinePlaneCurvePoint_injective
     (f : MvPolynomial (Fin 2) K) (firstOrder secondOrder : ℕ) :
@@ -171,7 +171,7 @@ theorem first_torsionFunction_mem_torsionPointMaximalIdeal
       (planeCurveCoordinate f 0 ^ firstOrder - 1) = 0
   rw [map_sub, map_pow, map_one, planeCurvePointEval_coordinate]
   have hpow :=
-    (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2).2.1
+    (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property).2.1
   exact sub_eq_zero.mpr (congrArg Units.val hpow)
 
 /-- The second torsion function belongs to the maximal ideal of its point. -/
@@ -185,7 +185,7 @@ theorem second_torsionFunction_mem_torsionPointMaximalIdeal
       (planeCurveCoordinate f 1 ^ secondOrder - 1) = 0
   rw [map_sub, map_pow, map_one, planeCurvePointEval_coordinate]
   have hpow :=
-    (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2).2.2
+    (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property).2.2
   exact sub_eq_zero.mpr (congrArg Units.val hpow)
 
 variable {f : MvPolynomial (Fin 2) K}

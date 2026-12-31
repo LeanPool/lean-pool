@@ -62,7 +62,7 @@ omit [Fact (0 < β)] in
 theorem plan5_hatB (a : ℕ) :
     (plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a
         (Fin.last (escIstar n (escJ n) + 1)) =
-      ((plan5 n β tn u β' i hlog).start (escIstar n (escJ n) + 1) ρ, p.cut (p.1.jt a)) := by
+      ((plan5 n β tn u β' i hlog).start (escIstar n (escJ n) + 1) ρ, p.cut (p.val.jt a)) := by
   unfold CycPlan.hatRec
   exact snoc_last' _ _
 
@@ -77,10 +77,10 @@ theorem plan5_dl_back (ρ' : CycRecN ℕ (k + 2) (escIstar n (escJ n) + 1 + 1)) 
   simp [plan5]
 
 omit [Fact (0 < β)] in
-theorem plan5_stB_iff (a : ℕ) (ha : p.1.jt a < ⊤) :
+theorem plan5_stB_iff (a : ℕ) (ha : p.val.jt a < ⊤) :
     (plan5 n β tn u β' i hlog).st (escIstar n (escJ n) + 1)
         ((plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a) = true ↔
-      p.1.fn (p.1.jt a).toNNReal ∉ escQ (escJ n) u := by
+      p.val.fn (p.val.jt a).toNNReal ∉ escQ (escJ n) u := by
   classical
   rw [plan5_st_back]
   unfold plan5StB
@@ -91,23 +91,23 @@ omit [Fact (0 < β)] in
 theorem plan5_dlB_eq (a : ℕ) :
     (plan5 n β tn u β' i hlog).dl (escIstar n (escJ n) + 1)
         ((plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a) =
-      ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) - p.1.jt a := by
+      ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) - p.val.jt a := by
   rw [plan5_dl_back]
   unfold plan5DlB
   rw [plan5_hatB n tn u β' i hlog ρ p a, len_cut']
 
 omit [Fact (0 < β)] in
 /-- The backward walk stops at its first exit from `𝒬`. -/
-theorem stopLenB_le (a : ℕ) (ha1 : 1 ≤ a) (ha : p.1.jt a < ⊤)
-    (hQ : p.1.jv a ∉ escQ (escJ n) u) :
-    (plan5 n β tn u β' i hlog).stopLen (escIstar n (escJ n) + 1) ρ p ≤ p.1.jt a := by
+theorem stopLenB_le (a : ℕ) (ha1 : 1 ≤ a) (ha : p.val.jt a < ⊤)
+    (hQ : p.val.jv a ∉ escQ (escJ n) u) :
+    (plan5 n β tn u β' i hlog).stopLen (escIstar n (escJ n) + 1) ρ p ≤ p.val.jt a := by
   refine sInf_le (Or.inl ⟨a, ha1, ha, ?_, rfl⟩)
   rw [plan5_stB_iff n tn u β' i hlog ρ p a ha]
   exact hQ
 
 omit [Fact (0 < β)] in
 theorem le_stopLenB {c : ℝ≥0∞}
-    (h1 : ∀ a : ℕ, 1 ≤ a → p.1.jt a < ⊤ → p.1.jv a ∉ escQ (escJ n) u → c ≤ p.1.jt a)
+    (h1 : ∀ a : ℕ, 1 ≤ a → p.val.jt a < ⊤ → p.val.jv a ∉ escQ (escJ n) u → c ≤ p.val.jt a)
     (h2 : c ≤ ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1))) :
     c ≤ (plan5 n β tn u β' i hlog).stopLen (escIstar n (escJ n) + 1) ρ p := by
   unfold CycPlan.stopLen
@@ -124,22 +124,22 @@ theorem stopLenB_le_pow :
       ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) := by
   set r : ℝ≥0 := ((4 : ℝ) ^ (escJ n - 1)).toNNReal with hr
   have hrt : ((r : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) := rfl
-  set a := p.1.cnt r with ha
-  have hja : p.1.jt a ≤ r := (p.1.jt_le_iff a r).2 le_rfl
-  have hjb : (r : ℝ≥0∞) < p.1.jt (a + 1) := by
+  set a := p.val.cnt r with ha
+  have hja : p.val.jt a ≤ r := (p.val.jt_le_iff a r).2 le_rfl
+  have hjb : (r : ℝ≥0∞) < p.val.jt (a + 1) := by
     by_contra h
     rw [not_lt] at h
-    have := (p.1.jt_le_iff (a + 1) r).1 h
+    have := (p.val.jt_le_iff (a + 1) r).1 h
     omega
-  have hlt : p.1.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
-  have hc' : p.1.jt a + (plan5 n β tn u β' i hlog).dl (escIstar n (escJ n) + 1)
+  have hlt : p.val.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
+  have hc' : p.val.jt a + (plan5 n β tn u β' i hlog).dl (escIstar n (escJ n) + 1)
       ((plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a) =
       ENNReal.ofReal ((4 : ℝ) ^ (escJ n - 1)) := by
     rw [plan5_dlB_eq n tn u β' i hlog ρ p a, add_tsub_cancel_of_le (by rw [← hrt]; exact hja)]
-  have hlt2 : p.1.jt a + (plan5 n β tn u β' i hlog).dl (escIstar n (escJ n) + 1)
-      ((plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a) < p.1.jt (a + 1) := by
+  have hlt2 : p.val.jt a + (plan5 n β tn u β' i hlog).dl (escIstar n (escJ n) + 1)
+      ((plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a) < p.val.jt (a + 1) := by
     rw [hc', ← hrt]; exact hjb
-  exact le_trans (sInf_le (a := p.1.jt a + (plan5 n β tn u β' i hlog).dl
+  exact le_trans (sInf_le (a := p.val.jt a + (plan5 n β tn u β' i hlog).dl
     (escIstar n (escJ n) + 1)
     ((plan5 n β tn u β' i hlog).hatRec (escIstar n (escJ n) + 1) ρ p a))
     (Or.inr ⟨a, hlt, rfl, hlt2⟩)) hc'.le
@@ -192,16 +192,16 @@ theorem mem_es55Exit_iff (hν : CycGood ν) (hj : 1 ≤ escJ n) :
   have hp' : p = envPath ν (((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false) :
       CycData ℕ (k + 2)) := by
     rw [hp]; unfold pth5 pth; rw [hm, dat5_back]
-  have hjv0 : p.1.fn 0 = p.1.jv 0 := by
+  have hjv0 : p.val.fn 0 = p.val.jv 0 := by
     rw [CPath.fn_eq_jv, cnt_zero']
-  have hExit : ν ∈ es55Exit β n u β' i ↔ ExitJ Q F (S : ℝ≥0∞) p.1 := by
+  have hExit : ν ∈ es55Exit β n u β' i ↔ ExitJ Q F (S : ℝ≥0∞) p.val := by
     unfold es55Exit exitSet
     rw [mem_ofPred_eq, exitPath_of_good ν hν, ← hp']
   rw [hExit]
   have hlen : CycEntry.len (ent5 n tn u β' i hlog ν m) = Ls := by rw [he]; exact len_cut' _ p Ls
-  have hend : entEnd (ent5 n tn u β' i hlog ν m) = p.1.fn Ls.toNNReal := by
+  have hend : entEnd (ent5 n tn u β' i hlog ν m) = p.val.fn Ls.toNNReal := by
     rw [he]; exact entEnd_cut' _ p hLtop
-  have hstart : (ent5 n tn u β' i hlog ν m).path.fn 0 = p.1.fn 0 := by
+  have hstart : (ent5 n tn u β' i hlog ν m).path.fn 0 = p.val.fn 0 := by
     rw [he]
     have := cut_fn_apply (dat (plan5 n β tn u β' i hlog) ν m) p Ls.toNNReal 0
     rw [ENNReal.coe_toNNReal hLtop.ne] at this
@@ -210,19 +210,19 @@ theorem mem_es55Exit_iff (hν : CycGood ν) (hj : 1 ≤ escJ n) :
   rw [hlen, hend, hstart]
   constructor
   · rintro ⟨a, ha1, hjt, hFa, hQa⟩
-    have hjtop : p.1.jt a < ⊤ := lt_of_le_of_lt hjt ENNReal.coe_lt_top
-    have hnotQ : p.1.jv a ∉ Q := fun h => Set.disjoint_left.1 hdis hFa h
-    have hLle : Ls ≤ p.1.jt a := stopLenB_le n tn u β' i hlog ρ0 p a ha1 hjtop hnotQ
-    have hLge : p.1.jt a ≤ Ls := by
+    have hjtop : p.val.jt a < ⊤ := lt_of_le_of_lt hjt ENNReal.coe_lt_top
+    have hnotQ : p.val.jv a ∉ Q := fun h => Set.disjoint_left.1 hdis hFa h
+    have hLle : Ls ≤ p.val.jt a := stopLenB_le n tn u β' i hlog ρ0 p a ha1 hjtop hnotQ
+    have hLge : p.val.jt a ≤ Ls := by
       refine le_stopLenB n tn u β' i hlog ρ0 p ?_ (by rw [hS]; exact hjt)
       intro a'' ha1'' hjt'' hnQ
       by_contra hcon
       rw [not_le] at hcon
       have : a'' < a := by
         by_contra hge
-        exact absurd (jt_mono_le p.1 (not_lt.1 hge)) (not_le.2 hcon)
+        exact absurd (jt_mono_le p.val (not_lt.1 hge)) (not_le.2 hcon)
       exact hnQ (hQa a'' this)
-    have hL : Ls = p.1.jt a := le_antisymm hLle hLge
+    have hL : Ls = p.val.jt a := le_antisymm hLle hLge
     refine ⟨?_, ?_, ?_⟩
     · rw [hjv0]; exact hQa 0 (by omega)
     · rw [hL]; exact hjt
@@ -230,24 +230,24 @@ theorem mem_es55Exit_iff (hν : CycGood ν) (hj : 1 ≤ escJ n) :
   · rintro ⟨hst, hl, hF'⟩
     set r : ℝ≥0 := Ls.toNNReal with hr
     have hrL : (r : ℝ≥0∞) = Ls := ENNReal.coe_toNNReal hLtop.ne
-    set a := p.1.cnt r with ha
-    have hja : p.1.jt a ≤ r := (p.1.jt_le_iff a r).2 le_rfl
-    have hjtop : p.1.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
-    have hend' : p.1.fn r = p.1.jv a := CPath.fn_eq_jv p.1 r
+    set a := p.val.cnt r with ha
+    have hja : p.val.jt a ≤ r := (p.val.jt_le_iff a r).2 le_rfl
+    have hjtop : p.val.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
+    have hend' : p.val.fn r = p.val.jv a := CPath.fn_eq_jv p.val r
     have ha0 : a ≠ 0 := by
       intro h0
       rw [h0, ← hjv0] at hend'
       exact Set.disjoint_left.1 hdis hF' (by rw [hend']; exact hst)
-    have hFa : p.1.jv a ∈ F := by rw [← hend']; exact hF'
-    have hnotQ : p.1.jv a ∉ Q := fun h => Set.disjoint_left.1 hdis hFa h
-    have hLle : Ls ≤ p.1.jt a := stopLenB_le n tn u β' i hlog ρ0 p a (by omega) hjtop hnotQ
-    have hL : p.1.jt a = Ls := le_antisymm (hrL ▸ hja) hLle
+    have hFa : p.val.jv a ∈ F := by rw [← hend']; exact hF'
+    have hnotQ : p.val.jv a ∉ Q := fun h => Set.disjoint_left.1 hdis hFa h
+    have hLle : Ls ≤ p.val.jt a := stopLenB_le n tn u β' i hlog ρ0 p a (by omega) hjtop hnotQ
+    have hL : p.val.jt a = Ls := le_antisymm (hrL ▸ hja) hLle
     refine ⟨a, by omega, hL ▸ hl, hFa, ?_⟩
     intro b hb
     rcases Nat.eq_zero_or_pos b with hb0 | hb0
     · rw [hb0, ← hjv0]; exact hst
     · by_contra hbQ
-      have hlt : p.1.jt b < p.1.jt a := jt_lt_of_lt p.1 hb hjtop
+      have hlt : p.val.jt b < p.val.jt a := jt_lt_of_lt p.val hb hjtop
       have := stopLenB_le n tn u β' i hlog ρ0 p b hb0 (lt_trans hlt hjtop) hbQ
       rw [hL] at hlt
       exact absurd hlt (not_lt.2 this)

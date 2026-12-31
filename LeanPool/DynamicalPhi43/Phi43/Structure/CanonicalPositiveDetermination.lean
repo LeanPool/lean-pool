@@ -335,9 +335,9 @@ private theorem canonicalModels_relevant_parameters_eq (N : ℕ) (κ : Phi43.Kap
       (he : e ∈ (Phi43.phi43PolynomialSector κ).subspace) :
       Z.gammaMap x y e = Z'.gammaMap x y e := by
     have hge : Z.gammaMap x y e ∈ (Phi43.phi43PolynomialSector κ).subspace :=
-      (Phi43.phi43PolynomialSector κ).invariant (Z.gamma x y).1 (Z.gamma x y).2 e he
+      (Phi43.phi43PolynomialSector κ).invariant (Z.gamma x y).val (Z.gamma x y).property e he
     have hge' : Z'.gammaMap x y e ∈ (Phi43.phi43PolynomialSector κ).subspace :=
-      (Phi43.phi43PolynomialSector κ).invariant (Z'.gamma x y).1 (Z'.gamma x y).2 e he
+      (Phi43.phi43PolynomialSector κ).invariant (Z'.gamma x y).val (Z'.gamma x y).property e he
     have hpi : Z.pi x (Z.gammaMap x y e) =
         Z'.pi x (Z'.gammaMap x y e) := by
       calc

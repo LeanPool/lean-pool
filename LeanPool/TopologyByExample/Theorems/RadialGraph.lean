@@ -60,7 +60,7 @@ def graph (x : ({p}ᶜ : Set X)) : RadialGraph p D :=
 def proj (z : RadialGraph p D) : X := z.val.1
 
 theorem continuous_proj : Continuous (proj (p := p) (D := D)) :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 theorem fibre_injective : Function.Injective (fibre (p := p) (D := D)) := by
   intro d₁ d₂ h
@@ -128,7 +128,7 @@ theorem continuous_graphMap_restrict :
   have hd_pos : 0 < dist x.val p := dist_pos.mpr x.property
   have hdist : ContinuousAt (fun y : ({p}ᶜ : Set X) ↦
       dist y.val p) x :=
-    (continuous_subtype_val.dist continuous_const).continuousAt
+    (continuous_subtypeVal.dist continuous_const).continuousAt
   exact ContinuousAt.comp (g := oscCurve (TopologicalSpace.denseSeq D))
     (f := fun y : ({p}ᶜ : Set X) ↦ dist y.val p)
     (continuousAt_oscCurve (TopologicalSpace.denseSeq D) hd_pos) hdist
@@ -136,7 +136,7 @@ theorem continuous_graphMap_restrict :
 /-- The graph map `{p}ᶜ → RadialGraph p D` is an open embedding. -/
 theorem isOpenEmbedding_graph : IsOpenEmbedding (graph (p := p) (D := D)) := by
   have hcont : Continuous (graph (p := p) (D := D)) :=
-    (continuous_subtype_val.prodMk continuous_graphMap_restrict).subtype_mk _
+    (continuous_subtypeVal.prodMk continuous_graphMap_restrict).subtype_mk _
   have hemb : IsEmbedding (graph (p := p) (D := D)) :=
     IsEmbedding.of_comp hcont continuous_proj IsEmbedding.subtypeVal
   refine ⟨hemb, ?_⟩

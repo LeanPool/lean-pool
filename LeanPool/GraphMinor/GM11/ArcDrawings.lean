@@ -35,8 +35,8 @@ theorem isLine_of_injOn {p : ℝ → S} (hp : Continuous p) {a b : ℝ} (hab : a
     (hi : InjOn p (Icc a b)) : IsLineWithEnds (p '' Icc a b) (p a) (p b) := by
   let m : I → ℝ := fun t => a + t * (b - a)
   have hm : ∀ t, m t ∈ Icc a b := fun t => by
-    have h0 := t.2.1
-    have h1 := t.2.2
+    have h0 := t.property.1
+    have h1 := t.property.2
     constructor
     · change a ≤ a + (t : ℝ) * (b - a)
       nlinarith
@@ -86,14 +86,14 @@ theorem exists_drawing_on_line (n : ℕ) : ∀ {L A : Set S} {x y : S}, IsLineWi
     by_cases hb : ∃ b ∈ A, b ≠ x ∧ b ≠ y
     · obtain ⟨b, hbA, hbx, hby⟩ := hb
       obtain ⟨f, hf0, hf1⟩ := id hL
-      let g : I → S := fun t => (f t).1
-      have hgc : Continuous g := continuous_subtype_val.comp f.continuous
+      let g : I → S := fun t => (f t).val
+      have hgc : Continuous g := continuous_subtypeVal.comp f.continuous
       have hgi : Function.Injective g := Subtype.val_injective.comp f.injective
       have hrange : range g = L := by
         ext z
         constructor
         · rintro ⟨t, rfl⟩
-          exact (f t).2
+          exact (f t).property
         · intro hz
           obtain ⟨t, ht⟩ := f.surjective ⟨z, hz⟩
           exact ⟨t, by simp [g, ht]⟩
@@ -151,15 +151,15 @@ theorem exists_drawing_on_line (n : ℕ) : ∀ {L A : Set S} {x y : S}, IsLineWi
         ext t
         simp only [mem_union, mem_Icc, mem_univ, iff_true]
         rcases le_total t τ with h | h
-        · exact Or.inl ⟨t.2.1, h⟩
-        · exact Or.inr ⟨h, t.2.2⟩
+        · exact Or.inl ⟨t.property.1, h⟩
+        · exact Or.inr ⟨h, t.property.2⟩
       · change D₁.V ∪ D₂.V = A
         rw [hV₁, hV₂, ← inter_union_distrib_left, inter_eq_left]
         intro z hz
         obtain ⟨t, rfl⟩ : z ∈ range g := hrange ▸ hAL hz
         rcases le_total t τ with h | h
-        · exact Or.inl ⟨t, ⟨t.2.1, h⟩, rfl⟩
-        · exact Or.inr ⟨t, ⟨h, t.2.2⟩, rfl⟩
+        · exact Or.inl ⟨t, ⟨t.property.1, h⟩, rfl⟩
+        · exact Or.inr ⟨t, ⟨h, t.property.2⟩, rfl⟩
     · refine ⟨lineDrawing hL hxy, rfl, ?_⟩
       apply subset_antisymm
       · rintro z (rfl | rfl)
@@ -179,9 +179,9 @@ theorem exists_oArc_par {F : Set S} (hF : IsOArc F) {a : S} (ha : a ∈ F) :
   obtain ⟨z, hz⟩ := f.surjective ⟨a, ha⟩
   let θ₀ : ℝ := Complex.arg (z : ℂ)
   have hθ : Circle.exp θ₀ = z := Circle.exp_arg z
-  let p : ℝ → S := fun s => (f (Circle.exp (θ₀ + s))).1
+  let p : ℝ → S := fun s => (f (Circle.exp (θ₀ + s))).val
   have hp : Continuous p :=
-    continuous_subtype_val.comp (f.continuous.comp (Circle.exp.continuous.comp (by fun_prop)))
+    continuous_subtypeVal.comp (f.continuous.comp (Circle.exp.continuous.comp (by fun_prop)))
   have h0 : p 0 = a := by simp [p, hθ, hz]
   refine ⟨p, hp, h0, ?_, ?_, ?_, ?_⟩
   · have : Circle.exp (θ₀ + 2 * Real.pi) = Circle.exp θ₀ := by
@@ -193,7 +193,7 @@ theorem exists_oArc_par {F : Set S} (hF : IsOArc F) {a : S} (ha : a ∈ F) :
     exact ⟨m, by linarith⟩
   · apply subset_antisymm
     · rintro _ ⟨s, -, rfl⟩
-      exact (f _).2
+      exact (f _).property
     · intro y hy
       obtain ⟨w, hw⟩ := f.surjective ⟨y, hy⟩
       have hpos : (0 : ℝ) < 2 * Real.pi := Real.two_pi_pos
@@ -212,7 +212,7 @@ theorem exists_oArc_par {F : Set S} (hF : IsOArc F) {a : S} (ha : a ∈ F) :
         ring
       simp only [p, he, hw]
   · rintro _ ⟨s, rfl⟩
-    exact (f _).2
+    exact (f _).property
 
 /-- An `O`-arc with one marked point is a loop. -/
 theorem exists_loop_drawing {F : Set S} (hF : IsOArc F) {a : S} (ha : a ∈ F) :

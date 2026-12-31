@@ -456,9 +456,7 @@ private theorem circle_overlap_membership
     · rintro ⟨hyA', -⟩
       exact absurd hyA' hyA
 
-private theorem glue_circle_arcs
-    {M : Type*}
-    [TopologicalSpace M]
+private theorem glue_circle_arcs {M : Type*} [TopologicalSpace M]
     (A B : OpenPartialHomeomorph M NNReal)
     (W₀ W₁ : Set M)
     (r p : NNReal)
@@ -469,13 +467,7 @@ private theorem glue_circle_arcs
     (hW₀B : W₀ ⊆ B.source)
     (hW₁A : W₁ ⊆ A.source)
     (hW₁B : W₁ ⊆ B.source)
-    (ν : NNReal)
-    (hpν : p < ν)
-    (m₁ : M)
-    (hm₁ν : A m₁ = ν)
-    (μ : NNReal)
-    (m₀ : M)
-    (hm₀μ : B m₀ = μ)
+    (ν : NNReal) (hpν : p < ν) (m₁ : M) (hm₁ν : A m₁ = ν) (μ : NNReal) (m₀ : M) (hm₀μ : B m₀ = μ)
     (hm₀A : m₀ ∈ A.source)
     (hm₀B : m₀ ∈ B.source)
     (hm₁A : m₁ ∈ A.source)
@@ -504,8 +496,7 @@ private theorem glue_circle_arcs
     (tset : Set (ℝ ⧸ AddSubgroup.zmultiples 1))
     (hssub : sset ⊆ A.source)
     (H : e.IsImage sset tset)
-    (claim1 :
-      ∀ v ∈ Ioo g0 (g0 + kg), ↑v ∈ tset ↔ v ∈ Icc (kα * ↑(A m₀)) (kα * ↑ν) ∨ v ∈ Icc (1 +
+    (claim1 : ∀ v ∈ Ioo g0 (g0 + kg), ↑v ∈ tset ↔ v ∈ Icc (kα * ↑(A m₀)) (kα * ↑ν) ∨ v ∈ Icc (1 +
       kα * ↑(A m₀)) (1 + kα * ↑ν))
     (H' : e'.IsImage sset tset)
     (hfrontier : frontier tset ⊆ {↑(kα * ↑(A m₀)), ↑(kα * ↑ν)})
@@ -515,8 +506,7 @@ private theorem glue_circle_arcs
     f.source = A.source ∪ B.source ∧ f.target = univ := by
   classical
   -- Injectivity of each chart identifies the split-point fibers.
-  have he₀ : e m₀ = ((kα * ((A m₀ : NNReal) : ℝ) : ℝ) : AddCircle (1 : ℝ)) :=
-    heval m₀
+  have he₀ : e m₀ = ((kα * ((A m₀ : NNReal) : ℝ) : ℝ) : AddCircle (1 : ℝ)) := heval m₀
   have he₁ : e m₁ = ((kα * ((ν : NNReal) : ℝ) : ℝ) : AddCircle (1 : ℝ)) := by
     rw [heval m₁, hm₁ν]
   have he'₀ : e' m₀ = e m₀ := by
@@ -599,8 +589,7 @@ private theorem glue_circle_arcs
   -- Glue.
   refine ⟨e.piecewise e' sset tset H H' Hs Heq, ?_, ?_⟩
   · change Set.ite sset e.source e'.source = A.source ∪ B.source
-    have hite : Set.ite sset e.source e'.source
-        = (e.source ∩ sset) ∪ (e'.source \ sset) := rfl
+    have hite : Set.ite sset e.source e'.source = (e.source ∩ sset) ∪ (e'.source \ sset) := rfl
     rw [hite, hes, he's]
     apply Subset.antisymm
     · rintro x (⟨hx, -⟩ | ⟨hx, -⟩)
@@ -625,14 +614,12 @@ private theorem glue_circle_arcs
           exact Or.inr ⟨hxB, hxs⟩
         · exact Or.inr ⟨hxb, hxs⟩
   · change Set.ite tset e.target e'.target = univ
-    have hite : Set.ite tset e.target e'.target
-        = (e.target ∩ tset) ∪ (e'.target \ tset) := rfl
+    have hite : Set.ite tset e.target e'.target = (e.target ∩ tset) ∪ (e'.target \ tset) := rfl
     rw [hite]
     have h1 : e.target ∩ tset = tset := by
       apply inter_eq_right.mpr
       rw [htargetE, htsetdef]
-      exact image_mono
-        (fun u hu => ⟨lt_of_lt_of_le hc₁0 hu.1, lt_of_le_of_lt hu.2 hd₁kα⟩)
+      exact image_mono (fun u hu => ⟨lt_of_lt_of_le hc₁0 hu.1, lt_of_le_of_lt hu.2 hd₁kα⟩)
     have h2 : e'.target \ tset = ((↑) : ℝ → AddCircle (1 : ℝ)) ''
         (Ioo (kα * ((ν : NNReal):ℝ)) (kα * ((A m₀ : NNReal):ℝ) + 1)) := by
       rw [htargetE']
@@ -653,8 +640,7 @@ private theorem glue_circle_arcs
           have := hn2 (by linarith)
           linarith [hv.2]
       · rintro ⟨u, hu, rfl⟩
-        have huv : u ∈ Ioo g0 (g0 + kg) :=
-          ⟨lt_trans hg0d hu.1, by linarith [hu.2]⟩
+        have huv : u ∈ Ioo g0 (g0 + kg) := ⟨lt_trans hg0d hu.1, by linarith [hu.2]⟩
         refine ⟨mem_image_of_mem _ huv, ?_⟩
         intro ht
         rcases (claim1 u huv).mp ht with hin | hin

@@ -74,7 +74,7 @@ theorem hasCubeStreamExitTimeData (M : ABKModel d) (n : ℤ)
   obtain ⟨w, hw⟩ :=
     exists_isDirichletSolutionAt_linearAxisDatum_streamCoefficient M omega y n i
   obtain ⟨wRep, hwRep⟩ := exists_isCubeRepresentative_streamCoefficient M n y omega hw
-  obtain ⟨u, uRep, hu, huRep⟩ := exists_cutoffSolutionFamily_linearAxisDatum M n y omega.1 i
+  obtain ⟨u, uRep, hu, huRep⟩ := exists_cutoffSolutionFamily_linearAxisDatum M n y omega.val i
   obtain ⟨v, hv⟩ :=
     exists_isDirichletSolutionAt_comparator M n y (holderSeminormBoundOn_linearAxisDatum i y n)
   obtain ⟨vRep, hvRep⟩ := exists_isCubeRepresentative_comparator M n y hv

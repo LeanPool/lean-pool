@@ -62,7 +62,7 @@ lemma amitsur_charpoly_mem_of_span (ρ : Λ →ₐ[B] Matrix n n A) (hρ :
   let R := (aeval (R := B) (root (@X A _ ^ e))).range
   let t : R := ⟨_, X, rfl⟩
   let f := ((ofAlgHom B (X ^ e)).mapMatrix.comp ρ).liftEquiv B R _ _
-  have H s (c : R) : (1 - c • f (1 ⊗ₜ s)).det = (ρ s).charpoly.reverse.aeval c.1 := by simp [f,
+  have H s (c : R) : (1 - c • f (1 ⊗ₜ s)).det = (ρ s).charpoly.reverse.aeval c.val := by simp [f,
     reverse_charpoly, charpolyRev, AlgHom.map_det, R.smul_def, map_sub, Matrix.map_smul', comp_def]
   cases (Nat.decreasingInduction (fun j _ Q γ ↦ closure_induction (x := γ) (by simp) (by simp_all
     [← add_assoc, -map_add]) (fun c x ⟨s, hs, e⟩ β h ↦ let ⟨_, b⟩ := (lifts_iff_coeff_lifts _).2 hs
@@ -113,7 +113,7 @@ variable {A G W} (π : Representation A G W) (K Γ K' : Subgroup G)
 /-- For a representation π of G, a subgroup K and a character χ of K, the submodule of vectors v
 with π(k)v = χ(k)v for all k in K. -/
 def levelSpace (χ : K →* A := 1) : Submodule A W := by
-  use! {v | ∀ k, π k.1 v = χ k • v} <;> simp_all [smul_comm (χ _)]
+  use! {v | ∀ k, π k.val v = χ k • v} <;> simp_all [smul_comm (χ _)]
 
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
 (zero if infinitely many terms are nonzero): the action of f for vol K = 1. -/
@@ -131,7 +131,7 @@ abbrev DoubleCosets := @Quotient G _ Γ K'
 
 variable {K H : Subgroup G} {Δ} [Group Δ] {π : Representation A G W}
 
-@[simp] lemma mem_levelSpace {χ v} : v ∈ levelSpace π K χ ↔ ∀ k, π k.1 v = χ k • v := .rfl
+@[simp] lemma mem_levelSpace {χ v} : v ∈ levelSpace π K χ ↔ ∀ k, π k.val v = χ k • v := .rfl
 
 lemma map_mem_levelSpace_of_commute {χ v a} : v ∈ levelSpace π K χ → (∀ k : K, Commute (π k) a) →
   a v ∈ levelSpace π K χ := by simp_all [commute_iff_eq, DFunLike.ext_iff]
@@ -182,9 +182,9 @@ variable [MeasurableSpace G] [BorelSpace G] [T2Space G] (μ : Measure G) [μ.IsM
 /-- For a left invariant Borel measure μ on a Hausdorff topological group, a compact subgroup K
 and an open subgroup H, one has [K : H ∩ K]·μ(H ∩ K) = μ(K). -/
 @[to_additive] lemma relIndex_mul_measure_inf : H.relIndex K * μ ↑(H ⊓ K) = μ K := by
-  have e : MeasurableEmbedding K.subtype := .subtype_coe hK.measurableSet
+  have e : MeasurableEmbedding K.subtype := .subtypeVal hK.measurableSet
   simpa [↓e.comap_apply, ↓← Subgroup.coe_map] using! @Subgroup.index_mul_measure _ _ _ _ _
-    ⟨hK.relIndex_ne_zero hH⟩ (e.2 hH.measurableSet) _ (.comap μ e)
+    ⟨hK.relIndex_ne_zero hH⟩ (e.measurable hH.measurableSet) _ (.comap μ e)
 
 @[to_additive measure_inter_eq_inv_relIndex_add] lemma measure_inter_eq_inv_relIndex (h : μ K = 1) :
   μ (H ∩ K) = (↑(H.relIndex K))⁻¹ := by
@@ -195,8 +195,10 @@ omit hK hH
 /-- Jacobi's formula at the identity: if a curve γ of complex n×n matrices has γ(s) = 1 and
 derivative Y at s, then t ↦ det γ(t) has derivative tr Y at s. -/
 lemma hasDerivAt_det {γ : ℝ → Matrix n n ℂ} {Y s} (e : γ s = 1) (h : HasDerivAt γ Y s) :
-    HasDerivAt (γ · |>.det) Y.trace s := ((ContinuousMultilinearMap.hasFDerivAt ⟨(@detRowAlternating
-    n _ _ ℂ _).1.restrictScalars ℝ, continuous_id.matrix_det⟩ _).comp_hasDerivAt s h).congr_deriv
+    HasDerivAt (γ · |>.det) Y.trace s := by
+  have derivative := (ContinuousMultilinearMap.hasFDerivAt ⟨(@detRowAlternating
+    n _ _ ℂ _).toMultilinearMap.restrictScalars ℝ, continuous_id.matrix_det⟩ _).comp_hasDerivAt s h
+  exact derivative.congr_deriv
     (by erw [_root_.sum_apply, ← _root_.funext fun _ ↦ cramer_transpose_apply ..]; aesop)
 
 lemma pderiv_comm {σ} a b (p : MvPolynomial σ B) : (p.pderiv b).pderiv a = (p.pderiv a).pderiv

@@ -48,7 +48,7 @@ theorem coeff_p1_pow {k : ℕ} (T : Type) [Fintype T] (w : Fin k →₀ ℕ) :
       rw [Finset.prod_const_one])]
   -- Step 3: Extract coefficients
   rw [MvPolynomial.coeff_sum]
-  simp only [coeff_monomial]
+  simp only [coeff_monomial, eq_comm (a := w)]
   -- Step 4: Rewrite condition from Finsupp equality to pointwise filter-card
   have cond_iff : ∀ t : T → Fin k,
       ((∑ i : T, Finsupp.single (t i) 1) = w) ↔
@@ -57,8 +57,8 @@ theorem coeff_p1_pow {k : ℕ} (T : Type) [Fintype T] (w : Fin k →₀ ℕ) :
     intro t
     rw [DFunLike.ext_iff]
     refine forall_congr' fun a => ?_
-    rw [Finsupp.finsetSum_apply]
-    simp only [Finsupp.single_apply]
+    rw [_root_.sum_apply]
+    simp only [Finsupp.single_apply, eq_comm (a := a)]
     constructor
     · intro h
       rw [← h]

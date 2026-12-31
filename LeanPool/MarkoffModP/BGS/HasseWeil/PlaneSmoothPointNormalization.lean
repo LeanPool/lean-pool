@@ -170,9 +170,9 @@ quadratic constant-field extension satisfies square Frobenius. -/
 theorem squareExtensionClosedPoint_residue_squareFrobenius
     (f : MvPolynomial (Fin 2) K)
     (m : SquareExtensionClosedPoint K p f) :
-    ∀ z : m.1.asIdeal.ResidueField,
+    ∀ z : m.val.asIdeal.ResidueField,
       z ^ (Fintype.card K) ^ 2 = z := by
-  obtain ⟨w, hw⟩ := m.2
+  obtain ⟨w, hw⟩ := m.property
   let wf : SquareExtensionClosedPointFiber K p f m :=
     ⟨w, Subtype.ext hw⟩
   let ι := squareExtensionFiberResidueAlgHom K p f m wf
@@ -192,14 +192,14 @@ does not belong to the point's affine maximal ideal. -/
 theorem squareExtensionPoint_pderiv_not_mem_maximalIdeal
     (f : MvPolynomial (Fin 2) K)
     (z : SquareExtensionAffinePoint K p f)
-    (hregular : MvPolynomial.eval ![z.1.1, z.1.2]
+    (hregular : MvPolynomial.eval ![z.val.1, z.val.2]
       (MvPolynomial.map (algebraMap K (SquareExtension K p))
         (MvPolynomial.pderiv 1 f)) ≠ 0) :
     planeCurveQuotientMap f (MvPolynomial.pderiv 1 f) ∉
       (squareExtensionPointMaximalIdeal K p f z).asIdeal := by
   rw [squareExtensionPointMaximalIdeal_asIdeal, RingHom.mem_ker]
   change MvPolynomial.eval₂ (algebraMap K (SquareExtension K p))
-      ![z.1.1, z.1.2] (MvPolynomial.pderiv 1 f) ≠ 0
+      ![z.val.1, z.val.2] (MvPolynomial.pderiv 1 f) ≠ 0
   rw [MvPolynomial.eval₂_eq_eval_map]
   exact hregular
 
@@ -211,16 +211,16 @@ theorem squareExtensionClosedPoint_asIdeal_ne_bot_of_partialY
     {f : MvPolynomial (Fin 2) K}
     (hf : Irreducible f)
     (m : SquareExtensionClosedPoint K p f)
-    (hsmooth : planeCurvePartialY f ∉ m.1.asIdeal) :
+    (hsmooth : planeCurvePartialY f ∉ m.val.asIdeal) :
     letI := planeCurveCoordinateRing_isDomain hf
-    m.1.asIdeal ≠ ⊥ := by
+    m.val.asIdeal ≠ ⊥ := by
   let : IsDomain (PlaneCurveCoordinateRing f) :=
     planeCurveCoordinateRing_isDomain hf
   let A := PlaneCurveCoordinateRing f
-  obtain ⟨z, hz⟩ := m.2
+  obtain ⟨z, hz⟩ := m.property
   let r : A := planeCurveCoordinate f 0 ^ (Nat.card K) ^ 2 -
     planeCurveCoordinate f 0
-  have hr : r ∈ m.1.asIdeal := by
+  have hr : r ∈ m.val.asIdeal := by
     rw [← hz]
     change planeCurveCoordinate f 0 ^ (Nat.card K) ^ 2 -
       planeCurveCoordinate f 0 ∈
@@ -372,9 +372,9 @@ theorem squareExtensionClosedPoint_localization_isDiscreteValuationRing
     {f : MvPolynomial (Fin 2) K}
     (hf : Irreducible f)
     (m : SquareExtensionClosedPoint K p f)
-    (hsmooth : planeCurvePartialY f ∉ m.1.asIdeal) :
+    (hsmooth : planeCurvePartialY f ∉ m.val.asIdeal) :
     letI := planeCurveCoordinateRing_isDomain hf
-    IsDiscreteValuationRing (Localization.AtPrime m.1.asIdeal) := by
+    IsDiscreteValuationRing (Localization.AtPrime m.val.asIdeal) := by
   let : IsDomain (PlaneCurveCoordinateRing f) :=
     planeCurveCoordinateRing_isDomain hf
   let A := PlaneCurveCoordinateRing f
@@ -383,24 +383,24 @@ theorem squareExtensionClosedPoint_localization_isDiscreteValuationRing
   have hd0 : d ≠ 0 := by
     intro hd
     apply hsmooth
-    change d ∈ m.1.asIdeal
+    change d ∈ m.val.asIdeal
     rw [hd]
-    exact m.1.asIdeal.zero_mem
+    exact m.val.asIdeal.zero_mem
   let : IsDomain Ad := IsLocalization.Away.isDomain Ad hd0
   have hdisj : Disjoint ((Submonoid.powers d : Submonoid A) : Set A)
-      (m.1.asIdeal : Set A) := by
+      (m.val.asIdeal : Set A) := by
     rw [Ideal.disjoint_powers_iff_notMem_of_isPrime]
     exact hsmooth
-  let q : Ideal Ad := Ideal.map (algebraMap A Ad) m.1.asIdeal
+  let q : Ideal Ad := Ideal.map (algebraMap A Ad) m.val.asIdeal
   let hqPrime : q.IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint
-      (Submonoid.powers d) Ad m.1.asIdeal m.1.isMaximal.isPrime hdisj
-  have hunder : q.comap (algebraMap A Ad) = m.1.asIdeal := by
+      (Submonoid.powers d) Ad m.val.asIdeal m.val.isMaximal.isPrime hdisj
+  have hunder : q.comap (algebraMap A Ad) = m.val.asIdeal := by
     exact IsLocalization.under_map_of_isPrime_disjoint
-      (Submonoid.powers d) Ad m.1.isMaximal.isPrime hdisj
+      (Submonoid.powers d) Ad m.val.isMaximal.isPrime hdisj
   let hunderMax : (q.comap (algebraMap A Ad)).IsMaximal := by
     rw [hunder]
-    exact m.1.isMaximal
+    exact m.val.isMaximal
   let hqMax : q.IsMaximal := by
     exact IsLocalization.isMaximal_of_isMaximal_under (Submonoid.powers d) Ad q
   let S := Localization.AtPrime q
@@ -408,7 +408,7 @@ theorem squareExtensionClosedPoint_localization_isDiscreteValuationRing
   let : IsDomain S := IsLocalization.isDomain_of_atPrime S q
   let : Algebra A S := inferInstance
   let : IsScalarTower A Ad S := inferInstance
-  let hSatPrime : IsLocalization.AtPrime S m.1.asIdeal := by
+  let hSatPrime : IsLocalization.AtPrime S m.val.asIdeal := by
     have hlocal : IsLocalization.AtPrime S
         (q.comap (algebraMap A Ad)) :=
       IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
@@ -441,12 +441,12 @@ theorem squareExtensionClosedPoint_localization_isDiscreteValuationRing
       (TensorProduct S k (KaehlerDifferential K S)) = 1 := by
     rw [Module.finrank_eq_card_basis bk, hcardI]
     exact planeCurvePartialYSubmersivePresentation_dimension f
-  obtain ⟨z, hz⟩ := m.2
+  obtain ⟨z, hz⟩ := m.property
   let zf : SquareExtensionClosedPointFiber K p f m :=
     ⟨z, Subtype.ext hz⟩
   let ι := squareExtensionFiberResidueAlgHom K p f m zf
-  let : Finite m.1.asIdeal.ResidueField := Finite.of_injective ι ι.injective
-  let eResidue := atPrimeResidueAlgEquiv K A S m.1.asIdeal
+  let : Finite m.val.asIdeal.ResidueField := Finite.of_injective ι ι.injective
+  let eResidue := atPrimeResidueAlgEquiv K A S m.val.asIdeal
   let : Finite k := Finite.of_injective eResidue.symm eResidue.symm.injective
   let : Algebra.IsSeparable K k := inferInstance
   let : Algebra.FormallyEtale K k :=
@@ -477,7 +477,7 @@ theorem squareExtensionClosedPoint_localization_isDiscreteValuationRing
   have hcotangent : Module.finrank k (IsLocalRing.CotangentSpace S) ≤ 1 := by
     rw [← htarget]
     exact cotangentMap.finrank_le_finrank_of_injective hcotangentMap
-  have hm0 : m.1.asIdeal ≠ ⊥ :=
+  have hm0 : m.val.asIdeal ≠ ⊥ :=
     squareExtensionClosedPoint_asIdeal_ne_bot_of_partialY
       K p hf m hsmooth
   have hnotField : ¬ IsField S :=
@@ -488,8 +488,8 @@ theorem squareExtensionClosedPoint_localization_isDiscreteValuationRing
     ((IsDiscreteValuationRing.TFAE S hnotField).out 5 1).mp hprincipal
   let : IsDiscreteValuationRing S := hSDvr
   exact IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
-    (IsLocalization.algEquiv m.1.asIdeal.primeCompl S
-      (Localization.AtPrime m.1.asIdeal)).toRingEquiv
+    (IsLocalization.algEquiv m.val.asIdeal.primeCompl S
+      (Localization.AtPrime m.val.asIdeal)).toRingEquiv
 
 section CommonLocalization
 
@@ -544,8 +544,8 @@ private theorem residue_finrank_eq_of_regular_dominating_valuation
     Localization.subalgebra.isLocalization_ofField E
       m.asIdeal.primeCompl m.asIdeal.primeCompl_le_nonZeroDivisors
   let eW : Wsub ≃+* W :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
+    { toFun := fun x => ⟨x.val, x.property⟩
+      invFun := fun x => ⟨x.val, x.property⟩
       left_inv := fun x => Subtype.ext rfl
       right_inv := fun x => Subtype.ext rfl
       map_add' := fun _ _ => rfl
@@ -596,8 +596,8 @@ private theorem residue_finrank_eq_of_regular_dominating_valuation
     ValuationSubring.eq_of_le_of_ne_top W hWV hV
   have hWR : W = R := hWVeq.trans hspec.symm
   let eWR : W ≃+* R :=
-    { toFun := fun x => ⟨x.1, by rw [← hWR]; exact x.2⟩
-      invFun := fun x => ⟨x.1, by rw [hWR]; exact x.2⟩
+    { toFun := fun x => ⟨x.val, by rw [← hWR]; exact x.property⟩
+      invFun := fun x => ⟨x.val, by rw [hWR]; exact x.property⟩
       left_inv := fun x => Subtype.ext rfl
       right_inv := fun x => Subtype.ext rfl
       map_add' := fun _ _ => rfl
@@ -605,7 +605,7 @@ private theorem residue_finrank_eq_of_regular_dominating_valuation
   let : Algebra A R :=
     RingHom.toAlgebra (eWR.toRingHom.comp (algebraMap A W))
   let eWRAlg : W ≃ₐ[A] R :=
-    { eWR with commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes eWR fun _ => rfl
   let : IsLocalization m.asIdeal.primeCompl R :=
     IsLocalization.isLocalization_of_algEquiv
       m.asIdeal.primeCompl eWRAlg
@@ -626,7 +626,7 @@ variable {B R : Type*} [CommRing B] [CommRing R]
   [IsScalarTower K B R] [IsLocalRing R]
   (m : SquareExtensionClosedPoint K p f)
   (q : Ideal B) [q.IsMaximal]
-  [IsLocalization.AtPrime R m.1.asIdeal]
+  [IsLocalization.AtPrime R m.val.asIdeal]
   [IsLocalization.AtPrime R q]
 
 omit [DecidableEq K] in
@@ -637,7 +637,7 @@ theorem squareExtensionClosedPoint_commonLocalization_residue_finrank_le_two :
     Module.finrank K q.ResidueField ≤ 2 := by
   rw [← finrank_residueField_eq_of_commonLocalization
     (C := K) (A := PlaneCurveCoordinateRing f) (B := B) (R := R)
-      m.1.asIdeal q]
+      m.val.asIdeal q]
   exact squareExtensionClosedPoint_residueDegree_le_two K p f m
 
 omit [DecidableEq K] in
@@ -649,7 +649,7 @@ theorem squareExtensionClosedPoint_commonLocalization_residue_squareFrobenius :
     ∀ z : q.ResidueField, z ^ (Fintype.card K) ^ 2 = z := by
   let e := atPrimeResidueAlgEquivOfCommonLocalization
     (C := K) (A := PlaneCurveCoordinateRing f) (B := B) (R := R)
-      m.1.asIdeal q
+      m.val.asIdeal q
   intro z
   apply e.symm.injective
   simpa using
@@ -667,7 +667,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_placeDegree_eq_residueDe
     (hf : Irreducible f)
     (hpartialSecond : MvPolynomial.pderiv 1 f ≠ 0)
     (m : SquareExtensionClosedPoint K p f)
-    (hsmooth : planeCurvePartialY f ∉ m.1.asIdeal) :
+    (hsmooth : planeCurvePartialY f ∉ m.val.asIdeal) :
     let := planeCurveCoordinateRing_isDomain hf
     let hx := firstCoordinate_transcendental hf
       (degreeOf_second_pos_of_pderiv_ne_zero hpartialSecond)
@@ -687,7 +687,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_placeDegree_eq_residueDe
     finiteExtensionPlaceDegree K (PlaneCurveFunctionField f)
         (.inl (squareExtensionClosedPointExhaustiveFinitePlace
           K p hf hpartialSecond m)) =
-      Module.finrank K m.1.asIdeal.ResidueField := by
+      Module.finrank K m.val.asIdeal.ResidueField := by
   intro domainModel hx ratFuncModel polynomialModel towerModel finiteModel separableModel
     decidableModel
   let A := PlaneCurveCoordinateRing f
@@ -723,10 +723,10 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_placeDegree_eq_residueDe
   let : Algebra K R :=
     RingHom.toAlgebra ((algebraMap B R).comp (algebraMap K B))
   let : IsScalarTower K B R := IsScalarTower.of_algebraMap_eq' rfl
-  let : IsDiscreteValuationRing (Localization.AtPrime m.1.asIdeal) :=
+  let : IsDiscreteValuationRing (Localization.AtPrime m.val.asIdeal) :=
     squareExtensionClosedPoint_localization_isDiscreteValuationRing K p hf m hsmooth
   have hresidue := residue_finrank_eq_of_regular_dominating_valuation K A B E
-    m.1 q.asIdeal R
+    m.val q.asIdeal R
     (squareExtensionClosedPoint_asIdeal_ne_bot_of_partialY K p hf m hsmooth)
     (squareExtensionClosedPointExhaustiveFinitePlace_spec K p hf hpartialSecond m)
     (fun c => by
@@ -801,7 +801,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_placeDegree_le_two_of_pa
     (hf : Irreducible f)
     (hpartialSecond : MvPolynomial.pderiv 1 f ≠ 0)
     (m : SquareExtensionClosedPoint K p f)
-    (hsmooth : planeCurvePartialY f ∉ m.1.asIdeal) :
+    (hsmooth : planeCurvePartialY f ∉ m.val.asIdeal) :
     letI := planeCurveCoordinateRing_isDomain hf
     let hx := firstCoordinate_transcendental hf
       (degreeOf_second_pos_of_pderiv_ne_zero hpartialSecond)
@@ -851,7 +851,7 @@ theorem squareExtensionClosedPointExhaustiveFinitePlace_residue_squareFrobenius_
     (hf : Irreducible f)
     (hpartialSecond : MvPolynomial.pderiv 1 f ≠ 0)
     (m : SquareExtensionClosedPoint K p f)
-    (hsmooth : planeCurvePartialY f ∉ m.1.asIdeal) :
+    (hsmooth : planeCurvePartialY f ∉ m.val.asIdeal) :
     letI := planeCurveCoordinateRing_isDomain hf
     let hx := firstCoordinate_transcendental hf
       (degreeOf_second_pos_of_pderiv_ne_zero hpartialSecond)
@@ -908,7 +908,7 @@ noncomputable def affinePlaneCurvePointResidueAlgEquiv
     { planeCurvePointEval f z with
       commutes' := planeCurvePointEval_algebraMap f z }
   let eQuot : (A ⧸ m.asIdeal) ≃ₐ[K] K := by
-    change (A ⧸ RingHom.ker ev.toRingHom) ≃ₐ[K] K
+    change (A ⧸ RingHom.ker (ev : A →+* K)) ≃ₐ[K] K
     exact Ideal.quotientKerAlgEquivOfSurjective
       (planeCurvePointEval_surjective f z)
   let eResidue : (A ⧸ m.asIdeal) ≃ₐ[K] m.asIdeal.ResidueField :=
@@ -928,7 +928,7 @@ theorem affinePointExhaustiveFinitePlace_degree_eq_one_of_partialY
     (hpartialFirst : MvPolynomial.pderiv 0 f ≠ 0)
     (hpartialSecond : MvPolynomial.pderiv 1 f ≠ 0)
     (z : AffinePlaneCurvePoint f)
-    (hregular : MvPolynomial.eval ![z.1.1, z.1.2]
+    (hregular : MvPolynomial.eval ![z.val.1, z.val.2]
       (MvPolynomial.pderiv 1 f) ≠ 0) :
     let := planeCurveCoordinateRing_isDomain hf
     let hx := firstCoordinate_transcendental hf
@@ -987,11 +987,11 @@ theorem affinePointExhaustiveFinitePlace_degree_eq_one_of_partialY
   let eCenter := affinePlaneCurvePointResidueAlgEquiv K z
   let : Finite m.asIdeal.ResidueField :=
     Finite.of_injective eCenter eCenter.injective
-  let r0 : A := planeCurveCoordinate f 0 - algebraMap K A z.1.1
+  let r0 : A := planeCurveCoordinate f 0 - algebraMap K A z.val.1
   have hr0mem : r0 ∈ m.asIdeal :=
     firstCoordinate_sub_mem_affinePlaneCurvePointMaximalIdeal z
   have hr0mapEq : algebraMap A E r0 =
-      planeCurveFunction f 0 - algebraMap K E z.1.1 := by
+      planeCurveFunction f 0 - algebraMap K E z.val.1 := by
     simp only [r0, map_sub]
     rfl
   have hr0map : algebraMap A E r0 ≠ 0 := by
@@ -1007,7 +1007,7 @@ theorem affinePointExhaustiveFinitePlace_degree_eq_one_of_partialY
     simpa [hm] using hr0mem
   have hsmooth : planeCurvePartialY f ∉ m.asIdeal := by
     change planeCurvePointEval f z (planeCurvePartialY f) ≠ 0
-    change MvPolynomial.eval ![z.1.1, z.1.2]
+    change MvPolynomial.eval ![z.val.1, z.val.2]
       (MvPolynomial.pderiv 1 f) ≠ 0
     exact hregular
   let : IsDiscreteValuationRing (Localization.AtPrime m.asIdeal) :=

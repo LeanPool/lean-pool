@@ -303,13 +303,13 @@ theorem dist_le_of_oarc_disc
     exact Nat.zero_le _
   obtain ⟨hResp', K', ins', hrad', hslope', hd'_eq⟩ := id hd'
   obtain ⟨e⟩ := id hF
-  let φ : C(Circle, S) := ⟨fun z => (e z).1, continuous_subtype_val.comp e.continuous⟩
+  let φ : C(Circle, S) := ⟨fun z => (e z).val, continuous_subtypeVal.comp e.continuous⟩
   have hφ_inj : Function.Injective φ := Subtype.val_injective.comp e.injective
   have hran : range φ = F := by
     ext x
     constructor
     · rintro ⟨z, rfl⟩
-      exact (e z).2
+      exact (e z).property
     · intro hx
       exact ⟨e.symm ⟨x, hx⟩, by simp [φ]⟩
   have hhit_eq : φ '' {z : Circle | φ z ∈ Γ'.U} = F ∩ Γ'.U := by
@@ -317,7 +317,7 @@ theorem dist_le_of_oarc_disc
     simp only [mem_image, mem_ofPred_eq, mem_inter_iff]
     constructor
     · rintro ⟨z, hz, rfl⟩
-      exact ⟨(e z).2, hz⟩
+      exact ⟨(e z).property, hz⟩
     · rintro ⟨hxF, hxU⟩
       exact ⟨e.symm ⟨x, hxF⟩, by simpa [φ] using hxU, by simp [φ]⟩
   have hFU_eq : F ∩ Γ'.U = F ∩ Γ'.V := by
@@ -375,12 +375,12 @@ theorem ncard_V_le_one_of_E_empty [ConnectedSpace S]
     have hyx : y ≠ x := fun h => (hbdD ▸ hy).2 (h ▸ hxD')
     exact hDO hyD ⟨hU_eq ▸ hyU, hyx⟩
   have hF := hD.isOArc_discBd
-  have hbdne : (discBd D).Nonempty := by obtain ⟨φ⟩ := hF; exact ⟨_, (φ 1).2⟩
+  have hbdne : (discBd D).Nonempty := by obtain ⟨φ⟩ := hF; exact ⟨_, (φ 1).property⟩
   have hbdconn : IsPreconnected (discBd D) := by
     obtain ⟨φ⟩ := hF
-    have : discBd D = range fun w => (φ w).1 := by
+    have : discBd D = range fun w => (φ w).val := by
       ext y
-      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨w, rfl⟩; exact (φ w).2⟩
+      exact ⟨fun hy => ⟨φ.symm ⟨y, hy⟩, by simp⟩, by rintro ⟨w, rfl⟩; exact (φ w).property⟩
     rw [this]
     exact isPreconnected_range (by fun_prop)
   obtain ⟨y, hy⟩ := hbdne
@@ -507,7 +507,7 @@ theorem theorem_7_9_unique
       have hsep := hU₁.isSeparation hAB
       have hVA_empty : A.vertexSet = ∅ := by
         by_contra hne
-        obtain ⟨x, hxA⟩ := Set.nonempty_iff_ne_empty.mpr hne
+        obtain ⟨x, hxA⟩ := Set.ne_empty_iff_nonempty.mp hne
         have hxV : x ∈ Γ'.V := hsep.left_le.vertexSet_subset hxA
         have hV_eq : Γ'.V = {x} := by
           apply Set.Subset.antisymm _ (Set.singleton_subset_iff.mpr hxV)

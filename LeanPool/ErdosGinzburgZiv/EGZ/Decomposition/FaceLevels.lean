@@ -66,12 +66,12 @@ theorem lowerAnchor_rechart_level_lt (hΓ : Γ.carrier ⊂ (Φ.flag.polytope anc
 old anchor. -/
 theorem lower_rechart_level_lt (hΓ : Γ.carrier ⊂ (Φ.flag.polytope anchor).carrier)
     (x : (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp).flag.Node)
-    (hx : x.1.1.2 = 0) : Φ.level anchor <
+    (hx : x.val.val.2 = 0) : Φ.level anchor <
       (Rechart.decomposition (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp)
         C hp hinj hcenter).level x := by
   have hxa : x ≤ (lowerAnchor Φ anchor hp Γ) := by
-    change x.1.1.1 ≤ anchor ∧ x.1.1.2 ≤ (0 : Fin 2)
-    exact ⟨x.1.2 hx, by rw [hx]⟩
+    change x.val.val.1 ≤ anchor ∧ x.val.val.2 ≤ (0 : Fin 2)
+    exact ⟨x.val.property hx, by rw [hx]⟩
   exact (lowerAnchor_rechart_level_lt Φ anchor hp Γ C hinj hcenter hΓ).trans_le
     ((Rechart.decomposition (decomposition Φ anchor (Φ.faceSelector anchor Γ) hp)
       C hp hinj hcenter).level_antitone hxa)

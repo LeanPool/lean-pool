@@ -145,7 +145,7 @@ lemma measure_le_or_basicBetween (C : LoadedCluster tab)
         (QuasiTab.build C.lambdaTwo C.stepOfL Hist Δ).atOpt t = some n →
         (n.label = Δ ∨ ltSequent n.label Δ) /- this was ≤ -/ ∨ C.Q.BasicBetween x (x ++ t) := by
   intro Hist Δ
-  induction Hist, Δ using QuasiTab.build.induct (inC := C.lambdaTwo) with
+  induction Hist, Δ using QuasiTab.build_induction (inC := C.lambdaTwo) with
   | case1 Hist Δ h IH =>
     intro x hx t n ht
     rw [QuasiTab.build_of_node h] at hx ht
@@ -154,7 +154,9 @@ lemma measure_le_or_basicBetween (C : LoadedCluster tab)
     have hx2 : C.Q.atOpt (x ++ [0]) = some (.QNode .two Δ [.QNode .three Δ next]) :=
       QuasiTab.atOpt_child hx (by simp)
     have hx3 : C.Q.atOpt (x ++ [0, 0]) = some (.QNode .three Δ next) := by
-      simpa using QuasiTab.atOpt_child hx2 (i := 0) (by simp)
+      have hchild : C.Q.atOpt ((x ++ [0]) ++ [0]) = some (.QNode .three Δ next) :=
+        QuasiTab.atOpt_child hx2 (by simp)
+      simpa using hchild
     rcases QuasiTab.atOpt_in_typeOneNode ht with rfl | rfl | rfl | ⟨i, t', hi, rfl, ht'⟩
     · simp only [QuasiTab.atOpt, Option.some.injEq] at ht
       subst ht
@@ -178,7 +180,9 @@ lemma measure_le_or_basicBetween (C : LoadedCluster tab)
         · rw [QuasiTab.labelAt, hx3]; rfl
       · have hat : C.Q.atOpt (x ++ [0, 0] ++ [i])
             = some (QuasiTab.build C.lambdaTwo C.stepOfL (Δ :: Hist) (C.stepOfL Δ)[i]) := by
-          rw [QuasiTab.atOpt_child hx3 hi, hnexti]
+          have hchild : C.Q.atOpt (x ++ [0, 0] ++ [i]) = some next[i] :=
+            QuasiTab.atOpt_child hx3 hi
+          rw [hchild, hnexti]
         have hIH := IH (C.stepOfL Δ)[i] (x ++ [0, 0] ++ [i]) hat t' n (by rwa [hnexti] at ht')
         have hstepmem : (C.stepOfL Δ)[i] ∈ C.stepOf Δ :=
           (Finset.mem_seqSort (C.stepOf Δ)).mp (List.getElem_mem hilt)
@@ -213,7 +217,7 @@ lemma build_repeat_basicBetween (C : LoadedCluster tab)
       ∀ z c, x <+: z → C.Q.isRepeatLeaf z → C.Q.companionOpt z = some c → x <+: c →
         C.Q.BasicBetween c z := by
   intro Hist Δ
-  induction Hist, Δ using QuasiTab.build.induct (inC := C.lambdaTwo) with
+  induction Hist, Δ using QuasiTab.build_induction (inC := C.lambdaTwo) with
   | case1 Hist Δ h IH =>
     intro x hx z c hxz hrep hc hxc
     obtain ⟨t, rfl⟩ := hxz
@@ -228,7 +232,9 @@ lemma build_repeat_basicBetween (C : LoadedCluster tab)
     have hx2 : C.Q.atOpt (x ++ [0]) = some (.QNode .two Δ [.QNode .three Δ next]) :=
       QuasiTab.atOpt_child hx (by simp)
     have hx3 : C.Q.atOpt (x ++ [0, 0]) = some (.QNode .three Δ next) := by
-      simpa using QuasiTab.atOpt_child hx2 (i := 0) (by simp)
+      have hchild : C.Q.atOpt ((x ++ [0]) ++ [0]) = some (.QNode .three Δ next) :=
+        QuasiTab.atOpt_child hx2 (by simp)
+      simpa using hchild
     obtain ⟨n, hn⟩ := Option.isSome_iff_exists.mp (QuasiTab.isSome_atOpt_of_isLeafAt hzleaf)
     have hnt : (QuasiTab.QNode Typ.one Δ [.QNode .two Δ [.QNode .three Δ next]]).atOpt t
         = some n := by
@@ -253,7 +259,9 @@ lemma build_repeat_basicBetween (C : LoadedCluster tab)
         simp [hnextdef]
       have hxi : C.Q.atOpt (x ++ [0, 0] ++ [i])
           = some (QuasiTab.build C.lambdaTwo C.stepOfL (Δ :: Hist) (C.stepOfL Δ)[i]) := by
-        rw [QuasiTab.atOpt_child hx3 hi, hnexti]
+        have hchild : C.Q.atOpt (x ++ [0, 0] ++ [i]) = some next[i] :=
+          QuasiTab.atOpt_child hx3 hi
+        rw [hchild, hnexti]
       have hprefz : x ++ [0, 0] ++ [i] <+: x ++ 0 :: 0 :: i :: t' := ⟨t', by simp⟩
       have heq : x ++ [0, 0] ++ [i] ++ t' = x ++ 0 :: 0 :: i :: t' := by simp
       by_cases hcx : c = x
@@ -546,7 +554,7 @@ lemma satDown_three_basic {Δ Y y ys} (hS : C.SatDownFacts) (hΔ : Δ ∈ C.lamb
     distance_list_iff_relate_Seq.mpr hgam
   have hone : distance M (·A : Program) v v' = 1 := by
     simp only [distance, ite_eq_left hAv']
-  have hw0Y : evaluate M (w0 : W) (~ Y.loadedFma) := by rw [hfma]; exact w0.2
+  have hw0Y : evaluate M (w0 : W) (~ Y.loadedFma) := by rw [hfma]; exact w0.property
   have hwdY : witDist M v' Y ≤ distanceList M v' (w0 : W) Y.loadedProgs :=
     iInf_le (fun w : {w : W // evaluate M w (~ Y.loadedFma)} =>
       distanceList M v' w Y.loadedProgs) ⟨(w0 : W), hw0Y⟩
@@ -592,9 +600,8 @@ lemma satDown_three_not_basic {Δ next} (hS : C.SatDownFacts) (hΔ : Δ ∈ C.la
   have hi' : i < next.length := by omega
   rw [C.iitp_three_not_basic hx hb, QFormula.evalQ_conj] at hι
   have hii : QFormula.evalQ M g v (C.iitp θ (x ++ [i])) := by
-    refine hι _ ?_
-    rw [← C.iitpList_getElem_eq_iitp hx hi']
-    exact List.getElem_mem _
+    exact hι _ (List.mem_iff_getElem.mpr
+      ⟨i, QuasiTab.length_iitpList.symm ▸ hi', C.iitpList_getElem_eq_iitp hx hi'⟩)
   obtain ⟨z, hz, Y, u, h1, h2, h3, h4, h5⟩ :=
     IH i hi' W M g v _ (hlab i hi) hright hii
   refine ⟨z, QuasiTab.cycs_subset_of_qedge _ hcomp (QuasiTab.qedge_snoc hx hi') z hz,
@@ -682,7 +689,7 @@ lemma satDown_build (C : LoadedCluster tab) (hS : C.SatDownFacts)
       C.Q.atOpt x = some (QuasiTab.build C.lambdaTwo C.stepOfL Hist Δ) →
       C.SatDown θ x := by
   intro Hist Δ
-  induction Hist, Δ using QuasiTab.build.induct (inC := C.lambdaTwo) with
+  induction Hist, Δ using QuasiTab.build_induction (inC := C.lambdaTwo) with
   | case1 Hist Δ h IH =>
     intro x hx
     rw [QuasiTab.build_of_node h] at hx
@@ -698,14 +705,19 @@ lemma satDown_build (C : LoadedCluster tab) (hS : C.SatDownFacts)
     have hchildlab : ∀ i, (hi : i < (C.stepOfL Δ).length) →
         C.Q.labelAt ((x ++ [0]) ++ [0] ++ [i]) = some ((C.stepOfL Δ)[i]'hi) := by
       intro i hi
-      rw [QuasiTab.labelAt, QuasiTab.atOpt_child h3 (by omega)]
+      have hi' : i < next.length := by omega
+      have hchild : C.Q.atOpt ((x ++ [0]) ++ [0] ++ [i]) = some next[i] :=
+        QuasiTab.atOpt_child h3 hi'
+      rw [QuasiTab.labelAt, hchild]
       simp [hnextdef]
     have IHchild : ∀ i, i < next.length → C.SatDown θ ((x ++ [0]) ++ [0] ++ [i]) := by
       intro i hi
       have hi' : i < (C.stepOfL Δ).length := by omega
       have hat : C.Q.atOpt ((x ++ [0]) ++ [0] ++ [i])
           = some (QuasiTab.build C.lambdaTwo C.stepOfL (Δ :: Hist) (C.stepOfL Δ)[i]) := by
-        rw [QuasiTab.atOpt_child h3 hi]
+        have hchild : C.Q.atOpt ((x ++ [0]) ++ [0] ++ [i]) = some next[i] :=
+          QuasiTab.atOpt_child h3 hi
+        rw [hchild]
         simp [hnextdef]
       exact IH (C.stepOfL Δ)[i] _ hat
     have h3sat : C.SatDown θ ((x ++ [0]) ++ [0]) := by

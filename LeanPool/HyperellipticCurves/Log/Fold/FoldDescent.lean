@@ -288,7 +288,7 @@ private theorem aeval_cuspSpec_descRate (D B : ℕ)
             (single (-(2 * (descRate D B g i : ℤ))) 1 : LaurentSeries K))
           (Sum.elim (fun i : Fin g ↦ single (-((2 * g + 1) * (descRate D B g i : ℤ))) 1)
             fun _ : Fin (2 * g + 1) ↦ 0)) P := by
-  refine (aeval_bind₁ _ (cuspSpec K g) P).trans ?_
+  refine (comp_aeval_apply (f := cuspSpec K g) _ P).trans ?_
   have hfun : (fun s ↦ MvPolynomial.aeval (fun i : Fin g ↦
         (single (-(descRate D B g i : ℤ)) 1 : LaurentSeries K)) (cuspSpec K g s))
       = Sum.elim (fun i : Fin g ↦

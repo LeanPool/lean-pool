@@ -35,7 +35,7 @@ private theorem buGaussian_memLp_of_local_l2
     (hfin : (∫⁻ z in U, ‖f z‖ₑ ^ (2 : ℝ)) < ⊤) :
     MemLp f 2 (volume.restrict U) := by
   have hrestrict : MemLp f 2 (volume.restrict U) := by
-    apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    apply (memLp_iff_lintegral_rpow_eNorm_lt_top
       (p := (2 : ℝ≥0∞)) (μ := volume.restrict U) (by norm_num) (by norm_num)
       hlocal.aestronglyMeasurable).2
     simpa using hfin

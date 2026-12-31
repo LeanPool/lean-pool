@@ -41,7 +41,7 @@ theorem isAExtension_trans {R S U : NSubring T}
   le := le_trans h₁.le h₂.le
   -- Primality lifts through each link of the chain R ≤ S ≤ U
   primes_preserved r hr :=
-    h₂.primes_preserved ⟨r.1, h₁.le r.2⟩ (h₁.primes_preserved r hr)
+    h₂.primes_preserved ⟨r.val, h₁.le r.property⟩ (h₁.primes_preserved r hr)
   card_le :=
     -- max(ℵ₀, #U) ≤ max(ℵ₀, max(ℵ₀, #R)) = max(ℵ₀, #R) by idempotence
     h₂.card_le.trans ((max_le_max_left _ h₁.card_le).trans (by rw [← max_assoc, max_self]))
@@ -99,13 +99,13 @@ private theorem close_up_all_mk_next
       R'.carrier ≤ Sk1.carrier ∧
       ((c_R' : T) ∈ Ideal.map R'.carrier.subtype (Ideal.span ↑gens) →
         ∃ (hle : R'.carrier ≤ Sk1.carrier),
-          (⟨(c_R' : T), hle c_R'.2⟩ : Sk1.carrier) ∈
+          (⟨(c_R' : T), hle c_R'.property⟩ : Sk1.carrier) ∈
             Ideal.map (Subring.inclusion hle) (Ideal.span ↑gens)) := by
   have : DecidableEq Sk.carrier := Classical.decEq _
   -- Reindex the generators from R' into Sk via the inclusion R' ≤ Sk
   set inclR'Sk := Subring.inclusion hle_k
   set I_Sk := Ideal.span (↑(gens.image inclR'Sk) : Set Sk.carrier)
-  set c_Sk : Sk.carrier := ⟨(c_R' : T), hle_k c_R'.2⟩
+  set c_Sk : Sk.carrier := ⟨(c_R' : T), hle_k c_R'.property⟩
   have hI_eq : I_Sk = Ideal.map inclR'Sk (Ideal.span ↑gens) := by
     simp only [I_Sk, Ideal.map_span, Finset.coe_image]
   -- Split on whether c actually belongs to I·T; if not, Sk itself works
@@ -177,20 +177,20 @@ private theorem close_up_all_one_pass_union
     (R' : NSubring T) (hR' : Cardinal.mk R'.carrier < Cardinal.mk T) (f : ι → NSubring T)
     (hι_card : Cardinal.mk ι ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier))
     (hR'_le : ∀ p, ∃ (hle : R'.carrier ≤ (f p).carrier),
-      ∀ (r : R'.carrier), Prime r → Prime (⟨r.1, hle r.2⟩ : (f p).carrier))
+      ∀ (r : R'.carrier), Prime r → Prime (⟨r.val, hle r.property⟩ : (f p).carrier))
     (hcard : ∀ p, Cardinal.mk (f p).carrier ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier))
     (hchain : ∀ p q, q < p → ∃ (hle : (f q).carrier ≤ (f p).carrier),
-      ∀ (r : (f q).carrier), Prime r → Prime (⟨r.1, hle r.2⟩ : (f p).carrier))
+      ∀ (r : (f q).carrier), Prime r → Prime (⟨r.val, hle r.property⟩ : (f p).carrier))
     (hclose : ∀ (gens : Finset R'.carrier) (c : R'.carrier),
       (c : T) ∈ Ideal.map R'.carrier.subtype (Ideal.span ↑gens) →
       ∃ p, ∃ (hle : R'.carrier ≤ (f p).carrier),
-        (⟨(c : T), hle c.2⟩ : (f p).carrier) ∈
+        (⟨(c : T), hle c.property⟩ : (f p).carrier) ∈
           Ideal.map (Subring.inclusion hle) (Ideal.span ↑gens)) :
     ∃ S : NSubring T, IsAExtension R' S ∧ Cardinal.mk S.carrier < Cardinal.mk T ∧
       (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
         (c : T) ∈ Ideal.map R'.carrier.subtype I →
         ∃ (hle : R'.carrier ≤ S.carrier),
-          (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+          (⟨(c : T), hle c.property⟩ : S.carrier) ∈
             Ideal.map (Subring.inclusion hle) I) := by
   have hf_mono : ∀ ⦃a b : ι⦄, a ≤ b → (f a).carrier ≤ (f b).carrier := by
     intro a b hab
@@ -198,7 +198,7 @@ private theorem close_up_all_one_pass_union
     · exact le_refl _
     · exact (hchain b a hlt).choose
   have hf_primes : ∀ ⦃a b : ι⦄ (h : a ≤ b) (r : (f a).carrier),
-      Prime r → Prime (⟨r.1, hf_mono h r.2⟩ : (f b).carrier) := by
+      Prime r → Prime (⟨r.val, hf_mono h r.property⟩ : (f b).carrier) := by
     intro a b hab r hr
     rcases eq_or_lt_of_le hab with rfl | hlt
     · exact hr
@@ -211,7 +211,7 @@ private theorem close_up_all_one_pass_union
     (le_trans hι_card (max_le (le_max_left ..) R'.card_le))
   have hS_mem : ∀ (x : S.carrier), ∃ (α : ι), (x : T) ∈ (f α).carrier := by
     intro x
-    exact fchain.mem_union_iff.mp (hS_carrier ▸ x.2)
+    exact fchain.mem_union_iff.mp (hS_carrier ▸ x.property)
   -- R' ≤ f(p₀) ≤ S for any base index p₀
   let p₀ : ι := Classical.arbitrary ι
   have hR'_le_S : R'.carrier ≤ S.carrier := le_trans (hR'_le p₀).choose (hS_le p₀)
@@ -222,7 +222,7 @@ private theorem close_up_all_one_pass_union
       primes_preserved := by
         intro r hr
         exact transfinite_union_primes_preserved fchain S.carrier (fun α => hS_le α)
-          hS_mem p₀ ⟨(r : T), (hR'_le p₀).choose r.2⟩ ((hR'_le p₀).choose_spec r hr)
+          hS_mem p₀ ⟨(r : T), (hR'_le p₀).choose r.property⟩ ((hR'_le p₀).choose_spec r hr)
       card_le := by
         rw [hS_carrier]
         exact union_card_le_max R' fchain hι_card hcard }
@@ -260,7 +260,7 @@ private theorem close_up_all_one_pass_aux
       (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
         (c : T) ∈ Ideal.map R'.carrier.subtype I →
         ∃ (hle : R'.carrier ≤ S.carrier),
-          (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+          (⟨(c : T), hle c.property⟩ : S.carrier) ∈
             Ideal.map (Subring.inclusion hle) I) := by
   -- Instantiate the one-step close-up lemma for R'
   have mk_next := close_up_all_mk_next hM_not_assoc hAss_ht hT_card hT_aleph0 R'
@@ -282,7 +282,7 @@ private theorem close_up_all_one_pass_aux
         (IH q₁ h₁).carrier ≤ (IH q₂ h₂).carrier then
       if hprimes : ∀ q₁ q₂ (h₁ : q₁ < p) (h₂ : q₂ < p) (h12 : q₁ ≤ q₂)
           (r : (IH q₁ h₁).carrier), Prime r →
-          Prime (⟨r.1, hmono q₁ q₂ h₁ h₂ h12 r.2⟩ : (IH q₂ h₂).carrier) then
+          Prime (⟨r.val, hmono q₁ q₂ h₁ h₂ h12 r.property⟩ : (IH q₂ h₂).carrier) then
         if hrest : (∀ q (hq : q < p), R'.carrier ≤ (IH q hq).carrier) ∧
             (∀ q (hq : q < p),
               Cardinal.mk (IH q hq).carrier ≤
@@ -293,23 +293,23 @@ private theorem close_up_all_one_pass_aux
           if hne : ∃ q, q < p then
             haveI : Nonempty {q // q < p} := ⟨⟨hne.choose, hne.choose_spec⟩⟩
             let ichain : NSubringChain T {q // q < p} :=
-              { ring := fun x => IH x.1 x.2
-                mono := fun x y h12 => hmono x.1 y.1 x.2 y.2 h12
-                primes_preserved := fun x y h12 => hprimes x.1 y.1 x.2 y.2 h12 }
+              { ring := fun x => IH x.val x.property
+                mono := fun x y h12 => hmono x.val y.val x.property y.property h12
+                primes_preserved := fun x y h12 => hprimes x.val y.val x.property y.property h12 }
             let prevNSub := (build_union ichain
               (fun (x : {q // q < p}) =>
-                le_trans (hrest.2.1 x.1 x.2) (max_le (le_max_left ..) R'.card_le))
+                le_trans (hrest.2.1 x.val x.property) (max_le (le_max_left ..) R'.card_le))
               (le_trans (Cardinal.mk_subtype_le _) hPairs_card_res)).choose
             let hprev_spec := (build_union ichain
               (fun (x : {q // q < p}) =>
-                le_trans (hrest.2.1 x.1 x.2) (max_le (le_max_left ..) R'.card_le))
+                le_trans (hrest.2.1 x.val x.property) (max_le (le_max_left ..) R'.card_le))
               (le_trans (Cardinal.mk_subtype_le _) hPairs_card_res)).choose_spec
             let hprev_card : Cardinal.mk prevNSub.carrier < Cardinal.mk T := by
               rw [hprev_spec.1]
               exact lt_of_le_of_lt
                 (union_card_le_max R' ichain
                   (le_trans (Cardinal.mk_subtype_le _) hPairs_card)
-                  (fun α => hrest.2.1 α.1 α.2))
+                  (fun α => hrest.2.1 α.val α.property))
                 (max_lt hT_aleph0 hR')
             let hprev_le : R'.carrier ≤ prevNSub.carrier :=
               le_trans (hrest.1 hne.choose hne.choose_spec)
@@ -324,14 +324,14 @@ private theorem close_up_all_one_pass_aux
   -- Invariant: each f(p) extends R', has controlled cardinality, and closes pair p
   have hGood : ∀ p : Pairs,
       (∃ (hle : R'.carrier ≤ (f p).carrier),
-        ∀ (r : R'.carrier), Prime r → Prime (⟨r.1, hle r.2⟩ : (f p).carrier)) ∧
+        ∀ (r : R'.carrier), Prime r → Prime (⟨r.val, hle r.property⟩ : (f p).carrier)) ∧
       Cardinal.mk (f p).carrier ≤ max Cardinal.aleph0 (Cardinal.mk R'.carrier) ∧
       (∀ q (hq : q < p), ∃ (hle : (f q).carrier ≤ (f p).carrier),
         ∀ (r : (f q).carrier), Prime r →
-          Prime (⟨r.1, hle r.2⟩ : (f p).carrier)) ∧
+          Prime (⟨r.val, hle r.property⟩ : (f p).carrier)) ∧
       ((p.2 : T) ∈ Ideal.map R'.carrier.subtype (Ideal.span ↑p.1) →
         ∃ (hle : R'.carrier ≤ (f p).carrier),
-          (⟨(p.2 : T), hle p.2.2⟩ : (f p).carrier) ∈
+          (⟨(p.2 : T), hle p.2.property⟩ : (f p).carrier) ∈
             Ideal.map (Subring.inclusion hle) (Ideal.span ↑p.1)) := by
     intro p
     induction p using pairWF.induction with
@@ -339,7 +339,7 @@ private theorem close_up_all_one_pass_aux
     have hfq_R'_le : ∀ q (hq : q < p), R'.carrier ≤ (f q).carrier :=
       fun q hq => (IHGood q hq).1.choose
     have hfq_R'_primes : ∀ q (hq : q < p) (r : R'.carrier), Prime r →
-        Prime (⟨r.1, (hfq_R'_le q hq) r.2⟩ : (f q).carrier) := by
+        Prime (⟨r.val, (hfq_R'_le q hq) r.property⟩ : (f q).carrier) := by
       intro q hq r hr
       exact (IHGood q hq).1.choose_spec r hr
     have hfq_card : ∀ q (hq : q < p),
@@ -360,7 +360,7 @@ private theorem close_up_all_one_pass_aux
       · exact ((IHGood q₂ h₂).2.2.1 q₁ hlt).choose
     have hfq_primes : ∀ q₁ q₂ (h₁ : q₁ < p) (h₂ : q₂ < p) (h12 : q₁ ≤ q₂)
         (r : (f q₁).carrier), Prime r →
-        Prime (⟨r.1, hfq_mono q₁ q₂ h₁ h₂ h12 r.2⟩ : (f q₂).carrier) := by
+        Prime (⟨r.val, hfq_mono q₁ q₂ h₁ h₂ h12 r.property⟩ : (f q₂).carrier) := by
       intro q₁ q₂ h₁ h₂ h12 r hr
       rcases eq_or_lt_of_le h12 with rfl | hlt
       · exact hr
@@ -368,7 +368,7 @@ private theorem close_up_all_one_pass_aux
     have hcheck1 := hfq_mono
     have hcheck2 : ∀ q₁ q₂ (h₁ : q₁ < p) (h₂ : q₂ < p) (h12 : q₁ ≤ q₂)
         (r : (f q₁).carrier), Prime r →
-        Prime (⟨r.1, hcheck1 q₁ q₂ h₁ h₂ h12 r.2⟩ : (f q₂).carrier) := by
+        Prime (⟨r.val, hcheck1 q₁ q₂ h₁ h₂ h12 r.property⟩ : (f q₂).carrier) := by
       intro q₁ q₂ h₁ h₂ h12 r hr
       exact hfq_primes q₁ q₂ h₁ h₂ h12 r hr
     have hcheck3 : (∀ q (hq : q < p), R'.carrier ≤ (f q).carrier) ∧
@@ -387,11 +387,11 @@ private theorem close_up_all_one_pass_aux
       rw [dite_eq_left hne]
       have hne_inst : Nonempty {q // q < p} := ⟨⟨hne.choose, hne.choose_spec⟩⟩
       let ichain : NSubringChain T {q // q < p} :=
-        { ring := fun x => f x.1
-          mono := fun x y h12 => hcheck1 x.1 y.1 x.2 y.2 h12
-          primes_preserved := fun x y h12 => hcheck2 x.1 y.1 x.2 y.2 h12 }
+        { ring := fun x => f x.val
+          mono := fun x y h12 => hcheck1 x.val y.val x.property y.property h12
+          primes_preserved := fun x y h12 => hcheck2 x.val y.val x.property y.property h12 }
       let bu := build_union ichain
-          (fun x => le_trans (hfq_card_res x.1 x.2) le_rfl)
+          (fun x => le_trans (hfq_card_res x.val x.property) le_rfl)
           (le_trans (Cardinal.mk_subtype_le _) hPairs_card_res)
       have hbu_carrier : bu.choose.carrier = ichain.unionSubring := bu.choose_spec.1
       have hbu_le : ∀ (q : Pairs) (hq : q < p),
@@ -400,7 +400,7 @@ private theorem close_up_all_one_pass_aux
           max Cardinal.aleph0 (Cardinal.mk R'.carrier) := by
         rw [hbu_carrier]
         exact union_card_le_max R' ichain
-          (le_trans (Cardinal.mk_subtype_le _) hPairs_card) (fun α => hfq_card α.1 α.2)
+          (le_trans (Cardinal.mk_subtype_le _) hPairs_card) (fun α => hfq_card α.val α.property)
       have hbu_card : Cardinal.mk bu.choose.carrier < Cardinal.mk T :=
         lt_of_le_of_lt hbu_card_le (max_lt hT_aleph0 hR')
       have hbu_R'_le : R'.carrier ≤ bu.choose.carrier :=
@@ -408,9 +408,9 @@ private theorem close_up_all_one_pass_aux
       have hbu_mem : ∀ (x : bu.choose.carrier), ∃ (α : {q // q < p}),
           (x : T) ∈ (ichain.ring α).carrier := by
         intro x
-        exact ichain.mem_union_iff.mp ((SetLike.ext_iff.mp hbu_carrier (x : T)).mp x.2)
-      have primes_to_bu : ∀ (α : {q // q < p}) (r : (f α.1).carrier),
-          Prime r → Prime (⟨r.1, hbu_le α.1 α.2 r.2⟩ : bu.choose.carrier) :=
+        exact ichain.mem_union_iff.mp ((SetLike.ext_iff.mp hbu_carrier (x : T)).mp x.property)
+      have primes_to_bu : ∀ (α : {q // q < p}) (r : (f α.val).carrier),
+          Prime r → Prime (⟨r.val, hbu_le α.val α.property r.property⟩ : bu.choose.carrier) :=
         fun α r hr => transfinite_union_primes_preserved ichain bu.choose.carrier
           (fun β => bu.choose_spec.2 β) hbu_mem α r hr
       let mk_res := mk_next bu.choose hbu_card hbu_R'_le p.1 p.2
@@ -422,9 +422,9 @@ private theorem close_up_all_one_pass_aux
         intro r hr
         exact hAext.primes_preserved
           ⟨(r : T), hbu_le hne.choose hne.choose_spec
-            (hfq_R'_le hne.choose hne.choose_spec r.2)⟩
+            (hfq_R'_le hne.choose hne.choose_spec r.property)⟩
           (primes_to_bu ⟨hne.choose, hne.choose_spec⟩
-            ⟨(r : T), hfq_R'_le hne.choose hne.choose_spec r.2⟩
+            ⟨(r : T), hfq_R'_le hne.choose hne.choose_spec r.property⟩
             (hfq_R'_primes hne.choose hne.choose_spec r hr))
       · calc Cardinal.mk mk_res.choose.carrier
             ≤ max Cardinal.aleph0 (Cardinal.mk bu.choose.carrier) := hAext.card_le
@@ -434,7 +434,7 @@ private theorem close_up_all_one_pass_aux
       · intro q hq
         refine ⟨le_trans (hbu_le q hq) hAext.le, ?_⟩
         intro r hr
-        exact hAext.primes_preserved ⟨(r : T), hbu_le q hq r.2⟩
+        exact hAext.primes_preserved ⟨(r : T), hbu_le q hq r.property⟩
           (primes_to_bu ⟨q, hq⟩ r hr)
     · -- p is minimal: close directly over R'
       rw [dite_eq_right hne]
@@ -463,7 +463,7 @@ theorem close_up_all_one_pass
       (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
         (c : T) ∈ Ideal.map R'.carrier.subtype I →
         ∃ (hle : R'.carrier ≤ S.carrier),
-          (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+          (⟨(c : T), hle c.property⟩ : S.carrier) ∈
             Ideal.map (Subring.inclusion hle) I) :=
   close_up_all_one_pass_aux hM_not_assoc hAss_ht hT_card hT_aleph0 R' hR'
 
@@ -506,7 +506,7 @@ theorem close_up_all_omega
         (∀ (I : Ideal R'.carrier) (_ : I.FG) (c : R'.carrier),
           (c : T) ∈ Ideal.map R'.carrier.subtype I →
           ∃ (hle : R'.carrier ≤ S.carrier),
-            (⟨(c : T), hle c.2⟩ : S.carrier) ∈
+            (⟨(c : T), hle c.property⟩ : S.carrier) ∈
               Ideal.map (Subring.inclusion hle) I)) :
     ∃ S : NSubring T,
       IsAExtension R S ∧
@@ -524,7 +524,7 @@ theorem close_up_all_omega
     have hpass_close : ∀ n (I : Ideal (pass n).carrier) (_ : I.FG) (c : (pass n).carrier),
         (c : T) ∈ Ideal.map (pass n).carrier.subtype I →
         ∃ (hle : (pass n).carrier ≤ (pass (n + 1)).carrier),
-          (⟨(c : T), hle c.2⟩ : (pass (n + 1)).carrier) ∈
+          (⟨(c : T), hle c.property⟩ : (pass (n + 1)).carrier) ∈
             Ideal.map (Subring.inclusion hle) I :=
       fun n => (one_pass (passAux n).1 (passAux n).2).choose_spec.2.2
     have hpass_mono : ∀ ⦃a b : ℕ⦄, a ≤ b → (pass a).carrier ≤ (pass b).carrier := by
@@ -533,13 +533,13 @@ theorem close_up_all_omega
       | refl => exact le_refl _
       | step _ ih => exact le_trans ih (hpass_aext _).le
     have hpass_primes : ∀ ⦃a b : ℕ⦄ (h : a ≤ b) (r : (pass a).carrier),
-        Prime r → Prime (⟨r.1, hpass_mono h r.2⟩ : (pass b).carrier) := by
+        Prime r → Prime (⟨r.val, hpass_mono h r.property⟩ : (pass b).carrier) := by
       intro a b hab
       induction hab with
       | refl => exact fun r hr => hr
       | @step m hle ih =>
         intro r hr
-        exact (hpass_aext m).primes_preserved ⟨r.1, hpass_mono hle r.2⟩ (ih r hr)
+        exact (hpass_aext m).primes_preserved ⟨r.val, hpass_mono hle r.property⟩ (ih r hr)
     let pchain : NSubringChain T ℕ := ⟨pass, hpass_mono, hpass_primes⟩
     -- Card bounds: each pass(n) has #pass(n) ≤ max(ℵ₀, #R)
     have hpass_card_le_R : ∀ n, Cardinal.mk (pass n).carrier ≤
@@ -560,7 +560,7 @@ theorem close_up_all_omega
     obtain ⟨S, hS_carrier, hS_le⟩ := build_union_isNSubring_nat pchain hpass_card_res
     have hpS_mem' : ∀ (x : S.carrier), ∃ n, (x : T) ∈ (pass n).carrier := by
       intro x
-      exact pchain.mem_union_iff.mp (hS_carrier ▸ x.2)
+      exact pchain.mem_union_iff.mp (hS_carrier ▸ x.property)
     refine ⟨S, ?_, ?_⟩
     · -- R = pass(0) ≤ S and primes are preserved through the ω-union
       exact {
@@ -591,7 +591,7 @@ theorem close_up_all_omega
       obtain ⟨gens, hgens⟩ := hI
       -- All generators and c appear at finite stages; take N = max of all indices
       have h_gens_in : ∀ g ∈ gens, ∃ n, (g : T) ∈ (pass n).carrier :=
-        fun g _ => hpS_mem' (⟨(g : T), g.2⟩ : S.carrier)
+        fun g _ => hpS_mem' (⟨(g : T), g.property⟩ : S.carrier)
       obtain ⟨nc, hnc⟩ := hpS_mem' c
       let idxOf : {g // g ∈ gens} → ℕ := fun ⟨g, hg⟩ => (h_gens_in g hg).choose
       let N := gens.attach.sup idxOf ⊔ nc
@@ -721,12 +721,12 @@ theorem combined_step
     close_up_all R₁ hM_not_assoc hAss_ht hR₁_card hT_card hT_aleph0
   -- Compose: R → R₀ → R₁ → S is an A-extension by transitivity
   refine ⟨S, isAExtension_trans (isAExtension_trans hAext₀ hAext₁) hAext_S,
-    ⟨⟨(c₁ : T), hAext_S.le c₁.2⟩, ?_⟩,
-    ⟨⟨(t₀ : T), (le_trans hAext₁.le hAext_S.le) t₀.2⟩, ht₀_mem, ht₀_ne⟩,
+    ⟨⟨(c₁ : T), hAext_S.le c₁.property⟩, ?_⟩,
+    ⟨⟨(t₀ : T), (le_trans hAext₁.le hAext_S.le) t₀.property⟩, ht₀_mem, ht₀_ne⟩,
     hclose⟩
   · -- c₁ covers ℓ: c₁ ≡ u mod M², so their images in T/M² agree
     rw [← hu, Ideal.Quotient.eq,
-      show ((⟨(c₁ : T), hAext_S.le c₁.2⟩ : S.carrier) : T) - u =
+      show ((⟨(c₁ : T), hAext_S.le c₁.property⟩ : S.carrier) : T) - u =
         -(u - (c₁ : T)) from by ring, neg_mem_iff]
     exact hc₁
 
@@ -760,9 +760,9 @@ theorem combined_step_surj
   obtain ⟨S, hAext_S, hclose⟩ :=
     close_up_all R₀ hM_not_assoc hAss_ht hR₀_card hT_card hT_aleph0
   refine ⟨S, isAExtension_trans hAext₀ hAext_S,
-    ⟨⟨(c₀ : T), hAext_S.le c₀.2⟩, ?_⟩, hclose⟩
+    ⟨⟨(c₀ : T), hAext_S.le c₀.property⟩, ?_⟩, hclose⟩
   · rw [← hu, Ideal.Quotient.eq,
-      show ((⟨(c₀ : T), hAext_S.le c₀.2⟩ : S.carrier) : T) - u =
+      show ((⟨(c₀ : T), hAext_S.le c₀.property⟩ : S.carrier) : T) - u =
         -(u - (c₀ : T)) from by ring, neg_mem_iff]
     exact hc₀
 

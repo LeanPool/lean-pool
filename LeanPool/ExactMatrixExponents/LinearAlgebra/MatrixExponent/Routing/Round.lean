@@ -459,7 +459,7 @@ theorem batch_scaled (u : Finset I) (hu : (2 : Tensor K S) ≤ ∏ i ∈ u, T i)
   have hc : (Fintype.card q.move.letter : Tensor K S) ≤ (∏ i ∈ u, T i) ^ q.move.bits := by
     refine (Tensor.natCast_le q.move.fits).trans ?_
     rw [Nat.cast_pow, Nat.cast_ofNat]
-    exact pow_le_pow_left' hu _
+    exact pow_le_pow_left hu _
   let X := ∑ h ∈ histograms q.move.letter n, (bundle V h) ^ z
   have hX (t) (ht : t ∈ histograms q.move.letter (m * z)) : bundle V t ≤ X := by
     obtain ⟨r, hr, htr⟩ := hcover t ht
@@ -469,11 +469,11 @@ theorem batch_scaled (u : Finset I) (hu : (2 : Tensor K S) ≤ ∏ i ∈ u, T i)
     have h₂ := Tensor.natCast_le (K := K) (S := S) (by decide : 1 ≤ 2)
     rw [Nat.cast_one, Nat.cast_ofNat] at h₂
     exact h₂.trans hu
-  have hp := pow_le_pow_left' h₁ q.move.bits
+  have hp := pow_le_pow_left h₁ q.move.bits
   rw [one_pow] at hp
   rw [bundle_copies, pow_mul, ← pow_mul _ m z]
-  refine ((pow_le_pow_left' h (m * z)).trans (word_bound V (m * z) hX)).trans ?_
-  have hh := (pow_le_pow_left' hc (m * z)).trans (pow_le_pow_right' hp (Nat.mul_le_mul_right z hmn))
+  refine ((pow_le_pow_left h (m * z)).trans (word_bound V (m * z) hX)).trans ?_
+  have hh := (pow_le_pow_left hc (m * z)).trans (pow_le_pow_right hp (Nat.mul_le_mul_right z hmn))
   refine (mul_le_mul_left hh X).trans_eq ?_
   unfold X
   rw [mul_sum]

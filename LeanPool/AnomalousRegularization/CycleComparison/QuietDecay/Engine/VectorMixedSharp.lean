@@ -30,13 +30,13 @@ variable {κ : Type*} [Fintype κ] {Φ : κ → CellFam}
 def initSupV (a : ℝ) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ) (Φ : κ → CellFam) (h : ℝ) (n : ℕ) :
     ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2),
-    ∑ k, cellL2Norm (cellValue ((famWord G (Φ k) l.1 h).D X) a) ^ 2
+    ∑ k, cellL2Norm (cellValue ((famWord G (Φ k) l.val h).D X) a) ^ 2
 
 /-- The summed sources of the words of length at most `n` at the time `σ`. -/
 def srcSupV (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ) (Φ : κ → CellFam) (h : ℝ) (n : ℕ) (σ : ℝ) :
     ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2),
-    ∑ k, cellL2Norm ((famWord G (Φ k) l.1 h).src X σ) ^ 2
+    ∑ k, cellL2Norm ((famWord G (Φ k) l.val h).src X σ) ^ 2
 
 /-- The summed data bound. -/
 def dataBdV (a : ℝ) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ) (Φ : κ → CellFam) (h : ℝ) (n : ℕ)
@@ -48,11 +48,11 @@ theorem dataBdV_mono (a : ℝ) (G : ℝ → Vec 2 → Matrix (Fin 2) (Fin 2) ℝ
   unfold dataBdV initSupV srcSupV
   gcongr with σ
   · exact iSup_le fun l => iSup_le fun X =>
-      le_iSup_of_le (⟨l.1, l.2.trans hmn⟩ : {l : List (Fin 2) // l.length ≤ n})
-        (le_iSup (fun X => ∑ k, cellL2Norm (cellValue ((famWord G (Φ k) l.1 h).D X) a) ^ 2) X)
+      le_iSup_of_le (⟨l.val, l.property.trans hmn⟩ : {l : List (Fin 2) // l.length ≤ n})
+        (le_iSup (fun X => ∑ k, cellL2Norm (cellValue ((famWord G (Φ k) l.val h).D X) a) ^ 2) X)
   · exact iSup_le fun l => iSup_le fun X =>
-      le_iSup_of_le (⟨l.1, l.2.trans hmn⟩ : {l : List (Fin 2) // l.length ≤ n})
-        (le_iSup (fun X => ∑ k, cellL2Norm ((famWord G (Φ k) l.1 h).src X σ) ^ 2) X)
+      le_iSup_of_le (⟨l.val, l.property.trans hmn⟩ : {l : List (Fin 2) // l.length ≤ n})
+        (le_iSup (fun X => ∑ k, cellL2Norm ((famWord G (Φ k) l.val h).src X σ) ^ 2) X)
 
 section Comp
 
@@ -548,12 +548,12 @@ def srcF (Φ : κ → CellFam) (t : ℝ) : κ → Vec 2 → Vec 2 → ℂ :=
 /-- The summed initial slow derivative data. -/
 def initDV (a : ℝ) (Φ : κ → CellFam) (n : ℕ) : ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2),
-    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDerivs l.1 (valF Φ a k) X z‖ₑ ^ 2
+    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDerivs l.val (valF Φ a k) X z‖ₑ ^ 2
 
 /-- The summed source slow derivative data. -/
 def srcDV (Φ : κ → CellFam) (n : ℕ) (σ : ℝ) : ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2),
-    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDerivs l.1 (srcF Φ σ k) X z‖ₑ ^ 2
+    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDerivs l.val (srcF Φ σ k) X z‖ₑ ^ 2
 
 theorem lintegral_vecF (φ : κ → Vec 2 → ℂ) (hφ : ∀ k, Continuous (φ k)) :
     ∫⁻ z in AVenhance.unitCube, ‖(WithLp.toLp 2 fun k => φ k z : PiLp 2 (fun _ : κ => ℂ))‖ₑ ^ 2 =
@@ -584,7 +584,7 @@ theorem sum_lintegral_slowDiffs_le {n : ℕ} {φ : κ → Vec 2 → Vec 2 → �
     (hl : l.length ≤ n) (X : Vec 2) :
     ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDiffs l h (φ k) X z‖ₑ ^ 2 ≤
       ⨆ (l' : {l : List (Fin 2) // l.length ≤ n}) (X' : Vec 2),
-        ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDerivs l'.1 (φ k) X' z‖ₑ ^ 2 := by
+        ∑ k, ∫⁻ z in AVenhance.unitCube, ‖slowDerivs l'.val (φ k) X' z‖ₑ ^ 2 := by
   have hv : IsSlowSmooth (l.length + 1) (vecF φ) :=
     isSlowSmooth_vecF fun k => (hφ k).mono (by omega)
   have hd := lintegral_slowDiffs_le hh l (vecF φ) hv X
@@ -663,17 +663,17 @@ theorem engine_derivV (hab : a ≤ b) (H : ∀ k, EngineData a b G (Φ k) Γ P) 
     unfold dataBdV
     refine add_le_add (mul_le_mul_of_nonneg_left ?_ zero_le) (lintegral_mono_ae ?_)
     · refine iSup_le fun l' => iSup_le fun X' => ?_
-      rw [Finset.sum_congr rfl fun k _ => cellL2Norm_famWord_value G (Φ k) ((H k).valS a ha) l'.1 h
-        X']
+      rw [Finset.sum_congr rfl fun k _ =>
+        cellL2Norm_famWord_value G (Φ k) ((H k).valS a ha) l'.val h X']
       exact sum_lintegral_slowDiffs_le (n := l.length)
-        (fun k => ((H k).valS a ha).mono (by omega)) hh l'.1 l'.2 X'
+        (fun k => ((H k).valS a ha).mono (by omega)) hh l'.val l'.property X'
     · filter_upwards [ae_restrict_mem measurableSet_Icc] with σ hσ
       have hσ' : σ ∈ Icc a b := ⟨hσ.1, hσ.2.trans hτ.2⟩
       refine mul_le_mul_of_nonneg_left (iSup_le fun l' => iSup_le fun X' => ?_) zero_le
       rw [Finset.sum_congr rfl fun k _ =>
-        cellL2Norm_famWord_src G (Φ k) ((H k).srcS σ hσ') l'.1 h X']
+        cellL2Norm_famWord_src G (Φ k) ((H k).srcS σ hσ') l'.val h X']
       exact sum_lintegral_slowDiffs_le (n := l.length)
-        (fun k => ((H k).srcS σ hσ').mono (by omega)) hh l'.1 l'.2 X'
+        (fun k => ((H k).srcS σ hσ').mono (by omega)) hh l'.val l'.property X'
 end
 
 /-! The vector mixed engine (dimension-free): fast derivatives of slow derivatives of all
@@ -706,12 +706,12 @@ theorem fatou_nhds_ne' {α : Type*} [MeasurableSpace α] {μ : Measure α}
 /-- The summed mixed initial data. -/
 def initMDV (a : ℝ) (Φ : κ → CellFam) (n : ℕ) (m : List (Fin 2)) : ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2),
-    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖fastDerivs m (slowDerivs l.1 (valF Φ a k) X) z‖ₑ ^ 2
+    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖fastDerivs m (slowDerivs l.val (valF Φ a k) X) z‖ₑ ^ 2
 
 /-- The summed mixed source data. -/
 def srcMDV (Φ : κ → CellFam) (n : ℕ) (m : List (Fin 2)) (σ : ℝ) : ℝ≥0∞ :=
   ⨆ (l : {l : List (Fin 2) // l.length ≤ n}) (X : Vec 2),
-    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖fastDerivs m (slowDerivs l.1 (srcF Φ σ k) X) z‖ₑ ^ 2
+    ∑ k, ∫⁻ z in AVenhance.unitCube, ‖fastDerivs m (slowDerivs l.val (srcF Φ σ k) X) z‖ₑ ^ 2
 
 theorem contDiff_fastDerivs {k : ℕ} : ∀ (m : List (Fin 2)) {g : Vec 2 → ℂ},
     ContDiff ℝ ((k + m.length : ℕ) : ℕ∞) g → ContDiff ℝ (k : ℕ∞) (fastDerivs m g) := by
@@ -793,8 +793,8 @@ theorem engine_mixedV_sharp (hab : a ≤ b) (H : ∀ k, EngineData a b G (Φ k) 
       (lintegral_mono_ae ?_)) zero_le)
     · refine iSup_le fun l' => iSup_le fun X' => ?_
       refine le_iSup_of_le l' (le_iSup_of_le X' (Finset.sum_le_sum fun k _ => ?_))
-      rw [hvalΦ', slowDerivs_fastF l'.1 (φ := valF Φ a k) (((H k).valS a ha).mono (by omega))]
-      have h2 := hvalF k a ha l'.1 (l'.2.trans hl) X'
+      rw [hvalΦ', slowDerivs_fastF l'.val (φ := valF Φ a k) (((H k).valS a ha).mono (by omega))]
+      have h2 := hvalF k a ha l'.val (l'.property.trans hl) X'
       have := lintegral_fastDiffs_le_sharp hh m.reverse _ h2.2 (hcd h2.1)
       rw [List.reverse_reverse] at this
       exact this
@@ -802,8 +802,8 @@ theorem engine_mixedV_sharp (hab : a ≤ b) (H : ∀ k, EngineData a b G (Φ k) 
       have hσ' : σ ∈ Icc a b := ⟨hσ.1, hσ.2.trans hτ.2⟩
       refine mul_le_mul_of_nonneg_left (iSup_le fun l' => iSup_le fun X' => ?_) zero_le
       refine le_iSup_of_le l' (le_iSup_of_le X' (Finset.sum_le_sum fun k _ => ?_))
-      rw [hsrcΦ', slowDerivs_fastF l'.1 (φ := srcF Φ σ k) (((H k).srcS σ hσ').mono (by omega))]
-      have h2 := hsrcF k σ hσ' l'.1 (l'.2.trans hl) X'
+      rw [hsrcΦ', slowDerivs_fastF l'.val (φ := srcF Φ σ k) (((H k).srcS σ hσ').mono (by omega))]
+      have h2 := hsrcF k σ hσ' l'.val (l'.property.trans hl) X'
       have := lintegral_fastDiffs_le_sharp hh m.reverse _ h2.2 (hcd h2.1)
       rw [List.reverse_reverse] at this
       exact this

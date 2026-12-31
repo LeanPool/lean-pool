@@ -28,7 +28,7 @@ open MeasureTheory Filter
 open scoped InnerProductSpace
 
 theorem wedgeWaveExtendedL2_ofReal {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (t : ℝ) :
+    (hF : tsupport F.val ⊆ leftWedge 0) (t : ℝ) :
     wedgeWaveExtendedL2 hm F hF t = oneParticleBoost hm (-t) (oneParticleL2 hm F) := by
   have ht : (t : ℂ) ∈ closedRapidityStrip := ⟨by simp, by simpa using Real.pi_pos.le⟩
   rw [wedgeWaveExtendedL2, dite_eq_left ht, wedgeWaveL2_eq_boost_imaginary hm F hF t ht]
@@ -37,7 +37,7 @@ theorem wedgeWaveExtendedL2_ofReal {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
   rfl
 
 theorem rapidityCutoff_wedgeWave {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) (N : ℕ) {z : ℂ} (hz : z ∈ closedRapidityStrip) :
+    (hF : tsupport F.val ⊆ leftWedge 0) (N : ℕ) {z : ℂ} (hz : z ∈ closedRapidityStrip) :
     rapidityCutoff N (oneParticleRapidityFourier hm (wedgeWaveExtendedL2 hm F hF z)) =
       rapidityCutoffEvolution N (oneParticleRapidityFourier hm (oneParticleL2 hm F)) z := by
   let T := (rapidityCutoff N).comp (oneParticleRapidityFourier
@@ -66,7 +66,7 @@ theorem rapidityCutoff_wedgeWave {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
     (eq_zero_on_horizontalClosedStrip_of_bounded_lower_zero Real.pi_pos g hd hb hzero hz.1 hz.2)
 
 theorem oneParticleRapidityFourier_wedgeWave_ae {m : ℝ} (hm : 0 < m) (F : RealTestFunction)
-    (hF : tsupport F.1 ⊆ leftWedge 0) {z : ℂ} (hz : z ∈ closedRapidityStrip) :
+    (hF : tsupport F.val ⊆ leftWedge 0) {z : ℂ} (hz : z ∈ closedRapidityStrip) :
     oneParticleRapidityFourier hm (wedgeWaveExtendedL2 hm F hF z) =ᵐ[rapidityMeasure]
       fun ξ => Complex.exp (z * ((2 * Real.pi * ⟪e₁, ξ⟫_ℝ : ℝ) * Complex.I)) *
         oneParticleRapidityFourier hm (oneParticleL2 hm F) ξ := by
@@ -90,7 +90,7 @@ theorem oneParticleRapidityFourier_wedgeWave_ae {m : ℝ} (hm : 0 < m) (F : Real
 /-- Actual domain membership and exact upper boundary for every original compact
 left-wedge test source, in the maximal physical half-power graph. -/
 theorem wedgeWave_upper_mem_physicalRapidityHalf_graph {m : ℝ} (hm : 0 < m)
-    (F : RealTestFunction) (hF : tsupport F.1 ⊆ leftWedge 0) :
+    (F : RealTestFunction) (hF : tsupport F.val ⊆ leftWedge 0) :
     (oneParticleL2 hm F,
       wedgeWaveL2 hm F hF ((Real.pi : ℂ) * Complex.I) (by simp [Real.pi_pos.le])) ∈
       (physicalRapidityExponential hm (1 / 2)).graph := by

@@ -76,12 +76,12 @@ theorem collisionWord_sum_eq_zero_of_h_le_two_of_two_le_length {h m : ℕ}
     rcases hcases with rfl | rfl | rfl
     · intro w
       exact (collisionPair_impossible (by norm_num)
-        (w.1 ⟨0, by omega⟩)).elim
+        (w.val ⟨0, by omega⟩)).elim
     · intro w
       exact (collisionPair_impossible (by norm_num)
-        (w.1 ⟨0, by omega⟩)).elim
+        (w.val ⟨0, by omega⟩)).elim
     · intro w
-      have hneq := w.2 ⟨0, by omega⟩ ⟨1, by omega⟩ (by norm_num)
+      have hneq := w.property ⟨0, by omega⟩ ⟨1, by omega⟩ (by norm_num)
       exact hneq (collisionPair_two_subsingleton.elim _ _)
   apply Finset.sum_eq_zero
   intro w hw

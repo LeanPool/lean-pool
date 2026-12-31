@@ -126,7 +126,7 @@ theorem cor3_actual_depletion_lt_of_first_rotation_orbit_outer_approx {d : ℕ} 
   obtain ⟨_, h, _, _, _, _, _, _, _, _, _, _, _, hD, _⟩ :=
     cor3_actual_pressure_and_depletion_dual hd B F hB Fc cB Fv iB Fi
   have hS : cor3ActualDepletionRate B F x = eq15NativeDepletionRate h x :=
-    (hD x hx).csSup_eq ⟨cor3ActualPressure B F u-u * x, u, hu.le, rfl⟩
+    (hD x hx).sSup_eq
   calc
     cor3ActualDepletionRate A F x = cor3ActualPressure A F u-u * x := hU
     _ < cor3ActualPressure B F u-u * x := sub_lt_sub_right
@@ -158,7 +158,7 @@ theorem cor3_actual_depletion_and_quota_of_orbit_outer_approx {d : ℕ} (hd : 0 
   obtain ⟨_, h, _, _, _, _, _, _, _, _, _, _, _, hD, _⟩ :=
     cor3_actual_pressure_and_depletion_dual hd B F hB Fc cB Fv iB Fi
   have hS : cor3ActualDepletionRate B F x = eq15NativeDepletionRate h x :=
-    (hD x hx).csSup_eq ⟨cor3ActualPressure B F u-u * x, u, hu.le, rfl⟩
+    (hD x hx).sSup_eq
   have W : cor3ActualDepletionRate A F x ≤ cor3ActualDepletionRate B F x := calc
     cor3ActualDepletionRate A F x = cor3ActualPressure A F u-u * x := hU
     _ ≤ cor3ActualPressure B F u-u * x := sub_le_sub_right
@@ -170,7 +170,7 @@ theorem cor3_actual_depletion_and_quota_of_orbit_outer_approx {d : ℕ} (hd : 0 
   obtain ⟨_, p, _, _, _, ph, _, ps, pR, p0, _, _, _, pD, _⟩ :=
     cor3_actual_pressure_and_depletion_dual hd A F hA Fc cA Fv iA Fi
   have pS : cor3ActualDepletionRate A F x = eq15NativeDepletionRate p x :=
-    (pD x hx).csSup_eq ⟨cor3ActualPressure A F u-u * x, u, hu.le, rfl⟩
+    (pD x hx).sSup_eq
   rw [pS, h0] at W
   exact (not_le_of_gt
     (eq15_native_rate_positive_below_height p ph hx (p0.symm ▸ hxν) (pR 0) ps)) W

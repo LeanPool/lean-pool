@@ -68,7 +68,7 @@ private theorem hadamardMajorant_sqrt_factor_le {n : ℕ} (hn : 0 < n) :
     (1 + 1 / (n : ℝ)) ^ n ≤ Real.exp (1 / (n : ℝ)) ^ n :=
       pow_le_pow_left₀ (by positivity) hbase n
     _ = Real.exp 1 := by
-      rw [← Real.exp_nat_mul, mul_comm (n : ℝ), div_mul_cancel₀ _ hnReal.ne']
+      rw [← Real.exp_natCast_mul, mul_comm (n : ℝ), div_mul_cancel₀ _ hnReal.ne']
 
 theorem summable_hadamardMajorant (mass : ℝ) (hmass : 0 ≤ mass) :
     Summable (hadamardMajorant mass) := by

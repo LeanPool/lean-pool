@@ -103,7 +103,7 @@ theorem vacuumPolarization_eq_loop (P : Params) (hm : 0 < P.m) (hM₁ : P.m < P.
     (hPV₂ : P.m ^ 2 + P.c₁ * P.M₁ ^ 2 + P.c₂ * P.M₂ ^ 2 = 0)
     (s : {s : ℝ // -(4 * P.m ^ 2) < s}) :
     vacuumPolarization P hm hM₁ hM₂ hPV₁ hPV₂ s =
-      -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.1 : ℂ) :=
+      -(P.δ₃ : ℂ) + (vacuumPolarizationLoop P s.val : ℂ) :=
   congrFun (eq_vacuumPolarizationLoop_of_tendsto P hm hM₁ hM₂ hPV₁ hPV₂
     (vacuumPolarization_spec P hm hM₁ hM₂ hPV₁ hPV₂).1) s
 

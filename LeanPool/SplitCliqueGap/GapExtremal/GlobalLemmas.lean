@@ -64,7 +64,7 @@ theorem mantel {Q : Finset V} (hQ : TriFree B Q) : 4 * e B Q ≤ Q.card ^ 2 := b
     rw [SimpleGraph.is3Clique_iff] at ht
     obtain ⟨a, b, c, hab, hac, hbc, -⟩ := ht
     simp only [SimpleGraph.comap_adj, Function.Embedding.coe_subtype, G, inducedOn] at hab hac hbc
-    exact hQ a a.2 b b.2 c c.2 hab.1 hbc.1 hac.1
+    exact hQ a a.property b b.property c c.property hab.1 hbc.1 hac.1
   have h := hcf.card_edgeFinset_le
   have hQc : Fintype.card (Q : Set V) = Q.card := by simp
   rw [SimpleGraph.turanNumber_two, hcard, hQc] at h
@@ -127,7 +127,7 @@ theorem e_le_sum_blocks {blocks : Finset (Finset V)}
   refine (Finset.card_le_card ?_).trans Finset.card_biUnion_le
   intro s hs
   induction s using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hs
     obtain ⟨huv, hu, hv⟩ := hs
     obtain ⟨ℓ, hℓ, huℓ, hvℓ⟩ := hedge u v huv
@@ -144,14 +144,14 @@ theorem sum_e_inter_le {ι : Type*} (S : Finset ι) (f : ι → Finset V)
   · refine Finset.card_le_card fun s hs => ?_
     obtain ⟨x, -, hx⟩ := Finset.mem_biUnion.mp hs
     induction s using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hx ⊢
       exact ⟨hx.1, (Finset.mem_inter.mp hx.2.1).2, (Finset.mem_inter.mp hx.2.2).2⟩
   · intro x hx y hy hxy
     rw [Function.onFun, Finset.disjoint_left]
     intro s hsx hsy
     induction s using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       rw [SimpleGraph.mem_edgeFinset, SimpleGraph.mem_edgeSet] at hsx hsy
       have hu : u ∈ f x ∩ f y :=
         Finset.mem_inter.mpr ⟨(Finset.mem_inter.mp hsx.2.1).1, (Finset.mem_inter.mp hsy.2.1).1⟩

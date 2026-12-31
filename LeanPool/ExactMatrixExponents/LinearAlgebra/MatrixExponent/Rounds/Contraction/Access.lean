@@ -73,12 +73,12 @@ private theorem neighbors (P : Input F x y h D T R g W) (v : P.diagram.V) :
     · obtain ⟨e⟩ := Fintype.card_pos_iff.mp hv
       have he := P.edge e.val
       dsimp only at he
-      rw [e.2.1, e.2.2] at he
+      rw [e.property.1, e.property.2] at he
       exact ⟨he.1, mem_insert.mpr he.2⟩
     · obtain ⟨e⟩ := Fintype.card_pos_iff.mp hv
       have he := P.edge e.val
       dsimp only at he
-      rw [e.2.1, e.2.2] at he
+      rw [e.property.1, e.property.2] at he
       exact ⟨he.1.symm, mem_insert.mpr (he.2.imp Eq.symm (fun hh => P.sym _ _ hh))⟩
   have sub : N ⊆ cells.biUnion P.residents := by
     intro w hw

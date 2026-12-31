@@ -52,8 +52,8 @@ theorem evariance_and_mean_passageTime_oneThird_of_useful (F : Measure ℝ≥0)
           evariance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
       evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
           ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 3)) ^ 2) ∧
-      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
-      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) :=
+      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ∧
+      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
   by
     exact FPPCurvature.Provider.evariance_and_mean_passageTime_oneThird_of_useful F hexp huse₀

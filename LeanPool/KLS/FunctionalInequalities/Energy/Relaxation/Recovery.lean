@@ -101,7 +101,7 @@ private theorem hasRecoverySequenceAt_sequentialRelaxation_of_eq_top {x : X}
   have hlower : ⊤ ≤ P.sequenceEnergy approximation := by
     simpa only [htop] using P.sequentialRelaxation_le_sequenceEnergy approximation
   have henergy :
-      Tendsto (fun n ↦ (P.energy (approximation.1 n) : ENNReal)) atTop (𝓝 ⊤) :=
+      Tendsto (fun n ↦ (P.energy (approximation.val n) : ENNReal)) atTop (𝓝 ⊤) :=
     tendsto_of_le_liminf_of_limsup_le hlower le_top
       (by isBoundedDefault) (by isBoundedDefault)
   refine ⟨approximation, ?_⟩

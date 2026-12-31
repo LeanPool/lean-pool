@@ -145,7 +145,7 @@ noncomputable def infra78SeqReindexHost {B : P.scheme.Object μ hμ}
   few_exceptions := fun {β} W hW => by
     classical
     refine le_trans ?_ (seq.few_exceptions W (hW.trans hτ))
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
       (by
         intro j₁ j₂ hj
         apply Subtype.ext
@@ -153,9 +153,9 @@ noncomputable def infra78SeqReindexHost {B : P.scheme.Object μ hμ}
         exact this)
     have hb := infra_78_sum_lt (α := p₁.idx) (ι := β) (P.aleph0_le hμ) hp (hW.trans_lt hτμ)
     refine (infra_78_hostRel_diag hh hR (hb.trans_eq h₁.symm) (hb.trans_eq h₂.symm) W B
-      (seqJoint (fun k => seq.family j.1 (e k)) W) (seqJoint (seq.family j.1) W) ?_).2 hgood
+      (seqJoint (fun k => seq.family j.val (e k)) W) (seqJoint (seq.family j.val) W) ?_).2 hgood
     rintro (k | c)
-    · change seq.family j.1 k = seq.family j.1 (e (e.symm k))
+    · change seq.family j.val k = seq.family j.val (e (e.symm k))
       rw [Equiv.apply_symm_apply]
     · rfl
 
@@ -177,7 +177,7 @@ noncomputable def infra78SeqReindexHost' {B : P.scheme.Object μ hμ}
   few_exceptions := fun {β} W hW => by
     classical
     refine le_trans ?_ (seq.few_exceptions W (hW.trans hτ))
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
       (by
         intro j₁ j₂ hj
         apply Subtype.ext
@@ -185,7 +185,8 @@ noncomputable def infra78SeqReindexHost' {B : P.scheme.Object μ hμ}
         exact this)
     have hb := infra_78_sum_lt (α := p₁.idx) (ι := β) (P.aleph0_le hμ) hp (hW.trans_lt hτμ)
     refine (infra_78_hostRel_diag hh hR (hb.trans_eq h₁.symm) (hb.trans_eq h₂.symm) W B
-      (seqJoint (seq.family j.1) W) (seqJoint (fun k => seq.family j.1 (e.symm k)) W) ?_).1 hgood
+      (seqJoint (seq.family j.val) W)
+      (seqJoint (fun k => seq.family j.val (e.symm k)) W) ?_).1 hgood
     rintro (k | c) <;> rfl
 
 /-- **Tied freeness is invariant under a host relation of the source tuple** (forward). -/

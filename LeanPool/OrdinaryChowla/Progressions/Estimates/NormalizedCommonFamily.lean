@@ -69,7 +69,7 @@ theorem exists_coefficient_correction_bound (s : ℕ) :
   have hAi : F.RealAdaptedCoefficientBound e ω hF (fun _ : σ => 1) T (Real.exp ((p + 2) ^ 1))
     A⁻¹.coord := by
     intro i
-    simpa only [coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hA' i
+    simpa only [coord_inv, map_neg, neg_apply, abs_neg] using hA' i
   have hdir := hderivative F e ω hF H p hH hp hι hσ hHp hstructure T hT A hA' h hh
   have hsum := F.firstCoefficientSlowBound_add e ω hF (fun _ => 1) T (Real.exp p) (Real.exp p)
     ε u hε hu

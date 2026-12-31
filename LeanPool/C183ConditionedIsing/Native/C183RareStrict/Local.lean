@@ -146,7 +146,7 @@ private theorem high_site_one_mark_far {β J t : ℝ} (t0 : 0 ≤ t)
             -β*(16*J-12*t)+(k:ℝ)*(-β*(2*(J-t))) := by push_cast; ring
         have joined : Real.exp ((k:ℝ)*(-β*(2*(J-t))))*Real.exp (k:ℝ)=
             Real.exp (1-β*(2*(J-t)))^k := by
-          rw [←Real.exp_add,←Real.exp_nat_mul]
+          rw [←Real.exp_add,←Real.exp_natCast_mul]
           congr 1
           ring
         rw [ex,Real.exp_add,show (((8+k:ℕ):ℝ))=8+(k:ℝ) by push_cast; rfl,Real.exp_add,

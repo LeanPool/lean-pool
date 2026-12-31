@@ -77,9 +77,9 @@ instance : CompactSpace P.State :=
 def incl (s : P.State) : ℝ × Z := ((s.1 : ℝ), s.2)
 
 theorem continuous_incl : Continuous P.incl :=
-  (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+  (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
 
-theorem incl_mem (s : P.State) : (P.incl s).1 ∈ Icc assetFloor assetCap := s.1.2
+theorem incl_mem (s : P.State) : (P.incl s).1 ∈ Icc assetFloor assetCap := s.1.property
 
 /-- Next period's assets under the optimal policy, as a point of the region. -/
 noncomputable def nextAssets (s : P.State) : ↥(Icc assetFloor assetCap) :=

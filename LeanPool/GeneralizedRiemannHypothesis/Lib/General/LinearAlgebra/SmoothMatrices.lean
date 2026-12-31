@@ -39,7 +39,7 @@ variable {V V' I I' : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [
 
 lemma trace_restrict_ne_zero {c} (hc : c ≠ 0) (h0 : p ≠ ⊥) (hW : p ≤ maxGenEigenspace b c) h : trace
   ℂ p (restrict b h) ≠ 0 := have := isNilpotent_trace_of_isNilpotent (isNilpotent_iff_of_finite.2
-    (mem_genEigenspace_top.1 <| (genEigenspace_restrict _ _ _ _ h).ge <| hW ·.2))
+    (mem_genEigenspace_top.1 <| (genEigenspace_restrict _ _ _ _ h).ge <| hW ·.property))
   by aesop
 
 /-- For commuting families A, A', b commuting with A of nonzero trace on the generalised
@@ -59,7 +59,7 @@ lemma exists_eigenvector_of_trace_identity {J} {B : J → End ℂ V} (st : ∀ a
       ∧ ∀ t ∈ Q, (∀ a, Commute t.2 (A' a)) → trace ℂ _ (y * t.2 * s) = c * trace ℂ _ (x * t.1)}
       <;> simp_all [add_mul, mul_add, Commute.smul_left, mul_left_comm, -Prod.forall]
   obtain ⟨χ, ⟨⟨⟨x, y⟩, h1, h2, h4⟩, ⟨_, h5⟩, h6⟩, -⟩ := by simpa only [Classical.skolem, mem_iInf,
-    genEigenspace_restrict, IsConcreteLE.not_le_iff_exists, mem_comap, mem_maxGenEigenspace,
+    genEigenspace_restrict, not_le_iff_exists_mem_notMem, mem_comap, mem_maxGenEigenspace,
     ← map_smul, ← map_sub, ← (map_one (Algebra.lmul ..)), ← map_pow] using
       (exists_eigenvector_of_commute
     (S := S) (Algebra.lmul ℂ _ <| Sum.elim (fun a ↦ (A (k a), A' (j a))) (fun b :
@@ -73,14 +73,14 @@ lemma exists_eigenvector_of_trace_identity {J} {B : J → End ℂ V} (st : ∀ a
       intro t e m
       simp [mul_assoc, sub_mul, (A' _).trace_mul_comm, (m _).left_comm, (h2 _).left_comm, a.2.2])
     (by simp [Commute.left_comm, *, Prod.ext_iff, sub_mul, mul_sub]) (U :=
-    (trace .. ∘ₗ ⟨⟨(restrict _ fun _ ↦ (mem_iInf _).2 ∘ hU ·.2.1), by tauto⟩, by tauto⟩).ker)
+    (trace .. ∘ₗ ⟨⟨(restrict _ fun _ ↦ (mem_iInf _).2 ∘ hU ·.property.1), by tauto⟩, by tauto⟩).ker)
     (by subst eA; exact ((inf_iInf_maxGenEigenspace_of_forall_mapsTo _ _ (st <| k ·) ▸ pos)
     (by simpa +contextual [*] using! @hU 1) <| (trace_conj' _ (equivSubtypeMap ..)).trans <|
     eq_top_iff'.1 · ⟨1, by simp_all [S, -Prod.forall]⟩)))
   have E a v := mem_genEigenspace_top.2 ⟨_, congr($(h5 a).1 v)⟩
   obtain rfl : χ = Sum.elim θ 0 := funext fun a ↦ by_contra fun m ↦ h6 (ker_le_ker_comp _ _ (ext
     fun v ↦ Subtype.ext ((disjoint_genEigenspace _ m ..).le_bot ⟨E a _,
-      a.rec (hU h1 v.2) fun _ ↦ by simpa using ⟨1, rfl⟩⟩)))
+      a.rec (hU h1 v.property) fun _ ↦ by simpa using ⟨1, rfl⟩⟩)))
   choose Θ _ v n hΘ using by simpa using (exists_eigenvector_of_commute A' (by simpa using fun a ↦
     (⟨_, congr($((h2 a).mul_left (hA' ..)) ·)⟩)) (fun _ _ _ _ ↦ congr($(hA' ..) _))
     (mt (comap_subtype_eq_top.trans (y * A' i).range_le_bot_iff).1 fun _ ↦ h6 (.trans

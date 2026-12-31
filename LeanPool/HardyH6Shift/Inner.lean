@@ -15,6 +15,7 @@ public import LeanPool.HardyH6Shift.Core
 public import LeanPool.HardyH6Shift.Upper
 public import LeanPool.HardyH6Shift.Mobius
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity

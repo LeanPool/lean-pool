@@ -113,7 +113,7 @@ private theorem nonChordGraph_reachable {C : Contraction nf nA κ} (hC : Vertice
 
 private theorem exists_nonChord_of_mem_edgeSet {C : Contraction nf nA κ}
     (e : (nonChordGraph C).edgeSet) :
-    ∃ g : {g : Line C // ¬ IsChord g}, s(g.1.ends.1, g.1.ends.2) = e.1 := by
+    ∃ g : {g : Line C // ¬ IsChord g}, s(g.val.ends.1, g.val.ends.2) = e.val := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
   | _ u w =>
@@ -148,34 +148,34 @@ theorem card_le_card_nonChord_add_one {C : Contraction nf nA κ} (hC : VerticesC
 /-! ### Field counting -/
 
 theorem isRight_symm_inl {C : Contraction nf nA κ} (hC : ExternalsAttached C) (i : Fin nf) :
-    (C.1.1.symm (.inl i)).isRight := by
-  rcases h : C.1.1.symm (.inl i) with j | t
+    (C.val.1.symm (.inl i)).isRight := by
+  rcases h : C.val.1.symm (.inl i) with j | t
   · exact absurd (by rw [← h, Equiv.apply_symm_apply]) (hC.1 j i)
   · rfl
 
 /-- The `Ψ_barΨ` vertex whose `Ψ` is contracted with the external `Ψ_bar(yᵢ)`. -/
 def fermionExt {C : Contraction nf nA κ} (hC : ExternalsAttached C) (i : Fin nf) :
     Wick.FermionVertex κ :=
-  (C.1.1.symm (.inl i)).getRight (isRight_symm_inl hC i)
+  (C.val.1.symm (.inl i)).getRight (isRight_symm_inl hC i)
 
 theorem apply_inr_fermionExt {C : Contraction nf nA κ} (hC : ExternalsAttached C) (i : Fin nf) :
-    C.1.1 (.inr (fermionExt hC i)) = .inl i := by
+    C.val.1 (.inr (fermionExt hC i)) = .inl i := by
   rw [fermionExt, Sum.inr_getRight, Equiv.apply_symm_apply]
 
 /-- Every internal fermion line and every external `Ψ_bar` uses the `Ψ` of a distinct vertex. -/
 theorem card_fermionLine_add_le {C : Contraction nf nA κ} (hC : ExternalsAttached C) :
     Nat.card (FermionLine C) + nf ≤ Nat.card (Wick.FermionVertex κ) := by
   let F : FermionLine C ⊕ Fin nf → Wick.FermionVertex κ
-    | .inl f => f.1
+    | .inl f => f.val
     | .inr i => fermionExt hC i
   have hF : Function.Injective F := by
     rintro (f | i) (f' | i') h
     · exact congrArg Sum.inl (Subtype.ext h)
-    · have := f.2
+    · have := f.property
       simp only [F] at h
       rw [h, apply_inr_fermionExt] at this
       simp at this
-    · have := f'.2
+    · have := f'.property
       simp only [F] at h
       rw [← h, apply_inr_fermionExt] at this
       simp at this
@@ -187,31 +187,31 @@ theorem card_fermionLine_add_le {C : Contraction nf nA κ} (hC : ExternalsAttach
   rwa [Nat.card_sum, Nat.card_fin] at this
 
 theorem isRight_photon_inl {C : Contraction nf nA κ} (hC : ExternalsAttached C) (j : Fin nA) :
-    (C.1.2 (.inl j)).isRight := by
-  rcases h : C.1.2 (.inl j) with i | a
+    (C.val.2 (.inl j)).isRight := by
+  rcases h : C.val.2 (.inl j) with i | a
   · exact absurd h (hC.2 j i)
   · rfl
 
 /-- The vertex photon field contracted with the external `A(zⱼ)`. -/
 def photonExt {C : Contraction nf nA κ} (hC : ExternalsAttached C) (j : Fin nA) :
     Wick.PhotonSlot κ :=
-  (C.1.2 (.inl j)).getRight (isRight_photon_inl hC j)
+  (C.val.2 (.inl j)).getRight (isRight_photon_inl hC j)
 
 theorem apply_inr_photonExt {C : Contraction nf nA κ} (hC : ExternalsAttached C) (j : Fin nA) :
-    C.1.2 (.inr (photonExt hC j)) = .inl j := by
-  rw [photonExt, Sum.inr_getRight, (C.2 _).1]
+    C.val.2 (.inr (photonExt hC j)) = .inl j := by
+  rw [photonExt, Sum.inr_getRight, (C.property _).1]
 
 theorem apply_inr_photonLine {C : Contraction nf nA κ} (g : PhotonLine C) :
-    C.1.2 (.inr g.1) = .inr g.head := by
+    C.val.2 (.inr g.val) = .inr g.head := by
   rw [PhotonLine.head, Sum.inr_getRight]
 
 theorem apply_inr_head {C : Contraction nf nA κ} (g : PhotonLine C) :
-    C.1.2 (.inr g.head) = .inr g.1 := by
-  rw [← apply_inr_photonLine, (C.2 _).1]
+    C.val.2 (.inr g.head) = .inr g.val := by
+  rw [← apply_inr_photonLine, (C.property _).1]
 
 theorem photonKey_lt_head {C : Contraction nf nA κ} (g : PhotonLine C) :
-    Wick.photonKey g.1 < Wick.photonKey g.head := by
-  obtain ⟨b, hb, hk⟩ := g.2
+    Wick.photonKey g.val < Wick.photonKey g.head := by
+  obtain ⟨b, hb, hk⟩ := g.property
   rw [apply_inr_photonLine] at hb
   rwa [Sum.inr_injective hb]
 
@@ -220,7 +220,7 @@ all distinct. -/
 theorem two_mul_card_photonLine_add_le {C : Contraction nf nA κ} (hC : ExternalsAttached C) :
     2 * Nat.card (PhotonLine C) + nA ≤ Nat.card (Wick.PhotonSlot κ) := by
   let F : PhotonLine C ⊕ PhotonLine C ⊕ Fin nA → Wick.PhotonSlot κ
-    | .inl g => g.1
+    | .inl g => g.val
     | .inr (.inl g) => g.head
     | .inr (.inr j) => photonExt hC j
   have hF : Function.Injective F := by

@@ -21,28 +21,28 @@ public noncomputable section
 namespace ConwayRefinement.Standalone.Hahn.NegativeMonomialExample
 
 private theorem eq_zero_of_mem_addAntidiagonal_zero {x y : Ring} {ij : ℝ × ℝ}
-    (hij : ij ∈ Finset.antidiagonal x.1.isPWO_support y.1.isPWO_support 0) :
+    (hij : ij ∈ Finset.antidiagonal x.val.isPWO_support y.val.isPWO_support 0) :
     ij = (0, 0) := by
   rcases Finset.mem_antidiagonal.mp hij with ⟨hi, hj, hij⟩
-  have hi_zero := eq_zero_of_add_nonneg_left (x.2 hi) (y.2 hj) hij.ge
-  have hj_zero := eq_zero_of_add_nonneg_right (x.2 hi) (y.2 hj) hij.ge
+  have hi_zero := eq_zero_of_add_nonneg_left (x.property hi) (y.property hj) hij.ge
+  have hj_zero := eq_zero_of_add_nonneg_right (x.property hi) (y.property hj) hij.ge
   exact Prod.ext hi_zero hj_zero
 
 private def constantCoeff : Ring →+* ℚ where
-  toFun x := x.1.coeff 0
+  toFun x := x.val.coeff 0
   map_one' := by simp
   map_zero' := by simp
   map_add' x y := by simp
   map_mul' x y := by
-    change (x.1 * y.1).coeff 0 = x.1.coeff 0 * y.1.coeff 0
+    change (x.val * y.val).coeff 0 = x.val.coeff 0 * y.val.coeff 0
     rw [HahnSeries.coeff_mul]
-    by_cases hx : x.1.coeff 0 = 0
+    by_cases hx : x.val.coeff 0 = 0
     · rw [hx, zero_mul]
       apply Finset.sum_eq_zero
       intro ij hij
       rw [eq_zero_of_mem_addAntidiagonal_zero hij]
       simp [hx]
-    · by_cases hy : y.1.coeff 0 = 0
+    · by_cases hy : y.val.coeff 0 = 0
       · rw [hy, mul_zero]
         apply Finset.sum_eq_zero
         intro ij hij

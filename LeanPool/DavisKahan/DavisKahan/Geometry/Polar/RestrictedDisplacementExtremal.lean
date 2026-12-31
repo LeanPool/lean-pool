@@ -317,7 +317,7 @@ theorem lt_approximationNumber_competitor_of_lt_direct
   have hMle : M ≤ L := by
     apply Submodule.span_le.mpr
     rintro x ⟨i, rfl⟩
-    exact (f i).2
+    exact (f i).property
   have hs₁NN : (⟨s₁, hs₁0⟩ : NNReal) ≤ B.approximationNumber n := by
     apply ContinuousLinearMap.le_approximationNumber_of_linearIndependent
       B n v hv
@@ -396,7 +396,7 @@ private theorem cosineCutoff_not_lt_sine
     have hMle : M <= L := by
       apply Submodule.span_le.mpr
       rintro x ⟨i, rfl⟩
-      exact (f i).2
+      exact (f i).property
     let c1 : Real := (c + cs) / 2
     have hcC1 : c < c1 := by dsimp only [c1]; linarith
     have hc1Cs : c1 < cs := by dsimp only [c1]; linarith
@@ -602,7 +602,7 @@ private theorem sineCutoff_not_lt_cosine
   have hMle : M <= L := by
     apply Submodule.span_le.mpr
     rintro x ⟨i, rfl⟩
-    exact (f i).2
+    exact (f i).property
   let c1 : Real := (c + ca) / 2
   have hcC1 : c < c1 := by dsimp only [c1]; linarith
   have hc1Ca : c1 < ca := by dsimp only [c1]; linarith

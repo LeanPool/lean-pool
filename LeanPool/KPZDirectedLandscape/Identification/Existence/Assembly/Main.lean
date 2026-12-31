@@ -47,7 +47,7 @@ theorem marginalFact_of_gapHitting_of_kernelConvergence (hM2 : RbmGapHitting.{0}
   set h' := KPZFixedPoint.rescaleWedge ⟨1, zero_lt_one⟩ c 0 h
   have hmem (s : h.sites) : s.val - c ∈ h'.sites := by
     rw [KPZFixedPoint.rescaleWedge_one_sites]
-    exact Finset.mem_image_of_mem _ s.2
+    exact Finset.mem_image_of_mem _ s.property
   refine Eq.trans ?_ ((oneSided_marginal hM2 hM3 P hP h' (nqrRightmost_sites_nonpos h) hr
     (fun i => ξ i - c) (fun _ _ hij => sub_lt_sub_right (hξ hij) c) b).trans
       (KPZFixedPoint.mqrCdf_translate h ⟨r, hr⟩ c ξ hξ b).symm)

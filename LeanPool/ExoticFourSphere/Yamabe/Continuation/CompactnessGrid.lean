@@ -211,8 +211,8 @@ theorem Compactness.embedding [T2Space W] {F : CompactFamily I P W} {r : I → �
     intro v
     apply le_antisymm
     · rw [← map_le_iff_le_comap]
-      exact (continuous_subtype_val.fst.prodMk
-        ((h.continuous i).comp continuous_subtype_val.snd)).tendsto v
+      exact (continuous_subtypeVal.fst.prodMk
+        ((h.continuous i).comp continuous_subtypeVal.snd)).tendsto v
     rw [le_iff_ultrafilter]
     intro u hu
     rw [← map_le_iff_le_comap] at hu

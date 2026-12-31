@@ -73,7 +73,7 @@ omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] in
 theorem adj_sumMem {ι : Type*} (s : Finset ι) {T : ι → (Vec 2 → F) → (Vec 2 → E)}
     {C : ι → ℝ} {m R Kc : ℕ} (A : ∀ i ∈ s, TorusAdj (T i) m R Kc (C i)) (K : ℕ)
     (hK : K + m ≤ Kc) :
-    (TorusAdj.sumMem s A).adj K hK = ∑ i : s, (A i.1 i.2).adj K hK := by
+    (TorusAdj.sumMem s A).adj K hK = ∑ i : s, (A i.val i.property).adj K hK := by
   unfold TorusAdj.sumMem
   rw [adj_ofOp]
   rfl
@@ -137,11 +137,11 @@ omit [MeasurableSpace E] [BorelSpace E] in
 theorem adj_covPolyP (H : Matrix (Fin 2) (Fin 2) ℝ) {M : ℝ} (hM : covBound H ≤ M)
     (p R Kc K : ℕ) (hK : K + 2 * p ≤ Kc) :
     (TorusAdj.covPolyP (E := E) H hM p R Kc).adj K hK =
-      ∑ l : Finset.range (p + 1), (torusSmulCLM ((l.1.factorial : ℝ)⁻¹)).comp
-        (((TorusAdj.covIter (E := E) H hM l.1 R Kc).adj K
-            (by have := Finset.mem_range.mp l.2; omega)).comp
+      ∑ l : Finset.range (p + 1), (torusSmulCLM ((l.val.factorial : ℝ)⁻¹)).comp
+        (((TorusAdj.covIter (E := E) H hM l.val R Kc).adj K
+            (by have := Finset.mem_range.mp l.property; omega)).comp
           (truncateTorusHk (E := E)
-            (by have := Finset.mem_range.mp l.2; omega : K + 2 * l.1 ≤ K + 2 * p))) := by
+            (by have := Finset.mem_range.mp l.property; omega : K + 2 * l.val ≤ K + 2 * p))) := by
   unfold TorusAdj.covPolyP
   rw [adj_ofOp, adj_mono, adj_sumMem]
   rfl
@@ -189,8 +189,8 @@ theorem covPolyP_adj_continuousOn (hH : ∀ i j, ContinuousOn (fun t => Hc t i j
   refine ContinuousOn.congr ?_ fun t _ => adj_covPolyP (E := E) (Hc t) (hM t) p R Kc K hK
   refine continuousOn_finsetSum _ fun l _ => ?_
   exact ContinuousOn.clm_comp continuousOn_const (ContinuousOn.clm_comp
-    (covIter_adj_continuousOn Hc Mc hM hH l.1 R Kc K
-      (by have := Finset.mem_range.mp l.2; omega)) continuousOn_const)
+    (covIter_adj_continuousOn Hc Mc hM hH l.val R Kc K
+      (by have := Finset.mem_range.mp l.property; omega)) continuousOn_const)
 
 end Cov
 
@@ -246,9 +246,9 @@ theorem coarseWitness_W_continuousOn_of_cov {ι : Type*} [Fintype ι]
     [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p k J L N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J H L i j) (h v)}
@@ -277,9 +277,9 @@ theorem coarseWitness_W_continuousOn {ι : Type*} [Fintype ι] {h : ι → Type*
     [∀ i, FiniteDimensional ℝ (h i)]
     [∀ i, CompleteSpace (h i)] {t₀ t₁ B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p k J L N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {f : ∀ v, TorusHk N (h v)}
     {U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J H L i j) (h v)}

@@ -74,14 +74,14 @@ open Complex in
 private theorem periodic_fourierCoeff_deriv (f : ℝ → ℂ)
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f (2 * Real.pi))
     (k : ℕ) (n : ℤ) (hn : n ≠ 0) :
-    (I * n) * fourierCoeffOn circlePeriodPositive.out (iteratedDeriv k f) n =
-      fourierCoeffOn circlePeriodPositive.out (iteratedDeriv (k + 1) f) n := by
+    (I * n) * AddCircle.fourierCoeffOn circlePeriodPositive.out (iteratedDeriv k f) n =
+      AddCircle.fourierCoeffOn circlePeriodPositive.out (iteratedDeriv (k + 1) f) n := by
   have hderiv (x : ℝ) : HasDerivAt (iteratedDeriv k f)
       (iteratedDeriv (k + 1) f x) x := by
     rw [iteratedDeriv_succ]
     exact (hf.differentiable_iteratedDeriv k
       (by exact_mod_cast WithTop.coe_lt_top k) x).hasDerivAt
-  have h := fourierCoeffOn_of_hasDerivAt circlePeriodPositive.out hn
+  have h := AddCircle.fourierCoeffOn_of_hasDerivAt circlePeriodPositive.out hn
     (fun x _ ↦ hderiv x)
     ((hf.continuous_iteratedDeriv (k + 1) (by simp)).intervalIntegrable _ _)
   have he := periodic_iteratedDeriv f hp k 0
@@ -99,10 +99,10 @@ open Complex in
 private theorem periodic_fourierCoeff_decay (f : ℝ → ℂ)
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f (2 * Real.pi)) (k : ℕ) :
     ∃ C : ℝ, ∀ n : ℤ, n ≠ 0 →
-      ‖(n : ℂ)‖ ^ k * ‖fourierCoeffOn circlePeriodPositive.out f n‖ ≤ C := by
+      ‖(n : ℂ)‖ ^ k * ‖AddCircle.fourierCoeffOn circlePeriodPositive.out f n‖ ≤ C := by
   have hpower (k : ℕ) (n : ℤ) (hn : n ≠ 0) :
-      (I * n) ^ k * fourierCoeffOn circlePeriodPositive.out f n =
-        fourierCoeffOn circlePeriodPositive.out (iteratedDeriv k f) n := by
+      (I * n) ^ k * AddCircle.fourierCoeffOn circlePeriodPositive.out f n =
+        AddCircle.fourierCoeffOn circlePeriodPositive.out (iteratedDeriv k f) n := by
     induction k with
     | zero => simp
     | succ k ih =>
@@ -113,18 +113,19 @@ private theorem periodic_fourierCoeff_decay (f : ℝ → ℂ)
   refine ⟨C, fun n hn ↦ ?_⟩
   have hnorm := congrArg norm (hpower k n hn)
   simp only [norm_mul, norm_pow, norm_I, one_mul] at hnorm
-  rw [hnorm, fourierCoeffOn_eq_integral]
+  rw [hnorm, AddCircle.fourierCoeffOn_eq_integral]
   simp only [sub_zero, norm_smul, Real.norm_eq_abs, abs_div, abs_one,
     abs_of_pos circlePeriodPositive.out]
   have hbound : ‖∫ x in (0 : ℝ)..2 * Real.pi,
-      fourier (-n) (x : AddCircle (2 * Real.pi - 0)) • iteratedDeriv k f x‖ ≤
+      AddCircle.fourier (-n) (x : AddCircle (2 * Real.pi - 0)) • iteratedDeriv k f x‖ ≤
         C * (2 * Real.pi) := by
     have h := intervalIntegral.norm_integral_le_of_norm_le_const
       (a := (0 : ℝ)) (b := 2 * Real.pi) (C := C)
-      (f := fun x ↦ fourier (-n) (x : AddCircle (2 * Real.pi - 0)) • iteratedDeriv k f x) ?_
+      (f := fun x ↦ AddCircle.fourier (-n) (x : AddCircle (2 * Real.pi - 0)) •
+        iteratedDeriv k f x) ?_
     · simpa [abs_of_pos circlePeriodPositive.out] using h
     · intro x hx
-      simp only [norm_smul, fourier_apply, Circle.norm_coe, one_mul]
+      simp only [norm_smul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
       apply hC x
       rw [Set.uIoc_of_le circlePeriodPositive.out.le] at hx
       exact ⟨hx.1.le, hx.2⟩
@@ -137,7 +138,7 @@ open Complex in
 private theorem summable_periodic_fourierCoeff_weight (f : ℝ → ℂ)
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f (2 * Real.pi)) (k : ℕ) :
     Summable (fun n : ℤ ↦ ‖(n : ℂ)‖ ^ k *
-      ‖fourierCoeffOn circlePeriodPositive.out f n‖) := by
+      ‖AddCircle.fourierCoeffOn circlePeriodPositive.out f n‖) := by
   obtain ⟨C, hC⟩ := periodic_fourierCoeff_decay f hf hp (k + 2)
   have hsum : Summable (fun n : ℤ ↦ C * (1 / (n : ℝ) ^ 2)) :=
     (Real.summable_one_div_int_pow.mpr (by norm_num : 1 < 2)).mul_left C
@@ -151,6 +152,41 @@ private theorem summable_periodic_fourierCoeff_weight (f : ℝ → ℂ)
     rw [← Complex.ofReal_intCast, norm_real, Real.norm_eq_abs, sq_abs]
   rw [pow_add, mul_right_comm, hsq] at h
   exact (le_div_iff₀ (sq_pos_of_ne_zero hn')).mpr h
+
+open Complex in
+private theorem contDiff_fourierSeries_of_summable_weight (c : ℤ → ℂ)
+    (hc : ∀ k : ℕ, Summable (fun n : ℤ ↦ ‖(n : ℂ)‖ ^ k * ‖c n‖)) :
+    ContDiff ℝ ∞ (fun x : ℝ ↦ ∑' n : ℤ, c n * AddCircle.fourier n
+      (x : AddCircle (2 * Real.pi))) := by
+  have hderiv (n : ℤ) (x : ℝ) :
+      HasDerivAt (fun x : ℝ ↦ AddCircle.fourier n (x : AddCircle (2 * Real.pi)))
+        (I * n * AddCircle.fourier n (x : AddCircle (2 * Real.pi))) x := by
+    have h := AddCircle.hasDerivAt_fourier (2 * Real.pi) n x
+    have heq : 2 * (Real.pi : ℂ) * I * n / (2 * Real.pi) = I * n := by
+      field_simp
+    simpa only [ofReal_mul, ofReal_ofNat, heq] using h
+  have hsmooth (n : ℤ) :
+      ContDiff ℝ ∞ (fun x : ℝ ↦ c n * AddCircle.fourier n (x : AddCircle (2 * Real.pi))) := by
+    simp only [AddCircle.fourier_coe_apply]
+    have hreal : ContDiff ℝ ∞ (fun x : ℝ ↦ (x : ℂ)) := Complex.ofRealCLM.contDiff
+    exact contDiff_const.mul (((contDiff_const.mul hreal).div_const
+      ((2 * Real.pi : ℝ) : ℂ)).cexp)
+  have hiter (k : ℕ) (n : ℤ) :
+      iteratedDeriv k (fun x : ℝ ↦ c n * AddCircle.fourier n (x : AddCircle (2 * Real.pi))) =
+        fun x : ℝ ↦ (I * n) ^ k * c n * AddCircle.fourier n (x : AddCircle (2 * Real.pi)) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [iteratedDeriv_succ, ih]
+      funext x
+      rw [((hderiv n x).const_mul ((I * n) ^ k * c n)).deriv]
+      ring
+  apply contDiff_tsum hsmooth (fun k _ ↦ hc k)
+  intro k n x _
+  rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, hiter]
+  simp only [norm_mul, norm_pow, norm_I, one_mul, AddCircle.fourier_apply,
+    Circle.norm_coe, mul_one,
+    le_refl]
 
 open Complex in
 /-- The original nonnegative Fourier projection preserves the actual smooth section space. -/
@@ -170,39 +206,6 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
   is complex-linear. Stage 3: injectivity of circleSmoothToFourierL2 forces
   uniqueness of the smooth section for each input, hence uniqueness of P.
   No PDO property or desired principal symbol is assumed in this restriction. -/
-  -- The weighted bounds justify differentiating the Fourier series to every order.
-  have contDiff_fourierSeries_of_summable_weight (c : ℤ → ℂ)
-      (hc : ∀ k : ℕ, Summable (fun n : ℤ ↦ ‖(n : ℂ)‖ ^ k * ‖c n‖)) :
-      ContDiff ℝ ∞ (fun x : ℝ ↦ ∑' n : ℤ, c n * fourier n
-        (x : AddCircle (2 * Real.pi))) := by
-    have hderiv (n : ℤ) (x : ℝ) :
-        HasDerivAt (fun x : ℝ ↦ fourier n (x : AddCircle (2 * Real.pi)))
-          (I * n * fourier n (x : AddCircle (2 * Real.pi))) x := by
-      have h := hasDerivAt_fourier (2 * Real.pi) n x
-      have heq : 2 * (Real.pi : ℂ) * I * n / (2 * Real.pi) = I * n := by
-        field_simp
-      simpa only [ofReal_mul, ofReal_ofNat, heq] using h
-    have hsmooth (n : ℤ) :
-        ContDiff ℝ ∞ (fun x : ℝ ↦ c n * fourier n (x : AddCircle (2 * Real.pi))) := by
-      simp only [fourier_coe_apply]
-      have hreal : ContDiff ℝ ∞ (fun x : ℝ ↦ (x : ℂ)) := Complex.ofRealCLM.contDiff
-      exact contDiff_const.mul (((contDiff_const.mul hreal).div_const
-        ((2 * Real.pi : ℝ) : ℂ)).cexp)
-    have hiter (k : ℕ) (n : ℤ) :
-        iteratedDeriv k (fun x : ℝ ↦ c n * fourier n (x : AddCircle (2 * Real.pi))) =
-          fun x : ℝ ↦ (I * n) ^ k * c n * fourier n (x : AddCircle (2 * Real.pi)) := by
-      induction k with
-      | zero => simp
-      | succ k ih =>
-        rw [iteratedDeriv_succ, ih]
-        funext x
-        rw [((hderiv n x).const_mul ((I * n) ^ k * c n)).deriv]
-        ring
-    apply contDiff_tsum hsmooth (fun k _ ↦ hc k)
-    intro k n x _
-    rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, hiter]
-    simp only [norm_mul, norm_pow, norm_I, one_mul, fourier_apply, Circle.norm_coe, mul_one,
-      le_refl]
   -- Smoothness of the angular lift descends using an actual local logarithm branch.
   have contMDiff_circle_of_contDiff_exp (f : Circle → ℂ)
       (hf : ContDiff ℝ ∞ (fun t : ℝ ↦ f (Circle.exp t))) :
@@ -236,8 +239,9 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
       (hf : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) 𝓘(ℝ, ℂ) ∞ f) :
       ∃ g : Circle → ℂ,
         ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) 𝓘(ℝ, ℂ) ∞ g ∧
-        ∀ n : ℤ, fourierCoeff (fun x ↦ g (AddCircle.homeomorphCircle' x)) n =
-          if 0 ≤ n then fourierCoeff (fun x ↦ f (AddCircle.homeomorphCircle' x)) n else 0 := by
+        ∀ n : ℤ, AddCircle.fourierCoeff (fun x ↦ g (AddCircle.homeomorphCircle' x)) n =
+          if 0 ≤ n then AddCircle.fourierCoeff (fun x ↦ f (AddCircle.homeomorphCircle' x)) n
+          else 0 := by
     let F : C(AddCircle (2 * Real.pi), ℂ) :=
       ⟨fun x ↦ f (AddCircle.homeomorphCircle' x),
         hf.continuous.comp AddCircle.homeomorphCircle'.continuous⟩
@@ -245,14 +249,14 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
       (hf.comp contMDiff_circleExp).contDiff
     have hp : Function.Periodic (fun t : ℝ ↦ f (Circle.exp t)) (2 * Real.pi) :=
       fun t ↦ congrArg f (Circle.periodic_exp t)
-    have hcoeff (n : ℤ) : fourierCoeffOn circlePeriodPositive.out
-        (fun t : ℝ ↦ f (Circle.exp t)) n = fourierCoeff F n := by
-      rw [fourierCoeffOn_eq_integral, fourierCoeff_eq_intervalIntegral _ _ 0]
+    have hcoeff (n : ℤ) : AddCircle.fourierCoeffOn circlePeriodPositive.out
+        (fun t : ℝ ↦ f (Circle.exp t)) n = AddCircle.fourierCoeff F n := by
+      rw [AddCircle.fourierCoeffOn_eq_integral, AddCircle.fourierCoeff_eq_intervalIntegral _ _ 0]
       simp only [F, ContinuousMap.coe_mk, AddCircle.homeomorphCircle'_apply_mk,
-        fourier_coe_apply, sub_zero, zero_add]
-    have hweight (k : ℕ) : Summable (fun n : ℤ ↦ ‖(n : ℂ)‖ ^ k * ‖fourierCoeff F n‖) := by
+        AddCircle.fourier_coe_apply, sub_zero, zero_add]
+    have hweight (k : ℕ) : Summable (fun n : ℤ ↦ ‖(n : ℂ)‖ ^ k * ‖AddCircle.fourierCoeff F n‖) := by
       simpa only [hcoeff] using summable_periodic_fourierCoeff_weight _ hlift hp k
-    let c (n : ℤ) : ℂ := if 0 ≤ n then fourierCoeff F n else 0
+    let c (n : ℤ) : ℂ := if 0 ≤ n then AddCircle.fourierCoeff F n else 0
     have hc (k : ℕ) : Summable (fun n : ℤ ↦ ‖(n : ℂ)‖ ^ k * ‖c n‖) := by
       apply (hweight k).of_nonneg_of_le (fun _ ↦ by positivity)
       intro n
@@ -261,17 +265,18 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
       · exact le_rfl
       · simp only [norm_zero, mul_zero]
         positivity
-    have hseries : Summable (fun n : ℤ ↦ c n • (fourier n : C(AddCircle (2 * Real.pi), ℂ))) := by
+    have hseries : Summable (fun n : ℤ ↦ c n •
+      (AddCircle.fourier n : C(AddCircle (2 * Real.pi), ℂ))) := by
       apply Summable.of_norm
-      simpa only [norm_smul, fourier_norm, mul_one, pow_zero, one_mul] using hc 0
-    let G : C(AddCircle (2 * Real.pi), ℂ) := ∑' n : ℤ, c n • fourier n
-    have hG (x : AddCircle (2 * Real.pi)) : G x = ∑' n : ℤ, c n * fourier n x := by
+      simpa only [norm_smul, AddCircle.fourier_norm, mul_one, pow_zero, one_mul] using hc 0
+    let G : C(AddCircle (2 * Real.pi), ℂ) := ∑' n : ℤ, c n • AddCircle.fourier n
+    have hG (x : AddCircle (2 * Real.pi)) : G x = ∑' n : ℤ, c n * AddCircle.fourier n x := by
       exact (ContinuousMap.evalCLM ℂ x).map_tsum hseries
     let g (z : Circle) : ℂ := G (AddCircle.homeomorphCircle'.symm z)
     refine ⟨g, ?_, ?_⟩
     · apply contMDiff_circle_of_contDiff_exp
       have hliftG : (fun t : ℝ ↦ g (Circle.exp t)) =
-          (fun t : ℝ ↦ ∑' n : ℤ, c n * fourier n (t : AddCircle (2 * Real.pi))) := by
+          (fun t : ℝ ↦ ∑' n : ℤ, c n * AddCircle.fourier n (t : AddCircle (2 * Real.pi))) := by
         funext t
         change G (AddCircle.homeomorphCircle'.symm
           (AddCircle.homeomorphCircle' (t : AddCircle (2 * Real.pi)))) = _
@@ -279,24 +284,25 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
       rw [hliftG]
       exact contDiff_fourierSeries_of_summable_weight c hc
     · intro n
+      let coefficients := (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.toContinuousLinearEquiv
       let L : C(AddCircle (2 * Real.pi), ℂ) →L[ℂ] ℂ :=
         (lp.evalCLM ℂ (fun _ : ℤ ↦ ℂ) 2 n).comp
-          ((fourierBasis (T := 2 * Real.pi)).repr.toContinuousLinearEquiv.toContinuousLinearMap.comp
-            (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ))
-      have hL (H : C(AddCircle (2 * Real.pi), ℂ)) : L H = fourierCoeff H n := by
-        change (fourierBasis (T := 2 * Real.pi)).repr
+          (coefficients.toContinuousLinearMap.comp (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ))
+      have hL (H : C(AddCircle (2 * Real.pi), ℂ)) : L H = AddCircle.fourierCoeff H n := by
+        change (AddCircle.fourierBasis (T := 2 * Real.pi)).repr
           (ContinuousMap.toLp 2 AddCircle.haarAddCircle ℂ H) n = _
-        rw [fourierBasis_repr, fourierCoeff_toLp]
-      have hLc (j : ℤ) : L (c j • fourier j) = if j = n then c j else 0 := by
+        rw [AddCircle.fourierBasis_repr, AddCircle.fourierCoeff_toLp]
+      have hLc (j : ℤ) : L (c j • AddCircle.fourier j) = if j = n then c j else 0 := by
         rw [hL]
-        change fourierCoeff (c j • (fourier j : AddCircle (2 * Real.pi) → ℂ)) n = _
-        rw [fourierCoeff.const_smul, fourierCoeff_fourier]
+        change AddCircle.fourierCoeff
+          (c j • (AddCircle.fourier j : AddCircle (2 * Real.pi) → ℂ)) n = _
+        rw [AddCircle.fourierCoeff_const_smul, AddCircle.fourierCoeff_fourier]
         simp only [Pi.single_apply]
         by_cases h : j = n
         · simp [h]
         · simp [h, Ne.symm h]
-      have hresult : fourierCoeff G n = c n := by
-        rw [← hL, show G = ∑' j : ℤ, c j • fourier j from rfl, L.map_tsum hseries]
+      have hresult : AddCircle.fourierCoeff G n = c n := by
+        rw [← hL, show G = ∑' j : ℤ, c j • AddCircle.fourier j from rfl, L.map_tsum hseries]
         simp only [hLc, tsum_ite_eq]
       have hfun : (fun x ↦ g (AddCircle.homeomorphCircle' x)) = G := by
         funext x
@@ -305,9 +311,9 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
       rfl
   -- Apply the scalar construction to the original trivial-line coordinate.
   have hcoeff (u : smoothSections (n := 1) (r := 1) FourierCircleLine) (n : ℤ) :
-      fourierCoeff (circleSmoothToFourierL2 u) n =
-        fourierCoeff (fun x ↦ u.val (AddCircle.homeomorphCircle' x) 0) n := by
-    apply fourierCoeff_toLp
+      AddCircle.fourierCoeff (circleSmoothToFourierL2 u) n =
+        AddCircle.fourierCoeff (fun x ↦ u.val (AddCircle.homeomorphCircle' x) 0) n := by
+    apply AddCircle.fourierCoeff_toLp
   have hrestrict (u : smoothSections (n := 1) (r := 1) FourierCircleLine) :
       ∃ v : smoothSections (n := 1) (r := 1) FourierCircleLine,
         circleSmoothToFourierL2 v =
@@ -323,10 +329,10 @@ theorem existsUnique_circleNonnegativeSmoothProjection :
           (fun p : ℂ × EuclideanSpace ℂ (Fin 1) ↦ p.1 • p.2) := contDiff_smul
       exact (hs.contMDiff.comp (hg.prodMk_space contMDiff_const)).contMDiffOn
     refine ⟨⟨v, hv⟩, ?_⟩
-    apply (fourierBasis (T := 2 * Real.pi)).repr.injective
+    apply (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.injective
     apply lp.ext
     funext n
-    rw [fourierBasis_repr, fourierBasis_repr,
+    rw [AddCircle.fourierBasis_repr, AddCircle.fourierBasis_repr,
       circleNonnegativeFourierProjection_fourierCoeff, hcoeff, hcoeff]
     simpa [v, Pi.single_apply] using hgcoeff n
   -- The original L² inclusion detects equality, so its restriction is linear
@@ -415,10 +421,10 @@ theorem circleSmoothToFourierL2_fourierOperator
         AddCircle.haarAddCircle] scalar v :=
     ContinuousMap.coeFn_toAEEqFun AddCircle.haarAddCircle (scalar v)
   have hchar (x : AddCircle (2 * Real.pi)) :
-      (AddCircle.homeomorphCircle' x : ℂ) = fourier 1 x := by
+      (AddCircle.homeomorphCircle' x : ℂ) = AddCircle.fourier 1 x := by
     induction x using QuotientAddGroup.induction_on with
     | H x =>
-      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, fourier_coe_apply]
+      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, AddCircle.fourier_coe_apply]
       congr 1
       push_cast
       field_simp
@@ -429,13 +435,13 @@ theorem circleSmoothToFourierL2_fourierOperator
         circleFourierModeMultiplication (circleSmoothToFourierL2 v) := by
     apply Lp.ext
     have hh := ContinuousLinearMap.coeFn_holder (ContinuousLinearMap.mul ℂ ℂ)
-      (fourierLp (T := 2 * Real.pi) ⊤ 1) (circleSmoothToFourierL2 v) (r := 2)
+      (AddCircle.fourierLp (T := 2 * Real.pi) ⊤ 1) (circleSmoothToFourierL2 v) (r := 2)
     filter_upwards [hscalar (M v), hh, hscalar v,
-      coeFn_fourierLp (T := 2 * Real.pi) ⊤ 1] with x hx hhx hv hmode
+      AddCircle.coeFn_fourierLp (T := 2 * Real.pi) ⊤ 1] with x hx hhx hv hmode
     rw [hx]
     apply Eq.trans ?_ hhx.symm
     change scalar (M v) x =
-      fourierLp (T := 2 * Real.pi) ⊤ 1 x * circleSmoothToFourierL2 v x
+      AddCircle.fourierLp (T := 2 * Real.pi) ⊤ 1 x * circleSmoothToFourierL2 v x
     rw [hmode, hv]
     change (AddCircle.homeomorphCircle' x : ℂ) *
       v.val (AddCircle.homeomorphCircle' x) 0 = _
@@ -454,7 +460,7 @@ theorem circleProjection_mode_commutator
         inferInstance inferInstance inferInstance inferInstance inferInstance
         (fun w : Circle ↦ (w : ℂ)) (contMDiff_coe_sphere (n := 1)) u)).val z 0 -
       (z : ℂ) * (circleNonnegativeSmoothProjection u).val z 0 =
-        fourierCoeff (fun x ↦ u.val (AddCircle.homeomorphCircle' x) 0) (-1) := by
+        AddCircle.fourierCoeff (fun x ↦ u.val (AddCircle.homeomorphCircle' x) 0) (-1) := by
   -- The original positive angular coordinate is exactly the first Fourier character.
   let M := smoothSectionMul (n := 1) (r := 1) (M := Circle) FourierCircleLine
     (fun w : Circle ↦ (w : ℂ)) contMDiff_coe_sphere
@@ -464,64 +470,67 @@ theorem circleProjection_mode_commutator
       (contMDiff_fourierCircleSectionCoordinate v).continuous.comp
         AddCircle.homeomorphCircle'.continuous⟩
   have hchar (x : AddCircle (2 * Real.pi)) :
-      (AddCircle.homeomorphCircle' x : ℂ) = fourier 1 x := by
+      (AddCircle.homeomorphCircle' x : ℂ) = AddCircle.fourier 1 x := by
     induction x using QuotientAddGroup.induction_on with
     | H x =>
-      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, fourier_coe_apply]
+      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, AddCircle.fourier_coe_apply]
       congr 1
       push_cast
       field_simp
   -- Read the original Hilbert cutoff through the specified smooth inclusion.
   have hP (v : smoothSections (n := 1) (r := 1) FourierCircleLine) (n : ℤ) :
-      fourierCoeff (scalar (circleNonnegativeSmoothProjection v)) n =
-        if 0 ≤ n then fourierCoeff (scalar v) n else 0 := by
-    have h := congrArg (fun w : CircleFourierL2 ↦ fourierCoeff w n)
+      AddCircle.fourierCoeff (scalar (circleNonnegativeSmoothProjection v)) n =
+        if 0 ≤ n then AddCircle.fourierCoeff (scalar v) n else 0 := by
+    have h := congrArg (fun w : CircleFourierL2 ↦ AddCircle.fourierCoeff w n)
       (circleSmoothToFourierL2_nonnegativeProjection v)
     rw [circleNonnegativeFourierProjection_fourierCoeff] at h
     have hc (w : smoothSections (n := 1) (r := 1) FourierCircleLine) :
-        fourierCoeff (circleSmoothToFourierL2 w) n = fourierCoeff (scalar w) n :=
-      fourierCoeff_toLp _ n
+        AddCircle.fourierCoeff (circleSmoothToFourierL2 w) n =
+          AddCircle.fourierCoeff (scalar w) n :=
+      AddCircle.fourierCoeff_toLp _ n
     rw [hc, hc] at h
     exact h
   -- Multiplication by that same character shifts every coefficient by one.
   have hM (v : smoothSections (n := 1) (r := 1) FourierCircleLine) (n : ℤ) :
-      fourierCoeff (scalar (M v)) n = fourierCoeff (scalar v) (n - 1) := by
+      AddCircle.fourierCoeff (scalar (M v)) n = AddCircle.fourierCoeff (scalar v) (n - 1) := by
     apply integral_congr_ae
     filter_upwards with x
-    change fourier (-n) x *
+    change AddCircle.fourier (-n) x *
       ((AddCircle.homeomorphCircle' x : ℂ) * v.val (AddCircle.homeomorphCircle' x) 0) = _
-    rw [hchar, ← mul_assoc, ← fourier_add]
+    rw [hchar, ← mul_assoc, ← AddCircle.fourier_add]
     have hn : -n + 1 = -(n - 1) := by omega
     rw [hn]
     rfl
   let d := circleNonnegativeSmoothProjection (M u) - M (circleNonnegativeSmoothProjection u)
-  let c := fourierCoeff (scalar u) (-1)
+  let c := AddCircle.fourierCoeff (scalar u) (-1)
   -- Only the constant coefficient remains; Fourier completeness detects the actual function.
   have hd : scalar d = ContinuousMap.const _ c := by
     apply ContinuousMap.toLp_injective (p := 2) (𝕜 := ℂ) AddCircle.haarAddCircle
-    apply (fourierBasis (T := 2 * Real.pi)).repr.injective
+    apply (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.injective
     apply lp.ext
     funext n
-    rw [fourierBasis_repr, fourierBasis_repr, fourierCoeff_toLp, fourierCoeff_toLp]
-    have hdcoeff : fourierCoeff (scalar d) n =
-        fourierCoeff (scalar (circleNonnegativeSmoothProjection (M u))) n -
-          fourierCoeff (scalar (M (circleNonnegativeSmoothProjection u))) n := by
+    rw [AddCircle.fourierBasis_repr, AddCircle.fourierBasis_repr,
+      AddCircle.fourierCoeff_toLp, AddCircle.fourierCoeff_toLp]
+    have hdcoeff : AddCircle.fourierCoeff (scalar d) n =
+        AddCircle.fourierCoeff (scalar (circleNonnegativeSmoothProjection (M u))) n -
+          AddCircle.fourierCoeff (scalar (M (circleNonnegativeSmoothProjection u))) n := by
       have hc (v : smoothSections (n := 1) (r := 1) FourierCircleLine) :
-          fourierCoeff (circleSmoothToFourierL2 v) n = fourierCoeff (scalar v) n :=
-        fourierCoeff_toLp _ n
+          AddCircle.fourierCoeff (circleSmoothToFourierL2 v) n =
+            AddCircle.fourierCoeff (scalar v) n :=
+        AddCircle.fourierCoeff_toLp _ n
       rw [← hc, ← hc, ← hc]
-      change fourierCoeff (circleSmoothToFourierL2
+      change AddCircle.fourierCoeff (circleSmoothToFourierL2
         (circleNonnegativeSmoothProjection (M u) - M (circleNonnegativeSmoothProjection u))) n = _
       rw [map_sub]
-      simp only [← fourierBasis_repr, map_sub, lp.coeFn_sub, Pi.sub_apply]
+      simp only [← AddCircle.fourierBasis_repr, map_sub, FunLike.coe_sub, Pi.sub_apply]
     rw [hdcoeff, hP, hM, hM, hP]
-    have hc : fourierCoeff (ContinuousMap.const (AddCircle (2 * Real.pi)) c) n =
+    have hc : AddCircle.fourierCoeff (ContinuousMap.const (AddCircle (2 * Real.pi)) c) n =
         if n = 0 then c else 0 := by
       have he : (ContinuousMap.const (AddCircle (2 * Real.pi)) c :
-          AddCircle (2 * Real.pi) → ℂ) = c • fourier 0 := by ext x; simp
+          AddCircle (2 * Real.pi) → ℂ) = c • AddCircle.fourier 0 := by ext x; simp
       rw [he]
-      change fourierCoeff (c • (fourier 0 : AddCircle (2 * Real.pi) → ℂ)) n = _
-      rw [fourierCoeff.const_smul, fourierCoeff_fourier]
+      change AddCircle.fourierCoeff (c • (AddCircle.fourier 0 : AddCircle (2 * Real.pi) → ℂ)) n = _
+      rw [AddCircle.fourierCoeff_const_smul, AddCircle.fourierCoeff_fourier]
       simp [Pi.single_apply]
     rw [hc]
     by_cases hn : n = 0
@@ -688,7 +697,7 @@ theorem isSmoothingOperator_circleProjection_offDiagonal (φ ψ : Circle → ℂ
   have hcomm := circleProjection_mode_commutator v z
   have heval : (circleNonnegativeSmoothProjection
       (smoothSectionMul FourierCircleLine φ hφ u)).val z 0 =
-      -fourierCoeff (fun x ↦ v.val (AddCircle.homeomorphCircle' x) 0) (-1) := by
+      -AddCircle.fourierCoeff (fun x ↦ v.val (AddCircle.homeomorphCircle' x) 0) (-1) := by
     calc
       _ = -((circleNonnegativeSmoothProjection (M v)).val z 0 -
           (z : ℂ) * (circleNonnegativeSmoothProjection v).val z 0) := by
@@ -699,23 +708,23 @@ theorem isSmoothingOperator_circleProjection_offDiagonal (φ ψ : Circle → ℂ
       _ = _ := congrArg Neg.neg hcomm
   -- The negative first coefficient is integration against the original positive character.
   have hchar (x : AddCircle (2 * Real.pi)) :
-      (AddCircle.homeomorphCircle' x : ℂ) = fourier 1 x := by
+      (AddCircle.homeomorphCircle' x : ℂ) = AddCircle.fourier 1 x := by
     induction x using QuotientAddGroup.induction_on with
     | H x =>
-      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, fourier_coe_apply]
+      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, AddCircle.fourier_coe_apply]
       congr 1
       push_cast
       field_simp
-  have hcoeff : fourierCoeff (fun x ↦ v.val (AddCircle.homeomorphCircle' x) 0) (-1) =
+  have hcoeff : AddCircle.fourierCoeff (fun x ↦ v.val (AddCircle.homeomorphCircle' x) 0) (-1) =
       ∫ w, (w : ℂ) * v.val w 0 ∂fourierCircleMeasure := by
     have hcont : Continuous (fun w : Circle ↦ (w : ℂ) * v.val w 0) :=
-      continuous_subtype_val.mul (contMDiff_fourierCircleSectionCoordinate v).continuous
+      continuous_subtypeVal.mul (contMDiff_fourierCircleSectionCoordinate v).continuous
     unfold fourierCircleMeasure
     rw [integral_map AddCircle.homeomorphCircle'.continuous.measurable.aemeasurable
       hcont.aestronglyMeasurable]
     apply integral_congr_ae
     filter_upwards with x
-    change fourier (-(-1)) x * v.val (AddCircle.homeomorphCircle' x) 0 = _
+    change AddCircle.fourier (-(-1)) x * v.val (AddCircle.homeomorphCircle' x) 0 = _
     rw [hchar]
     norm_num
   rw [heval, hcoeff, ← integral_neg, ← integral_const_mul]
@@ -1386,21 +1395,21 @@ theorem index_circleFourierPDO : circleFourierPDO.toLinearMap.index = -1 := by
   let S := smoothSections (n := 1) (r := 1) FourierCircleLine
   let A : S →ₗ[ℂ] S := circleFourierSmoothOperator
   let P : S →ₗ[ℂ] S := circleNonnegativeSmoothProjection
-  let c (u : S) (n : ℤ) : ℂ := fourierCoeff (circleSmoothToFourierL2 u) n
+  let c (u : S) (n : ℤ) : ℂ := AddCircle.fourierCoeff (circleSmoothToFourierL2 u) n
   let scalar (u : S) : C(AddCircle (2 * Real.pi), ℂ) :=
     ⟨fun x ↦ u.val (AddCircle.homeomorphCircle' x) 0,
       (contMDiff_fourierCircleSectionCoordinate u).continuous.comp
         AddCircle.homeomorphCircle'.continuous⟩
-  have hc (u : S) (n : ℤ) : c u n = fourierCoeff (scalar u) n :=
-    fourierCoeff_toLp _ n
+  have hc (u : S) (n : ℤ) : c u n = AddCircle.fourierCoeff (scalar u) n :=
+    AddCircle.fourierCoeff_toLp _ n
   have c_add (u v : S) (n : ℤ) : c (u + v) n = c u n + c v n := by
     dsimp only [c]
     rw [map_add]
-    simp only [← fourierBasis_repr, map_add, lp.coeFn_add, Pi.add_apply]
+    simp only [← AddCircle.fourierBasis_repr, map_add, FunLike.coe_add, Pi.add_apply]
   have c_sub (u v : S) (n : ℤ) : c (u - v) n = c u n - c v n := by
     dsimp only [c]
     rw [map_sub]
-    simp only [← fourierBasis_repr, map_sub, lp.coeFn_sub, Pi.sub_apply]
+    simp only [← AddCircle.fourierBasis_repr, map_sub, FunLike.coe_sub, Pi.sub_apply]
   have hP (u : S) (n : ℤ) : c (P u) n = if 0 ≤ n then c u n else 0 := by
     dsimp only [c, P]
     rw [circleSmoothToFourierL2_nonnegativeProjection,
@@ -1427,10 +1436,10 @@ theorem index_circleFourierPDO : circleFourierPDO.toLinearMap.index = -1 := by
   let N : S →ₗ[ℂ] S := smoothSectionMul FourierCircleLine
     (fun z : Circle ↦ ((z⁻¹ : Circle) : ℂ)) hneg
   have hchar (x : AddCircle (2 * Real.pi)) :
-      (AddCircle.homeomorphCircle' x : ℂ) = fourier 1 x := by
+      (AddCircle.homeomorphCircle' x : ℂ) = AddCircle.fourier 1 x := by
     induction x using QuotientAddGroup.induction_on with
     | H x =>
-      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, fourier_coe_apply]
+      rw [AddCircle.homeomorphCircle'_apply_mk, Circle.coe_exp, AddCircle.fourier_coe_apply]
       congr 1
       push_cast
       field_simp
@@ -1438,10 +1447,11 @@ theorem index_circleFourierPDO : circleFourierPDO.toLinearMap.index = -1 := by
     rw [hc, hc]
     apply integral_congr_ae
     filter_upwards with x
-    change fourier (-n) x *
+    change AddCircle.fourier (-n) x *
       ((((AddCircle.homeomorphCircle' x)⁻¹ : Circle) : ℂ) *
         u.val (AddCircle.homeomorphCircle' x) 0) = _
-    rw [Circle.coe_inv_eq_conj, hchar, ← fourier_neg, ← mul_assoc, ← fourier_add]
+    rw [Circle.coe_inv_eq_conj, hchar, ← AddCircle.fourier_neg, ← mul_assoc,
+      ← AddCircle.fourier_add]
     have hn : -n + -1 = -(n + 1) := by omega
     rw [hn]
     rfl
@@ -1456,10 +1466,10 @@ theorem index_circleFourierPDO : circleFourierPDO.toLinearMap.index = -1 := by
       let v := P (N u) + (u - P u)
       refine ⟨v, ?_⟩
       apply circleSmoothToFourierL2_injective
-      apply (fourierBasis (T := 2 * Real.pi)).repr.injective
+      apply (AddCircle.fourierBasis (T := 2 * Real.pi)).repr.injective
       apply lp.ext
       funext n
-      simp only [fourierBasis_repr]
+      simp only [AddCircle.fourierBasis_repr]
       change c (A v) n = c u n
       have hv (k : ℤ) : c v k = if k < 0 then c u k else c u (k + 1) := by
         dsimp only [v]
@@ -1479,9 +1489,9 @@ theorem index_circleFourierPDO : circleFourierPDO.toLinearMap.index = -1 := by
             ite_eq_right (show ¬ n - 1 < 0 by omega), sub_add_cancel]
   -- The original constant coefficient is a surjective linear functional on smooth sections.
   let ε : S →ₗ[ℂ] ℂ := (lp.evalCLM ℂ (fun _ : ℤ ↦ ℂ) 2 0).toLinearMap.comp
-    ((fourierBasis (T := 2 * Real.pi)).repr.toLinearMap.comp circleSmoothToFourierL2)
+    ((AddCircle.fourierBasis (T := 2 * Real.pi)).repr.toLinearMap.comp circleSmoothToFourierL2)
   have hε (u : S) : ε u = c u 0 := by
-    exact fourierBasis_repr (circleSmoothToFourierL2 u) 0
+    exact AddCircle.fourierBasis_repr (circleSmoothToFourierL2 u) 0
   let oneSection : S :=
     ⟨fun _ ↦ EuclideanSpace.single 0 1, by
       intro e he
@@ -1490,8 +1500,8 @@ theorem index_circleFourierPDO : circleFourierPDO.toLinearMap.index = -1 := by
       exact contMDiff_const.contMDiffOn⟩
   have hone : ε oneSection = 1 := by
     rw [hε, hc]
-    change fourierCoeff (fun _ : AddCircle (2 * Real.pi) ↦ (1 : ℂ)) 0 = 1
-    simp [fourierCoeff]
+    change AddCircle.fourierCoeff (fun _ : AddCircle (2 * Real.pi) ↦ (1 : ℂ)) 0 = 1
+    simp [AddCircle.fourierCoeff]
   have hsurj : Function.Surjective ε := by
     intro z
     refine ⟨z • oneSection, ?_⟩

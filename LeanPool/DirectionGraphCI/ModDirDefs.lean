@@ -288,7 +288,7 @@ def IsSubfieldLinearGraph.toLinearMap {K : Subfield F} {f : F → F}
     (hf : IsSubfieldLinearGraph K f) : F →ₗ[K] F where
   toFun := f
   map_add' := hf.1
-  map_smul' c x := hf.2 c.1 c.2 x
+  map_smul' c x := hf.2 c.val c.property x
 
 /-- Evaluation of `IsSubfieldLinearGraph.toLinearMap`. -/
 @[simp, grind =]

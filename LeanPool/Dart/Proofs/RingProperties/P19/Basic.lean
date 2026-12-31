@@ -77,7 +77,7 @@ theorem isArtinianRing_of_P91_left {R : Type u} [Ring R] (hn : IsNoetherianRing 
   have hanti : StrictAnti f := by
     intro L₁ L₂ h
     refine lt_of_le_of_ne (fun y hy b hb => hy b (h.le hb)) fun heq => ?_
-    obtain ⟨b, hbL₂, hbL₁⟩ := IsConcreteLE.exists_of_lt h
+    obtain ⟨b, hbL₂, hbL₁⟩ := exists_mem_notMem_of_lt h
     refine hbL₁ ?_
     have hmem := hL L₁
     rw [← SetLike.mem_coe, ← hmem]

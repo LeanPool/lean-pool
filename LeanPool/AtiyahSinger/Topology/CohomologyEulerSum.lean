@@ -108,6 +108,23 @@ private theorem restrictedRelativeCup_toOrdinary (R : Type) [CommRing R]
     relativeSingularCohomologyToOrdinary_action]
   rfl
 
+private theorem relativePullback_toOrdinary_comp (R : Type) [CommRing R]
+    {X Y Z : Type u} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (f : C(Y, Z)) (z : C(X, Y)) (w : C(X, Z)) (hz : f.comp z = w)
+    (A : Set Y) (B : Set Z) (hf : Set.MapsTo f A B) (k : ℕ)
+    (a : relativeSingularCohomology R B k) :
+    singularCohomologyPullback R z k (relativeSingularCohomologyToOrdinary R A k
+      (relativeSingularCohomologyPullback R f hf k a)) =
+    singularCohomologyPullback R w k (relativeSingularCohomologyToOrdinary R B k a) := by
+  have h := relativeSingularCohomologyPullback_toOrdinary R f hf k
+  have hc : singularCohomologyPullback R f k ≫ singularCohomologyPullback R z k =
+      singularCohomologyPullback R w k := by
+    change (singularCohomologyFunctor R k).map _ ≫ (singularCohomologyFunctor R k).map _ = _
+    rw [← Functor.map_comp, ← op_comp]
+    exact congrArg (fun f : C(X, Z) ↦ singularCohomologyPullback R f k) hz
+  exact congrArg (fun m ↦ m a) ((congrArg
+    (fun m ↦ m ≫ singularCohomologyPullback R z k) h).trans (by rw [Category.assoc, hc]))
+
 -- The normalized product comparison retains three native total spaces and their fiber maps.
 /-- Euler classes multiply for an actual direct-sum bundle map with its product orientation. -/
 theorem cohomologyEulerClass_prod_of_fiberClass (R : Type) [CommRing R]
@@ -285,21 +302,6 @@ theorem cohomologyEulerClass_prod_of_fiberClass (R : Type) [CommRing R]
       exact hleft.trans (hcommon.trans (hright.symm.trans (ho x hP')))
     · exact (existsUnique_cohomologyThomClass R (p + q) G oG).exists.choose_spec
   -- Ordinary restriction of that same relative product commutes with the original zero sections.
-  have hzero {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
-      (f : C(Y, Z)) (z : C(X, Y)) (w : C(X, Z)) (hz : f.comp z = w)
-      (A : Set Y) (B : Set Z) (hf : Set.MapsTo f A B) (k : ℕ)
-      (a : relativeSingularCohomology R B k) :
-      singularCohomologyPullback R z k (relativeSingularCohomologyToOrdinary R A k
-        (relativeSingularCohomologyPullback R f hf k a)) =
-      singularCohomologyPullback R w k (relativeSingularCohomologyToOrdinary R B k a) := by
-    have h := relativeSingularCohomologyPullback_toOrdinary R f hf k
-    have hc : singularCohomologyPullback R f k ≫ singularCohomologyPullback R z k =
-        singularCohomologyPullback R w k := by
-      change (singularCohomologyFunctor R k).map _ ≫ (singularCohomologyFunctor R k).map _ = _
-      rw [← Functor.map_comp, ← op_comp]
-      exact congrArg (fun f : C(X, Z) ↦ singularCohomologyPullback R f k) hz
-    exact congrArg (fun m ↦ m a) ((congrArg
-      (fun m ↦ m ≫ singularCohomologyPullback R z k) h).trans (by rw [Category.assoc, hc]))
   have hzE : qE.comp (bundleZeroSection (p + q) G) = bundleZeroSection p E := by
     apply ContinuousMap.ext
     intro x
@@ -308,10 +310,10 @@ theorem cohomologyEulerClass_prod_of_fiberClass (R : Type) [CommRing R]
     apply ContinuousMap.ext
     intro x
     exact (hqF x 0).trans (by rw [map_zero]; rfl)
-  have ha := hzero qE (bundleZeroSection (p + q) G) (bundleZeroSection p E) hzE
-    A (bundleNonzero p E) (fun _ hv ↦ hv) p tE
-  have hb := hzero qF (bundleZeroSection (p + q) G) (bundleZeroSection q F) hzF
-    B (bundleNonzero q F) (fun _ hv ↦ hv) q tF
+  have ha := relativePullback_toOrdinary_comp R qE (bundleZeroSection (p + q) G)
+    (bundleZeroSection p E) hzE A (bundleNonzero p E) (fun _ hv ↦ hv) p tE
+  have hb := relativePullback_toOrdinary_comp R qF (bundleZeroSection (p + q) G)
+    (bundleZeroSection q F) hzF B (bundleNonzero q F) (fun _ hv ↦ hv) q tF
   change singularCohomologyPullback R (bundleZeroSection (p + q) G) (p + q)
     (relativeSingularCohomologyToOrdinary R N (p + q)
       (cohomologyThomClass R (p + q) G oG)) = _

@@ -29,7 +29,7 @@ namespace RegularityStructures
 
 private theorem character_point_norm (k : Fin 3 → ℤ) (x : Torus3) :
     ‖mFourier k x‖ = 1 := by
-  simp only [mFourier, ContinuousMap.coe_mk, norm_prod, fourier_apply,
+  simp only [mFourier, ContinuousMap.coe_mk, norm_prod, AddCircle.fourier_apply,
     Circle.norm_coe, Finset.prod_const_one]
 
 theorem norm_torus_mFourierCoeff_le (f : C(Torus3, ℝ)) (k : Fin 3 → ℤ) :

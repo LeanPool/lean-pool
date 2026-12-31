@@ -25,10 +25,10 @@ theorem exists_measurable_lexMinimizer {k : ℕ} {Ω : Type*} [MeasurableSpace �
     ∃ s : Ω → K, Measurable s ∧ ∀ ω,
       (∀ y : K, F ω (s ω) ≤ F ω y) ∧
       ∀ y : K, F ω y = F ω (s ω) → ∀ i : Fin k,
-        (∀ j : Fin k, j < i → y.1 j = (s ω).1 j) → (s ω).1 i ≤ y.1 i := by
+        (∀ j : Fin k, j < i → y.val j = (s ω).val j) → (s ω).val i ≤ y.val i := by
   classical
   let G : Ω → (Fin k → ℝ) → ℝ := fun ω x => if hx : x ∈ K then F ω ⟨x, hx⟩ else 0
-  have hG (ω : Ω) (x : K) : G ω x = F ω x := by simp only [G, dite_eq_left x.2]
+  have hG (ω : Ω) (x : K) : G ω x = F ω x := by simp only [G, dite_eq_left x.property]
   have hcG (ω : Ω) : ContinuousOn (G ω) K := by
     rw [continuousOn_iff_continuous_domRestrict]
     simpa only [domRestrict_def, hG] using hc ω
@@ -39,12 +39,12 @@ theorem exists_measurable_lexMinimizer {k : ℕ} {Ω : Type*} [MeasurableSpace �
   refine ⟨s, (measurable_lexMinimizer K hK hne G hcG hmG).subtype_mk, ?_⟩
   intro ω
   have H := isLexMinimizer_lexMinimizer K hK hne G hcG ω
-  have hs : (s ω).1 = lexMinimizer K hK hne G hcG ω := rfl
+  have hs : (s ω).val = lexMinimizer K hK hne G hcG ω := rfl
   have Hmin (y : K) : F ω (s ω) ≤ F ω y := by
-    simpa only [← hs, hG] using H.2.1 y.1 y.2
+    simpa only [← hs, hG] using H.2.1 y.val y.property
   refine ⟨Hmin, ?_⟩
   intro y heq i hp
-  apply H.2.2 y.1 y.2 _ i hp
+  apply H.2.2 y.val y.property _ i hp
   simpa only [← hs, hG] using heq
 
 end IsotropicVariance.Infra.Selection

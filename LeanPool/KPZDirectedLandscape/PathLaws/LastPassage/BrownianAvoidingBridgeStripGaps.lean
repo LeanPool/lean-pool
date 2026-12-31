@@ -52,7 +52,7 @@ theorem centered_bridge_drift_compact_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T
   have hm : Measurable (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
       (f + c • p).restrict K) := by
     have hr : Continuous (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
-        p.restrict K) := ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtype_val⟩
+        p.restrict K) := ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtypeVal⟩
     exact hr.measurable.comp (by fun_prop)
   have hS : Measurable S := hm.comp hR
   have hSI : IndepFun S Z W := hI.comp hm measurable_id
@@ -60,12 +60,12 @@ theorem centered_bridge_drift_compact_no_touch (T : ℝ≥0) (hT : (0 : ℝ) < T
   -- The positive tent excludes contact at every interior point of K.
   have hn := measure_independent_nonnegative_touch_zero W S Z hS hZ hSI ((c • g).restrict K)
   have he (w : NonnegativePath) (u : K) :
-      S w u + Z w * ((c • g).restrict K) u = f u.1 + c * B w u.1 := by
-    change f u.1 + c * (B w u.1 - Z w * g u.1) + Z w * (c * g u.1) = _
+      S w u + Z w * ((c • g).restrict K) u = f u.val + c * B w u.val := by
+    change f u.val + c * (B w u.val - Z w * g u.val) + Z w * (c * g u.val) = _
     ring
   have hg (u : K) : 0 < ((c • g).restrict K) u ↔
-      0 < (u.1 : ℝ) ∧ (u.1 : ℝ) < T := by
-    change 0 < c * (2 * min (u.1 : ℝ) ((T : ℝ) - u.1) / T) ↔ _
+      0 < (u.val : ℝ) ∧ (u.val : ℝ) < T := by
+    change 0 < c * (2 * min (u.val : ℝ) ((T : ℝ) - u.val) / T) ↔ _
     rw [mul_pos_iff_of_pos_left hc, div_pos_iff_of_pos_right hT,
       mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 2), lt_min_iff, sub_pos]
   -- Reassemble the bridge and unpack the subtype quantifiers.
@@ -90,23 +90,23 @@ theorem centered_bridge_pair_drift_compact_no_touch (T : ℝ≥0) (hT : (0 : ℝ
   let W : Measure NonnegativePath := standardWienerPathLaw
   let B := brownianBridgePath hT 0 0
   let μ : Measure C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) := brownianBridgeLaw hT 0 0 standardWienerPathLaw
-  let g : C(K, ℝ) := ⟨fun u => 2 * min (u.1 : ℝ) ((T : ℝ) - u.1) / T, by fun_prop⟩
+  let g : C(K, ℝ) := ⟨fun u => 2 * min (u.val : ℝ) ((T : ℝ) - u.val) / T, by fun_prop⟩
   let A := {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) |
     (∀ u ∈ K, 0 ≤ f u + (c * Real.sqrt 2) * p u) ∧
     ∃ u ∈ K, 0 < (u : ℝ) ∧ (u : ℝ) < T ∧ f u + (c * Real.sqrt 2) * p u = 0}
-  have hg (u : K) : 0 < g u ↔ 0 < (u.1 : ℝ) ∧ (u.1 : ℝ) < T := by
-    change 0 < 2 * min (u.1 : ℝ) ((T : ℝ) - u.1) / T ↔ _
+  have hg (u : K) : 0 < g u ↔ 0 < (u.val : ℝ) ∧ (u.val : ℝ) < T := by
+    change 0 < 2 * min (u.val : ℝ) ((T : ℝ) - u.val) / T ↔ _
     rw [div_pos_iff_of_pos_right hT, mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 2),
       lt_min_iff, sub_pos]
   have hA : MeasurableSet A := by
     have hr : Continuous (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) => p.restrict K) :=
-      ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtype_val⟩
+      ContinuousMap.continuous_precomp ⟨Subtype.val, continuous_subtypeVal⟩
     have hm := (measurableSet_nonnegative_touch_path g).preimage
       (hr.measurable.comp (show Measurable (fun p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) =>
         f + (c * Real.sqrt 2) • p) by fun_prop))
     simpa only [A, Function.comp_apply, Set.preimage_ofPred_eq, ContinuousMap.restrict_apply,
-      ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, smul_eq_mul, hg, Subtype.forall, Subtype.exists, exists_prop,
+      add_apply,
+      smul_apply, smul_eq_mul, hg, Subtype.forall, Subtype.exists, exists_prop,
       and_assoc] using hm
   -- Apply the scalar result at the variance-two scale.
   have hn : μ A = 0 := by
@@ -219,12 +219,12 @@ theorem ae_normalizedBridge_compact_gaps_dichotomy {n : ℕ} (x y : Fin n → �
       intro he
       have hu0 : 0 < (u : ℝ) := by
         by_contra hh
-        have eq0 : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.2.1)
+        have eq0 : u = ⟨0, by norm_num⟩ := Subtype.ext (le_antisymm (le_of_not_gt hh) u.property.1)
         rw [eq0] at he
         exact (ne_of_gt h0) he.symm
       have hu1 : (u : ℝ) < 1 := by
         by_contra hh
-        have eq1 : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.2.2 (le_of_not_gt hh))
+        have eq1 : u = ⟨1, by norm_num⟩ := Subtype.ext (le_antisymm u.property.2 (le_of_not_gt hh))
         rw [eq1] at he
         exact (ne_of_gt h1) he.symm
       exact hn ⟨h, u, hu, hu0, hu1, he.symm⟩
@@ -252,7 +252,7 @@ theorem ae_normalizedBridge_compact_gaps_dichotomy {n : ℕ} (x y : Fin n → �
       rintro ⟨ha, u, hu, hu0, hu1, hv⟩
       apply hbar i
       exact ⟨fun t ht => (he t).symm ▸ ha t ht, u, hu, hu0, hu1, by rw [he]; exact hv⟩
-    simpa only [g, ContinuousMap.sub_apply, sub_pos, sub_neg] using dich g h0 h1 hn
+    simpa only [g, sub_apply, sub_pos, sub_neg] using dich g h0 h1 hn
   · intro i j hij
     let g := normalizedBridgePath (x j) (y j) c (w j) - normalizedBridgePath (x i) (y i) c (w i)
     have h0 : 0 < g ⟨0, by norm_num⟩ := by
@@ -275,7 +275,7 @@ theorem ae_normalizedBridge_compact_gaps_dichotomy {n : ℕ} (x y : Fin n → �
       rintro ⟨ha, u, hu, hu0, hu1, hv⟩
       apply hpair i j (ne_of_lt hij)
       exact ⟨fun t ht => (he t).symm ▸ ha t ht, u, hu, hu0, hu1, by rw [he]; exact hv⟩
-    simpa only [g, ContinuousMap.sub_apply, sub_pos, sub_neg] using dich g h0 h1 hn
+    simpa only [g, sub_apply, sub_pos, sub_neg] using dich g h0 h1 hn
 
 /-- The endpoint strips have simultaneous positive-or-negative bridge gaps,
 by `ae_normalizedBridge_compact_gaps_dichotomy` (Corwin–Hammond, Lemma 2.7).
@@ -301,8 +301,8 @@ theorem ae_normalizedBridge_strip_gaps_dichotomy {n : ℕ} (x y : Fin n → ℝ)
   -- Each closed half-strip is compact inside the unit interval.
   have hK : IsCompact K := by
     apply IsClosed.isCompact
-    exact (isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)
+    exact (isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)
   exact ae_normalizedBridge_compact_gaps_dichotomy x y barrier c hc hx hy hxb hyb K hK
 
 end PathLaws.DL

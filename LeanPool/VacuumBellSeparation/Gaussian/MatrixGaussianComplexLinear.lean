@@ -146,12 +146,12 @@ theorem integrable_matrixGaussianComplexLinear {P : Matrix ι ι ℝ} (hP : P.Po
   classical
   let S := CFC.sqrt P
   let f := matrixGaussianComplexLinear 1 (complexifyMatrix S⁻¹ *ᵥ a)
-  have hSmeas : Measurable (Matrix.toLin' S) := (LinearMap.continuous_on_pi _).measurable
-  have hf : Integrable f (Measure.map (Matrix.toLin' S) volume) := by
+  have hSmeas : Measurable (Matrix.mulVecLin S) := (LinearMap.continuous_on_pi _).measurable
+  have hf : Integrable f (Measure.map (Matrix.mulVecLin S) volume) := by
     rw [Real.map_matrix_volume_pi_eq_smul_volume_pi (matrix_sqrt_posDef hP).det_pos.ne']
     exact (integrable_standard_matrixGaussianComplexLinear _).smul_measure ENNReal.ofReal_ne_top
   have hcomp := hf.comp_measurable hSmeas
-  have heq : f ∘ Matrix.toLin' S = matrixGaussianComplexLinear P a := by
+  have heq : f ∘ Matrix.mulVecLin S = matrixGaussianComplexLinear P a := by
     funext x
     exact (matrixGaussianComplexLinear_eq_sqrt hP a x).symm
   rwa [heq] at hcomp
@@ -165,7 +165,7 @@ theorem integral_matrixGaussianComplexLinear {P : Matrix ι ι ℝ} (hP : P.PosD
         Complex.exp ((1 / 2 : ℂ) * (a ⬝ᵥ (complexifyMatrix P⁻¹ *ᵥ a))) := by
   let S := CFC.sqrt P
   let f := matrixGaussianComplexLinear 1 (complexifyMatrix S⁻¹ *ᵥ a)
-  have hSmeas : Measurable (Matrix.toLin' S) := (LinearMap.continuous_on_pi _).measurable
+  have hSmeas : Measurable (Matrix.mulVecLin S) := (LinearMap.continuous_on_pi _).measurable
   have hdetpos : 0 < S.det := (matrix_sqrt_posDef hP).det_pos
   have hf : StronglyMeasurable f := by unfold f matrixGaussianComplexLinear; fun_prop
   have h := integral_map_of_stronglyMeasurable
@@ -173,7 +173,7 @@ theorem integral_matrixGaussianComplexLinear {P : Matrix ι ι ℝ} (hP : P.PosD
   rw [Real.map_matrix_volume_pi_eq_smul_volume_pi hdetpos.ne', integral_smul_measure,
     ENNReal.toReal_ofReal (by positivity)] at h
   simp only [abs_inv, abs_of_pos hdetpos, RCLike.real_smul_eq_coe_mul] at h
-  have heq : (fun x => f (Matrix.toLin' S x)) = matrixGaussianComplexLinear P a := by
+  have heq : (fun x => f (Matrix.mulVecLin S x)) = matrixGaussianComplexLinear P a := by
     funext x
     exact (matrixGaussianComplexLinear_eq_sqrt hP a x).symm
   rw [heq] at h

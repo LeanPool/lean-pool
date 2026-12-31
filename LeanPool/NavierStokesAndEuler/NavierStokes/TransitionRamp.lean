@@ -9,6 +9,8 @@ module
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ActivationStocks
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ReferenceJetBounds
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The stock-driven ACT continuation and its final two ramps

@@ -33,7 +33,7 @@ def circlePath (a : unitCircle → X) : timeParameter → X := a ∘ parametrize
 @[simp] lemma parametrizeCircle_one : parametrizeCircle 1 = 1 := circleParam_one
 @[fun_prop] lemma continuous_parametrizeCircle : Continuous parametrizeCircle :=
  (continuous_iff_continuousAt.mpr fun x => (smoothAt_circleParam x).continuousAt).comp
-   continuous_subtype_val
+   continuous_subtypeVal
 
 theorem parametrizeCircle_surj : Surjective parametrizeCircle := fun w =>
  let ⟨x, h, k⟩ := circleParam_Ico 0 w; ⟨⟨x, h.1, by simpa using h.2.le⟩, k⟩
@@ -67,7 +67,7 @@ lemma circle_mem_closedDisk (t : unitCircle) : t.val ∈ closedUnitDisk :=
 lemma continuousInto_disk_boundary {f : ℂ → X}
   (c : ContinuousOn f closedUnitDisk) (m : MapsTo f closedUnitDisk V)
     : ContinuousInto (restrictedFamily f) V :=
- ⟨c.comp_continuous continuous_subtype_val circle_mem_closedDisk, fun t =>
+ ⟨c.comp_continuous continuous_subtypeVal circle_mem_closedDisk, fun t =>
    m (circle_mem_closedDisk t)⟩
 
 lemma TrivialBoundaryTransport.of_homotopic
@@ -88,7 +88,7 @@ lemma TrivialBoundaryTransport.of_disk_restriction {d : ℂ → X}
   (m : MapsTo d closedUnitDisk V) (c : ContinuousOn d closedUnitDisk)
     : TrivialBoundaryTransport V (restrictedFamily d) :=
  TrivialBoundaryTransport.of_homotopic (((closedUnitDisk_homotopicOn.swap.join c m).front
-   continuous_subtype_val.continuousOn
+   continuous_subtypeVal.continuousOn
       (fun t _ => circle_mem_closedDisk t)))
    (trivialBoundaryTransport_const (m (mem_closedUnitDisk_iff.mpr <| by simp)))
 
@@ -112,7 +112,7 @@ lemma TrivialBoundaryTransport.exists_spanningDisk
  have u : ContinuousOn r closedUnitDisk := IsEmbedding.subtypeVal.continuousOn_iff.mpr
     (circleIsometry.continuous.continuousOn.congr fun z i => by simp only [r, dite_eq_left i,
       comp_apply])
- refine ⟨_, (continuous_subtype_val.comp c).comp_continuousOn u,
+ refine ⟨_, (continuous_subtypeVal.comp c).comp_continuousOn u,
     fun z _ => (g (r z)).prop,?_⟩
  funext z; have e := congr_fun w (sphereIsometry circleIsometry z)
  simp only [comp_apply, t, sphereIsometry_symm] at e

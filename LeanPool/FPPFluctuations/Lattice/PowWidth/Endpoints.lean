@@ -106,7 +106,7 @@ private theorem pow_minimal_chart_gap {g : ℝ → ℝ} (hg : Continuous g) (hm 
   obtain ⟨x, _, hx⟩ := isCompact_Icc.exists_isMinOn hn hc.continuousOn
   exact ⟨g (x + ε) - g x, sub_pos.mpr (hm (lt_add_of_pos_right x hε)), fun _ hy => hx hy⟩
 
-theorem pow_width_endpoints (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 :
+theorem pow_width_endpoints (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 :
 IsC1HolderOnCircle μ (1 / 4)) :
     ∃ l₀ c : ℝ, 1 ≤ l₀ ∧ 0 < c ∧
       (∀ l : ℝ, l₀ ≤ l → ∀ t : Set.Icc (-1 : ℝ) 1,
@@ -151,7 +151,7 @@ IsC1HolderOnCircle μ (1 / 4)) :
       rw [div_mul_eq_mul_div, div_le_iff₀ hH, mul_comm _ H]
       exact h
     have hpow := pow_le_pow_left₀ (by positivity) hr 4
-    rwa [mul_pow, pow_quarter_rpow_pow_four (sub_nonneg.mpr hab), ← Real.exp_nat_mul,
+    rwa [mul_pow, pow_quarter_rpow_pow_four (sub_nonneg.mpr hab), ← Real.exp_natCast_mul,
       show (4 : ℕ) * (-l) = -4 * l by push_cast; ring] at hpow
   · intro ε hε
     obtain ⟨d, hdpos, hd⟩ := pow_minimal_chart_gap hg hm hε

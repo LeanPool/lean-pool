@@ -42,7 +42,7 @@ theorem few_cosets {k : ℕ} {d L : ℝ} (hd : 1 / 2 < d) (eq : exp (866 * d) = 
       unfold explicitCoverExponent explicitPackingExponent
       norm_num
       ring
-    rw [Nat.cast_pow, exponent, exp_nat_mul]
+    rw [Nat.cast_pow, exponent, exp_natCast_mul]
     exact pow_le_pow_left₀ (Nat.cast_nonneg _) le _
   have s : 256 < exp (11.136 * d) := by
     apply lt_of_lt_of_le _ (exp_le_exp.mpr (by linarith : 5.56 ≤ 11.136 * d))
@@ -77,7 +77,7 @@ theorem scales {R : ℕ} (big : 16 ≤ R) {d : ℝ} (hd : 1 / 2 < d)
     have exponent : (↑(3 : ℕ) : ℝ) * (866 * d / 3) = 866 * d := by
       push_cast
       ring
-    rw [← exp_nat_mul, exponent, hl] at e
+    rw [← exp_natCast_mul, exponent, hl] at e
     exact le_trans (by norm_num : (1000000 : ℝ) ≤ 100 ^ 3)
       ((pow_le_pow_left₀ (by norm_num) (by linarith) _).trans e)
   have nl : exp (L / 256) ≤ (n : ℝ) := Nat.le_ceil _
@@ -96,14 +96,14 @@ theorem scales {R : ℕ} (big : 16 ≤ R) {d : ℝ} (hd : 1 / 2 < d)
       exact le_trans (by linarith : (n : ℝ) ≤ 2 * exp (L / 256))
         (mul_le_mul_of_nonneg_right (by linarith [add_one_le_exp 1]) (exp_pos _).le)
     have b : (5 : ℝ) ^ q ≤ exp ((q : ℝ) * 1.6095) := by
-      rw [exp_nat_mul]
+      rw [exp_natCast_mul]
       exact pow_le_pow_left₀ (by norm_num) ((log_le_iff_le_exp (by norm_num)).mp log_five) _
     have c := mul_le_mul b a (Nat.cast_nonneg _) (exp_pos _).le
     rw [← exp_add] at c
     have e : (5 : ℝ) ^ q * n ≤ R := c.trans
       ((exp_le_exp.mpr (by linarith : (q : ℝ) * 1.6095 + (1 + L / 256) ≤ L)).trans_eq (exp_log rp))
     exact_mod_cast e
-  · rw [rpow_def_of_pos rp, ← exp_nat_mul]
+  · rw [rpow_def_of_pos rp, ← exp_natCast_mul]
     apply exp_le_exp.mpr
     change L * d ≤ _
     linarith only [mul_le_mul_of_nonneg_right ql (by linarith : 0 ≤ d)]

@@ -82,7 +82,7 @@ theorem lps_regR12HighLiftFreq_curve_ae_eq
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Icc 0 T) :
     ((CKN.Leray.regR12FreqCurve ρ ε hε a ha t : ComplexVectorL2) :
       L2Vec3 → ComplexVec3) =ᵐ[volume]
@@ -128,7 +128,7 @@ theorem lps_regR12Velocity_eq_high_model
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (z : ParabolicPoint) (hz : z.2 ∈ Icc 0 T) (i : Fin 3) :
     CKN.Leray.regR12Velocity ρ ε hε a ha z i =
       CKN.Leray.regR12SpaceTimeField (CKN.Leray.regR12CoordCLM i)
@@ -166,7 +166,7 @@ theorem lps_regR12Velocity_wordDeriv_eq_high_model
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Icc 0 T) (i : Fin 3)
     (α : List (Fin 3)) (hα : α.length ≤ 2 * (n + 1)) :
     wordDeriv α (fun x : Vec3 =>
@@ -203,7 +203,7 @@ theorem lps_regR12Velocity_wordDeriv_memLp_slab
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (i : Fin 3) (α : List (Fin 3))
     (hα : α.length ≤ 2 * (n + 1)) :
     MemLp (fun z : ParabolicPoint =>
@@ -249,7 +249,7 @@ theorem lps_regR12Velocity_wordDeriv_memLp_slice_of_lift
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v t) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha t.1))
+          (CKN.Leray.regR12Curve ρ ε hε a ha t.val))
     (t : ℝ) (ht : t ∈ Icc 0 T) (i : Fin 3)
     (α : List (Fin 3)) (hα : α.length ≤ 2 * (n + 1)) :
     MemLp (wordDeriv α (fun x : Vec3 =>
@@ -278,7 +278,7 @@ theorem lps_regR12Velocity_all_word_memLp_slice
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   exact lps_regR12Velocity_wordDeriv_memLp_slice_of_lift
@@ -305,7 +305,7 @@ theorem lps_regR12Velocity_all_word_continuousOn
       CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   refine ⟨fun z : Vec3 × ℝ =>

@@ -53,7 +53,7 @@ lemma two_ne_neg : (2 : ZMod p) ≠ -2 := by
 lemma prime_bound {ℓ} (h : Nat.Prime ℓ) : ‖(p.val : QL p)‖ ≤ ‖(ℓ : QL p) * 2‖ := by
   rw [norm_mul,two_red.norm_eq (two_mod hp),mul_one]
   by_cases e : p.val ∣ ℓ
-  · rw [← (Nat.prime_dvd_prime_iff_eq p.2 h).mp e]
+  · rw [← (Nat.prime_dvd_prime_iff_eq p.property h).mp e]
   rw [norm_nat_unit p e]
   exact (norm_p_lt_one p).le
 

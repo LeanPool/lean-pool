@@ -12,6 +12,7 @@ import LeanPool.ZhangYeungInequality.PFR.Mathlib.Probability.Independence.Basic
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.Combinatorics.Additive.RuzsaCovering
+import Mathlib.GroupTheory.Complement
 
 /-!
 # Polynomial Freiman-Ruzsa conjecture

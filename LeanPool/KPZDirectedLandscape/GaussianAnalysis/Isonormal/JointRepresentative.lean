@@ -146,22 +146,22 @@ theorem measurable_basisSeriesRepresentative_provider
   have hC : MeasurableSet C := measurableSet_exists_tendsto hpartial
   apply measurable_of_restrict_of_restrict_compl hC
   · apply measurable_of_tendsto_metrizable (fun n =>
-      (hpartial n).comp measurable_subtype_coe)
+      (hpartial n).comp measurable_subtypeVal)
     apply tendsto_pi_nhds.mpr
     intro z
     have hz : ∃ l : ℝ,
-        Tendsto (fun n => basisPartialSum b W n z.1.1 z.1.2) atTop (𝓝 l) := z.property
-    change Tendsto (fun n => basisPartialSum b W n z.1.1 z.1.2) atTop
-      (𝓝 (basisSeriesRepresentative b W z.1.1 z.1.2))
+        Tendsto (fun n => basisPartialSum b W n z.val.1 z.val.2) atTop (𝓝 l) := z.property
+    change Tendsto (fun n => basisPartialSum b W n z.val.1 z.val.2) atTop
+      (𝓝 (basisSeriesRepresentative b W z.val.1 z.val.2))
     unfold basisSeriesRepresentative
     rw [dite_eq_left hz]
     exact Classical.choose_spec hz
-  · have hzero : (fun z : {z // z ∉ C} => basisSeriesRepresentative b W z.1.1 z.1.2) =
+  · have hzero : (fun z : {z // z ∉ C} => basisSeriesRepresentative b W z.val.1 z.val.2) =
         fun _ => (0 : ℝ) := by
       funext z
       exact dite_eq_right z.property
     change Measurable (fun z : {z // z ∉ C} =>
-      basisSeriesRepresentative b W z.1.1 z.1.2)
+      basisSeriesRepresentative b W z.val.1 z.val.2)
     rw [hzero]
     exact measurable_const
 
@@ -450,7 +450,7 @@ theorem exists_parameterized_l2_image_provider
     hmem.aestronglyMeasurable r hr hsection
   -- Fubini identifies the product norm; the operator norm controls the image.
   refine ⟨r, hr, ?_, hsection, ?_⟩
-  · change eLpNorm r 2 (μ.prod P) < ∞
+  · rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
     rw [hn]
     exact hmem.eLpNorm_lt_top
   · rw [hn]

@@ -215,7 +215,7 @@ theorem exists_fixed_of_prime {g : ℂ ≃ₜ ℂ} {p : ℕ} (hp : p.Prime) (hg 
       rw [h4]
     rw [h3, exp_sum, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun z hz => ?_
-    rw [hμ' z w fun h => hw (h ▸ hz), mul_zpow, exp_int_mul]
+    rw [hμ' z w fun h => hw (h ▸ hz), mul_zpow, exp_intCast_mul]
   -- the constant `κ`
   let κ (w : ℂ) : ℂ := l (g w) - l w + S w
   have hκc : ContinuousOn κ (ball 0 r \ Z) := by

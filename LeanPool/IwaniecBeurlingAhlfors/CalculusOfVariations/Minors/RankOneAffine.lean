@@ -114,7 +114,7 @@ variable {d m : ℕ}
 
 private lemma minors_rank_eq_zero_imp {A : Matrix (Fin d) (Fin m) ℝ} (h : A.rank = 0) :
     A = 0 := by
-  rw [Matrix.rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h
+  rw [← Matrix.finrank_range_mulVecLin, Submodule.finrank_eq_zero, LinearMap.range_eq_bot] at h
   ext i j
   have := congrArg (fun F => F (Pi.single j 1) i) h
   simpa [Matrix.mulVecLin_apply] using this

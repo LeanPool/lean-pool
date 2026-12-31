@@ -38,7 +38,7 @@ theorem cardinal_member (C : ClosedConnected) : #C.val = continuum := by
   obtain ⟨x, hx, y, hy, hxy⟩ := C.property.2.2
   let : PreconnectedSpace C.val := Subtype.preconnectedSpace C.property.2.1
   let f : C.val → ℝ := fun z ↦ dist z.val x
-  have hf : Continuous f := continuous_subtype_val.dist continuous_const
+  have hf : Continuous f := continuous_subtypeVal.dist continuous_const
   have hd : 0 < dist y x := dist_pos.mpr hxy.symm
   have hx' : 0 ∈ range f := ⟨⟨x, hx⟩, dist_self x⟩
   have hy' : dist y x ∈ range f := ⟨⟨y, hy⟩, rfl⟩
@@ -198,7 +198,7 @@ theorem subsingleton_of_isCompact_of_isPreconnected {K : Set (ℝ × ℝ)}
 theorem totally_path_disconnected : TotallyPathDisconnectedSpace carrier := by
   refine ⟨fun x y ⟨p⟩ ↦ ?_⟩
   let f : unitInterval → ℝ × ℝ := fun t ↦ (p t).val
-  have hf : Continuous f := continuous_subtype_val.comp p.continuous
+  have hf : Continuous f := continuous_subtypeVal.comp p.continuous
   have hs : range f ⊆ carrier := by
     rintro z ⟨t, rfl⟩
     exact (p t).property

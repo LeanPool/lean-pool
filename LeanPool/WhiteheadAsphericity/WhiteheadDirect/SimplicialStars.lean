@@ -112,7 +112,7 @@ theorem pair_contractible (i j : J) (h : (D.star i ∩ D.star j).Nonempty) :
       ⟨_, segment p.2 (D.restrictChart S t p.1) t p.1.val.property⟩
     have cb : Continuous B := by
       exact (Nerve.blend_continuous continuous_snd
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst))
         continuous_const).subtype_mk _
     exact ((D.continuous_chart t).comp cb).subtype_mk _
   refine (contractible_iff_id_nullhomotopic _).mpr ⟨z, ⟨{

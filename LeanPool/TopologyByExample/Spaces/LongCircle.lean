@@ -178,12 +178,12 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace (OnePoint Op
   have hJ : JoinedIn N (q : OnePoint OpenLongRay) ∞ :=
     (hVpc.joinedIn _ hqV _ (mem_of_mem_nhds hV)).mono hVN
   set A : Set N := {z | (z : OnePoint OpenLongRay) ∈ ((↑) : OpenLongRay → _) '' Ioi p}
-  have hAo : IsOpen A := (isOpen_image_coe.2 isOpen_Ioi).preimage continuous_subtype_val
+  have hAo : IsOpen A := (isOpen_image_coe.2 isOpen_Ioi).preimage continuous_subtypeVal
   have hAs : IsSeqClosed A := by
     intro x w hx hw
     choose y hy hyx using hx
     have hw' : Tendsto (fun n ↦ (y n : OnePoint OpenLongRay)) atTop (𝓝 (w : OnePoint _)) := by
-      have := (continuous_subtype_val.tendsto w).comp hw
+      have := (continuous_subtypeVal.tendsto w).comp hw
       convert this using 1
       exact funext fun n ↦ hyx n
     obtain ⟨z, hz, hzw⟩ := exists_eq_coe_of_tendsto y (fun n ↦ (hy n).le) hw'

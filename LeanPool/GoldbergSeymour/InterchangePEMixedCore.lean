@@ -133,9 +133,9 @@ theorem InterchangePEMixedCore {V E : Type*}
         IsProperEdgeColoring G chi ∧ IsOneEdgeUncolored chi e0} :=
       ⟨psi, hproperPsi, honePsi⟩
     have hab' : StableColoring Tn
-        (TashkinovStoredColors ett.series.data n) a.1 b.1 := hstable.1
+        (TashkinovStoredColors ett.series.data n) a.val b.val := hstable.1
     have hbc' : StableColoring Tn
-        (TashkinovStoredColors ett.series.data n) b.1 c.1 := hchange
+        (TashkinovStoredColors ett.series.data n) b.val c.val := hchange
     exact (sc2 G e0 Tn (TashkinovStoredColors ett.series.data n)).trans
       (x := a) (y := b) (z := c) hab' hbc'
   have huCore : u ∈ TreeSequenceVertexSet base.core := by

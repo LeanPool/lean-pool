@@ -98,16 +98,16 @@ private theorem scMain_round_slope_error (n : ℕ) (hn : 1 ≤ n) (t : ℝ) :
 
 private theorem scMain_abs_center_sub_le (μ : PtNorm 1) (n : ℕ) (hn : 1 ≤ n) (t : ℝ) :
     |(n : ℝ) * slopeCost μ ((round ((n : ℝ) * t) : ℝ) / n) - n * slopeCost μ t| ≤
-      μ.1 (pt2 0 1) / 2 := by
+      μ.val (pt2 0 1) / 2 := by
   let s : ℝ := (round ((n : ℝ) * t) : ℝ) / n
   have hn₀ : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
   change |(n : ℝ) * slopeCost μ s - n * slopeCost μ t| ≤ _
   rw [← mul_sub, abs_mul, abs_of_nonneg hn₀]
   calc
-    (n : ℝ) * |slopeCost μ s - slopeCost μ t| ≤ n * (μ.1 (pt2 0 1) * |s - t|) :=
+    (n : ℝ) * |slopeCost μ s - slopeCost μ t| ≤ n * (μ.val (pt2 0 1) * |s - t|) :=
       mul_le_mul_of_nonneg_left (abs_slopeCost_sub_le μ s t) hn₀
-    _ = μ.1 (pt2 0 1) * (n * |s - t|) := by ring
-    _ ≤ μ.1 (pt2 0 1) * (1 / 2) :=
+    _ = μ.val (pt2 0 1) * (n * |s - t|) := by ring
+    _ ≤ μ.val (pt2 0 1) * (1 / 2) :=
       mul_le_mul_of_nonneg_left (scMain_round_slope_error n hn t) (apply_nonneg _ _)
     _ = _ := by ring
 
@@ -139,7 +139,7 @@ theorem measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half_of_inp
       h_sc_core_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
   obtain ⟨K, hK, hshift⟩ := envelopeB_shift μ hρ hρ'.le
   obtain ⟨c, _, hc, _, hbounds⟩ := envelopeB_bounds μ hρ hρ'.le
-  let D := μ.1 (pt2 0 1) / 2
+  let D := μ.val (pt2 0 1) / 2
   have hD : 0 ≤ D := div_nonneg (apply_nonneg _ _) (by norm_num)
   refine ⟨C * (K * (1 + 1 / c)) + D / c, by positivity, ?_⟩
   intro t ht n hn x hx

@@ -108,7 +108,7 @@ theorem exists_component_family (H : AlgebraInterface K d)
       (∀ e : s, J ≤ (P.restrict s).lineIdeal (K := K) e) ∧
       Fintype.card E * degree J ≤ #s * (T * degree I) := by
   obtain ⟨J, s, hJ, hdim, hdeg, hs, hle, hcard⟩ := P.exists_component H hI hk hIP hgI hgT hg
-  exact ⟨J, s, hJ, hdim, hdeg, card_pos.mpr hs, fun e ↦ hle e e.2, hcard⟩
+  exact ⟨J, s, hJ, hdim, hdeg, card_pos.mpr hs, fun e ↦ hle e e.property, hcard⟩
 
 end PrivateFamily
 

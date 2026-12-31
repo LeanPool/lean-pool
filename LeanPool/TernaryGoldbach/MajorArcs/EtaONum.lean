@@ -126,7 +126,7 @@ def csA : List ℚ := [(63633137 / 2702700 : ℚ), (-229079293 / 9729720 : ℚ),
 theorem P0_sq (t : ℝ) : P0 t ^ 2 = (t * (2 - t)) ^ 6 * Real.exp (-(t - 1) ^ 2) := by
   unfold P0
   have : Real.exp (-(t - 1) ^ 2) = Real.exp (-(t - 1) ^ 2 / 2) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [this]; ring
 
 theorem pH_csA (t : ℝ) :

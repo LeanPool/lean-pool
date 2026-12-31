@@ -98,7 +98,7 @@ private lemma normalizedDerivOfComplex_eq_qParam_mul_deriv
         deriv (UpperHalfPlane.cuspFunction 1 F) (Function.Periodic.qParam 1 (τ : ℂ)) := by
   have hper' : Function.Periodic (F ∘ UpperHalfPlane.ofComplex) ((1 : ℝ) : ℂ) := by
     rwa [Complex.ofReal_one]
-  have hmem : (τ : ℂ) ∈ UpperHalfPlane.upperHalfPlaneSet := τ.2
+  have hmem : (τ : ℂ) ∈ UpperHalfPlane.upperHalfPlaneSet := τ.coe_im_pos
   have heq : (F ∘ UpperHalfPlane.ofComplex) =ᶠ[nhds (τ : ℂ)]
       (fun z => UpperHalfPlane.cuspFunction 1 F (Function.Periodic.qParam 1 z)) := by
     filter_upwards [UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hmem] with z hz

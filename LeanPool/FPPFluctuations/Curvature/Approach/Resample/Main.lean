@@ -440,10 +440,10 @@ end Assemble
 public section
 
 open Classical in
-/-- Uniformly over fine locations, the old-weight and conditional replacement tests hold
-at all but a prescribed fraction of the radii, conditional on the estimates from §25. -/
-theorem regular_radii_of_useful_of_inputs
-    (h_intervalZ_tail_and_freq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_intervalZ_tail_and_freq` in `regular_radii_of_useful_of_inputs`.
+-/
+private abbrev IntervalZTailAndFreqInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
@@ -468,8 +468,13 @@ theorem regular_radii_of_useful_of_inputs
                   ENNReal.ofReal Z < shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ)
                   ^ 20) ^ (101 / 100 : ℝ)))
                     c₁ uStar ε Cε lam i₀ ((2 : ℝ) ^ j * (k ^ 19)) ω).card : ℝ)} ≤
-              ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)))
-    (h_compact_and_short_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D))
+
+open Classical in
+/-- The statement assumed as `h_compact_and_short_of_shellZ_le` in
+`regular_radii_of_useful_of_inputs`. -/
+private abbrev CompactAndShortOfShellZLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -516,31 +521,40 @@ theorem regular_radii_of_useful_of_inputs
           -(Cst * scaleR μ r t) ≤ reducedCost μ t (deriv (slopeCost μ) t) ω π ∧
           ∀ v : ℝ, v ≤ 1 → |scaledU o r y - scaledU o r x| ≤ v →
             -(Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ) * scaleR μ r t) ≤
-              reducedCost μ t (deriv (slopeCost μ) t) ω π))
-    (h_layerEnds_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+              reducedCost μ t (deriv (slopeCost μ) t) ω π)
+
+open Classical in
+/-- The statement assumed as `h_layerEnds_holdsWOP` in `regular_radii_of_useful_of_inputs`. -/
+private abbrev LayerEndsHoldsWOPInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
-        {ω | ∀ (i : ℤ) (v : Vertex 1), |(v.1 : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 4 →
-          |(v.2 0 : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 4 →
-          i * ((q.1.1 : ℤ) ^ 19) ≤ v.1 → v.1 ≤ (i + 1) * ((q.1.1 : ℤ) ^ 19) →
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
+        {ω | ∀ (i : ℤ) (v : Vertex 1), |(v.1 : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 4 →
+          |(v.2 0 : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 4 →
+          i * ((q.val.1 : ℤ) ^ 19) ≤ v.1 → v.1 ≤ (i + 1) * ((q.val.1 : ℤ) ^ 19) →
           (∃ π : (latticeGraph 1).Walk
-              (cutSite ((q.1.1 ^ 19)) i (round ((v.2 0 : ℝ) - q.1.2 * (v.1 - i * (q.1.1 ^ 19))))) v,
-            IsLayeredWalk ((q.1.1 ^ 19)) i (i + 1) π ∧
-            reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
-            ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
-              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+              (cutSite ((q.val.1 ^ 19)) i (round ((v.2 0 : ℝ) - q.val.2 * (v.1 - i *
+                  (q.val.1 ^ 19))))) v,
+            IsLayeredWalk ((q.val.1 ^ 19)) i (i + 1) π ∧
+            reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.val.1 ^ 19)) q.val.2 ∧
+            ∀ x ∈ π.support, |lineOffset q.val.2 ((v.2 0 : ℝ) - q.val.2 * v.1) x| ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
           (∃ π : (latticeGraph 1).Walk v
-              (cutSite ((q.1.1 ^ 19)) (i + 1)
-                (round ((v.2 0 : ℝ) + q.1.2 * ((i + 1) * (q.1.1 ^ 19) - v.1)))),
-            IsLayeredWalk ((q.1.1 ^ 19)) i (i + 1) π ∧
-            reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.1.1 ^ 19)) q.1.2 ∧
-            ∀ x ∈ π.support, |lineOffset q.1.2 ((v.2 0 : ℝ) - q.1.2 * v.1) x| ≤
-              Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2)})
-    (h_center_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              (cutSite ((q.val.1 ^ 19)) (i + 1)
+                (round ((v.2 0 : ℝ) + q.val.2 * ((i + 1) * (q.val.1 ^ 19) - v.1)))),
+            IsLayeredWalk ((q.val.1 ^ 19)) i (i + 1) π ∧
+            reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.val.1 ^ 19)) q.val.2 ∧
+            ∀ x ∈ π.support, |lineOffset q.val.2 ((v.2 0 : ℝ) - q.val.2 * v.1) x| ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2)}
+
+open Classical in
+/-- The statement assumed as `h_center_of_shellZ_le` in `regular_radii_of_useful_of_inputs`. -/
+private abbrev CenterOfShellZLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -577,19 +591,32 @@ theorem regular_radii_of_useful_of_inputs
         (∀ m m', OnSide m → OnSide m' → ∀ v : ℝ, v ≤ 1 →
           |scaledU o r (π.getVert m') - scaledU o r (π.getVert m)| ≤ v →
             |scaledY μ t o r (π.getVert m') - scaledY μ t o r (π.getVert m)| ≤
-              C * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ)))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              C * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ))
+
+open Classical in
+/-- The statement assumed as `h_scaleR_growth` in `regular_radii_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (lam₁ lam₂ υ A₀ : ℝ) (hlam₁ : 0 < lam₁)
-    (hlam₁₂ : lam₁ < lam₂) (hlam₂ : lam₂ < 1 / 20) (hυ : 0 < υ) (hυ' : υ < lam₁ / 2)
-    (hA₀ : 1 ≤ A₀) (T₀ : ℕ) (hT₀ : 4 ≤ T₀) (D₀ : ℝ) (hD₀ : 1 ≤ D₀) :
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+open Classical in
+/-- The proof of `regular_radii_of_useful_of_inputs`, stated with names for its long hypotheses.
+-/
+private theorem regular_radii_of_useful_of_inputs_core
+    (h_intervalZ_tail_and_freq : IntervalZTailAndFreqInput)
+    (h_compact_and_short_of_shellZ_le : CompactAndShortOfShellZLeInput)
+    (h_layerEnds_holdsWOP : LayerEndsHoldsWOPInput)
+    (h_center_of_shellZ_le : CenterOfShellZLeInput) (h_scaleR_growth : ScaleRGrowthInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (lam₁ lam₂ υ A₀ : ℝ) (hlam₁ : 0 < lam₁) (hlam₁₂ : lam₁ < lam₂) (hlam₂ : lam₂ < 1 / 20)
+    (hυ : 0 < υ) (hυ' : υ < lam₁ / 2) (hA₀ : 1 ≤ A₀) (T₀ : ℕ) (hT₀ : 4 ≤ T₀) (D₀ : ℝ)
+    (hD₀ : 1 ≤ D₀) :
     ∀ δ₁ : ℝ, 0 < δ₁ →
     ∃ α Creg D CD : ℝ, 0 < α ∧ 0 < Creg ∧ 10 * ((T₀ : ℝ) + 2) < D ∧ 10 * Creg < D ∧
       10 * (D₀ + 2) < D ∧ 0 < CD ∧
@@ -721,6 +748,182 @@ theorem regular_radii_of_useful_of_inputs
     (hPassCut k hkp t ht) (hPassWalk k hkw t ht) (hCylCut k hkc t ht) (hCylWalk k hkcw t ht)
     (hCenter k hkm t ht) hs (hFreq k hkf t ht) (he ⟨(k, t), hs.1, ht⟩) (hkbig k hkb) i₀ i₁ hi₀₁ hlen
     f g
+
+open Classical in
+/-- Uniformly over fine locations, the old-weight and conditional replacement tests hold
+at all but a prescribed fraction of the radii, conditional on the estimates from §25. -/
+theorem regular_radii_of_useful_of_inputs
+    (h_intervalZ_tail_and_freq : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
+    ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
+      (∃ C c κ : ℝ, 0 < C ∧ 0 < c ∧ 0 < κ ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+        ∀ a b : ℤ, a < b → ((b - a) * (k ^ 19) : ℝ) ≤ 2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) → ∀
+        h : ℝ,
+          Measurable (intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε) ∧
+          (∀ ω ω' : Config 1, (∀ e : Edge 1, (∃ i : ℤ, a ≤ i ∧ i < b ∧ InLayer ((k ^ 19)) i e) →
+              ω e = ω' e) →
+            intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω =
+              intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω') ∧
+          ∀ s : ℝ, 0 ≤ s → P {ω | ENNReal.ofReal s < intervalZ μ t h ((k ^ 19)) a b c₁ uStar ε Cε ω}
+          ≤
+            ENNReal.ofReal (C * Real.exp (-c * s ^ κ))) ∧
+      ∀ lam : ℝ, 0 < lam → ∀ lam₁ lam₂ : ℝ, 0 < lam₁ → lam₁ < lam₂ → lam₂ < 1 / 20 →
+        ∀ δ₀ D : ℝ, 0 < δ₀ → 0 < D → ∃ Z C : ℝ, 1 ≤ Z ∧ 0 < C ∧ ∃ k₀ : ℕ,
+          ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 →
+            P {ω | ∃ i₀ y₀ : ℤ, |i₀ * ((k : ℤ) ^ 19)| ≤ (k ^ 20 : ℤ) ^ 3 ∧ |y₀| ≤ (k ^ 20 : ℤ) ^ 3 ∧
+              δ₀ * (radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).card <
+                (((radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂).filter fun j =>
+                  ENNReal.ofReal Z < shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ)
+                  ^ 20) ^ (101 / 100 : ℝ)))
+                    c₁ uStar ε Cε lam i₀ ((2 : ℝ) ^ j * (k ^ 19)) ω).card : ℝ)} ≤
+              ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)))
+    (h_compact_and_short_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ B : ℝ, 2 ≤ B → ∃ CB : ℝ, 0 < CB ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r : ℝ, ((k : ℝ) ^ 19) ≤ r →
+      r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) / (2 * B) → ∀ (i₀ y₀ : ℤ) (ω : Config 1) (Z : ℝ), 0
+      ≤ Z →
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+      uStar ε Cε lam i₀ r ω ≤
+        ENNReal.ofReal Z →
+      let o := cutSite ((k ^ 19)) i₀ y₀
+      let Cst := CB * (1 + Z) ^ CB
+      let InSq := fun x : Vertex 1 => |scaledU o r x| ≤ B ∧ |scaledY μ t o r x| ≤ B
+      -- (1) minimum costs between cuts, and their continuity in the transverse endpoints
+      (∀ i j y w : ℤ, InSq (cutSite ((k ^ 19)) i y) → InSq (cutSite ((k ^ 19)) j w) →
+        1 / B ≤ ((j - i) * (k ^ 19) : ℝ) / r →
+          (∃ S : ℝ, cutReduced μ t ((k ^ 19)) ω i j y w = (S : EReal) ∧
+            |S| ≤ Cst * scaleR μ r t) ∧
+          (∀ y' w' : ℤ, InSq (cutSite ((k ^ 19)) i y') → InSq (cutSite ((k ^ 19)) j w') →
+            ∀ v : ℝ, v ≤ 1 →
+              |scaledY μ t o r (cutSite ((k ^ 19)) i y') - scaledY μ t o r (cutSite ((k ^ 19)) i y)|
+              ≤ v →
+              |scaledY μ t o r (cutSite ((k ^ 19)) j w') - scaledY μ t o r (cutSite ((k ^ 19)) j w)|
+              ≤ v →
+              ∀ S S' : ℝ, cutReduced μ t ((k ^ 19)) ω i j y w = (S : EReal) →
+                cutReduced μ t ((k ^ 19)) ω i j y' w' = (S' : EReal) →
+                |S' - S| ≤ Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ) * scaleR μ r t)) ∧
+      -- (2) walks of scaled cost at most `B`: heights, subwalk costs, motion
+      (∀ (a b : ℤ) (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), IsLayeredWalk ((k ^ 19)) a b π
+      →
+        InSq x → InSq y → reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ B * scaleR μ r t →
+          (∀ v ∈ π.support, |scaledY μ t o r v| ≤ Cst) ∧
+          (∀ i j : ℕ, i ≤ j → j ≤ π.length →
+            |segmentReduced μ t ω π i j| ≤ Cst * scaleR μ r t) ∧
+          (∀ i j : ℕ, i ≤ π.length → j ≤ π.length → ∀ v : ℝ, v ≤ 1 →
+            |scaledU o r (π.getVert j) - scaledU o r (π.getVert i)| ≤ v →
+              |scaledY μ t o r (π.getVert j) - scaledY μ t o r (π.getVert i)| ≤
+                Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ))) ∧
+      -- (l:short) lower bounds on walks between sites of the square
+      (∀ (a b : ℤ) (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), IsLayeredWalk ((k ^ 19)) a b π
+      →
+        InSq x → InSq y →
+          -(Cst * scaleR μ r t) ≤ reducedCost μ t (deriv (slopeCost μ) t) ω π ∧
+          ∀ v : ℝ, v ≤ 1 → |scaledU o r y - scaledU o r x| ≤ v →
+            -(Cst * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ) * scaleR μ r t) ≤
+              reducedCost μ t (deriv (slopeCost μ) t) ω π))
+    (h_layerEnds_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
+        {ω | ∀ (i : ℤ) (v : Vertex 1), |(v.1 : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 4 →
+          |(v.2 0 : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 4 →
+          i * ((q.val.1 : ℤ) ^ 19) ≤ v.1 → v.1 ≤ (i + 1) * ((q.val.1 : ℤ) ^ 19) →
+          (∃ π : (latticeGraph 1).Walk
+              (cutSite ((q.val.1 ^ 19)) i (round ((v.2 0 : ℝ) - q.val.2 * (v.1 - i *
+                  (q.val.1 ^ 19))))) v,
+            IsLayeredWalk ((q.val.1 ^ 19)) i (i + 1) π ∧
+            reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.val.1 ^ 19)) q.val.2 ∧
+            ∀ x ∈ π.support, |lineOffset q.val.2 ((v.2 0 : ℝ) - q.val.2 * v.1) x| ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
+          (∃ π : (latticeGraph 1).Walk v
+              (cutSite ((q.val.1 ^ 19)) (i + 1)
+                (round ((v.2 0 : ℝ) + q.val.2 * ((i + 1) * (q.val.1 ^ 19) - v.1)))),
+            IsLayeredWalk ((q.val.1 ^ 19)) i (i + 1) π ∧
+            reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleR μ ((q.val.1 ^ 19)) q.val.2 ∧
+            ∀ x ∈ π.support, |lineOffset q.val.2 ((v.2 0 : ℝ) - q.val.2 * v.1) x| ≤
+              Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2)})
+    (h_center_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+    ∀ lam₁ lam₂ υ : ℝ, 0 < lam₁ → lam₁ < lam₂ → lam₂ < 1 / 20 → 0 < υ → υ < lam₁ / 2 →
+    ∀ B Z R A₀ : ℝ, 2 ≤ B → 0 ≤ Z → 0 < R → 0 < A₀ → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ j ∈ radiiExps (k ^ 20) ((k ^ 19)) lam₁ lam₂,
+    ∀ (i₀ y₀ : ℤ) (ω : Config 1),
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+      uStar ε Cε lam i₀
+          ((2 : ℝ) ^ j * (k ^ 19)) ω ≤ ENNReal.ofReal Z →
+      ∀ (a b : ℤ) (y w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((k ^ 19)) a y)
+          (cutSite ((k ^ 19)) b w)), IsLayeredWalk ((k ^ 19)) a b π →
+      reducedCost μ t (deriv (slopeCost μ) t) ω π ≤
+        cutReduced μ t ((k ^ 19)) ω a b y w + ((B * scaleR μ ((2 : ℝ) ^ j * (k ^ 19)) t : ℝ) :
+        EReal) →
+      ∀ (m₀ : ℕ) (i' : ℤ), m₀ ≤ π.length → (π.getVert m₀).1 = i' * (k ^ 19) →
+      let r : ℝ := (2 : ℝ) ^ j * (k ^ 19)
+      let o := cutSite ((k ^ 19)) i₀ y₀
+      let sStar : ℝ := r * ((k : ℝ) ^ 20) ^ υ
+      |scaledU o r (π.getVert m₀)| ≤ 1 → |scaledY μ t o r (π.getVert m₀)| ≤ R →
+      ∀ σ : ℤ, (σ = 1 ∨ σ = -1) →
+        2 * sStar ≤ (σ * ((if σ = 1 then b else a) - i') * (k ^ 19) : ℝ) →
+        (∀ c : ℤ, sStar ≤ (σ * (c - i') * (k ^ 19) : ℝ) → (σ * (c - i') * (k ^ 19) : ℝ) ≤ 2 * sStar
+        →
+          |lineOffset t 0 (cutSite ((k ^ 19)) c (walkCutHeight ((k ^ 19)) c π) - π.getVert m₀)| ≤
+            Real.log ((k : ℝ) ^ 20) ^ A₀ * scaleW μ (σ * (c - i') * (k ^ 19) : ℝ) t) →
+        let OnSide := fun m : ℕ => m ≤ π.length ∧ 0 ≤ σ * ((m : ℤ) - m₀) ∧
+          (σ * ((π.getVert m).1 - (π.getVert m₀).1) : ℝ) ≤ B * r
+        (∀ m, OnSide m → |scaledY μ t o r (π.getVert m)| ≤ C) ∧
+        (∀ m m', OnSide m → OnSide m' → m ≤ m' →
+          |segmentReduced μ t ω π m m'| ≤ C * scaleR μ r t) ∧
+        (∀ m m', OnSide m → OnSide m' → ∀ v : ℝ, v ≤ 1 →
+          |scaledU o r (π.getVert m') - scaledU o r (π.getVert m)| ≤ v →
+            |scaledY μ t o r (π.getVert m') - scaledY μ t o r (π.getVert m)| ≤
+              C * (v + (k ^ 19) / r) ^ (1 / 20 : ℝ)))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (lam₁ lam₂ υ A₀ : ℝ) (hlam₁ : 0 < lam₁)
+    (hlam₁₂ : lam₁ < lam₂) (hlam₂ : lam₂ < 1 / 20) (hυ : 0 < υ) (hυ' : υ < lam₁ / 2)
+    (hA₀ : 1 ≤ A₀) (T₀ : ℕ) (hT₀ : 4 ≤ T₀) (D₀ : ℝ) (hD₀ : 1 ≤ D₀) :
+    ∀ δ₁ : ℝ, 0 < δ₁ →
+    ∃ α Creg D CD : ℝ, 0 < α ∧ 0 < Creg ∧ 10 * ((T₀ : ℝ) + 2) < D ∧ 10 * Creg < D ∧
+      10 * (D₀ + 2) < D ∧ 0 < CD ∧
+    ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
+      ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ i₀ i₁ : ℤ, i₀ < i₁ →
+      ((((i₁ - i₀) * (k ^ 19 : ℕ) : ℤ)) : ℝ) ≤ 3 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      ∀ f g : Fin 2 → ℤ → EReal,
+      (∀ J, ∀ᵐ ω ∂P, layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊤ ∧
+        layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊥) →
+      P {ω | ∃ ij ∈ (Finset.Icc i₀ i₁) ×ˢ (Finset.Icc (-((k ^ 20 : ℕ) : ℤ) ^ 3) (((k ^ 20 : ℕ) : ℤ)
+      ^ 3)),
+        2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ (((ij.1 - i₀) * (k ^ 19 : ℕ) : ℤ) : ℝ) ∧
+        2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ (((i₁ - ij.1) * (k ^ 19 : ℕ) : ℤ) : ℝ) ∧
+        |ij.2 * (⌊scaleW μ (k ^ 19 : ℕ) t⌋₊ : ℤ)| ≤ ((k ^ 20 : ℕ) : ℤ) ^ 3 ∧
+        δ₁ * ((radiiExps (k ^ 20) (k ^ 19) lam₁ lam₂).card : ℝ) <
+          (((radiiExps (k ^ 20) (k ^ 19) lam₁ lam₂).filter fun j : ℕ =>
+            ¬ IsRegularRadius F μ t (k ^ 19) i₀ i₁ f g (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
+              (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) T₀ D₀ α Creg D CD (2 ^ j) ij.1
+              (ij.2 * ⌊scaleW μ (k ^ 19 : ℕ) t⌋₊) ω).card : ℝ)} ≤
+        ENNReal.ofReal (C * ((k ^ 20 : ℕ) : ℝ) ^ (-20 : ℝ)) :=
+  regular_radii_of_useful_of_inputs_core h_intervalZ_tail_and_freq
+    h_compact_and_short_of_shellZ_le h_layerEnds_holdsWOP h_center_of_shellZ_le h_scaleR_growth F
+    hU P hP μ hμ lam₁ lam₂ υ A₀ hlam₁ hlam₁₂ hlam₂ hυ hυ' hA₀ T₀ hT₀ D₀ hD₀
 
 end
 

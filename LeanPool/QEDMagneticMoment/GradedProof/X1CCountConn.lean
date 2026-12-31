@@ -102,14 +102,14 @@ end LineSplit
 /-! ### The external vertices of an attached contraction -/
 
 theorem count_exists_out {nA : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 1 nA κ}
-    (hA : ExternalsAttached C) : ∃ x, C.1.1 (.inl 0) = .inr x := by
-  rcases h : C.1.1 (.inl 0) with i | x
+    (hA : ExternalsAttached C) : ∃ x, C.val.1 (.inl 0) = .inr x := by
+  rcases h : C.val.1 (.inl 0) with i | x
   · exact absurd h (hA.1 0 i)
   · exact ⟨x, rfl⟩
 
 theorem count_exists_in {nA : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 1 nA κ}
-    (hA : ExternalsAttached C) : ∃ a, C.1.1 (.inr a) = .inl 0 := by
-  obtain ⟨z, hz⟩ := C.1.1.surjective (.inl 0)
+    (hA : ExternalsAttached C) : ∃ a, C.val.1 (.inr a) = .inl 0 := by
+  obtain ⟨z, hz⟩ := C.val.1.surjective (.inl 0)
   rcases z with i | a
   · exact absurd hz (hA.1 i 0)
   · exact ⟨a, hz⟩

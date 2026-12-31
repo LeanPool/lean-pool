@@ -161,10 +161,10 @@ theorem nVecS_modelSum_parts_win_near (h₁ : M₁.IsPolyCompatible P) (h₂ : M
     refine Finset.sum_congr rfl fun kk _ => ?_
     by_cases hk : polyDeg N' kk < γ + 2
     · simp only [hk, ite_true]
-      have hk' : (multiDeg kk.1 : ℝ) < γ + 2 := hk
+      have hk' : (multiDeg kk.val : ℝ) < γ + 2 := hk
       change rightPart P (_ • Pi.single (Sum.inr (P.emb kk)) 1) = _
       rw [map_smul, rightPart_single_inr,
-        nCoeffS_modelSum_win_near h₁ h₂ hlam hh hc S₁ S₂ kk.1 hk' hN (hni kk.1 hk') hx, sub_div,
+        nCoeffS_modelSum_win_near h₁ h₂ hlam hh hc S₁ S₂ kk.val hk' hN (hni kk.val hk') hx, sub_div,
         sub_smul]
     · simp [hk]
 
@@ -219,7 +219,7 @@ theorem remVecG_modelSum_parts_win_near (h₁ : M₁.IsPolyCompatible P) (h₂ :
     · simp only [hk, ite_true]
       change rightPart P (_ • Pi.single (Sum.inr (P.emb kk)) 1) = _
       rw [map_smul, rightPart_single_inr,
-        remPairing_modelSum_win_near h₁ h₂ hlam S₁ S₂ hr kk.1 hx, sub_div, sub_smul]
+        remPairing_modelSum_win_near h₁ h₂ hlam S₁ S₂ hr kk.val hx, sub_div, sub_smul]
     · simp [hk]
 
 end TwoModel

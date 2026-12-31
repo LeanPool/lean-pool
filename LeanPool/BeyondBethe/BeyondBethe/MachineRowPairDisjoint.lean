@@ -397,7 +397,7 @@ def machineDisjointInput {n : ℕ}
   rw [machineUnaryRulersEqualBit]
   simp only [machineLengthBits_encode, finUnaryCode, List.length_replicate,
     machineBinaryNatEqBit_pair_natBits]
-  by_cases hval : i.1 = j.1
+  by_cases hval : i.val = j.val
   · have h : i = j := Fin.ext hval
     simp [h]
   · have h : i ≠ j := fun hij ↦ hval (congrArg Fin.val hij)

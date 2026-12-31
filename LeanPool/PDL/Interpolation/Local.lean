@@ -213,7 +213,7 @@ vocabulary bound, independently of which side is loaded. -/
 private theorem childInterpolant_voc {C : Finset Sequent} {X : Sequent}
     (subθs : ∀ c ∈ C, PartInterpolant c) (hC : ∀ Y ∈ C, jvoc Y ⊆ jvoc X)
     {φ : Formula}
-    (hφ : φ ∈ (Finset.image (fun c ↦ (subθs c.1 c.2).1) C.attach).pdlSort) :
+    (hφ : φ ∈ (Finset.image (fun c ↦ (subθs c.val c.property).val) C.attach).pdlSort) :
     φ.voc ⊆ jvoc X := by
   rw [Formula.mem_pdlSort] at hφ
   simp only [Finset.mem_image, Finset.mem_attach, true_and, Subtype.exists] at hφ
@@ -255,7 +255,7 @@ theorem localInterpolantStep_oneSidedL (L R : Finset Formula) (o : Olf) (Lcond :
   (subθs : ∀ c ∈ C, PartInterpolant c)
   (YS_def : ress_1 = Finset.image (fun res ↦ (res, ∅, none)) ress)
   (def_rule : rule = LocalRule.oneSidedL orule YS_def) :
-  let interSet := Finset.image (fun c ↦ (subθs c.1 c.2).1) C.attach;
+  let interSet := Finset.image (fun c ↦ (subθs c.val c.property).val) C.attach;
   isPartInterpolant
     ({ L := L, R := R, O := o, Lcond := Lcond, ress := ress_1,
         lr := LocalRule.oneSidedL orule YS_def, C := C, hC := hC,
@@ -275,7 +275,7 @@ theorem localInterpolantStep_oneSidedL (L R : Finset Formula) (o : Olf) (Lcond :
     have := oneSidedL_sat_down ⟨L,R,o⟩ precondProof.1 orule YS_def LI_sat
     rcases this with ⟨⟨L', R', o'⟩, c_in, W, M, w, w_⟩
     have c_in' : ((L', R', o') : Sequent) ∈ C := hC ▸ def_rule ▸ c_in
-    refine (subθs ⟨L', R', o'⟩ c_in').2.2.1 ⟨W, M, w, ?_⟩ -- given IP property
+    refine (subθs ⟨L', R', o'⟩ c_in').property.2.1 ⟨W, M, w, ?_⟩ -- given IP property
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -294,7 +294,7 @@ theorem localInterpolantStep_oneSidedL (L R : Finset Formula) (o : Olf) (Lcond :
     rcases θi_in with ⟨c, c_in, def_θi⟩
     have same_R : c.right = Sequent.right (L,R,o) :=
       @oneSidedL_preserves_right (L,R,o) _ precondProof.1 _ orule _ YS_def c (hC ▸ c_in)
-    refine (subθs c (hC ▸ c_in)).2.2.2 ⟨W, M, w, ?_⟩ -- given IP property
+    refine (subθs c (hC ▸ c_in)).property.2.2 ⟨W, M, w, ?_⟩ -- given IP property
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -314,7 +314,7 @@ theorem localInterpolantStep_oneSidedR (L R : Finset Formula) (o : Olf) (Rcond :
   (subθs : ∀ c ∈ C, PartInterpolant c)
   (YS_def : ress_1 = Finset.image (fun res ↦ (∅, res, none)) ress)
   (def_rule : rule = LocalRule.oneSidedR orule YS_def) :
-  let interSet := Finset.image (fun c ↦ (subθs c.1 c.2).1) C.attach;
+  let interSet := Finset.image (fun c ↦ (subθs c.val c.property).val) C.attach;
   isPartInterpolant
     ({ L := L, R := R, O := o, Rcond := Rcond, ress := ress_1,
         lr := LocalRule.oneSidedR orule YS_def, C := C, hC := hC,
@@ -341,7 +341,7 @@ theorem localInterpolantStep_oneSidedR (L R : Finset Formula) (o : Olf) (Rcond :
     rcases θi_in with ⟨c, c_in, def_θi⟩
     have same_L : c.left = Sequent.left (L,R,o) :=
       @oneSidedR_preserves_left (L,R,o) _ precondProof.2.1 _ orule _ YS_def c (hC ▸ c_in)
-    refine (subθs c (hC ▸ c_in)).2.2.1 ⟨W, M, w, ?_⟩
+    refine (subθs c (hC ▸ c_in)).property.2.1 ⟨W, M, w, ?_⟩
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -355,7 +355,7 @@ theorem localInterpolantStep_oneSidedR (L R : Finset Formula) (o : Olf) (Rcond :
     have := oneSidedR_sat_down ⟨L,R,o⟩ precondProof.2.1 orule YS_def RI_sat
     rcases this with ⟨⟨L', R', o'⟩, c_in, W, M, w, w_⟩
     have c_in' : ((L', R', o') : Sequent) ∈ C := hC ▸ def_rule ▸ c_in
-    refine (subθs ⟨L', R', o'⟩ c_in').2.2.2 ⟨W, M, w, ?_⟩ -- given IP property
+    refine (subθs ⟨L', R', o'⟩ c_in').property.2.2 ⟨W, M, w, ?_⟩ -- given IP property
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -381,7 +381,7 @@ theorem localInterpolantStep_loadedL (L R : Finset Formula) (o : Olf) (ress_1 C 
           | (X, o) => (X, ∅, Option.map Sum.inl o))
         ress)
   (def_rule : rule = LocalRule.loadedL χ lrule YS_def) :
-  let interSet := Finset.image (fun c ↦ (subθs c.1 c.2).1) C.attach;
+  let interSet := Finset.image (fun c ↦ (subθs c.val c.property).val) C.attach;
   Sequent.O (L, R, o) = some (Sum.inl (~'χ)) →
     isPartInterpolant
       ({ L := L, R := R, O := o, Ocond := some (Sum.inl (~'χ)), ress := ress_1, lr :=
@@ -402,7 +402,7 @@ theorem localInterpolantStep_loadedL (L R : Finset Formula) (o : Olf) (ress_1 C 
     have := loadedL_sat_down ⟨L,R,o⟩ χ O_is_some lrule YS_def LI_sat
     rcases this with ⟨⟨L', R', o'⟩, c_in, W, M, w, w_⟩
     have c_in' : ((L', R', o') : Sequent) ∈ C := hC ▸ def_rule ▸ c_in
-    refine (subθs ⟨L', R', o'⟩ c_in').2.2.1 ⟨W, M, w, ?_⟩ -- given IP property
+    refine (subθs ⟨L', R', o'⟩ c_in').property.2.1 ⟨W, M, w, ?_⟩ -- given IP property
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -421,7 +421,7 @@ theorem localInterpolantStep_loadedL (L R : Finset Formula) (o : Olf) (ress_1 C 
     rcases θi_in with ⟨c, c_in, def_θi⟩
     have same_R : c.right = Sequent.right (L,R,o) :=
       @loadedL_preserves_right ⟨L,R,o⟩ χ O_is_some ress lrule _ YS_def c (hC ▸ c_in)
-    refine (subθs c c_in).2.2.2 ⟨W, M, w, ?_⟩ -- given IP property
+    refine (subθs c c_in).property.2.2 ⟨W, M, w, ?_⟩ -- given IP property
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -447,7 +447,7 @@ theorem localInterpolantStep_loadedR (L R : Finset Formula) (o : Olf) (ress_1 C 
           | (X, o) => (∅, X, Option.map Sum.inr o))
         ress)
   (def_rule : rule = LocalRule.loadedR χ lrule YS_def) :
-  let interSet := Finset.image (fun c ↦ (subθs c.1 c.2).1) C.attach;
+  let interSet := Finset.image (fun c ↦ (subθs c.val c.property).val) C.attach;
   Sequent.O (L, R, o) = some (Sum.inr (~'χ)) →
     isPartInterpolant
       ({ L := L, R := R, O := o, Ocond := some (Sum.inr (~'χ)), ress := ress_1, lr :=
@@ -475,7 +475,7 @@ theorem localInterpolantStep_loadedR (L R : Finset Formula) (o : Olf) (ress_1 C 
     rcases θi_in with ⟨c, c_in, def_θi⟩
     have same_L : c.left = Sequent.left (L,R,o) :=
       @loadedR_preserves_left (L,R,o) χ O_is_some ress lrule _ YS_def c (hC ▸ c_in)
-    refine (subθs c c_in).2.2.1 ⟨W, M, w, ?_⟩
+    refine (subθs c c_in).property.2.1 ⟨W, M, w, ?_⟩
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -489,7 +489,7 @@ theorem localInterpolantStep_loadedR (L R : Finset Formula) (o : Olf) (ress_1 C 
     have := loadedR_sat_down ⟨L,R,o⟩ χ O_is_some lrule YS_def RI_sat
     rcases this with ⟨⟨L', R', o'⟩, c_in, W, M, w, w_⟩
     have c_in' : ((L', R', o') : Sequent) ∈ C := hC ▸ def_rule ▸ c_in
-    refine (subθs ⟨L', R', o'⟩ c_in').2.2.2 ⟨W, M, w, ?_⟩ -- given IP property
+    refine (subθs ⟨L', R', o'⟩ c_in').property.2.2 ⟨W, M, w, ?_⟩ -- given IP property
     intro φ φ_in
     rcases Finset.mem_union.mp φ_in with h | h
     · rw [Finset.mem_singleton] at h
@@ -511,12 +511,12 @@ def localInterpolantStep (lra : LocalRuleApp)
   -- DISTINCTION ON LOCALRULE USED
   cases def_rule : rule
   case oneSidedL ress orule YS_def => -- rule applied in first component L
-    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.1 c.2).1
+    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.val c.property).val
     exact ⟨dis interSet.pdlSort, localInterpolantStep_oneSidedL
       L R o _ _ C orule rule hC precondProof subθs YS_def def_rule⟩
   case oneSidedR ress orule YS_def => -- rule applied in second component R
     -- Only somewhat analogous to oneSidedL. Part 2 and 3 are flipped around in a way.
-    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.1 c.2).1
+    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.val c.property).val
     exact ⟨con interSet.pdlSort, localInterpolantStep_oneSidedR
       L R o _ _ C orule rule hC precondProof subθs YS_def def_rule⟩
   case LRnegL φ =>
@@ -574,14 +574,14 @@ def localInterpolantStep (lra : LocalRuleApp)
       exact h1 h2
   case loadedL ress χ lrule YS_def =>
     -- similar to oneSidedL case
-    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.1 c.2).1
+    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.val c.property).val
     have O_is_some : Sequent.O (L, R, o) = some (Sum.inl (~'χ)) := by
         have := precondProof.2.2; simp at this; simp only [Sequent.O_eq]; exact this.symm
     exact ⟨dis interSet.pdlSort, localInterpolantStep_loadedL
       L R o _ C χ lrule rule hC precondProof subθs YS_def def_rule O_is_some⟩
   case loadedR ress χ lrule YS_def =>
     -- based on oneSidedR case
-    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.1 c.2).1
+    let interSet : Finset Formula := C.attach.image <| fun c => (subθs c.val c.property).val
     have O_is_some : Sequent.O (L, R, o) = some (Sum.inr (~'χ)) := by
       have := precondProof.2.2; simp at this; simp only [Sequent.O_eq]; exact this.symm
     exact ⟨con interSet.pdlSort, localInterpolantStep_loadedR

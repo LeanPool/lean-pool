@@ -272,8 +272,8 @@ lemma quotient_prime_ringKrullDim_ne_bot {P : Ideal R} (prime : P.IsPrime) :
 theorem depth_le_ringKrullDim_associatedPrime [IsNoetherianRing R] [IsLocalRing R]
     [Small.{v} R] (M : ModuleCat.{v} R) [Module.Finite R M] [Nontrivial M] (P : Ideal R)
     (ass : P ∈ associatedPrimes R M) : IsLocalRing.depth M ≤ (ringKrullDim (R ⧸ P)).unbot
-      (quotient_prime_ringKrullDim_ne_bot ass.1) := by
-  let _ := Quotient.nontrivial_iff.mpr ass.1.ne_top'
+      (quotient_prime_ringKrullDim_ne_bot ass.toIsPrime) := by
+  let _ := Quotient.nontrivial_iff.mpr ass.toIsPrime.ne_top'
   let _ : Module.Finite R (Shrink.{v} (R ⧸ P)) :=
     Module.Finite.equiv (Shrink.linearEquiv R (R ⧸ P)).symm
   let _ : Nontrivial (Shrink.{v} (R ⧸ P)) :=

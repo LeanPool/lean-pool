@@ -78,7 +78,7 @@ theorem cfc_log_eq_integral_Ioi_resolvent
   -- The spectrum is a compact subset of `Icc m ‖a‖` with `0 < m` its attained minimum.
   have hsub : spectrum ℝ a ⊆ Set.Icc 0 ‖a‖ := spectrum.subset_Icc_norm_of_nonneg ha.1
   have h0 : (0 : ℝ) ∉ spectrum ℝ a := (spectrum.zero_notMem_iff ℝ).mpr ha.isUnit
-  have hcompact : IsCompact (spectrum ℝ a) := spectrum.isCompact a
+  have hcompact : IsCompact (spectrum ℝ a) := spectrum.isCompact ℝ a
   have hne : (spectrum ℝ a).Nonempty := ContinuousFunctionalCalculus.spectrum_nonempty a hsa
   obtain ⟨m, hm_mem, hm_min⟩ := hcompact.exists_isMinOn hne continuousOn_id
   have hm_pos : 0 < m := by

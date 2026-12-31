@@ -355,9 +355,9 @@ theorem exists_letter_derivative_product_time (π : ι → ℝ) (hπ : ∀ i, 0 
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
     (hk : ((L.edge v u o).get k).map ≠ 0)
-    (w : DerivativeWord2 (o.1 - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
+    (w : DerivativeWord2 (o.val - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (hm : ∀ X z, Measurable (fun t => ((L.edge v u o).get k).coeff w t X z))
-    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.1 - 1) ≤ Q + 1)
+    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.val - 1) ≤ Q + 1)
     (ϖ : ℝ) (hϖ : 0 < ϖ) (ρ : ℝ) (hρ : 0 < ρ) (T : h u →L[ℝ] F)
     (W : ℝ → PlaneHk Set.univ (Q + 1) (h u))
     (hW : MemLp W 2 (volume.restrict (Set.Icc a b)))
@@ -375,7 +375,7 @@ theorem exists_letter_derivative_product_time (π : ι → ℝ) (hπ : ∀ i, 0 
   let U := fun t => derivativeSourceOperator hKQ w (W t)
   have hU : MemLp U 2 (volume.restrict (Set.Icc a b)) :=
     (derivativeSourceOperator (E := h u) hKQ w).comp_memLp' hW
-  have hr : 0 < o.1 - 1 := by have := (Finset.mem_Icc.mp o.2).1; omega
+  have hr : 0 < o.val - 1 := by have := (Finset.mem_Icc.mp o.property).1; omega
   have hUe (α : JetIndex2 K) := derivativeSourceOperator_weighted_jet_integral_ne_top
     hKQ hr w (n + L.slow) ϖ 0 ρ hρ (volume.restrict (Set.Icc a b)) W he α
   obtain ⟨V, hV, hVe, hVr⟩ := exists_scalar_polynomial_product_time n L.slow ϖ hϖ ρ c hcm
@@ -403,9 +403,9 @@ theorem exists_nonzero_letter_term_flux_time (π : ι → ℝ) (hπ : ∀ i, 0 <
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
     (hk : ((L.edge v u o).get k).map ≠ 0)
-    (w : DerivativeWord2 (o.1 - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
+    (w : DerivativeWord2 (o.val - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (hm : ∀ X z, Measurable (fun t => ((L.edge v u o).get k).coeff w t X z))
-    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.1 - 1) ≤ Q + 1)
+    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.val - 1) ≤ Q + 1)
     (ϖ : ℝ) (hϖ : 0 < ϖ) (ρ : ℝ) (hρ : 0 < ρ)
     (W : ℝ → PlaneHk Set.univ (Q + 1) (h u))
     (hW : MemLp W 2 (volume.restrict (Set.Icc a b)))
@@ -446,9 +446,9 @@ theorem exists_letter_term_flux_time (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (L : CycleLetter ι h D) (a b : ℝ) (J H : ℕ)
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H)
     (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
-    (w : DerivativeWord2 (o.1 - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
+    (w : DerivativeWord2 (o.val - 1)) (i : Fin 2) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (hm : ∀ X z, Measurable (fun t => ((L.edge v u o).get k).coeff w t X z))
-    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.1 - 1) ≤ Q + 1)
+    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.val - 1) ≤ Q + 1)
     (ϖ : ℝ) (hϖ : 0 < ϖ) (ρ : ℝ) (hρ : 0 < ρ)
     (W : ℝ → PlaneHk Set.univ (Q + 1) (h u))
     (hW : MemLp W 2 (volume.restrict (Set.Icc a b)))
@@ -493,7 +493,7 @@ theorem exists_letter_edge_flux_time (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (v u : ι) (o : Finset.Icc 2 D) (lo : ℕ) (X₀ : Vec 2) (δ : ℝ)
     (hm : ∀ k : Fin (L.edge v u o).length, ∀ w X z,
       Measurable (fun t => ((L.edge v u o).get k).coeff w t X z))
-    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.1 - 1) ≤ Q + 1)
+    (K Q n : ℕ) (hKJ : K ≤ J) (hKQ : K + (o.val - 1) ≤ Q + 1)
     (ϖ : ℝ) (hϖ : 0 < ϖ) (ρ : ℝ) (hρ : 0 < ρ)
     (W : ℝ → PlaneHk Set.univ (Q + 1) (h u))
     (hW : MemLp W 2 (volume.restrict (Set.Icc a b)))
@@ -508,7 +508,7 @@ theorem exists_letter_edge_flux_time (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
             (fun f z => taylorSlow lo L.slow f X₀ (δ • z)) (L.edge v u o) t z
             (WithLp.toLp 2 (fun w => (W t).toFunction.jet (sourceWordIndex hKQ w) z)) := by
   classical
-  let Idx := Fin (L.edge v u o).length × (DerivativeWord2 (o.1 - 1) × Fin 2)
+  let Idx := Fin (L.edge v u o).length × (DerivativeWord2 (o.val - 1) × Fin 2)
   have hex (p : Idx) := exists_letter_term_flux_time π hπ L a b J H hL v u o p.1
     p.2.1 p.2.2 lo X₀ δ (hm p.1 p.2.1) K Q n hKJ hKQ ϖ hϖ ρ hρ W hW he
   choose U hU hUe hUr using hex
@@ -520,7 +520,7 @@ theorem exists_letter_edge_flux_time (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
   rw [hz, slowEvalCoefficient_value_expansion]
   simp only [Idx, Fintype.sum_prod_type]
   exact Fin.sum_univ_fun_getElem (L.edge v u o)
-    (fun γ => ∑ w : DerivativeWord2 (o.1 - 1), ∑ i : Fin 2,
+    (fun γ => ∑ w : DerivativeWord2 (o.val - 1), ∑ i : Fin 2,
       (taylorSlow lo L.slow (fun X => γ.coeff w t X z i) X₀ (δ • z)) •
         fluxCoordinateInjection i γ.map ((W t).toFunction.jet (sourceWordIndex hKQ w) z))
 end

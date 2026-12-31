@@ -389,7 +389,7 @@ theorem inner_polarPartial_apply_of_mem (M : E →L[𝕜] F) {p q : E}
   have hnorm : ∀ w : M.polarInitial,
       ‖(M.polarPartial.toLinearMap ∘ₗ M.polarInitial.subtype) w‖ = ‖w‖ := by
     intro w
-    simpa using M.norm_polarPartial_apply_of_mem w.2
+    simpa using M.norm_polarPartial_apply_of_mem w.property
   have hmap := (LinearMap.norm_map_iff_inner_map_map
     (M.polarPartial.toLinearMap ∘ₗ M.polarInitial.subtype)).mp hnorm
   simpa using hmap ⟨p, hp⟩ ⟨q, hq⟩

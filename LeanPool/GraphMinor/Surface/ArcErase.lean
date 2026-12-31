@@ -56,10 +56,10 @@ theorem FinConn.union {B C : Set X} (hB : FinConn B) (hC : FinConn C) : FinConn 
 
 /-- A convex combination of two points of the unit interval. -/
 noncomputable def lerpI (s t r : 𝕀) : 𝕀 :=
-  ⟨(1 - r.1) * s.1 + r.1 * t.1, by
-    have h1 := s.2
-    have h2 := t.2
-    have h3 := r.2
+  ⟨(1 - r.val) * s.val + r.val * t.val, by
+    have h1 := s.property
+    have h2 := t.property
+    have h3 := r.property
     constructor
     · have := mul_nonneg (sub_nonneg.mpr h3.2) h1.1
       have := mul_nonneg h3.1 h2.1
@@ -78,38 +78,40 @@ theorem lerpI_one (s t : 𝕀) : lerpI s t 1 = t := Subtype.ext (by simp [lerpI]
 
 theorem lerpI_injective {s t : 𝕀} (h : s ≠ t) : Function.Injective (lerpI s t) := by
   intro r r' he
-  have h1 : (1 - r.1) * s.1 + r.1 * t.1 = (1 - r'.1) * s.1 + r'.1 * t.1 := congrArg Subtype.val he
-  have h2 : (r.1 - r'.1) * (t.1 - s.1) = 0 := by linarith
-  have h3 : t.1 - s.1 ≠ 0 := fun h0 => h (Subtype.ext (by linarith))
-  have h4 : r.1 - r'.1 = 0 := (mul_eq_zero.mp h2).resolve_right h3
+  have h1 : (1 - r.val) * s.val + r.val * t.val = (1 - r'.val) * s.val + r'.val * t.val :=
+      congrArg Subtype.val he
+  have h2 : (r.val - r'.val) * (t.val - s.val) = 0 := by linarith
+  have h3 : t.val - s.val ≠ 0 := fun h0 => h (Subtype.ext (by linarith))
+  have h4 : r.val - r'.val = 0 := (mul_eq_zero.mp h2).resolve_right h3
   exact Subtype.ext (by linarith)
 
 theorem range_lerpI {s t : 𝕀} (h : s ≤ t) : range (lerpI s t) = Icc s t := by
   ext x
   constructor
   · rintro ⟨r, rfl⟩
-    have h1 : s.1 ≤ t.1 := h
+    have h1 : s.val ≤ t.val := h
     constructor
-    · change s.1 ≤ (1 - r.1) * s.1 + r.1 * t.1
-      nlinarith [r.2.1]
-    · change (1 - r.1) * s.1 + r.1 * t.1 ≤ t.1
-      nlinarith [r.2.2]
+    · change s.val ≤ (1 - r.val) * s.val + r.val * t.val
+      nlinarith [r.property.1]
+    · change (1 - r.val) * s.val + r.val * t.val ≤ t.val
+      nlinarith [r.property.2]
   · rintro ⟨h1, h2⟩
-    have h1' : s.1 ≤ x.1 := h1
-    have h2' : x.1 ≤ t.1 := h2
+    have h1' : s.val ≤ x.val := h1
+    have h2' : x.val ≤ t.val := h2
     by_cases hst : s = t
     · refine ⟨0, ?_⟩
       rw [lerpI_zero]
       exact le_antisymm h1 (hst ▸ h2)
-    · have hlt : 0 < t.1 - s.1 := by
-        have : s.1 ≠ t.1 := fun h0 => hst (Subtype.ext h0)
-        have h3 : s.1 ≤ t.1 := h
+    · have hlt : 0 < t.val - s.val := by
+        have : s.val ≠ t.val := fun h0 => hst (Subtype.ext h0)
+        have h3 : s.val ≤ t.val := h
         exact sub_pos.mpr (lt_of_le_of_ne h3 this)
-      refine ⟨⟨(x.1 - s.1) / (t.1 - s.1), div_nonneg (by linarith) hlt.le, ?_⟩, ?_⟩
+      refine ⟨⟨(x.val - s.val) / (t.val - s.val), div_nonneg (by linarith) hlt.le, ?_⟩, ?_⟩
       · rw [div_le_one hlt]
         linarith
       · apply Subtype.ext
-        change (1 - (x.1 - s.1) / (t.1 - s.1)) * s.1 + (x.1 - s.1) / (t.1 - s.1) * t.1 = x.1
+        change (1 - (x.val - s.val) / (t.val - s.val)) * s.val + (x.val - s.val) / (t.val - s.val) *
+            t.val = x.val
         field_simp
         ring
 
@@ -343,7 +345,7 @@ theorem IsArcMap.exists_small {Y : Type u} [PseudoMetricSpace Y] {ℓ : 𝕀 →
   have hN : (0 : ℝ) < N := by positivity
   let pt : ℕ → 𝕀 := fun i => ⟨min (i / N : ℝ) 1, le_min (by positivity) zero_le_one, min_le_right _
     _⟩
-  have hpt : ∀ i ≤ N, (pt i).1 = (i / N : ℝ) := fun i hi => by
+  have hpt : ∀ i ≤ N, (pt i).val = (i / N : ℝ) := fun i hi => by
     refine min_eq_left ?_
     rw [div_le_one hN]
     exact_mod_cast hi
@@ -356,7 +358,7 @@ theorem IsArcMap.exists_small {Y : Type u} [PseudoMetricSpace Y] {ℓ : 𝕀 →
       linarith
     linarith
   have hle : ∀ i < N, pt i ≤ pt (i + 1) := fun i hi => by
-    change (pt i).1 ≤ (pt (i + 1)).1
+    change (pt i).val ≤ (pt (i + 1)).val
     rw [hpt i hi.le, hpt (i + 1) hi]
     push_cast
     gcongr
@@ -370,21 +372,22 @@ theorem IsArcMap.exists_small {Y : Type u} [PseudoMetricSpace Y] {ℓ : 𝕀 →
       exact range_subArc_subset _ _ _
     · rintro _ ⟨x, rfl⟩
       -- the interval containing `x`
-      have hex : ∃ i, i < N ∧ (i / N : ℝ) ≤ x.1 ∧ x.1 ≤ ((i + 1 : ℕ) / N : ℝ) := by
-        by_cases hx1 : x.1 = 1
+      have hex : ∃ i, i < N ∧ (i / N : ℝ) ≤ x.val ∧ x.val ≤ ((i + 1 : ℕ) / N : ℝ) := by
+        by_cases hx1 : x.val = 1
         · refine ⟨n, by simp [N], ?_, ?_⟩
           · rw [hx1, div_le_one hN]
             simp [N]
           · rw [hx1]
             simp only [N]
             rw [div_self (by positivity)]
-        · have hx1' : x.1 < 1 := lt_of_le_of_ne x.2.2 hx1
-          refine ⟨⌊x.1 * N⌋₊, ?_, ?_, ?_⟩
-          · have : (⌊x.1 * N⌋₊ : ℝ) ≤ x.1 * N := Nat.floor_le (by have := x.2.1; positivity)
-            have h3 : (⌊x.1 * N⌋₊ : ℝ) < N := by nlinarith
+        · have hx1' : x.val < 1 := lt_of_le_of_ne x.property.2 hx1
+          refine ⟨⌊x.val * N⌋₊, ?_, ?_, ?_⟩
+          · have : (⌊x.val * N⌋₊ : ℝ) ≤ x.val * N :=
+                Nat.floor_le (by have := x.property.1; positivity)
+            have h3 : (⌊x.val * N⌋₊ : ℝ) < N := by nlinarith
             exact_mod_cast h3
           · rw [div_le_iff₀ hN]
-            exact Nat.floor_le (by have := x.2.1; positivity)
+            exact Nat.floor_le (by have := x.property.1; positivity)
           · rw [le_div_iff₀ hN]
             push_cast
             exact (Nat.lt_floor_add_one _).le
@@ -394,9 +397,9 @@ theorem IsArcMap.exists_small {Y : Type u} [PseudoMetricSpace Y] {ℓ : 𝕀 →
         rfl⟩, ?_⟩
       rw [range_subArc ℓ (hle i hi)]
       refine ⟨x, ⟨?_, ?_⟩, rfl⟩
-      · change (pt i).1 ≤ x.1
+      · change (pt i).val ≤ x.val
         rwa [hpt i hi.le]
-      · change x.1 ≤ (pt (i + 1)).1
+      · change x.val ≤ (pt (i + 1)).val
         rwa [hpt (i + 1) hi]
   · intro g hg x hx y hy
     obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hg
@@ -405,12 +408,12 @@ theorem IsArcMap.exists_small {Y : Type u} [PseudoMetricSpace Y] {ℓ : 𝕀 →
     obtain ⟨r, hr, rfl⟩ := hx
     obtain ⟨r', hr', rfl⟩ := hy
     refine hu' ?_
-    have h1 : (pt i).1 = (i / N : ℝ) := hpt i hi'.le
-    have h2 : (pt (i + 1)).1 = ((i + 1 : ℕ) / N : ℝ) := hpt (i + 1) hi'
-    have h3 : (i / N : ℝ) ≤ r.1 := h1 ▸ hr.1
-    have h4 : (i / N : ℝ) ≤ r'.1 := h1 ▸ hr'.1
-    have h5 : r.1 ≤ ((i + 1 : ℕ) / N : ℝ) := h2 ▸ hr.2
-    have h6 : r'.1 ≤ ((i + 1 : ℕ) / N : ℝ) := h2 ▸ hr'.2
+    have h1 : (pt i).val = (i / N : ℝ) := hpt i hi'.le
+    have h2 : (pt (i + 1)).val = ((i + 1 : ℕ) / N : ℝ) := hpt (i + 1) hi'
+    have h3 : (i / N : ℝ) ≤ r.val := h1 ▸ hr.1
+    have h4 : (i / N : ℝ) ≤ r'.val := h1 ▸ hr'.1
+    have h5 : r.val ≤ ((i + 1 : ℕ) / N : ℝ) := h2 ▸ hr.2
+    have h6 : r'.val ≤ ((i + 1 : ℕ) / N : ℝ) := h2 ▸ hr'.2
     have h7 : ((i + 1 : ℕ) / N : ℝ) = i / N + 1 / N := by
       push_cast
       ring

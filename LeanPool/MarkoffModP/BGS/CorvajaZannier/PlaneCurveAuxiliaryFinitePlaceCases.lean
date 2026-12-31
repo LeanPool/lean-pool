@@ -150,22 +150,8 @@ theorem finiteExtensionFinitePlaceLocal_residueField_perfect [Finite K]
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain
       (FunctionField.ringOfIntegers K L) q.ne_bot
       (FiniteExtensionFinitePlaceLocalRing K L q)
-  let e := IsLocalization.AtPrime.equivQuotMaximalIdeal q.asIdeal
+  exact perfectField_residueField_maximalIdeal_of_finite_quotient q.asIdeal
     (FiniteExtensionFinitePlaceLocalRing K L q)
-  let : Finite (HasQuotient.Quotient
-      (FiniteExtensionFinitePlaceLocalRing K L q)
-      (IsDiscreteValuationRing.maximalIdeal
-        (FiniteExtensionFinitePlaceLocalRing K L q)).asIdeal) :=
-    Finite.of_injective e.symm e.symm.injective
-  let Rq := HasQuotient.Quotient
-    (FiniteExtensionFinitePlaceLocalRing K L q)
-    (IsDiscreteValuationRing.maximalIdeal
-      (FiniteExtensionFinitePlaceLocalRing K L q)).asIdeal
-  let : Finite
-      (IsDiscreteValuationRing.maximalIdeal
-        (FiniteExtensionFinitePlaceLocalRing K L q)).asIdeal.ResidueField :=
-    IsLocalization.finite Rq (nonZeroDivisors Rq)
-  exact PerfectField.ofFinite
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)] in
 theorem finiteExtensionFinitePlace_auxiliaryFamily_caseII_nonnegative_of_preserves

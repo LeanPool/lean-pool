@@ -88,7 +88,7 @@ variable (K : IntrinsicTwoComplex)
 
 /-- The chosen ordering of one intrinsic face, viewed as an embedding into all vertices. -/
 noncomputable def faceVertexEmbedding (t : K.Face) : Fin 3 ↪ K.Vertex where
-  toFun i := (K.faceVertexEquiv t i).1
+  toFun i := (K.faceVertexEquiv t i).val
   inj' := fun _ _ hij => (K.faceVertexEquiv t).injective (Subtype.ext hij)
 
 /-- The two standard indices belonging to cyclic side `i`. -/
@@ -99,7 +99,7 @@ theorem faceVertexEmbedding_cyclic (t : K.Face) (i : ZMod 3) :
     K.faceVertexEmbedding t ((ZMod.finEquiv 3).symm i) = K.faceVertex t i := rfl
 
 theorem faceStandardEdge_map (t : K.Face) (i : ZMod 3) :
-    (faceStandardEdge i).map (K.faceVertexEmbedding t) = (K.faceEdge t i).1 := by
+    (faceStandardEdge i).map (K.faceVertexEmbedding t) = (K.faceEdge t i).val := by
   simp only [faceStandardEdge, Finset.map_insert, Finset.map_singleton,
     faceVertexEmbedding, K.faceEdge_val]
   rfl
@@ -201,22 +201,22 @@ theorem standardTriangle_oneSkeleton_support :
       _ = 2 := by rw [Finset.card_singleton]
 
 /-- One closed maximal face, as a subtype of the intrinsic realization. -/
-abbrev ClosedFace (t : K.Face) := {x : K.realization // x ∈ K.faceCarrier t.1}
+abbrev ClosedFace (t : K.Face) := {x : K.realization // x ∈ K.faceCarrier t.val}
 
 /-- Reindex the barycentric coordinates of an intrinsic face by its chosen `Fin 3` ordering. -/
 noncomputable def faceReindexToStandard (t : K.Face) (x : K.ClosedFace t) :
     standardTrianglePlaneComplex.toIntrinsic.realization := by
-  let z : Fin 3 → ℝ := fun i => x.1.1 (K.faceVertexEquiv t i).1
+  let z : Fin 3 → ℝ := fun i => x.val.val (K.faceVertexEquiv t i).val
   refine ⟨z, ⟨?_, ?_⟩, ⟨Finset.univ, standardTriangle_univ_mem_cells, ?_⟩⟩
   · intro i
-    exact x.1.2.1.1 _
+    exact x.val.property.1.1 _
   · calc
-      ∑ i, z i = ∑ v : t.1, x.1.1 v.1 :=
-        (K.faceVertexEquiv t).sum_comp (fun v : t.1 => x.1.1 v.1)
-      _ = ∑ v ∈ t.1, x.1.1 v := by rw [Finset.sum_coe_sort]
-      _ = ∑ v, x.1.1 v :=
-        Finset.sum_subset (Finset.subset_univ t.1) fun v _ hv => x.2 v hv
-      _ = 1 := x.1.2.1.2
+      ∑ i, z i = ∑ v : t.val, x.val.val v.val :=
+        (K.faceVertexEquiv t).sum_comp (fun v : t.val => x.val.val v.val)
+      _ = ∑ v ∈ t.val, x.val.val v := by rw [Finset.sum_coe_sort]
+      _ = ∑ v, x.val.val v :=
+        Finset.sum_subset (Finset.subset_univ t.val) fun v _ hv => x.property v hv
+      _ = 1 := x.val.property.1.2
   · intro i hi
     exact (hi (Finset.mem_univ i)).elim
 
@@ -224,25 +224,25 @@ noncomputable def faceReindexToStandard (t : K.Face) (x : K.ClosedFace t) :
 noncomputable def faceReindexFromStandard (t : K.Face)
     (z : standardTrianglePlaneComplex.toIntrinsic.realization) : K.ClosedFace t := by
   let x : K.Vertex → ℝ := fun v =>
-    if hv : v ∈ t.1 then z.1 ((K.faceVertexEquiv t).symm ⟨v, hv⟩) else 0
-  refine ⟨⟨x, ⟨?_, ?_⟩, ⟨t.1, t.2, ?_⟩⟩, ?_⟩
+    if hv : v ∈ t.val then z.val ((K.faceVertexEquiv t).symm ⟨v, hv⟩) else 0
+  refine ⟨⟨x, ⟨?_, ?_⟩, ⟨t.val, t.property, ?_⟩⟩, ?_⟩
   · intro v
     dsimp [x]
     split_ifs with hv
-    · exact z.2.1.1 _
+    · exact z.property.1.1 _
     · exact le_rfl
   · calc
-      ∑ v, x v = ∑ v ∈ t.1, x v :=
-        (Finset.sum_subset (Finset.subset_univ t.1) fun v _ hv => by
+      ∑ v, x v = ∑ v ∈ t.val, x v :=
+        (Finset.sum_subset (Finset.subset_univ t.val) fun v _ hv => by
           simp [x, hv]).symm
-      _ = ∑ v : t.1, z.1 ((K.faceVertexEquiv t).symm v) := by
+      _ = ∑ v : t.val, z.val ((K.faceVertexEquiv t).symm v) := by
         rw [← Finset.sum_coe_sort]
         apply Finset.sum_congr rfl
         intro v hv
-        simp [x, v.2]
-      _ = ∑ i : Fin 3, z.1 i :=
-        (K.faceVertexEquiv t).symm.sum_comp (fun i : Fin 3 => z.1 i)
-      _ = 1 := z.2.1.2
+        simp [x, v.property]
+      _ = ∑ i : Fin 3, z.val i :=
+        (K.faceVertexEquiv t).symm.sum_comp (fun i : Fin 3 => z.val i)
+      _ = 1 := z.property.1.2
   · intro v hv
     simp [x, hv]
   · intro v hv
@@ -253,11 +253,12 @@ noncomputable def faceReindexFromStandard (t : K.Face)
   apply Subtype.ext
   apply Subtype.ext
   funext v
-  by_cases hv : v ∈ t.1
+  by_cases hv : v ∈ t.val
   · simp only [faceReindexFromStandard, PlaneComplex.toIntrinsic_faces,
     faceReindexToStandard,
     Equiv.apply_symm_apply, dite_eq_ite, hv, ↓reduceIte]
-  · simp only [faceReindexFromStandard, PlaneComplex.toIntrinsic_faces, hv, ↓reduceDIte, x.2 v hv]
+  · simp only [faceReindexFromStandard, PlaneComplex.toIntrinsic_faces, hv,
+      ↓reduceDIte, x.property v hv]
 
 @[simp] theorem faceReindexToStandard_fromStandard (t : K.Face)
     (z : standardTrianglePlaneComplex.toIntrinsic.realization) :
@@ -273,8 +274,8 @@ theorem continuous_faceReindexToStandard (t : K.Face) :
   apply Continuous.subtype_mk
   apply continuous_pi
   intro i
-  exact ((continuous_apply (K.faceVertexEquiv t i).1).comp continuous_subtype_val).comp
-    continuous_subtype_val
+  exact ((continuous_apply (K.faceVertexEquiv t i).val).comp continuous_subtypeVal).comp
+    continuous_subtypeVal
 
 /-- The canonical barycentric homeomorphism from one intrinsic face to the standard intrinsic
 triangle. -/
@@ -286,7 +287,7 @@ noncomputable def faceReindexHomeomorph (t : K.Face) :
     left_inv := K.faceReindexFromStandard_toStandard t
     right_inv := K.faceReindexToStandard_fromStandard t }
   letI : CompactSpace (K.ClosedFace t) :=
-    isCompact_iff_compactSpace.mp (K.faceCarrier_closed t.1).isCompact
+    isCompact_iff_compactSpace.mp (K.faceCarrier_closed t.val).isCompact
   exact Continuous.homeoOfEquivCompactToT2 (f := e)
     (K.continuous_faceReindexToStandard t)
 
@@ -295,10 +296,10 @@ vertex set. -/
 theorem faceReindexToStandard_mem_faceCarrier (t : K.Face) (s : Finset (Fin 3))
     (x : K.ClosedFace t) :
     K.faceReindexToStandard t x ∈ standardTrianglePlaneComplex.toIntrinsic.faceCarrier s ↔
-      x.1 ∈ K.faceCarrier (s.map (K.faceVertexEmbedding t)) := by
+      x.val ∈ K.faceCarrier (s.map (K.faceVertexEmbedding t)) := by
   constructor
   · intro hz v hv
-    by_cases hvt : v ∈ t.1
+    by_cases hvt : v ∈ t.val
     · let j : Fin 3 := (K.faceVertexEquiv t).symm ⟨v, hvt⟩
       have hj : j ∉ s := by
         intro hjs
@@ -307,13 +308,13 @@ theorem faceReindexToStandard_mem_faceCarrier (t : K.Face) (s : Finset (Fin 3))
         refine ⟨j, hjs, ?_⟩
         exact congrArg Subtype.val ((K.faceVertexEquiv t).apply_symm_apply ⟨v, hvt⟩)
       have := hz j hj
-      change x.1.1 (K.faceVertexEmbedding t j) = 0 at this
+      change x.val.val (K.faceVertexEmbedding t j) = 0 at this
       rw [show K.faceVertexEmbedding t j = v from
         congrArg Subtype.val ((K.faceVertexEquiv t).apply_symm_apply ⟨v, hvt⟩)] at this
       exact this
-    · exact x.2 v hvt
+    · exact x.property v hvt
   · intro hx j hj
-    change x.1.1 (K.faceVertexEmbedding t j) = 0
+    change x.val.val (K.faceVertexEmbedding t j) = 0
     apply hx
     intro hmem
     obtain ⟨k, hks, hkj⟩ := Finset.mem_map.mp hmem
@@ -348,12 +349,12 @@ noncomputable def facePlaneForwardAffine (t : K.Face) :
 
 theorem facePlaneHomeomorph_val_eq_forwardAffine (t : K.Face)
     (x : K.ClosedFace t) :
-    (K.facePlaneHomeomorph t x).1 =
-      K.facePlaneForwardAffine t x.1.1 := by
+    (K.facePlaneHomeomorph t x).val =
+      K.facePlaneForwardAffine t x.val.val := by
   change standardTrianglePlaneComplex.baryEval
-      (K.faceReindexToStandard t x).1 =
+      (K.faceReindexToStandard t x).val =
     standardTrianglePlaneComplex.baryEval
-      (K.faceCoordRestrictionAffine t x.1.1)
+      (K.faceCoordRestrictionAffine t x.val.val)
   apply congrArg standardTrianglePlaneComplex.baryEval
   funext j
   rfl
@@ -362,19 +363,19 @@ theorem facePlaneHomeomorph_val_eq_forwardAffine (t : K.Face)
 noncomputable def faceCoordExtensionAffine (t : K.Face) :
     (Fin 3 → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ) :=
   AffineMap.pi fun v =>
-    if hv : v ∈ t.1 then
+    if hv : v ∈ t.val then
       (LinearMap.proj ((K.faceVertexEquiv t).symm ⟨v, hv⟩)).toAffineMap
     else
       AffineMap.const ℝ (Fin 3 → ℝ) 0
 
 @[simp] theorem faceCoordExtensionAffine_apply_of_mem (t : K.Face)
-    (z : Fin 3 → ℝ) {v : K.Vertex} (hv : v ∈ t.1) :
+    (z : Fin 3 → ℝ) {v : K.Vertex} (hv : v ∈ t.val) :
     K.faceCoordExtensionAffine t z v =
       z ((K.faceVertexEquiv t).symm ⟨v, hv⟩) := by
   simp [faceCoordExtensionAffine, hv]
 
 @[simp] theorem faceCoordExtensionAffine_apply_of_notMem (t : K.Face)
-    (z : Fin 3 → ℝ) {v : K.Vertex} (hv : v ∉ t.1) :
+    (z : Fin 3 → ℝ) {v : K.Vertex} (hv : v ∉ t.val) :
     K.faceCoordExtensionAffine t z v = 0 := by
   simp [faceCoordExtensionAffine, hv]
 
@@ -396,7 +397,7 @@ theorem facePlaneInverseAffine_standardVertex (t : K.Face) (j : Fin 3) :
       simp)
   rw [standardTrianglePlaneComplex_position] at hc
   funext v
-  by_cases hv : v ∈ t.1
+  by_cases hv : v ∈ t.val
   · rw [facePlaneInverseAffine, AffineMap.comp_apply,
       K.faceCoordExtensionAffine_apply_of_mem _ _ hv, hc]
     by_cases hvj : v = K.faceVertexEmbedding t j
@@ -410,7 +411,7 @@ theorem facePlaneInverseAffine_standardVertex (t : K.Face) (j : Fin 3) :
     · have hkj : (K.faceVertexEquiv t).symm ⟨v, hv⟩ ≠ j := by
         intro h
         apply hvj
-        change v = (K.faceVertexEquiv t j).1
+        change v = (K.faceVertexEquiv t j).val
         exact congrArg Subtype.val ((K.faceVertexEquiv t).symm_apply_eq.mp h)
       simp [hkj, hvj]
   · rw [facePlaneInverseAffine, AffineMap.comp_apply,
@@ -419,12 +420,12 @@ theorem facePlaneInverseAffine_standardVertex (t : K.Face) (j : Fin 3) :
       intro hvj
       apply hv
       rw [hvj]
-      exact (K.faceVertexEquiv t j).2
+      exact (K.faceVertexEquiv t j).property
     simp [hvj]
 
 /-- The first endpoint of a cyclic face edge belongs to the containing face. -/
 theorem edgeFirst_faceEdge_mem_face (t : K.Face) (i : ZMod 3) :
-    K.edgeFirst (K.faceEdge t i) ∈ t.1 := by
+    K.edgeFirst (K.faceEdge t i) ∈ t.val := by
   have h := K.edgeFirst_mem (K.faceEdge t i)
   rw [K.faceEdge_val] at h
   simp only [Finset.mem_insert, Finset.mem_singleton] at h
@@ -434,7 +435,7 @@ theorem edgeFirst_faceEdge_mem_face (t : K.Face) (i : ZMod 3) :
 
 /-- The second endpoint of a cyclic face edge belongs to the containing face. -/
 theorem edgeSecond_faceEdge_mem_face (t : K.Face) (i : ZMod 3) :
-    K.edgeSecond (K.faceEdge t i) ∈ t.1 := by
+    K.edgeSecond (K.faceEdge t i) ∈ t.val := by
   have h := K.edgeSecond_mem (K.faceEdge t i)
   rw [K.faceEdge_val] at h
   simp only [Finset.mem_insert, Finset.mem_singleton] at h
@@ -455,13 +456,13 @@ noncomputable def faceEdgeSecondIndex (t : K.Face) (i : ZMod 3) : Fin 3 :=
 @[simp] theorem faceVertexEmbedding_faceEdgeFirstIndex (t : K.Face) (i : ZMod 3) :
     K.faceVertexEmbedding t (K.faceEdgeFirstIndex t i) =
       K.edgeFirst (K.faceEdge t i) := by
-  change ((K.faceVertexEquiv t) ((K.faceVertexEquiv t).symm _)).1 = _
+  change ((K.faceVertexEquiv t) ((K.faceVertexEquiv t).symm _)).val = _
   rw [(K.faceVertexEquiv t).apply_symm_apply]
 
 @[simp] theorem faceVertexEmbedding_faceEdgeSecondIndex (t : K.Face) (i : ZMod 3) :
     K.faceVertexEmbedding t (K.faceEdgeSecondIndex t i) =
       K.edgeSecond (K.faceEdge t i) := by
-  change ((K.faceVertexEquiv t) ((K.faceVertexEquiv t).symm _)).1 = _
+  change ((K.faceVertexEquiv t) ((K.faceVertexEquiv t).symm _)).val = _
   rw [(K.faceVertexEquiv t).apply_symm_apply]
 
 /-- The two standard endpoint indices are exactly the cyclic standard side, with the order
@@ -545,20 +546,20 @@ theorem faceEdgeSourcePoint_image_Icc (t : K.Face) (i : ZMod 3) :
 standard triangle. -/
 theorem facePlaneHomeomorph_symm_val (t : K.Face)
     (p : standardTrianglePlaneComplex.support) :
-    ((K.facePlaneHomeomorph t).symm p).1.1 = K.facePlaneInverseAffine t p.1 := by
+    ((K.facePlaneHomeomorph t).symm p).val.val = K.facePlaneInverseAffine t p.val := by
   let z := (standardTrianglePlaneComplex.realizationHomeomorph
     standardTrianglePlaneComplex_pure).symm p
-  have hz : z.1 = standardTrianglePlaneComplex.faceCoords
-      standardTriangleMeshFace p.1 := by
+  have hz : z.val = standardTrianglePlaneComplex.faceCoords
+      standardTriangleMeshFace p.val := by
     apply standardTrianglePlaneComplex.realizationHomeomorph_symm_val_eq_faceCoords
       standardTrianglePlaneComplex_pure standardTriangleMeshFace p
-    change p.1 ∈ standardTrianglePlaneComplex.cellCarrier
+    change p.val ∈ standardTrianglePlaneComplex.cellCarrier
       (Finset.univ : Finset (Fin 3))
     rw [standardTriangle_cellCarrier_univ]
-    exact p.2
-  change (K.faceReindexFromStandard t z).1.1 = K.facePlaneInverseAffine t p.1
+    exact p.property
+  change (K.faceReindexFromStandard t z).val.val = K.facePlaneInverseAffine t p.val
   funext v
-  by_cases hv : v ∈ t.1
+  by_cases hv : v ∈ t.val
   · simp only [faceReindexFromStandard, dite_eq_left hv,
       facePlaneInverseAffine, AffineMap.comp_apply,
       K.faceCoordExtensionAffine_apply_of_mem _ _ hv]
@@ -568,8 +569,8 @@ theorem facePlaneHomeomorph_symm_val (t : K.Face)
 /-- The standard plane chart sends cyclic intrinsic edge `i` exactly onto cyclic side `i` of
 the standard triangle. -/
 theorem facePlaneHomeomorph_image_edge (t : K.Face) (i : ZMod 3) :
-    (fun x : K.ClosedFace t => (K.facePlaneHomeomorph t x).1) ''
-        {x : K.ClosedFace t | x.1 ∈ K.faceCarrier (K.faceEdge t i).1} =
+    (fun x : K.ClosedFace t => (K.facePlaneHomeomorph t x).val) ''
+        {x : K.ClosedFace t | x.val ∈ K.faceCarrier (K.faceEdge t i).val} =
       standardTriangleCircle.edgeSegment i := by
   let s := faceStandardEdge i
   have hs : s ∈ standardTrianglePlaneComplex.simplexes :=
@@ -591,7 +592,7 @@ theorem facePlaneHomeomorph_image_edge (t : K.Face) (i : ZMod 3) :
     rw [← hgeom] at hp
     obtain ⟨z, hz, hzp⟩ := hp
     let x : K.ClosedFace t := (K.faceReindexHomeomorph t).symm z
-    have hxEdge : x.1 ∈ K.faceCarrier (K.faceEdge t i).1 := by
+    have hxEdge : x.val ∈ K.faceCarrier (K.faceEdge t i).val := by
       rw [← K.faceStandardEdge_map t i,
         ← K.faceReindexToStandard_mem_faceCarrier t s x]
       have heq : K.faceReindexToStandard t x = z := by
@@ -601,7 +602,7 @@ theorem facePlaneHomeomorph_image_edge (t : K.Face) (i : ZMod 3) :
       exact hz
     refine ⟨x, hxEdge, ?_⟩
     change (standardTrianglePlaneComplex.realizationHomeomorph
-      standardTrianglePlaneComplex_pure (K.faceReindexHomeomorph t x)).1 = p
+      standardTrianglePlaneComplex_pure (K.faceReindexHomeomorph t x)).val = p
     simpa [x] using hzp
 
 end IntrinsicTwoComplex

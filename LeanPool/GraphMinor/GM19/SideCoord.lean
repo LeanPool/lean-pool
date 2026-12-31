@@ -39,8 +39,8 @@ theorem exists_side_lift {f : ℝ → Circle} (hf : ContinuousOn f (Icc 0 1)) (h
       ∧ ∀ t ∈ Icc (0 : ℝ) 1, l t ∈ Icc (0 : ℝ) 1 ∧ ee (l t) = f t := by
   have hpi := Real.pi_pos
   let c : ℝ → ℝ := fun t => projIcc 0 1 zero_le_one t
-  have hcc : Continuous c := continuous_subtype_val.comp continuous_projIcc
-  have hcm : ∀ t, c t ∈ Icc (0 : ℝ) 1 := fun t => (projIcc 0 1 zero_le_one t).2
+  have hcc : Continuous c := continuous_subtypeVal.comp continuous_projIcc
+  have hcm : ∀ t, c t ∈ Icc (0 : ℝ) 1 := fun t => (projIcc 0 1 zero_le_one t).property
   have hce : ∀ t ∈ Icc (0 : ℝ) 1, c t = t := fun t ht => by simp [c, projIcc_of_mem zero_le_one ht]
   let g : ℝ → ℂ := fun t => f (c t)
   have hgc : Continuous g := continuous_induced_dom.comp (hf.comp_continuous hcc hcm)
@@ -113,25 +113,25 @@ variable {S : Type} [TopologicalSpace S] [T2Space S]
 open Classical in
 /-- The coordinate of a point on a line. -/
 noncomputable def lineCoord {L : Set S} (σ : 𝕀 ≃ₜ L) (x : S) : ℝ :=
-  if h : x ∈ L then (σ.symm ⟨x, h⟩).1 else 0
+  if h : x ∈ L then (σ.symm ⟨x, h⟩).val else 0
 
 /-- The point of a line at a coordinate. -/
 noncomputable def linePoint {L : Set S} (σ : 𝕀 ≃ₜ L) (t : ℝ) : S := (σ
-  (projIcc 0 1 zero_le_one t)).1
+  (projIcc 0 1 zero_le_one t)).val
 
 omit [T2Space S] in
 theorem continuous_linePoint {L : Set S} (σ : 𝕀 ≃ₜ L) : Continuous (linePoint σ) :=
-  continuous_subtype_val.comp (σ.continuous.comp continuous_projIcc)
+  continuous_subtypeVal.comp (σ.continuous.comp continuous_projIcc)
 
 omit [T2Space S] in
-theorem lineCoord_coe {L : Set S} (σ : 𝕀 ≃ₜ L) (t : 𝕀) : lineCoord σ (σ t).1 = t := by
+theorem lineCoord_coe {L : Set S} (σ : 𝕀 ≃ₜ L) (t : 𝕀) : lineCoord σ (σ t).val = t := by
   simp [lineCoord]
 
 omit [T2Space S] in
 theorem lineCoord_mem {L : Set S} (σ : 𝕀 ≃ₜ L) (x : S) : lineCoord σ x ∈ Icc (0 : ℝ) 1 := by
   unfold lineCoord
   split_ifs with h
-  · exact (σ.symm ⟨x, h⟩).2
+  · exact (σ.symm ⟨x, h⟩).property
   · exact ⟨le_rfl, zero_le_one⟩
 
 omit [T2Space S] in
@@ -141,7 +141,7 @@ theorem linePoint_coord {L : Set S} (σ : 𝕀 ≃ₜ L) {x : S} (h : x ∈ L) :
   simp
 
 omit [T2Space S] in
-theorem linePoint_mem {L : Set S} (σ : 𝕀 ≃ₜ L) (t : ℝ) : linePoint σ t ∈ L := (σ _).2
+theorem linePoint_mem {L : Set S} (σ : 𝕀 ≃ₜ L) (t : ℝ) : linePoint σ t ∈ L := (σ _).property
 
 omit [T2Space S] in
 theorem lineCoord_point {L : Set S} (σ : 𝕀 ≃ₜ L) {t : ℝ} (h : t ∈ Icc (0 : ℝ) 1) : lineCoord σ
@@ -158,17 +158,17 @@ theorem injOn_linePoint {L : Set S} (σ : 𝕀 ≃ₜ L) : InjOn (linePoint σ) 
 omit [T2Space S] in
 theorem continuousOn_lineCoord {L : Set S} (σ : 𝕀 ≃ₜ L) : ContinuousOn (lineCoord σ) L := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have : L.domRestrict (lineCoord σ) = fun x : L => (σ.symm x).1 := by
+  have : L.domRestrict (lineCoord σ) = fun x : L => (σ.symm x).val := by
     funext x
-    change lineCoord σ x.1 = _
-    rw [lineCoord, dite_eq_left x.2]
+    change lineCoord σ x.val = _
+    rw [lineCoord, dite_eq_left x.property]
   rw [this]
-  exact continuous_subtype_val.comp σ.symm.continuous
+  exact continuous_subtypeVal.comp σ.symm.continuous
 
 omit [T2Space S] in
 /-- Two parametrizations of a line with the same ends run the same way. -/
 theorem lineCoord_lt_of_ends {L : Set S} (σ f : 𝕀 ≃ₜ L) (h0 : f 0 = σ 0) (h1 : f 1
-  = σ 1) {t₁ t₂ : 𝕀} (ht : t₁ < t₂) : lineCoord σ (f t₁).1 < lineCoord σ (f t₂).1 := by
+  = σ 1) {t₁ t₂ : 𝕀} (ht : t₁ < t₂) : lineCoord σ (f t₁).val < lineCoord σ (f t₂).val := by
   let k : ℝ → ℝ := fun t => lineCoord σ (linePoint f t)
   have hk : ContinuousOn k (Icc 0 1) := (continuousOn_lineCoord σ).comp
     (continuous_linePoint f).continuousOn fun t _ => linePoint_mem f t
@@ -177,8 +177,8 @@ theorem lineCoord_lt_of_ends {L : Set S} (σ f : 𝕀 ≃ₜ L) (h0 : f 0 = σ 0
       rw [← linePoint_coord σ (linePoint_mem f x), ← linePoint_coord σ (linePoint_mem f y)]
       exact congrArg _ he
     exact injOn_linePoint f hx hy h2
-  have hval : ∀ t : 𝕀, k t = lineCoord σ (f t).1 := fun t => by
-    have : projIcc (0 : ℝ) 1 zero_le_one t.1 = t := projIcc_val _ t
+  have hval : ∀ t : 𝕀, k t = lineCoord σ (f t).val := fun t => by
+    have : projIcc (0 : ℝ) 1 zero_le_one t.val = t := projIcc_val _ t
     simp only [k, linePoint, this]
   have hk0 : k 0 = 0 := by
     have := hval 0
@@ -190,7 +190,7 @@ theorem lineCoord_lt_of_ends {L : Set S} (σ f : 𝕀 ≃ₜ L) (h0 : f 0 = σ 0
     simpa using this
   rw [← hval, ← hval]
   rcases ContinuousOn.strictMonoOn_of_injOn_Icc' zero_le_one hk hi with hm | hm
-  · exact hm t₁.2 t₂.2 ht
+  · exact hm t₁.property t₂.property ht
   · have := hm (left_mem_Icc.mpr zero_le_one) (right_mem_Icc.mpr zero_le_one) zero_lt_one
     rw [hk0, hk1] at this
     linarith
@@ -200,12 +200,12 @@ omit [T2Space S] in
 `u₁` in a circle `Θ`, and `u₀, x, y, u₁` occur in order on `Θ`, then the coordinate of `x` is at
 most that of `y`. -/
 theorem lineCoord_le_of_inOrder {Θ L : Set S} (hsub : L ⊆ Θ) (σ : 𝕀 ≃ₜ L) {u₀ u₁ x y : S}
-  (h : InOrderOn Θ u₀ x y u₁) (hu₀ : (σ 0).1 = u₀) (hu₁ : (σ 1).1 = u₁) (hne : u₀ ≠ u₁)
+  (h : InOrderOn Θ u₀ x y u₁) (hu₀ : (σ 0).val = u₀) (hu₁ : (σ 1).val = u₁) (hne : u₀ ≠ u₁)
     (hx : x ∈ L) (hy : y ∈ L)
     (hx0 : x ≠ u₀) (hx1 : x ≠ u₁) (hy0 : y ≠ u₀) : lineCoord σ x ≤ lineCoord σ y := by
   obtain ⟨F, t₁, t₂, t₃, t₄, h12, h23, h34, h41, e₁, e₂, e₃, e₄⟩ := h
   have hpi := Real.pi_pos
-  have hP : ∀ t, F (Circle.exp t) = ⟨cuffPoint F t, (F (Circle.exp t)).2⟩ := fun t => rfl
+  have hP : ∀ t, F (Circle.exp t) = ⟨cuffPoint F t, (F (Circle.exp t)).property⟩ := fun t => rfl
   let G : ℝ → Circle := fun t => (Circle.exp t₁)⁻¹ * F.symm ⟨linePoint σ t, hsub
     (linePoint_mem σ t)⟩
   have hGc : Continuous G := continuous_const.mul (F.symm.continuous.comp
@@ -218,7 +218,7 @@ theorem lineCoord_le_of_inOrder {Θ L : Set S} (hsub : L ⊆ Θ) (σ : 𝕀 ≃�
     rw [h1, Homeomorph.symm_apply_apply, ee, mul_div_cancel₀ _ (by positivity), sub_eq_neg_add,
       Circle.exp_add, Circle.exp_neg]
   have hG0 : G 0 = 1 := by
-    have hz : u₀ ∈ L := hu₀ ▸ (σ 0).2
+    have hz : u₀ ∈ L := hu₀ ▸ (σ 0).property
     have h0 : lineCoord σ u₀ = 0 := by rw [← hu₀, lineCoord_coe]; rfl
     have := hGv t₁ u₀ hz e₁
     rw [h0] at this
@@ -226,7 +226,7 @@ theorem lineCoord_le_of_inOrder {Θ L : Set S} (hsub : L ⊆ Θ) (σ : 𝕀 ≃�
     simp [ee]
   have hGi : InjOn G (Icc 0 1) := fun a ha b hb he => by
     have h1 := F.symm.injective (mul_left_cancel he)
-    have h2 : linePoint σ a = linePoint σ b := congrArg (fun x : Θ => x.1) h1
+    have h2 : linePoint σ a = linePoint σ b := congrArg (fun x : Θ => x.val) h1
     exact injOn_linePoint σ ha hb h2
   have hGne : ∀ t ∈ Ioc (0 : ℝ) 1, G t ≠ 1 := fun t ht he => by
     have := hGi ⟨ht.1.le, ht.2⟩ (left_mem_Icc.mpr zero_le_one) (he.trans hG0.symm)
@@ -234,8 +234,8 @@ theorem lineCoord_le_of_inOrder {Θ L : Set S} (hsub : L ⊆ Θ) (σ : 𝕀 ≃�
   obtain ⟨l, -, hm, hl⟩ := exists_side_lift hGc.continuousOn hGi fun t ht => hGne t ⟨ht.1, ht.2.le⟩
   have hu0 : lineCoord σ u₀ = 0 := by rw [← hu₀, lineCoord_coe]; rfl
   have hu1 : lineCoord σ u₁ = 1 := by rw [← hu₁, lineCoord_coe]; rfl
-  have hu₀m : u₀ ∈ L := hu₀ ▸ (σ 0).2
-  have hu₁m : u₁ ∈ L := hu₁ ▸ (σ 1).2
+  have hu₀m : u₀ ∈ L := hu₀ ▸ (σ 0).property
+  have hu₁m : u₁ ∈ L := hu₁ ▸ (σ 1).property
   have hpos : ∀ z ∈ L, z ≠ u₀ → 0 < lineCoord σ z := fun z hz hne => by
     refine lt_of_le_of_ne (lineCoord_mem σ z).1 fun h => hne ?_
     rw [← linePoint_coord σ hz, ← h, ← linePoint_coord σ hu₀m, hu0]

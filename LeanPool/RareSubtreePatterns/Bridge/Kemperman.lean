@@ -263,9 +263,9 @@ theorem forestSeq_ofFn_mem_forestSet {ℓ : ℕ} (f : Fin ℓ → PlaneTree) :
 /-- The DFS coding of forests of `ℓ` trees with `q` vertices in total. -/
 def forestMap (ℓ q : ℕ) :
     {f : Fin ℓ → PlaneTree | ∑ i, (f i).vertexCount = q} → forestSet ℓ q :=
-  fun f => ⟨forestSeq (List.ofFn f.1), by
-    have := forestSeq_ofFn_mem_forestSet f.1
-    rwa [show ∑ i, (f.1 i).vertexCount = q from f.2] at this⟩
+  fun f => ⟨forestSeq (List.ofFn f.val), by
+    have := forestSeq_ofFn_mem_forestSet f.val
+    rwa [show ∑ i, (f.val i).vertexCount = q from f.property] at this⟩
 
 theorem forestMap_bijective (ℓ q : ℕ) : Function.Bijective (forestMap ℓ q) := by
   constructor
@@ -289,12 +289,13 @@ theorem forestMap_bijective (ℓ q : ℕ) : Function.Bijective (forestMap ℓ q)
 /-- The total weight of the forests of `ℓ` trees with `q` vertices is the total walk weight of
 their DFS sequences. -/
 theorem forestSizeWeight_eq_tsum (μ : PMF ℕ) (ℓ q : ℕ) :
-    forestSizeWeight μ ℓ q = ∑' x : forestSet ℓ q, walkWeight μ x.1 := by
+    forestSizeWeight μ ℓ q = ∑' x : forestSet ℓ q, walkWeight μ x.val := by
   rw [← (Equiv.ofBijective _ (forestMap_bijective ℓ q)).tsum_eq]
   have h1 : ∀ f : {f : Fin ℓ → PlaneTree | ∑ i, (f i).vertexCount = q},
-      walkWeight μ (Equiv.ofBijective _ (forestMap_bijective ℓ q) f).1 = ∏ i, weight μ (f.1 i) := by
+      walkWeight μ (Equiv.ofBijective _ (forestMap_bijective ℓ q) f).val =
+          ∏ i, weight μ (f.val i) := by
     intro f
-    change walkWeight μ (forestSeq (List.ofFn f.1)) = _
+    change walkWeight μ (forestSeq (List.ofFn f.val)) = _
     rw [walkWeight_forestSeq, List.map_ofFn, List.prod_ofFn]
     rfl
   simp_rw [h1]

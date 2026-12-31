@@ -67,7 +67,7 @@ theorem collapse_equiv [T2Space Y] [T2Space Y']
     ∃ e : ContinuousMap.HomotopyEquiv Y Y', e.toFun = q := by
   let : CompactSpace Y := ⟨CyclicTowers.CWStage.finite_compact Set.univ⟩
   obtain ⟨a,⟨K⟩⟩ := (contractible_iff_id_nullhomotopic _).mp ctr
-  let k : C(I × D,Y) := ⟨fun z => (K z).val, continuous_subtype_val.comp K.continuous⟩
+  let k : C(I × D,Y) := ⟨fun z => (K z).val, continuous_subtypeVal.comp K.continuous⟩
   obtain ⟨H,z,restrict⟩ := CyclicTowers.CWStage.subcomplex_extension D
     (ContinuousMap.id Y) k (fun x => congrArg Subtype.val (K.apply_zero x))
   have final (y : Y) (hy : y ∈ (D : Set Y)) : H (1,y) = a.val :=

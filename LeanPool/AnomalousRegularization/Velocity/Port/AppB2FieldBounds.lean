@@ -142,7 +142,7 @@ private theorem low_order_first_order_denominator
     have he : Real.exp (4 : ℝ) < 81 := by
       have h := pow_lt_pow_left₀ Real.exp_one_lt_three (Real.exp_pos 1).le
         (by norm_num : (4 : ℕ) ≠ 0)
-      rw [← Real.exp_nat_mul] at h
+      rw [← Real.exp_natCast_mul] at h
       norm_num at h
       exact h
     exact le_trans (le_of_lt he) (by norm_num)

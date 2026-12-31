@@ -127,14 +127,14 @@ theorem three_rpow_mul_shellW1InfGradNorm_translate_le_decay
     (hv : v ∈ Support.latticeCubeSet d n m) :
     (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
-          (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+          (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
       ≤ 3 * ((3 : ℝ) ^ ((1 - M.gamma) * ((n : ℝ) - (l : ℝ)))
           * shellBlockLatticeReal M m omega l) := by
   have hpos : (0 : ℝ) < (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) := by positivity
-  have hL0 : 0 ≤ shellW2InfLatticeMaxOf m l (omega.1 l) :=
-    shellW2InfLatticeMaxOf_nonneg m l (omega.1 l)
+  have hL0 : 0 ≤ shellW2InfLatticeMaxOf m l (omega.val l) :=
+    shellW2InfLatticeMaxOf_nonneg m l (omega.val l)
   have hgauge :=
-    shellW1InfGradNorm_translate_le_shellW2InfLatticeMaxOf hnm hlm hv (omega.1 l)
+    shellW1InfGradNorm_translate_le_shellW2InfLatticeMaxOf hnm hlm hv (omega.val l)
   have hzpow : ((3 : ℝ) ^ (l - n) : ℝ) = (3 : ℝ) ^ ((l : ℝ) - (n : ℝ)) := by
     rw [show ((l : ℝ)) - (n : ℝ) = (((l - n : ℤ)) : ℝ) from by push_cast; ring,
       Real.rpow_intCast]
@@ -147,21 +147,21 @@ theorem three_rpow_mul_shellW1InfGradNorm_translate_le_decay
   have hweight := three_rpow_gauge_weight_decay_le (gam := M.gamma) (nn := (n : ℝ))
     (ll := (l : ℝ)) hlR
   have hdef : shellBlockLatticeReal M m omega l
-      = (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.1 l) :=
+      = (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ)) * shellW2InfLatticeMaxOf m l (omega.val l) :=
     rfl
   refine hstep.trans ?_
   rw [hdef]
   calc (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
-        (max 1 ((3 : ℝ) ^ ((l : ℝ) - (n : ℝ))) * shellW2InfLatticeMaxOf m l (omega.1 l))
+        (max 1 ((3 : ℝ) ^ ((l : ℝ) - (n : ℝ))) * shellW2InfLatticeMaxOf m l (omega.val l))
       = ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) * max 1 ((3 : ℝ) ^ ((l : ℝ) - (n : ℝ))))
-          * shellW2InfLatticeMaxOf m l (omega.1 l) := by ring
+          * shellW2InfLatticeMaxOf m l (omega.val l) := by ring
     _ ≤ (3 * ((3 : ℝ) ^ ((1 - M.gamma) * ((n : ℝ) - (l : ℝ)))
           * (3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ))))
-          * shellW2InfLatticeMaxOf m l (omega.1 l) :=
+          * shellW2InfLatticeMaxOf m l (omega.val l) :=
         mul_le_mul_of_nonneg_right hweight hL0
     _ = 3 * ((3 : ℝ) ^ ((1 - M.gamma) * ((n : ℝ) - (l : ℝ)))
           * ((3 : ℝ) ^ ((2 - M.gamma) * (l : ℝ))
-            * shellW2InfLatticeMaxOf m l (omega.1 l))) := by ring
+            * shellW2InfLatticeMaxOf m l (omega.val l))) := by ring
 
 /-! ## Part C -- the layer sum of the decay weights -/
 
@@ -334,14 +334,14 @@ theorem shellGaugeHead_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))
       ≤ 48 * T * (3 : ℝ) ^ (s / 8 * ((m - n : ℤ) : ℝ)) := by
   classical
   have hIoc : Finset.Ioc (n - 2) m = Finset.Icc (n - 1) m := by
     ext l
     simp only [Finset.mem_Ioc, Finset.mem_Icc]
     omega
-  have htri := Support.shellW1InfGradNorm_translate_shellIncrement_le n v omega.1 (n - 2) m
+  have htri := Support.shellW1InfGradNorm_translate_shellIncrement_le n v omega.val (n - 2) m
   rw [hIoc] at htri
   have hpos : (0 : ℝ) < (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) := by positivity
   have hB0 : (0 : ℝ) ≤ 2 * T * (3 : ℝ) ^ (s / 8 * ((m - n : ℤ) : ℝ)) := by
@@ -351,7 +351,7 @@ theorem shellGaugeHead_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
   have hterm : ∀ l ∈ Finset.Icc (n - 1) m,
       (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           Support.shellW1InfGradNorm n
-            (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l))
+            (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l))
         ≤ 3 * ((3 : ℝ) ^ ((1 - M.gamma) * ((n : ℝ) - (l : ℝ)))
             * (2 * T * (3 : ℝ) ^ (s / 8 * ((m - n : ℤ) : ℝ)))) := by
     intro l hl
@@ -367,16 +367,16 @@ theorem shellGaugeHead_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
   calc (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) m))
+            (Provider.Stream.shellIncrement omega.val (n - 2) m))
       ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           ∑ l ∈ Finset.Icc (n - 1) m,
             Support.shellW1InfGradNorm n
-              (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l)) :=
+              (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l)) :=
         mul_le_mul_of_nonneg_left htri hpos.le
     _ = ∑ l ∈ Finset.Icc (n - 1) m,
           (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
             Support.shellW1InfGradNorm n
-              (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l)) :=
+              (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l)) :=
         Finset.mul_sum _ _ _
     _ ≤ ∑ l ∈ Finset.Icc (n - 1) m,
           3 * ((3 : ℝ) ^ ((1 - M.gamma) * ((n : ℝ) - (l : ℝ)))
@@ -400,21 +400,21 @@ theorem sum_gradTailFam_Ioc_le_tsum (M : ABKModel d) (m : ℤ) {s T : ℝ}
     {omega : Cutoff.CutoffSample d} (homega : omega ∈ Support.eventG1 M m s T)
     (b : ℤ) :
     (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) *
-        ∑ l ∈ Finset.Ioc m b, Support.shellW1InfGradNorm m (omega.1 l)
+        ∑ l ∈ Finset.Ioc m b, Support.shellW1InfGradNorm m (omega.val l)
       ≤ ∑' k : {k : ℤ // m ≤ k},
           (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-            * Support.shellW1InfGradNorm m (omega.1 k.1) := by
+            * Support.shellW1InfGradNorm m (omega.val k.val) := by
   classical
   have hsum := summable_gradTail_of_eventG1 M m homega
   have hW0 : ∀ l : ℤ, (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-      * Support.shellW1InfGradNorm m (omega.1 l) :=
+      * Support.shellW1InfGradNorm m (omega.val l) :=
     fun l => mul_nonneg (Real.rpow_nonneg (by norm_num) _)
       (Support.shellW1InfGradNorm_nonneg m _)
   have hle := Summable.sum_le_tsum ((Finset.Ioc m b).subtype fun k : ℤ => m ≤ k)
-    (fun i _ => hW0 i.1) hsum
+    (fun i _ => hW0 i.val) hsum
   rw [Finset.sum_subtype_eq_sum_filter
       (f := fun l : ℤ => (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-        * Support.shellW1InfGradNorm m (omega.1 l)),
+        * Support.shellW1InfGradNorm m (omega.val l)),
     Finset.filter_true_of_mem
       (fun l hl => by rw [Finset.mem_Ioc] at hl; omega)] at hle
   rwa [← Finset.mul_sum] at hle
@@ -430,28 +430,28 @@ theorem shellGaugeTail_le_tsum_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 m L))
+            (Provider.Stream.shellIncrement omega.val m L))
       ≤ ∑' k : {k : ℤ // m ≤ k},
           (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-            * Support.shellW1InfGradNorm m (omega.1 k.1) := by
+            * Support.shellW1InfGradNorm m (omega.val k.val) := by
   classical
   have hg1 : M.gamma ≤ 1 := by
     have := M.shellPrefix.gamma_le_quarter
     linarith only [this]
   have hnmR : ((n : ℝ) ≤ (m : ℝ)) := by exact_mod_cast hnm
-  have hW0 : ∀ l : ℤ, (0 : ℝ) ≤ Support.shellW1InfGradNorm m (omega.1 l) :=
+  have hW0 : ∀ l : ℤ, (0 : ℝ) ≤ Support.shellW1InfGradNorm m (omega.val l) :=
     fun l => Support.shellW1InfGradNorm_nonneg m _
   have hpos : (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
-  have h1 := Support.shellW1InfGradNorm_translate_shellIncrement_le n v omega.1 m L
+  have h1 := Support.shellW1InfGradNorm_translate_shellIncrement_le n v omega.val m L
   have h2 : ∑ l ∈ Finset.Ioc m L,
       Support.shellW1InfGradNorm n
-        (ShellField.translate (Support.triadicLatticePoint n v) (omega.1 l)) ≤
+        (ShellField.translate (Support.triadicLatticePoint n v) (omega.val l)) ≤
       (3 : ℝ) ^ (m - n) * ∑ l ∈ Finset.Ioc m L,
-        Support.shellW1InfGradNorm m (omega.1 l) := by
+        Support.shellW1InfGradNorm m (omega.val l) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun l _ =>
-      shellW1InfGradNorm_translate_le_zpow_mul hnm hv (omega.1 l)
+      shellW1InfGradNorm_translate_le_zpow_mul hnm hv (omega.val l)
   have h3 : (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) * ((3 : ℝ) ^ (m - n))
       ≤ (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) := by
     have hz : ((3 : ℝ) ^ (m - n) : ℝ) = (3 : ℝ) ^ (((m - n : ℤ)) : ℝ) := by
@@ -465,19 +465,19 @@ theorem shellGaugeTail_le_tsum_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
   calc (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 m L))
+            (Provider.Stream.shellIncrement omega.val m L))
       ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
           ((3 : ℝ) ^ (m - n) * ∑ l ∈ Finset.Ioc m L,
-            Support.shellW1InfGradNorm m (omega.1 l)) :=
+            Support.shellW1InfGradNorm m (omega.val l)) :=
         mul_le_mul_of_nonneg_left (h1.trans h2) hpos
     _ = ((3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) * (3 : ℝ) ^ (m - n)) *
-          ∑ l ∈ Finset.Ioc m L, Support.shellW1InfGradNorm m (omega.1 l) := by ring
+          ∑ l ∈ Finset.Ioc m L, Support.shellW1InfGradNorm m (omega.val l) := by ring
     _ ≤ (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ)) *
-          ∑ l ∈ Finset.Ioc m L, Support.shellW1InfGradNorm m (omega.1 l) :=
+          ∑ l ∈ Finset.Ioc m L, Support.shellW1InfGradNorm m (omega.val l) :=
         mul_le_mul_of_nonneg_right h3 (Finset.sum_nonneg fun l _ => hW0 l)
     _ ≤ ∑' k : {k : ℤ // m ≤ k},
           (3 : ℝ) ^ ((2 - M.gamma) * (m : ℝ))
-            * Support.shellW1InfGradNorm m (omega.1 k.1) :=
+            * Support.shellW1InfGradNorm m (omega.val k.val) :=
         sum_gradTailFam_Ioc_le_tsum M m homega L
 
 /-- **The tail block of the Step-2 gauge budget**, against the event threshold. -/
@@ -488,7 +488,7 @@ theorem shellGaugeTail_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 m L)) ≤ T :=
+            (Provider.Stream.shellIncrement omega.val m L)) ≤ T :=
   (shellGaugeTail_le_tsum_of_eventG1 M m homega (L := L) hnm hv).trans
     (tsum_gradTail_le_of_eventG1 M m hT homega)
 
@@ -509,7 +509,7 @@ theorem shellGauge_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) *
         Support.shellW1InfGradNorm n
           (ShellField.translate (Support.triadicLatticePoint n v)
-            (Provider.Stream.shellIncrement omega.1 (n - 2) L))
+            (Provider.Stream.shellIncrement omega.val (n - 2) L))
       ≤ 49 * T * (3 : ℝ) ^ (s / 8 * ((m - n : ℤ) : ℝ)) := by
   have hpos : (0 : ℝ) ≤ (3 : ℝ) ^ ((2 - M.gamma) * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
@@ -521,7 +521,7 @@ theorem shellGauge_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
       mul_nonneg (by linarith only [hs0]) hq0
     calc (1 : ℝ) = (3 : ℝ) ^ (0 : ℝ) := (Real.rpow_zero 3).symm
       _ ≤ (3 : ℝ) ^ (s / 8 * ((m - n : ℤ) : ℝ)) := three_rpow_mono' h0
-  have hsplit := shellW1InfGradNorm_translate_shellIncrement_add_le n v omega.1
+  have hsplit := shellW1InfGradNorm_translate_shellIncrement_add_le n v omega.val
     (by omega : n - 2 ≤ m) hmL
   have hhead := shellGaugeHead_le_of_eventG1 M m hs0 hs1 hT homega hnm hv
   have htail := shellGaugeTail_le_of_eventG1 M m hT homega (L := L) hnm hv

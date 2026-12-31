@@ -253,8 +253,8 @@ theorem degLT_eq_zero_of_mem_vars_H {i : ι} (hD : degreeOf S.B₀ S.F = 1) (hi 
     exact hid' rfl
   have hid : i ∈ d.support := by
     rw [Finsupp.mem_support_iff] at hid' ⊢
-    rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right hi0.symm, Nat.sub_zero] at hid'
-    exact hid'
+    simpa only [ne_eq, Finsupp.coe_tsub, Pi.sub_apply, hi0, not_false_eq_true,
+      Finsupp.single_eq_of_ne, tsub_zero] using hid'
   -- the parts below `β` of `d` add up to `α_{<β} = (deg B₀)_{<β}`, and `B₀` contributes all of it
   have hsum := S.sum_degLT_eq_αLT hd
   have hB₀d : S.B₀ ∈ d.support := Finsupp.mem_support_iff.mpr hdv
@@ -330,8 +330,8 @@ theorem exists_eq_add_single_add_single {d : ι →₀ ℕ} {i u : ι} (hi : i �
   have hdi : 1 ≤ d i := Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hi)
   have hdu : 1 ≤ d u := Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hu)
   have h1 : Finsupp.single u 1 ≤ d - Finsupp.single i 1 := by
-    rw [Finsupp.single_le_iff, Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hui)]
-    omega
+    simpa only [Finsupp.single_le_iff, Finsupp.coe_tsub, Pi.sub_apply, ne_eq, hui,
+      not_false_eq_true, Finsupp.single_eq_of_ne, tsub_zero] using hdu
   have h2 : Finsupp.single i 1 ≤ d := Finsupp.single_le_iff.mpr hdi
   rw [add_right_comm, tsub_add_cancel_of_le h1, tsub_add_cancel_of_le h2]
 
@@ -433,7 +433,7 @@ theorem partGE_lam₀_eq_of_hasProperLowDegreePartNotAlgebraicLE {i : ι}
     rw [zero_add] at hc
     exact htop ((S.lowDegreePartEq_iff i).mpr hc)
   have hs : s.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     rw [h, Finset.sum_empty] at hcs
     exact hc0 hcs.symm

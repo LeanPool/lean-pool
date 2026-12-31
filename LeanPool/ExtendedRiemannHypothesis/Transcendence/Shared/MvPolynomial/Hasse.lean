@@ -163,7 +163,7 @@ theorem hasse_mul [DecidableEq σ] :
 
 theorem hasse_C [DecidableEq σ] (a : R) :
     hasse k (C a) = if k = 0 then C a else 0 := by
-  simp only [← coeff_hasseSeries, hasseSeries_C, coeff_C, eq_comm]
+  simp only [← coeff_hasseSeries, hasseSeries_C, coeff_C]
 
 theorem hasse_X_mul (i : σ) :
     hasse k (X i * p) =
@@ -329,14 +329,14 @@ theorem aeval_add_vars [Algebra R S] (a b : σ → S) :
   eval₂Hom_add_vars p (algebraMap R S) a b
 
 theorem bind₁_add {τ : Type*} (a b : σ → MvPolynomial τ R) :
-    bind₁ (a + b) p =
-      ∑ k ∈ (hasseSeries p).support, bind₁ a (hasse k p) * k.prod fun i n => b i ^ n :=
+    aeval (a + b) p =
+      ∑ k ∈ (hasseSeries p).support, aeval a (hasse k p) * k.prod fun i n => b i ^ n :=
   aeval_add_vars p a b
 
 theorem bind₁_X_add (b : σ → MvPolynomial σ R) :
-    bind₁ (X + b) p =
+    aeval (X + b) p =
       ∑ k ∈ (hasseSeries p).support, hasse k p * k.prod fun i n => b i ^ n := by
-  rw [bind₁_add, bind₁_X_left]; rfl
+  rw [bind₁_add, aeval_X_left]; rfl
 
 end Taylor
 
@@ -344,14 +344,14 @@ section Translate
 
 /-- Translate the variables by a constant vector. -/
 def translate (a : σ → R) : MvPolynomial σ R →ₐ[R] MvPolynomial σ R :=
-  bind₁ fun i => C (a i) + X i
+  aeval fun i => C (a i) + X i
 
 variable (a b : σ → R)
 
 @[simp] theorem translate_X (i : σ) : translate a (X i) = C (a i) + X i :=
-  bind₁_X_right ..
+  aeval_X ..
 
-theorem translate_C (c : R) : translate a (C c) = C c := bind₁_C_right ..
+theorem translate_C (c : R) : translate a (C c) = C c := algHom_C (translate a) c
 
 @[simp] theorem translate_zero :
     translate (0 : σ → R) = AlgHom.id R _ := by ext; simp
@@ -364,7 +364,7 @@ theorem translate_translate : translate a (translate b p) = translate (a + b) p 
 
 theorem eval₂Hom_translate (f : R →+* S) (b : σ → S) :
     eval₂Hom f b (translate a p) = eval₂Hom f (f ∘ a + b) p := by
-  rw [translate, eval₂Hom_bind₁]
+  rw [translate, map_aeval, algebraMap_eq, eval₂Hom_comp_C]
   simp
   rfl
 
@@ -373,7 +373,7 @@ theorem eval_translate : eval b (translate a p) = eval (a + b) p :=
 
 theorem map_translate (f : R →+* S) :
     map f (translate a p) = translate (f ∘ a) (map f p) := by
-  simp [translate, map_bind₁, Function.comp]
+  simp [translate, map_aeval_eq_aeval_map_map, Function.comp]
 
 theorem translate_eq_map_eval : translate a p = map (eval a) (hasseSeries p) := by
   induction p using MvPolynomial.induction_on with

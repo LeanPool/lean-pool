@@ -36,14 +36,14 @@ theorem corRate_radius_nsmul (k : ℤ) (z : Vertex 1) (m : ℕ) :
 
 private theorem corRateTerm_multiple (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)
     (z w : {z : Vertex 1 // z ≠ 0}) (a : ℝ) (n i m : ℕ)
-    (hw : w.1 = m • z.1) (hi : i + 1 = (n + 1) * m) :
+    (hw : w.val = m • z.val) (hi : i + 1 = (n + 1) * m) :
     corRateTerm P μ k w a n = corRateTerm P μ k z a i := by
-  have hend : (n + 1) • w.1 = (i + 1) • z.1 := by rw [hw, smul_smul, hi]
+  have hend : (n + 1) • w.val = (i + 1) • z.val := by rw [hw, smul_smul, hi]
   have hi' : (i + 1 : ℝ) = (n + 1 : ℝ) * m := by exact_mod_cast hi
   simp only [corRateTerm, hend]
   rw [hw, corRate_radius_nsmul, point_nsmul, map_smul_eq_mul, Real.norm_natCast, hi']
-  rw [show (n + 1 : ℝ) * ((m : ℝ) * μ.1 (point z.1) - a * ((m : ℝ) * corRadius k z.1)) =
-      (n + 1 : ℝ) * m * (μ.1 (point z.1) - a * corRadius k z.1) by ring, ← mul_assoc]
+  rw [show (n + 1 : ℝ) * ((m : ℝ) * μ.val (point z.val) - a * ((m : ℝ) * corRadius k z.val)) =
+      (n + 1 : ℝ) * m * (μ.val (point z.val) - a * corRadius k z.val) by ring, ← mul_assoc]
 
 private theorem corRate_measure_pow_le {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
@@ -66,27 +66,27 @@ private theorem corRateTerm_repeat {F : Measure ℝ≥0} [IsProbabilityMeasure F
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ)
     (n i m : ℕ) (hm : 0 < m) (hi : i + 1 = (n + 1) * m) :
     corRateTerm P μ k z a i ≤ corRateTerm P μ k z a n := by
-  let t := μ.1 (point z.1) - a * corRadius k z.1
-  let D : ℝ := (n + 1 : ℝ) * corRadius k z.1
+  let t := μ.val (point z.val) - a * corRadius k z.val
+  let D : ℝ := (n + 1 : ℝ) * corRadius k z.val
   have hi' : (i + 1 : ℝ) = (n + 1 : ℝ) * m := by exact_mod_cast hi
   have hm' : (m : ℝ) ≠ 0 := by exact_mod_cast hm.ne'
-  have hend : m • ((n + 1) • z.1) = (i + 1) • z.1 := by rw [smul_smul, hi, mul_comm]
+  have hend : m • ((n + 1) • z.val) = (i + 1) • z.val := by rw [smul_smul, hi, mul_comm]
   have hthreshold : (m : ℝ) * ((n + 1 : ℝ) * t) = (i + 1 : ℝ) * t := by rw [hi']; ring
   have h := ENNReal.log_monotone
-    (corRate_measure_pow_le P hP ((n + 1) • z.1) ((n + 1 : ℝ) * t) m)
+    (corRate_measure_pow_le P hP ((n + 1) • z.val) ((n + 1 : ℝ) * t) m)
   rw [hend, hthreshold, ENNReal.log_pow, EReal.mul_comm (m : EReal)] at h
-  have hcost : corFreeCost P z.1 t (i + 1) ≤
-      corFreeCost P z.1 t (n + 1) * (m : EReal) := by
+  have hcost : corFreeCost P z.val t (i + 1) ≤
+      corFreeCost P z.val t (n + 1) * (m : EReal) := by
     simpa only [corFreeCost, Nat.cast_add, Nat.cast_one, EReal.neg_mul] using
       EReal.neg_le_neg_iff.mpr h
   rw [corRateTerm_eq_freeCost, corRateTerm_eq_freeCost]
-  have hden : (((i + 1 : ℝ) * corRadius k z.1 : ℝ) : EReal) = (D : EReal) * (m : EReal) := by
+  have hden : (((i + 1 : ℝ) * corRadius k z.val : ℝ) : EReal) = (D : EReal) * (m : EReal) := by
     rw [← EReal.coe_natCast, ← EReal.coe_mul, EReal.coe_eq_coe_iff, hi']
     dsimp only [D]
     ring
-  have hden₀ : 0 ≤ (((i + 1 : ℝ) * corRadius k z.1 : ℝ) : EReal) :=
+  have hden₀ : 0 ≤ (((i + 1 : ℝ) * corRadius k z.val : ℝ) : EReal) :=
     EReal.coe_nonneg.mpr (by positivity)
-  change corFreeCost P z.1 t (i + 1) / _ ≤ corFreeCost P z.1 t (n + 1) / (D : EReal)
+  change corFreeCost P z.val t (i + 1) / _ ≤ corFreeCost P z.val t (n + 1) / (D : EReal)
   refine (EReal.div_le_div_right_of_nonneg hden₀ hcost).trans_eq ?_
   rw [hden, ← EReal.coe_natCast,
     EReal.mul_div_mul_cancel (EReal.coe_ne_bot _) (EReal.coe_ne_top _)
@@ -95,7 +95,7 @@ private theorem corRateTerm_repeat {F : Measure ℝ≥0} [IsProbabilityMeasure F
 theorem corRate_eq_of_nsmul (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0})
-    (m : ℕ+) (w : {w : Vertex 1 // w ≠ 0}) (hw : w.1 = m.val • z.1) (a : ℝ) :
+    (m : ℕ+) (w : {w : Vertex 1 // w ≠ 0}) (hw : w.val = m.val • z.val) (a : ℝ) :
     corRate P μ k w a = corRate P μ k z a := by
   have hex (n : ℕ) : ∃ i : ℕ, i + 1 = (n + 1) * m.val := by
     obtain ⟨i, hi⟩ := Nat.exists_eq_add_of_le'

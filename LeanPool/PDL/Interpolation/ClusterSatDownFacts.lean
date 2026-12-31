@@ -134,7 +134,8 @@ lemma models_iff_right {W : Type} {M : KripkeModel W} {w : W} {X : Sequent}
   simp only [vDash.SemImplies, Sequent.right_eq, Finset.mem_union]
   rcases O with _ | (o | o) <;>
     simp only [Olf.L, Sequent.toFinset, Finset.empty_union, Option.map_none, Option.toFinset_none,
-      Finset.union_empty, Olf.R, Finset.notMem_empty, or_false, Finset.singleton_ne_empty,
+      Finset.union_empty, Olf.R, Finset.notMem_empty, or_false,
+      (Finset.singleton_nonempty _).ne_empty,
       Option.map_some, Sum.elim_inr, negUnload, Option.toFinset_some, Finset.union_singleton,
       Finset.mem_insert, forall_eq_or_imp, evaluate, Finset.mem_singleton] at hO ⊢
   constructor

@@ -357,7 +357,7 @@ theorem parameter_packet_bound_eventually (J : ℕ) (hJ : 3 ≤ J) (X Cbase Csta
     Finset.sum_pos (fun i _ => exp_pos _) Finset.univ_nonempty
   calc
     _ = exp ((Q:ℝ)*log (sourceParameterAggregate J Cbase Cstar (scaleSequence J X) n)) := by
-      rw [exp_nat_mul, exp_log hP]
+      rw [exp_natCast_mul, exp_log hP]
     _ ≤ exp (θ*(scaleSequence J X n/((J+n:ℕ):ℝ)^2)) := exp_le_exp.mpr hb
     _ = _ := by
       unfold frequency

@@ -43,14 +43,14 @@ theorem BandOdometerTheorem : ∀ C : BandCircle,
   classical
   have tiling_data : LatticeTile T ∧
       ExactTileTiling (RegularTileFamily T (TilingLattice C)) := by
-    generalize coordinate : C.1.1 = c at hT
+    generalize coordinate : C.val.val = c at hT
     cases hT with
     | line w x hw =>
         exfalso
-        have hc := C.2
+        have hc := C.property
         simp_all []
     | unit z x anchor =>
-        have hc : C.1.1.1 = 1 := by
+        have hc : C.val.val.1 = 1 := by
           have := congrArg Prod.fst coordinate
           simpa using this
         let square : ProtoTile := ⟨{0}, 0⟩
@@ -94,7 +94,7 @@ theorem BandOdometerTheorem : ∀ C : BandCircle,
             · rfl
             · simp []
     | @decompose q hq S U hS hcells' hfoot' hcentroid' =>
-        have hqC : q 0 = C.1.1 := by simp [coordinate]
+        have hqC : q 0 = C.val.val := by simp [coordinate]
         have hparent : BandPrototile (q 0) T := by
           exact BandPrototile.decompose hq hS hcells' hfoot' hcentroid'
         obtain ⟨hlat, harea, hcomplements, hsym, hT3, hT4, hT5, hT6⟩ :=

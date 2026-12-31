@@ -321,16 +321,16 @@ theorem tensor_flux {m : ℕ}
 /-- The diagonal flux adjoint, `r + D → r`. -/
 theorem diagonal_flux (D : ℕ)
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {ψ : ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => E)}
     (hA : ∀ d, JMF t₀ t₁ (r + D) (AD d)) (hψ : JMF t₀ t₁ (r + D) ψ) :
     JMF t₀ t₁ r fun s => AVRegularity.diagonalFluxAdjoint D AD s (ψ s) := by
-  have hd : ∀ d : Finset.Icc 2 D, d.1 - 1 ≤ D := by
+  have hd : ∀ d : Finset.Icc 2 D, d.val - 1 ≤ D := by
     intro d
-    have h_le := (Finset.mem_Icc.mp d.2).2
+    have h_le := (Finset.mem_Icc.mp d.property).2
     omega
   have h : JMF t₀ t₁ r fun s x => ∑ d : Finset.Icc 2 D,
-      AVRegularity.wordAdjoint (d.1 - 1) (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (ψ s
+      AVRegularity.wordAdjoint (d.val - 1) (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (ψ s
         y)) x := by
     refine JMF.sum _ fun d _ => word_adjoint ?_
     exact tensor_flux ((hA d).mono (by have := hd d; omega)) (hψ.mono (by have := hd d; omega))
@@ -427,7 +427,7 @@ theorem jo_coarseFluxAdjoint_jointlyMeas {E : Type*} [NormedAddCommGroup E] [Nor
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {t₀ t₁ B : ℝ} (h : t₀ ≤ t₁) {b : ℝ → Vec 2 → Vec 2} {D p N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
     (hb : Measurable fun q : Set.Icc t₀ t₁ × Vec 2 => b q.1 q.2)
     (hbs : ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (⊤ : ℕ∞) (b t))
@@ -488,7 +488,7 @@ theorem jo_edgeFlux_jointlyMeas {ι : Type*} [Finite ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     {t₀ t₁ B : ℝ} (hw : t₀ ≤ t₁) {D H p N : ℕ}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} (v u : ι)
     (hCE : ∀ ρ ∈ Finset.Icc 1 H, ∀ d,
@@ -499,12 +499,12 @@ theorem jo_edgeFlux_jointlyMeas {ι : Type*} [Finite ι] {h : ι → Type*}
     {ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) :
     JointlyMeas t₀ t₁ (fun s => AVRegularity.covPolyP (covarianceMatrix Jm B t₀ s) p
         (fun x => ∑ ρ ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-          AVRegularity.wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint
+          AVRegularity.wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint
             (CE ρ v u d s y) (AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p ψ y)) x)) ∧
       ∀ s ∈ Set.Icc t₀ t₁, Continuous (fun x => AVRegularity.covPolyP
         (covarianceMatrix Jm B t₀ s) p
         (fun x => ∑ ρ ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-          AVRegularity.wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint
+          AVRegularity.wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint
             (CE ρ v u d s y) (AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p ψ y)) x) x) := by
   let _ := Fintype.ofFinite ι
   set Hc : ℝ → Matrix (Fin 2) (Fin 2) ℝ := covarianceMatrix Jm B t₀ with hHc
@@ -514,12 +514,12 @@ theorem jo_edgeFlux_jointlyMeas {ι : Type*} [Finite ι] {h : ι → Type*}
   have hQ : ∀ n, JMF t₀ t₁ n fun s => AVRegularity.covPolyQ (Hc s) p ψ :=
     fun n => JMF.cov_polyQ hH p (hψJ (n + 2 * p))
   have hE : JMF t₀ t₁ (2 * p) fun s x => ∑ ρ ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      AVRegularity.wordAdjoint (d.1 - 1) (fun y => ContinuousLinearMap.adjoint
+      AVRegularity.wordAdjoint (d.val - 1) (fun y => ContinuousLinearMap.adjoint
         (CE ρ v u d s y) (AVRegularity.covPolyQ (Hc s) p ψ y)) x := by
     refine JMF.sum _ fun ρ hρ => JMF.sum _ fun d _ => ?_
-    have hd : d.1 - 1 ≤ D := by have := (Finset.mem_Icc.mp d.2).2; omega
+    have hd : d.val - 1 ≤ D := by have := (Finset.mem_Icc.mp d.property).2; omega
     exact JMF.word_adjoint_adjoint ⟨hCE ρ hρ d, fun s hs =>
-      (hCEs ρ hρ d s hs).of_le (by exact_mod_cast (by omega : 2 * p + (d.1 - 1) ≤ N))⟩ (hQ _)
+      (hCEs ρ hρ d s hs).of_le (by exact_mod_cast (by omega : 2 * p + (d.val - 1) ≤ N))⟩ (hQ _)
   have hP := JMF.cov_polyP hH p (r := 0) (hE.mono (by omega))
   exact ⟨hP.1, fun s hs => (hP.2 s hs).continuous⟩
 

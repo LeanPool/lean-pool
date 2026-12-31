@@ -59,7 +59,7 @@ theorem dimH_image_le_of_local {X Y : Type*} [EMetricSpace X]
     dimH (f '' s) ≤ D := by
   choose! U hUo hxU hU using h
   obtain ⟨T, hT, hTU⟩ :=
-    TopologicalSpace.isOpen_iUnion_countable (fun x : s => U x) (fun x => hUo x x.2)
+    TopologicalSpace.isOpen_iUnion_countable (fun x : s => U x) (fun x => hUo x x.property)
   have hsub : f '' s ⊆ ⋃ x ∈ T, f '' (s ∩ U x) := by
     rintro _ ⟨y, hy, rfl⟩
     have : y ∈ ⋃ x : s, U x := Set.mem_iUnion.mpr ⟨⟨y, hy⟩, hxU y hy⟩
@@ -68,7 +68,7 @@ theorem dimH_image_le_of_local {X Y : Type*} [EMetricSpace X]
     exact Set.mem_iUnion₂.mpr ⟨x, hxT, y, ⟨hy, hyx⟩, rfl⟩
   calc dimH (f '' s) ≤ dimH (⋃ x ∈ T, f '' (s ∩ U x)) := dimH_mono hsub
     _ = ⨆ x ∈ T, dimH (f '' (s ∩ U x)) := dimH_bUnion hT _
-    _ ≤ D := iSup₂_le fun x _ => hU x x.2
+    _ ≤ D := iSup₂_le fun x _ => hU x x.property
 
 /-- Zero set of a polynomial within an affine slice `a + W` on which it does not vanish
 identically: `dimH + 1 ≤ dim W`, provided the zero set in the slice is nonempty. -/
@@ -81,11 +81,11 @@ theorem dimH_slice_zeroSet_add_one_le {V : Type*} [Fintype V] {P : MvPolynomial 
   let b := finBasis ℝ W
   let e : (Fin d → ℝ) → (V → ℝ) := fun x => a + ∑ j, x j • (b j : V → ℝ)
   set Q : MvPolynomial (Fin d) ℝ :=
-    bind₁ (fun i => C (a i) + ∑ j, C ((b j : V → ℝ) i) * X j) P
+    aeval (fun i => C (a i) + ∑ j, C ((b j : V → ℝ) i) * X j) P
   have hQe : ∀ x, eval x Q = eval (e x) P := by
     intro x
     change eval₂Hom (RingHom.id ℝ) x _ = eval₂Hom (RingHom.id ℝ) _ P
-    rw [eval₂Hom_bind₁]
+    rw [map_aeval, MvPolynomial.algebraMap_eq, eval₂Hom_comp_C]
     congr 2
     funext i
     simp [e, Finset.sum_apply, mul_comm]
@@ -122,7 +122,7 @@ theorem dimH_slice_zeroSet_add_one_le {V : Type*} [Fintype V] {P : MvPolynomial 
   obtain ⟨x, hx, -⟩ := hsub hu
   rcases Nat.eq_zero_or_pos d with hd | hd
   · exfalso
-    have : x = b.repr ⟨w0, hw0⟩ := funext fun j => absurd j.2 (by omega)
+    have : x = b.repr ⟨w0, hw0⟩ := funext fun j => absurd j.isLt (by omega)
     have h := hQe (b.repr ⟨w0, hw0⟩)
     rw [hrepr, ← this] at h
     exact hP (h.symm.trans hx)

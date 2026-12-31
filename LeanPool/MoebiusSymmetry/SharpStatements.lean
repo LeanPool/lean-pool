@@ -149,7 +149,8 @@ lemma sharp_coeff (n a b : ℕ) : (sharpPoly n).coeff (exponent a b) =
       2 * ((if n = a ∧ 0 = b then 1 else 0) + (if 0 = a ∧ n = b then 1 else 0)) +
       (if 0 = a ∧ 0 = b then 1 else 0) := by
   rw [sharp_eq]
-  simp only [M1.coeff_add', coeff_sub, coeff_C_mul, coeff_monomial, M1.exponent_inj]
+  simp only [M1.coeff_add', AddMonoidAlgebra.coeff_sub, sub_apply, coeff_C_mul, coeff_monomial,
+    M1.exponent_inj, eq_comm (a := a), eq_comm (a := b)]
 
 lemma sharp_support {n : ℕ} {s : CurveSymmetry.Exponent} (hs : s ∈ (sharpPoly n).support) :
     (s 0 = 0 ∨ s 0 = n) ∧ (s 1 = 0 ∨ s 1 = n) := by

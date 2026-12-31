@@ -213,7 +213,7 @@ theorem exists_bounded_filtered_section [Finite ι]
       rw [basisCoordinateProjection_basis]
       split_ifs
       · exact hentries a i
-      · simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+      · simpa only [map_zero, zero_apply] using rationalHeightLE_zero hH
     obtain ⟨T, hT, hTH⟩ := exists_bounded_linear_image_section b c (φ.comp P) hH hmasked
     have hck : c k ∈ G.layer (τ k) := by
       rw [hG]

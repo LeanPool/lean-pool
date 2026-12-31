@@ -1280,15 +1280,16 @@ theorem theorem_3_5_proof : Statement35.{u} := by
     · rw [List.getLast_map]
       exact hlast_match.1
     · intro i
-      have hi_lt : i.1 < A_dual.length := by
-        have := i.2
+      have hi_lt : i.val < A_dual.length := by
+        have := i.isLt
         simpa [A] using this
-      let i₀ : Fin A_dual.length := ⟨i.1, hi_lt⟩
+      let i₀ : Fin A_dual.length := ⟨i.val, hi_lt⟩
       have hget : A[i] = dualChainTerm G A_dual[i₀] := by simp [A, i₀]
-      have hlen_iff : (i.1 = 0 ∨ i.1 + 1 = A.length) ↔ (i₀.1 = 0 ∨ i₀.1 + 1 = A_dual.length) := by
+      have hlen_iff : (i.val = 0 ∨ i.val + 1 = A.length) ↔ (i₀.val = 0 ∨ i₀.val + 1 =
+          A_dual.length) := by
         simp [A, i₀]
       have hvalid_i₀ : A_dual[i₀].IsValid G_dual :=
-        hChain.valid _ (List.getElem_mem i₀.2)
+        hChain.valid _ (List.getElem_mem i₀.isLt)
       rw [hget, hlen_iff, dualChainTerm_isPeripheral_iff hC hDual hvalid_i₀]
       exact hChain.peripheral_iff i₀
   · have hlen_A : chainLength A = chainNonVertexLength A_dual :=

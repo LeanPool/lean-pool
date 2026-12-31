@@ -231,7 +231,7 @@ theorem vasicekShortRate_hasLaw_esscherTilt (hB : IsPreBrownianReal B μ)
   · field_simp
   · simp only [c, vasicekBondB]; field_simp; ring
   · ext
-    have hvσ : 0 ≤ vasicekSDEVariance σ κ T := vasicekSDEVariance_nonneg σ hκ T.2
+    have hvσ : 0 ≤ vasicekSDEVariance σ κ T := vasicekSDEVariance_nonneg σ hκ T.val_nonneg
     simp only [Real.coe_toNNReal _ hvσ, NNReal.coe_mk, mul_one]
     rw [mul_pow, hss]
     unfold vasicekSDEVariance

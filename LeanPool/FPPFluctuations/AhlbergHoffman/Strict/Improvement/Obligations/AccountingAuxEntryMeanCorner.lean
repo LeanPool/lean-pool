@@ -64,10 +64,10 @@ open Classical in
 /-- The `A`-copy index of the canonical crossing is carried by the re-indexing. -/
 theorem crossing_index_transfer {Λ : Type} (π : RoadPair P g n) (cA cB cA' cB' : RoadCopy Λ)
     (o o' : Plane) (x x' : World π.U Λ) (z : ℤ × ℤ) (kA kB mA mB : ℤ)
-    (hAv : ∀ j : ℤ, (copyWalk π cA x).1.1 (j + kA) = (copyWalk π cA' x').1.1 j + z)
-    (hAt : ∀ t : ℝ, (copyWalk π cA x).1.2 (t + kA) = (copyWalk π cA' x').1.2 t + mA)
-    (hBv : ∀ j : ℤ, (copyWalk π cB x).1.1 (j + kB) = (copyWalk π cB' x').1.1 j + z)
-    (hBt : ∀ t : ℝ, (copyWalk π cB x).1.2 (t + kB) = (copyWalk π cB' x').1.2 t + mB)
+    (hAv : ∀ j : ℤ, (copyWalk π cA x).val.1 (j + kA) = (copyWalk π cA' x').val.1 j + z)
+    (hAt : ∀ t : ℝ, (copyWalk π cA x).val.2 (t + kA) = (copyWalk π cA' x').val.2 t + mA)
+    (hBv : ∀ j : ℤ, (copyWalk π cB x).val.1 (j + kB) = (copyWalk π cB' x').val.1 j + z)
+    (hBt : ∀ t : ℝ, (copyWalk π cB x).val.2 (t + kB) = (copyWalk π cB' x').val.2 t + mB)
     (htA : copyParameterAt g n cA o = copyParameterAt g n cA' o' + mA)
     (htB : copyParameterAt g n cB o = copyParameterAt g n cB' o' + mB) :
     (crossingVertex π cA cB o x).map Prod.fst =

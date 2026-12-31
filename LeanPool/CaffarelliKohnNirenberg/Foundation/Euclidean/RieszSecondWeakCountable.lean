@@ -31,7 +31,7 @@ private lemma finite_bad_sum_memLp_two_countable
     (hF₂ : MemLp F (2 : ℝ≥0∞) volume)
     {ι : Type*} (s : Finset ι)
     (q : ι → {Q // Q ∈ D.cubes}) :
-    MemLp (fun x => ∑ k ∈ s, dyadicBadPart F (q k).1 x)
+    MemLp (fun x => ∑ k ∈ s, dyadicBadPart F (q k).val x)
       (2 : ℝ≥0∞) volume := by
   classical
   apply memLp_finsetSum
@@ -42,7 +42,7 @@ private lemma bad_partial_pointwise_limit
     {F : Vec3 → ℝ} {level : ℝ} (D : CZDecomposition F level)
     {e : ℕ ≃ {Q // Q ∈ D.cubes}} :
     ∀ᵐ x ∂volume, Tendsto
-      (fun n => ∑ k ∈ Finset.range n, dyadicBadPart F (e k).1 x)
+      (fun n => ∑ k ∈ Finset.range n, dyadicBadPart F (e k).val x)
         atTop (𝓝 (F x - dyadicGoodPart F D.cubes x)) := by
   have hdecomp := dyadic_good_bad_decomposition_ae D
   filter_upwards [hdecomp] with x hx
@@ -52,22 +52,22 @@ private lemma bad_partial_pointwise_limit
     let q : {Q // Q ∈ D.cubes} := ⟨Q, hQ⟩
     obtain ⟨k, hk⟩ := e.surjective q
     have hzero : ∀ r : {Q // Q ∈ D.cubes}, r ≠ q →
-        dyadicBadPart F r.1 x = 0 := by
+        dyadicBadPart F r.val x = 0 := by
       intro r hr
-      have hxr : x ∉ dyadicCubeSet r.1 := by
+      have hxr : x ∉ dyadicCubeSet r.val := by
         intro hxr
         exact (Set.disjoint_left.1
-          (D.cubes_pairwise_disjoint r.2 q.2
+          (D.cubes_pairwise_disjoint r.property q.property
             (Subtype.coe_ne_coe.mpr hr))) hxr hQx
       exact Set.indicator_of_notMem hxr _
     have hsum : ∑' r : {Q // Q ∈ D.cubes},
-        dyadicBadPart F r.1 x = dyadicBadPart F q.1 x := by
+        dyadicBadPart F r.val x = dyadicBadPart F q.val x := by
       rw [tsum_eq_single q]
       intro r hr
       exact hzero r hr
     have htail : ∀ᶠ n : ℕ in atTop,
-        (∑ k' ∈ Finset.range n, dyadicBadPart F (e k').1 x) =
-          dyadicBadPart F q.1 x := by
+        (∑ k' ∈ Finset.range n, dyadicBadPart F (e k').val x) =
+          dyadicBadPart F q.val x := by
       filter_upwards [eventually_ge_atTop (k + 1)] with n hn
       have hkn : k ∈ Finset.range n := Finset.mem_range.mpr (lt_of_lt_of_le
         (Nat.lt_succ_self k) hn)
@@ -82,9 +82,9 @@ private lemma bad_partial_pointwise_limit
         exact False.elim (hnot hkn)
     have hlimit :
         Tendsto (fun n => ∑ k ∈ Finset.range n,
-          dyadicBadPart F (e k).1 x) atTop (𝓝 (dyadicBadPart F q.1 x)) :=
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ => dyadicBadPart F q.1 x)
-        atTop (𝓝 (dyadicBadPart F q.1 x))).congr' (by
+          dyadicBadPart F (e k).val x) atTop (𝓝 (dyadicBadPart F q.val x)) :=
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ => dyadicBadPart F q.val x)
+        atTop (𝓝 (dyadicBadPart F q.val x))).congr' (by
           filter_upwards [htail] with n hn
           exact hn.symm)
     have hgood : dyadicGoodPart F D.cubes x = dyadicAverage F Q := by
@@ -95,21 +95,21 @@ private lemma bad_partial_pointwise_limit
           (D.cubes_pairwise_disjoint (Classical.choose_spec hmem').1
             hQ hne)) (Classical.choose_spec hmem').2 hQx
       rw [hchoose]
-    have hbad : dyadicBadPart F q.1 x = F x - dyadicAverage F Q := by
+    have hbad : dyadicBadPart F q.val x = F x - dyadicAverage F Q := by
       rw [dyadicBadPart, Set.indicator_of_mem hQx]
     have hdiff : F x - dyadicGoodPart F D.cubes x =
-        dyadicBadPart F q.1 x := by
+        dyadicBadPart F q.val x := by
       rw [hgood, hbad]
     rw [hdiff]
     exact hlimit
   · have hzero : ∀ r : {Q // Q ∈ D.cubes},
-        dyadicBadPart F r.1 x = 0 := by
+        dyadicBadPart F r.val x = 0 := by
       intro r
       apply Set.indicator_of_notMem
       intro hxr
-      exact hmem ⟨r.1, r.2, hxr⟩
+      exact hmem ⟨r.val, r.property, hxr⟩
     have hsum : ∀ n : ℕ, (∑ k ∈ Finset.range n,
-        dyadicBadPart F (e k).1 x) = 0 := by
+        dyadicBadPart F (e k).val x) = 0 := by
       intro n
       apply Finset.sum_eq_zero
       intro k hk
@@ -121,7 +121,7 @@ private lemma bad_partial_pointwise_limit
       ring
     rw [hFgood]
     rw [show (fun n => ∑ k ∈ Finset.range n,
-        dyadicBadPart F (e k).1 x) = fun _ => 0 by
+        dyadicBadPart F (e k).val x) = fun _ => 0 by
       funext n
       exact hsum n]
     exact tendsto_const_nhds
@@ -132,12 +132,12 @@ private lemma bad_partial_eLpNorm_tendsto_zero_countable
     {e : ℕ ≃ {Q // Q ∈ D.cubes}} :
     Tendsto (fun n => eLpNorm
       ((fun x => ∑ k ∈ Finset.range n,
-        dyadicBadPart F (e k).1 x) -
+        dyadicBadPart F (e k).val x) -
         (fun x => F x - dyadicGoodPart F D.cubes x))
       (2 : ℝ≥0∞) volume) atTop (𝓝 0) := by
   let H : Vec3 → ℝ := fun x => F x - dyadicGoodPart F D.cubes x
   let S : ℕ → Vec3 → ℝ := fun n x => ∑ k ∈ Finset.range n,
-    dyadicBadPart F (e k).1 x
+    dyadicBadPart F (e k).val x
   have hH : MemLp H (2 : ℝ≥0∞) volume := by
     simpa only [H] using dyadic_bad_sum_memLp_two D hF₂
   have hS : ∀ n, MemLp (S n) (2 : ℝ≥0∞) volume := by
@@ -163,25 +163,25 @@ private lemma bad_partial_eLpNorm_tendsto_zero_countable
       let q : {Q // Q ∈ D.cubes} := ⟨Q, hQ⟩
       obtain ⟨k, hk⟩ := e.surjective q
       have hzero : ∀ r : {Q // Q ∈ D.cubes}, r ≠ q →
-          dyadicBadPart F r.1 x = 0 := by
+          dyadicBadPart F r.val x = 0 := by
         intro r hr
-        have hxr : x ∉ dyadicCubeSet r.1 := by
+        have hxr : x ∉ dyadicCubeSet r.val := by
           intro hxr
           exact (Set.disjoint_left.1
-            (D.cubes_pairwise_disjoint r.2 q.2
+            (D.cubes_pairwise_disjoint r.property q.property
               (Subtype.coe_ne_coe.mpr hr))) hxr hQx
         exact Set.indicator_of_notMem hxr _
       have hsum : ∑' r : {Q // Q ∈ D.cubes},
-          dyadicBadPart F r.1 x = dyadicBadPart F q.1 x := by
+          dyadicBadPart F r.val x = dyadicBadPart F q.val x := by
         rw [tsum_eq_single q]
         intro r hr
         exact hzero r hr
-      have hHq : H x = dyadicBadPart F q.1 x := by
+      have hHq : H x = dyadicBadPart F q.val x := by
         dsimp [H]
         rw [hx, hsum]
         ring
       by_cases hkn : k ∈ Finset.range n
-      · have hSkn : S n x = dyadicBadPart F q.1 x := by
+      · have hSkn : S n x = dyadicBadPart F q.val x := by
           dsimp [S]
           rw [Finset.sum_eq_single k]
           · rw [hk]
@@ -218,20 +218,20 @@ private lemma bad_partial_eLpNorm_tendsto_zero_countable
         intro k hk
         apply Set.indicator_of_notMem
         intro hQx
-        exact hmem ⟨(e k).1, (e k).2, hQx⟩
+        exact hmem ⟨(e k).val, (e k).property, hQx⟩
       have hHx : H x = 0 := by
         dsimp [H]
         rw [hx]
         have hz : ∀ r : {Q // Q ∈ D.cubes},
-            dyadicBadPart F r.1 x = 0 := by
+            dyadicBadPart F r.val x = 0 := by
           intro r
           apply Set.indicator_of_notMem
           intro hQx
-          exact hmem ⟨r.1, r.2, hQx⟩
+          exact hmem ⟨r.val, r.property, hQx⟩
         have htsum : ∑' r : {Q // Q ∈ D.cubes},
-            dyadicBadPart F r.1 x = 0 := by
+            dyadicBadPart F r.val x = 0 := by
           have hz' : (fun r : {Q // Q ∈ D.cubes} =>
-              dyadicBadPart F r.1 x) = fun _ => 0 := by
+              dyadicBadPart F r.val x) = fun _ => 0 := by
             funext r
             exact hz r
           rw [hz']
@@ -317,11 +317,11 @@ private lemma operator_finset_bad_sum_ae_countable
     (q : ι → {Q // Q ∈ D.cubes}) :
     rieszSecondL2MeasurableOperator hL2
         (MemLp.toLp
-          (fun x => ∑ k ∈ s, dyadicBadPart F (q k).1 x)
+          (fun x => ∑ k ∈ s, dyadicBadPart F (q k).val x)
           (finite_bad_sum_memLp_two_countable D hF₂ s q)) =ᵐ[volume]
       (fun x => ∑ k ∈ s,
         rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F (q k).1)
+          (MemLp.toLp (dyadicBadPart F (q k).val)
             (dyadic_bad_part_memLp_two D hF₂ (q k))) x) := by
   classical
   induction s using Finset.induction_on with
@@ -331,7 +331,7 @@ private lemma operator_finset_bad_sum_ae_countable
       have hsmul := rieszSecondL2MeasurableOperator_smul_ae hL2 (0 : ℝ)
         (MemLp.toLp (0 : Vec3 → ℝ) hzero)
       have htoLp : (MemLp.toLp
-          (fun x => ∑ k ∈ (∅ : Finset ι), dyadicBadPart F (q k).1 x)
+          (fun x => ∑ k ∈ (∅ : Finset ι), dyadicBadPart F (q k).val x)
           (finite_bad_sum_memLp_two_countable D hF₂ ∅ q) : rieszSecondL2) =
           MemLp.toLp (0 : Vec3 → ℝ) hzero := by
         apply MemLp.toLp_congr
@@ -343,8 +343,8 @@ private lemma operator_finset_bad_sum_ae_countable
       · funext x
         simp
   | @insert a s ha ih =>
-      let u : Vec3 → ℝ := fun x => ∑ k ∈ s, dyadicBadPart F (q k).1 x
-      let v : Vec3 → ℝ := dyadicBadPart F (q a).1
+      let u : Vec3 → ℝ := fun x => ∑ k ∈ s, dyadicBadPart F (q k).val x
+      let v : Vec3 → ℝ := dyadicBadPart F (q a).val
       have hu : MemLp u (2 : ℝ≥0∞) volume := by
         simpa only [u] using finite_bad_sum_memLp_two_countable D hF₂ s q
       have hv : MemLp v (2 : ℝ≥0∞) volume :=
@@ -355,18 +355,18 @@ private lemma operator_finset_bad_sum_ae_countable
       have hadd := rieszSecondL2MeasurableOperator_add_ae hL2
         (hu.toLp u) (hv.toLp v)
       have hsumEq : (fun x => ∑ k ∈ insert a s,
-          dyadicBadPart F (q k).1 x) = u + v := by
+          dyadicBadPart F (q k).val x) = u + v := by
         funext x
         simp [Finset.sum_insert, ha, u, v, Pi.add_apply]
         ring
       have hmemInsert := finite_bad_sum_memLp_two_countable D hF₂
         (insert a s) q
       have htoLp' : (hmemInsert.toLp
-          (fun x => ∑ k ∈ insert a s, dyadicBadPart F (q k).1 x) : rieszSecondL2) =
+          (fun x => ∑ k ∈ insert a s, dyadicBadPart F (q k).val x) : rieszSecondL2) =
           hu.toLp u + hv.toLp v := by
         calc
           hmemInsert.toLp
-              (fun x => ∑ k ∈ insert a s, dyadicBadPart F (q k).1 x) =
+              (fun x => ∑ k ∈ insert a s, dyadicBadPart F (q k).val x) =
               huv.toLp (u + v) := by
                 apply MemLp.toLp_congr hmemInsert huv
                 filter_upwards [] with x
@@ -374,7 +374,7 @@ private lemma operator_finset_bad_sum_ae_countable
           _ = hu.toLp u + hv.toLp v := MemLp.toLp_add hu hv
       rw [htoLp']
       have huEq : hu.toLp u =
-          MemLp.toLp (fun x => ∑ k ∈ s, dyadicBadPart F (q k).1 x)
+          MemLp.toLp (fun x => ∑ k ∈ s, dyadicBadPart F (q k).val x)
             (finite_bad_sum_memLp_two_countable D hF₂ s q) := by
         apply MemLp.toLp_congr
         filter_upwards [] with x
@@ -382,7 +382,7 @@ private lemma operator_finset_bad_sum_ae_countable
       have hxi' : rieszSecondL2MeasurableOperator hL2 (hu.toLp u) =ᵐ[volume]
           (fun x => ∑ k ∈ s,
             rieszSecondL2MeasurableOperator hL2
-              (MemLp.toLp (dyadicBadPart F (q k).1)
+              (MemLp.toLp (dyadicBadPart F (q k).val)
                 (dyadic_bad_part_memLp_two D hF₂ (q k))) x) := by
         rw [huEq]
         exact ih
@@ -426,17 +426,17 @@ private lemma rieszSecond_countable_bad_additivity_infinite_hsumstar_1 :
   intro i j hL2 F level D hF₂ C_H hbridge b Tbad
   calc
     (∑' Q : {Q // Q ∈ D.cubes},
-        ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+        ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
           ENNReal.ofReal |Tbad Q x|) ≤
         ∑' Q : {Q // Q ∈ D.cubes}, C_H *
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x| := by
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x| := by
       apply tsum_le_tsum
       intro Q
       exact hbridge Q
     _ = C_H * (∑' Q : {Q // Q ∈ D.cubes},
-        ∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 x|) := by
+        ∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val x|) := by
       rw [ENNReal.tsum_mul_left]
     _ ≤ C_H * (2 * dyadicL1Norm F) := by
       gcongr
@@ -553,33 +553,33 @@ theorem rieszSecond_countable_bad_additivity_infinite
     (hF : Integrable F volume) (hF₂ : MemLp F (2 : ℝ≥0∞) volume)
     {C_H : ℝ≥0∞} (hC_H : C_H ≠ ∞)
     (hbridge : ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |(rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x)|) ≤
-        C_H * ∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 x|) :
+        C_H * ∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val x|) :
     (∀ᵐ x ∂(volume.restrict
-      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       (rieszSecondL2MeasurableOperator hL2 (MemLp.toLp F hF₂) x -
         rieszSecondL2MeasurableOperator hL2
           (MemLp.toLp (dyadicGoodPart F D.cubes)
             (dyadic_good_part_memLp_two D hF₂)) x) =
         ∑' Q : {Q // Q ∈ D.cubes},
           rieszSecondL2MeasurableOperator hL2
-            (MemLp.toLp (dyadicBadPart F Q.1)
+            (MemLp.toLp (dyadicBadPart F Q.val)
               (dyadic_bad_part_memLp_two D hF₂ Q)) x) ∧
     (∀ᵐ x ∂(volume.restrict
-      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       Summable (fun Q : {Q // Q ∈ D.cubes} =>
         |rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x|)) := by
   classical
-  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1
+  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val
   let H : Vec3 → ℝ := fun x => F x - dyadicGoodPart F D.cubes x
   let b : {Q // Q ∈ D.cubes} → Vec3 → ℝ := fun Q =>
-    dyadicBadPart F Q.1
+    dyadicBadPart F Q.val
   let Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ := fun Q =>
     rieszSecondL2MeasurableOperator hL2
       (MemLp.toLp (b Q) (dyadic_bad_part_memLp_two D hF₂ Q))
@@ -587,7 +587,7 @@ theorem rieszSecond_countable_bad_additivity_infinite
     dsimp [U]
     apply MeasurableSet.iUnion
     intro Q
-    exact measurableSet_rieszSecondCubeStar_countable Q.1
+    exact measurableSet_rieszSecondCubeStar_countable Q.val
   have hnormtop : dyadicL1Norm F < ∞ := by
     dsimp [dyadicL1Norm]
     have hne := (lintegral_ofReal_ne_top_iff_integrable
@@ -605,11 +605,11 @@ theorem rieszSecond_countable_bad_additivity_infinite
       (∑' Q : {Q // Q ∈ D.cubes},
           ∫⁻ x in Uᶜ, ENNReal.ofReal |Tbad Q x|) ≤
           ∑' Q : {Q // Q ∈ D.cubes},
-            ∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+            ∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
               ENNReal.ofReal |Tbad Q x| := by
         apply tsum_le_tsum
         intro Q
-        have hsub : Uᶜ ⊆ (rieszSecondCubeStar Q.1)ᶜ := by
+        have hsub : Uᶜ ⊆ (rieszSecondCubeStar Q.val)ᶜ := by
           intro x hx hxQ
           exact hx (mem_iUnion.2 ⟨Q, hxQ⟩)
         exact lintegral_mono_set hsub
@@ -744,27 +744,27 @@ theorem rieszSecond_countable_bad_additivity
     (hF : Integrable F volume) (hF₂ : MemLp F (2 : ℝ≥0∞) volume)
     {C_H : ℝ≥0∞} (hC_H : C_H ≠ ∞)
     (hbridge : ∀ Q : {Q // Q ∈ D.cubes},
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |(rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x)|) ≤
-        C_H * ∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 x|) :
+        C_H * ∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val x|) :
     (∀ᵐ x ∂(volume.restrict
-      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       (rieszSecondL2MeasurableOperator hL2 (MemLp.toLp F hF₂) x -
         rieszSecondL2MeasurableOperator hL2
           (MemLp.toLp (dyadicGoodPart F D.cubes)
             (dyadic_good_part_memLp_two D hF₂)) x) =
         ∑' Q : {Q // Q ∈ D.cubes},
           rieszSecondL2MeasurableOperator hL2
-            (MemLp.toLp (dyadicBadPart F Q.1)
+            (MemLp.toLp (dyadicBadPart F Q.val)
               (dyadic_bad_part_memLp_two D hF₂ Q)) x) ∧
     (∀ᵐ x ∂(volume.restrict
-      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+      (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
       Summable (fun Q : {Q // Q ∈ D.cubes} =>
         |rieszSecondL2MeasurableOperator hL2
-          (MemLp.toLp (dyadicBadPart F Q.1)
+          (MemLp.toLp (dyadicBadPart F Q.val)
             (dyadic_bad_part_memLp_two D hF₂ Q)) x|)) := by
   classical
   by_cases hInf : Infinite {Q // Q ∈ D.cubes}
@@ -773,9 +773,9 @@ theorem rieszSecond_countable_bad_additivity
   · have hFin : Finite {Q // Q ∈ D.cubes} := not_infinite_iff_finite.mp hInf
     have : Finite {Q // Q ∈ D.cubes} := hFin
     have : Fintype {Q // Q ∈ D.cubes} := Fintype.ofFinite _
-    let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1
+    let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val
     let b : {Q // Q ∈ D.cubes} → Vec3 → ℝ := fun Q =>
-      dyadicBadPart F Q.1
+      dyadicBadPart F Q.val
     let Tb : {Q // Q ∈ D.cubes} → Vec3 → ℝ := fun Q =>
       rieszSecondL2MeasurableOperator hL2
         (MemLp.toLp (b Q) (dyadic_bad_part_memLp_two D hF₂ Q))

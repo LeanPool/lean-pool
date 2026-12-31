@@ -86,7 +86,7 @@ theorem localizedTailMaximal_activeHighCollection
   unfold localizedTailMaximal
   apply iSup_congr
   intro ell
-  rw [localizedTailAction_activeHighCollection ell₀ scale S f ell.2]
+  rw [localizedTailAction_activeHighCollection ell₀ scale S f ell.property]
 
 /-- Exact dyadic length labels convert active-family membership into the
 paper's lower scale inequality. -/
@@ -137,7 +137,7 @@ def offsetTailMaximal
     (S : Finset RealInterval) (scale : RealInterval → ℤ) (f : ℝ → ℂ)
     (ell₀ s : ℤ) (x : ℝ) : ℝ≥0∞ :=
   ⨆ ell : {ell : ℤ // ell₀ ≤ ell},
-    ‖offsetLocalizedAction S scale f ell.1 s x‖ₑ
+    ‖offsetLocalizedAction S scale f ell.val s x‖ₑ
 
 /-- The fixed-offset action with two distinct collections. `S` is the
 ambient selected family which defines the smallest-region partition, while
@@ -157,7 +157,7 @@ def offsetTailMaximalOn
     (S A : Finset RealInterval) (scale : RealInterval → ℤ) (f : ℝ → ℂ)
     (ell₀ s : ℤ) (x : ℝ) : ℝ≥0∞ :=
   ⨆ ell : {ell : ℤ // ell₀ ≤ ell},
-    ‖offsetLocalizedActionOn S A scale f ell.1 s x‖ₑ
+    ‖offsetLocalizedActionOn S A scale f ell.val s x‖ₑ
 
 /-- If every ambient selected scale is nonnegative, then an output interval
 whose scale lies below `s - 2` has no input at offset `s`. Such intervals
@@ -234,7 +234,7 @@ theorem offsetTailMaximalOn_relevantOffsetOutputs
   unfold offsetTailMaximalOn
   apply iSup_congr
   intro ell
-  rw [offsetLocalizedActionOn_relevantOffsetOutputs hscaleNonneg f ell.1 s]
+  rw [offsetLocalizedActionOn_relevantOffsetOutputs hscaleNonneg f ell.val s]
 
 /-- The genuine ambient/subcollection offset tail is measurable for every
 measurable input. -/
@@ -256,7 +256,7 @@ theorem measurable_offsetTailMaximalOn
     apply Finset.measurable_fun_sum
     intro I hI
     exact measurable_localizedPiece (scale I) I (hinput I)
-  exact Measurable.iSup fun ell ↦ (haction ell.1).eNorm
+  exact Measurable.iSup fun ell ↦ (haction ell.val).eNorm
 
 @[simp] theorem offsetLocalizedActionOn_self
     (S : Finset RealInterval) (scale : RealInterval → ℤ) (f : ℝ → ℂ)
@@ -630,12 +630,12 @@ theorem localizedTailMaximal_le_sum_offsetTailMaximal
   apply iSup_le
   intro ell
   rw [localizedTailAction_eq_sum_nonnegativeOffsetLocalizedAction
-    scale f ell.1 hlam hscale x]
+    scale f ell.val hlam hscale x]
   apply (eNorm_sum_le _ _).trans
   apply Finset.sum_le_sum
   intro s hs
   exact le_iSup (fun q : {q : ℤ // ell₀ ≤ q} ↦
-    ‖offsetLocalizedAction S scale f q.1 s x‖ₑ) ell
+    ‖offsetLocalizedAction S scale f q.val s x‖ₑ) ell
 
 
 end

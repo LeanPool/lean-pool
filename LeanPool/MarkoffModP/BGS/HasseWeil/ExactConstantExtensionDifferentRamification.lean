@@ -118,17 +118,23 @@ theorem ramificationIdx_eq_of_heightOneSpectrum_algEquiv
     dsimp only [q']
     rw [heightOneSpectrumEquivOfAlgEquiv_asIdeal]
     exact (Ideal.map_comap_of_equiv e.toRingEquiv).symm
-  calc
-    q'.asIdeal.ramificationIdx R =
-        p.asIdeal.ramificationIdx' q'.asIdeal :=
-      (Ideal.ramificationIdx'_eq_ramificationIdx
-        p.asIdeal q'.asIdeal p.ne_bot).symm
-    _ = p.asIdeal.ramificationIdx' q.asIdeal := by
-      rw [hIdeal]
-      exact Ideal.ramificationIdx'_map_eq p.asIdeal q.asIdeal e
-    _ = q.asIdeal.ramificationIdx R :=
-      Ideal.ramificationIdx'_eq_ramificationIdx
-        p.asIdeal q.asIdeal p.ne_bot
+  have hBase : p.asIdeal.map (algebraMap R B) =
+      (p.asIdeal.map (algebraMap R A)).map e.toRingHom := by
+    rw [Ideal.map_map]
+    congr 1
+    ext r
+    exact (e.commutes r).symm
+  have hMap (I J : Ideal A) : I.map e.toRingHom ≤ J.map e.toRingHom ↔ I ≤ J :=
+    e.toRingEquiv.idealComapOrderIso.symm.le_iff_le
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity p.asIdeal q'.asIdeal
+      (Ideal.map_ne_bot_of_ne_bot p.ne_bot),
+    Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity p.asIdeal q.asIdeal
+      (Ideal.map_ne_bot_of_ne_bot p.ne_bot)]
+  apply multiplicity_eq_of_emultiplicity_eq
+  rw [emultiplicity_eq_emultiplicity_iff]
+  intro n
+  rw [Ideal.dvd_iff_le, Ideal.dvd_iff_le, hIdeal, hBase, ← Ideal.map_pow]
+  exact hMap _ _
 
 /-- A prime in the explicit `S[X]`-normalization is unramified over its
 contracted prime in the original `C[X]`-normalization.  The proof transports
@@ -239,8 +245,7 @@ theorem exactConstantExtensionPresentedFinitePlace_ramificationIdx_eq_one
   let eBase := exactConstantExtensionFiniteClosureBaseChangeAlgEquiv C S N hExact
   let eRing : B ≃+* CC := eS.toRingEquiv.trans eBase.toRingEquiv.symm
   let e : B ≃ₐ[R2] CC :=
-    { eRing with
-      commutes' := fun x => by
+    AlgEquiv.ofCommutes eRing fun x => by
         apply Subtype.ext
         have heBaseCoe (y : CC) :
             ((eBase y : CS) : E) = y := by
@@ -269,7 +274,7 @@ theorem exactConstantExtensionPresentedFinitePlace_ramificationIdx_eq_one
                 (1 ⊗ₜ[C] x) : B) : E) =
                 algebraMap N E (x : N)
             exact finiteFieldConstantExtensionIntegralClosureRingEquiv_tmul
-              C S N 1 x }
+              C S N 1 x
   have hTargetInjective : Function.Injective (algebraMap R2 CC) := by
     intro x y hxy
     apply Subtype.ext
@@ -333,7 +338,7 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
     letI : Algebra R2 B :=
       exactConstantExtensionInfinityNormalizationAlgebra C S N hExact
     (exactConstantExtensionUpstairsInfinityPlace
-      C S N hExact q.1 q.2).1.ramificationIdx R2 = 1 := by
+      C S N hExact q.val q.property).val.ramificationIdx R2 = 1 := by
   intro E R2 B
   let A := RatFuncInfinityIntegers C
   let R1 := RatFuncInfinityIntegers S
@@ -397,10 +402,10 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
   let : IsScalarTower A R1 E :=
     IsScalarTower.of_algebraMap_eq' (by
       ext z
-      change algebraMap (RatFunc C) E z.1 =
-        algebraMap (RatFunc S) E (ratFuncCoefficientAlgHom C S z.1)
+      change algebraMap (RatFunc C) E z.val =
+        algebraMap (RatFunc S) E (ratFuncCoefficientAlgHom C S z.val)
       exact DFunLike.congr_fun
-        (rationalBase_algebraMap_eq C S N hExact) z.1)
+        (rationalBase_algebraMap_eq C S N hExact) z.val)
   let : IsDedekindDomain R2 :=
     integralClosure.isDedekindDomain A (RatFunc C) N
   let : IsDedekindDomain B :=
@@ -436,8 +441,7 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
   let eRing : CC ≃+* B :=
     integralClosureRingEquivOfIntegralTower A R1 E
   let e : CC ≃ₐ[R2] B :=
-    { eRing with
-      commutes' := fun x => by
+    AlgEquiv.ofCommutes eRing fun x => by
         apply Subtype.ext
         calc
           ((eRing ((algebraMap R2 CC) x) : B) : E) =
@@ -446,7 +450,7 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
           _ = algebraMap N E (x : N) := rfl
           _ = ((algebraMap R2 B) x : B) :=
             (exactConstantExtensionInfinityNormalizationAlgebra_coe
-              C S N hExact x).symm }
+              C S N hExact x).symm
   have hTargetInjective : Function.Injective (algebraMap R2 CC) :=
     normalizationAlgebraMap_injective_of_commutes Subtype.val Subtype.val
       Subtype.val_injective (fun _ => rfl)
@@ -455,9 +459,9 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
   let : Module.IsTorsionFree R2 B :=
     Function.Injective.moduleIsTorsionFree e.symm e.symm.injective
       (fun r x => e.symm.toLinearMap.map_smul' r x)
-  let w := exactConstantExtensionUpstairsInfinityPlace C S N hExact q.1 q.2
-  let QI : Ideal CC := Ideal.comap eRing.toRingHom w.1
-  have hQIPrime : QI.IsPrime := Ideal.comap_isPrime (f := eRing.toRingHom) (K := w.1)
+  let w := exactConstantExtensionUpstairsInfinityPlace C S N hExact q.val q.property
+  let QI : Ideal CC := Ideal.comap eRing.toRingHom w.val
+  have hQIPrime : QI.IsPrime := Ideal.comap_isPrime (f := eRing.toRingHom) (K := w.val)
   have heMap : eRing.toRingHom.comp (algebraMap A CC) =
       (algebraMap R1 B).comp (ratFuncInfinityIntegersRingHom C S) := by
     apply RingHom.ext
@@ -467,17 +471,17 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
       ((eRing (algebraMap A CC x) : B) : E) =
           ((algebraMap A CC x : CC) : E) :=
         integralClosureRingEquivOfIntegralTower_coe A R1 E _
-      _ = algebraMap (RatFunc C) E x.1 := rfl
+      _ = algebraMap (RatFunc C) E x.val := rfl
       _ = algebraMap (RatFunc S) E
-            (ratFuncCoefficientAlgHom C S x.1) :=
+            (ratFuncCoefficientAlgHom C S x.val) :=
         DFunLike.congr_fun
-          (rationalBase_algebraMap_eq C S N hExact) x.1
+          (rationalBase_algebraMap_eq C S N hExact) x.val
       _ = ((algebraMap R1 B
             (ratFuncInfinityIntegersRingHom C S x) : B) : E) := rfl
   have hQIOver : QI.LiesOver (ratFuncInfinityPlace C).asIdeal :=
     liesOver_comap_of_commuting_ringHoms eRing.toRingHom
       (ratFuncInfinityIntegersRingHom C S) heMap
-      (ratFuncInfinityPlace C).asIdeal (ratFuncInfinityPlace S).asIdeal w.1
+      (ratFuncInfinityPlace C).asIdeal (ratFuncInfinityPlace S).asIdeal w.val
       (ratFuncInfinityIntegersRingHom_comap_infinityPlace C S)
   let Q : FiniteExtensionInfinityPlace C E :=
     ⟨QI, hQIPrime, hQIOver⟩
@@ -492,24 +496,24 @@ theorem exactConstantExtensionPresentedInfinityPlace_ramificationIdx_eq_one
   let pH := primeOverHeightOne (ratFuncInfinityPlace C) P
   let : qH.asIdeal.LiesOver pH.asIdeal := ⟨by
     dsimp only [qH, pH, primeOverHeightOne]
-    change P.1 = Q.1.comap (algebraMap R2 CC)
+    change P.val = Q.val.comap (algebraMap R2 CC)
     exact infinityPlaceUnder_asIdeal C N E Q⟩
   let : (heightOneSpectrumEquivOfAlgEquiv e qH).asIdeal.LiesOver
       pH.asIdeal := ⟨by
     rw [hCompat]
     dsimp only [wH, pH, primeOverHeightOne]
-    change P.1 = w.1.comap (algebraMap R2 B)
-    rw [show P.1 = Q.1.comap (algebraMap R2 CC) by
+    change P.val = w.val.comap (algebraMap R2 B)
+    rw [show P.val = Q.val.comap (algebraMap R2 CC) by
       exact infinityPlaceUnder_asIdeal C N E Q]
     ext x
-    change eRing (algebraMap R2 CC x) ∈ w.1 ↔
-      algebraMap R2 B x ∈ w.1
+    change eRing (algebraMap R2 CC x) ∈ w.val ↔
+      algebraMap R2 B x ∈ w.val
     have he := e.commutes x
     change eRing (algebraMap R2 CC x) = algebraMap R2 B x at he
     rw [he]⟩
-  change w.1.ramificationIdx R2 = 1
+  change w.val.ramificationIdx R2 = 1
   calc
-    w.1.ramificationIdx R2 =
+    w.val.ramificationIdx R2 =
         (heightOneSpectrumEquivOfAlgEquiv e qH).asIdeal.ramificationIdx R2 := by
       rw [hCompat]
       rfl

@@ -295,7 +295,7 @@ theorem hom_ext_chart {f g : T ⟶ PSpace ι}
   intro j
   change f.appLE _ _ _ (chartEquiv i (X j)) = g.appLE _ _ _ (chartEquiv i (X j))
   rw [chartEquiv_X]
-  exact h _ j.2
+  exact h _ j.property
 
 theorem exists_hom_chart (v : Idx → Γ(T, ⊤)) :
     ∃ f : T ⟶ PSpace ι, ∃ hf : ⊤ ≤ f ⁻¹ᵁ chart i,
@@ -390,7 +390,7 @@ private lemma relChartMap_iso : IsIso (relChartMap S i) := by
   · intro f g h
     change f ≫ relChartMap S i = g ≫ relChartMap S i at h
     have hm (a : Z ⟶ U) : ⊤ ≤ (a ≫ (U).ι) ⁻¹ᵁ U :=
-      fun x _ ↦ (a x).2
+      fun x _ ↦ (a x).property
     rw [← cancel_mono (U).ι]
     apply hom_ext_relChart i (hm f) (hm g)
     · rw [Category.assoc, Category.assoc, ← relChartMap_over, ← Category.assoc,
@@ -442,7 +442,7 @@ theorem ofAffine_fst : ofAffine S i ≫ prod.fst = p := by
   exact (Scheme.Hom.opensRange_comp_of_isIso _ _).trans (U).opensRange_ι
 
 theorem preimage_ofAffine : ofAffine S i ⁻¹ᵁ U = ⊤ :=
-  top_le_iff.mp fun x _ ↦ ((relChartIso S i).inv x).2
+  top_le_iff.mp fun x _ ↦ ((relChartIso S i).inv x).property
 
 theorem ofAffine_ratio (j : Idx) :
     (ofAffine S i).appLE _ ⊤ (preimage_ofAffine S i).ge (relRatio S i j) =

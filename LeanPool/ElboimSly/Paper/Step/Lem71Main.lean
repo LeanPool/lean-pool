@@ -75,7 +75,7 @@ theorem stepLem71_of_es61 (hd5 : 5 ≤ d) {c6 : ℝ} (hc6 : 0 < c6) {β6 : ℕ �
     simp [stepPartial, Finset.sum_range_succ]
   rw [hsum2] at hsT
   have hs0Tn : s 0 ≤ Tn := by
-    have : ((s 0 : ℝ≥0) : ℝ) ≤ Tn := by rw [hTn]; push_cast at hsT; linarith [(s 1).2]
+    have : ((s 0 : ℝ≥0) : ℝ) ≤ Tn := by rw [hTn]; push_cast at hsT; linarith [(s 1).val_nonneg]
     exact_mod_cast this
   have hsTn : s 0 + s 1 ≤ Tn := by
     have : (((s 0 + s 1 : ℝ≥0)) : ℝ) ≤ Tn := by rw [hTn]; exact hsT

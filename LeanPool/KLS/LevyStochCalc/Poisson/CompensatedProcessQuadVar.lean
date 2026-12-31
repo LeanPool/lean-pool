@@ -103,6 +103,7 @@ include h_meas h_sq_int_global in
 /-- The integrand is square-integrable for the horizon measure. -/
 lemma memLp_phi_horizon {t : ℝ} (ht : 0 < t) :
     MemLp (fun p : Ω × ℝ × E => φ p.1 p.2.1 p.2.2) 2 (horizonMeasure ν P t) := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
   refine (ENNReal.rpow_lt_top_iff_of_pos (by norm_num : (0 : ℝ) < 2)).1 ?_
   rw [LevyStochCalc.Brownian.Ito.eLpNorm_sq_eq_lintegral_nnnorm_sq _ h_meas.aestronglyMeasurable,
     lintegral_horizonMeasure t (fun ω s e => (‖φ ω s e‖₊ : ℝ≥0∞) ^ 2)
@@ -182,6 +183,7 @@ include hℱ in
 /-- The stage integrands are square-integrable for the horizon measure. -/
 lemma memLp_stageEval (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     MemLp (stageEval N ℱ φ h_meas h_progMeas h_sq_int_global n) 2 (horizonMeasure ν P t) := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
   refine (ENNReal.rpow_lt_top_iff_of_pos (by norm_num : (0 : ℝ) < 2)).1 ?_
   rw [LevyStochCalc.Brownian.Ito.eLpNorm_sq_eq_lintegral_nnnorm_sq _
     (measurable_stageEval N ℱ φ h_meas h_progMeas h_sq_int_global n).aestronglyMeasurable]

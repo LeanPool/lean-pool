@@ -94,28 +94,28 @@ def hm (h : H) : ℝ := ∑ g ∈ univ.filter (fun g => d.hist g = h), d.μ g
 
 open Classical in
 /-- The σ given by `d.μ f.1 / d.hm h`. -/
-def σ (h : H) (f : d.Om h) : ℝ := d.μ f.1 / d.hm h
+def σ (h : H) (f : d.Om h) : ℝ := d.μ f.val / d.hm h
 
 open Classical in
 /-- The pf given by `d.P f.1`. -/
-def Pf (h : H) (f : d.Om h) : Fin N := d.P f.1
+def Pf (h : H) (f : d.Om h) : Fin N := d.P f.val
 open Classical in
 /-- The xf given by `d.x f.1`. -/
-def xf (h : H) (f : d.Om h) : ℝ := d.x f.1
+def xf (h : H) (f : d.Om h) : ℝ := d.x f.val
 open Classical in
 /-- The yf given by `d.y f.1`. -/
-def yf (h : H) (f : d.Om h) : ℝ := d.y f.1
+def yf (h : H) (f : d.Om h) : ℝ := d.y f.val
 open Classical in
 /-- The sf given by `d.S f.1`. -/
-def Sf (h : H) (f : d.Om h) : ℝ := d.S f.1
+def Sf (h : H) (f : d.Om h) : ℝ := d.S f.val
 open Classical in
 /-- The nf given by `d.n f.1`. -/
-def nf (h : H) (f : d.Om h) : ℕ := d.n f.1
+def nf (h : H) (f : d.Om h) : ℕ := d.n f.val
 
 open Classical in
 /-- The existence condition `∃ f : d.Om h, Covariance.dcell i (d.S f.1) = k ∧ d.maj i f.1`. -/
 def balanced (h : H) (i : ℕ) (k : ℤ) : Prop :=
-  ∃ f : d.Om h, Covariance.dcell i (d.S f.1) = k ∧ d.maj i f.1
+  ∃ f : d.Om h, Covariance.dcell i (d.S f.val) = k ∧ d.maj i f.val
 
 open Classical in
 /--
@@ -185,9 +185,9 @@ theorem sum_by_hist (hμ : ∀ g, 0 < d.μ g) (F : ∀ h : H, d.Om h → ℝ) :
     obtain ⟨g₀, -, rfl⟩ := mem_image.1 hh
     have hpos := d.hm_pos hμ g₀
     have e3 : ∑ f : d.Om (d.hist g₀), d.σ (d.hist g₀) f * F (d.hist g₀) f =
-        ∑ f : d.Om (d.hist g₀), d.μ f.1 * G (d.hist g₀) f.1 / d.hm (d.hist g₀) := by
+        ∑ f : d.Om (d.hist g₀), d.μ f.val * G (d.hist g₀) f.val / d.hm (d.hist g₀) := by
       refine sum_congr rfl fun f _ => ?_
-      have : G (d.hist g₀) f.1 = F (d.hist g₀) f := by simp only [hG, dite_eq_left f.2]
+      have : G (d.hist g₀) f.val = F (d.hist g₀) f := by simp only [hG, dite_eq_left f.property]
       rw [this]; unfold σ; ring
     rw [e3, ← sum_div, mul_div_cancel₀ _ hpos.ne']
     exact (Finset.sum_subtype (univ.filter (fun g => d.hist g = d.hist g₀))

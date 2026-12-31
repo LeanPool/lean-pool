@@ -58,7 +58,7 @@ theorem isOArc_collapse_proper_line
   obtain ⟨p, hp0, hp1⟩ := hL
   let m : unitInterval → OnePoint A := fun t => collapse A (p t).val
   have hmc : Continuous m := (continuous_collapse hA.1).comp
-    (continuous_subtype_val.comp p.continuous)
+    (continuous_subtypeVal.comp p.continuous)
   have hm0 : m 0 = ∞ := by
     change collapse A (p 0).val = ∞
     rw [hp0, collapse_of_notMem ha]

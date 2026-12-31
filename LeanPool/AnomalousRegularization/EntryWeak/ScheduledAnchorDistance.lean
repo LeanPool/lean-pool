@@ -182,7 +182,7 @@ theorem torusFourierContinuous_eval (u : TorusL2 2)
     apply Summable.of_norm_bounded hu
     intro k
     simp only [norm_smul, UnitAddTorus.mFourier_norm, mul_one, le_refl]
-  rw [torusFourierContinuous, ← ContinuousMap.tsum_apply hg (toUnitTorus 2 x)]
+  rw [torusFourierContinuous, tsum_apply hg (toUnitTorus 2 x)]
   apply tsum_congr
   intro k
   simp only [torusCharacter, neg_neg]
@@ -785,7 +785,7 @@ theorem weak_constituentPhysical_jet_assembly (F : ChartedFamily ι h D P Ctx)
       have hh := mul_le_mul_of_nonneg_left (hjet p hout y) (F.weight_nonneg p t)
       convert hh using 1; ring
     · rw [hz p hout, iteratedFDeriv_fun_zero, F.weight_zero p t hout]
-      simp only [Pi.zero_apply, norm_zero, mul_zero, zero_mul, le_refl]
+      simp only [norm_zero, mul_zero, zero_mul, le_refl]
 
 theorem weak_constituentPhysical_spatial_contDiff (F : ChartedFamily ι h D P Ctx)
     (ν e E : ℝ) (actual : ∀ p, Ctx p) (v u : ι) (γ : F.Γ v u) (d n : ℕ) (t : ℝ)

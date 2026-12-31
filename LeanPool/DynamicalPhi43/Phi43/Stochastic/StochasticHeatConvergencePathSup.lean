@@ -44,7 +44,7 @@ theorem continuous_process_sup_norm_moment_bound
     apply ENNReal.mul_ne_top
     · exact ENNReal.add_ne_top.mpr ⟨by simp,
         ENNReal.mul_ne_top (by simp) (dyadicTailCoeff_lt_top hr).ne⟩
-    · exact (ENNReal.rpow_lt_top_of_nonneg (show 0 ≤ (r : ℝ) from r.2) (by simp)).ne
+    · exact (ENNReal.rpow_lt_top_of_nonneg (show 0 ≤ (r : ℝ) from r.val_nonneg) (by simp)).ne
   have hS : S ≠ ∞ := dyadicBase_rpow_tsum_ne_top (by linarith only [hpr])
   have hpR : (1 : ℝ) ≤ p := by exact_mod_cast hp
   have htwo : (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) ≠ ∞ :=
@@ -63,7 +63,8 @@ theorem continuous_process_sup_norm_moment_bound
     ae_all_iff.mpr fun t => hmatch t
   have hall : ∀ᵐ ω ∂P, (fun t => Z t ω) = (fun t => Y t ω) := by
     filter_upwards [hD, hholder] with ω hω hω'
-    exact hDdense.denseRange_val.equalizer (hcont ω) (hω'.continuous hr) (funext fun t => hω t)
+    exact hDdense.denseRange_subtypeVal.equalizer (hcont ω) (hω'.continuous hr)
+      (funext fun t => hω t)
   calc
     _ = ∫⁻ ω, (⨆ t, ‖Y t ω‖ₑ) ^ p ∂P := by
       apply lintegral_congr_ae

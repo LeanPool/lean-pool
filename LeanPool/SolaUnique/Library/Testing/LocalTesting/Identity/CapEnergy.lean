@@ -430,7 +430,8 @@ theorem KT3_residual {n : ℕ} (hn : 0 < n) {Q D : TopologicalSpace.Opens (Fin n
   have hf : MemLp (fun x => len (Gℓ x) ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (D : Set (Fin n → ℝ))) := by
     have hp1 : 0 < p - 1 := by linarith
-    have h := (PLaplace.memLp_len hGℓ).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (PLaplace.memLp_len hGℓ).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     refine h.congr_norm ?_ ?_
     · exact (PLaplace.continuous_len.comp_aestronglyMeasurable
@@ -726,7 +727,7 @@ theorem KT3_transfer_step {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
   have hA := KT3_fluxLoc hμ
   have hcap := KT3_capJet Q p ν Λ b u G hp hpn hν hb hm hu hμ.2
   refine KT3_abs_sub_le_of_smooth hOc hOQ σ μ (q := fun x => 1 - Ψ x)
-    ((measurable_const.sub hΨm).comp measurable_subtype_coe)
+    ((measurable_const.sub hΨm).comp measurable_subtypeVal)
     (fun x => by linarith [hΨ1 x]) (fun x => by linarith [hΨ0 x]) ?_ hF hFB hFO
   intro ψ hψ hψc hψO hψ1
   have hψQ : tsupport ψ ⊆ (Q : Set (Fin n → ℝ)) := hψO.trans (hOD.trans hD')
@@ -756,7 +757,7 @@ theorem KT3_transfer_step {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
       Measurable f → (∀ x, |f x| ≤ 1) →
       Integrable (fun y : Q => ψ y * f y) m := fun m _ f hf hf1 =>
     KT3_integrable_of_bdd m (KT3_measure_tsupport_lt_top m hψc hψQ)
-      ((hψ.continuous.measurable.mul hf).comp measurable_subtype_coe) (B := 1)
+      ((hψ.continuous.measurable.mul hf).comp measurable_subtypeVal) (B := 1)
       (fun y => by rw [abs_mul]; exact KT3_mul_le_one (hψ1 y) (abs_nonneg _) (hf1 y))
       (fun y hy => by rw [hψ0' y hy, zero_mul])
   have hbound : ∀ j : ℕ, |(∫ y : Q, ψ y * (1 - Ψ y) ∂σ) - ∫ y : Q, ψ y ∂(σj j)| ≤ Res := by
@@ -811,7 +812,7 @@ theorem KT3_transfer_step {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     have hI3 := hint (σj j) (fun _ => 1) measurable_const (fun x => by simp)
     have hΨζ : Integrable (fun y : Q => Ψ y * ζ y) (σj j) :=
       KT3_integrable_of_bdd (σj j) (KT3_measure_tsupport_lt_top (σj j) hζc (hζD.trans hD'))
-        ((hΨm.mul hζ.continuous.measurable).comp measurable_subtype_coe) (B := 1)
+        ((hΨm.mul hζ.continuous.measurable).comp measurable_subtypeVal) (B := 1)
         (fun y => by
           rw [abs_mul, abs_of_nonneg (hΨ0 y), abs_of_nonneg (hζ0 y)]
           exact KT3_mul_le_one (hΨ1 y) (hζ0 y) (hζ1 y))

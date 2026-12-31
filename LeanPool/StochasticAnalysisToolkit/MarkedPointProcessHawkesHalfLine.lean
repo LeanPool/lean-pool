@@ -629,7 +629,7 @@ theorem ae_mppHellinger_hawkesFactor_eq_top_of_one_le (z₀ : E) (hμ : Measurab
           (ENNReal.tsum_const_eq_top_of_ne_zero hδ).symm
       _ ≤ ∑' i : {i : ℕ | seqMark (i + 1) ω ∈ B'},
             hawkesExcitationHellinger ν h (seqMark (i + 1) ω) :=
-          tsum_le_tsum fun i => i.2.le
+          tsum_le_tsum fun i => i.property.le
       _ ≤ ∑' i, hawkesExcitationHellinger ν h (seqMark (i + 1) ω) :=
           tsum_comp_le_tsum_of_injective Subtype.val_injective
             (fun i => hawkesExcitationHellinger ν h (seqMark (i + 1) ω))
@@ -674,7 +674,7 @@ theorem ae_exists_lt_seqTime_mppLaw_hawkesFactor (z₀ : E) (hμ : Measurable μ
     ∀ᵐ ω ∂(mppLaw (fun n => girsanovKernel (poissonMPPKernel ν z₀ n) (hawkesFactor μ h n))
       (Measure.dirac (0, z₀))), ∃ n, (t : ℝ≥0∞) < seqTime n ω := by
   have hcount := ae_exists_count_mppLaw_hawkesFactor z₀ hμ hh hμfin hμpos hc hhc
-    (τ := (t : ℝ)) t.2
+    (τ := (t : ℝ)) t.val_nonneg
   filter_upwards [hcount, ae_mem_mppIncreasing_mppLaw_girsanovKernel z₀
     (measurable_hawkesFactor hμ hh), ae_seqTime_zero_eq_zero_mppLaw
       ((ae_dirac_iff (measurableSet_eq_fun measurable_fst measurable_const)).2 rfl)]

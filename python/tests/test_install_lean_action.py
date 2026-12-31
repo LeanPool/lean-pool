@@ -201,4 +201,5 @@ def test_workflows_install_lean_through_the_retrying_action() -> None:
         "exposition-verify.yml",
         "lake-cache.yml",
         "lean_action_ci.yml",
+        "source-profile.yml",
     }

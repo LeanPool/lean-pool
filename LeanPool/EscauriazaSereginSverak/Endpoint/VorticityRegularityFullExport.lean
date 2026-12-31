@@ -9,6 +9,7 @@ module
 public import LeanPool.EscauriazaSereginSverak.Endpoint.VorticityRegularity
 public import LeanPool.EscauriazaSereginSverak.Endpoint.VorticityRegularitySource
 public import LeanPool.EscauriazaSereginSverak.Endpoint.VorticityRegularityBoxQuantified
+public import LeanPool.EscauriazaSereginSverak.Endpoint.VorticityTopLocal
 
 /-!
 # Quantitative vorticity regularity on a past half-cylinder
@@ -69,6 +70,51 @@ private theorem vorticityRegularity_velocityGradient_bound
     ae_mono (Measure.restrict_mono hsub le_rfl) hv
   filter_upwards [hvel, hgrad] with z hvz hgz
   exact (add_le_add hvz hgz).trans hC
+
+/-- Transfer of the velocity-gradient bound from the product box to the parabolic cylinder. -/
+private theorem vorticityRegularity_gradient_cylinder
+    {v : ParabolicPoint → Vec3} {Dv : ParabolicPoint → Fin 3 → Vec3}
+    (x₀ : Vec3) (t₀ K : ℝ)
+    (h : ∀ᵐ z ∂((volume : Measure (Vec3 × ℝ)).restrict
+      (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀)),
+      Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Dv z i j ^ 2) ≤ K) :
+    ∀ᵐ z ∂(volume.restrict (parabolicCylinder x₀ t₀ (1 / 2 : ℝ))),
+      Real.sqrt (spatialGradientSq v Dv z) ≤ K := by
+  let Sprod : Set (Vec3 × ℝ) := vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀
+  let Spara : Set ParabolicPoint := spaceTimeSet (vec3Ball x₀ (1 / 2))
+    (Ioo (t₀ - 1 / 4) t₀)
+  have hSm : MeasurableSet Sprod := by
+    dsimp [Sprod]
+    exact (vorticityBox_isOpen x₀ (1 / 2) (t₀ - 1 / 4) t₀).measurableSet
+  have hpre : parabolicHomeomorph ⁻¹' Sprod = Spara := by
+    ext z
+    rfl
+  have hmp := parabolicHomeomorph_measurePreserving.restrict_preimage hSm
+  rw [hpre] at hmp
+  have ht : Filter.Tendsto parabolicHomeomorph
+      (ae (volume.restrict Spara)) (ae (volume.restrict Sprod)) := by
+    have ht' := Measure.tendsto_ae_map (μ := volume.restrict Spara)
+      hmp.measurable.aemeasurable
+    rw [hmp.map_eq] at ht'
+    exact ht'
+  have hrootOpen : ∀ᵐ z ∂(volume.restrict Spara),
+      Real.sqrt (spatialGradientSq v Dv z) ≤ K := by
+    have hmapped := ht.eventually h
+    filter_upwards [hmapped] with z hz
+    change Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Dv z i j ^ 2) ≤ K
+    convert hz using 1
+    rfl
+  have hbottom : t₀ - (1 / 2 : ℝ) ^ 2 = t₀ - 1 / 4 := by norm_num
+  have hset : Spara =ᵐ[volume] parabolicCylinder x₀ t₀ (1 / 2 : ℝ) := by
+    change (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀) =ᵐ[volume]
+      (vec3Ball x₀ (1 / 2) ×ˢ Ioc (t₀ - (1 / 2 : ℝ) ^ 2) t₀)
+    rw [hbottom]
+    exact Measure.set_prod_ae_eq EventuallyEqSet.rfl Ioo_ae_eq_Ioc
+  have hrootMeasure : volume.restrict Spara =
+      volume.restrict (parabolicCylinder x₀ t₀ (1 / 2 : ℝ)) :=
+    Measure.restrict_congr_set hset
+  rw [← hrootMeasure]
+  exact hrootOpen
 
 /-- `thm:vorticity-regularity`. -/
 theorem vorticityRegularity_full_quantified : ∀ (q M E : ℝ), 5 / 2 < q → 0 ≤ M → 0 ≤ E →
@@ -167,45 +213,8 @@ theorem vorticityRegularity_full_quantified : ∀ (q M E : ℝ), 5 / 2 < q → 0
     MemLp.of_eval hDtL
   refine ⟨fun z i => ω i z, fun z i j => Ω1 i j z, fun z i j k => Ω2 i j k z, fun z i => Dt i z,
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · let Sprod : Set (Vec3 × ℝ) := vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀
-    let Spara : Set ParabolicPoint := spaceTimeSet (vec3Ball x₀ (1 / 2))
-      (Ioo (t₀ - 1 / 4) t₀)
-    have hSm' : MeasurableSet Sprod := by
-      dsimp [Sprod]
-      exact (vorticityBox_isOpen x₀ (1 / 2) (t₀ - 1 / 4) t₀).measurableSet
-    have hpre : parabolicHomeomorph ⁻¹' Sprod = Spara := by
-      ext z
-      rfl
-    have hmp := parabolicHomeomorph_measurePreserving.restrict_preimage hSm'
-    rw [hpre] at hmp
-    have ht : Filter.Tendsto parabolicHomeomorph
-        (ae (volume.restrict Spara)) (ae (volume.restrict Sprod)) := by
-      have ht' := Measure.tendsto_ae_map (μ := volume.restrict Spara)
-        hmp.measurable.aemeasurable
-      rw [hmp.map_eq] at ht'
-      exact ht'
-    have hrootOpen : ∀ᵐ z ∂(volume.restrict Spara),
-        Real.sqrt (spatialGradientSq v Dv z) ≤ 3 * Kg := by
-      have hmapped := ht.eventually hrootBox
-      filter_upwards [hmapped] with z hz
-      change Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Dv z i j ^ 2) ≤ 3 * Kg
-      convert hz using 1
-      rfl
-    have hbottom : t₀ - (1 / 2 : ℝ) ^ 2 = t₀ - 1 / 4 := by norm_num
-    have hset : Spara =ᵐ[volume] parabolicCylinder x₀ t₀ (1 / 2 : ℝ) := by
-      change (vec3Ball x₀ (1 / 2) ×ˢ Ioo (t₀ - 1 / 4) t₀) =ᵐ[volume]
-        (vec3Ball x₀ (1 / 2) ×ˢ Ioc (t₀ - (1 / 2 : ℝ) ^ 2) t₀)
-      rw [hbottom]
-      exact Measure.set_prod_ae_eq EventuallyEqSet.rfl Ioo_ae_eq_Ioc
-    have hrootMeasure : volume.restrict Spara =
-        volume.restrict (parabolicCylinder x₀ t₀ (1 / 2 : ℝ)) :=
-      Measure.restrict_congr_set hset
-    have hroot : ∀ᵐ z ∂(volume.restrict
-        (parabolicCylinder x₀ t₀ (1 / 2 : ℝ))),
-        Real.sqrt (spatialGradientSq v Dv z) ≤ 3 * Kg := by
-      rw [← hrootMeasure]
-      exact hrootOpen
-    exact vorticityRegularity_velocityGradient_bound x₀ t₀ M Kg C hCess hvM hroot
+  · exact vorticityRegularity_velocityGradient_bound x₀ t₀ M Kg C hCess hvM
+      (vorticityRegularity_gradient_cylinder x₀ t₀ (3 * Kg) hrootBox)
   · change ∀ᵐ z ∂((volume : Measure ParabolicPoint).restrict (parabolicCylinder x₀ t₀ (1 / 2))),
       (fun i => ω i z) = weakVorticity Dv z
     rw [hkey]
@@ -247,48 +256,10 @@ theorem vorticityRegularity_full_quantified : ∀ (q M E : ℝ), 5 / 2 < q → 0
         (fun z i j => Ω1 i j z) z = ∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2 := by
       simp [spatialGradientSq]
     rw [hspatial]
-    have hN := vec3EuclideanNorm_nonneg (fun i => ω i z)
-    have hA : ∑ l : Fin 3, |ω l z| ≤ 3 * vec3EuclideanNorm (fun i => ω i z) := by
-      calc
-        _ ≤ ∑ _l : Fin 3, vec3EuclideanNorm (fun i => ω i z) :=
-          Finset.sum_le_sum fun l _ => abs_apply_le_vec3EuclideanNorm (fun i => ω i z) l
-        _ = 3 * vec3EuclideanNorm (fun i => ω i z) := by
-          rw [Fin.sum_univ_three]
-          ring
-    have hB : ∑ a : Fin 3, ∑ b : Fin 3, |Ω1 a b z| ≤
-        9 * Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2) := by
-      calc
-        _ ≤ ∑ _a : Fin 3, ∑ _b : Fin 3, Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2) :=
-          Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ =>
-            Real.abs_le_sqrt (vorticity_sq_le_sum_two (fun i j => Ω1 i j z) a b)
-        _ = 9 * Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2) := by
-          rw [Fin.sum_univ_three, Fin.sum_univ_three]
-          ring
-    have hsum : ∑ i : Fin 3, |Dt i z - ∑ j : Fin 3, Ω2 i j j z| ≤
-        3 * (Cb * (∑ l : Fin 3, |ω l z| + ∑ a : Fin 3, ∑ b : Fin 3, |Ω1 a b z|)) := by
-      calc
-        _ ≤ ∑ _i : Fin 3, Cb * (∑ l : Fin 3, |ω l z| + ∑ a : Fin 3, ∑ b : Fin 3, |Ω1 a b z|) :=
-          Finset.sum_le_sum fun i _ => hz i
-        _ = _ := by
-          rw [Fin.sum_univ_three]
-          ring
-    have hmono := mul_le_mul_of_nonneg_left (add_le_add hA hB) hCb
-    have e1 : 27 * Cb * (vec3EuclideanNorm (fun i => ω i z) +
-        Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2)) =
-        3 * (Cb * (3 * vec3EuclideanNorm (fun i => ω i z) +
-          9 * Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2))) +
-          18 * (Cb * vec3EuclideanNorm (fun i => ω i z)) := by ring
-    have p := mul_nonneg hCb hN
-    have hsumBd : ∑ i : Fin 3, |Dt i z - ∑ j : Fin 3, Ω2 i j j z| ≤
-        27 * Cb * (vec3EuclideanNorm (fun i => ω i z) +
-          Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2)) := by
-      linarith only [hsum, hmono, e1, p]
-    have hineqSmall : vec3EuclideanNorm (fun i => Dt i z - ∑ j : Fin 3, Ω2 i j j z) ≤
-        27 * Cb * (vec3EuclideanNorm (fun i => ω i z) +
-          Real.sqrt (∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j z ^ 2)) :=
-      (vec3EuclideanNorm_le_sum_abs _).trans hsumBd
-    exact hineqSmall.trans (mul_le_mul_of_nonneg_right hCineq
-      (add_nonneg (vec3EuclideanNorm_nonneg _) (Real.sqrt_nonneg _)))
+    exact (vorticity_ineq_convert hCb (fun i => ω i z) (fun i => Dt i z)
+      (fun i j => Ω1 i j z) (fun i j k => Ω2 i j k z) hz).trans
+        (mul_le_mul_of_nonneg_right hCineq
+          (add_nonneg (vec3EuclideanNorm_nonneg _) (Real.sqrt_nonneg _)))
   · rw [hkey]
     filter_upwards [ae_restrict_mem hSm] with z hz
     have hzK : z ∈ ({x : Vec3 | vec3EuclideanNorm (x - x₀) ≤ 1 / 2} ×ˢ Icc (t₀ - 1 / 4) t₀ :

@@ -133,7 +133,8 @@ theorem matrixSubformCheck_through_changeOfBasis {d e : ℕ}
   change B.toQuadraticForm' ((T⁻¹ * U).toLin' x) = C.toQuadraticForm' x
   rw [← hAB, QuadraticMap.comp_apply, ← hAC, QuadraticMap.comp_apply]
   congr 1
-  rw [← Matrix.toLin'_mul_apply, Matrix.mul_nonsing_inv_cancel_left T U hdet]
+  simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_mulVec,
+    Matrix.mul_nonsing_inv_cancel_left T U hdet]
 
 /-- Every valid raw code contains a candidate subform with the same certified truant. -/
 theorem validTernaryCode_has_subform_candidate (c : ValidTernaryCode) :

@@ -68,7 +68,7 @@ forced to equal the value at `x` — which lies in the complement, since `x ≠ 
 free information. Used to count the functions agreeing at `x, x'`. -/
 private def funAgreePairEquiv [DecidableEq α] {x x' : α} (hxx : x ≠ x') :
     {g : α → β // g x = g x'} ≃ ({a : α // a ≠ x'} → β) where
-  toFun g a := g.1 a.1
+  toFun g a := g.val a.val
   invFun r := ⟨fun a => if h : a = x' then r ⟨x, hxx⟩ else r ⟨a, h⟩, by
     dsimp only
     rw [dite_eq_right hxx, dite_eq_left rfl]⟩
@@ -77,12 +77,12 @@ private def funAgreePairEquiv [DecidableEq α] {x x' : α} (hxx : x ≠ x') :
     funext a
     dsimp only
     by_cases h : a = x'
-    · rw [dite_eq_left h, h]; exact g.2
+    · rw [dite_eq_left h, h]; exact g.property
     · rw [dite_eq_right h]
   right_inv r := by
     funext a
     dsimp only
-    rw [dite_eq_right a.2]
+    rw [dite_eq_right a.property]
 
 /-- **The number of functions `α → β` that agree at two distinct points** `x ≠ x'` is
 `|β|^{|α|−1}`. The value at `x'` is determined (it must equal the value at `x`), leaving the

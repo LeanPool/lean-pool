@@ -212,7 +212,7 @@ theorem letterFlux_block_array_zero (F : ChartedFamily ι h D P Ctx) (S : Finset
     simp only [letterFlux_block_coefficient_zero F hφ _ _ v u γ l σ yc e E ℓ2
       (r + 1) hr (by omega) _ t X z, smul_zero, Finset.sum_const_zero, Pi.zero_apply]
   unfold blockLetterNativeArray
-  simp only [hc, taylorSlow, iteratedFDeriv_fun_zero, Pi.zero_apply, zero_apply, mul_zero,
+  simp only [hc, taylorSlow, iteratedFDeriv_fun_zero, zero_apply, mul_zero,
     Finset.sum_const_zero]
   exact map_zero (nativeArrayAssembly r (F.identity v u γ).map)
 
@@ -292,7 +292,7 @@ theorem metricLetterFlux : MetricLetterFluxStatement.{u, v} := by
       intro k _
       congr 2
     · intro o' _ hne
-      have ho : o'.1 ≠ 2 := fun hh => hne (Subtype.ext hh)
+      have ho : o'.val ≠ 2 := fun hh => hne (Subtype.ext hh)
       have hedge : metricEdges (h := h) G X₀ δ v v (admissibleLetterOrder κ D a (src v) o') = [] :=
         by
         simp [metricEdges, admissibleLetterOrder, ho]
@@ -341,10 +341,11 @@ theorem letterFlux_source_order (F : ChartedFamily ι h D P Ctx) (S : Finset P)
     (actual : ∀ p, Ctx p) {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (Wt : Set ℝ) (l : ℤ) (σ : ℝ) (yc : Vec 2) (e E ℓ2 : ℝ) (Ks : ℕ)
     (v u : ι) (d : Finset.Icc 2 D) (t : ℝ) (ht : ℓ2 * t ∈ Wt) (z : Vec 2)
-    (Z : PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) :
+    (Z : PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) :
     slowEvalCoefficient (fun f z => taylorSlow 0 Ks f (E⁻¹ • yc) ((e / E) • z))
       (blockSourceEdges F S actual hφ Wt l σ yc e E ℓ2 v u d) t z Z =
-      ∑ γ : F.Γ v u, blockLetterNativeArray Ks F S actual v u γ ℓ2 hφ l σ e E yc (d.1 - 1) t z Z :=
+      ∑ γ : F.Γ v u, blockLetterNativeArray Ks F S actual v u γ ℓ2 hφ l σ e E yc
+        (d.val - 1) t z Z :=
         by
   classical
   rcases d with ⟨dval, hdval⟩
@@ -353,28 +354,28 @@ theorem letterFlux_source_order (F : ChartedFamily ι h D P Ctx) (S : Finset P)
     omega⟩
   subst dval
   let d : Finset.Icc 2 D := ⟨r + 2, hdval⟩
-  have h2 := (Finset.mem_Icc.mp d.2).1
+  have h2 := (Finset.mem_Icc.mp d.property).1
   have hs (L : List (F.Γ v u)) :
       slowEvalCoefficient (fun f z => taylorSlow 0 Ks f (E⁻¹ • yc) ((e / E) • z))
-        (L.filterMap (fun γ => if hd : d.1 ≤ (F.identity v u γ).maxOrder then
-          some (sourceConstituent F S actual hφ v u γ d.1 hd Wt l σ yc e E ℓ2) else none)) t z Z =
+        (L.filterMap (fun γ => if hd : d.val ≤ (F.identity v u γ).maxOrder then
+          some (sourceConstituent F S actual hφ v u γ d.val hd Wt l σ yc e E ℓ2) else none)) t z Z =
       (L.map fun γ => blockLetterNativeArray Ks F S actual v u γ ℓ2 hφ l σ e E yc
-        (d.1 - 1) t z Z).sum := by
+        (d.val - 1) t z Z).sum := by
     induction L with
     | nil => simp only [List.filterMap_nil, slowEvalCoefficient, List.map_nil, List.sum_nil,
         zero_apply]
     | cons γ L ih =>
-      by_cases hd : d.1 ≤ (F.identity v u γ).maxOrder
+      by_cases hd : d.val ≤ (F.identity v u γ).maxOrder
       · simp only [List.filterMap_cons, dite_eq_left hd, List.map_cons, List.sum_cons]
         simp only [slowEvalCoefficient, List.map_cons, List.sum_cons, add_apply] at ih ⊢
         rw [ih]
         congr 1
-        change nativeArrayAssembly (d.1 - 1) (F.identity v u γ).map
-          (fun k I => taylorSlow 0 Ks (fun X => (sourceConstituent F S actual hφ v u γ d.1 hd
+        change nativeArrayAssembly (d.val - 1) (F.identity v u γ).map
+          (fun k I => taylorSlow 0 Ks (fun X => (sourceConstituent F S actual hφ v u γ d.val hd
             Wt l σ yc e E ℓ2).coeff I t X z k) (E⁻¹ • yc) ((e / E) • z)) Z = _
         unfold blockLetterNativeArray
         congr 1
-        apply congrArg (nativeArrayAssembly (d.1 - 1) (F.identity v u γ).map)
+        apply congrArg (nativeArrayAssembly (d.val - 1) (F.identity v u γ).map)
         funext k I
         congr 2
         funext X
@@ -382,7 +383,7 @@ theorem letterFlux_source_order (F : ChartedFamily ι h D P Ctx) (S : Finset P)
           Finset.sum_apply, Pi.smul_apply]
         rfl
       · have hz := letterFlux_block_array_zero F S actual hφ l σ e E yc ℓ2 Ks v u γ
-          (d.1 - 1) (by omega) (by omega) t z
+          (d.val - 1) (by omega) (by omega) t z
         simp only [List.filterMap_cons, dite_eq_right hd, List.map_cons,
           List.sum_cons, hz, zero_apply, zero_add]
         exact ih
@@ -408,7 +409,7 @@ theorem sourceLetterFlux : SourceLetterFluxStatement.{u, v, w, x} := by
       omega⟩
     let letterFluxEmptyOrder : IsEmpty (admissibleOrders
         (fun p : Fin (N + 1) × ι => K p.2) D (j.succ, v) (j.castSucc, u)) := ⟨fun o => by
-      have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp o.2).1
+      have hh := Finset.mem_Icc.mp (Finset.mem_filter.mp o.property).1
       omega⟩
     simp only [Fintype.sum_empty]
   let κ := fun p : Fin (N + 1) × ι => K p.2
@@ -428,29 +429,29 @@ theorem sourceLetterFlux : SourceLetterFluxStatement.{u, v, w, x} := by
         ((blockSourceLetter F S actual hφ Wt l σ yc e E ℓ2 Ks θ b).edge v u
           (admissibleLetterOrder κ D a (src u) o)) t z
         (WithLp.toLp 2 (fun w => (W u).toFunction.jet
-          (admissibleLetterSourceIndex κ D a (src u) o w) z)) = R u o.1 := by
-    have hreserve : o.1 - 1 ≤ K u + 1 := by
+          (admissibleLetterSourceIndex κ D a (src u) o w) z)) = R u o.val := by
+    have hreserve : o.val - 1 ≤ K u + 1 := by
       have hh := admissible_letter_source_reserve κ D a (src u) o
       dsimp only [κ, a, src] at hh
       omega
     have harr : WithLp.toLp 2 (fun w => (W u).toFunction.jet
         (admissibleLetterSourceIndex κ D a (src u) o w) z) =
-        WithLp.toLp 2 (fun I => planeJetOrder (W u) (o.1 - 1) I z) := by
+        WithLp.toLp 2 (fun I => planeJetOrder (W u) (o.val - 1) I z) := by
       congr 1
       funext I
       simp only [planeJetOrder, dite_eq_left hreserve]
       rfl
     change slowEvalCoefficient (fun f z => taylorSlow 0 Ks f (E⁻¹ • yc) ((e / E) • z))
       (blockSourceEdges F S actual hφ Wt l σ yc e E ℓ2 v u
-        ⟨o.1, (Finset.mem_filter.mp o.2).1⟩) t z
-      (WithLp.toLp 2 (fun w : DerivativeWord2 (o.1 - 1) => (W u).toFunction.jet
-        (admissibleLetterSourceIndex κ D a (src u) o w) z)) = R u o.1
+        ⟨o.val, (Finset.mem_filter.mp o.property).1⟩) t z
+      (WithLp.toLp 2 (fun w : DerivativeWord2 (o.val - 1) => (W u).toFunction.jet
+        (admissibleLetterSourceIndex κ D a (src u) o w) z)) = R u o.val
     rw [harr]
     exact letterFlux_source_order F S actual hφ Wt l σ yc e E ℓ2 Ks v u
       (admissibleLetterOrder κ D a (src u) o) t ht z _
   unfold letterAdmissibleFlux
   change (∑ u : ι, ∑ o : admissibleOrders κ D a (src u), _) = _
-  trans ∑ u : ι, ∑ o : admissibleOrders κ D a (src u), R u o.1
+  trans ∑ u : ι, ∑ o : admissibleOrders κ D a (src u), R u o.val
   · apply Finset.sum_congr rfl
     intro u _
     apply Finset.sum_congr rfl

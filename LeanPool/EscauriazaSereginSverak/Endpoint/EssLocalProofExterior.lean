@@ -270,7 +270,7 @@ theorem essLocal_globalVelocity_memLp_three
             simp [μt]
       _ < ⊤ := ENNReal.mul_lt_top
             (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hAtop.ne) hJ
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num), eLpNorm_eq_lintegral_rpow_eNorm_toReal
     (by norm_num) (by norm_num) hfae.aestronglyMeasurable]
   simp only [ENNReal.toReal_ofNat]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hmass.ne

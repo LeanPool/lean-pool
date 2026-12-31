@@ -56,7 +56,7 @@ theorem isCompactOperator_of_isCompactOperator_val {E N : Type*} [NormedAddCommG
     ext x
     simp only [Set.mem_image, Set.mem_preimage, Set.mem_inter_iff, SetLike.mem_coe]
     constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.2⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.property⟩
     · rintro ⟨hx, hxS⟩; exact ⟨⟨x, hxS⟩, hx, rfl⟩
   rw [Subtype.isCompact_iff, heq]
   exact hK.of_isClosed_subset (hK.isClosed.inter hS) inter_subset_left
@@ -70,7 +70,7 @@ theorem isCompactOperator_restrictCLM {S' S : Opens X} {x₀ : X}
   set e := chartAt ℂ x₀ with he_def
   set Ω : Set ℂ := e '' (S : Set X) with hΩ_def
   set K : Set ℂ := e '' closure (S' : Set X) with hK_def
-  have hΩopen : IsOpen Ω := e.isOpen_image_of_subset_source S.2 hsrc
+  have hΩopen : IsOpen Ω := e.isOpen_image_of_subset_source S.is_open' hsrc
   have hcSsrc : closure (S' : Set X) ⊆ e.source := hc.trans hsrc
   have hKcompact : IsCompact K :=
     isClosed_closure.isCompact.image_of_continuousOn (e.continuousOn.mono hcSsrc)
@@ -79,25 +79,25 @@ theorem isCompactOperator_restrictCLM {S' S : Opens X} {x₀ : X}
     obtain ⟨y, hy, rfl⟩ := hw; exact e.map_source (hcSsrc hy)
   have : CompactSpace ↥K := isCompact_iff_compactSpace.mp hKcompact
   -- `Φ`: the chart-composite of the carrier witness, into `C(K, ℂ)`.
-  have hΦcont : ∀ f : BddHoloOn S, Continuous (K.domRestrict (f.2.choose ∘ e.symm)) := by
+  have hΦcont : ∀ f : BddHoloOn S, Continuous (K.domRestrict (f.property.choose ∘ e.symm)) := by
     intro f
     apply ContinuousOn.domRestrict
-    refine f.2.choose_spec.1.continuousOn.comp' (e.continuousOn_symm.mono hKtarget) ?_
+    refine f.property.choose_spec.1.continuousOn.comp' (e.continuousOn_symm.mono hKtarget) ?_
     rintro w ⟨y, hy, rfl⟩
     rw [e.left_inv (hcSsrc hy)]
     exact hc hy
-  set Φ : BddHoloOn S → C(↥K, ℂ) := fun f => ⟨K.domRestrict (f.2.choose ∘ e.symm), hΦcont f⟩
+  set Φ : BddHoloOn S → C(↥K, ℂ) := fun f => ⟨K.domRestrict (f.property.choose ∘ e.symm), hΦcont f⟩
     with hΦ_def
-  have hΦapp : ∀ (f : BddHoloOn S) (z : ↥K), Φ f z = f.2.choose (e.symm z) := fun _ _ => rfl
+  have hΦapp : ∀ (f : BddHoloOn S) (z : ↥K), Φ f z = f.property.choose (e.symm z) := fun _ _ => rfl
   have hmontel : Φ '' Metric.closedBall (0 : BddHoloOn S) 1 ⊆ montelFamily Ω K 1 := by
     rintro _ ⟨f, hfmem, rfl⟩
-    refine ⟨f.2.choose ∘ e.symm, ?_, ?_, fun z => hΦapp f z⟩
+    refine ⟨f.property.choose ∘ e.symm, ?_, ?_, fun z => hΦapp f z⟩
     · exact ((RS.contMDiffOn_iff_analyticOnNhd_of_subset_source (chart_mem_atlas ℂ x₀) hsrc
-        S.2).1 f.2.choose_spec.1).differentiableOn
+        S.is_open').1 f.property.choose_spec.1).differentiableOn
     · rintro w ⟨y, hy, rfl⟩
       rw [Function.comp_apply, e.left_inv (hsrc hy)]
-      calc ‖f.2.choose y‖ = ‖(f : ↥(S : Set X) →ᵇ ℂ) ⟨y, hy⟩‖ := by
-            rw [f.2.choose_spec.2 ⟨y, hy⟩]
+      calc ‖f.property.choose y‖ = ‖(f : ↥(S : Set X) →ᵇ ℂ) ⟨y, hy⟩‖ := by
+            rw [f.property.choose_spec.2 ⟨y, hy⟩]
         _ ≤ ‖(f : BddHoloOn S)‖ := BoundedContinuousFunction.norm_coe_le_norm _ _
         _ ≤ 1 := by rw [← dist_zero_right (f : BddHoloOn S)]; exact Metric.mem_closedBall.mp hfmem
   have hC1 : IsCompact (closure (Φ '' Metric.closedBall (0 : BddHoloOn S) 1)) :=
@@ -107,10 +107,11 @@ theorem isCompactOperator_restrictCLM {S' S : Opens X} {x₀ : X}
   set E : C(↥K, ℂ) ≃ₜ (↥K →ᵇ ℂ) := (ContinuousMap.isometryEquivBoundedOfCompact ↥K ℂ).toHomeomorph
     with hE_def
   have hEapp : ∀ (h : C(↥K, ℂ)) (y : ↥K), E h y = h y := fun _ _ => rfl
-  have hΨmem : ∀ z : ↥(S' : Set X), e (z : X) ∈ K := fun z => ⟨z.1, subset_closure z.2, rfl⟩
+  have hΨmem : ∀ z : ↥(S' : Set X), e (z : X) ∈ K := fun z => ⟨z.val, subset_closure z.property,
+      rfl⟩
   have hS'src : (S' : Set X) ⊆ e.source := subset_closure.trans hcSsrc
   set G : C(↥(S' : Set X), ↥K) :=
-    ⟨fun z => ⟨e z.1, hΨmem z⟩,
+    ⟨fun z => ⟨e z.val, hΨmem z⟩,
       Continuous.subtype_mk ((e.continuousOn.mono hS'src).domRestrict) hΨmem⟩
     with hG_def
   set Ψ : C(↥K, ℂ) → (↥(S' : Set X) →ᵇ ℂ) := fun h => (E h).compContinuous G with hΨ_def
@@ -122,10 +123,10 @@ theorem isCompactOperator_restrictCLM {S' S : Opens X} {x₀ : X}
     intro z
     change E (Φ f) (G z) = (restrictCLM (le_of_closure hc) f : ↥(S' : Set X) →ᵇ ℂ) z
     rw [hEapp, hΦapp]
-    change f.2.choose (e.symm (e z.1)) =
+    change f.property.choose (e.symm (e z.val)) =
       (f : ↥(S : Set X) →ᵇ ℂ) (Set.inclusion (le_of_closure hc) z)
-    rw [e.left_inv (hsrc (le_of_closure hc z.2))]
-    exact (f.2.choose_spec.2 ⟨z.1, le_of_closure hc z.2⟩).symm
+    rw [e.left_inv (hsrc (le_of_closure hc z.property))]
+    exact (f.property.choose_spec.2 ⟨z.val, le_of_closure hc z.property⟩).symm
   have hΨC1compact : IsCompact (Ψ '' closure (Φ '' Metric.closedBall (0 : BddHoloOn S) 1)) :=
     hC1.image hΨcont
   -- Work at the ambient (`↥S' →ᵇ ℂ`) level first, then transfer into the submodule.

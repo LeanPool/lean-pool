@@ -56,12 +56,12 @@ theorem ginibreDrivenSegment_stays_tube {n : ℕ} {α : ℝ}
     (hnoise : ∀ t ∈ Icc 0 (T : ℝ), ‖N t - M t‖ ≤ δ) :
     ∀ t ∈ Icc 0 (T : ℝ), ‖X t-Y t‖ < r := by
   classical
-  let p : ℝ≥0 → ℝ := fun t => (Set.projIcc 0 (T : ℝ) T.property (t : ℝ) : ℝ)
-  have hp : Continuous p := continuous_subtype_val.comp (continuous_projIcc.comp
+  let p : ℝ≥0 → ℝ := fun t => (Set.projIcc 0 (T : ℝ) T.val_nonneg (t : ℝ) : ℝ)
+  have hp : Continuous p := continuous_subtypeVal.comp (continuous_projIcc.comp
       NNReal.continuous_coe)
   have hpr (t : ℝ≥0) : p t ∈ Icc 0 (T : ℝ) := (Set.projIcc _ _ _ _).property
   have hpe (t : ℝ≥0) (ht : t ≤ T) : p t = (t : ℝ) :=
-    congrArg Subtype.val (Set.projIcc_of_mem T.property ⟨t.property, ht⟩)
+    congrArg Subtype.val (Set.projIcc_of_mem T.val_nonneg ⟨t.val_nonneg, ht⟩)
   let u : ℝ≥0 → Unit → Configuration n := fun t _ => X (p t)-Y (p t)
   have hu : Continuous (fun t => u t ()) :=
     (hX.1.comp_continuous hp hpr).sub (hY.1.comp_continuous hp hpr)
@@ -75,8 +75,8 @@ theorem ginibreDrivenSegment_stays_tube {n : ℕ} {α : ℝ}
     change r ≤ ‖X (p (Real.toNNReal t))-Y (p (Real.toNNReal t))‖
     rw [hpe _ ((Real.toNNReal_le_iff_le_coe).mpr ht.2), Real.coe_toNNReal t ht.1]
     exact hrt
-  let τ : ℝ≥0 := hittingBtwn u {x | r ≤ ‖x‖} 0 T ()
-  have hτT : τ ≤ T := hittingBtwn_le ()
+  let τ : ℝ≥0 := Function.hittingBtwn (u · ()) {x | r ≤ ‖x‖} 0 T
+  have hτT : τ ≤ T := Function.hittingBtwn_le _ _ _ _
   have hτmem : r ≤ ‖u τ ()‖ := drivenContinuous_closed_hitting_mem u _
     (isClosed_le continuous_const continuous_norm) T () hu hHit
   have hτb (s : ℝ≥0) (hs : s ≤ τ) : ‖u s ()‖ ≤ r :=
@@ -95,9 +95,9 @@ theorem ginibreDrivenSegment_stays_tube {n : ℕ} {α : ℝ}
     simpa only [dist_eq_norm, norm_sub_rev] using hb
   have hstab := ginibreDrivenSegment_noise_stability_in_extension hXS hYS hg he
     (fun s hs => self_subset_cthickening K (hXK s (hsub hs))) hYSK hδ
-    (fun s hs => hnoise s (hsub hs)) (τ : ℝ) ⟨τ.property, le_rfl⟩
+    (fun s hs => hnoise s (hsub hs)) (τ : ℝ) ⟨τ.val_nonneg, le_rfl⟩
   have hexp : Real.exp ((L : ℝ)*(τ : ℝ)) ≤ Real.exp ((L : ℝ)*(T : ℝ)) :=
-    Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hτT L.property)
+    Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hτT L.val_nonneg)
   have hbound := hstab.trans (mul_le_mul_of_nonneg_left hexp hδ)
   change r ≤ ‖X (p τ)-Y (p τ)‖ at hτmem
   rw [hpe τ hτT] at hτmem

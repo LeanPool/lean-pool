@@ -45,7 +45,7 @@ theorem match_measurable_exit (N : ℕ) (q : ℝ) (y : ℤ) :
 theorem match_exit_finite_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t q κ : ℝ)
-    (hκ : 0 < κ) (hq : |q| ≤ μ.1 (pt2 0 1) - κ) (N : ℕ) (hN : 2 ≤ N) (y : ℤ) :
+    (hκ : 0 < κ) (hq : |q| ≤ μ.val (pt2 0 1) - κ) (N : ℕ) (hN : 2 ≤ N) (y : ℤ) :
     ∀ᵐ ω ∂P, corLinearExit 0 N q y ω ≠ ⊥ ∧ corLinearExit 0 N q y ω ≠ ⊤ := by
   filter_upwards [rough_regFlat_ae_attained F hU P hP μ hμ t q κ hκ hq N hN y]
     with ω ⟨hb, ht, _⟩
@@ -125,7 +125,7 @@ theorem match_joined_identDistrib (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 theorem match_joined_ae_lower_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t q κ : ℝ)
-    (hκ : 0 < κ) (hq : |q| ≤ μ.1 (pt2 0 1) - κ) (n N : ℕ) (hn : 2 ≤ n) (hN : 2 ≤ N) :
+    (hκ : 0 < κ) (hq : |q| ≤ μ.val (pt2 0 1) - κ) (n N : ℕ) (hn : 2 ≤ n) (hN : 2 ≤ N) :
     ∀ᵐ ω ∂P, ∀ y, (corLinearExit 0 (n + N : ℕ) q 0 ω).toReal ≤
       matchJoinedAt n N q (matchStripPair n ω) y := by
   have ht := IsIIDWeights.measurePreserving_translate hP (vtx n 0)
@@ -138,7 +138,7 @@ theorem match_joined_ae_lower_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
 theorem match_joined_ae_bddBelow_of_useful (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t q κ : ℝ)
-    (hκ : 0 < κ) (hq : |q| ≤ μ.1 (pt2 0 1) - κ) (n N : ℕ) (hn : 2 ≤ n) (hN : 2 ≤ N) :
+    (hκ : 0 < κ) (hq : |q| ≤ μ.val (pt2 0 1) - κ) (n N : ℕ) (hn : 2 ≤ n) (hN : 2 ≤ N) :
     ∀ᵐ z ∂(P.prod P), BddBelow (range (matchJoinedAt n N q z)) := by
   apply (match_joined_field_identDistrib F P hP n N q).ae_snd
     (p := fun f => BddBelow (range f))

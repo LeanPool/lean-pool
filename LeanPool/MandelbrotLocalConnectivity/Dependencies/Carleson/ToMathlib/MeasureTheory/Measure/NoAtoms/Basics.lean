@@ -36,17 +36,17 @@ theorem measure_comap_eq_subtype_coe {α : Type*} {m0 : MeasurableSpace α} {μ 
   {s : Set α} (hs : NullMeasurableSet s μ) {t : Set s}
   (ht : NullMeasurableSet t (μ.comap Subtype.val)) :
     μ.comap Subtype.val t = μ (((↑) : s → α) '' t) :=
-  comap_apply₀ _ _ Subtype.coe_injective (fun _ => MeasurableSet.nullMeasurableSet_subtype_coe hs)
+  comap_apply₀ _ _ Subtype.coe_injective (fun _ => MeasurableSet.nullMeasurableSet_subtypeVal hs)
     ht
 
 lemma subtype {s : Set α} (hs : MeasurableSet s) : NoAtoms' (μ.comap Subtype.val : Measure s) :=
     by
   apply NoAtoms'.mk'
   intro t meas_t ht
-  rw [comap_subtype_coe_apply hs] at ht
+  rw [comap_subtypeVal_apply hs] at ht
   rcases na.exists_measurable_subset_lt (hs.subtype_image meas_t) ht with ⟨r, hrt, _, hr, hr'⟩
-  use Subtype.val ⁻¹' r, preimage_subset hrt injOn_subtype_val
-  rw [comap_subtype_coe_apply hs, comap_subtype_coe_apply hs, image_preimage_eq_of_subset]
+  use Subtype.val ⁻¹' r, preimage_subset hrt injOn_subtypeVal
+  rw [comap_subtypeVal_apply hs, comap_subtypeVal_apply hs, image_preimage_eq_of_subset]
   · use hr, hr'
   · intro x hx
     apply image_subset_range _ t
@@ -299,7 +299,7 @@ def PFun.Monotone [Preorder α] {β : Type*} [Preorder β] (f : α →. β) :=
   ∀ ⦃a b⦄ (ha : a ∈ f.Dom) (hb : b ∈ f.Dom), a ≤ b → f.fn a ha ≤ f.fn b hb
 theorem PFun.Monotone.onDomain [Preorder α] {β : Type*} [Preorder β] {f : α →. β}
   (hf : Monotone f) :
-    _root_.Monotone (fun x : f.Dom ↦ f.fn x x.2) := by
+    _root_.Monotone (fun x : f.Dom ↦ f.fn x x.property) := by
   intro x y hxy
   apply hf
   simpa
@@ -348,7 +348,7 @@ instance ClosedIicTopology.subtype [TopologicalSpace α] [Preorder α] [ClosedIi
     ClosedIicTopology (Subtype p) where
   isClosed_Iic := by
     intro a
-    rw [← preimage_subtype_val_Iic]
+    rw [← preimage_subtypeVal_Iic]
     exact isClosed_induced isClosed_Iic
 
 --TODO: move
@@ -443,7 +443,7 @@ private theorem maximal_monotoneMeasureFamily_contains_total
     · apply PFun.Monotone.insert hSΓ.1
       · simp
       · intro x x_ge hx
-        rw [le_antisymm x.2 x_ge] at hx
+        rw [le_antisymm x.property x_ge] at hx
         contradiction
     exact PFun.Prop_insert (p := fun (t : Set.Iic (μ univ)) St ↦ MeasurableSet St ∧ μ St = t)
       hSΓ.2 ⟨MeasurableSet.univ, rfl⟩
@@ -458,24 +458,24 @@ theorem exists_measurable_sets_measure_eq :
   simp only [mem_ofPred_eq] at hSΓ
   have S_total : ∀ x, x ∈ S.Dom := by
     intro x
-    let s := ⋃ (y : S.Dom) (hyx : y ≤ x), S.fn y y.2
-    let t := ⋂ (y : S.Dom) (hyx : y ≥ x), S.fn y y.2
+    let s := ⋃ (y : S.Dom) (hyx : y ≤ x), S.fn y y.property
+    let t := ⋂ (y : S.Dom) (hyx : y ≥ x), S.fn y y.property
     let s_helper := S.Dom ∩ (Set.Iic x)
-    have s_eq : s = ⋃ (y : s_helper), S.fn y y.2.1 := by
+    have s_eq : s = ⋃ (y : s_helper), S.fn y y.property.1 := by
       unfold s
       apply le_antisymm
       · apply iSup_le
         intro y
         apply iSup_le
         intro hyx
-        apply le_iSup_of_le ⟨y, ⟨y.2, hyx⟩⟩
+        apply le_iSup_of_le ⟨y, ⟨y.property, hyx⟩⟩
         rfl
       · apply iSup_le
         intro y
-        apply le_iSup_of_le ⟨y, y.2.1⟩
-        apply le_iSup_of_le y.2.2
+        apply le_iSup_of_le ⟨y, y.property.1⟩
+        apply le_iSup_of_le y.property.2
         rfl
-    have mono_S : Monotone (fun y : s_helper ↦ S.fn y y.2.1) := by
+    have mono_S : Monotone (fun y : s_helper ↦ S.fn y y.property.1) := by
       intro x y hxy
       apply hSΓ.1
       simpa
@@ -483,23 +483,23 @@ theorem exists_measurable_sets_measure_eq :
       rw [s_eq]
       apply MeasurableSet.iUnion_of_monotone mono_S
       intro y
-      exact (hSΓ.2 y y.2.1).1
+      exact (hSΓ.2 y y.property.1).1
     let t_helper := S.Dom ∩ (Set.Ici x)
-    have t_eq : t = ⋂ (y : t_helper), S.fn y y.2.1 := by
+    have t_eq : t = ⋂ (y : t_helper), S.fn y y.property.1 := by
       unfold t
       apply le_antisymm
       · apply le_iInf
         intro y
-        apply iInf_le_of_le ⟨y, y.2.1⟩
-        apply iInf_le_of_le y.2.2
+        apply iInf_le_of_le ⟨y, y.property.1⟩
+        apply iInf_le_of_le y.property.2
         rfl
       · apply le_iInf
         intro y
         apply le_iInf
         intro hyx
-        apply iInf_le_of_le ⟨y, ⟨y.2, hyx⟩⟩
+        apply iInf_le_of_le ⟨y, ⟨y.property, hyx⟩⟩
         rfl
-    have mono_T : Monotone (fun y : t_helper ↦ S.fn y y.2.1) := by
+    have mono_T : Monotone (fun y : t_helper ↦ S.fn y y.property.1) := by
       intro x y hxy
       apply hSΓ.1
       simpa
@@ -507,24 +507,25 @@ theorem exists_measurable_sets_measure_eq :
       rw [t_eq]
       apply MeasureTheory.NoAtoms'.iInter_of_monotone mono_T
       intro y
-      exact (hSΓ.2 y y.2.1).1
+      exact (hSΓ.2 y y.property.1).1
     have hs : μ s ≤ x := by
       rw [s_eq]
       rw [Monotone.measure_iUnion mono_S]
       apply iSup_le
       intro y
-      rw [(hSΓ.2 y y.2.1).2]
-      exact y.2.2
-    have μt : μ t = ⨅ y : t_helper, μ (S.fn y y.2.1) := by
+      rw [(hSΓ.2 y y.property.1).2]
+      exact y.property.2
+    have μt : μ t = ⨅ y : t_helper, μ (S.fn y y.property.1) := by
       rw [t_eq]
       --TODO: the following should probably be put into some lemma
-      by_cases h : ∃ i : t_helper, μ (S.fn i i.2.1) ≠ μ univ
+      by_cases h : ∃ i : t_helper, μ (S.fn i i.property.1) ≠ μ univ
       · rw [Monotone.measure_iInter mono_T]
         · intro y
-          exact (hSΓ.2 y y.2.1).1.nullMeasurableSet
+          exact (hSΓ.2 y y.property.1).1.nullMeasurableSet
         rcases h with ⟨y, hy⟩
         use y
-        have hy : μ (S.fn y y.2.1) < μ univ := lt_of_le_of_ne (measure_mono (subset_univ _)) hy
+        have hy : μ (S.fn y y.property.1) < μ univ :=
+          lt_of_le_of_ne (measure_mono (subset_univ _)) hy
         rw [← lt_top_iff_ne_top]
         order
       · push Not at h
@@ -539,19 +540,19 @@ theorem exists_measurable_sets_measure_eq :
               simp [this]
             · intro hy
               rw [hy]
-              use hμuniv, x.2
+              use hμuniv, x.property
           simp only [iInter_coe_set, this, mem_singleton_iff, iInter_iInter_eq_left]
           exact (hSΓ.2 _ _).2
         · have h' : Nonempty t_helper := by
-            use ⟨μ univ, self_mem_Iic⟩, hμuniv, x.2
+            use ⟨μ univ, self_mem_Iic⟩, hμuniv, x.property
           simp_rw [h]
           simp
     have ht : x ≤ μ t := by
       rw [μt]
       apply le_iInf
       intro y
-      rw [(hSΓ.2 y y.2.1).2]
-      exact y.2.2
+      rw [(hSΓ.2 y y.property.1).2]
+      exact y.property.2
     have hst : μ t ≤ μ s := by
       contrapose! S_maximal
       obtain ⟨u, meas_u, su, ut, μsu, μut⟩ : ∃ u, MeasurableSet u ∧ s ⊆ u ∧ u ⊆ t ∧ μ s < μ u
@@ -561,7 +562,7 @@ theorem exists_measurable_sets_measure_eq :
         intro a
         simp only [mem_iUnion, mem_iInter, forall_exists_index]
         intro y hy z
-        apply hSΓ.1 y.2.1 _ (y.2.2.trans z.2.2)
+        apply hSΓ.1 y.property.1 _ (y.property.2.trans z.property.2)
         exact hy
       use PFun.insert S ⟨μ u, measure_mono (subset_univ _)⟩ u
       constructor
@@ -570,7 +571,7 @@ theorem exists_measurable_sets_measure_eq :
           · intro y hyu hy
             have hyx : y ≤ x := by
               contrapose! hyu
-              have : y = ⟨y, y.2⟩ := rfl
+              have : y = ⟨y, y.property⟩ := rfl
               rw [this, Subtype.mk_lt_mk]
               rw [← (hSΓ.2 y hy).2]
               apply μut.trans_le
@@ -585,7 +586,7 @@ theorem exists_measurable_sets_measure_eq :
           · intro y huy hy
             have hxy : x ≤ y := by
               contrapose! huy
-              have : y = ⟨y, y.2⟩ := rfl
+              have : y = ⟨y, y.property⟩ := rfl
               rw [this, Subtype.mk_lt_mk]
               rw [← (hSΓ.2 y hy).2]
               apply μsu.trans_le'
@@ -655,12 +656,12 @@ theorem exists_measurable_subset_measure_eq {t : Set α} (ht : NullMeasurableSet
   let ν : Measure u := μ.comap Subtype.val
   have ub' : x ≤ ν univ := by
     unfold ν
-    apply (measure_subtype_coe_le_comap hu.nullMeasurableSet univ).trans'
+    apply (measure_subtypeVal_le_comap hu.nullMeasurableSet univ).trans'
     simpa [hut'.measure_eq]
   have na' : NoAtoms' ν := NoAtoms'.subtype hu
   rcases exists_measurable_set_measure_eq (μ := ν) ub' with ⟨r, meas_r, hrx⟩
   use r, hut.trans' (by simp), hu.subtype_image meas_r
-  rwa [← comap_subtype_coe_apply hu]
+  rwa [← comap_subtypeVal_apply hu]
 
 theorem exists_measurable_between_measure_eq {s t : Set α} (hs : MeasurableSet s)
   (ht : NullMeasurableSet t μ) (h : s ⊆ t) {x : ENNReal} (lb : μ s ≤ x) (ub : x ≤ μ t) :

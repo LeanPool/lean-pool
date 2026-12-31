@@ -221,9 +221,9 @@ theorem enorm_fwdDiffL2_toLp_le (v : V) (G : 𝓢(V, ℂ)) :
     ‖fwdDiffL2 V v (G.toLp 2)‖ₑ ≤ ‖(∂_{v} G : 𝓢(V, ℂ)).toLp 2‖ₑ := by
   have hG : fwdDiff v ((G.toLp 2 : Lp ℂ 2 (volume : Measure V)) : V → ℂ) =ᵐ[volume]
       fwdDiff v (G : V → ℂ) :=
-    higherDiff_congr_ae (G.coeFn_toLp 2 volume) 1 v
+    higherDiff_congr_ae (G.coeFn_toLp (p := 2) (by norm_num) volume) 1 v
   rw [enorm_fwdDiffL2, eLpNorm_congr_ae hG, Lp.eNorm_def,
-    eLpNorm_congr_ae ((∂_{v} G : 𝓢(V, ℂ)).coeFn_toLp 2 volume)]
+    eLpNorm_congr_ae ((∂_{v} G : 𝓢(V, ℂ)).coeFn_toLp (p := 2) (by norm_num) volume)]
   exact eLpNorm_fwdDiff_schwartz_le v G
 
 /-! ### Higher differences of Schwartz functions -/

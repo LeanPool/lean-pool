@@ -48,18 +48,18 @@ theorem OdometerStringRespectCentralCovariance
         (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h) u a b)
         (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h') u a b') := by
     rcases hadj with ⟨hO, hO', ⟨p, p', hp, hp', hshape⟩⟩
-    have hnew : TileOdometer C.1.1
+    have hnew : TileOdometer C.val.val
         (TileTranslation (TileHalfTurn T) u)
         (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h) u a b) :=
-      TileOdometerAffineTranslation C.1.1 (TileHalfTurn T)
+      TileOdometerAffineTranslation C.val.val (TileHalfTurn T)
         (PartialOdometerHalfTurn h) u a b
-        (TileOdometerCentralSymmetry C.1.1 T h hO).1
-    have hnew' : TileOdometer C.1.1
+        (TileOdometerCentralSymmetry C.val.val T h hO).1
+    have hnew' : TileOdometer C.val.val
         (TileTranslation (TileHalfTurn T') u)
         (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h') u a b') :=
-      TileOdometerAffineTranslation C.1.1 (TileHalfTurn T')
+      TileOdometerAffineTranslation C.val.val (TileHalfTurn T')
         (PartialOdometerHalfTurn h') u a b'
-        (TileOdometerCentralSymmetry C.1.1 T' h' hO').1
+        (TileOdometerCentralSymmetry C.val.val T' h' hO').1
     have hs : PartialOdometerSlope
         (PartialOdometerAffineTranslate (PartialOdometerHalfTurn h) u a b) =
         some (-p.1 + (a.re : ℝ), -p.2 + (a.im : ℝ)) := by
@@ -120,8 +120,8 @@ theorem OdometerStringRespectCentralCovariance
   clear hstring
   revert hchain savedString htiles
   have tileTransport : ∀ {ts : List ProtoTile},
-        List.Forall₂ (fun T h => TileOdometer C.1.1 T h) ts hs →
-        List.Forall₂ (fun T h => TileOdometer C.1.1 T h) (ts.map
+        List.Forall₂ (fun T h => TileOdometer C.val.val T h) ts hs →
+        List.Forall₂ (fun T h => TileOdometer C.val.val T h) (ts.map
             (fun T => TileTranslation (TileHalfTurn T) u)) gs := by
       intro ts ho
       revert ho
@@ -132,9 +132,9 @@ theorem OdometerStringRespectCentralCovariance
         cases ho with
         | cons hto hor =>
           rcases hex with ⟨b, rfl⟩
-          exact .cons (TileOdometerAffineTranslation C.1.1
+          exact .cons (TileOdometerAffineTranslation C.val.val
             (TileHalfTurn _) (PartialOdometerHalfTurn h) u a b
-            (TileOdometerCentralSymmetry C.1.1 _ h hto).1) (ih hor)
+            (TileOdometerCentralSymmetry C.val.val _ h hto).1) (ih hor)
       /- induction ho generalizing gs with
       | nil => cases htransform; exact .nil
       | cons hto hor ih =>
@@ -150,7 +150,7 @@ theorem OdometerStringRespectCentralCovariance
   have chainTransport : ∀ {hs gs : List PartialOdometer} {ts : List ProtoTile},
         List.Forall₂ (fun h g => ∃ b : Int,
           g = PartialOdometerAffineTranslate (PartialOdometerHalfTurn h) u a b) hs gs →
-        List.Forall₂ (fun T h => TileOdometer C.1.1 T h) ts hs →
+        List.Forall₂ (fun T h => TileOdometer C.val.val T h) ts hs →
         List.IsChain (fun X Y => LeftLatticeAdjacent C X.1 Y.1 X.2 Y.2) (ts.zip hs) →
         List.IsChain (fun X Y => LeftLatticeAdjacent C X.1 Y.1 X.2 Y.2)
           ((ts.map (fun T => TileTranslation (TileHalfTurn T) u)).zip gs) := by

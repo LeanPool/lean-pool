@@ -87,10 +87,10 @@ private theorem baire :
     (isClosed_eq a.cast_cont continuous_const).locallyCompactSpace
   have cover : ⋃ n, (Subtype.val : S → H) ⁻¹' (orbit '' compactCovering H n) = univ := by
     rw [← preimage_iUnion, ← image_iUnion, iUnion_compactCovering, image_univ]
-    exact eq_univ_of_forall fun y => (a.cast _).mp y.2
+    exact eq_univ_of_forall fun y => (a.cast _).mp y.property
   obtain ⟨n,⟨y,hy⟩,h⟩ := nonempty_interior_of_iUnion_of_closed
     (fun n => ((isCompact_compactCovering H n).image a.orb_cont).isClosed.preimage
-      continuous_subtype_val) cover
+      continuous_subtypeVal) cover
   obtain ⟨g,rfl⟩ := (a.cast _).mp hy
   obtain ⟨_,mem,sub⟩ := (mem_nhds_subtype ..).mp (mem_interior_iff_mem_nhds.mp h)
   refine ⟨g,_,isCompact_compactCovering H n,?_⟩

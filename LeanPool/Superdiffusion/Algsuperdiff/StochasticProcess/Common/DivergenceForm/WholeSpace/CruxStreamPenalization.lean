@@ -339,9 +339,9 @@ theorem analyticPenalizedCube_le_next_add_localizedTail_of_subset
   let u := h1FunctionWithAeRepresentative u0 uRep huRepAe
   let w := h1FunctionWithAeRepresentative zU.toH1Function wRep hwRepAe
   let FW : ScalarL2 W := boundedMeasurableToScalarL2 hW
-    (hf.comp measurable_subtype_coe) (fun y ↦ hf1 y)
+    (hf.comp measurable_subtypeVal) (fun y ↦ hf1 y)
   let FU : ScalarL2 U := boundedMeasurableToScalarL2 hU
-    (hf.comp measurable_subtype_coe) (fun y ↦ hf1 y)
+    (hf.comp measurable_subtypeVal) (fun y ↦ hf1 y)
   have hzWsol := A.penalizedCubeResolventH10_isScalarForcedWeakSolution
     hV n mu hf hf1 outer
   have hzWres := hzWsol.restrictToOpen hW.isOpen hU.isOpen hUW

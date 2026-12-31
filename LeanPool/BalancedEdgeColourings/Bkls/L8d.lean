@@ -166,6 +166,31 @@ private theorem card_filter_erase_two {P : Finset V} {u u' : V}
   ring
 
 open Classical in
+omit [DecidableEq V] in
+private theorem matched_card_bounds (J : V → V → Prop)
+    (hsymm : ∀ u v, J u v → J v u) (huniq : ∀ u v w, J u v → J u w → v = w)
+    (A B : V → Prop) (hside : ∀ u v, A u → J u v → B v)
+    (hside' : ∀ u v, B u → J u v → A v)
+    (hmaxB : #(univ.filter B) ≤ #(univ.filter A) → ∀ u, B u → ∃ v, J u v) :
+    #((univ.filter A).filter fun u => ∃ v, J u v) ≤ #(univ.filter B) ∧
+      (#(univ.filter B) ≤ #(univ.filter A) →
+        #(univ.filter B) ≤ #((univ.filter A).filter fun u => ∃ v, J u v)) := by
+  classical
+  constructor
+  · choose! f hf using fun u (h : u ∈ (univ.filter A).filter fun u => ∃ v, J u v) =>
+      (mem_filter.1 h).2
+    refine card_le_card_of_injOn f (fun u hu => mem_filter.2 ⟨mem_univ _,
+      hside u _ (mem_filter.1 (mem_filter.1 hu).1).2 (hf u hu)⟩) ?_
+    intro u hu u' hu' h
+    exact huniq _ _ _ (hsymm _ _ (hf u hu)) (h ▸ hsymm _ _ (hf u' hu'))
+  · intro hle
+    choose! f hf using fun u (h : u ∈ univ.filter B) => hmaxB hle u (mem_filter.1 h).2
+    refine card_le_card_of_injOn f (fun u hu => mem_filter.2 ⟨mem_filter.2 ⟨mem_univ _,
+      hside' u _ (mem_filter.1 hu).2 (hf u hu)⟩, ⟨u, hsymm _ _ (hf u hu)⟩⟩) ?_
+    intro u hu u' hu' h
+    exact huniq _ _ _ (hsymm _ _ (hf u hu)) (h ▸ hsymm _ _ (hf u' hu'))
+
+open Classical in
 omit [DecidableEq V] [DecidableRel G.Adj] in
 /-- **The move of Lemma 8.** -/
 theorem move8 (hopt : IsOptimal c) (hn2 : ∀ T, cnt c T ≤ 2) (ha : a ∈ Sp) (hb : b ∈ Sp)
@@ -199,27 +224,8 @@ theorem move8 (hopt : IsOptimal c) (hn2 : ∀ T, cnt c T ≤ 2) (ha : a ∈ Sp) 
     · exact absurd hu (fun h' => AV_BV_excl h.1 h')
     · have : d'' = d' := (BV_card h.1).symm.trans (BV_card hu)
       rw [← this]; exact h.2
-  -- counting: the matched vertices of one side inject into the other side
-  have hinjA : ∀ d', #((univ.filter (AV Sm Sp c a b d')).filter fun u => ∃ v, Jx u v) ≤
-      #(univ.filter (BV Sm Sp c a b d')) := by
-    intro d'
-    choose! f hf using fun u (h : u ∈ (univ.filter (AV Sm Sp c a b d')).filter
-      fun u => ∃ v, Jx u v) => (mem_filter.1 h).2
-    refine card_le_card_of_injOn f (fun u hu => mem_filter.2 ⟨mem_univ _,
-      hside d' u _ (mem_filter.1 (mem_filter.1 hu).1).2 (hf u hu)⟩) ?_
-    intro u hu u' hu' h
-    exact hJ.uniq _ _ _ (hJ.symm _ _ (hf u hu)) (h ▸ hJ.symm _ _ (hf u' hu'))
-  have hinjB : ∀ d', #(univ.filter (BV Sm Sp c a b d')) ≤ #(univ.filter (AV Sm Sp c a b d')) →
-      #(univ.filter (BV Sm Sp c a b d')) ≤
-        #((univ.filter (AV Sm Sp c a b d')).filter fun u => ∃ v, Jx u v) := by
-    intro d' hle
-    have hall := hmaxB d' hle
-    choose! f hf using fun u (h : u ∈ univ.filter (BV Sm Sp c a b d')) =>
-      hall u (mem_filter.1 h).2
-    refine card_le_card_of_injOn f (fun u hu => mem_filter.2 ⟨mem_filter.2 ⟨mem_univ _,
-      hside' d' u _ (mem_filter.1 hu).2 (hf u hu)⟩, ⟨u, hJ.symm _ _ (hf u hu)⟩⟩) ?_
-    intro u hu u' hu' h
-    exact hJ.uniq _ _ _ (hJ.symm _ _ (hf u hu)) (h ▸ hJ.symm _ _ (hf u' hu'))
+  have hbounds := fun d' =>
+    matched_card_bounds Jx hJ.symm hJ.uniq _ _ (hside d') (hside' d') (hmaxB d')
   have hAB : #(univ.filter (BV Sm Sp c a b d)) < #(univ.filter (AV Sm Sp c a b d)) := by
     have := hgd d
     have : (g Sm Sp c b d : ℤ) < g Sm Sp c a d := by exact_mod_cast hD
@@ -228,7 +234,7 @@ theorem move8 (hopt : IsOptimal c) (hn2 : ∀ T, cnt c T ≤ 2) (ha : a ∈ Sp) 
   obtain ⟨u, hAu, hfu⟩ : ∃ u, AV Sm Sp c a b d u ∧ ¬ ∃ v, Jx u v := by
     by_contra hne
     push Not at hne
-    have := hinjA d
+    have := (hbounds d).1
     have e : (univ.filter (AV Sm Sp c a b d)).filter (fun u => ∃ v, Jx u v) =
         univ.filter (AV Sm Sp c a b d) :=
       filter_true_of_mem fun u hu => hne u (mem_filter.1 hu).2
@@ -348,7 +354,7 @@ theorem move8 (hopt : IsOptimal c) (hn2 : ∀ T, cnt c T ≤ 2) (ha : a ∈ Sp) 
     split_ifs with hdd
     · subst hdd
       -- two free `a`-side vertices at `d`
-      have hle := hinjB d₁ (le_of_lt hAB)
+      have hle := (hbounds d₁).2 (le_of_lt hAB)
       have hsub : insert u (insert u' ((univ.filter (AV Sm Sp c a b d₁)).filter
           fun u => ∃ v, Jx u v)) ⊆ univ.filter (AV Sm Sp c a b d₁) := by
         intro w hw

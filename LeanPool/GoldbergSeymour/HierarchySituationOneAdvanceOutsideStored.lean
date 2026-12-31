@@ -835,43 +835,32 @@ private theorem helper_outsideA_1255.{u_1, u_2} :
 theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
     [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-    (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
-    (phi : PartialEdgeColoring E k)
-    (ett : ExtendedTashkinovTree G k e0 input T phi)
-    (base : HierarchyBase ett phi)
+    (input : PartialEdgeColoring E k) (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T phi) (base : HierarchyBase ett phi)
     (C : HierarchyCounterexample base)
-    (ctx : HierarchyMinimumCounterexampleContext
-      G k e0 input T phi ett base C)
+    (ctx : HierarchyMinimumCounterexampleContext G k e0 input T phi ett base C)
     (hsituation : HierarchyPathNumber C.hierarchy = 1)
     (hvertexMissing : ∀ (mu : PartialEdgeColoring E k),
       IsProperEdgeColoring G mu → IsOneEdgeUncolored mu e0 →
         ∀ v : V, (MissingColors G mu v).Nonempty)
-    (i : ℕ) (hiLower : 1 ≤ i)
-    (hiUpper : i < HierarchyFullTailLength C - 1)
-    (P : HierarchyReplacementPresentation
-      G k e0 input T phi ett base C ctx)
-    (alpha : Fin k)
-    (hcommon :
-      alpha ∈ MissingColors G P.coloring
-          ((HierarchyFullTailPrefix C i).vertex
+    (i : ℕ) (hiLower : 1 ≤ i) (hiUpper : i < HierarchyFullTailLength C - 1)
+    (P : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) (alpha : Fin k)
+    (hcommon : alpha ∈ MissingColors G P.coloring ((HierarchyFullTailPrefix C i).vertex
             (Fin.last (HierarchyFullTailPrefix C i).length)) ∧
-        alpha ∈ MissingColors G P.coloring
-          (T.vertex (Fin.last T.length)))
+        alpha ∈ MissingColors G P.coloring (T.vertex (Fin.last T.length)))
     (houtside :
       let H := P.counterexample.hierarchy
       alpha ∉ HierarchyStoredColorsAt H (Fin.last H.dividerCount)) :
     i + 1 ∈ HierarchyEligibleCommonMissingIndices
       G k e0 input T phi ett base C ctx := by
   classical
-  have hpathUpper :
-      HierarchyPathNumber C.hierarchy < HierarchyFullTailLength C := by
+  have hpathUpper : HierarchyPathNumber C.hierarchy < HierarchyFullTailLength C := by
     rw [hsituation]
     omega
   have componentData (psi : PartialEdgeColoring E k) (a b : Fin k)
       (hne : a ≠ b) (hproper : IsProperEdgeColoring G psi)
       (B : Finset V) (helem : ColoredVertexSetElementary G psi B)
-      (u v w : V) (hu : u ∈ B) (hv : v ∈ B) (huv : u ≠ v)
-      (hwu : w ≠ u) (hwv : w ≠ v)
+      (u v w : V) (hu : u ∈ B) (hv : v ∈ B) (huv : u ≠ v) (hwu : w ≠ u) (hwv : w ≠ v)
       (hau : a ∈ MissingColors G psi u) (hbv : b ∈ MissingColors G psi v)
       (hw : a ∈ MissingColors G psi w ∨ b ∈ MissingColors G psi w)
       (hsame : TwoColorComponent G psi a b (Sum.inl u) =
@@ -879,20 +868,17 @@ theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
       Disjoint (TwoColorComponent G psi a b (Sum.inl w))
           (TwoColorComponent G psi a b (Sum.inl u)) ∧
         TwoColorPathComponent G psi a b (Sum.inl w) ∧
-        (∀ x ∈ B,
-          MissingColors G (TwoColorComponentSwap G psi a b (Sum.inl w)) x =
+        (∀ x ∈ B, MissingColors G (TwoColorComponentSwap G psi a b (Sum.inl w)) x =
             MissingColors G psi x) := by
     exact P2905_T2_ElementaryTerminalComponent G psi a b hne hproper
       B helem u v w hu hv hwu hwv hau hbv hw hsame
   classical
   open scoped Sym2 in
-    have trans {X Y Z : TreeSequence G e0}
-        (hXY : TreeSequenceInitialSegment X Y)
+    have trans {X Y Z : TreeSequence G e0} (hXY : TreeSequenceInitialSegment X Y)
         (hYZ : TreeSequenceInitialSegment Y Z) :
         TreeSequenceInitialSegment X Z := by
       exact hXY.trans hYZ
-    have common {X Y Z : TreeSequence G e0}
-        (hXZ : TreeSequenceInitialSegment X Z)
+    have common {X Y Z : TreeSequence G e0} (hXZ : TreeSequenceInitialSegment X Z)
         (hYZ : TreeSequenceInitialSegment Y Z) (hXY : X.length ≤ Y.length) :
         TreeSequenceInitialSegment X Y := by
       exact hYZ.of_common_extension hXZ hXY
@@ -928,14 +914,11 @@ theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
         HierarchyFullTailPrefix R.counterexample
           (HierarchyFullTailLength R.counterexample - 1) = B := by
       exact SharedFacts.ReplacementPrefixes.penultimatePrefixEquality (@G) (@k) (@e0) (@input) (@T)
-          (@phi) (@ett) (@base) (@C) (@ctx)
-          (@i) (@starEq) (@htail)
-          (@hlen) (@R)
+          (@phi) (@ett) (@base) (@C) (@ctx) (@i) (@starEq) (@htail) (@hlen) (@R)
     have elementary (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx) :
         ColoredVertexSetElementary G R.coloring (TreeSequenceVertexSet B) := by
       exact SharedFacts.ReplacementPrefixes.penultimatePrefixElementary (@G) (@k) (@e0) (@input)
-          (@T) (@phi) (@ett) (@base) (@C)
-          (@ctx) (@i) (@hlen) (@fullB) (@R)
+          (@T) (@phi) (@ett) (@base) (@C) (@ctx) (@i) (@hlen) (@fullB) (@R)
     have vertexMem (U : TreeSequence G e0) (j : Fin (U.length + 1)) :
         U.vertex j ∈ TreeSequenceVertexSet U := by
       simp only [TreeSequenceVertexSet, Finset.mem_image, Finset.mem_univ, true_and]
@@ -950,8 +933,7 @@ theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
         c ∈ MissingColors G psi (T.vertex (HierarchyFirstMissingPosition psi T c)) := by
       exact TreeSequenceFirstMissingPositionMem hlt
     have firstAt (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
-        (c : Fin k) (j : Fin (B.length + 1))
-        (hc : c ∈ MissingColors G R.coloring (B.vertex j)) :
+        (c : Fin k) (j : Fin (B.length + 1)) (hc : c ∈ MissingColors G R.coloring (B.vertex j)) :
         (HierarchyFirstMissingPosition R.coloring T c).val = j.val := by
       exact TreeSequenceFirstMissingPositionEqCast hBT (elementary R) hc
     have stageSwitch := P2963_T1_TerminalKempeStageSwitch G k e0 input T phi ett base C ctx
@@ -964,12 +946,9 @@ theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
           C.good.gamma (Fin.last C.hierarchy.dividerCount) eta =
             R.counterexample.good.gamma (Fin.last R.counterexample.hierarchy.dividerCount) eta := by
       exact SharedFacts.OutsideAdvancement.lastData (@G) (@k) (@e0) (@input) (@T) (@phi)
-          (@ett) (@base) (@C) (@ctx)
-          (@R)
-    have gammaTransport
-        (R S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
-        (eta : Fin k)
-        (heta : eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy
+          (@ett) (@base) (@C) (@ctx) (@R)
+    have gammaTransport (R S : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
+        (eta : Fin k) (heta : eta ∈ HierarchyStoredColorsAt R.counterexample.hierarchy
           (Fin.last R.counterexample.hierarchy.dividerCount)) :
         eta ∈ HierarchyStoredColorsAt S.counterexample.hierarchy
           (Fin.last S.counterexample.hierarchy.dividerCount) ∧
@@ -989,9 +968,7 @@ theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
         (hhi : t.val < (HierarchyFirstMissingPosition R.coloring T eta).val) :
         R.coloring (T.edge t) ≠ some a := by
       exact SharedFacts.OutsideAdvancement.gammaUnused (@G) (@k) (@e0) (@input) (@T) (@phi)
-          (@ett) (@base) (@C)
-          (@ctx) (@starEq)
-          (@R) (@eta) (@a) (@heta) (@ha) (@t) (@hlo) (@hhi)
+          (@ett) (@base) (@C) (@ctx) (@starEq) (@R) (@eta) (@a) (@heta) (@ha) (@t) (@hlo) (@hhi)
     have outsideA (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
         (c : Fin k) (j : Fin (B.length + 1)) (hj : A.length < j.val)
         (hc : c ∈ MissingColors G R.coloring (B.vertex j)) :
@@ -1005,9 +982,7 @@ theorem HierarchySituationOneAdvanceOutsideStored {V E : Type*}
         c ∉ TashkinovStoredColors R.corresponding.replacementETT.series.data
           (Fin.last R.corresponding.replacementETT.rounds) := by
       exact SharedFacts.OutsideAdvancement.notRaw (@G) (@k) (@e0) (@input) (@T) (@phi) (@ett)
-          (@base) (@C) (@ctx)
-          (@starEq) (@R) (@c)
-          (@hcA) (@hcD)
+          (@base) (@C) (@ctx) (@starEq) (@R) (@c) (@hcA) (@hcD)
     have tailException (R : HierarchyReplacementPresentation G k e0 input T phi ett base C ctx)
         (j : ℕ) (hj : 1 ≤ j) (hjlt : j < T.length - A.length)
         (c : Fin k)

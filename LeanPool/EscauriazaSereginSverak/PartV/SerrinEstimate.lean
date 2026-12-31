@@ -85,7 +85,7 @@ private theorem serrin_memLp_two_of_lintegral_lt_top
     (hf : AEStronglyMeasurable f μ)
     (hlt : (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ) < ⊤) :
     MemLp f 2 μ := by
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf]
   simp only [ENNReal.toReal_ofNat]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hlt.ne

@@ -51,7 +51,9 @@ def liftPath (S : ActiveSearchState M i cut) (p : DDFS.Path S.graph) :
     DDFS.Path (predecessorGraph S.B.state S.B.forest S.B.bud) where
   length := p.length
   vertex := p.vertex
-  adjacent j := (p.adjacent j).2.2
+  adjacent j :=
+    (show S.graph.Edge (p.vertex ⟨j.val, by omega⟩) (p.vertex ⟨j.val + 1, by omega⟩) from
+      p.adjacent j).2.2
 
 theorem path_live (S : ActiveSearchState M i cut) (p : DDFS.Path S.graph)
     (hf : p.first ∈ S.live) (v : Fin n) (hv : p.Contains v) : v ∈ S.live := by
@@ -477,6 +479,15 @@ def prependRemoved (S : ActiveSearchState M i cut) (p : AltPath M)
     apply hh
     exact (S.mem_pathRoots p _).2 ⟨a, congrArg S.B.forest.root he⟩
   let F := R.family.prepend p hp hd
+  have hzero : ∀ j : Fin F.count, j.val = 0 → F.path j = p :=
+    R.family.prepend_path_zero p hp hd
+  have hsucc : ∀ (j : Fin F.count) (k : Fin R.family.count), j.val = k.val + 1 →
+      F.path j = R.family.path k := R.family.prepend_path_succ p hp hd
+  have hindex : ∀ j : Fin F.count, j.val ≠ 0 → ∃ k : Fin R.family.count, j.val = k.val + 1 := by
+    intro j hz
+    have hj := j.isLt
+    change j.val < R.family.count + 1 at hj
+    exact ⟨⟨j.val - 1, by omega⟩, by change j.val = j.val - 1 + 1; omega⟩
   refine {
     state := R.state
     family := F
@@ -488,35 +499,34 @@ def prependRemoved (S : ActiveSearchState M i cut) (p : AltPath M)
     inactive := ?_
     survives := ?_ }
   · intro j
-    change (if h : j.val = 0 then p else R.family.path ⟨j.val - 1, _⟩).length = _
-    split
-    · exact hlen
-    · exact R.lengths _
+    by_cases hz : j.val = 0
+    · rw [hzero j hz]
+      exact hlen
+    · obtain ⟨l, hl⟩ := hindex j hz
+      rw [hsucc j l hl]
+      exact R.lengths l
   · intro j
     by_cases hz : j.val = 0
-    · have he : F.path j = p := dite_eq_left hz
-      rw [he]
+    · rw [hzero j hz]
       exact hlive
-    · have he : F.path j = R.family.path ⟨j.val - 1, by have := j.isLt; change j.val < R.family.count + 1 at this; omega⟩ := dite_eq_right hz
-      rw [he]
+    · obtain ⟨l, hl⟩ := hindex j hz
+      rw [hsucc j l hl]
       intro k
-      exact (S.remove_live _ _ (R.live _ k)).1
+      exact (S.remove_live _ _ (R.live l k)).1
   · intro j
     by_cases hz : j.val = 0
-    · have he : F.path j = p := dite_eq_left hz
-      rw [he]
+    · rw [hzero j hz]
       intro k
       exact R.monotone.inactive _ (S.pathRoots_inactive p k)
-    · have he : F.path j = R.family.path ⟨j.val - 1, by have := j.isLt; change j.val < R.family.count + 1 at this; omega⟩ := dite_eq_right hz
-      rw [he]
-      exact R.inactive _
+    · obtain ⟨l, hl⟩ := hindex j hz
+      rw [hsucc j l hl]
+      exact R.inactive l
   · intro q hdis u v h
     have hpq : p.Disjoint q := hdis ⟨0, by change 0 < R.family.count + 1; omega⟩
     have hRq : ∀ j, (R.family.path j).Disjoint q := by
       intro j
       have hh := hdis ⟨j.val + 1, by change j.val + 1 < R.family.count + 1; omega⟩
-      simpa only [F, AugmentingFamily.prepend, Nat.add_eq_zero_iff, Nat.one_ne_zero,
-        and_false, dite_false, Nat.add_sub_cancel, Fin.eta] using hh
+      rwa [hsucc _ j rfl] at hh
     exact R.survives q hRq u v (h.remove_path hclosed hpq)
 
 /-- Exhausting a complete trigger list yields a maximal family of shortest

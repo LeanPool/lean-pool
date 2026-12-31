@@ -109,7 +109,7 @@ theorem newmanData_delta (N : ℕ) [NeZero N] (Δ : Subgroup (ZMod N)ˣ) :
         hq).ne')
     rw [← Nat.factorization_le_iff_dvd (pow_ne_zero 2 hh) hN]
     intro p
-    rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul, factorization_hDelta]
+    rw [Nat.factorization_pow, smul_apply, smul_eq_mul, factorization_hDelta]
     omega
   h_fact := factorization_hDelta
   gamma := fun _ hp hpN hj => exists_gamma_delta hp hpN hj

@@ -65,7 +65,7 @@ and `h(u) φ ∈ W^{1,p}_0(Ω)` for a Lipschitz `h` constant off `[-M, M]` and a
 `φ ∈ W^{1,p}(Ω)`, then `h(T_M U) φ` is `μd`-integrable and
 `∫ h(T_M U) φ dμd = ∫ f h(u) φ + ∫ g · (h(u) Dφ) + ∫ g · (φ h'(u) G)`: the diffuse measure action
 formula for `h(u) φ` with the
-quasi continuous version `h(ṽ) φ`, `ṽ` a quasi continuous version of `T_M u`, whose gradient is
+quasi continuous version `h(v~) φ`, `v~` a quasi continuous version of `T_M u`, whose gradient is
 `h(u) Dφ + φ h'(u) G` by the chain and product rules for the truncation representative. -/
 theorem DE1_diffuse_product {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩ : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)] (hp : 1 < p)
@@ -131,7 +131,7 @@ theorem DE1_diffuse_product {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Open
     · rw [Set.indicator_of_notMem (show x ∉ {x | |u x| < M} from hux),
         deriv_eq_zero_of_constOutside hhM hhm (not_lt.1 hux)]
       simp only [smul_zero, zero_smul]
-  -- the quasi continuous version `h(ṽ) φ` of `w`
+  -- the quasi continuous version `h(v~) φ` of `w`
   have hwtqc : IsQuasiContinuousOn p (Ω : Set (Fin n → ℝ)) (fun x => h (vt x) * φ x) := by
     intro ε hε
     obtain ⟨O, hO, hc, hfc⟩ := hvtqc ε hε
@@ -147,7 +147,7 @@ theorem DE1_diffuse_product {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Open
         exact mul_le_mul (hCh _) hxφ (abs_nonneg _) hCh0)
   obtain ⟨hI1, -, hI3, hE⟩ := integral_qc_of_representsLoad hn Ω hΩ p hp hf hg hrepr w hw0 hwb
     (fun x => h (vt x) * φ x) hwtqc hwtae
-  -- from `h(ṽ) φ` to `h(T_M U) φ`, `|μd|`-almost everywhere
+  -- from `h(v~) φ` to `h(T_M U) φ`, `|μd|`-almost everywhere
   have hS : MeasurableSet (Problem.dirichlet.carrier Ω) := Ω.isOpen.measurableSet
   have hqe := hvqe vt hvtqc hvtae
   have hpol : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |
@@ -155,7 +155,7 @@ theorem DE1_diffuse_product {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Open
           (min (M : EReal) (U (x : Fin n → ℝ)))).toReal) * φ x)}) := by
     refine isPolar_mono ?_ hqe
     rintro _ ⟨x, hx, rfl⟩
-    refine ⟨x.2, fun hx' => hx ?_⟩
+    refine ⟨x.property, fun hx' => hx ?_⟩
     rw [hx']
   have hae := Capacity.ae_of_qe_of_diffuse hp _ hS hdiff hpol
   rw [SignedMeasure.totalVariation_eq_variation] at hae
@@ -336,7 +336,7 @@ theorem DE1_product_of_tendsto {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.O
     · filter_upwards [hCφ] with x hx
       simp only [Pi.smul_apply, norm_smul]
       have hd : ‖deriv h ((w j).value x)‖ ≤ L := norm_deriv_le_of_lipschitz hL
-      have e : ‖Cφ * (L : ℝ)‖ = Cφ * L := Real.norm_of_nonneg (mul_nonneg hCφ0 L.2)
+      have e : ‖Cφ * (L : ℝ)‖ = Cφ * L := Real.norm_of_nonneg (mul_nonneg hCφ0 L.val_nonneg)
       rw [e, ← mul_assoc, Real.norm_eq_abs (φ x)]
       exact mul_le_mul_of_nonneg_right (mul_le_mul hx hd (norm_nonneg _) hCφ0) (norm_nonneg _)
   have hb4i : ∀ j, Integrable (fun x => dot (g x)

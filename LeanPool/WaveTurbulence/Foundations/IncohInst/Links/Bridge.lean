@@ -173,16 +173,16 @@ def extend {tree : Fin w → TTree} (κ : GNode tree → V) (x : Fin w × Path) 
   if h : x.2 ∈ (tree x.1).nodes then κ ⟨x, h⟩ else 0
 
 theorem extend_node {tree : Fin w → TTree} (κ : GNode tree → V) (a : GNode tree) :
-    extend κ a.1 = κ a := by
+    extend κ a.val = κ a := by
   unfold extend
-  rw [dite_eq_left_of_eq_true (eq_true a.2)]
+  rw [dite_eq_left_of_eq_true (eq_true a.property)]
   rfl
 
 theorem nodeRel_extend {G : Garden w} {κ : GNode G.tree → V} (hκ : IsDecoration G κ)
-    (b : GBranch G.tree) : NodeRel (extend κ) b.1 := by
+    (b : GBranch G.tree) : NodeRel (extend κ) b.val := by
   have h := hκ.1 b
   unfold NodeRel
-  have e : ∀ i : Fin 3, extend κ (addrExt b.1 [i]) = κ (b.child i) := fun i =>
+  have e : ∀ i : Fin 3, extend κ (addrExt b.val [i]) = κ (b.child i) := fun i =>
     extend_node κ (b.child i)
   rw [e 0, e 1, e 2, ← h]
   exact extend_node κ b.toNode
@@ -198,7 +198,7 @@ theorem tree_eq_coupleForest {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G) :
 /-- On a decoded carrier, every decoded pair is a pair of the carrier. -/
 theorem pair_of_decoded {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G)
     {p : (Fin 2 × Path) × (Fin 2 × Path)} (hp : p ∈ Q.raw.2) :
-    ∃ ℓ : GLeaf G.tree, ℓ.1 = p.1 ∧ (G.pair ℓ).1 = p.2 := by
+    ∃ ℓ : GLeaf G.tree, ℓ.val = p.1 ∧ (G.pair ℓ).val = p.2 := by
   have hv := (decodedCouple_pairs_valid Q p hp).1
   rw [← tree_eq_coupleForest hQ] at hv
   refine ⟨⟨p.1, hv⟩, rfl, ?_⟩
@@ -219,14 +219,14 @@ theorem cplDec_of_decoration {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G)
   · intro p hp
     obtain ⟨ℓ, h1, h2⟩ := pair_of_decoded hQ hp
     rw [← h1, ← h2]
-    change extend κ ℓ.toNode.1 = extend κ (G.pair ℓ).toNode.1
+    change extend κ ℓ.toNode.val = extend κ (G.pair ℓ).toNode.val
     rw [extend_node, extend_node]
     exact hκ.2 ℓ
 
 /-- **Conversely, a code decoration restricts to a decoration of the carrier.** -/
 theorem isDecoration_of_cplDec {G : Garden 2} {Q : RegCpl} (hQ : Q.Decodes G)
     {f : Fin 2 × Path → V} (h : CplDec f Q (0, []) (1, [])) :
-    IsDecoration G (fun a : GNode G.tree => f a.1) := by
+    IsDecoration G (fun a : GNode G.tree => f a.val) := by
   constructor
   · intro b
     obtain ⟨⟨j, p⟩, hbm⟩ := b

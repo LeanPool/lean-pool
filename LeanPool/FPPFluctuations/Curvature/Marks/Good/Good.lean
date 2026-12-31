@@ -684,6 +684,108 @@ variable
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
       c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
 
+private theorem good_encounter_exponents {h : ℝ} (hh : 0 < h) (hsmall : h < 1 / 10000) :
+    0 < h / 8 ∧ h / 8 < h / 4 ∧ h / 4 < 1 / 20 ∧ 0 < h / 32 ∧ h / 32 < h / 8 / 2 := by
+  exact ⟨by positivity, by linarith, by linarith, by positivity, by linarith⟩
+
+private theorem good_mark_size_scales {k : ℕ} (hk : 2 ≤ k) {t : ℝ} (ht : |t| ≤ 1) :
+    1 ≤ k ∧ 1 ≤ k ^ 19 ∧ 1 ≤ (k : ℝ) ^ 20 ∧ 0 < (k : ℝ) ^ 20 ∧ |t| ≤ 5 / 4 := by
+  have hk₁ : 1 ≤ k := by omega
+  have hn : 1 ≤ (k : ℝ) ^ 20 := one_le_pow₀ (by exact_mod_cast hk₁)
+  exact ⟨hk₁, one_le_pow₀ hk₁, hn, zero_lt_one.trans_le hn, ht.trans (by norm_num)⟩
+
+private theorem good_mark_eventual_scales {h₀ he C c gl A₀ Br B₀ cf U : ℝ}
+    (hh₀ : 0 < h₀) (hhₑ : h₀ < he / 2) (hh₀' : h₀ < 1 / 10000) (hC : 0 < C) (hc : 0 < c)
+    (hgl : 0 < gl) (hcf : 0 < cf) :
+    ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
+      let n := (k : ℝ) ^ 20
+      (max (Real.log n ^ A₀) (Real.log n ^ Br) * (C * n ^ (-(1 / 200 : ℝ))) ≤
+        n ^ (-(1 / 1000 : ℝ)) * (c * n ^ (h₀ / 100 / 10))) ∧
+      (∀ N u : ℝ, N ≤ 3 * n ^ (1 + h₀ / 100) → n ^ (1 - h₀ / 16) ≤ u → u < N / 2 →
+        N * n ^ (-he) ≤ u ∧ u ≤ N - N * n ^ (-he)) ∧
+      (n ^ (h₀ / 20000) ≤ c ^ 2 * n ^ (h₀ / 100 / 5)) ∧
+      (n ^ (-he) * (C ^ 2 * n ^ (h₀ / 100 + h₀ / 4)) +
+        (Real.log n ^ A₀ + 1) * ((gl ^ 2)⁻¹ * n ^ (-(1 / 20 - h₀ / 4) / 5)) ≤ n ^ (-(h₀ / 2))) ∧
+      (Real.log n ^ (2 * B₀) ≤ 1 * n ^ (cf / 2)) ∧
+      ((2 ≤ Real.log n) ∧ (2 ≤ n ^ (h₀ / 32))) ∧ (2 * U ^ 2 ≤ n) :=
+  repair_eventually_pow_nat (p := 20) (by decide) <|
+    (good_long_slack hC hc hh₀ A₀ Br).and <|
+    (good_long_cut_times hh₀ hhₑ).and <|
+    (good_long_start_width hh₀ hc).and <|
+    (good_long_modulus hh₀ hhₑ hh₀' hgl hC A₀).and <|
+    (repair_eventually_log_rpow_le (2 * B₀) (show 0 < cf / 2 by positivity) one_pos).and <|
+    ((Real.tendsto_log_atTop.eventually_ge_atTop (2 : ℝ)).and
+      ((tendsto_rpow_atTop (show 0 < h₀ / 32 by positivity)).eventually_ge_atTop (2 : ℝ))).and
+      (eventually_ge_atTop (2 * U ^ 2))
+
+private theorem good_encounter_at_site {k : ℕ} {h₀ A₀ : ℝ}
+    (μ : PtNorm 1) (t : ℝ) (pr : LayerProblem) (ω : RSample) (o : Site)
+    (hn₀ : 0 < (k : ℝ) ^ 20) (haMargin : 2 ≤ ((k : ℝ) ^ 20) ^ (h₀ / 32))
+    (ho : o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m) :
+    let n := (k : ℝ) ^ 20
+    let L := k ^ 19
+    let R := 2 * n ^ (1 - h₀ / 8 + h₀ / 32)
+    let d := respShift μ k t
+    let A := Real.log n ^ A₀
+    let encounter := encounterSet μ t (k ^ 20) L 0 pr.m (problemInitPrice μ t pr)
+      (problemFinalPrice μ t pr) A R (primaryField ω)
+    (o.1 < pr.m → |((o.2 * d : ℤ) : ℝ)| ≤ n ^ 3 / 2 →
+      R ≤ ((o.1 * L : ℕ) : ℝ) → R ≤ (((pr.m - o.1) * L : ℕ) : ℝ) →
+      ((o.1 : ℤ), o.2) ∈ encounter) → ((o.1 : ℤ), o.2) ∈ encounter := by
+  intro n L R d A encounter hopen
+  obtain ⟨hi, hlo, hhi, hy⟩ := good_site_bounds ho
+  have hu : R ≤ (o.1 : ℝ) * L := by
+    have hh : R ≤ n ^ (1 - h₀ / 16) := by
+      change 2 * n ^ (1 - h₀ / 8 + h₀ / 32) ≤ _
+      calc
+        _ ≤ n ^ (h₀ / 32) * n ^ (1 - h₀ / 8 + h₀ / 32) :=
+          mul_le_mul_of_nonneg_right haMargin (Real.rpow_nonneg hn₀.le _)
+        _ = n ^ (1 - h₀ / 16) := by
+          rw [← Real.rpow_add hn₀, show h₀ / 32 + (1 - h₀ / 8 + h₀ / 32) = 1 - h₀ / 16 by ring]
+    exact hh.trans (by simpa only [L, n, Nat.cast_pow] using hlo)
+  have hv : R ≤ ((pr.m : ℝ) - o.1) * L := by
+    have hhi' : (o.1 : ℝ) * L < (pr.m : ℝ) * L / 2 := hhi
+    rw [sub_mul]
+    exact hu.trans (by linarith only [hhi'])
+  exact hopen hi (by push_cast; simpa only [Nat.cast_pow] using hy)
+    (by simpa only [Nat.cast_mul] using hu)
+    (by simpa only [Nat.cast_mul, Nat.cast_sub hi.le] using hv)
+
+open Classical in
+private theorem good_failed_encounters_pullback {F : Measure ℝ≥0} {P : Measure (Config 1)}
+    (hmp : MeasurePreserving primaryField (sampleLaw F) P) (S : Finset Site)
+    (μ : PtNorm 1) (t : ℝ) (k L : ℕ) (pr : LayerProblem) (A R : ℝ)
+    (fails : (ℤ × ℤ) → Config 1 → Prop) (hfail : ∀ o, MeasurableSet {ω | fails o ω}) :
+    let B := fun ω => (encounterSet μ t (k ^ 20) L 0 pr.m (problemInitPrice μ t pr)
+      (problemFinalPrice μ t pr) A R ω).filter (fun o => fails o ω)
+    let bad : RSample → Finset Site :=
+      fun ω => S.filter (fun o => ((o.1 : ℤ), o.2) ∈ B (primaryField ω))
+    (∀ o, MeasurableSet {ω | o ∈ bad ω}) ∧
+      Measurable (fun ω => ((bad ω).card : ℝ≥0∞)) ∧
+      (∫⁻ ω, ((bad ω).card : ℝ≥0∞) ∂sampleLaw F) ≤ ∫⁻ ω, ((B ω).card : ℝ≥0∞) ∂P :=
+  have hInj : Function.Injective (fun o : Site => ((o.1 : ℤ), o.2)) := fun a b hab =>
+    Prod.ext (Int.natCast_inj.mp (congrArg Prod.fst hab)) (congrArg (fun p : ℤ × ℤ => p.2) hab)
+  let encounter (ω : Config 1) :=
+    encounterSet μ t (k ^ 20) L 0 pr.m (problemInitPrice μ t pr) (problemFinalPrice μ t pr) A R ω
+  let B (ω : Config 1) := (encounter ω).filter (fun o => fails o ω)
+  let V := Finset.Icc (0 : ℤ) (pr.m : ℤ) ×ˢ
+    Finset.Icc (-(((k ^ 20 : ℕ) : ℤ) ^ 3)) (((k ^ 20 : ℕ) : ℤ) ^ 3)
+  good_bad_count_pullback hmp S V B (fun o => ((o.1 : ℤ), o.2)) hInj
+    (fun ω _ ho => (Finset.mem_filter.mp (Finset.mem_filter.mp ho).1).1)
+    (fun o => by
+      simp only [B, Finset.mem_filter, Set.ofPred_and]
+      exact (good_measurableSet_encounter_mem μ t (k ^ 20) L pr.m pr A R o).inter (hfail o))
+
+private theorem good_mark_lag_nonneg (μ : PtNorm 1) (t B : ℝ) {k : ℕ}
+    (hn : 1 ≤ (k : ℝ) ^ 20) : 0 ≤ lagWindow μ t B (k ^ 20) (k ^ 19) := by
+  simp only [lagWindow, Nat.cast_pow]
+  exact mul_nonneg (Real.rpow_nonneg (Real.log_nonneg hn) _) (Real.sSup_nonneg fun _ h => h.1.le)
+
+private theorem good_mark_length_bound {N n ζ : ℝ} (hn : 1 ≤ n) (hζ : ζ < 1 / 100)
+    (hN : N ≤ 3 * n ^ (1 + ζ)) : N ≤ 3 * n ^ (1.01 : ℝ) :=
+  hN.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn (by linarith))
+    (by norm_num))
+
 include h_long_tight h_siteLambda_sum_moment_le h_siteLambda_pos_mem_encounterSet
   h_optionWalk_repair
   h_marks_units h_encounter_many_fail_le_of_useful h_ae_existsUnique_isLexOptimal
@@ -746,11 +848,7 @@ theorem marks_good_of_inputs
   obtain ⟨A₀, hA₀, henc⟩ := h_siteLambda_pos_mem_encounterSet F hU P hP μ hμ h₀ hh₀ hh₀' B₀ hB
   refine ⟨A₀, hA₀, ?_⟩
   intro T₀ D₀ τ ω₀ hT₀ hD₀ hτ hτ' hω₀
-  have hlam₁ : 0 < h₀ / 8 := by positivity
-  have hlam₁₂ : h₀ / 8 < h₀ / 4 := by linarith
-  have hlam₂ : h₀ / 4 < 1 / 20 := by linarith
-  have hυ : 0 < h₀ / 32 := by positivity
-  have hυ' : h₀ / 32 < h₀ / 8 / 2 := by linarith
+  obtain ⟨hlam₁, hlam₁₂, hlam₂, hυ, hυ'⟩ := good_encounter_exponents hh₀ hh₀'
   obtain ⟨σ, cf, Cf, hσ, hcf, hCf, kf, hmany⟩ :=
     h_encounter_many_fail_le_of_useful F hU P hP μ hμ (h₀ / 8) (h₀ / 4) (h₀ / 32) A₀
       hlam₁ hlam₁₂ hlam₂ hυ hυ' hA₀ T₀ hT₀ D₀ τ hD₀ hτ hτ' ω₀ hω₀
@@ -770,14 +868,8 @@ theorem marks_good_of_inputs
   obtain ⟨kn, hnUpper⟩ := late_respLayers_upper hζ
   obtain ⟨kw, hwidth⟩ := good_large_layer_width μ hgl
     (fun t ht L hL => (hgrowth t (ht.trans (by norm_num)) L L hL le_rfl).2.2)
-  obtain ⟨ka, hasym⟩ := repair_eventually_pow_nat (p := 20) (by decide) <|
-    (good_long_slack hC hc hh₀ A₀ Br).and <|
-    (good_long_cut_times hh₀ hhₑ).and <|
-    (good_long_start_width hh₀ hc).and <|
-    (good_long_modulus hh₀ hhₑ hh₀' hgl hC A₀).and <|
-    (repair_eventually_log_rpow_le (2 * B₀) (show 0 < cf / 2 by positivity) one_pos).and <|
-    ((Real.tendsto_log_atTop.eventually_ge_atTop (2 : ℝ)).and
-      ((tendsto_rpow_atTop hυ).eventually_ge_atTop (2 : ℝ))).and (eventually_ge_atTop (2 * U ^ 2))
+  obtain ⟨ka, hasym⟩ := good_mark_eventual_scales (U := U) (A₀ := A₀) (Br := Br) (B₀ := B₀)
+    hh₀ hhₑ hh₀' hC hc hgl hcf
   let c₅ := min (he / 4) (cf / 2)
   let K := Ce + Cr + 2 * Cl
   refine ⟨σ, c₅, K + Cm + 9 * Cf, hσ, lt_min (by positivity) (by positivity), by positivity,
@@ -794,29 +886,21 @@ theorem marks_good_of_inputs
   let N : ℝ := ((pr.m * L : ℕ) : ℝ)
   let d := respShift μ k t
   let QL := scaleR μ ((k : ℝ) ^ 19) t
-  let WL := scaleW μ ((k : ℝ) ^ 19) t
   let bL := lagWindow μ t B₀ (k ^ 20) L
   let mr (o : Site) (ω : RSample) := siteLambda μ t L d (k ^ 20) pr bL ω o
   let S := siteSet h₀ (k ^ 20) L d pr.m
   let T := radiiExps (k ^ 20) L (h₀ / 8) (h₀ / 4)
-  have hk₁ : 1 ≤ k := (by decide : 1 ≤ 2).trans hk₂
-  have hL : 1 ≤ L := one_le_pow₀ hk₁
-  have hn : 1 ≤ n := one_le_pow₀ (by exact_mod_cast hk₁)
-  have hn₀ := zero_lt_one.trans_le hn
-  have hht : |t| ≤ 5 / 4 := ht.trans (by norm_num)
+  obtain ⟨hk₁, hL, hn, hn₀, hht⟩ := good_mark_size_scales hk₂ ht
   have hm : 1 ≤ pr.m := (repair_one_le_respLayers hk₁ ζ).trans hm₁
   have hNUpper : N ≤ 3 * n ^ (1 + ζ) := good_layers_upper hm₂.le (hnUpper k hkn)
   obtain ⟨tq, htq, _, _, hTq, _, _⟩ := htilt k hkt t ht x hx
   obtain ⟨hQL, _, hQNlo, hQNhi, _⟩ := hunits k hks t ht pr.m hm₁ hm₂ x hx tq htq
-  have hQn : 0 < scaleR μ n t := (FPPLattice.Provider.scaleR_spec μ hn₀ t).1
   have hQNlo' := good_scaleW_lower μ (by positivity : 0 ≤ c * n ^ (ζ / 10)) hQNlo
   have ⟨haSlack, haTime, haStart, haClose, haCost, ⟨hlog, haMargin⟩, hUlarge⟩ := hasym k hka
   have hWl := hwidth k hkw t ht
-  have hLa : 0 ≤ bL := by
-    simp only [bL, lagWindow, Nat.cast_pow]
-    exact mul_nonneg (Real.rpow_nonneg (Real.log_nonneg hn) _)
-      (Real.sSup_nonneg fun _ h => h.1.le)
-  have hslt := good_short_long_slack hn hQn hQL hQNlo haSlack
+  have hLa := good_mark_lag_nonneg μ t B₀ hn
+  have hslt := good_short_long_slack hn
+    (FPPLattice.Provider.scaleR_spec μ hn₀ t).1 hQL hQNlo haSlack
   have hstart' (J : Cls) (a : ℤ) (ha : a ∈ pr.grp J) : |(a : ℝ)| ≤ scaleW μ N tq :=
     (hstarts J a ha).trans (good_start_comparison μ hn₀ haStart hQNlo')
   have hmp := measurePreserving_primaryField F hP
@@ -833,12 +917,11 @@ theorem marks_good_of_inputs
       (good_class_price_ne_bot pr J) (good_class_price_zero pr J (hzero J))
       (good_class_price_finite pr J)
       (fun a ha => good_class_price_bounds pr J (hprices J) (hstart' J) a ha)
-  obtain ⟨Ga, hGa, hta, hga⟩ := repair_measurableWitness P
-    (E := (goodStripBad μ k pr.m tq (1 / 1000) he (goodClassPrice pr .A))ᶜ)
-    (by simpa only [compl_compl, goodStripBad] using hlongProb .A)
-  obtain ⟨Gb, hGb, htb, hgb⟩ := repair_measurableWitness P
-    (E := (goodStripBad μ k pr.m tq (1 / 1000) he (goodClassPrice pr .B))ᶜ)
-    (by simpa only [compl_compl, goodStripBad] using hlongProb .B)
+  have hstrip (J : Cls) := repair_measurableWitness P
+    (E := (goodStripBad μ k pr.m tq (1 / 1000) he (goodClassPrice pr J))ᶜ)
+    (by simpa only [compl_compl, goodStripBad] using hlongProb J)
+  obtain ⟨Ga, hGa, hta, hga⟩ := hstrip .A
+  obtain ⟨Gb, hGb, htb, hgb⟩ := hstrip .B
   let E := (((Ge ∩ Gr) ∩ (primaryField ⁻¹' Ga ∩ primaryField ⁻¹' Gb)) ∩ Gu)
   obtain ⟨hE, htE⟩ := good_common_event hmp hn hCe hCr hCl hGe hGr hGa hGb hGu hte htr hta htb htu
   let R := 2 * n ^ (1 - h₀ / 8 + h₀ / 32)
@@ -854,39 +937,14 @@ theorem marks_good_of_inputs
   let idx (o : Site) : ℤ × ℤ := (o.1, o.2)
   let bad (ω : RSample) := S.filter (fun o => idx o ∈ B (primaryField ω))
   have hsEncounter (o : Site) (ho : o ∈ S) (ω : RSample) (hω : ω ∈ E) (hoPos : 0 < mr o ω) :
-      idx o ∈ encounter (primaryField ω) := by
-    obtain ⟨hi, hlo, hhi, hy⟩ := good_site_bounds ho
-    have hu : R ≤ (o.1 : ℝ) * L := by
-      have hh : R ≤ n ^ (1 - h₀ / 16) := by
-        change 2 * n ^ (1 - h₀ / 8 + h₀ / 32) ≤ _
-        calc
-          _ ≤ n ^ (h₀ / 32) * n ^ (1 - h₀ / 8 + h₀ / 32) :=
-            mul_le_mul_of_nonneg_right haMargin (Real.rpow_nonneg hn₀.le _)
-          _ = n ^ (1 - h₀ / 16) := by
-            rw [← Real.rpow_add hn₀, show h₀ / 32 + (1 - h₀ / 8 + h₀ / 32) = 1 - h₀ / 16 by ring]
-      exact hh.trans (by simpa only [n, Nat.cast_pow] using hlo)
-    have hv : R ≤ ((pr.m : ℝ) - o.1) * L := by
-      rw [sub_mul]
-      exact hu.trans (by linarith only [hhi])
-    simpa only [encounter, idx, Nat.cast_pow] using hge ω hω.1.1.1 o hi
-      (by push_cast; simpa only [Nat.cast_pow] using hy)
-      (by simpa only [L, n, Nat.cast_mul, Nat.cast_pow, R] using hu)
-      (by simpa only [L, n, Nat.cast_mul, Nat.cast_sub hi.le, Nat.cast_pow, R] using hv) hoPos
-  have hBadMem (o : ℤ × ℤ) : MeasurableSet {ω | o ∈ B ω} := by
-    simp only [B, Finset.mem_filter, Set.ofPred_and]
-    refine (good_measurableSet_encounter_mem μ t (k ^ 20) L pr.m pr A R o).inter ?_
-    exact good_measurableSet_many_failed μ t L pr.m pr T σ D₀ τ ω₀ T₀ (loc o)
-  let V := (Finset.Icc (0 : ℤ) (pr.m : ℤ)) ×ˢ
-    (Finset.Icc (-(((k ^ 20 : ℕ) : ℤ) ^ 3)) (((k ^ 20 : ℕ) : ℤ) ^ 3))
-  obtain ⟨hbadMem, hbadCount, hbadIntegral⟩ := good_bad_count_pullback hmp S V B idx
-    (by
-      intro a b hab
-      have h₁ : (a.1 : ℤ) = (b.1 : ℤ) := congrArg Prod.fst hab
-      exact Prod.ext (Int.natCast_inj.mp h₁) (congrArg (fun p : ℤ × ℤ => p.2) hab))
-    (fun ω _ ho => (Finset.mem_filter.mp (Finset.mem_filter.mp ho).1).1) hBadMem
-  have hLen : N ≤ 3 * n ^ (1.01 : ℝ) :=
-    hNUpper.trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hn (by linarith only
-      [hζ'])) (by norm_num))
+      idx o ∈ encounter (primaryField ω) :=
+    good_encounter_at_site μ t pr ω o hn₀ haMargin ho (fun hi hy hu hv => by
+      have hx := hge ω hω.1.1.1 o hi hy (by simpa only [R, n, Nat.cast_pow] using hu)
+        (by simpa only [R, n, Nat.cast_pow] using hv) hoPos
+      simpa only [encounter, idx, A, R, n, Nat.cast_pow] using hx)
+  obtain ⟨hbadMem, hbadCount, hbadIntegral⟩ := good_failed_encounters_pullback hmp S μ t k L pr A R
+    fails (fun o => good_measurableSet_many_failed μ t L pr.m pr T σ D₀ τ ω₀ T₀ (loc o))
+  have hLen := good_mark_length_bound hn hζ' hNUpper
   have hmany' := hmany k hkf t hht 0 pr.m (by exact_mod_cast hm)
     (by simpa only [N, L, n, sub_zero, Int.cast_mul, Int.cast_natCast, Nat.cast_mul, Nat.cast_pow,
       Int.cast_pow] using hLen)
@@ -895,12 +953,10 @@ theorem marks_good_of_inputs
   have hiBad : ∫⁻ ω, ((bad ω).card : ℝ≥0∞) ∂sampleLaw F ≤ ENNReal.ofReal (Cf * n ^ (-cf)) :=
     hbadIntegral.trans (by
       simpa only [B, encounter, fails, loc, T, A, R, d, respShift, L, Nat.cast_pow] using hmany')
-  let a := n ^ (he / 2)
-  let M := 9 * Real.log n ^ (2 * B₀)
   obtain ⟨G, hG, hGgood, hmass⟩ := good_mass_witness (sampleLaw F) S mr
     (fun o => (measurable_siteX μ t L d (k ^ 20) pr bL o).2.add (measurable_siteY μ t L d pr o))
     (fun o ω => late_siteLambda_nonneg μ t L d (k ^ 20) pr bL hLa ω o)
-    E hE bad hbadMem hbadCount M a (by positivity)
+    E hE bad hbadMem hbadCount (9 * Real.log n ^ (2 * B₀)) (n ^ (he / 2)) (by positivity)
     (fun ω hω o _ _ => (late_siteLambda_le_of_unique μ t L d (k ^ 20) pr bL hLa ω (hgu ω hω.2 .A).1
       o).trans
       (good_layer_mass_constant μ t B₀ hB.le (by linarith only [hlog]) hWl)) hI

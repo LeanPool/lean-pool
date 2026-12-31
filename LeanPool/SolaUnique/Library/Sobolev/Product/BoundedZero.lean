@@ -75,7 +75,7 @@ theorem P6_trunc_of_abs_lt (k : ℝ) (hk : 0 < k) {t : ℝ} (ht : |t| < k) : tru
 theorem P6_memSobolev {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ}
     (hr : 1 ≤ r) (w : SobolevSpace Ω r) :
     MemSobolev Ω r hr (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) :=
-  ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+  ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.property⟩
 
 /-- Two bounded graph elements `a`, `b` have a product graph element `a b` with gradient
 `a Db + b Da`. -/
@@ -171,7 +171,7 @@ theorem mul_memW10_of_bounded {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → 
         simp only [hx, ↓reduceIte]
     exact (exists_truncation k hk (u : SobolevSpace Ω r)).unique (hT _) hself
   -- approximants
-  have hu' := u.2
+  have hu' := u.property
   unfold zeroTraceSubspace at hu'
   rw [← SetLike.mem_coe, Submodule.topologicalClosure_coe] at hu'
   obtain ⟨φ, hφS, hφ⟩ := mem_closure_iff_seq_limit.1 hu'

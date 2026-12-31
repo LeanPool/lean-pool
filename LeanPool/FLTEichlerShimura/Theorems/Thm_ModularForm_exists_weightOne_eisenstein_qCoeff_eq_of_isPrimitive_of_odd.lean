@@ -206,7 +206,7 @@ lemma pi_cot_eq_sum (b : ZMod L) (hb : b ≠ 0) :
     rw [show b * (j : ZMod L) = j • b by rw [nsmul_eq_mul, mul_comm], AddChar.map_nsmul_eq_pow,
       hψb]
   have hxL : x ^ L = 1 := by
-    rw [hxdef, ← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+    rw [hxdef, ← Complex.exp_natCast_mul, Complex.exp_eq_one_iff]
     refine ⟨b.val, ?_⟩
     push_cast
     field_simp
@@ -263,6 +263,7 @@ lemma inv_zero_eq (hL : 3 ≤ L) : χ⁻¹ (0 : ZMod L) = 0 := by
   apply MulChar.map_nonunit
   simp
 
+omit [NeZero L] in
 lemma isUnit_entry (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 L) :
     IsUnit (((γ 1 1 : ℤ) : ZMod L)) := by
   have hdet := Matrix.SpecialLinearGroup.det_coe γ
@@ -722,7 +723,7 @@ theorem qExpansion_coeff_E1MF (hL : 3 ≤ L) (n : ℕ) :
     rwa [SlashAction.slash_one] at this
   have hA : AnalyticAt ℂ (cuspFunction 1 ⇑(E1MF L χ hL)) 0 :=
     analyticAt_cuspFunction_zero one_pos (periodic_E1MF L χ hL) (E1_mdifferentiable L χ hL) hbdd
-  exact (qExpansion_coeff_unique (E1MF L χ hL) one_pos hA (hasSum_E1 L χ hL) n).symm
+  exact (qExpansion_coeff_unique one_pos hA (hasSum_E1 L χ hL) n).symm
 
 theorem main (hχ : χ.IsPrimitive) (hodd : χ.Odd) :
     ∃ E : ModularForm (CongruenceSubgroup.Gamma1 L) 1,

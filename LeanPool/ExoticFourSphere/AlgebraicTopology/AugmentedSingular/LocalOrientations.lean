@@ -105,12 +105,12 @@ def sectionGerms : LocalTrivializations (fun x => PrimitiveTorsor {x} z') k (ope
    : ℝ)<1)).image (p.isOpenEmbedding_chart x).continuous
  cover x := ⟨x, p.mem_openPatch x⟩
  branch i x := ((p.orientationPatch i).primitiveEquiv h).trans (Equiv.ofBijective _
-   ((p.orientationPatch i).bijective_toStalk h (p.patch_subset i x.2)))
+   ((p.orientationPatch i).bijective_toStalk h (p.patch_subset i x.property)))
  isOpen_agreement i j a b := open_agreement (p := patch_subset p i) (q :=
    patch_subset p j) (isOpen_patch p i) (isOpen_patch p j) ((p.orientationPatch
    i).primitiveEquiv h a) ((p.orientationPatch j).primitiveEquiv h b)
 lemma sectionGerms_apply (i : X) (x : openPatch p i) (a) :
-    (sectionGerms p z' h).branch i x a = toLocalHomology (p.patch_subset i x.2)
+    (sectionGerms p z' h).branch i x a = toLocalHomology (p.patch_subset i x.property)
     ((p.orientationPatch i).primitiveEquiv h a) := rfl
 end EuclideanAtlas
 

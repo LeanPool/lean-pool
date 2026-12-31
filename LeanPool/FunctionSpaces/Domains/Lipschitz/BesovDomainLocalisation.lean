@@ -174,14 +174,15 @@ theorem exists_hasWeakLineDeriv_of_modNormOn_lt_top {r : ℕ} (hr : 2 ≤ r)
   have hr' : (1 : ℝ) < r := by exact_mod_cast Nat.lt_of_lt_of_le one_lt_two hr
   obtain ⟨C, hC, hext⟩ := hasBesovExtension Ω 2 two_ne_top r 1 one_pos hr' 2 one_le_two
   obtain ⟨F, hFg, hFle⟩ := hext g hg
-  have hF : MemSobolev 1 F := (memSobolev_one_iff_modulus hr F).2
+  have hF : MemSobolev 1 (SeminormLp.ofLp F) := (memSobolev_one_iff_modulus hr F).2
     (hFle.trans_lt (ENNReal.mul_lt_top hC.lt_top hg))
   have hFg' : (F : V → ℂ) =ᵐ[volume.restrict (interior Ω)] g :=
     ae_mono (Measure.restrict_mono interior_subset le_rfl)
       ((indicatorLp_eq_iff_ae_eq_restrict _).1 hFg)
-  choose G hG hFG using fun j : Fin (finrank ℝ V) => hF.2 1 le_rfl fun _ => gridBasis V j
+  choose G hFG using fun j : Fin (finrank ℝ V) =>
+    (memSobolev_iff_exists_hasWeakLineDeriv_of_pos F).1 hF 1 le_rfl fun _ => gridBasis V j
   have hG' : ∀ j, MemLp (G j) 2 (volume.restrict (interior Ω)) := fun j =>
-    (hG j).mono_measure (by rw [volume_restrict_top]; exact Measure.restrict_le_self)
+    (Lp.memLp (G j)).restrict _
   exact ⟨fun j => (hG' j).toLp _, fun j =>
     ((hFG j).mono le_top).congr_ae hFg' (hG' j).coeFn_toLp.symm⟩
 

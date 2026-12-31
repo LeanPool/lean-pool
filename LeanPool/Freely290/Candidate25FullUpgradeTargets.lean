@@ -19,11 +19,9 @@ Finite checks and representation data for escalation candidate 25.
 @[expose] public section
 namespace Freely290
 
-/-- The candidate 25 full upgrade quad target cross data used in the quadratic-form certificates.
--/
-def candidate25FullUpgradeQuadTargetCross (i : Fin 848) : Fin 3 → ℤ :=
-  (if i.val < 424 then
-    (if i.val < 212 then
+/-- Chunk 0 of the table `candidate25FullUpgradeQuadTargetCross`. -/
+def candidate25FullUpgradeQuadTargetCrossChunk0 (i : Fin 848) : Fin 3 → ℤ :=
+  if i.val < 212 then
       (if i.val < 106 then
         (if i.val < 53 then
           (if i.val < 26 then
@@ -191,9 +189,11 @@ def candidate25FullUpgradeQuadTargetCross (i : Fin 848) : Fin 3 → ℤ :=
                     ![-4, -9, 12], ![-6, -5, 13], ![-3, -10, 9], ![-4, -6, -3],
                     ![-7, -4, 4], ![-7, -1, 10]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 397) 0))))
-  else
-    (if i.val < 636 then
+              (i.val - 397) 0)))
+
+/-- Chunk 1 of the table `candidate25FullUpgradeQuadTargetCross`. -/
+def candidate25FullUpgradeQuadTargetCrossChunk1 (i : Fin 848) : Fin 3 → ℤ :=
+  if i.val < 636 then
       (if i.val < 530 then
         (if i.val < 477 then
           (if i.val < 450 then
@@ -352,7 +352,13 @@ def candidate25FullUpgradeQuadTargetCross (i : Fin 848) : Fin 3 → ℤ :=
                     ![0, 0, -2], ![-1, 0, 0], ![0, -1, 2], ![0, -1, 0], ![0, -1, 1],
                     ![0, 0, -1], ![0, 0, 0]] :
                   Array (Fin 3 → ℤ)).getD
-              (i.val - 821) 0)))))
+              (i.val - 821) 0)))
+
+/-- The candidate 25 full upgrade quad target cross data used in the quadratic-form certificates.
+-/
+def candidate25FullUpgradeQuadTargetCross (i : Fin 848) : Fin 3 → ℤ :=
+  (if i.val < 424 then candidate25FullUpgradeQuadTargetCrossChunk0 i else
+    candidate25FullUpgradeQuadTargetCrossChunk1 i)
 
 /-- The candidate 25 full upgrade quad target data used in the quadratic-form certificates. -/
 def candidate25FullUpgradeQuadTarget (i : Fin 848) : Matrix (Fin 4) (Fin 4) ℤ :=

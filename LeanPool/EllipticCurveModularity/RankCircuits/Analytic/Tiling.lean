@@ -115,7 +115,8 @@ def Tiling.power {e : G → E} {v : ℝ} [SigmaFinite (volume : Measure E)]
     exact fun i ↦ T.norm_le_rad _ (hy i trivial)
   meas := MeasurableSet.univ_pi (fun _ ↦ T.meas)
   vol := by
-    simp [volume_pi, Measure.pi_pi, T.vol, Real.exp_nat_mul, ENNReal.ofReal_pow (Real.exp_pos _).le]
+    simp [volume_pi, Measure.pi_pi, T.vol, Real.exp_natCast_mul,
+        ENNReal.ofReal_pow (Real.exp_pos _).le]
   partitions x := by
     choose g hg hu using fun i ↦ T.partitions (x i)
     exact ⟨g, fun i _ ↦ hg i, fun _ h ↦ funext fun i ↦ hu i _ (h i trivial)⟩
@@ -129,7 +130,7 @@ theorem tiling_basis [DecidableEq ι] [AddCommGroup G] (e : ι → G →+ ℝ)
     ∃ T : Tiling (fun g i ↦ e i g) v, T.rad = 1 + ∑ j, ‖fun i ↦ e i (b j)‖ := by
   let A := Matrix.of fun i j ↦ e i (b j)
   have hA : |LinearMap.det (A.toLin')| = Real.exp v := by
-    rwa [← LinearMap.det_toMatrix', LinearMap.toMatrix'_toLin']
+    rwa [Matrix.toLin'_apply', ← LinearMap.det_toMatrix', Matrix.toMatrix'_mulVecLin]
   have hne : LinearMap.det A.toLin' ≠ 0 :=
     abs_pos.mp (hA ▸ Real.exp_pos _)
   let f := (A.toLin'.equivOfDetNeZero hne).toContinuousLinearEquiv

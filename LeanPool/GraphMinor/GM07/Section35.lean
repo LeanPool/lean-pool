@@ -266,28 +266,28 @@ theorem drawing_local_arc [T2Space S] {j : S → T} (hj : IsClosedEmbedding j)
   have ht0 : (0 : ℝ) < t := ht.1
   have ht1 : (t : ℝ) < 1 := ht.2
   let φ : unitInterval → unitInterval := fun u =>
-    ⟨(t.1 + u.1) / 2, by have := u.2.1; linarith, by have := u.2.2; linarith⟩
+    ⟨(t.val + u.val) / 2, by have := u.property.1; linarith, by have := u.property.2; linarith⟩
   have hφc : Continuous φ := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
   have hφ0 : ∀ u, 0 < φ u := fun u => by
-    have h2 : 0 ≤ u.1 := u.2.1
-    change (0 : ℝ) < (t.1 + u.1) / 2
+    have h2 : 0 ≤ u.val := u.property.1
+    change (0 : ℝ) < (t.val + u.val) / 2
     linarith
   have hφ1 : ∀ u, φ u < 1 := fun u => by
-    have h2 : u.1 ≤ 1 := u.2.2
-    change (t.1 + u.1) / 2 < (1 : ℝ)
+    have h2 : u.val ≤ 1 := u.property.2
+    change (t.val + u.val) / 2 < (1 : ℝ)
     linarith
   have hφi : ∀ u, φ u ∈ Ioo (0 : unitInterval) 1 := fun u => ⟨hφ0 u, hφ1 u⟩
   have hφt : φ t = t := Subtype.ext (by simp only [φ]; ring)
   let a : unitInterval → T := fun u => j (γ (φ u))
   have ha : IsArcMap a := ⟨hj.continuous.comp (hγc.comp hφc), fun u v h => by
     have h2 := hinj (hφi u) (hφi v) (hj.injective h)
-    have h3 : (t.1 + u.1) / 2 = (t.1 + v.1) / 2 := congrArg Subtype.val h2
+    have h3 : (t.val + u.val) / 2 = (t.val + v.val) / 2 := congrArg Subtype.val h2
     exact Subtype.ext (by linarith)⟩
   have hγe : ∀ u ∈ Ioo (0 : unitInterval) 1, γ u ∈ e := fun u hu => himg ▸ mem_image_of_mem γ hu
-  let c₁ : unitInterval := ⟨t.1 / 2, by linarith, by linarith⟩
-  let c₂ : unitInterval := ⟨(t.1 + 1) / 2, by linarith, by linarith⟩
+  let c₁ : unitInterval := ⟨t.val / 2, by linarith, by linarith⟩
+  let c₂ : unitInterval := ⟨(t.val + 1) / 2, by linarith, by linarith⟩
   let Y₀ : Set S := (G.U \ e) ∪ γ '' Iic c₁ ∪ γ '' Ici c₂
   have hY₀ : IsClosed Y₀ := ((isClosed_U_sdiff_edge G he).union (isClosed_Iic.isCompact.image
     hγc).isClosed).union (isClosed_Ici.isCompact.image hγc).isClosed
@@ -306,10 +306,10 @@ theorem drawing_local_arc [T2Space S] {j : S → T} (hj : IsClosedEmbedding j)
     rintro ((h2 | ⟨r, hr, e'⟩) | ⟨r, hr, e'⟩)
     · exact h2.2 hxe
     · rw [hnot r e'] at hr
-      have : t.1 ≤ t.1 / 2 := hr
+      have : t.val ≤ t.val / 2 := hr
       linarith
     · rw [hnot r e'] at hr
-      have : (t.1 + 1) / 2 ≤ t.1 := hr
+      have : (t.val + 1) / 2 ≤ t.val := hr
       linarith
   refine ⟨a, (j '' Y₀)ᶜ, ha, (hj.isClosedMap _ hY₀).isOpen_compl, fun ⟨x', hx',
     e'⟩ => hxY (hj.injective e' ▸ hx'), ⟨t, ht, by simp only [a, hφt]⟩, ?_, ?_⟩
@@ -327,10 +327,11 @@ theorem drawing_local_arc [T2Space S] {j : S → T} (hj : IsClosedEmbedding j)
     have h4 : r < c₂ := by
       by_contra h
       exact hx'Y (.inr ⟨r, not_lt.mp h, rfl⟩)
-    have h3' : t.1 / 2 < r.1 := h3
-    have h4' : r.1 < (t.1 + 1) / 2 := h4
-    refine ⟨⟨2 * r.1 - t.1, by linarith, by linarith⟩, ?_⟩
-    have : φ ⟨2 * r.1 - t.1, by linarith, by linarith⟩ = r := Subtype.ext (by simp only [φ]; ring)
+    have h3' : t.val / 2 < r.val := h3
+    have h4' : r.val < (t.val + 1) / 2 := h4
+    refine ⟨⟨2 * r.val - t.val, by linarith, by linarith⟩, ?_⟩
+    have : φ ⟨2 * r.val - t.val, by linarith, by linarith⟩ = r :=
+        Subtype.ext (by simp only [φ]; ring)
     simp only [a, this]
 
 /-- **Joining two points of a disc.** Two points of `bd(Σ)` in the boundary of a disc, whose inside

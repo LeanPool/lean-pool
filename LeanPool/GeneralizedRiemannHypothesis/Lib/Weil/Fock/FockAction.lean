@@ -36,15 +36,16 @@ noncomputable def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι
   .sumArrowLequivProdArrow ..).symm.toContinuousLinearEquiv with toFun x := (x.1 ⊕ᵥ x.2) ∘
   e.symm } <;> simp_all [← exp_add, ← e.sum_comp, funext_iff, dotProduct, signMatrix] <;> grind
 
-@[simp] lemma unitary_smul_eq_mulVec {ε} (g : USign ε) (x : ι → ℂ) : g • x = g.1.1 *ᵥ x := rfl
+@[simp] lemma unitary_smul_eq_mulVec {ε} (g : USign ε) (x : ι → ℂ) : g • x = g.val.val *ᵥ x := rfl
 
 /-- The linear action of U(ε) on ℂ^ι, preserving β and the measure, with multiplier Δ(g) =
 conj(det d), d the negative–negative block of g, and trivial cocycle for the Gaussian. -/
 noncomputable def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι) realVac (USign ε) :=
-  ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_haar ·.1.det_ne_zero]⟩),
+  ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_haar ·.val.det_ne_zero]⟩),
   realMultiplier, by fun_prop [realMultiplier], by simp, by simp [↓principalMinor_coe_inv],
   fun g h ↦ by
-  set k := g * h; let T x := posProj ε + (1 - posProj ε) * x; let J := h.1.1.fromBlocks 0 0 k.1.1
+  set k := g * h; let T x := posProj ε + (1 - posProj ε) * x; let J :=
+      h.val.val.fromBlocks 0 0 k.val.val
   have := (integral_gauss (A :=
   ofReal 2⁻¹ • (Jᴴ * J + fromBlocks 1 (1 + signMatrix ε) (1 - signMatrix ε) 1)) ?P 0).symm
   focus
@@ -53,9 +54,9 @@ noncomputable def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι
       ?P), MeasureTheory.integral_prod _ (.of_integral_ne_zero (by aesop))] at *
     convert! this using 6
     focus
-      rw [show _ • _ = ((T h).fromBlocks (1 - posProj ε) 0 (T ↑k⁻¹ * k.1.1))ᴴ *
+      rw [show _ • _ = ((T h).fromBlocks (1 - posProj ε) 0 (T ↑k⁻¹ * k.val.val))ᴴ *
           (posProj ε).fromBlocks (posProj ε - 1) 1 1 *
-          fromBlocks 1 1 (-T h) (-T h + T ↑g⁻¹ * k.1.1) by
+          fromBlocks 1 1 (-T h) (-T h + T ↑g⁻¹ * k.val.val) by
           linear_combination (norm := (
             simp +zetaDelta only [ofReal_inv, ofReal_ofNat, Subgroup.coe_mul, Units.val_mul,
               fromBlocks_conjTranspose, conjTranspose_zero, conjTranspose_mul,
@@ -68,7 +69,7 @@ noncomputable def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι
               _) (posProj _), mul_neg, neg_zero, sub_zero, sub_add_sub_cancel, sub_eq_zero,
               fromBlocks_inj]
             split_ands <;> module))
-            congr(ofReal 2⁻¹ • fromBlocks $(h.2) 0 0 (-$(k.2)))]
+            congr(ofReal 2⁻¹ • fromBlocks $(h.property) 0 0 (-$(k.property)))]
   all_goals simp only [realMultiplier, ← principalMinor_coe_inv, InvMemClass.coe_inv,
     coe_units_inv, mul_assoc, ↓det_mul, fromBlocks_conjTranspose, conjTranspose_zero,
     conjTranspose_sub, conjTranspose_one, posProj_mul_self, conjTranspose_mul,

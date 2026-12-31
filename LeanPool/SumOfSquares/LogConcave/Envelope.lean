@@ -153,7 +153,7 @@ private lemma le_three_mul_exp_right (hp : IsLogConcave p)
   calc p t ≤ (1 / 2) ^ n * √2 := key
     _ ≤ Real.exp (-13 / 32) ^ n * (3 * Real.exp (-15 / 32)) := by gcongr
     _ = 3 * Real.exp (-(13 * n + 15) / 32) := by
-        rw [← Real.exp_nat_mul, mul_left_comm, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, mul_left_comm, ← Real.exp_add]
         ring_nf
     _ ≤ 3 * Real.exp (-t / 32) := by gcongr
 

@@ -57,8 +57,8 @@ def ginibreHamiltonianOUSublevelDomain (n : ℕ) (R : ℝ) : Set (Configuration 
 sublevel domain `ginibreHamiltonianOUSublevelDomain n R` (and `T` if it never does). -/
 def ginibreHamiltonianOUSublevelStop {Ω : Type*} (n : ℕ) (α : ℝ) (z : Configuration n)
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (R : ℝ) (T : ℝ≥0) (ω : Ω) : ℝ≥0 :=
-  hittingBtwn (ginibreHamiltonianOUReferenceProcess n α z B)
-    (ginibreHamiltonianOUSublevelDomain n R)ᶜ 0 T ω
+  Function.hittingBtwn (ginibreHamiltonianOUReferenceProcess n α z B · ω)
+    (ginibreHamiltonianOUSublevelDomain n R)ᶜ 0 T
 
 theorem ginibreHamiltonianOUSublevelStop_eq_horizon_of_stays {Ω : Type*}
     (n : ℕ) (α : ℝ) (z : Configuration n)
@@ -71,7 +71,7 @@ theorem ginibreHamiltonianOUSublevelStop_eq_horizon_of_stays {Ω : Type*}
           := by
     rintro ⟨t, ht, hmem⟩
     exact hmem (hStay t ht.2)
-  unfold ginibreHamiltonianOUSublevelStop hittingBtwn
+  unfold ginibreHamiltonianOUSublevelStop Function.hittingBtwn
   rw [ite_eq_right hh]
 
 /-- On the literal survival event the stopped reference is the full actual OU path. -/
@@ -122,7 +122,7 @@ theorem ginibreHamiltonianOUSublevelStop_mem_complement_of_not_stays {Ω : Type*
     obtain ⟨t, ht, hm⟩ := he
     exact ⟨t, ht, hm⟩
   have hm := hClosed.csInf_mem hNon (OrderBot.bddBelow _)
-  unfold ginibreHamiltonianOUSublevelStop hittingBtwn
+  unfold ginibreHamiltonianOUSublevelStop Function.hittingBtwn
   rw [ite_eq_left he]
   exact hm.2
 
@@ -165,9 +165,9 @@ theorem ginibreHamiltonianOU_reference_sublevel_stopped_exists {Ω : Type*} [mAm
   let U := ginibreHamiltonianOUReferenceProcess n α z B
   have hUC := ginibreHamiltonianOUReferenceProcess_continuous n α z B
   have hUA := ginibreHamiltonianOUReferenceProcess_stronglyAdapted n α z B P hB
-  let θ := hittingBtwn U Gᶜ 0 T
+  let θ := fun ω => Function.hittingBtwn (U · ω) Gᶜ 0 T
   have hStop := ginibreContinuous_closed_exit_isStoppingTime _ U hUA hUC Gᶜ hG.isClosed_compl T
-  have hθT (ω : Ω) : θ ω ≤ T := hittingBtwn_le ω
+  have hθT (ω : Ω) : θ ω ≤ T := Function.hittingBtwn_le _ _ _ _
   have hθpos (ω : Ω) : 0 < θ ω :=
     drivenContinuous_closed_hitting_pos U Gᶜ hG.isClosed_compl T hT ω (hUC ω)
       (by simpa [U, ginibreHamiltonianOUReferenceProcess_zero] using hGz)
@@ -204,7 +204,7 @@ theorem ginibreHamiltonianOU_reference_sublevel_stopped_exists {Ω : Type*} [mAm
     apply intervalIntegral.integral_congr
     intro s hs
     have hsI : s ∈ Icc (0 : ℝ) (t : ℝ) := by
-      simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from t.property)] using hs
+      simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from t.val_nonneg)] using hs
     have hst : s.toNNReal ≤ t := Real.toNNReal_le_iff_le_coe.mpr hsI.2
     change (-2*α/(n : ℝ)) • U s.toNNReal ω = (-2*α/(n : ℝ)) • U (min s.toNNReal (θ ω)) ω
     rw [min_eq_left (hst.trans ht)]

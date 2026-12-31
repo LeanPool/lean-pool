@@ -325,7 +325,7 @@ theorem transversePrimitiveField_word_succ [CompleteSpace E] (p : Fin 2) {sX sZ 
     · rw [hJ]
       exact continuous_const
     · rw [he z]
-      simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero] using hC0
+      simpa only [iteratedFDeriv_fun_zero, norm_zero] using hC0
 
 /-- The slow jets of any fast word of a transverse primitive, through fast order one above the
 source: continuous in the fast variable, and bounded on the unit cell by `2 ^ (i + 1)` times the
@@ -715,6 +715,97 @@ theorem liftPhysConst_nonneg (H N Acl r kres Nχ : ℕ) (Dχ : ℝ) :
         CoarseFluxDiff.fluxWordConst_nonneg n Acl r i))))) ?_
   exact mul_nonneg (by norm_num) (ChartTransport.densConst_nonneg kres 0 2 _)
 
+omit [DecidableEq ι] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
+  [∀ i, FiniteDimensional ℝ (h i)] in
+private theorem fluxInt_grade_word_sum_bound (π : ι → ℝ) (H N Acl r j : ℕ) (hj : j ≤ r)
+    (rs e ρ εc θ : ℝ) (Gh : ℕ → Vec 2 → Fin 2 → ∀ i, h i)
+    (G : Vec 2 → Fin 2 → ∀ i, h i)
+    (hG : G = fun y l => ∑ hh ∈ Finset.range (H + 1), Gh hh y l)
+    (hGhc : ∀ hh ∈ Finset.range (H + 1), ∀ i, i ≤ r → ∀ l,
+      ContDiff ℝ (i : ℕ∞) (fun y => Gh hh y l))
+    (X0 : ℝ≥0∞)
+    (hgrade : ∀ hh, hh ≤ H → ∀ i, i ≤ r → ∀ w : DerivativeWord2 i,
+      fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => Gh hh x' l) x) ≤
+        ENNReal.ofReal (2 * N * (e / ρ) ^ 2 * εc ^ 2 * θ ^ 2 *
+          ∑ n ∈ Finset.Icc 1 N, CoarseFluxDiff.fluxWordConst n Acl r i) * X0) :
+    ∑ i ∈ Finset.range (j + 1), ∑ w : DerivativeWord2 i,
+      fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) ≤
+      ENNReal.ofReal (∑ i ∈ Finset.range (r + 1), (2 : ℝ) ^ i *
+        (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
+          CoarseFluxDiff.fluxWordConst n Acl r i))) *
+        (ENNReal.ofReal ((e / ρ) ^ 2 * εc ^ 2 * θ ^ 2) * X0) := by
+  have hcw : ∀ i, 0 ≤ ((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
+      CoarseFluxDiff.fluxWordConst n Acl r i) := fun i =>
+    mul_nonneg (by positivity) (mul_nonneg (by positivity) (Finset.sum_nonneg fun n _ =>
+      CoarseFluxDiff.fluxWordConst_nonneg n Acl r i))
+  set Y0 : ℝ≥0∞ := ENNReal.ofReal ((e / ρ) ^ 2 * εc ^ 2 * θ ^ 2) * X0 with hY0
+  have hw : ∀ i ∈ Finset.range (j + 1), ∀ w : DerivativeWord2 i,
+      fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) ≤
+        ENNReal.ofReal (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
+          CoarseFluxDiff.fluxWordConst n Acl r i)) * Y0 := by
+    intro i hi w
+    have hir : i ≤ r := (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)).trans hj
+    have e1 : (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) = fun x l =>
+        ∑ hh ∈ Finset.range (H + 1), rs ^ i • orderedDerivative w (fun x' => Gh hh x' l) x := by
+      funext x l
+      rw [hG]
+      rw [MixedTail.orderedDerivative_sum _ w fun hh hhm => hGhc hh hhm i hir l, Finset.smul_sum]
+    have hsum := fluxInt_sum_le (Finset.range (H + 1)) (fun hh x l => rs ^ i •
+        orderedDerivative w (fun x' => Gh hh x' l) x)
+      (fun hh hhm l => (continuous_orderedDerivative w (hGhc hh hhm i hir l)).fun_const_smul
+        (rs ^ i)) π
+    refine (le_of_eq (congrArg (fluxInt π) e1)).trans (hsum.trans ?_)
+    have hsc : ENNReal.ofReal (2 * N * (e / ρ) ^ 2 * εc ^ 2 * θ ^ 2 *
+        ∑ n ∈ Finset.Icc 1 N, CoarseFluxDiff.fluxWordConst n Acl r i) * X0 =
+        ENNReal.ofReal (2 * N * ∑ n ∈ Finset.Icc 1 N, CoarseFluxDiff.fluxWordConst n Acl r i) *
+          Y0 := by
+      rw [hY0, ← mul_assoc, ← ENNReal.ofReal_mul (mul_nonneg (by positivity)
+        (Finset.sum_nonneg fun n _ => CoarseFluxDiff.fluxWordConst_nonneg n Acl r i))]
+      congr 2
+      ring
+    calc ((Finset.range (H + 1)).card : ℝ≥0∞) * ∑ hh ∈ Finset.range (H + 1),
+          fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => Gh hh x' l) x)
+        ≤ ((Finset.range (H + 1)).card : ℝ≥0∞) * ∑ _hh ∈ Finset.range (H + 1),
+            ENNReal.ofReal (2 * N * ∑ n ∈ Finset.Icc 1 N,
+              CoarseFluxDiff.fluxWordConst n Acl r i) * Y0 := by
+          gcongr with hh hhm
+          exact (hgrade hh (Nat.lt_succ_iff.1 (Finset.mem_range.1 hhm)) i hir w).trans_eq hsc
+      _ = _ := by
+          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← mul_assoc, ← mul_assoc]
+          congr 1
+          rw [ENNReal.ofReal_mul (p := ((H + 1 : ℕ) : ℝ) ^ 2) (by positivity),
+            ENNReal.ofReal_pow (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
+          ring
+  have hsum : ∑ i ∈ Finset.range (j + 1), ∑ w : DerivativeWord2 i,
+      fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) ≤
+      ENNReal.ofReal (∑ i ∈ Finset.range (r + 1), (2 : ℝ) ^ i *
+        (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
+          CoarseFluxDiff.fluxWordConst n Acl r i))) * Y0 := by
+    calc ∑ i ∈ Finset.range (j + 1), ∑ w : DerivativeWord2 i,
+          fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x)
+        ≤ ∑ i ∈ Finset.range (j + 1), ∑ _w : DerivativeWord2 i,
+            ENNReal.ofReal (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
+              CoarseFluxDiff.fluxWordConst n Acl r i)) * Y0 :=
+          Finset.sum_le_sum fun i hi => Finset.sum_le_sum fun w _ => hw i hi w
+      _ = ENNReal.ofReal (∑ i ∈ Finset.range (j + 1), (2 : ℝ) ^ i *
+            (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
+              CoarseFluxDiff.fluxWordConst n Acl r i))) * Y0 := by
+          rw [ENNReal.ofReal_sum_of_nonneg fun i _ => mul_nonneg (by positivity) (hcw i),
+            Finset.sum_mul]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          have h2 : ((2 ^ i : ℕ) : ℝ≥0∞) = ENNReal.ofReal ((2 : ℝ) ^ i) := by
+            rw [ENNReal.ofReal_pow (by norm_num)]
+            simp
+          rw [Finset.sum_const, card_derivativeWord2, nsmul_eq_mul, h2]
+          conv_rhs => rw [ENNReal.ofReal_mul (by positivity)]
+          exact (mul_assoc _ _ _).symm
+      _ ≤ _ := by
+          gcongr ?_ * Y0
+          exact ENNReal.ofReal_le_ofReal
+            (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.succ_le_succ hj))
+              fun i _ _ => mul_nonneg (by positivity) (hcw i))
+  exact hsum
+
 omit [DecidableEq ι] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] in
 include P in
 /-- **The weighted word derivatives of the physical lifted coarse flux of one pulse at one
@@ -855,71 +946,7 @@ theorem setting_liftFluxPhys_word_slice (Cc : ℕ → ℕ → LiftCoeff ι h)
     mul_nonneg (by positivity) (mul_nonneg (by positivity) (Finset.sum_nonneg fun n _ =>
       CoarseFluxDiff.fluxWordConst_nonneg n Acl r i))
   set Y0 : ℝ≥0∞ := ENNReal.ofReal ((e / ρ) ^ 2 * εc ^ 2 * θ ^ 2) * X0 with hY0
-  have hw : ∀ i ∈ Finset.range (j + 1), ∀ w : DerivativeWord2 i,
-      fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) ≤
-        ENNReal.ofReal (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
-          CoarseFluxDiff.fluxWordConst n Acl r i)) * Y0 := by
-    intro i hi w
-    have hir : i ≤ r := (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)).trans hj
-    have e1 : (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) = fun x l =>
-        ∑ hh ∈ Finset.range (H + 1), rs ^ i • orderedDerivative w (fun x' => Gh hh x' l) x := by
-      funext x l
-      change rs ^ i • orderedDerivative w (fun x' => ∑ hh ∈ Finset.range (H + 1), Gh hh x' l) x = _
-      rw [MixedTail.orderedDerivative_sum _ w fun hh hhm => hGhc hh hhm i hir l, Finset.smul_sum]
-    have hsum := fluxInt_sum_le (Finset.range (H + 1)) (fun hh x l => rs ^ i •
-        orderedDerivative w (fun x' => Gh hh x' l) x)
-      (fun hh hhm l => (continuous_orderedDerivative w (hGhc hh hhm i hir l)).fun_const_smul
-        (rs ^ i)) π
-    refine (le_of_eq (congrArg (fluxInt π) e1)).trans (hsum.trans ?_)
-    have hsc : ENNReal.ofReal (2 * N * (e / ρ) ^ 2 * εc ^ 2 * θ ^ 2 *
-        ∑ n ∈ Finset.Icc 1 N, CoarseFluxDiff.fluxWordConst n Acl r i) * X0 =
-        ENNReal.ofReal (2 * N * ∑ n ∈ Finset.Icc 1 N, CoarseFluxDiff.fluxWordConst n Acl r i) *
-          Y0 := by
-      rw [hY0, ← mul_assoc, ← ENNReal.ofReal_mul (mul_nonneg (by positivity)
-        (Finset.sum_nonneg fun n _ => CoarseFluxDiff.fluxWordConst_nonneg n Acl r i))]
-      congr 2
-      ring
-    calc ((Finset.range (H + 1)).card : ℝ≥0∞) * ∑ hh ∈ Finset.range (H + 1),
-          fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => Gh hh x' l) x)
-        ≤ ((Finset.range (H + 1)).card : ℝ≥0∞) * ∑ _hh ∈ Finset.range (H + 1),
-            ENNReal.ofReal (2 * N * ∑ n ∈ Finset.Icc 1 N,
-              CoarseFluxDiff.fluxWordConst n Acl r i) * Y0 := by
-          gcongr with hh hhm
-          exact (hgrade hh (Nat.lt_succ_iff.1 (Finset.mem_range.1 hhm)) i hir w).trans_eq hsc
-      _ = _ := by
-          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← mul_assoc, ← mul_assoc]
-          congr 1
-          rw [ENNReal.ofReal_mul (p := ((H + 1 : ℕ) : ℝ) ^ 2) (by positivity),
-            ENNReal.ofReal_pow (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
-          ring
-  have hsum : ∑ i ∈ Finset.range (j + 1), ∑ w : DerivativeWord2 i,
-      fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x) ≤
-      ENNReal.ofReal (∑ i ∈ Finset.range (r + 1), (2 : ℝ) ^ i *
-        (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
-          CoarseFluxDiff.fluxWordConst n Acl r i))) * Y0 := by
-    calc ∑ i ∈ Finset.range (j + 1), ∑ w : DerivativeWord2 i,
-          fluxInt π (fun x l => rs ^ i • orderedDerivative w (fun x' => G x' l) x)
-        ≤ ∑ i ∈ Finset.range (j + 1), ∑ _w : DerivativeWord2 i,
-            ENNReal.ofReal (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
-              CoarseFluxDiff.fluxWordConst n Acl r i)) * Y0 :=
-          Finset.sum_le_sum fun i hi => Finset.sum_le_sum fun w _ => hw i hi w
-      _ = ENNReal.ofReal (∑ i ∈ Finset.range (j + 1), (2 : ℝ) ^ i *
-            (((H + 1 : ℕ) : ℝ) ^ 2 * (2 * N * ∑ n ∈ Finset.Icc 1 N,
-              CoarseFluxDiff.fluxWordConst n Acl r i))) * Y0 := by
-          rw [ENNReal.ofReal_sum_of_nonneg fun i _ => mul_nonneg (by positivity) (hcw i),
-            Finset.sum_mul]
-          refine Finset.sum_congr rfl fun i _ => ?_
-          have h2 : ((2 ^ i : ℕ) : ℝ≥0∞) = ENNReal.ofReal ((2 : ℝ) ^ i) := by
-            rw [ENNReal.ofReal_pow (by norm_num)]
-            simp
-          rw [Finset.sum_const, card_derivativeWord2, nsmul_eq_mul, h2]
-          conv_rhs => rw [ENNReal.ofReal_mul (by positivity)]
-          exact (mul_assoc _ _ _).symm
-      _ ≤ _ := by
-          gcongr ?_ * Y0
-          exact ENNReal.ofReal_le_ofReal
-            (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.succ_le_succ hj))
-              fun i _ _ => mul_nonneg (by positivity) (hcw i))
+  have hsum := fluxInt_grade_word_sum_bound π H N Acl r j hj rs e ρ εc θ Gh G hG hGhc X0 hgrade
   have hFk : ∀ k', ContDiff ℝ (kres : ℕ∞) (fun x => F t x k') := fun k' =>
     (hF t k').of_le (by exact_mod_cast (by omega : kres ≤ kres + 2))
   have hχk : ContDiff ℝ ((kres + 1 : ℕ) : ℕ∞) (χ t) := (hχ t).of_le (by exact_mod_cast le_top)
@@ -1000,7 +1027,7 @@ theorem pulse_edge_tested_instance {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} 
     (hfam : ∀ {U : Vec 2 → ∀ i, h i}, ContDiff ℝ (D : ℕ∞) U → ∀ (x : Vec 2) (a₀ : Fin 2),
       ∑ i' : ι, ∑ d : admissibleOrders K D v i',
           edgeCoefficient F ν (ocEpsilon q Λ m) E actual K v i' d t x
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word (fun y => U y i') x) a₀ =
         ∑ j : Fin 2, chartInvJacobian ⇑((F.piece p₀).material t).symm x a₀ j •
           labelEdgeFlux F ν (ocEpsilon q Λ m) E p₀ (actual p₀) t

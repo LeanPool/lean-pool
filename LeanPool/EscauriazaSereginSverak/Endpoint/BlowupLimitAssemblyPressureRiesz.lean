@@ -163,8 +163,9 @@ theorem blowupLimitAssemblyPressure_riesz_tendsto
         (ENNReal.mul_lt_top hJfin (ENNReal.rpow_lt_top_of_nonneg (by norm_num)
           hN.ne)).ne
     have hvA : ∀ k, MemLp (vs k) 3 (volume.restrict (A L)) := fun k =>
-      memLp_iff.2 ((hsliceA k).trans_lt hBfin)
-    have hUA' : MemLp U 3 (volume.restrict (A L)) := memLp_iff.2 (hUA.trans_lt hBfin)
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr ((hsliceA k).trans_lt hBfin)
+    have hUA' : MemLp U 3 (volume.restrict (A L)) :=
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (hUA.trans_lt hBfin)
     obtain ⟨hF', hG', hlim⟩ := blowup_rieszPressureSpaceTime_near_tendsto (A L) (hAm L)
       vs U hUA' hvA (hconv _ hLpos) ⟨_, hBfin, hsliceA⟩
     have hGeq : (fun i j => (A L).indicator (G i j)) =
@@ -204,14 +205,14 @@ theorem blowupLimitAssemblyPressure_riesz_tendsto
     have hwsMem : ∀ (n : ℝ) (k : ℕ), MemLp (ws k) 3
         ((volume : Measure (Vec3 × ℝ)).restrict
           ((CKN.euclideanBall 0 (n + 1))ᶜ ×ˢ Ioo a 0)) := fun n k =>
-      memLp_iff.2 ((blowupLimitAssemblyPressure_memLp_three_of_slices (hwsM k)
-        (hwsSlice k) _).trans_lt hBfin)
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr
+        ((blowupLimitAssemblyPressure_memLp_three_of_slices (hwsM k) (hwsSlice k) _).trans_lt hBfin)
     have hwsSliceMem : ∀ k, ∀ᵐ t ∂(volume : Measure ℝ).restrict (Ioo a 0),
         MemLp (fun x : Vec3 => ws k (x,t)) 3 volume ∧
         eLpNorm (fun x : Vec3 => ws k (x,t)) 3 volume ≤ N := by
       intro k
       filter_upwards [hwsSlice k] with t ht
-      exact ⟨memLp_iff.2 (ht.trans_lt hN), ht⟩
+      exact ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (ht.trans_lt hN), ht⟩
     obtain ⟨hFfar, hsmall⟩ := blowup_riesz_far_velocity_uniform_mass_small ws R a 0 hR ha
       N hN hwsMem hwsSliceMem
     set δ : ℝ≥0∞ := ENNReal.ofReal ((ε / 2) ^ (3 / 2 : ℝ)) with hδdef

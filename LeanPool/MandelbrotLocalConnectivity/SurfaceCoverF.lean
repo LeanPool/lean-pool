@@ -196,12 +196,12 @@ theorem meas_cls [MeasurableSpace Λ] (hF : RectFact)
     have n2 : g ≠ f := by rintro rfl; exact lt_irrefl _ h1
     have n3 : g' ≠ f := by rintro rfl; exact lt_irrefl _ h2
     refine ⟨hf, fun j => ?_⟩
-    obtain ⟨r1, r2⟩ := hrel g hg g' hg' n1 (j + 1) (by omega) j.2
-    have k5 := (hH f hf).mono (j := j + 1) j.2
+    obtain ⟨r1, r2⟩ := hrel g hg g' hg' n1 (j + 1) (by omega) j.isLt
+    have k5 := (hH f hf).mono (j := j + 1) j.isLt
     obtain ⟨r3, r4⟩ :=
-      r1.convex hF hX (by omega) k5 (hbef f hf g hg.1 _ j.2)
-        (hv f hf g hg.1 _ (by omega) j.2) k4 h1 h2
-    have r5 := r2.convex hF hX (by omega) k5 n1 n2 n3 (hv f hf g hg.1 _ (by omega) j.2) r4
+      r1.convex hF hX (by omega) k5 (hbef f hf g hg.1 _ j.isLt)
+        (hv f hf g hg.1 _ (by omega) j.isLt) k4 h1 h2
+    have r5 := r2.convex hF hX (by omega) k5 n1 n2 n3 (hv f hf g hg.1 _ (by omega) j.isLt) r4
     exact
       ⟨((Z.pcls_eq B).2 (.inr r3)).symm.trans (hg.2 j).1,
         ((Z.lcls_eq B).2 (.inr r5)).symm.trans (hg.2 j).2⟩

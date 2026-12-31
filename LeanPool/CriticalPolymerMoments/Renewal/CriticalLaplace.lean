@@ -30,7 +30,7 @@ def dampingBase (a : ℝ) (N : ℕ) : ℝ := Real.exp (-a / (N + 1))
 /-- Powers of the damping base equal the corresponding exponential damping factor. -/
 theorem dampingBase_pow (a : ℝ) (N n : ℕ) :
     dampingBase a N ^ n = Real.exp (-a * n / (N + 1)) := by
-  rw [dampingBase, ← Real.exp_nat_mul]
+  rw [dampingBase, ← Real.exp_natCast_mul]
   congr 1
   ring
 

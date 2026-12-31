@@ -191,7 +191,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [Fintype ι] in
 /-- Every admissible derivative tensor is present in the higher-order ambient jet. -/
 theorem admissibleOrders_high_readout_bound (K : ι → ℕ) (D : ℕ)
-    (i i' : ι) (d : admissibleOrders K D i i') : d.1 - 1 ≤ K i' + 1 := by
+    (i i' : ι) (d : admissibleOrders K D i i') : d.val - 1 ≤ K i' + 1 := by
   have hr := admissibleOrders_reserve K D i i' d
   omega
 
@@ -200,7 +200,7 @@ theorem admissibleOrders_high_readout_bound (K : ι → ℕ) (D : ℕ)
 theorem torusCoupling_projected_test_weak_limit (K : ι → ℕ) (D : ℕ) {a b s t : ℝ}
     (hs : s ∈ Set.Icc a b) (ht : t ∈ Set.Icc a b) (hst : s ≤ t)
     (ρ : ℝ) (hρ : 0 < ρ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
@@ -211,15 +211,15 @@ theorem torusCoupling_projected_test_weak_limit (K : ι → ℕ) (D : ℕ) {a b 
       Tendsto (fun n => ell (U n)) atTop (𝓝 (ell V)))
     (N : ℕ → ℕ) (hN : StrictMono N) (φ : TorusHk 1 (h i)) :
     Tendsto (fun n => ∫ r in s..t, ∫ x in AVenhance.unitCube,
-      inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) (U n r) x))
         (torusH1GradientL2CLM (E := h i) (Galerkin.galerkinProj (N n) φ) x)) atTop
       (𝓝 (∫ r in s..t, ∫ x in AVenhance.unitCube,
-        inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+        inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
           (admissibleOrders_high_readout_bound K D i i' d) (V r) x))
           (torusH1GradientL2CLM (E := h i) φ x))) := by
   apply coupledHighCoefficient_moving_test_weak_limit K hs ht hst U V Q hu hw
-    (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+    (coupledHighTensorCLM (h := h) K i' (d.val - 1)
       (admissibleOrders_high_readout_bound K D i i' d)) A hm
     (fun r hr => (hc r hr).continuous) (coefficientSeminorm ρ (K i) a b A).toReal
     ENNReal.toReal_nonneg
@@ -259,7 +259,7 @@ variable {ι : Type*} {h : ι → Type*}
 omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem torusCoupledFluxTerm_sub (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -288,26 +288,27 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 theorem torusCoupling_integral_sub (K : ι → ℕ) (D : ℕ) {a b s t : ℝ}
     (hs : s ∈ Set.Icc a b) (ht : t ∈ Set.Icc a b) (hst : s ≤ t)
     (ρ : ℝ) (hρ : 0 < ρ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
     (hc : ∀ r ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A r))
     (U V : CoupledHighTime (h := h) K a b) (φ : TorusHk 1 (h i)) :
     (∫ r in s..t, ∫ x in AVenhance.unitCube,
-      inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) ((U - V) r) x))
         (torusH1GradientL2CLM (E := h i) φ x)) =
       (∫ r in s..t, ∫ x in AVenhance.unitCube,
-        inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+        inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
           (admissibleOrders_high_readout_bound K D i i' d) (U r) x))
           (torusH1GradientL2CLM (E := h i) φ x)) -
       (∫ r in s..t, ∫ x in AVenhance.unitCube,
-        inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+        inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
           (admissibleOrders_high_readout_bound K D i i' d) (V r) x))
           (torusH1GradientL2CLM (E := h i) φ x)) := by
   exact coupledHighCoefficient_integral_sub K hs ht hst
-    (coupledHighTensorCLM (h := h) K i' (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d))
+    (coupledHighTensorCLM (h := h) K i' (d.val - 1)
+      (admissibleOrders_high_readout_bound K D i i' d))
     A hm (fun r hr => (hc r hr).continuous) (coefficientSeminorm ρ (K i) a b A).toReal
     ENNReal.toReal_nonneg
     (fun r hr x => Galerkin.plainCoefficient_norm_le_seminorm ρ hρ (K i) a b A hA r hr x)
@@ -336,19 +337,20 @@ theorem torusDiffusion_test_integrable (K : ι → ℕ) {a b : ℝ} (hab : a ≤
 
 theorem torusCoupling_test_integrable (K : ι → ℕ) (D : ℕ) {a b : ℝ} (hab : a ≤ b)
     (ρ : ℝ) (hρ : 0 < ρ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (hm : Measurable (fun p : Set.Icc a b × Vec 2 => A p.1 p.2))
     (hc : ∀ r ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A r))
     (U : CoupledHighTime (h := h) K a b) (φ : TorusHk 1 (h i)) :
     Integrable (fun r => ∫ x in AVenhance.unitCube,
-      inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      inner ℝ (A r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) (U r) x)) (torusH1GradientL2CLM (E := h i)
           φ x))
       (volume.restrict (Set.Icc a b)) := by
   exact coupledHighCoefficient_pairing_integrable K hab U
-    (coupledHighTensorCLM (h := h) K i' (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d))
+    (coupledHighTensorCLM (h := h) K i' (d.val - 1)
+      (admissibleOrders_high_readout_bound K D i i' d))
     A hm (fun r hr => (hc r hr).continuous) (coefficientSeminorm ρ (K i) a b A).toReal
     ENNReal.toReal_nonneg
     (fun r hr x => Galerkin.plainCoefficient_norm_le_seminorm ρ hρ (K i) a b A hA r hr x)
@@ -405,7 +407,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 def coupledIntegratedRhs (K : ι → ℕ) (D : ℕ) (ν a t : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (U : ℝ → CoupledHighHilbert (h := h) K) (i : ι) (φ : TorusHk 1 (h i)) : ℝ :=
@@ -415,7 +417,7 @@ def coupledIntegratedRhs (K : ι → ℕ) (D : ℕ) (ν a t : ℝ)
     inner ℝ (coupledHighJetCLM K i ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K i))⟩,
       fun _ => k⟩ (U r) x) (Galerkin.torusHkValueCLM φ x))
   - (∑ i', ∑ d : admissibleOrders K D i i', ∫ r in a..t, ∫ x in AVenhance.unitCube,
-    inner ℝ (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+    inner ℝ (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
       (admissibleOrders_high_readout_bound K D i i' d) (U r) x)) (torusH1GradientL2CLM (E := h i) φ
         x))
   - (∫ r in a..t, ∫ x in AVenhance.unitCube,
@@ -431,7 +433,7 @@ theorem coupledIntegratedRhs_projected_weak_limit (K : ι → ℕ) (D : ℕ) (ν
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -476,7 +478,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem coupledIntegratedRhs_zero (K : ι → ℕ) (D : ℕ) (ν a t : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (U : ℝ → CoupledHighHilbert (h := h) K) (i : ι) :
@@ -507,7 +509,7 @@ theorem coupledIntegratedRhs_sub_same_forcing (K : ι → ℕ) (D : ℕ) (ν ρ 
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -560,7 +562,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 def coupledTimeRhs (K : ι → ℕ) (D : ℕ) (ν r : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (U : CoupledHighHilbert (h := h) K) (i : ι) (φ : TorusHk 1 (h i)) : ℝ :=
@@ -570,7 +572,7 @@ def coupledTimeRhs (K : ι → ℕ) (D : ℕ) (ν r : ℝ)
     inner ℝ (coupledHighJetCLM K i ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K i))⟩,
       fun _ => k⟩ U x) (Galerkin.torusHkValueCLM φ x))
   - (∑ i', ∑ d : admissibleOrders K D i i', ∫ x in AVenhance.unitCube,
-    inner ℝ (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+    inner ℝ (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
       (admissibleOrders_high_readout_bound K D i i' d) U x)) (torusH1GradientL2CLM (E := h i) φ x))
   - (∫ x in AVenhance.unitCube,
     inner ℝ (Galerkin.torusHkValueCLM (F i r) x) (torusH1GradientL2CLM (E := h i) φ x))
@@ -584,7 +586,7 @@ theorem coupledTimeRhs_integrable (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (hρ 
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -613,7 +615,7 @@ theorem coupledTimeRhs_integral (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (hρ : 
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -650,7 +652,7 @@ theorem coupledTimeRhs_array_integral (K : ι → ℕ) (D : ℕ) (ν ρ : ℝ) (
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -691,7 +693,7 @@ theorem coupledIntegratedRhs_continuousOn (K : ι → ℕ) (D : ℕ) (ν ρ : �
     (hvc : ∀ r ∈ Set.Icc a b, Continuous (v r))
     (B : ℝ) (hvb : ∀ r ∈ Set.Icc a b, ∀ x, ‖v r x‖ ≤ B)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hAm : ∀ i i' d, Measurable (fun p : Set.Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hAc : ∀ r ∈ Set.Icc a b, ∀ i i' d, ContDiff ℝ (K i : ℕ) (A i i' d r))
@@ -734,7 +736,7 @@ theorem coupledTimeRhs_carrier_split (K : ι → ℕ) (D : ℕ) (ν r : ℝ)
     (v : ℝ → Vec 2 → Vec 2) (hc : Continuous (v r))
     (V : ℝ) (hV : 0 ≤ V) (hb : ∀ x, ‖v r x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (U : CoupledHighHilbert (h := h) K)
@@ -747,7 +749,7 @@ theorem coupledTimeRhs_carrier_split (K : ι → ℕ) (D : ℕ) (ν r : ℝ)
     (hG : ∀ i, (G i).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube]
       coupledHighGradientCLM (h := h) K i U)
     (hB : ∀ i i' d, (B i i' d).val (valueIndex2 (K i)) =ᵐ[volume.restrict AVenhance.unitCube]
-      fun x => A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      fun x => A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) U x)) (i : ι) (φ : TorusHk 1 (h i)) :
     coupledTimeRhs K D ν r v A F g U i φ =
       inner ℝ (torusHkValueCLM (g i r - T i)) (torusHkValueCLM φ) -
@@ -780,7 +782,7 @@ theorem coupledTimeRhs_carrier_split (K : ι → ℕ) (D : ℕ) (ν r : ℝ)
   have hbb (i' : ι) (d : admissibleOrders K D i i') :
       inner ℝ (torusHkValueCLM (B i i' d)) (torusH1GradientL2CLM (E := h i) φ) =
       ∫ x in AVenhance.unitCube, inner ℝ (A i i' d r x (coupledHighTensorCLM (h := h) K i'
-        (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d) U x))
+        (d.val - 1) (admissibleOrders_high_readout_bound K D i i' d) U x))
         (torusH1GradientL2CLM (E := h i) φ x) := by
     rw [L2.inner_def]
     exact integral_congr_ae ((hB i i' d).mono (fun x hx => congrArg (fun z => inner ℝ z
@@ -811,7 +813,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- The tested periodic spatial equation expressed by native Sobolev operators. -/
 def torusNativeSpatialRhs (K : ι → ℕ) (D : ℕ) (ν r : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (U : CoupledHighHilbert (h := h) K) (i : ι) (φ : TorusHk 1 (h i)) (x : Vec 2) : ℝ :=
@@ -820,7 +822,7 @@ def torusNativeSpatialRhs (K : ι → ℕ) (D : ℕ) (ν r : ℝ) (v : ℝ → V
       ⟨⟨1, Nat.succ_lt_succ (Nat.succ_pos (K i))⟩, fun _ => k⟩ U x) (Galerkin.torusHkValueCLM φ x))
         -
     (∑ i', ∑ d : admissibleOrders K D i i', inner ℝ
-      (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) U x)) (torusH1GradientL2CLM (E := h i) φ
           x)) -
     inner ℝ (Galerkin.torusHkValueCLM (F i r) x) (torusH1GradientL2CLM (E := h i) φ x) +
@@ -833,7 +835,7 @@ theorem torusNativeSpatialRhs_integrable_and_integral (K : ι → ℕ) (D : ℕ)
     (v : ℝ → Vec 2 → Vec 2) (hv : Continuous (v r))
     (V : ℝ) (hV : 0 ≤ V) (hb : ∀ x, ‖v r x‖ ≤ V)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d, Continuous (A i i' d r))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
@@ -853,7 +855,7 @@ theorem torusNativeSpatialRhs_integrable_and_integral (K : ι → ℕ) (D : ℕ)
       ENNReal.toReal_nonneg
     (fun x => Galerkin.plainCoefficient_norm_le_seminorm ρ hρ (K i) a b (A i i' d) (hA i i' d) r hr
       x)
-    (coupledHighTensorCLM (h := h) K i' (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d)
+    (coupledHighTensorCLM (h := h) K i' (d.val - 1) (admissibleOrders_high_readout_bound K D i i' d)
       U)
     (torusH1GradientL2CLM (E := h i) φ)
   have hf := L2.integrable_inner (𝕜 := ℝ) (Galerkin.torusHkValueCLM (F i r)) (torusH1GradientL2CLM
@@ -944,18 +946,19 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- The coupling flux from the raw weak jet representatives with factorial weights. -/
 def torusRawCouplingFlux (K : ι → ℕ) (D : ℕ) (r : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, TorusHk (K i + 1) (h i)) (i : ι) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h i) :=
   ∑ i', ∑ d : admissibleOrders K D i i', A i i' d r x
-    (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-      (w i').toFunction.jet ⟨⟨d.1 - 1, Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i
+    (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+      (w i').toFunction.jet ⟨⟨d.val - 1,
+        Nat.lt_succ_of_le (admissibleOrders_high_readout_bound K D i
         i' d)⟩, word⟩ x))
 
 /-- The raw spatial integrand of the tested torus equation, including the coupling flux and sources.
 -/
 def torusRawSpatialRhs (K : ι → ℕ) (D : ℕ) (ν r : ℝ) (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (w : ∀ i, TorusHk (K i + 1) (h i)) (i : ι) (φ : TorusHk 1 (h i)) (x : Vec 2) : ℝ :=
@@ -974,16 +977,16 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)] [(i :
   (h i)] in
 theorem torusRawCouplingFlux_pairing_ae (K : ι → ℕ) (D : ℕ) (r : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (w : ∀ i, TorusHk (K i + 1) (h i)) (i : ι) (φ : TorusHk 1 (h i)) :
     (fun x => ∑ k : Fin 2, inner ℝ (torusRawCouplingFlux K D r A w i x k)
       (φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => k⟩ x)) =ᵐ[volume.restrict AVenhance.unitCube]
     (fun x => ∑ i', ∑ d : admissibleOrders K D i i', inner ℝ
-      (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) (coupledCarrierHighJets K w) x))
       (torusH1GradientL2CLM (E := h i) φ x)) := by
   have ht := ae_all_iff.mpr (fun i' => ae_all_iff.mpr (fun d : admissibleOrders K D i i' =>
-    torusRawCarrierTensor_ae K w i' (d.1 - 1) (admissibleOrders_high_readout_bound K D i i' d)))
+    torusRawCarrierTensor_ae K w i' (d.val - 1) (admissibleOrders_high_readout_bound K D i i' d)))
   filter_upwards [ht, torusRawTestGradient_ae φ] with x hx hg
   change inner ℝ (torusRawCouplingFlux K D r A w i x)
     (WithLp.toLp 2 (fun k : Fin 2 => φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => k⟩ x)) = _
@@ -1016,14 +1019,14 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
   MeasurableSpace (h i)] in
 theorem torusRawFlux_pairing_ae (K : ι → ℕ) (D : ℕ) (r : ℝ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (w : ∀ i, TorusHk (K i + 1) (h i)) (i : ι) (φ : TorusHk 1 (h i)) :
     (fun x => ∑ k : Fin 2, inner ℝ (torusRawCouplingFlux K D r A w i x k +
       (F i r).toFunction.jet (valueIndex2 (K i)) x k)
       (φ.toFunction.jet ⟨⟨1, Nat.one_lt_two⟩, fun _ => k⟩ x)) =ᵐ[volume.restrict AVenhance.unitCube]
     (fun x => (∑ i', ∑ d : admissibleOrders K D i i', inner ℝ
-      (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.1 - 1)
+      (A i i' d r x (coupledHighTensorCLM (h := h) K i' (d.val - 1)
         (admissibleOrders_high_readout_bound K D i i' d) (coupledCarrierHighJets K w) x))
       (torusH1GradientL2CLM (E := h i) φ x)) +
       inner ℝ (Galerkin.torusHkValueCLM (F i r) x) (torusH1GradientL2CLM (E := h i) φ x)) := by
@@ -1059,7 +1062,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem torusRawSpatialRhs_ae_native (K : ι → ℕ) (D : ℕ) (ν r : ℝ)
     (v : ℝ → Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (F : ∀ i, ℝ → TorusHk (K i) (PiLp 2 (fun _ : Fin 2 => h i)))
     (g : ∀ i, ℝ → TorusHk (K i) (h i))
     (w : ∀ i, TorusHk (K i + 1) (h i)) (i : ι) (φ : TorusHk 1 (h i)) :

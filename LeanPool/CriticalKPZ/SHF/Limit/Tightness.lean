@@ -168,13 +168,13 @@ theorem measurable_polymerRadonMeasure (ϑ : ℝ) (N : ℕ) (s t : ℝ) :
 /-- The polymer Radon measures indexed by strict time pairs from `D`. -/
 noncomputable def polymerRadonProcess (ϑ : ℝ) (N : ℕ) (D : Set ℝ)
     (ω : Disorder) : PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure :=
-  fun i => polymerRadonMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+  fun i => polymerRadonMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω
 
 private theorem measurable_polymerRadonProcess (ϑ : ℝ) (N : ℕ) (D : Set ℝ) :
     Measurable (polymerRadonProcess ϑ N D) := by
   apply measurable_pi_iff.mpr
   intro i
-  exact measurable_polymerRadonMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ)
+  exact measurable_polymerRadonMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ)
 
 /-- The fixed disorder probability law used for polymer random measures. -/
 noncomputable def polymerDisorderProbability : ProbabilityMeasure Disorder :=
@@ -197,18 +197,18 @@ the same as integrating the original polymer mass. -/
 private theorem lintegral_polymerRadonProcessLaw_window (ϑ : ℝ) (N : ℕ)
     (D : Set ℝ) (i : PolymerPairIndex D) (k : ℕ) :
     ∫⁻ m : PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure,
-        (m i).1 (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
+        (m i).val (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
       ∂(polymerRadonProcessLaw ϑ N D : Measure _) =
-    ∫⁻ ω, polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+    ∫⁻ ω, polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω
       (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) ∂disorderLaw := by
   let g : (PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure) → ℝ≥0∞ :=
-    fun m => (m i).1 (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
+    fun m => (m i).val (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
   have hKmeas : MeasurableSet
       (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) :=
     ((RandomMeasure.vagueCompactExhaustion (Plane × Plane)).isCompact k).isClosed.measurableSet
   have hEval : Measurable (fun μ : RandomMeasure.PlanePairRadonMeasure =>
-      μ.1 (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)) :=
-    (Measure.measurable_coe hKmeas).comp measurable_subtype_coe
+      μ.val (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)) :=
+    (Measure.measurable_coe hKmeas).comp measurable_subtypeVal
   have hg : Measurable g := hEval.comp (measurable_pi_apply i)
   calc
     ∫⁻ m, g m ∂(polymerRadonProcessLaw ϑ N D : Measure _) =
@@ -216,13 +216,13 @@ private theorem lintegral_polymerRadonProcessLaw_window (ϑ : ℝ) (N : ℕ)
           change ∫⁻ m, g m ∂Measure.map
               (polymerRadonProcess ϑ N D) disorderLaw = _
           exact lintegral_map hg (measurable_polymerRadonProcess ϑ N D)
-    _ = ∫⁻ ω, polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+    _ = ∫⁻ ω, polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω
           (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) ∂disorderLaw := by
           apply lintegral_congr_ae
           filter_upwards [] with ω
-          change (polymerRadonProcess ϑ N D ω i).1
+          change (polymerRadonProcess ϑ N D ω i).val
             (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) = _
-          change polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+          change polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω
             (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) = _
           rfl
 
@@ -231,17 +231,17 @@ original disorder environment. -/
 theorem lintegral_polymerRadonCoordinateLaw_window (ϑ : ℝ) (N : ℕ)
     (D : Set ℝ) (i : PolymerPairIndex D) (k : ℕ) :
     ∫⁻ μ : RandomMeasure.PlanePairRadonMeasure,
-        μ.1 (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
+        μ.val (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
       ∂(polymerRadonCoordinateLaw ϑ N D i : Measure _) =
-    ∫⁻ ω, polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+    ∫⁻ ω, polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω
       (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) ∂disorderLaw := by
   let g : RandomMeasure.PlanePairRadonMeasure → ℝ≥0∞ :=
-    fun μ => μ.1 (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
+    fun μ => μ.val (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k)
   have hKmeas : MeasurableSet
       (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) :=
     ((RandomMeasure.vagueCompactExhaustion (Plane × Plane)).isCompact k).isClosed.measurableSet
   have hg : Measurable g :=
-    (Measure.measurable_coe hKmeas).comp measurable_subtype_coe
+    (Measure.measurable_coe hKmeas).comp measurable_subtypeVal
   calc
     ∫⁻ μ, g μ ∂(polymerRadonCoordinateLaw ϑ N D i : Measure _) =
     ∫⁻ m : PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure,
@@ -250,7 +250,7 @@ theorem lintegral_polymerRadonCoordinateLaw_window (ϑ : ℝ) (N : ℕ)
               (fun m : PolymerPairIndex D → RandomMeasure.PlanePairRadonMeasure => m i)
               (polymerRadonProcessLaw ϑ N D : Measure _) = _
           exact lintegral_map hg (measurable_pi_apply i)
-    _ = ∫⁻ ω, polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω
+    _ = ∫⁻ ω, polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω
           (RandomMeasure.vagueCompactExhaustion (Plane × Plane) k) ∂disorderLaw :=
           lintegral_polymerRadonProcessLaw_window ϑ N D i k
 
@@ -264,25 +264,25 @@ theorem isTight_polymerRadonCoordinateLaws (ϑ : ℝ) (D : Set ℝ)
   let K : CompactExhaustion (Plane × Plane) :=
     RandomMeasure.vagueCompactExhaustion (Plane × Plane)
   have hEval (k : ℕ) : Measurable (fun μ : RandomMeasure.PlanePairRadonMeasure =>
-      μ.1 (K k)) :=
+      μ.val (K k)) :=
     (Measure.measurable_coe ((K.isCompact k).isClosed.measurableSet)).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have hExp (k : ℕ) : ∃ M : ℝ≥0∞, M < ∞ ∧
       ∀ N : ℕ,
-        (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.1 (K k)
+        (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.val (K k)
           ∂(polymerRadonCoordinateLaw ϑ N D i : Measure _)) ≤ M := by
     let A : Set Plane := Prod.fst '' (K k)
     have hA : IsCompact A := (K.isCompact k).image continuous_fst
     refine ⟨volume A, hA.measure_lt_top, ?_⟩
     intro N
     calc
-      ∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.1 (K k)
+      ∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.val (K k)
           ∂(polymerRadonCoordinateLaw ϑ N D i : Measure _) =
-          ∫⁻ ω, polymerMeasure ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) ω (K k)
+          ∫⁻ ω, polymerMeasure ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) ω (K k)
             ∂disorderLaw := lintegral_polymerRadonCoordinateLaw_window ϑ N D i k
       _ ≤ volume A := by
             exact lintegral_polymerMeasure_compact_pair_mass_le
-              ϑ N (i.1.1 : ℝ) (i.1.2 : ℝ) (K k) (K.isCompact k)
+              ϑ N (i.val.1 : ℝ) (i.val.2 : ℝ) (K k) (K.isCompact k)
   rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]
   intro ε hε
   let δ : ℝ≥0∞ := min ε 1
@@ -318,7 +318,7 @@ theorem isTight_polymerRadonCoordinateLaws (ϑ : ℝ) (D : Set ℝ)
         exact le_add_of_nonneg_right (by norm_num)
       _ = w k * (M k / w k + 1) := mul_comm _ _
   let A : Set RandomMeasure.PlanePairRadonMeasure :=
-    {μ | ∀ k, μ.1 (K k) ≤ R k}
+    {μ | ∀ k, μ.val (K k) ≤ R k}
   have hcompact : IsCompact (closure A) := by
     rw [RandomMeasure.isCompact_vagueClosure_iff_localMassBound K]
     intro k
@@ -329,42 +329,42 @@ theorem isTight_polymerRadonCoordinateLaws (ϑ : ℝ) (D : Set ℝ)
   have hMarkov (P : ProbabilityMeasure RandomMeasure.PlanePairRadonMeasure)
       (k : ℕ) :
       (P : Measure RandomMeasure.PlanePairRadonMeasure)
-          {μ : RandomMeasure.PlanePairRadonMeasure | R k ≤ μ.1 (K k)} ≤
-        (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.1 (K k)
+          {μ : RandomMeasure.PlanePairRadonMeasure | R k ≤ μ.val (K k)} ≤
+        (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.val (K k)
           ∂(P : Measure _)) / R k :=
     MeasureTheory.meas_ge_le_lintegral_div
       (μ := (P : Measure RandomMeasure.PlanePairRadonMeasure))
-      (f := fun μ : RandomMeasure.PlanePairRadonMeasure => μ.1 (K k))
+      (f := fun μ : RandomMeasure.PlanePairRadonMeasure => μ.val (K k))
       (hEval k).aemeasurable (hRpos k).ne' (hRtop k).ne
   have hbad (P : ProbabilityMeasure RandomMeasure.PlanePairRadonMeasure)
       (hP : P ∈ Set.range fun N : ℕ => polymerRadonCoordinateLaw ϑ N D i) :
       (P : Measure RandomMeasure.PlanePairRadonMeasure) (Aᶜ) ≤ δ := by
     obtain ⟨N, rfl⟩ := hP
     have hbadEq : Aᶜ = ⋃ k,
-        {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.1 (K k)} := by
+        {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.val (K k)} := by
       ext μ
       simp only [A, mem_compl_iff, mem_ofPred_eq, mem_iUnion, not_forall, not_le]
     calc
       (polymerRadonCoordinateLaw ϑ N D i : Measure _) (Aᶜ) =
           (polymerRadonCoordinateLaw ϑ N D i : Measure _)
-            (⋃ k, {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.1 (K k)}) := by
+            (⋃ k, {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.val (K k)}) := by
               rw [hbadEq]
       _ ≤ ∑' k, (polymerRadonCoordinateLaw ϑ N D i : Measure _)
-          {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.1 (K k)} :=
+          {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.val (K k)} :=
             measure_iUnion_le _
       _ ≤ ∑' k, w k := by
         apply tsum_le_tsum
         intro k
         calc
           (polymerRadonCoordinateLaw ϑ N D i : Measure _)
-              {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.1 (K k)} ≤
+              {μ : RandomMeasure.PlanePairRadonMeasure | R k < μ.val (K k)} ≤
               (polymerRadonCoordinateLaw ϑ N D i : Measure _)
-                {μ : RandomMeasure.PlanePairRadonMeasure | R k ≤ μ.1 (K k)} :=
+                {μ : RandomMeasure.PlanePairRadonMeasure | R k ≤ μ.val (K k)} :=
             measure_mono (by
               intro μ hμ
-              change R k < μ.1 (K k) at hμ
+              change R k < μ.val (K k) at hμ
               exact hμ.le)
-          _ ≤ (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.1 (K k)
+          _ ≤ (∫⁻ μ : RandomMeasure.PlanePairRadonMeasure, μ.val (K k)
               ∂(polymerRadonCoordinateLaw ϑ N D i : Measure _)) / R k := hMarkov _ k
           _ ≤ M k / R k := ENNReal.div_le_div_right (hMbound k N) _
           _ ≤ w k := hMtail k

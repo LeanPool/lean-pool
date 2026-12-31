@@ -120,10 +120,10 @@ be separated by a real-valued continuous function. -/
 theorem not_normalSpace : ¬NormalSpace DeletedOrdinalSquare := by
   intro h
   have hD : IsClosed {p : DeletedOrdinalSquare | p.val.1 = p.val.2} :=
-    isClosed_eq (continuous_fst.comp continuous_subtype_val)
-      (continuous_snd.comp continuous_subtype_val)
+    isClosed_eq (continuous_fst.comp continuous_subtypeVal)
+      (continuous_snd.comp continuous_subtypeVal)
   have hE : IsClosed {p : DeletedOrdinalSquare | p.val.2 = ⊤} :=
-    isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+    isClosed_eq (continuous_snd.comp continuous_subtypeVal) continuous_const
   have hDE : Disjoint {p : DeletedOrdinalSquare | p.val.1 = p.val.2}
       {p : DeletedOrdinalSquare | p.val.2 = ⊤} := by
     apply disjoint_left.mpr

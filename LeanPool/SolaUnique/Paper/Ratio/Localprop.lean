@@ -42,7 +42,7 @@ Reading in Lean.
   (`IsLocalFluxLimit`, as in `IsRatioSetting`).
 * `σ ∈ {-1, 1}` is a real number. "`σ m_{i,j} ≥ 0` on `D`": the negative Jordan part of `σ m_{i,j}`
   vanishes on `D`, i.e. `m_{i,j}⁻(D) = 0` for `σ = 1` and `m_{i,j}⁺(D) = 0` for `σ = -1`.
-  `D ⋐ Q`: `D` open, `D̄` compact and contained in `Q`. The indices `i ∈ {1, 2}` are `i.val < 2`.
+  `D ⋐ Q`: `D` open, `D‾` compact and contained in `Q`. The indices `i ∈ {1, 2}` are `i.val < 2`.
 * (b): `|σm| = |m|`; "carried by a polar set": `|m|` vanishes off a polar Borel set; "does not
 charge
   polar sets": `|m|` vanishes on every polar Borel set. "(nonnegative)" is a remark (it follows

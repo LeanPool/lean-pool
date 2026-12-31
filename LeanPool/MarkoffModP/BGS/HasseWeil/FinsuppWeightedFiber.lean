@@ -67,9 +67,9 @@ theorem sum_mul_degree_eq_of_div_gcd_fibers
   let fiberEquiv : {Q : Up // Q ∈ fiberSupport} ≃
       {Q : Up // down Q = P} :=
     { toFun := fun Q ↦
-        ⟨Q.1, (Finset.mem_filter.mp Q.2).2⟩
+        ⟨Q.val, (Finset.mem_filter.mp Q.property).2⟩
       invFun := fun Q ↦
-        ⟨Q.1, Finset.mem_filter.mpr ⟨hfiber_subset Q.2, Q.2⟩⟩
+        ⟨Q.val, Finset.mem_filter.mpr ⟨hfiber_subset Q.property, Q.property⟩⟩
       left_inv := fun Q ↦ Subtype.ext rfl
       right_inv := fun Q ↦ Subtype.ext rfl }
   have hcard : fiberSupport.card =

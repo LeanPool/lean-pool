@@ -140,7 +140,7 @@ theorem theorem_5_4_proof
   obtain ⟨Y, tY, t2Y, ψ, hY, hcY, hψ, hsheet, a, b, c, h₁, h₂⟩ := exists_cross_cut hS hst hbd hl hne
   let y₀ : Y := Classical.arbitrary Y
   have hF := hcross.feature
-  let ψ₁ : connectedComponent y₀ → S := fun x ↦ ψ x.1
+  let ψ₁ : connectedComponent y₀ → S := fun x ↦ ψ x.val
   have : Nonempty (connectedComponent y₀) := ⟨⟨y₀, mem_connectedComponent⟩⟩
   have D : ∀ m, FrameData χ.Φ (R m).Γ Kc ψ₁ := fun m ↦
     frameData_of_cut hS (R m).fits (hinter (e₂ m)) hcross.lines hY hψ hsheet y₀
@@ -206,7 +206,7 @@ theorem theorem_5_4_proof
     refine ⟨fun x ↦ ?_, fun _ _ x y hxy hoff ↦ ?_⟩
     · obtain ⟨y, rfl⟩ := hψ.2.1 x
       exact ⟨(), ⟨y, by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial⟩, rfl⟩
-    · have : x.1 = y.1 := hψ.2.2.1 hoff (fun hK' ↦ hoff (hxy ▸ hK')) hxy
+    · have : x.val = y.val := hψ.2.2.1 hoff (fun hK' ↦ hoff (hxy ▸ hK')) hxy
       exact congrArg (Sigma.mk ()) (Subtype.ext this)
   have hglue := glue_coloured (ι := Unit) (Y := fun _ ↦ connectedComponent y₀) (ψ := fun _ ↦ ψ₁)
     (Γ₀ := fun _ ↦ (R 0).Γ) (D₀ := fun _ ↦ D 0) (hF := hF) (flip := fun _ ↦ flip) (P₁ := R i) (P₂

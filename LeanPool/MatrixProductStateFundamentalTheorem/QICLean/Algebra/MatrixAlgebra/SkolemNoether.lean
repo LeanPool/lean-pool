@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.RingTheory.SimpleRing.Matrix
 public import Mathlib.Tactic.TypeStar
+import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 /-!
 # Simplicity and Skolem–Noether for matrix algebras

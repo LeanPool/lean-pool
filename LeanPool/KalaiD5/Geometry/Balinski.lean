@@ -75,7 +75,7 @@ theorem reflTransGen_isEdge_of_card_lt (hX : PolytopeSet X) (S : Finset E)
   have hnle : ¬ vectorSpan ℝ X ≤ W := fun h ↦ by
     have := Submodule.finrank_mono h
     omega
-  obtain ⟨x, hxX, hxW⟩ := IsConcreteLE.not_le_iff_exists.1 hnle
+  obtain ⟨x, hxX, hxW⟩ := not_le_iff_exists_mem_notMem.1 hnle
   obtain ⟨μ, hμx, hmap⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hxW inferInstance
   have hμW : ∀ y ∈ W, μ y = 0 := fun y hy ↦ by
     have h : μ y ∈ Submodule.map μ W := Submodule.mem_map_of_mem hy

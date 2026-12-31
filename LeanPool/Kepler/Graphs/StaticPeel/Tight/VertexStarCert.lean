@@ -267,13 +267,13 @@ noncomputable def evalVar {k : Nat} (S : StarData k) (v : Nat) : ℝ :=
 private theorem evalVar_y1 {k : Nat} (S : StarData k) : evalVar S 0 = S.y1 := by simp [evalVar]
 
 private theorem evalVar_u {k : Nat} (S : StarData k) (i : Fin k) :
-    evalVar S (1 + i.1) = S.u i := by
-  simp [evalVar, i.2]
+    evalVar S (1 + i.val) = S.u i := by
+  simp [evalVar, i.isLt]
 
 private theorem evalVar_e {k : Nat} (S : StarData k) (i : Fin k) :
-    evalVar S (1 + k + i.1) = S.e i := by
-  have h1 : ¬ (1 + k + i.1 - 1 < k) := by omega
-  have h2 : 1 + k + i.1 - 1 - k < k := by omega
+    evalVar S (1 + k + i.val) = S.e i := by
+  have h1 : ¬ (1 + k + i.val - 1 < k) := by omega
+  have h2 : 1 + k + i.val - 1 - k < k := by omega
   simp only [evalVar, h1, h2, Nat.add_eq_zero_iff, one_ne_zero, false_and,
     ↓reduceIte, ↓reduceDIte]
   congr 1
@@ -282,10 +282,10 @@ private theorem evalVar_e {k : Nat} (S : StarData k) (i : Fin k) :
   omega
 
 private theorem evalVar_a {k : Nat} (S : StarData k) (i : Fin k) :
-    evalVar S (1 + 2 * k + i.1) = S.a i := by
-  have h1 : ¬ (1 + 2 * k + i.1 - 1 < k) := by omega
-  have h2 : ¬ (1 + 2 * k + i.1 - 1 - k < k) := by omega
-  have h3 : 1 + 2 * k + i.1 - 1 - 2 * k < k := by omega
+    evalVar S (1 + 2 * k + i.val) = S.a i := by
+  have h1 : ¬ (1 + 2 * k + i.val - 1 < k) := by omega
+  have h2 : ¬ (1 + 2 * k + i.val - 1 - k < k) := by omega
+  have h3 : 1 + 2 * k + i.val - 1 - 2 * k < k := by omega
   simp only [evalVar, h1, h2, h3, Nat.add_eq_zero_iff, one_ne_zero, false_and,
     ↓reduceIte, ↓reduceDIte]
   congr 1
@@ -294,11 +294,11 @@ private theorem evalVar_a {k : Nat} (S : StarData k) (i : Fin k) :
   omega
 
 private theorem evalVar_t {k : Nat} (S : StarData k) (i : Fin k) :
-    evalVar S (1 + 3 * k + i.1) = S.t i := by
-  have h1 : ¬ (1 + 3 * k + i.1 - 1 < k) := by omega
-  have h2 : ¬ (1 + 3 * k + i.1 - 1 - k < k) := by omega
-  have h3 : ¬ (1 + 3 * k + i.1 - 1 - 2 * k < k) := by omega
-  have h4 : 1 + 3 * k + i.1 - 1 - 3 * k < k := by omega
+    evalVar S (1 + 3 * k + i.val) = S.t i := by
+  have h1 : ¬ (1 + 3 * k + i.val - 1 < k) := by omega
+  have h2 : ¬ (1 + 3 * k + i.val - 1 - k < k) := by omega
+  have h3 : ¬ (1 + 3 * k + i.val - 1 - 2 * k < k) := by omega
+  have h4 : 1 + 3 * k + i.val - 1 - 3 * k < k := by omega
   simp only [evalVar, h1, h2, h3, h4, Nat.add_eq_zero_iff, one_ne_zero, false_and,
     ↓reduceIte, ↓reduceDIte]
   congr 1
@@ -307,12 +307,12 @@ private theorem evalVar_t {k : Nat} (S : StarData k) (i : Fin k) :
   omega
 
 private theorem evalVar_r {k : Nat} (S : StarData k) (i : Fin k) :
-    evalVar S (1 + 4 * k + i.1) = S.r i := by
-  have h1 : ¬ (1 + 4 * k + i.1 - 1 < k) := by omega
-  have h2 : ¬ (1 + 4 * k + i.1 - 1 - k < k) := by omega
-  have h3 : ¬ (1 + 4 * k + i.1 - 1 - 2 * k < k) := by omega
-  have h4 : ¬ (1 + 4 * k + i.1 - 1 - 3 * k < k) := by omega
-  have h5 : 1 + 4 * k + i.1 - 1 - 4 * k < k := by omega
+    evalVar S (1 + 4 * k + i.val) = S.r i := by
+  have h1 : ¬ (1 + 4 * k + i.val - 1 < k) := by omega
+  have h2 : ¬ (1 + 4 * k + i.val - 1 - k < k) := by omega
+  have h3 : ¬ (1 + 4 * k + i.val - 1 - 2 * k < k) := by omega
+  have h4 : ¬ (1 + 4 * k + i.val - 1 - 3 * k < k) := by omega
+  have h5 : 1 + 4 * k + i.val - 1 - 4 * k < k := by omega
   simp only [evalVar, h1, h2, h3, h4, h5, Nat.add_eq_zero_iff, one_ne_zero, false_and,
     ↓reduceIte, ↓reduceDIte]
   congr 1
@@ -336,16 +336,16 @@ private theorem patList_length {k : Nat} (S : StarData k) : (patList S).length =
   simp [patList]
 
 private theorem patList_getD {k : Nat} (S : StarData k) (i : Fin k) :
-    (patList S).getD i.1 0 = S.flen i := by
-  rw [List.getD_eq_getElem _ _ (by simp [patList, i.2])]; simp [patList]
+    (patList S).getD i.val 0 = S.flen i := by
+  rw [List.getD_eq_getElem _ _ (by simp [patList, i.isLt])]; simp [patList]
 
 private theorem brsList_getD {k : Nat} (brs : Fin k → Nat) (i : Fin k) :
-    (brsList brs).getD i.1 9 = brs i := by
-  rw [List.getD_eq_getElem _ _ (by simp [brsList, i.2])]; simp [brsList]
+    (brsList brs).getD i.val 9 = brs i := by
+  rw [List.getD_eq_getElem _ _ (by simp [brsList, i.isLt])]; simp [brsList]
 
 /-- The successor of a vertex index in cyclic order around the star. -/
 abbrev nextVertexIndex {k : Nat} (S : StarData k) (i : Fin k) : Fin k :=
-  ⟨(i.1 + 1) % k, Nat.mod_lt _ (lt_of_lt_of_le Nat.zero_lt_one S.hk)⟩
+  ⟨(i.val + 1) % k, Nat.mod_lt _ (lt_of_lt_of_le Nat.zero_lt_one S.hk)⟩
 
 /-- Validity of a pentagon branch assignment `brs : Fin k → Nat` for `StarData k`. -/
 noncomputable def validBranch {k : Nat} (S : StarData k) (brs : Fin k → Nat) : Prop :=
@@ -418,7 +418,7 @@ private theorem exists_validBranch {k : Nat} (S : StarData k) :
   exact ⟨fun i => (hex i).choose, fun i => (hex i).choose_spec⟩
 
 private theorem evalTerms_sum_range {k : Nat} (S : StarData k) (c : Int) (off : Nat)
-    (g : Fin k → ℝ) (hg : ∀ i : Fin k, evalVar S (off + i.1) = g i) :
+    (g : Fin k → ℝ) (hg : ∀ i : Fin k, evalVar S (off + i.val) = g i) :
     evalTerms S ((List.range k).map (fun i => (off + i, c))) = (c : ℝ) * ∑ i : Fin k, g i := by
   unfold evalTerms
   rw [List.map_map]
@@ -949,9 +949,9 @@ private theorem evalTerms_target_tri {k : Nat} (S : StarData k) :
   · intro a _ b _ h; exact congrArg Fin.val h
   · intro j hj
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
-    refine ⟨j.1, ?_, by ext; rfl⟩
+    refine ⟨j.val, ?_, by ext; rfl⟩
     rw [List.mem_toFinset, List.mem_filter]
-    exact ⟨List.mem_range.mpr j.2, beq_iff_eq.mpr (by rw [patList_getD S j]; exact hj)⟩
+    exact ⟨List.mem_range.mpr j.isLt, beq_iff_eq.mpr (by rw [patList_getD S j]; exact hj)⟩
   · intro i hi
     have hik : i < k := List.mem_range.mp (List.mem_filter.mp (List.mem_toFinset.mp hi)).1
     simp only [Function.comp_apply, Int.cast_one, one_mul]

@@ -129,7 +129,7 @@ theorem integral_sq_prod_environment_factors_le_exp (μ : Measure ℝ)
     (∫ x, (f x) ^ 2 ∂μ) ^ R.card ≤ (Real.exp (3 * δ ^ 2)) ^ R.card :=
       pow_le_pow_left₀ (integral_nonneg (fun x => sq_nonneg (f x))) hcost R.card
     _ = Real.exp (3 * δ ^ 2 * R.card) := by
-      rw [← Real.exp_nat_mul, mul_comm]
+      rw [← Real.exp_natCast_mul, mul_comm]
 
 private theorem map_withDensity_comp {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
     (P : Measure A) (F : A → B) (hF : Measurable F) (g : B → ℝ≥0∞)

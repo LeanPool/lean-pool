@@ -31,7 +31,7 @@ theorem choose_le_exp_pow (n k : ℕ) (hk : 0 < k) :
   have hf : (0 : ℝ) < (k.factorial : ℝ) := by exact_mod_cast k.factorial_pos
   have h1 : ((n.choose k : ℕ) : ℝ) ≤ (n : ℝ) ^ k / k.factorial := Nat.choose_le_pow_div k n
   have h2 : (k : ℝ) ^ k / k.factorial ≤ Real.exp 1 ^ k := by
-    rw [← Real.exp_nat_mul, mul_one]
+    rw [← Real.exp_natCast_mul, mul_one]
     exact Real.pow_div_factorial_le_exp _ hk'.le k
   have h3 : (k : ℝ) ^ k ≤ Real.exp 1 ^ k * k.factorial := by
     rwa [div_le_iff₀ hf] at h2

@@ -60,19 +60,19 @@ theorem polydiscCoefficient_complexSpatialFourier {R : ℝ} (hR : 0 < R)
       Complex.exp (-(Complex.I * spatialDot y.1 (fun j => (y.2 j : ℂ))))) := by
     unfold spatialDot
     fun_prop
-  have hfc : HasCompactSupport (fun x => (f.1 x : ℂ)) :=
-    f.2.2.comp_left (g := fun r : ℝ => (r : ℂ)) (by simp)
+  have hfc : HasCompactSupport (fun x => (f.val x : ℂ)) :=
+    f.property.2.comp_left (g := fun r : ℝ => (r : ℂ)) (by simp)
   change polydiscCoefficient 3 R
     (fun z => ∫ x, Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) *
-      (f.1 x : ℂ)) α = _
+      (f.val x : ℂ)) α = _
   have hIntegral := polydiscCoefficient_compact_integral 3 hR _ hK
-    (fun x => (f.1 x : ℂ))
-    (show Continuous (fun x => (f.1 x : ℂ)) from
-      Complex.continuous_ofReal.comp f.2.1.continuous) hfc
+    (fun x => (f.val x : ℂ))
+    (show Continuous (fun x => (f.val x : ℂ)) from
+      Complex.continuous_ofReal.comp f.property.1.continuous) hfc
     (continuous_complexSpatialFourier f) α
   change polydiscCoefficient 3 R
     (fun z => ∫ x, Complex.exp (-(Complex.I * spatialDot z (fun j => (x j : ℂ)))) *
-      (f.1 x : ℂ)) α = _ at hIntegral
+      (f.val x : ℂ)) α = _ at hIntegral
   rw [hIntegral]
   simp_rw [polydiscCoefficient_spatialFourier_kernel hR, mul_assoc]
   exact integral_const_mul _ _
@@ -92,8 +92,8 @@ variable {m : ℝ} (hm : 0 < m) (U : Set (EuclideanSpace ℝ (Fin 3)))
 theorem polydiscCoefficient_complexSourceFieldFourier {R : ℝ} (hR : 0 < R)
     (x : ComplexSourceTestSpace hm U) (α : Fin 3 → ℕ) :
     polydiscCoefficient 3 R (fun z => complexSourceFieldFourier hm U z x) α =
-      spatialMomentPhase α * (spatialTestMoment x.re.1.1 α +
-        Complex.I * spatialTestMoment x.im.1.1 α) := by
+      spatialMomentPhase α * (spatialTestMoment x.re.val.1 α +
+        Complex.I * spatialTestMoment x.im.val.1 α) := by
   simp only [complexSourceFieldFourier_apply]
   rw [polydiscCoefficient_add_of_continuous 3 hR _ _
     (continuous_complexSpatialFourier _) ((continuous_complexSpatialFourier _).const_mul _),
@@ -104,8 +104,8 @@ theorem polydiscCoefficient_complexSourceFieldFourier {R : ℝ} (hR : 0 < R)
 theorem polydiscCoefficient_complexSourceMomentumFourier {R : ℝ} (hR : 0 < R)
     (x : ComplexSourceTestSpace hm U) (α : Fin 3 → ℕ) :
     polydiscCoefficient 3 R (fun z => complexSourceMomentumFourier hm U z x) α =
-      spatialMomentPhase α * (spatialTestMoment x.re.1.2 α +
-        Complex.I * spatialTestMoment x.im.1.2 α) := by
+      spatialMomentPhase α * (spatialTestMoment x.re.val.2 α +
+        Complex.I * spatialTestMoment x.im.val.2 α) := by
   simp only [complexSourceMomentumFourier_apply]
   rw [polydiscCoefficient_add_of_continuous 3 hR _ _
     (continuous_complexSpatialFourier _) ((continuous_complexSpatialFourier _).const_mul _),

@@ -120,7 +120,7 @@ theorem vmain_union_edges_subset {μ : PtNorm 1} {t r w R D : ℝ} {L ℓ K : �
       linarith only [hR, hgrid, hb, ht]
   rintro ⟨e, heG⟩ he
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     obtain ⟨hul, huh, hu⟩ := hv u (he.2 u (Sym2.mem_mk_left _ _))
     obtain ⟨hvl, hvh, hv'⟩ := hv v (he.2 v (Sym2.mem_mk_right _ _))
     have hL' : 0 < (L : ℤ) := by exact_mod_cast hL

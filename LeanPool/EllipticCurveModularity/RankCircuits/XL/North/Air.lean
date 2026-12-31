@@ -62,10 +62,8 @@ private lemma gust_small (g : GLoc p) (x : QL p) :
   rw [small_out p hx, small_out p (by rwa [norm_gloc]), map_zero]
 
 private def galOf (e : kL p ≃+* kL p) : Gal(kL p/ZMod p) :=
-  { e with
-    commutes' := fun a => by
-      change e _ = _
-      rw [← ZMod.natCast_zmod_val a, map_natCast, map_natCast] }
+  AlgEquiv.ofCommutes e fun a => by
+    rw [← ZMod.natCast_zmod_val a, map_natCast, map_natCast]
 
 /-- The action of the local Galois group on the residue field over `ZMod p`. -/
 def air : GLoc p →* Gal(kL p/ZMod p) where
@@ -231,16 +229,16 @@ lemma drift_pow (n : ℕ) (x : kL p) : (drift p ^ n) x = x ^ (p : ℕ)^n := by
 
 lemma tame_degree {d : ℕ} (hd : 0 < d) : ¬(p : ℕ) ∣ (p : ℕ)^d - 1 := by
   intro h
-  have hpos : 1 < (p : ℕ)^d := one_lt_pow₀ p.2.one_lt hd.ne'
+  have hpos : 1 < (p : ℕ)^d := one_lt_pow₀ p.property.one_lt hd.ne'
   have := Nat.dvd_sub (dvd_pow_self _ hd.ne') h
   rw [Nat.sub_sub_self hpos.le] at this
-  exact p.2.not_dvd_one this
+  exact p.property.not_dvd_one this
 
 lemma residue_torsion {a : kL p} (ha : a ≠ 0) : ∃ n : ℕ, ¬(p : ℕ) ∣ n ∧ a ^ n = 1 := by
   obtain ⟨d,hd,e⟩ := gal_period _ (drift p) a
   rw [drift_pow] at e
   refine ⟨_, tame_degree p hd, mul_right_cancel₀ ha ?_⟩
-  have hpos : 1 < (p : ℕ)^d := one_lt_pow₀ p.2.one_lt hd.ne'
+  have hpos : 1 < (p : ℕ)^d := one_lt_pow₀ p.property.one_lt hd.ne'
   rw [← pow_succ, Nat.sub_add_cancel hpos.le, e, one_mul]
 
 lemma gloc_fixed {x : QL p} (h : ∀ g : GLoc p, g x = x) :

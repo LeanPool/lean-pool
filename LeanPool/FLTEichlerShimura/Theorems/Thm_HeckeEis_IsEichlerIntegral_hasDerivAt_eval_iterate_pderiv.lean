@@ -93,9 +93,9 @@ theorem coeff_pderiv_one (P : MvPolynomial (Fin 2) K) (d : Fin 2 →₀ ℕ) :
   induction P using MvPolynomial.induction_on' with
   | monomial s a =>
     rw [pderiv_monomial, coeff_monomial, coeff_monomial]
-    by_cases hs : s = d + Finsupp.single 1 1
+    by_cases hs : d + Finsupp.single 1 1 = s
     · subst hs
-      simp only [add_tsub_cancel_right, ↓reduceIte, Finsupp.coe_add, Pi.add_apply,
+      simp only [add_tsub_cancel_right, ↓reduceIte, FunLike.coe_add, Pi.add_apply,
         Finsupp.single_eq_same]
       push_cast
       ring
@@ -104,19 +104,19 @@ theorem coeff_pderiv_one (P : MvPolynomial (Fin 2) K) (d : Fin 2 →₀ ℕ) :
       · have hs1 : s 1 = 0 := by
           by_contra hne
           apply hs
-          rw [← h]
+          rw [h]
           ext i
           fin_cases i
           · simp
-          · simp only [Fin.mk_one, Fin.isValue, Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply,
+          · simp only [Fin.mk_one, Fin.isValue, FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply,
               Pi.sub_apply,
               Finsupp.single_eq_same]
             omega
         simp [hs1]
       · rfl
   | add p q hp hq =>
-    rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, AddMonoidAlgebra.coeff_add,
-      Finsupp.add_apply, hp, hq, mul_add]
+    rw [map_add, AddMonoidAlgebra.coeff_add, add_apply, AddMonoidAlgebra.coeff_add,
+      add_apply, hp, hq, mul_add]
 
 theorem coeff_iterate_pderiv_one (P : MvPolynomial (Fin 2) K) (j : ℕ) (d : Fin 2 →₀ ℕ) :
     AddMonoidAlgebra.coeff ((pderiv 1)^[j] P) d = ((d 1 + j).descFactorial j : K) *
@@ -132,7 +132,7 @@ theorem coeff_iterate_pderiv_one (P : MvPolynomial (Fin 2) K) (j : ℕ) (d : Fin
         = (((d 1 + (j + 1)).descFactorial (j + 1) : ℕ) : K) := by
       rw [← Nat.cast_mul]
       congr 1
-      simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same]
+      simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same]
       rw [show d 1 + (j + 1) = d 1 + 1 + j by ring, Nat.descFactorial_succ, Nat.add_sub_cancel]
     rw [e1, ← mul_assoc, e2]
 
@@ -149,11 +149,11 @@ theorem iterate_pderiv_one_eq_zero_of_lt {n : ℕ} {P : MvPolynomial (Fin 2) K}
     (hP : P.IsHomogeneous n) {i : ℕ}
     (hi : n < i) : (pderiv 1)^[i] P = 0 := by
   ext d
-  rw [coeff_iterate_pderiv_one, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [coeff_iterate_pderiv_one, AddMonoidAlgebra.coeff_zero, zero_apply]
   have : AddMonoidAlgebra.coeff P (d + Finsupp.single 1 i) = 0 := by
     apply hP.coeff_eq_zero
     rw [Finsupp.degree_eq_sum, Fin.sum_univ_two]
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, Finsupp.single_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same, Finsupp.single_apply]
     simp
     omega
   rw [this, mul_zero]
@@ -295,7 +295,7 @@ theorem hasDerivAt_eval_iterate_pderiv {n : ℕ} {g : ℍ → ℂ} {G : ℍ → 
             : ℂ) := by
   have hhom : ∀ σ : ℍ, ((G σ : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ).IsHomogeneous n :=
     fun σ =>
-    (mem_homogeneousSubmodule n _).mp (G σ).2
+    (mem_homogeneousSubmodule n _).mp (G σ).property
   set c : ℕ → ℂ → ℂ := fun m z => AddMonoidAlgebra.coeff ((G (ofComplex z) : ↥(BinaryForm ℂ n)) :
     MvPolynomial (Fin 2) ℂ) (ex n m)
     with hcdef

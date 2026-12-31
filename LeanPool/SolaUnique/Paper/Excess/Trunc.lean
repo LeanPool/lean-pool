@@ -41,25 +41,25 @@ The data fixed before the lemma are arguments.
 `DT_k ū` is the gradient of any Sobolev class with value `T_k ū` a.e. (they all agree); each
 statement about it is quantified over such classes, as in `(R2)` of the frozen definitions.
 
-The function `ū̃` of Lemma `lem:finite` is real valued in the project, as in
+The function `ū~` of Lemma `lem:finite` is real valued in the project, as in
 `(R2)`: a function `ut` such that `T_k ut` is the quasi continuous representative of `T_k ū` on
 `𝓜` for every `k > 0`. It is taken Borel, as the manuscript does: the sets
-`{ū̃ ≥ k}` restrict measures. That such a real function exists is exactly that `ū̃` is finite
+`{ū~ ≥ k}` restrict measures. That such a real function exists is exactly that `ū~` is finite
 q.e. on `𝓜`, the last assertion of (ts1). The other clauses hold for every such `ut`; they
 differ on polar sets only, which the measures involved do not charge.
 
 Clauses, in the manuscript's order:
 * (ts1) `ν ∫ |DT_k ū|ᵖ ≤ k M₀`; the gradient `G = Dū` with `ū ∈ W^{1,s}(Ω)` for `1 ≤ s < s*`,
   `ū ∈ W₀^{1,s}(Ω)` in the Dirichlet problem, `DT_k ū = 1_{|ū| < k} Dū`,
-  `a(·, Dū) ∈ L^q` for `1 ≤ q < n/(n-1)`; a real Borel `ū̃`.
-* (ts2) `m_*` with `|m_*|(𝓜) ≤ M₀`, not charging polar sets, `m_k ⌞ {|ū̃| < k} = m_* ⌞ {|ū̃| < k}`.
-* (ts3) `β_k^+ = m_k ⌞ {ū̃ ≥ k}`, `β_k^- = -m_k ⌞ {ū̃ ≤ -k}` are nonnegative, do not charge polar
-  sets, are carried by `{ū̃ = k}`, `{ū̃ = -k}`, and `(eq:mk-dec)` holds.
+  `a(·, Dū) ∈ L^q` for `1 ≤ q < n/(n-1)`; a real Borel `ū~`.
+* (ts2) `m_*` with `|m_*|(𝓜) ≤ M₀`, not charging polar sets, `m_k ⌞ {|ū~| < k} = m_* ⌞ {|ū~| < k}`.
+* (ts3) `β_k^+ = m_k ⌞ {ū~ ≥ k}`, `β_k^- = -m_k ⌞ {ū~ ≤ -k}` are nonnegative, do not charge polar
+  sets, are carried by `{ū~ = k}`, `{ū~ = -k}`, and `(eq:mk-dec)` holds.
 * (ts4) `μ` with `|μ|(𝓜) ≤ M₀`, `(eq:T-mu)` (integrands stated integrable), `m_k → μ` as real
   `k → ∞` against `C_c(𝓜)` (vaguely on `Ω`; on the compact `closure Ω` these are all continuous
   functions, i.e. weak convergence), and `μ(closure Ω) = 0` in the Neumann problem.
 * (ts5) `(a⁻, -ū)` satisfies (T) with `M₀`, its measures are `-m_k`, its representative is
-  `-ū̃`, and `-m_*`, `-μ`, `β_k^∓` play the roles of `m_*`, `μ`, `β_k^±`.
+  `-ū~`, and `-m_*`, `-μ`, `β_k^∓` play the roles of `m_*`, `μ`, `β_k^±`.
 -/
 
 public section
@@ -119,7 +119,7 @@ theorem lem_trunc {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
       -- (ts1): `a(·, Dū) ∈ L^q`, `1 ≤ q < n/(n-1)`
       (∀ q : ℝ, 1 ≤ q → q < (n : ℝ) / ((n : ℝ) - 1) →
         MemLp (fun x => a x (G x)) (ENNReal.ofReal q) (volume.restrict (Ω : Set (Fin n → ℝ)))) ∧
-      -- (ts1): `ū̃` is finite q.e. on `𝓜`
+      -- (ts1): `ū~` is finite q.e. on `𝓜`
       (∃ ut : (Fin n → ℝ) → ℝ, Measurable ut ∧
         ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
           w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
@@ -149,7 +149,7 @@ theorem lem_trunc {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
                 ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)}) E = 0 ∧
               SignedMeasure.totalVariation
                 (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k}) E = 0) ∧
-            -- `β_k^+` is carried by `{ū̃ = k}`, `β_k^-` by `{ū̃ = -k}`
+            -- `β_k^+` is carried by `{ū~ = k}`, `β_k^-` by `{ū~ = -k}`
             SignedMeasure.totalVariation ((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})
                 {x | ut (x : Fin n → ℝ) ≠ k} = 0 ∧
             SignedMeasure.totalVariation (-(m k).restrict {x | ut (x : Fin n → ℝ) ≤ -k})
@@ -206,7 +206,7 @@ theorem lem_trunc {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n �
             ∫ x in (Ω : Set (Fin n → ℝ)),
                 dot (conjugateField a x (-G x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) =
               ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(-μ)) ∧
-          -- (ts5): the representative `-ū̃`, `-m_*` and `β_k^∓`
+          -- (ts5): the representative `-ū~`, `-m_*` and `β_k^∓`
           (∀ ut : (Fin n → ℝ) → ℝ, Measurable ut →
             (∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
               w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

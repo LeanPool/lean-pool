@@ -40,15 +40,15 @@ theorem weak_comparison_edge_admissible {plan : WeakPassagePlan} {B}
     (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i) (hit : i ≤ c.M + A.Jw)
     (v u : CompIn (c.stage i).comps) (γ : (c.stage i).fam.Γ v u)
     (d : ℕ) (hd : 2 ≤ d) (hdmax : d ≤ 1 + A.Jw * A.Nw) :
-    d ∈ admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    d ∈ admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
       (1 + A.Jw * A.Nw) v u := by
   obtain ⟨hr, he⟩ := weakConstruction_rank_bounds c.P _ c.M A.Jw 0 _ c.stage c.construction
     i (by omega) hit
   have hruv := he v u γ
-  have hrv : weakComponentRank v.1 ≤ A.Jw * A.Rw :=
-    (hr v.1 v.2).trans (Nat.mul_le_mul_right A.Rw (by omega))
-  have hrem : A.Jw * A.Rw - weakComponentRank v.1 + 1 ≤
-      A.Jw * A.Rw - weakComponentRank u.1 := by omega
+  have hrv : weakComponentRank v.val ≤ A.Jw * A.Rw :=
+    (hr v.val v.property).trans (Nat.mul_le_mul_right A.Rw (by omega))
+  have hrem : A.Jw * A.Rw - weakComponentRank v.val + 1 ≤
+      A.Jw * A.Rw - weakComponentRank u.val := by omega
   have hmul := Nat.mul_le_mul_right (A.Jw * A.Nw - 1) hrem
   rw [Nat.add_mul, Nat.one_mul] at hmul
   have hprod : 1 ≤ A.Jw * A.Nw := Nat.one_le_iff_ne_zero.mpr
@@ -87,9 +87,9 @@ def weakComparisonDescendingCoeff {plan : WeakPassagePlan} {B}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (i : ℕ)
     (v u : CompIn (c.stage i).comps)
-    (d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (d : admissibleOrders (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
       (1 + A.Jw * A.Nw) v u) (t : ℝ) (x : Vec 2) :=
-  ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.1 t x
+  ∑ γ : (c.stage i).fam.Γ v u, (c.stage i).physCoeff v u γ d.val t x
 
 /-- A sufficiently regular representative of the supplied solution, with the
 same values at every closed-window time and the same gradients almost everywhere.
@@ -99,21 +99,22 @@ structure WeakComparisonDescendingSolution {plan : WeakPassagePlan} {B}
     {c : WeakPassageInstance plan R} {r : WeakPassageRun c} {i : ℕ}
     (hplan : WeakComparisonReservePlanOK plan) (h : WeakComparisonEnergyInput r i) where
   /-- The weak comparison solution in the componentwise descending Sobolev orders. -/
-  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.1) (ScalarH v.1.root)
+  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.val)
+    (ScalarH v.val.root)
   /-- The higher state furnishing the spatial derivative of the descending solution. -/
-  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.1 + 1) (ScalarH
-    v.1.root)
+  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (weakComparisonReserve R v.val + 1) (ScalarH
+    v.val.root)
   values : ∀ v t, t ∈ Set.Icc (r.tq i) (r.a + A.T₀) →
     truncateTorusHk (Nat.zero_le _) (e v t) = h.e v t
   gradients : ∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)),
     truncateTorusHk (Nat.succ_le_succ (Nat.zero_le _)) (ew v t) = h.ew v t
   solution : IsCoupledWeakSolutionTorus (c.D.κ c.M) (r.tq i) (r.a + A.T₀)
     (streamVel (c.D.Φ i)) (1 + A.Jw * A.Nw)
-    (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.1)
+    (fun v : CompIn (c.stage i).comps => weakComparisonReserve R v.val)
     (weakComparisonDescendingCoeff c i) (fun _ => 0)
-    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.1).trans
+    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.val).trans
       ((Nat.le_succ _).trans (hplan R))) (h.F v t))
-    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.1).trans
+    (fun v t => truncateTorusHk ((weak_comparison_reserve_le R v.val).trans
       ((Nat.le_succ _).trans (hplan R))) (h.g v t)) e ew
 
 /-- The level threshold of the weak flux production and of the record-size coefficient
@@ -214,12 +215,12 @@ theorem weak_comparison_energy_of_descending_ingredients (plan : WeakPassagePlan
     have hΛ : 1 ≤ c.D.Λ := by
       rw [c.base_eq]
       exact (by norm_num : 1 ≤ 128).trans ((plan.base_ge B).trans c.base_ge)
-    have hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1 :=
+    have hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.val :=
       fun v => weakMass_pos c.D _ _ _ A.Nw_pos A.Jw_pos
-        (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.1
+        (fun _ => Construction.Stream.ocEpsilon_pos hΛ) v.val
     have hinv : ∀ v : CompIn (c.stage i).comps,
-        ENNReal.ofReal ((weakMass c.D A.Nw A.Jw A.η₀ v.1)⁻¹) =
-          (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ :=
+        ENNReal.ofReal ((weakMass c.D A.Nw A.Jw A.η₀ v.val)⁻¹) =
+          (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ :=
       fun v => ENNReal.ofReal_inv_of_pos (hπ v)
     simpa only [strongEnergy, hinv, weakComparisonRowEnergy, weakComparisonForcingCost,
       weakComparisonRowForcing, h] using hroot

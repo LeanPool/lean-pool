@@ -96,10 +96,10 @@ theorem lyapunovStep_of_scale {θ γ ρ κ q A : ℝ} (hA : 1 ≤ A) (hγ : 0 �
   have e1 : exp (L / 4) = A := by
     rw [hL_def, mul_div_cancel_left₀ _ (by norm_num : (4 : ℝ) ≠ 0), exp_log hA0]
   have e2 : exp L = A ^ 4 := by
-    rw [hL_def, show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, exp_nat_mul, exp_log hA0]
+    rw [hL_def, show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, exp_natCast_mul, exp_log hA0]
   have e3 : exp (3 * L / 4 + 1 / 2) = A ^ 3 * exp (1 / 2) := by
     rw [exp_add, show 3 * L / 4 = ((3 : ℕ) : ℝ) * log A by rw [hL_def]; push_cast; ring,
-      exp_nat_mul, exp_log hA0]
+      exp_natCast_mul, exp_log hA0]
   have h34 : θ - 3 * L / 4 = θ - 3 * log A := by rw [hL_def]; ring
   refine ⟨hγ, hκ.le.trans hκρ, fun r hr0 hr σ2 hσ v => ?_⟩
   exact lyapunov_step hL hγ hκ hκρ (by rw [e1]; exact hAκ) (by rw [e2]; exact hρ1)

@@ -28,33 +28,33 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 /-- The good configurations, with the trace σ-algebra. -/
 abbrev GoodSet (d : ℕ) (β : ℝ) : Type := {ν : Measure (RingSpace d β) // Good ν}
 
-theorem measurable_niceOfGood : Measurable (fun ν : GoodSet d β => (⟨ν.1, good_nice ν.2⟩ :
+theorem measurable_niceOfGood : Measurable (fun ν : GoodSet d β => (⟨ν.val, good_nice ν.property⟩ :
   NiceSet d β)) :=
-  Measurable.subtype_mk measurable_subtype_coe
+  Measurable.subtype_mk measurable_subtypeVal
 
 theorem measurable_stepT (z : Fin d → ℤ) :
-    Measurable (fun p : GoodSet d β × ℝ => stepT p.1.1 z p.2) :=
+    Measurable (fun p : GoodSet d β × ℝ => stepT p.1.val z p.2) :=
   (measurable_nxtJ (Ez_finite z)).comp
     ((measurable_niceOfGood.comp measurable_fst).prodMk measurable_snd)
 
 theorem measurable_stepW (z : Fin d → ℤ) :
-    Measurable (fun p : GoodSet d β × ℝ => stepW p.1.1 z p.2) := by
+    Measurable (fun p : GoodSet d β × ℝ => stepW p.1.val z p.2) := by
   refine measurable_to_countable' fun y => ?_
   let Q : Edge d → Set (GoodSet d β × ℝ) := fun e =>
-    {p | p.1.1 ∈ hasRingSet {e}} ∩ {p | nxtJ p.1.1 {e} p.2 = nxtJ p.1.1 (Ez d z) p.2}
-  have hH : MeasurableSet {p : GoodSet d β × ℝ | p.1.1 ∈ hasRingSet (Ez d z)} :=
-    (measurable_subtype_coe.comp measurable_fst) (measurableSet_hasRingSet _)
+    {p | p.1.val ∈ hasRingSet {e}} ∩ {p | nxtJ p.1.val {e} p.2 = nxtJ p.1.val (Ez d z) p.2}
+  have hH : MeasurableSet {p : GoodSet d β × ℝ | p.1.val ∈ hasRingSet (Ez d z)} :=
+    (measurable_subtypeVal.comp measurable_fst) (measurableSet_hasRingSet _)
   have hQ : ∀ e, MeasurableSet (Q e) := fun e =>
-    ((measurable_subtype_coe.comp measurable_fst) (measurableSet_hasRingSet _)).inter
+    ((measurable_subtypeVal.comp measurable_fst) (measurableSet_hasRingSet _)).inter
       (measurableSet_eq_fun ((measurable_nxtJ (Set.finite_singleton e)).comp
         ((measurable_niceOfGood.comp measurable_fst).prodMk measurable_snd)) (measurable_stepT z))
-  have hStep : MeasurableSet (⋃ e : Edge d, ({_p : GoodSet d β × ℝ | e ∈ Ez d z ∧ e.1 = s(z,
+  have hStep : MeasurableSet (⋃ e : Edge d, ({_p : GoodSet d β × ℝ | e ∈ Ez d z ∧ e.val = s(z,
     y)} ∩ Q e)) :=
     MeasurableSet.iUnion fun e => (MeasurableSet.const _).inter (hQ e)
-  have : (fun p : GoodSet d β × ℝ => stepW p.1.1 z p.2) ⁻¹' {y} =
-      ({p | p.1.1 ∈ hasRingSet (Ez d z)} ∩ (⋃ e : Edge d,
-        ({_p : GoodSet d β × ℝ | e ∈ Ez d z ∧ e.1 = s(z, y)} ∩ Q e))) ∪
-      ({p | p.1.1 ∈ hasRingSet (Ez d z)}ᶜ ∩ {_p | y = z}) := by
+  have : (fun p : GoodSet d β × ℝ => stepW p.1.val z p.2) ⁻¹' {y} =
+      ({p | p.1.val ∈ hasRingSet (Ez d z)} ∩ (⋃ e : Edge d,
+        ({_p : GoodSet d β × ℝ | e ∈ Ez d z ∧ e.val = s(z, y)} ∩ Q e))) ∪
+      ({p | p.1.val ∈ hasRingSet (Ez d z)}ᶜ ∩ {_p | y = z}) := by
     ext ⟨⟨ν, hν⟩, t⟩
     have hn : Nice ν := good_nice hν
     have hQe : ∀ e, e ∈ Ez d z → (((⟨ν, hν⟩, t) : GoodSet d β × ℝ) ∈ Q e ↔
@@ -94,9 +94,9 @@ theorem measurable_stepW (z : Fin d → ℤ) :
   exact (hH.inter hStep).union ((hH.compl).inter (MeasurableSet.const _))
 
 theorem measurable_fseq (x : Fin d → ℤ) (k : ℕ) :
-    Measurable (fun p : GoodSet d β × ℝ => fseq p.1.1 x p.2 k) := by
+    Measurable (fun p : GoodSet d β × ℝ => fseq p.1.val x p.2 k) := by
   have hG : Measurable (fun s : (GoodSet d β × ℝ) × (Fin d → ℤ) =>
-      ((stepT s.1.1.1 s.2 s.1.2, stepW s.1.1.1 s.2 s.1.2) : ℝ × (Fin d → ℤ))) :=
+      ((stepT s.1.1.val s.2 s.1.2, stepW s.1.1.val s.2 s.1.2) : ℝ × (Fin d → ℤ))) :=
     measurable_from_prod_countable_left fun z => (measurable_stepT z).prodMk (measurable_stepW z)
   induction k with
   | zero => exact measurable_snd.prodMk measurable_const

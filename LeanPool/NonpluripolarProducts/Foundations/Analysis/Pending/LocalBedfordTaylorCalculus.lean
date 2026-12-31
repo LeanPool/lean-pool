@@ -65,11 +65,11 @@ theorem eq_of_local {q : ℕ} {S S' : LocalProductCurrent n U q}
   classical
   choose! V hVU hxV hV using h
   ext γ φ
-  obtain ⟨s, ψ, hφ⟩ := exists_sum_extTest (fun i : (U : Set E) => V i) (fun i => hVU i i.2)
+  obtain ⟨s, ψ, hφ⟩ := exists_sum_extTest (fun i : (U : Set E) => V i) (fun i => hVU i i.property)
     (fun x hx => ⟨⟨x, hx⟩, hxV x hx⟩) φ
   rw [hφ, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have := congrArg (fun R => R γ (ψ i)) (hV i i.2)
+  have := congrArg (fun R => R γ (ψ i)) (hV i i.property)
   simpa only [LocalBedfordTaylorLocality.restrict_apply] using this
 
 /-- A ball of half the radius of a ball in `U` is relatively compact in `U`. -/
@@ -500,7 +500,7 @@ theorem isPositive_btProduct_add_sub (q r : ℕ) (T : LocalProductCurrent n U (r
       · simpa [hi] using hcP j i
   have e : c q = fun i z => a i z + b i z := by
     funext i
-    simp [hc_def, i.2]
+    simp [hc_def, i.isLt]
   simpa [e] using key q le_rfl
 
 /-- **Monotonicity of trace measures**: if `R - L` is positive, then `σ_L ≤ σ_R`. In top degree

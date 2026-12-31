@@ -38,9 +38,9 @@ def Spec (m : ℕ) (z : ℤ × ℤ) (γ : Config → grid.Walk 0 z) (rule : Conf
   S 0 = 0 ∧
   (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
   (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-    (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+    (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
   (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-    (rule ω).1.2 u =
+    (rule ω).val.2 u =
       ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m)
 
 /-- A point of a monotone chain of labels `T k₀ ≤ x ≤ T (k₁ + 1)` lies in some step `[T k, T (k +
@@ -109,7 +109,7 @@ theorem label_sub_eq (hS : Spec m z γ rule ω S) (hS' : Spec m z γ rule ω' S'
 
 /-- The clock of a concatenated rule takes the value `k / m` at the label `S k`. -/
 theorem clock_at_label (hS : Spec m z γ rule ω S) (k : ℤ) :
-    (rule ω).1.2 (S k) = (k : ℝ) / m := by
+    (rule ω).val.2 (S k) = (k : ℝ) / m := by
   have hle : (S k : ℝ) ≤ (S (k + 1) : ℝ) := by
     have := hS.2.1 k
     have h2 : S k ≤ S (k + 1) := by omega
@@ -123,7 +123,7 @@ theorem vertex_agree (hS : Spec m z γ rule ω S) (hS' : Spec m z γ rule ω' S'
     (hagree : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ →
       γ (ω ∘ Bridge.edgeShift (k • z)) = γ (ω' ∘ Bridge.edgeShift (k • z)))
     (Δ : ℤ) (hΔ : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ + 1 → S k - S' k = Δ) :
-    ∀ i : ℤ, S k₀ ≤ i → i ≤ S (k₁ + 1) → (rule ω).1.1 i = (rule ω').1.1 (i - Δ) := by
+    ∀ i : ℤ, S k₀ ≤ i → i ≤ S (k₁ + 1) → (rule ω).val.1 i = (rule ω').val.1 (i - Δ) := by
   intro i hi0 hi1
   obtain ⟨k, hk0, hk1, hSk, hSk1⟩ := exists_label_Icc S k₀ k₁ h01 i hi0 hi1
   obtain ⟨j, rfl⟩ : ∃ j : ℕ, i = S k + j := ⟨(i - S k).toNat, by omega⟩
@@ -143,7 +143,8 @@ theorem clock_agree (hS : Spec m z γ rule ω S) (hS' : Spec m z γ rule ω' S')
     (hagree : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ →
       γ (ω ∘ Bridge.edgeShift (k • z)) = γ (ω' ∘ Bridge.edgeShift (k • z)))
     (Δ : ℤ) (hΔ : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ + 1 → S k - S' k = Δ) :
-    ∀ w : ℝ, (S k₀ : ℝ) ≤ w → w ≤ (S (k₁ + 1) : ℝ) → (rule ω).1.2 w = (rule ω').1.2 (w - Δ) := by
+    ∀ w : ℝ, (S k₀ : ℝ) ≤ w → w ≤ (S (k₁ + 1) : ℝ) → (rule ω).val.2 w = (rule ω').val.2 (w - Δ) :=
+        by
   intro w hw0 hw1
   obtain ⟨k, hk0, hk1, hSk, hSk1⟩ :=
     exists_label_Icc (fun k : ℤ => (S k : ℝ)) k₀ k₁ h01 w hw0 hw1
@@ -170,10 +171,10 @@ theorem cut_shift (hS : Spec m z γ rule ω S) (hS' : Spec m z γ rule ω' S') {
     (hagree : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ →
       γ (ω ∘ Bridge.edgeShift (k • z)) = γ (ω' ∘ Bridge.edgeShift (k • z)))
     (Δ : ℤ) (hΔ : ∀ k : ℤ, k₀ ≤ k → k ≤ k₁ + 1 → S k - S' k = Δ)
-    (hsm : StrictMono (rule ω).1.2) (hsm' : StrictMono (rule ω').1.2) (t : ℝ)
+    (hsm : StrictMono (rule ω).val.2) (hsm' : StrictMono (rule ω').val.2) (t : ℝ)
     (ht0 : (k₀ : ℝ) / m ≤ t) (ht1 : t ≤ ((k₁ : ℝ) + 1) / m)
-    (hcut : (rule ω).1.2 (cutParameter (rule ω) t) = t)
-    (hcut' : (rule ω').1.2 (cutParameter (rule ω') t) = t) :
+    (hcut : (rule ω).val.2 (cutParameter (rule ω) t) = t)
+    (hcut' : (rule ω').val.2 (cutParameter (rule ω') t) = t) :
     cutParameter (rule ω) t = cutParameter (rule ω') t + Δ ∧
       (S k₀ : ℝ) ≤ cutParameter (rule ω) t ∧ cutParameter (rule ω) t ≤ (S (k₁ + 1) : ℝ) := by
   have hlo' : (S' k₀ : ℝ) ≤ cutParameter (rule ω') t :=
@@ -203,9 +204,9 @@ theorem record_eq_main (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (hz : z ≠ 0)
     (hrule : ∀ ω : Config, ∃ S : ℤ → ℤ, S 0 = 0 ∧
       (∀ k : ℤ, S (k + 1) = S k + ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℤ)) ∧
       (∀ (k : ℤ) (j : ℕ), j ≤ (γ (ω ∘ Bridge.edgeShift (k • z))).length →
-        (rule ω).1.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
+        (rule ω).val.1 (S k + j) = k • z + (γ (ω ∘ Bridge.edgeShift (k • z))).getVert j) ∧
       (∀ (k : ℤ) (u : ℝ), (S k : ℝ) ≤ u → u ≤ (S (k + 1) : ℝ) →
-        (rule ω).1.2 u =
+        (rule ω).val.2 u =
           ((k : ℝ) + (u - S k) / ((γ (ω ∘ Bridge.edgeShift (k • z))).length : ℝ)) / m))
     (a b : ℝ) (hab : a ≤ b) (ω ω' : Config)
     (hagree : ∀ k : ℤ, (k : ℝ) / m ≤ b → a ≤ ((k : ℝ) + 1) / m →
@@ -226,7 +227,8 @@ theorem record_eq_main (m : ℕ) (hm : 1 ≤ m) (z : ℤ × ℤ) (hz : z ≠ 0)
     W1 (hab.trans W2) (hcl a).1 (hcl' a).1
   obtain ⟨hlb, hlb_lo, hlb_hi⟩ := cut_shift hS hS' h01 hag (S k₀ - S' k₀) (hΔ) hsm hsm' b
     (W1.trans hab) W2 (hcl b).1 (hcl' b).1
-  have hr : sSup {u : ℝ | (rule ω).1.2 u ≤ b} = sSup {u : ℝ | (rule ω').1.2 u ≤ b} + (S k₀ - S' k₀ :
+  have hr : sSup {u : ℝ | (rule ω).val.2 u ≤ b} = sSup {u : ℝ | (rule ω').val.2 u ≤ b} +
+      (S k₀ - S' k₀ :
   ℤ) := by
     rw [(hcl b).2, (hcl' b).2]; exact hlb
   refine roadRecord_eq_of_shift (rule ω) (rule ω') a b hab (S k₀ - S' k₀) (S k₀) (S (k₁ + 1))

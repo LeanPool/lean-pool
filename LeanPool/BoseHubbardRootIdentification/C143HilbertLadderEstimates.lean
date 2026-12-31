@@ -35,7 +35,7 @@ def embLinear (e : Occupation V ↪ Occupation V) : Core V →ₗ[ℂ] Core V wh
   map_add' := Finsupp.embDomain_add e
   map_smul' c ψ := by
     ext n
-    simp only [Finsupp.embDomain_apply, Finsupp.smul_apply, RingHom.id_apply]
+    simp only [Finsupp.embDomain_apply, smul_apply, RingHom.id_apply]
     split_ifs <;> simp
 
 /-- The actual normalized-basis creation map, with unrestricted occupations. -/

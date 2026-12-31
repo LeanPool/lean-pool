@@ -87,8 +87,8 @@ theorem Supported.lim {ι : Type*} {F : Filter ι} [F.NeBot]
   · have hc : Continuous (fun a => lowModeCubic (transverseProjection r a) (spinorProjection r
     a)) :=
       continuous_lowModeCubic.comp
-        (((transverseProjection r).continuous.subtype_val).prodMk ((spinorProjection
-          r).continuous.subtype_val))
+        (((transverseProjection r).continuous.subtypeVal).prodMk ((spinorProjection
+          r).continuous.subtypeVal))
     exact ge_of_tendsto ((hc.tendsto _).comp hd) (he.mono fun _ hi => hi.2)
 
 theorem isClosed_supported : IsClosed {p : TorusAngles × TangentialTrace | Supported p.1 p.2} :=

@@ -236,7 +236,8 @@ private theorem holder_error (hp : 2 < p) (T w : SobolevSpace Ω p)
     (Real.HolderConjugate.conjExponent (show 1 < p by linarith)).symm
   have : (ENNReal.ofReal (p / (p - 1))).HolderConjugate (ENNReal.ofReal p) := hpq.ennrealOfReal
   have hpow : MemLp (fun x => ‖T.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1))) mΩ := by
-    have h := (Lp.memLp T.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp T.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rwa [ENNReal.toReal_ofReal (by linarith), ← ENNReal.ofReal_div_of_pos (by linarith)] at h
   have hm := (Lp.memLp w.grad).norm
   refine (norm_integral_le_of_norm_le ((hpow.integrable_mul hm).const_mul C) hg).trans ?_

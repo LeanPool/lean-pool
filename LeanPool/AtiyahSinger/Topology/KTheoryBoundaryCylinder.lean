@@ -83,7 +83,7 @@ theorem isOpen_boundaryCylinderBaseOpen (A : Set X) (hA : IsClosed A) :
   /- This set is the inverse image of the open set Aᶜ under the continuous
   first-coordinate projection of the actual subspace of X×ℝ. Within the cylinder
   the defining disjunction forces its second coordinate to be zero. -/
-  exact hA.isOpen_compl.preimage continuous_subtype_val.fst
+  exact hA.isOpen_compl.preimage continuous_subtypeVal.fst
 
 /-- The positive-height tube is an open subspace of the actual boundary cylinder. -/
 theorem isOpen_boundaryCylinderTubeOpen (A : Set X) :
@@ -91,7 +91,7 @@ theorem isOpen_boundaryCylinderTubeOpen (A : Set X) :
   /- This is the inverse image of the open real interval (0,∞) under the
   second-coordinate projection. The cylinder equation forces x∈A at positive
   height; no closedness assumption on A is needed for this open-set assertion. -/
-  exact isOpen_lt continuous_const continuous_subtype_val.snd
+  exact isOpen_lt continuous_const continuous_subtypeVal.snd
 
 /-- The base-piece homeomorphism inserts height zero and its inverse retains x. -/
 def boundaryCylinderBaseHomeomorph (A : Set X) :

@@ -217,15 +217,11 @@ private abbrev helperContinuation3038Conditions.{u_1, u_2} : Prop :=
                                      ∀ (countMinus : HMinus.dividerCount = H.dividerCount)
                                       (countStar : HStar.dividerCount = H.dividerCount),
                                       (∀ (j : Fin (HMinus.dividerCount + (1 : ℕ))),
-                                        HMinus.stage j.castSucc =
-                                         H.stage
-                                          (Fin.cast
+                                        HMinus.stage j.castSucc = H.stage (Fin.cast
                                             (congrArg (fun (d : ℕ) ↦ d + (1 : ℕ)) countMinus)
                                             j).castSucc) →
                                        (∀ (j : Fin (HStar.dividerCount + (1 : ℕ))),
-                                         HStar.stage j.castSucc =
-                                          H.stage
-                                           (Fin.cast
+                                         HStar.stage j.castSucc = H.stage (Fin.cast
                                              (congrArg (fun (d : ℕ) ↦ d + (1 : ℕ)) countStar)
                                              j).castSucc) →
                                         TreeSequenceInitialSegment B R.star →
@@ -263,9 +259,7 @@ private abbrev helperContinuation3038Conditions.{u_1, u_2} : Prop :=
                                                  HierarchyStageMissingColors H jo) →
                                              (∀ (eta c : Fin k),
                                                eta ∈ HierarchyStoredColorsAt H q →
-                                                c ∈ C.good.gamma q eta →
-                                                 c ∉
-                                                  ({c : Fin k |
+                                                c ∈ C.good.gamma q eta → c ∉ ({c : Fin k |
                                                     ∃ (r : Fin T.length),
                                                      A.length ≤ (↑r : ℕ) ∧
                                                       (↑r : ℕ) <
@@ -286,13 +280,9 @@ private abbrev helperContinuation3038Conditions.{u_1, u_2} : Prop :=
                                                    R.star.edge r = T.edge R.penultimateEdgeIndex) →
                                                (∀ (eta c : Fin k),
                                                  eta ∈ HierarchyStoredColorsAt H q →
-                                                  c ∈ C.good.gamma q eta →
-                                                   c ∉
-                                                    ({c : Fin k |
+                                                  c ∈ C.good.gamma q eta → c ∉ ({c : Fin k |
                                                       ∃ (r : Fin R.minus.length),
-                                                       A.length ≤ (↑r : ℕ) ∧
-                                                        (↑r : ℕ) <
-                                                          min
+                                                       A.length ≤ (↑r : ℕ) ∧ (↑r : ℕ) < min
                                                            (↑(HierarchyFirstMissingPosition phi
                                                               R.minus eta) :
                                                             ℕ)

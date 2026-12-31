@@ -64,7 +64,7 @@ theorem euclideanDerivative_vertical_grid_coordinates
   rw [he]
   change derivativeGridPoint T scale Y (LinearMap.toMatrix' A.toLinearMap) 0 r =
     (0, fun j => scale j * A (-r) j)
-  simp only [derivativeGridPoint, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_coe,
+  simp only [derivativeGridPoint, LinearMap.toMatrix'_mulVec, LinearEquiv.coe_toLinearMap,
     Pi.zero_apply, Int.cast_zero]
   change ((fun i : σ => (0 : ℝ) / T i),
     fun j => scale j * (Y (0 : σ → ℝ) - A r) j) = (0, fun j => scale j * A (-r) j)

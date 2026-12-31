@@ -42,7 +42,7 @@ theorem powTree_point_vtx_sub (a b k y : ℤ) :
     rfl
 
 theorem powTree_norm_pt2_of_pos (μ : PtNorm 1) {X : ℝ} (hX : 0 < X) (Y : ℝ) :
-    μ.1 (pt2 X Y) = X * slopeCost μ (Y / X) := by
+    μ.val (pt2 X Y) = X * slopeCost μ (Y / X) := by
   have he : X • pt2 1 (Y / X) = pt2 X Y := by
     apply WithLp.ofLp_injective
     apply Prod.ext
@@ -55,7 +55,7 @@ theorem powTree_norm_pt2_of_pos (μ : PtNorm 1) {X : ℝ} (hX : 0 < X) (Y : ℝ)
   rw [← he, map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hX, slopeCost]
 
 theorem powTree_abs_deriv_le (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   rw [← Real.norm_eq_abs]
   apply norm_deriv_le_of_lip' (apply_nonneg _ _)
   filter_upwards with s
@@ -79,10 +79,10 @@ by a bounded amount. The bound only uses the two coordinate discrepancies. -/
 theorem powTree_rounded_tangent_excess (μ : PtNorm 1) {t v s X Y : ℝ}
     (ht : |t| ≤ 2) (hv : |v| ≤ 2) (hX : 0 < X) (hXs : |X - s| ≤ 1)
     (hY : |Y - X * v| ≤ 3) :
-    μ.1 (pt2 X Y) - powTangent μ t (pt2 X Y) ≤
+    μ.val (pt2 X Y) - powTangent μ t (pt2 X Y) ≤
       s * (slopeCost μ v - slopeCost μ t - deriv (slopeCost μ) t * (v - t)) +
-        14 * μ.1 (pt2 0 1) := by
-  let M := μ.1 (pt2 0 1)
+        14 * μ.val (pt2 0 1) := by
+  let M := μ.val (pt2 0 1)
   let p := deriv (slopeCost μ) t
   let e := slopeCost μ v - slopeCost μ t - p * (v - t)
   have he : |e| ≤ 8 * M := by

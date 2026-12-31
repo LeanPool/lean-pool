@@ -58,13 +58,13 @@ private theorem graph_count [MetrizableSpace B]
     (hk : ∀ K : Set ℝ, IsCompact K →
       IsCompact {z : ℝ × B | z.1 ∈ K ∧ z.2 ∈ k z.1})
     (o : LinearOrientation ℝ) (s : ℝ → B → ℤˣ)
-    (hp : ∀ z : Graph k, z.1.1 = 0 ∨ z.1.1 = 1 →
-      T.positive (s z.1.1 z.1.2 • o) (fun w => w.1.1) z) :
+    (hp : ∀ z : Graph k, z.val.1 = 0 ∨ z.val.1 = 1 →
+      T.positive (s z.val.1 z.val.2 • o) (fun w => w.val.1) z) :
     (k 0).Finite ∧
     (∑ᶠ x ∈ k 0, (s 0 x : ℤ)) = (∑ᶠ x ∈ k 1, (s 1 x : ℤ)) := by
   let : MetrizableSpace (Graph k) := IsEmbedding.subtypeVal.metrizableSpace
-  let p : C(Graph k, ℝ) := ⟨fun z => z.1.1, continuous_subtype_val.fst⟩
-  let q : Graph k → B := fun z => z.1.2
+  let p : C(Graph k, ℝ) := ⟨fun z => z.val.1, continuous_subtypeVal.fst⟩
+  let q : Graph k → B := fun z => z.val.2
   have prop (K : Set ℝ) (hK : IsCompact K) : IsCompact (p ⁻¹' K) := by
     rw [IsEmbedding.subtypeVal.isCompact_iff]
     convert hk _ hK using 1
@@ -97,7 +97,7 @@ private theorem graph_count [MetrizableSpace B]
     refine Finset.sum_bij (fun z _ => q z) ?_ ?_ ?_ (by simp)
     · intro z hz
       have hz : p z = t := hf.mem_toFinset.mp hz
-      exact ft.mem_toFinset.mpr (hz ▸ z.2)
+      exact ft.mem_toFinset.mpr (hz ▸ z.property)
     · intro z hz w hw eq
       have hz : p z = t := hf.mem_toFinset.mp hz
       have hw : p w = t := hf.mem_toFinset.mp hw
@@ -210,7 +210,7 @@ private theorem result
   have mem {t : ℝ} {x : X} (hx : (t, a.orbitProjection x) ∈ range i) : x ∈ K t := by
     have : a.orbitProjection x ∈ k t := by
       obtain ⟨m, hm⟩ := hx
-      have := m.2
+      have := m.property
       change (i m).2 ∈ k (i m).1 at this
       rwa [hm] at this
     rw [← (h t).stable.preimage_image]

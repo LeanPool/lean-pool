@@ -379,8 +379,8 @@ def oraclePred {V : Type*} {B : ℕ} (S : SeededGame V (Verifier.Answers B)) (p 
 /-- The honest encoding of an oracularized answer: an oracle's pair serialized, an isolated
 player's answer as it is. -/
 def encAns {B : ℕ} : OAns (Verifier.Answers B) → BitStr
-  | .pair a b => pairEnc a.1 b.1
-  | .single a => a.1
+  | .pair a b => pairEnc a.val b.val
+  | .single a => a.val
 
 theorem length_encAns_le {B : ℕ} (u : OAns (Verifier.Answers B)) :
     (encAns u).length ≤ 8 * B + 3 := by
@@ -434,7 +434,7 @@ variable {ℓ : ℕ} (V : Verifier (ℓ + 1))
 noncomputable abbrev oracleTypedPred (n B T : ℕ) :
     CL.Detyping.Question Role (Fin (V.sampler.dim n)) →
       CL.Detyping.Question Role (Fin (V.sampler.dim n)) → Answers T → Answers T → Bool :=
-  fun p q a b => oraclePred (V.seeded n B) p q a.1 b.1
+  fun p q a b => oraclePred (V.seeded n B) p q a.val b.val
 
 /-- **Soundness of the typed oracularized game of `𝒱_n`**: its quantum value above `1 - ε`, at
 any output cut, puts `val* (𝒱_n)` at the parse cut `B` at least `1 - 24√ε`. -/
@@ -443,7 +443,7 @@ theorem valStar_ge_of_oraclePred (n B T : ℕ) {ε : ℝ} (hε : 0 < ε)
       (fun _ => roleFamily (V.sampler.cl n)) (V.oracleTypedPred n B T))) :
     1 - 24 * √ε ≤ V.valStar n B :=
   V.valStar_ge_of_typed n B (V.oracleTypedPred n B T)
-    (fun p a => (parseAns B p.1 a.1).getD default) (fun _ _ _ _ h => oaccepts_of_oraclePred h)
+    (fun p a => (parseAns B p.1 a.val).getD default) (fun _ _ _ _ h => oaccepts_of_oraclePred h)
     hε h
 
 /-- **Completeness of the typed oracularized game of `𝒱_n`**: a value-`1` PCC strategy of `𝒱_n`

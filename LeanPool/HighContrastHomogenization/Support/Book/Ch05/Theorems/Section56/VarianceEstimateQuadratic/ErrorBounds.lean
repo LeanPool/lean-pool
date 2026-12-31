@@ -36,16 +36,16 @@ theorem restrictsTo_descendantsDomainPartition_of_aelocallyUniformlyEllipticFiel
       Ch04.triadicCoeffFamilyOfAELocallyUniformlyEllipticField a ha
     let Pcell : Ch02.DomainPartition (Ch02.cubeDomain Q) :=
       Ch02.descendantsDomainPartition Q j
-    ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+    ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
   intro F Pcell i
   let k : ℤ := Q.scale - (j : ℤ)
   have hk : k ≤ Q.scale := by
     dsimp [k]
     have hj : (0 : ℤ) ≤ (j : ℤ) := by exact_mod_cast Nat.zero_le j
     linarith
-  have hiScale : i.1 ∈ descendantsAtScale Q k := by
+  have hiScale : i.val ∈ descendantsAtScale Q k := by
     rw [descendantsAtScale_eq_descendantsAtDepth Q hk]
-    simp [k, i.2]
+    simp [k, i.property]
   exact F.restrictsTo_descendant hk hiScale
 
 theorem normalizedPositiveError_trace_le_two_upperBlockJTraceAverage
@@ -94,7 +94,7 @@ theorem normalizedPositiveError_trace_le_two_upperBlockJTraceAverage
         simpa [sq] using Real.sq_sqrt hc.le
       _ ≤ b := hcb
   have hcell :
-      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
     simpa [F, Pcell] using
       restrictsTo_descendantsDomainPartition_of_aelocallyUniformlyEllipticField
         ha Q j
@@ -115,12 +115,12 @@ theorem normalizedPositiveError_trace_le_two_upperBlockJTraceAverage
   have hAvg :
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
         descendantsAverageBlockMat Q j (fun R => coarseBlockMatrix (cubeSet R) a.toFun) := by
     calc
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
           =
         descendantsAverageBlockMat Q j
           (fun R : TriadicCube d =>
@@ -143,7 +143,7 @@ theorem normalizedPositiveError_trace_le_two_upperBlockJTraceAverage
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ l : Fin d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 ((Real.sqrt b)⁻¹ • (Pi.single l 1 : Vec d), (0 : Vec d))
                 (Real.sqrt b • (Pi.single l 1 : Vec d), (0 : Vec d))) =
         normalizedUpperBlockJTraceAverage hP hStruct (m : ℤ) Q j a := by
@@ -151,7 +151,7 @@ theorem normalizedPositiveError_trace_le_two_upperBlockJTraceAverage
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ l : Fin d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 ((Real.sqrt b)⁻¹ • (Pi.single l 1 : Vec d), (0 : Vec d))
                 (Real.sqrt b • (Pi.single l 1 : Vec d), (0 : Vec d)))
           =
@@ -182,7 +182,7 @@ theorem normalizedPositiveError_trace_le_two_upperBlockJTraceAverage
   have htrace :=
     Ch02.weightedBlockAverage_wrapAround_normalizedTrace_le_specialCoordinateDoubledResponseJ
       (a := F.coeffOn Q) (Pcell := Pcell)
-      (aCell := fun i : Pcell.Cell => F.coeffOn i.1) hcell
+      (aCell := fun i : Pcell.Cell => F.coeffOn i.val) hcell
       (σ := b) (cp := (Real.sqrt b)⁻¹) (cq := Real.sqrt b)
       hcp2 hcq2 hcpq r hrUpper hrLower
   have hPositive :=
@@ -206,7 +206,7 @@ theorem positiveErrorWithNormalizer_trace_le_two_blockJTraceAverageWithNormalize
   let Pcell : Ch02.DomainPartition (Ch02.cubeDomain Q) :=
     Ch02.descendantsDomainPartition Q j
   have hcell :
-      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
     simpa [F, Pcell] using
       restrictsTo_descendantsDomainPartition_of_aelocallyUniformlyEllipticField
         ha Q j
@@ -227,12 +227,12 @@ theorem positiveErrorWithNormalizer_trace_le_two_blockJTraceAverageWithNormalize
   have hAvg :
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
         descendantsAverageBlockMat Q j (fun R => coarseBlockMatrix (cubeSet R) a.toFun) := by
     calc
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
           =
         descendantsAverageBlockMat Q j
           (fun R : TriadicCube d =>
@@ -248,14 +248,14 @@ theorem positiveErrorWithNormalizer_trace_le_two_blockJTraceAverageWithNormalize
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ α : BlockCoord d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α)) =
         blockJTraceAverageWithNormalizers S T Q j a := by
     calc
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ α : BlockCoord d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α))
           =
         descendantsAverage Q j
@@ -299,19 +299,19 @@ theorem positiveErrorWithNormalizer_trace_le_two_blockJTraceAverageWithNormalize
         fullBlockJTraceBudgetWithNormalizers S T
           (Pcell.weightedBlockAverage
             (fun i : Pcell.Cell =>
-              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))) := by
+              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))) := by
             rw [hAvg]
       _ =
         Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             fullBlockJTraceBudgetWithNormalizers S T
-              (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))) := by
+              (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))) := by
             rw [fullBlockJTraceBudgetWithNormalizers_weightedBlockAverage]
       _ =
         Pcell.weightedAverage
           (fun i : Pcell.Cell =>
             ∑ α : BlockCoord d,
-              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+              Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                 (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α)) := by
             unfold Ch02.DomainPartition.weightedAverage
             refine Finset.sum_congr rfl ?_
@@ -319,13 +319,13 @@ theorem positiveErrorWithNormalizer_trace_le_two_blockJTraceAverageWithNormalize
             change
               Pcell.weight i *
                   fullBlockJTraceBudgetWithNormalizers S T
-                    (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+                    (Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
                 Pcell.weight i *
                   (∑ α : BlockCoord d,
-                    Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.1)
+                    Ch02.doubledResponseJ (Pcell.cell i) (F.coeffOn i.val)
                       (fullBlockMatrixProbe S α) (fullBlockMatrixProbe T α))
             rw [← sum_doubledResponseJ_fullBlockNormalizers_eq_traceBudget
-              (U := Pcell.cell i) (a := F.coeffOn i.1) S T]
+              (U := Pcell.cell i) (a := F.coeffOn i.val) S T]
       _ = blockJTraceAverageWithNormalizers S T Q j a := hJ
   have hAB :
       BlockMatLoewnerLE
@@ -397,12 +397,12 @@ theorem normalizedCoarseAveragePositiveErrorMatrix_posSemidef
   have hAvg :
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
         descendantsAverageBlockMat Q j (fun R => coarseBlockMatrix (cubeSet R) a.toFun) := by
     calc
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
           =
         descendantsAverageBlockMat Q j
           (fun R : TriadicCube d =>
@@ -422,11 +422,11 @@ theorem normalizedCoarseAveragePositiveErrorMatrix_posSemidef
         IsSymmetricBlockMat
           (Pcell.weightedBlockAverage
             (fun i : Pcell.Cell =>
-              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))) :=
+              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))) :=
       Ch02.isSymmetricBlockMat_weightedBlockAverage Pcell
         (fun i : Pcell.Cell =>
-          Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
-        (fun i => Ch02.isSymmetricBlockMat_coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+          Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
+        (fun i => Ch02.isSymmetricBlockMat_coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
     simpa [hAvg] using hWeightedSymm
   have hPositive :=
     normalizedCoarseAveragePositiveErrorMatrix_eq_diagonal_blockSub
@@ -481,12 +481,12 @@ theorem coarseAveragePositiveErrorMatrixWithNormalizer_posSemidef
   have hAvg :
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
         descendantsAverageBlockMat Q j (fun R => coarseBlockMatrix (cubeSet R) a.toFun) := by
     calc
       Pcell.weightedBlockAverage
           (fun i : Pcell.Cell =>
-            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+            Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
           =
         descendantsAverageBlockMat Q j
           (fun R : TriadicCube d =>
@@ -506,11 +506,11 @@ theorem coarseAveragePositiveErrorMatrixWithNormalizer_posSemidef
         IsSymmetricBlockMat
           (Pcell.weightedBlockAverage
             (fun i : Pcell.Cell =>
-              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))) :=
+              Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))) :=
       Ch02.isSymmetricBlockMat_weightedBlockAverage Pcell
         (fun i : Pcell.Cell =>
-          Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
-        (fun i => Ch02.isSymmetricBlockMat_coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+          Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
+        (fun i => Ch02.isSymmetricBlockMat_coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
     simpa [hAvg] using hWeightedSymm
   have hPositive :=
     coarseAveragePositiveErrorMatrixWithNormalizer_eq_transpose_blockSub

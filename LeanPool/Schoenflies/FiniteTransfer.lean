@@ -743,7 +743,7 @@ theorem exists_injective_avoiding [Infinite γ] (used : Set γ) (hused : used.Fi
   let code : ι ↪ ℕ := (Fintype.equivFin ι).toEmbedding.trans Fin.valEmbedding
   let supply : ℕ ↪ {x // x ∈ (usedᶜ : Set γ)} :=
     hused.infinite_compl.natEmbedding (usedᶜ : Set γ)
-  refine ⟨fun i => supply (code i), ?_, fun i => (supply (code i)).2⟩
+  refine ⟨fun i => supply (code i), ?_, fun i => (supply (code i)).property⟩
   intro i j hij
   exact code.injective (supply.injective (Subtype.ext hij))
 
@@ -826,7 +826,7 @@ theorem exists_injective_pinned_avoiding [Infinite γ]
               (hname_inner x hx hxa hxb).symm
             _ = name y := hxy
             _ = fresh (⟨y, hy, hya, hyb⟩ : inner) := hname_inner y hy hya hyb
-          exact congrArg (fun z : inner => z.1) hsub
+          exact congrArg (fun z : inner => z.val) hsub
   · intro x hx hxa hxb
     rw [hname_inner x hx hxa hxb]
     exact havoid ⟨x, hx, hxa, hxb⟩

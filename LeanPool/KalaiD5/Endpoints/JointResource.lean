@@ -156,19 +156,19 @@ theorem CentralAt.joint_resource_sum [FiniteDimensional ℝ E] {X : Set E} (hX :
     induction π using Quotient.inductionOn with
     | h G =>
       have e1 : a (Quotient.mk _ G) =
-          facetSurplus (G.1 : Set E) + 2 * toricG2 (G.1 : Set E) := rfl
+          facetSurplus (G.val : Set E) + 2 * toricG2 (G.val : Set E) := rfl
       have e2 : b (Quotient.mk _ G) =
-          2 * charge (G.1 : Set E) - 2 * vertexSurplus (G.1 : Set E) + 3 := rfl
+          2 * charge (G.val : Set E) - 2 * vertexSurplus (G.val : Set E) + 3 := rfl
       have e3 : pairLift toricG2 toricG2_neg (Quotient.mk (antipodalSetoid X 5) G) =
-          toricG2 (G.1 : Set E) := rfl
+          toricG2 (G.val : Set E) := rfl
       rw [e1, e2, e3]
-      have hv3 : vertexSurplus (G.1 : Set E) ≤ 3 := by
+      have hv3 : vertexSurplus (G.val : Set E) ≤ 3 := by
         have := h16 ▸ CentralAt.two_mul_ncard_facet_le hX hfull hc h5 G
         simp only [vertexSurplus]
         omega
-      obtain ⟨h1, h2⟩ := hc.joint_resource hX hfull h5 h16 hm.le h64 hA hpyr G.2
-      have hif : (if vertexSurplus (G.1 : Set E) = 2 then (1 : ℤ) else 0) ≤
-          3 - vertexSurplus (G.1 : Set E) := by
+      obtain ⟨h1, h2⟩ := hc.joint_resource hX hfull h5 h16 hm.le h64 hA hpyr G.property
+      have hif : (if vertexSurplus (G.val : Set E) = 2 then (1 : ℤ) else 0) ≤
+          3 - vertexSurplus (G.val : Set E) := by
         split_ifs <;> omega
       exact ⟨by omega, fun h ↦ by have := h2 h; omega⟩
   have hcard : (Fintype.card (AntipodalPairs X 5) : ℤ) = 8 := by

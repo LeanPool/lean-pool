@@ -89,7 +89,7 @@ theorem bm_of_override (Pz : Measure Ωz) [IsProbabilityMeasure Pz] {ℓ : ℕ}
   have hXe : ∀ (m : ℕ) (hm : m < ℓ), X m ω = z ω.1.1 ⟨m, hm⟩ := fun m hm =>
     overrideAt_apply (j := fun m : Fin ℓ => (m : ℕ)) Fin.val_injective _ _ ⟨m, hm⟩
   refine Finset.sum_bij (fun m hm => (⟨m, by
-      have := Finset.mem_range.1 hm; have := j.2; omega⟩ : Fin ℓ)) ?_ ?_ ?_ ?_
+      have := Finset.mem_range.1 hm; have := j.isLt; omega⟩ : Fin ℓ)) ?_ ?_ ?_ ?_
   · intro m hm
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.le_def]
     have := Finset.mem_range.1 hm; omega
@@ -100,7 +100,7 @@ theorem bm_of_override (Pz : Measure Ωz) [IsProbabilityMeasure Pz] {ℓ : ℕ}
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.le_def] at hp
     exact Finset.mem_range.2 (by omega)
   · intro m hm
-    exact hXe m (by have := Finset.mem_range.1 hm; have := j.2; omega)
+    exact hXe m (by have := Finset.mem_range.1 hm; have := j.isLt; omega)
 
 end StrongApprox
 end ElboimSly

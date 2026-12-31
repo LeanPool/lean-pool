@@ -112,7 +112,7 @@ def localHomologyHomeomorphEquiv (e : X ≃ₜ Y) (x : X) (k : ℕ) :
 theorem relativeSingularHomologyMap_openInclusion_bijective [T2Space X]
     (U : Set X) (hU : IsOpen U) (x : U) (k : ℕ) :
     Function.Bijective (relativeSingularHomologyMap ℤ
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X))
       (A := ({x}ᶜ : Set U)) (B := ({x.val}ᶜ : Set X))
       (fun _ hy h ↦ hy (Subtype.ext h)) k) := by
   /- Stage 1: the closure of X \ U is X \ U, since U is open. It lies
@@ -123,7 +123,7 @@ theorem relativeSingularHomologyMap_openInclusion_bijective [T2Space X]
   is induced by the displayed subtype inclusion on the original chain
   quotients, hence gives exactly this homology map. The result includes
   degree zero and does not require connectedness or compactness of U. -/
-  let f : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let f : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hf : Topology.IsOpenEmbedding f := hU.isOpenEmbedding_subtypeVal
   have hRange : ({x.val} : Set X) ⊆ Set.range f := by
     rintro _ rfl
@@ -156,7 +156,7 @@ def localHomologyOpenInclusionEquiv [T2Space X]
       relativeSingularHomology ℤ ({x.val}ᶜ : Set X) k :=
   LinearEquiv.ofBijective
     (relativeSingularHomologyMap ℤ
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X))
       (A := ({x}ᶜ : Set U)) (B := ({x.val}ᶜ : Set X))
       (fun _y hy h ↦ hy (Subtype.ext h)) k).hom
     (relativeSingularHomologyMap_openInclusion_bijective U hU x k)

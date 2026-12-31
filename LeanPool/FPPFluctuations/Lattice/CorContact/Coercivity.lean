@@ -48,11 +48,11 @@ theorem cor_contact_exit_le_walkCost (k N : ℤ) (ω : Config 1) (f : ℤ → �
 private theorem cor_contact_terminal_lower {k : ℤ} (hk : |k| ≤ 1) (μ : PtNorm 1)
     {κ ε B Y : ℝ} (hε : 0 ≤ ε) {N : ℤ} {ω : Config 1} {p : Vertex 1}
     (hp : corInStrip k 0 N p)
-    (hω : ∀ x : Vertex 1, μ.1 (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
+    (hω : ∀ x : Vertex 1, μ.val (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
       (passageTime ω p x : ℝ))
     {f : ℤ → ℝ} (hf : ∀ j t : ℤ, |f j - f t| ≤ (corVertical μ k - κ) * |(j : ℝ) - t|)
     (j : ℤ) :
-    (κ - 2 * ε) * |(j : ℝ) - p.2 0| - (μ.1 (pt2 1 0) + ε) * N - B * Y + f (p.2 0) ≤
+    (κ - 2 * ε) * |(j : ℝ) - p.2 0| - (μ.val (pt2 1 0) + ε) * N - B * Y + f (p.2 0) ≤
       (passageTime ω p (corVtx k N j) : ℝ) + f j := by
   let n := (N : ℝ) - (corColumn k p : ℝ)
   let d := (j : ℝ) - (p.2 0 : ℝ)
@@ -72,7 +72,7 @@ private theorem cor_contact_terminal_lower {k : ℤ} (hk : |k| ≤ 1) (μ : PtNo
       simp only [d, Int.cast_one, mul_zero, mul_one, zero_add]
   have hn : 0 ≤ n := sub_nonneg.mpr (by exact_mod_cast hp.2)
   have hnN : n ≤ N := sub_le_self _ (by exact_mod_cast hp.1)
-  have hm := map_add_le_add μ.1 (point (corVtx k N j) - point p) (-(n • pt2 1 0))
+  have hm := map_add_le_add μ.val (point (corVtx k N j) - point p) (-(n • pt2 1 0))
   rw [show point (corVtx k N j) - point p + -(n • pt2 1 0) =
     d • point (corVtx k 0 1) by rw [he]; abel,
     map_neg_eq_map, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs,
@@ -104,7 +104,7 @@ private theorem cor_contact_terminal_lower {k : ℤ} (hk : |k| ≤ 1) (μ : PtNo
   have hfd := hf j (p.2 0)
   have hεr := mul_le_mul_of_nonneg_left hr hε
   have hμn := mul_le_mul_of_nonneg_left hnN
-    (add_nonneg (apply_nonneg μ.1 (pt2 1 0)) hε)
+    (add_nonneg (apply_nonneg μ.val (pt2 1 0)) hε)
   change |d| * corVertical μ k ≤ _ at hm
   change |f j - f (p.2 0)| ≤ (corVertical μ k - κ) * |d| at hfd
   dsimp only [d] at hm hfd hεr
@@ -155,10 +155,10 @@ theorem cor_exists_exit_eq {k N : ℤ} (hk : |k| ≤ 1) (hN : 2 ≤ N) (ω : Con
 
 theorem cor_exists_route_bound {k : ℤ} (hk : |k| ≤ 1) (μ : PtNorm 1) {κ ε B l H : ℝ} (hε : 0 ≤ ε)
     (hκ : 2 * ε < κ) (hl : ε < l) (hB : 0 < B) (hH : 0 < H)
-    (hlo : ∀ z, l * ‖z‖ ≤ μ.1 z) :
+    (hlo : ∀ z, l * ‖z‖ ≤ μ.val z) :
     ∃ C : ℝ, 0 < C ∧ ∀ {N : ℤ}, 2 ≤ N → ∀ {p : Vertex 1}, corInStrip k 0 N p →
       ∀ {ω : Config 1} {Y : ℝ}, 1 ≤ Y →
-      (∀ x : Vertex 1, μ.1 (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
+      (∀ x : Vertex 1, μ.val (point x - point p) - ε * ‖point x - point p‖ - B * Y ≤
         (passageTime ω p x : ℝ)) →
       (∀ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (corVtx k N j),
         corWalkIn (corStripEdges k 0 N) γ ∧ γ.IsPath ∧ (walkCost ω γ : ℝ≥0∞) = corTime k 0 N ω p
@@ -175,7 +175,7 @@ theorem cor_exists_route_bound {k : ℤ} (hk : |k| ≤ 1) (μ : PtNorm 1) {κ ε
             (walkCost ω γ : ℝ) ≤ C * (N + h + Y) ∧
               ∀ z ∈ γ.support, ‖point z - point p‖ ≤ C * (N + h + Y)) := by
   let q := κ - 2 * ε
-  let M := μ.1 (pt2 1 0) + ε
+  let M := μ.val (pt2 1 0) + ε
   let A := (H + M + B + 2) / q
   let D := H + 2 + |corVertical μ k - κ| * A
   let C := (H + M + B + 1) + D + (D + B) / (l - ε)

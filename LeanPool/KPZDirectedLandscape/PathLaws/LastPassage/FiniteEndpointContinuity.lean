@@ -83,10 +83,10 @@ private theorem continuous_normalizedLength {k : ℕ} :
   have hc (j : Fin (k + 2)) : Continuous (fun p : (RowProfiles k × TimeInterval) × (Fin k → ℝ) =>
       PathLaws.Simplex.withEndpoints k p.1.2.val.1 p.1.2.val.2 (affineTuple p.1.2 p.2) j) := by
     refine Fin.cases ?_ (fun i => ?_) j
-    · exact continuous_fst.snd.subtype_val.fst
+    · exact continuous_fst.snd.subtypeVal.fst
     · refine Fin.lastCases ?_ (fun i => ?_) i
       · simpa only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_last] using
-          (continuous_fst.snd.subtype_val.snd : Continuous (fun p : (RowProfiles k × TimeInterval) ×
+          (continuous_fst.snd.subtypeVal.snd : Continuous (fun p : (RowProfiles k × TimeInterval) ×
             (Fin k → ℝ) => p.1.2.val.2))
       · simp only [PathLaws.Simplex.withEndpoints, Fin.cons_succ, Fin.snoc_castSucc, affineTuple]
         fun_prop

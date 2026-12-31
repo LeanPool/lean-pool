@@ -46,41 +46,41 @@ def triadicContinuousKScale (j : ℕ) : ContinuousKScale :=
     constructor <;> norm_num⟩ := by
   rfl
 
-theorem triadicContinuousKScale_pos (j : ℕ) : 0 < (triadicContinuousKScale j).1 :=
+theorem triadicContinuousKScale_pos (j : ℕ) : 0 < (triadicContinuousKScale j).val :=
   ContinuousKScale.pos _
 
-theorem triadicContinuousKScale_le_one (j : ℕ) : (triadicContinuousKScale j).1 ≤ 1 :=
+theorem triadicContinuousKScale_le_one (j : ℕ) : (triadicContinuousKScale j).val ≤ 1 :=
   ContinuousKScale.le_one _
 
 theorem triadicContinuousKScale_succ (j : ℕ) :
-    (triadicContinuousKScale (j + 1)).1 = (triadicContinuousKScale j).1 / 3 := by
+    (triadicContinuousKScale (j + 1)).val = (triadicContinuousKScale j).val / 3 := by
   simp only [triadicContinuousKScale, inv_pow, pow_succ]
   ring
 
 theorem triadicContinuousKScale_succ_lt (j : ℕ) :
-    (triadicContinuousKScale (j + 1)).1 < (triadicContinuousKScale j).1 := by
+    (triadicContinuousKScale (j + 1)).val < (triadicContinuousKScale j).val := by
   rw [triadicContinuousKScale_succ]
   rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 3)]
   nlinarith [triadicContinuousKScale_pos j]
 
 theorem triadicContinuousKScale_antitone {j k : ℕ} (hjk : j ≤ k) :
-    (triadicContinuousKScale k).1 ≤ (triadicContinuousKScale j).1 := by
+    (triadicContinuousKScale k).val ≤ (triadicContinuousKScale j).val := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hjk
   clear hjk
   induction m with
   | zero => exact le_rfl
   | succ m ihm =>
     calc
-      (triadicContinuousKScale (j + (m + 1))).1 =
-          (triadicContinuousKScale (j + m + 1)).1 := by congr 1
-      _ ≤ (triadicContinuousKScale (j + m)).1 :=
+      (triadicContinuousKScale (j + (m + 1))).val =
+          (triadicContinuousKScale (j + m + 1)).val := by congr 1
+      _ ≤ (triadicContinuousKScale (j + m)).val :=
           (triadicContinuousKScale_succ_lt (j + m)).le
-      _ ≤ (triadicContinuousKScale j).1 := ihm
+      _ ≤ (triadicContinuousKScale j).val := ihm
 
 /-- The disjoint scale interval associated to the sample at depth `j`. -/
 @[expose]
 def triadicContinuousKInterval (j : ℕ) : Set ℝ :=
-  Set.Ioc (triadicContinuousKScale (j + 1)).1 (triadicContinuousKScale j).1 ∩
+  Set.Ioc (triadicContinuousKScale (j + 1)).val (triadicContinuousKScale j).val ∩
     Set.Ioo (0 : ℝ) 1
 
 theorem measurableSet_triadicContinuousKInterval (j : ℕ) :
@@ -94,8 +94,8 @@ theorem triadicContinuousKInterval_subset_openScale (j : ℕ) :
 
 theorem mem_triadicContinuousKInterval_iff (j : ℕ) {t : ℝ} :
     t ∈ triadicContinuousKInterval j ↔
-      (triadicContinuousKScale (j + 1)).1 < t ∧
-      t ≤ (triadicContinuousKScale j).1 ∧ 0 < t ∧ t < 1 := by
+      (triadicContinuousKScale (j + 1)).val < t ∧
+      t ≤ (triadicContinuousKScale j).val ∧ 0 < t ∧ t < 1 := by
   simp only [triadicContinuousKInterval, Set.mem_inter_iff, Set.mem_Ioc, Set.mem_Ioo]
   constructor
   · rintro ⟨⟨hlower, hupper⟩, hpos, hone⟩
@@ -114,8 +114,8 @@ theorem triadicContinuousKInterval_pairwiseDisjoint :
     intro t hta htb
     obtain ⟨hta_lower, -, -, -⟩ := (mem_triadicContinuousKInterval_iff a).1 hta
     obtain ⟨-, htb_upper, -, -⟩ := (mem_triadicContinuousKInterval_iff b).1 htb
-    have hscale : (triadicContinuousKScale b).1 ≤
-        (triadicContinuousKScale (a + 1)).1 :=
+    have hscale : (triadicContinuousKScale b).val ≤
+        (triadicContinuousKScale (a + 1)).val :=
       triadicContinuousKScale_antitone (Nat.succ_le_iff.2 hab)
     exact (not_lt_of_ge (htb_upper.trans hscale)) hta_lower
   rcases lt_or_gt_of_ne hjk with hjk | hkj
@@ -174,32 +174,32 @@ theorem continuousKFunctional_bounds_on_triadicContinuousKInterval {d : ℕ}
 @[expose]
 noncomputable def triadicContinuousKLowerSampleWeight {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (j : ℕ) : ℝ≥0∞ :=
-  ENNReal.ofReal (Real.rpow (triadicContinuousKScale j).1 (-2 * s.1)) *
+  ENNReal.ofReal (Real.rpow (triadicContinuousKScale j).val (-2 * s.val)) *
     ENNReal.ofReal (continuousKFunctional (triadicContinuousKScale (j + 1)) F ^ 2) *
-    ENNReal.ofReal ((triadicContinuousKScale j).1)⁻¹
+    ENNReal.ofReal ((triadicContinuousKScale j).val)⁻¹
 
 /-- The upper sampled square-weight used for a single triadic interval. -/
 @[expose]
 noncomputable def triadicContinuousKUpperSampleWeight {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (j : ℕ) : ℝ≥0∞ :=
-  ENNReal.ofReal (Real.rpow (triadicContinuousKScale (j + 1)).1 (-2 * s.1)) *
+  ENNReal.ofReal (Real.rpow (triadicContinuousKScale (j + 1)).val (-2 * s.val)) *
     ENNReal.ofReal (continuousKFunctional (triadicContinuousKScale j) F ^ 2) *
-    ENNReal.ofReal ((triadicContinuousKScale (j + 1)).1)⁻¹
+    ENNReal.ofReal ((triadicContinuousKScale (j + 1)).val)⁻¹
 
 private theorem continuousKSeminormIntegrand_bounds_on_triadicContinuousKInterval {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (j : ℕ) {t : ℝ}
     (ht : t ∈ triadicContinuousKInterval j) :
-    triadicContinuousKLowerSampleWeight s F j ≤ continuousKSeminormIntegrand s.1 F t ∧
-      continuousKSeminormIntegrand s.1 F t ≤ triadicContinuousKUpperSampleWeight s F j := by
-  rw [continuousKSeminormIntegrand_eq_of_mem s.1 F ht.2]
+    triadicContinuousKLowerSampleWeight s F j ≤ continuousKSeminormIntegrand s.val F t ∧
+      continuousKSeminormIntegrand s.val F t ≤ triadicContinuousKUpperSampleWeight s F j := by
+  rw [continuousKSeminormIntegrand_eq_of_mem s.val F ht.2]
   obtain ⟨hK_lower, hK_upper⟩ :=
     continuousKFunctional_bounds_on_triadicContinuousKInterval F j ht
-  have hs : 0 ≤ s.1 := s.2.1.le
-  have hrpow_lower : Real.rpow (triadicContinuousKScale j).1 (-2 * s.1) ≤
-      Real.rpow t (-2 * s.1) := by
+  have hs : 0 ≤ s.val := s.property.1.le
+  have hrpow_lower : Real.rpow (triadicContinuousKScale j).val (-2 * s.val) ≤
+      Real.rpow t (-2 * s.val) := by
     exact Real.rpow_le_rpow_of_nonpos ht.2.1 ht.1.2 (by linarith)
-  have hrpow_upper : Real.rpow t (-2 * s.1) ≤
-      Real.rpow (triadicContinuousKScale (j + 1)).1 (-2 * s.1) := by
+  have hrpow_upper : Real.rpow t (-2 * s.val) ≤
+      Real.rpow (triadicContinuousKScale (j + 1)).val (-2 * s.val) := by
     exact Real.rpow_le_rpow_of_nonpos (triadicContinuousKScale_pos (j + 1)) ht.1.1.le
       (by linarith)
   have hsq_lower : continuousKFunctional (triadicContinuousKScale (j + 1)) F ^ 2 ≤
@@ -210,9 +210,9 @@ private theorem continuousKSeminormIntegrand_bounds_on_triadicContinuousKInterva
       continuousKFunctional (triadicContinuousKScale j) F ^ 2 := by
     exact (sq_le_sq₀ (continuousKFunctional_nonneg _ F)
       (continuousKFunctional_nonneg _ F)).2 hK_upper
-  have hinv_lower : ((triadicContinuousKScale j).1)⁻¹ ≤ t⁻¹ := by
+  have hinv_lower : ((triadicContinuousKScale j).val)⁻¹ ≤ t⁻¹ := by
     exact (inv_le_inv₀ (triadicContinuousKScale_pos j) ht.2.1).2 ht.1.2
-  have hinv_upper : t⁻¹ ≤ ((triadicContinuousKScale (j + 1)).1)⁻¹ := by
+  have hinv_upper : t⁻¹ ≤ ((triadicContinuousKScale (j + 1)).val)⁻¹ := by
     exact (inv_le_inv₀ ht.2.1 (triadicContinuousKScale_pos (j + 1))).2 ht.1.1.le
   constructor
   · exact mul_le_mul' (mul_le_mul' (ENNReal.ofReal_le_ofReal hrpow_lower)
@@ -227,8 +227,8 @@ theorem triadicContinuousKInterval_lintegral_bounds {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (j : ℕ) :
     triadicContinuousKLowerSampleWeight s F j *
         volume (triadicContinuousKInterval j) ≤
-      ∫⁻ t in triadicContinuousKInterval j, continuousKSeminormIntegrand s.1 F t ∧
-    (∫⁻ t in triadicContinuousKInterval j, continuousKSeminormIntegrand s.1 F t) ≤
+      ∫⁻ t in triadicContinuousKInterval j, continuousKSeminormIntegrand s.val F t ∧
+    (∫⁻ t in triadicContinuousKInterval j, continuousKSeminormIntegrand s.val F t) ≤
       triadicContinuousKUpperSampleWeight s F j *
         volume (triadicContinuousKInterval j) := by
   constructor

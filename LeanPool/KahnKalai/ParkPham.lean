@@ -169,14 +169,14 @@ lemma two_pow_le_exp (m : ℕ) : (2 : ℝ) ^ m ≤ Real.exp (m : ℝ) := by
   have hpow : (2 : ℝ) ^ m ≤ Real.exp 1 ^ m :=
     pow_le_pow_left₀ (by positivity) h2 m
   have : Real.exp 1 ^ m = Real.exp (m : ℝ) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     simp
   rwa [this] at hpow
 
 lemma exp_neg_four_le_one_div_five : Real.exp (-4) ≤ 1 / 5 := by
   have he1 : (2 : ℝ) ≤ Real.exp 1 := Real.exp_one_gt_two.le
   have hexp2 : Real.exp 2 = Real.exp 1 ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     norm_num
   have he2 : (4 : ℝ) ≤ Real.exp 2 := by
     have hpow : (2 : ℝ) ^ 2 ≤ Real.exp 1 ^ 2 :=
@@ -184,7 +184,7 @@ lemma exp_neg_four_le_one_div_five : Real.exp (-4) ≤ 1 / 5 := by
     have hsq : (2 : ℝ) ^ 2 = 4 := by norm_num
     rwa [hsq, ← hexp2] at hpow
   have hexp4 : Real.exp 4 = Real.exp 2 ^ 2 := by
-    have h := Real.exp_nat_mul (2 : ℝ) 2
+    have h := Real.exp_natCast_mul 2 (2 : ℝ)
     have hmul : ((2 : ℕ) : ℝ) * 2 = (4 : ℝ) := by norm_num
     rw [hmul] at h
     exact h
@@ -211,7 +211,7 @@ lemma binom_left_tail_of_mean {N m : ℕ} {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤
   have hpow : (1 - p / 2) ^ N ≤ Real.exp (-(p / 2)) ^ N :=
     pow_le_pow_left₀ hnn hbase N
   have hexp : Real.exp (-(p / 2)) ^ N = Real.exp (-(N * p / 2)) := by
-    have h := (Real.exp_nat_mul (-(p / 2)) N).symm
+    have h := (Real.exp_natCast_mul N (-(p / 2))).symm
     have : (N : ℝ) * (-(p / 2)) = -(N * p / 2) := by ring
     simpa [this] using h
   have h2 := two_pow_le_exp m
@@ -549,7 +549,7 @@ lemma park_pham_bound {α : Type} [DecidableEq α] [Fintype α]
   · simpa [threshold_eq_zero_of_empty_mem hempty] using hKlog
   by_cases hF0 : F = ∅
   · simpa [threshold_eq_zero_of_empty hF0] using hKlog
-  have hFne : F.Nonempty := nonempty_iff_ne_empty.mpr hF0
+  have hFne : F.Nonempty := ne_empty_iff_nonempty.mp hF0
   have hqpos : 0 < q := by
     have : q ≠ 0 := fun hz => hempty (empty_mem_of_q_eq_zero hz)
     exact lt_of_le_of_ne hq0 this.symm

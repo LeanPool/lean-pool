@@ -255,7 +255,7 @@ theorem length_lAnn_add_length_le [Nontrivial R] [IsArtinianRing R] [IsArtinianR
   obtain ⟨C, hCmem, hmin⟩ :=
     IsArtinian.set_has_minimal (R := Rᵐᵒᵖ) (M := R) {D | A < D ∧ D ≤ B} ⟨B, hlt, le_rfl⟩
   obtain ⟨hAC, hCB⟩ := hCmem
-  obtain ⟨c, hcC, hcA⟩ := IsConcreteLE.exists_of_lt hAC
+  obtain ⟨c, hcC, hcA⟩ := exists_mem_notMem_of_lt hAC
   -- `C = A + cR`
   have hspan : A ⊔ Submodule.span Rᵐᵒᵖ {c} = C := by
     have hle : A ⊔ Submodule.span Rᵐᵒᵖ {c} ≤ C :=
@@ -365,7 +365,7 @@ theorem length_rAnn_add_length_le [Nontrivial R] [IsArtinianRing R] [IsArtinianR
   obtain ⟨C, hCmem, hmin⟩ :=
     IsArtinian.set_has_minimal (R := R) (M := R) {D | L < D ∧ D ≤ M} ⟨M, hlt, le_rfl⟩
   obtain ⟨hLC, hCM⟩ := hCmem
-  obtain ⟨c, hcC, hcL⟩ := IsConcreteLE.exists_of_lt hLC
+  obtain ⟨c, hcC, hcL⟩ := exists_mem_notMem_of_lt hLC
   have hspan : L ⊔ Ideal.span {c} = C := by
     have hle : L ⊔ Ideal.span {c} ≤ C :=
       sup_le hLC.le (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hcC))

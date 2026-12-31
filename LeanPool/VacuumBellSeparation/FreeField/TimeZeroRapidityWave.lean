@@ -31,7 +31,7 @@ boostPhase m (-ζ) p (0, x)) * (f.1 x : ℂ)`. -/
 noncomputable def spatialRapidityWave (m : ℝ) (f : SpatialTestFunction) (ζ : ℂ)
     (p : EuclideanSpace ℝ (Fin 3)) : ℂ :=
   ∫ x : EuclideanSpace ℝ (Fin 3),
-    Complex.exp (Complex.I * boostPhase m (-ζ) p (0, x)) * (f.1 x : ℂ)
+    Complex.exp (Complex.I * boostPhase m (-ζ) p (0, x)) * (f.val x : ℂ)
 
 theorem spatialRapidityWave_eq_complexSpatialFourier (m : ℝ) (f : SpatialTestFunction)
     (ζ : ℂ) (p : EuclideanSpace ℝ (Fin 3)) :
@@ -64,7 +64,8 @@ theorem complexShellBoost_energy_ofReal (m η : ℝ) (p : EuclideanSpace ℝ (Fi
 theorem hasDerivAt_spatialRapidityWave (m : ℝ) (f : SpatialTestFunction)
     (p : EuclideanSpace ℝ (Fin 3)) (ζ : ℂ) :
     HasDerivAt (fun z => spatialRapidityWave m f z p)
-      (∫ x : EuclideanSpace ℝ (Fin 3), wedgeWavePhaseDerivative m p ζ (0, x) * (f.1 x : ℂ)) ζ := by
+      (∫ x : EuclideanSpace ℝ (Fin 3),
+        wedgeWavePhaseDerivative m p ζ (0, x) * (f.val x : ℂ)) ζ := by
   apply hasDerivAt_spatialTest_integral f
     (fun z x => Complex.exp (Complex.I * boostPhase m (-z) p (0, x)))
     (fun z x => wedgeWavePhaseDerivative m p z (0, x))

@@ -156,7 +156,7 @@ lemma gelfandNumber_le_two_mul_of_fin_net {S : X →L[𝕜] Y} {k : ℕ} {y : Fi
   obtain ⟨i, hi⟩ := hcov (z : X) (by simpa using hz)
   -- The norming functional of `y i` vanishes on `S x`, so `‖y i‖` is small.
   have h_yi : ‖y i‖ ≤ ε := by
-    have h0 : b i (S (z : X)) = 0 := hM_ker (z : X) z.2 i
+    have h0 : b i (S (z : X)) = 0 := hM_ker (z : X) z.property i
     have heq : b i (y i - S (z : X)) = ((‖y i‖ : ℝ) : 𝕜) := by
       rw [map_sub, hb_app i, h0, sub_zero]
     have hnorm : ‖y i‖ = ‖b i (y i - S (z : X))‖ := by

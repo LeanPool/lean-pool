@@ -51,7 +51,7 @@ theorem holderBesovENorm_natMoment_le_of_dyadic {Ω : Type*} [MeasurableSpace Ω
     calc
       (holderBesovENorm η (X ω)) ^ p ≤
           (⨆ n : ℕ, dyadicHolderBesovTerm η n (X ω)) ^ p :=
-        pow_le_pow_left' hle p
+        pow_le_pow_left hle p
       _ = ⨆ n : ℕ, (dyadicHolderBesovTerm η n (X ω)) ^ p :=
         ENNReal.iSup_pow_of_ne_zero hp _
       _ ≤ ∑' n : ℕ, (dyadicHolderBesovTerm η n (X ω)) ^ p := by

@@ -40,18 +40,18 @@ private theorem coalesced_bridge_vector_marginal {n : ℕ} (T : ℝ≥0) (hT : (
         (orderedBrownianBridgeKernel_isMarkov T hT _
           (strictMono_spaced_start ε.property)).isProbabilityMeasure _⟩ :
         ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ))) pack).map
-          (fun f (u : F) => f u.1.1))
+          (fun f (u : F) => f u.val.val))
       (Filter.comap Subtype.val (𝓝[>] (0 : ℝ)))
-      (𝓝 ((B.map pack).map (fun f (u : F) => f u.1.1))) := by
+      (𝓝 ((B.map pack).map (fun f (u : F) => f u.val.val))) := by
   intro pack D F
   classical
   -- Enumerate all time-coordinate pairs, including the empty product.
   let e := (Fintype.equivFin (F × Fin n)).symm
   let i : Fin (Fintype.card (F × Fin n)) → Fin n := fun j => (e j).2
   let t : Fin (Fintype.card (F × Fin n)) → ℝ≥0 := fun j =>
-    ⟨((e j).1.1.1 : ℝ), (e j).1.1.1.2.1⟩
-  have ht0 : ∀ j, (0 : ℝ) < t j := fun j => (e j).1.1.2.1
-  have htT : ∀ j, t j < T := fun j => (e j).1.1.2.2
+    ⟨((e j).1.val.val : ℝ), (e j).1.val.val.property.1⟩
+  have ht0 : ∀ j, (0 : ℝ) < t j := fun j => (e j).1.val.property.1
+  have htT : ∀ j, t j < T := fun j => (e j).1.val.property.2
   let ev := fun (X : Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) j =>
     X (i j) ⟨t j, (t j).coe_nonneg, (htT j).le⟩
   let r := fun z : (Fin (Fintype.card (F × Fin n)) → ℝ) =>
@@ -64,9 +64,9 @@ private theorem coalesced_bridge_vector_marginal {n : ℕ} (T : ℝ≥0) (hT : (
     intro x
     exact Measurable.of_eval fun j => (ContinuousMap.measurable_eval x).comp (measurable_pi_apply j)
   have he : Measurable (fun f : C(Set.Icc (0 : ℝ) (T : ℝ), Fin n → ℝ) =>
-      fun u : F => f u.1.1) := Measurable.of_eval fun u => ContinuousMap.measurable_eval _
+      fun u : F => f u.val.val) := Measurable.of_eval fun u => ContinuousMap.measurable_eval _
   have hm (Q : ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ))) :
-      (Q.map ev).map r = (Q.map pack).map (fun f (u : F) => f u.1.1) := by
+      (Q.map ev).map r = (Q.map pack).map (fun f (u : F) => f u.val.val) := by
     -- Reindex the scalar evaluations into the vector at each time.
     apply ProbabilityMeasure.toMeasure_injective
     simp only [ProbabilityMeasure.toMeasure_map]
@@ -120,20 +120,20 @@ theorem brownianCoalescedBridgePathLaw_tendsto {n : ℕ} (T : ℝ≥0) (hT : (0 
   have hε0 : Tendsto (fun j => (ε j : ℝ)) atTop (𝓝 0) :=
     (tendsto_nhdsWithin_iff.mp (tendsto_comap_iff.mp hε)).1
   let x : ℕ → {x : Fin n → ℝ // StrictMono x} := fun j =>
-    ⟨fun i => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).2⟩
+    ⟨fun i => (ε j : ℝ) * (i : ℝ), strictMono_spaced_start (ε j).property⟩
   let Q : ℕ → ProbabilityMeasure (Fin n → C(Set.Icc (0 : ℝ) (T : ℝ), ℝ)) := fun j =>
-    ⟨orderedBrownianBridgeKernel T hT (x j).1 (x j),
-      (orderedBrownianBridgeKernel_isMarkov T hT _ (x j).2).isProbabilityMeasure _⟩
+    ⟨orderedBrownianBridgeKernel T hT (x j).val (x j),
+      (orderedBrownianBridgeKernel_isMarkov T hT _ (x j).property).isProbabilityMeasure _⟩
   -- Prefix tightness and equal-endpoint reversal give tightness of the full paths.
   have hpref := isTightMeasureSet_spaced_ordered_bridge_prefix (n := n) T hT ε hε0
   have hpref' : IsTightMeasureSet ((fun x : {x : Fin n → ℝ // StrictMono x} =>
-      (orderedBrownianBridgeKernel T hT x.1 x).map
+      (orderedBrownianBridgeKernel T hT x.val x).map
         (fun X i => prefixPath (half_le_self (show (0 : ℝ≥0) ≤ T from zero_le)) (X i))) '' Set.range
           x) := by
     simpa only [← Set.range_comp', Function.comp_def, x] using hpref
   have ht := isTightMeasureSet_orderedBrownianBridgeKernel_of_prefix T hT (Set.range x) hpref'
   have ht' : IsTightMeasureSet (Set.range fun j => (Q j).toMeasure) := by
-    change IsTightMeasureSet (Set.range fun j => orderedBrownianBridgeKernel T hT (x j).1 (x j))
+    change IsTightMeasureSet (Set.range fun j => orderedBrownianBridgeKernel T hT (x j).val (x j))
     simpa only [← Set.range_comp', Function.comp_def] using ht
   have htpack : IsTightMeasureSet (Set.range fun j => ((Q j).map pack).toMeasure) := by
     simpa only [← Set.range_comp', Function.comp_def, ProbabilityMeasure.toMeasure_map] using
@@ -148,11 +148,11 @@ theorem brownianCoalescedBridgePathLaw_tendsto {n : ℕ} (T : ℝ≥0) (hT : (0 
       exact ⟨⟨t, ht.1.le, ht.2.le⟩, ht, rfl⟩
     have hz : (z : ℝ) ∈ closure (Set.Ioo (0 : ℝ) (T : ℝ)) := by
       rw [closure_Ioo hT.ne]
-      exact z.2
+      exact z.property
     exact closure_mono hi hz
   have hf : ∀ F : Finset D,
-      Tendsto (fun j => ((Q j).map pack).map (fun f (u : F) => f u.1.1)) atTop
-        (𝓝 ((B.map pack).map (fun f (u : F) => f u.1.1))) := by
+      Tendsto (fun j => ((Q j).map pack).map (fun f (u : F) => f u.val.val)) atTop
+        (𝓝 ((B.map pack).map (fun f (u : F) => f u.val.val))) := by
     intro F
     exact (coalesced_bridge_vector_marginal T hT P B hP hB F).comp hε
   -- Dense finite marginals identify the bundled weak limit.

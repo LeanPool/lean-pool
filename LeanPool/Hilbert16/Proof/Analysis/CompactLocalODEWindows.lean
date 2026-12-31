@@ -52,13 +52,13 @@ theorem compactLocalODEWindows
           ∀ t ∈ Icc z.1 (z.1 + δ), (t, x t) ∈ Ω := by
     obtain ⟨ε, W, Φ, hε, hW, hbase, _, _, hi, hm, hd, _, _⟩ :=
       smoothNonautonomousFlow Ω' (fun _ ↦ F) hΩ' hF'
-        q.1.1 q.1.1 q.1.1 0 (fun _ ↦ q.1.2) le_rfl ⟨le_rfl, le_rfl⟩
+        q.val.1 q.val.1 q.val.1 0 (fun _ ↦ q.val.2) le_rfl ⟨le_rfl, le_rfl⟩
         continuousOn_const (by simp) (fun t ht ↦ by
-          have : t = q.1.1 := le_antisymm ht.2 ht.1
+          have : t = q.val.1 := le_antisymm ht.2 ht.1
           subst t
-          exact hKΩ q.2)
-    let U : Set (ℝ × E) := {z | (0, z) ∈ W ∧ q.1.1 - ε / 2 < z.1 ∧
-      z.1 < q.1.1 + ε / 2}
+          exact hKΩ q.property)
+    let U : Set (ℝ × E) := {z | (0, z) ∈ W ∧ q.val.1 - ε / 2 < z.1 ∧
+      z.1 < q.val.1 + ε / 2}
     have hU : IsOpen U :=
       (hW.preimage (continuous_const.prodMk continuous_id)).inter
         ((isOpen_lt continuous_const continuous_fst).inter
@@ -66,7 +66,7 @@ theorem compactLocalODEWindows
     refine ⟨ε / 2, half_pos hε, U, hU, ⟨hbase, by linarith, by linarith⟩, ?_⟩
     intro z hz
     have htime (t : ℝ) (ht : t ∈ Icc z.1 (z.1 + ε / 2)) :
-        t ∈ Ioo (q.1.1 - ε) (q.1.1 + ε) := by
+        t ∈ Ioo (q.val.1 - ε) (q.val.1 + ε) := by
       constructor <;> linarith [hz.2.1, hz.2.2, ht.1, ht.2]
     exact ⟨Φ (0, z), hi _ hz.1,
       fun t ht ↦ (hd _ hz.1 t (htime t ht)).hasDerivWithinAt,

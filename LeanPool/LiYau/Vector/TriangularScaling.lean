@@ -58,7 +58,7 @@ theorem triangular_of_scaling (j : ∀ i, 0 < σ i) (c : ContDiff ℝ ∞ f)
       rw [e,e,Real.dist_eq,Real.dist_eq,← mul_sub,abs_mul,abs_of_pos P]
     _ ≤ a * (C * (a ^ σ i * dist x y)) := mul_le_mul_of_nonneg_left
       ((dist_le_pi_dist _ _ i).trans ((l.dist_le_mul _ u _ v).trans
-        (mul_le_mul_of_nonneg_left m C.property))) P.le
+        (mul_le_mul_of_nonneg_left m C.val_nonneg))) P.le
     _ = _ := by ring
 
 end

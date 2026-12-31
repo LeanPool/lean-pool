@@ -34,7 +34,7 @@ theorem dualR_succ (p : ℝ) (n k : ℕ) (oracle : PairOracle d) :
         weightedSum (k + 2) (fun i => coeffB n (n - i) (n - 1 - k))
           (fun i => oracle.gradient (dualQ p n oracle i)) := by
   rw [dualR]
-  congr 1
+  apply congrArg (fun z => dualR p n oracle k - z)
   ext j
   simp only [weightedSum]
   apply Finset.sum_congr rfl

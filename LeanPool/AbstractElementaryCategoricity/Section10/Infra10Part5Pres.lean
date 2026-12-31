@@ -70,7 +70,7 @@ theorem point_of_image (K : AbstractElementaryClass.{u})
   have hcovle : #covered ≤ D.lam0 := by
     refine (Cardinal.mk_union_le _ _).trans ?_
     refine Cardinal.add_le_of_le hinf hrange ?_
-    exact (le_of_lt (Set.Finite.lt_aleph0 (Set.finite_singleton a))).trans hinf
+    exact (le_of_lt (Set.Finite.mk_lt_aleph0 (Set.finite_singleton a))).trans hinf
   obtain ⟨H, i, hH, hi, hcardH, hcover⟩ :=
     exists_strong_hull_exact_card K D.lam0 hls0 hinf M hM hcard covered hcovle
   have himg : ∀ d, ∃ b, i b = incl d := fun d => hcover (incl d) (Or.inl ⟨d, rfl⟩)

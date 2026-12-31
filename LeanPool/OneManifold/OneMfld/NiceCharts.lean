@@ -92,25 +92,25 @@ noncomputable def niceChart (φ : OpenPartialHomeomorph M NNReal) (x : M) (h : x
   exact ⟨ h1, ⟨ h2, h3 ⟩ ⟩
 
 lemma nice_chart_source {φ : OpenPartialHomeomorph M NNReal} {x : M} {h : x ∈ φ.source} :
-  x ∈ (niceChart φ x h).1.source := by
+  x ∈ (niceChart φ x h).val.source := by
     let c := niceChart φ x h
     have : c = niceChart φ x h := rfl
     rw [←this]
-    exact c.2.1
+    exact c.property.1
 
 lemma nice_chart_bounded {φ : OpenPartialHomeomorph M NNReal} {x : M} {h : x ∈ φ.source} :
-  Bornology.IsBounded (niceChart φ x h).1.target := by
+  Bornology.IsBounded (niceChart φ x h).val.target := by
     let c := niceChart φ x h
     have : c = niceChart φ x h := rfl
     rw [←this]
-    exact c.2.2.1
+    exact c.property.2.1
 
 lemma nice_chart_connected {φ : OpenPartialHomeomorph M NNReal} {x : M} {h : x ∈ φ.source} :
-  ConnectedSpace (niceChart φ x h).1.target := by
+  ConnectedSpace (niceChart φ x h).val.target := by
     let c := niceChart φ x h
     have : c = niceChart φ x h := rfl
     rw [←this]
-    exact c.2.2.2
+    exact c.property.2.2
 
 /-- A charted space whose atlas has bounded connected targets. -/
 class NicelyChartedSpace (H : Type*) [TopologicalSpace H] [Bornology H] (M : Type*)
@@ -125,8 +125,8 @@ class NicelyChartedSpace (H : Type*) [TopologicalSpace H] [Bornology H] (M : Typ
     intro x
     let c := ht.chartAt x
     let c' := niceChart (ht.chartAt x) x (ht.mem_chart_source x)
-    exact c'.1
-  atlas := let f x := (niceChart (ht.chartAt x) x (ht.mem_chart_source x)).1
+    exact c'.val
+  atlas := let f x := (niceChart (ht.chartAt x) x (ht.mem_chart_source x)).val
     Set.image f (Set.univ : Set M)
   mem_chart_source (x : M) := by
     simp only [Set.mem_ofPred_eq]

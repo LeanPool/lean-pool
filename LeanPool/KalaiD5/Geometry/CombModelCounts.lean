@@ -166,7 +166,7 @@ private theorem natCard_rank_one_prod {B : Set V} (hB : PolytopeSet B) (h : ℕ)
     simp [cnt_single, (Face.rank_eq_zero_iff _).2 (rfl : ((Face.bot B : Face B) : Set V) = ∅)]
   let f : {K : Face B // K.rank = 1} ⊕ Fin h →
       {p : Face B × (Fin h → Bool) // p.1.rank + cnt p.2 = 1} :=
-    Sum.elim (fun K ↦ ⟨(K.1, fun _ ↦ false), hf K.1 K.2⟩)
+    Sum.elim (fun K ↦ ⟨(K.val, fun _ ↦ false), hf K.val K.property⟩)
       fun j ↦ ⟨(Face.bot B, fun i ↦ decide (i = j)), hg j⟩
   have hbij : Function.Bijective f := by
     constructor
@@ -215,7 +215,7 @@ private theorem natCard_rank_facet_prod {B : Set V} (hB : PolytopeSet B) (hne : 
     omega
   let f : {K : Face B // K.rank = d} ⊕ Fin h →
       {p : Face B × (Fin h → Bool) // p.1.rank + cnt p.2 = d + h} :=
-    Sum.elim (fun K ↦ ⟨(K.1, fun _ ↦ true), hf K.1 K.2⟩)
+    Sum.elim (fun K ↦ ⟨(K.val, fun _ ↦ true), hf K.val K.property⟩)
       fun j ↦ ⟨(Face.top hB.convex, fun i ↦ decide (i ≠ j)), hg j⟩
   have hbij : Function.Bijective f := by
     constructor
@@ -370,7 +370,7 @@ private theorem exists_eq_erase {m : ℕ} {S : Finset (Fin (m + 1))} (hS : S.car
     ∃ j, S = Finset.univ.erase j := by
   obtain ⟨j, hj⟩ : ∃ j, j ∉ S := by
     by_contra! h
-    have := Finset.card_eq_of_equiv_fintype (s := S) ⟨fun x ↦ x.1, fun x ↦ ⟨x, h x⟩,
+    have := Finset.card_eq_of_equiv_fintype (s := S) ⟨fun x ↦ x.val, fun x ↦ ⟨x, h x⟩,
       fun _ ↦ rfl, fun _ ↦ rfl⟩
     simp only [Fintype.card_fin] at this
     omega
@@ -388,7 +388,7 @@ theorem exists_facetEquiv_simplexModel_prod (hp : 1 ≤ p) (hq : 1 ≤ q) :
         {G : Face (simplexModel p ×ˢ simplexModel q) // G.rank = p + q},
       ∀ (i : Fin (p + 1)) (j : Fin (q + 1)) (k : Fin (p + 1) ⊕ Fin (q + 1)),
         ((Pi.single i 1 : Fin (p + 1) → ℝ), (Pi.single j 1 : Fin (q + 1) → ℝ)) ∉
-          ((e k).1 : Set _) ↔ k = Sum.inl i ∨ k = Sum.inr j := by
+          ((e k).val : Set _) ↔ k = Sum.inl i ∨ k = Sum.inr j := by
   classical
   obtain ⟨eP, hP⟩ := exists_orderIso_simplexModel p
   obtain ⟨eQ, hQ⟩ := exists_orderIso_simplexModel q

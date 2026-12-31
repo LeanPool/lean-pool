@@ -108,15 +108,15 @@ theorem cutoffCLM_mem_H10_of_mem_H10
   have hmaps : Set.MapsTo T (ccSmoothSubmoduleOn (n := n) (Ω := Ω) : Submodule ℝ (H¹(Ω)))
       (h10SubmoduleOn (n := n) (Ω := Ω)).toSubmodule := by
     rintro v ⟨φ, rfl⟩
-    let productTest : TestFunctionOn n Ω := ⟨TestFunction.mul ψ φ.1,
-      (show tsupport (fun x ↦ ψ.toFun x * φ.1.toFun x) ⊆ _ from tsupport_mul_subset_right).trans
-        φ.2⟩
+    let productTest : TestFunctionOn n Ω := ⟨TestFunction.mul ψ φ.val,
+      (show tsupport (fun x ↦ ψ.toFun x * φ.val.toFun x) ⊆ _ from tsupport_mul_subset_right).trans
+        φ.property⟩
     have hproduct : T (testFunctionToH1 φ) = testFunctionToH1 productTest := by
       refine WkpSpaceOn.ext_of_base_ae hΩopen _ _ <| (cutoffCLM_base_apply_ae ψ _).trans ?_
       filter_upwards [mkWkpSpaceOnOfContDiff_apply_ae (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-          _ φ.1.contDiff φ.1.hasCompactSupport (baseIndex n 1),
+          _ φ.val.contDiff φ.val.hasCompactSupport (baseIndex n 1),
         mkWkpSpaceOnOfContDiff_apply_ae (k := 1) (p := (2 : ℝ≥0∞)) (Ω := Ω)
-          _ productTest.1.contDiff productTest.1.hasCompactSupport (baseIndex n 1)] with x h₁ h₂
+          _ productTest.val.contDiff productTest.val.hasCompactSupport (baseIndex n 1)] with x h₁ h₂
       simp only [baseIndex_toList, iteratedPartialDeriv] at h₁ h₂
       exact (congrArg (ψ.toFun x * ·) h₁).trans h₂.symm
     exact hproduct ▸ testFunctionToH1_mem_H10 productTest

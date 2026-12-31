@@ -41,9 +41,9 @@ def XFree (M : CD D) : Prop := ∀ i, (M.X i).isSome
 
 lemma isZero_xPart {M : CD D} (hM : XFree D M) : IsZero (xPart D M) := by
   have : IsEmpty (xPart D M).ι := ⟨fun i => by
-    have h1 : (M.X i.1).isNone = true := i.2
-    have h2 : (M.X i.1).isSome = true := hM i.1
-    cases h : M.X i.1 <;> simp_all⟩
+    have h1 : (M.X i.val).isNone = true := i.property
+    have h2 : (M.X i.val).isSome = true := hM i.val
+    cases h : M.X i.val <;> simp_all⟩
   refine ⟨fun N => ⟨⟨0⟩, fun f => ?_⟩, fun N => ⟨⟨0⟩, fun f => ?_⟩⟩
   · ext i
     exact isEmptyElim i

@@ -67,8 +67,8 @@ theorem weightedNorm_radius_le {S : Finset Comp} {K : ℕ} {r R : ℝ} (hr : 0 �
 /-- The weighted norm at one time of the window is at most the strong energy. -/
 theorem weightedNorm_le_of_strongEnergy {S : Finset Comp} {K : ℕ} {ρ B : ℝ}
     {π : CompIn S → ℝ} (hπ : ∀ v, 0 < π v) {t₀ t₁ s E : ℝ} (hs : s ∈ Set.Icc t₀ t₁)
-    (hE0 : 0 ≤ E) (U : ∀ v : CompIn S, ℝ → TorusHk K (ScalarH v.1.root))
-    (Uw : ∀ v : CompIn S, ℝ → TorusHk (K + 1) (ScalarH v.1.root))
+    (hE0 : 0 ≤ E) (U : ∀ v : CompIn S, ℝ → TorusHk K (ScalarH v.val.root))
+    (Uw : ∀ v : CompIn S, ℝ → TorusHk (K + 1) (ScalarH v.val.root))
     (hE : strongEnergy ρ B π t₀ t₁ U Uw ≤ ENNReal.ofReal E) :
     weightedNorm (hr := ScalarH) ρ π (fun _ => 1) (fun v => U v s) ≤ E := by
   unfold weightedNorm massNormSq
@@ -176,7 +176,7 @@ theorem prepInterp : PrepInterpPart := by
   have hq1D : 1 < D.q := hDq ▸ hq1
   have hΛD : 128 ≤ D.Λ := hDΛ ▸ h128
   have hπ : ∀ v, 0 < Gw.mass lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1D hΛD lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1D hΛD lawW v.val
   have hF : 0 ≤ Real.sqrt (l2NormSq f) := Real.sqrt_nonneg _
   obtain ⟨hε, -, -⟩ := Scales.epsilon_basic (m := M) hq1 h128
   obtain ⟨hE, -, -⟩ := Scales.epsilon_basic (m := M - 1) hq1 h128

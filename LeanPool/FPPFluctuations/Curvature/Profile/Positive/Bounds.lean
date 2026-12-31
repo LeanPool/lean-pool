@@ -60,10 +60,10 @@ private theorem positive_round_slope_bound (t : ℝ) (ht : |t| ≤ 5 / 4) (s : �
       rw [abs_mul, abs_of_pos hpos]
       linarith only [he, hsR, mul_le_mul_of_nonneg_left ht hpos.le]
 
-/-- d:positive / d:mean (pl:2399–2403), first sentence, conditional on the published
-flat mean, many-walk, scale, strip comparison, slope and passage-time inputs. -/
-theorem flat_mean_variance_moments_of_useful_of_inputs
-    (h_flat_mean_nonneg_posPart_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+/-- The statement assumed as `h_flat_mean_nonneg_posPart_le_of_useful` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev FlatMeanNonnegPosPartLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
     UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -72,8 +72,12 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
             (fun ω => |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ k) P) ∧
           0 ≤ ∫ ω, (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P ∧
           ∫ ω, max 0 (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P ≤
-            C * scaleR μ s t)
-    (h_many_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+            C * scaleR μ s t
+
+/-- The statement assumed as `h_many_reducedCost_lower_of_useful` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev ManyReducedCostLowerOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
     UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -89,8 +93,12 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
                 x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + scaleW μ s t ∧ y.1 = a + s ∧
                 reducedCost μ t (deriv (slopeCost μ) t) ω π <
                   c * |lineOffset t 0 (y - x)| / scaleR μ s t - C * v * scaleR μ s t} ≤
-              ENNReal.ofReal (C * Real.exp (-(c * v)))))
-    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              ENNReal.ofReal (C * Real.exp (-(c * v))))
+
+/-- The statement assumed as `h_tangent_secondDiff_scaleR_powers_of_useful` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev TangentSecondDiffScaleRPowersOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -112,43 +120,67 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
               secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
             (∀ r s : ℝ, 1 ≤ r → r ≤ s →
               c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
-              scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
-    (h_measure_passageTime_lt_sub_scaleR : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t)
+
+/-- The statement assumed as `h_measure_passageTime_lt_sub_scaleR` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev MeasurePassageTimeLtSubScaleRInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
         F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ η : ℝ, 0 < η ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ K → ∀ n : ℕ, n₀ ≤ n →
           ENNReal.ofReal η ≤ P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
-            n * slopeCost μ t - η * scaleR μ n t})
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            n * slopeCost μ t - η * scaleR μ n t}
+
+/-- The statement assumed as `h_scaleR_growth` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
         F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
           scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_measure_stripTime_gt_passageTime_add_le_of_useful : ∀ (F : Measure ℝ≥0)
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_measure_stripTime_gt_passageTime_add_le_of_useful` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev MeasureStripTimeGtPassageTimeAddLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0)
         [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
         [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (κ : ℝ) (_hκ : 0 < κ),
         ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
             P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                   ENNReal.ofReal (C * Real.log n ^ C) <
                 stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
-              ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
-    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              ENNReal.ofReal (Cq * (n : ℝ) ^ (-q))
+
+/-- The statement assumed as `h_exists_abs_deriv_slopeCost_le_of_useful` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev ExistsAbsDerivSlopeCostLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-          |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
-    (h_envelopeB_le_mul_scaleR : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hF : UsefulLaw F)
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ
+
+/-- The statement assumed as `h_envelopeB_le_mul_scaleR` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev EnvelopeBLeMulScaleRInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hF : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ K → ∀ s : ℝ, 1 ≤ s →
-          envelopeB μ (1 / 10) 1 s t ≤ C * scaleR μ s t)
-    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB : ∀ (F : Measure ℝ≥0)
+          envelopeB μ (1 / 10) 1 s t ≤ C * scaleR μ s t
+
+/-- The statement assumed as `h_measure_abs_passageTime_round_sub_gt_le_envelopeB` in
+`flat_mean_variance_moments_of_useful_of_inputs`. -/
+private abbrev MeasureAbsPassageTimeRoundSubGtLeEnvelopeBInput : Prop :=
+    ∀ (F : Measure ℝ≥0)
         [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure
         P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
@@ -156,9 +188,23 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ K → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
           P {ω | C * x ^ 2 * envelopeB μ ρ 1 n t <
               |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
-            ENNReal.ofReal (Real.exp (-x)))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+            ENNReal.ofReal (Real.exp (-x))
+
+/-- The proof of `flat_mean_variance_moments_of_useful_of_inputs`, stated with names for its long
+hypotheses. -/
+private theorem flat_mean_variance_moments_of_useful_of_inputs_core
+    (h_flat_mean_nonneg_posPart_le_of_useful : FlatMeanNonnegPosPartLeOfUsefulInput)
+    (h_many_reducedCost_lower_of_useful : ManyReducedCostLowerOfUsefulInput)
+    (h_tangent_secondDiff_scaleR_powers_of_useful : TangentSecondDiffScaleRPowersOfUsefulInput)
+    (h_measure_passageTime_lt_sub_scaleR : MeasurePassageTimeLtSubScaleRInput)
+    (h_scaleR_growth : ScaleRGrowthInput)
+    (h_measure_stripTime_gt_passageTime_add_le_of_useful :
+      MeasureStripTimeGtPassageTimeAddLeOfUsefulInput)
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ExistsAbsDerivSlopeCostLeOfUsefulInput)
+    (h_envelopeB_le_mul_scaleR : EnvelopeBLeMulScaleRInput)
+    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB :
+      MeasureAbsPassageTimeRoundSubGtLeEnvelopeBInput) (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, 2 ≤ N ∧
       (∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
@@ -323,5 +369,125 @@ theorem flat_mean_variance_moments_of_useful_of_inputs
     have hlaw := (regMean_identDistrib_flat F P hP μ t (b t) a a' x hs₀ hw).comp
       (continuous_abs.measurable.pow_const l)
     exact ⟨hlaw.symm.integrable_snd hil, hlaw.integral_eq.trans_le hb⟩
+
+/-- d:positive / d:mean (pl:2399–2403), first sentence, conditional on the published
+flat mean, many-walk, scale, strip comparison, slope and passage-time inputs. -/
+theorem flat_mean_variance_moments_of_useful_of_inputs
+    (h_flat_mean_nonneg_posPart_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+    UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 7 / 4 → ∀ s : ℕ, 2 ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
+          (∀ k : ℕ, Integrable
+            (fun ω => |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ k) P) ∧
+          0 ≤ ∫ ω, (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P ∧
+          ∫ ω, max 0 (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P ≤
+            C * scaleR μ s t)
+    (h_many_reducedCost_lower_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+    UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, 1 ≤ s → ∀ a : ℤ, ∀ h : ℝ,
+          (∀ k : ℝ, 1 ≤ k → k ≤ s →
+            P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+                x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + scaleW μ s t ∧ y.1 = a + s ∧
+                reducedCost μ t (deriv (slopeCost μ) t) ω π <
+                  c * |lineOffset t 0 (y - x)| / scaleR μ (s / k) t - C * k * scaleR μ (s / k) t} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * k)))) ∧
+          (∀ v : ℝ, 1 ≤ v →
+            P {ω | ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y),
+                x.1 = a ∧ h ≤ x.2 0 ∧ (x.2 0 : ℝ) ≤ h + scaleW μ s t ∧ y.1 = a + s ∧
+                reducedCost μ t (deriv (slopeCost μ) t) ω π <
+                  c * |lineOffset t 0 (y - x)| / scaleR μ s t - C * v * scaleR μ s t} ≤
+              ENNReal.ofReal (C * Real.exp (-(c * v)))))
+    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ p₀ p₁ β₀ β₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 1 / 10 ≤ β₀ ∧ β₀ ≤ β₁ ∧ β₁ < 1 / 2 ∧
+          0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+          ∀ t : ℝ, |t| ≤ 5 / 4 →
+            (∀ u : ℝ, 0 < u → u ≤ u₀ →
+              0 < secondDiff μ t u ∧
+              c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧
+              regTangent μ t (deriv (slopeCost μ) t) u ≤ C * secondDiff μ t u ∧
+              c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) (-u) ∧
+              regTangent μ t (deriv (slopeCost μ) t) (-u) ≤ C * secondDiff μ t u ∧
+              c * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u))) ≤
+                secondDiff μ t u ∧
+              secondDiff μ t u ≤
+                C * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u)))) ∧
+            (∀ u v : ℝ, 0 < u → u ≤ v → v ≤ u₀ →
+              c * (v / u) ^ p₀ * secondDiff μ t u ≤ secondDiff μ t v ∧
+              secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
+            (∀ r s : ℝ, 1 ≤ r → r ≤ s →
+              c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
+              scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
+    (h_measure_passageTime_lt_sub_scaleR : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+        F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ η : ℝ, 0 < η ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ K → ∀ n : ℕ, n₀ ≤ n →
+          ENNReal.ofReal η ≤ P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
+            n * slopeCost μ t - η * scaleR μ n t})
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+        F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_measure_stripTime_gt_passageTime_add_le_of_useful : ∀ (F : Measure ℝ≥0)
+        [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
+        [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (κ : ℝ) (_hκ : 0 < κ),
+        ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
+          |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
+            P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
+                  ENNReal.ofReal (C * Real.log n ^ C) <
+                stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
+              ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
+    (h_exists_abs_deriv_slopeCost_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
+        ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
+    (h_envelopeB_le_mul_scaleR : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hF : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ K → ∀ s : ℝ, 1 ≤ s →
+          envelopeB μ (1 / 10) 1 s t ≤ C * scaleR μ s t)
+    (h_measure_abs_passageTime_round_sub_gt_le_envelopeB : ∀ (F : Measure ℝ≥0)
+        [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure
+        P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
+        (_hρ' : ρ < 1 / 2) (K : ℝ),
+        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ K → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
+          P {ω | C * x ^ 2 * envelopeB μ ρ 1 n t <
+              |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
+            ENNReal.ofReal (Real.exp (-x)))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, 2 ≤ N ∧
+      (∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
+        (∀ᵐ ω ∂P, ∃ y : ℤ, regFlat μ t (deriv (slopeCost μ) t) a a' x ω =
+            regStripCost μ t (deriv (slopeCost μ) t) a a' x y ω ∧
+          regStripCost μ t (deriv (slopeCost μ) t) a a' x y ω ≠ ⊤) ∧
+        Integrable (fun ω => (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal) P ∧
+        c * scaleR μ s t ≤ ∫ ω, (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P ∧
+        ENNReal.ofReal (c * scaleR μ s t ^ 2) ≤
+          evariance (fun ω => (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal) P) ∧
+      ∀ l : ℝ, 1 ≤ l → ∃ C : ℝ, 0 < C ∧
+        ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ s : ℕ, N ≤ s → ∀ a a' x : ℤ, |a' - a| = s →
+          Integrable (fun ω => |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ l) P ∧
+          ∫ ω, |(regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal| ^ l ∂P ≤
+            C * scaleR μ s t ^ l :=
+  flat_mean_variance_moments_of_useful_of_inputs_core h_flat_mean_nonneg_posPart_le_of_useful
+    h_many_reducedCost_lower_of_useful h_tangent_secondDiff_scaleR_powers_of_useful
+    h_measure_passageTime_lt_sub_scaleR h_scaleR_growth
+    h_measure_stripTime_gt_passageTime_add_le_of_useful h_exists_abs_deriv_slopeCost_le_of_useful
+    h_envelopeB_le_mul_scaleR h_measure_abs_passageTime_round_sub_gt_le_envelopeB F hU P hP μ hμ
 
 end FPPCurvature

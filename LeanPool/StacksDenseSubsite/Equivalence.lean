@@ -313,13 +313,18 @@ noncomputable def secArrow (s : CostructuredArrow i E) {V : C} (r : i.obj V ⟶ 
     (t : i.obj V ⟶ E) (e : r ≫ eqToHom (D.over_left s) ≫ s.hom = t) :
     CostructuredArrow.mk t ⟶ s :=
   CostructuredArrow.homMk (below ((sectionRestr D).obj s) r) (by
-    rw [← e]; simp [below]; rfl)
+    rw [← e]
+    simp [below])
 
 theorem secArrow_base (s : CostructuredArrow i E) {V : C} (r : i.obj V ⟶ (D.F.obj s).base)
     (t : i.obj V ⟶ E) (e : r ≫ eqToHom (D.over_left s) ≫ s.hom = t) :
     unit ((sectionRestr D).obj (CostructuredArrow.mk t)) ≫ (D.F.map (secArrow D s r t e)).base =
       r :=
-  (unit_w ((sectionRestr D).map (secArrow D s r t e))).trans (below_w ((sectionRestr D).obj s) r)
+  by
+    change unit ((sectionRestr D).obj (CostructuredArrow.mk t)) ≫
+      ((sectionRestr D).map (secArrow D s r t e)).map.base = r
+    exact (unit_w ((sectionRestr D).map (secArrow D s r t e))).trans
+      (below_w ((sectionRestr D).obj s) r)
 
 /-- The comparison of the values of a cartesian section. -/
 noncomputable def secApp (s : CostructuredArrow i E) {V : C} (r : i.obj V ⟶ (D.F.obj s).base)
@@ -343,7 +348,7 @@ theorem comp_secArrow (s : CostructuredArrow i E) {U V : C} (k : U ⟶ V)
     (t' : i.obj V ⟶ E) (e : r ≫ eqToHom (D.over_left s) ≫ s.hom = t)
     (e' : r' ≫ eqToHom (D.over_left s) ≫ s.hom = t') (l : i.map k ≫ r' = r)
     (l' : i.map k ≫ t' = t) : arrow k t t' l' ≫ secArrow D s r' t' e' = secArrow D s r t e := by
-  ext
+  apply CostructuredArrow.hom_ext _ _
   exact comp_below ((sectionRestr D).obj s) k r' r l
 
 /-- The arrow from the value of a cartesian section to the glued object. -/

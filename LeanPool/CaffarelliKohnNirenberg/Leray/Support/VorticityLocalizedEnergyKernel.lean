@@ -191,6 +191,7 @@ theorem vlConv_eLpNorm_le {k h : Vec3 → ℝ} (hk : IsVlKernel k)
 
 theorem vlConv_memLp {k h : Vec3 → ℝ} (hk : IsVlKernel k)
     (hh : MemLp h 2 volume) : MemLp (vlConv k h) 2 volume := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (vlConv_eLpNorm_le hk hh).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hh.eLpNorm_lt_top)
 

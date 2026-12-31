@@ -440,7 +440,7 @@ theorem exists_nontrivial_integral_combination_of_large
         have hrange : Set.range physical ⊆ P.carrier := by
           rintro x ⟨i, hi⟩
           rw [← hi]
-          exact (A.properEquiv ⟨points i, hproper i⟩).2
+          exact (A.properEquiv ⟨points i, hproper i⟩).property
         apply convexHull_min hrange P.convex
         rw [← H.carrier_eq]
         exact c.result_mem

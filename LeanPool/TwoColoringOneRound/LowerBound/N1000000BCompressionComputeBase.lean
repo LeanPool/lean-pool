@@ -45,20 +45,20 @@ abbrev qOfNat (m : Nat) : Q := (m : Q)
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev iOfNat (m : Nat) : Int := Int.ofNat m
 
-private theorem tTr_lt (d : DirIdx) : tTr[d.1]! < masks.size := by fin_cases d <;> decide
+private theorem tTr_lt (d : DirIdx) : tTr[d.val]! < masks.size := by fin_cases d <;> decide
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def invDir (d : DirIdx) : DirIdx :=
-  ⟨tTr[d.1]!, (by exact tTr_lt d)⟩
+  ⟨tTr[d.val]!, private_decl% (tTr_lt d)⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev basisDen (r : Block) : Nat :=
-  moduleBasisDen[r.1]!
+  moduleBasisDen[r.val]!
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def bValNum (r : Block) (j : Fin 3) (k : DirIdx) : Int :=
-  if j.1 < blockSizes[r.1]! then
-    ((moduleBasisNum[r.1]!).getD j.1 #[]).getD (tTr[k.1]!) 0
+  if j.val < blockSizes[r.val]! then
+    ((moduleBasisNum[r.val]!).getD j.val #[]).getD (tTr[k.val]!) 0
   else
     0
 
@@ -235,21 +235,21 @@ theorem compBasis_entry_eq_div (r : Block) (d : DirIdx) (p q : Fin 3) :
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def compBasisSymm (r : Block) (d : DirIdx) : Matrix (Fin 3) (Fin 3) Q :=
-  if tTr[d.1]! = d.1 then
+  if tTr[d.val]! = d.val then
     compBasis r d
   else
     compBasis r d + compBasis r (invDir d)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def idDirIdx : DirIdx :=
-  ⟨idIndex, by decide⟩
+  ⟨idIndex, of_decide_eq_true rfl⟩
 
-private theorem varToOrbitRep_lt (i : Var) : varToOrbitRep[i.1]! < masks.size := by
+private theorem varToOrbitRep_lt (i : Var) : varToOrbitRep[i.val]! < masks.size := by
   fin_cases i <;> decide
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def varOrbit (i : Var) : DirIdx :=
-  ⟨varToOrbitRep[i.1]!, (by exact varToOrbitRep_lt i)⟩
+  ⟨varToOrbitRep[i.val]!, private_decl% (varToOrbitRep_lt i)⟩
 
 end N1000000BCompressionCompute
 

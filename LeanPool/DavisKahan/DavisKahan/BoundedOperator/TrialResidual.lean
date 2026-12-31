@@ -99,7 +99,7 @@ theorem residual_eq_comp_subtypeL {𝕜 : Type*} [RCLike 𝕜] {G : Type*}
     [P.HasOrthogonalProjection] (hPinv : ∀ x ∈ P, A x ∈ P) :
     residual (A + K) P.subtypeL (compressOperator P A) = K ∘L P.subtypeL := by
   ext u
-  have hAu : A (u : G) ∈ P := hPinv (u : G) u.2
+  have hAu : A (u : G) ∈ P := hPinv (u : G) u.property
   have hco : ((compressOperator P A u : P) : G) = A (u : G) := by
     change P.starProjection (A (u : G)) = A (u : G)
     exact Submodule.starProjection_eq_self_iff.mpr hAu

@@ -39,10 +39,10 @@ private theorem faceEndpointCoordinates_eq_interval_endpoints
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     ∃ left right : Direction → Direction,
       (∀ ξ ζ, ζ ∈ 𝒰[g, ξ] ↔
-        (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1) ∧
+        (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1) ∧
       (∀ ξ ζ : Direction,
         𝒰[g, ξ] = 𝒰[g, ζ] ∨ Disjoint (𝒰[g, ξ]) (𝒰[g, ζ])) ∧
       (∀ ξ, faceLeftCoordinate g ξ = directionCoordinate (left ξ) ∧
@@ -53,7 +53,7 @@ private theorem faceEndpointCoordinates_eq_interval_endpoints
     Proof.gFace_interval_and_separation μ hμ hneg hpos g hShape
   have hFaceInterval (ξ ζ : Direction) :
       ζ ∈ 𝒰[g, ξ] ↔
-        (faceLeft ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (faceRight ξ).1.1 := by
+        (faceLeft ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (faceRight ξ).val.1 := by
     rw [(hFace ξ).2.1]
     rfl
   have hInterval (ξ ζ : Direction) :
@@ -111,7 +111,7 @@ theorem face_endpoint_coordinates_monotone_and_measurable
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     (∀ ξ ζ : Direction, directionCoordinate ξ ≤ directionCoordinate ζ →
       faceLeftCoordinate g ξ ≤ faceLeftCoordinate g ζ ∧
         faceRightCoordinate g ξ ≤ faceRightCoordinate g ζ) ∧
@@ -120,17 +120,17 @@ theorem face_endpoint_coordinates_monotone_and_measurable
     faceEndpointCoordinates_eq_interval_endpoints μ hμ hneg hpos g hShape
   have hIntervalRaw (ξ : Direction) :
       𝒰[g, ξ] =
-        {η | (faceLeft ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (faceRight ξ).1.1} := by
+        {η | (faceLeft ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (faceRight ξ).val.1} := by
     ext η
     exact hFaceInterval ξ η
   have hBounds (ξ : Direction) :
-      (faceLeft ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (faceRight ξ).1.1 := by
+      (faceLeft ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (faceRight ξ).val.1 := by
     exact_mod_cast hCenter ξ
   have hMonotone (ξ ζ : Direction)
       (hξζ : directionCoordinate ξ ≤ directionCoordinate ζ) :
       faceLeftCoordinate g ξ ≤ faceLeftCoordinate g ζ ∧
         faceRightCoordinate g ξ ≤ faceRightCoordinate g ζ := by
-    have hCoordinate : ξ.1.1 ≤ ζ.1.1 := by exact_mod_cast hξζ
+    have hCoordinate : ξ.val.1 ≤ ζ.val.1 := by exact_mod_cast hξζ
     rcases hEqualOrDisjoint ξ ζ with hSame | hDisjoint
     · have hSameBounds := interval_bounds_eq_of_same_set (gFace g ξ)
         (faceLeft ξ) (faceRight ξ) (faceLeft ζ) (faceRight ζ)
@@ -146,10 +146,10 @@ theorem face_endpoint_coordinates_monotone_and_measurable
         exact (Set.disjoint_left.mp hDisjoint) hζ (by
           change shapeGradient g ζ = shapeGradient g ζ
           rfl)
-      have hLeftOrder : (faceLeft ξ).1.1 ≤ ζ.1.1 :=
+      have hLeftOrder : (faceLeft ξ).val.1 ≤ ζ.val.1 :=
         le_trans (hBounds ξ).1 hCoordinate
-      have hRightGap : (faceRight ξ).1.1 < ζ.1.1 := by
-        have hNotLe : ¬ ζ.1.1 ≤ (faceRight ξ).1.1 := by
+      have hRightGap : (faceRight ξ).val.1 < ζ.val.1 := by
+        have hNotLe : ¬ ζ.val.1 ≤ (faceRight ξ).val.1 := by
           intro hζ
           apply hZetaNotMem
           exact (hFaceInterval ξ ζ).mpr ⟨hLeftOrder, hζ⟩
@@ -158,18 +158,18 @@ theorem face_endpoint_coordinates_monotone_and_measurable
         hIntervalRaw hBounds ξ ζ).2 hRightGap
       rw [(hEndpoints ξ).1, (hEndpoints ζ).1,
         (hEndpoints ξ).2, (hEndpoints ζ).2]
-      have hLeftEndpointOrder : (faceLeft ξ).1.1 ≤ (faceLeft ζ).1.1 :=
+      have hLeftEndpointOrder : (faceLeft ξ).val.1 ≤ (faceLeft ζ).val.1 :=
         le_trans (le_trans (hBounds ξ).1 (hBounds ξ).2) (le_of_lt hGap)
-      have hRightEndpointOrder : (faceRight ξ).1.1 ≤ (faceRight ζ).1.1 :=
+      have hRightEndpointOrder : (faceRight ξ).val.1 ≤ (faceRight ζ).val.1 :=
         le_trans (le_of_lt hGap) (le_trans (hBounds ζ).1 (hBounds ζ).2)
       exact ⟨by exact_mod_cast hLeftEndpointOrder,
         by exact_mod_cast hRightEndpointOrder⟩
   -- Transport monotone measurability back to directions for `eq:Dpm`.
   let e := LPP.Busemann.directionCoordinateHomeomorph
   have hCoordinateOfInverse (t : Set.Ioo (0 : ℝ) 1) :
-      directionCoordinate (e.symm t) = t.1 := by
+      directionCoordinate (e.symm t) = t.val := by
     dsimp [directionCoordinate, e, LPP.Busemann.directionCoordinateHomeomorph]
-    exact Real.coe_toNNReal _ t.2.1.le
+    exact Real.coe_toNNReal _ t.property.1.le
   let faceLeftOnIoo : Set.Ioo (0 : ℝ) 1 → ℝ :=
     fun t => faceLeftCoordinate g (e.symm t)
   let faceRightOnIoo : Set.Ioo (0 : ℝ) 1 → ℝ :=

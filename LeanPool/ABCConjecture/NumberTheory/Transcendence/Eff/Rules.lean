@@ -252,23 +252,24 @@ def lookup {α : Type} (tree : DiscrTree α) (path : Path) : Array α := Id.run 
   let mut matches_ := #[]
   if let some node := tree.root.find? path.keys[0]! then
     matches_ := visit path.keys.size 1 node matches_
-  if let some (.node vs _) := tree.root.find? .star then
-    matches_ := matches_ ++ vs.reverse
+  if let some node := tree.root.find? .star then
+    if let .node vs _ := node.force.val then
+      matches_ := matches_ ++ vs.reverse
   return matches_
 where
   visit (fuel : Nat) (i : Nat) (node : DiscrTree.Trie α) (acc : Array α) : Array α :=
     match fuel with
     | 0 => acc
     | remaining + 1 => Id.run do
-      match node with
-      | .chain childKey child =>
+      match node.force with
+      | ⟨.chain childKey child, _⟩ =>
         let some key := path.keys[i]? | return acc
         if childKey == .star then
           return visit remaining path.stops[i]! child acc
         if childKey == key then
           return visit remaining (i + 1) child acc
         return acc
-      | .node values children =>
+      | ⟨.node values children, _⟩ =>
         let some key := path.keys[i]? | return acc ++ values.reverse
         let some first := children[0]? | return acc
         let found := children.binSearch (key, default) (fun a b => a.1 < b.1)

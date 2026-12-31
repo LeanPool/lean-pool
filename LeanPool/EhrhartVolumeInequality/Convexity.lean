@@ -4478,8 +4478,8 @@ private theorem barPartialRepresentative_centeredCover
     ((contDiff_momentWeakHolomorphicStrictJointPhysicalMixedCover
       K F htransport p ε k t).of_le (by norm_num))
     contDiff_const z i]
-  simp only [barPartialCoordinate, fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, mul_zero,
-    add_zero, zero_div, sub_zero]
+  simp only [barPartialCoordinate, fderiv_fun_const, _root_.zero_apply, mul_zero, add_zero,
+    zero_div, sub_zero]
 
 private def momentWeakHolomorphicStrictJointPhysicalRowEnergy
     {n : ℕ} (K : CenteredBody n)
@@ -6077,7 +6077,7 @@ private theorem eventually_momentJetBasisWeight_exp_le_local
       Real.exp (t * (j : ℝ)) ≤ A
   rw [Complex.normSq_eq_norm_sq,
     show t * (j : ℝ) = (j : ℝ) * t by ring,
-    Real.exp_nat_mul]
+    Real.exp_natCast_mul]
   calc
     ‖momentHolomorphicRepresentative K hk F htransport
       (momentSimultaneousJetBasis

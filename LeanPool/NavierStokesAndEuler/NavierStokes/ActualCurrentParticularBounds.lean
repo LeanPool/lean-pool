@@ -726,7 +726,7 @@ theorem native_modulated_bound {α : ℝ}
       filter_upwards [h0] with y hy
       rw [hy, smul_zero]
     rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq hg i]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     have hS : 1 ≤ ChartScales.S n := PhysicalGraphBounds.S_ge_one (by omega)
     exact mul_nonneg (mul_nonneg hC (Real.rpow_pos_of_pos (ChartScales.Q_pos n) _).le)
       (pow_nonneg (zero_le_one.trans hS) _)
@@ -1184,7 +1184,7 @@ theorem current_potential_mode_bound (H : ActualParticularCycleData.Invariant σ
       (H.inputSupport (l.2,l.1)) j 0).1
     rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq
       (hsupport.zero_germ outgoing.data.h_pos outgoing.data.h_lt_half (Nat.zero_le n) hw hr) m]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     exact mul_nonneg hC (Real.rpow_pos_of_pos hqpos _).le
 
 /-- The matching full physical-jet estimate for the literal current
@@ -1256,7 +1256,7 @@ theorem current_pressure_mode_bound (H : ActualParticularCycleData.Invariant σ 
       (H.inputSupport (l.2,l.1)) j 0).2
     rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq
       (hsupport.zero_germ outgoing.data.h_pos outgoing.data.h_lt_half (Nat.zero_le n) hw hr) m]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     exact mul_nonneg hC (Real.rpow_pos_of_pos hqpos _).le
 
 end ActualPhysicalRates

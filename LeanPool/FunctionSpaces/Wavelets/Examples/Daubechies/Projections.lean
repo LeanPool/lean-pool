@@ -159,7 +159,8 @@ estimate and of the coefficient estimate (`Daubechies.expandConst_ne_top`,
 theorem ofReal_projConst (hN : 2 ≤ N) (p : ℝ≥0∞) :
     ENNReal.ofReal (projConst m p) =
       expandConst (scalingFun m) 0 (2 * N - 1) p * coeffConst (scalingFun m) 0 (2 * N - 1) p :=
-  ENNReal.ofReal_toReal (ENNReal.mul_ne_top (expandConst_ne_top _ _ (memLp_scalingFun m hN p))
+  ENNReal.ofReal_toReal (ENNReal.mul_ne_top
+    (expandConst_ne_top _ _ (memLp_scalingFun m hN p).eLpNorm_lt_top)
     (coeffConst_ne_top _ _ (memLp_scalingFun m hN _)))
 
 /-- **The projections are bounded on `L_p`, uniformly in the level**: for `N ≥ 2`, `1 ≤ p < ∞`,

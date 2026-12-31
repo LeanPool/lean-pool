@@ -30,8 +30,8 @@ theorem exists_continuous_binary_on_compact {X : Type*} [TopologicalSpace X]
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let : TotallyDisconnectedSpace K := totallyDisconnectedSpace_subtype_iff.mpr ht
   obtain ⟨C, hC, hAC, hCB⟩ := exists_clopen_of_closed_subset_open
-    (hA.preimage (continuous_subtype_val : Continuous ((↑) : K → X)))
-    ((hB.preimage (continuous_subtype_val : Continuous ((↑) : K → X))).isOpen_compl)
+    (hA.preimage (continuous_subtypeVal : Continuous ((↑) : K → X)))
+    ((hB.preimage (continuous_subtypeVal : Continuous ((↑) : K → X))).isOpen_compl)
     (by
       intro x hxA hxB
       exact Set.disjoint_left.mp hd hxA hxB)

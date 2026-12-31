@@ -45,7 +45,7 @@ private theorem rieszPressureL2Extension_index_swap (i j : Fin 3)
         (z : Lp ℝ 2 (volume : Measure Vec3))) :=
     (MeasureTheory.Lp.dense_hasCompactSupport_contDiff
       (F := ℝ) (p := (2 : ℝ≥0∞)) (μ := (volume : Measure Vec3))
-      (by norm_num)).denseRange_val
+      (by norm_num)).denseRange_subtypeVal
   have hEq : Tij u = Tji u := by
     apply isClosed_property hdense hClosed
     rintro ⟨w, hw⟩

@@ -542,7 +542,6 @@ theorem zero_germ_jets {f : D → E} {x : D} (h : f =ᶠ[𝓝 x] fun _ => 0) :
   refine ⟨contDiffAt_const.congr_of_eventuallyEq h, ?_⟩
   intro n
   rw [PhysicalWaveSum.iteratedFDeriv_eq_of_eventuallyEq h n, iteratedFDeriv_fun_zero]
-  rfl
 
 omit [NormedSpace ℝ D] in
 theorem scalar_zero_germ {g : D → ℝ} (f : D → E) {x : D}

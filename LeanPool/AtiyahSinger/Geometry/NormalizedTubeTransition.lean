@@ -76,7 +76,7 @@ private theorem normalized_tubeTransition_derivative (P Q : TubularNeighborhood 
   intro U φ x hφsource hφzero hφsmooth hφmap
   have hTsmooth (T : TubularNeighborhood f hf) :
       ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ, F) ∞ (TubularNeighborhood.totalMap f hf T) :=
-    contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   have hTzero (T : TubularNeighborhood f hf) (x : M) :
       (TubularNeighborhood.totalMap f hf T) ⟨x, 0⟩ = f x :=
     T.map_zero x
@@ -192,7 +192,7 @@ private theorem normalized_tubeTransition_derivative (P Q : TubularNeighborhood 
   let C : E × G → E × G := c ∘ φ ∘ c.symm
   have hφx : ContMDiffAt (𝓘(ℝ, E).prod 𝓘(ℝ, G))
       (𝓘(ℝ, E).prod 𝓘(ℝ, G)) ∞ (φ) z₀ :=
-    (hφsmooth).contMDiffAt (U.2.mem_nhds (hφsource))
+    (hφsmooth).contMDiffAt (U.isOpen.mem_nhds (hφsource))
   have hφz : φ z₀ = z₀ := hφzero
   have hCpoint : C (a, 0) = (a, 0) := by
     change c (φ (c.symm (a, 0))) = _
@@ -215,7 +215,7 @@ private theorem normalized_tubeTransition_derivative (P Q : TubularNeighborhood 
       simpa only [Function.comp_apply, hcinv, hφz] using c.open_source.mem_nhds hc₀
     have hUMem : (U : Set NB) ∈ 𝓝 (c.symm (a, 0)) := by
       rw [hcinv]
-      exact U.2.mem_nhds (hφsource)
+      exact U.isOpen.mem_nhds (hφsource)
     filter_upwards [hk hcMem, hcInv hUMem] with z hz hUz
     change φ (c.symm z) ∈ c.source at hz
     change ψ ((TubularNeighborhood.totalMap f hf P)
@@ -283,7 +283,7 @@ theorem exists_normalized_tubeTransition (T₀ T₁ : TubularNeighborhood f hf) 
   let NB := TotalSpace G V
   have hTsmooth (T : TubularNeighborhood f hf) :
       ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ, F) ∞ (TubularNeighborhood.totalMap f hf T) :=
-    contMDiff_subtype_val.comp T.diffeomorph.contMDiff
+    contMDiff_subtypeVal.comp T.diffeomorph.contMDiff
   have hTinj (T : TubularNeighborhood f hf) :
       Function.Injective (TubularNeighborhood.totalMap f hf T) :=
     Subtype.val_injective.comp T.diffeomorph.injective
@@ -293,7 +293,7 @@ theorem exists_normalized_tubeTransition (T₀ T₁ : TubularNeighborhood f hf) 
   -- The two actual tube maps give one partial diffeomorphism on their precise overlap.
   let U (A B : TubularNeighborhood f hf) : TopologicalSpace.Opens NB :=
     ⟨(TubularNeighborhood.totalMap f hf B) ⁻¹' A.target,
-      A.target.2.preimage (TubularNeighborhood.totalMap f hf B).continuous⟩
+      A.target.isOpen.preimage (TubularNeighborhood.totalMap f hf B).continuous⟩
   let φ (A B : TubularNeighborhood f hf) (z : NB) : NB :=
     if h : (TubularNeighborhood.totalMap f hf B) z ∈ A.target then
       A.diffeomorph.symm ⟨(TubularNeighborhood.totalMap f hf B) z, h⟩ else z
@@ -327,7 +327,7 @@ theorem exists_normalized_tubeTransition (T₀ T₁ : TubularNeighborhood f hf) 
     let k : U A B → A.target := fun z ↦ ⟨(TubularNeighborhood.totalMap f hf B) z.val, z.property⟩
     have hk : ContMDiff (𝓘(ℝ, E).prod 𝓘(ℝ, G)) 𝓘(ℝ, F) ∞ k := by
       apply (ContMDiff.subtypeVal_comp_iff A.target k).mp
-      exact (hTsmooth B).comp contMDiff_subtype_val
+      exact (hTsmooth B).comp contMDiff_subtypeVal
     have hφU : (fun z : U A B ↦ φ A B z.val) = A.diffeomorph.symm ∘ k := by
       funext z
       dsimp only [φ]
@@ -353,8 +353,8 @@ theorem exists_normalized_tubeTransition (T₀ T₁ : TubularNeighborhood f hf) 
       map_target' := hmaps T₁ T₀
       left_inv' := hinverse T₀ T₁
       right_inv' := hinverse T₁ T₀
-      open_source := (U T₀ T₁).2
-      open_target := (U T₁ T₀).2
+      open_source := (U T₀ T₁).isOpen
+      open_target := (U T₁ T₀).isOpen
       contMDiffOn_toFun := hsmooth T₀ T₁
       contMDiffOn_invFun := hsmooth T₁ T₀ }
   exact ⟨e, rfl, rfl, hsource T₀ T₁, hzero T₀ T₁, hmap T₀ T₁,

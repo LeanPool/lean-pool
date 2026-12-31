@@ -177,12 +177,12 @@ theorem measurable_vaguePairing_eval {X : Type*}
       (MeasurableSpace.comap Subtype.val inferInstance) inferInstance
       (fun μ => ∫⁻ x, ENNReal.ofReal (f x) ∂μ.measure) :=
     (Measure.measurable_lintegral f.continuous.measurable.ennreal_ofReal).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have hn : @Measurable (PositiveRadonMeasure X) ℝ≥0∞
       (MeasurableSpace.comap Subtype.val inferInstance) inferInstance
       (fun μ => ∫⁻ x, ENNReal.ofReal (-f x) ∂μ.measure) :=
     (Measure.measurable_lintegral f.continuous.measurable.neg.ennreal_ofReal).comp
-      measurable_subtype_coe
+      measurable_subtypeVal
   have heq : (fun μ : PositiveRadonMeasure X => vaguePairing μ f) =
       fun μ => (∫⁻ x, ENNReal.ofReal (f x) ∂μ.measure).toReal -
         (∫⁻ x, ENNReal.ofReal (-f x) ∂μ.measure).toReal := by
@@ -222,7 +222,7 @@ theorem vague_open_mass_eq_iSup_tests {X : Type*}
     (U : Set X) (hU : IsOpen U) :
     μ.measure U = ⨆ f : VagueOpenTest U,
       ∫⁻ x, ENNReal.ofReal (f.val x) ∂μ.measure := by
-  let _ : IsLocallyFiniteMeasure μ.measure := μ.2
+  let _ : IsLocallyFiniteMeasure μ.measure := μ.property
   have hregular : Measure.Regular μ.measure := by infer_instance
   let _ : Measure.Regular μ.measure := hregular
   refine le_antisymm ?_ ?_
@@ -331,7 +331,7 @@ theorem eval_le_vague_borel {X : Type*}
     refine ⟨n, ?_⟩
     simpa only [W] using K.subset_interior_succ n hn
   have hfinite (n : ℕ) (μ : PositiveRadonMeasure X) : IsFiniteMeasure (ν n μ) := by
-    let _ : IsLocallyFiniteMeasure μ.measure := μ.2
+    let _ : IsLocallyFiniteMeasure μ.measure := μ.property
     change IsFiniteMeasure (μ.measure.restrict (W n))
     refine ⟨?_⟩
     rw [Measure.restrict_apply_univ]

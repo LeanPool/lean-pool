@@ -40,19 +40,20 @@ lemma HasProjEmbedding.pi {S ι W} [Finite.{1} ι] {A : ι → Over S} (i : W �
 /-- For a polarised period map for (g, ℓ) with matrix β: g is a frame for β, and Φ_{v₀}(β)·ℓ and
 the Φ_w(β), w ≠ v₀, are positive definite (`IsSignedFrameFor`). -/
 lemma PeriodMap.isSignedFrameFor {E} [Field E] [CMBase E] {V} [FinComplexSpace V] {D : PEL E}
-    {g ℓ} (x : PeriodMap D g ℓ V) : IsSignedFrameFor g ℓ x.β := ⟨x.4, fun v ↦ by
-  have key a b := x.5 (Pi.single v ∘ b) ▸ x.7 _ (Pi.single v ∘ a)
+    {g ℓ} (x : PeriodMap D g ℓ V) : IsSignedFrameFor g ℓ x.β := ⟨x.isFrameFor, fun v ↦ by
+  have key a b := x.isPeriodMap (Pi.single v ∘ b) ▸ x.riemannForm_eq _ (Pi.single v ∘ a)
   simp +contextual only [polarisationForm, Complex.mul_re, Function.comp_apply, single_apply,
     LinearMap.mk₂_apply, Pi.smul_apply, ← smul_def, Matrix.mulVec_smul, Matrix.mulVec_mulVec,
     dotProduct_smul, ne_eq, ↓reduceIte, ← zero_def, star_zero, Matrix.mulVec_zero, dotProduct_zero,
     smul_zero, Complex.zero_re, mul_zero, Complex.zero_im, sub_self, implies_true,
     Fintype.sum_eq_single v] at key
   suffices _ from .of_dotProduct_mulVec_pos this fun u _ ↦ ⟨by
-    simpa [riemannForm_swap, *, D.xi_im_pos_and_re_eq_zero] using x.8.1 (x.Q (Pi.single v ∘ u)) (by
+    simpa [riemannForm_swap, *, D.xi_im_pos_and_re_eq_zero] using x.isPosRiemann.riemannForm_pos
+        (x.Q (Pi.single v ∘ u)) (by
     simp_all [funext_iff]), (this.im_star_dotProduct_mulVec_self u).symm⟩
   exact .ext fun i j ↦
     ext_inner_right ℝ fun c ↦ by simpa [-single_apply, ne_of_gt, D.xi_im_pos_and_re_eq_zero] using
-    ((fun a b ↦ (key a b).symm.trans (.trans (by simpa [riemannForm_def, x.6] using (x.6
+    ((fun a b ↦ (key a b).symm.trans (.trans (by simpa [riemannForm_def, x.re_symm] using (x.re_symm
     (Complex.I • _) (Complex.I • _))) (key b a))) (Pi.single j 1) (Pi.single i c))⟩
 
 open AddSubgroup Submodule Complex Function NumberField AddChar Set thetaSpace IsAppellHumbert PEL
@@ -86,8 +87,10 @@ variable (D g ℓ V) in
 structure ThetaTorus extends PeriodMap D g ℓ V where
   reflection : IsReflection ℓ
   adjoint c y z : B (toPeriodMap.intAction c y) z = B y (toPeriodMap.intAction (star c) z)
-  exists_std_equiv : ∃ e : V ≃ₗ[ℂ] BallFibre E D.Index, ∀ a, e.1 ∘ₗ toPeriodMap.intAction a ∘ₗ
-    e.symm.1 = .prodMap (.prodMap (Φ v₀ a.val • 1) (star (Φ v₀ a.val) • 1)) (.piMap (Φ ·.1 a • 1))
+  exists_std_equiv : ∃ e : V ≃ₗ[ℂ] BallFibre E D.Index, ∀ a,
+      e.toLinearMap ∘ₗ toPeriodMap.intAction a ∘ₗ
+    e.symm.toLinearMap = .prodMap (.prodMap (Φ v₀ a.val • 1) (star (Φ v₀ a.val) • 1))
+        (.piMap (Φ ·.val a • 1))
 
 namespace PeriodMap
 
@@ -182,7 +185,7 @@ lemma dualLattice_periodLattice : x.B.dualLattice = x.latticeOver D.T :=
   inf_of_le_left x.dualLattice_le_latticeOver_top ▸ x.dualLattice_inf_latticeOver_top D.mem_T
 
 instance discreteTopology_latticeOver_lagrangian : DiscreteTopology (x.latticeOver D.lagrangian) :=
-  isFullRankLattice_dualLattice.1.of_subset
+  isFullRankLattice_dualLattice.toDiscreteTopology.of_subset
   (x.dualLattice_periodLattice ▸ x.latticeOver_mono D.lagrangian_le_T)
 
 lemma sub_mem_periodLattice_iff : x.periodPoint y - x.periodPoint z ∈ x.periodLattice ↔
@@ -213,7 +216,7 @@ lemma bicharacter_neg_eq_swap : x.bicharacter (x.torsionLift_mem s) (-t) =
 /-- If s in T has `bicharacter`(s)(l)² = 1 for all l in T in the Lagrangian of D, then s lies in the
 Lagrangian. -/
 lemma mem_lagrangian_of_bicharacter_sq (h : ∀ l : D.lagrangian.addSubgroupOf D.T, x.bicharacter
-  (x.torsionLift_mem s) l ^ 2 = 1) : ↑s ∈ D.lagrangian := frameTorsionClass_ratLift s.1 ▸
+  (x.torsionLift_mem s) l ^ 2 = 1) : ↑s ∈ D.lagrangian := frameTorsionClass_ratLift s.val ▸
   x.mem_latticeOver.1 (x.dualLattice_inf_latticeOver_top D.mem_lagrangian ▸ ⟨fun l ⟨y, hy, e⟩ ↦
   D.lagrangian_le_T (x := frameTorsionClass g y) hy |> fun k ↦ by
   obtain ⟨⟨⟩⟩ := D.odd_card, x.dualLattice_periodLattice.ge (by tauto) _
@@ -242,7 +245,7 @@ def thetaCoord := normalizedShift x.B (x.intAction D.rescaledBeta) (x.torsionLif
 
 @[simp] lemma thetaCoord_mem_thetaSpace : x.thetaCoord t ∈ x.B.thetaSpace x.multiplier :=
   smul_mem _ _ (thetaShift_mem_of_dual (by simp [dualLattice_periodLattice])
-  (x.lagrangianThetaGenerator.1.2.imp id (· · <| x.latticeOver_mono bot_le ·)))
+  (x.lagrangianThetaGenerator.val.property.imp id (· · <| x.latticeOver_mono bot_le ·)))
 
 lemma thetaCoord_mem_thetaSpace_lagrangian : x.thetaCoord t ∈ x.B.thetaSpace (L :=
   x.latticeOver D.lagrangian) fun l ↦ x.multiplier l * x.B.riemannPhase l (x.torsionLift t) :=
@@ -250,11 +253,11 @@ lemma thetaCoord_mem_thetaSpace_lagrangian : x.thetaCoord t ∈ x.B.thetaSpace (
 
 lemma thetaCoord_ne_zero : x.thetaCoord t ≠ 0 :=
   ne_of_apply_ne (x.B.thetaShift (-x.torsionLift t)) (by simp [thetaCoord, normalizedShift,
-  x.isAppellHumbert_periodLattice.thetaShift_thetaShift, x.lagrangianThetaGenerator.2])
+  x.isAppellHumbert_periodLattice.thetaShift_thetaShift, x.lagrangianThetaGenerator.property])
 
 lemma thetaCoord_eq_of_mem_lagrangian (h : ↑s ∈ D.lagrangian) : x.thetaCoord s =
   x.thetaCoord 0 := by simp [thetaCoord,
-  mem_thetaSpace_iff_normalizedShift.1 x.lagrangianThetaGenerator.1.2, h]
+  mem_thetaSpace_iff_normalizedShift.1 x.lagrangianThetaGenerator.val.property, h]
 
 variable {s t}
 
@@ -270,16 +273,16 @@ lemma thetaCoord_eq_normalizedShift y (hy : frameTorsionClass g y = t) : x.theta
 
 lemma thetaShift_thetaCoord (hy : frameTorsionClass g y = s) t :
   x.B.thetaShift (x.periodPoint y) (x.thetaCoord t) = (x.multiplier (x.periodPoint y) *
-  x.bicharacter (x.mem_latticeOver.2 (hy ▸ s.2)) t) • x.thetaCoord (s + t) := by
+  x.bicharacter (x.mem_latticeOver.2 (hy ▸ s.property)) t) • x.thetaCoord (s + t) := by
   simpa [bicharacter, x.thetaCoord_eq_normalizedShift (y + ratLift g t), *, mul_smul,
     ← inv_smul_eq_iff₀] using! x.isAppellHumbert_periodLattice.normalizedShift_normalizedShift
     x.riemannForm_intAction_rescaledBeta
 
 /-- Symmetry of the theta coordinates: there is a complex number ε such that θ_t(−z) = ε
 θ_{−t}(z) for all z in V and all t in T. -/
-lemma exists_thetaCoord_sign_smul (m : ℤˣ) : ∃ ε, ∀ z t, x.thetaCoord t (m.1 • z) =
-  ε * x.thetaCoord (m.1 • t) z := (Int.units_eq_one_or m).rec (⟨1, by simp [·]⟩) fun _ ↦
-  (x.lagrangianThetaGenerator.2.2 ⟨_, x.lagrangianThetaGenerator.1.2.imp
+lemma exists_thetaCoord_sign_smul (m : ℤˣ) : ∃ ε, ∀ z t, x.thetaCoord t (m.val • z) =
+  ε * x.thetaCoord (m.val • t) z := (Int.units_eq_one_or m).rec (⟨1, by simp [·]⟩) fun _ ↦
+  (x.lagrangianThetaGenerator.property.2 ⟨_, x.lagrangianThetaGenerator.val.property.imp
   (·.comp differentiable_fun_id.neg) (by simp_all [↓neg_add])⟩).imp (by
   simp_all [Subtype.ext_iff, funext_iff, ↓x.thetaCoord_eq_normalizedShift (-ratLift g _),
     thetaCoord, normalizedShift, add_comm, field])
@@ -328,13 +331,14 @@ lemma formSpan_eq_normBall (G : HasGoodReduction x.B x.multiplier v D.r) bichara
 /-- The theta functions θ_t, t in T, have no common zero: for every z in V the vector (θ_t(z))_t
 is non-zero. -/
 lemma thetaCoord_vector_ne_zero z : (x.thetaCoord · z) ≠ 0 :=
-  (x.isAppellHumbert_periodLattice.exists_apply_ne_zero z _ x.hasGoodReduction_trivial.4).rec fun _
+  (x.isAppellHumbert_periodLattice.exists_apply_ne_zero z _ x.hasGoodReduction_trivial.one_lt).rec
+      fun _
   ⟨_, _⟩ h ↦ by
   obtain ⟨c, _, H, ⟨⟩⟩ := (x.hasGoodReduction_trivial.pow 1).exists_eq_smul_normBall
     (pow (x.thetaCoord_mem_thetaSpace 0) _) (by simp [thetaCoord_ne_zero]) (by simpa)
   have := (map_pow (mapHom (Pi.evalAlgHom _ _ z)) ..).le ⟨_,
     x.formSpan_eq_normBall x.hasGoodReduction_trivial .. ▸ H, rfl⟩
-  simp_all [map_span, ← range_comp', bot_pow x.hasGoodReduction_trivial.4.ne_bot]
+  simp_all [map_span, ← range_comp', bot_pow x.hasGoodReduction_trivial.one_lt.ne_bot]
 
 end PeriodMap
 

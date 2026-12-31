@@ -6,6 +6,8 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.Analysis.Complex.Schwarz
@@ -981,7 +983,7 @@ theorem lemma_2_5 {K : Type*} [MetricSpace K] [CompactSpace K] [PreconnectedSpac
   have hS : IsCompact S := (isClosed_le hg continuous_const).isCompact
   have : CompactSpace S := isCompact_iff_compactSpace.1 hS
   have hxS : x₀ ∈ S := h0.le
-  have hgS : Continuous fun x : S => g x := hg.comp continuous_subtype_val
+  have hgS : Continuous fun x : S => g x := hg.comp continuous_subtypeVal
   obtain ⟨F, hF, hxF, hFr⟩ : ∃ F : Set S, IsClopen F ∧ (⟨x₀, hxS⟩ : S) ∈ F ∧ ∀ x ∈ F, g x ≠ r := by
     have hinter : Disjoint {x : S | g x = r}
         (⋂ s : {s : Set S // IsClopen s ∧ (⟨x₀, hxS⟩ : S) ∈ s}, (s : Set S)) := by
@@ -992,25 +994,25 @@ theorem lemma_2_5 {K : Type*} [MetricSpace K] [CompactSpace K] [PreconnectedSpac
       exact mem_image_of_mem _ hxc
     obtain ⟨T, hT⟩ := (isClosed_eq hgS continuous_const).isCompact.elim_finite_subfamily_closed
       (fun s : {s : Set S // IsClopen s ∧ (⟨x₀, hxS⟩ : S) ∈ s} => (s : Set S))
-      (fun s => s.2.1.isClosed) hinter
-    refine ⟨⋂ s ∈ T, (s : Set S), isClopen_biInter_finset fun s _ => s.2.1,
-      mem_iInter₂.2 fun s _ => s.2.2, fun x hx hxB => ?_⟩
+      (fun s => s.property.1.isClosed) hinter
+    refine ⟨⋂ s ∈ T, (s : Set S), isClopen_biInter_finset fun s _ => s.property.1,
+      mem_iInter₂.2 fun s _ => s.property.2, fun x hx hxB => ?_⟩
     exact Set.disjoint_left.1 hT hxB hx
   have hGc : IsClosed (Subtype.val '' F : Set K) :=
-    (hF.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hF.isClosed.isCompact.image continuous_subtypeVal).isClosed
   have hGo : IsOpen (Subtype.val '' F : Set K) := by
     obtain ⟨O, hO, hOF⟩ := isOpen_induced_iff.1 hF.isOpen
     have h2 : (Subtype.val '' F : Set K) = O ∩ {x | g x < r} := by
       ext x; constructor
       · rintro ⟨y, hy, rfl⟩
-        exact ⟨by rw [← hOF] at hy; exact hy, lt_of_le_of_ne y.2 (hFr y hy)⟩
+        exact ⟨by rw [← hOF] at hy; exact hy, lt_of_le_of_ne y.property (hFr y hy)⟩
       · rintro ⟨h1, h2⟩
         exact ⟨⟨x, show g x ≤ r from le_of_lt h2⟩, by rw [← hOF]; exact h1, rfl⟩
     rw [h2]; exact hO.inter (isOpen_lt hg continuous_const)
   obtain ⟨x, hx⟩ := hr
   have hu := IsClopen.eq_univ ⟨hGc, hGo⟩ ⟨x₀, ⟨x₀, hxS⟩, hxF, rfl⟩
   obtain ⟨y, hy, hyx⟩ := hu.symm ▸ mem_univ x
-  have h3 := lt_of_le_of_ne y.2 (hFr y hy)
+  have h3 := lt_of_le_of_ne y.property (hFr y hy)
   rw [hyx] at h3
   exact absurd hx (not_le.2 h3)
 

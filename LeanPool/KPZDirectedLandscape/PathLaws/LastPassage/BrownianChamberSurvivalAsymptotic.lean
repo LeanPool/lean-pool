@@ -420,7 +420,7 @@ theorem brownian_chamber_killed_total_mass {n : ℕ}
     let A := {X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ) |
       ∀ u : Set.Icc (0 : ℝ) T, StrictMono (fun i => X i u)}
     let N := ((Measure.pi Q).restrict A).map
-      (fun X => fun i => X i ⟨T, T.2, le_rfl⟩)
+      (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩)
     IntegrableOn (fun y : Fin n → ℝ =>
       Matrix.det (fun i j => gaussianPDFReal (x i) T (y j))) {y | StrictMono y} ∧
     (N Set.univ).toReal = ∫ y in {y : Fin n → ℝ | StrictMono y},

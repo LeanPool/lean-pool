@@ -37,7 +37,7 @@ theorem continuity_direction_ties_and_multiplicity
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∀ᵐ ω ∂weightLaw μ, ∀ ξ : Direction,
       ξ ∉ jumpDirections (fun η => B⁻[P, η] ω) (fun η => B⁺[P, η] ω) →
@@ -65,17 +65,17 @@ theorem continuity_direction_ties_and_multiplicity
   rcases P.cocycles_on_event ω hPEvent ξ with ⟨hAdditive, hRecovery, _, _⟩
   -- The process supplies the recovering cocycle at this sample and direction.
   let B : RecoveringCocycle ω := ⟨P.minus ξ ω, ⟨hAdditive, hRecovery⟩⟩
-  have hTieLevel : ∀ x y, HasTie B.1 x → HasTie B.1 y →
+  have hTieLevel : ∀ x y, HasTie B.val x → HasTie B.val y →
       antidiagonalLevel x = antidiagonalLevel y := by
     intro x y hTieX hTieY
     exact hContinuityTies ξ hContinuity x y hTieX hTieY
   have hFieldAtMost (u : Lattice) :
-      HasAtMostTwo (fieldGeodesics ω B.1 u) :=
+      HasAtMostTwo (fieldGeodesics ω B.val u) :=
     field_geodesics_at_most_two_of_one_tie_level ω B u hTieLevel
   -- Sandwich calibration places every face-directed ray in this field.
   have hFaceIncluded (u : Lattice) (π : ℕ → Lattice)
       (hπ : π ∈ faceDirectedGeodesics ω g ξ u) :
-      π ∈ fieldGeodesics ω B.1 u := by
+      π ∈ fieldGeodesics ω B.val u := by
     obtain ⟨_hDomain, _hVersion, _hAπ, _hLower, _hUpper, hCalibration⟩ :=
       hSandwich ω hE ξ u π hπ.1 hπ.2
     exact (Proof.mem_fieldGeodesics_iff ω B u π).2

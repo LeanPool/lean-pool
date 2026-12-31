@@ -134,11 +134,11 @@ theorem rayCoordinates_coeff {d : ℕ} {S : Finset (Lattice d)} (h : Lattice d)
         else 0 := by
   classical
   unfold rayCoordinates
-  rw [coeff_sum, Finsupp.finsetSum_apply]
+  rw [coeff_sum, sum_apply]
   apply sum_congr rfl
   intro k hk
   rw [dite_eq_left ((mem_filter.mp hk).2), dite_eq_left ((mem_filter.mp hk).2)]
-  simp [tone, coeff_single, Finsupp.single_apply, Prod.ext_iff]
+  simp [tone, coeff_single, Finsupp.single_apply, Prod.ext_iff, eq_comm]
 
 open Classical in
 theorem rayCoordinates_target {d : ℕ} {S : Finset (Lattice d)} (s : signedLabels S)

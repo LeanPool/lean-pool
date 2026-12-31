@@ -40,7 +40,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
       (∀ i j : Fin n, IntegrableOn (fun y => f (Fin.last k) i y * hermitePolynomialMode j y)
         (Set.Iic (a (Fin.last k))) (gaussianReal 0 1)) ∧
       ((brownianChamberEntranceHistoryLaw n t (k + 1)).map
-        (fun Y (l : Fin (k + 1)) i => (Y l).1 i / Real.sqrt (t l : ℝ)))
+        (fun Y (l : Fin (k + 1)) i => (Y l).val i / Real.sqrt (t l : ℝ)))
           {z | ∀ l i, z l i ≤ a l} =
         ENNReal.ofReal
           ((∏ l : Fin k, ∏ i : Fin n, (Real.sqrt (t l.succ : ℝ) /
@@ -82,7 +82,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
     rw [hterminal, integrable_indicator_iff measurableSet_Iic] at h
     exact h
   let A : Set (Fin (k + 1) → BrownianChamber n) :=
-    {Y | ∀ l i, (Y l).1 i / Real.sqrt (t l : ℝ) ≤ a l}
+    {Y | ∀ l i, (Y l).val i / Real.sqrt (t l : ℝ) ≤ a l}
   have hA : MeasurableSet A := by
     simp only [A, Set.ofPred_forall]
     apply MeasurableSet.iInter
@@ -90,14 +90,14 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
     apply MeasurableSet.iInter
     intro i
     have hcoord : Measurable (fun Y : Fin (k + 1) → BrownianChamber n =>
-        (Y l).1 i / Real.sqrt (t l : ℝ)) :=
-      ((measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply l))).div_const
+        (Y l).val i / Real.sqrt (t l : ℝ)) :=
+      ((measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply l))).div_const
         _
     exact hcoord measurableSet_Iic
   have htest (Y : Fin (k + 1) → BrownianChamber n) :
-      (∏ l : Fin (k + 1), ∏ i : Fin n, q l ((Y l).1 i / Real.sqrt (t l : ℝ))) =
+      (∏ l : Fin (k + 1), ∏ i : Fin n, q l ((Y l).val i / Real.sqrt (t l : ℝ))) =
         A.indicator (fun _ => (1 : ℝ)) Y := by
-    let z (l : Fin (k + 1)) (i : Fin n) := (Y l).1 i / Real.sqrt (t l : ℝ)
+    let z (l : Fin (k + 1)) (i : Fin n) := (Y l).val i / Real.sqrt (t l : ℝ)
     let U (l : Fin (k + 1)) : Set (Fin n → ℝ) := {y | ∀ j, y j ≤ a l}
     let E : Set (Fin (k + 1) → Fin n → ℝ) := {x | ∀ l i, x l i ≤ a l}
     -- First combine coordinate indicators, then combine the slice indicators.
@@ -117,7 +117,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
       simpa only [Finset.coe_univ, hpi, hq] using
         Set.indicator_pi_one_apply (M₀ := ℝ) Finset.univ U z
     have hpre : A = (fun Y : Fin (k + 1) → BrownianChamber n =>
-        fun l i => (Y l).1 i / Real.sqrt (t l : ℝ)) ⁻¹' E := rfl
+        fun l i => (Y l).val i / Real.sqrt (t l : ℝ)) ⁻¹' E := rfl
     rw [hpre]
     change (∏ l, ∏ j, q l (z l j)) = E.indicator (1 : (Fin (k + 1) → Fin n → ℝ) → ℝ) z
     exact hE.symm
@@ -125,12 +125,12 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
   let μ := brownianChamberEntranceHistoryLaw n t (k + 1)
   let := brownianChamberEntranceHistoryLaw_isProbabilityMeasure n t ht (k + 1)
   have hmap : Measurable (fun (Y : Fin (k + 1) → BrownianChamber n) (l : Fin (k + 1)) i =>
-      (Y l).1 i / Real.sqrt (t l : ℝ)) := by
+      (Y l).val i / Real.sqrt (t l : ℝ)) := by
     apply Measurable.of_eval
     intro l
     apply Measurable.of_eval
     intro i
-    exact ((measurable_pi_apply i).comp (measurable_subtype_coe.comp (measurable_pi_apply
+    exact ((measurable_pi_apply i).comp (measurable_subtypeVal.comp (measurable_pi_apply
       l))).div_const _
   have hE : MeasurableSet {z : Fin (k + 1) → Fin n → ℝ | ∀ l i, z l i ≤ a l} := by
     simp only [Set.ofPred_forall]
@@ -138,7 +138,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_gap (n k : ℕ)
       change MeasurableSet ((fun z : Fin (k + 1) → Fin n → ℝ => z l i) ⁻¹' Set.Iic (a l))
       exact (show Measurable (fun z : Fin (k + 1) → Fin n → ℝ => z l i) by fun_prop)
         measurableSet_Iic
-  have hmeasure : μ.map (fun Y (l : Fin (k + 1)) i => (Y l).1 i / Real.sqrt (t l : ℝ))
+  have hmeasure : μ.map (fun Y (l : Fin (k + 1)) i => (Y l).val i / Real.sqrt (t l : ℝ))
       {z | ∀ l i, z l i ≤ a l} = μ A := by
     rw [Measure.map_apply hmap hE]
     rfl
@@ -225,10 +225,11 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_count (n k m : ℕ)
         (f (Fin.last k) i y * q (Fin.last k) y) * hermitePolynomialMode j y) (gaussianReal 0 1)) ∧
       Integrable (fun Y => ∏ l : Fin (k + 1), ∏ j : Fin m,
         (z l j) ^ (Finset.univ.filter (fun i : Fin n => a l j <
-          (Y l).1 i / Real.sqrt (t l : ℝ))).card) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
+          (Y l).val i / Real.sqrt (t l : ℝ))).card) (brownianChamberEntranceHistoryLaw n t
+              (k + 1)) ∧
       (∫ Y, ∏ l : Fin (k + 1), ∏ j : Fin m,
         (z l j) ^ (Finset.univ.filter (fun i : Fin n => a l j <
-          (Y l).1 i / Real.sqrt (t l : ℝ))).card ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
+          (Y l).val i / Real.sqrt (t l : ℝ))).card ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
         (∏ l : Fin k, ∏ i : Fin n, (Real.sqrt (t l.succ : ℝ) /
           Real.sqrt (t l.castSucc : ℝ)) ^ i.val) *
           (Matrix.of fun i j : Fin n => ∫ y,
@@ -240,7 +241,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_multitime_count (n k m : ℕ)
   -- Reuse the shared mask facts and instantiate its product identity at scaled coordinates.
   obtain ⟨hq, hq0, hq1, hcount⟩ := hermiteMultitimeThresholdMask_facts n k m a z hz0 hz1
   have hcount (Y : Fin (k + 1) → BrownianChamber n) :=
-    hcount (fun l i => (Y l).1 i / Real.sqrt (t l : ℝ))
+    hcount (fun l i => (Y l).val i / Real.sqrt (t l : ℝ))
   -- Apply the general multiplier identity and rewrite its test as count powers.
   obtain ⟨f, h0, hm, hf, hT, hi, he⟩ :=
     brownianChamberEntranceHistoryLaw_hermite_multitime_multiplier n k t ht hs q hq hq0 hq1

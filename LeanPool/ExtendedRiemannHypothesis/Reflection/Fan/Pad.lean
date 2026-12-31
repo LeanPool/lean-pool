@@ -156,7 +156,7 @@ private lemma lengths {Q C h : ℝ} (hQ : 1000 ≤ Q)
         linarith only [one_le_mul_of_one_le_of_one_le t1 (one_le_pow₀ (n := 497) q1)]
       _ ≤ Q * t * Q ^ 497 := by gcongr; linarith
       _ = exp (log Q + (h + C) + (497 : ℕ) * log Q) := by
-        rw [exp_add, exp_add, exp_nat_mul, exp_log q0]
+        rw [exp_add, exp_add, exp_natCast_mul, exp_log q0]
       _ ≤ _ := exp_le_exp.mpr (by push_cast; linarith)
   · rw [← log_div m'.ne' l'.ne']
     apply (log_le_sub_one_of_pos (by positivity)).trans

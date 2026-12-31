@@ -10,6 +10,7 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.SplitIfs
+public import Batteries.Data.List.Pairwise
 
 /-!
 # Sorting histories can destroy eventual generation

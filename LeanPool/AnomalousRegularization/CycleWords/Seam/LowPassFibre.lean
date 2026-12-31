@@ -775,7 +775,7 @@ theorem smooth_fourierCutoff {μ : Vec 2 → ℝ} (hμ : ContDiff ℝ (⊤ : ℕ
   have hks : (seamRealCutoffSchwartz μ (Real.pi / 2) hμs hμ : Vec 2 → ℝ) = k :=
     seamRealCutoffSchwartz_eq _ _ _ _
   have hkc : Continuous k := hks ▸ (seamRealCutoffSchwartz μ _ hμs hμ).continuous
-  have hk2 : MemLp k 2 volume := hks ▸ (seamRealCutoffSchwartz μ _ hμs hμ).memLp 2
+  have hk2 : MemLp k 2 volume := hks ▸ (seamRealCutoffSchwartz μ _ hμs hμ).memLp 2 (by norm_num)
   have hμi : Integrable μ := hμ.continuous.integrable_of_hasCompactSupport hμc
   have hKk : ∀ c, ∫ b, productKernel b * k (c - b) = k c :=
     K_conv_cutoffKernel hμ.continuous hμi (mul_nu hμs)

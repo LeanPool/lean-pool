@@ -76,7 +76,7 @@ theorem kGammaS_mem_lowerSubspace {γ : ℝ} {M : Model 𝒯 parabolicSemigroup}
     have hdk : γ + 2 ≤ polyDeg N' kk := by rw [← P.deg_emb]; exact hj
     have hI0 : I (f x) (P.emb kk) = 0 := hIp _ hfV kk
     have hJ : ∑ i, f x i * (if polyDeg N' kk < 𝒯.deg i + 2 then
-        jCoeffP M h x i kk.1 / multiFactorial kk.1 else 0) = 0 := by
+        jCoeffP M h x i kk.val / multiFactorial kk.val else 0) = 0 := by
       refine Finset.sum_eq_zero fun i _ => ?_
       by_cases hfi : f x i = 0
       · rw [hfi, zero_mul]

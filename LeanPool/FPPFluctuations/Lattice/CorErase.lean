@@ -84,19 +84,14 @@ theorem cor_lintegral_erase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
-    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
-      ∀ K₀ K : ℕ, 2 ≤ K₀ → 1 ≤ K →
-      ∃ (C : ℝ) (r₀ : ℕ), 1 ≤ C ∧ 1 ≤ r₀ ∧
-        ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
-          corOrderedOffers S T G H (corVertical μ k - κ) →
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ → ∀ K₀ K : ℕ, 2 ≤ K₀ → 1 ≤ K →
+      ∃ (C : ℝ) (r₀ : ℕ), 1 ≤ C ∧ 1 ≤ r₀ ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ), corOrderedOffers S T G H (corVertical μ k - κ) →
           (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
           ∀ (j : ℕ) (h : ℝ), let r := 2 ^ j
           r₀ ≤ r → 1 ≤ h → h ≤ r →
-          ∀ (A : Vertex 1 → Set (Config 1)) (δ : ℝ≥0∞),
-            (∀ p, MeasurableSet (A p)) →
-            (∀ p, ∀ ω ω' : Config 1,
-              (∀ e ∈ corInternalEdges (corBox k p (K * r)), ω e = ω' e) →
+          ∀ (A : Vertex 1 → Set (Config 1)) (δ : ℝ≥0∞), (∀ p, MeasurableSet (A p)) →
+            (∀ p, ∀ ω ω' : Config 1, (∀ e ∈ corInternalEdges (corBox k p (K * r)), ω e = ω' e) →
               (ω ∈ A p ↔ ω' ∈ A p)) →
             (∀ p, P (A p) ≤ δ) →
             (∫⁻ c : ℝ, ∑' p : Vertex 1,
@@ -108,7 +103,8 @@ theorem cor_lintegral_erase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   obtain ⟨l, _, hl, _, hμb⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
   let a := l / 2
   have ha : 0 < a := by dsimp [a]; positivity
-  let V := max (μ.1 (pt2 1 0)) (max (corVertical μ (-1)) (max (corVertical μ 0) (corVertical μ 1)))
+  let V := max (μ.val (pt2 1 0)) (max (corVertical μ (-1)) (max (corVertical μ 0)
+      (corVertical μ 1)))
   let ε₀ := min (a / 4) (κ / 12)
   refine ⟨ε₀, lt_min (by positivity) (by positivity), ?_⟩
   intro ε C₀ hε hε₀ hC₀ K₀ K hK₀ hK
@@ -185,7 +181,7 @@ theorem cor_lintegral_erase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         exact le_antisymm (Finset.mem_Icc.mp htI).2 (Finset.le_max' _ _ hvT)
       · exact Finset.mem_singleton.mp (ht ▸ Finset.max'_mem T hT)
     exact ⟨fun h => hp (Or.inl (hi ▸ h)), fun h => hp (Or.inr (ht ▸ h))⟩
-  have haμ (z : Vertex 1) : a * (corRadius k z : ℝ) ≤ μ.1 (point z) := by
+  have haμ (z : Vertex 1) : a * (corRadius k z : ℝ) ≤ μ.val (point z) := by
     have hh := mul_le_mul_of_nonneg_left (corErase_radius_le_norm hk z) ha.le
     dsimp [a] at hh ⊢
     linarith only [hh, (hμb (point z)).1]

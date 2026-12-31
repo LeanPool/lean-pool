@@ -294,7 +294,7 @@ private lemma Matrix.IsHermitian.isometry_cfcAux_l2
           rw [hstep, l2OpMatrixNormNeg]
     _ = ‖hA.cfcAux (f - g)‖ := by rw [map_sub]
     _ = ‖f - g‖ := by simpa only [Matrix.IsHermitian.cfcAux_apply, RCLike.ofReal_real_eq_id,
-      ContinuousMap.coe_sub, CompTriple.comp_eq, Unitary.conjStarAlgAut_apply, u] using hnorm
+      FunLike.coe_sub, CompTriple.comp_eq, Unitary.conjStarAlgAut_apply, u] using hnorm
     _ = dist f g := (dist_eq_norm _ _).symm
 
 private noncomputable local instance fullBlockMat_isometricContinuousFunctionalCalculus

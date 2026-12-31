@@ -46,6 +46,39 @@ variable {n m r s : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [IsSmoothComplexBundle (n := m) (r := s) F]
 
 
+private theorem normalized_squared_weights
+    {dimension : ℕ} {Base ι : Type*} [TopologicalSpace Base]
+    [ChartedSpace (EuclideanSpace ℝ (Fin dimension)) Base] [Fintype ι]
+    (cutoff : ι → Base → ℝ)
+    (hsmooth : ∀ i, ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin dimension)) 𝓘(ℝ) ∞ (cutoff i))
+    (hsum : ∀ x, ∑ i, cutoff i x = 1) :
+    ∃ a : Base → ℂ,
+      ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin dimension)) 𝓘(ℝ, ℂ) ∞ a ∧
+        ∀ x, a x * ∑ i, (cutoff i x : ℂ) ^ 2 = 1 := by
+  classical
+  let S (x : Base) : ℝ := ∑ i, cutoff i x ^ 2
+  have hpos (x : Base) : 0 < S x := by
+    have hn : ∃ i, cutoff i x ≠ 0 := by
+      by_contra! hzero
+      have h := hsum x
+      simp only [hzero, Finset.sum_const_zero] at h
+      exact zero_ne_one h
+    obtain ⟨i, hi⟩ := hn
+    exact Finset.sum_pos' (fun j _ ↦ sq_nonneg (cutoff j x))
+      ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
+  have hS : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin dimension)) 𝓘(ℝ) ∞ S := by
+    apply contMDiff_finsetSum
+    intro i _
+    have hp : ContDiff ℝ ∞ (fun t : ℝ ↦ t ^ 2) := contDiff_id.pow 2
+    exact hp.comp_contMDiff (hsmooth i)
+  refine ⟨fun x ↦ ((S x)⁻¹ : ℝ), ?_, ?_⟩
+  · exact Complex.ofRealCLM.contMDiff.comp (hS.inv₀ (fun x ↦ (hpos x).ne'))
+  · intro x
+    have heq : ∑ i, (cutoff i x : ℂ) ^ 2 = (S x : ℂ) := by simp [S]
+    rw [heq]
+    change ((S x)⁻¹ : ℝ) * (S x : ℂ) = 1
+    rw [Complex.ofReal_inv, inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr (hpos x).ne')]
+
 /-- Weighted factor frames generate every product section with smooth scalar coefficients. -/
 theorem exists_externalTensorSection_decomposition
     (A : SmoothBundlePresentation (n := n) (r := r) E)
@@ -80,52 +113,8 @@ theorem exists_externalTensorSection_decomposition
   let I := 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m)))
   have hproj := contMDiff_euclideanProductProjections (n := n) (m := m) (M := M) (N := N)
   -- Normalize the squared weights. Their sum cannot vanish because the weights sum to one.
-  let SA (x : M) : ℝ := ∑ i, A.cutoff i x ^ 2
-  have hposA (x : M) : 0 < SA x := by
-    have hn : ∃ i, A.cutoff i x ≠ 0 := by
-      by_contra! hzero
-      have hsum := A.sum_cutoff x
-      simp only [hzero, Finset.sum_const_zero] at hsum
-      exact zero_ne_one hsum
-    obtain ⟨i, hi⟩ := hn
-    exact Finset.sum_pos' (fun j _ ↦ sq_nonneg (A.cutoff j x))
-      ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
-  have hSA : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ) ∞ SA := by
-    apply contMDiff_finsetSum
-    intro i _
-    have hp : ContDiff ℝ ∞ (fun t : ℝ ↦ t ^ 2) := contDiff_id.pow 2
-    exact hp.comp_contMDiff (A.smooth_cutoff i)
-  let a (x : M) : ℂ := ((SA x)⁻¹ : ℝ)
-  have ha : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, ℂ) ∞ a :=
-    Complex.ofRealCLM.contMDiff.comp (hSA.inv₀ (fun x ↦ (hposA x).ne'))
-  have haone (x : M) : a x * ∑ i, (A.cutoff i x : ℂ) ^ 2 = 1 := by
-    have heq : ∑ i, (A.cutoff i x : ℂ) ^ 2 = (SA x : ℂ) := by simp [SA]
-    rw [heq]
-    dsimp only [a]
-    rw [Complex.ofReal_inv, inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr (hposA x).ne')]
-  let SB (x : N) : ℝ := ∑ i, B.cutoff i x ^ 2
-  have hposB (x : N) : 0 < SB x := by
-    have hn : ∃ i, B.cutoff i x ≠ 0 := by
-      by_contra! hzero
-      have hsum := B.sum_cutoff x
-      simp only [hzero, Finset.sum_const_zero] at hsum
-      exact zero_ne_one hsum
-    obtain ⟨i, hi⟩ := hn
-    exact Finset.sum_pos' (fun j _ ↦ sq_nonneg (B.cutoff j x))
-      ⟨i, Finset.mem_univ i, sq_pos_of_ne_zero hi⟩
-  have hSB : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 𝓘(ℝ) ∞ SB := by
-    apply contMDiff_finsetSum
-    intro i _
-    have hp : ContDiff ℝ ∞ (fun t : ℝ ↦ t ^ 2) := contDiff_id.pow 2
-    exact hp.comp_contMDiff (B.smooth_cutoff i)
-  let b (x : N) : ℂ := ((SB x)⁻¹ : ℝ)
-  have hb : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 𝓘(ℝ, ℂ) ∞ b :=
-    Complex.ofRealCLM.contMDiff.comp (hSB.inv₀ (fun x ↦ (hposB x).ne'))
-  have hbone (x : N) : b x * ∑ i, (B.cutoff i x : ℂ) ^ 2 = 1 := by
-    have heq : ∑ i, (B.cutoff i x : ℂ) ^ 2 = (SB x : ℂ) := by simp [SB]
-    rw [heq]
-    dsimp only [b]
-    rw [Complex.ofReal_inv, inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr (hposB x).ne')]
+  obtain ⟨a, ha, haone⟩ := normalized_squared_weights A.cutoff A.smooth_cutoff A.sum_cutoff
+  obtain ⟨b, hb, hbone⟩ := normalized_squared_weights B.cutoff B.smooth_cutoff B.sum_cutoff
   -- Select product frames from the same witness that defines the original tensor atlas.
   have hframes := (exists_externalTensorBundle (n := n) (m := m) (r := r) (s := s)
     E F).choose_spec.choose_spec.2.1

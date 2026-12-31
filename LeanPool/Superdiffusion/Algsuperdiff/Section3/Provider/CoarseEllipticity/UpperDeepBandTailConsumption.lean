@@ -295,9 +295,7 @@ private theorem collarDeepTail_layer_isBigOWith
     (n : ℕ) (j : Fin d) :
     let k₀ := collarBandMeanDepth M (E : ℝ)
     let ell := probeSharpLayerAnchor R.scale bfaProfileB k₀ n
-    let D :=
-      (probeMeanGoodWaveConst M * vecNormSq (basisVec j) *
-        (5 * (d : ℝ) ^ 2) *
+    let D := (probeMeanGoodWaveConst M * vecNormSq (basisVec j) * (5 * (d : ℝ) ^ 2) *
         ((4 * superposedGradConst d ^ 2 *
           probeSharpCollarBandMeanCapQuarter M (E : ℝ) k₀ *
           probeSharpCollarBandMeanMassQuarterConst d *
@@ -322,9 +320,7 @@ private theorem collarDeepTail_layer_isBigOWith
   let k₀ := collarBandMeanDepth M (E : ℝ)
   let ell := probeSharpLayerAnchor R.scale bfaProfileB k₀ n
   let g₀ := probeSharpLayerGap bfaProfileB n
-  let D : ℝ :=
-    probeMeanGoodWaveConst M * vecNormSq (basisVec j) *
-      (5 * (d : ℝ) ^ 2) *
+  let D : ℝ := probeMeanGoodWaveConst M * vecNormSq (basisVec j) * (5 * (d : ℝ) ^ 2) *
       ((4 * superposedGradConst d ^ 2 *
         probeSharpCollarBandMeanCapQuarter M (E : ℝ) k₀ *
         probeSharpCollarBandMeanMassQuarterConst d *
@@ -395,9 +391,7 @@ private theorem collarDeepTail_layer_isBigOWith
   obtain ⟨hE4, hunit, hgamma20, hinvSq, hgammaZ⟩ :=
     badEventGates_of_profileAuxiliaryMaxGate M E.property hsigma0 hsigma
       hmaxAux hEgamma
-  have hgammaProfile :
-      M.gamma ≤ (3 / 2 : ℝ) * bfaProfileB * sigma :=
-    hgammaZ.trans
+  have hgammaProfile : M.gamma ≤ (3 / 2 : ℝ) * bfaProfileB * sigma := hgammaZ.trans
       (zpow_neg_five_le_three_halves_mul_bfaProfileB_of_profileAuxiliaryGate
         hsigma0 hexp)
   have hgammaHalf : M.gamma / 2 ≤ bfaProfileB * sigma := by

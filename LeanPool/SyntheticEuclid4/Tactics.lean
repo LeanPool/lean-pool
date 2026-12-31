@@ -6,7 +6,6 @@ Authors: André Hernandez-Espiet, Vladimir Sedlacek
 module
 
 public import LeanPool.SyntheticEuclid4.Axioms
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod

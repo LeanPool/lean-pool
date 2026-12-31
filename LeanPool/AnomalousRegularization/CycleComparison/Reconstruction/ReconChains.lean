@@ -47,9 +47,9 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- The classical defect field of a smooth coarse field is of class `C^N`. -/
 theorem classicalDefectField_contDiff_of_smooth {b : ℝ → Vec 2 → Vec 2} {D H N : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {a : ℝ → Vec 2 → ∀ i, h i} {s : ℝ}
     (ha : ContDiff ℝ (⊤ : ℕ∞) (a s))
@@ -87,8 +87,8 @@ theorem classicalDefectField_contDiff_of_smooth {b : ℝ → Vec 2 → Vec 2} {D
       simp only [classicalGradeFlux_ne_zero hr0]
       refine ContDiff.sum fun u _ => ContDiff.sum fun d _ => ?_
       have hwu : ContDiff ℝ ((N + 1 : ℕ) : ℕ∞) (fun x => (WithLp.toLp 2
-          (fun α : DerivativeWord2 (d.1 - 1) => orderedDerivative α (fun y => a s y u) x) :
-          PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u))) :=
+          (fun α : DerivativeWord2 (d.val - 1) => orderedDerivative α (fun y => a s y u) x) :
+          PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u))) :=
         (contDiff_piLp 2).2 fun α => hw u α
       exact (contDiff_piLp 2).1 ((hCE r hrI v u d).clm_apply hwu) j
   have hT : ∀ v (j : Fin 2),
@@ -123,9 +123,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The commutator remainder of a Galerkin approximant is of class `C^N`.** -/
 theorem defectRemainder_contDiff (n : ℕ) {b : ℝ → Vec 2 → Vec 2} {D H N K : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} (W : ∀ v, ℝ → TorusHk K (h v))
     (aRep : ℝ → Vec 2 → ∀ i, h i) {s : ℝ}
@@ -360,7 +360,7 @@ theorem glued_tail_joint_measurable
       (1 ≤ Acl → Measurable fun p : ℝ × Vec 2 => gluedTailForce kset wk ψs H N Acl ε c ρs es Vc
         (Set.projIcc tA tZ htAZ p.1) p.2) := by
   have hθ : Measurable fun p : ℝ × Vec 2 => (Set.projIcc tA tZ htAZ p.1 : ℝ) :=
-    (continuous_subtype_val.comp (continuous_projIcc (h := htAZ))).measurable.comp
+    (continuous_subtypeVal.comp (continuous_projIcc (h := htAZ))).measurable.comp
       measurable_fst
   have hΨ : ∀ k, Measurable fun p : ℝ × Vec 2 => ψs k p.1 p.2 := fun k =>
     (hψ k).continuous.measurable
@@ -399,7 +399,7 @@ theorem glued_tail_joint_measurable
         (fun hh j τ => Vc k hh j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh j hj => (hchain k hk hh hhh).1 j hj) a₀) fun p hp => ?_
     exact (tailFluxPhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vc k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2 a₀).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2 a₀).symm
   · change Measurable fun p : ℝ × Vec 2 => ∑ k ∈ kset, wk k (Set.projIcc tA tZ htAZ p.1) •
       tailForcePhys (ψs k (Set.projIcc tA tZ htAZ p.1)) H N Acl ε c ρs es (Vc k)
         (Set.projIcc tA tZ htAZ p.1) p.2
@@ -408,7 +408,7 @@ theorem glued_tail_joint_measurable
         (fun hh j τ => Vc k hh j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh => (hchain k hk hh hhh).2 hA1)) fun p hp => ?_
     exact (tailForcePhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vc k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2).symm
 
 /-- **The glued physical lifted coarse flux and force of the cleanup chains of the pulses are
 jointly measurable** in the clamped physical time and the position. -/
@@ -448,7 +448,7 @@ theorem glued_lift_joint_measurable
         (Set.projIcc tA tZ htAZ p.1) p.2) := by
   classical
   have hθ : Measurable fun p : ℝ × Vec 2 => (Set.projIcc tA tZ htAZ p.1 : ℝ) :=
-    (continuous_subtype_val.comp (continuous_projIcc (h := htAZ))).measurable.comp
+    (continuous_subtypeVal.comp (continuous_projIcc (h := htAZ))).measurable.comp
       measurable_fst
   have hΨ : ∀ k, Measurable fun p : ℝ × Vec 2 => ψs k p.1 p.2 := fun k =>
     (hψ k).continuous.measurable
@@ -485,7 +485,7 @@ theorem glued_lift_joint_measurable
         (fun hh n' j τ => Vn k hh n' j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh n' hn' j hj => (hchain k hk hh hhh n' hn').1 j hj) a₀) fun p hp => ?_
     exact (liftFluxPhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vn k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2 a₀).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2 a₀).symm
   · change Measurable fun p : ℝ × Vec 2 => ∑ k ∈ kset, wk k (Set.projIcc tA tZ htAZ p.1) •
       liftForcePhys (ψs k (Set.projIcc tA tZ htAZ p.1)) H N Acl ε c ρs es (Vn k)
         (Set.projIcc tA tZ htAZ p.1) p.2
@@ -494,7 +494,7 @@ theorem glued_lift_joint_measurable
         (fun hh n' j τ => Vn k hh n' j (Set.projIcc (lo k) (hi k) (P k hk).window τ))
         (fun hh hhh n' hn' => (hchain k hk hh hhh n' hn').2 hA1)) fun p hp => ?_
     exact (liftForcePhys_clamp_eq _ H N Acl ε c ρs es (P k hk).window (Vn k)
-      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp) p.2).symm
+      (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp) p.2).symm
 
 /-- **The glued physical lift of a jointly measurable coarse field, with weights vanishing off
 the lift windows, is jointly measurable** in the clamped physical time and the position. -/
@@ -524,7 +524,7 @@ theorem glued_pulseLift_joint_measurable
       pulsePhysicalLift c ρ e εc N H (Cc k) (χs k) (ψs k) a (Set.projIcc tA tZ htAZ p.1) p.2 := by
   classical
   have hθ : Measurable fun p : ℝ × Vec 2 => (Set.projIcc tA tZ htAZ p.1 : ℝ) :=
-    (continuous_subtype_val.comp (continuous_projIcc (h := htAZ))).measurable.comp
+    (continuous_subtypeVal.comp (continuous_projIcc (h := htAZ))).measurable.comp
       measurable_fst
   have hΨ : ∀ k, Measurable fun p : ℝ × Vec 2 => ψs k p.1 p.2 := fun k =>
     (hψ k).continuous.measurable
@@ -541,7 +541,7 @@ theorem glued_pulseLift_joint_measurable
         (fun X => chartFrame_clamped_measurable (c := c) (ρ := ρ) (P k hk).window (hphys k hk)
           ha (hχ k).continuous X) v)) fun p hp => ?_
   rw [pulsePhysicalLift_eq_sum,
-    projIcc_val_of_mem (P k hk).window (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).2 hp)]
+    projIcc_val_of_mem (P k hk).window (hwin k hk _ (Set.projIcc tA tZ htAZ p.1).property hp)]
 
 /-! ### The residual of the glued lift of a Galerkin approximant -/
 
@@ -609,11 +609,11 @@ theorem approxFlux_tested_measurable
   have hℓ : ocEll q Λ m ν ≠ 0 := ocEll_ne_zero_of hν he
   have hc0 : 0 < ocEll q Λ m ν ^ 2 := lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 hℓ).symm
   have hcm' : ∀ r, Measurable fun s : Set.Icc tA tZ => coarseCoeff n W r s := fun r => by
-    have h1 := (hcm r).comp (measurable_subtype_coe (p := fun s => s ∈ Set.Icc tA tZ))
+    have h1 := (hcm r).comp (measurable_subtypeVal (p := fun s => s ∈ Set.Icc tA tZ))
     simpa only [Function.comp_def, Set.projIcc_val] using h1
   have hFm' : ∀ r, Measurable fun s : Set.Icc tA tZ =>
       coarseModeCoeff n (fun v => Fc v s) r := fun r => by
-    have h1 := (hFm r).comp (measurable_subtype_coe (p := fun s => s ∈ Set.Icc tA tZ))
+    have h1 := (hFm r).comp (measurable_subtypeVal (p := fun s => s ∈ Set.Icc tA tZ))
     simpa only [Function.comp_def, Set.projIcc_val] using h1
   have hχ : ∀ k : ℤ, ContDiff ℝ (⊤ : ℕ∞) fun p : ℝ × Vec 2 =>
       ocChart α q Λ m φs hφs (ocPulseChartIndex α q Λ m k) p.1 p.2 := fun k =>
@@ -724,9 +724,9 @@ theorem approxForce_tested_measurable
     -- the coarse defect data
     {b : ℝ → Vec 2 → Vec 2} {Dl : ℕ}
     {AD : ∀ d : Finset.Icc 2 Dl, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 Dl), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} (n : ℕ) {K kc r₀ : ℕ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {Fc : ∀ v, ℝ → TorusHk kc (PiLp 2 (fun _ : Fin 2 => h v))} (aRep : ℝ → Vec 2 → ∀ i, h i)
@@ -778,11 +778,11 @@ theorem approxForce_tested_measurable
   have hℓ : ocEll q Λ m ν ≠ 0 := ocEll_ne_zero_of hν he
   have hc0 : 0 < ocEll q Λ m ν ^ 2 := lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 hℓ).symm
   have hcm' : ∀ r, Measurable fun s : Set.Icc tA tZ => coarseCoeff n W r s := fun r => by
-    have h1 := (hcm r).comp (measurable_subtype_coe (p := fun s => s ∈ Set.Icc tA tZ))
+    have h1 := (hcm r).comp (measurable_subtypeVal (p := fun s => s ∈ Set.Icc tA tZ))
     simpa only [Function.comp_def, Set.projIcc_val] using h1
   have hFm' : ∀ r, Measurable fun s : Set.Icc tA tZ =>
       coarseModeCoeff n (fun v => Fc v s) r := fun r => by
-    have h1 := (hFm r).comp (measurable_subtype_coe (p := fun s => s ∈ Set.Icc tA tZ))
+    have h1 := (hFm r).comp (measurable_subtypeVal (p := fun s => s ∈ Set.Icc tA tZ))
     simpa only [Function.comp_def, Set.projIcc_val] using h1
   have hχ : ∀ k : ℤ, ContDiff ℝ (⊤ : ℕ∞) fun p : ℝ × Vec 2 =>
       ocChart α q Λ m φs hφs (ocPulseChartIndex α q Λ m k) p.1 p.2 := fun k =>
@@ -893,9 +893,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}

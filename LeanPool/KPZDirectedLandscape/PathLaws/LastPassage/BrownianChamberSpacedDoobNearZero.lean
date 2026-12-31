@@ -26,14 +26,14 @@ theorem brownianChamberCompactScale_norm_le {n : ℕ} (a : ℝ≥0) (ha : 0 < a)
     (T : ℝ≥0) (X : Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) :
     ‖brownianChamberCompactScale a ha T X‖ ≤ (a : ℝ) * ‖X‖ := by
   -- Bound each output evaluation by the input supremum at its rescaled time.
-  apply (pi_norm_le_iff_of_nonneg (mul_nonneg a.2 (norm_nonneg X))).2
+  apply (pi_norm_le_iff_of_nonneg (mul_nonneg a.val_nonneg (norm_nonneg X))).2
   intro i
-  apply (ContinuousMap.norm_le _ (mul_nonneg a.2 (norm_nonneg X))).2
+  apply (ContinuousMap.norm_le _ (mul_nonneg a.val_nonneg (norm_nonneg X))).2
   intro u
   rw [brownianChamberCompactScale_apply, norm_mul, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ)
     ≤ a from a.coe_nonneg)]
   exact mul_le_mul_of_nonneg_left
-    ((ContinuousMap.norm_coe_le_norm _ _).trans (norm_le_pi_norm X i)) a.2
+    ((ContinuousMap.norm_coe_le_norm _ _).trans (norm_le_pi_norm X i)) a.val_nonneg
 
 /-- The compact Doob supremum moment scales at most linearly with the spatial
 scale, by `brownianChamberDoobPathLaw_map_scale`. -/
@@ -115,14 +115,14 @@ theorem brownianChamberPath_norm_le_prefix_add_suffix {n : ℕ} (s q : ℝ≥0)
   apply (ContinuousMap.norm_le _ (add_nonneg (norm_nonneg _) (norm_nonneg _))).2
   intro t
   by_cases ht : (t : ℝ) ≤ s
-  · let u : Set.Icc (0 : ℝ) s := ⟨t, t.2.1, ht⟩
+  · let u : Set.Icc (0 : ℝ) s := ⟨t, t.property.1, ht⟩
     have h := (ContinuousMap.norm_coe_le_norm (brownianChamberPathRestrict s q X i) u).trans
       (norm_le_pi_norm (brownianChamberPathRestrict s q X) i)
     change ‖X i t‖ ≤ ‖brownianChamberPathRestrict s q X‖ at h
     exact h.trans (le_add_of_nonneg_right (norm_nonneg _))
   · have hs : (s : ℝ) ≤ t := le_of_not_ge ht
     let u : Set.Icc (0 : ℝ) q := ⟨(t : ℝ) - s, sub_nonneg.mpr hs, by
-      have h := t.2.2
+      have h := t.property.2
       simp only [NNReal.coe_add] at h
       linarith⟩
     have h := (ContinuousMap.norm_coe_le_norm (brownianChamberPathSuffix s q X i) u).trans
@@ -176,7 +176,7 @@ private theorem cast_eval {n : ℕ} {t u : ℝ≥0} (h : t = u)
     (X : Fin n → C(Set.Icc (0 : ℝ) t, ℝ)) (i : Fin n)
     (v : Set.Icc (0 : ℝ) u) :
     (cast (congrArg (fun T : ℝ≥0 => Fin n → C(Set.Icc (0 : ℝ) T, ℝ)) h) X) i v =
-      X i ⟨v, by rw [h]; exact v.2⟩ := by
+      X i ⟨v, by rw [h]; exact v.property⟩ := by
   -- Equal endpoints give identical evaluation maps.
   cases h
   rfl
@@ -199,8 +199,8 @@ theorem brownianChamberCompactScale_suffix_norm_le {n : ℕ} (a : ℝ≥0) (ha :
   -- Divide the shifted output time by the positive squared scale.
   have hp : (0 : ℝ) < (a : ℝ)^2 := pow_pos (by exact_mod_cast ha) _
   let v : Set.Icc (0 : ℝ) q := ⟨(u : ℝ) / (a : ℝ)^2,
-    div_nonneg u.2.1 hp.le, (div_le_iff₀ hp).2 (by
-      have hu := u.2.2
+    div_nonneg u.property.1 hp.le, (div_le_iff₀ hp).2 (by
+      have hu := u.property.2
       simpa only [NNReal.coe_mul, NNReal.coe_pow, mul_comm] using hu)⟩
   have he : (↑(a ^ 2 * s) + (u : ℝ)) / (a : ℝ)^2 = (s : ℝ) + (v : ℝ) := by
     simp only [NNReal.coe_mul, NNReal.coe_pow]
@@ -209,9 +209,9 @@ theorem brownianChamberCompactScale_suffix_norm_le {n : ℕ} (a : ℝ≥0) (ha :
   -- The rescaled time is the shifted input time, including both endpoints.
   have hv : (X i) ⟨(↑(a ^ 2 * s) + (u : ℝ)) / (a : ℝ)^2, by
       constructor
-      · exact div_nonneg (add_nonneg (NNReal.coe_nonneg _) u.2.1) hp.le
+      · exact div_nonneg (add_nonneg (NNReal.coe_nonneg _) u.property.1) hp.le
       · apply (div_le_iff₀ hp).2
-        have hu := u.2.2
+        have hu := u.property.2
         simp only [NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_add] at *
         nlinarith⟩ = brownianChamberPathSuffix s q X i v := by
     simp only [brownianChamberPathSuffix, ContinuousMap.comp_apply]

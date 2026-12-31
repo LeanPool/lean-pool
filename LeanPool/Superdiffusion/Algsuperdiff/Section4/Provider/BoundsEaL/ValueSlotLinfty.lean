@@ -238,7 +238,7 @@ theorem isBigOWith_gammaSigma_valueSlotLinfty (M : ABKModel d) {m : ℤ}
       (fun omega : Cutoff.CutoffSample d =>
         Cutoff.localCubeControl R.scale
           (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-            (shellIncrement omega.1 (R.scale - 2) m)))
+            (shellIncrement omega.val (R.scale - 2) m)))
       (valueLinftyConst d *
         (1 + min (Real.sqrt M.gamma⁻¹) (Real.sqrt ((m : ℝ) - (R.scale : ℝ)))) *
         (3 : ℝ) ^ (M.gamma * (m : ℝ))) := by
@@ -252,7 +252,7 @@ theorem isBigOWith_gammaSigma_valueSlotLinfty (M : ABKModel d) {m : ℤ}
   have hcut := isBigOWith_cutoffSampleLaw_comp_val (M := M) hbase
   refine (hcut.of_le fun omega : Cutoff.CutoffSample d =>
     localCubeControl_translate_shellIncrement_le
-      (Support.triadicLatticePoint R.scale R.index) omega.1 R.scale
+      (Support.triadicLatticePoint R.scale R.index) omega.val R.scale
       (R.scale - 2) m).mono_scale ?_
   -- the amplitude arithmetic: a `d`-only log factor and the endpoint-safe minimum
   have hlogpos : (0 : ℝ) ≤

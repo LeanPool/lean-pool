@@ -89,7 +89,7 @@ theorem positiveMatrixOperator_finite_form (K : Matrix ι ι ℂ) [Fact K.PosSem
     | single j b =>
       have hcoord : positiveMatrixOperator K hdiag (coordinateHilbertBasis ι j) i = K i j := by
         simpa only [coordinateHilbertBasis_inner] using positiveMatrixOperator_matrix K hdiag i j
-      simp [Finsupp.linearCombination_single, map_smul,
+      simp [Finsupp.linearCombination_single, map_smul, inner_smul_left, inner_smul_right,
         hcoord, mul_comm, mul_left_comm]
 
 /-- A positive matrix with finite diagonal sum has a unique actual positive

@@ -66,8 +66,8 @@ private theorem partialsCLM_apply (a b v : ℂ) : partialsCLM a b v = v.re • a
 
 private theorem continuous_partialsCLM :
     Continuous fun q : ℂ × ℂ => partialsCLM q.1 q.2 :=
-  ((ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.reCLM).continuous.comp continuous_fst).add
-    ((ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.imCLM).continuous.comp continuous_snd)
+  ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.reCLM).continuous.comp continuous_fst).add
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.imCLM).continuous.comp continuous_snd)
 
 private theorem norm_partialsCLM_le (a b : ℂ) : ‖partialsCLM a b‖ ≤ ‖a‖ + ‖b‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_

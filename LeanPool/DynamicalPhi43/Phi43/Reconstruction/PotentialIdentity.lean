@@ -77,7 +77,7 @@ theorem phi43_potential_identity (N : ℕ) (κ : Kappa) (noise : CanonicalNoise)
     exact this
   have hP := duhamel_principle hâ hg hag ht.le
   have hpt := congrArg (fun F : C(Torus3, ℝ) => F (torusProj x)) hP
-  simp only [ContinuousMap.add_apply] at hpt
+  simp only [add_apply] at hpt
   -- evaluate the terms
   have e1 : forcePath hâ t (torusProj x) = phi43PsiAt N κ noise C ((t, x) + LiftBounds.restartPoint
     s) := by
@@ -86,7 +86,7 @@ theorem phi43_potential_identity (N : ℕ) (κ : Kappa) (noise : CanonicalNoise)
   have e2 : forcePath hâ 0 = us - ws := by
     ext xb
     obtain ⟨y, rfl⟩ := torusProj_surjective xb
-    rw [forcePath_apply, ContinuousMap.sub_apply, hws y, phi43PsiAt_eq]
+    rw [forcePath_apply, sub_apply, hws y, phi43PsiAt_eq]
     simp only [potShift, zero_add]
     ring
   have e3 : duhamel (forcePath hg) t = duhamel (forcePath hζs) t - duhamel (forcePath hζr) t := by
@@ -103,7 +103,7 @@ theorem phi43_potential_identity (N : ℕ) (κ : Kappa) (noise : CanonicalNoise)
     simp
   have e5 : duhamelField hζr (t, x) = duhamel (forcePath hζr) t (torusProj x) :=
     duhamelField_of_pos hζr ht
-  rw [e1, e2, e3, ContinuousMap.sub_apply] at hpt
+  rw [e1, e2, e3, sub_apply] at hpt
   rw [e5, ← e4]
   linarith
 

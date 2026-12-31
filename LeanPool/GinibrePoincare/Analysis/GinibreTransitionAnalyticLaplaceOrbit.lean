@@ -111,7 +111,7 @@ theorem actualContractionLaplace_orbit_formula {E : Type*}
           ∫ s in (0 : ℝ)..(t : ℝ), (c*Real.exp (-c*s)) • A s.toNNReal u) := by
   let F := fun s : ℝ => (c*Real.exp (-c*s)) • A s.toNNReal u
   have hi : IntegrableOn F (Ioi 0) := actualContractionLaplace_integrable A hcont hbound c hc u
-  have hit : IntegrableOn F (Ioi (t : ℝ)) := hi.mono_set (Ioi_subset_Ioi t.property)
+  have hit : IntegrableOn F (Ioi (t : ℝ)) := hi.mono_set (Ioi_subset_Ioi t.val_nonneg)
   have hsplit := intervalIntegral.integral_interval_add_Ioi hi hit
   have htail : (∫ s in Ioi (t : ℝ), F s)=
       (∫ s in Ioi (0 : ℝ), F s)-(∫ s in (0 : ℝ)..(t : ℝ), F s) := by
@@ -128,7 +128,7 @@ theorem actualContractionLaplace_orbit_formula {E : Type*}
     have hs0 : 0 ≤ s := hs.le
     have hn : (s+(t : ℝ)).toNNReal=t+s.toNNReal := by
       apply NNReal.eq
-      simp only [NNReal.coe_add, Real.coe_toNNReal (s+(t : ℝ)) (add_nonneg hs0 t.property),
+      simp only [NNReal.coe_add, Real.coe_toNNReal (s+(t : ℝ)) (add_nonneg hs0 t.val_nonneg),
           Real.coe_toNNReal s hs0]
       ring
     dsimp only [F]

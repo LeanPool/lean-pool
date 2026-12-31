@@ -30,10 +30,10 @@ theorem wordFusedSpatialSummand_tsum_normalization {h N : ℕ} (hN : 0 < N)
     (4 / (N : ℝ)) ^ (2 * (h - 1)) *
       (∑' z, wordFusedSpatialSummand N β α w n s r x Ψ χ z) =
       (N : ℝ)^2 * ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
-        χ ((latticeRepresentative N (u α.1.1), fun i : Spectator α => latticeRepresentative N
-          (u i.1)),
-          (latticeRepresentative N (v α.1.1), fun i : Spectator α => latticeRepresentative N
-            (v i.1))) *
+        χ ((latticeRepresentative N (u α.val.1), fun i : Spectator α => latticeRepresentative N
+          (u i.val)),
+          (latticeRepresentative N (v α.val.1), fun i : Spectator α => latticeRepresentative N
+            (v i.val))) *
           (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
             wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ) := by
   classical
@@ -53,12 +53,12 @@ theorem wordFusedSpatialSummand_tsum_normalization {h N : ℕ} (hN : 0 < N)
     ring
   have hsum : Summable G :=
     summable_of_hasFiniteSupport (finite_support_wordFusedSpatialSummand N β α w n s r x Ψ χ)
-  have hleft (u v : LatticeConfiguration h) (hu : u α.1.1 ≠ u α.1.2) : Q u v = 0 := by
+  have hleft (u v : LatticeConfiguration h) (hu : u α.val.1 ≠ u α.val.2) : Q u v = 0 := by
     have hz : collisionWordUndampedPairRunFactor β α r u v = 0 := by
       simp [collisionWordUndampedPairRunFactor, hu]
     dsimp only [Q]
     rw [hz, mul_zero, zero_mul, mul_zero]
-  have hright (u v : LatticeConfiguration h) (hv : v α.1.1 ≠ v α.1.2) : Q u v = 0 := by
+  have hright (u v : LatticeConfiguration h) (hv : v α.val.1 ≠ v α.val.2) : Q u v = 0 := by
     have hz : collisionWordUndampedPairRunFactor β α r u v = 0 := by
       simp [collisionWordUndampedPairRunFactor, hv]
     dsimp only [Q]
@@ -99,10 +99,10 @@ theorem integrable_integral_wordFirstLetter_shifted_eq_lattice {h N : ℕ} (hN :
       wordFusedSpatialSummand N β α w n s r x Ψ χ
         (wordFusedPairSiteSample N (n - s) (n - s - r) α p + (a, a))) =
       (N : ℝ)^2 * ∑' u : LatticeConfiguration h, ∑' v : LatticeConfiguration h,
-        χ ((latticeRepresentative N (u α.1.1), fun i : Spectator α => latticeRepresentative N
-          (u i.1)),
-          (latticeRepresentative N (v α.1.1), fun i : Spectator α => latticeRepresentative N
-            (v i.1))) *
+        χ ((latticeRepresentative N (u α.val.1), fun i : Spectator α => latticeRepresentative N
+          (u i.val)),
+          (latticeRepresentative N (v α.val.1), fun i : Spectator α => latticeRepresentative N
+            (v i.val))) *
           (((∏ i, srwKernel s (u i - x i)) * collisionWordUndampedPairRunFactor β α r u v) *
             wordTerminalTest N (sigmaSq β) w (n - s - r) v Ψ) := by
   have hi := integrable_integral_wordFusedSpatialSummand_shifted hN β α w n s r hfit x Ψ χ

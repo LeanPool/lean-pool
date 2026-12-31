@@ -173,14 +173,14 @@ theorem lps_energy_eq_intervalIntegral {c d : ℝ} (hcd : c < d)
     with hν
   have hDij (i j : Fin 3) :
       MemLp (fun y : Vec3 × ℝ => Dv (parabolicHomeomorph.symm y) i j) 2 ν :=
-    (memLp_pi_iff.1 ((memLp_pi_iff.1 (lps_memLp_slab_to_prod hDv)) i)) j
+    (memLp_pi_iff.1 ((memLp_pi_iff.1 (lps_memLp_slab_to_prod_of_memLp hDv)) i)) j
   have hY : Integrable (fun y : Vec3 × ℝ =>
       ∑ i, ∑ j, (Dv (parabolicHomeomorph.symm y) i j) ^ 2) ν :=
     integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (hDij i j).integrable_sq
   have hZ : Integrable (fun y : Vec3 × ℝ =>
       ∑ i, ∑ j, H (parabolicHomeomorph.symm y) i j * Dv (parabolicHomeomorph.symm y) i j) ν :=
     integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ =>
-      (lps_memLp_slab_to_prod (hH i j)).integrable_mul (hDij i j)
+      (lps_memLp_slab_to_prod_of_memLp (hH i j)).integrable_mul (hDij i j)
   have hgInt : IntegrableOn g (Ioo c d) := by
     have hYt : IntegrableOn (fun t => ∫ x : Vec3, ∑ i, ∑ j, (Dv (x, t) i j) ^ 2) (Ioo c d) :=
       hY.integral_prod_right

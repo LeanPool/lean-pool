@@ -73,11 +73,11 @@ lemma pos_slabTime_sub_le_blockGain (X : Setting m) {b : ℝ} (hb : X.IsUpperBou
     refine ⟨A, ?_⟩
     rintro _ ⟨⟨u, v⟩, rfl⟩
     have ho := le_slabProfile X hb (Profiles.gridPair s W i j k) hs hW hW old
-      (Profiles.gridCube_subset_first s W hW i j k u.2)
-      (Profiles.gridCube_subset_second s W hW i j k v.2)
+      (Profiles.gridCube_subset_first s W hW i j k u.property)
+      (Profiles.gridCube_subset_second s W hW i j k v.property)
     have hn := le_slabProfile X hb (Profiles.gridPair s W i j k) hs hW hW new
-      (Profiles.gridCube_subset_first s W hW i j k u.2)
-      (Profiles.gridCube_subset_second s W hW i j k v.2)
+      (Profiles.gridCube_subset_first s W hW i j k u.property)
+      (Profiles.gridCube_subset_second s W hW i j k v.property)
     rw [Profiles.slabTime_gridPair] at ho hn
     apply max_le _ (add_nonneg (slabProfile_nonneg X b _ _) (slabProfile_nonneg X b _ _))
     linarith only [(abs_le.mp ho).1, (abs_le.mp hn).2]

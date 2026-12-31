@@ -87,7 +87,7 @@ theorem volume_resonantSlabs_le (ha : 0 < a) {tau : ℝ} (htau : (a : ℝ) < tau
   have hw : ∀ k : {k : Fin a → ℤ // k ≠ 0}, 0 < latticeWeight tau k.val := fun k => by
     unfold latticeWeight
     refine Real.rpow_pos_of_pos ?_ _
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp k.2
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp k.property
     exact Finset.sum_pos' (fun _ _ => abs_nonneg _)
       ⟨i, Finset.mem_univ i, abs_pos.2 (by exact_mod_cast hi)⟩
   have hc : 0 ≤ 2 * gamma * (2 * R) ^ (a - 1) := by positivity
@@ -97,7 +97,7 @@ theorem volume_resonantSlabs_le (ha : 0 < a) {tau : ℝ} (htau : (a : ℝ) < tau
   have hslab : ∀ k, volume (Sl k) ≤
       ENNReal.ofReal (2 * gamma * (2 * R) ^ (a - 1) * latticeWeight tau k.val) := by
     intro k
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp k.2
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp k.property
     have hne : (fun i => ((k.val i : ℤ) : ℝ)) ≠ 0 := by
       intro h
       have := congrFun h i

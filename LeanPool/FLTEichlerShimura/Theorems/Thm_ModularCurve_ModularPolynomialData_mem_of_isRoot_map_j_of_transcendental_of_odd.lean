@@ -155,8 +155,8 @@ theorem solution
   have : Finite B := Nat.finite_of_card_ne_zero (hBcard ▸ hψpos.ne')
   have : Fintype B := Fintype.ofFinite _
   have hgen : ∀ H : B, ∃ g : W.toAffine.Point,
-      AddSubgroup.zmultiples g = H.1 ∧ addOrderOf g = 2 * n + 1 :=
-    fun H => exists_generator_of_isAddCyclic H.1 H.2.1 H.2.2
+      AddSubgroup.zmultiples g = H.val ∧ addOrderOf g = 2 * n + 1 :=
+    fun H => exists_generator_of_isAddCyclic H.val H.property.1 H.property.2
   choose gen hgenH hgenord using hgen
   have hΔgen : ∀ H : B, (W.veluQuotient (W.oddOrderSummingSet (gen H) n)).Δ ≠ 0 := fun H =>
     WeierstrassCurve.veluQuotient_oddOrderSummingSet_discriminant_ne_zero h2 W n (gen H) (hgenord H)

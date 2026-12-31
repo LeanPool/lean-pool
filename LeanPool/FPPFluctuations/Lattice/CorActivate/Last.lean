@@ -38,7 +38,7 @@ theorem corActivate_min_arrival_of_no_pair {μ : PtNorm 1} {k N : ℤ} (hk : |k|
     (hω : corFineUpper μ k N x r u ω)
     (hξ : corFineLower μ k N x r s h (corInternalEdges B) ξ)
     (hsep : ∀ a ∈ B, ∀ b ∈ B, ∀ v ∈ B, ∀ w : Vertex 1, corRadius k (w - x) = r →
-      μ.1 (point (b - a)) < μ.1 (point (w - v)) - h)
+      μ.val (point (b - a)) < μ.val (point (w - v)) - h)
     (hno : ξ ∉ corCheapPair μ (corFillEdges k N x r) B (saving - margin))
     {S T : Finset ℤ} {G H f : ℤ → ℝ} {c : ℝ}
     (hopt : ∀ a : Bool, ∀ i j : ℤ, (if a then i ∈ S else i ∈ T) →
@@ -61,12 +61,12 @@ theorem corActivate_min_arrival_of_no_pair {μ : PtNorm 1} {k N : ℤ} (hk : |k|
       (hv : corRouteThroughStrict k N S T G H f c ξ v a
         ((optimum - saving + allowance : ℝ) : EReal))
       (hvLate : (cutoff : EReal) < corArrivalMin k N (↑S) (↑T) G H c ξ v) :
-      ∃ (s t : B) (γ : (latticeGraph 1).Walk s.1 t.1),
+      ∃ (s t : B) (γ : (latticeGraph 1).Walk s.val t.val),
         γ.IsPath ∧ corWalkIn (corFillEdges k N x r) γ ∧
         (∀ e ∈ γ.edges, ∀ z ∈ e,
           if a then corArrival k N (↑S) G 0 ξ z < corArrival k N (↑T) H c ξ z
           else corArrival k N (↑T) H c ξ z < corArrival k N (↑S) G 0 ξ z) ∧
-        (walkCost ξ γ : ℝ) ≤ μ.1 (point (t.1 - s.1)) - (saving - margin) := by
+        (walkCost ξ γ : ℝ) ≤ μ.val (point (t.val - s.val)) - (saving - margin) := by
     obtain ⟨i, j, α, δ, hα, hδ, hi, hlabel, hpref, hbudget⟩ := hv
     let offer := if a then G i else H i + c
     change ((offer + (walkCost ξ α : ℝ) : ℝ) : EReal) = _ at hpref

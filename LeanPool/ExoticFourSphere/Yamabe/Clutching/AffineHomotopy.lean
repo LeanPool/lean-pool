@@ -98,13 +98,13 @@ private theorem linear {A : ℍ →L[ℝ] ℍ} (ha : A.det ≠ 0) :
       change A x = A (R (R x))
       rw [R_apply, R_apply, star_neg, star_star, neg_neg]
     rw [eq]
-    exact pow_R.post_pos (R.continuous.comp continuous_subtype_val)
+    exact pow_R.post_pos (R.continuous.comp continuous_subtypeVal)
       (fun x => nz_map (by rw [det_R]; norm_num) (nz_S x)) h'
   · have : HomotopicToPower (fun x => x) := by
       refine ⟨1, ?_⟩
       rw [zpow_one]
       exact RadiallyHomotopic.refl (ContinuousMap.id S)
-    exact this.post_pos continuous_subtype_val nz_S h
+    exact this.post_pos continuous_subtypeVal nz_S h
 
 public theorem affine {A : ℍ →L[ℝ] ℍ} (ha : Function.Injective A)
     {p : ℍ} (hp : ‖p‖ < 1) : HomotopicToPower (fun x => A (x - p)) := by
@@ -121,8 +121,8 @@ public theorem affine {A : ℍ →L[ℝ] ℍ} (ha : Function.Injective A)
   change (x : ℍ) ≠ (1 - (t : ℝ)) • p
   intro he
   have hx := norm_S x
-  rw [he, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.2.2)] at hx
-  nlinarith [norm_nonneg p, t.2.1]
+  rw [he, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr t.property.2)] at hx
+  nlinarith [norm_nonneg p, t.property.1]
 
 end HomotopicToPower
 end Yamabe.Clutching.Hopf

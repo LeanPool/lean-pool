@@ -252,7 +252,7 @@ theorem adaptedMonomialBasis_bracket [DecidableEq σ] (u v z : AdaptedBasisIndex
   rw [F.adaptedMonomialBasis_coe, F.adaptedMonomialBasis_coe, lie_monomial, coefficients_monomial]
   by_cases h : u.val.1 + v.val.1 = z.val.1
   · simp only [h, Finsupp.single_eq_same, ite_true]
-  · simp only [Finsupp.single_eq_of_ne (Ne.symm h), map_zero, Finsupp.zero_apply, h, ite_false]
+  · simp only [Finsupp.single_eq_of_ne (Ne.symm h), map_zero, zero_apply, h, ite_false]
 
 theorem adaptedMonomialBasis_bracket_height {H : ℕ} (hH : 1 ≤ H)
     (hb : ∀ i j k, RationalHeightLE (b.repr ⁅b i, b j⁆ k) H) :
@@ -487,7 +487,7 @@ theorem rankCoefficientOrbitHom_eq_one_iff (hs : 1 ≤ s) (w : σ → ℕ) (α :
       coefficients g.log α ∈ F.layer (Finsupp.weight w α) 2 := by
   have h := F.rankCoefficientOrbitHom_eq_iff hs w α g 1
   simpa only [map_one, show (1 : F.associatedDegree.PolynomialOrbit w).log = 0 from rfl,
-    map_zero, Finsupp.zero_apply, sub_zero] using h
+    map_zero, zero_apply, sub_zero] using h
 
 theorem polynomialOrbit_mul_coefficient_sub_mem_rank_two
     (hs : 1 ≤ s) (w : σ → ℕ) (α : σ →₀ ℕ)

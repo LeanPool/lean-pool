@@ -105,11 +105,11 @@ private theorem priceTrial_measure_iInter {F : Measure ℝ≥0} [IsProbabilityMe
   apply (corFill_iIndepFun_restrict F P hP S hS).meas_iInter
   intro i
   let E := priceTrial μ t L (cut i) (cut ((i : ℕ) + 1)) (z i) (z ((i : ℕ) + 1)) V A
-  change MeasurableSet[MeasurableSpace.comap (fun (ω : Config 1) (e : S i) => ω e.1) _] E
+  change MeasurableSet[MeasurableSpace.comap (fun (ω : Config 1) (e : S i) => ω e.val) _] E
   refine ⟨priceExtend (S i) ⁻¹' E, (priceTrial_measurable ..).preimage (priceExtend_measurable _),
     ?_⟩
   ext ω
-  change priceExtend (S i) (fun d => ω d.1) ∈ E ↔ ω ∈ E
+  change priceExtend (S i) (fun d => ω d.val) ∈ E ↔ ω ∈ E
   apply priceTrial_congr
   intro e he
   classical
@@ -160,7 +160,7 @@ private theorem priceTrial_exp_bound {ε M H : ℝ} {J : ℕ} (hε : 0 < ε) (h�
   calc
     _ ≤ ENNReal.ofReal (Real.exp ((J : ℝ) * Real.log ε)) :=
       ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by linarith only [hm]))
-    _ = _ := by rw [Real.exp_nat_mul, Real.exp_log hε, ENNReal.ofReal_pow hε.le]
+    _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log hε, ENNReal.ofReal_pow hε.le]
 
 private theorem priceTrial_saving (μ : PtNorm 1) (t : ℝ) {s l c H : ℝ} {J : ℕ}
     (hl : 0 < l) (hJ : 1 ≤ J) (hs : s = (4 * J) * l)

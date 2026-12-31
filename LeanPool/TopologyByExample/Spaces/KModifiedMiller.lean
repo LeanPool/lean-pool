@@ -175,7 +175,7 @@ theorem totallyPathDisconnectedSpace_of_continuous_to_miller (hCH : continuum.{0
               (by simpa using t.property.2)⟩)
         continuous_toFun := by
           refine hπ.comp (γ.continuous.comp ?_)
-          exact (continuous_subtype_val.mul continuous_const).subtype_mk _
+          exact (continuous_subtypeVal.mul continuous_const).subtype_mk _
         source' := by simp [γ.source]
         target' := by simp
       }⟩
@@ -732,7 +732,7 @@ def complBaseHomeomorph (hCH : continuum.{0} = aleph 1) :
   invFun y := ⟨⟨y.val⟩, fun h ↦ y.property (congrArg Space.toMiller h)⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := ((continuous_toMiller hCH).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_toMiller hCH).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     refine continuous_induced_rng.mpr (continuous_def.mpr fun U hU ↦ ?_)
     obtain ⟨V, W, hV, hW, hUeq⟩ := isOpen_iff.mp hU
@@ -749,7 +749,7 @@ def complBaseHomeomorph (hCH : continuum.{0} = aleph 1) :
     change IsOpen ((fun y : {y : MillerBiconnectedSet // y ≠ millerOffSeedPoint hCH} ↦
       (⟨y.val⟩ : Space hCH)) ⁻¹' U)
     rw [hsub]
-    exact (hV.union (hW.sdiff hKcl)).preimage continuous_subtype_val
+    exact (hV.union (hW.sdiff hKcl)).preimage continuous_subtypeVal
 
 /-- `KModifiedMiller.Space hCH` is countably metacompact: removing the single point
 `⟨millerOffSeedPoint hCH⟩` leaves an open metrizable subspace. -/

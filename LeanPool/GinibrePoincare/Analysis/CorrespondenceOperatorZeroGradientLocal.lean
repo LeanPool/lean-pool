@@ -110,7 +110,7 @@ theorem correspondenceOperator_zero_gradient_local_constant {n : ℕ} (hn : 0 < 
     dsimp [φ]
     have hm : (m : ℝ)+1≠0 := by positivity
     field_simp
-   ; linarith
+    linarith
   have hconv : ∀ᵐ y ∂(volume : Measure (Configuration n)),
       Tendsto (fun m => V m y) atTop (𝓝 (v y)) := by
     have hh := ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable hradlim hratio hv

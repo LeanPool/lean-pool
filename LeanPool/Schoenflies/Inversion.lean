@@ -171,9 +171,9 @@ theorem isOpen_invert_image {S : Set Plane} (hS : IsOpen S) (ha : a ∉ S) :
 @[simps! -isSimp apply]
 noncomputable def invertHomeo (a : Plane) : ({a}ᶜ : Set Plane) ≃ₜ ({a}ᶜ : Set Plane) where
   toFun z := ⟨invert a z, fun h =>
-    z.2 (mem_singleton_iff.2 (invert_eq_center_iff.1 (mem_singleton_iff.1 h)))⟩
+    z.property (mem_singleton_iff.2 (invert_eq_center_iff.1 (mem_singleton_iff.1 h)))⟩
   invFun z := ⟨invert a z, fun h =>
-    z.2 (mem_singleton_iff.2 (invert_eq_center_iff.1 (mem_singleton_iff.1 h)))⟩
+    z.property (mem_singleton_iff.2 (invert_eq_center_iff.1 (mem_singleton_iff.1 h)))⟩
   left_inv z := Subtype.ext (invert_invert a z)
   right_inv z := Subtype.ext (invert_invert a z)
   continuous_toFun := ((continuousOn_invert a).domRestrict).subtype_mk _

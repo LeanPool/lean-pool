@@ -94,7 +94,7 @@ theorem tendsto_measure_not_isTypicalBox (G : Measure ℝ≥0) [IsProbabilityMea
     ∃ γ : (latticeGraph 1).Walk u w,
       (walkCost ω γ : ℝ) ≤ ((minWeight G : ℝ) + δ) * (l1Dist u w : ℝ)}
   let E : Set (Config 1) := {ω | ∃ u ∈ patBox N r₃ s, ∃ w ∈ patBox N r₃ s,
-    (N : ℝ) < |(passageTime ω u w : ℝ) - μ.1 (point w - point u)|}
+    (N : ℝ) < |(passageTime ω u w : ℝ) - μ.val (point w - point u)|}
   let W : Set (Config 1) := {ω | ∃ u ∈ patBox N r₃ s,
     ∃ (w : Vertex 1) (γ : (latticeGraph 1).Walk u w), γ.IsPath ∧ l ≤ γ.length ∧
       (walkCost ω γ : ℝ) ≤ a * γ.length}
@@ -117,7 +117,7 @@ theorem tendsto_measure_not_isTypicalBox (G : Measure ℝ≥0) [IsProbabilityMea
     refine ⟨fun u hu w hw hd γ _ => le_of_not_ge (fun h => hHω ⟨u, hu, w, hw, hd, γ, h⟩), ?_⟩
     intro u hu w hw
     have harr := abs_le.mp (le_of_not_gt (fun h => hEω ⟨u, hu, w, hw, h⟩))
-    have hμ₀ : 0 ≤ μ.1 (point w - point u) := apply_nonneg _ _
+    have hμ₀ : 0 ≤ μ.val (point w - point u) := apply_nonneg _ _
     have hεμ := mul_nonneg hε.le hμ₀
     refine ⟨?_, ?_⟩
     · intro γ _
@@ -125,14 +125,14 @@ theorem tendsto_measure_not_isTypicalBox (G : Measure ℝ≥0) [IsProbabilityMea
         exact_mod_cast passageTime_le_walkCost ω γ
       linarith only [harr.1, hεμ, hcost]
     · obtain ⟨γ, hp, hcost⟩ := hgeo u w
-      have hupper : (walkCost ω γ : ℝ) ≤ μ.1 (point w - point u) + N := by
+      have hupper : (walkCost ω γ : ℝ) ≤ μ.val (point w - point u) + N := by
         rw [hcost]
         linarith only [harr.2]
       have htime : (walkCost ω γ : ℝ) ≤ a * l := by
         have hdist := pattern_norm_sub_le_of_mem_patBox hu hw
         have hμ := hnorm P hP μ hμ u w
         calc
-          _ ≤ μ.1 (point w - point u) + N := hupper
+          _ ≤ μ.val (point w - point u) + N := hupper
           _ ≤ B * (2 * (r₃ : ℝ) * N) + N :=
             add_le_add (hμ.trans (mul_le_mul_of_nonneg_left hdist hB.le)) le_rfl
           _ ≤ (2 * B + 1) * ((r₃ : ℝ) * N) := by

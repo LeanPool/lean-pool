@@ -90,8 +90,7 @@ private theorem memLp_volume_of_memLp_restrict_of_support_q
     (hmeas : AEStronglyMeasurable h volume) (hsupp : Function.support h ⊆ s)
     (hh : MemLp h (ENNReal.ofReal q) (volume.restrict s)) :
     MemLp h (ENNReal.ofReal q) volume := by
-  rw [memLp_iff] at hh ⊢
-  rwa [eLpNorm_restrict_eq_of_support_subset hmeas hsupp] at hh
+  exact CKN.Foundation.Measure.memLp_volume_of_memLp_restrict_of_support hmeas hsupp hh
 
 /-- On a slice on which the force is `L^q` about the ball, the two densities of the force
 potentials of `eq:pk` carry the corresponding data: the first is `L^q` on the whole

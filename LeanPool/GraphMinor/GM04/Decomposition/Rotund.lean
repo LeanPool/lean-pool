@@ -302,6 +302,16 @@ private theorem sdiff_insert_card_eq {ι : Type*} [DecidableEq ι] {D Ffin : Fin
   rw [hsdiff, Finset.card_erase_of_mem hf, hcard]
   rfl
 
+private theorem cross_mem_of_same_toHypergraph (hA1 : Axiom1 R)
+    (T : RootedTree ι) (τ σ : ι → RootedHypergraph α β)
+    (hdec : IsTreeDecomposition (cross τ T.verts T.root) T τ)
+    (hR : cross τ T.verts T.root ∈ R) (hH : ∀ t, (σ t).toHypergraph = (τ t).toHypergraph)
+    (e : ι) (hev : e ∈ T.verts) : cross σ (T.subtreeAt e) e ∈ R := by
+  refine hA1 (cross τ T.verts T.root) hR _ ?_
+  rw [cross_toHypergraph_congr (T.self_mem_subtreeAt hev) (T.self_mem_subtreeAt hev)
+    (fun t _ ↦ hH t)]
+  exact hdec.cross_le (T.subtreeAt_subset_verts e) (T.self_mem_subtreeAt hev)
+
 /-- Graph Minors IV, (4.1). -/
 theorem theorem_4_1_proof {ι : Type*} (hA1 : Axiom1 R) (hA2 : Axiom2 R sim) (hA3 : Axiom3 R sim)
     (T : RootedTree ι) (τ : ι → RootedHypergraph α β)
@@ -431,18 +441,10 @@ theorem theorem_4_1_proof {ι : Type*} (hA1 : Axiom1 R) (hA2 : Axiom2 R sim) (hA
           refine hA1 (cross τ T.verts T.root) hR H ?_
           rw [hH_to]
           exact hdec.cross_le (T.subtreeAt_subset_verts f) (T.self_mem_subtreeAt hfv)
-        have he₀_R : cross τ' (T.subtreeAt e₀) e₀ ∈ R := by
-          refine hA1 (cross τ T.verts T.root) hR _ ?_
-          have he₀v : e₀ ∈ T.verts := T.edges_subset_verts (hF he₀P.1)
-          rw [cross_toHypergraph_congr (T.self_mem_subtreeAt he₀v) (T.self_mem_subtreeAt he₀v)
-            (fun t _ ↦ hH t)]
-          exact hdec.cross_le (T.subtreeAt_subset_verts e₀) (T.self_mem_subtreeAt he₀v)
-        have he_R : cross τ' (T.subtreeAt e) e ∈ R := by
-          refine hA1 (cross τ T.verts T.root) hR _ ?_
-          have hev : e ∈ T.verts := T.edges_subset_verts (hF heP.1)
-          rw [cross_toHypergraph_congr (T.self_mem_subtreeAt hev) (T.self_mem_subtreeAt hev)
-            (fun t _ ↦ hH t)]
-          exact hdec.cross_le (T.subtreeAt_subset_verts e) (T.self_mem_subtreeAt hev)
+        have he₀_R := cross_mem_of_same_toHypergraph hA1 T τ τ' hdec hR hH e₀
+          (T.edges_subset_verts (hF he₀P.1))
+        have he_R := cross_mem_of_same_toHypergraph hA1 T τ τ' hdec hR hH e
+          (T.edges_subset_verts (hF heP.1))
         exact hA2.2 H hH_R _ he₀_R _ he_R hsim_e₀ hsim_e₀_e
       · refine ⟨τ' f, hH f, hrootSet f, fun e heP hef ↦ False.elim (hP_ex ⟨e, heP, hef⟩)⟩
     obtain ⟨H_f, hHf_to, hHf_rootSet, hHf_sim⟩ := h_choice

@@ -305,7 +305,7 @@ theorem scatteredOmegaOneDoubleTop_not_compactSpace :
   let Utop : Set ScatteredOmegaOneDoubleTop :=
     {x | ((ScatteredOmegaOneDoubleTop.proj x : unitInterval) : ℝ) < 1 / 2}
   have hUtop : IsOpen Utop :=
-    (isOpen_Iio.preimage continuous_subtype_val).preimage ScatteredOmegaOneDoubleTop.continuous_proj
+    (isOpen_Iio.preimage continuous_subtypeVal).preimage ScatteredOmegaOneDoubleTop.continuous_proj
   let Uord : OmegaOne → Set ScatteredOmegaOneDoubleTop :=
     fun α ↦ ScatteredOmegaOneDoubleTop.base '' {p | p.level < α}
   have hUord (α : OmegaOne) : IsOpen (Uord α) := by
@@ -450,14 +450,14 @@ theorem knasterDowkerBouquet_paracompactSpace_of_compactSpace {D : Type*} [Topol
       {z | r ≤ dist z.val KnasterDowkerBouquet.kApex ∧
            ε ≤ dist z.val KnasterDowkerBouquet.kBase}
     have hFc : IsClosed F :=
-      (isClosed_le continuous_const (continuous_subtype_val.dist continuous_const)).inter
-        (isClosed_le continuous_const (continuous_subtype_val.dist continuous_const))
+      (isClosed_le continuous_const (continuous_subtypeVal.dist continuous_const)).inter
+        (isClosed_le continuous_const (continuous_subtypeVal.dist continuous_const))
     let G : Set KnasterDowkerBouquet.KInner :=
       {z | r / 2 < dist z.val KnasterDowkerBouquet.kApex ∧
            ε / 2 < dist z.val KnasterDowkerBouquet.kBase}
     have hGo : IsOpen G :=
-      (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)).inter
-        (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const))
+      (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)).inter
+        (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const))
     have hFG : F ⊆ G := fun z hz ↦ ⟨by linarith [hz.1, hr_pos], by linarith [hz.2, hε_pos]⟩
     have hKpara : ParacompactSpace KnasterDowkerBouquet.KInner := inferInstance
     have href (d : D) : ∃ W : Set (Set KnasterDowkerBouquet.KInner),
@@ -640,7 +640,7 @@ private theorem closure_collar_univ_subset {hCH : Cardinal.continuum.{0} = Cardi
         (Subtype.val ⁻¹' Metric.ball z.val (dist z.val p₀ / 2))
     have hBo : IsOpen B :=
       S2MillerRefinements.MillerAttach.isOpenEmbedding_old.isOpenMap _
-        (Metric.isOpen_ball.preimage continuous_subtype_val)
+        (Metric.isOpen_ball.preimage continuous_subtypeVal)
     have hzB : S2MillerRefinements.MillerAttach.old z ∈ B :=
       ⟨z, Metric.mem_ball_self (half_pos hδ), rfl⟩
     let piece (m : ℕ) : Set (S2MillerRefinements.MillerAttach hCH D) :=
@@ -687,7 +687,7 @@ private theorem closure_collar_univ_subset {hCH : Cardinal.continuum.{0} = Cardi
         S2MillerRefinements.MillerAttach.old '' (Subtype.val ⁻¹' V)
       have hOo : IsOpen O :=
         S2MillerRefinements.MillerAttach.isOpenEmbedding_old.isOpenMap _
-          (hVo.preimage continuous_subtype_val)
+          (hVo.preimage continuous_subtypeVal)
       obtain ⟨_, ⟨w, hwV, rfl⟩, ⟨w', hw'p, hweq⟩⟩ :=
         mem_closure_iff.mp hzm O hOo ⟨z, hzV, rfl⟩
       cases hweq

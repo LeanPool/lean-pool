@@ -512,7 +512,7 @@ theorem splitTraceBaseResidueEvaluation_generalResidueBlock
   | add p q hp hq =>
       rw [generalSplitTracePolynomialResidueBlocks_add,
         generalSplitTracePolynomialSyntacticNormalForm_add]
-      simp only [Finsupp.add_apply, map_add, hp, hq]
+      simp only [add_apply, map_add, hp, hq]
 
 /-- Source division for every positive coprime cover once the even Kummer criterion applies. -/
 theorem generalSplitTracePolynomialSyntacticNormalForm_division

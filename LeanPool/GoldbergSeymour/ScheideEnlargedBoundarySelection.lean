@@ -43,7 +43,7 @@ private theorem helper_hDefUnique_410.{u_1, u_2} :
     C.blockVertex (D.gammaIndex a) 1}
   have heBoundary : e ∈ BoundaryEdges G XA :=
     (Finset.mem_filter.mp he).1
-  have heColor : phi e = some a.1 :=
+  have heColor : phi e = some a.val :=
     (Finset.mem_filter.mp he).2
   obtain ⟨x, hxXA, z, hzXA, hexz⟩ := by
     simpa [BoundaryEdges] using heBoundary
@@ -79,7 +79,7 @@ private theorem helper_hDefUnique_410.{u_1, u_2} :
     have hzVT : z ∉ VT := by
       intro hz
       exact hzXA (Finset.mem_union_left _ hz)
-    have heZ : e ∈ BoundaryColorEdges G phi Z a.1 := by
+    have heZ : e ∈ BoundaryColorEdges G phi Z a.val := by
       apply Finset.mem_filter.mpr
       refine ⟨?_, heColor⟩
       simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -180,14 +180,14 @@ private theorem helper_hBaseBone_523.{u_1, u_2} :
   · let a : {delta // delta ∈ Def} := ⟨alpha, hdef⟩
     have hSsub : VT ∪ Pair a ⊆ X :=
       Finset.union_subset hVTsubX (hPairSubX a)
-    have heXA : e ∈ BoundaryColorEdges G phi (VT ∪ Pair a) a.1 := by
+    have heXA : e ∈ BoundaryColorEdges G phi (VT ∪ Pair a) a.val := by
       apply Finset.mem_filter.mpr
       refine ⟨boundaryOfIncidentSubset (VT ∪ Pair a) hSsub e
         (Finset.mem_filter.mp heB).1 ?_, ?_⟩
       · obtain ⟨v, hv, hve⟩ := heInc
         exact ⟨v, Finset.mem_union_left _ hv, hve⟩
       · exact (Finset.mem_filter.mp heB).2
-    have hfXA : f ∈ BoundaryColorEdges G phi (VT ∪ Pair a) a.1 := by
+    have hfXA : f ∈ BoundaryColorEdges G phi (VT ∪ Pair a) a.val := by
       apply Finset.mem_filter.mpr
       refine ⟨boundaryOfIncidentSubset (VT ∪ Pair a) hSsub f
         (Finset.mem_filter.mp hfB).1 ?_, ?_⟩
@@ -875,7 +875,7 @@ private theorem helper_continuation_878.{u_1, u_2} :
     exact @helper_boundaryOfIncidentSubset_877 V E inferInstance inferInstance inferInstance
         inferInstance G k e0 phi T C D R
   have hDefUnique : ∀ a : {delta // delta ∈ Def},
-      ∀ e : E, e ∈ BoundaryColorEdges G phi (VT ∪ Pair a) a.1 →
+      ∀ e : E, e ∈ BoundaryColorEdges G phi (VT ∪ Pair a) a.val →
         e = D.f0 a := by
     exact @helper_hDefUnique_410 V E inferInstance inferInstance inferInstance inferInstance G k
         e0 phi T C D R hproper hblockVT

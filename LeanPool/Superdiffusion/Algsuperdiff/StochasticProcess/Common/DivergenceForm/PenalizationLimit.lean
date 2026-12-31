@@ -54,7 +54,7 @@ private theorem exists_weaklyConvergent_subsequence
   let z : H := (InnerProductSpace.toDual ℝ H).symm
     (WeakDual.toStrongDual b)
   refine ⟨z, φ, hφ, fun v => ?_⟩
-  have hev := (WeakDual.eval_continuous v).tendsto b |>.comp hb
+  have hev := (WeakDual.continuous_eval continuous_id v).tendsto b |>.comp hb
   simpa only [Function.comp_apply, ds, StrongDual.coe_toWeakDual,
     InnerProductSpace.toDual_apply_apply, z,
     InnerProductSpace.toDual_symm_apply] using! hev

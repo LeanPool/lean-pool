@@ -55,8 +55,9 @@ lemma FitsRanks.sum_diagramWeight_eq_boxes {n n' Φ} [Fintype n] [Fintype n'] [F
 
 lemma Parameters.exists_algEquiv_norm_eq (σ : ℂ ≃+* ℂ) : ∃ σ' : Gal(ℂ/P.K), ∀ z, ‖σ z‖ = ‖σ' z‖ :=
   (mk_eq_iff.1 (by
-  subsingleton) : .domRestrict σ P.K = _ ∨ _).elim (⟨.ofRingEquiv <| RingHom.congr_fun ·, by tauto⟩)
-  (⟨{ σ.trans starRingAut with commutes' := RingHom.congr_fun · }, by simp⟩)
+  subsingleton) : .domRestrict σ P.K = _ ∨ _).elim
+  (⟨.ofCommutes _ <| RingHom.congr_fun ·, by tauto⟩)
+  (⟨.ofCommutes (σ.trans starRingAut) <| RingHom.congr_fun ·, by simp⟩)
 
 private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'] {ea eb a b ψ ψ'}
   [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ'] {B f} (H :
@@ -74,11 +75,12 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
     smul_smul, ↓pairWeil_apply, AutChar.HasWeight.norm_map_eq_one, funext_iff]
   choose t _ _ Λ _ _ l₁ _ l₃ _ using
     exists_semilinear_isJetConjugate ((stdSpace (P.E s) n).hom (stdSpace _ n')) disjoint_bot_left υ
-  grw [← hr.3 ⟨⟩ υ, Finsupp.sum, sum_mul, sum_mul, norm_sum_le, add_right_comm]; gcongr
-  erw [G.onHom_fin, norm_mul, (?_ : Q.bind₁ _ = bind₁ _ (Q.aeval (c • X))),
+  grw [← hr.size_le ⟨⟩ υ, Finsupp.sum, sum_mul, sum_mul, norm_sum_le, add_right_comm]; gcongr
+  erw [G.onHom_fin, norm_mul, (?_ : Q.aeval (S₁ := MvPolynomial _ ℂ) _ =
+      aeval (R := ℂ) (S₁ := MvPolynomial _ ℂ) _ (Q.aeval (S₁ := MvPolynomial _ ℂ) (c • X))),
     ← jet_jetSeries_eq_theta, map_jet
     υ.toRingHom, l₁, jet_rename (Equiv.prodCongr _ 1).toEmbedding ((renameEquiv ..).right_inv _),
-    jet_jetSeries_eq_theta, theta_integrated, integral_smul_measure, exp_add, exp_nat_mul]
+    jet_jetSeries_eq_theta, theta_integrated, integral_smul_measure, exp_add, exp_natCast_mul]
   · grw [norm_smul, norm_integral_le_of_norm_le
       (.const_mul (.of_integral_ne_zero ((HasGaussianIntegral.integral_exp_eq (t :=
       (2 * L + 2)⁻¹) (by bound)).trans_ne (by positivity))) (A * exp _)) (.of_forall fun y ↦ ?_)]
@@ -102,9 +104,9 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
           ite_true, identitySymm, Equiv.prodCongr_apply, Equiv.Perm.coe_one, monomial_eq,
           Finsupp.prod_pow, map_sum, map_mul, eval_C, map_prod, map_pow, eval_X, Pi.smul_apply,
           Function.comp_apply, Pi.star_apply, RCLike.star_def, smul_eq_mul,
-          AlgEquiv.apply_symm_apply, holCoord_eq, ← C_mul', aeval_eq_bind₁,
+          AlgEquiv.apply_symm_apply, holCoord_eq, ← C_mul',
           AlgEquiv.toEquiv_eq_coe, RingEquiv.toRingHom_eq_coe,
-          AlgEquiv.toRingEquiv_toRingHom, algHom_C, algebraMap_eq, bind₁_X_right, map_C,
+          AlgEquiv.toRingEquiv_toRingHom, algHom_C, algebraMap_eq, aeval_X, map_C,
           coe_coe, map_X, Equiv.invFun_as_coe, AlgEquiv.symm_toEquiv_eq_symm,
           renameEquiv_symm, Equiv.prodCongr_symm, Equiv.symm_symm, EquivLike.coe_coe,
           renameEquiv_apply, rename_X]
@@ -113,7 +115,7 @@ private lemma Parameters.norm_jet_polynomial_le {s n n'} [Fintype n] [Fintype n'
     exact Submodule.smul_mem _ _ vacElem_mem_finitePart
   · rw [Q.as_sum]
     simp only [← C_mul', mul_assoc, monomial_eq, Finsupp.prod_pow, map_sum, map_mul,
-      algHom_C, algebraMap_eq, map_prod, map_pow, bind₁_X_right, aeval_eq_bind₁, Pi.smul_apply]
+      algHom_C, algebraMap_eq, map_prod, map_pow, aeval_X, Pi.smul_apply]
 
 /-- Crude bounds for σ-conjugates of jets of ω(g,h)f, g, h finite, f a combination of translated
 vacua of size B: at most B_L·A·e^w along Q if |σQ(z)| ≤ A·e^{w+LR} on balls of squared radius
@@ -180,9 +182,10 @@ the finite arguments of the theta kernel by γ, γ′ multiplies it by ∏_τ Φ
 lemma modKernel_embFin_mul [WeilData E]
     {a b e e' ψ ψ'} (ha : a.HasWeight e ψ) (hb : b.HasWeight e' ψ') 𝔪 Ψ Q γ
   γ' g h : modKernelI (stdSpace ..) a b 𝔪 Ψ Q (1, (stdSpace E L).embFin γ * g)
-  ((stdSpace E N).embFin γ' * h) = (∏ τ, Φ τ γ'.1.1.det ^ (-e τ) * Φ τ γ.1.1.det ^ e' τ) *
-  modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.1.1.map <| Φ ·) (γ.1.1.map <| Φ ·) Q) (1, g)
-  h := by erw [modKernelI, modKernel, pairTheta, ← (pairThetaKer ..).4 ⟨γ⁻¹, rfl⟩ ⟨γ'⁻¹, rfl⟩,
+  ((stdSpace E N).embFin γ' * h) = (∏ τ, Φ τ γ'.val.val.det ^ (-e τ) * Φ τ γ.val.val.det ^ e' τ) *
+  modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.val.val.map <| Φ ·) (γ.val.val.map <|
+      Φ ·) Q) (1, g)
+  h := by erw [modKernelI, modKernel, pairTheta, ← (pairThetaKer ..).rat_mul ⟨γ⁻¹, rfl⟩ ⟨γ'⁻¹, rfl⟩,
   pairWeil_integrated_all, realPairWeil_polyVector, mul_one] <;> simp [↓stdSpace_ratEmbed_apply,
   embFin, modKernel, modDatum, pairTheta, ← map_det, ← mapMatrix_apply]
 
@@ -234,8 +237,9 @@ lemma exists_modKernel_integral_bound {P} (D : Data P) d : ∃ c ≠ 0, ∀ {a b
       · rintro l n hd rfl σ M B hM hB; have := (norm_nonneg _).trans (hB 0 (by simp))
         grw [map_smul, map_smul, map_smul, smul_eq_mul, map_mul, norm_mul,
           (P.norm_jet_le_of_isAdmissibleComb (isAdmissibleComb_vacuumDatum M
-          hM) g h).1 Q d 0 this fun z R e ↦ by simpa [exp_nat_mul, field, mul_comm B, ↓hQ] using (
-          comp_aeval_apply (σ.symm (exp R)⁻¹ • X ·) (aeval z) Q ▸ hB _ fun i ↦ le_of_sq_le_sq (by
+          hM) g h).1 Q d 0 this fun z R e ↦ by
+          simpa [exp_natCast_mul, field, mul_comm B, ↓hQ] using (
+            comp_aeval_apply (σ.symm (exp R)⁻¹ • X ·) (aeval z) Q ▸ hB _ fun i ↦ le_of_sq_le_sq (by
             simp only [Complex.ofReal_exp, map_inv₀, map_smul, aeval_X, smul_eq_mul, map_mul,
               RingEquiv.apply_symm_apply, Complex.norm_mul, norm_inv, Complex.norm_exp,
               Complex.ofReal_re, fieldLe]
@@ -260,8 +264,8 @@ attribute [-simp] Sum.elim_inl Sum.elim_inr
 
 include hY in
 lemma exists_reduceAt_mul_incl_eq : ∃ k, ↑k ∈ Gf.supportedOn n O.places ∧
-  (∀ i, (Kf.reduceAt _ k).1 * inclMatrix _ O.incl = Y i) ∧ ∀ i,
-  (Kf.reduceAt (O.placeAt (.inr i)) k).1ᵀ * inclMatrix _ e = inclMatrix _ O.incl := by
+  (∀ i, (Kf.reduceAt _ k).val * inclMatrix _ O.incl = Y i) ∧ ∀ i,
+  (Kf.reduceAt (O.placeAt (.inr i)) k).valᵀ * inclMatrix _ e = inclMatrix _ O.incl := by
   choose A a using (exists_GL_mul_inclMatrix O.incl <| hY ·)
   choose B b using (exists_GL_mul_inclMatrix e <| inclMatrix_mulVecLin_injective O.incl <|
     ResField <| O.twistPlace ·)
@@ -275,8 +279,8 @@ lemma exists_reduceAt_mul_incl_eq : ∃ k, ↑k ∈ Gf.supportedOn n O.places �
     change Kf.reduceAt (O.placeAt (.inr i)) k = transposeGL (B i) at right
     rw [right]
     let B' : GL n (ResField (O.placeAt (.inr i))) := B i
-    have equality : B'.1 * inclMatrix _ e = inclMatrix _ O.incl := b i
-    have reverse : (transposeGL B').1ᵀ = B'.1 := Matrix.transpose_transpose _
+    have equality : B'.val * inclMatrix _ e = inclMatrix _ O.incl := b i
+    have reverse : (transposeGL B').valᵀ = B'.val := Matrix.transpose_transpose _
     exact (congrArg (fun X ↦ X * inclMatrix _ e) reverse).trans equality
 
 /-- The point form: v ↦ `deltaForm` of v at hk, for a chosen k in K₀ with columns `O.incl` equal to
@@ -288,7 +292,8 @@ lemma inner_pointForm φ v : inner ℂ (pointForm h hY e v) φ =
   gramForm v (φ (h * (exists_reduceAt_mul_incl_eq hY e).choose)) := by
   simp_rw [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum]
   apply classSum_deltaForm (φ · |> gramForm.flip |>.toAddMonoidHom)
-  simp [↓levelSpace_smoothFormRep_apply φ.2, gramForm_conjWeylRep, ← mul_assoc, Complex.conj_mul',
+  simp [↓levelSpace_smoothFormRep_apply φ.property, gramForm_conjWeylRep, ← mul_assoc,
+      Complex.conj_mul',
     -MonoidHom.coe_comp, weightRep_apply, (LevelPlaces.isOfFinOrder_level_char _).norm_eq_one]
 
 lemma theta_pointForm [WeilData E]
@@ -301,46 +306,46 @@ lemma theta_pointForm [WeilData E]
       ((congrArg star (modKernel_mul_Kf_right ..)).trans ?_)
   have ⟨s, t⟩ := (exists_reduceAt_mul_incl_eq hY e).choose_spec.2
   set A := (exists_reduceAt_mul_incl_eq hY e).choose
-  simp only [SubmonoidClass.coe_pow, detFin, ContinuousMonoidHom.pow_apply, SetLike.coe_mem,
+  simp only [SubmonoidClass.coe_pow, detFin, _root_.pow_apply, SetLike.coe_mem,
     upsilonU1_det_of_mem_Kf, one_pow, Circle.coe_one, ← map_inv, Matrix.map_mul,
     reductionK₀_map_modulusResidue, one_smul, RCLike.star_def]
   congr 2
   ext T
   have columns (i : O.ChosenIndex) :
-      (Kf.reduceAt ((O.chosenPlace ⊕ᵥ O.twistPlace) (.inl i)) A).1 * inclMatrix _ O.incl =
+      (Kf.reduceAt ((O.chosenPlace ⊕ᵥ O.twistPlace) (.inl i)) A).val * inclMatrix _ O.incl =
         Y i := s i
   have rows (i : O.TwistIndex) (M : Matrix n r (ResField (O.placeAt (.inr i)))) :
-      (inclMatrix _ O.incl)ᵀ * ((Kf.reduceAt (O.placeAt (.inr i)) A).1⁻¹ * M) =
+      (inclMatrix _ O.incl)ᵀ * ((Kf.reduceAt (O.placeAt (.inr i)) A).val⁻¹ * M) =
         (inclMatrix _ e)ᵀ * M := by
     let R := Kf.reduceAt (O.placeAt (.inr i)) A
-    have chosen : R.1ᵀ * inclMatrix _ e = inclMatrix _ O.incl := t i
-    have pick : (inclMatrix _ O.incl)ᵀ = (inclMatrix _ e)ᵀ * R.1 :=
+    have chosen : R.valᵀ * inclMatrix _ e = inclMatrix _ O.incl := t i
+    have pick : (inclMatrix _ O.incl)ᵀ = (inclMatrix _ e)ᵀ * R.val :=
       (congrArg Matrix.transpose chosen.symm).trans ((Matrix.transpose_mul _ _).trans
         (congrArg (fun X ↦ (inclMatrix _ e)ᵀ * X) (Matrix.transpose_transpose _)))
-    change (inclMatrix _ O.incl)ᵀ * (R.1⁻¹ * M) = _
+    change (inclMatrix _ O.incl)ᵀ * (R.val⁻¹ * M) = _
     rw [pick]
     exact (Matrix.mul_assoc _ _ _).trans
       (congrArg _ (Matrix.mul_nonsing_inv_cancel_left _ _
         (Matrix.isUnit_det_of_right_inverse (Units.mul_inv R))))
   simp only [AuxPair.resDetDatum, ← inclMatrix_transpose_mul, map_inv, coe_units_inv]
   have condition : (∀ i : O.ChosenIndex,
-      (Kf.reduceAt (O.placeAt (.inl i)) A).1⁻¹ * T.map (levelResidueAt _) =
+      (Kf.reduceAt (O.placeAt (.inl i)) A).val⁻¹ * T.map (levelResidueAt _) =
         inclMatrix _ O.incl) ↔ ∀ i, T.map (levelResidueAt (.inl i)) = Y i := by
     apply forall_congr'
     intro i
     let R := Kf.reduceAt (O.placeAt (.inl i)) A
-    have unit : IsUnit R.1.det := Matrix.isUnit_det_of_right_inverse (Units.mul_inv R)
-    have columns' : R.1 * inclMatrix _ O.incl = Y i := columns i
+    have unit : IsUnit R.val.det := Matrix.isUnit_det_of_right_inverse (Units.mul_inv R)
+    have columns' : R.val * inclMatrix _ O.incl = Y i := columns i
     constructor
     · intro equality
       calc T.map (levelResidueAt (.inl i)) =
-          R.1 * (R.1⁻¹ * T.map (levelResidueAt (.inl i))) :=
+          R.val * (R.val⁻¹ * T.map (levelResidueAt (.inl i))) :=
         (Matrix.mul_nonsing_inv_cancel_left _ _ unit).symm
       _ = Y i := equality ▸ columns'
     · intro equality
       rw [equality, ← columns']
       exact Matrix.nonsing_inv_mul_cancel_left _ _ unit
-  change (if ∀ i : O.ChosenIndex, (Kf.reduceAt (O.placeAt (.inl i)) A).1⁻¹ *
+  change (if ∀ i : O.ChosenIndex, (Kf.reduceAt (O.placeAt (.inl i)) A).val⁻¹ *
       T.map (levelResidueAt (.inl i)) = inclMatrix _ O.incl then _ else 0) = _
   refine if_congr condition ?_ rfl
   apply Finset.prod_congr rfl

@@ -89,8 +89,7 @@ namespace AhlbergHoffman.Strict.Improvement
 /-- The concatenation of the block walks is an admissible `A`-road at scale `D n` (Part V, Section
 9.5).
 -/
-theorem blockRoadA
-    (P : Measure Config) [IsProbabilityMeasure P]
+theorem blockRoadA (P : Measure Config) [IsProbabilityMeasure P]
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
     (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
@@ -124,9 +123,10 @@ theorem blockRoadA
               ∀ᵐ q ∂(P.prod (Measure.infinitePi U'.law)), ∃ (k : ℤ) (idx : ℤ → ℤ), idx 0 = 0 ∧
                 ∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L ((a : ℝ) * rowSpacing g) m (Ψ q) = some w ∧
                   idx (m + 1) = idx m + (w.length : ℤ) ∧
-                  (∀ i : ℕ, i ≤ w.length → (R.rule q).1.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
+                  (∀ i : ℕ, i ≤ w.length → (R.rule q).val.1 (idx m + (i : ℤ) + k) =
+                      w.2.2.getVert i) ∧
                   ∀ y : ℝ, 0 ≤ y → y ≤ (w.length : ℝ) →
-                    (R.rule q).1.2 (((idx m + k : ℤ) : ℝ) + y) =
+                    (R.rule q).val.2 (((idx m + k : ℤ) : ℝ) + y) =
                       walkClock g n (selectedEnd π L ((a : ℝ) * rowSpacing g) m (Ψ q) : ℝ)
                         (selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) (Ψ q) : ℝ) w y / (D : ℝ)
                           := by
@@ -186,8 +186,7 @@ theorem blockRoadA
   have hqn7 : (r₇ : ℕ) ∣ n := dvd_trans ⟨r₁ * r₂ * r₃ * r₄ * r₅ * r₆, by ring⟩ hqn
   intro hΨ hΨ1 hshift hmerge
   obtain ⟨tube, htube⟩ : ∃ tube : ℤ → Set Plane, ∀ m : ℤ, tube m = {z : Plane | ∃ τ ∈ Icc (((m *
-    blockLength L : ℤ) : ℝ))
-      ((((m + 1) * blockLength L + blockShift L : ℤ) : ℝ)),
+    blockLength L : ℤ) : ℝ)) ((((m + 1) * blockLength L + blockShift L : ℤ) : ℝ)),
       ‖g.frame ((1 / (n : ℝ)) • z - τ • directionA g)‖ ≤ Lb} := ⟨_, fun _ => rfl⟩
   obtain ⟨y₀, hy₀⟩ := href n hn1 hqn1 π a ha Lb tube htube le_rfl
   obtain ⟨Rw, hRw⟩ := blockRule_exists P F hPF p hp hMoment hAtom μ hμ f g n π L hLpos a D Lb tube
@@ -217,9 +216,8 @@ theorem blockRoadA
   have hreal : ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∃ (k : ℤ) (idx : ℤ → ℤ), idx 0 = 0 ∧
       ∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L ((a : ℝ) * rowSpacing g) m x = some w ∧
         idx (m + 1) = idx m + (w.length : ℤ) ∧
-        (∀ i : ℕ, i ≤ w.length → (Rw x).1.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
-        ∀ y : ℝ, 0 ≤ y → y ≤ (w.length : ℝ) →
-          (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) =
+        (∀ i : ℕ, i ≤ w.length → (Rw x).val.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
+        ∀ y : ℝ, 0 ≤ y → y ≤ (w.length : ℝ) → (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) =
             walkClock g n (selectedEnd π L ((a : ℝ) * rowSpacing g) m x : ℝ)
               (selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) x : ℝ) w y / (D : ℝ) := by
     filter_upwards [ae_all_iff.2 hy₀, hchainR, hwtR] with x hx1 hx2 hx3

@@ -156,7 +156,7 @@ private theorem selectedSecondLaw_eq_macro_average
 private def functionAtEquiv {H L : ℕ} (i : Fin H) :
     (Fin H → Fin L) ≃
       Fin L × ({j : Fin H // j ≠ i} → Fin L) where
-  toFun f := (f i, fun j => f j.1)
+  toFun f := (f i, fun j => f j.val)
   invFun z j := if h : j = i then z.1 else z.2 ⟨j, h⟩
   left_inv f := by
     funext j
@@ -168,13 +168,13 @@ private def functionAtEquiv {H L : ℕ} (i : Fin H) :
     apply Prod.ext
     · simp
     · funext j
-      simp [j.2]
+      simp [j.property]
 
 private def functionAtPairEquiv {H L : ℕ}
     (i j : Fin H) (hij : i ≠ j) :
     (Fin H → Fin L) ≃
       Fin L × (Fin L × ({k : Fin H // k ≠ i ∧ k ≠ j} → Fin L)) where
-  toFun f := (f i, f j, fun k => f k.1)
+  toFun f := (f i, f j, fun k => f k.val)
   invFun z k :=
     if hki : k = i then z.1
     else if hkj : k = j then z.2.1
@@ -194,7 +194,7 @@ private def functionAtPairEquiv {H L : ℕ}
     · apply Prod.ext
       · simp [Ne.symm hij]
       · funext k
-        simp [k.2.1, k.2.2]
+        simp [k.property.1, k.property.2]
 
 private theorem offsetAverage_sum {H L : ℕ} {I : Type*}
     [Fintype I] (F : I → (Fin H → Fin L) → ℝ) :

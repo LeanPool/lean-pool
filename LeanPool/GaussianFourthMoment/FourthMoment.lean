@@ -112,7 +112,11 @@ private lemma eLpNorm_one_sub_isonormalSteinWeight_eq_top {W : H →ₗ[ℝ] (Ω
       ((memLp_const (1 : ℝ)).sub hg).ae_eq (Eventually.of_forall fun ω ↦ by
         dsimp only [g, Pi.sub_apply]; ring)
     exact hnot hrec
-  exact eq_top_iff.mpr (not_lt.mp hg_not)
+  apply eq_top_iff.mpr
+  apply not_lt.mp
+  intro hlt
+  apply hg_not
+  exact (memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)).2 hlt
 
 /-- Unconditional `L²` contraction of `-D L⁻¹` relative to `D` on `InIsonormalSobolev W P`:
 `eLpNorm (isonormalNegDerivPseudoInvOU hW F) 2 P ≤ eLpNorm (isonormalDeriv W P F) 2 P`. -/
@@ -335,8 +339,8 @@ private lemma memLp_four_and_eLpNorm_isonormalDeriv_le_of_mem_span
   have hDG_four_int : Integrable (fun ω ↦ ‖isonormalDeriv W P G ω‖ ^ (4 : ℝ)) P :=
     (hW_sq_int.const_mul ((q : ℝ) ^ 2)).congr hDG_norm_four.symm
   have hDG4 : MemLp (isonormalDeriv W P G) 4 P := by
-    rw [MemLp, eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num) (Lp.aestronglyMeasurable _),
-      eLpNorm']
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
+      eLpNorm_eq_eLpNorm' (by norm_num) (by norm_num) (Lp.aestronglyMeasurable _), eLpNorm']
     have htoReal : (4 : ℝ≥0∞).toReal = 4 := by norm_num
     rw [htoReal]
     have hlin : ∫⁻ ω, ‖isonormalDeriv W P G ω‖ₑ ^ (4 : ℝ) ∂P < ⊤ := by
@@ -1013,7 +1017,7 @@ theorem exists_isonormal_second_chaos_fourth_moment_exact_witness :
   have hF4 : MemLp F 4 P := by
     have hWh8 : MemLp (W h) 8 P := hW.memLp h (by norm_num)
     have hsq4_lp : MemLp (fun x ↦ W h x ^ 2) 4 P := by
-      have hr := hWh8.norm_rpow_div 2
+      have hr := hWh8.norm_rpow_div (q := 2) (.inr two_ne_zero) ENNReal.ofNat_ne_top
       have hp : ((8 : ℝ≥0∞) / 2) = 4 := by
         rw [show (8 : ℝ≥0∞) = 4 * 2 by norm_num,
           ENNReal.mul_div_cancel_right (by norm_num) (by norm_num)]
@@ -1072,7 +1076,7 @@ theorem exists_isonormal_second_chaos_fourth_moment_exact_witness :
   have hW_lp2 : MemLp (isonormalSteinWeight hW F) 2 P := by
     have hWh4 : MemLp (W h) 4 P := hW.memLp h (by norm_num)
     have hsq2_lp : MemLp (fun x ↦ W h x ^ 2) 2 P := by
-      have hr := hWh4.norm_rpow_div 2
+      have hr := hWh4.norm_rpow_div (q := 2) (.inr two_ne_zero) ENNReal.ofNat_ne_top
       have hp : ((4 : ℝ≥0∞) / 2) = 2 := by
         rw [show (4 : ℝ≥0∞) = 2 * 2 by norm_num,
           ENNReal.mul_div_cancel_right (by norm_num) (by norm_num)]

@@ -59,7 +59,7 @@ theorem not_arcConnectedSpace_of_totallyPathDisconnectedSpace {X : Type*} [Topol
   let seg : I → I := fun s ↦ ⟨((1 : ℝ) + s.val) / 2, by
     constructor <;> linarith [s.property.1, s.property.2]⟩
   have hseg_cont : Continuous seg :=
-    Continuous.subtype_mk ((continuous_const.add continuous_subtype_val).div_const 2) _
+    Continuous.subtype_mk ((continuous_const.add continuous_subtypeVal).div_const 2) _
   have hseg_ge : ∀ s : I, (1 : ℝ) / 2 ≤ (seg s).val := fun s ↦ by
     change (1 : ℝ) / 2 ≤ (1 + s.val) / 2
     linarith [s.property.1]

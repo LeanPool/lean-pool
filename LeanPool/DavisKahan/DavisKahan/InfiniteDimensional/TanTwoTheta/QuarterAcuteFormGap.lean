@@ -464,7 +464,7 @@ private theorem isQuarterAcute_of_reflection_spectrum_lower
     let g : C(spectrum ℂ W, ℝ) :=
       ⟨fun z => 2 * (z : ℂ).re - 2 * α,
         (continuous_const.mul
-          (Complex.continuous_re.comp continuous_subtype_val)).sub continuous_const⟩
+          (Complex.continuous_re.comp continuous_subtypeVal)).sub continuous_const⟩
     have hg : ∀ z, 0 ≤ g z := by
       intro z
       dsimp [g]

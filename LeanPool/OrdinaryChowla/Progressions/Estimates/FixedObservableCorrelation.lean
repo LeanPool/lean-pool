@@ -407,7 +407,7 @@ theorem pi_fin_card_le_exp {α : Type*} [Fintype α] [DecidableEq α]
     (∏ a, (n a : ℝ)) ≤ ∏ _a : α, Real.exp q :=
       Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun a _ => hn a)
     _ = Real.exp ((Fintype.card α : ℝ) * q) := by
-      rw [Finset.prod_const, Finset.card_univ, Real.exp_nat_mul]
+      rw [Finset.prod_const, Finset.card_univ, Real.exp_natCast_mul]
     _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hα hq)
 
 namespace RationalFilteredNilmanifold

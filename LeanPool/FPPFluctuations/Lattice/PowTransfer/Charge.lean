@@ -44,7 +44,7 @@ private theorem powTransfer_charge_summable (n m : ℕ) (x : Vertex 1) (ω : Con
     Summable fun e : Edge 1 =>
       if e ∈ stripEdgeSet 0 n ∧
         ∃ u v : Vertex 1, |u.1 - x.1| ≤ 3 ∧ |u.2 0 - x.2 0| ≤ (m : ℤ) + 3 ∧
-          e.1 = Sym2.mk u v then (ω e : ℝ) else 0 := by
+          e.val = Sym2.mk u v then (ω e : ℝ) else 0 := by
   classical
   let B : Set (Vertex 1) := ↑(stripCompareBox x (m + 3))
   let C := exploration_finite_incident_edges (V := B) (Finset.finite_toSet _)
@@ -69,7 +69,7 @@ private theorem powTransfer_sum_weights_le_charge (n m : ℕ) (x : Vertex 1)
     (ω : Config 1) (E : Finset (Edge 1))
     (hE : ∀ e ∈ E, e ∈ stripEdgeSet 0 n ∧
       ∃ u v : Vertex 1, |u.1 - x.1| ≤ 3 ∧ |u.2 0 - x.2 0| ≤ (m : ℤ) + 3 ∧
-        e.1 = Sym2.mk u v) :
+        e.val = Sym2.mk u v) :
     ∑ e ∈ E, (ω e : ℝ) ≤ powMoveCharge n m x ω := by
   classical
   unfold powMoveCharge
@@ -79,7 +79,7 @@ private theorem powTransfer_sum_weights_le_charge (n m : ℕ) (x : Vertex 1)
   exact Finset.sum_le_sum fun e he => (ite_eq_left (hE e he)).ge
 
 theorem powTransfer_weight_le_charge {n m : ℕ} {x u v : Vertex 1} (ω : Config 1)
-    {e : Edge 1} (he : e ∈ stripEdgeSet 0 n) (hp : e.1 = Sym2.mk u v)
+    {e : Edge 1} (he : e ∈ stripEdgeSet 0 n) (hp : e.val = Sym2.mk u v)
     (h₁ : |u.1 - x.1| ≤ 3) (h₂ : |u.2 0 - x.2 0| ≤ (m : ℤ) + 3) :
     (ω e : ℝ) ≤ powMoveCharge n m x ω := by
   simpa only [Finset.sum_singleton] using powTransfer_sum_weights_le_charge n m x ω {e}

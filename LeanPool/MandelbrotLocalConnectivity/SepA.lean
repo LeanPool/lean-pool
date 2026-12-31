@@ -150,7 +150,7 @@ theorem new_sec (hW : IsOpen W) (hs : IsSimplyConnected W) (hr : r ∉ W)
     by
     have h2 := sub_smul_dslope S r c
     rw [hS0, smul_eq_mul] at h2
-    rw [mul_pow, hRq, ← Complex.exp_nat_mul, mul_div_cancel₀ _ hqC, hLe c hc, h2]
+    rw [mul_pow, hRq, ← Complex.exp_natCast_mul, mul_div_cancel₀ _ hqC, hLe c hc, h2]
   have hSt : Tendsto S (𝓝[W] r) (𝓝 l) := by
     have hlim := hS.continuousAt.tendsto
     rw [hS0] at hlim

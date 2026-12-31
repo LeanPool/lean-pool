@@ -137,7 +137,7 @@ triadic cube. -/
 theorem blockPosDef_coarseBlock [NeZero d] (m : ℤ) (a : CoeffSpace d) :
     Book.Ch02.BlockPosDef (coarseBlock (centeredCube d m) a) := by
   obtain ⟨lam, Lam, f, hlam, hle, hfm, hfp, hfa⟩ :=
-    exists_globally_elliptic_representative_ae_eq_on a.2
+    exists_globally_elliptic_representative_ae_eq_on a.property
       (isBoundedDomain_openCubeSet (originCube d m)).isBounded
   have hposCube : Book.Ch02.BlockPosDef
       (coarseBlockMatrix (cubeSet (originCube d m)) f) := by

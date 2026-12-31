@@ -65,7 +65,7 @@ theorem measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le
       ∀ (R : ℝ), 1 ≤ R → ∀ (S : Finset (Vertex 1)),
         P {ω | ∃ x ∈ S, ∃ y ∈ S,
             K * (max R ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-              |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤
+              |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤
           ENNReal.ofReal ((S.card : ℝ) ^ 2 * Real.exp (-Real.sqrt R)) := by
   classical
   obtain ⟨A, hA, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
@@ -74,7 +74,7 @@ theorem measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le
   refine ⟨K, by dsimp [K]; positivity, fun P _ hP μ hμ R hR S => ?_⟩
   let Bad (x y : Vertex 1) := {ω : Config 1 |
     K * (max R ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
   have hpair (x y : Vertex 1) : P (Bad x y) ≤ ENNReal.ofReal (Real.exp (-Real.sqrt R)) := by
     by_cases hxy : x = y
     · subst y
@@ -93,7 +93,7 @@ theorem measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le
     have hs : 1 ≤ Real.sqrt r := by simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hr
     have hconc' := hconc P hP x y hxy (Real.sqrt r) hs
     obtain ⟨hlo, hhi⟩ := hmean P hP μ hμ x y hxy
-    have hmean' : |(∫ ω, (passageTime ω x y : ℝ) ∂P) - μ.1 (point y - point x)| ≤
+    have hmean' : |(∫ ω, (passageTime ω x y : ℝ) ∂P) - μ.val (point y - point x)| ≤
         12 * B * r ^ (3 / 4 : ℝ) := by
       rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
       have hg : Real.sqrt d * Real.log (2 + d) ≤ Real.sqrt r * Real.log (2 + r) := by
@@ -102,7 +102,7 @@ theorem measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le
           (Real.log_nonneg (show 1 ≤ 2 + d by dsimp [d]; linarith only [norm_nonneg (point y - point
           x)])) (Real.sqrt_nonneg _)
       have hh := mul_le_mul_of_nonneg_left (hg.trans (stripCompare_sqrt_log_le r hr)) hB.le
-      change _ ≤ μ.1 (point y - point x) + B * Real.sqrt d * Real.log (2 + d) at hhi
+      change _ ≤ μ.val (point y - point x) + B * Real.sqrt d * Real.log (2 + d) at hhi
       rw [mul_assoc] at hhi
       linarith only [hhi, hh]
     have hthreshold : A * (Real.sqrt (d * Real.sqrt r) + Real.sqrt r) ≤
@@ -122,14 +122,14 @@ theorem measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le
     apply lt_of_not_ge
     intro hω'
     have htri := abs_sub_le (passageTime ω x y : ℝ)
-      (∫ ω', (passageTime ω' x y : ℝ) ∂P) (μ.1 (point y - point x))
+      (∫ ω', (passageTime ω' x y : ℝ) ∂P) (μ.val (point y - point x))
     change K * r ^ (3 / 4 : ℝ) < _ at hω
     change _ ≤ A * (Real.sqrt (d * Real.sqrt r) + Real.sqrt r) at hω'
     dsimp [K] at hω
     linarith only [htri, hω, hω', hmean', hthreshold]
   have hsub : {ω | ∃ x ∈ S, ∃ y ∈ S,
       K * (max R ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-        |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ⊆
+        |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ⊆
       ⋃ xy ∈ S ×ˢ S, Bad xy.1 xy.2 := by
     rintro ω ⟨x, hx, y, hy, hω⟩
     exact mem_iUnion₂.mpr ⟨(x, y), Finset.mem_product.mpr ⟨hx, hy⟩, hω⟩

@@ -27,9 +27,13 @@ private theorem actL_mul (g h w) : actL (g*h) w = actL g (actL h w) := by
   apply ext <;> simp [actL]
 
 private def actE (g : GaugeGroup) : TangentialFiber ≃L[ℝ] TangentialFiber :=
-  ContinuousLinearEquiv.equivOfInverse (actL g) (actL g⁻¹)
-    (by intro w; rw [← actL_mul]; simp [actL_one])
-    (by intro w; rw [← actL_mul]; simp [actL_one])
+  ContinuousLinearEquiv.ofContinuousLinearMap (actL g) (actL g⁻¹)
+    (ContinuousLinearMap.ext fun w => by
+      change actL g (actL g⁻¹ w) = w
+      rw [← actL_mul]; simp [actL_one])
+    (ContinuousLinearMap.ext fun w => by
+      change actL g⁻¹ (actL g w) = w
+      rw [← actL_mul]; simp [actL_one])
 
 /-- The uniform act linear equivalence `GaugeGroup →G (TangentialFiber ≃L[ℝ] TangentialFiber)`. -/
 def uniformAct : GaugeGroup →G (TangentialFiber ≃L[ℝ] TangentialFiber) where

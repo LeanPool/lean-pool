@@ -81,7 +81,7 @@ theorem ringSet_slice_empty {k : ℕ} {f : CycRecN ℕ d k} (hf : ∀ i : Fin k,
 /-- The path rule of the driven record of `𝒫_reg` with `𝒥_k = k`. -/
 noncomputable def drivenIndepRule (β : ℝ) (X : ℕ → CycPath d) : PathRule ℕ d :=
   fun k ρ => drivenPath β (CycRec.region β (Sum.inl ⟨k, ρ⟩)) (CycRec.ringSet β (Sum.inl ⟨k, ρ⟩))
-    (regionData d k) (X k).1 (drvOffset (fun k _ => k) ρ k)
+    (regionData d k) (X k).val (drvOffset (fun k _ => k) ρ k)
 
 omit [Fact (0 < β)] in
 theorem drivenFinal_indep (X : ℕ → CycPath d) :
@@ -89,10 +89,10 @@ theorem drivenFinal_indep (X : ℕ → CycPath d) :
       (regPlan d β).cycFinal (drivenIndepRule β X) := rfl
 
 /-- Walk `k` of the driven record with `𝒥_k = k` is the driven path of `𝒫₁` driven by `X k`. -/
-theorem regPlan_E_driven (X : ℕ → CycPath d) (hX : ∀ k, (X k).1.fn ∈ CycCF β.toNNReal) (k : ℕ) :
-    ((regPlan d β).E (drivenIndepRule β X) k).len = drivenTreg β.toNNReal (X k).1.fn ∧
-      ∀ s : ℝ≥0, (s : ℝ≥0∞) ≤ drivenTreg β.toNNReal (X k).1.fn →
-        ((regPlan d β).E (drivenIndepRule β X) k).path.fn s = drivenWalk β.toNNReal (X k).1.fn
+theorem regPlan_E_driven (X : ℕ → CycPath d) (hX : ∀ k, (X k).val.fn ∈ CycCF β.toNNReal) (k : ℕ) :
+    ((regPlan d β).E (drivenIndepRule β X) k).len = drivenTreg β.toNNReal (X k).val.fn ∧
+      ∀ s : ℝ≥0, (s : ℝ≥0∞) ≤ drivenTreg β.toNNReal (X k).val.fn →
+        ((regPlan d β).E (drivenIndepRule β X) k).path.fn s = drivenWalk β.toNNReal (X k).val.fn
           s := by
   set P := regPlan d β with hP
   set path := drivenIndepRule β X with hpathdef
@@ -104,31 +104,31 @@ theorem regPlan_E_driven (X : ℕ → CycPath d) (hX : ∀ k, (X k).1.fn ∈ Cyc
     rw [ite_eq_right (Fin.is_lt i).ne]
   have hpath : path k (P.ideal path k) =
       drivenPath β (CycRec.region β (Sum.inl ⟨k, P.ideal path k⟩))
-        (CycRec.ringSet β (Sum.inl ⟨k, P.ideal path k⟩)) (regionData d k) (X k).1 0 := by
-    change drivenPath β _ _ (regionData d k) (X k).1
+        (CycRec.ringSet β (Sum.inl ⟨k, P.ideal path k⟩)) (regionData d k) (X k).val 0 := by
+    change drivenPath β _ _ (regionData d k) (X k).val
       (drvOffset (fun k _ => k) (P.ideal path k) k) = _
     rw [hoff]
   have hreg := driven_region_of_slice (ι := k) (hX k)
     (R := CycRec.region β (Sum.inl ⟨k, P.ideal path k⟩))
     (Q := CycRec.ringSet β (Sum.inl ⟨k, P.ideal path k⟩))
-    (region_slice_empty hideal) (ringSet_slice_empty hideal) (X k).1 (X k).2
-    (isShiftOf_self (X k).1)
+    (region_slice_empty hideal) (ringSet_slice_empty hideal) (X k).val (X k).property
+    (isShiftOf_self (X k).val)
   have hstop : P.stopLen k (P.ideal path k) (path k (P.ideal path k)) =
-      drivenTreg β.toNNReal (X k).1.fn := by
+      drivenTreg β.toNNReal (X k).val.fn := by
     rw [hpath]
     change (closingPlan β ⊤ _ _).stopLen _ _ _ = _
     rw [closingPlan_stopLen]
     exact hreg.1
   have hE : P.E path k = (regionData d k, (path k (P.ideal path k)).cut
-      (drivenTreg β.toNNReal (X k).1.fn)) := by
+      (drivenTreg β.toNNReal (X k).val.fn)) := by
     unfold CycPlan.E CycPlan.nextEntry
     rw [hstop]; rfl
   refine ⟨?_, fun s hs => ?_⟩
   · rw [hE]
-    change ((path k (P.ideal path k)).1.cut _).len = _
+    change ((path k (P.ideal path k)).val.cut _).len = _
     rw [CPath.cut_len]
   · rw [hE]
-    change ((path k (P.ideal path k)).1.cut _).fn s = _
+    change ((path k (P.ideal path k)).val.cut _).fn s = _
     rw [CPath.cut_fn, min_eq_left hs, ENNReal.toNNReal_coe, hpath]
     exact hreg.2 s hs
 
@@ -137,13 +137,13 @@ theorem regPlan_E_driven (X : ℕ → CycPath d) (hX : ∀ k, (X k).1.fn ∈ Cyc
 is the regenerated walk built from the driven pieces `W^{X k}`, provided every `X k` is a
 coincidence-free driving path. -/
 theorem regRecWalk_drivenFinal_indep (X : ℕ → CycPath d)
-    (hX : ∀ k, (X k).1.fn ∈ CycCF β.toNNReal) (t : ℝ≥0) :
+    (hX : ∀ k, (X k).val.fn ∈ CycCF β.toNNReal) (t : ℝ≥0) :
     regRecWalk ((regPlan d β).drivenFinal (J := ℕ) (fun k _ => k) X) t =
-      drivenRegenWalk β.toNNReal (fun k => (X k).1.fn) t := by
+      drivenRegenWalk β.toNNReal (fun k => (X k).val.fn) t := by
   have hb : 0 < β.toNNReal := Real.toNNReal_pos.2 Fact.out
   rw [drivenFinal_indep]
   exact (regPlan d β).regRecWalk_cycFinal (drivenIndepRule β X) rfl hb
-    (fun k => drivenTreg β.toNNReal (X k).1.fn) (fun k => drivenWalk β.toNNReal (X k).1.fn)
+    (fun k => drivenTreg β.toNNReal (X k).val.fn) (fun k => drivenWalk β.toNNReal (X k).val.fn)
     (fun k => (drivenWalk_eq_self_of_cycCF (hX k) hb).1)
     (fun k _ => regPlan_E_driven X hX k) t
 

@@ -259,7 +259,7 @@ theorem continuous_relabel (sigma : Equiv.Perm (Fin p)) :
     Continuous fun x : Realization p => relabel sigma x := by
   rw [continuous_induced_rng]
   exact continuous_pi fun c =>
-    (continuous_apply (c.relabel sigma.symm)).comp continuous_subtype_val
+    (continuous_apply (c.relabel sigma.symm)).comp continuous_subtypeVal
 
 /-- Every realization point has a nonempty coordinate support. -/
 theorem support_nonempty (x : Realization p) :
@@ -297,7 +297,7 @@ noncomputable def xCoord (x : Realization p) (i : Fin p) : Real :=
 
 /-- Second coordinate of the barycentric configuration point. -/
 noncomputable def yCoord (x : Realization p) (i : Fin p) : Real :=
-  ∑ c, x c * ((c.rank i).1 : Real)
+  ∑ c, x c * ((c.rank i).val : Real)
 
 /-- Barycentric average of the canonical vertex configurations. -/
 noncomputable def site (x : Realization p) (i : Fin p) : E2 :=
@@ -360,7 +360,7 @@ theorem yCoord_lt_of_minimal_rank_lt
     (hc : c ∈ x.support)
     (hface : ∀ d, d ∈ x.support → c.IsFace d)
     {i j : Fin p} (hblock : c.SameBlock i j)
-    (hij : (c.rank i).1 < (c.rank j).1) :
+    (hij : (c.rank i).val < (c.rank j).val) :
     x.yCoord i < x.yCoord j := by
   classical
   unfold yCoord
@@ -425,14 +425,14 @@ theorem continuous_xCoord (i : Fin p) :
     Continuous fun x : Realization p => x.xCoord i := by
   unfold xCoord
   exact continuous_finsetSum _ fun c _ =>
-    ((continuous_apply c).comp continuous_subtype_val).mul continuous_const
+    ((continuous_apply c).comp continuous_subtypeVal).mul continuous_const
 
 /-- The second barycentric coordinate sum is continuous. -/
 theorem continuous_yCoord (i : Fin p) :
     Continuous fun x : Realization p => x.yCoord i := by
   unfold yCoord
   exact continuous_finsetSum _ fun c _ =>
-    ((continuous_apply c).comp continuous_subtype_val).mul continuous_const
+    ((continuous_apply c).comp continuous_subtypeVal).mul continuous_const
 
 /-- The barycentric site map is continuous. -/
 theorem continuous_site :
@@ -471,7 +471,7 @@ theorem yCoord_relabel
   unfold yCoord
   simpa [relabel_apply] using
     (relabelEquiv sigma.symm).sum_comp
-      (fun c => x c * ((c.rank (sigma.symm i)).1 : Real))
+      (fun c => x c * ((c.rank (sigma.symm i)).val : Real))
 
 /-- The barycentric site family is equivariant under all label permutations. -/
 theorem site_relabel

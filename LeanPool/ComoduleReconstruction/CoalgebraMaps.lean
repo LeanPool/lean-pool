@@ -6,7 +6,7 @@ Authors: Lean Pool contributors
 module
 
 public import LeanPool.ComoduleReconstruction.TwoVariables
-public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict
+public import TauCeti.Algebra.Coalgebra.Comodule.Finite.Corestrict.Basic
 public import TauCeti.Algebra.Coalgebra.Comodule.Transport
 
 /-!
@@ -49,11 +49,11 @@ structure NaturalCoaction where
   family : NaturalFamily k C D
   /-- Each coaction is coassociative. -/
   coassoc : ∀ (M : FGComoduleCat.{u, v, v} k C) (m : M),
-    TensorProduct.assoc k M D D ((family.1 M).rTensor D (family.1 M m)) =
-      Coalgebra.comul.lTensor M (family.1 M m)
+    TensorProduct.assoc k M D D ((family.val M).rTensor D (family.val M m)) =
+      Coalgebra.comul.lTensor M (family.val M m)
   /-- Each coaction is counital. -/
   counit : ∀ (M : FGComoduleCat.{u, v, v} k C) (m : M),
-    Coalgebra.counit.lTensor M (family.1 M m) = m ⊗ₜ[k] (1 : k)
+    Coalgebra.counit.lTensor M (family.val M m) = m ⊗ₜ[k] (1 : k)
 
 /-- The contractions with `s : C → D` are coassociative exactly when `s` is compatible with the
 comultiplications. -/
@@ -81,7 +81,7 @@ theorem coactAlong_counit_iff (s : C →ₗ[k] D) :
 namespace NaturalCoaction
 
 theorem coactAlong_symm (ρ : NaturalCoaction k C D) (M : FGComoduleCat.{u, v, v} k C) :
-    coactAlong M (naturalFamilyEquiv.symm ρ.family) = ρ.family.1 M :=
+    coactAlong M (naturalFamilyEquiv.symm ρ.family) = ρ.family.val M :=
   coactAlong_naturalFamilyEquiv_symm ρ.family M
 
 /-- The coalgebra map of a natural coaction. -/
@@ -113,7 +113,7 @@ noncomputable def naturalCoactionEquiv : (C →ₗc[k] D) ≃ NaturalCoaction k 
   right_inv ρ := NaturalCoaction.ext (naturalFamilyEquiv.apply_symm_apply ρ.family)
 
 theorem naturalCoactionEquiv_family (f : C →ₗc[k] D) (M : FGComoduleCat.{u, v, v} k C) :
-    (naturalCoactionEquiv f).family.1 M = coactAlong M f.toLinearMap := rfl
+    (naturalCoactionEquiv f).family.val M = coactAlong M f.toLinearMap := rfl
 
 /-- Two coalgebra maps are equal if they define the same corestricted coactions. -/
 theorem coalgHom_ext_coactAlong {f g : C →ₗc[k] D}
@@ -222,11 +222,11 @@ structure NaturalCoaction₂ where
   /-- Each coaction is coassociative. -/
   coassoc : ∀ (M : FGComoduleCat.{u, v, v} k C) (N : FGComoduleCat.{u, w, w} k D)
     (t : M ⊗[k] N),
-    TensorProduct.assoc k (M ⊗[k] N) E E ((family.1 M N).rTensor E (family.1 M N t)) =
-      Coalgebra.comul.lTensor (M ⊗[k] N) (family.1 M N t)
+    TensorProduct.assoc k (M ⊗[k] N) E E ((family.val M N).rTensor E (family.val M N t)) =
+      Coalgebra.comul.lTensor (M ⊗[k] N) (family.val M N t)
   /-- Each coaction is counital. -/
   counit : ∀ (M : FGComoduleCat.{u, v, v} k C) (N : FGComoduleCat.{u, w, w} k D)
-    (t : M ⊗[k] N), Coalgebra.counit.lTensor (M ⊗[k] N) (family.1 M N t) = t ⊗ₜ[k] (1 : k)
+    (t : M ⊗[k] N), Coalgebra.counit.lTensor (M ⊗[k] N) (family.val M N t) = t ⊗ₜ[k] (1 : k)
 
 theorem externalCoactAlong_coassoc_iff (s : C ⊗[k] D →ₗ[k] E) :
     (∀ (M : FGComoduleCat.{u, v, v} k C) (N : FGComoduleCat.{u, w, w} k D) (t : M ⊗[k] N),
@@ -273,6 +273,6 @@ noncomputable def naturalCoactionEquiv₂ : (C ⊗[k] D →ₗc[k] E) ≃ Natura
 
 theorem naturalCoactionEquiv₂_family (f : C ⊗[k] D →ₗc[k] E)
     (M : FGComoduleCat.{u, v, v} k C) (N : FGComoduleCat.{u, w, w} k D) :
-    (naturalCoactionEquiv₂ f).family.1 M N = externalCoactAlong M N f.toLinearMap := rfl
+    (naturalCoactionEquiv₂ f).family.val M N = externalCoactAlong M N f.toLinearMap := rfl
 
 end LeanPool.ComoduleReconstruction

@@ -58,7 +58,7 @@ theorem relative_phase_powers_eq_exp (h A B : ℝ) (n : ℕ) (hh : 0 ≤ h)
   rw [harmonicPhaseStep_eq_exp h A hh hA hA', harmonicPhaseStep_eq_exp h B hh hB hB']
   rw [show star (Complex.exp ((centeredPhaseAngle h A:ℂ)*Complex.I)) =
       Complex.exp (-((centeredPhaseAngle h A:ℂ)*Complex.I)) by simp [← Complex.exp_conj, mul_neg],
-    ← Complex.exp_add, ← Complex.exp_nat_mul]
+    ← Complex.exp_add, ← Complex.exp_natCast_mul]
   push_cast
   ring_nf
 

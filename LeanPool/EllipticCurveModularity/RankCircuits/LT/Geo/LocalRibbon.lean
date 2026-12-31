@@ -95,7 +95,7 @@ theorem Sail.ribbon (s : Sail i σ n) (hi : IsEmbedding i) (cσ : Continuous σ)
   refine ⟨continuous_traceDet.comp (continuous_bfold (GL2.continuous_map cσ) n),
     continuous_whirl _ cσ _, emb.continuous,
     continuous_traceDet.comp ((glmap_emb hi).continuous.comp
-      ((continuous_subtype_val.pow _).mul continuous_const)),
+      ((continuous_subtypeVal.pow _).mul continuous_const)),
     (fun y => by simpa using s.fiber hδ y), s.stabilizer hδ, ?_⟩
   intro g₀
   let d := s.drift hδ K hK

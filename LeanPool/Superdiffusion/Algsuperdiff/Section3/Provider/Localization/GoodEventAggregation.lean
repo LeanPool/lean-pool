@@ -255,12 +255,12 @@ theorem responseJ_perturb_le_three_mul_responseJ_cube_ae_forall_loads
               responseSensitivityConst d *
                 (vecNormSq p *
                     ((3 : ℝ) ^ (4 * Q.scale) *
-                      underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2) *
+                      underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2) *
                     (lambdaSq Q (1 / 8) (.finite 2)
                       (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ +
                   |vecDot p q| *
                       ((3 : ℝ) ^ (4 * Q.scale) *
-                        underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2) *
+                        underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2) *
                     (lambdaSq Q (1 / 8) (.finite 2)
                       (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ ^ 2) := by
   let : NeZero d := neZero_of_abkModel M
@@ -284,7 +284,7 @@ theorem responseJ_perturb_le_three_mul_responseJ_cube_ae_forall_loads
       (unitRescaledCutoffCoeff M Q n omega) p q :=
     responseJ_nonneg _ _ p q
   have hT : (0 : ℝ) ≤ (3 : ℝ) ^ (4 * Q.scale) *
-      underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2 := by positivity
+      underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2 := by positivity
   -- The response gate collapses the switch's leading factor to `3`.
   have hlead : 1 + 1 + responseSensitivityConst d *
         (incrementUnitCube₂ Q n L omega).gradientW1Infinity *
@@ -315,7 +315,7 @@ theorem responseJ_perturb_le_three_mul_responseJ_cube_ae_forall_loads
           (unitRescaledCutoffCoeff M Q n omega))⁻¹ ≤
       vecNormSq p *
           ((3 : ℝ) ^ (4 * Q.scale) *
-            underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2) *
+            underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2) *
         (lambdaSq Q (1 / 8) (.finite 2)
           (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ :=
     mul_le_mul
@@ -329,7 +329,7 @@ theorem responseJ_perturb_le_three_mul_responseJ_cube_ae_forall_loads
           (unitRescaledCutoffCoeff M Q n omega))⁻¹ ^ 2 ≤
       |vecDot p q| *
           ((3 : ℝ) ^ (4 * Q.scale) *
-            underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2) *
+            underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2) *
         (lambdaSq Q (1 / 8) (.finite 2)
           (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ ^ 2 :=
     mul_le_mul
@@ -349,12 +349,12 @@ theorem responseJ_perturb_le_three_mul_responseJ_cube_ae_forall_loads
       responseSensitivityConst d *
         (vecNormSq p *
             ((3 : ℝ) ^ (4 * Q.scale) *
-              underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2) *
+              underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2) *
             (lambdaSq Q (1 / 8) (.finite 2)
               (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ +
           |vecDot p q| *
               ((3 : ℝ) ^ (4 * Q.scale) *
-                underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2) *
+                underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2) *
             (lambdaSq Q (1 / 8) (.finite 2)
               (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ ^ 2) := by
     rw [inv_one, mul_one]
@@ -415,14 +415,14 @@ theorem responseJ_injection_priced_ae_forall_loads (d : ℕ) :
                             (3 : ℝ) ^ (4 * (Q.scale : ℝ) -
                               2 * M.gamma * (Q.scale : ℝ))) *
                           underlineW2Gauge Q
-                            (shellIncrement omega.1 (Q.scale - (hgap : ℤ)) L) ^ 2 := by
+                            (shellIncrement omega.val (Q.scale - (hgap : ℤ)) L) ^ 2 := by
   obtain ⟨C, hC0, hcont⟩ := shom_continuity d
   refine ⟨C, hC0, ?_⟩
   intro M m0 E hm0 hstate hCE hgammaE Ccg hCcg Q hgap L hnL hnm0 hgh
   let : NeZero d := neZero_of_abkModel M
   set n : ℤ := Q.scale - (hgap : ℤ) with hndef
   have hnQ : n ≤ Q.scale := by rw [hndef]; omega
-  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.2
+  have hE1 : (1 : ℝ) ≤ (E : ℝ) := E.property
   have hE0 : (0 : ℝ) < (E : ℝ) := lt_of_lt_of_le one_pos hE1
   have hgamma1 : M.gamma ≤ 1 := by
     have hinv : ((E : ℝ))⁻¹ ≤ 1 := by rw [inv_le_one₀ hE0]; exact hE1
@@ -433,8 +433,8 @@ theorem responseJ_injection_priced_ae_forall_loads (d : ℕ) :
   obtain ⟨hquarter, -, -, -, -⟩ :=
     hcont M m0 E hm0 hstate hCE hgammaE n (n - 1) (by omega) hnm0
   have hsigp : (0 : ℝ) < ((Annealed.sigmaBar M (n - 1) : ℝ)) :=
-    (Annealed.sigmaBar M (n - 1)).2
-  have hsign : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).2
+    (Annealed.sigmaBar M (n - 1)).property
+  have hsign : (0 : ℝ) < ((Annealed.sigmaBar M n : ℝ)) := (Annealed.sigmaBar M n).property
   have hquart : ((Annealed.sigmaBar M n : ℝ))⁻¹ ≤
       4 * ((Annealed.sigmaBar M (n - 1) : ℝ))⁻¹ := by
     have hpos4 : (0 : ℝ) < 1 / 4 * ((Annealed.sigmaBar M (n - 1) : ℝ)) := by
@@ -451,7 +451,7 @@ theorem responseJ_injection_priced_ae_forall_loads (d : ℕ) :
     inv_lambdaSq_le_of_mem_goodLocalEvent_ae M hCcg Q hnQ]
     with omega hend hell homega v hv
   set S : ℝ := ((Annealed.sigmaBar M (n - 1) : ℝ))⁻¹ with hS
-  set W : ℝ := underlineW2Gauge Q (shellIncrement omega.1 n L) with hW
+  set W : ℝ := underlineW2Gauge Q (shellIncrement omega.val n L) with hW
   set G : ℝ := (3 : ℝ) ^ (4 * Q.scale) with hG
   set Lam : ℝ := (Ch02.lambdaSq Q (1 / 8) (Ch02.MultiscaleExponent.finite 2)
     (coefficientCutoffTriadicCoeffFamily M n omega))⁻¹ with hLam
@@ -548,7 +548,7 @@ theorem responseJ_injection_priced_ae_forall_cubes_and_loads (d : ℕ) :
                             (3 : ℝ) ^ (4 * (Q.scale : ℝ) -
                               2 * M.gamma * (Q.scale : ℝ))) *
                           underlineW2Gauge Q
-                            (shellIncrement omega.1 (Q.scale - (hgap : ℤ)) L) ^ 2 := by
+                            (shellIncrement omega.val (Q.scale - (hgap : ℤ)) L) ^ 2 := by
   obtain ⟨C, hC0, hmain⟩ := responseJ_injection_priced_ae_forall_loads d
   refine ⟨C, hC0, ?_⟩
   intro M m0 E hm0 hstate hCE hgammaE Ccg hCcg

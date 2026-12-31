@@ -40,7 +40,7 @@ theorem prod_heatKernel_mul_exp_le {ι : Type*} [Fintype ι] (a : ℝ) {t : ℝ}
           (fun i _ => heatKernel_mul_exp_oneNorm_le a ht _)
     _ = _ := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
-        mul_pow, ← Real.exp_nat_mul]
+        mul_pow, ← Real.exp_natCast_mul]
       congr 2
       congr 1
       ring
@@ -69,7 +69,7 @@ theorem collisionKernel_mul_exp_weight_le {n : ℕ} (α : CollisionPair n) (θ :
     exact mul_nonneg (by positivity) (scalarDensity_pos θ ht).le
   have he : 2 * (2 * a) ^ 2 * (t / 2) +
       2 * (Fintype.card (Spectator α) : ℝ) * a ^ 2 * t = 2 * n * a ^ 2 * t := by
-    have hn : 2 ≤ n := by have h := α.2; have hlt := α.1.2.isLt; omega
+    have hn : 2 ≤ n := by have h := α.property; have hlt := α.val.2.isLt; omega
     rw [card_spectator, Nat.cast_sub hn]
     push_cast
     ring

@@ -95,9 +95,9 @@ private theorem localDegreeSet_card_le_degreeWidth
 /-- Fourier modes on `Circle` agree with complex exponentials on representatives in `ℝ`. -/
 private lemma fourier_mk_eq_exp
     (n : ℤ) (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
+    (AddCircle.fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
       Complex.exp (Complex.I * (n : ℂ) * θ) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   simp only [T, HermiteLEAN.T]
   push_cast
@@ -106,13 +106,13 @@ private lemma fourier_mk_eq_exp
 /-- The phase law rewritten in the `Circle`/`fourier` normal form used by the circle inputs. -/
 private theorem productBasisPhaseLawCircle
     {d : ℕ} (κ α : MultiIndex d) (t : Circle) (z : CSpace d) :
-    PhiKappaAlpha κ α (fun q => (fourier (1 : ℤ) t : ℂ) * z q) =
-      (fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t : ℂ) *
+    PhiKappaAlpha κ α (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q) =
+      (AddCircle.fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t : ℂ) *
         PhiKappaAlpha κ α z := by
   induction t using Quotient.inductionOn with
   | h θ =>
     have hrot :
-        (fun q => (fourier (1 : ℤ) (QuotientAddGroup.mk θ : Circle) : ℂ) * z q) =
+        (fun q => (AddCircle.fourier (1 : ℤ) (QuotientAddGroup.mk θ : Circle) : ℂ) * z q) =
           fun q => Complex.exp (Complex.I * θ) * z q := by
       funext q
       rw [fourier_mk_eq_exp]
@@ -136,9 +136,9 @@ private theorem localOrbit_eq_positiveFrequencyPolynomial
     {d : ℕ} (κ : MultiIndex d) (j : MultiIndex d) (M : ℕ) (G : FiniteHermiteSum d)
     (z : CSpace d) :
     (fun t : Circle =>
-      (fourier (totalDegree κ : ℤ) t : ℂ) *
+      (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
         evalHermiteSum κ (localPart j M G)
-          (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) =
+          (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) =
       positiveFrequencyPolynomial (localDegreeSet j M G) (orbitCoeff κ j M G z) := by
   funext t
   classical
@@ -147,27 +147,28 @@ private theorem localOrbit_eq_positiveFrequencyPolynomial
     simp [s, localPart_support_image_totalDegree (j := j) (M := M) (G := G)]
   have hgroup :=
     Finset.sum_image' (s := s) (g := totalDegree)
-      (f := fun n : ℕ => orbitCoeff κ j M G z n * fourier (n : ℤ) t)
+      (f := fun n : ℕ => orbitCoeff κ j M G z n * AddCircle.fourier (n : ℤ) t)
       (h := fun α : MultiIndex d =>
-        ((localPart j M G).coeff α * PhiKappaAlpha κ α z) * fourier (totalDegree α : ℤ) t)
+        ((localPart j M G).coeff α * PhiKappaAlpha κ α z) * AddCircle.fourier (totalDegree α : ℤ) t)
       (eq := by
         intro α hα
         unfold orbitCoeff
         change
           (∑ β ∈ (localPart j M G).support.filter (fun β => totalDegree β = totalDegree α),
               (localPart j M G).coeff β * PhiKappaAlpha κ β z) *
-            fourier (totalDegree α : ℤ) t =
+            AddCircle.fourier (totalDegree α : ℤ) t =
             ∑ j_1 ∈ s with totalDegree j_1 = totalDegree α,
               ((localPart j M G).coeff j_1 * PhiKappaAlpha κ j_1 z) *
-                fourier (totalDegree j_1 : ℤ) t
+                AddCircle.fourier (totalDegree j_1 : ℤ) t
         rw [Finset.sum_mul]
         refine Finset.sum_congr rfl ?_
         simp_all)
   calc
-    (fourier (totalDegree κ : ℤ) t : ℂ) *
-        evalHermiteSum κ (localPart j M G) (fun q => (fourier (1 : ℤ) t : ℂ) * z q)
+    (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
+        evalHermiteSum κ (localPart j M G) (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)
       = ∑ α ∈ s,
-          ((localPart j M G).coeff α * PhiKappaAlpha κ α z) * fourier (totalDegree α : ℤ) t := by
+          ((localPart j M G).coeff α * PhiKappaAlpha κ α z) *
+              AddCircle.fourier (totalDegree α : ℤ) t := by
             unfold evalHermiteSum
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl ?_
@@ -177,21 +178,23 @@ private theorem localOrbit_eq_positiveFrequencyPolynomial
                 ((totalDegree κ : ℤ) + ((totalDegree α : ℤ) - (totalDegree κ : ℤ))) =
                   (totalDegree α : ℤ) := by omega
             calc
-              (fourier (totalDegree κ : ℤ) t : ℂ) *
+              (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
                   ((localPart j M G).coeff α *
-                    ((fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t : ℂ) *
+                    ((AddCircle.fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t : ℂ) *
                       PhiKappaAlpha κ α z))
                   = ((localPart j M G).coeff α * PhiKappaAlpha κ α z) *
-                      ((fourier (totalDegree κ : ℤ) t : ℂ) *
-                        (fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t : ℂ)) := by
+                      ((AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
+                        (AddCircle.fourier (((totalDegree α : ℤ) - (totalDegree κ : ℤ)) : ℤ) t :
+                            ℂ)) := by
                           ring
               _ = ((localPart j M G).coeff α * PhiKappaAlpha κ α z) *
-                    (fourier (totalDegree α : ℤ) t : ℂ) := by
-                      rw [← fourier_add]
+                    (AddCircle.fourier (totalDegree α : ℤ) t : ℂ) := by
+                      rw [← AddCircle.fourier_add]
                       simp [hadd]
-    _ = ∑ n ∈ s.image totalDegree, orbitCoeff κ j M G z n * fourier (n : ℤ) t := by
+    _ = ∑ n ∈ s.image totalDegree, orbitCoeff κ j M G z n * AddCircle.fourier (n : ℤ) t := by
           exact hgroup.symm
-    _ = ∑ n ∈ localDegreeSet j M G, orbitCoeff κ j M G z n * fourier (n : ℤ) t := by rw [hs]
+    _ = ∑ n ∈ localDegreeSet j M G, orbitCoeff κ j M G z n * AddCircle.fourier (n : ℤ) t := by
+        rw [hs]
     _ = positiveFrequencyPolynomial (localDegreeSet j M G) (orbitCoeff κ j M G z) t := by
           simp [positiveFrequencyPolynomial]
 
@@ -201,9 +204,9 @@ private theorem localOrbit_hasPositiveFrequencySupport
     (z : CSpace d) :
     HasPositiveFrequencySupport
       (fun t : Circle =>
-        (fourier (totalDegree κ : ℤ) t : ℂ) *
+        (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
           evalHermiteSum κ (localPart j M G)
-            (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+            (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
       (localDegreeSet j M G) :=
   ⟨orbitCoeff κ j M G z, localOrbit_eq_positiveFrequencyPolynomial (κ := κ)
     (j := j) (M := M) (G := G) z⟩
@@ -214,9 +217,9 @@ private theorem localOrbit_hasBandlimitedSupport
     (z : CSpace d) :
     HasBandlimitedSupport
       (fun t : Circle =>
-        (fourier (totalDegree κ : ℤ) t : ℂ) *
+        (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
           evalHermiteSum κ (localPart j M G)
-            (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+            (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
       (degreeIntervalLower j M) (degreeWidth j M) := by
   obtain ⟨c, hc⟩ := zeroPaddingBand
     (N := degreeIntervalLower j M) (L := degreeWidth j M)
@@ -287,65 +290,66 @@ private lemma rho_unit_mul (u a b : ℂ) (hu : ‖u‖ = 1) :
 private def localOrbit
     {d : ℕ} (κ : MultiIndex d) (j : MultiIndex d) (M : ℕ)
     (G : FiniteHermiteSum d) (z : CSpace d) (t : Circle) : ℂ :=
-  (fourier (totalDegree κ : ℤ) t : ℂ) *
+  (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
     evalHermiteSum κ (localPart j M G)
-      (fun q => (fourier (1 : ℤ) t : ℂ) * z q)
+      (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)
 
 /-- Multiplying by the correcting Fourier phase does not change the orbitwise mass. -/
 private lemma localOrbit_norm_sq
     {d : ℕ} (κ : MultiIndex d) (j : MultiIndex d) (M : ℕ)
     (G : FiniteHermiteSum d) (z : CSpace d) (t : Circle) :
     ‖evalHermiteSum κ (localPart j M G)
-        (fun q => (fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2 =
+        (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2 =
       ‖localOrbit κ j M G z t‖ ^ 2 := by
   unfold localOrbit
-  rw [norm_mul, show ‖(fourier (totalDegree κ : ℤ) t : ℂ)‖ = 1 by
-    simp [fourier_apply, Circle.norm_coe], one_mul]
+  rw [norm_mul, show ‖(AddCircle.fourier (totalDegree κ : ℤ) t : ℂ)‖ = 1 by
+    simp [AddCircle.fourier_apply, Circle.norm_coe], one_mul]
 
 /-- The defect term is invariant under the same unit-phase correction. -/
 private lemma localOrbit_defect_sq
     {d : ℕ} (κ : MultiIndex d) (j : MultiIndex d) (M : ℕ)
     (G : FiniteHermiteSum d) (z : CSpace d) (t : Circle) :
-    rho (nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+    rho (nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
       (evalHermiteSum κ (localPart j M G)
-        (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) ^ 2 =
+        (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) ^ 2 =
       rho (nuKappa κ z) (localOrbit κ j M G z t) ^ 2 := by
   have h0 : totalDegree (0 : MultiIndex d) = 0 := by simp [totalDegree]
   have hphase :=
     productBasisPhaseLawCircle (κ := κ) (α := (0 : MultiIndex d)) t z
   have hphase' :
-      nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q) =
-        (fourier (-(totalDegree κ : ℤ)) t : ℂ) * nuKappa κ z := by simpa [nuKappa, h0] using hphase
-  have hu : ‖(fourier (totalDegree κ : ℤ) t : ℂ)‖ = 1 := by
-    simp [fourier_apply, Circle.norm_coe]
+      nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q) =
+        (AddCircle.fourier (-(totalDegree κ : ℤ)) t : ℂ) * nuKappa κ z := by simpa [nuKappa,
+            h0] using hphase
+  have hu : ‖(AddCircle.fourier (totalDegree κ : ℤ) t : ℂ)‖ = 1 := by
+    simp [AddCircle.fourier_apply, Circle.norm_coe]
   have hphaseρ :=
     rho_unit_mul
-      (u := (fourier (totalDegree κ : ℤ) t : ℂ))
-      (a := nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+      (u := (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ))
+      (a := nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
       (b := evalHermiteSum κ (localPart j M G)
-        (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+        (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
       hu
   have hmain :
-      rho (nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+      rho (nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
         (evalHermiteSum κ (localPart j M G)
-          (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) =
+          (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) =
       rho (nuKappa κ z) (localOrbit κ j M G z t) := by
     calc
-      rho (nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+      rho (nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
           (evalHermiteSum κ (localPart j M G)
-            (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+            (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
         = rho
-            ((fourier (totalDegree κ : ℤ) t : ℂ) *
-              nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
-            ((fourier (totalDegree κ : ℤ) t : ℂ) *
+            ((AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
+              nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
+            ((AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
               evalHermiteSum κ (localPart j M G)
-                (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) := by simpa using hphaseρ.symm
+                (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) := by simpa using hphaseρ.symm
       _ = rho (nuKappa κ z) (localOrbit κ j M G z t) := by
             rw [hphase']
             have hcancel :
-                (fourier (totalDegree κ : ℤ) t : ℂ) *
-                    (fourier (-(totalDegree κ : ℤ)) t : ℂ) = 1 := by
-              rw [← fourier_add]
+                (AddCircle.fourier (totalDegree κ : ℤ) t : ℂ) *
+                    (AddCircle.fourier (-(totalDegree κ : ℤ)) t : ℂ) = 1 := by
+              rw [← AddCircle.fourier_add]
               simp
             rw [localOrbit, ← mul_assoc, hcancel, one_mul]
   exact congrArg (fun x : ℝ => x ^ 2) hmain
@@ -356,10 +360,10 @@ private lemma integrable_localOrbit_mass
     (G : FiniteHermiteSum d) (z : CSpace d) :
     Integrable (fun t : Circle => ‖localOrbit κ j M G z t‖ ^ 2) AddCircle.haarAddCircle := by
   have hrot : Continuous (fun t : Circle => fun q : Fin d =>
-      (fourier (1 : ℤ) t : ℂ) * z q) := by continuity
+      (AddCircle.fourier (1 : ℤ) t : ℂ) * z q) := by continuity
   have hcont : Continuous (fun t : Circle => ‖localOrbit κ j M G z t‖ ^ 2) := by
     unfold localOrbit
-    refine (((fourier (totalDegree κ : ℤ)).continuous.mul
+    refine (((AddCircle.fourier (totalDegree κ : ℤ)).continuous.mul
       ((continuous_evalHermiteSum (κ := κ) (localPart j M G)).comp hrot)).norm.pow 2).congr ?_
     intro t
     rfl
@@ -375,10 +379,10 @@ private lemma integrable_localOrbit_defect
     Integrable (fun t : Circle => rho (nuKappa κ z) (localOrbit κ j M G z t) ^ 2)
       AddCircle.haarAddCircle := by
   have hrot : Continuous (fun t : Circle => fun q : Fin d =>
-      (fourier (1 : ℤ) t : ℂ) * z q) := by continuity
+      (AddCircle.fourier (1 : ℤ) t : ℂ) * z q) := by continuity
   have hloc : Continuous (fun t : Circle => localOrbit κ j M G z t) := by
     unfold localOrbit
-    exact ((fourier (totalDegree κ : ℤ)).continuous.mul
+    exact ((AddCircle.fourier (totalDegree κ : ℤ)).continuous.mul
       ((continuous_evalHermiteSum (κ := κ) (localPart j M G)).comp hrot))
   have hcont : Continuous (fun t : Circle => rho (nuKappa κ z) (localOrbit κ j M G z t) ^ 2) := by
     have hnu : Continuous (fun _ : Circle => nuKappa κ z) := continuous_const
@@ -397,14 +401,14 @@ private lemma localOrbit_mass_lintegral
     ∫⁻ t : Circle,
         ENNReal.ofReal
           (‖evalHermiteSum κ (localPart j M G)
-            (fun q => (fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2)
+            (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2)
       ∂ AddCircle.haarAddCircle =
       ENNReal.ofReal (circleL2NormSq (localOrbit κ j M G z)) := by
   calc
     ∫⁻ t : Circle,
         ENNReal.ofReal
           (‖evalHermiteSum κ (localPart j M G)
-            (fun q => (fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2)
+            (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2)
       ∂ AddCircle.haarAddCircle
       = ∫⁻ t : Circle, ENNReal.ofReal (‖localOrbit κ j M G z t‖ ^ 2)
           ∂ AddCircle.haarAddCircle := by
@@ -424,18 +428,18 @@ private lemma localOrbit_defect_lintegral
     (G : FiniteHermiteSum d) (z : CSpace d) :
     ∫⁻ t : Circle,
         ENNReal.ofReal
-          (rho (nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+          (rho (nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
             (evalHermiteSum κ (localPart j M G)
-              (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) ^ 2)
+              (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) ^ 2)
       ∂ AddCircle.haarAddCircle =
       ENNReal.ofReal
         (circleL2NormSq (fun t : Circle => rho (nuKappa κ z) (localOrbit κ j M G z t))) := by
   calc
     ∫⁻ t : Circle,
         ENNReal.ofReal
-          (rho (nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+          (rho (nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
             (evalHermiteSum κ (localPart j M G)
-              (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) ^ 2)
+              (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) ^ 2)
       ∂ AddCircle.haarAddCircle
       = ∫⁻ t : Circle,
           ENNReal.ofReal (rho (nuKappa κ z) (localOrbit κ j M G z t) ^ 2)
@@ -537,7 +541,7 @@ private lemma annulusMass_localOrbit_lintegral
             ∫⁻ t : Circle,
               ENNReal.ofReal
                 (‖evalHermiteSum κ (localPart j M G)
-                  (fun q => (fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2)
+                  (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)‖ ^ 2)
             ∂ AddCircle.haarAddCircle
           else 0
         ∂ gaussianMeasure d := by
@@ -643,9 +647,9 @@ private lemma defectAnnulusMass_localOrbit_lintegral
           if z ∈ productAnnulus j then
             ∫⁻ t : Circle,
               ENNReal.ofReal
-                (rho (nuKappa κ (fun q => (fourier (1 : ℤ) t : ℂ) * z q))
+                (rho (nuKappa κ (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q))
                   (evalHermiteSum κ (localPart j M G)
-                    (fun q => (fourier (1 : ℤ) t : ℂ) * z q)) ^ 2)
+                    (fun q => (AddCircle.fourier (1 : ℤ) t : ℂ) * z q)) ^ 2)
             ∂ AddCircle.haarAddCircle
           else 0
         ∂ gaussianMeasure d := by

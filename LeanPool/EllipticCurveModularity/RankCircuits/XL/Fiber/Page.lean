@@ -45,7 +45,7 @@ lemma tame_plinth (q : Primes) : ¬ q.val ∣ plinth q := by
   unfold plinth
   split
   next e => rw [e]; decide
-  next e => exact fun d => e ((Nat.prime_dvd_prime_iff_eq q.2 (by decide)).mp d)
+  next e => exact fun d => e ((Nat.prime_dvd_prime_iff_eq q.property (by decide)).mp d)
 
 lemma away_ne {n} (h : ¬ q.val ∣ n) : n ≠ 0 :=
   fun e => h (e ▸ dvd_zero _)
@@ -144,7 +144,7 @@ lemma plinth_dvd : plinth q ∣ A.M := A.step.trans A.N_dvd
 lemma large : 3 ≤ A.M :=
   (pedestal q).large.trans (Nat.le_of_dvd (NeZero.pos _) A.plinth_dvd)
 
-lemma coprime : q.val.Coprime A.N := q.2.coprime_iff_not_dvd.mpr A.tame
+lemma coprime : q.val.Coprime A.N := q.property.coprime_iff_not_dvd.mpr A.tame
 
 lemma roots : HasRoots A.K A.M :=
   roots_mul ((roots_away A.tame).mono A.snow_le)
@@ -156,7 +156,7 @@ lemma roots_plinth : HasRoots A.K (plinth q) :=
 
 lemma depth (k : ℕ) : q.val ^ k ∣ A.M ↔ k ≤ A.n := by
   rw [M_eq,(A.coprime.pow_left _).dvd_mul_left,
-    Nat.pow_dvd_pow_iff_le_right q.2.one_lt]
+    Nat.pow_dvd_pow_iff_le_right q.property.one_lt]
 
 instance : Preorder (Page q) where
   le a b := a.M ∣ b.M ∧ a.toTerrace ≤ b.toTerrace
@@ -168,10 +168,10 @@ lemma mono_n {A B : Page q} (h : A ≤ B) : A.n ≤ B.n :=
 
 lemma cofinal (q) (m : ℕ) (hm : m ≠ 0) (T : Terrace q) :
     ∃ A : Page q, m ∣ A.M ∧ T ≤ A.toTerrace := by
-  obtain ⟨n,d,h,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm _ q.2.ne_one
+  obtain ⟨n,d,h,rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hm _ q.property.ne_one
   obtain ⟨K,t,f⟩ := exists_ge_ge T (frost q n)
   refine ⟨⟨K,plinth q * d,?_,dvd_mul_right ..,n,f⟩,?_,t⟩
-  · rw [q.2.dvd_mul]
+  · rw [q.property.dvd_mul]
     exact not_or.mpr ⟨tame_plinth q,h⟩
   rw [M_eq, mul_comm _ d]
   exact mul_dvd_mul (dvd_mul_left ..) dvd_rfl

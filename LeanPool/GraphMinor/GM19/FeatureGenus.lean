@@ -236,10 +236,10 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
   have : CompactSpace R := isCompact_iff_compactSpace.mp hW.isOpen.isClosed_compl.isCompact
   let D := D₁ ⊕ R
   have hne : Nonempty D := ⟨.inl ⟨_, ew_mem_dsk a b c⟩⟩
-  let Q : D → Y := Sum.elim (fun x ↦ (f x.1).1) fun y ↦ y.1
-  have hfc : Continuous fun x : D₁ ↦ f x.1 := hf.1.comp_continuous continuous_subtype_val fun x ↦
-    x.2
-  have hQ : Continuous Q := (continuous_subtype_val.comp hfc).sumElim continuous_subtype_val
+  let Q : D → Y := Sum.elim (fun x ↦ (f x.val).val) fun y ↦ y.val
+  have hfc : Continuous fun x : D₁ ↦ f x.val := hf.1.comp_continuous continuous_subtypeVal fun x ↦
+    x.property
+  have hQ : Continuous Q := (continuous_subtypeVal.comp hfc).sumElim continuous_subtypeVal
   have hF : Continuous (ψ ∘ Q) := hψ.comp hQ
   have hQs : Surjective Q := fun y ↦ by
     by_cases hy : y ∈ W
@@ -249,11 +249,11 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
     · exact ⟨.inr ⟨y, hy⟩, rfl⟩
   have hFs : Surjective (ψ ∘ Q) := hsurj.comp hQs
   let gD : (Fin (2 * a + b) → ZMod 2) → D → ZMod 2 := fun v ↦ Sum.elim (fun x ↦ gz a b c
-    (loopV a b v) x.1.2) fun _ ↦ 0
+    (loopV a b v) x.val.2) fun _ ↦ 0
   have hg0 : ∀ v x, Q x ∈ bd Y → gD v x = 0 := fun v x hx ↦ by
     rcases x with x | x
-    · have h₁ : f x.1 ∈ bd W := (mem_bd_sub hW.isOpen).mpr hx
-      exact gz_free v (mem_free_of_bd hf x.2 h₁)
+    · have h₁ : f x.val ∈ bd W := (mem_bd_sub hW.isOpen).mpr hx
+      exact gz_free v (mem_free_of_bd hf x.property h₁)
     · rfl
   have hcl : ∀ v (c' : ZMod 2), IsClosed {p : D × D | (ψ ∘ Q) p.1 = (ψ ∘ Q) p.2
     ∧ gD v p.2 - gD v p.1 = c'} := by
@@ -277,8 +277,8 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
           simp only [E₁, hc, and_false, mem_ofPred_eq, mem_empty_iff_false]
         rw [e₁]
         exact isClosed_empty
-    let T : Set (D₁ × D₁) := {p | PRel (sW (ew a b c)) p.1.1 p.2.1 ∧ gz a b c
-      (loopV a b v) p.2.1.2 - gz a b c (loopV a b v) p.1.1.2 = c'}
+    let T : Set (D₁ × D₁) := {p | PRel (sW (ew a b c)) p.1.val p.2.val ∧ gz a b c
+      (loopV a b v) p.2.val.2 - gz a b c (loopV a b v) p.1.val.2 = c'}
     have hT : IsClosed T := by
       have e₁ : T = (fun p : D₁ × D₁ ↦ (((p.1, 0), (p.2, c')) : (Dsk (sW (ew a b c)) × ZMod 2) ×
         (Dsk (sW (ew a b c)) × ZMod 2))) ⁻¹'
@@ -291,7 +291,7 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
           rw [← h]
           ring
         · intro h
-          have : -gz a b c (loopV a b v) p.1.1.2 = -gz a b c (loopV a b v) p.2.1.2 + c' := h
+          have : -gz a b c (loopV a b v) p.1.val.2 = -gz a b c (loopV a b v) p.2.val.2 + c' := h
           linear_combination this
       rw [e₁]
       exact hrel.preimage (by fun_prop)
@@ -320,12 +320,12 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
         simp only at h₁ h₂
         rcases hfib _ _ h₁ with h₃ | ⟨h₃, h₄⟩
         · rcases x with x | x <;> rcases y with y | y
-          · have h₄ : f x.1 = f y.1 := Subtype.ext h₃
-            exact .inl (.inr ⟨(x, y), ⟨(hf.2.2 _ x.2 _ y.2).mp h₄, h₂⟩, rfl⟩)
-          · have h₄ : (f x.1).1 = y.1 := h₃
-            exact absurd (h₄ ▸ (f x.1).2) y.2
-          · have h₄ : x.1 = (f y.1).1 := h₃
-            exact absurd (h₄.symm ▸ (f y.1).2) x.2
+          · have h₄ : f x.val = f y.val := Subtype.ext h₃
+            exact .inl (.inr ⟨(x, y), ⟨(hf.2.2 _ x.property _ y.property).mp h₄, h₂⟩, rfl⟩)
+          · have h₄ : (f x.val).val = y.val := h₃
+            exact absurd (h₄ ▸ (f x.val).property) y.property
+          · have h₄ : x.val = (f y.val).val := h₃
+            exact absurd (h₄.symm ▸ (f y.val).property) x.property
           · have h₄ : x = y := Subtype.ext h₃
             subst h₄
             exact .inr ⟨rfl, ⟨x, rfl⟩, by simpa using h₂.symm⟩
@@ -338,8 +338,8 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
           rw [hg0 v x h₁, hg0 v y h₂, h₄, sub_zero]
         · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h₃
           refine ⟨?_, h₂⟩
-          have h₄ : f x'.1 = f y'.1 := (hf.2.2 _ x'.2 _ y'.2).mpr h₁
-          exact congrArg (fun z : W ↦ ψ z.1) h₄
+          have h₄ : f x'.val = f y'.val := (hf.2.2 _ x'.property _ y'.property).mpr h₁
+          exact congrArg (fun z : W ↦ ψ z.val) h₄
         · simp only at h₁ h₂ h₃
           subst h₁
           exact ⟨rfl, by simpa using h₃.symm⟩
@@ -350,7 +350,7 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
   have hBd : ∀ v, BdTriv (φ v) := fun v ↦ hB v fun x hx ↦ hg0 v x (hbd _ hx)
   let cl : (Fin (2 * a + b) → ZMod 2) → KCl S (ZMod 2) := fun v ↦ Quotient.mk (kSetoid S
     (ZMod 2)) ⟨φ v, hφ v, hBd v⟩
-  have hprim : ∀ v, IsPrim (fun x y : W ↦ φ v (ψ x.1) (ψ y.1)) (pmap f) (gz a b c (loopV a b v))
+  have hprim : ∀ v, IsPrim (fun x y : W ↦ φ v (ψ x.val) (ψ y.val)) (pmap f) (gz a b c (loopV a b v))
     := fun v ↦ by
     obtain ⟨N, hN₁, hN₂⟩ := hN v
     have hba : ∀ z ∈ closedBall (0 : ℂ) 1, ((0 : ℕ), z) ∈ Dsk (sW (ew a b c))
@@ -362,9 +362,9 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
     have hPc : ContinuousOn P (closedBall 0 1) := by
       rw [continuousOn_iff_continuous_domRestrict]
       have e₁ : (closedBall (0 : ℂ) 1).domRestrict P = Sum.inl ∘ fun z : closedBall (0 : ℂ) 1 ↦
-        (⟨(0, z.1), hba z.1 z.2⟩ : D₁) := by
+        (⟨(0, z.val), hba z.val z.property⟩ : D₁) := by
         funext z
-        exact hP z.1 z.2
+        exact hP z.val z.property
       rw [e₁]
       refine continuous_inl.comp (Continuous.subtype_mk ?_ _)
       fun_prop
@@ -375,17 +375,19 @@ theorem genus_le {ψ : Y → S} (hψ : Continuous ψ) (hsurj : Surjective ψ) (h
     exact h₂
   have hinj : Injective cl := fun v v' he ↦ by
     obtain ⟨h, N, hN₁, hN₂⟩ : CohRel (φ v) (φ v') := Quotient.exact he
-    have hr : CohRel (fun x y : W ↦ φ v (ψ x.1) (ψ y.1)) (fun x y : W ↦ φ v' (ψ x.1) (ψ y.1)) := by
-      have hc : Continuous fun x : W ↦ ψ x.1 := hψ.comp continuous_subtype_val
-      refine ⟨fun x ↦ h (ψ x.1), (fun p : W × W ↦ (ψ p.1.1, ψ p.2.1)) ⁻¹' N, fun x ↦ ?_,
+    have hr : CohRel (fun x y : W ↦ φ v (ψ x.val) (ψ y.val)) (fun x y : W ↦ φ v' (ψ x.val)
+        (ψ y.val)) := by
+      have hc : Continuous fun x : W ↦ ψ x.val := hψ.comp continuous_subtypeVal
+      refine ⟨fun x ↦ h (ψ x.val), (fun p : W × W ↦ (ψ p.1.val, ψ p.2.val)) ⁻¹' N, fun x ↦ ?_,
         fun x y hxy ↦ hN₂ _ _ hxy⟩
-      have hc' : Continuous fun p : W × W ↦ (ψ p.1.1, ψ p.2.1) := (hc.comp continuous_fst).prodMk
+      have hc' : Continuous fun p : W × W ↦ (ψ p.1.val, ψ p.2.val) :=
+          (hc.comp continuous_fst).prodMk
         (hc.comp continuous_snd)
       exact hc'.continuousAt.preimage_mem_nhds (hN₁ _)
     funext k
-    have h₁ := lval_rel hf (hprim v) (hprim v') hr k.2
-    rw [lval_gz v (by have := k.2; omega), lval_gz v' (by have := k.2; omega)] at h₁
-    simpa [loopV, k.2] using h₁
+    have h₁ := lval_rel hf (hprim v) (hprim v') hr k.isLt
+    rw [lval_gz v (by have := k.isLt; omega), lval_gz v' (by have := k.isLt; omega)] at h₁
+    simpa [loopV, k.isLt] using h₁
   have hcard : Nat.card (KCl S (ZMod 2)) = 2 ^ (2 * a₀ + b₀) := by
     rw [card_kCl hfS, card_lam_two]
   have : Finite (KCl S (ZMod 2)) := Nat.finite_of_card_ne_zero (by rw [hcard]; positivity)

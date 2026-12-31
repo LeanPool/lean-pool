@@ -108,12 +108,12 @@ duality level, up to the dimensional constant which the bundle's `C_cg`
 absorbs. -/
 theorem weakNegDualBoundOn_of_smoothDualLevel {Q : TriadicCube d}
     (s' s : FractionalOrder) (p : FiniteLpExponent)
-    (hlo : 0 < (s.1 - s'.1) * p.conjugate.exponent.toReal)
-    (hhi : (s.1 - s'.1) * p.conjugate.exponent.toReal < (d : ℝ))
+    (hlo : 0 < (s.val - s'.val) * p.conjugate.exponent.toReal)
+    (hhi : (s.val - s'.val) * p.conjugate.exponent.toReal < (d : ℝ))
     {F : CubeEuclideanLpField Q FiniteLpExponent.two} {D : ℝ} (hD : 0 ≤ D)
     (hF : cubeEuclideanNegativeWspSmoothDualENorm Q s' p F ≤ ENNReal.ofReal D) :
-    WeakNegDualBoundOn Q s.1
-      (cgTestConst d Q s.1 s'.1 p.conjugate.exponent.toReal * D) F.toField :=
+    WeakNegDualBoundOn Q s.val
+      (cgTestConst d Q s.val s'.val p.conjugate.exponent.toReal * D) F.toField :=
   weakNegDualBoundOn_of_smoothDualAt
     (cgTestConst_nonneg d Q hlo)
     (smoothDualDominatesHolderTestsAt Q s' s p hlo hhi) hD hF

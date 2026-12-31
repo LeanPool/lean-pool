@@ -6,7 +6,7 @@ Authors: C. Vuong
 module
 
 public import LeanPool.StochasticAnalysisToolkit.PredictableTime
-import LeanPool.StochasticAnalysisToolkit.TauCetiBackports
+import TauCeti.Probability.Process.Stopping
 
 /-!
 # Accessible and totally inaccessible stopping times (Jacod 1979, before Proposition 1.10)
@@ -228,7 +228,7 @@ theorem IsStoppingTime.exists_totallyInaccessible_accessible [IsFiniteMeasure P]
   have hmem (ω : Ω) : ω ∈ A ↔ T ω ≠ ⊤ ∧ ω ∉ meetSet T S := by rw [hA_def]; rfl
   have hA : MeasurableSet[hT.measurableSpace] A := hA_def ▸ hT.measurableSet_ne_top'.diff hB
   refine ⟨A, hA, fun ω hω ↦ ((hmem ω).1 hω).1,
-    ⟨TauCetiBackports.MeasureTheory.IsStoppingTime.piecewise_top hT hA, fun R hR ↦ ?_⟩, S, hS, ?_⟩
+    ⟨MeasureTheory.IsStoppingTime.piecewise_top hT hA, fun R hR ↦ ?_⟩, S, hS, ?_⟩
   · -- `{T_A = R < ∞}` is `A ∩ {T = R}`; adding `R` to the maximal family shows it is null.
     have hC : {ω | A.piecewise T (fun _ ↦ ⊤) ω = R ω ∧ A.piecewise T (fun _ ↦ ⊤) ω ≠ ⊤} =
         A ∩ {ω | T ω = R ω} := by
@@ -270,7 +270,7 @@ theorem IsStoppingTime.exists_isTotallyInaccessibleTime_isAccessibleTime [IsFini
       IsAccessibleTime 𝓕 P (Aᶜ.piecewise T fun _ ↦ ⊤) := by
   obtain ⟨A, hA, hAT, hi, S, hS, hcov⟩ := hT.exists_totallyInaccessible_accessible (P := P)
   refine ⟨A, hA, hAT, hi,
-    TauCetiBackports.MeasureTheory.IsStoppingTime.piecewise_top hT hA.compl, S, hS,
+    MeasureTheory.IsStoppingTime.piecewise_top hT hA.compl, S, hS,
     Eventually.of_forall fun ω hω ↦ ?_⟩
   by_cases hωA : ω ∈ Aᶜ
   · rw [piecewise_eq_of_mem _ _ _ hωA] at hω ⊢

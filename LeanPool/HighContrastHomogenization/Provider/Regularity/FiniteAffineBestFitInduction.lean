@@ -918,11 +918,9 @@ theorem exists_scalarIdentityFiniteAffineBestFitErrorInductionConstants
     (d : ℕ) [NeZero d] (s : ℝ) (hs : 0 < s) (hs_lt : s < 1 / 2) :
     ∃ C c : ℝ, 1 ≤ C ∧ c ∈ Set.Ioc (0 : ℝ) ((2 * C)⁻¹) ∧
       ∀ (a : Book.Ch02.TriadicCoeffFamily d) (delta : ℝ) (n m : ℤ),
-        n < m → delta ∈ Set.Ioc (0 : ℝ) c →
-          ScalarIdentityGoodMaxOnInterval a s delta n m →
+        n < m → delta ∈ Set.Ioc (0 : ℝ) c → ScalarIdentityGoodMaxOnInterval a s delta n m →
           ∀ (k : ℤ) (hk : k ∈ Finset.Icc n m) (b : Vec d),
-            finiteAffineBestFitError a k m (Finset.mem_Icc.mp hk).2 b ≤
-              C * delta * euclideanNorm
+            finiteAffineBestFitError a k m (Finset.mem_Icc.mp hk).2 b ≤ C * delta * euclideanNorm
                 (finiteAffineBestFitSlope a k m
                   (Finset.mem_Icc.mp hk).2 b) := by
   obtain ⟨N, hN, Cs, hCs, hstep⟩ :=
@@ -986,9 +984,7 @@ theorem exists_scalarIdentityFiniteAffineBestFitErrorInductionConstants
         mul_le_mul_of_nonneg_left hd hW.le
       _ = 1 / 2 := by field_simp
   let total : ℕ := Int.toNat (m - n)
-  have hind : ∀ q : ℕ, q ≤ total →
-      ∀ (j : ℤ) (hjn : n ≤ j) (hjm : j ≤ m),
-        Int.toNat (m - j) = q →
+  have hind : ∀ q : ℕ, q ≤ total → ∀ (j : ℤ) (hjn : n ≤ j) (hjm : j ≤ m), Int.toNat (m - j) = q →
           finiteAffineBestFitError a j m hjm b ≤
             C * delta * euclideanNorm
               (finiteAffineBestFitSlope a j m hjm b) := by
@@ -1077,9 +1073,7 @@ theorem exists_scalarIdentityFiniteAffineBestFitErrorInductionConstants
                     (finiteAffineBestFitSlope a j m hjm b))) +
                 Cs * delta * (4 * Cc * euclideanNorm
                   (finiteAffineBestFitSlope a j m hjm b)) :=
-            add_le_add
-              (mul_le_mul_of_nonneg_left
-                (hEN.trans (mul_le_mul_of_nonneg_left hPN
+            add_le_add (mul_le_mul_of_nonneg_left (hEN.trans (mul_le_mul_of_nonneg_left hPN
                   (mul_nonneg hCpos.le hdelta_nonneg))) (by norm_num))
               (mul_le_mul_of_nonneg_left hD'
                 (mul_nonneg hCs.le hdelta_nonneg))

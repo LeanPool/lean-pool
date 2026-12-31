@@ -419,7 +419,8 @@ theorem StagePath.eq_of_provList (hinj : ∀ v u, Function.Injective (G.prov v u
   unfold StagePath.provList at hl
   have hf := List.ofFn_inj.mp hl
   have key : ∀ (a a' : Σ (v u : CompIn G.comps), G.fam.Γ v u),
-      (a.1.1, a.2.1.1, G.prov _ _ a.2.2) = (a'.1.1, a'.2.1.1, G.prov _ _ a'.2.2) → a = a' := by
+      (a.1.val, a.2.1.val, G.prov _ _ a.2.2) = (a'.1.val, a'.2.1.val, G.prov _ _ a'.2.2) →
+      a = a' := by
     rintro ⟨v, u, γ⟩ ⟨v', u', γ'⟩ hj
     simp only [Prod.mk.injEq] at hj
     obtain ⟨hv, hu, hp⟩ := hj
@@ -450,9 +451,9 @@ theorem succSource_eq_of_prov (hm : 1 ≤ G.level) (hinj : ∀ v u, Function.Inj
   have hpathsrc : ∀ {h : ℕ} (π : StagePath G h), 1 ≤ h → ∀ e ∈ π.src.births, G.level ≤ e.scale := by
     intro h π hh e he
     have hh0 : 0 < h := hh
-    have : π.src = (π.step ⟨0, hh⟩).2.1.1 := by simp only [StagePath.src, hh0, ↓reduceDIte]
+    have : π.src = (π.step ⟨0, hh⟩).2.1.val := by simp only [StagePath.src, hh0, ↓reduceDIte]
     rw [this] at he
-    exact hold _ (π.step ⟨0, hh⟩).2.1.2 e he
+    exact hold _ (π.step ⟨0, hh⟩).2.1.property e he
   cases s with
   | copyDir t v u γ =>
     cases s' with
@@ -460,9 +461,9 @@ theorem succSource_eq_of_prov (hm : 1 ≤ G.level) (hinj : ∀ v u, Function.Inj
       simp only [SuccSource.srcComp, SuccSource.oldSrc, SuccSource.word] at hsrc
       simp only [SuccSource.tgtComp, SuccSource.oldTgt, SuccSource.newWord, SuccSource.letter?,
         SuccSource.word] at htgt
-      obtain ⟨hu, ht⟩ := succComp_inj hm (hold _ u.2) (hold _ u'.2) hsrc
+      obtain ⟨hu, ht⟩ := succComp_inj hm (hold _ u.property) (hold _ u'.property) hsrc
       subst ht
-      obtain ⟨hv, -⟩ := succComp_inj hm (hold _ v.2) (hold _ v'.2) htgt
+      obtain ⟨hv, -⟩ := succComp_inj hm (hold _ v.property) (hold _ v'.property) htgt
       have hv2 : v = v' := Subtype.ext hv
       have hu2 : u = u' := Subtype.ext hu
       subst hv2 hu2
@@ -490,7 +491,7 @@ theorem succSource_eq_of_prov (hm : 1 ≤ G.level) (hinj : ∀ v u, Function.Inj
     cases s' with
     | letterDiag t' u' =>
       simp only [SuccSource.srcComp, SuccSource.oldSrc, SuccSource.word] at hsrc
-      obtain ⟨hu, ht⟩ := succComp_inj hm (hold _ u.2) (hold _ u'.2) hsrc
+      obtain ⟨hu, ht⟩ := succComp_inj hm (hold _ u.property) (hold _ u'.property) hsrc
       subst ht
       have hu2 : u = u' := Subtype.ext hu
       subst hu2

@@ -133,7 +133,7 @@ private theorem poly_measure_badCurveEvent_le {Ω : Type*} [MeasurableSpace Ω]
   have hTwo : (2 : ℝ) ≤ Real.exp 2 := by linarith only [Real.add_one_le_exp (2 : ℝ)]
   have hPow (a c : ℝ) (ha : 0 ≤ a) (hac : a ≤ Real.exp c) (k : ℕ) :
       a ^ k ≤ Real.exp (c * k) := by
-    rw [mul_comm, Real.exp_nat_mul]
+    rw [mul_comm, Real.exp_natCast_mul]
     exact pow_le_pow_left₀ ha hac k
   have hK' : β / (2 * (b : ℝ) ^ 2) * (n / r) ≤ K := by
     have hId : β / (2 * (b : ℝ) ^ 2) * (n / r) = X / 2 := by dsimp only [X]; ring
@@ -159,7 +159,7 @@ private theorem poly_measure_badCurveEvent_le {Ω : Type*} [MeasurableSpace Ω]
           (mul_le_mul (hPow 9 9 (by norm_num) hOne _) (hPow 2 2 (by norm_num) hTwo _)
             (by positivity) (by positivity)) (by positivity)
       _ ≤ _ := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add, mul_comm (K : ℝ)]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add, mul_comm (K : ℝ)]
         exact Real.exp_le_exp.mpr hExp
 
 private theorem poly_measure_inter_of_same_residue (X : Setting.{u} 1)

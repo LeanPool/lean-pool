@@ -150,7 +150,7 @@ theorem equivariantAnalyticIndexMap_smul :
     (G := G) (X := CotangentTotalSpace (n := n) (M := M))
   have h : I.comp (μ.flip z) = (representationMul G).flip (I z) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact finite
   exact DFunLike.congr_fun h r
 

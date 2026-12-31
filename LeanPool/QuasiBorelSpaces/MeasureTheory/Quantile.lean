@@ -74,7 +74,7 @@ private lemma measurable_cdf
   have : Measurable (Subtype.val : { x // x ∈ I } → ℝ) := by fun_prop
   simp only [
     cdf, ProbabilityTheory.cdf_eq_real, Measure.real_def, this,
-    measurableSet_Iic, Measure.map_apply, Set.preimage_subtype_val_Iic]
+    measurableSet_Iic, Measure.map_apply, Set.preimage_subtypeVal_Iic]
   apply Measurable.subtype_mk
   apply Measurable.ennreal_toReal
   apply Measure.measurable_apply

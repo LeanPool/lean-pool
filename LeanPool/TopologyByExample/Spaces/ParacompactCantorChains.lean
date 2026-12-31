@@ -549,14 +549,14 @@ theorem isTotallyDisconnected_compl_apex :
     intro x hxS U hUo hUS
     have hpcS : PreconnectedSpace S := isPreconnected_iff_preconnectedSpace.mp hSpc
     have hclopen : IsClopen ((Subtype.val : S → DispersionCantorChain) ⁻¹' {x}) := by
-      refine ⟨isClosed_singleton.preimage continuous_subtype_val, ?_⟩
+      refine ⟨isClosed_singleton.preimage continuous_subtypeVal, ?_⟩
       have heq : (Subtype.val : S → DispersionCantorChain) ⁻¹' {x} =
           (Subtype.val : S → DispersionCantorChain) ⁻¹' U := by
         ext ⟨y, hy⟩
         simp only [mem_preimage, mem_singleton_iff]
         exact ⟨fun h ↦ h ▸ (hUS ▸ mem_singleton x).1, fun h ↦ mem_singleton_iff.mp (hUS ▸ ⟨h, hy⟩)⟩
       rw [heq]
-      exact hUo.preimage continuous_subtype_val
+      exact hUo.preimage continuous_subtypeVal
     rcases isClopen_iff.mp hclopen with hemp | huniv
     · exfalso
       have : (⟨x, hxS⟩ : S) ∈ (∅ : Set S) := hemp ▸ rfl
@@ -1559,14 +1559,14 @@ private theorem nat_trace_mem_hyperfilter {S : Set UltrafilterCantorChain}
       IsOpen U → U ∩ S = {x} → False := by
     intro x hxS U hUo hUS
     have hclopen : IsClopen ((Subtype.val : S → UltrafilterCantorChain) ⁻¹' {x}) := by
-      refine ⟨isClosed_singleton.preimage continuous_subtype_val, ?_⟩
+      refine ⟨isClosed_singleton.preimage continuous_subtypeVal, ?_⟩
       have heq : (Subtype.val : S → UltrafilterCantorChain) ⁻¹' {x} =
           (Subtype.val : S → UltrafilterCantorChain) ⁻¹' U := by
         ext ⟨y, hy⟩
         simp only [mem_preimage, mem_singleton_iff]
         exact ⟨fun h ↦ h ▸ (hUS ▸ mem_singleton x).1, fun h ↦ mem_singleton_iff.mp (hUS ▸ ⟨h, hy⟩)⟩
       rw [heq]
-      exact hUo.preimage continuous_subtype_val
+      exact hUo.preimage continuous_subtypeVal
     rcases isClopen_iff.mp hclopen with hemp | huniv
     · have : (⟨x, hxS⟩ : S) ∈ (∅ : Set S) := hemp ▸ rfl
       exact this

@@ -30,8 +30,9 @@ private def candidate27Rational631PackedCoeff : CompactQuaternaryCoefficients :=
 private def candidate27Rational631PackedStep : List Bool :=
   [false, false, false, true, true, true]
 
-private def candidate27Rational631PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate27Rational631PackedB000`. -/
+private def candidate27Rational631PackedB000Chunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
       0x50c306484857670c39313c857c9e9ed4adec0a6aa1,
       0xc15b6de095cd310cbb2d59e89f7feac3812809a0ea9a0bc84c87f755833ddcbe,
       0xe88826834d06f9f5f97ec6bcb681d0d17f5bfff770ecabd9008ff86fff6ebfff,
@@ -85,8 +86,11 @@ private def candidate27Rational631PackedB000 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x2000000000000000000000,
               2 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[freelyPackedNat%[
+            ]]⟩
+
+/-- Chunk 1 of the table `candidate27Rational631PackedB000`. -/
+private def candidate27Rational631PackedB000Chunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[
           0x6a1292803088818200550a0000000000000,
           0x388c000000000000000000000000000000000000000000000200010000000000,
           0x0000000000000000000000000000000000000000aac000800000000000000000
@@ -165,8 +169,11 @@ private def candidate27Rational631PackedB000 : BitPlane.InitialBatch :=
               0x0000000000000000000000000000000000000000000000000000000000000000,
               0x0000000000000000000000000000000000000000000000000000000020002000,
               0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
-      ⟨[0x0,
+            ]]⟩
+
+/-- Chunk 2 of the table `candidate27Rational631PackedB000`. -/
+private def candidate27Rational631PackedB000Chunk2 : BitPlane.Signed :=
+  ⟨[0x0,
           freelyPackedNat%[
               0x80000000000000000000000,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
@@ -198,7 +205,11 @@ private def candidate27Rational631PackedB000 : BitPlane.InitialBatch :=
           freelyPackedNat%[
               0x200000000000000000000000200000000000000000,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-            ]]⟩,
+            ]]⟩
+
+private def candidate27Rational631PackedB000 : BitPlane.InitialBatch :=
+  ⟨⟨candidate27Rational631PackedB000Chunk0, candidate27Rational631PackedB000Chunk1,
+    candidate27Rational631PackedB000Chunk2,
       ⟨[],
         [freelyPackedNat%[
             0x100000000080000000040000000020000,

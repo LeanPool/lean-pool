@@ -215,12 +215,12 @@ lemma lift_open (hi : Function.Injective i) : IsOpenEmbedding h.lift := by
   have ho : IsOpen ((V : Set Y) ∩ R) :=
     (continuousOn_iff_continuous_domRestrict.mpr eb.continuous).fst.isOpen_inter_preimage
       V.isOpen ea.isOpen_range
-  refine mem_of_superset ((ho.preimage continuous_subtype_val).mem_nhds ?_) ?_
+  refine mem_of_superset ((ho.preimage continuous_subtypeVal).mem_nhds ?_) ?_
   · exact ⟨hxV, ⟨⟨x, hxU⟩, (congrArg Prod.fst h1.self_of_nhds).symm⟩⟩
   · rintro y ⟨hy, z, he⟩
     obtain ⟨hzW, hz, hzV⟩ := hU z.property
     refine ⟨_, hzW, Subtype.ext ?_⟩
-    have : b (i z.1) = b y.1 := Eq.trans hz (Prod.ext he (Eq.trans (hV hy) y.property).symm)
+    have : b (i z.val) = b y.val := Eq.trans hz (Prod.ext he (Eq.trans (hV hy) y.property).symm)
     exact congrArg (Subtype.val : V → Y)
       (eb.injective (a₁ := ⟨_, hzV⟩) (a₂ := ⟨_, hy⟩) this)
 
@@ -302,7 +302,7 @@ lemma closed_pull (hb : GoodLift i g b) (h : t.ProductCharts u i g o) :
 end GoodLift
 
 /-- Fiber incl defined by `⟨_, continuous_subtype_val⟩`. -/
-@[expose] def fiberIncl : C(↥(g ⁻¹' ({0} : Set E)), Y) := ⟨_, continuous_subtype_val⟩
+@[expose] def fiberIncl : C(↥(g ⁻¹' ({0} : Set E)), Y) := ⟨_, continuous_subtypeVal⟩
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetrizableSpace Y] in
 lemma fiberIncl_closed : IsClosedEmbedding (fiberIncl g) :=
@@ -393,12 +393,12 @@ lemma exists_localLift (p : LinearOrientation F)
   obtain ⟨V, hVW, B, hxV, hs, he⟩ := extend_near hx (cochainComplex.pull π (thom p (a x)))
   rw [← cochainComplex.pull_comp] at he
   refine ⟨B, V, c.comp (inclTo hVW),
-    hxV, e.comp (sub_open _), fun _ => rfl, fun y => hW (hVW y.2), he, ?_⟩
+    hxV, e.comp (sub_open _), fun _ => rfl, fun y => hW (hVW y.property), he, ?_⟩
   rintro y ⟨hy, hy0⟩
   obtain ⟨z, hz, rfl⟩ := hs hy
   have hz1 : π z = a x := supp_thom _ _ (supp_pull _ _ hz)
-  have hz2 : (b z.1).2 = 0 := Eq.trans (hW z.2) hy0
-  have he : b z.1 = b (i x) := by
+  have hz2 : (b z.val).2 = 0 := Eq.trans (hW z.property) hy0
+  have he : b z.val = b (i x) := by
     rw [h0]
     exact Prod.ext hz1 hz2
   have : z = ⟨i x, hx⟩ := e.injective he
@@ -430,15 +430,15 @@ lemma localGenerator (hi : Function.Injective i) (h0 : ∀ z, g (i z) = 0)
   obtain ⟨U, hx, hU, e⟩ := (t.chart hp).shrink
     (inter_mem h1 (i.continuous.continuousAt (V.isOpen.mem_nhds L.mem)))
   let j : C(U,V) :=
-    ⟨fun z => ⟨i z.1, (hU z.2).2⟩,
-      (i.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    ⟨fun z => ⟨i z.val, (hU z.property).2⟩,
+      (i.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let ca : C(U,F) := ⟨_, e.continuous⟩
   refine ⟨?_, F, _, _, _, p, a, U, ca, hp, hx, fun _ => rfl, e, ?_⟩
   · exact fun z hz => hi (L.supp_at ⟨supp_pull _ _ hz, h0 z⟩)
   have ef : (ContinuousMap.fst.comp c).comp j = ca := by
     apply ContinuousMap.ext
     intro z
-    exact congrArg Prod.fst (Eq.trans (L.chart (j z)) (hU z.2).1)
+    exact congrArg Prod.fst (Eq.trans (L.chart (j z)) (hU z.property).1)
   rw [← cochainComplex.pull_comp, show i.comp (incl U) = (incl V).comp j from rfl,
     cochainComplex.pull_comp, L.eq, ← cochainComplex.pull_comp, ef]
 

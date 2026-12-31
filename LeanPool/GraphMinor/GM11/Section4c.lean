@@ -48,27 +48,27 @@ theorem not_injective_sphere {c : EuclideanPlane} {s : ℝ} (hs : 0 < s)
     simp
   have hconn : IsPreconnected (univ : Set (Metric.sphere c s)) :=
     isPreconnected_iff_preconnectedSpace.mp (isPreconnected_sphere hrank c s) |>.isPreconnected_univ
-  have hanti : ∀ x : Metric.sphere c s, c - (x.1 - c) ∈ Metric.sphere c s := by
+  have hanti : ∀ x : Metric.sphere c s, c - (x.val - c) ∈ Metric.sphere c s := by
     intro x
-    have hx : ‖x.1 - c‖ = s := by simpa [dist_eq_norm] using x.2
+    have hx : ‖x.val - c‖ = s := by simpa [dist_eq_norm] using x.property
     simp only [mem_sphere_iff_norm, sub_sub_cancel_left, norm_neg, hx]
-  let σ : Metric.sphere c s → Metric.sphere c s := fun x => ⟨c - (x.1 - c), hanti x⟩
+  let σ : Metric.sphere c s → Metric.sphere c s := fun x => ⟨c - (x.val - c), hanti x⟩
   have hσ : Continuous σ := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
   have hσσ : ∀ x, σ (σ x) = x := fun x => Subtype.ext (by simp [σ])
   have hne : ∀ x, σ x ≠ x := by
     intro x h
-    have hx : ‖x.1 - c‖ = s := by simpa [dist_eq_norm] using x.2
-    have h₁ : c - (x.1 - c) = x.1 := congrArg Subtype.val h
-    have h₂ : (2 : ℝ) • (x.1 - c) = 0 := by
+    have hx : ‖x.val - c‖ = s := by simpa [dist_eq_norm] using x.property
+    have h₁ : c - (x.val - c) = x.val := congrArg Subtype.val h
+    have h₂ : (2 : ℝ) • (x.val - c) = 0 := by
       rw [two_smul]
-      have : x.1 - c = -(x.1 - c) := by
+      have : x.val - c = -(x.val - c) := by
         nth_rw 1 [← h₁]
         abel
       nth_rw 1 [this]
       simp
-    have h₃ : x.1 - c = 0 := by simpa using h₂
+    have h₃ : x.val - c = 0 := by simpa using h₂
     rw [h₃, norm_zero] at hx
     exact hs.ne hx
   let d : Metric.sphere c s → ℝ := fun x => g x - g (σ x)
@@ -100,8 +100,8 @@ theorem closedDisc_not_subset_edge {Δ W : Set S} (hΔ : IsClosedDisc Δ) (hW : 
     (hpW : p ∈ W) (hp : p ∈ Δ) (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E) : ¬ W ∩ Δ ⊆ e := by
   intro hsub
   obtain ⟨φ⟩ := hΔ
-  let f : ClosedUnitDisc → S := fun x => (φ x).1
-  have hf : Continuous f := continuous_subtype_val.comp φ.continuous
+  let f : ClosedUnitDisc → S := fun x => (φ x).val
+  have hf : Continuous f := continuous_subtypeVal.comp φ.continuous
   have hfinj : Function.Injective f := fun x y h => φ.injective (Subtype.ext h)
   -- A round circle inside the open disc whose image lies in `W`.
   let c₀ : ClosedUnitDisc := φ.symm ⟨p, hp⟩
@@ -112,7 +112,7 @@ theorem closedDisc_not_subset_edge {Δ W : Set S} (hΔ : IsClosedDisc Δ) (hW : 
     have : closure (OpenUnitDisc : Set EuclideanPlane) = ClosedUnitDisc :=
       closure_ball _ one_ne_zero
     rw [this]
-    exact c₀.2
+    exact c₀.property
   obtain ⟨w, hwb, hwO⟩ := Metric.mem_closure_iff.mp hcl δ hδ
   let P : Set EuclideanPlane := Metric.ball (c₀ : EuclideanPlane) δ ∩ OpenUnitDisc
   have hP : IsOpen P := Metric.isOpen_ball.inter Metric.isOpen_ball
@@ -124,10 +124,10 @@ theorem closedDisc_not_subset_edge {Δ W : Set S} (hΔ : IsClosedDisc Δ) (hW : 
     (Metric.sphere_subset_closedBall.trans
       (Metric.closedBall_subset_ball (half_lt_self hρ))).trans hρP
   let i : Metric.sphere w s → ClosedUnitDisc := fun x =>
-    ⟨x.1, Metric.ball_subset_closedBall (hsphere x.2).2⟩
-  have hi : Continuous i := Continuous.subtype_mk continuous_subtype_val _
-  have hiW : ∀ x, f (i x) ∈ W := fun x => hball (hsphere x.2).1
-  have hie : ∀ x, f (i x) ∈ e := fun x => hsub ⟨hiW x, (φ (i x)).2⟩
+    ⟨x.val, Metric.ball_subset_closedBall (hsphere x.property).2⟩
+  have hi : Continuous i := Continuous.subtype_mk continuous_subtypeVal _
+  have hiW : ∀ x, f (i x) ∈ W := fun x => hball (hsphere x.property).1
+  have hie : ∀ x, f (i x) ∈ e := fun x => hsub ⟨hiW x, (φ (i x)).property⟩
   -- Move the circle to the interval by the parametrization of `e`.
   obtain ⟨γ, hγ, hγ0, hγ1, hinj, hγe⟩ := exists_edge_param Γ he
   let Y : Set S := range (fun x => f (i x))
@@ -148,10 +148,10 @@ theorem closedDisc_not_subset_edge {Δ W : Set S} (hΔ : IsClosedDisc Δ) (hW : 
       exact (he.2.1 hte).2 hγ0
     · rintro rfl
       exact (he.2.1 hte).2 hγ1
-  let γK : K → S := fun t => γ t.1
-  have hγK : Continuous γK := hγ.comp continuous_subtype_val
+  let γK : K → S := fun t => γ t.val
+  have hγK : Continuous γK := hγ.comp continuous_subtypeVal
   have hγKinj : Function.Injective γK := fun s t h =>
-    Subtype.ext (hinj (hKIoo s.2) (hKIoo t.2) h)
+    Subtype.ext (hinj (hKIoo s.property) (hKIoo t.property) h)
   have hγKemb : IsClosedEmbedding γK := hγK.isClosedEmbedding hγKinj
   have hch : ∀ x, ∃ t : K, γK t = f (i x) := by
     intro x
@@ -165,15 +165,15 @@ theorem closedDisc_not_subset_edge {Δ W : Set S} (hΔ : IsClosedDisc Δ) (hW : 
     have : γK ∘ τ = fun x => f (i x) := funext hτ
     rw [this]
     exact hf.comp hi
-  have hinj' : Function.Injective fun x => ((τ x).1 : ℝ) := by
+  have hinj' : Function.Injective fun x => ((τ x).val : ℝ) := by
     intro x y hxy
     have h₁ : τ x = τ y := Subtype.ext (Subtype.ext hxy)
     have h₂ : f (i x) = f (i y) := by rw [← hτ, ← hτ, h₁]
     have h₃ := hfinj h₂
-    have h₄ : (x : EuclideanPlane) = y := congrArg (fun z : ClosedUnitDisc => z.1) h₃
+    have h₄ : (x : EuclideanPlane) = y := congrArg (fun z : ClosedUnitDisc => z.val) h₃
     exact Subtype.ext h₄
-  exact not_injective_sphere hs _ (continuous_subtype_val.comp
-    (continuous_subtype_val.comp hτc)) hinj'
+  exact not_injective_sphere hs _ (continuous_subtypeVal.comp
+    (continuous_subtypeVal.comp hτc)) hinj'
 
 variable {Γ : Drawing S}
 

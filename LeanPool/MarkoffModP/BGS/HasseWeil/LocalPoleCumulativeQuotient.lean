@@ -36,9 +36,9 @@ omit [IsDedekindDomain R] [IsDiscreteValuationRing R]
   [IsFractionRing R L] in
 private theorem cumulativeLocalPoleSpace_regular (π : R) (n : ℕ) :
     ∀ x : localPoleSpace (K := K) (L := L) π n,
-      ∃ r : R, algebraMap R L (π ^ n) * x.1 = algebraMap R L r := by
+      ∃ r : R, algebraMap R L (π ^ n) * x.val = algebraMap R L r := by
   intro x
-  exact x.2
+  exact x.property
 
 /-- The normalized numerator modulo the `n`th power of the maximal ideal. -/
 def localPolePrincipalPartMap (π : R) (n : ℕ) :
@@ -128,7 +128,7 @@ theorem localPolePrincipalPartMap_ker
             (localPoleSpace (K := K) (L := L) π n)
             (algebraMap R L (π ^ n))
             (cumulativeLocalPoleSpace_regular (K := K) (L := L) π n) x) =
-        algebraMap R L (π ^ n) * x.1
+        algebraMap R L (π ^ n) * x.val
       exact (localNormalizedLift_spec
         (localPoleSpace (K := K) (L := L) π n)
         (algebraMap R L (π ^ n))

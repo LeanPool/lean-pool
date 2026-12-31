@@ -434,9 +434,10 @@ theorem le_smul_volume_of_measure_Icc_le {ν : Measure ℝ} [IsProbabilityMeasur
     refine Measure.ext_of_Ioc' _ _ (fun a b _ ↦ ?_) fun a b hab ↦ ?_
     · rw [add_apply, StieltjesFunction.measure_Ioc, hI]
       exact ENNReal.add_ne_top.2 ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩
-    · rw [add_apply, StieltjesFunction.measure_Ioc, hI, smul_apply,
+    · have hGab : 0 ≤ G b - G a := sub_nonneg.2 (hmono hab.le)
+      rw [add_apply, StieltjesFunction.measure_Ioc, hI, smul_apply,
         Real.volume_Ioc, smul_eq_mul, ← ENNReal.ofReal_mul hB,
-        ← ENNReal.ofReal_add (sub_nonneg.2 (monotone_cdf ν hab.le)) (sub_nonneg.2 (hmono hab.le))]
+        ← ENNReal.ofReal_add (sub_nonneg.2 (monotone_cdf ν hab.le)) hGab]
       congr 1
       change cdf ν b - cdf ν a + (B * b - cdf ν b - (B * a - cdf ν a)) = B * (b - a)
       ring

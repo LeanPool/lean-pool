@@ -256,11 +256,11 @@ lemma ray_beta {y : M} {w a : ℂ} (hn : 0 < n) (hT : TopQL c n U V)
   have hcM := mem_M_of hn hT h0
   have X := itf.dyn hcM
   obtain ⟨m, hm⟩ := hθ
-  have hY0 : FinOrb.Gr (y : ℂ) 0 = 0 := Gr_fill (zero_fill y.2)
+  have hY0 : FinOrb.Gr (y : ℂ) 0 = 0 := Gr_fill (zero_fill y.property)
   have hb' : Tendsto (Crossing.rayG (fun w => Yb w y) 0) (𝓝[>] 0) (𝓝 w) :=
     by
     refine Tendsto.congr' ?_ hw
-    filter_upwards [self_mem_nhdsWithin] with t ht using itf.eq y y.2 0 t ht
+    filter_upwards [self_mem_nhdsWithin] with t ht using itf.eq y y.property 0 t ht
   obtain ⟨T, hT', hTN⟩ : ∃ T : ℝ, 0 < T ∧ ∀ t ∈ Ioo 0 T, Rb c θ t ∈ N :=
     by
     have h1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), Rb c θ t ∈ N :=
@@ -296,7 +296,7 @@ theorem exists_hdat (P : Po n t t' r) (hc : c ∈ Co n t t' r) (hr : c ≠ r) {y
   obtain ⟨N, ψ, H, a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := kH
   have himg : ψ '' Kf (f c)^[n] U = fill (y : ℂ) := a8
   have hT := topQL hQ
-  obtain ⟨w, w1, w2, -⟩ := itf.ray_zero y.2
+  obtain ⟨w, w1, w2, -⟩ := itf.ray_zero y.property
   have hwK : w ∈ fill (y : ℂ) :=
     by
     refine (Bornology.isBounded_singleton (x := w)).subset ?_

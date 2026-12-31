@@ -60,11 +60,11 @@ theorem sameComponent_emptySubgraph {V : Set α} {p q : α}
   rw [SimpleGraph.reachable_iff_reflTransGen] at hr
   suffices ∀ y : (emptySubgraph V).verts, Relation.ReflTransGen (emptySubgraph V).coe.Adj ⟨p, hp⟩ y
     →
-      p = y.1 from this ⟨q, hq⟩ hr
+      p = y.val from this ⟨q, hq⟩ hr
   intro y hy
   induction hy with
   | refl => rfl
-  | @tail b c _ hab _ => exact (not_emptySubgraph_adj (V := V) (u := b.1) (v := c.1) hab).elim
+  | @tail b c _ hab _ => exact (not_emptySubgraph_adj (V := V) (u := b.val) (v := c.val) hab).elim
 
 /-- Graph Minors XX, proof of (5.4), last paragraph: the heart of a removable patchwork at a fine
 location is removable. -/
@@ -193,7 +193,7 @@ theorem feasible_of_split (hRroots : R.roots = C.roots) (hRE : R.edgeSet = e' ''
     suffices hS : ∀ w : (realizationOf C.toHypergraph δ).verts,
         Relation.ReflTransGen (realizationOf C.toHypergraph δ).coe.Adj ⟨x, hxV⟩ w →
         ∃ r, r ∈ C.rootSet ∧ sameComponent H' x r ∧
-          (w.1 = r ∨ ∃ L ∈ 𝒮, r ∈ L.vertexSet ∧ sameComponent (HL L) r w.1) by
+          (w.val = r ∨ ∃ L ∈ 𝒮, r ∈ L.vertexSet ∧ sameComponent (HL L) r w.val) by
       obtain ⟨r, hrC, hxr, h'⟩ := hS ⟨y, hyV⟩ hr
       rcases h' with h' | ⟨L, hm, hrL, h'⟩
       · exact (show y = r from h') ▸ hxr
@@ -208,11 +208,11 @@ theorem feasible_of_split (hRroots : R.roots = C.roots) (hRE : R.edgeSet = e' ''
         Or.inl rfl⟩
     | @tail w w' _ hadj ih =>
       obtain ⟨r, hrC, hxr, h'⟩ := ih
-      have hadj' : (realizationOf C.toHypergraph δ).Adj w.1 w'.1 := hadj
+      have hadj' : (realizationOf C.toHypergraph δ).Adj w.val w'.val := hadj
       obtain ⟨g, hgC, hg'⟩ := realizationOf_adj.mp hadj'
       obtain ⟨L', hm', hgL'⟩ := hedge g hgC
-      have hadjL' : (HL L').Adj w.1 w'.1 := realizationOf_adj.mpr ⟨g, hgL', hg'⟩
-      have hwL' : w.1 ∈ L'.vertexSet := by
+      have hadjL' : (HL L').Adj w.val w'.val := realizationOf_adj.mpr ⟨g, hgL', hg'⟩
+      have hwL' : w.val ∈ L'.vertexSet := by
         rw [← hHLverts L' hm']
         exact (HL L').edge_vert hadjL'
       rcases h' with h' | ⟨L, hm, hrL, h'⟩
@@ -222,11 +222,11 @@ theorem feasible_of_split (hRroots : R.roots = C.roots) (hRE : R.edgeSet = e' ''
       · by_cases hLL : L = L'
         · subst hLL
           exact ⟨r, hrC, hxr, Or.inr ⟨L, hm, hrL, h'.trans (sameComponent_of_adj hadjL')⟩⟩
-        · have hwL : w.1 ∈ L.vertexSet := by
+        · have hwL : w.val ∈ L.vertexSet := by
             rw [← hHLverts L hm]
             exact (sameComponent_iff.mp h').2.1
-          have hwroot : w.1 ∈ L.rootSet := hsep L hm L' hm' hLL _ hwL hwL'
-          refine ⟨w.1, ((hroot L hm _).mp hwroot).1,
+          have hwroot : w.val ∈ L.rootSet := hsep L hm L' hm' hLL _ hwL hwL'
+          refine ⟨w.val, ((hroot L hm _).mp hwroot).1,
             hxr.trans (hjump hm ((hroot L hm r).mpr ⟨hrC, hrL⟩) hwroot h'),
             Or.inr ⟨L', hm', hwL', sameComponent_of_adj hadjL'⟩⟩
 

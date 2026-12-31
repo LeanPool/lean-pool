@@ -30,7 +30,7 @@ namespace SiegelSmallValuesParameters
 lemma exp_four_gt : (54 : ℝ) < Real.exp 4 := by
   have he : 2.7182818283 < Real.exp 1 := Real.exp_one_gt_d9
   have h4 : Real.exp 4 = (Real.exp 1 ^ 2) ^ 2 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]; norm_num
   have h2 : (7.38 : ℝ) < Real.exp 1 ^ 2 := by nlinarith
   rw [h4]; nlinarith
 
@@ -62,7 +62,7 @@ lemma num_bound {n : ℕ} (hn : 0 < n) {W : ℝ} (hW : 12 * (n : ℝ) ^ 2 ≤ W)
     have h2 : 4 * (n : ℝ) * y ≤ y * y := mul_le_mul_of_nonneg_right hy4n (by linarith)
     nlinarith
   have hexp : Real.exp (W / 3) = Real.exp y ^ n := by
-    rw [← Real.exp_nat_mul]; congr 1; rw [hW']; field_simp
+    rw [← Real.exp_natCast_mul]; congr 1; rw [hW']; field_simp
   rw [hexp]
   calc 3 * (T : ℝ) ^ n ≤ 3 * (y ^ 2 + 1) ^ n := by
         gcongr
@@ -164,9 +164,9 @@ theorem siegel_small_values_parameters {n L : ℕ} (hn : 0 < n) {N U V r R : ℝ
       calc (ℓ : ℝ) ^ (2 * T ^ n) ≤ Real.exp (4 / 3 * W) ^ (2 * T ^ n) :=
             pow_le_pow_left₀ (Nat.cast_nonneg _) hℓexp _
         _ = Real.exp (8 / 3 * W * (T : ℝ) ^ n) := by
-            rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+            rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
         _ ≤ Real.exp (L * N) := Real.exp_le_exp.mpr hkey
-        _ = Real.exp N ^ L := by rw [← Real.exp_nat_mul]
+        _ = Real.exp N ^ L := by rw [← Real.exp_natCast_mul]
         _ < ((X : ℝ) + 1) ^ L := pow_lt_pow_left₀ hXlt (Real.exp_pos N).le hL0.ne'
     exact_mod_cast h
   refine ⟨T, X, ℓ, hℓpos, hXle, hcount, ?_, ?_⟩
@@ -187,7 +187,7 @@ theorem siegel_small_values_parameters {n L : ℕ} (hn : 0 < n) {N U V r R : ℝ
     have hqT : q ^ T ≤ Real.exp (-(4 / 3 * W)) := by
       have hq : q = Real.exp (-ℓ₀) := by
         rw [Real.exp_neg, hℓ₀, Real.exp_log (div_pos hR hr), inv_div]
-      rw [hq, ← Real.exp_nat_mul]
+      rw [hq, ← Real.exp_natCast_mul]
       apply Real.exp_le_exp.mpr
       linarith
     have h1 : (1 - q)⁻¹ ≤ 2 := by

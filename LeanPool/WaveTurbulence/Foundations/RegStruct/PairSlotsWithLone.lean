@@ -43,22 +43,22 @@ def endpointWithLone {w : ℕ} (tree : Fin w → TTree)
 noncomputable def endpointWithLoneEquiv {w : ℕ} (tree : Fin w → TTree)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (L : GLeaf tree) (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P ∨ ℓ = L)
+    (L : GLeaf tree) (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P ∨ ℓ = L)
     (hn : P.length*2+1 = Fintype.card (GLeaf tree)) :
     ((Fin P.length × Fin 2) ⊕ Unit) ≃ GLeaf tree :=
   Equiv.ofBijective (endpointWithLone tree P hv L)
     ((Fintype.bijective_iff_surjective_and_card _).mpr ⟨by
       intro ℓ
       rcases hc ℓ with hp | rfl
-      · obtain ⟨p,hp,hx | hx⟩ := (mem_pairEndpoints_iff P ℓ.1).mp hp
+      · obtain ⟨p,hp,hx | hx⟩ := (mem_pairEndpoints_iff P ℓ.val).mp hp
         · obtain ⟨i,hi,he⟩ := List.mem_iff_getElem.mp hp
           refine ⟨.inl (⟨i,hi⟩,0),Subtype.ext ?_⟩
-          change P[i].1 = ℓ.1
+          change P[i].1 = ℓ.val
           rw [he]
           exact hx.symm
         · obtain ⟨i,hi,he⟩ := List.mem_iff_getElem.mp hp
           refine ⟨.inl (⟨i,hi⟩,1),Subtype.ext ?_⟩
-          change P[i].2 = ℓ.1
+          change P[i].2 = ℓ.val
           rw [he]
           exact hx.symm
       · exact ⟨.inr (),rfl⟩,
@@ -69,10 +69,10 @@ noncomputable def endpointWithLoneEquiv {w : ℕ} (tree : Fin w → TTree)
 noncomputable def gardenOfPairsAndLone {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤˣ)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (L : GLeaf tree) (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P ∨ ℓ = L)
+    (L : GLeaf tree) (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P ∨ ℓ = L)
     (hn : P.length*2+1 = Fintype.card (GLeaf tree))
     (hs : ∀ p ∈ P, nodeSign σ p.1 = 1 ∧ nodeSign σ p.2 = -1) : Garden w :=
-  Comb.gardenFromLeafEquiv tree σ (pairSlotsWithLone P.length (nodeSign σ L.1))
+  Comb.gardenFromLeafEquiv tree σ (pairSlotsWithLone P.length (nodeSign σ L.val))
     (endpointWithLoneEquiv tree P hv L hc hn).symm (fun ℓ => by
       let E := endpointWithLoneEquiv tree P hv L hc hn
       have he := E.apply_symm_apply ℓ
@@ -82,13 +82,13 @@ noncomputable def gardenOfPairsAndLone {w : ℕ} (tree : Fin w → TTree) (σ : 
         have hm := endpointLeaf_sign tree σ P hv hs x
         rw [hx] at he
         change endpointLeaf tree P hv x = ℓ at he
-        change nodeSign σ ℓ.1 = (pairSlots P.length).sign x
+        change nodeSign σ ℓ.val = (pairSlots P.length).sign x
         rw [← he]
         exact hm
       | inr u =>
         rw [hx] at he
         change L = ℓ at he
-        change nodeSign σ ℓ.1 = nodeSign σ L.1
+        change nodeSign σ ℓ.val = nodeSign σ L.val
         rw [he])
 
 end WaveTurbulence.Reg

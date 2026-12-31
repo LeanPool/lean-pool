@@ -31,7 +31,7 @@ private theorem whittaker_scaled_integral_exp_bound (N : ℕ) (a : ℝ) (ha : 0 
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : TodaState N,
       (∫ u : TriangleCoordinates N, Real.exp (-a * whittakerEnergy N x u)) ≤
         C * Real.exp (a * ‖x‖) := by
-  let D : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.1 + 1)) + 1 : ℕ) : ℝ) *
+  let D : ℝ := ((Fintype.card (Σ k : Fin N, Fin (k.val + 1)) + 1 : ℕ) : ℝ) *
     (N + 1 : ℕ)
   have hD : 0 < D := by dsimp only [D]; positivity
   let g : TriangleCoordinates N → ℝ := fun u => ∏ i, Real.exp (-(a / D) * |u i|)
@@ -129,7 +129,7 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
     (hW : IsBrownianReal (fun u w => w u) W.toMeasure)
     (x : TodaState N) (T : ℝ≥0) :
     let L := fun w : InputPaths N => Real.exp (-(∫ u : Iic T,
-      killingPotential N (fun i => x i + w i u.1) ∂occupationTimeMeasure T)) *
+      killingPotential N (fun i => x i + w i u.val) ∂occupationTimeMeasure T)) *
         ψ (fun i => x i + w i T)
     Integrable L (brownianInputLaw N W) ∧
       (∫ w, L w ∂brownianInputLaw N W) = ψ x := by
@@ -137,7 +137,7 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
   let P := brownianInputLaw N W
   let q : EuclideanSpace ℝ (Fin (N + 1)) →L[ℝ] TodaState N :=
     (EuclideanSpace.equiv (Fin (N + 1)) ℝ).toContinuousLinearMap
-  let B := fun u : Iic T => fun w : InputPaths N => brownianVectorEval u.1 w
+  let B := fun u : Iic T => fun w : InputPaths N => brownianVectorEval u.val w
   have hB : IsBrownianVectorOn (brownianVectorNaturalFiltration (ι := Fin (N + 1)))
       1 T B P := isBrownianVectorOn_pi_provider (fun _ => W) (fun _ => hW) T
   let f := fun z : EuclideanSpace ℝ (Fin (N + 1)) => ψ (x + q z)
@@ -147,13 +147,13 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
     ⟨fun u => -killingPotential N (x + q (B u w)),
       ((killingPotential_continuous N).comp (continuous_const.add
         (q.continuous.comp (FeynmanKacRegularityAux.vectorPathOn T w).continuous))).neg⟩
-  have hV (u : Iic T) : Measurable[brownianVectorNaturalFiltration u.1]
+  have hV (u : Iic T) : Measurable[brownianVectorNaturalFiltration u.val]
       (fun w => V w u) :=
     (((killingPotential_continuous N).measurable.comp
       (measurable_const.add (q.continuous.measurable.comp (hB.adapted u))))).neg
   -- Identity covariance contracts exactly the diagonal Pi-coordinate Hessians.
   have hcancel (u : Iic T) (w : InputPaths N) :
-      F.generator 1 u (B u w) = -V w u * F.toFun (u.1 : ℝ) (B u w) := by
+      F.generator 1 u (B u w) = -V w u * F.toFun (u.val : ℝ) (B u w) := by
     change 0 + (1 / 2 : ℝ) * ∑ i, ∑ j,
       (1 : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ) i j *
         fderiv ℝ (fderiv ℝ f) (B u w) (EuclideanSpace.single i 1)
@@ -171,7 +171,7 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
     change _ = -(-killingPotential N (x + q (B u w))) * ψ (x + q (B u w))
     linarith only [he]
   let A := fun u w => ∫ v in Iic u, V w v ∂occupationTimeMeasure T
-  let L := fun u w => Real.exp (A u w) * F.toFun (u.1 : ℝ) (B u w)
+  let L := fun u w => Real.exp (A u w) * F.toFun (u.val : ℝ) (B u w)
   let H := fun i u w => Real.exp (A u w) *
     F.gradient u (B u w) (EuclideanSpace.single i 1)
   -- The negative potential gives a killing factor bounded by one at every prefix.
@@ -180,11 +180,11 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
     exact integral_nonpos fun v => neg_nonpos.mpr (killingPotential_nonneg N _)
   have hVin (w : InputPaths N) : Integrable (V w) (occupationTimeMeasure T) :=
     (V w).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hLa (u : Iic T) : Measurable[brownianVectorNaturalFiltration u.1] (L u) :=
+  have hLa (u : Iic T) : Measurable[brownianVectorNaturalFiltration u.val] (L u) :=
     (measurable_time_integral_of_continuous_adapted V hV u).exp.mul
       (hf.continuous.measurable.comp (hB.adapted u))
   have hHa (i : Fin (N + 1)) (u : Iic T) :
-      Measurable[brownianVectorNaturalFiltration u.1] (H i u) :=
+      Measurable[brownianVectorNaturalFiltration u.val] (H i u) :=
     (measurable_time_integral_of_continuous_adapted V hV u).exp.mul
       ((F.continuous_gradient.clm_apply continuous_const).measurable.comp
         (measurable_const.prodMk (hB.adapted u)))
@@ -207,7 +207,7 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
       dsimp only [G]
       rw [mul_pow]
       congr 1
-      exact (Real.exp_nat_mul (R w) 2).symm
+      exact (Real.exp_natCast_mul 2 (R w)).symm
     simp_rw [he]
     exact (FeynmanKacRegularityAux.exp_prefix_norm_integrable hB 2 (by norm_num)).const_mul _
   have hn (u : Iic T) (w : InputPaths N) : ‖x + q (B u w)‖ ≤ ‖x‖ + R w := by
@@ -277,15 +277,16 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
   have hmean (i : Fin (N + 1)) : (∫ w, I i ⟨T, le_rfl⟩ w ∂P) = 0 :=
     (integral_congr_ae ((hJ i).2.2 ⟨T, le_rfl⟩)).trans
       (integral_brownianIntegralL2_provider hB i ⟨T, le_rfl⟩ (J i)).2
-  have hA0 (w : InputPaths N) : A ⟨0, T.2⟩ w = 0 := by
-    have he := (time_integral_restrictHorizon (⟨0, T.2⟩ : Iic T) (V w) (V w).continuous).2.2
+  have hA0 (w : InputPaths N) : A ⟨0, T.val_nonneg⟩ w = 0 := by
+    have he := (time_integral_restrictHorizon (⟨0,
+        T.val_nonneg⟩ : Iic T) (V w) (V w).continuous).2.2
     simpa only [OccupationExponential.occupationTimeMeasure_zero, integral_zero_measure] using
       he.symm
   have heq : (fun w => L ⟨T, le_rfl⟩ w - ψ x) =ᵐ[P]
       (fun w => ∑ i, I i ⟨T, le_rfl⟩ w) := by
     filter_upwards [hformula, hB.zero, hzero] with w hw hb hz'
-    have he := hw ⟨0, T.2⟩ ⟨T, le_rfl⟩ T.2
-    change L ⟨T, le_rfl⟩ w - L ⟨0, T.2⟩ w = _ at he
+    have he := hw ⟨0, T.val_nonneg⟩ ⟨T, le_rfl⟩ T.val_nonneg
+    change L ⟨T, le_rfl⟩ w - L ⟨0, T.val_nonneg⟩ w = _ at he
     simpa only [L, F, C12Function.ofSpatial, f, hA0, Real.exp_zero, one_mul,
       hb, map_zero, add_zero, hz', sub_zero] using he
   have hEL : (∫ w, L ⟨T, le_rfl⟩ w ∂P) = ψ x := by
@@ -295,15 +296,15 @@ private theorem killed_expectation (N : ℕ) (ψ : TodaState N → ℝ)
     simp only [hmean, Finset.sum_const_zero] at he
     exact sub_eq_zero.mp he
   have hterminal : L ⟨T, le_rfl⟩ = fun w : InputPaths N =>
-      Real.exp (-(∫ u : Iic T, killingPotential N (fun i => x i + w i u.1)
+      Real.exp (-(∫ u : Iic T, killingPotential N (fun i => x i + w i u.val)
         ∂occupationTimeMeasure T)) * ψ (fun i => x i + w i T) := by
     funext w
     have hfull : (Iic (⟨T, le_rfl⟩ : Iic T)) = univ := by
       ext u
-      exact ⟨fun _ => mem_univ _, fun _ => u.2⟩
+      exact ⟨fun _ => mem_univ _, fun _ => u.property⟩
     dsimp only [L, A]
     rw [hfull, Measure.restrict_univ]
-    change Real.exp (∫ u : Iic T, -killingPotential N (fun i => x i + w i u.1)
+    change Real.exp (∫ u : Iic T, -killingPotential N (fun i => x i + w i u.val)
       ∂occupationTimeMeasure T) * ψ (fun i => x i + w i T) = _
     rw [integral_neg]
   exact ⟨hterminal ▸ hLi, hterminal ▸ hEL⟩
@@ -318,7 +319,7 @@ theorem exists_smooth_whittaker_killed_harmonic (N : ℕ) :
         IsBrownianReal (fun u w => w u) W.toMeasure → ∀ (x : TodaState N) (t : ℝ≥0),
         (∀ w : InputPaths N,
           Integrable (fun u : Iic t => ∑ i : Fin N,
-            Real.exp ((x i.succ + w i.succ u.1) - (x i.castSucc + w i.castSucc u.1)))
+            Real.exp ((x i.succ + w i.succ u.val) - (x i.castSucc + w i.castSucc u.val)))
             (occupationTimeMeasure t) ∧
           IntervalIntegrable (fun s : ℝ => ∑ i : Fin N,
             Real.exp ((x i.succ + w i.succ s.toNNReal) -
@@ -343,7 +344,7 @@ theorem exists_smooth_whittaker_killed_harmonic (N : ℕ) :
     (fun s : ℝ => killingPotential N (fun i => x i + w i s.toNNReal))
     (by unfold killingPotential; fun_prop) t
   have heq (w : InputPaths N) :
-      Real.exp (-(∫ u : Iic t, killingPotential N (fun i => x i + w i u.1)
+      Real.exp (-(∫ u : Iic t, killingPotential N (fun i => x i + w i u.val)
         ∂occupationTimeMeasure t)) * ψ (fun i => x i + w i t) =
       Real.exp (-(∫ s : ℝ in 0..(t : ℝ), killingPotential N
         (fun i => x i + w i s.toNNReal))) * ψ (fun i => x i + w i t) := by

@@ -99,7 +99,7 @@ theorem lintegral_sq_le_bieleckiNorm_sq_raw {n : ℕ} {P : Measure Ω}
       = ((∫⁻ ω, ∑ i, (‖Z u ω i‖₊ : ℝ≥0∞) ^ 2 ∂P) ^ (1 / 2 : ℝ)) ^ (2 : ℕ) := by
         rw [← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
         norm_num
-    _ ≤ (bieleckiNorm (P := P) 0 T Z) ^ (2 : ℕ) := pow_le_pow_left' hle 2
+    _ ≤ (bieleckiNorm (P := P) 0 T Z) ^ (2 : ℕ) := pow_le_pow_left hle 2
 
 /-- The doubly-integrated energy of a path map frozen at the horizon, over any window. -/
 theorem lintegral_lintegral_sq_stopOf_le {n : ℕ} {P : Measure Ω} [IsProbabilityMeasure P]
@@ -191,7 +191,7 @@ theorem lintegral_sq_le_bieleckiNorm_sq {n : ℕ} {P : Measure Ω} [IsProbabilit
       = ((∫⁻ ω, ∑ i, (‖Y.X u ω i‖₊ : ℝ≥0∞) ^ 2 ∂P) ^ (1 / 2 : ℝ)) ^ (2 : ℕ) := by
         rw [← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
         norm_num
-    _ ≤ (bieleckiNorm (P := P) 0 T Y.X) ^ (2 : ℕ) := pow_le_pow_left' hle 2
+    _ ≤ (bieleckiNorm (P := P) 0 T Y.X) ^ (2 : ℕ) := pow_le_pow_left hle 2
 
 /-- **The frozen process is `L²`-bounded at every nonnegative time**, not only on `[0, T]` —
 this is what the Picard step's integrand hypotheses need at horizons beyond `T`. -/

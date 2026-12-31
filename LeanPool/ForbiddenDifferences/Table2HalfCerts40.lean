@@ -33,6 +33,192 @@ public section
 
 namespace ForbiddenDifferences
 
+private def t_Table2Half_c177_subtree1 : NatCert :=
+  (.branch 31
+  (.leaf [
+    0x418ead504ce896c034da74703b5c9c0c304b22be2d3040c66f21b04,
+    0xf801a1019a6502585b02])
+  (.branch 43
+  (.leaf [
+    0x89f8661804473cce65046d90c3c00443888296040ca7f21b04,
+    0xd6d50293a102974d5803])
+  (.branch 27
+  (.branch 130
+  (.leaf [
+    0x9a01ea5802895402c4d6022e485703])
+  (.leaf [
+    0x90816d03e2b289035743489604b5d3705b049788ea58045e4fd62e04,
+    0xc401ab019a015401])
+  )
+  (.branch 201
+  (.branch 71
+  (.leaf [
+    0xd60182016c0154890218f8d503046d908104])
+  (.branch 72
+  (.leaf [
+    0xd6019a015401e220d30390814f036d5e5b8204])
+  (.branch 79
+  (.leaf [
+    0xf801a10165015be2022a183903d3a7208904])
+  (.branch 130
+  (.leaf [
+    0xf801d6019a015401a16c02041839032aa78903])
+  (.leaf [
+    0xe25b02d6a1029a650290d56c034d2a183904816d5e0404d3a7208904,
+    0xf8015401])
+  )
+  )
+  )
+  )
+  (.branch 72
+  (.leaf [
+    0x5e81023c2d0c0320e2975804906d4fc304d35b708204b2d619ea04,
+    0xc4b5029a8802f25402])
+  (.branch 79
+  (.leaf [
+    0xe2d35b032d2a1803ab9796880465423c3904c4b5a7a1040cce208904,
+    0xf80143017ef202])
+  (.branch 144
+  (.branch 101
+  (.leaf [
+    0xf801ab015401d3a1024d2a0243b2b503])
+  (.leaf [
+    0xb24302704d97030c576603a1c4d6b5043c392a4704d3e2208904,
+    0xf8019a015401ceab02])
+  )
+  (.branch 234
+  (.leaf [
+    0x54a702827065032e4320036ca17e9304392a4d4704890c665704,
+    0xc401c00196ce029a5b02])
+  (.branch 101
+  (.leaf [
+    0x5e5b580318f8c0034d2aa7032e19d3b504816c7e9304960443d504,
+    0xb201ab01a101c35402])
+  (.branch 108
+  (.branch 211
+  (.leaf [
+    0xc00196012a015442020418029a97c303])
+  (.leaf [
+    0x201802425402e2c45b03d6b20403c02e88032aa74d4704b570829704,
+    0x9601c39a02])
+  )
+  (.branch 150
+  (.leaf [
+    0x54f202422e027e70c30358e25b03188920032a394d4704a7b2b5d304,
+    0xc0019a01d6c402])
+  (.branch 195
+  (.leaf [
+    0x4d5b02f2a7a10318818903ab885819042e4257660420e247d304,
+    0xb2012d015ed602])
+  (.branch 46
+  (.branch 167
+  (.leaf [
+    0xe201d5019a01820170015b01580118010401])
+  (.branch 242
+  (.leaf [
+    0xc4019a0182015801180104b2027047e25b04])
+  (.branch 91
+  (.leaf [
+    0xf801ce01b201a10154011804d5032a0c8903])
+  (.leaf [
+    0x7e015801f8180254930282704d0304b2d503c4a147e2042a0c8903,
+    0xce019a01])
+  )
+  )
+  )
+  (.branch 137
+  (.leaf [
+    0x2d01824d02d6c4a10358ab19030443d503473c394204705b6d5e04,
+    0xc0019a019301])
+  (.branch 71
+  (.leaf [
+    0xb543026d588103ab9782037e0cf2570419d6b20404f8d566c004,
+    0x1801935402])
+  (.branch 130
+  (.leaf [
+    0x5401d6c402cec0027e2da1033c043918042a0c93a70442f2665704,
+    0xf8019a015801])
+  (.branch 192
+  (.leaf [
+    0x544202e2582003d6d3c4a1043c2d041904937e705b044da72a0c04,
+    0x9a01])
+  (.branch 66
+  (.leaf [
+    0xa72a027e705b03f8d51803d6046d5e042097e25804b5c4d3b204,
+    0x9a8802])
+  (.branch 88
+  (.leaf [
+    0x9a015401d6ce027e70022a3902d3c4b5a104043c182d040c93f2a704,
+    0xf801])
+  (.branch 167
+  (.leaf [
+    0xd601810143d502ab19025739029a978803705b6d5e042d3c180404,
+    0xe201])
+  (.branch 4
+  (.leaf [
+    0xb501ab017e0154014dc402ce20029a8897032aa193f204705be2d304,
+    0xf801])
+  (.branch 211
+  (.leaf [
+    0xab014301937e029a9702542d026d5e81033c2a1839040cf2576604,
+    0xf801])
+  (.branch 242
+  (.leaf [
+    0x4301e2c402ab39022d183c039a9788036d5e705b04b5b2d61904])
+  (.branch 24
+  (.leaf [
+    0xe2015401abce0243b202937e0c03d6b5c4a1049a9788036d5e705b04])
+  (.branch 91
+  (.leaf [
+    0xa101810197ab02545702f8d53903b24320038819d6032a0c2d3c04,
+    0xce01])
+  (.branch 214
+  (.leaf [
+    0xab019a015401938102e220024d7002436602577e39033c2d2a0c04,
+    0xf801])
+  (.branch 12
+  (.leaf [
+    0xab01810154014301e2c4a103f8d53903706d5e039a97880319b5b203])
+  (.branch 57
+  (.leaf [
+    0xce018101c4a1029a8802664302542d02706d5e0319b2b5039720e203])
+  (.branch 112
+  (.leaf [
+    0xc4015401ceab0281f8022aa1029a8802b2200257664303192d3c03,
+    0xd501])
+  (.leaf [
+    0x4dc402575466039a8897036d815e0319ab3c032043b2032d7ea103,
+    0xb501f8d502e2ce02932a02])
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+
 private def t_Table2Half_c177 : NatCert :=
   (.branch 123
     (.branch 151
@@ -129,190 +315,7 @@ private def t_Table2Half_c177 : NatCert :=
                 (.leaf [
                   0x541f934204f8896c66043c2d182a042b57394804a7f20c1b04,
                   0xce01a1015b584d03c3c0b503])
-                (.branch 31
-                (.leaf [
-                  0x418ead504ce896c034da74703b5c9c0c304b22be2d3040c66f21b04,
-                  0xf801a1019a6502585b02])
-                (.branch 43
-                (.leaf [
-                  0x89f8661804473cce65046d90c3c00443888296040ca7f21b04,
-                  0xd6d50293a102974d5803])
-                (.branch 27
-                (.branch 130
-                (.leaf [
-                  0x9a01ea5802895402c4d6022e485703])
-                (.leaf [
-                  0x90816d03e2b289035743489604b5d3705b049788ea58045e4fd62e04,
-                  0xc401ab019a015401])
-                )
-                (.branch 201
-                (.branch 71
-                (.leaf [
-                  0xd60182016c0154890218f8d503046d908104])
-                (.branch 72
-                (.leaf [
-                  0xd6019a015401e220d30390814f036d5e5b8204])
-                (.branch 79
-                (.leaf [
-                  0xf801a10165015be2022a183903d3a7208904])
-                (.branch 130
-                (.leaf [
-                  0xf801d6019a015401a16c02041839032aa78903])
-                (.leaf [
-                  0xe25b02d6a1029a650290d56c034d2a183904816d5e0404d3a7208904,
-                  0xf8015401])
-                )
-                )
-                )
-                )
-                (.branch 72
-                (.leaf [
-                  0x5e81023c2d0c0320e2975804906d4fc304d35b708204b2d619ea04,
-                  0xc4b5029a8802f25402])
-                (.branch 79
-                (.leaf [
-                  0xe2d35b032d2a1803ab9796880465423c3904c4b5a7a1040cce208904,
-                  0xf80143017ef202])
-                (.branch 144
-                (.branch 101
-                (.leaf [
-                  0xf801ab015401d3a1024d2a0243b2b503])
-                (.leaf [
-                  0xb24302704d97030c576603a1c4d6b5043c392a4704d3e2208904,
-                  0xf8019a015401ceab02])
-                )
-                (.branch 234
-                (.leaf [
-                  0x54a702827065032e4320036ca17e9304392a4d4704890c665704,
-                  0xc401c00196ce029a5b02])
-                (.branch 101
-                (.leaf [
-                  0x5e5b580318f8c0034d2aa7032e19d3b504816c7e9304960443d504,
-                  0xb201ab01a101c35402])
-                (.branch 108
-                (.branch 211
-                (.leaf [
-                  0xc00196012a015442020418029a97c303])
-                (.leaf [
-                  0x201802425402e2c45b03d6b20403c02e88032aa74d4704b570829704,
-                  0x9601c39a02])
-                )
-                (.branch 150
-                (.leaf [
-                  0x54f202422e027e70c30358e25b03188920032a394d4704a7b2b5d304,
-                  0xc0019a01d6c402])
-                (.branch 195
-                (.leaf [
-                  0x4d5b02f2a7a10318818903ab885819042e4257660420e247d304,
-                  0xb2012d015ed602])
-                (.branch 46
-                (.branch 167
-                (.leaf [
-                  0xe201d5019a01820170015b01580118010401])
-                (.branch 242
-                (.leaf [
-                  0xc4019a0182015801180104b2027047e25b04])
-                (.branch 91
-                (.leaf [
-                  0xf801ce01b201a10154011804d5032a0c8903])
-                (.leaf [
-                  0x7e015801f8180254930282704d0304b2d503c4a147e2042a0c8903,
-                  0xce019a01])
-                )
-                )
-                )
-                (.branch 137
-                (.leaf [
-                  0x2d01824d02d6c4a10358ab19030443d503473c394204705b6d5e04,
-                  0xc0019a019301])
-                (.branch 71
-                (.leaf [
-                  0xb543026d588103ab9782037e0cf2570419d6b20404f8d566c004,
-                  0x1801935402])
-                (.branch 130
-                (.leaf [
-                  0x5401d6c402cec0027e2da1033c043918042a0c93a70442f2665704,
-                  0xf8019a015801])
-                (.branch 192
-                (.leaf [
-                  0x544202e2582003d6d3c4a1043c2d041904937e705b044da72a0c04,
-                  0x9a01])
-                (.branch 66
-                (.leaf [
-                  0xa72a027e705b03f8d51803d6046d5e042097e25804b5c4d3b204,
-                  0x9a8802])
-                (.branch 88
-                (.leaf [
-                  0x9a015401d6ce027e70022a3902d3c4b5a104043c182d040c93f2a704,
-                  0xf801])
-                (.branch 167
-                (.leaf [
-                  0xd601810143d502ab19025739029a978803705b6d5e042d3c180404,
-                  0xe201])
-                (.branch 4
-                (.leaf [
-                  0xb501ab017e0154014dc402ce20029a8897032aa193f204705be2d304,
-                  0xf801])
-                (.branch 211
-                (.leaf [
-                  0xab014301937e029a9702542d026d5e81033c2a1839040cf2576604,
-                  0xf801])
-                (.branch 242
-                (.leaf [
-                  0x4301e2c402ab39022d183c039a9788036d5e705b04b5b2d61904])
-                (.branch 24
-                (.leaf [
-                  0xe2015401abce0243b202937e0c03d6b5c4a1049a9788036d5e705b04])
-                (.branch 91
-                (.leaf [
-                  0xa101810197ab02545702f8d53903b24320038819d6032a0c2d3c04,
-                  0xce01])
-                (.branch 214
-                (.leaf [
-                  0xab019a015401938102e220024d7002436602577e39033c2d2a0c04,
-                  0xf801])
-                (.branch 12
-                (.leaf [
-                  0xab01810154014301e2c4a103f8d53903706d5e039a97880319b5b203])
-                (.branch 57
-                (.leaf [
-                  0xce018101c4a1029a8802664302542d02706d5e0319b2b5039720e203])
-                (.branch 112
-                (.leaf [
-                  0xc4015401ceab0281f8022aa1029a8802b2200257664303192d3c03,
-                  0xd501])
-                (.leaf [
-                  0x4dc402575466039a8897036d815e0319ab3c032043b2032d7ea103,
-                  0xb501f8d502e2ce02932a02])
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
+                t_Table2Half_c177_subtree1
                 )
                 )
                 )
@@ -334,6 +337,228 @@ theorem Table2Half_250_chunk_177 :
     ∃ c : NatCert, checkNatCert 250 pm1HalfDiffs250 pm1HalfMask250
       0x10404064068c2190036088284c90316482930606990b18c16006c218b013010 11 c = true :=
   ⟨t_Table2Half_c177, checkNatCert_of_checkPm1HalfCert ok_Table2Half_c177⟩
+
+private def t_Table2Half_c178_subtree1 : NatCert :=
+  (.branch 161
+    (.leaf [
+      0xde018e01f64602686502bc4dd003c9c3ce0c04])
+    (.branch 62
+    (.leaf [
+      0xf601de01b8018e01e5bc022dc902687a6b0375cec303])
+    (.branch 92
+    (.leaf [
+      0xf601e5015001de750268ca02b846c3032dc9ec0c04])
+    (.branch 12
+    (.leaf [
+      0xf601b801e5d0028e7a0268cabbd90446afa0b504])
+    (.branch 175
+    (.leaf [
+      0xf601de01bc01ce75022d2a1bec0468bbcad904])
+    (.branch 217
+    (.leaf [
+      0xe5016b01502d6e03c9c346a004752aec1b04])
+    (.branch 27
+    (.leaf [
+      0xde01e56802b84602bcd0cabb048e6ba0b504])
+    (.branch 110
+    (.leaf [
+      0xde01a7018e01f646c3037aec7503cac9bbb504])
+    (.branch 181
+    (.leaf [
+      0xd00175ce02687a022a4dbc03502d65ec04])
+    (.branch 208
+    (.leaf [
+      0xf601b8018e01c92d02686b6503ec752ac304])
+    (.leaf [
+      0x2d01e5cebc03504d02b8bbca03c9a046c3046b7a686504a72a75ec04,
+      0xf601de018e01])
+    )
+    )
+    )
+    )
+    )
+    )
+    )
+    )
+    ))
+
+private def t_Table2Half_c178_subtree2 : NatCert :=
+  (.branch 207
+  (.leaf [
+    0xc5b6a4a10473552eb40468e56ea004890caab904a75c4d3e04,
+    0x7a012d01c34602bc95980382645003])
+  (.branch 12
+  (.branch 130
+  (.leaf [
+    0xca018e014601f8da02a4a102552e02765c029518b6c504])
+  (.leaf [
+    0x8ea002767368e504b895a4b6042246557c047a18c55c04101fe12e04,
+    0xd001f8da0264f602a1ca02])
+  )
+  (.branch 248
+  (.branch 46
+  (.leaf [
+    0x7601ecce02a4a10222460282687a03bcb64dd004])
+  (.branch 124
+  (.leaf [
+    0xecc902644d02d0cebc031f102d03b8a4a1b604])
+  (.branch 208
+  (.leaf [
+    0xc9018e0168010d01647302a1ec2d03b855101f04])
+  (.branch 31
+  (.leaf [
+    0xce01a401a06802ec7aa1037673c903bc4dcab604])
+  (.leaf [
+    0x7a8e022decc90364824d03a4b8b6a104767368e5042210465504,
+    0xce01a0010d01cabc02])
+  )
+  )
+  )
+  )
+  (.branch 160
+  (.branch 117
+  (.leaf [
+    0xbc01b80164f002e3c5a4030d10ca0350da2d1804])
+  (.leaf [
+    0x7ad4e3f204502daa18040d221f1004bca7b9ec04c5b6a4da04,
+    0xce01f0de02cab80276647303])
+  )
+  (.branch 202
+  (.branch 117
+  (.leaf [
+    0xf00182015c8e02e3daa4e504465564036e502d1804])
+  (.leaf [
+    0x185002eccec3b4044655641f04d4f2e37a0476736e5c04aa2da4da04,
+    0xb901f08e0282e502])
+  )
+  (.branch 185
+  (.branch 85
+  (.leaf [
+    0x8e01f2e302f682c303180dde03a1d4c55c04])
+  (.leaf [
+    0x22820276644603d4f2e3c90473f02e7c0418c54d5c04f6101fe104,
+    0xc38e02a13e02de0d02])
+  )
+  (.branch 115
+  (.leaf [
+    0xa17aec03461fe103a74d98d004a42daa1804ce89e3f20495b6dac504,
+    0xd401bc01c38e02de0d02])
+  (.branch 218
+  (.leaf [
+    0xb4228203a15c6e03f29875ce04f6644676040dde2e7c045510e11f04,
+    0xd001c901b8018ef002])
+  (.branch 208
+  (.branch 46
+  (.leaf [
+    0xe301c3016801a1ec02aa189503d475f28904])
+  (.branch 240
+  (.leaf [
+    0x950168010d01a12daa03e3d48903c3b4ec7504])
+  (.branch 31
+  (.leaf [
+    0xa1017c68029518aa03ecc9c3b404d4e3f28904])
+  (.branch 195
+  (.leaf [
+    0xa1019501680155010d7c022daa1803e3d4f28904])
+  (.leaf [
+    0xf66402aa9502687c02180d02ecc9b42d04b85510e104d475f28904,
+    0xe301a1018e01])
+  )
+  )
+  )
+  )
+  (.branch 236
+  (.leaf [
+    0xf664820355462203aaa495b804185c4d037c68766e04f02e101f04,
+    0xd40198018e01e50d02])
+  (.branch 24
+  (.leaf [
+    0x8ec302a7a17503e5687c8204c9d4f2ce04f664764604552ee11f04,
+    0xbc01b80122013ee302])
+  (.branch 31
+  (.leaf [
+    0x7c766803c3b4cec904aa95a4034d3e506e047ad4c55c0489bc98a704,
+    0xf2e302b6a102])
+  (.branch 161
+  (.leaf [
+    0xdde02b4228203e389cebc046446760355f02e7c04c3f610e104,
+    0xc901950168018e4d02])
+  (.branch 77
+  (.leaf [
+    0xb8c3460395a4e3032db4c903220d7c03aa89ce750410e1f02e04,
+    0xf601e501de017a6802])
+  (.branch 124
+  (.leaf [
+    0xaa2d0275d4f20310f6e1c304b8b695a4043e5cc5e304ce8998a704,
+    0xc901bc016401])
+  (.branch 206
+  (.leaf [
+    0xde0d02b6a49503222d027a68820376463e03f664f02e04b85510e104,
+    0x8e015001])
+  (.branch 227
+  (.leaf [
+    0x76460268b6020d2202502d6e03aaa77503f664c3820455f02e1004,
+    0xb801b4018e01])
+  (.branch 46
+  (.leaf [
+    0xc38202766802224602aa7a750350956e033eb6c55c04f28998a704,
+    0xbc01d4a402])
+  (.branch 130
+  (.leaf [
+    0xaa2d020dde028e5c02d4f27503c5b695a404764655c9048998bca704,
+    0xf001])
+  (.branch 117
+  (.leaf [
+    0x8e016801502d020de502f664f0033ec55c0310e1465504b8a4956e04,
+    0xc901bc01])
+  (.branch 85
+  (.leaf [
+    0xf6c302aa2d02e56e6803de0d028e5c7a03c5b695a4048998bca704,
+    0xf2d402])
+  (.branch 92
+  (.leaf [
+    0x5001e50d02b8a49503dec9f00322b42d03988968f204c346e11004,
+    0xf601])
+  (.branch 149
+  (.leaf [
+    0x8e0164013e01102d2203687a89030de57603f2dec9f004f6e1c34604,
+    0xb401])
+  (.branch 242
+  (.leaf [
+    0xaa018e01f66402b8b602b4222d03e5760d03503e6e03c310e14604,
+    0xc501])
+  (.branch 70
+  (.leaf [
+    0xb401aa50028ef00268b6020de502d4c57a036e2da4038998a7bc04,
+    0xde01])
+  (.leaf [
+    0xf664f00368897a03e50d76036e502d03b810e1c3043e98a7b604,
+    0x8e01dec902bcaa0222b402d4c5a403])
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
 
 private def t_Table2Half_c178 : NatCert :=
   (.branch 220
@@ -384,48 +609,7 @@ private def t_Table2Half_c178 : NatCert :=
               0x4d82506e0422bb0dcf0446afa0b5042e73557c04b8101fe104,
               0xa18f02766402e3def8032af6f003658e8903])
             (.branch 129
-              (.branch 161
-                (.leaf [
-                  0xde018e01f64602686502bc4dd003c9c3ce0c04])
-                (.branch 62
-                (.leaf [
-                  0xf601de01b8018e01e5bc022dc902687a6b0375cec303])
-                (.branch 92
-                (.leaf [
-                  0xf601e5015001de750268ca02b846c3032dc9ec0c04])
-                (.branch 12
-                (.leaf [
-                  0xf601b801e5d0028e7a0268cabbd90446afa0b504])
-                (.branch 175
-                (.leaf [
-                  0xf601de01bc01ce75022d2a1bec0468bbcad904])
-                (.branch 217
-                (.leaf [
-                  0xe5016b01502d6e03c9c346a004752aec1b04])
-                (.branch 27
-                (.leaf [
-                  0xde01e56802b84602bcd0cabb048e6ba0b504])
-                (.branch 110
-                (.leaf [
-                  0xde01a7018e01f646c3037aec7503cac9bbb504])
-                (.branch 181
-                (.leaf [
-                  0xd00175ce02687a022a4dbc03502d65ec04])
-                (.branch 208
-                (.leaf [
-                  0xf601b8018e01c92d02686b6503ec752ac304])
-                (.leaf [
-                  0x2d01e5cebc03504d02b8bbca03c9a046c3046b7a686504a72a75ec04,
-                  0xf601de018e01])
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                ))
+              t_Table2Half_c178_subtree1
               (.branch 181
                 (.leaf [
                   0x737c686504ceb97596049fe3d4f2048f18c5da040c1b506e04,
@@ -518,182 +702,7 @@ private def t_Table2Half_c178 : NatCert :=
                   0xf201b4018e01e5e302])
                 )
                 )
-                (.branch 207
-                (.leaf [
-                  0xc5b6a4a10473552eb40468e56ea004890caab904a75c4d3e04,
-                  0x7a012d01c34602bc95980382645003])
-                (.branch 12
-                (.branch 130
-                (.leaf [
-                  0xca018e014601f8da02a4a102552e02765c029518b6c504])
-                (.leaf [
-                  0x8ea002767368e504b895a4b6042246557c047a18c55c04101fe12e04,
-                  0xd001f8da0264f602a1ca02])
-                )
-                (.branch 248
-                (.branch 46
-                (.leaf [
-                  0x7601ecce02a4a10222460282687a03bcb64dd004])
-                (.branch 124
-                (.leaf [
-                  0xecc902644d02d0cebc031f102d03b8a4a1b604])
-                (.branch 208
-                (.leaf [
-                  0xc9018e0168010d01647302a1ec2d03b855101f04])
-                (.branch 31
-                (.leaf [
-                  0xce01a401a06802ec7aa1037673c903bc4dcab604])
-                (.leaf [
-                  0x7a8e022decc90364824d03a4b8b6a104767368e5042210465504,
-                  0xce01a0010d01cabc02])
-                )
-                )
-                )
-                )
-                (.branch 160
-                (.branch 117
-                (.leaf [
-                  0xbc01b80164f002e3c5a4030d10ca0350da2d1804])
-                (.leaf [
-                  0x7ad4e3f204502daa18040d221f1004bca7b9ec04c5b6a4da04,
-                  0xce01f0de02cab80276647303])
-                )
-                (.branch 202
-                (.branch 117
-                (.leaf [
-                  0xf00182015c8e02e3daa4e504465564036e502d1804])
-                (.leaf [
-                  0x185002eccec3b4044655641f04d4f2e37a0476736e5c04aa2da4da04,
-                  0xb901f08e0282e502])
-                )
-                (.branch 185
-                (.branch 85
-                (.leaf [
-                  0x8e01f2e302f682c303180dde03a1d4c55c04])
-                (.leaf [
-                  0x22820276644603d4f2e3c90473f02e7c0418c54d5c04f6101fe104,
-                  0xc38e02a13e02de0d02])
-                )
-                (.branch 115
-                (.leaf [
-                  0xa17aec03461fe103a74d98d004a42daa1804ce89e3f20495b6dac504,
-                  0xd401bc01c38e02de0d02])
-                (.branch 218
-                (.leaf [
-                  0xb4228203a15c6e03f29875ce04f6644676040dde2e7c045510e11f04,
-                  0xd001c901b8018ef002])
-                (.branch 208
-                (.branch 46
-                (.leaf [
-                  0xe301c3016801a1ec02aa189503d475f28904])
-                (.branch 240
-                (.leaf [
-                  0x950168010d01a12daa03e3d48903c3b4ec7504])
-                (.branch 31
-                (.leaf [
-                  0xa1017c68029518aa03ecc9c3b404d4e3f28904])
-                (.branch 195
-                (.leaf [
-                  0xa1019501680155010d7c022daa1803e3d4f28904])
-                (.leaf [
-                  0xf66402aa9502687c02180d02ecc9b42d04b85510e104d475f28904,
-                  0xe301a1018e01])
-                )
-                )
-                )
-                )
-                (.branch 236
-                (.leaf [
-                  0xf664820355462203aaa495b804185c4d037c68766e04f02e101f04,
-                  0xd40198018e01e50d02])
-                (.branch 24
-                (.leaf [
-                  0x8ec302a7a17503e5687c8204c9d4f2ce04f664764604552ee11f04,
-                  0xbc01b80122013ee302])
-                (.branch 31
-                (.leaf [
-                  0x7c766803c3b4cec904aa95a4034d3e506e047ad4c55c0489bc98a704,
-                  0xf2e302b6a102])
-                (.branch 161
-                (.leaf [
-                  0xdde02b4228203e389cebc046446760355f02e7c04c3f610e104,
-                  0xc901950168018e4d02])
-                (.branch 77
-                (.leaf [
-                  0xb8c3460395a4e3032db4c903220d7c03aa89ce750410e1f02e04,
-                  0xf601e501de017a6802])
-                (.branch 124
-                (.leaf [
-                  0xaa2d0275d4f20310f6e1c304b8b695a4043e5cc5e304ce8998a704,
-                  0xc901bc016401])
-                (.branch 206
-                (.leaf [
-                  0xde0d02b6a49503222d027a68820376463e03f664f02e04b85510e104,
-                  0x8e015001])
-                (.branch 227
-                (.leaf [
-                  0x76460268b6020d2202502d6e03aaa77503f664c3820455f02e1004,
-                  0xb801b4018e01])
-                (.branch 46
-                (.leaf [
-                  0xc38202766802224602aa7a750350956e033eb6c55c04f28998a704,
-                  0xbc01d4a402])
-                (.branch 130
-                (.leaf [
-                  0xaa2d020dde028e5c02d4f27503c5b695a404764655c9048998bca704,
-                  0xf001])
-                (.branch 117
-                (.leaf [
-                  0x8e016801502d020de502f664f0033ec55c0310e1465504b8a4956e04,
-                  0xc901bc01])
-                (.branch 85
-                (.leaf [
-                  0xf6c302aa2d02e56e6803de0d028e5c7a03c5b695a4048998bca704,
-                  0xf2d402])
-                (.branch 92
-                (.leaf [
-                  0x5001e50d02b8a49503dec9f00322b42d03988968f204c346e11004,
-                  0xf601])
-                (.branch 149
-                (.leaf [
-                  0x8e0164013e01102d2203687a89030de57603f2dec9f004f6e1c34604,
-                  0xb401])
-                (.branch 242
-                (.leaf [
-                  0xaa018e01f66402b8b602b4222d03e5760d03503e6e03c310e14604,
-                  0xc501])
-                (.branch 70
-                (.leaf [
-                  0xb401aa50028ef00268b6020de502d4c57a036e2da4038998a7bc04,
-                  0xde01])
-                (.leaf [
-                  0xf664f00368897a03e50d76036e502d03b810e1c3043e98a7b604,
-                  0x8e01dec902bcaa0222b402d4c5a403])
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
+                t_Table2Half_c178_subtree2
                 )
                 )
                 )
@@ -716,6 +725,242 @@ theorem Table2Half_250_chunk_178 :
     ∃ c : NatCert, checkNatCert 250 pm1HalfDiffs250 pm1HalfMask250
       0x145182a5611ce281b70849381e0c20614684930102120c04000640489013000 11 c = true :=
   ⟨t_Table2Half_c178, checkNatCert_of_checkPm1HalfCert ok_Table2Half_c178⟩
+
+private def t_Table2Half_c179_subtree1 : NatCert :=
+  (.branch 213
+  (.leaf [
+    0xf101c401a4019a01460189680295937e030c50b903])
+  (.branch 34
+  (.leaf [
+    0xf101c301a401957e026889f203c416a303ec0c50b904])
+  (.branch 73
+  (.leaf [
+    0xea0189f202c4c3029695a40368828b0350ec0cb904])
+  (.branch 139
+  (.leaf [
+    0xa4017e01f1ec029550b903c416a3030cf27b6c04])
+  (.branch 108
+  (.leaf [
+    0xf101c4019a019601460168b90282a35003ea04c3a904])
+  (.branch 195
+  (.leaf [
+    0xf101cf017b016889f203a49695b9045058a303])
+  (.branch 163
+  (.leaf [
+    0xf201b968021304ea03467e7b039693ec0c04])
+  (.leaf [
+    0x826802937e02465802f1ecb90304961613049a9550a904890cf27b04,
+    0xea01a401cfc402])
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+
+private def t_Table2Half_c179_subtree2 : NatCert :=
+  (.branch 19
+  (.leaf [
+    0x6801cf7e02a9a4a303cebcb9aa047ad47bf204])
+  (.branch 213
+  (.leaf [
+    0xa4017e017af702549302df9a688504cebcb9aa04])
+  (.branch 93
+  (.leaf [
+    0xdf01f7f202c38b02a31602b9aa96a404229a85a904])
+  (.branch 242
+  (.leaf [
+    0xdf01a301c38b02b9aa96031816040322859aa904])
+  (.branch 34
+  (.leaf [
+    0x6801c37e02a31602f7d4a403bcb9ce0318aa7a03])
+  (.branch 169
+  (.leaf [
+    0xcf01bc017a0116180296ceb903937e6c0354d47b03])
+  (.branch 123
+  (.leaf [
+    0xf701df01c301cfa302b9aa02969316038b689a8504])
+  (.leaf [
+    0x54c302a37a0218ea0403cfced4038b689a8504a496b9aa046c169303,
+    0xf7017e01dfbc02])
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+
+private def t_Table2Half_c179_subtree3 : NatCert :=
+  (.branch 197
+  (.leaf [
+    0xaa890c7e0416708576045849a3b2041bb9475004d522138b04,
+    0xea01826802af4602960402cf9a5b03])
+  (.branch 19
+  (.branch 212
+  (.leaf [
+    0xa3016801ecbcb9035b7002b2aac45004])
+  (.leaf [
+    0xcbb9b6ec04cf7e5b7004a3a18fa404aa47c45004bcce0c8904,
+    0x7b014d01f1b202686502f8e33b03])
+  )
+  (.branch 27
+  (.branch 178
+  (.leaf [
+    0xbc0196019a7602d45402705b02462285df04])
+  (.leaf [
+    0x8954d40349f1a303afaa3ba404cf5b9a8b047668857004584622df04,
+    0xf701ea01968202bcd9c403])
+  )
+  (.branch 212
+  (.leaf [
+    0x70687603bc2aec03b2afc4aa048285a350049604228b04465b491604,
+    0xb901c39a026c580218ea02])
+  (.branch 170
+  (.leaf [
+    0x4da382038f68b6d9047b6cec03cf5b9a8b041676857004495822d504,
+    0x4601f7f1e303eac30403])
+  (.branch 236
+  (.branch 112
+  (.leaf [
+    0xf801c4019a01540104b20246588b03a4188f03])
+  (.branch 178
+  (.leaf [
+    0xf80154019a76027e5b02184d02df85224604])
+  (.branch 70
+  (.leaf [
+    0xf801c401a4016801824d020418029aa3d98f04])
+  (.leaf [
+    0x8b5b5803a43b1803c416af030422490382a3854d047668d99a04,
+    0xdf017e015401f88f02])
+  )
+  )
+  )
+  (.branch 112
+  (.leaf [
+    0xe36cf803f1b2580318b6cba4048b04ead504cebc0c8904a1c4508f04,
+    0x9a012a01b99602544602])
+  (.branch 139
+  (.branch 182
+  (.leaf [
+    0xe30150f83b037bce0c03f1a3164904])
+  (.branch 12
+  (.leaf [
+    0xf801df015401c4a1f7033b18a403a316f14904])
+  (.leaf [
+    0x2aa102a316490365c4f7033b184d5004b9bccef1047b8f6ca404,
+    0xdf017e01f8e30254cb02])
+  )
+  )
+  (.branch 73
+  (.leaf [
+    0x2ac302cbb996a404df76856804f8188f5004bc89ce0c044dc4d9b604,
+    0xea01e301afa102826502])
+  (.branch 182
+  (.leaf [
+    0x228202ce0c9603b2a358cf04c3af461604859a3b50047bea04d504,
+    0xf10176015b01f889e303])
+  (.branch 80
+  (.leaf [
+    0x96a402896ce30346df7603c32a931604bcd9cecb0404d5227b04,
+    0xea01f7f102cf7e02685402])
+  (.branch 123
+  (.branch 196
+  (.leaf [
+    0xf182023be302cb9396039adf6803])
+  (.leaf [
+    0x65f7f103b996cb03b23baf03854da382045b9316034768d99a04,
+    0xdf01c301a101e3cf02])
+  )
+  (.branch 217
+  (.leaf [
+    0x96b902858202ea1804035b5846037e890c036ccff8d504c32a931604,
+    0xaf015401f1e302])
+  (.branch 137
+  (.leaf [
+    0xafa4a103cf5802cb93c3034dc4475b049604d522044685761604,
+    0xf701ea019a0182f102])
+  (.branch 22
+  (.leaf [
+    0x824d023be3f803a1f7a403eadf58220465479a6804b9bc0cce04,
+    0x8f01cf7e02cb5402])
+  (.branch 207
+  (.leaf [
+    0x824d028fa4a103c3ea0403b9bcf10365476803463baf0396930ccb04,
+    0xf701df015401])
+  (.branch 195
+  (.leaf [
+    0xb2a302852202b9684703183b0265f7f103df76584d046ca18fa404,
+    0x96015b01e3bc02])
+  (.branch 34
+  (.leaf [
+    0x7e7602f1e3026568024d183b03b9cebc0c04a1a4a38f045bf747c404,
+    0xf801cb01b201])
+  (.branch 77
+  (.leaf [
+    0x937e029a6802465402b204ead504cbb9960365f1cef704a4a18f6c04,
+    0xf8e302])
+  (.branch 164
+  (.branch 118
+  (.leaf [
+    0xf801ce01540182f1025b47022a0cbc03])
+  (.leaf [
+    0x7e015401f1ce0204ead503856882039a5b4703bc2a0c93044658df03,
+    0xf801c401])
+  )
+  (.branch 12
+  (.leaf [
+    0x5401f18202f8ea180346af3b03f7c45b470468df768504d5a358b204,
+    0xa1019a01])
+  (.branch 178
+  (.leaf [
+    0x9a5b02bce3022a1802df8576460496b9cb0365ce4703a16c7e9304,
+    0xf8015401])
+  (.branch 71
+  (.leaf [
+    0xf1bc02af3b028f6cf80385a3820376df580354cb93031804ead504,
+    0x96017e01])
+  (.branch 118
+  (.leaf [
+    0x650154cb023baf022a18025b8202f8e3f7036c8fa103b9bcf1ce04,
+    0xa3019601])
+  (.branch 203
+  (.leaf [
+    0x7e012a01f8e3025b9a0204ead503f165820358463b03c4a18fa304,
+    0xaf018501])
+  (.branch 241
+  (.leaf [
+    0x2a01c4af02f896026854025b9a0285463b0304ead518047e6ca19304])
+  (.leaf [
+    0x58463b0396b9ce03af65c4030418ead5047e6c93a104df689a8504,
+    0x5401a38f02bc2a025b8202f8f7e303])
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
+  )
 
 private def t_Table2Half_c179 : NatCert :=
   (.branch 107
@@ -788,37 +1033,7 @@ private def t_Table2Half_c179 : NatCert :=
                   0xcf26c7e0458a3b2039a476503853b705c04139316490446228ba904,
                   0xce01825b02ea760403afa1c403])
                 (.branch 92
-                (.branch 213
-                (.leaf [
-                  0xf101c401a4019a01460189680295937e030c50b903])
-                (.branch 34
-                (.leaf [
-                  0xf101c301a401957e026889f203c416a303ec0c50b904])
-                (.branch 73
-                (.leaf [
-                  0xea0189f202c4c3029695a40368828b0350ec0cb904])
-                (.branch 139
-                (.leaf [
-                  0xa4017e01f1ec029550b903c416a3030cf27b6c04])
-                (.branch 108
-                (.leaf [
-                  0xf101c4019a019601460168b90282a35003ea04c3a904])
-                (.branch 195
-                (.leaf [
-                  0xf101cf017b016889f203a49695b9045058a303])
-                (.branch 163
-                (.leaf [
-                  0xf201b968021304ea03467e7b039693ec0c04])
-                (.leaf [
-                  0x826802937e02465802f1ecb90304961613049a9550a904890cf27b04,
-                  0xea01a401cfc402])
-                )
-                )
-                )
-                )
-                )
-                )
-                )
+                t_Table2Half_c179_subtree1
                 (.branch 149
                 (.branch 62
                 (.leaf [
@@ -864,37 +1079,7 @@ private def t_Table2Half_c179 : NatCert :=
                 )
                 )
                 (.branch 62
-                (.branch 19
-                (.leaf [
-                  0x6801cf7e02a9a4a303cebcb9aa047ad47bf204])
-                (.branch 213
-                (.leaf [
-                  0xa4017e017af702549302df9a688504cebcb9aa04])
-                (.branch 93
-                (.leaf [
-                  0xdf01f7f202c38b02a31602b9aa96a404229a85a904])
-                (.branch 242
-                (.leaf [
-                  0xdf01a301c38b02b9aa96031816040322859aa904])
-                (.branch 34
-                (.leaf [
-                  0x6801c37e02a31602f7d4a403bcb9ce0318aa7a03])
-                (.branch 169
-                (.leaf [
-                  0xcf01bc017a0116180296ceb903937e6c0354d47b03])
-                (.branch 123
-                (.leaf [
-                  0xf701df01c301cfa302b9aa02969316038b689a8504])
-                (.leaf [
-                  0x54c302a37a0218ea0403cfced4038b689a8504a496b9aa046c169303,
-                  0xf7017e01dfbc02])
-                )
-                )
-                )
-                )
-                )
-                )
-                )
+                t_Table2Half_c179_subtree2
                 (.branch 93
                 (.branch 169
                 (.leaf [
@@ -943,174 +1128,7 @@ private def t_Table2Half_c179 : NatCert :=
                 )
                 )
                 )
-                (.branch 197
-                (.leaf [
-                  0xaa890c7e0416708576045849a3b2041bb9475004d522138b04,
-                  0xea01826802af4602960402cf9a5b03])
-                (.branch 19
-                (.branch 212
-                (.leaf [
-                  0xa3016801ecbcb9035b7002b2aac45004])
-                (.leaf [
-                  0xcbb9b6ec04cf7e5b7004a3a18fa404aa47c45004bcce0c8904,
-                  0x7b014d01f1b202686502f8e33b03])
-                )
-                (.branch 27
-                (.branch 178
-                (.leaf [
-                  0xbc0196019a7602d45402705b02462285df04])
-                (.leaf [
-                  0x8954d40349f1a303afaa3ba404cf5b9a8b047668857004584622df04,
-                  0xf701ea01968202bcd9c403])
-                )
-                (.branch 212
-                (.leaf [
-                  0x70687603bc2aec03b2afc4aa048285a350049604228b04465b491604,
-                  0xb901c39a026c580218ea02])
-                (.branch 170
-                (.leaf [
-                  0x4da382038f68b6d9047b6cec03cf5b9a8b041676857004495822d504,
-                  0x4601f7f1e303eac30403])
-                (.branch 236
-                (.branch 112
-                (.leaf [
-                  0xf801c4019a01540104b20246588b03a4188f03])
-                (.branch 178
-                (.leaf [
-                  0xf80154019a76027e5b02184d02df85224604])
-                (.branch 70
-                (.leaf [
-                  0xf801c401a4016801824d020418029aa3d98f04])
-                (.leaf [
-                  0x8b5b5803a43b1803c416af030422490382a3854d047668d99a04,
-                  0xdf017e015401f88f02])
-                )
-                )
-                )
-                (.branch 112
-                (.leaf [
-                  0xe36cf803f1b2580318b6cba4048b04ead504cebc0c8904a1c4508f04,
-                  0x9a012a01b99602544602])
-                (.branch 139
-                (.branch 182
-                (.leaf [
-                  0xe30150f83b037bce0c03f1a3164904])
-                (.branch 12
-                (.leaf [
-                  0xf801df015401c4a1f7033b18a403a316f14904])
-                (.leaf [
-                  0x2aa102a316490365c4f7033b184d5004b9bccef1047b8f6ca404,
-                  0xdf017e01f8e30254cb02])
-                )
-                )
-                (.branch 73
-                (.leaf [
-                  0x2ac302cbb996a404df76856804f8188f5004bc89ce0c044dc4d9b604,
-                  0xea01e301afa102826502])
-                (.branch 182
-                (.leaf [
-                  0x228202ce0c9603b2a358cf04c3af461604859a3b50047bea04d504,
-                  0xf10176015b01f889e303])
-                (.branch 80
-                (.leaf [
-                  0x96a402896ce30346df7603c32a931604bcd9cecb0404d5227b04,
-                  0xea01f7f102cf7e02685402])
-                (.branch 123
-                (.branch 196
-                (.leaf [
-                  0xf182023be302cb9396039adf6803])
-                (.leaf [
-                  0x65f7f103b996cb03b23baf03854da382045b9316034768d99a04,
-                  0xdf01c301a101e3cf02])
-                )
-                (.branch 217
-                (.leaf [
-                  0x96b902858202ea1804035b5846037e890c036ccff8d504c32a931604,
-                  0xaf015401f1e302])
-                (.branch 137
-                (.leaf [
-                  0xafa4a103cf5802cb93c3034dc4475b049604d522044685761604,
-                  0xf701ea019a0182f102])
-                (.branch 22
-                (.leaf [
-                  0x824d023be3f803a1f7a403eadf58220465479a6804b9bc0cce04,
-                  0x8f01cf7e02cb5402])
-                (.branch 207
-                (.leaf [
-                  0x824d028fa4a103c3ea0403b9bcf10365476803463baf0396930ccb04,
-                  0xf701df015401])
-                (.branch 195
-                (.leaf [
-                  0xb2a302852202b9684703183b0265f7f103df76584d046ca18fa404,
-                  0x96015b01e3bc02])
-                (.branch 34
-                (.leaf [
-                  0x7e7602f1e3026568024d183b03b9cebc0c04a1a4a38f045bf747c404,
-                  0xf801cb01b201])
-                (.branch 77
-                (.leaf [
-                  0x937e029a6802465402b204ead504cbb9960365f1cef704a4a18f6c04,
-                  0xf8e302])
-                (.branch 164
-                (.branch 118
-                (.leaf [
-                  0xf801ce01540182f1025b47022a0cbc03])
-                (.leaf [
-                  0x7e015401f1ce0204ead503856882039a5b4703bc2a0c93044658df03,
-                  0xf801c401])
-                )
-                (.branch 12
-                (.leaf [
-                  0x5401f18202f8ea180346af3b03f7c45b470468df768504d5a358b204,
-                  0xa1019a01])
-                (.branch 178
-                (.leaf [
-                  0x9a5b02bce3022a1802df8576460496b9cb0365ce4703a16c7e9304,
-                  0xf8015401])
-                (.branch 71
-                (.leaf [
-                  0xf1bc02af3b028f6cf80385a3820376df580354cb93031804ead504,
-                  0x96017e01])
-                (.branch 118
-                (.leaf [
-                  0x650154cb023baf022a18025b8202f8e3f7036c8fa103b9bcf1ce04,
-                  0xa3019601])
-                (.branch 203
-                (.leaf [
-                  0x7e012a01f8e3025b9a0204ead503f165820358463b03c4a18fa304,
-                  0xaf018501])
-                (.branch 241
-                (.leaf [
-                  0x2a01c4af02f896026854025b9a0285463b0304ead518047e6ca19304])
-                (.leaf [
-                  0x58463b0396b9ce03af65c4030418ead5047e6c93a104df689a8504,
-                  0x5401a38f02bc2a025b8202f8f7e303])
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
-                )
+                t_Table2Half_c179_subtree3
                 )
                 )
                 )

@@ -201,7 +201,7 @@ theorem trdeg_eq_one_of_perfectField [PerfectField K] [Algebra.EssFiniteType K F
 end IsCurveOver
 end AlgebraicCurve
 
-p2m_open "IntermediateField Algebra TensorProduct.Algebra Algebra.TensorProduct.Algebra"
+p2m_open "IntermediateField Algebra TensorProduct.Algebra"
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "IsCurveOver IsCurveOver.finrank_kaehler"
@@ -227,7 +227,7 @@ theorem exists_separating_transcendental_s6 [PerfectField K] [Algebra.EssFiniteT
   have htr : Transcendental K t := by
     have h1 := hs.1
     rw [show ((↑) : (↑({t} : Finset F)) → F) = fun _ => t from
-      funext fun x => (Finset.mem_singleton.mp x.2).symm ▸ rfl] at h1
+      funext fun x => (Finset.mem_singleton.mp x.property).symm ▸ rfl] at h1
     exact (algebraicIndependent_unique_type_iff (ι := (↑({t} : Finset F)))).mp h1
   have heq : IntermediateField.adjoin K (↑({t} : Finset F) : Set F) = K⟮t⟯ := by
     rw [Finset.coe_singleton]
@@ -241,8 +241,7 @@ theorem exists_separating_transcendental_s6 [PerfectField K] [Algebra.EssFiniteT
 end IsCurveOver
 end AlgebraicCurve
 
-open IntermediateField _root_.Algebra _root_.TensorProduct.Algebra
-  _root_.Algebra.TensorProduct.Algebra in
+open IntermediateField _root_.Algebra _root_.TensorProduct.Algebra in
 theorem solution
     {K : Type*} {F : Type*} [Field K] [Field F] [Algebra K F]
     [PerfectField K] [Algebra.EssFiniteType K F] [AlgebraicCurve.IsCurveOver K F] :

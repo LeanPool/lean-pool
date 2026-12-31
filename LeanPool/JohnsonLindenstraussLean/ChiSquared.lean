@@ -240,7 +240,7 @@ theorem chiSq_upper_tail (k : ℕ) {ε : ℝ} (h0 : 0 < ε) :
   have hexp1 : -t * ((1 + ε) * (k : ℝ)) = (k : ℝ) * (-(ε / 2)) := by
     rw [ht_def]; field_simp
   have hexp2 : -(ε ^ 2 - ε ^ 3) * (k : ℝ) / 4 = (k : ℝ) * (-(ε ^ 2 - ε ^ 3) / 4) := by ring
-  rw [hexp1, hexp2, Real.exp_nat_mul, Real.exp_nat_mul, ← mul_pow]
+  rw [hexp1, hexp2, Real.exp_natCast_mul, Real.exp_natCast_mul, ← mul_pow]
   exact pow_le_pow_left₀ (by positivity) (scalar_upper h0) k
 
 /-- **Lower chi-squared tail.** `P(S ≤ (1-ε)k) ≤ exp(-(ε² - ε³) k / 4)`. -/
@@ -262,7 +262,7 @@ theorem chiSq_lower_tail (k : ℕ) {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) :
   have hexp1 : -t * ((1 - ε) * (k : ℝ)) = (k : ℝ) * (ε / 2) := by
     rw [ht_def]; field_simp
   have hexp2 : -(ε ^ 2 - ε ^ 3) * (k : ℝ) / 4 = (k : ℝ) * (-(ε ^ 2 - ε ^ 3) / 4) := by ring
-  rw [hexp1, hexp2, Real.exp_nat_mul, Real.exp_nat_mul, ← mul_pow]
+  rw [hexp1, hexp2, Real.exp_natCast_mul, Real.exp_natCast_mul, ← mul_pow]
   exact pow_le_pow_left₀ (by positivity) (scalar_lower h0 h1) k
 
 end JL

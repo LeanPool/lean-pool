@@ -75,8 +75,8 @@ theorem exists_single_visit_deformation
   obtain ⟨α, β, hαi, hβi, hαrange, hβrange, hαe, hβe, hhom⟩ :=
     region_path_homotopic_to_spokes (hK.1.2 r hr) hrZ haZ hcZ hwr haE hwE haw
       hcE' hwE' hcw hf hac rfl rfl hfr hleave henter P hγ
-  let p : Path (f a) w := α.map continuous_subtype_val
-  let q : Path (f c) w := β.map continuous_subtype_val
+  let p : Path (f a) w := α.map continuous_subtypeVal
+  let q : Path (f c) w := β.map continuous_subtypeVal
   let δ : C(unitInterval, S) := (p.trans q.symm).toContinuousMap
   let W : GraphWalk K.toGraph (f a) (f c) := .cons hl (.cons hl'.symm (.nil hl'.left_mem))
   have hW : TraceSteps Γ K f a c W :=
@@ -96,10 +96,10 @@ theorem exists_single_visit_deformation
   · rw [hδrange]
     exact (walkDrawing_U_two_edges K hl hl'.symm).symm
   · have H := curvesHomotopicIn_of_paths_homotopic hhom
-    have hleft : (⟨fun t => (P t).val, continuous_subtype_val.comp P.continuous⟩ : C(unitInterval,
+    have hleft : (⟨fun t => (P t).val, continuous_subtypeVal.comp P.continuous⟩ : C(unitInterval,
       S)) = γ := rfl
     have hright : (⟨fun t => ((α.trans β.symm) t).val,
-        continuous_subtype_val.comp (α.trans β.symm).continuous⟩ : C(unitInterval, S)) = δ := by
+        continuous_subtypeVal.comp (α.trans β.symm).continuous⟩ : C(unitInterval, S)) = δ := by
       ext t
       change ((α.trans β.symm) t).val = (p.trans q.symm) t
       rw [Path.trans_apply, Path.trans_apply]

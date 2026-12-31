@@ -382,9 +382,9 @@ theorem DF4_negPart_mem {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
     exact closure_mono DF4_span_subset hv
   obtain ⟨z₀, hz₀S, hz₀lim⟩ := mem_closure_iff_seq_limit.1 hv'
   have hcv : Continuous fun w : SobolevSpace Ω p => w.value :=
-    continuous_fst.comp ((WithLp.homeomorphProd _ _ _).continuous.comp continuous_subtype_val)
+    continuous_fst.comp ((WithLp.homeomorphProd _ _ _).continuous.comp continuous_subtypeVal)
   have hcg : Continuous fun w : SobolevSpace Ω p => w.grad :=
-    continuous_snd.comp ((WithLp.homeomorphProd _ _ _).continuous.comp continuous_subtype_val)
+    continuous_snd.comp ((WithLp.homeomorphProd _ _ _).continuous.comp continuous_subtypeVal)
   -- a subsequence whose values converge a.e.
   have hval0 := (Lp.tendsto_Lp_iff_tendsto_eLpNorm' _ _).1 ((hcv.tendsto v).comp hz₀lim)
   obtain ⟨ns, hns, hae⟩ :=

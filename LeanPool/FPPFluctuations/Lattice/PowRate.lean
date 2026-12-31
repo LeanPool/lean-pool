@@ -67,14 +67,14 @@ theorem pow_corRate_secants_of_log_direction_of_inputs
       ∀ (μ : PtNorm 1), IsC1HolderOnCircle μ (1 / 4) →
       (∀ γ K : ℝ, 0 < γ → 0 < K →
         ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-          μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) →
+          μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) →
       ∀ M : ℝ, 0 < M → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
         ∀ (ω : Config 1) (u v : Vertex 1) (γ : (latticeGraph 1).Walk u v),
           walkCost ω γ = passageTime ω u v →
           (s : ℝ) ≤ ‖point v - point u‖ → ‖point v - point u‖ ≤ (s : ℝ) + 1 →
           (∀ i : ℕ, i < γ.length → ‖point (γ.getVert i) - point u‖ ≤ s) →
           (∀ x ∈ γ.support, ∀ y ∈ γ.support,
-            |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
+            |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
           ∀ x ∈ γ.support, ∃ d ∈ segment ℝ (point u) (point v),
             ‖point x - d‖ ≤ (s : ℝ) / Real.log s ^ M)
     (h_isC1HolderOnCircle_of_atom_lt_half :
@@ -90,7 +90,7 @@ theorem pow_corRate_secants_of_log_direction_of_inputs
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (hdir : ∀ γ K : ℝ, 0 < γ → 0 < K →
       ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-        μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) :
+        μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) :
     ∀ K : ℝ, 0 < K → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
       ∀ k : ℤ, |k| ≤ 1 → ∀ v : {z : Vertex 1 // z ≠ 0},
       ∀ r t : ℝ, 0 ≤ r → r ≤ t → t ≤ 1 / (s : ℝ) →
@@ -151,7 +151,7 @@ theorem pow_corRate_secants_of_log_direction_of_inputs
   have hn8' : 8 ≤ n.val := by exact_mod_cast hn8.trans_eq hn.symm
   obtain ⟨w, hw₁, hw₂, hwcost, hwclose⟩ := hround k hk z n hn8'
   rw [hn] at hw₁ hw₂
-  let τ := μ.1 (point w) + N ^ (3 / 5 : ℝ)
+  let τ := μ.val (point w) + N ^ (3 / 5 : ℝ)
   let G := powRateGeodesics μ (stripCompareBox 0 ⌈C₀ * N⌉₊) s w v (C₀ * N) (θ * N) τ
   let E (A : Finset (Edge 1)) := corSavingsPaths w v (C₀ * N) (θ * N) τ (↑A)
   obtain ⟨family, hcount, hsize, hfamily⟩ :=
@@ -179,7 +179,7 @@ theorem pow_corRate_secants_of_log_direction_of_inputs
   let αr := Real.log s ^ J / (s : ℝ)
   let α : Icc (0 : ℝ≥0) 1 := ⟨⟨αr, hα.le⟩, ⟨bot_le, by exact_mod_cast hα₁⟩⟩
   let H := κ * αr * N
-  have hsave : 2 * H ≤ ((v : ℝ) - u) * (θ * N * ((α.1 : ℝ) * p) / 2) := by
+  have hsave : 2 * H ≤ ((v : ℝ) - u) * (θ * N * ((α.val : ℝ) * p) / 2) := by
     apply le_of_eq
     change 2 * (κ * αr * N) = ((v : ℝ) - u) * (θ * N * (αr * p) / 2)
     dsimp only [κ]
@@ -196,10 +196,10 @@ theorem pow_corRate_secants_of_log_direction_of_inputs
     exact (mul_le_mul' hmass' le_rfl).trans hthin
   let B' := 2 * (B + Real.log 2) + (A.card : ℝ) * αr ^ 2
   have hbase := powRate_undo_min_thinning F P hP A α _ (corFreeEvent_measurable 0 w _) hprob
-  have hblock : ENNReal.ofReal (Real.exp (-B')) ≤ P (corFreeEvent 0 w (μ.1 (point w) - H)) :=
+  have hblock : ENNReal.ofReal (Real.exp (-B')) ≤ P (corFreeEvent 0 w (μ.val (point w) - H)) :=
     hbase.trans (measure_mono (corFreeEvent_mono _ _ (by dsimp only [τ]; linarith only [herr])))
-  have hbudget' : μ.1 (point w) + L + H / 2 ≤
-      (n.val : ℝ) / (corRadius k z.1 : ℝ) * μ.1 (point z.1) + H := by
+  have hbudget' : μ.val (point w) + L + H / 2 ≤
+      (n.val : ℝ) / (corRadius k z.val : ℝ) * μ.val (point z.val) + H := by
     linarith only [hwcost, hcost]
   have ha' : H / (2 * (n.val : ℝ)) < aMax := by rwa [hn]
   have hlim := ((hproperties k hk z).1 _ ha').2.2

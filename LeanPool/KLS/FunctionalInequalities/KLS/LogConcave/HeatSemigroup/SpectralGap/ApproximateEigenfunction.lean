@@ -71,7 +71,7 @@ private theorem exists_centered_unit_near_optimal {C : NNReal} (hC : 0 < C)
     change ‖(c : Lp ℝ 2 (ν : Measure V))‖ ^ 2 ≤ (C' : ℝ) * ‖T u‖ ^ 2
     rcases eq_or_lt_of_le (norm_nonneg (c : Lp ℝ 2 (ν : Measure V))) with h0 | hpos
     · rw [← h0, sq, zero_mul]
-      exact mul_nonneg C'.2 (sq_nonneg _)
+      exact mul_nonneg C'.val_nonneg (sq_nonneg _)
     · set a := ‖(c : Lp ℝ 2 (ν : Measure V))‖ with ha
       have hy := hcon (a⁻¹ • c) (by
         change L2.mean ν (a⁻¹ • (c : Lp ℝ 2 (ν : Measure V))) = 0

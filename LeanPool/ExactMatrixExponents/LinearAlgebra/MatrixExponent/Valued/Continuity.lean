@@ -258,7 +258,7 @@ theorem segment (hc : SpectralComparison F) (g : Assignment f U) (o : S) (a b : 
   let A := fold g a
   let B := fold g b
   obtain ⟨p, hp, ep, hu⟩ := (extensionData g.val g.mono).interpolate B.val A.val B.mono A.mono
-    B.old A.old t.2.1 t.2.2
+    B.old A.old t.property.1 t.property.2
   let k : Assignment g.val Unit := ⟨p, hp, ep⟩
   have hdist (i j : S ⊕ U) : dist hO k (.inl i) (.inl j) = dist hO g i j := by
     unfold dist Tensor.dist
@@ -404,12 +404,12 @@ theorem pin_exists {J : Type*} [Nonempty J] (hf : Monotone f)
 theorem mix_le {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a ≤ c) (k : b ≤ c)
     (t : Fraction) : a ^ (1 - t.val) * b ^ t.val ≤ c := by
   have hc := ha.trans h
-  have ht := sub_nonneg.mpr t.2.2
+  have ht := sub_nonneg.mpr t.property.2
   calc
     _ ≤ c ^ (1 - t.val) * c ^ t.val :=
-      mul_le_mul (Real.rpow_le_rpow ha h ht) (Real.rpow_le_rpow hb k t.2.1)
+      mul_le_mul (Real.rpow_le_rpow ha h ht) (Real.rpow_le_rpow hb k t.property.1)
         (Real.rpow_nonneg hb _) (Real.rpow_nonneg hc _)
-    _ = c := by rw [← Real.rpow_add_of_nonneg hc ht t.2.1, sub_add_cancel, Real.rpow_one]
+    _ = c := by rw [← Real.rpow_add_of_nonneg hc ht t.property.1, sub_add_cancel, Real.rpow_one]
 
 theorem pin_unique (hc : SpectralComparison F) (g : Assignment f U)
     {A : I → ITensor O (S ⊕ Unit)} {p : I → ℝ} {r : ℝ}
@@ -794,7 +794,7 @@ private theorem generic_affine [Finite I] (a b : U → K0 E)
     (w.map (H.test (translate (aff a b x) y))).prod
   have hA w y : ∃ d, Family (A w y) d := H.affine_family a b w y.val
   refine (generic_bounds H.f H.mono A hA).mono fun c hc w x hx y hy => ?_
-  exact hc w _ (fun j => H.word_bound _ (hz _ (C_mem c)) w _ j.2) ⟨y, hy⟩ x hx
+  exact hc w _ (fun j => H.word_bound _ (hz _ (C_mem c)) w _ j.property) ⟨y, hy⟩ x hx
 
 omit [Fintype I] in
 private theorem profile_bound [Finite I] {J : Type} [Fintype J] (w : J → ℝ) (hw : ∑ j, w j = 1)

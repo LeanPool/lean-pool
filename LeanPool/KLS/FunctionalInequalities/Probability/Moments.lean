@@ -69,7 +69,7 @@ theorem memLp_id_two_iff_lintegral_enorm_rpow_lt_top (ν : Measure E) :
   have h := eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (f := (id : E → E)) (μ := ν)
     (p := 2) two_ne_zero ENNReal.ofNat_ne_top aestronglyMeasurable_id
   simp only [id_eq, ENNReal.toReal_ofNat] at h
-  rw [memLp_iff]
+  rw [memLp_iff, inhmgELpNorm_eq_eLpNorm one_le_two]
   exact h
 
 section ThirdMomentContraction

@@ -610,7 +610,7 @@ theorem lintegral_eq_iSup_dense_lt {X : Type*} [MeasurableSpace X] {μ : Measure
     · have hF0 : F = 0 := funext fun x => hcausal x (ht ▸ zero_le)
       simp [hF0]
     set S := {d : D // (d : ℝ≥0) < t}
-    have hF' : ∀ x, F x = ⨆ s : S, {x | τ x ≤ (s.1 : ℝ≥0)}.indicator F x := fun x => by
+    have hF' : ∀ x, F x = ⨆ s : S, {x | τ x ≤ (s.val : ℝ≥0)}.indicator F x := fun x => by
       refine le_antisymm ?_ (iSup_le fun s => indicator_le_self _ _ _)
       by_cases hx : τ x < t
       · obtain ⟨d, hdD, hd⟩ := hD.exists_between hx
@@ -618,15 +618,15 @@ theorem lintegral_eq_iSup_dense_lt {X : Type*} [MeasurableSpace X] {μ : Measure
         rw [indicator_of_mem (show x ∈ {x | τ x ≤ d} from hd.1.le)]
       · rw [hcausal x (not_lt.1 hx)]
         exact zero_le
-    have hmono : Monotone fun s : S => {x | τ x ≤ (s.1 : ℝ≥0)}.indicator F :=
+    have hmono : Monotone fun s : S => {x | τ x ≤ (s.val : ℝ≥0)}.indicator F :=
       fun s s' hss' => indicator_le_indicator_of_subset
-        (fun x (hx : τ x ≤ (s.1 : ℝ≥0)) => hx.trans hss') fun _ => zero_le
-    calc ∫⁻ x, F x ∂μ = ∫⁻ x, ⨆ s : S, {x | τ x ≤ (s.1 : ℝ≥0)}.indicator F x ∂μ :=
+        (fun x (hx : τ x ≤ (s.val : ℝ≥0)) => hx.trans hss') fun _ => zero_le
+    calc ∫⁻ x, F x ∂μ = ∫⁻ x, ⨆ s : S, {x | τ x ≤ (s.val : ℝ≥0)}.indicator F x ∂μ :=
           lintegral_congr hF'
-      _ = ⨆ s : S, ∫⁻ x, {x | τ x ≤ (s.1 : ℝ≥0)}.indicator F x ∂μ :=
+      _ = ⨆ s : S, ∫⁻ x, {x | τ x ≤ (s.val : ℝ≥0)}.indicator F x ∂μ :=
           lintegral_iSup_directed_of_measurable
             (fun s => hF.indicator (measurableSet_le hτ measurable_const)) hmono.directed_le
-      _ ≤ _ := iSup_le fun s => le_iSup_of_le s.1 (by simp [s.2])
+      _ ≤ _ := iSup_le fun s => le_iSup_of_le s.val (by simp [s.property])
   · split_ifs
     · exact lintegral_mono (indicator_le_self _ _)
     · exact zero_le

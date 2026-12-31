@@ -52,14 +52,14 @@ open InvarianceOfDomain
 private theorem TriangleMesh.baryEval_eq_iff_of_triangles_subset (R : TriangleMesh)
     {F G : Finset (Finset R.Vertex)} (hF : F ⊆ R.triangles) (hG : G ⊆ R.triangles)
     (x : GeometricRealization R.Vertex F) (y : GeometricRealization R.Vertex G) :
-    R.toPlaneComplex.baryEval x.1 = R.toPlaneComplex.baryEval y.1 ↔ x.1 = y.1 := by
+    R.toPlaneComplex.baryEval x.val = R.toPlaneComplex.baryEval y.val ↔ x.val = y.val := by
   let xR : GeometricRealization R.Vertex R.triangles :=
-    ⟨x.1, x.2.1, by
-      obtain ⟨t, ht, hxt⟩ := x.2.2
+    ⟨x.val, x.property.1, by
+      obtain ⟨t, ht, hxt⟩ := x.property.2
       exact ⟨t, hF ht, hxt⟩⟩
   let yR : GeometricRealization R.Vertex R.triangles :=
-    ⟨y.1, y.2.1, by
-      obtain ⟨t, ht, hyt⟩ := y.2.2
+    ⟨y.val, y.property.1, by
+      obtain ⟨t, ht, hyt⟩ := y.property.2
       exact ⟨t, hG ht, hyt⟩⟩
   constructor
   · intro hxy
@@ -255,12 +255,12 @@ theorem restrictFaces_support (p : Finset T.Vertex → Prop)
   · rintro ⟨z, rfl⟩
     let x : T.toIntrinsic.realization := T.toIntrinsic.restrictFacesInclusion p z
     refine ⟨x, ?_, rfl⟩
-    rcases z.2.2 with ⟨t, ht, hzt⟩
+    rcases z.property.2 with ⟨t, ht, hzt⟩
     have ht' := (@Finset.mem_filter _ p decidableP _ _).mp ht
     exact ⟨t, ht'.1, ht'.2, hzt⟩
   · rintro ⟨x, ⟨t, ht, hpt, hxt⟩, rfl⟩
     let z : (T.toIntrinsic.restrictFaces p).realization :=
-      ⟨x.1, x.2.1,
+      ⟨x.val, x.property.1,
         ⟨t, (@Finset.mem_filter _ p decidableP _ _).mpr ⟨ht, hpt⟩, hxt⟩⟩
     exact ⟨z, rfl⟩
 
@@ -366,9 +366,9 @@ def BoundaryFacewiseRegularEmbedding
     (e : GeometricRealization V F → S) : Prop :=
   ∀ t ∈ F, ∃ b : Finset V,
     b ⊆ t ∧ b.card ≤ 2 ∧
-      ∀ x : GeometricRealization V F, (∀ v ∉ t, x.1 v = 0) →
+      ∀ x : GeometricRealization V F, (∀ v ∉ t, x.val v = 0) →
         (e x ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-          ∀ v ∉ b, x.1 v = 0)
+          ∀ v ∉ b, x.val v = 0)
 
 /-- In a nondegenerate affine triangle lying in the closed half-plane, the zero-normal locus is
 the convex hull of exactly those vertices on the boundary line.  Affine independence rules out
@@ -379,8 +379,8 @@ theorem planeComplex_baryEval_coordZero_exposed
     ∃ b : Finset K.Vertex,
       b ⊆ t ∧ b.card ≤ 2 ∧
         ∀ x : GeometricRealization K.Vertex K.cells,
-          (∀ v ∉ t, x.1 v = 0) →
-            (K.baryEval x.1 0 = 0 ↔ ∀ v ∉ b, x.1 v = 0) := by
+          (∀ v ∉ t, x.val v = 0) →
+            (K.baryEval x.val 0 = 0 ↔ ∀ v ∉ b, x.val v = 0) := by
   classical
   let b := t.filter fun v ↦ K.position v 0 = 0
   have hbt : b ⊆ t := Finset.filter_subset _ _
@@ -404,8 +404,8 @@ theorem planeComplex_baryEval_coordZero_exposed
         affineSpan ℝ (Set.range fun v : t ↦ K.position v) ≤ H := by
       apply affineSpan_le.mpr
       rintro p ⟨v, rfl⟩
-      change K.position v.1 0 = 0
-      have hvb : v.1 ∈ b := by rw [hbeq]; exact v.2
+      change K.position v.val 0 = 0
+      have hvb : v.val ∈ b := by rw [hbeq]; exact v.property
       exact (Finset.mem_filter.mp hvb).2
     have htopH : (⊤ : AffineSubspace ℝ Plane) ≤ H := by
       rw [← hspanTop]
@@ -419,19 +419,19 @@ theorem planeComplex_baryEval_coordZero_exposed
   intro x hxt
   rw [K.baryEval_eq_sum_of_support hxt]
   have hcoord :
-      (∑ v ∈ t, x.1 v • K.position v : Plane) 0 =
-        ∑ v ∈ t, x.1 v * K.position v 0 := by
+      (∑ v ∈ t, x.val v • K.position v : Plane) 0 =
+        ∑ v ∈ t, x.val v * K.position v 0 := by
     change
       ((PiLp.projₗ 2 (fun _ : Fin 2 ↦ ℝ) 0) : Plane →ₗ[ℝ] ℝ)
-          (∑ v ∈ t, x.1 v • K.position v) =
-        ∑ v ∈ t, x.1 v * K.position v 0
+          (∑ v ∈ t, x.val v • K.position v) =
+        ∑ v ∈ t, x.val v * K.position v 0
     simp only [Fin.isValue, map_sum, map_smul, PiLp.projₗ_apply, smul_eq_mul]
   rw [hcoord]
   constructor
   · intro hsum
-    have hterms : ∀ v ∈ t, x.1 v * K.position v 0 = 0 :=
+    have hterms : ∀ v ∈ t, x.val v * K.position v 0 = 0 :=
       (Finset.sum_eq_zero_iff_of_nonneg
-        (fun v hv ↦ mul_nonneg (x.2.1.1 v) (hnonneg v hv))).mp hsum
+        (fun v hv ↦ mul_nonneg (x.property.1.1 v) (hnonneg v hv))).mp hsum
     intro v hvb
     by_cases hvt : v ∈ t
     · have hvpos : K.position v 0 ≠ 0 := by
@@ -456,7 +456,7 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
     BoundaryFacewiseRegularEmbedding M.triangles
       (fun x ↦
         (c.chart.symm
-          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).1) := by
+          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).val) := by
   classical
   intro t ht
   by_cases hk : c.kind = ChartKind.disk
@@ -467,13 +467,13 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
       exact False.elim <|
         (hc.1 hk
           (c.chart.symm
-            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).1
+            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).val
           (c.chart.symm
-            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).2) hx
+            (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).property) hx
     · intro hx
-      have hzero : ∀ v, x.1 v = 0 :=
+      have hzero : ∀ v, x.val v = 0 :=
         fun v ↦ hx v (Finset.notMem_empty v)
-      have hsum := x.2.1.2
+      have hsum := x.property.1.2
       simp only [hzero, Finset.sum_const_zero] at hsum
       norm_num at hsum
   · have hkHalf : c.kind = ChartKind.halfDisk := by
@@ -503,9 +503,9 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
     have hchart :=
       hc.2 hkHalf
         (c.chart.symm
-          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).1
+          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).val
         (c.chart.symm
-          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).2
+          (M.coordinateEmbedInto c.kind.modelRegion hmodel x)).property
     have happly :=
       c.chart.apply_symm_apply
         (M.coordinateEmbedInto c.kind.modelRegion hmodel x)
@@ -515,13 +515,13 @@ theorem TriangleMesh.boundaryFacewiseRegularEmbedding_chart
     let x' :
         GeometricRealization M.toPlaneComplex.Vertex
           M.toPlaneComplex.cells :=
-      ⟨x.1, x.2.1, by
+      ⟨x.val, x.property.1, by
         rw [M.toPlaneComplex_cells]
-        exact x.2.2⟩
+        exact x.property.2⟩
     have hb' := hb x' hxt
     change
-      M.toPlaneComplex.baryEval x.1 0 = 0 ↔
-        ∀ v ∉ b, x.1 v = 0 at hb'
+      M.toPlaneComplex.baryEval x.val 0 = 0 ↔
+        ∀ v ∉ b, x.val v = 0 at hb'
     exact hchart.trans hb'
 
 /-- Boundary-face regularity depends only on which source points map to the ambient boundary. -/
@@ -568,9 +568,9 @@ theorem boundaryFacewiseRegularEmbedding_relabel
   intro x hxs
   let xA : GeometricRealization A F :=
     (relabelGeometricRealizationHomeomorph ι F).symm x
-  have hxAs : ∀ v ∉ s, xA.1 v = 0 := by
+  have hxAs : ∀ v ∉ s, xA.val v = 0 := by
     intro v hv
-    rw [show xA.1 v = x.1 (ι v) by
+    rw [show xA.val v = x.val (ι v) by
       exact pullGeometricRealization_apply ι F x v]
     apply hxs
     intro hvmap
@@ -579,7 +579,7 @@ theorem boundaryFacewiseRegularEmbedding_relabel
   have hboundary := hb xA hxAs
   change e xA ∈
       (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-    ∀ w ∉ b', x.1 w = 0
+    ∀ w ∉ b', x.val w = 0
   refine hboundary.trans ?_
   constructor
   · intro hx w hwb
@@ -594,7 +594,7 @@ theorem boundaryFacewiseRegularEmbedding_relabel
       rw [← congrFun hpush w]
       exact pushGeometricRealization_apply_of_notMem_range ι F xA hwRange
   · intro hx v hvb
-    change (pullGeometricRealization ι F x).1 v = 0
+    change (pullGeometricRealization ι F x).val v = 0
     rw [pullGeometricRealization_apply ι F x v]
     apply hx (ι v)
     intro hmem
@@ -607,9 +607,9 @@ theorem IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages
     {K : IntrinsicTwoComplex} (R : K.Subdivision)
     (t : R.refined.Face) :
     AffineIndependent ℝ
-      (fun v : t.1 ↦ (R.homeo (R.refined.facePoint t v)).1) := by
+      (fun v : t.val ↦ (R.homeo (R.refined.facePoint t v)).val) := by
   classical
-  obtain ⟨a, ha⟩ := R.affineOnFace t.1 t.2
+  obtain ⟨a, ha⟩ := R.affineOnFace t.val t.property
   let f : Plane →ᵃ[ℝ] (K.Vertex → ℝ) :=
     a.comp (R.refined.facePlaneInverseAffine t)
   have hfInj :
@@ -628,22 +628,22 @@ theorem IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages
     let Y : R.refined.ClosedFace t :=
       (R.refined.facePlaneHomeomorph t).symm yp
     have hXval :
-        X.1.1 = R.refined.facePlaneInverseAffine t x := by
+        X.val.val = R.refined.facePlaneInverseAffine t x := by
       simpa only [X, xp] using
         R.refined.facePlaneHomeomorph_symm_val t xp
     have hYval :
-        Y.1.1 = R.refined.facePlaneInverseAffine t y := by
+        Y.val.val = R.refined.facePlaneInverseAffine t y := by
       simpa only [Y, yp] using
         R.refined.facePlaneHomeomorph_symm_val t yp
-    have hRX : (R.homeo X.1).1 = f x := by
-      rw [ha X.1 X.2]
-      change a X.1.1 = a (R.refined.facePlaneInverseAffine t x)
+    have hRX : (R.homeo X.val).val = f x := by
+      rw [ha X.val X.property]
+      change a X.val.val = a (R.refined.facePlaneInverseAffine t x)
       rw [hXval]
-    have hRY : (R.homeo Y.1).1 = f y := by
-      rw [ha Y.1 Y.2]
-      change a Y.1.1 = a (R.refined.facePlaneInverseAffine t y)
+    have hRY : (R.homeo Y.val).val = f y := by
+      rw [ha Y.val Y.property]
+      change a Y.val.val = a (R.refined.facePlaneInverseAffine t y)
       rw [hYval]
-    have hRXY : R.homeo X.1 = R.homeo Y.1 := by
+    have hRXY : R.homeo X.val = R.homeo Y.val := by
       apply Subtype.ext
       rw [hRX, hRY]
       exact hxy
@@ -665,11 +665,11 @@ theorem IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages
   funext i
   change
     (R.homeo
-        (R.refined.facePoint t (R.refined.faceVertexEquiv t i))).1 =
+        (R.refined.facePoint t (R.refined.faceVertexEquiv t i))).val =
       f (standardTriangleVertex i)
   rw [ha _ (R.refined.facePoint_mem_faceCarrier t _)]
   change
-    a (R.refined.facePoint t (R.refined.faceVertexEquiv t i)).1 =
+    a (R.refined.facePoint t (R.refined.faceVertexEquiv t i)).val =
       a (R.refined.facePlaneInverseAffine t (standardTriangleVertex i))
   rw [R.refined.facePlaneInverseAffine_standardVertex,
     R.refined.facePoint_val]
@@ -680,18 +680,18 @@ coordinate vectors. -/
 theorem IntrinsicTwoComplex.mem_convexHull_unitVectors_of_mem_faceCarrier
     (K : IntrinsicTwoComplex) (b : Finset K.Vertex)
     (x : K.realization) (hx : x ∈ K.faceCarrier b) :
-    x.1 ∈ convexHull ℝ
+    x.val ∈ convexHull ℝ
       (((b.image fun v ↦ Pi.single v 1 : Finset (K.Vertex → ℝ))) :
         Set (K.Vertex → ℝ)) := by
   classical
-  have hsum : ∑ v ∈ b, x.1 v = 1 := by
+  have hsum : ∑ v ∈ b, x.val v = 1 := by
     calc
-      ∑ v ∈ b, x.1 v = ∑ v, x.1 v :=
+      ∑ v ∈ b, x.val v = ∑ v, x.val v :=
         Finset.sum_subset (Finset.subset_univ b)
           (fun v _ hv ↦ hx v hv)
-      _ = 1 := x.2.1.2
+      _ = 1 := x.property.1.2
   have hcenter :
-      b.centerMass x.1 (fun v ↦ Pi.single v 1) = x.1 := by
+      b.centerMass x.val (fun v ↦ Pi.single v 1) = x.val := by
     rw [Finset.centerMass_eq_of_sum_1 _ _ hsum]
     funext w
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -708,7 +708,7 @@ theorem IntrinsicTwoComplex.mem_convexHull_unitVectors_of_mem_faceCarrier
       simp [hvw]
   rw [← hcenter]
   apply Finset.centerMass_mem_convexHull b
-  · exact fun v _ ↦ x.2.1.1 v
+  · exact fun v _ ↦ x.property.1.1 v
   · rw [hsum]
     norm_num
   · intro v hv
@@ -738,7 +738,7 @@ theorem boundaryFacewiseRegular_refine
   have hb't : b' ⊆ t := by
     intro v hv
     obtain ⟨w, hwd, rfl⟩ := Finset.mem_map.mp hv
-    exact w.2
+    exact w.property
   have hdcard : d.card ≤ 2 := by
     by_contra hd
     have htcard : Fintype.card t = 3 := by
@@ -758,7 +758,7 @@ theorem boundaryFacewiseRegular_refine
     let B : Finset (T.toIntrinsic.Vertex → ℝ) :=
       b.image fun v ↦ Pi.single v 1
     have hspan :
-        Set.range (fun v : t ↦ (q v).1) ⊆
+        Set.range (fun v : t ↦ (q v).val) ⊆
           affineSpan ℝ (B : Set (T.toIntrinsic.Vertex → ℝ)) := by
       rintro z ⟨v, rfl⟩
       apply convexHull_subset_affineSpan
@@ -771,15 +771,15 @@ theorem boundaryFacewiseRegular_refine
           (fun v : t ↦
             (R.homeo
               (R.refined.facePoint
-                (⟨t, ht⟩ : R.refined.Face) v)).1) :=
+                (⟨t, ht⟩ : R.refined.Face) v)).val) :=
       IntrinsicTwoComplex.Subdivision.affineIndependent_vertexImages R
         (⟨t, ht⟩ : R.refined.Face)
     let A : Finset (T.toIntrinsic.Vertex → ℝ) :=
-      Finset.univ.image fun v : t ↦ (q v).1
-    have hqInjective : Function.Injective (fun v : t ↦ (q v).1) :=
+      Finset.univ.image fun v : t ↦ (q v).val
+    have hqInjective : Function.Injective (fun v : t ↦ (q v).val) :=
       hAI.injective
     let toA : t → A := fun v ↦
-      ⟨(q v).1, Finset.mem_image.mpr
+      ⟨(q v).val, Finset.mem_image.mpr
         ⟨v, Finset.mem_univ _, rfl⟩⟩
     have htoAInjective : Function.Injective toA := by
       intro v w hvw
@@ -809,7 +809,7 @@ theorem boundaryFacewiseRegular_refine
       hAI'.card_le_card_of_subset_affineSpan hAspan
     have hAcard : A.card = Fintype.card t := by
       change
-        (Finset.univ.image fun v : t ↦ (q v).1).card =
+        (Finset.univ.image fun v : t ↦ (q v).val).card =
           Fintype.card t
       rw [Finset.card_image_iff.mpr hqInjective.injOn,
         Finset.card_univ]
@@ -823,35 +823,35 @@ theorem boundaryFacewiseRegular_refine
   change R.refined.realization at x
   change x ∈ R.refined.faceCarrier t at hxt
   obtain ⟨a, ha⟩ := R.affineOnFace t ht
-  have hsum : ∑ v : t, x.1 v.1 = 1 :=
+  have hsum : ∑ v : t, x.val v.val = 1 :=
     R.refined.sum_face_coords (⟨t, ht⟩ : R.refined.Face) x hxt
   have hsource :
-      (R.homeo x).1 =
-        ∑ v : t, x.1 v.1 • (q v).1 := by
+      (R.homeo x).val =
+        ∑ v : t, x.val v.val • (q v).val := by
     calc
-      (R.homeo x).1 = a x.1 := ha x hxt
+      (R.homeo x).val = a x.val := ha x hxt
       _ = a (Finset.univ.affineCombination ℝ
           (fun v : t ↦
             (R.refined.facePoint
-              (⟨t, ht⟩ : R.refined.Face) v).1)
-          (fun v : t ↦ x.1 v.1)) := by
+              (⟨t, ht⟩ : R.refined.Face) v).val)
+          (fun v : t ↦ x.val v.val)) := by
         rw [R.refined.face_affineCombination_eq
           (⟨t, ht⟩ : R.refined.Face) x hxt]
       _ = Finset.univ.affineCombination ℝ
           (a ∘ fun v : t ↦
             (R.refined.facePoint
-              (⟨t, ht⟩ : R.refined.Face) v).1)
-          (fun v : t ↦ x.1 v.1) :=
+              (⟨t, ht⟩ : R.refined.Face) v).val)
+          (fun v : t ↦ x.val v.val) :=
         Finset.map_affineCombination _ _ _ hsum a
-      _ = ∑ v : t, x.1 v.1 • (q v).1 := by
+      _ = ∑ v : t, x.val v.val • (q v).val := by
         rw [Finset.affineCombination_eq_linear_combination _ _ _ hsum]
         apply Finset.sum_congr rfl
         intro v hv
         change
-          x.1 v.1 •
+          x.val v.val •
               a (R.refined.facePoint
-                (⟨t, ht⟩ : R.refined.Face) v).1 =
-            x.1 v.1 • (q v).1
+                (⟨t, ht⟩ : R.refined.Face) v).val =
+            x.val v.val • (q v).val
         congr 1
         exact (ha _
           (R.refined.facePoint_mem_faceCarrier
@@ -861,11 +861,11 @@ theorem boundaryFacewiseRegular_refine
   change
     T.embed (R.homeo x) ∈
         (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-      ∀ v ∉ b', x.1 v = 0
+      ∀ v ∉ b', x.val v = 0
   refine hboundaryOld.trans ?_
   change
-    (∀ k ∉ b, (R.homeo x).1 k = 0) ↔
-      ∀ v ∉ b', x.1 v = 0
+    (∀ k ∉ b, (R.homeo x).val k = 0) ↔
+      ∀ v ∉ b', x.val v = 0
   constructor
   · intro hx v hvb'
     by_cases hvt : v ∈ t
@@ -881,14 +881,14 @@ theorem boundaryFacewiseRegular_refine
       simp only [not_forall] at hqNot
       obtain ⟨k, hkb, hqk⟩ := hqNot
       have hsumk :
-          ∑ w : t, x.1 w.1 * (q w).1 k = 0 := by
+          ∑ w : t, x.val w.val * (q w).val k = 0 := by
         rw [← hx k hkb, hsource]
         simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
       have hterm :
-          x.1 vt.1 * (q vt).1 k = 0 :=
+          x.val vt.val * (q vt).val k = 0 :=
         (Finset.sum_eq_zero_iff_of_nonneg
-          (fun w hw ↦ mul_nonneg (x.2.1.1 w.1)
-            ((q w).2.1.1 k))).mp hsumk vt (Finset.mem_univ _)
+          (fun w hw ↦ mul_nonneg (x.property.1.1 w.val)
+            ((q w).property.1.1 k))).mp hsumk vt (Finset.mem_univ _)
       exact (mul_eq_zero.mp hterm).resolve_right hqk
     · exact hxt v hvt
   · intro hx k hkb
@@ -899,12 +899,12 @@ theorem boundaryFacewiseRegular_refine
     by_cases hvd : v ∈ d
     · have hqCarrier := (Finset.mem_filter.mp hvd).2
       rw [hqCarrier k hkb, mul_zero]
-    · have hvb' : v.1 ∉ b' := by
+    · have hvb' : v.val ∉ b' := by
         intro hvmap
         obtain ⟨w, hwd, hwv⟩ := Finset.mem_map.mp hvmap
         have hwEq : w = v := Subtype.ext hwv
         exact hvd (hwEq ▸ hwd)
-      rw [hx v.1 hvb', zero_mul]
+      rw [hx v.val hvb', zero_mul]
 
 /-- Transport a pure finite plane complex into an ambient space.  The abstract realization is
 identified with the geometric support by barycentric coordinates, then followed by the supplied
@@ -952,7 +952,7 @@ theorem support_eq_empty_of_faces_eq_empty {S : Type*} [TopologicalSpace S]
   ext x
   simp only [support, Set.mem_range, Set.mem_empty_iff_false, iff_false]
   rintro ⟨p, rfl⟩
-  rcases p.2.2 with ⟨t, ht, -⟩
+  rcases p.property.2 with ⟨t, ht, -⟩
   rw [h] at ht
   exact absurd ht (Finset.notMem_empty t)
 
@@ -984,7 +984,7 @@ theorem toPartialTriangulation_support [Finite K.Face] [T2Space S] :
   change Set.range (Subtype.val ∘ G.homeo) = K.support
   apply Set.Subset.antisymm
   · rintro y ⟨x, rfl⟩
-    exact (G.homeo x).2
+    exact (G.homeo x).property
   · intro y hy
     let z : K.support := ⟨y, hy⟩
     refine ⟨G.homeo.symm z, ?_⟩
@@ -1010,7 +1010,7 @@ theorem isEmbedding_partialChartMap (T : PartialTriangulation S)
 
 /-- Include the fixed polygonal model patch into this chart's model region. -/
 def patchToModelRegion : c.kind.patchComplex.support → c.kind.modelRegion :=
-  fun x => ⟨x.1, c.kind.patchComplex_support_subset_modelRegion x.2⟩
+  fun x => ⟨x.val, c.kind.patchComplex_support_subset_modelRegion x.property⟩
 
 theorem isEmbedding_patchToModelRegion :
     _root_.Topology.IsEmbedding c.patchToModelRegion :=
@@ -1018,7 +1018,7 @@ theorem isEmbedding_patchToModelRegion :
 
 /-- Embed the fixed polygonal patch into the ambient surface through the inverse chart. -/
 def patchEmbed : c.kind.patchComplex.support → S :=
-  fun x => (c.chart.symm (c.patchToModelRegion x)).1
+  fun x => (c.chart.symm (c.patchToModelRegion x)).val
 
 theorem isEmbedding_patchEmbed : _root_.Topology.IsEmbedding c.patchEmbed :=
   _root_.Topology.IsEmbedding.subtypeVal.comp
@@ -1046,25 +1046,25 @@ theorem patchPartialTriangulation_embed_mem_domain
   change
     (c.chart.symm
       (c.patchToModelRegion
-        (c.kind.patchComplex.realizationHomeomorph c.kind.patchComplex_pure x))).1 ∈ c.domain
+        (c.kind.patchComplex.realizationHomeomorph c.kind.patchComplex_pure x))).val ∈ c.domain
   exact
     (c.chart.symm
       (c.patchToModelRegion
-        (c.kind.patchComplex.realizationHomeomorph c.kind.patchComplex_pure x))).2
+        (c.kind.patchComplex.realizationHomeomorph c.kind.patchComplex_pure x))).property
 
 theorem patchPartialTriangulation_chart_coord
     (x : c.patchPartialTriangulation.toIntrinsic.realization) :
     (c.chart
       ⟨c.patchPartialTriangulation.embed x,
         c.patchPartialTriangulation_embed_mem_domain x⟩ : Plane) =
-      c.kind.patchComplex.baryEval x.1 := by
+      c.kind.patchComplex.baryEval x.val := by
   change
     (c.chart
       ⟨(c.chart.symm
           (c.patchToModelRegion
-            (c.kind.patchComplex.realizationHomeomorph c.kind.patchComplex_pure x))).1, _⟩ :
+            (c.kind.patchComplex.realizationHomeomorph c.kind.patchComplex_pure x))).val, _⟩ :
         Plane) =
-      c.kind.patchComplex.baryEval x.1
+      c.kind.patchComplex.baryEval x.val
   have h :=
     c.chart.apply_symm_apply
       (c.patchToModelRegion
@@ -1106,9 +1106,9 @@ theorem core_subset_patchPartialTriangulation_support :
   rcases c.mem_core_iff.mp hy with ⟨hyDomain, hyCore⟩
   let p : c.kind.modelRegion := c.chart ⟨y, hyDomain⟩
   let q : c.kind.patchComplex.support :=
-    ⟨p.1, c.kind.modelCore_subset_patchComplex_support hyCore⟩
+    ⟨p.val, c.kind.modelCore_subset_patchComplex_support hyCore⟩
   refine ⟨q, ?_⟩
-  change (c.chart.symm ⟨q.1, c.kind.patchComplex_support_subset_modelRegion q.2⟩).1 = y
+  change (c.chart.symm ⟨q.val, c.kind.patchComplex_support_subset_modelRegion q.property⟩).val = y
   exact congrArg Subtype.val (c.chart.symm_apply_apply ⟨y, hyDomain⟩)
 
 /-- The model-region subset occupied by the fixed polygonal patch. -/
@@ -1120,9 +1120,9 @@ theorem range_patchToModelRegion :
   ext p
   constructor
   · rintro ⟨q, rfl⟩
-    exact q.2
+    exact q.property
   · intro hp
-    let q : c.kind.patchComplex.support := ⟨p.1, hp⟩
+    let q : c.kind.patchComplex.support := ⟨p.val, hp⟩
     exact ⟨q, Subtype.ext rfl⟩
 
 /-- Exact chart-domain description of the transported patch support. -/
@@ -1134,9 +1134,9 @@ theorem patchPartialTriangulation_support_eq_chartImage :
   constructor
   · rintro ⟨q, rfl⟩
     refine ⟨c.chart.symm (c.patchToModelRegion q), ?_, rfl⟩
-    exact ⟨c.patchToModelRegion q, q.2, rfl⟩
+    exact ⟨c.patchToModelRegion q, q.property, rfl⟩
   · rintro ⟨z, ⟨p, hp, rfl⟩, rfl⟩
-    let q : c.kind.patchComplex.support := ⟨p.1, hp⟩
+    let q : c.kind.patchComplex.support := ⟨p.val, hp⟩
     exact ⟨q, congrArg Subtype.val (congrArg c.chart.symm (Subtype.ext rfl))⟩
 
 /-- The marked core lies in the ambient topological interior of the concrete chart patch. -/
@@ -1171,14 +1171,14 @@ theorem patchPartialTriangulation_boundaryFacewiseRegular
     c.kind.patchComplex_isModelBoundary_facewise t ht
   refine ⟨b, hbt, hbcard, ?_⟩
   intro x hxt
-  have hxt' : ∀ v ∉ t, x.1 v = 0 :=
+  have hxt' : ∀ v ∉ t, x.val v = 0 :=
     (c.patchPartialTriangulation.toIntrinsic.mem_faceCarrier_iff t x).mp hxt
   have hb' := hb x hxt'
   rw [c.patchPartialTriangulation.toIntrinsic.mem_faceCarrier_iff]
   have hsurfaceModel :
       c.patchPartialTriangulation.embed x ∈
           (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-        c.kind.IsModelBoundary (c.kind.patchComplex.baryEval x.1) := by
+        c.kind.IsModelBoundary (c.kind.patchComplex.baryEval x.val) := by
     calc
       _ ↔ c.kind.IsModelBoundary
           (c.chart
@@ -1240,7 +1240,7 @@ theorem ball_inter_closure_modelRegion_subset (k : ChartKind) :
 
 /-- The chart model, regarded as a subset of its open perturbation disk. -/
 def modelInPerturbation (k : ChartKind) : Set k.perturbationRegion :=
-  {p | p.1 ∈ k.modelRegion}
+  {p | p.val ∈ k.modelRegion}
 
 theorem isClosed_modelInPerturbation (k : ChartKind) :
     IsClosed k.modelInPerturbation := by
@@ -1253,22 +1253,22 @@ theorem isClosed_modelInPerturbation (k : ChartKind) :
       exact isClosed_univ
   | halfDisk =>
       have hset : ChartKind.halfDisk.modelInPerturbation =
-          {p : Metric.ball (0 : Plane) 1 | 0 ≤ p.1 0} := by
+          {p : Metric.ball (0 : Plane) 1 | 0 ≤ p.val 0} := by
         ext p
         constructor
         · intro hp
           exact hp.2
         · intro hp
-          exact ⟨p.2, hp⟩
+          exact ⟨p.property, hp⟩
       rw [hset]
       exact (isClosed_le continuous_const
-        (continuous_coordZero.comp continuous_subtype_val))
+        (continuous_coordZero.comp continuous_subtypeVal))
 
 /-- Identify the model-region subtype with its nested closed subtype in the perturbation disk. -/
 def modelToPerturbationRange (k : ChartKind) :
     k.modelRegion ≃ₜ k.modelInPerturbation where
-  toFun p := ⟨⟨p.1, k.modelRegion_subset_perturbationRegion p.2⟩, p.2⟩
-  invFun p := ⟨p.1.1, p.2⟩
+  toFun p := ⟨⟨p.val, k.modelRegion_subset_perturbationRegion p.property⟩, p.property⟩
+  invFun p := ⟨p.val.val, p.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by fun_prop
@@ -1277,7 +1277,7 @@ def modelToPerturbationRange (k : ChartKind) :
 /-- Include a disk or half-disk model into the open disk used for perturbations. -/
 def modelToPerturbation (k : ChartKind) :
     k.modelRegion → k.perturbationRegion :=
-  fun p ↦ ⟨p.1, k.modelRegion_subset_perturbationRegion p.2⟩
+  fun p ↦ ⟨p.val, k.modelRegion_subset_perturbationRegion p.property⟩
 
 theorem isClosedEmbedding_modelToPerturbation (k : ChartKind) :
     _root_.Topology.IsClosedEmbedding k.modelToPerturbation := by
@@ -1293,7 +1293,7 @@ theorem isClosedEmbedding_modelToPerturbation (k : ChartKind) :
 
 /-- The fixed finite chart patch, regarded inside the open perturbation disk. -/
 def patchInPerturbation (k : ChartKind) : Set k.perturbationRegion :=
-  {p | p.1 ∈ k.patchComplex.support}
+  {p | p.val ∈ k.patchComplex.support}
 
 /-- The chart patch remains compact after lifting it to the perturbation-region subtype. -/
 theorem isCompact_patchInPerturbation (k : ChartKind) :
@@ -1322,13 +1322,13 @@ theorem isOpen_chartOverlap (T : PartialTriangulation S) (c : MoiseChart S) :
 /-- Include an overlap point into the chart domain through the old partial triangulation. -/
 def chartOverlapToDomain (T : PartialTriangulation S) (c : MoiseChart S) :
     T.chartOverlap c → c.domain :=
-  fun x ↦ ⟨T.embed x.1, x.2⟩
+  fun x ↦ ⟨T.embed x.val, x.property⟩
 
 theorem isEmbedding_chartOverlapToDomain (T : PartialTriangulation S)
     (c : MoiseChart S) :
     _root_.Topology.IsEmbedding (T.chartOverlapToDomain c) :=
   (T.isEmbedding.comp _root_.Topology.IsEmbedding.subtypeVal).codRestrict
-    c.domain fun x ↦ x.2
+    c.domain fun x ↦ x.property
 
 /-- Chart coordinates of the old partial triangulation on the overlap. -/
 def chartOverlapMap (T : PartialTriangulation S) (c : MoiseChart S) :
@@ -1350,7 +1350,7 @@ noncomputable abbrev adaptiveOverlapComplex (T : PartialTriangulation S)
 /-- Chart coordinates on the support of the adaptive overlap triangulation. -/
 noncomputable def adaptiveOverlapChartMap (T : PartialTriangulation S)
     (c : MoiseChart S) : (T.adaptiveOverlapComplex c).support → Plane :=
-  fun p ↦ T.chartOverlapMap c p.1
+  fun p ↦ T.chartOverlapMap c p.val
 
 theorem isEmbedding_adaptiveOverlapChartMap (T : PartialTriangulation S)
     (c : MoiseChart S) :
@@ -1383,20 +1383,20 @@ theorem isEmbedding_chartOverlapPerturbationMap (T : PartialTriangulation S)
 theorem isClosedEmbedding_chartOverlapModelMap [T2Space S]
     (T : PartialTriangulation S) (c : MoiseChart S) :
     _root_.Topology.IsClosedEmbedding (T.chartOverlapModelMap c) := by
-  let A : Set c.domain := {y | y.1 ∈ T.support}
+  let A : Set c.domain := {y | y.val ∈ T.support}
   have hAclosed : IsClosed A :=
-    T.isCompact_support.isClosed.preimage continuous_subtype_val
+    T.isCompact_support.isClosed.preimage continuous_subtypeVal
   have hrange : Set.range (T.chartOverlapModelMap c) = c.chart '' A := by
     apply Set.Subset.antisymm
     · rintro z ⟨x, rfl⟩
       refine ⟨T.chartOverlapToDomain c x, ?_, rfl⟩
-      exact ⟨x.1, rfl⟩
+      exact ⟨x.val, rfl⟩
     · rintro z ⟨y, hyA, rfl⟩
       obtain ⟨x, hx⟩ := hyA
       let xU : T.chartOverlap c := ⟨x, by
         change T.embed x ∈ c.domain
         rw [hx]
-        exact y.2⟩
+        exact y.property⟩
       refine ⟨xU, ?_⟩
       change c.chart (T.chartOverlapToDomain c xU) = c.chart y
       apply congrArg c.chart
@@ -1451,11 +1451,11 @@ noncomputable def adaptiveOverlapGraphRealization [T2Space S]
     c.kind.perturbationRegion
     c.kind.isOpen_perturbationRegion (T.adaptiveOverlapChartMap c)
     (T.isEmbedding_adaptiveOverlapChartMap c)
-    (fun p ↦ (T.adaptiveOverlapPerturbationMap c p).2)
+    (fun p ↦ (T.adaptiveOverlapPerturbationMap c p).property)
     (by
       have heq : (fun p ↦
           (⟨T.adaptiveOverlapChartMap c p,
-            (T.adaptiveOverlapPerturbationMap c p).2⟩ :
+            (T.adaptiveOverlapPerturbationMap c p).property⟩ :
             c.kind.perturbationRegion)) = T.adaptiveOverlapPerturbationMap c := by
         funext p
         apply Subtype.ext
@@ -1482,7 +1482,7 @@ theorem exists_separating_control_adaptiveOverlap [T2Space S]
       LocallyFiniteTriangleComplex.SeparatesVerticesFromFaces
         (T.adaptiveOverlapGraphRealization c)
         (fun p ↦ regionSafeControl c.kind.perturbationRegion
-          (T.chartOverlapMap c) phi p.1) := by
+          (T.chartOverlapMap c) phi p.val) := by
   classical
   have hmem : ∀ x : T.chartOverlap c,
       x ∈ (T.adaptiveOverlapComplex c).support := by
@@ -1537,7 +1537,7 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
       StronglyPositiveOn Set.univ mu ∧
       ∀ (g' : T.chartOverlap c → c.kind.modelRegion)
         (g : T.toIntrinsic.realization → S'),
-        (∀ y : T.chartOverlap c, g y.1 = (c.chart.symm (g' y)).1) →
+        (∀ y : T.chartOverlap c, g y.val = (c.chart.symm (g' y)).val) →
         (∀ y : T.chartOverlap c,
           dist (g' y : Plane) (T.chartOverlapMap c y) ≤ mu y) →
         MatchesAtFrontier (T.chartOverlap c) g T.embed := by
@@ -1553,33 +1553,33 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
   have hFrNe : (T.embed '' frontier (T.chartOverlap c)).Nonempty := hFr.image _
   -- the surface scale, vanishing at the frontier
   set sS : T.chartOverlap c → ℝ := fun y ↦
-    Metric.infDist (T.embed y.1) (T.embed '' frontier (T.chartOverlap c)) with hsS
+    Metric.infDist (T.embed y.val) (T.embed '' frontier (T.chartOverlap c)) with hsS
   have hsSpos : ∀ y : T.chartOverlap c, 0 < sS y := by
     intro y
     apply (hFrCompact.isClosed.notMem_iff_infDist_pos hFrNe).mp
     rintro ⟨x, hxFr, hxy⟩
-    have hxval : x = y.1 := T.isEmbedding.injective hxy
+    have hxval : x = y.val := T.isEmbedding.injective hxy
     rw [hxval] at hxFr
     exact hxFr.2 (mem_interior_iff_mem_nhds.mpr
-      ((T.isOpen_chartOverlap c).mem_nhds y.2))
+      ((T.isOpen_chartOverlap c).mem_nhds y.property))
   have hsScont : Continuous sS :=
     (Metric.continuous_infDist_pt _).comp
-      (T.isEmbedding.continuous.comp continuous_subtype_val)
+      (T.isEmbedding.continuous.comp continuous_subtypeVal)
   -- the inverse chart on the model region
-  set psi : c.kind.modelRegion → S' := fun z ↦ (c.chart.symm z).1 with hpsi
+  set psi : c.kind.modelRegion → S' := fun z ↦ (c.chart.symm z).val with hpsi
   have hpsiCont : Continuous psi :=
-    continuous_subtype_val.comp c.chart.symm.continuous
+    continuous_subtypeVal.comp c.chart.symm.continuous
   have hpsiModel : ∀ y : T.chartOverlap c,
-      psi (T.chartOverlapModelMap c y) = T.embed y.1 := by
+      psi (T.chartOverlapModelMap c y) = T.embed y.val := by
     intro y
-    change (c.chart.symm (c.chart (T.chartOverlapToDomain c y))).1 = T.embed y.1
+    change (c.chart.symm (c.chart (T.chartOverlapToDomain c y))).val = T.embed y.val
     rw [c.chart.symm_apply_apply]
     rfl
   -- the admissible chart moduli at one overlap point
   set A : T.chartOverlap c → Set ℝ := fun y ↦
     {r | 0 ≤ r ∧ r ≤ 1 ∧ ∀ z : c.kind.modelRegion,
       dist (z : Plane) (T.chartOverlapMap c y) < r →
-        dist (psi z) (T.embed y.1) ≤ sS y} with hA
+        dist (psi z) (T.embed y.val) ≤ sS y} with hA
   have hANe : ∀ y, (A y).Nonempty := by
     intro y
     refine ⟨0, le_rfl, zero_le_one, ?_⟩
@@ -1595,14 +1595,14 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
     -- the compact model trace of C and a compact plane neighborhood inside the model
     have hmodelCont : Continuous fun y : T.chartOverlap c ↦
         (T.chartOverlapModelMap c y : Plane) :=
-      continuous_subtype_val.comp (T.isEmbedding_chartOverlapModelMap c).continuous
+      continuous_subtypeVal.comp (T.isEmbedding_chartOverlapModelMap c).continuous
     set Z : Set Plane := (fun y : T.chartOverlap c ↦
       (T.chartOverlapModelMap c y : Plane)) '' C with hZ
     have hZcompact : IsCompact Z := hC.image hmodelCont
     have hZball : Z ⊆ Metric.ball (0 : Plane) 1 := by
       rintro z ⟨y, -, rfl⟩
       exact c.kind.modelRegion_subset_perturbationRegion
-        (T.chartOverlapModelMap c y).2
+        (T.chartOverlapModelMap c y).property
     obtain ⟨δ₀, hδ₀, hthick⟩ :=
       hZcompact.exists_cthickening_subset_open Metric.isOpen_ball hZball
     set Kpl : Set Plane :=
@@ -1618,12 +1618,12 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
         hKplCompact hKplModel
     -- uniform continuity of the compared distance on the compact product
     set Phi : T.chartOverlap c × c.kind.modelRegion → ℝ := fun p ↦
-      dist (psi p.2) (T.embed p.1.1) with hPhi
+      dist (psi p.2) (T.embed p.1.val) with hPhi
     have hPhiCont : Continuous Phi := by
       apply Continuous.dist
       · exact hpsiCont.comp continuous_snd
       · exact T.isEmbedding.continuous.comp
-          (continuous_subtype_val.comp continuous_fst)
+          (continuous_subtypeVal.comp continuous_fst)
     obtain ⟨δ₁, hδ₁, hδ₁close⟩ :=
       (Metric.uniformContinuousOn_iff.mp
         ((hC.prod hKMcompact).uniformContinuousOn_of_continuous
@@ -1646,14 +1646,14 @@ theorem exists_chartMatchingControl_of_metricSpace {S' : Type*} [MetricSpace S']
         Metric.mem_closedBall.mpr ((hzδ.trans_le (min_le_right _ _)).le)
       have hz1 : (z : Plane) ∈ Metric.cthickening δ₀ Z :=
         Metric.closedBall_subset_cthickening hcenter δ₀ hzball
-      exact ⟨hz1, subset_closure z.2⟩
+      exact ⟨hz1, subset_closure z.property⟩
     -- compare with the unperturbed model point through uniform continuity
     have hpair : ((y, z) : T.chartOverlap c × c.kind.modelRegion) ∈ C ×ˢ KM :=
       ⟨hyC, hzK⟩
     have hbase : ((y, T.chartOverlapModelMap c y) :
         T.chartOverlap c × c.kind.modelRegion) ∈ C ×ˢ KM := by
       refine ⟨hyC, Metric.self_subset_cthickening _ hcenter, ?_⟩
-      exact subset_closure (T.chartOverlapModelMap c y).2
+      exact subset_closure (T.chartOverlapModelMap c y).property
     have hdistPair : dist ((y, z) : T.chartOverlap c × c.kind.modelRegion)
         (y, T.chartOverlapModelMap c y) < δ₁ := by
       rw [Prod.dist_eq]
@@ -1730,6 +1730,39 @@ private theorem matchesAtFrontier_and_disjoint_of_compl_not_nonempty
     rintro z ⟨x, hx, rfl⟩ ⟨y, hy, -⟩
     exact hComp ⟨y, hy⟩
 
+private theorem matchesAtFrontier_of_dist_le_half_infDist
+    {S' : Type*} [MetricSpace S'] (T : PartialTriangulation S')
+    (U : Set T.toIntrinsic.realization) (hU : IsOpen U)
+    (g : T.toIntrinsic.realization → S')
+    (hclose : ∀ y ∈ U,
+      dist (g y) (T.embed y) ≤ Metric.infDist (T.embed y) (T.embed '' Uᶜ) / 2) :
+    MatchesAtFrontier U g T.embed := by
+  intro x hx
+  rw [tendsto_iff_dist_tendsto_zero]
+  have hcont : Filter.Tendsto
+      (fun y ↦ dist (T.embed y) (T.embed x)) (nhdsWithin x U) (nhds 0) :=
+    tendsto_iff_dist_tendsto_zero.mp
+      ((T.isEmbedding.continuous.tendsto x).mono_left nhdsWithin_le_nhds)
+  have hbase : Filter.Tendsto
+      (fun y ↦ 2 * dist (T.embed y) (T.embed x)) (nhdsWithin x U) (nhds 0) := by
+    simpa only [mul_zero] using hcont.const_mul (2 : ℝ)
+  apply squeeze_zero' (Filter.Eventually.of_forall fun _ ↦ dist_nonneg) ?_ hbase
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  have hxcomp : x ∈ Uᶜ := by
+    rw [← frontier_compl U] at hx
+    exact hU.isClosed_compl.frontier_subset hx
+  have hinf : Metric.infDist (T.embed y) (T.embed '' Uᶜ) ≤ dist (T.embed y) (T.embed x) :=
+    Metric.infDist_le_dist_of_mem ⟨x, hxcomp, rfl⟩
+  have hnonneg : 0 ≤ Metric.infDist (T.embed y) (T.embed '' Uᶜ) := Metric.infDist_nonneg
+  have hdist : dist (g y) (T.embed y) ≤ dist (T.embed y) (T.embed x) := by
+    linarith [hclose y hy]
+  calc
+    dist (g y) (T.embed x) ≤ dist (g y) (T.embed y) + dist (T.embed y) (T.embed x) :=
+      dist_triangle _ _ _
+    _ ≤ dist (T.embed y) (T.embed x) + dist (T.embed y) (T.embed x) :=
+      add_le_add hdist le_rfl
+    _ = 2 * dist (T.embed y) (T.embed x) := (two_mul _).symm
+
 /-- Relative form of the chart matching control.  On an arbitrary open subset of the chart
 overlap, one control simultaneously makes the replacement converge to the old embedding at the
 new frontier and keeps its image disjoint from the unchanged complement. -/
@@ -1742,23 +1775,23 @@ theorem exists_chartMatchingControlOn_of_metricSpace
       StronglyPositiveOn Set.univ mu ∧
       ∀ (g' : U → c.kind.modelRegion)
         (g : T.toIntrinsic.realization → S'),
-        (∀ y : U, g y.1 = (c.chart.symm (g' y)).1) →
+        (∀ y : U, g y.val = (c.chart.symm (g' y)).val) →
         (∀ y : U,
           dist (g' y : Plane)
-            (T.chartOverlapMap c ⟨y.1, hsub y.2⟩) ≤ mu y) →
+            (T.chartOverlapMap c ⟨y.val, hsub y.property⟩) ≤ mu y) →
         MatchesAtFrontier U g T.embed ∧
           Disjoint (g '' U) (T.embed '' Uᶜ) := by
   classical
-  let toOverlap : U → T.chartOverlap c := fun y ↦ ⟨y.1, hsub y.2⟩
+  let toOverlap : U → T.chartOverlap c := fun y ↦ ⟨y.val, hsub y.property⟩
   have htoOverlapCont : Continuous toOverlap :=
-    Continuous.subtype_mk continuous_subtype_val _
+    Continuous.subtype_mk continuous_subtypeVal _
   let model : U → c.kind.modelRegion :=
     fun y ↦ T.chartOverlapModelMap c (toOverlap y)
   let coord : U → Plane := fun y ↦ (model y : Plane)
   have hmodelCont : Continuous model :=
     (T.isEmbedding_chartOverlapModelMap c).continuous.comp htoOverlapCont
   have hcoordCont : Continuous coord :=
-    continuous_subtype_val.comp hmodelCont
+    continuous_subtypeVal.comp hmodelCont
   by_cases hComp : Uᶜ.Nonempty
   swap
   · refine ⟨fun _ ↦ 1, fun C _ _ ↦ ⟨1, one_pos, fun _ _ ↦ le_rfl⟩, ?_⟩
@@ -1768,33 +1801,33 @@ theorem exists_chartMatchingControlOn_of_metricSpace
     hU.isClosed_compl.isCompact.image T.isEmbedding.continuous
   have hCompNe : (T.embed '' Uᶜ).Nonempty := hComp.image _
   set sS : U → ℝ := fun y ↦
-    Metric.infDist (T.embed y.1) (T.embed '' Uᶜ) / 2 with hsS
+    Metric.infDist (T.embed y.val) (T.embed '' Uᶜ) / 2 with hsS
   have hsSpos : ∀ y : U, 0 < sS y := by
     intro y
     rw [hsS]
     apply half_pos
     apply (hCompCompact.isClosed.notMem_iff_infDist_pos hCompNe).mp
     rintro ⟨x, hxComp, hxy⟩
-    have hxval : x = y.1 := T.isEmbedding.injective hxy
+    have hxval : x = y.val := T.isEmbedding.injective hxy
     rw [hxval] at hxComp
-    exact hxComp y.2
+    exact hxComp y.property
   have hsScont : Continuous sS := by
     rw [hsS]
     exact ((Metric.continuous_infDist_pt _).comp
-      (T.isEmbedding.continuous.comp continuous_subtype_val)).div_const 2
-  set psi : c.kind.modelRegion → S' := fun z ↦ (c.chart.symm z).1 with hpsi
+      (T.isEmbedding.continuous.comp continuous_subtypeVal)).div_const 2
+  set psi : c.kind.modelRegion → S' := fun z ↦ (c.chart.symm z).val with hpsi
   have hpsiCont : Continuous psi :=
-    continuous_subtype_val.comp c.chart.symm.continuous
-  have hpsiModel : ∀ y : U, psi (model y) = T.embed y.1 := by
+    continuous_subtypeVal.comp c.chart.symm.continuous
+  have hpsiModel : ∀ y : U, psi (model y) = T.embed y.val := by
     intro y
     change (c.chart.symm
-      (c.chart (T.chartOverlapToDomain c (toOverlap y)))).1 = T.embed y.1
+      (c.chart (T.chartOverlapToDomain c (toOverlap y)))).val = T.embed y.val
     rw [c.chart.symm_apply_apply]
     rfl
   set A : U → Set ℝ := fun y ↦
     {r | 0 ≤ r ∧ r ≤ 1 ∧ ∀ z : c.kind.modelRegion,
       dist (z : Plane) (coord y) < r →
-        dist (psi z) (T.embed y.1) ≤ sS y} with hA
+        dist (psi z) (T.embed y.val) ≤ sS y} with hA
   have hANe : ∀ y, (A y).Nonempty := by
     intro y
     refine ⟨0, le_rfl, zero_le_one, ?_⟩
@@ -1811,7 +1844,7 @@ theorem exists_chartMatchingControlOn_of_metricSpace
     have hZcompact : IsCompact Z := hC.image hcoordCont
     have hZball : Z ⊆ Metric.ball (0 : Plane) 1 := by
       rintro z ⟨y, -, rfl⟩
-      exact c.kind.modelRegion_subset_perturbationRegion (model y).2
+      exact c.kind.modelRegion_subset_perturbationRegion (model y).property
     obtain ⟨δ₀, hδ₀, hthick⟩ :=
       hZcompact.exists_cthickening_subset_open Metric.isOpen_ball hZball
     set Kpl : Set Plane :=
@@ -1827,12 +1860,12 @@ theorem exists_chartMatchingControlOn_of_metricSpace
       LocallyFiniteTriangleComplex.PlaneGraphRealization.isCompact_preimage_subtypeVal_of_subset
         hKplCompact hKplModel
     set Phi : U × c.kind.modelRegion → ℝ := fun p ↦
-      dist (psi p.2) (T.embed p.1.1) with hPhi
+      dist (psi p.2) (T.embed p.1.val) with hPhi
     have hPhiCont : Continuous Phi := by
       apply Continuous.dist
       · exact hpsiCont.comp continuous_snd
       · exact T.isEmbedding.continuous.comp
-          (continuous_subtype_val.comp continuous_fst)
+          (continuous_subtypeVal.comp continuous_fst)
     obtain ⟨δ₁, hδ₁, hδ₁close⟩ :=
       (Metric.uniformContinuousOn_iff.mp
         ((hC.prod hKMcompact).uniformContinuousOn_of_continuous
@@ -1850,12 +1883,12 @@ theorem exists_chartMatchingControlOn_of_metricSpace
         Metric.mem_closedBall.mpr ((hzδ.trans_le (min_le_right _ _)).le)
       have hz1 : (z : Plane) ∈ Metric.cthickening δ₀ Z :=
         Metric.closedBall_subset_cthickening hcenter δ₀ hzball
-      exact ⟨hz1, subset_closure z.2⟩
+      exact ⟨hz1, subset_closure z.property⟩
     have hpair : ((y, z) : U × c.kind.modelRegion) ∈ C ×ˢ KM :=
       ⟨hyC, hzK⟩
     have hbase : ((y, model y) : U × c.kind.modelRegion) ∈ C ×ˢ KM := by
       refine ⟨hyC, Metric.self_subset_cthickening _ hcenter, ?_⟩
-      exact subset_closure (model y).2
+      exact subset_closure (model y).property
     have hdistPair : dist ((y, z) : U × c.kind.modelRegion)
         (y, model y) < δ₁ := by
       rw [Prod.dist_eq]
@@ -1885,54 +1918,17 @@ theorem exists_chartMatchingControlOn_of_metricSpace
     have := le_csSup (hAbdd y) (hmem y hy)
     linarith
   · intro g' g hgval hclose
-    have replacementClose (y : U) : dist (g y.1) (T.embed y.1) ≤ sS y := by
+    have replacementClose (y : U) : dist (g y.val) (T.embed y.val) ≤ sS y := by
       obtain ⟨r, hrA, hr⟩ :=
         exists_lt_of_lt_csSup (hANe y) (half_lt_self (hsSupPos y))
       have hdist : dist ((g' y : Plane)) (coord y) < r :=
         lt_of_le_of_lt (hclose y) hr
       have hval := hrA.2.2 (g' y) hdist
-      rw [show g y.1 = psi (g' y) from hgval y]
+      rw [show g y.val = psi (g' y) from hgval y]
       exact hval
     constructor
-    · intro x hx
-      rw [tendsto_iff_dist_tendsto_zero]
-      have hbase : Filter.Tendsto
-          (fun y' : T.toIntrinsic.realization ↦
-            2 * dist (T.embed y') (T.embed x))
-          (nhdsWithin x U) (nhds 0) := by
-        have hcont : Filter.Tendsto
-            (fun y' : T.toIntrinsic.realization ↦
-              dist (T.embed y') (T.embed x))
-            (nhdsWithin x U) (nhds 0) :=
-          tendsto_iff_dist_tendsto_zero.mp
-            ((T.isEmbedding.continuous.tendsto x).mono_left nhdsWithin_le_nhds)
-        have h2 := hcont.const_mul (2 : ℝ)
-        rw [mul_zero] at h2
-        exact h2
-      apply squeeze_zero'
-        (Filter.Eventually.of_forall fun _ ↦ dist_nonneg) ?_ hbase
-      filter_upwards [self_mem_nhdsWithin] with y' hy'
-      have hkey := replacementClose ⟨y', hy'⟩
-      have hxcomp : x ∈ Uᶜ := by
-        rw [← frontier_compl U] at hx
-        exact hU.isClosed_compl.frontier_subset hx
-      have hSle : sS ⟨y', hy'⟩ ≤
-          dist (T.embed y') (T.embed x) := by
-        rw [hsS]
-        have hinf : Metric.infDist (T.embed y') (T.embed '' Uᶜ) ≤
-            dist (T.embed y') (T.embed x) :=
-          Metric.infDist_le_dist_of_mem ⟨x, hxcomp, rfl⟩
-        have hnonneg : 0 ≤ Metric.infDist (T.embed y') (T.embed '' Uᶜ) :=
-          Metric.infDist_nonneg
-        linarith
-      calc
-        dist (g y') (T.embed x) ≤
-            dist (g y') (T.embed y') + dist (T.embed y') (T.embed x) :=
-          dist_triangle _ _ _
-        _ ≤ dist (T.embed y') (T.embed x) +
-            dist (T.embed y') (T.embed x) :=
-          add_le_add (hkey.trans hSle) le_rfl
-        _ = 2 * dist (T.embed y') (T.embed x) := by ring
+    · exact matchesAtFrontier_of_dist_le_half_infDist T U hU g
+        (fun y hy ↦ replacementClose ⟨y, hy⟩)
     · rw [Set.disjoint_left]
       rintro z ⟨x, hxU, rfl⟩ ⟨y, hyComp, hyEq⟩
       have hkey := replacementClose ⟨x, hxU⟩
@@ -1956,7 +1952,7 @@ theorem exists_chartMatchingControl [T2Space S] [CompactSpace S]
       StronglyPositiveOn Set.univ mu ∧
       ∀ (g' : T.chartOverlap c → c.kind.modelRegion)
         (g : T.toIntrinsic.realization → S),
-        (∀ y : T.chartOverlap c, g y.1 = (c.chart.symm (g' y)).1) →
+        (∀ y : T.chartOverlap c, g y.val = (c.chart.symm (g' y)).val) →
         (∀ y : T.chartOverlap c,
           dist (g' y : Plane) (T.chartOverlapMap c y) ≤ mu y) →
         MatchesAtFrontier (T.chartOverlap c) g T.embed := by
@@ -1978,8 +1974,8 @@ structure PolygonalReplacementPresentation
   /-- The plane map used to fill each abstract source triangle. -/
   faceFillingMap : complex.Face → Plane → Plane
   /-- The ambient face map is the retained filling in standard triangle coordinates. -/
-  faceMap_eq : ∀ f x, (complex.faceMap f x).1 =
-    faceFillingMap f (complex.facePlaneHomeomorph f x).1
+  faceMap_eq : ∀ f x, (complex.faceMap f x).val =
+    faceFillingMap f (complex.facePlaneHomeomorph f x).val
   /-- The filling is genuinely finite PL, so its boundary marks can be pulled back to a
   finite source subdivision in the relative conforming step. -/
   faceCertificate : ∀ f, Nonempty (FinitePLHomeomorphBetween
@@ -1988,7 +1984,7 @@ structure PolygonalReplacementPresentation
   faceClosedRegion_subset : ∀ f, (facePolygon f).closedRegion ⊆ V
   faceCarrier_eq : ∀ f,
     complex.faceCarrier f =
-      {q : V | q.1 ∈ (facePolygon f).closedRegion}
+      {q : V | q.val ∈ (facePolygon f).closedRegion}
 
 /-- The source points carried by one named polygonal replacement face. -/
 def PolygonalReplacementPresentation.sourceFaceSet
@@ -1996,7 +1992,7 @@ def PolygonalReplacementPresentation.sourceFaceSet
     (Q : PolygonalReplacementPresentation U V) (f : Q.complex.Face) :
     Set K.realization :=
   {x | ∃ hx : x ∈ U,
-    (Q.sourceHomeomorph ⟨x, hx⟩).1 ∈ Q.complex.faceCarrier f}
+    (Q.sourceHomeomorph ⟨x, hx⟩).val ∈ Q.complex.faceCarrier f}
 
 /-- Finite-source bookkeeping retained from an adaptive polygonal replacement.
 
@@ -2019,15 +2015,15 @@ structure PolygonalReplacementSourceAtlas
   sourceTileCarrier : Tile → Set K.realization
   sourceTileCarrier_subset_open : ∀ t, sourceTileCarrier t ⊆ U
   sourceTileCarrier_locallyFinite :
-    LocallyFinite fun t ↦ {x : U | x.1 ∈ sourceTileCarrier t}
+    LocallyFinite fun t ↦ {x : U | x.val ∈ sourceTileCarrier t}
   sourceTileCarrier_eq_faces : ∀ t,
     sourceTileCarrier t =
       ⋃ f : {f : Q.complex.Face // f ∈ tileFaces t},
-        Q.sourceFaceSet f.1
+        Q.sourceFaceSet f.val
   /-- An original maximal face containing each retained source fan face. -/
   sourceFaceParent : Q.complex.Face → K.Face
   sourceFaceSet_subset_parent : ∀ f,
-    Q.sourceFaceSet f ⊆ K.faceCarrier (sourceFaceParent f).1
+    Q.sourceFaceSet f ⊆ K.faceCarrier (sourceFaceParent f).val
   /-- Every retained source face has one affine formula in the original intrinsic barycentric
   coordinates as a function of its standard planar face coordinates. -/
   sourceFaceStandardAffine : ∀ f : Q.complex.Face,
@@ -2035,16 +2031,16 @@ structure PolygonalReplacementSourceAtlas
       ∀ x : Q.complex.ClosedFace f,
         (Q.sourceHomeomorph.symm
           (LocallyFiniteTriangleComplex.PlaneGraphRealization.faceToSupport
-            (K := Q.complex) f x)).1.1 =
-          a (Q.complex.facePlaneHomeomorph f x).1
+            (K := Q.complex) f x)).val.val =
+          a (Q.complex.facePlaneHomeomorph f x).val
   /-- The `commonLevel` declaration. -/
   commonLevel : Finset Tile → ℕ
   /-- The `levelFaces` declaration. -/
   levelFaces : (F : Finset Tile) → Finset (K.LevelFace (commonLevel F))
   sourceTiles_eq_levelFaces : ∀ F : Finset Tile,
-    (⋃ t : {t : Tile // t ∈ F}, sourceTileCarrier t.1) =
+    (⋃ t : {t : Tile // t ∈ F}, sourceTileCarrier t.val) =
       ⋃ u : {u : K.LevelFace (commonLevel F) // u ∈ levelFaces F},
-        K.levelFaceCarrier u.1
+        K.levelFaceCarrier u.val
 
 attribute [instance] PolygonalReplacementSourceAtlas.tileDecidableEq
 
@@ -2100,10 +2096,10 @@ theorem sourceFaceMap_eq_iff
 theorem range_val_sourceFaceMap
     {K : IntrinsicTwoComplex} {U : Set K.realization} {V : Set Plane}
     (Q : PolygonalReplacementPresentation U V) (f : Q.complex.Face) :
-    Set.range (fun z ↦ (Q.sourceFaceMap f z).1) = Q.sourceFaceSet f := by
+    Set.range (fun z ↦ (Q.sourceFaceMap f z).val) = Q.sourceFaceSet f := by
   apply Set.Subset.antisymm
   · rintro x ⟨z, rfl⟩
-    refine ⟨(Q.sourceFaceMap f z).2, ?_⟩
+    refine ⟨(Q.sourceFaceMap f z).property, ?_⟩
     rw [Q.sourceHomeomorph_sourceFaceMap f z]
     exact Set.mem_range_self z
   · rintro x ⟨hxU, hxFace⟩
@@ -2114,7 +2110,7 @@ theorem range_val_sourceFaceMap
     obtain ⟨z, hz⟩ := hqFace
     refine ⟨z, ?_⟩
     change (Q.sourceHomeomorph.symm
-      (faceToSupport (K := Q.complex) f z)).1 = x
+      (faceToSupport (K := Q.complex) f z)).val = x
     rw [hz]
     exact congrArg Subtype.val (Q.sourceHomeomorph.symm_apply_apply ⟨x, hxU⟩)
 
@@ -2148,7 +2144,7 @@ theorem support_inter_subset_iUnion_facesMeeting
     (Q : PolygonalReplacementPresentation X V) {C : Set V}
     (hC : IsCompact C) :
     Q.complex.support ∩ C ⊆
-      ⋃ f : Q.FacesMeeting C hC, Q.complex.faceCarrier f.1 := by
+      ⋃ f : Q.FacesMeeting C hC, Q.complex.faceCarrier f.val := by
   rintro x ⟨hxSupport, hxC⟩
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hxSupport
   let F : Q.FacesMeeting C hC :=
@@ -2161,15 +2157,15 @@ theorem support_inter_subset_selectedClosedRegion
     (Q : PolygonalReplacementPresentation X V) {C : Set V}
     (hC : IsCompact C) :
     Q.complex.support ∩ C ⊆
-      {x : V | x.1 ∈ PolygonalFamily.closedRegion
-        (fun f : Q.FacesMeeting C hC ↦ Q.facePolygon f.1)} := by
+      {x : V | x.val ∈ PolygonalFamily.closedRegion
+        (fun f : Q.FacesMeeting C hC ↦ Q.facePolygon f.val)} := by
   intro x hx
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp
     (Q.support_inter_subset_iUnion_facesMeeting hC hx)
   apply Set.mem_iUnion.mpr
   refine ⟨f, ?_⟩
-  change x ∈ {q : V | q.1 ∈ (Q.facePolygon f.1).closedRegion}
-  rw [← Q.faceCarrier_eq f.1]
+  change x ∈ {q : V | q.val ∈ (Q.facePolygon f.val).closedRegion}
+  rw [← Q.faceCarrier_eq f.val]
   exact hxf
 
 /-- The finite replacement faces which meet the fixed chart patch. -/
@@ -2190,7 +2186,7 @@ noncomputable def tilesMeeting
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
     Finset A.Tile :=
-  Finset.univ.image fun f : Q.FacesMeeting C hC ↦ A.tile f.1
+  Finset.univ.image fun f : Q.FacesMeeting C hC ↦ A.tile f.val
 
 theorem mem_tilesMeeting_iff
     {K : IntrinsicTwoComplex} {U : Set K.realization} {V : Set Plane}
@@ -2198,7 +2194,7 @@ theorem mem_tilesMeeting_iff
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) (t : A.Tile) :
     t ∈ A.tilesMeeting C hC ↔
-      ∃ f : Q.FacesMeeting C hC, A.tile f.1 = t := by
+      ∃ f : Q.FacesMeeting C hC, A.tile f.val = t := by
   simp [PolygonalReplacementSourceAtlas.tilesMeeting]
 
 /-- All replacement fan faces belonging to a tile touched by `C`. -/
@@ -2233,11 +2229,11 @@ theorem faceMeeting_mem_tileFaceFinsetMeeting
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) (f : Q.FacesMeeting C hC) :
-    f.1 ∈ A.tileFaceFinsetMeeting C hC := by
-  apply (A.mem_tileFaceFinsetMeeting_iff C hC f.1).mpr
-  refine ⟨A.tile f.1, ?_, ?_⟩
-  · exact (A.mem_tilesMeeting_iff C hC (A.tile f.1)).mpr ⟨f, rfl⟩
-  · exact (A.mem_tileFaces (A.tile f.1) f.1).2 rfl
+    f.val ∈ A.tileFaceFinsetMeeting C hC := by
+  apply (A.mem_tileFaceFinsetMeeting_iff C hC f.val).mpr
+  refine ⟨A.tile f.val, ?_, ?_⟩
+  · exact (A.mem_tilesMeeting_iff C hC (A.tile f.val)).mpr ⟨f, rfl⟩
+  · exact (A.mem_tileFaces (A.tile f.val) f.val).2 rfl
 
 /-- Closing under the adaptive tiles touched by `C` is exactly the union of their named
 replacement faces. -/
@@ -2247,26 +2243,26 @@ theorem sourceTilesMeeting_eq_faces
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
     (⋃ t : {t : A.Tile // t ∈ A.tilesMeeting C hC},
-        A.sourceTileCarrier t.1) =
-      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1 := by
+        A.sourceTileCarrier t.val) =
+      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val := by
   apply Set.Subset.antisymm
   · intro x hx
     obtain ⟨t, hxt⟩ := Set.mem_iUnion.mp hx
-    rw [A.sourceTileCarrier_eq_faces t.1] at hxt
+    rw [A.sourceTileCarrier_eq_faces t.val] at hxt
     obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hxt
     let f' : A.TileFacesMeeting C hC :=
-      ⟨f.1, (A.mem_tileFaceFinsetMeeting_iff C hC f.1).mpr
-        ⟨t.1, t.2, f.2⟩⟩
+      ⟨f.val, (A.mem_tileFaceFinsetMeeting_iff C hC f.val).mpr
+        ⟨t.val, t.property, f.property⟩⟩
     exact Set.mem_iUnion.mpr ⟨f', hxf⟩
   · intro x hx
     obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
     obtain ⟨t, ht, hft⟩ :=
-      (A.mem_tileFaceFinsetMeeting_iff C hC f.1).mp f.2
+      (A.mem_tileFaceFinsetMeeting_iff C hC f.val).mp f.property
     let t' : {t : A.Tile // t ∈ A.tilesMeeting C hC} := ⟨t, ht⟩
     apply Set.mem_iUnion.mpr
     refine ⟨t', ?_⟩
     rw [A.sourceTileCarrier_eq_faces t]
-    let f' : {q : Q.complex.Face // q ∈ A.tileFaces t} := ⟨f.1, hft⟩
+    let f' : {q : Q.complex.Face // q ∈ A.tileFaces t} := ⟨f.val, hft⟩
     exact Set.mem_iUnion.mpr ⟨f', hxf⟩
 
 /-- The source selected by an arbitrary compact coordinate set is a literal finite subcomplex
@@ -2276,10 +2272,10 @@ theorem sourceTileFacesMeeting_eq_levelFaces
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
-    (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1) =
+    (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val) =
       ⋃ u : {u : K.LevelFace (A.commonLevel (A.tilesMeeting C hC)) //
           u ∈ A.levelFaces (A.tilesMeeting C hC)},
-        K.levelFaceCarrier u.1 := by
+        K.levelFaceCarrier u.val := by
   rw [← A.sourceTilesMeeting_eq_faces C hC]
   exact A.sourceTiles_eq_levelFaces (A.tilesMeeting C hC)
 
@@ -2288,16 +2284,16 @@ theorem isCompact_sourceTileFacesMeeting
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
-    IsCompact (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1) := by
+    IsCompact (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val) := by
   rw [A.sourceTileFacesMeeting_eq_levelFaces C hC]
-  exact isCompact_iUnion fun u ↦ K.isCompact_levelFaceCarrier u.1
+  exact isCompact_iUnion fun u ↦ K.isCompact_levelFaceCarrier u.val
 
 theorem sourceTileFacesMeeting_subset_open
     {K : IntrinsicTwoComplex} {U : Set K.realization} {V : Set Plane}
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
-    (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1) ⊆ U := by
+    (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val) ⊆ U := by
   intro x hx
   obtain ⟨f, hxFace⟩ := Set.mem_iUnion.mp hx
   exact hxFace.choose
@@ -2309,14 +2305,14 @@ theorem coordinatePreimage_subset_sourceTileFacesMeeting
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
     {x : K.realization | ∃ hx : x ∈ U,
-        (Q.sourceHomeomorph ⟨x, hx⟩).1 ∈ C} ⊆
-      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1 := by
+        (Q.sourceHomeomorph ⟨x, hx⟩).val ∈ C} ⊆
+      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val := by
   rintro x ⟨hxU, hxC⟩
   let y := Q.sourceHomeomorph ⟨x, hxU⟩
-  have hySelected := Q.support_inter_subset_iUnion_facesMeeting hC ⟨y.2, hxC⟩
+  have hySelected := Q.support_inter_subset_iUnion_facesMeeting hC ⟨y.property, hxC⟩
   obtain ⟨f, hyFace⟩ := Set.mem_iUnion.mp hySelected
   let f' : A.TileFacesMeeting C hC :=
-    ⟨f.1, A.faceMeeting_mem_tileFaceFinsetMeeting C hC f⟩
+    ⟨f.val, A.faceMeeting_mem_tileFaceFinsetMeeting C hC f⟩
   apply Set.mem_iUnion.mpr
   exact ⟨f', hxU, hyFace⟩
 
@@ -2328,14 +2324,14 @@ noncomputable def patchTiles
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
     Finset A.Tile :=
-  Finset.univ.image fun f : Q.PatchFaces k ↦ A.tile f.1
+  Finset.univ.image fun f : Q.PatchFaces k ↦ A.tile f.val
 
 theorem mem_patchTiles_iff
     {K : IntrinsicTwoComplex} {U : Set K.realization} {k : ChartKind}
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q)
     (t : A.Tile) :
-    t ∈ A.patchTiles ↔ ∃ f : Q.PatchFaces k, A.tile f.1 = t := by
+    t ∈ A.patchTiles ↔ ∃ f : Q.PatchFaces k, A.tile f.val = t := by
   simp [PolygonalReplacementSourceAtlas.patchTiles]
 
 /-- All replacement fan faces belonging to a tile touched by the patch. -/
@@ -2368,11 +2364,11 @@ theorem patchFace_mem_patchTileFaceFinset
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q)
     (f : Q.PatchFaces k) :
-    f.1 ∈ A.patchTileFaceFinset := by
-  apply (A.mem_patchTileFaceFinset_iff f.1).mpr
-  refine ⟨A.tile f.1, ?_, ?_⟩
-  · exact (A.mem_patchTiles_iff (A.tile f.1)).mpr ⟨f, rfl⟩
-  · exact (A.mem_tileFaces (A.tile f.1) f.1).2 rfl
+    f.val ∈ A.patchTileFaceFinset := by
+  apply (A.mem_patchTileFaceFinset_iff f.val).mpr
+  refine ⟨A.tile f.val, ?_, ?_⟩
+  · exact (A.mem_patchTiles_iff (A.tile f.val)).mpr ⟨f, rfl⟩
+  · exact (A.mem_tileFaces (A.tile f.val) f.val).2 rfl
 
 /-- Closing under touched adaptive tiles changes the finite coordinate family, but its source is
 still exactly the union of those finitely many named tiles. -/
@@ -2380,24 +2376,24 @@ theorem sourcePatchTiles_eq_faces
     {K : IntrinsicTwoComplex} {U : Set K.realization} {k : ChartKind}
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
-    (⋃ t : {t : A.Tile // t ∈ A.patchTiles}, A.sourceTileCarrier t.1) =
-      ⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.1 := by
+    (⋃ t : {t : A.Tile // t ∈ A.patchTiles}, A.sourceTileCarrier t.val) =
+      ⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.val := by
   apply Set.Subset.antisymm
   · intro x hx
     obtain ⟨t, hxt⟩ := Set.mem_iUnion.mp hx
-    rw [A.sourceTileCarrier_eq_faces t.1] at hxt
+    rw [A.sourceTileCarrier_eq_faces t.val] at hxt
     obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hxt
     let f' : A.PatchTileFaces :=
-      ⟨f.1, (A.mem_patchTileFaceFinset_iff f.1).mpr ⟨t.1, t.2, f.2⟩⟩
+      ⟨f.val, (A.mem_patchTileFaceFinset_iff f.val).mpr ⟨t.val, t.property, f.property⟩⟩
     exact Set.mem_iUnion.mpr ⟨f', hxf⟩
   · intro x hx
     obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
-    obtain ⟨t, ht, hft⟩ := (A.mem_patchTileFaceFinset_iff f.1).mp f.2
+    obtain ⟨t, ht, hft⟩ := (A.mem_patchTileFaceFinset_iff f.val).mp f.property
     let t' : {t : A.Tile // t ∈ A.patchTiles} := ⟨t, ht⟩
     apply Set.mem_iUnion.mpr
     refine ⟨t', ?_⟩
     rw [A.sourceTileCarrier_eq_faces t]
-    let f' : {q : Q.complex.Face // q ∈ A.tileFaces t} := ⟨f.1, hft⟩
+    let f' : {q : Q.complex.Face // q ∈ A.tileFaces t} := ⟨f.val, hft⟩
     exact Set.mem_iUnion.mpr ⟨f', hxf⟩
 
 /-- The whole-tile closure is therefore a literal finite subcomplex at one common midpoint
@@ -2406,10 +2402,10 @@ theorem sourcePatchTileFaces_eq_levelFaces
     {K : IntrinsicTwoComplex} {U : Set K.realization} {k : ChartKind}
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
-    (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.1) =
+    (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.val) =
       ⋃ u : {u : K.LevelFace (A.commonLevel A.patchTiles) //
           u ∈ A.levelFaces A.patchTiles},
-        K.levelFaceCarrier u.1 := by
+        K.levelFaceCarrier u.val := by
   rw [← A.sourcePatchTiles_eq_faces]
   exact A.sourceTiles_eq_levelFaces A.patchTiles
 
@@ -2420,9 +2416,9 @@ theorem isCompact_sourcePatchTileFaces
     {K : IntrinsicTwoComplex} {U : Set K.realization} {k : ChartKind}
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
-    IsCompact (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.1) := by
+    IsCompact (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.val) := by
   rw [A.sourcePatchTileFaces_eq_levelFaces]
-  exact isCompact_iUnion fun u ↦ K.isCompact_levelFaceCarrier u.1
+  exact isCompact_iUnion fun u ↦ K.isCompact_levelFaceCarrier u.val
 
 /-- Every point of the tile-closed source subcomplex still lies in the open region on which
 the controlled replacement was constructed. -/
@@ -2430,7 +2426,7 @@ theorem sourcePatchTileFaces_subset_open
     {K : IntrinsicTwoComplex} {U : Set K.realization} {k : ChartKind}
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
-    (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.1) ⊆ U := by
+    (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.val) ⊆ U := by
   intro x hx
   obtain ⟨f, hxFace⟩ := Set.mem_iUnion.mp hx
   exact hxFace.choose
@@ -2443,14 +2439,14 @@ theorem coordinatePreimage_patch_subset_sourcePatchTileFaces
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
     {x : K.realization | ∃ hx : x ∈ U,
-        (Q.sourceHomeomorph ⟨x, hx⟩).1 ∈ k.patchInPerturbation} ⊆
-      ⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.1 := by
+        (Q.sourceHomeomorph ⟨x, hx⟩).val ∈ k.patchInPerturbation} ⊆
+      ⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.val := by
   rintro x ⟨hxU, hxPatch⟩
   let y := Q.sourceHomeomorph ⟨x, hxU⟩
   have hySelected := Q.support_inter_subset_iUnion_facesMeeting
-    k.isCompact_patchInPerturbation ⟨y.2, hxPatch⟩
+    k.isCompact_patchInPerturbation ⟨y.property, hxPatch⟩
   obtain ⟨f, hyFace⟩ := Set.mem_iUnion.mp hySelected
-  let f' : A.PatchTileFaces := ⟨f.1, A.patchFace_mem_patchTileFaceFinset f⟩
+  let f' : A.PatchTileFaces := ⟨f.val, A.patchFace_mem_patchTileFaceFinset f⟩
   apply Set.mem_iUnion.mpr
   exact ⟨f', hxU, hyFace⟩
 
@@ -2464,7 +2460,7 @@ variable {X : Type*} [TopologicalSpace X] {V : Set Plane}
 def patchFacePolygon (k : ChartKind)
     (Q : PolygonalReplacementPresentation X k.perturbationRegion) :
     Q.PatchFaces k → PolygonalCircle :=
-  fun f ↦ Q.facePolygon f.1
+  fun f ↦ Q.facePolygon f.val
 
 /-- The fixed patch lies in the enclosing triangle used for the finite family of all
 replacement faces which meet it.  The point is that every chart patch lies in the unit ball,
@@ -2493,7 +2489,7 @@ theorem support_inter_patch_subset_closedRegion
     (Q : PolygonalReplacementPresentation X k.perturbationRegion) :
     Q.complex.support ∩ k.patchInPerturbation ⊆
       {x : k.perturbationRegion |
-        x.1 ∈ PolygonalFamily.closedRegion (Q.patchFacePolygon k)} := by
+        x.val ∈ PolygonalFamily.closedRegion (Q.patchFacePolygon k)} := by
   exact Q.support_inter_subset_selectedClosedRegion
     k.isCompact_patchInPerturbation
 
@@ -2591,34 +2587,34 @@ support does too. -/
 theorem support_subset_modelRegion_of_coordinate (k : ChartKind)
     (Q : PolygonalReplacementPresentation X V)
     (g' : X → k.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
-    Q.complex.support ⊆ {z : V | z.1 ∈ k.modelRegion} := by
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
+    Q.complex.support ⊆ {z : V | z.val ∈ k.modelRegion} := by
   intro z hz
   let zSupport : Q.complex.support := ⟨z, hz⟩
   obtain ⟨y, hy⟩ := Q.sourceHomeomorph.surjective zSupport
-  have hyval : (Q.sourceHomeomorph y).1.1 = z.1 :=
-    congrArg (fun w : Q.complex.support ↦ w.1.1) hy
-  change z.1 ∈ k.modelRegion
+  have hyval : (Q.sourceHomeomorph y).val.val = z.val :=
+    congrArg (fun w : Q.complex.support ↦ w.val.val) hy
+  change z.val ∈ k.modelRegion
   rw [← hyval, ← hcoord y]
-  exact (g' y).2
+  exact (g' y).property
 
 /-- Consequently every selected face polygon used by the finite patch arrangement lies in the
 chart model, including the half-plane condition in the bordered case. -/
 theorem patchFaceClosedRegion_subset_modelRegion (k : ChartKind)
     (Q : PolygonalReplacementPresentation X k.perturbationRegion)
     (g' : X → k.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     PolygonalFamily.closedRegion (Q.patchFacePolygon k) ⊆ k.modelRegion := by
   intro x hx
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
   have hxV : x ∈ k.perturbationRegion :=
-    Q.faceClosedRegion_subset f.1 hxf
+    Q.faceClosedRegion_subset f.val hxf
   let z : k.perturbationRegion := ⟨x, hxV⟩
-  have hzFace : z ∈ Q.complex.faceCarrier f.1 := by
-    rw [Q.faceCarrier_eq f.1]
+  have hzFace : z ∈ Q.complex.faceCarrier f.val := by
+    rw [Q.faceCarrier_eq f.val]
     exact hxf
   have hzSupport : z ∈ Q.complex.support :=
-    Set.mem_iUnion.mpr ⟨f.1, hzFace⟩
+    Set.mem_iUnion.mpr ⟨f.val, hzFace⟩
   exact Q.support_subset_modelRegion_of_coordinate k g' hcoord hzSupport
 
 /-- The old finite coordinate side transported back to the ambient surface chart. -/
@@ -2626,13 +2622,13 @@ noncomputable def patchOldSurfaceEmbed {S : Type*} [TopologicalSpace S]
     (c : MoiseChart S)
     (Q : PolygonalReplacementPresentation X c.kind.perturbationRegion)
     (g' : X → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     GeometricRealization (Q.patchOldMesh c.kind).Vertex
       (Q.patchOldMesh c.kind).triangles → S :=
   fun x ↦ (c.chart.symm
     ((Q.patchOldMesh c.kind).coordinateEmbedInto c.kind.modelRegion (by
       rw [Q.patchOldMesh_support c.kind]
-      exact Q.patchFaceClosedRegion_subset_modelRegion c.kind g' hcoord) x)).1
+      exact Q.patchFaceClosedRegion_subset_modelRegion c.kind g' hcoord) x)).val
 
 /-- The synchronized fixed-patch side transported back by the same chart. -/
 noncomputable def patchNewSurfaceEmbed {S : Type*} [TopologicalSpace S]
@@ -2643,13 +2639,13 @@ noncomputable def patchNewSurfaceEmbed {S : Type*} [TopologicalSpace S]
   fun x ↦ (c.chart.symm
     ((Q.patchNewMesh c.kind).coordinateEmbedInto c.kind.modelRegion (by
       rw [Q.patchNewMesh_support c.kind]
-      exact c.kind.patchComplex_support_subset_modelRegion) x)).1
+      exact c.kind.patchComplex_support_subset_modelRegion) x)).val
 
 theorem isEmbedding_patchOldSurfaceEmbed {S : Type*} [TopologicalSpace S]
     (c : MoiseChart S)
     (Q : PolygonalReplacementPresentation X c.kind.perturbationRegion)
     (g' : X → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     _root_.Topology.IsEmbedding (Q.patchOldSurfaceEmbed c g' hcoord) := by
   let hmodel : (Q.patchOldMesh c.kind).toPlaneComplex.support ⊆
       c.kind.modelRegion := by
@@ -2694,7 +2690,7 @@ theorem patchSurfaceEmbed_eq_iff {S : Type*} [TopologicalSpace S]
     (c : MoiseChart S)
     (Q : PolygonalReplacementPresentation X c.kind.perturbationRegion)
     (g' : X → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1)
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val)
     (x : GeometricRealization (Q.patchOldMesh c.kind).Vertex
       (Q.patchOldMesh c.kind).triangles)
     (y : GeometricRealization (Q.patchNewMesh c.kind).Vertex
@@ -2724,7 +2720,7 @@ theorem exists_patch_local_weld {S : Type*} [TopologicalSpace S]
     (c : MoiseChart S)
     (Q : PolygonalReplacementPresentation X c.kind.perturbationRegion)
     (g' : X → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
       (F₁ F₂ : Finset (Finset V))
       (e₁ : GeometricRealization V F₁ → S)
@@ -2873,7 +2869,7 @@ noncomputable def synchronizedPatchOldSurfaceEmbed
   fun x ↦ (c.chart.symm
     ((synchronizedPatchOldMesh c.kind J).coordinateEmbedInto c.kind.modelRegion (by
       rw [synchronizedPatchOldMesh_support]
-      exact hmodel) x)).1
+      exact hmodel) x)).val
 
 /-- Transport the fixed-patch member of a synchronized weld by the same chart. -/
 noncomputable def synchronizedPatchNewSurfaceEmbed
@@ -2884,7 +2880,7 @@ noncomputable def synchronizedPatchNewSurfaceEmbed
   fun x ↦ (c.chart.symm
     ((synchronizedPatchNewMesh c.kind J).coordinateEmbedInto c.kind.modelRegion (by
       rw [synchronizedPatchNewMesh_support]
-      exact c.kind.patchComplex_support_subset_modelRegion) x)).1
+      exact c.kind.patchComplex_support_subset_modelRegion) x)).val
 
 theorem isEmbedding_synchronizedPatchOldSurfaceEmbed
     {S : Type*} [TopologicalSpace S] (c : MoiseChart S)
@@ -3056,7 +3052,7 @@ noncomputable def oldSurfaceEmbed
   fun x ↦ (c.chart.symm
     ((oldMesh J N).coordinateEmbedInto c.kind.modelRegion (by
       rw [oldMesh_support]
-      exact hmodel) x)).1
+      exact hmodel) x)).val
 
 /-- Transport the prescribed target member of an arbitrary synchronized weld to the surface. -/
 noncomputable def newSurfaceEmbed
@@ -3069,7 +3065,7 @@ noncomputable def newSurfaceEmbed
   fun x ↦ (c.chart.symm
     ((newMesh J N).coordinateEmbedInto c.kind.modelRegion (by
       rw [newMesh_support J N harr]
-      exact hmodel) x)).1
+      exact hmodel) x)).val
 
 theorem isEmbedding_oldSurfaceEmbed
     {S : Type*} [TopologicalSpace S] (c : MoiseChart S)
@@ -3291,9 +3287,9 @@ def oldFaceToAmbient (J : ι → PolygonalCircle) (N : TriangleMesh)
     TriangleFamily.Face (oldMesh J N lines).triangles →
       TriangleFamily.Face
         (PolygonalFamily.relativeSynchronizedArrangement J N lines).triangles :=
-  fun f => ⟨f.1,
+  fun f => ⟨f.val,
     (PolygonalFamily.selectedRelativeSynchronizedMesh_triangle_mem
-      J N lines (fun _ ↦ True)).mp f.2 |>.1⟩
+      J N lines (fun _ ↦ True)).mp f.property |>.1⟩
 
 /-- Regard a retained target-side chamber as a chamber of the common ambient arrangement. -/
 def newFaceToAmbient (J : ι → PolygonalCircle) (N : TriangleMesh)
@@ -3301,22 +3297,22 @@ def newFaceToAmbient (J : ι → PolygonalCircle) (N : TriangleMesh)
     TriangleFamily.Face (newMesh J N lines).triangles →
       TriangleFamily.Face
         (PolygonalFamily.relativeSynchronizedArrangement J N lines).triangles :=
-  fun f => ⟨f.1,
+  fun f => ⟨f.val,
     (PolygonalFamily.targetRelativeSynchronizedMesh_triangle_mem
-      J N lines).mp f.2 |>.1⟩
+      J N lines).mp f.property |>.1⟩
 
 @[simp]
 theorem oldFaceToAmbient_val (J : ι → PolygonalCircle) (N : TriangleMesh)
     (lines : List (Plane →ᵃ[ℝ] ℝ))
     (f : TriangleFamily.Face (oldMesh J N lines).triangles) :
-    (oldFaceToAmbient J N lines f).1 = f.1 :=
+    (oldFaceToAmbient J N lines f).val = f.val :=
   rfl
 
 @[simp]
 theorem newFaceToAmbient_val (J : ι → PolygonalCircle) (N : TriangleMesh)
     (lines : List (Plane →ᵃ[ℝ] ℝ))
     (f : TriangleFamily.Face (newMesh J N lines).triangles) :
-    (newFaceToAmbient J N lines f).1 = f.1 :=
+    (newFaceToAmbient J N lines f).val = f.val :=
   rfl
 
 /-- Ambient-adjacent chambers retained on opposite sides give a genuine cross-edge certificate
@@ -3379,7 +3375,7 @@ noncomputable def oldSurfaceEmbed
   fun x ↦ (c.chart.symm
     ((oldMesh J N lines).coordinateEmbedInto c.kind.modelRegion (by
       rw [oldMesh_support]
-      exact hmodel) x)).1
+      exact hmodel) x)).val
 
 /-- The `newSurfaceEmbed` declaration. -/
 noncomputable def newSurfaceEmbed
@@ -3394,7 +3390,7 @@ noncomputable def newSurfaceEmbed
   fun x ↦ (c.chart.symm
     ((newMesh J N lines).coordinateEmbedInto c.kind.modelRegion (by
       rw [newMesh_support J N lines harr]
-      exact hmodel) x)).1
+      exact hmodel) x)).val
 
 theorem isEmbedding_oldSurfaceEmbed
     {S : Type*} [TopologicalSpace S] (c : MoiseChart S)
@@ -3550,7 +3546,7 @@ def tileFacePolygonMeeting
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
     A.TileFacesMeeting C hC → PolygonalCircle :=
-  fun f ↦ Q.facePolygon f.1
+  fun f ↦ Q.facePolygon f.val
 
 /-- The retained finite PL filling certificate for one face in a compactly selected
 whole-tile family. -/
@@ -3559,10 +3555,10 @@ noncomputable def tileFaceMeetingCertificate
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) (f : A.TileFacesMeeting C hC) :
-    FinitePLHomeomorphBetween (Q.faceFillingMap f.1)
+    FinitePLHomeomorphBetween (Q.faceFillingMap f.val)
       LocallyFiniteTriangleComplex.standardFaceRegion
       (A.tileFacePolygonMeeting C hC f).closedRegion :=
-  Classical.choice (Q.faceCertificate f.1)
+  Classical.choice (Q.faceCertificate f.val)
 
 /-- Pull the synchronized mesh of one compactly selected polygon back to its standard source
 triangle.  The common target refinement includes both the synchronized chart mesh and the
@@ -3750,7 +3746,7 @@ theorem exists_pullbackTargetTriangle_of_relativeOldTriangle
     TriangleMesh.exists_target_triangle_of_refineByLines_of_interior_inter_support
       (PolygonalFamily.arrangementMesh J) M
       (N.coordinateLines ++ lines) hlines T hhit
-  exact ⟨W.1, W.2, hTW⟩
+  exact ⟨W.val, W.property, hTW⟩
 
 /-- The compactly selected polygonal union remains in the coordinate region of the
 replacement presentation. -/
@@ -3762,7 +3758,7 @@ theorem tileFacePolygonMeeting_closedRegion_subset_region
     PolygonalFamily.closedRegion (A.tileFacePolygonMeeting C hC) ⊆ V := by
   intro x hx
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
-  exact Q.faceClosedRegion_subset f.1 hxf
+  exact Q.faceClosedRegion_subset f.val hxf
 
 /-- The same polygonal union, lifted to the coordinate-region subtype, lies in the support of
 the global polygonal replacement complex. -/
@@ -3771,14 +3767,14 @@ theorem tileFacePolygonMeeting_subset_complex_support
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
-    {x : V | x.1 ∈
+    {x : V | x.val ∈
         PolygonalFamily.closedRegion (A.tileFacePolygonMeeting C hC)} ⊆
       Q.complex.support := by
   intro x hx
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
   apply Set.mem_iUnion.mpr
-  refine ⟨f.1, ?_⟩
-  rw [Q.faceCarrier_eq f.1]
+  refine ⟨f.val, ?_⟩
+  rw [Q.faceCarrier_eq f.val]
   exact hxf
 
 /-- The coordinate union of a compactly selected tile family is exactly the image of its
@@ -3788,22 +3784,22 @@ theorem sourceTileFacesMeeting_eq_coordinatePreimage
     {Q : PolygonalReplacementPresentation U V}
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) :
-    (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1) =
+    (⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val) =
       {x : K.realization | ∃ hx : x ∈ U,
-        (Q.sourceHomeomorph ⟨x, hx⟩).1.1 ∈
+        (Q.sourceHomeomorph ⟨x, hx⟩).val.val ∈
           PolygonalFamily.closedRegion (A.tileFacePolygonMeeting C hC)} := by
   apply Set.Subset.antisymm
   · intro x hx
     obtain ⟨f, hxFace⟩ := Set.mem_iUnion.mp hx
     obtain ⟨hxU, hxQ⟩ := hxFace
     refine ⟨hxU, Set.mem_iUnion.mpr ⟨f, ?_⟩⟩
-    rw [Q.faceCarrier_eq f.1] at hxQ
+    rw [Q.faceCarrier_eq f.val] at hxQ
     simpa [tileFacePolygonMeeting] using hxQ
   · rintro x ⟨hxU, hxFamily⟩
     obtain ⟨f, hxPolygon⟩ := Set.mem_iUnion.mp hxFamily
     apply Set.mem_iUnion.mpr
     refine ⟨f, hxU, ?_⟩
-    rw [Q.faceCarrier_eq f.1]
+    rw [Q.faceCarrier_eq f.val]
     exact hxPolygon
 
 /-- The certificate-cut synchronized old mesh, regarded as a subspace of the global
@@ -3913,10 +3909,10 @@ theorem tileFacesMeetingRelativeSourceEmbed_eq_of_coordinateEmbed_eq
   change
     (Q.sourceHomeomorph.symm
       (A.tileFacesMeetingRelativeOldCoordinateSupport
-        C hC N extraLines₁ x)).1 =
+        C hC N extraLines₁ x)).val =
     (Q.sourceHomeomorph.symm
       (A.tileFacesMeetingRelativeOldCoordinateSupport
-        C hC N extraLines₂ y)).1
+        C hC N extraLines₂ y)).val
   apply congrArg Subtype.val
   apply congrArg Q.sourceHomeomorph.symm
   apply Subtype.ext
@@ -3986,7 +3982,7 @@ noncomputable def tileFacesMeetingRelativeSourceVertexPointInOpen
     (v : (A.tileFacesMeetingRelativeSourceComplex
       C hC N extraLines).UsedVertex) :
     (A.tileFacesMeetingRelativeSourceVertexPointInOpen
-      C hC N extraLines v).1 =
+      C hC N extraLines v).val =
       A.tileFacesMeetingRelativeSourceVertexPoint C hC N extraLines v :=
   rfl
 
@@ -4002,20 +3998,20 @@ theorem sourceHomeomorph_relativeSourceVertexPointInOpen
       C hC N extraLines).UsedVertex) :
     (Q.sourceHomeomorph
       (A.tileFacesMeetingRelativeSourceVertexPointInOpen
-        C hC N extraLines v)).1.1 =
+        C hC N extraLines v)).val.val =
       (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).position v.1 := by
+        C hC N extraLines).position v.val := by
   classical
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   change {w : M.Vertex // ∃ t ∈ M.triangles, w ∈ t} at v
   unfold tileFacesMeetingRelativeSourceVertexPointInOpen
   rw [Q.sourceHomeomorph.apply_symm_apply]
   change
-    M.toPlaneComplex.baryEval (Pi.single v.1 1) = M.position v.1
+    M.toPlaneComplex.baryEval (Pi.single v.val 1) = M.position v.val
   unfold PlaneComplex.baryEval
-  change (∑ w : M.Vertex, Pi.single v.1 1 w • M.position w) =
-    M.position v.1
-  rw [Finset.sum_eq_single v.1]
+  change (∑ w : M.Vertex, Pi.single v.val 1 w • M.position w) =
+    M.position v.val
+  rw [Finset.sum_eq_single v.val]
   · simp
   · intro w _ hw
     simp [hw]
@@ -4043,16 +4039,16 @@ theorem range_tileFacesMeetingRelativeSourceEmbed
     (C : Set V) (hC : IsCompact C) (N : TriangleMesh)
     (extraLines : List (Plane →ᵃ[ℝ] ℝ)) :
     Set.range (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines) =
-      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1 := by
+      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val := by
   rw [A.sourceTileFacesMeeting_eq_coordinatePreimage C hC]
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   apply Set.Subset.antisymm
   · rintro x ⟨z, rfl⟩
     let q : Q.complex.support :=
       A.tileFacesMeetingRelativeOldCoordinateSupport C hC N extraLines z
-    refine ⟨(Q.sourceHomeomorph.symm q).2, ?_⟩
+    refine ⟨(Q.sourceHomeomorph.symm q).property, ?_⟩
     have hqClosed :
-        q.1.1 ∈ PolygonalFamily.closedRegion
+        q.val.val ∈ PolygonalFamily.closedRegion
           (A.tileFacePolygonMeeting C hC) := by
       change M.coordinateEmbed z ∈
         PolygonalFamily.closedRegion (A.tileFacePolygonMeeting C hC)
@@ -4061,14 +4057,14 @@ theorem range_tileFacesMeetingRelativeSourceEmbed
       exact Set.mem_range_self z
     have harg :
         (⟨A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines z,
-            (Q.sourceHomeomorph.symm q).2⟩ : U) =
+            (Q.sourceHomeomorph.symm q).property⟩ : U) =
           Q.sourceHomeomorph.symm q :=
       Subtype.ext rfl
     rw [harg, Q.sourceHomeomorph.apply_symm_apply]
     exact hqClosed
   · rintro x ⟨hxU, hxClosed⟩
     let q : Q.complex.support := Q.sourceHomeomorph ⟨x, hxU⟩
-    have hqM : q.1.1 ∈ M.toPlaneComplex.support := by
+    have hqM : q.val.val ∈ M.toPlaneComplex.support := by
       rw [A.tileFacesMeetingRelativeOldMesh_support C hC N extraLines]
       exact hxClosed
     rw [← M.range_coordinateEmbed] at hqM
@@ -4077,7 +4073,7 @@ theorem range_tileFacesMeetingRelativeSourceEmbed
     change
       (Q.sourceHomeomorph.symm
         (A.tileFacesMeetingRelativeOldCoordinateSupport
-          C hC N extraLines z)).1 = x
+          C hC N extraLines z)).val = x
     have hsupportEq :
         A.tileFacesMeetingRelativeOldCoordinateSupport
           C hC N extraLines z = q := by
@@ -4097,7 +4093,7 @@ theorem range_tileFacesMeetingRelativeSourceEmbed_eq_levelFaces
     Set.range (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines) =
       ⋃ u : {u : K.LevelFace (A.commonLevel (A.tilesMeeting C hC)) //
           u ∈ A.levelFaces (A.tilesMeeting C hC)},
-        K.levelFaceCarrier u.1 :=
+        K.levelFaceCarrier u.val :=
   (A.range_tileFacesMeetingRelativeSourceEmbed
       C hC N extraLines).trans
     (A.sourceTileFacesMeeting_eq_levelFaces C hC)
@@ -4120,9 +4116,9 @@ theorem tileFacesMeetingRelativeSourceEmbed_affineOn_triangle
       ∀ x : GeometricRealization
           (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).Vertex
           (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).triangles,
-        (∀ v ∉ t, x.1 v = 0) →
+        (∀ v ∉ t, x.val v = 0) →
           (A.tileFacesMeetingRelativeSourceEmbed
-            C hC N extraLines x).1 = a x.1 := by
+            C hC N extraLines x).val = a x.val := by
   classical
   let J := A.tileFacePolygonMeeting C hC
   let lines := A.tileFaceMeetingLines C hC N extraLines
@@ -4138,13 +4134,13 @@ theorem tileFacesMeetingRelativeSourceEmbed_affineOn_triangle
   have huSimplex : u ∈ P.target.simplexes :=
     P.target.mem_simplexes_of_mem_cells hu
   obtain ⟨ainv, hainv⟩ := P.inverseAffine u huSimplex
-  obtain ⟨b, hb⟩ := A.sourceFaceStandardAffine f.1
+  obtain ⟨b, hb⟩ := A.sourceFaceStandardAffine f.val
   refine
     ⟨b.comp (ainv.comp M.toPlaneComplex.baryEvalAffine), ?_⟩
   intro x hx
   let p : Plane := M.coordinateEmbed x
   have hpCarrierM : p ∈ M.toPlaneComplex.cellCarrier t := by
-    apply M.toPlaneComplex.baryEval_mem_cellCarrier hx x.2.1.1 x.2.1.2
+    apply M.toPlaneComplex.baryEval_mem_cellCarrier hx x.property.1.1 x.property.1.2
   have hpCarrierR : p ∈ R.triangleCarrier t := hpCarrierM
   have hpTarget : p ∈ P.target.cellCarrier u :=
     htu hpCarrierR
@@ -4161,35 +4157,35 @@ theorem tileFacesMeetingRelativeSourceEmbed_affineOn_triangle
     (A.tileFaceMeetingCertificate C hC f).inverseOn_mem hpPolygon
   let z : standardTrianglePlaneComplex.support :=
     ⟨(A.tileFaceMeetingCertificate C hC f).inverseOn p, hpInv⟩
-  let xf : Q.complex.ClosedFace f.1 :=
-    (Q.complex.facePlaneHomeomorph f.1).symm z
+  let xf : Q.complex.ClosedFace f.val :=
+    (Q.complex.facePlaneHomeomorph f.val).symm z
   let q : Q.complex.support :=
     A.tileFacesMeetingRelativeOldCoordinateSupport C hC N extraLines x
   have hqFace :
       q =
         LocallyFiniteTriangleComplex.PlaneGraphRealization.faceToSupport
-          (K := Q.complex) f.1 xf := by
+          (K := Q.complex) f.val xf := by
     apply Subtype.ext
     apply Subtype.ext
-    change p = (Q.complex.faceMap f.1 xf).1
+    change p = (Q.complex.faceMap f.val xf).val
     rw [Q.faceMap_eq]
-    rw [(Q.complex.facePlaneHomeomorph f.1).apply_symm_apply z]
+    rw [(Q.complex.facePlaneHomeomorph f.val).apply_symm_apply z]
     exact
       ((A.tileFaceMeetingCertificate C hC f).apply_inverseOn hpPolygon).symm
-  change (Q.sourceHomeomorph.symm q).1.1 =
-    (b.comp (ainv.comp M.toPlaneComplex.baryEvalAffine)) x.1
+  change (Q.sourceHomeomorph.symm q).val.val =
+    (b.comp (ainv.comp M.toPlaneComplex.baryEvalAffine)) x.val
   rw [hqFace, hb xf]
   have hzapply :
-      ((Q.complex.facePlaneHomeomorph f.1) xf).1 = z.1 :=
+      ((Q.complex.facePlaneHomeomorph f.val) xf).val = z.val :=
     congrArg Subtype.val
-      ((Q.complex.facePlaneHomeomorph f.1).apply_symm_apply z)
+      ((Q.complex.facePlaneHomeomorph f.val).apply_symm_apply z)
   rw [hzapply]
   simp only [AffineMap.comp_apply]
-  have hpBary : M.toPlaneComplex.baryEvalAffine x.1 = p := by
+  have hpBary : M.toPlaneComplex.baryEvalAffine x.val = p := by
     rw [PlaneComplex.baryEvalAffine_apply]
     rfl
   rw [hpBary]
-  change b z.1 = b (ainv p)
+  change b z.val = b (ainv p)
   apply congrArg b
   change
     (A.tileFaceMeetingCertificate C hC f).inverseOn p = ainv p
@@ -4209,9 +4205,9 @@ theorem exists_parentFace_of_relativeOldTriangle
       ∀ x : GeometricRealization
           (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).Vertex
           (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).triangles,
-        (∀ v ∉ t, x.1 v = 0) →
+        (∀ v ∉ t, x.val v = 0) →
           A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x ∈
-            K.faceCarrier u.1 := by
+            K.faceCarrier u.val := by
   classical
   let J := A.tileFacePolygonMeeting C hC
   let lines := A.tileFaceMeetingLines C hC N extraLines
@@ -4220,11 +4216,11 @@ theorem exists_parentFace_of_relativeOldTriangle
   obtain ⟨htR, f, -, htf⟩ :=
     (PolygonalFamily.selectedRelativeSynchronizedMesh_triangle_mem
       J N lines (fun _ ↦ True)).mp ht
-  refine ⟨A.sourceFaceParent f.1, ?_⟩
+  refine ⟨A.sourceFaceParent f.val, ?_⟩
   intro x hx
   let p : Plane := M.coordinateEmbed x
   have hpCarrierM : p ∈ M.toPlaneComplex.cellCarrier t := by
-    apply M.toPlaneComplex.baryEval_mem_cellCarrier hx x.2.1.1 x.2.1.2
+    apply M.toPlaneComplex.baryEval_mem_cellCarrier hx x.property.1.1 x.property.1.2
   have hpCarrierR : p ∈ R.triangleCarrier t := hpCarrierM
   have hpPolygon : p ∈ (J f).closedRegion := by
     let T : R.Triangle := ⟨t, htR⟩
@@ -4235,15 +4231,15 @@ theorem exists_parentFace_of_relativeOldTriangle
       closure_mono htf hpClosure
   let q : Q.complex.support :=
     A.tileFacesMeetingRelativeOldCoordinateSupport C hC N extraLines x
-  apply A.sourceFaceSet_subset_parent f.1
-  refine ⟨(Q.sourceHomeomorph.symm q).2, ?_⟩
+  apply A.sourceFaceSet_subset_parent f.val
+  refine ⟨(Q.sourceHomeomorph.symm q).property, ?_⟩
   have harg :
       (⟨A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x,
-          (Q.sourceHomeomorph.symm q).2⟩ : U) =
+          (Q.sourceHomeomorph.symm q).property⟩ : U) =
         Q.sourceHomeomorph.symm q :=
     Subtype.ext rfl
   rw [harg, Q.sourceHomeomorph.apply_symm_apply]
-  rw [Q.faceCarrier_eq f.1]
+  rw [Q.faceCarrier_eq f.val]
   exact hpPolygon
 
 /-- A canonical original parent face for one triangle of the relative source mesh. -/
@@ -4257,7 +4253,7 @@ noncomputable def relativeOldTriangleParent
       C hC N extraLines).Triangle) : K.Face :=
   Classical.choose
     (A.exists_parentFace_of_relativeOldTriangle
-      C hC N extraLines t.2)
+      C hC N extraLines t.property)
 
 /-- The chosen parent contains the complete image of the relative source triangle. -/
 theorem relativeOldTriangleParent_contains
@@ -4271,13 +4267,13 @@ theorem relativeOldTriangleParent_contains
     (x : GeometricRealization
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).Vertex
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).triangles)
-    (hx : ∀ v ∉ t.1, x.1 v = 0) :
+    (hx : ∀ v ∉ t.val, x.val v = 0) :
     A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x ∈
       K.faceCarrier
-        (A.relativeOldTriangleParent C hC N extraLines t).1 :=
+        (A.relativeOldTriangleParent C hC N extraLines t).val :=
   Classical.choose_spec
     (A.exists_parentFace_of_relativeOldTriangle
-      C hC N extraLines t.2) x hx
+      C hC N extraLines t.property) x hx
 
 /-- The canonical affine formula for the source embedding on one relative triangle. -/
 noncomputable def relativeOldTriangleSourceAffine
@@ -4292,7 +4288,7 @@ noncomputable def relativeOldTriangleSourceAffine
       C hC N extraLines).Vertex → ℝ) →ᵃ[ℝ] (K.Vertex → ℝ) :=
   Classical.choose
     (A.tileFacesMeetingRelativeSourceEmbed_affineOn_triangle
-      C hC N extraLines t.2)
+      C hC N extraLines t.property)
 
 /-- The chosen source affine formula agrees with the source embedding on its triangle. -/
 theorem relativeOldTriangleSourceAffine_eq
@@ -4306,12 +4302,12 @@ theorem relativeOldTriangleSourceAffine_eq
     (x : GeometricRealization
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).Vertex
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).triangles)
-    (hx : ∀ v ∉ t.1, x.1 v = 0) :
-    (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x).1 =
-      A.relativeOldTriangleSourceAffine C hC N extraLines t x.1 :=
+    (hx : ∀ v ∉ t.val, x.val v = 0) :
+    (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x).val =
+      A.relativeOldTriangleSourceAffine C hC N extraLines t x.val :=
   Classical.choose_spec
     (A.tileFacesMeetingRelativeSourceEmbed_affineOn_triangle
-      C hC N extraLines t.2) x hx
+      C hC N extraLines t.property) x hx
 
 /-- On one relative source triangle, the source map is the affine combination of its three
 actual source-vertex images. -/
@@ -4326,59 +4322,59 @@ theorem relativeSourceFaceMap_eq_vertex_sum
     (x : GeometricRealization
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).Vertex
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).triangles)
-    (hx : ∀ v ∉ t.1, x.1 v = 0) :
-    (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x).1 =
-      ∑ v : t.1, x.1 v.1 •
+    (hx : ∀ v ∉ t.val, x.val v = 0) :
+    (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines x).val =
+      ∑ v : t.val, x.val v.val •
         (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines
           ((A.tileFacesMeetingRelativeSourceComplex
             C hC N extraLines).vertexPoint
-              ⟨v.1, ⟨t.1, t.2, v.2⟩⟩)).1 := by
+              ⟨v.val, ⟨t.val, t.property, v.property⟩⟩)).val := by
   classical
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   let L := A.tileFacesMeetingRelativeSourceComplex C hC N extraLines
   let a := A.relativeOldTriangleSourceAffine C hC N extraLines t
-  let p : t.1 → (M.Vertex → ℝ) := fun v ↦ Pi.single v.1 1
-  let w : t.1 → ℝ := fun v ↦ x.1 v.1
-  have hsum : ∑ v : t.1, w v = 1 := by
+  let p : t.val → (M.Vertex → ℝ) := fun v ↦ Pi.single v.val 1
+  let w : t.val → ℝ := fun v ↦ x.val v.val
+  have hsum : ∑ v : t.val, w v = 1 := by
     rw [Finset.univ_eq_attach,
-      Finset.sum_attach t.1 (fun v ↦ x.1 v)]
+      Finset.sum_attach t.val (fun v ↦ x.val v)]
     exact
-      (Finset.sum_subset (Finset.subset_univ t.1)
-        (fun v _ hv => hx v hv)).trans x.2.1.2
+      (Finset.sum_subset (Finset.subset_univ t.val)
+        (fun v _ hv => hx v hv)).trans x.property.1.2
   have hcomb :
-      (Finset.univ : Finset t.1).affineCombination ℝ p w = x.1 := by
+      (Finset.univ : Finset t.val).affineCombination ℝ p w = x.val := by
     rw [Finset.affineCombination_eq_linear_combination _ _ _ hsum]
     funext z
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, p, w,
       Pi.single_apply]
-    by_cases hzt : z ∈ t.1
-    · let zt : t.1 := ⟨z, hzt⟩
+    by_cases hzt : z ∈ t.val
+    · let zt : t.val := ⟨z, hzt⟩
       rw [Finset.sum_eq_single zt]
       · simp [zt]
       · intro b _ hb
-        have hbval : b.1 ≠ z := by
+        have hbval : b.val ≠ z := by
           intro h
           apply hb
           exact Subtype.ext h
         simp [Ne.symm hbval]
       · simp
-    · have hxz : x.1 z = 0 := hx z hzt
+    · have hxz : x.val z = 0 := hx z hzt
       rw [hxz]
       apply Finset.sum_eq_zero
       intro b _
-      have hbval : z ≠ b.1 := fun h => hzt (h ▸ b.2)
+      have hbval : z ≠ b.val := fun h => hzt (h ▸ b.property)
       simp [hbval]
   have hmap :
-      a x.1 =
-        ∑ v : t.1, w v • a (p v) := by
+      a x.val =
+        ∑ v : t.val, w v • a (p v) := by
     calc
-      a x.1 =
-          a ((Finset.univ : Finset t.1).affineCombination ℝ p w) :=
+      a x.val =
+          a ((Finset.univ : Finset t.val).affineCombination ℝ p w) :=
         congrArg a hcomb.symm
       _ =
-          (Finset.univ : Finset t.1).affineCombination ℝ (a ∘ p) w :=
-        (Finset.univ : Finset t.1).map_affineCombination p w hsum a
-      _ = ∑ v : t.1, w v • a (p v) := by
+          (Finset.univ : Finset t.val).affineCombination ℝ (a ∘ p) w :=
+        (Finset.univ : Finset t.val).map_affineCombination p w hsum a
+      _ = ∑ v : t.val, w v • a (p v) := by
         rw [Finset.affineCombination_eq_linear_combination _ _ _ hsum]
         rfl
   rw [A.relativeOldTriangleSourceAffine_eq
@@ -4391,8 +4387,8 @@ theorem relativeSourceFaceMap_eq_vertex_sum
   apply A.relativeOldTriangleSourceAffine_eq
     C hC N extraLines t
   intro z hz
-  change Pi.single v.1 1 z = 0
-  have hzv : z ≠ v.1 := fun h => hz (h ▸ v.2)
+  change Pi.single v.val 1 z = 0
+  have hzv : z ≠ v.val := fun h => hz (h ▸ v.property)
   simp [hzv]
 
 /-- The same abstract triangle, viewed as a maximal triangle of the plane complex generated by
@@ -4408,10 +4404,10 @@ noncomputable def relativeOldTriangleAsPlaneTriangle
     (((A.tileFacesMeetingRelativeOldMesh C hC N extraLines).toPlaneComplex
       ).toTriangleMesh).Triangle := by
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
-  exact ⟨t.1, by
-    change t.1 ∈ M.toPlaneComplex.cells
+  exact ⟨t.val, by
+    change t.val ∈ M.toPlaneComplex.cells
     rw [M.toPlaneComplex_cells]
-    exact t.2⟩
+    exact t.property⟩
 
 /-- A point of a relative old plane triangle, regarded as the corresponding point of its
 barycentric realization. -/
@@ -4425,16 +4421,16 @@ noncomputable def relativeOldTrianglePoint
       C hC N extraLines).Triangle)
     (p : {p : Plane //
       p ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1}) :
+        C hC N extraLines).triangleCarrier t.val}) :
     GeometricRealization
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).Vertex
       (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).triangles := by
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   exact
-    ⟨M.triangleCoords t p.1,
-      ⟨M.triangleCoords_nonneg_of_mem t p.2,
-        M.sum_triangleCoords t p.1⟩,
-      t.1, t.2, M.triangleCoords_support t p.1⟩
+    ⟨M.triangleCoords t p.val,
+      ⟨M.triangleCoords_nonneg_of_mem t p.property,
+        M.sum_triangleCoords t p.val⟩,
+      t.val, t.property, M.triangleCoords_support t p.val⟩
 
 @[simp] theorem relativeOldTrianglePoint_coordinateEmbed
     {K : IntrinsicTwoComplex} {U : Set K.realization} {V : Set Plane}
@@ -4446,11 +4442,11 @@ noncomputable def relativeOldTrianglePoint
       C hC N extraLines).Triangle)
     (p : {p : Plane //
       p ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1}) :
+        C hC N extraLines).triangleCarrier t.val}) :
     (A.tileFacesMeetingRelativeOldMesh C hC N extraLines).coordinateEmbed
-        (A.relativeOldTrianglePoint C hC N extraLines t p) = p.1 := by
+        (A.relativeOldTrianglePoint C hC N extraLines t p) = p.val := by
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
-  exact M.baryEval_triangleCoords t p.1
+  exact M.baryEval_triangleCoords t p.val
 
 theorem relativeOldTrianglePoint_val_eq_triangleCoords
     {K : IntrinsicTwoComplex} {U : Set K.realization} {V : Set Plane}
@@ -4462,10 +4458,10 @@ theorem relativeOldTrianglePoint_val_eq_triangleCoords
       C hC N extraLines).Triangle)
     (p : {p : Plane //
       p ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1}) :
-    (A.relativeOldTrianglePoint C hC N extraLines t p).1 =
+        C hC N extraLines).triangleCarrier t.val}) :
+    (A.relativeOldTrianglePoint C hC N extraLines t p).val =
       (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCoords t p.1 :=
+        C hC N extraLines).triangleCoords t p.val :=
   rfl
 
 theorem relativeOldTrianglePoint_supported
@@ -4478,14 +4474,14 @@ theorem relativeOldTrianglePoint_supported
       C hC N extraLines).Triangle)
     (p : {p : Plane //
       p ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1}) :
-    ∀ v ∉ t.1,
-      (A.relativeOldTrianglePoint C hC N extraLines t p).1 v = 0 := by
+        C hC N extraLines).triangleCarrier t.val}) :
+    ∀ v ∉ t.val,
+      (A.relativeOldTrianglePoint C hC N extraLines t p).val v = 0 := by
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   intro v hv
   rw [A.relativeOldTrianglePoint_val_eq_triangleCoords
     C hC N extraLines t p]
-  exact M.triangleCoords_apply_of_notMem t hv p.1
+  exact M.triangleCoords_apply_of_notMem t hv p.val
 
 /-- The source triangle written in the standard plane coordinates of its original parent
 face. -/
@@ -4513,15 +4509,15 @@ theorem relativeOldTriangleParentPlaneAffine_eq
       C hC N extraLines).Triangle)
     (p : {p : Plane //
       p ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1}) :
-    A.relativeOldTriangleParentPlaneAffine C hC N extraLines t p.1 =
+        C hC N extraLines).triangleCarrier t.val}) :
+    A.relativeOldTriangleParentPlaneAffine C hC N extraLines t p.val =
       (K.facePlaneHomeomorph
         (A.relativeOldTriangleParent C hC N extraLines t)
         ⟨A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines
             (A.relativeOldTrianglePoint C hC N extraLines t p),
           A.relativeOldTriangleParent_contains C hC N extraLines t _
             (A.relativeOldTrianglePoint_supported
-              C hC N extraLines t p)⟩).1 := by
+              C hC N extraLines t p)⟩).val := by
   rw [K.facePlaneHomeomorph_val_eq_forwardAffine]
   simp only [relativeOldTriangleParentPlaneAffine, AffineMap.comp_apply]
   apply congrArg
@@ -4530,15 +4526,15 @@ theorem relativeOldTriangleParentPlaneAffine_eq
   calc
     (A.relativeOldTriangleSourceAffine C hC N extraLines t)
         ((A.tileFacesMeetingRelativeOldMesh
-          C hC N extraLines).triangleCoords t p.1) =
+          C hC N extraLines).triangleCoords t p.val) =
       (A.relativeOldTriangleSourceAffine C hC N extraLines t)
-        (A.relativeOldTrianglePoint C hC N extraLines t p).1 :=
+        (A.relativeOldTrianglePoint C hC N extraLines t p).val :=
       congrArg
         (A.relativeOldTriangleSourceAffine C hC N extraLines t)
         (A.relativeOldTrianglePoint_val_eq_triangleCoords
           C hC N extraLines t p).symm
     _ = (A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines
-        (A.relativeOldTrianglePoint C hC N extraLines t p)).1 :=
+        (A.relativeOldTrianglePoint C hC N extraLines t p)).val :=
       (A.relativeOldTriangleSourceAffine_eq C hC N extraLines t _
         (A.relativeOldTrianglePoint_supported
           C hC N extraLines t p)).symm
@@ -4555,14 +4551,14 @@ theorem relativeOldTriangleParentPlaneAffine_injOn
     Set.InjOn
       (A.relativeOldTriangleParentPlaneAffine C hC N extraLines t)
       ((A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1) := by
+        C hC N extraLines).triangleCarrier t.val) := by
   intro p hp q hq hpq
   let pp : {z : Plane //
       z ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1} := ⟨p, hp⟩
+        C hC N extraLines).triangleCarrier t.val} := ⟨p, hp⟩
   let qq : {z : Plane //
       z ∈ (A.tileFacesMeetingRelativeOldMesh
-        C hC N extraLines).triangleCarrier t.1} := ⟨q, hq⟩
+        C hC N extraLines).triangleCarrier t.val} := ⟨q, hq⟩
   have hchart :
       K.facePlaneHomeomorph
           (A.relativeOldTriangleParent C hC N extraLines t)
@@ -4589,7 +4585,7 @@ theorem relativeOldTriangleParentPlaneAffine_injOn
           (A.relativeOldTrianglePoint C hC N extraLines t pp) =
         A.tileFacesMeetingRelativeSourceEmbed C hC N extraLines
           (A.relativeOldTrianglePoint C hC N extraLines t qq) := by
-    exact congrArg (fun z => z.1)
+    exact congrArg (fun z => z.val)
       ((K.facePlaneHomeomorph
         (A.relativeOldTriangleParent C hC N extraLines t)).injective hchart)
   have hpoint :
@@ -4626,7 +4622,7 @@ theorem relativeOldTriangleParentPlaneAffine_injective
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   let p : Fin 3 → Plane := M.position ∘ M.orderedVertex t
   have hcarrier :
-      M.triangleCarrier t.1 = convexHull ℝ (Set.range p) := by
+      M.triangleCarrier t.val = convexHull ℝ (Set.range p) := by
     unfold TriangleMesh.triangleCarrier
     rw [Set.range_comp, M.range_orderedVertex t]
   apply affineMap_injective_of_injOn_convexHull p
@@ -4648,7 +4644,7 @@ theorem relativeOldTriangleParentPlaneAffine_surjective
   let M := A.tileFacesMeetingRelativeOldMesh C hC N extraLines
   let p : Fin 3 → Plane := M.position ∘ M.orderedVertex t
   have hcarrier :
-      M.triangleCarrier t.1 = convexHull ℝ (Set.range p) := by
+      M.triangleCarrier t.val = convexHull ℝ (Set.range p) := by
     unfold TriangleMesh.triangleCarrier
     rw [Set.range_comp, M.range_orderedVertex t]
   apply affineMap_surjective_of_injOn_convexHull p
@@ -4660,18 +4656,18 @@ theorem relativeOldTriangleParentPlaneAffine_surjective
 /-- A canonical original parent of one face at a fixed midpoint level. -/
 noncomputable def levelFaceParent
     (K : IntrinsicTwoComplex) {n : ℕ} (s : K.LevelFace n) : K.Face :=
-  ⟨Classical.choose ((K.safeSubdivision n).subordinate s.1 s.2),
+  ⟨Classical.choose ((K.safeSubdivision n).subordinate s.val s.property),
     (Classical.choose_spec
-      ((K.safeSubdivision n).subordinate s.1 s.2)).1⟩
+      ((K.safeSubdivision n).subordinate s.val s.property)).1⟩
 
 theorem levelFaceParent_contains
     (K : IntrinsicTwoComplex) {n : ℕ} (s : K.LevelFace n)
     (x : (K.safeSubdivision n).refined.realization)
-    (hx : x ∈ (K.safeSubdivision n).refined.faceCarrier s.1) :
+    (hx : x ∈ (K.safeSubdivision n).refined.faceCarrier s.val) :
     (K.safeSubdivision n).homeo x ∈
-      K.faceCarrier (levelFaceParent K s).1 :=
+      K.faceCarrier (levelFaceParent K s).val :=
   (Classical.choose_spec
-    ((K.safeSubdivision n).subordinate s.1 s.2)).2 x hx
+    ((K.safeSubdivision n).subordinate s.val s.property)).2 x hx
 
 /-- The canonical affine formula of the midpoint-subdivision homeomorphism on one level
 face. -/
@@ -4679,16 +4675,16 @@ noncomputable def levelFaceSourceAffine
     (K : IntrinsicTwoComplex) {n : ℕ} (s : K.LevelFace n) :
     ((K.safeSubdivision n).refined.Vertex → ℝ) →ᵃ[ℝ]
       (K.Vertex → ℝ) :=
-  Classical.choose ((K.safeSubdivision n).affineOnFace s.1 s.2)
+  Classical.choose ((K.safeSubdivision n).affineOnFace s.val s.property)
 
 theorem levelFaceSourceAffine_eq
     (K : IntrinsicTwoComplex) {n : ℕ} (s : K.LevelFace n)
     (x : (K.safeSubdivision n).refined.realization)
-    (hx : x ∈ (K.safeSubdivision n).refined.faceCarrier s.1) :
-    ((K.safeSubdivision n).homeo x).1 =
-      levelFaceSourceAffine K s x.1 :=
+    (hx : x ∈ (K.safeSubdivision n).refined.faceCarrier s.val) :
+    ((K.safeSubdivision n).homeo x).val =
+      levelFaceSourceAffine K s x.val :=
   Classical.choose_spec
-    ((K.safeSubdivision n).affineOnFace s.1 s.2) x hx
+    ((K.safeSubdivision n).affineOnFace s.val s.property) x hx
 
 /-- A level face, transported to the standard plane chart of its original parent, is affine
 in its own standard triangle coordinates. -/
@@ -4702,12 +4698,12 @@ noncomputable def levelFaceParentPlaneAffine
 theorem levelFaceParentPlaneAffine_eq
     (K : IntrinsicTwoComplex) {n : ℕ} (s : K.LevelFace n)
     (p : standardTrianglePlaneComplex.support) :
-    levelFaceParentPlaneAffine K s p.1 =
+    levelFaceParentPlaneAffine K s p.val =
       (K.facePlaneHomeomorph (levelFaceParent K s)
         ⟨(K.safeSubdivision n).homeo
             ((K.safeSubdivision n).refined.facePlaneHomeomorph s |>.symm p),
           levelFaceParent_contains K s _
-            (((K.safeSubdivision n).refined.facePlaneHomeomorph s).symm p).2⟩).1 := by
+            (((K.safeSubdivision n).refined.facePlaneHomeomorph s).symm p).property⟩).val := by
   let R := K.safeSubdivision n
   let x : R.refined.ClosedFace s :=
     (R.refined.facePlaneHomeomorph s).symm p
@@ -4716,12 +4712,12 @@ theorem levelFaceParentPlaneAffine_eq
   apply congrArg (K.facePlaneForwardAffine (levelFaceParent K s))
   calc
     levelFaceSourceAffine K s
-        (R.refined.facePlaneInverseAffine s p.1) =
-      levelFaceSourceAffine K s x.1.1 := by
+        (R.refined.facePlaneInverseAffine s p.val) =
+      levelFaceSourceAffine K s x.val.val := by
         apply congrArg (levelFaceSourceAffine K s)
         exact (R.refined.facePlaneHomeomorph_symm_val s p).symm
-    _ = (R.homeo x.1).1 :=
-      (levelFaceSourceAffine_eq K s x.1 x.2).symm
+    _ = (R.homeo x.val).val :=
+      (levelFaceSourceAffine_eq K s x.val x.property).symm
 
 /-- The parent-plane formula for a level face is injective on the standard closed triangle. -/
 theorem levelFaceParentPlaneAffine_injOn
@@ -4738,30 +4734,30 @@ theorem levelFaceParentPlaneAffine_injOn
     (R.refined.facePlaneHomeomorph s).symm qq
   have hchart :
       K.facePlaneHomeomorph (levelFaceParent K s)
-          ⟨R.homeo x.1, levelFaceParent_contains K s x.1 x.2⟩ =
+          ⟨R.homeo x.val, levelFaceParent_contains K s x.val x.property⟩ =
         K.facePlaneHomeomorph (levelFaceParent K s)
-          ⟨R.homeo y.1, levelFaceParent_contains K s y.1 y.2⟩ := by
+          ⟨R.homeo y.val, levelFaceParent_contains K s y.val y.property⟩ := by
     apply Subtype.ext
     rw [← levelFaceParentPlaneAffine_eq K s pp,
       ← levelFaceParentPlaneAffine_eq K s qq]
     exact hpq
-  have hhomeo : R.homeo x.1 = R.homeo y.1 := by
-    exact congrArg (fun z => z.1)
+  have hhomeo : R.homeo x.val = R.homeo y.val := by
+    exact congrArg (fun z => z.val)
       ((K.facePlaneHomeomorph (levelFaceParent K s)).injective hchart)
   have hxy : x = y := by
     apply Subtype.ext
     exact R.homeo.injective hhomeo
   calc
-    p = ((R.refined.facePlaneHomeomorph s) x).1 := by
-      change pp.1 = ((R.refined.facePlaneHomeomorph s)
-        ((R.refined.facePlaneHomeomorph s).symm pp)).1
+    p = ((R.refined.facePlaneHomeomorph s) x).val := by
+      change pp.val = ((R.refined.facePlaneHomeomorph s)
+        ((R.refined.facePlaneHomeomorph s).symm pp)).val
       exact congrArg Subtype.val
         ((R.refined.facePlaneHomeomorph s).apply_symm_apply pp).symm
-    _ = ((R.refined.facePlaneHomeomorph s) y).1 :=
-      congrArg (fun z => ((R.refined.facePlaneHomeomorph s) z).1) hxy
+    _ = ((R.refined.facePlaneHomeomorph s) y).val :=
+      congrArg (fun z => ((R.refined.facePlaneHomeomorph s) z).val) hxy
     _ = q := by
       change ((R.refined.facePlaneHomeomorph s)
-        ((R.refined.facePlaneHomeomorph s).symm qq)).1 = qq.1
+        ((R.refined.facePlaneHomeomorph s).symm qq)).val = qq.val
       exact congrArg Subtype.val
         ((R.refined.facePlaneHomeomorph s).apply_symm_apply qq)
 
@@ -4818,7 +4814,7 @@ theorem levelFaceParentCoord_nonneg
     (K : IntrinsicTwoComplex) {n : ℕ} (s : K.LevelFace n)
     (k : Fin 3) (p : standardTrianglePlaneComplex.support) :
     0 ≤ levelFaceParentCoord K s k
-      (levelFaceParentPlaneAffine K s p.1) := by
+      (levelFaceParentPlaneAffine K s p.val) := by
   let F := levelFaceParentPlaneAffine K s
   let b := affineBasisOfTriangle
     (F ∘ standardTriangleVertex)
@@ -4827,20 +4823,20 @@ theorem levelFaceParentCoord_nonneg
         rw [← standardTrianglePlaneComplex_support]
         exact levelFaceParentPlaneAffine_injOn K s))
   have hp :
-      F p.1 ∈ convexHull ℝ
+      F p.val ∈ convexHull ℝ
         (Set.range (F ∘ standardTriangleVertex)) := by
     rw [Set.range_comp, ← F.image_convexHull,
       ← standardTrianglePlaneComplex_support]
-    exact ⟨p.1, p.2, rfl⟩
+    exact ⟨p.val, p.property, rfl⟩
   have hb : (fun i => b i) = F ∘ standardTriangleVertex := by
     funext i
     rfl
-  have hp' : F p.1 ∈ convexHull ℝ (Set.range b) := by
+  have hp' : F p.val ∈ convexHull ℝ (Set.range b) := by
     rw [show Set.range b =
         Set.range (F ∘ standardTriangleVertex) by
       exact congrArg Set.range hb]
     exact hp
-  have hpk : 0 ≤ b.coord k (F p.1) := by
+  have hpk : 0 ≤ b.coord k (F p.val) := by
     rw [b.convexHull_eq_nonneg_coord] at hp'
     exact hp' k
   exact hpk
@@ -4850,33 +4846,33 @@ distinct original maximal face.  The relative interior is detected in the canoni
 plane chart. -/
 theorem face_eq_of_mem_faceCarriers_of_facePlane_mem_interior
     (K : IntrinsicTwoComplex) (t u : K.Face) (x : K.realization)
-    (hxt : x ∈ K.faceCarrier t.1) (hxu : x ∈ K.faceCarrier u.1)
+    (hxt : x ∈ K.faceCarrier t.val) (hxu : x ∈ K.faceCarrier u.val)
     (hxint :
-      (K.facePlaneHomeomorph t ⟨x, hxt⟩).1 ∈
+      (K.facePlaneHomeomorph t ⟨x, hxt⟩).val ∈
         interior standardTrianglePlaneComplex.support) :
     t = u := by
   apply Subtype.ext
   apply Finset.eq_of_subset_of_card_le
   · intro v hvt
     by_contra hvu
-    have hxzero : x.1 v = 0 := hxu v hvu
+    have hxzero : x.val v = 0 := hxu v hvu
     let p : standardTrianglePlaneComplex.support :=
       K.facePlaneHomeomorph t ⟨x, hxt⟩
     let i : Fin 3 := (K.faceVertexEquiv t).symm ⟨v, hvt⟩
     have hpint :
-        p.1 ∈ interior
+        p.val ∈ interior
           (standardTrianglePlaneComplex.toTriangleMesh.triangleCarrier
-            standardTriangleMeshFace.1) := by
+            standardTriangleMeshFace.val) := by
       rw [show
           standardTrianglePlaneComplex.toTriangleMesh.triangleCarrier
-              standardTriangleMeshFace.1 =
+              standardTriangleMeshFace.val =
             standardTrianglePlaneComplex.support by
         exact standardTriangle_cellCarrier_univ]
       exact hxint
     have hcoordpos :
         0 <
           standardTrianglePlaneComplex.faceCoords
-            standardTriangleMeshFace p.1 i := by
+            standardTriangleMeshFace p.val i := by
       rw [standardTrianglePlaneComplex.faceCoords_apply_of_mem
         standardTriangleMeshFace (Finset.mem_univ i)]
       rw [standardTrianglePlaneComplex.toTriangleMesh.interior_triangleCarrier
@@ -4885,25 +4881,25 @@ theorem face_eq_of_mem_faceCarriers_of_facePlane_mem_interior
         (standardTrianglePlaneComplex.toTriangleMesh.triangleEquiv
           standardTriangleMeshFace ⟨i, Finset.mem_univ i⟩)
     have hxcoord :
-        x.1 v =
+        x.val v =
           standardTrianglePlaneComplex.faceCoords
-            standardTriangleMeshFace p.1 i := by
+            standardTriangleMeshFace p.val i := by
       calc
-        x.1 v =
-            ((K.facePlaneHomeomorph t).symm p).1.1 v := by
+        x.val v =
+            ((K.facePlaneHomeomorph t).symm p).val.val v := by
               have h :=
                 (K.facePlaneHomeomorph t).symm_apply_apply ⟨x, hxt⟩
-              exact congrFun (congrArg (fun z => z.1.1) h.symm) v
-        _ = K.facePlaneInverseAffine t p.1 v :=
+              exact congrFun (congrArg (fun z => z.val.val) h.symm) v
+        _ = K.facePlaneInverseAffine t p.val v :=
           congrFun (K.facePlaneHomeomorph_symm_val t p) v
         _ =
             standardTrianglePlaneComplex.faceCoords
-              standardTriangleMeshFace p.1 i := by
+              standardTriangleMeshFace p.val i := by
           simp only [IntrinsicTwoComplex.facePlaneInverseAffine, AffineMap.comp_apply,
             K.faceCoordExtensionAffine_apply_of_mem _ _ hvt]
           rfl
     linarith
-  · rw [K.faces_card t.1 t.2, K.faces_card u.1 u.2]
+  · rw [K.faces_card t.val t.property, K.faces_card u.val u.property]
 
 /-- Pull every fixed-level face coordinate back through every relative source triangle whose
 chosen original parent agrees.  Cutting by these finitely many affine lines makes the next
@@ -5062,16 +5058,16 @@ theorem range_tileFacesMeetingSourceEmbed
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C) (N : TriangleMesh) :
     Set.range (A.tileFacesMeetingSourceEmbed C hC N) =
-      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.1 := by
+      ⋃ f : A.TileFacesMeeting C hC, Q.sourceFaceSet f.val := by
   rw [A.sourceTileFacesMeeting_eq_coordinatePreimage C hC]
   let M := SynchronizedTarget.oldMesh (A.tileFacePolygonMeeting C hC) N
   apply Set.Subset.antisymm
   · rintro x ⟨z, rfl⟩
     let q : Q.complex.support :=
       A.tileFacesMeetingOldCoordinateSupport C hC N z
-    refine ⟨(Q.sourceHomeomorph.symm q).2, ?_⟩
+    refine ⟨(Q.sourceHomeomorph.symm q).property, ?_⟩
     have hqClosed :
-        q.1.1 ∈ PolygonalFamily.closedRegion
+        q.val.val ∈ PolygonalFamily.closedRegion
           (A.tileFacePolygonMeeting C hC) := by
       change M.coordinateEmbed z ∈
         PolygonalFamily.closedRegion (A.tileFacePolygonMeeting C hC)
@@ -5080,14 +5076,14 @@ theorem range_tileFacesMeetingSourceEmbed
       exact Set.mem_range_self z
     have harg :
         (⟨A.tileFacesMeetingSourceEmbed C hC N z,
-            (Q.sourceHomeomorph.symm q).2⟩ : U) =
+            (Q.sourceHomeomorph.symm q).property⟩ : U) =
           Q.sourceHomeomorph.symm q :=
       Subtype.ext rfl
     rw [harg, Q.sourceHomeomorph.apply_symm_apply]
     exact hqClosed
   · rintro x ⟨hxU, hxClosed⟩
     let q : Q.complex.support := Q.sourceHomeomorph ⟨x, hxU⟩
-    have hqM : q.1.1 ∈ M.toPlaneComplex.support := by
+    have hqM : q.val.val ∈ M.toPlaneComplex.support := by
       rw [SynchronizedTarget.oldMesh_support
         (A.tileFacePolygonMeeting C hC) N]
       exact hxClosed
@@ -5096,7 +5092,7 @@ theorem range_tileFacesMeetingSourceEmbed
     refine ⟨z, ?_⟩
     change
       (Q.sourceHomeomorph.symm
-        (A.tileFacesMeetingOldCoordinateSupport C hC N z)).1 = x
+        (A.tileFacesMeetingOldCoordinateSupport C hC N z)).val = x
     have hsupportEq :
         A.tileFacesMeetingOldCoordinateSupport C hC N z = q := by
       apply Subtype.ext
@@ -5114,7 +5110,7 @@ theorem range_tileFacesMeetingSourceEmbed_eq_levelFaces
     Set.range (A.tileFacesMeetingSourceEmbed C hC N) =
       ⋃ u : {u : K.LevelFace (A.commonLevel (A.tilesMeeting C hC)) //
           u ∈ A.levelFaces (A.tilesMeeting C hC)},
-        K.levelFaceCarrier u.1 :=
+        K.levelFaceCarrier u.val :=
   (A.range_tileFacesMeetingSourceEmbed C hC N).trans
     (A.sourceTileFacesMeeting_eq_levelFaces C hC)
 
@@ -5128,18 +5124,18 @@ theorem tileFacePolygonMeeting_closedRegion_subset_modelRegion
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C)
     (g' : U → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     PolygonalFamily.closedRegion (A.tileFacePolygonMeeting C hC) ⊆
       c.kind.modelRegion := by
   intro x hx
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
-  have hxV : x ∈ V := Q.faceClosedRegion_subset f.1 hxf
+  have hxV : x ∈ V := Q.faceClosedRegion_subset f.val hxf
   let z : V := ⟨x, hxV⟩
-  have hzFace : z ∈ Q.complex.faceCarrier f.1 := by
-    rw [Q.faceCarrier_eq f.1]
+  have hzFace : z ∈ Q.complex.faceCarrier f.val := by
+    rw [Q.faceCarrier_eq f.val]
     exact hxf
   have hzSupport : z ∈ Q.complex.support :=
-    Set.mem_iUnion.mpr ⟨f.1, hzFace⟩
+    Set.mem_iUnion.mpr ⟨f.val, hzFace⟩
   exact Q.support_subset_modelRegion_of_coordinate c.kind g' hcoord hzSupport
 
 /-- A compactly selected whole-tile family admits a synchronized local weld with any prescribed
@@ -5152,7 +5148,7 @@ theorem exists_tileFacesMeeting_local_weld
     (A : PolygonalReplacementSourceAtlas K U V Q)
     (C : Set V) (hC : IsCompact C)
     (g' : U → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1)
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val)
     (N : TriangleMesh)
     (harr : N.toPlaneComplex.support ⊆
       (PolygonalFamily.arrangementMesh
@@ -5182,7 +5178,7 @@ def patchTileFacePolygon
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
     A.PatchTileFaces → PolygonalCircle :=
-  fun f ↦ Q.facePolygon f.1
+  fun f ↦ Q.facePolygon f.val
 
 /-- The retained finite PL certificate for one face of the tile-closed source family. -/
 noncomputable def patchTileFaceCertificate
@@ -5190,10 +5186,10 @@ noncomputable def patchTileFaceCertificate
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q)
     (f : A.PatchTileFaces) :
-    FinitePLHomeomorphBetween (Q.faceFillingMap f.1)
+    FinitePLHomeomorphBetween (Q.faceFillingMap f.val)
       LocallyFiniteTriangleComplex.standardFaceRegion
       (A.patchTileFacePolygon f).closedRegion :=
-  Classical.choice (Q.faceCertificate f.1)
+  Classical.choice (Q.faceCertificate f.val)
 
 /-- Pull the synchronized mesh of one selected polygon back to its standard source triangle.
 The target side is first commonly refined with the original Schoenflies certificate, so the
@@ -5215,22 +5211,22 @@ theorem sourcePatchTileFaces_eq_coordinatePreimage
     {K : IntrinsicTwoComplex} {U : Set K.realization} {k : ChartKind}
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q) :
-    (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.1) =
+    (⋃ f : A.PatchTileFaces, Q.sourceFaceSet f.val) =
       {x : K.realization | ∃ hx : x ∈ U,
-        (Q.sourceHomeomorph ⟨x, hx⟩).1.1 ∈
+        (Q.sourceHomeomorph ⟨x, hx⟩).val.val ∈
           PolygonalFamily.closedRegion A.patchTileFacePolygon} := by
   apply Set.Subset.antisymm
   · intro x hx
     obtain ⟨f, hxFace⟩ := Set.mem_iUnion.mp hx
     obtain ⟨hxU, hxQ⟩ := hxFace
     refine ⟨hxU, Set.mem_iUnion.mpr ⟨f, ?_⟩⟩
-    rw [Q.faceCarrier_eq f.1] at hxQ
+    rw [Q.faceCarrier_eq f.val] at hxQ
     simpa [patchTileFacePolygon] using hxQ
   · rintro x ⟨hxU, hxFamily⟩
     obtain ⟨f, hxPolygon⟩ := Set.mem_iUnion.mp hxFamily
     apply Set.mem_iUnion.mpr
     refine ⟨f, hxU, ?_⟩
-    rw [Q.faceCarrier_eq f.1]
+    rw [Q.faceCarrier_eq f.val]
     exact hxPolygon
 
 /-- Every polygon in the tile-closed family still lies in the chart model (including the
@@ -5240,17 +5236,17 @@ theorem patchTileFaceClosedRegion_subset_modelRegion
     {Q : PolygonalReplacementPresentation U k.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U k.perturbationRegion Q)
     (g' : U → k.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     PolygonalFamily.closedRegion A.patchTileFacePolygon ⊆ k.modelRegion := by
   intro x hx
   obtain ⟨f, hxf⟩ := Set.mem_iUnion.mp hx
-  have hxV : x ∈ k.perturbationRegion := Q.faceClosedRegion_subset f.1 hxf
+  have hxV : x ∈ k.perturbationRegion := Q.faceClosedRegion_subset f.val hxf
   let z : k.perturbationRegion := ⟨x, hxV⟩
-  have hzFace : z ∈ Q.complex.faceCarrier f.1 := by
-    rw [Q.faceCarrier_eq f.1]
+  have hzFace : z ∈ Q.complex.faceCarrier f.val := by
+    rw [Q.faceCarrier_eq f.val]
     exact hxf
   have hzSupport : z ∈ Q.complex.support :=
-    Set.mem_iUnion.mpr ⟨f.1, hzFace⟩
+    Set.mem_iUnion.mpr ⟨f.val, hzFace⟩
   exact Q.support_subset_modelRegion_of_coordinate k g' hcoord hzSupport
 
 /-- The corrected finite local weld: its old side is closed under whole adaptive source tiles,
@@ -5262,7 +5258,7 @@ theorem exists_patchTile_local_weld
     {Q : PolygonalReplacementPresentation U c.kind.perturbationRegion}
     (A : PolygonalReplacementSourceAtlas K U c.kind.perturbationRegion Q)
     (g' : U → c.kind.modelRegion)
-    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) :
+    (hcoord : ∀ y, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) :
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)
       (F₁ F₂ : Finset (Finset V))
       (e₁ : GeometricRealization V F₁ → S)
@@ -5293,7 +5289,7 @@ private noncomputable def straightenedChartOpenSourceHomeomorph
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   exact eU.trans (R.polygonalReplacementHomeomorph H)
 
 private noncomputable def straightenedChartOpenPresentation
@@ -5360,10 +5356,10 @@ private noncomputable def straightenedChartOpenSourceAtlas
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let sourceParent (a : T.toIntrinsic.AdaptiveFanFace U hU) : T.toIntrinsic.Face := by
     let Rt := T.toIntrinsic.safeSubdivision a.1.1
-    let h := Rt.subordinate a.1.2.1.1 a.1.2.1.2
+    let h := Rt.subordinate a.1.2.val.val a.1.2.val.property
     exact ⟨Classical.choose h, (Classical.choose_spec h).1⟩
   refine
     { Tile := T.toIntrinsic.AdaptiveFace U
@@ -5409,14 +5405,14 @@ private noncomputable def straightenedChartOpenSourceAtlas
     · intro x hx
       obtain ⟨a, hxa⟩ := Set.mem_iUnion.mp hx
       obtain ⟨hxU, hxaQ⟩ := hxa
-      have hxaR := (R.polygonalReplacementHomeomorph_mem_faceCarrier_iff H a.1
+      have hxaR := (R.polygonalReplacementHomeomorph_mem_faceCarrier_iff H a.val
         (eU ⟨x, hxU⟩)).1 hxaQ
       change ⟨x, hxU⟩ ∈ Set.range
-        (T.toIntrinsic.adaptiveGlobalFanFaceMap U hU a.1) at hxaR
-      rw [T.toIntrinsic.range_adaptiveGlobalFanFaceMap U hU a.1] at hxaR
-      have hxt := T.toIntrinsic.range_adaptiveFanFaceMap_subset_tile U hU a.1 hxaR
-      change x ∈ T.toIntrinsic.adaptiveFaceCarrier U a.1.1 at hxt
-      rw [(T.toIntrinsic.mem_adaptiveFanFacesOver_iff U hU t a.1).1 a.2] at hxt
+        (T.toIntrinsic.adaptiveGlobalFanFaceMap U hU a.val) at hxaR
+      rw [T.toIntrinsic.range_adaptiveGlobalFanFaceMap U hU a.val] at hxaR
+      have hxt := T.toIntrinsic.range_adaptiveFanFaceMap_subset_tile U hU a.val hxaR
+      change x ∈ T.toIntrinsic.adaptiveFaceCarrier U a.val.1 at hxt
+      rw [(T.toIntrinsic.mem_adaptiveFanFacesOver_iff U hU t a.val).1 a.property] at hxt
       exact hxt
   · intro a x hx
     change T.toIntrinsic.AdaptiveFanFace U hU at a
@@ -5430,7 +5426,7 @@ private noncomputable def straightenedChartOpenSourceAtlas
     change x ∈ T.toIntrinsic.adaptiveFaceCarrier U a.1 at hxt
     obtain ⟨z, hz, hzx⟩ := hxt
     let Rt := T.toIntrinsic.safeSubdivision a.1.1
-    let h := Rt.subordinate a.1.2.1.1 a.1.2.1.2
+    let h := Rt.subordinate a.1.2.val.val a.1.2.val.property
     have hzParent := (Classical.choose_spec h).2 z hz
     change x ∈ T.toIntrinsic.faceCarrier (Classical.choose h)
     rw [← hzx]
@@ -5452,14 +5448,14 @@ private noncomputable def straightenedChartOpenSourceAtlas
       exact R.polygonalReplacementInverse_faceToSupport H a x
     change (q.symm
         (LocallyFiniteTriangleComplex.PlaneGraphRealization.faceToSupport
-          (K := Q.complex) a x)).1.1 = b (Q.complex.facePlaneHomeomorph a x).1
+          (K := Q.complex) a x)).val.val = b (Q.complex.facePlaneHomeomorph a x).val
     rw [hsource]
     exact hb x
   · intro F
     apply Set.Subset.antisymm
     · intro x hx
       obtain ⟨t, hxt⟩ := Set.mem_iUnion.mp hx
-      rw [T.toIntrinsic.adaptiveFaceCarrier_eq_iUnion_commonLevel_descendants U F t.2] at hxt
+      rw [T.toIntrinsic.adaptiveFaceCarrier_eq_iUnion_commonLevel_descendants U F t.property] at hxt
       obtain ⟨u, hxt⟩ := Set.mem_iUnion.mp hxt
       obtain ⟨hut, hxu⟩ := Set.mem_iUnion.mp hxt
       let u' : {u : T.toIntrinsic.LevelFace
@@ -5470,11 +5466,11 @@ private noncomputable def straightenedChartOpenSourceAtlas
               (fun u ↦ ∃ t ∈ F,
                 T.toIntrinsic.levelFaceCarrier u ⊆
                   T.toIntrinsic.adaptiveFaceCarrier U t)} :=
-        ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨t.1, t.2, hut⟩⟩⟩
+        ⟨u, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨t.val, t.property, hut⟩⟩⟩
       exact Set.mem_iUnion.mpr ⟨u', hxu⟩
     · intro x hx
       obtain ⟨u, hxu⟩ := Set.mem_iUnion.mp hx
-      obtain ⟨-, t, htF, hut⟩ := Finset.mem_filter.mp u.2
+      obtain ⟨-, t, htF, hut⟩ := Finset.mem_filter.mp u.property
       let t' : {t : T.toIntrinsic.AdaptiveFace U // t ∈ F} := ⟨t, htF⟩
       exact Set.mem_iUnion.mpr ⟨t', hut hxu⟩
 
@@ -5486,7 +5482,7 @@ private theorem straightenedChartOpen_coordZero_iff_boundary
     (hsub : U ⊆ T.chartOverlap c)
     (V : Set Plane) (hV : IsOpen V)
     (f : U → Plane) (hf : Continuous f) (hmem : ∀ x, f x ∈ V)
-    (hfcoord : ∀ x, f x = T.chartOverlapMap c ⟨x.1, hsub x.2⟩)
+    (hfcoord : ∀ x, f x = T.chartOverlapMap c ⟨x.val, hsub x.property⟩)
     (mu : U → ℝ) (hmu : StronglyPositiveOn Set.univ mu)
     (G :
       (T.toIntrinsic.regionControlledAdaptiveComplex U hU V hV f hf hmem
@@ -5497,13 +5493,13 @@ private theorem straightenedChartOpen_coordZero_iff_boundary
     (hRsupport :
       (T.toIntrinsic.regionControlledAdaptiveComplex U hU V hV f hf hmem mu hmu).support =
         Set.univ)
-    (hGmap : ∀ p, G.map p = f p.1) :
+    (hGmap : ∀ p, G.map p = f p.val) :
     let q := straightenedChartOpenSourceHomeomorph
       (T.toIntrinsic.regionControlledAdaptiveComplex U hU V hV f hf hmem mu hmu)
       G H hRsupport
     ∀ (_hk : c.kind = ChartKind.halfDisk) (y : U),
-      (q y).1.1 0 = 0 ↔
-        T.embed y.1 ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S' := by
+      (q y).val.val 0 = 0 ↔
+        T.embed y.val ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S' := by
   classical
   let C₀ := T.toIntrinsic.controlledAdaptiveOpenCover U hU f hf
     (regionSafeControl V f mu)
@@ -5520,29 +5516,29 @@ private theorem straightenedChartOpen_coordZero_iff_boundary
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
-  let toOverlap : U → T.chartOverlap c := fun x ↦ ⟨x.1, hsub x.2⟩
+      continuous_invFun := continuous_subtypeVal }
+  let toOverlap : U → T.chartOverlap c := fun x ↦ ⟨x.val, hsub x.property⟩
   dsimp only
   intro hk y
   have hfHalf : Set.range G.map ⊆ HalfPlaneSet := by
     rintro z ⟨p, rfl⟩
     rw [hGmap]
-    have hpModel : f p.1 ∈ c.kind.modelRegion := by
-      rw [hfcoord p.1]
-      exact (T.chartOverlapModelMap c (toOverlap p.1)).2
+    have hpModel : f p.val ∈ c.kind.modelRegion := by
+      rw [hfcoord p.val]
+      exact (T.chartOverlapModelMap c (toOverlap p.val)).property
     rw [hk] at hpModel
     exact hpModel.2
   have hGface :
       LocallyFiniteTriangleComplex.PlaneGraphRealization.FacewiseCoordZeroExposed G := by
     intro a
     let Rt := T.toIntrinsic.safeSubdivision a.1.1
-    let hs := Rt.subordinate a.1.2.1.1 a.1.2.1.2
+    let hs := Rt.subordinate a.1.2.val.val a.1.2.val.property
     let t : T.toIntrinsic.Face := ⟨Classical.choose hs, (Classical.choose_spec hs).1⟩
-    obtain ⟨b, hbt, hbcard, hb⟩ := hboundary t.1 t.2
+    obtain ⟨b, hbt, hbcard, hb⟩ := hboundary t.val t.property
     let E := T.toIntrinsic.adaptiveFanFaceVertexEquiv U hU a
     let v₀ : {v // v ∈ T.toIntrinsic.adaptiveGlobalFanFaceVertices U hU a} :=
       E.symm (T.toIntrinsic.adaptiveFanCenterVertex U hU a)
-    have hv₀ : v₀.1.1 ∉ T.toIntrinsic.faceCarrier b := by
+    have hv₀ : v₀.val.val ∉ T.toIntrinsic.faceCarrier b := by
       change T.toIntrinsic.adaptiveFaceCenter U a.1 ∉ T.toIntrinsic.faceCarrier b
       apply T.toIntrinsic.adaptiveFaceCenter_not_mem_faceCarrier_of_subordinate hU a t
       · exact (Classical.choose_spec hs).2
@@ -5553,22 +5549,22 @@ private theorem straightenedChartOpen_coordZero_iff_boundary
     refine ⟨d, hda, hdcard, ?_⟩
     intro x
     let z : U := T.toIntrinsic.adaptiveGlobalFanFaceMap U hU a x
-    have hzt : z.1 ∈ T.toIntrinsic.faceCarrier t.1 :=
+    have hzt : z.val ∈ T.toIntrinsic.faceCarrier t.val :=
       (Classical.choose_spec hs).2
         (T.toIntrinsic.adaptiveFanSourcePoint U hU a
           (T.toIntrinsic.adaptiveFanRelabelSimplex U hU a x))
         (T.toIntrinsic.adaptiveFanSourcePoint_mem_carrier U hU a _)
     have hsurface :
-        T.embed z.1 ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S' ↔
-          z.1 ∈ T.toIntrinsic.faceCarrier b := hb z.1 hzt
+        T.embed z.val ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S' ↔
+          z.val ∈ T.toIntrinsic.faceCarrier b := hb z.val hzt
     have hchart :
-        T.embed z.1 ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S' ↔
+        T.embed z.val ∈ (modelWithCornersEuclideanHalfSpace 2).boundary S' ↔
           f z 0 = 0 := by
       have h := MoiseChart.BoundaryFaithful.mem_boundary_iff_isModelBoundary
-        c hc (T.embed z.1) (hsub z.2)
+        c hc (T.embed z.val) (hsub z.property)
       have hmodel : c.kind.IsModelBoundary
-          (c.chart ⟨T.embed z.1, hsub z.2⟩ : Plane) ↔ f z 0 = 0 := by
-        change c.kind.IsModelBoundary (T.chartOverlapMap c ⟨z.1, hsub z.2⟩) ↔
+          (c.chart ⟨T.embed z.val, hsub z.property⟩ : Plane) ↔ f z 0 = 0 := by
+        change c.kind.IsModelBoundary (T.chartOverlapMap c ⟨z.val, hsub z.property⟩) ↔
           f z 0 = 0
         rw [← hfcoord z]
         rw [hk]
@@ -5576,27 +5572,27 @@ private theorem straightenedChartOpen_coordZero_iff_boundary
       exact h.trans hmodel
     have hsource : G.map
           (LocallyFiniteTriangleComplex.PlaneGraphRealization.faceToSupport
-            (K := R) a x) 0 = 0 ↔ z.1 ∈ T.toIntrinsic.faceCarrier b := by
+            (K := R) a x) 0 = 0 ↔ z.val ∈ T.toIntrinsic.faceCarrier b := by
       rw [hGmap]
       exact hchart.symm.trans hsurface
     exact hsource.trans (hd x)
   have hzero := polygonalReplacementHomeomorph_coordZero_iff_of_facewiseCoordZeroExposed
     G H hfHalf hGface (eU y)
   rw [hGmap] at hzero
-  have heUy : (eU y).1 = y := rfl
+  have heUy : (eU y).val = y := rfl
   rw [heUy] at hzero
   have hqy : q y = R.polygonalReplacementHomeomorph H (eU y) := by
     apply congrArg (R.polygonalReplacementHomeomorph H)
     apply Subtype.ext
     rfl
-  have hzero' : (q y).1.1 0 = 0 ↔ f y 0 = 0 := by
+  have hzero' : (q y).val.val 0 = 0 ↔ f y 0 = 0 := by
     rw [hqy]
     exact hzero
   have hchart := MoiseChart.BoundaryFaithful.mem_boundary_iff_isModelBoundary
-    c hc (T.embed y.1) (hsub y.2)
+    c hc (T.embed y.val) (hsub y.property)
   have hmodel : c.kind.IsModelBoundary
-      (c.chart ⟨T.embed y.1, hsub y.2⟩ : Plane) ↔ f y 0 = 0 := by
-    change c.kind.IsModelBoundary (T.chartOverlapMap c ⟨y.1, hsub y.2⟩) ↔
+      (c.chart ⟨T.embed y.val, hsub y.property⟩ : Plane) ↔ f y 0 = 0 := by
+    change c.kind.IsModelBoundary (T.chartOverlapMap c ⟨y.val, hsub y.property⟩) ↔
       f y 0 = 0
     rw [← hfcoord y]
     rw [hk]
@@ -5617,20 +5613,20 @@ theorem exists_straightenedChartOpen
     (V : Set Plane) (hV : IsOpen V)
     (hVsub : V ⊆ c.kind.perturbationRegion)
     (hmem : ∀ x : U,
-      T.chartOverlapMap c ⟨x.1, hsub x.2⟩ ∈ V)
+      T.chartOverlapMap c ⟨x.val, hsub x.property⟩ ∈ V)
     (hfVclosed : _root_.Topology.IsClosedEmbedding
       (fun x : U ↦
-        (⟨T.chartOverlapMap c ⟨x.1, hsub x.2⟩, hmem x⟩ : V))) :
+        (⟨T.chartOverlapMap c ⟨x.val, hsub x.property⟩, hmem x⟩ : V))) :
     ∃ (Q : PolygonalReplacementPresentation U V)
       (_ : PolygonalReplacementSourceAtlas T.toIntrinsic U V Q)
       (g' : U → c.kind.modelRegion)
       (g : T.toIntrinsic.realization → S'),
-      (∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) ∧
+      (∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) ∧
       (∀ (_hk : c.kind = ChartKind.halfDisk) (y : U),
-        (Q.sourceHomeomorph y).1.1 0 = 0 ↔
-          T.embed y.1 ∈
+        (Q.sourceHomeomorph y).val.val 0 = 0 ↔
+          T.embed y.val ∈
             (modelWithCornersEuclideanHalfSpace 2).boundary S') ∧
-      (∀ y : U, g y.1 = (c.chart.symm (g' y)).1) ∧
+      (∀ y : U, g y.val = (c.chart.symm (g' y)).val) ∧
       (∀ x, x ∉ U → g x = T.embed x) ∧
       MatchesAtFrontier U g T.embed ∧
       ContinuousOn g U ∧
@@ -5639,7 +5635,7 @@ theorem exists_straightenedChartOpen
       _root_.Topology.IsEmbedding (frontierGlue U g T.embed) := by
   classical
   let : MetricSpace S' := TopologicalSpace.metrizableSpaceMetric S'
-  let toOverlap : U → T.chartOverlap c := fun x ↦ ⟨x.1, hsub x.2⟩
+  let toOverlap : U → T.chartOverlap c := fun x ↦ ⟨x.val, hsub x.property⟩
   have htoOverlapEmbedding : _root_.Topology.IsEmbedding toOverlap := by
     simpa [toOverlap] using _root_.Topology.IsEmbedding.inclusion hsub
   let f : U → Plane := fun x ↦ T.chartOverlapMap c (toOverlap x)
@@ -5667,10 +5663,10 @@ theorem exists_straightenedChartOpen
     rw [show Set.range toU = R.support by exact Subtype.range_val, hRsupport]
     exact isClosed_univ
   have hfVrestricted : _root_.Topology.IsClosedEmbedding
-      (fun p : R.support ↦ (⟨f p.1, hmem p.1⟩ : V)) := by
-    have heq : (fun p : R.support ↦ (⟨f p.1, hmem p.1⟩ : V)) =
+      (fun p : R.support ↦ (⟨f p.val, hmem p.val⟩ : V)) := by
+    have heq : (fun p : R.support ↦ (⟨f p.val, hmem p.val⟩ : V)) =
         (fun x : U ↦
-          (⟨T.chartOverlapMap c ⟨x.1, hsub x.2⟩, hmem x⟩ : V)) ∘ toU := by
+          (⟨T.chartOverlapMap c ⟨x.val, hsub x.property⟩, hmem x⟩ : V)) ∘ toU := by
       funext p
       apply Subtype.ext
       rfl
@@ -5678,11 +5674,11 @@ theorem exists_straightenedChartOpen
     exact hfVclosed.comp htoUclosed
   let G : R.PlaneGraphRealization :=
     LocallyFiniteTriangleComplex.PlaneGraphRealization.ofEmbeddingInOpenRegion
-      V hV (fun p ↦ f p.1)
+      V hV (fun p ↦ f p.val)
       ((T.isEmbedding_chartOverlapMap c).comp htoOverlapEmbedding |>.comp
         _root_.Topology.IsEmbedding.subtypeVal)
-      (fun p ↦ hmem p.1) hfVrestricted.isClosed_range
-  have hGmap : ∀ p, G.map p = f p.1 := fun _ ↦ rfl
+      (fun p ↦ hmem p.val) hfVrestricted.isClosed_range
+  have hGmap : ∀ p, G.map p = f p.val := fun _ ↦ rfl
   have hGregion : G.region = V := rfl
   obtain ⟨vc, hvc, ec, hec, H, hclose⟩ :=
     IntrinsicTwoComplex.RegionControlledAdaptiveComplex.exists_polygonalReplacement_of_comparison
@@ -5695,31 +5691,31 @@ theorem exists_straightenedChartOpen
       left_inv := fun x ↦ rfl
       right_inv := fun x ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let q := straightenedChartOpenSourceHomeomorph R G' H hRsupport
   let Q := straightenedChartOpenPresentation R G' H hRsupport
-  have hfcoord : ∀ x, f x = T.chartOverlapMap c ⟨x.1, hsub x.2⟩ := fun _ ↦ rfl
+  have hfcoord : ∀ x, f x = T.chartOverlapMap c ⟨x.val, hsub x.property⟩ := fun _ ↦ rfl
   have hqzero :
       ∀ (_hk : c.kind = ChartKind.halfDisk) (y : U),
-        (q y).1.1 0 = 0 ↔
-          T.embed y.1 ∈
+        (q y).val.val 0 = 0 ↔
+          T.embed y.val ∈
             (modelWithCornersEuclideanHalfSpace 2).boundary S' := by
     exact straightenedChartOpen_coordZero_iff_boundary T c hc hboundary U hU hsub V hV
       f hf hmem hfcoord mu hmu G' H hRsupport hGmap
   let A : PolygonalReplacementSourceAtlas T.toIntrinsic U V Q :=
     straightenedChartOpenSourceAtlas T U hU V hV f hf hmem mu hmu G' H hRsupport
-  have hqmodel : ∀ y : U, (q y).1.1 ∈ c.kind.modelRegion := by
+  have hqmodel : ∀ y : U, (q y).val.val ∈ c.kind.modelRegion := by
     intro y
     cases hk : c.kind with
     | disk =>
-        have hyPerturb : (q y).1.1 ∈ c.kind.perturbationRegion :=
-          hVsub (q y).1.2
+        have hyPerturb : (q y).val.val ∈ c.kind.perturbationRegion :=
+          hVsub (q y).val.property
         simpa [ChartKind.modelRegion, ChartKind.perturbationRegion, hk] using
           hyPerturb
     | halfDisk =>
         have hfHalf : Set.range f ⊆ HalfPlaneSet := by
           rintro z ⟨x, rfl⟩
-          have hx := (T.chartOverlapModelMap c (toOverlap x)).2
+          have hx := (T.chartOverlapModelMap c (toOverlap x)).property
           change f x ∈ c.kind.modelRegion at hx
           rw [hk] at hx
           simpa [ChartKind.modelRegion, HalfPlaneSet] using hx.2
@@ -5731,40 +5727,40 @@ theorem exists_straightenedChartOpen
           · intro p
             rfl
           · exact hfHalf
-        have hhalf : (q y).1.1 ∈ HalfPlaneSet := by
+        have hhalf : (q y).val.val ∈ HalfPlaneSet := by
           exact LocallyFiniteTriangleComplex.polygonalReplacementHomeomorph_mem_halfPlane
             G' H hgraph (eU y)
         exact ⟨by
-            have hyPerturb : (q y).1.1 ∈ c.kind.perturbationRegion :=
-              hVsub (q y).1.2
+            have hyPerturb : (q y).val.val ∈ c.kind.perturbationRegion :=
+              hVsub (q y).val.property
             simpa [ChartKind.perturbationRegion, hk] using hyPerturb,
           by simpa [HalfPlaneSet] using hhalf⟩
-  let g' : U → c.kind.modelRegion := fun y ↦ ⟨(q y).1.1, hqmodel y⟩
+  let g' : U → c.kind.modelRegion := fun y ↦ ⟨(q y).val.val, hqmodel y⟩
   let g : T.toIntrinsic.realization → S' := fun x ↦
-    if hx : x ∈ U then (c.chart.symm (g' ⟨x, hx⟩)).1 else T.embed x
-  have hgval : ∀ y : U, g y.1 = (c.chart.symm (g' y)).1 := by
+    if hx : x ∈ U then (c.chart.symm (g' ⟨x, hx⟩)).val else T.embed x
+  have hgval : ∀ y : U, g y.val = (c.chart.symm (g' y)).val := by
     intro y
-    simp [g, y.2]
+    simp [g, y.property]
   have hgoutside : ∀ x, x ∉ U → g x = T.embed x := by
     intro x hx
     simp [g, hx]
   have hgclose : ∀ y : U,
       dist (g' y : Plane)
-        (T.chartOverlapMap c ⟨y.1, hsub y.2⟩) ≤ mu y := by
+        (T.chartOverlapMap c ⟨y.val, hsub y.property⟩) ≤ mu y := by
     intro y
-    change dist (q y).1.1 (f y) ≤ mu y
+    change dist (q y).val.val (f y) ≤ mu y
     have h := hclose (eU y)
-    change dist (q y).1.1 (G.map (eU y)) ≤ mu y at h
+    change dist (q y).val.val (G.map (eU y)) ≤ mu y at h
     rw [hGmap] at h
     exact h
   obtain ⟨hgmatch, hcross⟩ := hmatch g' g hgval hgclose
   have hgcont : ContinuousOn g U := by
     have hg'cont : Continuous g' := by
       apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp
-        (continuous_subtype_val.comp q.continuous))
-    have hcomp : Continuous (fun y : U ↦ (c.chart.symm (g' y)).1) :=
-      continuous_subtype_val.comp (c.chart.symm.continuous.comp hg'cont)
+      exact (continuous_subtypeVal.comp
+        (continuous_subtypeVal.comp q.continuous))
+    have hcomp : Continuous (fun y : U ↦ (c.chart.symm (g' y)).val) :=
+      continuous_subtypeVal.comp (c.chart.symm.continuous.comp hg'cont)
     rw [continuousOn_iff_continuous_domRestrict]
     exact hcomp.congr fun y ↦ (hgval y).symm
   have hginj : Set.InjOn g U := by
@@ -5807,17 +5803,17 @@ theorem exists_straightenedChartAway
       (g : T.toIntrinsic.realization → S'),
       V ⊆ c.kind.perturbationRegion ∧
       (∀ z : c.kind.modelRegion, (z : Plane) ∉ V →
-        (c.chart.symm z).1 ∈ A) ∧
-      (∀ y : T.chartOverlap c, T.embed y.1 ∈ A →
+        (c.chart.symm z).val ∈ A) ∧
+      (∀ y : T.chartOverlap c, T.embed y.val ∈ A →
         T.chartOverlapMap c y ∉ V) ∧
-      (∀ y : T.chartOverlap c, y.1 ∉ U → T.embed y.1 ∈ A) ∧
-      (∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) ∧
+      (∀ y : T.chartOverlap c, y.val ∉ U → T.embed y.val ∈ A) ∧
+      (∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) ∧
       (∀ (_hk : c.kind = ChartKind.halfDisk) (y : U),
-        (Q.sourceHomeomorph y).1.1 0 = 0 ↔
-          T.embed y.1 ∈
+        (Q.sourceHomeomorph y).val.val 0 = 0 ↔
+          T.embed y.val ∈
             (modelWithCornersEuclideanHalfSpace 2).boundary S') ∧
       U ⊆ T.chartOverlap c ∧
-      (∀ y : U, g y.1 = (c.chart.symm (g' y)).1) ∧
+      (∀ y : U, g y.val = (c.chart.symm (g' y)).val) ∧
       (∀ x, T.embed x ∈ A → g x = T.embed x) ∧
       MatchesAtFrontier U g T.embed ∧
       ContinuousOn g U ∧
@@ -5828,10 +5824,10 @@ theorem exists_straightenedChartAway
   let O : Set T.toIntrinsic.realization := T.chartOverlap c
   let F : O → c.kind.perturbationRegion :=
     T.chartOverlapPerturbationMap c
-  let B : Set O := {y | T.embed y.1 ∈ A}
+  let B : Set O := {y | T.embed y.val ∈ A}
   have hBclosed : IsClosed B := by
     exact hA.preimage
-      (T.isEmbedding.continuous.comp continuous_subtype_val)
+      (T.isEmbedding.continuous.comp continuous_subtypeVal)
   let K : Set c.kind.perturbationRegion := F '' B
   have hKclosed : IsClosed K := by
     exact (T.isClosedEmbedding_chartOverlapPerturbationMap c).isClosedMap B hBclosed
@@ -5841,9 +5837,9 @@ theorem exists_straightenedChartAway
       Kᶜ hKclosed.isOpen_compl
   have hVsub : V ⊆ c.kind.perturbationRegion := by
     rintro z ⟨w, -, rfl⟩
-    exact w.2
+    exact w.property
   have hVavoid : ∀ z : c.kind.modelRegion, (z : Plane) ∉ V →
-      (c.chart.symm z).1 ∈ A := by
+      (c.chart.symm z).val ∈ A := by
     intro z hzV
     let zPert : c.kind.perturbationRegion :=
       c.kind.modelToPerturbation z
@@ -5855,18 +5851,18 @@ theorem exists_straightenedChartAway
     have hmodel : T.chartOverlapModelMap c y = z := by
       apply c.kind.isClosedEmbedding_modelToPerturbation.injective
       exact hFy
-    have hsurface : T.embed y.1 = (c.chart.symm z).1 := by
+    have hsurface : T.embed y.val = (c.chart.symm z).val := by
       calc
-        T.embed y.1 =
-            (c.chart.symm (T.chartOverlapModelMap c y)).1 := by
+        T.embed y.val =
+            (c.chart.symm (T.chartOverlapModelMap c y)).val := by
           symm
           exact congrArg Subtype.val
             (c.chart.symm_apply_apply (T.chartOverlapToDomain c y))
-        _ = (c.chart.symm z).1 :=
-          congrArg (fun w : c.kind.modelRegion ↦ (c.chart.symm w).1) hmodel
+        _ = (c.chart.symm z).val :=
+          congrArg (fun w : c.kind.modelRegion ↦ (c.chart.symm w).val) hmodel
     rw [← hsurface]
     exact hyB
-  have hVprotected : ∀ y : T.chartOverlap c, T.embed y.1 ∈ A →
+  have hVprotected : ∀ y : T.chartOverlap c, T.embed y.val ∈ A →
       T.chartOverlapMap c y ∉ V := by
     intro y hyA hyV
     obtain ⟨z, hzNotK, hzval⟩ := hyV
@@ -5882,18 +5878,18 @@ theorem exists_straightenedChartAway
       Bᶜ hBclosed.isOpen_compl
   have hsub : U ⊆ T.chartOverlap c := by
     rintro x ⟨y, -, rfl⟩
-    exact y.2
-  have hUprotected : ∀ y : T.chartOverlap c, y.1 ∉ U →
-      T.embed y.1 ∈ A := by
+    exact y.property
+  have hUprotected : ∀ y : T.chartOverlap c, y.val ∉ U →
+      T.embed y.val ∈ A := by
     intro y hyU
     by_contra hyA
     apply hyU
     exact ⟨y, hyA, rfl⟩
   have hmem : ∀ x : U,
-      T.chartOverlapMap c ⟨x.1, hsub x.2⟩ ∈ V := by
+      T.chartOverlapMap c ⟨x.val, hsub x.property⟩ ∈ V := by
     intro x
-    rcases x.2 with ⟨y, hyB, hyx⟩
-    have hyval : y.1 = x.1 := hyx
+    rcases x.property with ⟨y, hyB, hyx⟩
+    have hyval : y.val = x.val := hyx
     have hnotK : F y ∈ Kᶜ := by
       intro hyK
       rcases hyK with ⟨b, hbB, hFb⟩
@@ -5903,13 +5899,13 @@ theorem exists_straightenedChartAway
       exact hyB (hyb ▸ hbB)
     refine ⟨F y, hnotK, ?_⟩
     change (F y : Plane) =
-      T.chartOverlapMap c ⟨x.1, hsub x.2⟩
+      T.chartOverlapMap c ⟨x.val, hsub x.property⟩
     change T.chartOverlapMap c y =
-      T.chartOverlapMap c ⟨x.1, hsub x.2⟩
+      T.chartOverlapMap c ⟨x.val, hsub x.property⟩
     congr 1
     exact Subtype.ext hyval
   let fV : U → V := fun x ↦
-    ⟨T.chartOverlapMap c ⟨x.1, hsub x.2⟩, hmem x⟩
+    ⟨T.chartOverlapMap c ⟨x.val, hsub x.property⟩, hmem x⟩
   have hfVembed : _root_.Topology.IsEmbedding fV := by
     apply (_root_.Topology.IsEmbedding.subtypeVal.of_comp_iff).mp
     have hinc : _root_.Topology.IsEmbedding
@@ -5918,28 +5914,28 @@ theorem exists_straightenedChartAway
     have hcomp := (T.isEmbedding_chartOverlapMap c).comp hinc
     simpa [fV, Function.comp_def] using hcomp
   let j : V → c.kind.perturbationRegion :=
-    fun z ↦ ⟨z.1, hVsub z.2⟩
+    fun z ↦ ⟨z.val, hVsub z.property⟩
   have hjcont : Continuous j :=
-    Continuous.subtype_mk continuous_subtype_val _
+    Continuous.subtype_mk continuous_subtypeVal _
   have hrange : Set.range fV = j ⁻¹' Set.range F := by
     ext z
     constructor
     · rintro ⟨x, rfl⟩
-      refine ⟨⟨x.1, hsub x.2⟩, ?_⟩
+      refine ⟨⟨x.val, hsub x.property⟩, ?_⟩
       apply Subtype.ext
       rfl
     · rintro ⟨y, hyF⟩
-      have hyPlane : (F y : Plane) = z.1 :=
+      have hyPlane : (F y : Plane) = z.val :=
         congrArg Subtype.val hyF
       have hyNotB : y ∈ Bᶜ := by
         intro hyB
         have hjK : j z ∈ K := ⟨y, hyB, hyF⟩
-        rcases z.2 with ⟨w, hwNotK, hwz⟩
+        rcases z.property with ⟨w, hwNotK, hwz⟩
         have hwEq : w = j z := by
           apply Subtype.ext
           exact hwz
         exact hwNotK (hwEq ▸ hjK)
-      let x : U := ⟨y.1, ⟨y, hyNotB, rfl⟩⟩
+      let x : U := ⟨y.val, ⟨y, hyNotB, rfl⟩⟩
       refine ⟨x, ?_⟩
       apply Subtype.ext
       exact hyPlane
@@ -5956,9 +5952,9 @@ theorem exists_straightenedChartAway
     intro x hxA
     apply hgoutside x
     rintro ⟨y, hyNotB, hyx⟩
-    have hyval : y.1 = x := hyx
+    have hyval : y.val = x := hyx
     apply hyNotB
-    change T.embed y.1 ∈ A
+    change T.embed y.val ∈ A
     rw [hyval]
     exact hxA
   exact ⟨U, hU, V, hV, Q, Qatlas, g', g, hVsub, hVavoid, hVprotected,
@@ -6018,21 +6014,21 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
   -- the pasted embedding
   have hmem₂ : ∀ x : GeometricRealization V (F₁ ∪ F₂),
       (x : V → ℝ) ∉ GeometricRealization V F₁ → (x : V → ℝ) ∈ GeometricRealization V F₂ :=
-    fun x hx => ((hunion x.1).mp x.2).resolve_left hx
+    fun x hx => ((hunion x.val).mp x.property).resolve_left hx
   set glue : GeometricRealization V (F₁ ∪ F₂) → S := fun x =>
-    if hx : (x : V → ℝ) ∈ GeometricRealization V F₁ then e₁ ⟨x.1, hx⟩
-    else e₂ ⟨x.1, hmem₂ x hx⟩ with hglue
+    if hx : (x : V → ℝ) ∈ GeometricRealization V F₁ then e₁ ⟨x.val, hx⟩
+    else e₂ ⟨x.val, hmem₂ x hx⟩ with hglue
   -- the glued value is independent of the side used
   have hglue_left : ∀ (x : GeometricRealization V (F₁ ∪ F₂))
-      (hx : (x : V → ℝ) ∈ GeometricRealization V F₁), glue x = e₁ ⟨x.1, hx⟩ := by
+      (hx : (x : V → ℝ) ∈ GeometricRealization V F₁), glue x = e₁ ⟨x.val, hx⟩ := by
     intro x hx
     simp only [hglue, hx, ↓reduceDIte]
   have hglue_right : ∀ (x : GeometricRealization V (F₁ ∪ F₂))
-      (hx : (x : V → ℝ) ∈ GeometricRealization V F₂), glue x = e₂ ⟨x.1, hx⟩ := by
+      (hx : (x : V → ℝ) ∈ GeometricRealization V F₂), glue x = e₂ ⟨x.val, hx⟩ := by
     intro x hx
     by_cases hx₁ : (x : V → ℝ) ∈ GeometricRealization V F₁
     · rw [hglue_left x hx₁]
-      exact hagree ⟨x.1, hx₁⟩ ⟨x.1, hx⟩ rfl
+      exact hagree ⟨x.val, hx₁⟩ ⟨x.val, hx⟩ rfl
     · simp only [hglue, hx₁, ↓reduceDIte]
   -- injectivity
   have hinj : Function.Injective glue := by
@@ -6043,9 +6039,9 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
     · rw [hglue_left x hx, hglue_left y hy] at hxy
       exact Subtype.mk_eq_mk.mp (he₁.injective hxy)
     · rw [hglue_left x hx, hglue_right y (hmem₂ y hy)] at hxy
-      exact hsep ⟨x.1, hx⟩ ⟨y.1, hmem₂ y hy⟩ hxy
+      exact hsep ⟨x.val, hx⟩ ⟨y.val, hmem₂ y hy⟩ hxy
     · rw [hglue_right x (hmem₂ x hx), hglue_left y hy] at hxy
-      exact (hsep ⟨y.1, hy⟩ ⟨x.1, hmem₂ x hx⟩ hxy.symm).symm
+      exact (hsep ⟨y.val, hy⟩ ⟨x.val, hmem₂ x hx⟩ hxy.symm).symm
     · rw [hglue_right x (hmem₂ x hx), hglue_right y (hmem₂ y hy)] at hxy
       exact Subtype.mk_eq_mk.mp (he₂.injective hxy)
   -- continuity via closed preimages: both restriction inclusions have compact images
@@ -6055,27 +6051,27 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
     -- describe the preimage as a union of two compact images
     have hdesc : glue ⁻¹' C =
         ((fun z : GeometricRealization V F₁ =>
-          (⟨z.1, (hunion z.1).mpr (Or.inl z.2)⟩ : GeometricRealization V (F₁ ∪ F₂))) ''
+          (⟨z.val, (hunion z.val).mpr (Or.inl z.property)⟩ : GeometricRealization V (F₁ ∪ F₂))) ''
             (e₁ ⁻¹' C)) ∪
         ((fun z : GeometricRealization V F₂ =>
-          (⟨z.1, (hunion z.1).mpr (Or.inr z.2)⟩ : GeometricRealization V (F₁ ∪ F₂))) ''
+          (⟨z.val, (hunion z.val).mpr (Or.inr z.property)⟩ : GeometricRealization V (F₁ ∪ F₂))) ''
             (e₂ ⁻¹' C)) := by
       ext x
       constructor
       · intro hx
         by_cases hx₁ : (x : V → ℝ) ∈ GeometricRealization V F₁
-        · refine Or.inl ⟨⟨x.1, hx₁⟩, ?_, Subtype.ext rfl⟩
+        · refine Or.inl ⟨⟨x.val, hx₁⟩, ?_, Subtype.ext rfl⟩
           rw [Set.mem_preimage, ← hglue_left x hx₁]
           exact hx
-        · refine Or.inr ⟨⟨x.1, hmem₂ x hx₁⟩, ?_, Subtype.ext rfl⟩
+        · refine Or.inr ⟨⟨x.val, hmem₂ x hx₁⟩, ?_, Subtype.ext rfl⟩
           rw [Set.mem_preimage, ← hglue_right x (hmem₂ x hx₁)]
           exact hx
       · rintro (⟨z, hz, rfl⟩ | ⟨z, hz, rfl⟩)
         · change glue _ ∈ C
-          rw [hglue_left _ z.2]
+          rw [hglue_left _ z.property]
           exact hz
         · change glue _ ∈ C
-          rw [hglue_right _ z.2]
+          rw [hglue_right _ z.property]
           exact hz
     rw [hdesc]
     have hcompact : ∀ (F : Finset (Finset V)) (e : GeometricRealization V F → S)
@@ -6087,9 +6083,9 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
       exact ((hC.preimage he.continuous).isCompact).image hιc
     refine IsClosed.union ?_ ?_
     · exact (hcompact F₁ e₁ he₁ _
-        (Continuous.subtype_mk continuous_subtype_val _)).isClosed
+        (Continuous.subtype_mk continuous_subtypeVal _)).isClosed
     · exact (hcompact F₂ e₂ he₂ _
-        (Continuous.subtype_mk continuous_subtype_val _)).isClosed
+        (Continuous.subtype_mk continuous_subtypeVal _)).isClosed
   -- assemble the glued partial triangulation
   refine ⟨{ Vertex := V, faces := F₁ ∪ F₂, faces_card := hcard, embed := glue,
             isEmbedding := ?_ }, Equiv.refl V, ?_, ?_, ?_, ?_⟩
@@ -6099,11 +6095,11 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
     apply Set.Subset.antisymm
     · rintro y ⟨x, rfl⟩
       by_cases hx : (x : V → ℝ) ∈ GeometricRealization V F₁
-      · exact Or.inl ⟨⟨x.1, hx⟩, (hglue_left x hx).symm⟩
-      · exact Or.inr ⟨⟨x.1, hmem₂ x hx⟩, (hglue_right x (hmem₂ x hx)).symm⟩
+      · exact Or.inl ⟨⟨x.val, hx⟩, (hglue_left x hx).symm⟩
+      · exact Or.inr ⟨⟨x.val, hmem₂ x hx⟩, (hglue_right x (hmem₂ x hx)).symm⟩
     · rintro y (⟨x, rfl⟩ | ⟨x, rfl⟩)
-      · exact ⟨⟨x.1, (hunion x.1).mpr (Or.inl x.2)⟩, hglue_left _ x.2⟩
-      · exact ⟨⟨x.1, (hunion x.1).mpr (Or.inr x.2)⟩, hglue_right _ x.2⟩
+      · exact ⟨⟨x.val, (hunion x.val).mpr (Or.inl x.property)⟩, hglue_left _ x.property⟩
+      · exact ⟨⟨x.val, (hunion x.val).mpr (Or.inr x.property)⟩, hglue_right _ x.property⟩
   · -- An embedded triangle family in a surface automatically has edge valence at most two.
     intro e he
     apply edge_valence_le_two_of_isEmbedding (F₁ ∪ F₂) hcard glue
@@ -6115,24 +6111,24 @@ theorem PartialTriangulation.exists_glued {S : Type*} [TopologicalSpace S] [T2Sp
     · obtain ⟨b, hbt, hbcard, hb⟩ := hboundary₁ t ht₁
       refine ⟨b, hbt, hbcard, ?_⟩
       intro x hxt
-      have hxt' : ∀ v ∉ t, x.1 v = 0 := hxt
+      have hxt' : ∀ v ∉ t, x.val v = 0 := hxt
       let x₁ : GeometricRealization V F₁ :=
-        ⟨x.1, x.2.1, t, ht₁, hxt'⟩
+        ⟨x.val, x.property.1, t, ht₁, hxt'⟩
       change glue x ∈
           (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-        ∀ v ∉ b, x.1 v = 0
-      rw [hglue_left x x₁.2]
+        ∀ v ∉ b, x.val v = 0
+      rw [hglue_left x x₁.property]
       exact hb x₁ hxt'
     · obtain ⟨b, hbt, hbcard, hb⟩ := hboundary₂ t ht₂
       refine ⟨b, hbt, hbcard, ?_⟩
       intro x hxt
-      have hxt' : ∀ v ∉ t, x.1 v = 0 := hxt
+      have hxt' : ∀ v ∉ t, x.val v = 0 := hxt
       let x₂ : GeometricRealization V F₂ :=
-        ⟨x.1, x.2.1, t, ht₂, hxt'⟩
+        ⟨x.val, x.property.1, t, ht₂, hxt'⟩
       change glue x ∈
           (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
-        ∀ v ∉ b, x.1 v = 0
-      rw [hglue_right x x₂.2]
+        ∀ v ∉ b, x.val v = 0
+      rw [hglue_right x x₂.property]
       exact hb x₂ hxt'
 
 /-- A glued partial triangulation is dual-connected once both source families are dual-connected
@@ -6284,7 +6280,7 @@ theorem moise_finite_chart_open_cover :
     (fun x : S => interior (c x).core) (fun _ => isOpen_interior) hcover
   obtain ⟨m, e⟩ := Finite.exists_equiv_fin t
   let e' := Classical.choice e
-  let charts : Fin m → MoiseChart S := fun i => c (e'.symm i).1
+  let charts : Fin m → MoiseChart S := fun i => c (e'.symm i).val
   have hopen : (⋃ i, interior (charts i).core) = (Set.univ : Set S) := by
     apply Set.eq_univ_of_univ_subset
     intro x _
@@ -6294,11 +6290,11 @@ theorem moise_finite_chart_open_cover :
       simpa [charts] using hxy⟩
   have hnonempty (i : Fin m) :
       (interior (charts i).core).Nonempty := by
-    refine ⟨(e'.symm i).1, ?_⟩
-    exact mem_interior_iff_mem_nhds.mpr (hcore (e'.symm i).1)
+    refine ⟨(e'.symm i).val, ?_⟩
+    exact mem_interior_iff_mem_nhds.mpr (hcore (e'.symm i).val)
   refine ⟨m, charts, hopen, ?_, ?_⟩
   · intro i
-    exact hfaithful (e'.symm i).1
+    exact hfaithful (e'.symm i).val
   · have hpreconnected :
         IsPreconnected (⋃ i, interior (charts i).core) := by
       rw [hopen]
@@ -6325,7 +6321,7 @@ theorem moise_finite_chart_cover :
     (fun x : S => interior (c x).core) (fun x => isOpen_interior) hcover
   obtain ⟨m, e⟩ := Finite.exists_equiv_fin t
   let e' := Classical.choice e
-  refine ⟨m, fun i => c (e'.symm i).1, ?_, fun i => hfaithful (e'.symm i).1⟩
+  refine ⟨m, fun i => c (e'.symm i).val, ?_, fun i => hfaithful (e'.symm i).val⟩
   apply Set.eq_univ_of_univ_subset
   intro x hx
   rcases Set.mem_iUnion₂.mp (ht (Set.mem_univ x)) with ⟨y, hyt, hxy⟩
@@ -6373,13 +6369,13 @@ def PartialTriangulation.BoundaryPreservingStraightening
       (g : T.toIntrinsic.realization → S),
       V ⊆ c.kind.perturbationRegion ∧
       (∀ z : c.kind.modelRegion, (z : Plane) ∉ V →
-        (c.chart.symm z).1 ∈ A) ∧
-      (∀ y : T.chartOverlap c, T.embed y.1 ∈ A →
+        (c.chart.symm z).val ∈ A) ∧
+      (∀ y : T.chartOverlap c, T.embed y.val ∈ A →
         T.chartOverlapMap c y ∉ V) ∧
-      (∀ y : T.chartOverlap c, y.1 ∉ U → T.embed y.1 ∈ A) ∧
-      (∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).1.1) ∧
+      (∀ y : T.chartOverlap c, y.val ∉ U → T.embed y.val ∈ A) ∧
+      (∀ y : U, (g' y : Plane) = (Q.sourceHomeomorph y).val.val) ∧
       U ⊆ T.chartOverlap c ∧
-      (∀ y : U, g y.1 = (c.chart.symm (g' y)).1) ∧
+      (∀ y : U, g y.val = (c.chart.symm (g' y)).val) ∧
       (∀ x, T.embed x ∈ A → g x = T.embed x) ∧
       MatchesAtFrontier U g T.embed ∧
       ContinuousOn g U ∧
@@ -6412,8 +6408,8 @@ theorem PartialTriangulation.exists_boundaryPreservingStraightening
     by_cases hk : c.kind = ChartKind.disk
     · constructor
       · exact fun hy ↦ False.elim
-          ((hc.1 hk (c.chart.symm (g' yU)).1
-            (c.chart.symm (g' yU)).2) hy)
+          ((hc.1 hk (c.chart.symm (g' yU)).val
+            (c.chart.symm (g' yU)).property) hy)
       · exact fun hy ↦ False.elim
           ((hc.1 hk (T.embed y) (hUsub hyU)) hy)
     · have hkHalf : c.kind = ChartKind.halfDisk := by
@@ -6421,22 +6417,22 @@ theorem PartialTriangulation.exists_boundaryPreservingStraightening
         · exact (hk hkind).elim
         · rfl
       have hnew :
-          (c.chart.symm (g' yU)).1 ∈
+          (c.chart.symm (g' yU)).val ∈
               (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
             (g' yU : Plane) 0 = 0 := by
         have h :=
-          hc.2 hkHalf (c.chart.symm (g' yU)).1
-            (c.chart.symm (g' yU)).2
+          hc.2 hkHalf (c.chart.symm (g' yU)).val
+            (c.chart.symm (g' yU)).property
         have happly := c.chart.apply_symm_apply (g' yU)
         have hplane :=
           congrArg (fun z : c.kind.modelRegion ↦ (z : Plane)) happly
         rw [hplane] at h
         exact h
       calc
-        (c.chart.symm (g' yU)).1 ∈
+        (c.chart.symm (g' yU)).val ∈
               (modelWithCornersEuclideanHalfSpace 2).boundary S ↔
             (g' yU : Plane) 0 = 0 := hnew
-        _ ↔ (Q.sourceHomeomorph yU).1.1 0 = 0 := by
+        _ ↔ (Q.sourceHomeomorph yU).val.val 0 = 0 := by
           rw [hgcoord yU]
         _ ↔ T.embed y ∈
               (modelWithCornersEuclideanHalfSpace 2).boundary S :=
@@ -6461,8 +6457,8 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
       (g' : T.chartOverlap c → c.kind.modelRegion)
       (g : T.toIntrinsic.realization → S),
       (∀ y : T.chartOverlap c,
-        (g' y : Plane) = (Q.sourceHomeomorph y).1.1) ∧
-      (∀ y : T.chartOverlap c, g y.1 = (c.chart.symm (g' y)).1) ∧
+        (g' y : Plane) = (Q.sourceHomeomorph y).val.val) ∧
+      (∀ y : T.chartOverlap c, g y.val = (c.chart.symm (g' y)).val) ∧
       MatchesAtFrontier (T.chartOverlap c) g T.embed ∧
       ContinuousOn g (T.chartOverlap c) ∧
       Set.InjOn g (T.chartOverlap c) ∧
@@ -6480,7 +6476,7 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
   have hmem : ∀ x : U, f x ∈ V := by
     intro x
     exact c.kind.modelRegion_subset_perturbationRegion
-      (T.chartOverlapModelMap c x).2
+      (T.chartOverlapModelMap c x).property
   obtain ⟨mu, hmu, hmatch⟩ := T.exists_chartMatchingControl c
   let C₀ := T.toIntrinsic.controlledAdaptiveOpenCover U hU f hf
     (regionSafeControl V f mu)
@@ -6500,7 +6496,7 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
     refine ⟨_root_.Topology.IsEmbedding.subtypeVal, ?_⟩
     rw [show Set.range toU = R.support by exact Subtype.range_val, hRsupport]
     exact isClosed_univ
-  let fV : R.support → V := fun p ↦ ⟨f p.1, hmem p.1⟩
+  let fV : R.support → V := fun p ↦ ⟨f p.val, hmem p.val⟩
   have hfVclosed : _root_.Topology.IsClosedEmbedding fV := by
     have heq : fV =
         (c.kind.modelToPerturbation ∘ T.chartOverlapModelMap c) ∘ toU := by
@@ -6511,11 +6507,11 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
     exact (T.isClosedEmbedding_chartOverlapPerturbationMap c).comp htoUclosed
   let G : R.PlaneGraphRealization :=
     LocallyFiniteTriangleComplex.PlaneGraphRealization.ofEmbeddingInOpenRegion
-      V hV (fun p ↦ f p.1)
+      V hV (fun p ↦ f p.val)
       ((T.isEmbedding_chartOverlapMap c).comp
         _root_.Topology.IsEmbedding.subtypeVal)
-      (fun p ↦ hmem p.1) hfVclosed.isClosed_range
-  have hGmap : ∀ p, G.map p = f p.1 := fun _ ↦ rfl
+      (fun p ↦ hmem p.val) hfVclosed.isClosed_range
+  have hGmap : ∀ p, G.map p = f p.val := fun _ ↦ rfl
   have hGregion : G.region = V := rfl
   obtain ⟨vc, hvc, ec, hec, H, hclose⟩ :=
     IntrinsicTwoComplex.RegionControlledAdaptiveComplex.exists_polygonalReplacement_of_comparison
@@ -6528,24 +6524,24 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ Subtype.ext rfl
       continuous_toFun := Continuous.subtype_mk continuous_id _
-      continuous_invFun := continuous_subtype_val }
+      continuous_invFun := continuous_subtypeVal }
   let q := straightenedChartOpenSourceHomeomorph R G' H hRsupport
   let Q : PolygonalReplacementPresentation U V :=
     straightenedChartOpenPresentation R G' H hRsupport
   let A : PolygonalReplacementSourceAtlas T.toIntrinsic U V Q :=
     straightenedChartOpenSourceAtlas T U hU V hV f hf hmem mu hmu G' H hRsupport
-  have hqmodel : ∀ y : U, (q y).1.1 ∈ c.kind.modelRegion := by
+  have hqmodel : ∀ y : U, (q y).val.val ∈ c.kind.modelRegion := by
     intro y
     cases hk : c.kind with
     | disk =>
-        have hyPerturb : (q y).1.1 ∈ c.kind.perturbationRegion :=
-          (q y).1.2
+        have hyPerturb : (q y).val.val ∈ c.kind.perturbationRegion :=
+          (q y).val.property
         simpa [ChartKind.modelRegion, ChartKind.perturbationRegion, hk] using
           hyPerturb
     | halfDisk =>
         have hfHalf : Set.range f ⊆ HalfPlaneSet := by
           rintro z ⟨x, rfl⟩
-          have hx := (T.chartOverlapModelMap c x).2
+          have hx := (T.chartOverlapModelMap c x).property
           change f x ∈ c.kind.modelRegion at hx
           rw [hk] at hx
           simpa [ChartKind.modelRegion, HalfPlaneSet] using hx.2
@@ -6557,24 +6553,24 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
           · intro p
             rfl
           · exact hfHalf
-        have hhalf : (q y).1.1 ∈ HalfPlaneSet := by
+        have hhalf : (q y).val.val ∈ HalfPlaneSet := by
           exact LocallyFiniteTriangleComplex.polygonalReplacementHomeomorph_mem_halfPlane
             G' H hgraph (eU y)
         exact ⟨by
-            exact (q y).1.2,
+            exact (q y).val.property,
           by simpa [HalfPlaneSet] using hhalf⟩
-  let g' : U → c.kind.modelRegion := fun y ↦ ⟨(q y).1.1, hqmodel y⟩
+  let g' : U → c.kind.modelRegion := fun y ↦ ⟨(q y).val.val, hqmodel y⟩
   let g : T.toIntrinsic.realization → S := fun x ↦
-    if hx : x ∈ U then (c.chart.symm (g' ⟨x, hx⟩)).1 else T.embed x
-  have hgval : ∀ y : U, g y.1 = (c.chart.symm (g' y)).1 := by
+    if hx : x ∈ U then (c.chart.symm (g' ⟨x, hx⟩)).val else T.embed x
+  have hgval : ∀ y : U, g y.val = (c.chart.symm (g' y)).val := by
     intro y
-    simp [g, y.2]
+    simp [g, y.property]
   have hgclose : ∀ y : U,
       dist (g' y : Plane) (T.chartOverlapMap c y) ≤ mu y := by
     intro y
-    change dist (q y).1.1 (f y) ≤ mu y
+    change dist (q y).val.val (f y) ≤ mu y
     have h := hclose (eU y)
-    change dist (q y).1.1 (G.map (eU y)) ≤ mu y at h
+    change dist (q y).val.val (G.map (eU y)) ≤ mu y at h
     rw [hGmap] at h
     exact h
   have hgmatch : MatchesAtFrontier U g T.embed := by
@@ -6582,10 +6578,10 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
   have hgcont : ContinuousOn g U := by
     have hg'cont : Continuous g' := by
       apply Continuous.subtype_mk
-      exact (continuous_subtype_val.comp
-        (continuous_subtype_val.comp q.continuous))
-    have hcomp : Continuous (fun y : U ↦ (c.chart.symm (g' y)).1) :=
-      continuous_subtype_val.comp (c.chart.symm.continuous.comp hg'cont)
+      exact (continuous_subtypeVal.comp
+        (continuous_subtypeVal.comp q.continuous))
+    have hcomp : Continuous (fun y : U ↦ (c.chart.symm (g' y)).val) :=
+      continuous_subtypeVal.comp (c.chart.symm.continuous.comp hg'cont)
     rw [continuousOn_iff_continuous_domRestrict]
     exact hcomp.congr fun y ↦ (hgval y).symm
   have hginj : Set.InjOn g U := by
@@ -6606,7 +6602,7 @@ theorem PartialTriangulation.exists_straightenedChartOverlap
     apply T.disjoint_image_chartOverlap_embed_compl c
     intro x hx
     rw [hgval ⟨x, hx⟩]
-    exact (c.chart.symm (g' ⟨x, hx⟩)).2
+    exact (c.chart.symm (g' ⟨x, hx⟩)).property
   have hembed : _root_.Topology.IsEmbedding (frontierGlue U g T.embed) :=
     isEmbedding_frontierGlue_of_matches hU hgcont T.isEmbedding.continuous
       hgmatch hginj T.isEmbedding.injective hcross

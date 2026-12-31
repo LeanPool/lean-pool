@@ -360,15 +360,15 @@ theorem superposedCompetitorDivergence_decomp_clauses_badFamily (hd : 2 ≤ d) {
   ⟨fun T =>
       (superposedCompetitorDivergence_eq_cellDivergence (I := badFamily M m hn omega)
         hd hmono (fun _ hQ => hQ.1) hwin
-        q T.2).1,
+        q T.property).1,
     fun T =>
       (superposedCompetitorDivergence_eq_cellDivergence (I := badFamily M m hn omega)
         hd hmono (fun _ hQ => hQ.1) hwin
-        q T.2).2.1,
+        q T.property).2.1,
     fun T =>
       (superposedCompetitorDivergence_eq_cellDivergence (I := badFamily M m hn omega)
         hd hmono (fun _ hQ => hQ.1) hwin
-        q T.2).2.2⟩
+        q T.property).2.2⟩
 
 /-! ## The collar layer envelope of `∇·D̂_q` -/
 

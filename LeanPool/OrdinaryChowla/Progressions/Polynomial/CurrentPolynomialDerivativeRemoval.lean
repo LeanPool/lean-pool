@@ -196,7 +196,7 @@ theorem polynomial_grade_eq_of_sub_mem_next (j : ℕ)
   intro α
   rw [coefficients_map, coefficients_map]
   have h := F.realGradeProjection_eq_zero_of_mem_next_layer b w hlayers j _ (hXY α)
-  simp only [map_sub, Finsupp.sub_apply] at h
+  simp only [map_sub, sub_apply] at h
   exact sub_eq_zero.mp h
 
 include hlayers in

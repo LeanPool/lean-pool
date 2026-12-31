@@ -396,6 +396,7 @@ theorem intermediateFrobeniusTwistOverFixedField_apply
   let T := ExactConstantExtension C N S
   let : Field T := exactConstantExtensionField C N S hExact
   let : Algebra L T := exactConstantExtensionBaseAlgebra C L N S
+  let : SMul L T := Algebra.toSMul
   change (exactConstantExtensionFrobeniusTwist
     C L N S g).toEquiv x = _
   rfl
@@ -430,7 +431,7 @@ theorem intermediateFrobeniusTwistOverFixedField_zpowers_eq_top
   apply (Subgroup.eq_top_iff' _).mpr
   intro tau
   let h : H := e.symm tau
-  obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.2
+  obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.property
   apply Subgroup.mem_zpowers_iff.mpr
   refine ⟨k, ?_⟩
   calc
@@ -580,16 +581,16 @@ theorem intermediateFrobeniusTwistField_finitePlace_ramificationIdx_eq_one
       let H := exactConstantExtensionFrobeniusTwistSubgroup C L N S g
       let e := IntermediateField.subgroupEquivAlgEquiv H
       let h : H := e.symm tau
-      have he_apply (z : H) (x : T) : e z x = z.1 x := by
-        change z.1.toEquiv x = z.1 x
+      have he_apply (z : H) (x : T) : e z x = z.val x := by
+        change z.val.toEquiv x = z.val x
         rfl
-      have htau_apply (x : T) : tau x = h.1 x := by
+      have htau_apply (x : T) : tau x = h.val x := by
         calc
           tau x = e h x := by
             exact congrArg (fun z : T ≃ₐ[F] T => z x)
               (e.apply_symm_apply tau).symm
-          _ = h.1 x := he_apply h x
-      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.2
+          _ = h.val x := he_apply h x
+      obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h.property
       let frob := FiniteField.frobeniusAlgEquivOfAlgebraic C S
       have hfrob_apply (s : S) : (frob ^ k) s = s := by
         let a : A := algebraMap S A s
@@ -600,10 +601,10 @@ theorem intermediateFrobeniusTwistField_finitePlace_ramificationIdx_eq_one
               change algebraMap A T ((galRestrict AF F T A tau) a) =
                 tau (algebraMap A T a)
               exact algebraMap_galRestrict_apply AF tau a
-            _ = h.1 (a : T) := htau_apply (a : T)
-            _ = h.1 (Algebra.TensorProduct.includeLeft
+            _ = h.val (a : T) := htau_apply (a : T)
+            _ = h.val (Algebra.TensorProduct.includeLeft
                 (R := C) (S := C) (A := S) (B := N) s) := by
-              exact congrArg h.1
+              exact congrArg h.val
                 (exactConstantExtensionFiniteIntegralClosure_algebraMap_val
                   C N S hExact s)
             _ = (sigma ^ k) (Algebra.TensorProduct.includeLeft
@@ -648,9 +649,9 @@ theorem intermediateFrobeniusTwistField_finitePlace_ramificationIdx_eq_one
           orderOf_exactConstantExtensionFrobeniusTwist
             C L N S hExact g hdiv]
         exact hkdiv
-      have hambient : (h.1 : T ≃ₐ[L] T) = 1 := by
+      have hambient : (h.val : T ≃ₐ[L] T) = 1 := by
         calc
-          (h.1 : T ≃ₐ[L] T) = sigma ^ k := hk.symm
+          (h.val : T ≃ₐ[L] T) = sigma ^ k := hk.symm
           _ = 1 := hsigma
       have hh : h = 1 := Subtype.ext hambient
       exact (e.apply_symm_apply tau).symm.trans
@@ -980,7 +981,7 @@ theorem
             Set (S ≃ₐ[C] S)),
         Nat.card (MulAction.fixedBy
           (FinitePlaceUnderFiber C L (ExactConstantExtension C N S) P)
-          g.1)) =
+          g.val)) =
         Nat.card (N ≃ₐ[L] N) := by
   let T := ExactConstantExtension C N S
   let : Field T := exactConstantExtensionField C N S hExact
@@ -1023,7 +1024,7 @@ theorem intermediate_exactConstantExtensionFrobeniusFiberEquiv_apply_val
     letI : Algebra L (ExactConstantExtension C N S) :=
       exactConstantExtensionBaseAlgebra C L N S
     ((exactConstantExtensionFrobeniusFiberEquiv
-        C L N S hExact) g).1 =
+        C L N S hExact) g).val =
       exactConstantExtensionFrobeniusTwist C L N S g := by
   let : Field (ExactConstantExtension C N S) :=
     exactConstantExtensionField C N S hExact
@@ -1054,8 +1055,8 @@ abbrev IntermediateFrobeniusTwistFinitePlaceFiberFixedBy
     finiteDimensional_exactConstantExtension_over_intermediateBase
       C S N L hExact
   letI : IsGalois L T := exactConstantExtension_isGalois C L N S hExact
-  @MulAction.fixedBy (T ≃ₐ[L] T) (FinitePlaceUnderFiber C L T P.1) _
-    (finitePlaceUnderFiberGalAction C L T P.1)
+  @MulAction.fixedBy (T ≃ₐ[L] T) (FinitePlaceUnderFiber C L T P.val) _
+    (finitePlaceUnderFiberGalAction C L T P.val)
     (exactConstantExtensionFrobeniusTwist C L N S g)
 
 omit [DecidableEq S] [DecidableEq (RatFunc S)] in
@@ -1089,18 +1090,18 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_intermediateFrobeniusTwist_eq_car
   let : IsGalois L T := exactConstantExtension_isGalois C L N S hExact
   let : Fintype (T ≃ₐ[L] T) := Fintype.ofFinite _
   let := finiteIntegralClosureGalAction C L T
-  let := finitePlaceUnderFiberGalAction C L T P.1
+  let := finitePlaceUnderFiberGalAction C L T P.val
   let pi := exactConstantExtensionConstantQuotient C L N S hExact
   let : DecidableEq (S ≃ₐ[C] S) := Classical.decEq _
   let : Fintype (S ≃ₐ[C] S) := Fintype.ofFinite _
   let : Fintype
       (pi ⁻¹' ({FiniteField.frobeniusAlgEquivOfAlgebraic C S} :
         Set (S ≃ₐ[C] S))) := Fintype.ofFinite _
-  obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective C L T P.1
+  obtain ⟨Q, hQ⟩ := finitePlaceUnder_surjective C L T P.val
   have hBase : finiteExtensionPlaceDegree C L
       (.inl (finitePlaceUnder C L T Q)) = 1 := by
     rw [hQ]
-    exact P.2
+    exact P.property
   have hlocal :=
     exactConstantExtensionFinitePlace_frobeniusFiber_fixedPoint_sum_of_under_intermediate_rational
       C S N hExact L hDegreeDiv Q hBase
@@ -1112,7 +1113,7 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_intermediateFrobeniusTwist_eq_car
           C S N hExact L g P)) =
         ∑ g : N ≃ₐ[L] N,
           Nat.card (MulAction.fixedBy
-            (FinitePlaceUnderFiber C L T P.1) (e g).1) := by
+            (FinitePlaceUnderFiber C L T P.val) (e g).val) := by
       apply Finset.sum_congr rfl
       intro g _
       rw [intermediate_exactConstantExtensionFrobeniusFiberEquiv_apply_val]
@@ -1120,9 +1121,9 @@ theorem sum_card_finitePlaceUnderFiber_fixedBy_intermediateFrobeniusTwist_eq_car
           ({FiniteField.frobeniusAlgEquivOfAlgebraic C S} :
             Set (S ≃ₐ[C] S)),
           Nat.card (MulAction.fixedBy
-            (FinitePlaceUnderFiber C L T P.1) x.1) :=
+            (FinitePlaceUnderFiber C L T P.val) x.val) :=
       e.sum_comp (fun x ↦ Nat.card (MulAction.fixedBy
-        (FinitePlaceUnderFiber C L T P.1) x.1))
+        (FinitePlaceUnderFiber C L T P.val) x.val))
     _ = Nat.card (N ≃ₐ[L] N) := hlocal
 
 /-- Rational finite places of an intermediate-base twist field are exactly
@@ -1249,14 +1250,14 @@ noncomputable def
       {Q : FiniteExtensionFinitePlace C T //
         finiteExtensionPlaceDegree C T (.inl Q) = Module.finrank C S ∧
           finitePlaceGalSmul C L T sigmaL Q = Q} :=
-    { toFun := fun Q ↦ ⟨Q.1, Q.2.1.trans hfinrank,
+    { toFun := fun Q ↦ ⟨Q.val, Q.property.1.trans hfinrank,
         (finitePlaceGalSmul_eq_of_apply_eq C F L T sigmaF sigmaL
           (fun x ↦ intermediateFrobeniusTwistOverFixedField_apply
-            C S N hExact L g x) Q.1).symm.trans Q.2.2⟩
-      invFun := fun Q ↦ ⟨Q.1, Q.2.1.trans hfinrank.symm,
+            C S N hExact L g x) Q.val).symm.trans Q.property.2⟩
+      invFun := fun Q ↦ ⟨Q.val, Q.property.1.trans hfinrank.symm,
         (finitePlaceGalSmul_eq_of_apply_eq C F L T sigmaF sigmaL
           (fun x ↦ intermediateFrobeniusTwistOverFixedField_apply
-            C S N hExact L g x) Q.1).trans Q.2.2⟩
+            C S N hExact L g x) Q.val).trans Q.property.2⟩
       left_inv := fun Q ↦ Subtype.ext rfl
       right_inv := fun Q ↦ Subtype.ext rfl }
   exact eFixed.trans eCompare
@@ -1391,33 +1392,33 @@ noncomputable def
     IntermediateFrobeniusTwistFinitePlaceFiberFixedBy
       C S N hExact L g P
   let toAmbient : SigmaFixed → AmbientFixed := fun x ↦ by
-    let Q := x.2.1.1
+    let Q := x.2.val.val
     have hBase : finiteExtensionPlaceDegree C L
         (.inl (finitePlaceUnder C L T Q)) = 1 := by
-      rw [x.2.1.2]
-      exact x.1.2
+      rw [x.2.val.property]
+      exact x.1.property
     refine ⟨Q,
       exactConstantExtensionFinitePlace_degree_eq_finrank_of_under_intermediate_rational
         C S N hExact L hDegreeDiv Q hBase, ?_⟩
-    exact congrArg Subtype.val x.2.2
+    exact congrArg Subtype.val x.2.property
   have hInjective : Function.Injective toAmbient := by
     rintro ⟨P, x⟩ ⟨R, y⟩ hxy
-    have hQ : x.1.1 = y.1.1 := congrArg Subtype.val hxy
-    have hBase : P.1 = R.1 := by
+    have hQ : x.val.val = y.val.val := congrArg Subtype.val hxy
+    have hBase : P.val = R.val := by
       calc
-        P.1 = finitePlaceUnder C L T x.1.1 := x.1.2.symm
-        _ = finitePlaceUnder C L T y.1.1 := congrArg _ hQ
-        _ = R.1 := y.1.2
+        P.val = finitePlaceUnder C L T x.val.val := x.val.property.symm
+        _ = finitePlaceUnder C L T y.val.val := congrArg _ hQ
+        _ = R.val := y.val.property
     have hP : P = R := Subtype.ext hBase
     subst R
     exact Sigma.ext rfl (heq_of_eq (Subtype.ext (Subtype.ext hQ)))
   have hSurjective : Function.Surjective toAmbient := by
     intro z
-    let Q := z.1
+    let Q := z.val
     have hfixedF : finitePlaceGalSmul C F T sigmaF Q = Q :=
       (finitePlaceGalSmul_eq_of_apply_eq C F L T sigmaF sigmaL
         (fun x ↦ intermediateFrobeniusTwistOverFixedField_apply
-          C S N hExact L g x) Q).trans z.2.2
+          C S N hExact L g x) Q).trans z.property.2
     have hFdegree : finiteExtensionPlaceDegree C F
         (.inl (finitePlaceUnder C F T Q)) = 1 :=
       finitePlaceUnder_degree_eq_one_of_generator_fixed C F T sigmaF
@@ -1425,26 +1426,26 @@ noncomputable def
           C S N hExact L g) Q hfixedF
         (intermediateFrobeniusTwistField_finitePlace_ramificationIdx_eq_one
           C S N hExact L g hdiv Q)
-        (z.2.1.trans hfinrank.symm)
+        (z.property.1.trans hfinrank.symm)
     let R₀ : FiniteExtensionRationalFinitePlace C F :=
       ⟨finitePlaceUnder C F T Q, hFdegree⟩
     let P : FiniteExtensionRationalFinitePlace C L :=
       rationalFinitePlaceUnder C L F R₀
-    have hFiber : finitePlaceUnder C L T Q = P.1 := by
+    have hFiber : finitePlaceUnder C L T Q = P.val := by
       calc
         finitePlaceUnder C L T Q =
             finitePlaceUnder C L F (finitePlaceUnder C F T Q) :=
           (finitePlaceUnder_intermediateFrobeniusTwist_under
             C S N hExact L g Q).symm
-        _ = P.1 := rfl
-    let xFiber : FinitePlaceUnderFiber C L T P.1 := ⟨Q, hFiber⟩
+        _ = P.val := rfl
+    let xFiber : FinitePlaceUnderFiber C L T P.val := ⟨Q, hFiber⟩
     let xFixed : IntermediateFrobeniusTwistFinitePlaceFiberFixedBy
         C S N hExact L g P := ⟨xFiber, by
       apply Subtype.ext
-      exact z.2.2⟩
+      exact z.property.2⟩
     refine ⟨⟨P, xFixed⟩, ?_⟩
     apply Subtype.ext
-    change Q = z.1
+    change Q = z.val
     rfl
   let eSigma : SigmaFixed ≃ AmbientFixed :=
     Equiv.ofBijective toAmbient ⟨hInjective, hSurjective⟩
@@ -1698,54 +1699,54 @@ noncomputable def
   have hsigma : sigmaₗ.restrictScalars (RatFunc C) = sigmaᵣ :=
     exactConstantExtensionFrobeniusTwist_restrictScalars
       C S N L g
-  have hto (x : Fₗ) : (x.1 : T) ∈ Fᵣ := by
-    change x.1 ∈ IntermediateField.fixedField (Subgroup.zpowers sigmaᵣ)
+  have hto (x : Fₗ) : (x.val : T) ∈ Fᵣ := by
+    change x.val ∈ IntermediateField.fixedField (Subgroup.zpowers sigmaᵣ)
     rw [IntermediateField.mem_fixedField_iff]
     intro tau htau
     obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp htau
-    have hxmem : x.1 ∈
-        IntermediateField.fixedField (Subgroup.zpowers sigmaₗ) := x.2
+    have hxmem : x.val ∈
+        IntermediateField.fixedField (Subgroup.zpowers sigmaₗ) := x.property
     rw [IntermediateField.mem_fixedField_iff] at hxmem
     have hx := hxmem (sigmaₗ ^ k)
       (Subgroup.mem_zpowers_iff.mpr ⟨k, rfl⟩)
     calc
-      tau x.1 = (sigmaᵣ ^ k) x.1 := congrArg (fun a ↦ a x.1) hk.symm
-      _ = ((sigmaₗ.restrictScalars (RatFunc C)) ^ k) x.1 := by rw [hsigma]
-      _ = ((sigmaₗ ^ k).restrictScalars (RatFunc C)) x.1 := by
-        exact congrArg (fun a ↦ a x.1)
+      tau x.val = (sigmaᵣ ^ k) x.val := congrArg (fun a ↦ a x.val) hk.symm
+      _ = ((sigmaₗ.restrictScalars (RatFunc C)) ^ k) x.val := by rw [hsigma]
+      _ = ((sigmaₗ ^ k).restrictScalars (RatFunc C)) x.val := by
+        exact congrArg (fun a ↦ a x.val)
           (map_zpow (AlgEquiv.restrictScalarsHom (RatFunc C)) sigmaₗ k).symm
-      _ = (sigmaₗ ^ k) x.1 := rfl
-      _ = x.1 := hx
-  have hfrom (x : Fᵣ) : (x.1 : T) ∈ Fₗ := by
-    change x.1 ∈ IntermediateField.fixedField (Subgroup.zpowers sigmaₗ)
+      _ = (sigmaₗ ^ k) x.val := rfl
+      _ = x.val := hx
+  have hfrom (x : Fᵣ) : (x.val : T) ∈ Fₗ := by
+    change x.val ∈ IntermediateField.fixedField (Subgroup.zpowers sigmaₗ)
     rw [IntermediateField.mem_fixedField_iff]
     intro tau htau
     obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp htau
-    have hxmem : x.1 ∈
-        IntermediateField.fixedField (Subgroup.zpowers sigmaᵣ) := x.2
+    have hxmem : x.val ∈
+        IntermediateField.fixedField (Subgroup.zpowers sigmaᵣ) := x.property
     rw [IntermediateField.mem_fixedField_iff] at hxmem
     have hx := hxmem (sigmaᵣ ^ k)
       (Subgroup.mem_zpowers_iff.mpr ⟨k, rfl⟩)
     calc
-      tau x.1 = (sigmaₗ ^ k) x.1 := congrArg (fun a ↦ a x.1) hk.symm
-      _ = ((sigmaₗ ^ k).restrictScalars (RatFunc C)) x.1 := rfl
-      _ = ((sigmaₗ.restrictScalars (RatFunc C)) ^ k) x.1 := by
-        exact congrArg (fun a ↦ a x.1)
+      tau x.val = (sigmaₗ ^ k) x.val := congrArg (fun a ↦ a x.val) hk.symm
+      _ = ((sigmaₗ ^ k).restrictScalars (RatFunc C)) x.val := rfl
+      _ = ((sigmaₗ.restrictScalars (RatFunc C)) ^ k) x.val := by
+        exact congrArg (fun a ↦ a x.val)
           (map_zpow (AlgEquiv.restrictScalarsHom (RatFunc C)) sigmaₗ k)
-      _ = (sigmaᵣ ^ k) x.1 := by rw [hsigma]
-      _ = x.1 := hx
-  exact
-    { toFun := fun x ↦ ⟨x.1, hto x⟩
-      invFun := fun x ↦ ⟨x.1, hfrom x⟩
+      _ = (sigmaᵣ ^ k) x.val := by rw [hsigma]
+      _ = x.val := hx
+  exact AlgEquiv.ofCommutes
+    { toFun := fun x ↦ ⟨x.val, hto x⟩
+      invFun := fun x ↦ ⟨x.val, hfrom x⟩
       left_inv := fun x ↦ Subtype.ext rfl
       right_inv := fun x ↦ Subtype.ext rfl
       map_mul' := fun _ _ ↦ Subtype.ext rfl
-      map_add' := fun _ _ ↦ Subtype.ext rfl
-      commutes' := fun r ↦ by
+      map_add' := fun _ _ ↦ Subtype.ext rfl }
+    fun r ↦ by
         apply Subtype.ext
         change algebraMap L T (algebraMap (RatFunc C) L r) =
           algebraMap (RatFunc C) T r
-        exact (IsScalarTower.algebraMap_apply (RatFunc C) L T r).symm }
+        exact (IsScalarTower.algebraMap_apply (RatFunc C) L T r).symm
 
 end IntermediateBase
 

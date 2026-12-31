@@ -212,7 +212,7 @@ lemma bernsteinNumber_antitone (S : X →L[𝕜] Y) (n : ℕ) :
     rank_span_range_fin hg_li
   have hM'_le : M' ≤ M := by
     rw [hM'_def]
-    exact Submodule.span_le.mpr <| by rintro _ ⟨i, rfl⟩; exact (f i).2
+    exact Submodule.span_le.mpr <| by rintro _ ⟨i, rfl⟩; exact (f i).property
   calc gainOnSubspace S M
       ≤ gainOnSubspace S M' :=
         gainOnSubspace_anti hM'_le (rank_eq_succ_implies_ne_bot hM'_rank)
@@ -604,7 +604,7 @@ theorem bernsteinNumber_le_of_injective_strict {s : Family 𝕜}
       · have hx' : (x : X) ≠ 0 := fun h => hx (Subtype.ext h)
         have hpos : 0 < ‖(x : X)‖ := norm_pos_iff.mpr hx'
         have hle : c ≤ ‖S (x : X)‖ / ‖(x : X)‖ :=
-          gainOnSubspace_le_div x.2 hx'
+          gainOnSubspace_le_div x.property hx'
         have hmul : c * ‖(x : X)‖ ≤ ‖S (x : X)‖ := (le_div_iff₀ hpos).mp hle
         simpa using hmul
     -- Core bound and the (S3) step back to `S`.

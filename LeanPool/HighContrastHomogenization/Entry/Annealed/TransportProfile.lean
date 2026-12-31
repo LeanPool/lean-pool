@@ -221,9 +221,9 @@ theorem exists_transport_whitney_rows (d : ℕ) (hd : 2 ≤ d)
       (t - p.1).toNat).1 p.2 (by simpa only [hgap] using! hcenter p hp)
     simpa only [hgap] using hh
   have htotal : (∑' r : {r : ℤ // r ≤ cap p.1},
-      ∑ _z ∈ (hfin p r.1 r.2).toFinset, v p r.1) = 1 := (hrows p).1
+      ∑ _z ∈ (hfin p r.val r.property).toFinset, v p r.val) = 1 := (hrows p).1
   have hs : Summable (fun r : {r : ℤ // r ≤ cap p.1} =>
-      ∑ _z ∈ (hfin p r.1 r.2).toFinset, v p r.1) := by
+      ∑ _z ∈ (hfin p r.val r.property).toFinset, v p r.val) := by
     by_contra hn
     rw [tsum_eq_zero_of_not_summable hn] at htotal; norm_num at htotal
   refine ⟨?_, ?_, ?_, ?_⟩

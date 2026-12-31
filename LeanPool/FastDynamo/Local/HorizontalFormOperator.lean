@@ -77,20 +77,20 @@ def horizontalFormOperator (N : ℝ) (w : WholePlaneC3LInf) :
 coordinate. -/
 @[simp] theorem horizontalFormOperator_embedding_apply (N : ℝ) (w : WholePlaneC3LInf)
     (u : HorizontalFormDomain N w) :
-    (horizontalFormOperator N w).embedding u = wholePlaneH1Embedding C2 u.1.1 :=
+    (horizontalFormOperator N w).embedding u = wholePlaneH1Embedding C2 u.val.1 :=
   rfl
 
 /-- The action of `A_w` is the negative of the stored pivot vector. -/
 @[simp] theorem horizontalFormOperator_op_apply (N : ℝ) (w : WholePlaneC3LInf)
     (u : HorizontalFormDomain N w) :
-    (horizontalFormOperator N w).op u = -u.1.2 :=
+    (horizontalFormOperator N w).op u = -u.val.2 :=
   rfl
 
 /-- The weak identity stored by every element of the graph domain. -/
 theorem horizontalFormDomain_relation (N : ℝ) (w : WholePlaneC3LInf)
     (u : HorizontalFormDomain N w) (phi : WholePlaneC2H1) :
-    horizontalWeakForm N w u.1.1 phi =
-      inner ℂ (wholePlaneH1Embedding C2 phi) u.1.2 :=
+    horizontalWeakForm N w u.val.1 phi =
+      inner ℂ (wholePlaneH1Embedding C2 phi) u.val.2 :=
   associatedFormProdDomain_relation_apply (wholePlaneH1Embedding C2)
     (horizontalWeakForm N w) u phi
 
@@ -100,7 +100,7 @@ theorem horizontalFormDomain_relation (N : ℝ) (w : WholePlaneC3LInf)
 theorem horizontalFormOperator_exists_iff (N : ℝ) (w : WholePlaneC3LInf)
     (b : WholePlaneC2H1) (f : WholePlaneC2L2) :
     (∃ u : HorizontalFormDomain N w,
-        u.1.1 = b ∧ (horizontalFormOperator N w).op u = f) ↔
+        u.val.1 = b ∧ (horizontalFormOperator N w).op u = f) ↔
       ∀ phi : WholePlaneC2H1,
         horizontalWeakForm N w b phi =
           -inner ℂ (wholePlaneH1Embedding C2 phi) f := by
@@ -108,8 +108,8 @@ theorem horizontalFormOperator_exists_iff (N : ℝ) (w : WholePlaneC3LInf)
   · rintro ⟨u, rfl, hf⟩
     intro phi
     have hrel := horizontalFormDomain_relation N w u phi
-    have hsnd : u.1.2 = -f := by
-      have : -u.1.2 = f := hf
+    have hsnd : u.val.2 = -f := by
+      have : -u.val.2 = f := hf
       linear_combination (norm := module) -this
     rw [hrel, hsnd, inner_neg_right]
   · intro h
@@ -125,8 +125,8 @@ the weak identity. -/
 theorem horizontalFormOperator_isEigenpair_iff (N : ℝ) (w : WholePlaneC3LInf)
     (lambda : ℂ) (u : HorizontalFormDomain N w) :
     (horizontalFormOperator N w).IsEigenpair lambda u ↔
-      wholePlaneH1Embedding C2 u.1.1 ≠ 0 ∧
-        -u.1.2 = lambda • wholePlaneH1Embedding C2 u.1.1 :=
+      wholePlaneH1Embedding C2 u.val.1 ≠ 0 ∧
+        -u.val.2 = lambda • wholePlaneH1Embedding C2 u.val.1 :=
   Iff.rfl
 
 /-! ## The shifted form operator `𝔸_w(z) = F_z + K_w` -/

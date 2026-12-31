@@ -171,7 +171,7 @@ theorem centered_adjointComp_bounds {C : NNReal}
         (C : ℝ) *
           ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ ∧
       ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-                ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ ^
+                ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ ^
             2 =
           ⟪adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u,
             (u : Lp ℝ 2 (ν : Measure V))⟫ ∧
@@ -181,7 +181,7 @@ theorem centered_adjointComp_bounds {C : NNReal}
               ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ ^
                 2 ∧
           ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-                ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ ≤
+                ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ ≤
             Real.sqrt C *
               ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ := by
   have hd :
@@ -215,7 +215,7 @@ theorem centered_adjointComp_bounds {C : NNReal}
   refine ⟨hu₁, hu₂, hu₃, ?_⟩
   have hsq :
     ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-            ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ ^
+            ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ ^
         2 ≤
       (C : ℝ) *
         ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ ^ 2 := by
@@ -228,7 +228,7 @@ theorem centered_adjointComp_bounds {C : NNReal}
   have hnorm₁ :
     0 ≤
       ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ :=
+          ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ :=
     norm_nonneg _
   have hnorm₂ :
     0 ≤ ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ :=
@@ -238,7 +238,7 @@ theorem centered_adjointComp_bounds {C : NNReal}
     Real.sqrt (C : ℝ) *
         ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ <
       ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ :=
+          ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ :=
     lt_of_not_ge hnot
   have hprod :
     0 ≤
@@ -248,18 +248,18 @@ theorem centered_adjointComp_bounds {C : NNReal}
   have hsum :
     0 <
       ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-            ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ +
+            ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ +
         Real.sqrt (C : ℝ) *
           ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖ := by
     linarith
   have hfac :
     0 <
       (‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-              ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ -
+              ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ -
           Real.sqrt (C : ℝ) *
             ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖) *
         (‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-              ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩‖ +
+              ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩‖ +
           Real.sqrt (C : ℝ) *
             ‖adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) u‖) :=
     mul_pos (sub_pos.mpr hlt) hsum
@@ -334,11 +334,11 @@ theorem norm_centered_gradient_le {C : NNReal}
     (u : (adjointComp (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi)).domain)
     (hu : L2.mean ν (u : Lp ℝ 2 (ν : Measure V)) = 0) :
     ‖hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-            ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩ -
+            ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩ -
           Lp.const 2 (ν : Measure V)
             (∫ x,
               (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-                    ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩ :
+                    ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩ :
                   Lp V 2 (ν : Measure V))
                 x ∂(ν : Measure V))‖ ≤
       Real.sqrt C *
@@ -347,7 +347,7 @@ theorem norm_centered_gradient_le {C : NNReal}
     le_trans
       (norm_sub_const_integral_le
         (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi
-          ⟨(u : Lp ℝ 2 (ν : Measure V)), u.2.2⟩))
+          ⟨(u : Lp ℝ 2 (ν : Measure V)), u.property.2⟩))
       ?_
   exact (centered_adjointComp_bounds m hν hi hνU hU hC u hu).2.2.2
 
@@ -430,7 +430,7 @@ theorem existsUnique_centered_adjointComp_eq_components {C : NNReal}
     rw [(hu k).2] at hk
     calc
       ‖(u k : Lp ℝ 2 (ν : Measure V))‖ ^ 2 ≤ ((C : ℝ) * ‖(innerSL ℝ (b k)).compLp g‖) ^ 2 :=
-        (sq_le_sq₀ (norm_nonneg _) (mul_nonneg C.2 (norm_nonneg _))).2 hk
+        (sq_le_sq₀ (norm_nonneg _) (mul_nonneg C.coe_nonneg (norm_nonneg _))).2 hk
       _ = (C : ℝ) ^ 2 * ‖(innerSL ℝ (b k)).compLp g‖ ^ 2 := mul_pow _ _ _
   refine ⟨u, ⟨fun k => (hu k).1, fun k => (hu k).2, ?_⟩, ?_⟩
   · calc

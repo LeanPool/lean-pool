@@ -58,8 +58,8 @@ theorem vorticityGlue_generic {D : Set (Vec3 × ℝ)} (hD : IsOpen D)
       ∫ y in D, f y * L ψ y = -∫ y in D, g y * ψ y := by
   intro ψ hψ hψc hψD
   choose N hNo hzN hNid using hloc
-  set U : D → Set (Vec3 × ℝ) := fun z => N z.1 z.2 ∩ D with hUdef
-  have hUo : ∀ i, IsOpen (U i) := fun i => (hNo i.1 i.2).inter hD
+  set U : D → Set (Vec3 × ℝ) := fun z => N z.val z.property ∩ D with hUdef
+  have hUo : ∀ i, IsOpen (U i) := fun i => (hNo i.val i.property).inter hD
   have hKU : tsupport ψ ⊆ ⋃ i, U i := fun z hz =>
     mem_iUnion.2 ⟨⟨z, hψD hz⟩, hzN z (hψD hz), hψD hz⟩
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate 𝓘(ℝ, Vec3 × ℝ)
@@ -107,7 +107,7 @@ theorem vorticityGlue_generic {D : Set (Vec3 × ℝ)} (hD : IsOpen D)
     rw [hy, Finset.mul_sum]
   rw [e1, e2, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact hNid i.1 i.2 (φ i) (hφs i) (hφc i) ((hφU i).trans inter_subset_left) (hφD i)
+  exact hNid i.val i.property (φ i) (hφs i) (hφc i) ((hφU i).trans inter_subset_left) (hφD i)
 
 /-- The spatial partial derivative of a finite sum of smooth functions. -/
 theorem vorticityGlue_spatialPartial_sum {ι : Type} (s : Finset ι) (φ : ι → Vec3 × ℝ → ℝ)

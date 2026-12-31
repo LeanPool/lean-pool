@@ -45,11 +45,11 @@ of the forcing bound. -/
 
 /-- The derivative constants `G_c(L)` of the restarted forcing. -/
 @[expose] noncomputable def persistGc (N : ℕ) (κ : Kappa) (L : ℕ) : ℝ :=
-  potGc N (phi43RegularityStructure κ) κ.1 L
+  potGc N (phi43RegularityStructure κ) κ.val L
 
 /-- The `𝒞^η` bound of the singular part `(K_N ∗ ζ)(s')` of the solution. -/
 @[expose] noncomputable def persistC8 (N : ℕ) (κ : Kappa) (B : ℝ) : ℝ :=
-  r4ModelConst (phi43RegularityStructure κ) κ.1 * persistBg B *
+  r4ModelConst (phi43RegularityStructure κ) κ.val * persistBg B *
     (potKernelConst (potTail N) + potK1Const N (homogeneity κ Symbol.noise)) + 2 * B
 
 theorem persistBg_nonneg {B : ℝ} (hB : 0 ≤ B) : 0 ≤ persistBg B :=
@@ -61,7 +61,7 @@ theorem persistGc_nonneg (N : ℕ) (κ : Kappa) (L : ℕ) : 0 ≤ persistGc N κ
 theorem persistC8_nonneg (N : ℕ) (κ : Kappa) {B : ℝ} (hB : 0 ≤ B) : 0 ≤ persistC8 N κ B := by
   unfold persistC8
   have h1 := r4ModelConst_nonneg (phi43RegularityStructure κ)
-    (γ := κ.1) (fun j _ => neg_four_lt_homogeneity κ j)
+    (γ := κ.val) (fun j _ => neg_four_lt_homogeneity κ j)
   have h2 : 0 ≤ potKernelConst (potTail N) :=
     (potKernelConst_pos (isUnitKernel_potTail N)).le
   have h3 := potK1Const_nonneg N (homogeneity κ Symbol.noise)
@@ -127,8 +127,8 @@ theorem derivHyp_zeta_restart_level {N : ℕ} {κ : Kappa} {noise : CanonicalNoi
     (fun j _ => neg_four_lt_homogeneity κ j) (o := Symbol.noise) hγ hξ
     hB' (fun x t ht y => regPi_translate_noise_eq_apply hZ s x ht y) hgS N L
 
-theorem homogeneity_noise_lt_kappa (κ : Kappa) : homogeneity κ Symbol.noise < κ.1 := by
-  have hk : 0 < κ.1 := κ.2.1
+theorem homogeneity_noise_lt_kappa (κ : Kappa) : homogeneity κ Symbol.noise < κ.val := by
+  have hk : 0 < κ.val := κ.property.1
   simp only [homogeneity]
   linarith
 
@@ -138,10 +138,10 @@ theorem canonical_hasQualitativeGrowthAt_level (N : ℕ) (κ : Kappa) (noise : C
     (hg : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
       ‖iteratedFDeriv ℝ k noise.zeta z‖ ≤ Cg * (1 + parabolicNorm z) ^ q)
     (C : RenormalisationConstants) (z : ParabolicSpace) :
-    (canonicalRenormalisedModel N κ noise Cg q hg C).HasQualitativeGrowthAt κ.1 z := by
+    (canonicalRenormalisedModel N κ noise Cg q hg C).HasQualitativeGrowthAt κ.val z := by
   obtain ⟨C', C'', r, t, ρP, ρG, G⟩ := phi43RenormalisedSourceSector_growth N κ noise Cg q hg C
   obtain ⟨c, β, p, h⟩ := G.hasQualitativeGrowthAt z
-  have hk : 0 < κ.1 := κ.2.1
+  have hk : 0 < κ.val := κ.property.1
   refine ⟨c, β, p, fun i hi t ht y => h i (lt_trans hi ?_) t ht y⟩
   simp only [gamma]
   linarith
@@ -162,10 +162,10 @@ size `phi43Size` as constant. -/
 theorem persist_window (hZ : Statements.IsRenormalisedCanonicalModel N κ noise C Z)
     (hB : 0 ≤ B) (hs : s ∈ Icc (0 : ℝ) T) (h : Statements.phi43Size κ η T Z ψ ≤ ENNReal.ofReal B) :
     ((canonicalRenormalisedModel N κ noise Cg q hg C).translate (restartPoint s)).PiBoundOn
-        κ.1 B hairerTimeWindow ∧
+        κ.val B hairerTimeWindow ∧
       ((canonicalRenormalisedModel N κ noise Cg q hg C).translate (restartPoint s)).GammaBoundNearOn
-        κ.1 B 1 hairerTimeWindow := by
-  have hk : 0 < κ.1 := κ.2.1
+        κ.val B 1 hairerTimeWindow := by
+  have hk : 0 < κ.val := κ.property.1
   refine ⟨Restart.restart_canonical_piBoundOn_window hZ hB hs h, ?_⟩
   exact Model.GammaBoundNearOn.mono_degree
     (Restart.restart_canonical_gammaBoundNearOn_window hZ hB hs h) (by simp only [gamma]; linarith)

@@ -80,9 +80,11 @@ theorem corRefill_map_prod (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let left := s.filter (· ∉ A)
   let right := s.filter (· ∈ A)
   rw [Measure.map_apply (measurable_corRefill A)
-    (MeasurableSet.pi s.countable_toSet fun e _ => ht e), corRefill_preimage_pi, Measure.prod_prod]
-  rw [Measure.infinitePi_pi (fun _ : Edge 1 => F) (s := left) (fun e _ => ht e),
-    Measure.infinitePi_pi (fun _ : Edge 1 => F) (s := right) (fun e _ => ht e)]
+    (MeasurableSet.pi s.countable_toSet ht), corRefill_preimage_pi, Measure.prod_prod]
+  rw [Measure.infinitePi_pi (fun _ : Edge 1 => F) (s := left)
+      (fun e he => ht e (Finset.mem_filter.mp he).1),
+    Measure.infinitePi_pi (fun _ : Edge 1 => F) (s := right)
+      (fun e he => ht e (Finset.mem_filter.mp he).1)]
   dsimp only [left, right]
   rw [mul_comm]
   exact Finset.prod_filter_mul_prod_filter_not s (· ∈ A) (fun e => F (t e))

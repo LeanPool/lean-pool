@@ -112,12 +112,12 @@ theorem DE1_integral_density {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
       ∫ x in (Ω : Set (Fin n → ℝ)), (ρ x : ℝ) * φ x := by
   have hm : MeasurableSet (Problem.dirichlet.carrier Ω) := Ω.isOpen.measurableSet
   have hρ' : Measurable fun x : ↥(Problem.dirichlet.carrier Ω) => ρ (x : Fin n → ℝ) :=
-    hρ.comp measurable_subtype_coe
+    hρ.comp measurable_subtypeVal
   rw [integral_withDensity_eq_integral_smul hρ']
   have e : volume.restrict (Ω : Set (Fin n → ℝ)) =
       (volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))).map
-        Subtype.val := (map_comap_subtype_coe hm volume).symm
-  rw [e, (MeasurableEmbedding.subtype_coe hm).integral_map]
+        Subtype.val := (map_comap_subtypeVal hm volume).symm
+  rw [e, (MeasurableEmbedding.subtypeVal hm).integral_map]
   simp only [NNReal.smul_def, smul_eq_mul]
 
 /-- The density measure `ρ dx` on the carrier is finite when `ρ ∈ L¹(Ω)`. -/
@@ -131,9 +131,9 @@ theorem DE1_isFiniteMeasure_density {n : ℕ} {Ω : TopologicalSpace.Opens (Fin 
   refine isFiniteMeasure_withDensity ?_
   have e : volume.restrict (Ω : Set (Fin n → ℝ)) =
       (volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))).map
-        Subtype.val := (map_comap_subtype_coe hm volume).symm
+        Subtype.val := (map_comap_subtypeVal hm volume).symm
   have h := hint.hasFiniteIntegral
-  rw [HasFiniteIntegral, e, (MeasurableEmbedding.subtype_coe hm).lintegral_map] at h
+  rw [HasFiniteIntegral, e, (MeasurableEmbedding.subtypeVal hm).lintegral_map] at h
   refine ne_of_lt (lt_of_le_of_lt (le_of_eq ?_) h)
   refine lintegral_congr fun x => ?_
   simp
@@ -222,14 +222,14 @@ theorem DE1_density_action {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
             (fun x => (ρ (x : Fin n → ℝ) : ENNReal))) =
         ∫ x in (Ω : Set (Fin n → ℝ)), (ρ x : ℝ) * φ x := by
   have := DE1_isFiniteMeasure_density ρ hint
-  refine ⟨Integrable.of_bound ((hφ.comp continuous_subtype_val).aestronglyMeasurable) C
+  refine ⟨Integrable.of_bound ((hφ.comp continuous_subtypeVal).aestronglyMeasurable) C
       (Eventually.of_forall fun x => by
         rw [Real.norm_eq_abs]
         exact hC _), ?_, DE1_integral_density ρ hρ φ⟩
   refine (hint.const_mul C).mono' (hint.aestronglyMeasurable.mul hφ.aestronglyMeasurable)
     (Eventually.of_forall fun x => ?_)
   rw [Real.norm_eq_abs, abs_mul, NNReal.abs_eq, mul_comm C]
-  exact mul_le_mul_of_nonneg_left (hC x) (ρ x).2
+  exact mul_le_mul_of_nonneg_left (hC x) (ρ x).val_nonneg
 
 /-- Polar sets are Lebesgue-null: a competitor `w ≥ 1` a.e. on an open `G ⊇ E` has
 `|G| ≤ ∫ |w|^p ≤ ‖w‖^p`. -/
@@ -362,7 +362,7 @@ theorem DE1_densityMeasure_polar {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
       Measure ↥(Problem.dirichlet.carrier Ω)) E = 0 := by
   have hm : MeasurableSet (Problem.dirichlet.carrier Ω) := Ω.isOpen.measurableSet
   have h0 : (volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))) E = 0 := by
-    rw [(MeasurableEmbedding.subtype_coe hm).comap_apply]
+    rw [(MeasurableEmbedding.subtypeVal hm).comap_apply]
     exact DE1_volume_eq_zero_of_isPolar hpol
   exact withDensity_absolutelyContinuous _ _ h0
 
@@ -479,7 +479,7 @@ theorem DE1_integrable_dP_dM {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     hB.mono' hM.coe_nnreal_real.aestronglyMeasurable
       (Eventually.of_forall fun x => ?_)⟩
   · simp only [de1DP, NNReal.coe_add, Real.coe_toNNReal', Real.norm_eq_abs]
-    have h0 : (0 : ℝ) ≤ ρ x := (ρ x).2
+    have h0 : (0 : ℝ) ≤ ρ x := (ρ x).val_nonneg
     have h1 := htr x
     have h2 := abs_le.1 h1
     have h3 := le_abs_self (f x)
@@ -489,7 +489,7 @@ theorem DE1_integrable_dP_dM {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → �
     have h6 := le_max_right (trunc ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x) - f x) 0
     exact abs_le.2 ⟨by linarith [abs_nonneg (f x)], by linarith⟩
   · simp only [de1DM, NNReal.coe_add, Real.coe_toNNReal', Real.norm_eq_abs]
-    have h0 : (0 : ℝ) ≤ ρ x := (ρ x).2
+    have h0 : (0 : ℝ) ≤ ρ x := (ρ x).val_nonneg
     have h1 := htr x
     have h2 := abs_le.1 h1
     have h3 := le_abs_self (f x)
@@ -579,8 +579,8 @@ theorem DE1_exists_approxSolution_trunc {n : ℕ} {hn : 2 ≤ n}
       hρMm.coe_nnreal_real).aestronglyMeasurable ((j : ℝ) + 1 + CP + CM)
       (Eventually.of_forall fun x => ?_)).mono_exponent le_top
     have h1 := abs_le.1 (abs_trunc_le_both ((j : ℝ) + 1) (Nat.cast_add_one_pos j) (f x)).2
-    have h2 : (0 : ℝ) ≤ ρP x := (ρP x).2
-    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).2
+    have h2 : (0 : ℝ) ≤ ρP x := (ρP x).val_nonneg
+    have h3 : (0 : ℝ) ≤ ρM x := (ρM x).val_nonneg
     have h4 := hbP x
     have h5 := hbM x
     rw [Real.norm_eq_abs]
@@ -642,10 +642,10 @@ theorem DE1_densityMeasure_univ {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
     (fun x => (ρ (x : Fin n → ℝ) : ENNReal))) Set.univ = _
   have e : volume.restrict (Ω : Set (Fin n → ℝ)) =
       (volume.comap (Subtype.val : ↥(Problem.dirichlet.carrier Ω) → (Fin n → ℝ))).map
-        Subtype.val := (map_comap_subtype_coe hm volume).symm
+        Subtype.val := (map_comap_subtypeVal hm volume).symm
   rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
-    ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun x => (ρ x).2), e,
-    (MeasurableEmbedding.subtype_coe hm).lintegral_map]
+    ofReal_integral_eq_lintegral_ofReal hint (Eventually.of_forall fun x => (ρ x).val_nonneg), e,
+    (MeasurableEmbedding.subtypeVal hm).lintegral_map]
   simp
 
 /-- Pointwise bound of the approximate densities: `dP_j, dM_j ≤ ρ + 2|f|`. -/

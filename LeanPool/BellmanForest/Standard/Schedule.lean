@@ -49,7 +49,7 @@ theorem Extreme.exists_strict {points : List ℂ} (extreme : Extreme points) {po
     have : other ∈ others := ⟨other_mem, other_ne⟩
     rw [empty] at this
     exact absurd this (Set.notMem_empty other)
-  obtain ⟨witness, witness_mem⟩ := Set.nonempty_iff_ne_empty.mpr empty
+  obtain ⟨witness, witness_mem⟩ := Set.ne_empty_iff_nonempty.mp empty
   have finite : others.Finite := (List.finite_toSet points).subset fun other within => within.1
   obtain ⟨functional, threshold, below, above⟩ := geometric_hahn_banach_point_closed
     (convex_convexHull ℝ others) (finite.isCompact_convexHull (𝕜 := ℝ)).isClosed

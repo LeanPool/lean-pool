@@ -93,8 +93,8 @@ theorem abs_apply_toPlane_le (h : Plane →L[ℝ] ℝ) (z : ℤ × ℤ) :
 
 /-- A norm is bounded below by a constant times the `ℓ¹` size of a lattice point. -/
 theorem lower_l1_le (μ : PlaneNorm) :
-    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ z : ℤ × ℤ, c₀ * (l1 z : ℝ) ≤ μ.1 (toPlane z) := by
-  obtain ⟨c, hc, hcμ⟩ := Convex.exists_pos_mul_norm_le (μ := μ.1) μ.2
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ z : ℤ × ℤ, c₀ * (l1 z : ℝ) ≤ μ.val (toPlane z) := by
+  obtain ⟨c, hc, hcμ⟩ := Convex.exists_pos_mul_norm_le (μ := μ.val) μ.property
   refine ⟨c / 2, half_pos hc, fun z => ?_⟩
   have h0 : |(z.1 : ℝ)| ≤ ‖toPlane z‖ := by
     simpa [toPlane] using Convex.abs_apply_le_norm (toPlane z) 0

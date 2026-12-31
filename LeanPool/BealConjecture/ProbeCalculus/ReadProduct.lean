@@ -168,8 +168,8 @@ theorem Read.sup_pi (R : ∀ j, Read L (A j)) :
     sees_mk, hx, true_and, ProbeRequest.pi, supplies_pi]
   refine forall_congr' fun j => ?_
   rw [sees_comap, and_iff_right hx]
-  conv_lhs => rw [← Read.mk_rep (R j)]
-  · rw [sees_mk, and_iff_right (assigns_pi.mp hx j)]
+  · conv_lhs => rw [← Read.mk_rep (R j)]
+    rw [sees_mk, and_iff_right (assigns_pi.mp hx j)]
   · exact Eventually.of_forall fun _ _ _ _ h => h j
 
 end Pi

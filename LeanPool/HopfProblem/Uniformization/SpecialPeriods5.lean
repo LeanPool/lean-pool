@@ -1132,7 +1132,7 @@ private def
     SpecialPeriods.MuTorsor.Cover.regularSheet (x : SpecialPeriods.TriangleRegularQuotient) :
     TopologicalSpace.Opens ℍ :=
   ⟨Subtype.val '' (regularLift x).target,
-    SpecialPeriods.triangleRegularDomain.isOpen.isOpenMap_subtype_val _
+    SpecialPeriods.triangleRegularDomain.isOpen.isOpenMap_subtypeVal _
       (regularLift x).open_target⟩
 
 attribute [local instance] SpecialPeriods.triangleGeometricAction in

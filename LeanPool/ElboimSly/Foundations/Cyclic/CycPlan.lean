@@ -73,14 +73,14 @@ noncomputable def junk : CycEntry I d :=
 /-- The record `ρ̂_a = (ρ, (δ, ς_a, p(· ∧ ς_a)))` of world-lines, records, exploration plans. -/
 noncomputable def hatRec (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d) (a : ℕ) :
     CycRecN I d (k + 1) :=
-  CycRec.snoc ρ (P.start k ρ, p.cut (p.1.jt a))
+  CycRec.snoc ρ (P.start k ρ, p.cut (p.val.jt a))
 
 /-- The stopping length of the path `p` for walk `k + 1` after the records `ρ`:
 `min ({ς_a : a ≥ 1, st(ρ̂_a) = 1} ∪ {ς_a + dl(ρ̂_a) : a ≥ 0, ς_a + dl(ρ̂_a) < ς_{a+1}})`. -/
 noncomputable def stopLen (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d) : ℝ≥0∞ :=
-  sInf ({t | ∃ a : ℕ, 1 ≤ a ∧ p.1.jt a < ⊤ ∧ P.st k (P.hatRec k ρ p a) = true ∧ t = p.1.jt a} ∪
-    {t | ∃ a : ℕ, p.1.jt a < ⊤ ∧ t = p.1.jt a + P.dl k (P.hatRec k ρ p a) ∧
-      t < p.1.jt (a + 1)})
+  sInf ({t | ∃ a : ℕ, 1 ≤ a ∧ p.val.jt a < ⊤ ∧ P.st k (P.hatRec k ρ p a) = true ∧ t = p.val.jt a} ∪
+    {t | ∃ a : ℕ, p.val.jt a < ⊤ ∧ t = p.val.jt a + P.dl k (P.hatRec k ρ p a) ∧
+      t < p.val.jt (a + 1)})
 
 end CycPlan
 

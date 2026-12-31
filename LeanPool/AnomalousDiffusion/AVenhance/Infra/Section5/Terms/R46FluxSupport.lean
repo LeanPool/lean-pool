@@ -188,13 +188,13 @@ theorem flux_eq_kappa_of_hatZeta_zero (m : ℕ) (hm : 1 ≤ m) (κ t : ℝ)
     I.flux κ m t = κ • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   have hterms : (fun k : {k : ℤ // Odd k} =>
       (2 * Real.pi ^ 2 * a β I.Λ m ^ 2 * epsilon β I.Λ m ^ 2 *
-        I.zetaProd m k.1 t * I.corrTime κ m k.1 t) •
+        I.zetaProd m k.val t * I.corrTime κ m k.val t) •
         ((if (k : ℤ) % 4 = 1 then
             (!![0, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) else 0) +
           (if (k : ℤ) % 4 = 3 then
             (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) ℝ) else 0))) = fun _ => 0 := by
     funext k
-    simp [Ingredients.zetaProd, hzero (lIdx β I.Λ m k.1)]
+    simp [Ingredients.zetaProd, hzero (lIdx β I.Λ m k.val)]
   rw [Infra.Section3.flux_eq_odd_mode_sum I hm κ t, hterms]
   simp
 

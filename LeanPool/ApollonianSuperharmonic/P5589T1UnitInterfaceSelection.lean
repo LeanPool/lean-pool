@@ -31,12 +31,31 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem unit_interface_corner (T : ProtoTile) (u y : GaussianInt) (hu : u ∈ T.cells)
+    (hy : y = u ∨ y = u + 1 ∨ y = u + ⟨0, 1⟩ ∨ y = u + 1 + ⟨0, 1⟩) :
+    y ∈ FootprintVertices T := by
+  exact (show FootprintVertices T = _ from ite_eq_left (show T.cells.Nonempty from ⟨u,hu⟩)) ▸
+    (show y ∈ {v | ∃ c ∈ T.cells,
+      v = c ∨ v = c+1 ∨ v = c+⟨0,1⟩ ∨ v = c+1+⟨0,1⟩} from ⟨u,hu,hy⟩)
+
+private theorem unit_internal_opposite_sectors : ∀ j k : Fin 4, j ≠ k → ∃ a : Fin 4,
+    (a = j ∨ a = j + 1 ∨ a = k ∨ a = k + 1) ∧
+    (a + 2 = j ∨ a + 2 = j + 1 ∨ a + 2 = k ∨ a + 2 = k + 1) := by decide +kernel
+
+private theorem unit_endpoint_opposite_sectors : ∀ j k : Fin 4, j ≠ k → j ≠ k + 1 → ∃ a : Fin 4,
+    (a = j ∨ a = k ∨ a = k + 1) ∧ (a + 2 = j ∨ a + 2 = k ∨ a + 2 = k + 1) := by decide +kernel
+
+private theorem unit_interface_edge_mono (a b : GaussianInt) (A B : ProtoTile)
+    (hAB : A.cells ⊆ B.cells) (he : {a, b} ∈ FootprintEdges A) : {a, b} ∈ FootprintEdges B := by
+  obtain ⟨c, hc, hedge⟩ := he
+  exact ⟨c, hAB hc, hedge⟩
+
 theorem P5589T1UnitInterfaceSelection
-    (C D : BandCircle) (hunit : D.1.1.1 = 1)
+    (C D : BandCircle) (hunit : D.val.val.1 = 1)
     (o : Bool) (base R S U V : ProtoTile)
     (ts rs : List ProtoTile) (hs ks : List PartialOdometer)
     (hm hp f k : PartialOdometer)
-    (hOf : TileOdometer C.1.1 U f) (hOk : TileOdometer C.1.1 V k)
+    (hOf : TileOdometer C.val.val U f) (hOk : TileOdometer C.val.val V k)
     (hUn : U.cells.Nonempty) (hVn : V.cells.Nonempty)
     (hf : OdometerStringRespect D o base R S ts hs)
     (hr : OdometerStringRespect D o base S R rs ks)
@@ -45,9 +64,9 @@ theorem P5589T1UnitInterfaceSelection
     (hnadj : ¬ ∃ v : GaussianInt, UnitTriangularStep o v ∧
       TileCentroid S - TileCentroid R = GaussianRealPoint v)
     (hanc : ∀ T, T ∈ (ts.drop 1).dropLast →
-      ∃ h, (T, h) ∈ ts.zip hs ∧ AncestorOdometer D.1.1 C.1.1 T U h f)
+      ∃ h, (T, h) ∈ ts.zip hs ∧ AncestorOdometer D.val.val C.val.val T U h f)
     (hranc : ∀ T, T ∈ (rs.drop 1).dropLast →
-      ∃ h, (T, h) ∈ rs.zip ks ∧ AncestorOdometer D.1.1 C.1.1 T V h k)
+      ∃ h, (T, h) ∈ rs.zip ks ∧ AncestorOdometer D.val.val C.val.val T V h k)
     (ER : ExactTileInterfaceTriple U V R) (ES : ExactTileInterfaceTriple U V S)
     (htR : TouchingTriple U V R) (htS : TouchingTriple U V S)
     (hcross : ER.otherAB = ES.point)
@@ -55,14 +74,14 @@ theorem P5589T1UnitInterfaceSelection
     ∀ y, y = x ∨ y = x+1 ∨ y = x-1 ∨ y = x+⟨0,1⟩ ∨ y = x-⟨0,1⟩ →
       ∃ T h, ((T, h) ∈ ts.zip hs ∨ (T, h) ∈ rs.zip ks) ∧
         x ∈ h.domain ∧ y ∈ h.domain ∧
-        (AncestorOdometer D.1.1 C.1.1 T U h f ∨
-          AncestorOdometer D.1.1 C.1.1 T V h k ∨ h = hm ∨ h = hp) := by
+        (AncestorOdometer D.val.val C.val.val T U h f ∨
+          AncestorOdometer D.val.val C.val.val T V h k ∨ h = hm ∨ h = hp) := by
 -- BODY
   obtain ⟨walk, ⟨a, ha, haR⟩, ⟨b, hb, hbS⟩, hchain, hverts, hedges⟩ :=
     OpposingStringInterfacePath D o base R S hRS (by simpa [hunit] using hnadj)
       ts rs hf.1 hr.1
-  have hdomf := PositiveCurvatureTileOdometerDomain C.1.1 U f C.property hOf
-  have hdomk := PositiveCurvatureTileOdometerDomain C.1.1 V k C.property hOk
+  have hdomf := PositiveCurvatureTileOdometerDomain C.val.val U f C.property hOf
+  have hdomk := PositiveCurvatureTileOdometerDomain C.val.val V k C.property hOk
   have hv (z : GaussianInt) (hz : z ∈ walk) :
       z ∈ FootprintVertices U ∩ FootprintVertices V := by
     obtain ⟨⟨A,hA,hzA⟩,⟨B,hB,hzB⟩⟩ := hverts z hz
@@ -81,29 +100,19 @@ theorem P5589T1UnitInterfaceSelection
     obtain ⟨⟨A,hA,heA⟩,⟨B,hB,heB⟩⟩ := hedges a b l r he
     obtain ⟨h,_,hh⟩ := hanc A hA
     obtain ⟨k',_,hk'⟩ := hranc B hB
-    have lift (A B : ProtoTile) (hAB : A.cells ⊆ B.cells)
-        (he : {a,b} ∈ FootprintEdges A) : {a,b} ∈ FootprintEdges B := by
-      obtain ⟨c,hc,he⟩ := he
-      exact ⟨c,hAB hc,he⟩
-    exact ⟨lift A U (P4158T1AncestorCells _ _ _ _ hh.2.1) heA,
-      lift B V (P4158T1AncestorCells _ _ _ _ hk'.2.1) heB⟩
+    exact ⟨unit_interface_edge_mono a b A U (P4158T1AncestorCells _ _ _ _ hh.2.1) heA,
+      unit_interface_edge_mono a b B V (P4158T1AncestorCells _ _ _ _ hk'.2.1) heB⟩
   have hexhaust := P4366T2WalkExhaustion ER.pathAB walk
     (ha.trans (congrArg some ha'))
     (by rw [hcross]; exact hb.trans (congrArg some hb')) hedge
   classical
   let inc := LatticeVertexIncidentCell x
   let route := fun (T : ProtoTile) (h : PartialOdometer) =>
-    AncestorOdometer D.1.1 C.1.1 T U h f ∨
-      AncestorOdometer D.1.1 C.1.1 T V h k ∨ h = hm ∨ h = hp
+    AncestorOdometer D.val.val C.val.val T U h f ∨
+      AncestorOdometer D.val.val C.val.val T V h k ∨ h = hm ∨ h = hp
   let good := fun j : Fin 4 => ∃ T h,
     ((T, h) ∈ ts.zip hs ∨ (T, h) ∈ rs.zip ks) ∧
       inc j ∈ T.cells ∧ (h.domain : Set GaussianInt) = FootprintVertices T ∧ route T h
-  have corner (T : ProtoTile) (u y : GaussianInt) (hu : u ∈ T.cells)
-      (hy : y = u ∨ y = u+1 ∨ y = u+⟨0,1⟩ ∨ y = u+1+⟨0,1⟩) :
-      y ∈ FootprintVertices T := by
-    exact (show FootprintVertices T = _ from ite_eq_left (show T.cells.Nonempty from ⟨u,hu⟩)) ▸
-      (show y ∈ {v | ∃ c ∈ T.cells,
-        v = c ∨ v = c+1 ∨ v = c+⟨0,1⟩ ∨ v = c+1+⟨0,1⟩} from ⟨u,hu,hy⟩)
   have atX (j : Fin 4) :
       x = inc j ∨ x = inc j+1 ∨ x = inc j+⟨0,1⟩ ∨ x = inc j+1+⟨0,1⟩ := by
     fin_cases j <;> simp [inc, LatticeVertexIncidentCell, Zsqrtd.ext_iff]
@@ -182,11 +191,6 @@ theorem P5589T1UnitInterfaceSelection
     obtain ⟨p,hnd,hlen,_,_,hvs,hsteps,hes⟩ := ER.pathAB
     exact ⟨p,hnd,hlen,hvs,hsteps,hes⟩
   obtain ⟨e,hxe,he⟩ := SimpleGridPathVertexIncidentEdge _ _ hsimple x hxV
-  have internalFinite : ∀ j k : Fin 4, j ≠ k → ∃ a : Fin 4,
-      (a = j ∨ a = j+1 ∨ a = k ∨ a = k+1) ∧
-      (a+2 = j ∨ a+2 = j+1 ∨ a+2 = k ∨ a+2 = k+1) := by decide +kernel
-  have endpointFinite : ∀ j k : Fin 4, j ≠ k → j ≠ k+1 → ∃ a : Fin 4,
-      (a = j ∨ a = k ∨ a = k+1) ∧ (a+2 = j ∨ a+2 = k ∨ a+2 = k+1) := by decide +kernel
   have hg : ∃ j : Fin 4, good j ∧ good (j+2) := by
     rcases SimpleGridPathPointTrichotomy _ _ _ _ x ER.pathAB ⟨e,hxe,he⟩ with hx | hx | htwo
     · have hxR := (ER.unique_common x).mpr hx |>.2
@@ -195,7 +199,7 @@ theorem P5589T1UnitInterfaceSelection
         obtain ⟨s,hs'⟩ := List.head?_eq_some_iff.mp hhead
         simp [ht,hs']
       obtain ⟨j,l,hj,hl,hgj,hgl,hgl'⟩ := endpointGood R hm hzip htR hxR (Or.inl rfl) e hxe he
-      obtain ⟨a,ha,hb⟩ := endpointFinite j l hj hl
+      obtain ⟨a,ha,hb⟩ := unit_endpoint_opposite_sectors j l hj hl
       refine ⟨a,?_,?_⟩
       · rcases ha with rfl | rfl | rfl <;> assumption
       · rcases hb with hb | hb | hb <;> rw [hb] <;> assumption
@@ -209,7 +213,7 @@ theorem P5589T1UnitInterfaceSelection
           simpa using he
         simp [ht,hs',List.zip_append hlen]
       obtain ⟨j,l,hj,hl,hgj,hgl,hgl'⟩ := endpointGood S hp hzip htS hxS (Or.inr rfl) e hxe he
-      obtain ⟨a,ha,hb⟩ := endpointFinite j l hj hl
+      obtain ⟨a,ha,hb⟩ := unit_endpoint_opposite_sectors j l hj hl
       refine ⟨a,?_,?_⟩
       · rcases ha with rfl | rfl | rfl <;> assumption
       · rcases hb with hb | hb | hb <;> rw [hb] <;> assumption
@@ -217,7 +221,7 @@ theorem P5589T1UnitInterfaceSelection
       obtain ⟨j,hj,hgj,hgj',_⟩ := edgeGood e hxe he
       obtain ⟨k,hk,hgk,hgk',_⟩ := edgeGood f hxf hf
       have hjk : j ≠ k := by intro h; exact hne (hj.trans (h ▸ hk.symm))
-      obtain ⟨a,ha,hb⟩ := internalFinite j k hjk
+      obtain ⟨a,ha,hb⟩ := unit_internal_opposite_sectors j k hjk
       refine ⟨a,?_,?_⟩
       · rcases ha with rfl | rfl | rfl | rfl <;> assumption
       · rcases hb with hb | hb | hb | hb <;> rw [hb] <;> assumption
@@ -234,18 +238,18 @@ theorem P5589T1UnitInterfaceSelection
     refine ⟨T,h,hm,?_,?_,hr⟩
     · change x ∈ (h.domain : Set GaussianInt)
       rw [hd]
-      exact corner T (inc j) x hc (atX j)
+      exact unit_interface_corner T (inc j) x hc (atX j)
     · change y ∈ (h.domain : Set GaussianInt)
       rw [hd]
-      exact corner T (inc j) y hc hy
+      exact unit_interface_corner T (inc j) y hc hy
   · obtain ⟨T,h,hm,hc,hd,hr⟩ := hj'
     refine ⟨T,h,hm,?_,?_,hr⟩
     · change x ∈ (h.domain : Set GaussianInt)
       rw [hd]
-      exact corner T (inc (j+2)) x hc (atX (j+2))
+      exact unit_interface_corner T (inc (j+2)) x hc (atX (j+2))
     · change y ∈ (h.domain : Set GaussianInt)
       rw [hd]
-      exact corner T (inc (j+2)) y hc hy
+      exact unit_interface_corner T (inc (j+2)) y hc hy
 
 end ApollonianSuperharmonic
 

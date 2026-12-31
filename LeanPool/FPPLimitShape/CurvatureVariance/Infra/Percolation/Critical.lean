@@ -106,13 +106,13 @@ theorem armProb_eq (p : I) (n : ℕ) : armProb G o p n = percolation G p (armEve
 /-! ### The critical probabilities lie in `[0, 1]` -/
 
 theorem sSup_image_val_nonneg (s : Set I) : 0 ≤ sSup (Subtype.val '' s) :=
-  Real.sSup_nonneg fun _ ⟨p, _, hp⟩ => hp ▸ p.2.1
+  Real.sSup_nonneg fun _ ⟨p, _, hp⟩ => hp ▸ p.property.1
 
 theorem sSup_image_val_le_one (s : Set I) : sSup (Subtype.val '' s) ≤ 1 :=
-  Real.sSup_le (fun _ ⟨p, _, hp⟩ => hp ▸ p.2.2) zero_le_one
+  Real.sSup_le (fun _ ⟨p, _, hp⟩ => hp ▸ p.property.2) zero_le_one
 
 theorem bddAbove_image_val (s : Set I) : BddAbove (Subtype.val '' s) :=
-  ⟨1, fun _ ⟨p, _, hp⟩ => hp ▸ p.2.2⟩
+  ⟨1, fun _ ⟨p, _, hp⟩ => hp ▸ p.property.2⟩
 
 theorem le_sSup_image_val {s : Set I} {p : I} (hp : p ∈ s) : (p : ℝ) ≤ sSup (Subtype.val '' s) :=
   le_csSup (bddAbove_image_val s) ⟨p, hp, rfl⟩

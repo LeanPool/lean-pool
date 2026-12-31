@@ -22,36 +22,10 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_setconslem5`. -/
+/-- Stage 1 of the certificate `gSetconslem5`, deriving `p0000` through `p0035`. -/
 @[expose]
-noncomputable def gSetconslem5 :
-    Nominal.NPrf
-      (.classMem (synCcompl (synCimak
-            (synCsymdif (synCins3k (synCsik (synCsik (synCssetk)))) (synCins2k (synCun
-                  (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk (synCimagek (synCun
-                              (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
-        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1
-        (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-                                (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
-                                (synCxpk (synCcompl (synCnnc)) (synCvv))))))))) (synCins2k
-                    (synCimak (synCin (synCins2k (synCssetk)) (synCins3k (synCsik
-                            (synCcompl (synCimak (synCsymdif (synCins2k (synCssetk))
-                                  (synCins3k (synCun (synCcomk (synCcnvk (synCimagek
-        (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl (synCimak
-        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
-        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
-        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
-        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))))
-        (synCpw1 (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
-        (synCxpk (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
-                                      (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-                                (synCpw1 (synCpw1 (synC1c))))))))
-                      (synCpw1 (synCpw1 (synC1c))))))))
-            (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCvv)) :=
-  by
+noncomputable def gSetconslem5Stage1 {Result : Type} (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0000 := @gSsetkex
   have p0001 := @gSikex (synCssetk) p0000
   have p0002 := @gSikex (synCsik (synCssetk)) p0001
@@ -217,6 +191,13 @@ noncomputable def gSetconslem5 :
                 (synCin (synCidk) (synCxpk (synCcompl (synCnnc)) (synCvv))))))
           (synCssetk)) (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))
       p0034
+  exact continuation p0003 p0008 p0026 p0028 p0035
+
+/-- Stage 2 of the certificate `gSetconslem5`, deriving `p0036` through `p0044`. -/
+@[expose]
+noncomputable def gSetconslem5Stage2 (p0008 : _) (p0026 : _) (p0028 : _) (p0035 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0036 :=
     @gSymdifex (synCins2k (synCssetk))
       (synCins3k (synCun (synCcomk (synCcnvk (synCimagek (synCun (synCin (synCimagek
@@ -372,6 +353,13 @@ noncomputable def gSetconslem5 :
                             (synCssetk)) (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
                     (synCpw1 (synCpw1 (synC1c)))))))) (synCpw1 (synCpw1 (synC1c)))))
       p0026 p0043
+  exact continuation p0044
+
+/-- Stage 3 of the certificate `gSetconslem5`, deriving `p0045` through `p0050`. -/
+@[expose]
+noncomputable def gSetconslem5Stage3 (p0003 : _) (p0008 : _) (p0044 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0045 :=
     @gIns2kex
       (synCun (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk (synCimagek (synCun
@@ -488,6 +476,41 @@ noncomputable def gSetconslem5 :
                   (synCpw1 (synCpw1 (synC1c))))))))
         (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))
       p0049
+  exact continuation p0050
+
+/-- Checked nominal proof certificate identified upstream as `g_setconslem5`. -/
+@[expose]
+noncomputable def gSetconslem5 :
+    Nominal.NPrf
+      (.classMem (synCcompl (synCimak
+            (synCsymdif (synCins3k (synCsik (synCsik (synCssetk)))) (synCins2k (synCun
+                  (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk (synCimagek (synCun
+                              (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
+        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
+        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
+        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
+        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1
+        (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
+                                (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
+                                (synCxpk (synCcompl (synCnnc)) (synCvv))))))))) (synCins2k
+                    (synCimak (synCin (synCins2k (synCssetk)) (synCins3k (synCsik
+                            (synCcompl (synCimak (synCsymdif (synCins2k (synCssetk))
+                                  (synCins3k (synCun (synCcomk (synCcnvk (synCimagek
+        (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl (synCimak
+        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
+        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
+        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
+        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c)))))))
+        (synCpw1 (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
+        (synCxpk (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
+                                      (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
+                                (synCpw1 (synCpw1 (synC1c))))))))
+                      (synCpw1 (synCpw1 (synC1c))))))))
+            (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCvv)) :=
+  by
+  refine gSetconslem5Stage1 fun p0003 p0008 p0026 p0028 p0035 ↦ ?_
+  refine gSetconslem5Stage2 p0008 p0026 p0028 p0035 fun p0044 ↦ ?_
+  refine gSetconslem5Stage3 p0003 p0008 p0044 fun p0050 ↦ ?_
   exact p0050
 
 

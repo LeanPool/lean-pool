@@ -278,7 +278,7 @@ theorem spectral_theorem_uniqueness_on_measurable
     rw [E₁.phaseUnitaryGroup_generator, E₂.phaseUnitaryGroup_generator, h₁, h₂]
   have hdense : DenseRange
       (fun x : E₁.phaseUnitaryGroup.generator.domain => (x : E)) := by
-    apply Dense.denseRange_val
+    apply Dense.denseRange_subtypeVal
     rw [E₁.phaseUnitaryGroup_generator, h₁]
     exact hA.dense_domain
   have hgroup : E₁.phaseUnitaryGroup = E₂.phaseUnitaryGroup :=

@@ -76,14 +76,14 @@ theorem weightedLocalSymmetricEnergyLp_rpow_eq_tsum {d : ℕ}
     (weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) ^ p.exponent.toReal =
       ∑' j : ℕ,
         ENNReal.ofReal
-            (Real.rpow 3 (-((s.1 - s1.1) * p.exponent.toReal * (j : ℝ)))) *
+            (Real.rpow 3 (-((s.val - s1.val) * p.exponent.toReal * (j : ℝ)))) *
           ((descendantsAtScale Q (n - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
             (descendantsAtScale Q (n - (j : ℤ))).attach.sum (fun R =>
-              (localSymmetricEnergyENorm R.1
+              (localSymmetricEnergyENorm R.val
                 (a.restrictToSubcube
-                  (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                  (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
                 (restrictH1ToSubcube u
-                  (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^
+                  (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^
                 p.exponent.toReal) := by
   unfold weightedLocalSymmetricEnergyLp
   rw [one_div, ENNReal.rpow_inv_rpow (finiteLpExponent_toReal_pos p).ne']

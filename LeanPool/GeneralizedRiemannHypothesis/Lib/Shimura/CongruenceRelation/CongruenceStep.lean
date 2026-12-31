@@ -65,7 +65,7 @@ private lemma eq_of_compatible_isogenies {E k : Type} [Field E] [CMBase E] [Fiel
     (level_agrees : ∀ t : D.levelTorsion, x₁.levelPoints t ≫ j = x₂.levelPoints t) :
     x₁ = x₂ ∧ j.left ≫ x₂.toFamily.left = x₁.toFamily.left := by
   have linear : IsLinear j := by
-    refine ⟨fun c ↦ (epi_of_epi_left f₁).1 _ _ ?_⟩
+    refine ⟨fun c ↦ (epi_of_epi_left f₁).left_cancellation _ _ ?_⟩
     rw [← assoc, ModuleObj.comp_smul, comp_id]
     calc
       (c • f₁) ≫ j = ((c • 𝟙 _) ≫ f₁) ≫ j :=
@@ -140,16 +140,17 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
   (U : UniversalFamily D R) (hβ : D.β = algebraMap _ _ (c₀ d₀)) {V : ValuationSubring ℂ} {z :
   ModuliPoint E D.Index d} {s} (o : U.family.IsPointOf 1 z s) {w : SplitFinPlace E} [Field k]
   [IsAlgClosed k] {π : V →+* k} (hπ : (⇑π).Surjective) {x₀ : ThetaObject U.family _}
-  (b₀ : x₀.IsPullbackAlong (specMap π) (s ≫ hom _)) (hk : w.1.1 = RingHom.ker x₀.baseHom) (hw :
-  D.IsGoodAt w.1.1) (hG : IsSafe D.𝔑 w) {l} [Fact l.Prime] [CharP k l] {m α : Submodule .. →
-  _} (hq : ∀ A, l ^ m A = w.1.q ^ (D.rank - finrank (ResField w.1) A)) (S : ∀ A,
+  (b₀ : x₀.IsPullbackAlong (specMap π) (s ≫ hom _)) (hk : w.val.asIdeal =
+      RingHom.ker x₀.baseHom) (hw :
+  D.IsGoodAt w.val.asIdeal) (hG : IsSafe D.𝔑 w) {l} [Fact l.Prime] [CharP k l] {m α : Submodule .. →
+  _} (hq : ∀ A, l ^ m A = w.val.q ^ (D.rank - finrank (ResField w.val) A)) (S : ∀ A,
   U.family.IsPointOf 1 (z.act ⟨_, heckeIsogeny_mem_GUPlus w A⟩ 1) (α A)) : ∃ W ≠ ⊥,
   (fun A ↦ specMap ((iterateFrobenius _ l (m A)).comp π) ≫ α A).FactorsThrough (· ⊔ W) := by
   obtain ⟨⟨e, rfl⟩, _, b, _, _, hb, co, _⟩ := o, hw.2
   choose y' _ _ _ S a using (ThetaFamily.isPointOf_iff .. |>.1 <| S ·)
   choose r ψ _ _ p o s using fun A ↦ e.exists_isogeny 1 (by simp [ratConj, ModuliPoint.act]) (S A)
     (by simp [ModuliPoint.act]) (heckeIsogeny_mem_GUPlus w A).2 isScalarFrame_heckeIsogeny
-  choose σ hσ σ₂ _ K L using exists_residue_torsion_emb (n := D.Index) w.1
+  choose σ hσ σ₂ _ K L using exists_residue_torsion_emb (n := D.Index) w.val
   have J {C v} := σ₂ ▸ heckeIsogeny_torsionClass C v hβ hG co hb
   have q := by simpa [← hβ,
     ← D.star_beta] using congr(algebraMap _ (𝓞 E) $(absNorm_span_eq_mul_star d₀ (c₀ d₀ - b)))
@@ -161,22 +162,24 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
   choose x hp using (y' · |>.exists_isPullbackAlong _)
   have hM B : l ^ m B * _ = μ := (by simpa [μ, hq] using pow_sub_mul_pow _ B.finrank_le)
   let F B : map (specMap ((iterateFrobenius _ l _).comp π)) ⟶ map (specMap π) := ⟨fun T ↦
-    homMk _ (by simpa [specMap] using! (absFrobenius_comm ..).trans (T.3 ≫= comp_absFrobenius (m B)
+    homMk _ (by simpa [specMap] using! (absFrobenius_comm ..).trans (T.hom ≫=
+        comp_absFrobenius (m B)
     (.mk (𝟙 _)) (𝟙 _)) =≫ _), by simp [absFrobenius_comm, OverMorphism.ext_iff]⟩
   choose g Hg lg G using fun B ↦
     b₀.isGroupBaseChange.exists_hom_baseChange (hp B).isGroupBaseChange (F B) (ψ B)
-  have cg B : pull (g B).1 (ThetaObject.lineBundle _).picClass = μ • _ := (by
+  have cg B : pull (g B).left (ThetaObject.lineBundle _).picClass = μ • _ := (by
     rw [← hM, mul_nsmul, picClass_pull_absFrobenius _ _ x₀.isProjEmbedding.1,
       (hp B).lineBundle_eq_pull, b₀.lineBundle_eq_pull]
     simpa [← pull_picClass, pull_comp,
-      p] using! congr(pull $(Hg B (𝟙 _)).1 (ThetaObject.lineBundle _).picClass))
+      p] using! congr(pull $(Hg B (𝟙 _)).left (ThetaObject.lineBundle _).picClass))
   have _ B := finite_flat_of_quasiFinite _ (locallyQuasiFinite_of_pull_picClass (isProjEmbedding _)
-    NeZero.out (cg B)) ⟨fun z ↦ ((ψ B).1.surjective _).elim fun a e ↦
-    (Scheme.exists_preimage_of_isPullback b₀.isGroupBaseChange.1 a _
+    NeZero.out (cg B)) ⟨fun z ↦ ((ψ B).left.surjective _).elim fun a e ↦
+    (Scheme.exists_preimage_of_isPullback b₀.isGroupBaseChange.isPullback a _
     (by simpa [specMap, ← (ψ B).w, e, -Over.w] using! congr($((hp B).schemeMap.w) z))
-    ).imp fun c k ↦ (IsClosedImmersion.isStableUnderBaseChange.1 (hp B).isGroupBaseChange.1.flip
-    (.spec_of_surjective _ ((bijective_iterateFrobenius ..).2.comp hπ))).2.injective
-    (by simpa [*, F, absFrobenius_apply, pointEquiv_apply] using congr($(Hg B (𝟙 _)).1 c))⟩
+    ).imp fun c k ↦ (IsClosedImmersion.isStableUnderBaseChange.of_isPullback
+    (hp B).isGroupBaseChange.isPullback.flip
+    (.spec_of_surjective _ ((bijective_iterateFrobenius ..).2.comp hπ))).isClosedEmbedding.injective
+    (by simpa [*, F, absFrobenius_apply, pointEquiv_apply] using congr($(Hg B (𝟙 _)).left c))⟩
   have Δ C {v} := o C v ▸ map_eq_zero_iff _ (S C).fullStructure.injective
   have κ C x := K x ▸ (Δ C).trans (by erw [L _ (⟨_, (heckeIsogeny_mem_GUPlus w _).2 · ·⟩),
     heckeIsogeny_inv_at_eq_basicCosetRep hG, (basicCosetRep_spec _).2])
@@ -192,11 +195,11 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
     (by simpa [eq_zero_iff_factors_zero_section, pointEquiv_apply,
     b₀.isGroupBaseChange.nsmul_id_comp, -comp_nsmul] using! (ker_factors_of_torsionPoint
     e.fullStructure (ψ B) _ (torsionClass_induction (⟨𝟙 _, by simp [← map_nsmul, Hom.zero_def,
-    @Z B · ·]⟩)) ((F B).1 (.mk t) ≫ b₀.isGroupBaseChange.pointEquiv u) (by simp [← Hg, hu]))))
+    @Z B · ·]⟩)) ((F B).app (.mk t) ≫ b₀.isGroupBaseChange.pointEquiv u) (by simp [← Hg, hu]))))
     (by simp [← x₀.hasClassLaws.1.nsmul_class_pairing, cg B ▸ pairing_comp _, hu, pairing.eq_1])
-  let φ := AddMonoidHom.mk' (fun v : D.Index → ResField w.1 ↦
+  let φ := AddMonoidHom.mk' (fun v : D.Index → ResField w.val ↦
     toUnit ((map (specMap π)) (specOver k k)) ≫ (e.fullStructure.torsionPoint ∘ₗ σ) v) (by simp)
-  let Φ (A : Submodule (ResField w.1) _) := φ.comp A.subtype.toAddMonoidHom
+  let Φ (A : Submodule (ResField w.val) _) := φ.comp A.subtype.toAddMonoidHom
   have M A o : l ^ m A * .card (Φ A ⁻¹' {o}) = ite (o ∈ (Φ A).range) (μ / .card (Φ A).range) 0 := by
     split_ifs with h
     · rw [← h.choose_spec, Nat.card_congr ((Φ A).fiberEquivKer _), ← hM A, ← card_ResField,
@@ -218,8 +221,8 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
       ((star D.β - b) ^ m ⊥ • point) torsion
       (nullstellensatz_exists_le_ker bot_ne_top).choose
     have H C := spec (ψ C) ⟨_, hσ.injOn.injective.codRestrict
-      fun x : C ↦ σ₂.le ⟨x, rfl⟩⟩ _ ((F C).1 (specOver k B)) (comp_absFrobenius _ (.mk _) (𝟙 _))
-    have vanish := (H A').2 (fun i ↦ (κ A' i.1).2 i.2) (by erw [← pow_mul, M, h,
+      fun x : C ↦ σ₂.le ⟨x, rfl⟩⟩ _ ((F C).app (specOver k B)) (comp_absFrobenius _ (.mk _) (𝟙 _))
+    have vanish := (H A').2 (fun i ↦ (κ A' i.val).2 i.property) (by erw [← pow_mul, M, h,
       ← M, pow_mul, (H A).1 _ _ rfl (torsionClass_induction fun v g ↦ Subtype.exists.2 <| by
     apply (J.2 _ (Y (Z g)) ((Δ A).1 _)).imp <;> simp +contextual [← κ, g])
       (by simp [point, ← Hg, hu])])
@@ -231,16 +234,16 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
     pairing_eq_of_common_multiplier (cg A) (cg B) a h
   use _ ∙ t, T ∘ by simp +contextual, fun A' A h ↦ ?_
   have hN : (Φ A').range = (Φ A).range := by
-    have vanishes (a : ResField w.1) : φ (a • t) = 0 := by
-      obtain ⟨r, hr⟩ := (algebraMap_ResField_surjective w.1) a
+    have vanishes (a : ResField w.val) : φ (a • t) = 0 := by
+      obtain ⟨r, hr⟩ := (algebraMap_ResField_surjective w.val) a
       rw [← hr]
       change toUnit ((map (specMap π)) (specOver k k)) ≫
-        (e.fullStructure.torsionPoint ∘ₗ σ) (algebraMap (𝓞 E) (ResField w.1) r • t) = 0
+        (e.fullStructure.torsionPoint ∘ₗ σ) (algebraMap (𝓞 E) (ResField w.val) r • t) = 0
       rw [algebraMap_smul, map_smul, ModuleObj.comp_smul]
       change r • (toUnit ((map (specMap π)) (specOver k k)) ≫
         e.fullStructure.torsionPoint (σ t)) = 0
       rw [ht, smul_zero]
-    have restrict (C : Submodule (ResField w.1) _) : (Φ (C ⊔ _ ∙ t)).range = (Φ C).range :=
+    have restrict (C : Submodule (ResField w.val) _) : (Φ (C ⊔ _ ∙ t)).range = (Φ C).range :=
       range_restrict_sup_span φ C t vanishes
     exact (restrict A').symm.trans ((congrArg (fun C ↦ (Φ C).range) h).trans (restrict A))
   have : IsAdditive (ν hN.symm) := additive hN.symm
@@ -250,10 +253,10 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
   open Fint in
   have base : (x A').baseHom = (x A).baseHom := by
     have same (a : 𝓞 E) : x₀.baseHom (a ^ l ^ m A') = x₀.baseHom (a ^ l ^ m A) := by
-      have residue (B) : algebraMap (𝓞 E) (ResField w.1) (a ^ l ^ m B) =
-          algebraMap (𝓞 E) (ResField w.1) a := by
+      have residue (B) : algebraMap (𝓞 E) (ResField w.val) (a ^ l ^ m B) =
+          algebraMap (𝓞 E) (ResField w.val) a := by
         rw [map_pow, hq B, ← card_ResField, Nat.card_eq_fintype_card, pow_card_pow]
-      have belong : a ^ l ^ m A' - a ^ l ^ m A ∈ w.1.1 := by
+      have belong : a ^ l ^ m A' - a ^ l ^ m A ∈ w.val.asIdeal := by
         rw [← algebraMap_ResField_eq_zero, map_sub, residue, residue, sub_self]
       have belongKer : a ^ l ^ m A' - a ^ l ^ m A ∈ RingHom.ker x₀.baseHom := hk ▸ belong
       exact sub_eq_zero.1 (by simpa only [RingHom.mem_ker, map_sub] using belongKer)

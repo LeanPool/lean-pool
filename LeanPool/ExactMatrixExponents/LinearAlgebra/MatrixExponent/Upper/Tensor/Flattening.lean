@@ -45,7 +45,7 @@ def firstFlattening (T : Tensor Coeff X Y Z) : Matrix (Y × Z) X Coeff :=
   fun yz x => T x yz.1 yz.2
 
 /-- The finite dimension of the space spanned by the first-leg slices. -/
-def flatteningRank [Fintype X] (T : Tensor Coeff X Y Z) : ℕ :=
+def flatteningRank (T : Tensor Coeff X Y Z) : ℕ :=
   (firstFlattening T).rank
 
 theorem firstFlattening_restrict [Fintype X] [Fintype Y] [Fintype Z]
@@ -68,7 +68,7 @@ theorem firstFlattening_restrict [Fintype X] [Fintype Y] [Fintype Z]
   ring
 
 theorem flatteningRank_mono [Fintype X] [Fintype Y] [Fintype Z]
-    [Fintype U] [Finite V] [Finite W]
+    [Finite U] [Finite V] [Finite W]
     {T : Tensor Coeff X Y Z} {S : Tensor Coeff U V W} (h : Restricts T S) :
     flatteningRank S ≤ flatteningRank T := by
   let : Fintype V := Fintype.ofFinite V
@@ -78,7 +78,7 @@ theorem flatteningRank_mono [Fintype X] [Fintype Y] [Fintype Z]
   rw [firstFlattening_restrict]
   exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_right _ _)
 
-@[simp] theorem flatteningRank_zero [Fintype X] :
+@[simp] theorem flatteningRank_zero :
     flatteningRank (0 : Tensor Coeff X Y Z) = 0 := by
   exact Matrix.rank_zero
 
@@ -87,7 +87,7 @@ theorem flatteningRank_le_card [Fintype X] (T : Tensor Coeff X Y Z) :
   Matrix.rank_le_card_width _
 
 /-- An identity minor certifies a lower bound directly from coefficients. -/
-theorem card_le_flatteningRank_of_identity [Fintype X]
+theorem card_le_flatteningRank_of_identity [Finite X]
     {I : Type*} [Fintype I] [DecidableEq I]
     (T : Tensor Coeff X Y Z) (rows : I → Y × Z) (cols : I → X)
     (hidentity : ∀ i j, T (cols j) (rows i).1 (rows i).2 =
@@ -112,15 +112,16 @@ theorem card_le_flatteningRank_of_identity [Fintype X]
     simpa only [Fintype.card_fin] using h
 
 /-- Flattening rank is bounded by every actual rank-one decomposition. -/
-theorem flatteningRank_le_of_rankAtMost [Fintype X] [Finite Y] [Finite Z]
+theorem flatteningRank_le_of_rankAtMost [Finite X] [Finite Y] [Finite Z]
     {T : Tensor Coeff X Y Z} {r : ℕ} (h : Tensor.RankAtMost T r) :
     flatteningRank T ≤ r := by
+  let : Fintype X := Fintype.ofFinite X
   let : Fintype Y := Fintype.ofFinite Y
   let : Fintype Z := Fintype.ofFinite Z
   have h' := flatteningRank_mono ((rankAtMost_iff_natTensor_restricts T r).mp h)
   simpa only [flatteningRank_natTensor] using h'
 
-theorem flatteningRank_le_rank [Fintype X] [Finite Y] [Finite Z]
+theorem flatteningRank_le_rank [Finite X] [Finite Y] [Finite Z]
     (T : Tensor Coeff X Y Z) : flatteningRank T ≤ rank T :=
   flatteningRank_le_of_rankAtMost (rank_spec T)
 
@@ -172,9 +173,11 @@ private def insertBlockRows [DecidableEq Y] [DecidableEq Z]
 /-- Ordinary matrix rank is additive on block diagonal matrices. This is a
 statement about ranges of linear maps, with no tensor rank additivity premise. -/
 theorem blockMatrix_rank {m n p q : Type*}
-    [Finite m] [Fintype n] [Finite p] [Fintype q]
+    [Finite m] [Finite n] [Finite p] [Finite q]
     (A : Matrix m n Coeff) (B : Matrix p q Coeff) :
     Matrix.rank (blockMatrix A B) = A.rank + B.rank := by
+  let : Fintype n := Fintype.ofFinite n
+  let : Fintype q := Fintype.ofFinite q
   let : Fintype m := Fintype.ofFinite m
   let : Fintype p := Fintype.ofFinite p
   have hblock : blockMatrix A B = Matrix.fromBlocks A 0 0 B := by
@@ -206,8 +209,8 @@ theorem blockMatrix_rank {m n p q : Type*}
   let ep :
       ((LinearMap.range A.mulVecLin).prod (LinearMap.range B.mulVecLin)) ≃ₗ[Coeff]
         (LinearMap.range A.mulVecLin) × (LinearMap.range B.mulVecLin) :=
-    { toFun := fun x => (⟨x.1.1, x.2.1⟩, ⟨x.1.2, x.2.2⟩)
-      invFun := fun x => ⟨(x.1.1, x.2.1), ⟨x.1.2, x.2.2⟩⟩
+    { toFun := fun x => (⟨x.val.1, x.property.1⟩, ⟨x.val.2, x.property.2⟩)
+      invFun := fun x => ⟨(x.1.val, x.2.val), ⟨x.1.property, x.2.property⟩⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl
@@ -216,17 +219,18 @@ theorem blockMatrix_rank {m n p q : Type*}
     (Matrix.fromBlocks A 0 0 B).rank =
         Module.finrank Coeff
           ((LinearMap.range A.mulVecLin).prod (LinearMap.range B.mulVecLin)) :=
-      (e.ofSubmodules _ _ hmap).finrank_eq
+      (Matrix.finrank_range_mulVecLin _).symm.trans (e.ofSubmodules _ _ hmap).finrank_eq
     _ = Module.finrank Coeff
         ((LinearMap.range A.mulVecLin) × (LinearMap.range B.mulVecLin)) :=
       ep.finrank_eq
-    _ = A.rank + B.rank := Module.finrank_prod
+    _ = A.rank + B.rank := by
+      rw [Module.finrank_prod, Matrix.finrank_range_mulVecLin, Matrix.finrank_range_mulVecLin]
 
 /-- The cross rows of a full tensor direct sum are all zero; removing exactly
 these rows leaves the block diagonal matrix without changing its rank. -/
 theorem flatteningRank_blockSum_eq_blockMatrix_rank
-    [Fintype X] [Finite Y] [Finite Z]
-    [Fintype U] [Finite V] [Finite W]
+    [Finite X] [Finite Y] [Finite Z]
+    [Finite U] [Finite V] [Finite W]
     (T : Tensor Coeff X Y Z) (S : Tensor Coeff U V W) :
     flatteningRank (blockSum T S) =
       Matrix.rank (blockMatrix (firstFlattening T) (firstFlattening S)) := by
@@ -256,8 +260,8 @@ theorem flatteningRank_blockSum_eq_blockMatrix_rank
     rw [hsub] at h
     exact h
 
-theorem flatteningRank_blockSum [Fintype X] [Finite Y] [Finite Z]
-    [Fintype U] [Finite V] [Finite W]
+theorem flatteningRank_blockSum [Finite X] [Finite Y] [Finite Z]
+    [Finite U] [Finite V] [Finite W]
     (T : Tensor Coeff X Y Z) (S : Tensor Coeff U V W) :
     flatteningRank (blockSum T S) = flatteningRank T + flatteningRank S := by
   let : Fintype V := Fintype.ofFinite V

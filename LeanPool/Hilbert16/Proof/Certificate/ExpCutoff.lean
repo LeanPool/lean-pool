@@ -40,7 +40,7 @@ Let e = Real.exp 1. The Mathlib theorem `Real.exp_one_gt_two` gives 2 < e.
 For every positive natural n, 2^n < e^n: the n = 1 case is this inequality;
 the induction step is 2^(n+1) = 2^n*2 < e^n*2 < e^n*e = e^(n+1),
 using positivity of 2 and e^n. At n = 960 this gives s < e^960.
-Mathlib's `Real.exp_nat_mul`, at real argument 1 and natural multiplier 960,
+Mathlib's `Real.exp_natCast_mul`, at real argument 1 and natural multiplier 960,
 identifies e^960 with exp(960). Hence 0 < s < exp(960).
 
 Write B = exp(960). Since s and B are positive, 1/B < 1/s: multiply this
@@ -75,7 +75,7 @@ theorem exp_cutoff (x : ℤ) (hx : x ≤ -(bits : ℤ) * scale) :
   have harg : (x : ℝ) / (scale : ℝ) ≤ -(bits : ℝ) :=
     (div_le_iff₀ hspos).2 hx'
   have hpower : (scale : ℝ) < Real.exp (bits : ℝ) := by
-    rw [hs, ← mul_one (bits : ℝ), Real.exp_nat_mul]
+    rw [hs, ← mul_one (bits : ℝ), Real.exp_natCast_mul]
     exact pow_lt_pow_left₀ Real.exp_one_gt_two (by norm_num) (by decide : bits ≠ 0)
   have hcut : Real.exp (-(bits : ℝ)) < 1 / (scale : ℝ) := by
     rw [Real.exp_neg, ← one_div]

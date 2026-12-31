@@ -51,7 +51,7 @@ theorem ends_bound (π : RoadPair P g n) (L : ℕ) (φ : ℝ) (x : World π.U Bl
       gj wj : ℤ}
     (h : primaryNode π L φ j x = some (gj, wj)) :
     |abCoord g ((1 / (n : ℝ)) • toPlane
-      ((copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gj)) 0 - j| ≤
+      ((copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gj)) 0 - j| ≤
       9 * ((g.s : ℝ) / 1000) := by
   have hG := BlockWalkChainAux.longOK_of_tracking π (completionWorld π L .primary x) htr
   have a := (hG (gj : ℝ)).1
@@ -80,9 +80,9 @@ theorem ae_good_join (π : RoadPair P g n) (L : ℕ) (hL : 0 < L) (φ : ℝ) (hs
     w ∧
       1 ≤ w.length ∧
       (∀ gm wm : ℤ, primaryNode π L φ (selectedEnd π L φ m x) x = some (gm, wm) →
-        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
       (∀ gm wm : ℤ, primaryNode π L φ (selectedEnd π L φ (m + 1) x) x = some (gm, wm) →
-        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm))
+        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm))
     (htrack : ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
       BlockWalkIntegrableAux.CopyTracks π (longRoad g n) (completionWorld π L .primary x)) :
     ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L φ m x = some w ∧
@@ -111,7 +111,8 @@ theorem ae_good_join (π : RoadPair P g n) (L : ℕ) (hL : 0 < L) (φ : ℝ) (hs
 
 /-- The period cost of the level `i` is measurable. -/
 theorem measurable_roadPeriodCost {Ω : Type*} [MeasurableSpace Ω] {env : Ω → Config}
-    {R : Ω → ParametrizedWalk} (he : Measurable env) (hR : Measurable (fun x => (R x).1)) (i : ℤ) :
+    {R : Ω → ParametrizedWalk} (he : Measurable env) (hR : Measurable (fun x => (R x).val))
+        (i : ℤ) :
     Measurable (fun x => roadPeriodCost (env x) (R x) i) := by
   have h0 := copyMeasurable_forward (0 : Plane →L[ℝ] ℝ) 1 (w := env) he hR
     (a := fun x => cutParameter (R x) i) (b := fun x => cutParameter (R x) ((i : ℝ) + 1))
@@ -160,20 +161,22 @@ theorem integrable_period (π : RoadPair P g n) (L : ℕ) (hL : 0 < L) (φ : ℝ
           (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + ((W
           m).length : ℤ)) ∧
           (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-            (Rw x).1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
+            (Rw x).val.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
           (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-            (Rw x).1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) =
+            (Rw x).val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) +
+                k) =
             (W m).2.2.getVert i) ∧
           (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length : ℝ) →
-            (Rw x).1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+            (Rw x).val.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
           (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-            (Rw x).1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) +
+            (Rw x).val.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) +
+                k : ℤ) : ℝ) +
             y) = θ m y / (D : ℝ)))
       (_hy₀ : ∀ m : ℤ, ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
         selectedEnd π L φ m (mergeWorld (tube m) x y₀) = selectedEnd π L φ m x ∧
         selectedEnd π L φ (m + 1) (mergeWorld (tube m) x y₀) = selectedEnd π L φ (m + 1) x ∧
         blockWalk π L φ m (mergeWorld (tube m) x y₀) = blockWalk π L φ m x)
-      (_hmeas : Measurable (fun x : World π.U BlockLabel => (Rw x).1)) (i : ℤ),
+      (_hmeas : Measurable (fun x : World π.U BlockLabel => (Rw x).val)) (i : ℤ),
       Integrable (fun x : World π.U BlockLabel => roadPeriodCost x.1 (Rw x) i) (worldLaw P π.U
       BlockLabel) := by
   intro Lb tube y₀ conn hconn blk Rw hRw hy₀ hmeas i

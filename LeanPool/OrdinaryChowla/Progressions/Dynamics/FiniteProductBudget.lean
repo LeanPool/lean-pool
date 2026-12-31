@@ -44,7 +44,7 @@ theorem product_denominator_le_budget {α : Type*} [Fintype α] (m : α → ℕ)
     _ ≤ ∏ _a : α, Real.exp p := Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun index _ =>
       hm index)
     _ = Real.exp ((Fintype.card α : ℝ) * p) := by
-      rw [Finset.prod_const, Finset.card_univ, Real.exp_nat_mul]
+      rw [Finset.prod_const, Finset.card_univ, Real.exp_natCast_mul]
     _ ≤ Real.exp (p ^ 2) := Real.exp_le_exp.mpr (by nlinarith)
 
 theorem exists_finiteProductReconstruction_budget (C : ℕ) :

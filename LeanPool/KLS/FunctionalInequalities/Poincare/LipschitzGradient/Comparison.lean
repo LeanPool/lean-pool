@@ -98,7 +98,8 @@ theorem holds_ofPreEnergy_of_localSlope (hac : (ν : Measure V) ≪ m)
   have hreal :
     ProbabilityTheory.variance g (ν : Measure V) ≤
       (C : ℝ) * ∫ x, ‖gradient g x‖ ^ 2 ∂(ν : Measure V) :=
-    (ENNReal.ofReal_le_ofReal_iff (mul_nonneg C.2 (integral_nonneg fun x ↦ sq_nonneg _))).mp
+    (ENNReal.ofReal_le_ofReal_iff (mul_nonneg C.val_nonneg
+        (integral_nonneg fun x ↦ sq_nonneg _))).mp
       hlit
   change
     L2.variance ν (hg.memLp.toLp g) ≤

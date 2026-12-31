@@ -236,7 +236,7 @@ private theorem cuff_box_continuous
   have h3 : ContinuousOn (fun p : ℝ × ℝ => μ c p.1) {p | p ∈ cuffBox ∧ 1 ≤ p.2} :=
     (hμα c hc).1.cont.comp continuous_fst.continuousOn hfst
   have h4 : ContinuousOn (fun p : ℝ × ℝ => ((pi (μ c p.1) : Circle) : ℂ)) {p | p ∈ cuffBox ∧ 1
-    ≤ p.2} := continuous_subtype_val.comp_continuousOn (hpic.comp h3 hμm)
+    ≤ p.2} := continuous_subtypeVal.comp_continuousOn (hpic.comp h3 hμm)
   have h5 : ContinuousOn (fun p : ℝ × ℝ => ((p.2 : ℝ) : ℂ) * ((pi (μ c p.1) : Circle) : ℂ)) {p |
     p ∈ cuffBox ∧ 1 ≤ p.2} := (Complex.continuous_ofReal.comp continuous_snd).continuousOn.mul h4
   have h2 : ContinuousOn (Φ c) {p | p ∈ cuffBox ∧ 1 ≤ p.2} := by
@@ -441,12 +441,12 @@ private theorem cuff_boxes_cover_annulus
       · change (‖z‖ : ℂ) * (z / ‖z‖) = z
         have : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hnp
         field_simp
-    obtain ⟨c, hc, hb⟩ := hF.topCover (pE u).1 (pE u).2
+    obtain ⟨c, hc, hb⟩ := hF.topCover (pE u).val (pE u).property
     obtain ⟨m, hm, h2⟩ := (hμα c hc).1.exists_of_mem hb
     refine ⟨c, hc, (m, ‖z‖), ⟨hm, norm_nonneg _, hn2⟩, ?_⟩
     rw [hΦhigh c hn, hmemray]
     simp only
-    rw [h2, hpi _ (pE u).2]
+    rw [h2, hpi _ (pE u).property]
     simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply, hu]
     exact hcz
 
@@ -584,7 +584,7 @@ theorem exists_cuff_boxes [Finite ι] (hman : ∀ x : T, IsManifoldPoint x) (hD 
     rw [continuousOn_iff_continuous_domRestrict]
     have : (discBd E).domRestrict pi = fun y => pE.symm y := by
       funext y
-      exact hpi y.1 y.2
+      exact hpi y.val y.property
     rw [this]
     exact pE.symm.continuous
   have hpiinj : InjOn pi (discBd E) := fun a ha b hb he => by

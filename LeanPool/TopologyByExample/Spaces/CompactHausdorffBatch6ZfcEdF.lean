@@ -160,7 +160,7 @@ private theorem exists_dense_cozero_subset_of_isOpen [CompletelyRegularSpace X]
     have hxO : x ∈ O := ⟨hxW, hF ▸ hxcl⟩
     obtain ⟨g, hgcont, hgx, hgO⟩ := CompletelyRegularSpace.completely_regular_isOpen x O hOo hxO
     let h : C(X, ℝ) :=
-      ⟨fun y ↦ 1 - (g y : ℝ), continuous_const.sub (continuous_subtype_val.comp hgcont)⟩
+      ⟨fun y ↦ 1 - (g y : ℝ), continuous_const.sub (continuous_subtypeVal.comp hgcont)⟩
     let C : Set X := {y : X | h y ≠ 0}
     have hxC : x ∈ C := by
       change 1 - (g x : ℝ) ≠ 0
@@ -644,7 +644,7 @@ def clopen (a : MeasureAlg) : Set Space := {φ : Space | φ.val a = true}
 /-- `clopen a` is clopen in `Space`. -/
 theorem isClopen_clopen (a : MeasureAlg) : IsClopen (clopen a) := by
   have hcont : Continuous fun φ : Space ↦ φ.val a :=
-    (continuous_apply a).comp continuous_subtype_val
+    (continuous_apply a).comp continuous_subtypeVal
   have hEq : clopen a = (fun φ : Space ↦ φ.val a) ⁻¹' {true} := rfl
   rw [hEq]
   exact ⟨isClosed_singleton.preimage hcont, (isOpen_discrete _).preimage hcont⟩
@@ -1248,7 +1248,7 @@ theorem isOpen_baseNhd (t : I) {r : ℝ} (hr : 0 < r) : IsOpen (baseNhd t r) := 
       simpa [h] using h2
   rw [hEq]
   have hc1 : Continuous (fun x : Space ↦ |(x.base : ℝ) - (t : ℝ)|) :=
-    ((continuous_subtype_val.comp continuous_base).sub continuous_const).abs
+    ((continuous_subtypeVal.comp continuous_base).sub continuous_const).abs
   have hc2 : Continuous (fun x : Space ↦ emb x (some t)) :=
     (continuous_apply (some t)).comp continuous_emb
   exact (isOpen_Iio.preimage hc1).inter (isOpen_Iio.preimage hc2)
@@ -1440,7 +1440,7 @@ private theorem isEmbedding_height_openHair (t : I) :
       funext x
       simp [emb, x.property.1]
     rw [hEq]
-    exact ((continuous_apply (some t)).comp continuous_emb).comp continuous_subtype_val
+    exact ((continuous_apply (some t)).comp continuous_emb).comp continuous_subtypeVal
   have hinj : Injective (fun x : openHair t ↦ (x.val.height : ℝ)) := fun x y h ↦ by
     apply Subtype.ext
     cases hx : x.val with | mk bx hx' =>
@@ -1491,7 +1491,7 @@ private theorem hair_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
       ∀ y ∈ (Subtype.val : S → Space) ⁻¹' openHair t,
         ∃ N : Set S, IsOpen N ∧ y ∈ N ∧ {m ∈ M | (m ∩ N).Nonempty}.Finite := by
   let HS : Set S := (Subtype.val : S → Space) ⁻¹' openHair t
-  have hHSo : IsOpen HS := (isOpen_openHair t).preimage continuous_subtype_val
+  have hHSo : IsOpen HS := (isOpen_openHair t).preimage continuous_subtypeVal
   have hemb : IsEmbedding (fun y : HS ↦ (y.val.val.height : ℝ)) := by
     let f : HS → openHair t := fun y ↦ ⟨y.val.val, y.property⟩
     have hf_ind : IsInducing f := by
@@ -1499,8 +1499,8 @@ private theorem hair_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
         change IsInducing ((Subtype.val : S → Space) ∘ (Subtype.val : HS → S))
         exact IsInducing.subtypeVal.comp IsInducing.subtypeVal
       exact IsInducing.of_comp (f := f) (g := Subtype.val)
-        (continuous_subtype_val.comp continuous_subtype_val |>.subtype_mk _)
-        continuous_subtype_val hcomp
+        (continuous_subtypeVal.comp continuous_subtypeVal |>.subtype_mk _)
+        continuous_subtypeVal hcomp
     have hf : IsEmbedding f :=
       ⟨hf_ind, fun y₁ y₂ h ↦ Subtype.ext (Subtype.ext
         (congrArg (Subtype.val : openHair t → Space) h))⟩
@@ -1511,7 +1511,7 @@ private theorem hair_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
   let covH : Set (Set HS) := (fun u : Set S ↦ (Subtype.val : HS → S) ⁻¹' u) '' U
   have hcovHo : ∀ v ∈ covH, IsOpen v := by
     rintro _ ⟨u, huU, rfl⟩
-    exact (hUo u huU).preimage continuous_subtype_val
+    exact (hUo u huU).preimage continuous_subtypeVal
   have hcovH : ⋃₀ covH = Set.univ := by
     ext y
     simp only [mem_sUnion, mem_univ, iff_true, covH]
@@ -1575,12 +1575,12 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
   choose uB rB huBU hrBpos hrBsub using hpickB
   let IB : BS → Set I := fun x ↦ {t : I | |(t : ℝ) - (x.val.val.base : ℝ)| < rB x}
   have hIBo : ∀ x : BS, IsOpen (IB x) := fun x ↦
-    isOpen_Iio.preimage ((continuous_subtype_val.sub continuous_const).abs)
+    isOpen_Iio.preimage ((continuous_subtypeVal.sub continuous_const).abs)
   let G : Set I := ⋃ x : BS, IB x
   have hGo : IsOpen G := isOpen_iUnion hIBo
   have : ParacompactSpace G := inferInstance
   let covG : BS → Set G := fun x ↦ (Subtype.val : G → I) ⁻¹' IB x
-  have hcovGo : ∀ x : BS, IsOpen (covG x) := fun x ↦ (hIBo x).preimage continuous_subtype_val
+  have hcovGo : ∀ x : BS, IsOpen (covG x) := fun x ↦ (hIBo x).preimage continuous_subtypeVal
   have hcovG : ⋃ x : BS, covG x = Set.univ := by
     ext ⟨t, htG⟩
     simp only [mem_iUnion, mem_preimage, mem_univ, iff_true, covG]
@@ -1617,10 +1617,10 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
         refine ⟨h1, fun h ↦ ?_⟩
         simpa [h] using h2
     rw [hEq]
-    have hc1 : Continuous (fun y : S ↦ y.val.base) := continuous_base.comp continuous_subtype_val
+    have hc1 : Continuous (fun y : S ↦ y.val.base) := continuous_base.comp continuous_subtypeVal
     have hc2 : Continuous (fun y : S ↦ emb y.val (some (xW a).val.val.base)) :=
       ((continuous_apply (some (xW a).val.val.base)).comp continuous_emb).comp
-        continuous_subtype_val
+        continuous_subtypeVal
     exact ((hW'o a).preimage hc1).inter (isOpen_Iio.preimage hc2)
   · intro y
     by_cases hyG : y.val.base ∈ G
@@ -1629,7 +1629,7 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
       let O' : Set I := (Subtype.val : G → I) '' O
       have hO'o : IsOpen O' := hGo.isOpenEmbedding_subtypeVal.isOpenMap _ hOo
       let N : Set S := (fun z : S ↦ z.val.base) ⁻¹' O'
-      have hNo : IsOpen N := hO'o.preimage (continuous_base.comp continuous_subtype_val)
+      have hNo : IsOpen N := hO'o.preimage (continuous_base.comp continuous_subtypeVal)
       refine ⟨N, hNo.mem_nhds ⟨⟨y.val.base, hyG⟩, hyO, rfl⟩, hTfin.subset ?_⟩
       rintro a ⟨z, hzV, hzN⟩
       rcases hzN with ⟨t₁, ht₁O, ht₁eq⟩
@@ -1639,7 +1639,7 @@ private theorem base_locallyFinite_refinement (S : Set Space) {U : Set (Set S)}
         refine lt_of_le_of_ne y.val.height.property.1 (Ne.symm fun h0 ↦ hyG ?_)
         exact mem_iUnion.2 ⟨⟨y, h0⟩, by simp [IB, hrBpos]⟩
       let N : Set S := (Subtype.val : S → Space) ⁻¹' openHair y.val.base
-      have hNo : IsOpen N := (isOpen_openHair y.val.base).preimage continuous_subtype_val
+      have hNo : IsOpen N := (isOpen_openHair y.val.base).preimage continuous_subtypeVal
       refine ⟨N, hNo.mem_nhds ⟨rfl, hypos⟩, finite_empty.subset ?_⟩
       rintro a ⟨z, hzV, hzN⟩
       exact hyG (hzN.1 ▸ hW'subG a hzV.1)
@@ -1669,7 +1669,7 @@ private theorem base_and_hair_decomposition (S : Set Space) {U : Set (Set S)}
     base_locallyFinite_refinement S hUo hUcov
   let HS : I → Set S := fun t ↦ (Subtype.val : S → Space) ⁻¹' openHair t
   have hHSo : ∀ t : I, IsOpen (HS t) := fun t ↦
-    (isOpen_openHair t).preimage continuous_subtype_val
+    (isOpen_openHair t).preimage continuous_subtypeVal
   let D : I → Set S := fun t ↦
     if _ : ∃ a : α, t ∈ W' a ∧ t ≠ xW a then ∅
     else if h : ∃ a : α, t ∈ W' a then
@@ -1695,7 +1695,7 @@ private theorem base_and_hair_decomposition (S : Set Space) {U : Set (Set S)}
       rw [hEq]
       exact (hHSo t).inter
         (isOpen_Ioi.preimage (((continuous_apply (some t)).comp continuous_emb).comp
-          continuous_subtype_val))
+          continuous_subtypeVal))
     · exact hHSo t
   · intro y
     by_cases hVmem : ∃ a : α, y ∈ V a
@@ -1731,8 +1731,8 @@ private theorem base_and_hair_decomposition (S : Set Space) {U : Set (Set S)}
     by_cases hne : y.val.base ≠ xW a
     · let N : Set S := {z : S | z.val.base ∈ W' a ∧ z.val.base ≠ xW a}
       have hNo : IsOpen N :=
-        ((hWr a).1.preimage (continuous_base.comp continuous_subtype_val)).inter
-          (isOpen_ne_fun (continuous_base.comp continuous_subtype_val) continuous_const)
+        ((hWr a).1.preimage (continuous_base.comp continuous_subtypeVal)).inter
+          (isOpen_ne_fun (continuous_base.comp continuous_subtypeVal) continuous_const)
       refine ⟨N, hNo, ⟨haW, hne⟩, fun t ↦ disjoint_left.2 fun z hzN hzD ↦ ?_⟩
       have hzt : z.val.base = t := (hDsub t hzD).1
       have hcond : ∃ a' : α, t ∈ W' a' ∧ t ≠ xW a' := ⟨a, hzt ▸ hzN.1, hzt ▸ hzN.2⟩
@@ -1741,7 +1741,7 @@ private theorem base_and_hair_decomposition (S : Set Space) {U : Set (Set S)}
     · push Not at hne
       by_cases h1 : ∃ a' : α, y.val.base ∈ W' a' ∧ y.val.base ≠ xW a'
       · let N : Set S := (fun z : S ↦ z.val.base) ⁻¹' W' a
-        have hNo : IsOpen N := (hWr a).1.preimage (continuous_base.comp continuous_subtype_val)
+        have hNo : IsOpen N := (hWr a).1.preimage (continuous_base.comp continuous_subtypeVal)
         refine ⟨N, hNo, haW, fun t ↦ disjoint_left.2 fun z hzN hzD ↦ ?_⟩
         have hzt : z.val.base = t := (hDsub t hzD).1
         have hcond : ∃ a' : α, t ∈ W' a' ∧ t ≠ xW a' := by
@@ -1772,9 +1772,9 @@ private theorem base_and_hair_decomposition (S : Set Space) {U : Set (Set S)}
               refine ⟨h1', fun h ↦ ?_⟩
               simpa [h] using h2'
           rw [hEq]
-          exact ((hWr a).1.preimage (continuous_base.comp continuous_subtype_val)).inter
+          exact ((hWr a).1.preimage (continuous_base.comp continuous_subtypeVal)).inter
             (isOpen_Iio.preimage (((continuous_apply (some y.val.base)).comp continuous_emb).comp
-              continuous_subtype_val))
+              continuous_subtypeVal))
         have hyN : y ∈ N := ⟨haW, fun _ ↦ by rw [hyB]; exact hr₀pos⟩
         refine ⟨N, hNo, hyN, fun t ↦ disjoint_left.2 fun z hzN hzD ↦ ?_⟩
         have hzt : z.val.base = t := (hDsub t hzD).1
@@ -1830,7 +1830,7 @@ theorem hereditarilyParacompactSpace : HereditarilyParacompactSpace Space := ⟨
       have hyH : y ∈ (Subtype.val : S → Space) ⁻¹' openHair y.val.base := ⟨rfl, hypos⟩
       obtain ⟨N, hNo, hyN, hNfin⟩ := hMHlf y.val.base y hyH
       have hHSo : IsOpen ((Subtype.val : S → Space) ⁻¹' openHair y.val.base) :=
-        (isOpen_openHair y.val.base).preimage continuous_subtype_val
+        (isOpen_openHair y.val.base).preimage continuous_subtypeVal
       refine ⟨T₁ ∩ (N ∩ (Subtype.val : S → Space) ⁻¹' openHair y.val.base),
         inter_mem hT₁nhd (inter_mem (hNo.mem_nhds hyN) (hHSo.mem_nhds hyH)),
         ((hT₁fin.image V).union hNfin).subset ?_⟩
@@ -1854,7 +1854,7 @@ theorem continuous_baseMap : Continuous baseMap := by
   refine continuous_induced_rng.2 (continuous_pi fun γ ↦ ?_)
   change Continuous (fun t : I ↦ emb (baseMap t) γ)
   cases γ with
-  | none => exact continuous_subtype_val
+  | none => exact continuous_subtypeVal
   | some u =>
     have hEq : (fun t : I ↦ emb (baseMap t) (some u)) = fun _ ↦ (0 : ℝ) := by
       funext t
@@ -1878,7 +1878,7 @@ theorem continuous_hairMap (t : I) : Continuous (hairMap t) := by
       have hEq : (fun s : I ↦ emb (hairMap u s) (some u)) = fun s : I ↦ (s : ℝ) := by
         funext s; simp [hairMap, emb]
       rw [hEq]
-      exact continuous_subtype_val
+      exact continuous_subtypeVal
     · have hEq : (fun s : I ↦ emb (hairMap t s) (some u)) = fun _ ↦ (0 : ℝ) := by
         funext s; simp [hairMap, emb, hu]
       rw [hEq]

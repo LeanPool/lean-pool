@@ -32,8 +32,8 @@ private theorem hcoords :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
-        ∀ w ∈ FootprintVertices (DiamondTile K.1), (0 : ℤ) ≤ w.im ∧ w.im ≤ (2 : ℤ) * n ∧ -n ≤
+        let n : Int := K.val
+        ∀ w ∈ FootprintVertices (DiamondTile K.val), (0 : ℤ) ≤ w.im ∧ w.im ≤ (2 : ℤ) * n ∧ -n ≤
             w.re ∧ w.re ≤ n ∧ -w.im - (1 : ℤ) ≤ w.re ∧ w.re ≤ w.im + (1 : ℤ) ∧ -((2 : ℤ) * n -
             w.im + (1 : ℤ)) ≤ w.re ∧ w.re ≤ (2 : ℤ) * n - w.im + (1 : ℤ) ) := by
   classical
@@ -44,24 +44,24 @@ private theorem hz' :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (z : GaussianInt), (z -
-            (P5352T2PlacementData K.1 (2 : Fin (3 : ℕ))).1.1 ∈ FootprintVertices
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (z : GaussianInt), (z -
+            (P5352T2PlacementData K.val (2 : Fin (3 : ℕ))).1.1 ∈ FootprintVertices
             (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1) → (
-        let n : Int := K.1
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
-        ((P5352T2PlacementData K.1 2).1.1 = M) → (((P5352T2Sources K hk 0).1 = DiamondTile
-            K.1) → (z - M ∈ FootprintVertices (DiamondTile K.1)))) ) := by
+        ((P5352T2PlacementData K.val 2).1.1 = M) → (((P5352T2Sources K hk 0).1 = DiamondTile
+            K.val) → (z - M ∈ FootprintVertices (DiamondTile K.val)))) ) := by
   classical
   intro K hk z hzM n M hM hA
-  simpa [hM] using (show z - (P5352T2PlacementData K.1 2).1.1 ∈
-    FootprintVertices (DiamondTile K.1) by simpa [hA] using hzM)
+  simpa [hM] using (show z - (P5352T2PlacementData K.val 2).1.1 ∈
+    FootprintVertices (DiamondTile K.val) by simpa [hA] using hzM)
 
 private theorem hzr :
     (by
       classical
       exact
         ∀ (K : DiamondParameter), ∀ (z : GaussianInt),
-        let n : Int := K.1
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
         ((0 : ℤ) ≤ z.im ∧ z.im ≤ (2 : ℤ) * n ∧ -n ≤ z.re ∧ z.re ≤ n ∧ -z.im - (1 : ℤ) ≤ z.re ∧
             z.re ≤ z.im + (1 : ℤ) ∧ -((2 : ℤ) * n - z.im + (1 : ℤ)) ≤ z.re ∧ z.re ≤ (2 : ℤ) * n -
@@ -79,15 +79,16 @@ private theorem hzi :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (z : GaussianInt), (∀ (y :
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (z : GaussianInt), (∀ (y :
             GaussianInt), y = z ∨ y = z + (1 : GaussianInt) ∨ y = z - (1 : GaussianInt) ∨ y = z +
             ⟨(0 : ℤ), (1 : ℤ)⟩ ∨ y = z - ⟨(0 : ℤ), (1 : ℤ)⟩ → y ∈ FootprintVertices
-            (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1 ∨ y - (P5352T2PlacementData K.1 (2 :
+            (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1 ∨ y - (P5352T2PlacementData K.val (2 :
             Fin (3 : ℕ))).1.1 ∈ FootprintVertices (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1) → (
-        let n : Int := K.1
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
-        ((P5352T2PlacementData K.1 2).1.1 = M) → (((P5352T2Sources K hk 0).1 = DiamondTile
-            K.1) → ((∀ (w : GaussianInt), (w ∈ FootprintVertices (DiamondTile K.1)) → (0 ≤ w.im ∧
+        ((P5352T2PlacementData K.val 2).1.1 = M) → (((P5352T2Sources K hk 0).1 = DiamondTile
+            K.val) → ((∀ (w : GaussianInt), (w ∈ FootprintVertices (DiamondTile K.val)) →
+        (0 ≤ w.im ∧
             w.im ≤ 2*n ∧ -n ≤ w.re ∧ w.re ≤ n ∧ -w.im-1 ≤ w.re ∧ w.re ≤ w.im+1 ∧ -(2*n-w.im+1) ≤
             w.re ∧ w.re ≤ 2*n-w.im+1)) → (((0 : ℤ) ≤ z.im ∧ z.im ≤ (2 : ℤ) * n ∧ -n ≤ z.re ∧ z.re
             ≤ n ∧ -z.im - (1 : ℤ) ≤ z.re ∧ z.re ≤ z.im + (1 : ℤ) ∧ -((2 : ℤ) * n - z.im + (1 :
@@ -147,10 +148,10 @@ private theorem foot :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ∀ (a : ℤ), ∀ (b : ℤ), (0 : ℤ) ≤ b ∧ b ≤ (2 : ℤ) * n ∧ -n ≤ a ∧ a ≤ n ∧ -b - (1 : ℤ) ≤ a ∧
             a ≤ b + (1 : ℤ) ∧ -((2 : ℤ) * n - b + (1 : ℤ)) ≤ a ∧ a ≤ (2 : ℤ) * n - b + (1 : ℤ) →
-            ⟨a, b⟩ ∈ FootprintVertices (DiamondTile K.1) ) := by
+            ⟨a, b⟩ ∈ FootprintVertices (DiamondTile K.val) ) := by
   classical
   intro K n a b hb
   apply (P5352T2DomainRows K ⟨a,b⟩).1.mpr
@@ -161,27 +162,27 @@ private theorem cellD :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ∀ (a : ℤ), ∀ (b : ℤ), (0 : ℤ) ≤ b ∧ b < (2 : ℤ) * n ∧ -(b + (1 : ℤ)) ≤ a ∧ a < b + (1 :
-            ℤ) ∧ -((2 : ℤ) * n - b) ≤ a ∧ a < (2 : ℤ) * n - b → ⟨a, b⟩ ∈ DiamondCellDomain K.1 )
+            ℤ) ∧ -((2 : ℤ) * n - b) ≤ a ∧ a < (2 : ℤ) * n - b → ⟨a, b⟩ ∈ DiamondCellDomain K.val )
             := by
   classical
   intro K n a b hb
-  apply (P4194T1DiamondCellRows K.1 ⟨a,b⟩).1.mpr
+  apply (P4194T1DiamondCellRows K.val ⟨a,b⟩).1.mpr
   simpa using hb
 
 private theorem coverCells :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (z : GaussianInt),
-        let n : Int := K.1
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (z : GaussianInt),
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
-        ((P5352T2PlacementData K.1 2).1.1 = M) → (((P5352T2Sources K hk 0).1 = DiamondTile
-            K.1) → ((z.re = n) → ((z = ⟨n,n⟩) → ((∀ (a : Int), ∀ (b : Int), (0 ≤ b ∧ b < 2*n ∧
+        ((P5352T2PlacementData K.val 2).1.1 = M) → (((P5352T2Sources K hk 0).1 = DiamondTile
+            K.val) → ((z.re = n) → ((z = ⟨n,n⟩) → ((∀ (a : Int), ∀ (b : Int), (0 ≤ b ∧ b < 2*n ∧
             -(b+1) ≤ a ∧ a < b+1 ∧ -(2*n-b) ≤ a ∧ a < 2*n-b) → ((⟨a,b⟩ : GaussianInt) ∈
-            DiamondCellDomain K.1)) → (∀ y : GaussianInt, y = z ∨ y = z-1 ∨ y = z-⟨0,1⟩ ∨ y =
-            z-1-⟨0,1⟩ → y ∈ (P5352T2Sources K hk 0).1.cells ∨ y-(P5352T2PlacementData K.1
+            DiamondCellDomain K.val)) → (∀ y : GaussianInt, y = z ∨ y = z-1 ∨ y = z-⟨0,1⟩ ∨ y =
+            z-1-⟨0,1⟩ → y ∈ (P5352T2Sources K hk 0).1.cells ∨ y-(P5352T2PlacementData K.val
             2).1.1 ∈ (P5352T2Sources K hk 0).1.cells))))) ) := by
   classical
   intro K hk z n M hM hA hzr hzc cellD y hy
@@ -189,25 +190,25 @@ private theorem coverCells :
   · right
     have hc := cellD (-n) n (by constructor <;> omega)
     rw [hzc, hM, hA, DiamondTile]
-    change (⟨n,n⟩ : GaussianInt)-M ∈ DiamondCellDomain K.1
+    change (⟨n,n⟩ : GaussianInt)-M ∈ DiamondCellDomain K.val
     rw [show (⟨n,n⟩ : GaussianInt)-M = ⟨-n,n⟩ by ext <;> simp [M]; ring]
     exact hc
   · left
     have hc := cellD (n-1) n (by constructor <;> omega)
     rw [hzc, hA, DiamondTile]
-    change (⟨n,n⟩ : GaussianInt)-1 ∈ DiamondCellDomain K.1
+    change (⟨n,n⟩ : GaussianInt)-1 ∈ DiamondCellDomain K.val
     rw [show (⟨n,n⟩ : GaussianInt)-1 = ⟨n-1,n⟩ by ext <;> simp ]
     exact hc
   · right
     have hc := cellD (-n) (n-1) (by constructor <;> omega)
     rw [hzc, hM, hA, DiamondTile]
-    change (⟨n,n⟩ : GaussianInt)-⟨0,1⟩-M ∈ DiamondCellDomain K.1
+    change (⟨n,n⟩ : GaussianInt)-⟨0,1⟩-M ∈ DiamondCellDomain K.val
     rw [show (⟨n,n⟩ : GaussianInt)-⟨0,1⟩-M = ⟨-n,n-1⟩ by ext <;> simp [M]; ring]
     exact hc
   · left
     have hc := cellD (n-1) (n-1) (by constructor <;> omega)
     rw [hzc, hA, DiamondTile]
-    change (⟨n,n⟩ : GaussianInt)-1-⟨0,1⟩ ∈ DiamondCellDomain K.1
+    change (⟨n,n⟩ : GaussianInt)-1-⟨0,1⟩ ∈ DiamondCellDomain K.val
     rw [show (⟨n,n⟩ : GaussianInt)-1-⟨0,1⟩ = ⟨n-1,n-1⟩ by ext <;> simp ]
     exact hc
 
@@ -215,13 +216,13 @@ private theorem hchildEast :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((1 : ℕ) < K.1) → (∀ (z : GaussianInt),
-        let n : Int := K.1
+        ∀ (K : DiamondParameter), ((1 : ℕ) < K.val) → (∀ (z : GaussianInt),
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
         (z.re = n) → ((∀ (a : Int), ∀ (b : Int), (0 ≤ b ∧ b ≤ 2*n ∧ -n ≤ a ∧ a ≤ n ∧ -b-1 ≤ a ∧ a
             ≤ b+1 ∧ -(2*n-b+1) ≤ a ∧ a ≤ 2*n-b+1) → ((⟨a,b⟩ : GaussianInt) ∈ FootprintVertices
-            (DiamondTile K.1))) → ((z+1 = ⟨n+1,n⟩) → ((z+1)-M ∈ FootprintVertices (DiamondTile
-            K.1))))) ) := by
+            (DiamondTile K.val))) → ((z+1 = ⟨n+1,n⟩) → ((z+1)-M ∈ FootprintVertices (DiamondTile
+            K.val))))) ) := by
   classical
   intro K hk z n M hzr foot hEc
   rw [hEc]
@@ -234,14 +235,14 @@ private theorem hparent :
       classical
       exact
         ∀ (K : DiamondParameter),
-          ∀ (hk : (1 : ℕ) < K.1),
+          ∀ (hk : (1 : ℕ) < K.val),
             ∀ (f : IntegerLatticeFunction),
               (∀ y ∈ FootprintVertices (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1,
                   f y = (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 y) →
                 let Q (x : GaussianInt) : Int :=
                   (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int) - 1) / 2 -
                     (x.re - x.im) ^ 2 / 4;
-                ∀ w ∈ FootprintVertices (DiamondTile K.1), f w = Q w
+                ∀ w ∈ FootprintVertices (DiamondTile K.val), f w = Q w
     ) := by
   classical
   intro K hk f hC Q w hw
@@ -253,63 +254,63 @@ private theorem hfChildCenter :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (f : IntegerLatticeFunction), ∀ (B :
-            Int), ∀ (z : GaussianInt), (∀ (y : GaussianInt), y - (P5352T2PlacementData K.1 (2 :
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (f : IntegerLatticeFunction), ∀ (B :
+            Int), ∀ (z : GaussianInt), (∀ (y : GaussianInt), y - (P5352T2PlacementData K.val (2 :
             Fin (3 : ℕ))).1.1 ∈ FootprintVertices (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1 → f
-            y = (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 (y - (P5352T2PlacementData K.1 (2
-            : Fin (3 : ℕ))).1.1) + (P5352T2PlacementData K.1 (2 : Fin (3 : ℕ))).1.2.re * y.re +
-            (P5352T2PlacementData K.1 (2 : Fin (3 : ℕ))).1.2.im * y.im + B) → ((z -
-            (P5352T2PlacementData K.1 (2 : Fin (3 : ℕ))).1.1 ∈ FootprintVertices
+            y = (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 (y - (P5352T2PlacementData K.val (2
+            : Fin (3 : ℕ))).1.1) + (P5352T2PlacementData K.val (2 : Fin (3 : ℕ))).1.2.re * y.re +
+            (P5352T2PlacementData K.val (2 : Fin (3 : ℕ))).1.2.im * y.im + B) → ((z -
+            (P5352T2PlacementData K.val (2 : Fin (3 : ℕ))).1.1 ∈ FootprintVertices
             (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1) → (
-        let n : Int := K.1
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
         let Q (x : GaussianInt) : Int :=
           (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int)-1)/2 -
             (x.re-x.im)^2/4
-        ((P5352T2PlacementData K.1 2).1.1 = M) → (((P5352T2PlacementData K.1 2).1.2 =
-            ⟨n-1,n⟩) → (((P5352T2Sources K hk 0).1 = DiamondTile K.1) → (f z = Q (z-M) +
+        ((P5352T2PlacementData K.val 2).1.1 = M) → (((P5352T2PlacementData K.val 2).1.2 =
+            ⟨n-1,n⟩) → (((P5352T2Sources K hk 0).1 = DiamondTile K.val) → (f z = Q (z-M) +
             (n-1)*z.re + n*z.im + B))))) ) := by
   classical
   intro K hk f B z hR hzM n M Q hM hbeta hA
   have hv := hR z (by simpa [hA, hM] using hzM)
   have hval := (P5352T2DomainRows K (z-M)).2 (by simpa [hA, hM] using hzM)
   simpa [P5352T2Sources, hM, hbeta, Q] using hv.trans (congrArg (fun v => v +
-    (P5352T2PlacementData K.1 2).1.2.re*z.re +
-    (P5352T2PlacementData K.1 2).1.2.im*z.im+B) hval)
+    (P5352T2PlacementData K.val 2).1.2.re*z.re +
+    (P5352T2PlacementData K.val 2).1.2.im*z.im+B) hval)
 
 private theorem hfEast :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (f : IntegerLatticeFunction), ∀ (B :
-            Int), ∀ (z : GaussianInt), (∀ (y : GaussianInt), y - (P5352T2PlacementData K.1 (2 :
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (f : IntegerLatticeFunction), ∀ (B :
+            Int), ∀ (z : GaussianInt), (∀ (y : GaussianInt), y - (P5352T2PlacementData K.val (2 :
             Fin (3 : ℕ))).1.1 ∈ FootprintVertices (P5352T2Sources K hk (0 : Fin (4 : ℕ))).1 → f
-            y = (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 (y - (P5352T2PlacementData K.1 (2
-            : Fin (3 : ℕ))).1.1) + (P5352T2PlacementData K.1 (2 : Fin (3 : ℕ))).1.2.re * y.re +
-            (P5352T2PlacementData K.1 (2 : Fin (3 : ℕ))).1.2.im * y.im + B) → (
-        let n : Int := K.1
+            y = (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 (y - (P5352T2PlacementData K.val (2
+            : Fin (3 : ℕ))).1.1) + (P5352T2PlacementData K.val (2 : Fin (3 : ℕ))).1.2.re * y.re +
+            (P5352T2PlacementData K.val (2 : Fin (3 : ℕ))).1.2.im * y.im + B) → (
+        let n : Int := K.val
         let M : GaussianInt := ⟨2*n, 0⟩
         let Q (x : GaussianInt) : Int :=
           (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int)-1)/2 -
             (x.re-x.im)^2/4
-        ((P5352T2PlacementData K.1 2).1.1 = M) → (((P5352T2PlacementData K.1 2).1.2 =
-            ⟨n-1,n⟩) → (((P5352T2Sources K hk 0).1 = DiamondTile K.1) → (((z+1)-M ∈
-            FootprintVertices (DiamondTile K.1)) → (f (z+1) = Q ((z+1)-M) + (n-1)*(z+1).re +
+        ((P5352T2PlacementData K.val 2).1.1 = M) → (((P5352T2PlacementData K.val 2).1.2 =
+            ⟨n-1,n⟩) → (((P5352T2Sources K hk 0).1 = DiamondTile K.val) → (((z+1)-M ∈
+            FootprintVertices (DiamondTile K.val)) → (f (z+1) = Q ((z+1)-M) + (n-1)*(z+1).re +
             n*(z+1).im + B))))) ) := by
   classical
   intro K hk f B z hR n M Q hM hbeta hA hchildEast
   have he := hR (z+1) (by simpa [hM, hA] using hchildEast)
   have hval := (P5352T2DomainRows K ((z+1)-M)).2 (by simpa [hM, hA] using hchildEast)
   simpa [P5352T2Sources, hM, hbeta, Q] using he.trans (congrArg (fun v => v +
-    (P5352T2PlacementData K.1 2).1.2.re*(z+1).re +
-    (P5352T2PlacementData K.1 2).1.2.im*(z+1).im+B) hval)
+    (P5352T2PlacementData K.val 2).1.2.re*(z+1).re +
+    (P5352T2PlacementData K.val 2).1.2.im*(z+1).im+B) hval)
 
 private theorem hsq1 :
     (by
       classical
       exact
         ∀ (K : DiamondParameter),
-          let n : Int := K.1;
+          let n : Int := K.val;
           (1 - 2 * n) ^ 2 / 4 = n ^ 2 - n
     ) := by
   classical
@@ -324,7 +325,7 @@ private theorem hsq0' :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ((-2*n)^2/4 = n^2) → ((-n-n)^2/4 = n^2) ) := by
   classical
   intro K n hsq0
@@ -336,7 +337,7 @@ private theorem hsq1' :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ((1-2*n)^2/4 = n^2-n) → ((1-n-n)^2/4 = n^2-n) ) := by
   classical
   intro K n hsq1
@@ -347,11 +348,11 @@ private theorem qChildCenter :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((1 : ℕ) < K.1) → (
+        ∀ (K : DiamondParameter), ((1 : ℕ) < K.val) → (
         (
         (∀ (z :
             GaussianInt),
-        let n : Int := K.1;
+        let n : Int := K.val;
         let Q (x : GaussianInt) : Int :=
           (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int)-1)/2 -
             (x.re-x.im)^2/4;
@@ -369,11 +370,11 @@ private theorem qChildEast :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((1 : ℕ) < K.1) → (
+        ∀ (K : DiamondParameter), ((1 : ℕ) < K.val) → (
         (
         (∀ (z :
             GaussianInt),
-        let n : Int := K.1;
+        let n : Int := K.val;
         let Q (x : GaussianInt) : Int :=
           (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int)-1)/2 -
             (x.re-x.im)^2/4;
@@ -395,7 +396,7 @@ private theorem hLap :
           ∀ (f : IntegerLatticeFunction),
             ∀ (B : Int),
               ∀ (z : GaussianInt),
-                let n : Int := K.1;
+                let n : Int := K.val;
                 let M : GaussianInt := ⟨2 * n, 0⟩;
                 let Q (x : GaussianInt) : Int :=
                   (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int) - 1) / 2 -
@@ -467,10 +468,10 @@ private theorem hLap :
 
 end DiamondRightHorizontal
 
-theorem P5352T2RightHorizontal (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5352T2RightHorizontal (K : DiamondParameter) (hk : 1 < K.val)
     (f : IntegerLatticeFunction) (B : Int) (z : GaussianInt) :
     let A := P5352T2Sources K hk 0
-    let M := (P5352T2PlacementData K.1 2).1
+    let M := (P5352T2PlacementData K.val 2).1
     (∀ y, y ∈ FootprintVertices A.1 → f y = A.2.1 y) →
     (∀ y, y - M.1 ∈ FootprintVertices A.1 →
       f y = A.2.1 (y - M.1) + M.2.re*y.re + M.2.im*y.im + B) →
@@ -487,18 +488,18 @@ theorem P5352T2RightHorizontal (K : DiamondParameter) (hk : 1 < K.1)
 -- BODY
   dsimp only
   intro hC hR hz hzM hstar
-  let n : Int := K.1
+  let n : Int := K.val
   let M : GaussianInt := ⟨2*n, 0⟩
   let Q (x : GaussianInt) : Int :=
     (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int)-1)/2 -
       (x.re-x.im)^2/4
-  have hM : (P5352T2PlacementData K.1 2).1.1 = M := by
+  have hM : (P5352T2PlacementData K.val 2).1.1 = M := by
     simp [P5352T2PlacementData, M, n]
-  have hbeta : (P5352T2PlacementData K.1 2).1.2 = ⟨n-1,n⟩ := by
+  have hbeta : (P5352T2PlacementData K.val 2).1.2 = ⟨n-1,n⟩ := by
     simp [P5352T2PlacementData, n]
-  have hA : (P5352T2Sources K hk 0).1 = DiamondTile K.1 := by
+  have hA : (P5352T2Sources K hk 0).1 = DiamondTile K.val := by
     simp [P5352T2Sources]
-  have hcoords (w : GaussianInt) (hw : w ∈ FootprintVertices (DiamondTile K.1)) :
+  have hcoords (w : GaussianInt) (hw : w ∈ FootprintVertices (DiamondTile K.val)) :
       0 ≤ w.im ∧ w.im ≤ 2*n ∧ -n ≤ w.re ∧ w.re ≤ n ∧
         -w.im-1 ≤ w.re ∧ w.re ≤ w.im+1 ∧
         -(2*n-w.im+1) ≤ w.re ∧ w.re ≤ 2*n-w.im+1 := DiamondRightHorizontal.hcoords K w hw
@@ -511,7 +512,7 @@ theorem P5352T2RightHorizontal (K : DiamondParameter) (hk : 1 < K.1)
   have foot (a b : Int)
       (hb : 0 ≤ b ∧ b ≤ 2*n ∧ -n ≤ a ∧ a ≤ n ∧
         -b-1 ≤ a ∧ a ≤ b+1 ∧ -(2*n-b+1) ≤ a ∧ a ≤ 2*n-b+1) :
-      (⟨a,b⟩ : GaussianInt) ∈ FootprintVertices (DiamondTile K.1) := DiamondRightHorizontal.foot
+      (⟨a,b⟩ : GaussianInt) ∈ FootprintVertices (DiamondTile K.val) := DiamondRightHorizontal.foot
           K a b hb
   have cellD (a b : Int)
       (hb : 0 ≤ b ∧ b < 2*n ∧ -(b+1) ≤ a ∧ a < b+1 ∧
@@ -521,14 +522,14 @@ theorem P5352T2RightHorizontal (K : DiamondParameter) (hk : 1 < K.1)
   have hNc : z+⟨0,1⟩ = ⟨n,n+1⟩ := by rw [hzc]; ext <;> simp
   have hSc : z-⟨0,1⟩ = ⟨n,n-1⟩ := by rw [hzc]; ext <;> simp
   have hEc : z+1 = ⟨n+1,n⟩ := by rw [hzc]; ext <;> simp
-  have hw : z-1 ∈ FootprintVertices (DiamondTile K.1) := by
+  have hw : z-1 ∈ FootprintVertices (DiamondTile K.val) := by
     rw [hWc]; exact foot (n-1) n (by constructor <;> omega)
-  have hnorth : z+⟨0,1⟩ ∈ FootprintVertices (DiamondTile K.1) := by
+  have hnorth : z+⟨0,1⟩ ∈ FootprintVertices (DiamondTile K.val) := by
     rw [hNc]; exact foot n (n+1) (by constructor <;> omega)
-  have hsouth : z-⟨0,1⟩ ∈ FootprintVertices (DiamondTile K.1) := by
+  have hsouth : z-⟨0,1⟩ ∈ FootprintVertices (DiamondTile K.val) := by
     rw [hSc]; exact foot n (n-1) (by constructor <;> omega)
   have hchildEast := DiamondRightHorizontal.hchildEast K hk z hzr foot hEc
-  have hparent (w : GaussianInt) (hw : w ∈ FootprintVertices (DiamondTile K.1)) :
+  have hparent (w : GaussianInt) (hw : w ∈ FootprintVertices (DiamondTile K.val)) :
       f w = Q w := DiamondRightHorizontal.hparent K hk f hC w hw
   have hfCenter : f z = Q z := hparent z (by simpa [hA] using hz)
   have hfWest : f (z-1) = Q (z-1) := hparent (z-1) hw

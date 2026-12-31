@@ -26,12 +26,12 @@ open CurvatureVariance
 
 private theorem corRate_weighted_real_term (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)
     (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ) {j n : ℕ} (hj : 0 < j) (hn : 0 < n) :
-    (j : ℝ) * corRealRateTerm P μ k z.1 a (n * j) =
-      (corFreeCost P z.1 (μ.1 (point z.1) - a * corRadius k z.1) (n * j)).toReal /
-        ((n : ℝ) * corRadius k z.1) := by
+    (j : ℝ) * corRealRateTerm P μ k z.val a (n * j) =
+      (corFreeCost P z.val (μ.val (point z.val) - a * corRadius k z.val) (n * j)).toReal /
+        ((n : ℝ) * corRadius k z.val) := by
   have hj' : (j : ℝ) ≠ 0 := by exact_mod_cast hj.ne'
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-  have hr : (corRadius k z.1 : ℝ) ≠ 0 := by exact_mod_cast (corRadius_pos k z.2).ne'
+  have hr : (corRadius k z.val : ℝ) ≠ 0 := by exact_mod_cast (corRadius_pos k z.property).ne'
   rw [corRealRateTerm, Nat.cast_mul]
   field_simp
 
@@ -43,14 +43,14 @@ private theorem corRate_tendsto_mul_nat {j : ℕ} (hj : 0 < j) :
 private theorem corRate_nat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) {A : ℝ}
-    (hpos : ∀ a < A, 0 < P (corFreeEvent 0 z.1 (μ.1 (point z.1) - a * corRadius k z.1)))
+    (hpos : ∀ a < A, 0 < P (corFreeEvent 0 z.val (μ.val (point z.val) - a * corRadius k z.val)))
     {x y : ℝ} (hx : x < A) (hy : y < A) {j l : ℕ} (hj : 0 < j) (hl : 0 < l) :
     let a := ((j : ℝ) * x + l * y) / (j + l : ℝ)
     (j + l : ℝ) * (corRate P μ k z a).toReal ≤
       (j : ℝ) * (corRate P μ k z x).toReal + (l : ℝ) * (corRate P μ k z y).toReal := by
   intro a
-  let t (a : ℝ) := μ.1 (point z.1) - a * corRadius k z.1
-  let r : ℝ := corRadius k z.1
+  let t (a : ℝ) := μ.val (point z.val) - a * corRadius k z.val
+  let r : ℝ := corRadius k z.val
   have hj' : (0 : ℝ) < j := by exact_mod_cast hj
   have hl' : (0 : ℝ) < l := by exact_mod_cast hl
   have hs : 0 < (j + l : ℝ) := add_pos hj' hl'
@@ -61,11 +61,12 @@ private theorem corRate_nat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F
     apply (div_lt_iff₀ hs).mpr
     nlinarith only [mul_lt_mul_of_pos_left hx hj', mul_lt_mul_of_pos_left hy hl']
   have hFin (b : ℝ) (hb : b < A) (n : ℕ) :
-      (((corFreeCost P z.1 (t b) n).toReal : ℝ) : EReal) = corFreeCost P z.1 (t b) n :=
-    corFreeCost_coe_toReal P _ _ _ (corFreeCost_lt_top_of_one P hP z.1 (t b) (hpos b hb) n)
+      (((corFreeCost P z.val (t b) n).toReal : ℝ) : EReal) = corFreeCost P z.val (t b) n :=
+    corFreeCost_coe_toReal P _ _ _ (corFreeCost_lt_top_of_one P hP z.val (t b) (hpos b hb) n)
   have he (n : ℕ) :
-      (corFreeCost P z.1 (t a) (n * (j + l))).toReal ≤
-        (corFreeCost P z.1 (t x) (n * j)).toReal + (corFreeCost P z.1 (t y) (n * l)).toReal := by
+      (corFreeCost P z.val (t a) (n * (j + l))).toReal ≤
+        (corFreeCost P z.val (t x) (n * j)).toReal + (corFreeCost P z.val (t y) (n *
+            l)).toReal := by
     apply EReal.coe_le_coe_iff.mp
     rw [EReal.coe_add, hFin a ha, hFin x hx, hFin y hy, mul_add]
     apply corFreeCost_concat hP
@@ -73,7 +74,7 @@ private theorem corRate_nat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F
     dsimp only [t]
     linear_combination (n : ℝ) * r * haEq
   have hlimit (b : ℝ) (hb : b < A) (m : ℕ) (hm : 0 < m) :
-      Tendsto (fun n : ℕ => (m : ℝ) * corRealRateTerm P μ k z.1 b (n * m)) atTop
+      Tendsto (fun n : ℕ => (m : ℝ) * corRealRateTerm P μ k z.val b (n * m)) atTop
         (𝓝 ((m : ℝ) * (corRate P μ k z b).toReal)) :=
     ((corRate_finite_limit P hP μ k z b (hpos b hb)).2.2.comp
       (corRate_tendsto_mul_nat hm)).const_mul _
@@ -82,9 +83,9 @@ private theorem corRate_nat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F
   rw [Nat.cast_add] at hleft
   refine le_of_tendsto_of_tendsto hleft ((hlimit x hx j hj).add (hlimit y hy l hl)) ?_
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-  change (j + l : ℝ) * corRealRateTerm P μ k z.1 a (n * (j + l)) ≤
-    (j : ℝ) * corRealRateTerm P μ k z.1 x (n * j) +
-      (l : ℝ) * corRealRateTerm P μ k z.1 y (n * l)
+  change (j + l : ℝ) * corRealRateTerm P μ k z.val a (n * (j + l)) ≤
+    (j : ℝ) * corRealRateTerm P μ k z.val x (n * j) +
+      (l : ℝ) * corRealRateTerm P μ k z.val y (n * l)
   rw [← Nat.cast_add, corRate_weighted_real_term P μ k z _ hsum hn,
     corRate_weighted_real_term P μ k z _ hj hn, corRate_weighted_real_term P μ k z _ hl hn,
     ← add_div]
@@ -93,7 +94,7 @@ private theorem corRate_nat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F
 private theorem corRate_rat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) {A : ℝ}
-    (hpos : ∀ a < A, 0 < P (corFreeEvent 0 z.1 (μ.1 (point z.1) - a * corRadius k z.1)))
+    (hpos : ∀ a < A, 0 < P (corFreeEvent 0 z.val (μ.val (point z.val) - a * corRadius k z.val)))
     {x y : ℝ} (hx : x < A) (hy : y < A) (q : ℚ) (hq : 0 < (q : ℝ)) (hq' : (q : ℝ) < 1) :
     (corRate P μ k z ((1 - (q : ℝ)) * x + q * y)).toReal ≤
       (1 - (q : ℝ)) * (corRate P μ k z x).toReal + q * (corRate P μ k z y).toReal := by
@@ -129,7 +130,7 @@ private theorem corRate_rat_jensen {F : Measure ℝ≥0} [IsProbabilityMeasure F
 theorem corRate_convex_of_positive {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (k : ℤ) (z : {z : Vertex 1 // z ≠ 0}) {A : ℝ}
-    (hpos : ∀ a < A, 0 < P (corFreeEvent 0 z.1 (μ.1 (point z.1) - a * corRadius k z.1))) :
+    (hpos : ∀ a < A, 0 < P (corFreeEvent 0 z.val (μ.val (point z.val) - a * corRadius k z.val))) :
     ConvexOn ℝ (Iio A) (fun a => (corRate P μ k z a).toReal) := by
   let f (a : ℝ) := (corRate P μ k z a).toReal
   have hc : Convex ℝ (Iio A) := convex_Iio _

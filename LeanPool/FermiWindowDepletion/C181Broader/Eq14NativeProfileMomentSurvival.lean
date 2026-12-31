@@ -45,7 +45,7 @@ theorem eq14_profile_equal_survival_from_moments (B C : ℝ) (f g : ℝ → ℝ)
   have hSame : μ.map f₀ = μ.map g₀ := by
     apply eq14_compact_interval_measure_eq_of_power_moments B
     intro k
-    have hk : Continuous (fun y : ↥K => (y.val : ℝ)^k) := continuous_subtype_val.pow k
+    have hk : Continuous (fun y : ↥K => (y.val : ℝ)^k) := continuous_subtypeVal.pow k
     rw [integral_map hFmeas.aemeasurable hk.measurable.aestronglyMeasurable,
       integral_map hGmeas.aemeasurable hk.measurable.aestronglyMeasurable]
     change (∫ t, (f t)^k ∂μ) = ∫ t, (g t)^k ∂μ
@@ -54,7 +54,7 @@ theorem eq14_profile_equal_survival_from_moments (B C : ℝ) (f g : ℝ → ℝ)
     | succ k => exact hMom k
   intro u
   let U : Set ↥K := {y | u < y.val}
-  have hU : MeasurableSet U := measurableSet_lt measurable_const measurable_subtype_coe
+  have hU : MeasurableSet U := measurableSet_lt measurable_const measurable_subtypeVal
   calc
     _ = μ.map f₀ U := (Measure.map_apply hFmeas hU).symm
     _ = μ.map g₀ U := congrFun (congrArg (fun ν : Measure ↥K => (ν : Set ↥K → ℝ≥0∞)) hSame) U

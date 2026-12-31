@@ -621,7 +621,7 @@ theorem ffGGSupY_le {μ x η B : ℝ}
   have := Set.nonempty_Icc_subtype (show (0 : ℝ) ≤ 3 / 4 by norm_num)
   apply ciSup_le
   rintro y
-  exact h y.1 y.2
+  exact h y.val y.property
 
 /-- **`ffGGSup_le`**: an upper bound `B` for `ffGGSupY μ x η` at every
 `x∈[0,1]` upper-bounds `ffGGSup μ η`. -/
@@ -629,7 +629,7 @@ theorem ffGGSup_le {μ η B : ℝ} (h : ∀ x ∈ Set.Icc (0 : ℝ) 1, ffGGSupY 
     ffGGSup μ η ≤ B := by
   apply ciSup_le
   rintro x
-  exact h x.1 x.2
+  exact h x.val x.property
 
 /-- **`lemma_123`**: `ffGGSup (2/5) 0 ≤ 2-δ` for `δ ≤ 1/2^11`. Lean
 counterpart of Isabelle's `123` (`The_Proof.thy` lines 869–893). -/

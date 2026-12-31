@@ -378,7 +378,7 @@ private def CuspCentralHomology.dualSidePoint (k : Fin 6) (t : unitInterval) :
 private theorem
     CuspCentralHomology.dualSidePoint_continuous (k : Fin 6) : Continuous (dualSidePoint k) :=
   CuspHoneycombTiling.dualStandardPlaneHomeomorph.symm.continuous.comp
-    (continuous_subtype_val.comp (CuspHoneycombHexagon.sideIntervalHomeomorph k).continuous)
+    (continuous_subtypeVal.comp (CuspHoneycombHexagon.sideIntervalHomeomorph k).continuous)
 
 private theorem CuspCentralHomology.edgeArcBase_eq_dualSidePoint (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (k : Fin 6) (t : unitInterval) :
@@ -387,7 +387,7 @@ private theorem CuspCentralHomology.edgeArcBase_eq_dualSidePoint (C₀ : Matrix 
     edgeArcBase C₀ k t =
       CuspHoneycombTiling.standardHexagonDualHomeomorph
         ⟨(CuspHoneycombHexagon.sideIntervalHomeomorph k t : (CuspHoneycombTiling.Plane)),
-          (CuspHoneycombHexagon.sideIntervalHomeomorph k t).2.1⟩ := by
+          (CuspHoneycombHexagon.sideIntervalHomeomorph k t).property.1⟩ := by
     apply (CuspHoneycombHexagon.compatibleCellHomeomorph C₀).injective
     rw [compatibleCellHomeomorph_edgeArcBase,
       CuspHoneycombHexagon.compatibleCellHomeomorph_sideInterval]
@@ -544,7 +544,7 @@ private theorem CuspCentralHomology.baseTorusProjectionMap_comp_boundaryInclusio
     (baseTorusProjectionMap C r hr hC).comp (centralBoundaryInclusion C r hr) =
       thetaBaseMap.comp
         (thetaForgetCircle.comp
-          (centralBoundarySuspensionHomeomorph C r hr hr1 hC hR :
+          ((centralBoundarySuspensionHomeomorph C r hr hr1 hC hR).toContinuousMap :
             C(centralBoundary C r hr, ThreeCircleSuspension))) := by
   apply ContinuousMap.ext
   intro q
@@ -875,7 +875,7 @@ private theorem CuspCentralHomology.thetaShearCylinder_continuous (C₀ : Matrix
             ((edgeCharacter_continuous (ToricComponent.hexagonRay (thetaEdgeIndex j))).comp
               ((continuous_snd.comp continuous_fst).mul
                 ((CuspSpecialization.sourcePhaseCharacter_continuous C₀).comp
-                  ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).smul
+                  ((continuous_subtypeVal.comp (continuous_fst.comp continuous_fst)).smul
                     ((orientedEdgeBasePoint_continuous j).comp continuous_snd)))))))
   exact
     h.comp
@@ -948,19 +948,19 @@ private def CuspCentralHomology.thetaShearHomotopy (C₀ : Matrix (Fin 2) (Fin 2
 private def CuspCentralHomology.rightPreimageHomeomorph (X Y : Type) [TopologicalSpace X]
     [TopologicalSpace Y] (S : Set Y) : (Prod.snd ⁻¹' S : Set (X × Y)) ≃ₜ X × S
     where
-  toFun p := (p.1.1, ⟨p.1.2, p.2⟩)
-  invFun p := ⟨(p.1, p.2), p.2.2⟩
+  toFun p := (p.val.1, ⟨p.val.2, p.property⟩)
+  invFun p := ⟨(p.1, p.2), p.2.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    (continuous_fst.comp continuous_subtypeVal).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
   continuous_invFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 private def CuspCentralHomology.rightPreimageProjection (X Y : Type) [TopologicalSpace X]
     [TopologicalSpace Y] (S : Set Y) : C((Prod.snd ⁻¹' S : Set (X × Y)), X) :=
-  ⟨fun p => p.1.1, continuous_fst.comp continuous_subtype_val⟩
+  ⟨fun p => p.val.1, continuous_fst.comp continuous_subtypeVal⟩
 
 private def
     CuspCentralHomology.rightPreimageContractibleHomotopyEquiv (X Y : Type) [TopologicalSpace X]
@@ -1000,7 +1000,7 @@ private theorem CuspCentralHomology.suspensionMiddleSection_label (Y : Type) [To
 private def CuspCentralHomology.suspensionProductMiddleSection (X Y : Type) [TopologicalSpace X]
     [TopologicalSpace Y] (y : Y) :
     C(X, (Prod.snd ⁻¹' Suspension.middleBand Y : Set (X × Suspension Y))) :=
-  ⟨fun x => ⟨(x, suspensionMiddleSection Y y), (suspensionMiddleSection Y y).2⟩,
+  ⟨fun x => ⟨(x, suspensionMiddleSection Y y), (suspensionMiddleSection Y y).property⟩,
     (continuous_id.prodMk continuous_const).subtype_mk _⟩
 
 private theorem CuspCentralHomology.contractibleTargetCoverMap_homology_surjective (X Y : Type)
@@ -1281,10 +1281,10 @@ private def CuspCentralHomology.compactPhaseCircleMap (v : Fin 2 → ℤ) :
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
 private theorem CuspCentralHomology.compactPhaseCircleMap_coordinates (v : Fin 2 → ℤ) :
-    (compactFibreTorusHomeomorph :
+    (compactFibreTorusHomeomorph.toContinuousMap :
             C(ToricSpace.CompactFibreTorus, PeriodTorusHigherHomology.ProductTorus 2)).comp
         ((compactPhaseCircleMap v).comp
-          (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))) =
+          (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle (1 : ℝ), _root_.Circle))) =
       PeriodTorusHigherHomology.coordinateCircleMap v := by
   apply ContinuousMap.ext
   intro z
@@ -1301,12 +1301,13 @@ private theorem CuspCentralHomology.compactPhaseCircleMap_positiveHomology (v : 
       FirstHurewicz.loopHomologyClass (PeriodTorusHigherHomology.coordinatePeriodLoop 2 v) := by
   change
     ((SingularMayerVietoris.singularHomologyMap
-              (compactFibreTorusHomeomorph :
+              (compactFibreTorusHomeomorph.toContinuousMap :
                 C(ToricSpace.CompactFibreTorus, PeriodTorusHigherHomology.ProductTorus 2))
               1).comp
           ((SingularMayerVietoris.singularHomologyMap (compactPhaseCircleMap v) 1).comp
             (SingularMayerVietoris.singularHomologyMap
-              (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle)) 1)))
+              (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle
+                  (1 : ℝ), _root_.Circle)) 1)))
         (PeriodTorusHigherHomology.circleHomologyOneEquiv.symm 1) =
       _
   rw [← PeriodTorusHigherHomology.singularHomologyMap_comp, ←
@@ -1462,9 +1463,10 @@ private theorem CuspCentralHomology.additiveCirclePowerMap_homology_mo1973_14644
   simp [mul_comm]
 
 private theorem CuspCentralHomology.circlePowerMap_coordinate_mo1973_14645 (k : ℤ) :
-    (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))).comp (circlePowerMap k) =
+    (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))).comp
+        (circlePowerMap k) =
       (additiveCirclePowerMap_mo1973_14639 k).comp
-        (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))) := by
+        (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))) := by
   apply ContinuousMap.ext
   intro z
   exact circleCoordinateHomeomorph_zpow z k
@@ -1477,12 +1479,12 @@ private theorem CuspCentralHomology.unitCircleHomologyOneEquiv_circlePowerMap (k
   change
     PeriodTorusHigherHomology.circleHomologyOneEquiv
         (SingularMayerVietoris.singularHomologyMap
-          (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))) 1
+          (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))) 1
           (SingularMayerVietoris.singularHomologyMap (circlePowerMap k) 1 a)) =
       k *
         PeriodTorusHigherHomology.circleHomologyOneEquiv
           (SingularMayerVietoris.singularHomologyMap
-            (circleCoordinateHomeomorph : C(_root_.Circle, AddCircle (1 : ℝ))) 1 a)
+            (circleCoordinateHomeomorph.toContinuousMap : C(_root_.Circle, AddCircle (1 : ℝ))) 1 a)
   rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
     circlePowerMap_coordinate_mo1973_14645, PeriodTorusHigherHomology.singularHomologyMap_comp,
     LinearMap.comp_apply]
@@ -1726,7 +1728,7 @@ private theorem CuspCentralHomology.doubleSuspensionBoundaryContinuousMap_eq_hom
     (hC : ∀ i j, ContDiffOn ℂ ω (fun t => C t i j) (Metric.ball 0 ε))
     (hR : ToricSpace.SmallDrift C ε) :
     doubleSuspensionBoundaryContinuousMap C ε hε =
-      (doubleSuspensionBoundaryHomeomorph C ε hε hε1 hC hR :
+      ((doubleSuspensionBoundaryHomeomorph C ε hε hε1 hC hR).toContinuousMap :
         C(ThreeCircleSuspension, centralBoundary C ε hε)) :=
   rfl
 
@@ -2178,7 +2180,7 @@ private theorem CuspCentralHomology.BaseCover.basePoint_sub_latticePoint
 
 private def CuspCentralHomology.BaseCover.cellMap : C(CuspHoneycombTiling.baseCell, BaseTorus) :=
   ⟨fun y => basePoint (y : (CuspHoneycombTiling.Plane)),
-    CuspCentralHomology.baseTorusPoint_continuous.comp continuous_subtype_val⟩
+    CuspCentralHomology.baseTorusPoint_continuous.comp continuous_subtypeVal⟩
 
 private theorem CuspCentralHomology.BaseCover.cellMap_surjective : Function.Surjective cellMap := by
   intro q
@@ -2254,7 +2256,7 @@ private theorem CuspCentralHomology.BaseCover.cellGauge_eq_of_cellMap_eq
 
 private def CuspCentralHomology.BaseCover.cellRadius : C(CuspHoneycombTiling.baseCell, ℝ) :=
   ⟨fun y => CuspCentralHomology.Radial.cellGauge (y : (CuspHoneycombTiling.Plane)),
-    CuspCentralHomology.Radial.cellGauge_continuous.comp continuous_subtype_val⟩
+    CuspCentralHomology.Radial.cellGauge_continuous.comp continuous_subtypeVal⟩
 
 private def CuspCentralHomology.BaseCover.radius : C(BaseTorus, ℝ)
     where
@@ -2420,7 +2422,7 @@ private theorem CuspCentralHomology.BaseCover.thetaBoundaryMap_surjective :
     Function.Surjective thetaBoundaryMap := by
   intro q
   have hq : (q : BaseTorus) ∈ Set.range CuspCentralHomology.thetaBaseMap :=
-    range_thetaBaseMap.symm.le q.2
+    range_thetaBaseMap.symm.le q.property
   obtain ⟨x, hx⟩ := hq
   exact ⟨x, Subtype.ext hx⟩
 
@@ -2441,7 +2443,7 @@ private theorem CuspCentralHomology.BaseCover.phaseOneCollapse_eq_of_base_eq_mo1
   simp only [zeroCorrection_deckFibrePhase_mo1973_14847, inv_one, mul_one]
   exact
     (MulAction.stabilizer ToricSpace.CompactFibreTorus
-        ((CuspHoneycomb.honeycombHomeomorph 0 y).1 : ToricSpace.Space)).one_mem
+        ((CuspHoneycomb.honeycombHomeomorph 0 y).val : ToricSpace.Space)).one_mem
 
 attribute [local instance high] NeZero.one in
 private theorem CuspCentralHomology.BaseCover.phaseOne_edgeCylinder_mo1973_14849 (k : Fin 6)
@@ -2533,20 +2535,20 @@ private theorem CuspCentralHomology.BaseCover.thetaBaseMap_boundaryThetaHomeomor
   congrArg Subtype.val (thetaBoundaryHomeomorph.apply_symm_apply q)
 
 private def CuspCentralHomology.BaseCover.boundaryInclusion : C(boundary, BaseTorus) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def CuspCentralHomology.BaseCover.frontierBoundaryMap :
     C(frontier CuspHoneycombTiling.baseCell, boundary) :=
   ⟨fun y =>
     ⟨cellMap
         ⟨(y : (CuspHoneycombTiling.Plane)),
-          CuspHoneycombTiling.baseCell_isClosed.frontier_subset y.2⟩,
-      (cellMap_mem_boundary_iff _).mpr y.2⟩,
-    (cellMap.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _⟩
+          CuspHoneycombTiling.baseCell_isClosed.frontier_subset y.property⟩,
+      (cellMap_mem_boundary_iff _).mpr y.property⟩,
+    (cellMap.continuous.comp (continuous_subtypeVal.subtype_mk _)).subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.circleBoundaryMap : C(Circle, boundary) :=
   frontierBoundaryMap.comp
-    (CuspCentralHomology.Radial.frontierCellCircleHomeomorph.symm :
+    (CuspCentralHomology.Radial.frontierCellCircleHomeomorph.symm.toContinuousMap :
       C(Circle, frontier CuspHoneycombTiling.baseCell))
 
 @[simp]
@@ -2558,7 +2560,8 @@ private theorem CuspCentralHomology.BaseCover.circleBoundaryMap_coe (z : Circle)
   rfl
 
 private def CuspCentralHomology.BaseCover.circleThetaMap : C(Circle, CuspCentralHomology.Theta) :=
-  (boundaryThetaHomeomorph : C(boundary, CuspCentralHomology.Theta)).comp circleBoundaryMap
+  (boundaryThetaHomeomorph.toContinuousMap : C(boundary, CuspCentralHomology.Theta)).comp
+      circleBoundaryMap
 
 private theorem CuspCentralHomology.BaseCover.thetaBaseMap_circleThetaMap :
     CuspCentralHomology.thetaBaseMap.comp circleThetaMap =
@@ -2569,11 +2572,12 @@ private theorem CuspCentralHomology.BaseCover.thetaBaseMap_circleThetaMap :
 
 private def CuspCentralHomology.BaseCover.collarCellInclusion (a : ℝ)
     (p : CuspCentralHomology.Radial.OpenCollar a) : CuspHoneycombTiling.baseCell :=
-  ⟨(p : (CuspHoneycombTiling.Plane)), (CuspCentralHomology.Radial.mem_baseCell_iff _).mpr p.2.2⟩
+  ⟨(p : (CuspHoneycombTiling.Plane)),
+      (CuspCentralHomology.Radial.mem_baseCell_iff _).mpr p.property.2⟩
 
 private theorem CuspCentralHomology.BaseCover.collarCellInclusion_continuous (a : ℝ) :
     Continuous (collarCellInclusion a) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 private theorem CuspCentralHomology.BaseCover.collarCellInclusion_injective (a : ℝ) :
     Function.Injective (collarCellInclusion a) := by
@@ -2583,7 +2587,7 @@ private theorem CuspCentralHomology.BaseCover.collarCellInclusion_injective (a :
 
 private def CuspCentralHomology.BaseCover.collarCellMap (a : ℝ)
     (p : CuspCentralHomology.Radial.OpenCollar a) : outerRegion a :=
-  ⟨cellMap (collarCellInclusion a p), (cellMap_mem_outerRegion_iff a _).mpr p.2.1⟩
+  ⟨cellMap (collarCellInclusion a p), (cellMap_mem_outerRegion_iff a _).mpr p.property.1⟩
 
 @[simp]
 private theorem CuspCentralHomology.BaseCover.collarCellMap_coe (a : ℝ)
@@ -2610,7 +2614,7 @@ private theorem CuspCentralHomology.BaseCover.collarCellMap_surjective (a : ℝ)
     rwa [hy]
   refine
     ⟨⟨(y : (CuspHoneycombTiling.Plane)), hg,
-        (CuspCentralHomology.Radial.mem_baseCell_iff _).mp y.2⟩,
+        (CuspCentralHomology.Radial.mem_baseCell_iff _).mp y.property⟩,
       ?_⟩
   apply Subtype.ext
   exact hy
@@ -2618,15 +2622,15 @@ private theorem CuspCentralHomology.BaseCover.collarCellMap_surjective (a : ℝ)
 private def CuspCentralHomology.BaseCover.collarPreimageHomeomorph (a : ℝ) :
     CuspCentralHomology.Radial.OpenCollar a ≃ₜ (cellMap ⁻¹' outerRegion a)
     where
-  toFun p := ⟨collarCellInclusion a p, (cellMap_mem_outerRegion_iff a _).mpr p.2.1⟩
+  toFun p := ⟨collarCellInclusion a p, (cellMap_mem_outerRegion_iff a _).mpr p.property.1⟩
   invFun
     p :=
-    ⟨(p.1 : (CuspHoneycombTiling.Plane)), (cellMap_mem_outerRegion_iff a p.1).mp p.2,
-      (CuspCentralHomology.Radial.mem_baseCell_iff _).mp p.1.2⟩
+    ⟨(p.val : (CuspHoneycombTiling.Plane)), (cellMap_mem_outerRegion_iff a p.val).mp p.property,
+      (CuspCentralHomology.Radial.mem_baseCell_iff _).mp p.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := (collarCellInclusion_continuous a).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
 
 private theorem CuspCentralHomology.BaseCover.collarCellMap_isProperMap (a : ℝ) :
     IsProperMap (collarCellMap a) := by
@@ -2666,8 +2670,8 @@ private theorem CuspCentralHomology.BaseCover.collarCellHomotopy_compatible (a :
 private def CuspCentralHomology.BaseCover.outerRegionBoundaryInclusion (a : ℝ) (ha1 : a < 1) :
     C(boundary, outerRegion a)
     where
-  toFun x := ⟨x, boundary_subset_outerRegion a ha1 x.2⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun x := ⟨x, boundary_subset_outerRegion a ha1 x.property⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def CuspCentralHomology.BaseCover.outerRegionDeformation (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1)
     (s : unitInterval) (x : outerRegion a) : outerRegion a :=
@@ -2746,7 +2750,7 @@ private def CuspCentralHomology.BaseCover.outerRegionRetraction (a : ℝ) (ha : 
   toFun
     x := ⟨outerRegionDeformation a ha ha1 1 x, outerRegionDeformation_one_mem_boundary a ha ha1 x⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           ((outerRegionDeformation_continuous a ha ha1).comp
             (continuous_const.prodMk continuous_id))).subtype_mk
       _
@@ -2780,7 +2784,7 @@ private theorem
     (outerRegionDeformation a ha ha1 1 (outerRegionBoundaryInclusion a ha1 x) : BaseTorus) = x
   exact
     congrArg Subtype.val
-      (outerRegionDeformation_fixed a ha ha1 1 (outerRegionBoundaryInclusion a ha1 x) x.2)
+      (outerRegionDeformation_fixed a ha ha1 1 (outerRegionBoundaryInclusion a ha1 x) x.property)
 
 private def
     CuspCentralHomology.BaseCover.outerRegionHomotopyRel (a : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) :
@@ -2809,7 +2813,7 @@ private def CuspCentralHomology.BaseCover.interiorCellInclusion :
     C(CuspCentralHomology.Radial.InteriorCell, CuspHoneycombTiling.baseCell)
     where
   toFun y := ⟨(y : (CuspHoneycombTiling.Plane)), interior_subset y.property⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def CuspCentralHomology.BaseCover.interiorCellMap :
     C(CuspCentralHomology.Radial.InteriorCell, BaseTorus) :=
@@ -2853,13 +2857,13 @@ private def CuspCentralHomology.BaseCover.interiorPreimageHomeomorph :
     ⟨interiorCellInclusion y,
       (cellMap_mem_innerRegion_iff (interiorCellInclusion y)).mpr y.property⟩
   invFun
-    y := ⟨(y.1 : (CuspHoneycombTiling.Plane)), (cellMap_mem_innerRegion_iff y.1).mp y.property⟩
+    y := ⟨(y.val : (CuspHoneycombTiling.Plane)), (cellMap_mem_innerRegion_iff y.val).mp y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := interiorCellInclusion.continuous.subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem CuspCentralHomology.BaseCover.interiorCellToInnerRegion_isProperMap :
     IsProperMap interiorCellToInnerRegion := by
@@ -2908,18 +2912,18 @@ private def CuspCentralHomology.BaseCover.overlapRegion (a : ℝ) : Set BaseToru
 
 private def
     CuspCentralHomology.BaseCover.overlapIntoInner (a : ℝ) : C(overlapRegion a, innerRegion) :=
-  ⟨fun q => ⟨(q : BaseTorus), q.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun q => ⟨(q : BaseTorus), q.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def
     CuspCentralHomology.BaseCover.overlapIntoOuter (a : ℝ) : C(overlapRegion a, outerRegion a) :=
-  ⟨fun q => ⟨(q : BaseTorus), q.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun q => ⟨(q : BaseTorus), q.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.annulusCellInclusion (a : ℝ) :
     C(CuspCentralHomology.Radial.Annulus a, CuspCentralHomology.Radial.InteriorCell) :=
   ⟨fun y =>
     ⟨(y : (CuspHoneycombTiling.Plane)),
       (CuspCentralHomology.Radial.mem_interior_baseCell_iff _).mpr y.property.2⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 @[simp]
 private theorem CuspCentralHomology.BaseCover.annulusCellInclusion_coe (a : ℝ)
@@ -2956,7 +2960,7 @@ private def CuspCentralHomology.BaseCover.overlapCellMap (a : ℝ) :
         exact y.property.1
       · exact (interiorCellHomeomorph (annulusCellInclusion a y)).property⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           (interiorCellHomeomorph.continuous.comp (annulusCellInclusion a).continuous)).subtype_mk
       _
 
@@ -2979,7 +2983,7 @@ private def CuspCentralHomology.BaseCover.overlapCellInverse (a : ℝ) :
         exact q.property.1
       · exact (CuspCentralHomology.Radial.mem_interior_baseCell_iff _).mp y.property⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           (interiorCellHomeomorph.symm.continuous.comp
             (overlapIntoInner a).continuous)).subtype_mk
       _
@@ -3054,7 +3058,7 @@ private theorem CuspCentralHomology.BaseCover.overlapIntoOuter_boundary_map (a :
   apply Subtype.ext
   have hin :
     overlapIntoOuter a (annulusOverlapHomeomorph a y) =
-      collarCellMap a ⟨(y : (CuspHoneycombTiling.Plane)), y.2.1, y.2.2.le⟩ :=
+      collarCellMap a ⟨(y : (CuspHoneycombTiling.Plane)), y.property.1, y.property.2.le⟩ :=
     rfl
   change
     (outerRegionRetraction a ha ha1 (overlapIntoOuter a (annulusOverlapHomeomorph a y)) :
@@ -3092,8 +3096,8 @@ private def CuspCentralHomology.BaseCover.baseBoundaryNullhomotopy :
           (CuspHoneycombTiling.Plane)))
   continuous_toFun :=
     CuspCentralHomology.baseTorusPoint_continuous.comp
-      ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
-        (continuous_subtype_val.comp
+      ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).smul
+        (continuous_subtypeVal.comp
           (CuspCentralHomology.Radial.frontierCellCircleHomeomorph.symm.continuous.comp
             continuous_snd)))
   map_zero_left
@@ -3157,15 +3161,15 @@ private theorem CuspCentralHomology.BaseCover.phaseOuterRegion_union_phaseInnerR
 private def CuspCentralHomology.BaseCover.phaseRegionProductHomeomorph_mo1973_14992
     (s : Set BaseTorus) : (Prod.snd ⁻¹' s : Set PhaseBase) ≃ₜ ToricSpace.CompactFibreTorus × s
     where
-  toFun p := (p.1.1, ⟨p.1.2, p.2⟩)
+  toFun p := (p.val.1, ⟨p.val.2, p.property⟩)
   invFun p := ⟨(p.1, (p.2 : BaseTorus)), p.2.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
-      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)
+    (continuous_fst.comp continuous_subtypeVal).prodMk
+      ((continuous_snd.comp continuous_subtypeVal).subtype_mk _)
   continuous_invFun :=
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 private def CuspCentralHomology.BaseCover.phaseOuterRegionHomeomorph (a : ℝ) :
     phaseOuterRegion a ≃ₜ ToricSpace.CompactFibreTorus × outerRegion a :=
@@ -3181,11 +3185,11 @@ private def CuspCentralHomology.BaseCover.phaseOverlapRegionHomeomorph (a : ℝ)
 
 private def CuspCentralHomology.BaseCover.phaseOverlapIntoInner (a : ℝ) :
     C(phaseOverlapRegion a, phaseInnerRegion) :=
-  ⟨fun p => ⟨(p : PhaseBase), p.property.2⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun p => ⟨(p : PhaseBase), p.property.2⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.phaseOverlapIntoOuter (a : ℝ) :
     C(phaseOverlapRegion a, phaseOuterRegion a) :=
-  ⟨fun p => ⟨(p : PhaseBase), p.property.1⟩, continuous_subtype_val.subtype_mk _⟩
+  ⟨fun p => ⟨(p : PhaseBase), p.property.1⟩, continuous_subtypeVal.subtype_mk _⟩
 
 private def CuspCentralHomology.BaseCover.phaseOuterThetaHomotopyEquiv (a : ℝ) (ha : 0 ≤ a)
     (ha1 : a < 1) :
@@ -3320,7 +3324,7 @@ private def
       (productCollapse_mem_overlap_iff C ε hε a p).mpr p.property⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact (CuspSpecialization.productCollapse C ε hε).continuous.comp continuous_subtype_val
+    exact (CuspSpecialization.productCollapse C ε hε).continuous.comp continuous_subtypeVal
 
 @[simp]
 private theorem
@@ -3371,12 +3375,12 @@ private def CuspCentralHomology.SpecializationCover.phaseCellShear (C₀ : Matri
   continuous_toFun :=
     (continuous_fst.mul
           ((CuspSpecialization.sourcePhaseCharacter_continuous C₀).comp
-            (continuous_subtype_val.comp continuous_snd))).prodMk
+            (continuous_subtypeVal.comp continuous_snd))).prodMk
       continuous_snd
   continuous_invFun :=
     (continuous_fst.mul
           (((CuspSpecialization.sourcePhaseCharacter_continuous C₀).comp
-              (continuous_subtype_val.comp continuous_snd)).inv)).prodMk
+              (continuous_subtypeVal.comp continuous_snd)).inv)).prodMk
       continuous_snd
 
 @[simp]
@@ -3392,7 +3396,7 @@ private def
     CuspCentralHomology.SpecializationCover.phaseCellShearHomotopy (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (s : Set (CuspHoneycombTiling.Plane)) :
     (ContinuousMap.id (ToricSpace.CompactFibreTorus × s)).Homotopy
-      (phaseCellShear C₀ s :
+      ((phaseCellShear C₀ s).toContinuousMap :
         C(ToricSpace.CompactFibreTorus × s, ToricSpace.CompactFibreTorus × s))
     where
   toFun
@@ -3406,8 +3410,8 @@ private def
       Continuous
         (fun p : unitInterval × (ToricSpace.CompactFibreTorus × s) =>
           (p.1 : ℝ) • (p.2.2 : (CuspHoneycombTiling.Plane))) :=
-      (continuous_subtype_val.comp continuous_fst).smul
-        (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_fst).smul
+        (continuous_subtypeVal.comp (continuous_snd.comp continuous_snd))
     have hχ :
       Continuous
         (fun p : unitInterval × (ToricSpace.CompactFibreTorus × s) =>
@@ -3655,19 +3659,22 @@ private theorem
         (SingularMayerVietoris.singularHomologyMap (ContinuousMap.fst : C(X × _root_.Circle, X))
           (n + 1)) := by
   let β : C(AddCircle (1 : ℝ), D) :=
-    α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))
+    α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle (1 : ℝ), _root_.Circle))
   have hβ : SingularMayerVietoris.singularHomologyMap β 1 = 0 := by
-    rw [show β = α.comp (circleCoordinateHomeomorph.symm : C(AddCircle (1 : ℝ), _root_.Circle))
+    rw [show β = α.comp (circleCoordinateHomeomorph.symm.toContinuousMap : C(AddCircle
+        (1 : ℝ), _root_.Circle))
         from rfl,
       PeriodTorusHigherHomology.singularHomologyMap_comp, hα, LinearMap.zero_comp]
   let g : C(AddCircle (1 : ℝ) × X, X × _root_.Circle) :=
-    (circleParametrizedSourceHomeomorph X : C(AddCircle (1 : ℝ) × X, X × _root_.Circle))
+    ((circleParametrizedSourceHomeomorph X).toContinuousMap : C(AddCircle
+        (1 : ℝ) × X, X × _root_.Circle))
   have hmap :
     ((ContinuousMap.id X).prodMap α).comp g =
-      (Homeomorph.prodComm D X : C(D × X, X × D)).comp (β.prodMap (ContinuousMap.id X)) :=
+      ((Homeomorph.prodComm D X).toContinuousMap : C(D × X, X × D)).comp (β.prodMap
+          (ContinuousMap.id X)) :=
     rfl
   have hsection :
-    (Homeomorph.prodComm D X : C(D × X, X × D)).comp
+    ((Homeomorph.prodComm D X).toContinuousMap : C(D × X, X × D)).comp
         ((ContinuousMap.const X (β 0)).prodMk (ContinuousMap.id X)) =
       productParameterSection X (α 1) := by
     apply ContinuousMap.ext
@@ -3884,7 +3891,7 @@ private theorem
     (CuspCentralHomology.BaseCover.phaseOverlapCircleHomotopyEquiv a ha ha1).toFun =
       (CuspCentralHomology.Radial.phaseAnnulusHomotopyEquiv ToricSpace.CompactFibreTorus a ha
             ha1).toFun.comp
-        (sourceOverlapPhaseHomeomorph a :
+        ((sourceOverlapPhaseHomeomorph a).toContinuousMap :
           C(CuspCentralHomology.BaseCover.phaseOverlapRegion a,
             CuspCentralHomology.OverlapPhaseCell a)) :=
   rfl
@@ -3892,7 +3899,7 @@ private theorem
 private theorem CuspCentralHomology.SpecializationCover.phaseCellShear_homologyMap
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (s : Set (CuspHoneycombTiling.Plane)) (n : ℕ) :
     SingularMayerVietoris.singularHomologyMap
-        (phaseCellShear C₀ s :
+        ((phaseCellShear C₀ s).toContinuousMap :
           C(ToricSpace.CompactFibreTorus × s, ToricSpace.CompactFibreTorus × s))
         n =
       LinearMap.id := by
@@ -3947,10 +3954,10 @@ private theorem CuspCentralHomology.SpecializationCover.targetOverlapCircle_fact
         (overlapMap C ε hε a) =
       (CuspCentralHomology.Radial.phaseAnnulusHomotopyEquiv ToricSpace.CompactFibreTorus a ha
             ha1).toFun.comp
-        ((phaseCellShear (C 0) (annulusSet a) :
+        (((phaseCellShear (C 0) (annulusSet a)).toContinuousMap :
               C(ToricSpace.CompactFibreTorus × annulusSet a,
                 ToricSpace.CompactFibreTorus × annulusSet a)).comp
-          (sourceOverlapPhaseHomeomorph a :
+          ((sourceOverlapPhaseHomeomorph a).toContinuousMap :
             C(CuspCentralHomology.BaseCover.phaseOverlapRegion a,
               CuspCentralHomology.OverlapPhaseCell a))) := by
   apply ContinuousMap.ext
@@ -4373,7 +4380,7 @@ private theorem
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     SingularMayerVietoris.singularHomologyMap f n a =
       SingularMayerVietoris.singularHomologyMap (markedCollapse C r hr) n
@@ -4398,7 +4405,7 @@ private theorem CuspSpecialization.markedSpecialization_homology_surjective
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (n : ℕ) : Function.Surjective (SingularMayerVietoris.singularHomologyMap f n) := by
   intro b
   obtain ⟨a, ha⟩ := markedCollapse_homology_surjective C r hr hC n b
@@ -4413,7 +4420,7 @@ private theorem CuspSpecialization.markedSpecialization_homology_eq_zero_iff
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (n : ℕ) (a : SingularMayerVietoris.SingularHomology X n) :
     SingularMayerVietoris.singularHomologyMap f n a = 0 ↔
       ∃ b : SingularMayerVietoris.SingularHomology (PeriodTorusHigherHomology.ProductTorus 4) n,
@@ -4431,7 +4438,7 @@ private theorem CuspSpecialization.markedSpecialization_homologyTwo_eq_zero_iff
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (a : SingularMayerVietoris.SingularHomology X 2) :
     SingularMayerVietoris.singularHomologyMap f 2 a = 0 ↔
       ∃ v : PeriodTorusHigherHomologyExterior.latticeExterior 2,
@@ -4448,7 +4455,7 @@ private theorem CuspSpecialization.markedSpecialization_homologyThree_eq_zero_if
     (f : C(X, CuspRetraction.QuotientCentralFibre C r))
     (h :
       (markedCollapse C r hr).Homotopic
-        (f.comp (E : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
+        (f.comp (E.toContinuousMap : C(PeriodTorusHigherHomology.ProductTorus 4, X))))
     (a : SingularMayerVietoris.SingularHomology X 3) :
     SingularMayerVietoris.singularHomologyMap f 3 a = 0 ↔
       ∃ v : PeriodTorusHigherHomologyExterior.latticeExterior 3,
@@ -4481,7 +4488,7 @@ private theorem CuspCentralHomology.exists_actual_specialization_homology
                         hc⟩
                     (CuspSpecialization.markedCollapse C r hr).Homotopic
                         (f.comp
-                          (E :
+                          (E.toContinuousMap :
                             C(PeriodTorusHigherHomology.ProductTorus 4,
                               CuspControlledRetraction.ActualQuotientFibre C r t))) ∧
                       (∀ n : ℕ,
@@ -4550,10 +4557,10 @@ private def
     (htη : ‖t‖ ≤ η) :
     C(CuspControlledRetraction.ActualQuotientFibre C r t, CuspRetraction.ClosedQuotient C r η)
     where
-  toFun q := ⟨q.1, by rw [q.2]; exact htη⟩
+  toFun q := ⟨q.val, by rw [q.property]; exact htη⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 private theorem CuspCentralHomology.exists_controlled_retraction_all_levels
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {r : ℝ} (hr : 0 < r)

@@ -37,8 +37,8 @@ def graph : Set (Carrier × Carrier) := {z | extension z.1.val = z.2.val}
 
 /-- The restricted graph is closed. -/
 theorem isClosed_graph : IsClosed graph :=
-  isClosed_eq (continuous_extension.comp (continuous_subtype_val.comp continuous_fst))
-    (continuous_subtype_val.comp continuous_snd)
+  isClosed_eq (continuous_extension.comp (continuous_subtypeVal.comp continuous_fst))
+    (continuous_subtypeVal.comp continuous_snd)
 
 /-- The first coordinates on the restricted graph are precisely the principal ultrafilters. -/
 theorem image_graph : (fun z : Carrier × Carrier ↦ z.1.val) '' graph = principals := by
@@ -62,7 +62,7 @@ theorem not_countablyCompactSpace_square : ¬CountablyCompactSpace (Carrier × C
   have hp : IsCountablyCompact principals := by
     rw [← image_graph]
     exact isClosed_graph.isCountablyCompact.image
-      (continuous_subtype_val.comp continuous_fst)
+      (continuous_subtypeVal.comp continuous_fst)
   have hn : IsCountablyCompact (univ : Set ℕ) := by
     apply isDenseEmbedding_pure.isEmbedding.isCountablyCompact_iff.mpr
     simpa only [principals, image_univ] using hp

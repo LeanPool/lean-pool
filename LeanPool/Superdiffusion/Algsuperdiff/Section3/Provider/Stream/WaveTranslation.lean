@@ -281,7 +281,7 @@ theorem isBigOWith_gammaSigma_cubeSupBound_cutoffLaw (M : ABKModel d) {n m : ℤ
     (hnm : n < m) (Q : TriadicCube d) :
     IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 2)
-      (fun omega : CutoffSample d => cubeSupBound Q n m omega.1)
+      (fun omega : CutoffSample d => cubeSupBound Q n m omega.val)
       ((3 * max 1 (Real.log (((subcubeShifts d n Q.scale).card : ℕ) : ℝ))) ^ (2 : ℝ)⁻¹ *
         (streamLinftyConst d *
           min (Real.sqrt M.gamma⁻¹) (Real.sqrt ((m : ℝ) - (n : ℝ))) *

@@ -38,7 +38,8 @@ noncomputable def wallIdx (g : RoadGeometry f) (n : ℕ+) (v : ℤ × ℤ) : ℤ
 /-- The wall index of a vertex occurrence of the `B`-wall `W_j` is `j`. -/
 theorem floor_eq_wall {π : RoadPair P g n} {x : World π.U (Bool × ℤ)} (hWall : WallFact π x) {j u :
   ℤ}
-    {v : ℤ × ℤ} (hu : (copyWalk π (gridRoad g n 0 (true, j)) x).1.1 u = v) : wallIdx g n v = j := by
+    {v : ℤ × ℤ} (hu : (copyWalk π (gridRoad g n 0 (true, j)) x).val.1 u = v) : wallIdx g n v =
+        j := by
   have h := hWall j u
   rw [hu] at h
   have hs := WallSplitIndicesAux.s_lt_real g
@@ -52,8 +53,8 @@ theorem step_regular {ϱ : ℝ} {K Hw : ℕ} {π : RoadPair P g n} {x : World π
     (hPiece : PieceFact π x ϱ K Hw) (hWall : WallFact π x)
     {s₁ : ℤ × ℤ} (γ : grid.Walk 0 s₁) (c c' tp tp' : ℕ) (ℓ ℓ' : Bool × ℤ) (u u' kk : ℤ)
     (hℓ : ℓ.1 = true) (hℓ' : ℓ'.1 = true) (hcc : c < c') (hc' : c' < γ.support.length)
-    (hu : (copyWalk π (gridRoad g n 0 ℓ) x).1.1 u = γ.support.getD c 0)
-    (hu' : (copyWalk π (gridRoad g n 0 ℓ') x).1.1 u' = γ.support.getD c' 0)
+    (hu : (copyWalk π (gridRoad g n 0 ℓ) x).val.1 u = γ.support.getD c 0)
+    (hu' : (copyWalk π (gridRoad g n 0 ℓ') x).val.1 u' = γ.support.getD c' 0)
     (hband : ∀ k, c ≤ k → k ≤ c' → |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 -
       rowHeight g kk| ≤
       bandWidth g / 2)
@@ -68,12 +69,12 @@ theorem step_regular {ϱ : ℝ} {K Hw : ℕ} {π : RoadPair P g n} {x : World π
       wallIdx g n (γ.support.getD c' 0)) ∧
       wallIdx g n (γ.support.getD c' 0) = wallIdx g n (γ.support.getD c 0) + (q' : ℤ) ∧ 1 ≤ q' ∧
       q' ≤ ⌈2 * (K : ℝ)⌉₊ + 3 ∧
-      |(copyWalk π (gridRoad g n 0 ℓ) x).1.2 (wallCenter π 0 (wallIdx g n (γ.support.getD c 0)) kk
+      |(copyWalk π (gridRoad g n 0 ℓ) x).val.2 (wallCenter π 0 (wallIdx g n (γ.support.getD c 0)) kk
         x) -
-          (copyWalk π (gridRoad g n 0 ℓ) x).1.2 (u : ℝ)| ≤ 3 ∧
-      |(copyWalk π (gridRoad g n 0 ℓ') x).1.2 (wallCenter π 0 (wallIdx g n (γ.support.getD c' 0))
+          (copyWalk π (gridRoad g n 0 ℓ) x).val.2 (u : ℝ)| ≤ 3 ∧
+      |(copyWalk π (gridRoad g n 0 ℓ') x).val.2 (wallCenter π 0 (wallIdx g n (γ.support.getD c' 0))
         kk x) -
-          (copyWalk π (gridRoad g n 0 ℓ') x).1.2 (u' : ℝ)| ≤ 3 ∧
+          (copyWalk π (gridRoad g n 0 ℓ') x).val.2 (u' : ℝ)| ≤ 3 ∧
       wallCenter π 0 (wallIdx g n (γ.support.getD c 0)) kk x ∈
         occurrenceWindow π Hw (cellOf g n (γ.support.getD tp 0)) ℓ x ∧
       wallCenter π 0 (wallIdx g n (γ.support.getD c' 0)) kk x ∈

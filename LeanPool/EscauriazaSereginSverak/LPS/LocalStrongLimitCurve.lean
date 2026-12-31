@@ -73,8 +73,8 @@ theorem lps_kernel_limit_curve (hab : a < b)
   have hS2 : ∀ n, MemLp (fun z : Vec3 × ℝ => vlConvT (k n) w z.1 z.2) 2
       (volume.restrict (vlSlab a b)) := fun n => vlConvT_memLp (hk n) hwm hw
   let C : ℕ → Icc a b → Lp ℝ 2 (volume : Measure Vec3) :=
-    fun n t => lpsCurve a b (k n) w r t.1
-      (lps_prim_memLp hab hwm hrm hw hr hweak (hk n) t.2)
+    fun n t => lpsCurve a b (k n) w r t.val
+      (lps_prim_memLp hab hwm hrm hw hr hweak (hk n) t.property)
   let eS : ℕ → ℝ := fun n => ∫ z in vlSlab a b, (vlConvT (k n) w z.1 z.2 - q z) ^ 2
   let eP : ℕ → ℝ := fun n => ∫ z in vlSlab a b, (P n z - p z) ^ 2
   let eQ : ℕ → ℝ := fun n => ∫ z in vlSlab a b, (Q n z - q' z) ^ 2
@@ -89,7 +89,7 @@ theorem lps_kernel_limit_curve (hab : a < b)
     have h := lps_curve_dist_sq_le hab hwm hrm hw hr hweak (hk n) (hk m)
       (U := fun z => P n z - P m z) (V := fun z => Q n z - Q m z)
       ((hPm n).sub (hPm m)) ((hQm n).sub (hQm m))
-      ((hP n).sub (hP m)) ((hQ n).sub (hQ m)) c (hpairDiff n m) t.2
+      ((hP n).sub (hP m)) ((hQ n).sub (hQ m)) c (hpairDiff n m) t.property
     have h1 : ∫ z in vlSlab a b, (vlConvT (k n - k m) w z.1 z.2) ^ 2 ≤
         2 * eS n + 2 * eS m := by
       rw [lps_slab_conv_sub_eq hwm hw (hk n) (hk m)]

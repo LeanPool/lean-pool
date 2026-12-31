@@ -112,9 +112,9 @@ open Classical in
 private theorem view_zero (u : Fin R) :
     Links.view u (fun _ : Links.Slot R N => false) = fun _ => false := by
   funext i
-  by_cases hi : ∃ s : {s : Links.Slot R N // Links.sees u s.1}, Links.address s.1 = i
+  by_cases hi : ∃ s : {s : Links.Slot R N // Links.sees u s.1}, Links.address s.val = i
   · obtain ⟨s, rfl⟩ := hi
-    exact Links.view_address u _ s.val s.2
+    exact Links.view_address u _ s.val s.property
   · simp [Links.view, Function.extend_apply' _ _ _ hi]
 
 open Classical in
@@ -123,7 +123,7 @@ private theorem zero_iff (y : Links.Slot R N → Bool) :
   constructor
   · intro hv
     funext e
-    rw [← Links.view_address e.1.1.1 y e (.inl rfl), hv]
+    rw [← Links.view_address e.1.val.1 y e (.inl rfl), hv]
   · rintro rfl u
     exact view_zero u
 
@@ -169,7 +169,7 @@ variable {P C I F : Type} [Fintype P] [Fintype C] [Fintype I] [Field F]
 omit [Fintype C] [Fintype I] [DecidableEq P] in
 open Classical in
 theorem count_in_class (key : P → C) (s : P → I) (c : C) (i : I) :
-    multiplicity (fun p : {p // key p = c} => s p.1) i =
+    multiplicity (fun p : {p // key p = c} => s p.val) i =
       multiplicity (fun p => (key p, s p)) (c, i) := by
   refine Fintype.card_congr ?_
   exact (Equiv.subtypeSubtypeEquivSubtypeInter _ (fun p => s p = i)).trans
@@ -186,7 +186,7 @@ theorem prod_class (key : P → C) (w : P → F) :
 open Classical in
 private theorem sum_condition {A : Type} [Fintype A] (p : A → Prop) [DecidablePred p]
     [Fintype {x // p x}] (w : A → F) :
-    ∑ a : {a // p a}, w a.1 = ∑ a, if p a then w a else 0 := by
+    ∑ a : {a // p a}, w a.val = ∑ a, if p a then w a else 0 := by
   rw [← sum_filter]
   exact (sum_subtype _ (by simp) _).symm
 
@@ -196,20 +196,20 @@ open Classical in
 corresponding restriction of a single global assignment. -/
 theorem sum_classes (key : P → C) (p : (c : C) → ({u // key u = c} → I) → Prop)
     [∀ c, DecidablePred (p c)] [∀ c, Fintype {s // p c s}] (w : P → I → F) :
-    (∏ c, ∑ s : {s // p c s}, ∏ i : {u // key u = c}, w i.1 (s.1 i)) =
+    (∏ c, ∑ s : {s // p c s}, ∏ i : {u // key u = c}, w i.val (s.val i)) =
       ∑ s : P → I, if ∀ c, p c (fun i => s i.val) then ∏ i, w i (s i) else 0 := by
   let e := ((Equiv.sigmaFiberEquiv key).symm.arrowCongr (Equiv.refl I)).trans
     (Equiv.piCurry (fun _ _ => I))
   have h (c : C) :
-      (∑ s : {s // p c s}, ∏ i : {u // key u = c}, w i.1 (s.1 i)) =
-        ∑ s, if p c s then ∏ i : {u // key u = c}, w i.1 (s i) else 0 :=
-    sum_condition (p c) (fun s => ∏ i, w i.1 (s i))
+      (∑ s : {s // p c s}, ∏ i : {u // key u = c}, w i.val (s.val i)) =
+        ∑ s, if p c s then ∏ i : {u // key u = c}, w i.val (s i) else 0 :=
+    sum_condition (p c) (fun s => ∏ i, w i.val (s i))
   simp_rw [h]
   rw [Fintype.prod_sum, ← e.sum_comp]
   apply sum_congr rfl
   intro s _
   change (∏ c, if p c (fun i => s i.val) then
-    ∏ i : {u // key u = c}, w i.1 (s i.val) else 0) = _
+    ∏ i : {u // key u = c}, w i.val (s i.val) else 0) = _
   rw [prod_ite_zero, prod_class key (fun i => w i (s i))]
   simp only [mem_univ, forall_const]
 
@@ -354,7 +354,7 @@ theorem class_sum (x y : Packet n r d → Block n h) (c : Class r) :
 
 open Classical in
 theorem counts_match (s : Packet n r d → A.I) :
-    (∀ c z, multiplicity (fun p : A.Members hn R c => s p.1) z = (R.2 (c, z)).val) ↔
+    (∀ c z, multiplicity (fun p : A.Members hn R c => s p.val) z = (R.2 (c, z)).val) ↔
       ∀ c, R.2 c = A.counts hn s R.1 c := by
   constructor
   · rintro h ⟨c, z⟩
@@ -634,7 +634,7 @@ abbrev Accepted (ok : A.Report r d → Prop) := {R // A.valid hn R ∧ ok R}
 open Classical in
 theorem partitioned_filter (ok : A.Report r d → Prop)
     (ho : ∀ s, ok (A.report hn s)) (x y : Packet n r d → Block n h) :
-    (∑ R : A.Accepted hn ok, ∏ c, ∑ z, A.classFactor hn N R.1 x y c z) =
+    (∑ R : A.Accepted hn ok, ∏ c, ∑ z, A.classFactor hn N R.val x y c z) =
       if x = y then 1 else 0 := by
   let f (R : A.Report r d) := ∏ c, ∑ z, A.classFactor hn N R x y c z
   have he (R : A.Report r d) (hv : A.valid hn R) (hbad : ¬ok R) : f R = 0 := by
@@ -647,7 +647,7 @@ theorem partitioned_filter (ok : A.Report r d → Prop)
   have hi := sum_subtype (F := inferInstanceAs (Fintype (A.Accepted hn ok))) (univ.filter (fun R
     => A.valid hn R ∧ ok R))
     (p := fun R => A.valid hn R ∧ ok R) (by simp) f
-  change (∑ R : A.Accepted hn ok, f R.1) = _
+  change (∑ R : A.Accepted hn ok, f R.val) = _
   rw [← hi, sum_filter, ← A.partitioned hn N]
   apply sum_congr rfl
   intro R _
@@ -695,7 +695,7 @@ impossible histograms. Those reports have no symbol assignments. -/
 theorem virtual (hn : 2 ≤ n) (N : ℕ) (ok : A.Report r (B * L.d) → Prop)
     (ho : ∀ s, ok (A.report hn s)) (x : Fin B → Val a) (y : Fin B → Val b) :
     (∏ j, G.eval (x j) (y j)) =
-      ∑ R : A.Accepted hn ok, ∑ s : A.Assignment hn N R.1, ∏ u, L.localWeight A x y u s := by
+      ∑ R : A.Accepted hn ok, ∑ s : A.Assignment hn N R.val, ∏ u, L.localWeight A x y u s := by
   rw [← L.ground_sum]
   simp_rw [localWeight_sum]
   rw [sum_comm]
@@ -844,10 +844,10 @@ def input (y : Pin N l b r → Bool) (j : Fin B) : Val (copies (tape N l b) d) :
 private theorem view_local {R : ℕ} (x y : Links.Slot R N → Bool) (u : Fin R)
     (i : Fin (N / 4)) (he : ∀ e, Links.address e = i → x e = y e) :
     Links.view u x i = Links.view u y i := by
-  by_cases h : ∃ s : {s : Links.Slot R N // Links.sees u s.1}, Links.address s.1 = i
+  by_cases h : ∃ s : {s : Links.Slot R N // Links.sees u s.1}, Links.address s.val = i
   · obtain ⟨s, rfl⟩ := h
-    rw [Links.view_address _ _ _ s.2, Links.view_address _ _ _ s.2]
-    exact he s.1 rfl
+    rw [Links.view_address _ _ _ s.property, Links.view_address _ _ _ s.property]
+    exact he s.val rfl
   · simp [Links.view, Function.extend_apply' _ _ _ h]
 
 /-- The old literals, broadcasts, and links are visible wherever the same
@@ -918,13 +918,13 @@ abbrev Report := A.Accepted (r := r) (d := B * S.layout.d) hn (A.budget hn N)
 
 open Classical in
 /-- The value specified by `A.owner hn N R.1 ∘ S.colors`. -/
-def toSite (R : S.Report) := A.owner hn N R.1 ∘ S.colors
+def toSite (R : S.Report) := A.owner hn N R.val ∘ S.colors
 
 open Classical in
 /-- Computes the serial by the application `A.ExtraSerial hn N R.1 (Worker.index r) (Pin.src
 (S.toSite R)) (Pin.dst (S.toSite R))`. -/
 abbrev Serial (R : S.Report) :=
-  A.ExtraSerial hn N R.1 (Worker.index r) (Pin.src (S.toSite R)) (Pin.dst (S.toSite R))
+  A.ExtraSerial hn N R.val (Worker.index r) (Pin.src (S.toSite R)) (Pin.dst (S.toSite R))
 
 variable (pad : Val (tape N l b)) (R : S.Report)
 
@@ -932,14 +932,14 @@ open Classical in
 /-- The supplied literal at a site is used only there. Other literal
 bits are transmitted as part of the virtual assignment. -/
 def joint (ξ : Fin l → Bool) (u : Worker r) (y : Pin N l b r → Bool)
-    (z : A.Assignment hn N R.1) : F :=
+    (z : A.Assignment hn N R.val) : F :=
   Pin.mask F u ξ y * S.layout.localWeight A (Pin.input pad y) (fun _ => unitCopies d) u z
 
 open Classical in
 theorem joint_local (ξ : Fin l → Bool) (u : Worker r) (y y' : Pin N l b r → Bool)
-    (s t : A.Assignment hn N R.1)
+    (s t : A.Assignment hn N R.val)
     (hy : ∀ e, Pin.src (S.toSite R) e = u ∨ Pin.dst (S.toSite R) e = u → y e = y' e)
-    (hs : ∀ e, A.src hn N R.1 e = u ∨ A.dst hn N R.1 e = u → s e = t e) :
+    (hs : ∀ e, A.src hn N R.val e = u ∨ A.dst hn N R.val e = u → s e = t e) :
     S.joint pad R ξ u y s = S.joint pad R ξ u y' t := by
   unfold joint
   apply congrArg₂ (· * ·) (Pin.mask_local u ξ y y' _ (fun e h => hy e (.inl h)))
@@ -957,8 +957,8 @@ open Classical in
 /-- The simulate of type `F` for the given inputs. -/
 def simulate (serial : S.Serial R) (u : Fin (3 * r)) (ξ : Fin l → Bool) (bits : Fin (N / 4) → Bool)
     : F :=
-  A.extraProcessor hn N R.1 (Worker.index r) R.2.2 S.links
-    (Pin.src (S.toSite R)) (Pin.dst (S.toSite R)) (S.pins R.1) (S.joint pad R ξ) serial u bits
+  A.extraProcessor hn N R.val (Worker.index r) R.property.2 S.links
+    (Pin.src (S.toSite R)) (Pin.dst (S.toSite R)) (S.pins R.val) (S.joint pad R ξ) serial u bits
 
 end Scheme
 end MatrixMultiplicationAllFields.MatrixExponent.Diagonal
@@ -981,11 +981,11 @@ variable {F : Type} [Field F] {N l b n h d B r : ℕ} {A : Expansion F n h}
 
 open Classical in
 private theorem route (R : S.Report) (serial : S.Serial R) :
-    (∑ y, ∑ a : A.Assignment hn N R.1, ∏ u, S.joint pad R (ξ (Worker.index r u)) u y a) =
+    (∑ y, ∑ a : A.Assignment hn N R.val, ∏ u, S.joint pad R (ξ (Worker.index r u)) u y a) =
       ∑ t, ∏ i, S.simulate pad R serial i (ξ i) (Links.view i t) := by
   let g := fun u => S.joint pad R (ξ (Worker.index r u)) u
-  have he := A.physical_extra hn N R.1 (Worker.index r) R.2.2 S.links
-    (Pin.src (S.toSite R)) (Pin.dst (S.toSite R)) (S.pins R.1) g
+  have he := A.physical_extra hn N R.val (Worker.index r) R.property.2 S.links
+    (Pin.src (S.toSite R)) (Pin.dst (S.toSite R)) (S.pins R.val) g
     (fun u => S.joint_local pad R _ u) serial
   refine he.trans (sum_congr rfl (fun t _ => prod_congr rfl (fun i _ => ?_)))
   unfold simulate

@@ -35,9 +35,9 @@ theorem FreeFieldVacuum.weyl_mem_timeZeroLocalAlgebra_of_mem_closure
     V.weyl F ∈ timeZeroLocalAlgebra V hm U := by
   obtain ⟨us, hlim⟩ := exists_sourceTestSequence_of_mem_closure hm U (oneParticleL2 hm F) hF
   apply mem_vonNeumannAlgebra_of_strong_tendsto (timeZeroLocalAlgebra V hm U)
-    (Ts := fun n => V.timeZeroWeyl hm (us n).1) (l := atTop)
+    (Ts := fun n => V.timeZeroWeyl hm (us n).val) (l := atTop)
   · exact Eventually.of_forall fun n =>
-      V.timeZeroWeyl_mem_timeZeroLocalAlgebra hm (us n).1 (us n).2.1 (us n).2.2
+      V.timeZeroWeyl_mem_timeZeroLocalAlgebra hm (us n).val (us n).property.1 (us n).property.2
   · intro x
     apply V.tendsto_weyl_of_oneParticleL2 hm
     simpa only [oneParticleL2_timeZeroSpacetimeRepresentative] using hlim

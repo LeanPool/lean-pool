@@ -144,7 +144,7 @@ private theorem locDeTermFin_realize_constInterp_nat (σ : ℕ → M) {S : Finse
     refine Term.realize_restrictVar
       (fun n => if h : n < S.card then σ (S.orderEmbOfFin rfl ⟨n, h⟩) else σ 0) (fun x => ?_)
     simp only [dite_eq_left (Finset.mem_range.mp
-      (locDeTermPos_varFinset_subset (Λ := localColim s₀) (J := ℕ) hsub x.2))]
+      (locDeTermPos_varFinset_subset (Λ := localColim s₀) (J := ℕ) hsub x.property))]
   rw [hRHS, hLHS, locDeTermPos, Term.realize_relabel]
   apply Term.realize_eq_of_eq_on_varFinset
   intro x hx

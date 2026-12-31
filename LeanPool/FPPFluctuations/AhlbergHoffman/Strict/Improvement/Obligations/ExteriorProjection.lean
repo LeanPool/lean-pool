@@ -133,27 +133,19 @@ private theorem exteriorProjection_assemble {P : Measure Config} [IsProbabilityM
 /-- The exterior far-corner increment is nearly independent of the near region (Part V, (4.5)).
 Uniform over the initial direction
 neighborhoods (Part V, Section 3.2 and Lemma 4.2). -/
-theorem exteriorProjection
-    (P : Measure Config) [IsProbabilityMeasure P]
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
-    (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞)
-    (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
-    (μ : PlaneNorm) (hμ : IsShapeNorm P μ)
-    (f : FlatFace μ) :
-    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∃ C : ℝ, 0 < C ∧
-    ∀ g : RoadGeometry f, NearFaceEndpoints δ₀ g →
-    ∃ N : ℕ+, ∀ n : ℕ+, N ≤ n → ∀ π : RoadPair P g n, ∀ {Λ : Type} (cA cB : RoadCopy Λ) (i i' : ℤ)
-    (R : Set Plane),
-      cA.isB = false → cB.isB = true →
-      ‖abCoord g (copyNominal g n cB i' - copyNominal g n cA i)‖ ≤ 4 →
-      (∀ y ∈ R, ‖abCoord g ((1 / (n : ℝ)) • y - copyNominal g n cA i)‖ ≤ 45) →
+theorem exteriorProjection (P : Measure Config) [IsProbabilityMeasure P] (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hPF : IsIIDWeights P F) (p : ℝ) (hp : 1 < p)
+    (hMoment : ∫⁻ t, (t : ℝ≥0∞) ^ p ∂F < ∞) (hAtom : F {weightEssInf F} < (1 / 2 : ℝ≥0∞))
+    (μ : PlaneNorm) (hμ : IsShapeNorm P μ) (f : FlatFace μ) : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∃ C : ℝ, 0 < C ∧
+    ∀ g : RoadGeometry f, NearFaceEndpoints δ₀ g → ∃ N : ℕ+, ∀ n : ℕ+, N ≤ n → ∀ π : RoadPair P g
+    n, ∀ {Λ : Type} (cA cB : RoadCopy Λ) (i i' : ℤ) (R : Set Plane), cA.isB = false → cB.isB =
+    true → ‖abCoord g (copyNominal g n cB i' - copyNominal g n cA i)‖ ≤ 4 →
+    (∀ y ∈ R, ‖abCoord g ((1 / (n : ℝ)) • y - copyNominal g n cA i)‖ ≤ 45) →
       letI := worldMeasurableSpace π.U Λ
       ∫⁻ x, ENNReal.ofReal |centeredCond P R
           (fun w => (occurrencePotential f.h n w.1 (copyWalk π cB w) (copyCut π cB w ((i' : ℝ) +
           100))).toReal - (occurrencePotential f.h n w.1 (copyWalk π cA w) (copyCut π cA w ((i : ℝ)
-          + 100))).toReal) x|
-          ∂(worldLaw P π.U Λ) ≤ ENNReal.ofReal (C * π.value) := by
+          + 100))).toReal) x| ∂(worldLaw P π.U Λ) ≤ ENNReal.ofReal (C * π.value) := by
   obtain ⟨δ₀, hδ₀, hnet⟩ := transverseIncrement_centered P F hPF p hp hMoment hAtom μ hμ f
   obtain ⟨C₁, hC₁, hC₁'⟩ := hnet 1
   refine ⟨δ₀, hδ₀, 3 * C₁ + 416, by positivity, fun g hg => ?_⟩
@@ -227,8 +219,7 @@ theorem exteriorProjection
     have h : copyNominal g n cY τ₁ - a0 = copyNominal g n cX τ₂ - a0 := by
       refine CommonPointExistsAux.coord_injective g (funext fun k => ?_)
       rw [ExteriorProjectionAux.coord_copyNominal_sub, ExteriorProjectionAux.coord_copyNominal_sub,
-      hqY, hqX,
-        hYa, hXa, hcX, hcY, hτ₁, hτ₂]
+      hqY, hqX, hYa, hXa, hcX, hcY, hτ₁, hτ₂]
       fin_cases k <;> simp
     exact sub_left_inj.1 h
   have hX0 : copyNominal g n cX ((0 : ℤ) : ℝ) = a := by
@@ -324,18 +315,14 @@ theorem exteriorProjection
   have hτ₁hi : τ₁ ≤ 104 := by rw [hτ₁]; linarith [(abs_le.1 hc0).1]
   have hτ₂lo : (96 : ℝ) ≤ τ₂ := by rw [hτ₂]; linarith [(abs_le.1 hc1).1]
   have hτ₂hi : τ₂ ≤ 104 := by rw [hτ₂]; linarith [(abs_le.1 hc1).2]
-  have hk₂nn : (0 : ℤ) ≤ k₂ := by
-    rw [hk₂]; exact Int.floor_nonneg.2 (by linarith)
-  have hl₁nn : (0 : ℤ) ≤ l₁ := by
-    rw [hl₁]; exact Int.floor_nonneg.2 (by linarith)
+  have hk₂nn : (0 : ℤ) ≤ k₂ := by rw [hk₂]; exact Int.floor_nonneg.2 (by linarith)
+  have hl₁nn : (0 : ℤ) ≤ l₁ := by rw [hl₁]; exact Int.floor_nonneg.2 (by linarith)
   obtain ⟨j₁, hj₁⟩ : ∃ j : ℕ, (j : ℤ) = k₂ := ⟨k₂.toNat, Int.toNat_of_nonneg hk₂nn⟩
   obtain ⟨j₂, hj₂⟩ : ∃ j : ℕ, (j : ℤ) = l₁ := ⟨l₁.toNat, Int.toNat_of_nonneg hl₁nn⟩
   have hj₁R : (j₁ : ℝ) = (k₂ : ℝ) := by exact_mod_cast hj₁
   have hj₂R : (j₂ : ℝ) = (l₁ : ℝ) := by exact_mod_cast hj₂
-  have hj₁le : (j₁ : ℝ) ≤ 104 := by
-    rw [hj₁R, hk₂]; linarith [Int.floor_le τ₂]
-  have hj₂le : (j₂ : ℝ) ≤ 104 := by
-    rw [hj₂R, hl₁]; linarith [Int.floor_le τ₁]
+  have hj₁le : (j₁ : ℝ) ≤ 104 := by rw [hj₁R, hk₂]; linarith [Int.floor_le τ₂]
+  have hj₂le : (j₂ : ℝ) ≤ 104 := by rw [hj₂R, hl₁]; linarith [Int.floor_le τ₁]
   have hS1 : centeredPotDistance π R cX cX 0 k₂ ≤ ENNReal.ofReal (2 * (j₁ : ℝ) * π.value) := by
     have h := hN₂ n hn₂ π cX 0 j₁ R (hfarX _ _)
     have e : ((0 : ℤ) : ℝ) + (j₁ : ℝ) = (k₂ : ℝ) := by rw [hj₁R]; simp

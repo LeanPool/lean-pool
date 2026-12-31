@@ -860,6 +860,14 @@ private theorem tendsto_charFun_add_of_small_perturbations
   rw [heq]
   simpa using (hclose.add hbaseCF)
 
+private theorem normalized_tail_subset {Ω : Type*} (Z : Ω → ℝ) {s δ ε : ℝ}
+    (hs : 0 < s) (hδε : δ < ε) :
+    {ω | ε ≤ |Z ω / s|} ⊆ {ω | δ * s < |Z ω|} := by
+  intro ω hω
+  change ε ≤ |Z ω / s| at hω
+  rw [abs_div, abs_of_pos hs] at hω
+  exact (mul_lt_mul_of_pos_right hδε hs).trans_le ((le_div_iff₀ hs).1 hω)
+
 /-- For finite independent centred sums, small normalized third moments and variance error imply
 a uniform approximation by the standard Gaussian in a fixed bounded continuous test.
 The approximation is stable under perturbations small in probability. -/
@@ -1021,13 +1029,7 @@ theorem exists_lyapunov_clt_bound (h : ℝ →ᵇ ℝ) {η : ℝ} (hη : 0 < η)
         hTail, hBad⟩
       have hsubset : {ω | ε ≤ |Znorm n ω|} ⊆
           {ω | δseq n * sseq n < |Zraw n ω|} := by
-        intro ω hω
-        have hdiv : ε ≤ |Zraw n ω| / sseq n := by
-          simpa [Znorm, abs_div, abs_of_pos (hspos n)] using hω
-        have hmul := (le_div_iff₀ (hspos n)).mp hdiv
-        calc
-          δseq n * sseq n < ε * sseq n := mul_lt_mul_of_pos_right hn (hspos n)
-          _ ≤ |Zraw n ω| := hmul
+        exact normalized_tail_subset (Zraw n) (hspos n) hn
       calc
         (μseq n {ω | ε ≤ |Znorm n ω|}).toReal ≤
             (μseq n {ω | δseq n * sseq n < |Zraw n ω|}).toReal :=

@@ -77,7 +77,7 @@ theorem coeff_zero {F G : R[X]} {q : ℕ} (hF : F.coeff 0 = 0) (hG : G.coeff 0 =
           ← coeff_zero_eq_eval_zero F, hF, ← coeff_zero_eq_eval_zero]
     -- the coefficient of `F ∘ G`
     have h2 : (F.comp G).coeff i = F.coeff i + F.coeff 1 * G.coeff i := by
-      obtain ⟨k, hk⟩ := (F.map C).binomExpansion X (X ^ i * K)
+      obtain ⟨k, hk⟩ := (F.map C).binom_expansion X (X ^ i * K)
       have e1 : F.comp G = (F.map C).eval (X + X ^ i * K) := by rw [← hGe, eval_map]; rfl
       have e2 : (F.map C).eval X = F := by rw [eval_map]; exact eval₂_C_X
       have e3 : (derivative (F.map C)).eval X = derivative F :=
@@ -214,7 +214,8 @@ def Io (c₀ y : ℂ) (l : Filter (ℂ × ℂ)) (hl : l ≤ 𝓝 (c₀, y)) (s :
   add_mem' h h' := IsBigO.add h h'
   zero_mem' := isBigO_zero _ _
   smul_mem' b x hx := by
-    have h1 : (b : ℂ × ℂ → ℂ) =O[l] fun _ => (1 : ℂ) := (Tendsto.mono_left b.2 hl).isBigO_one ℂ
+    have h1 : (b : ℂ × ℂ → ℂ) =O[l] fun _ => (1 : ℂ) :=
+        (Tendsto.mono_left b.property hl).isBigO_one ℂ
     exact (h1.mul hx).congr_right fun t => one_mul _
 
 /-- the two coordinates as elements of the ring -/
@@ -233,7 +234,7 @@ lemma cf_eq (k i : ℕ) (x : ℂ × ℂ) :
 
 lemma cf_cont (k i : ℕ) : ContinuousAt (Cf k i) (c₀, y) :=
   by
-  have h := ((Pn (Fs c₀ y) (Sn c₀ y) k).coeff i).2
+  have h := ((Pn (Fs c₀ y) (Sn c₀ y) k).coeff i).property
   rwa [show (((Pn (Fs c₀ y) (Sn c₀ y) k).coeff i : Ac c₀ y) : ℂ × ℂ → ℂ) = Cf k i from
       funext (cf_eq k i)] at
     h
@@ -283,7 +284,7 @@ theorem coeff_bound {l : Filter (ℂ × ℂ)} (hl : l ≤ 𝓝 (c₀, y))
     by
     have h2 : deriv (f c₀)^[p] y ^ j - 1 ≠ 0 := sub_ne_zero.2 (h1 j hj hjq)
     have h3 : ContinuousAt (fun x => (L : ℂ × ℂ → ℂ) x ^ j - 1) (c₀, y) :=
-      (ContinuousAt.pow L.2 j).sub continuousAt_const
+      (ContinuousAt.pow L.property j).sub continuousAt_const
     have h4 : (fun x => (L : ℂ × ℂ → ℂ) x ^ j - 1) (c₀, y) ≠ 0 := by simp only [hL]; exact h2
     let B : Ac c₀ y := ⟨fun x => ((L : ℂ × ℂ → ℂ) x ^ j - 1)⁻¹, h3.inv₀ h4⟩
     refine IsUnit.of_mul_eq_one (π B) ?_

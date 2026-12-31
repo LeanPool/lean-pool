@@ -28,18 +28,18 @@ theorem IndependentWeakMeanArrayProduction.stepField_production
     (hθ : 0 ≤ θ) (hB : 0 ≤ B) (he : level + 1 = fine)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hbw : 0 < bw)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (ρ ell : ℝ) (hell : |ell| ≤ 1) (hscale : D.eps c.chain.1.ctxLevel = ρ * ell)
+    (ρ ell : ℝ) (hell : |ell| ≤ 1) (hscale : D.eps c.chain.val.ctxLevel = ρ * ell)
     (I : ℤ → Set ℝ) (hI : ∀ slot, MeasurableSet (I slot))
-    (hsmall : ∀ slot, Odd slot ∧ IsScheduledIn D level slot c.slot.1 → ∀ t ∈ I slot,
-      |D.slotAnchor (c.chain.1.ctxLevel + 1) slot - t| * ocA D.α D.q D.Λ c.chain.1.ctxLevel ≤ 1)
+    (hsmall : ∀ slot, Odd slot ∧ IsScheduledIn D level slot c.slot.val → ∀ t ∈ I slot,
+      |D.slotAnchor (c.chain.val.ctxLevel + 1) slot - t| * ocA D.α D.q D.Λ c.chain.val.ctxLevel ≤ 1)
     (N K : ℕ) (hnK : n ≤ K) (hHN : H + K ≤ N)
     (C : ℝ) (hC : 0 ≤ C)
-    (hKC : ∀ slot, Odd slot ∧ IsScheduledIn D level slot c.slot.1 → ∀ t ∈ I slot,
-      ∀ X : Vec 2 × Vec (2 + 4 * c.chain.1.children.length), ∀ a b j, j ≤ N →
-      ‖iteratedFDeriv ℝ j (fun Z : (Vec 2 × Vec (2 + 4 * c.chain.1.children.length)) × Vec 2 =>
-        independentFreshClampedTransferMatrix c.chain.1.children.length D
-          (actualIndependentCoarseParameterChain D c.chain.1) c.chain.1.ctxLevel ρ slot t Z.1
-          (D.eps c.chain.1.ctxLevel • Z.2) a b) (X, 0)‖ ≤ C)
+    (hKC : ∀ slot, Odd slot ∧ IsScheduledIn D level slot c.slot.val → ∀ t ∈ I slot,
+      ∀ X : Vec 2 × Vec (2 + 4 * c.chain.val.children.length), ∀ a b j, j ≤ N →
+      ‖iteratedFDeriv ℝ j (fun Z : (Vec 2 × Vec (2 + 4 * c.chain.val.children.length)) × Vec 2 =>
+        independentFreshClampedTransferMatrix c.chain.val.children.length D
+          (actualIndependentCoarseParameterChain D c.chain.val) c.chain.val.ctxLevel ρ slot t Z.1
+          (D.eps c.chain.val.ctxLevel • Z.2) a b) (X, 0)‖ ≤ C)
     (hκ : 0 ≤ D.κ D.term) (hτ : 0 < ocTau D.α D.q D.Λ fine)
     (d : ℕ) (hd : 1 ≤ d) (hdK : d ≤ K) (word : DerivativeWord2 (d - 1)) :
     ∃ Q : IndependentParameterSourceReserve H (M.stepField he hΛ hbw c ρ ell I d word),
@@ -47,7 +47,7 @@ theorem IndependentWeakMeanArrayProduction.stepField_production
         (D.κ D.term * D.eps fine ^ (n - 2) * D.eps level ^ ((d : ℝ) - (n : ℝ))) *
         weakPiolaProductionMenuBudget H N K C
           (H.factorial * B * (1 + (2 * Real.pi) ^ (H + 1)) ^ H) := by
-  let Eligible : ℤ → Prop := fun slot => Odd slot ∧ IsScheduledIn D level slot c.slot.1
+  let Eligible : ℤ → Prop := fun slot => Odd slot ∧ IsScheduledIn D level slot c.slot.val
   have hp slot (hs : Eligible slot) := M.sampled_field_production hθ hB he hΛ hζ hbw c
     ⟨slot, hs.1⟩ hs.2 ρ ell hell hscale (I slot) (hI slot) (hsmall slot hs) C (hKC slot hs)
     hκ hC (by omega) d hd word
@@ -62,7 +62,7 @@ theorem IndependentWeakMeanArrayProduction.stepField_production
   have hprice : 0 ≤ price := mul_nonneg (by norm_num) (Finset.sum_nonneg fun _ _ =>
     independentPiolaDimensionlessPrice_nonneg _ _ _ _ _ _ hC hB₀)
   obtain ⟨Q, hQ⟩ := independentWeakConditionalPartitionReserve D hΛ fine H hτ Eligible
-    (fun slot hs => actualWeakSampledPiolaField D c.chain.1 ρ ell slot (I slot) n
+    (fun slot hs => actualWeakSampledPiolaField D c.chain.val ρ ell slot (I slot) n
       (M.referenceField he hΛ hbw c ⟨slot, hs.1⟩ hs.2) d word)
     R dim price hdim hprice hR
   refine ⟨Q, ?_⟩
@@ -94,18 +94,18 @@ theorem IndependentWeakMeanArrayProduction.stepField_native
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hbw : 0 < bw) (hbw₁ : bw ≤ 1 / 10000)
     (geo : WeakStageStepGeometry D bw j₀ level minBase cap N C)
     (fop : FamFluxOp)
-    (hnative : ∀ p A d word t, native p A d word t = fluxCoeff (fop p.1 t A.1) d word 0)
+    (hnative : ∀ p A d word t, native p A d word t = fluxCoeff (fop p.val t A.val) d word 0)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (Y : Vec (2 + 4 * c.chain.1.children.length))
-    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (level - 1))
-      j₀ level c.slot.1) (t : ℝ) (z : Vec 2) (d : ℕ) (hd : 2 ≤ d)
+    (Y : Vec (2 + 4 * c.chain.val.children.length))
+    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (level - 1))
+      j₀ level c.slot.val) (t : ℝ) (z : Vec 2) (d : ℕ) (hd : 2 ≤ d)
     (word : DerivativeWord2 (d - 1)) :
     M.stepField he (by omega) hbw c (D.eps (level - 1)) (D.eps level / D.eps (level - 1))
       (weakStageCutoffWindow D fine) d word t z Y =
-    let A := (actualIndependentCoarseParameterChain D c.chain.1
-      (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)).recenter D
-      (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y)
-    ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D level slot c.slot.1),
+    let A := (actualIndependentCoarseParameterChain D c.chain.val
+      (independentStoredParameterProjection (4 * c.chain.val.children.length) Y)).recenter D
+      (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.val.children.length) Y)
+    ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D level slot c.slot.val),
       ocCutoff D.α D.q D.Λ fine slot t • transportedCoeff
         (fun w => (childTransition D slot t (A.recenter D w) (z + (D.eps level)⁻¹ • w))⁻¹) n
         (fun e β => fluxCoeff (fop slot t (A.appendChild D slot t z)) e β 0) (d - 1) word 0 := by
@@ -123,7 +123,7 @@ theorem IndependentWeakMeanArrayProduction.stepField_native
     have hw' : t ∈ weakStageCutoffWindow D (level + 1) slot := by simpa only [he] using hw
     have ha := geo.append c ⟨slot, hs.1⟩ hs.2 Y hY t hw' z
     have hc := M.sampledField_native he hq hΛ hζ hband hbw hbw₁ c ⟨slot, hs.1⟩ hs.2 Y hY t hw z
-      ha geo.ratio (geo.displacement c.slot.1 c.slot.2 slot t hw' z) d hd word
+      ha geo.ratio (geo.displacement c.slot.val c.slot.property slot t hw' z) d hd word
     rw [hc]
     have hb : (fun e β => native ⟨slot, hs.1⟩
         ((c.appendNative Y ⟨slot, hs.1⟩ t z ha).relevel he).chain e β t) =
@@ -162,7 +162,7 @@ theorem IndependentWeakMeanArrayProduction.canonicalStep_production
         (D.κ D.term * D.eps fine ^ (n - 2) * D.eps level ^ ((d : ℝ) - (n : ℝ))) *
         weakPiolaProductionMenuBudget H N K C
           (H.factorial * B * (1 + (2 * Real.pi) ^ (H + 1)) ^ H) := by
-  have hc : c.chain.1.ctxLevel = level := c.chain.2.1
+  have hc : c.chain.val.ctxLevel = level := c.chain.property.1
   have hε : D.eps (level - 1) ≠ 0 := (Construction.Stream.ocEpsilon_pos hΛ).ne'
   refine M.stepField_production hθ hB he hΛ hζ hbw c _ _ geo.ratio ?_
     (weakStageCutoffWindow D fine) (weakStageCutoffWindow_measurable D hΛ fine) ?_
@@ -196,7 +196,7 @@ def IndependentWeakMeanArrayProduction.scaledStepField
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hbw : 0 < bw)
     (lam : ℝ) (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (d : ℕ) (word : DerivativeWord2 (d - 1)) :
-    ℝ → Vec 2 → Vec (2 + 4 * c.chain.1.children.length) → Vec 2 :=
+    ℝ → Vec 2 → Vec (2 + 4 * c.chain.val.children.length) → Vec 2 :=
   fun t z Y => lam • M.stepField he hΛ hbw c (D.eps (level - 1))
     (D.eps level / D.eps (level - 1)) (weakStageCutoffWindow D fine) d word t z Y
 
@@ -224,8 +224,8 @@ theorem IndependentWeakMeanArrayProduction.scaledStep_phase
     (he : level + 1 = fine) (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hbw : 0 < bw)
     (lam : ℝ) (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (d : ℕ) (word : DerivativeWord2 (d - 1))
-    (δ : Vec (2 + 4 * c.chain.1.children.length))
-    (hδ : δ ∈ independentFreshPhaseTranslations c.chain.1.children.length) :
+    (δ : Vec (2 + 4 * c.chain.val.children.length))
+    (hδ : δ ∈ independentFreshPhaseTranslations c.chain.val.children.length) :
     IndependentSourceTranslationInvariant δ (M.scaledStepField he hΛ hbw lam c d word) := by
   intro t z Y
   exact congrArg (fun v : Vec 2 => lam • v)
@@ -261,17 +261,17 @@ structure WeakStageProducedSourceMean
   /-- The realization and finite reserves of the resulting source mean array. -/
   mean : IndependentWeakMeanArrayProduction D bw j₀ (G.level + 1) minBase (cap + 1) H
     (G.fam.identity v u γ).maxOrder weight B
-    (fun p A d word t => fluxCoeff (flux p.1 t A.1) d word 0)
+    (fun p A d word t => fluxCoeff (flux p.val t A.val) d word 0)
   transfer : ∀ (p : OddSlot) (c : StageCtx D bw j₀ G.level p) (d : ℕ)
     (word : DerivativeWord2 (d - 1)) (t : ℝ) (Y z : Vec 2), 2 ≤ d →
     G.fam.dimFlux (D.kap G.level) (D.eps G.level) (D.eps (G.level - 1))
       p c v u γ d word t Y z =
-    if IsAdmissibleChain D bw j₀ G.level p.1 (c.1.recenter D Y) then
-      amplitude • ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D G.level slot p.1),
+    if IsAdmissibleChain D bw j₀ G.level p.val (c.val.recenter D Y) then
+      amplitude • ∑ᶠ (slot : ℤ) (_ : Odd slot ∧ IsScheduledIn D G.level slot p.val),
         ocCutoff D.α D.q D.Λ (G.level + 1) slot t • transportedCoeff
-          (fun h => (childTransition D slot t ((c.1.recenter D Y).recenter D h)
+          (fun h => (childTransition D slot t ((c.val.recenter D Y).recenter D h)
             (z + (D.eps G.level)⁻¹ • h))⁻¹) (G.fam.identity v u γ).maxOrder
-          (fun e β => fluxCoeff (flux slot t ((c.1.recenter D Y).appendChild D slot t z)) e β 0)
+          (fun e β => fluxCoeff (flux slot t ((c.val.recenter D Y).appendChild D slot t z)) e β 0)
           (d - 1) word 0
     else 0
 
@@ -320,9 +320,10 @@ theorem independentWeakStageFluxProduction_of_producedMeans
     exact (src v u γ).mean.scaledStep_phase rfl hΛ₁ hζ hbw _ c d word δ hδ
   · intro c v u γ d word hd _ Y hY t z
     rw [(src v u γ).transfer c.slot (c.atParameter Y hY) d word t _ z hd]
-    have ha : IsAdmissibleChain D bw j₀ G.level c.slot.1
-        ((c.atParameter Y hY).1.recenter D
-          (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length)
+    have ha : IsAdmissibleChain D bw j₀ G.level c.slot.val
+        ((c.atParameter Y hY).val.recenter D
+          (D.eps (G.level - 1) • independentIntrinsicSlowProjection
+            (4 * c.chain.val.children.length)
             Y)) := hY.1.2
     rw [ite_eq_left ha]
     apply congrArg (fun w : Vec 2 => (src v u γ).amplitude • w)
@@ -332,7 +333,7 @@ theorem independentWeakStageFluxProduction_of_producedMeans
     apply congrArg (fun w : Vec 2 => (src v u γ).amplitude • w)
     exact (src v u γ).mean.stepField_geometry rfl hΛ₁ hζ hbw c c' hslot hdepth d word
       P Q hP hQ hgeom X hX geo.ratio (weakStageCutoffWindow D (G.level + 1))
-      (fun slot _ t ht z => geo.displacement c.slot.1 c.slot.2 slot t ht z) t z
+      (fun slot _ t ht z => geo.displacement c.slot.val c.slot.property slot t ht z) t z
 
 end AVRegularity.EntryWeakProofs
 end
@@ -365,7 +366,7 @@ theorem weakPassage_produced_source_means
       Nonempty (IndependentWeakMeanArrayProduction D bw j₀ G.level minBase (cap + 1) H
         s.degree (weakSourceMeanWeight P s) B
         (fun p A d word t => fluxCoeff
-          (s.fluxOp (D.eps (G.level - 1)) Cc Cc0 p.1 t A.1) d word 0)))
+          (s.fluxOp (D.eps (G.level - 1)) Cc Cc0 p.val t A.val) d word 0)))
     (v u : CompIn G'.comps) (γ : G'.fam.Γ v u) :
     Nonempty (WeakStageProducedSourceMean G' minBase cap H B v u γ) := by
   obtain ⟨s, Cc, Cc0, hv, _hsrc, _htgt, hn, hsize, hCc, hCc0, htransfer⟩ :=
@@ -419,43 +420,43 @@ theorem uniform_weak_stage_inherited_mean_production (α s q : ℝ)
       ∀ c : WeakStageProductionContext D bw j₀ G.level minBase J,
       ∀ h (π : StagePath G h) (hh : h ∈ Finset.Icc 1 R) sX,
       ∀ Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ),
-      (∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.1 A,
-        IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.1 A (D.eps (G.level - 1)))
-          (familyLiftData D G.level c.slot.1 A (D.eps (G.level - 1))
+      (∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.val A,
+        IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.val A (D.eps (G.level - 1)))
+          (familyLiftData D G.level c.slot.val A (D.eps (G.level - 1))
             (pathEdges G π c.slot ⟨A, hA⟩)) sX sZ
-          (D.slotStart G.level c.slot.1 / D.cellScaleSq G.level)
-          ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-          N h (Cc c.slot.1 A)) →
-      ∃ x : IndependentLiftNaturalPrimitiveDatum (Fin (h + 1)) (4 * c.chain.1.children.length)
+          (D.slotStart G.level c.slot.val / D.cellScaleSq G.level)
+          ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+          N h (Cc c.slot.val A)) →
+      ∃ x : IndependentLiftNaturalPrimitiveDatum (Fin (h + 1)) (4 * c.chain.val.children.length)
           (weakInheritedPrimitiveMenuOrder H K N R) K N h 1 sZ BG BV B,
-        x.primitive.a = D.slotStart G.level c.slot.1 / D.cellScaleSq G.level ∧
+        x.primitive.a = D.slotStart G.level c.slot.val / D.cellScaleSq G.level ∧
         x.primitive.b =
-          (((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level ∧
-        x.primitive.U = actualIndependentCoarseProductionCarrier D c.chain.1 bw
-          (D.eps (G.level - 1)) j₀ G.level c.slot.1 ∧
-        x.primitive.G = actualIndependentCoarseScaledExtendedMetric D c.chain.1 (D.eps (G.level -
+          (((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level ∧
+        x.primitive.U = actualIndependentCoarseProductionCarrier D c.chain.val bw
+          (D.eps (G.level - 1)) j₀ G.level c.slot.val ∧
+        x.primitive.G = actualIndependentCoarseScaledExtendedMetric D c.chain.val (D.eps (G.level -
           1))
-          (χ c.chain.1.children.length) x.primitive.a x.primitive.b ∧
-        x.primitive.v = ocPulseCellDrift D.α D.q D.Λ D.ζ G.level (D.kap G.level) c.slot.1 ∧
+          (χ c.chain.val.children.length) x.primitive.a x.primitive.b ∧
+        x.primitive.v = ocPulseCellDrift D.α D.q D.Λ D.ζ G.level (D.kap G.level) c.slot.val ∧
         x.primitive.edge = restrictConstituentEdges K hKD (pathEdges G π c.slot
           (weakStageCommonPathAnchor G c.slot ⟨c.chain⟩)) ∧
         x.primitive.edgeField = restrictedIndependentEdgeField K hKD
           (independentPathTemplateField (S.pathIncomingField π c)) ∧
         x.primitive.M = weightedPathMatrix h (stagePathStoredWeight G π) ∧
         x.primitive.Cc = independentCarrierCoefficientExtension
-          (actualIndependentCoarseStoredCarrier D c.chain.1 bw)
-          (fun P => Cc c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1 P)) ∧
-        x.translations = independentFreshPhaseTranslations c.chain.1.children.length ∧
+          (actualIndependentCoarseStoredCarrier D c.chain.val bw)
+          (fun P => Cc c.slot.val (actualIndependentCoarseParameterChain D c.chain.val P)) ∧
+        x.translations = independentFreshPhaseTranslations c.chain.val.children.length ∧
         ∀ (n : ℕ) (hn : n ∈ Finset.Icc 2 K) (d : ℕ) (hd : d ∈ Finset.Icc 2 n)
           (word : DerivativeWord2 (d - 1)),
-        let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.1.children.length h n d
+        let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.val.children.length h n d
           c.depth_bound hh hn hd word
         ∃ Q : IndependentParameterSourceReserve H (E.physicalField j x D G.level),
           (∀ r ≤ H, Q.budget r ≤
             finiteMatrixPower (weightedPathMatrix h (stagePathStoredWeight G π)) h (Fin.last h) 0 *
               (D.κ D.term * D.eps G.level ^ (n - 2) *
                 D.eps (G.level - 1) ^ ((d : ℝ) - (n : ℝ)) * E.budget)) ∧
-          (∀ δ ∈ independentFreshPhaseTranslations c.chain.1.children.length,
+          (∀ δ ∈ independentFreshPhaseTranslations c.chain.val.children.length,
             IndependentSourceTranslationInvariant δ (E.physicalField j x D G.level)) := by
   obtain ⟨χ, BG, BV, hχ, hBG, hBV, M₀, hM₀, hprod⟩ :=
     uniform_weak_stage_inherited_primitive_production
@@ -470,7 +471,7 @@ theorem uniform_weak_stage_inherited_mean_production (α s q : ℝ)
       minBase Hstage B hbase hB hH S c h π N sX sZ hNK Cc hCc
   refine ⟨x, ha, hb, hU, hG, hv, he, hf, hM, hc, hphase, ?_⟩
   intro n hn d hd word
-  let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.1.children.length h n d
+  let j := IndependentWeakInheritedMeanIndex.ofOrders c.chain.val.children.length h n d
     c.depth_bound hh hn hd word
   have hΛ' : 1 ≤ D.Λ := by rw [hDΛ]; omega
   have hζ' : IsFastProfile D.ζ := by rw [hDζ]; exact hζ
@@ -504,27 +505,27 @@ variable {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ minBase cap Hstage H K N h sZ 
 /-- The native inherited lift data associated with the chosen stage path and context. -/
 def weakStageNativeInheritedLiftData (π : StagePath G h)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap) (hKD : K ≤ Dm)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) :
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) :
     LiftOperatorData (Fin (h + 1)) (fun _ => ℝ) K :=
-  familyLiftData D G.level c.slot.1
-    (actualIndependentCoarseParameterChain D c.chain.1
-      (independentStoredParameterProjection (4 * c.chain.1.children.length) Y))
+  familyLiftData D G.level c.slot.val
+    (actualIndependentCoarseParameterChain D c.chain.val
+      (independentStoredParameterProjection (4 * c.chain.val.children.length) Y))
     (D.eps (G.level - 1)) (restrictConstituentEdges K hKD
       (actualIndependentCoarsePathEdges π c
-        (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)))
+        (independentStoredParameterProjection (4 * c.chain.val.children.length) Y)))
 
 theorem weakStageInheritedMean_physical_native_copy
     (S : IndependentWeakStageFluxProduction G minBase cap Hstage B)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap) (π : StagePath G h)
     (hKD : K ≤ Dm) (hK : G.maxOrderBound K)
-    (χ : Vec (2 + 4 * c.chain.1.children.length) → ℝ)
-    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.1.children.length Y‖ < 1 / 4 →
+    (χ : Vec (2 + 4 * c.chain.val.children.length) → ℝ)
+    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.val.children.length Y‖ < 1 / 4 →
       χ =ᶠ[𝓝 Y] fun _ => 1)
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
     (word : DerivativeWord2 (d - 1))
-    (E : IndependentInheritedMeanNaturalOutput (Fin (h + 1)) (4 * c.chain.1.children.length)
+    (E : IndependentInheritedMeanNaturalOutput (Fin (h + 1)) (4 * c.chain.val.children.length)
       H K N h 1 sZ h n (d - 1) word BG BV B C)
-    (x : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c.chain.1.children.length)
+    (x : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c.chain.val.children.length)
       H K N h 1 sZ BG BV B)
     (hx : WeakStageInheritedPrimitiveRealization S c π hKD χ Cc x)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
@@ -532,21 +533,21 @@ theorem weakStageInheritedMean_physical_native_copy
     (hNK : N ≤ K) (hBG : 0 ≤ BG) (hBV : 0 ≤ BV) (hB : 0 ≤ B)
     (hK₁ : 1 ≤ K) (hn : 2 ≤ n) (hhpos : h ≠ 0) (hd : d ≤ n) (hd₁ : 1 ≤ d)
     (sX : ℕ)
-    (hCc : ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.1 A,
-      IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.1 A (D.eps (G.level - 1)))
-        (familyLiftData D G.level c.slot.1 A (D.eps (G.level - 1))
+    (hCc : ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.val A,
+      IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.val A (D.eps (G.level - 1)))
+        (familyLiftData D G.level c.slot.val A (D.eps (G.level - 1))
           (pathEdges G π c.slot ⟨A, hA⟩)) sX sZ
-        (D.slotStart G.level c.slot.1 / D.cellScaleSq G.level)
-        ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-        N h (Cc c.slot.1 A))
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (hY : Y ∈ x.primitive.U)
+        (D.slotStart G.level c.slot.val / D.cellScaleSq G.level)
+        ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        N h (Cc c.slot.val A))
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (hY : Y ∈ x.primitive.U)
     (t : ℝ) (ht : (D.cellScaleSq G.level)⁻¹ * t ∈ Icc x.primitive.a x.primitive.b) :
     fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
       (weakStageNativeInheritedLiftData π c hKD Y)
-      (Cc c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1
-        (independentStoredParameterProjection (4 * c.chain.1.children.length) Y))) n t)
+      (Cc c.slot.val (actualIndependentCoarseParameterChain D c.chain.val
+        (independentStoredParameterProjection (4 * c.chain.val.children.length) Y))) n t)
       d word (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 *
-        c.chain.1.children.length) Y) =
+        c.chain.val.children.length) Y) =
     -(D.κ D.term * D.eps G.level ^ (n - 2) *
       D.eps (G.level - 1) ^ ((d : ℝ) - (n : ℝ))) •
       E.field x (Fin.last h) 0 ((D.cellScaleSq G.level)⁻¹ * t) 0 Y := by
@@ -557,10 +558,10 @@ theorem weakStageInheritedMean_physical_native_copy
     sX sZ N h hNK Cc hCc _ hY'.1.1.1
   rw [← hx.left, ← hx.right] at hc
   apply weakData_pathMeanFlux_produced_coefficient D hΛ₁ hζ hband G.level hweak E x
-    hNK hBG hBV hB Y hY (actualIndependentCoarseStoredCarrier D c.chain.1 bw)
-    (fun P => Cc c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1 P))
+    hNK hBG hBV hB Y hY (actualIndependentCoarseStoredCarrier D c.chain.val bw)
+    (fun P => Cc c.slot.val (actualIndependentCoarseParameterChain D c.chain.val P))
     hx.coefficients hY'.1.1.1 _ (weakStageNativeInheritedLiftData π c hKD Y) sX sZ hc
-    (weakData_family_contrast D hΛ₁ hζ hband G.level hweak c.slot.1 _ _ _)
+    (weakData_family_contrast D hΛ₁ hζ hband G.level hweak c.slot.val _ _ _)
     hx.drift.symm hK₁ hn hhpos (Nat.sub_le_sub_right hd 1) _
     (Construction.Stream.ocEpsilon_pos hΛ₁) t ht _
     (inv_smul_smul₀ (show D.eps (G.level - 1) ≠ 0 from (Construction.Stream.ocEpsilon_pos hΛ₁).ne')
@@ -572,14 +573,14 @@ theorem weakStageInheritedMean_full_native_copy
     (S : IndependentWeakStageFluxProduction G minBase cap Hstage B)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap) (π : StagePath G h)
     (hKD : K ≤ Dm) (hK : G.maxOrderBound K)
-    (χ : Vec (2 + 4 * c.chain.1.children.length) → ℝ)
-    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.1.children.length Y‖ < 1 / 4 →
+    (χ : Vec (2 + 4 * c.chain.val.children.length) → ℝ)
+    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.val.children.length Y‖ < 1 / 4 →
       χ =ᶠ[𝓝 Y] fun _ => 1)
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
     (word : DerivativeWord2 (d - 1))
-    (E : IndependentInheritedMeanNaturalOutput (Fin (h + 1)) (4 * c.chain.1.children.length)
+    (E : IndependentInheritedMeanNaturalOutput (Fin (h + 1)) (4 * c.chain.val.children.length)
       H K N h 1 sZ h n (d - 1) word BG BV B C)
-    (x : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c.chain.1.children.length)
+    (x : IndependentInheritedMeanInput (Fin (h + 1)) (4 * c.chain.val.children.length)
       H K N h 1 sZ BG BV B)
     (hx : WeakStageInheritedPrimitiveRealization S c π hKD χ Cc x)
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hζ : IsFastProfile D.ζ)
@@ -587,24 +588,24 @@ theorem weakStageInheritedMean_full_native_copy
     (hNK : N ≤ K) (hBG : 0 ≤ BG) (hBV : 0 ≤ BV) (hB : 0 ≤ B)
     (hK₁ : 1 ≤ K) (hn : 2 ≤ n) (hnK : n ≤ K) (hhpos : h ≠ 0) (hd : d ≤ n) (hd₁ : 1 ≤ d)
     (sX : ℕ)
-    (hCc : ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.1 A,
-      IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.1 A (D.eps (G.level - 1)))
-        (familyLiftData D G.level c.slot.1 A (D.eps (G.level - 1))
+    (hCc : ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.val A,
+      IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.val A (D.eps (G.level - 1)))
+        (familyLiftData D G.level c.slot.val A (D.eps (G.level - 1))
           (pathEdges G π c.slot ⟨A, hA⟩)) sX sZ
-        (D.slotStart G.level c.slot.1 / D.cellScaleSq G.level)
-        ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-        N h (Cc c.slot.1 A))
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (hY : Y ∈ x.primitive.U)
-    (hYnative : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw
-      (D.eps (G.level - 1)) j₀ G.level c.slot.1)
+        (D.slotStart G.level c.slot.val / D.cellScaleSq G.level)
+        ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        N h (Cc c.slot.val A))
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (hY : Y ∈ x.primitive.U)
+    (hYnative : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw
+      (D.eps (G.level - 1)) j₀ G.level c.slot.val)
     (t : ℝ) (ht : (D.cellScaleSq G.level)⁻¹ * t ∈ Icc x.primitive.a x.primitive.b) :
     fluxCoeff (pathMeanFlux D G.level (D.eps (G.level - 1))
-      (familyLiftData D G.level c.slot.1 (c.atParameter Y hYnative).1
+      (familyLiftData D G.level c.slot.val (c.atParameter Y hYnative).val
         (D.eps (G.level - 1)) (pathEdges G π c.slot (c.atParameter Y hYnative)))
-      (Cc c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1
-        (independentStoredParameterProjection (4 * c.chain.1.children.length) Y))) n t)
+      (Cc c.slot.val (actualIndependentCoarseParameterChain D c.chain.val
+        (independentStoredParameterProjection (4 * c.chain.val.children.length) Y))) n t)
       d word (D.eps (G.level - 1) • independentIntrinsicSlowProjection (4 *
-        c.chain.1.children.length) Y) =
+        c.chain.val.children.length) Y) =
     -(D.κ D.term * D.eps G.level ^ (n - 2) *
       D.eps (G.level - 1) ^ ((d : ℝ) - (n : ℝ))) •
       E.field x (Fin.last h) 0 ((D.cellScaleSq G.level)⁻¹ * t) 0 Y := by
@@ -655,37 +656,39 @@ variable {D : OCData} {Dm : ℕ} {bw : ℝ} {j₀ minBase cap Hstage H K N h sZ 
 theorem weakStageEddyMean_cross_reference_geometry
     {level : ℕ}
     (c c' : WeakStageProductionContext D bw j₀ level minBase cap)
-    (hslot : c.slot = c'.slot) (hdepth : c.chain.1.children.length = c'.chain.1.children.length)
-    (χ : Vec (2 + 4 * c.chain.1.children.length) → ℝ)
-    (ψ : Vec (2 + 4 * c'.chain.1.children.length) → ℝ)
-    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.1.children.length Y‖ < 1 / 4 →
+    (hslot : c.slot = c'.slot) (hdepth : c.chain.val.children.length = c'.chain.val.children.length)
+    (χ : Vec (2 + 4 * c.chain.val.children.length) → ℝ)
+    (ψ : Vec (2 + 4 * c'.chain.val.children.length) → ℝ)
+    (hχ : ∀ Y, ‖independentFreshCarrierCoordinates c.chain.val.children.length Y‖ < 1 / 4 →
       χ =ᶠ[𝓝 Y] fun _ => 1)
-    (hψ : ∀ Y, ‖independentFreshCarrierCoordinates c'.chain.1.children.length Y‖ < 1 / 4 →
+    (hψ : ∀ Y, ‖independentFreshCarrierCoordinates c'.chain.val.children.length Y‖ < 1 / 4 →
       ψ =ᶠ[𝓝 Y] fun _ => 1)
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ))
     (word : DerivativeWord2 m)
     (E : IndependentPositiveEddyDepthProducer (Fin 1) cap H N N 0 0 sZ BG BV 0)
-    (x : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.1.children.length)
+    (x : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c.chain.val.children.length)
       H N N 0 0 sZ BG BV 0)
-    (y : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c'.chain.1.children.length)
+    (y : IndependentPositiveNaturalPrimitiveDatum (Fin 1) (4 * c'.chain.val.children.length)
       H N N 0 0 sZ BG BV 0)
     (hx : WeakStageEddyPrimitiveRealization c χ Cc x)
     (hy : WeakStageEddyPrimitiveRealization c' ψ Cc y)
-    (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length))
+    (P : Vec (4 * c.chain.val.children.length)) (Q : Vec (4 * c'.chain.val.children.length))
     (hP : ∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16)
     (hQ : ∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16)
-    (hgeom : (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-      (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D)
+    (hgeom : (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+      (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D)
     (X : Vec 2) (hX : ‖X‖ < 1 / 8) (n : ℕ) (hn : 1 ≤ n) (hnN : n ≤ N) (hm : m ≤ n)
     (t : ℝ) (z : Vec 2) :
-    E.field ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩ x n hn hnN m hm word 0 0 t
+    E.field ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩ x n hn hnN m hm
+      word 0 0 t
       z
-        (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P) =
-      E.field ⟨c'.chain.1.children.length, Nat.lt_succ_of_le c'.depth_bound⟩ y n hn hnN m hm word 0
+        (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X P) =
+      E.field ⟨c'.chain.val.children.length, Nat.lt_succ_of_le c'.depth_bound⟩ y n hn hnN m
+        hm word 0
         0 t z
-        (independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X Q) := by
-  let Y := independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X P
-  let Z := independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) X Q
+        (independentIntrinsicParameterPacking (4 * c'.chain.val.children.length) X Q) := by
+  let Y := independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X P
+  let Z := independentIntrinsicParameterPacking (4 * c'.chain.val.children.length) X Q
   let V : Set (Vec 2) := {W | ‖W + X‖ < 1 / 8}
   have hV : IsOpen V := isOpen_lt (continuous_id.add continuous_const).norm continuous_const
   have hzeroV : (0 : Vec 2) ∈ V := by simpa only [V, Set.mem_ofPred_eq, zero_add] using hX
@@ -706,32 +709,33 @@ theorem weakStageEddyMean_cross_reference_geometry
   have hM : x.data.primitive.M = y.data.primitive.M := hx.matrix.trans hy.matrix.symm
   have hedge : x.data.primitive.edge = y.data.primitive.edge := hx.edge.trans hy.edge.symm
   have hg := hgeom
-  rw [actualIndependentCoarseParameterChain_eq_fresh D c.chain.1 c.chain.2.2.2.1,
-    actualIndependentCoarseParameterChain_eq_fresh D c'.chain.1 c'.chain.2.2.2.1] at hg
+  rw [actualIndependentCoarseParameterChain_eq_fresh D c.chain.val c.chain.property.2.2.1,
+    actualIndependentCoarseParameterChain_eq_fresh D c'.chain.val c'.chain.property.2.2.1] at hg
   obtain ⟨W, hW, hzeroW, hmetric⟩ := independentFreshExtendedMetric_equalDepth_geometry_germ
-    c.chain.1.children.length c'.chain.1.children.length hdepth D level
-    (independentFreshBaseChain c.chain.1) (independentFreshBaseChain c'.chain.1)
+    c.chain.val.children.length c'.chain.val.children.length hdepth D level
+    (independentFreshBaseChain c.chain.val) (independentFreshBaseChain c'.chain.val)
     (independentFreshBaseChain_wellSlotted _) (independentFreshBaseChain_wellSlotted _)
-    (fun j => realChainSlotSeq c.chain.1 (j + 1)) (fun j => realChainSlotSeq c'.chain.1 (j + 1))
-    (independentFreshCoarseBirthLength D c.chain.1) (independentFreshCoarseBirthLength D c'.chain.1)
+    (fun j => realChainSlotSeq c.chain.val (j + 1)) (fun j => realChainSlotSeq c'.chain.val (j + 1))
+    (independentFreshCoarseBirthLength D c.chain.val)
+      (independentFreshCoarseBirthLength D c'.chain.val)
     (D.eps (level - 1)) x.data.primitive.a x.data.primitive.b Y Z
     (by simpa only [Y, Z, independentIntrinsicParameterPacking_stored] using hg)
     (by simp only [Y, Z, independentIntrinsicParameterPacking_slow]) χ ψ
     (hχ Y (hcarrier _ P hP)) (hψ Z (hcarrier _ Q hQ))
   have hGx := hx.metric
   change x.data.primitive.G = clampedParameterMetric
-    (cutoffParameterMetric χ (independentFreshNativeMetric D c.chain.1.ctxLevel
-      (independentFreshBaseChain c.chain.1) (fun j => realChainSlotSeq c.chain.1 (j + 1))
-      (independentFreshCoarseBirthLength D c.chain.1) (D.eps (level - 1))))
+    (cutoffParameterMetric χ (independentFreshNativeMetric D c.chain.val.ctxLevel
+      (independentFreshBaseChain c.chain.val) (fun j => realChainSlotSeq c.chain.val (j + 1))
+      (independentFreshCoarseBirthLength D c.chain.val) (D.eps (level - 1))))
     x.data.primitive.a x.data.primitive.b at hGx
-  rw [c.chain.2.1] at hGx
+  rw [c.chain.property.1] at hGx
   have hGy := hy.metric
   change y.data.primitive.G = clampedParameterMetric
-    (cutoffParameterMetric ψ (independentFreshNativeMetric D c'.chain.1.ctxLevel
-      (independentFreshBaseChain c'.chain.1) (fun j => realChainSlotSeq c'.chain.1 (j + 1))
-      (independentFreshCoarseBirthLength D c'.chain.1) (D.eps (level - 1))))
+    (cutoffParameterMetric ψ (independentFreshNativeMetric D c'.chain.val.ctxLevel
+      (independentFreshBaseChain c'.chain.val) (fun j => realChainSlotSeq c'.chain.val (j + 1))
+      (independentFreshCoarseBirthLength D c'.chain.val) (D.eps (level - 1))))
     y.data.primitive.a y.data.primitive.b at hGy
-  rw [c'.chain.2.1, ← ha, ← hb] at hGy
+  rw [c'.chain.property.1, ← ha, ← hb] at hGy
   have he : IndependentLiftHeterogeneousSliceEq x.data.primitive y.data.primitive (W ∩ V) Y Z := by
     refine ⟨ha, hb, hv, hM, hedge, ?_, ?_⟩
     · intro i j tt A hA _zz
@@ -741,8 +745,8 @@ theorem weakStageEddyMean_cross_reference_geometry
       rw [hx.edge] at hγ
       exact (List.not_mem_nil hγ).elim
   have hmean := independentEddy_equalDepth_cross E
-    ⟨c.chain.1.children.length, Nat.lt_succ_of_le c.depth_bound⟩
-    ⟨c'.chain.1.children.length, Nat.lt_succ_of_le c'.depth_bound⟩ hdepth x y
+    ⟨c.chain.val.children.length, Nat.lt_succ_of_le c.depth_bound⟩
+    ⟨c'.chain.val.children.length, Nat.lt_succ_of_le c'.depth_bound⟩ hdepth x y
     (W ∩ V) Y Z (hW.inter hV) ⟨hzeroW, hzeroV⟩ (hx.response.trans hy.response.symm) he
     n hn hnN m hm word 0 0
   simpa only [map_zero, zero_add] using hmean t 0 ⟨hzeroW, hzeroV⟩ z
@@ -766,25 +770,25 @@ theorem geometry (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j₀)
     (hχ : ∀ r Y, ‖independentFreshCarrierCoordinates r Y‖ < 1 / 4 →
       χ r =ᶠ[𝓝 Y] fun _ => 1)
     (c c' : WeakStageProductionContext D bw j₀ level minBase cap)
-    (hslot : c.slot = c'.slot) (hdepth : c.chain.1.children.length = c'.chain.1.children.length)
+    (hslot : c.slot = c'.slot) (hdepth : c.chain.val.children.length = c'.chain.val.children.length)
     (n : Finset.Icc 2 (N + 1)) (d : ℕ) (word : DerivativeWord2 (d - 1))
-    (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length))
+    (P : Vec (4 * c.chain.val.children.length)) (Q : Vec (4 * c'.chain.val.children.length))
     (hP : ∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16)
     (hQ : ∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16)
-    (hgeom : (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-      (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D)
+    (hgeom : (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+      (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D)
     (X : Vec 2) (hX : ‖X‖ < 1 / 8) (t : ℝ) (z : Vec 2) :
-    F.array c n d word t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) X
+    F.array c n d word t z (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) X
       P) =
       F.array c' n d word t z (independentIntrinsicParameterPacking (4 *
-        c'.chain.1.children.length) X Q) := by
+        c'.chain.val.children.length) X Q) := by
   by_cases hd : d ∈ Finset.Icc 2 n.val
   · have he (cc : WeakStageProductionContext D bw j₀ level minBase cap) :
         F.array cc n d word = independentProducedFluxSource
           (D.κ D.term * D.eps level ^ (n.val - 2) *
             D.eps (level - 1) ^ ((d : ℝ) - (n.val : ℝ)))
           (fun tt => (D.cellScaleSq level)⁻¹ * tt)
-          (fun tt _ W => E.field ⟨cc.chain.1.children.length, Nat.lt_succ_of_le cc.depth_bound⟩
+          (fun tt _ W => E.field ⟨cc.chain.val.children.length, Nat.lt_succ_of_le cc.depth_bound⟩
             (F.datum cc) (n.val - 1) (by have := (Finset.mem_Icc.mp n.property).1; omega)
             (by have := (Finset.mem_Icc.mp n.property).2; omega) (d - 1)
             (Nat.sub_le_sub_right (Finset.mem_Icc.mp hd).2 1) word 0 0 tt 0 W) := by
@@ -792,7 +796,7 @@ theorem geometry (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (j₀ := j₀)
       exact dite_eq_left hd
     rw [he c, he c']
     have hmean := weakStageEddyMean_cross_reference_geometry c c' hslot hdepth
-      (χ c.chain.1.children.length) (χ c'.chain.1.children.length) (hχ _) (hχ _) Cc word E
+      (χ c.chain.val.children.length) (χ c'.chain.val.children.length) (hχ _) (hχ _) Cc word E
       (F.datum c) (F.datum c') (F.realization c) (F.realization c') P Q hP hQ hgeom X hX
       (n.val - 1) (by have := (Finset.mem_Icc.mp n.property).1; omega)
       (by have := (Finset.mem_Icc.mp n.property).2; omega)
@@ -829,17 +833,17 @@ theorem toMeanArrayProduction (F : WeakEddyStageMeanFamily (D := D) (bw := bw) (
     (hbw : bw ≤ 1 / 10000)
     (hband : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ) (hweak : D.term < level)
     (Dm sX : ℕ)
-    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.1 A →
-      IsLiftSequence (familyLiftData (Dm := Dm) D level p.1 A (D.eps (level - 1))
-        (fun _ _ _ => [])) sX sZ (D.slotStart level p.1 / D.cellScaleSq level)
-        ((((p.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
-        N 0 (Cc p.1 A))
+    (hCc : ∀ p : OddSlot, ∀ A, IsAdmissibleChain D bw j₀ level p.val A →
+      IsLiftSequence (familyLiftData (Dm := Dm) D level p.val A (D.eps (level - 1))
+        (fun _ _ _ => [])) sX sZ (D.slotStart level p.val / D.cellScaleSq level)
+        ((((p.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ level) / D.cellScaleSq level)
+        N 0 (Cc p.val A))
     (n : Finset.Icc 2 (N + 1)) :
     Nonempty (IndependentWeakMeanArrayProduction D bw j₀ level minBase cap H n.val
       (D.weakPe level ^ 2) E.budget
       (fun p A d word t => fluxCoeff (weakEddyFlux D level (D.eps (level - 1))
-        (familyLiftData (Dm := Dm) D level p.1 A.1 (D.eps (level - 1)) (fun _ _ _ => []))
-        (Cc p.1 A.1) n.val t) d word 0)) := by
+        (familyLiftData (Dm := Dm) D level p.val A.val (D.eps (level - 1)) (fun _ _ _ => []))
+        (Cc p.val A.val) n.val t) d word 0)) := by
   have hΛ₁ : 1 ≤ D.Λ := by omega
   have hκ : 0 ≤ D.κ D.term := by
     rw [← weakData_kap_terminal D D.term le_rfl]

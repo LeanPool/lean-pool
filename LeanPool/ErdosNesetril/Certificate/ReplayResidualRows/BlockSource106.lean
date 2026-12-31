@@ -25,8 +25,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge03Part0001Slice000
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "5683484834856799213 -75 27025925499518976;\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "5683484834856799213 -75 27025925499518976;\
     284414667698962365891 -76 27025925497421824;2706560261544286626605 -76 27025925367398400;2201\
     722561498292147747 -77 27025925365301248;-4518248753346858188545 -76 27025925363204096;1045526\
     396395111708313 -77 27025925361106944;46075865663794235907 -75 27025925359009792;5635235900202\
@@ -216,7 +218,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "5683484834856799213 -75
     89425934735503119449 -76 27023648692895744;1191632499533011791071 -77 27023648684507136;118391\
     388169952900381 -75 27023648617398272;28880124083757435603507666523 -103 27023646683824128;-67\
     9847717699878774529562090465 -103 27023646681726976;19474418226078638316429375367 -100 2702364\
-    6673338368;343856193148376191340090187425 -103 27023646545412096;4810194702260803779790432863\
+    6673338368;343856193148376191340090187425 -103 27023646545412096"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "4810194702260803779790432863\
     1 -103 27023646537023488;-1517257571850776248893 -77 27023586554281984;5677480984158461203121 \
     -77 27023586552184832;3654325377343175671773 -77 27023586550087680;888606102894011942571 -77 2\
     7023586543796224;-232383872730500361597 -75 27023586541699072;-758473341683663232931 -76 27023\
@@ -261,6 +268,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "5683484834856799213 -75
     67631 -77 27023234360672256;10032480496832516659033 -77 27023234358575104;45489520060396897614\
     21 -76 27023234356477952;-2382190460306423816771 -77 27023234354380800;7728711213081572150583 \
     -77 27023234232745984;2728549179601333814509 -75 27023234228551680"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 
 theorem checked : ReplayPlan000325.merge 647
     (certificateNumeral% "108609940417822316642330566193727399442561131872385648495845749930758\
@@ -513,8 +524,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge04Part0001Slice000
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-116952844973001 -51 27034515574620160;35\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-116952844973001 -51 27034515574620160;35\
     492165693441 -51 27034515570425856;28839330017357 -51 27034515503316992;-5939061544631 -49 270\
     34515436208128;-33456809137689 -51 27034515434110976;131401832548819 -51 27034515432013824;232\
     98118621027 -50 27034515239075840;-27129354479807 -50 27034515234881536;-54534632287 -44 27034\
@@ -704,7 +717,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-116952844973001 -51 27
     025712552607744;-210675521742627279235718979667 -102 27025712550510592;99664196971025152902855\
     3783029 -102 27025712493887488;1585995328121886991115 -76 27025712489693184;185061804156813030\
     412578858631 -101 27025712487596032;-2838885412675571757341193625971 -103 27025712483401728;-1\
-    131096035854243258161 -77 27025712481304576;-2003995308883 -51 27025650623709184;-757417323140\
+    131096035854243258161 -77 27025712481304576;-2003995308883 -51 27025650623709184"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "-757417323140\
     1 -47 27025650619514880;166137470037363 -51 27025650489491456;-86288825781273 -51 270256504873\
     94304;18268911158749 -48 27025650485297152;-38707191064369 -50 27025650481102848;254554467317 \
     -44 27025650288164864;-12453990705209 -49 27025650286067712;86595613746987 -51 270256502839705\
@@ -738,6 +756,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-116952844973001 -51 27
     69 -50 27025641895362560;-246937209125753 -51 27025641891168256;-55046775579865 -51 2702564169\
     8230272;7854005498757 -51 27025641696133120;52247938309331 -49 27025641694035968;896911753118\
     5 -50 27025641689841664;58605728605925 -50 27025641496903680"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 
 theorem checked : ReplayPlan000325.merge 826
     (certificateNumeral% "291664642903351525633747641147560516532021200662948175022157507994526\
@@ -1208,8 +1230,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge04Part0000Slice000
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "5683484834856799213 -75 27025925499518976;\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "5683484834856799213 -75 27025925499518976;\
     284414667698962365891 -76 27025925497421824;2706560261544286626605 -76 27025925367398400;2201\
     722561498292147747 -77 27025925365301248;-4518248753346858188545 -76 27025925363204096;1045526\
     396395111708313 -77 27025925361106944;46075865663794235907 -75 27025925359009792;5635235900202\
@@ -1399,7 +1423,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "5683484834856799213 -75
     3653126275072;3381865883954038820203 -76 27023653124177920;-1955833960071838218327 -75 2702365\
     3122080768;-207210467357955276223 -75 27023653115789312;-1086730613580991514871 -77 2702365311\
     3692160;27882456891554741970627 -77 27023653059166208;19343989989973792711101 -77 270236530549\
-    71904;-4387515833931216764167 -77 27023653050777600;6933901575032271204001 -77 270236530465832\
+    71904;-4387515833931216764167 -77 27023653050777600"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "6933901575032271204001 -77 270236530465832\
     96;-4641251617993465025455 -75 27023653044486144;1238777642225692401375 -76 27023652924948480;\
     880346323036215832043 -76 27023652912365568;-3656882448375574381485 -77 27023652910268416;1144\
     006232073714744806587258701 -103 27023651381444608;131221695599215161480402514955 -101 2702365\
@@ -1447,6 +1476,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "5683484834856799213 -75
     9954306925 -101 27023242944315392;4230091619879715621269 -77 27023242822680576;-17636950876135\
     632349533119013 -103 27023242818486272;-2020464916866651724333936966425 -102 27023242816389120"
 
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
+
 theorem checked : ReplayPlan000325.merge 572
     (certificateNumeral% "714337753568943509202351903060344380300025261792010360772963095222714\
     8364134753440186803322242705303774893860114599383868538280688190274820275173936117395732\
@@ -1467,8 +1500,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge04Part0000Slice001
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "948027419062165030143 -76 270232428142919\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "948027419062165030143 -76 270232428142919\
     68;17698883662298255741591073273 -103 27023242812194816;1280522144920494572827445847219 -103 2\
     7023242810097664;2638849761636343039643913743633 -104 27023242808000512;-89269863252202011733 \
     -75 27023242805903360;-27091851707053089035685 -77 27023236917100544;-5374444431813619529287 -\
@@ -1658,7 +1693,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "948027419062165030143 -
     60447459309299 -77 22518472944648192;273112433796605 -50 22518472938360832;87389963244871 -51 \
     22518472938356800;158834058857959 -51 22518472938356744;200615289195915 -51 22518472938356737;\
     42679461653396704013787 -77 22518472938356736;-61801186922915 -48 22518472879640576;-145804870\
-    558227 -50 22518472879636992;-189621629471369 -51 22518472879636544;453718832582099 -51 225184\
+    558227 -50 22518472879636992;-189621629471369 -51 22518472879636544"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "453718832582099 -51 225184\
     72879636488;36686018471111 -48 22518472879636481;-43224178427523914793657 -77 2251847287963648\
     0;-143076878395691 -51 22518472877543424;155787856541439 -50 22518472877539840;-23185643886142\
     3 -51 22518472877539392;-2580119941065 -50 22518472877539336;6304852685385 -48 225184728775393\
@@ -1706,6 +1746,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "948027419062165030143 -
     0 22518399718391872;-8854248054927 -49 22518399718391816;-7807513045051 -50 22518399718391809;\
     -18657336798721828852439 -77 22518399718391808;-11219436278715 -51 22518399716298752;-16162113\
     791129 -49 22518399716295168"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 
 theorem checked : ReplayPlan000325.merge 645
     (certificateNumeral% "878637267376337724747054522369050122736761850523581636158215864388245\
@@ -1944,8 +1988,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge05Part0000Slice000
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-116952844973001 -51 27034515574620160;35\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-116952844973001 -51 27034515574620160;35\
     492165693441 -51 27034515570425856;28839330017357 -51 27034515503316992;-5939061544631 -49 270\
     34515436208128;-33456809137689 -51 27034515434110976;131401832548819 -51 27034515432013824;232\
     98118621027 -50 27034515239075840;-27129354479807 -50 27034515234881536;-54534632287 -44 27034\
@@ -2135,7 +2181,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-116952844973001 -51 27
     4630885376;-380107608623091612319 -77 27025714628788224;3575972386163608294099 -76 27025714511\
     347712;8626129235553511871545 -76 27025714509250560;40613072502199 -50 27025714507153408;-5814\
     4385571557 -50 27025714502959104;1695576080473 -51 27025714500861952;-5283756224343143394121 -\
-    77 27025714498764800;-67222254052453931851 -75 27025714496667648;1048774523852556819443 -76 27\
+    77 27025714498764800;-67222254052453931851 -75 27025714496667648"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "1048774523852556819443 -76 27\
     025714494570496;1390944192486973306295159151515 -103 27025712900734976;38221233595200118120271\
     3585455 -102 27025712896540672;-2938368657702556282030038960947 -103 27025712766517248;1598955\
     491521359405381 -76 27025712764420096;1307663738582229511451289989803 -102 27025712762322944;1\
@@ -2168,6 +2219,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-116952844973001 -51 27
     55 -77 27025646047723520;-12479314366259212812799 -76 27025645993197568;-507501721003986061019\
     3 -75 27025645991100416;10367085251443041484349 -77 27025645989003264"
 
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
+
 theorem checked : ReplayPlan000325.merge 645
     (certificateNumeral% "119846208990821060514880958356037284740753750607292678209895821475569\
     3829448106876359597807320801814436036535295943064167545800130683725559056142198571006176\
@@ -2188,8 +2243,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge05Part0000Slice001
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "3135427445940270064397 -76 27025645984808\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "3135427445940270064397 -76 27025645984808\
     960;8752374144027698800895 -77 27025645980614656;-2352884056186550042507 -76 27025645978517504;\
     -3013852010542438797665 -77 27025645926088704;2428726197660647756285 -77 27025645923991552;-1\
     058363666255731536569 -73 27025645921894400;2188958274651735462407 -76 27025645917700096;73480\
@@ -2379,7 +2436,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "3135427445940270064397 
     4804768947637639327375 -76 27023236371841024;-22640926999109879120793 -77 27023236369743872;3\
     17411412132747824899 -75 27023236367646720;887145238571585730979 -75 27023236363452416;-102101\
     8414201320207643 -74 27023236313120768;100912446195415 -51 27023236308926464;-45470671716209 -\
-    51 27023236306829312;50121968264279 -51 27023236304732160;-936615117832656303091 -75 270232363\
+    51 27023236306829312;50121968264279 -51 27023236304732160"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "-936615117832656303091 -75 270232363\
     02635008;1979448522643952948269 -77 27023236300537856;6758065540700913090761 -77 2702323629634\
     3552;774428258393 -51 27023236294246400;-39775352308523214545697 -77 27023234769616896;-459490\
     38566386019871971 -77 27023234635399168;-9973005123286567663857 -77 27023234631204864;20651313\
@@ -2429,6 +2491,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "3135427445940270064397 
     068461 -103 27023103290769408;-1040893989308103359718037908283 -103 27023103288672256;-4498979\
     97011903306724129701145 -103 27023103169134592;-1348968031735934870011 -77 27023103164940288"
 
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
+
 theorem checked : ReplayPlan000325.merge 782
     (certificateNumeral% "681246175969395297223924680236278267258111957840615182676248656807625\
     4257094433960512424615959052868348409341033579711851184861509784464257140645494622356643\
@@ -2449,8 +2515,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge05Part0000Slice002
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-856455983685699705789 -75 27023103160745\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-856455983685699705789 -75 27023103160745\
     984;-1027725078476783920117230645971 -103 27023103158648832;113381833840027335091038775323 -10\
     0 27023103156551680;935507598827137713252162007187 -102 27023103154454528;82327287880298798767\
     9 -76 27023103150260224;119892663646507977647695208867 -102 27023101491412992;2048041496294800\
@@ -2640,7 +2708,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-856455983685699705789 
     5628949504;61227929951173 -50 22518395628945920;-199427392508709 -51 22518395628945416;-240452\
     08503309 -46 22518395628945409;-4937138886183540666903 -76 22518395628945408;101774978654433 -\
     50 22518395436011520;-3362989095967 -48 22518395436007936;49408028746649 -51 22518395436007432;\
-    -161596568218029 -50 22518395436007425;11537920711114478292345 -78 22518395436007424;-1533627\
+    -161596568218029 -50 22518395436007425;11537920711114478292345 -78 22518395436007424"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "-1533627\
     68141937 -51 22518395429720064;-124139546513079 -50 22518395429716480;22226752646019 -51 22518\
     395429716032;6670027878135 -45 22518395429715976;303537743620685 -51 22518395429715969;-990677\
     49670316778713179 -78 22518395429715968;-143624571915405 -50 22518395427622912;11763181356407\
@@ -2687,6 +2760,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-856455983685699705789 
     22518124838388224;31834815955549 -50 22518124838387713;-12874987598137138707867 -78 2251812483\
     8387712;158019495874701 -49 22518122902716928;-90535205778245 -48 22518122902716480;3336571199\
     32357 -49 22518122902716417;-20371049526983903261787 -77 22518122902716416"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 
 -- Residual merge page-window format v1
 private theorem leftWindowLength0 :
@@ -2915,8 +2992,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge06Part0000Slice000
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-95070805214595 -51 27036989542891520;302\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-95070805214595 -51 27036989542891520;302\
     366342821917 -52 27036989540794368;-6901620364449 -50 27036989406576640;6373670097361 -50 2703\
     6989402382336;2483825209131 -51 27036989006020608;22042585962579 -51 27036989003923456;-742028\
     1729135 -50 27036988999729152;299506066965 -47 27036988997632000;119710595326229 -52 270369889\
@@ -3106,7 +3185,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-95070805214595 -51 270
     6608;-9454398144561200303349 -76 27025923421241344;12665651108108434041667 -77 270259234191441\
     92;38582914650681663918703 -76 27025923352035328;89064148075978617564279 -77 27025923349938176;\
     22297899572715539019555 -76 27025923219914752;3924376541152646492615 -76 27025923217817600;-1\
-    4305503858778319687725 -77 27025923215720448;-620064122232559416535 -73 27025923213623296;-412\
+    4305503858778319687725 -77 27025923215720448;-620064122232559416535 -73 27025923213623296"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "-412\
     6749815453288331227 -77 27025923211526144;-1153175199484040910249 -77 27025923083599872;-43086\
     08737953420604099 -76 27025923081502720;-267828532809244879851 -74 27025923077308416;161998246\
     425797 -51 27025923073114112;11994603659180000620141 -77 27025922951479296;1598955491521359405\
@@ -3132,6 +3216,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-95070805214595 -51 270
     25719204773888;-17312340611077 -51 27025719137665024;14642259733051 -51 27025719133470720;3838\
     963304761 -51 27025719131373568;-6077199373465 -51 27025719007641600;-5588327028541 -50 270257\
     19005544448;51842798238749 -51 27025719003447296"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 theorem windowLength : rows.length = 512 := by decide +kernel
 
 theorem checked : ReplayPlan000325.merge 663
@@ -3154,8 +3242,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge06Part0000Slice001
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-9805701759815 -50 27025718999252992;-453\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-9805701759815 -50 27025718999252992;-453\
     43242022547 -51 27025718997155840;-2596812257971 -47 27025718806315008;53669035677811 -50 2702\
     5718804217856;19305942712337 -51 27025718802120704;-84348748512451 -51 27025718797926400;-1435\
     8179260395 -51 27025718795829248;718858395371148243597 -71 27025715182436352;-3720672974581077\
@@ -3345,7 +3435,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-9805701759815 -50 2702
     1167 -77 27023648697090048;-9169416810429109823567 -77 27023648692895744;311806322686760619174\
     7 -77 27023648688701440;1790537037733860553767 -77 27023648684507136;3216530517088640461671 -7\
     6 27023648680312832;5819504491100479273945 -77 27023648629981184;98913353817512070913 -75 2702\
-    3648617398272;2259885510232061942111 -77 27023648613203968;-534294360742240899398283657991 -10\
+    3648617398272;2259885510232061942111 -77 27023648613203968"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "-534294360742240899398283657991 -10\
     3 27023647086477312;-1986797077142327868855121216991 -102 27023646683824128;-13195690943544939\
     8358726961615 -101 27023646681726976;278531077127395950451483203391 -102 27023646679629824;302\
     50521982645640274270263827 -100 27023646673338368;39163029219540265531136511627 -103 270236466\
@@ -3396,6 +3491,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-9805701759815 -50 2702
     506058752;-5967573926930643887915 -76 27023236503961600;223355379617758735659 -76 270232365018\
     64448;15669050263868554008967 -77 27023236380229632;6422635847118718538473 -77 270232363760353\
     28"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 theorem windowLength : rows.length = 512 := by decide +kernel
 
 theorem checked : ReplayPlan000325.merge 548
@@ -3417,8 +3516,10 @@ namespace EN.Certificate.ReplayResidualRows.Block106UpperMerge06Part0000Slice002
 
 
 
-/-- The ordered weighted pattern rows for this part of the replay. -/
-noncomputable def rows : ReplayTerms := packedPatterns% "-35941695835888816827459 -77 270232363739\
+/-- Consecutive entries of rows, part 0. -/
+noncomputable def rowsChunk0 : ReplayTerms :=
+  packedPatterns%
+    "-35941695835888816827459 -77 270232363739\
     38176;4804768947637639327375 -76 27023236371841024;-22640926999109879120793 -77 27023236369743\
     872;317411412132747824899 -75 27023236367646720;887145238571585730979 -75 27023236363452416;-1\
     021018414201320207643 -74 27023236313120768;100912446195415 -51 27023236308926464;-45470671716\
@@ -3608,7 +3709,12 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-3594169583588881682745
     880;-135111257503883 -51 22518472871247873;-60492884182302734069369 -78 22518472871247872;1952\
     82476279955 -51 22518472869154816;-167373895608353 -51 22518472869150784;98288712792645 -51 22\
     518472869150728;-41232545115605 -50 22518472869150721;70351421380764468079233 -78 225184728691\
-    50720;-43039597333601 -51 22518472745419264;41699706147473 -50 22518472745418760;2396862960039\
+    50720;-43039597333601 -51 22518472745419264;41699706147473 -50 22518472745418760"
+
+/-- Consecutive entries of rows, part 1. -/
+noncomputable def rowsChunk1 : ReplayTerms :=
+  packedPatterns%
+    "2396862960039\
     9 -50 22518472745418753;-13816795496773440689973 -77 22518472745418752;22598229960757 -49 2251\
     8472737034240;-2469684598469 -49 22518472737030208;-79074260210135 -51 22518472737030152;49248\
     358509315 -50 22518472737030145;4210829164393646136615 -77 22518472737030144;-9212039691905 -5\
@@ -3655,6 +3761,10 @@ noncomputable def rows : ReplayTerms := packedPatterns% "-3594169583588881682745
     8151425;10347183228733573707849 -76 22518395698151424;467455403759997 -51 22518395637338112;-4\
     6475480789779 -51 22518395637334528;2600399596669 -46 22518395637334024;156332658458679 -49 22\
     518395637334017;9162622604819449951185 -76 22518395637334016"
+
+/-- The ordered weighted pattern rows for this part of the replay. -/
+noncomputable def rows : ReplayTerms :=
+  rowsChunk0 ++ rowsChunk1
 
 -- Residual merge page-window format v1
 private theorem leftWindowLength0 :
@@ -3908,287 +4018,87 @@ noncomputable def source : ReplayTerms := EN.Certificate.ReplayVerifiedBlock.Blo
 noncomputable def rows : ReplayTerms :=
     EN.Certificate.ReplayResidualRows.Block106UpperMerge06Part0000.rows
 
+local notation "certificateRow(" n ")" =>
+  EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice n 1 (by decide)
+
+open EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106 in
 theorem partition : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.terms =
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 0 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 1 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 2 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 3 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 4 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 5 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 6 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 7 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 8 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 9 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 10 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 11 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 12 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 13 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 14 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 15 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 16 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 17 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 18 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 19 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 20 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 21 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 22 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 23 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 24 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 25 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 26 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 27 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 28 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 29 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 30 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 31 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 32 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 33 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 34 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 35 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 36 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 37 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 38 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 39 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 40 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 41 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 42 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 43 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 44 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 45 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 46 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 47 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 48 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 49 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 50 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 51 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 52 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 53 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 54 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 55 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 56 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 57 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 58 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 59 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 60 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 61 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 62 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 63 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 64 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 65 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 66 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 67 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 68 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 69 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 70 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 71 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 72 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 73 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 74 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 75 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 76 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 77 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 78 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 79 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 80 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 81 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 82 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 83 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 84 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 85 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 86 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 87 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 88 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 89 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 90 1 (by decide) ++
-    (EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 91 1 (by
-      decide))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    certificateRow(0) ++ (certificateRow(1) ++ (certificateRow(2) ++ (certificateRow(3) ++
+    (certificateRow(4) ++ (certificateRow(5) ++ (certificateRow(6) ++ (certificateRow(7) ++
+    (certificateRow(8) ++ (certificateRow(9) ++ (certificateRow(10) ++ (certificateRow(11) ++
+    (certificateRow(12) ++ (certificateRow(13) ++ (certificateRow(14) ++ (certificateRow(15) ++
+    (certificateRow(16) ++ (certificateRow(17) ++ (certificateRow(18) ++ (certificateRow(19) ++
+    (certificateRow(20) ++ (certificateRow(21) ++ (certificateRow(22) ++ (certificateRow(23) ++
+    (certificateRow(24) ++ (certificateRow(25) ++ (certificateRow(26) ++ (certificateRow(27) ++
+    (certificateRow(28) ++ (certificateRow(29) ++ (certificateRow(30) ++ (certificateRow(31) ++
+    (certificateRow(32) ++ (certificateRow(33) ++ (certificateRow(34) ++ (certificateRow(35) ++
+    (certificateRow(36) ++ (certificateRow(37) ++ (certificateRow(38) ++ (certificateRow(39) ++
+    (certificateRow(40) ++ (certificateRow(41) ++ (certificateRow(42) ++ (certificateRow(43) ++
+    (certificateRow(44) ++ (certificateRow(45) ++ (certificateRow(46) ++ (certificateRow(47) ++
+    (certificateRow(48) ++ (certificateRow(49) ++ (certificateRow(50) ++ (certificateRow(51) ++
+    (certificateRow(52) ++ (certificateRow(53) ++ (certificateRow(54) ++ (certificateRow(55) ++
+    (certificateRow(56) ++ (certificateRow(57) ++ (certificateRow(58) ++ (certificateRow(59) ++
+    (certificateRow(60) ++ (certificateRow(61) ++ (certificateRow(62) ++ (certificateRow(63) ++
+    (certificateRow(64) ++ (certificateRow(65) ++ (certificateRow(66) ++ (certificateRow(67) ++
+    (certificateRow(68) ++ (certificateRow(69) ++ (certificateRow(70) ++ (certificateRow(71) ++
+    (certificateRow(72) ++ (certificateRow(73) ++ (certificateRow(74) ++ (certificateRow(75) ++
+    (certificateRow(76) ++ (certificateRow(77) ++ (certificateRow(78) ++ (certificateRow(79) ++
+    (certificateRow(80) ++ (certificateRow(81) ++ (certificateRow(82) ++ (certificateRow(83) ++
+    (certificateRow(84) ++ (certificateRow(85) ++ (certificateRow(86) ++ (certificateRow(87) ++
+    (certificateRow(88) ++ (certificateRow(89) ++ (certificateRow(90) ++
+    (certificateRow(91))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+      ))))))))))
         ))))))))
       := by
-  rw [← EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_full]
-  change EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice 0 92 (by
-    decide) = _
-  rw [EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 0 1 91 (by
-    decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 1 1 90 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 2 1 89 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 3 1 88 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 4 1 87 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 5 1 86 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 6 1 85 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 7 1 84 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 8 1 83 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 9 1 82 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 10 1 81 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 11 1 80 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 12 1 79 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 13 1 78 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 14 1 77 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 15 1 76 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 16 1 75 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 17 1 74 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 18 1 73 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 19 1 72 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 20 1 71 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 21 1 70 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 22 1 69 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 23 1 68 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 24 1 67 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 25 1 66 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 26 1 65 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 27 1 64 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 28 1 63 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 29 1 62 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 30 1 61 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 31 1 60 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 32 1 59 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 33 1 58 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 34 1 57 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 35 1 56 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 36 1 55 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 37 1 54 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 38 1 53 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 39 1 52 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 40 1 51 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 41 1 50 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 42 1 49 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 43 1 48 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 44 1 47 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 45 1 46 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 46 1 45 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 47 1 44 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 48 1 43 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 49 1 42 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 50 1 41 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 51 1 40 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 52 1 39 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 53 1 38 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 54 1 37 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 55 1 36 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 56 1 35 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 57 1 34 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 58 1 33 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 59 1 32 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 60 1 31 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 61 1 30 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 62 1 29 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 63 1 28 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 64 1 27 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 65 1 26 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 66 1 25 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 67 1 24 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 68 1 23 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 69 1 22 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 70 1 21 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 71 1 20 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 72 1 19 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 73 1 18 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 74 1 17 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 75 1 16 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 76 1 15 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 77 1 14 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 78 1 13 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 79 1 12 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 80 1 11 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 81 1 10 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 82 1 9 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 83 1 8 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 84 1 7 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 85 1 6 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 86 1 5 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 87 1 4 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 88 1 3 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 89 1 2 (by
-      decide),
-    EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.termSlice_append 90 1 1 (by
-      decide)]
+  rw [← termSlice_full]
+  change termSlice 0 92 (by decide) = _
+  rw [termSlice_append 0 1 91 (by decide),
+    termSlice_append 1 1 90 (by decide), termSlice_append 2 1 89 (by decide),
+    termSlice_append 3 1 88 (by decide), termSlice_append 4 1 87 (by decide),
+    termSlice_append 5 1 86 (by decide), termSlice_append 6 1 85 (by decide),
+    termSlice_append 7 1 84 (by decide), termSlice_append 8 1 83 (by decide),
+    termSlice_append 9 1 82 (by decide), termSlice_append 10 1 81 (by decide),
+    termSlice_append 11 1 80 (by decide), termSlice_append 12 1 79 (by decide),
+    termSlice_append 13 1 78 (by decide), termSlice_append 14 1 77 (by decide),
+    termSlice_append 15 1 76 (by decide), termSlice_append 16 1 75 (by decide),
+    termSlice_append 17 1 74 (by decide), termSlice_append 18 1 73 (by decide),
+    termSlice_append 19 1 72 (by decide), termSlice_append 20 1 71 (by decide),
+    termSlice_append 21 1 70 (by decide), termSlice_append 22 1 69 (by decide),
+    termSlice_append 23 1 68 (by decide), termSlice_append 24 1 67 (by decide),
+    termSlice_append 25 1 66 (by decide), termSlice_append 26 1 65 (by decide),
+    termSlice_append 27 1 64 (by decide), termSlice_append 28 1 63 (by decide),
+    termSlice_append 29 1 62 (by decide), termSlice_append 30 1 61 (by decide),
+    termSlice_append 31 1 60 (by decide), termSlice_append 32 1 59 (by decide),
+    termSlice_append 33 1 58 (by decide), termSlice_append 34 1 57 (by decide),
+    termSlice_append 35 1 56 (by decide), termSlice_append 36 1 55 (by decide),
+    termSlice_append 37 1 54 (by decide), termSlice_append 38 1 53 (by decide),
+    termSlice_append 39 1 52 (by decide), termSlice_append 40 1 51 (by decide),
+    termSlice_append 41 1 50 (by decide), termSlice_append 42 1 49 (by decide),
+    termSlice_append 43 1 48 (by decide), termSlice_append 44 1 47 (by decide),
+    termSlice_append 45 1 46 (by decide), termSlice_append 46 1 45 (by decide),
+    termSlice_append 47 1 44 (by decide), termSlice_append 48 1 43 (by decide),
+    termSlice_append 49 1 42 (by decide), termSlice_append 50 1 41 (by decide),
+    termSlice_append 51 1 40 (by decide), termSlice_append 52 1 39 (by decide),
+    termSlice_append 53 1 38 (by decide), termSlice_append 54 1 37 (by decide),
+    termSlice_append 55 1 36 (by decide), termSlice_append 56 1 35 (by decide),
+    termSlice_append 57 1 34 (by decide), termSlice_append 58 1 33 (by decide),
+    termSlice_append 59 1 32 (by decide), termSlice_append 60 1 31 (by decide),
+    termSlice_append 61 1 30 (by decide), termSlice_append 62 1 29 (by decide),
+    termSlice_append 63 1 28 (by decide), termSlice_append 64 1 27 (by decide),
+    termSlice_append 65 1 26 (by decide), termSlice_append 66 1 25 (by decide),
+    termSlice_append 67 1 24 (by decide), termSlice_append 68 1 23 (by decide),
+    termSlice_append 69 1 22 (by decide), termSlice_append 70 1 21 (by decide),
+    termSlice_append 71 1 20 (by decide), termSlice_append 72 1 19 (by decide),
+    termSlice_append 73 1 18 (by decide), termSlice_append 74 1 17 (by decide),
+    termSlice_append 75 1 16 (by decide), termSlice_append 76 1 15 (by decide),
+    termSlice_append 77 1 14 (by decide), termSlice_append 78 1 13 (by decide),
+    termSlice_append 79 1 12 (by decide), termSlice_append 80 1 11 (by decide),
+    termSlice_append 81 1 10 (by decide), termSlice_append 82 1 9 (by decide),
+    termSlice_append 83 1 8 (by decide), termSlice_append 84 1 7 (by decide),
+    termSlice_append 85 1 6 (by decide), termSlice_append 86 1 5 (by decide),
+    termSlice_append 87 1 4 (by decide), termSlice_append 88 1 3 (by decide),
+    termSlice_append 89 1 2 (by decide),
+    termSlice_append 90 1 1 (by decide)]
 
 theorem upperSourceEq : EN.Certificate.ReplayOrbitCoefficients.Generated.UpperBlock106.terms =
     EN.Certificate.ReplayResidualRows.Block106UpperMerge06Part0000.source := by

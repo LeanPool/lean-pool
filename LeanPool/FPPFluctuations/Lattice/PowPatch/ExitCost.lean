@@ -43,8 +43,8 @@ theorem powPatch_exit_reduced_cost_le (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle 
       (∀ a b : ℤ, |f a - f b + deriv (slopeCost μ) t * ((a : ℝ) - b)| ≤ 2 * η * |(a : ℝ) - b|) →
       PowNearTerminal n ω f i y q 3 →
       (walkCost ω (q.drop r) : ℝ) -
-        fderiv ℝ (fun w => μ.1 w) (pt2 1 t) (point (vtx n y) - point (q.getVert r)) ≤
-        μ.1 (pt2 0 1) + 45 * A * d * S + (2 * η) * ((B + 23) * S) + 3 := by
+        fderiv ℝ (fun w => μ.val w) (pt2 1 t) (point (vtx n y) - point (q.getVert r)) ≤
+        μ.val (pt2 0 1) + 45 * A * d * S + (2 * η) * ((B + 23) * S) + 3 := by
   obtain ⟨M, hM, hlocal⟩ := powPatch_local_estimates A a d hA ha hd
   refine ⟨M, hM, ?_⟩
   intro n K z l S t η ω f i y q r hn hz hreg hMS hl hface hnear ht hη hnwidth hy hpen hroute
@@ -52,7 +52,7 @@ theorem powPatch_exit_reduced_cost_le (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle 
   let W := (n : ℝ) - x.1
   let b := round (W * t + (x.2 0 : ℝ))
   let e := (b : ℝ) - (x.2 0 : ℝ) - W * t
-  let D := fderiv ℝ (fun w => μ.1 w) (pt2 1 t)
+  let D := fderiv ℝ (fun w => μ.val w) (pt2 1 t)
   have hS : 1 ≤ S := hM.trans hMS
   have hx : InStrip 0 n x := contact_support_inStrip q hroute.1
     ⟨le_rfl, Int.natCast_nonneg n⟩ (Walk.getVert_mem_support q r)
@@ -101,13 +101,14 @@ theorem powPatch_exit_reduced_cost_le (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle 
     change D _ - D _ = _ at h
     rw [sub_sub_sub_cancel_right] at h
     exact h
-  have hround : μ.1 (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ μ.1 (pt2 0 1) :=
+  have hround : μ.val (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤
+      μ.val (pt2 0 1) :=
   by
     have h := powPatch_support_gap_of_rounding μ hC1 t W e hW₀
     have he' : W * t + e = (b : ℝ) - x.2 0 := by dsimp [e]; ring
     rw [he', ← hdistB] at h
-    have hm := mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ 2 * μ.1 (pt2 0 1))
-    change μ.1 _ - D _ ≤ _ at h
+    have hm := mul_le_mul_of_nonneg_left he (by positivity : 0 ≤ 2 * μ.val (pt2 0 1))
+    change μ.val _ - D _ ≤ _ at h
     linarith only [h, hm]
   have hyb : |(y : ℝ) - b| ≤ (B + 23) * S := by
     rw [show (y : ℝ) - b = ((y : ℝ) - x.2 0) - ((b : ℝ) - x.2 0) by ring]

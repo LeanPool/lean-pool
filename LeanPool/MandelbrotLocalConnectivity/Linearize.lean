@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 public import Mathlib.Analysis.Complex.BranchLogRoot
 public import Mathlib.Analysis.Complex.Convex
@@ -1583,7 +1584,7 @@ theorem nu_eq_of_ccw {p : ℕ} (hp : 0 < p) {a : ℤ} {S : ℤ → Set ℂ} (hS 
     rw [← hn₀, component_translate hP hx₀]
     exact (connectedComponentIn_eq hcomp).symm
   obtain ⟨n, hn⟩ : ∃ n : ℤ, ν = p * Λ + n * (2 * π * I) := by
-    rw [← exp_eq_exp_iff_exists_int, hν, exp_nat_mul, hΛ]
+    rw [← exp_eq_exp_iff_exists_int, hν, exp_natCast_mul, hΛ]
   have h1 := hiter p (0 + n₀ * p)
   have h2 := b3Z n (0 + n₀ * p + p * c)
   rw [← h1, image_add_add, show (p : ℂ) * Λ + 2 * π * I * n = ν by rw [hn]; ring, hfixν] at h2

@@ -34,26 +34,26 @@ namespace LPP.NoThreeGeodesics
 
 private theorem shapeGradient_self_eq_value
     (g : DifferentiableShape)
-    (hHom : IsHomogeneous g.1) (ξ : Direction) :
-    shapeGradient g ξ (quadrantInclusion ξ.1) = g.1 ξ.1 := by
+    (hHom : IsHomogeneous g.val) (ξ : Direction) :
+    shapeGradient g ξ (quadrantInclusion ξ.val) = g.val ξ.val := by
   -- Differentiability supplies the ambient derivative at this interior point.
-  have hAt : DifferentiableAt ℝ (quadrantExtension g.1)
-      (quadrantInclusion ξ.1) :=
-    g.2 _ (by exact_mod_cast ξ.property.1) (by exact_mod_cast ξ.property.2.1)
-  let D := fderiv ℝ (quadrantExtension g.1) (quadrantInclusion ξ.1)
-  have hF : HasFDerivAt (quadrantExtension g.1) D
-      (quadrantInclusion ξ.1) := by
+  have hAt : DifferentiableAt ℝ (quadrantExtension g.val)
+      (quadrantInclusion ξ.val) :=
+    g.property _ (by exact_mod_cast ξ.property.1) (by exact_mod_cast ξ.property.2.1)
+  let D := fderiv ℝ (quadrantExtension g.val) (quadrantInclusion ξ.val)
+  have hF : HasFDerivAt (quadrantExtension g.val) D
+      (quadrantInclusion ξ.val) := by
     simpa only [D] using hAt.hasFDerivAt
   -- Positive homogeneity identifies the radial derivative with the value.
   have hScale (r : ℝ) (hr : 0 ≤ r) (z : ℝ × ℝ) :
-      quadrantExtension g.1 (r • z) = r * quadrantExtension g.1 z :=
-    quadrantExtension_smul g.1 hHom ⟨r, hr⟩ z
-  have hEuler : D (quadrantInclusion ξ.1) =
-      quadrantExtension g.1 (quadrantInclusion ξ.1) := by
+      quadrantExtension g.val (r • z) = r * quadrantExtension g.val z :=
+    quadrantExtension_smul g.val hHom ⟨r, hr⟩ z
+  have hEuler : D (quadrantInclusion ξ.val) =
+      quadrantExtension g.val (quadrantInclusion ξ.val) := by
     have h := HasFDerivAt.apply_self_eq_smul_of_eventuallyEq hF
       (hasDerivAt_id (1 : ℝ)) (by
       filter_upwards [eventually_gt_nhds (show (0 : ℝ) < 1 from zero_lt_one)] with r hr
-      exact hScale r hr.le (quadrantInclusion ξ.1))
+      exact hScale r hr.le (quadrantInclusion ξ.val))
     simpa only [one_smul] using h
   simpa only [shapeGradient, D, quadrantExtension_quadrantInclusion] using hEuler
 
@@ -61,24 +61,24 @@ private theorem shapeGradient_self_eq_value
 minimum at the interior contact point (Lemma 3.2(b)). -/
 theorem shapeGradient_eq_of_majorant_contact
     (g : DifferentiableShape) (D : (ℝ × ℝ) →L[ℝ] ℝ)
-    (hMajorant : ∀ z : Quadrant, g.1 z ≤ D (quadrantInclusion z))
-    (ζ : Direction) (hContact : g.1 ζ.1 = D (quadrantInclusion ζ.1)) :
+    (hMajorant : ∀ z : Quadrant, g.val z ≤ D (quadrantInclusion z))
+    (ζ : Direction) (hContact : g.val ζ.val = D (quadrantInclusion ζ.val)) :
     shapeGradient g ζ = D := by
   -- Near an interior contact point the supporting-plane gap is nonnegative.
-  have hMin : IsLocalMin (fun z => D z - quadrantExtension g.1 z)
-      (quadrantInclusion ζ.1) := by
-    have hPos₁ : 0 < (quadrantInclusion ζ.1).1 := by exact_mod_cast ζ.2.1
-    have hPos₂ : 0 < (quadrantInclusion ζ.1).2 := by exact_mod_cast ζ.2.2.1
-    filter_upwards [closedQuadrant_mem_nhds (quadrantInclusion ζ.1) hPos₁ hPos₂]
+  have hMin : IsLocalMin (fun z => D z - quadrantExtension g.val z)
+      (quadrantInclusion ζ.val) := by
+    have hPos₁ : 0 < (quadrantInclusion ζ.val).1 := by exact_mod_cast ζ.property.1
+    have hPos₂ : 0 < (quadrantInclusion ζ.val).2 := by exact_mod_cast ζ.property.2.1
+    filter_upwards [closedQuadrant_mem_nhds (quadrantInclusion ζ.val) hPos₁ hPos₂]
       with z hz
     rw [quadrantExtension_quadrantInclusion, hContact, sub_self]
     have hBound := hMajorant (toQuadrant z)
     rw [quadrantInclusion_toQuadrant z hz.1 hz.2] at hBound
     exact sub_nonneg.mpr hBound
   -- Differentiate the gap at its minimum; its differential is D minus ∇g.
-  have hDiff : DifferentiableAt ℝ (quadrantExtension g.1)
-      (quadrantInclusion ζ.1) :=
-    g.2 _ (by exact_mod_cast ζ.2.1) (by exact_mod_cast ζ.2.2.1)
+  have hDiff : DifferentiableAt ℝ (quadrantExtension g.val)
+      (quadrantInclusion ζ.val) :=
+    g.property _ (by exact_mod_cast ζ.property.1) (by exact_mod_cast ζ.property.2.1)
   have hZero : D - shapeGradient g ζ = 0 :=
     hMin.hasFDerivAt_eq_zero (D.hasFDerivAt.sub hDiff.hasFDerivAt)
   exact (sub_eq_zero.mp hZero).symm
@@ -108,7 +108,7 @@ theorem Proof.isSemiInfiniteGeodesic_of_isBusemannGeodesic
   obtain ⟨d, p, hLength, hTrace⟩ :=
     LPP.GeodesicGeometry.exists_upRightRay_segment_path π hRay m N
   have hCalPath (i : Fin (d.1 + d.2)) :
-      B.1 (p.vertex i.castSucc) (p.vertex i.succ) = ω (p.vertex i.castSucc) := by
+      B.val (p.vertex i.castSucc) (p.vertex i.succ) = ω (p.vertex i.castSucc) := by
     rw [hTrace i.castSucc, hTrace i.succ]
     simpa only [Fin.val_castSucc, Fin.val_succ, Nat.add_assoc] using hCal (m + i.val)
   -- The calibrated path attains the cocycle bound on all competing path weights.
@@ -120,40 +120,40 @@ theorem Proof.isSemiInfiniteGeodesic_of_isBusemannGeodesic
 
 /-- The gradient face is the contact face of its supporting plane (Lemma 3.2(b)). -/
 theorem Proof.gFace_eq_supportFace (μ : Measure ℝ)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) (ξ : Direction)
-    (h : SupportTilt g.1) (hh : SupportsAt g.1 ξ h.1) :
-    𝒰[g, ξ] = supportFace g.1 h := by
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) (ξ : Direction)
+    (h : SupportTilt g.val) (hh : SupportsAt g.val ξ h.val) :
+    𝒰[g, ξ] = supportFace g.val h := by
   have hHom := hShape.2.1
   -- Support at ξ gives a global linear majorant and contact at ξ.
   have hMajorantContact :=
-    (supportsAt_iff_through_origin_majorant_and_contact g.1 ξ h.1 hHom).mp hh
+    (supportsAt_iff_through_origin_majorant_and_contact g.val ξ h.val hHom).mp hh
   let D : (ℝ × ℝ) →L[ℝ] ℝ :=
-    (-h.1.1) • ContinuousLinearMap.fst ℝ ℝ ℝ +
-      (-h.1.2) • ContinuousLinearMap.snd ℝ ℝ ℝ
-  have hMajorant (z : Quadrant) : g.1 z ≤ D (quadrantInclusion z) :=
+    (-h.val.1) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      (-h.val.2) • ContinuousLinearMap.snd ℝ ℝ ℝ
+  have hMajorant (z : Quadrant) : g.val z ≤ D (quadrantInclusion z) :=
     hMajorantContact.1 z
   have hAtξ : shapeGradient g ξ = D :=
     shapeGradient_eq_of_majorant_contact g D hMajorant ξ hMajorantContact.2
   ext ζ
-  change shapeGradient g ζ = shapeGradient g ξ ↔ SupportsAt g.1 ζ h.1
+  change shapeGradient g ζ = shapeGradient g ξ ↔ SupportsAt g.val ζ h.val
   constructor
   · intro hGradient
     -- Equal gradients and homogeneity give contact at ζ with the same plane.
-    have hContactζ : g.1 ζ.1 =
-        (-h.1.1) * (ζ.1.1 : ℝ) + (-h.1.2) * (ζ.1.2 : ℝ) := by
+    have hContactζ : g.val ζ.val =
+        (-h.val.1) * (ζ.val.1 : ℝ) + (-h.val.2) * (ζ.val.2 : ℝ) := by
       calc
-        g.1 ζ.1 = shapeGradient g ζ (quadrantInclusion ζ.1) :=
+        g.val ζ.val = shapeGradient g ζ (quadrantInclusion ζ.val) :=
           (shapeGradient_self_eq_value g hHom ζ).symm
-        _ = shapeGradient g ξ (quadrantInclusion ζ.1) := by rw [hGradient]
-        _ = D (quadrantInclusion ζ.1) := by rw [hAtξ]
-        _ = (-h.1.1) * (ζ.1.1 : ℝ) + (-h.1.2) * (ζ.1.2 : ℝ) := by
+        _ = shapeGradient g ξ (quadrantInclusion ζ.val) := by rw [hGradient]
+        _ = D (quadrantInclusion ζ.val) := by rw [hAtξ]
+        _ = (-h.val.1) * (ζ.val.1 : ℝ) + (-h.val.2) * (ζ.val.2 : ℝ) := by
               rfl
-    exact (supportsAt_iff_through_origin_majorant_and_contact g.1 ζ h.1 hHom).mpr
+    exact (supportsAt_iff_through_origin_majorant_and_contact g.val ζ h.val hHom).mpr
       ⟨hMajorantContact.1, hContactζ⟩
   · intro hSupport
     -- Contact at both differentiability points makes their gradients equal.
     have hContactζ :=
-      ((supportsAt_iff_through_origin_majorant_and_contact g.1 ζ h.1 hHom).mp
+      ((supportsAt_iff_through_origin_majorant_and_contact g.val ζ h.val hHom).mp
         hSupport).2
     exact (shapeGradient_eq_of_majorant_contact g D hMajorant ζ hContactζ).trans hAtξ.symm
 

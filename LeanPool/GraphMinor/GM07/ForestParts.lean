@@ -141,13 +141,13 @@ theorem exists_move_off (hS : IsSurface S) {H : Drawing S} (hH : IsGraphForest H
       | ⟨L, hLW, hL⟩
     · exact (hrb h).elim
     obtain ⟨f, hf0, hf1⟩ := hL
-    have hc : IsArcMap fun t => (f t).1 := ⟨by fun_prop, fun x y h => f.injective (Subtype.ext h)⟩
-    have hcW : ∀ t, (f t).1 ∈ W := fun t => hLW (f t).2
+    have hc : IsArcMap fun t => (f t).val := ⟨by fun_prop, fun x y h => f.injective (Subtype.ext h)⟩
+    have hcW : ∀ t, (f t).val ∈ W := fun t => hLW (f t).property
     let N : Set S := (H.U ∪ Z)ᶜ
     have hNo : IsOpen N := (H.isClosed_U.union hZf.isClosed).isOpen_compl
     obtain ⟨α, hmα, hz, hl⟩ := exists_line_slide hS hc (fun t h => hWX (hcW t)
       (.inl h)) hZf.isClosed (fun t _ h => hWX (hcW t) (.inr h)) hNo (by
-      show (f 0).1 ∈ N
+      show (f 0).val ∈ N
       rw [hf0]
       rintro (h | h)
       · exact hrU h
@@ -175,21 +175,21 @@ theorem exists_parts {L : Drawing S} (hn : HasNoIsolatedVertices L) : ∃ K : Se
   have hEfin : L.E.Finite := L.finite_edges
   have hcl : ∀ e ∈ L.E, IsPreconnected (closure e) := fun e he =>
     he.2.2.1.isConnected.isPreconnected.closure
-  have hne : ∀ e : L.E, ∃ x, x ∈ e.1 := fun e => e.2.2.2.1.nonempty
+  have hne : ∀ e : L.E, ∃ x, x ∈ e.val := fun e => e.property.2.2.1.nonempty
   choose p hp using hne
-  have hpU : ∀ e : L.E, p e ∈ L.U := fun e => L.closure_subset_U e.2 (subset_closure (hp e))
+  have hpU : ∀ e : L.E, p e ∈ L.U := fun e => L.closure_subset_U e.property (subset_closure (hp e))
   let comp : S → Set S := fun x => connectedComponentIn L.U x
   have hc0 : ∀ x ∈ L.U, x ∈ comp x := fun x hx => mem_connectedComponentIn hx
   have hsame : ∀ x ∈ L.U, ∀ A, A ⊆ L.U → IsPreconnected A → x ∈ A → A ⊆ comp x
     := fun x _ A hA hp hxA => hp.subset_connectedComponentIn hxA hA
   have heq : ∀ {x y : S}, y ∈ comp x → comp x = comp y := fun h => connectedComponentIn_eq h
   let K : Set (Set S) := range fun e : L.E => comp (p e)
-  have hUe : ∀ x ∈ L.U, ∃ e : L.E, x ∈ closure e.1 := fun x hx => by
+  have hUe : ∀ x ∈ L.U, ∃ e : L.E, x ∈ closure e.val := fun x hx => by
     rw [U_eq_biUnion_closure hn] at hx
     obtain ⟨e, he, h⟩ := mem_iUnion₂.mp hx
     exact ⟨⟨e, he⟩, h⟩
-  have hclsub : ∀ e : L.E, closure e.1 ⊆ comp (p e) := fun e => hsame _ (hpU e) _
-    (L.closure_subset_U e.2) (hcl e.1 e.2) (subset_closure (hp e))
+  have hclsub : ∀ e : L.E, closure e.val ⊆ comp (p e) := fun e => hsame _ (hpU e) _
+    (L.closure_subset_U e.property) (hcl e.val e.property) (subset_closure (hp e))
   have hdich : ∀ A, A ⊆ L.U → IsPreconnected A → ∀ x ∈ L.U, A ⊆ comp x ∨ Disjoint A (comp x)
     := fun A hA hAp x hx => by
     by_cases h : Disjoint A (comp x)
@@ -215,8 +215,8 @@ theorem exists_parts {L : Drawing S} (hn : HasNoIsolatedVertices L) : ∃ K : Se
         constructor
         · rintro ⟨hz, hzc⟩
           obtain ⟨e, hz'⟩ := hUe z hz
-          refine mem_iUnion₂.mpr ⟨e.1, ⟨e.2, ?_⟩, hz'⟩
-          rcases hdich _ (L.closure_subset_U e.2) (hcl e.1 e.2) x hx with h | h
+          refine mem_iUnion₂.mpr ⟨e.val, ⟨e.property, ?_⟩, hz'⟩
+          rcases hdich _ (L.closure_subset_U e.property) (hcl e.val e.property) x hx with h | h
           · exact absurd (h hz') hzc
           · exact h
         · intro hz

@@ -74,7 +74,7 @@ theorem abs_termAField_le_matrixNormField (h : UnitCubeSkewW2Infinity d) (p : Ve
     |termAField h p x i| ≤ (d : ℝ) * vecNorm p * matrixNormField h x := by
   classical
   have hentry : ∀ j : Fin d,
-      |h.toLInfSkewMatrixFieldOn.1.1 x j i * p j| ≤ matrixNormField h x * vecNorm p := by
+      |h.toLInfSkewMatrixFieldOn.val.val x j i * p j| ≤ matrixNormField h x * vecNorm p := by
     intro j
     rw [abs_mul]
     refine mul_le_mul ?_ (abs_apply_le_vecNorm p j) (abs_nonneg _)
@@ -82,8 +82,8 @@ theorem abs_termAField_le_matrixNormField (h : UnitCubeSkewW2Infinity d) (p : Ve
     rw [matrixNormField, Ch02.matrixNorm_eq_matrixOperatorNorm]
     exact Ch02.abs_entry_le_matrixOperatorNorm _ j i
   rw [termAField_apply]
-  calc |∑ j : Fin d, h.toLInfSkewMatrixFieldOn.1.1 x j i * p j|
-      ≤ ∑ j : Fin d, |h.toLInfSkewMatrixFieldOn.1.1 x j i * p j| :=
+  calc |∑ j : Fin d, h.toLInfSkewMatrixFieldOn.val.val x j i * p j|
+      ≤ ∑ j : Fin d, |h.toLInfSkewMatrixFieldOn.val.val x j i * p j| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ _j : Fin d, matrixNormField h x * vecNorm p :=
         Finset.sum_le_sum fun j _ => hentry j

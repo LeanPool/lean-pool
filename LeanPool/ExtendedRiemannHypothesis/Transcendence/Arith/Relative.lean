@@ -52,10 +52,10 @@ abbrev GKrel (K L : IntermediateField ℚ ℂ) : Subgroup (GK K) :=
 lemma mem_GKrel {g : GK K} : g ∈ GKrel K L ↔ (g : GQ) ∈ GK L := Iff.rfl
 
 lemma isClosed_GKrel : IsClosed (GKrel K L : Set (GK K)) :=
-  (isClosed_GK L).preimage continuous_subtype_val
+  (isClosed_GK L).preimage continuous_subtypeVal
 
 lemma isOpen_GKrel [NumberField L] : IsOpen (GKrel K L : Set (GK K)) :=
-  (isOpen_GK L).preimage continuous_subtype_val
+  (isOpen_GK L).preimage continuous_subtypeVal
 
 lemma map_subtype_GKrel (h : K ≤ L) : (GKrel K L).map (GK K).subtype = GK L :=
   (Subgroup.subgroupOf_map_subtype _ _).trans (inf_eq_left.mpr (GK_antitone h))
@@ -69,7 +69,7 @@ lemma GKrel_self : GKrel K K = ⊤ := by ext; simp
 lemma exists_GKrel_eq [NumberField K] (U : Subgroup (GK K)) (hU : IsOpen (U : Set (GK K))) :
     ∃ L : IntermediateField ℚ ℂ, NumberField L ∧ K ≤ L ∧ GKrel K L = U := by
   obtain ⟨L, hL, h⟩ := exists_GK_eq (U.map (GK K).subtype)
-    ((isOpen_GK K).isOpenMap_subtype_val _ hU)
+    ((isOpen_GK K).isOpenMap_subtypeVal _ hU)
   refine ⟨L, hL, (GK_le_iff _ _).mp ?_, ?_⟩
   · rw [h]; rintro _ ⟨g, -, rfl⟩; exact g.prop
   · rw [GKrel, h]
@@ -119,9 +119,7 @@ lemma tower_qb (h : K ≤ L) :
 /-- Switch base algebra on the Galois group. -/
 def GKEquiv (K : IntermediateField ℚ ℂ) [Algebra.IsAlgebraic ℚ K] :
     GK K ≃* Gal(qbar/K) where
-  toFun g :=
-    { (g : GQ) with
-      commutes' := GK_apply_inclAlg g }
+  toFun g := .ofCommutes (g : GQ).toRingEquiv (GK_apply_inclAlg g)
   invFun g := ⟨g.restrictScalars ℚ, mem_GK_iff_alg.mpr g.commutes⟩
   left_inv _ := rfl
   right_inv _ := rfl
@@ -188,7 +186,7 @@ lemma inclAlg_restrictRel (g : GK K) (x : L) :
   rw [continuous_krull_iff]
   intro x hx g
   have hx' : IsAlgebraic ℚ (inclAlg L x) := Algebra.IsAlgebraic.isAlgebraic _
-  filter_upwards [(continuous_subtype_val.tendsto g).eventually
+  filter_upwards [(continuous_subtypeVal.tendsto g).eventually
       (eventually_krull_apply_eq hx' (g : GQ))] with i hi
   apply (inclAlg L).injective
   rwa [inclAlg_restrictRel, inclAlg_restrictRel]

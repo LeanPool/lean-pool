@@ -59,7 +59,7 @@ theorem trunc_one (s : ℝ≥0) (g : CycRecN Unit d 1) (hg : (g 0).len = ⊤) :
     rw [this]; simp
   refine key _ _ hc ?_
   intro i
-  have hi : (i : ℕ) = 0 := by have := i.2; omega
+  have hi : (i : ℕ) = 0 := by have := i.isLt; omega
   simp only [CycRec.truncEntry, hi, hcum1, hcum0, zero_add]
   have : ¬ (⊤ : ℝ≥0∞) ≤ s := by simp
   simp only [this, ite_false, tsub_zero]
@@ -98,7 +98,7 @@ theorem envFinal_onePlan (ν : Measure (Unit × RingSpace d β)) :
   rw [hfin, hs1]
   congr 2
   funext i
-  have hi : i = Fin.last 0 := Fin.ext (by have := i.2; simp [Fin.last])
+  have hi : i = Fin.last 0 := Fin.ext (by have := i.isLt; simp [Fin.last])
   subst hi
   have hsl : P.stopLen 0 Fin.elim0 (path 0 Fin.elim0) = ⊤ := onePlan_stopLen _ _ _
   simp only [CycRec.snoc, Fin.snoc_last]
@@ -112,15 +112,15 @@ noncomputable def markovEntry (ν : Measure (Unit × RingSpace d β)) (s : ℝ�
 omit [Fact (0 < β)] in
 theorem markovEntry_len (ν : Measure (Unit × RingSpace d β)) (s : ℝ≥0) :
     (markovEntry ν s).len = s := by
-  change ((envPath ν (markovData d)).cut s).1.len = s
+  change ((envPath ν (markovData d)).cut s).val.len = s
   exact CPath.cut_len _ _
 
 omit [Fact (0 < β)] in
 theorem markovEntry_fn (ν : Measure (Unit × RingSpace d β)) (s r : ℝ≥0) :
-    (markovEntry ν s).path.fn r = (envPath ν (markovData d)).1.fn (min r s) := by
-  change ((envPath ν (markovData d)).cut s).1.fn r = _
+    (markovEntry ν s).path.fn r = (envPath ν (markovData d)).val.fn (min r s) := by
+  change ((envPath ν (markovData d)).cut s).val.fn r = _
   rw [CycPath.cut]
-  change ((envPath ν (markovData d)).1.cut s).fn r = _
+  change ((envPath ν (markovData d)).val.cut s).fn r = _
   rw [CPath.cut_fn]
   congr 1
 
@@ -129,7 +129,7 @@ theorem trunc_envFinal_onePlan (ν : Measure (Unit × RingSpace d β)) (s : ℝ�
     CycRec.trunc s (CycPlan.envFinal (onePlan d β) ν) = Sum.inl ⟨1, fun _ => markovEntry ν s⟩ := by
   rw [envFinal_onePlan, trunc_one]
   · rfl
-  · change ((envPath ν (markovData d)).cut ⊤).1.len = ⊤
+  · change ((envPath ν (markovData d)).cut ⊤).val.len = ⊤
     exact CPath.cut_len _ _
 
 omit [Fact (0 < β)] in
@@ -146,11 +146,11 @@ theorem envFn_liftU (ν : Measure (RingSpace d β)) (r : ℝ≥0) :
   rfl
 
 theorem envPath_fn_liftU {ν : Measure (RingSpace d β)} (hν : Good ν) (r : ℝ≥0) :
-    (envPath (liftU ν) (markovData d)).1.fn r = ElboimSly.cycWalk ν 0 0 (r : ℝ) := by
+    (envPath (liftU ν) (markovData d)).val.fn r = ElboimSly.cycWalk ν 0 0 (r : ℝ) := by
   have hg : Good (cycSlice (markovData d).copy (liftU ν)) := by
     change Good (cycSlice () (liftU ν))
     rw [cycSlice_liftU]; exact hν
-  rw [show (envPath (liftU ν) (markovData d)).1.fn = envFn (liftU ν) (markovData d) from
+  rw [show (envPath (liftU ν) (markovData d)).val.fn = envFn (liftU ν) (markovData d) from
     (envPath_len hg).2]
   exact envFn_liftU ν r
 

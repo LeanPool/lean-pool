@@ -33,11 +33,11 @@ namespace StrongSix.Thm1
 theorem mulVecLin_surjective {𝕜 : Type*} [Field 𝕜] {m n : ℕ} (M : Matrix (Fin m) (Fin n) 𝕜)
     (h : LinearIndependent 𝕜 fun k => M k) : Function.Surjective M.mulVecLin := by
   have hr : M.rank = m := by
-    rw [Matrix.rank_eq_finrank_span_row]
+    rw [← Matrix.finrank_span_range_row]
     exact (finrank_span_eq_card h).trans (Fintype.card_fin m)
   have htop : LinearMap.range M.mulVecLin = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
-    rw [← Matrix.rank, hr, finrank_fin_fun]
+    rw [Matrix.finrank_range_mulVecLin, hr, finrank_fin_fun]
   exact LinearMap.range_eq_top.mp htop
 
 variable {F : Type*} [Field F] [Algebra F ℂ] {m : ℕ}

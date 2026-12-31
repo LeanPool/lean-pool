@@ -2171,10 +2171,9 @@ private theorem box2SubB_mem {a b : CBox2} (hsub : box2SubB a b = true) {x : Fin
 
 theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
     {pk : PackedPoly2DAnalyticCfg} (hpk : packPoly2DAnalyticCfgK cfg = some pk)
-    (hroot : OxRootCond (cornerOxCfg cfg) (embedCornerBox6 cfg root))
-    {lf : Leaf2D} (hchk : checkLeaf2DAnalyticPackedK pk root lf = true) :
-    ∀ x, box2Mem (leaf2DBox lf) x → evalPoly2D cfg.poly (x 0) (x 1) < oxGenFCfg (cornerOxCfg cfg)
-      (embedY cfg x) := by
+    (hroot : OxRootCond (cornerOxCfg cfg) (embedCornerBox6 cfg root)) {lf : Leaf2D}
+    (hchk : checkLeaf2DAnalyticPackedK pk root lf = true) : ∀ x, box2Mem (leaf2DBox lf) x →
+    evalPoly2D cfg.poly (x 0) (x 1) < oxGenFCfg (cornerOxCfg cfg) (embedY cfg x) := by
   unfold checkLeaf2DAnalyticPackedK at hchk
   set b := leaf2DBox lf
   cases hsub : box2SubB b root with | false => simp [hsub] at hchk | true =>
@@ -2263,8 +2262,7 @@ theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
   dsimp only [packPoly2DCfg] at hr
   have hinv2E := s2_invPosA hval h2sqE hinv2
   -- Check all 6 dihedrals
-  have hd4_0E := s2_congrA (evalD4_0_sound hval hK1m hK3m)
-    (g := fun x =>
+  have hd4_0E := s2_congrA (evalD4_0_sound hval hK1m hK3m) (g := fun x =>
       let y := embedY cfg x
       let S := y 0 * y 0 + y 3 * y 3 + (y 1 * y 1 + y 2 * y 2 + (y 4 * y 4 + y 5 * y 5))
       (y 4 * y 4 - y 2 * y 2) * (y 1 * y 1 - y 5 * y 5) + y 0 * y 0 * (S - y 0 * y 0 * 2 - y 3
@@ -2272,8 +2270,7 @@ theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
     (fun x => by
       dsimp only [k1R, k3R, x1R, x2R, x4R, x5R, w2R, w3R, w5R, w6R, embedY, vec6]
       ring)
-  have hd4_3E := s2_congrA (evalD4_3_sound hval hK1m hK2m)
-    (g := fun x =>
+  have hd4_3E := s2_congrA (evalD4_3_sound hval hK1m hK2m) (g := fun x =>
       let y := embedY cfg x
       let S := y 0 * y 0 + y 3 * y 3 + (y 1 * y 1 + y 2 * y 2 + (y 4 * y 4 + y 5 * y 5))
       (y 5 * y 5 - y 4 * y 4) * (y 2 * y 2 - y 1 * y 1) + y 3 * y 3 * (S - y 3 * y 3 * 2 - y 0
@@ -2282,9 +2279,8 @@ theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
       dsimp only [k1R, k2R, x1R, x2R, x4R, x5R, w2R, w3R, w5R, w6R, embedY, vec6]
       ring)
   have hd4_1E := s2_congrA (mkBilinD4_sound hval (siMem_subK_A hx1m hx2m) (siMem_subK_A hx1m hx5m)
-      (siMem_addK_A (siMem_mulK_A hx5m hx2m)
-        (siMem_mulK_A hx1m (siMem_subK_A (siMem_subK_A hK1m (siMem_doubleK_A hx1m))
-          (siMem_mulK_A hx4m siMem_siThreeA)))))
+    (siMem_addK_A (siMem_mulK_A hx5m hx2m) (siMem_mulK_A hx1m (siMem_subK_A
+    (siMem_subK_A hK1m (siMem_doubleK_A hx1m)) (siMem_mulK_A hx4m siMem_siThreeA)))))
     (g := fun x =>
       let y := embedY cfg x
       let S := y 0 * y 0 + y 3 * y 3 + (y 1 * y 1 + y 2 * y 2 + (y 4 * y 4 + y 5 * y 5))
@@ -2294,9 +2290,8 @@ theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
       dsimp only [k1R, x1R, x2R, x4R, x5R, w2R, w3R, w5R, w6R, embedY, vec6]
       ring)
   have hd4_2E := s2_congrA (mkBilinD4_sound hval (siMem_subK_A hx2m hx1m) (siMem_subK_A hx2m hx4m)
-      (siMem_addK_A (siMem_mulK_A hx1m hx4m)
-        (siMem_mulK_A hx2m (siMem_subK_A (siMem_subK_A hK1m (siMem_doubleK_A hx2m))
-          (siMem_mulK_A hx5m siMem_siThreeA)))))
+    (siMem_addK_A (siMem_mulK_A hx1m hx4m) (siMem_mulK_A hx2m (siMem_subK_A
+    (siMem_subK_A hK1m (siMem_doubleK_A hx2m)) (siMem_mulK_A hx5m siMem_siThreeA)))))
     (g := fun x =>
       let y := embedY cfg x
       let S := y 0 * y 0 + y 3 * y 3 + (y 1 * y 1 + y 2 * y 2 + (y 4 * y 4 + y 5 * y 5))
@@ -2306,9 +2301,8 @@ theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
       dsimp only [k1R, x1R, x2R, x4R, x5R, w2R, w3R, w5R, w6R, embedY, vec6]
       ring)
   have hd4_4E := s2_congrA (mkBilinD4_sound hval (siMem_subK_A hx4m hx5m) (siMem_subK_A hx4m hx2m)
-      (siMem_addK_A (siMem_mulK_A hx5m hx2m)
-        (siMem_mulK_A hx4m (siMem_subK_A (siMem_subK_A hK1m (siMem_doubleK_A hx4m))
-          (siMem_mulK_A hx1m siMem_siThreeA)))))
+    (siMem_addK_A (siMem_mulK_A hx5m hx2m) (siMem_mulK_A hx4m (siMem_subK_A
+    (siMem_subK_A hK1m (siMem_doubleK_A hx4m)) (siMem_mulK_A hx1m siMem_siThreeA)))))
     (g := fun x =>
       let y := embedY cfg x
       let S := y 0 * y 0 + y 3 * y 3 + (y 1 * y 1 + y 2 * y 2 + (y 4 * y 4 + y 5 * y 5))
@@ -2350,8 +2344,7 @@ theorem checkLeaf2DAnalyticPackedK_sound {cfg : Poly2DCfg} {root : CBox2}
     fun hm => V2Sound.siMem_mul56 (V2Sound.siMem_add (V2Sound.siMem_mul56 hm siMem_siGchi1A)
       siMem_siGchi0A) hnegG
   simp only [s2SubK_eqA, s2AddK_eqA, s2AddCK_eqA, s2MulKK_eqA] at hchk
-  have hacc6 := s2_addA hval (s2_addA hval (s2_addA hval (s2_addA hval (s2_addA hval (s2_addA
-    hval
+  have hacc6 := s2_addA hval (s2_addA hval (s2_addA hval (s2_addA hval (s2_addA hval (s2_addA hval
     (s2_addCA hval (s2_mulKA hval hsqE hcVol) (V2Sound.siMem_mul56 siMem_si8Mm1A hcG))
     hterm0) (s2_mulKA hval hd1E (hwm hy1m))) (s2_mulKA hval hd2E (hwm hy2m)))
     hterm3) (s2_mulKA hval hd4E (hwm hy4m))) (s2_mulKA hval hd5E (hwm hy5m))

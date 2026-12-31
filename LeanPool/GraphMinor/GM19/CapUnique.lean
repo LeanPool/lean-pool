@@ -31,7 +31,7 @@ variable {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
 /-- A homeomorphism of the boundaries of two closed discs extends to the discs. -/
 theorem exists_disc_ext {D₁ : Set A} {D₂ : Set B} (h₁ : IsClosedDisc D₁) (h₂ : IsClosedDisc D₂)
     (e : discBd D₁ ≃ₜ discBd D₂) :
-    ∃ G : A → B, ContinuousOn G D₁ ∧ BijOn G D₁ D₂ ∧ ∀ x : discBd D₁, G x.1 = (e x).1 := by
+    ∃ G : A → B, ContinuousOn G D₁ ∧ BijOn G D₁ D₂ ∧ ∀ x : discBd D₁, G x.val = (e x).val := by
   classical
   obtain ⟨p₁, g₁, c₁⟩ := h₁.exists_isChart
   obtain ⟨p₂, g₂, c₂⟩ := h₂.exists_isChart
@@ -45,18 +45,18 @@ theorem exists_disc_ext {D₁ : Set A} {D₂ : Set B} (h₁ : IsClosedDisc D₁)
     p₂ hx
   have hsubb₁ : discBd D₁ ⊆ D₁ := discBd_subset _
   have hsubb₂ : discBd D₂ ⊆ D₂ := discBd_subset _
-  let E : ℂ → ℂ := fun z ↦ if hz : z ∈ sphere (0 : ℂ) 1 then p₂ (e ⟨g₁ z, hs₁ hz⟩).1 else 0
-  let E' : ℂ → ℂ := fun z ↦ if hz : z ∈ sphere (0 : ℂ) 1 then p₁ (e.symm ⟨g₂ z, hs₂ hz⟩).1 else 0
-  have hE : ∀ {z} (hz : z ∈ sphere (0 : ℂ) 1), E z = p₂ (e ⟨g₁ z, hs₁ hz⟩).1
+  let E : ℂ → ℂ := fun z ↦ if hz : z ∈ sphere (0 : ℂ) 1 then p₂ (e ⟨g₁ z, hs₁ hz⟩).val else 0
+  let E' : ℂ → ℂ := fun z ↦ if hz : z ∈ sphere (0 : ℂ) 1 then p₁ (e.symm ⟨g₂ z, hs₂ hz⟩).val else 0
+  have hE : ∀ {z} (hz : z ∈ sphere (0 : ℂ) 1), E z = p₂ (e ⟨g₁ z, hs₁ hz⟩).val
     := fun hz ↦ dite_eq_left hz
-  have hE' : ∀ {z} (hz : z ∈ sphere (0 : ℂ) 1), E' z = p₁ (e.symm ⟨g₂ z, hs₂ hz⟩).1
+  have hE' : ∀ {z} (hz : z ∈ sphere (0 : ℂ) 1), E' z = p₁ (e.symm ⟨g₂ z, hs₂ hz⟩).val
     := fun hz ↦ dite_eq_left hz
   have hEs : ∀ {z}, z ∈ sphere (0 : ℂ) 1 → E z ∈ sphere (0 : ℂ) 1 := fun hz ↦ by
     rw [hE hz]
-    exact hsb₂ (e _).2
+    exact hsb₂ (e _).property
   have hEs' : ∀ {z}, z ∈ sphere (0 : ℂ) 1 → E' z ∈ sphere (0 : ℂ) 1 := fun hz ↦ by
     rw [hE' hz]
-    exact hsb₁ (e.symm _).2
+    exact hsb₁ (e.symm _).property
   have hsph : sphere (0 : ℂ) 1 ⊆ closedBall 0 1 := sphere_subset_closedBall
   have hm : BdMatch (sphere (0 : ℂ) 1) (sphere (0 : ℂ) 1) E E' := by
     refine ⟨fun z hz ↦ hEs hz, fun z hz ↦ hEs' hz, fun z hz ↦ ?_, fun z hz ↦ ?_, ?_, ?_⟩
@@ -65,7 +65,7 @@ theorem exists_disc_ext {D₁ : Set A} {D₂ : Set B} (h₁ : IsClosedDisc D₁)
         apply Subtype.ext
         change g₂ (E z) = _
         rw [hE hz]
-        exact c₂.gh (hsubb₂ (e _).2)
+        exact c₂.gh (hsubb₂ (e _).property)
       rw [this, e.symm_apply_apply]
       exact c₁.hg (hsph hz)
     · rw [hE (hEs' hz)]
@@ -73,25 +73,25 @@ theorem exists_disc_ext {D₁ : Set A} {D₂ : Set B} (h₁ : IsClosedDisc D₁)
         apply Subtype.ext
         change g₁ (E' z) = _
         rw [hE' hz]
-        exact c₁.gh (hsubb₁ (e.symm _).2)
+        exact c₁.gh (hsubb₁ (e.symm _).property)
       rw [this, e.apply_symm_apply]
       exact c₂.hg (hsph hz)
     · rw [continuousOn_iff_continuous_domRestrict]
-      have h₃ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (⟨g₁ z.1, hs₁ z.2⟩ : discBd D₁) :=
-        ((c₁.gc.mono hsph).comp_continuous continuous_subtype_val fun z ↦ z.2).subtype_mk _
-      have h₄ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (e ⟨g₁ z.1, hs₁ z.2⟩).1 :=
-        continuous_subtype_val.comp (e.continuous.comp h₃)
-      have h₅ : Continuous fun z : sphere (0 : ℂ) 1 ↦ p₂ (e ⟨g₁ z.1, hs₁ z.2⟩).1 :=
-        (c₂.hc.mono hsubb₂).comp_continuous h₄ fun z ↦ (e _).2
-      exact h₅.congr fun z ↦ (hE z.2).symm
+      have h₃ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (⟨g₁ z.val, hs₁ z.property⟩ : discBd D₁) :=
+        ((c₁.gc.mono hsph).comp_continuous continuous_subtypeVal fun z ↦ z.property).subtype_mk _
+      have h₄ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (e ⟨g₁ z.val, hs₁ z.property⟩).val :=
+        continuous_subtypeVal.comp (e.continuous.comp h₃)
+      have h₅ : Continuous fun z : sphere (0 : ℂ) 1 ↦ p₂ (e ⟨g₁ z.val, hs₁ z.property⟩).val :=
+        (c₂.hc.mono hsubb₂).comp_continuous h₄ fun z ↦ (e _).property
+      exact h₅.congr fun z ↦ (hE z.property).symm
     · rw [continuousOn_iff_continuous_domRestrict]
-      have h₃ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (⟨g₂ z.1, hs₂ z.2⟩ : discBd D₂) :=
-        ((c₂.gc.mono hsph).comp_continuous continuous_subtype_val fun z ↦ z.2).subtype_mk _
-      have h₄ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (e.symm ⟨g₂ z.1, hs₂ z.2⟩).1 :=
-        continuous_subtype_val.comp (e.symm.continuous.comp h₃)
-      have h₅ : Continuous fun z : sphere (0 : ℂ) 1 ↦ p₁ (e.symm ⟨g₂ z.1, hs₂ z.2⟩).1 :=
-        (c₁.hc.mono hsubb₁).comp_continuous h₄ fun z ↦ (e.symm _).2
-      exact h₅.congr fun z ↦ (hE' z.2).symm
+      have h₃ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (⟨g₂ z.val, hs₂ z.property⟩ : discBd D₂) :=
+        ((c₂.gc.mono hsph).comp_continuous continuous_subtypeVal fun z ↦ z.property).subtype_mk _
+      have h₄ : Continuous fun z : sphere (0 : ℂ) 1 ↦ (e.symm ⟨g₂ z.val, hs₂ z.property⟩).val :=
+        continuous_subtypeVal.comp (e.symm.continuous.comp h₃)
+      have h₅ : Continuous fun z : sphere (0 : ℂ) 1 ↦ p₁ (e.symm ⟨g₂ z.val, hs₂ z.property⟩).val :=
+        (c₁.hc.mono hsubb₁).comp_continuous h₄ fun z ↦ (e.symm _).property
+      exact h₅.congr fun z ↦ (hE' z.property).symm
   obtain ⟨ψ, hψc, hψb, hψe⟩ := exists_extension oArc_sphere oArc_sphere hm
   rw [closedInner_sphere] at hψc hψb
   refine ⟨g₂ ∘ ψ ∘ p₁, c₂.gc.comp (hψc.comp c₁.hc c₁.hm) (hψb.mapsTo.comp c₁.hm), ?_, fun x ↦ ?_⟩
@@ -103,12 +103,12 @@ theorem exists_disc_ext {D₁ : Set A} {D₂ : Set B} (h₁ : IsClosedDisc D₁)
       refine ⟨g₁ w, c₁.gm hw, ?_⟩
       simp only [Function.comp_apply, c₁.hg hw, hwe]
       exact c₂.gh hy
-  · have hx := x.2
+  · have hx := x.property
     simp only [Function.comp_apply]
     rw [hψe (hsb₁ hx), hE (hsb₁ hx)]
-    have : (⟨g₁ (p₁ x.1), hs₁ (hsb₁ hx)⟩ : discBd D₁) = x := Subtype.ext (c₁.gh (hsubb₁ hx))
+    have : (⟨g₁ (p₁ x.val), hs₁ (hsb₁ hx)⟩ : discBd D₁) = x := Subtype.ext (c₁.gh (hsubb₁ hx))
     rw [this]
-    exact c₂.gh (hsubb₂ (e x).2)
+    exact c₂.gh (hsubb₂ (e x).property)
 
 variable {S T₁ T₂ : Type} [TopologicalSpace S] [T2Space S] [TopologicalSpace T₁] [TopologicalSpace
   T₂]
@@ -188,7 +188,7 @@ theorem IsCappedSurface.nonempty_homeomorph (hS : IsSurface S) (cap₁ : IsCappe
   have hcont : Continuous H := by
     have : Finite (cuffs S) := hfin
     let f : Option (cuffs S) → Set T₁ := fun o ↦ o.elim (range cap₁.emb) fun Θ ↦ closure
-      (cap₁.cuffDisc Θ.1)
+      (cap₁.cuffDisc Θ.val)
     refine LocallyFinite.continuous (f := f) (locallyFinite_of_finite f) ?_ ?_ ?_
     · refine eq_univ_of_forall fun x ↦ ?_
       by_cases hx : x ∈ range cap₁.emb
@@ -211,7 +211,7 @@ theorem IsCappedSurface.nonempty_homeomorph (hS : IsSurface S) (cap₁ : IsCappe
           rw [h₁, hH₁]
         rw [this]
         exact cap₂.isEmbedding.continuous.comp (Homeomorph.continuous _)
-      · exact (hGc Θ.1 Θ.2).congr (hH₂ Θ.1 Θ.2)
+      · exact (hGc Θ.val Θ.property).congr (hH₂ Θ.val Θ.property)
   have hinj : Function.Injective H := by
     have key : ∀ y x, x ∉ range cap₁.emb → H (cap₁.emb y) ≠ H x := fun y x hx he ↦ by
       obtain ⟨Θ, hΘ, h⟩ := hd₁ x hx

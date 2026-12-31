@@ -168,7 +168,7 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
       BddBelow (Set.range fun z : S => v j z + j * dist y (z : Fin n → ℝ)) := fun j y =>
     ⟨m, by
       rintro w ⟨z, rfl⟩
-      have h1 := hvm j z z.2
+      have h1 := hvm j z z.property
       have h2 : (0 : ℝ) ≤ j * dist y (z : Fin n → ℝ) := by positivity
       dsimp only
       linarith⟩
@@ -195,7 +195,7 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
     linarith
   · refine hge (j + 1) x _ fun z => (hle j x z).trans ?_
     have := dist_nonneg (x := x) (y := (z : Fin n → ℝ))
-    have h5 := hvmono j z z.2
+    have h5 := hvmono j z z.property
     push_cast
     rw [add_mul, one_mul]
     linarith
@@ -210,20 +210,20 @@ theorem OA4_obstacles {n : ℕ} {S : Set (Fin n → ℝ)} {u : (Fin n → ℝ) �
     have hjJ : (J : ℝ) ≤ j := by exact_mod_cast hj
     refine lt_of_lt_of_le hcc' (EReal.coe_le_coe_iff.2 (hge j x c' fun z => ?_))
     by_cases hz : dist (z : Fin n → ℝ) x < r
-    · have h2 := hball hz z.2
+    · have h2 := hball hz z.property
       have h3 : (0 : ℝ) ≤ j * dist x z := by positivity
-      have h4 : c' ≤ v j z := hvge j z z.2 c' (le_min h2.le (EReal.coe_le_coe_iff.2
+      have h4 : c' ≤ v j z := hvge j z z.property c' (le_min h2.le (EReal.coe_le_coe_iff.2
         ((le_max_left _ _).trans (hJ.trans hjJ))))
       linarith
     · rw [not_lt, dist_comm] at hz
-      have hmz := hvm j z z.2
+      have hmz := hvm j z z.property
       have hJr : c' - m ≤ J * r := by
         have := (le_max_right _ _).trans hJ
         rwa [div_le_iff₀ hr] at this
       have h4 := mul_le_mul hjJ hz hr.le (Nat.cast_nonneg j)
       linarith
   · refine hge j x _ fun z => ?_
-    have h1 : 0 ≤ v j z := hvge j z z.2 0 (le_min (hnn z z.2)
+    have h1 : 0 ≤ v j z := hvge j z z.property 0 (le_min (hnn z z.property)
       (EReal.coe_le_coe_iff.2 (Nat.cast_nonneg j)))
     have h2 : (0 : ℝ) ≤ j * dist x z := by positivity
     linarith
@@ -250,19 +250,19 @@ theorem OA4_isSuperharmonic_restrict {n : ℕ} {Q D : TopologicalSpace.Opens (Fi
 `D → Q`. -/
 theorem OA4_isOpenEmbedding_inclusion {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → ℝ)}
     (hDQ : (D : Set (Fin n → ℝ)) ⊆ Q) :
-    Topology.IsOpenEmbedding (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) :=
+    Topology.IsOpenEmbedding (fun x : D => (⟨x.val, hDQ x.property⟩ : Q)) :=
   (Topology.IsOpenEmbedding.of_comp_iff _ Q.isOpen.isOpenEmbedding_subtypeVal).1
     D.isOpen.isOpenEmbedding_subtypeVal
 
 theorem OA4_comap_eq {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → ℝ)}
     (hDQ : (D : Set (Fin n → ℝ)) ⊆ Q) (μ : Measure Q) :
     (Measure.comap Subtype.val (μ.map Subtype.val) : Measure D) =
-      Measure.comap (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) μ := by
+      Measure.comap (fun x : D => (⟨x.val, hDQ x.property⟩ : Q)) μ := by
   have hD : MeasurableEmbedding (Subtype.val : D → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe D.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal D.isOpen.measurableSet
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
-  have hI : MeasurableEmbedding (fun x : D => (⟨x.1, hDQ x.2⟩ : Q)) :=
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
+  have hI : MeasurableEmbedding (fun x : D => (⟨x.val, hDQ x.property⟩ : Q)) :=
     (OA4_isOpenEmbedding_inclusion hDQ).measurableEmbedding
   ext t ht
   rw [hD.comap_apply, hQ.map_apply, hI.comap_apply]
@@ -279,9 +279,9 @@ theorem OA4_integral_comap {n : ℕ} {Q D : TopologicalSpace.Opens (Fin n → �
     {φ : (Fin n → ℝ) → ℝ} (hφ : ∀ x, x ∉ (D : Set (Fin n → ℝ)) → φ x = 0) :
     ∫ y : D, φ y ∂(Measure.comap Subtype.val (μ.map Subtype.val)) = ∫ y : Q, φ y ∂μ := by
   have hD : MeasurableEmbedding (Subtype.val : D → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe D.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal D.isOpen.measurableSet
   have hQ : MeasurableEmbedding (Subtype.val : Q → Fin n → ℝ) :=
-    MeasurableEmbedding.subtype_coe Q.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal Q.isOpen.measurableSet
   rw [← hD.integral_map φ, hD.map_comap, Subtype.range_coe,
     setIntegral_eq_integral_of_forall_compl_eq_zero hφ, hQ.integral_map]
 
@@ -804,7 +804,7 @@ theorem OA4_VI_target {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {p 
     filter_upwards [Lp.coeFn_add wa.value (w : SobolevSpace B p).value, hwav, hh] with y h1 h2 h3
     rw [h1, Pi.add_apply, h2, h3]
   · rw [add_sub_cancel_left]
-    exact w.2
+    exact w.property
   · exact (ae_restrict_iff' hBm).2 (ae_of_all _ hge)
   · intro w' hw' hψw'
     set z : zeroTraceSubspace B p := ⟨w' - wa, hw'⟩ with hz

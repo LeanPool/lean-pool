@@ -27,7 +27,7 @@ lemma Swell.against {B C : Line p} (hB : Swell B) (hC : Still C) :
     rw [← e]
     ring
   obtain ⟨T,ne,tr⟩ := finds_glow (H := inertia p) (c := fun j => u j.val)
-    (cu.comp continuous_subtype_val) (fun g j => by
+    (cu.comp continuous_subtypeVal) (fun g j => by
       rw [Subgroup.coe_mul,law,hC.1 _ j.property,mul_zero,add_zero])
   obtain ⟨x,hx,xe⟩ := hB
   let f := frob p

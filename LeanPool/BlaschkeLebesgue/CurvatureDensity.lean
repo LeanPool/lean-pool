@@ -40,7 +40,7 @@ theorem continuous_normalProjection : Continuous normalProjection :=
 theorem measurable_augmentedCurvature (K : ConvexBody Space) :
     Measurable (augmentedCurvature K) :=
   (measurable_sphereCurvature K).add
-    (continuous_normalProjection.measurable.comp measurable_subtype_coe)
+    (continuous_normalProjection.measurable.comp measurable_subtypeVal)
 
 theorem augmentedCurvature_isPositive {K L : ConvexBody Space}
     (hKL : K + L = unitBallBody) (u : UnitSphere) : (augmentedCurvature K u).IsPositive :=

@@ -307,7 +307,7 @@ lemma dat_img {c : ℂ} {x y : M} {n q : ℕ} {U V N U' V' N₂ : Set ℂ} {ψ �
     (B : Lev.Dat Btt.Rb x q y U' V' N₂ φ β') :
     Kn c (n * q) ⊆ Kf (f c)^[n] U ∧ ψ '' Kn c (n * q) = Kn x q :=
   by
-  obtain ⟨W, W', N₃, γ, D, h1, h2, h3, h4, h5⟩ := Tn.dat_comp hn hq x.2 y.2 A B
+  obtain ⟨W, W', N₃, γ, D, h1, h2, h3, h4, h5⟩ := Tn.dat_comp hn hq x.property y.property A B
   have hp : 0 < n * q := Nat.mul_pos hn (by omega)
   have e : Kn c (n * q) = Kf (f c)^[n * q] W :=
     Tn.kn_of hp (LitRen.ql_of_top Tn.hyps.riem hp D.ql) D.zero D.conn
@@ -390,7 +390,7 @@ theorem local_copy {n : ℕ} {t t' : ℝ} {r : ℂ} {τ : M → M} (P : Po n t t
     ⟨(1 + (K₁ - 1) / (K₁ + 1)) / (1 - (K₁ - 1) / (K₁ + 1)), δ / 2, Z, half_pos hδ, hZ,
       fun z hz => (hAs (subset_closure (hZA hz))).1, ?_⟩
       -- the maps near the base map
-  have hcont : Continuous fun x : M => ((τ x : M) : ℂ) := continuous_subtype_val.comp T.cont
+  have hcont : Continuous fun x : M => ((τ x : M) : ℂ) := continuous_subtypeVal.comp T.cont
   have ev1 : ∀ᶠ x : M in 𝓝 x₀, Kn (τ x : M) n ⊆ N :=
     (tendsto_nhdsWithin_iff.2 ⟨hcont.tendsto x₀, .of_forall hco⟩ :
           Tendsto (fun x : M => ((τ x : M) : ℂ)) (𝓝 x₀)

@@ -516,7 +516,7 @@ theorem oc_final_spec {x₀ : τ.denote} {st : List τ.denote × (List τ.denote
       refine List.mem_toFinset.2 (List.mem_map.2 ⟨x₀, ?_, rfl⟩)
       exact List.mem_of_getElem? hI.head
     obtain ⟨h, rfl⟩ := MulAction.mem_orbit_iff.1 hy
-    have := oc_closure_closed hS (h : Perm (Fin k)) h.2 _ hx₀S
+    have := oc_closure_closed hS (h : Perm (Fin k)) h.property _ hx₀S
     obtain ⟨z, hz, he⟩ := List.mem_map.1 (List.mem_toFinset.1 this)
     exact ⟨z, hz, he.trans (Subgroup.smul_def h _).symm⟩
   · rw [hentry i hi j hj]

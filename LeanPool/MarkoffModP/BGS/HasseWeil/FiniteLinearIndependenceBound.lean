@@ -46,7 +46,7 @@ theorem moduleFinite_and_finrank_le_of_finite_linearIndependent_card_le
     intro hιInfinite
     let : Infinite ι := hιInfinite
     obtain ⟨s, hs⟩ := Infinite.exists_subset_card_eq ι (g + 1)
-    let v : s → V := fun i ↦ b i.1
+    let v : s → V := fun i ↦ b i.val
     have hv : LinearIndependent K v :=
       b.linearIndependent.comp _ Subtype.val_injective
     have hle := hbound s v hv

@@ -91,7 +91,7 @@ instance : @IsLocalRing (LocInt w) CommRing.toCommSemiring.toSemiring := inferIn
 @[instance_reducible] def ResField := ResidueField (LocInt w) deriving Field, Algebra (𝓞 E)
 
 /-- The absolute norm of the prime ideal w, that is, the order of its residue field. -/
-abbrev FinPlace.q := w.1.absNorm
+abbrev FinPlace.q := w.asIdeal.absNorm
 
 @[simp] lemma FinPlace.one_lt_q : 1 < w.q := HeightOneSpectrum.one_lt_absNorm w
 
@@ -101,7 +101,7 @@ lemma FinPlace.q_bounds : 0 < w.q - 1 ∧ w.q ≠ 0 ∧ 1 ≤ w.q ∧ 0 < w.q :=
 def uniformizer :=
   Units.mk0 (w.valuedAdicCompletion_surjective E (exp (-1))).choose (by grind [exp_pos])
 
-@[simp] lemma v_uniformizer : v (uniformizer w).1 = exp (-1) := by grind [uniformizer, Units.mk0]
+@[simp] lemma v_uniformizer : v (uniformizer w).val = exp (-1) := by grind [uniformizer, Units.mk0]
 
 /-- The ring homomorphism sending a finite adele to its component in E_w. -/
 def evalAt : 𝔸f E →+* LocField w := evalRingHom (fun v ↦ LocField v) w
@@ -120,14 +120,15 @@ def singleAdele : LocField w →ₙ+* 𝔸f E := by
   dite_eq_right h
 
 /-- The subring Ô of finite adeles of E that are integral at every finite place. -/
-def Ô (E : Type*) [Field E] [NumberField E] := ⨅ w : FinPlace E, (LocInt w).1.comap (evalAt w)
+def Ô (E : Type*) [Field E] [NumberField E] :=
+  ⨅ w : FinPlace E, (LocInt w).toSubring.comap (evalAt w)
 
 lemma mem_Ô {x} : x ∈ Ô E ↔ ∀ w, v (x w) ≤ 1 := Subring.mem_iInf
 
 /-- Reduction modulo w: the ring homomorphism from the integral finite adeles to the residue
 field at w. -/
 def reduceAt : Ô E →+* ResField w :=
-  (residue _).comp (((evalAt w).domRestrict _).codRestrict _ (mem_Ô.1 ·.2 w))
+  (residue _).comp (((evalAt w).domRestrict _).codRestrict _ (mem_Ô.1 ·.property w))
 
 instance : MeasurableSpace (LocField w) := borel _
 
@@ -156,14 +157,14 @@ variable {w : FinPlace K} (x : 𝓞 K)
 lemma v_algebraMap_eq_intValuation : v (algebraMap K (LocField w) x) =
   w.intValuation x := by simp [valuation_of_algebraMap]
 
-lemma v_algebraMap_eq_one {x} (h : x ∉ w.1) : v (algebraMap K (LocField w) x) = 1 := by simpa
+lemma v_algebraMap_eq_one {x} (h : x ∉ w.asIdeal) : v (algebraMap K (LocField w) x) = 1 := by simpa
 
 section
 
 @[local fun_prop] lemma continuous_v : Continuous (v : LocField w → _) :=
     continuous_valuation_of_surjective (w.valuedAdicCompletion_surjective K)
 
-lemma finite_natCast_mem n [NeZero n] : {v : FinPlace K | Nat.cast n ∈ v.1}.Finite := by
+lemma finite_natCast_mem n [NeZero n] : {v : FinPlace K | Nat.cast n ∈ v.asIdeal}.Finite := by
   simp [← dvd_span_singleton, finite_factors, NeZero.ne]
 
 /-- For f: K → L and a finite place w of L, the finite place of K below w: the preimage under f
@@ -184,7 +185,7 @@ lemma _root_.DenseRange.eq {X Y ι} [TopologicalSpace X] [TopologicalSpace Y] [T
 
 /-- For f: K → L and a finite place w of L above u, the continuous ring homomorphism K_u → L_w
 extending f. -/
-def locMap := let := f.toAlgebra; have := LiesOver.mk congr($h.1).symm
+def locMap := let := f.toAlgebra; have := LiesOver.mk (congrArg (·.asIdeal) h).symm
   (equiv L w).symm.toRingHom.comp ((mapRingHom _ (uniformContinuous_algebraMap_liesOver K L
     ..).continuous).comp (equiv K u).toRingHom)
 
@@ -199,9 +200,11 @@ def locMap := let := f.toAlgebra; have := LiesOver.mk congr($h.1).symm
 
 attribute [irreducible] locMap
 
-lemma exists_v_locMap_eq_pow : ∃ e ≠ 0, ∀ x, v (locMap f h x) = v x ^ e := let := f.toAlgebra
-            have := LiesOver.mk congr($h.1).symm; ⟨_, (w.1.ramificationIdx_pos (𝓞 K)).ne',
-              (u.denseRange_algebraMap K).eq (by simp [valuation_liesOver L]; tauto)⟩
+lemma exists_v_locMap_eq_pow : ∃ e ≠ 0, ∀ x, v (locMap f h x) = v x ^ e :=
+  let := f.toAlgebra
+  have := LiesOver.mk (congrArg (·.asIdeal) h).symm
+  ⟨_, (w.asIdeal.ramificationIdx_pos (𝓞 K)).ne',
+    (u.denseRange_algebraMap K).eq (by simp [valuation_liesOver L]; tauto)⟩
 
 @[simp] lemma v_locMap_le_one {x} : v (locMap f h x) ≤ 1 ↔ v x ≤ 1 := by
   grind [exists_v_locMap_eq_pow f h, pow_le_one_iff]
@@ -218,7 +221,7 @@ lemma v_locMap_eq_of_surjective (s : (⇑f).Surjective) : ∀ x, v (locMap f h x
 
 lemma tendsto_place_comap_cofinite :
   Tendsto (FinPlace.comap f) cofinite cofinite := let := f.toAlgebra
-  .cofinite_of_finite_preimage_singleton (map_ne_bot_of_ne_bot ·.3 |> finite_factors |>.subset
+  .cofinite_of_finite_preimage_singleton (map_ne_bot_of_ne_bot ·.ne_bot |> finite_factors |>.subset
                            fun _ ↦ (· ▸ dvd_iff_le.2 map_comap_le))
 
 /-- For an embedding f: K → L of number fields, the induced ring homomorphism from the finite
@@ -259,7 +262,7 @@ abbrev FinPlace.IsSplit (w : FinPlace E) := star w ≠ w
 
 variable {u w : FinPlace E} (h : star u = w)
 
-@[simp] lemma mem_star_place {x} : x ∈ (star w).1 ↔ star x ∈ w.1 := .rfl
+@[simp] lemma mem_star_place {x} : x ∈ (star w).asIdeal ↔ star x ∈ w.asIdeal := .rfl
 
 variable (E) in
 /-- The hypothesis on a CM field E, called stably unramified, that E contains a primitive root
@@ -270,11 +273,11 @@ class StablyUnram [IsCMField E] where exists_primitive_root : ∃ ζ : E, IsPrim
 −1, ī = −i, and ω with ω + ωBar = 1, ωωBar = 2. -/
 lemma StablyUnram.exists_i_c₀ [h : StablyUnram E] : ∃ i ω : 𝓞 E, i * i = -1 ∧ star i = -i ∧
   ω + star ω = 1 ∧ ω * star ω = 2 := have ⟨y, z⟩ : ∃ y, IsPrimitiveRoot y 28 :=
-    ⟨_ ^ 180, h.1.choose_spec.toInteger_isPrimitiveRoot.pow (by simp) rfl⟩
+    ⟨_ ^ 180, h.exists_primitive_root.choose_spec.toInteger_isPrimitiveRoot.pow (by simp) rfl⟩
   have g a := (z.pow_of_dvd (p := a) · · |>.geom_sum_eq_zero)
   ⟨y ^ 7, y ^ 2 - y ^ 4 - y ^ 8, by
   obtain := g 14, g 4, (congr($(IsCMField.unitsComplexConj_torsion E
-    ⟨_, (z.isUnit_unit (by simp)).isOfFinOrder nofun⟩).1 * y) : star y * y = _)
+    ⟨_, (z.isUnit_unit (by simp)).isOfFinOrder nofun⟩).val * y) : star y * y = _)
   simp [Finset.sum_range_succ] at *
   grind⟩
 

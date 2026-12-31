@@ -57,88 +57,88 @@ theorem finrank_E (k0 k1 : ℕ) : finrank ℂ (E k0 k1) = k0 + k1 := by
 /-- The transport lemma. -/
 theorem transport (X : M.Ob) {k0 k1 : ℕ} (ψ : E M.d0 M.d1 →ₗ[ℂ] E k0 k1)
     (ψ1 : (Fin M.d1 → ℂ) →ₗ[ℂ] (Fin k1 → ℂ))
-    (hker : LinearMap.ker ψ ⊓ X.1.2.sub = X.1.1.sub) (htop : X.1.2.sub.map ψ = ⊤)
-    (hker1 : LinearMap.ker ψ1 ⊓ X.1.2.S1 = X.1.1.S1) (htop1 : X.1.2.S1.map ψ1 = ⊤)
-    (hΩ : (Omega M.d0 M.d1 ⊓ subQ X.1.2).map (ψ.restrictScalars ℚ) = Omega k0 k1) :
+    (hker : LinearMap.ker ψ ⊓ X.val.2.sub = X.val.1.sub) (htop : X.val.2.sub.map ψ = ⊤)
+    (hker1 : LinearMap.ker ψ1 ⊓ X.val.2.S1 = X.val.1.S1) (htop1 : X.val.2.S1.map ψ1 = ⊤)
+    (hΩ : (Omega M.d0 M.d1 ⊓ subQ X.val.2).map (ψ.restrictScalars ℚ) = Omega k0 k1) :
     r X = k0 + k1 ∧ d1f X = k1 ∧
-    vd X = finrank ℂ ↥((M.V ⊓ X.1.2.sub).map ψ) ∧
-    wd X = finrank ℂ ↥((M.W ⊓ X.1.2.sub).map ψ) ∧
-    c X = finrank ℚ ↥((M.Y ⊓ subQ X.1.2).map (ψ.restrictScalars ℚ)) ∧
-    e X = finrank ℚ ↥((M.Y ⊓ subQ X.1.2).map (ψ.restrictScalars ℚ) ⊓ Omega k0 k1) := by
+    vd X = finrank ℂ ↥((M.V ⊓ X.val.2.sub).map ψ) ∧
+    wd X = finrank ℂ ↥((M.W ⊓ X.val.2.sub).map ψ) ∧
+    c X = finrank ℚ ↥((M.Y ⊓ subQ X.val.2).map (ψ.restrictScalars ℚ)) ∧
+    e X = finrank ℚ ↥((M.Y ⊓ subQ X.val.2).map (ψ.restrictScalars ℚ) ⊓ Omega k0 k1) := by
   have hY := M.hYfin
-  have hST : X.1.1.sub ≤ X.1.2.sub := RSub.sub_mono X.2
+  have hST : X.val.1.sub ≤ X.val.2.sub := RSub.sub_mono X.property
   -- generic rank–nullity on a subspace `A ≤ T`
-  have rnC : ∀ A : Submodule ℂ (E M.d0 M.d1), A ≤ X.1.2.sub →
-      finrank ℂ ↥(A.map ψ) + finrank ℂ ↥(A ⊓ X.1.1.sub) = finrank ℂ A := by
+  have rnC : ∀ A : Submodule ℂ (E M.d0 M.d1), A ≤ X.val.2.sub →
+      finrank ℂ ↥(A.map ψ) + finrank ℂ ↥(A ⊓ X.val.1.sub) = finrank ℂ A := by
     intro A hA
     have := finrank_map_add_inf_ker ψ A
-    have he : A ⊓ LinearMap.ker ψ = A ⊓ X.1.1.sub := by
+    have he : A ⊓ LinearMap.ker ψ = A ⊓ X.val.1.sub := by
       rw [← hker, inf_comm (LinearMap.ker ψ), ← inf_assoc, inf_eq_left.mpr hA]
     rw [he] at this; exact this
-  have rnQ : ∀ A : Submodule ℚ (E M.d0 M.d1), A ≤ subQ X.1.2 → [FiniteDimensional ℚ A] →
-      finrank ℚ ↥(A.map (ψ.restrictScalars ℚ)) + finrank ℚ ↥(A ⊓ subQ X.1.1) = finrank ℚ A := by
+  have rnQ : ∀ A : Submodule ℚ (E M.d0 M.d1), A ≤ subQ X.val.2 → [FiniteDimensional ℚ A] →
+      finrank ℚ ↥(A.map (ψ.restrictScalars ℚ)) + finrank ℚ ↥(A ⊓ subQ X.val.1) = finrank ℚ A := by
     intro A hA _
     have := finrank_map_add_inf_ker (ψ.restrictScalars ℚ) A
-    have he : A ⊓ LinearMap.ker (ψ.restrictScalars ℚ) = A ⊓ subQ X.1.1 := by
+    have he : A ⊓ LinearMap.ker (ψ.restrictScalars ℚ) = A ⊓ subQ X.val.1 := by
       ext x
       constructor
       · rintro ⟨hxA, hxk⟩
         refine ⟨hxA, ?_⟩
-        change x ∈ X.1.1.sub
+        change x ∈ X.val.1.sub
         rw [← hker]; exact ⟨hxk, hA hxA⟩
       · rintro ⟨hxA, hxS⟩
         refine ⟨hxA, ?_⟩
-        have : x ∈ LinearMap.ker ψ ⊓ X.1.2.sub := by rw [hker]; exact hxS
+        have : x ∈ LinearMap.ker ψ ⊓ X.val.2.sub := by rw [hker]; exact hxS
         exact this.1
     rw [he] at this; exact this
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- r
-    have := rnC X.1.2.sub le_rfl
+    have := rnC X.val.2.sub le_rfl
     rw [htop, finrank_top, finrank_E, inf_eq_right.mpr hST] at this
     unfold r; omega
   · -- d₁
-    have := finrank_map_add_inf_ker ψ1 X.1.2.S1
+    have := finrank_map_add_inf_ker ψ1 X.val.2.S1
     rw [htop1, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin,
       inf_comm, hker1] at this
     unfold d1f; omega
   · -- vd
-    have := rnC (M.V ⊓ X.1.2.sub) inf_le_right
-    have he : M.V ⊓ X.1.2.sub ⊓ X.1.1.sub = M.V ⊓ X.1.1.sub := by rw [inf_assoc,
+    have := rnC (M.V ⊓ X.val.2.sub) inf_le_right
+    have he : M.V ⊓ X.val.2.sub ⊓ X.val.1.sub = M.V ⊓ X.val.1.sub := by rw [inf_assoc,
       inf_eq_right.mpr hST]
     rw [he] at this
     unfold vd; omega
   · -- wd
-    have := rnC (M.W ⊓ X.1.2.sub) inf_le_right
-    have he : M.W ⊓ X.1.2.sub ⊓ X.1.1.sub = M.W ⊓ X.1.1.sub := by rw [inf_assoc,
+    have := rnC (M.W ⊓ X.val.2.sub) inf_le_right
+    have he : M.W ⊓ X.val.2.sub ⊓ X.val.1.sub = M.W ⊓ X.val.1.sub := by rw [inf_assoc,
       inf_eq_right.mpr hST]
     rw [he] at this
     unfold wd; omega
   · -- c
-    have := rnQ (M.Y ⊓ subQ X.1.2) inf_le_right
-    have he : M.Y ⊓ subQ X.1.2 ⊓ subQ X.1.1 = M.Y ⊓ subQ X.1.1 := by
+    have := rnQ (M.Y ⊓ subQ X.val.2) inf_le_right
+    have he : M.Y ⊓ subQ X.val.2 ⊓ subQ X.val.1 = M.Y ⊓ subQ X.val.1 := by
       rw [inf_assoc]; congr 1; exact inf_eq_right.mpr (fun x hx => hST hx)
     rw [he] at this
     unfold c; omega
   · -- e
     have hG : (G X).map (ψ.restrictScalars ℚ) =
-        (M.Y ⊓ subQ X.1.2).map (ψ.restrictScalars ℚ) ⊓ Omega k0 k1 := by
+        (M.Y ⊓ subQ X.val.2).map (ψ.restrictScalars ℚ) ⊓ Omega k0 k1 := by
       rw [← hΩ]
-      have hK : subQ X.1.2 ⊓ LinearMap.ker (ψ.restrictScalars ℚ) = subQ X.1.1 := by
+      have hK : subQ X.val.2 ⊓ LinearMap.ker (ψ.restrictScalars ℚ) = subQ X.val.1 := by
         ext x
         constructor
         · rintro ⟨hxT, hxk⟩
-          change x ∈ X.1.1.sub
+          change x ∈ X.val.1.sub
           rw [← hker]; exact ⟨hxk, hxT⟩
         · intro hxS
-          have : x ∈ LinearMap.ker ψ ⊓ X.1.2.sub := by rw [hker]; exact hxS
+          have : x ∈ LinearMap.ker ψ ⊓ X.val.2.sub := by rw [hker]; exact hxS
           exact ⟨this.2, this.1⟩
-      have := map_inf_sup_ker (ψ.restrictScalars ℚ) (M.Y ⊓ subQ X.1.2) (Omega M.d0 M.d1 ⊓ subQ
-        X.1.2)
-        (subQ X.1.2) inf_le_right inf_le_right
+      have := map_inf_sup_ker (ψ.restrictScalars ℚ) (M.Y ⊓ subQ X.val.2) (Omega M.d0 M.d1 ⊓ subQ
+        X.val.2)
+        (subQ X.val.2) inf_le_right inf_le_right
       rw [hK] at this
       exact this
     have := rnQ (G X) (fun x hx => (G_le X hx).2)
-    have he : G X ⊓ subQ X.1.1 = M.Y ⊓ subQ X.1.1 := by
+    have he : G X ⊓ subQ X.val.1 = M.Y ⊓ subQ X.val.1 := by
       apply le_antisymm
       · rintro x ⟨hxG, hxS⟩; exact ⟨(G_le X hxG).1, hxS⟩
       · intro x hx; exact ⟨Y_le_G X hx, hx.2⟩

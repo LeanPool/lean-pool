@@ -66,7 +66,7 @@ theorem merge_tracking_ae
     letI := worldMeasurableSpace π.U (Bool × ℤ)
     ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ᵐ y ∂(worldLaw P π.U (Bool × ℤ)), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c (mergeWorld I x y)) u -
-        (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c (mergeWorld I x y)).1.2 u •
+        (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c (mergeWorld I x y)).val.2 u •
           copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
   let := worldMeasurableSpace π.U (Bool × ℤ)
   have := isProbabilityMeasure_worldLaw P π.U (Bool × ℤ)
@@ -91,7 +91,8 @@ theorem markedGauge_agree_of_tracking {g : RoadGeometry f} {n : ℕ+} (π : Road
           (mergeWorld (gaugeWindow g n (longRoad g n) i) (completionWorld π L .primary x) y)) u -
           (1 / (n : ℝ)) • toPlane (longRoad g n).shift -
           (copyWalk π (longRoad g n)
-            (mergeWorld (gaugeWindow g n (longRoad g n) i) (completionWorld π L .primary x) y)).1.2
+            (mergeWorld (gaugeWindow g n (longRoad g n) i) (completionWorld π L .primary x)
+                y)).val.2
             u •
             copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000) :
     markedGauge π (longRoad g n) (completionWorld π L (.offer m c) x) i =
@@ -126,7 +127,7 @@ theorem markedGauge_agree_ae
       ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (longRoad g n)
           (mergeWorld (gaugeWindow g n (longRoad g n) i) x' y)) u -
           (1 / (n : ℝ)) • toPlane (longRoad g n).shift -
-          (copyWalk π (longRoad g n) (mergeWorld (gaugeWindow g n (longRoad g n) i) x' y)).1.2 u •
+          (copyWalk π (longRoad g n) (mergeWorld (gaugeWindow g n (longRoad g n) i) x' y)).val.2 u •
             copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000 := by
     rw [ae_all_iff]
     exact fun i => merge_tracking_ae F hPF p hp hMoment hAtom hμ g n π (longRoad g n)
@@ -141,10 +142,10 @@ theorem markedGauge_agree_ae
 theorem gaugeAt_eq {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) {Λ : Type} (c : RoadCopy Λ)
     (x : World π.U Λ) (u : ℝ) :
     gaugeAt π c x u =
-      markedGauge π c x ⌊(copyWalk π c x).1.2 u⌋ +
-        forwardExcess f.h n x.1 (copyWalk π c x) (copyCut π c x ⌊(copyWalk π c x).1.2 u⌋) u -
-        ((copyWalk π c x).1.2 u - ⌊(copyWalk π c x).1.2 u⌋) *
-          periodSlope π c x ⌊(copyWalk π c x).1.2 u⌋ := rfl
+      markedGauge π c x ⌊(copyWalk π c x).val.2 u⌋ +
+        forwardExcess f.h n x.1 (copyWalk π c x) (copyCut π c x ⌊(copyWalk π c x).val.2 u⌋) u -
+        ((copyWalk π c x).val.2 u - ⌊(copyWalk π c x).val.2 u⌋) *
+          periodSlope π c x ⌊(copyWalk π c x).val.2 u⌋ := rfl
 
 /-- The interpolated gauge of `G` at an occurrence within two nominal units of the end `e` agrees in
 the primary and
@@ -157,14 +158,14 @@ theorem gaugeAt_agree {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (L :
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) •
       walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u -
         (1 / (n : ℝ)) • toPlane (longRoad g n).shift -
-        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u •
+        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u •
           copyDirection g (longRoad g n))‖ ≤ (g.s : ℝ) / 1000)
     (hM : ∀ i : ℤ, e - 3 ≤ i → i ≤ e + 3 →
       markedGauge π (longRoad g n) (completionWorld π L (.offer m c) x) i =
         markedGauge π (longRoad g n) (completionWorld π L .primary x) i)
     (u : ℝ)
-    (hu1 : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u)
-    (hu2 : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2) :
+    (hu1 : (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u)
+    (hu2 : (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2) :
     gaugeAt π (longRoad g n) (completionWorld π L (.offer m c) x) (u + longShift π L (.offer m c) e
     x) =
       gaugeAt π (longRoad g n) (completionWorld π L .primary x) u := by
@@ -182,10 +183,10 @@ theorem gaugeAt_agree {g : RoadGeometry f} {n : ℕ+} (π : RoadPair P g n) (L :
   rw [hshift]
   set wP := copyWalk π (longRoad g n) (completionWorld π L .primary x) with hwP
   set wO := copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x) with hwO
-  set t := wP.1.2 u with ht
+  set t := wP.val.2 u with ht
   have hl : cutParameter wP ((e : ℝ) - 2) ≤ u := (cutParameter_le_iff _ _ _).mpr hu1
   have hr : u ≤ lastParameter wP ((e : ℝ) + 2) := (le_lastParameter_iff _ _ _).mpr hu2
-  have hclock : wO.1.2 (u + κ) = t := hκ.clock u ⟨hl, hr⟩
+  have hclock : wO.val.2 (u + κ) = t := hκ.clock u ⟨hl, hr⟩
   -- the level
   have hi1 : e - 2 ≤ ⌊t⌋ := Int.le_floor.mpr (by push_cast; exact hu1)
   have hi2 : ⌊t⌋ ≤ e + 2 := by

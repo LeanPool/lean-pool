@@ -69,10 +69,10 @@ theorem usable_iIndepFun_of_annuli (X : Setting 1) (z : Pt 1) (J : Finset ℕ)
       rw [annulus_eq_diff]
       exact measurableSet_closedBall.diff measurableSet_ball)
     (fun j => usable_annulus_frontier_null z _ _) ?_)
-    (fun j => (hN j j.2.1).comap_le)
+    (fun j => (hN j j.property.1).comap_le)
   intro i j hij
   have hne : (i : ℕ) ≠ j := fun h => hij (Subtype.ext h)
-  have hmod : (i : ℕ) % 4 = (j : ℕ) % 4 := i.2.2.trans j.2.2.symm
+  have hmod : (i : ℕ) % 4 = (j : ℕ) % 4 := i.property.2.trans j.property.2.symm
   have hgap : (i : ℕ) + 4 ≤ j ∨ (j : ℕ) + 4 ≤ i := by omega
   have hd : Disjoint (usableTestAnnulus z i) (usableTestAnnulus z j) :=
     hgap.elim (usable_testAnnulus_disjoint z) (fun h => (usable_testAnnulus_disjoint z h).symm)

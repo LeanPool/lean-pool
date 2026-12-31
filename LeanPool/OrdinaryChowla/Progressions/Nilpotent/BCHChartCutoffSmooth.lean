@@ -183,12 +183,12 @@ variable [TopologicalSpace L]
 /-- Coordinate homeomorphism from the BCH subgroup of `K` onto its underlying real subspace. -/
 def realLieSubgroupCoordHomeomorph (K : LieSubalgebra ℝ L) :
     realLieSubgroup (hnil := hnil) K ≃ₜ K.toSubmodule where
-  toFun g := ⟨g.1.coord, g.2⟩
-  invFun v := ⟨⟨v.1⟩, v.2⟩
+  toFun g := ⟨g.val.coord, g.property⟩
+  invFun v := ⟨⟨v.val⟩, v.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_coord.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_mk.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_coord.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_mk.comp continuous_subtypeVal).subtype_mk _
 
 variable [IsTopologicalAddGroup L] [ContinuousSMul ℝ L]
 

@@ -54,19 +54,19 @@ example (v : ℝ≥0) (W : ProbabilityMeasure 𝓦) :
 example (T : ℝ≥0) (x : ℝ) (w : 𝓦)
     (u : Set.Icc (0 : ℝ) (T : ℝ)) :
     brownianSegment T x w u =
-      x + w ⟨u.1, u.2.1⟩ := rfl
+      x + w ⟨u.val, u.property.1⟩ := rfl
 
 example {T a : ℝ≥0} (ha : a ≤ T) (X : 𝓒[T])
     (u : Set.Icc (0 : ℝ) (a : ℝ)) :
     prefixPath ha X u =
-      X ⟨u.1, u.2.1,
-        u.2.2.trans (show (a : ℝ) ≤ (T : ℝ) from ha)⟩ := rfl
+      X ⟨u.val, u.property.1,
+        u.property.2.trans (show (a : ℝ) ≤ (T : ℝ) from ha)⟩ := rfl
 
 example (s t : ℝ) (X : C(↥(Set.Icc s t), ℝ))
     (u : Set.Icc s t) :
     reverseIntervalPath s t X u =
-      X ⟨s + t - u.1, by
-        constructor <;> linarith [u.2.1, u.2.2]⟩ := rfl
+      X ⟨s + t - u.val, by
+        constructor <;> linarith [u.property.1, u.property.2]⟩ := rfl
 
 end PathLaws
 
@@ -131,21 +131,21 @@ theorem bridge_scaled_eval {ι : Type*} [Finite ι]
     (τ : ι → Set.Icc s t) :
     let X := fun (w : C(ℝ≥0, ℝ)) (i : ι) => brownianBridgePath h x y (c • w) (τ i)
     HasGaussianLaw X P ∧
-      (∀ i, (∫ w, X w i ∂P) = x + ((τ i).1 - s) / (t - s) * (y - x)) ∧
+      (∀ i, (∫ w, X w i ∂P) = x + ((τ i).val - s) / (t - s) * (y - x)) ∧
       ∀ i j, cov[fun w => X w i, fun w => X w j; P] =
-        c ^ 2 * (min ((τ i).1 - s) ((τ j).1 - s) -
-          ((τ i).1 - s) * ((τ j).1 - s) / (t - s)) := by
+        c ^ 2 * (min ((τ i).val - s) ((τ j).val - s) -
+          ((τ i).val - s) * ((τ j).val - s) / (t - s)) := by
   let : Fintype ι := Fintype.ofFinite ι
   dsimp only
   let Z := fun (w : C(ℝ≥0, ℝ)) (i : ι) => brownianBridgePath h 0 0 w (τ i)
-  let m := fun i => x + ((τ i).1 - s) / (t - s) * (y - x)
+  let m := fun i => x + ((τ i).val - s) / (t - s) * (y - x)
   have hZ := hasGaussianLaw_brownianBridgePath_eval h 0 0 P hW τ
   have hEq (w : C(ℝ≥0, ℝ)) (i : ι) :
       brownianBridgePath h x y (c • w) (τ i) = c * Z w i + m i := by
-    change c * w ⟨(τ i).1 - s, _⟩ - ((τ i).1 - s) / (t - s) *
-      (c * w ⟨t - s, _⟩) + x + ((τ i).1 - s) / (t - s) * (y - x) =
-      c * (w ⟨(τ i).1 - s, _⟩ - ((τ i).1 - s) / (t - s) * w ⟨t - s, _⟩ +
-        0 + ((τ i).1 - s) / (t - s) * (0 - 0)) + m i
+    change c * w ⟨(τ i).val - s, _⟩ - ((τ i).val - s) / (t - s) *
+      (c * w ⟨t - s, _⟩) + x + ((τ i).val - s) / (t - s) * (y - x) =
+      c * (w ⟨(τ i).val - s, _⟩ - ((τ i).val - s) / (t - s) * w ⟨t - s, _⟩ +
+        0 + ((τ i).val - s) / (t - s) * (0 - 0)) + m i
     dsimp [m]
     ring
   have hG : HasGaussianLaw (fun w i => c * Z w i + m i) P :=
@@ -249,8 +249,8 @@ theorem indepFun_standard_bridge_terminal
     (T : ℝ≥0) (hT : (0 : ℝ) < (T : ℝ)) :
     IndepFun (brownianBridgePath hT 0 0) (fun w : 𝓦 => w T) (W : Measure 𝓦) := by
   classical
-  let r (u : Set.Icc (0 : ℝ) (T : ℝ)) : ℝ≥0 := ⟨u.1, u.2.1⟩
-  let a (u : Set.Icc (0 : ℝ) (T : ℝ)) : ℝ := u.1 / T
+  let r (u : Set.Icc (0 : ℝ) (T : ℝ)) : ℝ≥0 := ⟨u.val, u.property.1⟩
+  let a (u : Set.Icc (0 : ℝ) (T : ℝ)) : ℝ := u.val / T
   let X (u : Set.Icc (0 : ℝ) (T : ℝ)) (w : 𝓦) := w (r u) - a u * w T
   let Y (_ : Unit) (w : 𝓦) := w T
   -- The residual and terminal evaluations are jointly Gaussian linear combinations.
@@ -276,8 +276,8 @@ theorem indepFun_standard_bridge_terminal
     change cov[fun w => w (r u) - a u * w T, fun w => w T; (W : Measure 𝓦)] = 0
     rw [covariance_fun_sub_left (hLp _) ((hLp _).const_mul _) (hLp _),
       covariance_const_mul_left, hW.covariance_fun_eval, hW.covariance_fun_eval,
-      min_eq_left (show r u ≤ T from u.2.2), min_self]
-    change u.1 - u.1 / (T : ℝ) * (T : ℝ) = 0
+      min_eq_left (show r u ≤ T from u.property.2), min_self]
+    change u.val - u.val / (T : ℝ) * (T : ℝ) = 0
     field_simp [ne_of_gt hT]
     ring
   have hInd := hG.indepFun_of_covariance_eq_zero
@@ -289,22 +289,22 @@ theorem indepFun_standard_bridge_terminal
     apply indepFun_path_of_eval
     convert hEval using 1
     funext w u
-    change w ⟨u.1 - 0, _⟩ - (u.1 - 0) / ((T : ℝ) - 0) * w ⟨(T : ℝ) - 0, _⟩ +
-      0 + (u.1 - 0) / ((T : ℝ) - 0) * (0 - 0) = X u w
+    change w ⟨u.val - 0, _⟩ - (u.val - 0) / ((T : ℝ) - 0) * w ⟨(T : ℝ) - 0, _⟩ +
+      0 + (u.val - 0) / ((T : ℝ) - 0) * (0 - 0) = X u w
     simp only [sub_zero, add_zero, mul_zero, X, a, r]
     rfl
   exact hPath
 
 /-- Restore the endpoint interpolant to a centered bridge, as in [BI-4.3]. -/
 noncomputable def assembleBridge (T : ℝ≥0) (x : ℝ) (p : ℝ × 𝓒[T]) : 𝓒[T] :=
-  ⟨fun u => p.2 u + x + u.1 / T * (p.1 - x), by fun_prop⟩
+  ⟨fun u => p.2 u + x + u.val / T * (p.1 - x), by fun_prop⟩
 
 /-- Bridge reassembly is jointly continuous, as used in [BI-4.3]. -/
 theorem continuous_assembleBridge (T : ℝ≥0) (x : ℝ) :
     Continuous (assembleBridge T x) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun p : (ℝ × 𝓒[T]) × Set.Icc (0 : ℝ) (T : ℝ) =>
-    p.1.2 p.2 + x + p.2.1 / T * (p.1.1 - x))
+    p.1.2 p.2 + x + p.2.val / T * (p.1.1 - x))
   fun_prop
 
 /-- Reassembly recovers the affine bridge with prescribed endpoints, as in [BI-4.3]. -/
@@ -324,8 +324,8 @@ theorem assembleBridge_terminal {T : ℝ≥0} (hT : (0 : ℝ) < (T : ℝ))
   ext u
   simp only [assembleBridge, brownianBridgePath, brownianSegment, ContinuousMap.coe_mk,
     sub_zero, add_zero, mul_zero]
-  change w ⟨u.1, u.2.1⟩ - u.1 / T * w T + x + u.1 / T * (x + w T - x) =
-    x + w ⟨u.1, u.2.1⟩
+  change w ⟨u.val, u.property.1⟩ - u.val / T * w T + x + u.val / T * (x + w T - x) =
+    x + w ⟨u.val, u.property.1⟩
   ring
 
 /-- The endpoint transition-density ratio is measurable on the interval path space,
@@ -385,9 +385,9 @@ theorem continuous_brownianBridgePath_joint_provider
   -- Joint evaluation is continuous, and currying gives continuity into path space.
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun q : ((ℝ × ℝ) × 𝓦) × Set.Icc s t =>
-    q.1.2 ⟨q.2.1 - s, sub_nonneg.mpr q.2.2.1⟩ -
-      (q.2.1 - s) / (t - s) * q.1.2 ⟨t - s, sub_nonneg.mpr h.le⟩ +
-      q.1.1.1 + (q.2.1 - s) / (t - s) * (q.1.1.2 - q.1.1.1))
+    q.1.2 ⟨q.2.val - s, sub_nonneg.mpr q.2.property.1⟩ -
+      (q.2.val - s) / (t - s) * q.1.2 ⟨t - s, sub_nonneg.mpr h.le⟩ +
+      q.1.1.1 + (q.2.val - s) / (t - s) * (q.1.1.2 - q.1.1.1))
   fun_prop
 
 private theorem indepFun_map_of_comp {T : ℝ≥0} {μ : Measure 𝓦} {f : 𝓦 → 𝓦}
@@ -420,12 +420,12 @@ theorem indepFun_brownianBridgePath_terminal_provider
     fun_prop) (show Measurable (fun z : ℝ => Real.sqrt (v : ℝ) * z) by fun_prop) using 1
   · funext w
     ext u
-    change Real.sqrt (v : ℝ) * w ⟨u.1 - 0, _⟩ -
-    (u.1 - 0) / ((T : ℝ) - 0) * (Real.sqrt (v : ℝ) * w ⟨(T : ℝ) - 0, _⟩) +
-      0 + (u.1 - 0) / ((T : ℝ) - 0) * (0 - 0) =
-    Real.sqrt (v : ℝ) * (w ⟨u.1 - 0, _⟩ -
-      (u.1 - 0) / ((T : ℝ) - 0) * w ⟨(T : ℝ) - 0, _⟩ +
-        0 + (u.1 - 0) / ((T : ℝ) - 0) * (0 - 0))
+    change Real.sqrt (v : ℝ) * w ⟨u.val - 0, _⟩ -
+    (u.val - 0) / ((T : ℝ) - 0) * (Real.sqrt (v : ℝ) * w ⟨(T : ℝ) - 0, _⟩) +
+      0 + (u.val - 0) / ((T : ℝ) - 0) * (0 - 0) =
+    Real.sqrt (v : ℝ) * (w ⟨u.val - 0, _⟩ -
+      (u.val - 0) / ((T : ℝ) - 0) * w ⟨(T : ℝ) - 0, _⟩ +
+        0 + (u.val - 0) / ((T : ℝ) - 0) * (0 - 0))
     ring
   · rfl
 
@@ -443,7 +443,7 @@ private theorem map_terminal_scaled
     exact Real.sq_sqrt v.coe_nonneg
   have h := gaussianReal_const_add
     (gaussianReal_const_mul (hW.hasLaw_eval T) (Real.sqrt (v : ℝ))) x
-  simpa only [hs, mul_zero, zero_add, Function.comp_def, ContinuousMap.smul_apply,
+  simpa only [hs, mul_zero, zero_add, Function.comp_def, smul_apply,
     smul_eq_mul] using h.map_eq
 
 /-- The independent endpoint and centered path reconstruct the Brownian segment law in [BI-4.3]. -/
@@ -496,7 +496,7 @@ theorem measurable_bridge_joint {T : ℝ≥0} (hT : (0 : ℝ) < (T : ℝ)) (x : 
 theorem measurable_segment (T : ℝ≥0) (x : ℝ) : Measurable (brownianSegment T x) := by
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
-  exact measurable_const.add (ContinuousMap.measurable_eval (⟨u.1, u.2.1⟩ : ℝ≥0))
+  exact measurable_const.add (ContinuousMap.measurable_eval (⟨u.val, u.property.1⟩ : ℝ≥0))
 
 /-- Brownian endpoint disintegration for nonnegative measurable
 path functionals, as used for the partition formula in [BI-4.3]. -/

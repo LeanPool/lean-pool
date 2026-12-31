@@ -85,8 +85,8 @@ double-cone algebra, with no new representation or localization axiom. -/
 theorem FreeFieldVacuum.timeZeroWeyl_mem_localAlgebra (V : FreeFieldVacuum m H)
     (hm : 0 < m) {R : ℝ} (hR : 0 < R) (x₀ : EuclideanSpace ℝ (Fin 3))
     (u : TimeZeroSource)
-    (hf : tsupport u.1.1 ⊆ Metric.ball x₀ R)
-    (hg : tsupport u.2.1 ⊆ Metric.ball x₀ R) :
+    (hf : tsupport u.1.val ⊆ Metric.ball x₀ R)
+    (hg : tsupport u.2.val ⊆ Metric.ball x₀ R) :
     V.timeZeroWeyl hm u ∈ localAlgebra V (doubleCone (0, x₀) R) := by
   obtain ⟨F, hs, heq⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR x₀ u hf hg
   rw [V.timeZeroWeyl_eq_weyl hm u F heq]

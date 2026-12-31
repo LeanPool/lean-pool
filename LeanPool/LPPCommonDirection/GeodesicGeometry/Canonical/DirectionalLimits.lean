@@ -35,7 +35,7 @@ open Filter MeasureTheory Set LPPDifferentiability LPPStatements LPP.Busemann
 open scoped ENNReal NNReal Topology
 namespace LPP.GeodesicGeometry
 private def repeatedSupportTilts (g : Quadrant → ℝ) : Set (SupportTilt g) :=
-  {h | ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+  {h | ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
     ξ ∈ supportFace g h ∧ η ∈ supportFace g h}
 private noncomputable def repeatedSupportGap (g : Quadrant → ℝ)
     (h : SupportTilt g) : Set ℝ := by
@@ -43,7 +43,7 @@ private noncomputable def repeatedSupportGap (g : Quadrant → ℝ)
   exact if hh : h ∈ repeatedSupportTilts g then
     let ξ := Classical.choose hh
     let η := Classical.choose (Classical.choose_spec hh)
-    Ioo (ξ.1.1 : ℝ) (η.1.1 : ℝ)
+    Ioo (ξ.val.1 : ℝ) (η.val.1 : ℝ)
   else ∅
 private def interiorDirectionAt (a : ℝ) (ha0 : 0 < a) (ha1 : a < 1) :
     InteriorDirection :=
@@ -53,7 +53,7 @@ private def interiorDirectionAt (a : ℝ) (ha0 : 0 < a) (ha1 : a < 1) :
 private theorem second_coord_le_of_first_coord_le
     (g : Quadrant → ℝ)
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
-    (h k : SupportTilt g) (hfirst : h.1.1 ≤ k.1.1) : k.1.2 ≤ h.1.2 := by
+    (h k : SupportTilt g) (hfirst : h.val.1 ≤ k.val.1) : k.val.2 ≤ h.val.2 := by
   rcases eq_or_lt_of_le hfirst with heq | hlt
   · have hhk : h = k := (supportTilt_coordinate_order g hhom h k).2 heq
     rw [hhk]
@@ -62,7 +62,7 @@ private theorem support_tilts_eq_of_two_contacts
     (g : Quadrant → ℝ)
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (h k : SupportTilt g) (ξ η : InteriorDirection)
-    (hξη : ξ.1.1 < η.1.1)
+    (hξη : ξ.val.1 < η.val.1)
     (hξ : ξ ∈ supportFace g h) (hη : η ∈ supportFace g h)
     (kξ : ξ ∈ supportFace g k) (kη : η ∈ supportFace g k) : h = k := by
   have hhk := support_first_coord_le_of_direction_lt g hhom ξ η h k hξη hξ kη
@@ -77,9 +77,9 @@ private theorem repeatedSupportTilts_countable
   let gap : SupportTilt g → Set ℝ := repeatedSupportGap g
   have hdisjoint : (repeatedSupportTilts g).PairwiseDisjoint gap := by
     intro h hh k hk hne
-    change ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+    change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
       ξ ∈ supportFace g h ∧ η ∈ supportFace g h at hh
-    change ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+    change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
       ξ ∈ supportFace g k ∧ η ∈ supportFace g k at hk
     let ξ₁ := Classical.choose hh
     let ξ₂ := Classical.choose (Classical.choose_spec hh)
@@ -90,17 +90,17 @@ private theorem repeatedSupportTilts_countable
     rcases hξprops with ⟨hξ₁ξ₂, hξ₁, hξ₂⟩
     rcases hηprops with ⟨hη₁η₂, hη₁, hη₂⟩
     have hmemH : h ∈ repeatedSupportTilts g := by
-      change ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+      change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
         ξ ∈ supportFace g h ∧ η ∈ supportFace g h
       exact hh
     have hmemK : k ∈ repeatedSupportTilts g := by
-      change ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+      change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
         ξ ∈ supportFace g k ∧ η ∈ supportFace g k
       exact hk
-    have hgapH : gap h = Ioo (ξ₁.1.1 : ℝ) (ξ₂.1.1 : ℝ) := by
+    have hgapH : gap h = Ioo (ξ₁.val.1 : ℝ) (ξ₂.val.1 : ℝ) := by
       dsimp [gap, repeatedSupportGap]
       rw [dite_eq_left hmemH]
-    have hgapK : gap k = Ioo (η₁.1.1 : ℝ) (η₂.1.1 : ℝ) := by
+    have hgapK : gap k = Ioo (η₁.val.1 : ℝ) (η₂.val.1 : ℝ) := by
       dsimp [gap, repeatedSupportGap]
       rw [dite_eq_left hmemK]
     change Disjoint (gap h) (gap k)
@@ -108,29 +108,29 @@ private theorem repeatedSupportTilts_countable
     intro r hrh hrk
     rw [hgapH] at hrh
     rw [hgapK] at hrk
-    have hrLower : (ξ₁.1.1 : ℝ) < r ∧ (η₁.1.1 : ℝ) < r := ⟨hrh.1, hrk.1⟩
-    have hrUpper : r < (ξ₂.1.1 : ℝ) ∧ r < (η₂.1.1 : ℝ) := ⟨hrh.2, hrk.2⟩
-    let u : ℝ := min (ξ₂.1.1 : ℝ) (η₂.1.1 : ℝ)
+    have hrLower : (ξ₁.val.1 : ℝ) < r ∧ (η₁.val.1 : ℝ) < r := ⟨hrh.1, hrk.1⟩
+    have hrUpper : r < (ξ₂.val.1 : ℝ) ∧ r < (η₂.val.1 : ℝ) := ⟨hrh.2, hrk.2⟩
+    let u : ℝ := min (ξ₂.val.1 : ℝ) (η₂.val.1 : ℝ)
     let q : ℝ := (r + u) / 2
     have hru : r < u := lt_min hrUpper.1 hrUpper.2
     have hrq : r < q := by dsimp [q]; linarith
     have hqu : q < u := by dsimp [q]; linarith
-    have hqxi1 : (ξ₁.1.1 : ℝ) < q := hrLower.1.trans hrq
-    have hqeta1 : (η₁.1.1 : ℝ) < q := hrLower.2.trans hrq
-    have hqxi2 : q < (ξ₂.1.1 : ℝ) := hqu.trans_le (min_le_left _ _)
-    have hqeta2 : q < (η₂.1.1 : ℝ) := hqu.trans_le (min_le_right _ _)
+    have hqxi1 : (ξ₁.val.1 : ℝ) < q := hrLower.1.trans hrq
+    have hqeta1 : (η₁.val.1 : ℝ) < q := hrLower.2.trans hrq
+    have hqxi2 : q < (ξ₂.val.1 : ℝ) := hqu.trans_le (min_le_left _ _)
+    have hqeta2 : q < (η₂.val.1 : ℝ) := hqu.trans_le (min_le_right _ _)
     have hrPos : 0 < r := by
-      have h0 : 0 ≤ (ξ₁.1.1 : ℝ) := NNReal.coe_nonneg _
+      have h0 : 0 ≤ (ξ₁.val.1 : ℝ) := NNReal.coe_nonneg _
       exact lt_of_le_of_lt h0 hrh.1
     have hrLtOne : r < 1 := by
-      have h1 : (ξ₂.1.1 : ℝ) < 1 := by
-        have hy : 0 < (ξ₂.1.2 : ℝ) := by exact_mod_cast ξ₂.2.2.1
-        linarith only [ξ₂.2.2.2, hy]
+      have h1 : (ξ₂.val.1 : ℝ) < 1 := by
+        have hy : 0 < (ξ₂.val.2 : ℝ) := by exact_mod_cast ξ₂.property.2.1
+        linarith only [ξ₂.property.2.2, hy]
       exact hrh.2.trans h1
     have hqPos : 0 < q := hrPos.trans hrq
     have hqLtOne : q < 1 := hqxi2.trans (by
-      have hy : 0 < (ξ₂.1.2 : ℝ) := by exact_mod_cast ξ₂.2.2.1
-      linarith only [ξ₂.2.2.2, hy])
+      have hy : 0 < (ξ₂.val.2 : ℝ) := by exact_mod_cast ξ₂.property.2.1
+      linarith only [ξ₂.property.2.2, hy])
     let ζr := interiorDirectionAt r hrPos hrLtOne
     let ζq := interiorDirectionAt q hqPos hqLtOne
     have hζrH : ζr ∈ supportFace g h :=
@@ -145,7 +145,7 @@ private theorem repeatedSupportTilts_countable
     have hζqK : ζq ∈ supportFace g k :=
       supportFace_mem_of_between g hShape.2.2.1 hShape.2.1 k η₁ η₂ ζq hη₁ hη₂
         (by exact_mod_cast hqeta1.le) (by exact_mod_cast hqeta2.le)
-    have hcoords : ζr.1.1 < ζq.1.1 := by
+    have hcoords : ζr.val.1 < ζq.val.1 := by
       change (⟨r, hrPos.le⟩ : ℝ≥0) < ⟨q, hqPos.le⟩
       exact_mod_cast hrq
     exact hne (support_tilts_eq_of_two_contacts g hShape.2.1 h k ζr ζq
@@ -158,18 +158,18 @@ private theorem repeatedSupportTilts_countable
         rw [dite_eq_left hh]
         exact isOpen_Ioo)
       (fun h hh => by
-        change ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+        change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
           ξ ∈ supportFace g h ∧ η ∈ supportFace g h at hh
         let ξ := Classical.choose hh
         let η := Classical.choose (Classical.choose_spec hh)
         have hprops := Classical.choose_spec (Classical.choose_spec hh)
         rcases hprops with ⟨hξη, hξ, hη⟩
-        have hξη' : (ξ.1.1 : ℝ) < (η.1.1 : ℝ) := by exact_mod_cast hξη
+        have hξη' : (ξ.val.1 : ℝ) < (η.val.1 : ℝ) := by exact_mod_cast hξη
         have hmem : h ∈ repeatedSupportTilts g := by
-          change ∃ ξ η : InteriorDirection, ξ.1.1 < η.1.1 ∧
+          change ∃ ξ η : InteriorDirection, ξ.val.1 < η.val.1 ∧
             ξ ∈ supportFace g h ∧ η ∈ supportFace g h
           exact hh
-        have hGap : gap h = Ioo (ξ.1.1 : ℝ) (η.1.1 : ℝ) := by
+        have hGap : gap h = Ioo (ξ.val.1 : ℝ) (η.val.1 : ℝ) := by
           dsimp [gap, repeatedSupportGap]
           rw [dite_eq_left hmem]
         rw [hGap]
@@ -178,33 +178,33 @@ private theorem repeatedSupportTilts_countable
 private def flatCoalescingTilts
     (μ : Measure ℝ) (g : Quadrant → ℝ) :
     Set (CoalescingTilt μ) := {h | ∃ k : SupportTilt g,
-      k ∈ repeatedSupportTilts g ∧ h.val = k.1}
+      k ∈ repeatedSupportTilts g ∧ h.val = k.val}
 private theorem flatCoalescingTilts_countable
     (μ : Measure ℝ) (g : Quadrant → ℝ)
     (hShape : LPPStatements.IsShapeFunction μ g) :
     (flatCoalescingTilts μ g).Countable := by
   classical
   let F : Set (SupportTilt g) := repeatedSupportTilts g ∩
-    {k | k.1 ∈ coalescingTilts μ}
+    {k | k.val ∈ coalescingTilts μ}
   let K := {k : SupportTilt g // k ∈ F}
   have hK : Countable K :=
     (repeatedSupportTilts_countable g hShape).mono
       (by intro k hk; exact hk.1) |>.to_subtype
-  let embed : K → CoalescingTilt μ := fun k => ⟨k.1.1, by
-    exact k.2.2⟩
+  let embed : K → CoalescingTilt μ := fun k => ⟨k.val.val, by
+    exact k.property.2⟩
   have hRange : (Set.range embed).Countable := Set.countable_range embed
   have hEq : flatCoalescingTilts μ g = Set.range embed := by
     ext h
     constructor
     · rintro ⟨k, hk, hval⟩
       refine ⟨⟨k, ⟨hk, ?_⟩⟩, ?_⟩
-      · change k.1 ∈ coalescingTilts μ
+      · change k.val ∈ coalescingTilts μ
         rw [← hval]
         exact h.property
       · apply Subtype.ext
         exact hval.symm
     · rintro ⟨k, rfl⟩
-      exact ⟨k.1, k.2.1, rfl⟩
+      exact ⟨k.val, k.property.1, rfl⟩
   rw [hEq]
   exact hRange
 private abbrev StrongOneSidedLimitsAt
@@ -226,7 +226,7 @@ private theorem directional_support_tilt_tendsto_from_left
     (μ : Measure ℝ)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (ξ : InteriorDirection) (ξs : ℕ → InteriorDirection)
-    (hside : ∀ n, (ξs n).1.1 < ξ.1.1)
+    (hside : ∀ n, (ξs n).val.1 < ξ.val.1)
     (hlim : Tendsto ξs atTop (𝓝 ξ)) (right : Bool) :
     Tendsto (fun n => oneSidedSupportTilt μ g hShape (ξs n) right) atTop
       -- Extreme-coordinate limits squeeze the inactive endpoint.
@@ -240,28 +240,28 @@ private theorem directional_support_tilt_tendsto_from_left
   cases right with
   | false => exact hLlim
   | true =>
-    have hLfirst : Tendsto (fun n => (hL (ξs n)).1.1) atTop
-        (𝓝 (hL ξ).1.1) :=
-      (continuous_fst.comp continuous_subtype_val).tendsto _ |>.comp hLlim
-    have hLsecond : Tendsto (fun n => (hL (ξs n)).1.2) atTop
-        (𝓝 (hL ξ).1.2) :=
-      (continuous_snd.comp continuous_subtype_val).tendsto _ |>.comp hLlim
-    have hlowFirst (n : ℕ) : (hL (ξs n)).1.1 ≤ (hR (ξs n)).1.1 :=
+    have hLfirst : Tendsto (fun n => (hL (ξs n)).val.1) atTop
+        (𝓝 (hL ξ).val.1) :=
+      (continuous_fst.comp continuous_subtypeVal).tendsto _ |>.comp hLlim
+    have hLsecond : Tendsto (fun n => (hL (ξs n)).val.2) atTop
+        (𝓝 (hL ξ).val.2) :=
+      (continuous_snd.comp continuous_subtypeVal).tendsto _ |>.comp hLlim
+    have hlowFirst (n : ℕ) : (hL (ξs n)).val.1 ≤ (hR (ξs n)).val.1 :=
       (hExtreme (ξs n)).2.2 (hR (ξs n)) (hExtreme (ξs n)).2.1 |>.1
-    have huppFirst (n : ℕ) : (hR (ξs n)).1.1 ≤ (hL ξ).1.1 :=
+    have huppFirst (n : ℕ) : (hR (ξs n)).val.1 ≤ (hL ξ).val.1 :=
       support_first_coord_le_of_direction_lt g hShape.2.1 (ξs n) ξ
         (hR (ξs n)) (hL ξ) (hside n) (hExtreme (ξs n)).2.1 (hExtreme ξ).1
-    have hRfirst : Tendsto (fun n => (hR (ξs n)).1.1) atTop
-        (𝓝 (hL ξ).1.1) :=
+    have hRfirst : Tendsto (fun n => (hR (ξs n)).val.1) atTop
+        (𝓝 (hL ξ).val.1) :=
       tendsto_of_tendsto_of_tendsto_of_le_of_le hLfirst tendsto_const_nhds
         hlowFirst huppFirst
-    have hlowSecond (n : ℕ) : (hL ξ).1.2 ≤ (hR (ξs n)).1.2 :=
+    have hlowSecond (n : ℕ) : (hL ξ).val.2 ≤ (hR (ξs n)).val.2 :=
       second_coord_le_of_first_coord_le g hShape.2.1 (hR (ξs n)) (hL ξ) (huppFirst n)
-    have huppSecond (n : ℕ) : (hR (ξs n)).1.2 ≤ (hL (ξs n)).1.2 :=
+    have huppSecond (n : ℕ) : (hR (ξs n)).val.2 ≤ (hL (ξs n)).val.2 :=
       second_coord_le_of_first_coord_le g hShape.2.1
         (hL (ξs n)) (hR (ξs n)) (hlowFirst n)
-    have hRsecond : Tendsto (fun n => (hR (ξs n)).1.2) atTop
-        (𝓝 (hL ξ).1.2) :=
+    have hRsecond : Tendsto (fun n => (hR (ξs n)).val.2) atTop
+        (𝓝 (hL ξ).val.2) :=
       tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hLsecond
         hlowSecond huppSecond
     apply tendsto_subtype_rng.mpr
@@ -270,7 +270,7 @@ private theorem directional_support_tilt_tendsto_from_right
     (μ : Measure ℝ)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (ξ : InteriorDirection) (ξs : ℕ → InteriorDirection)
-    (hside : ∀ n, ξ.1.1 < (ξs n).1.1)
+    (hside : ∀ n, ξ.val.1 < (ξs n).val.1)
     (hlim : Tendsto ξs atTop (𝓝 ξ)) (right : Bool) :
     Tendsto (fun n => oneSidedSupportTilt μ g hShape (ξs n) right) atTop
       (𝓝 (oneSidedSupportTilt μ g hShape ξ true)) := by
@@ -283,29 +283,29 @@ private theorem directional_support_tilt_tendsto_from_right
   cases right with
   | true => exact hRlim
   | false =>
-    have hRfirst : Tendsto (fun n => (hR (ξs n)).1.1) atTop
-        (𝓝 (hR ξ).1.1) :=
-      (continuous_fst.comp continuous_subtype_val).tendsto _ |>.comp hRlim
-    have hRsecond : Tendsto (fun n => (hR (ξs n)).1.2) atTop
-        (𝓝 (hR ξ).1.2) :=
-      (continuous_snd.comp continuous_subtype_val).tendsto _ |>.comp hRlim
-    have hlowFirst (n : ℕ) : (hR ξ).1.1 ≤ (hL (ξs n)).1.1 :=
+    have hRfirst : Tendsto (fun n => (hR (ξs n)).val.1) atTop
+        (𝓝 (hR ξ).val.1) :=
+      (continuous_fst.comp continuous_subtypeVal).tendsto _ |>.comp hRlim
+    have hRsecond : Tendsto (fun n => (hR (ξs n)).val.2) atTop
+        (𝓝 (hR ξ).val.2) :=
+      (continuous_snd.comp continuous_subtypeVal).tendsto _ |>.comp hRlim
+    have hlowFirst (n : ℕ) : (hR ξ).val.1 ≤ (hL (ξs n)).val.1 :=
       support_first_coord_le_of_direction_lt g hShape.2.1 ξ (ξs n)
         (hR ξ) (hL (ξs n)) (hside n) (hExtreme ξ).2.1 (hExtreme (ξs n)).1
-    have huppFirst (n : ℕ) : (hL (ξs n)).1.1 ≤ (hR (ξs n)).1.1 :=
+    have huppFirst (n : ℕ) : (hL (ξs n)).val.1 ≤ (hR (ξs n)).val.1 :=
       (hExtreme (ξs n)).2.2 (hR (ξs n)) (hExtreme (ξs n)).2.1 |>.1
-    have hLfirst : Tendsto (fun n => (hL (ξs n)).1.1) atTop
-        (𝓝 (hR ξ).1.1) :=
+    have hLfirst : Tendsto (fun n => (hL (ξs n)).val.1) atTop
+        (𝓝 (hR ξ).val.1) :=
       tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hRfirst
         hlowFirst huppFirst
-    have hlowSecond (n : ℕ) : (hR (ξs n)).1.2 ≤ (hL (ξs n)).1.2 :=
+    have hlowSecond (n : ℕ) : (hR (ξs n)).val.2 ≤ (hL (ξs n)).val.2 :=
       second_coord_le_of_first_coord_le g hShape.2.1
         (hL (ξs n)) (hR (ξs n)) (huppFirst n)
-    have huppSecond (n : ℕ) : (hL (ξs n)).1.2 ≤ (hR ξ).1.2 :=
+    have huppSecond (n : ℕ) : (hL (ξs n)).val.2 ≤ (hR ξ).val.2 :=
       second_coord_le_of_first_coord_le g hShape.2.1
         (hR ξ) (hL (ξs n)) (hlowFirst n)
-    have hLsecond : Tendsto (fun n => (hL (ξs n)).1.2) atTop
-        (𝓝 (hR ξ).1.2) :=
+    have hLsecond : Tendsto (fun n => (hL (ξs n)).val.2) atTop
+        (𝓝 (hR ξ).val.2) :=
       tendsto_of_tendsto_of_tendsto_of_le_of_le hRsecond tendsto_const_nhds
         hlowSecond huppSecond
     apply tendsto_subtype_rng.mpr
@@ -317,9 +317,9 @@ private theorem strongField_tendsto_of_weak_side
     (hLimits : StrongOneSidedLimitsAt μ Bm Bp ω)
     (hFlatAgreement : FlatBranchAgreementAt μ g Bm Bp ω)
     (target : CoalescingTilt μ) (targetSupport : SupportTilt g)
-    (hTargetValue : target.val = targetSupport.1)
+    (hTargetValue : target.val = targetSupport.val)
     (hs : ℕ → CoalescingTilt μ) (sourceSupport : ℕ → SupportTilt g)
-    (hSourceValue : ∀ n, (hs n).val = (sourceSupport n).1)
+    (hSourceValue : ∀ n, (hs n).val = (sourceSupport n).val)
     (side : Bool)
     (hweak : ∀ n, if side then target.val.1 ≤ (hs n).val.1
       else (hs n).val.1 ≤ target.val.1)
@@ -356,7 +356,7 @@ private theorem strongField_tendsto_of_weak_side
           simpa [hside] using lt_of_le_of_ne hle hfirstne
     have hpatchedLim : Tendsto patched atTop (𝓝 target) := htl.if' hlim
     have htargetFlat (n : ℕ) (heq : hs n = target) : target ∈ flatCoalescingTilts μ g := by
-      change ∃ k : SupportTilt g, k ∈ repeatedSupportTilts g ∧ target.val = k.1
+      change ∃ k : SupportTilt g, k ∈ repeatedSupportTilts g ∧ target.val = k.val
       exact ⟨targetSupport, hFlatOnEquality n heq, hTargetValue⟩
     have hpatchedField : Tendsto
         (fun n => if sourceRight then Bp (patched n) x y ω else Bm (patched n) x y ω)
@@ -407,7 +407,7 @@ private theorem strongField_tendsto_of_weak_side
     have hflat := hFlatOnEquality n₀ hn₀
     have htargetFlat : target ∈ flatCoalescingTilts μ g := by
       change ∃ k : SupportTilt g,
-        k ∈ repeatedSupportTilts g ∧ target.val = k.1
+        k ∈ repeatedSupportTilts g ∧ target.val = k.val
       exact ⟨targetSupport, hflat, hTargetValue⟩
     have hagree := hFlatAgreement target htargetFlat x y
     have hsame : ∀ᶠ n in atTop,
@@ -424,10 +424,10 @@ private theorem directional_field_tendsto_on_sequence
     (hLimits : StrongOneSidedLimitsAt μ Bm Bp ω)
     (hFlatAgreement : FlatBranchAgreementAt μ g Bm Bp ω)
     (ι : InteriorDirection → Bool → CoalescingTilt μ)
-    (hι : ∀ ξ b, (ι ξ b).val = (oneSidedSupportTilt μ g hShape ξ b).1)
+    (hι : ∀ ξ b, (ι ξ b).val = (oneSidedSupportTilt μ g hShape ξ b).val)
     (side : Bool)
     (ξ : InteriorDirection) (ξs : ℕ → InteriorDirection)
-    (hSide : ∀ n, if side then ξ.1.1 < (ξs n).1.1 else (ξs n).1.1 < ξ.1.1)
+    (hSide : ∀ n, if side then ξ.val.1 < (ξs n).val.1 else (ξs n).val.1 < ξ.val.1)
     (hξlim : Tendsto ξs atTop (𝓝 ξ))
     (x y : Lattice) (sourceRight : Bool) :
     Tendsto (fun n => if sourceRight then Bp (ι (ξs n) sourceRight) x y ω
@@ -437,8 +437,8 @@ private theorem directional_field_tendsto_on_sequence
   let targetSupport : SupportTilt g := oneSidedSupportTilt μ g hShape ξ side
   let hs : ℕ → CoalescingTilt μ := fun n => ι (ξs n) sourceRight
   let ss : ℕ → SupportTilt g := fun n => oneSidedSupportTilt μ g hShape (ξs n) sourceRight
-  have hTargetValue : target.val = targetSupport.1 := hι ξ side
-  have hSourceValue (n : ℕ) : (hs n).val = (ss n).1 := hι (ξs n) sourceRight
+  have hTargetValue : target.val = targetSupport.val := hι ξ side
+  have hSourceValue (n : ℕ) : (hs n).val = (ss n).val := hι (ξs n) sourceRight
   -- Use the left or right support squeeze.
   have hSupportLimit : Tendsto ss atTop (𝓝 targetSupport) := by
     cases side with
@@ -450,11 +450,11 @@ private theorem directional_field_tendsto_on_sequence
         μ g hShape ξ ξs (fun n => by simpa using hSide n) hξlim sourceRight
   have hIndexLimit : Tendsto hs atTop (𝓝 target) := by
     apply tendsto_subtype_rng.mpr
-    convert (continuous_subtype_val.tendsto targetSupport).comp hSupportLimit using 1
+    convert (continuous_subtypeVal.tendsto targetSupport).comp hSupportLimit using 1
     · funext n
       exact hSourceValue n
     · exact congrArg 𝓝 hTargetValue
-  have hssSupports (n : ℕ) : SupportsAt g (ξs n) (ss n).1 := by
+  have hssSupports (n : ℕ) : SupportsAt g (ξs n) (ss n).val := by
     cases sourceRight with
     | false => simpa [ss] using (oneSidedSupportTilt_supports_and_extreme μ g hShape (ξs n)).1
     | true => simpa [ss] using (oneSidedSupportTilt_supports_and_extreme μ g hShape (ξs n)).2.1
@@ -473,7 +473,7 @@ private theorem directional_field_tendsto_on_sequence
         (oneSidedSupportTilt_supports_and_extreme μ g hShape ξ |>.2.1) (hssSupports n)
   have hFlatOnEquality (n : ℕ) (heq : hs n = target) :
       targetSupport ∈ repeatedSupportTilts g := by
-    have hraw : (ss n).1 = targetSupport.1 := by
+    have hraw : (ss n).val = targetSupport.val := by
       have hval := congrArg Subtype.val heq
       rw [hSourceValue n, hTargetValue] at hval
       exact hval
@@ -481,15 +481,15 @@ private theorem directional_field_tendsto_on_sequence
       apply Subtype.ext
       exact hraw
     have hsourceContact : ξs n ∈ supportFace g targetSupport := by
-      change SupportsAt g (ξs n) targetSupport.1
+      change SupportsAt g (ξs n) targetSupport.val
       rw [← hTiltEq]
       exact hssSupports n
     have htargetContact : ξ ∈ supportFace g targetSupport := by
-      change SupportsAt g ξ targetSupport.1
+      change SupportsAt g ξ targetSupport.val
       cases side with
       | false => exact (oneSidedSupportTilt_supports_and_extreme μ g hShape ξ).1
       | true => exact (oneSidedSupportTilt_supports_and_extreme μ g hShape ξ).2.1
-    change ∃ q r : InteriorDirection, q.1.1 < r.1.1 ∧
+    change ∃ q r : InteriorDirection, q.val.1 < r.val.1 ∧
       q ∈ supportFace g targetSupport ∧ r ∈ supportFace g targetSupport
     cases side with
     | false => exact ⟨ξs n, ξ, by exact_mod_cast hSide n, hsourceContact, htargetContact⟩
@@ -505,10 +505,10 @@ private theorem directional_field_left_tendsto
     (hLimits : StrongOneSidedLimitsAt μ Bm Bp ω)
     (hFlatAgreement : FlatBranchAgreementAt μ g Bm Bp ω)
     (ι : InteriorDirection → Bool → CoalescingTilt μ)
-    (hι : ∀ ξ b, (ι ξ b).val = (oneSidedSupportTilt μ g hShape ξ b).1)
+    (hι : ∀ ξ b, (ι ξ b).val = (oneSidedSupportTilt μ g hShape ξ b).val)
     (ξ : InteriorDirection) (right : Bool) (x y : Lattice) :
     Tendsto (fun ζ => if right then Bp (ι ζ right) x y ω else Bm (ι ζ right) x y ω)
-      (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1})
+      (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1})
       (𝓝 (Bm (ι ξ false) x y ω)) := by
   apply tendsto_iff_seq_tendsto.2
   intro ξs hξs
@@ -518,7 +518,7 @@ private theorem directional_field_left_tendsto
     tendsto_nhds_of_tendsto_nhdsWithin hξs
   have hTail : Tendsto (fun n => ξs (n + N)) atTop (𝓝 ξ) :=
     (tendsto_add_atTop_iff_nat N).2 hξlim
-  have hSide (n : ℕ) : (ξs (n + N)).1.1 < ξ.1.1 := hN _ (by omega)
+  have hSide (n : ℕ) : (ξs (n + N)).val.1 < ξ.val.1 := hN _ (by omega)
   have hSeq := directional_field_tendsto_on_sequence μ g hShape Bm Bp ω hLimits
     hFlatAgreement ι hι false ξ (fun n => ξs (n + N)) hSide hTail x y right
   exact (tendsto_add_atTop_iff_nat N).1 hSeq
@@ -529,10 +529,10 @@ private theorem directional_field_right_tendsto
     (hLimits : StrongOneSidedLimitsAt μ Bm Bp ω)
     (hFlatAgreement : FlatBranchAgreementAt μ g Bm Bp ω)
     (ι : InteriorDirection → Bool → CoalescingTilt μ)
-    (hι : ∀ ξ b, (ι ξ b).val = (oneSidedSupportTilt μ g hShape ξ b).1)
+    (hι : ∀ ξ b, (ι ξ b).val = (oneSidedSupportTilt μ g hShape ξ b).val)
     (ξ : InteriorDirection) (right : Bool) (x y : Lattice) :
     Tendsto (fun ζ => if right then Bp (ι ζ right) x y ω else Bm (ι ζ right) x y ω)
-      (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1})
+      (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1})
       (𝓝 (Bp (ι ξ true) x y ω)) := by
   apply tendsto_iff_seq_tendsto.2
   intro ξs hξs
@@ -542,7 +542,7 @@ private theorem directional_field_right_tendsto
     tendsto_nhds_of_tendsto_nhdsWithin hξs
   have hTail : Tendsto (fun n => ξs (n + N)) atTop (𝓝 ξ) :=
     (tendsto_add_atTop_iff_nat N).2 hξlim
-  have hSide (n : ℕ) : ξ.1.1 < (ξs (n + N)).1.1 := hN _ (by omega)
+  have hSide (n : ℕ) : ξ.val.1 < (ξs (n + N)).val.1 := hN _ (by omega)
   have hSeq := directional_field_tendsto_on_sequence μ g hShape Bm Bp ω hLimits
     hFlatAgreement ι hι true ξ (fun n => ξs (n + N)) hSide hTail x y right
   exact (tendsto_add_atTop_iff_nat N).1 hSeq
@@ -559,36 +559,36 @@ theorem exists_canonical_directional_limits_event
     (hOneSidedLimits : OneSidedLimits μ Bm Bp) :
     ∃ ι : InteriorDirection → Bool → CoalescingTilt μ,
       (∀ ξ right, (ι ξ right).val =
-        (oneSidedSupportTilt μ g hShape ξ right).1) ∧
+        (oneSidedSupportTilt μ g hShape ξ right).val) ∧
       ∃ C : Set Environment, MeasurableSet C ∧ environmentLaw μ C = 1 ∧
         (∀ ω ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
           Tendsto (fun ζ => directionalBusemannField Bm Bp ι ζ right x y ω)
-            (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1})
+            (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1})
             (𝓝 (directionalBusemannField Bm Bp ι ξ false x y ω))) ∧
         (∀ ω ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
           Tendsto (fun ζ => directionalBusemannField Bm Bp ι ζ right x y ω)
-            (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1})
+            (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1})
             (𝓝 (directionalBusemannField Bm Bp ι ξ true x y ω))) := by
   classical
   -- The directional index equals the negative one-sided shape gradient.
   let ι : InteriorDirection → Bool → CoalescingTilt μ :=
     directionalTiltIndex μ hμ hmoment g hShape
   have hι (ξ : InteriorDirection) (right : Bool) :
-      (ι ξ right).val = (oneSidedSupportTilt μ g hShape ξ right).1 := rfl
+      (ι ξ right).val = (oneSidedSupportTilt μ g hShape ξ right).val := rfl
   -- Intersect the one-sided limit event with branch agreement at the countably many flat tilts.
   let K : Set (CoalescingTilt μ) := flatCoalescingTilts μ g
   have hKcount : K.Countable := flatCoalescingTilts_countable μ g hShape
   have hFlatAE : ∀ᵐ ω ∂environmentLaw μ,
       ∀ h : {q : CoalescingTilt μ // q ∈ K}, ∀ x y : Lattice,
-        Bm h.1 x y ω = Bp h.1 x y ω := by
+        Bm h.val x y ω = Bp h.val x y ω := by
     have : Countable {q : CoalescingTilt μ // q ∈ K} := hKcount.to_subtype
     apply ae_all_iff.mpr
     intro h
-    exact hBranchAgreement h.1
+    exact hBranchAgreement h.val
   have hCommon : ∀ᵐ ω ∂environmentLaw μ,
       StrongOneSidedLimitsAt μ Bm Bp ω ∧
       (∀ h : {q : CoalescingTilt μ // q ∈ K}, ∀ x y : Lattice,
-        Bm h.1 x y ω = Bp h.1 x y ω) := by
+        Bm h.val x y ω = Bp h.val x y ω) := by
     exact hOneSidedLimits.and hFlatAE
   obtain ⟨C, hCae, hCmeas, hCprop⟩ := hCommon.exists_measurable_mem
   refine ⟨ι, hι, C, hCmeas, (mem_ae_iff_prob_eq_one hCmeas).mp hCae, ?_, ?_⟩

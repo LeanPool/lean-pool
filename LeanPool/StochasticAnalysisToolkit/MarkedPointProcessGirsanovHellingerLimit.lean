@@ -584,7 +584,7 @@ theorem girsanovBoxDensity_girsanovCoreFactor_sq [SFinite ν] (hνB : ν B ≠ �
     girsanovBoxDensity_eq_ofReal_exp (f := fun y => girsanovCoreFactor φ y * girsanovCoreFactor φ y)
       hνB (h1m.mul h1m) (by norm_num : (0 : ℝ) < 1 / 16) hsq hξω,
     ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← ENNReal.ofReal_mul (Real.exp_pos _).le,
-    ← Real.exp_add, ← Real.exp_nat_mul]
+    ← Real.exp_add, ← Real.exp_natCast_mul]
   congr 2
   set fω : ℝ≥0 × E → ℝ≥0∞ := fun x => φ ((x.1, ω), x.2) with hfω
   have hfωm : Measurable fω := hφ.comp (by fun_prop)
@@ -968,7 +968,8 @@ theorem memLp_girsanovCoreLog [IsProbabilityMeasure P] [SFinite ν] (hψ₀m : M
     rw [← lintegral_eNorm_sq_eq_eLpNorm_sq hHm.aestronglyMeasurable]
     exact ne_top_of_le_ne_top (ENNReal.mul_ne_top (by norm_num) hK)
       (lintegral_eNorm_girsanovCoreLog_sq_le hψ₀m hψ₀ hφ hφK)
-  exact lt_top_iff_ne_top.2 fun htop => h2 (by rw [htop]; exact ENNReal.top_pow two_ne_zero)
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_top_iff_ne_top.2 fun htop =>
+    h2 (by rw [htop]; exact ENNReal.top_pow two_ne_zero))
 
 /-- **The compensator correction is finite**: `∫_{[0, T] × E} (φ₁ - 1 - log φ₁) dλ ≤ 28 K`
 almost surely under the Hellinger bound, since `φ₁ - 1 - log φ₁ ≤ 28 (√φ - 1)²` on the core. -/
@@ -1102,7 +1103,8 @@ theorem HasRandomMeasureIntensity.tendsto_compensatedIntegral_girsanovCoreLog
 /-- A random variable in `[0, ∞]` with finite mean has its real part in `L¹`. -/
 private theorem memLp_one_toReal {F : Ω → ℝ≥0∞} (hF : AEMeasurable F P)
     (hFi : ∫⁻ ω, F ω ∂P ≠ ∞) : MemLp (fun ω => (F ω).toReal) 1 P := by
-  rw [MemLp, eLpNorm_one_eq_lintegral_eNorm hF.ennreal_toReal.aestronglyMeasurable]
+  rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero,
+    eLpNorm_one_eq_lintegral_eNorm hF.ennreal_toReal.aestronglyMeasurable]
   refine lt_of_le_of_lt (lintegral_mono fun ω => ?_) (lt_top_iff_ne_top.2 hFi)
   rw [Real.eNorm_eq_ofReal_abs, abs_of_nonneg ENNReal.toReal_nonneg]
   exact ENNReal.ofReal_toReal_le

@@ -249,7 +249,7 @@ theorem sum_absDoubleAngleTangent_le_add_error
     exact hn.2
   set e := S₁.orderIsoOfFin (rfl : S₁.card = m) with hedef
   set idx : Fin m → Fin F.count :=
-    fun j => ⟨(e j : ℕ), hmem₁ _ (e j).2⟩ with hidxdef
+    fun j => ⟨(e j : ℕ), hmem₁ _ (e j).property⟩ with hidxdef
   have hidxinj : Function.Injective idx := by
     intro i j hij
     apply e.injective
@@ -292,7 +292,7 @@ theorem sum_absDoubleAngleTangent_le_add_error
     exact hres
   have hpart₁ := sum_absDoubleAngleTangent_le_of_approximatePairs
     hA hH hAU hHU hHUperp hTmem hUb hUa hinv hab hu hv
-    (fun j => (F.right (idx j)).2) (fun j => (F.left (idx j)).2)
+    (fun j => (F.right (idx j)).property) (fun j => (F.left (idx j)).property)
     (fun j => approximationSingularValue_nonneg _ _) hε1 hTuu hTvv hsmall
   have hreindex : ∑ j : Fin m, absDoubleAngleTangent (tt j) =
       ∑ n ∈ S₁, absDoubleAngleTangent (approximationSingularValue n T) := by

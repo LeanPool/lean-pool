@@ -277,7 +277,7 @@ theorem PseudoExpectation.exists_pseudoDistribution {σ : Type*} [Finite σ] {�
       rw [coeff_sum, Finset.sum_eq_single m₀] at hcoeff
       · simpa [coeff_C_mul, coeff_monomial] using hcoeff
       · intro m _ hm
-        rw [coeff_C_mul, coeff_monomial, ite_eq_right (fun h ↦ hm (Subtype.ext h)), mul_zero]
+        rw [coeff_C_mul, coeff_monomial, ite_eq_right (fun h ↦ hm (Subtype.ext h.symm)), mul_zero]
       · simp
     exact hφt (by rw [hφ]; simp [ha])
   obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.1 hspan

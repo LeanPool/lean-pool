@@ -53,20 +53,20 @@ theorem strong_l2_on_compact_rectangle_of_cutoff_weak_slices
       HasCompactSupport (χ j) ∧ tsupport (χ j) ⊆ U ∧
       (∀ x, χ j x ∈ Icc (0 : ℝ) 1) ∧ ∀ x ∈ K j, χ j x = 1)
     (hmem : ∀ n j (t : I), MemLp
-      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.1)))
+      (fun x => χ j x • WithLp.toLp 2 (u n (x,t.val)))
       2 (volume : Measure Vec3))
     (σ : ℕ → ℕ) (V : ℕ → I → Lp L2Vec3 2 (volume : Measure Vec3))
     (hweak : ∀ j t x, Tendsto
       (fun k => inner ℝ ((hmem (σ k) j t).toLp
-        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x) atTop
+        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x) atTop
       (nhds (inner ℝ (V j t) x)))
     (hVcont : ∀ j x, Continuous (fun t => inner ℝ (V j t) x))
     (huniform : ∀ j (p : RationalCompactTimeWindow I) x ε, 0 < ε →
       ∀ᶠ k in atTop, ∀ t : RationalTimeSlice p,
         dist (inner ℝ ((hmem (σ k) j
-          ⟨t.1, p.property.2 t.property⟩).toLp
-          (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x)
-          (inner ℝ (V j ⟨t.1, p.property.2 t.property⟩) x) < ε)
+          ⟨t.val, p.property.2 t.property⟩).toLp
+          (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x)
+          (inner ℝ (V j ⟨t.val, p.property.2 t.property⟩) x) < ε)
     {C : Set Vec3} {J : Set ℝ}
     (hC : IsCompact C) (hCU : C ⊆ U)
     (hJ : IsCompact J) (hJI : J ⊆ I) :
@@ -105,7 +105,7 @@ theorem strong_l2_on_compact_rectangle_of_cutoff_weak_slices
           (inner ℝ (V j ⟨t, hJI ht⟩) x) < ε := by
     apply eventually_uniform_on_compact_of_rational_windows hI hJ hJI
       (fun k t => inner ℝ ((hmem (σ k) j t).toLp
-        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.1)))) x)
+        (fun y => χ j y • WithLp.toLp 2 (u (σ k) (y,t.val)))) x)
       (fun t => inner ℝ (V j t) x)
     · intro p ε hε
       simpa only using huniform j p x ε hε

@@ -390,15 +390,8 @@ theorem theta_classical_differentiated_energy_integrated
         vecDot (AVenhance.streamVel φ t x)
           (AVenhance.spaceGrad (u t) x))
   have huJoint : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry u)
-      (Set.Ici (0 : ℝ) ×ˢ Set.univ) := by
-    have h := theta_classical_word_joint_contDiffOn_nonneg hsol.1 w
-    change ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : ℝ × Vec 2 => classicalWordDerivative w (θ p.1) p.2)
-      (Set.Ici (0 : ℝ) ×ˢ Set.univ)
-    exact h
-  have huJointDomain : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry u)
-      ThetaIntegratedEnergy.thetaTraceDomain := by simpa [ThetaIntegratedEnergy.thetaTraceDomain]
-          using huJoint
+      (Set.Ici (0 : ℝ) ×ˢ Set.univ) :=
+    theta_classical_word_joint_contDiffOn_nonneg hsol.1 w
   have hEnergyCont : ContinuousOn Energy (Set.Icc (0 : ℝ) T) := by
     simpa [Energy] using theta_energy_continuousOn huJoint hT
   have hDissipationCont : ContinuousOn Dissipation (Set.Ici (0 : ℝ)) := by
@@ -407,41 +400,22 @@ theorem theta_classical_differentiated_energy_integrated
       theta_time_parametric_integral_continuousOn hjoint
   have hPairingCont : ContinuousOn Pairing (Set.Ici (0 : ℝ)) := by
     have hφJoint : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry φ)
-        ThetaIntegratedEnergy.thetaTraceDomain := by
-      exact hφ.1.contDiffOn
+        ThetaIntegratedEnergy.thetaTraceDomain :=
+      hφ.1.contDiffOn
     have hθJoint : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry θ)
-        ThetaIntegratedEnergy.thetaTraceDomain := by
-      change ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × Vec 2 => θ p.1 p.2)
-          ThetaIntegratedEnergy.thetaTraceDomain
-      exact hsol.1
+        ThetaIntegratedEnergy.thetaTraceDomain := hsol.1
     have hjoint := ThetaIntegratedEnergy.thetaJointEnergyFluxPairing_continuousOn hφJoint hθJoint w
     simpa [Pairing, u, ThetaIntegratedEnergy.thetaTraceDomain] using
       theta_time_parametric_integral_continuousOn hjoint
   let Derivative : ℝ → ℝ := fun t => -2 * κ * Dissipation t - 2 * Pairing t
-  have hDerivativeCont : ContinuousOn Derivative (Set.Icc (0 : ℝ) T) := by
-    have hD : ContinuousOn Dissipation (Set.Icc (0 : ℝ) T) := hDissipationCont.mono (by
-      intro t ht
-      exact ht.1)
-    have hP : ContinuousOn Pairing (Set.Icc (0 : ℝ) T) := hPairingCont.mono (by
-      intro t ht
-      exact ht.1)
-    convert (hD.const_mul (-2 * κ)).sub (hP.const_mul 2) using 1
-  have hDissipationInt : IntervalIntegrable Dissipation volume 0 T := by
-    have hcont : ContinuousOn Dissipation (Set.uIcc 0 T) := by
-      simpa [Set.uIcc_of_le hT] using hDissipationCont.mono (by
-        intro t ht
-        exact ht.1)
-    exact hcont.intervalIntegrable
-  have hPairingInt : IntervalIntegrable Pairing volume 0 T := by
-    have hcont : ContinuousOn Pairing (Set.uIcc 0 T) := by
-      simpa [Set.uIcc_of_le hT] using hPairingCont.mono (by
-        intro t ht
-        exact ht.1)
-    exact hcont.intervalIntegrable
-  have hDerivativeInt : IntervalIntegrable Derivative volume 0 T := by
-    have hcont : ContinuousOn Derivative (Set.uIcc 0 T) := by
-      simpa [Set.uIcc_of_le hT] using hDerivativeCont
-    exact hcont.intervalIntegrable
+  have hIcc : Set.Icc (0 : ℝ) T ⊆ Set.Ici 0 := fun _ ht => ht.1
+  have huIcc : Set.uIcc (0 : ℝ) T ⊆ Set.Ici 0 := Set.uIcc_of_le hT ▸ hIcc
+  have hD : ContinuousOn Dissipation (Set.uIcc 0 T) := hDissipationCont.mono huIcc
+  have hP : ContinuousOn Pairing (Set.uIcc 0 T) := hPairingCont.mono huIcc
+  have hDissipationInt := hD.intervalIntegrable (μ := volume)
+  have hPairingInt := hP.intervalIntegrable (μ := volume)
+  have hDerivativeInt : IntervalIntegrable Derivative volume 0 T :=
+    ((hD.const_mul (-2 * κ)).sub (hP.const_mul 2)).intervalIntegrable
   have hderiv (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) :
       HasDerivAt Energy (Derivative t) t := by
     have htpos : 0 < t := ht.1

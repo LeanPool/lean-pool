@@ -123,8 +123,8 @@ theorem exists_harmonic_normalized_affine_candidate_error_decay_at_integer_rate
   have hoscReal := ENNReal.toReal_mono hoscRhsTop hosc
   have hRmeas : MeasureTheory.AEStronglyMeasurable
       (fun x => HilbertVec.ofVec (vP.grad x - g)) (normalizedCubeMeasure R) :=
-    (MeasureTheory.memLp_iff.2
-      (lt_of_le_of_lt hosc (lt_top_iff_ne_top.2 hoscRhsTop))).aestronglyMeasurable
+    MeasureTheory.aestronglyMeasurable_of_eLpNorm_lt_top
+      (lt_of_le_of_lt hosc (lt_top_iff_ne_top.2 hoscRhsTop))
   have hoscCube :
       cubeLpNorm R (2 : ℝ≥0∞)
           (fun x => euclideanNorm (vP.grad x - g)) ≤

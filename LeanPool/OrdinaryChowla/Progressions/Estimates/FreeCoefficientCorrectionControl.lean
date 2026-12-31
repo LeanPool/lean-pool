@@ -120,7 +120,7 @@ theorem exists_native_freeCoefficient_corrections
     calc
       _ ≤ ∏ _d : Fin s, Real.exp L :=
         Finset.prod_le_prod₀ (fun d _ => Nat.cast_nonneg (l d)) (fun d _ => hlb d)
-      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Real.exp_nat_mul]
+      _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Real.exp_natCast_mul]
   refine ⟨m, hm, hmb, hdiv, Γ, ε, ρ, hΓ, hε, hρ, hΓ0, hε0, hρ0, ?_, ?_⟩
   · rw [hε]
     apply positiveUnivariate_coefficientBound (E.basis.baseChange ℝ) e

@@ -214,7 +214,7 @@ theorem PlaneComplex.position_mem_frontier_cellCarrier (K : PlaneComplex)
   refine ⟨hvCell, ?_⟩
   intro hvInterior
   let v' : K.toTriangleMesh.Vertex := v
-  have hv' : v' ∈ T.1 := hv
+  have hv' : v' ∈ T.val := hv
   have hdisjoint :=
     K.toTriangleMesh.disjoint_interior_triangleCarrier_convexHull_of_subset_card_le_two
       T (s := {v'}) (by simpa only [Finset.singleton_subset_iff] using hv') (by simp)
@@ -230,7 +230,7 @@ theorem PlaneComplex.convexHull_position_subset_frontier_cellCarrier (K : PlaneC
     convexHull ℝ (K.position '' (s : Set K.Vertex)) ⊆ frontier (K.cellCarrier t) := by
   let T : K.toTriangleMesh.Triangle := ⟨t, ht⟩
   let s' : Finset K.toTriangleMesh.Vertex := s
-  have hs'T : s' ⊆ T.1 := hst
+  have hs'T : s' ⊆ T.val := hst
   have hs'card : s'.card ≤ 2 := hscard
   have hdisjoint :=
     K.toTriangleMesh.disjoint_interior_triangleCarrier_convexHull_of_subset_card_le_two
@@ -594,9 +594,9 @@ theorem PolygonalCircle.exists_image_of_isPLOnSet_embedding (J : PolygonalCircle
       (hAsupport.trans J.frontier_closedRegion.symm) hs
   have hAvertex : ∀ v : A.Vertex, A.position v ∈ A.support := by
     intro v
-    change L.position v.1 ∈ (PlaneComplex.active L).support
+    change L.position v.val ∈ (PlaneComplex.active L).support
     rw [L.active_support]
-    exact v.2
+    exact v.property
   have hAaffine : ∀ s ∈ A.simplexes, IsAffineOn f (A.cellCarrier s) := by
     intro s hs
     exact (L.active_cellCarrier s).symm ▸
@@ -767,9 +767,9 @@ theorem PolygonalCircle.mem_exteriorRegion_of_continuous_extension
   obtain ⟨R, hRcont, hRfix⟩ :=
     exists_radial_retraction_to_frontier hD.convex hD.isCompact.isBounded hqInterior
   let bD : frontier C → frontier D := fun x =>
-    ⟨straight (b x.1), by
+    ⟨straight (b x.val), by
       rw [← hboundary, ← hbimage]
-      exact ⟨b x.1, ⟨x.1, x.2, rfl⟩, rfl⟩⟩
+      exact ⟨b x.val, ⟨x.val, x.property, rfl⟩, rfl⟩⟩
   have hbDcont : Continuous bD := by
     apply Continuous.subtype_mk
     exact straight.continuous.comp
@@ -777,16 +777,16 @@ theorem PolygonalCircle.mem_exteriorRegion_of_continuous_extension
   have hbDinj : Function.Injective bD := by
     intro x y hxy
     apply Subtype.ext
-    apply hbinj x.2 y.2
+    apply hbinj x.property y.property
     exact straight.injective (congrArg Subtype.val hxy)
   have hbDsurj : Function.Surjective bD := by
     intro y
-    have hyImage : y.1 ∈ straight '' J.carrier := hboundary.symm ▸ y.2
+    have hyImage : y.val ∈ straight '' J.carrier := hboundary.symm ▸ y.property
     obtain ⟨z, hzCarrier, hzy⟩ := hyImage
     have hzImage : z ∈ b '' frontier C := hbimage.symm ▸ hzCarrier
     obtain ⟨x, hx, hbx⟩ := hzImage
     refine ⟨⟨x, hx⟩, Subtype.ext ?_⟩
-    change straight (b x) = y.1
+    change straight (b x) = y.val
     rw [hbx, hzy]
   have hfrontierCompact : IsCompact (frontier C) :=
     hC.isCompact.of_isClosed_subset isClosed_frontier hCclosed.frontier_subset
@@ -795,9 +795,9 @@ theorem PolygonalCircle.mem_exteriorRegion_of_continuous_extension
   let bHomeo : frontier C ≃ₜ frontier D :=
     (hbDcont.isClosedEmbedding hbDinj).isEmbedding.toHomeomorphOfSurjective hbDsurj
   let toPunctured : C → {x : Plane // x ≠ q} := fun x =>
-    ⟨straight (F x.1), fun heq => by
-      have hFp : F x.1 = p := straight.injective heq
-      exact hpavoid ⟨x.1, x.2, hFp⟩⟩
+    ⟨straight (F x.val), fun heq => by
+      have hFp : F x.val = p := straight.injective heq
+      exact hpavoid ⟨x.val, x.property, hFp⟩⟩
   have htoPunctured : Continuous toPunctured := by
     apply Continuous.subtype_mk
     exact straight.continuous.comp
@@ -806,25 +806,25 @@ theorem PolygonalCircle.mem_exteriorRegion_of_continuous_extension
   have hrcont : Continuous r :=
     bHomeo.symm.continuous.comp (hRcont.comp htoPunctured)
   have hrfix : ∀ z : frontier C,
-      r ⟨z.1, hCclosed.frontier_subset z.2⟩ = z := by
+      r ⟨z.val, hCclosed.frontier_subset z.property⟩ = z := by
     intro z
-    have hto : toPunctured ⟨z.1, hCclosed.frontier_subset z.2⟩ =
-        ⟨straight (b z.1), fun heq => by
-          have hbp : b z.1 = p := straight.injective heq
+    have hto : toPunctured ⟨z.val, hCclosed.frontier_subset z.property⟩ =
+        ⟨straight (b z.val), fun heq => by
+          have hbp : b z.val = p := straight.injective heq
           apply hpavoid
-          exact ⟨z.1, hCclosed.frontier_subset z.2, by rw [hFeq z.2, hbp]⟩⟩ := by
+          exact ⟨z.val, hCclosed.frontier_subset z.property, by rw [hFeq z.property, hbp]⟩⟩ := by
       apply Subtype.ext
-      exact congrArg straight (hFeq z.2)
+      exact congrArg straight (hFeq z.property)
     have hbDz : bD z =
-        ⟨straight (b z.1), by
+        ⟨straight (b z.val), by
           rw [← hboundary, ← hbimage]
-          exact ⟨b z.1, ⟨z.1, z.2, rfl⟩, rfl⟩⟩ := rfl
-    have hRz : R (toPunctured ⟨z.1, hCclosed.frontier_subset z.2⟩) = bD z := by
+          exact ⟨b z.val, ⟨z.val, z.property, rfl⟩, rfl⟩⟩ := rfl
+    have hRz : R (toPunctured ⟨z.val, hCclosed.frontier_subset z.property⟩) = bD z := by
       rw [hto, hbDz]
       apply Subtype.ext
       exact congrArg Subtype.val (hRfix (bD z))
     change bHomeo.symm
-      (R (toPunctured ⟨z.1, hCclosed.frontier_subset z.2⟩)) = z
+      (R (toPunctured ⟨z.val, hCclosed.frontier_subset z.property⟩)) = z
     rw [hRz]
     exact bHomeo.symm_apply_apply z
   exact False.elim (hC.no_retraction ⟨r, hrcont, hrfix⟩)
@@ -841,7 +841,7 @@ theorem exists_continuous_extension_of_close_on_frontier
       ContinuousOn F C ∧ Set.EqOn F b (frontier C) ∧
         ∀ x ∈ C, dist (F x) (h x) ≤ r := by
   let d : C(frontier C, Plane) :=
-    ⟨fun x => b x.1 - h x.1,
+    ⟨fun x => b x.val - h x.val,
       (continuousOn_iff_continuous_domRestrict.mp hbcont).sub
         (continuousOn_iff_continuous_domRestrict.mp
           (hhcont.mono hCclosed.frontier_subset))⟩
@@ -850,9 +850,9 @@ theorem exists_continuous_extension_of_close_on_frontier
   have hdBall : ∀ x, d x ∈ Metric.closedBall (0 : Plane) r := by
     intro x
     rw [Metric.mem_closedBall, dist_zero_right]
-    change ‖b x.1 - h x.1‖ ≤ r
+    change ‖b x.val - h x.val‖ ≤ r
     rw [← dist_eq_norm]
-    exact (hclose x.1 x.2).le
+    exact (hclose x.val x.property).le
   obtain ⟨e, heBall, heq⟩ :=
     d.exists_forall_mem_restrict_eq isClosed_frontier hdBall
   let F : Plane → Plane := fun x => h x + e x
@@ -891,9 +891,9 @@ theorem IsPLOnSet.comp_polygonal_embedding (J J' : PolygonalCircle)
       (hAsupport.trans J.frontier_closedRegion.symm) hs
   have hAvertex : ∀ v : A.Vertex, A.position v ∈ A.support := by
     intro v
-    change L.position v.1 ∈ (PlaneComplex.active L).support
+    change L.position v.val ∈ (PlaneComplex.active L).support
     rw [L.active_support]
-    exact v.2
+    exact v.property
   have hAaffine : ∀ s ∈ A.simplexes, IsAffineOn f (A.cellCarrier s) := by
     intro s hs
     exact (L.active_cellCarrier s).symm ▸
@@ -909,9 +909,9 @@ theorem IsPLOnSet.comp_polygonal_embedding (J J' : PolygonalCircle)
       (hBsupport.trans J'.frontier_closedRegion.symm) hs
   have hBvertex : ∀ v : B.Vertex, B.position v ∈ B.support := by
     intro v
-    change L'.position v.1 ∈ (PlaneComplex.active L').support
+    change L'.position v.val ∈ (PlaneComplex.active L').support
     rw [L'.active_support]
-    exact v.2
+    exact v.property
   have hBaffine : ∀ s ∈ B.simplexes, IsAffineOn g (B.cellCarrier s) := by
     intro s hs
     exact (L'.active_cellCarrier s).symm ▸
@@ -1067,29 +1067,29 @@ theorem exists_uniform_vertex_cell_separation (K : PlaneComplex)
     (hinj : Set.InjOn h K.support) :
     ∃ r : ℝ, 0 < r ∧
       ∀ (t : {t : Finset K.Vertex // t ∈ K.cells}) (v : K.Vertex),
-        ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.1 →
+        ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.val →
           Disjoint (Metric.closedBall (h (K.position v)) r)
-            (Metric.cthickening r (h '' K.cellCarrier t.1)) := by
+            (Metric.cthickening r (h '' K.cellCarrier t.val)) := by
   classical
   let I := Option ({t : Finset K.Vertex // t ∈ K.cells} × K.Vertex)
   let P : I → ℝ → Prop
     | none, _ => True
     | some (t, v), r =>
-        v ∈ t.1 ∨ ({v} : Finset K.Vertex) ∉ K.simplexes ∨
+        v ∈ t.val ∨ ({v} : Finset K.Vertex) ∉ K.simplexes ∨
           Disjoint (Metric.closedBall (h (K.position v)) r)
-            (Metric.cthickening r (h '' K.cellCarrier t.1))
+            (Metric.cthickening r (h '' K.cellCarrier t.val))
   have hlocal : ∀ i : I, ∃ ε : ℝ, 0 < ε ∧
       ∀ r : ℝ, 0 < r → r < ε → P i r := by
     intro i
     rcases i with _ | ⟨t, v⟩
     · exact ⟨1, by norm_num, fun _ _ _ => trivial⟩
-    · by_cases hvt : v ∈ t.1
+    · by_cases hvt : v ∈ t.val
       · exact ⟨1, by norm_num, fun _ _ _ => Or.inl hvt⟩
       · by_cases hv : ({v} : Finset K.Vertex) ∈ K.simplexes
         swap
         · exact ⟨1, by norm_num, fun _ _ _ => Or.inr (Or.inl hv)⟩
         obtain ⟨ε, hε, hdis⟩ := K.exists_disjoint_thickenings_image_cellCarriers
-          hcont hinj hv (K.mem_simplexes_of_mem_cells t.2)
+          hcont hinj hv (K.mem_simplexes_of_mem_cells t.property)
           (Finset.disjoint_singleton_left.mpr hvt)
         refine ⟨ε, hε, fun r hr hrε => Or.inr (Or.inr ?_)⟩
         have hvCenter : h (K.position v) ∈ h '' K.cellCarrier {v} := by
@@ -1125,10 +1125,10 @@ private theorem repositionMap_injOn_support (P : PlaneComplex)
     Set.InjOn (P.repositionMap qpos qinj qaff qface) P.support := by
   intro x hx y hy hxy
   have hxF : P.repositionMap qpos qinj qaff qface x =
-      (P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩).1 := by
+      (P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩).val := by
     simp [PlaneComplex.repositionMap, hx]
   have hyF : P.repositionMap qpos qinj qaff qface y =
-      (P.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩).1 := by
+      (P.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩).val := by
     simp [PlaneComplex.repositionMap, hy]
   have heq : P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩ =
       P.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩ := by
@@ -1152,17 +1152,17 @@ private theorem repositionMap_image_support (P : PlaneComplex)
   · rintro ⟨x, hx, rfl⟩
     have hx' : x ∈ P.support := hx
     have hFx : P.repositionMap qpos qinj qaff qface x =
-        (P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).1 := by
+        (P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).val := by
       simp [PlaneComplex.repositionMap, hx']
     rw [hFx]
-    exact (P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).2
+    exact (P.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).property
   · intro hy
     obtain ⟨x, hx⟩ :=
       (P.repositionHomeomorphAll qpos qinj qaff qface).surjective ⟨y, hy⟩
-    refine ⟨x.1, x.2, ?_⟩
-    rw [show P.repositionMap qpos qinj qaff qface x.1 =
-      (P.repositionHomeomorphAll qpos qinj qaff qface x).1 by
-        simp [PlaneComplex.repositionMap, x.2]]
+    refine ⟨x.val, x.property, ?_⟩
+    rw [show P.repositionMap qpos qinj qaff qface x.val =
+      (P.repositionHomeomorphAll qpos qinj qaff qface x).val by
+        simp [PlaneComplex.repositionMap, x.property]]
     exact congrArg Subtype.val hx
 
 /-- Every face of a graph complex supporting a triangular frontier lies in an edge face. -/
@@ -1227,9 +1227,9 @@ theorem brokenLine_has_PL_segment_model {U : Set Plane} (B : BrokenLineData U) :
   let A : PlaneComplex := PlaneComplex.active B.resolvedComplex
   have hAvertex : ∀ v, A.position v ∈ A.support := by
     intro v
-    change B.resolvedComplex.position v.1 ∈ A.support
+    change B.resolvedComplex.position v.val ∈ A.support
     rw [B.resolvedComplex.active_support]
-    exact v.2
+    exact v.property
   have hAgraph : ∀ s ∈ A.simplexes, s.card ≤ 2 := by
     intro s hs
     have hsResolved := B.resolvedComplex.mem_activeSimplexes.mp hs
@@ -1304,10 +1304,10 @@ theorem brokenLine_has_PL_segment_model {U : Set Plane} (B : BrokenLineData U) :
   refine ⟨S, F, hSsupport, S.repositionMap_isPL qpos qinj qaff qface, ?_, ?_, ?_, ?_⟩
   · intro x hx y hy hxy
     have hxF : F x =
-        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩).1 := by
+        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩).val := by
       simp [F, PlaneComplex.repositionMap, hx]
     have hyF : F y =
-        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩).1 := by
+        (S.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩).val := by
       simp [F, PlaneComplex.repositionMap, hy]
     have heq : S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx⟩ =
         S.repositionHomeomorphAll qpos qinj qaff qface ⟨y, hy⟩ := by
@@ -1322,17 +1322,17 @@ theorem brokenLine_has_PL_segment_model {U : Set Plane} (B : BrokenLineData U) :
     · rintro ⟨x, hx, rfl⟩
       have hx' : x ∈ S.support := hx
       have hFx : F x =
-          (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).1 := by
+          (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).val := by
         simp [F, PlaneComplex.repositionMap, hx']
       rw [hFx]
-      exact (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).2
+      exact (S.repositionHomeomorphAll qpos qinj qaff qface ⟨x, hx'⟩).property
     · intro hy
       obtain ⟨x, hx⟩ :=
         (S.repositionHomeomorphAll qpos qinj qaff qface).surjective ⟨y, hy⟩
-      refine ⟨x.1, x.2, ?_⟩
-      rw [show F x.1 =
-        (S.repositionHomeomorphAll qpos qinj qaff qface x).1 by
-          simp [F, PlaneComplex.repositionMap, x.2]]
+      refine ⟨x.val, x.property, ?_⟩
+      rw [show F x.val =
+        (S.repositionHomeomorphAll qpos qinj qaff qface x).val by
+          simp [F, PlaneComplex.repositionMap, x.property]]
       exact congrArg Subtype.val hx
   · calc
       F (planePoint 0 0) = F (S.position v0) := congrArg F hSpos0.symm
@@ -1369,9 +1369,9 @@ theorem pl_extension_of_triangle_boundary {C C' : Set Plane}
     exact A.card_le_two_of_support_eq_frontier hC.isCompact.isClosed hAsupport hs
   have hAvertex : ∀ v, A.position v ∈ A.support := by
     intro v
-    change L.position v.1 ∈ (PlaneComplex.active L).support
+    change L.position v.val ∈ (PlaneComplex.active L).support
     rw [L.active_support]
-    exact v.2
+    exact v.property
   have hAaffine : ∀ s ∈ A.simplexes, IsAffineOn f (A.cellCarrier s) := by
     intro s hs
     exact (L.active_cellCarrier s).symm ▸
@@ -1497,12 +1497,12 @@ theorem pl_extension_of_triangle_boundary {C C' : Set Plane}
   · rw [← hPsupport]
     rw [continuousOn_iff_continuous_domRestrict]
     have hcont : Continuous fun z : P.support =>
-        (P.repositionHomeomorphAll qpos qinj qaff qface z).1 :=
-      continuous_subtype_val.comp
+        (P.repositionHomeomorphAll qpos qinj qaff qface z).val :=
+      continuous_subtypeVal.comp
         (P.repositionHomeomorphAll qpos qinj qaff qface).continuous
     convert hcont using 1
     funext z
-    simp [Set.domRestrict, F, PlaneComplex.repositionMap, z.2]
+    simp [Set.domRestrict, F, PlaneComplex.repositionMap, z.property]
   · rw [← hPsupport]
     exact P.repositionMap_injOn_support qpos qinj qaff qface
   · rw [← hPsupport, ← hRsupport]
@@ -1655,14 +1655,14 @@ structure PlaneComplex.CellExtensionData (K : PlaneComplex) (g : Plane → Plane
   polygon : PolygonalCircle
   /-- The `map` declaration. -/
   map : Plane → Plane
-  polygon_carrier : polygon.carrier = g '' frontier (K.cellCarrier t.1)
-  eqOn_frontier : Set.EqOn map g (frontier (K.cellCarrier t.1))
-  continuousOn : ContinuousOn map (K.cellCarrier t.1)
-  injOn : Set.InjOn map (K.cellCarrier t.1)
-  image_eq : map '' K.cellCarrier t.1 = polygon.closedRegion
-  isPLOnSet : IsPLOnSet (K.cellCarrier t.1) map
+  polygon_carrier : polygon.carrier = g '' frontier (K.cellCarrier t.val)
+  eqOn_frontier : Set.EqOn map g (frontier (K.cellCarrier t.val))
+  continuousOn : ContinuousOn map (K.cellCarrier t.val)
+  injOn : Set.InjOn map (K.cellCarrier t.val)
+  image_eq : map '' K.cellCarrier t.val = polygon.closedRegion
+  isPLOnSet : IsPLOnSet (K.cellCarrier t.val) map
   finitePL : Nonempty
-    (FinitePLHomeomorphBetween map (K.cellCarrier t.1) polygon.closedRegion)
+    (FinitePLHomeomorphBetween map (K.cellCarrier t.val) polygon.closedRegion)
 
 namespace PlaneComplex.CellExtensionData
 
@@ -1671,9 +1671,9 @@ variable {t : {t : Finset K.Vertex // t ∈ K.cells}}
 
 /-- The cell interior maps into the bounded complementary component of its polygonal boundary. -/
 theorem mapsTo_interiorRegion (E : K.CellExtensionData g t) :
-    Set.MapsTo E.map (interior (K.cellCarrier t.1)) E.polygon.interiorRegion := by
+    Set.MapsTo E.map (interior (K.cellCarrier t.val)) E.polygon.interiorRegion := by
   intro x hx
-  have hxCell : x ∈ K.cellCarrier t.1 := interior_subset hx
+  have hxCell : x ∈ K.cellCarrier t.val := interior_subset hx
   have hFxClosed : E.map x ∈ E.polygon.closedRegion := by
     rw [← E.image_eq]
     exact ⟨x, hxCell, rfl⟩
@@ -1682,8 +1682,8 @@ theorem mapsTo_interiorRegion (E : K.CellExtensionData g t) :
   · exact hFxInterior
   · rw [E.polygon_carrier] at hFxCarrier
     obtain ⟨y, hyFrontier, hy⟩ := hFxCarrier
-    have hyCell : y ∈ K.cellCarrier t.1 :=
-      (K.isCompact_cellCarrier t.1).isClosed.frontier_subset hyFrontier
+    have hyCell : y ∈ K.cellCarrier t.val :=
+      (K.isCompact_cellCarrier t.val).isClosed.frontier_subset hyFrontier
     have hmapsEqual : E.map x = E.map y := by
       rw [E.eqOn_frontier hyFrontier]
       exact hy.symm
@@ -1696,23 +1696,23 @@ theorem family_eqOn_cell_inter
     (E : ∀ t : {t : Finset K.Vertex // t ∈ K.cells}, K.CellExtensionData g t)
     (t u : {t : Finset K.Vertex // t ∈ K.cells}) :
     Set.EqOn (E t).map (E u).map
-      (K.cellCarrier t.1 ∩ K.cellCarrier u.1) := by
+      (K.cellCarrier t.val ∩ K.cellCarrier u.val) := by
   intro x hx
   by_cases htu : t = u
   · subst u
     rfl
-  have htuVal : t.1 ≠ u.1 := fun h => htu (Subtype.ext h)
-  let T : K.toTriangleMesh.Triangle := ⟨t.1, t.2⟩
-  let U : K.toTriangleMesh.Triangle := ⟨u.1, u.2⟩
-  have hxFrontierT : x ∈ frontier (K.cellCarrier t.1) := by
-    rw [(K.isCompact_cellCarrier t.1).isClosed.frontier_eq]
+  have htuVal : t.val ≠ u.val := fun h => htu (Subtype.ext h)
+  let T : K.toTriangleMesh.Triangle := ⟨t.val, t.property⟩
+  let U : K.toTriangleMesh.Triangle := ⟨u.val, u.property⟩
+  have hxFrontierT : x ∈ frontier (K.cellCarrier t.val) := by
+    rw [(K.isCompact_cellCarrier t.val).isClosed.frontier_eq]
     refine ⟨hx.1, ?_⟩
     intro hxInterior
     exact Set.disjoint_left.mp
       (K.toTriangleMesh.disjoint_interior_triangleCarrier_triangleCarrier
         (T := T) (U := U) htuVal) hxInterior hx.2
-  have hxFrontierU : x ∈ frontier (K.cellCarrier u.1) := by
-    rw [(K.isCompact_cellCarrier u.1).isClosed.frontier_eq]
+  have hxFrontierU : x ∈ frontier (K.cellCarrier u.val) := by
+    rw [(K.isCompact_cellCarrier u.val).isClosed.frontier_eq]
     refine ⟨hx.2, ?_⟩
     intro hxInterior
     exact Set.disjoint_left.mp
@@ -1730,7 +1730,7 @@ noncomputable def PlaneComplex.cellwiseExtensionMap (K : PlaneComplex)
     Plane → Plane := by
   classical
   exact fun x =>
-    if hx : ∃ t : {t : Finset K.Vertex // t ∈ K.cells}, x ∈ K.cellCarrier t.1 then
+    if hx : ∃ t : {t : Finset K.Vertex // t ∈ K.cells}, x ∈ K.cellCarrier t.val then
       (E (Classical.choose hx)).map x
     else x
 
@@ -1738,11 +1738,11 @@ theorem PlaneComplex.cellwiseExtensionMap_eqOn_cell (K : PlaneComplex)
     {g : Plane → Plane}
     (E : ∀ t : {t : Finset K.Vertex // t ∈ K.cells}, K.CellExtensionData g t)
     (t : {t : Finset K.Vertex // t ∈ K.cells}) :
-    Set.EqOn (K.cellwiseExtensionMap E) (E t).map (K.cellCarrier t.1) := by
+    Set.EqOn (K.cellwiseExtensionMap E) (E t).map (K.cellCarrier t.val) := by
   classical
   intro x hx
   have hexists : ∃ u : {u : Finset K.Vertex // u ∈ K.cells},
-      x ∈ K.cellCarrier u.1 := ⟨t, hx⟩
+      x ∈ K.cellCarrier u.val := ⟨t, hx⟩
   rw [cellwiseExtensionMap, dite_eq_left hexists]
   exact PlaneComplex.CellExtensionData.family_eqOn_cell_inter E
     (Classical.choose hexists) t ⟨(Classical.choose_spec hexists), hx⟩
@@ -1770,18 +1770,18 @@ theorem PlaneComplex.cellwiseExtensionMap_isPL (K : PlaneComplex)
   intro s hs
   obtain ⟨-, r, hr, hsr⟩ := R.mem_faces_iff.mp hs
   let T : R.Triangle := ⟨r, hr⟩
-  have hTsimplex : T.1 ∈ R.toPlaneComplex.simplexes := by
+  have hTsimplex : T.val ∈ R.toPlaneComplex.simplexes := by
     apply R.mem_faces_iff.mpr
-    have hcard : T.1.card = 3 := R.card_triangle T.1 T.2
-    exact ⟨Finset.card_pos.mp (by omega), T.1, T.2, Finset.Subset.rfl⟩
-  obtain ⟨q, hq, hTq⟩ := hRK.2 T.1 hTsimplex
+    have hcard : T.val.card = 3 := R.card_triangle T.val T.property
+    exact ⟨Finset.card_pos.mp (by omega), T.val, T.property, Finset.Subset.rfl⟩
+  obtain ⟨q, hq, hTq⟩ := hRK.2 T.val hTsimplex
   obtain ⟨t, ht, hqt, htcard⟩ := hpure q hq
   have htcell : t ∈ K.cells := Finset.mem_filter.mpr ⟨ht, htcard⟩
   let tc : {t : Finset K.Vertex // t ∈ K.cells} := ⟨t, htcell⟩
-  have hTcell : R.triangleCarrier T.1 ⊆ K.cellCarrier tc.1 := by
+  have hTcell : R.triangleCarrier T.val ⊆ K.cellCarrier tc.val := by
     exact hTq.trans (convexHull_mono (Set.image_mono hqt))
   let target := (cert tc).complex.toTriangleMesh
-  have htargetSupport : target.toPlaneComplex.support = K.cellCarrier tc.1 := by
+  have htargetSupport : target.toPlaneComplex.support = K.cellCarrier tc.val := by
     exact ((cert tc).complex.toTriangleMesh_support (cert tc).pure).trans
       (cert tc).support_eq
   have hlinesTarget : ∀ a ∈ target.coordinateLines, a ∈ lines := by
@@ -1790,7 +1790,7 @@ theorem PlaneComplex.cellwiseExtensionMap_isPL (K : PlaneComplex)
     rw [List.mem_flatMap]
     exact ⟨tc, by simp only [Finset.mem_toList, Finset.mem_attach], ha⟩
   obtain ⟨z, hzInterior⟩ := R.interior_triangleCarrier_nonempty T
-  have hhit : (interior (R.triangleCarrier T.1) ∩
+  have hhit : (interior (R.triangleCarrier T.val) ∩
       target.toPlaneComplex.support).Nonempty := by
     refine ⟨z, hzInterior, ?_⟩
     rw [htargetSupport]
@@ -1798,14 +1798,14 @@ theorem PlaneComplex.cellwiseExtensionMap_isPL (K : PlaneComplex)
   obtain ⟨U, hTU⟩ :=
     source.exists_target_triangle_of_refineByLines_of_interior_inter_support
       target lines hlinesTarget T hhit
-  have hUcell : U.1 ∈ (cert tc).complex.cells := U.2
-  have hUsimplex : U.1 ∈ (cert tc).complex.simplexes :=
+  have hUcell : U.val ∈ (cert tc).complex.cells := U.property
+  have hUsimplex : U.val ∈ (cert tc).complex.simplexes :=
     (cert tc).complex.mem_simplexes_of_mem_cells hUcell
-  obtain ⟨a, ha⟩ := (cert tc).affineOn U.1 hUsimplex
+  obtain ⟨a, ha⟩ := (cert tc).affineOn U.val hUsimplex
   refine ⟨a, fun x hx => ?_⟩
-  have hxT : x ∈ R.triangleCarrier T.1 :=
+  have hxT : x ∈ R.triangleCarrier T.val :=
     convexHull_mono (Set.image_mono hsr) hx
-  have hxCell : x ∈ K.cellCarrier tc.1 := hTcell hxT
+  have hxCell : x ∈ K.cellCarrier tc.val := hTcell hxT
   rw [K.cellwiseExtensionMap_eqOn_cell E tc hxCell]
   exact ha (hTU hxT)
 
@@ -1824,7 +1824,7 @@ def PlaneComplex.CellExtensionData.VerticesAvoidClosedRegions
     (K : PlaneComplex) {g : Plane → Plane}
     (E : ∀ t : {t : Finset K.Vertex // t ∈ K.cells}, K.CellExtensionData g t) : Prop :=
   ∀ (t : {t : Finset K.Vertex // t ∈ K.cells}) (v : K.Vertex),
-    ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.1 →
+    ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.val →
       g (K.position v) ∉ (E t).polygon.closedRegion
 
 /-- Moise's finite vertex-avoidance condition propagates over every graph face. -/
@@ -1848,16 +1848,16 @@ theorem PlaneComplex.CellExtensionData.graphAvoidsInteriors_of_verticesAvoid
     rw [← (E t).polygon.interior_closedRegion,
       ← (E t).polygon.frontier_closedRegion]
     exact disjoint_interior_frontier
-  by_cases hst : s ⊆ t.1
-  · have hxFrontier : x ∈ frontier (K.cellCarrier t.1) :=
-      K.convexHull_position_subset_frontier_cellCarrier t.2 hst hscard hxs
+  by_cases hst : s ⊆ t.val
+  · have hxFrontier : x ∈ frontier (K.cellCarrier t.val) :=
+      K.convexHull_position_subset_frontier_cellCarrier t.property hst hscard hxs
     have hgCarrier : g x ∈ (E t).polygon.carrier := by
       rw [(E t).polygon_carrier]
       exact ⟨x, hxFrontier, rfl⟩
     exact Set.disjoint_left.mp hinteriorCarrierDisjoint hpInterior hgCarrier
-  · let A := K.oneSkeleton.cellCarrier s \ K.cellCarrier (s ∩ t.1)
+  · let A := K.oneSkeleton.cellCarrier s \ K.cellCarrier (s ∩ t.val)
     have hApreconnected : IsPreconnected A :=
-      K.isPreconnected_cellCarrier_sdiff_sharedCarrier hs t.2 hst
+      K.isPreconnected_cellCarrier_sdiff_sharedCarrier hs t.property hst
     have hAsupport : A ⊆ K.oneSkeleton.support :=
       Set.sdiff_subset.trans (K.oneSkeleton.cellCarrier_subset_support hs)
     have hAoff : Set.MapsTo g A (E t).polygon.carrierᶜ := by
@@ -1865,10 +1865,10 @@ theorem PlaneComplex.CellExtensionData.graphAvoidsInteriors_of_verticesAvoid
       rw [(E t).polygon_carrier] at hgz
       obtain ⟨y, hyFrontier, hgy⟩ := hgz
       have hySupport : y ∈ K.oneSkeleton.support :=
-        K.frontier_cellCarrier_subset_oneSkeleton_support t.2 hyFrontier
+        K.frontier_cellCarrier_subset_oneSkeleton_support t.property hyFrontier
       have hzy : z = y := hinj (hAsupport hz) hySupport hgy.symm
       apply hz.2
-      apply K.cellCarrier_inter_frontier_subset_sharedCarrier hs t.2
+      apply K.cellCarrier_inter_frontier_subset_sharedCarrier hs t.property
       exact ⟨hz.1, hzy ▸ hyFrontier⟩
     obtain ⟨v, hvs, hvnt⟩ := Finset.not_subset.mp hst
     have hvFace : ({v} : Finset K.Vertex) ∈ K.simplexes :=
@@ -1876,11 +1876,11 @@ theorem PlaneComplex.CellExtensionData.graphAvoidsInteriors_of_verticesAvoid
         (Finset.singleton_nonempty v)
     have hvCellS : K.position v ∈ K.oneSkeleton.cellCarrier s :=
       subset_convexHull ℝ _ ⟨v, hvs, rfl⟩
-    have hvNotShared : K.position v ∉ K.cellCarrier (s ∩ t.1) := by
+    have hvNotShared : K.position v ∉ K.cellCarrier (s ∩ t.val) := by
       intro hvShared
-      have hvCellT : K.position v ∈ K.cellCarrier t.1 :=
+      have hvCellT : K.position v ∈ K.cellCarrier t.val :=
         convexHull_mono (Set.image_mono Finset.inter_subset_right) hvShared
-      exact K.position_not_mem_cellCarrier_of_not_mem t.2 hvFace hvnt hvCellT
+      exact K.position_not_mem_cellCarrier_of_not_mem t.property hvFace hvnt hvCellT
     have hvA : K.position v ∈ A := ⟨hvCellS, hvNotShared⟩
     have hgvNotClosed := hvertices t v hvFace hvnt
     have hgvNotInterior : g (K.position v) ∉ (E t).polygon.interiorRegion := by
@@ -1900,12 +1900,12 @@ theorem PlaneComplex.CellExtensionData.graphAvoidsInteriors_of_verticesAvoid
     have hAExterior : Set.MapsTo g A (E t).polygon.exteriorRegion :=
       (E t).polygon.mapsTo_exteriorRegion_of_isPreconnected hApreconnected
         (hcont.mono hAsupport) hAoff ⟨K.position v, hvA, hgvExterior⟩
-    by_cases hxShared : x ∈ K.cellCarrier (s ∩ t.1)
-    · have hsharedSub : s ∩ t.1 ⊆ t.1 := Finset.inter_subset_right
-      have hsharedCard : (s ∩ t.1).card ≤ 2 :=
+    by_cases hxShared : x ∈ K.cellCarrier (s ∩ t.val)
+    · have hsharedSub : s ∩ t.val ⊆ t.val := Finset.inter_subset_right
+      have hsharedCard : (s ∩ t.val).card ≤ 2 :=
         (Finset.card_le_card Finset.inter_subset_left).trans hscard
-      have hxFrontier : x ∈ frontier (K.cellCarrier t.1) :=
-        K.convexHull_position_subset_frontier_cellCarrier t.2 hsharedSub
+      have hxFrontier : x ∈ frontier (K.cellCarrier t.val) :=
+        K.convexHull_position_subset_frontier_cellCarrier t.property hsharedSub
           hsharedCard hxShared
       have hgCarrier : g x ∈ (E t).polygon.carrier := by
         rw [(E t).polygon_carrier]
@@ -1929,19 +1929,19 @@ theorem PlaneComplex.CellExtensionData.disjoint_polygon_interiors
     intro p hp
     rw [(E a).polygon_carrier] at hp
     obtain ⟨x, hx, rfl⟩ := hp
-    exact ⟨x, K.frontier_cellCarrier_subset_oneSkeleton_support a.2 hx, rfl⟩
-  have htuVal : t.1 ≠ u.1 := fun h => htu (Subtype.ext h)
-  have hnotSubset : ¬u.1 ⊆ t.1 := by
+    exact ⟨x, K.frontier_cellCarrier_subset_oneSkeleton_support a.property hx, rfl⟩
+  have htuVal : t.val ≠ u.val := fun h => htu (Subtype.ext h)
+  have hnotSubset : ¬u.val ⊆ t.val := by
     intro hsub
-    have heq : u.1 = t.1 := Finset.eq_of_subset_of_card_le hsub (by
-      rw [K.card_of_mem_cells u.2, K.card_of_mem_cells t.2])
+    have heq : u.val = t.val := Finset.eq_of_subset_of_card_le hsub (by
+      rw [K.card_of_mem_cells u.property, K.card_of_mem_cells t.property])
     exact htuVal heq.symm
   obtain ⟨w, hwu, hwnt⟩ := Finset.not_subset.mp hnotSubset
   have hwFace : ({w} : Finset K.Vertex) ∈ K.simplexes :=
-    K.down_closed u.1 (K.mem_simplexes_of_mem_cells u.2) {w}
+    K.down_closed u.val (K.mem_simplexes_of_mem_cells u.property) {w}
       (by simpa using hwu) (Finset.singleton_nonempty w)
-  have hwFrontierU : K.position w ∈ frontier (K.cellCarrier u.1) :=
-    K.position_mem_frontier_cellCarrier u.2 hwu
+  have hwFrontierU : K.position w ∈ frontier (K.cellCarrier u.val) :=
+    K.position_mem_frontier_cellCarrier u.property hwu
   have hpU : g (K.position w) ∈ (E u).polygon.carrier := by
     rw [(E u).polygon_carrier]
     exact ⟨K.position w, hwFrontierU, rfl⟩
@@ -1950,14 +1950,14 @@ theorem PlaneComplex.CellExtensionData.disjoint_polygon_interiors
     rw [(E t).polygon_carrier] at hpT
     obtain ⟨y, hyFrontier, hyEq⟩ := hpT
     have hwSupport : K.position w ∈ K.oneSkeleton.support :=
-      K.frontier_cellCarrier_subset_oneSkeleton_support u.2 hwFrontierU
+      K.frontier_cellCarrier_subset_oneSkeleton_support u.property hwFrontierU
     have hySupport : y ∈ K.oneSkeleton.support :=
-      K.frontier_cellCarrier_subset_oneSkeleton_support t.2 hyFrontier
+      K.frontier_cellCarrier_subset_oneSkeleton_support t.property hyFrontier
     have hwy : K.position w = y := hinjGraph hwSupport hySupport hyEq.symm
-    have hwCellT : K.position w ∈ K.cellCarrier t.1 := by
+    have hwCellT : K.position w ∈ K.cellCarrier t.val := by
       rw [hwy]
-      exact (K.isCompact_cellCarrier t.1).isClosed.frontier_subset hyFrontier
-    exact K.position_not_mem_cellCarrier_of_not_mem t.2 hwFace hwnt hwCellT
+      exact (K.isCompact_cellCarrier t.val).isClosed.frontier_subset hyFrontier
+    exact K.position_not_mem_cellCarrier_of_not_mem t.property hwFace hwnt hwCellT
   apply (E t).polygon.disjoint_interiorRegion_of_boundary_avoidance (E u).polygon
   · exact (hside u).mono_left (hcarrierGraph t)
   · exact (hside t).mono_left (hcarrierGraph u)
@@ -1984,7 +1984,7 @@ theorem PlaneComplex.cellwiseExtensionMap_injOn (K : PlaneComplex)
     hfx.symm.trans (hxy.trans hfy)
   by_cases htu : tc = uc
   · have htuValEq : t = u := congrArg Subtype.val htu
-    have hyTc : y ∈ K.cellCarrier tc.1 := by
+    have hyTc : y ∈ K.cellCarrier tc.val := by
       dsimp [tc]
       rwa [htuValEq]
     rw [← htu] at hmapsEq
@@ -2090,7 +2090,7 @@ theorem PlaneComplex.nonempty_cellExtensionData_graphReplacement (K : PlaneCompl
     Nonempty (K.CellExtensionData
       (K.oneSkeleton.graphReplacementMap hcont D C) t) := by
   obtain ⟨J, F, hcarrier, heq, hcontinuous, hinjective, himage, hpl, hcert⟩ :=
-    K.exists_graphReplacement_cell_extension hcont hinj D C t.2
+    K.exists_graphReplacement_cell_extension hcont hinj D C t.property
   exact ⟨{
     polygon := J
     map := F
@@ -2107,18 +2107,18 @@ theorem PlaneComplex.nonempty_cellExtensionData_of_boundary_isPL (K : PlaneCompl
     {g : Plane → Plane}
     (hginj : Set.InjOn g K.oneSkeleton.support)
     (t : {t : Finset K.Vertex // t ∈ K.cells})
-    (hpl : IsPLOnSet (frontier (K.cellCarrier t.1)) g) :
+    (hpl : IsPLOnSet (frontier (K.cellCarrier t.val)) g) :
     Nonempty (K.CellExtensionData g t) := by
-  have hfrontierGraph : frontier (K.cellCarrier t.1) ⊆ K.oneSkeleton.support :=
-    K.frontier_cellCarrier_subset_oneSkeleton_support t.2
-  have hinjFrontier : Set.InjOn g (frontier (K.cellCarrier t.1)) :=
+  have hfrontierGraph : frontier (K.cellCarrier t.val) ⊆ K.oneSkeleton.support :=
+    K.frontier_cellCarrier_subset_oneSkeleton_support t.property
+  have hinjFrontier : Set.InjOn g (frontier (K.cellCarrier t.val)) :=
     hginj.mono hfrontierGraph
-  have htriangle : IsTriangle (K.cellCarrier t.1) := K.isTriangle_cellCarrier t.2
+  have htriangle : IsTriangle (K.cellCarrier t.val) := K.isTriangle_cellCarrier t.property
   obtain ⟨J₀, hJ₀⟩ := htriangle.exists_polygonalCircle
   have hplJ₀ : IsPLOnSet J₀.carrier g := by simpa only [hJ₀] using hpl
   have hinjJ₀ : Set.InjOn g J₀.carrier := by simpa only [hJ₀] using hinjFrontier
   obtain ⟨J, hJ⟩ := J₀.exists_image_of_isPLOnSet_embedding hplJ₀ hinjJ₀
-  have hJimage : J.carrier = g '' frontier (K.cellCarrier t.1) := by
+  have hJimage : J.carrier = g '' frontier (K.cellCarrier t.val) := by
     rw [hJ, hJ₀]
   obtain ⟨F, hFboundary, hFcont, hFinj, hFimage, hFpl, hFcert⟩ :=
     pl_extension_of_triangle_to_polygon_boundary htriangle J hpl hinjFrontier hJimage.symm
@@ -2145,31 +2145,31 @@ theorem PlaneComplex.CellExtensionData.verticesAvoidClosedRegions_of_close
     (hhcont : ContinuousOn h K.support)
     {r : ℝ} (hr : 0 < r)
     (hsep : ∀ (t : {t : Finset K.Vertex // t ∈ K.cells}) (v : K.Vertex),
-      ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.1 →
+      ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.val →
         Disjoint (Metric.closedBall (h (K.position v)) r)
-          (Metric.cthickening r (h '' K.cellCarrier t.1)))
+          (Metric.cthickening r (h '' K.cellCarrier t.val)))
     (hvertex : ∀ v : K.Vertex, ({v} : Finset K.Vertex) ∈ K.simplexes →
       g (K.position v) = h (K.position v))
     (hclose : ∀ x ∈ K.oneSkeleton.support, dist (g x) (h x) < r) :
     VerticesAvoidClosedRegions K E := by
   intro t v hv hvnt
-  have htriangle : IsTriangle (K.cellCarrier t.1) := K.isTriangle_cellCarrier t.2
-  have hfrontierGraph : frontier (K.cellCarrier t.1) ⊆ K.oneSkeleton.support :=
-    K.frontier_cellCarrier_subset_oneSkeleton_support t.2
+  have htriangle : IsTriangle (K.cellCarrier t.val) := K.isTriangle_cellCarrier t.property
+  have hfrontierGraph : frontier (K.cellCarrier t.val) ⊆ K.oneSkeleton.support :=
+    K.frontier_cellCarrier_subset_oneSkeleton_support t.property
   obtain ⟨F, hFcont, hFeq, hFclose⟩ :=
     exists_continuous_extension_of_close_on_frontier
       htriangle.isCompact.isClosed hr (hgcont.mono hfrontierGraph)
       (hhcont.mono (K.cellCarrier_subset_support
-        (K.mem_simplexes_of_mem_cells t.2)))
+        (K.mem_simplexes_of_mem_cells t.property)))
       (fun x hx => hclose x (hfrontierGraph hx))
-  have hpavoid : h (K.position v) ∉ F '' K.cellCarrier t.1 := by
+  have hpavoid : h (K.position v) ∉ F '' K.cellCarrier t.val := by
     rintro ⟨x, hx, hFx⟩
     have hpBall : h (K.position v) ∈
         Metric.closedBall (h (K.position v)) r :=
       Metric.mem_closedBall_self hr.le
-    have hFthick : F x ∈ Metric.cthickening r (h '' K.cellCarrier t.1) := by
+    have hFthick : F x ∈ Metric.cthickening r (h '' K.cellCarrier t.val) := by
       apply Metric.mem_cthickening_of_dist_le (F x) (h x) r
-        (h '' K.cellCarrier t.1)
+        (h '' K.cellCarrier t.val)
       · exact ⟨x, hx, rfl⟩
       · exact hFclose x hx
     exact Set.disjoint_left.mp (hsep t v hv hvnt) hpBall (hFx ▸ hFthick)
@@ -2203,9 +2203,9 @@ theorem PlaneComplex.graphReplacement_verticesAvoidClosedRegions (K : PlaneCompl
       K.CellExtensionData g t)
     {r : ℝ} (hr : 0 < r)
     (hsep : ∀ (t : {t : Finset K.Vertex // t ∈ K.cells}) (v : K.Vertex),
-      ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.1 →
+      ({v} : Finset K.Vertex) ∈ K.simplexes → v ∉ t.val →
         Disjoint (Metric.closedBall (h (K.position v)) r)
-          (Metric.cthickening r (h '' K.cellCarrier t.1)))
+          (Metric.cthickening r (h '' K.cellCarrier t.val)))
     (hvertex : ∀ v : K.Vertex, ({v} : Finset K.Vertex) ∈ K.simplexes →
       g (K.position v) = h (K.position v))
     (hclose : ∀ x ∈ K.oneSkeleton.support, dist (g x) (h x) < r) :
@@ -2293,8 +2293,8 @@ theorem pl_approximation_pure_two_complex (K : PlaneComplex)
     exact (hgraphClose x hx).trans_le (min_le_left r (ε / 4))
   let E : ∀ t : {t : Finset L.Vertex // t ∈ L.cells}, L.CellExtensionData g t :=
     fun t => Classical.choice (L.nonempty_cellExtensionData_of_boundary_isPL hinjG t
-      (hfacewise (frontier (L.cellCarrier t.1)) fun x hx =>
-        L.frontier_cellCarrier_coveredBy_oneSkeleton t.2 x hx))
+      (hfacewise (frontier (L.cellCarrier t.val)) fun x hx =>
+        L.frontier_cellCarrier_coveredBy_oneSkeleton t.property x hx))
   have hvertices : PlaneComplex.CellExtensionData.VerticesAvoidClosedRegions L E :=
     L.graphReplacement_verticesAvoidClosedRegions hplG.continuousOn hinjG hcontL E
       hr hsep (fun v _ => hvertex v) hgraphCloseR

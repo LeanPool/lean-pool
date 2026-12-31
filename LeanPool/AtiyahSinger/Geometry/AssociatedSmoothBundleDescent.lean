@@ -308,7 +308,7 @@ def associatedSphereSmoothBundleAtlas
         (fun b : U ↦ fun k l ↦ (τ i j b).val k l) := by
       intro b
       exact ((S.contMDiffOn_transition i j).contMDiffAt
-        (U.isOpen.mem_nhds b.property)).comp b contMDiff_subtype_val.contMDiffAt
+        (U.isOpen.mem_nhds b.property)).comp b contMDiff_subtypeVal.contMDiffAt
     have hg : ContMDiff (𝓡 n) 𝓘(ℝ, OrthogonalGroupModel r) ∞
         (fun b : U ↦ τ i j b) := by
       apply (contMDiff_orthogonalGroup_iff (𝓡 n) r ∞ _).mpr

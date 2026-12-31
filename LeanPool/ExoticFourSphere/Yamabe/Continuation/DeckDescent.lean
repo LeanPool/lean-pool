@@ -37,7 +37,7 @@ theorem descends (D : Type) [Group D] (p : C(E, B)) [MulAction D E]
       ∃ b, ∀ z, p z ∈ U → GermEq z (cochainComplex.pull p b) c := by
     obtain ⟨x,rfl⟩ := hs y
     obtain ⟨V,ov,xv,iv⟩ := hp.isLocallyInjective x
-    let i : C(V,E) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(V,E) := ⟨Subtype.val, continuous_subtypeVal⟩
     obtain ⟨b,hb⟩ := cochainComplex.pull_surjective (p.comp i)
       (injOn_iff_injective.mp iv) (cochainComplex.pull i c)
     rw [cochainComplex.pull_comp] at hb
@@ -46,7 +46,7 @@ theorem descends (D : Type) [Group D] (p : C(E, B)) [MulAction D E]
     obtain ⟨g,rfl⟩ := (hr _ _).mp e
     let s : C(E,E) := ⟨_, continuous_const_smul g⟩
     have h : GermEq (s z) (cochainComplex.pull p b) c :=
-      (cochainComplex.pull_eq ov.isOpenMap_subtype_val).mp hb ⟨_,tv⟩
+      (cochainComplex.pull_eq ov.isOpenMap_subtypeVal).mp hb ⟨_,tv⟩
     have k := h.pull
     have e : p.comp s = p := ContinuousMap.ext fun _ => (hr _ _).mpr ⟨g, rfl⟩
     rwa [← cochainComplex.pull_comp, e, hc g] at k

@@ -38,22 +38,22 @@ theorem P4549T1DeeperFrameB
     (hslot : F.slot = a + 1)
     (t : Fin 4 → CircleCoordinates) (ht : ProperBandQuadruple t)
     (ht0 : t 0 = p 3) (ht1 : t 1 = p 2)
-    (hchart : C.1.1.1 = 1 → UnitOccurrenceOrientation t 0 orientation)
+    (hchart : C.val.val.1 = 1 → UnitOccurrenceOrientation t 0 orientation)
     (J : ProtoTile) (hfamily : J ∈ RegularTileFamily base (TilingLattice C))
-    (hodo : TileOdometer C.1.1 J (D.functions F.slot false))
+    (hodo : TileOdometer C.val.val J (D.functions F.slot false))
     (hcent : TileCentroid J = TileCentroid (D.tiles F.slot false)) :
     ∃ G : P4458T1BoundaryFrame C orientation base Rminus J
         hminus (D.functions F.slot false),
-      G.q = t ∧ G.slot = 0 ∧ G.outer.1.1 = F.q (a + 2).succ ∧
+      G.q = t ∧ G.slot = 0 ∧ G.outer.val.val = F.q (a + 2).succ ∧
       G.tile = D.tiles (a + 2) true ∧ G.odometer = D.functions (a + 2) true := by
 -- BODY
   have hqA : F.q a.succ = p 0 := by simpa using congrFun hstep 1
   have hqB : F.q (a + 1).succ = p 2 := by simpa using congrFun hstep 2
   have hqE : F.q (a + 2).succ = p 3 := by simpa using congrFun hstep 3
-  have hparent : t 1 = C.1.1 := by rw [ht1, ← hqB, ← hslot]; exact F.parent
+  have hparent : t 1 = C.val.val := by rw [ht1, ← hqB, ← hslot]; exact F.parent
   have hEpos : 0 < (p 3).1 := ht0 ▸ (ProperBandCurvatureStructure t ht).1
   have hEpos' : 0 < (F.q (a + 2).succ).1 := hqE.symm ▸ hEpos
-  have hBpos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.2
+  have hBpos : 0 < (F.q F.slot.succ).1 := F.parent ▸ C.property
   have idx1 : a + 2 + 1 = a := by fin_cases a <;> rfl
   have idx2 : a + 2 + 2 = a + 1 := by fin_cases a <;> rfl
   have idx3 : a + 1 + 1 = a + 2 := by fin_cases a <;> rfl

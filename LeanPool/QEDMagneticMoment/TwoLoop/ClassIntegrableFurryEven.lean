@@ -75,7 +75,7 @@ noncomputable def furryNum (P : Params) (M : ℝ) (pIn kIn : Fin 1 → Fin 4 →
   amplitudeNumerator (withLoopMass P M) cP (flavF 1) pIn kIn k αOut βIn μ
 
 theorem mass_flavF (P : Params) (f : Fin 3) (t : Wick.FermionVertex (gauges 5)) :
-    P.mass ((flavF f).1 t) = (withLoopMass P (P.mass f)).mass ((flavF 1).1 t) := by
+    P.mass ((flavF f).val t) = (withLoopMass P (P.mass f)).mass ((flavF 1).val t) := by
   obtain ⟨j, hj⟩ := t
   fin_cases j <;> fin_cases f <;> rfl
 

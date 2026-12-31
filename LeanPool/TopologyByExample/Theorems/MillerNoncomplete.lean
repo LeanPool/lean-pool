@@ -41,8 +41,8 @@ def openVerticalPoint (p : cantorSet × OpenVerticalHeight) : carrier :=
 theorem continuous_openVerticalPoint : Continuous openVerticalPoint := by
   apply Continuous.subtype_mk
   change Continuous (fun p : cantorSet × OpenVerticalHeight ↦ ((p.1 : ℝ), (p.2 : ℝ)))
-  exact (continuous_subtype_val.comp continuous_fst).prodMk
-    (continuous_subtype_val.comp continuous_snd)
+  exact (continuous_subtypeVal.comp continuous_fst).prodMk
+    (continuous_subtypeVal.comp continuous_snd)
 
 /-- The range of the open strip is exactly the open central height band. -/
 theorem range_openVerticalPoint :
@@ -58,10 +58,10 @@ theorem range_openVerticalPoint :
 /-- The literal open Cantor strip is open embedded in the plane continuum. -/
 theorem isOpenEmbedding_openVerticalPoint : IsOpenEmbedding openVerticalPoint := by
   refine ⟨?_, ?_⟩
-  · apply IsEmbedding.of_comp continuous_openVerticalPoint continuous_subtype_val
+  · apply IsEmbedding.of_comp continuous_openVerticalPoint continuous_subtypeVal
     exact IsEmbedding.subtypeVal.prodMap IsEmbedding.subtypeVal
   · rw [range_openVerticalPoint]
-    exact isOpen_Ioo.preimage (continuous_snd.comp continuous_subtype_val)
+    exact isOpen_Ioo.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- No dense G-delta in the plane continuum can have all vertical sections countable. -/
 theorem not_isGδ_of_dense_countable_vertical_sections {S : Set carrier}

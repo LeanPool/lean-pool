@@ -159,7 +159,8 @@ theorem _root_.TauCeti.Probability.IsPoissonRandomMeasure.withDensity_poissonLaw
   refine (isPoissonRandomMeasure_iff_hasLaw_poissonLaw h.measurable).2
     ⟨h.measurable.aemeasurable, ?_⟩
   rw [show (fun ω => poissonLawDensity Λ φ (N ω)) = poissonLawDensity Λ φ ∘ N from rfl,
-    map_withDensity_comp h.measurable (measurable_poissonLawDensity Λ hφ),
+    map_withDensity_comp (μ := P) h.measurable.aemeasurable
+      (measurable_poissonLawDensity Λ hφ).aemeasurable,
     h.hasLaw_poissonLaw.map_eq, poissonLaw_withDensity_eq Λ hφ hφ0 hφt]
 
 /-- **Girsanov theorem with a deterministic factor** for a Poisson random measure: if `N` is a

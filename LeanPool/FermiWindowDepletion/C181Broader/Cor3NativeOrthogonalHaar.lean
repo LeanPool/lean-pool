@@ -88,7 +88,7 @@ theorem cor3_native_rotation_continuous_action (d : ℕ) :
   have hX : Continuous (fun p : Cor3NativeOrthogonal d × PhysicalSpace d => p.2) :=
     continuous_snd
   have hQ : Continuous (fun p : Cor3NativeOrthogonal d × PhysicalSpace d =>
-      (p.1 : Matrix (Fin d) (Fin d) ℝ)) := continuous_subtype_val.comp continuous_fst
+      (p.1 : Matrix (Fin d) (Fin d) ℝ)) := continuous_subtypeVal.comp continuous_fst
   have hM : Continuous (fun p : Matrix (Fin d) (Fin d) ℝ × PhysicalSpace d =>
       Matrix.toEuclideanCLM (n:=Fin d) (𝕜:=ℝ) p.1 p.2) :=
     Matrix.continuous_uncurry_toEuclideanCLM (n:=Fin d) (𝕜:=ℝ)

@@ -29,10 +29,10 @@ namespace RegularityStructures
 theorem lintegral_torus_tensor_multiplier_le (m : Fin 3 → 𝓢(ℝ, ℂ))
     {a : ℝ} (ha : 0 < a) :
     (∫⁻ x : Torus3, ‖∏ i : Fin 3,
-      ∑' k : ℤ, m i ((k : ℝ) / a) * fourier k (x i)‖ₑ) ≤
+      ∑' k : ℤ, m i ((k : ℝ) / a) * AddCircle.fourier k (x i)‖ₑ) ≤
         ∏ i : Fin 3, ∫⁻ y : ℝ, ‖(𝓕⁻ (m i) : 𝓢(ℝ, ℂ)) y‖ₑ := by
   let K : Fin 3 → UnitAddCircle → ℂ :=
-    fun i x => ∑' k : ℤ, m i ((k : ℝ) / a) * fourier k x
+    fun i x => ∑' k : ℤ, m i ((k : ℝ) / a) * AddCircle.fourier k x
   have hc (i : Fin 3) : Continuous (K i) := continuous_schwartz_multiplier_circle (m i) ha
   have hI (i : Fin 3) : Integrable (K i) :=
     (hc i).integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
@@ -54,7 +54,7 @@ theorem lintegral_torus_tensor_multiplier_le (m : Fin 3 → 𝓢(ℝ, ℂ))
 theorem schwartz_torus_tensor_multiplier_bound_uniform (m : Fin 3 → 𝓢(ℝ, ℂ)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ a : ℝ, 0 < a →
       (∫⁻ x : Torus3, ‖∏ i : Fin 3,
-        ∑' k : ℤ, m i ((k : ℝ) / a) * fourier k (x i)‖ₑ) ≤ ENNReal.ofReal C := by
+        ∑' k : ℤ, m i ((k : ℝ) / a) * AddCircle.fourier k (x i)‖ₑ) ≤ ENNReal.ofReal C := by
   let L : ℝ≥0∞ := ∏ i : Fin 3, ∫⁻ y : ℝ, ‖(𝓕⁻ (m i) : 𝓢(ℝ, ℂ)) y‖ₑ
   have hL : L ≠ ∞ := by
     apply ENNReal.prod_ne_top

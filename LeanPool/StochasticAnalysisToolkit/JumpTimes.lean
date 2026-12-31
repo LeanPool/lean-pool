@@ -182,10 +182,10 @@ theorem isProgressive_jumpProcess {X : ℝ≥0 → Ω → E} (hX : Adapted 𝓕 
   have hY (n : ℕ) : IsProgressive 𝓕 (Y n) := by
     have hd : IsProgressive 𝓕 fun t ω ↦ X (t - c n) ω :=
       hXp.comp (t := fun t _ ↦ t - c n) (fun i ↦ (continuous_sub_right (c n)).measurable.comp
-        (measurable_subtype_coe.comp measurable_fst)) fun _ _ ↦ tsub_le_self
+        (measurable_subtypeVal.comp measurable_fst)) fun _ _ ↦ tsub_le_self
     intro i
     exact Measurable.ite ((measurableSet_singleton 0).preimage
-      (measurable_subtype_coe.comp measurable_fst)) measurable_const (hd i)
+      (measurable_subtypeVal.comp measurable_fst)) measurable_const (hd i)
   have hlim (t : ℝ≥0) (ω : Ω) : Tendsto (fun n ↦ Y n t ω) atTop
       (𝓝 (if t = 0 then 0 else leftLim (fun s ↦ X s ω) t)) := by
     rcases eq_or_ne t 0 with rfl | ht

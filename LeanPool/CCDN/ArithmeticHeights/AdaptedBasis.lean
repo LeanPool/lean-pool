@@ -98,8 +98,8 @@ is stated for a submodule of arbitrary rank, which is what the sublattices cut o
 subspaces need; Mathlib's instances for lattices assume full rank. -/
 theorem discreteTopology_of_le {L N : Submodule ℤ E} [DiscreteTopology L] (h : N ≤ L) :
     DiscreteTopology N := by
-  refine DiscreteTopology.of_continuous_injective (f := fun x : N ↦ (⟨(x : E), h x.2⟩ : L))
-    (continuous_subtype_val.subtype_mk _) fun x y hxy ↦ ?_
+  refine DiscreteTopology.of_continuous_injective (f := fun x : N ↦ (⟨(x : E), h x.property⟩ : L))
+    (continuous_subtypeVal.subtype_mk _) fun x y hxy ↦ ?_
   have hxy' : (x : E) = (y : E) := congrArg (fun z : L ↦ (z : E)) hxy
   exact Subtype.ext hxy'
 
@@ -214,7 +214,7 @@ theorem exists_extending {N N' : Submodule ℤ E} (hle : N ≤ N') [Module.Finit
     rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, hP,
       Submodule.mem_comap] at hq
     rw [Submodule.Quotient.mk_eq_zero, hP, Submodule.mem_comap]
-    exact hsat c hc z z.2 (by simpa using hq)
+    exact hsat c hc z z.property (by simpa using hq)
   have hfree : Module.Free ℤ (N' ⧸ P) := Module.free_iff_isTorsionFree.2 htf
   have hcard : Fintype.card (Module.Free.ChooseBasisIndex ℤ (N' ⧸ P)) = 1 := by
     rw [← Module.finrank_eq_card_chooseBasisIndex, hQrank]
@@ -230,7 +230,7 @@ theorem exists_extending {N N' : Submodule ℤ E} (hle : N ≤ N') [Module.Finit
   have hli : ∀ c : ℤ, ∀ x ∈ N, c • (y : E) + x = 0 → c = 0 := by
     intro c x hx hcx
     by_contra hc
-    refine hyN (hsat c hc _ y.2 ?_)
+    refine hyN (hsat c hc _ y.property ?_)
     rw [eq_neg_of_add_eq_zero_left hcx]
     exact neg_mem hx
   have hsp : ∀ z ∈ N', ∃ c : ℤ, z + c • (y : E) ∈ N := by
@@ -246,7 +246,7 @@ theorem exists_extending {N N' : Submodule ℤ E} (hle : N ≤ N') [Module.Finit
       rw [Submodule.Quotient.mk_add, Submodule.Quotient.mk_smul, hy, neg_smul, ← hz']
       simp
     simpa [hP] using (Submodule.Quotient.mk_eq_zero P).1 hzero
-  exact ⟨(y : E), y.2, hli, hsp⟩
+  exact ⟨(y : E), y.property, hli, hsp⟩
 
 omit [NormedSpace ℝ E] in
 /-- **The generator is determined only modulo the smaller module.** Moving `y` by an element of

@@ -42,18 +42,18 @@ def endpointLeaf {w : ℕ} (tree : Fin w → TTree)
 theorem endpointLeaf_surjective {w : ℕ} (tree : Fin w → TTree)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P) : Function.Surjective (endpointLeaf tree P
+    (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P) : Function.Surjective (endpointLeaf tree P
       hv) := by
   intro ℓ
-  obtain ⟨p,hp,hx | hx⟩ := (mem_pairEndpoints_iff P ℓ.1).mp (hc ℓ)
+  obtain ⟨p,hp,hx | hx⟩ := (mem_pairEndpoints_iff P ℓ.val).mp (hc ℓ)
   · obtain ⟨i,hi,he⟩ := List.mem_iff_getElem.mp hp
     refine ⟨(⟨i,hi⟩,0), Subtype.ext ?_⟩
-    change P[i].1 = ℓ.1
+    change P[i].1 = ℓ.val
     rw [he]
     exact hx.symm
   · obtain ⟨i,hi,he⟩ := List.mem_iff_getElem.mp hp
     refine ⟨(⟨i,hi⟩,1), Subtype.ext ?_⟩
-    change P[i].2 = ℓ.1
+    change P[i].2 = ℓ.val
     rw [he]
     exact hx.symm
 
@@ -61,7 +61,7 @@ theorem endpointLeaf_surjective {w : ℕ} (tree : Fin w → TTree)
 noncomputable def endpointEquiv {w : ℕ} (tree : Fin w → TTree)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P)
+    (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P)
     (hn : P.length * 2 = Fintype.card (GLeaf tree)) :
     (Fin P.length × Fin 2) ≃ GLeaf tree :=
   Equiv.ofBijective (endpointLeaf tree P hv)
@@ -75,7 +75,7 @@ theorem endpointLeaf_sign {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤ
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
     (hs : ∀ p ∈ P, nodeSign σ p.1 = 1 ∧ nodeSign σ p.2 = -1)
     (x : Fin P.length × Fin 2) :
-    nodeSign σ (endpointLeaf tree P hv x).1 = (pairSlots P.length).sign x := by
+    nodeSign σ (endpointLeaf tree P hv x).val = (pairSlots P.length).sign x := by
   obtain ⟨i,j⟩ := x
   have hi := hs P[i.val] (List.getElem_mem _)
   fin_cases j
@@ -86,21 +86,21 @@ theorem endpointLeaf_sign {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤ
 noncomputable def gardenOfPairs {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤˣ)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P)
+    (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P)
     (hn : P.length * 2 = Fintype.card (GLeaf tree))
     (hs : ∀ p ∈ P, nodeSign σ p.1 = 1 ∧ nodeSign σ p.2 = -1) : Garden w :=
   Comb.gardenFromLeafEquiv tree σ (pairSlots P.length) (endpointEquiv tree P hv hc hn).symm
     (fun ℓ => by
       have h := endpointLeaf_sign tree σ P hv hs ((endpointEquiv tree P hv hc hn).symm ℓ)
       change nodeSign σ ((endpointEquiv tree P hv hc hn)
-        ((endpointEquiv tree P hv hc hn).symm ℓ)).1 = _ at h
+        ((endpointEquiv tree P hv hc hn).symm ℓ)).val = _ at h
       simpa only [Equiv.apply_symm_apply] using h)
 
 /-- The garden built from a complete pair list has no marked leaves. -/
 theorem gardenOfPairs_plain {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤˣ)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P)
+    (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P)
     (hn : P.length * 2 = Fintype.card (GLeaf tree))
     (hs : ∀ p ∈ P, nodeSign σ p.1 = 1 ∧ nodeSign σ p.2 = -1) :
     (gardenOfPairs tree σ P hv hc hn hs).IsPlain := fun _ => rfl
@@ -109,18 +109,18 @@ theorem gardenOfPairs_plain {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → �
 theorem gardenOfPairs_pair_mem {w : ℕ} (tree : Fin w → TTree) (σ : Fin w → ℤˣ)
     (P : List ((Fin w × Path) × (Fin w × Path)))
     (hv : ∀ p ∈ P, p.1.2 ∈ (tree p.1.1).leaves ∧ p.2.2 ∈ (tree p.2.1).leaves)
-    (hc : ∀ ℓ : GLeaf tree, ℓ.1 ∈ pairEndpoints P)
+    (hc : ∀ ℓ : GLeaf tree, ℓ.val ∈ pairEndpoints P)
     (hn : P.length * 2 = Fintype.card (GLeaf tree))
     (hs : ∀ p ∈ P, nodeSign σ p.1 = 1 ∧ nodeSign σ p.2 = -1)
     (ℓ : GLeaf tree) :
-    (ℓ.1, ((gardenOfPairs tree σ P hv hc hn hs).pair ℓ).1) ∈ symmPairs P := by
+    (ℓ.val, ((gardenOfPairs tree σ P hv hc hn hs).pair ℓ).val) ∈ symmPairs P := by
   let E := endpointEquiv tree P hv hc hn
   let x := E.symm ℓ
   have he : ℓ = E x := (E.apply_symm_apply ℓ).symm
-  change (ℓ.1,(E ((pairSlots P.length).pair x)).1) ∈ symmPairs P
+  change (ℓ.val,(E ((pairSlots P.length).pair x)).val) ∈ symmPairs P
   rw [he]
-  change ((endpointLeaf tree P hv x).1,
-    (endpointLeaf tree P hv ((pairSlots P.length).pair x)).1) ∈ symmPairs P
+  change ((endpointLeaf tree P hv x).val,
+    (endpointLeaf tree P hv ((pairSlots P.length).pair x)).val) ∈ symmPairs P
   obtain ⟨i,j⟩ := x
   fin_cases j
   · apply (mem_symmPairs_iff P _).mpr

@@ -15,7 +15,7 @@ public import LeanPool.GaussianFourthMoment.Hypercontractivity
 public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 
 import TauCeti.Probability.Distributions.Gaussian.Hermite.Basis
-import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.RingTheory.Polynomial.Hermite.Real
 
 /-!
@@ -79,8 +79,8 @@ private lemma mehler_aeval_hermite_pair (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
       have haff : HasDerivAt (fun y : ℝ ↦ a * x + b * y) b y := by
         simpa using ((hasDerivAt_id y).const_mul b).const_add (a * x)
       refine (((hermite (n + 1)).hasDerivAt_aeval (a * x + b * y)).comp y haff).congr_deriv ?_
-      rw [Polynomial.derivative_hermite_succ]
-      simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_one, map_add, map_mul, map_natCast, map_one]
+      rw [Polynomial.derivative_hermite_add_one]
+      simp only [Nat.cast_add, Nat.cast_one, map_add, map_mul, map_natCast, map_one]
       ring
     have hderiv_eq : deriv q = fun y ↦ ((n + 1 : ℕ) : ℝ) * b * aeval (a * x + b * y) (hermite n) :=
       funext fun y ↦ (hq_deriv y).deriv
@@ -94,7 +94,8 @@ private lemma mehler_aeval_hermite_pair (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
         (a * x) * q y + b * (y * q y) - ((n + 1 : ℕ) : ℝ) * aeval (a * x + b * y) (hermite n) :=
       funext fun y ↦ by
         rw [show n + 1 + 1 = n + 2 from rfl, Polynomial.hermite_add_two]
-        simp only [q, map_sub, map_mul, Polynomial.aeval_X, map_nsmul, Nat.cast_add, Nat.cast_one]
+        simp only [q, map_sub, map_mul, Polynomial.aeval_X, map_add, map_natCast,
+          map_one, Nat.cast_add, Nat.cast_one]
         ring_nf
     have h12 : Integrable (fun y ↦ (a * x) * q y + b * (y * q y)) (gaussianReal 0 1) :=
       ((hq_int (n + 1)).const_mul (a * x)).add (hyq_int.const_mul b)
@@ -115,8 +116,8 @@ private lemma mehler_aeval_hermite_pair (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     have hx_rec : aeval x (hermite (n + 1 + 1)) =
         x * aeval x (hermite (n + 1)) - ((n + 1 : ℕ) : ℝ) * aeval x (hermite n) := by
       rw [show n + 1 + 1 = n + 2 from rfl, Polynomial.hermite_add_two]
-      simp only [map_sub, map_mul, Polynomial.aeval_X, map_nsmul, Nat.cast_add, Nat.cast_one]
-      ring_nf
+      simp only [map_sub, map_mul, Polynomial.aeval_X, map_add, map_natCast,
+        map_one, Nat.cast_add, Nat.cast_one]
     rw [hx_rec]
     linear_combination
       (x * aeval x (hermite (n + 1))) * hexp1.symm +

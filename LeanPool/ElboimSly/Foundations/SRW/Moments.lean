@@ -38,14 +38,14 @@ theorem IsSRW.integral_exp_inner (hZ : IsSRW P Z) (t : ℝ≥0) (θ : Fin d → 
   rw [hE (fun γ => Real.exp (∑ i, θ i * (γ t i : ℝ)))
     (Real.measurable_exp.comp (Finset.measurable_sum _ fun i _ =>
       (measurable_eval_real t i).const_mul _))]
-  exact integral_exp_inner_canonical hN' t.2 θ
+  exact integral_exp_inner_canonical hN' t.val_nonneg θ
 
 /-- Moments and exponential moments: `E X_i(t) = 0`. -/
 theorem IsSRW.integral_eval (hZ : IsSRW P Z) (t : ℝ≥0) (i : Fin d) :
     ∫ ω, (Z ω t i : ℝ) ∂P = 0 := by
   obtain ⟨Ω', _, P', N', hN', hE⟩ := hZ.exists_canonical_integral
   rw [hE (fun γ => (γ t i : ℝ)) (measurable_eval_real t i)]
-  exact integral_walk_canonical hN' t.2 i
+  exact integral_walk_canonical hN' t.val_nonneg i
 
 /-- Moments and exponential moments: `E X_i(t) X_j(t) = 2 t δ_ij`. -/
 theorem IsSRW.integral_eval_mul (hZ : IsSRW P Z) (t : ℝ≥0) (i j : Fin d) :
@@ -56,10 +56,10 @@ theorem IsSRW.integral_eval_mul (hZ : IsSRW P Z) (t : ℝ≥0) (i j : Fin d) :
   by_cases hij : i = j
   · subst hij
     simp only [ite_true]
-    have := integral_walk_sq_canonical hN' t.2 i
+    have := integral_walk_sq_canonical hN' t.val_nonneg i
     simpa [pow_two, canonical] using this
   · simp only [hij, ite_false]
-    exact integral_walk_mul_canonical hN' t.2 hij
+    exact integral_walk_mul_canonical hN' t.val_nonneg hij
 
 end SRW
 end ElboimSly

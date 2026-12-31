@@ -25,7 +25,7 @@ open Finset MvPolynomial Matrix Sigma SetLike
 variable {σ Φ m R S : Type} {l : Φ × ℕ →₀ ℕ} [CommRing R] [CommRing S] {c : m → Φ} (φ : R →+* S)
   (p q : MvPolynomial σ R) {n n' n'' : Φ → _} [∀ τ, Fintype (n τ)] [∀ τ, Fintype (n' τ)]
   (z : ∀ τ, Matrix (n' τ) (n τ) R) {f}
-attribute [local simp] rowSubst det_apply map_finsuppProd coeff_map aeval_bind₁ diagramWeight
+attribute [local simp] rowSubst det_apply map_finsuppProd coeff_map comp_aeval_apply diagramWeight
   tableauPoly pow_add ite_and
   minor borelMul highestPoly smul_sum Matrix.mul_apply jet_monomial nablaBasis detPow
 
@@ -53,9 +53,11 @@ lemma rowSubst_mem_nabla {f} (h : f ∈ nabla R fst l) : rowSubst z f ∈ nabla 
   simp [mem_nabla, ← mem_nabla.1 h, borelMul.eq_unfold, sum_mul, univ.sum_comm]
 
 lemma rowSubst_rowSubst z' f : rowSubst z (rowSubst (n' := n'') z' f) =
-  rowSubst (fun τ ↦ z' τ * z τ) f := by simp [bind₁_bind₁, mul_smul, sum_smul, @sum_comm (n' _)]
+  rowSubst (fun τ ↦ z' τ * z τ) f := by
+  simp [comp_aeval_apply, mul_smul, sum_smul, @sum_comm (n' _)]
 
-@[simp] lemma rowSubst_one (f : MatrixPoly (Sigma n) R) : rowSubst (fun _ ↦ 1) f = f := by simp
+@[simp] lemma rowSubst_one (f : MatrixPoly (Sigma n) R) : rowSubst (fun _ ↦ 1) f = f := by
+  simp [aeval_X_left_apply]
 
 lemma fockPairing_comm : fockPairing R p q = fockPairing R q p := by
   simp [fockPairing, jet_eq_sum]; grind [sum_congr_of_eq_on_inter]
@@ -71,7 +73,7 @@ lemma fockPairing_rowSubst p : ∀ q, fockPairing R (rowSubst z p) q =
   fockPairing R p (rowSubst (fun τ ↦ (z τ)ᵀ) q) := by
   set w := rowSubst fun τ ↦ (z τ)ᵀ
   have ⦃p i⦄ : (w p).pderiv i = ∑ a, z _ i.1.2 a • w (p.pderiv (⟨_, a⟩, i.2)) <;> apply
-    p.induction_on <;> simp_all [w, fockPairing_C, fockPairing_mul_X, @mul_sum (n _), hom_bind₁,
+    p.induction_on <;> simp_all [w, fockPairing_C, fockPairing_mul_X, @mul_sum (n _), map_aeval,
     apply_ite]; aesop
 
 variable [Fintype Φ] {N : Φ → ℕ} {κ : Φ → ℕ → ℕ} {κ' : Φ → ℕ → ℕ} {p}

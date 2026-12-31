@@ -103,7 +103,7 @@ lemma Fundamental.boundary (h : s.Fundamental Tok U) (ht : s.TraceOn Tok U τ)
 private lemma cover_le (s : SupportCosheaf X E) (U : Opens X) (P : Submodule ℚ E)
     (h : ∀ x ∈ U, ∃ V : Opens X, x ∈ V ∧ s.subspace V ≤ P) :
     s.subspace U ≤ P := by
-  choose V hx hv using (fun x : U => h x x.2)
+  choose V hx hv using (fun x : U => h x x.property)
   have : U ≤ ⨆ x, V x :=
     fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hx ⟨y, hy⟩⟩
   exact (s.mono this).trans ((s.iSup V).le.trans (iSup_le hv))
@@ -400,7 +400,7 @@ lemma LocalGenerator.eqExactOn (ha : t.LocalGenerator x a) (hb : t.LocalGenerato
   · intro z hz
     obtain rfl := (hx z).mp hz
     simp only [hα, hβ]
-    exact hl.comp_tendsto (continuous_subtype_val.tendsto z₀)
+    exact hl.comp_tendsto (continuous_subtypeVal.tendsto z₀)
   · exact congrArg Subtype.val ((hx z).mp hz)
 
 end Yamabe.Cohomology.AlexanderSpanier.TraceAtlas
@@ -491,10 +491,11 @@ lemma fundamental_of_chart {f : X → E} {o : LinearOrientation E}
     (Ac.spread X).Fundamental t.LocalGenerator U := by
   have compare (x : U) (a : cochainComplex X) (ha : t.LocalGenerator x.val a) :
       cochainComplex.pull (incl U) a - cochainComplex.pull c (thom o (c x)) ∈ bd U := by
-    obtain ⟨z, hz, e⟩ := exists_localGenerator_chart (hp _ x.2) x.2 hc ec
+    obtain ⟨z, hz, e⟩ := exists_localGenerator_chart (hp _ x.property) x.property hc ec
     obtain ⟨p, hs, ep⟩ := ha.eqExactOn hz
     have hmem : p ∈ (Ac.spread X).subspace U :=
-      ⟨compactSupport.of_subset isCompact_singleton hs, hs.trans (singleton_subset_iff.mpr x.2)⟩
+      ⟨compactSupport.of_subset isCompact_singleton hs,
+          hs.trans (singleton_subset_iff.mpr x.property)⟩
     rw [hc x, ← e]
     exact mem_bd.mpr ⟨_, pull_compactSupport hmem, by rw [cochainComplex.d_pull, ep, map_sub]⟩
   constructor

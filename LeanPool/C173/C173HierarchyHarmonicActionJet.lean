@@ -113,7 +113,8 @@ theorem hierarchy_harmonic_action_jet_error [IsProbabilityMeasure P]
       rw [ENNReal.mul_div_cancel_right hm (by simp)]
     have hdiv' : (n : ℝ≥0∞) / ((m + 1 : ℕ) : ℝ≥0∞) = p := by
       simpa only [Nat.cast_add, Nat.cast_one] using hdiv
-    have h := hZ.norm_rpow_div ((m + 1 : ℕ) : ℝ≥0∞)
+    have h := hZ.norm_rpow_div (q := ((m + 1 : ℕ) : ℝ≥0∞))
+      (Or.inr (by simp)) (by simp)
     simpa only [hdiv', ENNReal.toReal_natCast, Real.rpow_natCast,
       Real.norm_eq_abs, abs_of_nonneg (hZ₀ _)] using h
   have hConst : 0 ≤ actionJetEnvelopeConstant m C := by
@@ -139,8 +140,9 @@ theorem hierarchy_harmonic_action_jet_error [IsProbabilityMeasure P]
       _ ≤ C := mul_le_of_le_one_left (by positivity) hu₁
   have h := physicalActionJet_eLpNorm_error m (p := p) hMA hMB (show 0 ≤ C by positivity)
     hA (Eventually.of_forall hB) hu hu₁
-  have hE : MemLp (F-J) p Q :=
-    memLp_iff.2 (h.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hLp.eLpNorm_lt_top))
+  have hE : MemLp (F-J) p Q := by
+    rw [memLp_iff_eLpNorm_of_ne_zero (by exact_mod_cast hp)]
+    exact h.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hLp.eLpNorm_lt_top)
   have hJ : MemLp J p Q := by
     have he : F - (F - J) = J := sub_sub_cancel _ _
     simpa only [he] using hF.sub hE

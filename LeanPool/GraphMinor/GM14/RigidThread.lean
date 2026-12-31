@@ -48,12 +48,13 @@ theorem not_oArc_subset_line {F L : Set S} {a b : S} (hF : IsOArc F) (hL : IsLin
     (hFL : F ⊆ L) : False := by
   obtain ⟨φ⟩ := hF
   obtain ⟨ψ, -, -⟩ := hL
-  let g : Circle → ℝ := fun x => (ψ.symm ⟨(φ x).1, hFL (φ x).2⟩ : unitInterval)
+  let g : Circle → ℝ := fun x => (ψ.symm ⟨(φ x).val, hFL (φ x).property⟩ : unitInterval)
   have hg : Continuous g := by fun_prop
   refine GM11.not_injective_circle_real hg fun x y hxy => ?_
-  have h₁ : ψ.symm ⟨(φ x).1, hFL (φ x).2⟩ = ψ.symm ⟨(φ y).1, hFL (φ y).2⟩ := Subtype.ext hxy
+  have h₁ : ψ.symm ⟨(φ x).val, hFL (φ x).property⟩ = ψ.symm ⟨(φ y).val, hFL (φ y).property⟩ :=
+      Subtype.ext hxy
   have h₂ := ψ.symm.injective h₁
-  exact φ.injective (Subtype.ext (congrArg (fun z : L => z.1) h₂))
+  exact φ.injective (Subtype.ext (congrArg (fun z : L => z.val) h₂))
 
 omit [T2Space S] in
 theorem isPathBetween_symm {P : Drawing S} {a b : S} (h : P.IsPathBetween a b) :

@@ -495,7 +495,7 @@ private theorem band_narrow {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens
       (congrArg (volume.restrict) (inter_eq_right.mpr (subset_problem_carrier P Ω)))
   have hMap : ρX.map Subtype.val = ρ := by
     change (ρ.comap (Subtype.val : X → (Fin n → ℝ))).map Subtype.val = ρ
-    rw [map_comap_subtype_coe hP, hr]
+    rw [map_comap_subtypeVal hP, hr]
   have hDiX (N : ℝ) : Integrable (fun x : X => D N x) ρX := by
     apply (integrableOn_iff_comap_subtypeVal hP).1
     change Integrable (D N) (ρ.restrict (P.carrier Ω))
@@ -506,7 +506,7 @@ private theorem band_narrow {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens
       rw [hMap]
       exact hD0 N
     exact (Measure.tendsto_ae_map (f := (Subtype.val : X → (Fin n → ℝ)))
-      measurable_subtype_coe.aemeasurable).eventually he
+      measurable_subtypeVal.aemeasurable).eventually he
   have hSub (φ : (Fin n → ℝ) → ℝ) (N : ℝ) :
       ∫ x : X, φ x * D N x ∂ρX = ∫ x, φ x * D N x ∂ρ := by
     rw [integral_subtype_comap hP (fun x => φ x * D N x), hr]
@@ -645,8 +645,8 @@ private theorem smooth_band_identity {n : ℕ} (P : Problem)
     have hp := band_pairing (a := a) (u := u) (φ := φ) (G := G) (Dφ := Dφ)
       Ω ha0 hσ hN (W : SobolevSpace Ω p) (v : SobolevSpace Ω p) T.value_eq T.grad_eq hvg
     rw [← integral_add hIB hIL, ← integral_congr_ae hp, heq, VectorMeasure.integral_congr_ae hRep]
-    apply integral_split_ramp _ _ (hutm.comp measurable_subtype_coe)
-      (hφ.measurable.comp measurable_subtype_coe) hCX hσ hN
+    apply integral_split_ramp _ _ (hutm.comp measurable_subtypeVal)
+      (hφ.measurable.comp measurable_subtypeVal) hCX hσ hN
     exact hSub
   exact eq_sub_of_add_eq hId
 
@@ -681,7 +681,7 @@ private theorem smooth_band_limit {n : ℕ} (P : Problem) (Ω : TopologicalSpace
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx using hC x (subset_closure hx)
   have hCX (x : X) : ‖φ x‖ ≤ C := hC x (carrier_subset_closure P Ω x.property)
   let ψ : X →ᵇ ℝ := BoundedContinuousFunction.mkOfBound
-    ⟨fun x => φ x, hφ.continuous.comp continuous_subtype_val⟩ (C + C) (fun x y =>
+    ⟨fun x => φ x, hφ.continuous.comp continuous_subtypeVal⟩ (C + C) (fun x y =>
       (dist_triangle (φ x) (0 : ℝ) (φ y)).trans (add_le_add
         (by simpa only [dist_zero_right] using hCX x)
         (by simpa only [dist_zero_left] using hCX y)))
@@ -692,8 +692,8 @@ private theorem smooth_band_limit {n : ℕ} (P : Problem) (Ω : TopologicalSpace
       ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const).aestronglyMeasurable ?_
     filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
     exact (norm_le_pi_norm (Dφ x) i).trans (hDC x (subset_closure hx))
-  have hA := tendsto_vintegral_bandCut μd (hutm.comp measurable_subtype_coe)
-    (hφ.continuous.measurable.comp measurable_subtype_coe) hCX hσ
+  have hA := tendsto_vintegral_bandCut μd (hutm.comp measurable_subtypeVal)
+    (hφ.continuous.measurable.comp measurable_subtypeVal) hCX hσ
   have hL := tendsto_integral_bandCut hum hInt hσ
   have hLim := ((hβlim ψ).add hA).sub hL
   simp only [add_zero, sub_zero] at hLim
@@ -854,7 +854,7 @@ theorem Tcor.band_limit {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fi
         simp [f, hx]
     have hf : Measurable f := by
       rw [he]
-      exact (MeasurableEmbedding.subtype_coe (carrier_measurable P Ω)).measurable_extend
+      exact (MeasurableEmbedding.subtypeVal (carrier_measurable P Ω)).measurable_extend
         φ.continuous.measurable measurable_const
     refine (hBint N hN).mul_bdd hf.aestronglyMeasurable (c := ‖φ‖) (Eventually.of_forall fun x
         => ?_)

@@ -37,7 +37,7 @@ theorem polishSpace_positiveRadonMeasure_planePair :
 theorem borel_positiveRadonMeasure_eq_comap :
     @borel PlanePairRadonMeasure inferInstance =
       MeasurableSpace.comap
-        (fun μ : PlanePairRadonMeasure => (μ.1 : Measure
+        (fun μ : PlanePairRadonMeasure => (μ.val : Measure
           (Critical2DKPZ.Plane × Critical2DKPZ.Plane))) inferInstance := by
   simp only [PlanePairRadonMeasure, eval_eq_vague_borel]
 
@@ -49,10 +49,10 @@ theorem measurable_coe_positiveRadonMeasure :
       (@borel _ (vagueTopology
         (Critical2DKPZ.Plane × Critical2DKPZ.Plane))) inferInstance
       (fun μ : PlanePairRadonMeasure =>
-      (μ.1 : Measure (Critical2DKPZ.Plane × Critical2DKPZ.Plane))) := by
+      (μ.val : Measure (Critical2DKPZ.Plane × Critical2DKPZ.Plane))) := by
   rw [← eval_eq_vague_borel
     (X := Critical2DKPZ.Plane × Critical2DKPZ.Plane)]
-  exact measurable_subtype_coe
+  exact measurable_subtypeVal
 
 
 
@@ -102,21 +102,21 @@ theorem map_eq_of_pairing_laws {Ω Ω' : Type*} [MeasurableSpace Ω]
   let PF' : ProbabilityMeasure (Fin k → PositiveRadonMeasure X) := PP'.map F'
   have hfinite : ∀ s : Finset (Fin k × ((ℕ × ℕ) ⊕ ℕ)),
       Measure.map (fun μ : Fin k → PositiveRadonMeasure X =>
-        fun p : s => vagueProductReadoutFlat K μ p.1)
+        fun p : s => vagueProductReadoutFlat K μ p.val)
           (PF : Measure _) =
         Measure.map (fun μ : Fin k → PositiveRadonMeasure X =>
-        fun p : s => vagueProductReadoutFlat K μ p.1)
+        fun p : s => vagueProductReadoutFlat K μ p.val)
           (PF' : Measure _) := by
     intro s
     let e : Fin s.card ≃ s := s.equivFin.symm
     let f : Fin s.card → Fin k × C_c(X, ℝ) := fun j =>
-      ((e j).1.1, countableVagueTest K (e j).1.2)
+      ((e j).val.1, countableVagueTest K (e j).val.2)
     let q : (Fin k → PositiveRadonMeasure X) → Fin s.card → ℝ :=
       fun μ j => vaguePairing (μ (f j).1) (f j).2
     let q' : (Fin k → PositiveRadonMeasure X) → Fin s.card → ℝ :=
       fun μ j => vaguePairing (μ (f j).1) (f j).2
     let T : (Fin k → PositiveRadonMeasure X) → s → ℝ :=
-      fun μ p => vagueProductReadoutFlat K μ p.1
+      fun μ p => vagueProductReadoutFlat K μ p.val
     let E : MeasurableEquiv (Fin s.card → ℝ) (s → ℝ) :=
       MeasurableEquiv.piCongrLeft (fun _ : s => ℝ) e
     have hE_apply (x : Fin s.card → ℝ) (p : s) : E x p = x (e.symm p) := by
@@ -133,8 +133,8 @@ theorem map_eq_of_pairing_laws {Ω Ω' : Type*} [MeasurableSpace Ω]
       apply measurable_pi_iff.mpr
       intro p
       exact (measurable_vaguePairing_eval
-        (countableVagueTest K p.1.2)).comp
-        (measurable_pi_apply p.1.1)
+        (countableVagueTest K p.val.2)).comp
+        (measurable_pi_apply p.val.1)
     have hT' : Measurable T := hT
     have hpairAE_coord (j : Fin s.card) :
         (fun ω => vaguePairing (F ω (f j).1) (f j).2) =ᵐ[P]
@@ -213,7 +213,7 @@ theorem map_eq_of_pairing_laws {Ω Ω' : Type*} [MeasurableSpace Ω]
   have hC : Measurable C := by
     apply measurable_pi_iff.mpr
     intro i
-    exact measurable_subtype_coe.comp (measurable_pi_apply i)
+    exact measurable_subtypeVal.comp (measurable_pi_apply i)
   have hmodAE_coord (i : Fin k) :
       (fun ω => Z i ω) =ᵐ[P] (fun ω => (F ω i : Measure X)) := by
     have hloc : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (Z i ω) :=

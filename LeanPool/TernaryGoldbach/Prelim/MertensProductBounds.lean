@@ -911,7 +911,7 @@ theorem exp_gamma_lt : Real.exp Real.eulerMascheroniConstant < 1.95 := by
   have h1 : Real.exp Real.eulerMascheroniConstant < Real.exp (2 / 3) :=
     Real.exp_lt_exp.2 Real.eulerMascheroniConstant_lt_two_thirds
   have h2 : Real.exp (2 / 3) ^ 3 = Real.exp 1 ^ 2 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]; norm_num
   have h3 := Real.exp_one_lt_d9
   have h4 : 0 < Real.exp (2 / 3) := Real.exp_pos _
   have h5 : Real.exp (2 / 3) < 1.95 := by
@@ -926,7 +926,7 @@ theorem exp_gamma_lt : Real.exp Real.eulerMascheroniConstant < 1.95 := by
 theorem log_sq_le_sqrt {x : ℝ} (hx : 10 ^ 8 ≤ x) : Real.log x ^ 2 ≤ 0.0361 * √x := by
   have hx0 : 0 < x := lt_of_lt_of_le (by norm_num) hx
   have he4 : Real.exp ((1 / 4 : ℝ)⁻¹) ≤ 10 ^ 8 := by
-    rw [show ((1 / 4 : ℝ)⁻¹) = (4 : ℕ) * 1 by norm_num, Real.exp_nat_mul]
+    rw [show ((1 / 4 : ℝ)⁻¹) = (4 : ℕ) * 1 by norm_num, Real.exp_natCast_mul]
     have := Real.exp_one_lt_d9
     calc Real.exp 1 ^ 4 ≤ (2.7182818286 : ℝ) ^ 4 := pow_le_pow_left₀ (Real.exp_pos 1).le this.le 4
       _ ≤ 10 ^ 8 := by norm_num
@@ -941,7 +941,7 @@ theorem log_sq_le_sqrt {x : ℝ} (hx : 10 ^ 8 ≤ x) : Real.log x ^ 2 ≤ 0.0361
     have := Real.exp_one_gt_d9
     calc (10 : ℝ) ^ 8 ≤ 2.7182818283 ^ 19 := by norm_num
       _ ≤ Real.exp 1 ^ 19 := pow_le_pow_left₀ (by norm_num) this.le 19
-      _ = Real.exp 19 := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp 19 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [h100] at hanti
   have hq : 0 < x ^ (1 / 4 : ℝ) := Real.rpow_pos_of_pos hx0 _
   have hq2 : (x ^ (1 / 4 : ℝ)) ^ 2 = √x := by
@@ -1968,7 +1968,7 @@ theorem log_le_of_exp {x : ℝ} {k : ℕ} (hx : 0 < x) (h : x ≤ 2.7182818283 ^
   rw [Real.log_le_iff_le_exp hx]
   calc x ≤ 2.7182818283 ^ k := h
     _ ≤ Real.exp 1 ^ k := pow_le_pow_left₀ (by norm_num) Real.exp_one_gt_d9.le k
-    _ = Real.exp k := by rw [← Real.exp_nat_mul, mul_one]
+    _ = Real.exp k := by rw [← Real.exp_natCast_mul, mul_one]
 
 theorem log_3e5_le : Real.log 300000 ≤ 12.62 := by
   refine TernaryGoldbach.Explicit.log_le_of_le_exp'' (by norm_num) ?_

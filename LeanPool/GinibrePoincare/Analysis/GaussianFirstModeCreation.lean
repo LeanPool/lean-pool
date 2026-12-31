@@ -92,7 +92,7 @@ theorem gaussianHermiteMode_basis (n : ℕ) (hn : 0 < n)
       if totalAntiDegree (p, q) = d then multivariateNormalizedL2 n hn p q else 0 := by
   classical
   apply (gaussianHermiteHilbertBasis n hn).repr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext rs
   change gaussianHermiteCoefficient hn (gaussianHermiteMode hn d
     (multivariateNormalizedL2 n hn p q)) rs = _
@@ -111,7 +111,7 @@ theorem gaussianHermiteMode_basis (n : ℕ) (hn : 0 < n)
     by_cases he : rs = (p, q)
     · subst rs; simp [ht]
     · simp [he]
-  · simp only [ite_eq_right ht, map_zero, lp.coeFn_zero, Pi.zero_apply]
+  · simp only [ite_eq_right ht, map_zero, FunLike.coe_zero, Pi.zero_apply]
     change (if totalAntiDegree rs = d then (if rs = (p, q) then (1 : ℂ) else 0) else 0) = 0
     by_cases he : rs = (p, q)
     · subst rs; simp [ht]

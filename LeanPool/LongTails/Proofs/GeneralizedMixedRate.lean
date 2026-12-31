@@ -59,8 +59,8 @@ lemma weighted_exp_cube (A : ℝ) (hA : 0 ≤ A) (q : ℕ) :
     rw [← Real.rpow_natCast, ← Real.rpow_mul hA]
     norm_num
   have ht : (2 : ℝ) ^ q = Real.exp ((q : ℝ) * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
-  rw [mul_pow, hroot, ht, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+  rw [mul_pow, hroot, ht, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
   congr 2
   ring
 

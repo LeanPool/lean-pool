@@ -369,14 +369,14 @@ lemma zig_zag_covers_square {n : ℕ} (hn : n ≠ 0)
         refine ⟨⟨hs₁, by linarith⟩, ?_, ?_⟩
         · have hnpos : (0 : ℝ) < ↑n := Nat.cast_pos'.mpr (Nat.zero_lt_of_ne_zero hn)
           have hmul : (0 : ℝ) ≤ ↑n * x.ofLp 1 := by
-            have : (0 : ℝ) ≤ (s.1 : ℝ) := Nat.cast_nonneg' s.1
+            have : (0 : ℝ) ≤ (s.val : ℝ) := Nat.cast_nonneg' s.val
             linarith
           exact (mul_nonneg_iff_of_pos_left hnpos).mp hmul
         · have hnpos : (0 : ℝ) < ↑n := Nat.cast_pos'.mpr (Nat.zero_lt_of_ne_zero hn)
           rw [add_assoc, le_neg_add_iff_le] at hs₀
           have hthis := le_trans hs₁ hs₀
           rw [le_neg_add_iff_le] at hthis
-          have hsn : (↑↑s + 1 : ℝ) ≤ ↑n := by exact_mod_cast Nat.add_one_le_of_lt s.2
+          have hsn : (↑↑s + 1 : ℝ) ≤ ↑n := by exact_mod_cast Nat.add_one_le_of_lt s.isLt
           have hbound : ↑n * x.ofLp 1 ≤ ↑n * 1 := by rw [mul_one]; linarith
           exact le_of_mul_le_mul_left hbound hnpos
       · rw [translateTriangle_det, scaleTriangle_det, mul_ne_zero_iff_right]
@@ -395,11 +395,11 @@ lemma zig_zag_covers_square {n : ℕ} (hn : n ≠ 0)
         conv at hs₁ => ring_nf
         conv at hs₂ => ring_nf
         have hnpos : (0 : ℝ) < ↑n := Nat.cast_pos'.mpr (Nat.zero_lt_of_ne_zero hn)
-        have hscast : (0 : ℝ) ≤ (s.1 : ℝ) := Nat.cast_nonneg' s.1
+        have hscast : (0 : ℝ) ≤ (s.val : ℝ) := Nat.cast_nonneg' s.val
         refine ⟨⟨by linarith, by linarith⟩, ?_, ?_⟩
         · have hmul : (0 : ℝ) ≤ x.ofLp 1 * ↑n := by linarith
           exact (mul_nonneg_iff_of_pos_right hnpos).mp hmul
-        · have hsn : (↑↑s + 1 : ℝ) ≤ ↑n := by exact_mod_cast Nat.add_one_le_of_lt s.2
+        · have hsn : (↑↑s + 1 : ℝ) ≤ ↑n := by exact_mod_cast Nat.add_one_le_of_lt s.isLt
           have hbound : x.ofLp 1 * ↑n ≤ 1 * ↑n := by rw [one_mul]; linarith
           exact le_of_mul_le_mul_right hbound hnpos
       · rw [translateTriangle_det, scaleTriangle_det, mul_ne_zero_iff_right]

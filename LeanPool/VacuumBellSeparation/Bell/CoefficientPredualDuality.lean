@@ -60,17 +60,17 @@ theorem isCompact_coefficientPredualEvaluation_unitBall (M : VonNeumannAlgebra H
   have hb : Continuous b := by
     apply WeakDual.continuous_of_continuous_eval
     intro f
-    exact continuous_vnaWOTBall_eval_of_mem_coefficientPredual M 1 f.1 f.2
+    exact continuous_vnaWOTBall_eval_of_mem_coefficientPredual M 1 f.val f.property
   have he : ((fun a : M.toStarSubalgebra =>
       StrongDual.toWeakDual (coefficientPredualEvaluation M a)) ''
       Metric.closedBall (0 : M.toStarSubalgebra) 1) = Set.range b := by
     ext F
     constructor
     · rintro ⟨a, ha, rfl⟩
-      exact ⟨⟨ContinuousLinearMapWOT.ofCLM (a : H →L[ℂ] H), a.2,
+      exact ⟨⟨ContinuousLinearMapWOT.ofCLM (a : H →L[ℂ] H), a.property,
         mem_closedBall_zero_iff.mp ha⟩, rfl⟩
     · rintro ⟨T, rfl⟩
-      exact ⟨vnaWOTBallElement T, mem_closedBall_zero_iff.mpr T.2.2, rfl⟩
+      exact ⟨vnaWOTBallElement T, mem_closedBall_zero_iff.mpr T.property.2, rfl⟩
   rw [he]
   exact isCompact_range hb
 
@@ -100,6 +100,6 @@ def coefficientPredualDualEquiv (M : VonNeumannAlgebra H) :
 
 @[simp] theorem coefficientPredualDualEquiv_apply (M : VonNeumannAlgebra H)
     (a : M.toStarSubalgebra) (f : coefficientPredual M) :
-    coefficientPredualDualEquiv M a f = f.1 a := rfl
+    coefficientPredualDualEquiv M a f = f.val a := rfl
 
 end VacuumBellSeparation.Bipartite

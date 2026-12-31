@@ -27,7 +27,7 @@ theorem preserve_edgeMidpoint_shift (a : Vertex 1) (e : Edge 1) :
       ((edgeMidpoint e).1 + (a.1 : ℝ), (edgeMidpoint e).2 + (a.2 0 : ℝ)) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change ((((x.1 + a.1 + (y.1 + a.1) : ℤ) : ℝ) / 2),
         (((x.2 0 + a.2 0 + (y.2 0 + a.2 0) : ℤ) : ℝ) / 2)) =
       ((((x.1 + y.1 : ℤ) : ℝ) / 2) + a.1, (((x.2 0 + y.2 0 : ℤ) : ℝ) / 2) + a.2 0)

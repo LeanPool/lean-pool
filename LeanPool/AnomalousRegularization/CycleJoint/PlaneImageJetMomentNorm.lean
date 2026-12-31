@@ -892,11 +892,11 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeRawCouplingFlux_affine_ae (K : ι → ℕ) (D : ℕ) (r e : ℝ)
     (he : e ≠ 0) (y : Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (W : ∀ i, PlaneHk Set.univ (K i + 1) (h i)) (i : ι) :
     planeRawCouplingFlux K D r
-      (fun v u d t z => (e * (e ^ (d.1 - 1))⁻¹) • A v u d t (y + e • z))
+      (fun v u d t z => (e * (e ^ (d.val - 1))⁻¹) • A v u d t (y + e • z))
       (fun u => planeCarrierAffine e he y (W u)) i =ᵐ[volume]
       fun z => e • planeRawCouplingFlux K D r A W i (y + e • z) := by
   have hall : ∀ᵐ z ∂volume, ∀ u, ∀ a : JetIndex2 (K u + 1),
@@ -915,12 +915,12 @@ theorem planeRawCouplingFlux_affine_ae (K : ι → ℕ) (D : ℕ) (r e : ℝ)
   rw [Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro d _
-  have hjet : (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
+  have hjet : (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
       (planeCarrierAffine e he y (W u)).toFunction.jet
-        ⟨⟨d.1 - 1, by have hh := admissibleOrders_reserve K D i u d; omega⟩, word⟩ z)) =
-      e ^ (d.1 - 1) • WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
+        ⟨⟨d.val - 1, by have hh := admissibleOrders_reserve K D i u d; omega⟩, word⟩ z)) =
+      e ^ (d.val - 1) • WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
         (W u).toFunction.jet
-          ⟨⟨d.1 - 1, by have hh := admissibleOrders_reserve K D i u d; omega⟩, word⟩ (y + e • z))
+          ⟨⟨d.val - 1, by have hh := admissibleOrders_reserve K D i u d; omega⟩, word⟩ (y + e • z))
             := by
     apply PiLp.ext
     intro word

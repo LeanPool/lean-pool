@@ -95,7 +95,7 @@ private theorem harc :
     · intro hx
       exact ⟨h.symm ⟨x, hx⟩, by simp⟩
   rw [← hs]
-  exact isCompact_range (continuous_subtype_val.comp h.continuous)
+  exact isCompact_range (continuous_subtypeVal.comp h.continuous)
 
 private theorem hexterior :
     ∀ (B : Real), IsPreconnected {x : Real × Real | B < ‖x‖} := by

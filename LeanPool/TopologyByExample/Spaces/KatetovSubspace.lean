@@ -190,7 +190,7 @@ theorem eq_pure_of_singleton_mem {u : Ultrafilter ℕ} {k : ℕ} (h : {k} ∈ u)
 theorem isOpen_setOf_mem_range_pure : IsOpen {x : KatetovSubspace v | x.val ∈ range pure} := by
   refine isOpen_iff_mem_nhds.2 ?_
   rintro x ⟨k, hk⟩
-  refine mem_of_superset (continuous_subtype_val.continuousAt.preimage_mem_nhds
+  refine mem_of_superset (continuous_subtypeVal.continuousAt.preimage_mem_nhds
     ((ultrafilter_isOpen_basic {k}).mem_nhds (by simp [← hk]))) ?_
   intro y hy
   exact ⟨k, (eq_pure_of_singleton_mem hy).symm⟩
@@ -229,7 +229,7 @@ theorem scatteredSpace (hv : (v : Filter ℕ) ≤ cofinite) : ScatteredSpace (Ka
   by_cases hp : ∃ x ∈ S, x.val ∈ range pure
   · obtain ⟨x, hxS, k, hk⟩ := hp
     refine ⟨x, hxS, Subtype.val ⁻¹' {u | {k} ∈ u},
-      continuous_subtype_val.continuousAt.preimage_mem_nhds
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds
         ((ultrafilter_isOpen_basic {k}).mem_nhds (by simp [← hk])), ?_⟩
     rintro y ⟨hy, -⟩
     exact Subtype.ext ((eq_pure_of_singleton_mem hy).trans hk)
@@ -238,7 +238,7 @@ theorem scatteredSpace (hv : (v : Filter ℕ) ≤ cofinite) : ScatteredSpace (Ka
     obtain ⟨r, hr, hrx⟩ : ∃ r, Irrational r ∧ point v r = x.val :=
       (mem_katetovSet.1 x.property).resolve_left fun ⟨k, hk⟩ ↦ hp x hxS ⟨k, hk.symm⟩
     refine ⟨x, hxS, Subtype.val ⁻¹' {u | range (code r) ∈ u},
-      continuous_subtype_val.continuousAt.preimage_mem_nhds
+      continuous_subtypeVal.continuousAt.preimage_mem_nhds
         ((ultrafilter_isOpen_basic _).mem_nhds (by simp [← hrx, range_code_mem])), ?_⟩
     rintro y ⟨hy, hyS⟩
     exact Subtype.ext ((eq_of_mem_of_notMem_range_pure hv hy (hp y hyS)).trans hrx)
@@ -259,7 +259,7 @@ theorem exists_closed_discrete_continuum_le (hv : (v : Filter ℕ) ≤ cofinite)
     obtain ⟨r, hr, hrx⟩ : ∃ r, Irrational r ∧ point v r = x.val :=
       (mem_katetovSet.1 x.property).resolve_left fun ⟨k, hk⟩ ↦ hx ⟨k, hk.symm⟩
     refine ⟨Subtype.val ⁻¹' {u | range (code r) ∈ u},
-      (ultrafilter_isOpen_basic _).preimage continuous_subtype_val, ?_⟩
+      (ultrafilter_isOpen_basic _).preimage continuous_subtypeVal, ?_⟩
     ext y
     refine ⟨fun ⟨hy, hyp⟩ ↦ Subtype.ext ((eq_of_mem_of_notMem_range_pure hv hy hyp).trans hrx),
       ?_⟩
@@ -312,7 +312,7 @@ theorem not_weaklyLocallyCompactSpace (hv : (v : Filter ℕ) ≤ cofinite) :
     rintro _ ⟨k, hk, rfl⟩
     refine ⟨nat v k, hOK (hAO (Ultrafilter.mem_pure.2 (hCB hk).1)), rfl⟩
   have hGK : G ∈ Subtype.val '' K :=
-    closure_minimal hsub (hK.image continuous_subtype_val).isClosed (mem_closure_image_pure hGC)
+    closure_minimal hsub (hK.image continuous_subtypeVal).isClosed (mem_closure_image_pure hGC)
   obtain ⟨y, -, hyG⟩ := hGK
   rcases mem_katetovSet.1 y.property with ⟨k, hk⟩ | ⟨t, ht, hty⟩
   · refine notMem_of_le_cofinite hGfree (finite_singleton k) ?_
@@ -363,7 +363,7 @@ noncomputable def floorFunction (hv : (v : Filter ℕ) ≤ cofinite) : C(Katetov
     refine continuous_iff_continuousAt.2 fun x ↦ ?_
     obtain ⟨m, hm⟩ := exists_setOf_floor_mem hv x
     refine (continuousAt_const (y := (m : ℝ))).congr ?_
-    filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
+    filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds
       ((ultrafilter_isOpen_basic _).mem_nhds hm)] with y hy
     rw [floorIndex_eq hy]
 

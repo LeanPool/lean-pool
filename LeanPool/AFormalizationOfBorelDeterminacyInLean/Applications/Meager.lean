@@ -74,13 +74,13 @@ lemma IsNowhereDense.preimage {A : Set Y} (h : IsNowhereDense A)
   simpa [Set.preimage_compl] using tendsto_openDense_of_isOpenMap f hc ho h
 
 lemma Dense.dense_in_open (hU : IsOpen U) (hD : Dense A) : Dense (U ↓∩ A) :=
-  hD.preimage hU.isOpenMap_subtype_val
+  hD.preimage hU.isOpenMap_subtypeVal
 lemma somewhereDense_iff : ¬ IsNowhereDense A ↔ ∃ U, U.Nonempty ∧ IsOpen U ∧ Dense (U ↓∩ A) := by
   simp_rw [Subtype.dense_iff, Subtype.image_preimage_coe]; constructor
   · intro h
     use interior (closure A), Set.notMem_singleton_empty.mp h, isOpen_interior
     apply subset_trans _ isOpen_interior.inter_closure; simp [interior_subset]
-  · intro ⟨U, hUd, hUo, hUs⟩; simp_rw [IsNowhereDense, ← Set.nonempty_iff_ne_empty]
+  · intro ⟨U, hUd, hUo, hUs⟩; simp_rw [IsNowhereDense, Set.ne_empty_iff_nonempty]
     use hUd.choose; rw [mem_interior]
     use U, subset_trans hUs (closure_mono Set.inter_subset_right), hUo, hUd.choose_spec
 lemma nowhereDense_iff : IsNowhereDense A ↔ ∀ U, U.Nonempty → IsOpen U → ¬ Dense (U ↓∩ A) := by
@@ -98,7 +98,7 @@ lemma isNowhereDense_image (hf : IsInducing f) (h : IsNowhereDense A) :
 lemma nowhereDense_in_open (hU : IsOpen U) (A : Set U) :
   IsNowhereDense (Subtype.val '' A) ↔ IsNowhereDense A := by
   constructor <;> intro h
-  · simpa using h.preimage (f := Subtype.val) continuous_subtype_val hU.isOpenMap_subtype_val
+  · simpa using h.preimage (f := Subtype.val) continuous_subtypeVal hU.isOpenMap_subtypeVal
   · exact isNowhereDense_image _ IsInducing.subtypeVal h
 lemma nowhereDense_in_dense (hU : Dense U) (A : Set U) :
   IsNowhereDense (Subtype.val '' A) ↔ IsNowhereDense A := by
@@ -108,7 +108,7 @@ lemma nowhereDense_in_dense (hU : Dense U) (A : Set U) :
     obtain ⟨V, ⟨hVo, hVd⟩, hVs⟩ := h
     use U ↓∩ V
     constructor
-    · use hVo.preimage continuous_subtype_val
+    · use hVo.preimage continuous_subtypeVal
       rw [← hU.isDenseEmbedding_val.dense_image]
       simpa using Dense.inter_of_isOpen_right hU hVd hVo
     · simpa [Set.subset_compl_iff_disjoint_left, projection_formula] using hVs
@@ -169,7 +169,7 @@ lemma isNowhereDense_disjoint_open {I} (U : I → Set X) (hO : ∀ i, IsOpen (U 
   rw [nowhereDense_iff_nowhereDense_in_open hvO hcov]
   replace h := fun i ↦ (nowhereDense_iff_nowhereDense_in_open hvO (by tauto_set)).mp (h i)
   simp_rw [Set.preimage_inter] at h
-  have hO' i : IsOpen (V ↓∩ U i) := (hO i).preimage continuous_subtype_val
+  have hO' i : IsOpen (V ↓∩ U i) := (hO i).preimage continuous_subtypeVal
   have hcov : ⋃ i, V ↓∩ U i = Set.univ := by aesop
   have hC := open_cover_closed _ hO' hcov fun _ _ ij ↦ (hd ij).preimage _
   have hCl i : IsClopen (V ↓∩ U i) := ⟨hC i, hO' i⟩
@@ -204,8 +204,8 @@ lemma IsMeagre.eq_countable_union_isNowhereDense (h : IsMeagre A) :
   by_cases hS : S.Nonempty
   · rw [Set.countable_iff_exists_surjective hS] at h2
     obtain ⟨f, h2⟩ := h2
-    use fun n ↦ ⟨f n, h1 _ (f n).2⟩
-    rw [h2.iUnion_comp (fun x ↦ x.1)]
+    use fun n ↦ ⟨f n, h1 _ (f n).property⟩
+    rw [h2.iUnion_comp Subtype.val]
     simp_rw [Set.iUnion_coe_set, Set.sUnion_eq_biUnion]
   · rw [Set.not_nonempty_iff_eq_empty] at hS
     subst hS; use fun f ↦ ⟨∅, isNowhereDense_empty⟩; simp
@@ -266,10 +266,10 @@ lemma forces_iff_isMeagre : U ⊩ A ↔ IsMeagre (U \ A) := by
     conv => simp [← Set.preimage_compl, Set.image_preimage_eq_inter_range]
     tauto_set
   · simpa [IsMeagre, - SetLike.coe_sort_coe, Set.compl_eq_univ_sdiff] using
-      h.preimage_of_isOpenMap continuous_subtype_val U.isOpen.isOpenMap_subtype_val
+      h.preimage_of_isOpenMap continuous_subtypeVal U.isOpen.isOpenMap_subtypeVal
 lemma forces_empty_iff_isMeagre : U ⊩ ∅ ↔ IsMeagre (U : Set X) := by
   simpa using forces_iff_isMeagre (A := ∅)
-lemma forces_mono_left (h : V ⊩ A) (hUV : U.1 ⊆ V.1) : U ⊩ A := by
+lemma forces_mono_left (h : V ⊩ A) (hUV : U.carrier ⊆ V.carrier) : U ⊩ A := by
   rw [forces_iff_isMeagre] at *
   exact h.mono (by tauto_set)
 lemma forces_mono_right (h : U ⊩ A) (hAB : A ⊆ B) : U ⊩ B :=
@@ -320,7 +320,7 @@ lemma forces : dom A ⊩ A := by
     ⟨(Set.pairwise_sUnion hc.directedOn).mpr (fun U h ↦ (hcS h).1),
     fun U ⟨i, h, h'⟩ ↦ (hcS h).2 _ h'⟩, @Set.subset_sUnion_of_mem _ _⟩)
   have hf1 : dom A ⊩ (⨆ V : U, V : tX.Opens) := by
-    apply residual_of_dense_open ((⨆ V : U, V : tX.Opens).isOpen.preimage continuous_subtype_val)
+    apply residual_of_dense_open ((⨆ V : U, V : tX.Opens).isOpen.preimage continuous_subtypeVal)
     rw [dense_iff_inter_open]
     intro W' hWo ⟨x, hxW'⟩
     obtain ⟨W'', hW''A, hxW''⟩ := by simpa [dom] using x.prop

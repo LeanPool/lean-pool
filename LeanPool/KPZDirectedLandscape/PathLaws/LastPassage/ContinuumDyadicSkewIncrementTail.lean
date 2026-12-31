@@ -34,8 +34,8 @@ theorem dyadic_affine_time_event
     (hreflect : σ.toMeasure.map airySheetReflection = σ.toMeasure)
     (I J : DyadicInterval) (a c u : ℝ) :
     P.toMeasure.real {f | u < |dyadicStationary f I
-      (a + c * I.1.1.1, a + c * I.1.2.1) - dyadicStationary f J
-      (a + c * J.1.1.1, a + c * J.1.2.1)|} =
+      (a + c * I.val.1.val, a + c * I.val.2.val) - dyadicStationary f J
+      (a + c * J.val.1.val, a + c * J.val.2.val)|} =
     P.toMeasure.real {f | u < |f I (0, 0) - f J (0, 0)|} := by
   obtain ⟨Q, hQ, hunique⟩ := existsUnique_dyadicLandscapeLaw σ hc
   have huniq : ∀ R : ProbabilityMeasure DyadicLandscape, IsDyadicLandscapeLaw σ R → R = P := by
@@ -97,11 +97,11 @@ theorem dyadicLandscape_skew_increment_tail
     (P : ProbabilityMeasure DyadicLandscape) (hP : IsDyadicLandscapeLaw σ P) :
     ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ (I J : DyadicInterval) (x₁ y₁ x₂ y₂ m ℓ : ℝ),
       0 < m → 0 < ℓ →
-      let c := (y₂ - x₂) / (J.1.2.1 - J.1.1.1)
-      let a := x₂ - c * J.1.1.1
-      let xhat := a + c * I.1.1.1
-      let yhat := a + c * I.1.2.1
-      let τ := max |I.1.1.1 - J.1.1.1| |I.1.2.1 - J.1.2.1|
+      let c := (y₂ - x₂) / (J.val.2.val - J.val.1.val)
+      let a := x₂ - c * J.val.1.val
+      let xhat := a + c * I.val.1.val
+      let yhat := a + c * I.val.2.val
+      let τ := max |I.val.1.val - J.val.1.val| |I.val.2.val - J.val.2.val|
       let χ := max |x₁ - xhat| |y₁ - yhat|
       P.toMeasure.real {f | m * τ ^ ((1 : ℝ) / 3) + ℓ * Real.sqrt χ <
         |dyadicStationary f I (x₁, y₁) - dyadicStationary f J (x₂, y₂)|} ≤
@@ -115,16 +115,16 @@ theorem dyadicLandscape_skew_increment_tail
   refine ⟨C, D, hCs.trans_le (le_max_left _ _), lt_min hDs hDt, ?_⟩
   intro I J x₁ y₁ x₂ y₂ m ℓ hm hℓ
   dsimp only
-  let c := (y₂ - x₂) / (J.1.2.1 - J.1.1.1)
-  let a := x₂ - c * J.1.1.1
-  let xhat := a + c * I.1.1.1
-  let yhat := a + c * I.1.2.1
-  let τ := max |I.1.1.1 - J.1.1.1| |I.1.2.1 - J.1.2.1|
+  let c := (y₂ - x₂) / (J.val.2.val - J.val.1.val)
+  let a := x₂ - c * J.val.1.val
+  let xhat := a + c * I.val.1.val
+  let yhat := a + c * I.val.2.val
+  let τ := max |I.val.1.val - J.val.1.val| |I.val.2.val - J.val.2.val|
   let χ := max |x₁ - xhat| |y₁ - yhat|
-  have hx : a + c * J.1.1.1 = x₂ := by dsimp [a]; ring
-  have hy : a + c * J.1.2.1 = y₂ := by
+  have hx : a + c * J.val.1.val = x₂ := by dsimp [a]; ring
+  have hy : a + c * J.val.2.val = y₂ := by
     dsimp [a, c]
-    have hden : J.1.2.1 - J.1.1.1 ≠ 0 := ne_of_gt (sub_pos.mpr J.2)
+    have hden : J.val.2.val - J.val.1.val ≠ 0 := ne_of_gt (sub_pos.mpr J.property)
     field_simp
     ring
   -- Triangle inequality covers the strict event by the two strict leg events.
@@ -148,7 +148,7 @@ theorem dyadicLandscape_skew_increment_tail
       (dyadicStationary f I (xhat, yhat)) (dyadicStationary f J (x₂, y₂))
     linarith only [h₁, h₂, ht, hf]
   have hs : P.toMeasure.real A ≤ Cs * Real.exp (-Ds * ℓ ^ 2) := by
-    simpa only [A, χ, dyadicStationary, ContinuousMap.add_apply, ContinuousMap.coe_mk] using
+    simpa only [A, χ, dyadicStationary, add_apply, ContinuousMap.coe_mk] using
       hspatial I x₁ y₁ xhat yhat ℓ hℓ
   have ht : P.toMeasure.real B ≤ Ct * Real.exp (-Dt * m ^ ((3 : ℝ) / 2)) := by
     have he := dyadic_affine_time_event σ P hP hc hdiag hterm hreflect I J a c

@@ -300,7 +300,7 @@ theorem zero_le_blockQuadratic_coarseBlock [NeZero d] (hU : IsOpenBoundedConvexD
     (hU0 : volume U ≠ 0) (a : CoeffSpace d) (X : BlockVec d) :
     0 ≤ 1 / 2 * blockVecDot X (blockMatVecMul (coarseBlock U a) X) := by
   obtain ⟨lam, Lam, f, _, _, hfm, hfell, hae⟩ :=
-    exists_pointwise_elliptic_representative a.2 hU.isBoundedDomain.isBounded
+    exists_pointwise_elliptic_representative a.property hU.isBoundedDomain.isBounded
   have hvol : 0 < (volume U).toReal := ENNReal.toReal_pos hU0 hU.volume_lt_top.ne
   rw [coarseBlock_eq_of_ae_eq a hae,
     ← Sharp.mu_eq_half_blockQuadratic hU

@@ -24,7 +24,7 @@ import LeanPool.SolaUnique.Library.Capacity.Outer.Null
 From the paper's proof: clause (q2) of `lem:qc`, taken over word for
 word from `PLaplace.Paper.lem_qc`. On `closure Ω`: existence and uniqueness up to polar sets of
 the representative (`IsQuasiRepOn` with the carrier `closure Ω` of `Problem.neumann`, which
-contains the agreement with the representative of every extension `ŵ ∈ W^{1,p}(ℝⁿ)` of `w`), and
+contains the agreement with the representative of every extension `ŵ ∈ W^{1,p}(ℝⁿ)` of `w`), and
 coincidence with a continuous representative on `closure Ω`. On an open set `Q`: every
 `w ∈ W^{1,p}_loc(Q)` has a quasi continuous representative on `Q`, unique up to polar sets. The
 standing assumptions on `Ω` are hypotheses of the clause on `closure Ω` only.

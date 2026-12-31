@@ -47,7 +47,7 @@ def NormalizedReferenceGoodScale [NeZero d] (abar : Mat d)
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1) ∧
+          ⇑(normalizedCenteredCoeff a abar hS).val) ∧
     ScalarIdentityGoodTail aRef s tolerance
       ((Quenched.triadicCeilingIndex x + L : ℕ) : ℤ)
 

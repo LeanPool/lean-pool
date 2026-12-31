@@ -9,6 +9,7 @@ module
 public import LeanPool.VacuumBellSeparation.Bell.OrthogonalProjectionStrongZero
 public import LeanPool.VacuumBellSeparation.Bell.VectorFunctionalNormal
 public import LeanPool.VacuumBellSeparation.Bell.StateExtension
+public import Mathlib.Algebra.Order.Star.Projection
 public import Mathlib.Analysis.CStarAlgebra.Projection
 public import Mathlib.Topology.Order.MonotoneConvergence
 
@@ -66,7 +67,7 @@ theorem exists_orthogonal_projection_supremum (M : VonNeumannAlgebra H) {ι : Ty
       (fun F => (A F : H →L[ℂ] H)) (fun _ _ h => hmono h)
       (fun F => (hA F).nonneg) 1 hbound
   have hTM : T ∈ M := mem_vonNeumannAlgebra_of_strong_tendsto M
-    (Eventually.of_forall fun F => (A F).2) hT
+    (Eventually.of_forall fun F => (A F).property) hT
   let Q : M.toStarSubalgebra := ⟨T, hTM⟩
   have hQA (F : Finset ι) : T * (A F : H →L[ℂ] H) = A F := by
     apply ContinuousLinearMap.ext

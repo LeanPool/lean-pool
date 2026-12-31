@@ -64,7 +64,7 @@ theorem FreeFieldVacuum.weyl_mul_comm_of_im_eq_zero {m : ℝ} (V : FreeFieldVacu
     V.weyl F * V.weyl G = V.weyl G * V.weyl F := by
   have h' : (oneParticleInner m G F).im = 0 := by
     rw [oneParticleInner_swap_im, h, neg_zero]
-  have hFG : F + G = G + F := Subtype.ext (add_comm F.1 G.1)
+  have hFG : F + G = G + F := Subtype.ext (add_comm F.val G.val)
   rw [V.weyl_mul F G, V.weyl_mul G F, h, h', hFG]
 
 /-! ### Commutation with adjoints -/
@@ -131,7 +131,7 @@ theorem commuting_generatedVNA_of_commute {S₁ S₂ : Set (H →L[ℂ] H)}
 functions `F` supported in the first region and `G` supported in the second. -/
 theorem commuting_localAlgebra_of_im_eq_zero {m : ℝ} (V : FreeFieldVacuum m H)
     {O₁ O₂ : Set Spacetime}
-    (h : ∀ F G : RealTestFunction, tsupport F.1 ⊆ O₁ → tsupport G.1 ⊆ O₂ →
+    (h : ∀ F G : RealTestFunction, tsupport F.val ⊆ O₁ → tsupport G.val ⊆ O₂ →
       (oneParticleInner m F G).im = 0) :
     Commuting (localAlgebra V O₁) (localAlgebra V O₂) := by
   unfold localAlgebra
@@ -150,7 +150,7 @@ supported in the unit double cone at the origin and `G` supported in the unit do
 `s 𝐞₁`, then `Locality` holds. -/
 theorem locality_of_im_eq_zero
     (h : ∀ μ s : ℝ, 0 < μ → 2 < s → ∀ F G : RealTestFunction,
-      tsupport F.1 ⊆ doubleCone 0 1 → tsupport G.1 ⊆ doubleCone (0, s • e₁) 1 →
+      tsupport F.val ⊆ doubleCone 0 1 → tsupport G.val ⊆ doubleCone (0, s • e₁) 1 →
       (oneParticleInner μ F G).im = 0) :
     Locality := by
   intro μ s hμ hs H _ _ _ V

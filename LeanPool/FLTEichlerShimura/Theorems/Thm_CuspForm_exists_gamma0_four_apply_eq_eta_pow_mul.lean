@@ -95,7 +95,7 @@ lemma eta_add_int (w : ℂ) (m : ℤ) : η (w + m) = cexp (π * I * m / 12) * η
 
 lemma eta_add_int_pow (w : ℂ) (m : ℤ) (e : ℕ) :
     η (w + m) ^ e = cexp (π * I * (m * e) / 12) * η w ^ e := by
-  rw [eta_add_int, mul_pow, ← Complex.exp_nat_mul]
+  rw [eta_add_int, mul_pow, ← Complex.exp_natCast_mul]
   congr 2
   ring
 
