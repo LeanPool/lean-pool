@@ -30,11 +30,13 @@ theorem radialSinSq_axis_invariant (x : Torus) (t : ℝ) :
   simp [radialSinSq, transverse_character_axis_invariant 0 (by decide) x t,
     transverse_character_axis_invariant 1 (by decide) x t]
 
+/-- Smooth spectral gate selecting the radial annulus. -/
 def radialGateSpectrum (lower inner : ℝ) : Spectrum :=
   ⟨fun x => (radialInnerGate lower inner x : ℂ),
     Complex.continuous_ofReal.comp (radialInnerGate_continuous lower inner)⟩
 
-def radialGate_axis_smooth (lower inner : ℝ) :
+/-- Axial regularity certificate for the radial gate. -/
+def radialGateAxisSmooth (lower inner : ℝ) :
     AxisSmooth 2 (radialGateSpectrum lower inner) := by
   refine ⟨0, ?_⟩
   intro x t
@@ -46,25 +48,28 @@ def radialGate_axis_smooth (lower inner : ℝ) :
   simpa only [h, zero_apply] using
     (hasDerivAt_const t (radialGateSpectrum lower inner x))
 
-def spectrum_mul_axis_smooth {F G : Spectrum}
+/-- Product regularity certificate for two smooth spectra. -/
+def spectrumMulAxisSmooth {F G : Spectrum}
     (hF : AxisSmooth 2 F) (hG : AxisSmooth 2 G) :
     AxisSmooth 2 (F * G) :=
   ⟨hF.slope * G + F * hG.slope,
     fun x t => (hF.along x t).mul (hG.along x t)⟩
 
-def smoothRing_axis_smooth (lower inner outer : ℝ) :
+/-- Axial regularity certificate for the smooth ring. -/
+def smoothRingAxisSmooth (lower inner outer : ℝ) :
     AxisSmooth 2 (smoothRing lower inner outer) := by
   change AxisSmooth 2 (chartAperture (fun _ => inner) (fun _ => outer) *
     radialGateSpectrum lower inner)
-  exact spectrum_mul_axis_smooth
+  exact spectrumMulAxisSmooth
     (chartAperture_smooth (fun _ => inner) (fun _ => outer) 2)
-    (radialGate_axis_smooth lower inner)
+    (radialGateAxisSmooth lower inner)
 
 /-- A smooth positive-axial-momentum selector. It is only part of the
 initial spectrum; the native time update remains untouched. -/
 def axialGate (cut : ℝ) (x : Torus) : ℝ :=
   Real.smoothTransition (((axisCharacter 2 x).im - cut) / cut)
 
+/-- Smooth spectral gate restricting forward axial modes. -/
 def axialGateSpectrum (cut : ℝ) : Spectrum :=
   ⟨fun x => (axialGate cut x : ℂ),
     Complex.continuous_ofReal.comp
@@ -81,6 +86,7 @@ theorem axialGate_positive_support {cut : ℝ} (hcut : 0 < cut)
     exact hx hz
   exact sub_pos.mp ((div_pos_iff_of_pos_right hcut).mp hd)
 
+/-- Slope bound for the axial support gate. -/
 def axialGateSlope (cut : ℝ) (x : Torus) : ℝ :=
   deriv Real.smoothTransition (((axisCharacter 2 x).im - cut) / cut) *
     ((axisCharacter 2 x * (Complex.I * (2 * Real.pi : ℂ))).im / cut)
@@ -126,18 +132,21 @@ theorem axialGate_along (cut : ℝ) (x : Torus) (t : ℝ) :
       (axialGateSlope cut (axisShift 2 t x) : ℂ) t :=
   (axialGate_real_along cut x t).ofReal_comp
 
-def axialGate_axis_smooth (cut : ℝ) :
+/-- Axial regularity certificate for the forward gate. -/
+def axialGateAxisSmooth (cut : ℝ) :
     AxisSmooth 2 (axialGateSpectrum cut) :=
   ⟨⟨fun x => (axialGateSlope cut x : ℂ),
     Complex.continuous_ofReal.comp (axialGateSlope_continuous cut)⟩,
     fun x t => axialGate_along cut x t⟩
 
+/-- Smooth nonzero forward annular spectrum. -/
 def forwardRing (cut : ℝ) : Spectrum :=
   smoothRing (1 / 32) (1 / 8) (1 / 4) * axialGateSpectrum cut
 
-def forwardRing_axis_smooth (cut : ℝ) : AxisSmooth 2 (forwardRing cut) :=
-  spectrum_mul_axis_smooth (smoothRing_axis_smooth _ _ _)
-    (axialGate_axis_smooth cut)
+/-- Axial regularity certificate for the forward ring. -/
+def forwardRingAxisSmooth (cut : ℝ) : AxisSmooth 2 (forwardRing cut) :=
+  spectrumMulAxisSmooth (smoothRingAxisSmooth _ _ _)
+    (axialGateAxisSmooth cut)
 
 theorem forwardRing_ring_support (cut : ℝ) :
     HasTransverseRingSupport (forwardRing cut) (9 / 32) (325 / 4096)
@@ -161,6 +170,7 @@ theorem forwardRing_axial_support {cut : ℝ} (hcut : 0 < cut)
     simp [forwardRing, axialGateSpectrum, hz]
   exact axialGate_positive_support hcut hg
 
+/-- Explicit spectral point in the forward ring support. -/
 def forwardPoint : Torus :=
   toTorus ![1 / (32 * Real.pi), 0, 1 / (16 * Real.pi)]
 
@@ -278,7 +288,7 @@ theorem forwardRing_center_distance (dt : ℝ) (hs : StableStep dt)
     (n : ℝ) * dt * (1 / 100 : ℝ) ≤
       center 2 (packetAt dt (forwardRing (1 / 10)) n) -
         center 2 (packetAt dt (forwardRing (1 / 10)) 0) := by
-  apply forward_band_center_distance hs (forwardRing_axis_smooth (1 / 10))
+  apply forward_band_center_distance hs (forwardRingAxisSmooth (1 / 10))
     (fun x hx => forwardRing_velocity_lower dt hs hx)
     forwardPoint forwardRing_nonzero n
 
@@ -287,7 +297,7 @@ theorem forwardRing_strict_travel (dt : ℝ) (hs : StableStep dt)
     center 2 (packetAt dt (forwardRing (1 / 10)) 0) <
       center 2 (packetAt dt (forwardRing (1 / 10)) n) := by
   apply forward_band_strict_travel hs (by norm_num)
-    (forwardRing_axis_smooth (1 / 10))
+    (forwardRingAxisSmooth (1 / 10))
     (fun x hx => forwardRing_velocity_lower dt hs hx)
     forwardPoint forwardRing_nonzero n hn
 

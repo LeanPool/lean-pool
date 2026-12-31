@@ -98,6 +98,7 @@ theorem finite_aperture_domain (dt : ℝ) (R : ℤ)
         simpa only [runPair] using And.intro hcenter.2 hstep
   exact hAll n x hx
 
+/-- Restrict a scalar lattice field to a finite transverse aperture. -/
 noncomputable def apertureField (R : ℤ) (f : ScalarField) : ScalarField :=
   by classical exact fun x => if interior R 0 x then f x else 0
 
@@ -118,6 +119,7 @@ theorem native_packet_pair (dt : ℝ) (F : Spectrum)
       simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
         (packet_recurrence dt F hs n x).symm
 
+/-- Evaluate the finite-aperture packet from its spectral data. -/
 noncomputable def aperturePacketAt (dt : ℝ) (F : Spectrum)
     (R : ℤ) (n : ℕ) : ScalarField :=
   (runPair dt (apertureField R (packetAt dt F 0))

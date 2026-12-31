@@ -16,6 +16,7 @@ namespace C19Bessel
 
 open Ehrenfest C19Airy Stage1Native.SharedAction MeasureTheory
 
+/-- Transverse factor of the prepared packet integral. -/
 noncomputable def preparedTransverseFactor
     (site : Stage1Native.SharedAction.CubicSite) (v : Fin 2 → ℝ) : ℂ :=
   C19Airy.phase ((2 * Real.pi * v 0) * (site 0 : ℝ) +
@@ -32,6 +33,7 @@ noncomputable def preparedTransverseFactor
       (Real.sin (2 * Real.pi * v 0) ^ 2 + Real.sin (2 * Real.pi * v 1) ^ 2)) /
       (9 / 256 : ℝ) ^ 2) : ℂ)
 
+/-- Axial factor of the prepared packet integral. -/
 noncomputable def preparedAxialFactor
     (site : Stage1Native.SharedAction.CubicSite) (z : ℝ) : ℂ :=
   C19Airy.phase ((2 * Real.pi * z) * (site 2 : ℝ)) *

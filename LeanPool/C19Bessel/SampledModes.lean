@@ -151,6 +151,7 @@ theorem four_turn_axial_carrier (kt kz : ℝ) (j : Fin 4) :
     Ehrenfest.radians (fourTurn kt kz j) 2 = 2 * Real.pi * kz := by
   fin_cases j <;> simp [fourTurn, Ehrenfest.radians]
 
+/-- Finite four-mode beam used as a sampled wave comparison. -/
 noncomputable def fourBeam (kt kz dt : ℝ) (n : ℕ) (s : CubicSite) : ℂ :=
   sampledBeam Finset.univ (fun j => Ehrenfest.toTorus (fourTurn kt kz j))
     (fun _ => (1 / 4 : ℂ)) dt n s

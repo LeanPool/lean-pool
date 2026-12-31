@@ -24,12 +24,14 @@ theorem radialSinSq_continuous' : Continuous radialSinSq :=
 noncomputable def radialOuterGate (upper : ℝ) (x : Torus) : ℝ :=
   Real.smoothTransition ((upper ^ 2 - radialSinSq x) / upper ^ 2)
 
+/-- Smooth spectral gate selecting the outer radial edge. -/
 noncomputable def radialOuterSpectrum (upper : ℝ) : Spectrum :=
   ⟨fun x => (radialOuterGate upper x : ℂ),
     Complex.continuous_ofReal.comp
       (Real.smoothTransition.continuous.comp
         ((continuous_const.sub radialSinSq_continuous').div_const _))⟩
 
+/-- Narrow forward annular spectrum used for the prepared profile. -/
 noncomputable def narrowForwardRing (upper : ℝ) : Spectrum :=
   forwardRing (1 / 10) * radialOuterSpectrum upper
 
@@ -59,6 +61,7 @@ theorem narrowForwardRing_sine_shell {upper : ℝ} (hu : 0 < upper)
   have hsq : 0 < upper ^ 2 := sq_pos_of_pos hu
   exact ⟨hlow, sub_pos.mp ((div_pos_iff_of_pos_right hsq).mp hdiv)⟩
 
+/-- Explicit spectral point in the narrow ring support. -/
 noncomputable def narrowPoint : Torus :=
   toTorus ![1 / (60 * Real.pi), 0, 1 / (16 * Real.pi)]
 
@@ -227,7 +230,8 @@ theorem narrowForwardRing_transverse_chart_plateau {x : Torus}
   exact chartGate_angle_plateau (1 / 8) (1 / 4) (radians u a)
     (by norm_num) (by norm_num) hsmall
 
-noncomputable def radialOuter_axis_smooth (upper : ℝ) :
+/-- Axial regularity certificate for the outer radial gate. -/
+noncomputable def radialOuterAxisSmooth (upper : ℝ) :
     AxisSmooth 2 (radialOuterSpectrum upper) := by
   refine ⟨0, ?_⟩
   intro x t
@@ -239,12 +243,13 @@ noncomputable def radialOuter_axis_smooth (upper : ℝ) :
   simpa only [h, zero_apply] using
     (hasDerivAt_const t (radialOuterSpectrum upper x))
 
-noncomputable def narrowForwardRing_axis_smooth (upper : ℝ) :
+/-- Axial regularity certificate for the narrow forward ring. -/
+noncomputable def narrowForwardRingAxisSmooth (upper : ℝ) :
     AxisSmooth 2 (narrowForwardRing upper) :=
-  ⟨(forwardRing_axis_smooth (1 / 10)).slope * radialOuterSpectrum upper +
-      forwardRing (1 / 10) * (radialOuter_axis_smooth upper).slope,
-    fun x t => ((forwardRing_axis_smooth (1 / 10)).along x t).mul
-      ((radialOuter_axis_smooth upper).along x t)⟩
+  ⟨(forwardRingAxisSmooth (1 / 10)).slope * radialOuterSpectrum upper +
+      forwardRing (1 / 10) * (radialOuterAxisSmooth upper).slope,
+    fun x t => ((forwardRingAxisSmooth (1 / 10)).along x t).mul
+      ((radialOuterAxisSmooth upper).along x t)⟩
 
 private theorem narrow_base_nonzero {upper : ℝ} {x : Torus}
     (hx : narrowForwardRing upper x ≠ 0) : forwardRing (1 / 10) x ≠ 0 := by
@@ -258,7 +263,7 @@ theorem narrowForwardRing_center_distance (dt : ℝ) (hs : StableStep dt)
     (n : ℝ) * dt * (1 / 100 : ℝ) ≤
       center 2 (packetAt dt (narrowForwardRing (9 / 256)) n) -
         center 2 (packetAt dt (narrowForwardRing (9 / 256)) 0) := by
-  apply forward_band_center_distance hs (narrowForwardRing_axis_smooth (9 / 256))
+  apply forward_band_center_distance hs (narrowForwardRingAxisSmooth (9 / 256))
     (fun x hx => forwardRing_velocity_lower dt hs (narrow_base_nonzero hx))
     narrowPoint narrowForwardRing_nonzero n
 
@@ -267,7 +272,7 @@ theorem narrowForwardRing_strict_travel (dt : ℝ) (hs : StableStep dt)
     center 2 (packetAt dt (narrowForwardRing (9 / 256)) 0) <
       center 2 (packetAt dt (narrowForwardRing (9 / 256)) n) := by
   apply forward_band_strict_travel hs (by norm_num)
-    (narrowForwardRing_axis_smooth (9 / 256))
+    (narrowForwardRingAxisSmooth (9 / 256))
     (fun x hx => forwardRing_velocity_lower dt hs (narrow_base_nonzero hx))
     narrowPoint narrowForwardRing_nonzero n hn
 

@@ -20,6 +20,7 @@ open MeasureTheory
 noncomputable def preparedRadialDensity (r : ℝ) : ℝ :=
   r * preparedSineRadialWeight (r ^ 2)
 
+/-- Positive radial weight of the prepared annulus. -/
 noncomputable def preparedRadialMass : ℝ :=
   ∫ r in Set.Ioi (0 : ℝ), preparedRadialDensity r
 

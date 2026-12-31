@@ -17,12 +17,15 @@ namespace C19Bessel
 
 open MeasureTheory
 
+/-- Half-width of the prepared transverse sine chart. -/
 noncomputable def sineChartExtent : ℝ := Real.sin (2 * Real.pi/25)
 
+/-- Square domain of the prepared two-dimensional sine chart. -/
 noncomputable def sineChartSquare : Set (ℝ × ℝ) :=
   Set.Icc (-sineChartExtent) sineChartExtent ×ˢ
     Set.Icc (-sineChartExtent) sineChartExtent
 
+/-- Prepared transverse kernel in sine-chart coordinates. -/
 noncomputable def preparedSineChartKernel
     (site : Stage1Native.SharedAction.CubicSite) (p : ℝ × ℝ) : ℂ :=
   (preparedSinePlaneWeight p : ℂ) *
@@ -31,6 +34,7 @@ noncomputable def preparedSineChartKernel
     C19Airy.phase ((site 0 : ℝ) * Real.arcsin p.1 +
       (site 1 : ℝ) * Real.arcsin p.2)
 
+/-- Ideal transverse sine-chart integral for profile comparison. -/
 noncomputable def preparedIdealSineIntegral
     (site : Stage1Native.SharedAction.CubicSite) : ℂ :=
   ∫ p in sineChartSquare,

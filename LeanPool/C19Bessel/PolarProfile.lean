@@ -16,6 +16,7 @@ namespace C19Bessel
 
 open MeasureTheory
 
+/-- Polar-coordinate kernel for the prepared transverse profile. -/
 noncomputable def preparedPolarKernel
     (m n : ℝ) (p : ℝ × ℝ) : ℂ :=
   p.1 • ((preparedSineRadialWeight (p.1 ^ 2) : ℂ) *

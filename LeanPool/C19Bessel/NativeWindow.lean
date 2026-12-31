@@ -16,10 +16,12 @@ namespace C19Bessel
 
 open Ehrenfest MeasureTheory Stage1Native.SharedAction UnitAddTorus
 
+/-- Native temporal phase of an axial shell mode. -/
 noncomputable def shellCarrier (dt q : ℝ) : ℂ :=
   Ehrenfest.timeRoot dt (Ehrenfest.energySq (Ehrenfest.toTorus 0)) *
     C19Airy.phase (-(dt * (6 / 19 : ℝ) * q))
 
+/-- Integrated squared spectral amplitude of a beam. -/
 noncomputable def spectralMass (F : Ehrenfest.Spectrum) : ℝ :=
   ∫ x : Ehrenfest.Torus, ‖F x‖
 
@@ -28,6 +30,7 @@ theorem spectral_mass_nonnegative (F : Ehrenfest.Spectrum) :
   unfold spectralMass
   exact integral_nonneg fun _ => norm_nonneg _
 
+/-- Reference beam with one axial carrier phase. -/
 noncomputable def referenceBeam (dt q : ℝ) (F : Ehrenfest.Spectrum)
     (n : ℕ) (s : CubicSite) : ℂ :=
   shellCarrier dt q ^ n * Ehrenfest.synthesis F s

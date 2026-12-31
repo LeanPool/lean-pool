@@ -50,6 +50,7 @@ private theorem radialSinSq_continuous : Continuous radialSinSq :=
   ((Complex.continuous_im.comp (axisCharacter 0).continuous).pow 2).add
     ((Complex.continuous_im.comp (axisCharacter 1).continuous).pow 2)
 
+/-- Smooth inner radial cutoff for the annular spectrum. -/
 noncomputable def radialInnerGate (lower inner : ℝ) (x : Torus) : ℝ :=
   Real.smoothTransition ((radialSinSq x - lower ^ 2) /
     (inner ^ 2 - lower ^ 2))
@@ -150,8 +151,10 @@ theorem smoothRing_transverse_support
   rw [abs_le]
   constructor <;> linarith
 
+/-- Concrete smooth annular spectrum with nonzero mass. -/
 noncomputable def ringWitness : Spectrum := smoothRing (1 / 32) (1 / 8) (1 / 4)
 
+/-- Explicit spectral point in the broad ring support. -/
 noncomputable def ringPoint : Torus :=
   toTorus ![1 / (32 * Real.pi), 0, 0]
 
