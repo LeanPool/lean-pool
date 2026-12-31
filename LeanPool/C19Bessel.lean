@@ -4,6 +4,17 @@ Released under MIT license as described in the upstream LICENSE.
 Authors: G. D. Partin
 -/
 
+/-!
+# Finite-width Bessel profile from a cubic-lattice wave packet
+
+Source: url:https://github.com/gpartin/LeanBesselDerivation/tree/deb00482a19b94d6de27d4c5ed59d5cee9ef1925
+Authors: G. D. Partin
+Status: verified
+Main declarations: `C19Bessel.prepared_native_ring_J0_profile`, `C19Bessel.prepared_radial_mass_pos`
+Tags: mathematical-physics, quantum-dynamics, bessel-functions
+MSC: 81Q05, 33C10
+-/
+
 module
 
 public import LeanPool.C19Bessel.ForwardRing
