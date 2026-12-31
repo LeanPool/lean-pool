@@ -47,7 +47,7 @@ variable (b : PathBasis X α)
 theorem extendable_betti : ProPath.Extendable (b.betti R n : πpath x y → _) := by
   refine ProPath.extendable_of_hom
     ((magnusPrincipal R (.fin n)).comp (b.loops x).toMonoidHom)
-    (fun p g => b.betti R n p * g.val) (fun p => continuous_const.mul continuous_subtype_val)
+    (fun p g => b.betti R n p * g.val) (fun p => continuous_const.mul continuous_subtypeVal)
     (fun l p => (b.betti_trans l p).symm)
 
 /-- Betti path classes with profinite coefficients. -/

@@ -256,7 +256,7 @@ lemma eventually_monodromy_direct (hp : IsCoveringMap p) (x : X) :
   have := Covering.locallyPath hp
   obtain ⟨r,hr,hB⟩ := Metric.isOpen_iff.mp (isOpen_U S) _ (p x).property
   filter_upwards [pathComponentIn_mem_nhds
-    ((continuous_subtype_val.comp hp.continuous).continuousAt.preimage_mem_nhds
+    ((continuous_subtypeVal.comp hp.continuous).continuousAt.preimage_mem_nhds
       (Metric.ball_mem_nhds _ hr))] with y hy
   obtain ⟨γ,hγ⟩ := hy
   rw [← eq_direct (p := γ.map hp.continuous) (convex_ball _ _) hB hγ]

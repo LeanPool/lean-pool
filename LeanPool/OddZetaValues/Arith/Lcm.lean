@@ -68,7 +68,7 @@ private theorem layerSum {ι : Type*} {s : Finset ι} {f : ι → ℕ} {M : ℕ}
 theorem factorization (k : ℕ) {M p : ℕ} (h : m ≤ M) (hp : p.Prime) :
     (denom m k).factorization p =
       ∑ b ∈ range M, min k (m / p^(b+1)) := by
-  rw [denom, Nat.factorization_prod (fun _ _ => (lcmUpto_pos _).ne'), Finsupp.finsetSum_apply]
+  rw [denom, Nat.factorization_prod (fun _ _ => (lcmUpto_pos _).ne'), sum_apply]
   simp_rw [factorization_lcmUpto _ hp]
   rw [layerSum (M := M) (fun _ _ =>
     (Nat.log_le_self _ _).trans ((Nat.div_le_self _ _).trans h))]
@@ -95,7 +95,7 @@ theorem mul_dvd_add (m k n l : ℕ) :
     denom m k * denom n l ∣ denom (m+n) (k+l) := by
   refine (Nat.factorization_prime_le_iff_dvd (mul_ne_zero (ne_zero _ _) (ne_zero _ _))
     (ne_zero _ _)).mp fun p hp => ?_
-  rw [Nat.factorization_mul (ne_zero _ _) (ne_zero _ _), Finsupp.add_apply,
+  rw [Nat.factorization_mul (ne_zero _ _) (ne_zero _ _), add_apply,
     factorization _ (Nat.le_add_right m n) hp, factorization _ (Nat.le_add_left n m) hp,
     factorization _ le_rfl hp, ← sum_add_distrib]
   refine sum_le_sum fun b _ => ?_
@@ -125,7 +125,7 @@ theorem prod_dvd_of_injOn {ι : Type*} {s : Finset ι} {f : ι → ℕ} (hinj : 
   have hz := fun i hi => (h i hi).ne'
   refine (Nat.factorization_prime_le_iff_dvd (prod_ne_zero_iff.mpr hz) (ne_zero _ _)).mp
     fun p hp => ?_
-  rw [Nat.factorization_prod hz, Finsupp.finsetSum_apply, factorization _ le_rfl hp,
+  rw [Nat.factorization_prod hz, sum_apply, factorization _ le_rfl hp,
     layerSum (fun i hi => (Nat.factorization_lt p (hz i hi)).le.trans (hm i hi))]
   refine sum_le_sum fun b _ => le_min ((card_filter_le _ _).trans hk) ?_
   refine le_trans (b := #(Icc 1 (m/p^(b+1)))) ?_ (by simp)

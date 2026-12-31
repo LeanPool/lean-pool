@@ -80,7 +80,7 @@ lemma expbound_mul {x y : K} {B C : ℝ} (hx : ‖x‖ ≤ exp B) (hy : ‖y‖ 
 lemma expbound_prod {ι : Type*} {s : Finset ι} {x : ι → K} {B : ℝ}
     (hx : ∀ i ∈ s, ‖x i‖ ≤ exp B) :
     ‖∏ i ∈ s, x i‖ ≤ exp (s.card * B) := by
-  rw [norm_prod, Real.exp_nat_mul, ← prod_const]
+  rw [norm_prod, Real.exp_natCast_mul, ← prod_const]
   exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) hx
 
 private lemma expbound_weaken {x : K} {A B : ℝ}
@@ -96,7 +96,7 @@ private lemma powerset_bound {n : ℕ} (s : Finset (Fin n)) (j : ℕ) :
     rw [card_powersetCard]
     exact (Nat.choose_le_two_pow ..).trans (Nat.pow_le_pow_right (by decide) hc)
   apply (show ((s.powersetCard j).card : ℝ) ≤ 2^n by exact_mod_cast h).trans
-  simpa [← Real.exp_nat_mul] using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2)
+  simpa [← Real.exp_natCast_mul] using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2)
     (by linarith [Real.add_one_le_exp 1] : (2:ℝ) ≤ exp 1) n
 
 variable {I : Type*} [Fintype I] {n : ℕ}
@@ -127,7 +127,7 @@ lemma norm_splitDot_step [Infinite K] (hc : ArchCost K c)
     exact (Real.exp_pos _).le
   simp only [coeff_splitDot, Finset.mul_sum, Finset.sum_mul]
   have hd : ((univ : Finset (Fin n → I)).card : ℝ) ≤ exp (n*D) := by
-    simpa [Fintype.card_fun, Real.exp_nat_mul] using pow_le_pow_left₀
+    simpa [Fintype.card_fun, Real.exp_natCast_mul] using pow_le_pow_left₀
       (Nat.cast_nonneg _) hD n
   refine hc.sum hd fun i _ ↦ hc.sum (powerset_bound ..) fun s hs ↦
     hc.sum (powerset_bound ..) fun t ht ↦ expbound_mul (hc.cast (hf i)) ?_

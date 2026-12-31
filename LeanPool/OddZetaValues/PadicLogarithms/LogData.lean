@@ -69,7 +69,7 @@ theorem coe_root (n : ℕ) (i : I) :
     L.root n i ^ n = L.alpha i := by
   apply Subtype.ext
   change (L.root n i : ℂ) ^ n = _
-  rw [coe_root, ← Complex.exp_nat_mul,
+  rw [coe_root, ← Complex.exp_natCast_mul,
     mul_div_cancel₀ _ (by exact_mod_cast NeZero.ne n), exp_ell]
 
 theorem root_pow_div {n m : ℕ} [NeZero n] (h : m ∣ n) (i : I) :
@@ -78,7 +78,7 @@ theorem root_pow_div {n m : ℕ} [NeZero n] (h : m ∣ n) (i : I) :
   change (L.root n i : ℂ) ^ (n / m) = _
   have hn : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
   have hm : (m : ℂ) ≠ 0 := by exact_mod_cast ne_zero_of_dvd_ne_zero (NeZero.ne n) h
-  rw [coe_root, coe_root, ← Complex.exp_nat_mul, Nat.cast_div h hm]
+  rw [coe_root, coe_root, ← Complex.exp_natCast_mul, Nat.cast_div h hm]
   congr 1
   field_simp
 
@@ -145,7 +145,7 @@ theorem isLocallyConstant_kum [Finite I] (n : ℕ) : IsLocallyConstant (L.kum n)
   have : NeZero n := ⟨h⟩
   simp only [funext_iff, Filter.eventually_all]
   intro i
-  filter_upwards [(continuous_subtype_val.tendsto σ).eventually (eventually_krull_apply_eq
+  filter_upwards [(continuous_subtypeVal.tendsto σ).eventually (eventually_krull_apply_eq
       (Algebra.IsAlgebraic.isAlgebraic (L.root n i)) (σ : GQ))] with τ hτ
   exact (L.kum_eq_iff τ i _).mpr (hτ.trans (L.gal_root _ σ i))
 

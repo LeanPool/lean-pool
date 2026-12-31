@@ -82,7 +82,7 @@ def onSet (u : Set B) : SpaceOver B ⥤ TopCat where
   obj Y := .of {y // Y.π y ∈ u}
   map f := TopCat.ofHom
     ⟨fun y ↦ ⟨f.hom y.val, (f.over _).symm ▸ y.property⟩,
-      (f.hom.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (f.hom.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -105,7 +105,7 @@ def probe (e : C(S, B)) : SpaceOver B ⥤ TopCat where
   map f := TopCat.ofHom
     ⟨fun y ↦ ⟨(f.hom y.val.1, y.val.2), (f.over _).trans y.property⟩,
       (((f.hom.continuous.comp continuous_fst).prodMk
-            continuous_snd).comp continuous_subtype_val).subtype_mk _⟩
+            continuous_snd).comp continuous_subtypeVal).subtype_mk _⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 
@@ -120,19 +120,19 @@ lemma probe_map_val (e : C(S, B)) (f : Y ⟶ Z) (p : (probe e).obj Y) :
 variable {u v w : Set B}
 
 /--
-The `SpaceOver` value assembled from `TopCat.ofHom ⟨_, continuous_subtype_val⟩ naturality _ _ _ :=
+The `SpaceOver` value assembled from `TopCat.ofHom ⟨_, continuous_subtypeVal⟩ naturality _ _ _ :=
 rfl`.
 -/
 def onSetVal (u : Set B) : onSet u ⟶ forget B where
-  app _ := TopCat.ofHom ⟨_, continuous_subtype_val⟩
+  app _ := TopCat.ofHom ⟨_, continuous_subtypeVal⟩
   naturality _ _ _ := rfl
 
 /--
 The `SpaceOver` value assembled from `TopCat.ofHom ⟨fun y ↦ ⟨y.val, h y.property⟩,
-continuous_subtype_val.subtype_mk _⟩ naturality _ _ _ := …`.
+continuous_subtypeVal.subtype_mk _⟩ naturality _ _ _ := …`.
 -/
 def onSetMap (h : u ⊆ v) : onSet u ⟶ onSet v where
-  app _ := TopCat.ofHom ⟨fun y ↦ ⟨y.val, h y.property⟩, continuous_subtype_val.subtype_mk _⟩
+  app _ := TopCat.ofHom ⟨fun y ↦ ⟨y.val, h y.property⟩, continuous_subtypeVal.subtype_mk _⟩
   naturality _ _ _ := rfl
 
 @[simp] lemma onSetMap_val (h : u ⊆ v) : onSetMap h ≫ onSetVal v = onSetVal u := rfl
@@ -156,11 +156,11 @@ def fiberOnSet (b : B) (hb : b ∈ u) : fiber b ⟶ onSet u :=
     fiberOnSet b hb ≫ onSetMap h = fiberOnSet b (h hb) := rfl
 
 /--
-The `SpaceOver` value assembled from `TopCat.ofHom ⟨_, continuous_subtype_val.fst⟩ naturality _ _ _
+The `SpaceOver` value assembled from `TopCat.ofHom ⟨_, continuous_subtypeVal.fst⟩ naturality _ _ _
 := rfl`.
 -/
 def probeFst (e : C(S, B)) : probe e ⟶ forget B where
-  app _ := TopCat.ofHom ⟨_, continuous_subtype_val.fst⟩
+  app _ := TopCat.ofHom ⟨_, continuous_subtypeVal.fst⟩
   naturality _ _ _ := rfl
 
 /--
@@ -171,8 +171,8 @@ def probeMap (e : C(S, B)) (e' : C(T, B)) (f : C(S, T)) (hf : ∀ s, e' (f s) = 
     probe e ⟶ probe e' where
   app _ := TopCat.ofHom
     ⟨fun p ↦ ⟨(p.val.1, f p.val.2), p.property.trans (hf _).symm⟩,
-     (continuous_subtype_val.fst.prodMk
-       (f.continuous.comp continuous_subtype_val.snd)).subtype_mk _⟩
+     (continuous_subtypeVal.fst.prodMk
+       (f.continuous.comp continuous_subtypeVal.snd)).subtype_mk _⟩
   naturality _ _ _ := rfl
 
 @[simp] lemma probeMap_id (e : C(S, B)) :
@@ -190,7 +190,7 @@ def probeMap (e : C(S, B)) (e' : C(T, B)) (f : C(S, T)) (hf : ∀ s, e' (f s) = 
 def ev (e : C(S, B)) (s : S) {b : B} (h : e s = b) : fiber b ⟶ probe e where
   app Y := TopCat.ofHom
     ⟨fun y ↦ ⟨(y.val, s), (show Y.π y.val = b from y.property).trans h.symm⟩,
-      (continuous_subtype_val.prodMk continuous_const).subtype_mk _⟩
+      (continuous_subtypeVal.prodMk continuous_const).subtype_mk _⟩
   naturality _ _ _ := rfl
 
 @[simp] lemma ev_fst (e : C(S, B)) (s : S) {b : B} (h : e s = b) :
@@ -202,11 +202,11 @@ def ev (e : C(S, B)) (s : S) {b : B} (h : e s = b) : fiber b ⟶ probe e where
 
 /--
 The `SpaceOver` value assembled from `TopCat.ofHom ⟨fun p ↦ ⟨p.val.1, p.property.symm ▸ h _⟩,
-continuous_subtype_val.fst.subtype_mk _⟩ …`.
+continuous_subtypeVal.fst.subtype_mk _⟩ …`.
 -/
 def probeOnSet (e : C(S, B)) (h : ∀ s, e s ∈ u) : probe e ⟶ onSet u where
   app _ := TopCat.ofHom
-    ⟨fun p ↦ ⟨p.val.1, p.property.symm ▸ h _⟩, continuous_subtype_val.fst.subtype_mk _⟩
+    ⟨fun p ↦ ⟨p.val.1, p.property.symm ▸ h _⟩, continuous_subtypeVal.fst.subtype_mk _⟩
   naturality _ _ _ := rfl
 
 @[simp] lemma ev_probeOnSet (e : C(S, B)) (s : S) {b : B} (h : e s = b) (hu : ∀ s, e s ∈ u) :
@@ -226,10 +226,10 @@ def post (e : C(S, B)) : SpaceOver S ⥤ SpaceOver B where
 
 /--
 The `SpaceOver` construction `baseChange` with data `⟨(probe e).obj Y, ⟨_,
-continuous_subtype_val.snd⟩⟩ map f := ⟨((probe e).map f).hom, fun _ ↦ rfl⟩ map_id …`.
+continuous_subtypeVal.snd⟩⟩ map f := ⟨((probe e).map f).hom, fun _ ↦ rfl⟩ map_id …`.
 -/
 def baseChange (e : C(S, B)) : SpaceOver B ⥤ SpaceOver S where
-  obj Y := ⟨(probe e).obj Y, ⟨_, continuous_subtype_val.snd⟩⟩
+  obj Y := ⟨(probe e).obj Y, ⟨_, continuous_subtypeVal.snd⟩⟩
   map f := ⟨((probe e).map f).hom, fun _ ↦ rfl⟩
   map_id _ := rfl
   map_comp _ _ := rfl

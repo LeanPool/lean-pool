@@ -189,7 +189,7 @@ lemma mass_degree {d : ℕ} (hd : 0 < d) (hds : d ≤ 2 ^ s) :
       gcongr
       linarith only [Real.add_one_le_exp 1]
     _ ≤ _ := by
-      rw [← Real.exp_nat_mul, mul_one, Real.exp_le_exp]
+      rw [← Real.exp_natCast_mul, mul_one, Real.exp_le_exp]
       exact_mod_cast Nat.le_self_pow (by decide : 2 ≠ 0) s
 
 lemma primary_le : primary s p ≤ level s p :=

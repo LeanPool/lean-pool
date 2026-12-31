@@ -87,7 +87,7 @@ theorem hullApprox_iteratedDeriv (n : ℕ) {k : ℝ} (hr : exp (-k) ≤ r)
       (hf.continuousOn_ball.mono sphere_subset_closedBall)
   · intro w hm
     refine (hb w hm).smul ?_
-    rw [norm_inv, norm_pow, hw hm, ← inv_pow, Real.exp_nat_mul]
+    rw [norm_inv, norm_pow, hw hm, ← inv_pow, Real.exp_natCast_mul]
     refine pow_le_pow_left₀ (inv_nonneg.mpr hr'.le) ?_ n
     simpa only [Real.exp_neg, inv_inv] using inv_anti₀ (Real.exp_pos _) hr
 

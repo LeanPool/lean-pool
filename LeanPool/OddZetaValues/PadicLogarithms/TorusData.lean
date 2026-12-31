@@ -69,7 +69,7 @@ theorem isLocallyConstant_gal [Finite I] (n : ℕ) :
   have h' := isLocallyConstant_modCyc n
   rw [IsLocallyConstant.iff_eventually_eq] at *
   intro σ
-  filter_upwards [h σ, (continuous_subtype_val.tendsto σ).eventually (h' σ)] with τ hτ hτ'
+  filter_upwards [h σ, (continuous_subtypeVal.tendsto σ).eventually (h' σ)] with τ hτ hτ'
   rw [gal_apply, gal_apply, hτ, hτ']
 
 theorem map_gal {n m : ℕ} [NeZero n] (h : m ∣ n) (σ : GK K) :

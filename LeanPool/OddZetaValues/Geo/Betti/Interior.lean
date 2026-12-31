@@ -172,7 +172,7 @@ theorem relPull_opens (u : C(D, X)) (v : C(E, Y)) (f : C(X, Y)) (g : C(D, E))
 theorem topCart_inter (U V : Set X) :
     TopCart (inclusion (inter_subset_left (s := U) (t := V)))
       (inclusion inter_subset_right) Subtype.val Subtype.val := by
-  refine TopCart.of_isEmbedding (.inclusion _) .subtypeVal continuous_subtype_val
+  refine TopCart.of_isEmbedding (.inclusion _) .subtypeVal continuous_subtypeVal
     (fun _ => rfl) ?_
   rw [Subtype.range_coe]
   exact fun x hx => ⟨⟨x, x.property, hx⟩, rfl⟩

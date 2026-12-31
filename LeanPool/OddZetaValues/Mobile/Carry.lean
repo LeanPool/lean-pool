@@ -443,7 +443,7 @@ lemma card_tile (e : Layout) (hr : 0 ≤ r) :
   apply le_trans (Nat.cast_le.mpr (Fintype.card_le_of_injective _ (tileEmb e r).injective))
   rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_sum, Fintype.card_prod,
     Nat.cast_mul, Nat.cast_pow, Real.exp_add, sq, ← Nat.cast_mul, ← Nat.cast_add,
-    Real.exp_nat_mul]
+    Real.exp_natCast_mul]
   gcongr
   · exact card_box hr
   · exact card_carry _

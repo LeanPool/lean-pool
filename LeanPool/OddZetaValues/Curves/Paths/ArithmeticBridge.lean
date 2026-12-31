@@ -57,7 +57,7 @@ private lemma descend (z : ℂ ⊗[k] A) (h : ∀ σ, twist σ z = z) :
   have hb (i) (σ : Gal(ℂ/k)) (w : ℂ ⊗[k] A) :
       σ (d.repr w i) = d.repr (twist σ w) i := by
     induction w with
-    | add _ _ e g => simp only [map_add, Finsupp.add_apply, e, g]
+    | add _ _ e g => simp only [map_add, add_apply, e, g]
     | tmul =>
       simp only [Module.Basis.baseChange_repr_tmul, twist, Algebra.TensorProduct.map_tmul,
         AlgEquiv.coe_toAlgHom, AlgHom.coe_id, id_eq, d]

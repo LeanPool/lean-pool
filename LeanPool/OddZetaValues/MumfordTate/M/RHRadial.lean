@@ -144,7 +144,7 @@ lemma continue_on_convex [NormedSpace ℝ E] {s : Set E} {y : E → U S} {u : E}
   · simp only [hu, ↓reduceDIte, segPath_refl, πpath.map_refl, q, path]
     exact trans_refl p
   obtain ⟨r, hr, hr'⟩ := isOpen_iff.mp (isOpen_U S) _ (y t).prop
-  have h := (continuous_subtype_val.continuousAt.comp
+  have h := (continuous_subtypeVal.continuousAt.comp
     (hy.continuousAt (ho.mem_nhds ht))).preimage_mem_nhds (ball_mem_nhds _ hr)
   obtain ⟨δ, hδ, hδ'⟩ := Metric.mem_nhds_iff.mp h
   filter_upwards [ho.mem_nhds ht, ball_mem_nhds t hδ] with t' ht' ht'δ

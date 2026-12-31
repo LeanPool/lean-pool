@@ -130,13 +130,13 @@ def target (l : ℂ) (j k : ZMod n) : ℂ :=
 theorem target_pow [NeZero n] (l : ℂ) (j k : ZMod n) :
     target l j k ^ n = exp l := by
   rw [target, mul_pow, ← map_pow, tateChar_pow, map_one, mul_one,
-    ← Complex.exp_nat_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne n))]
+    ← Complex.exp_natCast_mul, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne n))]
 
 theorem target_eq_iff [NeZero n] (l : ℂ) (j k : ZMod n) (b : ℤ) :
     target l j k = exp (periodShift l b / n) ↔ j-k = b := by
   have : exp (tatePeriod * b / n) = refHom (tateChar n b) := by
     rw [tateChar_intCast, map_zpow₀, show refHom (tateRoot n) = exp (tatePeriod / n) from
-      coe_tateRoot n, ← Complex.exp_int_mul]
+      coe_tateRoot n, ← Complex.exp_intCast_mul]
     ring_nf
   rw [target, periodShift, add_div, Complex.exp_add, this,
     mul_right_inj' (Complex.exp_ne_zero _), refHom.injective.eq_iff, (injective_tateChar n).eq_iff]
@@ -489,7 +489,7 @@ theorem expPoly_error (t : ℕ) (a z : ℂ) :
       rw [show (1:ℝ) = 1/2 + 1/2 by norm_num, Real.exp_add]
       nlinarith [Real.exp_pos (1/2)]
     rw [Real.exp_neg, le_inv_mul_iff₀ (Real.exp_pos _), mul_one,
-      ← mul_one (t:ℝ), Real.exp_nat_mul]
+      ← mul_one (t:ℝ), Real.exp_natCast_mul]
     exact (pow_le_pow_left₀ (Real.exp_pos _).le h1 t).trans
       (pow_le_pow_right₀ (by norm_num) (not_lt.mp h))
 
@@ -507,7 +507,7 @@ theorem small_V (hx : ‖x‖ ≤ m) : MatSmall (6*m) (V m x) := by
 
 theorem norm_eigenPow {s : ℝ} (hs : 0 ≤ s) (hα : ‖α⁻¹‖ ≤ ex s) (j : Fin m) :
     ‖α⁻¹ ^ j.val‖ ≤ ex (m*s) := by
-  rw [norm_pow, Real.exp_nat_mul]
+  rw [norm_pow, Real.exp_natCast_mul]
   exact (pow_le_pow_left₀ (norm_nonneg _) hα _).trans
     (pow_le_pow_right₀ (Real.one_le_exp hs) j.isLt.le)
 
@@ -568,7 +568,7 @@ theorem small_block [NeZero n] {t d : ℕ} {p : Fin t → ℂ} {s A : ℝ} (hs :
 theorem eig_error {s : ℝ} {a : ℂ} (ha : ‖a‖ ≤ s) (hx : ‖x‖ ≤ m) (t : ℕ) (j : Fin m) :
     ‖eig (exp a) (expPoly t a) x j - exp (a*x)‖ ≤ ex (-t + 9*s*m) := by
   have h : exp (a*x) = (exp a)⁻¹ ^ j.val * exp (a*(x+j.val)) := by
-    rw [mul_add, Complex.exp_add, mul_comm a (j.val:ℂ), Complex.exp_nat_mul,
+    rw [mul_add, Complex.exp_add, mul_comm a (j.val:ℂ), Complex.exp_natCast_mul,
       inv_pow, mul_left_comm, inv_mul_cancel₀ (pow_ne_zero _ (Complex.exp_ne_zero _)), mul_one]
   rw [eig, h, ← mul_sub]
   have hs := (norm_nonneg _).trans ha

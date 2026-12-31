@@ -106,7 +106,7 @@ lemma path_mk_eq_of_convex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
     have : Continuous (fun z : I × I => e (q z.2)) :=
       e.continuousOn.comp_continuous (by fun_prop) (fun z => (hq z.2).1)
     simp only [AffineMap.lineMap_apply_module']
-    exact ((continuous_subtype_val.comp continuous_fst).smul (this.sub cp)).add cp
+    exact ((continuous_subtypeVal.comp continuous_fst).smul (this.sub cp)).add cp
   · intro t; simp [e.left_inv (hp t).1]
   · intro t; simp [e.left_inv (hq t).1]
   · intro t u hu
@@ -140,7 +140,7 @@ theorem exists_sits_path [CManifold X] (γ : πpath x y) :
       simp [f, g, smoothTransition.zero_of_nonpos (show 3*t-1 ≤ 0 by linarith), e.left_inv hy.1]
     have right (t : ℝ) (ht : 2/3 < t) : f t = z := by
       simp [f, g, smoothTransition.one_of_one_le (show 1 ≤ 3*t-1 by linarith), e.left_inv hz.1]
-    let q : Path y z := ⟨⟨_, cont.comp continuous_subtype_val⟩,
+    let q : Path y z := ⟨⟨_, cont.comp continuous_subtypeVal⟩,
       left 0 (by norm_num), right 1 (by norm_num)⟩
     have eq (t : ℝ) : q.extend t = f t := by
       rcases lt_or_ge t 0 with ht | ht

@@ -108,7 +108,7 @@ lemma exists_split (n : ℕ) (hn : n.Coprime p) :
   have hi : ‖T.z i / (n : ℂ_[p])‖ < PadicComplex.expRadius p := by
     rw [norm_div, hnorm, div_one]; exact (T.small i).trans_le radius_le
   have h : (T.tau (T.logData.root n i) / NormedSpace.exp (T.z i / n)) ^ n = 1 := by
-    rw [div_pow, ← PadicComplex.LogTheory.exp_nat_mul hi, ← map_pow,
+    rw [div_pow, ← PadicComplex.LogTheory.exp_natCast_mul hi, ← map_pow,
       mul_div_cancel₀ _ (by exact_mod_cast NeZero.ne n), LogData.root_pow, exp_z]
     simp
   obtain ⟨s, -, hs⟩ := ((isPrimitiveRoot_tateRoot n).map_of_injective

@@ -73,7 +73,7 @@ lemma contains {s : Set X} (hs : IsPreconnected s) (sub : s ⊆ U)
   have h : IsLocallyConstant (fun y : s => P.idx (sub y.property)) := by
     rw [IsLocallyConstant.iff_eventually_eq]
     intro y
-    filter_upwards [continuous_subtype_val.continuousAt
+    filter_upwards [continuous_subtypeVal.continuousAt
       ((P.open_part _).mem_nhds (P.idx_mem (sub y.property)))] with z hz
     exact P.unique (P.idx_mem _) hz
   intro y hy

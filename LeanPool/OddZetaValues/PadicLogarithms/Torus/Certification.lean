@@ -464,7 +464,7 @@ private theorem eventually_eval (p : MvPolynomial I ℤ) :
       exact hp.trans ((pow_le_pow_right₀ hs (by decide : 1 ≤ 110)).trans (by
         exact (le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _)))
     _ ≤ exp (s^200) := by
-      rw [mul_comm, ← pow_succ, ← Real.exp_nat_mul, Nat.cast_add_one, Real.exp_le_exp]
+      rw [mul_comm, ← pow_succ, ← Real.exp_natCast_mul, Nat.cast_add_one, Real.exp_le_exp]
       refine (mul_le_mul_of_nonneg_right hd (by positivity)).trans ?_
       rw [← pow_succ']
       exact pow_le_pow_right₀ hs (by decide)

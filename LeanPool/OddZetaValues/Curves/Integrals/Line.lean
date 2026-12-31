@@ -93,7 +93,7 @@ def poleEquiv : Sol ι (poleLine p).R ≃ₜ poleDomain (poleMap p ι) where
       (Sol.polynomialHomeo ι).isOpenEmbedding.comp
         (Sol.isOpenEmbedding_restrict_away _ (poleLine p).d)
     rw [this.isInducing.continuous_iff]
-    exact (continuous_subtype_val : Continuous (Subtype.val : poleDomain (poleMap p ι) → ℂ)).congr
+    exact (continuous_subtypeVal : Continuous (Subtype.val : poleDomain (poleMap p ι) → ℂ)).congr
       (fun z => (polePt_t p ι z.val _).symm)
 
 theorem poleEquiv_apply (x) :

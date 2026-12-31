@@ -242,7 +242,7 @@ def Chart.subtype : Chart s X := by
     left_inv' := fun _ hx => Subtype.ext (hg _ hx)
     right_inv' := fun _ hx => hg _ hx
   }
-  exact RegChart.ofPartialEquiv e (isOpen_interior.preimage continuous_subtype_val)
+  exact RegChart.ofPartialEquiv e (isOpen_interior.preimage continuous_subtypeVal)
     isOpen_interior (fun _ _ => regAt_subtype_val)
     (fun _ hx => regAt_subtype.mpr <| regAt_id.congr
       ((isOpen_interior.eventually_mem hx).mono fun _ hy => (hg _ hy).symm))

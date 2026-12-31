@@ -94,7 +94,7 @@ lemma sub_preimage {t s : Set X} (hst : s ⊆ t) (h : SmallMV s d) :
 lemma union {s t : Set X} (hs : IsOpen s) (ht : IsOpen t)
     (ss : SmallMV s d) (st : SmallMV t d) (si : SmallMV ↑(s ∩ t) (d - 1)) :
     SmallMV ↑(s ∪ t) d := by
-  refine cover (hs.preimage continuous_subtype_val) (ht.preimage continuous_subtype_val)
+  refine cover (hs.preimage continuous_subtypeVal) (ht.preimage continuous_subtypeVal)
     (by rw [← preimage_union]; ext x; exact iff_of_true x.property trivial)
     (ss.sub_preimage subset_union_left) (st.sub_preimage subset_union_right) ?_
   rw [← preimage_inter]

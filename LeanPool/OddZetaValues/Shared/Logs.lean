@@ -29,9 +29,9 @@ def logSpace : Submodule ℚ ℂ where
   smul_mem' r z hz := by
     change IsIntegral ℚ (exp (r • z))
     apply IsIntegral.of_pow r.den_pos
-    rw [← exp_nat_mul, Rat.smul_def, ← mul_assoc,
+    rw [← exp_natCast_mul, Rat.smul_def, ← mul_assoc,
       show (r.den : ℂ) * r = (r.num : ℂ) by exact_mod_cast r.den_mul_eq_num]
-    rw [exp_int_mul]
+    rw [exp_intCast_mul]
     exact zpow_mem (show exp z ∈ qbar from hz) _
 
 @[simp] theorem mem_logSpace (z : ℂ) : z ∈ logSpace ↔ exp z ∈ qbar := Iff.rfl

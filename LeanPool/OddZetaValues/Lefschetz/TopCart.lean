@@ -317,8 +317,8 @@ lemma isPullback (s : TopCart a b c d) : IsPullback a b c d := by
 
 lemma of_isPullback (h : IsPullback a b c d) : TopCart a b c d := by
   let U := TopCat.of {p : B × C // c p.1 = d p.2}
-  let k : U ⟶ B := TopCat.ofHom ⟨_, continuous_subtype_val.fst⟩
-  let r : U ⟶ C := TopCat.ofHom ⟨_, continuous_subtype_val.snd⟩
+  let k : U ⟶ B := TopCat.ofHom ⟨_, continuous_subtypeVal.fst⟩
+  let r : U ⟶ C := TopCat.ofHom ⟨_, continuous_subtypeVal.snd⟩
   have s : TopCart k r c d := pullback c.hom.continuous d.hom.continuous
   let e := h.isoIsPullback B C s.isPullback
   have ha : e.hom ≫ k = a := h.isoIsPullback_hom_fst B C s.isPullback

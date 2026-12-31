@@ -347,10 +347,10 @@ variable {π : X ⟶ S} {π' : Y ⟶ S} {s : S.pt ℂ}
 
 /--
 The `Hom` construction `anSupport` with data `⟨fun x => x.1.support, pt.continuous_support.comp
-continuous_subtype_val⟩`.
+continuous_subtypeVal⟩`.
 -/
 def anSupport (π : X ⟶ S) (s : S.pt ℂ) : C(π.An s, X) :=
-  ⟨fun x => x.1.support, pt.continuous_support.comp continuous_subtype_val⟩
+  ⟨fun x => x.1.support, pt.continuous_support.comp continuous_subtypeVal⟩
 
 theorem regAt_eval {x : π.An s} {v : X.Raw} (h : X.RegAt x.1.support v) :
     PA k (fun y : π.An s => y.1.eval v) x :=
@@ -373,7 +373,7 @@ theorem support_an (w : f ≫ π' = π) (x : π.An s) :
 
 theorem isEmbedding_an [IsPreimmersion f] (w : f ≫ π' = π) :
     IsEmbedding (f.an (s := s) w) :=
-  IsEmbedding.of_comp (f.continuous_an w) continuous_subtype_val
+  IsEmbedding.of_comp (f.continuous_an w) continuous_subtypeVal
     (f.isEmbedding_pt.comp IsEmbedding.subtypeVal)
 
 theorem regAt_an_comp_iff [IsPreimmersion f] (w : f ≫ π' = π) {u : T → π.An s} :

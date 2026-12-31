@@ -395,7 +395,7 @@ theorem Kernel.size_chain (f : ∀ i, Kernel B (X (i + 1)) (X i)) (n : ℕ) :
 
 theorem Kernel.size_chain_le {n : ℕ} {h : ℝ} (g : ∀ i < n, ((f i).size : ℝ) ≤ Real.exp h) :
     ((chain f n).size : ℝ) ≤ Real.exp (n * h) := by
-  rw [size_chain, Nat.cast_prod, Real.exp_nat_mul]
+  rw [size_chain, Nat.cast_prod, Real.exp_natCast_mul]
   exact le_trans (Finset.prod_le_prod₀ (by intros; positivity)
     (fun i hi => g i (Finset.mem_range.mp hi))) (by simp)
 

@@ -49,7 +49,7 @@ lemma eventually_edgeBound (F : Family A α V) (n) (v) :
   obtain ⟨c,hc⟩ := A.holMat_growth F.ω n (F.ι v)
   filter_upwards [eventually_ge_atTop c] with C hC x y r u hr e i j
   have h : 2 ≤ exp r := by linarith [Real.add_one_le_exp r]
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact (hc _ h _ _ e u i j).trans (pow_le_pow_right₀ (by linarith) hC)
 
 namespace Route

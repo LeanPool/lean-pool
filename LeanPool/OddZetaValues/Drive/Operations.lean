@@ -51,7 +51,7 @@ lemma Vertex.baseChange_gal (V : Vertex K ι) (h : K ≤ L) (σ : GK L) :
 
 lemma Vertex.continuous_gal_baseChange {V : Vertex K ι} (hv : Continuous V.gal) (h : K ≤ L) :
     Continuous (V.baseChange h).gal :=
-  hv.comp (continuous_subtype_val.subtype_mk _)
+  hv.comp (continuous_subtypeVal.subtype_mk _)
 
 /--
 The `Deck` construction `baseChange` with data `{ D with gal := D.gal.comp (Subgroup.inclusion

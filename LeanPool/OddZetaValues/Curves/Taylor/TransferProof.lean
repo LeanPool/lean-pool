@@ -307,7 +307,7 @@ theorem arch_bound {l : Emb qbar → ℝ} {C : ℝ}
     cases b
     · simp only [Bool.toNat_false, pow_zero, inv_one]
       exact one_le_exp (add_nonneg front_nonneg (by positivity))
-    · rw [Bool.toNat_true, pow_one, exp_add, exp_nat_mul]
+    · rw [Bool.toNat_true, pow_one, exp_add, exp_natCast_mul]
       refine (L.inv_norm_eval_d_le ι (exp_pos R) _
         (by simpa [dist_eq_norm, exp_neg] using hd)).trans ?_
       rw [← norm_inv, ← map_inv₀]
@@ -329,7 +329,7 @@ theorem arch_bound {l : Emb qbar → ℝ} {C : ℝ}
     (pow_le_pow_left₀ (by positivity) (max_le (one_le_exp hR) hp) _) (by positivity)
     (exp_nonneg _))
   refine (mul_le_mul_of_nonneg_left z (exp_nonneg _)).trans ?_
-  rw [← exp_nat_mul, ← exp_add, ← exp_add, exp_le_exp]
+  rw [← exp_natCast_mul, ← exp_add, ← exp_add, exp_le_exp]
   linarith only [mul_le_mul_of_nonneg_left (wl v rfl)
     (show 0 ≤ (degree (L.map ρ):ℝ) + 1 by positivity)]
 

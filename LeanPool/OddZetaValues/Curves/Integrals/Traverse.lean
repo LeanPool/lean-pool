@@ -210,7 +210,7 @@ theorem tendsto_inverse_of_aug_one {β R T : Type*} {b : Bound}
     Tendsto (fun t => Ring.inverse (f t)) p (𝓝 (Ring.inverse g)) := by
   have hc : ContinuousOn (Ring.inverse : Series R β b → _) {v | aug v = 1} :=
     continuousOn_iff_continuous_domRestrict.mpr
-      (continuous_inverse_of_aug_one continuous_subtype_val (fun v => v.prop))
+      (continuous_inverse_of_aug_one continuous_subtypeVal (fun v => v.prop))
   exact (hc g hg).tendsto.comp (tendsto_nhdsWithin_iff.mpr ⟨hf, ha⟩)
 
 end Series
@@ -272,7 +272,7 @@ theorem shuffle (h : IsTraverse p x y V) : IsShuffle V := by
   rintro _ ⟨n, rfl⟩
   have he : Complex.exp (d n) = t := by
     unfold d
-    rw [Complex.exp_add, Complex.exp_log h0, Complex.exp_nat_mul,
+    rw [Complex.exp_add, Complex.exp_log h0, Complex.exp_natCast_mul,
       tatePeriod, Complex.exp_two_pi_mul_I, one_pow, mul_one]
   simp [z, he]
 

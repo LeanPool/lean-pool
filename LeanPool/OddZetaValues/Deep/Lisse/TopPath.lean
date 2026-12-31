@@ -44,11 +44,11 @@ def Frame.homeo [TopologicalSpace ι] [DiscreteTopology ι] (e : a.Frame U ι) :
   continuous_invFun := continuous_prod_of_discrete_right.mpr fun i =>
     (e.good i).continuous_graph.subtype_mk _
   continuous_toFun := by
-    refine (((Total.continuous_base a).comp continuous_subtype_val).subtype_mk _).prodMk ?_
+    refine (((Total.continuous_base a).comp continuous_subtypeVal).subtype_mk _).prodMk ?_
     apply IsLocallyConstant.continuous
     apply IsLocallyConstant.iff_isOpen_fiber.mpr
     intro i
-    convert (e.good i).isOpen_range_graph.preimage continuous_subtype_val using 1
+    convert (e.good i).isOpen_range_graph.preimage continuous_subtypeVal using 1
     ext z
     simp only [Set.mem_preimage, Set.mem_singleton_iff, mem_range_graph, Equiv.symm_apply_eq]
     exact ⟨fun h => ⟨⟨z.prop⟩, h.symm⟩, fun ⟨_, h⟩ => h.symm⟩
@@ -78,7 +78,7 @@ theorem isLocal_ofFiber {Z : Type*} [TopologicalSpace Z] {p : Z → X} (hp : IsC
         apply Subtype.ext
         change (e.symm (_, (e z').2)).val = z'.val
         rw [← this, Prod.mk.eta, e.symm_apply_apply] },
-    fun z => continuous_subtype_val.comp (e.symm.continuous.comp (continuous_id.prodMk
+    fun z => continuous_subtypeVal.comp (e.symm.continuous.comp (continuous_id.prodMk
       continuous_const))⟩
 theorem isLocal_iff : a.IsLocal ↔ IsCoveringMap (Total.base (a := a)) := by
   refine ⟨IsLocal.covering, fun h => (isLocal_ofFiber h).of_map

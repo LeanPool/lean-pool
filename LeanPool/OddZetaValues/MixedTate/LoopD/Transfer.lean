@@ -174,7 +174,7 @@ lemma height_test [Finite ι] (d : ℕ) (p : MvPolynomial (ι × ι) qbar) :
     rw [← Int.cast_natCast]
     apply v.abv_intCast_le
     rw [Int.cast_natCast, Nat.abs_cast, ← Nat.cast_pow,
-      ← mul_one (↑(d^2) : ℝ), Real.exp_nat_mul]
+      ← mul_one (↑(d^2) : ℝ), Real.exp_natCast_mul]
     have htwo : 2 ≤ exp (1 : ℝ) := by simpa [one_add_one_eq_two] using Real.add_one_le_exp 1
     exact (Nat.cast_le.mpr hn).trans ((factorial_le _).trans
       (pow_le_pow_left₀ (by norm_num) htwo _))

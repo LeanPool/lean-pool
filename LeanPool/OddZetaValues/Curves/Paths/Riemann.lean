@@ -254,7 +254,7 @@ lemma extend_pow (b : C.E) (u : Y → ℂ) (hu : ∀ x, u (C.e x) = x b) :
       exact (unit.map x).ne_zero⟩
   obtain ⟨z, hz⟩ := C.plot (riemannExistence := riemannExistence)
     ((algebraMap D.E R).comp D.pullA) unit g
-    (((continuous_subtype_val.comp D.e.continuous).comp (Sol.continuous_restrict _)).subtype_mk _)
+    (((continuous_subtypeVal.comp D.e.continuous).comp (Sol.continuous_restrict _)).subtype_mk _)
     (fun x a => D.comm_apply _ _) b
   obtain ⟨n, c, hc⟩ := IsLocalization.Away.surj r z
   refine ⟨n+1, c*r, fun x => ?_⟩

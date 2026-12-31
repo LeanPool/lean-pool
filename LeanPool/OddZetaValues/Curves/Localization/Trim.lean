@@ -291,12 +291,12 @@ private lemma circles_card : (Fintype.card (Circles A R) : ℝ) ≤ exp (T * h) 
 public lemma core_cost :
     (R ^ (110 * (A.card + 2))) ^ h ≤ exp (B * h) := by
   have Rp := P.geo.pos
-  rw [mul_comm B, Real.exp_nat_mul]
+  rw [mul_comm B, Real.exp_natCast_mul]
   gcongr
   calc
     _ ≤ exp R ^ (110 * (A.card + 2)) := by gcongr; linarith [Real.add_one_le_exp R]
     _ ≤ _ := by
-      rw [← Real.exp_nat_mul, Real.exp_le_exp]
+      rw [← Real.exp_natCast_mul, Real.exp_le_exp]
       push_cast
       have : (A.card : ℝ) + 2 ≤ 2 * R := by linarith [P.geo.card_le, P.geo.large]
       linarith [mul_le_mul_of_nonneg_right this Rp.le, P.B_big, sq_nonneg R]
@@ -316,7 +316,7 @@ private lemma curve_total (i : Circles A R) (hz : z ∈ (curve T i).rim)
     gcongr; linarith [P.exp_two, Real.exp_pos T]
   refine (D.total_bound (Real.exp_pos _)
     ((ball_subset_ball r).trans (P.curve_margin i hz)) hR hzu hd).trans ?_
-  rw [mul_comm C, Real.exp_nat_mul, ← Real.exp_nat_mul u, ← Real.exp_nat_mul d,
+  rw [mul_comm C, Real.exp_natCast_mul, ← Real.exp_natCast_mul u, ← Real.exp_natCast_mul d,
     ← Real.exp_add, ← Real.exp_sub, sub_neg_eq_add]
   push_cast
   gcongr
@@ -390,7 +390,7 @@ private lemma ratio_cost {m : ℕ}
         linarith [Real.add_one_le_exp (-(T/2) + T), P.T_lin, P.B_lin, P.geo.pos]
     refine le_trans (mul_le_mul (pow_le_pow_left₀ (by positivity) ratio m)
       (P.outer_total D hb) (D.total_nonneg _) (by positivity)) ?_
-    rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     have b20 : 20 ≤ B := by linarith [P.B_large]
     linarith [mul_le_mul_of_nonneg_right ml P.Tp.le,
       mul_le_mul_of_nonneg_right b20 (mul_nonneg P.Tp.le P.hp.le)]
@@ -402,7 +402,7 @@ private lemma ratio_cost {m : ℕ}
       _ ≤ _ := by linarith [Real.add_one_le_exp B, P.B_big, sq_nonneg R]
     refine le_trans (mul_le_mul (pow_le_pow_left₀ (by positivity) ratio m)
       (P.inner_total D a hb) (D.total_nonneg _) (by positivity)) ?_
-    rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
     linarith [mul_le_mul_of_nonneg_right mu P.Bp.le,
       mul_le_mul_of_nonneg_right P.T_sq P.hp.le, mul_nonneg P.Tp.le P.hp.le]
 

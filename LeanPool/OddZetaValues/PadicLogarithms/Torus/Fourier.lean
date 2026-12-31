@@ -49,7 +49,7 @@ theorem freq_add (k j : ℤ) (z : ℂ) :
 
 theorem freq_nat (k : ℕ) (z : ℂ) :
     freq k z = freq 1 z ^ k := by
-  simp [freq, ← exp_nat_mul]; congr 1; ring
+  simp [freq, ← exp_natCast_mul]; congr 1; ring
 
 /-- The `Fourier` value assembled from `Icc (-(n:ℤ)) (n:ℤ)`. -/
 abbrev band (n : ℕ) := Icc (-(n:ℤ)) (n:ℤ)
@@ -156,7 +156,7 @@ theorem Trig.divide {f : ℂ → ℂ} {n L : ℕ} (hf : Trig n f) (hL : 0 < L) :
   rcases hf with ⟨c,hc⟩
   have he (k : ℤ) (z : ℂ) (i : ℕ) :
       freq k ((z+i)/L) = freq k (z/L) * freq 1 (k/L) ^ i := by
-    simp only [freq, ← exp_nat_mul, ← exp_add, Int.cast_one]
+    simp only [freq, ← exp_natCast_mul, ← exp_add, Int.cast_one]
     congr 1; ring
   simp only [hc, he, ← mul_assoc]
   simp_rw [sum_comm (s := range L), ← mul_sum]
@@ -178,8 +178,8 @@ theorem Trig.divide {f : ℂ → ℂ} {n L : ℕ} (hf : Trig n f) (hL : 0 < L) :
     omega
   · have hL' : (L : ℂ) ≠ 0 := by exact_mod_cast hL.ne'
     have he' : freq 1 (k/L) ^ L = 1 := by
-      rw [freq, ← exp_nat_mul, show (L:ℂ) * _ = k * tatePeriod by push_cast; field_simp,
-        exp_int_mul, exp_tatePeriod, one_zpow]
+      rw [freq, ← exp_natCast_mul, show (L:ℂ) * _ = k * tatePeriod by push_cast; field_simp,
+        exp_intCast_mul, exp_tatePeriod, one_zpow]
     simp only [geom_sum_eq h, he', sub_self, zero_div, mul_zero]
     exact Trig.zero
 
@@ -532,7 +532,7 @@ theorem decay (d : ℕ) :
   have : L * (d*n/L+1) ≤ (d+1)*n := by
     rw [mul_add, mul_one, add_mul, one_mul]
     exact Nat.add_le_add (Nat.mul_div_le _ _) hL
-  rw [show -(n:ℝ)/2 = -(n*(1/2)) by ring, Real.exp_neg, Real.exp_nat_mul,
+  rw [show -(n:ℝ)/2 = -(n*(1/2)) by ring, Real.exp_neg, Real.exp_natCast_mul,
       ← one_div, le_div_iff₀ (by positivity),
       ← mul_assoc (L:ℝ), mul_assoc, ← mul_pow]
   rw [← mul_assoc] at hn

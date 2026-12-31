@@ -44,7 +44,7 @@ def blend (v : Fin (n + 1) → simplex m) : C(simplex n, simplex m) where
     Convex.sum_mem (BarycentricSimplex.convex _) (fun i _ => x.property.1 i) x.property.2
       (fun i _ => (v i).property)⟩
   continuous_toFun := (continuous_finsetSum _ fun i _ =>
-    ((continuous_apply i).comp continuous_subtype_val).smul continuous_const).subtype_mk _
+    ((continuous_apply i).comp continuous_subtypeVal).smul continuous_const).subtype_mk _
 
 theorem blend_val (v : Fin (n + 1) → simplex m) (x) :
     (blend v x).val = ∑ i, x.val i • (v i).val := rfl
@@ -105,7 +105,7 @@ theorem blend_const (p : simplex m) :
 def clock (b : Fin (n + 1) → Fin 2) : C(simplex n, unitInterval) where
   toFun x := ⟨(simplexMap (m := 1) b x).val 1,
     (simplexMap (m := 1) b x).property.1 _, BarycentricSimplex.le_one _ _⟩
-  continuous_toFun := ((continuous_apply _).comp (continuous_subtype_val.comp
+  continuous_toFun := ((continuous_apply _).comp (continuous_subtypeVal.comp
     (simplexMap (m := 1) b).continuous)).subtype_mk _
 
 theorem clock_simplexMap (b : Fin (m + 1) → Fin 2)
@@ -361,9 +361,9 @@ abbrev cmRestrict {D E : Type} [TopologicalSpace D] [TopologicalSpace E]
     (f : C(D, E)) (U : Set E) (h : ∀ x, f x ∈ U) : C(D, U) :=
   ⟨_, f.continuous.subtype_mk h⟩
 
-/-- The `Test` construction `cmVal` with data `⟨Subtype.val, continuous_subtype_val⟩`. -/
+/-- The `Test` construction `cmVal` with data `⟨Subtype.val, continuous_subtypeVal⟩`. -/
 abbrev cmVal {D : Type} [TopologicalSpace D] (U : Set D) : C(U, D) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The `sub` construction for `Test`. -/
 @[implicit_reducible]

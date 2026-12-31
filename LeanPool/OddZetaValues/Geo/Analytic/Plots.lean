@@ -397,7 +397,7 @@ lemma regAt_subtype {p : Y → Prop} {h : X → Subtype p} :
 @[fun_prop]
 lemma regAt_subtype_val {p : X → Prop} {x : Subtype p} :
     RegAt k (fun y => y.1) x :=
-  regAt_induced Subtype.val continuous_subtype_val
+  regAt_induced Subtype.val continuous_subtypeVal
 
 lemma RegAt.subtype_val {p : Y → Prop} {h : X → Subtype p} (hh : RegAt k h x) :
     RegAt k (fun x => (h x : Y)) x := regAt_subtype.mp hh

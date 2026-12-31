@@ -33,7 +33,7 @@ related to map composition, consider
 @[expose] public section
 noncomputable section
 open CategoryTheory
-open FreeAbelianGroup (of)
+open FreeAddCommGroup (of)
 
 namespace OAI.NumberTheory.Transcendence
 
@@ -52,8 +52,8 @@ attribute [local simp] Cell.functor_comp_obj Cell.functor_id_obj
 namespace ZArrow
 variable (F : C ⥤ D) {X Y Z : C}
 
-/-- The `ZArrow` value assembled from `FreeAbelianGroup.map F.map`. -/
-def mapZAdd : (X ⟶ℤ Y) →+ (F.obj X ⟶ℤ F.obj Y) := FreeAbelianGroup.map F.map
+/-- The `ZArrow` value assembled from `FreeAddCommGroup.map F.map`. -/
+def mapZAdd : (X ⟶ℤ Y) →+ (F.obj X ⟶ℤ F.obj Y) := FreeAddCommGroup.map F.map
 
 /-- Applying a functor to formal sums. -/
 def mapZ (f : X ⟶ℤ Y) : F.obj X ⟶ℤ F.obj Y := mapZAdd F f
@@ -72,27 +72,27 @@ def mapZ (f : X ⟶ℤ Y) : F.obj X ⟶ℤ F.obj Y := mapZAdd F f
   map_zsmul (mapZAdd F) n f
 
 @[simp] lemma mapZ_of (f : X ⟶ Y) : mapZ F (of f) = of (F.map f) :=
-  FreeAbelianGroup.map_of_apply _
+  FreeAddCommGroup.map_of_apply _
 
 @[simp] lemma mapZ_comp (f : X ⟶ℤ Y) (g : Y ⟶ℤ Z) :
     mapZ F (comp f g) = comp (mapZ F f) (mapZ F g) := by
-  induction f using FreeAbelianGroup.induction_on <;> try solve | simp [*]
-  induction g using FreeAbelianGroup.induction_on <;> simp_all
+  induction f using FreeAddCommGroup.induction_on <;> try solve | simp [*]
+  induction g using FreeAddCommGroup.induction_on <;> simp_all
 
 @[simp] lemma mapZ_delta {ι : Type*} (X : ι → C) (i j : ι) :
     mapZ F (delta X i j) = delta (fun i => F.obj (X i)) i j := by
   obtain rfl | ne := eq_or_ne i j <;> simp_all
 
 @[simp] lemma id_mapZ (f : X ⟶ℤ Y) : mapZ (𝟭 C) f = f := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*]
 
 @[simp] lemma comp_mapZ (G : D ⥤ E) (f : X ⟶ℤ Y) :
     mapZ (F ⋙ G) f = mapZ G (mapZ F f) := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*]
 
 lemma naturality {F G : C ⥤ D} (τ : F ⟶ G) (f : X ⟶ℤ Y) :
     comp (mapZ F f) (of (τ.app Y)) = comp (of (τ.app X)) (mapZ G f) := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*]
 
 lemma mapZ_sum {ι : Type*} (s : Finset ι) (f : ι → (X ⟶ℤ Y)) :
     mapZ F (∑ i ∈ s, f i) = ∑ i ∈ s, mapZ F (f i) :=

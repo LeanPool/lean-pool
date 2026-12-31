@@ -283,7 +283,7 @@ public theorem schottky {s : ℝ} (hs : 0 ≤ s) (hsr : s < r)
   have hn : ∀ x ∈ ball c r, ∀ m : ℤ, g x / τ ≠ m := by
     intro x hx m e
     apply h1 x hx
-    rw [← ge x hx, (div_eq_iff ht).mp e, Complex.exp_int_mul_two_pi_mul_I]
+    rw [← ge x hx, (div_eq_iff ht).mp e, Complex.exp_intCast_mul_two_pi_mul_I]
   rw [← ge z (closedBall_subset_ball hsr hz), Complex.norm_exp, Real.log_exp, ← gc]
   refine (Complex.abs_re_le_norm _).trans ?_
   have bd := omit_int_bound hs hsr (gd.div_const τ) hn hz
@@ -372,7 +372,7 @@ public theorem schottky_small {R : ℝ} (hR : 100 ≤ R)
     gcongr
     exact le_trans (Real.exp_le_exp.mpr (by norm_num)) half
   have be : Real.exp 44 ≤ R^15 := calc
-    _ = Real.exp (1/2) ^ 88 := by rw [← Real.exp_nat_mul]; norm_num
+    _ = Real.exp (1/2) ^ 88 := by rw [← Real.exp_natCast_mul]; norm_num
     _ ≤ 2 ^ 88 := by gcongr
     _ ≤ 100 ^ 15 := by norm_num
     _ ≤ _ := by gcongr

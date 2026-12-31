@@ -77,7 +77,7 @@ lemma of_local [MetrizableSpace X]
   obtain ⟨s, hs, hx, ⟨_, _⟩⟩ := h x
   let y : s := ⟨x, hx⟩
   obtain ⟨u, ⟨hu, cu⟩, ht⟩ := (contractible_basis y).mem_iff.mp
-    (continuous_subtype_val.continuousAt.preimage_mem_nhds ht)
+    (continuous_subtypeVal.continuousAt.preimage_mem_nhds ht)
   exact ⟨_, hs.isOpenEmbedding_subtypeVal.image_mem_nhds.mpr hu,
     image_subset_iff.mpr ht,
     (IsEmbedding.subtypeVal.homeomorphImage u).contractibleSpace_iff.mp cu⟩
@@ -159,7 +159,7 @@ lemma sub_preimage {t s : Set X} (hst : s ⊆ t) (h : MVFinite s) :
 lemma union {s t : Set X} (hs : IsOpen s) (ht : IsOpen t)
     (fs : MVFinite s) (ft : MVFinite t) (fst : MVFinite ↑(s ∩ t)) :
     MVFinite ↑(s ∪ t) := by
-  refine cover (hs.preimage continuous_subtype_val) (ht.preimage continuous_subtype_val)
+  refine cover (hs.preimage continuous_subtypeVal) (ht.preimage continuous_subtypeVal)
     (by rw [← preimage_union]; exact eq_univ_of_forall fun x => x.property)
     (fs.sub_preimage subset_union_left) (ft.sub_preimage subset_union_right) ?_
   rw [← preimage_inter]

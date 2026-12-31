@@ -206,7 +206,7 @@ private theorem norm_choose (n k : ℕ) : ‖(n.choose k : K)‖ ≤ exp (n * fe
   split
   · rw [mul_zero, Real.exp_zero]
     exact IsUltrametricDist.norm_natCast_le_one ..
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   have h := Nat.norm_cast_le (α := K) (n.choose k)
   rw [norm_one, mul_one] at h
   exact h.trans <|
@@ -222,7 +222,7 @@ theorem shiftMatrix (p q : ℕ) {x : K} (ha : 0 ≤ a) (hx : ‖x‖ ≤ exp a) 
       (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr j.isLt.le) fee_nonneg))
   rw [norm_pow]
   exact (pow_le_pow_left₀ (norm_nonneg _) hx _).trans (by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by omega)) ha))
 
 theorem trim (p q : ℕ) {x : K} (ha : 0 ≤ a) (hx : ‖x‖ ≤ exp a) :

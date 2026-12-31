@@ -61,14 +61,14 @@ namespace ZArrow
 variable {X Y : C}
 
 lemma act_of' (P : Cᵒᵖ ⥤ Cx) (f : X ⟶ Y) :
-    app₀ (act P) (FreeAbelianGroup.of f) = P.map f.op := act_of P f
+    app₀ (act P) (FreeAddCommGroup.of f) = P.map f.op := act_of P f
 
 lemma act_comp' (P : Cᵒᵖ ⥤ Cx) {Z : C} (f : X ⟶ℤ Y) (g : Y ⟶ℤ Z) :
     app₀ (act P) (comp f g) = act P g ≫ act P f := act_comp P f g
 
 lemma act_nat_apply (α : NatX P Q) (f : X ⟶ℤ Y) (x : (P.obj (op Y)).E n) :
     (act Q f).f n ((α.app _).f n x) = (α.app _).f n ((act P f).f n x) := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*, α.naturality_apply]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*, α.naturality_apply]
 
 lemma act_nat (α : NatX P Q) (f : X ⟶ℤ Y) :
     (act Q f).comp (α.app _) = (α.app _).comp (act P f) := by
@@ -77,11 +77,11 @@ lemma act_nat (α : NatX P Q) (f : X ⟶ℤ Y) :
 
 lemma act_mapZ (Q : Dᵒᵖ ⥤ Cx.{z}) (F : C ⥤ D) (f : X ⟶ℤ Y) :
     app₀ (act Q) (mapZ F f) = act (F.op ⋙ Q) f := by
-  induction f using FreeAbelianGroup.induction_on <;> simp [*]
+  induction f using FreeAddCommGroup.induction_on <;> simp [*]
 
 lemma act_linear (P : Cᵒᵖ ⥤ Cx.{w}) (R : Type*) [Ring R] [ScalarF R P] (f : X ⟶ℤ Y) :
     (act P f).Linear R := by
-  induction f using FreeAbelianGroup.induction_on
+  induction f using FreeAddCommGroup.induction_on
   · rw [map_zero]; exact Cx.Hom.linear_zero
   · rw [act_of]; exact Cx.linear_map P _
   · rw [map_neg]; exact Cx.Hom.Linear.neg ‹_›

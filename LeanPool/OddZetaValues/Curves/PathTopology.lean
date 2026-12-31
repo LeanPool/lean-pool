@@ -131,7 +131,7 @@ theorem path_class_eq {s : Set Y} (hs : IsSimplyConnected s)
     ⟨⟨fun t => ⟨r t, hr (mem_range_self _)⟩,r.continuous.subtype_mk _⟩,
       Subtype.ext r.source, Subtype.ext r.target⟩
   exact eq.mpr ((SimplyConnectedSpace.paths_homotopic (lift p hp) (lift q hq)).map
-    ⟨_, continuous_subtype_val⟩)
+    ⟨_, continuous_subtypeVal⟩)
 
 variable [LocallyPathConnectedSpace Y] [TopologicalSpace X]
 
@@ -242,7 +242,7 @@ theorem exists_good_disk (hx : 0 < cdim x) {s t : Set X}
   have := e.contractibleSpace
   refine ⟨u, ho.mem_nhds xu, hsub, inferInstanceAs (SimplyConnectedSpace u),?_⟩
   rw [← Subtype.image_preimage_val]
-  apply IsPathConnected.image _ continuous_subtype_val
+  apply IsPathConnected.image _ continuous_subtypeVal
   rw [← e.symm.isPathConnected_preimage, ← compl_compl t, preimage_compl, preimage_compl]
   refine Set.Countable.isPathConnected_compl_of_one_lt_rank ?_
     ((ht.preimage Subtype.val_injective).preimage e.symm.injective)

@@ -228,7 +228,7 @@ The `Curves` construction `plotMap` with data `⟨fun z => p z, continuous_iff_c
 -/
 def plotMap : C(s, C) :=
   ⟨fun z => p z, continuous_iff_continuousAt.mpr fun z =>
-    (hp _ z.prop).continuousAt.comp continuous_subtype_val.continuousAt⟩
+    (hp _ z.prop).continuousAt.comp continuous_subtypeVal.continuousAt⟩
 
 theorem horizontal_transport (hs : IsOpen s)
     (ω : α → OneForm C) (F : ℂ → Series ℂ α b)

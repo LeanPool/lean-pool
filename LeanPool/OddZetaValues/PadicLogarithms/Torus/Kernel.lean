@@ -336,7 +336,7 @@ theorem peeled_mul (l : ℂ) (Q : ℂ[X]) (x : ℂ) (i j : Fin m) :
     (peeled m l Q x * V m x) i j =
       V m x i j * (exp (-l*(x+j.val)) * Q.eval (x+j.val)) := by
   rw [peeled, smul_mul_assoc, Matrix.smul_apply, dataset_mul, smul_eq_mul, eig,
-    mul_add, Complex.exp_add, mul_comm (-l) (j.val : ℂ), Complex.exp_nat_mul, Complex.exp_neg]
+    mul_add, Complex.exp_add, mul_comm (-l) (j.val : ℂ), Complex.exp_natCast_mul, Complex.exp_neg]
   ring
 
 theorem peeled_shift (l : ℂ) (Q : ℂ[X]) (x : ℂ) (d : ℤ) (i j : Fin m)
@@ -394,14 +394,14 @@ theorem transform_wave {l y : ℂ} (hy : y ^ n = exp l) :
   set r := exp (l / n) / y
   have hr : r^n = 1 := by
     unfold r
-    rw [div_pow, ← Complex.exp_nat_mul, mul_div_cancel₀ _ hn, hy,
+    rw [div_pow, ← Complex.exp_natCast_mul, mul_div_cancel₀ _ hn, hy,
       div_self (Complex.exp_ne_zero _)]
   rw [transform_eq]
   trans ((∑ a ∈ range n, r^a) / (n : ℂ)) • F.step l
   · rw [← Fin.sum_univ_eq_sum_range, Finset.sum_div, Finset.sum_smul]
     refine sum_congr rfl fun a _ => ?_
     rw [Flow.eval_wave, smul_smul, weight, coord,
-      show l * (a.val / (n : ℂ)) = a.val * (l / (n : ℂ)) by ring, Complex.exp_nat_mul]
+      show l * (a.val / (n : ℂ)) = a.val * (l / (n : ℂ)) by ring, Complex.exp_natCast_mul]
     congr 1
     dsimp [r]
     rw [div_eq_mul_inv (exp _), mul_pow]

@@ -321,7 +321,7 @@ private theorem pad {n : ℕ} (hn : (n : ℝ) ≤ exp s.Λ * s.k) (d : ℕ) (hd 
         have h : 2 ≤ exp s.Λ := by linarith [v.slack1, add_one_le_exp s.Λ]
         exact mul_le_mul_of_nonneg_right (by nlinarith) v.k_pos.le
   refine (pow_le_pow_left₀ (by positivity) sum _).trans ?_
-  rw [mul_pow, ← exp_nat_mul]
+  rw [mul_pow, ← exp_natCast_mul]
   have : (d : ℝ) ≤ s.Λ := (Nat.cast_le.mpr hd).trans v.slack_b
   exact mul_le_mul_of_nonneg_right
     (exp_le_exp.mpr (by nlinarith [v.slack0]))
@@ -349,7 +349,7 @@ private theorem double : 2 * exp s.Λ ≤ exp (2*s.Λ) := by
 
 theorem slant : 2 * exp s.Λ * (s.k : ℝ)^s.h ≤ (2 : ℝ)^s.sensor.τ := by
   refine (mul_le_mul_of_nonneg_right v.double (by positivity)).trans ?_
-  conv_lhs => rhs; rw [← exp_log v.k_pos, ← exp_nat_mul]
+  conv_lhs => rhs; rw [← exp_log v.k_pos, ← exp_natCast_mul]
   rw [← exp_add, show s.sensor.τ = _ * s.bits from rfl, s.rate, exp_le_exp]
   linarith [v.reserve, v.rise (n := 2) (by decide), v.slack0]
 

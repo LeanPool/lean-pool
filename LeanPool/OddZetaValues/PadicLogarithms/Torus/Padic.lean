@@ -209,8 +209,8 @@ theorem norm_exp_le (h : Small x) : ‖exp x‖ ≤ 1 := by
 theorem exp_add (hx : Small x) (hy : Small y) : exp (x+y) = exp x * exp y :=
   LogTheory.exp_add hx.lt hy.lt
 
-theorem exp_nat_mul (h : Small x) (n : ℕ) : exp (n*x) = exp x ^ n :=
-  LogTheory.exp_nat_mul h.lt n
+theorem exp_natCast_mul (h : Small x) (n : ℕ) : exp (n*x) = exp x ^ n :=
+  LogTheory.exp_natCast_mul h.lt n
 
 theorem mul_exp_neg (h : Small x) : exp x * exp (-x) = 1 := by
   rw [← h.exp_add h.neg, add_neg_cancel, NormedSpace.exp_zero]
@@ -225,7 +225,7 @@ theorem norm_coeff (h : Small x) (n : ℕ) :
     ‖x^n / n.factorial‖ ≤ Real.exp (-n) := by
   have hf : (n.factorial : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
   rw [norm_div, norm_pow, div_le_iff₀ (norm_pos_iff.mpr hf),
-    ← mul_neg_one (n : ℝ), Real.exp_nat_mul]
+    ← mul_neg_one (n : ℝ), Real.exp_natCast_mul]
   refine (pow_le_pow_left₀ (norm_nonneg _) h n).trans ?_
   rw [mul_pow]
   refine mul_le_mul_of_nonneg_left (le_trans ?_ (LogTheory.le_norm_factorial p _ n))
@@ -294,7 +294,7 @@ theorem exp_point (hn : ‖(n : ℂ_[p])⁻¹‖ ≤ 1) (hl : Small l)
   rw [show l * point p a j = (l/n)*a.val + l*j.val by unfold point coord; ring,
     (ha.mul_right (natCast_mem (integers _) _)).exp_add
       (hl.mul_right (natCast_mem (integers _) _)),
-    mul_comm (l/n), mul_comm l, ha.exp_nat_mul, hl.exp_nat_mul]
+    mul_comm (l/n), mul_comm l, ha.exp_natCast_mul, hl.exp_natCast_mul]
 
 theorem split_term (hn : ‖(n : ℂ_[p])⁻¹‖ ≤ 1) (hl : Small l)
     (hy : y = y' * exp (l / n)) (t : ℕ) (Q : (ℂ_[p])[X]) (i k j : Fin m) (a : Fin n) :

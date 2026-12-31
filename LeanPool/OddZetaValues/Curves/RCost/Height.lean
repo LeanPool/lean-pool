@@ -397,7 +397,7 @@ theorem middle_le
     cost g ≤ cost f + cost h + (p+q : ℝ)*err E n := by
   refine (hg.cost_exact_le_of_bound hf hh hi hj (LinearMap.exact_iff.mpr he)
     (b.light.const_mul (p : ℝ)) (b.light.const_mul (q : ℝ))
-    (by simpa only [exp_nat_mul]) (by simpa only [exp_nat_mul])).trans ?_
+    (by simpa only [exp_natCast_mul]) (by simpa only [exp_natCast_mul])).trans ?_
   linear_combination
     b.scale_exp ((LinearMap.finrank_le_finrank_of_injective hi).trans d) p +
     b.scale_exp ((LinearMap.finrank_le_finrank_of_surjective hj).trans d) q
@@ -408,7 +408,7 @@ theorem le_middle
     cost f + cost h ≤ cost g + (p+q+1 : ℝ)*err E n := by
   refine (hg.le_cost_exact_of_bound hf hh hi hj (LinearMap.exact_iff.mpr he)
     (b.light.const_mul (p : ℝ)) (b.light.const_mul (q : ℝ))
-    (by simpa only [exp_nat_mul]) (by simpa only [exp_nat_mul])).trans ?_
+    (by simpa only [exp_natCast_mul]) (by simpa only [exp_natCast_mul])).trans ?_
   have di := (LinearMap.finrank_le_finrank_of_injective hi).trans d
   linear_combination
     b.scale_exp di p + b.sized di (b.log_small d) +

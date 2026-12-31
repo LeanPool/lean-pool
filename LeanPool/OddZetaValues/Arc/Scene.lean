@@ -68,7 +68,7 @@ lemma Test.small_run (hp : Test gr d p)
     · exact hg' i j
   have hb := Real.one_le_exp hu
   intro i j
-  rw [run_apply, MvPolynomial.aeval_def, Real.exp_add, Real.exp_nat_mul]
+  rw [run_apply, MvPolynomial.aeval_def, Real.exp_add, Real.exp_natCast_mul]
   refine (MvPolynomial.norm_eval₂Hom_le_pow ?_ hb he _).trans
     (mul_le_mul (hp.norm i j) (pow_le_pow_right₀ hb (hp.degree i j))
       (by positivity) (Real.exp_pos _).le)

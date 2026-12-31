@@ -132,7 +132,7 @@ theorem denom_succ_dvd (m k : ℕ) :
       have := Nat.factorization_lt p hz
       omega
     rw [sum_boole, this, card_range, Nat.cast_id]
-  rw [Nat.factorization_mul (denom.ne_zero _ _) hz, Finsupp.add_apply,
+  rw [Nat.factorization_mul (denom.ne_zero _ _) hz, add_apply,
     denom.factorization _ (Nat.le_succ m) hp, denom.factorization _ le_rfl hp,
     ← hcnt, ← sum_add_distrib]
   refine sum_le_sum fun b _ => ?_

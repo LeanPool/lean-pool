@@ -266,7 +266,7 @@ lemma coe_toU {z : ℂ} (h : z ∈ U A) : (toU A z : ℂ) = z := by rw [toU_of_m
 
 lemma map_coe_nhds_U (x : U A) :
     map (fun y : U A => (y : ℂ)) (𝓝 x) = 𝓝 (x : ℂ) :=
-  (map_nhds_subtype_val x).trans ((isOpen_U A).nhdsWithin_eq x.prop)
+  (map_nhds_subtypeVal x).trans ((isOpen_U A).nhdsWithin_eq x.prop)
 
 lemma map_toU_nhds (x : U A) :
     map (toU A) (𝓝 (x : ℂ)) = 𝓝 x := by
@@ -342,20 +342,20 @@ lemma map_inclusion_eq_direct {s : Set ℂ} (hs : Convex ℝ s) (hsU : s ⊆ U A
 
 lemma eventually_segment_subset_U (x : U A) :
     ∀ᶠ y : U A in 𝓝 x, segment ℝ (x : ℂ) y ⊆ U A :=
-  continuous_subtype_val.continuousAt.eventually <|
+  continuous_subtypeVal.continuousAt.eventually <|
     eventually_segment_subset (isOpen_U A)
       (by rw [segment_same]; exact singleton_subset_iff.mpr x.prop)
 
 lemma eventually_direct_trans (h : segment ℝ (x : ℂ) y ⊆ U A) :
     ∀ᶠ z in 𝓝 y, (direct x y).trans (direct y z) = direct x z := by
   obtain ⟨t, hsub, ho, hc, hx, hy⟩ := exists_open_convex_of_segment_subset (isOpen_U A) h
-  exact (continuous_subtype_val.continuousAt.eventually (ho.eventually_mem hy)).mono
+  exact (continuous_subtypeVal.continuousAt.eventually (ho.eventually_mem hy)).mono
     fun z hz => direct_trans hc hsub hx hy hz
 
 lemma eventually_direct_trans_left (h : segment ℝ (y : ℂ) z ⊆ U A) :
     ∀ᶠ x in 𝓝 y, (direct x y).trans (direct y z) = direct x z := by
   obtain ⟨t, hsub, ho, hc, hy, hz⟩ := exists_open_convex_of_segment_subset (isOpen_U A) h
-  exact (continuous_subtype_val.continuousAt.eventually (ho.eventually_mem hy)).mono
+  exact (continuous_subtypeVal.continuousAt.eventually (ho.eventually_mem hy)).mono
     fun x hx => direct_trans hc hsub hx hy hz
 
 /-- Moving both endpoints. -/
@@ -363,7 +363,7 @@ lemma eventually_direct_square (h : segment ℝ (x : ℂ) y ⊆ U A) :
     ∀ᶠ p in 𝓝 (x,y), (direct x y).trans (direct y p.2) =
       (direct x p.1).trans (direct p.1 p.2) := by
   obtain ⟨t, hsub, ho, hc, hx, hy⟩ := exists_open_convex_of_segment_subset (isOpen_U A) h
-  have ho' := ho.preimage (continuous_subtype_val (p := (· ∈ U A)))
+  have ho' := ho.preimage (continuous_subtypeVal (p := (· ∈ U A)))
   exact ((ho'.prod ho').eventually_mem (x := (x,y)) ⟨hx,hy⟩).mono fun p hp =>
     (direct_trans hc hsub hx hy hp.2).trans (direct_trans hc hsub hx hp.1 hp.2).symm
 

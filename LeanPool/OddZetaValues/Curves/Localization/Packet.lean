@@ -295,7 +295,7 @@ private lemma group_norm (s : Finset (Fiber m.f y)) (u : Finset (πpath x y)) :
     ∑ p ∈ u, ‖groupWeights m s p‖ ≤ ∑ i ∈ s, ‖m.weight i.z‖ := by
   classical
   unfold groupWeights
-  simp only [Finsupp.finsetSum_apply]
+  simp only [sum_apply]
   refine (Finset.sum_le_sum (fun p _ => norm_sum_le ..)).trans ?_
   rw [Finset.sum_comm]
   refine Finset.sum_le_sum (fun i _ => ?_)
@@ -322,7 +322,7 @@ private lemma raw_short (carrierClaim : CarrierClaim) (hy : InCore R y)
     {p} (hp : p ∈ (raw m y).support) :
     Short R ⌈overhead R * X ^ 2⌉₊ p := by
   classical
-  rw [Finsupp.mem_support_iff, raw, groupWeights, Finsupp.finsetSum_apply] at hp
+  rw [Finsupp.mem_support_iff, raw, groupWeights, sum_apply] at hp
   obtain ⟨i,hi,hpi⟩ := Finset.exists_ne_zero_of_sum_ne_zero hp
   rw [Finsupp.single_apply] at hpi
   split at hpi
@@ -351,7 +351,7 @@ private lemma tiny : (1 / 10 : ℝ)^h * 2 ≤ exp (-(h : ℝ)) := by
     have h := Real.add_one_le_exp (-1/2)
     rw [show (-1:ℝ) = -1/2 + -1/2 by norm_num, Real.exp_add]
     exact le_trans (by norm_num) (mul_le_mul h h (by norm_num) (Real.exp_nonneg _))
-  rw [show -(h : ℝ) = h * (-1 : ℝ) by ring, Real.exp_nat_mul, mul_comm]
+  rw [show -(h : ℝ) = h * (-1 : ℝ) by ring, Real.exp_natCast_mul, mul_comm]
   refine le_trans ?_ (pow_le_pow_left₀ (by norm_num) small h)
   rw [mul_pow]
   gcongr

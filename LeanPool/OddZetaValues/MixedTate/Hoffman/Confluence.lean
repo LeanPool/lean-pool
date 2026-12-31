@@ -131,7 +131,7 @@ theorem On.proj_on (h : On p P) : On p (proj P) :=
 theorem On.halve (h : On p (P + P)) : On p P := by
   intro w hw
   apply h
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   omega
 
 /-- The `Confluence` value assembled from `extend G P t`. -/

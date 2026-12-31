@@ -46,7 +46,7 @@ theorem Frame.zero_of_tracePoly (F : A.Frame ι)
     u = 0 := by
   apply (A.traceDual F.toBasis).repr.injective
   ext i
-  rw [map_zero, Finsupp.zero_apply, ← (A.dual F.toBasis).symm.trace,
+  rw [map_zero, zero_apply, ← (A.dual F.toBasis).symm.trace,
     ← F.algebraMap_tracePoly (A.reg.mul_mem hu (F.mem_reg i)), h, map_zero]
 
 end Cover

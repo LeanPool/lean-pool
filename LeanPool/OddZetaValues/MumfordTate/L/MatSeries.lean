@@ -145,7 +145,7 @@ theorem paid_matSeries_coeff {a b : ℝ} (hr : exp (-a) ≤ r)
     (hb : ∀ z ∈ sphere x r, ‖f z‖ ≤ exp b) (n : ℕ) :
     Paid (b + n * a) ((matSeries x f).map (PowerSeries.coeff n)) := by
   refine Paid.of_op ((norm_matSeries_coeff_le ((exp_pos _).trans_le hr) hf hb n).trans ?_)
-  rw [exp_add, ← div_inv_eq_mul, ← exp_neg, ← mul_neg, exp_nat_mul]
+  rw [exp_add, ← div_inv_eq_mul, ← exp_neg, ← mul_neg, exp_natCast_mul]
   exact div_le_div_of_nonneg_left (exp_pos _).le (by positivity)
     (pow_le_pow_left₀ (exp_pos _).le hr n)
 

@@ -541,7 +541,7 @@ lemma uniform [FiniteDimensional ℂ M] {p : U A → Seminorm ℂ M}
     ∃ D : ℝ, 0 < D ∧ ∀ y ∈ K, ∀ x, ‖x‖ ≤ D * p y x := by
   let := isCompact_iff_compactSpace.mp hK
   let g : K → ℂ := fun y => y.val
-  have hg : Continuous g := continuous_subtype_val.comp continuous_subtype_val
+  have hg : Continuous g := continuous_subtypeVal.comp continuous_subtypeVal
   let S := Poly.space M n g
   let T := {q : K → M | ∀ y, p y.val (q y) ≤ B}
   have hT : IsCompact T :=

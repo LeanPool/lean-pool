@@ -348,7 +348,7 @@ lemma depth_bound {b k : ℕ} {x : ℝ} (hp : p.val ≤ s) (hk : b + k ≤ s)
       mul_le_mul_of_nonneg (pow_le_pow_left₀ (by positivity) hp' _) hx (by positivity)
         (by positivity)
     _ ≤ _ := by
-      rw [← pow_add, ← Real.exp_nat_mul, sq]
+      rw [← pow_add, ← Real.exp_natCast_mul, sq]
       gcongr
 
 public theorem ReachLaw.assemblyStep : ReachLaw := by
@@ -364,7 +364,7 @@ public theorem ReachLaw.assemblyStep : ReachLaw := by
     apply inv_anti₀ (by positivity)
     refine depth_bound (k := 1) hp (by omega) ((Nat.cast_le.mpr hdeg).trans ?_)
     rw [Nat.cast_pow, Nat.cast_ofNat, pow_one]
-    conv_rhs => rw [← mul_one (s:ℝ), Real.exp_nat_mul]
+    conv_rhs => rw [← mul_one (s:ℝ), Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by norm_num) (by linarith only [Real.add_one_le_exp 1]) _
   let V : Plant s p K ι := ⟨gal, e, hg, mass⟩
   refine ⟨_, ?_, V.finish (extra_bound (by omega) (by omega))⟩

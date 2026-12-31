@@ -29,7 +29,7 @@ theorem MatSmall.norm_det_le (ha : MatSmall h A) :
     ‖A.det‖ ≤ exp (Fintype.card n * (log (Fintype.card n) + h)) := by
   refine le_trans (Matrix.det_le (abv := IsAbsoluteValue.toAbsoluteValue
     (norm : K → ℝ)) ha) ?_
-  rw [nsmul_eq_mul, Real.exp_nat_mul, Real.exp_add, mul_pow]
+  rw [nsmul_eq_mul, Real.exp_natCast_mul, Real.exp_add, mul_pow]
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
   refine le_trans ?_ (pow_le_pow_left₀ (Nat.cast_nonneg _) (Real.le_exp_log _) _)
   exact_mod_cast Nat.factorial_le_pow _

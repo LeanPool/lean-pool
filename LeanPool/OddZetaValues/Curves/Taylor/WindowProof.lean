@@ -94,7 +94,7 @@ theorem lower {z : closureAt v.base} (hz : ‖z - v.hom c‖ < exp (-(2 * E))) :
   rw [eval_map, natDegree_map, leadingCoeff_map] at hb
   refine le_trans ?_ ((mul_le_mul_of_nonneg_right h.lead
     (pow_nonneg (exp_nonneg _) _)).trans hb)
-  rw [← exp_nat_mul, ← exp_add, exp_le_exp]
+  rw [← exp_natCast_mul, ← exp_add, exp_le_exp]
   unfold K; linarith only [h.nonneg]
 
 variable {A : Cover L}
@@ -117,7 +117,7 @@ theorem disk (spectralKit : SpectralKit) (hg : A.SplittingBudget g) :
       refine (mul_le_mul_of_nonneg_left ha (exp_nonneg _)).trans ?_
       rw [← exp_add, exp_le_exp]
       linarith only [h.nonneg]
-    · rw [add_mul, one_mul, add_comm _ E, exp_add, exp_nat_mul]
+    · rw [add_mul, one_mul, add_comm _ E, exp_add, exp_natCast_mul]
       have h2 : 2 ≤ exp E := by linarith only [ha]
       exact mul_le_mul h2
         ((show (n:ℝ)+1 ≤ 2^n by exact_mod_cast Nat.lt_two_pow_self).trans
@@ -144,7 +144,7 @@ theorem growth {n : ℕ} {x : A} (hx : x ∈ A.W n)
   refine (pow_le_pow_left₀ (by positivity)
     (max_le (one_le_exp h.loss_nonneg)
       ((h.close t ht hp).trans (exp_le_exp.mpr (h.scale 2 (by norm_num))))) n).trans ?_
-  rw [← exp_nat_mul, exp_le_exp]
+  rw [← exp_natCast_mul, exp_le_exp]
   exact mul_le_mul_of_nonneg_right (by linarith) h.loss_nonneg
 
 omit h hs in
@@ -152,7 +152,7 @@ lemma pay {l a x s y : ℝ} {i : ℕ} (hx : 0 ≤ x) (hs' : exp (-l) ≤ s)
     (hb : s ^ i * x ≤ exp (a * l) * y) :
     x ≤ exp ((a + i) * l) * y := by
   rw [add_comm a, add_mul, exp_add, mul_assoc, ← inv_mul_le_iff₀ (exp_pos _),
-    ← exp_neg, ← mul_neg, exp_nat_mul]
+    ← exp_neg, ← mul_neg, exp_natCast_mul]
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (exp_nonneg _) hs' i) hx).trans hb
 
 open PowerSeries
@@ -195,7 +195,7 @@ theorem window' (spectralKit : SpectralKit) (hg : A.SplittingBudget g) :
         (max_le (hz.trans (one_le_exp h.nonneg)) ?_) (exp_nonneg _))
       rw [norm_neg]
       exact h.center
-    · rw [mul_comm, ← exp_nat_mul]
+    · rw [mul_comm, ← exp_natCast_mul]
       refine (mul_le_mul_of_nonneg_left (ht.trans
         (mul_le_mul_of_nonneg_right (loss_le _) hM)) (exp_nonneg _)).trans ?_
       rw [← mul_assoc, ← exp_add]

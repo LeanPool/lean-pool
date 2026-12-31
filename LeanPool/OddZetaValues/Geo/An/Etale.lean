@@ -189,7 +189,7 @@ private theorem anSectionAux {g : Y.pt ℂ → X.pt ℂ}
   classical
   let h := fun y : π'.An s => if hy : π.pt (g y.1) = s then (⟨_,hy⟩ : π.An s) else x
   have er : ∀ᶠ y in 𝓝 (f.an w x), f.pt (g y.1) = y.1 :=
-    (continuous_subtype_val.continuousAt (x := f.an w x)).tendsto.eventually r
+    (continuous_subtypeVal.continuousAt (x := f.an w x)).tendsto.eventually r
   have eh : ∀ᶠ y in 𝓝 (f.an w x), (h y).1 = g y.1 := by
     filter_upwards [er] with y he
     have hy : π.pt (g y.1) = s := by rw [← w, pt.pt_comp, he]; exact y.2
@@ -228,7 +228,7 @@ public theorem EtaleAt.holIsoAt_an (h : f.EtaleAt x.1.support)
   obtain ⟨a,ha,_,r',e⟩ := anSectionAux (x := x) w hg l.self_of_nhds r
   refine ⟨f.regAt_an w _,a,ha,?_,r'⟩
   filter_upwards [(f.continuous_an w).continuousAt.tendsto.eventually e,
-    continuous_subtype_val.continuousAt.tendsto.eventually l] with _ he hl
+    continuous_subtypeVal.continuousAt.tendsto.eventually l] with _ he hl
   exact Subtype.ext (he.trans hl)
 
 variable (f)

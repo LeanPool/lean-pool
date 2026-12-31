@@ -110,7 +110,7 @@ lemma exists_bound_moderate_multiplier
     ∃ L : ℝ, 0 < L ∧ ∀ x y : U A, InCore R x → InCore R y →
       R ^ extra A * (‖D y‖ / ‖D x‖) ≤ L := by
   have hd : Continuous (fun y : U A => D y) := continuous_iff_continuousAt.mpr fun y =>
-    (hD y).comp continuous_subtype_val.continuousAt
+    (hD y).comp continuous_subtypeVal.continuousAt
   have hc : Continuous (fun p : U A × U A => R ^ extra A * (‖D p.2‖ / ‖D p.1‖)) :=
     continuous_const.mul ((hd.comp continuous_snd).norm.div (hd.comp continuous_fst).norm
       (fun _ => norm_ne_zero_iff.mpr (hne _)))

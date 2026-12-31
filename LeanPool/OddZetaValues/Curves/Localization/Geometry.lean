@@ -115,11 +115,11 @@ lemma isCompact_core (A : Finset ℂ) (hR : 0 < R) :
 
 lemma eventually_subset_core {K : Set (U A)} (hK : IsCompact K) :
     ∀ᶠ R in atTop, K ⊆ core A R := by
-  obtain ⟨B, hB⟩ := hK.bddAbove_image continuous_subtype_val.norm.continuousOn
+  obtain ⟨B, hB⟩ := hK.bddAbove_image continuous_subtypeVal.norm.continuousOn
   have hd : ∀ᶠ R in atTop, ∀ a ∈ A, ∀ y ∈ K, 1 / R ≤ dist (y : ℂ) a := by
     refine A.eventually_all.mpr fun a ha => ?_
     obtain ⟨d, hd, hd'⟩ := hK.exists_forall_le'
-      (continuous_subtype_val.dist continuous_const).continuousOn
+      (continuous_subtypeVal.dist continuous_const).continuousOn
       (fun y _ => dist_pos_puncture y ha)
     filter_upwards [eventually_gt_atTop 0, eventually_ge_atTop (1 / d)] with R hR h y hy
     exact ((div_le_iff₀' hR).mpr ((div_le_iff₀ hd).mp h)).trans (hd' y hy)

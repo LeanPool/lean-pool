@@ -103,7 +103,7 @@ noncomputable def map (f : X → Y) (x : barycentricSimplex X) : barycentricSimp
 
 lemma continuous_map (f : X → Y) : Continuous (map f) :=
   ((FunOnFinite.continuous_linearMap ℝ ℝ f).comp
-    continuous_subtype_val).subtype_mk _
+    continuous_subtypeVal).subtype_mk _
 
 @[simp] lemma map_id_apply (x : barycentricSimplex X) : map id x = x :=
   Subtype.ext (by simp [map])
@@ -144,14 +144,14 @@ noncomputable def interval : barycentricSimplex (Fin 2) ≃ₜ unitInterval wher
       linarith
     · rfl
   right_inv _ := rfl
-  continuous_toFun := ((continuous_apply 1).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_apply 1).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk _ intervalWeights_mem
     apply continuous_pi
     intro i
     fin_cases i
-    · exact continuous_const.sub continuous_subtype_val
-    · exact continuous_subtype_val
+    · exact continuous_const.sub continuous_subtypeVal
+    · exact continuous_subtypeVal
 
 end BarycentricSimplex
 end OAI.NumberTheory.Transcendence

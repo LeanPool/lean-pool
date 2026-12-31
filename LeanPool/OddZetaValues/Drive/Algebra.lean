@@ -188,7 +188,7 @@ lemma Representable.bound (hf : Representable coord d f) {x : α} {b : ℝ}
   obtain ⟨p,hd,hn,hp⟩ := hf
   have hb' := Real.one_le_exp hb
   have hi (z : ℤ) : ‖algebraMap ℤ ℂ z‖ ≤ ‖z‖ := by simp [Int.norm_eq_abs]
-  rw [← hp, mul_add, mul_one, Real.exp_add, Real.exp_nat_mul]
+  rw [← hp, mul_add, mul_one, Real.exp_add, Real.exp_natCast_mul]
   exact (norm_eval₂Hom_le_pow hi hb' hx p).trans (mul_le_mul hn
     (pow_le_pow_right₀ hb' hd) (by positivity) (by positivity))
 

@@ -189,7 +189,7 @@ theorem continuous_lift_iff [LocallyPathConnectedSpace Y]
   obtain ⟨s,⟨hs,hc⟩,hsub⟩ := (LocallyPathConnectedSpace.path_connected_basis u).mem_iff.mp
     ((e.open_target.preimage f.continuous).mem_nhds (show f u ∈ _ from h u ▸ e.map_source hu))
   have : PathConnectedSpace s := isPathConnected_iff_pathConnectedSpace.mp hc
-  let i : C(s,Y) := ⟨_,continuous_subtype_val⟩
+  let i : C(s,Y) := ⟨_,continuous_subtypeVal⟩
   let a : s := ⟨u,mem_of_mem_nhds hs⟩
   let k := e.symm ∘ f
   have hk : ContinuousOn k s := e.continuousOn_symm.comp f.continuous.continuousOn hsub

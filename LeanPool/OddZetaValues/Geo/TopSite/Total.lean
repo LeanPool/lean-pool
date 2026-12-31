@@ -75,7 +75,7 @@ theorem Total.continuous_iff {f : a.Total → Z} :
 
 @[fun_prop]
 theorem Total.continuous_base (a : TopSheets A) : Continuous (base (a := a)) :=
-  continuous_iff.mpr fun _ _ => continuous_subtype_val
+  continuous_iff.mpr fun _ _ => continuous_subtypeVal
 
 theorem mem_range_graph {s : (TopSite X).Fam A U} {z : a.Total} :
     z ∈ Set.range (a.graph s) ↔ ∃ h, s z.base h = z.fiber := by
@@ -95,7 +95,7 @@ theorem Good.isOpen_range_graph {s : (TopSite X).Fam A U} (h : a.Good s) :
     exact ⟨fun ⟨hx, he⟩ => ⟨hx, ⟨x.property⟩, he⟩,
       fun ⟨hx, _, he⟩ => ⟨hx, he⟩⟩
   rw [e]
-  exact (h.isOpen_eq t.good).preimage continuous_subtype_val
+  exact (h.isOpen_eq t.good).preimage continuous_subtypeVal
 
 theorem Total.exists_sec (z : a.Total) :
     ∃ (U : Opens X) (s : a.Sec U), z ∈ Set.range (a.graph s) := by
@@ -118,7 +118,7 @@ theorem isLocalHomeomorph_base (a : TopSheets A) : IsLocalHomeomorph (base (a :=
   obtain ⟨U, s, hz⟩ := z.exists_sec
   have ho := s.good.isOpen_range_graph
   refine ⟨_, ho.mem_nhds hz,
-    .of_continuous_injective_isOpenMap ((continuous_base a).comp continuous_subtype_val) ?_
+    .of_continuous_injective_isOpenMap ((continuous_base a).comp continuous_subtypeVal) ?_
       ((isOpenMap_base a).comp ho.isOpenMap_subtype_val)⟩
   rintro ⟨_, x, rfl⟩ ⟨_, y, rfl⟩ h
   obtain rfl : x = y := Subtype.ext h
@@ -142,7 +142,7 @@ def ofLift (hp : IsLocalHomeomorph p) (f : C(X, Y))
     intro x
     obtain ⟨V, hx, i, -, hV⟩ := h x ⟨x.property⟩
     have hi : IsOpenEmbedding (Set.inclusion i.le : V → U) :=
-      IsOpenEmbedding.inclusion _ (V.isOpen.preimage continuous_subtype_val)
+      IsOpenEmbedding.inclusion _ (V.isOpen.preimage continuous_subtypeVal)
     exact (hi.continuousAt_iff (x := (⟨x, hx.down⟩ : V))
       (g := fun y : U => (e y (s y ⟨y.property⟩)).val)).mp hV.continuousAt
   exists_good {x} v := by
@@ -152,7 +152,7 @@ def ofLift (hp : IsLocalHomeomorph p) (f : C(X, Y))
     refine ⟨U, ⟨hx'⟩, fun y hy => (e y).symm ⟨g.symm (f y), g.right_inv hy.down⟩, ?_, ?_⟩
     · simp only [Equiv.apply_symm_apply]
       exact g.symm.continuousOn.comp_continuous
-        (f.continuous.comp continuous_subtype_val) (fun y : U => y.property)
+        (f.continuous.comp continuous_subtypeVal) (fun y : U => y.property)
     · apply (e x).injective
       rw [Equiv.apply_symm_apply]
       apply Subtype.ext
@@ -177,7 +177,7 @@ theorem pull_ofLift (hp : IsLocalHomeomorph p) (f : C(X, Y))
   intro V s h
   change Continuous _ at h
   let i (x : Opens.comap g V) : V := ⟨g x, x.property⟩
-  have hi : Continuous i := (g.continuous.comp continuous_subtype_val).subtype_mk _
+  have hi : Continuous i := (g.continuous.comp continuous_subtypeVal).subtype_mk _
   exact h.comp hi
 
 /-- Sheaf of continuous sections of a local homeomorphism. -/
@@ -234,7 +234,7 @@ theorem good_iff_continuous_graph {s : (TopSite X).Fam A U} :
 
 theorem global_iff_continuous {s : ∀ x, A x} :
     a.Global s ↔ Continuous (fun x => (⟨x, s x⟩ : a.Total)) := by
-  refine ⟨fun h => ?_, fun h V => good_iff_continuous_graph.mpr (h.comp continuous_subtype_val)⟩
+  refine ⟨fun h => ?_, fun h V => good_iff_continuous_graph.mpr (h.comp continuous_subtypeVal)⟩
   let i (x : X) : (⊤ : Opens X) := ⟨x, trivial⟩
   have hi : Continuous i := continuous_id.subtype_mk _
   exact (h ⊤).continuous_graph.comp hi
@@ -295,7 +295,7 @@ theorem global_pull_iff_continuous {s : ∀ y, A (f y)} :
     ((TopSite.map f).pullSheets a).Global s ↔
       Continuous (fun y => (⟨f y, s y⟩ : a.Total)) := by
   refine ⟨fun h => ?_, fun h V => (good_pull_iff_continuous f).mpr
-    (h.comp continuous_subtype_val)⟩
+    (h.comp continuous_subtypeVal)⟩
   let i (y : Y) : (⊤ : Opens Y) := ⟨y, trivial⟩
   have hi : Continuous i := continuous_id.subtype_mk _
   exact ((good_pull_iff_continuous f).mp (h ⊤)).comp hi
@@ -352,8 +352,8 @@ def pullHomeomorph (a : TopSheets A) :
   right_inv := by rintro ⟨⟨y, x, v⟩, e⟩; change f y = x at e; subst x; rfl
   continuous_toFun := ((continuous_base _).prodMk (continuous_pullProj f)).subtype_mk _
   continuous_invFun := by
-    refine (continuous_pull_iff f).mpr ⟨continuous_subtype_val.fst,
-      continuous_subtype_val.snd.congr ?_⟩
+    refine (continuous_pull_iff f).mpr ⟨continuous_subtypeVal.fst,
+      continuous_subtypeVal.snd.congr ?_⟩
     rintro ⟨⟨y, x, v⟩, e⟩
     change f y = x at e
     subst x

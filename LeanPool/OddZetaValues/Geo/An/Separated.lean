@@ -75,11 +75,11 @@ theorem isSeparatedMap_pt : IsSeparatedMap (f.pt : X.pt ℂ → _) := by
   exact (Homeomorph.isClosedEmbedding _).comp (isClosedEmbedding_pt _)
 
 theorem isSeparatedMap_an (w : f ≫ π' = π) : IsSeparatedMap (f.an (s := s) w) :=
-  fun x y e => f.isSeparatedMap_pt.comp_right continuous_subtype_val Subtype.val_injective x y
+  fun x y e => f.isSeparatedMap_pt.comp_right continuous_subtypeVal Subtype.val_injective x y
     (congrArg Subtype.val e)
 
 instance t2Space_an (y : Y.pt ℂ) : T2Space (f.An y) where
-  t2 x x' := f.isSeparatedMap_pt.comp_right continuous_subtype_val Subtype.val_injective x x'
+  t2 x x' := f.isSeparatedMap_pt.comp_right continuous_subtypeVal Subtype.val_injective x x'
     (x.2.trans x'.2.symm)
 
 end
@@ -98,14 +98,14 @@ theorem isLocallyInjective_pt : IsLocallyInjective (f.pt : X.pt ℂ → _) := by
 
 theorem isLocallyInjective_an (w : f ≫ π' = π) : IsLocallyInjective (f.an (s := s) w) := by
   intro x
-  obtain ⟨U,hU,hx,h⟩ := f.isLocallyInjective_pt.comp_right continuous_subtype_val
+  obtain ⟨U,hU,hx,h⟩ := f.isLocallyInjective_pt.comp_right continuous_subtypeVal
     Subtype.val_injective x
   exact ⟨U,hU,hx,fun _ hx _ hy e => h hx hy (congrArg Subtype.val e)⟩
 
 theorem discreteTopology_an (y : Y.pt ℂ) : DiscreteTopology (f.An y) := by
   rw [discreteTopology_iff_locallyInjective y,
     ← show f.pt ∘ (@Subtype.val _ _ : f.An y → _) = _ from funext (fun x => x.2)]
-  exact f.isLocallyInjective_pt.comp_right continuous_subtype_val Subtype.val_injective
+  exact f.isLocallyInjective_pt.comp_right continuous_subtypeVal Subtype.val_injective
 
 end
 

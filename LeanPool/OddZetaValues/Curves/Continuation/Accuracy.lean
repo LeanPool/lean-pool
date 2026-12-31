@@ -36,7 +36,7 @@ theorem OnDisk.tcoeff {f : ℂ → E} {h : ℝ}
     (hf : OnDisk k h x f) (i : ℕ) :
     ‖tcoeff f x i‖ ≤ exp (h + i*k) := by
   have := norm_tcoeff_le (Real.exp_pos _) hf.diff hf.bound i
-  rwa [← Real.exp_nat_mul, mul_neg, ← Real.exp_sub, sub_neg_eq_add] at this
+  rwa [← Real.exp_natCast_mul, mul_neg, ← Real.exp_sub, sub_neg_eq_add] at this
 
 private theorem shift_error (hk : 1 ≤ k) {f : ℂ → E} {h : ℝ}
     (hf : OnDisk k h x f)
@@ -70,7 +70,7 @@ private theorem shift_error (hk : 1 ≤ k) {f : ℂ → E} {h : ℝ}
   refine le_trans (mul_le_mul
     (mul_le_mul (norm_natCast_choose_le ..) hw (by positivity) (Real.exp_pos _).le)
     (hf.tcoeff _) (norm_nonneg _) (by positivity)) ?_
-  simp only [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp, Nat.cast_add,
+  simp only [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp, Nat.cast_add,
     Nat.cast_mul, Nat.cast_ofNat]
   have hj := mul_le_mul_of_nonneg_right hk (Nat.cast_nonneg (α := ℝ) j)
   have hn := mul_le_mul_of_nonneg_right hk (Nat.cast_nonneg (α := ℝ) n)
@@ -180,7 +180,7 @@ theorem Trail.monomial (hf : Trail k h t z f) (hk : 1 ≤ k)
       (hw.le.trans (Real.exp_le_exp.mpr (show -k ≤ k by linarith))) (ha i hi)).trans ?_)
     rw [Real.exp_add, ← mul_two]
     exact mul_le_mul_of_nonneg_left (by linarith only [Real.add_one_le_exp 1]) (Real.exp_pos _).le
-  rw [norm_smul, norm_pow, Real.exp_add, Real.exp_nat_mul]
+  rw [norm_smul, norm_pow, Real.exp_add, Real.exp_natCast_mul]
   exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hwa _) ((hf.disk i hi).bound w hw)
     (norm_nonneg _) (by positivity)
 

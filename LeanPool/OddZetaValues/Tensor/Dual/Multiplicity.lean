@@ -451,7 +451,7 @@ public lemma logb_choose_le (hθ : 0 ≤ θ) (hj : (j : ℝ) ≤ θ * n) (hjn : 
       · linarith [Real.add_one_le_exp x⁻¹]
       · exact Real.add_one_le_exp x
     _ ≤ _ := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add,
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_add,
         Real.rpow_def_of_pos (by norm_num : (0:ℝ) < 2), Real.exp_le_exp]
       have hl := Real.one_sub_inv_le_log_of_pos (by norm_num : (0:ℝ) < 2)
       linarith [mul_le_mul_of_nonneg_right hl (show 0 ≤ n * x by positivity)]

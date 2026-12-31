@@ -155,7 +155,7 @@ lemma small_aff (hδ : Fee K δ) (ha : 0 ≤ a)
     (hM : MatSmall (a + e.padding * δ) M) (hx : VecSmall (a + e.padding * δ) x) :
     MatSmall (e.toll a δ) (affMat e.deg M x) := by
   intro i j
-  rw [toll, Real.exp_nat_mul]
+  rw [toll, Real.exp_natCast_mul]
   have hB := Real.one_le_exp (add_nonneg ha (mul_nonneg e.padding_nonneg hδ.nonneg))
   rcases hδ with rfl | ⟨rfl,h⟩
   · apply le_trans (norm_affMat_le hB hM hx _ _)
@@ -281,7 +281,7 @@ lemma shift_sub {x y : e.B → K} (ha : 0 ≤ a) (hb : 0 ≤ b)
     · simpa using hxy k
     · simpa using Real.exp_nonneg (-b)
   · rw [show (e.deg:ℝ) * (a+3) - b = (e.deg + e.deg * (a+2)) + -b by ring,
-      Real.exp_add _ (-b), Real.exp_add (e.deg:ℝ), Real.exp_nat_mul]
+      Real.exp_add _ (-b), Real.exp_add (e.deg:ℝ), Real.exp_natCast_mul]
     gcongr
     · linarith [Real.add_one_le_exp (e.deg:ℝ)]
     · omega

@@ -99,7 +99,7 @@ theorem isPathMatrix (h : exp ℓ = y (t k) / x (t k)) :
     have hmem (n : ℤ) :
         (n : ℚ) • wordColumn (matrix ℓ) letter + wordColumn (matrix ℓ) empty ∈ V := by
       have hn : exp (ℓ + n * tatePeriod) = y (t k) / x (t k) := by
-        rw [← h, exp_add, exp_int_mul, exp_tatePeriod, _root_.one_zpow, mul_one]
+        rw [← h, exp_add, exp_intCast_mul, exp_tatePeriod, _root_.one_zpow, mul_one]
       rw [← hol_eq _ _ _ (single_expPath _ hn)]
       exact poleHolonomy_mem _ _ _
     have he : wordColumn (matrix ℓ) empty ∈ V := by simpa using hmem 0

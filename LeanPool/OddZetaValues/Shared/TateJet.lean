@@ -38,7 +38,7 @@ lemma coeff_le {a s : ℝ} (hs : exp (-s) ≤ r)
     {f : Tate K r} (h : ‖f‖ ≤ exp a) (k : ℕ) :
     ‖coeff k (Tate.forget f)‖ ≤ exp (a + k*s) := by
   rw [← sub_neg_eq_add, Real.exp_sub, le_div_iff₀ (Real.exp_pos _), ← mul_neg,
-    Real.exp_nat_mul]
+    Real.exp_natCast_mul]
   exact le_trans (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (Real.exp_nonneg _) hs k) (norm_nonneg _)) ((f.coeff_le k).trans h)
 
@@ -82,7 +82,7 @@ lemma error (hr' : exp (-s) ≤ r) (ht : 0 ≤ t) (hst : s ≤ t)
     ((mul_le_of_le_one_left (by positivity) (IsUltrametricDist.norm_natCast_le_one _ _)).trans
       (pow_le_pow_left₀ (norm_nonneg _) hxt _)) (coeff_le hr' hf _)
         (norm_nonneg _) (by positivity))
-  rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp, Nat.cast_sub (by omega), Nat.cast_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp, Nat.cast_sub (by omega), Nat.cast_add]
   have : (i.val : ℝ) ≤ m := by exact_mod_cast i.isLt.le
   nlinarith
 

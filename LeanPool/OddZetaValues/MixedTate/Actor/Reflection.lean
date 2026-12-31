@@ -388,7 +388,7 @@ theorem scaling (d : LoopD.DQual) : Nonempty Scaling := by
     (perfectComparison := perfectComparison) (galois := galois) (freeLine := freeLine)
     (coverReady := coverReady)
   refine ⟨⟨cyclo, ?_, ?_, ?_, ?_⟩⟩
-  · exact Units.continuous_val.comp ((continuous_cycQ 2).comp continuous_subtype_val)
+  · exact Units.continuous_val.comp ((continuous_cycQ 2).comp continuous_subtypeVal)
   · have e : conj period = emb (cyclo bar) * period :=
       tate bar Graph.starGraph p.reflection.1
     apply emb_injective

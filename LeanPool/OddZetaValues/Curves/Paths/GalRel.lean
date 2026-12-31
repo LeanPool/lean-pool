@@ -596,7 +596,7 @@ theorem continuous_galK {X : Type*} [TopologicalSpace X] {g : X → GK K}
     (g := fun t => liftGQ (g t))
     (fun t => x.conj_extend_fixed (by rw [galRes_liftGQ]; exact (g t).property))
     (fun t => y.conj_extend_fixed (by rw [galRes_liftGQ]; exact (g t).property))
-    (by simpa [Function.comp_def] using continuous_subtype_val.comp hc)
+    (by simpa [Function.comp_def] using continuous_subtypeVal.comp hc)
     hp
 
 end

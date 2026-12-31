@@ -27,7 +27,7 @@ theorem norm_natCast_choose_le {R : Type*} [NormedField R] (j i : ℕ) :
     _ ≤ (j.choose i : ℝ) := by simpa using (norm_nsmul_le (a := (1 : R)) (n := j.choose i))
     _ ≤ 2 ^ j := by exact_mod_cast Nat.choose_le_two_pow ..
     _ ≤ exp j := by
-      rw [← mul_one (j : ℝ), Real.exp_nat_mul]
+      rw [← mul_one (j : ℝ), Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (by norm_num) (by linarith only [Real.add_one_le_exp 1]) _
 
 theorem translateMat_small {R : Type*} [NormedField R] {a : R} {h : ℝ}
@@ -38,7 +38,7 @@ theorem translateMat_small {R : Type*} [NormedField R] {a : R} {h : ℝ}
   have hj := j.isLt.le
   refine (mul_le_mul (norm_natCast_choose_le ..) (pow_le_pow_left₀ (norm_nonneg _) ha _)
     (by positivity) (Real.exp_pos _).le).trans ?_
-  rw [← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp, add_mul, one_mul, mul_comm h]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp, add_mul, one_mul, mul_comm h]
   exact add_le_add (Nat.cast_le.mpr hj)
     (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr ((Nat.sub_le ..).trans hj)) hh)
 

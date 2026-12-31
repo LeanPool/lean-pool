@@ -98,7 +98,7 @@ def prod [ContractibleSpace X] [DiscreteTopology Y] : Parts (univ : Set (X × Y)
     invFun x := ⟨(x, y), rfl⟩
     left_inv p := Subtype.ext (Prod.ext rfl p.property.symm)
     right_inv _ := rfl
-    continuous_toFun := continuous_subtype_val.fst
+    continuous_toFun := continuous_subtypeVal.fst
     continuous_invFun := (continuous_id.prodMk continuous_const).subtype_mk _
   }
   unique h h' := Eq.trans (Eq.symm h) h'
@@ -175,7 +175,7 @@ lemma Parts.of_basin (S : A → Set X)
   have := ct a
   have spa : S a ⊆ P a := fun _ hy =>
     ((kl.comp_continuous (show Continuous (Subtype.val
-        : S a → X) from continuous_subtype_val)).apply_eq_of_preconnectedSpace
+        : S a → X) from continuous_subtypeVal)).apply_eq_of_preconnectedSpace
       ⟨_, hy⟩ ⟨x, hx⟩).trans (uniq (hk x) hx')
   have hit (x : P a) : H (1, x) ∈ S a := by have h := hk x.val; rwa [show k x.val = a
       from x.property] at h
@@ -184,9 +184,9 @@ lemma Parts.of_basin (S : A → Set X)
       H.continuous.comp (continuous_id.prodMk continuous_const)
     exact ((kl.comp_continuous hc).apply_eq_of_preconnectedSpace p.1 1).trans
       (spa (hit p.2))
-  let f : C(P a, S a) := ⟨_, (endc.comp continuous_subtype_val).subtype_mk hit⟩
+  let f : C(P a, S a) := ⟨_, (endc.comp continuous_subtypeVal).subtype_mk hit⟩
   refine contractible_via f ⟨inclusion spa, continuous_inclusion _⟩ ⟨⟨⟨_,
-    (H.continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp
+    (H.continuous.comp (continuous_fst.prodMk (continuous_subtypeVal.comp
         continuous_snd))).subtype_mk maps⟩,
       fun x => Subtype.ext (h0 x.val), fun x => rfl⟩⟩
 
@@ -203,7 +203,7 @@ lemma lift_stationary {f : X → Y} {s : Set Y} (hc : Continuous f)
   let u := f ⁻¹' s
   have c := hf.isCoveringMap_restrictPreimage s
   let a : C(I × u, s) :=
-    ⟨_, (h.continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp
+    ⟨_, (h.continuous.comp (continuous_fst.prodMk (continuous_subtypeVal.comp
         continuous_snd))).subtype_mk
       (fun p => hm _ _ p.2.property)⟩
   let b : C(I × u, u) := c.liftHomotopy a (.id _) (fun x => Subtype.ext (h0 x))
@@ -224,7 +224,7 @@ lemma lift_stationary {f : X → Y} {s : Set Y} (hc : Continuous f)
       exact
         (IsOpenEmbedding.id.prodMap (hs.preimage hc).isOpenEmbedding_subtypeVal).continuousAt_iff.mp
         (show ContinuousAt (H ∘ Prod.map id Subtype.val) (t, (⟨x, hx⟩ : u)) from
-          e.symm ▸ (continuous_subtype_val.comp b.continuous).continuousAt)
+          e.symm ▸ (continuous_subtypeVal.comp b.continuous).continuousAt)
     · apply continuous_snd.continuousAt.congr
       filter_upwards [continuous_snd.continuousAt.eventually (hid x hx)] with p hp
       unfold H

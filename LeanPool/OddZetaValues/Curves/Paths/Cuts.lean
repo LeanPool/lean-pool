@@ -281,12 +281,12 @@ end Cuts
 
 /--
 The `Parts` value assembled from `Subtype.val ⁻¹' P.part i open_part i := (P.open_part i).preimage
-continuous_subtype_val contractible i …`.
+continuous_subtypeVal contractible i …`.
 -/
 def Parts.subtype {X : Type} [TopologicalSpace X] {s U : Set X}
     (P : Parts U α) (h : U ⊆ s) : Parts ((Subtype.val : s → X) ⁻¹' U) α where
   part i := Subtype.val ⁻¹' P.part i
-  open_part i := (P.open_part i).preimage continuous_subtype_val
+  open_part i := (P.open_part i).preimage continuous_subtypeVal
   contractible i := by
     have := P.contractible i
     exact Homeomorph.contractibleSpace (Y:=P.part i) {

@@ -171,7 +171,7 @@ theorem continuous_inverse_of_aug_one {f : Y → Series R α b} (hf : Continuous
 
 instance : IsTopologicalGroup (principal R α b) where
   continuous_inv := continuous_induced_rng.mpr
-    (continuous_inverse_of_aug_one continuous_subtype_val (fun y => y.property))
+    (continuous_inverse_of_aug_one continuous_subtypeVal (fun y => y.property))
 
 end
 

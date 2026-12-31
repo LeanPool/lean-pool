@@ -111,7 +111,7 @@ lemma abv_coeff_prod_le [Fintype ι] {x : ι → PowerSeries K}
       _ ≤ ((2^(d+n) : ℕ) : ℝ) := Nat.cast_le.mpr ((Nat.choose_le_two_pow ..).trans
         (Nat.pow_le_pow_right (by decide) (by omega)))
       _ ≤ _ := by
-        rw [Nat.cast_pow, ← Nat.cast_add, ← mul_one (↑(d+n) : ℝ), exp_nat_mul]
+        rw [Nat.cast_pow, ← Nat.cast_add, ← mul_one (↑(d+n) : ℝ), exp_natCast_mul]
         have : ((2:ℕ):ℝ) ≤ exp 1 := by simpa [one_add_one_eq_two] using add_one_le_exp (1:ℝ)
         exact pow_le_pow_left₀ (by positivity) this _
   · intro f hf

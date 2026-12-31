@@ -114,7 +114,7 @@ lemma cost_nonneg (h : 0 ≤ H) : 0 ≤ cost ι d H := by
 lemma card_le_cost (h : 0 ≤ H) :
     (card (Mon ι d) : ℝ) ≤ exp (cost ι d H) := by
   have h' : (d + 1 : ℝ) ^ card ι ≤ exp ((card ι : ℝ)*d) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp _) _
   refine le_trans (by exact_mod_cast Mon.card_le ι d) (h'.trans (Real.exp_le_exp.mpr ?_))
   unfold cost
@@ -124,7 +124,7 @@ lemma card_le_cost (h : 0 ≤ H) :
 
 lemma le_cost :
     ((card ι + 1) * exp H)^d ≤ exp (cost ι d H) := by
-  rw [cost, Real.exp_nat_mul, Real.exp_add]
+  rw [cost, Real.exp_natCast_mul, Real.exp_add]
   gcongr
   exact Real.add_one_le_exp _
 
@@ -451,7 +451,7 @@ lemma localAt {R : ℕ} (hl : small s ≤ R) (hu : R ≤ large s) {F P : ℝ}
     refine (rep_bound hh ?_).mono hf
     intro j
     rw [Int.norm_eq_abs, ← Int.cast_abs, ← Nat.cast_natAbs,
-      Real.exp_nat_mul, Real.exp_log (hrs.trans_le hl')]
+      Real.exp_natCast_mul, Real.exp_log (hrs.trans_le hl')]
     exact_mod_cast t.good.small hr hu _ _
   intro v a
   obtain ⟨M, hm, near⟩ := t.gate.loc (t.cube v a) hr hu
@@ -582,7 +582,7 @@ public theorem DAmp.assemblyStep (closure : Closure) (sc : EngineScales)
   obtain ⟨J, _, _, _, w, e, input, good⟩ := sup B' (hB.trans hB')
   rw [← e]
   let inc := Subgroup.inclusion (GK_antitone hL)
-  have hinc : Continuous inc := continuous_subtype_val.subtype_mk _
+  have hinc : Continuous inc := continuous_subtypeVal.subtype_mk _
   exact hl s hs p B' L _ _ w (((rho d).comp (V.galMod (level s p))).comp inc)
     hp ((continuous_rho hc d s p).comp hinc)
     { input with remarks := fun σ => input.remarks (inc σ) } good

@@ -139,7 +139,7 @@ theorem anOf_val (x : π.An s) : (f.anOf h x).1 = f.pt x.1 := rfl
 
 @[fun_prop]
 theorem continuous_anOf : Continuous (f.anOf h) :=
-  (f.continuous_pt.comp continuous_subtype_val).subtype_mk _
+  (f.continuous_pt.comp continuous_subtypeVal).subtype_mk _
 
 variable (k : S ⟶ S') (w : f ≫ π' = π ≫ k) (hs : k.pt s = s')
 

@@ -426,7 +426,7 @@ variable [TopologicalSpace R] [IsTopologicalRing R]
 
 theorem continuous_runU (a : Bool → U R) : Continuous (runU a) := by
   apply continuous_induced_rng.mpr
-  exact continuous_subst continuous_subtype_val continuous_const (by simp)
+  exact continuous_subst continuous_subtypeVal continuous_const (by simp)
 
 @[fun_prop] theorem continuous_axis (i : Bool) : Continuous (axis i (R := R)) :=
   continuous_runU _
