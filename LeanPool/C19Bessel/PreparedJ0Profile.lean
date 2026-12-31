@@ -20,7 +20,7 @@ open MeasureTheory Ehrenfest
 preparation*. The profile has the same axial factor as the packet; both error
 terms are computed from its actual finite-width taper. There is no delta-ring
 substitution or assumed Bessel evolution. -/
-public theorem prepared_native_ring_J0_profile (dt : ℝ)
+theorem prepared_native_ring_J0_profile_raw (dt : ℝ)
     (site : Stage1Native.SharedAction.CubicSite) :
     let R : ℝ := ‖(⟨(site 0 : ℝ),(site 1 : ℝ)⟩ : ℂ)‖
     let A : ℂ := ∫ z : ℝ, preparedAxialFactor site z
@@ -117,8 +117,8 @@ public def preparedNativeRingJ0Claim : Prop :=
       ‖A‖ * (Echart * Mchart + Ewidth * preparedRadialMass)
 
 /-- The proved profile discharges the public challenge proposition. -/
-public theorem prepared_native_ring_J0_claim : preparedNativeRingJ0Claim := by
+public theorem prepared_native_ring_J0_profile : preparedNativeRingJ0Claim := by
   intro dt site
-  exact prepared_native_ring_J0_profile dt site
+  exact prepared_native_ring_J0_profile_raw dt site
 
 end C19Bessel

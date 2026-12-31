@@ -17,7 +17,7 @@ open C19Bessel MeasureTheory Ehrenfest
 
 public theorem problem_prepared_native_ring_J0_profile :
     preparedNativeRingJ0Claim :=
-  C19Bessel.prepared_native_ring_J0_claim
+  C19Bessel.prepared_native_ring_J0_profile
 
 public theorem problem_prepared_radial_mass_pos : 0 < preparedRadialMass :=
   C19Bessel.prepared_radial_mass_pos
