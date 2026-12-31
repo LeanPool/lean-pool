@@ -53,7 +53,7 @@ theorem shiftIso_apply (v x : ℤ × ℤ) : shiftIso v x = x + v := rfl
 def edgeShift (v : ℤ × ℤ) : Equiv.Perm Edge := (shiftIso v).mapEdgeSet
 
 theorem coe_edgeShift (v : ℤ × ℤ) (e : Edge) :
-    ((edgeShift v e : Edge) : Sym2 (ℤ × ℤ)) = Sym2.map (· + v) e.1 := rfl
+    ((edgeShift v e : Edge) : Sym2 (ℤ × ℤ)) = Sym2.map (· + v) e.val := rfl
 
 theorem edgeShift_zero : edgeShift 0 = 1 := by
   ext e : 1
@@ -84,7 +84,7 @@ theorem compEquiv_edgeShift_apply (v : ℤ × ℤ) (ω : Config) :
 
 /-- Every edge has a bound on the `ℓ¹` norm of its endpoints. -/
 theorem exists_bound_edge (e : Edge) :
-    ∃ m : ℕ, ∀ x ∈ e.1, x.1.natAbs + x.2.natAbs ≤ m := by
+    ∃ m : ℕ, ∀ x ∈ e.val, x.1.natAbs + x.2.natAbs ≤ m := by
   obtain ⟨z, hz⟩ := e
   induction z using Sym2.ind with
   | _ a b =>
@@ -101,10 +101,10 @@ theorem eventually_disjoint_iterate_edgeShift {v : ℤ × ℤ} (hv : v ≠ 0) (s
   refine eventually_atTop.2 ⟨2 * s.sup f + 1, fun n hn => ?_⟩
   rw [Set.disjoint_left]
   rintro _ ⟨e, he, rfl⟩ he'
-  have hbd : ∀ e ∈ s, ∀ x ∈ e.1, x.1.natAbs + x.2.natAbs ≤ s.sup f := fun e he x hx =>
+  have hbd : ∀ e ∈ s, ∀ x ∈ e.val, x.1.natAbs + x.2.natAbs ≤ s.sup f := fun e he x hx =>
     (hf e x hx).trans (Finset.le_sup (f := f) he)
   rw [iterate_edgeShift] at he'
-  obtain ⟨a, ha⟩ : ∃ a, a ∈ e.1 := by
+  obtain ⟨a, ha⟩ : ∃ a, a ∈ e.val := by
     obtain ⟨z, _⟩ := e
     induction z using Sym2.ind with
     | _ a b => exact ⟨a, Sym2.mem_mk_left a b⟩

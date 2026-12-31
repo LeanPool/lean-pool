@@ -211,7 +211,7 @@ theorem lps_regMollified_velocity_l6_bound
       MemLp (fun x : Vec3 =>
         (CKN.Leray.regUniformMollifiedInitial ρ ε hε u x) i) 6 volume := by
     intro i
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     have h6Top : eLpNorm u 6 volume < ⊤ :=
       lt_top_iff_ne_top.mpr hu6.eLpNorm_ne_top
     have hfinite : (3 : ℝ≥0∞) * eLpNorm u 6 volume < ⊤ :=

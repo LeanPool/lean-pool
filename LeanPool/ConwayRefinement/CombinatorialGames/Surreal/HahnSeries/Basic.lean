@@ -93,7 +93,7 @@ def mk (f : Surreal.{u} → ℝ) (small : Small.{u} (Function.support f))
 
 /-- Returns the coefficient for `X ^ i`. -/
 def coeff (x : SurrealHahnSeries) (i : Surreal) : ℝ :=
-  x.1.coeff <| OrderDual.toDual i
+  x.val.coeff <| OrderDual.toDual i
 
 @[simp, grind =] theorem coeff_mk (f small wf) : coeff (mk f small wf) = f := (rfl)
 @[simp, grind =] theorem coeff_zero : coeff 0 = 0 := (rfl)
@@ -146,10 +146,10 @@ theorem support_add_subset {x y : SurrealHahnSeries} : (x + y).support ⊆ x.sup
   Function.support_add ..
 
 theorem wellFoundedOn_support (x : SurrealHahnSeries) : x.support.WellFoundedOn (· > ·) :=
-  x.1.isWF_support
+  x.val.isWF_support
 
 instance (x : SurrealHahnSeries) : WellFoundedGT x.support :=
-  x.1.isWF_support.to_subtype
+  x.val.isWF_support.to_subtype
 
 instance (x : SurrealHahnSeries) :
     IsWellOrder x.support (Subrel (· > ·) (· ∈ x.support)) :=
@@ -157,7 +157,7 @@ instance (x : SurrealHahnSeries) :
 
 instance small_support (x : SurrealHahnSeries.{u}) : Small.{u} x.support := by
   rw [Cardinal.small_iff_lift_mk_lt_univ, Cardinal.lift_id]
-  exact lt_of_lt_of_eq x.2 Cardinal.univ_umax.symm
+  exact lt_of_lt_of_eq x.property Cardinal.univ_umax.symm
 
 @[simp]
 theorem mk_coeff (x : SurrealHahnSeries) : mk x.coeff x.small_support x.wellFoundedOn_support = x :=
@@ -337,7 +337,7 @@ def exp (x : SurrealHahnSeries) : (· < · : Iio x.length → _ → _) ≃r (· 
 
 @[simp]
 theorem symm_exp_lt {x : SurrealHahnSeries} (i) : x.exp.symm i < x.length :=
-  (x.exp.symm i).2
+  (x.exp.symm i).property
 
 theorem exp_strictAnti {x : SurrealHahnSeries} : StrictAnti x.exp :=
   fun _ _ ↦ x.exp.map_rel_iff'.2
@@ -372,7 +372,7 @@ theorem eq_exp_of_mem_support {x : SurrealHahnSeries} {i : Surreal} (h : i ∈ x
 
 /-- This lemma is useful for rewriting. -/
 theorem exp_congr {x y : SurrealHahnSeries} (h : x = y) (i : Iio x.length) :
-    (x.exp i).1 = (y.exp ⟨i.1, h ▸ i.2⟩).1 := by
+    (x.exp i).val = (y.exp ⟨i.val, h ▸ i.property⟩).val := by
   congr!
 
 @[simp]
@@ -419,7 +419,7 @@ theorem coeffIdx_eq_zero_iff {x : SurrealHahnSeries} {i : Ordinal} :
   mp h := by
     contrapose! h
     rw [coeffIdx_of_lt h]
-    exact (x.exp _).2
+    exact (x.exp _).property
   mpr := coeffIdx_of_le
 
 /-! #### `truncIdx` -/
@@ -520,10 +520,10 @@ theorem trunc_truncIdx_of_mem {x : SurrealHahnSeries} {i : Ordinal} {a b : Surre
 
 /-- Returns the `i`-th largest term of the sum, or `0` if it doesn't exist. -/
 def term (x : SurrealHahnSeries) (i : Ordinal) : Surreal :=
-  if hi : i < x.length then x.coeffIdx i * ω^ (x.exp ⟨i, hi⟩).1 else 0
+  if hi : i < x.length then x.coeffIdx i * ω^ (x.exp ⟨i, hi⟩).val else 0
 
 theorem term_of_lt {x : SurrealHahnSeries} {i : Ordinal} (hi : i < x.length) :
-    x.term i = x.coeffIdx i * ω^ (x.exp ⟨i, hi⟩).1 :=
+    x.term i = x.coeffIdx i * ω^ (x.exp ⟨i, hi⟩).val :=
   dite_eq_left hi
 
 @[simp]

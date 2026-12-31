@@ -102,7 +102,7 @@ private theorem small_measure_cylinder_pos {F : Measure ℝ≥0} {P : Measure (C
 
 private theorem small_walkCost_le {ω : Config 1} {a : ℝ≥0} {u v : Vertex 1}
     (p : (latticeGraph 1).Walk u v)
-    (h : ∀ e : Edge 1, e.1 ∈ p.edges → ω e ≤ a) :
+    (h : ∀ e : Edge 1, e.val ∈ p.edges → ω e ≤ a) :
     walkCost ω p ≤ (p.length : ℝ≥0) * a := by
   induction p with
   | nil => simp [walkCost]
@@ -115,7 +115,7 @@ private theorem small_walkCost_le {ω : Config 1} {a : ℝ≥0} {u v : Vertex 1}
 /-- The distance from the origin, capped at the radius, increases by at most
 one per edge. Each increase occurs on an edge incident to the open ball. -/
 private theorem small_capped_dist_le_walkCost {ω : Config 1} {b : ℝ≥0} {k : ℕ}
-    (h : ∀ e : Edge 1, e.1 ∈ innerEdges (latticeGraph 1) 0 k → b ≤ ω e)
+    (h : ∀ e : Edge 1, e.val ∈ innerEdges (latticeGraph 1) 0 k → b ≤ ω e)
     {u v : Vertex 1} (p : (latticeGraph 1).Walk u v) :
     (↑(min k ((latticeGraph 1).dist 0 v)) : ℝ≥0) * b ≤
       walkCost ω p + (↑(min k ((latticeGraph 1).dist 0 u)) : ℝ≥0) * b := by
@@ -147,7 +147,7 @@ private theorem small_capped_dist_le_walkCost {ω : Config 1} {b : ℝ≥0} {k :
         have he : b ≤ ω e := h e ⟨u, Sym2.mem_mk_left u w, hu⟩
         calc
           (r w : ℝ≥0) * b ≤ ((r u + 1 : ℕ) : ℝ≥0) * b :=
-            mul_le_mul_of_nonneg_right (by exact_mod_cast hinc) b.property
+            mul_le_mul_of_nonneg_right (by exact_mod_cast hinc) b.val_nonneg
           _ = b + (r u : ℝ≥0) * b := by rw [Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_comm]
           _ ≤ ω e + (r u : ℝ≥0) * b := add_le_add_left he _
     calc

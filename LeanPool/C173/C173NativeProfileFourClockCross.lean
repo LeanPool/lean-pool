@@ -92,7 +92,7 @@ theorem nativeProfile_four_clock_cross_contraction (α κ : ℝ) (H : ℝ≥0)
     obtain ⟨σ, hσ⟩ := hForm w hw
     rw [funext hσ]
     have hV : Continuous (fun t : Fin 4 → Horizon (H : ℝ) ↦ fun i ↦ (t i : ℝ)) :=
-      continuous_pi (fun i ↦ continuous_subtype_val.comp (continuous_apply i))
+      continuous_pi (fun i ↦ continuous_subtypeVal.comp (continuous_apply i))
     exact ((hU σ).comp hV).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hEach (w : List (Fin 4)) (hw : w ∈ l) : (∫ t, F w t ∂τ) = I := by
     obtain ⟨σ, hσ⟩ := hForm w hw

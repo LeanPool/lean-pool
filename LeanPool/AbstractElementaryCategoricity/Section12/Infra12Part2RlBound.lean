@@ -53,10 +53,10 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         (d : TiledOrders Tm.J₀ σ'), d.IsRationallyTiledAt μ → #(d.Vertex Finset.univ) = μ →
       ∀ (X Y : GeometricSystem K n L) (PY : Y.IsPointed D) (h : PrescribedBoundaryIso K X Y)
         (pY : TiledPresentation Tm d PY)
-        (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) →
+        (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) →
           SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ)),
         (∀ o, Tm.E.realize (q0 o) =
-          pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2))) →
+          pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2))) →
         LayoutTestingBound K Tm.E SD q0 μ g := by
   classical
   obtain ⟨g, -, T5, hT5, h125⟩ := infra_12_5_remaining K Tm.E SD Tm.J₀
@@ -82,10 +82,10 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   -- realizations of designated-part terms read in Istar
   have hpr : ∀ (A : Finset (Fin m))
       (r : SupportTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A))
-      (o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)),
+      (o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier)),
       Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r) =
-        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)) →
+        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2)) →
       Tm.E.realize (SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) r) =
         Tm.E.realize (SupportTerm.along incl (q0 o)) := by
     intro A r o hr
@@ -97,13 +97,13 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   case hyp =>
     intro ι' q' hq' hquery
     have hocc : ∀ i : ι', ∃ o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-      (X.vertex s.1).carrier),
+      (X.vertex s.val).carrier),
         Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q' i).2) =
-        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)) := by
+        pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.val o.1.property o.2)) := by
       intro i
-      obtain ⟨s0, hs0, hA⟩ := hpart (q' i).1.1 (q' i).1.2
-      obtain ⟨x, hx⟩ := infra_12_2_id_query_in Tm d h pY φ s0 hs0 (q' i).1.1 hA (q' i).2
+      obtain ⟨s0, hs0, hA⟩ := hpart (q' i).1.val (q' i).1.property
+      obtain ⟨x, hx⟩ := infra_12_2_id_query_in Tm d h pY φ s0 hs0 (q' i).1.val hA (q' i).2
       exact ⟨⟨⟨s0, hs0⟩, x⟩, hx⟩
     choose occ' hocc' using hocc
     have H1 : N.R _ _ := OrderPresentation.NatDiagAll.of_one
@@ -132,14 +132,14 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       ((hσinf.trans le_self_add).trans le_self_add) hquery
   -- the query of the goal, represented in designated parts
   have hout : ∀ i : ι, ∃ q'' : Σ A : 𝒜, SupportTerm Tm.E.lab Tm.E.arity
-      ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A.1),
+      ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A.val),
       Tm.E.realize (SupportTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) q''.2) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _)
-          (h.onFace (q i).1.1 (q i).1.2 (q i).2)) := by
+          (h.onFace (q i).1.val (q i).1.property (q i).2)) := by
     intro i
-    obtain ⟨A, hA𝒜, hA⟩ := hface (q i).1.1 (q i).1.2
-    obtain ⟨r, hr⟩ := infra_12_2_id_query_out Tm d h pY φ (q i).1.1 (q i).1.2 A hA (q i).2
+    obtain ⟨A, hA𝒜, hA⟩ := hface (q i).1.val (q i).1.property
+    obtain ⟨r, hr⟩ := infra_12_2_id_query_out Tm d h pY φ (q i).1.val (q i).1.property A hA (q i).2
     exact ⟨⟨⟨A, hA𝒜⟩, r⟩, hr⟩
   choose q'' hq'' using hout
   have hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ := hq.trans le_add_self

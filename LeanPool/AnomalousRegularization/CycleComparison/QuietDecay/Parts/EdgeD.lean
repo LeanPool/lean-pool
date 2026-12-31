@@ -134,7 +134,7 @@ theorem edge_isBoxSmooth_slowOnly {sX sZ : ℕ} {g : Vec 2 → E} (hg : ContDiff
         funext p
         have : (fun X' => iteratedFDeriv ℝ b (fun _ : Vec 2 => g X') p.2) = fun _ => 0 := by
           funext X'; rw [iteratedFDeriv_const_of_ne hb0.ne']; rfl
-        rw [this, iteratedFDeriv_fun_zero]; rfl
+        rw [this, iteratedFDeriv_fun_zero]
       rw [this]; exact continuous_const
 
 theorem edge_isBoxSmooth_list_sum {κ : Type*} (l : List κ) {sX sZ : ℕ}
@@ -193,7 +193,7 @@ theorem metric_derivList_zero (l : List (Fin 2)) :
   | nil => rfl
   | cons i l ih =>
     change derivList l (fun x => fderiv ℝ (fun _ : Vec 2 => (0 : V)) x (basisVec i)) = _
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply]
+    simp only [fderiv_fun_const, zero_apply]
     exact ih
 
 theorem metric_derivList_append (l₁ l₂ : List (Fin 2)) (g : Vec 2 → V) :
@@ -530,8 +530,8 @@ theorem edge_blkJ_mono (Cc : ℕ → ℕ → LiftCoeff ι h) (pp N : ℕ) (σ : 
   unfold blkJ
   refine iSup_le fun m => iSup_le fun α => iSup_le fun l => iSup_le fun mm => iSup_le fun X =>
     iSup_le fun η => ?_
-  exact vecJ_le_blkJ Cc pp N σ v u S' F' (Nat.lt_succ_iff.1 m.2) α l.1 mm.1 (l.2.trans hS)
-    (mm.2.trans hF) X η.1 η.2
+  exact vecJ_le_blkJ Cc pp N σ v u S' F' (Nat.lt_succ_iff.1 m.isLt) α l.val mm.val
+    (l.property.trans hS) (mm.property.trans hF) X η.val η.property
 
 /-- **The vector Leibniz bound of a lift action in terms of block jets.** If the slow derivatives
 of the input field `B` at `X` of total order at most `a + N` have norms at most `M u` in the
@@ -633,8 +633,8 @@ theorem edge_isBoxSmooth_srcTerm {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [
 
 theorem edge_isBoxSmooth_NS {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (edge : ConstituentEdges D h) (v : ι) {sX sZ : ℕ}
-    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.1 (h u) (h v) →
-      DerivativeWord2 (d.1 - 1) → Vec 2 → Vec 2 → E}
+    {T : ∀ (u : ι) (d : Finset.Icc 2 D), Constituent d.val (h u) (h v) →
+      DerivativeWord2 (d.val - 1) → Vec 2 → Vec 2 → E}
     (hT : ∀ u d, ∀ γ ∈ edge v u d, ∀ α, IsBoxSmooth sX sZ (T u d γ α)) :
     IsBoxSmooth sX sZ (NS edge v T) := by
   have : NS edge v T = fun X z => ∑ u ∈ Finset.univ, ∑ d ∈ Finset.univ,
@@ -655,13 +655,13 @@ theorem edge_isBoxSmooth_srcCoef (edge : ConstituentEdges D h) (η t : ℝ)
         srcTerm η k (fun Y => γ.coeff α t Y 0 k) γ.map (srcW η u α Φ) j) X z := rfl
   rw [hfield]
   refine IsBoxSmooth.sum _ fun k _ => edge_isBoxSmooth_NS edge v fun u d γ hγ α => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   have h1 : IsBoxSmooth sX sZ (fun X z => Φ X z u) :=
     hΦ.map_clm (ContinuousLinearMap.proj (R := ℝ) (φ := h) u)
   refine edge_isBoxSmooth_srcTerm η (contDiff_pi.mp (ha v u d γ hγ α) k) γ.map (fun i => ?_) j
   have := isBoxSmooth_seqWord_box η (List.ofFn α) h1 (by simp only [List.length_ofFn]; omega)
     (by simp only [List.length_ofFn]; omega) i
-  exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.1 - 1)) (sZ - ((d.1 - 1) - i))
+  exact (by simpa [srcW] using this : IsBoxSmooth (sX - min i (d.val - 1)) (sZ - ((d.val - 1) - i))
     (srcW η u α Φ i)).mono (by omega) (by omega)
 
 /-- The source coefficient as a `Pi`-valued field is box smooth of orders `(p, q)`. -/
@@ -689,7 +689,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup
 coefficients, with the norms of the component maps. -/
 def edgeEnv (Q : LiftOperatorData ι h D) (σ : ℝ) (X : Vec 2) (v w : ι) (r : ℕ) : ℝ≥0∞ :=
   ∑ d : Finset.Icc 2 D, ((Q.edge v w d).map fun γ => ‖γ.map‖ₑ *
-    ∑ α : DerivativeWord2 (d.1 - 1), ∑ i ∈ Finset.range (r + 1),
+    ∑ α : DerivativeWord2 (d.val - 1), ∑ i ∈ Finset.range (r + 1),
       ‖iteratedFDeriv ℝ i (fun Y => γ.coeff α σ Y 0) X‖ₑ).sum
 
 omit [Fintype ι] in

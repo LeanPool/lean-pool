@@ -33,8 +33,8 @@ variable {S : Type u} [TopologicalSpace S]
 theorem isPreconnected_of_isLine {Y : Type*} [TopologicalSpace Y] {L : Set Y} {u v : Y}
   (h : IsLineWithEnds L u v) : IsPreconnected L := by
   obtain ⟨f, -, -⟩ := id h
-  have h3 : range (fun t => (f t).1) = L := by
-    rw [show (fun t => (f t).1) = Subtype.val ∘ f from rfl, f.surjective.range_comp,
+  have h3 : range (fun t => (f t).val) = L := by
+    rw [show (fun t => (f t).val) = Subtype.val ∘ f from rfl, f.surjective.range_comp,
       Subtype.range_coe]
   exact h3 ▸ isPreconnected_range (by fun_prop)
 
@@ -101,10 +101,10 @@ theorem exists_reach_of_path (hS : IsSurface S) [ConnectedSpace S] (hcyl : ¬ No
       rw [closure_Ioi' (a := σ) ⟨1, hσ1⟩]
       exact self_mem_Ici
     exact map_mem_closure hδ h3 fun τ hτ => haft τ hτ
-  have hσv : (0 : ℝ) ≤ σ.1 ∧ σ.1 < 1 := ⟨σ.2.1, hσ1⟩
-  let f : unitInterval → unitInterval := fun u => ⟨σ.1 + (1 - σ.1) * u.1, by
-    have := u.2.1
-    have := u.2.2
+  have hσv : (0 : ℝ) ≤ σ.val ∧ σ.val < 1 := ⟨σ.property.1, hσ1⟩
+  let f : unitInterval → unitInterval := fun u => ⟨σ.val + (1 - σ.val) * u.val, by
+    have := u.property.1
+    have := u.property.2
     constructor <;> nlinarith [hσv.1, hσv.2]⟩
   have hfc : Continuous f := by
     refine Continuous.subtype_mk ?_ _
@@ -124,8 +124,8 @@ theorem exists_reach_of_path (hS : IsSurface S) [ConnectedSpace S] (hcyl : ¬ No
     · subst hu
       exact .inr (by simp [δ', hf0])
     · refine .inl (haft _ ?_)
-      have h3 : (0 : ℝ) < u.1 := lt_of_le_of_ne u.2.1 fun h => hu (Subtype.ext h.symm)
-      change σ.1 < σ.1 + (1 - σ.1) * u.1
+      have h3 : (0 : ℝ) < u.val := lt_of_le_of_ne u.property.1 fun h => hu (Subtype.ext h.symm)
+      change σ.val < σ.val + (1 - σ.val) * u.val
       nlinarith [hσv.2]
   have hrδ : range e ⊆ range δ := fun x hx => by
     obtain ⟨u, rfl⟩ := her hx
@@ -223,18 +223,18 @@ theorem exists_reach_in_closed {W : Type} [TopologicalSpace W]
     by_cases htE : t ∈ E
     · exact ⟨fun hb => disjoint_left.mp (hd.disjoint_bd hS habc hm hcyl hG hC hc hbT (r
         := ra) hα₁) htE hb, .inl htE⟩
-    let g : unitInterval → unitInterval := fun u => ⟨u.1 * τ.1, by
-      have := u.2.1
-      have := u.2.2
-      have := τ.2.1
-      have := τ.2.2
+    let g : unitInterval → unitInterval := fun u => ⟨u.val * τ.val, by
+      have := u.property.1
+      have := u.property.2
+      have := τ.property.1
+      have := τ.property.2
       constructor <;> nlinarith⟩
     have hgc : Continuous g := by
       refine Continuous.subtype_mk ?_ _
       fun_prop
     have hgle : ∀ u, g u ≤ τ := fun u => by
-      change u.1 * τ.1 ≤ τ.1
-      nlinarith [u.2.2, τ.2.1]
+      change u.val * τ.val ≤ τ.val
+      nlinarith [u.property.2, τ.property.1]
     let δ : unitInterval → T := fun u => invFun i (γ (g u))
     have hδi : ∀ u, i (δ u) = γ (g u) := fun u => invFun_eq (hτ _ (hgle u))
     have hδc : Continuous δ := by

@@ -22,13 +22,16 @@ open scoped unitInterval
 noncomputable section
 namespace WhiteheadDirect.WeakGraph
 
-/-- Rescale the unit interval to the indexed closed third of the interval. -/
-def third (k : Fin 3) : C(I,I) := by
-  refine ⟨fun s => ⟨((k.val : ℝ) + (s : ℝ)) / 3,?_,?_⟩,?_⟩
+theorem third_mem (k : Fin 3) (s : I) : ((k.val : ℝ) + (s : ℝ)) / 3 ∈ I := by
+  constructor
   · exact div_nonneg (add_nonneg (Nat.cast_nonneg _) s.property.1) (by norm_num)
   · have hk : (k.val : ℝ) ≤ 2 := by exact_mod_cast (show k.val ≤ 2 by omega)
     linarith [s.property.2]
-  · exact ((continuous_const.add continuous_subtype_val).div_const _).subtype_mk _
+
+/-- Rescale the unit interval to the indexed closed third of the interval. -/
+def third (k : Fin 3) : C(I,I) :=
+  ⟨fun s => ⟨((k.val : ℝ) + (s : ℝ)) / 3,third_mem k s⟩,
+    ((continuous_const.add continuous_subtypeVal).div_const _).subtype_mk _⟩
 
 theorem third_onto (s : I) : ∃ k t, third k t = s := by
   by_cases h : 3 * (s : ℝ) ≤ 1

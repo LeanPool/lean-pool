@@ -127,12 +127,13 @@ theorem extraction_final
               (∀ i, incr i = (1 / (n : ℝ)) • (toPlane (if i < rf then γ.support.getD (mf (i + 1)) 0
               else ze) -
         toPlane (γ.support.getD (mf i) 0))) →
-              (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.1 (incr i) ≤ ε₁
+              (Bf ⊆ Finset.range (rf + 1) ∧ (Bf.card : ℝ) ≤ ε₁ n * Nn ∧ ∑ i ∈ Bf, μ.val (incr i) ≤
+                  ε₁
               n * Nn ∧
-        ∑ i ∈ Finset.range (rf + 1), μ.1 (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
+        ∑ i ∈ Finset.range (rf + 1), μ.val (incr i) ≤ 2 * Nn ∧ 0 ≤ κ ∧ κ ≤ 1 / 2 ∧
         ∀ i, i ≤ rf → i ∉ Bf → 0 ≤ abCoord g (incr i) 0 ∧ |abCoord g (incr i) 1| ≤ κ * abCoord g
         (incr i) 0 ∧
-          |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.1 (incr i)) →
+          |uyCoord g (incr i) 1| ≤ (1 / 2) * η * rowSpacing g * μ.val (incr i)) →
               (R ⊆ Finset.range m' ∧ (R.card : ℝ) ≤ ε₁ n * Nn) →
               (∃ l : List (ℤ × ℤ), l = ((List.range m').filter (fun i => i ∉ R)).map
           (fun i => cellOf g n (γ.support.getD (c i) 0)) ∧ (∀ k, l.count k ≤ m₀) ∧

@@ -33,9 +33,9 @@ weak gradient `Dv` (`IsLocalFluxLimit`, the clause (L3) for one index), as in `I
   `K` is part of the conclusion. The two clauses have their own constants, as in the source.
 * (su3): a `b`-superharmonic `u` with `u = v` a.e. in `Q`, whose Riesz measure is `m`: `m ≥ 0`,
   `Positive.IsRieszMeasure Q b u m⁺`, and (eq:riesz) with `Dv` (`fieldlem.WeakEquation`). The
-  function `ṽ` of Lemma `lem:finite` is not a project definition: the clause holds for every
-  `U : ℝⁿ → [-∞, ∞]` with `ṽ_k = T_k U` quasi everywhere in `Q` for every `k > 0` and every
-  quasi continuous representative `ṽ_k` of `T_k v` on `Q` (its defining property): such `U` equals
+  function `v~` of Lemma `lem:finite` is not a project definition: the clause holds for every
+  `U : ℝⁿ → [-∞, ∞]` with `v~_k = T_k U` quasi everywhere in `Q` for every `k > 0` and every
+  quasi continuous representative `v~_k` of `T_k v` on `Q` (its defining property): such `U` equals
   `u` and is finite quasi everywhere in `Q`.
 * (su4): for the capacitary decomposition `m = m_d + m_c` (in the form of `capDec.local`),
   `u = +∞` holds `m_c`-a.e.
@@ -51,7 +51,7 @@ namespace PLaplace.Paper
 /-- `lem:super`: under (L) with `m_{i,j} ≥ 0`, for a fixed index `i`, the
 approximants and the limit `v = v_i` are locally bounded below (su1), have linear truncated energy
 (su2), `v` has a `b`-superharmonic representative `u` with Riesz measure `m` that agrees quasi
-everywhere with `ṽ` (su3), and `u = +∞` holds `m_c`-a.e. (su4). -/
+everywhere with `v~` (su3), and `u = +∞` holds `m_c`-a.e. (su4). -/
 theorem lem_super {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) (hp : 2 < p)
     (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (I : ℕ) (hI : 1 ≤ I)
     (mSeq : Fin I → ℕ → Radon.LocalSigned Q) (vSeq : Fin I → ℕ → (Fin n → ℝ) → ℝ)

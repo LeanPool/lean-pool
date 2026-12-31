@@ -137,7 +137,7 @@ theorem setIntegral_condKeep_cylinder {F : (∀ i, Ω i) → ℝ}
   have hR : ∀ x y : ∀ i, Ω i, A₀.restrict (A.piecewise x y) = A₀.restrict x := by
     intro x y
     ext j
-    exact piecewise_eq_of_mem _ _ _ (hA j.2)
+    exact piecewise_eq_of_mem _ _ _ (hA j.property)
   have hind : (cylinder A₀ C).indicator (condKeep μ A F) =
       condKeep μ A ((cylinder A₀ C).indicator F) := by
     ext x
@@ -239,7 +239,7 @@ theorem hasSum_toLp_hoeffdingKeep {F : (∀ i, Ω i) → ℝ}
   have hGF : G = hF.toLp F := by
     have hGi : Integrable G (Measure.infinitePi μ) := (Lp.memLp G).integrable one_le_two
     have hFi : Integrable (hF.toLp F) (Measure.infinitePi μ) := (Lp.memLp _).integrable one_le_two
-    refine Lp.ext (Lp.ae_eq_of_forall_setIntegral_eq _ _ two_ne_zero ENNReal.ofNat_ne_top
+    refine Lp.ext (Lp.ae_eq_of_forall_setIntegral_eq G (hF.toLp F) ENNReal.ofNat_ne_top
       (fun _ _ _ => hGi.integrableOn) (fun _ _ _ => hFi.integrableOn) fun B hB _ => ?_)
     exact setIntegral_eq_of_forall_measurableCylinders hGi hFi hcyl hB
   rw [← hGF]

@@ -33,6 +33,191 @@ namespace FPPCurvature
 open MeasureTheory ProbabilityTheory Filter Set CurvatureVariance FPPLattice
 open scoped NNReal ENNReal Topology
 
+private theorem upper_penalized_tight_part1 (μ : PtNorm 1) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ)
+    (y : ℕ → ℤ) (σ : ℤ) (d : ℝ) (N : ℕ → ℕ) (lam : ℝ) (hlam : 0 < lam) (hlam₁ : lam ≤ 1) :
+    let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
+    let Q : ℕ → ℝ := fun (j : ℕ) ↦ envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ upperWidth μ ρ (A j * x j) (n j) (t j)
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ upperSecant μ ρ (A j * x j) (n j) (t j)
+    let Λ : ℕ → ℝ := fun (j : ℕ) ↦ 1 + (↑σ : ℝ) * t j
+    let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / Λ j
+    let v : ℕ → ℝ := fun (j : ℕ) ↦ t j * (↑(N j) : ℝ) / Λ j
+    ∀ (δ : ℝ),
+    let φ : ℕ → Fin 2 → ℝ → ℝ := fun (j : ℕ) ↦ upperPenalty μ (ScPenaltyChoice.asymm δ) lam (p j)
+        (w j / Q j)
+    ∀ (_hδ : 0 < δ) (_hδd : 4 * δ < d) (_hdpos : 0 < d),
+    let V : ℝ := ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1)
+    let C : ℝ := 4 * V / d + 1
+    ∀ (hC : 0 ≤ C) (j : ℕ) (_hround : |((↑⌊v j⌋ : ℝ) - v j) / W j| ≤ 1)
+      (_hΛ : 1 ≤ 1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hQ : 0 < envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hW : 0 < upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 + (↑σ : ℝ) *
+          ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) (_hw : 0 < w j)
+      (_hmδ : 0 ≤ ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - δ)
+      (_hCp : w j / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) * (((↑μ :
+          Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) + |upperSecant μ ρ (A j * x j) (n j) ((↑(y j) :
+          ℝ) / (↑(n j) : ℝ))|) ≤ 4 * ((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) / d + 1)
+      (_hCz : w j / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) * (2 *
+          (((↑μ : Seminorm ℝ (Pt 1)) : Pt 1 → ℝ) (pt2 0 1) - δ)) ≤ 4 * ((↑μ : Seminorm ℝ (Pt 1)) :
+          Pt 1 → ℝ) (pt2 0 1) / d + 1),
+    (∀ (l : Fin 2) (s u : ℝ), |φ j l s - φ j l u| ≤ (↑(Nonneg.mk C hC) : ℝ) * |s - u|) ∧ φ j 0 0 +
+        φ j 1 (((↑⌊v j⌋ : ℝ) - v j) / W j) ≤ 3 * (↑(Nonneg.mk C hC) : ℝ) := by
+  intro t Q w p Λ W v δ φ hδ hδd hdpos V C hC j hround hΛ hQ hW hw hmδ hCp hCz
+  constructor
+  · intro l s u
+    exact upper_tight_asymm_lip hmδ hδ.le hlam (div_pos hw hQ).le hCp
+      (e := if l = 0 then 1 else -1) (by split <;> simp) s u
+  · change scPenAsym V δ lam (p j) (w j / Q j) 1 0 +
+      scPenAsym V δ lam (p j) (w j / Q j) (-1) (((⌊v j⌋ : ℝ) - v j) / W j) ≤ 3 * C
+    have hh := upper_tight_asymm_test (s := ((⌊v j⌋ : ℝ) - v j) / W j)
+      hmδ hδ.le hlam.le (div_pos hw hQ).le hCp hCz
+    change scPenAsym V δ lam (p j) (w j / Q j) 1 0 +
+      scPenAsym V δ lam (p j) (w j / Q j) (-1) (((⌊v j⌋ : ℝ) - v j) / W j) ≤
+      C * lam + C * |((⌊v j⌋ : ℝ) - v j) / W j| at hh
+    have hround' := mul_le_mul_of_nonneg_left hround hC
+    linarith only [hh, hC, mul_le_mul_of_nonneg_left hlam₁ hC, hround']
+
+private theorem upper_penalized_tight_part2 (P : Measure (Config 1)) (μ : PtNorm 1) (ρ : ℝ)
+    (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (σ : ℤ) (N : ℕ → ℕ) (mode : ScPenaltyChoice) (lam : ℝ) :
+    let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
+    let Q : ℕ → ℝ := fun (j : ℕ) ↦ envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ upperWidth μ ρ (A j * x j) (n j) (t j)
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ upperSecant μ ρ (A j * x j) (n j) (t j)
+    let Λ : ℕ → ℝ := fun (j : ℕ) ↦ 1 + (↑σ : ℝ) * t j
+    let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / Λ j
+    let v : ℕ → ℝ := fun (j : ℕ) ↦ t j * (↑(N j) : ℝ) / Λ j
+    let φ : ℕ → Fin 2 → ℝ → ℝ := fun (j : ℕ) ↦ upperPenalty μ mode lam (p j) (w j / Q j)
+    let D : ℕ → Config 1 → ℝ → ℝ → EReal := fun (j : ℕ) ↦ upperPenalized μ σ (t j) (p j) (Q j) (w
+        j) 0 (N j) (φ j 0) (φ j 1)
+    ∀ (κ : ℝ)
+      (_hpen : ∀ᶠ (j : ℕ) in atTop, ∀ (s : ℝ), |s| / 2 ≤ upperPenalty μ mode lam (upperSecant μ ρ
+          (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y
+          j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j)
+          : ℝ))) 0 s ∧ |s| / 2 ≤ upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y
+          j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))
+          / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) 1 s ∧ |upperForm
+          μ ((↑(y j) : ℝ) / (↑(n j) : ℝ)) (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n
+          j) : ℝ))) (point (corVtx σ 0 1)) + envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ)
+          / (↑(n j) : ℝ)) / (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 +
+          (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) * deriv (upperPenalty μ mode lam (upperSecant
+          μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j)
+          ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) /
+          (↑(n j) : ℝ))) 0) s| ≤ corVertical μ σ - κ ∧ |-upperForm μ ((↑(y j) : ℝ) / (↑(n j) : ℝ))
+          (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (point (corVtx σ 0 1))
+          + envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (upperWidth μ ρ
+          (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n
+          j) : ℝ)))) * deriv (upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y j)
+          : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) /
+          envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) 1) s| ≤
+          corVertical μ σ - κ) (K : ℝ≥0) (j₀ : ℕ)
+      (hj₀ : ∀ (b : ℕ), j₀ ≤ b → ∃ (U : Config 1 → C(EuclideanSpace ℝ (Fin 2), ℝ)), Measurable U ∧
+          (∀ (ω : Config 1), LipschitzWith (2 * K) (⇑(U ω) : EuclideanSpace ℝ (Fin 2) → ℝ)) ∧ ∀ᵐ
+          (ω : Config 1) ∂P, ∀ (z : EuclideanSpace ℝ (Fin 2)), D b ω (z.ofLp 0) (z.ofLp 1) = (↑((U
+          ω : EuclideanSpace ℝ (Fin 2) → ℝ) z) : EReal)),
+    let U : ℕ → Config 1 → C(EuclideanSpace ℝ (Fin 2), ℝ) := fun (j : ℕ) ↦ if hj : j₀ ≤ j then
+        Classical.choose (hj₀ j hj) else fun (_x : Config 1) ↦ ContinuousMap.const (EuclideanSpace
+        ℝ (Fin 2)) 0
+    ∀
+      (_hU : ∀ (j : ℕ), Measurable (U j) ∧ ∀ (ω : Config 1), LipschitzWith (2 * K) (⇑(U j ω) :
+          EuclideanSpace ℝ (Fin 2) → ℝ))
+      (_hUeq : ∀ᶠ (j : ℕ) in atTop, ∀ᵐ (ω : Config 1) ∂P, ∀ (z : EuclideanSpace ℝ (Fin 2)), D j ω
+          (z.ofLp 0) (z.ofLp 1) = (↑((U j ω : EuclideanSpace ℝ (Fin 2) → ℝ) z) : EReal)) (R : ℝ)
+      (ε : ℝ) (_hR : 0 < R) (J : ℝ) (B : ℝ)
+      (_hprob : ∀ᶠ (j : ℕ) in atTop, (P : Set (Config 1) → ℝ≥0∞) {ω : Config 1 | (¬∀ (i k : ℤ),
+          (↑(-J - (|(↑i : ℝ) / W j| + |((↑k : ℝ) - v j) / W j|) / 4) : EReal) ≤ upperStripKernel μ
+          σ (t j) (p j) (Q j) 0 (N j) ω i k) ∨ (↑B : EReal) < D j ω 0 0} ≤ ENNReal.ofReal ε),
+    ∀ᶠ (j : ℕ) in atTop, (P : Set (Config 1) → ℝ≥0∞) {ω : Config 1 | ∃ (a : ℝ) (b : ℝ) (i : ℤ) (k
+        : ℤ), |a| ≤ R ∧ |b| ≤ R ∧ upperStripKernel μ σ ((↑(y j) : ℝ) / (↑(n j) : ℝ)) (upperSecant
+        μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (envelopeB μ ρ (A j * x j) (↑(n j) :
+        ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) 0 (N j) ω i k + (↑(upperPenalty μ mode lam (upperSecant
+        μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j)
+        ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) /
+        (↑(n j) : ℝ))) 0 ((↑i : ℝ) / (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) :
+        ℝ)) / (1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) - a) + upperPenalty μ mode lam
+        (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x
+        j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) :
+        ℝ) / (↑(n j) : ℝ))) 1 (((↑k : ℝ) - (↑(y j) : ℝ) / (↑(n j) : ℝ) * (↑(N j) : ℝ) / (1 + (↑σ :
+        ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) / (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) /
+        (↑(n j) : ℝ)) / (1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) - b)) : EReal) =
+        upperPenalized μ σ ((↑(y j) : ℝ) / (↑(n j) : ℝ)) (upperSecant μ ρ (A j * x j) (n j) ((↑(y
+        j) : ℝ) / (↑(n j) : ℝ))) (envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) :
+        ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) 0 (N j)
+        (upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+        (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x
+        j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) 0) (upperPenalty μ mode lam (upperSecant μ
+        ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y
+        j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) :
+        ℝ))) 1) ω a b ∧ 4 * (B + J + R + 4 * (↑K : ℝ) * R) < |(↑i : ℝ) / (upperWidth μ ρ (A j * x
+        j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ))))|
+        + |((↑k : ℝ) - (↑(y j) : ℝ) / (↑(n j) : ℝ) * (↑(N j) : ℝ) / (1 + (↑σ : ℝ) * ((↑(y j) : ℝ)
+        / (↑(n j) : ℝ)))) / (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / (1 +
+        (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ))))|} ≤ ENNReal.ofReal ε := by
+  intro t Q w p Λ W v φ D κ hpen K j₀ hj₀ U hU hUeq R ε hR J B hprob
+  filter_upwards [hprob, hUeq, hpen] with j hprobj heq hpenj
+  refine (measure_mono_ae ?_).trans hprobj
+  filter_upwards [heq] with ω hω
+  rintro ⟨a, b, i, k, ha, hb, hmin, hlarge⟩
+  by_contra hgood
+  obtain ⟨hlo, hup⟩ := not_or.mp hgood
+  have hf := (not_not.mp hlo) i k
+  let z : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![a, b]
+  have hz : ‖z‖ ≤ 2 * R := by
+    rw [PiLp.norm_eq_of_L2, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
+    change Real.sqrt (|a| ^ 2 + |b| ^ 2) ≤ 2 * R
+    rw [Real.sqrt_le_iff]
+    refine ⟨by positivity, ?_⟩
+    nlinarith only [pow_le_pow_left₀ (abs_nonneg a) ha 2, pow_le_pow_left₀ (abs_nonneg b) hb 2,
+      sq_nonneg R]
+  have hLip := ((hU j).2 ω).dist_le_mul z 0
+  rw [Real.dist_eq, dist_zero_right, NNReal.coe_mul, NNReal.coe_ofNat] at hLip
+  have htop : U j ω 0 ≤ B := by
+    have hh := hω 0
+    simp only [PiLp.zero_apply] at hh
+    exact EReal.coe_le_coe_iff.mp (hh ▸ le_of_not_gt hup)
+  have hcentre : U j ω z ≤ B + 4 * (K : ℝ) * R := by
+    have hh := (le_abs_self _).trans (hLip.trans (mul_le_mul_of_nonneg_left hz (by positivity)))
+    linarith only [hh, htop]
+  have hlow := upper_tight_penalized_pair_lower μ σ (t j) (p j) (Q j) (w j) (N j) ω
+    (φ j 0) (φ j 1) a b J (1 / 2) (by norm_num)
+    (fun s => by linarith only [(hpenj s).1]) (fun s => by linarith only [(hpenj s).2.1]) i k hf
+  have he : D j ω a b = (U j ω z : EReal) := hω z
+  have hcost : (1 / 2 - 1 / 4) * (|(i : ℝ) / W j| + |((k : ℝ) - v j) / W j|) -
+      J - 1 / 2 * (|a| + |b|) ≤ U j ω z :=
+    EReal.coe_le_coe_iff.mp (hlow.trans (hmin.le.trans he.le))
+  change 4 * (B + J + R + 4 * (K : ℝ) * R) <
+    |(i : ℝ) / W j| + |((k : ℝ) - v j) / W j| at hlarge
+  linarith only [hlarge, hcentre, hcost, ha, hb]
+
+private theorem upper_penalized_tight_part3 (μ : PtNorm 1) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ)
+    (y : ℕ → ℤ) (σ : ℤ) (d : ℝ) (N : ℕ → ℕ) (lam : ℝ) (hlam : 0 < lam) (hlam₁ : lam ≤ 1) :
+    let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
+    let Q : ℕ → ℝ := fun (j : ℕ) ↦ envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ upperWidth μ ρ (A j * x j) (n j) (t j)
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ upperSecant μ ρ (A j * x j) (n j) (t j)
+    let Λ : ℕ → ℝ := fun (j : ℕ) ↦ 1 + (↑σ : ℝ) * t j
+    let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / Λ j
+    let v : ℕ → ℝ := fun (j : ℕ) ↦ t j * (↑(N j) : ℝ) / Λ j
+    ∀
+      (_hWt : Tendsto (fun (j : ℕ) ↦ (fun (j : ℕ) ↦ upperWidth μ ρ ((fun (j : ℕ) ↦ A j * x j) j) (n
+          j) ((fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j)) j / (fun (j : ℕ) ↦ 1 + (↑σ : ℝ) *
+          (fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j) j) atTop atTop)
+      (_hround : ∀ᶠ (j : ℕ) in atTop, |((↑⌊v j⌋ : ℝ) - v j) / W j| ≤ 1) (M : ℝ)
+      (_hmode : match ScPenaltyChoice.symm M with
+          | ScPenaltyChoice.symm M => 1 ≤ M ∧ d = 0
+          | ScPenaltyChoice.asymm δ => σ = 0 ∧ 0 < δ ∧ 4 * δ < d),
+    let φ : ℕ → Fin 2 → ℝ → ℝ := fun (j : ℕ) ↦ upperPenalty μ (ScPenaltyChoice.symm M) lam (p j)
+        (w j / Q j)
+    ∃ (K : ℝ≥0), ∀ᶠ (j : ℕ) in atTop, (∀ (l : Fin 2) (s u : ℝ), |φ j l s - φ j l u| ≤ (↑K : ℝ) *
+        |s - u|) ∧ φ j 0 0 + φ j 1 (((↑⌊v j⌋ : ℝ) - v j) / W j) ≤ 3 * (↑K : ℝ) := by
+  intro t Q w p Λ W v hWt hround M hmode φ
+  have hM : 0 ≤ M := zero_le_one.trans hmode.1
+  refine ⟨⟨M, hM⟩, ?_⟩
+  filter_upwards [hround] with j hj
+  refine ⟨fun _ s u => upper_tight_symm_lip hM hlam s u, ?_⟩
+  change scPenSym M lam 0 + scPenSym M lam _ ≤ 3 * M
+  have hh := upper_tight_symm_test (s := ((⌊v j⌋ : ℝ) - v j) / W j) hM hlam.le
+  linarith only [hh, mul_le_mul_of_nonneg_left hlam₁ hM, mul_le_mul_of_nonneg_left hj hM]
+
 /-- Lemma u:tight (pl:1087–1091): continuous versions of `U_N`, tight for local uniform
 convergence, with minimizing endpoints bounded in probability for centers in compact sets. -/
 theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -47,8 +232,8 @@ theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -124,17 +309,11 @@ theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       exact (div_le_one₀ (zero_lt_one.trans_le hj)).mpr ((sc_tight_round_dist (v j)).trans hj)
     cases mode with
     | symm M =>
-      have hM : 0 ≤ M := zero_le_one.trans hmode.1
-      refine ⟨⟨M, hM⟩, ?_⟩
-      filter_upwards [hround] with j hj
-      refine ⟨fun _ s u => upper_tight_symm_lip hM hlam s u, ?_⟩
-      change scPenSym M lam 0 + scPenSym M lam _ ≤ 3 * M
-      have hh := upper_tight_symm_test (s := ((⌊v j⌋ : ℝ) - v j) / W j) hM hlam.le
-      linarith only [hh, mul_le_mul_of_nonneg_left hlam₁ hM, mul_le_mul_of_nonneg_left hj hM]
+      exact upper_penalized_tight_part3 μ ρ n A x y σ d N lam hlam hlam₁ hWt hround M hmode
     | asymm δ =>
       obtain ⟨_, hδ, hδd⟩ := hmode
       have hdpos : 0 < d := (by positivity : 0 < 4 * δ).trans hδd
-      let V := μ.1 (pt2 0 1)
+      let V := μ.val (pt2 0 1)
       let C := 4 * V / d + 1
       have hC : 0 ≤ C := by dsimp [C, V]; positivity
       refine ⟨⟨C, hC⟩, ?_⟩
@@ -144,19 +323,8 @@ theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       have hw : 0 < w j := (div_pos_iff.mp hW).resolve_right (fun h => (zero_lt_one.trans_le
       hΛ).not_gt h.2) |>.1
       obtain ⟨hmδ, _, hCp, hCz⟩ := upper_tight_asymm_constants hdpos hδ hQ hw hdj.le hδj.le hgap
-      constructor
-      · intro l s u
-        exact upper_tight_asymm_lip hmδ hδ.le hlam (div_pos hw hQ).le hCp
-          (e := if l = 0 then 1 else -1) (by split <;> simp) s u
-      · change scPenAsym V δ lam (p j) (w j / Q j) 1 0 +
-          scPenAsym V δ lam (p j) (w j / Q j) (-1) (((⌊v j⌋ : ℝ) - v j) / W j) ≤ 3 * C
-        have hh := upper_tight_asymm_test (s := ((⌊v j⌋ : ℝ) - v j) / W j)
-          hmδ hδ.le hlam.le (div_pos hw hQ).le hCp hCz
-        change scPenAsym V δ lam (p j) (w j / Q j) 1 0 +
-          scPenAsym V δ lam (p j) (w j / Q j) (-1) (((⌊v j⌋ : ℝ) - v j) / W j) ≤
-          C * lam + C * |((⌊v j⌋ : ℝ) - v j) / W j| at hh
-        have hround' := mul_le_mul_of_nonneg_left hround hC
-        linarith only [hh, hC, mul_le_mul_of_nonneg_left hlam₁ hC, hround']
+      exact upper_penalized_tight_part1 μ ρ n A x y σ d N lam hlam hlam₁ δ hδ hδd hdpos hC j
+        hround hΛ hQ hW hw hmδ hCp hCz
   obtain ⟨K, hK⟩ := hK
   have hex : ∀ᶠ j in atTop, ∃ U : Config 1 → C(EuclideanSpace ℝ (Fin 2), ℝ),
       Measurable U ∧ (∀ ω, LipschitzWith (2 * K) (U ω : _ → ℝ)) ∧
@@ -237,39 +405,7 @@ theorem upper_penalized_tight (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   · intro R ε hR hε
     obtain ⟨J, B, _, _, hprob⟩ := hzero ε hε
     refine ⟨4 * (B + J + R + 4 * (K : ℝ) * R), ?_⟩
-    filter_upwards [hprob, hUeq, hpen] with j hprobj heq hpenj
-    refine (measure_mono_ae ?_).trans hprobj
-    filter_upwards [heq] with ω hω
-    rintro ⟨a, b, i, k, ha, hb, hmin, hlarge⟩
-    by_contra hgood
-    obtain ⟨hlo, hup⟩ := not_or.mp hgood
-    have hf := (not_not.mp hlo) i k
-    let z : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![a, b]
-    have hz : ‖z‖ ≤ 2 * R := by
-      rw [PiLp.norm_eq_of_L2, Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-      change Real.sqrt (|a| ^ 2 + |b| ^ 2) ≤ 2 * R
-      rw [Real.sqrt_le_iff]
-      refine ⟨by positivity, ?_⟩
-      nlinarith only [pow_le_pow_left₀ (abs_nonneg a) ha 2, pow_le_pow_left₀ (abs_nonneg b) hb 2,
-        sq_nonneg R]
-    have hLip := ((hU j).2 ω).dist_le_mul z 0
-    rw [Real.dist_eq, dist_zero_right, NNReal.coe_mul, NNReal.coe_ofNat] at hLip
-    have htop : U j ω 0 ≤ B := by
-      have hh := hω 0
-      simp only [PiLp.zero_apply] at hh
-      exact EReal.coe_le_coe_iff.mp (hh ▸ le_of_not_gt hup)
-    have hcentre : U j ω z ≤ B + 4 * (K : ℝ) * R := by
-      have hh := (le_abs_self _).trans (hLip.trans (mul_le_mul_of_nonneg_left hz (by positivity)))
-      linarith only [hh, htop]
-    have hlow := upper_tight_penalized_pair_lower μ σ (t j) (p j) (Q j) (w j) (N j) ω
-      (φ j 0) (φ j 1) a b J (1 / 2) (by norm_num)
-      (fun s => by linarith only [(hpenj s).1]) (fun s => by linarith only [(hpenj s).2.1]) i k hf
-    have he : D j ω a b = (U j ω z : EReal) := hω z
-    have hcost : (1 / 2 - 1 / 4) * (|(i : ℝ) / W j| + |((k : ℝ) - v j) / W j|) -
-        J - 1 / 2 * (|a| + |b|) ≤ U j ω z :=
-      EReal.coe_le_coe_iff.mp (hlow.trans (hmin.le.trans he.le))
-    change 4 * (B + J + R + 4 * (K : ℝ) * R) <
-      |(i : ℝ) / W j| + |((k : ℝ) - v j) / W j| at hlarge
-    linarith only [hlarge, hcentre, hcost, ha, hb]
+    exact upper_penalized_tight_part2 P μ ρ n A x y σ N mode lam κ hpen K j₀ hj₀ hU hUeq R ε hR J
+      B hprob
 
 end FPPCurvature

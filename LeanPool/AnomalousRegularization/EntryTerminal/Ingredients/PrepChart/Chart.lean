@@ -154,8 +154,8 @@ theorem prepChart_of_schedule (hS : PrepChartScheduleStatement.{0, 0, 0}) : Prep
     Construction.Stream.ocTauPP_pos (le_trans (by norm_num) hΛ)
   obtain ⟨hb1, hb2⟩ := prepBlock_spec (aM := aM) hh
   have hM2 : 2 ≤ M := le_trans hM₁ (le_trans (le_max_right _ _) hM)
-  have hnat : ∀ p, IsNaturalPiece D (M + PA.Jw) M p.1 (Gw.fam.piece p) := fun p =>
-    (congrArg (fun i => IsNaturalPiece D (M + PA.Jw) i p.1 (Gw.fam.piece p)) hW.2.2.1).mp
+  have hnat : ∀ p, IsNaturalPiece D (M + PA.Jw) M p.val (Gw.fam.piece p) := fun p =>
+    (congrArg (fun i => IsNaturalPiece D (M + PA.Jw) i p.val (Gw.fam.piece p)) hW.2.2.1).mp
       (hW.2.2.2.2.2.2.2.2.2.1.1 p)
   exact ⟨hsch D hDα hDq hDΛ (M + PA.Jw) M hM2 (le_trans (le_max_left _ _) hM)
       (Nat.le_add_right _ _) aM _ P hP hb1 hb2 hwin Gw.fam hnat,

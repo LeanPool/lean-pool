@@ -50,7 +50,7 @@ theorem mem_juliaSet_of_escape_subsequence_of_closure_trappedSet {f : ℂ → �
   obtain ⟨ψ, hψ, g, hg⟩ := hnormal φ hφ
   have hgc : Continuous g := hg.continuous
     (Filter.Eventually.frequently (Filter.Eventually.of_forall fun n =>
-      OnePoint.continuous_coe.comp ((hf.iterate (φ (ψ n))).comp continuous_subtype_val)))
+      OnePoint.continuous_coe.comp ((hf.iterate (φ (ψ n))).comp continuous_subtypeVal)))
   let S : Set RiemannSphere := (fun w : ℂ => (w : RiemannSphere)) '' B
   have hS : IsClosed S := (hB.image OnePoint.continuous_coe).isClosed
   have hpoint : ∀ w : U, Tendsto (fun n => sphericalIterate f (φ (ψ n)) w)
@@ -62,7 +62,7 @@ theorem mem_juliaSet_of_escape_subsequence_of_closure_trappedSet {f : ℂ → �
     exact ((hφ.comp hψ).tendsto_atTop.eventually hw).mono fun n hn =>
       ⟨(f^[φ (ψ n)]) w, hn, rfl⟩
   have hcl : (⟨z, hzU⟩ : U) ∈ closure (((↑) : U → ℂ) ⁻¹' trappedSet f B) :=
-    hU.isOpenMap_subtype_val.preimage_closure_subset_closure_preimage hacc
+    hU.isOpenMap_subtypeVal.preimage_closure_subset_closure_preimage hacc
   have hmem : g ⟨z, hzU⟩ ∈ S := closure_minimal hsub (hS.preimage hgc) hcl
   have hzinfty : Tendsto (fun n => sphericalIterate f (φ n) z) atTop
       (𝓝 (∞ : RiemannSphere)) :=

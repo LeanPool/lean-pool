@@ -120,9 +120,9 @@ vertices. -/
 theorem linearMap_apply_eq_sum_vertices
     {n : Nat} {E : Type} [AddCommMonoid E] [Module Real E]
     (f : (Fin (n + 1) → Real) →ₗ[Real] E) (w : Delta n) :
-    f w.1 = ∑ i : Fin (n + 1), w i • f (stdVerts n i) := by
+    f w.val = ∑ i : Fin (n + 1), w i • f (stdVerts n i) := by
   classical
-  have hw : w.1 = ∑ i : Fin (n + 1), w i • stdVerts n i := by
+  have hw : w.val = ∑ i : Fin (n + 1), w i • stdVerts n i := by
     funext j
     change w j = (∑ i : Fin (n + 1), w i • stdVerts n i) j
     simp [stdVerts, Pi.single_apply, Finset.sum_ite_eq]
@@ -156,15 +156,15 @@ theorem chart_spatial_eq_linear
     (hp : Nat.Prime p) (N L : Nat) (q : PrismCell hp N L)
     (w : Delta p) (c : BarredPermutation p) :
     (SubdivisionPrismCharts.chart hp N L q w).1 c =
-      prismSpatialCoordinateLinear hp N L q c w.1 := by
+      prismSpatialCoordinateLinear hp N L q c w.val := by
   have hspatial :
       spatialWeight hp q.1.2
-          ⟨affineCompLinear p L q.2 w.1, by
+          ⟨affineCompLinear p L q.2 w.val, by
             rw [← affineCompMap_coe]
             exact (affineCompMap p L q.2 w).property⟩ =
         maximalCoordinateReindexLinear hp
           (staircaseSpatialLinear p q.1.2
-            (affineCompLinear p L q.2 w.1)) := by
+            (affineCompLinear p L q.2 w.val)) := by
     funext i
     simp [spatialWeight, maximalCoordinateReindexLinear,
       staircaseSpatialLinear, Fin.ext_iff]
@@ -186,8 +186,8 @@ functional of the source barycentric coordinate vector. -/
 theorem chart_time_eq_linear
     (hp : Nat.Prime p) (N L : Nat) (q : PrismCell hp N L)
     (w : Delta p) :
-    (SubdivisionPrismCharts.chart hp N L q w).2.1 =
-      prismTimeCoordinateLinear hp N L q w.1 := by
+    (SubdivisionPrismCharts.chart hp N L q w).2.val =
+      prismTimeCoordinateLinear hp N L q w.val := by
   simp [SubdivisionPrismCharts.chart, prismTimeCoordinateLinear,
     staircaseTimeLinear, staircasePoint, intervalPoint, intervalWeight,
     StandardSimplex.ofDelta, affineCompMap_coe]
@@ -206,7 +206,7 @@ theorem chart_spatial_affine
   simp only [smul_eq_mul]
   change w i *
       prismSpatialCoordinateLinear hp N L q c
-        (SphereOddDegree.FiniteSimplex.vertex (S := Real) i).1 =
+        (SphereOddDegree.FiniteSimplex.vertex (S := Real) i).val =
     w i * (SubdivisionPrismCharts.vertex hp N L q i).1 c
   rw [← chart_spatial_eq_linear hp N L q (SphereOddDegree.FiniteSimplex.vertex (S := Real) i) c]
   rfl
@@ -216,8 +216,8 @@ vertex times. -/
 theorem chart_time_affine
     (hp : Nat.Prime p) (N L : Nat) (q : PrismCell hp N L)
     (w : Delta p) :
-    (SubdivisionPrismCharts.chart hp N L q w).2.1 =
-      ∑ i : Fin (p + 1), w i * (SubdivisionPrismCharts.vertex hp N L q i).2.1 := by
+    (SubdivisionPrismCharts.chart hp N L q w).2.val =
+      ∑ i : Fin (p + 1), w i * (SubdivisionPrismCharts.vertex hp N L q i).2.val := by
   rw [chart_time_eq_linear]
   rw [linearMap_apply_eq_sum_vertices]
   apply Finset.sum_congr rfl
@@ -225,8 +225,8 @@ theorem chart_time_affine
   simp only [smul_eq_mul]
   change w i *
       prismTimeCoordinateLinear hp N L q
-        (SphereOddDegree.FiniteSimplex.vertex (S := Real) i).1 =
-    w i * (SubdivisionPrismCharts.vertex hp N L q i).2.1
+        (SphereOddDegree.FiniteSimplex.vertex (S := Real) i).val =
+    w i * (SubdivisionPrismCharts.vertex hp N L q i).2.val
   rw [← chart_time_eq_linear hp N L q (SphereOddDegree.FiniteSimplex.vertex (S := Real) i)]
   rfl
 

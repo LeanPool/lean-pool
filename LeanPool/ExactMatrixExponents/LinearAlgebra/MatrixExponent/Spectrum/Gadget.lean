@@ -128,7 +128,7 @@ private theorem profile_bound [AddLeftMono S] [MulLeftMono S]
       _ ≤ ∏ i, W i ^ ((h i - k) * z) := by
         apply prod_le_prod
         intro i _
-        apply pow_le_pow_right' (hW i)
+        apply pow_le_pow_right (hW i)
         rw [hform, Nat.add_sub_cancel_left, mul_comm _ z]
         exact (Nat.lt_mul_div_succ _ hz).le
       _ ≤ A := single_le_sum (f := fun h => ∏ i, W i ^ ((h i - k) * z))
@@ -138,12 +138,12 @@ private theorem profile_bound [AddLeftMono S] [MulLeftMono S]
     calc
       (k : S) ≤ (k : S) + (t : S) := by simpa using add_le_add_right (hzero (t : S)) (k : S)
       _ = (2 : S) ^ k := by rw [← Nat.cast_add, ← ht, Nat.cast_pow, Nat.cast_ofNat]
-      _ ≤ _ := pow_le_pow_left' hconn k
+      _ ≤ _ := pow_le_pow_left hconn k
   calc
     _ = ∑ f : Fin z → I, ∏ j, W (f j) ^ p := Fintype.sum_pow _ _
     _ ≤ ∑ _f : Fin z → I, A := sum_le_sum fun f _ => term f
     _ = (k : S) ^ z * A := by simp [k, nsmul_eq_mul]
-    _ ≤ ((∏ i, W i) ^ k) ^ z * A := mul_le_mul_left (pow_le_pow_left' hk z) A
+    _ ≤ ((∏ i, W i) ^ k) ^ z * A := mul_le_mul_left (pow_le_pow_left hk z) A
     _ = _ := by
       unfold A
       rw [← pow_mul, ← prod_pow, mul_sum]
@@ -172,7 +172,7 @@ theorem powered_gadget [Nontrivial S] [Nonempty I]
     uniform_margin hbound D W d hd hW hgap (Fintype.card I * (Fintype.card I + 1))
   have hy : (∑ i, W i ^ p) ≠ 0 := by
     obtain ⟨i⟩ := ‹Nonempty I›
-    have h : (1 : S) ≤ W i ^ p := by simpa using pow_le_pow_left' (hW i) p
+    have h : (1 : S) ≤ W i ^ p := by simpa using pow_le_pow_left (hW i) p
     exact ne_of_gt ((lt_of_le_of_ne (hzero 1) zero_ne_one).trans_le
       (h.trans (single_le_sum (f := fun i => W i ^ p) (fun _ _ => hzero _) (mem_univ i))))
   obtain ⟨C, hC⟩ := strictComparison hadd hmul (x := D ^ b) hzero hunit hbound hy (by

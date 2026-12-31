@@ -895,6 +895,18 @@ lemma ord_eq_of_orderIso {α β f : M} (hα : IsOrdinalM α) (hβ : IsOrdinalM �
     obtain ⟨x, hxα, rfl⟩ := hf.2 y hyβ
     rwa [hfix x hxα]
 
+private lemma exists_least_outside_range {β S : M} (hβ : IsOrdinalM β) (hS : S ⊆ₘ β)
+    (f : M) (hne : ∃ x : M, x ∈ₘ (S \ₘ ranM f)) :
+    ∃ x : M, x ∈ₘ (S \ₘ ranM f) ∧ ∀ z : M, z ∈ₘ (S \ₘ ranM f) → z = x ∨ x ∈ₘ z := by
+  obtain ⟨x, hx, hxmin⟩ := regM hne
+  refine ⟨x, hx, fun z hz => ?_⟩
+  have hxβ : x ∈ₘ β := hS x (mem_sdiffM.mp hx).1
+  have hzβ : z ∈ₘ β := hS z (mem_sdiffM.mp hz).1
+  rcases hβ.2.2.2 x hxβ z hzβ with h | rfl | h
+  · exact Or.inr h
+  · exact Or.inl rfl
+  · exact (hxmin z h hz).elim
+
 /-- Every subset `S ⊆ₘ β` of an ordinal `β` is order-isomorphic to a unique ordinal `γ ⊆ₘ β`. -/
 theorem ord_subset_collapse {β S : M} (hβ : IsOrdinalM β) (hS : S ⊆ₘ β) :
     ∃ γ f : M, IsOrdinalM γ ∧ γ ⊆ₘ β ∧ IsBijM f γ S ∧
@@ -945,17 +957,7 @@ theorem ord_subset_collapse {β S : M} (hβ : IsOrdinalM β) (hS : S ⊆ₘ β) 
         · rintro rfl; exact Or.inr ⟨h, rfl⟩
     · exact hmin_rel.or ((Def2.of_def1_left hex.not).and (Def2.of_def1_right (Def1.eq_const β)))
   obtain ⟨F, hF⟩ := transfinite_rec hG_def (succOrdM β) (isOrdinalM_succ hβ)
-  have hmin_of_ne : ∀ f : M, (∃ x : M, x ∈ₘ (S \ₘ ranM f)) →
-      ∃ x : M, x ∈ₘ (S \ₘ ranM f) ∧ ∀ z : M, z ∈ₘ (S \ₘ ranM f) → z = x ∨ x ∈ₘ z := by
-    intro f hne
-    obtain ⟨x, hx, hxmin⟩ := regM hne
-    refine ⟨x, hx, fun z hz => ?_⟩
-    have hxβ : x ∈ₘ β := hS x (mem_sdiffM.mp hx).1
-    have hzβ : z ∈ₘ β := hS z (mem_sdiffM.mp hz).1
-    rcases hβ.2.2.2 x hxβ z hzβ with h | rfl | h
-    · exact Or.inr h
-    · exact Or.inl rfl
-    · exact (hxmin z h hz).elim
+  have hmin_of_ne := exists_least_outside_range hβ hS
   have hF_mono : ∀ α : M, α ∈ₘ succOrdM β → (F ⬝ₘ α) ∈ₘ S →
       ∀ δ : M, δ ∈ₘ α → (F ⬝ₘ δ) ∈ₘ (F ⬝ₘ α) := by
     intro α hα hFαS δ hδα

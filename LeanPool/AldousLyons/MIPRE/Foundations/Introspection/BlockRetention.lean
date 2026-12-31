@@ -29,7 +29,7 @@ noncomputable section
 namespace MIPRE.Introspection
 
 open Finset Matrix
-open scoped ComplexOrder MatrixOrder
+open scoped ComplexOrder
 
 variable {V Y A : Type*} [Fintype V] [DecidableEq V] [Fintype Y] [DecidableEq Y]
   [Fintype A] [DecidableEq A]

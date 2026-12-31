@@ -40,7 +40,7 @@ theorem physical_energy_eq_grid {n : ℕ} (p : RankPlacement n) (T a h : ℕ) :
   apply sum_congr rfl
   intro i _
   congr 1
-  rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul]
   congr 1
   simp only [Int.cast_zero, zero_add]
   ring

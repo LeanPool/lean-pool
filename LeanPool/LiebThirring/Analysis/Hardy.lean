@@ -26,7 +26,7 @@ omit [CompleteSpace E] in
 /-- Squared Schwartz L² norm, in nonnegative extended-integral form. -/
 theorem lintegral_schwartz_norm_sq_eq_enorm_toLp_sq (f : 𝓢(Position, E)) :
     (∫⁻ x, (‖f x‖₊ : ℝ≥0∞) ^ 2) = ‖f.toLp 2 volume‖ₑ ^ 2 := by
-  rw [SchwartzMap.toLp, Lp.eNorm_toLp]
+  rw [SchwartzMap.toLp_of_ne_zero _ two_ne_zero, Lp.eNorm_toLp]
   exact lintegral_norm_sq_eq_eLpNorm_sq f.continuous.aestronglyMeasurable
 
 /-- Every L² state has its Coulomb expectation bounded by its mass plus four
@@ -70,7 +70,7 @@ theorem lintegral_coulomb_le_of_fourier (c : Position) (u : Lp E 2 (volume : Mea
     have he' : (∫⁻ x, coulombKernel x c * (‖w n x‖₊ : ℝ≥0∞) ^ 2) =
         ∫⁻ x, coulombKernel x c * (‖(𝓕⁻ (f n)) x‖₊ : ℝ≥0∞) ^ 2 := by
       apply lintegral_congr_ae
-      filter_upwards [(𝓕⁻ (f n)).coeFn_toLp 2 volume] with x hx
+      filter_upwards [(𝓕⁻ (f n)).coeFn_toLp (p := 2) two_ne_zero volume] with x hx
       rw [show w n x = (𝓕⁻ (f n)) x from hx]
     rw [he']
     exact hh

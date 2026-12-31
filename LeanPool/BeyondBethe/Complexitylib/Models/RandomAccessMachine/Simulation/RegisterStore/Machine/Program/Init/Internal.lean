@@ -1170,11 +1170,7 @@ theorem initialSetupTM_hoareTime_internal
         InitialLoopReady tapes 1 0 [] work ∧
         out = TM.resetBinaryBlank)
       (1 + 1 + (TM.binarySuccTime 0 + 1 + TM.binarySuccTime 0)) := by
-  intro inp work out hpre
-  rcases hpre with ⟨hinp, hwork, hout⟩
-  subst inp
-  subst work
-  subst out
+  rintro inp work out ⟨rfl, rfl, rfl⟩
   let parkedInput := (Tape.init (input.map Γ.ofBool)).move Dir3.right
   let parkedWork : Fin (n + 1) → Tape := fun _ => TM.resetBinaryBlank
   let skipped : Complexity.Cfg (n + 1) (TM.skipTM (n := n + 1)).Q :=
@@ -1196,12 +1192,7 @@ theorem initialSetupTM_hoareTime_internal
         TM.readBackWrite, Tape.read, Tape.write, Tape.move]
     · simp [skipped, TM.resetBinaryBlank, TM.idleDir,
         TM.readBackWrite, Tape.read, Tape.write, Tape.move]
-  have hskipReach : (TM.skipTM (n := n + 1)).reachesIn 1
-      { state := (TM.skipTM (n := n + 1)).qstart
-        input := Tape.init (input.map Γ.ofBool)
-        work := fun _ => Tape.init []
-        output := Tape.init [] } skipped :=
-    .step hskipStep .zero
+  have hskipReach := TM.reachesIn.step hskipStep .zero
   have hblankNat : TM.resetBinaryBlank.HasBinaryNat 0 := by
     simpa [TM.resetBinaryBlank] using! Tape.init_move_right_hasBinaryNat 0
   have hblankParked : TM.Parked TM.resetBinaryBlank :=
@@ -1272,20 +1263,9 @@ theorem initialSetupTM_hoareTime_internal
         (TM.binarySuccTM tapes.lifted.data.rhs)).halted tailDone := by
     exact (TM.phase2Wrap_halted_iff (TM.binarySuccTM tapes.liftedLhs)
       (TM.binarySuccTM tapes.lifted.data.rhs) rhsDone).mpr hrhsHalt
-  obtain ⟨hskipInputTransition, hskipWorkTransition,
-      hskipOutputTransition⟩ :=
-    TM.phaseTransition_eq_self_of_reads_ne_start
-      hparkedInput.read_ne_start (fun _ => hblankParked.read_ne_start)
-      hblankParked.read_ne_start
-  have hskipInputTransition' :
-      TM.transitionInput skipped.input = skipped.input := by
-    simpa [skipped] using! hskipInputTransition
-  have hskipWorkTransition' :
-      (fun i => TM.transitionTape (skipped.work i)) = skipped.work := by
-    simpa [skipped] using! hskipWorkTransition
-  have hskipOutputTransition' :
-      TM.transitionTape skipped.output = skipped.output := by
-    simpa [skipped] using! hskipOutputTransition
+  obtain ⟨hskipInputTransition, hskipWorkTransition, hskipOutputTransition⟩ :=
+    TM.phaseTransition_of_parked (inp := skipped.input) (work := skipped.work)
+      (out := skipped.output) hparkedInput (fun _ => hblankParked) hblankParked
   have htailReach' :
       (TM.seqTM (TM.binarySuccTM tapes.liftedLhs)
         (TM.binarySuccTM tapes.lifted.data.rhs)).reachesIn
@@ -1296,8 +1276,8 @@ theorem initialSetupTM_hoareTime_internal
           work := fun i => TM.transitionTape (skipped.work i)
           output := TM.transitionTape skipped.output }
         tailDone := by
-    simpa only [hskipInputTransition', hskipWorkTransition',
-      hskipOutputTransition'] using! htailReach
+    simpa only [hskipInputTransition, hskipWorkTransition,
+      hskipOutputTransition] using! htailReach
   have hreach := TM.seqTM_reachesIn_of_reachesIn
     (TM.skipTM (n := n + 1))
     (TM.seqTM (TM.binarySuccTM tapes.liftedLhs)

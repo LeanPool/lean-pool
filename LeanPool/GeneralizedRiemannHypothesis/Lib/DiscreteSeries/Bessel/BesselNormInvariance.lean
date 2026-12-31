@@ -30,7 +30,8 @@ lemma enorm_integral_besselS_mul (β : _ → ℂ) g {μ : Measure _} :
   obtain ⟨u, a, h, rfl⟩ := exists_besselU_mul_toBesselH hs
   rw [eq_comm, ← (Unitary.linearIsometryEquiv (besselValueRep rep h)).toLinearIsometry.eNorm_map,
     ← LinearIsometry.integral_comp_comm]
-  simp [mul_assoc, hW.2, hW.3, smul_comm (β _), integral_smul, ← ofReal_norm, norm_smul, a]; rfl
+  simp [mul_assoc, hW.map_U, hW.map_H, smul_comm (β _), integral_smul, ← ofReal_norm, norm_smul, a];
+      rfl
 
 lemma enorm_besselS_mul y : ‖W (s * y)‖ₑ = ‖W
   y‖ₑ := by simpa using hW.enorm_integral_besselS_mul hs 1 y (μ := .dirac 1)

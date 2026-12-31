@@ -117,7 +117,7 @@ theorem exists_minimiser_of_lt (hΩb : IsBounded (ball (0 : EuclideanSpace ℝ (
   obtain ⟨w, φ, hφ, hweak⟩ :=
     exists_weakLimit (u := fun n => ((U n : H01 B1) : H1amb B1)) (M := m + 1) hUbound
   have hwH01 : w ∈ H01 B1 :=
-    mem_of_weakLimit (Submodule.isClosed_topologicalClosure _) (fun k => (U (φ k)).2) hweak
+    mem_of_weakLimit (Submodule.isClosed_topologicalClosure _) (fun k => (U (φ k)).property) hweak
   have hwnorm : ‖w‖ ≤ m :=
     norm_weakLimit_le_of_tendsto (hUnorm.comp hφ.tendsto_atTop) hweak
   -- Rellich gives a further subsequence converging strongly in `L^q`.

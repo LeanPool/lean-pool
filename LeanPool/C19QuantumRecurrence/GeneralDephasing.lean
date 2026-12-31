@@ -82,7 +82,7 @@ theorem infinite_overlap_eq_integral {h : ℝ} (hs : StableStep h) (F : Spectrum
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   change conj (timeRoot h (energySq x)^0 * F x) *
     (timeRoot h (energySq x)^n * F x) = _
-  rw [pow_zero, one_mul, timeRoot_eq_angle hs, ← Complex.exp_nat_mul]
+  rw [pow_zero, one_mul, timeRoot_eq_angle hs, ← Complex.exp_natCast_mul]
   have hosc : Complex.exp ((n : ℂ) * -((angle h x : ℂ) * I)) = oscillation n (angle h x) := by
     unfold oscillation; congr 1; ring
   rw [hosc, show conj (F x) * (oscillation n (angle h x) * F x) =

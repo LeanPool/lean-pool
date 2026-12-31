@@ -57,8 +57,8 @@ variable [CommRing R] [PartialOrder R] [IsOrderedRing R]
   · rintro ⟨hpos, hsum⟩
     refine ⟨?_, ?_⟩
     · intro j
-      have hj := hpos j.1
-      rw [stdSimplexCoordMap_apply_of_ne i j.1 j.2 x] at hj
+      have hj := hpos j.val
+      rw [stdSimplexCoordMap_apply_of_ne i j.val j.property x] at hj
       exact hj
     · have hi := hpos i
       rw [stdSimplexCoordMap_apply_self] at hi
@@ -126,13 +126,13 @@ def homeomorphFreeCoords (i : ι) :
   toEquiv := equivFreeCoords i
   continuous_toFun := by
     apply isEmbedding_coordinates.isInducing.continuous_iff.mpr
-    exact (continuous_stdSimplexCoordMap i).comp continuous_subtype_val
+    exact (continuous_stdSimplexCoordMap i).comp continuous_subtypeVal
   continuous_invFun :=
     ((continuous_stdSimplexCoordProj i).comp continuous_coordinates).subtype_mk _
 
 @[simp] theorem coordinates_homeomorphFreeCoords (i : ι)
     (x : stdSimplexFreeCoords (R := ℝ) i) :
-    coordinates (homeomorphFreeCoords i x) = stdSimplexCoordMap i x.1 := rfl
+    coordinates (homeomorphFreeCoords i x) = stdSimplexCoordMap i x.val := rfl
 
 @[simp] theorem coe_homeomorphFreeCoords_symm (i : ι) (s : StdSimplex ℝ ι) :
     ((homeomorphFreeCoords i).symm s : {j : ι // j ≠ i} → ℝ) =

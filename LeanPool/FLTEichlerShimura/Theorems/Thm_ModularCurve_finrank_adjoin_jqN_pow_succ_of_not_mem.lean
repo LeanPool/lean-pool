@@ -549,7 +549,7 @@ private theorem ModularCurve.finrank_adjoin_jqN_pow_succ_of_not_mem
         change ι (f : LaurentSeries ℚ) = coeffEmb K (qExpand ℚ p (jqN (p ^ (k + 2))))
         rw [hf, iota_jqN]
         exact TS_congr (congrArg (p * ·) (pow_succ' p (k + 1)).symm) 1
-      exact hF (hval ▸ f.2)
+      exact hF (hval ▸ f.property)
   have hmin : P = minpoly F (jqN (p ^ (k + 2))) :=
     minpoly.eq_of_irreducible_of_monic hirr hProot hPmonic
   rw [IntermediateField.adjoin.finrank hint, ← hmin, hPdeg]

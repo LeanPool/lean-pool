@@ -45,8 +45,8 @@ theorem MapsInto.comp {f : A.Hom B} {g : B.Hom C} {T U V} (p : MapsInto T U f)
 /-- The augmented complex obtained by restricting the differential to the subcomplex. -/
 def complex : AugmentedComplex.{u, v} k where
   M n := @T.S n
-  d := (A.d ∘ₗ T.S.subtype).codRestrict _ fun x => T.d_mem x.2
-  sq x := Subtype.ext (A.sq x.1)
+  d := (A.d ∘ₗ T.S.subtype).codRestrict _ fun x => T.d_mem x.property
+  sq x := Subtype.ext (A.sq x.val)
 
 /-- Inclusion defined by `⟨T.S.subtype, fun _ => rfl⟩`. -/
 def inclusion : T.complex.Hom A := ⟨T.S.subtype, fun _ => rfl⟩
@@ -80,7 +80,7 @@ variable {T U V L} {f : A.Hom B} {g : B.Hom C}
 variable (h : MapsInto T U f)
 /-- Restrict a morphism to subcomplexes when it carries the source into the target. -/
 def subcomplexMap : Hom T.complex U.complex :=
-  ⟨(f.f ∘ₗ T.S.subtype).codRestrict _ fun x => h _ x.2,fun x => Subtype.ext (f.comm x.val)⟩
+  ⟨(f.f ∘ₗ T.S.subtype).codRestrict _ fun x => h _ x.property,fun x => Subtype.ext (f.comm x.val)⟩
 lemma subcomplexMap_inc : (subcomplexMap h).compose U.inclusion = T.inclusion.compose f :=
     Hom.ext _ _ fun _ _ => rfl
 /-- The induced map between quotient complexes of a morphism respecting subcomplexes. -/

@@ -924,9 +924,7 @@ theorem gamma_le_gagliardo_of_sws
     exact ENNReal.mul_ne_top
       (ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top) hC₆
   let C : ℝ := K.toReal
-  have hC0 : 0 ≤ C := by
-    dsimp [C]
-    exact ENNReal.toReal_nonneg
+  have hC0 : 0 ≤ C := ENNReal.toReal_nonneg
   let C₉ : ℝ := 1 + C
   have hC₉0 : 0 ≤ C₉ := by
     dsimp [C₉]
@@ -934,8 +932,7 @@ theorem gamma_le_gagliardo_of_sws
   have hC₉1 : 1 ≤ C₉ := by
     dsimp [C₉]
     linarith only [hC0]
-  have hCof : ENNReal.ofReal C = K := by
-    exact ENNReal.ofReal_toReal hKtop
+  have hCof : ENNReal.ofReal C = K := ENNReal.ofReal_toReal hKtop
   obtain ⟨Ω', J, hbox, hcyl⟩ := exists_localBox_of_closure_subset
     hsol.1 hsol.2.1 hr hsub
   have hball := @gamma_le_gagliardo_hball_1 z r hr Ω' J hcyl
@@ -971,9 +968,7 @@ theorem gamma_le_gagliardo_of_sws
     dsimp [E]
     exact hUprodB.lintegral_prod_left'
       |>.mono_measure (Measure.restrict_mono_set volume htime)
-  have hAmeas : AEMeasurable A (volume.restrict T) := by
-    dsimp [A]
-    exact hEmeas.pow_const (1 / 2 : ℝ)
+  have hAmeas : AEMeasurable A (volume.restrict T) := hEmeas.pow_const (1 / 2 : ℝ)
   have hGmeas : AEMeasurable G (volume.restrict T) := by
     dsimp [G]
     exact (hDprodB.lintegral_prod_left'

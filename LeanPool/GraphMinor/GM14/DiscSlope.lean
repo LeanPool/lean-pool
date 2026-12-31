@@ -96,17 +96,17 @@ theorem IsClosedDisc.isOpenDisc_diff_subBd (hS : IsClosedSurface S) {D : Set S}
   have hHomeo : Nonempty (OpenUnitDisc ≃ₜ (D \ subBd D : Set S)) := by
     -- `g ∘ complexPlane.symm` maps `OpenUnitDisc` onto `g '' ball 0 1 = D \ subBd D` with inverse
     -- `complexPlane ∘ h`.
-    have hball : ∀ x : OpenUnitDisc, complexPlane.symm x.1 ∈ ball (0 : ℂ) 1 := by
+    have hball : ∀ x : OpenUnitDisc, complexPlane.symm x.val ∈ ball (0 : ℂ) 1 := by
       intro x
-      have hx : ‖x.1‖ < 1 := by simpa [OpenUnitDisc] using x.2
+      have hx : ‖x.val‖ < 1 := by simpa [OpenUnitDisc] using x.property
       simpa [mem_ball_zero_iff] using hx
-    have hmemD : ∀ x : OpenUnitDisc, g (complexPlane.symm x.1) ∈ D \ subBd D := by
+    have hmemD : ∀ x : OpenUnitDisc, g (complexPlane.symm x.val) ∈ D \ subBd D := by
       intro x
       rw [hEq]
       exact mem_image_of_mem g (hball x)
-    have hinvM : ∀ y : (D \ subBd D : Set S), complexPlane (h y.1) ∈ OpenUnitDisc := by
+    have hinvM : ∀ y : (D \ subBd D : Set S), complexPlane (h y.val) ∈ OpenUnitDisc := by
       intro y
-      have hy : y.1 ∈ g '' ball 0 1 := hEq ▸ y.2
+      have hy : y.val ∈ g '' ball 0 1 := hEq ▸ y.property
       obtain ⟨z, hz, hzy⟩ := hy
       rw [← hzy, c.hg (ball_subset_closedBall hz)]
       have hzn : ‖complexPlane z‖ < 1 := by
@@ -114,24 +114,24 @@ theorem IsClosedDisc.isOpenDisc_diff_subBd (hS : IsClosedSurface S) {D : Set S}
         simpa [mem_ball_zero_iff] using hz
       simpa [OpenUnitDisc] using hzn
     refine ⟨{
-      toFun := fun x => ⟨g (complexPlane.symm x.1), hmemD x⟩
-      invFun := fun y => ⟨complexPlane (h y.1), hinvM y⟩
+      toFun := fun x => ⟨g (complexPlane.symm x.val), hmemD x⟩
+      invFun := fun y => ⟨complexPlane (h y.val), hinvM y⟩
       left_inv := fun x => by
         apply Subtype.ext
-        change complexPlane (h (g (complexPlane.symm x.1))) = x.1
+        change complexPlane (h (g (complexPlane.symm x.val))) = x.val
         rw [c.hg (ball_subset_closedBall (hball x)), LinearIsometryEquiv.apply_symm_apply]
       right_inv := fun y => by
         apply Subtype.ext
-        change g (complexPlane.symm (complexPlane (h y.1))) = y.1
-        rw [LinearIsometryEquiv.symm_apply_apply, c.gh y.2.1]
+        change g (complexPlane.symm (complexPlane (h y.val))) = y.val
+        rw [LinearIsometryEquiv.symm_apply_apply, c.gh y.property.1]
       continuous_toFun := by
         refine Continuous.subtype_mk ?_ _
         have hc : ContinuousOn g (ball 0 1) := c.gc.mono ball_subset_closedBall
-        exact hc.comp_continuous (complexPlane.symm.continuous.comp continuous_subtype_val) hball
+        exact hc.comp_continuous (complexPlane.symm.continuous.comp continuous_subtypeVal) hball
       continuous_invFun := by
         refine Continuous.subtype_mk ?_ _
         refine complexPlane.continuous.comp ?_
-        exact c.hc.comp_continuous continuous_subtype_val fun y => y.2.1
+        exact c.hc.comp_continuous continuous_subtypeVal fun y => y.property.1
     }⟩
   have hclEq : closure (D \ subBd D) = D := by
     apply subset_antisymm (hcl.closure_subset_iff.mpr sdiff_subset)

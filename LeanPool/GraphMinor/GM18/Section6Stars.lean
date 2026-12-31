@@ -106,7 +106,7 @@ theorem simulated_of_edgeRename [Preorder Ω] {β' : Type*} (P : GM04.Patchwork 
     refine ⟨?_, fun hEq ↦ hEq ▸ ⟨hx', Reachable.refl y⟩⟩
     rintro ⟨hw, hr⟩
     suffices ∀ z : (GM04.emptySubgraph P'.G.vertexSet).verts,
-        (GM04.emptySubgraph P'.G.vertexSet).coe.Reachable y z → z.1 = y.1 from
+        (GM04.emptySubgraph P'.G.vertexSet).coe.Reachable y z → z.val = y.val from
       this ⟨w, hw⟩ hr
     intro z hz
     rw [reachable_iff_reflTransGen] at hz

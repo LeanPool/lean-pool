@@ -135,9 +135,9 @@ lemma isCoprod_type_iff {J : Type u1} {F : Discrete J ⥤ Type (max u1 v1)} (t :
       exact Limits.Types.jointly_surjective F h
   · rintro ⟨h1, h2, h3⟩
     let s := coproductColimitCocone F
-    have := Nonempty.intro s.2
-    suffices s.1 ≅ t by exact (Limits.IsColimit.equivIsoColimit this.symm).nonempty
-    let f : s.1.pt ⟶ t.pt := TypeCat.ofHom fun ⟨i, x⟩ ↦ t.ι.app i x
+    have := Nonempty.intro s.isColimit
+    suffices s.cocone ≅ t by exact (Limits.IsColimit.equivIsoColimit this.symm).nonempty
+    let f : s.cocone.pt ⟶ t.pt := TypeCat.ofHom fun ⟨i, x⟩ ↦ t.ι.app i x
     have : IsIso f := by
       rw [isIso_iff_bijective]; constructor
       · intro ⟨i, x⟩ ⟨j, y⟩ h; have he := ((pairwiseDisjoint_iff _).mp h2) h

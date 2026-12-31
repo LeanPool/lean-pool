@@ -86,7 +86,7 @@ theorem mk_le_complementTotal {K : AbstractElementaryClass.{u}} {n : ℕ}
   unfold complementTotal
   rw [Cardinal.lift_id]
   exact Cardinal.mk_le_of_injective (f := fun x : extra s hs => (⟨⟨s, hs⟩,
-    x⟩ : Σ s : {s // s ∈ L}, ↥(extra s.1 s.2)))
+    x⟩ : Σ s : {s // s ∈ L}, ↥(extra s.val s.property)))
     (fun x y hxy => by simpa using hxy)
 
 /-- Finitely many labels: pieces bounded by an infinite `κ` give total size at most `κ` (aec.tex
@@ -97,10 +97,10 @@ theorem complementTotal_le_of_forall {K : AbstractElementaryClass.{u}} {n : ℕ}
     (h : ∀ s hs, #(extra s hs) ≤ κ) : complementTotal extra ≤ κ := by
   unfold complementTotal
   rw [Cardinal.lift_id, Cardinal.mk_sigma]
-  refine (Cardinal.sum_le_sum _ (fun _ => κ) (fun s : {s // s ∈ L} => h s.1 s.2)).trans ?_
+  refine (Cardinal.sum_le_sum _ (fun _ => κ) (fun s : {s // s ∈ L} => h s.val s.property)).trans ?_
   rw [Cardinal.sum_const, Cardinal.lift_uzero]
   have hfin : Cardinal.lift.{u} #{s : Finset (Fin n) // s ∈ L} ≤ κ :=
-    (Cardinal.lift_lt_aleph0.2 (Cardinal.lt_aleph0_of_finite _)).le.trans hκ
+    (Cardinal.lift_lt_aleph0.2 (Cardinal.mk_lt_aleph0 _)).le.trans hκ
   calc Cardinal.lift.{u} #{s : Finset (Fin n) // s ∈ L} * κ ≤ κ * κ := mul_le_mul_left hfin κ
     _ = κ := Cardinal.mul_eq_self hκ
 

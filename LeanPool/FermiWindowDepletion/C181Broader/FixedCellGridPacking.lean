@@ -65,11 +65,11 @@ private theorem fixedCell_grid_character_dilate {d Q : ℕ} (k : LaurentModes d)
     (z : UnitAddTorus (Fin d)) :
     UnitAddTorus.mFourier ((Q : ℤ) • k) z =
       UnitAddTorus.mFourier k ((Q : ℤ) • z) := by
-  change (∏ i : Fin d, fourier (((Q : ℤ) • k) i) (z i)) =
-    ∏ i : Fin d, fourier (k i) (((Q : ℤ) • z) i)
+  change (∏ i : Fin d, AddCircle.fourier (((Q : ℤ) • k) i) (z i)) =
+    ∏ i : Fin d, AddCircle.fourier (k i) (((Q : ℤ) • z) i)
   apply Finset.prod_congr rfl
   intro i _
-  change fourier ((Q : ℤ) • k i) (z i) = fourier (k i) ((Q : ℤ) • z i)
+  change AddCircle.fourier ((Q : ℤ) • k i) (z i) = AddCircle.fourier (k i) ((Q : ℤ) • z i)
   have key : ((Q : ℤ) • k i) • z i = (k i) • ((Q : ℤ) • z i) := by
     rw [smul_smul]
     apply congrArg (fun h : ℤ => h • z i)
@@ -217,10 +217,10 @@ private theorem fixedCell_gridTrial_frequency_width {d m Q : ℕ}
     by_contra! no
     have hz : S.coeff v = 0 := by
       change (∑ j, AddMonoidAlgebra.single ((Q : ℤ) • fixedCellGridTrialMode j) (a j)).coeff v = 0
-      rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+      rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
       apply Finset.sum_eq_zero
       intro j _
-      rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (no j)]
+      rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm (no j))]
     exact (Finsupp.mem_support_iff.mp hv) hz
   obtain ⟨j, rfl⟩ := occurs
   intro i
@@ -332,7 +332,7 @@ theorem fixedCell_gridTrial_exponential_leakage {d n Q : ℕ} (hQ : 0 < Q)
     rw [← mul_pow]
     exact pow_le_pow_left₀ (sq_nonneg _) hGap _
   have ep : ((Real.exp (-κ))^m)^2 = Real.exp (-2 * κ * (m : ℝ)) := by
-    rw [← pow_mul, ← Real.exp_nat_mul]
+    rw [← pow_mul, ← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

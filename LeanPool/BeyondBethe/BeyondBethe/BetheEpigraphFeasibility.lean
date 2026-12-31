@@ -188,7 +188,7 @@ theorem betheBoundedEpigraphOracle_acceptsOnly {m : ℕ}
   · contradiction
   · split at hresponse <;> rename_i hheight
     · contradiction
-    · rw [directedEpigraphOracle] at hresponse
+    · dsimp only [directedEpigraphOracle] at hresponse
       split at hresponse <;> rename_i hnonlinear
       · contradiction
       · cases hresponse

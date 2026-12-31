@@ -50,11 +50,11 @@ lemma map_splitGram_latMiddle : (S.latMiddle R).splitGram.map f =
 lemma _root_.GRH.Membership.mem.map_mem_unitriangularOn {r h}
     {H : Subgroup (GL 𝔰.BesselIndex R)} {γ : H}
     (membership : γ ∈ (agreeWithOneOn r R h).subgroupOf H) :
-    GeneralLinearGroup.map f γ.1 ∈ agreeWithOneOn r R' h := by
+    GeneralLinearGroup.map f γ.val ∈ agreeWithOneOn r R' h := by
   intro i j relation
-  have entry : γ.1.1 i j = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) i j :=
+  have entry : γ.val.val i j = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) i j :=
     membership i j relation
-  change f (γ.1.1 i j) = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R') i j
+  change f (γ.val.val i j) = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R') i j
   rw [entry]
   by_cases equal : i = j <;> simp [Matrix.one_apply, equal]
 
@@ -63,20 +63,20 @@ instance : IsHermUnit (S.ratMiddle E) := ⟨by aesop, by simp [isUnit_iff_isUnit
 variable {c s c' t c'' x} {γ δ : S.G E} (u)
 
 lemma toLatBasis_mem_besselU : S.toLatBasis x ∈ besselU ↔ x ∈ besselU := by
-  have triangular : S.latBasis.1.BlockTriangular FI.level := by
+  have triangular : S.latBasis.val.BlockTriangular FI.level := by
     intro i j less
     have different : i ≠ j := fun equal ↦ (lt_irrefl _ (equal ▸ less))
     rcases i with i | (i | i) <;> rcases j with j | (j | j) <;>
       simp_all [besselLatticeBasis, FI.level]
-  have triangularInverse : (S.latBasis⁻¹).1.BlockTriangular FI.level := by
+  have triangularInverse : (S.latBasis⁻¹).val.BlockTriangular FI.level := by
     let := S.latBasis.invertible
     rw [Matrix.coe_units_inv]
     exact Matrix.blockTriangular_inv_of_blockTriangular triangular
-  have conjugation : S.latBasis⁻¹⁻¹ * (S.toLatBasis x).1 * S.latBasis⁻¹ = x.1 := by
+  have conjugation : S.latBasis⁻¹⁻¹ * (S.toLatBasis x).val * S.latBasis⁻¹ = x.val := by
     simp [toLatBasis, mul_assoc]
   constructor
   · intro h
-    change x.1 ∈ unitriangular FI.level _
+    change x.val ∈ unitriangular FI.level _
     rw [← conjugation]
     exact conj_mem_unitriangular triangularInverse h.out
   · intro h
@@ -96,9 +96,9 @@ lemma ratToFin_toBesselH γ : S.ratToFin (toBesselH _ _ γ) =
 
 /-- For a class c with representative h_c, the finite adelic matrix h_c·`Filling.latBasis`, whose
 columns form a basis of the lattice h_cΛ₀ in rational coordinates. -/
-def classBasis (c : S.Classes) := (toBesselH _ ↑S.N c.out).1 * S.latBasis
+def classBasis (c : S.Classes) := (toBesselH _ ↑S.N c.out).val * S.latBasis
 
-lemma coe_termPosition c c' γ : (S.termPosition c c' γ).1 =
+lemma coe_termPosition c c' γ : (S.termPosition c c' γ).val =
   (classBasis c)⁻¹ * .map (algebraMap E _) γ * classBasis c' := by simp [classBasis]
 
 lemma _root_.GRH.Membership.mem.termPosition_mem_besselU c : γ ∈ besselU → S.termPosition c c γ ∈
@@ -113,8 +113,8 @@ lemma termsOver.inv : γ ∈ S.termsOver c s c' → γ⁻¹ ∈ S.termsOver c' s
 @[local simp] lemma simpleRootSum_adelicToFin : simpleRootSum (S.adelicToFin u) =
   (simpleRootSum u).2 := by
   have entry (a : Fin 𝔰.ϱ) :
-      (S.adelicToFin u).1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) =
-        (u.1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ)).2 := by
+      (S.adelicToFin u).val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) =
+        (u.val (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ)).2 := by
     cases a.succ using Fin.lastCases <;>
       simp [adelicToFin, besselLatticeBasis, Matrix.mul_apply, U.map, Matrix.one_apply]
   simp only [simpleRootSum, snd_sum, entry]
@@ -138,7 +138,7 @@ lemma besselFn_adelicToInf_mul {side : Side} (h : x ∈ besselU) y : S.besselFn 
   simp [besselFn, fun v ↦ (by simp [z, simpleRootSum, fst_sum, ← sum_mul, ↓adelicToInf_apply,
     ↓basisScale_besselFrame, pow_sub₀, pow_succ', div_eq_inv_mul, coe_kappa, field] : simpleRootSum
     (S.adelicToInf x v) = -π * 2 * .I * z.1 v), stdAddChar, wave, ↓sub_conj, ← Complex.exp_sum,
-    mul_sum, sum_mul, ((besselSys ..).tail.isBesselFunction _).2 (S.adelicToInf x _)
+    mul_sum, sum_mul, ((besselSys ..).tail.isBesselFunction _).map_U (S.adelicToInf x _)
     (conj_mem_unitriangular (blockTriangular_diagonal _)
       (Membership.mem.map_mem_unitriangularOn _ (H := (S.ratMiddle _).G) h))]
 
@@ -172,19 +172,19 @@ def idOrInvAdjoint b :=
 finite adeles to the residue field at w: reduction modulo w, preceded by conjugation if the
 Boolean is true. -/
 def reduceAboveG (x : (Σ i, S.chosenPlaces i) × _) :=
-  (reduceAt x.1.2.1).comp (cond x.2 starRingAut 1).toRingHom
+  (reduceAt x.1.2.val).comp (cond x.2 starRingAut 1).toRingHom
 
 /-- For k in K with reduction s at a chosen place w: the entrywise conjugate of k reduces modulo
 w to J⁻¹s⁻ᵀJ (case b true); for b false both sides are s. -/
 lemma intGL_map_reduceAboveG (k : S.latStabilizer) i w b : intGL.map (S.reduceAboveG (⟨i, w⟩, b))
-  ⟨k, k.2⟩ = S.idOrInvAdjoint b (S.reduction k i w) := b.rec rfl (k.rec fun k ⟨g, e⟩ ↦ by
+  ⟨k, k.property⟩ = S.idOrInvAdjoint b (S.reduction k i w) := b.rec rfl (k.rec fun k ⟨g, e⟩ ↦ by
   obtain ⟨g, -, ⟨⟩⟩ :=
     U.mem_range_map (by simp) (Ô E).subtype_injective isUnit (S.map_splitGram_latMiddle _) congr($e)
   simpa [idOrInvAdjoint, mul_assoc, eq_inv_mul_iff_mul_eq, Units.ext_iff, map_splitGram_latMiddle,
     transpose_splitGram, -coe_units_inv]
     using! congr($(U.form_mul_inv_eq g)ᵀ.map (reduceAt w)).symm)
 
-lemma gIdele_val : S.gIdele.1 = S.g := by simp [gIdele]
+lemma gIdele_val : S.gIdele.val = S.g := by simp [gIdele]
 
 lemma gIdele_mem : ↑S.gIdele ∈ Ô E := by simp [gIdele, mul_mem]
 
@@ -196,12 +196,12 @@ lemma forall_selfDualChar_mul_eq_one_iff a : (∀ r : Ô E, S.selfDualChar (r * 
 lemma selfDualChar_eq_one_of_mem : ∀ x ∈ Ô E,
   S.selfDualChar x = 1 := by simpa using S.forall_selfDualChar_mul_eq_one_iff 1
 
-lemma inv_gIdele_smul_mem_iff r : S.gIdele⁻¹ • r.1 ∈ Ô E ↔ ∀ x, S.reduceAboveG x
+lemma inv_gIdele_smul_mem_iff r : S.gIdele⁻¹ • r.val ∈ Ô E ↔ ∀ x, S.reduceAboveG x
   r = 0 := by simpa [dvd_def, Subtype.ext_iff,
   ← gIdele_val, -Nat.cast_mul, reduceAboveG, ← S.gIdele.inv_mul_eq_iff_eq_mul] using! S.g_dvd_iff r
 
 lemma principalLevel_eq_unitaryLevel : S.principalLevel = unitaryLevel (Ô E) S.gIdele _ :=
-  le_antisymm (fun _ ⟨k, h, e⟩ ↦ e ▸ ⟨k.2, ((S.inv_gIdele_smul_mem_iff ⟨_, _⟩).2 fun _ ↦
+  le_antisymm (fun _ ⟨k, h, e⟩ ↦ e ▸ ⟨k.property, ((S.inv_gIdele_smul_mem_iff ⟨_, _⟩).2 fun _ ↦
   map_eq_one.1 ((intGL_map_reduceAboveG ..).trans (by aesop)) · ·)⟩) fun k ⟨m, h⟩ ↦ ⟨⟨k, m⟩,
   funext₂ (map_eq_one.2 fun _ _ ↦ (inv_gIdele_smul_mem_iff ..).1 (by apply h) ⟨⟨·, ·⟩, false⟩), rfl⟩
 

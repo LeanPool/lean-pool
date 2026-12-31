@@ -84,12 +84,12 @@ private theorem domain_reference_cost (μ : PtNorm 1) {N : ℕ} {ω : Config 1}
     {s t β M C a b u v L S η r : ℝ} (hs : 1 ≤ s) (hNpos : 0 < N)
     (hM₀ : 0 ≤ M) (hab : a ≤ b) (huv : u ≤ v) (hS : 0 ≤ S)
     (hηle : η ≤ r) (hsr : 1 ≤ s ^ r) :
-    let V := μ.1 (pt2 0 1)
+    let V := μ.val (pt2 0 1)
     let q := scaleR μ s t
     let j₀ := round (t * N)
     let U := L + S + V + M * V / 2 + C * M * (|a| + |u|)
     |β| ≤ V → 0 < q → q ≤ C * s ^ r → |(j₀ : ℝ) - t * N| ≤ 1 / 2 →
-    (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) - μ.1 (pt2 N j₀) ≤ L * s ^ r →
+    (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) - μ.val (pt2 N j₀) ≤ L * s ^ r →
     (stripTime 0 N ω (vtx 0 0) (vtx N j₀)).toReal ≤
       (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) + S * s ^ η →
     q * M * Metric.infDist 0 (Icc a b) + (stripTime 0 N ω (vtx 0 0) (vtx N j₀)).toReal +
@@ -118,36 +118,31 @@ private theorem domain_reference_cost (μ : PtNorm 1) {N : ℕ} {ω : Config 1}
     mul_le_mul_of_nonneg_right hqsmall (show 0 ≤ M * (|a| + |u|) by positivity),
     mul_le_mul_of_nonneg_left hsr (show 0 ≤ V + M * V / 2 by positivity)]
 
-theorem int_nomeet_domain_eventually_eq
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hW : AssumptionW 1 F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (hC1 : IsC1HolderOnCircle μ (1 / 4)) {C ξ κ : ℝ}
+theorem int_nomeet_domain_eventually_eq (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4)) {C ξ κ : ℝ}
     (hC : 0 < C) (hξ : 0 < ξ) (hξ' : ξ ≤ 1 / 6) (hκ : 0 < κ)
-    (hupper : ∀ n : ℕ+, ∀ t : ℝ, |t| ≤ 1 →
-      scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ))
-    (h M a b d e u v p : ℝ) (hh : 0 < h) (hM : 10 ≤ M)
-    (hab : a ≤ b) (hde : d ≤ e) (huv : u ≤ v) (m : ℕ) :
-    ∀ᶠ n : ℕ+ in atTop, ∀ (t γ : ℝ), |t| ≤ 1 → |γ| ≤ 1 →
-      |intNomeetTilt μ n t γ| ≤ μ.1 (pt2 0 1) - 4 * κ →
-      ∃ E : Set (Config 1), MeasurableSet E ∧
-        P E ≤ ENNReal.ofReal (3 * ((n : ℕ) : ℝ) ^ (-p)) ∧
+    (hupper : ∀ n : ℕ+, ∀ t : ℝ, |t| ≤ 1 → scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ))
+    (h M a b d e u v p : ℝ) (hh : 0 < h) (hM : 10 ≤ M) (hab : a ≤ b) (hde : d ≤ e) (huv : u ≤ v)
+    (m : ℕ) : ∀ᶠ n : ℕ+ in atTop, ∀ (t γ : ℝ), |t| ≤ 1 → |γ| ≤ 1 →
+      |intNomeetTilt μ n t γ| ≤ μ.val (pt2 0 1) - 4 * κ →
+      ∃ E : Set (Config 1), MeasurableSet E ∧ P E ≤ ENNReal.ofReal (3 * ((n : ℕ) : ℝ) ^ (-p)) ∧
         ∀ ω ∉ E, ∀ δ : ℝ, δ ≤ 1 → ∀ c ∈ intNomeetLagWindow (scaleR μ (n : ℕ) t) δ,
           (intNomeetCompetition μ n t γ h ξ M m (Icc a b) (Icc d e) (Icc u v)).U ω c =
             (intNomeetCompetition μ n t γ h ξ M 0 (Icc a b) (Icc d e) (Icc u v)).U ω c := by
   let η := ξ / 4
   let r := 1 / 2 + η
   let T : ℝ := 1 + m
-  let V := μ.1 (pt2 0 1)
-  let H := μ.1 (pt2 1 0)
+  let V := μ.val (pt2 0 1)
+  let H := μ.val (pt2 1 0)
   have hη : 0 < η := by dsimp [η]; positivity
   have hr : r < 1 := by dsimp [r, η]; linarith only [hξ']
   have hM₀ : 0 ≤ M := by linarith
   have hT : 0 ≤ T := by dsimp [T]; positivity
   have hV : 0 ≤ V := apply_nonneg _ _
   have hH : 0 ≤ H := apply_nonneg _ _
-  obtain ⟨B, A, τ, hB, hA, hτ, hfar⟩ :=
-    int_nomeet_measure_lower_bad F hW P hP μ hμ κ hκ
+  obtain ⟨B, A, τ, hB, hA, hτ, hfar⟩ := int_nomeet_measure_lower_bad F hW P hP μ hμ κ hκ
   let Kfar := (2 * H + 2 * V + κ) * h + 2 * B + T + 3 * C
   obtain ⟨l, hl⟩ := exists_nat_gt (max (2 * h + 1) (T + (Kfar + 1) / (3 * κ)))
   have hl₁ : 2 * h + 1 ≤ (l : ℝ) := (le_max_left _ _).trans hl.le
@@ -219,10 +214,9 @@ theorem int_nomeet_domain_eventually_eq
     dsimp only [T]
     linarith only [hA₀, hs, mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg m : 0 ≤ (m : ℝ))]
   let E₁ := {ω : Config 1 | ∃ i ∈ D', ∃ j ∈ J, L * s ^ r <
-    |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.1 (pt2 N ((j : ℝ) - i))|}
-  let E₂ := {ω : Config 1 | ∃ i ∈ D', ∃ j : ℤ,
-    (passageTime ω (vtx 0 i) (vtx N j) : ℝ) <
-      μ.1 (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - B * (1 + s)}
+    |(passageTime ω (vtx 0 i) (vtx N j) : ℝ) - μ.val (pt2 N ((j : ℝ) - i))|}
+  let E₂ := {ω : Config 1 | ∃ i ∈ D', ∃ j : ℤ, (passageTime ω (vtx 0 i) (vtx N j) : ℝ) <
+      μ.val (pt2 N ((j : ℝ) - i)) - κ * (N + |(j : ℝ) - i|) - B * (1 + s)}
   let E₃ := {ω : Config 1 | (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) + S * s ^ η <
     (stripTime 0 N ω (vtx 0 0) (vtx N j₀)).toReal}
   have hp₁ : P E₁ ≤ ENNReal.ofReal (s ^ (-p)) := by
@@ -260,18 +254,15 @@ theorem int_nomeet_domain_eventually_eq
     simpa only [ENNReal.coe_toReal] using ENNReal.toReal_mono (int_nomeet_stripTime_ne_top hN ω i j)
       (passageTime_le_stripTime 0 N ω (vtx 0 i) (vtx N j))
   have hwinner : G (Icc a b) ε 0 0 + W 0 j₀ + F' j₀ ≤ U * s ^ r := by
-    have hn₀ := (le_abs_self _).trans
-      (le_of_not_gt (fun hf => hn₁ ⟨0, hDs h0, j₀, hj₀, hf⟩))
+    have hn₀ := (le_abs_self _).trans (le_of_not_gt (fun hf => hn₁ ⟨0, hDs h0, j₀, hj₀, hf⟩))
     rw [Int.cast_zero, sub_zero] at hn₀
-    have hW : W 0 j₀ ≤ (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) + S * s ^ η :=
-      le_of_not_gt hn₃
+    have hW : W 0 j₀ ≤ (passageTime ω (vtx 0 0) (vtx N j₀) : ℝ) + S * s ^ η := le_of_not_gt hn₃
     simpa only [G, W, F', Int.cast_zero, mul_zero, zero_div, zero_add, add_zero] using
       domain_reference_cost μ hs hNpos hM₀ hab huv hS'.le
         (by dsimp [r]; linarith) hsr hβ hq hqsmall hround hn₀ hW
   have hloser (I : Set ℝ) (ε' lag : ℝ) (i j : ℤ) (hi : i ∈ D') (hi' : i ∉ D)
       (hp : T * (-1) ≤ ε' * i) (hlag : -(3 * q) ≤ lag)
-      (hpen : M * (A₀ : ℝ) / q - q * M * R ≤
-        q * M * Metric.infDist ((i : ℝ) / q ^ 2) I) :
+      (hpen : M * (A₀ : ℝ) / q - q * M * R ≤ q * M * Metric.infDist ((i : ℝ) / q ^ 2) I) :
       U * s ^ r ≤ G I ε' lag i + W i j + F' j := by
     have hpenY : 0 ≤ q * M * Metric.infDist (((j : ℝ) - t * N) / q ^ 2) (Icc u v) :=
       mul_nonneg (mul_nonneg hq.le hM₀) Metric.infDist_nonneg
@@ -298,8 +289,7 @@ theorem int_nomeet_domain_eventually_eq
       have hh₁ := mul_le_mul_of_nonneg_left hdiff (by positivity : 0 ≤ 3 * κ)
       have hh₂ := mul_le_mul_of_nonneg_right hl₂ hs'.le
       have hN' := mul_le_mul_of_nonneg_left hNup (show 0 ≤ 2 * H + 2 * V + κ by positivity)
-      have hB' : B * (1 + s) ≤ 2 * B * s := by
-        linarith only [mul_le_mul_of_nonneg_left hs hB.le]
+      have hB' : B * (1 + s) ≤ 2 * B * s := by linarith only [mul_le_mul_of_nonneg_left hs hB.le]
       have hTi := mul_le_mul_of_nonneg_left hs hT
       have hnpen : 0 ≤ q * M * Metric.infDist ((i : ℝ) / q ^ 2) I :=
         mul_nonneg (mul_nonneg hq.le hM₀) Metric.infDist_nonneg
@@ -307,8 +297,7 @@ theorem int_nomeet_domain_eventually_eq
       linarith only [hsmalln, hfree, hg i j, hnorm, hh₁, hh₂, hN', hB', hTi, hqlin,
         hp, hlag, hnpen, hpenY]
   have hpOuter {i : ℤ} (hi : i ∉ D) {x y : ℝ} (hxy : x ≤ y) (hR : max |x| |y| ≤ R) :
-      M * (A₀ : ℝ) / q - q * M * R ≤
-        q * M * Metric.infDist ((i : ℝ) / q ^ 2) (Icc x y) := by
+      M * (A₀ : ℝ) / q - q * M * R ≤ q * M * Metric.infDist ((i : ℝ) / q ^ 2) (Icc x y) := by
     have ha : (A₀ : ℝ) ≤ |(i : ℝ)| := by
       exact_mod_cast le_of_lt (lt_of_not_ge (fun h => hi (Finset.mem_Icc.mpr (abs_le.mp h))))
     have hb' := (int_nomeet_penalty_bounds (x := (i : ℝ)) hq hM₀ hxy).1
@@ -325,8 +314,7 @@ theorem int_nomeet_domain_eventually_eq
   · intro i hi hi' j
     have hh' := abs_le.mp (int_nomeet_perturbation_mul_le (hiBound hi) hT)
     exact ⟨hloser (Icc a b) ε 0 i j hi hi' (by linarith only [hh'.1])
-      (neg_nonpos.mpr (by positivity))
-      (hpOuter hi' hab (le_max_left _ _)),
+      (neg_nonpos.mpr (by positivity)) (hpOuter hi' hab (le_max_left _ _)),
       hloser (Icc d e) (-ε) c i j hi hi' (by linarith only [hh'.2]) (abs_le.mp hc').1
         (hpOuter hi' hde (le_max_right _ _))⟩
 

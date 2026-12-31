@@ -49,9 +49,9 @@ theorem commonPoint_exists {μ : PlaneNorm} (f : FlatFace μ) (g : RoadGeometry 
     (hoA : o = (1 / (n : ℝ)) • toPlane zA + tA • directionA g)
     (hoB : o = (1 / (n : ℝ)) • toPlane zB + tB • directionB g)
     (hp : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • toPlane zA -
-      p.1.2 u • directionA g)‖ ≤ (g.s : ℝ) / 1000)
+      p.val.2 u • directionA g)‖ ≤ (g.s : ℝ) / 1000)
     (hp' : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint p' u - (1 / (n : ℝ)) • toPlane zB -
-      p'.1.2 u • directionB g)‖ ≤ (g.s : ℝ) / 1000) :
+      p'.val.2 u • directionB g)‖ ≤ (g.s : ℝ) / 1000) :
     ∃ u u' : ℝ, walkPoint p u = walkPoint p' u' ∧
       ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • walkPoint p u - o) i| ≤ 2 * ((g.s : ℝ) / 1000) := by
   let r : ℝ := (g.s : ℝ) / 1000
@@ -72,15 +72,15 @@ theorem commonPoint_exists {μ : PlaneNorm} (f : FlatFace μ) (g : RoadGeometry 
       exact (CommonPointExistsAux.coord_continuous g _).comp
         (((CommonPointExistsAux.continuous_walk p').const_smul (1 / (n : ℝ))).sub
           (continuous_const : Continuous (fun _ : ℝ => o)))
-  have heA (u : ℝ) : |(a u).1 - (p.1.2 u - tA)| ≤ 4 / 3 * r ∧
+  have heA (u : ℝ) : |(a u).1 - (p.val.2 u - tA)| ≤ 4 / 3 * r ∧
       |(a u).2| ≤ 4 / 3 * r := by
     have he (i : Fin 2) := (CommonPointExistsAux.abCoord_le g
       ((1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • toPlane zA -
-        p.1.2 u • directionA g) i).trans
+        p.val.2 u • directionA g) i).trans
       (mul_le_mul_of_nonneg_left (hp u) (by norm_num : (0 : ℝ) ≤ 4 / 3))
     have hs : (1 / (n : ℝ)) • walkPoint p u - (1 / (n : ℝ)) • toPlane zA -
-        p.1.2 u • directionA g =
-        ((1 / (n : ℝ)) • walkPoint p u - o) - (p.1.2 u - tA) • directionA g := by
+        p.val.2 u • directionA g =
+        ((1 / (n : ℝ)) • walkPoint p u - o) - (p.val.2 u - tA) • directionA g := by
       rw [hoA]
       module
     simp only [hs] at he
@@ -90,14 +90,14 @@ theorem commonPoint_exists {μ : PlaneNorm} (f : FlatFace μ) (g : RoadGeometry 
     · simpa [a, r, CommonPointExistsAux.coord_sub, CommonPointExistsAux.coord_smul,
         CommonPointExistsAux.coord_A] using he 1
   have heB (u : ℝ) : |(b u).1| ≤ 4 / 3 * r ∧
-      |(b u).2 - (p'.1.2 u - tB)| ≤ 4 / 3 * r := by
+      |(b u).2 - (p'.val.2 u - tB)| ≤ 4 / 3 * r := by
     have he (i : Fin 2) := (CommonPointExistsAux.abCoord_le g
       ((1 / (n : ℝ)) • walkPoint p' u - (1 / (n : ℝ)) • toPlane zB -
-        p'.1.2 u • directionB g) i).trans
+        p'.val.2 u • directionB g) i).trans
       (mul_le_mul_of_nonneg_left (hp' u) (by norm_num : (0 : ℝ) ≤ 4 / 3))
     have hs : (1 / (n : ℝ)) • walkPoint p' u - (1 / (n : ℝ)) • toPlane zB -
-        p'.1.2 u • directionB g =
-        ((1 / (n : ℝ)) • walkPoint p' u - o) - (p'.1.2 u - tB) • directionB g := by
+        p'.val.2 u • directionB g =
+        ((1 / (n : ℝ)) • walkPoint p' u - o) - (p'.val.2 u - tB) • directionB g := by
       rw [hoB]
       module
     simp only [hs] at he
@@ -112,12 +112,12 @@ theorem commonPoint_exists {μ : PlaneNorm} (f : FlatFace μ) (g : RoadGeometry 
   obtain ⟨b₁, hb₁⟩ := Roads.clock_surjective p' (tB + 4 * r)
   have ha : a₀ ≤ a₁ := by
     by_contra h
-    have hh := p.2.2.1 (le_of_not_ge h)
+    have hh := p.property.2.1 (le_of_not_ge h)
     rw [ha₀, ha₁] at hh
     linarith only [hh, hr]
   have hb : b₀ ≤ b₁ := by
     by_contra h
-    have hh := p'.2.2.1 (le_of_not_ge h)
+    have hh := p'.property.2.1 (le_of_not_ge h)
     rw [hb₀, hb₁] at hh
     linarith only [hh, hr]
   have hα₀ : (a a₀).1 ≤ -(2 * r) := by

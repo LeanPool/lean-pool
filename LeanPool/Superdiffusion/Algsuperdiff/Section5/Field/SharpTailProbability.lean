@@ -57,7 +57,7 @@ theorem sharpTailOrliczConst_pos (d : ℕ) : 0 < sharpTailOrliczConst d := by
 
 /-- The value gauge divided by its exact shell amplitude. -/
 def sharpValueRatio (gamma : ℝ) (n ell : ℤ) (omega : CutoffSample d) : ℝ :=
-  localCubeControl ell (omega.1 n) / Real.rpow 3 (gamma * (n : ℝ))
+  localCubeControl ell (omega.val n) / Real.rpow 3 (gamma * (n : ℝ))
 
 /-- The derivative gauge divided by its exact shell amplitude. -/
 def sharpGradientRatio (gamma : ℝ) (n ell : ℤ) (omega : CutoffSample d) : ℝ :=
@@ -74,7 +74,7 @@ private theorem sharpGradientRatio_nonneg (gamma : ℝ) (n ell : ℤ)
 private theorem measurable_sharpValueRatio (gamma : ℝ) (n ell : ℤ) :
     Measurable (sharpValueRatio (d := d) gamma n ell) :=
   ((measurable_localCubeControl ell).comp
-    ((measurable_pi_apply n).comp measurable_subtype_coe)).div_const _
+    ((measurable_pi_apply n).comp measurable_subtypeVal)).div_const _
 
 private theorem measurable_sharpGradientRatio (gamma : ℝ) (n ell : ℤ) :
     Measurable (sharpGradientRatio (d := d) gamma n ell) :=
@@ -125,7 +125,7 @@ theorem isBigOWith_gammaSigma_sharpValueRatio (M : ABKModel d) (n ell : ℤ) :
   have hscaled := hraw.const_mul (inv_nonneg.mpr hrate.le)
   have hratio : (fun omega : CutoffSample d =>
       (Real.rpow 3 (M.gamma * (n : ℝ)))⁻¹ *
-        localCubeControl ell (omega.1 (n - (0 : ℕ)))) =
+        localCubeControl ell (omega.val (n - (0 : ℕ)))) =
       sharpValueRatio M.gamma n ell := by
     funext omega
     simp only [Nat.cast_zero, sub_zero, sharpValueRatio, div_eq_mul_inv, mul_comm]
@@ -169,7 +169,7 @@ theorem isBigOWith_gammaSigma_sharpGradientRatio (M : ABKModel d) (n ell : ℤ) 
   have hscaled := (hraw.const_mul hthree.le).const_mul (inv_nonneg.mpr hrate.le)
   have hratio : (fun omega : CutoffSample d =>
       (Real.rpow 3 ((M.gamma - 1) * (n : ℝ)))⁻¹ *
-        ((3 : ℝ) ^ (-n) * Stream.largeCubeDerivGauge ell n (omega.1 n))) =
+        ((3 : ℝ) ^ (-n) * Stream.largeCubeDerivGauge ell n (omega.val n))) =
       sharpGradientRatio M.gamma n ell := by
     funext omega
     simp only [sharpGradientRatio, sharpGradientGauge, div_eq_mul_inv, mul_comm]
@@ -451,7 +451,7 @@ theorem sharpTailBounded_of_envelope (M : ABKModel d) (omega : CutoffSample d)
       (M.gamma * (n : ℝ))
     have hmul := (div_le_iff₀ hrate).1 hvalueRatio
     calc
-      localCubeControl ell (omega.1 n) ≤
+      localCubeControl ell (omega.val n) ≤
           ((C : ℝ) * sharpTailWeight n ell) *
             Real.rpow 3 (M.gamma * (n : ℝ)) := hmul
       _ = (C : ℝ) * Real.rpow 3 (M.gamma * (n : ℝ)) *

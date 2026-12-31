@@ -95,8 +95,8 @@ theorem exists_int_kernel {K : Type*} [Field K] [NumberField K] [DecidableEq (K 
   -- each equation holds coordinatewise, hence in `𝓞 K`, hence in `K`
   have h0 : bas.repr (∑ l, t l • a' k l) = 0 := by
     ext r
-    simp only [map_sum, map_zsmul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
-      smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [map_sum, map_zsmul, FunLike.coe_sum, Finset.sum_apply, smul_apply,
+      smul_eq_mul, FunLike.coe_zero, Pi.zero_apply]
     rw [← hker (k, r)]
     exact Finset.sum_congr rfl fun l _ => mul_comm _ _
   have h1 := congrArg (algebraMap (𝓞 K) K) (bas.repr.map_eq_zero_iff.mp h0)
@@ -161,16 +161,16 @@ theorem exists_aux_expSum
   -- the system: one equation for each `m`, one unknown for each `λ` in the box
   set T := d * l * L * M with hT
   have hE : ∀ (m : Fin l → Fin M) (lam : ↥(SX.box d L)),
-      ∑ ij : Fin d × Fin l, lam.1 ij.1 * (m ij.2 : ℕ) ≤ T := fun m lam => by
+      ∑ ij : Fin d × Fin l, lam.val ij.1 * (m ij.2 : ℕ) ≤ T := fun m lam => by
     calc _ ≤ ∑ _ij : Fin d × Fin l, L * M := Finset.sum_le_sum fun ij _ =>
-          Nat.mul_le_mul (SX.mem_box.1 lam.2 ij.1).le (m ij.2).2.le
+          Nat.mul_le_mul (SX.mem_box.1 lam.property ij.1).le (m ij.2).isLt.le
       _ = T := by simp [hT, Fintype.card_prod]; ring
   have hcardρ : Fintype.card (Fin l → Fin M) = M ^ l := by simp
   have hcardκ : Fintype.card ↥(SX.box d L) = L ^ d := by
     rw [Fintype.card_coe]; simp [SX.box]
   obtain ⟨t, ht0, hker, hbd⟩ := exists_int_kernel
     (fun (m : Fin l → Fin M) (lam : ↥(SX.box d L)) =>
-      b ^ T * ∏ ij : Fin d × Fin l, θ ij ^ (lam.1 ij.1 * (m ij.2 : ℕ)))
+      b ^ T * ∏ ij : Fin d × Fin l, θ ij ^ (lam.val ij.1 * (m ij.2 : ℕ)))
     (fun m lam => (hbH _ T (hE m lam)).1) (fun m lam => (hbH _ T (hE m lam)).2)
     (by rw [hcardκ]; positivity) (by rw [hcardρ, hcardκ, ← hn]; linarith [hL])
   -- the height: `L ^ d max 1 (c_K H ^ T) ≤ exp (d L) (W H) ^ T ≤ exp (c L M)`
@@ -188,10 +188,10 @@ theorem exists_aux_expSum
       exact mul_le_mul_of_nonneg_right ((le_max_right _ _).trans
         (le_self_pow₀ (le_max_left _ _) hT1)) (by positivity)
     have h2 : (L : ℝ) ^ d ≤ Real.exp (d * L) := by
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
       exact pow_le_pow_left₀ (Nat.cast_nonneg _) (by linarith [Real.add_one_le_exp (L : ℝ)]) d
     have h3 : (W * H) ^ T = Real.exp (T * Real.log (W * H)) := by
-      rw [Real.exp_nat_mul, Real.exp_log (by linarith)]
+      rw [Real.exp_natCast_mul, Real.exp_log (by linarith)]
     have h4 : (d : ℝ) * L + T * Real.log (W * H) ≤ c * L * M := by
       have hL1 : (0 : ℝ) ≤ L := L.cast_nonneg
       have h5 : (d : ℝ) * L ≤ d * L * M := le_mul_of_one_le_right (by positivity) hM1
@@ -203,16 +203,16 @@ theorem exists_aux_expSum
       _ ≤ Real.exp (c * L * M) := by rw [← Real.exp_add]; exact Real.exp_le_exp.2 h4
   -- `p` is `t` on the box and zero outside it
   set p : (Fin d → ℕ) → ℤ := fun lam => if h : lam ∈ SX.box d L then t ⟨lam, h⟩ else 0
-  have hpt : ∀ lam : ↥(SX.box d L), p lam.1 = t lam := fun lam => dite_eq_left lam.2
+  have hpt : ∀ lam : ↥(SX.box d L), p lam.val = t lam := fun lam => dite_eq_left lam.property
   refine ⟨L, hL0, hLc, p, ?_, fun lam => ?_, fun m hm => ?_⟩
   · obtain ⟨lam, hlam⟩ := Function.ne_iff.1 ht0
-    exact ⟨lam.1, lam.2, by rw [hpt]; simpa using hlam⟩
+    exact ⟨lam.val, lam.property, by rw [hpt]; simpa using hlam⟩
   · by_cases h : lam ∈ SX.box d L
     · simpa only [hpt ⟨lam, h⟩] using hheight ⟨lam, h⟩
     · rw [show p lam = 0 from dite_eq_right h, Int.cast_zero, abs_zero]; exact (Real.exp_pos _).le
   · -- the equation of index `m`, divided by `b ^ T` and read in `ℂ`
     have h2 : ∑ lam : ↥(SX.box d L), (t lam : K) * ∏ ij : Fin d × Fin l,
-        θ ij ^ (lam.1 ij.1 * m ij.2) = 0 := by
+        θ ij ^ (lam.val ij.1 * m ij.2) = 0 := by
       have h1 := hker (fun j => ⟨m j, hm j⟩)
       simp_rw [mul_left_comm _ (b ^ T), ← Finset.mul_sum] at h1
       exact (mul_eq_zero.1 h1).resolve_left (pow_ne_zero _ hb0)

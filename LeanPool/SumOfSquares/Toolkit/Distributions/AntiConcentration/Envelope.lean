@@ -296,7 +296,7 @@ private theorem one_le_exp_one_mul_pow {n : ℕ} (hn : 0 < n) :
     calc (1 + 1 / (n : ℝ)) ^ n ≤ Real.exp (1 / n) ^ n := by
           gcongr
           linarith [Real.add_one_le_exp (1 / (n : ℝ))]
-      _ = Real.exp 1 := by rw [← Real.exp_nat_mul, mul_one_div_cancel hn'.ne']
+      _ = Real.exp 1 := by rw [← Real.exp_natCast_mul, mul_one_div_cancel hn'.ne']
   have h2 : ((n : ℝ) / (n + 1)) ^ n * (1 + 1 / (n : ℝ)) ^ n = 1 := by
     rw [← mul_pow]
     field_simp

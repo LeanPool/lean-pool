@@ -141,8 +141,8 @@ theorem probe_responseJ_simplexDomain_normalized_flux_le_framed_ae
     with omega hLamL hLam hlam hosc hloc L hL T hT p
   set sj : ℝ := ((Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale : ℝ))
   set si : ℝ := ((Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ))
-  have hsj : 0 < sj := (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).2
-  have hsi : 0 < si := (Algsuperdiff.Section3.Annealed.sigmaBar M i).2
+  have hsj : 0 < sj := (Algsuperdiff.Section3.Annealed.sigmaBar M Q.scale).property
+  have hsi : 0 < si := (Algsuperdiff.Section3.Annealed.sigmaBar M i).property
   set W : ℝ := Ch02.multiscaleDescendantWeight Q k (1 / 4)
   have hW : 0 ≤ W := multiscaleDescendantWeight_nonneg Q k (1 / 4)
   set S : ℝ := simplexCrudeConst d (1 / 4)
@@ -232,7 +232,7 @@ theorem probe_responseJ_simplexDomain_normalized_flux_le_framed_simplexMean_ae
                     (3 : ℝ) ^
                       (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
                     matrixOperatorNorm
-                      (simplexIncrementValue Q.scale L omega.1 T) ^ 2) *
+                      (simplexIncrementValue Q.scale L omega.val T) ^ 2) *
                 vecNormSq p := by
   filter_upwards
     [probe_responseJ_simplexDomain_normalized_flux_le_framed_ae
@@ -253,7 +253,7 @@ theorem probe_responseJ_simplexDomain_normalized_flux_le_framed_simplexMean_ae
   let F : ℝ :=
     (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ)))
   let K : ℝ := K₀ * F
-  let H : ℝ := matrixOperatorNorm (simplexIncrementValue Q.scale L omega.1 T)
+  let H : ℝ := matrixOperatorNorm (simplexIncrementValue Q.scale L omega.val T)
   let O : ℝ := oscThreshold M Q.scale
   let A : ℝ := probeSimplexMeanSensitivityConst d
   have hCb : 0 ≤ Cb := (bigLambdaSensitivityConst_pos hd).le
@@ -351,7 +351,7 @@ theorem probe_blockVecDot_coarseBlockMatrix_simplexDomain_le_framedMean_ae
                       (3 : ℝ) ^
                         (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
                       matrixOperatorNorm
-                        (simplexIncrementValue Q.scale L omega.1 T) ^ 2) *
+                        (simplexIncrementValue Q.scale L omega.val T) ^ 2) *
                   vecNormSq p +
                 320 * simplexCrudeConst d (1 / 4) *
                   Ch02.multiscaleDescendantWeight Q k (1 / 4) *
@@ -385,7 +385,7 @@ def probeFramedMeanCellMajorant (M : ABKModel d) (Q : TriadicCube d)
           (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma *
           (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
           (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
-          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.1 T) ^ 2) *
+          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.val T) ^ 2) *
       vecNormSq p +
     320 * simplexCrudeConst d (1 / 4) *
       Ch02.multiscaleDescendantWeight Q k (1 / 4) *

@@ -80,7 +80,7 @@ theorem exists_local_circle_diversion (hS : IsClosedSurface S)
   have hvH := hsub.1 hv
   obtain ⟨next, ρ, P, W, Q, τ, hsec⟩ := exists_sectors hS H hγ hvH htwo
   have hsec' := restrict_sectors hsec hO₀ hvO₀
-  let old : Set (halfEdges H γ v) := {k | k.1.1 ∈ Γ.E}
+  let old : Set (halfEdges H γ v) := {k | k.val.1 ∈ Γ.E}
   have hold : old.Nonempty := by
     obtain ⟨e, he, hve⟩ := hincident
     obtain ⟨d, hd⟩ := exists_end_eq hγ (hsub.2 he) hvH hve
@@ -90,7 +90,7 @@ theorem exists_local_circle_diversion (hS : IsClosedSurface S)
     hsec.next_ne hold hne hn₀ hn₁ hall
   have choose_old : ∀ (j k : halfEdges H γ v),
       ((k = j ∧ next k ∈ old) ∨ (k ∈ old ∧ next k = j)) →
-      ∃ g : halfEdges H γ v, g.1.1 ∈ Γ.E ∧
+      ∃ g : halfEdges H γ v, g.val.1 ∈ Γ.E ∧
         ((g = k ∧ j = next k) ∨ (j = k ∧ g = next k)) := by
     intro j k hk
     rcases hk with ⟨hkj, hko⟩ | ⟨hko, hkj⟩
@@ -107,14 +107,14 @@ theorem exists_local_circle_diversion (hS : IsClosedSurface S)
     exists_mixed_corner_cap hS hsub hn hnew hγ hv hvC hsec' hlocal k₀ g₀ j₀ hg₀ hn₀ hc₀
   obtain ⟨tG₁, tC₁, D₁, htG₁, htG₁1, htC₁, htC₁1, hD₁, hDW₁, hDQ₁, hDb₁, hDH₁, hDG₁, _⟩ :=
     exists_mixed_corner_cap hS hsub hn hnew hγ hv hvC hsec' hlocal k₁ g₁ j₁ hg₁ hn₁ hc₁
-  have hzero : ∀ i : halfEdges H γ v, spoke γ i.1 0 = v :=
-    fun i => (spoke_zero γ i.1).trans i.2.2
-  have old_spoke : ∀ i : halfEdges H γ v, i.1.1 ∈ Γ.E → ∀ t : I, spoke γ i.1 t ∈ Γ.U := by
+  have hzero : ∀ i : halfEdges H γ v, spoke γ i.val 0 = v :=
+    fun i => (spoke_zero γ i.val).trans i.property.2
+  have old_spoke : ∀ i : halfEdges H γ v, i.val.1 ∈ Γ.E → ∀ t : I, spoke γ i.val t ∈ Γ.U := by
     intro i hi t
     by_cases ht : t = 0
     · rw [ht, hzero]
       exact Γ.V_subset_U hv
-    · exact (hi.2.1 (spoke_mem_edge hγ i.2.1 (unitInterval.pos_iff_ne_zero.mpr ht))).1
+    · exact (hi.2.1 (spoke_mem_edge hγ i.property.1 (unitInterval.pos_iff_ne_zero.mpr ht))).1
   have hDD : D₀ ∩ D₁ ⊆ Γ.U := by
     rintro x ⟨hx₀, hx₁⟩
     have hxH := hsec.inter k₀ k₁ hkk ⟨hDQ₀ hx₀, hDQ₁ hx₁⟩
@@ -126,33 +126,33 @@ theorem exists_local_circle_diversion (hS : IsClosedSurface S)
         · exact hsx ▸ (hs0 ▸ (hzero j₀).symm ▸ Γ.V_subset_U hv)
         · by_cases ht0 : t = 0
           · exact htx ▸ (ht0 ▸ (hzero j₁).symm ▸ Γ.V_subset_U hv)
-          · have hpairne : j₀.1 ≠ j₁.1 := fun h => hne (Subtype.ext h)
-            have hs1 := (spoke_eq_of_ne hγ j₀.2.1 j₁.2.1 hpairne
+          · have hpairne : j₀.val ≠ j₁.val := fun h => hne (Subtype.ext h)
+            have hs1 := (spoke_eq_of_ne hγ j₀.property.1 j₁.property.1 hpairne
               (unitInterval.pos_iff_ne_zero.mpr hs0) (unitInterval.pos_iff_ne_zero.mpr ht0)
               (hsx.trans htx.symm)).1
             exact ((hs.2.trans_lt htC₀1).ne hs1).elim
   have hline : ∀ (i : halfEdges H γ v) (t : I), 0 < t →
-      IsLineWithEnds (spoke γ i.1 '' Icc 0 t) v (spoke γ i.1 t) := by
+      IsLineWithEnds (spoke γ i.val '' Icc 0 t) v (spoke γ i.val t) := by
     intro i t ht
-    have h := isLine_spoke_piece hγ i.2.1 ht
+    have h := isLine_spoke_piece hγ i.property.1 ht
     rwa [hzero] at h
-  have hend : ∀ (i : halfEdges H γ v) (t : I), 0 < t → spoke γ i.1 t ≠ v := by
+  have hend : ∀ (i : halfEdges H γ v) (t : I), 0 < t → spoke γ i.val t ≠ v := by
     intro i t ht he
-    exact ht.ne' (spoke_injective hγ i.2.1 (he.trans (hzero i).symm))
-  have hvL₀ : v ∈ L₀ := by obtain ⟨e, h0, _⟩ := hL₀; exact h0 ▸ (e 0).2
-  have hvL₁ : v ∈ L₁ := by obtain ⟨e, h0, _⟩ := hL₁; exact h0 ▸ (e 0).2
-  have hCL₀ : spoke γ j₀.1 '' Icc 0 tC₀ ⊆ L₀ := by
+    exact ht.ne' (spoke_injective hγ i.property.1 (he.trans (hzero i).symm))
+  have hvL₀ : v ∈ L₀ := by obtain ⟨e, h0, _⟩ := hL₀; exact h0 ▸ (e 0).property
+  have hvL₁ : v ∈ L₁ := by obtain ⟨e, h0, _⟩ := hL₁; exact h0 ▸ (e 0).property
+  have hCL₀ : spoke γ j₀.val '' Icc 0 tC₀ ⊆ L₀ := by
     rintro x ⟨t, _, rfl⟩
     by_cases ht : t = 0
     · rwa [ht, hzero]
-    · have h := spoke_mem_edge hγ j₀.2.1 (unitInterval.pos_iff_ne_zero.mpr ht)
+    · have h := spoke_mem_edge hγ j₀.property.1 (unitInterval.pos_iff_ne_zero.mpr ht)
       rw [hj₀] at h
       exact h.1
-  have hCL₁ : spoke γ j₁.1 '' Icc 0 tC₁ ⊆ L₁ := by
+  have hCL₁ : spoke γ j₁.val '' Icc 0 tC₁ ⊆ L₁ := by
     rintro x ⟨t, _, rfl⟩
     by_cases ht : t = 0
     · rwa [ht, hzero]
-    · have h := spoke_mem_edge hγ j₁.2.1 (unitInterval.pos_iff_ne_zero.mpr ht)
+    · have h := spoke_mem_edge hγ j₁.property.1 (unitInterval.pos_iff_ne_zero.mpr ht)
       rw [hj₁] at h
       exact h.1
   obtain ⟨O₁, hO₁, hvO₁, hL₀O⟩ := exists_nhds_line_subset_initial hL₀ (hline j₀ tC₀ htC₀)

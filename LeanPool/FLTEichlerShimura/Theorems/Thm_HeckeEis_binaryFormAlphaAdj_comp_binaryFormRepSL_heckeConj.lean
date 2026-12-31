@@ -95,7 +95,7 @@ theorem SolMain.A1 (K : Type*) [CommRing K] (n N ℓ : ℕ) [NeZero ℓ]
       (binarySubst K !![(ℓ : ℤ), 0; 0, 1] (v : MvPolynomial (Fin 2) K))
   rw [← AlgHom.comp_apply, ← binarySubst_mul, ← AlgHom.comp_apply, ← binarySubst_mul,
     coe_heckeConjSL,
-    alphaAdjMat_mul_heckeConjMat ((mem_heckeUpper N ℓ).mp u.2)]
+    alphaAdjMat_mul_heckeConjMat ((mem_heckeUpper N ℓ).mp u.property)]
 
 end HeckeEis
 

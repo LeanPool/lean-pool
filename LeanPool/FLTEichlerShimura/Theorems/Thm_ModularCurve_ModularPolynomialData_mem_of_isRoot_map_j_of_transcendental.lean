@@ -499,8 +499,9 @@ theorem main {N : ℕ} [NeZero N] (data : ModularCurve.ModularPolynomialData N)
     · simp [hN0]
   have : Finite B := Nat.finite_of_card_ne_zero (hBcard ▸ hψpos.ne')
   have : Fintype B := Fintype.ofFinite _
-  have hgen : ∀ H : B, ∃ g : W.toAffine.Point, AddSubgroup.zmultiples g = H.1 ∧ addOrderOf g = N :=
-    fun H => exists_generator_of_isAddCyclic H.1 H.2.1 H.2.2
+  have hgen : ∀ H : B, ∃ g : W.toAffine.Point, AddSubgroup.zmultiples g = H.val ∧ addOrderOf g =
+      N :=
+    fun H => exists_generator_of_isAddCyclic H.val H.property.1 H.property.2
   choose gen hgenH hgenord using hgen
   have hcoord : ∀ (H : B) (k : ℕ) (x y : F) (h : W.toAffine.Nonsingular x y),
       k • gen H = Point.some x y h → x ∈ L ∧ y ∈ L := by

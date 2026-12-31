@@ -84,7 +84,7 @@ theorem rootPrimePowerSum_le_reciprocal_add_tail {Q : ℤ[X]} (hQ : NoFixedPrime
       (Nat.cast_nonneg _) _))
   intro S
   have H := finite_primeRootPowerSum_le_reciprocal_add_tail hQ (S.image Subtype.val)
-    (by intro p hp; obtain ⟨r, _, rfl⟩ := mem_image.mp hp; exact r.2) hx hσ
+    (by intro p hp; obtain ⟨r, _, rfl⟩ := mem_image.mp hp; exact r.property) hx hσ
   apply le_trans _ H
   exact le_of_eq (sum_image (s := S)
     (f := fun p : ℕ => (rootCount Q p : ℝ) * (p : ℝ) ^ (-σ))

@@ -102,6 +102,28 @@ private theorem continuous_exteriorCoordinates_ιMulti {r N : ℕ} (k : ℕ)
     exact hp.smul (continuous_const (y := T (fun i ↦ Pi.basisFun ℂ (Fin r) (j i))))
   exact hc.congr (fun a ↦ (hexpand a).symm)
 
+/-- Coordinates over a linear chart, with the inverse transported to the specified fiber. -/
+private def exteriorChartLinearEquiv {r : ℕ}
+    (e : Trivialization (Fin r → ℂ) (π Unit E))
+    (he : ∀ x ∈ e.baseSet, IsLinearMap ℂ (fun v : E x ↦ (e ⟨x, v⟩).2))
+    (x : X) (hx : x ∈ e.baseSet) : E x ≃ₗ[ℂ] (Fin r → ℂ) :=
+  { toFun := fun v ↦ (e ⟨x, v⟩).2
+    invFun := fun v ↦ cast (congrArg E (e.proj_symm_apply' hx))
+      (e.toOpenPartialHomeomorph.symm (x, v)).snd
+    left_inv := by
+      intro v
+      rw [cast_eq_iff_heq]
+      exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
+        (e.symm_apply_mk_proj (x := ⟨x, v⟩) (e.mem_source.mpr hx))
+    right_inv := by
+      intro v
+      have hp := TotalSpace.mk_cast (F := Unit) (E := E)
+        (e.proj_symm_apply' (x := v) hx) (e.toOpenPartialHomeomorph.symm (x, v)).snd
+      exact (congrArg (fun z : TotalSpace Unit E ↦ (e z).2) hp).trans
+        (congrArg Prod.snd (e.apply_symm_apply' hx))
+    map_add' := (he x hx).map_add
+    map_smul' := (he x hx).map_smul }
+
 /-- Exterior coordinates are the exterior-algebra map of the original linear chart. -/
 theorem exists_exterior_trivialization {r : ℕ}
     (e : Trivialization (Fin r → ℂ) (π Unit E))
@@ -133,24 +155,7 @@ theorem exists_exterior_trivialization {r : ℕ}
   retains the base coordinate even at the zero section. No varying basis is
   chosen independently at individual points. -/
   classical
-  -- The supplied chart has a Unit-tagged total space; retain its actual inverse fiber casts.
-  let eLin (x : X) (hx : x ∈ e.baseSet) : E x ≃ₗ[ℂ] (Fin r → ℂ) :=
-    { toFun := fun v ↦ (e ⟨x, v⟩).2
-      invFun := fun v ↦ cast (congrArg E (e.proj_symm_apply' hx))
-        (e.toOpenPartialHomeomorph.symm (x, v)).snd
-      left_inv := by
-        intro v
-        rw [cast_eq_iff_heq]
-        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
-          (e.symm_apply_mk_proj (x := ⟨x, v⟩) (e.mem_source.mpr hx))
-      right_inv := by
-        intro v
-        have hp := TotalSpace.mk_cast (F := Unit) (E := E)
-          (e.proj_symm_apply' (x := v) hx) (e.toOpenPartialHomeomorph.symm (x, v)).snd
-        exact (congrArg (fun z : TotalSpace Unit E ↦ (e z).2) hp).trans
-          (congrArg Prod.snd (e.apply_symm_apply' hx))
-      map_add' := (he x hx).map_add
-      map_smul' := (he x hx).map_smul }
+  let eLin := exteriorChartLinearEquiv e he
   have hpoint (x : X) (hx : x ∈ e.baseSet) (v : Fin r → ℂ) :
       (⟨x, (eLin x hx).symm v⟩ : TotalSpace Unit E) =
         e.toOpenPartialHomeomorph.symm (x, v) :=
@@ -230,7 +235,7 @@ theorem exists_exterior_trivialization {r : ℕ}
         apply Continuous.snd
         apply e.toOpenPartialHomeomorph.continuousOn.comp_continuous
         · exact ((continuous_apply j).comp ((continuous_apply i).comp hdata.snd.snd)).comp
-            continuous_subtype_val
+            continuous_subtypeVal
         · intro z
           exact e.mem_source.mpr z.property
       have hsum : Continuous (fun z : U ↦
@@ -239,9 +244,9 @@ theorem exists_exterior_trivialization {r : ℕ}
               (fun j ↦ (e ⟨z.val.proj, z.val.snd.2 i j⟩).2))) := by
         apply continuous_finsetSum
         intro i _
-        exact (((continuous_apply i).comp hdata.snd.fst).comp continuous_subtype_val).smul
+        exact (((continuous_apply i).comp hdata.snd.fst).comp continuous_subtypeVal).smul
           ((continuous_exteriorCoordinates_ιMulti (k i) c).comp (continuous_pi (hv i)))
-      apply ((hdata.fst.comp continuous_subtype_val).prodMk hsum).congr
+      apply ((hdata.fst.comp continuous_subtypeVal).prodMk hsum).congr
       intro z
       apply Prod.ext
       · rfl
@@ -271,8 +276,8 @@ theorem exists_exterior_trivialization {r : ℕ}
     let := dtop N k
     have hlift : Continuous lift := by
       apply continuous_induced_rng.mpr
-      apply Continuous.prodMk (continuous_fst.comp continuous_subtype_val)
-      apply Continuous.prodMk (continuous_snd.comp continuous_subtype_val)
+      apply Continuous.prodMk (continuous_fst.comp continuous_subtypeVal)
+      apply Continuous.prodMk (continuous_snd.comp continuous_subtypeVal)
       apply continuous_pi
       intro j
       apply continuous_pi
@@ -280,7 +285,7 @@ theorem exists_exterior_trivialization {r : ℕ}
       have hc : Continuous (fun z : U ↦
           e.toOpenPartialHomeomorph.symm (z.val.1, v j l)) :=
         e.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        ((continuous_fst.comp continuous_subtype_val).prodMk continuous_const)
+        ((continuous_fst.comp continuous_subtypeVal).prodMk continuous_const)
         (fun z : U ↦ e.mem_target.mpr z.property.1)
       exact hc.congr (fun z ↦ (hpoint z.val.1 z.property.1 (v j l)).symm)
     rw [continuousOn_iff_continuous_domRestrict]
@@ -368,24 +373,7 @@ theorem isFiniteRank_exteriorParity [IsFiniteRank E] (i : ZMod 2) :
   intro x₀
   obtain ⟨r, e, hx₀, he⟩ := IsFiniteRank.exists_linear_trivialization (E := E) x₀
   obtain ⟨t, ht, _, hformula⟩ := exists_exterior_trivialization e he
-  -- The supplied chart has a Unit-tagged total space; retain its actual inverse fiber casts.
-  let eLin (x : X) (hx : x ∈ e.baseSet) : E x ≃ₗ[ℂ] (Fin r → ℂ) :=
-    { toFun := fun v ↦ (e ⟨x, v⟩).2
-      invFun := fun v ↦ cast (congrArg E (e.proj_symm_apply' hx))
-        (e.toOpenPartialHomeomorph.symm (x, v)).snd
-      left_inv := by
-        intro v
-        rw [cast_eq_iff_heq]
-        exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
-          (e.symm_apply_mk_proj (x := ⟨x, v⟩) (e.mem_source.mpr hx))
-      right_inv := by
-        intro v
-        have hp := TotalSpace.mk_cast (F := Unit) (E := E)
-          (e.proj_symm_apply' (x := v) hx) (e.toOpenPartialHomeomorph.symm (x, v)).snd
-        exact (congrArg (fun z : TotalSpace Unit E ↦ (e z).2) hp).trans
-          (congrArg Prod.snd (e.apply_symm_apply' hx))
-      map_add' := (he x hx).map_add
-      map_smul' := (he x hx).map_smul }
+  let eLin := exteriorChartLinearEquiv e he
   let N := Fintype.card (Finset (Fin r))
   let C := Fin N → ℂ
   let c : ExteriorAlgebra ℂ (Fin r → ℂ) ≃ₗ[ℂ] C :=
@@ -470,9 +458,9 @@ theorem isFiniteRank_exteriorParity [IsFiniteRank E] (i : ZMod 2) :
     let U : Set A := {z | z.proj ∈ e.baseSet}
     have hc : Continuous (fun z : U ↦ t (inc z.val)) :=
       t.toOpenPartialHomeomorph.continuousOn.comp_continuous
-        (hinc.comp continuous_subtype_val)
+        (hinc.comp continuous_subtypeVal)
         (fun z ↦ t.mem_source.mpr (ht.symm ▸ z.property))
-    apply Continuous.prodMk (hbase.comp continuous_subtype_val)
+    apply Continuous.prodMk (hbase.comp continuous_subtypeVal)
     apply continuous_induced_rng.mpr
     apply hc.snd.congr
     intro z
@@ -487,8 +475,8 @@ theorem isFiniteRank_exteriorParity [IsFiniteRank E] (i : ZMod 2) :
     apply continuous_induced_rng.mpr
     have hc : Continuous (fun z : U ↦ t.toOpenPartialHomeomorph.symm (z.val.1, z.val.2.val)) :=
       t.toOpenPartialHomeomorph.continuousOn_symm.comp_continuous
-        ((continuous_fst.comp continuous_subtype_val).prodMk
-          (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val)))
+        ((continuous_fst.comp continuous_subtypeVal).prodMk
+          (continuous_subtypeVal.comp (continuous_snd.comp continuous_subtypeVal)))
         (fun z ↦ t.mem_target.mpr (ht.symm ▸ z.property.1))
     apply hc.congr
     intro z

@@ -27,11 +27,13 @@ lemma exists_level_pairWeil {E n n' s s'} [Field E] [CMType E] [WeilData E] [Fin
     ∃ K K' : OpenSubgroup _, ∀ k ∈ K, ∀ k' ∈ K', pairWeil S T a b ((1, k), 1, k') f = f := by
   let j : _ →ₜ* G E s × G E s' := .prodMap (.inr ..) (.inr ..)
   obtain ⟨K, K', level⟩ := NonarchimedeanGroup.prod_subset
-    ((char_eventually_eq_one (.comp (.coprod (b⁻¹.1.1.comp G.det) (a.1.1.comp G.det)) j.1) (by
+    ((char_eventually_eq_one (.comp (.coprod (b⁻¹.val.toMonoidHom.comp G.det)
+        (a.val.toMonoidHom.comp G.det)) j.toMonoidHom) (by
       simp only [InvMemClass.coe_inv, ContinuousMonoidHom.coe_toMonoidHom, MonoidHom.coe_comp,
         MonoidHom.coe_ofClass, Function.comp_def, MonoidHom.coprod_apply]
       fun_prop)).and
-    ((G.continuous_onHom.comp j.2).snd.tendsto' _ _ (by simp) (Space.eventually_omega_eq_self hf)))
+    ((G.continuous_onHom.comp j.continuous_toFun).snd.tendsto' _ _ (by
+    simp) (Space.eventually_omega_eq_self hf)))
   use K, K'
   simp_all [pairWeil_apply, pairChar, j, ← G.onHom_fin, Set.subset_def]
 

@@ -124,7 +124,7 @@ lemma measurableSet_pathTube2 {B : ℝ≥0 → Ω → (Fin d → ℝ)} {T : ℝ�
     (hB : ∀ s ≤ T, Measurable (B s)) (σ : ℝ) (x : Fin d → ℝ) (f : ℝ → Fin d → ℝ) (ρ : ℝ) :
     MeasurableSet {ω | (fun s => B s ω) ∈ tube2Set d σ x f ρ T} := by
   have hTT : (T / 2 : ℝ≥0) ≤ T := by
-    rw [← NNReal.coe_le_coe]; push_cast; linarith [T.2]
+    rw [← NNReal.coe_le_coe]; push_cast; linarith [T.val_nonneg]
   have e : {ω | (fun s => B s ω) ∈ tube2Set d σ x f ρ T} =
       (⋂ u ∈ denseSub (Set.Icc (0 : ℝ≥0) (T / 2)), {ω | ‖x + σ • B u ω - f u‖ ≤ ρ}) ∩
       (⋂ v ∈ denseSub (Set.Icc (0 : ℝ≥0) (T / 2)),

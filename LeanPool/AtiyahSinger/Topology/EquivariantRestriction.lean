@@ -227,7 +227,7 @@ theorem equivariantSupportRestriction_compatibility (φ : H →ₜ* G) :
           (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations (G := G) (X := X))) =
         (equivariantSupportTripleKZeroForget (G := G) (X := X)).comp
           (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations (G := G) (X := X))) := by
-      apply FreeAbelianGroup.lift_ext
+      apply FreeAddCommGroup.lift_ext
       intro a
       change equivariantSupportTripleKZeroForget
           (equivariantSupportTripleKZeroRestrict φ a.kZeroClass) =
@@ -262,7 +262,7 @@ theorem equivariantSupportTripleKZeroRestrict_id :
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations (G := G) (X := X))) =
       (AddMonoidHom.id (EquivariantSupportTripleKZero G X)).comp
         (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations (G := G) (X := X))) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change equivariantSupportTripleKZeroRestrict (ContinuousMonoidHom.id G) a.kZeroClass =
       a.kZeroClass
@@ -305,7 +305,7 @@ theorem equivariantSupportTripleKZeroRestrict_comp
       ((equivariantSupportTripleKZeroRestrict (X := X) ψ).comp
         (equivariantSupportTripleKZeroRestrict (X := X) φ)).comp
           (QuotientAddGroup.mk' (equivariantSupportTripleKZeroRelations (G := G) (X := X))) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change equivariantSupportTripleKZeroRestrict (φ.comp ψ) a.kZeroClass =
       equivariantSupportTripleKZeroRestrict ψ (equivariantSupportTripleKZeroRestrict φ a.kZeroClass)

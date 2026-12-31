@@ -53,11 +53,11 @@ def FiniteSupport : Subring (Series K) :=
 
 /-- Membership in `K_fin` is exactly finiteness of the Hahn-series support. -/
 theorem mem_finiteSupport_iff (x : Series K) :
-    x ∈ FiniteSupport K ↔ x.1.support.Finite := by
+    x ∈ FiniteSupport K ↔ x.val.support.Finite := by
   let : Fact (aleph0.{0} ≤ aleph0.{0}) := ⟨le_rfl⟩
   rw [FiniteSupport, Subring.mem_comap, HahnSeries.mem_cardSuppLTSubring,
     HahnSeries.cardSupp]
-  exact Cardinal.lt_aleph0_iff_set_finite
+  exact Cardinal.mk_set_lt_aleph0_iff
 
 /-- **Polynomial presentation of the full series ring.** For some set `ι`, the polynomial algebra
 over the finite-support series is isomorphic to the full nonpositive Hahn-series ring. -/

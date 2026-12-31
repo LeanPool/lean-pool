@@ -144,7 +144,7 @@ theorem coverSource_vertexRange_smul {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     (a : RawBassSerreOrbitVertex G H)
     (k : MonoidHom.range (treeKuroshVertexInclusion G H a)) :
-    (treeKuroshProductToH G H k.1).1 •
+    (treeKuroshProductToH G H k.val).val •
         rawTreeRepresentative G H a = rawTreeRepresentative G H a := by
   rcases k.property with ⟨x, hx⟩
   rw [← hx, treeKuroshProductToH_vertex]
@@ -156,28 +156,28 @@ noncomputable def coverVertexMap {ι : Type v} (G : ι → Type u)
     CoverVertex G H → RawBassSerreVertex G
   | ⟨a, c⟩ => Quotient.lift
       (fun p : CoverSource G H =>
-        (treeKuroshProductToH G H p).1 • rawTreeRepresentative G H a)
+        (treeKuroshProductToH G H p).val • rawTreeRepresentative G H a)
       (by
         intro p q hpq
         rcases hpq with ⟨k, hk⟩
         rcases k.property with ⟨x, hx⟩
         rw [← hk, map_mul, ← hx, treeKuroshProductToH_vertex]
-        change (treeKuroshProductToH G H p).1 •
+        change (treeKuroshProductToH G H p).val •
             rawTreeRepresentative G H a =
-          ((treeKuroshProductToH G H p).1 * x.1) •
+          ((treeKuroshProductToH G H p).val * x.val) •
             rawTreeRepresentative G H a
         calc
-          (treeKuroshProductToH G H p).1 •
+          (treeKuroshProductToH G H p).val •
               rawTreeRepresentative G H a =
-            (treeKuroshProductToH G H p).1 •
-              (x.1 • rawTreeRepresentative G H a) := by
+            (treeKuroshProductToH G H p).val •
+              (x.val • rawTreeRepresentative G H a) := by
                 rw [x.property]
-          _ = ((treeKuroshProductToH G H p).1 * x.1) •
+          _ = ((treeKuroshProductToH G H p).val * x.val) •
               rawTreeRepresentative G H a := by
-                change (treeKuroshProductToH G H p).1 •
-                    (x.1 : FreeProduct G) • rawTreeRepresentative G H a =
-                  ((treeKuroshProductToH G H p).1 *
-                    (x.1 : FreeProduct G)) • rawTreeRepresentative G H a
+                change (treeKuroshProductToH G H p).val •
+                    (x.val : FreeProduct G) • rawTreeRepresentative G H a =
+                  ((treeKuroshProductToH G H p).val *
+                    (x.val : FreeProduct G)) • rawTreeRepresentative G H a
                 exact smul_smul _ _ _)
       c
 
@@ -187,7 +187,7 @@ noncomputable def coverVertexMap {ι : Type v} (G : ι → Type u)
     coverVertexMap G H
       (⟨a, rightCosetMk (MonoidHom.range
         (treeKuroshVertexInclusion G H a)) p⟩ : CoverVertex G H) =
-      (treeKuroshProductToH G H p).1 • rawTreeRepresentative G H a := rfl
+      (treeKuroshProductToH G H p).val • rawTreeRepresentative G H a := rfl
 
 /-- Project an auxiliary covering edge to the Bass-Serre graph. -/
 noncomputable def coverEdgeMap {ι : Type v} (G : ι → Type u)
@@ -196,8 +196,8 @@ noncomputable def coverEdgeMap {ι : Type v} (G : ι → Type u)
     (d : @Quiver.Hom (CoverVertex G H) (coverQuiver G H) x y) :
     @Quiver.Hom (RawBassSerreVertex G) (rawBassSerreQuiver G)
       (coverVertexMap G H x) (coverVertexMap G H y) := by
-  let p : CoverSource G H := d.1.1
-  let e : CoverEdge G H := d.1.2
+  let p : CoverSource G H := d.val.1
+  let e : CoverEdge G H := d.val.2
   let r : rawBassSerreEdgeData G := quotientEdgeRawData G H e.2.2
   let s : H := quotientEdgeCoherentSourceAlign G H e.2.2
   let l : H := quotientEdgeLabel G H e.2.2
@@ -208,34 +208,34 @@ noncomputable def coverEdgeMap {ι : Type v} (G : ι → Type u)
     RawBassSerreEdge.centralFactor r.1 r.2
   have hsource_map :
       coverVertexMap G H x =
-        (treeKuroshProductToH G H p).1 • rawTreeRepresentative G H e.1 := by
-    rw [← d.2.1]
+        (treeKuroshProductToH G H p).val • rawTreeRepresentative G H e.1 := by
+    rw [← d.property.1]
     rfl
   have hsource_raw :
-      h.1 • rawBassSerreEdgeDataSource G r =
-        (treeKuroshProductToH G H p).1 • rawTreeRepresentative G H e.1 := by
-    change ((treeKuroshProductToH G H p).1 * (s.1 : FreeProduct G)) •
+      h.val • rawBassSerreEdgeDataSource G r =
+        (treeKuroshProductToH G H p).val • rawTreeRepresentative G H e.1 := by
+    change ((treeKuroshProductToH G H p).val * (s.val : FreeProduct G)) •
         rawBassSerreEdgeDataSource G r = _
     calc
-      ((treeKuroshProductToH G H p).1 * (s.1 : FreeProduct G)) •
+      ((treeKuroshProductToH G H p).val * (s.val : FreeProduct G)) •
           rawBassSerreEdgeDataSource G r =
-          (treeKuroshProductToH G H p).1 •
-            (s.1 • rawBassSerreEdgeDataSource G r) := by
+          (treeKuroshProductToH G H p).val •
+            (s.val • rawBassSerreEdgeDataSource G r) := by
               exact (smul_smul _ _ _).symm
-      _ = (treeKuroshProductToH G H p).1 •
+      _ = (treeKuroshProductToH G H p).val •
           rawTreeRepresentative G H e.1 := by
             rw [quotientEdgeCoherentSourceAlign_spec G H e.2.2]
   have hsl :
-      s.1 • rawBassSerreEdgeDataTarget G r =
-        l.1⁻¹ • rawTreeRepresentative G H e.2.1 := by
-    apply smul_left_cancel l.1
+      s.val • rawBassSerreEdgeDataTarget G r =
+        l.val⁻¹ • rawTreeRepresentative G H e.2.1 := by
+    apply smul_left_cancel l.val
     rw [quotientEdgeLabel_transport_coherent G H e.2.2]
     simp [smul_smul]
   have htarget_map :
       coverVertexMap G H y =
-        (treeKuroshProductToH G H (p * (coverEdgeLetter G H e)⁻¹)).1 •
+        (treeKuroshProductToH G H (p * (coverEdgeLetter G H e)⁻¹)).val •
           rawTreeRepresentative G H e.2.1 := by
-    rw [← d.2.2]
+    rw [← d.property.2]
     rfl
   have hletter :
       treeKuroshProductToH G H (coverEdgeLetter G H e) = l := by
@@ -244,32 +244,32 @@ noncomputable def coverEdgeMap {ι : Type v} (G : ι → Type u)
     rw [treeKuroshProductToH_free]
     exact kuroshFreePartHom_quotientEdgeLoop G H e.2.2
   have htarget_raw :
-      h.1 • rawBassSerreEdgeDataTarget G r =
-        (treeKuroshProductToH G H (p * (coverEdgeLetter G H e)⁻¹)).1 •
+      h.val • rawBassSerreEdgeDataTarget G r =
+        (treeKuroshProductToH G H (p * (coverEdgeLetter G H e)⁻¹)).val •
           rawTreeRepresentative G H e.2.1 := by
-    change ((treeKuroshProductToH G H p).1 * (s.1 : FreeProduct G)) •
+    change ((treeKuroshProductToH G H p).val * (s.val : FreeProduct G)) •
         rawBassSerreEdgeDataTarget G r = _
     calc
-      ((treeKuroshProductToH G H p).1 * (s.1 : FreeProduct G)) •
+      ((treeKuroshProductToH G H p).val * (s.val : FreeProduct G)) •
           rawBassSerreEdgeDataTarget G r =
-          (treeKuroshProductToH G H p).1 •
-            (s.1 • rawBassSerreEdgeDataTarget G r) := by
+          (treeKuroshProductToH G H p).val •
+            (s.val • rawBassSerreEdgeDataTarget G r) := by
               exact (smul_smul _ _ _).symm
-      _ = (treeKuroshProductToH G H p).1 •
-          (l.1⁻¹ • rawTreeRepresentative G H e.2.1) := by
+      _ = (treeKuroshProductToH G H p).val •
+          (l.val⁻¹ • rawTreeRepresentative G H e.2.1) := by
             rw [hsl]
-      _ = ((treeKuroshProductToH G H p).1 * (l.1⁻¹ : FreeProduct G)) •
+      _ = ((treeKuroshProductToH G H p).val * (l.val⁻¹ : FreeProduct G)) •
           rawTreeRepresentative G H e.2.1 := by
             exact smul_smul _ _ _
       _ = (treeKuroshProductToH G H
-          (p * (coverEdgeLetter G H e)⁻¹)).1 •
+          (p * (coverEdgeLetter G H e)⁻¹)).val •
           rawTreeRepresentative G H e.2.1 := by
             rw [map_mul, map_inv, hletter]
             simp only [Subgroup.coe_mul, Subgroup.coe_inv]
   exact Quiver.Hom.cast
     (hsource_raw.trans hsource_map.symm)
     (htarget_raw.trans htarget_map.symm)
-    (rawBassSerreEdgeAction G h.1 base)
+    (rawBassSerreEdgeAction G h.val base)
 
 /-- Construct an auxiliary covering vertex from a quotient vertex and a group element. -/
 def coverVertexMk {ι : Type v} (G : ι → Type u)

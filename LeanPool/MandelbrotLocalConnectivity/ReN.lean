@@ -282,19 +282,20 @@ theorem mid_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) : ∃
   change Fin N ≃ {x : ℕ // x ∈ Icc 1 (n (l * (j + 1) + 1)) ∧ x % n (l * j) = i} at e'
   have dv := dv1 hQ j
   -- marks and holes
-  obtain ⟨hm, hm1⟩ : ∃ hm : Fin N → Fin k, ∀ m, (e (hm m)).1 = (e' m).1 % n (l * (j + 1)) :=
-    ⟨fun m => e.symm ⟨(e' m).1 % n (l * (j + 1)), Nat.mod_lt _ (hQ.pos _),
-        by rw [Nat.mod_mod_of_dvd _ dv]; exact (e' m).2.2⟩, fun m => by simp only
+  obtain ⟨hm, hm1⟩ : ∃ hm : Fin N → Fin k, ∀ m, (e (hm m)).val = (e' m).val % n (l * (j + 1)) :=
+    ⟨fun m => e.symm ⟨(e' m).val % n (l * (j + 1)), Nat.mod_lt _ (hQ.pos _),
+        by rw [Nat.mod_mod_of_dvd _ dv]; exact (e' m).property.2⟩, fun m => by simp only
         [Equiv.apply_symm_apply]⟩
   have mkm : ∀ x, mk (n (l * (j + 1))) (e x) ∈ Icc 1 (n (l * (j + 1) + 1)) ∧ mk (n (l * (j + 1)))
       (e x) % n (l * j) = i := fun x =>
-    ⟨mk_mem hQ (e x).2.1, by rw [← Nat.mod_mod_of_dvd _ dv, (mk_facts (e x).2.1).2]; exact (e
-        x).2.2⟩
-  obtain ⟨bs, bs1⟩ : ∃ bs : Fin k → Fin N, ∀ x, (e' (bs x)).1 = mk (n (l * (j + 1))) (e x) :=
+    ⟨mk_mem hQ (e x).property.1, by rw [← Nat.mod_mod_of_dvd _ dv,
+                                      (mk_facts (e x).property.1).2]; exact (e
+        x).property.2⟩
+  obtain ⟨bs, bs1⟩ : ∃ bs : Fin k → Fin N, ∀ x, (e' (bs x)).val = mk (n (l * (j + 1))) (e x) :=
       ⟨fun x => e'.symm ⟨mk (n (l * (j + 1))) (e x), mkm x⟩, fun x => by simp only
       [Equiv.apply_symm_apply]⟩
   have hb : ∀ x, hm (bs x) = x := fun x => e.injective (Subtype.ext (by rw [hm1, bs1,
-      (mk_facts (e x).2.1).2]))
+      (mk_facts (e x).property.1).2]))
   have P := pce_mid S hr hΛ hi e e' hm1 L0.ne'
   have P' := pce_mid S' hr hΛ hi e e' hm1 L0.ne'
   -- the coverings
@@ -341,20 +342,21 @@ theorem mid_map (l b : ℕ) (r Λ R C : ℝ) (hr : 1 < r) (hΛ : r ≤ Λ) : ∃
       obtain ⟨y, hy⟩ := En.ex h hX u1 (u2.mono_right hXO) sB (sp.trans u3.symm)
       obtain ⟨y', hy'⟩ := En.ex h' hX' u1' (u2'.mono_right hXO') sB' (by rw [sp', Fo, u3'])
       obtain ⟨v, v', v1, v2, v3⟩ := am _ m1 m2 _ _ _ _ hy hy'
-      have tl := S.tail (j + 1) _ (e x).2.1
-      have tl' := S'.tail (j + 1) _ (e x).2.1
+      have tl := S.tail (j + 1) _ (e x).property.1
+      have tl' := S'.tail (j + 1) _ (e x).property.1
       refine ⟨_, _, v, y, v', y', hy, v1, by rw [Ts]; exact hy', v2, v3.1 Ts, ?_⟩
       have w1 : Lnd (range a')ᶜ (F ∘ cat (S.ω (j + 1) (mk (n (l * (j + 1))) (e x)))
           (rad (S.χ (j + 1) (e x)))) (F ∘ S.E (j + 1) (mk (n (l * (j + 1))) (e x))) :=
-        Lnd.map tl F.continuous fun z hz ⟨x', hx'⟩ => hz ⟨(e x').1, (e x').2.1, F.injective ((Fa
+        Lnd.map tl F.continuous fun z hz ⟨x', hx'⟩ => hz ⟨(e x').val, (e x').property.1,
+            F.injective ((Fa
             x').trans hx')⟩
       exact (Lnd.trans w1 (Lnd.mono (hF.2.2.2 (j + 1) le_rfl _ m1).1 hXP')).trans (Lnd.mono
-          (Lnd.symm tl') (compl_subset_compl.2 (by rintro _ ⟨x', rfl⟩; exact ⟨_, (e x').2.1,
+          (Lnd.symm tl') (compl_subset_compl.2 (by rintro _ ⟨x', rfl⟩; exact ⟨_, (e x').property.1,
           rfl⟩))))
     (fun m => by
-      obtain ⟨m1, m2⟩ := (e' m).2
+      obtain ⟨m1, m2⟩ := (e' m).property
       obtain ⟨n1, n2⟩ := mkm (hm m)
-      have rr := (mk_facts (e (hm m)).2.1).2
+      have rr := (mk_facts (e (hm m)).property.1).2
       rw [hm1] at n1 n2 rr
       rw [bs1, hm1]
       obtain ⟨u1, u2, u3, u4⟩ := pa _ m1 m2

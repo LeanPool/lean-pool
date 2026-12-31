@@ -74,7 +74,7 @@ theorem isLUB_sSup (hidem : ∀ x, e (e x) = e x) (hmono : Monotone e) :
   · intro k hk
     rw [Subtype.coe_le_coe.symm, Subtype.coe_mk]
     change (k : L) ≤ e (sSup (Subtype.val '' S))
-    calc (k : L) = e k := k.2.symm
+    calc (k : L) = e k := k.property.symm
       _ ≤ e (sSup (Subtype.val '' S)) :=
           hmono (le_sSup (Set.mem_image_of_mem _ hk))
   · intro w hw
@@ -84,7 +84,7 @@ theorem isLUB_sSup (hidem : ∀ x, e (e x) = e x) (hmono : Monotone e) :
           refine hmono (sSup_le ?_)
           rintro _ ⟨k, hk, rfl⟩
           exact hw hk
-      _ = (w : L) := w.2
+      _ = (w : L) := w.property
 
 /-- **Fixed points of a monotone idempotent form a complete lattice.** The
 supremum is the ambient
@@ -121,7 +121,7 @@ theorem idemFix_incl_preservesDirectedSup (hidem : ∀ x, e (e x) = e x)
   rw [hsc hne' hdir']
   congr 1
   rw [← Set.image_comp]
-  exact Set.image_congr (fun s _ => s.2)
+  exact Set.image_congr (fun s _ => s.property)
 
 theorem idemFix_retr_preservesDirectedSup (hidem : ∀ x, e (e x) = e x)
     (hsc : PreservesDirectedSup e) :
@@ -158,7 +158,7 @@ noncomputable def idemFixRetraction (hidem : ∀ x, e (e x) = e x) (hsc : Preser
       continuous_of_preservesDirectedSup (idemFix_incl_preservesDirectedSup hidem hsc)⟩
     retr := ⟨fun x => ⟨e x, hidem x⟩,
       continuous_of_preservesDirectedSup (idemFix_retr_preservesDirectedSup hidem hsc)⟩
-    retr_incl := fun k => Subtype.ext k.2 }
+    retr_incl := fun k => Subtype.ext k.property }
 
 /-- **Fixed points of a Scott-continuous idempotent form a continuous lattice.**
 Combine the
@@ -243,11 +243,11 @@ theorem theorem_2_12_backward {D : Type u} [TopologicalSpace D] [T0Space D]
     fun d => congrArg R.section' (R.retraction_section d)
   exact ⟨{
     toFun := fun d => ⟨R.section' d, hfix d⟩
-    invFun := fun k => R.retraction k.1
+    invFun := fun k => R.retraction k.val
     left_inv := fun d => R.retraction_section d
-    right_inv := fun k => Subtype.ext k.2
+    right_inv := fun k => Subtype.ext k.property
     continuous_toFun := by exact R.section'.continuous.subtype_mk hfix
-    continuous_invFun := by exact R.retraction.continuous.comp continuous_subtype_val }⟩
+    continuous_invFun := by exact R.retraction.continuous.comp continuous_subtypeVal }⟩
 
 /-- **Scott 1972, Theorem 2.12.** A `T₀`-space is injective iff it is
 (homeomorphic to) a
@@ -326,7 +326,6 @@ theorem lemma_3_9 (hD : IsContinuousLattice D) (hD' : IsContinuousLattice D')
     intro z
     refine scottExtend_maximal_le hD' e hif ?_ z
     intro x
-    change (P.incl : D → D') (scottExtend e f (e x)) ≤ g x
     rw [scottExtend_eq_of_continuous hD e he f hf x, hfg x]
     exact P.incl_retr_le (g x)
   refine le_antisymm ?_ (hA y)

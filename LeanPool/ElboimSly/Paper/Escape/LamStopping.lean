@@ -143,14 +143,14 @@ theorem tgt_lt_eq (ν : Measure (CycS I d β)) (P : CycPlan I d β) (s : ℝ≥0
   rw [← lam_succ]
   exact (lam_mono (Nat.succ_le_of_lt hik)).trans hl
 
-theorem cycPath_cut_len (p : CycPath d) (ℓ : ℝ≥0∞) : (p.cut ℓ).1.len = ℓ :=
+theorem cycPath_cut_len (p : CycPath d) (ℓ : ℝ≥0∞) : (p.cut ℓ).val.len = ℓ :=
   CPath.cut_len _ _
 
 omit [Countable I] [MeasurableSingletonClass I] [Fact (0 < β)] in
 theorem len_E_eq (ν : Measure (CycS I d β)) (P : CycPlan I d β) (k : ℕ) :
     (P.E (rule P ν) k).len = P.stopLen k (P.ideal (rule P ν) k) (pth P ν k) := by
   rw [E_eq, stopLen_eq_sInf]
-  change ((pth P ν k).1.cut _).len = _
+  change ((pth P ν k).val.cut _).len = _
   rw [CPath.cut_len]
 
 omit [Countable I] [MeasurableSingletonClass I] [Fact (0 < β)] in
@@ -172,7 +172,7 @@ theorem PlanFin.lastDone_iff {P : CycPlan I d β} (h : PlanFin P) {ν : Measure 
     have hpre : (fun i : Fin k => (CycRec.trunc s (P.envFinal ν)).coord P.junk i) =
         P.ideal (rule P ν) k := by
       funext i
-      rw [hcoord i i.2.le, tgt_lt_eq ν P s i.2 hl, CycPlan.ideal_apply]
+      rw [hcoord i i.isLt.le, tgt_lt_eq ν P s i.isLt hl, CycPlan.ideal_apply]
     have hnum : (k : ℕ∞) < (CycRec.trunc s (P.envFinal ν)).num :=
       lt_num_of_nth (hnth k le_rfl)
     unfold LastDone
@@ -192,7 +192,7 @@ theorem PlanFin.lastDone_iff {P : CycPlan I d β} (h : PlanFin P) {ν : Measure 
       rw [this, hEe]
       refine iff_of_true ?_ hc
       change P.stopLen k (P.ideal (rule P ν) k) ((pth P ν k).cut (r : ℝ≥0∞)) ≤
-        ((pth P ν k).cut (r : ℝ≥0∞)).1.len
+        ((pth P ν k).cut (r : ℝ≥0∞)).val.len
       rw [cycPath_cut_len]
       exact (stopLen_cut_le_iff P k _ _ r).2 (by rw [← hℓ, hr])
     · have hlt : (s : ℝ≥0∞) < lam P ν k + ℓ := not_le.1 hc
@@ -215,11 +215,11 @@ theorem PlanFin.lastDone_iff {P : CycPlan I d β} (h : PlanFin P) {ν : Measure 
         rw [hEe]
         change (_, (((pth P ν k).cut (r : ℝ≥0∞))).cut (m : ℝ≥0∞)) = _
         congr 1
-        exact Subtype.ext (CPath.cut_cut (pth P ν k).1 (a := (r : ℝ≥0∞)) (b := (m : ℝ≥0∞))
+        exact Subtype.ext (CPath.cut_cut (pth P ν k).val (a := (r : ℝ≥0∞)) (b := (m : ℝ≥0∞))
           (by exact_mod_cast hmr))
       rw [hcut]
       change ¬ (P.stopLen k (P.ideal (rule P ν) k) ((pth P ν k).cut (m : ℝ≥0∞)) ≤
-        ((pth P ν k).cut (m : ℝ≥0∞)).1.len)
+        ((pth P ν k).cut (m : ℝ≥0∞)).val.len)
       rw [cycPath_cut_len]
       intro hh
       have := (stopLen_cut_le_iff P k _ _ m).1 hh

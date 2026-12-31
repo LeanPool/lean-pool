@@ -227,13 +227,10 @@ theorem op6_decrease {g : Nat} {L b thn els : Verb} {x : Noun} {rn2 rc : Action}
     (ht23 : isTerminal (Verb.node .null (Verb.leaf 2) (Verb.leaf 3)) = true)
     (hvv : evalPaper (g + 1) L.noun
         (Noun.cell (Noun.atom 6) (Verb.node rn2 b (Verb.node rc thn els)).noun) = some x) :
-    vcost (g + 1 + 1)
-        (Verb.node .star L
-          (Verb.node .star (Verb.node rc thn els)
+    vcost (g + 1 + 1) (Verb.node .star L (Verb.node .star (Verb.node rc thn els)
             (Verb.node .null (Verb.leaf 0)
               (Verb.node .star (Verb.node .null (Verb.leaf 2) (Verb.leaf 3))
-                (Verb.node .null (Verb.leaf 0)
-                  (Verb.node .star L
+                (Verb.node .null (Verb.leaf 0) (Verb.node .star L
                     (Verb.node .null (Verb.leaf 4) (Verb.node .null (Verb.leaf 4) b))))))))
       < pcost (g + 1 + 1) L.noun
           (Verb.node .null (Verb.leaf 6) (Verb.node rn2 b (Verb.node rc thn els))).noun := by
@@ -255,21 +252,17 @@ theorem op6_decrease {g : Nat} {L b thn els : Verb} {x : Noun} {rn2 rc : Action}
       pcost_align hsb (Nat.le_refl g) (by omega)
     -- `[4 [4 b]]` cost is `4 + pcost g L b` (definitional, op4∘op4)
     have hSFinner : pcost (g + 1 + 1) L.noun (Noun.cell (Noun.atom 4) (Noun.cell (Noun.atom 4)
-      b.noun))
-        = 4 + pcost g L.noun b.noun := by simp only [pcost]; omega
+      b.noun)) = 4 + pcost g L.noun b.noun := by simp only [pcost]; omega
     -- The generic argument: whatever branch, the reduct cost < RHS.
     -- key: SF(c,b0) ≤ 2, SF([2,3],d0) ≤ 2, SF(L,a0) is 0 or the branch pcost.
     -- We prove it by decomposing `vcost` and bounding.
     have hbound : ∀ (branchNoun : Verb),
         (sbv = Noun.atom 0 ∧ branchNoun = thn ∨ sbv = Noun.atom 1 ∧ branchNoun = els) →
         evalPaper g L.noun branchNoun.noun = some x →
-        vcost (g + 1 + 1)
-          (Verb.node .star L
-            (Verb.node .star (Verb.node rc thn els)
+        vcost (g + 1 + 1) (Verb.node .star L (Verb.node .star (Verb.node rc thn els)
               (Verb.node .null (Verb.leaf 0)
                 (Verb.node .star (Verb.node .null (Verb.leaf 2) (Verb.leaf 3))
-                  (Verb.node .null (Verb.leaf 0)
-                    (Verb.node .star L
+                  (Verb.node .null (Verb.leaf 0) (Verb.node .star L
                       (Verb.node .null (Verb.leaf 4) (Verb.node .null (Verb.leaf 4) b))))))))
         < pcost (g + 1 + 1) L.noun
             (Verb.node .null (Verb.leaf 6) (Verb.node rn2 b (Verb.node rc thn els))).noun := by

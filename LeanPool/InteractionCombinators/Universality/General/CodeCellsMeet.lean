@@ -98,10 +98,10 @@ theorem treePNet_inst_codeRen
     (xs : Fin n → ℕ)
     (K : ℕ) :
     (treePNet n t hp hw).inst (fun i => var (xs i))
-        (fun w => K + ((wireNum n t).symm w).1) =
+        (fun w => K + ((wireNum n t).symm w).val) =
       t.bind fun x => var (codeRen xs K x) := by
   change (t.bind (treeLeaf n t)).bind (Sum.elim (fun i : Fin n => var (xs i))
-    fun w : Fin (wireSet n t).card => var (K + ((wireNum n t).symm w).1)) = _
+    fun w : Fin (wireSet n t).card => var (K + ((wireNum n t).symm w).val)) = _
   rw [Term.bind_bind]
   refine Term.bind_congr fun x hx => ?_
   unfold treeLeaf
@@ -131,7 +131,7 @@ def codeWiresE
     (α : S.Sym)
     (K : ℕ) :
     Fin (codeNetE e side α).internal → ℕ :=
-  fun w => K + ((wireNum (S.arity α) (codeTreeE e side α)).symm w).1
+  fun w => K + ((wireNum (S.arity α) (codeTreeE e side α)).symm w).val
 
 /-- **The instance of `[α]` of Fig. 10 with its wires shifted** (page 89): with the names `xs` on
 its ports and its internal wires named by `codeWiresE`, `[α]` is its tree renamed by `codeRen`. -/
@@ -151,8 +151,8 @@ theorem codeWiresE_injective
     (K : ℕ) :
     Function.Injective (codeWiresE e side α K) := by
   intro a b h
-  have h' : ((wireNum (S.arity α) (codeTreeE e side α)).symm a).1 =
-      ((wireNum (S.arity α) (codeTreeE e side α)).symm b).1 := by
+  have h' : ((wireNum (S.arity α) (codeTreeE e side α)).symm a).val =
+      ((wireNum (S.arity α) (codeTreeE e side α)).symm b).val := by
     simpa [codeWiresE] using h
   exact (wireNum (S.arity α) (codeTreeE e side α)).symm.injective (Subtype.ext h')
 
@@ -172,7 +172,7 @@ theorem codeWiresE_lt
     (K : ℕ)
     (w : Fin (codeNetE e side α).internal) :
     codeWiresE e side α K w < K + ((codeTreeE e side α).vars.sup + 1) := by
-  have hm := Finset.mem_filter.1 ((wireNum (S.arity α) (codeTreeE e side α)).symm w).2
+  have hm := Finset.mem_filter.1 ((wireNum (S.arity α) (codeTreeE e side α)).symm w).property
   have := Multiset.le_sup (Multiset.mem_toFinset.1 hm.1)
   simp only [codeWiresE]
   omega

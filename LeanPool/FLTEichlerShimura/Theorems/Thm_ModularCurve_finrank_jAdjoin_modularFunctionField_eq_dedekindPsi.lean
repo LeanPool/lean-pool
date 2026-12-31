@@ -90,6 +90,7 @@ theorem finrank_jAdjoin : Module.finrank 𝕃 𝔽 = ModularCurve.dedekindPsi N 
     · intro hx
       have hx' : x ∈ (ModularCurve.modularFunctionField N).toSubfield := hx
       rw [ModularCurve.modularFunctionField, IntermediateField.adjoin_toSubfield] at hx'
+      rw [← IntermediateField.mem_toSubfield]
       refine (Subfield.closure_le.mpr ?_) hx'
       rintro y (⟨r, rfl⟩ | hy)
       · rw [eq_ratCast]
@@ -104,19 +105,20 @@ theorem finrank_jAdjoin : Module.finrank 𝕃 𝔽 = ModularCurve.dedekindPsi N 
         ℚ))).toSubfield :=
         hx
       rw [IntermediateField.adjoin_toSubfield] at hx'
+      rw [← IntermediateField.mem_toSubfield]
       refine (Subfield.closure_le.mpr ?_) hx'
       rintro y (⟨z, rfl⟩ | rfl)
-      · exact ModularCurve.adjoin_jq_le N z.2
+      · exact ModularCurve.adjoin_jq_le N z.property
       · exact ModularCurve.jqN_mem N
   let e : (IntermediateField.adjoin 𝕃 ({ModularCurve.jqN N} : Set (LaurentSeries ℚ))) ≃+* 𝔽 :=
-    { toFun := fun x => ⟨(x : LaurentSeries ℚ), (hmem _).mpr x.2⟩
-      invFun := fun y => ⟨(y : LaurentSeries ℚ), (hmem _).mp y.2⟩
+    { toFun := fun x => ⟨(x : LaurentSeries ℚ), (hmem _).mpr x.property⟩
+      invFun := fun y => ⟨(y : LaurentSeries ℚ), (hmem _).mp y.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
   let eₐ : (IntermediateField.adjoin 𝕃 ({ModularCurve.jqN N} : Set (LaurentSeries ℚ))) ≃ₐ[𝕃] 𝔽 :=
-    AlgEquiv.ofRingEquiv (f := e) fun _ => Subtype.ext rfl
+    AlgEquiv.ofCommutes (e := e) fun _ => Subtype.ext rfl
   rw [← eₐ.toLinearEquiv.finrank_eq]
   exact ModularCurve.finrank_adjoin_jqN_eq_dedekindPsi N
 

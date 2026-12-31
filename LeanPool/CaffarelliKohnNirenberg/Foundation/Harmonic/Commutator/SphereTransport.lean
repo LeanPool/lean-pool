@@ -115,7 +115,7 @@ theorem integrable_vecEuclideanNorm_radial_iff {f : ℝ → ℝ} :
 /-- The map that represents points of the transported unit sphere as native three-vectors. -/
 @[expose]
 def sphereToVec (w : Metric.sphere (0 : E) 1) : CKN.Vec 3 :=
-  (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w.1
+  (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w.val
 
 /-- The unit-sphere measure transported back to the native three-dimensional carrier. -/
 @[expose]
@@ -129,7 +129,7 @@ theorem integral_vec_gaussian_homogeneous
     (hhom : ∀ r : ℝ, 0 < r → ∀ z, F (r • z) = r ^ (4 : ℕ) * F z) :
     (∫ z : CKN.Vec 3, F z * Real.exp (-(CKN.vecNormSq z))) =
       (∫ z : CKN.Vec 3, F z ∂vecEuclideanSphereMeasure) *
-        ∫ r : Set.Ioi (0 : ℝ), r.1 ^ (4 : ℕ) * Real.exp (-r.1 ^ 2)
+        ∫ r : Set.Ioi (0 : ℝ), r.val ^ (4 : ℕ) * Real.exp (-r.val ^ 2)
           ∂(Measure.volumeIoiPow 2) := by
   have hmeasure :
       MeasurePreserving (WithLp.toLp 2 : CKN.Vec 3 → E) volume volume :=
@@ -153,9 +153,9 @@ theorem integral_vec_gaussian_homogeneous
             ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w))))
       simpa [MeasurableEquiv.toLp_symm_apply] using hcomp
     _ = ∫ w : ({0}ᶜ : Set E),
-          F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w.1) *
+          F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w.val) *
             Real.exp (-(CKN.vecNormSq
-              ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w.1)))
+              ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w.val)))
           ∂(Measure.comap Subtype.val (volume : Measure E)) := by
       rw [integral_subtype_comap (measurableSet_singleton _).compl
         (fun w : E => F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w) *
@@ -164,39 +164,39 @@ theorem integral_vec_gaussian_homogeneous
         restrict_compl_singleton]
     _ = ∫ q : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ),
           F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm
-            ((homeomorphUnitSphereProd E).symm q).1) *
+            ((homeomorphUnitSphereProd E).symm q).val) *
             Real.exp (-(CKN.vecNormSq
               ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm
-                ((homeomorphUnitSphereProd E).symm q).1)))
+                ((homeomorphUnitSphereProd E).symm q).val)))
           ∂((Measure.toSphere (volume : Measure E)).prod
             (Measure.volumeIoiPow 2)) := by
       simpa using hpolar.integral_comp
         (Homeomorph.measurableEmbedding _) (fun q =>
           F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm
-            ((homeomorphUnitSphereProd E).symm q).1) *
+            ((homeomorphUnitSphereProd E).symm q).val) *
             Real.exp (-(CKN.vecNormSq
               ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm
-                ((homeomorphUnitSphereProd E).symm q).1)))
+                ((homeomorphUnitSphereProd E).symm q).val)))
         )
     _ = ∫ q : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ),
-          F (q.2.1 • (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) *
-            Real.exp (-(q.2.1 ^ 2))
+          F (q.2.val • (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) *
+            Real.exp (-(q.2.val ^ 2))
           ∂((Measure.toSphere (volume : Measure E)).prod
             (Measure.volumeIoiPow 2)) := by
       congr 1
       funext q
       rw [homeomorphUnitSphereProd_symm_apply_coe]
-      change F (q.2.1 • (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) *
+      change F (q.2.val • (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) *
         Real.exp (-(CKN.vecNormSq
           ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm
-            (q.2.1 • q.1)))) = _
+            (q.2.val • q.1)))) = _
       rw [show (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm
-          (q.2.1 • q.1) = q.2.1 •
+          (q.2.val • q.1) = q.2.val •
             (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1 by rfl]
-      rw [show CKN.vecNormSq (q.2.1 •
-          (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) = q.2.1 ^ 2 by
+      rw [show CKN.vecNormSq (q.2.val •
+          (MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) = q.2.val ^ 2 by
         rw [← CKN.vecEuclideanNorm_sq, CKN.vecEuclideanNorm_smul]
-        rw [abs_of_pos q.2.2]
+        rw [abs_of_pos q.2.property]
         have hsphere : CKN.vecEuclideanNorm
             ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) = 1 := by
           rw [vecEuclideanNorm_eq_l2]
@@ -205,18 +205,18 @@ theorem integral_vec_gaussian_homogeneous
         ring]
     _ = ∫ q : Metric.sphere (0 : E) 1 × Set.Ioi (0 : ℝ),
           F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1) *
-            (q.2.1 ^ (4 : ℕ) * Real.exp (-q.2.1 ^ 2))
+            (q.2.val ^ (4 : ℕ) * Real.exp (-q.2.val ^ 2))
           ∂((Measure.toSphere (volume : Measure E)).prod
             (Measure.volumeIoiPow 2)) := by
       congr 1
       funext q
-      rw [hhom q.2.1 q.2.2
+      rw [hhom q.2.val q.2.property
         ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm q.1)]
       ring_nf
     _ = (∫ w : Metric.sphere (0 : E) 1,
           F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w)
             ∂(Measure.toSphere (volume : Measure E))) *
-          ∫ r : Set.Ioi (0 : ℝ), r.1 ^ (4 : ℕ) * Real.exp (-r.1 ^ 2)
+          ∫ r : Set.Ioi (0 : ℝ), r.val ^ (4 : ℕ) * Real.exp (-r.val ^ 2)
             ∂(Measure.volumeIoiPow 2) := by
       simpa using (integral_prod_mul
         (μ := Measure.toSphere (volume : Measure E))
@@ -224,9 +224,9 @@ theorem integral_vec_gaussian_homogeneous
         (fun w : Metric.sphere (0 : E) 1 =>
           F ((MeasurableEquiv.toLp 2 (CKN.Vec 3)).symm w))
         (fun r : Set.Ioi (0 : ℝ) =>
-          r.1 ^ (4 : ℕ) * Real.exp (-r.1 ^ 2)))
+          r.val ^ (4 : ℕ) * Real.exp (-r.val ^ 2)))
     _ = (∫ z : CKN.Vec 3, F z ∂vecEuclideanSphereMeasure) *
-          ∫ r : Set.Ioi (0 : ℝ), r.1 ^ (4 : ℕ) * Real.exp (-r.1 ^ 2)
+          ∫ r : Set.Ioi (0 : ℝ), r.val ^ (4 : ℕ) * Real.exp (-r.val ^ 2)
             ∂(Measure.volumeIoiPow 2) := by
       have hFmap' := integral_map hmap hFmap
       rw [show (∫ w : Metric.sphere (0 : E) 1,

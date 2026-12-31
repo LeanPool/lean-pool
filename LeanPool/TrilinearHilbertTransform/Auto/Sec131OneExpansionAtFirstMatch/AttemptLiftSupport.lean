@@ -201,7 +201,7 @@ theorem log_modeStar_le_aux (D dB : ℕ) {H δc N k E : ℝ} (hk : 0 ≤ k) (hE 
     calc (4 * max 1 (4 * B / δc) + 1) ^ (4 * dB) ≤ Real.exp (LB + E + 4) ^ (4 * dB) :=
           pow_le_pow_left₀ (by linarith) hbase _
       _ = Real.exp (4 * dB * (LB + E + 4)) := by
-          rw [← Real.exp_nat_mul]; push_cast; ring_nf
+          rw [← Real.exp_natCast_mul]; push_cast; ring_nf
   -- the comparison with `T0`
   have hdL : 0 ≤ (dB : ℝ) * LB := mul_nonneg hdB0 hLB0
   have hdE : 0 ≤ (dB : ℝ) * E := mul_nonneg hdB0 (by linarith)
@@ -270,7 +270,7 @@ theorem log_modeStar_le_aux (D dB : ℕ) {H δc N k E : ℝ} (hk : 0 ≤ k) (hE 
     have hl : 0 ≤ Real.log fp.Hed := Real.log_nonneg (by linarith)
     have : t5 = Real.exp ((dB * dB : ℕ) * Real.log fp.Hed) := by
       simp only [t5]
-      rw [Real.exp_nat_mul, Real.exp_log (by linarith)]
+      rw [Real.exp_natCast_mul, Real.exp_log (by linarith)]
     rw [this]
     refine Real.exp_le_exp.mpr ?_
     push_cast
@@ -854,7 +854,7 @@ theorem gaugeMultDerivativeBase_bounds {dB : ℕ} {Hed δ E : ℝ} (hE : 1 ≤ E
         linarith only [hdB]
       calc (8 * (((dB + dB + 1 : ℕ) : ℝ) + 1)) ^ 32 ≤ Real.exp (16 * E + 16) ^ 32 :=
             pow_le_pow_left₀ (by positivity) (hx.trans (le_exp_self _)) 32
-        _ = Real.exp (512 * E + 512) := by rw [← Real.exp_nat_mul]; ring_nf
+        _ = Real.exp (512 * E + 512) := by rw [← Real.exp_natCast_mul]; ring_nf
     have! h2 : 2 / (δ / 2) ≤ Real.exp (E + 2) := by
       rw [show 2 / (δ / 2) = 4 * δ⁻¹ by field_simp; ring, Real.exp_add]
       have := mul_le_mul_of_nonneg_left hδE (by norm_num : (0 : ℝ) ≤ 4)
@@ -921,7 +921,7 @@ theorem gaugeSqDerivativeBase_bounds {dB : ℕ} {δ E : ℝ} (hdB : (dB : ℝ) �
     have! hx : (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ≤ 8 * E + 16 := by push_cast; linarith only [hdB]
     calc (8 * (((dB + 1 : ℕ) : ℝ) + 1)) ^ 32 ≤ Real.exp (8 * E + 16) ^ 32 :=
           pow_le_pow_left₀ (by positivity) (hx.trans (le_exp_self _)) 32
-      _ = Real.exp (256 * E + 512) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (256 * E + 512) := by rw [← Real.exp_natCast_mul]; ring_nf
   have! h2δ : 2 / δ ≤ Real.exp (E + 1) := by
     rw [div_eq_mul_inv, Real.exp_add]
     have := mul_le_mul he1 hδE (by positivity) (by positivity)

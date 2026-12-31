@@ -74,7 +74,7 @@ private theorem apply_comp_const_of_scattered [ScatteredSpace X]
         constructor <;> linarith [hs.1, hs.2]
       have hnhds : Ioo (t.val - ε / 2) (t.val + ε / 2) ∈ 𝓝 t.val :=
         Ioo_mem_nhds (by linarith) (by linarith)
-      filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds hnhds] with s hs
+      filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds hnhds] with s hs
       have hle : t.val - ε / 2 ≤ t.val + ε / 2 := by linarith
       have hg_sub : g '' Icc (t.val - ε / 2) (t.val + ε / 2) ⊆ W := image_subset_iff.mpr hIcc_sub
       have hs_eq := hW.2 (t.val - ε / 2) (t.val + ε / 2) hle hg_sub s.val ⟨hs.1.le, hs.2.le⟩
@@ -172,7 +172,7 @@ theorem isLocallyConstant_of_locallyConnectedSpace_scatteredSpace
       rw [IsLocallyConstant.iff_eventually_eq]
       intro z
       obtain ⟨V, hV, hzV, hVc⟩ := hKU z.property
-      filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
+      filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds
         (hV.mem_nhds hzV)] with w hw
       exact hVc w.val hw
     have : PreconnectedSpace K := Subtype.preconnectedSpace hK

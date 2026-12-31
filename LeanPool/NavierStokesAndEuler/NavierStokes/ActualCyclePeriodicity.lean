@@ -126,7 +126,7 @@ theorem assembled_velocity_translation {E : Type} (e : D → E) (N : ℕ) (frequ
   intro x hx
   simp only [ParticularWaveAssembly.assembledBlock, ErrorHarmonics.sumBlock,
     ParticularWaveAssembly.modeBlock]
-  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [AddMonoidAlgebra.coeff_sum, sum_apply]
   simp only [Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro j hj
@@ -146,7 +146,7 @@ theorem assembled_pressure_translation {E : Type} (e : D → E) (N : ℕ) (frequ
   intro x hx
   simp only [ParticularWaveAssembly.assembledBlock, ErrorHarmonics.sumBlock,
     ParticularWaveAssembly.modeBlock]
-  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [AddMonoidAlgebra.coeff_sum, sum_apply]
   simp only [Finset.sum_apply]
   apply Finset.sum_congr rfl
   intro j hj

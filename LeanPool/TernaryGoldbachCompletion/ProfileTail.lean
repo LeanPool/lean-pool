@@ -29,7 +29,7 @@ theorem product_limit {N δ : ℝ} {q : ℕ} (hn : 2 * 10 ^ 19 ≤ N) (hl : 44 �
   have hL : 44 ≤ L := hl
   have hN : 0 < N := by linarith
   have hh := Real.exp_le_exp.mpr hu
-  rw [Real.exp_log hN, show (56 : ℝ) = (56 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul] at hh
+  rw [Real.exp_log hN, show (56 : ℝ) = (56 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul] at hh
   have hhigh : N ≤ 21 * 10 ^ 23 := hh.trans ((pow_le_pow_left₀ (Real.exp_pos _).le
     Real.exp_one_lt_d9.le 56).trans (by norm_num))
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
@@ -59,7 +59,7 @@ theorem tail_profile {N δ : ℝ} {d q : ℕ} [NeZero d] (hdq : d ≤ q)
     gammaBudget d (twistRate δ) (tailTiling (twistRate δ)) ≤ 409 * Real.sqrt |δ| := by
   have hp := product_limit hn hl hu hq ho hd
   have he : (2.7 : ℝ) ^ 36 ≤ Real.exp 36 := by
-    rw [show (36 : ℝ) = (36 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul]
+    rw [show (36 : ℝ) = (36 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
     apply pow_le_pow_left₀ (by norm_num); linarith only [Real.exp_one_gt_d9]
   have lb : Real.log (3000000000000000 : ℝ) ≤ 36 := (Real.log_le_iff_le_exp (by norm_num)).mpr
     ((show (3000000000000000 : ℝ) ≤ 2.7 ^ 36 by norm_num).trans he)

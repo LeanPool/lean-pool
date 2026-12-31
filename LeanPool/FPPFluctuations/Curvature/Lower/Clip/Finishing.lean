@@ -39,7 +39,7 @@ theorem pin_clip_gain_of_contactBound
       let m := planarMovement movementParameter n
       ∀ (l : ℝ) (a₀ : ℤ) (p b₀ H : ℝ),
         (n : ℝ) ^ c₀ ≤ l → l ≤ C₀ * n → |(a₀ : ℝ)| ≤ C₀ * n →
-        |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+        |p| ≤ μ.val (pt2 0 1) - 2 * κ →
         (∀ y : ℝ, |y - a₀| ≤ 3 * l →
           |deriv (slopeCost μ) (y / n) - p| ≤ (Real.log n ^ 40)⁻¹) →
         H₀ ≤ H → H ≤ ε * l →

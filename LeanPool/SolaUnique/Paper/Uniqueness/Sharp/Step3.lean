@@ -76,7 +76,7 @@ namespace PLaplace.Paper.lemSharp
 private theorem measurableEmbedding_carrierInclusion {n : ℕ} (P : Problem)
     (Ω : TopologicalSpace.Opens (Fin n → ℝ)) :
     MeasurableEmbedding (carrierInclusion P Ω) := by
-  have hc : Continuous (carrierInclusion P Ω) := continuous_subtype_val.subtype_mk _
+  have hc : Continuous (carrierInclusion P Ω) := continuous_subtypeVal.subtype_mk _
   refine ⟨fun x y h => Subtype.ext (congrArg (fun z : ↥(P.carrier Ω) => (z : Fin n → ℝ)) h),
       hc.measurable, fun U hU => ?_⟩
   have heq : carrierInclusion P Ω '' U =
@@ -88,8 +88,8 @@ private theorem measurableEmbedding_carrierInclusion {n : ℕ} (P : Problem)
     · rintro ⟨y, hy, he⟩
       exact ⟨y, hy, Subtype.ext he⟩
   rw [heq]
-  exact measurable_subtype_coe
-    ((MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet).measurableSet_image.2 hU)
+  exact measurable_subtypeVal
+    ((MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet).measurableSet_image.2 hU)
 
 private theorem integrable_signed_test {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] (s : SignedMeasure X) (φ : X →ᵇ ℝ) :
@@ -161,9 +161,9 @@ private theorem measure_at_height_action {n : ℕ} {P : Problem}
   intro m δ
   have hm : IsFiniteMeasure m := isFiniteMeasure_restrict.2 hΩb.measure_lt_top.ne
   let d := lemSlicing.domainVolume Ω
-  have hemb := MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
+  have hemb := MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
   have hpres : MeasurePreserving (Subtype.val : Ω → Fin n → ℝ) d m :=
-    ⟨measurable_subtype_coe, map_comap_subtype_coe Ω.isOpen.measurableSet volume⟩
+    ⟨measurable_subtypeVal, map_comap_subtypeVal Ω.isOpen.measurableSet volume⟩
   have hd : IsFiniteMeasure d := by
     have : IsFiniteMeasure (d.map (Subtype.val : Ω → Fin n → ℝ)) := hpres.map_eq.symm ▸ hm
     exact Measure.isFiniteMeasure_of_map hpres.measurable.aemeasurable
@@ -297,7 +297,9 @@ private theorem dual_tendsto_of_norm {E : Type*} [NormedAddCommGroup E] [NormedS
     Tendsto F atTop (𝓝 L) :=
   tendsto_iff_norm_sub_tendsto_zero.2 h
 
-private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+section SmoothAtHeight
+
+variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
     (hp : 2 < p) (hpn : p < (n : ℝ)) (ν Λ : ℝ) (hν : 0 < ν) (hνΛ : ν < Λ)
@@ -305,10 +307,6 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
     (hgrowth : SatisfiesGrowth Ω p hp hpn ν Λ hν hνΛ B)
     (μ : SignedMeasure ↥(P.carrier Ω)) (L : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
     (u : (Fin n → ℝ) → ℝ)
-    (hsol : match P, μ, L with
-      | .dirichlet, μ, L => ∃ g : TraceSpace Ω hΩb hΩL p,
-          IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ L g u
-      | .neumann, μ, L => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ L u)
     (Du : (Fin n → ℝ) → (Fin n → ℝ)) (hDu : MemSobolev Ω 1 le_rfl u Du)
     (ut : (Fin n → ℝ) → ℝ)
     (hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
@@ -338,11 +336,19 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
     (w : SobolevSpace Ω p)
     (hw : w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)))
     (Fw : ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
-    (hFw' : ∀ v : ↥(P.testSubmodule Ω p),
-      Integrable (fun x => dot (B x (WithLp.ofLp (w.grad x)))
-        (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧
-      Fw v = ∫ x in (Ω : Set (Fin n → ℝ)), dot (B x (WithLp.ofLp (w.grad x)))
-        (WithLp.ofLp ((v : SobolevSpace Ω p).grad x)))
+
+include P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth μ L u Du hDu ut hut μd μp μm hdec
+  hUt f Gℒ hrep Z S hInt hSlice k hk hkZ hkD hkU w hw Fw
+
+private theorem smooth_at_height
+    (hsol : match (generalizing := false) P, μ, L with
+      | .dirichlet, μ, L => ∃ g : TraceSpace Ω hΩb hΩL p,
+          IsAbsoluteRenormalizedDirichletSolution Ω hΩb hΩL p hp hpn B μ L g u
+      | .neumann, μ, L => IsAbsoluteRenormalizedNeumannSolution Ω hΩb hΩL p hp hpn B μ L u)
+    (hFw' : ∀ v : ↥(P.testSubmodule Ω p), Integrable (fun x => dot (B x (WithLp.ofLp (w.grad x)))
+      (WithLp.ofLp ((v : SobolevSpace Ω p).grad x))) (volume.restrict (Ω : Set (Fin n → ℝ))) ∧ Fw
+      v = ∫ x in (Ω : Set (Fin n → ℝ)), dot (B x (WithLp.ofLp (w.grad x))) (WithLp.ofLp ((v :
+      SobolevSpace Ω p).grad x)))
     (Lk : ℝ → ↥(P.testSubmodule Ω p) →L[ℝ] ℝ)
     (hcor : ∀ k (φ : ↥(P.testSubmodule Ω p)),
       let m := volume.restrict (Ω : Set (Fin n → ℝ))
@@ -529,6 +535,8 @@ private theorem smooth_at_height {n : ℕ} (P : Problem) (Ω : TopologicalSpace.
   refine ⟨η, hη, hIα, (hFw' η).1.congr hGrad, ?_, hEη⟩
   rw [← integral_congr_ae hGrad, ← (hFw' η).2]
   exact sub_eq_iff_eq_add.mp hEη
+
+end SmoothAtHeight
 
 private theorem corrected_loads {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))) (p : ℝ) [Fact (1 ≤ p)]
@@ -805,8 +813,8 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   intro k hk hkZ hkD hkU w hw
   obtain ⟨Fw, hFw'⟩ := truncated_flux_functional P Ω hΩb p hp hpn ν Λ hν hνΛ B hB hgrowth w
   have hmain := smooth_at_height P Ω hΩb hΩc hΩL p hp hpn ν Λ hν hνΛ B hB hgrowth
-    μ L u hsol Du hDu ut hut μd μp μm hdec hUt f Gℒ hrep Z S hInt hSlice
-    k hk hkZ hkD hkU w hw Fw hFw' Lk hcor
+    μ L u Du hDu ut hut μd μp μm hdec hUt f Gℒ hrep Z S hInt hSlice
+    k hk hkZ hkD hkU w hw Fw hsol hFw' Lk hcor
   exact energy_from_smooth P Ω hΩb hΩL p B (α k) Fw (Lk k) w hFw' hmain
 
 end PLaplace.Paper.lemSharp

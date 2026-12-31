@@ -94,7 +94,7 @@ theorem exists_invariant_time_cutoff [CompactSpace G] [LocallyCompactSpace X] [T
   -- The orbit minimum is attained and is continuous in the original base topology.
   let f (x : X) (g : G) : ℝ := ρ₀ (g • x)
   have hf : Continuous (Function.uncurry f) :=
-    continuous_subtype_val.comp (ρ₀.continuous.comp (continuous_snd.smul continuous_fst))
+    continuous_subtypeVal.comp (ρ₀.continuous.comp (continuous_snd.smul continuous_fst))
   let m (x : X) : ℝ := sInf (f x '' Set.univ)
   have hmin (x : X) : ∃ g : G, m x = f x g ∧ ∀ k : G, f x g ≤ f x k := by
     obtain ⟨g, _, hvalue, hleast⟩ := isCompact_univ.exists_sInf_image_eq_and_le
@@ -221,13 +221,13 @@ theorem equivariantSupportBundleTriple_isIsomorphic_of_homotopic
   let R : Set (TotalSpace Unit F.Fiber) := {z | z.proj ∉ K}
   let base (z : R) : (Kᶜ : Set X) := ⟨z.val.proj, z.property⟩
   have hbase : Continuous base :=
-    ((continuous_proj (E := F.Fiber)).comp continuous_subtype_val).subtype_mk _
+    ((continuous_proj (E := F.Fiber)).comp continuous_subtypeVal).subtype_mk _
   let restricted (z : R) : TotalSpace Unit (Restrict F.Fiber Kᶜ) :=
     ⟨base z, z.val.snd⟩
   have hrestricted : Continuous restricted := by
     rw [(inducing_pullbackTotalSpaceEmbedding Unit F.Fiber
       (Subtype.val : (Kᶜ : Set X) → X)).continuous_iff]
-    exact hbase.prodMk continuous_subtype_val
+    exact hbase.prodMk continuous_subtypeVal
   let cylinder (z : R) : TotalSpace Unit
       ((Prod.snd : I × (Kᶜ : Set X) → (Kᶜ : Set X)) *ᵖ (Restrict F.Fiber Kᶜ)) :=
     ⟨(ρ z.val.proj, base z), z.val.snd⟩
@@ -235,7 +235,7 @@ theorem equivariantSupportBundleTriple_isIsomorphic_of_homotopic
     rw [(inducing_pullbackTotalSpaceEmbedding Unit (Restrict F.Fiber Kᶜ)
       (Prod.snd : I × (Kᶜ : Set X) → (Kᶜ : Set X))).continuous_iff]
     exact ((ρ.continuous.comp ((continuous_proj (E := F.Fiber)).comp
-      continuous_subtype_val)).prodMk hbase).prodMk hrestricted
+      continuous_subtypeVal)).prodMk hbase).prodMk hrestricted
   have hout := (Pullback.continuous_lift Unit F.Fiber
     (Subtype.val : (Kᶜ : Set X) → X)).comp
       ((Pullback.continuous_lift Unit (Restrict F.Fiber Kᶜ)

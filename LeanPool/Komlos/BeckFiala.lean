@@ -69,7 +69,7 @@ theorem discrepancy_incidenceMatrix_le {t : ℕ} (hV : V(H).Finite)
   apply discrepancy_le_of_forall_sum_sq_le _ (Real.sqrt_nonneg _)
   intro x
   rw [Real.sq_sqrt (Nat.cast_nonneg _), sum_incidenceMatrix_sq]
-  exact_mod_cast hdeg x (hV.mem_toFinset.1 x.2)
+  exact_mod_cast hdeg x (hV.mem_toFinset.1 x.property)
 
 /-- The Beck–Fiala conjecture, colouring form: if every vertex of a hypergraph lies in at
 most `t` edges, then some colouring of the vertices gives every edge discrepancy at most
@@ -92,7 +92,7 @@ theorem exists_isColouring_forall_abs_finsum_le {t : ℕ} (hV : V(H).Finite)
       (by simp), sum_filter, ← sum_coe_sort]
     · congr 1
       congr with i
-      simp [incidenceMatrix_apply, χ, hV.mem_toFinset.1 i.2]
+      simp [incidenceMatrix_apply, χ, hV.mem_toFinset.1 i.property]
     · intro x hx
       simpa using ⟨subset_vertexSet_of_mem_edgeSet he hx.1, hx.1⟩
 

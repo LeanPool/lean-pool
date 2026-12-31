@@ -42,7 +42,7 @@ theorem infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin 0) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
+            (X.vertex s.val).carrier),
           #α < μ → h.JointDiagramAt SD occ := by
   obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
     (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
@@ -50,7 +50,7 @@ theorem infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
   have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
   exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
-    (fun i => absurd (huniv _) (occ i).1.2)
+    (fun i => absurd (huniv _) (occ i).1.property)
 
 end
 end AEC

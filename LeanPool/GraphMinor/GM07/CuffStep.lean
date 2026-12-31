@@ -169,8 +169,9 @@ theorem exists_pendant_walk [T1Space S] (hS : IsSurface S) [ConnectedSpace S] (h
               exact ⟨hxe, hxV⟩
             exact hed₀ e ((hedg e).mp he) (mem_image_of_mem j this)
       obtain ⟨f, hf0, hf1⟩ := id hL
-      let Q : Path c₀ a₁ := ⟨⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous⟩, hf0, hf1⟩
-      have hQL : ∀ t, Q t ∈ (walkDrawing G W).U := fun t => (f t).2
+      let Q : Path c₀ a₁ := ⟨⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous⟩, hf0,
+          hf1⟩
+      have hQL : ∀ t, Q t ∈ (walkDrawing G W).U := fun t => (f t).property
       refine ⟨a₁, a₂, c₀, c₀, W, Q, hne₂, hset₂, hc₀.2, fun t => ?_, hLint, fun X hX hs
         => not_isOArc_of_subset_line (IsLineWithEnds.isLine hL) hX hs, fun s hs
           => ⟨hsC s hs, rfl⟩, fun _ => hQL⟩
@@ -337,6 +338,29 @@ private theorem isolated_vertices_restore_boundary_agreement
       have : x ∈ H.V ∩ bd S := hVeq ▸ (⟨hx, hb⟩ : x ∈ G.V ∩ bd S)
       exact .inl this.1
 
+private theorem smallCuffReductionStep_hedge {S : Type u} [TopologicalSpace S] (G : Drawing S)
+    {T : Type u} [TopologicalSpace T] (j : S → T) [T2Space T] (hman : ∀ (x : T), IsManifoldPoint x)
+    (hcj : IsClosedEmbedding j) (Δ : Set T) (hΔ : IsClosedDisc Δ) (hn : G.IsNormal (j ⁻¹' discBd Δ))
+    :
+    let Z : Set S := j ⁻¹' discInt Δ
+    ∀ e ∈ G.E, (∃ y ∈ e, y ∉ Z) → Disjoint e Z := by
+  classical
+  intro Z
+  rintro e he ⟨y, hye, hyZ⟩
+  have hpc : IsPreconnected (j '' e) := he.2.2.1.isConnected.isPreconnected.image _
+    hcj.continuous.continuousOn
+  have hdb : Disjoint (j '' e) (discBd Δ) := by
+    rw [disjoint_left]
+    rintro _ ⟨z, hz, rfl⟩ hzb
+    have hzU := he.2.1 hz
+    exact hzU.2 (hn ⟨hzb, hzU.1⟩)
+  rcases inside_or_off hpc hΔ.isClosed (hdb.mono_right (frontier_disc_subset hman hΔ)) with h1 |
+    h1
+  · exact absurd (⟨interior_subset (h1 (mem_image_of_mem j hye)),
+      disjoint_left.mp hdb (mem_image_of_mem j hye)⟩ : j y ∈ discInt Δ) hyZ
+  · rw [disjoint_left]
+    exact fun z hz hzZ => h1 (mem_image_of_mem j hz) hzZ.1
+
 /-- Graph Minors VII, Section 6, inductive step in the proof of (6.1) (pages 237–238):
 When `g = {C ∈ cuffs S | (G.V ∩ C).ncard ≤ 1}.ncard = g₀ + 1`, choosing a cuff `C` with
 `|V(G) ∩ C| ≤ 1` and cutting along the surrounding `O`-arc `A` with `|V(G) ∩ A| = 2` yields a
@@ -427,21 +451,8 @@ theorem smallCuffReductionStep (S : Type u) [TopologicalSpace S] [T1Space S] (hS
   have hrZ : ∀ x, h x ∉ Z := fun x hx => by
     have : h x ∈ j ⁻¹' (discInt Δ)ᶜ := hrange ▸ mem_range_self x
     exact this hx
-  have hedge : ∀ e ∈ G.E, (∃ y ∈ e, y ∉ Z) → Disjoint e Z := by
-    rintro e he ⟨y, hye, hyZ⟩
-    have hpc : IsPreconnected (j '' e) := he.2.2.1.isConnected.isPreconnected.image _
-      hcj.continuous.continuousOn
-    have hdb : Disjoint (j '' e) (discBd Δ) := by
-      rw [disjoint_left]
-      rintro _ ⟨z, hz, rfl⟩ hzb
-      have hzU := he.2.1 hz
-      exact hzU.2 (hn ⟨hzb, hzU.1⟩)
-    rcases inside_or_off hpc hΔ.isClosed (hdb.mono_right (frontier_disc_subset hman hΔ)) with h1 |
-      h1
-    · exact absurd (⟨interior_subset (h1 (mem_image_of_mem j hye)),
-        disjoint_left.mp hdb (mem_image_of_mem j hye)⟩ : j y ∈ discInt Δ) hyZ
-    · rw [disjoint_left]
-      exact fun z hz hzZ => h1 (mem_image_of_mem j hz) hzZ.1
+  have hedge : ∀ e ∈ G.E, (∃ y ∈ e, y ∉ Z) → Disjoint e Z :=
+    smallCuffReductionStep_hedge G j hman hcj Δ hΔ hn
   obtain ⟨G₁, hG₁, hG₁U, hG₁V⟩ := exists_outside_drawing hZo hedge
   have hrU : G₁.U ⊆ range h := fun x hx => by
     rw [hrange]

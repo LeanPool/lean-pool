@@ -103,11 +103,11 @@ noncomputable def rosserPrimes (lower : Bool) (y z : ℝ) : Finset ℕ :=
 `p₁ ⋯ p_m p_m² < y` for every `m ≤ l` which is even (for `D⁻`) or odd (for `D⁺`). -/
 noncomputable def rosserSet (lower : Bool) (y z : ℝ) : Finset ℕ :=
   insert 1 ((rosserPrimes lower y z).attach.biUnion fun p ↦
-    (rosserSet (!lower) (y / p.1) p.1).image (p.1 * ·))
+    (rosserSet (!lower) (y / p.val) p.val).image (p.val * ·))
 termination_by ⌈z⌉₊
 decreasing_by
   rw [Nat.ceil_natCast]
-  exact lt_ceil_of_mem_primesLT (mem_filter.1 p.2).1
+  exact lt_ceil_of_mem_primesLT (mem_filter.1 p.property).1
 
 variable {lower : Bool} {y z : ℝ} {p d : ℕ}
 

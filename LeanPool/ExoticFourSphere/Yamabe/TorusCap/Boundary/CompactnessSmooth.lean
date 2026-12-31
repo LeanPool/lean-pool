@@ -58,7 +58,7 @@ private theorem smoothOn_zero_interval {P F : Type*} [TopologicalSpace P]
   let g (z : Param P × ℝ) := f (z.1, projIcc 0 a ha z.2)
   have hg : Continuous g :=
     hf.comp_continuous (continuous_fst.prodMk
-      ((continuous_subtype_val.comp continuous_projIcc).comp continuous_snd))
+      ((continuous_subtypeVal.comp continuous_projIcc).comp continuous_snd))
       (fun z => ⟨mem_univ _, (projIcc 0 a ha z.2).property⟩)
   have hs : Smooth 0 g := by
     intro z

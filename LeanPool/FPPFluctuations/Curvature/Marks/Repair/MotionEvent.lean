@@ -34,52 +34,60 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice SimpleGraph
 
-/-- On one event, every option with a given tolerance above its translated minimum has
-bounded heights and controlled transverse motion in the middle layer. -/
-theorem repair_motion_event_of_inputs
-    (h_whole_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_whole_holdsWOP` in `repair_motion_event_of_inputs`. -/
+private abbrev WholeHoldsWOPInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
     (_hζ' : ζ < 1 / 100),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
-      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π ≤
-                reducedCost μ q.1.2 (deriv (slopeCost μ) q.1.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
             (∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-                |lineOffset q.1.2 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2 ∧
-                |segmentReduced μ q.1.2 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2) ∧
-            (s₀ = (q.1.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
-              c * ((q.1.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.1.1 : ℤ) ^ 19) →
-              |lineOffset q.1.2 0 (x - cutSite ((q.1.1 ^ 19)) c (walkCutHeight ((q.1.1 ^ 19)) c π))|
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0
+                (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight ((q.val.1 ^ 19)) c π))|
               ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.1.1 ^ 19)) q.1.2) ∧
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
             (∀ x ∈ π.support,
-              |lineOffset q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19))) x| ≤
-                Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                  scaleW μ ((b - a) * (q.1.1 ^ 19)) q.1.2)})
-    (h_continuation_eq_iInf_layeredWalk : ∀ (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem)
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)}
+
+/-- The statement assumed as `h_continuation_eq_iInf_layeredWalk` in
+`repair_motion_event_of_inputs`. -/
+private abbrev ContinuationEqIInfLayeredWalkInput : Prop :=
+    ∀ (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem)
     (ω : Config 1) (c : ℕ) (_hc : c ≤ pr.m) (w : ℤ),
     continuation μ t L pr ω c w =
       ⨅ (y₁ : ℤ) (π : (latticeGraph 1).Walk (cutSite L c w) (cutSite L pr.m y₁))
         (_ : IsLayeredWalk L c pr.m π),
-        ((kernelCost μ t ω π : ℝ) : EReal) + ((-((pr.q - deriv (slopeCost μ) t) * y₁) : ℝ) : EReal))
-    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        ((kernelCost μ t ω π : ℝ) : EReal) + ((-((pr.q - deriv (slopeCost μ) t) * y₁) : ℝ) : EReal)
+
+/-- The statement assumed as `h_respTilt_slope_scales_of_useful` in
+`repair_motion_event_of_inputs`. -/
+private abbrev RespTiltSlopeScalesOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
@@ -90,23 +98,34 @@ theorem repair_motion_event_of_inputs
         (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
           c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
         (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
-          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
-    (h_scaleU_le_rpow_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t)
+
+/-- The statement assumed as `h_scaleU_le_rpow_of_useful` in `repair_motion_event_of_inputs`. -/
+private abbrev ScaleULeRpowOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∃ γ C : ℝ, 0 < γ ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 →
-      scaleR μ 1 t ≤ C ∧ ∀ s : ℝ, 1 ≤ s → scaleU μ s t ≤ C * s ^ (-γ))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      scaleR μ 1 t ≤ C ∧ ∀ s : ℝ, 1 ≤ s → scaleU μ s t ≤ C * s ^ (-γ)
+
+/-- The statement assumed as `h_scaleR_growth` in `repair_motion_event_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀)
-    (hh₀' : h₀ < 1 / 10000) (U : ℝ) (hU₀ : 0 ≤ U) :
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The proof of `repair_motion_event_of_inputs`, stated with names for its long hypotheses. -/
+private theorem repair_motion_event_of_inputs_core (h_whole_holdsWOP : WholeHoldsWOPInput)
+    (h_continuation_eq_iInf_layeredWalk : ContinuationEqIInfLayeredWalkInput)
+    (h_respTilt_slope_scales_of_useful : RespTiltSlopeScalesOfUsefulInput)
+    (h_scaleU_le_rpow_of_useful : ScaleULeRpowOfUsefulInput) (h_scaleR_growth : ScaleRGrowthInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (U : ℝ) (hU₀ : 0 ≤ U) :
     ∃ B : ℝ, 0 < B ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k ≥ k₀, ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
       pr.q = respTilt μ k t x →
@@ -274,5 +293,107 @@ theorem repair_motion_event_of_inputs
     · simpa only [R, ℓ, L, Nat.cast_pow] using hh.1 i (Int.natCast_nonneg _) (by omega) z hz h₁ h₂
     · simpa only [Bfull, ℓ, L, Nat.cast_pow, Int.cast_natCast, Int.cast_zero, zero_mul, mul_zero,
         sub_zero] using hh.2 z hz
+
+/-- On one event, every option with a given tolerance above its translated minimum has
+bounded heights and controlled transverse motion in the middle layer. -/
+theorem repair_motion_event_of_inputs
+    (h_whole_holdsWOP : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (A₀ : ℝ) (_hA₀ : 0 < A₀) (ζ : ℝ) (_hζ : 0 < ζ)
+    (_hζ' : ζ < 1 / 100),
+    ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
+      HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
+        {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π ≤
+                reducedCost μ q.val.2 (deriv (slopeCost μ) q.val.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2) →
+            (∀ i j : ℕ, i ≤ j → j ≤ π.length →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
+                |lineOffset q.val.2 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2 ∧
+                |segmentReduced μ q.val.2 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2) ∧
+            (s₀ = (q.val.1 ^ 19) → ∀ c : ℤ, a ≤ c → c < b → ∀ x ∈ π.support,
+              c * ((q.val.1 : ℤ) ^ 19) ≤ x.1 → x.1 ≤ (c + 1) * ((q.val.1 : ℤ) ^ 19) →
+              |lineOffset q.val.2 0
+                (x - cutSite ((q.val.1 ^ 19)) c (walkCutHeight ((q.val.1 ^ 19)) c π))|
+              ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp * scaleW μ ((q.val.1 ^ 19)) q.val.2) ∧
+            (∀ x ∈ π.support,
+              |lineOffset q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19))) x| ≤
+                Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                  scaleW μ ((b - a) * (q.val.1 ^ 19)) q.val.2)})
+    (h_continuation_eq_iInf_layeredWalk : ∀ (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem)
+    (ω : Config 1) (c : ℕ) (_hc : c ≤ pr.m) (w : ℤ),
+    continuation μ t L pr ω c w =
+      ⨅ (y₁ : ℤ) (π : (latticeGraph 1).Walk (cutSite L c w) (cutSite L pr.m y₁))
+        (_ : IsLayeredWalk L c pr.m π),
+        ((kernelCost μ t ω π : ℝ) : EReal) + ((-((pr.q - deriv (slopeCost μ) t) * y₁) : ℝ) : EReal))
+    (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+      ∀ x : ℝ, |x| ≤ 1 → ∃ tq : ℝ,
+        deriv (slopeCost μ) tq = respTilt μ k t x ∧
+        (∀ t' : ℝ, deriv (slopeCost μ) t' = respTilt μ k t x → t' = tq) ∧
+        |tq - t| ≤ C * scaleU μ ((k : ℝ) ^ 20) t ∧ |tq| ≤ 5 / 4 ∧
+        (∀ s : ℝ, 1 ≤ s → s ≤ (k : ℝ) ^ 20 →
+          c * scaleR μ s t ≤ scaleR μ s tq ∧ scaleR μ s tq ≤ C * scaleR μ s t) ∧
+        (∀ s : ℝ, (k : ℝ) ^ 20 ≤ s →
+          scaleR μ s tq ≤ C * Real.sqrt (s / (k : ℝ) ^ 20) * scaleR μ ((k : ℝ) ^ 20) t))
+    (h_scaleU_le_rpow_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ γ C : ℝ, 0 < γ ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 5 / 4 →
+      scaleR μ 1 t ≤ C ∧ ∀ s : ℝ, 1 ≤ s → scaleU μ s t ≤ C * s ^ (-γ))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀)
+    (hh₀' : h₀ < 1 / 10000) (U : ℝ) (hU₀ : 0 ≤ U) :
+    ∃ B : ℝ, 0 < B ∧ ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k ≥ k₀, ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      ∃ G : Set RSample, MeasurableSet G ∧
+        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧
+        (respShift μ k t : ℝ) ≤ ((k : ℝ) ^ 20) ^ 2 ∧ ∀ ω ∈ G,
+        ∀ i : ℕ, i < pr.m → ∀ (J : Cls) (κ : OptionKind), κ.IsExtAdmissible (k ^ 20) →
+        ∀ W : OptionWalk (k ^ 19) (respShift μ k t) pr.m i κ, ∀ v m : ℝ,
+          optionValue μ t (k ^ 19) (respShift μ k t) pr J (primaryField ω) (auxField ω) W = (v :
+          EReal) →
+          levelMin μ t (k ^ 19) pr J (repairOptionField (k ^ 19) t (respShift μ k t) i κ
+            (primaryField ω) (auxField ω)) = (m : EReal) →
+          v ≤ m + (pr.q - deriv (slopeCost μ) t) *
+            (boolShift (respShift μ k t) κ.dispCut + boolShift (respShift μ k t) κ.dispNext : ℤ) +
+              Real.log ((k : ℝ) ^ 20) ^ U * scaleR μ ((k : ℝ) ^ 19) t →
+          (∀ z ∈ W.pre.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
+          (∀ z ∈ W.mid.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
+          (∀ z ∈ W.post.support, |(z.2 0 : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 2) ∧
+          (∀ z ∈ W.mid.support,
+            |lineOffset t 0 (z - cutSite (k ^ 19) i (W.y₁ - boolShift (respShift μ k t) κ.dispCut))|
+            +
+                (respShift μ k t : ℝ) ≤ Real.log ((k : ℝ) ^ 20) ^ B * scaleW μ ((k : ℝ) ^ 19) t) :=
+  repair_motion_event_of_inputs_core h_whole_holdsWOP h_continuation_eq_iInf_layeredWalk
+    h_respTilt_slope_scales_of_useful h_scaleU_le_rpow_of_useful h_scaleR_growth F hU P hP μ hμ h₀
+    hh₀ hh₀' U hU₀
 
 end FPPCurvature

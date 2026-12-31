@@ -42,34 +42,34 @@ variable {d : ℕ} {gamma : ℝ}
 /-- The termwise derivative of the nonnegative-shell part. -/
 def streamFieldLargeDeriv (omega : FullSample d gamma) (x : Vec d) :
     Vec d →L[ℝ] Mat d :=
-  ∑' r : ℕ, ShellField.deriv (omega.1.1 (r : ℤ)) x
+  ∑' r : ℕ, ShellField.deriv (omega.val.val (r : ℤ)) x
 
 private theorem hasFDerivAt_streamFieldLarge (omega : FullSample d gamma)
     (x : Vec d) :
     HasFDerivAt (streamFieldLarge omega) (streamFieldLargeDeriv omega x) x := by
   obtain ⟨ell, hx⟩ := exists_nat_mem_openOriginCube x
   let u : ℕ → ℝ := fun r =>
-    (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.1.1 (r : ℤ))
+    (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.val.val (r : ℤ))
   have hu : Summable u := by
     simpa only [u, zero_add] using
       (summable_localCubeDerivNorm_ascending omega ell 0).mul_left (d : ℝ)
   have hbound : ∀ r : ℕ, ∀ z ∈ openCubeSet (originCube d (ell : ℤ)),
-      ‖ShellField.deriv (omega.1.1 (r : ℤ)) z‖ ≤ u r := by
+      ‖ShellField.deriv (omega.val.val (r : ℤ)) z‖ ≤ u r := by
     intro r z hz
     have hmatrix := matrixDerivativeNorm_deriv_le_localCubeDerivNorm
-      (ell : ℤ) (omega.1.1 (r : ℤ)) hz
+      (ell : ℤ) (omega.val.val (r : ℤ)) hz
     exact (Section5.Support.norm_le_dim_mul_matrixDerivativeNorm
-        (ShellField.deriv (omega.1.1 (r : ℤ)) z)).trans
+        (ShellField.deriv (omega.val.val (r : ℤ)) z)).trans
       (mul_le_mul_of_nonneg_left hmatrix (Nat.cast_nonneg d))
   have hzero : Summable fun r : ℕ =>
-      omega.1.1 (r : ℤ) (0 : Vec d) - omega.1.1 (r : ℤ) 0 := by
+      omega.val.val (r : ℤ) (0 : Vec d) - omega.val.val (r : ℤ) 0 := by
     simpa only [sub_self] using (summable_zero : Summable fun _r : ℕ => (0 : Mat d))
   unfold streamFieldLarge streamFieldLargeDeriv
   exact hasFDerivAt_tsum_of_isPreconnected hu
     (isOpen_openCubeSet (originCube d (ell : ℤ)))
     (convex_openCubeSet (originCube d (ell : ℤ))).isPreconnected
-    (fun r z _ => (ShellField.hasFDerivAt (omega.1.1 (r : ℤ)) z).sub_const
-      (omega.1.1 (r : ℤ) 0))
+    (fun r z _ => (ShellField.hasFDerivAt (omega.val.val (r : ℤ)) z).sub_const
+      (omega.val.val (r : ℤ) 0))
     hbound (zero_mem_openOriginCube d (ell : ℤ)) hzero hx
 
 private theorem continuous_streamFieldLargeDeriv (omega : FullSample d gamma) :
@@ -78,17 +78,17 @@ private theorem continuous_streamFieldLargeDeriv (omega : FullSample d gamma) :
   intro x
   obtain ⟨ell, hx⟩ := exists_nat_mem_openOriginCube x
   let u : ℕ → ℝ := fun r =>
-    (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.1.1 (r : ℤ))
+    (d : ℝ) * localCubeDerivNorm (ell : ℤ) (omega.val.val (r : ℤ))
   have hu : Summable u := by
     simpa only [u, zero_add] using
       (summable_localCubeDerivNorm_ascending omega ell 0).mul_left (d : ℝ)
   have hbound : ∀ r : ℕ, ∀ z ∈ openCubeSet (originCube d (ell : ℤ)),
-      ‖ShellField.deriv (omega.1.1 (r : ℤ)) z‖ ≤ u r := by
+      ‖ShellField.deriv (omega.val.val (r : ℤ)) z‖ ≤ u r := by
     intro r z hz
     have hmatrix := matrixDerivativeNorm_deriv_le_localCubeDerivNorm
-      (ell : ℤ) (omega.1.1 (r : ℤ)) hz
+      (ell : ℤ) (omega.val.val (r : ℤ)) hz
     exact (Section5.Support.norm_le_dim_mul_matrixDerivativeNorm
-        (ShellField.deriv (omega.1.1 (r : ℤ)) z)).trans
+        (ShellField.deriv (omega.val.val (r : ℤ)) z)).trans
       (mul_le_mul_of_nonneg_left hmatrix (Nat.cast_nonneg d))
   have hcont : ContinuousOn (streamFieldLargeDeriv omega)
       (openCubeSet (originCube d (ell : ℤ))) := by
@@ -99,7 +99,7 @@ private theorem continuous_streamFieldLargeDeriv (omega : FullSample d gamma) :
     have : @CompleteSpace (Vec d →L[ℝ] Mat d) PseudoMetricSpace.toUniformSpace :=
       inferInstanceAs (CompleteSpace (Vec d →L[ℝ] Mat d))
     exact continuousOn_tsum
-      (fun r => (ShellField.deriv (omega.1.1 (r : ℤ))).continuous.continuousOn)
+      (fun r => (ShellField.deriv (omega.val.val (r : ℤ))).continuous.continuousOn)
       hu hbound
   exact (hcont x hx).continuousAt
     ((isOpen_openCubeSet (originCube d (ell : ℤ))).mem_nhds hx)

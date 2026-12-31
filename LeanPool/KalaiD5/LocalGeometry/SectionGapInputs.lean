@@ -146,7 +146,7 @@ theorem two_le_twoFaceExcess (hX : PolytopeSet X) {K₁ K₂ : Face X} (hK₁ : 
   have hsub := Finset.sum_le_sum_of_subset_of_nonneg
     (f := fun C : {C : Face X // C.rank = 3} ↦ (((extremePoints ℝ (C : Set E)).ncard : ℤ) - 3))
     (Finset.subset_univ {⟨K₁, hK₁⟩, ⟨K₂, hK₂⟩}) fun C _ _ ↦ by
-      have := hX.three_le_ncard_extremePoints_twoFace C.1 C.2
+      have := hX.three_le_ncard_extremePoints_twoFace C.val C.property
       omega
   rw [Finset.sum_pair hne] at hsub
   simp only at hsub

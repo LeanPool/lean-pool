@@ -65,7 +65,7 @@ theorem measurableSet_pairedPathOrderGraph_subset_open_of_sidedSamples
   obtain ⟨F, hFclosed, hFsubset, _, _, hCompactCapture⟩ :=
     exists_closed_inner_exhaustion_of_isOpen hU
   have hGraphCompact (f : PairedSkorokhodPath S J) :
-      IsCompact (pairedPathOrderGraph S J f) := f.2
+      IsCompact (pairedPathOrderGraph S J f) := f.property
   have hGraphSubsetIff (f : PairedSkorokhodPath S J) :
       pairedPathOrderGraph S J f ⊆ U ↔
         ∃ n, pairedPathOrderGraph S J f ⊆ F n := by

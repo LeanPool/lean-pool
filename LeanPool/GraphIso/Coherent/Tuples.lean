@@ -58,7 +58,7 @@ variable (k m) in
 def arrOf (c : Tup k m → ℕ) : Array ℕ :=
   ((List.finRange (m ^ k)).map fun t => c (finFunctionFinEquiv.symm t)).toArray
 
-theorem enc_lt (x : Tup k m) : enc x < m ^ k := (finFunctionFinEquiv x).2
+theorem enc_lt (x : Tup k m) : enc x < m ^ k := (finFunctionFinEquiv x).isLt
 
 theorem enc_eq_sum (x : Tup k m) : enc x = ∑ j, (x j : ℕ) * m ^ (j : ℕ) :=
   finFunctionFinEquiv_apply x
@@ -214,7 +214,7 @@ theorem patRowM_eq (x : Tup k m) : patRowM (digits x).toArray k = pattern x := b
   rw [List.map_map]
   refine List.map_congr_left fun j _ => ?_
   simp only [Function.comp_apply]
-  rw [get_digits x i.2, get_digits x j.2]
+  rw [get_digits x i.isLt, get_digits x j.isLt]
   simp [Fin.val_inj]
 
 theorem enc_update (x : Tup k m) (j : Fin k) (z : Fin m) :
@@ -235,7 +235,7 @@ theorem nbrRowM_eq (x : Tup k m) :
   refine List.map_congr_left fun z _ => ?_
   rw [← map_finRange_eq_range k]
   refine List.map_congr_left fun j _ => ?_
-  rw [get_digits x j.2, get2_pwTab j.2 (x j).2, get2_pwTab j.2 z.2]
+  rw [get_digits x j.isLt, get2_pwTab j.isLt (x j).isLt, get2_pwTab j.isLt z.isLt]
   have h := enc_update x j z
   have hle : (x j : ℕ) * m ^ (j : ℕ) ≤ enc x := by
     rw [enc_eq_sum, ← Finset.add_sum_erase _ _ (mem_univ j)]
@@ -255,7 +255,7 @@ theorem codeM_eq (x : Tup k m) (τ : Fin k → Fin k) :
   rw [foldl_add_eq, Nat.zero_add, enc_eq_sum, Fin.sum_univ_def, ← map_finRange_eq_range k]
   congr 1
   refine List.map_congr_left fun i _ => ?_
-  rw [get_digits τ i.2, get_digits x (τ i).2, get2_pwTab i.2 (x (τ i)).2]
+  rw [get_digits τ i.isLt, get_digits x (τ i).isLt, get2_pwTab i.isLt (x (τ i)).isLt]
   rfl
 
 theorem mapsArr_eq : mapsArr k = (posMaps k).map fun τ => (digits τ).toArray := by

@@ -335,9 +335,9 @@ theorem restrict_ψ_mem_linSysOn (D : RS.Divisor X) (p : X)
     (ψ : RS.MeroGermOn X (chartAt ℂ p).source) :
     RS.MeroGermOn.restrict (cleanNbhd_sub_source D p ψ) ψ ∈
       RS.LinSysOn (DPrimeOf D p ψ) (cleanNbhd D p ψ : Set X) := by
-  refine (RS.mem_linSysOn_iff_of_isOpen (cleanNbhd D p ψ).2).2 ?_
+  refine (RS.mem_linSysOn_iff_of_isOpen (cleanNbhd D p ψ).is_open').2 ?_
   intro x hx
-  rw [RS.MeroGermOn.ord_restrict (cleanNbhd_sub_source D p ψ) (cleanNbhd D p ψ).2
+  rw [RS.MeroGermOn.ord_restrict (cleanNbhd_sub_source D p ψ) (cleanNbhd D p ψ).is_open'
     (chartAt ℂ p).open_source hx]
   rcases eq_or_ne x p with rfl | hxp
   · rw [DPrimeOf_apply_self]; exact neg_nOf_le_ord D x ψ
@@ -372,7 +372,7 @@ theorem gOf_memLD_of_clean (p : X) (D D' : RS.Divisor X) (ψ : RS.MeroGermOn X (
     (RS.Cech.d0 D' (pairCover p V hpV) (gOf p V hpV D' ψV)).MemLD D := by
   have hbound (x : X) (hxV : x ∈ (V : Set X)) (hxp : x ≠ p) :
       ((-D x : ℤ) : WithTop ℤ) ≤ (ψV : RS.MeroGermOn X (V : Set X)).ord x := by
-    rw [hψV, RS.MeroGermOn.ord_restrict hVsub V.2 (chartAt ℂ p).open_source hxV,
+    rw [hψV, RS.MeroGermOn.ord_restrict hVsub V.is_open' (chartAt ℂ p).open_source hxV,
       hVDzero x hxV hxp]
     simpa using hVclean x hxV hxp
   rintro ⟨i, j⟩
@@ -380,14 +380,14 @@ theorem gOf_memLD_of_clean (p : X) (D D' : RS.Divisor X) (ψ : RS.MeroGermOn X (
   · rw [d0_pairCover_diag]; exact Submodule.zero_mem _
   · erw [RS.Cech.d0_apply, gOf_apply_one, gOf_apply_zero, map_zero, zero_sub]
     refine (RS.mem_linSysOn_iff_of_isOpen ((pairCover p V hpV).U _ ⊓
-        (pairCover p V hpV).U _).2).2 ?_
+        (pairCover p V hpV).U _).is_open').2 ?_
     intro x hx
     rw [Submodule.coe_neg, RS.MeroGermOn.ord_neg,
       RS.Cech.ord_restrictL D' inf_le_left hx ψV]
     exact hbound x hx.1 hx.2
   · erw [RS.Cech.d0_apply, gOf_apply_zero, gOf_apply_one, map_zero, sub_zero]
     refine (RS.mem_linSysOn_iff_of_isOpen ((pairCover p V hpV).U _ ⊓
-        (pairCover p V hpV).U _).2).2 ?_
+        (pairCover p V hpV).U _).is_open').2 ?_
     intro x hx
     rw [RS.Cech.ord_restrictL D' inf_le_right hx ψV]
     exact hbound x hx.2 hx.1
@@ -564,9 +564,9 @@ theorem mlClassAt_eq_zero_of_mem_ordGe (D : RS.Divisor X) (p : X)
     mlClassAt D p ψ = 0 := by
   have hmem : RS.MeroGermOn.restrict (cleanNbhd_sub_source D p ψ) ψ ∈
       RS.LinSysOn D (cleanNbhd D p ψ : Set X) := by
-    refine (RS.mem_linSysOn_iff_of_isOpen (cleanNbhd D p ψ).2).2 ?_
+    refine (RS.mem_linSysOn_iff_of_isOpen (cleanNbhd D p ψ).is_open').2 ?_
     intro x hx
-    rw [RS.MeroGermOn.ord_restrict (cleanNbhd_sub_source D p ψ) (cleanNbhd D p ψ).2
+    rw [RS.MeroGermOn.ord_restrict (cleanNbhd_sub_source D p ψ) (cleanNbhd D p ψ).is_open'
       (chartAt ℂ p).open_source hx]
     rcases eq_or_ne x p with rfl | hxp
     · exact hp
@@ -581,7 +581,7 @@ theorem mlClassAt_eq_zero_of_mem_ordGe (D : RS.Divisor X) (p : X)
   intro i x hx
   fin_cases i <;> dsimp only
   · erw [gOf_apply_zero, map_zero, sub_zero]
-    exact (RS.mem_linSysOn_iff_of_isOpen (cleanNbhd D p ψ).2).1 hmem x hx
+    exact (RS.mem_linSysOn_iff_of_isOpen (cleanNbhd D p ψ).is_open').1 hmem x hx
   · erw [gOf_apply_one, map_zero, sub_zero, RS.MeroGermOn.ord_zero, ite_eq_left
       ⟨isOpen_compl_singleton, hx⟩]
     exact le_top

@@ -81,8 +81,8 @@ nonrec def linearCombination (a : Fin n → U) : (Fin n→ℝ) →ₗ[ℝ] E := 
   (LinearMap.proj i).smulRight (a i).val
 lemma linearCombination_apply (a : Fin n → U) (x : Fin n → ℝ) :
     linearCombination a x =∑ i, x i • (a i).val := by simp [linearCombination, LinearMap.sum_apply]
-lemma linearCombination_vertex (a : Fin n → U) (i) : linearCombination a (vertex i).1 =
-    (a i).1 := by change linearCombination a (Pi.single i 1) = _; simp [linearCombination_apply,
+lemma linearCombination_vertex (a : Fin n → U) (i) : linearCombination a (vertex i).val =
+    (a i).val := by change linearCombination a (Pi.single i 1) = _; simp [linearCombination_apply,
       Pi.single_apply]
 lemma ext_vertices {f g : (Fin n → ℝ) →ₗ[ℝ] E}
     (w : ∀ i : Fin n, f (vertex i).val = g (vertex i).val) : f = g := by
@@ -106,14 +106,14 @@ def ofConvex (h : Convex ℝ U) : SimplexInterpolation (↥U) where
     continuous_toFun := by
       apply Continuous.subtype_mk
       simp_rw [linearCombination_apply]; exact continuous_finsetSum _ (fun i _ =>
-        ((continuous_apply i).comp continuous_subtype_val).smul continuous_const) }
+        ((continuous_apply i).comp continuous_subtypeVal).smul continuous_const) }
   map_vertex a i := Subtype.ext (linearCombination_vertex a i)
   map_face a i := ContinuousMap.ext (fun x => Subtype.ext (LinearMap.congr_fun
     (linearCombination_precomp a i.succAbove).symm x.val))
   const x w := Subtype.ext (show linearCombination (fun _ => x) w.val
-    = x.1 by rw [linearCombination_apply,← Finset.sum_smul, w.property.2, one_smul])
+    = x.val by rw [linearCombination_apply,← Finset.sum_smul, w.property.2, one_smul])
 lemma ofConvex_apply (h : Convex ℝ U) (a : Fin n → U) (w : Δ n) :
-    ((ofConvex h).κ a w).1 = linearCombination a w.val := rfl
+    ((ofConvex h).κ a w).val = linearCombination a w.val := rfl
 end Convex
 
 /-- Standard defined by `ofConvex (convex_simplexSet ..)`. -/
@@ -121,7 +121,7 @@ def standard (n) : SimplexInterpolation (Δ n) := ofConvex (convex_simplexSet ..
 lemma interpolate_vertices : (standard n).κ vertex = ContinuousMap.id _ := by
   have q : linearCombination (U:=simplexSet (Fin n)) vertex = LinearMap.id :=
     ext_vertices fun i => linearCombination_vertex _ i
-  apply ContinuousMap.ext; intro t; apply Subtype.ext; change linearCombination vertex t.1
+  apply ContinuousMap.ext; intro t; apply Subtype.ext; change linearCombination vertex t.val
     = t.val; rw [q]; rfl
 lemma realize_vertices : (realize (standard n) (k := k)).f (Tuple.generator vertex) = basis
     (ContinuousMap.id _) := by rw [realize_basis, interpolate_vertices]
@@ -136,8 +136,8 @@ lemma associative_convex {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
  have q : linearCombination c = linearCombination a ∘ₗ linearCombination b := by
    apply ext_vertices; intro i; rw [linearCombination_vertex, LinearMap.comp_apply,
      linearCombination_vertex]; rfl
- apply Subtype.ext; change linearCombination a (linearCombination b w.1)
-   = linearCombination c w.1; rw [q]; rfl
+ apply Subtype.ext; change linearCombination a (linearCombination b w.val)
+   = linearCombination c w.val; rw [q]; rfl
 lemma associative_standard : Associative (standard n) := associative_convex _
 /-- Cylinder defined by `ofConvex (convex_Icc (𝕜 := ℝ) 0 1)`. -/
 def cylinder : SimplexInterpolation unitInterval := ofConvex (convex_Icc (𝕜 := ℝ) 0 1)

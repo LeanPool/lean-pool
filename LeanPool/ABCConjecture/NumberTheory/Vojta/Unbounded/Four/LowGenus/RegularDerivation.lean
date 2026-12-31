@@ -49,13 +49,13 @@ private lemma denominator (O : Place F) (pos : 0 < P.ord f) :
   let B := (single O 1 - divs f) ⊔ 0
   have b : B P = 0 := by
     dsimp only [B]
-    rw [Finsupp.sup_apply, Finsupp.sub_apply, divs_apply, Finsupp.zero_apply]
+    rw [Finsupp.sup_apply, sub_apply, divs_apply, zero_apply]
     exact sup_eq_right.mpr (by have := le_one_single O P; omega)
   obtain ⟨m, hm⟩ := section_high F
   let n := (m + deg B).toNat
   obtain ⟨g, mem, ne, ord⟩ := hm (single O (↑(n+1 : ℕ) : ℤ) - B)
     (by rw [map_sub, deg_single]; omega) P
-  rw [Finsupp.sub_apply, b, sub_zero] at ord
+  rw [sub_apply, b, sub_zero] at ord
   refine ⟨n, g, below_iff.mpr ?_, below_iff.mpr ?_, ne, ord⟩
   · exact space_mono (sub_le_self _ le_sup_right) mem
   · rw [← mem_space_divs_add (P.ne_zero_of_ord_ne pos.ne')]
@@ -85,7 +85,7 @@ private lemma regular_of_pos
     have f0 := P.ne_zero_of_ord_ne pos.ne'
     rw [P.reg_div_iff (mul_ne_zero f0 z) ne, ord, P.ord_mul f0 z]
     have low := bound_at (h below) P
-    rw [Nat.cast_add, Nat.cast_one, Finsupp.single_add, Finsupp.add_apply] at low
+    rw [Nat.cast_add, Nat.cast_one, Finsupp.single_add, add_apply] at low
     have := le_one_single O P
     omega
 

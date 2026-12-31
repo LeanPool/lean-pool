@@ -36,7 +36,7 @@ namespace StrongSix.Roy
 theorem mem_range_Qb {z : ℂ} : z ∈ (algebraMap Qb ℂ).range ↔ IsAlgebraic ℚ z := by
   constructor
   · rintro ⟨w, rfl⟩
-    exact (mem_algebraicClosure_iff'.mp w.2).isAlgebraic
+    exact (mem_algebraicClosure_iff'.mp w.property).isAlgebraic
   · intro h
     exact ⟨⟨z, mem_algebraicClosure_iff'.mpr h.isIntegral⟩, rfl⟩
 
@@ -67,7 +67,7 @@ theorem logAlg_zero : (0 : ℂ) ∈ logAlg := by
 
 theorem logAlg_int_mul {a : ℂ} (ha : a ∈ logAlg) (m : ℤ) : (m : ℂ) * a ∈ logAlg := by
   change IsAlgebraic ℚ (exp (m * a))
-  rw [exp_int_mul]
+  rw [exp_intCast_mul]
   rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
   · simpa using ha.pow k
   · rw [zpow_neg]; simpa using (ha.pow k).inv
@@ -76,7 +76,7 @@ theorem logAlg_rat_mul {a : ℂ} (ha : a ∈ logAlg) (q : ℚ) : (q : ℂ) * a �
   change IsAlgebraic ℚ (exp (q * a))
   have hd : 0 < q.den := q.den_pos
   apply IsAlgebraic.of_pow hd
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   have : ((q.den : ℕ) : ℂ) * ((q : ℂ) * a) = ((q.num : ℤ) : ℂ) * a := by
     rw [← mul_assoc]
     congr 1
@@ -129,7 +129,7 @@ theorem finrank_map_add_inf_ker {K V V' : Type*} [Field K] [AddCommGroup V] [Mod
   have hk : (LinearMap.ker g).map A.subtype = A ⊓ LinearMap.ker σ := by
     ext x
     constructor
-    · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, hy⟩
+    · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, hy⟩
     · rintro ⟨h1, h2⟩; exact ⟨⟨x, h1⟩, h2, rfl⟩
   have := LinearMap.finrank_range_add_finrank_ker g
   rw [hr, ← Submodule.finrank_map_subtype_eq A (LinearMap.ker g), hk] at this

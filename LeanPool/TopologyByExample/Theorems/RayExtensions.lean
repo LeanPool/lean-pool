@@ -418,7 +418,7 @@ private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial 
       intro t₀ ht₀
       by_cases ht : t₀.val < 1 / 2
       · refine Filter.mem_of_superset
-          ((isOpen_lt continuous_subtype_val continuous_const).mem_nhds ht) fun t hlt ↦ ?_
+          ((isOpen_lt continuous_subtypeVal continuous_const).mem_nhds ht) fun t hlt ↦ ?_
         have hlt' : t.val < 1 / 2 := hlt
         change g t ∈ W
         dsimp only [g]
@@ -432,7 +432,7 @@ private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial 
         let S : Set unitInterval := { t : unitInterval | c < r + (1 - t.val) }
         have hS_open : IsOpen S :=
           isOpen_lt continuous_const
-            (continuous_const.add (continuous_const.sub continuous_subtype_val))
+            (continuous_const.add (continuous_const.sub continuous_subtypeVal))
         refine Filter.mem_of_superset (hS_open.mem_nhds hc) fun t hts ↦ ?_
         change g t ∈ W
         dsimp only [g]
@@ -442,7 +442,7 @@ private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial 
     · push Not at hmeet
       let h1 : unitInterval → unitInterval := fun t ↦ projIcc 0 1 zero_le_one (2 * t.val)
       have hh1_cont : Continuous h1 :=
-        continuous_projIcc.comp (continuous_const.mul continuous_subtype_val)
+        continuous_projIcc.comp (continuous_const.mul continuous_subtypeVal)
       have hpre : g ⁻¹' W =
           { t : unitInterval | t.val < 1 / 2 } ∩ (α ∘ h1) ⁻¹' (inl ⁻¹' W) := by
         ext t
@@ -476,7 +476,7 @@ private theorem exists_injective_path_inl_inr [ArcConnectedSpace X] [Nontrivial 
           change α (h1 t) ∈ inl ⁻¹' W at hmem
           rwa [heq] at hmem
       rw [hpre]
-      exact (isOpen_lt continuous_subtype_val continuous_const).inter
+      exact (isOpen_lt continuous_subtypeVal continuous_const).inter
         (hW.1.preimage (α.continuous.comp hh1_cont))
   have hg_inj : Function.Injective g := by
     intro t₁ t₂ heq
@@ -557,8 +557,8 @@ theorem arcConnectedSpace_ray [ArcConnectedSpace X] [Nontrivial X] (a : ℝ) :
   · have hr : r₁ ≠ r₂ := fun h ↦ hne (Subtype.ext (congrArg inr h))
     let f : unitInterval → ℝ := fun t ↦ (1 - t.val) * r₁ + t.val * r₂
     have hf_cont : Continuous f :=
-      ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-        (continuous_subtype_val.mul continuous_const)
+      ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)
     have hf_inj : Function.Injective f := fun t₁ t₂ h ↦ by
       have : (t₁.val - t₂.val) * (r₂ - r₁) = 0 := by linarith
       rcases mul_eq_zero.1 this with h0 | h0
@@ -602,8 +602,8 @@ instance arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
   · have hr : r₁ ≠ r₂ := fun h ↦ hne (congrArg inr h)
     let f : unitInterval → ℝ := fun t ↦ (1 - t.val) * r₁ + t.val * r₂
     have hf_cont : Continuous f :=
-      ((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-        (continuous_subtype_val.mul continuous_const)
+      ((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)
     have hf_inj : Function.Injective f := fun t₁ t₂ h ↦ by
       have : (t₁.val - t₂.val) * (r₂ - r₁) = 0 := by linarith
       rcases mul_eq_zero.1 this with h0 | h0
@@ -633,7 +633,7 @@ instance locallyArcConnectedSpace [LocallyArcConnectedSpace X] [ArcConnectedSpac
     obtain ⟨α, hα⟩ := hVarc.exists_injective_path ⟨xa, hxaV⟩ ⟨xb, hxbV⟩ hxne
     refine ⟨{ toFun := fun t ↦ ⟨inl (α t).val, ⟨(α t).val, (α t).property, rfl⟩⟩
               continuous_toFun :=
-                (continuous_inl.comp (continuous_subtype_val.comp α.continuous)).subtype_mk _
+                (continuous_inl.comp (continuous_subtypeVal.comp α.continuous)).subtype_mk _
               source' := Subtype.ext (by simpa [α.source] using hxa)
               target' := Subtype.ext (by simpa [α.target] using hxb) },
       fun t₁ t₂ h ↦ hα (Subtype.ext (inl_injective (congrArg Subtype.val h)))⟩
@@ -897,7 +897,7 @@ theorem scatteredSpace_iff :
   refine ⟨fun _ ↦ ScatteredSpace.of_injective inl_injective continuous_inl,
     fun hS ↦ ⟨fun S hpp ↦ ?_⟩⟩
   by_contra hne
-  obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.1 hne
   by_cases hX : (inl ⁻¹' S).Nonempty
   · obtain ⟨x, hxS, U, hU, hUiso⟩ := ScatteredSpace.exists_isolated hX
     obtain ⟨V, hVU, hV, hxV⟩ := mem_nhds_iff.1 hU
@@ -1034,8 +1034,8 @@ theorem not_arcConnectedSpace [TotallyPathDisconnectedSpace X] :
         rcases hmem with ⟨q, _, hq⟩
         simpa [smul_eq_mul] using hq ▸ q.property⟩
     have hseg_cont : Continuous seg :=
-      (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-        (continuous_subtype_val.mul continuous_const)).subtype_mk _
+      (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+        (continuous_subtypeVal.mul continuous_const)).subtype_mk _
     have hseg_mem : ∀ r : unitInterval, seg r ∈ Metric.ball t δ := fun r ↦ by
       have hmem := hball_conv ⟨t, Metric.mem_ball_self hδ_pos, rfl⟩
         ⟨t', ht'ball, rfl⟩ (sub_nonneg.2 r.property.2) r.property.1 (by ring)

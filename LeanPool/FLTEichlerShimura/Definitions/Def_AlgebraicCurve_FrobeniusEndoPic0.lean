@@ -241,7 +241,7 @@ def frobeniusPushforwardDegZero (hφ : φ.toRingHom.IsIntegral) :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F) :=
   ((Divisor.pushforwardAlong φ hφ).domRestrict
     (Divisor.degZero (K := K) (F := F))).codRestrict _
-    (fun D => Divisor.pushforwardAlong_mem_degZero φ hφ D.2)
+    (fun D => Divisor.pushforwardAlong_mem_degZero φ hφ D.property)
 
 @[simp]
 theorem coe_frobeniusPushforwardDegZero (hφ : φ.toRingHom.IsIntegral)
@@ -350,7 +350,7 @@ def IsFrobeniusEndo.frobeniusPullbackDegZero (h : IsFrobeniusEndo ℓ φ)
   ((Divisor.pullbackAlong φ hφ).domRestrict
     (Divisor.degZero (K := K) (F := F))).codRestrict _
     (fun D => Divisor.pullbackAlong_mem_degZero φ hφ
-      (h.fundamentalIdentityAlong (Fact.out : ℓ.Prime).ne_zero hφ hrank hsurj hf1) D.2)
+      (h.fundamentalIdentityAlong (Fact.out : ℓ.Prime).ne_zero hφ hrank hsurj hf1) D.property)
 
 @[simp]
 theorem IsFrobeniusEndo.coe_frobeniusPullbackDegZero (h : IsFrobeniusEndo ℓ φ)

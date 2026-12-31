@@ -26,7 +26,7 @@ namespace RegularityStructures
 theorem measurable_torusRep : Measurable torusRep := by
   rw [measurable_pi_iff]
   intro i
-  exact measurable_subtype_coe.comp <|
+  exact measurable_subtypeVal.comp <|
     (AddCircle.measurableEquivIco 1 0).measurable.comp (measurable_pi_apply i)
 
 theorem measurable_gaussKernel : Measurable (fun p : ℝ × (Fin 3 → ℝ) => gaussKernel p.1 p.2) := by

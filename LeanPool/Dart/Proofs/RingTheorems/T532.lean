@@ -35,7 +35,7 @@ theorem ideal_total_of_preValuationRing (h : PreValuationRing A) :
   by_cases hIJ : I ≤ J
   · exact Or.inl hIJ
   · refine Or.inr fun y hy ↦ ?_
-    obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp hIJ
+    obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp hIJ
     obtain ⟨c, hc | hc⟩ := PreValuationRing.cond x y
     · exact hc ▸ I.mul_mem_right c hxI
     · exact absurd (hc ▸ J.mul_mem_right c hy) hxJ

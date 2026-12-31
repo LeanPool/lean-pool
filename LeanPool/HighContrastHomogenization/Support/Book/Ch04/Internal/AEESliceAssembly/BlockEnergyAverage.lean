@@ -59,8 +59,8 @@ theorem AEEQuantitativeEllipticSlice.ae_hilbertMatrixL2_mem_ellipticMatrixSet
         quantitativeEllipticHilbertMatSet d k := by
   filter_upwards
       [AEEQuantitativeEllipticSlice.coeFn_toHilbertMatrixL2 a,
-       MeasureTheory.ae_restrict_mem a.2.1,
-       a.2.2.2]
+       MeasureTheory.ae_restrict_mem a.property.1,
+       a.property.2.2]
     with x hcoeff hxU hxEll
   rw [hcoeff]
   simpa [quantitativeEllipticHilbertMatSet, restrictCoeffField, hxU] using hxEll
@@ -70,7 +70,7 @@ theorem AEEQuantitativeEllipticSlice.ae_fullBlockCoeffEntry_toHilbertMatrixL2_eq
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a})
     (α β : BlockCoord d) :
-    (fun x => toFullBlockMat (blockCoeffField a.1 x) α β)
+    (fun x => toFullBlockMat (blockCoeffField a.val x) α β)
       =ᵐ[volumeMeasureOn U]
         fun x =>
           toFullBlockMat
@@ -78,7 +78,7 @@ theorem AEEQuantitativeEllipticSlice.ae_fullBlockCoeffEntry_toHilbertMatrixL2_eq
               (AEEQuantitativeEllipticSlice.toHilbertMatrixL2 a x).toMat) α β := by
   filter_upwards
       [AEEQuantitativeEllipticSlice.coeFn_toHilbertMatrixL2 a,
-       MeasureTheory.ae_restrict_mem a.2.1]
+       MeasureTheory.ae_restrict_mem a.property.1]
     with x hcoeff hxU
   rw [hcoeff]
   simp [blockCoeffField, restrictCoeffField, hxU]
@@ -88,7 +88,7 @@ theorem AEEQuantitativeEllipticSlice.weightedFullBlockCoeffEntryIntegral_eq_hilb
     [MeasureTheory.IsFiniteMeasure (volumeMeasureOn U)]
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a})
     (w : Vec d → ℝ) (α β : BlockCoord d) :
-    ∫ x in U, w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume =
+    ∫ x in U, w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume =
       ∫ x,
         w x *
           toFullBlockMat
@@ -120,18 +120,18 @@ theorem
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   rw [show
       (fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) =
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) =
         fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
           ∫ x,
             w x * Q (AEEQuantitativeEllipticSlice.toHilbertMatrixL2 a x)
               ∂volumeMeasureOn U by
         funext a
         calc
-          ∫ x in U, w x * toFullBlockMat (blockCoeffField a.1 x) α β
+          ∫ x in U, w x * toFullBlockMat (blockCoeffField a.val x) α β
               ∂MeasureTheory.volume =
             ∫ x,
               w x *
@@ -171,7 +171,7 @@ theorem AEEQuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryInt
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   obtain ⟨Q, hQ_lip, hQ_eq_on⟩ := hLip.extend_real
   refine
     AEEQuantitativeEllipticSlice.measurable_l2WeightedBlockEntryIntegral_of_lipschitz
@@ -192,7 +192,7 @@ theorem AEEQuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryInt
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   exact
     AEEQuantitativeEllipticSlice.measurable_l2WeightedFullBlockCoeffEntryIntegral_of_lipschitzOn
       hToL2 hw α β
@@ -247,7 +247,7 @@ theorem
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   classical
   let μ := volumeMeasureOn U
   let C : ℝ :=
@@ -266,7 +266,7 @@ theorem
           ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
           (fun a =>
             ∫ x in U,
-              s n x * toFullBlockMat (blockCoeffField a.1 x) α β
+              s n x * toFullBlockMat (blockCoeffField a.val x) α β
                 ∂MeasureTheory.volume) := by
     intro n
     exact
@@ -277,25 +277,25 @@ theorem
         (fun n : ℕ =>
           fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
             ∫ x in U,
-              s n x * toFullBlockMat (blockCoeffField a.1 x) α β
+              s n x * toFullBlockMat (blockCoeffField a.val x) α β
                 ∂MeasureTheory.volume)
         atTop
         (𝓝
           fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
             ∫ x in U,
-              w x * toFullBlockMat (blockCoeffField a.1 x) α β
+              w x * toFullBlockMat (blockCoeffField a.val x) α β
                 ∂MeasureTheory.volume) := by
     rw [tendsto_pi_nhds]
     intro a
     have hprod_int :
         MeasureTheory.Integrable
-          (fun x => w x * toFullBlockMat (blockCoeffField a.1 x) α β) μ := by
+          (fun x => w x * toFullBlockMat (blockCoeffField a.val x) α β) μ := by
       simpa [μ] using
-        a.2.integrable_weightedFullBlockCoeffEntry_of_integrable hw_int α β
+        a.property.integrable_weightedFullBlockCoeffEntry_of_integrable hw_int α β
     have hs_prod_int :
         ∀ n,
           MeasureTheory.Integrable
-            (fun x => s n x * toFullBlockMat (blockCoeffField a.1 x) α β) μ := by
+            (fun x => s n x * toFullBlockMat (blockCoeffField a.val x) α β) μ := by
       intro n
       have hs_int :
           MeasureTheory.Integrable (s n) μ := by
@@ -303,18 +303,18 @@ theorem
           (MeasureTheory.SimpleFunc.integrable_of_isFiniteMeasure
             (MeasureTheory.SimpleFunc.approxOn w hw_meas (Set.range w ∪ {0}) 0 (by simp) n))
       simpa [μ] using
-        a.2.integrable_weightedFullBlockCoeffEntry_of_integrable hs_int α β
+        a.property.integrable_weightedFullBlockCoeffEntry_of_integrable hs_int α β
     have hcoeff_bound :
         ∀ᵐ x ∂ μ,
-          ‖toFullBlockMat (blockCoeffField a.1 x) α β‖ ≤ C := by
-      filter_upwards [a.2.2.2] with x hxEll
+          ‖toFullBlockMat (blockCoeffField a.val x) α β‖ ≤ C := by
+      filter_upwards [a.property.2.2] with x hxEll
       simpa [μ, C, blockCoeffField, Real.norm_eq_abs] using
         abs_toFullBlockMat_blockMatrixOfCoeff_entry_le_of_isEllipticMatrix
-          (A := a.1 x) hxEll α β
+          (A := a.val x) hxEll α β
     have hbound :
         ∀ n,
           ∀ᵐ x ∂ μ,
-            ‖s n x * toFullBlockMat (blockCoeffField a.1 x) α β‖ ≤
+            ‖s n x * toFullBlockMat (blockCoeffField a.val x) α β‖ ≤
               (2 * C) * ‖w x‖ := by
       intro n
       filter_upwards [hcoeff_bound] with x hxcoeff
@@ -324,11 +324,11 @@ theorem
           MeasureTheory.SimpleFunc.norm_approxOn_zero_le hw_meas
             (s := Set.range w ∪ {0}) (by simp) x n
       have hmul_nonneg : 0 ≤ ‖w x‖ + ‖w x‖ := by positivity
-      have hcoeff_nonneg : 0 ≤ ‖toFullBlockMat (blockCoeffField a.1 x) α β‖ := by
+      have hcoeff_nonneg : 0 ≤ ‖toFullBlockMat (blockCoeffField a.val x) α β‖ := by
         positivity
       calc
-        ‖s n x * toFullBlockMat (blockCoeffField a.1 x) α β‖
-            = ‖s n x‖ * ‖toFullBlockMat (blockCoeffField a.1 x) α β‖ := by
+        ‖s n x * toFullBlockMat (blockCoeffField a.val x) α β‖
+            = ‖s n x‖ * ‖toFullBlockMat (blockCoeffField a.val x) α β‖ := by
               exact norm_mul _ _
         _ ≤ (‖w x‖ + ‖w x‖) * C := by
               exact mul_le_mul hsx hxcoeff hcoeff_nonneg hmul_nonneg
@@ -340,9 +340,9 @@ theorem
         ∀ᵐ x ∂ μ,
           Tendsto
             (fun n : ℕ =>
-              s n x * toFullBlockMat (blockCoeffField a.1 x) α β)
+              s n x * toFullBlockMat (blockCoeffField a.val x) α β)
             atTop
-            (𝓝 (w x * toFullBlockMat (blockCoeffField a.1 x) α β)) := by
+            (𝓝 (w x * toFullBlockMat (blockCoeffField a.val x) α β)) := by
       refine Filter.Eventually.of_forall ?_
       intro x
       exact
@@ -353,9 +353,9 @@ theorem
       MeasureTheory.tendsto_integral_of_dominated_convergence
         (μ := μ) (G := ℝ)
         (F := fun n x =>
-          s n x * toFullBlockMat (blockCoeffField a.1 x) α β)
+          s n x * toFullBlockMat (blockCoeffField a.val x) α β)
         (f := fun x =>
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β)
+          w x * toFullBlockMat (blockCoeffField a.val x) α β)
         (fun x => (2 * C) * ‖w x‖)
         (fun n => (hs_prod_int n).aestronglyMeasurable)
         hbound_int hbound hlim
@@ -377,7 +377,7 @@ theorem AEEQuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeff
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
       (fun a =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) := by
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) := by
   classical
   let w' : Vec d → ℝ := hw.aestronglyMeasurable.mk w
   have hw'_meas : Measurable w' := by
@@ -389,17 +389,17 @@ theorem AEEQuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeff
         ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
         (fun a =>
           ∫ x in U,
-            w' x * toFullBlockMat (blockCoeffField a.1 x) α β
+            w' x * toFullBlockMat (blockCoeffField a.val x) α β
               ∂MeasureTheory.volume) :=
     AEEQuantitativeEllipticSlice.measurable_integrableWeightedBlockEntryIntegral
         hToL2 hw'_meas hw'_int α β
   rw [show
       (fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
         ∫ x in U,
-          w x * toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) =
+          w x * toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) =
         fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
           ∫ x in U,
-            w' x * toFullBlockMat (blockCoeffField a.1 x) α β
+            w' x * toFullBlockMat (blockCoeffField a.val x) α β
               ∂MeasureTheory.volume by
         funext a
         apply MeasureTheory.integral_congr_ae
@@ -446,14 +446,14 @@ theorem measurable_blockEnergyAverage_aeeQuantitativeSlice
     (X : BlockState d) (hX : MemBlockL2 U X.eval) :
     @Measurable {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-      (fun a => blockEnergyAverage U a.1 X) := by
+      (fun a => blockEnergyAverage U a.val X) := by
   let : MeasurableSpace {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} :=
     AEEQuantitativeEllipticSlice.localMeasurableSpace U k
   exact measurable_blockEnergyAverage_comp_of_measurable_weightedFullBlockCoeffEntryIntegrals
-    (A := fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} => a.1)
+    (A := fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} => a.val)
     (X := X)
     (fun a α β =>
-      a.2.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2 hX α β)
+      a.property.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2 hX α β)
     (fun α β =>
       AEEQuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeffEntryIntegral
         hToL2 (integrable_blockEnergyEntryWeight_of_memBlockL2 hX α β) α β)
@@ -469,14 +469,14 @@ theorem measurable_blockPairingAverage_aeeQuantitativeSlice
     (X Y : BlockState d) (hX : MemBlockL2 U X.eval) (hY : MemBlockL2 U Y.eval) :
     @Measurable {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}
       ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-      (fun a => blockPairingAverage U a.1 X Y) := by
+      (fun a => blockPairingAverage U a.val X Y) := by
   let : MeasurableSpace {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} :=
     AEEQuantitativeEllipticSlice.localMeasurableSpace U k
   exact measurable_blockPairingAverage_comp_of_measurable_weightedFullBlockCoeffEntryIntegrals
-    (A := fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} => a.1)
+    (A := fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} => a.val)
     (X := X) (Y := Y)
     (fun a α β =>
-      a.2.integrableOn_pairingWeightedFullBlockCoeffEntry_of_memBlockL2 hX hY α β)
+      a.property.integrableOn_pairingWeightedFullBlockCoeffEntry_of_memBlockL2 hX hY α β)
     (fun α β =>
       AEEQuantitativeEllipticSlice.measurable_integrableWeightedFullBlockCoeffEntryIntegral
         hToL2 (integrable_blockPairingEntryWeight_of_memBlockL2 hX hY α β) α β)
@@ -501,7 +501,7 @@ theorem measurable_energyBilin_canonicalAEEMuGenerator_aeeQuantitativeSlice_cube
         ((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).energyBilin
           (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Y)
           (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Z)) =
-        fun a => blockPairingAverage (cubeSet Q) a.1 Xstate Ystate := by
+        fun a => blockPairingAverage (cubeSet Q) a.val Xstate Ystate := by
     funext a
     simpa [Xstate, Ystate] using
       canonicalAEEMuOperatorSystemData_energyBilin_generator_eq_blockPairingAverage
@@ -535,7 +535,7 @@ theorem measurable_energyBilin_const_canonicalAEEMuGenerator_aeeQuantitativeSlic
         ((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).energyBilin
           (((canonicalAEEMuOperatorSystemData Q k a).toMuHilbertRealization).constantField P)
           (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Y)) =
-        fun a => blockPairingAverage (cubeSet Q) a.1 Xstate Ystate := by
+        fun a => blockPairingAverage (cubeSet Q) a.val Xstate Ystate := by
     funext a
     simpa [Xstate, Ystate] using
       canonicalAEEMuOperatorSystemData_energyBilin_const_generator_eq_blockPairingAverage
@@ -575,10 +575,10 @@ theorem measurable_energyBilin_fixed_canonicalMuGeneratorAffineField_aeeQuantita
           (toHilbertBlockL2OfBlockField (U := cubeSet Q) hY)
           (blockVecToHilbertBlockL2Const (U := cubeSet Q) P +
             canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) Z)) =
-        fun a => blockPairingAverage (cubeSet Q) a.1 Xstate Y := by
+        fun a => blockPairingAverage (cubeSet Q) a.val Xstate Y := by
     funext a
     let U : Set (Vec d) := cubeSet Q
-    let system : AEEMuOperatorSystemData U a.1 := canonicalAEEMuOperatorSystemData Q k a
+    let system : AEEMuOperatorSystemData U a.val := canonicalAEEMuOperatorSystemData Q k a
     have hX_hilbert :
         toHilbertBlockL2OfBlockField (U := U)
             (by simpa [U, Xstate] using hX) =
@@ -598,7 +598,7 @@ theorem measurable_energyBilin_fixed_canonicalMuGeneratorAffineField_aeeQuantita
             simp [U, system, AEEMuOperatorSystemData.toMuHilbertRealization,
               MuOperatorRealization.toMuHilbertRealization, MuHilbertRealization.ofOperator,
               hX_hilbert]
-      _ = blockPairingAverage U a.1 Xstate Y := by
+      _ = blockPairingAverage U a.val Xstate Y := by
             exact
               system.toMuOperatorRealization.energyBilin_eq_blockPairingAverage_of_blockState
                 (X := Xstate) (Y := Y)
@@ -767,7 +767,7 @@ theorem
       refine K.toSubmodule.sum_mem ?_
       intro i _hi
       refine K.toSubmodule.smul_mem _ ?_
-      exact (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) (e m i)).2
+      exact (canonicalMuCorrectionGeneratorEmbedding (cubeSet Q) (e m i)).property
     have hdiff :
         galerkinAffineMinimizer (B a) (x a) (ebasis m) - x a =
           galerkinCorrection (B a) (x a) (ebasis m) := by
@@ -835,10 +835,10 @@ theorem measurable_blockEnergyAverage_comp_aeeQuantitativeSlice
   have hEnergy :
       @Measurable {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}
         ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-        (fun a => blockEnergyAverage U a.1 X) :=
+        (fun a => blockEnergyAverage U a.val X) :=
     measurable_blockEnergyAverage_aeeQuantitativeSlice hToL2 X hX
   change Measurable ((fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
-    blockEnergyAverage U a.1 X) ∘ As)
+    blockEnergyAverage U a.val X) ∘ As)
   exact hEnergy.comp hAs
 
 theorem measurable_blockPairingAverage_comp_aeeQuantitativeSlice
@@ -863,10 +863,10 @@ theorem measurable_blockPairingAverage_comp_aeeQuantitativeSlice
   have hPair :
       @Measurable {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}
         ℝ (AEEQuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-        (fun a => blockPairingAverage U a.1 X Y) :=
+        (fun a => blockPairingAverage U a.val X Y) :=
     measurable_blockPairingAverage_aeeQuantitativeSlice hToL2 X Y hX hY
   change Measurable ((fun a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a} =>
-    blockPairingAverage U a.1 X Y) ∘ As)
+    blockPairingAverage U a.val X Y) ∘ As)
   exact hPair.comp hAs
 
 theorem measurable_blockEnergyAverage_comp_countable_aeeQuantitativeSlice_cover
@@ -888,19 +888,19 @@ theorem measurable_blockEnergyAverage_comp_countable_aeeQuantitativeSlice_cover
     Measurable fun ω => blockEnergyAverage U (A ω) X := by
   classical
   let f : (k : ℕ) → t k → ℝ :=
-    fun k ω => blockEnergyAverage U (A ω.1) X
+    fun k ω => blockEnergyAverage U (A ω.val) X
   have hfm : ∀ k : ℕ, Measurable (f k) := by
     intro k
-    have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.1) U := by
+    have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.val) U := by
       simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using!
-        hA.comp measurable_subtype_coe
+        hA.comp measurable_subtypeVal
     have hSlice_sub :
         ∀ ω : t k,
-          AEEQuantitativeEllipticSlice U k ((fun ω : t k => A ω.1) ω) := by
+          AEEQuantitativeEllipticSlice U k ((fun ω : t k => A ω.val) ω) := by
       intro ω
-      exact hSlice k ω.1 ω.2
+      exact hSlice k ω.val ω.property
     exact measurable_blockEnergyAverage_comp_aeeQuantitativeSlice
-      (hToL2 k) (fun ω : t k => A ω.1) hA_sub hSlice_sub X hX
+      (hToL2 k) (fun ω : t k => A ω.val) hA_sub hSlice_sub X hX
   have hagree :
       ∀ (i j : ℕ) (ω : Ω) (hωi : ω ∈ t i) (hωj : ω ∈ t j),
         f i ⟨ω, hωi⟩ = f j ⟨ω, hωj⟩ := by
@@ -943,7 +943,7 @@ theorem aemeasurable_blockEnergyAverage_comp_countable_aeeQuantitativeSlice_cove
     | some k => t k
   let f : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
-    | some k, ω => blockEnergyAverage U (A ω.1) X
+    | some k, ω => blockEnergyAverage U (A ω.val) X
   have hcover_meas : ∀ i : Option ℕ, MeasurableSet (cover i) := by
     intro i
     cases i with
@@ -954,19 +954,19 @@ theorem aemeasurable_blockEnergyAverage_comp_countable_aeeQuantitativeSlice_cove
     cases i with
     | none => exact measurable_const
     | some k =>
-        have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.1) U := by
+        have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.val) U := by
           simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp, cover] using!
-            hA.comp measurable_subtype_coe
+            hA.comp measurable_subtypeVal
         have hSlice_sub :
             ∀ ω : cover (some k),
-              AEEQuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.1) ω) := by
+              AEEQuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.val) ω) := by
           intro ω
-          have hω : ω.1 ∈ t k := by
-            exact ω.2
-          exact hSlice k ω.1 hω
+          have hω : ω.val ∈ t k := by
+            exact ω.property
+          exact hSlice k ω.val hω
         simpa [f, cover] using
           measurable_blockEnergyAverage_comp_aeeQuantitativeSlice
-            (hToL2 k) (fun ω : cover (some k) => A ω.1) hA_sub hSlice_sub X hX
+            (hToL2 k) (fun ω : cover (some k) => A ω.val) hA_sub hSlice_sub X hX
   have hagree :
       ∀ (i j : Option ℕ) (ω : Ω) (hωi : ω ∈ cover i) (hωj : ω ∈ cover j),
         f i ⟨ω, hωi⟩ = f j ⟨ω, hωj⟩ := by

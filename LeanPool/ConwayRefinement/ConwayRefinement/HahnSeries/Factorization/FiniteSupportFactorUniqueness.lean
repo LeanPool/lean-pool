@@ -69,7 +69,7 @@ theorem hasOnlyUnitFiniteSupportDivisors_of_irreducible_of_support_infinite
       exact hpSeriesNe (Subtype.ext hzero)
     have hpDegree : (p : K⟦ℝ⟧).degree = 0 := by
       rw [HahnSeries.degree_eq_zero]
-      exact ⟨hpHahnNe, (mem_finiteSupportSubring_iff (p : Series K)).mp p.2⟩
+      exact ⟨hpHahnNe, (mem_finiteSupportSubring_iff (p : Series K)).mp p.property⟩
     have hcDegree : (c : K⟦ℝ⟧).degree = 0 :=
       (degree_eq_of_associated hcp).trans hpDegree
     exact (not_le_of_gt

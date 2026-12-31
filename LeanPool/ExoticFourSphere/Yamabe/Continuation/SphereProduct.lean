@@ -41,7 +41,7 @@ public def SphereThickening (n : ℕ) (X : Type) [TopologicalSpace X] : Prop :=
 /-- Restrict a product decomposition on the first factor. -/
 @[expose] public def sliceLeft (e : X ≃ₜ B × F) (u : Set B) :
     ((Prod.fst ∘ e) ⁻¹' u) ≃ₜ u × F where
-  toFun x := (⟨(e x).1, x.2⟩, (e x).2)
+  toFun x := (⟨(e x).1, x.property⟩, (e x).2)
   invFun p := ⟨e.symm (p.1, p.2), by simp⟩
   left_inv _ := Subtype.ext (e.symm_apply_apply _)
   right_inv _ := by simp
@@ -72,8 +72,10 @@ private abbrev puncturedSpace (n : ℕ) := ({0}ᶜ : Set (Rn n))
 
 private def cut {u : Set X} (e : u ≃ₜ B) (b : B) :
     ↥(u ∩ {(e.symm b).val}ᶜ) ≃ₜ ({b}ᶜ : Set B) where
-  toFun x := ⟨e ⟨x, x.2.1⟩, fun h => x.2.2 (congrArg Subtype.val (e.eq_symm_apply.mpr h))⟩
-  invFun y := ⟨(e.symm y).val, (e.symm y).2, fun h => y.2 (e.symm.injective (Subtype.ext h))⟩
+  toFun x := ⟨e ⟨x, x.property.1⟩,
+      fun h => x.property.2 (congrArg Subtype.val (e.eq_symm_apply.mpr h))⟩
+  invFun y := ⟨(e.symm y).val, (e.symm y).property,
+      fun h => y.property (e.symm.injective (Subtype.ext h))⟩
   left_inv _ := Subtype.ext (congrArg (Subtype.val : u → X) (e.symm_apply_apply _))
   right_inv _ := Subtype.ext (e.apply_symm_apply _)
   continuous_toFun := by fun_prop
@@ -97,7 +99,7 @@ private theorem cover_sphereThickening (h : SphereThickening n X) :
     isClosed_singleton.isOpen_compl.preimage hp, ?_, hc a, hc b, D, inferInstance,
     inferInstance, ⟨(sliceLeft e ({a}ᶜ ∩ {b}ᶜ)).trans
       ((cut ea 0).prodCongr (.refl D))⟩⟩
-  have hba : b ≠ a := (ea.symm 0).2
+  have hba : b ≠ a := (ea.symm 0).property
   exact eq_univ_of_forall fun x => or_iff_not_imp_right.mpr fun h =>
     ((not_not.mp h : p x = b).symm ▸ hba : p x ≠ a)
 
@@ -105,7 +107,7 @@ public theorem SphereThickening.cover_zero (h : SphereThickening 0 X) :
     ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ u ∪ v = univ ∧
       ContractibleSpace u ∧ ContractibleSpace v ∧ IsEmpty ↥(u ∩ v) := by
   obtain ⟨u, v, hu, hv, huv, cu, cv, D, _, _, ⟨e⟩⟩ := cover_sphereThickening h
-  exact ⟨u, v, hu, hv, huv, cu, cv, ⟨fun x => (e x).1.2 (Subsingleton.elim _ _)⟩⟩
+  exact ⟨u, v, hu, hv, huv, cu, cv, ⟨fun x => (e x).1.property (Subsingleton.elim _ _)⟩⟩
 
 public theorem SphereThickening.cover_succ (h : SphereThickening (n + 1) X) :
     ∃ u v : Set X, IsOpen u ∧ IsOpen v ∧ u ∪ v = univ ∧
@@ -127,8 +129,8 @@ public theorem SphereThickening.cover_succ (h : SphereThickening (n + 1) X) :
     ∃ (p : C(u, F)) (q : C(v, F)), Cylinder p ∧ Cylinder q ∧
     ∃ (W : Type) (_ : TopologicalSpace W) (_ : SphereThickening 2 W)
       (e : ↥(u ∩ v) ≃ₜ W × F),
-      (∀ x, (e x).2 = p ⟨x, x.2.1⟩) ∧
-      ∃ b : W, ∀ x, (e x).1 = b → (e x).2 = q ⟨x, x.2.2⟩
+      (∀ x, (e x).2 = p ⟨x, x.property.1⟩) ∧
+      ∃ b : W, ∀ x, (e x).1 = b → (e x).2 = q ⟨x, x.property.2⟩
 
 open TopologicalSpace Yamabe.Cohomology.AlexanderSpanier
 
@@ -279,7 +281,7 @@ public theorem thickFrame (hi : HomotopyInvariant) [MetrizableSpace X] (hb : Sph
   | zero =>
     obtain ⟨u, v, hu, hv, huv, cu, cv, hem⟩ := hb.cover_zero
     have he' : IsEmpty ↥(base e ⁻¹' u ∩ base e ⁻¹' v) :=
-      ⟨fun x => hem.false ⟨base e x, x.2⟩⟩
+      ⟨fun x => hem.false ⟨base e x, x.property⟩⟩
     obtain ⟨s, hs⟩ := frame_zero (baseCover e hu hv huv)
       (isoSlice hi e he u) (isoSlice hi e he v) he'
     exact ⟨s, hs, by simp⟩

@@ -86,15 +86,15 @@ private theorem node_cases [FiniteDimensional ℝ E] (hX : PolytopeSet X) (hfull
   have hu2 := (twenty_twenty_shore_ledger hX hfull hc h5 hn hm hx hy).2.2.2.2.2.2.2.2.2.2.2.2 π
   induction π using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
-    obtain ⟨h0, h1, h2, h3⟩ := twenty_twenty_facet_signature hX hfull hc h5 hn hm hx hy G.2
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
+    obtain ⟨h0, h1, h2, h3⟩ := twenty_twenty_facet_signature hX hfull hc h5 hn hm hx hy G.property
     have hid := hG.toricG2_eq_of_finrank_eq_four h4
-    have hAv : CombEquiv (G.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1) →
-        charge (G.1 : Set E) = 0 ∧ vertexSurplus (G.1 : Set E) = 3 := fun hA ↦
+    have hAv : CombEquiv (G.val : Set E) (simplexModel 3 ×ˢ simplexModel 1) →
+        charge (G.val : Set E) = 0 ∧ vertexSurplus (G.val : Set E) = 3 := fun hA ↦
       ⟨(CombEquiv.signature_typeA hG h4 hA).2.2.1, (CombEquiv.signature_typeA hG h4 hA).2.1⟩
-    have hDv : CombEquiv (G.1 : Set E) (simplexModel 2 ×ˢ simplexModel 2) →
-        charge (G.1 : Set E) = 0 ∧ vertexSurplus (G.1 : Set E) = 4 := fun hD ↦
+    have hDv : CombEquiv (G.val : Set E) (simplexModel 2 ×ˢ simplexModel 2) →
+        charge (G.val : Set E) = 0 ∧ vertexSurplus (G.val : Set E) = 4 := fun hD ↦
       ⟨(CombEquiv.signature_typeD hG h4 hD).2.2.1, (CombEquiv.signature_typeD hG h4 hD).2.1⟩
     rw [pairCharge_eq_pairLift, pairLift_mk] at hu2
     simp only [pairCharge_eq_pairLift, pairLift_mk, isSourcePair_mk_iff, isTypeDPair_mk_iff]
@@ -282,10 +282,10 @@ theorem ncard_large_nodes_le_seven {X : Set E} (hX : PolytopeSet X)
   have : Finite (AntipodalPairs X 5) := Quotient.finite _
   have : Fintype (AntipodalPairs X 5) := Fintype.ofFinite _
   obtain ⟨-, F, -, hF⟩ := Set.nonempty_of_ncard_ne_zero hd.ne'
-  have h7 := hc.natCard_nodes_le_seven_of_combEquiv_D hX hfull h5 h20 F.2 hF
+  have h7 := hc.natCard_nodes_le_seven_of_combEquiv_D hX hfull h5 h20 F.property hF
   set p : AntipodalPairs X 5 → Prop := fun π ↦ ∃ G : {G : Face X // G.rank = 5},
-    Quotient.mk _ G = π ∧ (9 ≤ (extremePoints ℝ (G.1 : Set E)).ncard ∨
-      CombEquiv (G.1 : Set E) (simplexModel 3 ×ˢ simplexModel 1)) with hp
+    Quotient.mk _ G = π ∧ (9 ≤ (extremePoints ℝ (G.val : Set E)).ncard ∨
+      CombEquiv (G.val : Set E) (simplexModel 3 ×ˢ simplexModel 1)) with hp
   have hT : ∑ π : AntipodalPairs X 5, (if p π then (1 : ℤ) else 0) ≤ 7 := by
     rw [← natCast_ncard_eq_sum, ← Nat.card_coe_set_eq]
     exact_mod_cast h7
@@ -294,15 +294,15 @@ theorem ncard_large_nodes_le_seven {X : Set E} (hX : PolytopeSet X)
   have hA : ∀ π, IsSourcePair π →
       pairCharge π = 0 ∧ pairLift vertexSurplus vertexSurplus_neg π = 3 ∧ p π := by
     rintro π ⟨G, rfl, hA⟩
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
     obtain ⟨-, hv, hu, -⟩ := CombEquiv.signature_typeA hG h4 hA
     exact ⟨hu, hv, G, rfl, Or.inr hA⟩
   have hD : ∀ π, IsTypeDPair π →
       pairCharge π = 0 ∧ pairLift vertexSurplus vertexSurplus_neg π = 4 ∧ p π := by
     rintro π ⟨G, rfl, hD⟩
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
     obtain ⟨h9, hv, hu, -⟩ := CombEquiv.signature_typeD hG h4 hD
     exact ⟨hu, hv, G, rfl, Or.inl h9.ge⟩
   have hJ : ∀ π, pairLift vertexSurplus vertexSurplus_neg π = 4 → p π := by

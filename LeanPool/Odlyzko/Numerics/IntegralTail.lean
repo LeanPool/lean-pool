@@ -177,7 +177,7 @@ theorem integral_odlyzkoDeficitPolynomial_mul_exp (a b : ℝ) :
 
 private theorem exp_neg_nat (n : ℕ) :
     Real.exp (-(n : ℝ)) = Real.exp (-1) ^ n := by
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   norm_num
 
 theorem integral_odlyzkoDeficitPolynomial_mul_exp_one_two_lt :

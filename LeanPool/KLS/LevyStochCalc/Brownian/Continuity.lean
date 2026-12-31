@@ -13,6 +13,7 @@ public import LeanPool.KLS.LevyStochCalc.Brownian.ContinuityDyadicChaining
 public import LeanPool.KLS.LevyStochCalc.Brownian.ContinuityKolmogorovBounds
 public import Mathlib.Probability.Process.Kolmogorov
 public import Mathlib.Probability.Distributions.Gaussian.Fernique
+import Mathlib.Topology.ExtendFrom
 
 /-!
 # Kolmogorov-Chentsov continuous modification

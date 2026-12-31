@@ -145,7 +145,7 @@ theorem discrete_fiber_nonport (hP : IsClosed P) (y : Y) (hy : y ∉ P) :
     | inr q => exact False.elim (hy (hx ▸ q.point.property))
   | bulk b v =>
     have hopen := (PortAdjunction.isOpen_range_bulk (attach := attach B p) hP b).preimage
-      (continuous_subtype_val (p := fun w : Space B p ↦ w ∈ project B p ⁻¹' {y}))
+      (continuous_subtypeVal (p := fun w : Space B p ↦ w ∈ project B p ⁻¹' {y}))
     convert hopen using 1
     ext w
     constructor

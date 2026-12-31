@@ -318,8 +318,8 @@ theorem SylvesterEquation_boundedRealization
     obtain ⟨z, hz⟩ := hAclosedRange.isSeqClosed hgraph_mem hconv
     have hz1 : (z : E) = X x := congrArg Prod.fst hz
     have hz2 : A z = C x + X (T x) := congrArg Prod.snd hz
-    refine ⟨hz1 ▸ z.2, ?_⟩
-    have hzz : z = ⟨X x, hz1 ▸ z.2⟩ := Subtype.ext hz1
+    refine ⟨hz1 ▸ z.property, ?_⟩
+    have hzz : z = ⟨X x, hz1 ▸ z.property⟩ := Subtype.ext hz1
     rw [← hzz]
     exact hz2
   refine ⟨fun x => (key (x : F)).choose, fun x => ?_⟩

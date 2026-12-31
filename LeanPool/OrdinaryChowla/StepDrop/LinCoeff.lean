@@ -41,6 +41,7 @@ theorem lin_coeff (a b : ℚ) (n : ℕ) (α : Unit →₀ ℕ) :
        C (b ^ k * a ^ (n - k) * (n.choose k : ℚ)) * X () ^ k by
          rw [mul_pow, map_mul, map_mul, map_pow, map_pow, map_natCast]; ring,
       coeff_C_mul, coeff_X_pow]
+    simp only [eq_comm]
   rw [lin, add_comm, add_pow, coeff_sum, Finset.sum_eq_single (α ())]
   · rw [h, ite_eq_left (unit_single α), mul_one]
   · intro k _ hk
@@ -79,7 +80,7 @@ theorem back_coefficients (a : ℤ) (q : ℕ) (p : PolyGroup F) (α : Unit →�
   have hp : DegreeLE wt s (p.coord : VectorPolynomial Unit ℚ M) :=
     ((F.polynomialOrbitCoordinates wt).symm p).degreeLE
   conv_lhs => rw [Chowla.OrbitNet.univariate_sum _ hp]
-  simp only [map_sum, Finsupp.finsetSum_apply, coefficients_substitute_monomial,
+  simp only [map_sum, sum_apply, coefficients_substitute_monomial,
     ← MvPolynomial.X_pow_eq_monomial, map_pow, MvPolynomial.aeval_X, inv_lin_coeff]
 
 theorem back_integer (a : ℤ) (q n k s : ℕ) (hq : 0 < q) (hn : n ≤ s) :

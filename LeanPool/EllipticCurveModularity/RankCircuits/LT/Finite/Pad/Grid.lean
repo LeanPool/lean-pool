@@ -79,7 +79,7 @@ lemma contract : Contract (pitch s) C.grid := by
   change Tendsto (fun z : ℕ × C.grid => pitch s ^ z.1 • z.2.val) _ (𝓝 0)
   simp_rw [← Nat.cast_smul_eq_nsmul (Bin K s), Nat.cast_pow]
   have h := ((tendsto_pitch K s).comp tendsto_fst).smul
-    ((continuous_subtype_val.tendsto x).comp tendsto_snd)
+    ((continuous_subtypeVal.tendsto x).comp tendsto_snd)
   rwa [zero_smul] at h
 
 /-- For all `x, y` in the grid, `β • (x * y)` equals `pitch s` times a grid element. -/

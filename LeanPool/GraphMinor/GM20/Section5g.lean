@@ -71,7 +71,7 @@ end
 def splitParts (G : Hypergraph α β) (ℳ : Set (Hypergraph α β × Hypergraph α β)) :
     Option ℳ → Hypergraph α β
   | none => commonPart G ℳ
-  | some p => p.1.1
+  | some p => p.val.1
 
 theorem IsSeparation.not_mem_of_mem {G A B : Hypergraph α β} (h : G.IsSeparation A B) {e : β}
     (he : e ∈ A.edgeSet) : e ∉ B.edgeSet := fun he' ↦ by

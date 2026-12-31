@@ -28,7 +28,8 @@ variable {n : Type} [Fintype n] {ε} (l : @HCParam n ε)
 /-- The restriction of ψ_λ to U(diag ε), as an element of the space of smooth complex-valued
 functions on that group. -/
 @[simps] noncomputable def HCParam.dsCoeffSmooth : SmoothU ε ℂ := ⟨(l.dsCoeff ·),
-  (SmoothPartitionOfUnity.exists_isSubordinate _ isClosedEmbedding_U.2 _ (fun _ ↦ isOpen_analyticAt
+  (SmoothPartitionOfUnity.exists_isSubordinate _ isClosedEmbedding_U.isClosed_range _ (fun _ ↦
+  isOpen_analyticAt
   ℂ l.dsCoeff) (subset_iUnion_of_subset () (range_subset_iff.2 analyticAt_dsCoeff))).elim fun f h ↦
   ⟨⟨_,
   (f.contMDiff_finsum_smul fun i _ x ↦ (h i x).restrictScalars.contDiffAt.contMDiffAt).contDiff⟩,

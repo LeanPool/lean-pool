@@ -605,7 +605,7 @@ noncomputable def leadingActionDifferentialAtEccentricity
     (F : ℝ → PhaseSpace → ℝ) (eccentricity : ℝ)
     (firstAction : InteriorPositiveAction eccentricity) : ActionSpace :=
   leadingActionDifferential F
-    (fixedEccentricityAction eccentricity firstAction.1.1)
+    (fixedEccentricityAction eccentricity firstAction.val.val)
 
 /-- Along every fixed noncircular eccentricity family inside the unit primary orbit, the leading
 action differential is continuous in `L`. -/
@@ -617,8 +617,8 @@ theorem IsJointlyAnalytic.continuous_leadingActionDifferentialAtEccentricity
     Continuous (leadingActionDifferentialAtEccentricity F eccentricity) := by
   rw [continuous_iff_continuousAt]
   intro firstAction
-  let action := fixedEccentricityAction eccentricity firstAction.1.1
-  have hfirstAction : 0 < firstAction.1.1 := firstAction.1.2
+  let action := fixedEccentricityAction eccentricity firstAction.val.val
+  have hfirstAction : 0 < firstAction.val.val := firstAction.val.property
   have haction : action ∈ ProgradeEllipticActions := by
     exact ⟨angularActionFromEccentricity_pos hfirstAction heccentricity
         heccentricityOne,
@@ -628,18 +628,18 @@ theorem IsJointlyAnalytic.continuous_leadingActionDifferentialAtEccentricity
       heccentricity.le heccentricityOne
   have hapoapsis : action 0 ^ 2 * (1 + eccentricityFromActions action) < 1 := by
     rw [heRecover]
-    exact firstAction.2
+    exact firstAction.property
   have hdifferential := IsJointlyAnalytic.continuousAt_leadingActionDifferential
     hδ hanalytic haction hapoapsis
   have hcurve : ContinuousAt
       (fun candidate : InteriorPositiveAction eccentricity ↦
-        fixedEccentricityAction eccentricity candidate.1.1) firstAction := by
+        fixedEccentricityAction eccentricity candidate.val.val) firstAction := by
     unfold fixedEccentricityAction angularActionFromEccentricity
     fun_prop
   change ContinuousAt
     (fun candidate : InteriorPositiveAction eccentricity ↦
       leadingActionDifferential F
-        (fixedEccentricityAction eccentricity candidate.1.1)) firstAction
+        (fixedEccentricityAction eccentricity candidate.val.val)) firstAction
   exact hdifferential.comp hcurve
 
 end LeanPool.PoincareThreeBody

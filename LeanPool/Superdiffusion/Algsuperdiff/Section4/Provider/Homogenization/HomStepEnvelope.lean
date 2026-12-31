@@ -91,13 +91,13 @@ def homQuarter : {s : ℝ // 0 < s} := ⟨1 / 4, by norm_num⟩
 @[simp] theorem homQuarter_val : (homQuarter : ℝ) = 1 / 4 := rfl
 
 /-- `s₁:= s/2` (the §4.5 parameter choices). -/
-def homHalf (s : {s : ℝ // 0 < s}) : {s : ℝ // 0 < s} := ⟨(s : ℝ) / 2, half_pos s.2⟩
+def homHalf (s : {s : ℝ // 0 < s}) : {s : ℝ // 0 < s} := ⟨(s : ℝ) / 2, half_pos s.property⟩
 
 @[simp] theorem homHalf_val (s : {s : ℝ // 0 < s}) : (homHalf s : ℝ) = (s : ℝ) / 2 := rfl
 
 /-- `s₁/2 = s/4`, the exponent of the second summand of `EthmB(m)`. -/
 def homQuarterOf (s : {s : ℝ // 0 < s}) : {s : ℝ // 0 < s} :=
-  ⟨(s : ℝ) / 4, by have := s.2; linarith only [this]⟩
+  ⟨(s : ℝ) / 4, by have := s.property; linarith only [this]⟩
 
 @[simp] theorem homQuarterOf_val (s : {s : ℝ // 0 < s}) :
     (homQuarterOf s : ℝ) = (s : ℝ) / 4 := rfl

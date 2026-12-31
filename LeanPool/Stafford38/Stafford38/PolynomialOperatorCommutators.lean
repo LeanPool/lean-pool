@@ -28,18 +28,25 @@ abbrev Operator := Module.End k (PolynomialRing k n)
 /-- Linear endomorphisms of the space of polynomial operators. -/
 abbrev OperatorEnd := Module.End k (Operator k n)
 
+theorem commutator_coordinate_add (i : Fin n) (P Q : Operator k n) :
+    commutator (P + Q) (MvPolynomial.X i) =
+      commutator P (MvPolynomial.X i) + commutator Q (MvPolynomial.X i) := by
+  apply LinearMap.ext
+  intro f
+  simp only [commutator_apply, LinearMap.add_apply, sub_eq_add_neg]
+  noncomm_ring
+
+theorem commutator_coordinate_smul (i : Fin n) (c : k) (P : Operator k n) :
+    commutator (c • P) (MvPolynomial.X i) = c • commutator P (MvPolynomial.X i) := by
+  apply LinearMap.ext
+  intro f
+  simp [commutator_apply, smul_sub]
+
 /-- The linear map sending an operator to its commutator with a coordinate multiplication. -/
 def coordinateCommutator (i : Fin n) : OperatorEnd k n where
   toFun P := commutator P (MvPolynomial.X i)
-  map_add' P Q := by
-    apply LinearMap.ext
-    intro f
-    simp only [commutator_apply, LinearMap.add_apply, sub_eq_add_neg]
-    noncomm_ring
-  map_smul' c P := by
-    apply LinearMap.ext
-    intro f
-    simp [commutator_apply, smul_sub]
+  map_add' := commutator_coordinate_add k n i
+  map_smul' := commutator_coordinate_smul k n i
 
 @[simp]
 theorem coordinateCommutator_apply (i : Fin n) (P : Operator k n) :

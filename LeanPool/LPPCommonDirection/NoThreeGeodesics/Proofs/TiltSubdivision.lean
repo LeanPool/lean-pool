@@ -36,13 +36,13 @@ private theorem tilt_distance_eq_arclength_sub {h h' : ℝ × ℝ}
 
 private theorem tiltStrictlyBefore_of_arclength_lt
     (f : Direction → ℝ × ℝ)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     {ξ ζ : Direction} (h : tiltArclength (f ξ) < tiltArclength (f ζ)) :
     TiltStrictlyBefore (f ξ) (f ζ) := by
-  have hcoord : (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) := by
+  have hcoord : (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) := by
     by_contra hnot
-    have hrev : (ζ.1.1 : ℝ) ≤ (ξ.1.1 : ℝ) := le_of_not_gt hnot
+    have hrev : (ζ.val.1 : ℝ) ≤ (ξ.val.1 : ℝ) := le_of_not_gt hnot
     have hrevMono := hmono ζ ξ hrev
     have harc : tiltArclength (f ζ) ≤ tiltArclength (f ξ) := by
       unfold tiltArclength
@@ -61,7 +61,7 @@ step, `eq:chain-eta`.
 -/
 theorem exists_fine_strict_tilt_chain
     {f : Direction → ℝ × ℝ} (hf : Continuous f)
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (D : Set Direction) (hD : Dense D)
     (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
@@ -126,7 +126,7 @@ theorem exists_fine_direction_tilt_chain
     (μ : Measure ℝ)
     (hμ : NotAPointMass μ) (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (D : Set Direction) (hD : Dense D)
     (ζ₁ ζ₂ : Direction) (hζ₁ : ζ₁ ∈ D) (hζ₂ : ζ₂ ∈ D)
     (hζ : TiltStrictlyBefore (directionTilt g ζ₁) (directionTilt g ζ₂))
@@ -189,7 +189,7 @@ interior mesh point, `eq:chain-eta`.
 -/
 theorem exists_two_step_tilt_window
     {f : Direction → ℝ × ℝ}
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (η : ℕ → Direction) (N : ℕ) (hN : 2 ≤ N)
     (hstep : ∀ j < N, TiltStrictlyBefore (f (η j)) (f (η (j + 1))))
@@ -251,7 +251,7 @@ The sum of squared two-step spans is at most four times the mesh size times the 
 -/
 theorem two_step_tilt_spans_sq_le_four
     {f : Direction → ℝ × ℝ}
-    (hmono : ∀ ξ ζ : Direction, (ξ.1.1 : ℝ) ≤ (ζ.1.1 : ℝ) →
+    (hmono : ∀ ξ ζ : Direction, (ξ.val.1 : ℝ) ≤ (ζ.val.1 : ℝ) →
       (f ξ).1 ≤ (f ζ).1 ∧ (f ζ).2 ≤ (f ξ).2)
     (η : ℕ → Direction) (N : ℕ) (hN : 2 ≤ N)
     (ε : ℝ) (hε : 0 ≤ ε)

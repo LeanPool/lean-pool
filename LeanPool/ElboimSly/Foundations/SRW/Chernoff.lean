@@ -62,7 +62,7 @@ theorem IsSRW.tail_le_exp {Y : Ω → PathSpace 1} (hY : IsSRW P Y) (T : ℝ≥0
   rw [← Real.exp_add]
   apply Real.exp_le_exp.2
   have := cosh_sub_one_le h0 h1
-  have hT : (0 : ℝ) ≤ T := T.2
+  have hT : (0 : ℝ) ≤ T := T.val_nonneg
   nlinarith
 
 /-- Chernoff bound: one-sided. -/

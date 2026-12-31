@@ -191,8 +191,8 @@ theorem coeffEmb_algebraMap (r : ℚ) :
 variable (N) in
 theorem isRatio_coeffEmb {y : LaurentSeries ℚ} (hy : y ∈ modularFunctionFieldFull N) :
     IsRatio N (coeffEmb ℂ y) := by
-  change y ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ divisorExpansions N)
-    at hy
+  rw [modularFunctionFieldFull, ← IntermediateField.mem_toSubfield,
+    IntermediateField.adjoin_toSubfield] at hy
   induction hy using Subfield.closure_induction with
   | mem z hz =>
       rcases hz with ⟨r, rfl⟩ | ⟨d, hd0, hdN, rfl⟩

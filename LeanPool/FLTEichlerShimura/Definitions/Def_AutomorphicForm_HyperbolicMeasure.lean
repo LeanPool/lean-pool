@@ -92,7 +92,7 @@ private lemma measurable_density :
 private lemma density_ne_zero {w : ℂ} (hw : w ∈ Set.range (UpperHalfPlane.coe)) :
     ((((1 : ℝ≥0) / ‖w.im‖₊) ^ 2 : ℝ≥0) : ℝ≥0∞) ≠ 0 := by
   obtain ⟨τ, rfl⟩ := hw
-  have him : (τ : ℂ).im ≠ 0 := ne_of_gt τ.2
+  have him : (τ : ℂ).im ≠ 0 := ne_of_gt τ.coe_im_pos
   simp only [ne_eq, ENNReal.coe_eq_zero, pow_eq_zero_iff, OfNat.ofNat_ne_zero,
     not_false_eq_true, div_eq_zero_iff, one_ne_zero, nnNorm_eq_zero, false_or]
   exact him

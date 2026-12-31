@@ -196,7 +196,7 @@ private theorem grange :
     ∀ (S : Set (Real × Real)), ∀ (g : (↑(Set.Icc (0 : ℝ) (1 : ℝ)) : Type) → ℝ × ℝ), (Set.range g
         = S) → (
     let flip : Set.Icc (0 : Real) 1 → Set.Icc (0 : Real) 1 := fun t =>
-      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.2.2, sub_le_self 1 t.2.1⟩⟩
+      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.property.2, sub_le_self 1 t.property.1⟩⟩
     ∀ (flip_invol : Function.Involutive flip), ∀ (flip_cont : Continuous flip),
     let flipEquiv :
         Set.Icc (0 : Real) 1 ≃ Set.Icc (0 : Real) 1 :=
@@ -229,7 +229,7 @@ private theorem hsr :
             P3723T1PolygonalParameterization g), (P3934T1PolygonalSide U g s e) → (
     let flip :
         Set.Icc (0 : Real) 1 → Set.Icc (0 : Real) 1 := fun t =>
-      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.2.2, sub_le_self 1 t.2.1⟩⟩
+      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.property.2, sub_le_self 1 t.property.1⟩⟩
     ∀ (flip_invol : Function.Involutive flip), ∀ (flip_cont : Continuous flip),
     let flipEquiv :
         Set.Icc (0 : Real) 1 ≃ Set.Icc (0 : Real) 1 :=
@@ -272,7 +272,8 @@ private theorem hsr :
       apply (sub_le_iff_le_add).2
       rw [add_comm]
       exact (sub_le_iff_le_add).1 ht
-    let u : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.2.2, sub_le_self 1 t.2.1⟩⟩
+    let u : Set.Icc (0 : Real) 1 :=
+      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.property.2, sub_le_self 1 t.property.1⟩⟩
     have hloc := hseg u hlow' hupp'
     change g (flipHomeo t) = _
     rw [flipHomeo_apply]
@@ -303,7 +304,8 @@ private theorem hsr :
       apply (sub_lt_iff_lt_add).2
       rw [add_comm]
       exact (sub_lt_iff_lt_add).1 ht
-    let u : Set.Icc (0 : Real) 1 := ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.2.2, sub_le_self 1 t.2.1⟩⟩
+    let u : Set.Icc (0 : Real) 1 :=
+      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.property.2, sub_le_self 1 t.property.1⟩⟩
     have hloc := hside u hlow' hupp'
     have hneg := reverseLocal U (g u) B e hloc
     have hflip : flipHomeo t = u := by apply Subtype.ext; rfl
@@ -363,24 +365,16 @@ private theorem compareCore :
     ⟨g x, by rw [← hgrange]; exact ⟨x, rfl⟩⟩
   let hfun : Set.Icc (0 : Real) 1 → S := fun x =>
     ⟨h x, by rw [← hhrange]; exact ⟨x, rfl⟩⟩
-  have hgfun_inj : Function.Injective gfun := by
-    intro x y hxy
-    apply hginj
-    exact congrArg Subtype.val hxy
-  have hhfun_inj : Function.Injective hfun := by
-    intro x y hxy
-    apply hhinj
-    exact congrArg Subtype.val hxy
+  have hgfun_inj : Function.Injective gfun :=
+    fun _ _ hxy => hginj (congrArg Subtype.val hxy)
+  have hhfun_inj : Function.Injective hfun :=
+    fun _ _ hxy => hhinj (congrArg Subtype.val hxy)
   have hgfun_surj : Function.Surjective gfun := ArcComparisonCoreFacts.hgfun_surj S g hgrange
   have hhfun_surj : Function.Surjective hfun := ArcComparisonCoreFacts.hhfun_surj S h hhrange
   let ge : Set.Icc (0 : Real) 1 ≃ S := Equiv.ofBijective gfun ⟨hgfun_inj, hgfun_surj⟩
   let he : Set.Icc (0 : Real) 1 ≃ S := Equiv.ofBijective hfun ⟨hhfun_inj, hhfun_surj⟩
-  have hgfun_cont : Continuous gfun := by
-    apply Continuous.subtype_mk
-    exact hgcont
-  have hhfun_cont : Continuous hfun := by
-    apply Continuous.subtype_mk
-    exact hhcont
+  have hgfun_cont : Continuous gfun := hgcont.subtype_mk _
+  have hhfun_cont : Continuous hfun := hhcont.subtype_mk _
   let GH := Continuous.homeoOfEquivCompactToT2 (f := ge) hgfun_cont
   let HH := Continuous.homeoOfEquivCompactToT2 (f := he) hhfun_cont
   let phi : Set.Icc (0 : Real) 1 ≃ₜ Set.Icc (0 : Real) 1 := GH.trans HH.symm
@@ -582,7 +576,7 @@ theorem P3934T1ArcSideComparison (U V S : Set (Real × Real))
   · intro h
     rcases h with ⟨g, hgcont, hginj, hgrange, hga, hgb, s, hs⟩
     let flip : Set.Icc (0 : Real) 1 → Set.Icc (0 : Real) 1 := fun t =>
-      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.2.2, sub_le_self 1 t.2.1⟩⟩
+      ⟨1 - (t : Real), ⟨sub_nonneg.mpr t.property.2, sub_le_self 1 t.property.1⟩⟩
     have flip_invol : Function.Involutive flip := by
       intro t
       apply Subtype.ext
@@ -590,7 +584,7 @@ theorem P3934T1ArcSideComparison (U V S : Set (Real × Real))
     have flip_cont : Continuous flip := by
       dsimp [flip]
       apply Continuous.subtype_mk
-      exact continuous_const.sub continuous_subtype_val
+      exact continuous_const.sub continuous_subtypeVal
     let flipEquiv : Set.Icc (0 : Real) 1 ≃ Set.Icc (0 : Real) 1 :=
       { toFun := flip
         invFun := flip

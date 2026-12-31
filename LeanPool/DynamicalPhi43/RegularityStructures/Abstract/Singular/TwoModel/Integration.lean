@@ -314,7 +314,7 @@ theorem isAbstractIntegration_intSum :
     have h2 := hI.map_homogeneous α _ ha.2 hR
     intro s hs
     rcases s with i | j
-    · exact h1 i.1 hs
+    · exact h1 i.val hs
     · exact (congrFun (rightPart_intSum P I a) j).trans (h2 j hs)
   map_poly a ha hp := by
     have hl : leftPart P a = 0 := ((mem_polySubspaceSum_iff P).1 hp).1

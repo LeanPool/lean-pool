@@ -28,7 +28,7 @@ variable {P} {D : Data P} {p : ℕ} (D' : Data P) {e : ℕ}
 
 instance Data.instUbCastRealRrLogLx₁ [hq : Fact p.Prime] :
   D.HasLogUpper (D.ceilLogM p) (log D.logX₁) := D.hasLogUpper_of_le
-  (A := D.s) (clog_le_of_le_pow (by grw [← hq.1.two_le]; use D.nat_le_of_hasLogBound))
+  (A := D.s) (clog_le_of_le_pow (by grw [← hq.out.two_le]; use D.nat_le_of_hasLogBound))
 
 /-- If the prime p is served, then m divides the order of the place named by −p in the group of
 infinite places (ℤ/N₁)^×. -/
@@ -51,7 +51,7 @@ lemma Data.placeOfInt_mul_mem_tops_iff (o : Odd e) : ∀ τ ∈ D'.tops,
 
 variable {p : ℕ} [hq : Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)} {l : FinPlace D.E}
 
-lemma Data.p_mem_inducedPlace σ : ↑p ∈ (D'.inducedPlace σ).1 := natCast_mem_placeOfEmb _
+lemma Data.p_mem_inducedPlace σ : ↑p ∈ (D'.inducedPlace σ).asIdeal := natCast_mem_placeOfEmb _
 
 lemma Data.inducedPlace_mul σ τ : D'.inducedPlace (σ * τ) =
   τ • inducedPlace σ := by ext; simp [inducedPlace, phi_mul]
@@ -86,7 +86,7 @@ lemma Data.IsMarked.card_le (h : D.IsMarked Λ) : #Λ ≤ D.f :=
   card_le_card_of_surjOn inducedPlace fun _ ↦ by grind
 
 lemma Data.IsMarked.not_dvd_gProd_mul_N (h : D.IsMarked Λ) : ¬p ∣ D.gProd ∧ p ≠ D.N ∧
-  ¬p ∣ D.gProd * D.N := by grind [gProd, hq.1, g_prime, N_prime,
+  ¬p ∣ D.gProd * D.N := by grind [gProd, hq.out, g_prime, N_prime,
   (D.le_of_hasLogBound : D.x₁ ≤ D.N), !(D.le_of_hasLogBound : D.x₁ ≤ D.g _)]
 
 /-- If Λ is marked and the prime induced at ι by the infinite place σ, or its conjugate, lies in
@@ -96,7 +96,7 @@ lemma Data.IsMarked.notMem_thick (h : D.IsMarked Λ) σ (a : inducedPlace σ ∈
   let ⟨i, t, _, _, o, _⟩ : ∃ i, D.placeOfInt (-p) ^ i * σ ∈ D.tops ∧
     D.IsServed p := by grind [inducedPlace_eq_or_star_iff]
   simp_all [tops, placeClass_of_thick]
-  simpa [o₀, pow_right_comm _ i, ↓o.neg_pow] using congr((-$t ^ D.o₀ p).1))
+  simpa [o₀, pow_right_comm _ i, ↓o.neg_pow] using congr((-$t ^ D.o₀ p).val))
 
 /-- Let Λ be marked and G(c, l) a real function vanishing for l outside Λ. Then ∑_τ G(w_j(τ),
 l(τ)) = ∑_τ G(w_j(τ), conj l(τ)), with l(τ) the prime induced by τ at ι. -/
@@ -106,7 +106,7 @@ lemma Data.IsMarked.sum_inducedPlace_sub_star_eq_zero (h : D.IsMarked Λ) j (G :
   rw [sum_sub_distrib, Fintype.sum_equiv (.mulLeft (D.placeOfInt (-p))), sub_self]
   simp; grind [notMem_thick, (D.inducedPlace_neg_pow_mul_of_odd · odd_one)]
 
-lemma Data.IsMarked.p_mem (h : D.IsMarked Λ) (a : l ∈ Λ) : ↑p ∈ l.1 := by grind
+lemma Data.IsMarked.p_mem (h : D.IsMarked Λ) (a : l ∈ Λ) : ↑p ∈ l.asIdeal := by grind
 
 lemma Data.IsMarked.valuation_p (h : D.IsMarked Λ) (a : l ∈ Λ) : l.valuation D.E p = .exp (-1) := by
   erw [l.valuation_of_algebraMap p, intValuation_p] <;> grind
@@ -116,14 +116,17 @@ lemma Data.IsMarked.star_ne (h : D.IsMarked Λ) (a : l ∈ Λ) : l.IsSplit := by
 lemma Data.IsMarked.maxCompactAt_le_columnLevel (h : D.IsMarked Λ) (a : l ∈ Λ) :
     maxCompactAt _ l ≤ D.columnLevel 0 := (inf_supportedOn_le_principalLevel
   (by grind [not_dvd_gProd_mul_N, =_ l.natCast_mem_iff_dvd, piGBar_mul_star, π_mul_star,
-  l.2.mul_mem_iff_mem_or_mem, mem_star_place, star_mul])).trans (principalLevel_le_columnLevel ..)
+  l.isPrime.mul_mem_iff_mem_or_mem, mem_star_place, star_mul])).trans (principalLevel_le_columnLevel
+  ..)
 
 /-- For p < x₁ and a marked prime l, the O_ι-linear operator p^{A_l} T_{l,𝔯} on columns, with
 A_l = `Data.markExponent` and 𝔯 least with m ≤ p^𝔯. -/
 noncomputable def Data.IsMarked.markOperator (h : D.IsMarked Λ) (l : Λ) :
   Module.End embValRing D.Column := .restrictScalars _
-  <| (p : ℂ) ^ markExponent l.1 • (heckeSplit _ (h.star_ne l.2) (D.ceilLogM p)).restrict fun _ a ↦
-  heckeSplit_mem_levelSpace _ _ (levelSpace_anti (h.maxCompactAt_le_columnLevel l.2) a) IsLevel.le a
+  <| (p : ℂ) ^ markExponent l.val • (heckeSplit _ (h.star_ne l.property) (D.ceilLogM p)).restrict
+      fun _ a ↦
+  heckeSplit_mem_levelSpace _ _ (levelSpace_anti (h.maxCompactAt_le_columnLevel l.property) a)
+      IsLevel.le a
 
 /-- The number (1/(p−1) − ρ_p)L − ((1 − (p/d))/2)·C − fn³(⌊log_p L⌋ + 1), L the boxes in columns
 of height below n, C a sum of coupling counts `couplingCount`; compare `norm_schurJet_le`. -/
@@ -150,9 +153,9 @@ lemma Data.collisionSum_le {S o} (h : ∀ {τ e}, D.IsCollision p S τ e → o �
     split
     · simp only [norm_div, RCLike.norm_natCast, norm_pow, ne_eq, OfNat.ofNat_ne_zero,
         not_false_eq_true, mul_div_cancel_right₀, pow_add, ← div_div]
-      bound [cast_le (α := ℝ).2 q.1.two_le]
+      bound [cast_le (α := ℝ).2 q.out.two_le]
     · simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, mul_div_cancel_right₀]
-      bound [cast_le (α := ℝ).2 q.1.two_le]
+      bound [cast_le (α := ℝ).2 q.out.two_le]
 
 /-- Let p < x₁ be a prime with χ_K(p) ≠ 1 that is not served. Then m times the sum of a/p^e over
 all collisions (τ, e), no place being excluded (`Data.collisionSum` at the empty set), is at
@@ -165,8 +168,8 @@ lemma Data.mul_collisionSum_le_loss (H : D.IsSmallNonsplit p) (h : ¬D.IsServed 
     grind
   grw [collisionSum_le (o := D.ceilLogM p + 1) (by grind [IsServed, IsCollision.ne_and_odd_and_dvd,
     IsCollision, chiK_cases, Odd.of_dvd_nat,
-    → le_of_dvd]), le_pow_clog q.1.one_lt D.m, ← ceilLogM]
-  have := q.1.ne_zero; simp [pow_succ, field]
+    → le_of_dvd]), le_pow_clog q.out.one_lt D.m, ← ceilLogM]
+  have := q.out.ne_zero; simp [pow_succ, field]
 
 /-- If Λ is full (`Data.IsFullMark`), the sum `Data.collisionSum` of a/p^e over the collisions (τ,
 e) outside the even places of Λ is zero. -/
@@ -196,9 +199,11 @@ f(log b)²a/(pm), with coll = `Data.collisionSum` p ev. -/
 lemma Data.le_jetExponent (hj : j < D.m) (H : D.IsSmallNonsplit p) ev :
   D.gain p / D.m - D.collisionSum p ev + (1 - chiK P.d p) / 2 * #(D.tops ∩ ev) * (D.a / D.x₁) -
   D.f * D.logB ^ 2 * (D.a / p) / D.m ≤ D.jetExponent p j ev := by
-  obtain ⟨o, _, hs⟩ := q.1.two_le, D.hasLogUpper_of_le (D.n_mono hj), lowColumns_lowBoxes_bounds hj
-  rw [gain, mul_div_cancel_left₀ _ (mod_cast by lia), jetExponent, mul_div_assoc]; set N :=
-    boxes D.κ _
+  obtain ⟨o, _, hs⟩ := q.out.two_le, D.hasLogUpper_of_le (D.n_mono hj),
+      lowColumns_lowBoxes_bounds hj
+  rw [gain, mul_div_cancel_left₀ _ (mod_cast by lia), jetExponent, mul_div_assoc]
+  dsimp only
+  set N := boxes D.κ _
   generalize v : (D.a / p / _ : ℝ) = u; have z : N = #D.tops * D.a + ∑ σ, (D.lowBoxes j σ : ℝ) := by
     simp [N, lowBoxes, sum_ite, filter_ne', (by grind [n] : 1 < D.n (j + 1))]; simp [κ]
   have ⟨h3, _⟩ : D.x ^ 60 ≤ u ∧ 0 ≤ u := by grw [← v, H.1]; use D.le_of_hasLogBound; bound
@@ -250,7 +255,7 @@ lemma Data.le_jetExponent (hj : j < D.m) (H : D.IsSmallNonsplit p) ev :
       have targetBoxes := (hs σ').2.2.trans (add_le_add (le_refl _) h3)
       have sourceTop : D.a / D.x₁ ≤ D.a / p := by
         apply div_le_div_of_nonneg_left D.a.cast_nonneg
-        · exact_mod_cast q.1.pos
+        · exact_mod_cast q.out.pos
         · exact H.1.le
       have targetColumns := (hs σ').2.1.trans (add_le_add (le_refl _) h3)
       grind only [min_le_left, min_le_right, nominalWeight_nonneg]
@@ -260,7 +265,7 @@ the sum over the even places σ (those inducing a prime in Λ), with δ_p = `Dat
 lemma Data.IsMarked.sum_lowColumns_le (hj : j < D.m) [PadicPlace p] (H :
   IsMarked Λ) : #Λ * D.deltaP p + D.ceilLogM p * ∑ σ
   ∈ evenPlaces Λ, D.lowColumns j σ ≤ D.loss p / D.m + #(D.tops ∩ evenPlaces Λ) * (D.a / D.x₁) := by
-  rcases D.hasLogUpper_of_le_of_nonneg H.4.1.le, q.1.pos
+  rcases D.hasLogUpper_of_le_of_nonneg H.nonsplit.1.le, q.out.pos
   grw [cast_sum, mul_sum, sum_le_sum (g := fun σ ↦ D.a / p / D.m + ite (σ ∈ D.tops)
     (D.a / D.x₁) 0) fun σ a ↦ ?_, ← le_loss, H.card_le, deltaP]
   · simp only [cast_mul, cast_add, sum_add_distrib, sum_const, nsmul_eq_mul, sum_ite_mem,
@@ -269,11 +274,11 @@ lemma Data.IsMarked.sum_lowColumns_le (hj : j < D.m) [PadicPlace p] (H :
   · simp only [mem_filter, mem_univ, true_and] at a
     grw [(lowColumns_lowBoxes_bounds hj σ).2.1, nominalWeight,
       ite_eq_right (H.notMem_thick σ (.inl a))]
-    obtain ⟨⟨_, _, _, e⟩, c | c⟩ := H.2 ⟨_, a⟩, le_total p D.m
+    obtain ⟨⟨_, _, _, e⟩, c | c⟩ := H.served ⟨_, a⟩, le_total p D.m
     · grw [c]
       split <;> simpa using D.le_of_hasLogBound
     · rw [ceilLogM, clog_eq_one D.nat_le_of_hasLogBound c] at *
-      grw [ite_eq_left (by grind [inducedPlace_eq_or_star_iff, H.3, tops, one_pow, o₀,
+      grw [ite_eq_left (by grind [inducedPlace_eq_or_star_iff, H.served_top, tops, one_pow, o₀,
         orderOf_eq_one_iff]), add_comm]
       simpa using D.le_of_hasLogBound
 

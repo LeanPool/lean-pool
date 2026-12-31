@@ -278,7 +278,7 @@ theorem valuation_XClass_lt_valuation_YClass {x_S y_S : K} (hxy : (W⁄K).Nonsin
     simp only [map_mul] at hmul
     rw [hq, mul_one] at hmul
     rw [← hmul]
-    exact mul_lt_of_lt_one_right (zero_lt_iff.mpr ht0) hs
+    exact mul_lt_of_lt_one_right (pos_iff_ne_zero.mpr ht0) hs
   · have ht1 : v (ι t₀) = 1 := by rw [hι, HeightOneSpectrum.valuation_eq_one_iff_notMem]; exact ht
     rw [ht1]
     exact hu_lt
@@ -317,7 +317,7 @@ theorem one_lt_valuation_transEquiv_genericX {x_S y_S : K} (hxy : (W⁄K).Nonsin
   set ℓ := (genericY W K - (Algebra.ofId K (W⁄K).FunctionField) y_S) /
     (genericX W K - (Algebra.ofId K (W⁄K).FunctionField) x_S) with hℓ
   have hℓ1 : 1 < v ℓ := by
-    rw [hℓ, ht', hu', map_div₀, one_lt_div₀ (zero_lt_iff.mpr hu0)]
+    rw [hℓ, ht', hu', map_div₀, one_lt_div₀ (pos_iff_ne_zero.mpr hu0)]
     exact hlt
   have hℓ0 : 0 < v ℓ := lt_trans zero_lt_one hℓ1
   have ha1 : (W⁄(W⁄K).FunctionField).a₁ = algebraMap F (W⁄K).FunctionField W.a₁ := rfl

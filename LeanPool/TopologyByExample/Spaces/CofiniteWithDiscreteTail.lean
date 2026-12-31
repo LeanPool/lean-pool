@@ -178,7 +178,7 @@ theorem arcConnectedSpace_of_isOpen {U : Set CofiniteWithDiscreteTail} (hU : IsO
     ((toFinite ({x.val, y.val} : Set CofiniteWithDiscreteTail)).preimage inl_injective.injOn)
   have hmk : #(Gᶜ : Set ℝ) = #ℝ :=
     Cardinal.mk_compl_of_infinite G
-      (hG.lt_aleph0.trans_le (Cardinal.aleph0_le_continuum.trans Cardinal.mk_real.ge))
+      (hG.mk_lt_aleph0.trans_le (Cardinal.aleph0_le_continuum.trans Cardinal.mk_real.ge))
   obtain ⟨e⟩ : Nonempty (I ↪ (Gᶜ : Set ℝ)) := by
     rw [← Cardinal.lift_mk_le', Cardinal.mk_unitInterval, Cardinal.lift_continuum, hmk,
       Cardinal.lift_uzero]

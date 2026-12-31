@@ -228,7 +228,7 @@ theorem realSubquotientEquiv_project (x : ℝ ⊗[ℚ] P) :
       ((Q.baseChange ℝ).comap (P.baseChange ℝ).subtype).mkQ (realificationSubmoduleEquiv P x) := by
   have hx : (Q.comap P.subtype).mkQ.baseChange ℝ x =
       realSubquotientProjection P Q (realificationSubmoduleEquiv P x) := by
-    simp only [realSubquotientProjection, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [realSubquotientProjection, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply]
   rw [hx]
   dsimp only [realSubquotientEquiv, LinearEquiv.trans_apply]

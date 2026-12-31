@@ -91,7 +91,7 @@ private theorem exists_bottParityComparison (e : V ≃L[ℂ] W)
     have hp : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i).map
         Fm.toLinearMap ≤ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ W) i := by
       simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-      exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
+      exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
     exact (Submodule.map_le_iff_le_comap.mp hp) ha
   have hparityG (i : ZMod 2) (b : ExteriorAlgebra ℂ W)
       (hb : b ∈ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ W) i) :
@@ -103,7 +103,7 @@ private theorem exists_bottParityComparison (e : V ≃L[ℂ] W)
     have hp : (CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ W) i).map
         Gm.toLinearMap ≤ CliffordAlgebra.evenOdd (0 : QuadraticForm ℂ V) i := by
       simp only [CliffordAlgebra.evenOdd, Submodule.map_iSup, Submodule.map_pow]
-      exact iSup_mono (fun n ↦ pow_le_pow_left' hrange n.val)
+      exact iSup_mono (fun n ↦ pow_le_pow_left hrange n.val)
     exact (Submodule.map_le_iff_le_comap.mp hp) hb
   have hGF : Gm.comp Fm = AlgHom.id ℂ (ExteriorAlgebra ℂ V) := by
     apply ExteriorAlgebra.hom_ext
@@ -312,7 +312,7 @@ private theorem bottMetricPathProperties
       intro p
       rfl
     have ht : Continuous (fun p : (unitInterval × V) × PV i ↦ (p.1.1 : ℂ)) :=
-      Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_fst.fst)
+      Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_fst.fst)
     have hinputV : Continuous (fun p : (unitInterval × V) × PV i ↦ (p.1.2, p.2)) :=
       continuous_fst.snd.prodMk continuous_snd
     have hcv := (continuous_cliffordSymbolParity (V := V) i).comp hinputV
@@ -400,12 +400,12 @@ private theorem exists_bottCutoffTransport
       rw [continuousOn_iff_continuous_domRestrict]
       let v : {p : V × PV 1 // p.1 ≠ 0} → {x : V // x ≠ 0} :=
         fun p ↦ ⟨p.val.1, p.property⟩
-      have hv : Continuous v := (continuous_fst.comp continuous_subtype_val).subtype_mk _
+      have hv : Continuous v := (continuous_fst.comp continuous_subtypeVal).subtype_mk _
       have hinv := (continuous_cliffordSymbolParityEquiv_symm 0).comp
-        (hv.prodMk (continuous_snd.comp continuous_subtype_val))
+        (hv.prodMk (continuous_snd.comp continuous_subtypeVal))
       exact (hCcontinuous 0).comp
-        (((ρ.continuous.comp (continuous_fst.comp continuous_subtype_val)).prodMk
-          (continuous_fst.comp continuous_subtype_val)).prodMk hinv) |>.congr
+        (((ρ.continuous.comp (continuous_fst.comp continuous_subtypeVal)).prodMk
+          (continuous_fst.comp continuous_subtypeVal)).prodMk hinv) |>.congr
           (fun p ↦ by
             change C (ρ p.val.1) p.val.1 0
               ((cliffordSymbolParityEquiv p.val.1 p.property 0).symm p.val.2) = T p.val.1 p.val.2

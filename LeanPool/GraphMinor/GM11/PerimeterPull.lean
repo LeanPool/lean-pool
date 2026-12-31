@@ -69,10 +69,10 @@ theorem exists_height (h : C(Circle × I, S')) [T1Space S'] {z₀ : S'} (hz : �
   · change (0 : ℝ) < min (δ / 2) 1
     positivity
   · intro z t ht hzt
-    have ht' : t.1 ≤ min (δ / 2) 1 := ht
+    have ht' : t.val ≤ min (δ / 2) 1 := ht
     have hmem : t ∈ Metric.ball (0 : I) δ := by
       rw [Metric.mem_ball, Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero,
-        abs_of_nonneg t.2.1]
+        abs_of_nonneg t.property.1]
       linarith [min_le_left (δ / 2) (1 : ℝ)]
     exact hball hmem ⟨(z, t), hzt, rfl⟩
 
@@ -134,7 +134,7 @@ theorem pull_collar [T2Space S'] {f : S → S'} {g : S' → S} {z₀ : S'}
     exact ContinuousAt.comp (f := fun p => h' (k p)) (hgc _ (hne p)) hk⟩
   have hfh : ∀ p, f (h p) = h' (k p) := fun p => hfg _ (hne p)
   have hpos : ∀ {t : I}, 0 < t → 0 < ε * t := fun {t} ht => by
-    change (0 : ℝ) < ε.1 * t.1
+    change (0 : ℝ) < ε.val * t.val
     exact mul_pos hε ht
   refine ⟨h, ?_, ?_, ?_, ?_⟩
   · rintro ⟨z, t⟩ ht ⟨z', t'⟩ ht' heq
@@ -142,8 +142,8 @@ theorem pull_collar [T2Space S'] {f : S → S'} {g : S' → S} {z₀ : S'}
     have h₂ := hinj (hpos ht) (hpos ht') h₁
     have h₃ : z = z' := congrArg Prod.fst h₂
     have h₄ : ε * t = ε * t' := congrArg Prod.snd h₂
-    have h₅ : ε.1 * t.1 = ε.1 * t'.1 := congrArg Subtype.val h₄
-    have h₆ : t.1 = t'.1 := mul_left_cancel₀ (ne_of_gt hε) h₅
+    have h₅ : ε.val * t.val = ε.val * t'.val := congrArg Subtype.val h₄
+    have h₆ : t.val = t'.val := mul_left_cancel₀ (ne_of_gt hε) h₅
     exact Prod.ext h₃ (Subtype.ext h₆)
   · intro p hp
     rw [hfh]
@@ -158,19 +158,20 @@ theorem pull_collar [T2Space S'] {f : S → S'} {g : S' → S} {z₀ : S'}
       · rintro (hx | ⟨p, hp, rfl⟩)
         · exact Or.inl hx
         · refine Or.inr ⟨k p, ?_, (hfh p).symm⟩
-          have hp' : p.2.1 < 1 := hp
-          change ε.1 * p.2.1 < ε.1
-          have hε' : (0 : ℝ) < ε.1 := hε
+          have hp' : p.2.val < 1 := hp
+          change ε.val * p.2.val < ε.val
+          have hε' : (0 : ℝ) < ε.val := hε
           nlinarith
       · rintro (hx | ⟨p, hp, hpe⟩)
         · exact Or.inl hx
         · refine Or.inr ?_
-          have hp' : p.2.1 < ε.1 := hp
-          have hε' : (0 : ℝ) < ε.1 := hε
-          let t : I := ⟨p.2.1 / ε.1, div_nonneg p.2.2.1 hε'.le, (div_le_one hε').mpr hp'.le⟩
+          have hp' : p.2.val < ε.val := hp
+          have hε' : (0 : ℝ) < ε.val := hε
+          let t : I := ⟨p.2.val / ε.val, div_nonneg p.2.property.1 hε'.le,
+              (div_le_one hε').mpr hp'.le⟩
           have hk : k (p.1, t) = p := by
             refine Prod.ext rfl (Subtype.ext ?_)
-            change ε.1 * (p.2.1 / ε.1) = p.2.1
+            change ε.val * (p.2.val / ε.val) = p.2.val
             field_simp
           refine ⟨(p.1, t), (div_lt_one hε').mpr hp', ?_⟩
           change g (h' (k (p.1, t))) = x

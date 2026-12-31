@@ -49,7 +49,7 @@ theorem infra_84_joint_diag {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   have hb : #F.M.bIdx < ℵ₀ := by
     have : Finite F.M.bIdx :=
       Finite.of_equiv _ (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
-    exact Cardinal.lt_aleph0_of_finite _
+    exact Cardinal.mk_lt_aleph0 _
   have hσ : #((ι ⊕ F.M.bIdx) ⊕ β) < F.ν := by
     have hιb : #(ι ⊕ F.M.bIdx) < F.ν := by
       rw [mk_sum, lift_id, lift_id]

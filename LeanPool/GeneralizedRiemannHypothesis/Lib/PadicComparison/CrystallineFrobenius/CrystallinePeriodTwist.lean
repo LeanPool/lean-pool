@@ -26,10 +26,10 @@ noncomputable def crystallineTestRingTwist {p : ℕ} [ThePrime p]
       m • algebraMap Ainf Amax v = algebraMap Ainf Amax (m • v)) :=
   let F := toRingHom FrobGal Amax (a, γ)
   Functor.whiskerRight ((baseChangeTranspose (PadicTest.twist γ ⋙ tilt ⋙
-      wittFunctor) (tilt ⋙ wittFunctor ⋙ algBaseChange _ ⋙ @restrictAlg _ _ _ _ F.toAlgebra)).2
-      ⟨fun c ↦ CommAlg.homOfRingHom (includeRight.1.comp
+      wittFunctor) (tilt ⋙ wittFunctor ⋙ algBaseChange _ ⋙ @restrictAlg _ _ _ _ F.toAlgebra)).invFun
+      ⟨fun c ↦ CommAlg.homOfRingHom (includeRight.toRingHom.comp
       (map (iterateFrobenius c.TiltRing p a))) fun _ ↦ .trans (congrArg (tmul _ 1) (ext fun _ ↦ by
-      exact congr($(tiltMap_comp ..)^_).trans (map_pow ..).symm)) ((includeRight.2 _).trans
+      exact congr($(tiltMap_comp ..)^_).trans (map_pow ..).symm)) ((includeRight.commutes' _).trans
       congr($(hA ..) ⊗ₜ _).symm), by intros; ext; exact congrArg (tmul _ 1) (ext fun _ ↦ (map_pow
       (tiltMap ..) ..).symm)⟩) (restrictAlg ℤ _ ⋙ algCompletion ℤ p ⋙ forget₂ _ CommRingCat)
 
@@ -168,9 +168,10 @@ noncomputable def crystallinePeriodTwist {p : ℕ} [ThePrime p]
   let τ := crystallineTestRingTwist a γ hA
   have hτ := @crystallineTestRingTwist_tmul p _ _ a γ hA
   let β := (baseChangeTranspose (_ ⋙ _ ⋙ periodAlg ..) ((_ ⋙ periodAlg ..) ⋙ algBaseChange Bcris ⋙
-    @restrictAlg _ _ _ _ (toRingHom FrobGal _ (a, γ)).toAlgebra)).2 ⟨fun c ↦ CommAlg.homOfRingHom
-    (includeRight.1.comp (τ c).hom) fun _ ↦ .trans congr(1 ⊗ₜ $(hτ rfl (map_one _)))
-    ((includeRight.2 _).trans congr($(smul_algebraMap_eq_algebraMap_smul ..) ⊗ₜ _).symm),
+    @restrictAlg _ _ _ _ (toRingHom FrobGal _ (a, γ)).toAlgebra)).invFun ⟨fun c ↦
+    CommAlg.homOfRingHom
+    (includeRight.toRingHom.comp (τ c).hom) fun _ ↦ .trans congr(1 ⊗ₜ $(hτ rfl (map_one _)))
+    ((includeRight.commutes' _).trans congr($(smul_algebraMap_eq_algebraMap_smul ..) ⊗ₜ _).symm),
     by intros; ext; exact congr(1 ⊗ₜ $(τ.naturality_apply ..))⟩
   exact ⟨PadicTest.twist γ, Functor.whiskerRight β
     (restrictAlg ℤ Bcris ⋙ moduleCoeff (asModules (𝟭 _)))⟩

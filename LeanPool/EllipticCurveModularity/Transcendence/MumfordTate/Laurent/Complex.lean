@@ -12,6 +12,7 @@ public import LeanPool.EllipticCurveModularity.Transcendence.Shared.TaylorSeries
 public import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!
 # Evaluating complex Laurent series
@@ -93,7 +94,7 @@ lemma HasSumAt.mul (hs : s.HasSumAt z x) (ht : t.HasSumAt z y) (hz : z ≠ 0) :
   · rw [coeff_mul, Finset.sum_mul, ← Finset.sum_attach (F i)]
     refine (hasSum_fintype _).congr_fun fun j => ?_
     dsimp [g]
-    rw [mul_mul_mul_comm, ← zpow_add₀ hz, (Finset.mem_antidiagonal.mp j.2).2.2]
+    rw [mul_mul_mul_comm, ← zpow_add₀ hz, (Finset.mem_antidiagonal.mp j.property).2.2]
 
 lemma HasSumAt.pow (hs : s.HasSumAt z x) (hz : z ≠ 0) (n : ℕ) :
     HasSumAt (s ^ n) z (x ^ n) := by

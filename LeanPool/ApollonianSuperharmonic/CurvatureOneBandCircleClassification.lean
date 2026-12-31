@@ -24,8 +24,8 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 namespace ApollonianSuperharmonic
 
 theorem CurvatureOneBandCircleClassification (C : BandCircle)
-    (hc : C.1.1.1 = 1) :
-    ∃ z : GaussianInt, C.1.1 = (1, 1 + 2 * z) := by
+    (hc : C.val.val.1 = 1) :
+    ∃ z : GaussianInt, C.val.val = (1, 1 + 2 * z) := by
 -- BODY
   have invariant : ∀ q : Fin 4 → CircleCoordinates,
       SemiProperQuadruple q → ∀ k : Fin 4, (q k).1 = 1 →
@@ -87,7 +87,7 @@ theorem CurvatureOneBandCircleClassification (C : BandCircle)
         · exact ih 0 hk
         · exact ih 2 hk
         · exact ih 3 hk
-  rcases C.1.2.2 with ⟨q, hq, j, hj⟩
+  rcases C.val.property.2 with ⟨q, hq, j, hj⟩
   have hjcurv : (q j).1 = 1 := by
     simpa [hj] using hc
   rcases invariant q hq j hjcurv with ⟨z, hz⟩

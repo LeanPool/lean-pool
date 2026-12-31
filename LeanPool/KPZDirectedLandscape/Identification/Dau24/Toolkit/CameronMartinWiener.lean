@@ -216,12 +216,12 @@ theorem dau24_map_add_cmShift (τ : ι → ℝ≥0) (α : ι → ℝ) :
     (Measure.isProbabilityMeasure_map_iff mshift.aemeasurable).2 inferInstance
   apply eq_of_finset_eval_map_eq_on_dense _ _ Set.univ dense_univ
   intro F
-  have mE : Measurable (fun f : C(ℝ≥0, ℝ) => fun u : F => f u.1.1) :=
+  have mE : Measurable (fun f : C(ℝ≥0, ℝ) => fun u : F => f u.val.val) :=
     Measurable.of_eval fun u => ContinuousMap.measurable_eval _
   ext B hB
   rw [Measure.map_apply mE hB, Measure.map_apply mE hB, Measure.map_apply mshift (mE hB),
     withDensity_apply _ (mE hB)]
-  have h := dau24_lintegral_eval_tilt τ α (fun u : F => u.1.1) (B.indicator 1)
+  have h := dau24_lintegral_eval_tilt τ α (fun u : F => u.val.val) (B.indicator 1)
     (measurable_one.indicator hB)
   rw [← lintegral_indicator_one (mshift (mE hB)), ← lintegral_indicator (mE hB)]
   convert h.symm using 2

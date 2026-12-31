@@ -613,6 +613,17 @@ def exactGlobalHistoryFinPsi
       exact normalizeOrDefault_norm _ _
         (exactPaddedDefault_norm G n S D r)⟩
 
+theorem exactGlobalHistoryFinPsi_val
+    (G : Game X Y A B) (n : ℕ) (S : Strategy (G.repeat n))
+    (D : Finset (Fin n))
+    (r : ExactHistoryFlag X Y A B D)
+    (x : X) (y : Y) :
+    (exactGlobalHistoryFinPsi G n S D r x y).val =
+      exactGlobalHistoryFinReindex G n S D
+        (exactGlobalHistoryVector G n S D r
+          (exactPsi G n S D r x y)) :=
+  rfl
+
 private theorem exactGlobalHistoryFinVector_sub_norm
     (G : Game X Y A B) (n : ℕ) (S : Strategy (G.repeat n))
     (D : Finset (Fin n)) (r : ExactHistoryFlag X Y A B D)
@@ -3962,8 +3973,8 @@ theorem exactReverseAliceConditionalSeedLaw_weight_cancel
   · have hempty : side = ∅ := Finset.not_nonempty_iff_eq_empty.mp hside
     subst side
     simp only [reversePartitionWeight_empty, exactReverseAliceConditionalSeedLaw,
-      Finset.not_nonempty_empty, ↓reduceDIte, zero_mul, exactReverseLeftSide, insert_ne_empty,
-      ↓reduceIte]
+      Finset.not_nonempty_empty, ↓reduceDIte, zero_mul, exactReverseLeftSide,
+      (Finset.insert_nonempty _ _).ne_empty, ↓reduceIte]
 
 theorem exactReverseBobConditionalSeedLaw_weight_cancel
     {M : Type*} [Fintype M] [DecidableEq M]
@@ -3982,8 +3993,8 @@ theorem exactReverseBobConditionalSeedLaw_weight_cancel
   · have hempty : side = ∅ := Finset.not_nonempty_iff_eq_empty.mp hside
     subst side
     simp only [reversePartitionWeight_empty, exactReverseBobConditionalSeedLaw,
-      Finset.not_nonempty_empty, ↓reduceDIte, zero_mul, exactReverseRightSide, insert_ne_empty,
-      ↓reduceIte]
+      Finset.not_nonempty_empty, ↓reduceDIte, zero_mul, exactReverseRightSide,
+      (Finset.insert_nonempty _ _).ne_empty, ↓reduceIte]
 
 private def exactReverseSideContextWeight
     {M : Type*} [Fintype M] [DecidableEq M]

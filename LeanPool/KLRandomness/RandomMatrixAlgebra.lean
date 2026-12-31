@@ -85,7 +85,9 @@ values on the selected columns. -/
 theorem evaluationMap_surjective {φ : Module.Dual K V} (hφ : φ ≠ 0)
     (T : Finset ι) : Function.Surjective (evaluationMap φ T) := by
   classical
-  obtain ⟨u, hu⟩ := (LinearMap.surjective hφ) 1
+  obtain ⟨v, hv⟩ := DFunLike.ne_iff.mp hφ
+  obtain ⟨u, hu⟩ : ∃ u, φ u = 1 :=
+    ⟨(φ v)⁻¹ • v, by rw [map_smul, smul_eq_mul, inv_mul_cancel₀ hv]⟩
   intro y
   refine ⟨fun i => if hi : i ∈ T then y ⟨i, hi⟩ • u else 0, ?_⟩
   ext t

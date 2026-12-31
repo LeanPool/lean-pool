@@ -248,8 +248,8 @@ noncomputable def stabilizedSubspace {m : ℕ} (g : Fin m → (Fin n → Fin 4))
 theorem mem_stabilizedSubspace {m : ℕ} {g : Fin m → (Fin n → Fin 4)}
     {v : (Fin n → Fin 2) → ℂ} :
     v ∈ stabilizedSubspace g ↔ ∀ i, (pauliString (g i)).mulVec v = v := by
-  simp only [stabilizedSubspace, Submodule.mem_iInf, LinearMap.mem_eqLocus, Matrix.toLin'_apply,
-    LinearMap.id_apply]
+  simp only [stabilizedSubspace, Submodule.mem_iInf, LinearMap.mem_eqLocus, Matrix.toLin'_apply',
+    Matrix.mulVecLin_apply, LinearMap.id_apply]
 
 /-- The **stabilizer projector** `P_S = 2^{-m} · ∏_j (I + P_{gⱼ}) = ∏_j (I + P_{gⱼ})/2`. For
 commuting generators this is the orthogonal projector onto the stabilized subspace `V_S`. -/
@@ -272,8 +272,9 @@ theorem stabilizerProjector_isProj {m : ℕ} (g : Fin m → (Fin n → Fin 4))
   refine ⟨fun v => ?_, fun v hv => ?_⟩
   · rw [mem_stabilizedSubspace]
     intro i
-    rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, stabilizerProjector_absorb g hcomm i]
-  · rw [Matrix.toLin'_apply, stabilizerProjector, Matrix.smul_mulVec,
+    rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_mulVec,
+      stabilizerProjector_absorb g hcomm i]
+  · rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, stabilizerProjector, Matrix.smul_mulVec,
       stabilizerProduct_mulVec g v (mem_stabilizedSubspace.mp hv), smul_smul,
       inv_mul_cancel₀ (pow_ne_zero m two_ne_zero), one_smul]
 
@@ -296,7 +297,7 @@ theorem stabilizedSubspace_finrank_mul {m : ℕ} (g : Fin m → (Fin n → Fin 4
   -- `finrank V_S = trace P_S = 2^{-m} · 2^n`.
   have htrace :
       (stabilizerProjector g).trace = (Module.finrank ℂ (stabilizedSubspace g) : ℂ) := by
-    rw [← Matrix.trace_toLin'_eq]; exact (stabilizerProjector_isProj g hcomm).trace
+    rw [← Matrix.trace_mulVecLin_eq]; exact (stabilizerProjector_isProj g hcomm).trace
   rw [stabilizerProjector, Matrix.trace_smul, stabilizerProduct_trace g hindep, smul_eq_mul]
     at htrace
   have key : (Module.finrank ℂ (stabilizedSubspace g) : ℂ) * (2 : ℂ) ^ m = (2 : ℂ) ^ n := by

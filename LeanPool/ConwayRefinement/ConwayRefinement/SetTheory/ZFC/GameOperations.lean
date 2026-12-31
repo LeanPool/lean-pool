@@ -204,7 +204,7 @@ theorem moves_ofSets_right (s t : Set GameCode.{u}) [Small.{u} s] [Small.{u} t] 
 
 /-- The ZFC set of option codes for one player. -/
 def optionCodes (p : Player) (x : GameCode.{u}) : ZFSet.{u} :=
-  ZFSet.range fun y : x.moves p ↦ (y.1 : ZFSet.{u})
+  ZFSet.range fun y : x.moves p ↦ (y.val : ZFSet.{u})
 
 @[simp]
 theorem mem_optionCodes {p : Player} {x : GameCode.{u}} {z : ZFSet.{u}} :
@@ -255,8 +255,8 @@ theorem mem_moves_of_coe_eq_pair {x y : GameCode.{u}} {L R : ZFSet.{u}}
 /-- Forming a game code from option sets produces their intrinsic Kuratowski ordered pair. -/
 theorem coe_ofSets (s t : Set GameCode.{u}) [Small.{u} s] [Small.{u} t] :
     (ofSets s t : ZFSet.{u}) = ZFSet.pair
-      (ZFSet.range fun y : s ↦ (y.1 : ZFSet.{u}))
-      (ZFSet.range fun y : t ↦ (y.1 : ZFSet.{u})) := by
+      (ZFSet.range fun y : s ↦ (y.val : ZFSet.{u}))
+      (ZFSet.range fun y : t ↦ (y.val : ZFSet.{u})) := by
   rw [coe_eq_pair]
   apply congrArg₂ ZFSet.pair <;> apply ZFSet.ext <;> intro z <;> simp
 

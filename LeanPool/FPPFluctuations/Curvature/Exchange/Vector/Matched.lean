@@ -29,7 +29,7 @@ private theorem vector_midpoint_shift (a b : ℤ) (e : Edge 1) :
       ((edgeMidpoint e).1 + (a : ℝ), (edgeMidpoint e).2 + (b : ℝ)) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change ((((x.1 + a + (y.1 + a) : ℤ) : ℝ) / 2),
         (((x.2 0 + b + (y.2 0 + b) : ℤ) : ℝ) / 2)) =
       ((((x.1 + y.1 : ℤ) : ℝ) / 2) + a, (((x.2 0 + y.2 0 : ℤ) : ℝ) / 2) + b)
@@ -39,7 +39,7 @@ private theorem vector_edgeShift_add (a b c d : ℤ) (e : Edge 1) :
     edgeShift (vtx a b) (edgeShift (vtx c d) e) = edgeShift (vtx (c + a) (d + b)) e := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     apply Subtype.ext
     change s((x + vtx c d) + vtx a b, (y + vtx c d) + vtx a b) =
       s(x + vtx (c + a) (d + b), y + vtx (c + a) (d + b))
@@ -52,7 +52,7 @@ private theorem vector_midpoint_bounds {L : ℕ} (hL : 1 ≤ L) {e : Edge 1} {i 
       (edgeMidpoint e).1 ≤ ((((i + 1) * L : ℤ)) : ℝ) := by
   obtain ⟨e, he⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hadj : (latticeGraph 1).Adj u v := he
     have hu := (FPPLattice.latticeGraph_adj_iff u v).mp hadj
     have habs : |u.1 - v.1| ≤ 1 := by
@@ -122,7 +122,7 @@ private theorem vector_modLayer_agree (L : ℕ) (hL : 1 ≤ L) (t : ℝ) (d : �
     rw [show a = vtx ((j - i) * L) s from rfl, vector_edgeShift_add, neg_add_cancel, neg_add_cancel]
     obtain ⟨u, hu⟩ := x
     induction u using Sym2.ind with
-    | h v w =>
+    | mk v w =>
       apply Subtype.ext
       change s(v + vtx 0 0, w + vtx 0 0) = s(v, w)
       simp only [show vtx 0 0 = 0 from rfl, add_zero]

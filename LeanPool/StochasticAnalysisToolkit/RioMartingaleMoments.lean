@@ -233,7 +233,8 @@ private theorem integral_rpow_mul_sq_le (hp : 2 ≤ p) {V : Ω → ℝ}
       MemLp (fun ω => |g ω| ^ q) (ENNReal.ofReal r) μ := fun {g q r} hg hq e => by
     have hr : p / q = r := (div_eq_iff hq.ne').2 (by simpa only [mul_comm] using e.symm)
     simpa only [Real.norm_eq_abs, ENNReal.toReal_ofReal hq.le, ← ENNReal.ofReal_div_of_pos hq, hr]
-      using hg.norm_rpow_div (ENNReal.ofReal q)
+      using hg.norm_rpow_div (q := ENNReal.ofReal q)
+        (Or.inr (ne_of_gt (ENNReal.ofReal_pos.mpr hq))) ENNReal.ofReal_ne_top
   have e1 : (p - 2) * (p / (p - 2)) = p := by field_simp
   have e2 : (2 : ℝ) * (p / 2) = p := by ring
   have h := integral_mul_le_Lp_mul_Lq_of_nonneg hc (μ := μ) (f := fun ω => |V ω| ^ (p - 2))

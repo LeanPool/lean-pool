@@ -81,16 +81,16 @@ theorem ringRows_points_injective {n : ℕ} (hn : 102 ≤ n) : Function.Injectiv
   rintro ⟨k, a⟩ ⟨l, b⟩ h
   have h' : mercator ((ringRows n).angle k a) (ringHeight n k) =
       mercator ((ringRows n).angle l b) (ringHeight n l) := h
-  have hkl : k = l := Fin.ext (ringHeight_inj hn k.2 l.2 (height_eq_of_mercator_eq h'))
+  have hkl : k = l := Fin.ext (ringHeight_inj hn k.isLt l.isLt (height_eq_of_mercator_eq h'))
   subst hkl
-  have hN : 0 < (ringRows n).N k := ringRows_N_pos k.2
+  have hN : 0 < (ringRows n).N k := ringRows_N_pos k.isLt
   have h1 := exp_sub_eq_one_of_mercator_eq h'
   have e : Complex.exp ((ringRows n).zeta k b - (ringRows n).zeta k a) = 1 := h1
   rw [(ringRows n).exp_zeta_sub_self k a b hN] at e
   have hω := Complex.isPrimitiveRoot_exp ((ringRows n).N k) hN.ne'
   have hne : Complex.exp (2 * Real.pi * I / (ringRows n).N k) ^ (a : ℕ) ≠ 0 :=
     pow_ne_zero _ (Complex.exp_ne_zero _)
-  have hab : (b : ℕ) = a := hω.pow_inj b.2 a.2 (by rw [mul_inv_eq_one₀ hne] at e; exact e)
+  have hab : (b : ℕ) = a := hω.pow_inj b.isLt a.isLt (by rw [mul_inv_eq_one₀ hne] at e; exact e)
   rw [show b = a from Fin.ext hab]
 
 /-- **`Y_n` consists of `n` distinct points** (`n ≥ 102`). -/

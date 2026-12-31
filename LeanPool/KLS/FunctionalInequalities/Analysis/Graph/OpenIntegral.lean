@@ -87,7 +87,7 @@ theorem setLIntegral_image_graphMap_of_contDiffOn (ι : H →ₗᵢ[ℝ] V) {e :
   rcases S.eq_empty_or_nonempty with hSe | ⟨z₀, hz₀⟩
   · simp [hSe]
   -- every point of `O` carries a ball with a global `C¹` representative
-  choose ρ w hρ hballO hwC hwEq using fun z : O => exists_contDiff_eqOn_ball hO hv z.2
+  choose ρ w hρ hballO hwC hwEq using fun z : O => exists_contDiff_eqOn_ball hO hv z.property
   obtain ⟨T, hTc, hTu⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun z : O => Metric.ball (z : H) (ρ z)) (fun _ => Metric.isOpen_ball)
   have hOcov : ⋃ z : O, Metric.ball ((z : H)) (ρ z) = O :=

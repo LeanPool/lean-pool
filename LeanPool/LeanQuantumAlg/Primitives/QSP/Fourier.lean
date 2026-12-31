@@ -141,7 +141,7 @@ theorem conj_lEval {L : ℕ} {F : ℂ[X]} (hF : F.natDegree ≤ L) (x : ℝ) :
       = starRingEnd ℂ (F.eval (Complex.exp ((x : ℂ) * Complex.I))) := by
     rw [← conj_exp_I, conjP, Polynomial.eval_map, Polynomial.eval₂_hom]
   rw [lEval, map_mul, conj_exp_neg_I, ← h1, lEval, eval_reflect hFc hw,
-    ← Complex.exp_neg, ← Complex.exp_nat_mul, ← mul_assoc, ← Complex.exp_add]
+    ← Complex.exp_neg, ← Complex.exp_natCast_mul, ← mul_assoc, ← Complex.exp_add]
   congr 2
   push_cast
   ring
@@ -560,13 +560,13 @@ theorem qspYZ_normalization_iff {L : ℕ} {A B : ℂ[X]} (hA : A.natDegree ≤ L
   · intro hnorm x
     rw [lEval_mul_conj hA x, lEval_mul_conj hB x, ← mul_add,
       ← Polynomial.eval_add, hnorm, Polynomial.eval_pow, Polynomial.eval_X,
-      ← Complex.exp_nat_mul, ← Complex.exp_add, hzero x, Complex.exp_zero]
+      ← Complex.exp_natCast_mul, ← Complex.exp_add, hzero x, Complex.exp_zero]
   · intro hpt
     refine eq_of_circle_eval_eq fun x => ?_
     have h := hpt x
     rw [lEval_mul_conj hA x, lEval_mul_conj hB x, ← mul_add,
       ← Polynomial.eval_add] at h
-    rw [Polynomial.eval_pow, Polynomial.eval_X, ← Complex.exp_nat_mul]
+    rw [Polynomial.eval_pow, Polynomial.eval_X, ← Complex.exp_natCast_mul]
     apply mul_left_cancel₀
       (Complex.exp_ne_zero (-((L * x : ℝ) * Complex.I)))
     rw [h, ← Complex.exp_add, hzero x, Complex.exp_zero]

@@ -23,7 +23,7 @@ namespace PathLaws.Queues
 
 /-- The integral of the queue kernel over times at most `y`. -/
 noncomputable def queueIntegral (β : PositiveTemperature) (p : QueueInput β) (y : ℝ) : ℝ :=
-  ∫ x in Set.Iic y, queueKernel β p.1.1 p.1.2 y x
+  ∫ x in Set.Iic y, queueKernel β p.val.1 p.val.2 y x
 
 end PathLaws.Queues
 

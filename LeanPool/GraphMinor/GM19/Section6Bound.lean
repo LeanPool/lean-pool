@@ -60,9 +60,9 @@ theorem edges_lt_of_curve (hT : IsClosedSurface S) [ConnectedSpace S] (D : Drawi
   have ht2S : T2Space S := hT.2.1
   have hTC := twoConn_U D hl h3V hc
   obtain ⟨φ⟩ := id hO
-  have hpF : (φ 1).1 ∉ D.U := fun h => disjoint_left.mp hd h (φ 1).2
+  have hpF : (φ 1).val ∉ D.U := fun h => disjoint_left.mp hd h (φ 1).property
   have hZ : IsPreconnected D.U := by
-    have := hTC (φ 1).1
+    have := hTC (φ 1).val
     rwa [sdiff_singleton_eq_self hpF] at this
   obtain ⟨T, tT, cT, ι, ι', hT₁, hιc, -, hleft, hlt⟩ := exists_simpler_side hT hO hnn hZ hd
   have ht2T : T2Space T := hT₁.2.1

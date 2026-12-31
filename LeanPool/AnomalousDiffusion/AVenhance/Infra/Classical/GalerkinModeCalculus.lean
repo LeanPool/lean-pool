@@ -87,8 +87,8 @@ end LinearIntegralSolution
 theorem GalerkinModeCalculus.torusCharacter_line_eq {n : ℕ} (i : Fin (n + 1))
     (k : Fin (n + 1) → ℤ) (z : Vec n) (t : ℝ) :
     torusCharacter k (i.insertNth t z) =
-      fourier (-(k i)) (t : UnitAddCircle) *
-        ∏ j : Fin n, fourier (-(k (i.succAbove j))) (z j : UnitAddCircle) := by
+      AddCircle.fourier (-(k i)) (t : UnitAddCircle) *
+        ∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle) := by
   simp [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
     toUnitTorus, i.prod_univ_succAbove]
 
@@ -98,12 +98,12 @@ theorem GalerkinModeCalculus.torusCharacter_line_hasDerivAt {n : ℕ} (i : Fin (
       ((-2 * Real.pi * Complex.I * (k i : ℂ)) *
         torusCharacter k (i.insertNth t z)) t := by
   let c : ℂ := ∏ j : Fin n,
-    fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
+    AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
   have hline : ∀ s, torusCharacter k (i.insertNth s z) =
-      fourier (-(k i)) (s : UnitAddCircle) * c := by
+      AddCircle.fourier (-(k i)) (s : UnitAddCircle) * c := by
     intro s
     simpa [c] using GalerkinModeCalculus.torusCharacter_line_eq i k z s
-  have h := (hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
+  have h := (AddCircle.hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
   convert h using 1
   · exact funext hline
   · rw [hline t]
@@ -227,14 +227,14 @@ def realFourierModeDerivativeScale {N : ℕ} (a : RealFourierIndex N) (i : Fin 2
 theorem representativeFrequency_coordinate_abs_le (N : ℕ)
     (p : {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives N}) (i : Fin 2) :
     |representativeFrequency p i| ≤ N := by
-  have hbox := (mem_positiveFrequencyRepresentatives p.2).1
+  have hbox := (mem_positiveFrequencyRepresentatives p.property).1
   simp only [symmetricFrequencyBox, Finset.mem_product, Finset.mem_Icc] at hbox
   rcases hbox with ⟨⟨h₀, h₁⟩, ⟨h₂, h₃⟩⟩
   fin_cases i
   · simpa [representativeFrequency, pairFrequency] using
-      (abs_le.mpr ⟨h₀, h₁⟩ : |p.1.1| ≤ (N : ℤ))
+      (abs_le.mpr ⟨h₀, h₁⟩ : |p.val.1| ≤ (N : ℤ))
   · simpa [representativeFrequency, pairFrequency] using
-      (abs_le.mpr ⟨h₂, h₃⟩ : |p.1.2| ≤ (N : ℤ))
+      (abs_le.mpr ⟨h₂, h₃⟩ : |p.val.2| ≤ (N : ℤ))
 
 theorem realFourierModeDerivativeScale_abs_le (N : ℕ) (a : RealFourierIndex N)
     (i : Fin 2) : |realFourierModeDerivativeScale a i| ≤ 2 * Real.pi * N := by

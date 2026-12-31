@@ -229,7 +229,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 def plainSpatialTestIntegrand (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (c z : CoupledPlainCoefficients (h := h) N) (x : Vec 2) : ℝ :=
   (-ν * ∑ i, ∑ k : Fin 2,
@@ -239,14 +239,14 @@ def plainSpatialTestIntegrand (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     inner ℝ (coupledPlainRawJet N c i 1 (fun _ => k) x)
       (coupledPlainRawJet N z i 0 Fin.elim0 x)) +
   (-∑ i, ∑ i', ∑ d : admissibleOrders K D i i', ∑ k : Fin 2,
-    inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.1 - 1) x) k)
+    inner ℝ (A i i' d x (coupledPlainRawTensor N c i' (d.val - 1) x) k)
       (coupledPlainRawJet N z i 1 (fun _ => k) x))
 
 /-- Contracting every Fourier row gives the full literal spatial weak form. -/
 theorem plainSpatialRow_test_contraction (N D : ℕ) (ν : ℝ) (K : ι → ℕ)
     (v : Vec 2 → Vec 2)
     (A : ∀ i i', (d : admissibleOrders K D i i') → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (c z : CoupledPlainCoefficients (h := h) N) (x : Vec 2) :
     (∑ r, z r * plainSpatialRowIntegrand N D ν K v A r c x) =

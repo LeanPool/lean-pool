@@ -426,9 +426,7 @@ private theorem returnWeight_boundary_sum_le :
     have htrNat : t ≤ 2 * r := by dsimp [m] at hr; omega
     have htr : (t : ℝ) ≤ 2 * (r : ℝ) := by exact_mod_cast htrNat
     have hrpos : 0 < (r : ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt hr1)
-    calc
-      Renewal.returnWeight r ≤ D / (r : ℝ) := hqle r hr1
-      _ ≤ 2 * D / (t : ℝ) := (div_le_div_iff₀ hrpos htpos).2 (by nlinarith [hDpos.le, htr])
+    exact (hqle r hr1).trans ((div_le_div_iff₀ hrpos htpos).2 (by nlinarith [hDpos.le, htr]))
   have hcardInterval (r : ℕ) (hr : 1 ≤ r) (hrt : r ≤ t) :
       (Finset.Icc (t - r + 1) t).card = r := by
     rw [Nat.card_Icc]
@@ -454,7 +452,6 @@ private theorem returnWeight_boundary_sum_le :
     change ((Finset.Icc (m + 1) t).card : ℝ) ≤ (t : ℝ)
     rw [Nat.card_Icc]
     dsimp [m]
-    have ht1 : 1 ≤ t := Nat.one_le_iff_ne_zero.mpr ht
     exact_mod_cast (by omega : t + 1 - (t / 2 + 1) ≤ t)
   have hlow (r : ℕ) (hrlo : r ∈ lo) :
       Renewal.returnWeight r *
@@ -798,9 +795,7 @@ theorem smoothedP2Plane_secondMoment_renewalGap :
   have hKge : 1 ≤ K := by
     dsimp [K]
     have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-    have hpi : 0 < Real.pi := Real.pi_pos
-    have hterm1 : 0 ≤ 1 / Real.pi := by positivity
-    have hterm2 : 0 ≤ (1 + Coverlap / Real.pi) / Real.log 2 := by positivity
+    have hnonneg : 0 ≤ 1 / Real.pi + (1 + Coverlap / Real.pi) / Real.log 2 := by positivity
     linarith
   refine ⟨Cbase * K, fun β hβ s t hst hgap => ?_⟩
   let σ := Polymer.sigmaSq β
@@ -827,9 +822,7 @@ theorem smoothedP2Plane_secondMoment_renewalGap :
       mul_nonneg Real.pi_pos.le hRdiff
     linarith only [hgapDiff, hdiff]
   have hRtail := replicaOverlap_sub_eq_sum s t hst
-  have hRtail0 : 0 ≤ replicaOverlap t - replicaOverlap s := by
-    rw [hRtail]
-    exact Finset.sum_nonneg fun r hr => Critical2DKPZ.srwKernel_nonneg (2 * r) 0
+  have hRtail0 := sub_nonneg.mpr (hRmono s hst)
   have hgapRatio : renewalGap β s / renewalGap β t =
       1 + (Real.pi / renewalGap β t) * (replicaOverlap t - replicaOverlap s) := by
     have hgapDiff : renewalGap β s = renewalGap β t +
@@ -898,8 +891,7 @@ theorem smoothedP2Plane_secondMoment_renewalGap :
     · intro r hr
       simp only [Finset.mem_Icc] at hr ⊢
       omega
-    · intro r hr hnot
-      have hr' := Finset.mem_Icc.mp hr
+    · intro r _ _
       have hRnonneg : 0 ≤ replicaOverlap t - replicaOverlap (t - r) := by
         rw [replicaOverlap_sub_eq_sum (t - r) t (Nat.sub_le t r)]
         exact Finset.sum_nonneg fun v hv => Critical2DKPZ.srwKernel_nonneg (2 * v) 0

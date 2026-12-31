@@ -162,7 +162,7 @@ theorem maximalLegal_eq_empty_iff :
     simpa using this hx
   · intro h
     by_contra hne
-    obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.mp hne
     exact h _ maximalLegal_subset ⟨x, hx⟩ legalSet_maximalLegal
 
 /-- The `q`-reduced predicate of the chip-firing dependency says, verbatim, that
@@ -217,7 +217,7 @@ theorem maximalLegal_nonempty_of_rank_ge_one
     (hEff : effective D) (hrank : rank G D ≥ 1) {w : G.V} (hw : D w = 0) :
     (maximalLegal G D w).Nonempty := by
   classical
-  rw [Finset.nonempty_iff_ne_empty]
+  apply Finset.ne_empty_iff_nonempty.mp
   intro hEmpty
   have hqEff : qEffective w D := fun v _ => hEff v
   have hred : qReduced G w D :=

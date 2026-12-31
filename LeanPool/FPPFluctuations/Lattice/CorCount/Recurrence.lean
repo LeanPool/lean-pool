@@ -30,7 +30,7 @@ theorem corContactMass_le_recurrence_of_rate_witness
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
@@ -43,7 +43,7 @@ theorem corContactMass_le_recurrence_of_rate_witness
           let R : ℕ := 2 ^ j
           let ℓ := ⌈L * h⌉₊
           C * ℓ ≤ (R : ℝ) →
-          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.val = ℓ →
             ∃ a ∈ Ioo 0 aMax,
               corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
               ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →

@@ -177,19 +177,19 @@ theorem orthonormal_normalized_matrix_image_of_positive_gram_spectrum
     (hgram : Xᴴ * X = Q) :
     Orthonormal ℂ
       (fun i : {i : ι // 0 < hQ.eigenvalues i} =>
-        ((1 / Real.sqrt (hQ.eigenvalues i.1) : ℝ) : ℂ) •
-          Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.1)) := by
+        ((1 / Real.sqrt (hQ.eigenvalues i.val) : ℝ) : ℂ) •
+          Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.val)) := by
   refine orthonormal_normalized_matrix_image_of_gram_eigenvectors X
-    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvectorBasis i.1)
-    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvalues i.1)
+    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvectorBasis i.val)
+    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvalues i.val)
     ?_ ?_ ?_
   · simpa [Function.comp_def] using
       hQ.eigenvectorBasis.orthonormal.comp
-        (fun i : {i : ι // 0 < hQ.eigenvalues i} => i.1)
+        (fun i : {i : ι // 0 < hQ.eigenvalues i} => i.val)
         (fun _i _j h => Subtype.ext h)
-  · exact fun i => i.2
+  · exact fun i => i.property
   · intro i
-    exact toEuclideanLin_gram_eigenvectorBasis X Q hQ hgram i.1
+    exact toEuclideanLin_gram_eigenvectorBasis X Q hQ hgram i.val
 
 /-- The matrix whose rows are the normalized images of a prescribed Gram
 eigenvector family. -/
@@ -210,8 +210,8 @@ noncomputable def positiveGramSpectrumImageRows
     (X : Matrix μ ι ℂ) (Q : Matrix ι ι ℂ) (hQ : Q.IsHermitian) :
     Matrix {i : ι // 0 < hQ.eigenvalues i} μ ℂ :=
   normalizedMatrixImageRows X
-    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvectorBasis i.1)
-    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvalues i.1)
+    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvectorBasis i.val)
+    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvalues i.val)
 
 /-- The normalized positive Gram images assemble into a coisometry matrix.
 
@@ -271,12 +271,12 @@ theorem normalized_matrix_image_rows_transpose_mixed
     (Xᴴ * (normalizedMatrixImageRows X v lam)ᵀ) j i =
         ((1 / Real.sqrt (lam i) : ℝ) : ℂ) *
           Matrix.toEuclideanLin (Xᴴ * X) (v i) j := by
-          simp only [one_div, Complex.ofReal_inv, Matrix.ofLp_toLpLin, Matrix.toLin'_apply,
+          simp only [one_div, Complex.ofReal_inv, Matrix.ofLp_toLpLin,
             normalizedMatrixImageRows, Matrix.mul_apply, Matrix.transpose_apply,
             Matrix.conjTranspose_apply, Matrix.of_apply]
           rw [← Matrix.mulVec_mulVec]
           simp only [Matrix.mulVec, dotProduct, RCLike.star_def, PiLp.smul_apply,
-            Matrix.ofLp_toLpLin, Matrix.toLin'_apply, smul_eq_mul, Matrix.conjTranspose_apply]
+            Matrix.ofLp_toLpLin, smul_eq_mul, Matrix.conjTranspose_apply]
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl ?_
           intro r _hr
@@ -302,13 +302,13 @@ theorem positive_gram_spectrum_image_rows_transpose_mixed
     (hgram : Xᴴ * X = Q) :
     Xᴴ * (positiveGramSpectrumImageRows X Q hQ)ᵀ =
       Matrix.of fun j i =>
-        ((Real.sqrt (hQ.eigenvalues i.1) : ℝ) : ℂ) *
-          hQ.eigenvectorBasis i.1 j := by
+        ((Real.sqrt (hQ.eigenvalues i.val) : ℝ) : ℂ) *
+          hQ.eigenvectorBasis i.val j := by
   exact normalized_matrix_image_rows_transpose_mixed X
-    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvectorBasis i.1)
-    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvalues i.1)
-    (fun i => i.2)
-    (fun i => toEuclideanLin_gram_eigenvectorBasis X Q hQ hgram i.1)
+    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvectorBasis i.val)
+    (fun i : {i : ι // 0 < hQ.eigenvalues i} => hQ.eigenvalues i.val)
+    (fun i => i.property)
+    (fun i => toEuclideanLin_gram_eigenvectorBasis X Q hQ hgram i.val)
 
 /-- Spectral expansion of the CFC square root of a positive Hermitian matrix.
 
@@ -349,7 +349,7 @@ noncomputable def positiveGramSpectrumRightRows
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (Q : Matrix ι ι ℂ) (hQ : Q.IsHermitian) :
     Matrix {i : ι // 0 < hQ.eigenvalues i} ι ℂ :=
-  Matrix.of fun i j => star (hQ.eigenvectorBasis i.1 j)
+  Matrix.of fun i j => star (hQ.eigenvectorBasis i.val j)
 
 /-- The conjugate eigenvector rows over the positive Gram spectrum are
 orthonormal.
@@ -366,18 +366,18 @@ theorem positive_gram_spectrum_right_rows_mul_conjTranspose
         {i : ι // 0 < hQ.eigenvalues i} ℂ) := by
   classical
   ext i j
-  have horth := orthonormal_iff_ite.mp hQ.eigenvectorBasis.orthonormal i.1 j.1
+  have horth := orthonormal_iff_ite.mp hQ.eigenvectorBasis.orthonormal i.val j.val
   simp only [positiveGramSpectrumRightRows, Matrix.mul_apply, Matrix.conjTranspose_apply,
     Matrix.of_apply, star_star, Matrix.one_apply]
   calc
-    ∑ k : ι, star (hQ.eigenvectorBasis i.1 k) * hQ.eigenvectorBasis j.1 k =
-        inner ℂ (hQ.eigenvectorBasis i.1) (hQ.eigenvectorBasis j.1) := by
+    ∑ k : ι, star (hQ.eigenvectorBasis i.val k) * hQ.eigenvectorBasis j.val k =
+        inner ℂ (hQ.eigenvectorBasis i.val) (hQ.eigenvectorBasis j.val) := by
           simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
-    _ = if i.1 = j.1 then (1 : ℂ) else 0 := horth
+    _ = if i.val = j.val then (1 : ℂ) else 0 := horth
     _ = if i = j then (1 : ℂ) else 0 := by
       by_cases hij : i = j
       · simp [hij]
-      · have hval : i.1 ≠ j.1 := by
+      · have hval : i.val ≠ j.val := by
           intro h
           exact hij (Subtype.ext h)
         simp [hij, hval]
@@ -412,16 +412,16 @@ theorem positive_gram_spectrum_image_rows_mixed_eq_sqrt
     ((Real.sqrt (hQ.eigenvalues i) : ℝ) : ℂ) *
       hQ.eigenvectorBasis i r * star (hQ.eigenvectorBasis i c)
   have hzero :
-      ∀ i : {i : ι // ¬ 0 < hQ.eigenvalues i}, coeff i.1 = 0 := by
+      ∀ i : {i : ι // ¬ 0 < hQ.eigenvalues i}, coeff i.val = 0 := by
     intro i
-    have hnonneg : 0 ≤ hQ.eigenvalues i.1 := hQ_pos.eigenvalues_nonneg i.1
-    have hle : hQ.eigenvalues i.1 ≤ 0 := le_of_not_gt i.2
-    have hLam : hQ.eigenvalues i.1 = 0 := le_antisymm hle hnonneg
+    have hnonneg : 0 ≤ hQ.eigenvalues i.val := hQ_pos.eigenvalues_nonneg i.val
+    have hle : hQ.eigenvalues i.val ≤ 0 := le_of_not_gt i.property
+    have hLam : hQ.eigenvalues i.val = 0 := le_antisymm hle hnonneg
     simp [coeff, hLam]
   have hsplit :=
     Fintype.sum_subtype_add_sum_subtype (p := fun i : ι => 0 < hQ.eigenvalues i)
       coeff
-  have hpositive_sum : (∑ i : {i : ι // 0 < hQ.eigenvalues i}, coeff i.1) =
+  have hpositive_sum : (∑ i : {i : ι // 0 < hQ.eigenvalues i}, coeff i.val) =
       ∑ i : ι, coeff i := by
     rw [← hsplit]
     simp [hzero]
@@ -478,8 +478,8 @@ theorem adjoint_image_eq_zero_of_orthogonal_positive_gram_images
     (y : EuclideanSpace ℂ μ)
     (hy : ∀ i : {i : ι // 0 < hQ.eigenvalues i},
       inner ℂ
-        (((1 / Real.sqrt (hQ.eigenvalues i.1) : ℝ) : ℂ) •
-          Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.1))
+        (((1 / Real.sqrt (hQ.eigenvalues i.val) : ℝ) : ℂ) •
+          Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.val))
         y = 0) :
     (Matrix.toEuclideanLin X).adjoint y = 0 := by
   classical
@@ -538,8 +538,8 @@ theorem normalized_matrix_image_rows_mul_conjTranspose_of_positive_gram_spectrum
   simpa [positiveGramSpectrumImageRows, normalizedMatrixImageRows] using
     Matrix.mul_conjTranspose_eq_one_of_orthonormal_rows
       (fun i : {i : ι // 0 < hQ.eigenvalues i} =>
-        ((1 / Real.sqrt (hQ.eigenvalues i.1) : ℝ) : ℂ) •
-          Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.1))
+        ((1 / Real.sqrt (hQ.eigenvalues i.val) : ℝ) : ℂ) •
+          Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.val))
       (orthonormal_normalized_matrix_image_of_positive_gram_spectrum X Q hQ hgram)
 
 /-- The strictly positive Gram spectrum has cardinality at most the row
@@ -558,8 +558,8 @@ theorem positive_gram_spectrum_card_le_rows
   have horth :
       Orthonormal ℂ
         (fun i : {i : ι // 0 < hQ.eigenvalues i} =>
-          ((1 / Real.sqrt (hQ.eigenvalues i.1) : ℝ) : ℂ) •
-            Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.1)) :=
+          ((1 / Real.sqrt (hQ.eigenvalues i.val) : ℝ) : ℂ) •
+            Matrix.toEuclideanLin X (hQ.eigenvectorBasis i.val)) :=
     orthonormal_normalized_matrix_image_of_positive_gram_spectrum X Q hQ hgram
   have hcard :=
     (Orthonormal.linearIndependent horth).fintype_card_le_finrank

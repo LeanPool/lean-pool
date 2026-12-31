@@ -44,7 +44,7 @@ lemma lifted (Q : Subgroup (Deck K)) : (tokens.sub w.gust_stable).Clear Q := by
   intro b hb
   let := Fintype.ofFinite Q
   let f (g : Q) := (b g).val.raw
-  have hf g : Lining S d (f g - 1) := (b g).2
+  have hf g : Lining S d (f g - 1) := (b g).property
   have mul (g h : Q) : f (g*h) = f g * g.val (f h) := by
     unfold f; rw [hb]; rfl
   have pos : (Nat.card Q : K) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
@@ -72,7 +72,7 @@ lemma lifted (Q : Subgroup (Deck K)) : (tokens.sub w.gust_stable).Clear Q := by
   apply Subtype.ext
   apply Token.ext
   change f g * (x/y) = g.val (x/y)
-  rw [map_div₀,fix _ g.2,← mul_div_assoc]
+  rw [map_div₀,fix _ g.property,← mul_div_assoc]
   exact (div_eq_div_iff ne ((map_ne_zero _).mpr ne)).mpr (by rw [mul_comm (f g),mul_assoc,eq])
 
 end Weft
@@ -218,9 +218,9 @@ lemma puff_exists (K : Type) [Field K] [NumberField K] {p} (hp : p ∈ S)
     π := {
       toFun := fun x ↦ f (x.val.raw - 1)
       map_zero' := (zero b.U.zero_mem).mpr b'.U.zero_mem
-      map_add' := fun x y ↦ add' x.2 y.2
+      map_add' := fun x y ↦ add' x.property y.property
     }
-    test := fun x ↦ zero x.2
+    test := fun x ↦ zero x.property
     sync := fun g x ↦ funext fun σ ↦ ?_
     surj := ?_
   }⟩⟩

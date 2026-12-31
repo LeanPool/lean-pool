@@ -235,8 +235,8 @@ theorem originASlot_meanFree_morreyNorm_le
     rw [hV13]; exact ENNReal.rpow_ne_top_of_nonneg (by norm_num) ENNReal.ofReal_ne_top
   unfold morreyNorm
   refine iSup_le fun z' => iSup_le fun rr => ?_
-  set r : ℝ := rr.1 with hrdef
-  have hr : 0 < r := rr.2
+  set r : ℝ := rr.val with hrdef
+  have hr : 0 < r := rr.property
   have hslice := originASlot_meanFree_clipped_slice_bound (u := u) (Du := Du) (z := z) hρ k hpoin
     hmeas z'.1 hr
   have hprodm : AEStronglyMeasurable G

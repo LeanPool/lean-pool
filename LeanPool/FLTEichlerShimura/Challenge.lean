@@ -16,393 +16,144 @@ meta import LeanPoolLinters.Challenge
 
 challenge_pair
 
-public theorem problem_exists_eichlerShimura_heckeEquivariant :
-    ∀ (N : Nat) [NeZero N] (n : Nat),
-      Exists
-        fun
-          (ES :
-            LinearMap (RingHom.id Complex)
-              (CuspForm
-                (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                  (CongruenceSubgroup.Gamma0 N))
-                (HAdd.hAdd (↑n : Int) 2))
-              (HeckeEis.coeffH1par
-                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))) ↦
-        Exists
-          fun
-            (ESbar :
-              LinearMap (starRingEnd Complex)
-                (CuspForm
-                  (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                    (CongruenceSubgroup.Gamma0 N))
-                  (HAdd.hAdd (↑n : Int) 2))
-                (HeckeEis.coeffH1par
-                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))) ↦
-          Exists
-            fun
-              (T :
-                (ℓ : Nat) →
-                  Nat.Prime ℓ →
-                    LinearMap (RingHom.id Complex)
-                      (HeckeEis.coeffH1par
-                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                      (HeckeEis.coeffH1par
-                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))) ↦
-            And
-              (Function.Injective (α :=
-                CuspForm
-                  (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                    (CongruenceSubgroup.Gamma0 N))
-                  (HAdd.hAdd (↑n : Int) 2))
-                (β :=
-                HeckeEis.coeffH1par
-                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                (⇑ES :
-                  CuspForm
-                      (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                        (CongruenceSubgroup.Gamma0 N))
-                      (HAdd.hAdd (↑n : Int) 2) →
-                    HeckeEis.coeffH1par
-                      (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                        (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))))
-              (And
-                (Function.Injective (α :=
-                  CuspForm
-                    (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                      (CongruenceSubgroup.Gamma0 N))
-                    (HAdd.hAdd (↑n : Int) 2))
-                  (β :=
-                  HeckeEis.coeffH1par
-                    (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                      (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                  (⇑ESbar :
-                    CuspForm
-                        (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                          (CongruenceSubgroup.Gamma0 N))
-                        (HAdd.hAdd (↑n : Int) 2) →
-                      HeckeEis.coeffH1par
-                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))))
-                (And (IsCompl (LinearMap.range ES) (LinearMap.range ESbar))
-                  (And
-                    (∀ (ℓ : Nat) (hℓ : Nat.Prime ℓ)
-                      (z :
-                        Subtype
-                          fun
-                            (x :
-                              (Subtype fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦
-                                  Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
-                                Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
-                                  Membership.mem (γ :=
-                                    Submodule Complex (MvPolynomial (Fin 2) Complex))
-                                    (HeckeEis.BinaryForm Complex n) x) ↦
-                          Membership.mem
-                            (HeckeEis.coeffParabolicCocycles
-                              (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                            x),
-                      Exists
-                        fun
-                          (w :
-                            Subtype
-                              fun
-                                (x :
-                                  (Subtype fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦
-                                      Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
-                                    Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
-                                      Membership.mem (γ :=
-                                        Submodule Complex (MvPolynomial (Fin 2) Complex))
-                                        (HeckeEis.BinaryForm Complex n) x) ↦
-                              Membership.mem
-                                (HeckeEis.coeffParabolicCocycles
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                x) ↦
-                        And
-                          (Eq
-                            (↑w :
-                              (Subtype fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦
-                                  Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
-                                Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
-                                  Membership.mem (HeckeEis.BinaryForm Complex n) x)
-                            (@HeckeEis.coeffHeckeFun N ℓ { out := Nat.Prime.ne_zero hℓ } _ _ _ _ _
-                              (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))
-                              (HeckeEis.binaryFormAlphaAdj Complex n ℓ)
-                              (↑z :
-                                (Subtype fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦
-                                    Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
-                                  Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
-                                    Membership.mem (HeckeEis.BinaryForm Complex n) x)))
-                          (Eq (α :=
-                            HeckeEis.coeffH1par
-                              (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                            ((T ℓ hℓ :
-                                  HeckeEis.coeffH1par
-                                      (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                        (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
-                                    HeckeEis.coeffH1par
-                                      (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                        (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                ((HeckeEis.coeffH1parMk
-                                      (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                        (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) :
-                                    (Subtype
-                                        fun
-                                          (x :
-                                            (Subtype
-                                                fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦
-                                                Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
-                                              Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
-                                                Membership.mem (HeckeEis.BinaryForm Complex n)
-                                                  x) ↦
-                                        Membership.mem
-                                          (HeckeEis.coeffParabolicCocycles
-                                            (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                              (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                          x) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  z) :
-                              HeckeEis.coeffH1par
-                                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                            ((HeckeEis.coeffH1parMk
-                                    (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                      (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) :
-                                  (Subtype
-                                      fun
-                                        (x :
-                                          (Subtype
-                                              fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦
-                                              Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
-                                            Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
-                                              Membership.mem (HeckeEis.BinaryForm Complex n) x) ↦
-                                      Membership.mem
-                                        (HeckeEis.coeffParabolicCocycles
-                                          (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                            (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                        x) →
-                                    HeckeEis.coeffH1par
-                                      (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                        (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                w :
-                              HeckeEis.coeffH1par
-                                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))))
-                    (And
-                      (∀ (ℓ : Nat) (hℓ : Nat.Prime ℓ) (hℓN : Not (Dvd.dvd ℓ N)),
-                        And
-                          (∀
-                            (f :
-                              CuspForm
-                                (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                  (CongruenceSubgroup.Gamma0 N))
-                                (HAdd.hAdd (↑n : Int) 2)),
-                            Eq (α :=
-                              HeckeEis.coeffH1par
-                                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((T ℓ hℓ :
-                                    HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((ES :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        HeckeEis.coeffH1par
-                                          (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                            (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((ES :
-                                    CuspForm
-                                        (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                          (CongruenceSubgroup.Gamma0 N))
-                                        (HAdd.hAdd (↑n : Int) 2) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((CuspForm.heckeTLin (HAdd.hAdd (↑n : Int) 2) hℓ hℓN :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))))
-                          (∀
-                            (f :
-                              CuspForm
-                                (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                  (CongruenceSubgroup.Gamma0 N))
-                                (HAdd.hAdd (↑n : Int) 2)),
-                            Eq (α :=
-                              HeckeEis.coeffH1par
-                                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((T ℓ hℓ :
-                                    HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((ESbar :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        HeckeEis.coeffH1par
-                                          (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                            (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((ESbar :
-                                    CuspForm
-                                        (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                          (CongruenceSubgroup.Gamma0 N))
-                                        (HAdd.hAdd (↑n : Int) 2) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((CuspForm.heckeTLin (HAdd.hAdd (↑n : Int) 2) hℓ hℓN :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))))
-                      (∀ (ℓ : Nat) (hℓ : Nat.Prime ℓ) (hℓN : Dvd.dvd ℓ N),
-                        And
-                          (∀
-                            (f :
-                              CuspForm
-                                (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                  (CongruenceSubgroup.Gamma0 N))
-                                (HAdd.hAdd (↑n : Int) 2)),
-                            Eq (α :=
-                              HeckeEis.coeffH1par
-                                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((T ℓ hℓ :
-                                    HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((ES :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        HeckeEis.coeffH1par
-                                          (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                            (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((ES :
-                                    CuspForm
-                                        (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                          (CongruenceSubgroup.Gamma0 N))
-                                        (HAdd.hAdd (↑n : Int) 2) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((CuspForm.heckeULin (HAdd.hAdd (↑n : Int) 2) hℓN :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))))
-                          (∀
-                            (f :
-                              CuspForm
-                                (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                  (CongruenceSubgroup.Gamma0 N))
-                                (HAdd.hAdd (↑n : Int) 2)),
-                            Eq (α :=
-                              HeckeEis.coeffH1par
-                                (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((T ℓ hℓ :
-                                    HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((ESbar :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        HeckeEis.coeffH1par
-                                          (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                            (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                              ((ESbar :
-                                    CuspForm
-                                        (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                          (CongruenceSubgroup.Gamma0 N))
-                                        (HAdd.hAdd (↑n : Int) 2) →
-                                      HeckeEis.coeffH1par
-                                        (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                          (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))
-                                  ((CuspForm.heckeULin (HAdd.hAdd (↑n : Int) 2) hℓN :
-                                      CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2) →
-                                        CuspForm
-                                          (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
-                                            (CongruenceSubgroup.Gamma0 N))
-                                          (HAdd.hAdd (↑n : Int) 2))
-                                    f) :
-                                HeckeEis.coeffH1par
-                                  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
-                                    (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))))))))) :=
-  sorry
+public theorem problem_exists_eichlerShimura_heckeEquivariant : ∀ (N : Nat) [NeZero N] (n : Nat),
+  Exists fun (ES : LinearMap (RingHom.id Complex) (CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  (HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))))) ↦ Exists fun (ESbar : LinearMap (starRingEnd Complex)
+  (CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N))
+  (HAdd.hAdd (↑n : Int) 2)) (HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex
+  n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))))) ↦ Exists fun (T : (ℓ : Nat) → Nat.Prime ℓ
+  → LinearMap (RingHom.id Complex) (HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL
+  Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) (HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))))) ↦ And (Function.Injective (α := CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  (β := HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) (⇑ES : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL
+  Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) → HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))))) (And (Function.Injective (α := CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  (β := HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) (⇑ESbar : CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) →
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))))) (And (IsCompl (LinearMap.range ES) (LinearMap.range ESbar))
+  (And (∀ (ℓ : Nat) (hℓ : Nat.Prime ℓ) (z : Subtype fun (x : (Subtype fun (x :
+  Matrix.SpecialLinearGroup (Fin 2) Int) ↦ Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
+  Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦ Membership.mem (γ := Submodule Complex
+  (MvPolynomial (Fin 2) Complex)) (HeckeEis.BinaryForm Complex n) x) ↦ Membership.mem
+  (HeckeEis.coeffParabolicCocycles (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
+  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) x), Exists fun (w : Subtype fun (x : (Subtype
+  fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦ Membership.mem (CongruenceSubgroup.Gamma0 N)
+  x) → Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦ Membership.mem (γ := Submodule Complex
+  (MvPolynomial (Fin 2) Complex)) (HeckeEis.BinaryForm Complex n) x) ↦ Membership.mem
+  (HeckeEis.coeffParabolicCocycles (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
+  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) x) ↦ And (Eq (↑w : (Subtype fun (x :
+  Matrix.SpecialLinearGroup (Fin 2) Int) ↦ Membership.mem (CongruenceSubgroup.Gamma0 N) x) →
+  Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦ Membership.mem (HeckeEis.BinaryForm Complex n)
+  x) (@HeckeEis.coeffHeckeFun N ℓ { out := Nat.Prime.ne_zero hℓ } _ _ _ _ _ (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))
+  (HeckeEis.binaryFormAlphaAdj Complex n ℓ) (↑z : (Subtype fun (x : Matrix.SpecialLinearGroup (Fin
+  2) Int) ↦ Membership.mem (CongruenceSubgroup.Gamma0 N) x) → Subtype fun (x : MvPolynomial (Fin
+  2) Complex) ↦ Membership.mem (HeckeEis.BinaryForm Complex n) x))) (Eq (α := HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) ((T ℓ hℓ : HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) ((HeckeEis.coeffH1parMk (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) :
+  (Subtype fun (x : (Subtype fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦ Membership.mem
+  (CongruenceSubgroup.Gamma0 N) x) → Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
+  Membership.mem (HeckeEis.BinaryForm Complex n) x) ↦ Membership.mem
+  (HeckeEis.coeffParabolicCocycles (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
+  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) x) → HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) z) :
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) ((HeckeEis.coeffH1parMk (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) :
+  (Subtype fun (x : (Subtype fun (x : Matrix.SpecialLinearGroup (Fin 2) Int) ↦ Membership.mem
+  (CongruenceSubgroup.Gamma0 N) x) → Subtype fun (x : MvPolynomial (Fin 2) Complex) ↦
+  Membership.mem (HeckeEis.BinaryForm Complex n) x) ↦ Membership.mem
+  (HeckeEis.coeffParabolicCocycles (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
+  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) x) → HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) w :
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))))) (And (∀ (ℓ : Nat) (hℓ : Nat.Prime ℓ) (hℓN : Not (Dvd.dvd ℓ
+  N)), And (∀ (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
+  (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2)), Eq (α := HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) ((T ℓ hℓ : HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N))) →
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) ((ES : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL
+  Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) → HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) f) : HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ES :
+  CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N))
+  (HAdd.hAdd (↑n : Int) 2) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex
+  n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((CuspForm.heckeTLin (HAdd.hAdd (↑n : Int)
+  2) hℓ hℓN : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
+  (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) → CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  f) : HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))))) (∀ (f : CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2)),
+  Eq (α := HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
+  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((T ℓ hℓ : HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL
+  Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ESbar : CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) →
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) f) : HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ESbar
+  : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N))
+  (HAdd.hAdd (↑n : Int) 2) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex
+  n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((CuspForm.heckeTLin (HAdd.hAdd (↑n : Int)
+  2) hℓ hℓN : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
+  (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) → CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  f) : HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))))) (∀ (ℓ : Nat) (hℓ : Nat.Prime ℓ) (hℓN : Dvd.dvd ℓ N), And (∀
+  (f : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0
+  N)) (HAdd.hAdd (↑n : Int) 2)), Eq (α := HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((T ℓ hℓ
+  : HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL
+  Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ES : CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) →
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) f) : HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ES :
+  CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N))
+  (HAdd.hAdd (↑n : Int) 2) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex
+  n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((CuspForm.heckeULin (HAdd.hAdd (↑n : Int)
+  2) hℓN : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
+  (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) → CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  f) : HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))))) (∀ (f : CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2)),
+  Eq (α := HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n)
+  (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((T ℓ hℓ : HeckeEis.coeffH1par
+  (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N))) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL
+  Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ESbar : CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) →
+  HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))) f) : HeckeEis.coeffH1par (MonoidHom.comp
+  (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((ESbar
+  : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N))
+  (HAdd.hAdd (↑n : Int) 2) → HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex
+  n) (Subgroup.subtype (CongruenceSubgroup.Gamma0 N)))) ((CuspForm.heckeULin (HAdd.hAdd (↑n : Int)
+  2) hℓN : CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL Real)
+  (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2) → CuspForm (Subgroup.map
+  (Matrix.SpecialLinearGroup.mapGL Real) (CongruenceSubgroup.Gamma0 N)) (HAdd.hAdd (↑n : Int) 2))
+  f) : HeckeEis.coeffH1par (MonoidHom.comp (HeckeEis.binaryFormRepSL Complex n) (Subgroup.subtype
+  (CongruenceSubgroup.Gamma0 N)))))))))) := sorry
 
 public theorem problem_tateModuleRep_charpoly_frobenius :
     ∀ (W : WeierstrassCurve Int) (p : Nat) [Fact (Nat.Prime p)]

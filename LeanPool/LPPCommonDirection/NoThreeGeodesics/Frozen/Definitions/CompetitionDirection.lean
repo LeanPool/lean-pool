@@ -40,7 +40,7 @@ noncomputable def competitionDirection (ω : WeightEnvironment)
   classical
   exact if h : ∃ ξ : Direction,
       Tendsto (normalizedCompetitionInterface ω y) atTop
-        (𝓝 (quadrantInclusion ξ.1))
+        (𝓝 (quadrantInclusion ξ.val))
     then Classical.choose h
     else defaultDirection
 

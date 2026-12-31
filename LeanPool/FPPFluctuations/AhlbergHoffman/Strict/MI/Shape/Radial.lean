@@ -29,10 +29,10 @@ variable {P : Measure Config} {F : Measure ℝ≥0} {μ : PlaneNorm}
 
 /-- The cofinite shape limit gives the radial limit, deterministically. -/
 theorem tendsto_radial {ω : Config}
-    (h : Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| /
+    (h : Tendsto (fun z : ℤ × ℤ => |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| /
       ‖toPlane z‖) cofinite (𝓝 0)) {z : ℤ × ℤ} (hz : z ≠ 0) :
     Tendsto (fun n : ℕ => (passageTime ω 0 (n • z) : ℝ) / n) atTop
-      (𝓝 (μ.1 (toPlane z))) := by
+      (𝓝 (μ.val (toPlane z))) := by
   have hinj : Function.Injective fun n : ℕ => n • z := fun a b hab => by
     have h1 := congrArg Prod.fst hab
     have h2 := congrArg Prod.snd hab
@@ -55,15 +55,15 @@ theorem tendsto_radial {ω : Config}
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   simp only [Function.comp_apply, AhlbergHoffman.Shape.toPlane_nsmul,
     map_smul_eq_mul, norm_smul, Real.norm_natCast]
-  rw [Real.norm_eq_abs, show (passageTime ω 0 (n • z) : ℝ) / n - μ.1 (toPlane z) =
-    ((passageTime ω 0 (n • z) : ℝ) - n * μ.1 (toPlane z)) / n by field_simp,
+  rw [Real.norm_eq_abs, show (passageTime ω 0 (n • z) : ℝ) / n - μ.val (toPlane z) =
+    ((passageTime ω 0 (n • z) : ℝ) - n * μ.val (toPlane z)) / n by field_simp,
     abs_div, abs_of_pos hn0]
   field_simp
 
 /-- For every fixed direction the radial limit holds almost surely. -/
 theorem ae_tendsto_radial (hμ : IsShapeNorm P μ) (z : ℤ × ℤ) :
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ => (passageTime ω 0 (n • z) : ℝ) / n)
-      atTop (𝓝 (μ.1 (toPlane z))) := by
+      atTop (𝓝 (μ.val (toPlane z))) := by
   by_cases hz : z = 0
   · subst z
     exact ae_of_all _ fun _ => by
@@ -77,7 +77,7 @@ theorem latticeTimeConstant_eq_shapeNorm [IsProbabilityMeasure P] [IsProbability
     (hPF : IsIIDWeights P F) (hF : Integrable (fun t : ℝ≥0 => (t : ℝ)) F)
     (hμ : IsShapeNorm P μ) (z : ℤ × ℤ) :
     CurvatureVariance.Infra.FPP.latticeTimeConstant (P.map Bridge.configEquiv)
-      (Bridge.toVertex z) = μ.1 (toPlane z) := by
+      (Bridge.toVertex z) = μ.val (toPlane z) := by
   rw [AhlbergHoffman.Shape.latticeTimeConstant_toVertex]
   by_cases hz : z = 0
   · subst z
@@ -91,7 +91,7 @@ theorem latticeTimeConstant_eq_shapeNorm [IsProbabilityMeasure P] [IsProbability
 theorem shapeNorm_le_meanPassageTime [IsProbabilityMeasure P] [IsProbabilityMeasure F]
     (hPF : IsIIDWeights P F) (hF : Integrable (fun t : ℝ≥0 => (t : ℝ)) F)
     (hμ : IsShapeNorm P μ) (z : ℤ × ℤ) :
-    μ.1 (toPlane z) ≤ meanPassageTime P z := by
+    μ.val (toPlane z) ≤ meanPassageTime P z := by
   rw [← latticeTimeConstant_eq_shapeNorm hPF hF hμ,
     AhlbergHoffman.Shape.latticeTimeConstant_toVertex]
   have hb : BddBelow (Set.range fun n : ℕ =>

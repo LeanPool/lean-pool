@@ -440,7 +440,7 @@ theorem Module.Dual.isFaithfulPosMap_iff_of_matrix (φ : Module.Dual ℂ (Matrix
     φ.IsFaithfulPosMap ↔ φ.matrix.PosDef := by
   constructor
   · intro h
-    exact h.1.isFaithful_iff_of_matrix.mp h.2
+    exact h.toIsPosMap.isFaithful_iff_of_matrix.mp h.toIsFaithful
   intro hQ
   simp_rw [Module.Dual.IsFaithfulPosMap_iff, Module.Dual.IsFaithful,
     Module.Dual.isPosMap_iff_of_matrix,
@@ -453,7 +453,7 @@ A state is faithful $f$ if and only if there exists a unique positive definite m
   with trace equal to $1$ and $f(x)=\operatorname{Tr}(Qx)$ for all $x \in M_n$. -/
 theorem Module.Dual.IsState.isFaithful_iff_of_matrix {φ : Module.Dual ℂ (Matrix n n ℂ)}
     (hs : φ.IsState) : φ.IsFaithful ↔ φ.matrix.PosDef ∧ φ.matrix.trace = 1 := by
-  rw [hs.1.isFaithful_iff_of_matrix]
+  rw [hs.toIsPosMap.isFaithful_iff_of_matrix]
   constructor
   · intro hQ
     constructor
@@ -471,7 +471,7 @@ theorem Module.Dual.isFaithful_state_iff_of_matrix (φ : Module.Dual ℂ (Matrix
   simp_rw [Module.Dual.IsFaithful, Module.Dual.isState_iff_of_matrix, hQ.2, hQ.1.posSemidef,
     true_and]
   rw [← Module.Dual.isFaithfulPosMap_iff_of_matrix] at hQ
-  exact hQ.1.2
+  exact hQ.1.toIsFaithful
 
 /-- A linear functional $f$ is tracial if and only if $f(xy)=f(yx)$ for all $x,y$. -/
 def Module.Dual.IsTracial {A : Type _} [NonUnitalSemiring A] [Module 𝕜 A] (φ : Module.Dual 𝕜 A) :
@@ -550,7 +550,7 @@ theorem Module.Dual.isTracial_pos_map_iff'_of_matrix [Nonempty n]
     refine ⟨⟨_, hnn⟩, heq, fun y hy => ?_⟩
     have hsmul : ((_ : ℝ) : ℂ) • (1 : Matrix n n ℂ) = ((y : ℝ) : ℂ) • 1 := heq ▸ hy
     rw [smul_left_injective ℂ one_ne_zero |>.eq_iff] at hsmul
-    exact (Subtype.coe_inj.mp (by exact_mod_cast hsmul)).symm
+    exact NNReal.eq (RCLike.ofReal_injective hsmul.symm)
   · rintro ⟨α, ⟨hα1, _⟩⟩
     simp_rw [Module.Dual.IsPosMap, Module.Dual.IsTracial, Module.Dual.apply, hα1,
       smul_mul, one_mul, trace_smul]
@@ -653,11 +653,11 @@ theorem Module.Dual.isFaithfulPosMap_iff_isInner_of_matrix (φ : Module.Dual ℂ
   simp_rw [IsInner, ← hip, Hip, forall₃_true_iff, true_and, and_true]
   constructor
   · intro h
-    simp_rw [hip, ← h.1.isReal _, star_eq_conjTranspose, conjTranspose_mul,
+    simp_rw [hip, ← h.toIsPosMap.isReal _, star_eq_conjTranspose, conjTranspose_mul,
       conjTranspose_conjTranspose]
-    have := fun x => h.1 x
+    have := fun x => h.toIsPosMap x
     simp only [@RCLike.nonneg_def' ℂ] at this
-    exact ⟨fun _ _ => trivial, ⟨fun x => (this x).2, h.2⟩⟩
+    exact ⟨fun _ _ => trivial, ⟨fun x => (this x).2, h.toIsFaithful⟩⟩
   · intro h
     constructor
     · simp_rw [Module.Dual.IsPosMap, star_eq_conjTranspose, ← hip, @RCLike.nonneg_def' ℂ,

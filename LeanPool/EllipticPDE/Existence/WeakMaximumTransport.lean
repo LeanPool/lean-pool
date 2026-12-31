@@ -278,13 +278,14 @@ theorem exists_truncation_mem_H01 (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBoun
     exact (hgint i).indicator (measurableSet_lt measurable_const hum)
   have hwgV' : HasWeakGradOn Ω (fun x => max ((U 0 x : ℝ) - k₀) 0)
       fun i x => ((V₀ : H1amb Ω) i.succ x : ℝ) :=
-    (hasWeakGradOn_of_mem_W12 (H01_le_W12 Ω V₀.2)).congr_ae hV₀ fun _ => EventuallyEq.rfl
+    (hasWeakGradOn_of_mem_W12 (H01_le_W12 Ω V₀.property)).congr_ae hV₀ fun _ => EventuallyEq.rfl
   have hV₀grad : ∀ i : Fin d, (fun x => ((V₀ : H1amb Ω) i.succ x : ℝ))
       =ᵐ[volume.restrict Ω] fun x => if k₀ < (U 0 x : ℝ) then (U i.succ x : ℝ) else 0 :=
     fun i => hasWeakGradOn_unique_ae hΩopen hΩopen.measurableSet
       (fun i => (Lp.memLp ((V₀ : H1amb Ω) i.succ)).integrable one_le_two) hhint hwgV' hw i
   -- truncate `V₀` by `k - k₀`
-  obtain ⟨W, hW, hW0, hWi⟩ := exists_mem_H01_posPart_sub_const hΩopen V₀.2 (sub_nonneg.mpr hk)
+  obtain ⟨W, hW, hW0, hWi⟩ :=
+    exists_mem_H01_posPart_sub_const hΩopen V₀.property (sub_nonneg.mpr hk)
   refine ⟨⟨W, hW⟩, ?_, fun i => ?_⟩
   · filter_upwards [hW0, hV₀] with x hx hx0
     rw [hx, hx0]
@@ -495,7 +496,7 @@ theorem exists_measure_truncSupport_ge_of_sobolev (hΩb : Bornology.IsBounded Ω
   -- the Sobolev inequality on `H₀¹`
   have hsob := hsobolev V
   set N : ℝ := (eLpNorm ((V : H1amb Ω) 0) q μ).toReal with hNdef
-  have hNfin : eLpNorm ((V : H1amb Ω) 0) q μ ≠ ⊤ := (memLp_of_mem_H01 hsob).eLpNorm_ne_top
+  have hNfin : eLpNorm ((V : H1amb Ω) 0) q μ ≠ ⊤ := (memLp_of_mem_H01 hsob).ne
   have hN : N ≤ (C : ℝ) * ∑ i : Fin d, ‖(V : H1amb Ω) i.succ‖ := by
     have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top
       (ENNReal.sum_ne_top.mpr fun i _ => by rw [eNorm_eq_nnNorm]; exact ENNReal.coe_ne_top)) hsob
@@ -628,7 +629,7 @@ theorem exists_measure_truncSupport_ge (hΩopen : IsOpen Ω) (hΩb : Bornology.I
     rw [← NNReal.coe_lt_coe, hqcoe, NNReal.coe_ofNat, lt_div_iff₀ hd1]
     linarith
   exact exists_measure_truncSupport_ge_of_sobolev hΩb Op hq2
-    fun V => eLpNorm_le_of_mem_H01_of_isBounded hΩopen.measurableSet hΩb hd hq V.2
+    fun V => eLpNorm_le_of_mem_H01_of_isBounded hΩopen.measurableSet hΩb hd hq V.property
 
 /-- **Uniform lower bound on the measure of `Γ_k` in dimension two**, through the embedding
 into `L⁴(Ω)`. -/
@@ -646,7 +647,7 @@ theorem exists_measure_truncSupport_ge_two {Ω : Set (EuclideanSpace ℝ (Fin 2)
       c ≤ ((volume.restrict Ω) (truncSupport u g k)).toReal :=
   exists_measure_truncSupport_ge_of_sobolev hΩb Op (q := 4) (by norm_num)
     (C := sobolevConstTwo Ω) fun V => by
-    have := eLpNorm_le_of_mem_H01_two hΩopen.measurableSet hΩb V.2
+    have := eLpNorm_le_of_mem_H01_two hΩopen.measurableSet hΩb V.property
     rwa [ENNReal.coe_ofNat]
 
 /-- **Uniform lower bound on the measure of `Γ_k` in dimension at least two.** -/

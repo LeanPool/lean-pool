@@ -110,10 +110,10 @@ theorem faceCount_convexHull_union_of_isCompl [FiniteDimensional ℝ E] {V W : S
   rw [hhull, faceCount_image_affineEquiv,
     faceCount_freeSum (hA.preimage_subtype hAV) (hB.preimage_subtype hBW)
       (fun x ↦ by
-        obtain ⟨t, ht, h⟩ := hA0 x.1 x.2
+        obtain ⟨t, ht, h⟩ := hA0 x.val x.property
         exact ⟨t, ht, h⟩)
       (fun y ↦ by
-        obtain ⟨t, ht, h⟩ := hB0 y.1 y.2
+        obtain ⟨t, ht, h⟩ := hB0 y.val y.property
         exact ⟨t, ht, h⟩),
     ← faceCount_image_of_injective V.subtype.toAffineMap V.injective_subtype,
     ← faceCount_image_of_injective W.subtype.toAffineMap W.injective_subtype]

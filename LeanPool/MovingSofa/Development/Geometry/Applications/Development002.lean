@@ -1649,8 +1649,11 @@ theorem balancedMaximumCap_gap_le_surface {ω : ℝ} (K : CapSpace ω)
       simpa only [mul_zero] using
         Tendsto.const_mul (1 + (Real.cos ω)⁻¹) hlim)
     intro i
-    simpa only [Real.dist_eq, uniformAngleSet] using
-      wedgeGapInfimum_hausdorff_bound (P i).val K hω
+    have hb := wedgeGapInfimum_hausdorff_bound (P i).val K hω
+    change |(wedgeGapInfimum (P i).val).1 - (wedgeGapInfimum K).1| ≤
+      (1 + (Real.cos ω)⁻¹) * Metric.hausdorffDist ((P i).val.val : Set Point) (K.val : Set Point)
+      at hb
+    simpa only [Real.dist_eq] using hb
   have hsnd : Tendsto (fun i ↦ (wedgeGapInfimum (P i).val).2) atTop
       (𝓝 (wedgeGapInfimum K).2) := by
     apply tendsto_iff_dist_tendsto_zero.mpr
@@ -1658,13 +1661,19 @@ theorem balancedMaximumCap_gap_le_surface {ω : ℝ} (K : CapSpace ω)
       simpa only [mul_zero] using
         Tendsto.const_mul (1 + (Real.cos ω)⁻¹) hlim)
     intro i
-    simpa only [Real.dist_eq, uniformAngleSet] using
-      wedgeGapInfimum_snd_hausdorff_bound (P i).val K hω
+    have hb := wedgeGapInfimum_snd_hausdorff_bound (P i).val K hω
+    change |(wedgeGapInfimum (P i).val).2 - (wedgeGapInfimum K).2| ≤
+      (1 + (Real.cos ω)⁻¹) * Metric.hausdorffDist ((P i).val.val : Set Point) (K.val : Set Point)
+      at hb
+    simpa only [Real.dist_eq] using hb
   constructor
   · exact le_surfaceAreaMeasure_atom_of_tendsto hlim hfst (fun i ↦ (hpolygon i).1)
   · apply le_surfaceAreaMeasure_atom_of_tendsto hlim hsnd
     intro i
-    simpa only [Θ, uniformAngleSet] using (hpolygon i).2
+    have hp2 := (hpolygon i).2
+    change (wedgeGapInfimum (P i).val).2 ≤
+      (surfaceAreaMeasure (P i).val.val {(ω : Real.Angle)}).toReal at hp2
+    exact hp2
 
 end MovingSofa
 
@@ -2832,8 +2841,7 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
           rintro q ⟨hq1, hq2⟩
           have hq1' : (0 : ℝ) < inner ℝ q (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) := hq1
           exact ⟨⟨hq1'.le, hq1'.le⟩, hq2⟩
-        have hquad : ∀ u : ℝ,
-            (u = 0 ∨ u = Real.pi / 2 ∨ u ∈ (rightAngleSet n hn2).directions) →
+        have hquad : ∀ u : ℝ, (u = 0 ∨ u = Real.pi / 2 ∨ u ∈ (rightAngleSet n hn2).directions) →
             p ∉ innerQuadrant (P.val.val : Set Point) u := by
           rintro u (rfl | rfl | hu)
           · intro hq
@@ -2844,8 +2852,7 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
             linarith
           · intro hq
             have h1 : inner ℝ p (normalVector ((Real.pi / 2 : ℝ) : Real.Angle)) <
-                supportValue (P.val.val : Set Point)
-                  ((Real.pi / 2 : ℝ) : Real.Angle) - 1 := hq.1
+                supportValue (P.val.val : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) - 1 := hq.1
             rw [hcap] at h1
             linarith
           · intro hq
@@ -2866,11 +2873,9 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
         (frontier (polygonNiche (rightAngleSet n hn2) P.val) ∩
           (rotatingHallwayParts (P.val.val : Set Point) (t : Real.Angle)).bRay) ≤
         ENNReal.ofReal (Real.tan (polygonStepSize n) *
-            max 0 ((tangentArmLengths P.val t).2.2 - 1 +
-              Real.tan (polygonStepSize n / 2))) +
+            max 0 ((tangentArmLengths P.val t).2.2 - 1 + Real.tan (polygonStepSize n / 2))) +
           ENNReal.ofReal (Real.tan (polygonStepSize n) *
-            max 0 (1 - (tangentArmLengths P.val t).2.1 +
-              Real.tan (polygonStepSize n / 2))) +
+            max 0 (1 - (tangentArmLengths P.val t).2.1 + Real.tan (polygonStepSize n / 2))) +
           ENNReal.ofReal (max 0 (2 * Real.tan (polygonStepSize n / 2) -
             (surfaceAreaMeasure P.val.val {(t : Real.Angle)}).toReal)) := by
       have hAB : Measure.hausdorffMeasure 1
@@ -2879,13 +2884,11 @@ theorem maximumPolygonCap_surfaceAtom_bound (n : ℕ) (hn : 2 ≤ n)
             ((rotatingHallwayParts (P.val.val : Set Point) (t : Real.Angle)).bRay ∩
               (innerWallUpperHalfPlanes P.val (t - polygonStepSize n)).2)) ≤
           ENNReal.ofReal (Real.tan (polygonStepSize n) *
-            max 0 ((tangentArmLengths P.val t).2.2 - 1 +
-              Real.tan (polygonStepSize n / 2))) := by
+            max 0 ((tangentArmLengths P.val t).2.2 - 1 + Real.tan (polygonStepSize n / 2))) := by
         refine (measure_union_le _ _).trans ?_
         rw [hz, hlegs.1, zero_add]
       exact (measure_mono hsubset).trans ((measure_union_le _ _).trans
-        (add_le_add ((measure_union_le _ _).trans
-          (add_le_add hAB (le_of_eq hlegs.2))) hslice))
+        (add_le_add ((measure_union_le _ _).trans (add_le_add hAB (le_of_eq hlegs.2))) hslice))
     have harm := (maximumPolygonCap_arm_bound n P.val ⟨hn2, hdy, P, rfl, hmax⟩).2 t
       ⟨htIoo.1.le, htIoo.2.le⟩
     have hgp0 : 0 ≤ (tangentArmLengths P.val t).2.1 := harm.2.2.1.1
@@ -4013,7 +4016,7 @@ private theorem exists_arcDensity_of_domination (μ₀ : Measure Real.Angle) [Is
 private theorem exists_capDensity_right (K : RightAngleCapSpace)
     (hK : IsBalancedMaximumCap K) :
     ∃ r : ℝ → ℝ≥0, Measurable r ∧
-      (surfaceAreaMeasure K.1).restrict
+      (surfaceAreaMeasure K.val).restrict
           ((fun t : ℝ ↦ (t : Real.Angle)) '' Ico 0 (Real.pi / 2)) =
         Measure.map (fun t : ℝ ↦ (t : Real.Angle))
           ((volume.restrict (Ico 0 (Real.pi / 2))).withDensity
@@ -4139,7 +4142,7 @@ private theorem exists_mirror_balancedMaximumCap (K : RightAngleCapSpace)
 private theorem exists_capDensity_left (K : RightAngleCapSpace)
     (hK : IsBalancedMaximumCap K) :
     ∃ s : ℝ → ℝ≥0, Measurable s ∧
-      (surfaceAreaMeasure K.1).restrict
+      (surfaceAreaMeasure K.val).restrict
           ((fun t : ℝ ↦ (t : Real.Angle)) '' Ioc (Real.pi / 2) Real.pi) =
         Measure.map (fun t : ℝ ↦ ((t + Real.pi / 2 : ℝ) : Real.Angle))
           ((volume.restrict (Ioc 0 (Real.pi / 2))).withDensity
@@ -4206,7 +4209,7 @@ private theorem exists_capDensity_left (K : RightAngleCapSpace)
         ((fun t : ℝ ↦ ((t + Real.pi / 2 : ℝ) : Real.Angle)) '' E) =
         (fun u : ℝ ↦ (u : Real.Angle)) '' ((fun t : ℝ ↦ Real.pi / 2 - t) '' E) := by
       rw [Set.image_image, Set.image_image]
-      refine Set.image_congr' fun t ↦ ?_
+      refine Set.image_congr' rfl fun t ↦ ?_
       show ((Real.pi : ℝ) : Real.Angle) - ((t + Real.pi / 2 : ℝ) : Real.Angle) =
         ((Real.pi / 2 - t : ℝ) : Real.Angle)
       rw [← Real.Angle.coe_sub]
@@ -4398,8 +4401,8 @@ theorem satisfiesInjectivityCondition_of_eq_convexBodyCombination {t : I}
       fun x ↦ (1 - (t : ℝ)) • capInnerCorner K x + (t : ℝ) • capInnerCorner L x :=
     funext (capInnerCorner_of_eq_convexBodyCombination hM)
   have hpi : (0 : ℝ) < Real.pi / 2 := by positivity
-  have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.2.1
-  have ht1 : (0 : ℝ) ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.2.2
+  have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.property.1
+  have ht1 : (0 : ℝ) ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.property.2
   -- A combination of two negative quantities with weights summing to one is negative.
   have hneg : ∀ a b : ℝ, a < 0 → b < 0 → (1 - (t : ℝ)) * a + (t : ℝ) * b < 0 := by
     intro a b ha hb
@@ -5604,8 +5607,8 @@ theorem capTail_isConvexDomain :
         supportValue (convexBodyCombination t K L) a =
           (1 - (t : ℝ)) * supportValue K a + (t : ℝ) * supportValue L a :=
       fun K L ↦ (convexBody_maps_linear t K L).1
-    have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.2.1
-    have ht1 : (0 : ℝ) ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.2.2
+    have ht0 : (0 : ℝ) ≤ (t : ℝ) := t.property.1
+    have ht1 : (0 : ℝ) ≤ 1 - (t : ℝ) := sub_nonneg.mpr t.property.2
     have hb : ∀ a b c d : ℝ, a + b ≤ 1 → c + d ≤ 1 →
         ((1 - (t : ℝ)) * a + (t : ℝ) * c) + ((1 - (t : ℝ)) * b + (t : ℝ) * d) ≤ 1 := by
       intro a b c d h₁ h₂
@@ -6282,14 +6285,14 @@ misses the right canonical tail lies in the niche, on the right side. -/
 private theorem mem_capNiche_inter_right_of_notMem_canonicalTail (K : SpecialCapSpace)
     {q : Point} (hwall : q ∈ (innerWallUpperHalfPlanes K.val paperGerverConstants.2.1).1)
     (hup : q ∈ normalHalfPlane ((Real.pi / 2 : ℝ) : Real.Angle) 0 true false)
-    (hqK : q ∈ (K.1.1 : Set Point)) (hq : q ∉ (canonicalTailSets K).1) :
+    (hqK : q ∈ (K.val.val : Set Point)) (hq : q ∉ (canonicalTailSets K).1) :
     q ∈ capNiche K.val ∩ (distinguishedCapSides K.val).1.upperHalfPlane := by
   obtain ⟨hrIoo, -, -⟩ := paperGerverConstants_snd_mem_Ioo
   obtain ⟨hmonR, -, -, -⟩ := cap_tail_monotonicity_intervals K
   have hUpEqR : (innerWallUpperHalfPlanes K.val (Real.pi / 2)).1 =
       normalHalfPlane ((Real.pi / 2 : ℝ) : Real.Angle) 0 true false := by
-    change normalHalfPlane _ (supportValue (K.1.1 : Set Point) _ - 1) true false = _
-    rw [K.1.property.2.2.2.1, sub_self]
+    change normalHalfPlane _ (supportValue (K.val.val : Set Point) _ - 1) true false = _
+    rw [K.val.property.2.2.2.1, sub_self]
   obtain ⟨t, ht, hqt⟩ : ∃ t ∈ Set.Icc paperGerverConstants.2.1 (Real.pi / 2),
       q ∉ (innerWallUpperHalfPlanes K.val t).1 := by
     by_contra hc
@@ -6310,7 +6313,7 @@ misses the left canonical tail lies in the niche, on the left side. -/
 private theorem mem_capNiche_inter_left_of_notMem_canonicalTail (K : SpecialCapSpace)
     {q : Point} (hwall : q ∈ (innerWallUpperHalfPlanes K.val paperGerverConstants.2.2).2)
     (hup : q ∈ normalHalfPlane ((Real.pi / 2 : ℝ) : Real.Angle) 0 true false)
-    (hqK : q ∈ (K.1.1 : Set Point)) (hq : q ∉ (canonicalTailSets K).2) :
+    (hqK : q ∈ (K.val.val : Set Point)) (hq : q ∉ (canonicalTailSets K).2) :
     q ∈ capNiche K.val ∩ (distinguishedCapSides K.val).2.upperHalfPlane := by
   obtain ⟨-, hlIoo, -⟩ := paperGerverConstants_snd_mem_Ioo
   obtain ⟨-, hmonL, -, -⟩ := cap_tail_monotonicity_intervals K
@@ -6319,9 +6322,9 @@ private theorem mem_capNiche_inter_left_of_notMem_canonicalTail (K : SpecialCapS
     have hzero : ((((0 : ℝ) + Real.pi / 2 : ℝ) : Real.Angle)) =
         ((Real.pi / 2 : ℝ) : Real.Angle) := by rw [zero_add]
     change normalHalfPlane (((0 : ℝ) + Real.pi / 2 : ℝ) : Real.Angle)
-      (supportValue (K.1.1 : Set Point) (((0 : ℝ) + Real.pi / 2 : ℝ) : Real.Angle) - 1)
+      (supportValue (K.val.val : Set Point) (((0 : ℝ) + Real.pi / 2 : ℝ) : Real.Angle) - 1)
         true false = _
-    rw [hzero, K.1.property.2.2.2.1, sub_self]
+    rw [hzero, K.val.property.2.2.2.1, sub_self]
   obtain ⟨t, ht, hqt⟩ : ∃ t ∈ Set.Icc (0 : ℝ) paperGerverConstants.2.2,
       q ∉ (innerWallUpperHalfPlanes K.val t).2 := by
     by_contra hc
@@ -6353,14 +6356,14 @@ theorem canonicalTail_niche_area_lower_bounds (K : SpecialCapSpace)
   have hpi := Real.pi_pos
   have hcast : ∀ a b : ℝ, a = b → ((a : ℝ) : Real.Angle) = ((b : ℝ) : Real.Angle) :=
     fun a b h => by rw [h]
-  have htop : supportValue (K.1.1 : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) = 1 :=
-    K.1.property.2.2.2.1
+  have htop : supportValue (K.val.val : Set Point) ((Real.pi / 2 : ℝ) : Real.Angle) = 1 :=
+    K.val.property.2.2.2.1
   obtain ⟨-, -, -, hBsub, -, -, -, hDsub, -, hBeq, -, -, -, hDeq, -, -⟩ :=
     canonicalTailSets_properties K
   -- endpoint support values of the two tails
   have hB1 : supportValue (B : Set Point)
       ((Real.pi + paperGerverConstants.2.1 : ℝ) : Real.Angle) =
-      1 - supportValue (K.1.1 : Set Point)
+      1 - supportValue (K.val.val : Set Point)
         ((paperGerverConstants.2.1 : ℝ) : Real.Angle) := by
     have h := hBeq paperGerverConstants.2.1 (by simp)
     rw [hB]
@@ -6378,7 +6381,7 @@ theorem canonicalTail_niche_area_lower_bounds (K : SpecialCapSpace)
     linarith
   have hD2 : supportValue (D : Set Point)
       ((3 * Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) =
-      1 - supportValue (K.1.1 : Set Point)
+      1 - supportValue (K.val.val : Set Point)
         ((Real.pi / 2 + paperGerverConstants.2.2 : ℝ) : Real.Angle) := by
     have h := hDeq paperGerverConstants.2.2 (by simp)
     rw [hD]
@@ -6391,8 +6394,8 @@ theorem canonicalTail_niche_area_lower_bounds (K : SpecialCapSpace)
   have hRfin : ∀ S : Set Point,
       MeasureTheory.volume (capNiche K.val ∩ S) ≠ ⊤ := fun S ↦
     ne_top_of_le_ne_top hnichefin (MeasureTheory.measure_mono Set.inter_subset_left)
-  have hKconv : Convex ℝ (K.1.1 : Set Point) := K.1.1.convex
-  have hKclosed : IsClosed (K.1.1 : Set Point) := K.1.1.isCompact.isClosed
+  have hKconv : Convex ℝ (K.val.val : Set Point) := K.val.val.convex
+  have hKclosed : IsClosed (K.val.val : Set Point) := K.val.val.isCompact.isClosed
   constructor
   · -- right tail
     have hHa : (supportingLineHalfPlane (B : Set Point)
@@ -6712,8 +6715,8 @@ theorem specialCapArea_equivalent_upper_arcs :
     ENNReal.toReal_add (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _))
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)),
     ENNReal.toReal_mul, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal (by linarith [t.2.2] : (0 : ℝ) ≤ 1 - (t : ℝ)),
-    ENNReal.toReal_ofReal t.2.1]
+    ENNReal.toReal_ofReal (by linarith [t.property.2] : (0 : ℝ) ≤ 1 - (t : ℝ)),
+    ENNReal.toReal_ofReal t.property.1]
   ring
 
 end MovingSofa

@@ -105,11 +105,11 @@ theorem subLab_eq_iff {X : Type*} [DecidableEq X] {S A B : Finset X} :
     rw [mem_subLab, mem_subLab]
     constructor
     · intro hx
-      have : (x : X) ∈ A ∩ S := Finset.mem_inter.2 ⟨hx, x.2⟩
+      have : (x : X) ∈ A ∩ S := Finset.mem_inter.2 ⟨hx, x.property⟩
       rw [h] at this
       exact (Finset.mem_inter.1 this).1
     · intro hx
-      have : (x : X) ∈ B ∩ S := Finset.mem_inter.2 ⟨hx, x.2⟩
+      have : (x : X) ∈ B ∩ S := Finset.mem_inter.2 ⟨hx, x.property⟩
       rw [← h] at this
       exact (Finset.mem_inter.1 this).1
 
@@ -122,7 +122,7 @@ theorem subLab_smul {X : Type*} [DecidableEq X] (ρ : M →* Perm X) (S : Finset
   constructor
   · rintro ⟨z, hz, hzx⟩
     have hzS : z ∈ S := by
-      have := hS g⁻¹ _ x.2
+      have := hS g⁻¹ _ x.property
       rw [← hzx, map_inv] at this
       simpa using this
     refine ⟨⟨z, hzS⟩, mem_subLab.2 hz, ?_⟩
@@ -405,7 +405,7 @@ def blockStab (ψ : M →* Perm Γ) (B₀ : Finset Γ) : Subgroup M :=
 theorem blockStab_inv (B₀ : Finset Γ) :
     ∀ g : ↥(blockStab ψ B₀), ∀ γ ∈ B₀, (ψ.comp (blockStab ψ B₀).subtype) g γ ∈ B₀ := by
   intro g γ hγ
-  have hg : ψ g • B₀ = B₀ := g.2
+  have hg : ψ g • B₀ = B₀ := g.property
   have h := Finset.smul_mem_smul_finset (a := ψ g) hγ
   rw [hg] at h
   exact h

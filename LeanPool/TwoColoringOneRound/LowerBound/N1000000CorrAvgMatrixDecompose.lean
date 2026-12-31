@@ -51,17 +51,17 @@ noncomputable instance : Fintype (Correlation.G n) := by infer_instance
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def repEmb (k : DirIdx) : FreeCol k ↪ AvailFrom3 :=
   ⟨fun j =>
-      let m : Nat := 3 + j.1.1
+      let m : Nat := 3 + j.val.val
       have hm_lt : m < n := by
         -- `j.1.1 < 3`, hence `m < 6 ≤ n`.
         have : m < 6 := by
-          have hj : j.1.1 < 3 := j.1.2
+          have hj : j.val.val < 3 := j.val.isLt
           -- `3 + j < 3 + 3 = 6`
           exact Nat.add_lt_add_left hj 3
         exact lt_of_lt_of_le this (by decide)
-      have hm_ge : 3 ≤ (⟨m, hm_lt⟩ : SymN).1 := by
+      have hm_ge : 3 ≤ (⟨m, hm_lt⟩ : SymN).val := by
         -- `m = 3 + j` so `3 ≤ m`.
-        exact Nat.le_add_right 3 j.1.1
+        exact Nat.le_add_right 3 j.val.val
       ⟨⟨m, hm_lt⟩, hm_ge⟩,
     by
       intro a b hab
@@ -69,7 +69,7 @@ noncomputable def repEmb (k : DirIdx) : FreeCol k ↪ AvailFrom3 :=
       apply Subtype.ext
       apply Fin.ext
       -- Compare the underlying naturals `3 + a.1.1 = 3 + b.1.1`.
-      have hNat : (3 + a.1.1) = (3 + b.1.1) := by
+      have hNat : (3 + a.val.val) = (3 + b.val.val) := by
         -- `hab` is equality in `AvailFrom3`, so compare underlying `Nat` values.
         exact congrArg Fin.val (congrArg Subtype.val hab)
       exact Nat.add_left_cancel hNat⟩

@@ -61,7 +61,7 @@ theorem rate_one_future_output_transfer
       (-M.val 0 - M.val 1 + linearDriftPath 1) t -
       2 * sInf ((-M.val 0 - M.val 1 + linearDriftPath 1) '' Ici 0) +
       (-M.val 0 - M.val 1 + linearDriftPath 1) 0
-    simp only [ContinuousMap.add_apply, ContinuousMap.sub_apply, ContinuousMap.neg_apply,
+    simp only [add_apply, sub_apply, neg_apply,
       linearDriftPath, ContinuousMap.coe_mk, one_mul, h0, h1, neg_zero, sub_zero, add_zero]
     ring
   -- Apply the same measurable path map to the equal input laws.
@@ -96,10 +96,10 @@ theorem exists_rate_one_reference :
   · intro i
     apply (hQB i).of_identDistrib
     refine ⟨(measurable_pi_apply i).aemeasurable,
-      ((measurable_pi_apply i).comp measurable_subtype_coe).aemeasurable, ?_⟩
-    rw [← hmap, Measure.map_map (measurable_pi_apply i) measurable_subtype_coe]
+      ((measurable_pi_apply i).comp measurable_subtypeVal).aemeasurable, ?_⟩
+    rw [← hmap, Measure.map_map (measurable_pi_apply i) measurable_subtypeVal]
     rfl
-  · have hi := (StationaryOCY.BLPP.independent_map_iff R measurable_subtype_coe
+  · have hi := (StationaryOCY.BLPP.independent_map_iff R measurable_subtypeVal
       (fun i (e : StationaryOCY.Environment 1) => e i) (fun i => measurable_pi_apply i)).2
     rw [hmap] at hi
     exact hi hQI
@@ -205,7 +205,7 @@ private theorem positive_drift_future_admissible
   have hb : 2 * b / δ ≤ t := le_trans (le_max_right _ _) (le_trans (le_max_right _ _) ht)
   -- The positive drift dominates the sublinear centered path.
   have he : Real.sqrt 2 * Z ω t = X ω t - δ * t := by
-    simp only [Z, ContinuousMap.smul_apply, smul_eq_mul, ContinuousMap.sub_apply,
+    simp only [Z, smul_apply, smul_eq_mul, sub_apply,
       linearDriftPath, ContinuousMap.coe_mk, ← mul_assoc, mul_inv_cancel₀ hs.ne', one_mul]
   have hl := le_abs_self (-(Z ω t))
   rw [abs_neg] at hl
@@ -330,7 +330,7 @@ theorem rate_one_future_output_cut
   let q (f : C(ℝ, ℝ)) : ℝ := if h : FutureAdmissible f then
     f c - futureMin ⟨f, h⟩ c else 0
   have hq : Measurable q := by
-    exact (((ContinuousMap.measurable_eval c).comp measurable_subtype_coe).sub
+    exact (((ContinuousMap.measurable_eval c).comp measurable_subtypeVal).sub
       (measurable_futureMin c)).dite measurable_const measurableSet_futureAdmissible
   have hqX : (fun ω => q (X ω)) =ᵐ[P] (fun ω => X ω c - sInf (X ω '' Ici c)) := by
     filter_upwards [haX] with ω hω
@@ -340,8 +340,8 @@ theorem rate_one_future_output_cut
     change q (-M.val 0 - M.val 1 + linearDriftPath 1) = Q M
     unfold q
     rw [dite_eq_left hM]
-    simp only [futureMin, Q, ContinuousMap.add_apply,
-      ContinuousMap.sub_apply, ContinuousMap.neg_apply, linearDriftPath,
+    simp only [futureMin, Q, add_apply,
+      sub_apply, neg_apply, linearDriftPath,
       ContinuousMap.coe_mk, one_mul]
   obtain ⟨V, hVm, _, hV, _, hcut⟩ := one_jump_future_output_law R hB hind
   -- The accepted representative is the canonical future transform on the input.
@@ -354,7 +354,7 @@ theorem rate_one_future_output_cut
     unfold extendedFuturePitman
     rw [dite_eq_left ha]
     change _ = 2 * sInf (I M '' Ici t) - I M t - 2 * sInf (I M '' Ici 0) + I M 0
-    simp only [I, ContinuousMap.add_apply, ContinuousMap.sub_apply, ContinuousMap.neg_apply,
+    simp only [I, add_apply, sub_apply, neg_apply,
       linearDriftPath, ContinuousMap.coe_mk, one_mul, h0, h1, neg_zero, sub_zero, add_zero]
     ring
   let F (f : C(ℝ, ℝ)) := (forwardIncrementHalfPath c (extendedFuturePitman f), q f)

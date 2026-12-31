@@ -263,7 +263,7 @@ theorem exists_uniform_square_niltest_with_budget {w : σ → ℕ} (T : D.Niltes
     rw [NNReal.coe_pow]
     calc
       _ ≤ (Real.exp p) ^ 2 := pow_le_pow_left₀ T.normBound.coe_nonneg hB 2
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have hSKBound : (S.lipBound : ℝ) ≤ Real.exp ((r + c) ^ c) := by
     rw [hSK]
     apply hrec _ _ H ℓ (T.normBound ^ 2) r hr

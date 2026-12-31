@@ -702,12 +702,11 @@ private theorem evalD4FullAA1Flat_sound (cfg : OxDebtCfg)
   next => cases heval
 
 private theorem evalD2DerivAA1Flat_sound (cfg : OxDebtCfg)
-    (l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 : QR) (r : AA6)
-    (heval : evalD2DerivAA1Flat (packWingDerivAA1Cfg cfg) l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 = some
-      r)
-    {x : Fin 6 → ℝ} (hx : (tBox ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩).mem x) :
-    ∃ v : ℝ, v ≤ oxDerivTarget .d2 cfg x ∧
-      aaMem (boxU ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩ x) r v := by
+    (l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 : QR) (r : AA6) (heval : evalD2DerivAA1Flat
+    (packWingDerivAA1Cfg cfg) l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 = some r) {x : Fin 6 → ℝ}
+    (hx : (tBox ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩).mem x) : ∃ v : ℝ, v ≤
+    oxDerivTarget .d2 cfg x ∧ aaMem (boxU ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩ x) r v
+    := by
   set b : CBox6 := ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩
   set u := boxU b x
   have hu : ∀ i : Fin 6, |u i| ≤ 1 := fun i => (boxU_spec hx i).1
@@ -761,8 +760,7 @@ private theorem evalD2DerivAA1Flat_sound (cfg : OxDebtCfg)
         rw [show Nat.shiftLeft 1 55 = 1 * 2 ^ 55 from Nat.shiftLeft_eq 1 55, aaPS56_R]
         norm_num
       set tVal : ℝ := -deltaX4 (x 1 * x 1) (x 2 * x 2) (x 0 * x 0) (x 4 * x 4) (x 5 * x 5) (x 3 * x
-        3) *
-        ((1 / 2 : ℝ) * ((Real.sqrt (deltaXY x))⁻¹ * (x 1)⁻¹))
+        3) * ((1 / 2 : ℝ) * ((Real.sqrt (deltaXY x))⁻¹ * (x 1)⁻¹))
       have ht_mem := aaMem_mul hu (aaMem_sub h0m hdX4) (aaMem_mul hu hhalf (aaMem_mul hu hinvsD
         hinvy1))
       rw [show (0 - deltaX4
@@ -816,17 +814,14 @@ private theorem evalD2DerivAA1Flat_sound (cfg : OxDebtCfg)
           else (4 * mm1 / Real.pi) * -(if cfg.gHalf then (1:ℝ)/2 else 1)) =
           oxDerivCoef cfg 1 x by unfold oxDerivCoef; simp] at hc1
       rw [← hlm1] at hc1
-      have hmkCd : ∀ (k : Fin 6) (yk : AA6), k ≠ 0 → aaMem u yk (x k) →
-          aaMem u (Bool.casesOn (cfg.lmMask 1 && cfg.lmMask k)
-            (aaSub (aaMul (Bool.casesOn (cfg.lmMask k) (packWingDerivAA1Cfg cfg).cm
-                (aaAdd (packWingDerivAA1Cfg cfg).ng0 (aaMul yk (packWingDerivAA1Cfg cfg).dc1)))
-                (aaVar 1 l1 h1))
-              (aaMul (Bool.casesOn (cfg.lmMask 1) (packWingDerivAA1Cfg cfg).cm
-                (aaAdd (packWingDerivAA1Cfg cfg).ng0 (aaMul (aaVar 1 l1 h1) (packWingDerivAA1Cfg
-                  cfg).dc1)))
-                yk))
-            (aaMul (packWingDerivAA1Cfg cfg).ng0 (aaSub (aaVar 1 l1 h1) yk)))
-            (oxDerivCoef cfg k x * x 1 - oxDerivCoef cfg 1 x * x k) := fun k yk hk hyk => by
+      have hmkCd : ∀ (k : Fin 6) (yk : AA6), k ≠ 0 → aaMem u yk (x k) → aaMem u (Bool.casesOn
+          (cfg.lmMask 1 && cfg.lmMask k) (aaSub (aaMul (Bool.casesOn (cfg.lmMask k)
+          (packWingDerivAA1Cfg cfg).cm
+          (aaAdd (packWingDerivAA1Cfg cfg).ng0 (aaMul yk (packWingDerivAA1Cfg cfg).dc1)))
+          (aaVar 1 l1 h1)) (aaMul (Bool.casesOn (cfg.lmMask 1) (packWingDerivAA1Cfg cfg).cm (aaAdd
+          (packWingDerivAA1Cfg cfg).ng0 (aaMul (aaVar 1 l1 h1) (packWingDerivAA1Cfg cfg).dc1)))
+          yk)) (aaMul (packWingDerivAA1Cfg cfg).ng0 (aaSub (aaVar 1 l1 h1) yk)))
+          (oxDerivCoef cfg k x * x 1 - oxDerivCoef cfg 1 x * x k) := fun k yk hk hyk => by
         cases hl1 : cfg.lmMask 1 <;> cases hlk : cfg.lmMask k
         · have hck := hmkC k yk hyk; rw [hlk] at hck
           have h := aaMem_sub (aaMem_mul hu hck hy1) (aaMem_mul hu hc1 hyk)

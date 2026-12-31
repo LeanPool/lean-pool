@@ -47,8 +47,7 @@ theorem ennreal_ofReal_sum_le_sum_ofReal {α : Type*} (s : Finset α)
 /-- The renewal sum-to-integral bound: the finite renewal-string sum over occupied blocks is
 bounded by the time integral over the half-shifted cells. -/
 theorem renewalString_sum_le_integral (A : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → ∀ ϑ ∈ Set.Icc (-A) A,
-      ∀ (m : ℕ) (lo hi : Fin (m + 1) → ℕ),
+    ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → ∀ ϑ ∈ Set.Icc (-A) A, ∀ (m : ℕ) (lo hi : Fin (m + 1) → ℕ),
         (∀ j, lo j < hi j) → (∀ j : Fin m, hi j.castSucc ≤ lo j.succ) →
         hi (Fin.last m) ≤ N →
         ENNReal.ofReal (∑ a ∈ Fintype.piFinset (fun j => Finset.Ioc (lo j) (hi j)),
@@ -56,15 +55,12 @@ theorem renewalString_sum_le_integral (A : ℝ) :
             if ∀ j, a j ≤ b j then
               (a 0 : ℝ)⁻¹ * (∏ j, criticalSigmaSq ϑ N *
                 Renewal.criticalRenewalMass ϑ N (b j - a j)) *
-                ∏ j : Fin m, (b j.castSucc : ℝ) /
-                  (a j.succ * ((a j.succ : ℝ) - b j.castSucc))
+                ∏ j : Fin m, (b j.castSucc : ℝ) / (a j.succ * ((a j.succ : ℝ) - b j.castSucc))
             else 0) ≤
-          ENNReal.ofReal (C ^ (m + 1)) *
-            ∫⁻ p : Fin (m + 1) → ℝ × ℝ in {p | ∀ j,
+          ENNReal.ofReal (C ^ (m + 1)) * ∫⁻ p : Fin (m + 1) → ℝ × ℝ in {p | ∀ j,
               ((lo j : ℝ) + 1 / 2) / N < (p j).1 ∧
               (p j).1 < (p j).2 ∧ (p j).2 ≤ ((hi j : ℝ) + 1 / 2) / N},
-              ENNReal.ofReal ((p 0).1⁻¹ *
-                (∏ j, DeltaBose.scalarDensity
+              ENNReal.ofReal ((p 0).1⁻¹ * (∏ j, DeltaBose.scalarDensity
                   (ϑ - Real.eulerMascheroniConstant) ((p j).2 - (p j).1)) *
                 ∏ j : Fin m, (p j.castSucc).2 /
                   ((p j.succ).1 * ((p j.succ).1 - (p j.castSucc).2))) := by
@@ -78,27 +74,20 @@ theorem renewalString_sum_le_integral (A : ℝ) :
       positivity
     refine ⟨C, hC, ?_⟩
     intro N hN ϑ hϑ m lo hi hlo hsep hlast
-    let S : Finset (Fin (m + 1) → ℕ) :=
-      Fintype.piFinset (fun j => Finset.Ioc (lo j) (hi j))
-    let valid : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ) → Prop :=
-      fun z => ∀ j, z.1 j ≤ z.2 j
+    let S : Finset (Fin (m + 1) → ℕ) := Fintype.piFinset (fun j => Finset.Ioc (lo j) (hi j))
+    let valid : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ) → Prop := fun z => ∀ j, z.1 j ≤ z.2 j
     let terms : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ) → ℝ := fun z =>
-      (z.1 0 : ℝ)⁻¹ *
-        (∏ j, criticalSigmaSq ϑ N *
+      (z.1 0 : ℝ)⁻¹ * (∏ j, criticalSigmaSq ϑ N *
           Renewal.criticalRenewalMass ϑ N (z.2 j - z.1 j)) *
-        ∏ j : Fin m, (z.2 j.castSucc : ℝ) /
-          (z.1 j.succ * ((z.1 j.succ : ℝ) - z.2 j.castSucc))
-    let boxes : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ) →
-        Set (Fin (m + 1) → ℝ × ℝ) := fun z =>
+        ∏ j : Fin m, (z.2 j.castSucc : ℝ) / (z.1 j.succ * ((z.1 j.succ : ℝ) - z.2 j.castSucc))
+    let boxes : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ) → Set (Fin (m + 1) → ℝ × ℝ) := fun z =>
       renewalStringPairBox N m z.1 z.2
-    let target : Set (Fin (m + 1) → ℝ × ℝ) :=
-      {p | ∀ j, ((lo j : ℝ) + 1 / 2) / N < (p j).1 ∧
+    let target : Set (Fin (m + 1) → ℝ × ℝ) := {p | ∀ j, ((lo j : ℝ) + 1 / 2) / N < (p j).1 ∧
         (p j).1 < (p j).2 ∧ (p j).2 ≤ ((hi j : ℝ) + 1 / 2) / N}
     let density : (Fin (m + 1) → ℝ × ℝ) → ℝ≥0∞ := fun p =>
       ENNReal.ofReal (renewalStringPairBoxRational m p *
         renewalStringPairBoxDensity (ϑ - Real.eulerMascheroniConstant) m p)
-    let T : Finset ((Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ)) :=
-      (S.product S).filter valid
+    let T : Finset ((Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ)) := (S.product S).filter valid
     have hNpos : 0 < N := by omega
     have hhiMono : Monotone hi := Fin.monotone_iff_le_succ.mpr fun j => by
       have hnext : lo j.succ < hi j.succ := hlo j.succ
@@ -106,8 +95,7 @@ theorem renewalString_sum_le_integral (A : ℝ) :
     have hTmem (z : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ)) (hz : z ∈ T) :
         z.1 ∈ S ∧ z.2 ∈ S ∧ valid z := by
       exact (Finset.mem_filter.mp hz).1 |> fun hp =>
-        ⟨(Finset.mem_product.mp hp).1, (Finset.mem_product.mp hp).2,
-          (Finset.mem_filter.mp hz).2⟩
+        ⟨(Finset.mem_product.mp hp).1, (Finset.mem_product.mp hp).2, (Finset.mem_filter.mp hz).2⟩
     have hindexBounds (z : (Fin (m + 1) → ℕ) × (Fin (m + 1) → ℕ))
         (hz : z ∈ T) :
         (∀ j, lo j < z.1 j) ∧ (∀ j, z.2 j ≤ hi j) := by
@@ -214,19 +202,14 @@ theorem renewalString_sum_le_integral (A : ℝ) :
             ENNReal.ofReal (C ^ (m + 1)) * ∫⁻ p in boxes z, density p :=
           Finset.sum_le_sum fun z hz => hterm z hz
         _ = _ := by rw [Finset.mul_sum]
-    have hunion :
-        ∫⁻ p in ⋃ z ∈ T, boxes z, density p =
-          ∑ z ∈ T, ∫⁻ p in boxes z, density p :=
+    have hunion : ∫⁻ p in ⋃ z ∈ T, boxes z, density p = ∑ z ∈ T, ∫⁻ p in boxes z, density p :=
       lintegral_biUnion_finset hdisj hmeas density
     have hsub : (⋃ z ∈ T, boxes z) ⊆ target := by
       intro p hp
       rcases Set.mem_iUnion.mp hp with ⟨z, hpz⟩
       rcases Set.mem_iUnion.mp hpz with ⟨hz, hpz⟩
       exact hboxSubset z hz hpz
-    have htarget :
-        ∫⁻ p in target, density p ≤
-          ∫⁻ p in target, ENNReal.ofReal
-            ((p 0).1⁻¹ *
+    have htarget : ∫⁻ p in target, density p ≤ ∫⁻ p in target, ENNReal.ofReal ((p 0).1⁻¹ *
               (∏ j, DeltaBose.scalarDensity
                 (ϑ - Real.eulerMascheroniConstant) ((p j).2 - (p j).1)) *
               ∏ j : Fin m, (p j.castSucc).2 /
@@ -247,9 +230,7 @@ theorem renewalString_sum_le_integral (A : ℝ) :
           ∫⁻ p in ⋃ z ∈ T, boxes z, density p := by rw [hunion]
       _ ≤ ENNReal.ofReal (C ^ (m + 1)) * ∫⁻ p in target, density p :=
         mul_le_mul_of_nonneg_left (lintegral_mono_set hsub) zero_le
-      _ ≤ ENNReal.ofReal (C ^ (m + 1)) *
-          ∫⁻ p in target, ENNReal.ofReal
-            ((p 0).1⁻¹ *
+      _ ≤ ENNReal.ofReal (C ^ (m + 1)) * ∫⁻ p in target, ENNReal.ofReal ((p 0).1⁻¹ *
               (∏ j, DeltaBose.scalarDensity
                 (ϑ - Real.eulerMascheroniConstant) ((p j).2 - (p j).1)) *
               ∏ j : Fin m, (p j.castSucc).2 /

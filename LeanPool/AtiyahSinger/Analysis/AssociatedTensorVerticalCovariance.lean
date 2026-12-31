@@ -178,7 +178,7 @@ theorem associatedSphereTensorVerticalFamilyOperator_smul
       ((tensorSectionOperator U A.smoothSections A'.smoothSections L v).val y) =
     (tensorSectionOperator V A.smoothSections A'.smoothSections L z).val (g • y)
   rw [← ht, hz]
-  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
   rw [hcomm, heval']
 

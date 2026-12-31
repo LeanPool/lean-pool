@@ -1355,7 +1355,7 @@ theorem jqNModC_mem_adjoin_iff_mem_base_of_prime_not_dvd
       apply RingHom.injective ((coeffMap ι).comp (qExpand k (M * p)))
       exact hz
     rw [← hzval]
-    exact z.2
+    exact z.property
   · intro hbase
     exact (adjoin J ({jqNModC k M} : Set (LaurentSeries k))).algebraMap_mem
       ⟨jqNModC k p, hbase⟩

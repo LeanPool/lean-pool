@@ -38,12 +38,12 @@ open TopFlagSubdivision
 
 @[simp] theorem stageIndex_castSucc_val
     (hp : Nat.Prime p) (k : Fin (p - 1)) :
-    (stageIndex hp k.castSucc).1 = k.1 :=
+    (stageIndex hp k.castSucc).val = k.val :=
   rfl
 
 @[simp] theorem stageIndex_succ_val
     (hp : Nat.Prime p) (k : Fin (p - 1)) :
-    (stageIndex hp k.succ).1 = k.1 + 1 :=
+    (stageIndex hp k.succ).val = k.val + 1 :=
   rfl
 
 /-- One successive bar difference is the Kronecker coefficient recording the removed bar. -/

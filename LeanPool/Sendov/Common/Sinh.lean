@@ -208,8 +208,8 @@ private lemma Sf_eq (h : ℝ) :
     Sf 1 (-10) 36 (-36) 1 0 16 0 (-72) 1 10 36 36 (2 * h)
     = 16 * exp h ^ 2 * (h ^ 4 * sinh h ^ 2 - (h ^ 2 + 9) * (h * cosh h - sinh h) ^ 2) := by
   have : exp h ≠ 0 := (exp_pos h).ne'
-  have e4 : exp (2 * (2 * h)) = exp h ^ 4 := by simp [←exp_nat_mul]; ring
-  have e2 : exp (2 * h) = exp h ^ 2 := by simp [←exp_nat_mul]
+  have e4 : exp (2 * (2 * h)) = exp h ^ 4 := by simp [← Real.exp_natCast_mul]; ring
+  have e2 : exp (2 * h) = exp h ^ 2 := by simp [← Real.exp_natCast_mul]
   simp only [Sf, sinh_eq, cosh_eq, e4, e2, exp_neg]
   field_simp
   ring

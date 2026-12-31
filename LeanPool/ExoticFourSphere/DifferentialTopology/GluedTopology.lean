@@ -159,7 +159,7 @@ theorem GluingData.exists_glued_retract (p : GluingData d) :
     intro s b
     change IsOpen (((d i).parametrize ∘ (Subtype.val : (d i).domain → _)) '' s)
     erw [Set.image_comp]
-    exact op i _ ((p.valid i).domainOpen.isOpenMap_subtype_val _ b) (by
+    exact op i _ ((p.valid i).domainOpen.isOpenMap_subtypeVal _ b) (by
       rintro _ ⟨x, _, rfl⟩; exact x.prop)
   choose e o j using a
   let z (r : G) : SmoothChart Y := ⟨_, (e r).symm⟩

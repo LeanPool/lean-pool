@@ -2941,12 +2941,8 @@ theorem sharpRoundFor_of_two_gamma_le_eps (r : ℕ) (hr2 : 2 ≤ r) (γ ε θ α
       exact sharp_ceiling_clause_arith hSnn hS1 hγ0 hΔpos hδ2 hδ_le_dn hloΔ hcd hd0 hΔc hΔd
         hDn_le hb2 hErrle ht2 hg2 hg3 hg4 hkn4
         (mul_nonneg (mul_nonneg hε0.le hγ0.le) hΔpos.le)
-  · rw [← hLdef] at hcov
-    have s1 : (A.card : ℝ) * (γ / (8 * (r : ℝ)))
-        ≤ (A.card : ℝ) * ((δn : ℝ) * (p * L) / 2) := mul_le_mul_of_nonneg_left hkey hAc0.le
-    have e2 : (A.card : ℝ) * ((δn : ℝ) * (p * L) / 2)
-        = (A.card : ℝ) * ((δn : ℝ) * (p * L)) / 2 := by ring
-    linarith only [hcov, s1, e2]
+  · rw [← hLdef, mul_div_assoc, mul_comm (A.card : ℝ)] at hcov
+    exact (mul_le_mul_of_nonneg_right hkey hAc0.le).trans hcov.le
 
 /-- **`LeanPool.AsymptoticTrianglePacking.Internal.SharpRoundHyp` in the regime `2γ ≤ ε`.**
 

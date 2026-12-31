@@ -57,7 +57,7 @@ theorem finiteExtensionPoleDivisor_apply (x : L)
     finiteExtensionPoleDivisor K L x v =
       if finiteExtensionPrincipalDivisor K L x v < 0 then
         -finiteExtensionPrincipalDivisor K L x v else 0 := by
-  simp only [finiteExtensionPoleDivisor, Finsupp.neg_apply,
+  simp only [finiteExtensionPoleDivisor, neg_apply,
     Finsupp.filter_apply]
   split <;> simp_all
 
@@ -103,7 +103,7 @@ theorem finiteExtensionDivisorDegree_poleDivisor
   rw [finiteExtensionDivisorDegree, Finsupp.sum,
     finiteExtensionPoleDivisor]
   simp only [Finsupp.support_neg, Finsupp.support_filter,
-    Finsupp.neg_apply, Finsupp.filter_apply]
+    neg_apply, Finsupp.filter_apply]
   calc
     ∑ a ∈ D.support.filter (fun v => D v < 0),
         -(if D a < 0 then D a else 0) *

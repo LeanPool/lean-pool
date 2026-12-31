@@ -88,12 +88,12 @@ theorem kernel_symm (Q : Set (Fin d → ℤ)) (r : ℝ≥0) (x z : Fin d → ℤ
     · rintro ⟨h1, h2⟩
       refine ⟨h1.symm, fun s hs => ?_⟩
       have := h2 0 le_rfl
-      rw [le_zero_iff.1 hs, h00, add_zero, ← h1]
+      rw [nonpos_iff_eq_zero.1 hs, h00, add_zero, ← h1]
       rwa [h00, add_zero] at this
     · rintro ⟨h1, h2⟩
       refine ⟨h1.symm, fun s hs => ?_⟩
       have := h2 0 le_rfl
-      rw [le_zero_iff.1 hs, h00, add_zero, ← h1]
+      rw [nonpos_iff_eq_zero.1 hs, h00, add_zero, ← h1]
       rwa [h00, add_zero] at this
   · obtain ⟨V, hVm, hV⟩ := isRegSet_kerSet Q r z x
     have hae := ae_kerSet_rev hN Q hr x z

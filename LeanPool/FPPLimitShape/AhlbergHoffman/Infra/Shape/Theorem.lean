@@ -394,11 +394,11 @@ theorem exists_isShapeNorm_of_subcritical [IsProbabilityMeasure P] [IsProbabilit
   obtain ⟨μ, hμ⟩ := exists_planeNorm_ae_tendsto_of_subcritical hP h0 hA
   obtain ⟨κ, hκ1, hθ, hcol⟩ := exists_rate hP hA
   have hκ : (0 : ℝ≥0) < κ := by exact_mod_cast hκ1
-  obtain ⟨A, hA0, hAμ⟩ := Convex.exists_le_mul_norm μ.1
+  obtain ⟨A, hA0, hAμ⟩ := Convex.exists_le_mul_norm μ.val
   have hq : 0 < P.real (ColGood κ) :=
     ENNReal.toReal_pos hcol.ne' (measure_ne_top _ _)
   have h1 : ∀ᵐ ω ∂P, ∀ z : ℤ × ℤ, Tendsto (fun n : ℕ ↦ (passageTime ω 0 (n • z) : ℝ) / n)
-      atTop (𝓝 (μ.1 (toPlane z))) := ae_all_iff.2 hμ
+      atTop (𝓝 (μ.val (toPlane z))) := ae_all_iff.2 hμ
   have h2 : ∀ᵐ ω ∂P, ∀ z : ℤ × ℤ, z ≠ 0 → Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ *
       ∑ k ∈ Finset.range n, (ColGood κ).indicator (fun _ ↦ (1 : ℝ)) (shift (k • z) ω)) atTop
         (𝓝 (P.real (ColGood κ))) := by
@@ -410,7 +410,7 @@ theorem exists_isShapeNorm_of_subcritical [IsProbabilityMeasure P] [IsProbabilit
     (lintegral_sq_localCost_lt_top hP hA hθ)
   refine ⟨μ, ?_⟩
   filter_upwards [h1, h2, h3] with ω hω1 hω2 hω3
-  refine tendsto_of_good μ.1 hA0 hAμ hκ ω hω1 (fun z hz δ hδ hδ1 ↦ ?_) hω3
+  refine tendsto_of_good μ.val hA0 hAμ hκ ω hω1 (fun z hz δ hδ hδ1 ↦ ?_) hω3
   filter_upwards [eventually_exists_near (fun k ↦ Set.indicator_nonneg (fun _ _ ↦ zero_le_one) _)
     hq (hω2 z hz) hδ hδ1] with t ⟨k, hk, hk1, hk2⟩
   refine ⟨k, ?_, hk1, hk2⟩

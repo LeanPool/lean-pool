@@ -265,8 +265,8 @@ theorem keys13_valid (k : PatternKey) (hk : k ∈ keys13) : ∃ K, serialize K =
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 15. -/
-def keys15 : List PatternKey := [
+/-- Consecutive entries of keys15, part 0. -/
+def keys15Chunk0 : List PatternKey := [
   ⟨4, 15, 0, 0, #[0, 0, 0, 0]⟩,
   ⟨4, 15, 0, 0, #[0, 0, 0, 1]⟩,
   ⟨4, 15, 0, 0, #[0, 0, 0, 2]⟩,
@@ -457,7 +457,11 @@ def keys15 : List PatternKey := [
   ⟨4, 15, 3, 3, #[0, 1, 1, 0]⟩,
   ⟨4, 15, 3, 3, #[0, 1, 1, 1]⟩,
   ⟨4, 15, 3, 3, #[0, 1, 2, 0]⟩,
-  ⟨4, 15, 3, 3, #[1, 0, 0, 0]⟩,
+  ⟨4, 15, 3, 3, #[1, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of keys15, part 1. -/
+def keys15Chunk1 : List PatternKey := [
   ⟨4, 15, 3, 3, #[1, 0, 0, 1]⟩,
   ⟨4, 15, 3, 3, #[1, 0, 0, 2]⟩,
   ⟨4, 15, 3, 3, #[1, 0, 1, 0]⟩,
@@ -469,6 +473,10 @@ def keys15 : List PatternKey := [
   ⟨4, 15, 3, 3, #[2, 0, 1, 0]⟩,
   ⟨4, 15, 3, 3, #[3, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 15. -/
+def keys15 : List PatternKey :=
+  keys15Chunk0 ++ keys15Chunk1
 
 theorem keys15_eq : compactKeysOfMask (15 : ActiveMask 2)
     (compactStabilizer (15 : ActiveMask 2)) = keys15 := by

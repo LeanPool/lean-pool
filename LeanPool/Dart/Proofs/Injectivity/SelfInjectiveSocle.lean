@@ -110,7 +110,7 @@ theorem exists_mul_eq_ite_of_orthogonalIdempotents
     have h1 : F.quotKerEquivRange (Submodule.Quotient.mk l) =
         ⟨F l, LinearMap.mem_range_self F l⟩ := rfl
     rw [hg]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, ← h1,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, ← h1,
       LinearEquiv.symm_apply_apply]
     rfl
   obtain ⟨g', hg'⟩ := hbaer (LinearMap.range F) g

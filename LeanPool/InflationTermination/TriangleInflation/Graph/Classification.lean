@@ -298,6 +298,6 @@ noncomputable def componentPairGraph (Γ : PairGraph) (C : Γ.G.ConnectedCompone
 theorem componentPairGraph_embed (Γ : PairGraph) (C : Γ.G.ConnectedComponent) :
     ∃ ρ : (componentPairGraph Γ C).V → Γ.V, Function.Injective ρ ∧
       ∀ a b, (componentPairGraph Γ C).G.Adj a b ↔ Γ.G.Adj (ρ a) (ρ b) :=
-  ⟨fun a => a.1, fun _ _ h => Subtype.ext h, fun _ _ => Iff.rfl⟩
+  ⟨fun a => a.val, fun _ _ h => Subtype.ext h, fun _ _ => Iff.rfl⟩
 
 end TriangleInflation.Graph

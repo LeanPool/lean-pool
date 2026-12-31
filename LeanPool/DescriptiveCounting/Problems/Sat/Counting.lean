@@ -118,7 +118,7 @@ noncomputable def sharpSatKernel : satSOLang.Sentence :=
 /-- Unary relations, as assignments of the truth-assignment block. -/
 def satAssignEquiv (A : Type) : (A → Prop) ≃ satAssignBlock.Assignment A where
   toFun ν := fun _ x => ν (x ⟨0, Nat.one_pos⟩)
-  invFun ρ := fun a => ρ satNuSym.1 fun _ => a
+  invFun ρ := fun a => ρ satNuSym.val fun _ => a
   left_inv _ := rfl
   right_inv ρ := by
     funext i x
@@ -134,9 +134,9 @@ private theorem realize_satVarKernel {A : Type} [Language.sat.Structure A]
       ∀ x : A, (satAssignEquiv A).symm ρ x → SatOccurs A x := by
   let := satAssignBlock.structure ρ
   have hsub : ∀ (w : Fin 1 → A),
-      RelMap (L := satSOLang) (M := A) kNuSym w ↔ ρ satNuSym.1 fun _ => w 0 := by
+      RelMap (L := satSOLang) (M := A) kNuSym w ↔ ρ satNuSym.val fun _ => w 0 := by
     intro w
-    change ρ satNuSym.1 _ ↔ ρ satNuSym.1 _
+    change ρ satNuSym.val _ ↔ ρ satNuSym.val _
     exact iff_of_eq (congrArg _ (funext fun j => congrArg w (Subsingleton.elim _ _)))
   rw [satVarKernel]
   simp only [Sentence.Realize, Formula.realize_iAlls, Formula.realize_imp,

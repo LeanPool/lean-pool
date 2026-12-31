@@ -825,7 +825,7 @@ theorem martingale_mppCompensatedIntegral (hT : ∀ n, Measurable (T n))
   have hXi : ∀ t : ℝ≥0, Integrable
       (mppCompensatedIntegral T Z P f (Iic (t : ℝ≥0∞) ×ˢ univ)) P := fun t =>
     integrable_mppCompensatedIntegral_Iic hT hZ hmono hf t (hfin t)
-  refine ⟨hXm, fun i j hij => ?_⟩
+  refine ⟨hXm, fun {i j} hij => ?_⟩
   refine (ae_eq_condExp_of_forall_setIntegral_eq (𝓕.le i) (hXi j)
     (fun s _ _ => (hXi i).integrableOn) (fun s hs _ => ?_) (hXm i).aestronglyMeasurable).symm
   have hsm : MeasurableSet s := 𝓕.le i s hs

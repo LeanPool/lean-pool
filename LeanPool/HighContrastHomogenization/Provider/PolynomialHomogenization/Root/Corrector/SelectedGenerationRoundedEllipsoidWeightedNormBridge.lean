@@ -579,31 +579,31 @@ theorem weightedGradNorm_roundedCenteredCoefficientAtGeneration_le_of_finiteEner
     (aRounded : Book.Ch03.CoeffFamily d)
     (hRoundedAE : ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =ᵐ[volume]
-        roundedCenteredCoefficientAtGeneration l hl abar hS (⇑aPhysical.1))
+        roundedCenteredCoefficientAtGeneration l hl abar hS (⇑aPhysical.val))
     (m : ℤ) (u : Book.Ch03.CubeSolution (originCube d m) aRounded)
     (h : ℤ) (hhm : h ≤ m) (H : ℝ) (hH : 0 ≤ H)
     (henergy : finiteCenteredCubeSolutionEnergy aRounded m u h ≤
       H * finiteCenteredCubeSolutionEnergy aRounded m u m) :
     weightedGradNorm
         (roundedCenteredCoefficientAtGeneration
-          l hl abar hS (⇑aPhysical.1))
+          l hl abar hS (⇑aPhysical.val))
         (openCubeSet (originCube d h)) u.toH1.grad ≤
       ENNReal.ofReal H *
         weightedGradNorm
           (roundedCenteredCoefficientAtGeneration
-            l hl abar hS (⇑aPhysical.1))
+            l hl abar hS (⇑aPhysical.val))
           (openCubeSet (originCube d m)) u.toH1.grad := by
   have hcoeffH :
       (aRounded.coeffOn (originCube d h)).toCoeffField =ᵐ[
         volumeMeasureOn (openCubeSet (originCube d h))]
           roundedCenteredCoefficientAtGeneration
-            l hl abar hS (⇑aPhysical.1) :=
+            l hl abar hS (⇑aPhysical.val) :=
     ae_restrict_of_ae (hRoundedAE (originCube d h))
   have hcoeffM :
       (aRounded.coeffOn (originCube d m)).toCoeffField =ᵐ[
         volumeMeasureOn (openCubeSet (originCube d m))]
           roundedCenteredCoefficientAtGeneration
-            l hl abar hS (⇑aPhysical.1) :=
+            l hl abar hS (⇑aPhysical.val) :=
     ae_restrict_of_ae (hRoundedAE (originCube d m))
   have hinner := weightedGradNorm_eq_ofReal_finiteCenteredCubeSolutionEnergy
     aRounded m u h hhm
@@ -615,7 +615,7 @@ theorem weightedGradNorm_roundedCenteredCoefficientAtGeneration_le_of_finiteEner
   calc
     weightedGradNorm
         (roundedCenteredCoefficientAtGeneration
-          l hl abar hS (⇑aPhysical.1))
+          l hl abar hS (⇑aPhysical.val))
         (openCubeSet (originCube d h)) u.toH1.grad =
         weightedGradNorm
           (aRounded.coeffOn (originCube d h)).toCoeffField
@@ -630,7 +630,7 @@ theorem weightedGradNorm_roundedCenteredCoefficientAtGeneration_le_of_finiteEner
         (openCubeSet (originCube d m)) u.toH1.grad := by rw [hterminal]
     _ = ENNReal.ofReal H * weightedGradNorm
         (roundedCenteredCoefficientAtGeneration
-          l hl abar hS (⇑aPhysical.1))
+          l hl abar hS (⇑aPhysical.val))
         (openCubeSet (originCube d m)) u.toH1.grad := by
       rw [weightedGradNorm_congr_coeff_ae_on u.toH1.grad hcoeffM]
 

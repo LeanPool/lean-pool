@@ -34,12 +34,10 @@ open Critical2DKPZ.Blocks
 /-- The tilted good-set complement bound, conditional on the block-moment estimate. It follows by
 factoring each
 one-block bad event from the inverse-mass product and summing the inverse-three-halves tail. -/
-theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
-    (A ρ₀ ρ₁ : ℝ) (hρ : 1 < ρ₀) :
+theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound) (A ρ₀ ρ₁ : ℝ) (hρ : 1 < ρ₀) :
     ∃ C : ℝ, ∀ ρ ∈ Set.Icc ρ₀ ρ₁, ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A,
       ∀ r s : ℕ, 1 ≤ r → r ≤ s → s + 1 ≤ blockCount N ρ →
-        (∫ ω in (blockGoodSet (criticalBeta ϑ N) (blockTime N ρ) r s)ᶜ,
-            ∏ i ∈ Finset.Icc r s,
+        (∫ ω in (blockGoodSet (criticalBeta ϑ N) (blockTime N ρ) r s)ᶜ, ∏ i ∈ Finset.Icc r s,
               (blockMass (criticalBeta ϑ N) (blockTime N ρ) i ω)⁻¹ ∂disorderLaw) /
           (∫ ω, ∏ i ∈ Finset.Icc r s,
               (blockMass (criticalBeta ϑ N) (blockTime N ρ) i ω)⁻¹ ∂disorderLaw) ≤
@@ -47,16 +45,14 @@ theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
   obtain ⟨Cb, hbad⟩ := tilted_blockMass_bad_le_of hC6 A ρ₀ ρ₁ hρ
   refine ⟨8 * |Cb|, ?_⟩
   intro ρ hρρ
-  have hNclock : ∀ᶠ N : ℕ in atTop, ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N :=
-    Filter.eventually_ge_atTop _
+  have hNclock : ∀ᶠ N : ℕ in atTop, ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
   filter_upwards [hbad ρ hρρ, hNclock] with N hbadN hNclock
   intro ϑ hϑ r s hr hrs hsK
   classical
   let β := criticalBeta ϑ N
   let t := blockTime N ρ
   have ht : Monotone t := by
-    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon
-      hρ hρρ.1 hNclock
+    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon hρ hρρ.1 hNclock
   let S := Finset.Icc r s
   let f : Disorder → ℝ := fun ω =>
     ∏ i ∈ S, (blockMass β t i ω)⁻¹
@@ -65,12 +61,10 @@ theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
   have hSpos : ∀ i ∈ S, 1 ≤ i := by
     intro i hi
     exact le_trans hr (Finset.mem_Icc.mp hi).1
-  have hgoodMeas : MeasurableSet (blockGoodSet β t r s) :=
-    measurableSet_blockGoodSet β t r s
+  have hgoodMeas : MeasurableSet (blockGoodSet β t r s) := measurableSet_blockGoodSet β t r s
   have hbadMeas (i : ℕ) : MeasurableSet (bad i) := by
     dsimp [bad]
-    exact measurableSet_lt measurable_const
-      (continuous_abs.measurable.comp
+    exact measurableSet_lt measurable_const (continuous_abs.measurable.comp
         (((measurable_blockMass β t i).mono (Gaussian.disorderBlock_le _ _) le_rfl)
           |>.sub measurable_const))
   have hbadUnion : (blockGoodSet β t r s)ᶜ = ⋃ i ∈ S, bad i := by
@@ -86,8 +80,7 @@ theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
     apply Finset.prod_nonneg
     intro i hi
     exact inv_nonneg.mpr (le_of_lt (blockMass_pos β t i ω))
-  have htermInt (i : ℕ) :
-      Integrable ((bad i).indicator f) disorderLaw :=
+  have htermInt (i : ℕ) : Integrable ((bad i).indicator f) disorderLaw :=
     hint.indicator (hbadMeas i)
   have hsumInt : Integrable (fun ω => ∑ i ∈ S, (bad i).indicator f ω) disorderLaw := by
     induction S using Finset.induction_on with
@@ -115,8 +108,7 @@ theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
     · rw [Set.indicator_of_notMem hω]
       exact Finset.sum_nonneg fun i hi => by
         by_cases hωi : ω ∈ bad i <;> simp [hωi, hfnonneg]
-  have hsetSum :
-      (∫ ω in (blockGoodSet β t r s)ᶜ, f ω ∂disorderLaw) ≤
+  have hsetSum : (∫ ω in (blockGoodSet β t r s)ᶜ, f ω ∂disorderLaw) ≤
         ∑ i ∈ S, ∫ ω in bad i, f ω ∂disorderLaw := by
     rw [← integral_indicator hgoodMeas.compl]
     rw [hbadUnion]
@@ -130,11 +122,8 @@ theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
         apply Finset.sum_congr rfl
         intro i hi
         exact integral_indicator (hbadMeas i)
-  have hdenEq :
-      ∫ ω, f ω ∂disorderLaw =
-        ∏ i ∈ S, ∫ ω, (blockMass β t i ω)⁻¹ ∂disorderLaw := by
-    simpa [f, S] using integral_finset_prod_inv_blockMass β t ht
-      (Finset.Icc r s) hSpos
+  have hdenEq : ∫ ω, f ω ∂disorderLaw = ∏ i ∈ S, ∫ ω, (blockMass β t i ω)⁻¹ ∂disorderLaw := by
+    simpa [f, S] using integral_finset_prod_inv_blockMass β t ht (Finset.Icc r s) hSpos
   let m : ℕ → ℝ := fun i => ∫ ω, (blockMass β t i ω)⁻¹ ∂disorderLaw
   have hmpos (i : ℕ) : 0 < m i := by
     dsimp [m]
@@ -181,9 +170,7 @@ theorem tilted_blockGoodSet_compl_le_of (hC6 : BlockMomentsBound)
       apply setIntegral_nonneg (hbadMeas i)
       intro ω hω
       exact inv_nonneg.mpr (le_of_lt (blockMass_pos β t i ω))
-    have hratio :
-        ((∫ ω in bad i, (blockMass β t i ω)⁻¹ ∂disorderLaw) *
-          ∏ j ∈ S.erase i, m j) /
+    have hratio : ((∫ ω in bad i, (blockMass β t i ω)⁻¹ ∂disorderLaw) * ∏ j ∈ S.erase i, m j) /
         (m i * ∏ j ∈ S.erase i, m j) =
           (∫ ω in bad i, (blockMass β t i ω)⁻¹ ∂disorderLaw) / m i := by
       field_simp [hmpos i |>.ne', hrestPos.ne']
@@ -633,11 +620,9 @@ theorem integrable_closedDiscrepancy_mul_truncatedInverse_sq_prod
 /-- Cancellation at the first block bounds the mean of a closed discrepancy weighted by squared
 truncated inverses with an inverse three-halves endpoint-distance factor. -/
 theorem abs_integral_closedDiscrepancy_mul_truncatedInverse_sq_prod_le (A : ℝ) :
-    ∃ C₀ ρ₀ C : ℝ, 0 < C₀ ∧ 1 < ρ₀ ∧ ∀ ρ : ℝ, ρ₀ ≤ ρ →
-      ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A,
+    ∃ C₀ ρ₀ C : ℝ, 0 < C₀ ∧ 1 < ρ₀ ∧ ∀ ρ : ℝ, ρ₀ ≤ ρ → ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A,
         ∀ u v : ℕ, 1 ≤ u → u < v → v + 1 ≤ blockCount N ρ →
-          |∫ ω, closedDiscrepancy (criticalBeta ϑ N) (blockTime N ρ) u v ω *
-              ∏ i ∈ Finset.Icc u v,
+          |∫ ω, closedDiscrepancy (criticalBeta ϑ N) (blockTime N ρ) u v ω * ∏ i ∈ Finset.Icc u v,
                 truncatedInverse (criticalBeta ϑ N) (blockTime N ρ) i ω ^ 2
               ∂disorderLaw| ≤
             C * (C₀ / Real.sqrt (Real.log ρ)) ^ (v - u) /
@@ -664,8 +649,7 @@ theorem abs_integral_closedDiscrepancy_mul_truncatedInverse_sq_prod_le (A : ℝ)
   have hρtwo : 2 ≤ ρ := le_trans (le_max_right _ _) hρ
   have hlog : Ck₀ ^ 2 < Real.log ρ := by
     simpa only [Real.log_exp] using Real.log_lt_log (Real.exp_pos _) hρexp
-  have hNclock : ∀ᶠ N : ℕ in atTop,
-      ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
+  have hNclock : ∀ᶠ N : ℕ in atTop, ⌈2 * ρ₀ / (ρ₀ - 1)⌉₊ ≤ N := Filter.eventually_ge_atTop _
   filter_upwards [hDiscrepancyStringInput ρ hρexp, hInv ρ hρtwo, hNclock] with N
     hDiscrepancyStringInputN hInvN hNclock
   intro ϑ hϑ u v hu huv hvK
@@ -681,15 +665,11 @@ theorem abs_integral_closedDiscrepancy_mul_truncatedInverse_sq_prod_le (A : ℝ)
   let Y : Disorder → ℝ := fun ω =>
     ∏ i ∈ Finset.Icc (u + 1) v, truncatedInverse β t i ω ^ 2
   have hρpos : 0 < ρ := by linarith
-  have hdpos : 0 < d :=
-    sub_pos.mpr (by exact_mod_cast (show v < K by omega))
-  have hdUpos : 0 < dU :=
-    sub_pos.mpr (by exact_mod_cast (show u < K by omega))
-  have hd_le_dU : d ≤ dU :=
-    sub_le_sub_left (by exact_mod_cast huv.le) (K : ℝ)
+  have hdpos : 0 < d := sub_pos.mpr (by exact_mod_cast (show v < K by omega))
+  have hdUpos : 0 < dU := sub_pos.mpr (by exact_mod_cast (show u < K by omega))
+  have hd_le_dU : d ≤ dU := sub_le_sub_left (by exact_mod_cast huv.le) (K : ℝ)
   have ht : Monotone t := by
-    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon hρ₀
-      hρ hNclock
+    exact Critical2DKPZ.MomentBounds.blockTime_monotone_of_large_horizon hρ₀ hρ hNclock
   obtain ⟨hYmeas, hLpow⟩ := measurable_bounded_truncatedInverse_tail β t ht u v 2
   have hYmeas : Measurable[Gaussian.disorderBlock (t u) (t v)] Y := hYmeas
   have hLpow (ω : Disorder) : |Y ω| ≤ L := by
@@ -701,16 +681,14 @@ theorem abs_integral_closedDiscrepancy_mul_truncatedInverse_sq_prod_le (A : ℝ)
     intro ω
     exact truncatedInverse_nonneg_le_two β t u ω
   have hMmeas : Measurable M := measurable_truncatedInverse β t u
-  have hMcenterMem : MemLp (fun ω => M ω - 1)
-      (ENNReal.ofReal (2 : ℝ)) disorderLaw := by
+  have hMcenterMem : MemLp (fun ω => M ω - 1) (ENNReal.ofReal (2 : ℝ)) disorderLaw := by
     apply MemLp.of_bound (hMmeas.sub measurable_const).aestronglyMeasurable 1
     filter_upwards [] with ω
     rw [Real.norm_eq_abs]
     change |M ω - 1| ≤ 1
     apply abs_le.mpr
     exact ⟨by linarith [(hMrange ω).1], by linarith [(hMrange ω).2]⟩
-  have hM2centerMem : MemLp (fun ω => M ω ^ 2 - 1)
-      (ENNReal.ofReal (2 : ℝ)) disorderLaw := by
+  have hM2centerMem : MemLp (fun ω => M ω ^ 2 - 1) (ENNReal.ofReal (2 : ℝ)) disorderLaw := by
     apply MemLp.of_bound ((hMmeas.pow_const 2).sub measurable_const).aestronglyMeasurable 3
     filter_upwards [] with ω
     rw [Real.norm_eq_abs]
@@ -723,16 +701,13 @@ theorem abs_integral_closedDiscrepancy_mul_truncatedInverse_sq_prod_le (A : ℝ)
     exact ⟨by linarith [hsquare.1], by linarith [hsquare.2]⟩
   have hDmem : MemLp D (ENNReal.ofReal (2 : ℝ)) disorderLaw := by
     dsimp [D, β, t]
-    exact memLp_closedDiscrepancy _ _ _ _ (ENNReal.ofReal (2 : ℝ))
-      (by norm_num) (by norm_num)
-  have hsplit (ω : Disorder) :
-      D ω * (∏ i ∈ Finset.Icc u v, truncatedInverse β t i ω ^ 2) =
+    exact memLp_closedDiscrepancy _ _ _ _ (ENNReal.ofReal (2 : ℝ)) (by norm_num) (by norm_num)
+  have hsplit (ω : Disorder) : D ω * (∏ i ∈ Finset.Icc u v, truncatedInverse β t i ω ^ 2) =
         (D ω * (M ω ^ 2 - 1)) * Y ω + D ω * Y ω := by
     rw [prod_Icc_eq_first_mul_tail huv.le]
     dsimp [D, M, Y]
     ring
-  have hD2 : ∫ ω, D ω ^ 2 ∂disorderLaw ≤
-      (Ck * α ^ (v - u)) ^ 2 / (dU * d) := by
+  have hD2 : ∫ ω, D ω ^ 2 ∂disorderLaw ≤ (Ck * α ^ (v - u)) ^ 2 / (dU * d) := by
     simpa [D, β, t, α, dU, d, K] using hDiscrepancyStringInputN ϑ hϑ u v hu huv hvK
   have hMcenterInt : Integrable (fun ω => (M ω - 1) ^ 2) disorderLaw :=
     (show MemLp (fun ω => M ω - 1) 2 disorderLaw by simpa using hMcenterMem).integrable_sq

@@ -31,7 +31,7 @@ private theorem continuous_top_segments (N : ℕ) (t : ℝ≥0) (x : TodaState N
   intro i
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun p : InputPaths N × Icc (0 : ℝ) (t : ℝ) =>
-    x i + p.1 i ⟨p.2.1, p.2.2.1⟩)
+    x i + p.1 i ⟨p.2.val, p.2.property.1⟩)
   fun_prop
 
 /-- Corwin–Hammond, `RNFKeqnSpec`: on the whole finite horizon, conditioning
@@ -51,8 +51,8 @@ theorem exists_smooth_whittaker_doob_top_bridge (N : ℕ) :
         (∀ (x : TodaState N) (t : ℝ≥0),
           (∀ w : InputPaths N,
             Integrable (fun u : Iic t => ∑ i : Fin N,
-              Real.exp ((x i.succ + w i.succ u.1) -
-                (x i.castSucc + w i.castSucc u.1))) (occupationTimeMeasure t) ∧
+              Real.exp ((x i.succ + w i.succ u.val) -
+                (x i.castSucc + w i.castSucc u.val))) (occupationTimeMeasure t) ∧
             IntervalIntegrable (fun s : ℝ => ∑ i : Fin N,
               Real.exp ((x i.succ + w i.succ s.toNNReal) -
                 (x i.castSucc + w i.castSucc s.toNNReal))) volume 0 (t : ℝ)) ∧
@@ -73,7 +73,7 @@ theorem exists_smooth_whittaker_doob_top_bridge (N : ℕ) :
             let O := fun w => (Y w, lower (S w))
             let U := fun w => top (S w)
             let V₀ := fun (l : Fin N → E) (z : E) (u : Icc (0 : ℝ) (t : ℝ)) =>
-              ∑ i : Fin N, if i.1 = 0 then
+              ∑ i : Fin N, if i.val = 0 then
                 Real.exp ((Fin.cons (α := fun _ => E) z l) i.succ u - z u) else 0
             let ρ₀ := fun l z => Real.exp (-(∫ u, V₀ l z u ∂τ))
             let Z₀ := fun y l => ∫ z, ρ₀ l z ∂(brownianBridgeLaw ht (x 0) (y 0) W : Measure E)
@@ -119,7 +119,7 @@ theorem exists_smooth_whittaker_doob_top_bridge (N : ℕ) :
   let f : (TodaState N × (Fin N → E)) → E → ℝ≥0 :=
     fun q z => ⟨ρ₀ q.2 z, (h0b q.2 z).1.le⟩
   have hf : Measurable (Function.uncurry f) :=
-    (h0m.comp (measurable_fst.snd.prodMk measurable_snd)).subtype_mk
+    (h0m.comp (measurable_fst.snd.prodMk measurable_snd)).nnreal_mk
   have hpos : ∀ q z, 0 < f q z := fun q z => (h0b q.2 z).1
   have hbound : ∀ q z, f q z ≤ 1 := fun q z => (h0b q.2 z).2
   let C := BrownianBridgeGibbs.tiltedKernel κ f hf hpos 1 hbound

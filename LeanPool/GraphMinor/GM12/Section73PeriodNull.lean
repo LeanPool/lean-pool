@@ -41,7 +41,7 @@ theorem closedCurve_null_of_period_path
     ha.symm hb.symm
   let x' : (univ : Set S) := ⟨x, mem_univ x⟩
   let p' : Path x' x' := p.map toUniv.continuous
-  have hp : ∀ t, (p' t).1 = φ (arcParam (Circle.exp (2 * Real.pi * a)) t) := by
+  have hp : ∀ t, (p' t).val = φ (arcParam (Circle.exp (2 * Real.pi * a)) t) := by
     intro t
     change φ (Circle.exp (2 * Real.pi * (a + t.val * (a + 1 - a)))) = _
     rw [arcParam_apply, ← Circle.exp_add]

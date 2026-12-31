@@ -44,7 +44,7 @@ theorem support_extendZero (v : U → ℝ) :
 omit [MeasurableSpace X] in
 theorem compact_extendZero {v : U → ℝ} (k : HasCompactSupport v) :
     HasCompactSupport (extendZero U v) ∧ tsupport (extendZero U v) ⊆ U := by
-  have t := k.isCompact.image (continuous_subtype_val (p := (· ∈ U)))
+  have t := k.isCompact.image (continuous_subtypeVal (p := (· ∈ U)))
   refine ⟨.of_support_subset_isCompact t (support_extendZero v),?_⟩
   apply (closure_minimal (support_extendZero v) t.isClosed).trans
   rintro _ ⟨x,_,rfl⟩

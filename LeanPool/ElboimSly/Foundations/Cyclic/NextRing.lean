@@ -216,7 +216,7 @@ theorem mem_hasRingSet_iff (hν : Nice ν) (E : Set (Edge d)) :
 
 /-- Measurability of the dummy-extended next ring time on `PreGood`. -/
 theorem measurable_nxtJ {E : Set (Edge d)} (hE : E.Finite) :
-    Measurable (fun p : NiceSet d β × ℝ => nxtJ p.1.1 E p.2) := by
+    Measurable (fun p : NiceSet d β × ℝ => nxtJ p.1.val E p.2) := by
   refine measurable_of_Iic fun c => ?_
   let U : Set (Measure (RingSpace d β) × ℝ) :=
     ((hasRingSet E ×ˢ Set.univ) ∩ hasRingAfter E c) ∪
@@ -226,8 +226,8 @@ theorem measurable_nxtJ {E : Set (Edge d)} (hE : E.Finite) :
       (measurableSet_hasRingAfter E c)).union
       ((((measurableSet_hasRingSet E).compl).prod MeasurableSet.univ).inter
         (measurableSet_le (measurable_snd.add measurable_const) measurable_const))
-  have : (fun p : NiceSet d β × ℝ => nxtJ p.1.1 E p.2) ⁻¹' Iic c =
-      (fun p : NiceSet d β × ℝ => ((p.1.1, p.2) : Measure (RingSpace d β) × ℝ)) ⁻¹' U := by
+  have : (fun p : NiceSet d β × ℝ => nxtJ p.1.val E p.2) ⁻¹' Iic c =
+      (fun p : NiceSet d β × ℝ => ((p.1.val, p.2) : Measure (RingSpace d β) × ℝ)) ⁻¹' U := by
     ext ⟨⟨ν, hν⟩, t⟩
     simp only [Set.mem_preimage, Set.mem_Iic, U, Set.mem_union, Set.mem_inter_iff,
       Set.mem_prod, Set.mem_univ, and_true, Set.mem_compl_iff, Set.mem_ofPred_eq]
@@ -238,7 +238,7 @@ theorem measurable_nxtJ {E : Set (Edge d)} (hE : E.Finite) :
     · rw [nxtJ_of_not_hasRing t hH]
       simp [hH]
   rw [this]
-  exact (measurable_subtype_coe.comp measurable_fst |>.prodMk measurable_snd) hU
+  exact (measurable_subtypeVal.comp measurable_fst |>.prodMk measurable_snd) hU
 
 end ElboimSly.Cyclic
 

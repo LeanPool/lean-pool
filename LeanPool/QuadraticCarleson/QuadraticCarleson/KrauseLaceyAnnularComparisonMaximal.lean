@@ -38,8 +38,8 @@ section
 /-- The genuine finite maximum of smooth annular differences. -/
 def finiteAnnularComparisonMaxNNNorm (lam : ℝ) (s : Finset PositiveSmoothRadius)
     (f : L0Infinity) (x : ℝ) : NNReal :=
-  s.sup fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.1 f x -
-    smoothQuadraticHighPass lam (dyadicCeilRadius ρ.1 ρ.2) f x‖₊
+  s.sup fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.val f x -
+    smoothQuadraticHighPass lam (dyadicCeilRadius ρ.val ρ.property) f x‖₊
 
 /-- Complex-valued test-operator packaging, with nonnegative real output. -/
 def finiteAnnularComparisonMaxOperator (lam : ℝ) (s : Finset PositiveSmoothRadius) :
@@ -55,8 +55,8 @@ def finiteAnnularComparisonMaxOperator (lam : ℝ) (s : Finset PositiveSmoothRad
 @[simp] theorem enorm_finiteAnnularComparisonMaxOperator
     (lam : ℝ) (s : Finset PositiveSmoothRadius) (f : L0Infinity) (x : ℝ) :
     ‖finiteAnnularComparisonMaxOperator lam s f x‖ₑ =
-      s.sup (fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.1 f x -
-        smoothQuadraticHighPass lam (dyadicCeilRadius ρ.1 ρ.2) f x‖ₑ) := by
+      s.sup (fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.val f x -
+        smoothQuadraticHighPass lam (dyadicCeilRadius ρ.val ρ.property) f x‖ₑ) := by
   rw [← ofReal_norm, norm_finiteAnnularComparisonMaxOperator, ENNReal.ofReal_coe_nnreal]
   simp only [finiteAnnularComparisonMaxNNNorm, ENNReal.coe_finset_sup]
   rfl
@@ -75,7 +75,7 @@ theorem enorm_finiteAnnularComparisonMax_le_maximal
       24 * centeredHardyLittlewoodMaximal (fun y ↦ ‖f y‖ₑ) x := by
   rw [enorm_finiteAnnularComparisonMaxOperator]
   exact Finset.sup_le fun ρ _ ↦ enorm_smoothHighPass_sub_dyadicRounded_le_maximal
-    lam ρ.2 f.measurable_toFun f.integrable x
+    lam ρ.property f.measurable_toFun f.integrable x
 
 theorem norm_finiteAnnularComparisonMax_le_boundary
     (lam : ℝ) (s : Finset PositiveSmoothRadius) (f : L0Infinity) (x : ℝ) :
@@ -177,16 +177,16 @@ theorem enorm_finiteSmoothMax_le_dyadicMax_add_annularComparisonMax
   rw [enorm_finiteSmoothMaxOperator]
   apply Finset.sup_le
   intro ρ hρ
-  have herror : ‖smoothQuadraticHighPass lam ρ.1 f x -
-        smoothQuadraticHighPass lam (dyadicCeilRadius ρ.1 ρ.2) f x‖ₑ ≤
+  have herror : ‖smoothQuadraticHighPass lam ρ.val f x -
+        smoothQuadraticHighPass lam (dyadicCeilRadius ρ.val ρ.property) f x‖ₑ ≤
       ‖finiteAnnularComparisonMaxOperator lam s f x‖ₑ := by
     rw [enorm_finiteAnnularComparisonMaxOperator]
     exact Finset.le_sup (s := s) (b := ρ)
-      (f := fun δ : PositiveSmoothRadius ↦ ‖smoothQuadraticHighPass lam δ.1 f x -
-      smoothQuadraticHighPass lam (dyadicCeilRadius δ.1 δ.2) f x‖ₑ) hρ
+      (f := fun δ : PositiveSmoothRadius ↦ ‖smoothQuadraticHighPass lam δ.val f x -
+      smoothQuadraticHighPass lam (dyadicCeilRadius δ.val δ.property) f x‖ₑ) hρ
   exact (enorm_le_add_enorm_sub
-    (smoothQuadraticHighPass lam ρ.1 f x)
-    (smoothQuadraticHighPass lam (dyadicCeilRadius ρ.1 ρ.2) f x)).trans
+    (smoothQuadraticHighPass lam ρ.val f x)
+    (smoothQuadraticHighPass lam (dyadicCeilRadius ρ.val ρ.property) f x)).trans
       (add_le_add (enorm_adjacentRounded_le_dyadicMax lam s ρ hρ f x) herror)
 
 

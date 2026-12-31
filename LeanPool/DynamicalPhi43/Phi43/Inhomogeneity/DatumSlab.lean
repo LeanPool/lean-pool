@@ -79,7 +79,7 @@ def datumSlab (M : Model 𝒯 parabolicSemigroup) (P : PolynomialSector 𝒯 N)
     (hM : M.IsPolyCompatible P) {η : NegExponent} (a : HolderBesov η) {γ₀ : ℝ} (hγ₀ : 0 < γ₀)
     (hγN : γ₀ ≤ N) {T : ℝ} (hT : T ≤ 1) :
     M.SlabSpace timeZeroDist V γ₀ η (timeSlab T) :=
-  liftSlabElem M P hPV hM (datumKc_spec η a) (measurable_datumField η a) η.2 (norm_nonneg a)
+  liftSlabElem M P hPV hM (datumKc_spec η a) (measurable_datumField η a) η.property (norm_nonneg a)
     (datumKc_nonneg η) hγ₀ hγN hT
 
 end RegularityStructures.Inhomogeneity
@@ -100,7 +100,7 @@ theorem norm_datumSlab_le (M : Model 𝒯 parabolicSemigroup) (P : PolynomialSec
     (hM : M.IsPolyCompatible P) {η : NegExponent} (a : HolderBesov η) {γ₀ : ℝ} (hγ₀ : 0 < γ₀)
     (hγN : γ₀ ≤ N) {T : ℝ} (hT : T ≤ 1) :
     ‖datumSlab M P hPV hM a hγ₀ hγN hT‖ ≤ datumConst η N * ‖a‖ :=
-  norm_liftSlabElem_le M P hPV hM (datumKc_spec η a) (measurable_datumField η a) η.2
+  norm_liftSlabElem_le M P hPV hM (datumKc_spec η a) (measurable_datumField η a) η.property
     (norm_nonneg a) (datumKc_nonneg η) hγ₀ hγN hT
 
 /-- **Two models: Lipschitz dependence of the datum lift on the datum.** -/
@@ -116,7 +116,7 @@ theorem singularDiffBoundOn_datumSlab {M₁ M₂ : Model 𝒯 parabolicSemigroup
     rw [← Datum.datumField_sub]
     exact datumKc_spec η (a - b)
   exact singularDiffBoundOn_liftSlab h₁ h₂ (Datum.smoothPos_datumField η a)
-    (Datum.smoothPos_datumField η b) hsub η.2 (norm_nonneg _) (datumKc_nonneg η) hγ₀ hγN hT
+    (Datum.smoothPos_datumField η b) hsub η.property (norm_nonneg _) (datumKc_nonneg η) hγ₀ hγN hT
 
 end RegularityStructures.Inhomogeneity
 

@@ -52,7 +52,7 @@ private theorem arcRel_of_closure_inter_nonempty [LocallyArcConnectedSpace X] {x
       rwa [mem_singleton_iff.mp hwy] at hwV
     obtain ⟨p, hp⟩ := hArc.exists_injective_path ⟨x, hxV⟩ ⟨y, hyV⟩
       (fun h ↦ hxy (congrArg Subtype.val h))
-    exact Or.inr ⟨p.map continuous_subtype_val, Subtype.val_injective.comp hp⟩
+    exact Or.inr ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp⟩
 
 /-- In a normal space, the set of parameter pairs `(t, s)` whose point closures meet along two
 continuous paths is closed in `I × I`. -/
@@ -144,22 +144,22 @@ private theorem exists_injective_path_splice [NormalSpace X]
     rw [continuous_iff_continuousAt]
     intro u
     by_cases h1 : u.val < 1 / 2
-    · have hopen : IsOpen {v : I | v.val < 1 / 2} := isOpen_Iio.preimage continuous_subtype_val
+    · have hopen : IsOpen {v : I | v.val < 1 / 2} := isOpen_Iio.preimage continuous_subtypeVal
       have hcont_left : Continuous (fun v : I ↦
           α (Set.projIcc (0 : ℝ) 1 zero_le_one (2 * v.val * t₀.val))) :=
         α.continuous.comp (continuous_projIcc.comp
-          ((continuous_const.mul continuous_subtype_val).mul continuous_const))
+          ((continuous_const.mul continuous_subtypeVal).mul continuous_const))
       refine hcont_left.continuousAt.congr ?_
       filter_upwards [hopen.mem_nhds h1] with v hv
       simp only [g, dite_eq_left hv]
       congr 1
       exact Set.projIcc_of_mem zero_le_one (h_left_mem v hv)
     · by_cases h2 : 1 / 2 < u.val
-      · have hopen : IsOpen {v : I | 1 / 2 < v.val} := isOpen_Ioi.preimage continuous_subtype_val
+      · have hopen : IsOpen {v : I | 1 / 2 < v.val} := isOpen_Ioi.preimage continuous_subtypeVal
         have hcont_right : Continuous (fun v : I ↦
             β (Set.projIcc (0 : ℝ) 1 zero_le_one (s₀.val + (2 * v.val - 1) * (1 - s₀.val)))) :=
           β.continuous.comp (continuous_projIcc.comp
-            (continuous_const.add (((continuous_const.mul continuous_subtype_val).sub
+            (continuous_const.add (((continuous_const.mul continuous_subtypeVal).sub
               continuous_const).mul continuous_const)))
         refine hcont_right.continuousAt.congr ?_
         filter_upwards [hopen.mem_nhds h2] with v hv
@@ -348,7 +348,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
       exact absurd (lt_of_lt_of_le hs₂_gt (hs₀_max hmem)) (lt_irrefl _)
     obtain ⟨η_sub, hη_inj⟩ := hV₀arc.exists_injective_path ⟨x, hxV₀⟩ ⟨β s₂, hβs₂V₀⟩
       (fun h ↦ hx_ne_βs₂ (congrArg Subtype.val h))
-    let η : Path x (β s₂) := η_sub.map continuous_subtype_val
+    let η : Path x (β s₂) := η_sub.map continuous_subtypeVal
     have hη : Function.Injective η := Subtype.val_injective.comp hη_inj
     have hβ_tail_mem : ∀ u : I, s₂.val + u.val * (1 - s₂.val) ∈ Icc (0 : ℝ) 1 := fun u ↦
       ⟨by nlinarith [s₂.property.1, u.property.1, hs₂_lt],
@@ -356,7 +356,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
     let β_tail : Path (β s₂) w' :=
       { toFun := fun u ↦ β ⟨s₂.val + u.val * (1 - s₂.val), hβ_tail_mem u⟩
         continuous_toFun := β.continuous.comp
-          ((continuous_const.add (continuous_subtype_val.mul continuous_const)).subtype_mk _)
+          ((continuous_const.add (continuous_subtypeVal.mul continuous_const)).subtype_mk _)
         source' := by convert rfl using 2; exact Subtype.ext (by simp)
         target' := by convert β.target using 2; exact Subtype.ext (by simp) }
     have hβ_tail : Function.Injective β_tail := fun u₁ u₂ heq ↦ by
@@ -429,7 +429,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
         exact absurd (lt_of_lt_of_le ht₂_lt (ht₁_min hmem)) (lt_irrefl _)
       obtain ⟨β₁_sub, hβ₁_inj⟩ := hV₁arc.exists_injective_path ⟨α t₂, hαt₂V₁⟩ ⟨w', hw'V₁⟩
         (fun h ↦ hαt₂_ne_w' (congrArg Subtype.val h))
-      let β₁ : Path (α t₂) w' := β₁_sub.map continuous_subtype_val
+      let β₁ : Path (α t₂) w' := β₁_sub.map continuous_subtypeVal
       have hβ₁ : Function.Injective β₁ := Subtype.val_injective.comp hβ₁_inj
       have hα_init_mem : ∀ u : I, u.val * t₂.val ∈ Icc (0 : ℝ) 1 := fun u ↦
         ⟨by nlinarith [u.property.1, ht₂_pos],
@@ -437,7 +437,7 @@ private theorem arcRel_trans [NormalSpace X] [LocallyArcConnectedSpace X] {x w w
       let α_init : Path x (α t₂) :=
         { toFun := fun u ↦ α ⟨u.val * t₂.val, hα_init_mem u⟩
           continuous_toFun := α.continuous.comp
-            ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+            ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
           source' := by convert α.source using 2; exact Subtype.ext (by simp)
           target' := by convert rfl using 2; exact Subtype.ext (by simp) }
       have hα_init : Function.Injective α_init := fun u₁ u₂ heq ↦ by
@@ -479,7 +479,7 @@ theorem arcConnectedSpace_of_normal_preconnected_locallyArcConnected
     · exact hzw ▸ hz
     · obtain ⟨p, hp⟩ := hArc.exists_injective_path ⟨z, hzV⟩ ⟨w, hw⟩
         (fun h ↦ hzw (congrArg Subtype.val h))
-      exact arcRel_trans hz (Or.inr ⟨p.map continuous_subtype_val, Subtype.val_injective.comp hp⟩)
+      exact arcRel_trans hz (Or.inr ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp⟩)
   have hCc_open : IsOpen Cᶜ := by
     rw [isOpen_iff_forall_mem_open]
     intro z hz
@@ -490,7 +490,7 @@ theorem arcConnectedSpace_of_normal_preconnected_locallyArcConnected
     · exact hzw ▸ hxw
     · obtain ⟨p, hp⟩ := hArc.exists_injective_path ⟨w, hw⟩ ⟨z, hzV⟩
         (fun h ↦ hzw (congrArg Subtype.val h).symm)
-      exact arcRel_trans hxw (Or.inr ⟨p.map continuous_subtype_val, Subtype.val_injective.comp hp⟩)
+      exact arcRel_trans hxw (Or.inr ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp⟩)
   have hC_clopen : IsClopen C := ⟨isOpen_compl_iff.mp hCc_open, hC_open⟩
   have hC_univ : C = univ := hC_clopen.eq_univ ⟨x, arcRel_refl x⟩
   have hyC : y ∈ C := hC_univ.symm ▸ mem_univ y

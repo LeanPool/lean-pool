@@ -7,6 +7,7 @@ module
 
 public import LeanPool.FunctionSpaces.Torus.Coefficients
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.MeasureTheory.Group.Integral
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -41,12 +42,12 @@ variable {d : Type*} [Fintype d]
 
 /-- `|e^(2πinx) - 1| ≤ 2π |n| ‖x‖` on the circle. -/
 theorem norm_fourier_sub_one_le (n : ℤ) (x : UnitAddCircle) :
-    ‖fourier n x - 1‖ ≤ 2 * π * |(n : ℝ)| * ‖x‖ := by
+    ‖AddCircle.fourier n x - 1‖ ≤ 2 * π * |(n : ℝ)| * ‖x‖ := by
   induction x using QuotientAddGroup.induction_on with
   | H y =>
   set θ : ℝ := 2 * π * n * (y - round y)
-  have hfy : fourier n (y : UnitAddCircle) = Complex.exp (Complex.I * θ) := by
-    rw [fourier_coe_apply]
+  have hfy : AddCircle.fourier n (y : UnitAddCircle) = Complex.exp (Complex.I * θ) := by
+    rw [AddCircle.fourier_coe_apply]
     have h1 : 2 * π * Complex.I * n * y / (1 : ℝ) =
         Complex.I * θ + ((n * round y : ℤ) : ℂ) * (2 * π * Complex.I) := by
       simp only [θ]; push_cast; ring
@@ -75,10 +76,10 @@ theorem norm_prod_sub_one_le {ι : Type*} (s : Finset ι) (a : ι → ℂ) (ha :
 /-- **The Fourier multiplier of a translation**: `|e_k(h) - 1| ≤ 2π · d · deg k · ‖h‖`. -/
 theorem norm_mFourier_sub_one_le (k : d → ℤ) (h : UnitAddTorus d) :
     ‖mFourier k h - 1‖ ≤ 2 * π * Fintype.card d * deg k * ‖h‖ := by
-  have h1 : ‖mFourier k h - 1‖ ≤ ∑ i, ‖fourier (k i) (h i) - 1‖ :=
-    norm_prod_sub_one_le Finset.univ _ fun i => by simp [fourier_apply, Circle.norm_coe]
+  have h1 : ‖mFourier k h - 1‖ ≤ ∑ i, ‖AddCircle.fourier (k i) (h i) - 1‖ :=
+    norm_prod_sub_one_le Finset.univ _ fun i => by simp [Circle.norm_coe]
   refine h1.trans ?_
-  calc ∑ i, ‖fourier (k i) (h i) - 1‖ ≤ ∑ _i : d, 2 * π * (deg k : ℝ) * ‖h‖ := by
+  calc ∑ i, ‖AddCircle.fourier (k i) (h i) - 1‖ ≤ ∑ _i : d, 2 * π * (deg k : ℝ) * ‖h‖ := by
         refine Finset.sum_le_sum fun i _ => (norm_fourier_sub_one_le (k i) (h i)).trans ?_
         gcongr
         · rw [← Int.cast_abs, ← Int.natCast_natAbs]; exact_mod_cast natAbs_le_deg k i
@@ -89,7 +90,7 @@ theorem norm_mFourier_sub_one_le (k : d → ℤ) (h : UnitAddTorus d) :
 /-- A trigonometric monomial is a character: `e_k(x + h) = e_k(x) e_k(h)`. -/
 theorem mFourier_add_apply (k : d → ℤ) (x h : UnitAddTorus d) :
     mFourier k (x + h) = mFourier k x * mFourier k h := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply, smul_add,
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply, smul_add,
     AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 /-- `e_k(0) = 1`. -/
@@ -99,7 +100,7 @@ theorem mFourier_apply_zero (k : d → ℤ) : mFourier k (0 : UnitAddTorus d) = 
 
 /-- `e_{-k}(-h) = e_k(h)`. -/
 theorem mFourier_neg_neg (k : d → ℤ) (h : UnitAddTorus d) : mFourier (-k) (-h) = mFourier k h := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, fourier_apply, neg_smul_neg]
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, AddCircle.fourier_apply, neg_smul_neg]
 
 /-- The **translate** `(τ_h f)(x) = f(x + h)` on `L_2(𝕋^d)`. -/
 noncomputable def translate (h : UnitAddTorus d) :
@@ -144,7 +145,7 @@ theorem enorm_translate_sub_sq (h : UnitAddTorus d)
     ‖translate h f - f‖ₑ ^ 2 = ∑' k, ‖mFourier k h - 1‖ₑ ^ 2 * ‖mFourierCoeff f k‖ₑ ^ 2 := by
   rw [← mFourierBasis.repr.eNorm_map, lp.enorm_sq_eq_tsum]
   congr 1; funext k
-  rw [map_sub, lp.coeFn_sub, Pi.sub_apply, repr_translate, mFourierBasis_repr, ← sub_one_mul,
+  rw [map_sub, FunLike.coe_sub, Pi.sub_apply, repr_translate, mFourierBasis_repr, ← sub_one_mul,
     eNorm_mul, mul_pow]
 
 end Torus

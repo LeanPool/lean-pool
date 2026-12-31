@@ -124,9 +124,9 @@ private noncomputable def directionOfFirst (x : ℝ) : Direction := by
 
 private theorem directionOfFirst_eq
     (ξ : Direction) (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1)
-    (hcoord : x = (ξ.1.1 : ℝ)) : directionOfFirst x = ξ := by
+    (hcoord : x = (ξ.val.1 : ℝ)) : directionOfFirst x = ξ := by
   apply interiorDirection_eq_of_first_coordinate
-  change (Real.toNNReal (interiorFirstCoordinate x) : ℝ) = (ξ.1.1 : ℝ)
+  change (Real.toNNReal (interiorFirstCoordinate x) : ℝ) = (ξ.val.1 : ℝ)
   rw [show interiorFirstCoordinate x = x by
     simp only [interiorFirstCoordinate, hx0, hx1, and_self, ite_true], Real.coe_toNNReal _ hx0.le]
   exact hcoord
@@ -167,24 +167,24 @@ private theorem competitionDirection_interior_limit_iff
     (y : Lattice) (ω : WeightEnvironment) :
     (∃ ξ : Direction,
       Tendsto (fun n => normalizedCompetitionInterface ω y n) atTop
-        (𝓝 (quadrantInclusion ξ.1))) ↔
+        (𝓝 (quadrantInclusion ξ.val))) ↔
     ∃ r : ℝ,
       Tendsto (fun n => (normalizedCompetitionInterface ω y n).1) atTop (𝓝 r) ∧
         0 < r ∧ r < 1 := by
   constructor
   · rintro ⟨ξ, hξ⟩
-    let r : ℝ := ξ.1.1
+    let r : ℝ := ξ.val.1
     have hFirst : Tendsto (fun n => (normalizedCompetitionInterface ω y n).1)
         atTop (𝓝 r) := by
-      have h := (continuous_fst.tendsto (quadrantInclusion ξ.1)).comp hξ
+      have h := (continuous_fst.tendsto (quadrantInclusion ξ.val)).comp hξ
       change Tendsto (fun n =>
         (normalizedCompetitionInterface ω y n).1) atTop
-          (𝓝 (quadrantInclusion ξ.1).1) at h
+          (𝓝 (quadrantInclusion ξ.val).1) at h
       simpa [r, quadrantInclusion] using h
-    have hr0 : 0 < r := by exact_mod_cast ξ.2.1
+    have hr0 : 0 < r := by exact_mod_cast ξ.property.1
     have hr1 : r < 1 := by
-      have hsum := ξ.2.2.2
-      have hsecond : (ξ.1.2 : ℝ) > 0 := by exact_mod_cast ξ.2.2.1
+      have hsum := ξ.property.2.2
+      have hsecond : (ξ.val.2 : ℝ) > 0 := by exact_mod_cast ξ.property.2.1
       dsimp [r]
       linarith
     exact ⟨r, hFirst, hr0, hr1⟩
@@ -196,7 +196,7 @@ private theorem competitionDirection_interior_limit_iff
             rw [Real.coe_toNNReal _ hr0.le,
               Real.coe_toNNReal _ (sub_nonneg.mpr hr1.le)]
             ring⟩⟩
-    have hCoordinates : quadrantInclusion ξ.1 = (r, 1 - r) := by
+    have hCoordinates : quadrantInclusion ξ.val = (r, 1 - r) := by
       simp [quadrantInclusion, ξ, Real.coe_toNNReal _ hr0.le,
         Real.coe_toNNReal _ (sub_nonneg.mpr hr1.le)]
     refine ⟨ξ, ?_⟩
@@ -234,7 +234,7 @@ theorem Proof.competition_direction_forward_measurable (y : Lattice) :
   have hEventEq :
       {ω | ∃ ξ : Direction,
         Tendsto (fun n => normalizedCompetitionInterface ω y n) atTop
-          (𝓝 (quadrantInclusion ξ.1))} = limitEvent := by
+          (𝓝 (quadrantInclusion ξ.val))} = limitEvent := by
     ext ω
     constructor
     · intro h
@@ -263,26 +263,26 @@ theorem Proof.competition_direction_forward_measurable (y : Lattice) :
     funext ω
     by_cases hOriginal : ∃ ξ : Direction,
         Tendsto (fun n => normalizedCompetitionInterface ω y n) atTop
-          (𝓝 (quadrantInclusion ξ.1))
+          (𝓝 (quadrantInclusion ξ.val))
     · let ξ : Direction := Classical.choose hOriginal
       have hξ : Tendsto (fun n => normalizedCompetitionInterface ω y n) atTop
-          (𝓝 (quadrantInclusion ξ.1)) := by
+          (𝓝 (quadrantInclusion ξ.val)) := by
         exact Classical.choose_spec hOriginal
       have hlimitEvent : ω ∈ limitEvent := by
         rw [← hEventEq]
         exact hOriginal
-      have hFirstLimit : Tendsto (first · ω) atTop (𝓝 (ξ.1.1 : ℝ)) := by
-        have h := (continuous_fst.tendsto (quadrantInclusion ξ.1)).comp hξ
+      have hFirstLimit : Tendsto (first · ω) atTop (𝓝 (ξ.val.1 : ℝ)) := by
+        have h := (continuous_fst.tendsto (quadrantInclusion ξ.val)).comp hξ
         change Tendsto (fun n => (normalizedCompetitionInterface ω y n).1)
-          atTop (𝓝 (quadrantInclusion ξ.1).1) at h
+          atTop (𝓝 (quadrantInclusion ξ.val).1) at h
         simpa [first, quadrantInclusion] using h
-      have hcoord : limUnder atTop (first · ω) = (ξ.1.1 : ℝ) := by
+      have hcoord : limUnder atTop (first · ω) = (ξ.val.1 : ℝ) := by
         change limUnder atTop (fun n => first n ω) = _
         exact hFirstLimit.limUnder_eq
-      have hξ0 : 0 < (ξ.1.1 : ℝ) := by exact_mod_cast ξ.2.1
-      have hξ1 : (ξ.1.1 : ℝ) < 1 := by
-        have hsum := ξ.2.2.2
-        have hsecond : (ξ.1.2 : ℝ) > 0 := by exact_mod_cast ξ.2.2.1
+      have hξ0 : 0 < (ξ.val.1 : ℝ) := by exact_mod_cast ξ.property.1
+      have hξ1 : (ξ.val.1 : ℝ) < 1 := by
+        have hsum := ξ.property.2.2
+        have hsecond : (ξ.val.2 : ℝ) > 0 := by exact_mod_cast ξ.property.2.1
         linarith
       unfold competitionDirection
       rw [dite_eq_left hOriginal, ite_eq_left hlimitEvent]

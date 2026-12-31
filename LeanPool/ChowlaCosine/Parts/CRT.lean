@@ -232,7 +232,7 @@ namespace ChowlaOpus
 theorem crtStatement_holds : CRTStatement := by
   intro k S hpos hnp
   obtain ⟨L, hL1, hL2⟩ := CRTAux.main (fun v : S => (v : Fin (k + 1) → ℤ))
-    (fun v => hpos v v.2) (fun v w h => Subtype.ext (hnp v v.2 w w.2 h))
+    (fun v => hpos v v.property) (fun v w h => Subtype.ext (hnp v v.property w w.property h))
   exact ⟨L, fun v hv => hL1 ⟨v, hv⟩, hL2⟩
 
 end ChowlaOpus

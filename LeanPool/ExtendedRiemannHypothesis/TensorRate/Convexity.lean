@@ -80,7 +80,7 @@ lemma service (modular : ModularLaws) (K : Type) [Field K] (m : Prop) :
   · obtain ⟨E,_,σ,nf,_⟩ := exists_big K
     refine ⟨E,_,σ,?_,fun _ e => (hm e).elim⟩
     intro S p _
-    obtain ⟨q,g⟩ := p.2.lift σ nf
+    obtain ⟨q,g⟩ := p.property.lift σ nf
     exact ⟨q,Subtype.ext (funext fun x => (g x).symm)⟩
 
 open scoped Classical in
@@ -133,7 +133,7 @@ theorem spatialCAT : SpatialCAT where
     apply Cube.Geodesic.space_of_segments q e
     intro a b t
     rw [← e]
-    obtain ⟨c,hac,hbc⟩ := h a b t t.2
+    obtain ⟨c,hac,hbc⟩ := h a b t t.property
     exact ⟨c,Crossing.between q hac (by rwa [q.d_symm])⟩
 
 open scoped Classical in

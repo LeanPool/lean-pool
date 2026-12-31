@@ -213,7 +213,7 @@ theorem exists_continuous_martingale_modification_infinite :
       _ =ᵐ[μ] (fun ω ↦ gluedProc hB hBmeas hBcont f G i ω) := (hmod i).symm
   -- assemble the GLOBAL martingale
   refine ⟨fun t ω ↦ gluedProc hB hBmeas hBcont f G t ω, hmod, hcont,
-    ⟨fun i ↦ ?_, fun i j hij ↦ ?_⟩⟩
+    ⟨fun i ↦ ?_, fun hij ↦ ?_⟩⟩
   · rw [augFiltration_apply]; exact hadapt i
   · rw [augFiltration_apply]; exact hmart hij
 

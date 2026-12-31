@@ -99,20 +99,20 @@ theorem jointEnergyFirstIntegrable_oneCt (P : Params) (hε : 0 < P.ε)
   simp only [contractionAmplitude₂, Finset.mul_sum]
   refine jointEnergyFirstIntegrable_sum' _ fun α _ => jointEnergyFirstIntegrable_sum' _
     fun β _ => jointEnergyFirstIntegrable_sum' _ fun lor _ => ?_
-  set ind : ℂ := if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-      (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-      (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0
+  set ind : ℂ := if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+      (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+      (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0
   set V : Fin N → (Fin 4 → ℝ) → ℂ := fun t k => Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m
     α β lor (psiMomentum₂ C pIn (oneMom c ext k)) (photonMomentum₂ C kIn (oneMom c ext k)) t
   set Fe : FermionLine C → (Fin 4 → ℝ) → ℂ := fun f k =>
-    if c (.inl f) ≠ 0 then (1 / I) * electronNumerator (P.mass (φ.1 f.1))
-        ((c (.inl f) : ℝ) • k + ext (.inl f)) (β f.1) (α f.tail)
-      else (1 / I) * QED.OneLoop.electronPropagator (P.mass (φ.1 f.1)) P.ε (ext (.inl f))
-        (β f.1) (α f.tail)
+    if c (.inl f) ≠ 0 then (1 / I) * electronNumerator (P.mass (φ.val f.val))
+        ((c (.inl f) : ℝ) • k + ext (.inl f)) (β f.val) (α f.tail)
+      else (1 / I) * QED.OneLoop.electronPropagator (P.mass (φ.val f.val)) P.ε (ext (.inl f))
+        (β f.val) (α f.tail)
   set Fg : PhotonLine C → (Fin 4 → ℝ) → ℂ := fun g _ =>
     if c (.inr g) ≠ 0 then
-        (1 / I) * ((Minkowski.metric (lor g.1) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)
-      else (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (ext (.inr g)) (lor g.1)
+        (1 / I) * ((Minkowski.metric (lor g.val) (lor g.head) * (P.Λ ^ 2 - P.mγ ^ 2) : ℝ) : ℂ)
+      else (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (ext (.inr g)) (lor g.val)
         (lor g.head)
   have hV : AffPoly (∑ t, vDeg c t) fun k => ∏ t, V t k :=
     AffPoly.prod _ _ fun t _ => affPoly_vertexFactor _ _ _ _ _ _ α β lor c ext pIn kIn t
@@ -141,28 +141,28 @@ theorem jointEnergyFirstIntegrable_oneCt (P : Params) (hε : 0 < P.ε)
     ring
   have h := jointEnergyFirstIntegrable_oneLoop_affPoly'
     (ι := {f : FermionLine C // c (.inl f) ≠ 0} ⊕ ({g : PhotonLine C // c (.inr g) ≠ 0} × Fin 2))
-    (Sum.elim (fun f => (c (.inl f.1) : ℝ)) fun x => (c (.inr x.1.1) : ℝ))
+    (Sum.elim (fun f => (c (.inl f.val) : ℝ)) fun x => (c (.inr x.1.val) : ℝ))
     (fun i => match i with
-      | .inl f => by simpa using f.2
-      | .inr x => by simpa using x.1.2)
-    (Sum.elim (fun f => ext (.inl f.1)) fun x => ext (.inr x.1.1))
-    (Sum.elim (fun f => P.mass (φ.1 f.1.1)) fun x => if x.2 = 0 then P.mγ else P.Λ) hε hd
+      | .inl f => by simpa using f.property
+      | .inr x => by simpa using x.1.property)
+    (Sum.elim (fun f => ext (.inl f.val)) fun x => ext (.inr x.1.val))
+    (Sum.elim (fun f => P.mass (φ.val f.val.val)) fun x => if x.2 = 0 then P.mγ else P.Λ) hε hd
     (by rw [hcard]; exact hn) hN
   refine (congrArg _ (funext fun ℓ => ?_)).mp h
   simp only [Fintype.prod_sum_type, Fintype.prod_prod_type, Fin.prod_univ_two, Sum.elim_inl,
     Sum.elim_inr, Fin.isValue, ite_true, one_ne_zero, ite_false]
   rw [← prod_ite_one_eq_subtype (fun f : FermionLine C => c (.inl f) ≠ 0)
-      (fun f => (propDenom (P.mass (φ.1 f.1)) P.ε ((c (.inl f) : ℝ) • ℓ 0 + ext (.inl f)))⁻¹),
+      (fun f => (propDenom (P.mass (φ.val f.val)) P.ε ((c (.inl f) : ℝ) • ℓ 0 + ext (.inl f)))⁻¹),
     ← prod_ite_one_eq_subtype (fun g : PhotonLine C => c (.inr g) ≠ 0)
       (fun g => (propDenom P.mγ P.ε ((c (.inr g) : ℝ) • ℓ 0 + ext (.inr g)))⁻¹ *
         (propDenom P.Λ P.ε ((c (.inr g) : ℝ) • ℓ 0 + ext (.inr g)))⁻¹)]
   have hfe : ∀ f : FermionLine C, (1 / I) * QED.OneLoop.electronPropagator
-      (P.mass (φ.1 f.1)) P.ε (oneMom c ext (ℓ 0) (.inl f)) (β f.1) (α f.tail) =
+      (P.mass (φ.val f.val)) P.ε (oneMom c ext (ℓ 0) (.inl f)) (β f.val) (α f.tail) =
       Fe f (ℓ 0) * (if c (.inl f) ≠ 0 then
-        (propDenom (P.mass (φ.1 f.1)) P.ε ((c (.inl f) : ℝ) • ℓ 0 + ext (.inl f)))⁻¹ else 1) :=
+        (propDenom (P.mass (φ.val f.val)) P.ε ((c (.inl f) : ℝ) • ℓ 0 + ext (.inl f)))⁻¹ else 1) :=
     fun f => oneCt_fermion_factor _ _ _ _ _ _ _
   have hfg : ∀ g : PhotonLine C, (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε
-      (oneMom c ext (ℓ 0) (.inr g)) (lor g.1) (lor g.head) =
+      (oneMom c ext (ℓ 0) (.inr g)) (lor g.val) (lor g.head) =
       Fg g (ℓ 0) * (if c (.inr g) ≠ 0 then
         (propDenom P.mγ P.ε ((c (.inr g) : ℝ) • ℓ 0 + ext (.inr g)))⁻¹ *
         (propDenom P.Λ P.ε ((c (.inr g) : ℝ) • ℓ 0 + ext (.inr g)))⁻¹ else 1) :=

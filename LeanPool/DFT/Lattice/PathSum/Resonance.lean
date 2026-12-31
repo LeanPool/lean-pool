@@ -271,27 +271,27 @@ end
 theorem DExp_eventually_ne {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : G.Connected)
     (t : Fin M → Fin M → ℝ)
     (c y : Conf M N) (σ0 : Equiv.Perm (Fin N)) (h0 : isOpt G c y σ0)
-    (hfix : ∀ l, τs y l ∈ c.1 → τs c (σ0.symm l) = τs y l) (us δ : Fin M → ℝ)
-    (hV : ∀ l, τs y l ∉ c.1 → us (τs y l) = us (τs c (σ0.symm l)))
-    (hgenM : ∀ l, τs y l ∉ c.1 → ∀ z, us z = us (τs y l) → z = τs y l ∨ z = τs c (σ0.symm l))
-    (hgenC : ∀ l, τs y l ∈ c.1 → ∀ z, us z = us (τs y l) → z = τs y l)
-    (hδ : ∀ l, τs y l ∉ c.1 → δ (τs y l) ≠ δ (τs c (σ0.symm l)))
-    (hS : ∀ l, τs y l ∉ c.1 → Lval G t us (τs c (σ0.symm l)) (τs y l) (τs c (σ0.symm l)) ≠ 0) :
+    (hfix : ∀ l, τs y l ∈ c.val → τs c (σ0.symm l) = τs y l) (us δ : Fin M → ℝ)
+    (hV : ∀ l, τs y l ∉ c.val → us (τs y l) = us (τs c (σ0.symm l)))
+    (hgenM : ∀ l, τs y l ∉ c.val → ∀ z, us z = us (τs y l) → z = τs y l ∨ z = τs c (σ0.symm l))
+    (hgenC : ∀ l, τs y l ∈ c.val → ∀ z, us z = us (τs y l) → z = τs y l)
+    (hδ : ∀ l, τs y l ∉ c.val → δ (τs y l) ≠ δ (τs c (σ0.symm l)))
+    (hS : ∀ l, τs y l ∉ c.val → Lval G t us (τs c (σ0.symm l)) (τs y l) (τs c (σ0.symm l)) ≠ 0) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℝ), DExp G t (uline us δ ε) c y ≠ 0 := by
   classical
   set opt := Finset.univ.filter (isOpt G c y)
-  set dfac : ℝ → Fin N → ℝ := fun ε l => if τs y l ∉ c.1 then
+  set dfac : ℝ → Fin N → ℝ := fun ε l => if τs y l ∉ c.val then
     uline us δ ε (τs y l) - uline us δ ε (τs c (σ0.symm l)) else 1
   set fac : Equiv.Perm (Fin N) → Fin N → ℝ → ℝ := fun σ l ε =>
     dfac ε l * alphaExp G t (uline us δ ε) (τs c (σ.symm l)) (τs y l)
-  set lim : Equiv.Perm (Fin N) → Fin N → ℝ := fun σ l => if τs y l ∉ c.1 then
+  set lim : Equiv.Perm (Fin N) → Fin N → ℝ := fun σ l => if τs y l ∉ c.val then
     Lval G t us (τs c (σ.symm l)) (τs y l) (τs c (σ0.symm l))
     else alphaExp G t us (τs c (σ.symm l)) (τs y l)
   set H : ℝ → ℝ := fun ε => ∑ σ ∈ opt, (Equiv.Perm.sign σ : ℝ) * ∏ l, fac σ l ε
   -- (1) limits of the factors
   have hfac : ∀ σ l, Tendsto (fac σ l) (𝓝[≠] 0) (𝓝 (lim σ l)) := by
     intro σ l
-    by_cases hm : τs y l ∉ c.1
+    by_cases hm : τs y l ∉ c.val
     · simp only [fac, dfac, lim, ite_eq_left hm]
       have hab : τs y l ≠ τs c (σ.symm l) := fun h => hm (h ▸ τs_mem c _)
       exact factor_moved_tendsto G t us δ _ _ _ hab (hV l hm) (hgenM l hm) (hδ l hm)
@@ -322,7 +322,7 @@ theorem DExp_eventually_ne {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG : 
   have hne0 : (Equiv.Perm.sign σ0 : ℝ) * ∏ l, lim σ0 l ≠ 0 := by
     refine mul_ne_zero (by rcases Int.units_eq_one_or (Equiv.Perm.sign σ0) with h | h <;> simp [h])
       (Finset.prod_ne_zero_iff.mpr fun l _ => ?_)
-    by_cases hm : τs y l ∉ c.1
+    by_cases hm : τs y l ∉ c.val
     · simp only [lim, ite_eq_left hm]; exact hS l hm
     · simp only [lim, ite_eq_right hm]
       push Not at hm

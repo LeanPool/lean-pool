@@ -185,7 +185,7 @@ theorem pieceQc3 (k₀ N₀ : ℕ) (r R C : ℝ) (hr : 1 < r) :
                 ∃ H, MQc O H K₁ ∧ Mp2 r O O' φ φ' p p' u v H :=
   by
   choose K hK using
-    fun (q : Σ (a : Fin (k₀ + 1)) (b : Fin (N₀ + 1)), Fin b.1 → Fin (a.1 + 1)) =>
+    fun (q : Σ (a : Fin (k₀ + 1)) (b : Fin (N₀ + 1)), Fin b.val → Fin (a.val + 1)) =>
     pieceQc2 q.2.2 r R C hr
   refine ⟨∑ q, |K q|, fun k hk N hN h O O' φ φ' p p' u v h1 h2 => ?_⟩
   obtain ⟨H, h3, h4⟩ := hK ⟨⟨k, by omega⟩, ⟨N, by omega⟩, h⟩ O O' φ φ' p p' u v h1 h2
@@ -196,7 +196,7 @@ theorem pieceQc3 (k₀ N₀ : ℕ) (r R C : ℝ) (hr : 1 < r) :
           (Finset.single_le_sum (f := fun q => |K q|) (fun _ _ => abs_nonneg _)
             (Finset.mem_univ
               (⟨⟨k, by omega⟩, ⟨N, by omega⟩, h⟩ :
-                Σ (a : Fin (k₀ + 1)) (b : Fin (N₀ + 1)), Fin b.1 → Fin (a.1 + 1))))),
+                Σ (a : Fin (k₀ + 1)) (b : Fin (N₀ + 1)), Fin b.val → Fin (a.val + 1))))),
       h4⟩
 
 end MLC.Re

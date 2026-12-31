@@ -75,10 +75,10 @@ theorem iterateWordMaterialError_zero (w : List (Fin 2)) (f : AmnrSpace → ℝ)
   | cons i w ih =>
     funext z
     simp only [iterateWordMaterialError, ih, iterateVelocityCommutator,
-      amnrOp, fderiv_fun_const, Pi.zero_apply, zero_apply]
+      amnrOp, fderiv_fun_const, zero_apply]
     change (fderiv ℝ (fun _ : AmnrSpace => (0 : ℝ)) z) _ +
       (fderiv ℝ (amnrWord (fun _ => 0) (w.map some) f) z) (0 : AmnrSpace) = 0
-    simp only [fderiv_fun_const, Pi.zero_apply, zero_apply, map_zero, add_zero]
+    simp only [fderiv_fun_const, zero_apply, map_zero, add_zero]
 
 /-- Ordered spatial derivatives commute with the actual time derivative.
 The scalar field need only be smooth on the positive-time domain. -/

@@ -41,7 +41,7 @@ lemma IsKDominant.weightMinors_mul_borel (h : IsBorelMatrix o b) : weightMinors 
   erw [mul_comm, ← weightMinors_diagonal_mul hx (h.diag_ne_zero ho)]
   simp (disch := grind [mem_blockDiagAlg, IsBorelMatrix, BlockTriangular, IsKDominant,
     diagonal_apply, of_apply]) [weightMinors, ↓principalMinor_mul,
-    principalMinor, toSquareBlockProp_def, det_eq_prod_diag_of_blockTriangular ho,
+    principalMinor, toBlock, submatrix, det_eq_prod_diag_of_blockTriangular ho,
     det_eq_prod_diag_of_blockTriangular (ho.comp Subtype.val_injective), mul_comm]
 
 lemma IsKDominant.weightMinors_oppBorel_mul (h : IsBorelMatrix (-o) b) : weightMinors w (b * x) =

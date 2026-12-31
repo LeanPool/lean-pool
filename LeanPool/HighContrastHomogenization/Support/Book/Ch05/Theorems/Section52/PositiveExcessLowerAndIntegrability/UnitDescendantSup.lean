@@ -483,7 +483,7 @@ private theorem lowerInverseFactorFiniteTailPointwiseBound
                         section52LargeScaleWeight s m n *
                           (descendantsAtScale (originCube d (m : ℤ)) n).sup'
                             (descendantsAtScale_nonempty (originCube d (m : ℤ))
-                              (section52LargeScaleSet_mem_le_m n.2))
+                              (section52LargeScaleSet_mem_le_m n.property))
                             (fun Q =>
                               max
                                 (Ch02.matrixNorm
@@ -497,7 +497,7 @@ private theorem lowerInverseFactorFiniteTailPointwiseBound
                         section52LargeScaleWeight s m n *
                           (descendantsAtScale (originCube d (m : ℤ)) n).sup'
                             (descendantsAtScale_nonempty (originCube d (m : ℤ))
-                              (section52LargeScaleSet_mem_le_m n.2))
+                              (section52LargeScaleSet_mem_le_m n.property))
                             (fun Q =>
                               max
                                 (Ch02.matrixNorm
@@ -511,7 +511,7 @@ private theorem lowerInverseFactorFiniteTailPointwiseBound
                       section52LargeScaleWeight s m n *
                         (descendantsAtScale (originCube d (m : ℤ)) n).sup'
                           (descendantsAtScale_nonempty (originCube d (m : ℤ))
-                            (section52LargeScaleSet_mem_le_m n.2))
+                            (section52LargeScaleSet_mem_le_m n.property))
                           (fun Q =>
                             max
                               (Ch02.matrixNorm
@@ -522,7 +522,7 @@ private theorem lowerInverseFactorFiniteTailPointwiseBound
                     (fun n => large n a) := by
                       refine Finset.sum_congr rfl ?_
                       intro n _hn
-                      simp [large, n.2]
+                      simp [large, n.property]
                 _ = ∑ n ∈ section52LargeScaleSet m, large n a :=
                   Finset.sum_attach (section52LargeScaleSet m)
                     (fun n => large n a)

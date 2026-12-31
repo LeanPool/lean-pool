@@ -139,7 +139,7 @@ private theorem inner_sum_eq {m n k : ℕ} (h : m ≤ n)
       (if ∀ a, w a ≤ α a then
         (m.factorial : ℂ) *
           (Fintype.card {W' : ∀ a : Fin k, Sym (Fin k) (β a) //
-            ∀ b : Fin k, (∑ a : Fin k, (W' a).1.count b) =
+            ∀ b : Fin k, (∑ a : Fin k, (W' a).val.count b) =
               α b - w b} : ℂ) *
           ((Finset.univ.filter
             (fun t : ({i : Fin n // m ≤ (i : ℕ)} → Fin k) =>
@@ -160,7 +160,7 @@ private theorem inner_sum_eq {m n k : ℕ} (h : m ≤ n)
       have hnat : (∑ σ : Equiv.Perm (Fin m),
           colourChar β σ * colourChar (fun a => α a - w a) σ) =
         m.factorial * Fintype.card {W' : ∀ a : Fin k, Sym (Fin k) (β a) //
-          ∀ b : Fin k, (∑ a : Fin k, (W' a).1.count b) = α b - w b} := by
+          ∀ b : Fin k, (∑ a : Fin k, (W' a).val.count b) = α b - w b} := by
         rw [Finset.sum_congr rfl fun σ _ => colourChar_mul β _ σ]
         rw [pair_count_sum β (fun a => α a - w a)]
         rw [pair_tuple_card β (fun a => α a - w a) hβ]
@@ -173,7 +173,7 @@ private theorem inner_sum_eq {m n k : ℕ} (h : m ≤ n)
       (if ∀ a, w a ≤ α a then
         (m.factorial : ℂ) *
           (Fintype.card {W' : ∀ a : Fin k, Sym (Fin k) (β a) //
-            ∀ b : Fin k, (∑ a : Fin k, (W' a).1.count b) = α b - w b} : ℂ) *
+            ∀ b : Fin k, (∑ a : Fin k, (W' a).val.count b) = α b - w b} : ℂ) *
           ((Finset.univ.filter
             (fun t : ({i : Fin n // m ≤ (i : ℕ)} → Fin k) =>
               ∀ a, (Finset.univ.filter (fun i => t i = a)).card = w a)).card :
@@ -182,7 +182,7 @@ private theorem inner_sum_eq {m n k : ℕ} (h : m ≤ n)
     (m.factorial : ℂ) * ∑ w ∈ W,
       (if ∀ a, w a ≤ α a then
         (Fintype.card {W' : ∀ a : Fin k, Sym (Fin k) (β a) //
-          ∀ b : Fin k, (∑ a : Fin k, (W' a).1.count b) = α b - w b} : ℂ) *
+          ∀ b : Fin k, (∑ a : Fin k, (W' a).val.count b) = α b - w b} : ℂ) *
         ((Finset.univ.filter
           (fun t : ({i : Fin n // m ≤ (i : ℕ)} → Fin k) =>
             ∀ a, (Finset.univ.filter (fun i => t i = a)).card = w a)).card : ℂ)

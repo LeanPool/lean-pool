@@ -147,7 +147,7 @@ theorem volume_overlap_blocks_le_half_pow
     rw [he, ← ENNReal.ofReal_div_of_pos hpos]
     exact (ENNReal.ofReal_le_ofReal hr).trans_eq (by
       rw [ENNReal.ofReal_div_of_pos (by norm_num1)]; norm_num)
-  exact mul_le_mul_left (pow_le_pow_left' hratio t) _
+  exact mul_le_mul_left (pow_le_pow_left hratio t) _
 
 
 end KrauseLaceyBadScale

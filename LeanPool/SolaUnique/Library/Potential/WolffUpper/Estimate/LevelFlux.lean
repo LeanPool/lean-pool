@@ -82,9 +82,33 @@ theorem WU2_fderiv_eq_zero_of_eventually {n : ℕ} {φ : (Fin n → ℝ) → ℝ
   rw [h.fderiv_eq]
   exact fderiv_const_apply c
 
-/-- The flux inequality of the level step: testing the mass bound with `ψ = φ^mm V`,
-`V = ((v - a)₊ - (v - a')₊)/(a' - a)`, and the pointwise bound `WU2_pointwise`, integrated. -/
-theorem WU2_level_flux {n : ℕ} {p ν Λ : ℝ} (hp1 : 1 < p) (hν : 0 < ν) (hΛ : 0 < Λ) {mm : ℕ}
+private theorem WU2_fderiv_pow {n : ℕ} {φ : (Fin n → ℝ) → ℝ} (hφ : Differentiable ℝ φ) (m : ℕ)
+    (y : Fin n → ℝ) : (fun i => fderiv ℝ (fun y => φ y ^ m) y (Pi.single i 1)) =
+      ((m : ℝ) * φ y ^ (m - 1)) • (fun i => fderiv ℝ φ y (Pi.single i 1)) := by
+  have h := fderiv_pow (𝕜 := ℝ) (f := φ) m (hφ y)
+  funext i
+  change fderiv ℝ (φ ^ m) y (Pi.single i 1) = _
+  rw [h]
+  simp [nsmul_eq_mul]
+
+/-- Integration of a pointwise lower bound by a combination of three terms. -/
+private theorem WU2_integral_combination_le {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {F₁ F₂ F₃ F : (Fin n → ℝ) → ℝ} {c₁ c₂ c₃ : ℝ} (h₁ : Integrable F₁ μ) (h₂ : Integrable F₂ μ)
+    (h₃ : Integrable F₃ μ) (hF : Integrable F μ)
+    (h : ∀ᵐ y ∂μ, c₁ * F₁ y - c₂ * F₂ y - c₃ * F₃ y ≤ F y) :
+    c₁ * ∫ y, F₁ y ∂μ - c₂ * ∫ y, F₂ y ∂μ - c₃ * ∫ y, F₃ y ∂μ ≤ ∫ y, F y ∂μ := by
+  have i₁ : Integrable (fun y => c₁ * F₁ y) μ := h₁.const_mul _
+  have i₂ : Integrable (fun y => c₂ * F₂ y) μ := h₂.const_mul _
+  have i₃ : Integrable (fun y => c₃ * F₃ y) μ := h₃.const_mul _
+  have i₁₂ : Integrable (fun y => c₁ * F₁ y - c₂ * F₂ y) μ := i₁.sub i₂
+  have i₁₂₃ : Integrable (fun y => c₁ * F₁ y - c₂ * F₂ y - c₃ * F₃ y) μ := i₁₂.sub i₃
+  have h' := integral_mono_ae i₁₂₃ hF h
+  rwa [integral_sub i₁₂ i₃, integral_sub i₁ i₂, integral_const_mul, integral_const_mul,
+    integral_const_mul] at h'
+
+section WU2LevelFlux
+
+variable {n : ℕ} {p ν Λ : ℝ} (hp1 : 1 < p) (hν : 0 < ν) (hΛ : 0 < Λ) {mm : ℕ}
     (hpm : p ≤ mm) {b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)}
     {B4 : TopologicalSpace.Opens (Fin n → ℝ)} (hb : Positive.StructureOn B4 p ν Λ b)
     {K : Set (Fin n → ℝ)} (hK : IsCompact K) (hKB4 : K ⊆ (B4 : Set (Fin n → ℝ)))
@@ -95,6 +119,12 @@ theorem WU2_level_flux {n : ℕ} {p ν Λ : ℝ} (hp1 : 1 < p) (hν : 0 < ν) (h
       LocallyIntegrable ψ volume → MemLp Ψ (ENNReal.ofReal p) volume →
       HasWeakGradient B4 ψ Ψ →
       ∫ y in (B4 : Set (Fin n → ℝ)), dot (b y (Gv y)) (Ψ y) ≤ μ₀)
+
+include hp1 hν hΛ hpm hb hK hKB4 hvm hjet hmass
+
+/-- The flux inequality of the level step: testing the mass bound with `ψ = φ^mm V`,
+`V = ((v - a)₊ - (v - a')₊)/(a' - a)`, and the pointwise bound `WU2_pointwise`, integrated. -/
+theorem WU2_level_flux
     {φ : (Fin n → ℝ) → ℝ} (hφs : ContDiff ℝ ∞ φ) (hφt : tsupport φ ⊆ K)
     (hφ0 : ∀ y, 0 ≤ φ y) (hφ1 : ∀ y, φ y ≤ 1) {L : ℝ}
     (hφL : ∀ y, len (fun i => fderiv ℝ φ y (Pi.single i 1)) ≤ L) {a a' : ℝ} (hΔ : a < a') :
@@ -139,13 +169,8 @@ theorem WU2_level_flux {n : ℕ} {p ν Λ : ℝ} (hp1 : 1 < p) (hν : 0 < ν) (h
     exact zero_pow hmm0
   have hDθ : ∀ y, (fun i => fderiv ℝ θ y (Pi.single i 1)) =
       ((mm : ℝ) * φ y ^ (mm - 1)) • (fun i => fderiv ℝ φ y (Pi.single i 1)) := by
-    intro y
-    have h := fderiv_pow (𝕜 := ℝ) (f := φ) mm (hφs.differentiable (by simp) y)
-    funext i
     rw [hθdef]
-    change fderiv ℝ (φ ^ mm) y (Pi.single i 1) = _
-    rw [h]
-    simp [nsmul_eq_mul]
+    exact WU2_fderiv_pow (hφs.differentiable (by simp)) mm
   have hVjet := WU2_band_locJet hp1.le hjet a a'
   obtain ⟨V, hVdef⟩ : ∃ V : (Fin n → ℝ) → ℝ,
       V = fun y => (max (v y - a) 0 - max (v y - a') 0) / (a' - a) := ⟨_, rfl⟩
@@ -297,27 +322,11 @@ theorem WU2_level_flux {n : ℕ} {p ν Λ : ℝ} (hp1 : 1 < p) (hν : 0 < ν) (h
     rw [hΨy, hθdef, hGVdef, hVdef]
     exact WU2_pointwise (m := mm) (t := v y) hp1 hpm hν hΛ.le hΔ (hφ0 y) (hφ1 y)
       (hy (Gv y)).1 (hy (Gv y)).2
-  have i1 : Integrable (fun y => ν * (a' - a) ^ (p - 1) / 2 * (θ y * len (GV y) ^ p))
-      (volume.restrict (B4 : Set (Fin n → ℝ))) := iF1.const_mul _
-  have i2 : Integrable (fun y => (2 / ν) ^ (p - 1) * (Λ * mm) ^ p * (a' - a) ^ (p - 1) *
-      ((if a < v y then (1 : ℝ) else 0) * len (Dφ y) ^ p))
-      (volume.restrict (B4 : Set (Fin n → ℝ))) := iF2.const_mul _
-  have i3 : Integrable (fun y => Λ * mm * (len (if a' < v y then Gv y else 0) ^ (p - 1) *
-      len (Dφ y))) (volume.restrict (B4 : Set (Fin n → ℝ))) := iF3.const_mul _
-  have i12 : Integrable (fun y => ν * (a' - a) ^ (p - 1) / 2 * (θ y * len (GV y) ^ p) -
-      (2 / ν) ^ (p - 1) * (Λ * mm) ^ p * (a' - a) ^ (p - 1) *
-        ((if a < v y then (1 : ℝ) else 0) * len (Dφ y) ^ p))
-      (volume.restrict (B4 : Set (Fin n → ℝ))) := i1.sub i2
-  have i123 : Integrable (fun y => ν * (a' - a) ^ (p - 1) / 2 * (θ y * len (GV y) ^ p) -
-      (2 / ν) ^ (p - 1) * (Λ * mm) ^ p * (a' - a) ^ (p - 1) *
-        ((if a < v y then (1 : ℝ) else 0) * len (Dφ y) ^ p) -
-      Λ * mm * (len (if a' < v y then Gv y else 0) ^ (p - 1) * len (Dφ y)))
-      (volume.restrict (B4 : Set (Fin n → ℝ))) := i12.sub i3
-  have h := integral_mono_ae i123 iDot hpt
-  rw [integral_sub i12 i3, integral_sub i1 i2, integral_const_mul,
-    integral_const_mul, integral_const_mul] at h
+  have h := WU2_integral_combination_le iF1 iF2 iF3 iDot hpt
   subst hθdef hGVdef hDφdef
   exact ⟨iF1, iF2, iF3, h.trans hmass'⟩
+
+end WU2LevelFlux
 
 /-- The supremum bound of the level step on the closed annulus `13ρ/12 ≤ |y - x| ≤ 17ρ/12`: the
 local `L^q`–`L^∞` bound on the balls `B(y, ρ/30)`, the reverse Hölder bound on `{v > a'}`, and the
@@ -665,7 +674,8 @@ private theorem WU2_shell_holder {n : ℕ} {p Ac Mc ρ L a' S : ℝ}
     PLaplace.memLp_of_vanish _ hK3m hG1K fun y hy => by simp only [hG1def, hηK y hy, zero_mul]
   have hf : MemLp (fun y => G1 y ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (B4 : Set (Fin n → ℝ))) := by
-    have h := hG1.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := hG1.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [(ENNReal.ofReal_div_of_pos (by linarith)).symm, ENNReal.toReal_ofReal (by linarith)] at h
     exact h.ae_eq (Eventually.of_forall fun y => by simp only [Real.norm_of_nonneg (hG10 y)])
   have hgm : Measurable fun y => (if a' < v y then (1 : ℝ) else 0) :=

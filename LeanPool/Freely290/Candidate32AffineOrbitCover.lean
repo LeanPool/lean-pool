@@ -69,7 +69,8 @@ private theorem candidate32OrbitCompose {A B C T U : Matrix (Fin 4) (Fin 4) ℤ}
       (matrixSubformCheck_sound ht)
   have h₂ :=
     congrArg (fun Q : QuadraticForm ℤ (Fin 4 → ℤ) ↦ Q x) (matrixSubformCheck_sound hu)
-  simpa only [QuadraticMap.comp_apply, Matrix.toLin'_mul_apply] using h₁.trans h₂
+  simpa only [QuadraticMap.comp_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+    Matrix.mulVec_mulVec] using h₁.trans h₂
 
 theorem candidate32AffineOrbitCover (k : Candidate32FullUpgradeCode)
     (hk : Candidate32FullUpgradeValid k) :

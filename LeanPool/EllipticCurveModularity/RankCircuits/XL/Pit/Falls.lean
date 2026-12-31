@@ -25,7 +25,7 @@ namespace Cascade
 def z (p : Nat.Primes) (n : ℕ) := via p (zeta ((p : ℕ)^n))
 
 lemma z_spec (p : Nat.Primes) (n) : IsPrimitiveRoot (z p n) ((p : ℕ)^n) :=
-  via_primitive p (pow_ne_zero _ p.2.ne_zero)
+  via_primitive p (pow_ne_zero _ p.property.ne_zero)
 
 /-- `z p n` raised to the residue of `a` modulo `p^n`, i.e. the `a`-th power of the `p^n`-th root of
 unity. -/
@@ -40,12 +40,12 @@ lemma inj : Injective (root (p := p)) := fun _ _ e =>
 
 lemma step (a : ℤ_[p]) (n : ℕ) : root a (n+1) ^ (p : ℕ) = root a n := by
   have e : z p (n+1) ^ (p : ℕ) = z p n := by
-    rw [z,z,pow_succ', ← map_pow,zeta_pow p.2.ne_zero]
+    rw [z,z,pow_succ', ← map_pow,zeta_pow p.property.ne_zero]
   rw [root,pow_right_comm,e,root, ← PadicInt.cast_toZModPow n (n+1) (Nat.le_succ _)]
   exact (root_cast (z_spec p n).pow_eq_one (pow_dvd_pow _ (Nat.le_succ _)) _).symm
 
 lemma atOne (a : ℤ_[p]) : root a 1 = μ (PadicInt.toZMod a) := by
-  rw [μ, ← cast_toZModPow_one,root_cast (via_primitive p p.2.ne_zero).pow_eq_one,
+  rw [μ, ← cast_toZModPow_one,root_cast (via_primitive p p.property.ne_zero).pow_eq_one,
     root,z,congrArg zeta (pow_one _)]
 
 lemma add (a b : ℤ_[p]) (n) : root (a+b) n = root a n * root b n := by
@@ -76,8 +76,8 @@ lemma sequence {B : G p → F p} (hB : Tip (ω p) B) :
     ∃ r : ℕ → QL p, (∀ n, r n ≠ 0) ∧ (∀ n, r (n+1) ^ (p : ℕ) = r n) ∧
       ∀ g : G p, g (r 1) = μ (B g) * r 1 := by
   obtain ⟨x,hx,e⟩ := finds_glow (H := ⊤) (c := fun g => B g.val)
-    (hB.cont.comp continuous_subtype_val) (fun g j => hB.law g.val j.val)
-  choose s hs using fun y : QL p => IsAlgClosed.exists_pow_nat_eq y p.2.pos
+    (hB.cont.comp continuous_subtypeVal) (fun g j => hB.law g.val j.val)
+  choose s hs using fun y : QL p => IsAlgClosed.exists_pow_nat_eq y p.property.pos
   let r : ℕ → QL p
     | 0 => x ^ (p : ℕ)
     | n+1 => s^[n] x
@@ -88,7 +88,7 @@ lemma sequence {B : G p → F p} (hB : Tip (ω p) B) :
   refine ⟨r,fun n => ?_,recu,fun g => e ⟨g,trivial⟩⟩
   induction n with
   | zero => exact pow_ne_zero _ hx
-  | succ n ih => exact fun h => ih (by rw [← recu,h,zero_pow p.2.ne_zero])
+  | succ n ih => exact fun h => ih (by rw [← recu,h,zero_pow p.property.ne_zero])
 
 end Cascade
 

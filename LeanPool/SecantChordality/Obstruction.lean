@@ -306,7 +306,7 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
       InducesFq1 G (q + 1) Finset.univ := by
   let m : ℕ := W₀.card
   let e : Fin m ≃ ↥W₀ := W₀.equivFin.symm
-  let emb : Fin m ↪ Fin n₀ := ⟨fun i ↦ (e i).1, fun i j hij ↦ e.injective (Subtype.ext hij)⟩
+  let emb : Fin m ↪ Fin n₀ := ⟨fun i ↦ (e i).val, fun i j hij ↦ e.injective (Subtype.ext hij)⟩
   let G : SimpleGraph (Fin m) := G₀.comap emb
   let pull : Finset (Fin n₀) → Finset (Fin m) :=
     fun S' ↦ Finset.univ.filter (fun i ↦ emb i ∈ S')
@@ -316,7 +316,7 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
   have hmap_sub : ∀ S : Finset (Fin m), S.map emb ⊆ W₀ := by
     intro S y hy
     rcases Finset.mem_map.mp hy with ⟨i, _, rfl⟩
-    exact (e i).2
+    exact (e i).property
   have huniv_map : (Finset.univ : Finset (Fin m)).map emb = W₀ := by
     ext y
     constructor
@@ -324,7 +324,7 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
       exact hmap_sub Finset.univ hy
     · intro hy
       refine Finset.mem_map.mpr ⟨e.symm ⟨y, hy⟩, Finset.mem_univ _, ?_⟩
-      change (e (e.symm ⟨y, hy⟩)).1 = y
+      change (e (e.symm ⟨y, hy⟩)).val = y
       rw [e.apply_symm_apply]
   have hmap_pull : ∀ {S' : Finset (Fin n₀)}, S' ⊆ W₀ → (pull S').map emb = S' := by
     intro S' hsub
@@ -337,7 +337,7 @@ theorem heredity_to_univ {n₀ q : ℕ} (G₀ : SimpleGraph (Fin n₀)) (W₀ : 
       have hyW : y ∈ W₀ := hsub hy
       let i : Fin m := e.symm ⟨y, hyW⟩
       have hemb_i : emb i = y := by
-        change (e (e.symm ⟨y, hyW⟩)).1 = y
+        change (e (e.symm ⟨y, hyW⟩)).val = y
         rw [e.apply_symm_apply]
       refine Finset.mem_map.mpr ⟨i, (hmem_pull S' i).mpr ?_, hemb_i⟩
       rw [hemb_i]

@@ -248,7 +248,7 @@ theorem second_log_max_le {T : ℝ} {q : ℕ} (hT : 6e6 ≤ T) (hq0 : (0 : ℝ) 
   have he := Real.exp_one_lt_d9
   refine max_le (by linarith) ?_
   have he3 : rexp 3 ≤ 20.1 := by
-    calc rexp 3 = rexp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+    calc rexp 3 = rexp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 2.7182818286 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 3
       _ ≤ 20.1 := by norm_num
   have harg : c₀ * rexp 3 * q ^ 2 / (4 * π * eta2'L1 * T ^ 3) ≤ T := by

@@ -36,11 +36,11 @@ def secondMap : Space → ℝ := Sum.elim (fun x ↦ (x : ℝ)) (fun b ↦ if b 
 
 /-- Both maps are continuous. -/
 theorem continuous_firstMap : Continuous firstMap :=
-  continuous_sum_dom.mpr ⟨continuous_subtype_val.add_const 1, continuous_of_discreteTopology⟩
+  continuous_sum_dom.mpr ⟨continuous_subtypeVal.add_const 1, continuous_of_discreteTopology⟩
 
 /-- The second map is continuous. -/
 theorem continuous_secondMap : Continuous secondMap :=
-  continuous_sum_dom.mpr ⟨continuous_subtype_val, continuous_of_discreteTopology⟩
+  continuous_sum_dom.mpr ⟨continuous_subtypeVal, continuous_of_discreteTopology⟩
 
 /-- The first parametrization is injective. -/
 theorem firstMap_injective : Function.Injective firstMap := by

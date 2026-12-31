@@ -92,7 +92,7 @@ lemma card_delta {g : G} (gen : Subgroup.zpowers g = Q) {x : A} (h : r.sweep Q x
   let := Fintype.ofFinite Q
   rw [Nat.card_eq_fintype_card, ← Finset.card_univ, ← Finset.sum_const,
     ← sub_zero (∑ _ : Q, x), ← h, sweep_apply, ← Finset.sum_sub_distrib]
-  exact sum_mem fun k _ ↦ r.delta_le (gen.symm ▸ k.2)
+  exact sum_mem fun k _ ↦ r.delta_le (gen.symm ▸ k.property)
     (neg_sub (r k x) x ▸ neg_mem (show r k x - x ∈ (r.delta k).range from ⟨x,rfl⟩))
 
 open scoped Classical in
@@ -120,7 +120,7 @@ lemma transfer [Finite A] {g : G} (gen : Subgroup.zpowers g = Q)
     refine ⟨⟨e y,y,rfl⟩,Subtype.ext ?_⟩
     change (r.delta g) y = e x.val at hy
     change r g (e y) - e y = (d*d) • x.val
-    obtain ⟨z,hz⟩ := x.2
+    obtain ⟨z,hz⟩ := x.property
     rw [← sync, ← map_sub, ← delta_apply,hy,← hz,idem,idem,mul_smul]
   intro x hx
   obtain ⟨a,ha⟩ := (s.defect_vanish Q gen).mpr mv
@@ -146,7 +146,7 @@ open scoped Classical in
 lemma central_sweep {z : G} (hz : ∀ g ∈ Q, Commute z g) (x : A) :
     r z (r.sweep Q x) = r.sweep Q (r z x) := by
   let := Fintype.ofFinite Q
-  simp only [sweep_apply,map_sum,fun g : Q ↦ r.commute (hz _ g.2)]
+  simp only [sweep_apply,map_sum,fun g : Q ↦ r.commute (hz _ g.property)]
 
 variable {B C : Type*} [AddCommGroup B] [AddCommGroup C]
 
@@ -267,7 +267,7 @@ lemma Short.lift_fixed {r : Dance G A} {s : Dance G B} {t : Dance G C}
     ∃ b ∈ s.fixed Q, p b = c := by
   obtain ⟨b,e⟩ := ses.surj c
   choose u hu using (fun g : Q ↦ (ses.exact (s g b-b)).mp
-    (by rw [map_sub,ses.right,e,hc _ g.2,sub_self]))
+    (by rw [map_sub,ses.right,e,hc _ g.property,sub_self]))
   obtain ⟨a,f⟩ := h u (fun g k ↦ ses.inj (by
     rw [hu,map_add,ses.left,hu,hu,map_sub,Q.coe_mul,s.mul]
     exact (add_comm .. |>.trans (sub_add_sub_cancel ..)).symm))

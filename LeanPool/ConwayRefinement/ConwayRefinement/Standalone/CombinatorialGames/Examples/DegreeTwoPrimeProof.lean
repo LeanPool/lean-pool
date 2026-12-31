@@ -72,8 +72,8 @@ namespace FoilHasExactSupportOrderType
 /-- The coefficient-doubled foil has the same exact support order type. -/
 theorem proof : DegreeTwoExample.FoilHasExactSupportOrderType.{u} := by
   rw [DegreeTwoExample.FoilHasExactSupportOrderType]
-  have hlength : DegreeTwoExample.degreeTwoFoil.1.length =
-      DegreeTwoExample.degreeTwoOz.1.length := by
+  have hlength : DegreeTwoExample.degreeTwoFoil.val.length =
+      DegreeTwoExample.degreeTwoOz.val.length := by
     apply le_antisymm
     · apply SurrealHahnSeries.length_mono
       rw [DegreeTwoExample.degreeTwoFoil_support]
@@ -117,7 +117,7 @@ namespace HasDisplayedCoefficients
 /-- The concrete construction has the displayed coefficient function. -/
 theorem proof : HasDisplayedCoefficients.{u} := by
   classical
-  have hcoeff (i : Surreal.{u}) : degreeTwoOz.{u}.1.coeff i =
+  have hcoeff (i : Surreal.{u}) : degreeTwoOz.{u}.val.coeff i =
       if IsDisplayedExponent i then 1 else 0 := by
     rw [degreeTwoOz_val, normalForm_coeff]
     unfold coefficient IsDisplayedExponent

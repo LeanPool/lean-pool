@@ -73,7 +73,7 @@ theorem MonoidHom.ker_isPretransitive_of_stabilizer_surjective
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq G x y
   obtain ⟨h, hh⟩ := hstab x (π g)
   change π (h : G) = π g at hh
-  have hfix : (h : G) • x = x := h.2
+  have hfix : (h : G) • x = x := h.property
   have hinv : ((h : MulAction.stabilizer G x) : G)⁻¹ • x = x := by
     exact (congrArg (fun z : X => (h : G)⁻¹ • z) hfix.symm).trans
       (inv_smul_smul (h : G) x)
@@ -100,13 +100,13 @@ points can be transposed into stabilizer elements in that fiber. -/
 def MonoidHom.sigmaFiberFixedByEquivSigmaStabilizerFiber
     {G C X : Type*} [Group G] [Group C] [MulAction G X]
     (π : G →* C) (c : C) :
-    (Σ g : π ⁻¹' ({c} : Set C), MulAction.fixedBy X g.1) ≃
+    (Σ g : π ⁻¹' ({c} : Set C), MulAction.fixedBy X g.val) ≃
       (Σ x : X,
         (π.comp (MulAction.stabilizer G x).subtype) ⁻¹' ({c} : Set C)) where
   toFun p :=
-    ⟨p.2.1, ⟨⟨p.1.1, p.2.2⟩, p.1.2⟩⟩
+    ⟨p.2.val, ⟨⟨p.1.val, p.2.property⟩, p.1.property⟩⟩
   invFun p :=
-    ⟨⟨p.2.1.1, p.2.2⟩, ⟨p.1, p.2.1.2⟩⟩
+    ⟨⟨p.2.val.val, p.2.property⟩, ⟨p.1, p.2.val.property⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -118,9 +118,9 @@ def MonoidHom.sigmaStabilizerKerEquivSigmaKerFixedBy
     (Σ x : X, (π.comp (MulAction.stabilizer G x).subtype).ker) ≃
       (Σ g : π.ker, MulAction.fixedBy X g) where
   toFun p :=
-    ⟨⟨p.2.1.1, p.2.2⟩, ⟨p.1, p.2.1.2⟩⟩
+    ⟨⟨p.2.val.val, p.2.property⟩, ⟨p.1, p.2.val.property⟩⟩
   invFun p :=
-    ⟨p.2.1, ⟨⟨p.1.1, p.2.2⟩, p.1.2⟩⟩
+    ⟨p.2.val, ⟨⟨p.1.val, p.2.property⟩, p.1.property⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -140,7 +140,7 @@ theorem sum_card_fixedBy_quotientFiber_eq_card_ker
     (c : C) :
     letI : Fintype (π ⁻¹' ({c} : Set C)) := Fintype.ofFinite _
     (∑ g : π ⁻¹' ({c} : Set C),
-      Nat.card (MulAction.fixedBy X g.1)) = Nat.card π.ker := by
+      Nat.card (MulAction.fixedBy X g.val)) = Nat.card π.ker := by
   classical
   let : Fintype G := Fintype.ofFinite G
   let : Fintype X := Fintype.ofFinite X
@@ -151,7 +151,7 @@ theorem sum_card_fixedBy_quotientFiber_eq_card_ker
   let : MulAction.IsPretransitive π.ker X :=
     MonoidHom.ker_isPretransitive_of_stabilizer_surjective π hstab
   let (g : π ⁻¹' ({c} : Set C)) :
-      Fintype (MulAction.fixedBy X g.1) := Fintype.ofFinite _
+      Fintype (MulAction.fixedBy X g.val) := Fintype.ofFinite _
   let (g : π.ker) : Fintype (MulAction.fixedBy X g) := Fintype.ofFinite _
   let e₁ :=
     MonoidHom.sigmaFiberFixedByEquivSigmaStabilizerFiber (X := X) π c
@@ -165,9 +165,9 @@ theorem sum_card_fixedBy_quotientFiber_eq_card_ker
   let e₃ := MonoidHom.sigmaStabilizerKerEquivSigmaKerFixedBy (X := X) π
   calc
     (∑ g : π ⁻¹' ({c} : Set C),
-        Nat.card (MulAction.fixedBy X g.1)) =
+        Nat.card (MulAction.fixedBy X g.val)) =
         Fintype.card (Σ g : π ⁻¹' ({c} : Set C),
-          MulAction.fixedBy X g.1) := by
+          MulAction.fixedBy X g.val) := by
       simp_rw [Nat.card_eq_fintype_card, Fintype.card_sigma]
     _ = Fintype.card (Σ g : π.ker, MulAction.fixedBy X g) := by
       exact Fintype.card_congr (e₁.trans (e₂.trans e₃))
@@ -194,14 +194,14 @@ theorem sum_card_fixedBy_quotientFiber_fibers_eq_card_mul_card_ker
     (c : C) :
     letI : Fintype (π ⁻¹' ({c} : Set C)) := Fintype.ofFinite _
     (∑ g : π ⁻¹' ({c} : Set C),
-        ∑ i : ι, Nat.card (MulAction.fixedBy (X i) g.1)) =
+        ∑ i : ι, Nat.card (MulAction.fixedBy (X i) g.val)) =
       Nat.card ι * Nat.card π.ker := by
   classical
   let : Fintype (π ⁻¹' ({c} : Set C)) := Fintype.ofFinite _
   rw [Finset.sum_comm]
   calc
     (∑ i : ι, ∑ g : π ⁻¹' ({c} : Set C),
-        Nat.card (MulAction.fixedBy (X i) g.1)) =
+        Nat.card (MulAction.fixedBy (X i) g.val)) =
         ∑ _i : ι, Nat.card π.ker := by
       apply Finset.sum_congr rfl
       intro i _
@@ -215,13 +215,13 @@ def invariantFiberMulAction
     {G X ι : Type*} [Group G] [MulAction G X]
     (base : X → ι) (hbase : ∀ (g : G) (x : X), base (g • x) = base x)
     (i : ι) : MulAction G {x : X // base x = i} where
-  smul g x := ⟨g • x.1, (hbase g x.1).trans x.2⟩
+  smul g x := ⟨g • x.val, (hbase g x.val).trans x.property⟩
   one_smul x := by
     apply Subtype.ext
-    exact one_smul G x.1
+    exact one_smul G x.val
   mul_smul g h x := by
     apply Subtype.ext
-    exact mul_smul g h x.1
+    exact mul_smul g h x.val
 
 /-- Fixed points of an invariant global type are the disjoint union of the
 fixed points in its fibers.  This is the nonduplicating assembly used when a
@@ -235,10 +235,10 @@ def fixedByEquivSigmaInvariantFiberFixedBy
         @MulAction.fixedBy G {x : X // base x = i}
           _ (invariantFiberMulAction base hbase i) g where
   toFun x :=
-    ⟨base x.1, ⟨⟨x.1, rfl⟩, by
+    ⟨base x.val, ⟨⟨x.val, rfl⟩, by
       apply Subtype.ext
-      exact x.2⟩⟩
-  invFun x := ⟨x.2.1.1, congrArg Subtype.val x.2.2⟩
+      exact x.property⟩⟩
+  invFun x := ⟨x.2.val.val, congrArg Subtype.val x.2.property⟩
   left_inv x := by
     apply Subtype.ext
     rfl
@@ -275,7 +275,7 @@ theorem sum_card_fixedBy_quotientFiber_eq_card_ker_of_stabilizer_card
     (c : C) :
     letI : Fintype (π ⁻¹' ({c} : Set C)) := Fintype.ofFinite _
     (∑ g : π ⁻¹' ({c} : Set C),
-      Nat.card (MulAction.fixedBy X g.1)) = Nat.card π.ker := by
+      Nat.card (MulAction.fixedBy X g.val)) = Nat.card π.ker := by
   apply sum_card_fixedBy_quotientFiber_eq_card_ker π (fun x => ?_) c
   exact MonoidHom.surjective_of_card_eq_card_ker_mul_card
     (π.comp (MulAction.stabilizer G x).subtype) (hcard x)

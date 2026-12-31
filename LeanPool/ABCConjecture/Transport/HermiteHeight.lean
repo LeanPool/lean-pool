@@ -99,7 +99,7 @@ public lemma matrix_height (t : ℤ) (i : Slot m ν) :
   have hpos : 0 < A := lt_of_lt_of_le (by norm_num) hA
   refine (mul_le_mul_of_nonneg_right size (pow_nonneg hpos.le _)).trans ?_
   rw [← pow_add, show (10 : ℝ) * m * ν = ↑(10 * (m * ν)) by push_cast; ring,
-    Real.exp_nat_mul, Real.exp_log hpos]
+    Real.exp_natCast_mul, Real.exp_log hpos]
   exact pow_le_pow_right₀ ((by norm_num : (1 : ℝ) ≤ 2).trans hA) (by omega)
 
 end OAI.NumberTheory.ABC.Transport.Hermite

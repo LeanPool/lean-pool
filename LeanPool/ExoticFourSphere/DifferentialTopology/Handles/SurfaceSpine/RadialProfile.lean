@@ -122,7 +122,7 @@ lemma profile_mem_Ioo (x) : chosenProfile x ∈ Ioo (0 : ℝ) 1 := by
  have y := strictMono_profile u.2; rw[profile_eq_lowerTail _ u.1.le] at y
  have z := strictMono_profile v.2; rw[profile_eq_upperTail _ v.1.le] at z
  unfold lowerTail at y; unfold upperTail at z
- exact ⟨(by linarith [inv_neg''.mpr (by linarith[u.1] : t < 0)]), by linarith[inv_pos.mpr (by
+ exact ⟨(by linarith [inv_neg_iff.mpr (by linarith[u.1] : t < 0)]), by linarith[inv_pos.mpr (by
    linarith[v.1] : 0 < r)]⟩
 
 lemma profile_surjOn_Ioo {y : ℝ} (d : y ∈ Ioo (0 : ℝ) 1) :∃ t, chosenProfile t = y := by

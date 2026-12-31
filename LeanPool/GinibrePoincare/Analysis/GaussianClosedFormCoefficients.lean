@@ -214,7 +214,7 @@ theorem hasSum_gaussianClosedFormLoweredCoefficient {n : ℕ}
   rw [← hsSub.tsum_eq]
   convert hsF.hasSum using 1
   calc
-    (∑' pq : {pq : HermiteMultiIndex n // 0 < pq.2 j}, F pq.1) =
+    (∑' pq : {pq : HermiteMultiIndex n // 0 < pq.2 j}, F pq.val) =
         ∑' pq : HermiteMultiIndex n,
           ({pq : HermiteMultiIndex n | 0 < pq.2 j} : Set _).indicator F pq :=
       tsum_subtype {pq : HermiteMultiIndex n | 0 < pq.2 j} F

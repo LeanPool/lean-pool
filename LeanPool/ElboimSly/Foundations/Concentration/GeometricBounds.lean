@@ -138,7 +138,7 @@ theorem geo_count_le (hN : IsPoissonPointProcess N ((Measure.count : Measure ℕ
         P {ω | ElboimSly.cycTreg (cycSlice 0 (N ω)) ≤ ENNReal.ofReal T} ^ (k - a) := by
     intro J hJ
     rw [measure_inter_geoTregLe hN, (Finset.mem_powersetCard.1 hJ).2]
-    exact pow_le_pow_left' hq _
+    exact pow_le_pow_left hq _
   refine (Finset.sum_le_sum hterm).trans ?_
   rw [Finset.sum_const, Finset.card_powersetCard, Finset.card_range, nsmul_eq_mul]
   rw [← Nat.choose_symm hak]

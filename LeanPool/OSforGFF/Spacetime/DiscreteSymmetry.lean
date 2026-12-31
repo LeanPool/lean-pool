@@ -89,8 +89,11 @@ lemma timeReflection_inner_map (x y : SpaceTime) :
 @[simp] lemma timeReflection_involutive (x : SpaceTime) :
     timeReflection (timeReflection x) = x := by
   refine PiLp.ext fun i => ?_
-  simp_all only [WithLp.equiv_symm_apply_ofLp, Fin.isValue, Function.update_self, neg_neg,
-    Function.update_idem, Function.update_eq_self]
+  let y := Function.update x.ofLp 0 (-x.ofLp 0)
+  change Function.update y 0 (-(y 0)) i = x.ofLp i
+  rcases eq_or_ne i 0 with rfl | hi
+  · simp only [y, Function.update_self, neg_neg]
+  · simp only [y, Function.update_of_ne hi]
 
 /-- The `timeReflectionLE` declaration. -/
 def timeReflectionLE : SpaceTime ≃ₗᵢ[ℝ] SpaceTime :=
@@ -144,6 +147,12 @@ noncomputable def compTimeReflectionReal : OSforGFF.TestFunction →L[ℝ] OSfor
   SchwartzMap.compCLM (𝕜 := ℝ)
     (hg := timeReflectionCLM.hasTemperateGrowth)
     (hg_upper := by exact timeReflection_hg_upper)
+
+lemma compTimeReflection_apply (f : TestFunctionℂ) (x : SpaceTime) :
+    compTimeReflection f x = f (timeReflection x) := rfl
+
+lemma compTimeReflectionReal_apply (f : OSforGFF.TestFunction) (x : SpaceTime) :
+    compTimeReflectionReal f x = f (timeReflection x) := rfl
 
 /-- Time reflection is linear on real test functions. -/
 lemma compTimeReflectionReal_linear_combination {n : ℕ}

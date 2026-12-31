@@ -146,11 +146,8 @@ theorem memLp_forcedForceMod_prod (f : ParabolicPoint → Vec3)
       (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T)) : Measure (Vec3 × ℝ)) =
       (volume : Measure Vec3).prod ((volume : Measure ℝ).restrict (Ioo 0 T)) := by
     rw [forcedHopf_slab_measure_eq_prod, Measure.restrict_univ]
-  have h2 : eLpNorm (forcedForceMod f hf) 2 ((volume : Measure ParabolicPoint).restrict
-      (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) < ⊤ := by
-    rw [eLpNorm_congr_ae (forcedForceMod_ae_eq f hf hT)]
-    exact hf T hT
-  exact hmeas ▸ h2
+  rw [← hmeas]
+  exact (memLp_congr_ae (forcedForceMod_ae_eq f hf hT)).2 (hf T hT)
 
 /-- The squared norms of the force curve are integrable on bounded time
 intervals. -/
@@ -163,7 +160,7 @@ theorem integrableOn_forcedForceSlice_sq (f : ParabolicPoint → Vec3)
   set F := forcedForceMod f hf with hFdef
   have hF := forcedForceMod_stronglyMeasurable f hf
   have hslab : eLpNorm F 2 ((volume : Measure Vec3).prod ((volume : Measure ℝ).restrict (Ioo 0 T)))
-      < ⊤ := memLp_forcedForceMod_prod f hf hT
+      < ⊤ := (memLp_forcedForceMod_prod f hf hT).eLpNorm_lt_top
   have hlint : ∫⁻ s in Ioo 0 T, eLpNorm (fun x : Vec3 => F (x, s)) 2 volume ^ (2 : ℝ) ≠ ⊤ := by
     rw [lintegral_eLpNorm_slice_sq_eq hF]
     exact (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hslab.ne).ne

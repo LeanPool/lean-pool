@@ -247,7 +247,7 @@ private theorem natCard_subtype_split {α : Type*} (p q : α → Prop) [Finite {
   classical
   rw [← Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter p q),
     ← Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter p fun x ↦ ¬ q x), ← Nat.card_sum]
-  exact Nat.card_congr (Equiv.sumCompl fun x : {x // p x} ↦ q x.1).symm
+  exact Nat.card_congr (Equiv.sumCompl fun x : {x // p x} ↦ q x.val).symm
 
 /-- **The edges of a face across a full facet**: for a full
 facet `F` of a full-dimensional polytope `Q` centred at `0`, with `finrank E ≥ 2`, and any face `G`
@@ -306,34 +306,34 @@ theorem CentralAt.natCard_edges_eq_add_mixed_of_isFullFacet {Q : Set E} (hQ : Po
     rw [subset_inter_iff]
     refine ⟨fun ⟨⟨⟨hKG, hK2⟩, _⟩, hKF⟩ ↦ ⟨⟨hKF, hKG⟩, hK2⟩,
       fun ⟨⟨hKF, hKG⟩, hK2⟩ ↦ ⟨⟨⟨hKG, hK2⟩, fun hKF' ↦ ?_⟩, hKF⟩⟩
-    obtain ⟨z, hz⟩ := nonempty_iff_ne_empty.2 fun h ↦ by
+    obtain ⟨z, hz⟩ := ne_empty_iff_nonempty.1 fun h ↦ by
       rw [(Face.rank_eq_zero_iff K).2 h] at hK2
       exact absurd hK2 (by norm_num)
     exact hFn (-z) (hKF hz) (by rw [neg_neg]; exact hKF' hz)
   -- mixed edges: the segments `[x, -y]` for the strictly antipodal pairs `(x, y)`
   have hseg : ∀ p : {p : E × E // p.1 ∈ (F : Set E) ∩ G ∧ p.2 ∈ (F : Set E) ∩ -(G : Set E) ∧
       IsStrictlyAntipodal (F : Set E) p.1 p.2},
-      p.1.1 ≠ -p.1.2 ∧ IsFaceOf (segment ℝ p.1.1 (-p.1.2)) Q := fun p ↦
+      p.val.1 ≠ -p.val.2 ∧ IsFaceOf (segment ℝ p.val.1 (-p.val.2)) Q := fun p ↦
     isEdge_iff_isFaceOf_segment.1
-      ((hc.isStrictlyAntipodal_iff_isEdge_neg_of_isFullFacet hQ hfull hF h2 p.2.1.1
-        p.2.2.1.1).1 p.2.2.2)
+      ((hc.isStrictlyAntipodal_iff_isEdge_neg_of_isFullFacet hQ hfull hF h2 p.property.1.1
+        p.property.2.1.1).1 p.property.2.2)
   let Φ : {p : E × E // p.1 ∈ (F : Set E) ∩ G ∧ p.2 ∈ (F : Set E) ∩ -(G : Set E) ∧
       IsStrictlyAntipodal (F : Set E) p.1 p.2} →
       {K : Face Q // (((K : Set E) ⊆ G ∧ K.rank = 2) ∧ ¬ (K : Set E) ⊆ F) ∧
         ¬ (K : Set E) ⊆ -(F : Set E)} := fun p ↦
-    ⟨⟨segment ℝ p.1.1 (-p.1.2), (hseg p).2⟩,
-      ⟨⟨G.isFaceOf.convex.segment_subset p.2.1.2 p.2.2.1.2,
+    ⟨⟨segment ℝ p.val.1 (-p.val.2), (hseg p).2⟩,
+      ⟨⟨G.isFaceOf.convex.segment_subset p.property.1.2 p.property.2.1.2,
         (Face.rank_eq_two_iff_of_coe_eq_segment _ rfl).2 (hseg p).1⟩,
-        fun h ↦ hFn _ p.2.2.1.1 (h (right_mem_segment ℝ _ _))⟩,
-      fun h ↦ hFn _ p.2.1.1 (h (left_mem_segment ℝ _ _))⟩
+        fun h ↦ hFn _ p.property.2.1.1 (h (right_mem_segment ℝ _ _))⟩,
+      fun h ↦ hFn _ p.property.1.1 (h (left_mem_segment ℝ _ _))⟩
   have hinj : Function.Injective Φ := by
     intro p q h
-    have hs : segment ℝ p.1.1 (-p.1.2) = segment ℝ q.1.1 (-q.1.2) :=
+    have hs : segment ℝ p.val.1 (-p.val.2) = segment ℝ q.val.1 (-q.val.2) :=
       congrArg (fun K : Face Q ↦ (K : Set E)) (congrArg Subtype.val h)
-    have e₁ := (eq_of_mem_segment_neg (hF1 _ q.2.1.1) (hF1 _ q.2.2.1.1)
-      (hs ▸ left_mem_segment ℝ _ _)).1 (hF1 _ p.2.1.1)
-    have e₂ := (eq_of_mem_segment_neg (hF1 _ q.2.1.1) (hF1 _ q.2.2.1.1)
-      (hs ▸ right_mem_segment ℝ _ _)).2 (by rw [map_neg, hF1 _ p.2.2.1.1])
+    have e₁ := (eq_of_mem_segment_neg (hF1 _ q.property.1.1) (hF1 _ q.property.2.1.1)
+      (hs ▸ left_mem_segment ℝ _ _)).1 (hF1 _ p.property.1.1)
+    have e₂ := (eq_of_mem_segment_neg (hF1 _ q.property.1.1) (hF1 _ q.property.2.1.1)
+      (hs ▸ right_mem_segment ℝ _ _)).2 (by rw [map_neg, hF1 _ p.property.2.1.1])
     exact Subtype.ext (Prod.ext e₁ (neg_injective e₂))
   have hsurj : Function.Surjective Φ := by
     rintro ⟨K, ⟨⟨hKG, hK2⟩, hKF⟩, hKF'⟩

@@ -45,13 +45,13 @@ theorem heavyA_le (n : ℕ) :
   have h16 : (16 : ℝ) ^ (n + 1) ≤ Real.exp ((5 * d + 16) * (n + 1)) := by
     have : (16 : ℝ) ≤ Real.exp 16 := by linarith [Real.add_one_le_exp (16 : ℝ)]
     calc (16 : ℝ) ^ (n + 1) ≤ Real.exp 16 ^ (n + 1) := pow_le_pow_left₀ (by norm_num) this _
-      _ = Real.exp (((n + 1 : ℕ) : ℝ) * 16) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (((n + 1 : ℕ) : ℝ) * 16) := (Real.exp_natCast_mul _ _).symm
       _ ≤ _ := Real.exp_le_exp.2 (by push_cast; nlinarith [(by positivity : (0 : ℝ) ≤ d)])
   have h5 : (5 : ℝ) ^ (d * (n + 1)) ≤ Real.exp (5 * d * (n + 1)) := by
     have : (5 : ℝ) ≤ Real.exp 5 := by linarith [Real.add_one_le_exp (5 : ℝ)]
     calc (5 : ℝ) ^ (d * (n + 1)) ≤ Real.exp 5 ^ (d * (n + 1)) :=
           pow_le_pow_left₀ (by norm_num) this _
-      _ = Real.exp (((d * (n + 1) : ℕ) : ℝ) * 5) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (((d * (n + 1) : ℕ) : ℝ) * 5) := (Real.exp_natCast_mul _ _).symm
       _ = _ := by push_cast; ring_nf
   have hn1 : ((n : ℝ) + 1) ≤ Real.exp ((n + 1 : ℝ)) := by
     linarith [Real.add_one_le_exp ((n : ℝ) + 1)]

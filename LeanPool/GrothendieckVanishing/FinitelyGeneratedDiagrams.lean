@@ -96,7 +96,7 @@ noncomputable def finsetGenCoconeIsColimit :
         colimit (finsetGenFunctor hK) :=
       Sigma.desc fun σ ↦
         Sigma.ι (fun τ : {τ // τ ∈ ({σ} : Finset _)} ↦
-            TopCat.Sheaf.zeroOutsideInt τ.1.1) ⟨σ, Finset.mem_singleton_self σ⟩ ≫
+            TopCat.Sheaf.zeroOutsideInt τ.val.1) ⟨σ, Finset.mem_singleton_self σ⟩ ≫
           factorThruImage (TopCat.Presheaf.finsetGeneratorMap hK {σ}) ≫
           colimit.ι (finsetGenFunctor hK) {σ}
     have hfac : g ≫ d = TopCat.Presheaf.allSectionMap hK := by
@@ -106,11 +106,11 @@ noncomputable def finsetGenCoconeIsColimit :
       rw [← Category.assoc, Sigma.ι_comp_desc]
       calc
         Sigma.ι (fun τ : {τ // τ ∈ ({σ} : Finset _)} ↦
-            TopCat.Sheaf.zeroOutsideInt τ.1.1) ⟨σ, Finset.mem_singleton_self σ⟩ ≫
+            TopCat.Sheaf.zeroOutsideInt τ.val.1) ⟨σ, Finset.mem_singleton_self σ⟩ ≫
             factorThruImage (TopCat.Presheaf.finsetGeneratorMap hK {σ}) ≫
               colimit.ι (finsetGenFunctor hK) {σ} ≫ d =
           (Sigma.ι (fun τ : {τ // τ ∈ ({σ} : Finset _)} ↦
-              TopCat.Sheaf.zeroOutsideInt τ.1.1) ⟨σ, Finset.mem_singleton_self σ⟩ ≫
+              TopCat.Sheaf.zeroOutsideInt τ.val.1) ⟨σ, Finset.mem_singleton_self σ⟩ ≫
               factorThruImage (TopCat.Presheaf.finsetGeneratorMap hK {σ})) ≫
             (colimit.ι (finsetGenFunctor hK) {σ} ≫ d) := by
             rw [Category.assoc]
@@ -147,7 +147,7 @@ theorem finsetGeneratedSheaf_vanishing
       Subsingleton (Sheaf.H (TopCat.Presheaf.sheafOfIsSheaf hG) m))
     (S : Finset
       (TopCat.Presheaf.SectionIndex K))
-    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1] :
+    [HasCoproduct fun σ : {σ // σ ∈ S} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1] :
     Subsingleton (Sheaf.H (TopCat.Presheaf.finsetGeneratedSheaf hK S) m) := by
   classical
   suffices h : ∀ (T : Finset (TopCat.Presheaf.SectionIndex K)),
@@ -164,11 +164,11 @@ theorem finsetGeneratedSheaf_vanishing
     let qIns := factorThruImage (TopCat.Presheaf.finsetGeneratorMap hK (insert σ₀ S'))
     let qS := factorThruImage (TopCat.Presheaf.finsetGeneratorMap hK S')
     let g : TopCat.Sheaf.zeroOutsideInt σ₀.1 ⟶ cokernel f :=
-      Sigma.ι (fun σ : {σ // σ ∈ insert σ₀ S'} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1)
+      Sigma.ι (fun σ : {σ // σ ∈ insert σ₀ S'} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1)
         ⟨σ₀, Finset.mem_insert_self σ₀ S'⟩ ≫ qIns ≫ cokernel.π f
     have : Epi g := by
       refine epi_of_epi_fac
-        (f := Sigma.desc fun σ ↦ if h : σ.1 = σ₀ then eqToHom (by rw [h]) else 0)
+        (f := Sigma.desc fun σ ↦ if h : σ.val = σ₀ then eqToHom (by rw [h]) else 0)
         (h := qIns ≫ cokernel.π f) ?_
       apply Sigma.hom_ext
       rintro ⟨σ, hσ⟩
@@ -182,11 +182,11 @@ theorem finsetGeneratedSheaf_vanishing
           simp [qIns, qS, f, TopCat.Presheaf.finsetImageInclGen]
         have hfac' :=
           congrArg (fun e ↦ Sigma.ι
-            (fun τ : {τ // τ ∈ S'} ↦ TopCat.Sheaf.zeroOutsideInt τ.1.1)
+            (fun τ : {τ // τ ∈ S'} ↦ TopCat.Sheaf.zeroOutsideInt τ.val.1)
             ⟨σ, Finset.mem_of_mem_insert_of_ne hσ h⟩ ≫ e ≫ cokernel.π f) hfacBase
         have hzero_rhs :
             Sigma.ι
-                (fun σ : {σ // σ ∈ insert σ₀ S'} ↦ TopCat.Sheaf.zeroOutsideInt σ.1.1)
+                (fun σ : {σ // σ ∈ insert σ₀ S'} ↦ TopCat.Sheaf.zeroOutsideInt σ.val.1)
                 ⟨σ, hσ⟩ ≫ qIns ≫ cokernel.π f = 0 := by
           simpa [TopCat.Presheaf.finsetCoproductInclGen, Category.assoc, h,
             cokernel.condition, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc] using hfac'

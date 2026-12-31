@@ -832,7 +832,7 @@ private def SixthHurewicz.pathCubeCycle {X : Type} [TopologicalSpace X] (x : X)
 @[simp]
 private theorem SixthHurewicz.pathCubeCycle_val {X : Type} [TopologicalSpace X] (x : X)
     (p : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
-    (pathCubeCycle x p).1 = suspensionOne x (FirstHurewicz.pathChain p) :=
+    (pathCubeCycle x p).val = suspensionOne x (FirstHurewicz.pathChain p) :=
   rfl
 
 private def SixthHurewicz.pathCubeClass {X : Type} [TopologicalSpace X] (x : X)
@@ -845,7 +845,7 @@ private theorem SixthHurewicz.pathCube_homotopy_boundary {X : Type} [Topological
     {p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const} (H : p.Homotopy q) :
     ((FirstHurewicz.singularComplex X).d 7 6).hom
         (suspensionTwo x (FirstHurewicz.homotopyChain H)) =
-      (pathCubeCycle x p).1 - (pathCubeCycle x q).1 := by
+      (pathCubeCycle x p).val - (pathCubeCycle x q).val := by
   rw [boundarySeven_suspensionTwo, FirstHurewicz.boundaryTwo_loopHomotopy, map_sub]
   rfl
 
@@ -877,7 +877,7 @@ private theorem SixthHurewicz.pathCube_concat_boundary {X : Type} [TopologicalSp
     (p q : Path (GenLoop.const : BasedLoopSpace x) GenLoop.const) :
     ((FirstHurewicz.singularComplex X).d 7 6).hom
         (-suspensionTwo x (FirstHurewicz.concatChain p q)) =
-      (pathCubeCycle x (p.trans q)).1 - ((pathCubeCycle x p).1 + (pathCubeCycle x q).1) := by
+      (pathCubeCycle x (p.trans q)).val - ((pathCubeCycle x p).val + (pathCubeCycle x q).val) := by
   rw [map_neg, boundarySeven_suspensionTwo, FirstHurewicz.boundaryTwo_concatChain, map_add,
     map_sub]
   simp only [pathCubeCycle_val]
@@ -958,7 +958,7 @@ attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule
     PeriodTorusHigherHomology.integerTensorModule in
 @[simp]
 private theorem SixthHurewicz.cubeCycle_val {X : Type} [TopologicalSpace X] {x : X}
-    (p : GenLoop (Fin 6) X x) : (cubeCycle p).1 = cubeChain p :=
+    (p : GenLoop (Fin 6) X x) : (cubeCycle p).val = cubeChain p :=
   rfl
 
 attribute [local instance] PeriodTorusHigherHomology.integerLinearMapModule

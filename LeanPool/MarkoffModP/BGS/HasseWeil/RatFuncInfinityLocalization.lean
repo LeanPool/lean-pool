@@ -272,7 +272,7 @@ theorem ratFuncInfinityIntegers_isLocalization_reciprocal :
   · intro y
     apply reciprocalPolynomialRingHom_isUnit_of_coeff_zero_ne_zero K
     intro hy0
-    apply y.2
+    apply y.property
     change (y : K[X]) ∈ Ideal.span ({Polynomial.X} : Set K[X])
     rw [Ideal.mem_span_singleton, Polynomial.X_dvd_iff]
     exact hy0
@@ -370,7 +370,7 @@ private theorem fieldSelf_isLocalization (M : Submonoid N)
   rw [isLocalization_iff]
   constructor
   · intro y
-    exact isUnit_iff_ne_zero.mpr (fun hy ↦ hM (hy ▸ y.2))
+    exact isUnit_iff_ne_zero.mpr (fun hy ↦ hM (hy ▸ y.property))
   constructor
   · intro z
     exact ⟨⟨z, 1⟩, by simp⟩
@@ -402,7 +402,7 @@ local instance reciprocalPolynomialInfinityIntegralClosureTower :
 at infinity. -/
 noncomputable def reciprocalIntegralClosureToInfinityAlgHom :
     integralClosure K[X] N →ₐ[K[X]] RatFuncInfinityIntegralClosure K N :=
-  { toFun := fun x ↦ ⟨x.1, x.2.tower_top⟩
+  { toFun := fun x ↦ ⟨x.val, x.property.tower_top⟩
     map_one' := rfl
     map_mul' := fun _ _ ↦ rfl
     map_zero' := rfl

@@ -168,7 +168,7 @@ theorem planeHkSmoothPullback_component_norm_le {K : ℕ} (X : Vec 2 ≃ₜ Vec 
   obtain ⟨UN, fN, hUN, hfN, hvN⟩ := exists_smooth_planeHk_approximation U
   have hjet (a : JetIndex2 K) : Continuous (fun V : PlaneHk univ K E => V.val a) :=
     (PiLp.continuous_apply 2 (fun _ : JetIndex2 K => ComponentL2 (volume.restrict univ) E) a).comp
-      continuous_subtype_val
+      continuous_subtypeVal
   have hl := ((hjet ⟨⟨n, Nat.lt_succ_of_le hn⟩, w⟩).comp
     (planeHkSmoothPullback_continuous X hX hμ B hB hb)).tendsto U |>.comp hUN
   have hr : Continuous (fun V : PlaneHk univ K E =>
@@ -829,7 +829,7 @@ theorem constituentPhysical_flux_jet_row_ae
     (U : PlaneHk Set.univ J (h u)) :
     (fun x => (∑ d : admissibleOrders K D v u,
       constituentPhysical F ν e E actual v u γ d t x
-        (WithLp.toLp 2 (planeNativeJetExtension U x (d.1 - 1)))) k) =ᵐ[volume]
+        (WithLp.toLp 2 (planeNativeJetExtension U x (d.val - 1)))) k) =ᵐ[volume]
       fun x => ∑ p : (F.locally_finite t t).toFinset, F.weight p t •
         planeScalarJetRow
           (pieceTransportedNativeScalarJetCoefficient F ν e E p (actual p) v u γ t J k)

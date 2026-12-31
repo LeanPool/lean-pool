@@ -148,7 +148,7 @@ theorem ae_eventually_le_walkCost_of_kesten {F : Measure ℝ≥0} [IsProbability
     refine ne_top_of_le_ne_top ?_ (tsum_le_tsum hle)
     have hexp : (fun n : ℕ => Real.exp (-(C₉ * n))) = fun n => Real.exp (-C₉) ^ n := by
       funext n
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       ring_nf
     have hs : Summable fun n : ℕ => Real.exp (-(C₉ * n)) := by
       rw [hexp]

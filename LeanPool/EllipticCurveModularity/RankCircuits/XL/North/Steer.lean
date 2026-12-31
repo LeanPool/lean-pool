@@ -81,9 +81,9 @@ theorem coprime_affine_fixed [Finite G] (f : G → G) (n : ℕ)
         show f^[q] z = z from hz])
     let k (x : S) : S :=
       ⟨f x, show f^[q] (f x) = f x by
-        rw [← iterate_succ_apply, iterate_succ_apply', show f^[q] x = x from x.2]⟩
+        rw [← iterate_succ_apply, iterate_succ_apply', show f^[q] x = x from x.property]⟩
     have hpk : k^[q] = id := funext fun x => Subtype.ext
-      (((show Semiconj Subtype.val k f from fun _ => rfl).iterate_right q x).trans x.2)
+      (((show Semiconj Subtype.val k f from fun _ => rfl).iterate_right q x).trans x.property)
     obtain ⟨x,hx⟩ := prime_fixed k hq hpk (fun d => hq.coprime_iff_not_dvd.mp hc.1 (d.trans hd))
     exact ⟨x,congrArg Subtype.val hx⟩
 
@@ -92,7 +92,7 @@ lemma conjugate_coprime (H : Subgroup G) [Finite H] [H.Normal]
     (hc : n.Coprime (Nat.card H)) : ∃ x ∈ H, x*b*x⁻¹ = a := by
   let f (x : H) : H := ⟨a * x.val * b⁻¹, by
     rw [show a * x.val * b⁻¹ = a/b * (b*x.val*b⁻¹) by rw [div_eq_mul_inv]; group]
-    exact H.mul_mem hd (Subgroup.Normal.conj_mem _ x.2 b)⟩
+    exact H.mul_mem hd (Subgroup.Normal.conj_mem _ x.property b)⟩
   have hf (x y z : H) : f (x*y⁻¹*z) = f x * (f y)⁻¹ * f z := by
     ext
     dsimp [f]
@@ -108,7 +108,7 @@ lemma conjugate_coprime (H : Subgroup G) [Finite H] [H.Normal]
   obtain ⟨x,hx⟩ :=
       coprime_affine_fixed f n hf hn (funext fun x => Subtype.ext (by simp [he,ha,hb])) hc
   have e : a*x.val*b⁻¹ = x.val := congrArg Subtype.val hx
-  exact ⟨x,x.2, by rw [← mul_inv_eq_iff_eq_mul.mp e]; group⟩
+  exact ⟨x,x.property, by rw [← mul_inv_eq_iff_eq_mul.mp e]; group⟩
 
 end affine
 
@@ -132,7 +132,8 @@ private lemma gentle_close (ha : Gentle a) (hb : Gentle b) (hd : a / b ∈ wild 
       change Nat.Coprime (n*m) (Nat.card ((wild p).map ρ))
       rw [hk]
       apply Nat.Coprime.pow_right
-      exact (p.2.coprime_iff_not_dvd.mpr (by rwa [p.2.dvd_mul,not_or, and_iff_left hm])).symm)
+      exact (p.property.coprime_iff_not_dvd.mpr (by rwa [p.property.dvd_mul,not_or,
+                                                      and_iff_left hm])).symm)
   refine ⟨x,hx,(QuotientGroup.eq_one_iff (N := N.toSubgroup) _).mp ?_⟩
   change ρ _ = 1
   rw [map_div,map_mul,map_mul,map_inv,e,div_eq_mul_inv,mul_inv_cancel]
@@ -147,7 +148,7 @@ lemma gentle_conjugate (ha : Gentle a) (hb : Gentle b) (hd : a / b ∈ wild p) :
     obtain ⟨x,hx,e⟩ := gentle_close ha hb hd N
     exact hN e ⟨⟨x,hx⟩,rfl⟩
   obtain ⟨x,hx⟩ := hone
-  exact ⟨x,x.2,div_eq_one.mp hx⟩
+  exact ⟨x,x.property,div_eq_one.mp hx⟩
 
 lemma Gentle.pow (ha : Gentle a) (m : ℕ) : Gentle (a^m) := by
   intro x

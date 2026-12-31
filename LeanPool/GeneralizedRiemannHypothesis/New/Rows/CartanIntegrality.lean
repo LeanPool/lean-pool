@@ -42,19 +42,20 @@ K ∈ GL_l(O/𝔐²). Then ‖S_κ(f-columns of (gγ_L)⁻¹)ιv‖ ≤ |M|_p^{�
 ν = |S|∑_τ∑_{i<|l|} κ(τ, i). -/
 lemma norm_schur_inv_cols_le_weylGauge (L : DividedLattice O) {κ h v g S} {f : l → n} (hl :
   HasColumnsBelow n l κ) (hS : ∃ K : GL l O.chosenModulusSq.ResRing, ∀ i,
-  ∀ j ∉ S, V.genResidue * (L.reducedInverse.submatrix id f * K.1) i j = 0) (e :
-  g⁻¹.1.1.submatrix id f = inclMatrix _ f * h⁻¹.1.1) : ‖schur κ (fun τ ↦
-  ((g * L.γ)⁻¹.1.1.submatrix id f).map (adeleExtension (weightEmbedding ιₚ τ))) *ᵥ
+  ∀ j ∉ S, V.genResidue * (L.reducedInverse.submatrix id f * K.val) i j = 0) (e :
+  g⁻¹.val.val.submatrix id f = inclMatrix _ f * h⁻¹.val.val) : ‖schur κ (fun τ ↦
+  ((g * L.γ)⁻¹.val.val.submatrix id f).map (adeleExtension (weightEmbedding ιₚ τ))) *ᵥ
   ιₚ ∘ v‖ ≤ ‖(M : ℂ_[p])‖⁻¹ ^ (∑ τ, #S * (range (card l)).sum (κ τ)) * weylGauge κ 0 h v := by
   obtain ⟨k, fixed⟩ := reductionK₀_surjective.exists.1 hS
-  obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.1 h; rw [weylGauge_mul h (Kf_le_localLevel k⁻¹.2)]
+  obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.val h;
+      rw [weylGauge_mul h (Kf_le_localLevel k⁻¹.property)]
   conv at e => simp [_root_.mul_inv_rev]
   conv => simp [weylGauge, weylRep, e, ← Matrix.mul_assoc, mul_inclMatrix,
     submatrix_mul (e₂ := id)]
   grw [← norm_mulVec_le (M := schur κ fun _ ↦ diagonal (S.piecewise M⁻¹ 1)), ←
     norm_schur_mulVec_le hl.1 fun τ i j ↦ norm_adeleExtension_le_one (weightEmbedding ιₚ τ)
     (reduction_levelModulus_eq_zero_iff.1 (?_ : (O.levelModulus 1 false).reduction ((∑ c,
-    ⟨_, L.integral i (f c)⟩ * ⟨_, k.2.isIntMatrix c j⟩) * ite (j ∈ S) ↑M 1) = 0))]
+    ⟨_, L.integral i (f c)⟩ * ⟨_, k.property.isIntMatrix c j⟩) * ite (j ∈ S) ↑M 1) = 0))]
   on_goal 1 =>
     erw [mulVec_mulVec, mulVec_mulVec, hl.schur_mul_schur, hl.schur_mul_schur]
     congr! 5
@@ -68,12 +69,12 @@ lemma norm_schur_inv_cols_le_weylGauge (L : DividedLattice O) {κ h v g S} {f : 
       | solve | simp_all [← Quotient.eq_zero_iff_mem]
       | simp_all only [Gf.coe_inv, Subgroup.subtype_apply, MulMemClass.mk_mul_mk, mul_one, map_sum]
     rename_i τ i j outside
-    let scaled : Ô E := ∑ c, ⟨_, L.integral i (f c)⟩ * ⟨_, k.2.isIntMatrix c j⟩
+    let scaled : Ô E := ∑ c, ⟨_, L.integral i (f c)⟩ * ⟨_, k.property.isIntMatrix c j⟩
     have modZero : O.chosenModulusSq.reduction (O.genIntAdele * scaled) = 0 := by
       simp only [scaled, map_mul, map_sum]
       simpa [genResidue, DividedLattice.reducedInverse, Matrix.mul_apply, reductionK₀]
         using fixed i j outside
-    have integral : O.genIdele⁻¹.1 * scaled.1 ∈ Ô E := by
+    have integral : O.genIdele⁻¹.val * scaled.val ∈ Ô E := by
       simpa [sq, mul_assoc] using reduction_levelModulus_eq_zero_iff.1 modZero
     have levelOne : (O.levelModulus 1 false).reduction scaled = 0 :=
       reduction_levelModulus_eq_zero_iff.2 (by simpa using integral)

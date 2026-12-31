@@ -75,27 +75,28 @@ lemma congr_on (h : LpBound (μ.restrict s) p f C) (sMeas : MeasurableSet s)
     {g : X → E} (eq : ∀ x ∈ s, f x = g x) : LpBound (μ.restrict s) p g C :=
   h.congr_ae ((ae_restrict_mem sMeas).mono eq)
 
-lemma of_memLp (hf : MemLp f p μ) (bound : lpNorm f p μ ≤ C) :
+lemma of_memLp (hf : MemLpSeminorm f p μ) (bound : lpNorm f p μ ≤ C) :
     LpBound μ p f C :=
   ⟨_, .of_forall fun _ => le_rfl, hf.norm, (lpNorm_norm hf.aestronglyMeasurable p).le.trans bound⟩
 
-lemma self (hf : MemLp f p μ) : LpBound μ p f (lpNorm f p μ) :=
+lemma self (hf : MemLpSeminorm f p μ) : LpBound μ p f (lpNorm f p μ) :=
   of_memLp hf le_rfl
 
-lemma memLp (h : LpBound μ p f C) (hf : AEStronglyMeasurable f μ) : MemLp f p μ := by
+lemma memLp (h : LpBound μ p f C) (hf : AEStronglyMeasurable f μ) : MemLpSeminorm f p μ := by
   obtain ⟨_, le, hg, _⟩ := h
-  exact hg.mono hf (le.mono fun _ l => l.trans (le_abs_self _))
+  exact (eLpNorm_mono_ae hf (le.mono fun _ l => l.trans (le_abs_self _))).trans_lt
+    hg.eLpNorm_lt_top
 
 lemma eLpNorm_le (h : LpBound μ p f C) (hf : AEStronglyMeasurable f μ) :
     eLpNorm f p μ ≤ ENNReal.ofReal C := by
   obtain ⟨g, le, hg, bd⟩ := h
   refine le_trans ?_ (ENNReal.ofReal_le_ofReal bd)
-  rw [ofReal_lpNorm hg]
+  rw [hg.ofReal_lpNorm]
   exact eLpNorm_mono_ae hf (le.mono fun _ l => l.trans (le_abs_self _))
 
 lemma of_eLpNorm (_hf : AEStronglyMeasurable f μ) (hC : 0 ≤ C)
     (le : eLpNorm f p μ ≤ ENNReal.ofReal C) : LpBound μ p f C := by
-  have hm : MemLp f p μ := le.trans_lt ENNReal.ofReal_lt_top
+  have hm : MemLpSeminorm f p μ := le.trans_lt ENNReal.ofReal_lt_top
   apply of_memLp hm
   rw [← toReal_eLpNorm]
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top le).trans
@@ -110,10 +111,11 @@ lemma lpNorm_le (h : LpBound μ p f C) : lpNorm f p μ ≤ C := by
 
 lemma mono_measure (h : LpBound μ p f C) (le : ν ≤ μ) : LpBound ν p f C := by
   obtain ⟨g, l, hg, b⟩ := h
-  have ng := hg.mono_measure le
+  have ng : MemLpSeminorm g p ν :=
+    (eLpNorm_mono_measure _ le).trans_lt hg.eLpNorm_lt_top
   refine ⟨g, ae_mono le l, ng, ?_⟩
   rw [← toReal_eLpNorm]
-  exact (ENNReal.toReal_mono (memLp_iff.mp hg).ne (eLpNorm_mono_measure _ le)).trans
+  exact (ENNReal.toReal_mono hg.eLpNorm_lt_top.ne (eLpNorm_mono_measure _ le)).trans
     (toReal_eLpNorm.le.trans b)
 
 lemma restrict (h : LpBound μ p f C) (s : Set X) : LpBound (μ.restrict s) p f C :=
@@ -134,12 +136,12 @@ lemma neg (h : LpBound μ p f C) : LpBound μ p (fun x => -f x) C :=
 
 lemma zero : LpBound μ p (fun _ => (0 : E)) 0 := by
   apply of_memLp
-  · exact MemLp.zero
+  · exact MemLpSeminorm.ofMemLp MemLp.zero
   · simp
 
 lemma const [IsFiniteMeasure μ] (c : E) :
     LpBound μ p (fun _ => c) (‖c‖ * μ.real Set.univ ^ p.toReal⁻¹) := by
-  refine of_memLp (memLp_const _) ?_
+  refine of_memLp (MemLpSeminorm.ofMemLp (memLp_const _)) ?_
   by_cases hp : p = 0
   · simp [hp]
   by_cases hm : μ = 0
@@ -150,7 +152,8 @@ lemma const [IsFiniteMeasure μ] (c : E) :
 
 lemma const_top (c : E) : LpBound μ ∞ (fun _ => c) ‖c‖ := by
   apply of_memLp
-  · exact memLp_top_of_bound aestronglyMeasurable_const ‖c‖ (.of_forall fun _ => le_rfl)
+  · exact MemLpSeminorm.ofMemLp
+      (memLp_top_of_bound aestronglyMeasurable_const ‖c‖ (.of_forall fun _ => le_rfl))
   by_cases hm : μ = 0
   · simp [hm]
   rw [lpNorm_const (by simp) hm]
@@ -162,14 +165,18 @@ lemma of_top (hc : 0 ≤ C) (h : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
 
 lemma ae (h : LpBound μ ∞ f C) : ∀ᵐ x ∂μ, ‖f x‖ ≤ C := by
   obtain ⟨g, le, hg, b⟩ := h
-  filter_upwards [le, ae_le_lpNorm_exponent_top hg] with x l e
+  filter_upwards [le, ae_le_lpNorm_exponent_top (hg.toMemLp (by simp))] with x l e
   exact l.trans ((le_abs_self _).trans (e.trans b))
 
 lemma add [Fact (1 ≤ p)] {g : X → E} (h : LpBound μ p f C) (k : LpBound μ p g D) :
     LpBound μ p (fun x => f x + g x) (C + D) := by
   obtain ⟨a, la, ha, ba⟩ := h
   obtain ⟨b, lb, hb, bb⟩ := k
-  refine ⟨a + b, ?_, ha.add hb, (lpNorm_add_le ha Fact.out).trans (add_le_add ba bb)⟩
+  have hp : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
+  have ha' := ha.toMemLp hp
+  have hb' := hb.toMemLp hp
+  refine ⟨a + b, ?_, MemLpSeminorm.ofMemLp (ha'.add hb'),
+    (lpNorm_add_le ha' Fact.out).trans (add_le_add ba bb)⟩
   filter_upwards [la,lb] with x l₁ l₂
   exact (norm_add_le _ _).trans (add_le_add l₁ l₂)
 
@@ -230,7 +237,7 @@ lemma mul_norm {g : X → F} (h : LpBound μ p f C) (k : LpBound μ q g D)
     apply of_eLpNorm (ha.aestronglyMeasurable.mul hb.aestronglyMeasurable) (mul_nonneg hc hd)
     refine (eLpNorm_smul_le_mul_eLpNorm (p:=p) (q:=q) (r:=r)
       ha.aestronglyMeasurable hb.aestronglyMeasurable).trans ?_
-    rw [← ofReal_lpNorm ha, ← ofReal_lpNorm hb, ENNReal.ofReal_mul hc]
+    rw [← ha.ofReal_lpNorm, ← hb.ofReal_lpNorm, ENNReal.ofReal_mul hc]
     exact mul_le_mul' (ENNReal.ofReal_le_ofReal ba) (ENNReal.ofReal_le_ofReal bb)
   refine hab.mono_ae' ?_
   filter_upwards [la,lb] with x l₁ l₂

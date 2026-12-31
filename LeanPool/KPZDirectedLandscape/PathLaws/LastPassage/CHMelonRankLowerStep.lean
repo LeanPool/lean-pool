@@ -37,8 +37,8 @@ private theorem bridge_reflect (T : ℝ≥0) (hT : (0 : ℝ) < T) (a b : ℝ) :
   let chord' := brownianBridgePath hT (-a) (-b) z
   have hchord : chord' = -chord := by
     ext t
-    change 0 - (t.1 - 0) / (T - 0) * 0 + -a + (t.1 - 0) / (T - 0) * (-b - -a) =
-      -(0 - (t.1 - 0) / (T - 0) * 0 + a + (t.1 - 0) / (T - 0) * (b - a))
+    change 0 - (t.val - 0) / (T - 0) * 0 + -a + (t.val - 0) / (T - 0) * (-b - -a) =
+      -(0 - (t.val - 0) / (T - 0) * 0 + a + (t.val - 0) / (T - 0) * (b - a))
     ring
   have hneg : μ.map (fun p => -p) = μ := ch_centered_bridge_negation T hT
   rw [← ch_centered_bridge_add_chord_law hT a b,
@@ -203,7 +203,7 @@ private theorem unit_one_wall_crossing (T : ℝ) (hT : 0 < T)
     (fun _ => ha) (fun _ => hb) hfg
   have hE : MeasurableSet E := (isOpen_strict_wall _).measurableSet
   have hF : MeasurableSet F := (isOpen_strict_wall _).measurableSet
-  have hstrip (u : Icc (0 : ℝ) 1) : u ∈ stripGapSet 1 0 := Or.inl u.2.2
+  have hstrip (u : Icc (0 : ℝ) 1) : u ∈ stripGapSet 1 0 := Or.inl u.property.2
   have h₁' : (Q.map Prod.fst : Measure _) = cond (Measure.pi (fun _ : Fin 1 => μ))
       {z | z 0 ∈ E} := by
     convert h₁ using 1
@@ -432,7 +432,8 @@ theorem bridge_time_translate {L R C D : ℝ} (hLR : L < R) (hCD : C < D)
     (e a b : ℝ) (hC : e + L = C) (hD : e + R = D) :
     (brownianBridgeLaw hCD a b standardWienerPathLaw : Measure C(Icc C D, ℝ)).map
       (fun p : C(Icc C D, ℝ) =>
-        (⟨fun t : Icc L R => p ⟨e + t.1, by constructor <;> linarith [t.2.1, t.2.2]⟩,
+        (⟨fun t : Icc L R => p ⟨e + t.val, by constructor <;> linarith [t.property.1,
+                                                t.property.2]⟩,
           by fun_prop⟩ : C(Icc L R, ℝ))) =
       brownianBridgeLaw hLR a b standardWienerPathLaw := by
   have hC' : e + (1 : ℝ≥0) * L = C := by simpa only [NNReal.coe_one, one_mul] using hC
@@ -443,15 +444,15 @@ theorem bridge_time_translate {L R C D : ℝ} (hLR : L < R) (hCD : C < D)
     standardWienerPathLaw standardWienerPathLaw
     standardWienerPathLaw_isBrownian standardWienerPathLaw_isBrownian
   have hf : affineBridgeRescale (a := L) (b := R) 1 e 0 0 =
-      (fun p => ⟨fun t : Icc L R => p ⟨e + t.1,
-        by constructor <;> linarith [t.2.1, t.2.2]⟩, by fun_prop⟩) := by
+      (fun p => ⟨fun t : Icc L R => p ⟨e + t.val,
+        by constructor <;> linarith [t.property.1, t.property.2]⟩, by fun_prop⟩) := by
     funext p
     ext t
     simp only [affineBridgeRescale, ContinuousMap.coe_mk, NNReal.coe_one, Real.sqrt_one,
       inv_one, one_mul, zero_mul, add_zero]
     congr 1
     apply Subtype.ext
-    change e + (1 : ℝ≥0) * t.1 = e + t.1
+    change e + (1 : ℝ≥0) * t.val = e + t.val
     rw [NNReal.coe_one, one_mul]
   rw [hf] at hm
   simpa only [NNReal.coe_one, Real.sqrt_one, inv_one, one_mul, zero_mul, add_zero, zero_add] using
@@ -470,10 +471,10 @@ private theorem interval_ceiling_crossing_mono {L R : ℝ} (h : L < R)
   let T : ℝ≥0 := ⟨R - L, sub_nonneg.mpr h.le⟩
   have hT : (0 : ℝ) < T := sub_pos.mpr h
   let j : C(Icc (0 : ℝ) (T : ℝ), Icc L R) := ⟨fun t =>
-    ⟨L + t.1, by linarith [t.2.1], by have ht : t.1 ≤ R - L := t.2.2; linarith⟩,
+    ⟨L + t.val, by linarith [t.property.1], by have ht : t.val ≤ R - L := t.property.2; linarith⟩,
     by fun_prop⟩
   let k : C(Icc L R, Icc (0 : ℝ) (T : ℝ)) := ⟨fun t =>
-    ⟨-L + t.1, by linarith [t.2.1], by change -L + t.1 ≤ R - L; linarith [t.2.2]⟩,
+    ⟨-L + t.val, by linarith [t.property.1], by change -L + t.val ≤ R - L; linarith [t.property.2]⟩,
     by fun_prop⟩
   have hjk (t : Icc L R) : j (k t) = t := by ext; simp [j, k]
   have hkj (t : Icc (0 : ℝ) (T : ℝ)) : k (j t) = t := by ext; simp [j, k]

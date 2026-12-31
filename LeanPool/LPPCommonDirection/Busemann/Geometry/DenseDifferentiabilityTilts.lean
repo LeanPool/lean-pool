@@ -43,8 +43,8 @@ theorem exists_differentiable_direction_between
       (r : ℝ) * g x + (s : ℝ) * g y ≤ g (r • x + s • y))
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (a b : ℝ) (ha : 0 ≤ a) (hb : b ≤ 1) (hab : a < b) :
-    ∃ ξ : InteriorDirection, (ξ.1.1 : ℝ) ∈ Ioo a b ∧
-      DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1) := by
+    ∃ ξ : InteriorDirection, (ξ.val.1 : ℝ) ∈ Ioo a b ∧
+      DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val) := by
   have hc := concaveOn_quadrantExtension_profile g hconc 0
   have hc' : ConcaveOn ℝ (Icc (0 : ℝ) 1)
       (fun t : ℝ => quadrantExtension g (t, 1 - t)) := by
@@ -81,7 +81,7 @@ theorem exists_differentiable_direction_between
       rw [heq] at h
       exact h
     have hambient := (differentiableAt_profile_iff_quadrantExtension g hhom t ht0 ht1).1 hshift
-    have hpoint : quadrantInclusion ξ.1 = (t, 1 - t) := by
+    have hpoint : quadrantInclusion ξ.val = (t, 1 - t) := by
       change quadrantInclusion (toQuadrant (t, 1 - t)) = (t, 1 - t)
       exact quadrantInclusion_toQuadrant (t, 1 - t) ht0.le (sub_nonneg.mpr ht1.le)
     rw [hpoint]
@@ -96,20 +96,20 @@ theorem exists_dense_differentiability_directions
       (r : ℝ) * g x + (s : ℝ) * g y ≤ g (r • x + s • y))
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z) :
     ∃ D : ℕ → InteriorDirection, DenseRange D ∧
-      ∀ n, DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion (D n).1) := by
+      ∀ n, DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion (D n).val) := by
   classical
   let e := directionCoordinateHomeomorph
   let S : Set (Set.Ioo (0 : ℝ) 1) := {t |
-    DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion (e.symm t).1)}
+    DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion (e.symm t).val)}
   let : Nonempty (Set.Ioo (0 : ℝ) 1) := ⟨⟨1 / 2, by constructor <;> norm_num⟩⟩
   have hDense : Dense S := by
     apply dense_of_exists_between
     intro a b hab
     obtain ⟨ξ, hξ, hdiff⟩ := exists_differentiable_direction_between
-      g hconc hhom a.1 b.1 a.2.1.le b.2.2.le hab
+      g hconc hhom a.val b.val a.property.1.le b.property.2.le hab
     refine ⟨e ξ, ?_, ?_, ?_⟩
     · change DifferentiableAt ℝ (quadrantExtension g)
-        (quadrantInclusion (e.symm (e ξ)).1)
+        (quadrantInclusion (e.symm (e ξ)).val)
       rw [e.symm_apply_apply]
       exact hdiff
     · exact hξ.1
@@ -134,20 +134,20 @@ theorem supporting_tilt_eq_negative_fderiv
       (r : ℝ) * g x + (s : ℝ) * g y ≤ g (r • x + s • y))
     (hhom : ∀ (c : ℝ≥0) (z : Quadrant), g (c • z) = (c : ℝ) * g z)
     (ξ : InteriorDirection)
-    (hdiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.1))
-    (h : SupportTilt g) (hh : SupportsAt g ξ h.1) :
-    h.1 = (-((fderiv ℝ (quadrantExtension g) (quadrantInclusion ξ.1)) ((1 : ℝ), 0)),
-      -((fderiv ℝ (quadrantExtension g) (quadrantInclusion ξ.1)) (0, (1 : ℝ)))) := by
-  let a : ℝ := (ξ.1.1 : ℝ)
+    (hdiff : DifferentiableAt ℝ (quadrantExtension g) (quadrantInclusion ξ.val))
+    (h : SupportTilt g) (hh : SupportsAt g ξ h.val) :
+    h.val = (-((fderiv ℝ (quadrantExtension g) (quadrantInclusion ξ.val)) ((1 : ℝ), 0)),
+      -((fderiv ℝ (quadrantExtension g) (quadrantInclusion ξ.val)) (0, (1 : ℝ)))) := by
+  let a : ℝ := (ξ.val.1 : ℝ)
   let U1 : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
   let U2 : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
-  let F := fderiv ℝ (quadrantExtension g) (quadrantInclusion ξ.1)
-  have hpoint : quadrantInclusion ξ.1 = (a, 1 - a) := by
+  let F := fderiv ℝ (quadrantExtension g) (quadrantInclusion ξ.val)
+  have hpoint : quadrantInclusion ξ.val = (a, 1 - a) := by
     apply Prod.ext
     · rfl
-    · change (ξ.1.2 : ℝ) = 1 - a
+    · change (ξ.val.2 : ℝ) = 1 - a
       dsimp only [a]
-      linarith only [ξ.2.2.2]
+      linarith only [ξ.property.2.2]
   have hF : HasFDerivAt (quadrantExtension g) F (a, 1 - a) := by
     rw [← hpoint]
     exact hdiff.hasFDerivAt
@@ -171,8 +171,8 @@ theorem supporting_tilt_eq_negative_fderiv
     ∀ k : ℝ × ℝ, SupportsAt g ξ k →
       -derivWithin U1 (Iio 0) 0 ≤ k.1 ∧ k.1 ≤ -derivWithin U1 (Ioi 0) 0 at hExt
   rw [hd1L, hd1R, hd2L, hd2R] at hExt
-  exact supporting_tilts_eq_of_first_coord_eq g ξ h.1
+  exact supporting_tilts_eq_of_first_coord_eq g ξ h.val
     (-F ((1 : ℝ), 0), -F (0, (1 : ℝ))) hhom hh hExt.1
-    (le_antisymm (hExt.2.2 h.1 hh).2 (hExt.2.2 h.1 hh).1)
+    (le_antisymm (hExt.2.2 h.val hh).2 (hExt.2.2 h.val hh).1)
 
 end LPP.Busemann

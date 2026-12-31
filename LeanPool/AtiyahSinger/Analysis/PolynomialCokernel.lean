@@ -425,7 +425,7 @@ theorem polynomialCokernel_exists_lowDegree_section
       LinearMap.proj_apply, lp.lsingle_apply]
     change (∑ j : Fin d,
       lp.single (E := fun _ : ℕ ↦ Fin n → A) 1 (j : ℕ) (E x j)) k = E x k
-    rw [lp.coeFn_sum, Finset.sum_apply]
+    rw [FunLike.coe_sum, Finset.sum_apply]
     by_cases hkd : k < d
     · rw [Finset.sum_eq_single (⟨k, hkd⟩ : Fin d)]
       · simp

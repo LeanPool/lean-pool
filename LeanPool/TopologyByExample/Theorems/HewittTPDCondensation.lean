@@ -607,7 +607,7 @@ theorem exists_open_retraction_of_isOpen {U : Set B} (hU : IsOpen U) :
   have hπ_cont : Continuous π := by
     rw [continuous_def]
     intro V hV
-    have hV' : IsOpen (Subtype.val '' V) := hU.isOpenMap_subtype_val V hV
+    have hV' : IsOpen (Subtype.val '' V) := hU.isOpenMap_subtypeVal V hV
     have hEq : π ⁻¹' V = Subtype.val ⁻¹' tailGrow attach (Subtype.val '' V) := by
       ext x
       constructor
@@ -620,7 +620,7 @@ theorem exists_open_retraction_of_isOpen {U : Set B} (hU : IsOpen U) :
         rw [heq]
         exact hu
     rw [hEq]
-    exact (isOpen_tailGrow hV').preimage continuous_subtype_val
+    exact (isOpen_tailGrow hV').preimage continuous_subtypeVal
   exact ⟨W, hW, hpre, π, hπ_cont, hπ_base⟩
 
 /-! ### Local connectedness -/
@@ -684,7 +684,7 @@ theorem not_locallyConnectedSpace_of_not (hB : ¬LocallyConnectedSpace B) :
     Topology.IsInducing.subtypeVal.isPreconnected_image.mp (hC'img.symm ▸ hCc)
   let D : Set B := Subtype.val '' (π '' C')
   have hDc : IsPreconnected D :=
-    (hC'c.image π hπ.continuousOn).image Subtype.val continuous_subtype_val.continuousOn
+    (hC'c.image π hπ.continuousOn).image Subtype.val continuous_subtypeVal.continuousOn
   have hDnhds : D ∈ 𝓝 b := by
     have hpreC : base attach ⁻¹' C ∈ 𝓝 b :=
       (continuous_base.tendsto b).eventually hCnhds
@@ -1061,8 +1061,8 @@ instance [T1Space B] [TotallyPathDisconnectedSpace B] :
         rw [hdiff, abs_mul, abs_of_nonneg (unitInterval.nonneg u)]
         nlinarith [unitInterval.le_one u, abs_nonneg ((s : ℝ) - (t : ℝ))]
       have hseg_cont : Continuous seg :=
-        (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          (continuous_subtype_val.mul continuous_const)).subtype_mk _
+        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          (continuous_subtypeVal.mul continuous_const)).subtype_mk _
       have heq := eq_of_continuous_avoiding_ends (γ.continuous.comp hseg_cont) hF
         (fun u i hi ↦ ⟨γ (seg u), mem_range_self (seg u), hi⟩)
         (fun u ↦ hball (hseg_in u))

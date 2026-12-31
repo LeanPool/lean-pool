@@ -65,7 +65,7 @@ lemma hor_coe (D : E →L[ℂ] ℂ) (v : E) (hv : D v = 1) (u : E) :
 lemma hor_self (D : E →L[ℂ] ℂ) (v : E) (hv : D v = 1) : hor D v hv v = 0 := by
   ext; simp [hor_coe, hv]
 
-lemma ker_D {D : E →L[ℂ] ℂ} (x : LinearMap.ker (D : E →ₗ[ℂ] ℂ)) : D (x : E) = 0 := x.2
+lemma ker_D {D : E →L[ℂ] ℂ} (x : LinearMap.ker (D : E →ₗ[ℂ] ℂ)) : D (x : E) = 0 := x.property
 
 /-- Leaves of one class near `h₀`: graphs over one ball of the horizontal space `ker D` of
 analytic functions with slopes
@@ -200,7 +200,7 @@ lemma Leaves.not_const (L : Leaves P W₀ h₀ D v ρ ε C ℱ) (hW : W₀ ∈ �
     have hcon : ContractingWith (2 / 3) (hmaps.restrict Φ (closedBall 0 (4 * ‖l‖))
         (closedBall 0 (4 * ‖l‖))) := by
       refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, LipschitzWith.of_dist_le_mul fun a b => ?_⟩
-      have := hlip a b (mem_closedBall_zero_iff.1 a.2) (mem_closedBall_zero_iff.1 b.2)
+      have := hlip a b (mem_closedBall_zero_iff.1 a.property) (mem_closedBall_zero_iff.1 b.property)
       simpa [Subtype.dist_eq, dist_eq_norm] using this
     obtain ⟨s, hs, hfix, -⟩ := hcon.exists_fixedPoint' (isCompact_closedBall _ _).isComplete hmaps
       (mem_closedBall_self (by positivity)) (edist_ne_top _ _)
@@ -366,7 +366,7 @@ lemma near_id {s : ℂ → ℂ} {R η : ℝ} (hR : 1 < R) (hs : DifferentiableOn
     have hcon : ContractingWith (1 / 2) (hmaps.restrict (fun t => w - s t) (closedBall 0 r)
         (closedBall 0 r)) := by
       refine ⟨by rw [← NNReal.coe_lt_coe]; norm_num, LipschitzWith.of_dist_le_mul fun a b => ?_⟩
-      have := hlip _ b.2 _ a.2
+      have := hlip _ b.property _ a.property
       rw [norm_sub_rev (b : ℂ)] at this
       simpa [Subtype.dist_eq, dist_eq_norm] using this
     obtain ⟨t, ht, hfix, -⟩ := hcon.exists_fixedPoint' (isCompact_closedBall _ _).isComplete hmaps
@@ -851,7 +851,7 @@ lemma exists_sqrt' {q : ℂ → ℂ} (hq : DifferentiableOn ℂ q (ball 0 1))
       ((((hl z hz).div_const 2).cexp.const_mul _).differentiableAt).differentiableWithinAt
   · have e1 : ((q 0 * Complex.exp (-l 0)) ^ (1 / 2 : ℂ)) ^ 2 = q 0 * Complex.exp (-l 0) :=
       by simp
-    rw [mul_pow, e1, ← hcon z hz, ← Complex.exp_nat_mul, mul_assoc, ← Complex.exp_add]
+    rw [mul_pow, e1, ← hcon z hz, ← Complex.exp_natCast_mul, mul_assoc, ← Complex.exp_add]
     have : -l z + ((2 : ℕ) : ℂ) * (l z / 2) = 0 := by push_cast; ring
     rw [this, Complex.exp_zero, mul_one]
 
@@ -1198,7 +1198,7 @@ lemma Collar.ql {g ψ φ : ℂ → ℂ} {R : ℝ} {U V : Set ℂ} (N : Collar g 
 lemma fn_line {U : Set ℂ} (h₀ u : Tan U) (l : ℂ) {z : ℂ} (hz : z ∈ closure U) :
     fn (h₀ + l • u) z = fn h₀ z + l * (fn u z - z ^ 2) := by
   rw [fn_of _ hz, fn_of _ hz, fn_of _ hz]
-  have : (h₀ + l • u).1 ⟨z, hz⟩ = h₀.1 ⟨z, hz⟩ + l * u.1 ⟨z, hz⟩ := rfl
+  have : (h₀ + l • u).val ⟨z, hz⟩ = h₀.val ⟨z, hz⟩ + l * u.val ⟨z, hz⟩ := rfl
   rw [this]; ring
 
 lemma fn_line_diff {U : Set ℂ} (h₀ u : Tan U) (r : ℝ) :

@@ -117,9 +117,9 @@ theorem inv_mul_coordinates_bound
     |e.repr (u⁻¹ * v).coord k| ≤ bchBoxCoordinateBound s (Fintype.card ι) H B * δ := by
   simpa only [coord_mul, coord_inv, neg_neg] using
     lieBCH_sub_coordinates_bound e c hstructure hc hnil (-u.coord) (-v.coord) hB hδ
-      (fun i => by simpa only [map_neg, Finsupp.neg_apply, abs_neg] using hu i)
-      (fun i => by simpa only [map_neg, Finsupp.neg_apply, abs_neg] using hv i)
-      (fun i => by simpa only [map_neg, Finsupp.neg_apply, neg_sub_neg, abs_sub_comm] using huv i) k
+      (fun i => by simpa only [map_neg, neg_apply, abs_neg] using hu i)
+      (fun i => by simpa only [map_neg, neg_apply, abs_neg] using hv i)
+      (fun i => by simpa only [map_neg, neg_apply, neg_sub_neg, abs_sub_comm] using huv i) k
 
 variable [TopologicalSpace L] [IsTopologicalAddGroup L] [ContinuousSMul ℝ L] [T2Space L]
 

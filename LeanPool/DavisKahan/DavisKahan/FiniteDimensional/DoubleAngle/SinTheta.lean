@@ -148,14 +148,14 @@ theorem sin_two_theta_reflection_le (N : UnitarilyInvariantSeminorm 𝕜 E E)
   have hV'inv : ∀ x ∈ V', T' x ∈ V' := by
     rintro x ⟨w, hw, rfl⟩
     refine Submodule.mem_map.mpr ⟨T w, hUperp_inv w hw, ?_⟩
-    simp only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv,
+    simp only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv,
       hT'def, LinearMap.comp_apply, Submodule.reflection_reflection]
   -- The form of `T'` on `V'` sits below `a`.
   have hV'form : ∀ x ∈ V', RCLike.re ⟪T' x, x⟫_𝕜 ≤ a * ‖x‖ ^ 2 := by
     rintro x ⟨w, hw, rfl⟩
-    simp only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv]
+    simp only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv]
     have happly : T' (W.reflection w) = W.reflection (T w) := by
-      simp only [hT'def, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      simp only [hT'def, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearIsometryEquiv.coe_toLinearEquiv, Submodule.reflection_reflection]
     rw [happly, (W.reflection (𝕜 := 𝕜)).inner_map_map,
       (W.reflection (𝕜 := 𝕜)).norm_map]
@@ -243,7 +243,7 @@ theorem sin_two_theta_starProjection_le (N : UnitarilyInvariantSeminorm 𝕜 E E
       map_nsmul, hc]
   have hJSJ : V.reflection.toLinearMap ∘ₗ S ∘ₗ V.reflection.toLinearMap = S := by
     ext x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearIsometryEquiv.coe_toLinearEquiv]
     rw [← hcomm, Submodule.reflection_reflection]
   -- The mirror defect of `T` is twice the perturbation:

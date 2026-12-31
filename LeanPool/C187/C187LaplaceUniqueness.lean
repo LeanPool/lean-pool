@@ -170,7 +170,7 @@ theorem laplace_unique_on_positive_time {f : ℝ → ℝ} {q : ℝ}
     apply integral_congr_ae
     refine ae_of_all _ fun t => ?_
     change Real.exp (-q * t) * f t * Real.exp (-t) ^ n = _
-    rw [← Real.exp_nat_mul, mul_right_comm, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, mul_right_comm, ← Real.exp_add]
     congr 2
     ring
   have hgzero := eqOn_zero_of_exp_moments hg hInt hmom

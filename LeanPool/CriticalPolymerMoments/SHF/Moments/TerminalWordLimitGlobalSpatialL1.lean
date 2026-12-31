@@ -25,15 +25,15 @@ namespace Critical2DKPZ.SHF.Moments
 theorem integrable_incomingKernel_mul_inverse_gap {h : ℕ}
     (α β : CollisionPair h) (hne : α ≠ β) {t : ℝ} (ht : 0 < t) :
     Integrable (fun v : FusedConfiguration α => incomingKernel α t v 0 *
-      ‖collisionEmbedding α v β.1.2 - collisionEmbedding α v β.1.1‖⁻¹) := by
+      ‖collisionEmbedding α v β.val.2 - collisionEmbedding α v β.val.1‖⁻¹) := by
   classical
   let g : FusedConfiguration α → Plane := fun v =>
-    collisionEmbedding α v β.1.2 - collisionEmbedding α v β.1.1
+    collisionEmbedding α v β.val.2 - collisionEmbedding α v β.val.1
   have hmcoord (i : Fin h) : Measurable (fun v : FusedConfiguration α => collisionEmbedding α v
       i) := by
     unfold collisionEmbedding
     split_ifs <;> fun_prop
-  have hg : Measurable g := (hmcoord β.1.2).sub (hmcoord β.1.1)
+  have hg : Measurable g := (hmcoord β.val.2).sub (hmcoord β.val.1)
   have hk : Measurable (fun v : FusedConfiguration α => incomingKernel α t v 0) := by
     unfold incomingKernel freeKernel
     apply Finset.measurable_fun_prod
@@ -55,8 +55,8 @@ theorem integrable_incomingKernel_mul_inverse_gap {h : ℕ}
     split_ifs <;> rfl
   have hr := lintegral_swappingPotential_row_le β α hne.symm ht (0 : FusedConfiguration β)
   have hgap (v : FusedConfiguration α) :
-      heatPotential (g v) = heatPotential (collisionEmbedding α v β.1.1 -
-        collisionEmbedding α v β.1.2) := by
+      heatPotential (g v) = heatPotential (collisionEmbedding α v β.val.1 -
+        collisionEmbedding α v β.val.2) := by
     rw [← heatPotential_neg]
     congr 1
     dsimp [g]
@@ -66,7 +66,7 @@ theorem integrable_incomingKernel_mul_inverse_gap {h : ℕ}
     calc
       _ ≤ ENNReal.ofReal C * (∫⁻ v : FusedConfiguration α,
           ENNReal.ofReal (swappingKernel β α t (0 : FusedConfiguration β) v) *
-            heatPotential (collisionEmbedding α v β.1.1 - collisionEmbedding α v β.1.2)) := by
+            heatPotential (collisionEmbedding α v β.val.1 - collisionEmbedding α v β.val.2)) := by
         rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         apply lintegral_mono
         intro v
@@ -76,8 +76,8 @@ theorem integrable_incomingKernel_mul_inverse_gap {h : ℕ}
         rw [hgap] at hb
         simpa only [mul_assoc, mul_comm, mul_left_comm] using hb
       _ ≤ ENNReal.ofReal C * (heatPotentialRowBound t * ENNReal.ofReal
-          (heatKernel (2 * t) (collisionEmbedding β (0 : FusedConfiguration β) α.1.2 -
-            collisionEmbedding β (0 : FusedConfiguration β) α.1.1))) := mul_le_mul_right hr _
+          (heatKernel (2 * t) (collisionEmbedding β (0 : FusedConfiguration β) α.val.2 -
+            collisionEmbedding β (0 : FusedConfiguration β) α.val.1))) := mul_le_mul_right hr _
       _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top
         (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr (heatPotentialRowBound_ne_top t))
           ENNReal.ofReal_lt_top)
@@ -90,7 +90,7 @@ theorem integrable_incomingKernel_pair_mul_one_add_inverse_gap {h : ℕ}
     (α β : CollisionPair h) (hne : α ≠ β) {t : ℝ} (ht : 0 < t) :
     Integrable (fun p : FusedConfiguration α × FusedConfiguration α =>
       incomingKernel α t p.1 0 * incomingKernel α t p.2 0 *
-        (1 + ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖⁻¹)) := by
+        (1 + ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖⁻¹)) := by
   have hi := integrable_incomingKernel_fused α ht (0 : Configuration h)
   have hw := integrable_incomingKernel_mul_inverse_gap α β hne ht
   have hsum := hi.add hw

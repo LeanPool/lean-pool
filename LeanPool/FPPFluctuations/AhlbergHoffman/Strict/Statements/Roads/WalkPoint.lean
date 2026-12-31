@@ -38,7 +38,7 @@ namespace AhlbergHoffman.Strict
 /-- Microscopic position at an occurrence coordinate, affine along each oriented edge. -/
 noncomputable def walkPoint (p : ParametrizedWalk) (u : ℝ) : Plane :=
   let i := ⌊u⌋
-  (1 - (u - i)) • toPlane (p.1.1 i) + (u - i) • toPlane (p.1.1 (i + 1))
+  (1 - (u - i)) • toPlane (p.val.1 i) + (u - i) • toPlane (p.val.1 (i + 1))
 
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

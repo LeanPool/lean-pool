@@ -38,7 +38,7 @@ theorem arcConnectedSpace_insert_wings (x ε : ℝ) :
     let γ : Path c p :=
       { toFun := fun t ↦ ⟨f t, hm t⟩
         continuous_toFun := ((continuous_arc p.val.snd_nonneg
-          (Or.inr hd)).comp continuous_subtype_val).subtype_mk _
+          (Or.inr hd)).comp continuous_subtypeVal).subtype_mk _
         source' := Subtype.ext (arc_zero _ _ _)
         target' := Subtype.ext (arc_one _ _) }
     refine ⟨γ, fun s t h ↦ Subtype.ext ?_⟩

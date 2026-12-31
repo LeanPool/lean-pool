@@ -203,7 +203,7 @@ theorem exp_le_gowers_three_of_mean_derivative_fourier {G : Type*}
     (hcorr : Real.exp (-p) ≤ 𝔼 k, ‖finiteFourierCoeff (multiplicativeDerivative f k) (χ k)‖) :
     Real.exp (-p) ≤ gowersNorm 3 f := by
   have hexp : Real.exp (-p) ^ 8 ≤ Real.exp (-p) ^ 4 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     push_cast
     linarith
@@ -383,11 +383,11 @@ theorem exists_quadratic_frequency_small_difference {p : ℝ} (hp : 0 ≤ p)
   have hfour : (2 : ℝ) ^ 4 ≤ Real.exp 4 := by
     calc
       _ ≤ Real.exp 1 ^ 4 := pow_le_pow_left₀ (by norm_num) htwo 4
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have hfourteen : (2 : ℝ) ^ 14 ≤ Real.exp 14 := by
     calc
       _ ≤ Real.exp 1 ^ 14 := pow_le_pow_left₀ (by norm_num) htwo 14
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have hnegfour : Real.exp (-4) ≤ ((2 : ℝ) ^ 4)⁻¹ := by
     simpa only [Real.exp_neg, one_div] using
       one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 2 ^ 4) hfour
@@ -415,7 +415,7 @@ theorem exists_quadratic_frequency_small_difference {p : ℝ} (hp : 0 ≤ p)
     calc
       (2 : ℝ) ^ 14 * Real.exp q ^ 6 ≤ Real.exp 14 * Real.exp q ^ 6 := by gcongr
       _ = Real.exp (6 * q + 14) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         congr 1
         ring
       _ ≤ Real.exp P := Real.exp_le_exp.mpr (by dsimp [q, P]; linarith)

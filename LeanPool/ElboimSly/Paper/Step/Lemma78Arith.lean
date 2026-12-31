@@ -77,7 +77,7 @@ theorem step78_arith {A c c' cBm : ℝ} {n : ℕ} (hA0 : 0 ≤ A) (hc : 0 < c) (
   have h8 : (8 : ℝ) ≤ Real.exp (m / 2 * x) := by
     have h1 : (2 : ℝ) ≤ Real.exp 1 := by simpa only [one_add_one_eq_two] using Real.add_one_le_exp 1
     have h83 : (8 : ℝ) ≤ Real.exp 3 := by
-      rw [show (3 : ℝ) = (3 : ℕ) * 1 by norm_num, Real.exp_nat_mul]
+      rw [show (3 : ℝ) = (3 : ℕ) * 1 by norm_num, Real.exp_natCast_mul]
       calc
         (8 : ℝ) = 2 ^ 3 := by norm_num
         _ ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) h1 3

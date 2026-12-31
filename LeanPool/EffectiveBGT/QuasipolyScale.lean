@@ -76,7 +76,7 @@ theorem clean_scales (big : 16 ≤ R) (dp : 2 ≤ D) (up : 4 ≤ u) (price : 8 *
       exact le_trans (by linarith : (n : ℝ) ≤ 2 * exp (L / 4))
         (mul_le_mul_of_nonneg_right (by linarith [add_one_le_exp 1]) (exp_pos _).le)
     have b : (5 : ℝ) ^ q ≤ exp ((q : ℝ) * 2) := by
-      rw [exp_nat_mul]
+      rw [exp_natCast_mul]
       exact pow_le_pow_left₀ (by norm_num)
         ((log_le_iff_le_exp (by norm_num)).mp (Balls.log_five.trans (by norm_num))) _
     have c := mul_le_mul b a (Nat.cast_nonneg _) (exp_pos _).le

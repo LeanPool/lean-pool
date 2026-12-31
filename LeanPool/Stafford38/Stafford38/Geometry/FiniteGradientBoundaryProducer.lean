@@ -65,16 +65,16 @@ theorem coordinateCovector_mem_affineConormalSpace_of_finite_gradient
     (equations : Fin r → I)
     (coefficients : Fin r → K)
     (hgradient : ∀ i,
-      xi i = ∑ j, coefficients j * differentialAt y (equations j).1 i) :
+      xi i = ∑ j, coefficients j * differentialAt y (equations j).val i) :
     coordinateCovector xi ∈ affineConormalSpace y I := by
   classical
   rw [affineConormalSpace_eq_equationCovectorSpan]
-  let g := baseLinearCombination coefficients (fun j ↦ (equations j).1)
+  let g := baseLinearCombination coefficients (fun j ↦ (equations j).val)
   have hg : g ∈ I := by
     dsimp only [g, baseLinearCombination]
     apply Ideal.sum_mem
     intro j hj
-    exact I.mul_mem_left (MvPolynomial.C (coefficients j)) (equations j).2
+    exact I.mul_mem_left (MvPolynomial.C (coefficients j)) (equations j).property
   let gI : I := ⟨g, hg⟩
   have hxi : xi = fun i ↦ differentialAt y g i := by
     funext i
@@ -126,7 +126,7 @@ structure FiniteGradientBoundaryData
     laurentColumn ell i.succ =
       ∑ j, coefficients j *
         differentialAt (dehomogenizedPoint (laurentColumn q))
-          (equations j).1 i
+          (equations j).val i
   residue_axis :
     residueColumn (fun i : Fin m ↦ ell i.succ) =
       (fun i : Fin m ↦ if i = ⟨0, hm⟩ then 1 else 0)

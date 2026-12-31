@@ -55,7 +55,7 @@ open scoped ContDiff Topology
 namespace GinibrePoincare
 noncomputable section
 
-/-- The integral, against `f a`, of the weighted `∂̄`-graphs of the pure tensors of the
+/-- The integral, against `f a`, of the weighted `∂bar`-graphs of the pure tensors of the
 normalised bump `φ` translated to the points `a i`. -/
 def planarPiCompactGraphAverage {d : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
     (φ : ContDiffBump (0 : ℂ)) (f : Configuration (d + 1) → ℂ) : PlanarPiDbarGraphSpace (d+1) :=
@@ -87,8 +87,8 @@ theorem planarPiCompactGraphAverage_dbar {d : ℕ} (n : ℕ) (V : ℂ → ℝ) (
   rw [piSeparated_dbar_convolution_transfer f hf hc (fun _ => planarPiNormalizedBumpTest φ) i x]
   simp only [planarPiNormalizedBumpTest, piPlanarBump, Complex.ofReal_prod, Pi.sub_apply]
 
-/-- The weighted `∂̄`-graph of a compactly supported `C¹` function `f`: the `L²` classes of
-`f * w` and of `∂̄_i f * w` for every coordinate `i`, where `w = piPotentialHalfWeight`. -/
+/-- The weighted `∂bar`-graph of a compactly supported `C¹` function `f`: the `L²` classes of
+`f * w` and of `∂bar_i f * w` for every coordinate `i`, where `w = piPotentialHalfWeight`. -/
 def piCompactWeightedDbarGraph {d : ℕ} (n : ℕ) (V : ℂ → ℝ) (hV : Continuous V)
     (f : Configuration (d + 1) → ℂ) (hf : ContDiff ℝ 1 f) (hc : HasCompactSupport f) :
     PlanarPiDbarGraphSpace (d+1) :=

@@ -138,11 +138,11 @@ variable {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
 
 /-- Classical scalar fields on the components of a stage. -/
 abbrev WeakField (G : GenStage D ScalarH Dm b j₀) : Type :=
-  ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.1.root
+  ℝ → Vec 2 → ∀ v : CompIn G.comps, ScalarH v.val.root
 
 /-- The lift `T_k` of slot `k` at level `i` (the summand of `weakGluedLift`). -/
 def weakSlotLift (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (k : ℤ)
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (k : ℤ)
     (a : WeakField G) : WeakField G :=
   fun t x => pulsePhysicalLift (D.cellScaleSq i) (D.eps (i - 1)) (D.eps i)
     (D.eps i / D.eps (i - 1)) N depth (CcR k) (fun s' y => D.flowOf (i - 1) s' y (D.slotAnchor i k))
@@ -154,7 +154,7 @@ the
 lift data of the full fiber at the native chain (as in `IsWeakReadoutLifts`); zero off the odd
 slots. With the coarse transport it is the spatial part of `L_{i−1} − 𝔐_k`. -/
 def weakSlotLiftMean (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (k : ℤ)
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (k : ℤ)
     (a : WeakField G) : WeakField G :=
   fun t x => if hk : Odd k then
     ∑ r ∈ Finset.range (depth + 1), pulseMeanField (D.cellScaleSq i) (D.eps (i - 1))
@@ -168,14 +168,14 @@ def weakSlotLiftMean (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
 /-- **The retained means `𝔐_k` of slot `k`**: `𝔐_k a = −∑_{r ≤ depth} pulseMeanField − ν₀Δa`, with
 `ν₀` the coarse diffusivity (signs and the molecular term as in the module docstring). -/
 def weakSlotMean (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (ν₀ : ℝ) (k : ℤ)
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (ν₀ : ℝ) (k : ℤ)
     (a : WeakField G) : WeakField G :=
   fun t x v => -weakSlotLiftMean i N depth G CcR k a t x v -
     ν₀ * divE (fun y => gradE (fun y' => a t y' v) y) x
 
 /-- The glued means `𝔐 = ∑_k ϖ_k 𝔐_k` over the slots of `Λ_i`. -/
 def weakGluedMean (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (ν₀ : ℝ)
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (ν₀ : ℝ)
     (a : WeakField G) : WeakField G :=
   fun t x => ∑ k ∈ ocObsPulses D.α D.q D.Λ i t t,
     ocCutoff D.α D.q D.Λ i k t • weakSlotMean i N depth G CcR ν₀ k a t x
@@ -189,7 +189,7 @@ def weakHeatSpatial {G : GenStage D ScalarH Dm b j₀} (bv : ℝ → Vec 2 → V
 /-- The width-zero coupling `𝒮_G a = div ∑_{u,γ,d} a^phys_{γ,d} ∇^{d−1}a_u` of a stage. -/
 def weakCouplingField (G : GenStage D ScalarH Dm b j₀) (a : WeakField G) : WeakField G :=
   fun t x v => divE (fun y j => (∑ u : CompIn G.comps, ∑ γ : G.fam.Γ v u, ∑ d : Finset.Icc 2 Dm,
-    G.physCoeff v u γ d.1 t y (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    G.physCoeff v u γ d.val t y (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y' => a t y' u) y)) j) x
 
 /-- **The slot residual** `Res_k a`: the defect of the slot identity
@@ -198,7 +198,7 @@ field `a(t)`. `(bi, νi)` is the drift and
 diffusivity of the incoming system, `(b₀, ν₀)` those of the coarse system. The spatial part of
 `L_{i−1} − 𝔐_k` is `b₀·∇a + weakSlotLiftMean a`: the two `ν₀Δa` cancel. -/
 def weakSlotResidual (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (bi b₀ : ℝ → Vec 2 → Vec 2) (νi ν₀ : ℝ) (k : ℤ) (a : WeakField G) : WeakField G :=
   fun t x v =>
     deriv (fun s => weakSlotLift i N depth G CcR k (fun _ => a t) s x v) t +
@@ -214,7 +214,7 @@ the components of `G'` (level `i − 1`) to those of `G` (level `i`). -/
 def weakFrontierField (i Rw : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀)
     (g : CompIn G'.comps → Vec 2 → ℝ) : CompIn G.comps → Vec 2 → ℝ :=
   fun v x => ∑ v' : CompIn G'.comps,
-    if compParent i v'.1 = v.1 ∧ (compWord i v'.1).length = Rw then
+    if compParent i v'.val = v.val ∧ (compWord i v'.val).length = Rw then
       (D.eps (i - 1) ^ η₀) ^ Rw * g v' x else 0
 
 open scoped Classical in
@@ -224,18 +224,19 @@ open scoped Classical in
 def weakLetterFlux (i N : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀) (a : WeakField G)
     (t : ℝ) (x : Vec 2) (v : CompIn G.comps) : Fin 2 → ℝ :=
   fun j => ∑ n ∈ Finset.Icc 2 (N + 1),
-    if h : v.1 ∈ G'.comps ∧ succComp i v.1 [WordLetter.eddy n] ∈ G'.comps then
-      ∑ γ : G'.fam.Γ ⟨succComp i v.1 [WordLetter.eddy n], h.2⟩ ⟨v.1, h.1⟩, ∑ d : Finset.Icc 2 Dm,
+    if h : v.val ∈ G'.comps ∧ succComp i v.val [WordLetter.eddy n] ∈ G'.comps then
+      ∑ γ : G'.fam.Γ ⟨succComp i v.val [WordLetter.eddy n], h.2⟩ ⟨v.val, h.1⟩,
+        ∑ d : Finset.Icc 2 Dm,
         D.eps (i - 1) ^ η₀ *
-          G'.physCoeff ⟨succComp i v.1 [WordLetter.eddy n], h.2⟩ ⟨v.1, h.1⟩ γ d.1 t x
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          G'.physCoeff ⟨succComp i v.val [WordLetter.eddy n], h.2⟩ ⟨v.val, h.1⟩ γ d.val t x
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word (fun y => a t y v) x) j
     else 0
 
 /-- **The response frontier** `Λ_i𝔇𝓡_{i,R_w}Ū`: the glued lift of `div` of the letter flux of the
 length-`R_w` readout `H`. -/
 def weakResidualFrontier (i N depth Rw : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (aU : ℝ → CompIn G'.comps → Vec 2 → ℝ) : WeakField G :=
   fun t x v => ∑ k ∈ ocObsPulses D.α D.q D.Λ i t t, ocCutoff D.α D.q D.Λ i k t *
     weakSlotLift i N depth G CcR k
@@ -244,21 +245,21 @@ def weakResidualFrontier (i N depth Rw : ℕ) (η₀ : ℝ) (G G' : GenStage D S
 
 /-- **The slot residuals** `−∑_k ϖ_k Res_k g`. -/
 def weakResidualSlot (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (bi b₀ : ℝ → Vec 2 → Vec 2) (νi ν₀ : ℝ) (g : WeakField G) : WeakField G :=
   fun t x v => -∑ k ∈ ocObsPulses D.α D.q D.Λ i t t,
     ocCutoff D.α D.q D.Λ i k t * weakSlotResidual i N depth G CcR bi b₀ νi ν₀ k g t x v
 
 /-- **The first gluing term** `−∑_k ϖ'_k(T_k − I)g`. -/
 def weakResidualGlueTime (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (g : WeakField G) : WeakField G :=
   fun t x v => -∑ k ∈ ocObsPulses D.α D.q D.Λ i t t,
     deriv (ocCutoff D.α D.q D.Λ i k) t * (weakSlotLift i N depth G CcR k g t x v - g t x v)
 
 /-- **The second gluing term** `−∑_k ϖ_k(T_k − I)(𝔐 − 𝔐_k)g`. -/
 def weakResidualGlueMean (i N depth : ℕ) (G : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root)) (ν₀ : ℝ)
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root)) (ν₀ : ℝ)
     (g : WeakField G) : WeakField G :=
   fun t x v => -∑ k ∈ ocObsPulses D.α D.q D.Λ i t t, ocCutoff D.α D.q D.Λ i k t *
     (weakSlotLift i N depth G CcR k
@@ -274,7 +275,7 @@ def weakResidualReadout (i : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b 
 /-- The pieces, indexed by `Fin 4`: `0` the frontier, `1` the slot residuals, `2` the first and `3`
 the second gluing term. -/
 def weakResidualPiece (i N depth Rw : ℕ) (η₀ : ℝ) (G G' : GenStage D ScalarH Dm b j₀)
-    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.1.root))
+    (CcR : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => ScalarH v.val.root))
     (bi b₀ : ℝ → Vec 2 → Vec 2) (νi ν₀ : ℝ) (aU : ℝ → CompIn G'.comps → Vec 2 → ℝ) :
     Fin 4 → WeakField G
   | 0 => weakResidualFrontier i N depth Rw η₀ G G' CcR aU
@@ -524,12 +525,12 @@ def WeakCoarseReadoutEnergyStatement (plan : WeakPassagePlan)
         ContinuousOn (fun p : ℝ × Vec 2 => orderedDerivative w (h.aU p.1 v') p.2)
           (Set.Icc (r.tq i) (r.a + A.T₀) ×ˢ Set.univ)) ∧
       classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (Set.Icc (r.tq i) (r.a + A.T₀)) (kOf R)
           (weakResidualReadout i A.η₀ (c.stage i) (c.stage (i - 1)) h.aU) ≤
         ENNReal.ofReal (C * h.Φ) ∧
       classicalStrongEnergy (plan.radius R * c.D.eps (i - 1)) (c.D.κ c.M)
-          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+          (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val)
           (Set.Icc (r.tq i) (r.a + A.T₀)) (kOf R)
           (fun t x v => weakFrontierField i A.Rw A.η₀ (c.stage i) (c.stage (i - 1)) (h.aU t) v x) ≤
         ENNReal.ofReal (C * c.D.eps c.M ^ (2 * weakAStar B.α B.q * A.Rw) * h.Φ)
@@ -550,7 +551,7 @@ def WeakSlotLiftStatement (plan : WeakPassagePlan) : Prop :=
         ∀ i, c.M < i → i ≤ c.M + A.Jw →
           Finite.WeakLift.WeakPositiveGeometry P i (c.stage i) ∧
           Nonempty (∀ slot : OddSlot, Finite.WeakLift.WeakPositiveSlot P i (c.stage i)
-            (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) slot)
+            (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) slot)
 
 end AVRegularity.Providers.WeakGen.Residual
 end
@@ -630,8 +631,8 @@ def WeakSlotNativeQuietStatement (plan : WeakPassagePlan) : Prop :=
   ∀ {B : WeakCoefficientBase} {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     (c : WeakPassageInstance plan R) (i : ℕ), c.M < i → i ≤ c.M + A.Jw →
   ∀ (slot : OddSlot) (S : Set ℝ),
-    S ⊆ Set.Icc (Finite.WeakLift.weakSlotLeft c.D i slot.1)
-      (Finite.WeakLift.weakSlotRight c.D i slot.1) →
+    S ⊆ Set.Icc (Finite.WeakLift.weakSlotLeft c.D i slot.val)
+      (Finite.WeakLift.weakSlotRight c.D i slot.val) →
     (∀ t ∈ S, c.D.cellScaleSq i * t ∈ ocTrimmedQuietTimes c.D.α c.D.q c.D.Λ c.D.ζ i) →
     IsQuietOn (Finite.WeakLift.weakPositiveNativeData i (c.stage i) slot).edge
       (fun τ z => Real.sqrt (Finite.WeakLift.weakPositiveNativeData i (c.stage i) slot).η •
@@ -944,20 +945,20 @@ variable {plan : WeakPassagePlan} {B : WeakCoefficientBase} {A : WeakCoefficient
 /-- **The forcing cost of a passage from the mass bounds of the forcing.** -/
 theorem weakComparisonForcingCost_le_of_mass (r : WeakPassageRun c) (i : ℕ)
     (hκ : 0 < c.D.κ c.M)
-    (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    (hπ : ∀ v : CompIn (c.stage i).comps, 0 < weakMass c.D A.Nw A.Jw A.η₀ v.val)
     (F : ∀ v : CompIn (c.stage i).comps, ℝ →
-      TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root))
+      TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root))
     {X₁ X₂ : ℝ}
-    (hF : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+    (hF : FluxMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => plan.forcingOrder R) (c.D.κ c.M) (plan.radius R * c.D.eps i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (Set.Icc (r.tq i) (r.a + A.T₀)) F X₁)
-    (hg : ScalarMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (Set.Icc (r.tq i) (r.a + A.T₀)) F X₁)
+    (hg : ScalarMassLe (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
       (K := fun _ => plan.forcingOrder R) (plan.radius R * c.D.eps i)
-      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (Set.Icc (r.tq i) (r.a + A.T₀)) g X₂) :
+      (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (Set.Icc (r.tq i) (r.a + A.T₀)) g X₂) :
     weakComparisonForcingCost r i F g ≤ ENNReal.ofReal (X₁ + X₂) :=
   mixedCost_le_of_mass (c.D.κ c.M) (plan.radius R * c.D.eps i) hκ
-    (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.1) hπ (r.tq i)
+    (fun v : CompIn (c.stage i).comps => weakMass c.D A.Nw A.Jw A.η₀ v.val) hπ (r.tq i)
     (r.a + A.T₀) F g hF hg
 
 end AVRegularity.Providers.WeakGen.Residual

@@ -728,8 +728,8 @@ theorem keys1884_valid (k : PatternKey) (hk : k ∈ keys1884) : ∃ K, serialize
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 1885. -/
-def keys1885 : List PatternKey := [
+/-- Consecutive entries of keys1885, part 0. -/
+def keys1885Chunk0 : List PatternKey := [
   ⟨6, 1885, 0, 0, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1885, 0, 0, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 1885, 0, 0, #[0, 0, 0, 0, 1, 0]⟩,
@@ -920,7 +920,11 @@ def keys1885 : List PatternKey := [
   ⟨6, 1885, 6, 6, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 1885, 6, 6, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1885, 6, 8, #[0, 0, 0, 0, 0, 0]⟩,
-  ⟨6, 1885, 6, 8, #[0, 0, 0, 0, 0, 1]⟩,
+  ⟨6, 1885, 6, 8, #[0, 0, 0, 0, 0, 1]⟩
+]
+
+/-- Consecutive entries of keys1885, part 1. -/
+def keys1885Chunk1 : List PatternKey := [
   ⟨6, 1885, 6, 8, #[0, 0, 0, 0, 1, 0]⟩,
   ⟨6, 1885, 6, 8, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 1885, 6, 8, #[0, 0, 1, 0, 0, 0]⟩,
@@ -983,6 +987,10 @@ def keys1885 : List PatternKey := [
   ⟨6, 1885, 10, 10, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 1885, 10, 10, #[1, 0, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 1885. -/
+def keys1885 : List PatternKey :=
+  keys1885Chunk0 ++ keys1885Chunk1
 
 theorem keys1885_eq : compactKeysOfMask (1885 : ActiveMask 4)
     (compactStabilizer (1885 : ActiveMask 4)) = keys1885 := by

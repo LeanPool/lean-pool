@@ -93,28 +93,28 @@ private theorem continuous_pi_restrict
     Continuous (fun w : Ioc (0 : ℝ) 1 × S =>
       (Z ω).regPi w.2 (Pi.single i 1) w.1 w.2) := by
   exact (hZ.2.2.1 ω i).comp_continuous
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd))
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd))
     (fun w => ⟨w.1.property, w.2.property⟩)
 
 private theorem continuous_gamma_restrict
     (hZ : RegularityStructures.IsContinuousRandomModelOn Z S) (ω : Ω) (i j : ι) :
     Continuous (fun w : S × S => (Z ω).gammaMap w.2 w.1 (Pi.single i 1) j) := by
   exact (hZ.2.2.2 ω i j).comp_continuous
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      (continuous_subtype_val.comp continuous_snd))
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      (continuous_subtypeVal.comp continuous_snd))
     (fun w => ⟨w.1.property, w.2.property⟩)
 
 private theorem continuous_pi_weight (a : ℝ) :
     Continuous (fun w : Ioc (0 : ℝ) 1 × S => (w.1 : ℝ) ^ a) :=
-  (continuous_subtype_val.comp continuous_fst).rpow_const
+  (continuous_subtypeVal.comp continuous_fst).rpow_const
     (fun w => Or.inl (ne_of_gt w.1.property.1))
 
 private theorem continuous_gamma_weight {a : ℝ} (ha : 0 ≤ a) :
     Continuous (fun w : S × S => parabolicSemigroup.scaleDist w.2 w.1 ^ a) := by
   exact (continuous_parabolicNorm.comp
-    ((continuous_subtype_val.comp continuous_snd).sub
-      (continuous_subtype_val.comp continuous_fst))).rpow_const (fun _ => Or.inr ha)
+    ((continuous_subtypeVal.comp continuous_snd).sub
+      (continuous_subtypeVal.comp continuous_fst))).rpow_const (fun _ => Or.inr ha)
 
 /-- The actual Pi norm of a random model with continuous realisations is measurable. -/
 theorem IsContinuousRandomModelOn.measurable_piNormOn

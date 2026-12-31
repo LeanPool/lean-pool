@@ -272,7 +272,7 @@ lemma ChangeOfVariables.exists_const_haar (μ ν : Measure E)
     ∃ c : ℝ, 0 < c ∧ ChangeOfVariables μ ν id univ (fun _ => c) := by
   let c := Measure.addHaarScalarFactor ν μ
   refine ⟨c, NNReal.coe_pos.mpr (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _),
-    .univ, .subtype_coe .univ, measurable_const, fun _ _ => c.coe_nonneg, fun t _ _ => ?_⟩
+    .univ, .subtypeVal .univ, measurable_const, fun _ _ => c.coe_nonneg, fun t _ _ => ?_⟩
   rw [image_id, setLIntegral_const, ENNReal.ofReal_coe_nnreal]
   rw [Measure.isAddLeftInvariant_eq_smul ν μ, smul_apply]
   rfl

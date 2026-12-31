@@ -397,48 +397,36 @@ theorem pressureSplit_momentum_poisson
     (hpmeas : AEStronglyMeasurable p (volume.restrict pressureSplitDomain))
     (hL2 : essSup (fun t : ℝ => ∫⁻ x in pressureSplitBall,
       ‖u (x, t)‖ₑ ^ (2 : ℝ)) (volume.restrict pressureSplitTime) < ⊤)
-    (henergy : (∫⁻ z in pressureSplitDomain,
-      ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict pressureSplitDomain))
+    (henergy : (∫⁻ z in pressureSplitDomain, ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict pressureSplitDomain))
     (hL3 : essSup (fun t : ℝ => ∫⁻ x in pressureSplitBall,
       ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict pressureSplitTime) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict pressureSplitTime), ∀ i : Fin 3,
-      HasWeakGradientOn pressureSplitBall (fun x => u (x, t) i)
-        (fun x => Du (x, t) i))
+      HasWeakGradientOn pressureSplitBall (fun x => u (x, t) i) (fun x => Du (x, t) i))
     (hdiv : ∀ χ : Vec3 × ℝ → ℝ,
       χ ∈ spaceTimeTestFunction (V := ℝ) pressureSplitBall pressureSplitTime →
-      ∫ z in pressureSplitDomain,
-        ∑ i : Fin 3, u z i * spatialPartial χ i z = 0)
+      ∫ z in pressureSplitDomain, ∑ i : Fin 3, u z i * spatialPartial χ i z = 0)
     (hMomentum : ∀ φ : ParabolicPoint → Vec3,
       φ ∈ spaceTimeTestFunction (V := Vec3) pressureSplitBall pressureSplitTime →
-      ∫ z in pressureSplitDomain,
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
-              u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+      ∫ z in pressureSplitDomain, (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
+          - ∑ i : Fin 3, ∑ j : Fin 3, u z i * u z j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
     {ψ : Vec3 → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (hψB : tsupport ψ ⊆ pressureSplitBall)
     {θ : ℝ → ℝ} (hθ : ContDiff ℝ (⊤ : ℕ∞) θ)
     (hθc : HasCompactSupport θ) (hθI : tsupport θ ⊆ pressureSplitTime) :
-    ∫ z in pressureSplitProductDomain,
-      p (parabolicHomeomorph.symm z) *
+    ∫ z in pressureSplitProductDomain, p (parabolicHomeomorph.symm z) *
           (θ z.2 * CKN.spatialLaplacian ψ z.1) =
-      -∑ i : Fin 3, ∑ j : Fin 3,
-        ∫ z in pressureSplitProductDomain,
-          pressureSplitTensor u i j z *
+      -∑ i : Fin 3, ∑ j : Fin 3, ∫ z in pressureSplitProductDomain, pressureSplitTensor u i j z *
             (θ z.2 * CKN.mixedSecond ψ j i z.1) := by
   let hdata := pressureSplit_localData hu hDu hpmeas hL2 henergy hp hgrad
   let φP := CKN.pressureTestProduct ψ θ
-  let φ : ParabolicPoint → Vec3 :=
-    fun z => CKN.pressureTestParabolic ψ θ z
+  let φ : ParabolicPoint → Vec3 := fun z => CKN.pressureTestParabolic ψ θ z
   have hφP := pressureSplit_pressureTest_mem hψ hψc hψB hθ hθc hθI
-  have hφeq :
-      (fun z : Vec3 × ℝ => φ (parabolicHomeomorph.symm z)) = φP := by
+  have hφeq : (fun z : Vec3 × ℝ => φ (parabolicHomeomorph.symm z)) = φP := by
     funext z
     rfl
   have hφ : φ ∈ spaceTimeTestFunction (V := Vec3)
@@ -448,10 +436,8 @@ theorem pressureSplit_momentum_poisson
     exact hφP
   let K : Set ParabolicPoint := tsupport (show ParabolicPoint → Vec3 from φ)
   have hKcompact : IsCompact K := isCompact_tsupport_parabolic hφ.2.1
-  have hKsubset : K ⊆ pressureSplitDomain :=
-    CKN.tsupport_parabolic_subset_spaceTimeSet hφ
-  have hφval : (show ParabolicPoint → Vec3 from φ) =
-      (show ParabolicPoint → Vec3 from φP) := by
+  have hKsubset : K ⊆ pressureSplitDomain := CKN.tsupport_parabolic_subset_spaceTimeSet hφ
+  have hφval : (show ParabolicPoint → Vec3 from φ) = (show ParabolicPoint → Vec3 from φP) := by
     funext y
     cases y with
     | mk x t =>
@@ -461,20 +447,17 @@ theorem pressureSplit_momentum_poisson
     change tsupport (show ParabolicPoint → Vec3 from φ) = tsupport φP
     rw [hφval]
     exact CKN.tsupport_parabolic_eq (show Vec3 × ℝ → Vec3 from φP)
-  have hcomponent_prod_eq (i : Fin 3) :
-      (fun y : Vec3 × ℝ => φ y i) = fun y => φP y i := by
+  have hcomponent_prod_eq (i : Fin 3) : (fun y : Vec3 × ℝ => φ y i) = fun y => φP y i := by
     funext y
     have h := congrFun hφeq y
     simpa only [parabolicHomeomorph_symm_apply] using congrArg (fun w : Vec3 => w i) h
   have hpartial (i j : Fin 3) (z : ParabolicPoint) :
       spatialPartial (fun y : ParabolicPoint => φ y i) j z =
         θ z.2 * CKN.mixedSecond ψ j i z.1 := by
-    change spatialPartial
-      (fun y : ParabolicPoint => CKN.pressureTestParabolic ψ θ y i) j z = _
+    change spatialPartial (fun y : ParabolicPoint => CKN.pressureTestParabolic ψ θ y i) j z = _
     exact CKN.pressureTest_spatialPartial hψ i j z
   have hpartialProd (i j : Fin 3) (z : Vec3 × ℝ) :
-      spatialPartial (fun y : ParabolicPoint => φ y i) j
-          (parabolicHomeomorph.symm z) =
+      spatialPartial (fun y : ParabolicPoint => φ y i) j (parabolicHomeomorph.symm z) =
         θ z.2 * CKN.mixedSecond ψ j i z.1 := by
     simpa only [parabolicHomeomorph_symm_apply] using
       hpartial i j (parabolicHomeomorph.symm z)

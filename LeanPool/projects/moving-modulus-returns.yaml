@@ -1,0 +1,57 @@
+slug: moving-modulus-returns
+title: Uniform bounds for visits to rational grids in OEIS A096535
+summary: >-
+  Start with two ones and reduce each subsequent Fibonacci sum modulo
+  its index. For a positive integer q and a nonnegative integer K, count
+  i in [s,s+X) once when |q a(i) - i j| is at most q K for some integer
+  j from zero to q. We give an explicit bound of order X/log X for
+  fixed q and K, uniformly in the starting index s. Each fixed value
+  occurs with upper Banach density zero. These estimates on individual
+  visits leave the infinite recurrence conjecture open.
+branch: number-theory
+entry_module: LeanPool.MovingModulusReturns
+authors:
+- Ran Baixin
+source:
+  title: Sparse returns in a Fibonacci recurrence with a moving modulus
+  url: https://github.com/Ranbaixin/moving-modulus-returns/tree/d60152908b88837e82b563f84294a457276b274b
+  github_repo: Ranbaixin/moving-modulus-returns
+  commit: d60152908b88837e82b563f84294a457276b274b
+  provenance_url: https://github.com/Ranbaixin/moving-modulus-returns/blob/d60152908b88837e82b563f84294a457276b274b/AUTHORS.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- ReturnWindow.gridSparsity
+- ReturnWindow.valueSparsity
+- ReturnWindow.translatedBound
+- ReturnWindow.logBound
+- ReturnWindow.windowBound
+main_results:
+- declaration: ReturnWindow.gridSparsity
+  informal: "For any positive denominator q and any nonnegative integer tolerance K, the individual grid hits have upper Banach density zero, uniformly over nonnegative starting indices."
+  source_ref: https://github.com/Ranbaixin/moving-modulus-returns/blob/d60152908b88837e82b563f84294a457276b274b/Solution.lean#L9-L12
+- declaration: ReturnWindow.valueSparsity
+  informal: "For every nonnegative integer k, the indices at which a(i) = k have upper Banach density zero."
+  source_ref: https://github.com/Ranbaixin/moving-modulus-returns/blob/d60152908b88837e82b563f84294a457276b274b/Solution.lean#L14-L24
+- declaration: ReturnWindow.translatedBound
+  informal: "Let q be positive and take natural K and g with 2^g > 2q(2K+9). For each natural w and every interval of length X, the visit count is at most (2K+5)q F(w) plus (4q^2+1+8g) times the ceiling of X/(w+1)."
+  source_ref: https://github.com/Ranbaixin/moving-modulus-returns/blob/d60152908b88837e82b563f84294a457276b274b/Solution.lean#L26-L32
+- declaration: ReturnWindow.logBound
+  informal: "Let q be a positive integer and let K and g be nonnegative integers with 2^g > 2q(2K+9). For every starting index s ≥ 0 and length X ≥ 1, the grid count V(s,X) satisfies (1 + floor(log₂ X)) V(s,X) ≤ (4q² + 1 + 8g) X."
+  source_ref: https://github.com/Ranbaixin/moving-modulus-returns/blob/d60152908b88837e82b563f84294a457276b274b/Solution.lean#L160-L188
+- declaration: ReturnWindow.windowBound
+  informal: "For positive q and natural K and g with 2^g > 2q(2K+9), every interval of length w+1 beginning at or beyond (2K+5)q F(w) contains at most 4q^2+1+8g visits."
+  source_ref: https://github.com/Ranbaixin/moving-modulus-returns/blob/d60152908b88837e82b563f84294a457276b274b/Solution.lean#L190-L197
+tags:
+- number-theory
+- recurrences
+- uniform-density
+msc:
+- 11B37
+- 11B39
+- 11B05

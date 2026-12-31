@@ -32,9 +32,9 @@ theorem exp_gamma_le : rexp Real.eulerMascheroniConstant ≤ 1.948 := by
   have h1 : rexp Real.eulerMascheroniConstant ≤ rexp (2 / 3) :=
     Real.exp_le_exp.2 Real.eulerMascheroniConstant_lt_two_thirds.le
   have h2 : rexp (2 / 3) ^ 3 ≤ 1.948 ^ 3 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     have := Real.exp_one_lt_d9
-    calc rexp ((3 : ℕ) * (2 / 3)) = rexp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    calc rexp ((3 : ℕ) * (2 / 3)) = rexp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 2.7182818286 ^ 2 := pow_le_pow_left₀ (Real.exp_pos 1).le this.le 2
       _ ≤ 1.948 ^ 3 := by norm_num
   have h3 : rexp (2 / 3) ≤ 1.948 := le_of_pow_le_pow_left₀ (by norm_num) (by norm_num) h2
@@ -48,14 +48,14 @@ theorem F_le {T : ℝ} (hT : 6e6 ≤ T) :
   have he := Real.exp_one_lt_d9
   have hlT : 15 ≤ Real.log T := by
     rw [Real.le_log_iff_exp_le hT0]
-    calc rexp 15 = rexp 1 ^ 15 := by rw [← Real.exp_nat_mul]; norm_num
+    calc rexp 15 = rexp 1 ^ 15 := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 2.7182818286 ^ 15 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 15
       _ ≤ T := by norm_num; linarith
   have hll : 2.5 ≤ Real.log (Real.log T) := by
     rw [Real.le_log_iff_exp_le (by linarith)]
     have : rexp 2.5 ^ 2 ≤ 15 ^ 2 := by
-      rw [← Real.exp_nat_mul]
-      calc rexp ((2 : ℕ) * 2.5) = rexp 1 ^ 5 := by rw [← Real.exp_nat_mul]; norm_num
+      rw [← Real.exp_natCast_mul]
+      calc rexp ((2 : ℕ) * 2.5) = rexp 1 ^ 5 := by rw [← Real.exp_natCast_mul]; norm_num
         _ ≤ 2.7182818286 ^ 5 := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 5
         _ ≤ 15 ^ 2 := by norm_num
     have := le_of_pow_le_pow_left₀ (by norm_num) (by norm_num) this

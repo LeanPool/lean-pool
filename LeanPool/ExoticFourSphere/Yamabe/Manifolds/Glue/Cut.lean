@@ -129,7 +129,7 @@ private lemma cut_set [Nonempty Y] :
       rw [he hz]
       exact t.mapsTo (st hz)
     · rintro a ⟨z,hz,ha⟩
-      have : t z ∈ S := ha.symm ▸ a.2
+      have : t z ∈ S := ha.symm ▸ a.property
       exact ⟨z,(dom z).mpr ⟨hz,(h.left_mem hz).mp this⟩,
         (congrArg k ha).trans (left _)⟩
   have hl : l.Regular := {

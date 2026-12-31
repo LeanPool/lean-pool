@@ -79,8 +79,8 @@ theorem twoProjection_Mul (i : Fin 3) :
       one_ne_zero, not_false_eq_true, Pi.single_eq_of_ne, ite_eq_right_iff, imp_false,
       Matrix.cons_val, Fin.reduceEq, Fin.val_succ, Fin.val_eq_zero, zero_add,
       Nat.add_eq_right, Nat.reduceAdd, Finset.sum_ite_irrel, Finset.sum_const,
-      Finset.card_singleton, one_smul, zero_ne_one, MonoidAlgebra.coeff_add, Finsupp.coe_add,
-      Pi.add_apply, add_eq_left, Nat.reduceEqDiff, OfNat.zero_ne_ofNat, OfNat.one_ne_ofNat
+      Finset.card_singleton, one_smul, zero_ne_one, MonoidAlgebra.coeff_add, add_apply,
+      add_eq_left, Nat.reduceEqDiff, OfNat.zero_ne_ofNat, OfNat.one_ne_ofNat
       ] <;> decide
 
 theorem threeProjection_Mul (i : Fin 5) :
@@ -97,7 +97,7 @@ theorem threeProjection_Mul (i : Fin 5) :
       not_false_eq_true, Pi.single_eq_of_ne, ite_eq_right_iff, imp_false, Matrix.cons_val,
       Fin.reduceEq, Fin.val_succ, zero_add, Nat.add_eq_right, Nat.reduceAdd,
       Finset.univ_unique, Fin.default_eq_zero, Fin.val_eq_zero, Nat.reduceEqDiff, zero_ne_one,
-      MonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply, add_eq_left,
+      MonoidAlgebra.coeff_add, add_apply, add_eq_left,
       Finset.sum_ite_irrel, Finset.sum_const, Finset.card_singleton, one_smul,
       OfNat.zero_ne_ofNat, OfNat.one_ne_ofNat]
       <;> decide

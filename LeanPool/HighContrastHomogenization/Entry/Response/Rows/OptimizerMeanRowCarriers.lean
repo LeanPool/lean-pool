@@ -372,7 +372,7 @@ theorem respYMinus_eq_integral_cellAverage_optimizerField {d : ℕ} [NeZero d]
             (optimizerField (respCoeffMinus F a) (uM a))).2 i ∂P)) := by
   have hgrid : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
   have hquad : ∀ a : CoeffSpace d,
-      HasQuadraticMu (respCell jStar F t) (⇑a.1 : CoeffField d) := by
+      HasQuadraticMu (respCell jStar F t) (⇑a.val : CoeffField d) := by
     intro a
     simpa only [respCell, adaptedCellTranslate_zero] using
       hasQuadraticMu_adaptedCellTranslate (respGrid jStar F) hgrid t 0 a
@@ -447,7 +447,7 @@ theorem respYPlus_eq_integral_cellAverage_optimizerField {d : ℕ} [NeZero d]
             (optimizerField (respCoeffPlus F a) (uP a))).2 i ∂P)) := by
   have hgrid : IsUnit (respGrid jStar F) := Geometry.isUnit_roundedGrid hjStar hm
   have hquad : ∀ a : CoeffSpace d,
-      HasQuadraticMu (respCell jStar F t) (⇑a.1 : CoeffField d) := by
+      HasQuadraticMu (respCell jStar F t) (⇑a.val : CoeffField d) := by
     intro a
     simpa only [respCell, adaptedCellTranslate_zero] using
       hasQuadraticMu_adaptedCellTranslate (respGrid jStar F) hgrid t 0 a
@@ -460,14 +460,14 @@ theorem respYPlus_eq_integral_cellAverage_optimizerField {d : ℕ} [NeZero d]
             (coarseBlock (respCell jStar F t) a) := by
     intro a
     have h1 : respCoeffPlus F a
-        = fun x => (adjointCoeffField (⇑a.1 : CoeffField d)) x - (-(respg F)) := by
+        = fun x => (adjointCoeffField (⇑a.val : CoeffField d)) x - (-(respg F)) := by
       funext x
       simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
     have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := respCell jStar F t)
-      (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+      (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
       (hasQuadraticMu_adjointCoeffField (hquad a))
     have h3 : coarseBlockMatrix (respCell jStar F t)
-          (adjointCoeffField (⇑a.1 : CoeffField d))
+          (adjointCoeffField (⇑a.val : CoeffField d))
         = blockCongr (blockD d) (coarseBlock (respCell jStar F t) a) := by
       rw [coarseBlockMatrix_adjointCoeffField_of_exists
         (exists_coarseBlockMatrix_of_hasQuadraticMu (hquad a)), ← blockCongr_blockD]

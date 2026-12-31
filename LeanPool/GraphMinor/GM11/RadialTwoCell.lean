@@ -125,12 +125,12 @@ theorem hub_has_spoke {r : Set S} (hr : r ∈ Γ.R) {c : S} (hc : c ∈ r) (hcV 
   obtain ⟨y, hyU, hyr⟩ := mem_closure_iff.mp hxcl U₀ hch.isOpen (hg0 ▸ hch.gm (by simp))
   have hzb : h y ∈ ball (0 : ℂ) 1 := hch.hm hyU
   have hgy : g (h y) = y := hch.gh hyU
-  have htz : ∀ t : I, (t.1 : ℂ) * h y ∈ ball (0 : ℂ) 1 := fun t => by
+  have htz : ∀ t : I, (t.val : ℂ) * h y ∈ ball (0 : ℂ) 1 := fun t => by
     have hn : ‖h y‖ < 1 := by simpa using hzb
-    have h₁ : |t.1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], t.2.2⟩
+    have h₁ : |t.val| ≤ 1 := abs_le.mpr ⟨by linarith [t.property.1], t.property.2⟩
     rw [mem_ball, dist_zero_right, norm_mul, Complex.norm_real, Real.norm_eq_abs]
-    nlinarith [norm_nonneg (h y), abs_nonneg t.1]
-  let g₁ : I → S := fun t => g ((t.1 : ℂ) * h y)
+    nlinarith [norm_nonneg (h y), abs_nonneg t.val]
+  let g₁ : I → S := fun t => g ((t.val : ℂ) * h y)
   have hg₁ : Continuous g₁ := hch.gc.comp_continuous (by fun_prop) htz
   have h₁0 : g₁ 0 = x := by simp [g₁, hg0]
   have h₁1 : g₁ 1 = y := by simp [g₁, hgy]
@@ -144,14 +144,14 @@ theorem hub_has_spoke {r : Set S} (hr : r ∈ Γ.R) {c : S} (hc : c ∈ r) (hcV 
     have heq : g₁ t = x := by
       by_contra hn
       exact hU₀ hmem ⟨hU, hn⟩
-    have h₂ : (t.1 : ℂ) * h y = 0 := by
+    have h₂ : (t.val : ℂ) * h y = 0 := by
       have h₃ := hch.hg (htz t)
       have h₄ := hch.hg (show (0 : ℂ) ∈ ball (0 : ℂ) 1 by simp)
       change h (g₁ t) = _ at h₃
       rw [heq, ← hg0, h₄] at h₃
       exact h₃.symm
-    have h₃ : (t.1 : ℂ) ≠ 0 := by
-      exact_mod_cast (ne_of_gt (show (0 : ℝ) < t.1 from ht))
+    have h₃ : (t.val : ℂ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (show (0 : ℝ) < t.val from ht))
     exact (mul_ne_zero h₃ hzne) h₂
   have h₁ : ∀ t : I, 0 < t → g₁ t ∈ r := by
     have hconn : IsPreconnected (g₁ '' Ioi 0) := by
@@ -243,7 +243,7 @@ theorem face_isOpenDisc {p : Set S} (hp : p ∈ (radialUnion hrad).R) : IsOpenDi
       exact disjoint_left.mp (hspoke g hg ⟨x, hxg, hxr⟩).1 hxg' hx
   obtain ⟨z, hz⟩ : F.Nonempty := by
     obtain ⟨φ⟩ := hF
-    exact ⟨_, (φ 1).2⟩
+    exact ⟨_, (φ 1).property⟩
   have hconn : IsPreconnected Δ := by
     obtain ⟨h, g, c'⟩ := hΔ.exists_isChart
     rw [← c'.g_closedBall]
@@ -263,14 +263,15 @@ theorem exists_two_faces (hE : Γ.E.Nonempty) {e : Set S} (he : e ∈ Γ.E) :
   obtain ⟨y₀, hy₀⟩ := he.1
   have hne : Nonempty S := ⟨y₀⟩
   obtain ⟨γ, hγ⟩ := exists_edgePar (radialUnion hrad)
-  have hsec : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.1 next ρ P W Q τ :=
+  have hsec : ∀ x : Γ.V, ∃ next ρ P W Q τ, IsSectors (radialUnion hrad) γ x.val next ρ P W Q τ :=
     fun x => exists_sectors hS _ hγ
-      (by rw [radialUnion_V]; exact radial_V hrad x.2) (two_half_edges hrad hS hmax hE hγ x.2)
+      (by rw [radialUnion_V]; exact radial_V hrad x.property)
+          (two_half_edges hrad hS hmax hE hγ x.property)
   choose next ρ P W Q τ hs using hsec
-  have hcor : ∀ x, IsCorners (radialUnion hrad) γ x.1 (next x) (ρ x) := fun x =>
+  have hcor : ∀ x, IsCorners (radialUnion hrad) γ x.val (next x) (ρ x) := fun x =>
     IsSectors.corners (hs x)
   have hsurj : ∀ x, Function.Surjective (next x) := fun x => next_surjective (hcor x)
-  have hsidecl : ∀ x i, i.1.1 ⊆ closure (ρ x i) := fun x i => by
+  have hsidecl : ∀ x i, i.val.1 ⊆ closure (ρ x i) := fun x i => by
     obtain ⟨l, hl⟩ := hsurj x i
     have := IsCorners.right (hcor x) l
     rwa [hl] at this
@@ -285,10 +286,10 @@ theorem exists_two_faces (hE : Γ.E.Nonempty) {e : Set S} (he : e ∈ Γ.E) :
     exact radial_inter hrad ▸ ⟨hxU, Γ'.V_subset_U hxV'⟩
   let x : Γ.V := ⟨_, hend false⟩
   let y : Γ.V := ⟨_, hend true⟩
-  let i : halfEdges (radialUnion hrad) γ x.1 := ⟨(e, false), heH, rfl⟩
-  let i' : halfEdges (radialUnion hrad) γ y.1 := ⟨(e, true), heH, rfl⟩
+  let i : halfEdges (radialUnion hrad) γ x.val := ⟨(e, false), heH, rfl⟩
+  let i' : halfEdges (radialUnion hrad) γ y.val := ⟨(e, true), heH, rfl⟩
   obtain ⟨l, hl⟩ := hsurj x i
-  have hli : (next x l).1.1 = e := by rw [hl]
+  have hli : (next x l).val.1 = e := by rw [hl]
   refine ⟨ρ x i, IsCorners.region (hcor x) i, ρ x l, IsCorners.region (hcor x) l, ?_,
     hsidecl x i, ?_, ?_⟩
   rotate_left
@@ -303,29 +304,30 @@ theorem exists_two_faces (hE : Γ.E.Nonempty) {e : Set S} (he : e ∈ Γ.E) :
   intro hpq
   set p := ρ x l with hp_def
   have hpR : p ∈ (radialUnion hrad).R := IsCorners.region (hcor x) l
-  have hip : i.1.1 ⊆ closure p := hpq ▸ hsidecl x i
-  have hspoke₁ : (next x i).1.1 ∈ Γ'.E := by
-    rcases corner_alternates hrad hS hmax hE hγ x.2 (hs x) i with ⟨h₁, -⟩ | ⟨-, h₂⟩
+  have hip : i.val.1 ⊆ closure p := hpq ▸ hsidecl x i
+  have hspoke₁ : (next x i).val.1 ∈ Γ'.E := by
+    rcases corner_alternates hrad hS hmax hE hγ x.property (hs x) i with ⟨h₁, -⟩ | ⟨-, h₂⟩
     · exact (edge_not_both hrad he h₁).elim
     · exact h₂
-  have hspoke₂ : l.1.1 ∈ Γ'.E := by
-    rcases corner_alternates hrad hS hmax hE hγ x.2 (hs x) l with ⟨h₁, -⟩ | ⟨-, h₂⟩
+  have hspoke₂ : l.val.1 ∈ Γ'.E := by
+    rcases corner_alternates hrad hS hmax hE hγ x.property (hs x) l with ⟨h₁, -⟩ | ⟨-, h₂⟩
     · exact h₁
     · exact (edge_not_both hrad he (by rw [← hli]; exact h₂)).elim
-  have hcl₁ : (next x i).1.1 ⊆ closure p := by
+  have hcl₁ : (next x i).val.1 ⊆ closure p := by
     have := IsCorners.left (hcor x) i
     rwa [hpq] at this
-  have hcl₂ : l.1.1 ⊆ closure p := hsidecl x l
+  have hcl₂ : l.val.1 ⊆ closure p := hsidecl x l
   obtain ⟨r, hr, hpr⟩ := exists_region_of_sub hrad hpR
   obtain ⟨f, g, hf, hg, hfp, hgp, hall, hsides⟩ := hub_sides hrad hS hmax hE hr hpR hpr
-  obtain ⟨φ, hφ, hφp, hadj⟩ := exists_adj hrad hS hmax hE hγ y.2 (hs y) i' he hpR hip
+  obtain ⟨φ, hφ, hφp, hadj⟩ := exists_adj hrad hS hmax hE hγ y.property (hs y) i' he hpR hip
   have hadj₁ : IsAdj (next x) (ρ x) p (next x i) i := Or.inr ⟨rfl, hpq⟩
   have hadj₂ : IsAdj (next x) (ρ x) p l i := Or.inl ⟨hl, rfl⟩
   -- A half-edge of a spoke is determined by the spoke.
-  have hsame : ∀ (u : Γ.V) (φ a : halfEdges (radialUnion hrad) γ u.1)
-      (m : halfEdges (radialUnion hrad) γ x.1), a.1 = (e, true) → φ.1.1 ∈ Γ'.E → φ.1.1 = m.1.1 →
+  have hsame : ∀ (u : Γ.V) (φ a : halfEdges (radialUnion hrad) γ u.val)
+      (m : halfEdges (radialUnion hrad) γ x.val), a.val = (e, true) → φ.val.1 ∈ Γ'.E → φ.val.1 =
+          m.val.1 →
       IsAdj (next u) (ρ u) p φ a →
-      ∃ a' : halfEdges (radialUnion hrad) γ x.1, a'.1 = (e, true) ∧ IsAdj (next x) (ρ x) p m a'
+      ∃ a' : halfEdges (radialUnion hrad) γ x.val, a'.val = (e, true) ∧ IsAdj (next x) (ρ x) p m a'
         := by
     intro u φ a m ha hk hkm hadj
     obtain ⟨x₀, φ₀, -, huniq⟩ := spoke_half_unique hrad hS hk hγ
@@ -336,19 +338,19 @@ theorem exists_two_faces (hE : Γ.E.Nonempty) {e : Set S} (he : e ∈ Γ.E) :
     have hk' : φ = m := Subtype.ext (e₂.trans e₄.symm)
     subst hk'
     exact ⟨a, ha, hadj⟩
-  have hyx : ∀ (a : halfEdges (radialUnion hrad) γ x.1), a.1 = (e, true) → a ≠ i := by
+  have hyx : ∀ (a : halfEdges (radialUnion hrad) γ x.val), a.val = (e, true) → a ≠ i := by
     intro a ha hai
-    have := congrArg (fun z : halfEdges (radialUnion hrad) γ x.1 => z.1.2) hai
+    have := congrArg (fun z : halfEdges (radialUnion hrad) γ x.val => z.val.2) hai
     simp [ha, i] at this
   by_cases hφeq : next x i = l
   · -- The spoke beside `i` is the same on both sides, so `p` is on both sides of this spoke.
-    have hone : ∀ A ∈ (radialUnion hrad).R, l.1.1 ⊆ closure A → A = p := by
+    have hone : ∀ A ∈ (radialUnion hrad).R, l.val.1 ⊆ closure A → A = p := by
       intro A hA hAl
       rcases IsCorners.sides (hcor x) i A hA (by rw [hφeq]; exact hAl) with h | h
       · exact h.trans hpq
       · rw [hφeq] at h
         exact h
-    by_cases hφl : φ.1.1 = l.1.1
+    by_cases hφl : φ.val.1 = l.val.1
     · obtain ⟨a, ha, hadj'⟩ := hsame y φ i' l rfl hφ hφl hadj
       rcases hadj' with ⟨h, -⟩ | ⟨h, -⟩
       · exact hyx a ha (h.symm.trans hl)
@@ -362,7 +364,7 @@ theorem exists_two_faces (hE : Γ.E.Nonempty) {e : Set S} (he : e ∈ Γ.E) :
       have hsd := hsides.resolve_left hfg
       obtain ⟨A₁, hA₁, A₂, hA₂, hA, h₁, h₂⟩ := hsd _ (hall _ hspoke₂ hcl₂)
       exact hA ((hone A₁ hA₁ h₁).trans (hone A₂ hA₂ h₂).symm)
-  · have hneq : (next x i).1.1 ≠ l.1.1 := by
+  · have hneq : (next x i).val.1 ≠ l.val.1 := by
       intro h
       obtain ⟨x₀, φ₀, -, huniq⟩ := spoke_half_unique hrad hS hspoke₁ hγ
       exact hφeq (Subtype.ext ((huniq x _ rfl).2.trans (huniq x l h.symm).2.symm))
@@ -373,18 +375,18 @@ theorem exists_two_faces (hE : Γ.E.Nonempty) {e : Set S} (he : e ∈ Γ.E) :
       simp only [or_self] at h₁ h₂
       exact hneq (h₂.trans h₁.symm)
     have hsd := hsides.resolve_left hfg
-    have hcover : φ.1.1 = (next x i).1.1 ∨ φ.1.1 = l.1.1 := by
+    have hcover : φ.val.1 = (next x i).val.1 ∨ φ.val.1 = l.val.1 := by
       rcases hall _ hφ hφp with h₀ | h₀ <;> rcases hall _ hspoke₁ hcl₁ with h₁ | h₁ <;>
         rcases hall _ hspoke₂ hcl₂ with h₂ | h₂
       all_goals first
         | exact Or.inl (h₀.trans h₁.symm)
         | exact Or.inr (h₀.trans h₂.symm)
         | exact (hneq (h₁.trans h₂.symm)).elim
-    have key : ∀ m : halfEdges (radialUnion hrad) γ x.1, φ.1.1 = m.1.1 → m.1.1 ∈ Γ'.E →
+    have key : ∀ m : halfEdges (radialUnion hrad) γ x.val, φ.val.1 = m.val.1 → m.val.1 ∈ Γ'.E →
         IsAdj (next x) (ρ x) p m i → False := by
       intro m hm hm' hadjm
       obtain ⟨a, ha, hadj'⟩ := hsame y φ i' m rfl hφ hm hadj
-      obtain ⟨A₁, hA₁, A₂, hA₂, hA, h₁, h₂⟩ := hsd m.1.1 (hall _ hm' (hm ▸ hφp))
+      obtain ⟨A₁, hA₁, A₂, hA₂, hA, h₁, h₂⟩ := hsd m.val.1 (hall _ hm' (hm ▸ hφp))
       exact hyx a ha (adj_unique (hcor x) hA₁ hA₂ hA h₁ h₂ hadj' hadjm)
     rcases hcover with h | h
     · exact key _ h hspoke₁ hadj₁

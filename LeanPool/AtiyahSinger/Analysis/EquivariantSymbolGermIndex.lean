@@ -142,7 +142,7 @@ private theorem continuous_cotangentGermConjugation
     fun x ↦ VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin q)) F x
   let Z := CotangentTotalSpace (n := n) (M := M)
   let W := PuncturedCotangentBundle (n := n) (M := M)
-  let pc : C(W, M) := p.comp ⟨Subtype.val, continuous_subtype_val⟩
+  let pc : C(W, M) := p.comp ⟨Subtype.val, continuous_subtypeVal⟩
   let radialPoint (τ : unitInterval) (x : M) (ξ : CotangentFiber (n := n) x) : Z :=
     ⟨x, radial τ x ξ⟩
   let H : unitInterval → GlobalSymbolFunction (n := n) E' F' := fun τ x ξ ↦
@@ -305,9 +305,9 @@ private theorem exists_equivariantGermRadial
   have radial_continuous : Continuous (fun z : unitInterval × W ↦
       radialPoint z.1 z.2.val.proj z.2.val.snd) := by
     have hnorm : Continuous (fun z : unitInterval × W ↦ (h.radial z.2).val) :=
-      continuous_subtype_val.comp (h.continuous_radial.comp continuous_snd)
+      continuous_subtypeVal.comp (h.continuous_radial.comp continuous_snd)
     have hfactor : Continuous (fun z : unitInterval × W ↦ (1 - (z.1 : ℝ)) * R) :=
-      (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul continuous_const
+      (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul continuous_const
     apply continuous_iff_continuousAt.mpr
     intro z₀
     let C := CotangentModel n
@@ -366,6 +366,59 @@ private theorem homogeneousGermSquare_at
         (congrArg (fun T : E' x →L[ℂ] F' x ↦ T v) htrad)))
 
 -- The original pullback maps and native fiber contraction are retained.
+private theorem adjusted_linearEquiv_intertwines
+    {A B A' B' : Type*}
+    [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+    [AddCommGroup A'] [Module ℂ A'] [AddCommGroup B'] [Module ℂ B']
+    (e e₀ h : A ≃ₗ[ℂ] B) (e' e₀' h' : A' ≃ₗ[ℂ] B')
+    (ρ : A →ₗ[ℂ] A') (σ : B →ₗ[ℂ] B')
+    (he : ∀ v, e' (ρ v) = σ (e v))
+    (he₀ : ∀ v, e₀' (ρ v) = σ (e₀ v))
+    (hh : ∀ v, h' (ρ v) = σ (h v)) (v : A) :
+    h' (e₀'.symm (e' (ρ v))) = σ (h (e₀.symm (e v))) := by
+  have hInv : e₀'.symm (σ (e v)) = ρ (e₀.symm (e v)) := by
+    apply e₀'.injective
+    rw [LinearEquiv.apply_symm_apply, he₀, LinearEquiv.apply_symm_apply]
+  rw [he, hInv, hh]
+
+private theorem adjusted_linearEquiv_at_one
+    {A B : Type*} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B]
+    (e e₀ h f : A ≃ₗ[ℂ] B) (v : A) (he : e v = e₀ v) (hh : h v = f v) :
+    h (e₀.symm (e v)) = f v := by
+  rw [he, LinearEquiv.symm_apply_apply, hh]
+
+omit [CompactSpace M] [T2Space M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
+  [IsSmoothComplexBundle (n := n) (r := r') E'] [IsSmoothComplexBundle (n := n) (r := q') F']
+  [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] in
+private theorem equivariantGlobalSymbolLinearMap_eq_of_eq_offZero
+    (h : SmoothCotangentMetric (n := n) (M := M))
+    {a b : GlobalSymbolFunction (n := n) E' F'} :
+    letI := smoothCotangentMulAction (n := n) (G := G) (M := M) IG
+    (∀ (g : G) (x : M) (ξ : CotangentFiber (n := n) x),
+      h.length (g • x) (g • (⟨x, ξ⟩ : CotangentTotalSpace (n := n) (M := M))).snd =
+        h.length x ξ) →
+    (∀ (g : G) (x : M) (ξ : CotangentFiber (n := n) x), ξ ≠ 0 →
+      equivariantGlobalSymbolLinearMap IG σE' σF' g a x ξ = a x ξ) →
+    (∀ x ξ, ξ ≠ 0 → a x ξ = b x ξ) →
+    ∀ (g : G) (x : M) (ξ : CotangentFiber (n := n) x), ξ ≠ 0 →
+      equivariantGlobalSymbolLinearMap IG σE' σF' g b x ξ = b x ξ := by
+  let := smoothCotangentMulAction (n := n) (G := G) (M := M) IG
+  let := modelTopology (EuclideanSpace ℂ (Fin r')) E'
+  let := modelTopology (EuclideanSpace ℂ (Fin q')) F'
+  intro hlength ha hab
+  apply (equivariantGlobalSymbolLinearMap_eq_iff IG σE' σF' b).mpr
+  intro g x ξ hξ v
+  let Z := CotangentTotalSpace (n := n) (M := M)
+  have hgne : (g • (⟨x, ξ⟩ : Z)).snd ≠ 0 := by
+    intro hz
+    exact (h.length_pos x ξ hξ).ne' ((hlength g x ξ).symm.trans
+      ((h.length_eq_zero_iff _ _).mpr hz))
+  have hcov := (equivariantGlobalSymbolLinearMap_eq_iff IG σE' σF' a).mp ha g x ξ hξ v
+  change a (g • x) (g • (⟨x, ξ⟩ : Z)).snd (σE'.linearMap g x v) =
+    σF'.linearMap g x (a x ξ v) at hcov
+  rw [hab (g • x) _ hgne, hab x ξ hξ] at hcov
+  exact hcov
+
 /-- An actual equivariant cotangent germ square preserves the full analytic symbol index. -/
 theorem equivariantHomogeneousAnalyticIndex_eq_of_cotangent_germ_iso
     (s : homogeneousGlobalSymbolSpace (n := n) (r := r) (q := q) E F 0)
@@ -480,42 +533,20 @@ theorem equivariantHomogeneousAnalyticIndex_eq_of_cotangent_germ_iso
     continuous_cotangentGermConjugation (r' := r') (q' := q') s
       (fun τ x ξ ↦ (radialPoint τ x ξ).snd) radial_continuous e₀ f₀ U V He.iso Hf.iso
   -- Every adjusted isomorphism intertwines the same moving-fiber actions.
-  have he₀Inv (g : G) (x : M) (v : E' x) :
-      (e₀.linearEquiv (g • x)).symm (σE'.linearMap g x v) =
-        σE.linearMap g x ((e₀.linearEquiv x).symm v) :=
-    (LinearEquiv.symm_apply_eq _).mpr (((he₀ g x ((e₀.linearEquiv x).symm v)).trans
-      (congrArg (σE'.linearMap g x) ((e₀.linearEquiv x).apply_symm_apply v))).symm)
-  have hf₀Inv (g : G) (x : M) (v : F' x) :
-      (f₀.linearEquiv (g • x)).symm (σF'.linearMap g x v) =
-        σF.linearMap g x ((f₀.linearEquiv x).symm v) :=
-    (LinearEquiv.symm_apply_eq _).mpr (((hf₀ g x ((f₀.linearEquiv x).symm v)).trans
-      (congrArg (σF'.linearMap g x) ((f₀.linearEquiv x).apply_symm_apply v))).symm)
   have hAcov (τ : unitInterval) (g : G) (x : M) (ξ : CotangentFiber (n := n) x)
       (v : E x) : A τ (g • x) (g • (⟨x, ξ⟩ : Z)).snd (σE.linearMap g x v) =
-        σE'.linearMap g x (A τ x ξ v) := by
-    let k := sourceAt x (radialPoint τ x ξ).snd v
-    have hUr : sourceAt (g • x) (radialPoint τ (g • x) (g • (⟨x, ξ⟩ : Z)).snd).snd
-        (σE.linearMap g x v) = σE'.linearMap g x k :=
-      (hEvalU (g • x) _ _ (radial_cov τ g x ξ) (σE.linearMap g x v)).trans
-        (hU g (radialPoint τ x ξ) v)
-    let evaluate (w : E' (g • x)) :=
-      He.iso.linearEquiv (τ, g • x) ((e₀.linearEquiv (g • x)).symm w)
-    exact (congrArg evaluate hUr).trans
-      ((congrArg (He.iso.linearEquiv (τ, g • x)) (he₀Inv g x k)).trans
-        (hHe τ g x ((e₀.linearEquiv x).symm k)))
+        σE'.linearMap g x (A τ x ξ v) :=
+    adjusted_linearEquiv_intertwines _ (e₀.linearEquiv x) (He.iso.linearEquiv (τ, x))
+      _ (e₀.linearEquiv (g • x)) (He.iso.linearEquiv (τ, g • x)) _ _
+      (fun w ↦ (hEvalU (g • x) _ _ (radial_cov τ g x ξ) (σE.linearMap g x w)).trans
+        (hU g (radialPoint τ x ξ) w)) (he₀ g x) (hHe τ g x) v
   have hBcov (τ : unitInterval) (g : G) (x : M) (ξ : CotangentFiber (n := n) x)
       (v : F x) : B τ (g • x) (g • (⟨x, ξ⟩ : Z)).snd (σF.linearMap g x v) =
-        σF'.linearMap g x (B τ x ξ v) := by
-    let k := targetAt x (radialPoint τ x ξ).snd v
-    have hVr : targetAt (g • x) (radialPoint τ (g • x) (g • (⟨x, ξ⟩ : Z)).snd).snd
-        (σF.linearMap g x v) = σF'.linearMap g x k :=
-      (hEvalV (g • x) _ _ (radial_cov τ g x ξ) (σF.linearMap g x v)).trans
-        (hV g (radialPoint τ x ξ) v)
-    let evaluate (w : F' (g • x)) :=
-      Hf.iso.linearEquiv (τ, g • x) ((f₀.linearEquiv (g • x)).symm w)
-    exact (congrArg evaluate hVr).trans
-      ((congrArg (Hf.iso.linearEquiv (τ, g • x)) (hf₀Inv g x k)).trans
-        (hHf τ g x ((f₀.linearEquiv x).symm k)))
+        σF'.linearMap g x (B τ x ξ v) :=
+    adjusted_linearEquiv_intertwines _ (f₀.linearEquiv x) (Hf.iso.linearEquiv (τ, x))
+      _ (f₀.linearEquiv (g • x)) (Hf.iso.linearEquiv (τ, g • x)) _ _
+      (fun w ↦ (hEvalV (g • x) _ _ (radial_cov τ g x ξ) (σF.linearMap g x w)).trans
+        (hV g (radialPoint τ x ξ) w)) (hf₀ g x) (hHf τ g x) v
   have hAcovInv (τ : unitInterval) (g : G) (x : M)
       (ξ : CotangentFiber (n := n) x) (v : E' x) :
       (A τ (g • x) (g • (⟨x, ξ⟩ : Z)).snd).symm (σE'.linearMap g x v) =
@@ -544,29 +575,21 @@ theorem equivariantHomogeneousAnalyticIndex_eq_of_cotangent_germ_iso
   have hB₀ (x : M) (ξ : CotangentFiber (n := n) x) (v : F x) :
       B 0 x ξ v = targetAt x (radialPoint 0 x ξ).snd v :=
     (Hf.map_zero x _).trans ((f₀.linearEquiv x).apply_symm_apply _)
-  have hA₁ (x : M) (ξ : CotangentFiber (n := n) x) (v : E x) :
-      A 1 x ξ v = e.linearEquiv x v := by
-    have hu : sourceAt x (radialPoint 1 x ξ).snd v = e₀.linearEquiv x v :=
-      hEvalU x (radialPoint 1 x ξ).snd 0 (by simp [radialPoint, germRadialPoint]) v
-    have hcancel := (congrArg (e₀.linearEquiv x).symm hu).trans
-      ((e₀.linearEquiv x).symm_apply_apply v)
-    exact (congrArg (He.iso.linearEquiv (1, x)) hcancel).trans (He.map_one x v)
-  have hB₁ (x : M) (ξ : CotangentFiber (n := n) x) (v : F x) :
-      B 1 x ξ v = f.linearEquiv x v := by
-    have hv : targetAt x (radialPoint 1 x ξ).snd v = f₀.linearEquiv x v :=
-      hEvalV x (radialPoint 1 x ξ).snd 0 (by simp [radialPoint, germRadialPoint]) v
-    have hcancel := (congrArg (f₀.linearEquiv x).symm hv).trans
-      ((f₀.linearEquiv x).symm_apply_apply v)
-    exact (congrArg (Hf.iso.linearEquiv (1, x)) hcancel).trans (Hf.map_one x v)
+  have hradOne (x : M) (ξ : CotangentFiber (n := n) x) : (radialPoint 1 x ξ).snd = 0 := by
+    simp [radialPoint, germRadialPoint]
+    rfl
+  have hA₁ (x : M) (ξ : CotangentFiber (n := n) x) (v : E x) : A 1 x ξ v = e.linearEquiv x v :=
+    adjusted_linearEquiv_at_one _ (e₀.linearEquiv x) _ _ v
+      (hEvalU x _ 0 (hradOne x ξ) v) (He.map_one x v)
+  have hB₁ (x : M) (ξ : CotangentFiber (n := n) x) (v : F x) : B 1 x ξ v = f.linearEquiv x v :=
+    adjusted_linearEquiv_at_one _ (f₀.linearEquiv x) _ _ v
+      (hEvalV x _ 0 (hradOne x ξ) v) (Hf.map_one x v)
   have hA₀Inv (x : M) (ξ : CotangentFiber (n := n) x) (v : E' x) :
-      (A 0 x ξ).symm v = (sourceAt x (radialPoint 0 x ξ).snd).symm v := by
-    let u := sourceAt x (radialPoint 0 x ξ).snd
-    exact (A 0 x ξ).injective (((A 0 x ξ).apply_symm_apply v).trans
-      ((hA₀ x ξ (u.symm v)).trans (u.apply_symm_apply v)).symm)
+      (A 0 x ξ).symm v = (sourceAt x (radialPoint 0 x ξ).snd).symm v :=
+    DFunLike.congr_fun (congrArg LinearEquiv.symm (LinearEquiv.ext (hA₀ x ξ))) v
   have hA₁Inv (x : M) (ξ : CotangentFiber (n := n) x) (v : E' x) :
-      (A 1 x ξ).symm v = (e.linearEquiv x).symm v := by
-    exact (A 1 x ξ).injective (((A 1 x ξ).apply_symm_apply v).trans
-      ((hA₁ x ξ ((e.linearEquiv x).symm v)).trans ((e.linearEquiv x).apply_symm_apply v)).symm)
+      (A 1 x ξ).symm v = (e.linearEquiv x).symm v :=
+    DFunLike.congr_fun (congrArg LinearEquiv.symm (LinearEquiv.ext (hA₁ x ξ))) v
   have h0 (x : M) (ξ : CotangentFiber (n := n) x) (hξ : ξ ≠ 0) :
       H 0 x ξ = t.val x ξ := by
     let ρ := R * (h.length x ξ)⁻¹
@@ -592,20 +615,7 @@ theorem equivariantHomogeneousAnalyticIndex_eq_of_cotangent_germ_iso
     intro x ξ hξ
     rw [← h1 x ξ hξ]
     exact hHEll 1 x ξ hξ
-  have hcg : ∀ (g : G) (x : M) (ξ : CotangentFiber (n := n) x), ξ ≠ 0 →
-      equivariantGlobalSymbolLinearMap IG σE' σF' g c.val x ξ = c.val x ξ := by
-    apply (equivariantGlobalSymbolLinearMap_eq_iff IG σE' σF' c.val).mpr
-    intro g x ξ hξ v
-    have hgne : (g • (⟨x, ξ⟩ : Z)).snd ≠ 0 := by
-      intro hz
-      exact (h.length_pos x ξ hξ).ne' ((hlength g x ξ).symm.trans
-        ((h.length_eq_zero_iff _ _).mpr hz))
-    have hcov := (equivariantGlobalSymbolLinearMap_eq_iff IG σE' σF' (H 1)).mp
-      (hHg 1) g x ξ hξ v
-    change H 1 (g • x) (g • (⟨x, ξ⟩ : Z)).snd (σE'.linearMap g x v) =
-      σF'.linearMap g x (H 1 x ξ v) at hcov
-    rw [h1 (g • x) _ hgne, h1 x ξ hξ] at hcov
-    exact hcov
+  have hcg := equivariantGlobalSymbolLinearMap_eq_of_eq_offZero IG σE' σF' h hlength (hHg 1) h1
   -- Both comparisons use the actual endpoint symbols and the same smooth base isomorphisms.
   have hsc := equivariantHomogeneousAnalyticIndex_eq_of_bundleIso
     IG σE σF σE' σF' hσE hσF hσE' hσF' e f he hf heg hfg s c hi hce hs hcg

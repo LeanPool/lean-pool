@@ -183,7 +183,7 @@ theorem different_eq_map_of_linearlyDisjoint_fieldRanges
   let e₂ := f₂.equivFieldRange
   let : Algebra R₁ F₁ :=
     RingHom.toAlgebra (e₁.toRingHom.comp (algebraMap R₁ K₁))
-  let e₁inf : K₁ ≃ₐ[R₁] F₁ := { e₁.toRingEquiv with commutes' := fun _ => rfl }
+  let e₁inf : K₁ ≃ₐ[R₁] F₁ := AlgEquiv.ofCommutes e₁.toRingEquiv fun _ => rfl
   let : IsFractionRing R₁ F₁ := IsFractionRing.of_algEquiv e₁inf
   let : Module.IsTorsionFree R₁ F₁ := by
     rw [Module.isTorsionFree_iff_algebraMap_injective]
@@ -193,7 +193,7 @@ theorem different_eq_map_of_linearlyDisjoint_fieldRanges
     exact IsScalarTower.algebraMap_apply R₁ K₁ L z)
   let : Algebra R₂ F₂ :=
     RingHom.toAlgebra (e₂.toRingHom.comp (algebraMap R₂ K₂))
-  let e₂norm : K₂ ≃ₐ[R₂] F₂ := { e₂.toRingEquiv with commutes' := fun _ => rfl }
+  let e₂norm : K₂ ≃ₐ[R₂] F₂ := AlgEquiv.ofCommutes e₂.toRingEquiv fun _ => rfl
   let : IsFractionRing R₂ F₂ := IsFractionRing.of_algEquiv e₂norm
   let : IsScalarTower R₂ F₂ L := IsScalarTower.of_algebraMap_eq (fun z => by
     change algebraMap R₂ L z = algebraMap K₂ L (algebraMap R₂ K₂ z)
@@ -445,11 +445,10 @@ private theorem normalization_finite_and_torsionFree
   let : SMul R₂ (R₂ ⊗[C] S) := Algebra.toSMul
   let : Module R₂ (R₂ ⊗[C] S) := Algebra.toModule
   let eSwap : R₂ ⊗[C] S ≃ₐ[R₂] S ⊗[C] R₂ :=
-    { (Algebra.TensorProduct.comm C R₂ S).toRingEquiv with
-      commutes' := fun r => by
+    AlgEquiv.ofCommutes (Algebra.TensorProduct.comm C R₂ S).toRingEquiv fun r => by
         change (Algebra.TensorProduct.comm C R₂ S)
           (r ⊗ₜ[C] (1 : S)) = (1 : S) ⊗ₜ[C] r
-        rfl }
+        rfl
   let : Module.Finite R₂ (R₂ ⊗[C] S) :=
     Module.Finite.base_change C R₂ S
   let : Module.Finite R₂ (S ⊗[C] R₂) :=
@@ -461,12 +460,11 @@ private theorem normalization_finite_and_torsionFree
   let : SMul R₂ B := Algebra.toSMul
   let : Module R₂ B := Algebra.toModule
   let eNormR₂ : S ⊗[C] R₂ ≃ₐ[R₂] B :=
-    { eNorm with
-      commutes' := fun r => by
+    AlgEquiv.ofCommutes eNorm fun r => by
         change eNorm (1 ⊗ₜ[C] r) =
           finiteFieldConstantExtensionIntegralClosureRingEquiv C S N
             (1 ⊗ₜ[C] r)
-        rfl }
+        rfl
   let : Module.Finite R₂ B :=
     Module.Finite.equiv eNormR₂.toLinearEquiv
   let : Module.IsTorsionFree R₂ B := by

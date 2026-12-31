@@ -73,7 +73,7 @@ theorem planeComponentAllMomentResponse_metric_actualTaylor_retained_source_rema
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0
@@ -190,7 +190,7 @@ theorem exists_planeMetricSource_originalEdge_allMoment_maps
         ‖iteratedFDeriv ℝ r (fun z => G t z k l) y‖ ≤ Cjet r * g * (ζ * ϖ) ^ r)
     (D : ℕ) (hD : 2 ≤ D)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => h i))
     (Ledge : ∀ i j, PlaneTimeAllMomentCarrier (E := h j) (K j + 1) ϖ ρ 0 (volume.restrict (Set.Icc
       a b)) →ₗ[ℝ] PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i)) (K i) ϖ ρ 0
       (volume.restrict (Set.Icc a b)))
@@ -303,7 +303,7 @@ theorem actualPreparation_planeWeakSolution_unique (K : ι → ℕ) (Kmax : ℕ)
     intro t _
     exact hvfull.smooth.comp (contDiff_const.prodMk contDiff_id)
   have hvm : Measurable (fun p : Set.Icc a b × Vec 2 => AVenhance.streamVel (Φ m) p.1 p.2) :=
-    hvfull.smooth.continuous.measurable.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvfull.smooth.continuous.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
   have hdiv : ∀ t ∈ Set.Icc a b, ∀ x, ∑ k : Fin 2,
       fderiv ℝ (AVenhance.streamVel (Φ m) t) x (basisVec k) k = 0 := by
     intro t _ x
@@ -537,7 +537,7 @@ theorem actualPreparation_planeWeakSolution_arbitrary_subwindow_unique (K : ι �
     intro t _
     exact hvfull.smooth.comp (contDiff_const.prodMk contDiff_id)
   have hvm : Measurable (fun p : Set.Icc a b × Vec 2 => AVenhance.streamVel (Φ m) p.1 p.2) :=
-    hvfull.smooth.continuous.measurable.comp (measurable_subtype_coe.prodMap measurable_id)
+    hvfull.smooth.continuous.measurable.comp (measurable_subtypeVal.prodMap measurable_id)
   have hdiv : ∀ t ∈ Set.Icc a b, ∀ x, ∑ k : Fin 2,
       fderiv ℝ (AVenhance.streamVel (Φ m) t) x (basisVec k) k = 0 := by
     intro t _ x
@@ -988,7 +988,7 @@ theorem planeComponentAllMomentResponse_metric_actualTaylor_retained_metric_rema
           (volume.restrict (Icc a b)) x t)) (T i))
     (D : ℕ)
     (A : ∀ i j, (d : admissibleOrders K D i j) → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => E j) →L[ℝ] PiLp 2 (fun _ : Fin 2 => E i))
     (_hA : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
     (_hC : ∀ i j d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i j d t))
     (Tsource : ∀ i, (∀ j, PlaneTimeAllMomentCarrier (E := E j) (K j + 1) ϖ ρ 0

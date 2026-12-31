@@ -42,7 +42,7 @@ theorem dat_of {c : ℂ} {p : ℕ} {E V : Set ℂ} {y : M} {ψ : ℂ → ℂ} {�
     ∃ U V N ψ β, Dat Btt.Rb c p y U V N ψ β :=
   by
   obtain ⟨N, H, h1, h2, h3, h4, -, -, h5, h6, -⟩ := hψ
-  obtain ⟨w, hw, hw', -⟩ := MilS.itf.ray_zero y.2
+  obtain ⟨w, hw, hw', -⟩ := MilS.itf.ray_zero y.property
   have e : ψ β = w := tendsto_nhds_unique hl hw'
   have hm := Kf_maps hβ
   refine ⟨E, V, N, ψ, β, topQL h, h0, hK, h1, h2, h3, h4, h5, h6, hβ, ?_, hl, hr⟩
@@ -64,7 +64,7 @@ theorem dat_letter (hT : TuningClassP T 𝒦) (hP : SmallP T 𝒦) (S : SatTunin
     have e2 : HC.pt T [] i x = (T.τ i x : M) := by simp [HC.pt, TuningData.comp]
     rw [e1, e2] at h1 h2 h3 h4 h5
     obtain ⟨ψ, hψ⟩ := Fib.hyb_iff.1 h4
-    obtain ⟨w, hw, hw', -⟩ := MilS.itf.ray_zero x.2
+    obtain ⟨w, hw, hw', -⟩ := MilS.itf.ray_zero x.property
     have hwK : w ∈ ψ '' Kf (f (T.τ i x : M))^[T.period i] E :=
       by
       obtain ⟨N, H, -, -, -, -, -, -, -, h6, -⟩ := hψ

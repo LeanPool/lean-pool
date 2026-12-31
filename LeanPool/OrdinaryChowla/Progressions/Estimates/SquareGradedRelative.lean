@@ -190,7 +190,7 @@ theorem associatedGradedPieceMap_basis (j : ℕ) (i : ι) (hi : j ≤ ω i) (he 
   by_cases h : i = k
   · subst k
     simp only [he, ite_true]
-  · simp only [h, ite_false, ite_self]
+  · simp only [Ne.symm h, ite_false, ite_self]
 
 theorem associatedGradedPieceMap_range (j : ℕ) :
     LinearMap.range (F.associatedGradedPieceMap j) =

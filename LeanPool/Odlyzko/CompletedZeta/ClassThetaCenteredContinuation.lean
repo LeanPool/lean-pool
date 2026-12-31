@@ -72,9 +72,8 @@ theorem fractionalShapeCovolumeConstant_mk0_cpow
         (Real.sqrt |(discr K : ℝ)| : ℂ)) ^ s =
       CompletedZeta.discriminantFactor K s *
         ((absNorm (J : Ideal (𝓞 K)) : ℝ) : ℂ) ^ s
-  rw [Complex.mul_cpow_ofReal_nonneg
-      (by positivity : 0 ≤ (absNorm (J : Ideal (𝓞 K)) : ℝ))
-      (Real.sqrt_nonneg _),
+  rw [Complex.ofReal_mul_cpow
+      (by positivity : 0 ≤ (absNorm (J : Ideal (𝓞 K)) : ℝ)),
     ofReal_sqrt_cpow (discr_abs_pos K),
     CompletedZeta.discriminantFactor]
   ring

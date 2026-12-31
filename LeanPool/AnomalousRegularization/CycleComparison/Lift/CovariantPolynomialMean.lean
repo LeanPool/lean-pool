@@ -180,9 +180,9 @@ theorem fieldCellMean_sourceCoeff_one_independent (edge : ConstituentEdges D h) 
     intro q _
     exact ((hflux d q).continuous_fderiv (by norm_num)).clm_apply continuous_const
   have hiTerm (d : Finset.Icc 2 D) : IntegrableOn (fun z =>
-      if d.1 = 2 then ∑ q : Fin 2, fastPartial q (slowSourceFluxOrder edge η t f d q) X z
+      if d.val = 2 then ∑ q : Fin 2, fastPartial q (slowSourceFluxOrder edge η t f d q) X z
         else 0) (unitCell 2) := by
-    by_cases hd : d.1 = 2
+    by_cases hd : d.val = 2
     · simpa only [ite_eq_left hd] using Calculus.continuous_integrableOn_unitCell (hsum d)
     · simp only [ite_eq_right hd]
       exact integrable_zero _ _ _
@@ -191,7 +191,7 @@ theorem fieldCellMean_sourceCoeff_one_independent (edge : ConstituentEdges D h) 
   rw [he, ← integral_unitCell_eq_unitCube, integral_finsetSum _ (fun d _ => hiTerm d)]
   apply Finset.sum_eq_zero
   intro d _
-  by_cases hd : d.1 = 2
+  by_cases hd : d.val = 2
   · simp only [ite_eq_left hd]
     rw [integral_finsetSum _ (fun q _ => hi d q)]
     apply Finset.sum_eq_zero
@@ -363,7 +363,7 @@ theorem sourceFlux_epsPoly_good (edge : ConstituentEdges D h) (η t : ℝ)
   simp only [sourceFlux]
   refine EpsPoly.sum _ fun u _ => EpsPoly.sum _ fun d _ => EpsPoly.list_sum _ fun γ hγ =>
     EpsPoly.sum _ fun α _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   exact sourceTerm_epsPoly_good hd.1 hd.2 η t γ α (hcoeff v u d γ hγ α) hΦ k
 end
 
@@ -568,7 +568,7 @@ theorem sourceFlux_family_epsPoly_good (edge : ConstituentEdges D h) (η t : ℝ
   simp only [sourceFlux]
   refine EpsPoly.sum _ fun u _ => EpsPoly.sum _ fun d _ => EpsPoly.list_sum _ fun γ hγ =>
     EpsPoly.sum _ fun α _ => ?_
-  have hd := Finset.mem_Icc.mp d.2
+  have hd := Finset.mem_Icc.mp d.property
   exact sourceTerm_family_epsPoly_good hd.1 hd.2 η t γ α (hcoeff v u d γ hγ α) hΦ k
 end
 
@@ -588,7 +588,7 @@ theorem sourceFlux_finset_sum_smul (edge : ConstituentEdges D h) (η ε t : ℝ)
       dEpsWord η ε β (fun Y y => ∑ a ∈ s, c a • f a Y y) =
         fun Y y => ∑ a ∈ s, c a • dEpsWord η ε β (f a) Y y :=
     dEpsWord_finset_sum_smul β s c f
-      (fun a ha => (hf a ha).mono (by have hd := (Finset.mem_Icc.mp d.2).2; omega)) η ε
+      (fun a ha => (hf a ha).mono (by have hd := (Finset.mem_Icc.mp d.property).2; omega)) η ε
   simp only [sourceFlux, Finset.sum_apply, Pi.smul_apply]
   simp_rw [hw]
   simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul,

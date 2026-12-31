@@ -30,10 +30,10 @@ theorem native_unit_bounds_of_order
     (M P : SupportTilt g → Lattice → Lattice → ℝ)
     (hWithin : ∀ h x, P h x (x + (1, 0)) ≤ M h x (x + (1, 0)) ∧
       M h x (x + (0, 1)) ≤ P h x (x + (0, 1)))
-    (hCross : ∀ h k, h.1.1 < k.1.1 → ∀ x,
+    (hCross : ∀ h k, h.val.1 < k.val.1 → ∀ x,
       M k x (x + (1, 0)) ≤ P h x (x + (1, 0)) ∧
       P h x (x + (0, 1)) ≤ M k x (x + (0, 1)))
-    (h k : SupportTilt g) (hhk : h.1.1 ≤ k.1.1) (x : Lattice) :
+    (h k : SupportTilt g) (hhk : h.val.1 ≤ k.val.1) (x : Lattice) :
     M k x (x + (1, 0)) ≤ M h x (x + (1, 0)) ∧
       P k x (x + (1, 0)) ≤ M h x (x + (1, 0)) ∧
       M h x (x + (0, 1)) ≤ P k x (x + (0, 1)) ∧

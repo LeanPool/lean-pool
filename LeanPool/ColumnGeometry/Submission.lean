@@ -10,6 +10,7 @@ public import LeanPool.ColumnGeometry.PlaneSolution
 public import LeanPool.ColumnGeometry.LineSharp
 public import LeanPool.ColumnGeometry.FlagSolution
 public import LeanPool.ColumnGeometry.TranslatedTriples
+public import LeanPool.ColumnGeometry.PairLabelBounds
 meta import LeanPoolLinters.Challenge
 
 /-!
@@ -18,6 +19,8 @@ meta import LeanPoolLinters.Challenge
 The length-48 extrema allow repeated columns. The length-43 exclusion assumes
 projectivity. The flag problem fixes all eight rows and their all-one extension.
 The two translated counts use every additive target, including zero.
+Pair sums count positions i < j. The bounds concern a nonzero target and the
+four targets in a two-dimensional subspace of the dual.
 -/
 
 challenge_pair
@@ -82,3 +85,17 @@ public theorem problem_translated_triples :
       6 * (∑ i, ∑ j, ∑ k, if i < j ∧ j < k ∧ label C i ≠ u ∧ label C j ≠ u ∧ label C k ≠ u
         then hit i j k else 0) = 420 - 80 * m - 6 * m * p + 2 * m ^ 3 :=
   Triple48.totals
+
+public theorem problem_one_label :
+    ∀ (C : Code) (a : C →+ ZMod 2) (_d : Module.finrank (ZMod 2) C = 8)
+      (_hw : AllowedWeights C) (_ha : a ≠ 0),
+      PairEnergy.count C 0 - 8 ≤ PairEnergy.count C a ∧
+        PairEnergy.count C a + PairEnergy.count C 0 ≤ 16 :=
+  LeanPool.ColumnGeometry.PairEnergy.oneLabel
+
+public theorem problem_four_labels :
+    ∀ (C : Code) (a b : C →+ ZMod 2) (_d : Module.finrank (ZMod 2) C = 8)
+      (_hw : AllowedWeights C) (_ha : a ≠ 0) (_hb : b ≠ 0) (_hne : a ≠ b),
+      PairEnergy.count C 0 + PairEnergy.count C a + PairEnergy.count C b +
+        PairEnergy.count C (a + b) ≤ 25 :=
+  LeanPool.ColumnGeometry.PairEnergy.fourLabels

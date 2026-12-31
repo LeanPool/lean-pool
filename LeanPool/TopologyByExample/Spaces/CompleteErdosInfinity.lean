@@ -44,7 +44,7 @@ def ofErdos (x : CompleteErdosSpace) : CompleteErdosInfinity :=
 
 /-- The inclusion is continuous. -/
 theorem continuous_ofErdos : Continuous ofErdos :=
-  (NormInfinity.continuous_embed.comp continuous_subtype_val).subtype_mk _
+  (NormInfinity.continuous_embed.comp continuous_subtypeVal).subtype_mk _
 
 /-- The inclusion is injective. -/
 theorem ofErdos_injective : Function.Injective ofErdos := by
@@ -146,7 +146,7 @@ theorem continuous_punctureRecover : Continuous punctureRecover := by
   apply continuous_iff_continuousAt.mpr
   intro z
   exact ((NormInfinity.continuousAt_recover (snd_ne_zero z.property)).comp
-    continuous_subtype_val.continuousAt).comp continuous_subtype_val.continuousAt
+    continuous_subtypeVal.continuousAt).comp continuous_subtypeVal.continuousAt
 
 /-- Recovery is injective on the punctured extension. -/
 theorem punctureRecover_injective : Function.Injective punctureRecover := by

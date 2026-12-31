@@ -75,7 +75,7 @@ theorem edgeBoundary_component_subset (B : Set (Edge G))
   have hadj : (G.deleteEdges (Subtype.val '' B)).Adj a b := by
     rw [SimpleGraph.deleteEdges_adj]
     refine ⟨?_, ?_⟩
-    · have := e.2
+    · have := e.property
       rw [hab, SimpleGraph.mem_edgeSet] at this
       exact this
     · rintro ⟨e', he', he'eq⟩

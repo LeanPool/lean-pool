@@ -92,7 +92,7 @@ theorem measurableSet_entries {P : CycPlan ℕ (k + 2) β} (hP : PlanFin P) {K :
     rw [this]
     have hE : recTuple P.junk K (P.envFinal ν) = fun m : Fin K => P.E (rule P ν) m := by
       funext m
-      exact coord_envFinal_of_good_pf hP hν (lt_of_lt_of_le (by exact_mod_cast m.2) hK)
+      exact coord_envFinal_of_good_pf hP hν (lt_of_lt_of_le (by exact_mod_cast m.isLt) hK)
     rw [hE]
   rw [e]
   exact measurableSet_cycGood.inter h1
@@ -151,7 +151,7 @@ theorem measurableSet_preimage_lam (hP : PlanFin P) (hNm : Measurable N) (h𝒢 
           funext m
           have := hle.1 hlam
           rw [hng] at this ⊢
-          exact coord_trunc_of_lam_le hP hg hK this m.2
+          exact coord_trunc_of_lam_le hP hg hK this m.isLt
         rw [hE]; exact ((hS _).1 hω).2
       · rintro ⟨hg, hmem, hlam⟩
         have hng : cycNgood N ω = N ω := by simp [cycNgood, hg]
@@ -161,7 +161,7 @@ theorem measurableSet_preimage_lam (hP : PlanFin P) (hNm : Measurable N) (h𝒢 
           funext m
           have := hle.1 hlam
           rw [hng] at this ⊢
-          exact coord_trunc_of_lam_le hP hg hK this m.2
+          exact coord_trunc_of_lam_le hP hg hK this m.isLt
         rw [hE] at hmem; exact hmem
     rw [hset]
     exact hgoodF.inter ((measurableSet_trunc_cycMultiFilt 𝒢₀ P hNm h𝒢 Pr t hΨ).inter (hT t))

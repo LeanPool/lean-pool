@@ -33,19 +33,20 @@ open scoped Classical in
 private def regroup (r n N : ℕ) :
     (Σ t : Pattern n N, States r (fun i => (t i).val)) ≃ (Fin n → LevelLE r N) := by
   let f (z : Σ t : Pattern n N, States r (fun i => (t i).val)) (j : Fin n) : LevelLE r N :=
-    ⟨(z.2 j).val, (z.2 j).2.le.trans (Nat.le_of_lt_succ (z.1 j).isLt)⟩
+    ⟨(z.2 j).val, (z.2 j).property.le.trans (Nat.le_of_lt_succ (z.1 j).isLt)⟩
   refine Equiv.ofBijective f ⟨?_, ?_⟩
   · rintro ⟨t, x⟩ ⟨s, y⟩ h
     have he (j) : (x j).val = (y j).val := congrArg Subtype.val (congrFun h j)
     have hts : t = s := by
       funext j
       apply Fin.ext
-      exact (x j).2.symm.trans ((congrArg (fun w : Wedge r => energy w.val) (he j)).trans (y j).2)
+      exact (x j).property.symm.trans ((congrArg (fun w : Wedge r => energy w.val) (he j)).trans
+          (y j).property)
     subst s
     have : x = y := funext fun j => Subtype.ext (he j)
     rw [this]
   · intro y
-    let t (j : Fin n) : Fin (N + 1) := ⟨energy (y j).val.val, Nat.lt_succ_of_le (y j).2⟩
+    let t (j : Fin n) : Fin (N + 1) := ⟨energy (y j).val.val, Nat.lt_succ_of_le (y j).property⟩
     exact ⟨⟨t, fun j => ⟨(y j).val, rfl⟩⟩, rfl⟩
 
 open scoped Classical in
@@ -74,7 +75,7 @@ theorem fusion_terms {e : A → ℕ} (c : Fin n → F) (hc : Function.Injective 
   simp only [fusedTerm, mul_sum, map_sum, map_mul]
   refine sum_congr rfl fun b _ => ?_
   have hh (j : Fin n) : ((regroup r n N ⟨t, b⟩) j).val = (b j).val := rfl
-  simp only [hh, outerForm, show ∀ j, energy (b j).val.val = (t j).val from fun j => (b j).2]
+  simp only [hh, outerForm, show ∀ j, energy (b j).val.val = (t j).val from fun j => (b j).property]
   ring
 
 open scoped Classical in

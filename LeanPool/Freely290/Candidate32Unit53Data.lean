@@ -24,11 +24,9 @@ namespace Freely290
 def candidate32Unit53Unit : Matrix (Fin 4) (Fin 4) ℤ :=
   ![![0, 0, 5, 0], ![2, -3, 0, -14], ![0, 0, 0, -50], ![-1, -1, 0, -3]]
 
-/-- The indexed forms or coordinate frames used in candidate 32 unit 53 frame. -/
-def candidate32Unit53Frame (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
-  (if r.val < 119 then
-    (if r.val < 59 then
-      (if r.val < 29 then
+/-- Chunk 0 of the table `candidate32Unit53Frame`. -/
+def candidate32Unit53FrameChunk0 (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
+  if r.val < 29 then
         (#[![![135, 60, -220, 0], ![-12, -182, -57, 742], ![0, 0, 0, 2650],
                   ![-64, 1, -39, 159]],
                 ![![220, -60, -135, 0], ![-18, -183, 52, -742], ![0, 0, 0, -2650],
@@ -151,9 +149,11 @@ def candidate32Unit53Frame (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
                 ![![18, 163, -207, -483], ![-143, -73, -78, 1673], ![-26, 59, 34, 2111],
                   ![37, -33, -28, 1083]]] :
               Array (Matrix (Fin 4) (Fin 4) ℤ)).getD
-          (r.val - 29) 0)
-    else
-      (if r.val < 89 then
+          (r.val - 29) 0
+
+/-- Chunk 1 of the table `candidate32Unit53Frame`. -/
+def candidate32Unit53FrameChunk1 (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
+  if r.val < 89 then
         (#[![![165, 45, 170, 2415], ![-130, 85, 115, -385], ![-10, -75, 70, -1375],
                   ![-40, -35, 15, 1125]],
                 ![![4, 24, 9, 5796], ![-36, 49, 184, -224], ![99, 64, 24, -179],
@@ -278,10 +278,11 @@ def candidate32Unit53Frame (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
                 ![![0, 0, 265, 0], ![15, -170, 0, 2030], ![-80, -65, 0, -1375],
                   ![-55, 5, 0, 1125]]] :
               Array (Matrix (Fin 4) (Fin 4) ℤ)).getD
-          (r.val - 89) 0))
-  else
-    (if r.val < 179 then
-      (if r.val < 149 then
+          (r.val - 89) 0
+
+/-- Chunk 2 of the table `candidate32Unit53Frame`. -/
+def candidate32Unit53FrameChunk2 (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
+  if r.val < 149 then
         (#[![![105, -215, -30, -2415], ![-85, 10, -165, -1225], ![-105, -50, 30, -235],
                   ![-10, -30, -35, 1290]],
                 ![![135, 60, -10, 4830], ![-18, -8, -193, 98], ![4, -116, -16, 626],
@@ -406,9 +407,11 @@ def candidate32Unit53Frame (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
                 ![![18, 228, 23, -2898], ![-35, -90, -30, -3640], ![102, -33, 42, -787],
                   ![-29, -14, 66, -366]]] :
               Array (Matrix (Fin 4) (Fin 4) ℤ)).getD
-          (r.val - 149) 0)
-    else
-      (if r.val < 209 then
+          (r.val - 149) 0
+
+/-- Chunk 3 of the table `candidate32Unit53Frame`. -/
+def candidate32Unit53FrameChunk3 (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
+  if r.val < 209 then
         (#[![![60, -240, -95, 0], ![-78, 47, -168, -742], ![0, 0, 0, -2650],
                   ![59, 29, -36, -159]],
                 ![![33, -192, -122, -2898], ![-86, -126, 69, 2156], ![94, -41, 54, 731],
@@ -533,7 +536,13 @@ def candidate32Unit53Frame (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
                 ![![170, 105, -135, -2415], ![-65, 30, 75, -3605], ![40, -100, 15, -1145],
                   ![-45, -20, -50, -600]]] :
               Array (Matrix (Fin 4) (Fin 4) ℤ)).getD
-          (r.val - 209) 0)))
+          (r.val - 209) 0
+
+/-- The indexed forms or coordinate frames used in candidate 32 unit 53 frame. -/
+def candidate32Unit53Frame (r : Fin 239) : Matrix (Fin 4) (Fin 4) ℤ :=
+  (if r.val < 119 then
+    (if r.val < 59 then candidate32Unit53FrameChunk0 r else candidate32Unit53FrameChunk1 r) else
+    (if r.val < 179 then candidate32Unit53FrameChunk2 r else candidate32Unit53FrameChunk3 r))
 
 /-- The candidate 32 unit 53 form data used in the quadratic-form certificates. -/
 def candidate32Unit53Form (r : Fin 239) : Fin 4 → ℤ :=
@@ -744,12 +753,9 @@ def candidate32Unit53Start (r : Fin 53) : ℕ :=
           Array (ℕ)).getD
       (r.val - 26) 0)
 
-/-- The packed integer data used for candidate 32 unit 53 word. -/
-def candidate32Unit53Word (r : ℕ) : ℕ :=
-  (if r < 547 then
-    (if r < 273 then
-      (if r < 136 then
-        (if r < 68 then
+/-- Chunk 0 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk0 (r : ℕ) : ℕ :=
+  if r < 68 then
           (if r < 34 then
             (if r < 17 then
               (#[1695131890534467618712300647608569448428462940906551586304,
@@ -914,9 +920,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       30083523395968426860843908001800958062219163175961514027,
                       590395030482541589155776195478359508667153724234151706485] :
                     Array (ℕ)).getD
-                (r - 119) 0)))
-      else
-        (if r < 204 then
+                (r - 119) 0))
+
+/-- Chunk 1 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk1 (r : ℕ) : ℕ :=
+  if r < 204 then
           (if r < 170 then
             (if r < 153 then
               (#[2427472955742511071840769165082480509610455775513907894784,
@@ -1082,10 +1090,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       155171663002408055404422220860906863015855031152317303808,
                       147125194496905820822819937289927169308929641782600214874] :
                     Array (ℕ)).getD
-                (r - 255) 0))))
-    else
-      (if r < 410 then
-        (if r < 341 then
+                (r - 255) 0))
+
+/-- Chunk 2 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk2 (r : ℕ) : ℕ :=
+  if r < 341 then
           (if r < 307 then
             (if r < 290 then
               (#[12349724717693700308310585957840420146405217476281180,
@@ -1251,9 +1260,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       122600073003962061997898655045588486302628960970367112013,
                       2992201742434948924173676465578637888544549654321185161280] :
                     Array (ℕ)).getD
-                (r - 392) 0)))
-      else
-        (if r < 478 then
+                (r - 392) 0))
+
+/-- Chunk 3 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk3 (r : ℕ) : ℕ :=
+  if r < 478 then
           (if r < 444 then
             (if r < 427 then
               (#[12940616332599590330138030547815915749585636463585787904,
@@ -1419,11 +1430,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       478932625051936445148578990085797731717121364828291378,
                       41013545807919249324809001274110062371429960481894] :
                     Array (ℕ)).getD
-                (r - 529) 0)))))
-  else
-    (if r < 820 then
-      (if r < 683 then
-        (if r < 615 then
+                (r - 529) 0))
+
+/-- Chunk 4 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk4 (r : ℕ) : ℕ :=
+  if r < 615 then
           (if r < 581 then
             (if r < 564 then
               (#[382914165099984129220213648836257016414559689336064,
@@ -1588,9 +1599,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       3891717228392199295495714336187077309412553813327887,
                       3947713418132824179464424644740101786489195481256732805897] :
                     Array (ℕ)).getD
-                (r - 666) 0)))
-      else
-        (if r < 751 then
+                (r - 666) 0))
+
+/-- Chunk 5 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk5 (r : ℕ) : ℕ :=
+  if r < 751 then
           (if r < 717 then
             (if r < 700 then
               (#[4650616640216279416739736619060981738251524407439858033,
@@ -1756,10 +1769,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       7483636878300948771862533663472736307578006072311549184,
                       4413622409944390765606311584321011062348682874366984267] :
                     Array (ℕ)).getD
-                (r - 802) 0))))
-    else
-      (if r < 957 then
-        (if r < 888 then
+                (r - 802) 0))
+
+/-- Chunk 6 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk6 (r : ℕ) : ℕ :=
+  if r < 888 then
           (if r < 854 then
             (if r < 837 then
               (#[1691884449897358307445630765615483478185927205103398947840,
@@ -1925,9 +1939,11 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       594144705451589199748426109060920364921154610799853971975,
                       784637717157411557189120488314539127391186074619181141256] :
                     Array (ℕ)).getD
-                (r - 939) 0)))
-      else
-        (if r < 1025 then
+                (r - 939) 0))
+
+/-- Chunk 7 of the table `candidate32Unit53Word`. -/
+def candidate32Unit53WordChunk7 (r : ℕ) : ℕ :=
+  if r < 1025 then
           (if r < 991 then
             (if r < 974 then
               (#[944597560267630892970236976473700021356218565419857870990,
@@ -2092,7 +2108,17 @@ def candidate32Unit53Word (r : ℕ) : ℕ :=
                       1765435665447723354009943554480476923325643550031105370717,
                       2158615750486433636669468515579270811320076578881284737806, 4034] :
                     Array (ℕ)).getD
-                (r - 1076) 0))))))
+                (r - 1076) 0))
+
+/-- The packed integer data used for candidate 32 unit 53 word. -/
+def candidate32Unit53Word (r : ℕ) : ℕ :=
+  (if r < 547 then
+    (if r < 273 then
+      (if r < 136 then candidate32Unit53WordChunk0 r else candidate32Unit53WordChunk1 r) else
+      (if r < 410 then candidate32Unit53WordChunk2 r else candidate32Unit53WordChunk3 r)) else
+    (if r < 820 then
+      (if r < 683 then candidate32Unit53WordChunk4 r else candidate32Unit53WordChunk5 r) else
+      (if r < 957 then candidate32Unit53WordChunk6 r else candidate32Unit53WordChunk7 r)))
 
 /-- The candidate 32 unit 53 select data used in the quadratic-form certificates. -/
 def candidate32Unit53Select (a b c : Fin 53) : Fin 239 :=

@@ -50,7 +50,7 @@ theorem EquivariantStructure.IsSmooth.of_openCover
     {ι : Type*} (U : ι → Opens M) (hcover : ∀ x, ∃ i, x ∈ U i)
     [∀ i, MulAction G (U i)] [∀ i, ContinuousSMul G (U i)]
     (heq : ∀ (i : ι) (g : G) (x : U i), ((g • x : U i) : M) = g • (x : M))
-    (hσ : ∀ i, (σ.modelPullback (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, M))
+    (hσ : ∀ i, (σ.modelPullback (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, M))
       (heq i)).IsSmooth (n := n) (r := r) IG) :
     σ.IsSmooth (n := n) (r := r) IG := by
   classical
@@ -67,9 +67,9 @@ theorem EquivariantStructure.IsSmooth.of_openCover
   let lift : W → G × U i := fun z ↦ (z.val.1, ⟨z.val.2, z.property⟩)
   have hlift : ContMDiff (IG.prod I) (IG.prod I) ∞ lift := by
     apply ContMDiff.prodMk
-    · exact contMDiff_fst.comp contMDiff_subtype_val
+    · exact contMDiff_fst.comp contMDiff_subtypeVal
     · apply (ContMDiff.subtypeVal_comp_iff (U i) _).mp
-      exact contMDiff_snd.comp contMDiff_subtype_val
+      exact contMDiff_snd.comp contMDiff_subtypeVal
   -- Restriction uses the very same two native frames and their original matrix columns.
   have hePullback : MemTrivializationAtlas (e.pullback u) := ⟨e, he, rfl⟩
   have hfPullback : MemTrivializationAtlas (f.pullback u) := ⟨f, hf, rfl⟩
@@ -77,8 +77,8 @@ theorem EquivariantStructure.IsSmooth.of_openCover
   let S : Set W := {z | z.val.2 ∈ e.baseSet ∧ z.val.1 • z.val.2 ∈ f.baseSet}
   have hbase : Continuous (fun z : G × M ↦ z.1 • z.2) := continuous_smul
   have hS : IsOpen S :=
-    (e.open_baseSet.preimage (continuous_snd.comp continuous_subtype_val)).inter
-      (f.open_baseSet.preimage (hbase.comp continuous_subtype_val))
+    (e.open_baseSet.preimage (continuous_snd.comp continuous_subtypeVal)).inter
+      (f.open_baseSet.preimage (hbase.comp continuous_subtypeVal))
   have hsmooth := hcolumns.comp hlift.contMDiffOn (s := S) (by
     intro z hz
     exact ⟨hz.1, by

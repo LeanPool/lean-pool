@@ -60,20 +60,20 @@ theorem mem_escQ_iff {j : ℕ} {u : EscV k} {x : EscV k} :
 
 /-- **Exit geometry.** -/
 theorem exit_geom {j : ℕ} (hj : 4 ≤ j) {u : EscV k} (y : CycPath (k + 2)) {S : ℝ≥0}
-    (hS : 0 < S) (hy0 : y.1.fn 0 ∈ escQ j u)
-    (hbox : ∀ s : ℝ≥0, s ≤ S → y.1.fn s ∈ escBigBox j u) (hout : y.1.fn S ∉ escQ j u) :
-    ∃ r : ℝ≥0, 0 < r ∧ r ≤ S ∧ (∀ s : ℝ≥0, s < r → y.1.fn s ∈ escQ j u) ∧
-      y.1.fn r ∈ escFace j u ∧ escExit (escQ j u) y.1.fn = r := by
+    (hS : 0 < S) (hy0 : y.val.fn 0 ∈ escQ j u)
+    (hbox : ∀ s : ℝ≥0, s ≤ S → y.val.fn s ∈ escBigBox j u) (hout : y.val.fn S ∉ escQ j u) :
+    ∃ r : ℝ≥0, 0 < r ∧ r ≤ S ∧ (∀ s : ℝ≥0, s < r → y.val.fn s ∈ escQ j u) ∧
+      y.val.fn r ∈ escFace j u ∧ escExit (escQ j u) y.val.fn = r := by
   classical
-  set G : Set ℝ≥0 := {r | 0 < r ∧ y.1.fn r ∉ escQ j u} with hG
+  set G : Set ℝ≥0 := {r | 0 < r ∧ y.val.fn r ∉ escQ j u} with hG
   have hSG : S ∈ G := ⟨hS, hout⟩
   set r₀ := sInf G with hr₀
   have hbdd : BddBelow G := ⟨0, fun r _ => zero_le⟩
   have hr₀S : r₀ ≤ S := csInf_le hbdd hSG
   have hlt : ∀ s, s < r₀ → s ∉ G := fun s hs hsG => absurd (csInf_le hbdd hsG) (not_le.2 hs)
   -- `y r₀ ∉ Q`
-  have hyr₀ : y.1.fn r₀ ∉ escQ j u := by
-    obtain ⟨u', hu', hsub⟩ := mem_nhdsGE_iff_exists_Ico_subset.mp (y.1.rc r₀)
+  have hyr₀ : y.val.fn r₀ ∉ escQ j u := by
+    obtain ⟨u', hu', hsub⟩ := mem_nhdsGE_iff_exists_Ico_subset.mp (y.val.rc r₀)
     obtain ⟨g, hgG, hgu⟩ := exists_lt_of_csInf_lt ⟨S, hSG⟩ (lt_of_lt_of_le hu' le_rfl : r₀ < u')
     have hg0 : r₀ ≤ g := csInf_le hbdd hgG
     have := hsub ⟨hg0, hgu⟩
@@ -85,7 +85,7 @@ theorem exit_geom {j : ℕ} (hj : 4 ≤ j) {u : EscV k} (y : CycPath (k + 2)) {S
     rw [h0] at hyr₀
     exact hyr₀ hy0
   have hr₀G : r₀ ∈ G := ⟨hr₀pos, hyr₀⟩
-  have hbefore : ∀ s : ℝ≥0, s < r₀ → y.1.fn s ∈ escQ j u := by
+  have hbefore : ∀ s : ℝ≥0, s < r₀ → y.val.fn s ∈ escQ j u := by
     intro s hs
     have hsG := hlt s hs
     by_cases hs0 : 0 < s
@@ -94,14 +94,14 @@ theorem exit_geom {j : ℕ} (hj : 4 ≤ j) {u : EscV k} (y : CycPath (k + 2)) {S
     · have : s = 0 := le_antisymm (not_lt.1 hs0) zero_le
       rw [this]; exact hy0
   have hne : (𝓝[<] r₀).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, hr₀pos⟩
-  obtain ⟨s₁, hs₁, hs₁lt⟩ := ((y.1.eventually_left hr₀pos).and
+  obtain ⟨s₁, hs₁, hs₁lt⟩ := ((y.val.eventually_left hr₀pos).and
     (self_mem_nhdsWithin (a := r₀) (s := Iio r₀))).exists
-  have hlQ : y.1.left r₀ ∈ escQ j u := by rw [← hs₁]; exact hbefore s₁ hs₁lt
-  have hne2 : y.1.left r₀ ≠ y.1.fn r₀ := fun h => hyr₀ (h ▸ hlQ)
-  have hdisc : r₀ ∈ CDisc y.1.fn := (y.1.mem_CDisc_iff hr₀pos).2 hne2
-  have hsum := y.2 r₀ hdisc
-  set a := y.1.fn r₀ with ha
-  set l := y.1.left r₀ with hl
+  have hlQ : y.val.left r₀ ∈ escQ j u := by rw [← hs₁]; exact hbefore s₁ hs₁lt
+  have hne2 : y.val.left r₀ ≠ y.val.fn r₀ := fun h => hyr₀ (h ▸ hlQ)
+  have hdisc : r₀ ∈ CDisc y.val.fn := (y.val.mem_CDisc_iff hr₀pos).2 hne2
+  have hsum := y.property r₀ hdisc
+  set a := y.val.fn r₀ with ha
+  set l := y.val.left r₀ with hl
   have haB : a ∈ escBigBox j u := hbox r₀ hr₀S
   have ha0 : a 0 < u 0 + 2 ^ j / 2 := by
     by_contra h
@@ -135,7 +135,7 @@ theorem exit_geom {j : ℕ} (hj : 4 ≤ j) {u : EscV k} (y : CycPath (k + 2)) {S
       rw [hpm]
       rw [hpow] at ha0 hl0
       omega
-    · have e : y.1.fn r₀ c = l c := hac c hc
+    · have e : y.val.fn r₀ c = l c := hac c hc
       rw [e]
       exact (mem_escQ_iff.1 hlQ).1.2 c hc
   · apply le_antisymm

@@ -76,7 +76,7 @@ lemma Resolution.eventually_tuned (L : ℝ) (d : ℕ) :
   · apply (le_div_iff₀ hB).mpr
     refine le_of_eq_of_le ?_ hfee
     dsimp
-    rw [show -(3 * b) = ((3 : ℕ) : ℝ) * (-b) by norm_num, exp_nat_mul]
+    rw [show -(3 * b) = ((3 : ℕ) : ℝ) * (-b) by norm_num, exp_natCast_mul]
     field_simp
     ring
   · refine le_of_eq_of_le ?_ (hlen.trans hb')

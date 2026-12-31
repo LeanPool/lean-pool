@@ -47,7 +47,7 @@ theorem one_measure_grid {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) {C :
       (-1 : ℝ) < 0 by norm_num))
     convert hh using 1
     ext m
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   let f (q : ℕ × ℤ) := oneIndexWeight q.1 * oneIndexWeight q.2

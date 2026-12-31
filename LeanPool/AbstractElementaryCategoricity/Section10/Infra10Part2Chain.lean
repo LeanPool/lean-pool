@@ -298,38 +298,39 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   let M := Chain102.MM lam0 Λ
   let ι := Set.Iic δ
   let sop : ι → S → S × M := fun β s =>
-    if h : ∃ F, s = some F ∧ F.Valid ∧ β.1 < δ then
-      (some (Classical.choose (step β.1 (Classical.choose_spec h).2.2 (Classical.choose h)
+    if h : ∃ F, s = some F ∧ F.Valid ∧ β.val < δ then
+      (some (Classical.choose (step β.val (Classical.choose_spec h).2.2 (Classical.choose h)
         (Classical.choose_spec h).2.1)),
-       (Classical.choose (Classical.choose_spec (step β.1 (Classical.choose_spec h).2.2
+       (Classical.choose (Classical.choose_spec (step β.val (Classical.choose_spec h).2.2
           (Classical.choose h) (Classical.choose_spec h).2.1)),
-        Classical.choose (Classical.choose_spec (Classical.choose_spec (step β.1
+        Classical.choose (Classical.choose_spec (Classical.choose_spec (step β.val
           (Classical.choose_spec h).2.2 (Classical.choose h) (Classical.choose_spec h).2.1)))))
     else (none, Chain102.idMM)
   let junk : M := (fun _ => x0, fun _ _ => x0)
   let lop : (k : ι) → (Set.Iio k → S) → (Set.Iio k → Set.Iio k → M) → S × (Set.Iio k → M) :=
     fun k cf mf =>
       if h : (∀ j, Chain102.OV (cf j)) ∧ (∀ i j, i ≤ j → Chain102.OMap (cf i) (cf j) (mf i j)) ∧
-          (∀ i j l, i ≤ j → j ≤ l → mf i l = Chain102.compMM (mf i j) (mf j l)) ∧ k.1 ≠ 0 then
-        have hex := Chain102.fan_limit (Λ := Λ) hL k.1 h.2.2.2 (k.2.trans hδ)
-          (fun i hi => (cf ⟨⟨i, hi.le.trans k.2⟩, hi⟩).getD F0)
-          (fun i j hi hj => mf ⟨⟨i, hi.le.trans k.2⟩, hi⟩ ⟨⟨j, hj.le.trans k.2⟩, hj⟩)
+          (∀ i j l, i ≤ j → j ≤ l → mf i l = Chain102.compMM (mf i j) (mf j l)) ∧ k.val ≠ 0 then
+        have hex := Chain102.fan_limit (Λ := Λ) hL k.val h.2.2.2 (k.property.trans hδ)
+          (fun i hi => (cf ⟨⟨i, hi.le.trans k.property⟩, hi⟩).getD F0)
+          (fun i j hi hj => mf ⟨⟨i, hi.le.trans k.property⟩, hi⟩ ⟨⟨j, hj.le.trans k.property⟩, hj⟩)
           (fun i hi => by
-            obtain ⟨F, hF, hv⟩ := h.1 ⟨⟨i, hi.le.trans k.2⟩, hi⟩
+            obtain ⟨F, hF, hv⟩ := h.1 ⟨⟨i, hi.le.trans k.property⟩, hi⟩
             rw [Chain102.getD_of_eq hF]; exact hv)
           (fun i j hi hj hij => by
-            obtain ⟨F, F', hF, hF', hm⟩ := h.2.1 ⟨⟨i, hi.le.trans k.2⟩, hi⟩ ⟨⟨j,
-              hj.le.trans k.2⟩, hj⟩ hij
+            obtain ⟨F, F', hF, hF', hm⟩ := h.2.1 ⟨⟨i, hi.le.trans k.property⟩, hi⟩ ⟨⟨j,
+              hj.le.trans k.property⟩, hj⟩ hij
             rw [Chain102.getD_of_eq hF, Chain102.getD_of_eq hF']; exact hm)
           (fun i j l hi hj hl hij hjl => h.2.2.1 _ _ _ hij hjl)
         (some (Classical.choose hex), fun j =>
-          Classical.choose (Classical.choose_spec hex) j.1.1 j.2)
+          Classical.choose (Classical.choose_spec hex) j.val.val j.property)
       else (none, fun _ => junk)
   have hsop : ∀ β s, Chain102.Arr s (sop β s).1 (sop β s).2 := by
     intro β s
-    by_cases h : ∃ F, s = some F ∧ F.Valid ∧ β.1 < δ
+    by_cases h : ∃ F, s = some F ∧ F.Valid ∧ β.val < δ
     · simp only [sop, dite_eq_left h]
-      have hs := Classical.choose_spec (step β.1 (Classical.choose_spec h).2.2 (Classical.choose h)
+      have hs := Classical.choose_spec
+        (step β.val (Classical.choose_spec h).2.2 (Classical.choose h)
         (Classical.choose_spec h).2.1)
       obtain ⟨hv, hm, -⟩ := Classical.choose_spec (Classical.choose_spec hs)
       intro _
@@ -345,14 +346,14 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       (∀ i j, i ≤ j → Chain102.compMM (mf i j) ((lop k cf mf).2 j) = (lop k cf mf).2 i) := by
     intro k hk hs cf mf harr hid hcomp
     by_cases h : (∀ j, Chain102.OV (cf j)) ∧ (∀ i j, i ≤ j → Chain102.OMap (cf i) (cf j) (mf i j)) ∧
-          (∀ i j l, i ≤ j → j ≤ l → mf i l = Chain102.compMM (mf i j) (mf j l)) ∧ k.1 ≠ 0
+          (∀ i j l, i ≤ j → j ≤ l → mf i l = Chain102.compMM (mf i j) (mf j l)) ∧ k.val ≠ 0
     · simp only [lop, dite_eq_left h]
       refine ⟨fun j _ => ⟨h.1 j, ?_⟩, fun i j hij =>
-        (Chain102.choose_maps _).2 i.1.1 j.1.1 i.2 j.2 hij⟩
+        (Chain102.choose_maps _).2 i.val.val j.val.val i.property j.property hij⟩
       obtain ⟨F, hF, -⟩ := h.1 j
       refine ⟨F, _, hF, rfl, ?_⟩
       rw [← Chain102.getD_of_eq (F0 := F0) hF]
-      exact (Chain102.choose_maps _).1 j.1.1 j.2
+      exact (Chain102.choose_maps _).1 j.val.val j.property
     · simp only [lop, dite_eq_right h]
       exact ⟨fun j hv => (by obtain ⟨F, hF, -⟩ := hv; cases hF), fun i j _ => rfl⟩
   have hEng := infra_78_coherent_chain_engine (some F0) Chain102.idMM Chain102.compMM sop lop
@@ -371,11 +372,12 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       have h1 := (infra_78_engine_succ_eq (some F0) Chain102.idMM Chain102.compMM sop lop hβ).1
       rw [← hc] at h1
       obtain ⟨F, hF, hv⟩ := IH β hβ.lt
-      have hcond : ∃ F, c β = some F ∧ F.Valid ∧ β.1 < δ :=
-        ⟨F, hF, hv, lt_of_lt_of_le (show β.1 < k.1 from hβ.lt) k.2⟩
+      have hcond : ∃ F, c β = some F ∧ F.Valid ∧ β.val < δ :=
+        ⟨F, hF, hv, lt_of_lt_of_le (show β.val < k.val from hβ.lt) k.property⟩
       rw [h1]
       simp only [sop, dite_eq_left hcond]
-      exact ⟨_, rfl, (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (step β.1
+      exact ⟨_, rfl, (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
+        (step β.val
         (Classical.choose_spec hcond).2.2 (Classical.choose hcond)
         (Classical.choose_spec hcond).2.1)))).1⟩
     by_cases hmin : IsMin k
@@ -384,19 +386,19 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       exact ⟨F0, h1, h0⟩
     · have h1 := (infra_78_engine_lim_eq (some F0) Chain102.idMM Chain102.compMM sop lop hmin hs).1
       rw [← hc, ← hm] at h1
-      have hk0 : k.1 ≠ 0 := by
+      have hk0 : k.val ≠ 0 := by
         intro h0'
         apply hmin
         intro b _
-        change k.1 ≤ b.1
-        rw [h0']; exact (zero_le : (0 : Ordinal) ≤ b.1)
-      have hcond : (∀ j : Set.Iio k, Chain102.OV (c j.1)) ∧
-          (∀ i j : Set.Iio k, i ≤ j → Chain102.OMap (c i.1) (c j.1) (m i.1 j.1)) ∧
+        change k.val ≤ b.val
+        rw [h0']; exact (zero_le : (0 : Ordinal) ≤ b.val)
+      have hcond : (∀ j : Set.Iio k, Chain102.OV (c j.val)) ∧
+          (∀ i j : Set.Iio k, i ≤ j → Chain102.OMap (c i.val) (c j.val) (m i.val j.val)) ∧
           (∀ i j l : Set.Iio k, i ≤ j → j ≤ l →
-            m i.1 l.1 = Chain102.compMM (m i.1 j.1) (m j.1 l.1)) ∧
-          k.1 ≠ 0 :=
-        ⟨fun j => IH j.1 j.2, fun i j hij => (hA i.1 j.1 hij (IH j.1 j.2)).2,
-          fun i j l hij hjl => hC i.1 j.1 l.1 hij hjl, hk0⟩
+            m i.val l.val = Chain102.compMM (m i.val j.val) (m j.val l.val)) ∧
+          k.val ≠ 0 :=
+        ⟨fun j => IH j.val j.property, fun i j hij => (hA i.val j.val hij (IH j.val j.property)).2,
+          fun i j l hij hjl => hC i.val j.val l.val hij hjl, hk0⟩
       rw [h1]
       simp only [lop, dite_eq_left hcond]
       refine ⟨_, rfl, ?_⟩
@@ -408,7 +410,7 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     if h : j ≤ δ ∧ k ≤ δ then (m ⟨j, h.1⟩ ⟨k, h.2⟩).2 else fun _ => id
   have h0δ : (0 : Ordinal) ≤ δ := (zero_le : (0 : Ordinal) ≤ δ)
   refine ⟨Fo, eo, mo, ?_, ?_, ?_, ?_, ?_⟩
-  · have hmin0 : IsMin (⟨0, h0δ⟩ : ι) := fun b _ => (zero_le : (0 : Ordinal) ≤ b.1)
+  · have hmin0 : IsMin (⟨0, h0δ⟩ : ι) := fun b _ => (zero_le : (0 : Ordinal) ≤ b.val)
     have h1 := (infra_78_engine_min_eq (some F0) Chain102.idMM Chain102.compMM sop lop hmin0).1
     rw [← hc] at h1
     simp only [Fo, dite_eq_left h0δ]
@@ -436,20 +438,20 @@ theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     let kk : ι := ⟨j + 1, hj1⟩
     have hβk : β ⋖ kk := by
       refine ⟨show j < j + 1 from Order.lt_add_one_iff.2 le_rfl, fun x h1 h2 => ?_⟩
-      have h1' : j < x.1 := h1
-      have h2' : x.1 < j + 1 := h2
+      have h1' : j < x.val := h1
+      have h2' : x.val < j + 1 := h2
       exact absurd (Order.lt_add_one_iff.1 h2') (not_le.2 h1')
     obtain ⟨hs1, hs2⟩ := infra_78_engine_succ_eq (some F0) Chain102.idMM Chain102.compMM sop lop hβk
     rw [← hc] at hs1
     simp only [← hc, ← hm] at hs2
     obtain ⟨F, hF, hv⟩ := hval β
-    have hcond : ∃ F, c β = some F ∧ F.Valid ∧ β.1 < δ := ⟨F, hF, hv, hj⟩
+    have hcond : ∃ F, c β = some F ∧ F.Valid ∧ β.val < δ := ⟨F, hF, hv, hj⟩
     simp only [Fo, eo, mo, dite_eq_left hj.le, dite_eq_left hj1, dite_eq_left (And.intro hj.le hj1)]
     change Good j ((c β).getD F0) ((c kk).getD F0) (m β kk).1 (m β kk).2
     rw [hs1, hs2 β, ite_eq_left hβk.lt, hI β]
     simp only [sop, dite_eq_left hcond]
     rw [Chain102.getD_of_eq (Classical.choose_spec hcond).1]
-    exact (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (step β.1
+    exact (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (step β.val
       (Classical.choose_spec hcond).2.2 (Classical.choose hcond)
       (Classical.choose_spec hcond).2.1)))).2.2
 

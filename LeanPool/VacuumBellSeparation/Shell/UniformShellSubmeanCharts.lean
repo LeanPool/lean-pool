@@ -51,7 +51,7 @@ theorem normalizedTarget_uniform_submean_charts
   classical
   have hlocal (p : normalizedTarget) :
       ∃ (Λ : Spacetime ≃L[ℝ] Spacetime) (W : Set (ℝ × ComplexSpacetime)) (R d : ℝ),
-        IsLorentzMap Λ ∧ IsOpen W ∧ p.1 ∈ W ∧ 0 < R ∧ 0 < d ∧
+        IsLorentzMap Λ ∧ IsOpen W ∧ p.val ∈ W ∧ 0 < R ∧ 0 < d ∧
         ∀ t z, (t, z) ∈ W → z ∈ complexShell t →
           lorentzComplexShellChart t Λ
             (shellEuclideanCoordinates (shellAmbientCoordinates Λ z)) = z ∧
@@ -59,12 +59,12 @@ theorem normalizedTarget_uniform_submean_charts
             w ∈ euclideanShellChartDomain t ∧ d ≤ inducedShellChartDensity t Λ w ∧
             (t, lorentzComplexShellChart t Λ (shellEuclideanCoordinates w)) ∈ V := by
     obtain ⟨Λ, w, hΛ, _, hw, him, _, _⟩ :=
-      normalizedTarget_volume_chart_coverage p.2 (θ := Real.pi / 2) (by simp)
-    have him' : lorentzComplexShellChart p.1.1 Λ (shellEuclideanCoordinates w) = p.1.2 :=
+      normalizedTarget_volume_chart_coverage p.property (θ := Real.pi / 2) (by simp)
+    have him' : lorentzComplexShellChart p.val.1 Λ (shellEuclideanCoordinates w) = p.val.2 :=
       complexSpacetimeEuclideanEquiv.injective him
     obtain ⟨W, hW, hmem, R, d, hR, hd, hctl⟩ :=
       shell_submean_local_neighborhood Λ hΛ.1 hw hV
-        (by rw [him']; exact hcover p.2)
+        (by rw [him']; exact hcover p.property)
     rw [him'] at hmem
     exact ⟨Λ, W, R, d, hΛ.1, hW, hmem, hR, hd, hctl⟩
   choose Λ W R d hΛ hW hmem hR hd hctl using hlocal

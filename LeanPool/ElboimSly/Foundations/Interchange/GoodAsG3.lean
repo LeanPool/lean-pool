@@ -10,6 +10,7 @@ public import LeanPool.ElboimSly.Foundations.Interchange.RingSplit
 public import LeanPool.ElboimSly.Foundations.PPP.Invariance
 public import LeanPool.ElboimSly.Foundations.Interchange.SymmGood
 public import LeanPool.ElboimSly.Foundations.ProbabilityImports
+import Mathlib.Topology.Algebra.Order.Floor
 
 /-!
 # (G3) holds almost surely

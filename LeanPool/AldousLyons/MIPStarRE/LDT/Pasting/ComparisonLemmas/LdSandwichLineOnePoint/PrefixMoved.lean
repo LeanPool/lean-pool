@@ -39,7 +39,7 @@ noncomputable def ldSandwichLineOnePointPrefixOriginalFamily
     {k i : ℕ} (hi : i < k) :
     IdxSubMeas (SandwichedLineQuestion params k) (Option (Fq params)) ι :=
   fun q =>
-    let xs : PointTuple params (i + 1) := fun j => q.2 ⟨j.1, by omega⟩
+    let xs : PointTuple params (i + 1) := fun j => q.2 ⟨j.val, by omega⟩
     postprocess
       (restrictSubMeas (gHatSandwichFamily params family (i + 1) xs)
         (fun gs => (gs ⟨i, Nat.lt_succ_self i⟩).isSome = true))
@@ -53,7 +53,7 @@ noncomputable def ldSandwichLineOnePointPrefixMovedFamily
     {k i : ℕ} (hi : i < k) :
     IdxSubMeas (SandwichedLineQuestion params k) (Option (Fq params)) ι :=
   fun q =>
-    let xsTail : PointTuple params i := fun j => q.2 ⟨j.1, by omega⟩
+    let xsTail : PointTuple params i := fun j => q.2 ⟨j.val, by omega⟩
     let xs : PointTuple params (i + 1) := Fin.cons (q.2 ⟨i, hi⟩) xsTail
     postprocess
       (restrictSubMeas (gHatSandwichFamily params family (i + 1) xs)
@@ -78,7 +78,7 @@ lemma ldSandwichLineOnePointPrefixMoved_eq_endpoint
           (evaluateAt params q.1 ((family.meas (q.2 ⟨i, hi⟩)).toSubMeas))
           some) := by
   funext q
-  let xsTail : PointTuple params i := fun j => q.2 ⟨j.1, by omega⟩
+  let xsTail : PointTuple params i := fun j => q.2 ⟨j.val, by omega⟩
   let xs : PointTuple params (i + 1) := Fin.cons (q.2 ⟨i, hi⟩) xsTail
   have hzero := ldSandwichLineOnePointLeftFamily_zero_eq_endpoint
     (params := params) (strategy := strategy) (family := family)
@@ -152,8 +152,8 @@ lemma gHatHalfProduct_prefix_mul_last
     ∀ i (xs : PointTuple params (i + 2)) (gs : GHatTupleOutcome params (i + 2)),
       gHatHalfProductOutcomeOperator params family (i + 2) xs gs =
         gHatHalfProductOutcomeOperator params family (i + 1)
-            (fun j => xs ⟨j.1, by omega⟩)
-            (fun j => gs ⟨j.1, by omega⟩) *
+            (fun j => xs ⟨j.val, by omega⟩)
+            (fun j => gs ⟨j.val, by omega⟩) *
           (gHatIdxMeas params family (xs ⟨i + 1, by omega⟩)).outcome
             (gs ⟨i + 1, by omega⟩) := by
   intro i
@@ -177,8 +177,8 @@ lemma gHatHalfProductOutcomeOperator_prefix_last
     ∀ n (xs : PointTuple params (n + 1)) (gs : GHatTupleOutcome params (n + 1)),
       gHatHalfProductOutcomeOperator params family (n + 1) xs gs =
         gHatHalfProductOutcomeOperator params family n
-            (fun j => xs ⟨j.1, by omega⟩)
-            (fun j => gs ⟨j.1, by omega⟩) *
+            (fun j => xs ⟨j.val, by omega⟩)
+            (fun j => gs ⟨j.val, by omega⟩) *
           (gHatIdxMeas params family (xs ⟨n, Nat.lt_succ_self n⟩)).outcome
             (gs ⟨n, Nat.lt_succ_self n⟩)
   | 0, xs, gs => by
@@ -201,12 +201,12 @@ lemma gHatSandwich_sum_last_eq_prefix
         ((gHatTupleOutcomePrefixLastEquiv params n).symm (gsPrefix, g))
       half * halfᴴ) =
       gHatHalfProductOutcomeOperator params family n
-        (fun j => xs ⟨j.1, by omega⟩) gsPrefix *
+        (fun j => xs ⟨j.val, by omega⟩) gsPrefix *
         (gHatHalfProductOutcomeOperator params family n
-          (fun j => xs ⟨j.1, by omega⟩) gsPrefix)ᴴ := by
+          (fun j => xs ⟨j.val, by omega⟩) gsPrefix)ᴴ := by
   let P : MIPStarRE.Quantum.Op ι :=
     gHatHalfProductOutcomeOperator params family n
-      (fun j => xs ⟨j.1, by omega⟩) gsPrefix
+      (fun j => xs ⟨j.val, by omega⟩) gsPrefix
   let G : GHatOutcome params → MIPStarRE.Quantum.Op ι := fun g =>
     (gHatIdxMeas params family (xs ⟨n, Nat.lt_succ_self n⟩)).outcome g
   have hsumG : (∑ g : GHatOutcome params, G g) = 1 := by
@@ -250,9 +250,9 @@ lemma gHatSandwich_sum_last_eq_prefix
             gHatHalfProductOutcomeOperator_prefix_last]
     _ = P * Pᴴ := hinner
     _ = gHatHalfProductOutcomeOperator params family n
-          (fun j => xs ⟨j.1, by omega⟩) gsPrefix *
+          (fun j => xs ⟨j.val, by omega⟩) gsPrefix *
         (gHatHalfProductOutcomeOperator params family n
-          (fun j => xs ⟨j.1, by omega⟩) gsPrefix)ᴴ := by
+          (fun j => xs ⟨j.val, by omega⟩) gsPrefix)ᴴ := by
         rfl
 
 /-- Reversing the prefix after moving the last coordinate to the front gives the adjoint product. -/
@@ -277,8 +277,8 @@ lemma gHatHalfProduct_lastReverse_eq_conjTranspose
         gHatHalfProductOutcomeOperator, hhead]
   | succ i ih =>
       intro xs gs
-      let xsPrefix : PointTuple params (i + 1) := fun j => xs ⟨j.1, by omega⟩
-      let gsPrefix : GHatTupleOutcome params (i + 1) := fun j => gs ⟨j.1, by omega⟩
+      let xsPrefix : PointTuple params (i + 1) := fun j => xs ⟨j.val, by omega⟩
+      let gsPrefix : GHatTupleOutcome params (i + 1) := fun j => gs ⟨j.val, by omega⟩
       have htail :
           pointTupleTail ((pointTupleLastReverseEquiv params (i + 1)) xs) =
             (pointTupleLastReverseEquiv params i) xsPrefix := by
@@ -347,8 +347,8 @@ lemma gHatRotatedHalfProduct_lastReverse_eq_conjTranspose_lastFront
         gHatRotatedHalfProductOutcomeOperator, gHatHalfProductOutcomeOperator, hhead]
   | succ i =>
       intro xs gs
-      let xsPrefix : PointTuple params (i + 1) := fun j => xs ⟨j.1, by omega⟩
-      let gsPrefix : GHatTupleOutcome params (i + 1) := fun j => gs ⟨j.1, by omega⟩
+      let xsPrefix : PointTuple params (i + 1) := fun j => xs ⟨j.val, by omega⟩
+      let gsPrefix : GHatTupleOutcome params (i + 1) := fun j => gs ⟨j.val, by omega⟩
       have htail :
           pointTupleTail ((pointTupleLastReverseEquiv params (i + 1)) xs) =
             (pointTupleLastReverseEquiv params i) xsPrefix := by

@@ -38,7 +38,7 @@ lemma exists_norm_LFunction_le {r} (h0 : 0 < r) (_ : r < 9⁻¹) : ∃ C ≥ 0, 
   choose c c0 hc using
     (@exists_pos_le_norm_gaussianMellin · _ (isCompact_closedBall 1 r) (by simp; grind))
   exact ⟨_, norm_nonneg (_ / c ·), @fun q ⟨_⟩ χ s hχ hs ↦ by
-    have ⟨j, hp⟩ : ∃ j : Fin 2, χ (-1) = (-1) ^ j.1 := by simpa using! χ.even_or_odd
+    have ⟨j, hp⟩ : ∃ j : Fin 2, χ (-1) = (-1) ^ j.val := by simpa using! χ.even_or_odd
     grw [← norm_le_pi_norm, ← le_norm_self, div_mul_eq_mul_div, le_div_iff₀' (c0 j), hc j s hs,
       ← norm_mul, ← mellin_gaussianTheta_char hχ hp (by grind), mellin, norm_integral_le_of_norm_le
       (((GammaIntegral_convergent h0).const_mul (3 * rexp 1)).mul_const _)
@@ -65,11 +65,12 @@ lemma eventually_mul_norm_deriv_entireL_lt A {M : ℕ} [NeZero M] (e : 4 ∣ M) 
     * ‖f x.2‖ ^ 3 * (3 / r) ^ 4 * K ^ 5 < 1)), Ioc_mem_nhdsGT h0] with η H ⟨hη, j⟩ k o χ s hk hs h7
   have H {s} hs χ (h : χ ^ 2 = 1) := @H (η, s) (max_le (c := η) (by simp; grind) hs) (entireL χ)
     (((χ.factorsThrough_iff_ker_unitsMap (pow_dvd_pow M o)).2 fun u hu ↦
-    ((intCast_eq_intCast_iff_dvd_sub u.1.cast 1 _).1 (by
+    ((intCast_eq_intCast_iff_dvd_sub u.val.cast 1 _).1 (by
       simp only [intCast_cast, Int.cast_one]
-      use congr($hu.1))).elim fun t a ↦ by
+      use congr($(hu).val))).elim fun t a ↦ by
     obtain ⟨⟨c⟩⟩ := (C (M * m * t) + X ^ 2 + X).existsUnique_nilpotent_sub_and_aeval_eq_zero
-      (x := 0 * u.1) ⟨k, by simp [mul_pow, natCast_pow_eq_zero_of_le]⟩ (by simp), congr($a + u.1)
+      (x := 0 * u.val) ⟨k, by simp [mul_pow, natCast_pow_eq_zero_of_le]⟩ (by
+      simp), congr($a + u.val)
     ext; simpa [show u = (1 + 2 * c) ^ 2 by simp [f, map_ofNat] at *; grind, ← pow_apply', h] using
       one_apply_coe u).2.imp fun g a ↦ by ext s; fun_cases entireL g <;> by_cases s =
     1 <;> simp [LFunction_changeLevel, Nat.primeFactors_pow, *, entireL, o.ne_zero,

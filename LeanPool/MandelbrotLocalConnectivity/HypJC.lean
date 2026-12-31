@@ -149,10 +149,10 @@ theorem jordan_of_ext (hS : Annul.Schoenflies) (H : RiemannMap φ (cp c w) w)
     (hg : ContinuousOn g (closedBall 0 1)) (he : EqOn g φ (ball 0 1)) :
     JordanBdry (cp c w) :=
   by
-  have hn : ∀ z : sphere (0 : ℂ) 1, ‖(z : ℂ)‖ = 1 := fun z => mem_sphere_zero_iff_norm.1 z.2
+  have hn : ∀ z : sphere (0 : ℂ) 1, ‖(z : ℂ)‖ = 1 := fun z => mem_sphere_zero_iff_norm.1 z.property
   refine
     ⟨fun z => g z,
-      hg.comp_continuous continuous_subtype_val fun z => sphere_subset_closedBall z.2,
+      hg.comp_continuous continuous_subtypeVal fun z => sphere_subset_closedBall z.property,
       fun a b h => Subtype.ext (circle_inj hS H hg he (hn a) (hn b) h), ?_⟩
   ext x
   rw [cp_open.frontier_eq]

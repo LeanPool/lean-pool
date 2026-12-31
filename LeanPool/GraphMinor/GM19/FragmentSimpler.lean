@@ -38,12 +38,12 @@ theorem null_of_homotopic {c : C(T, T)} (hc : c.Homotopic (ContinuousMap.id T)) 
     (hn : IsNullHomotopicOArc F') : IsNullHomotopicOArc F := by
   obtain ⟨φ⟩ := hF
   obtain ⟨φ', p, -, H, -, h0, h1⟩ := hn
-  let l : C(Circle, T) := ⟨fun x ↦ (φ x).1, continuous_subtype_val.comp φ.continuous⟩
-  have hmem : ∀ x, c (l x) ∈ F' := fun x ↦ hF' ▸ mem_image_of_mem _ (φ x).2
+  let l : C(Circle, T) := ⟨fun x ↦ (φ x).val, continuous_subtypeVal.comp φ.continuous⟩
+  have hmem : ∀ x, c (l x) ∈ F' := fun x ↦ hF' ▸ mem_image_of_mem _ (φ x).property
   let m : C(Circle, Circle) := ⟨fun x ↦ φ'.symm ⟨c (l x), hmem x⟩, φ'.symm.continuous.comp
     (Continuous.subtype_mk (by fun_prop) _)⟩
-  have hm : ∀ x, (φ' (m x)).1 = c (l x) := fun x ↦ by
-    change (φ' (φ'.symm _)).1 = _
+  have hm : ∀ x, (φ' (m x)).val = c (l x) := fun x ↦ by
+    change (φ' (φ'.symm _)).val = _
     rw [φ'.apply_symm_apply]
   have h₁ : (ContinuousMap.id T).comp l |>.Homotopic (c.comp l) := (hc.symm).comp
     (ContinuousMap.Homotopic.refl l)
@@ -72,16 +72,17 @@ theorem isOArc_of_injective_range {f : Circle → T} (hf : Continuous f)
 theorem isOArc_image_injOn {c : T → T} (hc : Continuous c) {F : Set T} (hF : IsOArc F)
   (hi : InjOn c F) : IsOArc (c '' F) := by
   obtain ⟨φ⟩ := hF
-  have : c '' F = range fun x ↦ c (φ x).1 := by
+  have : c '' F = range fun x ↦ c (φ x).val := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       exact ⟨φ.symm ⟨y, hy⟩, by simp⟩
     · rintro ⟨z, rfl⟩
-      exact mem_image_of_mem _ (φ z).2
+      exact mem_image_of_mem _ (φ z).property
   rw [this]
-  exact isOArc_of_injective_range (by fun_prop) fun x y he ↦ φ.injective (Subtype.ext (hi (φ x).2
-    (φ y).2 he))
+  exact isOArc_of_injective_range (by fun_prop) fun x y he ↦ φ.injective (Subtype.ext
+      (hi (φ x).property
+    (φ y).property he))
 
 /-- A map on a line that is one to one, except that the two ends go to one point, gives an `O`-arc.
 -/
@@ -91,9 +92,9 @@ theorem isOArc_image_line {c : T → T} (hc : Continuous c) {L : Set T} {a b : T
       (c '' L) := by
   obtain ⟨f, h0, h1⟩ := id hl
   have hane : a ≠ b := hl.ne'
-  let x : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).1
-  have hxL : x ∈ L := (f _).2
-  have hne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).1 ≠ x
+  let x : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).val
+  have hxL : x ∈ L := (f _).property
+  have hne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).val ≠ x
     := fun hr he ↦ hr (f.injective (Subtype.ext he))
   have hxa : x ≠ a := fun he ↦ hne (r := 0) (fun h ↦ by have := congrArg Subtype.val h; norm_num
     at this) (h0.trans he.symm)
@@ -207,21 +208,21 @@ theorem simpler_of_piece (hS : IsSurface S) (cap : IsCappedSurface S Shat) (hY :
   have : T2Space CHat := capC.isSurface.2.1
   have : ConnectedSpace CHat := capC.connected
   obtain ⟨eC, Q, hQ, hsC, htC, -⟩ := exists_cap_chart hCs capC
-  have hbdC : ∀ {x : C}, x ∉ bd C → ψ' x.1 ∉ F' := fun {x} hx h ↦ hx ((mem_bd_sub hCo).2 (hF'S h))
+  have hbdC : ∀ {x : C}, x ∉ bd C → ψ' x.val ∉ F' := fun {x} hx h ↦ hx ((mem_bd_sub hCo).2 (hF'S h))
   have hbdo : IsOpen (bd C)ᶜ := (cuff_statement C hCs).1.isOpen_compl
-  obtain ⟨g, hgs, hgt, hgf⟩ := exists_oph (f := fun x : C ↦ ψ' x.1) (s := (bd C)ᶜ) (t :=
-    (fun x : C ↦ ψ' x.1) '' (bd C)ᶜ) hbdo
-    (hcut.1.comp continuous_subtype_val).continuousOn
+  obtain ⟨g, hgs, hgt, hgf⟩ := exists_oph (f := fun x : C ↦ ψ' x.val) (s := (bd C)ᶜ) (t :=
+    (fun x : C ↦ ψ' x.val) '' (bd C)ᶜ) hbdo
+    (hcut.1.comp continuous_subtypeVal).continuousOn
     (fun a ha b hb he ↦ Subtype.ext (hcut.2.2.1 (hbdC ha) (hbdC hb) he))
     (fun u hu huo ↦ by
-      have : (fun x : C ↦ ψ' x.1) '' u = ψ' '' (Subtype.val '' u) := by rw [image_image]
+      have : (fun x : C ↦ ψ' x.val) '' u = ψ' '' (Subtype.val '' u) := by rw [image_image]
       rw [this]
-      refine isOpen_image_of_isCutMap hcut ?_ (hCo.isOpenMap_subtype_val _ huo)
+      refine isOpen_image_of_isCutMap hcut ?_ (hCo.isOpenMap_subtypeVal _ huo)
       rintro _ ⟨v, hv, rfl⟩
       exact hbdC (hu hv)) rfl
-  set R := (fun x : C ↦ ψ' x.1) '' (bd C)ᶜ with hR
+  set R := (fun x : C ↦ ψ' x.val) '' (bd C)ᶜ with hR
   have hRF : Disjoint R F' := disjoint_left.2 fun x ⟨v, hv, he⟩ hxF ↦ hbdC hv (by
-    have h : ψ' v.1 = x := he
+    have h : ψ' v.val = x := he
     rw [h]
     exact hxF)
   let d : OpenPartialHomeomorph Shat CHat := g.symm.trans' eC (by simp [hgs, hsC])
@@ -279,8 +280,8 @@ theorem simpler_of_piece (hS : IsSurface S) (cap : IsCappedSurface S Shat) (hY :
         refine ⟨fun hxs ↦ ?_, hxZ'⟩
         obtain ⟨u, hu, hue⟩ := ((hEs x).1 hxs).2
         have hnF : ψ' v ∉ F' := hv ▸ hoff x hxZ'
-        have heq : u.1 = v := hcut.2.2.1 (hbdC hu) hnF (hue.trans hv.symm)
-        exact hvC (heq ▸ u.2)
+        have heq : u.val = v := hcut.2.2.1 (hbdC hu) hnF (hue.trans hv.symm)
+        exact hvC (heq ▸ u.property)
     rw [this]
     exact (hdc.union hKc).isOpen_compl.inter (hWo.preimage c₀.continuous)
   obtain ⟨y₁, hy₁, hcap, -, -⟩ := exists_fragment_of_region hS cap hY hψ capC.isClosedSurface hPf E
@@ -328,7 +329,7 @@ theorem cutSimpler : CutSimplerStatement := by
   have hSne : Nonempty S := by
     rcases hf with ⟨-, hO, -⟩ | ⟨s, -⟩
     · obtain ⟨φ⟩ := hO
-      exact ⟨(φ 1).1⟩
+      exact ⟨(φ 1).val⟩
     · exact ⟨s⟩
   have : ConnectedSpace S := by
     have h := (cap.isPreconnected_compl hfc subset_rfl).2

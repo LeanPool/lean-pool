@@ -95,8 +95,9 @@ theorem measurable_eLpNorm_two_slice {F : Vec3 × ℝ → Vec3} (hF : StronglyMe
 /-- The set of times at which a strongly measurable field has a square
 integrable slice is measurable. -/
 theorem measurableSet_memLp_slice {F : Vec3 × ℝ → Vec3} (hF : StronglyMeasurable F) :
-    MeasurableSet {t : ℝ | MemLp (fun x : Vec3 => F (x, t)) 2 volume} :=
-  measurableSet_lt (measurable_eLpNorm_two_slice hF) measurable_const
+    MeasurableSet {t : ℝ | MemLp (fun x : Vec3 => F (x, t)) 2 volume} := by
+  simp only [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
+  exact measurableSet_lt (measurable_eLpNorm_two_slice hF) measurable_const
 
 /-- At a fixed point, a mollification of the slice force pressure is
 measurable in time. -/

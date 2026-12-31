@@ -151,7 +151,7 @@ theorem long_cylinder_interior {L m : ℕ} (hL : 1 ≤ L) (hm : 48 ≤ m) {H : �
     have hhigh := mul_le_mul_of_nonneg_right (hhiR.trans hb) hlr
     rcases e with ⟨e, he⟩
     induction e using Sym2.ind with
-    | h u v =>
+    | mk u v =>
       have hu := hs.1 u (Sym2.mem_mk_left _ _)
       have hv := hs.1 v (Sym2.mem_mk_right _ _)
       have hu₁ : ((layerOf L ⟨s(u, v), he⟩ : ℤ) : ℝ) * L ≤ (u.1 : ℝ) := by exact_mod_cast hu.1

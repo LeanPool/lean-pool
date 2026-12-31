@@ -135,6 +135,22 @@ theorem pressureCutoff_tensorPairing_eq_zero_of_eqOn_zero
   simp only [hpt]
   simp
 
+private theorem pressure_pairing_add_eq_zero {F G weight : Vec3 → ℝ} :
+    (Integrable (fun x => F x * weight x) volume ∧
+      ∫ x, F x * weight x = 0) →
+    (Integrable (fun x => G x * weight x) volume ∧
+      ∫ x, G x * weight x = 0) →
+    (Integrable (fun x => (F x + G x) * weight x) volume ∧
+      ∫ x, (F x + G x) * weight x = 0) := by
+  rintro ⟨hF, hF0⟩ ⟨hG, hG0⟩
+  have hpt : ∀ x : Vec3, (F x + G x) * weight x =
+      F x * weight x + G x * weight x :=
+    fun x => by ring
+  refine ⟨(hF.add hG).congr (Filter.Eventually.of_forall fun x => (hpt x).symm), ?_⟩
+  rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt),
+    MeasureTheory.integral_add hF hG, hF0, hG0]
+  ring
+
 /-- The leading local pressure is weakly harmonic outside the support of the
 cut-off: a smooth compactly supported test function vanishing on an open
 neighbourhood of `tsupport η` pairs to zero against `Δp₁`. -/
@@ -163,21 +179,6 @@ theorem pressureP1_pairing_eq_zero_of_eqOn_zero
       hF.integrable_smul_right_of_hasCompactSupport
         (contDiff_spatialLaplacian_smooth hψ).continuous
         (CKN.Foundation.Heat.laplacian_compact_support_global hψc)
-  have hstep : ∀ {F G : Vec3 → ℝ},
-      (Integrable (fun x => F x * spatialLaplacian ψ x) volume ∧
-        ∫ x, F x * spatialLaplacian ψ x = 0) →
-      (Integrable (fun x => G x * spatialLaplacian ψ x) volume ∧
-        ∫ x, G x * spatialLaplacian ψ x = 0) →
-      (Integrable (fun x => (F x + G x) * spatialLaplacian ψ x) volume ∧
-        ∫ x, (F x + G x) * spatialLaplacian ψ x = 0) := by
-    rintro F G ⟨hF, hF0⟩ ⟨hG, hG0⟩
-    have hpt : ∀ x : Vec3, (F x + G x) * spatialLaplacian ψ x =
-        F x * spatialLaplacian ψ x + G x * spatialLaplacian ψ x :=
-      fun x => by ring
-    refine ⟨(hF.add hG).congr (Filter.Eventually.of_forall fun x => (hpt x).symm), ?_⟩
-    rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt),
-      MeasureTheory.integral_add hF hG, hF0, hG0]
-    ring
   have h2 : Integrable (fun x => pressureP2 η u c s x *
       spatialLaplacian ψ x) volume ∧
       ∫ x, pressureP2 η u c s x * spatialLaplacian ψ x = 0 := by
@@ -336,7 +337,12 @@ theorem pressureP1_pairing_eq_zero_of_eqOn_zero
       · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul, zero_mul]
     simp only [hpt]
     simp
-  have hsum := hstep (hstep (hstep (hstep (hstep (hstep h2 h3) h4) h5) h6) h7) h8
+  have h23 := pressure_pairing_add_eq_zero h2 h3
+  have h24 := pressure_pairing_add_eq_zero h23 h4
+  have h25 := pressure_pairing_add_eq_zero h24 h5
+  have h26 := pressure_pairing_add_eq_zero h25 h6
+  have h27 := pressure_pairing_add_eq_zero h26 h7
+  have hsum := pressure_pairing_add_eq_zero h27 h8
   have hsplit : ∀ x : Vec3, pressureP1 η u c p f s x * spatialLaplacian ψ x =
       η x * p (x, s) * spatialLaplacian ψ x -
         (pressureP2 η u c s x + pressureP3 η u c s x + pressureP4 η u c s x +

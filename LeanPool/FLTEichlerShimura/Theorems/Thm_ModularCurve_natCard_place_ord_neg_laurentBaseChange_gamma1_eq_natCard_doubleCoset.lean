@@ -159,7 +159,7 @@ theorem algebraMap_mem_adjoin (t : L) (E : IntermediateField ℂ⟮t⟯ L) (x : 
   have hmap : (IntermediateField.adjoin ℂ ({x} : Set E)).map f = ℂ⟮t⟯ := by
     rw [IntermediateField.adjoin_map, Set.image_singleton, hfx]
   have hl : (l : L) ∈ (IntermediateField.adjoin ℂ ({x} : Set E)).map f := by
-    rw [hmap]; exact l.2
+    rw [hmap]; exact l.property
   obtain ⟨a, ha, hal⟩ := (IntermediateField.mem_map _).mp hl
   have : a = algebraMap ℂ⟮t⟯ E l := Subtype.ext hal
   rw [← this]; exact ha
@@ -180,7 +180,7 @@ section Lift
 variable {L : Type*} [Field L] [Algebra ℂ L]
 
 def liftE (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) : L ≃ₐ[E'] L :=
-  { φ.toRingEquiv with commutes' := fun e => hφ e e.2 }
+  .ofCommutes φ.toRingEquiv fun e => hφ e e.property
 
 @[scoped simp]
 theorem liftE_apply (E' : IntermediateField ℂ L) (φ : L ≃ₐ[ℂ] L) (hφ : ∀ x ∈ E', φ x = x) (x : L) :
@@ -376,7 +376,7 @@ theorem adjoin_range_eq_top
   rw [eq_top_iff]
   intro e _
   have he : (e : L) ∈ A.map f := by
-    rw [hmapA]; exact hEle e.2
+    rw [hmapA]; exact hEle e.property
   obtain ⟨a, ha, hae⟩ := (IntermediateField.mem_map A).mp he
   have : a = e := Subtype.ext hae
   rw [← this]; exact ha
@@ -392,7 +392,7 @@ theorem isDomain_ring : IsDomain (LevelN.ring M) := by
     (fun v τ => rfl) (LevelN.fricke M) (fun v τ => rfl) LevelN.jAnalytic (fun τ => rfl)
   have hzd := h.2.2.2.2.2
   have hnz : NoZeroDivisors (LevelN.ring M) := ⟨fun {a b} hab => by
-    rcases hzd a b a.2 b.2 (by simpa using congrArg Subtype.val hab) with h | h
+    rcases hzd a b a.property b.property (by simpa using congrArg Subtype.val hab) with h | h
     · exact Or.inl (Subtype.ext h)
     · exact Or.inr (Subtype.ext h)⟩
   have hnt : Nontrivial (LevelN.ring M) := ⟨⟨0, 1, fun h => by
@@ -474,7 +474,8 @@ theorem natCard_place_ord_lt_zero_le (ι : ℚ̄ →+* ℂ) (y : FF)
         exact hΦfix γ hγ (comp_smul_mem M K γ⁻¹) (σK M K γ) (σK_algebraMap M K γ) u
       have := (Subgroup.zpowers_le.mpr hst) hg
       rwa [MulAction.mem_stabilizer_iff, AlgEquiv.smul_def] at this
-    exact (IntermediateField.mem_fixedField_iff _ (e : K)).mp (hle e.2) _ (Subgroup.mem_zpowers _)
+    exact (IntermediateField.mem_fixedField_iff _ (e : K)).mp (hle e.property) _
+        (Subgroup.mem_zpowers _)
   have hy0 : y ≠ 0 := fun h => by
     rw [h] at hyT; exact hyT isAlgebraic_zero
   obtain ⟨-, hplaces⟩ :=
@@ -490,10 +491,10 @@ theorem natCard_place_ord_lt_zero_le (ι : ℚ̄ →+* ℂ) (y : FF)
     AlgebraicCurve.Place.ext (by rw [← hcomap P₁, ← hcomap P₂, h])
   let ι' : {P : AlgebraicCurve.Place ℚ̄ FF // P.ord y < 0} →
       {P : AlgebraicCurve.Place ℂ E // P.ord (algebraMap FF E y) < 0} :=
-    fun P => ⟨lift P.1, by rw [hord]; exact P.2⟩
+    fun P => ⟨lift P.val, by rw [hord]; exact P.property⟩
   have hι' : Function.Injective ι' := fun P₁ P₂ h =>
     Subtype.ext (hinj (congrArg (fun Q : {P : AlgebraicCurve.Place ℂ E //
-      P.ord (algebraMap FF E y) < 0} => Q.1) h))
+      P.ord (algebraMap FF E y) < 0} => Q.val) h))
   have h1 : Nat.card {P : AlgebraicCurve.Place ℚ̄ FF // P.ord y < 0} ≤
       Nat.card {P : AlgebraicCurve.Place ℂ E // P.ord (algebraMap FF E y) < 0} :=
     Nat.card_le_card_of_injective ι' hι'
@@ -594,7 +595,7 @@ theorem coeffMap_mem_laurentBaseChange {x : LaurentSeries κ} (hx : x ∈ lauren
 noncomputable def psi : ↥(laurentBaseChange κ F₀) →+* ↥(laurentBaseChange k F₀) :=
   RingHom.codRestrict ((coeffMap τ.toRingHom).comp (algebraMap ↥(laurentBaseChange κ F₀)
     (LaurentSeries κ)))
-    (laurentBaseChange k F₀) (fun f => coeffMap_mem_laurentBaseChange τ F₀ f.2)
+    (laurentBaseChange k F₀) (fun f => coeffMap_mem_laurentBaseChange τ F₀ f.property)
 
 end CoeffMap
 
@@ -707,7 +708,7 @@ theorem natCard_place_ord_lt_zero_laurentBaseChange_eq
   let g : {P : Place (AlgebraicClosure ℚ) ↥(laurentBaseChange (AlgebraicClosure ℚ) F₀) // P.ord y <
     0} →
       {Q : Place K ↥(laurentBaseChange K F₀) // Q.ord yK < 0} :=
-    fun P => ⟨lift P.1, by rw [← hΨy, hlift_ord]; exact P.2⟩
+    fun P => ⟨lift P.val, by rw [← hΨy, hlift_ord]; exact P.property⟩
   have ginj : Function.Injective g := by
     rintro ⟨P₁, h₁⟩ ⟨P₂, h₂⟩ h
     have h' : lift P₁ = lift P₂ := congrArg Subtype.val h

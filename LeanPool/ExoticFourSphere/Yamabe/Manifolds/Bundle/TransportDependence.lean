@@ -50,10 +50,10 @@ private theorem param_unit_smooth :
     Smooth n (fun t : Param unitInterval => (t.val : ℝ)) := by
   intro t
   constructor
-  refine .of_forall fun z => ⟨(continuous_subtype_val.comp Param.continuous_val).continuousWithinAt,
+  refine .of_forall fun z => ⟨(continuous_subtypeVal.comp Param.continuous_val).continuousWithinAt,
     ⟨fun _ => (0 : ℝ), .of_forall (fun _ => continuousAt_const), .of_forall fun _ => rfl⟩,
     fun k _ => ⟨fun (t : unitInterval) _ => (t : ℝ), ?_, .of_forall fun _ => rfl⟩⟩
-  exact Parametric.param (.of_forall fun _ => continuous_subtype_val.continuousAt)
+  exact Parametric.param (.of_forall fun _ => continuous_subtypeVal.continuousAt)
 
 private theorem smoothWithin_stretch
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -71,7 +71,7 @@ private theorem smoothWithin_stretch
       (smooth_fst.snd.sub smooth_const)).add smooth_const)
   have jm : MapsTo j ((S ×ˢ I) ×ˢ univ) (S ×ˢ I) :=
     fun z hz => ⟨hz.1.1, hI.ordConnected.uIcc_subset ha hz.1.2
-      (line_mem _ _ z.2.val.2)⟩
+      (line_mem _ _ z.2.val.property)⟩
   rw [← show j ((p,a),k) = (p,a) by simp [j]] at hv
   exact (smoothWithin_fst.snd.sub smoothWithin_const).smul (hv.comp hj.smoothWithin jm)
 

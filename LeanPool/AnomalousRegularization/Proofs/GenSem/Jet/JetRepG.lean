@@ -515,7 +515,8 @@ theorem JetRepG.comp (hR : RepAlg R) : ∀ {r : ℕ} {g : Λ → Vec 2 → ℝ} 
 family function. -/
 def famAlg (D : OCData) (bw : ℝ) (j₀ : ℕ) (𝒮 : SeedExports) (i : ℕ) (p : ℤ)
     (W : Set (ℝ × RealChain)) : (W → ℝ) → Prop :=
-  fun F => ∃ G : ℝ → RealChain → ℝ, (∀ q : W, F q = G q.1.1 q.1.2) ∧ IsFamRepOn D bw j₀ 𝒮 i p W G
+  fun F => ∃ G : ℝ → RealChain → ℝ,
+    (∀ q : W, F q = G q.val.1 q.val.2) ∧ IsFamRepOn D bw j₀ 𝒮 i p W G
 
 theorem repAlg_famAlg (D : OCData) (bw : ℝ) (j₀ : ℕ) (𝒮 : SeedExports) (i : ℕ) (p : ℤ)
     (W : Set (ℝ × RealChain)) : RepAlg (famAlg D bw j₀ 𝒮 i p W) where
@@ -533,13 +534,14 @@ variable {D : OCData} {bw : ℝ} {j₀ : ℕ} {𝒮 : SeedExports} {i : ℕ} {p 
 /-- `JetRep` is the family instance of `JetRepG`. -/
 theorem jetRep_toG : ∀ {r : ℕ} {g : ℝ → RealChain → Vec 2 → ℝ},
     JetRep D bw j₀ 𝒮 i p W r g →
-      JetRepG (famAlg D bw j₀ 𝒮 i p W) r (fun q : W => g q.1.1 q.1.2)
+      JetRepG (famAlg D bw j₀ 𝒮 i p W) r (fun q : W => g q.val.1 q.val.2)
   | 0, _, h => ⟨_, fun _ => rfl, h⟩
   | _ + 1, _, h => ⟨⟨_, fun _ => rfl, h.1⟩, fun j => jetRep_toG (h.2 j)⟩
 
 /-- Represented family jets give represented family functions. -/
 theorem famAlg_toFam {G : ℝ → RealChain → ℝ}
-    (h : famAlg D bw j₀ 𝒮 i p W (fun q : W => G q.1.1 q.1.2)) : IsFamRepOn D bw j₀ 𝒮 i p W G := by
+    (h : famAlg D bw j₀ 𝒮 i p W (fun q : W => G q.val.1 q.val.2)) :
+    IsFamRepOn D bw j₀ 𝒮 i p W G := by
   obtain ⟨G', hG, hG'⟩ := h
   exact hG'.congr fun q hq => hG ⟨q, hq⟩
 end

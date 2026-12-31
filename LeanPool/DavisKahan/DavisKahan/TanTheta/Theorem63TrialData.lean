@@ -106,7 +106,7 @@ theorem residual_mem_orthogonal (data : Theorem63TrialData Z V) (z : Z) :
 theorem starProjection_action (data : Theorem63TrialData Z V) (z : Z) :
     Z.starProjection (data.action z) = ((data.compression z : Z) : H) := by
   rw [data.action_eq z, map_add,
-    Submodule.starProjection_eq_self_iff.mpr (data.compression z).2,
+    Submodule.starProjection_eq_self_iff.mpr (data.compression z).property,
     (Submodule.starProjection_apply_eq_zero_iff Z).mpr
       (data.residual_mem_orthogonal z), add_zero]
 
@@ -156,7 +156,7 @@ noncomputable def ofBounded (T : H →L[ℂ] H) (hT : T.IsSymmetric)
         have hc : (Z.orthogonalProjectionOnto (T ((x : Z) : H)) : H) =
             Z.starProjection (T ((x : Z) : H)) := rfl
         rw [hc, Z.inner_starProjection_left_eq_right,
-          Submodule.starProjection_eq_self_iff.mpr y.2]
+          Submodule.starProjection_eq_self_iff.mpr y.property]
       _ = ⟪((x : Z) : H), T ((y : Z) : H)⟫_ℂ := hT _ _
       _ = ⟪x, theorem63Compression T Z y⟫_ℂ := by
         rw [Submodule.coe_inner]
@@ -164,7 +164,7 @@ noncomputable def ofBounded (T : H →L[ℂ] H) (hT : T.IsSymmetric)
         have hc : (Z.orthogonalProjectionOnto (T ((y : Z) : H)) : H) =
             Z.starProjection (T ((y : Z) : H)) := rfl
         rw [hc, ← Z.inner_starProjection_left_eq_right,
-          Submodule.starProjection_eq_self_iff.mpr x.2]
+          Submodule.starProjection_eq_self_iff.mpr x.property]
   action_eq := fun z => by
     change T ((z : Z) : H) = ((theorem63Compression T Z z : Z) : H) +
       theorem63Residual T Z z
@@ -179,7 +179,7 @@ noncomputable def ofBounded (T : H →L[ℂ] H) (hT : T.IsSymmetric)
     rw [hc]
     exact hsplit
   residual_orthogonal := fun z z' =>
-    Submodule.inner_left_of_mem_orthogonal z'.2
+    Submodule.inner_left_of_mem_orthogonal z'.property
       (theorem63Residual_apply_mem_orthogonal T Z z)
 
 omit [CompleteSpace H] in
@@ -264,14 +264,14 @@ noncomputable def ofAction (Z V : Submodule ℂ H)
       have hc : ((Z.orthogonalProjectionOnto (act x) : Z) : H) =
           Z.starProjection (act x) := rfl
       rw [hc, Z.inner_starProjection_left_eq_right,
-        Submodule.starProjection_eq_self_iff.mpr y.2]
+        Submodule.starProjection_eq_self_iff.mpr y.property]
     have hy : ⟪x, (Z.orthogonalProjectionOnto (act y) : Z)⟫_ℂ =
         ⟪((x : Z) : H), act y⟫_ℂ := by
       rw [Submodule.coe_inner]
       have hc : ((Z.orthogonalProjectionOnto (act y) : Z) : H) =
           Z.starProjection (act y) := rfl
       rw [hc, ← Z.inner_starProjection_left_eq_right,
-        Submodule.starProjection_eq_self_iff.mpr x.2]
+        Submodule.starProjection_eq_self_iff.mpr x.property]
     calc
       ⟪((Z.orthogonalProjectionOnto ∘L act) x : Z), y⟫_ℂ =
           ⟪act x, ((y : Z) : H)⟫_ℂ := hx
@@ -287,7 +287,7 @@ noncomputable def ofAction (Z V : Submodule ℂ H)
   residual_orthogonal := fun z z' => by
     simp only [ContinuousLinearMap.comp_apply, sub_apply]
     change ⟪act z - Z.starProjection (act z), ((z' : Z) : H)⟫_ℂ = 0
-    exact Submodule.inner_left_of_mem_orthogonal z'.2
+    exact Submodule.inner_left_of_mem_orthogonal z'.property
       (Submodule.sub_starProjection_mem_orthogonal (K := Z) (act z))
 
 omit [CompleteSpace H] in

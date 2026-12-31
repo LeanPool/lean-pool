@@ -69,7 +69,7 @@ lemma count_of_size (size : Nat.card d.Hit = t.d) : Count p := by
   obtain ⟨⟨i⟩,fin⟩ := Nat.card_pos_iff.mp (size.symm ▸ t.prime.pos)
   refine ⟨⟨_,_,d.clef i⟩, ?_⟩
   intro s hs
-  have k (l : s) : ∃ i : d.Hit, d.line i.1 = l.val := by
+  have k (l : s) : ∃ i : d.Hit, d.line i.val = l.val := by
     obtain ⟨_,c⟩ := hs _ l.property
     exact d.wake c
   choose g hg using k

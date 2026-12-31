@@ -37,7 +37,7 @@ def cosetConjugate (b : Rep.res H.subtype X ⟶ Rep.res H.subtype Y)
     intro g t h
     let a : H := ⟨g⁻¹ * t, QuotientGroup.leftRel_apply.mp h⟩
     have hfix : linHom X.ρ Y.ρ a.val b.hom.toLinearMap = b.hom.toLinearMap :=
-      (linHom.mem_invariants_iff_comm _ _).mpr (b.hom.2 a)
+      (linHom.mem_invariants_iff_comm _ _).mpr (b.hom.isIntertwining' a)
     change _ = linHom X.ρ Y.ρ t _
     rw [show t = g * a.val by simp [a], map_mul, mul_apply_eq_comp, hfix])
 

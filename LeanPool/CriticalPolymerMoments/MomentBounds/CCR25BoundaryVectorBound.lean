@@ -379,7 +379,7 @@ private theorem replicaProduct_factor_through_drop
     exact Finset.prod_erase_mul (Finset.univ.erase b) (fun i => u (x i)) haerase
   have hindex :
       (∏ i ∈ (Finset.univ.erase b).erase a, u (x i)) =
-        ∏ i ∈ R, u (x i.1) := by
+        ∏ i ∈ R, u (x i.val) := by
     apply Finset.prod_bij (fun i hi => ⟨i, by
       have hi' : i ≠ a ∧ i ≠ b := by simpa using hi
       exact hi'.2⟩)
@@ -395,31 +395,31 @@ private theorem replicaProduct_factor_through_drop
       exact congrArg Subtype.val hij
     · intro j hj
       have hjne : j ≠ ea := (Finset.mem_erase.mp hj).1
-      have hja : j.1 ≠ a := by
+      have hja : j.val ≠ a := by
         intro heq
         apply hjne
         exact Subtype.ext heq
-      refine ⟨j.1, ?_, ?_⟩
-      · simp [hja, j.2]
+      refine ⟨j.val, ?_, ?_⟩
+      · simp [hja, j.property]
       · exact Subtype.ext rfl
     · intro i hi
       rfl
   have hGerase :
       (∏ i ∈ Finset.univ.erase ea, g i (drop x i)) =
-        ∏ i ∈ R, u (x i.1) := by
+        ∏ i ∈ R, u (x i.val) := by
     apply Finset.prod_congr rfl
     intro i hi
     have hie : i ≠ ea := (Finset.mem_erase.mp hi).1
     simp [g, drop, hie]
   have hGfactor :
-      G (drop x) = (∏ i ∈ R, u (x i.1)) * u (x a) ^ 2 := by
+      G (drop x) = (∏ i ∈ R, u (x i.val)) * u (x a) ^ 2 := by
     calc
       G (drop x) =
           (∏ i ∈ Finset.univ.erase ea, g i (drop x i)) * g ea (drop x ea) := by
         dsimp [G]
         rw [← Finset.prod_erase_mul Finset.univ
           (fun i : E => g i (drop x i)) (Finset.mem_univ ea)]
-      _ = (∏ i ∈ R, u (x i.1)) * u (x a) ^ 2 := by
+      _ = (∏ i ∈ R, u (x i.val)) * u (x a) ^ 2 := by
         rw [hGerase]
         simp [g, drop, ea]
   rw [hprod1, hprod2, hindex, hGfactor, hx]
@@ -593,7 +593,7 @@ private theorem finiteLpNorm_replicaProduct_le_of_pair {h : ℕ} (hh : 2 ≤ h)
   classical
   let E : Type := {i : Fin h // i ≠ b}
   let ea : E := ⟨a, hab⟩
-  let drop : LatticeConfiguration h → E → Site := fun x i => x i.1
+  let drop : LatticeConfiguration h → E → Site := fun x i => x i.val
   let T : Finset (E → Site) := s.image drop
   let D : Finset (E → Site) := Fintype.piFinset fun _ : E => U
   let R : Finset E := Finset.univ.erase ea
@@ -612,7 +612,7 @@ private theorem finiteLpNorm_replicaProduct_le_of_pair {h : ℕ} (hh : 2 ≤ h)
   have hT : T ⊆ D := by
     intro y hy
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
-    exact Fintype.mem_piFinset.mpr fun i => hcoords x hx i.1
+    exact Fintype.mem_piFinset.mpr fun i => hcoords x hx i.val
   have hRcard : R.card = h - 2 := by
     have hEcard : Fintype.card E = h - 1 := by
       dsimp [E]

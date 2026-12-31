@@ -186,7 +186,7 @@ theorem HCPoly.uniform_homogenization (d : ℕ) (hd : 2 ≤ d) :
       ∀ lam Lam : ℝ, 0 < lam → lam ≤ 1 → 1 ≤ Lam →
         ∀ P : Measure (CoeffSpace d), IsProbabilityMeasure P →
           IsStationaryLaw P → IsUnitRangeLaw P →
-          (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.1 x)) →
+          (∀ᵐ a ∂P, ∀ᵐ x ∂volume, IsEllipticMatrix lam Lam (a.val x)) →
           ∃ (abar : Mat d) (X : CoeffSpace d → ℝ)
             (Phi : Vec d → CoeffSpace d → Vec d → ℝ)
             (gradPhi : Vec d → CoeffSpace d → Vec d → Vec d),
@@ -242,7 +242,7 @@ theorem HCPoly.uniform_homogenization (d : ℕ) (hd : 2 ≤ d) :
                                       (g₀.grad x)) ^ (1 / 2 : ℝ)) ∧
               (∀ a ∈ Ωend, ∀ e : Vec d,
                 HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-                  IsWeakSolutionOn (fun x => a.1 x) Set.univ
+                  IsWeakSolutionOn (fun x => a.val x) Set.univ
                     (fun x => e + gradPhi e a x)) ∧
               (∀ a ∈ Ωend, ∀ e : Vec d, ∀ r : ℝ, X a ≤ r →
                 ENNReal.ofReal r⁻¹ *
@@ -251,34 +251,34 @@ theorem HCPoly.uniform_homogenization (d : ℕ) (hd : 2 ≤ d) :
                   ENNReal.ofReal r⁻¹ *
                     negOneNorm (ellipsoid abar r)
                       (fun x => matVecMul (matSqrt (symmPart abar))⁻¹
-                        (matVecMul (a.1 x - skewPart abar) (e + gradPhi e a x) -
+                        (matVecMul (a.val x - skewPart abar) (e + gradPhi e a x) -
                           matVecMul (symmPart abar) e)) ≤
                   ENNReal.ofReal
                     (C * Real.sqrt (vecDot e (matVecMul (symmPart abar) e)) *
                       (r / X a) ^ (-κ))) ∧
               (∀ a ∈ Ωend, ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                 (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-                  MemLiouvilleClass (fun x => a.1 x) ϑ v Dv →
+                  MemLiouvilleClass (fun x => a.val x) ϑ v Dv →
                   ∃ (e : Vec d) (c : ℝ),
                     v =ᵐ[volume] fun x => vecDot e x + Phi e a x + c) ∧
                 (∀ (e : Vec d) (c : ℝ),
-                  MemLiouvilleClass (fun x => a.1 x) ϑ
+                  MemLiouvilleClass (fun x => a.val x) ϑ
                     (fun x => vecDot e x + Phi e a x + c)
                     (fun x => e + gradPhi e a x))) ∧
               (∀ a ∈ Ωend, ∀ R : ℝ, X a ≤ R →
                 ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                  MemH1a (fun x => a.1 x) (ellipsoid abar R) u Du →
-                  IsWeakSolutionOn (fun x => a.1 x) (ellipsoid abar R) Du →
+                  MemH1a (fun x => a.val x) (ellipsoid abar R) u Du →
+                  IsWeakSolutionOn (fun x => a.val x) (ellipsoid abar R) Du →
                   (∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                    weightedGradNorm (fun x => a.1 x) (ellipsoid abar r) Du ≤
+                    weightedGradNorm (fun x => a.val x) (ellipsoid abar r) Du ≤
                       ENNReal.ofReal C *
-                        weightedGradNorm (fun x => a.1 x) (ellipsoid abar R) Du) ∧
+                        weightedGradNorm (fun x => a.val x) (ellipsoid abar R) Du) ∧
                   (∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                     ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                      weightedGradNorm (fun x => a.1 x) (ellipsoid abar r)
+                      weightedGradNorm (fun x => a.val x) (ellipsoid abar r)
                           (fun x => Du x - (e + gradPhi e a x)) ≤
                         ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
-                          weightedGradNorm (fun x => a.1 x) (ellipsoid abar R) Du)) :=
+                          weightedGradNorm (fun x => a.val x) (ellipsoid abar R) Du)) :=
   uniform_homogenization_of_polynomial_homogenization d hd
 
 /-! ## Theorem D: homogenization with a random source scale -/
@@ -437,7 +437,7 @@ theorem HCPoly.polynomial_homogenization (d : ℕ) (hd : 2 ≤ d) :
                 -- (2a) the corrector equation of `e.random.corrector`
                 (∀ a ∈ Ωend, ∀ e : Vec d,
                   HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-                    IsWeakSolutionOn (fun x => a.1 x) Set.univ
+                    IsWeakSolutionOn (fun x => a.val x) Set.univ
                       (fun x => e + gradPhi e a x)) ∧
                 -- (2b) the corrector estimate `e.random.corrector`, with the
                 -- inverse-radius factor written on each summand rather than
@@ -450,7 +450,7 @@ theorem HCPoly.polynomial_homogenization (d : ℕ) (hd : 2 ≤ d) :
                     ENNReal.ofReal r⁻¹ *
                       negOneNorm (ellipsoid abar r)
                         (fun x => matVecMul (matSqrt (symmPart abar))⁻¹
-                          (matVecMul (a.1 x - skewPart abar)
+                          (matVecMul (a.val x - skewPart abar)
                               (e + gradPhi e a x) -
                             matVecMul (symmPart abar) e)) ≤
                     ENNReal.ofReal
@@ -460,30 +460,30 @@ theorem HCPoly.polynomial_homogenization (d : ℕ) (hd : 2 ≤ d) :
                 -- `e.random.liouville.growth`, as a double inclusion
                 (∀ a ∈ Ωend, ∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                   (∀ (v : Vec d → ℝ) (Dv : Vec d → Vec d),
-                    MemLiouvilleClass (fun x => a.1 x) ϑ v Dv →
+                    MemLiouvilleClass (fun x => a.val x) ϑ v Dv →
                     ∃ (e : Vec d) (c : ℝ),
                       v =ᵐ[volume] fun x => vecDot e x + Phi e a x + c) ∧
                   (∀ (e : Vec d) (c : ℝ),
-                    MemLiouvilleClass (fun x => a.1 x) ϑ
+                    MemLiouvilleClass (fun x => a.val x) ϑ
                       (fun x => vecDot e x + Phi e a x + c)
                       (fun x => e + gradPhi e a x))) ∧
                 -- (4) the large-scale energy estimate `e.random.energy` and
                 -- (5) the large-scale regularity estimate `e.random.regularity`
                 (∀ a ∈ Ωend, ∀ R : ℝ, X a ≤ R →
                   ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                    MemH1a (fun x => a.1 x) (ellipsoid abar R) u Du →
-                    IsWeakSolutionOn (fun x => a.1 x) (ellipsoid abar R) Du →
+                    MemH1a (fun x => a.val x) (ellipsoid abar R) u Du →
+                    IsWeakSolutionOn (fun x => a.val x) (ellipsoid abar R) Du →
                     (∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                      weightedGradNorm (fun x => a.1 x) (ellipsoid abar r) Du ≤
+                      weightedGradNorm (fun x => a.val x) (ellipsoid abar r) Du ≤
                         ENNReal.ofReal C *
-                          weightedGradNorm (fun x => a.1 x)
+                          weightedGradNorm (fun x => a.val x)
                             (ellipsoid abar R) Du) ∧
                     (∀ ϑ : ℝ, ϑ ∈ Set.Ioo (0 : ℝ) 1 →
                       ∃ e : Vec d, ∀ r : ℝ, r ∈ Set.Icc (X a) R →
-                        weightedGradNorm (fun x => a.1 x) (ellipsoid abar r)
+                        weightedGradNorm (fun x => a.val x) (ellipsoid abar r)
                             (fun x => Du x - (e + gradPhi e a x)) ≤
                           ENNReal.ofReal (C₁ ϑ * (r / R) ^ ϑ) *
-                            weightedGradNorm (fun x => a.1 x)
+                            weightedGradNorm (fun x => a.val x)
                               (ellipsoid abar R) Du)) :=
   HCPoly.Frozen.polynomial_homogenization_random_source d hd
 

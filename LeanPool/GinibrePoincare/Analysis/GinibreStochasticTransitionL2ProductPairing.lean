@@ -76,12 +76,12 @@ theorem ginibreOriginalStochasticL2Operator_product_pairing {Ω : Type*} [Measur
   rw [ginibreOriginalStochasticL2Operator_pairing,
     ginibreOriginalEquilibriumPathLaw_product hn α P B hB T z₀ hz₀]
   have hm : Measurable (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) =>
-      f (x ⟨0, ⟨le_rfl, T.property⟩⟩)*g (x ⟨T, ⟨T.property, le_rfl⟩⟩)) :=
+      f (x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩)*g (x ⟨T, ⟨T.val_nonneg, le_rfl⟩⟩)) :=
     ((Lp.stronglyMeasurable f).measurable.comp (continuous_eval_const _).measurable).mul
       ((Lp.stronglyMeasurable g).measurable.comp (continuous_eval_const _).measurable)
   have hp : Measurable (fun p : Configuration n × Ω =>
     (ginibreEquilibriumPath α z₀ hz₀ B p).comp
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(Icc (0 : ℝ) (T : ℝ), ℝ))) :=
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(Icc (0 : ℝ) (T : ℝ), ℝ))) :=
     (ContinuousMap.continuous_precomp _).measurable.comp
       (ginibreEquilibriumPath_measurable hn α z₀ hz₀ B P hB)
   rw [integral_map hp.aemeasurable hm.aestronglyMeasurable]

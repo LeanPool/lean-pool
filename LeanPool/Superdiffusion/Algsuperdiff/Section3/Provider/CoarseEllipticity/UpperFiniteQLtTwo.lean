@@ -137,7 +137,7 @@ theorem LambdaSqCoeffField_finite_eq_rpow (Q : TriadicCube d)
 scalar can be moved inside every depth before taking the outer root. -/
 theorem cutoffUpperEllipticity_mul_eq_rpow (M : ABKModel d)
     (m L : ℤ) {s r : ℝ} (hs : 0 < s) {q : CoarseEllipticityExponent}
-    (hqval : q.1 = Book.Ch02.MultiscaleExponent.finite r) (hr : 0 < r)
+    (hqval : q.val = Book.Ch02.MultiscaleExponent.finite r) (hr : 0 < r)
     {scaling : ℝ} (hscaling : 0 ≤ scaling) (omega : Cutoff.CutoffSample d) :
     Observable.cutoffUpperEllipticity M m L s hs q omega * scaling =
       (∑' n : ℕ, Book.Ch02.geometricWeight s r n *
@@ -377,53 +377,39 @@ theorem threeTermSplit_cutoffUpperEllipticity_of_finiteQLtTwoPresplit (M : ABKMo
     (haexpsum : Summable fun n : ℕ =>
       Book.Ch02.geometricWeight s (r : ℝ) n * aexp n ^ ((r : ℝ) / 2))
     (hVoneLinSum : ∀ omega, Summable fun n : ℕ =>
-      Book.Ch02.geometricWeight s (r : ℝ) n * a1 n ^ ((r : ℝ) / 2) *
-        Vone n omega)
+      Book.Ch02.geometricWeight s (r : ℝ) n * a1 n ^ ((r : ℝ) / 2) * Vone n omega)
     (hVexpLinSum : ∀ omega, Summable fun n : ℕ =>
-      Book.Ch02.geometricWeight s (r : ℝ) n * aexp n ^ ((r : ℝ) / 2) *
-        Vexp n omega)
-    (hVoneO : ∀ n, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-      (gammaSigma sigma1) (Vone n) 1)
+      Book.Ch02.geometricWeight s (r : ℝ) n * aexp n ^ ((r : ℝ) / 2) * Vexp n omega)
+    (hVoneO : ∀ n, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigma1) (Vone n) 1)
     (hVexpO : ∀ n, IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
       (gammaSigma sigmaExp) (Vexp n) 1)
-    (hdetBudget :
-      4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
+    (hdetBudget : 4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
           D n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ)) ≤ Bdet)
-    (honeBudget :
-      (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
+    (honeBudget : (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
           a1 n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) *
           gammaTriangleConst sigma1 ≤ B1)
-    (hexpBudget :
-      (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
+    (hexpBudget : (4 * (∑' n : ℕ, Book.Ch02.geometricWeight s (r : ℝ) n *
           aexp n ^ ((r : ℝ) / 2)) ^ (2 / (r : ℝ))) *
           gammaTriangleConst sigmaExp ≤ Bexp)
-    (hdepth : ∀ n : ℕ, ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure,
-      scaling *
-          Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale
-            (originCube d m) (m - (n : ℤ))
+    (hdepth : ∀ n : ℕ, ∀ᵐ omega ∂(Cutoff.cutoffSampleLaw M).toMeasure, scaling *
+          Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale (originCube d m) (m - (n : ℤ))
             (Cutoff.coefficientCutoff M.nu L omega) ≤
         D n + a1 n * Vone n omega + aexp n * Vexp n omega) :
-    ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ,
-      (∀ omega,
+    ∃ Udet Uone Utail : Cutoff.CutoffSample d → ℝ, (∀ omega,
         Observable.cutoffUpperEllipticity M m L s hs
               (CoarseEllipticityExponent.finite r) omega * scaling ≤
           Udet omega + Uone omega + Utail omega) ∧
       (∀ omega, Udet omega ≤ Bdet) ∧
       Measurable Uone ∧ Measurable Utail ∧
-      IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-        (gammaSigma sigma1) Uone B1 ∧
-      IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure
-        (gammaSigma sigmaExp) Utail Bexp := by
+      IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigma1) Uone B1 ∧
+      IsBigOWith (Cutoff.cutoffSampleLaw M).toMeasure (gammaSigma sigmaExp) Utail Bexp := by
   let w : ℕ → ℝ := fun n => Book.Ch02.geometricWeight s (r : ℝ) n
   let Rone : ℕ → Cutoff.CutoffSample d → ℝ := fun n omega => a1 n * Vone n omega
   let Rexp : ℕ → Cutoff.CutoffSample d → ℝ := fun n omega => aexp n * Vexp n omega
   let Z : ℕ → Cutoff.CutoffSample d → ℝ := fun n omega =>
-    scaling *
-      Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale
-        (originCube d m) (m - (n : ℤ))
+    scaling * Book.Ch04.maxDescendantBMatrixNormCoeffFieldAtScale (originCube d m) (m - (n : ℤ))
         (Cutoff.coefficientCutoff M.nu L omega)
-  have hr0 : (0 : ℝ) < (r : ℝ) :=
-    lt_of_lt_of_le zero_lt_one r.property
+  have hr0 : (0 : ℝ) < (r : ℝ) := lt_of_lt_of_le zero_lt_one r.property
   have hr2 : (r : ℝ) ≤ 2 := hr.le
   have ht0 : (0 : ℝ) ≤ (r : ℝ) / 2 := by positivity
   have ht1 : (r : ℝ) / 2 ≤ 1 := by linarith
@@ -431,14 +417,12 @@ theorem threeTermSplit_cutoffUpperEllipticity_of_finiteQLtTwoPresplit (M : ABKMo
   have hsr : (0 : ℝ) < s * (r : ℝ) := mul_pos hs hr0
   have hwpos : ∀ n, 0 < w n := fun n =>
     HCPolySupport.geometricWeight_pos n hsr
-  obtain ⟨Yone, hRoneSum, hYoneMeas, hYoneO, hYoneDom⟩ :=
-    exists_normalized_finite_q_lt_two_lane
+  obtain ⟨Yone, hRoneSum, hYoneMeas, hYoneO, hYoneDom⟩ := exists_normalized_finite_q_lt_two_lane
       (mu := (Cutoff.cutoffSampleLaw M).toMeasure) r.property hr2 hsigma1
       hwpos ha1 hVoneNonneg hVoneMeas (by simpa [w] using ha1sum)
       (by intro omega; simpa [w] using hVoneLinSum omega) hVoneO
       (by norm_num : (0 : ℝ) ≤ 4) (by simpa [w] using honeBudget)
-  obtain ⟨Yexp, hRexpSum, hYexpMeas, hYexpO, hYexpDom⟩ :=
-    exists_normalized_finite_q_lt_two_lane
+  obtain ⟨Yexp, hRexpSum, hYexpMeas, hYexpO, hYexpDom⟩ := exists_normalized_finite_q_lt_two_lane
       (mu := (Cutoff.cutoffSampleLaw M).toMeasure) r.property hr2 hsigmaExp
       hwpos haexp hVexpNonneg hVexpMeas (by simpa [w] using haexpsum)
       (by intro omega; simpa [w] using hVexpLinSum omega) hVexpO
@@ -475,21 +459,18 @@ theorem threeTermSplit_cutoffUpperEllipticity_of_finiteQLtTwoPresplit (M : ABKMo
       simpa [Rexp] using hRexpSum omega
     have htotalSum : Summable fun n : ℕ =>
         w n * (D n + Rone n omega + Rexp n omega) ^ ((r : ℝ) / 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun n => mul_nonneg (hw n)
+      refine Summable.of_nonneg_of_le (fun n => mul_nonneg (hw n)
           (Real.rpow_nonneg (add_nonneg (add_nonneg (hD n) (hRone n)) (hRexp n)) _))
         (fun n => ?_)
         ((hDsum'.add hRoneSum').add hRexpSum')
       have hfirst : (D n + Rone n omega + Rexp n omega) ^ ((r : ℝ) / 2) ≤
-          (D n + Rone n omega) ^ ((r : ℝ) / 2) +
-            Rexp n omega ^ ((r : ℝ) / 2) :=
+          (D n + Rone n omega) ^ ((r : ℝ) / 2) + Rexp n omega ^ ((r : ℝ) / 2) :=
         Real.rpow_add_le_add_rpow (add_nonneg (hD n) (hRone n)) (hRexp n) ht0 ht1
       have hsecond : (D n + Rone n omega) ^ ((r : ℝ) / 2) ≤
           D n ^ ((r : ℝ) / 2) + Rone n omega ^ ((r : ℝ) / 2) :=
         Real.rpow_add_le_add_rpow (hD n) (hRone n) ht0 ht1
       have hpower : (D n + Rone n omega + Rexp n omega) ^ ((r : ℝ) / 2) ≤
-          D n ^ ((r : ℝ) / 2) + Rone n omega ^ ((r : ℝ) / 2) +
-            Rexp n omega ^ ((r : ℝ) / 2) :=
+          D n ^ ((r : ℝ) / 2) + Rone n omega ^ ((r : ℝ) / 2) + Rexp n omega ^ ((r : ℝ) / 2) :=
         hfirst.trans (add_le_add hsecond le_rfl)
       calc
         w n * (D n + Rone n omega + Rexp n omega) ^ ((r : ℝ) / 2) ≤
@@ -510,9 +491,7 @@ theorem threeTermSplit_cutoffUpperEllipticity_of_finiteQLtTwoPresplit (M : ABKMo
           (∑' n : ℕ, w n * D n ^ ((r : ℝ) / 2)) +
           (∑' n : ℕ, w n * Rone n omega ^ ((r : ℝ) / 2)) +
           (∑' n : ℕ, w n * Rexp n omega ^ ((r : ℝ) / 2)) := by
-      have hterm : ∀ n,
-          w n * Z n omega ^ ((r : ℝ) / 2) ≤
-            w n * D n ^ ((r : ℝ) / 2) +
+      have hterm : ∀ n, w n * Z n omega ^ ((r : ℝ) / 2) ≤ w n * D n ^ ((r : ℝ) / 2) +
             w n * Rone n omega ^ ((r : ℝ) / 2) +
             w n * Rexp n omega ^ ((r : ℝ) / 2) := by
         intro n

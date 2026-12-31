@@ -107,12 +107,12 @@ theorem isIso_relativeSingularCohomologyPullback_of_absolute
     (hX : ∀ k : ℕ, IsIso (singularCohomologyPullback R f k))
     (hA : ∀ k : ℕ, IsIso (singularCohomologyPullback R
       (⟨fun x ↦ ⟨f x, hf x.property⟩,
-        (f.continuous.comp continuous_subtype_val).subtype_mk _⟩ : C(A, B)) k))
+        (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩ : C(A, B)) k))
     (k : ℕ) : IsIso (relativeSingularCohomologyPullback R f hf k) := by
   let D := singularCochainDualFunctor R
   let F := (singularChainsFunctor R).map (TopCat.ofHom f)
   let fA : C(A, B) := ⟨fun x ↦ ⟨f x, hf x.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let G := (singularChainsFunctor R).map (TopCat.ofHom fA)
   let P := relativeSingularChainsMap R f hf
   let φ : singularSubspaceCochainsSequence R B ⟶ singularSubspaceCochainsSequence R A :=
@@ -168,7 +168,7 @@ theorem isIso_relativeSingularCohomologyPullback_of_absolute
 /-- A cohomological equivalence of the subspace inclusion makes the original pair acyclic. -/
 theorem subsingleton_relativeSingularCohomology_of_isIso_inclusion (A : Set X)
     (hA : ∀ n : ℕ, IsIso (singularCohomologyPullback R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X)) n)) (k : ℕ) :
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X)) n)) (k : ℕ) :
     Subsingleton (relativeSingularCohomology R A k) := by
   let S := singularSubspaceCochainsSequence R A
   have hq : QuasiIso S.g := by
@@ -200,7 +200,7 @@ theorem shortExact_relativeSingularCochainTripleSequence (A B : Set X) (hAB : A 
   -- Keep precisely the original B-simplices in the relative quotient to split its inclusion.
   let split : SplitMono (S.f.f n) :=
     (isSplitMono_relativeSingularChainsMap_preimage R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(B, X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(B, X))
       Subtype.val_injective A n).exists_splitMono.some
   exact ShortComplex.Splitting.ofExactOfRetraction T hT.exact
     split.retraction split.id hT.epi_g
@@ -214,13 +214,13 @@ theorem relativeSingularCohomologyTripleBoundary_natural
         relativeSingularCohomologyPullback R f hfB (k + 1) =
       relativeSingularCohomologyPullback R
         (⟨fun z ↦ ⟨f z.val, hfB z.property⟩,
-          (f.continuous.comp continuous_subtype_val).subtype_mk _⟩ : C(B, B'))
+          (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩ : C(B, B'))
         (A := (Subtype.val : B → X) ⁻¹' A)
         (B := (Subtype.val : B' → Y) ⁻¹' A')
         (fun _ hz ↦ hfA hz) k ≫
           (shortExact_relativeSingularCochainTripleSequence R A B hAB).δ k (k + 1) rfl := by
   let fB : C(B, B') := ⟨fun z ↦ ⟨f z.val, hfB z.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let S := relativeSingularTripleSequence R A B hAB
   let T := relativeSingularTripleSequence R A' B' hAB'
   -- The square commutes before taking quotients, duals, or cohomology.

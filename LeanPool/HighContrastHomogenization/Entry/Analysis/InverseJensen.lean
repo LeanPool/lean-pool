@@ -335,7 +335,8 @@ theorem blockMatLoewnerLE_swapConj_coarseBlock {d : ℕ} [NeZero d]
         (toFullBlockMat (coarseBlock (HighContrast.adaptedCellTranslate q j y) a))⁻¹ *
         toFullBlockMat (blockSwap d)))
       (coarseBlock (HighContrast.adaptedCellTranslate q j y) a) := by
-  have hs := isSymmetricBlockMat_coarseBlockMatrix (HighContrast.adaptedCellTranslate q j y) (⇑a.1)
+  have hs := isSymmetricBlockMat_coarseBlockMatrix
+    (HighContrast.adaptedCellTranslate q j y) (⇑a.val)
   have hp := posDef_toFullBlockMat hs
     (Annealed.blockPosDef_coarseBlock_adapted q hq j y a)
   exact (blockMatLoewnerLE_swapConj_inv_iff hs hp).2 (both_signs_coarseBlock q hq j y a)
@@ -358,7 +359,7 @@ theorem integrable_inv_coarseBlock_adapted {d : ℕ} [NeZero d]
   have hRR : R * R = 1 := swap_square d
   have hp (a : CoeffSpace d) : (A a).PosDef :=
     posDef_toFullBlockMat
-      (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.1))
+      (isSymmetricBlockMat_coarseBlockMatrix _ (⇑a.val))
       (Annealed.blockPosDef_coarseBlock_adapted q hq j y a)
   have hi : ∀ α β, Integrable (fun a => A a α β) P := by
     simpa only [A, toFullBlockMat_eq_blockMatEntry] using! hint
@@ -411,7 +412,7 @@ theorem adaptedMean_swapConj_le_of_integrable {d : ℕ} [NeZero d]
     simpa [U, HighContrast.adaptedCellTranslate] using
       Annealed.blockPosDef_coarseBlock_adapted q hq j 0 a
   have hAp (a : CoeffSpace d) : (A a).PosDef :=
-    posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix U (⇑a.1)) (hp a)
+    posDef_toFullBlockMat (isSymmetricBlockMat_coarseBlockMatrix U (⇑a.val)) (hp a)
   have hbar : (toFullBlockMat (adaptedMean P q j)).PosDef :=
     posDef_toFullBlockMat (isSymmetricBlockMat_annealedBlock P U)
       (blockPosDef_annealedBlock hint hp)

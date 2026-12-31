@@ -648,7 +648,7 @@ theorem planeBlochCellDerivative_fourierCoeff (θ : Vec 2) (i : Fin 2)
   change ((mFourierBasis (d := Fin 2)).repr
     (v - ((2 * (Real.pi : ℂ) * Complex.I) * (θ i : ℂ)) • u)) n = _
   rw [map_sub, map_smul]
-  simp only [lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply,
+  simp only [FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply,
     smul_eq_mul, mFourierBasis_repr]
   rw [h n]
   push_cast

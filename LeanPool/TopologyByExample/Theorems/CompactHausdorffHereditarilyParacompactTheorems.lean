@@ -197,7 +197,7 @@ theorem compact_t2_hereditarilyParacompact_frechetUrysohn
     refine eq_univ_of_forall fun y ↦ ?_
     obtain ⟨Uy, Vx, hUyo, hVxo, hyUy, hxVx, hdisj⟩ := t2_separation y.property
     let u : Set Y := Subtype.val ⁻¹' Uy
-    have huo : IsOpen u := hUyo.preimage continuous_subtype_val
+    have huo : IsOpen u := hUyo.preimage continuous_subtypeVal
     have hcl_sub : closure (Subtype.val '' u) ⊆ Y := by
       have h1 : Subtype.val '' u ⊆ Vxᶜ := by
         rintro _ ⟨z, hz, rfl⟩
@@ -278,7 +278,7 @@ theorem compact_t2_hereditarilyParacompact_frechetUrysohn
     let K : ℕ → Set X := fun n ↦ ⋃ k ≤ n, Subtype.val '' closure (w k).val
     have hKc : ∀ n, IsClosed (K n) := fun n ↦
       (finite_le_nat n).isClosed_biUnion fun k _ ↦
-        ((hw_comp k).image continuous_subtype_val).isClosed
+        ((hw_comp k).image continuous_subtypeVal).isClosed
     have hxK : ∀ n, x ∉ K n := fun n hxKn ↦ by
       obtain ⟨k, _, y, _, hyx⟩ := mem_iUnion₂.1 hxKn
       exact y.property hyx
@@ -455,13 +455,13 @@ private theorem eberleinCompact_of_clopen_punctured_local_eberlein
     have hEq : u = Subtype.val ⁻¹' (Subtype.val '' u) :=
       (Subtype.val_injective.preimage_image u).symm
     rw [hEq]
-    exact hu.1.isOpen.preimage continuous_subtype_val
+    exact hu.1.isOpen.preimage continuous_subtypeVal
   have h𝒰c : ∀ u ∈ 𝒰, IsCompact (closure u) := fun u hu ↦ by
     have hEq : u = Subtype.val ⁻¹' (Subtype.val '' u) :=
       (Subtype.val_injective.preimage_image u).symm
     have hucl : IsClosed u := by
       rw [hEq]
-      exact hu.1.isClosed.preimage continuous_subtype_val
+      exact hu.1.isClosed.preimage continuous_subtypeVal
     rw [hucl.closure_eq, Topology.IsInducing.subtypeVal.isCompact_iff]
     exact hu.1.isClosed.isCompact
   have h𝒰cov : ⋃₀ 𝒰 = univ := by
@@ -498,12 +498,12 @@ private theorem eberleinCompact_of_clopen_punctured_local_eberlein
           have hEq : u = Subtype.val ⁻¹' (Subtype.val '' u) :=
             (Subtype.val_injective.preimage_image u).symm
           rw [hEq]
-          exact hu𝒰.1.isClosed.preimage continuous_subtype_val
+          exact hu𝒰.1.isClosed.preimage continuous_subtypeVal
         have hcl_sub_u : closure (w n).val ⊆ u := closure_minimal hwu hucl
         have hZclosed : IsClosed (Subtype.val '' closure (w n).val) :=
-          (hwcomp.image continuous_subtype_val).isClosed
+          (hwcomp.image continuous_subtypeVal).isClosed
         have hOopen : IsOpen ((Subtype.val '' P i) ∩ (Subtype.val '' u)) :=
-          (hYo.isOpenMap_subtype_val _ (hPclopen i).isOpen).inter hu𝒰.1.isOpen
+          (hYo.isOpenMap_subtypeVal _ (hPclopen i).isOpen).inter hu𝒰.1.isOpen
         have hZO : Subtype.val '' closure (w n).val ⊆
             (Subtype.val '' P i) ∩ (Subtype.val '' u) :=
           subset_inter (image_mono hcl_sub_P) (image_mono hcl_sub_u)
@@ -561,7 +561,7 @@ private theorem eberleinCompact_of_clopen_punctured_local_eberlein
       exact mem_iUnion.2 ⟨(i, ULift.up n), hzn⟩
   have : CompactSpace K := isCompact_iff_compactSpace.1 hKclopen.isClosed.isCompact
   let L : ι × ULift.{u} ℕ → Set K := fun p ↦ Subtype.val ⁻¹' L' p
-  have hLclopen : ∀ p, IsClopen (L p) := fun p ↦ (hL'clopen p).preimage continuous_subtype_val
+  have hLclopen : ∀ p, IsClopen (L p) := fun p ↦ (hL'clopen p).preimage continuous_subtypeVal
   have hLdisj : Pairwise fun p q ↦ Disjoint (L p) (L q) := fun _ _ hne ↦
     (hL'disj hne).preimage Subtype.val
   have hLsub : (⋃ p, L p)ᶜ.Subsingleton := by
@@ -585,7 +585,7 @@ private theorem eberleinCompact_of_clopen_punctured_local_eberlein
     have : EberleinCompactSpace (D p.1 p.2.down) := hDeb p.1 p.2.down
     let f : L p → D p.1 p.2.down := fun z ↦ ⟨z.val.val, z.property.1⟩
     have hf_cont : Continuous f :=
-      (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+      (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
     have hf_inj : Injective f := fun _ _ h ↦
       Subtype.ext (Subtype.ext (congrArg (fun a : D p.1 p.2.down ↦ a.val) h))
     exact eberleinCompactSpace_of_isEmbedding (hf_cont.isClosedEmbedding hf_inj).isEmbedding
@@ -602,7 +602,7 @@ theorem compact_t2_hereditarilyParacompact_scattered_eberlein
   have hFempty : F = ∅ := by
     by_contra hFne
     obtain ⟨x, hxF, V, hVnhd, hVF⟩ :=
-      ScatteredSpace.exists_isolated (nonempty_iff_ne_empty.mpr hFne)
+      ScatteredSpace.exists_isolated (ne_empty_iff_nonempty.mp hFne)
     obtain ⟨V', hV'V, hV'o, hxV'⟩ := mem_nhds_iff.1 hVnhd
     obtain ⟨K, hKclopen, hxK, hKV'⟩ := exists_isClopen_mem_of_isOpen hV'o hxV'
     have hKF : ∀ y ∈ K, y ≠ x → y ∈ E := fun y hyK hyx ↦ by

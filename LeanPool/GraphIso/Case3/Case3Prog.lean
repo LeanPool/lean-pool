@@ -570,7 +570,7 @@ theorem c3p_strOn_iso (hC : CertSetting G n) {W : Set (Fin N)}
     (hg : g ∈ iso W 1 G x y) (j : Fin n) :
     strOn hC.le y (strR hC ⟨g, (mem_iso_one.1 hg).1⟩ • j) = strOn hC.le x j := by
   have hm := (mem_iso_one.1 hg).2
-  have hj : (⟨j.val, by have := hC.le; omega⟩ : Fin N) ∈ W := hwS _ j.2
+  have hj : (⟨j.val, by have := hC.le; omega⟩ : Fin N) ∈ W := hwS _ j.isLt
   have h := hm _ hj
   simp only [strOn]
   rw [h]
@@ -589,7 +589,7 @@ theorem c3p_hπ {φ : strGroup hC →* Perm (Fin (N - n))} (hφ : IsPhi hC φ) {
   have h1 : (⟨Vx.getD a 0, h⟩ : Fin (N - n)) = lkE Vx hVx hVxn a := by
     apply Fin.ext
     change Vx.getD a 0 = (lkE Vx hVx hVxn a).val
-    rw [lkE_val, List.getD_eq_getElem _ _ a.2]
+    rw [lkE_val, List.getD_eq_getElem _ _ a.isLt]
     rfl
   have h2 : Vy.getD (π a) 0 = (lkE Vy hVy hVyn (Fin.cast hlen (π a))).val := by
     rw [lkE_val, List.getD_eq_getElem]
@@ -609,7 +609,7 @@ theorem c3p_sameColour (φ : strGroup hC →* Perm (Fin (N - n))) {xs : Fin n �
     funext i
     apply Fin.ext
     simp only [tupleD, Function.comp_apply, lkE_val]
-    rw [getD_tupD_digits U i.2, List.getD_eq_getElem _ _ (U _).2]
+    rw [getD_tupD_digits U i.isLt, List.getD_eq_getElem _ _ (U _).isLt]
     rfl
   have hinj : ∀ U : Fin k → Fin Vx.length,
       Function.Injective (⇑(lkE Vx hVx hVxn) ∘ U) ↔ Function.Injective U := fun U =>
@@ -757,7 +757,7 @@ theorem RunsWithin.case3Prog_canonical (hO : MeetsContractOn DV c3Ops X.O)
     refine ⟨?_, fun _ _ c hc => by cases hc⟩
     change iso _ _ _ _ _ = ∅
     by_contra hne
-    obtain ⟨g, hg⟩ := Set.nonempty_iff_ne_empty.2 hne
+    obtain ⟨g, hg⟩ := Set.ne_empty_iff_nonempty.1 hne
     obtain ⟨hgG, hσ⟩ := hmove g hg
     exact hlen (c3p_length_eq hVx hVxn hVy hVyn _ hσ)
   have hVyl : 6 ≤ Vy.length := hlen ▸ hm

@@ -15,6 +15,7 @@ import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.
 import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.PolynomialCertificate.ProductJet
 import LeanPool.ABCConjecture.Split.Pairing
 import LeanPool.ABCConjecture.Witt.JetInverse
+public import Mathlib.Algebra.Field.ZMod
 
 /-! # Polynomial Certificate -/
 

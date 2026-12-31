@@ -215,12 +215,14 @@ theorem derives_oddPart (x : ι → Bool) :
     (Finsupp.single_ne_zero.2 one_ne_zero).symm
   have hxy : Finsupp.single x 1 ≠ Finsupp.single y 1 :=
     fun h ↦ hx ((Finsupp.single_left_inj one_ne_zero).1 h).symm
-  have h0 : (Cube.oddPart x).coeff 0 = 1 / 2 := by simp [Cube.oddPart, coeff_X]
+  have h0 : (Cube.oddPart x).coeff 0 = 1 / 2 := by
+    simp only [Cube.oddPart, show (fun i ↦ !x i) = y from rfl]
+    simp [coeff_X, hx0, hy0]
   have hx1 : (Cube.oddPart x).coeff (Finsupp.single x 1) = 1 / 2 := by
     simp only [Cube.oddPart, show (fun i ↦ !x i) = y from rfl]
-    simp [coeff_X, coeff_one, hx0, hxy.symm]
+    simp [coeff_X, coeff_one, hx0.symm, hxy]
   have hy1 : (Cube.oddPart x).coeff (Finsupp.single y 1) = -(1 / 2) := by
-    simp [Cube.oddPart, coeff_X, coeff_one, hy0, hxy, y]
+    simp [Cube.oddPart, coeff_X, coeff_one, hy0.symm, hxy.symm, y]
   have hdeg : 1 ≤ (Cube.oddPart x).totalDegree := by
     simpa using le_totalDegree (s := Finsupp.single x 1) (p := Cube.oddPart x)
       (by rw [mem_support_iff, hx1]; norm_num)

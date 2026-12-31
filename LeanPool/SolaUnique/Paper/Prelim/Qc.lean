@@ -34,7 +34,7 @@ functions and of the gradients in `L^p(V)` for every open `V` with compact closu
 In (q4) `F(w)` and `w v` are Sobolev functions again (Lemma `lem:chain`), which the paper uses
 silently. The vanishing clause holds without boundedness (by truncation); the product rule assumes
 `w, v ∈ L^∞(Ω)`, resp. `w, v ∈ L^∞_loc(Q)` (bounded on every open `V` with compact closure in
-`Q`), and the bound `|w̃| ≤ ‖w‖_∞` assumes only `w ∈ L^∞`.
+`Q`), and the bound `|w~| ≤ ‖w‖_∞` assumes only `w ∈ L^∞`.
 -/
 
 public section

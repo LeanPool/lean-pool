@@ -76,7 +76,7 @@ theorem epsilon_succ_le (J : ℕ) (hJ : 1 ≤ J) (X a : ℝ)
 theorem epsilon_zero_le (J : ℕ) {X a : ℝ} (hX : 0 < X) (ha : 0 ≤ a) (ha₂ : a ≤ 2) :
     epsilon J X a 0 ≤ 2*X^(-500 : ℝ) := by
   have hp : X^1000 = exp ((1000:ℝ)*log X) := by
-    simpa only [Nat.cast_ofNat, exp_log hX] using (exp_nat_mul (log X) 1000).symm
+    simpa only [Nat.cast_ofNat, exp_log hX] using (exp_natCast_mul 1000 (log X)).symm
   have hh := epsilon_of_shear_bound (L := 1000*log X) ha ha₂
   change sqrt (a/X^1000) ≤ _
   rw [hp]

@@ -50,13 +50,13 @@ def weakSuccessorStageOfPeriodicTransfer (G : GenStage D ScalarH Dm b j₀) (P :
       fintypeΓ := weakSourceEdgeFintype G _ G.level Mn.N Mn.R Din H hpath
       identity := weakSourceCoefficientIdentity G P ht _ G.level Mn.N Mn.R Din hDin hDm
         rW Mn.η0 heps hrW
-      piece := fun p => weakNaturalPiece D Mn.Mtop (G.level - 1) p.1
+      piece := fun p => weakNaturalPiece D Mn.Mtop (G.level - 1) p.val
       flux := fun p c v u γ d I t X z => if 2 ≤ d then
-        weakSourceTransferredFlux G Mn.η0 Cc Cc0 p c γ.1 d I t X z else 0
+        weakSourceTransferredFlux G Mn.η0 Cc Cc0 p c γ.val d I t X z else 0
       flux_periodic := by
         intro p c v u γ d I t X
         by_cases hd : 2 ≤ d
-        · simpa only [ite_eq_left hd] using hperiodic p c γ.1 γ.2.1 d I t X
+        · simpa only [ite_eq_left hd] using hperiodic p c γ.val γ.property.1 d I t X
         · intro n z
           simp only [ite_eq_right hd]
       flux_zero := by
@@ -65,18 +65,18 @@ def weakSuccessorStageOfPeriodicTransfer (G : GenStage D ScalarH Dm b j₀) (P :
         by_cases htwo : 2 ≤ d
         · rw [ite_eq_left htwo]
           apply weakSourceTransferredFlux_above_degree
-          change ¬ (2 ≤ d ∧ d ≤ γ.1.degree) at hd
+          change ¬ (2 ≤ d ∧ d ≤ γ.val.degree) at hd
           omega
         · rw [ite_eq_right htwo]
-      weight := fun p => ocCutoff D.α D.q D.Λ (G.level - 1) p.1
+      weight := fun p => ocCutoff D.α D.q D.Λ (G.level - 1) p.val
       weight_nonneg := fun _ _ => Real.smoothTransition.nonneg _
-      weight_zero := fun p t ht => ocCutoff_zero_off_output D.α D.q D.Λ _ hτ p.1 t ht
+      weight_zero := fun p t ht => ocCutoff_zero_off_output D.α D.q D.Λ _ hτ p.val t ht
       locally_finite := weak_output_locally_finite D.α D.q D.Λ _ hτ
       weight_sum := fun t _ => ocCutoff_finsum_one D.α D.q D.Λ _ hτ t }
   prov := fun v u γ => .seed (weakSourceEdgeIndex G _ G.level Mn.N Mn.R Din H hpath v u γ)
-    (γ.1.weakTag P G.level rW Mn.η0)
-  actual := fun p => ⟨nativeChain (G.level - 1) p.1,
-    nativeChain_isCarrier D b j₀ _ p.1 2 hi hj p.2 0⟩
+    (γ.val.weakTag P G.level rW Mn.η0)
+  actual := fun p => ⟨nativeChain (G.level - 1) p.val,
+    nativeChain_isCarrier D b j₀ _ p.val 2 hi hj p.property 0⟩
   exports := G.exports
 end
 
@@ -103,7 +103,7 @@ local notation "Gsucc" => weakSuccessorStageOfPeriodicTransfer G P ht Mn Din H h
   hpath rW hrW heps hi hj hτ Cc Cc0 hperiodic
 
 theorem weakSuccessorStage_isNatural : (Gsucc).IsNatural Mn.Mtop := by
-  refine ⟨fun p => weakNaturalPiece_isNatural D Mn.Mtop _ p.1,
+  refine ⟨fun p => weakNaturalPiece_isNatural D Mn.Mtop _ p.val,
     fun _ _ => rfl, fun _ => rfl, ?_⟩
   intro v u γ γ' hγ
   have he : weakSourceEdgeIndex G _ G.level Mn.N Mn.R Din H hpath v u γ =
@@ -114,9 +114,9 @@ theorem weakSuccessorStage_isNatural : (Gsucc).IsNatural Mn.Mtop := by
 
 theorem weakSuccessorStage_hasTags : (Gsucc).HasTags P := by
   intro v u γ
-  refine ⟨weakSourceRecord_matches G P ht G.level rW Mn.η0 heps hrW γ.1 _, ?_⟩
-  change γ.1.degree = (γ.1.weakTag P G.level rW Mn.η0).maxOrder
-  cases γ.1 <;> rfl
+  refine ⟨weakSourceRecord_matches G P ht G.level rW Mn.η0 heps hrW γ.val _, ?_⟩
+  change γ.val.degree = (γ.val.weakTag P G.level rW Mn.η0).maxOrder
+  cases γ.val <;> rfl
 end
 
 /-! The structural successor is a weak passage once its actual lift witnesses are supplied. -/
@@ -159,7 +159,7 @@ theorem weakSuccessorStage_isWeakPassage
   · intro v u γ
     refine ⟨rfl, rfl, ?_⟩
     intro p c d I t X z hd
-    change (if 2 ≤ d then weakSourceTransferredFlux G Mn.η0 Cc Cc0 p c γ.1 d I t X z else 0) = _
+    change (if 2 ≤ d then weakSourceTransferredFlux G Mn.η0 Cc Cc0 p c γ.val d I t X z else 0) = _
     rw [ite_eq_left hd]
     rfl
 end
@@ -305,13 +305,13 @@ def windowSolvableForcing (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
 /-- Select the periodic inverse response to the source on the closed window. -/
 def selectedWindowResponse (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (v : ℝ → Vec 2 → Vec 2) (r : ℕ) (hr : 1 ≤ r) (a b : ℝ) (hab : a ≤ b)
-    (g : windowSolvableForcing G v r hr a b hab) : ℝ → Vec 2 → ℝ := g.2.choose
+    (g : windowSolvableForcing G v r hr a b hab) : ℝ → Vec 2 → ℝ := g.property.choose
 
 theorem selectedWindowResponse_isInverse (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (v : ℝ → Vec 2 → Vec 2) (r : ℕ) (hr : 1 ≤ r) (a b : ℝ) (hab : a ≤ b)
     (g : windowSolvableForcing G v r hr a b hab) :
-    IsCellFieldInverse G v r a b 0 g.1 (selectedWindowResponse G v r hr a b hab g) :=
-  g.2.choose_spec
+    IsCellFieldInverse G v r a b 0 g.val (selectedWindowResponse G v r hr a b hab g) :=
+  g.property.choose_spec
 
 /-- Package the selected inverse response as a linear map on the source data. -/
 def selectedWindowResponseLinear (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
@@ -319,26 +319,26 @@ def selectedWindowResponseLinear (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     {lo hi Mv : ℝ} (hW : Uniqueness.WindowData G v a b lo hi Mv) :
     windowSolvableForcing G v r hr a b hab →ₗ[ℝ]
       ({t : ℝ // t ∈ Set.Icc a b} → Vec 2 → ℝ) where
-  toFun := fun g t => selectedWindowResponse G v r hr a b hab g t.1
+  toFun := fun g t => selectedWindowResponse G v r hr a b hab g t.val
   map_add' := by
     intro g f
     funext t z
     have hc := selectedWindowResponse_isInverse G v r hr a b hab (g + f)
-    have hs := cellFieldInverse_add_zero G v r hr a b hab g.1 f.1
+    have hs := cellFieldInverse_add_zero G v r hr a b hab g.val f.val
       (selectedWindowResponse G v r hr a b hab g) (selectedWindowResponse G v r hr a b hab f)
       (selectedWindowResponse_isInverse G v r hr a b hab g)
       (selectedWindowResponse_isInverse G v r hr a b hab f)
-    exact Uniqueness.cellField_unique_window hab hW (fun _ _ _ => rfl) hc hs t.1 t.2 z
+    exact Uniqueness.cellField_unique_window hab hW (fun _ _ _ => rfl) hc hs t.val t.property z
   map_smul' := by
     intro k g
     funext t z
     have hc := selectedWindowResponse_isInverse G v r hr a b hab (k • g)
-    have hs : IsCellFieldInverse G v r a b 0 (k • g).1
+    have hs : IsCellFieldInverse G v r a b 0 (k • g).val
         (fun t z => k • selectedWindowResponse G v r hr a b hab g t z) := by
-      simpa only [Pi.zero_apply, smul_zero] using! cellFieldInverse_const_smul G v r a b 0 g.1
+      simpa only [Pi.zero_apply, smul_zero] using! cellFieldInverse_const_smul G v r a b 0 g.val
         (selectedWindowResponse G v r hr a b hab g)
         (selectedWindowResponse_isInverse G v r hr a b hab g) k
-    exact Uniqueness.cellField_unique_window hab hW (fun _ _ _ => rfl) hc hs t.1 t.2 z
+    exact Uniqueness.cellField_unique_window hab hW (fun _ _ _ => rfl) hc hs t.val t.property z
 
 /-- The linear response obtained from existence and uniqueness on the given window. -/
 def windowResponseLinear (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
@@ -352,8 +352,8 @@ theorem windowResponseLinear_isInverse (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (v : ℝ → Vec 2 → Vec 2) (r : ℕ) (hr : 1 ≤ r) (a b : ℝ) (hab : a ≤ b)
     {lo hi Mv : ℝ} (hW : Uniqueness.WindowData G v a b lo hi Mv)
     (g : windowSolvableForcing G v r hr a b hab) :
-    IsCellFieldInverse G v r a b 0 g.1 (windowResponseLinear G v r hr a b hab hW g.1) := by
-  apply cellFieldInverse_field_congr_on G v r a b hab 0 g.1
+    IsCellFieldInverse G v r a b 0 g.val (windowResponseLinear G v r hr a b hab hW g.val) := by
+  apply cellFieldInverse_field_congr_on G v r a b hab 0 g.val
     (selectedWindowResponse G v r hr a b hab g) _
     (selectedWindowResponse_isInverse G v r hr a b hab g)
   intro t ht
@@ -361,7 +361,7 @@ theorem windowResponseLinear_isInverse (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
   have he := (selectedWindowResponseLinear G v r hr a b hab hW).exists_extend.choose_spec
   have hev := congrArg (fun L => L g) he
   change windowFieldExtension a b
-    ((selectedWindowResponseLinear G v r hr a b hab hW).exists_extend.choose g.1) t = _
+    ((selectedWindowResponseLinear G v r hr a b hab hW).exists_extend.choose g.val) t = _
   rw [windowFieldExtension_apply_mem a b _ t ht]
   exact congrFun hev ⟨t, ht⟩
 end
@@ -383,13 +383,13 @@ theorem windowResponseLinear_periodic (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (
     (a b : ℝ) (hab : a ≤ b)
     {lo hi Mv : ℝ} (hW : Uniqueness.WindowData G v a b lo hi Mv) (g : windowSolvableForcing G v r
       hr a b hab) (t : ℝ) :
-    AVenhance.IsZ2Periodic (windowResponseLinear G v r hr a b hab hW g.1 t) := by
+    AVenhance.IsZ2Periodic (windowResponseLinear G v r hr a b hab hW g.val t) := by
   by_cases ht : t ∈ Set.Icc a b
   · have hc := windowResponseLinear_isInverse G v r hr a b hab hW g
     intro n x
     exact Complex.ofReal_injective
       ((((hc.2 (ContinuousLinearMap.id ℝ ℝ)).1.2.2.1 t ht).2) n x)
-  · rw [windowResponseLinear_zero_off_window G v r hr a b hab hW g.1 t ht]
+  · rw [windowResponseLinear_zero_off_window G v r hr a b hab hW g.val t ht]
     intro n x
     rfl
 
@@ -398,15 +398,15 @@ theorem windowResponseLinear_mean_zero (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) 
     (a b : ℝ) (hab : a ≤ b)
     {lo hi Mv : ℝ} (hW : Uniqueness.WindowData G v a b lo hi Mv) (g : windowSolvableForcing G v r
       hr a b hab) (t : ℝ) :
-    (∫ x in AVenhance.unitCube, windowResponseLinear G v r hr a b hab hW g.1 t x) = 0 := by
+    (∫ x in AVenhance.unitCube, windowResponseLinear G v r hr a b hab hW g.val t x) = 0 := by
   by_cases ht : t ∈ Set.Icc a b
   · have hc := windowResponseLinear_isInverse G v r hr a b hab hW g
     have hm := (hc.2 (ContinuousLinearMap.id ℝ ℝ)).2.1 t ht
     change (∫ x in AVenhance.unitCube,
-      (windowResponseLinear G v r hr a b hab hW g.1 t x : ℂ)) = 0 at hm
+      (windowResponseLinear G v r hr a b hab hW g.val t x : ℂ)) = 0 at hm
     rw [integral_complex_ofReal] at hm
     exact Complex.ofReal_injective hm
-  · rw [windowResponseLinear_zero_off_window G v r hr a b hab hW g.1 t ht]
+  · rw [windowResponseLinear_zero_off_window G v r hr a b hab hW g.val t ht]
     simp
 
 theorem windowResponseLinear_initial_zero (G : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (v : ℝ → Vec 2 → Vec
@@ -414,10 +414,11 @@ theorem windowResponseLinear_initial_zero (G : ℝ → Matrix (Fin 2) (Fin 2) �
     (a b : ℝ) (hab : a ≤ b)
     {lo hi Mv : ℝ} (hW : Uniqueness.WindowData G v a b lo hi Mv) (g : windowSolvableForcing G v r
       hr a b hab) :
-    windowResponseLinear G v r hr a b hab hW g.1 a = 0 := by
+    windowResponseLinear G v r hr a b hab hW g.val a = 0 := by
   have hc := windowResponseLinear_isInverse G v r hr a b hab hW g
   have hi := (hc.2 (ContinuousLinearMap.id ℝ ℝ)).2.2.1
-  have he : windowResponseLinear G v r hr a b hab hW g.1 a =ᵐ[volume.restrict AVenhance.unitCube] 0
+  have he : windowResponseLinear G v r hr a b hab hW g.val a =ᵐ[volume.restrict
+    AVenhance.unitCube] 0
     := by
     filter_upwards [hi] with x hx
     exact Complex.ofReal_injective hx

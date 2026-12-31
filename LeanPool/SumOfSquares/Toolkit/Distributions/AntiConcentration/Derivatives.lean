@@ -175,7 +175,7 @@ private theorem aeval_wvec_eval_pairing (ρ : ℝ) (μ : ι → ℝ) (z : Ω × 
       aeval (fun _ ↦ interpPoly ρ μ (Y z.1) z.2) f := by
   let e : Option ι → MvPolynomial (Option ι) ℝ := fun o ↦ C (jointVec Y z o)
   have h1 : eval e (aeval (fun _ ↦ pairing) f) = aeval (fun _ ↦ eval e pairing) f :=
-    comp_aeval_apply _ ((aeval e).restrictScalars ℝ) f
+    comp_aeval_apply (fun _ ↦ pairing) ((aeval e).restrictScalars ℝ) f
   have h2 : aeval (wvec ρ μ) (eval e pairing) =
       interpPoly ρ μ (Y z.1) z.2 := by
     simp only [pairing, map_sum, map_mul, eval_C, eval_X, aeval_X]
@@ -324,7 +324,7 @@ private theorem apply_aeval_sq_le {m N : ℕ} (L : PseudoExpectation ι (2 * m))
       0 ≤ L (aeval (fun _ ↦ W) q ^ 2) := fun q hq ↦ by
     rw [sq]
     refine L.map_mul_self_nonneg ?_
-    have := totalDegree_aeval_le (f := fun _ : Fin 1 ↦ W) q fun _ ↦ hW
+    have := totalDegree_aeval_le (f := fun _ : Fin 1 ↦ W) q fun _ _ ↦ hW
     omega
   have h := congrArg (fun q ↦ L (aeval (fun _ ↦ W) q)) hQ
   simp only [map_sum, map_mul, map_pow, map_add, aeval_X, aeval_C, MvPolynomial.algebraMap_eq,
@@ -401,7 +401,7 @@ theorem integral_apply_interpPoly_pow_le [IsProbabilityMeasure P] (hY : AEMeasur
       (totalDegree_finsetSum_le fun o _ ↦ (totalDegree_X_pow o 2).le)))
       (totalDegree_momentExpect_pairing_pow_le _ _)).trans (by rw [mul_comm]; simp)
   have hH := L'.nonneg_of_isSumSq (hsj.map (aeval (wvec ρ μ)))
-    ((totalDegree_aeval_le _ fun o ↦ totalDegree_wvec_le ρ μ o).trans (by omega))
+    ((totalDegree_aeval_le _ fun o _ ↦ totalDegree_wvec_le ρ μ o).trans (by omega))
   have hs := apply_sum_wvec_sq_pow_le L' hL' hμ hρ0 hρ1 (j := j) (by omega)
   simp only [map_sub, map_mul, map_pow, map_sum, aeval_X, aeval_C, MvPolynomial.algebraMap_eq,
     PseudoExpectation.map_C_mul] at hH

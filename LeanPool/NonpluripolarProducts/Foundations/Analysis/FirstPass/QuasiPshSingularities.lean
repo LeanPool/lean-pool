@@ -10,6 +10,7 @@ module
 
 public import LeanPool.NonpluripolarProducts.Foundations.Analysis.Plurisubharmonic
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!
 # Local quasi-PSH potentials and additive singularity comparison

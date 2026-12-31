@@ -392,10 +392,10 @@ private def ThreefoldHomologyFinitenessCusp.heightCutoff (r H : ℝ) :
       lt_of_lt_of_le p.2.property
         (le_add_of_nonneg_right (mul_nonneg p.1.property.1 (sub_nonneg.mpr (le_max_left _ _))))⟩
   continuous_toFun :=
-    ((continuous_subtype_val.comp continuous_snd).add
-          ((continuous_subtype_val.comp continuous_fst).mul
-            (((continuous_subtype_val.comp continuous_snd).max continuous_const).sub
-              (continuous_subtype_val.comp continuous_snd)))).subtype_mk
+    ((continuous_subtypeVal.comp continuous_snd).add
+          ((continuous_subtypeVal.comp continuous_fst).mul
+            (((continuous_subtypeVal.comp continuous_snd).max continuous_const).sub
+              (continuous_subtypeVal.comp continuous_snd)))).subtype_mk
       _
 
 @[simp]
@@ -562,9 +562,9 @@ private theorem ThreefoldHomologyFinitenessRetraction.extensionFun_continuousOn_
     Continuous
       (fun s : { s : (unitInterval) × X // 0 < ρ s.2 } =>
         (s.val.1, (⟨s.val.2, s.property⟩ : Positive ρ))) :=
-    continuous_subtype_val.fst.prodMk (continuous_subtype_val.snd.subtype_mk _)
+    continuous_subtypeVal.fst.prodMk (continuous_subtypeVal.snd.subtype_mk _)
   exact
-    (continuous_subtype_val.comp (H.continuous.comp hpair)).congr
+    (continuous_subtypeVal.comp (H.continuous.comp hpair)).congr
       (fun s => (extensionFun_apply_of_pos ρ H s.val s.property).symm)
 
 private theorem ThreefoldHomologyFinitenessRetraction.extensionFun_continuousOn_small {X : Type*}
@@ -657,7 +657,7 @@ private theorem ThreefoldHomologyFinitenessRetraction.extension_stays_sublevel {
 
 private def ThreefoldHomologyFinitenessRetraction.sublevelInclusion {X : Type*} [TopologicalSpace X]
     (ρ : C(X, ℝ)) (δ : ℝ) : C(Sublevel ρ δ, X) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private def ThreefoldHomologyFinitenessRetraction.sublevelMap {X : Type*} [TopologicalSpace X]
     (ρ : C(X, ℝ)) (H : C(unitInterval × Positive ρ, Positive ρ)) (η : ℝ) (hη : 0 < η)
@@ -699,7 +699,7 @@ private def
     ⟨extension ρ H η hη hfix (s.1, s.2.val), extension_stays_sublevel ρ H η hη hfix hmono δ s⟩
   continuous_toFun :=
     ((extension ρ H η hη hfix).continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
   map_zero_left
     x := by
@@ -737,8 +737,8 @@ private def ThreefoldHomologyFinitenessCusp.positivePuncturedHomeomorph
   invFun x := ⟨x.val, norm_pos_iff.mpr x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
+  continuous_invFun := continuous_subtypeVal.subtype_mk _
 
 private def
     ThreefoldHomologyFinitenessCusp.positiveHeightCutoff (D : SpecialPeriods.CuspFamily.Data)
@@ -802,7 +802,7 @@ private def
 private def
     ThreefoldHomologyFinitenessCusp.fullCentralInclusion (D : SpecialPeriods.CuspFamily.Data) :
     C(CuspRetraction.QuotientCentralFibre D.correction D.radius, FullSpace D) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 private theorem ThreefoldHomologyFinitenessCusp.exists_fullCentralHomotopyEquiv
     (D : SpecialPeriods.CuspFamily.Data) :
@@ -1259,7 +1259,7 @@ private def
     ThreefoldHomologyCuspFibre.actualFibreInclusion (D : SpecialPeriods.CuspFamily.Data) (t : ℂ) :
     C(CuspControlledRetraction.ActualQuotientFibre D.correction D.radius t,
       ThreefoldHomologyFinitenessCusp.FullSpace D) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
+  ⟨Subtype.val, continuous_subtypeVal⟩
 
 end Mathoverflow1973
 

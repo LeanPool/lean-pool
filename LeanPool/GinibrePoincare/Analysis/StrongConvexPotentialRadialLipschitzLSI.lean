@@ -121,7 +121,7 @@ theorem potential_bounded_lipschitz_radial_lsi_of_profile_lsi (n : ℕ) {V : Pot
   have hemb : Isometry (fun r : Fin n → ℝ => fun i => (r i : ℂ)) :=
     isometry_iff_dist_eq.mpr (by
       intro r s
-      simp only [dist_pi_def, Complex.isometry_ofReal.nndist_eq])
+      simp only [dist_pi_def, Complex.isometry_ofReal.nnDist_eq])
   have hp : LipschitzWith K (magnitudeProfile f) := by
     change LipschitzWith K (f ∘ (fun r : Fin n → ℝ => fun i => (r i : ℂ)))
     simpa only [mul_one] using hf.comp hemb.lipschitzWith

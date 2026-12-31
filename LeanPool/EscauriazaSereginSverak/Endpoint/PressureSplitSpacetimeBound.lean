@@ -157,56 +157,43 @@ theorem pressureSplit_remainder_supLp_bound
     (hpmeas : AEStronglyMeasurable p (volume.restrict pressureSplitDomain))
     (hL2 : essSup (fun t : ℝ => ∫⁻ x in pressureSplitBall,
       ‖u (x, t)‖ₑ ^ (2 : ℝ)) (volume.restrict pressureSplitTime) < ⊤)
-    (henergy : (∫⁻ z in pressureSplitDomain,
-      ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict pressureSplitDomain))
+    (henergy : (∫⁻ z in pressureSplitDomain, ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict pressureSplitDomain))
     (hL3 : essSup (fun t : ℝ => ∫⁻ x in pressureSplitBall,
       ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict pressureSplitTime) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict pressureSplitTime), ∀ i : Fin 3,
-      HasWeakGradientOn pressureSplitBall (fun x => u (x, t) i)
-        (fun x => Du (x, t) i))
+      HasWeakGradientOn pressureSplitBall (fun x => u (x, t) i) (fun x => Du (x, t) i))
     (hdiv : ∀ χ : Vec3 × ℝ → ℝ,
       χ ∈ spaceTimeTestFunction (V := ℝ) pressureSplitBall pressureSplitTime →
-      ∫ z in pressureSplitDomain,
-        ∑ i : Fin 3, u z i * spatialPartial χ i z = 0)
+      ∫ z in pressureSplitDomain, ∑ i : Fin 3, u z i * spatialPartial χ i z = 0)
     (hMomentum : ∀ φ : ParabolicPoint → Vec3,
       φ ∈ spaceTimeTestFunction (V := Vec3) pressureSplitBall pressureSplitTime →
-      ∫ z in pressureSplitDomain,
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
-              u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+      ∫ z in pressureSplitDomain, (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
+          - ∑ i : Fin 3, ∑ j : Fin 3, u z i * u z j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0) :
     let F := pressureSplitTensor u
     let hF := pressureSplitTensor_memLp hu hDu henergy hL3 hgrad
     let p₁ := pressureSplitRieszPressure F hF
     let p₂ := pressureSplitRemainder p p₁
-    ∃ C : ℝ≥0∞, C < ⊤ ∧
-      (∫⁻ t : ℝ, blowupHarmonicSupExtended p₂ t ^ (3 / 2 : ℝ)) ≤
-        C * ((eLpNorm (fun z : Vec3 × ℝ => p (z.1, z.2))
-          (3 / 2 : ℝ≥0∞)
+    ∃ C : ℝ≥0∞, C < ⊤ ∧ (∫⁻ t : ℝ, blowupHarmonicSupExtended p₂ t ^ (3 / 2 : ℝ)) ≤
+        C * ((eLpNorm (fun z : Vec3 × ℝ => p (z.1, z.2)) (3 / 2 : ℝ≥0∞)
           ((volume.restrict (CKN.euclideanBall 0 1)).prod
             (volume.restrict (Ioo (-1 : ℝ) 0))) ^ (3 / 2 : ℝ)) +
           ENNReal.ofReal (pressureSplitVelocityLpBound u ^ 3)) := by
   dsimp only
   let F : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ := pressureSplitTensor u
-  let hF : ∀ i j, MemLp (F i j) (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume : Measure (Vec3 × ℝ)) :=
+  let hF : ∀ i j, MemLp (F i j) (ENNReal.ofReal (3 / 2 : ℝ)) (volume : Measure (Vec3 × ℝ)) :=
     pressureSplitTensor_memLp hu hDu henergy hL3 hgrad
-  let P : Vec3 × ℝ → ℝ := CKN.Leray.rieszPressureSpaceTime
-    (3 / 2 : ℝ) (by norm_num) F hF
+  let P : Vec3 × ℝ → ℝ := CKN.Leray.rieszPressureSpaceTime (3 / 2 : ℝ) (by norm_num) F hF
   let p₁ : ParabolicPoint → ℝ := pressureSplitRieszPressure F hF
   let p₂ : ParabolicPoint → ℝ := pressureSplitRemainder p p₁
-  let μ : Measure (Vec3 × ℝ) :=
-    (volume.restrict (CKN.euclideanBall 0 1)).prod
+  let μ : Measure (Vec3 × ℝ) := (volume.restrict (CKN.euclideanBall 0 1)).prod
       (volume.restrict (Ioo (-1 : ℝ) 0))
   let D : Set (Vec3 × ℝ) := pressureSplitProductDomain
-  have hPglobal : MemLp P (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume : Measure (Vec3 × ℝ)) := by
+  have hPglobal : MemLp P (ENNReal.ofReal (3 / 2 : ℝ)) (volume : Measure (Vec3 × ℝ)) := by
     exact CKN.Leray.rieszPressureSpaceTime_memLp (3 / 2 : ℝ)
       (by norm_num) F hF
   obtain ⟨hmeasure, hD, hpProduct, hPμ⟩ :=
@@ -276,9 +263,7 @@ theorem pressureSplit_remainder_supLp_bound
         pressureSplitVelocityLpBound,
         parabolicHomeomorph.apply_symm_apply] using hmass
     exact hmass'.trans_eq hfactor
-  have hnormpow :
-      eLpNorm (fun z : Vec3 × ℝ => p₂ (z.1, z.2))
-          (3 / 2 : ℝ≥0∞) μ ^ (3 / 2 : ℝ) ≤
+  have hnormpow : eLpNorm (fun z : Vec3 × ℝ => p₂ (z.1, z.2)) (3 / 2 : ℝ≥0∞) μ ^ (3 / 2 : ℝ) ≤
         (2 : ℝ≥0∞) ^ (1 / 2 : ℝ) *
           (eLpNorm (fun z : Vec3 × ℝ => p (z.1, z.2))
               (3 / 2 : ℝ≥0∞) μ ^ (3 / 2 : ℝ) +
@@ -326,9 +311,7 @@ theorem pressureSplit_remainder_supLp_bound
   have hC : C < ⊤ := by
     dsimp [C]
     exact ENNReal.mul_lt_top hCₕ hCsrc
-  have hind : (∫⁻ t : ℝ, blowupHarmonicSupExtended p₂ t ^
-      (3 / 2 : ℝ)) =
-      (∫⁻ t in Ioo (-1 : ℝ) 0,
+  have hind : (∫⁻ t : ℝ, blowupHarmonicSupExtended p₂ t ^ (3 / 2 : ℝ)) = (∫⁻ t in Ioo (-1 : ℝ) 0,
         eLpNorm (fun x : Vec3 => p₂ (x, t)) ⊤
           (volume.restrict (CKN.euclideanBall 0 (3 / 4 : ℝ))) ^
             (3 / 2 : ℝ)) := by

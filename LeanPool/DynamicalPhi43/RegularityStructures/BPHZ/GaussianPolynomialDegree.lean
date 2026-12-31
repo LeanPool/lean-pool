@@ -91,8 +91,8 @@ theorem coeff_eulerOp (p : MvPolynomial (Fin n) ℝ) (s : Fin n →₀ ℕ) :
     (eulerOp p).coeff s = (∑ i, s i : ℕ) * p.coeff s := by
   induction p using MvPolynomial.induction_on' with
   | monomial t c =>
-    rw [eulerOp_monomial, coeff_smul, coeff_monomial, nsmul_eq_mul]
-    by_cases h : t = s
+    rw [eulerOp_monomial, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial, nsmul_eq_mul]
+    by_cases h : s = t
     · subst h; simp
     · simp [h]
   | add p q hp hq =>
@@ -105,7 +105,8 @@ theorem totalDegree_eulerOp_sub_le {p : MvPolynomial (Fin n) ℝ} {m : ℕ}
     (eulerOp p - ((m + 1 : ℕ) : ℝ) • p).totalDegree ≤ m := by
   rw [totalDegree_le_iff_coeff] at hp ⊢
   intro s hs
-  rw [coeff_sub, coeff_smul, coeff_eulerOp, smul_eq_mul] at hs
+  rw [AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_smul_apply,
+    coeff_eulerOp, smul_eq_mul] at hs
   have h1 : p.coeff s ≠ 0 := by
     intro h; apply hs; simp [h]
   have h2 := hp s h1

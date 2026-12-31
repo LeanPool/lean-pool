@@ -1636,7 +1636,7 @@ private theorem locallyConnectedSpace_of_ordConnected_real {S : Set ℝ} (hS : S
   have hxW : x.val ∈ W := by have : x ∈ Subtype.val ⁻¹' W := hWpre.symm ▸ hxU₀; exact this
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hWo x.val hxW
   let V : Set S := Subtype.val ⁻¹' Ioo (x.val - ε) (x.val + ε)
-  refine ⟨V, ?_, isOpen_Ioo.preimage continuous_subtype_val, by simp [V, hε], ?_⟩
+  refine ⟨V, ?_, isOpen_Ioo.preimage continuous_subtypeVal, by simp [V, hε], ?_⟩
   · intro y hy
     apply hU₀U; rw [← hWpre]; apply hball
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
@@ -1665,7 +1665,7 @@ private theorem locallyCompactSpace_of_ordConnected_real {S : Set ℝ} (hS : S.O
           rw [Subtype.range_coe]; exact hS.out haS hbS
         have himg : (Subtype.val : S → ℝ) '' K = Icc a b := image_preimage_eq_iff.2 hsub
         refine ⟨K, Topology.IsInducing.subtypeVal.isCompact_iff.2 (himg ▸ isCompact_Icc),
-          Filter.mem_of_superset ((isOpen_Ioo.preimage continuous_subtype_val).mem_nhds ⟨hax, hxb⟩)
+          Filter.mem_of_superset ((isOpen_Ioo.preimage continuous_subtypeVal).mem_nhds ⟨hax, hxb⟩)
             fun _ hy ↦ ⟨hy.1.le, hy.2.le⟩⟩
       · push Not at hgt
         let K : Set S := Subtype.val ⁻¹' Icc a x.val
@@ -1673,7 +1673,7 @@ private theorem locallyCompactSpace_of_ordConnected_real {S : Set ℝ} (hS : S.O
           rw [Subtype.range_coe]; exact hS.out haS x.property
         have himg : (Subtype.val : S → ℝ) '' K = Icc a x.val := image_preimage_eq_iff.2 hsub
         refine ⟨K, Topology.IsInducing.subtypeVal.isCompact_iff.2 (himg ▸ isCompact_Icc),
-          Filter.mem_of_superset ((isOpen_Ioi.preimage continuous_subtype_val).mem_nhds hax)
+          Filter.mem_of_superset ((isOpen_Ioi.preimage continuous_subtypeVal).mem_nhds hax)
             fun y hy ↦ ⟨hy.le, hgt y.val y.property⟩⟩
     · push Not at hlt
       by_cases hgt : ∃ b ∈ S, x.val < b
@@ -1683,7 +1683,7 @@ private theorem locallyCompactSpace_of_ordConnected_real {S : Set ℝ} (hS : S.O
           rw [Subtype.range_coe]; exact hS.out x.property hbS
         have himg : (Subtype.val : S → ℝ) '' K = Icc x.val b := image_preimage_eq_iff.2 hsub
         refine ⟨K, Topology.IsInducing.subtypeVal.isCompact_iff.2 (himg ▸ isCompact_Icc),
-          Filter.mem_of_superset ((isOpen_Iio.preimage continuous_subtype_val).mem_nhds hxb)
+          Filter.mem_of_superset ((isOpen_Iio.preimage continuous_subtypeVal).mem_nhds hxb)
             fun y hy ↦ ⟨hlt y.val y.property, hy.le⟩⟩
       · push Not at hgt
         have _ : Subsingleton S := ⟨fun y z ↦ Subtype.ext (by
@@ -1756,9 +1756,9 @@ private theorem nonempty_homeomorph_unitInterval_of_connected_compact_nontrivial
         have hba : b - a ≠ 0 := (sub_pos.2 hab).ne'; field_simp [hba]; ring)
       right_inv := fun s ↦ Subtype.ext (by
         have hba : b - a ≠ 0 := (sub_pos.2 hab).ne'; field_simp [hba]; ring)
-      continuous_toFun := ((continuous_subtype_val.sub continuous_const).div_const _).subtype_mk _
+      continuous_toFun := ((continuous_subtypeVal.sub continuous_const).div_const _).subtype_mk _
       continuous_invFun :=
-        (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _ }
+        (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _ }
   exact ⟨e1.trans e2⟩
 
 /-- Every nonempty compact connected space embeddable in `ℝ` has the fixed-point property. -/
@@ -1792,7 +1792,7 @@ theorem fixedPointProperty_embeddableInRealLine_compact
       obtain ⟨y, hyS, hxy⟩ := this
       exact hSord.out x.property hyS ⟨by linarith, hxy.le⟩
     let g : S → S := fun x ↦ ⟨x.val + 1, hmem x⟩
-    obtain ⟨x, hx⟩ := hSfpp.out g ((continuous_subtype_val.add continuous_const).subtype_mk hmem)
+    obtain ⟨x, hx⟩ := hSfpp.out g ((continuous_subtypeVal.add continuous_const).subtype_mk hmem)
     have : x.val + 1 = x.val := congrArg Subtype.val hx
     linarith
   have hbb : BddBelow S := by
@@ -1803,7 +1803,7 @@ theorem fixedPointProperty_embeddableInRealLine_compact
       obtain ⟨y, hyS, hyx⟩ := this
       exact hSord.out hyS x.property ⟨hyx.le, by linarith⟩
     let g : S → S := fun x ↦ ⟨x.val - 1, hmem x⟩
-    obtain ⟨x, hx⟩ := hSfpp.out g ((continuous_subtype_val.sub continuous_const).subtype_mk hmem)
+    obtain ⟨x, hx⟩ := hSfpp.out g ((continuous_subtypeVal.sub continuous_const).subtype_mk hmem)
     have : x.val - 1 = x.val := congrArg Subtype.val hx
     linarith
   let a : ℝ := sInf S
@@ -1816,7 +1816,7 @@ theorem fixedPointProperty_embeddableInRealLine_compact
       exact hSord.out hyS x.property ⟨hy.le, by linarith⟩
     let g : S → S := fun x ↦ ⟨(a + x.val) / 2, hmem x⟩
     obtain ⟨x, hx⟩ := hSfpp.out g
-      (((continuous_const.add continuous_subtype_val).div_const 2).subtype_mk hmem)
+      (((continuous_const.add continuous_subtypeVal).div_const 2).subtype_mk hmem)
     have hax : a < x.val := lt_of_le_of_ne (csInf_le hbb x.property) fun h ↦ hnot (h ▸ x.property)
     have : (a + x.val) / 2 = x.val := congrArg Subtype.val hx
     linarith
@@ -1828,7 +1828,7 @@ theorem fixedPointProperty_embeddableInRealLine_compact
       exact hSord.out x.property hyS ⟨by linarith, hy.le⟩
     let g : S → S := fun x ↦ ⟨(x.val + b) / 2, hmem x⟩
     obtain ⟨x, hx⟩ := hSfpp.out g
-      (((continuous_subtype_val.add continuous_const).div_const 2).subtype_mk hmem)
+      (((continuous_subtypeVal.add continuous_const).div_const 2).subtype_mk hmem)
     have hxb : x.val < b := lt_of_le_of_ne (le_csSup hba x.property) fun h ↦ hnot (h ▸ x.property)
     have : (x.val + b) / 2 = x.val := congrArg Subtype.val hx
     linarith
@@ -1913,9 +1913,9 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
           have hba : b - a ≠ 0 := (sub_pos.2 hab).ne'; field_simp [hba]; ring)
         right_inv := fun y ↦ Subtype.ext (by
           have hba : b - a ≠ 0 := (sub_pos.2 hab).ne'; field_simp [hba]; ring)
-        continuous_toFun := ((continuous_subtype_val.sub continuous_const).div_const _).subtype_mk _
+        continuous_toFun := ((continuous_subtypeVal.sub continuous_const).div_const _).subtype_mk _
         continuous_invFun :=
-          (continuous_const.add (continuous_const.mul continuous_subtype_val)).subtype_mk _ }
+          (continuous_const.add (continuous_const.mul continuous_subtypeVal)).subtype_mk _ }
     let e3 : Ioo (0 : ℝ) 1 ≃ₜ ℝ :=
       { toFun := fun y ↦ Real.log (y.val / (1 - y.val))
         invFun := fun t ↦ ⟨Real.exp t / (1 + Real.exp t),
@@ -1934,8 +1934,8 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
             field_simp [hne]; ring
           rw [h1, show (Real.exp t / (1 + Real.exp t)) / (1 / (1 + Real.exp t)) = Real.exp t by
             field_simp [hne], Real.log_exp]
-        continuous_toFun := (continuous_subtype_val.div
-          (continuous_const.sub continuous_subtype_val)
+        continuous_toFun := (continuous_subtypeVal.div
+          (continuous_const.sub continuous_subtypeVal)
           (fun z : Ioo (0 : ℝ) 1 ↦ (sub_pos.2 z.property.2).ne')).log
           (fun z : Ioo (0 : ℝ) 1 ↦ (div_pos z.property.1 (sub_pos.2 z.property.2)).ne')
         continuous_invFun := (Real.continuous_exp.div (continuous_const.add Real.continuous_exp)
@@ -1962,7 +1962,7 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
         right_inv := fun t ↦ by simp [Real.log_exp]
-        continuous_toFun := (continuous_subtype_val.sub continuous_const).log
+        continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
           (fun x : Ioi a ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk
           (fun t ↦ by change a < a + Real.exp t; linarith [Real.exp_pos t]) }
@@ -1988,7 +1988,7 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
         left_inv := fun x ↦ Subtype.ext (by
           dsimp only; rw [Real.exp_log (sub_pos.2 x.property)]; ring)
         right_inv := fun t ↦ by simp [Real.log_exp]
-        continuous_toFun := (continuous_const.sub continuous_subtype_val).log
+        continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
           (fun x : Iio b ↦ (sub_pos.2 x.property).ne')
         continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk
           (fun t ↦ by change b - Real.exp t < b; linarith [Real.exp_pos t]) }
@@ -2193,7 +2193,7 @@ private theorem homogeneous_embeddableInRealLine_not_totallyDisconnected_homeomo
     let locMap : connectedComponent x → ℝ :=
       fun z ↦ eW (compOf x) ⟨f z.val, z.val, z.property, rfl⟩
     have hloc_cont : Continuous locMap :=
-      (eW (compOf x)).continuous.comp ((hf.continuous.comp continuous_subtype_val).subtype_mk _)
+      (eW (compOf x)).continuous.comp ((hf.continuous.comp continuous_subtypeVal).subtype_mk _)
     have hU : connectedComponent x ∈ 𝓝 x := (hcomp_open x).mem_nhds mem_connectedComponent
     rw [ContinuousAt, Metric.tendsto_nhds]; intro ε hε
     have hca :=
@@ -2216,7 +2216,7 @@ private theorem homogeneous_embeddableInRealLine_not_totallyDisconnected_homeomo
     rw [hf.isInducing.continuous_iff, continuous_iff_continuousAt]
     rintro ⟨ci, r⟩
     have hslice : Continuous (fun t : ℝ ↦ ((eW ci).symm t).val) :=
-      continuous_subtype_val.comp (eW ci).symm.continuous
+      continuous_subtypeVal.comp (eW ci).symm.continuous
     have heq : ∀ᶠ p : ι × ℝ in 𝓝 (ci, r), f (invFun p) = ((eW ci).symm p.2).val := by
       have hmem : ({ci} : Set ι) ×ˢ univ ∈ 𝓝 (ci, r) := by
         rw [nhds_prod_eq]

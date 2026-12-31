@@ -42,19 +42,23 @@ lemma Filling.siegel_lemma {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintyp
   E _} {s} (hs : finrank E T + s = card κ) : ∃ X : Matrix (Fin s) κ E, Xᵀᴴ.mulVecLin.ker = T ∧
   (∀ i, X i ∈ ((stdSpace ..).move (1, u)).baseLattice ∧ X i ≠ 0) ∧
   (∏ i, ‖((stdSpace ..).move (1, u)).archCoords (X i)‖) ^ (2 * numInfPlaces E) ≤
-  (8 * (numInfPlaces E * s) * rootDiscr E) ^ (numInfPlaces E * s) * sublatticeDisc u.1.3 T := by
-  rw [sublatticeDisc]; obtain ⟨m, ⟨hm, p, o, hp⟩, x, b, ⟨k⟩, hx, e⟩ := sublatticeBasis u.1.3 T
-  obtain ⟨_, h₁, y, a, ⟨l, hl⟩, hy, rfl⟩ := sublatticeBasis u.1.3 _ (s := s) (add_left_cancel
+  (8 * (numInfPlaces E * s) * rootDiscr E) ^ (numInfPlaces E * s) *
+      sublatticeDisc u.val.val_inv T := by
+  rw [sublatticeDisc]; obtain ⟨m, ⟨hm, p, o, hp⟩, x, b, ⟨k⟩, hx, e⟩ :=
+      sublatticeBasis u.val.val_inv T
+  obtain ⟨_, h₁, y, a, ⟨l, hl⟩, hy, rfl⟩ := sublatticeBasis u.val.val_inv _ (s :=
+      s) (add_left_cancel
     (xᴴ.mulVecLin.finrank_range_add_finrank_ker.trans (by
     rw [LinearMap.range_eq_top.2 (⟨kᴴ *ᵥ ·, _⟩)] <;> simp_all [← conjTranspose_mul])))
   obtain ⟨Z, f, t, w⟩ := congr($(mul_eq_zero_of_range_le_ker hy.le)ᴴ), exists_mul_add_mul_eq hy.ge
   have := (jacobi_perp_discriminant (by simp [GRH.IsUnimodular]) hm h₁
     ((U.gram_invariant u⁻¹ ..).trans
-    (by simpa [e, finAdeleMat_conjTranspose] using congr(b.1ᴴ * finAdeleMat $Zᴴ * a.1))) (by aesop)
+    (by simpa [e, finAdeleMat_conjTranspose] using congr(b.valᴴ * finAdeleMat $Zᴴ * a.val))) (by
+    aesop)
     (diagonal 0) 1 rfl (by tauto)).2
   choose r _ hr using fun v ↦ exists_orthonormal_mul id ⟨_, by simpa using congr($(hl).map (Φ v))⟩
   choose B z g H using minkowski_second (mkAdelicGL (r, a))
-  have j := h₁.1.mul (N := a.2 * finAdeleMat Bᵀ) fun j i ↦ snd_sum.subst ((g.2 i).1 j)
+  have j := h₁.1.mul (N := a.inv * finAdeleMat Bᵀ) fun j i ↦ snd_sum.subst ((g.2 i).1 j)
   have c v := congr(‖det $(hr v)‖)
   simp only [conjTranspose_mul, ← map_conjTranspose, Matrix.mul_assoc, ← (yᴴ.map _).mul_assoc,
     ← Matrix.map_mul, ← RingHom.mapMatrix_apply, det_mul, det_conjTranspose, RCLike.star_def,
@@ -77,7 +81,7 @@ lemma Filling.siegel_lemma {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintyp
   · gcongr
     simpa [archCoords, ↓move_vecAtPoint, Space.vecAtPoint, PiLp.norm_eq_of_L2, sum_prod_type,
       mulVec_eq_sum, fst_sum, -coe_units_inv, ↓mulVec_mulVec] using!
-      congr(√(∑ v, $(sum_norm_sq_mulVec_of_isometry (hr v) ((r v).2 *ᵥ _)))).le
+      congr(√(∑ v, $(sum_norm_sq_mulVec_of_isometry (hr v) ((r v).inv *ᵥ _)))).le
   erw [← this, ideleAbs_det_mkAdelicGL, genIndex_eq_inv_finIdeleAbs a.det]
   simpa [field, c, ← Finset.prod_mul_distrib, Real.sqrt_prod, abs_norm_eq_prod_norm_sq,
     finIdeleAbs] using (AddSubgroup.relIndex_eq_one.2 fun v ↦ (by simpa [hp] using o.mulVec ·)).ge
@@ -87,10 +91,10 @@ Over all subspaces T of E^κ of codimension s, ∑d(T)^(−(k+1)) ≤ (200fk·rd
 |κ| and f is the number of infinite places. -/
 lemma Filling.tsum_sublatticeDisc_inv_le {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintype κ]
   (u : Gf E κ) s : ∑' T : Submodule E _, ite (finrank E T + s =
-  card κ) (ENNReal.ofReal (sublatticeDisc u.1.3 T ^ (card κ + 1))⁻¹) 0 ≤ .ofReal
+  card κ) (ENNReal.ofReal (sublatticeDisc u.val.val_inv T ^ (card κ + 1))⁻¹) 0 ≤ .ofReal
   ((200 * (numInfPlaces E * card κ) * rootDiscr E) ^ (numInfPlaces E * (card κ + 1) * s)) := by
   have O (x : {x ∈ ((stdSpace ..).move (1, u)).baseLattice | x ≠ 0}) :=
-    (one_le_firstMinimum).trans (x.2.rec firstMinimum_le)
+    (one_le_firstMinimum).trans (x.property.rec firstMinimum_le)
   choose a b using tsum_inv_pow_le_of_separated one_pos (fun x y _ ↦ by
     simpa using O ⟨x - y, by aesop⟩) O
   have discriminantNonnegative := (rootDiscr_pos E).le
@@ -142,7 +146,7 @@ lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} 
         fun_prop))
         ((DenseRange.piMap fun _ ↦ denseRange_algebraMap_finAdele).prodMap
         ((show Function.Surjective
-        skewPart from (⟨TraceOne.τ * ·.1, by simp [skewPart, ← add_mul]⟩)).denseRange.comp
+        skewPart from (⟨TraceOne.τ * ·.val, by simp [skewPart, ← add_mul]⟩)).denseRange.comp
         denseRange_algebraMap_finAdele (by fun_prop)) _) fun _ ⟨q, k⟩ ↦
         k ▸ ⟨_, unipotentBelow_le_besselU
           (heisenbergElem_mem_floorUnipotent _ (q.1, skewPart q.2)).2,
@@ -172,9 +176,9 @@ lemma Filling.exists_besselU_approx {x : S.GFin} (hx : x ∈ besselU) (y : S.GFi
   have h_open : IsOpen V := by
     refine IsOpen.preimage (f := f) (.subtype_mk ?_ _) ?_
     · change Continuous (fun z : S.G (𝔸f E) ↦
-        (y⁻¹ * (x⁻¹ * S.toLatBasis z) * y).1)
+        (y⁻¹ * (x⁻¹ * S.toLatBasis z) * y).val)
       change Continuous (fun z : S.G (𝔸f E) ↦
-        y.1⁻¹ * (x.1⁻¹ * (S.latBasis⁻¹ * z.1 * S.latBasis)) * y.1)
+        y.val⁻¹ * (x.val⁻¹ * (S.latBasis⁻¹ * z.val * S.latBasis)) * y.val)
       fun_prop
     · rw [S.principalLevel_eq_unitaryLevel]
       exact (isOpen_intGL isOpen_Ô).preimage_val.and isOpen_Ô.matrix.preimage_of_continuous
@@ -207,7 +211,8 @@ lemma Filling.eq_and_mem_classUnip_of_besselS [ok : S.IsAdmissible] {c d γ} (h 
   S.termPosition c d γ ∈ S.principalLevel) : c = d ∧ γ ∈ S.classUnip c :=
   have ⟨_, u, η, _⟩ := exists_besselU_mul_toBesselH h; fun _ : c = d ∧ η = 1 ↦ by simp_all
     [classUnip] (eq_and_eq_one_of_doubleCoset_rep (·.out_eq) ((map_eq_one_iff _ Fact.out).1 <|
-    (aut_columnLevel ..).le ⟨⟨·, rfl⟩, ·⟩) η (by simp_all [ok.1, principalLevel_eq_unitaryLevel,
+    (aut_columnLevel ..).le ⟨⟨·, rfl⟩, ·⟩) η (by
+    simp_all [ok.columnLevel_eq, principalLevel_eq_unitaryLevel,
     ↓mem_unitaryLevel_of_besselU_mul (GRH.Membership.mem.termPosition_mem_besselU c u)
       (inclHFin_mem_besselH _)]))
 
@@ -223,8 +228,10 @@ lemma Filling.exists_besselS_mem_termsOver [ok : S.IsAdmissible] c {σ} :
     (mul_mem (mem_unitriGroup_of_mem_floorGroup (inclHFin_mem_besselH c.out)) hk)
   obtain ⟨⟨x, hx, l⟩, d, η, a, rfl⟩ := exists_besselU_approx hu (S.inclHFin g),
     exists_eq_map_mul_rep_mul stdEmbFin S.columnLevel (·.out_eq) g
-  exact ⟨d, x * toBesselH _ _ η, mem_besselS.2 ⟨_, hx, _, toBesselH_mem η, rfl⟩, (div_mem l (ok.1.le
-    a.2)).imp' (k * ·) (by simp_all [division_def, ← mul_inv_eq_of_eq_mul e, ratToFin_toBesselH η])⟩
+  exact ⟨d, x * toBesselH _ _ η, mem_besselS.2 ⟨_, hx, _, toBesselH_mem η, rfl⟩,
+      (div_mem l (ok.columnLevel_eq.le
+    a.property)).imp' (k * ·) (by
+    simp_all [division_def, ← mul_inv_eq_of_eq_mul e, ratToFin_toBesselH η])⟩
 
 /-- Freeness: for rank n ≤ |κ|, a rational element γ of the
 standard unitary group U(n) is 1 if, for some finite adelic g, g⁻¹γg is integral and
@@ -250,13 +257,14 @@ variable {R : Type} [CommRing R] [StarRing R] {𝔰 : Shape} {T : 𝔰.Form R} {
   [Field E] [CMType E] {S : Filling E 𝔰} {γ u : S.G E} {c : S.Classes} {c' : S.Classes} {r : S.GRes}
   {x : Fin (𝔰.ϱ + 1) → E} {y} (v)
 
-lemma frameImage_mul : frameImage (s * s') = s.1.1 * frameImage s'.1.1 := rfl
+lemma frameImage_mul : frameImage (s * s') = s.val.val * frameImage s'.val.val := rfl
 
-lemma frameImage_mul_of_mem_besselU0 : u ∈ besselU0 → frameImage (γ * u).1.1 =
+lemma frameImage_mul_of_mem_besselU0 : u ∈ besselU0 → frameImage (γ * u).val.val =
   frameImage γ := by simp_all [mem_besselU0_iff, submatrix_mul_besselFrame]
 
-lemma frameImage_inv_mul_eq_iff : frameImage (s⁻¹ * s').1.1 = frameImage 1 ↔ frameImage s.1.1 =
-  frameImage s' := s.1.4 ▸ comm.trans s⁻¹.1.1.mul_right_inj_of_invertible
+lemma frameImage_inv_mul_eq_iff : frameImage (s⁻¹ * s').val.val = frameImage 1 ↔
+    frameImage s.val.val =
+  frameImage s' := s.val.inv_val ▸ comm.trans s⁻¹.val.val.mul_right_inj_of_invertible
 
 attribute [local simp] frameBox frameDisc funext_iff classBasis toBesselH forall_fin_succ'
   besselLatticeBasis Matrix.mul_apply mul_conj'
@@ -264,11 +272,11 @@ attribute [local simp] frameBox frameDisc funext_iff classBasis toBesselH forall
 
 attribute [local simp ←] pow_add pow_mul mulVec_mulVec
 
-lemma star_mul_last_eq_of_frameImage_eq (e : frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y) :
+lemma star_mul_last_eq_of_frameImage_eq (e : frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y) :
   star (x 𝔰.top) * x 𝔰.top = star (y 𝔰.top) * y 𝔰.top := by simpa [↓frameImage_one_mulVec,
   middleGram, field] using (e ▸ frameImage_mulVec γ y ▸ U.form_mulVec_mulVec ..:)
 
-lemma frameProducts_mulVec_of_frameImage_eq (e : frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y) :
+lemma frameProducts_mulVec_of_frameImage_eq (e : frameImage 1 *ᵥ x = frameImage γ.val.val *ᵥ y) :
   S.frameProducts γ *ᵥ y = Pi.single 𝔰.top (-S.N * x 𝔰.top) := by
   simp [frameGram_eq_frameImage, ← e, middleGram]
 
@@ -279,7 +287,7 @@ lemma eq_zero_of_ratMiddle_form_eq_zero (hv : v (.inr ()) = 0) (h : star v ⬝�
 z-coordinate −D/N, and X₀-part t₀ with N|t₀|_v² = |D|_v² − N²|y_z|_v² at each infinite v; if
 this is ≤ 0 somewhere, t lies in the span of f. -/
 lemma norm_sq_middle_part_eq {D t} (h : S.frameProducts γ *ᵥ y = Pi.single 𝔰.top D) (e :
-  frameImage γ.1.1 *ᵥ y = t) : ((∀ a, t (eStar a) = 0) ∧ -(S.N * t 𝔰.z) = D) ∧
+  frameImage γ.val.val *ᵥ y = t) : ((∀ a, t (eStar a) = 0) ∧ -(S.N * t 𝔰.z) = D) ∧
   ∀ v, let s := S.N * ∑ i, ‖Φ v (t (𝔰.indexX₀ i))‖ ^ 2
   s = ‖Φ v D‖ ^ 2 - (S.N * ‖Φ v (y 𝔰.top)‖) ^ 2 ∧ (s ≤ 0 → ∃ x, frameImage 1 *ᵥ x = t) := by
   have := (congr(Φ · $(frameImage_mulVec γ y ▸ U.form_mulVec_mulVec ..)))
@@ -330,14 +338,14 @@ lemma _root_.GRH.IsNormalForm.ratToInf {j} : IsNormalForm j γ → IsNormalForm 
   all_goals simp [mulVec_eq_sum, mul_sum]; grind [basisScale_ne_zero])⟩
 
 lemma termsOver.isIntMatrix_termPosition : γ ∈ S.termsOver c r c' →
-  IsIntMatrix (Ô E) (S.termPosition c c' γ).1.1 | ⟨k, _, e⟩ => e ▸ k.2.isIntMatrix
+  IsIntMatrix (Ô E) (S.termPosition c c' γ).val.val | ⟨k, _, e⟩ => e ▸ k.property.isIntMatrix
 
 lemma classCoord_conj_splitGram c : (S.classCoord c)ᴴ * (S.latMiddle _).splitGram * S.classCoord c =
   (S.ratMiddle _).splitGram := gram_inv_of_gram_eq
-  (gram_mul_of_gram_eq (toBesselH _ _ _).2 (gram_besselLatticeBasis _ _ S.piBar_mul_star))
+  (gram_mul_of_gram_eq (toBesselH _ _ _).property (gram_besselLatticeBasis _ _ S.piBar_mul_star))
 
 lemma frameImage_termPosition : frameImage (S.termPosition c c' γ) = S.classCoord c * finAdeleMat
-  (frameImage γ.1.1) := coe_termPosition c .. ▸ frameImage_mul_of_mem_agreeWithOneOn (by simp) _
+  (frameImage γ.val.val) := coe_termPosition c .. ▸ frameImage_mul_of_mem_agreeWithOneOn (by simp) _
 
 lemma frameGram_termPosition : (S.latMiddle _).frameGram (S.termPosition c c' γ) =
   finAdeleMat (S.frameProducts γ) := by
@@ -355,7 +363,8 @@ variable (k : γ ∈ S.termsOver c r c') (l : Fin (𝔰.ϱ + 1 + 1))
 /-- An isometry s lies in the Bessel subgroup S if and only if, for every vector f_a of the
 frame (e₁, …, e_ϱ, z), the difference s f_a − f_a lies in the span of the earlier frame
 vectors. -/
-lemma mem_besselS_iff_frameImage : s ∈ besselS ↔ ∀ i a, a.1 ≤ FI.level i → frameImage s.1.1 i a =
+lemma mem_besselS_iff_frameImage : s ∈ besselS ↔ ∀ i a, a.val ≤ FI.level i →
+    frameImage s.val.val i a =
   frameImage 1 i a := by
   rw [mem_unitriGroup]
   constructor
@@ -407,13 +416,13 @@ lemma IsNear.norm_map_leadingMinor_le [S.IsAdmissible] (h : S.IsNear γ) : ‖Φ
   grw [l.is_le, S.succ_le_b, sq]
   simp only [← pow_add]
   gcongr
-  nlinarith [S.ϱ_le, l.2]
+  nlinarith [S.ϱ_le, l.isLt]
 
 include k
 
 lemma termsOver.eq_and_mem_classUnip₀ [S.IsAdmissible]
     {d} (h : u ∈ S.termsOver c r d) (e : frameImage γ =
-  frameImage u.1.1) : c' = d ∧ γ⁻¹ * u ∈ S.classUnip₀ c' := eq_and_mem_classUnip_of_besselS (by
+  frameImage u.val.val) : c' = d ∧ γ⁻¹ * u ∈ S.classUnip₀ c' := eq_and_mem_classUnip_of_besselS (by
   simp [mem_besselS_iff_frameImage, ↓frameImage_inv_mul_eq_iff.2 e]) (by simpa using! mul (inv k) h)
     |>.imp_right fun b ↦ ⟨b, b.1, fun i _ ⟨a, h⟩ ↦ h ▸ congrFun₂ (frameImage_inv_mul_eq_iff.2 e) ..⟩
 

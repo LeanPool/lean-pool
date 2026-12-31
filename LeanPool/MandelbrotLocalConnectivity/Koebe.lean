@@ -6,6 +6,8 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -562,7 +564,7 @@ theorem second_coeff {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (ball 0 1)) 
     intro z hz
     have hz0 : z ≠ 0 := hz.2
     have h1 : E (z ^ 2) ^ 2 * Complex.exp (l (z ^ 2)) = 1 := by
-      rw [hE, ← Complex.exp_nat_mul, ← Complex.exp_add]
+      rw [hE, ← Complex.exp_natCast_mul, ← Complex.exp_add]
       convert Complex.exp_zero using 2
       push_cast; ring
     rw [hle _ (hsq z hz.1)] at h1

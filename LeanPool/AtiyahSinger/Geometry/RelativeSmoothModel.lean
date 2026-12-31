@@ -82,9 +82,9 @@ theorem Iso.exists_smooth_exterior_adjustment (U : Opens M)
   let EU := (p : U → M) *ᵖ E
   let FU := (p : U → M) *ᵖ F
   let : IsSmoothComplexBundle (n := n) (r := r) EU :=
-    isSmoothComplexBundle_pullback E p contMDiff_subtype_val
+    isSmoothComplexBundle_pullback E p contMDiff_subtypeVal
   let : IsSmoothComplexBundle (n := n) (r := q) FU :=
-    isSmoothComplexBundle_pullback F p contMDiff_subtype_val
+    isSmoothComplexBundle_pullback F p contMDiff_subtypeVal
   -- Native smooth pullback and Unit pullback carry exactly the same total topology.
   let tE : TopologicalSpace (TotalSpace Unit EU) :=
     @Pullback.TotalSpace.topologicalSpace M Unit E U (p : U → M) _
@@ -109,9 +109,9 @@ theorem Iso.exists_smooth_exterior_adjustment (U : Opens M)
     let := modelTopology (EuclideanSpace ℂ (Fin r)) EU
     let := modelTopology (EuclideanSpace ℂ (Fin q)) FU
     let hEU : IsSmoothComplexBundle (n := n) (r := r) EU :=
-      isSmoothComplexBundle_pullback E p contMDiff_subtype_val
+      isSmoothComplexBundle_pullback E p contMDiff_subtypeVal
     let hFU : IsSmoothComplexBundle (n := n) (r := q) FU :=
-      isSmoothComplexBundle_pullback F p contMDiff_subtype_val
+      isSmoothComplexBundle_pullback F p contMDiff_subtypeVal
     obtain ⟨b, hb, H, _⟩ := a.exists_smooth_homotopy_relative
       (n := n) (r := r) (q := q) (M := U) (E := EU) (F := FU) (hE := hEU) (hF := hFU)
       (∅ : Set U) isClosed_empty ⊥ (Set.empty_subset _) (by

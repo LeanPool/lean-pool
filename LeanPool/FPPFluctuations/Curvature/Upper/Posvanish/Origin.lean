@@ -79,8 +79,8 @@ theorem upper_posvanish_origin_tail (F : Measure ℝ≥0) [IsProbabilityMeasure 
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -93,7 +93,7 @@ theorem upper_posvanish_origin_tail (F : Measure ℝ≥0) [IsProbabilityMeasure 
     Tendsto (fun j => P {ω |
       ((2 * (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) + ε : ℝ) : EReal) <
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) + ε : ℝ) : EReal) <
       upperPenalized μ σ ((y j : ℝ) / n j) (upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))
         (envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j))
         (upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) 0 (N j)
@@ -109,7 +109,7 @@ theorem upper_posvanish_origin_tail (F : Measure ℝ≥0) [IsProbabilityMeasure 
   let PP : ProbabilityMeasure (Config 1) := ⟨P, inferInstance⟩
   let a := 2 * (match (generalizing := false) mode with
     | .symm M => M * lam
-    | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) + ε
+    | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) + ε
   have htail : Tendsto (fun j => P {ω | a < U j ω 0}) atTop (𝓝 0) := by
     refine sc_upper_tendsto_zero fun e he => ?_
     by_contra hb
@@ -125,8 +125,8 @@ theorem upper_posvanish_origin_tail (F : Measure ℝ≥0) [IsProbabilityMeasure 
     let k := f ∘ g
     have hk : Tendsto k atTop atTop := hf.comp hg.tendsto_atTop
     have hσ' : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ ((A ∘ k) j * (x ∘ k) j)
-        ((n ∘ k) j) (((y ∘ k) j : ℝ) / (n ∘ k) j)| ≤ 7 / 8 * μ.1 (pt2 0 1))) ∨
-        (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        ((n ∘ k) j) (((y ∘ k) j : ℝ) / (n ∘ k) j)| ≤ 7 / 8 * μ.val (pt2 0 1))) ∨
+        (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
           |upperSecant μ ρ ((A ∘ k) j * (x ∘ k) j) ((n ∘ k) j) (((y ∘ k) j : ℝ) / (n ∘ k) j)| ∧
           (σ : ℝ) = SignType.sign (((y ∘ k) j : ℝ) / (n ∘ k) j)) := by
       rcases hσ with ⟨hs, hd' | hp⟩ | ⟨hd', hp⟩

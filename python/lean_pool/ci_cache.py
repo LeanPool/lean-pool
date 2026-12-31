@@ -18,14 +18,21 @@ LOGGER = logging.getLogger(__name__)
 # downloading the previous copy; the pool build takes several minutes to fetch.
 REPLACEMENT_SETTLING = timedelta(minutes=30)
 CACHE_PREFIXES = (
+    "LeanPoolBuild-v2-",
+    # The pool build's format before December 29, 2026. Its last archive stays
+    # for `exposition-verify.yml`, which does not read the new one yet.
     "LeanPoolBuild-v1-",
     "LeanDependencies-v1-",
     "LeanValidation-v1-",
+    "LeanBuildTimes-v1-",
     "DocsInfo-v3-",
     "DocsInfoMathlib-v3-",
     "DocsState-v1-",
     "Exposition-v1-",
 )
+# These entries hold the number of an artifact that has the entry's own key as
+# its name. It is the file that a job downloads, so both are deleted together.
+ARTIFACT_PREFIX = "LeanPoolBuild-v2-"
 
 
 # Lake reports elaboration without a facet and code generation with a module
@@ -189,20 +196,9 @@ def prune_cache(
     """Remove older main caches after a specific or the newest settled replacement."""
     if key is not None:
         cache_family(key)
-    pages = json.loads(
-        subprocess.check_output(
-            [
-                "gh",
-                "api",
-                "--paginate",
-                "--slurp",
-                f"repos/{repository}/actions/caches?per_page=100",
-            ],
-            text=True,
-            timeout=60,
-        )
+    caches = _listed(
+        f"repos/{repository}/actions/caches?per_page=100", "actions_caches"
     )
-    caches = [cache for page in pages for cache in page["actions_caches"]]
     settled_before = (now or datetime.now(UTC)) - REPLACEMENT_SETTLING
     obsolete = (
         obsolete_caches(caches, key)
@@ -210,18 +206,35 @@ def prune_cache(
         else obsolete_main_caches(caches, settled_before)
     )
     for identifier in obsolete:
-        subprocess.run(
-            [
-                "gh",
-                "api",
-                "--method",
-                "DELETE",
-                f"repos/{repository}/actions/caches/{identifier}",
-            ],
-            check=True,
-            timeout=60,
-        )
+        _delete(f"repos/{repository}/actions/caches/{identifier}")
         LOGGER.info("Removed obsolete main cache %s", identifier)
+    retained = {cache["key"] for cache in caches if cache["id"] not in obsolete}
+    removed = {cache["key"] for cache in caches if cache["id"] in obsolete}
+    for name in sorted(removed - retained):
+        if name.startswith(ARTIFACT_PREFIX):
+            _delete_artifacts(repository, name)
+
+
+def _delete_artifacts(repository: str, name: str) -> None:
+    """Delete every artifact with a name, which reruns can give to several."""
+    query = f"repos/{repository}/actions/artifacts?per_page=100&name={name}"
+    for artifact in _listed(query, "artifacts"):
+        _delete(f"repos/{repository}/actions/artifacts/{artifact['id']}")
+        LOGGER.info("Removed artifact %s of %s", artifact["id"], name)
+
+
+def _listed(path: str, field: str) -> list[dict[str, Any]]:
+    """Read every page of a GitHub listing."""
+    pages = json.loads(
+        subprocess.check_output(
+            ["gh", "api", "--paginate", "--slurp", path], text=True, timeout=60
+        )
+    )
+    return [entry for page in pages for entry in page[field]]
+
+
+def _delete(path: str) -> None:
+    subprocess.run(["gh", "api", "--method", "DELETE", path], check=True, timeout=60)
 
 
 def main() -> None:

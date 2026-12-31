@@ -239,6 +239,40 @@ private theorem exists_labelling_aux (hX : PolytopeSet X) (h7 : (extremePoints �
 
 /-! ### The labelling -/
 
+/-- A facet of a `4`-polytope with five vertices and five facets has eight edges. -/
+private theorem natCard_edges_eq_eight_of_five_facets (hX : PolytopeSet X) {Q : Face X}
+    (hQ : Q.rank = 4) (h5 : (extremePoints ℝ (Q : Set E)).ncard = 5)
+    (hf : Nat.card {K : Face (Q : Set E) // K.rank = 3} = 5) :
+    Nat.card {K : Face (Q : Set E) // K.rank = 2} = 8 := by
+  have hQp : PolytopeSet (Q : Set E) := Q.isFaceOf.polytopeSet hX
+  rcases (five_vertex_counts hQp (Face.finrank_vectorSpan_of_rank_eq_add_one Q (k := 3) hQ)
+    h5).1 with ⟨h8, -⟩ | ⟨-, h6⟩
+  · exact h8
+  · omega
+
+/-- Let `V` have four elements, each with exactly one non-neighbour in `V`, and suppose that the
+non-neighbour of an element outside `{u₁, u₂}` lies in `{u₁, u₂}`. Then `u₁` and `u₂` are
+adjacent: otherwise an element `t ∉ {u₁, u₂}` of `V` has no non-neighbour in `V`. -/
+private theorem isEdge_of_unique_nonneighbour {V : Set E} (hV : V.ncard = 4) {u₁ u₂ : E}
+    (hu₁V : u₁ ∈ V) (hu₂V : u₂ ∈ V) (hu₁₂ : u₁ ≠ u₂)
+    (huq : ∀ {s t t' : E}, s ∈ V → t ∈ V → t' ∈ V → s ≠ t → s ≠ t' → ¬ IsEdge X s t →
+      ¬ IsEdge X s t' → t = t')
+    (hbar : ∀ s ∈ V, ∃ s' ∈ V, s' ≠ s ∧ ¬ IsEdge X s s')
+    (hK : ∀ s ∈ V, ∀ t ∈ V, s ≠ t → ¬ IsEdge X s t → s ∉ ({u₁, u₂} : Set E) →
+      t ∈ ({u₁, u₂} : Set E)) : IsEdge X u₁ u₂ := by
+  by_contra n12
+  obtain ⟨t, ht, htU⟩ := exists_mem_notMem_of_ncard_lt_ncard (s := {u₁, u₂}) (t := V)
+    (by rw [ncard_pair hu₁₂, hV]; norm_num)
+  obtain ⟨t', ht', ht't, ntt'⟩ := hbar t ht
+  have h := hK t ht t' ht' (Ne.symm ht't) ntt' htU
+  simp only [mem_insert_iff, mem_singleton_iff, not_or] at h htU
+  rcases h with h | h
+  · rw [h] at ntt'
+    exact htU.2 (huq hu₁V hu₂V ht hu₁₂ (Ne.symm htU.1) n12 fun e ↦ ntt' e.symm).symm
+  · rw [h] at ntt'
+    exact htU.1 (huq hu₂V hu₁V ht (Ne.symm hu₁₂) (Ne.symm htU.2) (fun e ↦ n12 e.symm)
+      fun e ↦ ntt' e.symm).symm
+
 /-- **Part (a), Steps 4-5**: let `X` be a polytope of dimension `4`
 with seven vertices and seventeen edges, `Q₁ ≠ Q₂` facets with five vertices and five facets each,
 `C` a square (rank `3`, four vertices) with `C ≤ Q₁`, `C ≤ Q₂`, and let `X` have two facets of kind
@@ -248,26 +282,21 @@ there is a bijection `σ` from `Fin 7` onto the vertices of `X` with `V(Q₁) = 
 such that `σ{0, 3, 4, 5, 6}` is the vertex set of a facet (the facet of kind Z). -/
 theorem exists_pairedSquare_labelling_of_seventeen (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (h7 : (extremePoints ℝ X).ncard = 7)
-    (h17 : Nat.card {K : Face X // K.rank = 2} = 17)
-    {Q₁ Q₂ C : Face X} (hQ₁ : Q₁.rank = 4) (hQ₂ : Q₂.rank = 4) (hne : Q₁ ≠ Q₂)
-    (hS₁ : (extremePoints ℝ (Q₁ : Set E)).ncard = 5 ∧
-      Nat.card {K : Face (Q₁ : Set E) // K.rank = 3} = 5)
-    (hS₂ : (extremePoints ℝ (Q₂ : Set E)).ncard = 5 ∧
-      Nat.card {K : Face (Q₂ : Set E) // K.rank = 3} = 5)
-    (hC : C.rank = 3) (hC4 : (extremePoints ℝ (C : Set E)).ncard = 4) (hC₁ : C ≤ Q₁)
-    (hC₂ : C ≤ Q₂)
-    (hS : Nat.card {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 5 ∧
-      Nat.card {K : Face (G : Set E) // K.rank = 2} = 8} = 2)
-    (hZ : Nat.card {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 5 ∧
-      Nat.card {K : Face (G : Set E) // K.rank = 2} = 9} = 1)
-    (hT : Nat.card {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 4} = 5) :
-    ∃ σ : Fin 7 → E, Function.Injective σ ∧ Set.range σ = extremePoints ℝ X ∧
-      extremePoints ℝ (Q₁ : Set E) = σ '' ↑({0, 1, 2, 3, 4} : Finset (Fin 7)) ∧
-      extremePoints ℝ (Q₂ : Set E) = σ '' ↑({0, 1, 2, 3, 5} : Finset (Fin 7)) ∧
-      (∀ i j : Fin 7, i ≠ j → (¬ IsEdge X (σ i) (σ j) ↔
-        ({i, j} : Finset (Fin 7)) ∈ ({{0, 2}, {1, 3}, {0, 6}, {1, 6}} : Finset (Finset (Fin 7))))) ∧
-      ∃ G : Face X, G.rank = 4 ∧
-        extremePoints ℝ (G : Set E) = σ '' ↑({0, 3, 4, 5, 6} : Finset (Fin 7)) := by
+    (h17 : Nat.card {K : Face X // K.rank = 2} = 17) {Q₁ Q₂ C : Face X} (hQ₁ : Q₁.rank = 4)
+    (hQ₂ : Q₂.rank = 4) (hne : Q₁ ≠ Q₂) (hS₁ : (extremePoints ℝ (Q₁ : Set E)).ncard = 5 ∧ Nat.card
+    {K : Face (Q₁ : Set E) // K.rank = 3} = 5) (hS₂ : (extremePoints ℝ (Q₂ : Set E)).ncard = 5 ∧
+    Nat.card {K : Face (Q₂ : Set E) // K.rank = 3} = 5) (hC : C.rank = 3)
+    (hC4 : (extremePoints ℝ (C : Set E)).ncard = 4) (hC₁ : C ≤ Q₁) (hC₂ : C ≤ Q₂) (hS : Nat.card
+    {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 5 ∧ Nat.card
+    {K : Face (G : Set E) // K.rank = 2} = 8} = 2) (hZ : Nat.card {G : Face X // G.rank = 4 ∧
+    (extremePoints ℝ (G : Set E)).ncard = 5 ∧ Nat.card {K : Face (G : Set E) // K.rank = 2} = 9} =
+    1) (hT : Nat.card {G : Face X // G.rank = 4 ∧ (extremePoints ℝ (G : Set E)).ncard = 4} = 5) :
+    ∃ σ : Fin 7 → E, Function.Injective σ ∧ Set.range σ = extremePoints ℝ X ∧ extremePoints ℝ
+    (Q₁ : Set E) = σ '' ↑({0, 1, 2, 3, 4} : Finset (Fin 7)) ∧ extremePoints ℝ (Q₂ : Set E) = σ ''
+    ↑({0, 1, 2, 3, 5} : Finset (Fin 7)) ∧ (∀ i j : Fin 7, i ≠ j → (¬ IsEdge X (σ i) (σ j) ↔
+    ({i, j} : Finset (Fin 7)) ∈ ({{0, 2}, {1, 3}, {0, 6}, {1, 6}} : Finset (Finset (Fin 7))))) ∧ ∃
+    G : Face X, G.rank = 4 ∧ extremePoints ℝ (G : Set E) = σ ''
+    ↑({0, 3, 4, 5, 6} : Finset (Fin 7)) := by
   classical
   obtain ⟨x, y, w, u₁, u₂, ⟨hxC, hyC, hwC, hxy, hxw, hyw⟩, hVX, ⟨hQx, hQy⟩,
       ⟨hu₁X, hu₂X, hu₁₂, hu₁w, hu₂w, nwu₁, nwu₂⟩, hnon, Z₀, hZ₀, hZ5, hZ9, hxZ, hyZ, hwZ, hZC⟩ :=
@@ -303,14 +332,7 @@ theorem exists_pairedSquare_labelling_of_seventeen (hX : PolytopeSet X)
   -- the facets through `w` are tetrahedra or of kind Z: those of kind S are `Q₁`, `Q₂`
   have hcap := ncard_extremePoints_facet_le_five_of_shared_base hX h4 (by omega) hQ₁ hQ₂ hne hS₁
     hS₂ hC hC4 hC₁ hC₂ (by omega)
-  have hQ8 : ∀ Q : Face X, Q.rank = 4 → (extremePoints ℝ (Q : Set E)).ncard = 5 →
-      Nat.card {K : Face (Q : Set E) // K.rank = 3} = 5 →
-      Nat.card {K : Face (Q : Set E) // K.rank = 2} = 8 := fun Q hQ h5 hf ↦ by
-    have hQp : PolytopeSet (Q : Set E) := Q.isFaceOf.polytopeSet hX
-    rcases (five_vertex_counts hQp (Face.finrank_vectorSpan_of_rank_eq_add_one Q (k := 3) hQ)
-      h5).1 with ⟨h8, -⟩ | ⟨-, h6⟩
-    · exact h8
-    · omega
+  have hQ8 := fun Q : Face X ↦ natCard_edges_eq_eight_of_five_facets hX (Q := Q)
   have hwQ : ∀ Q : Face X, ∀ v, extremePoints ℝ (Q : Set E) = insert v V → v ≠ w →
       w ∉ (Q : Set E) := fun Q v hQv hvw hwQ ↦ by
     have h : w ∈ extremePoints ℝ (Q : Set E) := mem_extremePoints_face.2 ⟨hwQ, hwX⟩
@@ -376,19 +398,7 @@ theorem exists_pairedSquare_labelling_of_seventeen (hX : PolytopeSet X)
   have hu₁V : u₁ ∈ V := hmem u₁ u₂ rfl
   have hu₂V : u₂ ∈ V := hmem u₂ u₁ (pair_comm _ _)
   -- `u₁ ∼ u₂`: otherwise a vertex `t ∉ {u₁, u₂}` of `C` has no non-neighbour in `C`
-  have e12 : IsEdge X u₁ u₂ := by
-    by_contra n12
-    obtain ⟨t, ht, htU⟩ := exists_mem_notMem_of_ncard_lt_ncard (s := {u₁, u₂}) (t := V)
-      (by rw [ncard_pair hu₁₂, hC4]; norm_num)
-    obtain ⟨t', ht', ht't, ntt'⟩ := hbar t ht
-    have h := hK t ht t' ht' (Ne.symm ht't) ntt' htU
-    simp only [mem_insert_iff, mem_singleton_iff, not_or] at h htU
-    rcases h with h | h
-    · rw [h] at ntt'
-      exact htU.2 (huq hu₁V hu₂V ht hu₁₂ (Ne.symm htU.1) n12 fun e ↦ ntt' e.symm).symm
-    · rw [h] at ntt'
-      exact htU.1 (huq hu₂V hu₁V ht (Ne.symm hu₁₂) (Ne.symm htU.2) (fun e ↦ n12 e.symm)
-        fun e ↦ ntt' e.symm).symm
+  have e12 : IsEdge X u₁ u₂ := isEdge_of_unique_nonneighbour hC4 hu₁V hu₂V hu₁₂ huq hbar hK
   -- the diagonals `{u₁, a}` and `{u₂, b}`
   obtain ⟨a, haV, hau₁, n1a⟩ := hbar u₁ hu₁V
   obtain ⟨b, hbV, hbu₂, n2b⟩ := hbar u₂ hu₂V

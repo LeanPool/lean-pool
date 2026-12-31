@@ -69,8 +69,8 @@ theorem map_hyp (n : ℕ) (t : Kˣ) : (hyp K n).map (powAct n t : (Fin n → K) 
   · rintro ⟨x, hx, rfl⟩
     rw [← hx]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [LinearEquiv.coe_coe, powAct_apply, ← mul_assoc, ← mul_pow, Units.inv_mul, one_pow,
-        one_mul]
+    simp only [LinearEquiv.coe_toLinearMap, powAct_apply, ← mul_assoc, ← mul_pow, Units.inv_mul,
+        one_pow, one_mul]
   · intro hy
     refine ⟨(powAct n t).symm y, ?_, by simp⟩
     rw [← hy]
@@ -112,7 +112,7 @@ theorem inf_eq_bot (n : ℕ) (S : Finset Kˣ) (hS : n ≤ S.card) : (⨅ t ∈ S
     refine lt_of_le_of_lt (Polynomial.degree_sum_le _ _) ?_
     rw [Finset.sup_lt_iff (by exact WithBot.bot_lt_coe n)]
     intro i _
-    exact lt_of_le_of_lt (Polynomial.degree_monomial_le _ _) (by exact_mod_cast i.2)
+    exact lt_of_le_of_lt (Polynomial.degree_monomial_le _ _) (by exact_mod_cast i.isLt)
   have hq : q = 0 := by
     let f : Kˣ → K := fun t => ((t⁻¹ : Kˣ) : K)
     have hf : Function.Injective f := fun s t h => inv_injective (Units.ext h)
@@ -155,8 +155,8 @@ theorem question_negative (n : ℕ) (hn : 0 < n) (H : Subgroup Kˣ) (hH : 2 * n
     ≤ Nat.card H + 1) :
     ∃ (ρ : H →* ((Fin n → K) ≃ₗ[K] (Fin n → K))) (A : Submodule K (Fin n → K)),
       (∀ g, Module.rank K (A ⧸ (A.map (ρ g : (Fin n → K) →ₗ[K] (Fin n → K))).submoduleOf A) ≤ 1) ∧
-      (⨆ S : {S : Finset H // Nat.card H < 2 * S.card}, ⨅ g ∈ S.1, A.map (ρ g : (Fin n → K)
-          →ₗ[K] (Fin n → K))) = ⊥ ∧
+      (⨆ S : {S : Finset H // Nat.card H < 2 * S.card},
+        ⨅ g ∈ S.val, A.map (ρ g : (Fin n → K) →ₗ[K] (Fin n → K))) = ⊥ ∧
       finrank K A = n - 1 := by
   classical
   refine ⟨(powAct n).comp H.subtype, hyp K n, ?_, ?_, finrank_hyp n hn⟩
@@ -164,9 +164,9 @@ theorem question_negative (n : ℕ) (hn : 0 < n) (H : Subgroup Kˣ) (hH : 2 * n
     exact rank_le_one n (g : Kˣ) _ _ (map_hyp (K := K) n (g : Kˣ))
   · rw [eq_bot_iff]
     refine iSup_le fun S => ?_
-    have hc : n ≤ (S.1.map ⟨fun g : H => (g : Kˣ), Subtype.val_injective⟩).card := by
+    have hc : n ≤ (S.val.map ⟨fun g : H => (g : Kˣ), Subtype.val_injective⟩).card := by
       rw [Finset.card_map]
-      have := S.2
+      have := S.property
       omega
     rw [← inf_eq_bot (K := K) n _ hc]
     simp only [Finset.mem_map, Function.Embedding.coeFn_mk, iInf_exists, iInf_and]
@@ -182,8 +182,8 @@ theorem question_negative_complex (c : ℕ) :
         (A : Submodule ℂ (Fin n → ℂ)),
       (∀ g, Module.rank ℂ (A ⧸ (A.map (ρ g : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ))).submoduleOf A) ≤ 1) ∧
       ∀ A₀ : Submodule ℂ (Fin n → ℂ),
-        A₀ = (⨆ S : {S : Finset H // Nat.card H < 2 * S.card}, ⨅ g ∈ S.1, A.map (ρ g : (Fin n → ℂ)
-            →ₗ[ℂ] (Fin n → ℂ))) →
+        A₀ = (⨆ S : {S : Finset H // Nat.card H < 2 * S.card},
+          ⨅ g ∈ S.val, A.map (ρ g : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ))) →
           c < finrank ℂ (A ⧸ A₀.submoduleOf A) := by
   have : NeZero (2 * (c + 2)) := ⟨by omega⟩
   have hcard : Nat.card (rootsOfUnity (2 * (c + 2)) ℂ) = 2 * (c + 2) := Complex.card_rootsOfUnity _

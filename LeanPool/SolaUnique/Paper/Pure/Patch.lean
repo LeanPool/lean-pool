@@ -43,7 +43,7 @@ Readings.
 * A patch is described by the properties (a), (b) of `lem_cover` that the proof uses, for every
   set with these properties (not only those of one chosen cover): an interior patch is an open
   Euclidean ball `B(x₀, r)` with `closure ⊂ Ω`; a boundary patch (Neumann problem only) is
-  `O = B(x₀, r) ∩ Ω̄` with `x₀ ∈ ∂Ω` and `closure B(x₀, r) ⊂ 𝒰` for a boundary chart `(𝒰, Ψ)`. The
+  `O = B(x₀, r) ∩ Ω‾` with `x₀ ∈ ∂Ω` and `closure B(x₀, r) ⊂ 𝒰` for a boundary chart `(𝒰, Ψ)`. The
   fold patch property `IsFoldPatch Ω Ψ O` (which such an `O` has) is the argument of the folds of
   `eq:BPsi`. A patch of type `i` is one with `O ⊆ 𝒩ⁱ`; a source-free patch is disjoint from
   `{dist(·, ⋃ᵢ Kⁱ) ≤ δ₁/6}`, with `δ₁` as in `lem_cover`.
@@ -134,7 +134,7 @@ theorem lem_patch {k : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin (k +
       (Disjoint O {x | distK x ≤ ENNReal.ofReal (δ₁ / 6)} →
         m.pos = 0 ∧ m.neg = 0 ∧
         ∀ᶠ j in atTop, ∀ ι, (mSeq ι j).pos = 0 ∧ (mSeq ι j).neg = 0)
-    -- the separated measure `λ̂` on `ℝⁿ`, and on `Ω̄`
+    -- the separated measure `λ̂` on `ℝⁿ`, and on `Ω‾`
     let lamHat : SignedMeasure (Fin (k + 1) → ℝ) :=
       (separatedCombination P Ω lam).map Subtype.val
     let lamHatBar : SignedMeasure ↥(closure (Ω : Set (Fin (k + 1) → ℝ))) :=

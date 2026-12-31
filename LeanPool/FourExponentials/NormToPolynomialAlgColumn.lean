@@ -95,6 +95,47 @@ lemma norm_to_polynomial_alg_length_sum_le {ι : Type*} (s : Finset ι) (f : ι 
 lemma le_exp_mul {x A : ℝ} (hx : 0 ≤ x) (hA : 1 ≤ A) : x ≤ Real.exp (x * A) := by
   nlinarith [Real.add_one_le_exp (x * A), mul_le_mul_of_nonneg_left hA hx]
 
+/-- The exponent of the bound on `|P(ω)|` is below `-C (k A) (k B)` once `s` is large, because
+`A B = N⁴` and `A ≤ N⁴`. -/
+private lemma value_exponent_lt {A B C k κ' s D : ℝ} (hκ' : 0 < κ') (hk : 0 < k) (hD : 0 < D)
+    (hs : 2 * κ' * (|C| * k ^ 2 + k + 1) ≤ s) (hAD : A ≤ D) (hAB : A * B = D) :
+    k * A - D * s / κ' < -(C * (k * A) * (k * B)) := by
+  have h1 : 2 * (|C| * k ^ 2 + k + 1) * D ≤ D * s / κ' := by
+    rw [le_div_iff₀ hκ']; linarith [mul_le_mul_of_nonneg_left hs hD.le]
+  have h2 : C * (k * A) * (k * B) ≤ |C| * k ^ 2 * D := by
+    rw [show C * (k * A) * (k * B) = C * k ^ 2 * (A * B) by ring, hAB]
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity)) hD.le
+  have h3 : k * A ≤ k * D := mul_le_mul_of_nonneg_left hAD hk.le
+  linarith [mul_nonneg (mul_nonneg (abs_nonneg C) (sq_nonneg k)) hD.le, mul_pos hk hD]
+
+/-- The number of summands of `Pol` times the bound on their lengths is at most `e^(β A)`. -/
+private lemma length_total_le {N S M d : ℕ} {A κ κ₅ : ℝ} (hN : 0 < N) (hκ : 0 < κ) (hA : 1 ≤ A)
+    (hlog : Real.log N ≤ A) (hS : (S : ℝ) ≤ (N : ℝ) ^ 2) (hM : (M : ℝ) ≤ κ * (N : ℝ) ^ 2) :
+    (S : ℝ) * (2 * N * (2 * N * (M * (d * (Real.exp (κ * A) * Real.exp (κ₅ * A)))))) ≤
+      Real.exp ((4 * κ * d + 6 + κ + κ₅) * A) := by
+  have hN6 : (N : ℝ) ^ 6 ≤ Real.exp (6 * A) := by
+    rw [← Real.exp_log (by positivity : (0 : ℝ) < (N : ℝ) ^ 6), Real.log_pow]
+    exact Real.exp_le_exp.2 (by push_cast; linarith)
+  calc _ ≤ (N : ℝ) ^ 2 * (2 * N * (2 * N * (κ * (N : ℝ) ^ 2 * (d *
+          (Real.exp (κ * A) * Real.exp (κ₅ * A)))))) := by gcongr
+    _ = 4 * κ * d * (N : ℝ) ^ 6 * (Real.exp (κ * A) * Real.exp (κ₅ * A)) := by ring
+    _ ≤ Real.exp (4 * κ * d * A) * Real.exp (6 * A) *
+          (Real.exp (κ * A) * Real.exp (κ₅ * A)) := by
+        gcongr; exact le_exp_mul (by positivity) hA
+    _ = Real.exp ((4 * κ * d + 6 + κ + κ₅) * A) := by simp only [add_mul, Real.exp_add]; ring
+
+/-- The bound `M + c (1 + m + S + 2 N a)` on the `X`-degree of `Pol` is at most `(κ + 31 c) B`. -/
+private lemma degree_bound_le {N S M m a c : ℕ} {B κ : ℝ} (hκ : 0 < κ) (hB : 1 ≤ B)
+    (hS : (S : ℝ) ≤ B) (hm : m ≤ S) (hM : (M : ℝ) ≤ κ * S) (ha : (2 * N * a : ℝ) ≤ 28 * B) :
+    ((M + c * (1 + m + S + 2 * N * a) : ℕ) : ℝ) ≤ (κ + 31 * c) * B := by
+  have hm' : (m : ℝ) ≤ S := by exact_mod_cast hm
+  have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
+  push_cast
+  linarith [mul_le_mul_of_nonneg_left hS hκ.le, mul_le_mul_of_nonneg_left hB hc0,
+    mul_le_mul_of_nonneg_left (hm'.trans hS) hc0, mul_le_mul_of_nonneg_left hS hc0,
+    mul_le_mul_of_nonneg_left ha hc0]
+
 end NormToPolynomialAlg
 
 open Polynomial NormToPolynomialAlg in
@@ -150,9 +191,8 @@ theorem norm_to_polynomial_alg_column
   -- One constant `k` for the height, the degree and the value.
   have hlw : 0 ≤ Real.log (max 1 ‖ω‖) := Real.log_nonneg (le_max_left _ _)
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = 4 * κ * Q.natDegree + 6 + κ + κ₅ := ⟨_, rfl⟩
-  obtain ⟨k, hk⟩ : ∃ k : ℝ,
-      k = Q.natDegree * (c₁ + β + (κ + 31 * c) * (1 + Real.log (max 1 ‖ω‖))) + κ₅ + 1 :=
-    ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ k : ℝ, k = Q.natDegree * (c₁ + β + (κ + 31 * c) * (1 + Real.log (max 1 ‖ω‖)))
+    + κ₅ + 1 := ⟨_, rfl⟩
   have hβ0 : 0 ≤ β := by rw [hβ]; positivity
   have hk0 : 0 < k := by rw [hk]; positivity
   refine ⟨k, hk0, fun C => ⟨max 3 ⌈Real.exp ((2 * κ' * (|C| * k ^ 2 + k + 1)) ^ 2)⌉₊,
@@ -197,8 +237,7 @@ theorem norm_to_polynomial_alg_column
     linarith [mul_le_mul_of_nonneg_left hs1 (by positivity : (0 : ℝ) ≤ (N : ℝ) ^ 2)]
   have hAN : (N : ℝ) ^ 2 * s ≤ (N : ℝ) ^ 4 := by
     linarith [mul_le_mul_of_nonneg_left hsN (by positivity : (0 : ℝ) ≤ (N : ℝ) ^ 2)]
-  have hAB : (N : ℝ) ^ 2 * s * ((N : ℝ) ^ 2 / s) = (N : ℝ) ^ 4 := by
-    field_simp
+  have hAB : (N : ℝ) ^ 2 * s * ((N : ℝ) ^ 2 / s) = (N : ℝ) ^ 4 := by field_simp
   generalize hA : (N : ℝ) ^ 2 * s = A at hBA hLA hAN hAB ⊢
   generalize hB : (N : ℝ) ^ 2 / s = B at hSr hB1 hBA hAB hNt ⊢
   have hA1 : 1 ≤ A := hB1.trans hBA
@@ -212,11 +251,11 @@ theorem norm_to_polynomial_alg_column
   obtain ⟨Λ, hΛ, hΛb, R, hRy, hRl, hRx, hRid⟩ := hc S (2 * N) M a b m
   have h5 := hA5 N S (2 * N) a b m hN3
   rw [hs, hA, hB] at h5
-  have hL5 := h5 hSr hmS (by omega)
-    (by have : (a : ℝ) ≤ 14 * t₁ := by exact_mod_cast (by omega : a ≤ 14 * t₁)
-        push_cast; linarith)
-    (by have : (b : ℝ) ≤ 14 * t₂ := by exact_mod_cast (by omega : b ≤ 14 * t₂)
-        push_cast; linarith)
+  have hL5 := h5 hSr hmS (by omega) (by
+      have : (a : ℝ) ≤ 14 * t₁ := by exact_mod_cast (by omega : a ≤ 14 * t₁)
+      push_cast; linarith) (by
+      have : (b : ℝ) ≤ 14 * t₂ := by exact_mod_cast (by omega : b ≤ 14 * t₂)
+      push_cast; linarith)
   have hΛe : ‖Λ‖ ≤ Real.exp (κ₅ * A) := by
     refine hΛb.trans (le_trans ?_ hL5)
     exact_mod_cast Nat.le_mul_of_pos_right _ (by positivity)
@@ -245,57 +284,38 @@ theorem norm_to_polynomial_alg_column
       ((Pol.coeff k).coeff i).natAbs = lP := ⟨_, rfl⟩
   have hlPe : (lP : ℝ) ≤ Real.exp (β * A) := by
     rw [← hlP, hPol]
-    refine (FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun i _
-        =>
-        FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun j _ =>
-      FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun k' _ =>
-          FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun μ _ =>
-              FourExponentials.NormToPolynomialAlg.norm_to_polynomial_alg_length_sum_le _ _ _ fun ν
-                  _ =>
-      FourExponentials.NormToPolynomialAlg.length_C_C_mul_le (hqq i j k' μ ν) ((Nat.cast_le.2 (hRl i
-          j k' μ
-          ν)).trans hL5)).trans ?_
+    refine (norm_to_polynomial_alg_length_sum_le _ _ _ fun i _ =>
+      norm_to_polynomial_alg_length_sum_le _ _ _ fun j _ =>
+      norm_to_polynomial_alg_length_sum_le _ _ _ fun k' _ =>
+      norm_to_polynomial_alg_length_sum_le _ _ _ fun μ _ =>
+      norm_to_polynomial_alg_length_sum_le _ _ _ fun ν _ =>
+      length_C_C_mul_le (hqq i j k' μ ν) ((Nat.cast_le.2 (hRl i j k' μ ν)).trans hL5)).trans ?_
     simp only [Finset.card_univ, Fintype.card_fin]
     push_cast
-    have hN6 : (N : ℝ) ^ 6 ≤ Real.exp (6 * A) := by
-      rw [← Real.exp_log (by positivity : (0 : ℝ) < (N : ℝ) ^ 6), Real.log_pow]
-      exact Real.exp_le_exp.2 (by push_cast; linarith)
-    have hMN : (M : ℝ) ≤ κ * (N : ℝ) ^ 2 := hM.trans (mul_le_mul_of_nonneg_left hSN hκ.le)
-    calc _ ≤ (N : ℝ) ^ 2 * (2 * N * (2 * N * (κ * (N : ℝ) ^ 2 * (Q.natDegree *
-            (Real.exp (κ * A) * Real.exp (κ₅ * A)))))) := by gcongr
-      _ = 4 * κ * Q.natDegree * (N : ℝ) ^ 6 * (Real.exp (κ * A) * Real.exp (κ₅ * A)) := by ring
-      _ ≤ Real.exp (4 * κ * Q.natDegree * A) * Real.exp (6 * A) *
-            (Real.exp (κ * A) * Real.exp (κ₅ * A)) := by
-          gcongr; exact FourExponentials.NormToPolynomialAlg.le_exp_mul (by positivity) hA1
-      _ = Real.exp (β * A) := by rw [hβ]; simp only [add_mul, Real.exp_add]; ring
+    rw [hβ]
+    exact length_total_le (by omega) hκ hA1 hLA hSN
+      (hM.trans (mul_le_mul_of_nonneg_left hSN hκ.le))
   -- The norm `P` of `φ(Pol)`, and the three bounds.
   obtain ⟨P, hP0, hPl, hPd, hPv⟩ :=
     hc₁ Pol lP (M + c * (1 + m + S + 2 * N * a)) hPy hlP.le hPx hPol0
-  have he : ((M + c * (1 + m + S + 2 * N * a) : ℕ) : ℝ) ≤ (κ + 31 * c) * B := by
-    have hmS' : (m : ℝ) ≤ S := by exact_mod_cast hmS
-    have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
-    push_cast
-    linarith [mul_le_mul_of_nonneg_left hSr hκ.le, mul_le_mul_of_nonneg_left hB1 hc0,
-      mul_le_mul_of_nonneg_left (hmS'.trans hSr) hc0, mul_le_mul_of_nonneg_left hSr hc0,
-      mul_le_mul_of_nonneg_left hNa hc0]
+  have he : ((M + c * (1 + m + S + 2 * N * a) : ℕ) : ℝ) ≤ (κ + 31 * c) * B :=
+    degree_bound_le hκ hB1 hSr hmS hM hNa
   have hX : ((c₁ * lP : ℕ) : ℝ) ≤ Real.exp ((c₁ + β) * A) := by
     rw [Nat.cast_mul, add_mul, Real.exp_add]
-    exact mul_le_mul (FourExponentials.NormToPolynomialAlg.le_exp_mul (Nat.cast_nonneg _) hA1) hlPe
-        (Nat.cast_nonneg _)
-      (Real.exp_pos _).le
+    exact mul_le_mul (le_exp_mul (Nat.cast_nonneg _) hA1)
+      hlPe (Nat.cast_nonneg _) (Real.exp_pos _).le
   have hd0 : (0 : ℝ) ≤ Q.natDegree := Nat.cast_nonneg _
   refine ⟨P, hP0, fun i => ?_, ?_, ?_⟩
   · -- the height
     rw [ite_eq_right hN3', ← Int.cast_abs, ← Nat.cast_natAbs]
     have h1 : ((P.coeff i).natAbs : ℝ) ≤ ((c₁ * lP : ℕ) : ℝ) ^ Q.natDegree := by
-      exact_mod_cast (FourExponentials.NormToPolynomialAlg.natAbs_coeff_le P i).trans hPl
+      exact_mod_cast (natAbs_coeff_le P i).trans hPl
     refine h1.trans ((pow_le_pow_left₀ (Nat.cast_nonneg _) hX _).trans ?_)
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     refine Real.exp_le_exp.2 ?_
     rw [hk]
-    linarith [mul_nonneg (by positivity : (0 : ℝ) ≤
-      Q.natDegree * ((κ + 31 * c) * (1 + Real.log (max 1 ‖ω‖))) + κ₅ + 1)
-      (by linarith : (0 : ℝ) ≤ A)]
+    linarith [mul_nonneg (by positivity : (0 : ℝ) ≤ Q.natDegree * ((κ + 31 * c) * (1 + Real.log
+      (max 1 ‖ω‖))) + κ₅ + 1) (by linarith : (0 : ℝ) ≤ A)]
   · -- the degree
     rw [ite_eq_right hN3']
     have h1 : (P.natDegree : ℝ) ≤
@@ -311,13 +331,14 @@ theorem norm_to_polynomial_alg_column
     rw [ite_eq_right hN3', ite_eq_right hN3']
     have hW : max 1 ‖ω‖ ^ (M + c * (1 + m + S + 2 * N * a)) ≤
         Real.exp ((κ + 31 * c) * Real.log (max 1 ‖ω‖) * A) := by
-      rw [← Real.exp_log (by positivity : (0 : ℝ) < max 1 ‖ω‖), ← Real.exp_nat_mul, Real.log_exp]
+      rw [← Real.exp_log (by positivity : (0 : ℝ) < max 1 ‖ω‖), ← Real.exp_natCast_mul,
+          Real.log_exp]
       refine Real.exp_le_exp.2 ?_
       linarith [mul_le_mul_of_nonneg_right
         (he.trans (mul_le_mul_of_nonneg_left hBA (by positivity))) hlw]
     have hXW := pow_le_pow_left₀ (by positivity) (mul_le_mul hX hW (by positivity)
       (Real.exp_pos _).le) Q.natDegree
-    rw [← Real.exp_add, ← Real.exp_nat_mul] at hXW
+    rw [← Real.exp_add, ← Real.exp_natCast_mul] at hXW
     refine lt_of_le_of_lt (b := Real.exp (k * A - (N : ℝ) ^ 4 * s / κ')) (hPv.trans ?_)
       (Real.exp_lt_exp.2 ?_)
     · rw [← hval, norm_mul]
@@ -328,15 +349,6 @@ theorem norm_to_polynomial_alg_column
       rw [hk]
       linarith [mul_nonneg (by positivity : (0 : ℝ) ≤ Q.natDegree * (κ + 31 * c) + 1)
         (by linarith : (0 : ℝ) ≤ A)]
-    · -- `k A - N⁴ s / κ' < -C (k A) (k B)`, since `A B = N⁴`, `A ≤ N⁴` and `s` is large.
-      have hN4 : (0 : ℝ) < (N : ℝ) ^ 4 := by positivity
-      have h1 : 2 * (|C| * k ^ 2 + k + 1) * (N : ℝ) ^ 4 ≤ (N : ℝ) ^ 4 * s / κ' := by
-        rw [le_div_iff₀ hκ']; linarith [mul_le_mul_of_nonneg_left hσ hN4.le]
-      have h2 : C * (k * A) * (k * B) ≤ |C| * k ^ 2 * (N : ℝ) ^ 4 := by
-        rw [show C * (k * A) * (k * B) = C * k ^ 2 * (A * B) by ring, hAB]
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity)) hN4.le
-      have h3 : k * A ≤ k * (N : ℝ) ^ 4 := mul_le_mul_of_nonneg_left hAN hk0.le
-      linarith [mul_nonneg (mul_nonneg (abs_nonneg C) (sq_nonneg k)) hN4.le, mul_pos hk0 hN4]
+    · exact value_exponent_lt hκ' hk0 (by positivity) hσ hAN hAB
 
 end FourExponentials

@@ -106,7 +106,8 @@ theorem RR4_level_strip {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   rw [integral_add (hdwi.indicator₀ hSm) ((ha₀.indicator₀ hSm).const_mul 2),
     integral_const_mul] at hmono
   obtain ⟨Y, hY⟩ : ∃ Y : zeroTraceSubspace Ω p, (Y : SobolevSpace Ω p) = Z' - Zm :=
-    ⟨⟨Z', RR4_truncW_mem_zero _ hk' w.2 hZ'⟩ - ⟨Zm, RR4_truncW_mem_zero _ (sub_pos.2 hkt) w.2 hZm⟩,
+    ⟨⟨Z', RR4_truncW_mem_zero _ hk' w.property hZ'⟩ -
+        ⟨Zm, RR4_truncW_mem_zero _ (sub_pos.2 hkt) w.property hZm⟩,
       rfl⟩
   obtain ⟨j1, j2, j3, je⟩ := heq Y
   rw [hY] at j1 j2 je
@@ -318,7 +319,7 @@ theorem RR4_level_estimate {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   obtain ⟨y, hyval, hygrad⟩ : ∃ y : zeroTraceSubspace Ω p,
       (y : SobolevSpace Ω p).value = (P : SobolevSpace Ω p).value - Z.value ∧
       (y : SobolevSpace Ω p).grad = (P : SobolevSpace Ω p).grad - Z.grad :=
-    ⟨P - ⟨Z, RR4_truncW_mem_zero k hk w.2 hZ⟩, rfl, rfl⟩
+    ⟨P - ⟨Z, RR4_truncW_mem_zero k hk w.property hZ⟩, rfl, rfl⟩
   -- the fluxes
   have hwA := RR4_flux_memLp hp ha hc₁ ha₁ hgrow (w : SobolevSpace Ω p).grad
   have hZA := RR4_flux_memLp hp ha hc₁ ha₁ hgrow Z.grad

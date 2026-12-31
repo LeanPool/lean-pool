@@ -57,7 +57,7 @@ def infra119RepiecePointed {K : AbstractElementaryClass.{u}} {D : MinimalData K}
 def infra119SetEq {α : Type u} {s t : Set α} (h : s = t) : s ≃ t := h ▸ Equiv.refl _
 
 @[simp] theorem infra_11_9_setEq_apply {α : Type u} {s t : Set α} (h : s = t) (x : s) :
-    (infra119SetEq h x).1 = x.1 := by
+    (infra119SetEq h x).val = x.val := by
   subst h; rfl
 
 theorem infra_11_9_first_step (K : AbstractElementaryClass.{u})
@@ -124,10 +124,10 @@ theorem infra_11_9_first_step (K : AbstractElementaryClass.{u})
     · ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
-        rw [hφe s hs h0 ⟨x, hx⟩]; exact (eX s hs h0 ⟨x, hx⟩).2
+        rw [hφe s hs h0 ⟨x, hx⟩]; exact (eX s hs h0 ⟨x, hx⟩).property
       · intro hy
         obtain ⟨x, hx⟩ := (eX s hs h0).surjective ⟨y, hy⟩
-        refine ⟨x.1, x.2, ?_⟩
+        refine ⟨x.val, x.property, ?_⟩
         rw [hφe s hs h0 x, hx]
   have hφindep : ∀ t (S : Set ((Z.lowerLayer hL).vertex t).carrier),
       (Z.lowerLayer hL).indep t S ↔ (Z''.lowerLayer hL).indep t (φ.onVertex t '' S) := by
@@ -179,10 +179,10 @@ theorem infra_11_9_first_step (K : AbstractElementaryClass.{u})
               rw [hnonroot _ _ (hwl0 s)] at hy'
               exact hy')))
     else
-      { toFun := fun x => absurd x.2.1 hq
-        invFun := fun x => absurd x.2.1 hq
-        left_inv := fun x => absurd x.2.1 hq
-        right_inv := fun x => absurd x.2.1 hq }
+      { toFun := fun x => absurd x.property.1 hq
+        invFun := fun x => absurd x.property.1 hq
+        left_inv := fun x => absurd x.property.1 hq
+        right_inv := fun x => absurd x.property.1 hq }
   obtain ⟨g, hgP, hgbij, hgf, hge⟩ := hAm _ _ _ PX PY PY'' hXu hYu hYu'' f fZ hfP hfZP
     (fun s hs => Z.upperComplement s hs) (fun s hs => Z''.upperComplement s hs) hfC hfZC eC
   -- Glue the two layers (Lemma 11.5 on maps).
@@ -195,7 +195,7 @@ theorem infra_11_9_first_step (K : AbstractElementaryClass.{u})
       exact this)
     (by
       rintro s hs _ ⟨y, hy, rfl⟩
-      rw [hge s hs ⟨y, hy⟩]; exact (eC s hs ⟨y, hy⟩).2)
+      rw [hge s hs ⟨y, hy⟩]; exact (eC s hs ⟨y, hy⟩).property)
   -- The glued map is an isomorphism of `G_{L'}` (Definition 11.1 arrow, aec.tex 4338).
   have hpt : ∀ t, (hG.onVertex t).comp (PZ.copy t) = PZ'.copy t := by
     intro t
@@ -231,28 +231,28 @@ theorem infra_11_9_first_step (K : AbstractElementaryClass.{u})
         · rw [← toOld_castUp a, e', toOld_castUp]; exact hb
         · exact absurd (e' ▸ last_mem_withLast n b) (last_not_mem_castUp n a)
       have ha0 : a ≠ ∅ := fun h' => hs0 (by rw [h']; rfl)
-      change hG.onVertex (castUp n a) x.1 = _
+      change hG.onVertex (castUp n a) x.val = _
       rw [hGc a]
       exact (hφe a ha ha0 x).trans (infra_11_9_setEq_apply _ _)
     · have hq : a ∈ Q := by
         rcases mem_extendFamily.mp hs with ⟨b, hb, e'⟩ | ⟨b, hb, e'⟩
         · exact absurd (e' ▸ last_mem_withLast n a) (last_not_mem_castUp n b)
         · rw [← toOld_withLast a, e', toOld_withLast]; exact hb
-      change hG.onVertex (withLast n a) x.1 = _
+      change hG.onVertex (withLast n a) x.val = _
       rw [hGw a]
-      refine (hge a (hQ hq) ⟨x.1, hq, x.2⟩).trans ?_
+      refine (hge a (hQ hq) ⟨x.val, hq, x.property⟩).trans ?_
       have haL : a ∈ L := Set.mem_of_subset_of_mem hQ hq
       have hx : infra119SetEq (s := Z.upperComplement a haL)
           (t := Z.piece (withLast n a) (withLast_mem_extendFamily hq))
-          (by ext y; exact ⟨fun ⟨_, hy⟩ => hy, fun hy => ⟨hq, hy⟩⟩) ⟨x.1, hq, x.2⟩ = x :=
+          (by ext y; exact ⟨fun ⟨_, hy⟩ => hy, fun hy => ⟨hq, hy⟩⟩) ⟨x.val, hq, x.property⟩ = x :=
         Subtype.ext (infra_11_9_setEq_apply _ _)
       simp only [eC, hq, dite_true]
       change ((infra119SetEq _) ((e (withLast n a) (withLast_mem_extendFamily hq) (hwl0 a))
         ((infra119SetEq (s := Z.upperComplement a haL)
           (t := Z.piece (withLast n a) (withLast_mem_extendFamily hq)) _)
-          ⟨x.1, hq, x.2⟩))).1 = _
+          ⟨x.val, hq, x.property⟩))).val = _
       exact (infra_11_9_setEq_apply _ _).trans
-        (congrArg (fun y => (e (withLast n a) (withLast_mem_extendFamily hq) (hwl0 a) y).1) hx)
+        (congrArg (fun y => (e (withLast n a) (withLast_mem_extendFamily hq) (hwl0 a) y).val) hx)
 
 end
 end AEC

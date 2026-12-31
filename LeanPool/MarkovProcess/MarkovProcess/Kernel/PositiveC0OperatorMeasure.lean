@@ -63,7 +63,7 @@ theorem apply_le_apply_of_isPositive
 
 /-- The canonical real-linear inclusion of compactly supported continuous functions into `C₀`. -/
 noncomputable def compactlySupportedToC0LinearMap : C_c(α, ℝ) →ₗ[ℝ] C₀(α, ℝ) where
-  toFun f := f
+  toFun f := ZeroAtInftyContinuousMap.ofClass f
   map_add' f g := by
     ext x
     rfl

@@ -56,7 +56,7 @@ private theorem swap_center_error {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {t : ℝ} (ht : 1 < |t|) {n : ℕ} (hn : 1 ≤ n) :
     let m := (round ((n : ℝ) * t)).natAbs
-    |(n : ℝ) * slopeCost μ t - (m : ℝ) * slopeCost μ ((n : ℝ) / m)| ≤ μ.1 (pt2 0 1) / 2 := by
+    |(n : ℝ) * slopeCost μ t - (m : ℝ) * slopeCost μ ((n : ℝ) / m)| ≤ μ.val (pt2 0 1) / 2 := by
   dsimp only
   let y := round ((n : ℝ) * t)
   let m := y.natAbs
@@ -67,10 +67,10 @@ private theorem swap_center_error {F : Measure ℝ≥0} [IsProbabilityMeasure F]
   change |(n : ℝ) * slopeCost μ t - (m : ℝ) * slopeCost μ ((n : ℝ) / m)| ≤ _
   rw [← hcenter, ← mul_sub, abs_mul, abs_of_pos hn₀]
   calc
-    _ ≤ (n : ℝ) * (μ.1 (pt2 0 1) * |t - (y : ℝ) / n|) :=
+    _ ≤ (n : ℝ) * (μ.val (pt2 0 1) * |t - (y : ℝ) / n|) :=
       mul_le_mul_of_nonneg_left (abs_slopeCost_sub_le μ t ((y : ℝ) / n)) hn₀.le
-    _ = μ.1 (pt2 0 1) * ((n : ℝ) * |(y : ℝ) / n - t|) := by rw [abs_sub_comm t]; ring
-    _ ≤ μ.1 (pt2 0 1) * (1 / 2) :=
+    _ = μ.val (pt2 0 1) * ((n : ℝ) * |(y : ℝ) / n - t|) := by rw [abs_sub_comm t]; ring
+    _ ≤ μ.val (pt2 0 1) * (1 / 2) :=
       mul_le_mul_of_nonneg_left (swap_rounding_error hn₀ t) (apply_nonneg _ _)
     _ = _ := by ring
 
@@ -121,7 +121,7 @@ theorem measure_passageTime_lt_sub_scaleR_of_inputs
     η ≤ η * C := le_mul_of_one_le_right hη.le hC
     _ = η₁ / 2 := hηC
     _ ≤ η₁ := half_le_self hη₁.le
-  let D := μ.1 (pt2 0 1) / 2
+  let D := μ.val (pt2 0 1) / 2
   have hcη : 0 < (η₁ / 2) * c := mul_pos (half_pos hη₁) hc
   have htend : Tendsto (fun s : ℝ => s ^ (1 / 4 : ℝ)) atTop atTop :=
     tendsto_rpow_atTop (by norm_num)

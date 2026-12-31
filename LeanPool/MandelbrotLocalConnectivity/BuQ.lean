@@ -237,39 +237,24 @@ end
 **The marks of all arcs `F^j δ`, `0 ≤ j ≤ q`, for every access `τ + e x` of the hole `0` in the
 first or last part of the sector**
 -/
-theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
-    ∃ C₀ : ℝ,
-      ∀ (c : ℂ) (n : ℕ → ℕ) (N : ℕ) (t t' : ℕ → ℝ) (ρ y : ℕ → ℂ),
-        Chain c (N + 3) n t t' ρ y →
-          ∀ (q q₂ : ℕ) [NeZero q] [NeZero q₂],
-            n (N + 1) = n N * q →
-              n (N + 2) = n (N + 1) * q₂ →
-                q ≤ b →
-                  ∀ (X' : Set ℂ) (σ E : ℂ → ℂ) (hX : ℝ) (PX : ℂ → ℂ) (h : ZMod q → ℝ)
+theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) : ∃ C₀ : ℝ,
+      ∀ (c : ℂ) (n : ℕ → ℕ) (N : ℕ) (t t' : ℕ → ℝ) (ρ y : ℕ → ℂ), Chain c (N + 3) n t t' ρ y →
+          ∀ (q q₂ : ℕ) [NeZero q] [NeZero q₂], n (N + 1) = n N * q → n (N + 2) = n (N + 1) * q₂ →
+                q ≤ b → ∀ (X' : Set ℂ) (σ E : ℂ → ℂ) (hX : ℝ) (PX : ℂ → ℂ) (h : ZMod q → ℝ)
                     (P : ZMod q → ℂ → ℂ) (h₀ : ℝ) (P₀ u : ℂ → ℂ) (v a : ℂ) (ι ee : ℂ → ℂ),
                     Bush K c (n N) (n (N + 1)) (n (N + 2)) 1
                         (cu c (n (N + 1)) (y (N + 1)) 1) q X' σ E hX PX h P h₀ P₀ u v a ι
                         ee →
-                      ∀ (D : ZMod q → Dsk K) (σ' G' ξ : ZMod q → ℂ → ℂ),
-                        (∀ j,
+                      ∀ (D : ZMod q → Dsk K) (σ' G' ξ : ZMod q → ℂ → ℂ), (∀ j,
                             IsDsk c (n (N + 1)) (n (N + 2)) (n (N + 3)) (kap (n N) 1 j)
                               (y (N + 2)) (t (N + 2)) q₂ (σ' j) (D j)) →
-                          (∀ j, (D j).q ≤ b) →
-                            (∀ j, PStep (D (j + 1)) (D j) (G' j)) →
-                              (∀ j w,
-                                  ‖w‖ < 1 →
-                                    (f c)^[n N] (σ' j ((D j).p (G' j w))) =
+                          (∀ j, (D j).q ≤ b) → (∀ j, PStep (D (j + 1)) (D j) (G' j)) → (∀ j w,
+                                  ‖w‖ < 1 → (f c)^[n N] (σ' j ((D j).p (G' j w))) =
                                       σ' (j + 1) ((D (j + 1)).p w)) →
-                                (∀ j,
-                                    Link σ (P j) (h j) (D j) (σ' j) (ξ j) ∧
-                                      ∀ ε > 0,
-                                        ∃ δ > 0,
-                                          ∀ w ∈ S (h j),
-                                            w.im < δ → (D j).hX - ε < (ξ j w).im) →
+                                (∀ j, Link σ (P j) (h j) (D j) (σ' j) (ξ j) ∧ ∀ ε > 0, ∃ δ > 0,
+                                          ∀ w ∈ S (h j), w.im < δ → (D j).hX - ε < (ξ j w).im) →
                                   ∀ (τ e x : ℝ) (r : ℕ) (k : ℤ),
-                                    Dir (t (N + 1)) (t' (N + 1)) τ e →
-                                      0 < x →
-                                        x < w₁ n N t t' →
+                                    Dir (t (N + 1)) (t' (N + 1)) τ e → 0 < x → x < w₁ n N t t' →
                                           2 ^ (n (N + 1) * r) * t (N + 2) + k = τ + e * x →
                                             ∀ j ≤ q,
                                               Mk C₀ c (n N * j) τ e (w₁ n N t t') (H₁ n N) x
@@ -277,8 +262,7 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
   by
   obtain ⟨C₀, hC₀⟩ := Rnds.mark K b 1 hK zero_le_one
   obtain ⟨_, _, -, -, -, hG⟩ := oneBush b K hK
-  refine
-    ⟨C₀,
+  refine ⟨C₀,
       fun c n N t t' ρ y C q q₂ _ _ hq hq₂ hqb X' σ E hX PX h P h₀ P₀ u v a ι ee B D σ' G' ξ
         hD hDb ps semi' lk τ e x r k d x0 x1 hr =>
       ?_⟩
@@ -294,16 +278,14 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
   obtain ⟨zτ, hzτ⟩ := d.per C'
   obtain ⟨z₀, hz₀⟩ := acc_idx C q hq₂ (r + 1)
   obtain ⟨z₁', hz₁⟩ := acc_idx C q hq₂ r
-  have hz₀' :
-    ang (t (N + 2)) (n (N + 1)) (n (N + 2)) (kap (n N) 1 (0 : ZMod q))
+  have hz₀' : ang (t (N + 2)) (n (N + 1)) (n (N + 2)) (kap (n N) 1 (0 : ZMod q))
         ((r + 1 : ℕ) : ZMod q₂) =
       τ + e * (2 ^ n (N + 1) * x) + (zτ - 2 ^ n (N + 1) * k + z₀ : ℤ) :=
     by
     rw [hz₀, mul_add (n (N + 1)), mul_one, pow_add]
     push_cast
     linear_combination (2 : ℝ) ^ n (N + 1) * hr + hzτ
-  have hz₁' :
-    ang (t (N + 2)) (n (N + 1)) (n (N + 2)) (kap (n N) 1 (0 : ZMod q)) (r : ZMod q₂) =
+  have hz₁' : ang (t (N + 2)) (n (N + 1)) (n (N + 2)) (kap (n N) 1 (0 : ZMod q)) (r : ZMod q₂) =
       τ + e * x + (z₁' - k : ℤ) :=
     by rw [hz₁]; push_cast; linear_combination hr
   obtain ⟨L, hL, hstep⟩ := exists_lifts' C' hq B d Γ g1 g0 p1 gp
@@ -314,9 +296,7 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
   obtain ⟨W, lam, lam₁, W1, W2, W3, W4, W5, W6, ac₁, lt₁, ac, lt⟩ :=
     last_arc' C' hq B d Γ hL x0 x1 hl hA₀ (dk 0).1 (lk 0).1 (lk 0).2
       (rayG_shift hc hl₁ hz₁') (rayG_shift hc hl₀ hz₀')
-  obtain ⟨y₀, hy₀, Lg, L1, L2, turn⟩ :=
-    turn_dir (N := N + 1) C
-      (hD 0)
+  obtain ⟨y₀, hy₀, Lg, L1, L2, turn⟩ := turn_dir (N := N + 1) C (hD 0)
         -- the two rays of the turn
   have hxw : 2 ^ n (N + 1) * x < t' (N + 1) - t (N + 1) :=
     by have := (lt_div_iff₀ pw).1 x1; linarith
@@ -333,8 +313,7 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
     linarith [L.pos, L.lt_one]
   obtain ⟨δ₀, d0, q1, q2, q3⟩ := hβ 0 (Nat.zero_le _)
   rw [Nat.cast_zero] at q3
-  have T :=
-    turn τ e (t' (N + 1) - t (N + 1)) x (2 ^ n (N + 1) * x)
+  have T := turn τ e (t' (N + 1) - t (N + 1)) x (2 ^ n (N + 1) * x)
       (by rcases d with ⟨-, h⟩ | ⟨-, h⟩ <;> simp [h]) ht1 x0 hx2 hxw (fun z => ξ 0 (W z))
       ((lk 0).1.holo.continuousOn.comp W1 W2) (fun z hz => (lk 0).1.maps (W2 hz)) W3 W5 W6 _
       _ lam lam₁ ac lt ac₁ lt₁ (β 0) δ₀ d0 q1 q2
@@ -343,12 +322,9 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
   obtain ⟨δq, dq, r1, r2, r3⟩ := hβ q le_rfl
   rw [ZMod.natCast_self] at r3
   obtain ⟨c1, c2, c3⟩ := (dk 0).1.comp
-  have start :
-    ∀ᶠ s : ℝ in 𝓝[>] (0 : ℝ), lam (ξ 0 (W (2 ^ n (N + 1) * (x + s * I)))) = β q s :=
+  have start : ∀ᶠ s : ℝ in 𝓝[>] (0 : ℝ), lam (ξ 0 (W (2 ^ n (N + 1) * (x + s * I)))) = β q s :=
     by
-    have e1 :
-      ∀ s : ℝ,
-        (2 ^ n (N + 1) * (x + s * I) : ℂ) =
+    have e1 : ∀ s : ℝ, (2 ^ n (N + 1) * (x + s * I) : ℂ) =
           ((2 ^ n (N + 1) * x : ℝ) : ℂ) + (s / (2 ^ n (N + 1) : ℝ)⁻¹ : ℝ) * I :=
       fun s => by push_cast; field_simp
     refine germ_eq c1 (by simp) c2 ?_ r2 ?_
@@ -364,14 +340,10 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
         rw [div_inv_eq_mul]; exact h2
       rw [ac.eq _ ((lk 0).1.maps (W2 k1)), W3 _ k1, (r3 s hs).2, gs_last' C' d hq hs']
         -- both sides are over the same points
-  have syn :
-    ∀ᶠ s : ℝ in 𝓝[>] 0,
-      ∀ j ∈ Finset.range (q + 1),
-        ∃ A,
+  have syn : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ j ∈ Finset.range (q + 1), ∃ A,
           CL (Ytr c (n N) (n (N + 1)) (n (N + 2)) 1 X' σ) (Qtr c (n N) (n (N + 1)) 1 X' σ) h
               P u (j : ZMod q) A ∧
-            ∃ w ∈ S (h (j : ZMod q)),
-              A w = L j (x + s * I) ∧
+            ∃ w ∈ S (h (j : ZMod q)), A w = L j (x + s * I) ∧
                 (D (j : ZMod q)).R (ξ (j : ZMod q) w) = (D (j : ZMod q)).p (β j s) :=
     by
     refine (Filter.eventually_all_finset _).2 fun j hj => ?_
@@ -379,8 +351,7 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
     obtain ⟨A, hA⟩ := exists_cl B.wd B.ptl (j : ZMod q)
     obtain ⟨δ, dj, s1, s2, s3⟩ := hβ j hj
     have F := gs_facts' C' d hq B Γ hj
-    have :=
-      (dk (j : ZMod q)).1.syn (lk (j : ZMod q)).1 (lk (j : ZMod q)).2 (u := u) hA.lf.2 (γ :=
+    have := (dk (j : ZMod q)).1.syn (lk (j : ZMod q)).1 (lk (j : ZMod q)).2 (u := u) hA.lf.2 (γ :=
         fun s => L j (x + s * I)) (r := fun s => (f c)^[n N * j] (shd c τ e (x + s * I)))
         (β := fun s => (D (j : ZMod q)).p (β j s)) (sheet_ends' C' hq B d Γ hL hI hl hj hA)
         (by filter_upwards [kr_ev hI (H₁_pos (n := n) (N := N))] with s hs; rw [(hL j hj).eq _ hs,
@@ -388,35 +359,29 @@ theorem arcs_mk (K : ℝ) (b : ℕ) (hK : 0 < K) :
         (Dk.p_tends (D := D (j : ZMod q)) s2)
         (by filter_upwards [Ioo_mem_nhdsGT dj] with s hs using (s3 s hs).2)
     exact this.mono fun s hs => ⟨A, hA, hs⟩
-  have βs :
-    ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ j ∈ Finset.range q, β j s = G' (j : ZMod q) (β (j + 1) s) :=
+  have βs : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ j ∈ Finset.range q, β j s = G' (j : ZMod q) (β (j + 1) s) :=
     (Filter.eventually_all_finset _).2 fun j hj => βstep j (Finset.mem_range.1 hj)
   intro j hj
   have F := gs_facts' C' d hq B Γ hj
-  refine
-    ⟨L j, β j, (hL j hj).cont, fun z hz =>
+  refine ⟨L j, β j, (hL j hj).cont, fun z hz =>
       ⟨(hL j hj).lt z hz, by rw [(hL j hj).eq z hz, F.eq z hz]⟩, (hL j hj).base, hβ j hj,
       ?_⟩
-  filter_upwards [syn, βs, start, T, kr_ev hI (H₁_pos (n := n) (N := N))] with s a1 a2 a3 a4
-    a5
-  have k5 :
-    (x + s * I : ℂ) ∈ Kr (t' (N + 1) - t (N + 1)) 1 ∧
+  filter_upwards [syn, βs, start, T, kr_ev hI (H₁_pos (n := n) (N := N))] with s a1 a2 a3 a4 a5
+  have k5 : (x + s * I : ℂ) ∈ Kr (t' (N + 1) - t (N + 1)) 1 ∧
       (2 ^ n (N + 1) * (x + s * I) : ℂ) ∈ Kr (t' (N + 1) - t (N + 1)) 1 :=
     by
     have h3 : ((x : ℂ) + s * I).im = s := by simp
     have h1 := a5.2.1; have h2 := a5.2.2
     rw [h3] at h1; rw [h3, H₁, lt_div_iff₀ pw] at h2
     have p1 : (1 : ℝ) ≤ 2 ^ n (N + 1) := one_le_pow₀ one_le_two
-    have e1 :
-      (2 ^ n (N + 1) * (x + s * I) : ℂ) =
+    have e1 : (2 ^ n (N + 1) * (x + s * I) : ℂ) =
         ((2 ^ n (N + 1) * x : ℝ) : ℂ) + (2 ^ n (N + 1) * s : ℝ) * I :=
       by push_cast; ring
-    exact
-      ⟨kr_mem ⟨x0.le, hx2.trans hxw⟩ ⟨h1, by nlinarith⟩, by
+    exact ⟨kr_mem ⟨x0.le, hx2.trans hxw⟩ ⟨h1, by nlinarith⟩, by
         rw [e1]
         exact kr_mem ⟨by positivity, hxw⟩ ⟨by positivity, by linarith⟩⟩
-  let R : Rnds K b 1 :=
-    { q := q, X := X', Y := Ytr c (n N) (n (N + 1)) (n (N + 2)) 1 X' σ,
+  let R : Rnds K b 1 := {
+      q := q, X := X', Y := Ytr c (n N) (n (N + 1)) (n (N + 2)) 1 X' σ,
       Q := Qtr c (n N) (n (N + 1)) 1 X' σ, h := h, P := P, h₀ := h₀, P₀ := P₀, p := u,
       hX := hX, R := _, v := v, a := a, ι := ι, e := ee
       hq := hqb, wd := B.wd, ptl := B.ptl, G := G, pr := pr, G_self := g1, G_zero := g0,

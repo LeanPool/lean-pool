@@ -48,7 +48,7 @@ theorem inner_nonempty (h : IsGraph V E) {e : Set S} (he : e ∈ E) : (e \ V).No
     rw [not_nonempty_iff_eq_empty] at hc
     rw [hc, closure_empty] at h2
     obtain ⟨f, h0, -⟩ := id hl
-    exact h2 (h0 ▸ (f 0).2)
+    exact h2 (h0 ▸ (f 0).property)
   obtain ⟨x, hx, hxn⟩ := hne
   exact ⟨x, hx, fun hxV => hxn (hi ▸ ⟨hx, hxV⟩)⟩
 

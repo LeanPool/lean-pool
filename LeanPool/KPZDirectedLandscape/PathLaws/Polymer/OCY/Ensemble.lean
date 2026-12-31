@@ -69,7 +69,7 @@ theorem transform_steps_append (N : ℕ) (a b : List (Fin N))
 
 /-- The descending elementary indices in a single sweep of O'Connell `gmy`. -/
 def descendingWord (N r : ℕ) (hr : r ≤ N) : List (Fin N) :=
-  (List.finRange r).reverse.map (fun j => ⟨j.1, lt_of_lt_of_le j.2 hr⟩)
+  (List.finRange r).reverse.map (fun j => ⟨j.val, lt_of_lt_of_le j.isLt hr⟩)
 
 /-- One sweep in O'Connell `gmy` starts at its largest index. -/
 theorem descendingWord_succ (N r : ℕ) (hr : r + 1 ≤ N) :
@@ -82,8 +82,8 @@ theorem descendingWord_succ (N r : ℕ) (hr : r + 1 ≤ N) :
 
 /-- The first completed sweeps in the word preceding O'Connell `gmy`. -/
 def prefixWord (N k : ℕ) (hk : k ≤ N) : List (Fin N) :=
-  (List.finRange k).flatMap fun q => descendingWord N (q.1 + 1)
-    (Nat.le_trans (Nat.succ_le_of_lt q.2) hk)
+  (List.finRange k).flatMap fun q => descendingWord N (q.val + 1)
+    (Nat.le_trans (Nat.succ_le_of_lt q.isLt) hk)
 
 /-- Appending the next sweep in O'Connell `gmy` extends the finite word. -/
 theorem prefixWord_succ (N k : ℕ) (hk : k + 1 ≤ N) :
@@ -100,14 +100,14 @@ theorem prefixWord_full (N : ℕ) : prefixWord N N le_rfl = transformWord N := r
 /-- The logarithmic exponents after the first completed sweeps of O'Connell
 `gmy`: unprocessed curves still have exponent zero. -/
 def rowSlopes (N k : ℕ) (j : Fin (N + 1)) : ℤ :=
-  if j.1 ≤ k then (k : ℤ) - 2 * j.1 else 0
+  if j.val ≤ k then (k : ℤ) - 2 * j.val else 0
 
 /-- The logarithmic exponents during a descending sweep in O'Connell `gmy`.
 The curve at the next unprocessed index carries the moving exponent. -/
 def sweepSlopes (N k r : ℕ) (j : Fin (N + 1)) : ℤ :=
-  if j.1 < r then (k : ℤ) - 2 * j.1
-  else if j.1 = r then (k : ℤ) + 1 - r
-  else if j.1 ≤ k + 1 then (k : ℤ) + 1 - 2 * j.1 else 0
+  if j.val < r then (k : ℤ) - 2 * j.val
+  else if j.val = r then (k : ℤ) + 1 - r
+  else if j.val ≤ k + 1 then (k : ℤ) + 1 - 2 * j.val else 0
 
 /-- At the start of a sweep in O'Connell `gmy`, the preceding row gives the
 entrance exponents. -/
@@ -140,8 +140,8 @@ theorem sweepSlopes_update (N k r : ℕ) (hr : r < N) (hrk : r ≤ k) :
         (Pi.single (Fin.succ ⟨r, hr⟩) 1 : Fin (N + 1) → ℤ) j)) =
       sweepSlopes N k r := by
   funext j
-  have hi : (j = Fin.castSucc ⟨r, hr⟩) ↔ j.1 = r := Fin.ext_iff
-  have hj : (j = Fin.succ ⟨r, hr⟩) ↔ j.1 = r + 1 := Fin.ext_iff
+  have hi : (j = Fin.castSucc ⟨r, hr⟩) ↔ j.val = r := Fin.ext_iff
+  have hj : (j = Fin.succ ⟨r, hr⟩) ↔ j.val = r + 1 := Fin.ext_iff
   simp only [Pi.single_apply, hi, hj, sweepSlopes]
   split_ifs <;> omega
 
@@ -215,7 +215,7 @@ theorem logLift_initial (N : ℕ) (w : InputPaths N) :
   simp only [logLift, positiveRestriction, ContinuousMap.coe_mk, Int.cast_zero,
     zero_mul, zero_add]
   apply congrArg (w j)
-  exact NNReal.eq (Real.coe_toNNReal t.1 t.2.le)
+  exact NNReal.eq (Real.coe_toNNReal t.val t.property.le)
 
 /-- The literal finite word preceding O'Connell `gmy` has the constructed
 continuous output, for every continuous input. -/
@@ -250,12 +250,12 @@ theorem existsUnique_ocy_transform_provider (N : ℕ) :
 /-- The geometric transform of O'Connell `gmy` is measurable as a map into the
 space of continuous curves on positive time. -/
 theorem measurable_ocy_transform_provider (N : ℕ) (T : OCYTransform N) :
-    Measurable T.1 := by
+    Measurable T.val := by
   -- Uniqueness identifies any transform with the continuous normalized construction.
-  have heq : T.1 = fun w =>
+  have heq : T.val = fun w =>
       logLift N (rowSlopes N N) (wordRemainder N (transformWord N) w) := by
     funext w
-    exact transform_steps_unique N _ _ _ _ (T.2 w) (transform_full N w)
+    exact transform_steps_unique N _ _ _ _ (T.property w) (transform_full N w)
   rw [heq]
   let : LocallyCompactSpace PositiveTime := isOpen_Ioi.locallyCompactSpace
   exact ((continuous_logLift N (rowSlopes N N)).comp
@@ -266,19 +266,19 @@ all continuous rows and every strictly positive time. -/
 theorem ocy_partition_pos (N : ℕ) (B : PathLaws.Polymer.SemiDiscrete.Environment)
     (t : PositiveTime) :
     0 < (PathLaws.Polymer.SemiDiscrete.zSd B ⟨1, by norm_num⟩
-      ⟨(0, (N : ℤ)), by positivity⟩ ⟨(0, t.1), t.2.le⟩).1 := by
-  exact (PathLaws.Polymer.SemiDiscrete.zSd_pos_iff_provider B _ _ _).2 (Or.inr t.2)
+      ⟨(0, (N : ℤ)), by positivity⟩ ⟨(0, t.val), t.property.le⟩).val := by
+  exact (PathLaws.Polymer.SemiDiscrete.zSd_pos_iff_provider B _ _ _).2 (Or.inr t.property)
 
 /-- With one curve, the identity in O'Connell `sym` and `dp` is the
 zero-dimensional simplex formula and zero-start normalization. -/
 theorem ocy_first_curve_eq_log_zSd_zero (T : OCYTransform 0)
     (B : PathLaws.Polymer.SemiDiscrete.Environment)
-    (hB : ∀ i : Fin (0 + 1), B (i.1 : ℤ) 0 = 0) (t : PositiveTime) :
-    T.1 (reversedRows 0 B) 0 t = Real.log
+    (hB : ∀ i : Fin (0 + 1), B (i.val : ℤ) 0 = 0) (t : PositiveTime) :
+    T.val (reversedRows 0 B) 0 t = Real.log
       (PathLaws.Polymer.SemiDiscrete.zSd B ⟨1, by norm_num⟩
-        ⟨(0, (0 : ℤ)), by positivity⟩ ⟨(0, t.1), t.2.le⟩).1 := by
-  have hT := T.2 (reversedRows 0 B)
-  have heq : T.1 (reversedRows 0 B) = positiveRestriction 0 (reversedRows 0 B) := hT
+        ⟨(0, (0 : ℤ)), by positivity⟩ ⟨(0, t.val), t.property.le⟩).val := by
+  have hT := T.property (reversedRows 0 B)
+  have heq : T.val (reversedRows 0 B) = positiveRestriction 0 (reversedRows 0 B) := hT
   rw [heq, PathLaws.Polymer.SemiDiscrete.zSd_same_level_provider]
   have hzero : B 0 0 = 0 := hB 0
   simp only [positiveRestriction, reversedRows, ContinuousMap.coe_mk, Fin.val_zero,

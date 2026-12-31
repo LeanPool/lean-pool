@@ -42,7 +42,7 @@ noncomputable def diagramKernel {n : ℕ} (θ : ℝ) :
 -/
 noncomputable def momentKernel (n : ℕ) (θ h : ℝ) (x y : Configuration n) : ℝ≥0∞ :=
   ENNReal.ofReal (freeKernel n h x y) +
-    ∑' m : ℕ, ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.1) h x y
+    ∑' m : ℕ, ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.val) h x y
 
 /-- Every moment kernel dominates its free part. -/
 theorem freeKernel_le_momentKernel (n : ℕ) (θ h : ℝ) (x y : Configuration n) :
@@ -66,7 +66,7 @@ theorem momentKernel_two (θ h : ℝ) (x y : Configuration 2) :
       ENNReal.ofReal (heatKernel h (y 0 - x 0) * heatKernel h (y 1 - x 1)) +
       twoParticleCorrection θ h x y := by
   have hsum : (∑' m : ℕ, ∑ w : CollisionWord 2 (m + 1),
-      diagramKernel θ (List.ofFn w.1) h x y) = twoParticleCorrection θ h x y := by
+      diagramKernel θ (List.ofFn w.val) h x y) = twoParticleCorrection θ h x y := by
     rw [tsum_eq_single 0]
     · rw [← (pairEquivWordOne 2).sum_comp]
       rw [Fintype.sum_subsingleton _ pairTwo]

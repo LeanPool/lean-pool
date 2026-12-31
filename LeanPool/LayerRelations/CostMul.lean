@@ -81,11 +81,11 @@ private theorem dilate_prime {p n : ℕ} (hp : Nat.Prime p) (hn : 0 < n) :
     apply Finset.sum_congr rfl
     intro q hq
     unfold summand
-    rw [Nat.factorization_mul hp.ne_zero hn.ne', Finsupp.add_apply, hp.factorization,
+    rw [Nat.factorization_mul hp.ne_zero hn.ne', add_apply, hp.factorization,
       Finsupp.single_eq_of_ne (Finset.mem_erase.mp hq).1, Nat.zero_add]
   have first : summand (p * n) p = charge (p ^ (n.factorization p + 1)) := by
     unfold summand
-    rw [Nat.factorization_mul hp.ne_zero hn.ne', Finsupp.add_apply, hp.factorization_self,
+    rw [Nat.factorization_mul hp.ne_zero hn.ne', add_apply, hp.factorization_self,
       Nat.add_comm 1]
   have old : weight n = charge (p ^ n.factorization p) + ∑ q ∈ s.erase p, summand n q := by
     rw [weight_over n sub, ← Finset.add_sum_erase s _ mem]

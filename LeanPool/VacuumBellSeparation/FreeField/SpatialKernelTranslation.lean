@@ -40,15 +40,15 @@ theorem spatialMomentumBesselKernel_neg (μ : ℝ) (x : EuclideanSpace ℝ (Fin 
 theorem integral_spatialKernel_translate
     (K : EuclideanSpace ℝ (Fin 3) → ℂ) (hK : ∀ w, K (-w) = K w)
     (s : ℝ) (f g : SpatialTestFunction) :
-    (∫ xy, K (xy.1 - xy.2) * (f.1 xy.1 : ℂ) *
-      ((spatialTestTranslate (spatialAxisDisplacement s 0) g).1 xy.2 : ℂ)
+    (∫ xy, K (xy.1 - xy.2) * (f.val xy.1 : ℂ) *
+      ((spatialTestTranslate (spatialAxisDisplacement s 0) g).val xy.2 : ℂ)
       ∂volume.prod volume) =
     ∫ xy, K (spatialAxisDisplacement s (xy.2 - xy.1)) *
-      (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) ∂volume.prod volume := by
+      (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) ∂volume.prod volume := by
   rw [← integral_add_right_eq_self (μ := volume.prod volume)
     (fun xy : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) =>
-      K (xy.1 - xy.2) * (f.1 xy.1 : ℂ) *
-        ((spatialTestTranslate (spatialAxisDisplacement s 0) g).1 xy.2 : ℂ))
+      K (xy.1 - xy.2) * (f.val xy.1 : ℂ) *
+        ((spatialTestTranslate (spatialAxisDisplacement s 0) g).val xy.2 : ℂ))
     (0, spatialAxisDisplacement s 0)]
   apply integral_congr_ae
   filter_upwards with xy
@@ -61,9 +61,9 @@ theorem integral_spatialKernel_translate
 
 theorem coordinate_support_translated_separation {R s : ℝ}
     (f g : SpatialTestFunction)
-    (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hg : ∀ y, g.1 y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
-    ∀ x y, f.1 x ≠ 0 → (spatialTestTranslate (spatialAxisDisplacement s 0) g).1 y ≠ 0 →
+    (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hg : ∀ y, g.val y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
+    ∀ x y, f.val x ≠ 0 → (spatialTestTranslate (spatialAxisDisplacement s 0) g).val y ≠ 0 →
       s - R ≤ ‖x - y‖ := by
   intro x y hx hy
   have hfx := hf x hx 0
@@ -86,14 +86,14 @@ theorem polydisc_separation_positive {R s : ℝ}
 theorem spatialFourier_translated_field_kernel {μ s R : ℝ}
     (hμ : 0 < μ) (hR : 0 < R) (hsep : 8 * Real.sqrt 3 * R ≤ s)
     (f g : SpatialTestFunction)
-    (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hg : ∀ y, g.1 y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
+    (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hg : ∀ y, g.val y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
     ((1 / (2 * (2 * Real.pi) ^ 3) : ℝ) : ℂ) *
       (∫ p : EuclideanSpace ℝ (Fin 3), ((dispersion μ p)⁻¹ : ℝ) *
         (conj (spatialFourier f p) *
           spatialFourier (spatialTestTranslate (spatialAxisDisplacement s 0) g) p)) =
       ∫ xy, (spatialFieldBesselKernel μ (spatialAxisDisplacement s (xy.2 - xy.1)) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) ∂volume.prod volume := by
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) ∂volume.prod volume := by
   rw [spatialFourier_field_covariance_kernel hμ (polydisc_separation_positive hR hsep)
     f (spatialTestTranslate (spatialAxisDisplacement s 0) g)
     (coordinate_support_translated_separation f g hf hg)]
@@ -103,14 +103,14 @@ theorem spatialFourier_translated_field_kernel {μ s R : ℝ}
 theorem spatialFourier_translated_momentum_kernel {μ s R : ℝ}
     (hμ : 0 < μ) (hR : 0 < R) (hsep : 8 * Real.sqrt 3 * R ≤ s)
     (f g : SpatialTestFunction)
-    (hf : ∀ x, f.1 x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
-    (hg : ∀ y, g.1 y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
+    (hf : ∀ x, f.val x ≠ 0 → ∀ j, ‖x j‖ ≤ R / 2)
+    (hg : ∀ y, g.val y ≠ 0 → ∀ j, ‖y j‖ ≤ R / 2) :
     ((1 / (2 * (2 * Real.pi) ^ 3) : ℝ) : ℂ) *
       (∫ p : EuclideanSpace ℝ (Fin 3), (dispersion μ p : ℂ) *
         (conj (spatialFourier f p) *
           spatialFourier (spatialTestTranslate (spatialAxisDisplacement s 0) g) p)) =
       ∫ xy, (spatialMomentumBesselKernel μ (spatialAxisDisplacement s (xy.2 - xy.1)) : ℂ) *
-        (f.1 xy.1 : ℂ) * (g.1 xy.2 : ℂ) ∂volume.prod volume := by
+        (f.val xy.1 : ℂ) * (g.val xy.2 : ℂ) ∂volume.prod volume := by
   rw [spatialFourier_momentum_covariance_kernel hμ (polydisc_separation_positive hR hsep)
     f (spatialTestTranslate (spatialAxisDisplacement s 0) g)
     (coordinate_support_translated_separation f g hf hg)]

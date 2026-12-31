@@ -210,7 +210,7 @@ theorem continuous_compactResolventHeat_apply (R : H →L[ℝ] H)
   let F (t : ℝ≥0) := e (S t x - S a x)
   have hF (t : ℝ≥0) (r : ℝ) : F t r =
       resolventHeatWeight shift t r • e x r - resolventHeatWeight shift a r • e x r := by
-    simp only [F, S, e, map_sub, lp.coeFn_sub, Pi.sub_apply, resolventRepr_heat_apply]
+    simp only [F, S, e, map_sub, FunLike.coe_sub, Pi.sub_apply, resolventRepr_heat_apply]
   let C := Real.exp (((a : ℝ) + 1) * |shift|)
   have hC : 0 ≤ C := (Real.exp_pos _).le
   have hbound (t : ℝ≥0) (ht : (t : ℝ) < (a : ℝ) + 1) (r : ℝ) :

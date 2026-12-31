@@ -44,7 +44,7 @@ private theorem scope_tail (x : G) : x ∈ (Ade.rowG K).tail S ↔
   rw [Bank.mem_tail]
   constructor
   · rintro ⟨e,h⟩
-    exact ⟨fun r _ => h r,funext fun r => e r r.2⟩
+    exact ⟨fun r _ => h r,funext fun r => e r r.property⟩
   · rintro ⟨h,e⟩
     have e' (r) (hr : r ∈ S) : (Ade.rowG K).get r x = 1 := congrFun e ⟨r,hr⟩
     refine ⟨e',fun r => ?_⟩
@@ -67,8 +67,8 @@ theorem scope_zone (K : Type) [Field K] [NumberField K] :
     rw [← e]
     exact (Ade.rowG K).compact_patch _
   · let i := (Ade.rowG K).zoneView S.finite_toSet
-    exact ⟨fun x => i.symm x,continuous_subtype_val.comp i.symm.continuous,fun x =>
-      ⟨(Ade.rowG K).zone_le_window _ (i.symm x).2,i.apply_symm_apply _⟩⟩
+    exact ⟨fun x => i.symm x,continuous_subtypeVal.comp i.symm.continuous,fun x =>
+      ⟨(Ade.rowG K).zone_le_window _ (i.symm x).property,i.apply_symm_apply _⟩⟩
 
 theorem scope_large {D : Set G} (hd : IsCompact D) :
     ∀ᶠ S in atTop, D ⊆ scope K S := (Ade.rowG K).eventually_window hd

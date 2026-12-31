@@ -37,7 +37,7 @@ variable (L γ δ : ℝ) {d : ℕ}
 /-- **`K*_𝒬(t, s, k)`** (T (timecouple), L678–L680) for a layered couple and `k ∈ ℝ^d`: coset
 `k`-decorations, `𝒯⁺` times `< t`, `𝒯⁻` times `< s`. -/
 noncomputable def KQstar (F : ℕ → Mom d → ℝ) (LG : LayeredGarden 2) (t s : ℝ) (k : Mom d) : ℂ :=
-  kernelK L γ δ F LG (fun b => if b.1.1 = 0 then t else s) 0 k (fun _ => 0) 0
+  kernelK L γ δ F LG (fun b => if b.val.1 = 0 then t else s) 0 k (fun _ => 0) 0
 
 end Kernels
 end WaveTurbulence

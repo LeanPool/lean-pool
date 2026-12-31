@@ -23,17 +23,13 @@ open scoped ENNReal Topology
 
 namespace LPP.Busemann
 
-private theorem canonical_H_omitted_sided_sequences
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+private theorem canonical_H_omitted_sided_sequences (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (D : Set (CoalescingTilt μ))
-    (hSides : ∀ h : CoalescingTilt μ, h ∉ D →
-      h ∈ closure (D ∩ {k | k.val.1 < h.val.1}) ∧
+    (hSides : ∀ h : CoalescingTilt μ, h ∉ D → h ∈ closure (D ∩ {k | k.val.1 < h.val.1}) ∧
       h ∈ closure (D ∩ {k | h.val.1 < k.val.1}))
-    (h : CoalescingTilt μ) (hhNotD : h ∉ D) :
-      ∃ leftSeq rightSeq : ℕ → CoalescingTilt μ,
+    (h : CoalescingTilt μ) (hhNotD : h ∉ D) : ∃ leftSeq rightSeq : ℕ → CoalescingTilt μ,
         (∀ n, leftSeq n ∈ D ∧ (leftSeq n).val.1 < h.val.1) ∧
         StrictMono (fun n => (leftSeq n).val.1) ∧
         Tendsto leftSeq atTop (𝓝 h) ∧
@@ -49,32 +45,24 @@ private theorem canonical_H_omitted_sided_sequences
       (fun t : TimeSubtype => (t : ℝ)) := Topology.IsEmbedding.subtypeVal
   let leftTilts := D ∩ {k : CoalescingTilt μ | k.val.1 < h.val.1}
   let rightTilts := D ∩ {k : CoalescingTilt μ | h.val.1 < k.val.1}
-  let leftTimes : Set ℝ :=
-    (fun t : TimeSubtype => (t : ℝ)) '' (timeIndex μ '' leftTilts)
-  let rightTimes : Set ℝ :=
-    (fun t : TimeSubtype => (t : ℝ)) '' (timeIndex μ '' rightTilts)
+  let leftTimes : Set ℝ := (fun t : TimeSubtype => (t : ℝ)) '' (timeIndex μ '' leftTilts)
+  let rightTimes : Set ℝ := (fun t : TimeSubtype => (t : ℝ)) '' (timeIndex μ '' rightTilts)
   let targetTime : ℝ := (timeIndex μ h).val
   -- Move both H-side closures through the actual-time embedding and subtype value.
   have hLeftTiltClosure : h ∈ closure leftTilts := by
     simpa only [leftTilts] using (hSides h hhNotD).1
   have hRightTiltClosure : h ∈ closure rightTilts := by
     simpa only [rightTilts] using (hSides h hhNotD).2
-  have hLeftTimeClosure :
-      timeIndex μ h ∈ closure (timeIndex μ '' leftTilts) := by
-    have hClosureEq :=
-      hTimeIndexEmbedding.closure_eq_preimage_closure_image leftTilts
+  have hLeftTimeClosure : timeIndex μ h ∈ closure (timeIndex μ '' leftTilts) := by
+    have hClosureEq := hTimeIndexEmbedding.closure_eq_preimage_closure_image leftTilts
     simpa only [hClosureEq, Set.mem_preimage] using hLeftTiltClosure
-  have hRightTimeClosure :
-      timeIndex μ h ∈ closure (timeIndex μ '' rightTilts) := by
-    have hClosureEq :=
-      hTimeIndexEmbedding.closure_eq_preimage_closure_image rightTilts
+  have hRightTimeClosure : timeIndex μ h ∈ closure (timeIndex μ '' rightTilts) := by
+    have hClosureEq := hTimeIndexEmbedding.closure_eq_preimage_closure_image rightTilts
     simpa only [hClosureEq, Set.mem_preimage] using hRightTiltClosure
   have hLeftScalarClosure : targetTime ∈ closure leftTimes := by
-    have hClosureEq :=
-      hTimeValueEmbedding.closure_eq_preimage_closure_image
+    have hClosureEq := hTimeValueEmbedding.closure_eq_preimage_closure_image
         (timeIndex μ '' leftTilts)
-    simpa only [leftTimes, targetTime, hClosureEq, Set.mem_preimage]
-      using hLeftTimeClosure
+    simpa only [leftTimes, targetTime, hClosureEq, Set.mem_preimage] using hLeftTimeClosure
   have hRightScalarClosure : targetTime ∈ closure rightTimes := by
     have hClosureEq :=
       hTimeValueEmbedding.closure_eq_preimage_closure_image

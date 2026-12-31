@@ -581,7 +581,7 @@ theorem IsPerronFamily.surfaceHarmonicOn_perronSup {𝓕 : Set (X → ℝ)} {s :
   -- a dense sequence in the disk
   have hnB : Nonempty (ball c r) := ⟨⟨c, mem_ball_self hr⟩⟩
   set zs : ℕ → ℂ := fun j ↦ (TopologicalSpace.denseSeq (ball c r) j : ℂ) with hzs_def
-  have hzs_mem : ∀ j, zs j ∈ ball c r := fun j ↦ (TopologicalSpace.denseSeq (ball c r) j).2
+  have hzs_mem : ∀ j, zs j ∈ ball c r := fun j ↦ (TopologicalSpace.denseSeq (ball c r) j).property
   have hzs_dense : ∀ w ∈ ball c r, w ∈ closure (range zs) := by
     intro w hw
     have h1 : (⟨w, hw⟩ : ball c r) ∈ closure (range (TopologicalSpace.denseSeq (ball c r))) :=
@@ -590,7 +590,7 @@ theorem IsPerronFamily.surfaceHarmonicOn_perronSup {𝓕 : Set (X → ℝ)} {s :
         (range (TopologicalSpace.denseSeq (ball c r))) (range zs) := by
       rintro q ⟨j, rfl⟩
       exact ⟨j, rfl⟩
-    exact map_mem_closure continuous_subtype_val h1 h2
+    exact map_mem_closure continuous_subtypeVal h1 h2
   -- near-optimal family members at the dense points
   have hopt : ∀ j n : ℕ, ∃ g ∈ 𝓕,
       perronSup 𝓕 (e.symm (zs j)) - 1 / ((n : ℝ) + 1) < g (e.symm (zs j)) := by

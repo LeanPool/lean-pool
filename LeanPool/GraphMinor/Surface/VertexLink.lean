@@ -128,55 +128,55 @@ theorem isPreconnected_punctured_half (w : EuclideanPlane) (hw : w 0 = 0) {r : �
 theorem halfSpace_punctured (w : EuclideanHalfSpace 2) {O : Set (EuclideanHalfSpace 2)}
   (hO : IsOpen O) (hw : w ∈ O) :
     ∃ O', IsOpen O' ∧ w ∈ O' ∧ O' ⊆ O ∧ IsPreconnected (O' \ {w}) := by
-  have hind : IsInducing (fun x : EuclideanHalfSpace 2 => x.1) := ⟨rfl⟩
+  have hind : IsInducing (fun x : EuclideanHalfSpace 2 => x.val) := ⟨rfl⟩
   obtain ⟨O1, hO1, e1⟩ := hind.isOpen_iff.mp hO
-  have hw1 : w.1 ∈ O1 := by
-    have : w ∈ (fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' O1 := e1 ▸ hw
+  have hw1 : w.val ∈ O1 := by
+    have : w ∈ (fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' O1 := e1 ▸ hw
     exact this
-  obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hO1 w.1 hw1
-  have hbdd : ∃ r' : ℝ, 0 < r' ∧ r' ≤ r ∧ (0 < w.1 0 → r' ≤ w.1 0) := by
-    rcases eq_or_lt_of_le w.2 with h0 | h0
+  obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hO1 w.val hw1
+  have hbdd : ∃ r' : ℝ, 0 < r' ∧ r' ≤ r ∧ (0 < w.val 0 → r' ≤ w.val 0) := by
+    rcases eq_or_lt_of_le w.property with h0 | h0
     · exact ⟨r, hr, le_rfl, fun h1 => absurd h1 (by rw [← h0]; exact lt_irrefl _)⟩
-    · exact ⟨min r (w.1 0), lt_min hr h0, min_le_left _ _, fun _ => min_le_right _ _⟩
+    · exact ⟨min r (w.val 0), lt_min hr h0, min_le_left _ _, fun _ => min_le_right _ _⟩
   obtain ⟨r', hr', hr'r, hr'w⟩ := hbdd
-  refine ⟨(fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' ball w.1 r', isOpen_ball.preimage
+  refine ⟨(fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' ball w.val r', isOpen_ball.preimage
     hind.continuous,
     mem_ball_self hr', ?_, ?_⟩
   · intro y hy
     rw [← e1]
     exact hsub (ball_subset_ball hr'r hy)
   refine hind.isPreconnected_image.mp ?_
-  rcases eq_or_lt_of_le w.2 with h0 | h0
-  · have e : (fun x : EuclideanHalfSpace 2 => x.1) '' ((fun x : EuclideanHalfSpace 2
-    => x.1) ⁻¹' ball w.1 r' \ {w}) =
-        (ball w.1 r' ∩ {x | 0 ≤ x 0}) \ {w.1} := by
+  rcases eq_or_lt_of_le w.property with h0 | h0
+  · have e : (fun x : EuclideanHalfSpace 2 => x.val) '' ((fun x : EuclideanHalfSpace 2
+    => x.val) ⁻¹' ball w.val r' \ {w}) =
+        (ball w.val r' ∩ {x | 0 ≤ x 0}) \ {w.val} := by
       ext y
       constructor
       · rintro ⟨z, ⟨hz, hne⟩, rfl⟩
-        exact ⟨⟨hz, z.2⟩, fun h => hne (Subtype.ext h)⟩
+        exact ⟨⟨hz, z.property⟩, fun h => hne (Subtype.ext h)⟩
       · rintro ⟨⟨h1, h2⟩, h3⟩
         exact ⟨⟨y, h2⟩, ⟨h1, fun h => h3 (congrArg Subtype.val h)⟩, rfl⟩
     rw [e]
-    exact isPreconnected_punctured_half w.1 h0.symm hr'
-  · have e : (fun x : EuclideanHalfSpace 2 => x.1) '' ((fun x : EuclideanHalfSpace 2
-    => x.1) ⁻¹' ball w.1 r' \ {w}) =
-        ball w.1 r' \ {w.1} := by
+    exact isPreconnected_punctured_half w.val h0.symm hr'
+  · have e : (fun x : EuclideanHalfSpace 2 => x.val) '' ((fun x : EuclideanHalfSpace 2
+    => x.val) ⁻¹' ball w.val r' \ {w}) =
+        ball w.val r' \ {w.val} := by
       ext y
       constructor
       · rintro ⟨z, ⟨hz, hne⟩, rfl⟩
         exact ⟨hz, fun h => hne (Subtype.ext h)⟩
       · rintro ⟨h1, h3⟩
         have h2 : 0 ≤ y 0 := by
-          have h4 : |y 0 - w.1 0| ≤ dist y w.1 := by
-            have := PiLp.norm_apply_le (y - w.1) 0
+          have h4 : |y 0 - w.val 0| ≤ dist y w.val := by
+            have := PiLp.norm_apply_le (y - w.val) 0
             simpa [dist_eq_norm, Real.norm_eq_abs] using this
-          have h5 : dist y w.1 < r' := h1
+          have h5 : dist y w.val < r' := h1
           have h6 := hr'w h0
           have h7 := abs_lt.mp (h4.trans_lt h5)
           linarith [h7.1]
         exact ⟨⟨y, h2⟩, ⟨h1, fun h => h3 (congrArg Subtype.val h)⟩, rfl⟩
     rw [e]
-    exact isPreconnected_punctured_ball w.1 hr'
+    exact isPreconnected_punctured_ball w.val hr'
 
 /-- A manifold point has small open neighbourhoods that are connected without the point. -/
 theorem IsManifoldPoint.exists_punctured {X : Type u} [TopologicalSpace X] {v : X}
@@ -186,23 +186,23 @@ theorem IsManifoldPoint.exists_punctured {X : Type u} [TopologicalSpace X] {v : 
   obtain ⟨U, V, hU, hV, hvU, ⟨φ⟩⟩ := hv
   let vU : U := ⟨v, hvU⟩
   let O0 : Set V := φ '' (Subtype.val ⁻¹' N)
-  have hO0 : IsOpen O0 := φ.isOpenMap _ (hN.preimage continuous_subtype_val)
+  have hO0 : IsOpen O0 := φ.isOpenMap _ (hN.preimage continuous_subtypeVal)
   obtain ⟨O1, hO1, e1⟩ := isOpen_induced_iff.mp hO0
   have hO : IsOpen (O1 ∩ V) := hO1.inter hV
-  have hw : (φ vU).1 ∈ O1 ∩ V := by
-    refine ⟨?_, (φ vU).2⟩
+  have hw : (φ vU).val ∈ O1 ∩ V := by
+    refine ⟨?_, (φ vU).property⟩
     have : φ vU ∈ O0 := ⟨vU, hvN, rfl⟩
     rw [← e1] at this
     exact this
   obtain ⟨O', hO', hwO', hsub, hconn⟩ := halfSpace_punctured _ hO hw
   have hVO : O' ⊆ V := hsub.trans inter_subset_right
   let G : Set V := Subtype.val ⁻¹' O'
-  have hG : IsOpen G := hO'.preimage continuous_subtype_val
-  let N' : Set X := (fun y : U => y.1) '' (φ ⁻¹' G)
-  have hN' : IsOpen N' := hU.isOpenMap_subtype_val _ (hG.preimage φ.continuous)
+  have hG : IsOpen G := hO'.preimage continuous_subtypeVal
+  let N' : Set X := (fun y : U => y.val) '' (φ ⁻¹' G)
+  have hN' : IsOpen N' := hU.isOpenMap_subtypeVal _ (hG.preimage φ.continuous)
   refine ⟨N', hN', ⟨vU, hwO', rfl⟩, ?_, ?_⟩
   · rintro _ ⟨y, hy, rfl⟩
-    have h1 : (φ y).1 ∈ O1 := (hsub hy).1
+    have h1 : (φ y).val ∈ O1 := (hsub hy).1
     have h2 : φ y ∈ O0 := by
       rw [← e1]
       exact h1
@@ -210,7 +210,8 @@ theorem IsManifoldPoint.exists_punctured {X : Type u} [TopologicalSpace X] {v : 
     rw [φ.injective e] at hy'
     exact hy'
   · have hm : (fun z : EuclideanHalfSpace 2 => z) ⁻¹' O' = O' := rfl
-    have himg : N' \ {v} = (fun z : V => (φ.symm z).1) '' (Subtype.val ⁻¹' (O' \ {(φ vU).1})) := by
+    have himg : N' \ {v} = (fun z : V => (φ.symm z).val) '' (Subtype.val ⁻¹' (O' \ {(φ vU).val})) :=
+        by
       ext x
       constructor
       · rintro ⟨⟨y, hy, rfl⟩, hne⟩
@@ -226,12 +227,12 @@ theorem IsManifoldPoint.exists_punctured {X : Type u} [TopologicalSpace X] {v : 
           simp
     rw [himg]
     have hind : IsInducing (Subtype.val : V → EuclideanHalfSpace 2) := IsInducing.subtypeVal
-    have hpc : IsPreconnected (Subtype.val ⁻¹' (O' \ {(φ vU).1}) : Set V) := by
+    have hpc : IsPreconnected (Subtype.val ⁻¹' (O' \ {(φ vU).val}) : Set V) := by
       refine hind.isPreconnected_image.mp ?_
       rw [image_preimage_eq_inter_range, Subtype.range_coe, inter_eq_left.mpr
         (sdiff_subset.trans hVO)]
       exact hconn
-    exact hpc.image _ (continuous_subtype_val.comp φ.symm.continuous).continuousOn
+    exact hpc.image _ (continuous_subtypeVal.comp φ.symm.continuous).continuousOn
 
 /-- The set of steps of a finite family is compact. -/
 theorem isCompact_stp {W : ℕ → List Letter} (hW : {i | W i ≠ []}.Finite) :

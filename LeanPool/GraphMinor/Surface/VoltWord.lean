@@ -211,9 +211,9 @@ theorem exists_disc_map (H : C(Circle × unitInterval, Y)) {c₀ : Y} (h1 : ∀ 
   = c₀) :
     ∃ P : ℂ → Y, ContinuousOn P (closedBall 0 1) ∧ ∀ x : Circle, P x = H (x, 0) := by
   classical
-  have mem : ∀ p : Circle × unitInterval, ((1 - p.2.1 : ℝ) : ℂ) * (p.1 : ℂ) ∈ closedBall (0 : ℂ) 1
+  have mem : ∀ p : Circle × unitInterval, ((1 - p.2.val : ℝ) : ℂ) * (p.1 : ℂ) ∈ closedBall (0 : ℂ) 1
     := fun p => by
-    have h2 := p.2.2
+    have h2 := p.2.property
     simp only [mem_closedBall, dist_zero_right, norm_mul, Complex.norm_real, Circle.norm_coe,
       mul_one, Real.norm_eq_abs]
     rw [abs_of_nonneg (by linarith [h2.2])]
@@ -236,11 +236,11 @@ theorem exists_disc_map (H : C(Circle × unitInterval, Y)) {c₀ : Y} (h1 : ∀ 
   have hq : IsQuotientMap π := hπ.isClosedMap.isQuotientMap hπ hsurj
   have hfib : ∀ p p', π p = π p' → H p = H p' := by
     rintro ⟨x, t⟩ ⟨x', t'⟩ he
-    have he' : ((1 - t.1 : ℝ) : ℂ) * (x : ℂ) = ((1 - t'.1 : ℝ) : ℂ) * (x' : ℂ)
+    have he' : ((1 - t.val : ℝ) : ℂ) * (x : ℂ) = ((1 - t'.val : ℝ) : ℂ) * (x' : ℂ)
       := congrArg Subtype.val he
     have n1 := congrArg norm he'
-    have h2 := t.2
-    have h3 := t'.2
+    have h2 := t.property
+    have h3 := t'.property
     simp only [norm_mul, Complex.norm_real, Circle.norm_coe, mul_one, Real.norm_eq_abs] at n1
     rw [abs_of_nonneg (by linarith [h2.2]), abs_of_nonneg (by linarith [h3.2])] at n1
     have ht : t = t' := Subtype.ext (by linarith)
@@ -248,8 +248,9 @@ theorem exists_disc_map (H : C(Circle × unitInterval, Y)) {c₀ : Y} (h1 : ∀ 
     by_cases h4 : t = 1
     · subst h4
       rw [h1, h1]
-    · have h5 : (1 - t.1 : ℝ) ≠ 0 := fun h => h4 (Subtype.ext (by change t.1 = (1 : ℝ); linarith))
-      have h6 : ((1 - t.1 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h5
+    · have h5 : (1 - t.val : ℝ) ≠ 0 :=
+          fun h => h4 (Subtype.ext (by change t.val = (1 : ℝ); linarith))
+      have h6 : ((1 - t.val : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h5
       have h7 : (x : ℂ) = x' := mul_left_cancel₀ h6 he'
       rw [Circle.ext h7]
   let P₀ : closedBall (0 : ℂ) 1 → Y := fun w => H (Function.surjInv hsurj w)
@@ -264,7 +265,7 @@ theorem exists_disc_map (H : C(Circle × unitInterval, Y)) {c₀ : Y} (h1 : ∀ 
     have : (closedBall (0 : ℂ) 1).domRestrict (fun z => if h : z ∈ closedBall
       (0 : ℂ) 1 then P₀ ⟨z, h⟩ else c₀) = P₀ := by
       funext w
-      simp only [Set.domRestrict_apply, w.2, dite_true]
+      simp only [Set.domRestrict_apply, w.property, dite_true]
     rw [this]
     exact cP₀
   · have hx : (x : ℂ) ∈ closedBall (0 : ℂ) 1 := by simp

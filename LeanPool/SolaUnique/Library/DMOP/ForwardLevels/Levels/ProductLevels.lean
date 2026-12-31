@@ -373,7 +373,7 @@ theorem DL1_isLevel_of_isProduct {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace
   choose! βp βm hβ using hlev
   have hum : AEMeasurable u (volume.restrict (Ω : Set (Fin n → ℝ))) := hP.1.1
   have hUX : Measurable (fun x : ↥(Problem.dirichlet.carrier Ω) => U (x : Fin n → ℝ)) :=
-    hP.1.2.2.1.comp measurable_subtype_coe
+    hP.1.2.2.1.comp measurable_subtypeVal
   have : LocallyCompactSpace ↥(Problem.dirichlet.carrier Ω) :=
     show LocallyCompactSpace ↥(Ω : Set (Fin n → ℝ)) from Ω.isOpen.locallyCompactSpace
   -- `U` is finite `|μd|`-a.e.
@@ -385,7 +385,7 @@ theorem DL1_isLevel_of_isProduct {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x.2, hx⟩
+        exact ⟨x.property, hx⟩
       · rintro ⟨hy, hne⟩
         exact ⟨⟨y, hy⟩, hne, rfl⟩
     have hq : IsPolar p (Subtype.val '' {x : ↥(Problem.dirichlet.carrier Ω) |
@@ -448,7 +448,7 @@ theorem DL1_isLevel_of_isProduct {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace
     refine DL1_narrow βp μp (happ βp μp fun φ h1 h2 h3 => ?_) ?_
     · obtain ⟨Cφ, hφC, -⟩ := DL1_bounds h1 h2
       have hA := DL1_lim_up_set μd hUX (hfinae.mono fun x hx => hx.2)
-        (h1.continuous.measurable.comp measurable_subtype_coe) (C := Cφ) (fun x => hφC x)
+        (h1.continuous.measurable.comp measurable_subtypeVal) (C := Cφ) (fun x => hφC x)
       have hB := DL1_lim_u_up hum (hfull φ h1 h2 h3)
       have hlim := (hA.add_const (∫ x, φ (x : Fin n → ℝ)
         ∂(μp : Measure ↥(Problem.dirichlet.carrier Ω)))).sub hB
@@ -467,7 +467,7 @@ theorem DL1_isLevel_of_isProduct {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace
     refine DL1_narrow βm μm (happ βm μm fun φ h1 h2 h3 => ?_) ?_
     · obtain ⟨Cφ, hφC, -⟩ := DL1_bounds h1 h2
       have hA := DL1_lim_dn_set μd hUX (hfinae.mono fun x hx => hx.1)
-        (h1.continuous.measurable.comp measurable_subtype_coe) (C := Cφ) (fun x => hφC x)
+        (h1.continuous.measurable.comp measurable_subtypeVal) (C := Cφ) (fun x => hφC x)
       have hB := DL1_lim_u_dn hum (hfull φ h1 h2 h3)
       have hlim := (hA.neg.add_const (∫ x, φ (x : Fin n → ℝ)
         ∂(μm : Measure ↥(Problem.dirichlet.carrier Ω)))).add hB

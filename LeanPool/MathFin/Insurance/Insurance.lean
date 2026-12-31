@@ -105,7 +105,7 @@ theorem lifeAnnuityDue_const {r m : ℝ} (n : ℕ) (hv : Real.exp (-(r + m)) ≠
   rw [← annuityDue_closed_form _ n hv, lifeAnnuityDue]
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [zcb, survivalFromForce, survivalFromIntensity, cumulativeIntensity,
-    intervalIntegral.integral_const, ← Real.exp_add, ← Real.exp_nat_mul, smul_eq_mul]
+    intervalIntegral.integral_const, ← Real.exp_add, ← Real.exp_natCast_mul, smul_eq_mul]
   congr 1
   ring
 

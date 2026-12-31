@@ -79,8 +79,8 @@ predictable element `A` of $`\mathcal V^+`$, the first time $`\tau_s`$ that `A` 
 `s` is a predictable time in Jacod's sense (0.27), since $`[\![0,\tau_s[\![`$ is the predictable
 set $`\lbrace A<s\rbrace`$. No usual condition is needed. -/
 theorem isPredictableTime_hittingAfter_Ici (hAp : Measurable[ℱ.predictable] (uncurry A))
-    (s : ℝ) : IsPredictableTime ℱ (hittingAfter A (Ici s) 0) := by
-  have he : {p : ℝ≥0 × Ω | (p.1 : WithTop ℝ≥0) < hittingAfter A (Ici s) 0 p.2} =
+    (s : ℝ) : IsPredictableTime ℱ (fun ω ↦ Function.hittingAfter (A · ω) (Ici s) 0) := by
+  have he : {p : ℝ≥0 × Ω | (p.1 : WithTop ℝ≥0) < Function.hittingAfter (A · p.2) (Ici s) 0} =
       {p | A p.1 p.2 < s} := by
     ext p
     simp only [mem_ofPred_eq, ← not_le, hA.hittingAfter_Ici_le_coe_iff]

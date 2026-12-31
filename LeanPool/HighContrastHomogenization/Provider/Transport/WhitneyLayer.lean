@@ -256,8 +256,7 @@ theorem volume_image_affine (p : Mat d) (y : Vec d) (S : Set (Vec d)) :
   have h3 := MeasureTheory.Measure.addHaar_image_linearMap
     (μ := (volume : Measure (Vec d))) (Matrix.mulVecLin p) S
   have h4 : LinearMap.det (Matrix.mulVecLin p) = p.det := by
-    rw [← Matrix.toLin'_apply']
-    exact LinearMap.det_toLin' p
+    exact Matrix.det_mulVecLin p
   rw [h1, h2]
   rw [h4] at h3
   exact h3

@@ -150,14 +150,14 @@ theorem image_pow_ball {k : ℕ} (hk : k ≠ 0) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     · refine ⟨exp (log v / k), ?_, ?_⟩
       · -- `‖exp (log v / k)‖ ^ k = ‖v‖ < ρ ^ k`
         have hpow : exp (log v / k) ^ k = v := by
-          rw [← exp_nat_mul]
+          rw [← exp_natCast_mul]
           rw [show (k : ℂ) * (log v / k) = log v by
             field_simp]
           exact exp_log hv0
         have : ‖exp (log v / k)‖ ^ k < ρ ^ k := by
           rw [← norm_pow, hpow]; exact hv
         exact (pow_lt_pow_iff_left₀ (norm_nonneg _) hρ hk).mp this
-      · rw [← exp_nat_mul, show (k : ℂ) * (log v / k) = log v by field_simp]
+      · rw [← exp_natCast_mul, show (k : ℂ) * (log v / k) = log v by field_simp]
         exact exp_log hv0
 
 end RS

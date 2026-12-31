@@ -109,7 +109,7 @@ theorem exists_hasCompactSupport_tendsto (f : 𝓢(V, ℂ)) :
         hg.aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
     have hfin : ∫⁻ x, ‖f x‖ₑ ^ p ≠ ⊤ := by
       have h := lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hP0 ENNReal.ofReal_ne_top
-        (f.memLp (ENNReal.ofReal p) volume).eLpNorm_lt_top
+        (f.eLpNorm_lt_top (ENNReal.ofReal p) volume)
       rw [ENNReal.toReal_ofReal hp0.le] at h
       exact h.ne
     have hlim : Tendsto (fun n => ∫⁻ x, ‖φ n x - f x‖ₑ ^ p) atTop (𝓝 0) := by

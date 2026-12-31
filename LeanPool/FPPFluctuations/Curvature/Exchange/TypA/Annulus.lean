@@ -73,17 +73,18 @@ private theorem typA_annulus_class_bound (F : Measure ℝ≥0) [IsProbabilityMea
   classical
   let : IsProbabilityMeasure (pairLaw F) := by unfold pairLaw; infer_instance
   let V (i : J) : PairSample → ℝ := (A i).indicator (fun _ => 1)
-  have hm (i : J) : Measurable (V i) := measurable_const.indicator (hA i i.2)
+  have hm (i : J) : Measurable (V i) := measurable_const.indicator (hA i i.property)
   have hi : iIndepFun V (pairLaw F) := by
     apply cxFreq_iIndepFun_of_local _ (fun i : J => annulusRegion μ t k o ō (2 ^ (i : ℕ) * k ^ 19))
       ?_ V hm ?_
     · intro i j c hc hd
       by_contra hn
       have hne : (i : ℕ) ≠ j := fun h => hn (Subtype.ext h)
-      have hdj := typA_annulus_disjoint μ t k o ō hk ((hJ i i.2).trans (hJ j j.2).symm) hne
+      have hdj := typA_annulus_disjoint μ t k o ō hk ((hJ i i.property).trans
+          (hJ j j.property).symm) hne
       exact Set.disjoint_left.mp hdj hc hd
     · intro i x y hxy
-      have he := hLocal i i.2 x y (fun c hc => hxy (not_not.mp hc))
+      have he := hLocal i i.property x y (fun c hc => hxy (not_not.mp hc))
       by_cases h : x ∈ A i
       · simp only [V, indicator_of_mem h, indicator_of_mem (he.mp h)]
       · simp only [V, indicator_of_notMem h, indicator_of_notMem (he.not.mp h)]
@@ -96,7 +97,8 @@ private theorem typA_annulus_class_bound (F : Measure ℝ≥0) [IsProbabilityMea
       · simp [V, hz]
     rw [hsplit]
     exact
-      Integrable.piecewise (hA i i.2).nullMeasurableSet (integrable_const _) (integrable_const _)
+      Integrable.piecewise (hA i i.property).nullMeasurableSet (integrable_const _)
+          (integrable_const _)
   have hmgf (i : J) : mgf (V i) (pairLaw F) a ≤ 2 := by
     have hsplit : (fun z => Real.exp (a * V i z)) =
         (A i).indicator (fun _ => Real.exp a) + (A i)ᶜ.indicator (fun _ => 1) := by
@@ -106,13 +108,13 @@ private theorem typA_annulus_class_bound (F : Measure ℝ≥0) [IsProbabilityMea
     rw [hsplit]
     change (∫ z, (A i).indicator (fun _ => Real.exp a) z + (A i)ᶜ.indicator (fun _ => 1) z ∂pairLaw
       F) ≤ 2
-    rw [integral_add ((integrable_const _).indicator (hA i i.2))
-      ((integrable_const _).indicator (hA i i.2).compl),
-      integral_indicator (hA i i.2), integral_indicator (hA i i.2).compl,
+    rw [integral_add ((integrable_const _).indicator (hA i i.property))
+      ((integrable_const _).indicator (hA i i.property).compl),
+      integral_indicator (hA i i.property), integral_indicator (hA i i.property).compl,
       setIntegral_const, setIntegral_const, smul_eq_mul, smul_eq_mul, mul_one]
     have h₁ : (pairLaw F).real (A i) ≤ Real.exp (-a) :=
       (ENNReal.toReal_le_toReal (measure_ne_top (pairLaw F) (A i)) ENNReal.ofReal_ne_top).2
-        (hu i i.2) |>.trans_eq (ENNReal.toReal_ofReal (Real.exp_pos _).le)
+        (hu i i.property) |>.trans_eq (ENNReal.toReal_ofReal (Real.exp_pos _).le)
     have h₂ : (pairLaw F).real (A i)ᶜ ≤ 1 := measureReal_le_one
     calc
       _ ≤ Real.exp (-a) * Real.exp a + 1 := by
@@ -222,7 +224,7 @@ theorem typA_annulus_failures_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hJ) (Real.exp_pos _).le
       _ = Real.exp (-(20 * P / c) * R.card) := by
         rw [show (2 : ℝ) ^ R.card = Real.exp (R.card * Real.log 2) by
-          rw [Real.exp_nat_mul, Real.exp_log (by norm_num)], ← Real.exp_add]
+          rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)], ← Real.exp_add]
         congr 1
         dsimp [u, a]
         field_simp

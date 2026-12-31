@@ -35,9 +35,9 @@ private theorem corActivate_middle_stays {μ : PtNorm 1} {k N : ℤ} (hk : |k| �
     (hξ : corFineLower μ k N x r s h (corInternalEdges B) ξ)
     {a b : Vertex 1} (ha : a ∈ B) (_hb : b ∈ B)
     (hsep : ∀ v ∈ B, ∀ w : Vertex 1, corRadius k (w - x) = r →
-      μ.1 (point (b - a)) < μ.1 (point (w - v)) - h)
+      μ.val (point (b - a)) < μ.val (point (w - v)) - h)
     {β : (latticeGraph 1).Walk a b} (hβ : corWalkIn (corStripEdges k 0 N) β)
-    (hcost : (walkCost ξ β : ℝ) ≤ μ.1 (point (b - a))) :
+    (hcost : (walkCost ξ β : ℝ) ≤ μ.val (point (b - a))) :
     corWalkIn (corFillEdges k N x r) β := by
   suffices hs : ∀ w ∈ β.support, w ∈ corBox k x r by
     exact fun d hd => ⟨hβ d hd, corTube_walkIn_of_support_subset β hs d hd⟩
@@ -84,7 +84,7 @@ theorem corActivate_middle_of_route {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
     (hω : corFineUpper μ k N x r u ω)
     (hξ : corFineLower μ k N x r s h (corInternalEdges B) ξ)
     (hsep : ∀ a ∈ B, ∀ b ∈ B, ∀ v ∈ B, ∀ w : Vertex 1, corRadius k (w - x) = r →
-      μ.1 (point (b - a)) < μ.1 (point (w - v)) - h)
+      μ.val (point (b - a)) < μ.val (point (w - v)) - h)
     {source middle target : Vertex 1} (hsource : corInStrip k 0 N source)
     (α : (latticeGraph 1).Walk source middle) (δ : (latticeGraph 1).Walk middle target)
     (hα : corWalkIn (corStripEdges k 0 N) α) (hδ : corWalkIn (corStripEdges k 0 N) δ)
@@ -93,9 +93,9 @@ theorem corActivate_middle_of_route {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
       optimum ≤ offer + (walkCost ω p : ℝ) + terminal)
     (hroute : offer + (walkCost ξ (α.append δ) : ℝ) + terminal ≤
       optimum - saving + allowance) :
-    ∃ a : B, ∃ b : B, ∃ β : (latticeGraph 1).Walk a.1 b.1,
+    ∃ a : B, ∃ b : B, ∃ β : (latticeGraph 1).Walk a.val b.val,
       β.IsPath ∧ corWalkIn (corFillEdges k N x r) β ∧ β.edges ⊆ α.edges ∧
-        (walkCost ξ β : ℝ) ≤ μ.1 (point (b.1 - a.1)) - (saving - margin) := by
+        (walkCost ξ β : ℝ) ≤ μ.val (point (b.val - a.val)) - (saving - margin) := by
   have hrep {v w} (hv : corInStrip k 0 N v) {p : (latticeGraph 1).Walk v w}
       (hp : corWalkIn (corStripEdges k 0 N \ corInternalEdges B) p) :=
     corActivate_replace_avoiding hk hrs hh hu hout hξ hω hv hp
@@ -130,7 +130,7 @@ theorem corActivate_middle_of_route {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1)
     ((hpre'.append (hjoin.mono inter_subset_left)).append hpost')
   rw [← he] at hroute
   simp only [walkCost_append, NNReal.coe_add] at hopt' hpostc hroute
-  have hcheap : (walkCost ξ β : ℝ) ≤ μ.1 (point (b - a)) - (saving - margin) := by
+  have hcheap : (walkCost ξ β : ℝ) ≤ μ.val (point (b - a)) - (saving - margin) := by
     linarith only [hroute, hopt', hpostc, hprec, hjoinc, hmargin]
   have hstay := corActivate_middle_stays hk hrs hh hB hξ ha hb (hsep a ha b hb) hβ
     (hcheap.trans (sub_le_self _ (sub_nonneg.mpr hsaving.le)))

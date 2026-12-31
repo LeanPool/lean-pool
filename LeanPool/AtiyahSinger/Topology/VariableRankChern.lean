@@ -50,7 +50,7 @@ variable {X : Type u} [TopologicalSpace X]
 theorem existsUnique_globalChernClass (k : ℕ) :
     ∃! c : singularCohomology ℤ X (2 * k), ∀ r : ℕ,
       singularCohomologyPullback ℤ
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) r, X))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) r, X))
           (2 * k) c =
         rankStratumChernClass (CohomologyModel E) (cohomologyModelMetric E h) r k := by
   /- Stage 1: every singular simplex lies in one rank stratum: its connected
@@ -79,7 +79,7 @@ def globalChernClass (k : ℕ) : singularCohomology ℤ X (2 * k) :=
 theorem existsUnique_globalChernCharacterComponent (k : ℕ) :
     ∃! c : singularCohomology ℚ X (2 * k), ∀ r : ℕ,
       singularCohomologyPullback ℚ
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum (CohomologyModel E) r, X))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum (CohomologyModel E) r, X))
           (2 * k) c =
         rankStratumChernCharacterComponent (CohomologyModel E)
           (cohomologyModelMetric E h) r k := by
@@ -111,10 +111,10 @@ variable (F : X → Type u) [∀ x, AddCommGroup (F x)] [∀ x, Module ℂ (F x)
 Both comparisons use the same original bundle and metric. -/
 theorem globalChern_rank_restriction (r k : ℕ) :
     singularCohomologyPullback ℤ
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum F r, X)) (2 * k)
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum F r, X)) (2 * k)
         (globalChernClass F hF k) = rankStratumChernClass F hF r k ∧
       singularCohomologyPullback ℚ
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum F r, X)) (2 * k)
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum F r, X)) (2 * k)
         (globalChernCharacterComponent F hF k) =
           rankStratumChernCharacterComponent F hF r k := by
   /- Restrict cohomologyModelIso to the corresponding original rank locus.
@@ -176,14 +176,14 @@ theorem globalChern_rank_restriction (r k : ℕ) :
         let G := Restrict (CohomologyModel F) s
         letI := isFiniteRank_restrict (E := CohomologyModel F) (s : Set X)
         let hG := (cohomologyModelMetric F hF).pullback
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(s, X))
         letI : ∀ x, NormedAddCommGroup (G x) := hG.fiberNormedAddCommGroup
         letI : ∀ x, InnerProductSpace ℂ (G x) := hG.fiberInnerProductSpace
         letI := nativeModelTopology G (EuclideanSpace ℂ (Fin r))
         letI := hG.nativeFiberBundle r hr
         letI := hG.nativeVectorBundle r hr
         singularCohomologyPullback ℤ
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X)) (2 * k)
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(s, X)) (2 * k)
           (globalChernClass F hF k) =
             chernClass r G (hG.nativeModelMetric r) k := by
       subst s
@@ -197,7 +197,7 @@ theorem globalChern_rank_restriction (r k : ℕ) :
     let := isFiniteRank_restrict (E := F) (rankStratum F r : Set X)
     exact hcompare G H
       ((cohomologyModelMetric F hF).pullback
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum F r, X)))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum F r, X)))
       (rankHermitianMetric F hF r) r
       (fun x ↦ (cohomologyModelLinearEquiv F x.val).finrank_eq.trans x.property)
       (fun x ↦ x.property) ((cohomologyModelIso F).restrict (rankStratum F r))
@@ -252,14 +252,14 @@ theorem globalChern_rank_restriction (r k : ℕ) :
         let G := Restrict (CohomologyModel F) s
         letI := isFiniteRank_restrict (E := CohomologyModel F) (s : Set X)
         let hG := (cohomologyModelMetric F hF).pullback
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(s, X))
         letI : ∀ x, NormedAddCommGroup (G x) := hG.fiberNormedAddCommGroup
         letI : ∀ x, InnerProductSpace ℂ (G x) := hG.fiberInnerProductSpace
         letI := nativeModelTopology G (EuclideanSpace ℂ (Fin r))
         letI := hG.nativeFiberBundle r hr
         letI := hG.nativeVectorBundle r hr
         singularCohomologyPullback ℚ
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(s, X)) (2 * k)
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(s, X)) (2 * k)
           (globalChernCharacterComponent F hF k) =
             chernCharacterComponent r G (hG.nativeModelMetric r) k := by
       subst s
@@ -273,7 +273,7 @@ theorem globalChern_rank_restriction (r k : ℕ) :
     let := isFiniteRank_restrict (E := F) (rankStratum F r : Set X)
     exact hcompare G H
       ((cohomologyModelMetric F hF).pullback
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(rankStratum F r, X)))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(rankStratum F r, X)))
       (rankHermitianMetric F hF r) r
       (fun x ↦ (cohomologyModelLinearEquiv F x.val).finrank_eq.trans x.property)
       (fun x ↦ x.property) ((cohomologyModelIso F).restrict (rankStratum F r))

@@ -789,26 +789,26 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, NormedSp
 /-- Evaluate the stage context with the selected independently stored parameters. -/
 def WeakStageProductionContext.atStoredParameter
     {level : ℕ} (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (P : Vec (4 * c.chain.1.children.length))
-    (hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.1 bw) :
+    (P : Vec (4 * c.chain.val.children.length))
+    (hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.val bw) :
     StageCtx D bw j₀ level c.slot :=
-  ⟨actualIndependentCoarseParameterChain D c.chain.1 P,
-    (actualIndependentCoarseParameterChain_admissible_iff D c.chain.1 bw j₀ level c.slot.1
-      c.chain.2 P).mpr hP⟩
+  ⟨actualIndependentCoarseParameterChain D c.chain.val P,
+    (actualIndependentCoarseParameterChain_admissible_iff D c.chain.val bw j₀ level c.slot.val
+      c.chain.property P).mpr hP⟩
 
 open scoped Classical in
 /-- Evaluate the path edge arrays at an admissible coarse parameter. -/
 def actualIndependentCoarsePathEdges (π : StagePath G h)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap)
-    (P : Vec (4 * c.chain.1.children.length)) : ConstituentEdges Dm (fun _ : Fin (h + 1) => ℝ) :=
-  if hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.1 bw then
+    (P : Vec (4 * c.chain.val.children.length)) : ConstituentEdges Dm (fun _ : Fin (h + 1) => ℝ) :=
+  if hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.val bw then
     pathEdges G π c.slot (c.atStoredParameter P hP)
   else fun _ _ _ => []
 
 theorem actualIndependentCoarsePathEdges_native (π : StagePath G h)
     (c : WeakStageProductionContext D bw j₀ G.level minBase cap)
-    (P : Vec (4 * c.chain.1.children.length))
-    (hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.1 bw) :
+    (P : Vec (4 * c.chain.val.children.length))
+    (hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.val bw) :
     actualIndependentCoarsePathEdges π c P = pathEdges G π c.slot (c.atStoredParameter P hP) := by
   simp only [actualIndependentCoarsePathEdges, dite_eq_left hP]
 
@@ -817,27 +817,27 @@ theorem actualIndependentCoarsePath_isLiftSequenceOn_effective_order
     (K : ℕ) (hKD : K ≤ Dm) (hK : G.maxOrderBound K)
     (sX sZ N R : ℕ) (hNK : N ≤ K)
     (Cc : ℤ → RealChain → ℕ → ℕ → LiftCoeff (Fin (h + 1)) (fun _ => ℝ))
-    (hc : ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.1 A,
-      IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.1 A (D.eps (G.level - 1)))
-        (familyLiftData D G.level c.slot.1 A (D.eps (G.level - 1))
+    (hc : ∀ A : RealChain, ∀ hA : IsAdmissibleChain D bw j₀ G.level c.slot.val A,
+      IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.val A (D.eps (G.level - 1)))
+        (familyLiftData D G.level c.slot.val A (D.eps (G.level - 1))
           (pathEdges G π c.slot ⟨A, hA⟩)) sX sZ
-        (D.slotStart G.level c.slot.1 / D.cellScaleSq G.level)
-        ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-        N R (Cc c.slot.1 A))
-    (P : Vec (4 * c.chain.1.children.length))
-    (hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.1 bw) :
-    IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.1
-        (actualIndependentCoarseParameterChain D c.chain.1 P) (D.eps (G.level - 1)))
-      (familyLiftData D G.level c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1 P)
+        (D.slotStart G.level c.slot.val / D.cellScaleSq G.level)
+        ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+        N R (Cc c.slot.val A))
+    (P : Vec (4 * c.chain.val.children.length))
+    (hP : P ∈ actualIndependentCoarseStoredCarrier D c.chain.val bw) :
+    IsLiftSequenceOn (ladderOmega D bw j₀ G.level c.slot.val
+        (actualIndependentCoarseParameterChain D c.chain.val P) (D.eps (G.level - 1)))
+      (familyLiftData D G.level c.slot.val (actualIndependentCoarseParameterChain D c.chain.val P)
         (D.eps (G.level - 1)) (restrictConstituentEdges K hKD (actualIndependentCoarsePathEdges π c
           P)))
-      sX sZ (D.slotStart G.level c.slot.1 / D.cellScaleSq G.level)
-      ((((c.slot.1 : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
-      N R (Cc c.slot.1 (actualIndependentCoarseParameterChain D c.chain.1 P)) := by
+      sX sZ (D.slotStart G.level c.slot.val / D.cellScaleSq G.level)
+      ((((c.slot.val : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
+      N R (Cc c.slot.val (actualIndependentCoarseParameterChain D c.chain.val P)) := by
   rw [actualIndependentCoarsePathEdges_native π c P hP]
   exact weakPath_isLiftSequenceOn_effective_order G K hKD hK π c.slot
     (c.atStoredParameter P hP) (D.eps (G.level - 1)) _ sX sZ N R hNK _ _ _
-    (hc _ (c.atStoredParameter P hP).2)
+    (hc _ (c.atStoredParameter P hP).property)
 
 end AVRegularity.EntryWeakProofs
 end
@@ -906,25 +906,27 @@ theorem IndependentWeakStageFluxProduction.pathIncomingField_anchored_native_cop
     (Q : ∀ v u d, ∀ γ ∈ pathEdges G π c.slot anchor v u d, ∀ word,
       IndependentParameterSourceReserve H
         (independentPathTemplateField (S.pathIncomingField π c) v u d γ word))
-    (Y : Vec (2 + 4 * c.chain.1.children.length))
-    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (G.level - 1))
-      j₀ G.level c.slot.1) (t : ℝ) :
+    (Y : Vec (2 + 4 * c.chain.val.children.length))
+    (hY : Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (G.level - 1))
+      j₀ G.level c.slot.val) (t : ℝ) :
     SlowOpenEdgeEq
-      (independentIntrinsicSliceCarrier (4 * c.chain.1.children.length)
-        (actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (G.level - 1))
-          j₀ G.level c.slot.1) Y) t
-      (familyLiftData D G.level c.slot.1 (c.atParameter Y hY).1 (D.eps (G.level - 1))
+      (independentIntrinsicSliceCarrier (4 * c.chain.val.children.length)
+        (actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (G.level - 1))
+          j₀ G.level c.slot.val) Y) t
+      (familyLiftData D G.level c.slot.val (c.atParameter Y hY).val (D.eps (G.level - 1))
         (pathEdges G π c.slot (c.atParameter Y hY))).edge
       (independentConstituentEdgeSlice (pathEdges G π c.slot anchor)
         (independentPathTemplateField (S.pathIncomingField π c)) Q
-        (independentIntrinsicSlowEmbedding (4 * c.chain.1.children.length))
-        (independentIntrinsicSliceOffset (4 * c.chain.1.children.length) Y)) := by
+        (independentIntrinsicSlowEmbedding (4 * c.chain.val.children.length))
+        (independentIntrinsicSliceOffset (4 * c.chain.val.children.length) Y)) := by
   change SlowOpenEdgeEq _ t (liftEdges (D.cellScaleSq G.level)
     (D.eps (G.level - 1) / D.eps (G.level - 1)) (pathEdges G π c.slot (c.atParameter Y hY))) _
   rw [div_self (show D.eps (G.level - 1) ≠ 0 from (Construction.Stream.ocEpsilon_pos hΛ).ne')]
   apply independentPathTemplate_fixed_context_clock_copy G π c.slot anchor (c.atParameter Y hY)
-    (S.pathIncomingField π c) Q (independentIntrinsicSlowEmbedding (4 * c.chain.1.children.length))
-    (independentIntrinsicSliceOffset (4 * c.chain.1.children.length) Y) _ (D.cellScaleSq G.level) t
+    (S.pathIncomingField π c) Q
+    (independentIntrinsicSlowEmbedding (4 * c.chain.val.children.length))
+    (independentIntrinsicSliceOffset (4 * c.chain.val.children.length) Y)
+    _ (D.cellScaleSq G.level) t
   intro j d hd word X hX z
   exact S.incomingField_slice_native_copy hΛ hζ hband c _ _ (π.step j).2.2 d.val word
     (Finset.mem_Icc.mp d.property).1 hd Y hY X hX t z
@@ -943,24 +945,24 @@ theorem IndependentWeakStageFluxProduction.pathIncomingField_anchored_effective_
           (independentPathTemplateField (S.pathIncomingField π c)) v u d γ word),
       (∀ v u d γ hγ word n, n ≤ T → (R v u d γ hγ word).budget n ≤
         weightedPathMatrix h (stagePathStoredWeight G π) v u * B) ∧
-      ∀ Y ∈ actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (G.level - 1))
-        j₀ G.level c.slot.1, ∀ t,
+      ∀ Y ∈ actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (G.level - 1))
+        j₀ G.level c.slot.val, ∀ t,
       SlowOpenEdgeEq
-        (independentIntrinsicSliceCarrier (4 * c.chain.1.children.length)
-          (actualIndependentCoarseProductionCarrier D c.chain.1 bw (D.eps (G.level - 1))
-            j₀ G.level c.slot.1) Y) t
-        (familyLiftData D G.level c.slot.1
-          (actualIndependentCoarseParameterChain D c.chain.1
-            (independentStoredParameterProjection (4 * c.chain.1.children.length) Y))
+        (independentIntrinsicSliceCarrier (4 * c.chain.val.children.length)
+          (actualIndependentCoarseProductionCarrier D c.chain.val bw (D.eps (G.level - 1))
+            j₀ G.level c.slot.val) Y) t
+        (familyLiftData D G.level c.slot.val
+          (actualIndependentCoarseParameterChain D c.chain.val
+            (independentStoredParameterProjection (4 * c.chain.val.children.length) Y))
           (D.eps (G.level - 1)) (restrictConstituentEdges K hKD
             (actualIndependentCoarsePathEdges π c
-              (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)))).edge
+              (independentStoredParameterProjection (4 * c.chain.val.children.length) Y)))).edge
         (independentConstituentEdgeSlice (restrictConstituentEdges K hKD (pathEdges G π c.slot
           anchor))
           (restrictedIndependentEdgeField K hKD (independentPathTemplateField (S.pathIncomingField
             π c))) R
-          (independentIntrinsicSlowEmbedding (4 * c.chain.1.children.length))
-          (independentIntrinsicSliceOffset (4 * c.chain.1.children.length) Y)) := by
+          (independentIntrinsicSlowEmbedding (4 * c.chain.val.children.length))
+          (independentIntrinsicSliceOffset (4 * c.chain.val.children.length) Y)) := by
   obtain ⟨Q, hQ⟩ := S.pathIncomingField_anchored_production π hq hΛ hζ hband hm hB c anchor
   let R : ∀ v u d, ∀ γ ∈ restrictConstituentEdges K hKD (pathEdges G π c.slot anchor) v u d, ∀ word,
       IndependentParameterSourceReserve T
@@ -996,24 +998,24 @@ variable {D : OCData} {bw : ℝ} {j₀ level minBase cap : ℕ}
 /-- Append a child at the sampled native position after reconstructing the parent. -/
 def weakStageAppendedNativeChain
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (slot : ℤ) (t : ℝ) (z : Vec 2) : RealChain :=
-  ((actualIndependentCoarseParameterChain D c.chain.1
-    (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)).recenter D
-      (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.1.children.length)
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (slot : ℤ) (t : ℝ) (z : Vec 2) : RealChain :=
+  ((actualIndependentCoarseParameterChain D c.chain.val
+    (independentStoredParameterProjection (4 * c.chain.val.children.length) Y)).recenter D
+      (D.eps (level - 1) • independentIntrinsicSlowProjection (4 * c.chain.val.children.length)
         Y)).appendChild D slot t z
 
 theorem weakStageAppendedNativeChain_base
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (slot : ℤ) (t : ℝ) (z : Vec 2) :
-    (weakStageAppendedNativeChain c Y slot t z).baseLevel = c.chain.1.baseLevel := by
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (slot : ℤ) (t : ℝ) (z : Vec 2) :
+    (weakStageAppendedNativeChain c Y slot t z).baseLevel = c.chain.val.baseLevel := by
   unfold weakStageAppendedNativeChain
   change (RealChain.recenter D _ _).baseLevel = _
   exact (weak_recenter_metadata D _ _).1
 
 theorem weakStageAppendedNativeChain_depth
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (slot : ℤ) (t : ℝ) (z : Vec 2) :
-    (weakStageAppendedNativeChain c Y slot t z).children.length = c.chain.1.children.length + 1 :=
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (slot : ℤ) (t : ℝ) (z : Vec 2) :
+    (weakStageAppendedNativeChain c Y slot t z).children.length = c.chain.val.children.length + 1 :=
       by
   unfold weakStageAppendedNativeChain RealChain.appendChild
   rw [List.length_append, List.length_singleton, (weak_recenter_metadata D _ _).2.2]
@@ -1022,12 +1024,13 @@ theorem weakStageAppendedNativeChain_depth
 /-- Extend the context by the next native child and use the given parameter coordinates. -/
 def WeakStageProductionContext.appendNative
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (slot : OddSlot) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (slot : OddSlot) (t : ℝ) (z : Vec 2)
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z)) :
     WeakStageProductionContext D bw j₀ (level + 1) minBase (cap + 1) where
   slot := slot
-  chain := ⟨weakStageAppendedNativeChain c Y slot.1 t z, hA⟩
+  chain := ⟨weakStageAppendedNativeChain c Y slot.val t z, hA⟩
   base_bound := by rw [weakStageAppendedNativeChain_base]; exact c.base_bound
   depth_bound := by
     rw [weakStageAppendedNativeChain_depth]
@@ -1070,24 +1073,26 @@ variable {D : OCData} {bw : ℝ} {j₀ level minBase cap : ℕ}
 theorem weakStageSampled_reference_geometry
     (hΛ : 1 ≤ D.Λ) (hbw : 0 < bw)
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.val)
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (t : ℝ) (z : Vec 2)
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z)) :
     let cf := c.zeroChild hΛ hbw slot hs
     let cn := c.appendNative Y slot t z hA
-    (actualIndependentCoarseParameterChain D cf.chain.1
-      (weakZeroChildParameterPacking c.chain.1 slot.1
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+    (actualIndependentCoarseParameterChain D cf.chain.val
+      (weakZeroChildParameterPacking c.chain.val slot.val
+        (independentFreshCoarseAppendPacking c.chain.val.children.length D level c.slot.val slot.val
           (D.eps level / D.eps (level - 1)) t (z, Y)))).geom D =
-      (actualIndependentCoarseParameterChain D cn.chain.1
-        (independentFreshCoarseChainPacking D cn.chain.1)).geom D := by
+      (actualIndependentCoarseParameterChain D cn.chain.val
+        (independentFreshCoarseChainPacking D cn.chain.val)).geom D := by
   dsimp only [WeakStageProductionContext.zeroChild, WeakStageProductionContext.appendNative]
   rw [actualIndependentCoarseParameterChain_native D hΛ _ hA.2.2.1]
-  rw [actualZeroChildParameterChain_eq_reference D c.chain.1 c.chain.2.2.2.1]
-  have hctx : c.chain.1.ctxLevel = level := c.chain.2.1
-  have hslot : c.chain.1.slot = c.slot.1 := c.chain.2.2.2.2.1
-  have hg := weakZeroChildReferenceFamily_append_geometry D c.chain.1 c.chain.2.2.2.1 slot.1
+  rw [actualZeroChildParameterChain_eq_reference D c.chain.val c.chain.property.2.2.1]
+  have hctx : c.chain.val.ctxLevel = level := c.chain.property.1
+  have hslot : c.chain.val.slot = c.slot.val := c.chain.property.2.2.2.1
+  have hg := weakZeroChildReferenceFamily_append_geometry D c.chain.val
+    c.chain.property.2.2.1 slot.val
     (D.eps (level - 1)) (Construction.Stream.ocEpsilon_pos hΛ).ne'
     (by rw [hctx]) t z Y
   simpa only [hctx, hslot, weakStageAppendedNativeChain] using hg
@@ -1095,25 +1100,27 @@ theorem weakStageSampled_reference_geometry
 theorem weakStageSampled_reference_center_bound
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
     (slot : ℤ) (ell : ℝ) (hell : |ell| ≤ 1)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (t : ℝ) (z : Vec 2)
     (hc : ∀ j, ‖independentFreshChildProjection j false
-      (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)‖ ≤ 3 / 16)
-    (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y‖ ≤ 1 / 8)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot) t z‖ ≤ 1 / 16) :
+      (independentStoredParameterProjection (4 * c.chain.val.children.length) Y)‖ ≤ 3 / 16)
+    (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.val.children.length) Y‖ ≤ 1 / 8)
+    (hδ : ‖D.relDisp level c.slot.val (D.slotAnchor (level + 1) slot) t z‖ ≤ 1 / 16) :
     ∀ j, ‖independentFreshChildProjection j false
-      (weakZeroChildParameterPacking c.chain.1 slot
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot ell t
+      (weakZeroChildParameterPacking c.chain.val slot
+        (independentFreshCoarseAppendPacking c.chain.val.children.length D level
+          c.slot.val slot ell t
           (z, Y)))‖ ≤
       3 / 16 := by
   apply independentFreshChildProjection_cast_bound
-    (show c.chain.1.children.length + 1 = (weakZeroChildAnchor c.chain.1 slot).children.length by
+    (show c.chain.val.children.length + 1 =
+      (weakZeroChildAnchor c.chain.val slot).children.length by
       simp only [weakZeroChildAnchor, List.length_append, List.length_singleton]) _ (3 / 16)
   intro j
-  have hb := independentFreshCoarseAppendPacking_carrier_bound c.chain.1.children.length
-    D level c.slot.1 slot ell hell t z Y hc hY hδ
-  have hj := independentFreshCarrierCoordinates_center_bound (c.chain.1.children.length + 1)
-    (independentIntrinsicParameterPacking (4 * (c.chain.1.children.length + 1)) 0
-      (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot ell t
+  have hb := independentFreshCoarseAppendPacking_carrier_bound c.chain.val.children.length
+    D level c.slot.val slot ell hell t z Y hc hY hδ
+  have hj := independentFreshCarrierCoordinates_center_bound (c.chain.val.children.length + 1)
+    (independentIntrinsicParameterPacking (4 * (c.chain.val.children.length + 1)) 0
+      (independentFreshCoarseAppendPacking c.chain.val.children.length D level c.slot.val slot ell t
         (z, Y))) j
   rw [independentIntrinsicParameterPacking_stored] at hj
   exact hj.trans hb
@@ -1132,45 +1139,46 @@ variable {D : OCData} {bw : ℝ} {j₀ level minBase cap : ℕ}
 theorem weakStageSampled_reference_field
     (hq : 1 < D.q) (hΛ : 128 ≤ D.Λ) (hbw : 0 < bw) (hbw₁ : bw ≤ 1 / 10000)
     (F : ∀ c : WeakStageProductionContext D bw j₀ (level + 1) minBase (cap + 1),
-      ℝ → Vec 2 → Vec (2 + 4 * c.chain.1.children.length) → Vec 2)
-    (hF : ∀ c c', c.slot = c'.slot → c.chain.1.children.length = c'.chain.1.children.length →
-      ∀ (P : Vec (4 * c.chain.1.children.length)) (Q : Vec (4 * c'.chain.1.children.length)),
+      ℝ → Vec 2 → Vec (2 + 4 * c.chain.val.children.length) → Vec 2)
+    (hF : ∀ c c', c.slot = c'.slot → c.chain.val.children.length = c'.chain.val.children.length →
+      ∀ (P : Vec (4 * c.chain.val.children.length)) (Q : Vec (4 * c'.chain.val.children.length)),
       (∀ j, ‖independentFreshChildProjection j false P‖ ≤ 3 / 16) →
       (∀ j, ‖independentFreshChildProjection j false Q‖ ≤ 3 / 16) →
-      (actualIndependentCoarseParameterChain D c.chain.1 P).geom D =
-        (actualIndependentCoarseParameterChain D c'.chain.1 Q).geom D → ∀ t z,
-      F c t z (independentIntrinsicParameterPacking (4 * c.chain.1.children.length) 0 P) =
-        F c' t z (independentIntrinsicParameterPacking (4 * c'.chain.1.children.length) 0 Q))
+      (actualIndependentCoarseParameterChain D c.chain.val P).geom D =
+        (actualIndependentCoarseParameterChain D c'.chain.val Q).geom D → ∀ t z,
+      F c t z (independentIntrinsicParameterPacking (4 * c.chain.val.children.length) 0 P) =
+        F c' t z (independentIntrinsicParameterPacking (4 * c'.chain.val.children.length) 0 Q))
     (c : WeakStageProductionContext D bw j₀ level minBase cap)
-    (slot : OddSlot) (hs : IsScheduledIn D level slot.1 c.slot.1)
-    (Y : Vec (2 + 4 * c.chain.1.children.length)) (t : ℝ) (z : Vec 2)
-    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.1 (weakStageAppendedNativeChain c Y slot.1 t
+    (slot : OddSlot) (hs : IsScheduledIn D level slot.val c.slot.val)
+    (Y : Vec (2 + 4 * c.chain.val.children.length)) (t : ℝ) (z : Vec 2)
+    (hA : IsAdmissibleChain D bw j₀ (level + 1) slot.val (weakStageAppendedNativeChain c Y
+      slot.val t
       z))
     (hell : |D.eps level / D.eps (level - 1)| ≤ 1)
     (hc : ∀ j, ‖independentFreshChildProjection j false
-      (independentStoredParameterProjection (4 * c.chain.1.children.length) Y)‖ ≤ 3 / 16)
-    (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.1.children.length) Y‖ ≤ 1 / 8)
-    (hδ : ‖D.relDisp level c.slot.1 (D.slotAnchor (level + 1) slot.1) t z‖ ≤ 1 / 16)
+      (independentStoredParameterProjection (4 * c.chain.val.children.length) Y)‖ ≤ 3 / 16)
+    (hY : ‖independentIntrinsicSlowProjection (4 * c.chain.val.children.length) Y‖ ≤ 1 / 8)
+    (hδ : ‖D.relDisp level c.slot.val (D.slotAnchor (level + 1) slot.val) t z‖ ≤ 1 / 16)
     (tt : ℝ) (zz : Vec 2) :
     let cf := c.zeroChild (by omega : 1 ≤ D.Λ) hbw slot hs
     let cn := c.appendNative Y slot t z hA
-    F cf tt zz (independentIntrinsicParameterPacking (4 * cf.chain.1.children.length) 0
-      (weakZeroChildParameterPacking c.chain.1 slot.1
-        (independentFreshCoarseAppendPacking c.chain.1.children.length D level c.slot.1 slot.1
+    F cf tt zz (independentIntrinsicParameterPacking (4 * cf.chain.val.children.length) 0
+      (weakZeroChildParameterPacking c.chain.val slot.val
+        (independentFreshCoarseAppendPacking c.chain.val.children.length D level c.slot.val slot.val
           (D.eps level / D.eps (level - 1)) t (z, Y)))) =
-      F cn tt zz (independentIntrinsicParameterPacking (4 * cn.chain.1.children.length) 0
-        (independentFreshCoarseChainPacking D cn.chain.1)) := by
+      F cn tt zz (independentIntrinsicParameterPacking (4 * cn.chain.val.children.length) 0
+        (independentFreshCoarseChainPacking D cn.chain.val)) := by
   dsimp only
   refine hF (c.zeroChild (by omega) hbw slot hs) (c.appendNative Y slot t z hA) rfl ?_ _ _ ?_ ?_ ?_
     tt zz
-  · change (weakZeroChildAnchor c.chain.1 slot.1).children.length =
-      (weakStageAppendedNativeChain c Y slot.1 t z).children.length
+  · change (weakZeroChildAnchor c.chain.val slot.val).children.length =
+      (weakStageAppendedNativeChain c Y slot.val t z).children.length
     rw [weakStageAppendedNativeChain_depth]
     simp only [weakZeroChildAnchor, List.length_append, List.length_singleton]
-  · exact weakStageSampled_reference_center_bound c slot.1 _ hell Y t z hc hY hδ
+  · exact weakStageSampled_reference_center_bound c slot.val _ hell Y t z hc hY hδ
   · intro j
     exact (independentFreshCoarseChainPacking_center_bound D hq hΛ _ bw hbw₁ j₀ (level + 1)
-      slot.1 hA j).trans (by norm_num)
+      slot.val hA j).trans (by norm_num)
   · exact weakStageSampled_reference_geometry (by omega) hbw c slot hs Y t z hA
 
 end AVRegularity.EntryWeakProofs

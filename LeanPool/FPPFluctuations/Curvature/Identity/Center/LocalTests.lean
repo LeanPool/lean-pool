@@ -98,7 +98,7 @@ theorem center_local_joined_tests {μ : PtNorm 1} {t h u e c lmax R B : ℝ} {L 
     -Err ≤ A₂ ∧
     A₁ + A₂ ≤ (1 + e) * profileK μ t (2 * l) (w₁ + w₂) + Err + B * scaleR μ l t ∧
     (|w₁| ≤ (u / 2) * l → |w₂| ≤ (u / 2) * l →
-      (1 - 3 * e) * profileK μ t l w₁ - (2 * Err + 2 * μ.1 (pt2 0 1)) ≤ A₁ ∧
+      (1 - 3 * e) * profileK μ t l w₁ - (2 * Err + 2 * μ.val (pt2 0 1)) ≤ A₁ ∧
       (1 - 3 * e) * profileK μ t l w₂ - Err ≤ A₂) := by
   dsimp only
   intro ho hUpper Err hE

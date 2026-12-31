@@ -259,7 +259,7 @@ theorem ae_boundLambdasByEs_centreChild (d : ℕ) [NeZero d] :
   have hu0 : 0 < u := by linarith only [hs8, hu]
   have hratio := max_ellipticityRatio_le_homogenizationError (d := d) (originCube d (n + 2))
     (Support.fluxCorrectedCoeffFamily M L (n + 3) (originCube d (n + 3))
-      (Cutoff.translateCutoffSample z omega)) hu0 (Annealed.sigmaBar M (n + 3)).2
+      (Cutoff.translateCutoffSample z omega)) hu0 (Annealed.sigmaBar M (n + 3)).property
   have hnonneg : 0 ≤ fluxCorrectedErrorOn M L (n + 3) (originCube d (n + 2)) u
       (Cutoff.translateCutoffSample z omega) :=
     homogenizationErrorOnCube_infinity_two_nonneg (originCube d (n + 2))
@@ -345,7 +345,7 @@ theorem inv_sigmaBar_add_three_le_of_inductionState (M : ABKModel d) {m0 : ℤ}
   have hbase := Annular.sigmaBar_ratio_le_four M hS (m := n + 3) (n := n + 2)
     (by omega) hn
   rw [hidx] at hbase
-  have hB : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hB : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hstep := mul_le_mul_of_nonneg_right hbase (inv_nonneg.2 hB.le)
   rw [mul_assoc, mul_inv_cancel₀ (ne_of_gt hB), mul_one] at hstep
   exact hstep

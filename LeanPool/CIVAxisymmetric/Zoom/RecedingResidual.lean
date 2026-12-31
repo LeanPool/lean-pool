@@ -743,14 +743,10 @@ private theorem integral_rec_residual_eq_remainder
       fderiv ℝ (fun w => fderiv ℝ φ w (basisVec 1, 0)) z (basisVec 1, 0)
       - swirlFluxPlane lam h rc zc u (planeLiftPoint z) * fderiv ℝ φ z (basisVec 1, 0)
       + recedingSourcePlane lam h rc zc u f (planeLiftPoint z) * φ z) := by
-  set K := tsupport φ
-  have hKcompact : IsCompact K := hφc
-  have hfC := hsol.2.2.1
-  set A : ℝ := rc / lam with hA_def
-  set δ : ℝ := lam ^ (2 * h) with hδ_def
+  set K := tsupport φ; have hKcompact : IsCompact K := hφc; have hfC := hsol.2.2.1
+  set A : ℝ := rc / lam with hA_def; set δ : ℝ := lam ^ (2 * h) with hδ_def
   set D : Set ((ℝ × ℝ) × ℝ) := {p | zoomPointRec lam h rc zc p ∈ unitCylinder}
-    with hD_def
-  have hDopen : IsOpen D :=
+    with hD_def; have hDopen : IsOpen D :=
     isOpen_unitCylinder_prod.preimage (continuous_zoomPointRec lam h rc zc)
   have hplSmooth : ContDiff ℝ (⊤ : ℕ∞) planeLiftPoint := planeLiftCLM_eq ▸ planeLiftCLM.contDiff
   set S : Set (Vec 2 × ℝ) := {w | planeLiftPoint w ∈ D ∧ 0 < A + w.1 0} with hS_def
@@ -762,20 +758,16 @@ private theorem integral_rec_residual_eq_remainder
     have := hApos_n z hz; simp only [hA_def]; linarith only [this]⟩
   -- smoothness of the plane-level objects on `D`
   obtain ⟨hΘsmoothPlane, hVsmoothPlane, hWsmoothPlane, hSsmoothPlane⟩ :=
-    zoom_rec_plane_smooth hu lam h rc zc
-  have hSonD : S ⊆ planeLiftPoint ⁻¹' D := fun w hw => hw.1
+    zoom_rec_plane_smooth hu lam h rc zc; have hSonD : S ⊆ planeLiftPoint ⁻¹' D := fun w hw => hw.1
   -- the plane-level smoothness of the swirl flux, on the open set where the denominator
   -- does not vanish
   set D' : Set ((ℝ × ℝ) × ℝ) := D ∩ {p | A + p.1.1 ≠ 0} with hD'_def
   have hp11cd : ContDiff ℝ (⊤ : ℕ∞) (fun p : (ℝ × ℝ) × ℝ => p.1.1) := contDiff_fst.comp contDiff_fst
   have hD'open : IsOpen D' :=
     hDopen.inter (isOpen_ne_fun (continuous_const.add hp11cd.continuous) continuous_const)
-  have hSwirlSmoothPlane : ContDiffOn ℝ (⊤ : ℕ∞) (swirlFluxPlane lam h rc zc u) D' := by
-    have hnum : ContDiffOn ℝ (⊤ : ℕ∞) (zoomSRec lam h rc zc u) D' :=
-      hSsmoothPlane.mono Set.inter_subset_left
-    have hden : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : (ℝ × ℝ) × ℝ => A + p.1.1) D' :=
-      contDiffOn_const.add hp11cd.contDiffOn
-    exact (hnum.pow 2).div hden (fun p hp => hp.2)
+  have hSwirlSmoothPlane : ContDiffOn ℝ (⊤ : ℕ∞) (swirlFluxPlane lam h rc zc u) D' :=
+    (hSsmoothPlane.mono Set.inter_subset_left).pow 2 |>.div
+      (contDiffOn_const.add hp11cd.contDiffOn) (fun p hp => hp.2)
   have hSonD' : S ⊆ planeLiftPoint ⁻¹' D' := fun w hw => ⟨hw.1, by
     change A + (planeLiftPoint w).1.1 ≠ 0
     have heq : (planeLiftPoint w).1.1 = w.1 0 := rfl
@@ -786,8 +778,7 @@ private theorem integral_rec_residual_eq_remainder
   set B : Vec 2 × ℝ → Vec 2 := recDrift lam h rc zc u with hB_def
   set divB : Vec 2 × ℝ → ℝ := recDriftDiv lam h rc zc u with hdivB_def
   set Fz : Vec 2 × ℝ → ℝ := fun w => swirlFluxPlane lam h rc zc u (planeLiftPoint w)
-    with hFz_def
-  set G : Vec 2 × ℝ → ℝ := fun w =>
+    with hFz_def; set G : Vec 2 × ℝ → ℝ := fun w =>
     recedingSourcePlane lam h rc zc u f (planeLiftPoint w) with hG_def
   have hq : ContDiffOn ℝ (⊤ : ℕ∞) q S :=
     hΘsmoothPlane.comp (hplSmooth.contDiffOn) hSonD
@@ -800,9 +791,7 @@ private theorem integral_rec_residual_eq_remainder
   have hB1 : ContDiffOn ℝ (⊤ : ℕ∞) (fun w => B w 1) S := by
     rw [hB1eq]; exact hWsmoothPlane.comp hplSmooth.contDiffOn hSonD
   have hBcd : ∀ i : Fin 2, ContDiffOn ℝ (⊤ : ℕ∞) (fun w => B w i) S := by
-    intro i; fin_cases i
-    · exact hB0
-    · exact hB1
+    intro i; fin_cases i <;> assumption
   have hSdenom_ne : ∀ w ∈ S, A + w.1 0 ≠ 0 := fun w hw => ne_of_gt hw.2
   have hFz : ContDiffOn ℝ (⊤ : ℕ∞) Fz S := by
     have hnumEq : Fz
@@ -812,7 +801,6 @@ private theorem integral_rec_residual_eq_remainder
           = zoomSRec lam h rc zc u (planeLiftPoint w) ^ 2 / (A + w.1 0)
       have : (planeLiftPoint w).1.1 = w.1 0 := rfl
       simp only [swirlFluxPlane, hA_def, this]
-    rw [hnumEq]
     have hnum : ContDiffOn ℝ (⊤ : ℕ∞)
         (fun w => zoomSRec lam h rc zc u (planeLiftPoint w)) S :=
       hSsmoothPlane.comp hplSmooth.contDiffOn hSonD
@@ -848,8 +836,7 @@ private theorem integral_rec_residual_eq_remainder
         + zoomVRec lam h rc zc u (planeLiftPoint w) / (A + w.1 0)
           * zoomTheta lam h rc zc u (planeLiftPoint w) := by
       funext w; simp only [hG_def, recedingSourcePlane]; rfl
-    rw [hGeq]
-    exact ((((continuousOn_const.div hden1 hSdenom_ne).mul h1).sub
+    rw [hGeq]; exact ((((continuousOn_const.div hden1 hSdenom_ne).mul h1).sub
       (h2.div hden2 (fun w hw => pow_ne_zero 2 (hSdenom_ne w hw)))).add
       (continuousOn_const.mul h3)).add ((h4.div hden1 hSdenom_ne).mul h2)
   -- the divergence identity
@@ -875,8 +862,7 @@ private theorem integral_rec_residual_eq_remainder
     have heqdivB : divB w
         = -(zoomVRec lam h rc zc u (planeLiftPoint w) / (rc / lam + w.1 0)) := rfl
     have heq11 : (planeLiftPoint w).1.1 = w.1 0 := rfl
-    rw [heq11] at hdivid
-    rw [Fin.sum_univ_two, hV0, hW1, heqdivB]
+    rw [heq11] at hdivid; rw [Fin.sum_univ_two, hV0, hW1, heqdivB]
     linarith only [hdivid]
   -- the pde identity
   have hpde : ∀ w ∈ S, fderiv ℝ q w (0, 1) + ∑ i, B w i * fderiv ℝ q w (basisVec i, 0)
@@ -908,13 +894,11 @@ private theorem integral_rec_residual_eq_remainder
       rw [hq_def]; exact fderiv_comp_planeLiftPoint_basisVec1 hΘdiffPlane
     have hqq0 : fderiv ℝ (fun w' => fderiv ℝ q w' (basisVec 0, 0)) w (basisVec 0, 0)
         = dr (dr (zoomTheta lam h rc zc u)) (planeLiftPoint w) := by
-      rw [hq_def]
-      exact fderiv_fderiv_comp_planeLiftPoint_basisVec0 hDopen
+      rw [hq_def]; exact fderiv_fderiv_comp_planeLiftPoint_basisVec0 hDopen
         (hΘsmoothPlane.of_le (by norm_num)) hw.1
     have hqq1 : fderiv ℝ (fun w' => fderiv ℝ q w' (basisVec 1, 0)) w (basisVec 1, 0)
         = dz (dz (zoomTheta lam h rc zc u)) (planeLiftPoint w) := by
-      rw [hq_def]
-      exact fderiv_fderiv_comp_planeLiftPoint_basisVec1 hDopen
+      rw [hq_def]; exact fderiv_fderiv_comp_planeLiftPoint_basisVec1 hDopen
         (hΘsmoothPlane.of_le (by norm_num)) hw.1
     have hFztime : fderiv ℝ Fz w (basisVec 1, 0)
         = dz (swirlFluxPlane lam h rc zc u) (planeLiftPoint w) := by
@@ -959,26 +943,21 @@ theorem tendsto_recResidual
         (-(timeDeriv 2 φ z) - gradPair 2 φ z (recDrift (lam n) h (rc n) (zc n) u z)
           - recDriftDiv (lam n) h (rc n) (zc n) u z * φ z - partialLaplacian 2 1 φ z))
       atTop (nhds 0) := by
-  rintro φ ⟨hφs, hφc, hφK⟩
-  have hρ1 : ρ < 1 := hρR.trans_le hR1
-  obtain ⟨Mf, hMf0⟩ := hforce
+  rintro φ ⟨hφs, hφc, hφK⟩; have hρ1 : ρ < 1 := hρR.trans_le hR1; obtain ⟨Mf, hMf0⟩ := hforce
   have hMf0' : ∀ z ∈ unitCylinder, ∀ i : Fin 3, ∀ α : Fin 3 → ℕ, α 0 + α 1 + α 2 ≤ 2 →
       |multiPartial (fun w => f w i) α z| ≤ max Mf 0 :=
     fun z hz i α hα => (hMf0 z hz i α hα).trans (le_max_left _ _)
-  set K : Set (Vec 2 × ℝ) := tsupport φ with hK_def
-  have hKcompact : IsCompact K := hφc
+  set K : Set (Vec 2 × ℝ) := tsupport φ with hK_def; have hKcompact : IsCompact K := hφc
   have hKsub : K ⊆ univ ×ˢ Iic (-1 : ℝ) :=
     fun z hz => ⟨mem_univ _, Set.mem_Iic.mpr (le_of_lt (hφK hz).2)⟩
   have hmem := eventually_mem_unitCylinder_of_isCompact_vec2' hh hρ0 hρ1 hcz lam hlam_lim
-    hKcompact hKsub
-  have hApos := eventually_one_le_ratio_add_of_isCompact_vec2' hA hKcompact
+    hKcompact hKsub; have hApos := eventually_one_le_ratio_add_of_isCompact_vec2' hA hKcompact
   have hlamlt : ∀ᶠ n in atTop, lam n < 1 :=
     (hlam_lim.mono_right nhdsWithin_le_nhds).eventually_mem
       (isOpen_Iio.mem_nhds (by norm_num : (0 : ℝ) ∈ Iio (1 : ℝ)))
   have hKplaneC : IsCompact (planeLiftPoint '' K) := hKcompact.image continuous_planeLiftPoint
   have hKplaneT : ∀ p ∈ planeLiftPoint '' K, p.2 < 0 := by
-    rintro _ ⟨z, hz, rfl⟩
-    exact lt_of_le_of_lt (hKsub hz).2 (by norm_num)
+    rintro _ ⟨z, hz, rfl⟩; exact lt_of_le_of_lt (hKsub hz).2 (by norm_num)
   have hwindow := eventually_mem_zoomPointRec_moving hh hρ0 hρR htstar hcz hlam_lim
     (planeLiftPoint '' K) hKplaneC hKplaneT
   -- global bounds on `φ` and its first two derivatives on `K`
@@ -1004,8 +983,7 @@ theorem tendsto_recResidual
     hAmore_n
   have hweak := integral_rec_residual_eq_remainder (hlam_pos n) hu hsol haxi hφs hφc
     hmem_n hApos_n
-  set A : ℝ := rc n / lam n with hA_def
-  set δ : ℝ := lam n ^ (2 * h) with hδ_def
+  set A : ℝ := rc n / lam n with hA_def; set δ : ℝ := lam n ^ (2 * h) with hδ_def
   set q : Vec 2 × ℝ → ℝ := fun w => zoomTheta (lam n) h (rc n) (zc n) u (planeLiftPoint w)
     with hq_def
   set Fz : Vec 2 × ℝ → ℝ := fun w => swirlFluxPlane (lam n) h (rc n) (zc n) u (planeLiftPoint w)
@@ -1016,13 +994,11 @@ theorem tendsto_recResidual
   -- bound the three-term remainder
   have hApos_n' : ∀ w ∈ K, (0 : ℝ) < A + w.1 0 := fun w hw => by
     have := hApos_n w hw; linarith only [this]
-  have hAmore_n' : Rmax' < A := hAmore_n
-  set g : Vec 2 × ℝ → ℝ := fun z => δ ^ 2 * q z *
+  have hAmore_n' : Rmax' < A := hAmore_n; set g : Vec 2 × ℝ → ℝ := fun z => δ ^ 2 * q z *
       fderiv ℝ (fun w => fderiv ℝ φ w (basisVec 1, 0)) z (basisVec 1, 0)
       - Fz z * fderiv ℝ φ z (basisVec 1, 0) + G z * φ z with hg_def
   have hg0 : ∀ z, z ∉ K → g z = 0 := by
-    intro z hz
-    have hφz : φ z = 0 := image_eq_zero_of_notMem_tsupport hz
+    intro z hz; have hφz : φ z = 0 := image_eq_zero_of_notMem_tsupport hz
     have hφ'z : fderiv ℝ φ z (basisVec 1, 0) = 0 :=
       fderiv_apply_eq_zero_of_notMem_tsupport hz _
     have hφ''z : fderiv ℝ (fun w => fderiv ℝ φ w (basisVec 1, 0)) z (basisVec 1, 0) = 0 := by
@@ -1033,8 +1009,7 @@ theorem tendsto_recResidual
   have hgQ : ∀ z ∈ K, |g z| ≤ δ ^ 2 * (2 * C) * Bφ2 + CΓ ^ 2 * δ ^ 2 * Bφ1
       + ((A - Rmax')⁻¹ * (4 * C) + (A - Rmax') ⁻¹ ^ 2 * (2 * C)
           + lam n ^ 4 * δ * (2 * max Mf 0) + (A - Rmax')⁻¹ * C * (2 * C)) * Bφ0 := by
-    intro z hz
-    have hqbound : |q z| ≤ 2 * C := by
+    intro z hz; have hqbound : |q z| ≤ 2 * C := by
       rw [hq_def]
       exact abs_zoomTheta_le_two_mul' hh hC (hlam_pos n) hlamlt_n.le hb hu (hmem_n z hz)
         (le_of_lt (hφK hz).2)
@@ -1050,8 +1025,7 @@ theorem tendsto_recResidual
         ≤ CΓ * δ / (A + z.1 0) := by
       have hcirc : |circulation u (zoomPointRec (lam n) h (rc n) (zc n) (planeLiftPoint z))|
           ≤ CΓ := by
-        have hmemz := hmem_n z hz
-        have hwz := hwindow_n (planeLiftPoint z) ⟨z, hz, rfl⟩
+        have hmemz := hmem_n z hz; have hwz := hwindow_n (planeLiftPoint z) ⟨z, hz, rfl⟩
         exact hΓ _ hwz.1 _ hwz.2
       have := abs_zoomSRec_le_of_circulation (hlam_pos n) hApos_z hcirc
       rwa [← hA_def, ← hδ_def] at this
@@ -1062,8 +1036,7 @@ theorem tendsto_recResidual
           = zoomSRec (lam n) h (rc n) (zc n) u (planeLiftPoint z) ^ 2 / (A + z.1 0) := by
         have hz11 : (planeLiftPoint z).1.1 = z.1 0 := rfl
         simp only [swirlFluxPlane, hz11, hA_def]
-      rw [heqz]
-      exact abs_sq_div_le_sq_mul_sq hApos1_z hSzbound
+      rw [heqz]; exact abs_sq_div_le_sq_mul_sq hApos1_z hSzbound
     have hVzbound : |zoomVRec (lam n) h (rc n) (zc n) u (planeLiftPoint z)| ≤ C :=
       abs_zoomVRec_le_of_tau_le_neg_one' hC (hlam_pos n) hb (hmem_n z hz) (le_of_lt (hφK hz).2)
     have hdrΘzbound : |dr (zoomTheta (lam n) h (rc n) (zc n) u) (planeLiftPoint z)| ≤ 4 * C :=
@@ -1086,14 +1059,12 @@ theorem tendsto_recResidual
       set ta : ℝ := 1 / (A + z.1 0) * dr (zoomTheta (lam n) h (rc n) (zc n) u)
         (planeLiftPoint z) with hta_def
       set tb : ℝ := zoomTheta (lam n) h (rc n) (zc n) u (planeLiftPoint z) / (A + z.1 0) ^ 2
-        with htb_def
-      set tc : ℝ := lam n ^ 4 * lam n ^ (2 * h) *
+        with htb_def; set tc : ℝ := lam n ^ 4 * lam n ^ (2 * h) *
         curlComp f 1 (zoomPointRec (lam n) h (rc n) (zc n) (planeLiftPoint z)) with htc_def
       set td : ℝ := zoomVRec (lam n) h (rc n) (zc n) u (planeLiftPoint z) / (A + z.1 0)
         * zoomTheta (lam n) h (rc n) (zc n) u (planeLiftPoint z) with htd_def
       have hstep1 : |ta - tb + tc + td| ≤ |ta - tb| + |tc| + |td| := by
-        have h1 := abs_add_le (ta - tb + tc) td
-        have h2 := abs_add_le (ta - tb) tc
+        have h1 := abs_add_le (ta - tb + tc) td; have h2 := abs_add_le (ta - tb) tc
         linarith only [h1, h2]
       have hstep2 : |ta - tb| ≤ |ta| + |tb| := recResidual_abs_sub_le_abs_add_abs ta tb
       have hstepfin : |ta - tb + tc + td| ≤ |ta| + |tb| + |tc| + |td| := by
@@ -1119,8 +1090,7 @@ theorem tendsto_recResidual
           _ ≤ C * (A - Rmax')⁻¹ := mul_le_mul_of_nonneg_left hdenom_bound hC
           _ = (A - Rmax')⁻¹ * C := mul_comm _ _
       have htdbound : |td| ≤ (A - Rmax')⁻¹ * C * (2 * C) := by
-        rw [htd_def, abs_mul]
-        exact mul_le_mul hVoverA hΘzbound (abs_nonneg _)
+        rw [htd_def, abs_mul]; exact mul_le_mul hVoverA hΘzbound (abs_nonneg _)
           (mul_nonneg (inv_nonneg.mpr hRm_pos.le) hC)
       linarith only [htabound, htbbound, htcbound, htdbound]
     have hgz : g z = δ ^ 2 * q z *
@@ -1159,7 +1129,6 @@ theorem tendsto_recResidual
             + lam n ^ 4 * δ * (2 * max Mf 0) + (A - Rmax')⁻¹ * C * (2 * C)) * Bφ0)
         * (volume K).toReal := by
     rw [hFb_def, hδ_def, hA_def]
-  rw [hFbeq]
-  exact hbound
+  rw [hFbeq]; exact hbound
 
 end CIV

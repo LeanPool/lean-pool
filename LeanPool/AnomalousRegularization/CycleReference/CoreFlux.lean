@@ -235,7 +235,7 @@ theorem ocNextStream_in_chart {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   unfold ocPulseStream
   apply tsum_congr
   intro k
-  by_cases hp : ocPulse α q Λ ζ m k.1 t = 0
+  by_cases hp : ocPulse α q Λ ζ m k.val t = 0
   · simp [f, hp]
   · have hl := pulse_label_on_block hΛ ht hp
     have hgroup := (streamFlowHomeomorph hφ t ((l : ℝ) * ocTauPP α q Λ m)).left_inv y
@@ -243,7 +243,7 @@ theorem ocNextStream_in_chart {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
       (ocChart α q Λ m φ hφ l t y) t = y at hgroup
     dsimp [f]
     rw [hl]
-    change ocPulse α q Λ ζ m k.1 t * ocShear α q Λ m k.1
+    change ocPulse α q Λ ζ m k.val t * ocShear α q Λ m k.val
       (AVRegularity.streamFlow φ hφ ((l : ℝ) * ocTauPP α q Λ m)
         (ocChart α q Λ m φ hφ l t y) t) = _
     rw [hgroup]
@@ -269,13 +269,13 @@ theorem ocPulseStream_eq_active {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   classical
   let slot : {k : ℤ // Odd k} := ⟨k, hk⟩
   change (∑' j : {j : ℤ // Odd j},
-    ocPulse α q Λ ζ m j.1 t * ocShear α q Λ m j.1 y) = _
+    ocPulse α q Λ ζ m j.val t * ocShear α q Λ m j.val y) = _
   apply tsum_eq_single slot
   intro j hj
-  have hpj : ocPulse α q Λ ζ m j.1 t = 0 := by
+  have hpj : ocPulse α q Λ ζ m j.val t = 0 := by
     by_contra hne
-    have heq := odd_pulse_support_unique hΛ hζ (k := k) (j := j.1)
-      (t := t) hk j.2 hp hne
+    have heq := odd_pulse_support_unique hΛ hζ (k := k) (j := j.val)
+      (t := t) hk j.property hp hne
     exact hj (Subtype.ext heq.symm)
   simp [hpj]
 
@@ -287,15 +287,15 @@ theorem ocRefCorrector_eq_active {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   let slot : {k : ℤ // Odd k} := ⟨k, hk⟩
   funext y
   change (∑' j : {j : ℤ // Odd j},
-    ocCutoff α q Λ m j.1 t • ocPulseCorrector α q Λ ζ m ν j.1 t y) = _
+    ocCutoff α q Λ m j.val t • ocPulseCorrector α q Λ ζ m ν j.val t y) = _
   calc
     _ = ocCutoff α q Λ m k t • ocPulseCorrector α q Λ ζ m ν k t y := by
       apply tsum_eq_single slot
       intro j hj
-      have hneval : j.1 ≠ k := by
+      have hneval : j.val ≠ k := by
         intro heq
         exact hj (Subtype.ext heq)
-      have hcut := ocCutoff_eq_zero_of_other_slot hΛ hζ hk j.2 hneval hp
+      have hcut := ocCutoff_eq_zero_of_other_slot hΛ hζ hk j.property hneval hp
       simp [hcut]
     _ = _ := by rw [ocCutoff_eq_one_of_pulse_ne_zero hΛ hζ hp]; simp
 
@@ -304,20 +304,20 @@ theorem ocRefCorrector_eq_finset_cutoff {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → 
     ocRefCorrector α q Λ ζ m ν t = fun y =>
       ∑ k ∈ (ocCutoff_support_finite (α := α) (q := q) (Λ := Λ) (m := m)
         hΛ (t := t)).toFinset,
-        ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y := by
+        ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y := by
   classical
   let S := ocCutoff_support_finite (α := α) (q := q) (Λ := Λ) (m := m) hΛ (t := t)
   have hzero (k : {k : ℤ // Odd k}) (hk : k ∉ S.toFinset) :
-      (fun y => ocCutoff α q Λ m k.1 t •
-        ocPulseCorrector α q Λ ζ m ν k.1 t y) = fun _ => 0 := by
-    have hcut : ocCutoff α q Λ m k.1 t = 0 := by
+      (fun y => ocCutoff α q Λ m k.val t •
+        ocPulseCorrector α q Λ ζ m ν k.val t y) = fun _ => 0 := by
+    have hcut : ocCutoff α q Λ m k.val t = 0 := by
       by_contra hne
       exact hk (S.mem_toFinset.mpr hne)
     funext y
     simp [hcut]
   funext y
   change (∑' k : {k : ℤ // Odd k},
-      ocCutoff α q Λ m k.1 t • ocPulseCorrector α q Λ ζ m ν k.1 t y) = _
+      ocCutoff α q Λ m k.val t • ocPulseCorrector α q Λ ζ m ν k.val t y) = _
   rw [tsum_eq_sum (s := S.toFinset)]
   intro k hk
   exact congrFun (hzero k hk) y
@@ -339,9 +339,9 @@ theorem refFlux_diagonal {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
   · rcases hactive with ⟨k, c, hflux, _, _⟩
     rw [hflux]
     constructor
-    · by_cases hk : k.1 % 4 = 1 <;>
+    · by_cases hk : k.val % 4 = 1 <;>
         simp [Matrix.add_apply, Matrix.smul_apply, ocPi, Matrix.of_apply, hk]
-    · by_cases hk : k.1 % 4 = 1 <;>
+    · by_cases hk : k.val % 4 = 1 <;>
         simp [Matrix.add_apply, Matrix.smul_apply, ocPi, Matrix.of_apply, hk]
   · rw [hquiet]
     simp [Matrix.smul_apply]
@@ -639,34 +639,34 @@ theorem cutoff_nonzero_distance {α q : ℝ} {Λ m : ℕ} (hΛ : 1 ≤ Λ)
 
 theorem cutoff_locally_finite {α q : ℝ} {Λ m : ℕ} (hΛ : 1 ≤ Λ) (t : ℝ) :
     ∃ S : Finset {k : ℤ // Odd k}, ∀ᶠ s in 𝓝 t,
-      ∀ k : {k : ℤ // Odd k}, k ∉ S → ocCutoff α q Λ m k.1 s = 0 := by
+      ∀ k : {k : ℤ // Odd k}, k ∉ S → ocCutoff α q Λ m k.val s = 0 := by
   classical
   let τ := ocTau α q Λ m
   have hτ : 0 < τ := AVRegularity.Construction.Stream.ocTau_pos hΛ
   let I : Set ℤ := Set.Icc ⌊t / τ - 2⌋ ⌈t / τ + 2⌉
   have hI : I.Finite := Set.finite_Icc _ _
-  have hS : ((fun k : {k : ℤ // Odd k} => k.1) ⁻¹' I).Finite :=
+  have hS : ((fun k : {k : ℤ // Odd k} => k.val) ⁻¹' I).Finite :=
     hI.preimage (by intro a ha b hb h; exact Subtype.ext h)
   refine ⟨hS.toFinset, ?_⟩
   filter_upwards [Metric.ball_mem_nhds t (show 0 < τ / 4 by positivity)] with s hs
   intro k hk
   by_contra hne
-  have hd := cutoff_nonzero_distance hΛ k.1 s hne
+  have hd := cutoff_nonzero_distance hΛ k.val s hne
   have hs' : |s - t| < τ / 4 := by simpa only [Metric.mem_ball, Real.dist_eq] using hs
-  have htri := abs_sub_le t s ((k.1 : ℝ) * τ)
+  have htri := abs_sub_le t s ((k.val : ℝ) * τ)
   rw [abs_sub_comm t s] at htri
-  have hdist : |t - (k.1 : ℝ) * τ| < 3 / 2 * τ := by
-    change |s - (k.1 : ℝ) * τ| < 5 / 4 * τ at hd
+  have hdist : |t - (k.val : ℝ) * τ| < 3 / 2 * τ := by
+    change |s - (k.val : ℝ) * τ| < 5 / 4 * τ at hd
     linarith
-  have hlo : t / τ - 2 ≤ (k.1 : ℝ) := by
+  have hlo : t / τ - 2 ≤ (k.val : ℝ) := by
     have hh := (abs_lt.mp hdist).2
     rw [sub_le_iff_le_add, div_le_iff₀ hτ]
     nlinarith
-  have hhi : (k.1 : ℝ) ≤ t / τ + 2 := by
+  have hhi : (k.val : ℝ) ≤ t / τ + 2 := by
     have hh := (abs_lt.mp hdist).1
     rw [← sub_le_iff_le_add, le_div_iff₀ hτ]
     nlinarith
-  have hmem : k.1 ∈ I := by
+  have hmem : k.val ∈ I := by
     exact ⟨Int.cast_le.mp ((Int.floor_le _).trans hlo),
       Int.cast_le.mp (hhi.trans (Int.le_ceil _))⟩
   exact hk (hS.mem_toFinset.mpr hmem)
@@ -675,7 +675,7 @@ theorem refCorrector_locally_finite {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ}
     (hΛ : 1 ≤ Λ) (ν t : ℝ) :
     ∃ S : Finset {k : ℤ // Odd k}, ∀ᶠ s in 𝓝 t,
       ocRefCorrector α q Λ ζ m ν s = fun y =>
-        ∑ k ∈ S, ocCutoff α q Λ m k.1 s • ocPulseCorrector α q Λ ζ m ν k.1 s y := by
+        ∑ k ∈ S, ocCutoff α q Λ m k.val s • ocPulseCorrector α q Λ ζ m ν k.val s y := by
   classical
   obtain ⟨S, hS⟩ := cutoff_locally_finite hΛ t
   refine ⟨S, ?_⟩
@@ -934,8 +934,8 @@ namespace AVRegularity.CycleReference
 
 theorem shearFlux_qform (ν c : ℝ) (k : {k : ℤ // Odd k}) (v : Vec 2) :
     vecDot v ((ν • (1 : Matrix (Fin 2) (Fin 2) ℝ) + c • ocPi k).mulVec v) =
-      ν * vecDot v v + c * (if k.1 % 4 = 1 then v 1 ^ 2 else v 0 ^ 2) := by
-  by_cases hk : k.1 % 4 = 1
+      ν * vecDot v v + c * (if k.val % 4 = 1 then v 1 ^ 2 else v 0 ^ 2) := by
+  by_cases hk : k.val % 4 = 1
   · simp [vecDot, Matrix.mulVec, dotProduct, Fin.sum_univ_two, ocPi, hk,
       Matrix.one_apply]
     ring
@@ -948,7 +948,7 @@ theorem refFlux_qform_molecular_lower {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → �
     ν * vecDot v v ≤ vecDot v ((ocRefFlux α q Λ ζ m ν t).mulVec v) := by
   rcases refFlux_shape hΛ hζ (t := t) hν with ⟨k, c, hflux, hc, _⟩ | hflux
   · rw [hflux, shearFlux_qform]
-    have hsq : 0 ≤ (if k.1 % 4 = 1 then v 1 ^ 2 else v 0 ^ 2) := by
+    have hsq : 0 ≤ (if k.val % 4 = 1 then v 1 ^ 2 else v 0 ^ 2) := by
       split_ifs <;> exact sq_nonneg _
     exact le_add_of_nonneg_right (mul_nonneg hc hsq)
   · rw [hflux]

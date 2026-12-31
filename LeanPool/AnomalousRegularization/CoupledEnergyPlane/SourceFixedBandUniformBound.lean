@@ -28,7 +28,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem sourceResidualFluxTime_ae {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -111,7 +111,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem sourceResidualFlux_budget_tendsto {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : admissibleOrders K D i j, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j) →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j) →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -167,7 +167,7 @@ theorem coefficientWeakTestValue_source_eq {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -193,7 +193,7 @@ theorem coefficientWeakTestValue_source_eq {a b : ℝ} (hab : a ≤ b)
         (volume.restrict (Set.Icc a b)) W) s x)) (planeHkValueOperator 1 ψ x))
   have he (j : ι) (d : admissibleOrders K D i j) :=
     clampedTime_integral_eq hab t.property (fun q s => ∫ x, inner ℝ
-      (A i j d q x (((highTensorReadout (h := h) K j (d.1 - 1)
+      (A i j d q x (((highTensorReadout (h := h) K j (d.val - 1)
         (admissibleOrder_le_highReserve K D i j d)).compLpL 2
           (volume.restrict (Set.Icc a b)) W) s x))
       (planeHkValueOperator 0 (planeGradientTensor ψ) x))
@@ -232,7 +232,7 @@ theorem sourceNativeRawTestValue_eq {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -269,7 +269,7 @@ theorem sourceNativeRawTestValue_eq_ae {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -316,7 +316,7 @@ def sourceFixedBandPrimitive {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -359,7 +359,7 @@ def sourceFixedBandSobolevPrimitive {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -393,7 +393,7 @@ theorem sourceFixedBandPrimitive_test_value {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -450,7 +450,7 @@ theorem sourceFixedBandPrimitive_test_tendsto {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -462,7 +462,7 @@ theorem sourceFixedBandPrimitive_test_tendsto {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -515,7 +515,7 @@ def sourceNativeFamilyPrimitive {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -547,7 +547,7 @@ theorem sourceNativeFamilyPrimitive_eq_nativeFamily {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -602,7 +602,7 @@ theorem sourceWeakCarrier_native_equation {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -614,7 +614,7 @@ theorem sourceWeakCarrier_native_equation {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -671,7 +671,7 @@ theorem sourceFixedBandPrimitive_ae_eq_cutoff {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -683,7 +683,7 @@ theorem sourceFixedBandPrimitive_ae_eq_cutoff {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -725,7 +725,7 @@ theorem sourceContinuousCarrier_native_equation {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -737,7 +737,7 @@ theorem sourceContinuousCarrier_native_equation {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -795,7 +795,7 @@ theorem sourceFixedBandSobolevPrimitive_ae_eq_cutoff {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -807,7 +807,7 @@ theorem sourceFixedBandSobolevPrimitive_ae_eq_cutoff {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -856,7 +856,7 @@ theorem sourceFixedBandSobolevPrimitive_norm_le {a b : ℝ} (hab : a ≤ b)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -868,7 +868,7 @@ theorem sourceFixedBandSobolevPrimitive_norm_le {a b : ℝ} (hab : a ≤ b)
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)

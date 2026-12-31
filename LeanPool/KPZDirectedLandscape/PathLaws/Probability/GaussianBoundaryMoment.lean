@@ -55,7 +55,7 @@ theorem integrable_integral_exp_exponentialProduct_of_hasLaw_gaussian
     rw [← ofReal_integral_eq_lintegral_ofReal hGaussianInt
       (Filter.Eventually.of_forall (fun _ => (Real.exp_pos _).le)), hGaussianMoment]
   have hfactor : (b / a) ^ n = Real.exp ((n : ℝ) * Real.log (b / a)) := by
-    rw [Real.exp_nat_mul, Real.exp_log (div_pos hb ha)]
+    rw [Real.exp_natCast_mul, Real.exp_log (div_pos hb ha)]
   -- The accepted density cancellation leaves only the Gaussian moment.
   have hMomentNN :
       (∫⁻ z, ENNReal.ofReal (Real.exp ((b - a) * F z))

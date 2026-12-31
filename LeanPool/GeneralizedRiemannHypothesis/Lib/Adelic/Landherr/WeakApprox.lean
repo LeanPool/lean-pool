@@ -29,23 +29,24 @@ instance : Infinite (unitary E) := exists_isUnit_sub_star.elim fun z _ ↦ .of_i
 
 /-- A Cayley-type map: for c cBar = 1 and A over E, the image in G of the J-unitary matrix A +
 (c⁻¹−A)(1−Q⁻¹N), where N = (c−Aᴴ)J, Q = N + (c/2)(AᴴJA−J), and Q⁻¹ = 0 for singular Q. -/
-noncomputable def cayleyMap (c : unitary E) A := let N := (c.1 • 1 - Aᴴ) * V.J
-  let Q := N + (c.1 / 2) • (Aᴴ * V.J * A - V.J)
-  V.ratEmbed (U.of V.isUnit_J (A + (c.1⁻¹ • 1 - A) * (1 - Q⁻¹ * N)) (by
-    have k : c.1 • ((Q * Q⁻¹)ᴴ - 1) * Q⁻¹ = 0 := by cases Q.nonsing_inv_cancel_or_zero <;> aesop
+noncomputable def cayleyMap (c : unitary E) A := let N := (c.val • 1 - Aᴴ) * V.J
+  let Q := N + (c.val / 2) • (Aᴴ * V.J * A - V.J)
+  V.ratEmbed (U.of V.isUnit_J (A + (c.val⁻¹ • 1 - A) * (1 - Q⁻¹ * N)) (by
+    have k : c.val • ((Q * Q⁻¹)ᴴ - 1) * Q⁻¹ = 0 := by cases Q.nonsing_inv_cancel_or_zero <;> aesop
     linear_combination (norm :=
       simp only [one_classical, conjTranspose_add, conjTranspose_mul, conjTranspose_sub,
         conjTranspose_one, conjTranspose_J, conjTranspose_smul, conjTranspose_conjTranspose,
         star_inv₀, conjTranspose_zero, add_zero, mul_zero, zero_mul, star_div₀, star_ofNat,
         Algebra.smul_mul_assoc, star_star, sub_eq_zero, Q, N]) congr(Nᴴ * ($k + $kᴴ) * N)
-    noncomm_ring; match_scalars <;> clear * - <;> grind [c.2.1]))
+    noncomm_ring; match_scalars <;> clear * - <;> grind [c.property.1]))
 
 lemma eventually_tendsto_cayleyMap g e {K} [NormedField K] (f : _ →+* K) (t : Continuous f) (h :
   f e = 0 ∧ f (star e) = 0) : ∀ᶠ c in cofinite, Tendsto (V.cayleyMap c ·.1 |>.mat.map f)
   (comap (fun p ↦ p.1.map toAdele + e • Prod.snd p) (𝓝 (V.toRatCoords g)))
   (𝓝 (g.mat.map f)) := let φ := f.comp toAdele; .mono (φ.injective.injOn.injective.tendsto_cofinite
-    ((V.toRatCoords g).1.1ᴴ.map f).finite_spectrum) fun c d ↦ by
-    rcases (d.mul (V.isUnit_J.map φ.mapMatrix)).map detMonoidHom, congr(map $((V.toRatCoords g).2)
+    ((V.toRatCoords g).val.valᴴ.map f).finite_spectrum) fun c d ↦ by
+    rcases (d.mul (V.isUnit_J.map φ.mapMatrix)).map detMonoidHom,
+        congr(map $((V.toRatCoords g).property)
       f)
     convert (?_ :
       ContinuousAt (uncurry ?G ∘ fun x ↦ (map x f, xᴴ.map f)) _).tendsto.comp map_comap_le
@@ -70,8 +71,9 @@ G and g in G, some rational γ has γg = hu with u in O and h in G_f trivial at 
 
 Known result: Landherr's Hasse principle for hermitian forms; weak approximation for unitary
 groups. -/
-lemma weak_approximation {S} (hS : S.Finite) : DenseRange fun p : V.Γ × trivialOn n S ↦ p.1.1 * (1,
-  p.2.1) := fun g ↦ ((eventually_all.2 fun w ↦ V.eventually_tendsto_cayleyMap g (idemAdele
+lemma weak_approximation {S} (hS : S.Finite) : DenseRange fun p : V.Γ × trivialOn n S ↦ p.1.val *
+    (1,
+  p.2.val) := fun g ↦ ((eventually_all.2 fun w ↦ V.eventually_tendsto_cayleyMap g (idemAdele
   S.conjClosureᶜ) _ (continuous_apply w).fst' (by simp)).and (hS.cj.toFinset.eventually_all.2 fun w
   _ ↦ V.eventually_tendsto_cayleyMap g (idemAdele S.conjClosureᶜ) ((evalAt w).comp (snd ..))
   (continuous_evalAt w).snd' (by aesop))).exists.elim fun c h ↦ let π := Prod.map id (componentOn n

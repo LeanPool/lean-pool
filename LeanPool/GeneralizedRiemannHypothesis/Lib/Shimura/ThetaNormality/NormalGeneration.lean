@@ -40,27 +40,63 @@ open Ideal IsLocalRing AlgebraicGeometry CategoryTheory CommRingCat IsIntegrally
   MvPolynomial NNReal Set Valuation ValuativeRel Scheme AlgebraicGeometry.Spec
   IsLocalization.AtPrime
 
-/-- Let S be a locally Noetherian scheme, with finitely many complex points η_i of dense image.
-Every point s of S is the image of the closed point under some Spec V → S extending an η_i, V the
-ring of a real-valued valuation on ℂ. -/
-lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
-  @IsDenseFamily ι S η) s : ∃ i, ∃ (v : Valuation ℂ NNReal), ∃ a,
-  specMap v.valuationSubring.subtype ≫ a = η i ∧ a (closedPoint _) = s := by
-  obtain ⟨i, h⟩ := by simpa [← iUnion_singleton_eq_range, ← specializes_iff_mem_closure] using hη s
-  let O := S.presheaf.stalk s
-  obtain ⟨⟨W, hW, hl⟩, r, hr⟩ := exists_factor_valuationRing (S.presheaf.stalkSpecializes h ≫
-    stalkClosedPointTo _).hom, (maximalIdeal O).fg_of_isNoetherianRing
+/-- Let p be a minimal prime over x in a Noetherian domain A, and J a prime of R whose preimage
+in A[X_σ] lies in pA[X_σ]. If that preimage is non-zero, it is pA[X_σ]. -/
+private lemma map_C_le_comap_of_minimalPrimes {A R σ : Type} [CommRing A] [IsDomain A]
+    [IsNoetherianRing A] [CommRing R] {x : A} {p : Ideal A} [primeP : p.IsPrime]
+    (above : span {x} ≤ p) (minimal : ∀ q : Ideal A, q.IsPrime ∧ span {x} ≤ q → q ≤ p → p ≤ q)
+    (g : MvPolynomial σ A →+* R) {J : Ideal R} [primeJ : J.IsPrime]
+    (below : ∀ a, g a ∈ J → a ∈ p.map (C : A →+* MvPolynomial σ A)) {w : MvPolynomial σ A}
+    (nonzero : w ≠ 0) (member : g w ∈ J) : p.map C ≤ J.comap g := by
+  obtain ⟨n, u, hu, w, rfl⟩ := w.exists_fin_rename
+  have primeC : (p.map (C : A →+* MvPolynomial (Fin n) A)).IsPrime :=
+    p.mk_ker ▸ ker_map (Ideal.Quotient.mk p) ▸ .comap _
+  let Q : Ideal (MvPolynomial (Fin n) A) := J.comap (g.comp (rename u).toRingHom)
+  have primeQ : Q.IsPrime := primeJ.comap _
+  have contracted : Q ≤ p.map C := fun a m ↦ MvPolynomial.mem_map_C_iff.2 fun c ↦
+    coeff_rename_mapDomain u hu a c ▸ MvPolynomial.mem_map_C_iff.1 (below _ m) _
+  have nonzeroQ : Q ≠ ⊥ := fun zero ↦ nonzero (by
+    have inside : w ∈ Q := member
+    rw [zero, Ideal.mem_bot] at inside
+    simp [inside])
+  have principal : ((span {x}).map (C : A →+* MvPolynomial (Fin n) A)).IsPrincipal := by
+    rw [map_span, image_singleton]
+    exact ⟨_, rfl⟩
+  have retract : (p.map (C : A →+* MvPolynomial (Fin n) A)).comap C = p :=
+    p.comap_map_eq_self_of_faithfullyFlat
+  have minimalC : p.map (C : A →+* MvPolynomial (Fin n) A) ∈ ((span {x}).map C).minimalPrimes :=
+    ⟨⟨primeC, map_mono above⟩, fun r ⟨primeR, k⟩ h ↦ map_le_of_le_comap (minimal _
+      ⟨primeR.comap _, le_comap_of_map_le k⟩ ((comap_mono h).trans_eq retract))⟩
+  have small : (p.map (C : A →+* MvPolynomial (Fin n) A)).height ≤ 1 :=
+    height_le_one_of_isPrincipal_of_mem_minimalPrimes _ _ minimalC
+  have large : 1 ≤ Q.height := by simpa [Order.one_le_iff_ne_zero] using nonzeroQ
+  have height : (p.map C).height ≤ Q.height := small.trans large
+  exact map_le_iff_le_comap.2 fun a m ↦ by
+    simpa [Q] using (eq_of_le_of_height_le Q contracted height).ge (mem_map_of_mem C m)
+
+/-- A ring homomorphism from a Noetherian local ring O to ℂ factors through the ring of some
+real-valued valuation on ℂ, with the maximal ideal of O mapped into the maximal ideal. -/
+private lemma exists_rankOne_valuation {O : Type} [CommRing O] [IsLocalRing O]
+    [IsNoetherianRing O] (φ : O →+* ℂ) :
+    ∃ (v : Valuation ℂ NNReal) (ψ : O →+* v.valuationSubring),
+      v.valuationSubring.subtype.comp ψ = φ ∧
+        maximalIdeal O ≤ (maximalIdeal v.valuationSubring).comap ψ := by
+  obtain ⟨⟨W, hW, hl⟩, r, hr⟩ := exists_factor_valuationRing φ,
+    (maximalIdeal O).fg_of_isNoetherianRing
   let := (RingHom.codRestrict _ W hW).toAlgebra
   choose x k hk using ((Std.Total.mk fun a b ↦ ValuationRing.dvd_total b a).directed
-    (this.2 ·.1)).finite_le (inclusion (hr ▸ subset_span))
+    (this.algebraMap ·.val)).finite_le (inclusion (hr ▸ subset_span))
   let A := (aeval (R := O) k).range
   obtain ⟨⟨⟨p, ⟨_, h₁⟩, h₂⟩⟩, t, ht⟩ := nonempty_minimalPrimes (span_singleton_ne_top
-    (x := algebraMap O A x) (x.2 ∘ hl.1 _ ∘ .map A.val)), exists_isTranscendenceBasis A ℂ
+    (x := algebraMap O A x) (x.property ∘ hl.map_nonunit _ ∘ .map A.val)),
+    exists_isTranscendenceBasis A ℂ
   have P {σ} : (p.map (@C A σ _)).IsPrime := p.mk_ker ▸ ker_map (Ideal.Quotient.mk p) ▸ .comap _
   let e : _ ≃+* (Algebra.adjoin ..).toSubring := ht.1.aevalEquiv.toRingEquiv
-  obtain ⟨U, hU, hl⟩ := (LocalSubring.ofPrime _ ((p.map C).map e)).exists_le_valuationSubring
+  have prime : ((p.map C).map e.toRingHom).IsPrime := map_isPrime_of_equiv e
+  obtain ⟨U, hU, hl⟩ := (LocalSubring.ofPrime _
+    ((p.map C).map e.toRingHom)).exists_le_valuationSubring
   let f : _ →+* U := Subring.inclusion ((LocalSubring.le_ofPrime ..).trans hU)
-  have H : (maximalIdeal U).comap f = (p.map C).map e :=
+  have H : (maximalIdeal U).comap f = (p.map C).map e.toRingHom :=
     congr(under _ $(maximalIdeal_comap (Subring.inclusion hU))).trans LiesOver.over.symm
   have ⟨q, h₄@⟨⟨_, h₃⟩, _⟩, _⟩ := exists_minimalPrimes_le (H ▸ map_comap_le)
   simp only [map_le_iff_le_comap] at h₃
@@ -68,30 +104,45 @@ lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
   let := ofValuation V.valuation
   let := (algebraMap _ V).comp f
   refine have ⟨g, k⟩ := (@isRankLeOne_iff_mulArchimedean ℂ).2 ⟨valuation_surjective.forall₂.2 ?_⟩
-    ⟨i, .map ⟨g, k.monotone⟩ (valuation ℂ), ((isEquiv_iff_valuationSubring ..).1
+    ⟨.map ⟨g, k.monotone⟩ (valuation ℂ), ((isEquiv_iff_valuationSubring ..).1
     (isEquiv_map_self_of_strictMono ⟨g, k.monotone⟩ k.injective · · |>.trans
       (valuation ℂ).vle_iff_le.symm)).trans
-    V.valuationSubring_valuation ▸ ⟨specMap (this.comp (e.toRingHom.comp (algebraMap O _))) ≫
-    fromSpecStalk .., map_comp_assoc .. ▸ congr(Spec.map (ofHom $(RingHom.ext ((aeval_C ..).trans <|
-    W.coe_mk _ <| hW ·))) ≫ _).trans (by simp [Spec_stalkClosedPointTo_fromSpecStalk _]), (congrArg
-    _ (top_unique (α := PrimeSpectrum _) (hr.ge.trans (span_le.2 fun y hy ↦ (under_maximalIdeal _
-    q).ge (h₃ (h₁ (mem_span_singleton.2 ⟨⟨_, _, aeval_X ..⟩, Subtype.ext (hk ⟨y, hy⟩)⟩))))))).trans
-    fromSpecStalk_closedPoint⟩⟩
+    V.valuationSubring_valuation ▸ ⟨this.comp (e.toRingHom.comp (algebraMap O _)),
+    RingHom.ext ((aeval_C ..).trans <| W.coe_mk _ <| hW ·),
+    hr.ge.trans (span_le.2 fun y hy ↦ (under_maximalIdeal _ q).ge (h₃ (h₁
+      (mem_span_singleton.2 ⟨⟨_, _, aeval_X ..⟩, Subtype.ext (hk ⟨y, hy⟩)⟩))))⟩⟩
   simp_intro z y h [← one_vlt_iff]
   exact Exists₂.imp (by have := h.ne_zero; simp [V.smul_def, field]) ((radical_eq_sInf
     ((Algebra.linearMap ..).range.comap (.smulRight .id z))).ge (mem_sInf.2 fun J ⟨j, hJ⟩ ↦
     hJ.radical_le_iff.2
-    ((e.surjective.exists.1 (ht.isAlgebraic.1 z).exists_integral_multiple).elim fun w ⟨h0, d⟩ ↦ by
-    obtain ⟨n, u, hu, w, rfl⟩ := w.exists_fin_rename
-    simpa [↓map_le_iff_le_comap, LE.le] using! ((((J.comap this).comap e).comap (rename
-      u)).eq_of_le_of_height_le (fun a m ↦ mem_map_C_iff.2 (coeff_rename_mapDomain u hu a · ▸
-      mem_map_C_iff.1 (by simpa using H.le (le_maximalIdeal (hJ.under U).1 m)) _))
-      ((height_le_one_of_isPrincipal_of_mem_minimalPrimes _ _ ⟨⟨P, map_mono h₁⟩, fun _ ⟨_, k⟩ h ↦
-      map_le_of_le_comap (h₂ ⟨.comap _, le_comap_of_map_le k⟩ ((comap_mono h).trans_eq
-      p.comap_map_eq_self_of_faithfullyFlat))⟩).trans (by simpa [Order.one_le_iff_ne_zero,
-      Submodule.eq_bot_iff] using ⟨w, j (isIntegral_iff.1 (d.map_of_comp_eq this 1 rfl)), by
-      simp_all⟩))).ge) ((radical_map_of_mem_minimalPrimes V q _ h₄).ge ((map_eq_maximalIdeal ..).ge
+    ((e.surjective.exists.1 (ht.isAlgebraic.isAlgebraic z).exists_integral_multiple).elim fun w ⟨h0,
+    d⟩ ↦ by
+    have contained := map_C_le_comap_of_minimalPrimes h₁ (fun q ↦ h₂ (y := q))
+      (this.comp e.toRingHom) (J := J) (fun a m ↦ by
+        obtain ⟨b, member, equal⟩ :=
+          (Ideal.mem_map_iff_of_surjective e.toRingHom e.surjective).1
+            (H.le (le_maximalIdeal (hJ.under U).ne_top' m))
+        exact e.injective equal ▸ member) (fun zero ↦ h0 (by simp [zero]))
+      (j (isIntegral_iff.1 (d.map_of_comp_eq this (RingHom.id ℂ) rfl)))
+    simp only [map_le_iff_le_comap] at contained ⊢
+    exact contained)
+    ((radical_map_of_mem_minimalPrimes V q _ h₄).ge ((map_eq_maximalIdeal ..).ge
     (V.mem_nonunits_iff_exists_mem_maximalIdeal.1 (inv_lt_one_of_one_lt₀ (not_le.1 h))).2))))
+
+/-- Let S be a locally Noetherian scheme, with finitely many complex points η_i of dense image.
+Every point s of S is the image of the closed point under some Spec V → S extending an η_i, V the
+ring of a real-valued valuation on ℂ. -/
+lemma exists_arc {S ι} [IsLocallyNoetherian S] [Finite ι] η (hη :
+  @IsDenseFamily ι S η) s : ∃ i, ∃ (v : Valuation ℂ NNReal), ∃ a,
+  specMap v.valuationSubring.subtype ≫ a = η i ∧ a (closedPoint _) = s := by
+  obtain ⟨i, h⟩ := by simpa [← iUnion_singleton_eq_range, ← specializes_iff_mem_closure] using hη s
+  obtain ⟨v, ψ, factor, maximal⟩ := exists_rankOne_valuation (O := S.presheaf.stalk s)
+    (S.presheaf.stalkSpecializes h ≫ stalkClosedPointTo _).hom
+  have closed : specMap ψ (closedPoint _) = closedPoint (S.presheaf.stalk s) :=
+    top_unique (α := PrimeSpectrum _) maximal
+  exact ⟨i, v, specMap ψ ≫ S.fromSpecStalk s, map_comp_assoc .. ▸
+    congr(Spec.map (ofHom $factor) ≫ _).trans (by simp [Spec_stalkClosedPointTo_fromSpecStalk _]),
+    (Scheme.Hom.comp_apply ..).trans ((congrArg _ closed).trans fromSpecStalk_closedPoint)⟩
 
 /-- A finite product of proper schemes over S is proper over S. -/
 instance isProper_pi {S J} [Finite J] {A : J → Over S} [h : ∀ l, IsProper (A l).hom] :
@@ -136,7 +187,7 @@ lemma dualLattice_nsmul_le {L₀} (hr : r ≠ 0) (h : ∀ u, r • u ∈ L → u
 variable [IsFullRankLattice L]
 
 lemma IsAmpleType.thetaNorm_thetaShift (G : IsAmpleType B χ) (hu : u ∈ B.dualLattice) :
-  B.thetaNorm v (B.thetaShift u f) = B.thetaNorm v f := have := G.2
+  B.thetaNorm v (B.thetaShift u f) = B.thetaNorm v f := have := G.isPosRiemann
   .trans (iSup_congr (G.sizeAt_thetaShift ⟨_,
     G.exists_nsmul_mem_of_mem_dualLattice.imp (by tauto)⟩)) (Equiv.addRight _).iSup_comp
 
@@ -149,7 +200,8 @@ noncomputable def HasGoodReduction.normBall (_ : HasGoodReduction B χ v r) f :=
 
 @[local simp, local grind =] lemma HasGoodReduction.mem_normBall : f ∈ G.normBall g ↔
   f ∈ B.thetaSpace χ ∧ B.thetaNorm v f ≤ B.thetaNorm v
-  g := by simpa +contextual [normBall, ciSup_le_iff (bddAbove_of_mem_sizes ⟨G.1, _⟩)] using by tauto
+  g := by simpa +contextual [normBall, ciSup_le_iff (bddAbove_of_mem_sizes ⟨G.toIsAmpleType, _⟩)]
+      using by tauto
 
 @[local grind .] lemma HasGoodReduction.thetaShift_mem_normBall : u ∈ B.dualLattice → f ∈ G.normBall
   g → B.thetaShift u f ∈ G.normBall g := by grind [G.thetaNorm_thetaShift, G.thetaShift_mem_of_dual]
@@ -157,7 +209,8 @@ noncomputable def HasGoodReduction.normBall (_ : HasGoodReduction B χ v r) f :=
 include G in
 omit [IsFullRankLattice L] in
 lemma HasGoodReduction.pow j : HasGoodReduction (r ^ j • B) (χ ^ r ^ j) v r := { G.nsmul (by grind
-  [HasGoodReduction]), G with dual_torsion := G.dual_torsion.imp' (· * r ^ j) (by simp_all [G.3,
+  [HasGoodReduction]), G with dual_torsion := G.dual_torsion.imp' (· * r ^ j) (by
+  simp_all [G.val_eq_one,
   mul_smul, mem_dualLattice_nsmul]) }
 
 include G hf f0 le Z Hf Hg s in
@@ -205,7 +258,7 @@ lemma HasGoodReduction.normBall_pow (R : HasGoodReduction (r • B) (χ ^ r) v r
       simp; grind)) <;> grind [Y.thetaShift_mem, Submodule.mul_mem_mul, Submodule.pow_mem_pow,
       thetaShift_mul, (dualLattice_nsmul_le _ dv ·), thetaShift_pow, succ_nsmul,
       mem_dualLattice_nsmul, HasGoodReduction, sizeAt_mul, G.thetaNorm_thetaShift,
-      G.thetaShift_mem_of_dual, G.hasMultiplicativeNorm ⟨G.nsmul _, _⟩ ⟨G.1, _⟩]) h
+      G.thetaShift_mem_of_dual, G.hasMultiplicativeNorm ⟨G.nsmul _, _⟩ ⟨G.toIsAmpleType, _⟩]) h
 
 include hf Z Hf dv in
 /-- Integral normal generation: under good reduction, if f is a theta function for (L, χ) and

@@ -96,7 +96,7 @@ def analyticPenalizedCubeResolvent {V : Set (Vec d)} (hV : IsOpen V)
       (A.skewContinuousOnCube m) A.hd
       (wholeSpacePenalizationPotential V n)
       (wholeSpacePenalizationPotential_isBounded hV n m) mu
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) x
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) x
   else 0
 
 /-- The extended-real local penalized resolvent. -/
@@ -118,10 +118,10 @@ private theorem restrictedDatum_nonneg_ae_penalized {f : Vec d → ℝ}
     ∀ᵐ x ∂volumeMeasureOn (wholeSpaceCube d m),
       0 ≤ boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) x := by
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) x := by
   filter_upwards [boundedMeasurableToScalarL2_coeFn
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
     ae_restrict_mem
       (isOpenBoundedConvexDomain_wholeSpaceCube d m).isOpen.measurableSet]
       with x hx hxmem
@@ -144,14 +144,14 @@ theorem analyticPenalizedCubeResolvent_nonneg {V : Set (Vec d)}
         (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) ?_ x hx
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) ?_ x hx
     filter_upwards [continuousCoeffPotentialBoundedResolvent_ae A.a
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm
         (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
       potentialResolvent_nonneg_ae A.a
         (isOpenBoundedConvexDomain_wholeSpaceCube d m) mu.property
         A.hnu (A.cubeEllipticity m)
@@ -159,7 +159,7 @@ theorem analyticPenalizedCubeResolvent_nonneg {V : Set (Vec d)}
         (wholeSpacePenalizationPotential_isBounded hV n m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))
         (restrictedDatum_nonneg_ae_penalized hf hf0 hfD m)] with y hrep hpos
     rwa [hrep]
   · exact le_rfl
@@ -178,14 +178,14 @@ theorem analyticPenalizedCubeResolvent_mono {V : Set (Vec d)}
       analyticPenalizedCubeResolvent, dite_eq_left hx]
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F := boundedMeasurableToScalarL2 hU
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
     let G := boundedMeasurableToScalarL2 hU
-      (hg.comp measurable_subtype_coe) (fun y ↦ hgE y)
+      (hg.comp measurable_subtypeVal) (fun y ↦ hgE y)
     have hFG : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m), F y ≤ G y := by
       filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
         boundedMeasurableToScalarL2_coeFn hU
-          (hg.comp measurable_subtype_coe) (fun y ↦ hgE y),
+          (hg.comp measurable_subtypeVal) (fun y ↦ hgE y),
         ae_restrict_mem hU.isOpen.measurableSet] with y hFy hGy hy
       rw [hFy, hGy, domainExtension_of_mem hy, domainExtension_of_mem hy]
       exact hfg y
@@ -197,23 +197,23 @@ theorem analyticPenalizedCubeResolvent_mono {V : Set (Vec d)}
         A.hnu (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))
       (continuousOn_continuousCoeffPotentialBoundedResolvent A.a hU A.hnu
         A.hnu (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hg.comp measurable_subtype_coe) (fun y ↦ hgE y)) ?_ x hx
+        (hg.comp measurable_subtypeVal) (fun y ↦ hgE y)) ?_ x hx
     filter_upwards [hle,
       continuousCoeffPotentialBoundedResolvent_ae A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
       continuousCoeffPotentialBoundedResolvent_ae A.a hU A.hnu A.hnu
         (A.cubeEllipticity m) A.hsymm (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hg.comp measurable_subtype_coe) (fun y ↦ hgE y)] with y hle hrepF hrepG
+        (hg.comp measurable_subtypeVal) (fun y ↦ hgE y)] with y hle hrepF hrepG
     rwa [hrepF, hrepG]
   · rw [analyticPenalizedCubeResolvent, dite_eq_right hx,
       analyticPenalizedCubeResolvent, dite_eq_right hx]
@@ -232,7 +232,7 @@ theorem analyticPenalizedCubeResolvent_le_succ {V : Set (Vec d)}
     let hSmall := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let hLarge := isOpenBoundedConvexDomain_wholeSpaceCube d (m + 1)
     let F := boundedMeasurableToScalarL2 hLarge
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
     have hmono := potentialPartDomainResolvent_le_ae_of_ellipticityWitness A.a
       hSmall hLarge (wholeSpaceCube_subset_succ d m) mu.property A.hnu A.hnu
       (Nat.cast_nonneg n) (A.cubeEllipticity m)
@@ -249,13 +249,13 @@ theorem analyticPenalizedCubeResolvent_le_succ {V : Set (Vec d)}
         (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))
       ((continuousOn_continuousCoeffPotentialBoundedResolvent A.a hLarge A.hnu
         A.hnu (A.cubeEllipticity (m + 1)) A.hsymm
         (A.skewContinuousOnCube (m + 1)) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n (m + 1)) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)).mono
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)).mono
           (wholeSpaceCube_subset_succ d m)) ?_ x hx
     filter_upwards [hmono,
       continuousCoeffPotentialBoundedResolvent_ae A.a hSmall A.hnu
@@ -263,14 +263,14 @@ theorem analyticPenalizedCubeResolvent_le_succ {V : Set (Vec d)}
         (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
       ae_restrict_of_ae_restrict_of_subset (wholeSpaceCube_subset_succ d m)
         (continuousCoeffPotentialBoundedResolvent_ae A.a hLarge A.hnu
           A.hnu (A.cubeEllipticity (m + 1)) A.hsymm
           (A.skewContinuousOnCube (m + 1)) A.hd
           (wholeSpacePenalizationPotential V n)
           (wholeSpacePenalizationPotential_isBounded hV n (m + 1)) mu
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))]
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))]
         with y hle hsmall hlarge
     rwa [hsmall, hlarge]
   · rw [analyticPenalizedCubeResolvent, dite_eq_right hx]
@@ -304,7 +304,7 @@ theorem analyticPenalizedCubeResolvent_smul {V : Set (Vec d)}
       (A.skewContinuousOnCube m) A.hd
       (wholeSpacePenalizationPotential V n)
       (wholeSpacePenalizationPotential_isBounded hV n m) mu c
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) (fun y ↦ hcf y) hx).symm
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) (fun y ↦ hcf y) hx).symm
   · rw [analyticPenalizedCubeResolvent, dite_eq_right hx,
       analyticPenalizedCubeResolvent, dite_eq_right hx, mul_zero]
 
@@ -320,14 +320,14 @@ theorem measurable_analyticPenalizedCubeResolvent {V : Set (Vec d)}
       (A.skewContinuousOnCube m) A.hd
       (wholeSpacePenalizationPotential V n)
       (wholeSpacePenalizationPotential_isBounded hV n m) mu
-      (hf.comp measurable_subtype_coe) (fun z ↦ hfD z) y
+      (hf.comp measurable_subtypeVal) (fun z ↦ hfD z) y
   have hv : Measurable v :=
     ((continuousOn_continuousCoeffPotentialBoundedResolvent A.a hU A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd
       (wholeSpacePenalizationPotential V n)
       (wholeSpacePenalizationPotential_isBounded hV n m) mu
-      (hf.comp measurable_subtype_coe) (fun z ↦ hfD z)).domRestrict).measurable
+      (hf.comp measurable_subtypeVal) (fun z ↦ hfD z)).domRestrict).measurable
   have heq : A.analyticPenalizedCubeResolvent hV n mu f hf hfD m =
       domainExtension v := by
     funext x
@@ -336,7 +336,7 @@ theorem measurable_analyticPenalizedCubeResolvent {V : Set (Vec d)}
     · rw [analyticPenalizedCubeResolvent, dite_eq_right hx]
       have hnot : ¬ ∃ y : wholeSpaceCube d m, (y : Vec d) = x := by
         rintro ⟨y, rfl⟩
-        exact hx y.2
+        exact hx y.property
       exact (Function.extend_apply' v (0 : Vec d → ℝ) x hnot).symm
   rw [heq]
   exact measurable_domainExtension hU.isOpen.measurableSet hv
@@ -353,7 +353,7 @@ theorem continuousOn_analyticPenalizedCubeResolvent {V : Set (Vec d)}
     (A.skewContinuousOnCube m) A.hd
     (wholeSpacePenalizationPotential V n)
     (wholeSpacePenalizationPotential_isBounded hV n m) mu
-    (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)).congr ?_
+    (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)).congr ?_
   intro x hx
   rw [analyticPenalizedCubeResolvent, dite_eq_left hx]
 
@@ -369,14 +369,14 @@ theorem analyticPenalizedCubeResolvent_ae {V : Set (Vec d)}
         (wholeSpacePenalizationPotential_isBounded hV n m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) := by
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) := by
   filter_upwards [continuousCoeffPotentialBoundedResolvent_ae A.a
       (isOpenBoundedConvexDomain_wholeSpaceCube d m) A.hnu
       A.hnu (A.cubeEllipticity m) A.hsymm
       (A.skewContinuousOnCube m) A.hd
       (wholeSpacePenalizationPotential V n)
       (wholeSpacePenalizationPotential_isBounded hV n m) mu
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y),
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y),
     ae_restrict_mem
       (isOpenBoundedConvexDomain_wholeSpaceCube d m).isOpen.measurableSet]
       with x hrep hx
@@ -406,7 +406,7 @@ theorem abs_analyticPenalizedCubeResolvent_le {V : Set (Vec d)}
         (A.skewContinuousOnCube m) A.hd
         (wholeSpacePenalizationPotential V n)
         (wholeSpacePenalizationPotential_isBounded hV n m) mu
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y) x hx)
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y) x hx)
   · rw [abs_zero]
     exact div_nonneg hD mu.property.le
 
@@ -500,7 +500,7 @@ theorem analyticPenalizedCubeResolvent_add {V : Set (Vec d)}
       (A.skewContinuousOnCube m) A.hd
       (wholeSpacePenalizationPotential V n)
       (wholeSpacePenalizationPotential_isBounded hV n m) mu
-      (hf.comp measurable_subtype_coe) (hg.comp measurable_subtype_coe)
+      (hf.comp measurable_subtypeVal) (hg.comp measurable_subtypeVal)
       (fun y ↦ hfD y) (fun y ↦ hgE y) (fun y ↦ hfg y) hx).symm
   · rw [analyticPenalizedCubeResolvent, dite_eq_right hx,
       analyticPenalizedCubeResolvent, dite_eq_right hx,

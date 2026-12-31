@@ -296,7 +296,7 @@ private theorem equivariantAnalyticIndexMap_open_excision_of_geometry
     rw [MeasureTheory.Measure.restrict_restrict_of_subset hsub,
       MeasureTheory.Measure.restrict_restrict_of_subset hsub,
       MeasureTheory.Measure.restrict_map e.continuous.measurable
-        (hLN.isClosed.measurableSet.preimage continuous_subtype_val.measurable), hpreimage] at hm
+        (hLN.isClosed.measurableSet.preimage continuous_subtypeVal.measurable), hpreimage] at hm
     exact hm.symm
   obtain ⟨t, ht, htg, hindex, hst, _htext, B, hBcontrol, hBboundary, hB⟩ :=
     exists_equivariant_relative_analytic_comparison E F E' F' U V e L LN hL hLN

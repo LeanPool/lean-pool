@@ -38,14 +38,14 @@ abbrev SupportOcc {t : ℕ} (F : Multiset (SupportPattern t)) := Fin F.card
 /-- The support pattern attached to a given support-vertex occurrence. -/
 noncomputable def supportPatternAt {t : ℕ}
     (F : Multiset (SupportPattern t)) (s : SupportOcc F) : SupportPattern t :=
-  F.toList.get ⟨s.1, by
+  F.toList.get ⟨s.val, by
     simp_all
   ⟩
 
 /-- The underlying subset of `[t]` attached to a support occurrence. -/
 noncomputable def supportSetAt {t : ℕ}
     (F : Multiset (SupportPattern t)) (s : SupportOcc F) : Finset (Fin t) :=
-  (supportPatternAt F s).1
+  (supportPatternAt F s).val
 
 /-- `omegaCount F T I` counts the occurrences of support patterns `S` in `F`
     with `S ⊆ T` and `|S ∩ I| = 1`, counting multiplicity. -/
@@ -493,7 +493,7 @@ lemma support_vertex_realized {t : ℕ}
   let S := supportSetAt F s
   have hSnonempty : S.Nonempty := by
     refine Finset.card_pos.mp ?_
-    exact lt_of_lt_of_le (by decide : 0 < 2) (supportPatternAt F s).2
+    exact lt_of_lt_of_le (by decide : 0 < 2) (supportPatternAt F s).property
   rcases hSnonempty with ⟨i, hi⟩
   have hOmegaPos : 0 < omegaCount F S ({i} : Finset (Fin t)) := by
     unfold omegaCount

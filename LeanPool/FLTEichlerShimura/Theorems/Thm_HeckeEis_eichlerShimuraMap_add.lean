@@ -98,7 +98,8 @@ p2m_export "HeckeEis.EichlerLinAux" "add"
 theorem cocycle_add (hF : IsEquivariantPrimitiveWith ρ F) (hG : IsEquivariantPrimitiveWith ρ G) :
     (add hF hG).cocycle = hF.cocycle + hG.cocycle := by
   funext γ
-  change (F + G) ((γ : SL(2, ℤ)) • I) - ρ γ ((F + G) I) = (F _ - ρ γ (F I)) + (G _ - ρ γ (G I))
+  change (F + G) ((γ : SL(2, ℤ)) • UpperHalfPlane.I) - ρ γ ((F + G) UpperHalfPlane.I) =
+    (F _ - ρ γ (F UpperHalfPlane.I)) + (G _ - ρ γ (G UpperHalfPlane.I))
   rw [Pi.add_apply, Pi.add_apply, map_add]
   abel
 

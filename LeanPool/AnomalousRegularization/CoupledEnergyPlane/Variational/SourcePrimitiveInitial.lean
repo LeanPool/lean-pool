@@ -74,32 +74,32 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 /-- One actual coupling flux at reserve `K i`, for an admissible order. -/
 def planeCoupledFluxTerm (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (w : PlaneHk Set.univ (K i' + 1) (h i')) :
     PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i)) :=
   planeMultiplyIntervalCoefficient ρ hρ (K i) a b A hA t ht hC
-    (planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 w)
 
 omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- Each literal admissible coupling consumes only its declared reserve and coefficient budget. -/
 theorem planeCoupledFluxTerm_factorialNorm_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
     (w : PlaneHk Set.univ (K i' + 1) (h i')) :
     Real.sqrt (factorialNormSq ρ (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC w).val) ≤
-      ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+      ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.val - 2)) *
         Real.sqrt (gradFactorialNormSq ρ w.val) := by
   have hm := planeMultiplyIntervalCoefficient_factorialNorm_le ρ hρ (K i) a b A hA t ht hC
-    (planePositiveDerivativeTensor (d.1 - 1) (admissibleOrders_reserve K D i i' d).1
+    (planePositiveDerivativeTensor (d.val - 1) (admissibleOrders_reserve K D i i' d).1
       (admissibleOrders_reserve K D i i' d).2 w)
-  have hs := planePositiveDerivativeTensor_factorialNorm_le ρ hρ (d.1 - 1)
+  have hs := planePositiveDerivativeTensor_factorialNorm_le ρ hρ (d.val - 1)
     (admissibleOrders_reserve K D i i' d).1 (admissibleOrders_reserve K D i i' d).2 w
   conv_rhs at hs => rw [Nat.sub_sub]
   exact hm.trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hs ENNReal.toReal_nonneg)
@@ -572,7 +572,7 @@ omit [Fintype ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace
 /-- Pairing one actual coupling flux with the target gradient costs exactly its reserve budget. -/
 theorem planeCoupledFluxTerm_pairing_abs_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (a b : ℝ) (i i' : ι) (d : admissibleOrders K D i i')
-    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+    (A : ℝ → Vec 2 → PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
       PiLp 2 (fun _ : Fin 2 => h i))
     (hA : coefficientSeminorm ρ (K i) a b A ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b) (hC : ContDiff ℝ (K i : ℕ) (A t))
@@ -580,7 +580,7 @@ theorem planeCoupledFluxTerm_pairing_abs_le (ρ : ℝ) (hρ : 0 < ρ) (K : ι �
     |inner ℝ
       (factorialWeightedJet ρ (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC wj).val)
       (factorialWeightedJet ρ (planeGradientTensor wi).val)| ≤
-    ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.1 - 2)) *
+    ((coefficientSeminorm ρ (K i) a b A).toReal * derivativeReserveFactor ρ (K i) (d.val - 2)) *
       Real.sqrt (gradFactorialNormSq ρ wj.val) * Real.sqrt (gradFactorialNormSq ρ wi.val) := by
   have hc := abs_real_inner_le_norm
     (factorialWeightedJet ρ (planeCoupledFluxTerm ρ hρ K D a b i i' d A hA t ht hC wj).val)
@@ -595,7 +595,7 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 theorem planeCoupledFlux_schurEnergy_abs_sum_le (ν ρ : ℝ) (hν : 0 < ν) (hρ : 0 < ρ)
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (K : ι → ℕ) (D : ℕ) (a b : ℝ)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (t : ℝ) (ht : t ∈ Set.Icc a b)
@@ -919,7 +919,7 @@ def planeBandSobolevPrimitive {a b : ℝ} (hab : a ≤ b) (N K : ℕ)
     (H : ℝ → PlaneHk Set.univ K E)
     (hH : Integrable H (volume.restrict (Set.Icc a b))) :
     C(Set.Icc a b, PlaneHk Set.univ K E) :=
-  ⟨fun t => planeHkCutoff N K f + ∫ s in a..t.1, planeBandSobolevRhs N K S H s, by
+  ⟨fun t => planeHkCutoff N K f + ∫ s in a..t.val, planeBandSobolevRhs N K S H s, by
     change Continuous (Set.domRestrict (Set.Icc a b) (fun t : ℝ =>
       planeHkCutoff N K f + ∫ s in a..t, planeBandSobolevRhs N K S H s))
     apply continuousOn_iff_continuous_domRestrict.mp
@@ -953,7 +953,7 @@ theorem planeBandSobolevPrimitive_energy {a b : ℝ} (hab : a ≤ b) (N M K : �
     ‖planeBandSobolevPrimitive hab N K f S hS H hH t -
       planeBandSobolevPrimitive hab M K f S hS H hH t‖ ^ 2 -
         ‖planeHkCutoff N K f - planeHkCutoff M K f‖ ^ 2 =
-      ∫ s in a..t.1, 2 * inner ℝ
+      ∫ s in a..t.val, 2 * inner ℝ
         (extendCurve hab (planeBandSobolevPrimitive hab N K f S hS H hH) s -
           extendCurve hab (planeBandSobolevPrimitive hab M K f S hS H hH) s)
         (planeBandSobolevRhs N K S H s - planeBandSobolevRhs M K S H s) := by
@@ -962,13 +962,13 @@ theorem planeBandSobolevPrimitive_energy {a b : ℝ} (hab : a ≤ b) (N M K : �
       (planeHkCutoff M K f + ∫ r in a..s, planeBandSobolevRhs M K S H r)
   let q : ℝ → PlaneHk Set.univ K E := fun s =>
     planeBandSobolevRhs N K S H s - planeBandSobolevRhs M K S H s
-  have hi (L : ℕ) : IntervalIntegrable (planeBandSobolevRhs L K S H) volume a t.1 := by
-    have hs : Set.Icc a t.1 ⊆ Set.Icc a b := Set.Icc_subset_Icc le_rfl t.property.2
+  have hi (L : ℕ) : IntervalIntegrable (planeBandSobolevRhs L K S H) volume a t.val := by
+    have hs : Set.Icc a t.val ⊆ Set.Icc a b := Set.Icc_subset_Icc le_rfl t.property.2
     exact (intervalIntegrable_iff_integrableOn_Icc_of_le t.property.1).mpr
       ((planeBandSobolevRhs_integrable L K a b S hS H hH).mono_measure
         (Measure.restrict_mono hs le_rfl))
   have hp : IsLinearIntegralSolution (fun _ => (0 : PlaneHk Set.univ K E →L[ℝ]
-      PlaneHk Set.univ K E)) q (planeHkCutoff N K f - planeHkCutoff M K f) a t.1 y := by
+      PlaneHk Set.univ K E)) q (planeHkCutoff N K f - planeHkCutoff M K f) a t.val y := by
     intro s hs
     have his (L : ℕ) : IntervalIntegrable (planeBandSobolevRhs L K S H) volume a s :=
       (hi L).mono_set (by
@@ -980,19 +980,19 @@ theorem planeBandSobolevPrimitive_energy {a b : ℝ} (hab : a ≤ b) (N M K : �
     abel
   have hrhs : IntervalIntegrable
       (linearRhs (fun _ => (0 : PlaneHk Set.univ K E →L[ℝ] PlaneHk Set.univ K E)) q y)
-      volume a t.1 := by
-    change IntervalIntegrable (fun s => (0 : PlaneHk Set.univ K E) + q s) volume a t.1
+      volume a t.val := by
+    change IntervalIntegrable (fun s => (0 : PlaneHk Set.univ K E) + q s) volume a t.val
     simpa only [zero_add, q, Pi.sub_apply]
       using (hi N).sub (hi M)
   have he := hp.energy_identity t.property.1 hrhs
-  have hy (s : ℝ) (hs : s ∈ Set.Icc a t.1) : y s =
+  have hy (s : ℝ) (hs : s ∈ Set.Icc a t.val) : y s =
       extendCurve hab (planeBandSobolevPrimitive hab N K f S hS H hH) s -
         extendCurve hab (planeBandSobolevPrimitive hab M K f S hS H hH) s := by
     have hs' : s ∈ Set.Icc a b := ⟨hs.1, hs.2.trans t.property.2⟩
     rw [extendCurve_eq_of_mem hab _ hs', extendCurve_eq_of_mem hab _ hs']
     rfl
-  have hint : (∫ s in a..t.1, 2 * inner ℝ (y s) (q s)) =
-      ∫ s in a..t.1, 2 * inner ℝ
+  have hint : (∫ s in a..t.val, 2 * inner ℝ (y s) (q s)) =
+      ∫ s in a..t.val, 2 * inner ℝ
         (extendCurve hab (planeBandSobolevPrimitive hab N K f S hS H hH) s -
           extendCurve hab (planeBandSobolevPrimitive hab M K f S hS H hH) s) (q s) := by
     apply intervalIntegral.integral_congr

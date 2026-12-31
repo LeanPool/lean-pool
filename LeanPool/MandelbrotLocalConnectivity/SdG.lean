@@ -514,7 +514,7 @@ theorem card_le' (Sy : Sys Y F P h) (hQ : QuadMap) (X : Marks q x) (E : Finset �
   -- classes that are not translations
   have part1 : (Finset.univ.filter Nn).card ≤ M * (q + 1) ^ 2 := by
     let B := {i // Nn i}
-    let ar : B → Arc P h := fun i => ⟨(b i).e, (b i).f, (b i).T, (b i).T', (b i).L, i.2⟩
+    let ar : B → Arc P h := fun i => ⟨(b i).e, (b i).f, (b i).T, (b i).T', (b i).L, i.property⟩
     let rr : Setoid B := ⟨fun i j => (ar i).Rel Sy.pos (ar j), fun i => .inl (Arc.Eqv.refl _),
         fun r => r.symm, fun r r' => r.trans r'⟩
     let g : B → B := fun i => (⟦i⟧ : Quotient rr).out
@@ -526,9 +526,9 @@ theorem card_le' (Sy : Sys Y F P h) (hQ : QuadMap) (X : Marks q x) (E : Finset �
     have c1 : ((Finset.univ : Finset B).image g).card ≤ M := by
       set I := (Finset.univ : Finset B).image g with hI
       refine hM I.card (fun k => ar (I.equivFin.symm k)) (fun i j hij r => ?_) fun i => ⟨(hW
-          _).trans_le (le_wid Sy hQ (I.equivFin.symm i).1.2 (R _)), (hE _).1, (hE _).2⟩
-      obtain ⟨i', -, hi'⟩ := Finset.mem_image.1 (I.equivFin.symm i).2
-      obtain ⟨j', -, hj'⟩ := Finset.mem_image.1 (I.equivFin.symm j).2
+          _).trans_le (le_wid Sy hQ (I.equivFin.symm i).val.property (R _)), (hE _).1, (hE _).2⟩
+      obtain ⟨i', -, hi'⟩ := Finset.mem_image.1 (I.equivFin.symm i).property
+      obtain ⟨j', -, hj'⟩ := Finset.mem_image.1 (I.equivFin.symm j).property
       rw [← hi', ← hj'] at r
       have h1 := g2 _ _ r
       rw [hi', hj'] at h1
@@ -536,7 +536,7 @@ theorem card_le' (Sy : Sys Y F P h) (hQ : QuadMap) (X : Marks q x) (E : Finset �
     have c2 : ∀ a ∈ (Finset.univ : Finset B).image g, ((Finset.univ : Finset B).filter fun i => g
         i = a).card ≤ (q + 1) ^ 2 := fun a _ =>
       fiber Sy H X (ar a) _ (b := fun i : B => b i) (fun i => hb i) (fun i j hij => hr i j fun e
-          => hij (Subtype.ext e)) (fun i => R i) (fun i => hW i) fun i hi => ⟨i.2, by
+          => hij (Subtype.ext e)) (fun i => R i) (fun i => hW i) fun i hi => ⟨i.property, by
         have h1 := g1 i
         rw [(Finset.mem_filter.1 hi).2] at h1; exact h1⟩
     have c3 := Finset.card_le_mul_card_image (f := g) (Finset.univ : Finset B) _ c2

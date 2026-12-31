@@ -22,11 +22,11 @@ public lemma slice {m : ℕ} (hm : 1 ≤ m) {P : MvPolynomial (Fin (m + 1)) ℚ}
       ∀ (E : Type) [Field E] [CharZero E] (x : Fin (m + 1) → E),
         x 0 = 1 → aeval (x ∘ Fin.succ) q = aeval x P := by
   let rows : Fin (m + 1) → MvPolynomial (Fin m) ℚ := Fin.cons 1 X
-  let q := bind₁ rows P
+  let q := aeval rows P
   have he (E : Type) [Field E] [CharZero E] (x : Fin (m + 1) → E) (hx : x 0 = 1) :
       aeval (x ∘ Fin.succ) q = aeval x P := by
     dsimp only [q]
-    rw [aeval_bind₁]
+    rw [comp_aeval_apply]
     congr 2
     funext i
     induction i using Fin.cases <;> simp [rows, hx]

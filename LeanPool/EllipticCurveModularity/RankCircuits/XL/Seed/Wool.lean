@@ -137,7 +137,7 @@ lemma Flat.weave {p : Nat.Primes} (h : Flat K p) (f : Emb K → ZMod p) :
     intro v
     by_cases m : v ∈ above K p
     · obtain ⟨a,rfl⟩ := send (mem_above.mp m)
-      rw [Finsupp.coe_zero,Pi.zero_apply,post_halo,zpow_zero]
+      rw [FunLike.coe_zero,Pi.zero_apply,post_halo,zpow_zero]
       exact (ok a).1
     · exact fun _ ↦ l v m
   refine ⟨y,eq.symm ▸ ok,fun a ↦ ?_⟩
@@ -228,9 +228,9 @@ lemma hue_primary (h : Flat K p) (χ : DirichletCharacter ℂ p) (ne : χ ≠ 1)
       have q := D.bad_mono (sub_le_self _ (post p b).atom_nn) hw
       rw [p_bad,mem_above] at q
       obtain ⟨a,rfl⟩ := send q
-      rw [D.mem_bad,Finsupp.sub_apply,h.p_post,V.atom_apply] at hw
+      rw [D.mem_bad,sub_apply,h.p_post,V.atom_apply] at hw
       have na : post p b ≠ post p a := by intro e; simp [e] at hw
-      rw [Finsupp.sub_apply,h.p_post,V.atom_apply,ite_eq_right na,sub_zero,Units.val_mk0]
+      rw [sub_apply,h.p_post,V.atom_apply,ite_eq_right na,sub_zero,Units.val_mk0]
       simpa only [ite_eq_right (ne_of_apply_ne _ na),ZMod.val_one,Nat.cast_one] using c a
     · rw [Units.val_mk0,ne_eq, ← glow_eq_one, glow_hue,t.norm un]
       simpa using bad

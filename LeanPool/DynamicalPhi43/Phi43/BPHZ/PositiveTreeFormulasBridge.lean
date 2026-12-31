@@ -85,22 +85,22 @@ theorem hairerCanonicalData_integrate_comp_proj_eq {r : ℝ} (h0 : 0 < r) (h1 : 
     hairerConvolution_comp_proj_eq N hg, hairerKernelIncrementPairing_eq N _ _ hg]
 
 private theorem posBridge_iPsiSq_hom : 0 < homogeneity κ .iPsiSq ∧ ¬ 1 < homogeneity κ .iPsiSq := by
-  have h1 := κ.2.1
-  have h2 := κ.2.2
+  have h1 := κ.property.1
+  have h2 := κ.property.2
   constructor
   · simp only [homogeneity]; linarith
   · simp only [homogeneity]; linarith
 
 private theorem posBridge_iPsiCube_hom :
     0 < homogeneity κ .iPsiCube ∧ ¬ 1 < homogeneity κ .iPsiCube := by
-  have h1 := κ.2.1
-  have h2 := κ.2.2
+  have h1 := κ.property.1
+  have h2 := κ.property.2
   constructor
   · simp only [homogeneity]; linarith
   · simp only [homogeneity]; linarith
 
 private theorem posBridge_iPsi_gt_one : 1 < homogeneity κ .iPsi := by
-  have := κ.2.2
+  have := κ.property.2
   simp only [homogeneity]; linarith
 
 private theorem posBridge_localPsiSq (hn : ∀ z, noise.zeta z = ξ ω (spaceTimeProj z))

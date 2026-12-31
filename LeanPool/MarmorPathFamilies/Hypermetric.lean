@@ -33,7 +33,7 @@ namespace MarmorQ51
 /-! ## Finite-Support and Interval Summation Helpers -/
 
 private lemma sum_eq_add_three {m : ℕ} (hm : 3 ≤ m) (g : Fin m → ℤ)
-    (h0 : ∀ i : Fin m, 3 ≤ i.1 → g i = 0) :
+    (h0 : ∀ i : Fin m, 3 ≤ i.val → g i = 0) :
     ∑ i : Fin m, g i = g ⟨0, by omega⟩ + g ⟨1, by omega⟩ + g ⟨2, by omega⟩ := by
   let s : Finset (Fin m) := {⟨0, by omega⟩, ⟨1, by omega⟩, ⟨2, by omega⟩}
   have hsub : ∑ i ∈ s, g i = ∑ i : Fin m, g i := by
@@ -53,7 +53,7 @@ private lemma sum_eq_add_three {m : ℕ} (hm : 3 ≤ m) (g : Fin m → ℤ)
   simp [s, h01, h02, h12, add_assoc]
 
 private lemma sum_eq_add_two {m : ℕ} (hm : 2 ≤ m) (g : Fin m → ℤ)
-    (h0 : ∀ i : Fin m, 2 ≤ i.1 → g i = 0) :
+    (h0 : ∀ i : Fin m, 2 ≤ i.val → g i = 0) :
     ∑ i : Fin m, g i = g ⟨0, by omega⟩ + g ⟨1, by omega⟩ := by
   let s : Finset (Fin m) := {⟨0, by omega⟩, ⟨1, by omega⟩}
   have hsub : ∑ i ∈ s, g i = ∑ i : Fin m, g i := by
@@ -71,11 +71,11 @@ private lemma sum_eq_add_two {m : ℕ} (hm : 2 ≤ m) (g : Fin m → ℤ)
   simp [s, h01]
 
 private lemma sum_indicator_Ico (n lo hi : ℕ) (hlo : lo ≤ hi) (hhi : hi ≤ n) :
-    (∑ i : Fin n, if lo ≤ i.1 ∧ i.1 < hi then (1 : ℤ) else 0) = (hi : ℤ) - (lo : ℤ) := by
+    (∑ i : Fin n, if lo ≤ i.val ∧ i.val < hi then (1 : ℤ) else 0) = (hi : ℤ) - (lo : ℤ) := by
   rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one]
-  have hcard : (Finset.univ.filter fun i : Fin n => lo ≤ i.1 ∧ i.1 < hi).card = hi - lo := by
+  have hcard : (Finset.univ.filter fun i : Fin n => lo ≤ i.val ∧ i.val < hi).card = hi - lo := by
     rw [← Nat.card_Ico lo hi]
-    refine Finset.card_bij (fun i _ => i.1) ?_ ?_ ?_
+    refine Finset.card_bij (fun i _ => i.val) ?_ ?_ ?_
     · intro i hmem
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hmem
       exact Finset.mem_Ico.mpr hmem
@@ -95,7 +95,7 @@ theorem two_d_le_a {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
     (hn : 3 ≤ n) (hA : IsExtremalFamily n k l₁ l₂ A) :
     2 * ((l₁ : ℤ) - (l₂ : ℤ)) ≤ (k : ℤ) - (l₂ : ℤ) := by
   let w : Fin n → ℤ := fun i =>
-    if i.1 = 0 then 1 else if i.1 = 1 then -1 else if i.1 = 2 then 1 else 0
+    if i.val = 0 then 1 else if i.val = 1 then -1 else if i.val = 2 then 1 else 0
   have hS : weightSum w = 2 * 0 + 1 := by
     unfold weightSum
     rw [sum_eq_add_three hn w (fun i hi => by dsimp only [w]; omega)]
@@ -107,10 +107,10 @@ theorem two_d_le_a {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
   have hadj : adjSum w = -2 := by
     unfold adjSum
     rw [sum_eq_add_two (by omega)
-      (fun t : Fin (n - 1) => w ⟨t.1, by omega⟩ * w ⟨t.1 + 1, by omega⟩)
+      (fun t : Fin (n - 1) => w ⟨t.val, by omega⟩ * w ⟨t.val + 1, by omega⟩)
       (fun t ht => by
-        have h0 : w ⟨t.1 + 1, by omega⟩ = 0 := by
-          simp [w, show t.1 + 1 ≠ 2 by omega]
+        have h0 : w ⟨t.val + 1, by omega⟩ = 0 := by
+          simp [w, show t.val + 1 ≠ 2 by omega]
           omega
         rw [h0, mul_zero])]
     norm_num [w]
@@ -123,7 +123,7 @@ theorem two_d_le_a {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
 theorem three_a_sub_two_d_le_n {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin n)}
     (hn : 3 ≤ n) (hA : IsExtremalFamily n k l₁ l₂ A) :
     3 * ((k : ℤ) - (l₂ : ℤ)) - 2 * ((l₁ : ℤ) - (l₂ : ℤ)) ≤ (n : ℤ) := by
-  let w : Fin n → ℤ := fun i => if i.1 < 3 then 1 else 0
+  let w : Fin n → ℤ := fun i => if i.val < 3 then 1 else 0
   have hS : weightSum w = 2 * 1 + 1 := by
     unfold weightSum
     rw [sum_eq_add_three hn w (fun i hi => by dsimp only [w]; split_ifs <;> omega)]
@@ -135,7 +135,7 @@ theorem three_a_sub_two_d_le_n {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin 
   have hadj : adjSum w = 2 := by
     unfold adjSum
     rw [sum_eq_add_two (by omega)
-      (fun t : Fin (n - 1) => w ⟨t.1, by omega⟩ * w ⟨t.1 + 1, by omega⟩)
+      (fun t : Fin (n - 1) => w ⟨t.val, by omega⟩ * w ⟨t.val + 1, by omega⟩)
       (fun t ht => by dsimp only [w]; split_ifs <;> omega)]
     norm_num [w]
   have hbound := hypermetric_bound hA 1 w hS
@@ -144,9 +144,9 @@ theorem three_a_sub_two_d_le_n {n k l₁ l₂ : ℕ} {A : Fin n → Finset (Fin 
 
 /-- Separated block vector `w^(r) = (1^{r+1}, 0, (-1)^r, 0, …)` of length `n`. -/
 def blockVec (n r : ℕ) (i : Fin n) : ℤ :=
-  if i.1 < r + 1 then 1
-  else if i.1 = r + 1 then 0
-  else if i.1 < 2 * r + 2 then -1
+  if i.val < r + 1 then 1
+  else if i.val = r + 1 then 0
+  else if i.val < 2 * r + 2 then -1
   else 0
 
 /-- Applying Lemma 2 with `c = 0` and `blockVec n r` yields `r a + (2r - 1) d ≥ 0`
@@ -158,8 +158,8 @@ theorem block_inequality {n k l₁ l₂ r : ℕ} {A : Fin n → Finset (Fin n)}
     unfold weightSum
     have hrew : ∀ i : Fin n,
         blockVec n r i =
-          (if 0 ≤ i.1 ∧ i.1 < r + 1 then (1 : ℤ) else 0) -
-          (if r + 2 ≤ i.1 ∧ i.1 < 2 * r + 2 then (1 : ℤ) else 0) := by
+          (if 0 ≤ i.val ∧ i.val < r + 1 then (1 : ℤ) else 0) -
+          (if r + 2 ≤ i.val ∧ i.val < 2 * r + 2 then (1 : ℤ) else 0) := by
       intro i
       unfold blockVec
       split_ifs <;> omega
@@ -171,8 +171,8 @@ theorem block_inequality {n k l₁ l₂ r : ℕ} {A : Fin n → Finset (Fin n)}
   have hsq : (∑ i : Fin n, blockVec n r i ^ 2) = 2 * (r : ℤ) + 1 := by
     have hrew : ∀ i : Fin n,
         blockVec n r i ^ 2 =
-          (if 0 ≤ i.1 ∧ i.1 < r + 1 then (1 : ℤ) else 0) +
-          (if r + 2 ≤ i.1 ∧ i.1 < 2 * r + 2 then (1 : ℤ) else 0) := by
+          (if 0 ≤ i.val ∧ i.val < r + 1 then (1 : ℤ) else 0) +
+          (if r + 2 ≤ i.val ∧ i.val < 2 * r + 2 then (1 : ℤ) else 0) := by
       intro i
       unfold blockVec
       split_ifs <;> omega
@@ -184,9 +184,9 @@ theorem block_inequality {n k l₁ l₂ r : ℕ} {A : Fin n → Finset (Fin n)}
   have hadj : adjSum (blockVec n r) = 2 * (r : ℤ) - 1 := by
     unfold adjSum
     have hrew : ∀ t : Fin (n - 1),
-        blockVec n r ⟨t.1, by omega⟩ * blockVec n r ⟨t.1 + 1, by omega⟩ =
-          (if 0 ≤ t.1 ∧ t.1 < r then (1 : ℤ) else 0) +
-          (if r + 2 ≤ t.1 ∧ t.1 < 2 * r + 1 then (1 : ℤ) else 0) := by
+        blockVec n r ⟨t.val, by omega⟩ * blockVec n r ⟨t.val + 1, by omega⟩ =
+          (if 0 ≤ t.val ∧ t.val < r then (1 : ℤ) else 0) +
+          (if r + 2 ≤ t.val ∧ t.val < 2 * r + 1 then (1 : ℤ) else 0) := by
       intro t
       simp only [blockVec]
       split_ifs <;> omega

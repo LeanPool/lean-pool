@@ -117,8 +117,8 @@ theorem cycTreg_latticeMeasure (hν : Good ν) (g : LatticeAut d) (hg : g.toEqui
     · intro h; rw [h, hg]
   unfold ElboimSly.cycTreg
   apply le_antisymm
-  · refine le_iInf fun k => iInf_le_of_le ⟨k.1, k.2.1, (hiff k.1).2 k.2.2⟩ le_rfl
-  · refine le_iInf fun k => iInf_le_of_le ⟨k.1, k.2.1, (hiff k.1).1 k.2.2⟩ le_rfl
+  · refine le_iInf fun k => iInf_le_of_le ⟨k.val, k.property.1, (hiff k.val).2 k.property.2⟩ le_rfl
+  · refine le_iInf fun k => iInf_le_of_le ⟨k.val, k.property.1, (hiff k.val).1 k.property.2⟩ le_rfl
 
 theorem regenWalk_latticeMeasure {ν : ℕ → Measure (RingSpace d β)} (hν : ∀ k, Good (ν k))
     (g : LatticeAut d) (hg : g.toEquiv 0 = 0) (t : ℝ≥0) :

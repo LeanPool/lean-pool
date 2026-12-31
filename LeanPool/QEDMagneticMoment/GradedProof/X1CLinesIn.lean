@@ -63,15 +63,15 @@ theorem key_inl_lt_iff (he : IsShuffle e) (a b : Wick.PhotonSlot (leftKinds κ e
     Wick.photonKey (psSplit κ e (.inl a)) < Wick.photonKey (psSplit κ e (.inl b)) ↔
       Wick.photonKey a < Wick.photonKey b :=
   key_lt_iff_of_strictMono he.left a.1 b.1
-    (lt_of_lt_of_le a.2.2 (QED.TwoLoop.Chord.photonSlots_le_two _))
-    (lt_of_lt_of_le b.2.2 (QED.TwoLoop.Chord.photonSlots_le_two _))
+    (lt_of_lt_of_le a.2.isLt (QED.TwoLoop.Chord.photonSlots_le_two _))
+    (lt_of_lt_of_le b.2.isLt (QED.TwoLoop.Chord.photonSlots_le_two _))
 
 theorem key_inr_lt_iff (he : IsShuffle e) (a b : Wick.PhotonSlot (rightKinds κ e)) :
     Wick.photonKey (psSplit κ e (.inr a)) < Wick.photonKey (psSplit κ e (.inr b)) ↔
       Wick.photonKey a < Wick.photonKey b :=
   key_lt_iff_of_strictMono he.right a.1 b.1
-    (lt_of_lt_of_le a.2.2 (QED.TwoLoop.Chord.photonSlots_le_two _))
-    (lt_of_lt_of_le b.2.2 (QED.TwoLoop.Chord.photonSlots_le_two _))
+    (lt_of_lt_of_le a.2.isLt (QED.TwoLoop.Chord.photonSlots_le_two _))
+    (lt_of_lt_of_le b.2.isLt (QED.TwoLoop.Chord.photonSlots_le_two _))
 
 /-! ### The photon lines of a leg gluing -/
 
@@ -79,62 +79,62 @@ section Photon
 
 variable {nf₁ nf₂ nf : ℕ} {C₁ : Contraction nf₁ nA (leftKinds κ e)}
   {C₂ : Contraction nf₂ 0 (rightKinds κ e)} {C : Contraction nf nA κ}
-  (hC : C.1.2 = dsum (pL κ e nA) C₁.1.2 C₂.1.2)
+  (hC : C.val.2 = dsum (pL κ e nA) C₁.val.2 C₂.val.2)
 
 include hC
 
 theorem photon_left (a : Wick.PhotonSlot (leftKinds κ e)) :
-    C.1.2 (.inr (psSplit κ e (.inl a))) = pL κ e nA (.inl (C₁.1.2 (.inr a))) := by
+    C.val.2 (.inr (psSplit κ e (.inl a))) = pL κ e nA (.inl (C₁.val.2 (.inr a))) := by
   rw [hC]
-  exact dsum_apply_inl (pL κ e nA) C₁.1.2 C₂.1.2 (.inr a)
+  exact dsum_apply_inl (pL κ e nA) C₁.val.2 C₂.val.2 (.inr a)
 
 theorem photon_right (a : Wick.PhotonSlot (rightKinds κ e)) :
-    C.1.2 (.inr (psSplit κ e (.inr a))) = pL κ e nA (.inr (C₂.1.2 (.inr a))) := by
+    C.val.2 (.inr (psSplit κ e (.inr a))) = pL κ e nA (.inr (C₂.val.2 (.inr a))) := by
   rw [hC]
-  exact dsum_apply_inr (pL κ e nA) C₁.1.2 C₂.1.2 (.inr a)
+  exact dsum_apply_inr (pL κ e nA) C₁.val.2 C₂.val.2 (.inr a)
 
 variable (he : IsShuffle e)
 
 theorem photon_left_line (g : PhotonLine C₁) :
-    C.1.2 (.inr (psSplit κ e (.inl g.1))) = .inr (psSplit κ e (.inl g.head)) := by
+    C.val.2 (.inr (psSplit κ e (.inl g.val))) = .inr (psSplit κ e (.inl g.head)) := by
   rw [photon_left hC, apply_inr_photonLine, pL_inl_inr]
 
 theorem photon_right_line (g : PhotonLine C₂) :
-    C.1.2 (.inr (psSplit κ e (.inr g.1))) = .inr (psSplit κ e (.inr g.head)) := by
+    C.val.2 (.inr (psSplit κ e (.inr g.val))) = .inr (psSplit κ e (.inr g.head)) := by
   rw [photon_right hC, apply_inr_photonLine, pL_inr_inr]
 
 /-- The photon lines of the pieces, as photon lines of `C`. -/
 def photonLineMap : PhotonLine C₁ ⊕ PhotonLine C₂ → PhotonLine C
-  | .inl g => ⟨psSplit κ e (.inl g.1), ⟨psSplit κ e (.inl g.head), photon_left_line hC g,
+  | .inl g => ⟨psSplit κ e (.inl g.val), ⟨psSplit κ e (.inl g.head), photon_left_line hC g,
       (key_inl_lt_iff he _ _).2 (photonKey_lt_head g)⟩⟩
-  | .inr g => ⟨psSplit κ e (.inr g.1), ⟨psSplit κ e (.inr g.head), photon_right_line hC g,
+  | .inr g => ⟨psSplit κ e (.inr g.val), ⟨psSplit κ e (.inr g.head), photon_right_line hC g,
       (key_inr_lt_iff he _ _).2 (photonKey_lt_head g)⟩⟩
 
 theorem photonLineMap_left (g : PhotonLine C₁) :
-    (photonLineMap hC he (.inl g)).1 = psSplit κ e (.inl g.1) ∧
+    (photonLineMap hC he (.inl g)).val = psSplit κ e (.inl g.val) ∧
       (photonLineMap hC he (.inl g)).head = psSplit κ e (.inl g.head) :=
   ⟨rfl, head_eq _ (photon_left_line hC g)⟩
 
 theorem photonLineMap_right (g : PhotonLine C₂) :
-    (photonLineMap hC he (.inr g)).1 = psSplit κ e (.inr g.1) ∧
+    (photonLineMap hC he (.inr g)).val = psSplit κ e (.inr g.val) ∧
       (photonLineMap hC he (.inr g)).head = psSplit κ e (.inr g.head) :=
   ⟨rfl, head_eq _ (photon_right_line hC g)⟩
 
 theorem photonLineMap_bijective : Function.Bijective (photonLineMap hC he) := by
   constructor
   · rintro (g | g) (g' | g') h <;>
-      have h' := congrArg (fun x : PhotonLine C => (psSplit κ e).symm x.1) h <;>
+      have h' := congrArg (fun x : PhotonLine C => (psSplit κ e).symm x.val) h <;>
       simp only [ne_eq, photonLineMap, psSplit_inl, psSplit_inr, EmbeddingLike.apply_eq_iff_eq,
         Sigma.mk.injEq, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, false_and] at h'
     · exact congrArg Sum.inl (Subtype.ext (Sigma.ext h'.1 h'.2))
     · exact congrArg Sum.inr (Subtype.ext (Sigma.ext h'.1 h'.2))
   · intro s
-    obtain ⟨b, hb, hk⟩ := s.2
-    obtain ⟨x, hx⟩ := (psSplit κ e).surjective s.1
+    obtain ⟨b, hb, hk⟩ := s.property
+    obtain ⟨x, hx⟩ := (psSplit κ e).surjective s.val
     rcases x with a | a
     · have h1 := photon_left hC a
       rw [hx, hb] at h1
-      rcases h2 : C₁.1.2 (.inr a) with j | a'
+      rcases h2 : C₁.val.2 (.inr a) with j | a'
       · rw [h2] at h1
         exact absurd h1 (by simp)
       · rw [h2] at h1
@@ -143,7 +143,7 @@ theorem photonLineMap_bijective : Function.Bijective (photonLineMap hC he) := by
         exact ⟨.inl ⟨a, a', h2, hk⟩, Subtype.ext hx⟩
     · have h1 := photon_right hC a
       rw [hx, hb] at h1
-      rcases h2 : C₂.1.2 (.inr a) with j | a'
+      rcases h2 : C₂.val.2 (.inr a) with j | a'
       · exact j.elim0
       · rw [h2] at h1
         have hb' : b = psSplit κ e (.inr a') := Sum.inr_injective h1
@@ -165,41 +165,41 @@ section FermionIn
 
 variable (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c)
 
-theorem glueIn_bridge (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) :
-    (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl a))) = .inr (fvSplit κ e (.inr c)) := by
+theorem glueIn_bridge (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) :
+    (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl a))) = .inr (fvSplit κ e (.inr c)) := by
   rw [← fL_inl_inr, glueIn_left_ext C₁ C₂ ha, hc]
   rfl
 
-theorem glueIn_left' {t s : Wick.FermionVertex (leftKinds κ e)} (h : C₁.1.1 (.inr t) = .inr s) :
-    (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl t))) = .inr (fvSplit κ e (.inl s)) := by
+theorem glueIn_left' {t s : Wick.FermionVertex (leftKinds κ e)} (h : C₁.val.1 (.inr t) = .inr s) :
+    (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl t))) = .inr (fvSplit κ e (.inl s)) := by
   rw [← fL_inl_inr, glueIn_left C₁ C₂ h]
 
-theorem glueIn_right' {t s : Wick.FermionVertex (rightKinds κ e)} (h : C₂.1.1 (.inr t) = .inr s) :
-    (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr t))) = .inr (fvSplit κ e (.inr s)) := by
+theorem glueIn_right' {t s : Wick.FermionVertex (rightKinds κ e)} (h : C₂.val.1 (.inr t) = .inr s) :
+    (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr t))) = .inr (fvSplit κ e (.inr s)) := by
   rw [glueIn_right, h]
   rfl
 
 include ha hc in
 /-- The fermion lines of the pieces and the bridge, as fermion lines of `glueIn e C₁ C₂`. -/
 def fermionLineIn : FermionLine C₁ ⊕ FermionLine C₂ ⊕ Unit → FermionLine (glueIn e C₁ C₂)
-  | .inl f => ⟨fvSplit κ e (.inl f.1), by
-      obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.2
+  | .inl f => ⟨fvSplit κ e (.inl f.val), by
+      obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.property
       rw [glueIn_left' C₁ C₂ hs]; rfl⟩
-  | .inr (.inl f) => ⟨fvSplit κ e (.inr f.1), by
-      obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.2
+  | .inr (.inl f) => ⟨fvSplit κ e (.inr f.val), by
+      obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.property
       rw [glueIn_right' C₁ C₂ hs]; rfl⟩
   | .inr (.inr _) => ⟨fvSplit κ e (.inl a), by rw [glueIn_bridge C₁ C₂ ha hc]; rfl⟩
 
 theorem fermionLineIn_bijective : Function.Bijective (fermionLineIn C₁ C₂ ha hc) := by
   constructor
-  · have hne : ∀ f : FermionLine C₁, f.1 ≠ a := fun f hf => by
-      have := f.2
+  · have hne : ∀ f : FermionLine C₁, f.val ≠ a := fun f hf => by
+      have := f.property
       rw [hf, ha] at this
       exact absurd this (by simp)
     rintro (f | f | ⟨⟩) (f' | f' | ⟨⟩) h <;>
-      have h' := congrArg (fun x : FermionLine (glueIn e C₁ C₂) => (fvSplit κ e).symm x.1) h <;>
+      have h' := congrArg (fun x : FermionLine (glueIn e C₁ C₂) => (fvSplit κ e).symm x.val) h <;>
       simp only [ne_eq, fermionLineIn, fvSplit_inl, fvSplit_inr, EmbeddingLike.apply_eq_iff_eq,
         Subtype.mk.injEq, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq] at h'
     · exact congrArg Sum.inl (Subtype.ext (Subtype.ext h'))
@@ -208,19 +208,19 @@ theorem fermionLineIn_bijective : Function.Bijective (fermionLineIn C₁ C₂ ha
     · exact absurd (Subtype.ext h'.symm) (hne f')
     · rfl
   · intro f
-    obtain ⟨x, hx⟩ := (fvSplit κ e).surjective f.1
+    obtain ⟨x, hx⟩ := (fvSplit κ e).surjective f.val
     rcases x with t | t
-    · by_cases ht : (C₁.1.1 (.inr t)).isRight
+    · by_cases ht : (C₁.val.1 (.inr t)).isRight
       · exact ⟨.inl ⟨t, ht⟩, Subtype.ext hx⟩
       · obtain ⟨i, hi⟩ := Sum.isLeft_iff.mp (Sum.not_isRight.mp ht)
         have : t = a := by
           have h2 := hi.trans ((congrArg Sum.inl (Subsingleton.elim i 0)).trans ha.symm)
-          exact Sum.inr_injective (C₁.1.1.injective h2)
+          exact Sum.inr_injective (C₁.val.1.injective h2)
         subst this
         exact ⟨.inr (.inr ()), Subtype.ext hx⟩
-    · have hf := f.2
+    · have hf := f.property
       rw [← hx, glueIn_right] at hf
-      rcases h2 : C₂.1.1 (.inr t) with i | s
+      rcases h2 : C₂.val.1 (.inr t) with i | s
       · rw [h2] at hf
         exact absurd hf (by simp [fR])
       · exact ⟨.inr (.inl ⟨t, by rw [h2]; rfl⟩), Subtype.ext hx⟩
@@ -232,12 +232,12 @@ noncomputable def fermionLineInEquiv :
 
 theorem fermionLineIn_left_tail (f : FermionLine C₁) :
     (fermionLineIn C₁ C₂ ha hc (.inl f)).tail = fvSplit κ e (.inl f.tail) := by
-  obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.2
+  obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.property
   rw [tail_eq _ (glueIn_left' C₁ C₂ hs), tail_eq _ hs]
 
 theorem fermionLineIn_right_tail (f : FermionLine C₂) :
     (fermionLineIn C₁ C₂ ha hc (.inr (.inl f))).tail = fvSplit κ e (.inr f.tail) := by
-  obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.2
+  obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.property
   rw [tail_eq _ (glueIn_right' C₁ C₂ hs), tail_eq _ hs]
 
 theorem fermionLineIn_bridge_tail :
@@ -274,12 +274,12 @@ def sumBridgeF {F₁ F₂ P₁ P₂ F P : Type*} (fE : F₁ ⊕ F₂ ⊕ Unit �
 
 variable (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) (he : IsShuffle e)
 
 /-- **The lines of `glueIn e C₁ C₂`**: those of `C₁`, those of `C₂`, and the bridge from the
 vertex of `c` to the vertex of `a`. -/
 noncomputable def lineSplitIn :
-    LineSplit (glueIn e C₁ C₂) C₁ C₂ (e (.inr c.1)) (e (.inl a.1)) where
+    LineSplit (glueIn e C₁ C₂) C₁ C₂ (e (.inr c.val)) (e (.inl a.val)) where
   equiv := sumBridgeF (fermionLineInEquiv C₁ C₂ ha hc) (photonLineSplit (C := glueIn e C₁ C₂)
     (C₁ := C₁) (C₂ := C₂) rfl he)
   ends_left := by

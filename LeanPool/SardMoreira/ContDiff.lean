@@ -253,8 +253,8 @@ theorem OpenPartialHomeomorph.iteratedFDeriv_symm_eq_taylorLeftInv [CompleteSpac
   congr 3 with c : 1
   · rw [ih]
     · simp [ftaylorSeries]
-    · exact le_trans (mod_cast c.2.le) hi
-    · exact fun hc ↦ hf' <| hc.trans c.2
+    · exact le_trans (mod_cast c.property.le) hi
+    · exact fun hc ↦ hf' <| hc.trans c.property
   · simp [ftaylorSeries, iteratedFDeriv_one_eq, f.fderiv_symm hy (hf' c.pos)]
 
 namespace FormalMultilinearSeries

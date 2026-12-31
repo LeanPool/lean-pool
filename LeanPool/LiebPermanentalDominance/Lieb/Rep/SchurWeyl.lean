@@ -192,8 +192,8 @@ theorem centralIdempotent_eq_sum_conj (p : Nat.Partition n) :
     centralIdempotent p = (spechtChar p 1 / (n.factorial : ℂ)) ^ 2 •
       ∑ g : Perm (Fin n), single g (1 : ℂ) * youngSymmetrizer p * single g⁻¹ 1 := by
   ext h
-  rw [coeff_centralIdempotent, coeff_smul, Finsupp.smul_apply, smul_eq_mul, coeff_sum,
-    Finsupp.finsetSum_apply]
+  rw [coeff_centralIdempotent, coeff_smul, _root_.smul_apply, smul_eq_mul, coeff_sum,
+    _root_.sum_apply]
   have hsum : ∑ g : Perm (Fin n), (single g (1 : ℂ) * youngSymmetrizer p * single g⁻¹ 1).coeff h
       = youngKappa p * spechtChar p h := by
     rw [← spechtChar_inv p h, youngKappa_mul_spechtChar, inv_inv]
@@ -210,7 +210,7 @@ theorem tensorAction_youngSymmetrizer_eq_zero (p : Nat.Partition n)
   ext f g
   rw [Matrix.zero_apply]
   let e : Fin ((YoungDiagram.ofPartition p).colLen 0) → Fin n := fun j =>
-    (tabCell p).symm ⟨(j.1, 0), YoungDiagram.mem_iff_lt_colLen.2 j.2⟩
+    (tabCell p).symm ⟨(j.val, 0), YoungDiagram.mem_iff_lt_colLen.2 j.isLt⟩
   obtain ⟨j₁, j₂, hne, heq⟩ := Fintype.exists_ne_map_eq_of_card_lt (f ∘ e) (by simpa using hd)
   have hab : e j₁ ≠ e j₂ := by
     intro h
@@ -445,7 +445,7 @@ theorem fin_append_eq_of_lt {α : Type*} {m k : ℕ} (a : Fin m → α) (b b' : 
 theorem fin_append_zero_of_not_lt {m k : ℕ} (a : Fin m → ℂ) {r : Fin (m + k)}
     (h : ¬ (r : ℕ) < m) : Fin.append a (0 : Fin k → ℂ) r = 0 := by
   induction r using Fin.addCases with
-  | left r => exact absurd (by rw [Fin.val_castAdd]; exact r.2) h
+  | left r => exact absurd (by rw [Fin.val_castAdd]; exact r.isLt) h
   | right r => rw [Fin.append_right, Pi.zero_apply]
 
 /-- Loewner monotonicity of `I_p` in the complex order. -/
@@ -953,7 +953,7 @@ theorem twistAction_apply (x : MonoidAlgebra ℂ (Perm (Fin n))) (f g : Fin n �
   | add x y hx hy =>
     rw [map_add, Matrix.add_apply, hx, hy, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun π _ => ?_
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, _root_.add_apply]
     ring
   | single σ r =>
     rw [twistAction_single, Finset.sum_eq_single σ]
@@ -982,7 +982,7 @@ theorem mul_permTensorMat_apply (M : Matrix (Fin n → Fin d) (Fin n → Fin d) 
 /-- The column of a tableau cell lies below the length of the first row. -/
 theorem colOf_tabCell_lt_rowLen (p : Nat.Partition n) (i : Fin n) :
     YoungTab.colOf (tabCell p) i < (YoungDiagram.ofPartition p).rowLen 0 := by
-  have h := (tabCell p i).2
+  have h := (tabCell p i).property
   have h0 : (0, ((tabCell p i : (YoungDiagram.ofPartition p).cells) : ℕ × ℕ).2) ∈
       YoungDiagram.ofPartition p :=
     (YoungDiagram.ofPartition p).up_left_mem (Nat.zero_le _) le_rfl h
@@ -1124,7 +1124,7 @@ theorem tensorAction_apply (x : MonoidAlgebra ℂ (Perm (Fin n))) (f g : Fin n �
   | add x y hx hy =>
     rw [map_add, Matrix.add_apply, hx, hy, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun π _ => ?_
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, _root_.add_apply]
     ring
   | single σ r =>
     rw [tensorAction_single, Finset.sum_eq_single σ]
@@ -1136,7 +1136,7 @@ theorem tensorAction_apply (x : MonoidAlgebra ℂ (Perm (Fin n))) (f g : Fin n �
 /-- The row of a tableau cell lies below the length of the first column. -/
 theorem rowOf_tabCell_lt_colLen (p : Nat.Partition n) (i : Fin n) :
     YoungTab.rowOf (tabCell p) i < (YoungDiagram.ofPartition p).colLen 0 := by
-  have h := (tabCell p i).2
+  have h := (tabCell p i).property
   have h0 : (((tabCell p i : (YoungDiagram.ofPartition p).cells) : ℕ × ℕ).1, 0) ∈
       YoungDiagram.ofPartition p :=
     (YoungDiagram.ofPartition p).up_left_mem le_rfl (Nat.zero_le _) h
@@ -1197,14 +1197,14 @@ theorem algHom_centralIdempotent_eq_zero {l : ℕ} {A : Type*} [Ring A] [Algebra
 /-- The cell `(i, 0)` of the first column. -/
 theorem firstCol_mem {l : ℕ} (α : Nat.Partition l)
     (j : Fin ((YoungDiagram.ofPartition α).colLen 0)) :
-    (j.1, 0) ∈ YoungDiagram.ofPartition α :=
-  YoungDiagram.mem_iff_lt_colLen.2 j.2
+    (j.val, 0) ∈ YoungDiagram.ofPartition α :=
+  YoungDiagram.mem_iff_lt_colLen.2 j.isLt
 
 /-- The cell `(0, j)` of the first row. -/
 theorem firstRow_mem {l : ℕ} (α : Nat.Partition l)
     (j : Fin ((YoungDiagram.ofPartition α).rowLen 0)) :
-    (0, j.1) ∈ YoungDiagram.ofPartition α :=
-  YoungDiagram.mem_iff_lt_rowLen.2 j.2
+    (0, j.val) ∈ YoungDiagram.ofPartition α :=
+  YoungDiagram.mem_iff_lt_rowLen.2 j.isLt
 
 /-- **Width vanishing in the first block** (sign-twisted action). -/
 theorem twistAction_blockLeftAlg_youngSymmetrizer (hm : m ≤ n) (α : Nat.Partition m)
@@ -1213,7 +1213,7 @@ theorem twistAction_blockLeftAlg_youngSymmetrizer (hm : m ≤ n) (α : Nat.Parti
   ext f g
   rw [Matrix.zero_apply]
   let e : Fin ((YoungDiagram.ofPartition α).rowLen 0) → Fin m := fun j =>
-    (tabCell α).symm ⟨(0, j.1), firstRow_mem α j⟩
+    (tabCell α).symm ⟨(0, j.val), firstRow_mem α j⟩
   obtain ⟨j₁, j₂, hne, hgt⟩ :=
     exists_swap_comp_eq (fun j => blockEquiv hm (Sum.inl (e j))) g hd
   have hab : e j₁ ≠ e j₂ := by
@@ -1242,7 +1242,7 @@ theorem twistAction_blockRightAlg_youngSymmetrizer (hm : m ≤ n) (β : Nat.Part
   ext f g
   rw [Matrix.zero_apply]
   let e : Fin ((YoungDiagram.ofPartition β).rowLen 0) → Fin (n - m) := fun j =>
-    (tabCell β).symm ⟨(0, j.1), firstRow_mem β j⟩
+    (tabCell β).symm ⟨(0, j.val), firstRow_mem β j⟩
   obtain ⟨j₁, j₂, hne, hgt⟩ :=
     exists_swap_comp_eq (fun j => blockEquiv hm (Sum.inr (e j))) g hd
   have hab : e j₁ ≠ e j₂ := by
@@ -1271,7 +1271,7 @@ theorem tensorAction_blockLeftAlg_youngSymmetrizer (hm : m ≤ n) (α : Nat.Part
   ext f g
   rw [Matrix.zero_apply]
   let e : Fin ((YoungDiagram.ofPartition α).colLen 0) → Fin m := fun j =>
-    (tabCell α).symm ⟨(j.1, 0), firstCol_mem α j⟩
+    (tabCell α).symm ⟨(j.val, 0), firstCol_mem α j⟩
   obtain ⟨j₁, j₂, hne, hft⟩ :=
     exists_swap_comp_eq (fun j => blockEquiv hm (Sum.inl (e j))) f hd
   have hab : e j₁ ≠ e j₂ := by
@@ -1301,7 +1301,7 @@ theorem tensorAction_blockRightAlg_youngSymmetrizer (hm : m ≤ n) (β : Nat.Par
   ext f g
   rw [Matrix.zero_apply]
   let e : Fin ((YoungDiagram.ofPartition β).colLen 0) → Fin (n - m) := fun j =>
-    (tabCell β).symm ⟨(j.1, 0), firstCol_mem β j⟩
+    (tabCell β).symm ⟨(j.val, 0), firstCol_mem β j⟩
   obtain ⟨j₁, j₂, hne, hft⟩ :=
     exists_swap_comp_eq (fun j => blockEquiv hm (Sum.inr (e j))) f hd
   have hab : e j₁ ≠ e j₂ := by
@@ -1344,13 +1344,13 @@ theorem sum_coeff_smul_single_mul {ι : Type*} (s : Finset ι) (c : ι → ℂ) 
     (F : Perm (Fin n) → ℂ) :
     ∑ g : Perm (Fin n), (∑ i ∈ s, c i • single (b i) (1 : ℂ)).coeff g * F g =
       ∑ i ∈ s, c i * F (b i) := by
-  simp_rw [coeff_sum, Finsupp.finsetSum_apply, Finset.sum_mul]
+  simp_rw [coeff_sum, _root_.sum_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (b i)]
-  · rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  · rw [coeff_smul, _root_.smul_apply, coeff_single, Finsupp.single_eq_same, smul_eq_mul, mul_one]
   · intro g _ hg
-    rw [coeff_smul, Finsupp.smul_apply, coeff_single, Finsupp.single_eq_of_ne hg,
+    rw [coeff_smul, _root_.smul_apply, coeff_single, Finsupp.single_eq_of_ne hg,
       smul_zero, zero_mul]
   · simp
 
@@ -1364,7 +1364,7 @@ theorem trace_spechtAct_centralIdempotent_mul_block (hm : m ≤ n) (p : Nat.Part
   have hact : spechtAct p (centralIdempotent p * Y) = spechtAct p Y := by
     refine LinearMap.ext fun v => Subtype.ext ?_
     rw [spechtAct_apply_coe, spechtAct_apply_coe, mul_assoc]
-    have := centralIdempotent_mul_apply p p ⟨Y * v, mul_mem_spechtSpace p Y v.2⟩
+    have := centralIdempotent_mul_apply p p ⟨Y * v, mul_mem_spechtSpace p Y v.property⟩
     simp only [↓reduceIte, one_smul] at this
     exact this
   have hY : Y = ∑ x : Perm (Fin m) × Perm (Fin (n - m)),

@@ -60,7 +60,8 @@ private theorem hsub :
         ∀ (hq : ProperBandQuadruple q), ∀ (hpos : 0 < (q i.succ).1),
         let C' : BandCircle := ⟨⟨q i.succ,
           ⟨Or.inl hpos, q, hq.1, i.succ, rfl⟩⟩, hpos⟩
-        TileSubodometer bundle.normalizedCircle.1.1 C'.1.1 bundle.normalizedRoot (bundle.pieces i
+        TileSubodometer bundle.normalizedCircle.val.val C'.val.val bundle.normalizedRoot
+          (bundle.pieces i
             e) bundle.normalizedRootFunction (bundle.functions i e) ) := by
   classical
   intro C D T N h k x bundle q i e hq hpos C'
@@ -85,8 +86,8 @@ private theorem hsize :
         ∀ (hq : ProperBandQuadruple q), ∀ (hpos : 0 < (q i.succ).1),
         let C' : BandCircle := ⟨⟨q i.succ,
           ⟨Or.inl hpos, q, hq.1, i.succ, rfl⟩⟩, hpos⟩
-        Int.toNat bundle.normalizedCircle.1.1.1 + Int.toNat C'.1.1.1 < Int.toNat
-            bundle.normalizedCircle.1.1.1 + Int.toNat bundle.normalizedCircle.1.1.1 ) := by
+        Int.toNat bundle.normalizedCircle.val.val.1 + Int.toNat C'.val.val.1 < Int.toNat
+            bundle.normalizedCircle.val.val.1 + Int.toNat bundle.normalizedCircle.val.val.1 ) := by
   classical
   intro C D T N h k x bundle q i hq hpos C'
   have hlt := hq.2 i
@@ -165,7 +166,7 @@ private theorem hxFixed :
             placement.layout.v placement.centralIndex)) → ((FootprintVertices
             (SubtileOccurrenceInterpretation placement.layout.P placement.layout.u
             placement.layout.v placement.centralIndex) ⊆ FootprintVertices
-            bundle.normalizedFixed) → ((TileOdometer bundle.normalizedCircle.1.1
+            bundle.normalizedFixed) → ((TileOdometer bundle.normalizedCircle.val.val
             bundle.normalizedFixed bundle.normalizedFixedFunction) → (bundle.normalizedPoint ∈
             bundle.normalizedFixedFunction.domain)))) ) := by
   classical
@@ -232,7 +233,7 @@ private theorem hstar :
             FootprintVertices bundle.normalizedFixed) → ((FootprintVertices
             (SubtileOccurrenceInterpretation placement.layout.P placement.layout.u
             placement.layout.v placement.exteriorIndex) ⊆ FootprintVertices (bundle.pieces i e))
-            → ((TileOdometer bundle.normalizedCircle.1.1 bundle.normalizedFixed
+            → ((TileOdometer bundle.normalizedCircle.val.val bundle.normalizedFixed
             bundle.normalizedFixedFunction) → (∀ y, y = bundle.normalizedPoint ∨ y =
             bundle.normalizedPoint + 1 ∨ y = bundle.normalizedPoint - 1 ∨ y =
             bundle.normalizedPoint + ⟨0, 1⟩ ∨ y = bundle.normalizedPoint - ⟨0, 1⟩ → y ∈
@@ -514,7 +515,7 @@ private theorem hadj :
         ∀ (hq : ProperBandQuadruple q), ∀ (hpos : 0 < (q i.succ).1),
         let C' : BandCircle := ⟨⟨q i.succ,
           ⟨Or.inl hpos, q, hq.1, i.succ, rfl⟩⟩, hpos⟩
-        (TileOdometer bundle.normalizedCircle.1.1 bundle.normalizedFixed
+        (TileOdometer bundle.normalizedCircle.val.val bundle.normalizedFixed
             bundle.normalizedFixedFunction) → (∀ (p' : ℝ × ℝ), (PartialOdometerSlope
             (bundle.functions i e) = some p') → (∀ (s : Fin (4 : ℕ)), (TileCentroid
             (bundle.pieces i e) - TileCentroid bundle.normalizedFixed = (1 / 2 : ℝ) •
@@ -565,14 +566,14 @@ theorem BandOrderedGeneralRightSelectedAdjacency :
       ((if placement.rightNeighborPositive = true then (-1 : GaussianInt)
           else 1) * BandVectors.1 (q 0) (q i.succ))
     ∃ (C' : BandCircle) (p₀ p' : ℝ × ℝ) (s : Fin 4),
-      C'.1.1 = q i.succ ∧
-      TileSubodometer bundle.normalizedCircle.1.1 C'.1.1
+      C'.val.val = q i.succ ∧
+      TileSubodometer bundle.normalizedCircle.val.val C'.val.val
         bundle.normalizedRoot selectedTile bundle.normalizedRootFunction
         selectedFunction ∧
       PartialOdometerSlope bundle.normalizedFixedFunction = some p₀ ∧
       PartialOdometerSlope selectedFunction = some p' ∧
-      ProperBandQuadruple q ∧ q 0 = bundle.normalizedCircle.1.1 ∧
-      q i.succ = C'.1.1 ∧
+      ProperBandQuadruple q ∧ q 0 = bundle.normalizedCircle.val.val ∧
+      q i.succ = C'.val.val ∧
       TileCentroid selectedTile - TileCentroid bundle.normalizedFixed =
         (1 / 2 : ℝ) • GaussianRealPoint
           ((⟨0, 1⟩ : GaussianInt) ^ s.val *
@@ -597,9 +598,9 @@ theorem BandOrderedGeneralRightSelectedAdjacency :
           y = bundle.normalizedPoint - ⟨0, 1⟩ →
         y ∈ bundle.normalizedFixedFunction.domain ∨
           y ∈ selectedFunction.domain) ∧
-      Int.toNat bundle.normalizedCircle.1.1.1 + Int.toNat C'.1.1.1 <
-        Int.toNat bundle.normalizedCircle.1.1.1 +
-          Int.toNat bundle.normalizedCircle.1.1.1 ∧
+      Int.toNat bundle.normalizedCircle.val.val.1 + Int.toNat C'.val.val.1 <
+        Int.toNat bundle.normalizedCircle.val.val.1 +
+          Int.toNat bundle.normalizedCircle.val.val.1 ∧
       TileTranslation bundle.normalizedFixed
           ((⟨0, 1⟩ : GaussianInt) ^ s.val *
             (if Even s.val then BandVectors.1 (q 0) (q i.succ)
@@ -617,7 +618,7 @@ theorem BandOrderedGeneralRightSelectedAdjacency :
   have hsize := RightSelectedGeometry.hsize C D T N h k x bundle hq hpos
   have centralFoot := RightSelectedGeometry.centralFoot C D T N h k x bundle placement
   have exteriorFoot := RightSelectedGeometry.exteriorFoot C D T N h k x bundle placement
-  have hfixedO : TileOdometer bundle.normalizedCircle.1.1
+  have hfixedO : TileOdometer bundle.normalizedCircle.val.val
       bundle.normalizedFixed bundle.normalizedFixedFunction := placement.adjacency.2.1
   have hxFixed := RightSelectedGeometry.hxFixed C D T N h k x bundle placement selectedEdge hx
       hedge centralFoot hfixedO

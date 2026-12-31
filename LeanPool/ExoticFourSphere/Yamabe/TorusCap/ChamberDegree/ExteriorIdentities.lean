@@ -180,7 +180,7 @@ private lemma flag_closed (c : Chamber) :
   simp only [flagRow_eq_zero_iff]
   refine isClosed_eq ?_ continuous_const
   exact (((continuousOn_reject c).domRestrict).comp continuous_fst).clm_apply
-    (continuous_snd.sub (referenceTrace.continuous.comp (continuous_subtype_val.comp
+    (continuous_snd.sub (referenceTrace.continuous.comp (continuous_subtypeVal.comp
       continuous_fst)))
 
 /-- The guarded flag-test zeros (modulo gauges) satisfy UpperCompact over
@@ -197,7 +197,7 @@ theorem flag_upper (c : Chamber) (t : c.cell) :
   intro z hz
   choose x hx hxz using hz
   obtain ⟨v, y, hy, s, hs, hv, g, hg⟩ := he.compact (fun n => (z n).1) x
-    (fun n => e.admitted_flag c (z n).1.2 (hx n))
+    (fun n => e.admitted_flag c (z n).1.property (hx n))
   let u : c.cell := ⟨v, c.isCompact_cell.isClosed.mem_of_tendsto hv
     (Eventually.of_forall fun n => (z (s n)).1.property)⟩
   have hu : Tendsto (fun n => (z (s n)).1) atTop (𝓝 u) := tendsto_subtype_rng.mpr hv

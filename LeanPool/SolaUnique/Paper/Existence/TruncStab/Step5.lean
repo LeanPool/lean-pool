@@ -113,7 +113,7 @@ private theorem continuous_band (hΩb : Bornology.IsBounded (Ω : Set X))
       ((ae_restrict_mem Ω.isOpen.measurableSet).mono fun x hx => hB x (subset_closure hx))
   have hI' {h : X → ℝ} (hc : Continuous h) : Integrable (fun x : MΩ => h x) m := by
     obtain ⟨B, hB⟩ := hΩb.isCompact_closure.exists_bound_of_continuousOn hc.continuousOn
-    exact Integrable.of_bound (hc.comp continuous_subtype_val).aestronglyMeasurable B
+    exact Integrable.of_bound (hc.comp continuous_subtypeVal).aestronglyMeasurable B
       (Eventually.of_forall fun x => hB x x.property)
   have hφ : Integrable φ m := Integrable.of_bound φ.continuous.aestronglyMeasurable ‖φ‖
     (Eventually.of_forall fun x => φ.norm_coe_le_norm x)

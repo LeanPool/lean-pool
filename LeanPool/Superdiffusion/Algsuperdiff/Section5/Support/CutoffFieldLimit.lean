@@ -143,20 +143,20 @@ family.**  For the same forcing field `g`, the gradient of the cutoff solution
 geometric coefficient distance. -/
 theorem sqrt_energy_grad_sub_normalizedCutoff_le {nu gamma : ℝ} (hnu : 0 < nu)
     (hgamma : gamma < 1) {C : ℕ} {omega : Field.FullSample d gamma}
-    (hC : Field.SharpTailBounded gamma C omega.1) {y : Vec d} {n ell L : ℤ}
+    (hC : Field.SharpTailBounded gamma C omega.val) {y : Vec d} {n ell L : ℤ}
     (hcube : cubeSetAt y n ⊆ openCubeSet (originCube d ell))
     {u v : H1Function (cubeSetAt y n)} {g : Vec d → Vec d}
-    (hu : IsDirichletSolutionAt ((Cutoff.coefficientCutoff nu L omega.1).toCoeffField)
+    (hu : IsDirichletSolutionAt ((Cutoff.coefficientCutoff nu L omega.val).toCoeffField)
       y n u g)
     (hv : IsDirichletSolutionAt (Field.streamCoefficient nu omega) y n v g) :
     Real.sqrt (∫ x in cubeSetAt y n, ‖u.grad x - v.grad x‖ ^ (2 : ℕ) ∂volume) ≤
       nu⁻¹ * ((d : ℝ) * (d : ℝ) * Field.cutoffLimitGap d gamma C ell L) *
         Real.sqrt (∫ x in cubeSetAt y n, ‖v.grad x‖ ^ (2 : ℕ) ∂volume) := by
   obtain ⟨Lam, hEll⟩ :=
-    exists_isEllipticFieldOn_normalizedCoefficientCutoff hnu L omega.1 y n
+    exists_isEllipticFieldOn_normalizedCoefficientCutoff hnu L omega.val y n
   obtain ⟨Lam', hEll'⟩ := exists_isEllipticFieldOn_streamCoefficient hnu omega y n
   have hab : ∀ x ∈ cubeSetAt y n, ∀ i j,
-      |Field.normalizedCoefficientCutoff nu L omega.1 x i j -
+      |Field.normalizedCoefficientCutoff nu L omega.val x i j -
         Field.streamCoefficient nu omega x i j| ≤
       Field.cutoffLimitGap d gamma C ell L := by
     intro x hx i j
@@ -167,7 +167,7 @@ theorem sqrt_energy_grad_sub_normalizedCutoff_le {nu gamma : ℝ} (hnu : 0 < nu)
       fun x => matVecMul (Field.streamCoefficient nu omega x) (v.grad x) :=
     memVectorL2_matVecMul_of_isEllipticFieldOn hEll' v.grad_memVectorL2
   exact sqrt_energy_grad_sub_le (Field.cutoffLimitGap_nonneg d gamma C ell L) hEll hab
-    hbv ((isDirichletSolutionAt_normalizedCoefficientCutoff_iff nu L omega.1).2 hu) hv
+    hbv ((isDirichletSolutionAt_normalizedCoefficientCutoff_iff nu L omega.val).2 hu) hv
 
 /-! ## 4. From the gradients to the values -/
 
@@ -222,10 +222,10 @@ theorem exists_poincare_sub_of_isDirichletSolutionAt [NeZero d] (y : Vec d) (n :
 full-field solution**, uniform in `L` up to the explicit geometric factor. -/
 theorem exists_l2_bound_cutoff_stream [NeZero d] {nu gamma : ℝ} (hnu : 0 < nu)
     (hgamma : gamma < 1) {C : ℕ} {omega : Field.FullSample d gamma}
-    (hC : Field.SharpTailBounded gamma C omega.1) (y : Vec d) {n ell : ℤ}
+    (hC : Field.SharpTailBounded gamma C omega.val) (y : Vec d) {n ell : ℤ}
     (hcube : cubeSetAt y n ⊆ openCubeSet (originCube d ell)) :
     ∃ CP : ℝ, 0 ≤ CP ∧ ∀ (L : ℤ) (u v : H1Function (cubeSetAt y n)) (g : Vec d → Vec d),
-      IsDirichletSolutionAt ((Cutoff.coefficientCutoff nu L omega.1).toCoeffField) y n u g →
+      IsDirichletSolutionAt ((Cutoff.coefficientCutoff nu L omega.val).toCoeffField) y n u g →
       IsDirichletSolutionAt (Field.streamCoefficient nu omega) y n v g →
       Real.sqrt (∫ x in cubeSetAt y n, (u.toFun x - v.toFun x) ^ (2 : ℕ) ∂volume) ≤
         CP * (nu⁻¹ * ((d : ℝ) * (d : ℝ) * Field.cutoffLimitGap d gamma C ell L) *
@@ -240,12 +240,12 @@ theorem exists_l2_bound_cutoff_stream [NeZero d] {nu gamma : ℝ} (hnu : 0 < nu)
 scale; only the coefficient field moves. -/
 theorem tendsto_sqrt_integral_sq_sub_cutoff_atTop_zero [NeZero d] {nu gamma : ℝ}
     (hnu : 0 < nu) (hgamma : gamma < 1) {C : ℕ} {omega : Field.FullSample d gamma}
-    (hC : Field.SharpTailBounded gamma C omega.1) {y : Vec d} {n ell : ℤ}
+    (hC : Field.SharpTailBounded gamma C omega.val) {y : Vec d} {n ell : ℤ}
     (hcube : cubeSetAt y n ⊆ openCubeSet (originCube d ell))
     {u : ℤ → H1Function (cubeSetAt y n)} {v : H1Function (cubeSetAt y n)}
     {g : Vec d → Vec d}
     (hu : ∀ L : ℤ,
-      IsDirichletSolutionAt ((Cutoff.coefficientCutoff nu L omega.1).toCoeffField) y n (u L) g)
+      IsDirichletSolutionAt ((Cutoff.coefficientCutoff nu L omega.val).toCoeffField) y n (u L) g)
     (hv : IsDirichletSolutionAt (Field.streamCoefficient nu omega) y n v g) :
     Tendsto (fun L : ℤ =>
         Real.sqrt (∫ x in cubeSetAt y n, ((u L).toFun x - v.toFun x) ^ (2 : ℕ) ∂volume))

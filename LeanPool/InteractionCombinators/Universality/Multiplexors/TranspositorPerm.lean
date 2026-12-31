@@ -85,7 +85,7 @@ def swapPerm
     (n p : ℕ)
     (h : 2 * p ≤ n) :
     Equiv.Perm (Fin n) :=
-  Function.Involutive.toPerm (fun i => ⟨swapIdx p i, swapIdx_lt h i.2⟩)
+  Function.Involutive.toPerm (fun i => ⟨swapIdx p i, swapIdx_lt h i.isLt⟩)
     (fun i => Fin.ext (swapIdx_swapIdx p i))
 
 -- `swapPerm` computes `swapIdx` on the values of the positions.
@@ -330,7 +330,7 @@ theorem transpositorPerm_eq_ofFn
     transpositorPerm σ hσ ts
       = transpositor (pairFst σ).length
           (List.ofFn fun j : Fin n =>
-            ts ((portList σ)[(j : ℕ)]'((length_portList hσ).symm ▸ j.2))) := by
+            ts ((portList σ)[(j : ℕ)]'((length_portList hσ).symm ▸ j.isLt))) := by
   rw [transpositorPerm]
   congr 1
   apply List.ext_getElem
@@ -368,7 +368,7 @@ theorem involutive_decomp
   have hlen : n = l.length := (length_portList hσ).symm
   let τ : Equiv.Perm (Fin n) :=
     (finCongr hlen).trans ((nodup_portList hσ).getEquivOfForallMemList _ (mem_portList hσ))
-  have hτ : ∀ j : Fin n, (τ j : Fin n) = l[(j : ℕ)]'(hlen ▸ j.2) := fun j => rfl
+  have hτ : ∀ j : Fin n, (τ j : Fin n) = l[(j : ℕ)]'(hlen ▸ j.isLt) := fun j => rfl
   refine ⟨(pairFst σ).length, two_mul_le hσ, τ.symm, ?_⟩
   apply Equiv.ext
   intro x
@@ -377,8 +377,8 @@ theorem involutive_decomp
   rw [show τ.symm (τ j) = j from τ.symm_apply_apply j]
   have key := getElem?_swapPairs (pairFst σ).length l (hlen ▸ two_mul_le hσ) j
   rw [swapPairs_portList hσ, List.getElem?_map] at key
-  have hj : (j : ℕ) < l.length := hlen ▸ j.2
-  have hj' : swapIdx (pairFst σ).length j < l.length := hlen ▸ swapIdx_lt (two_mul_le hσ) j.2
+  have hj : (j : ℕ) < l.length := hlen ▸ j.isLt
+  have hj' : swapIdx (pairFst σ).length j < l.length := hlen ▸ swapIdx_lt (two_mul_le hσ) j.isLt
   rw [List.getElem?_eq_getElem hj, List.getElem?_eq_getElem hj'] at key
   simp only [Option.map_some, Option.some.injEq] at key
   rw [hτ, hτ]

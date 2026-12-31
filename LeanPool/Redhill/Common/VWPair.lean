@@ -65,10 +65,14 @@ lemma nonempty_double_not_dvd (hp : 3 ≤ p) :
     rw [← add_eq_zero_iff_eq_neg, ← Fin.val_eq_zero_iff, Fin.val_add, Fin.val_ofNat,
       ← dvd_iff_mod_eq_zero]
     nth_rw 1 [← n.mod_add_div p, ← add_rotate, ← Nat.dvd_add_iff_left (by simp)]
-  conv =>
-    enter [1, 1, i]
-    rw [rearr, rearr, ← not_or, ← @mem_singleton _ (-Fin.ofNat p w), ← mem_insert]
-  rw [filter_notMem_eq_sdiff, ← card_pos, card_sdiff_of_subset (subset_univ _), Finset.card_univ,
+  have hset :
+      Finset.univ.filter (fun i : Fin p => ¬p ∣ v + i ∧ ¬p ∣ w + i) =
+        Finset.univ.filter (fun i =>
+          i ∉ ({-Fin.ofNat p v, -Fin.ofNat p w} : Finset (Fin p))) := by
+    ext i
+    simp only [mem_filter_univ, rearr, mem_insert, mem_singleton, not_or]
+  rw [hset, filter_notMem_eq_sdiff, ← card_pos, card_sdiff_of_subset (subset_univ _),
+    Finset.card_univ,
     Fintype.card_fin]
   grind
 
@@ -100,8 +104,8 @@ lemma fourAndOddPrimes_pairwise_coprime : Set.Pairwise (fourAndOddPrimes m) Copr
 /-- Produce a number `i < p` such that `v + i` and `w + i` are both not divisible by `p`.
 When `p = 4`, `w + i` is additionally guaranteed to be odd. Return 0 for `p ≤ 2`. -/
 def nonDividingShift (v w p : ℕ) : ℕ :=
-  if p = 4 then (min' _ (nonempty_double_not_dvd_four v w)).1 else
-  if hp : 3 ≤ p then (min' _ (nonempty_double_not_dvd v w p hp)).1 else 0
+  if p = 4 then (min' _ (nonempty_double_not_dvd_four v w)).val else
+  if hp : 3 ≤ p then (min' _ (nonempty_double_not_dvd v w p hp)).val else 0
 
 lemma not_dvd_nonDividingShift_of_three_le (hp : 3 ≤ p) :
     ¬p ∣ v + nonDividingShift v w p ∧ ¬p ∣ w + nonDividingShift v w p := by
@@ -124,7 +128,7 @@ def crtShift (v w m : ℕ) : ℕ :=
     (by simp [zero_notMem_fourAndOddPrimes]) fourAndOddPrimes_pairwise_coprime
 
 lemma crtShift_modEq (mi : p ∈ fourAndOddPrimes m) :
-    crtShift v w m ≡ nonDividingShift v w p [MOD p] := (chineseRemainderOfFinset ..).2 _ mi
+    crtShift v w m ≡ nonDividingShift v w p [MOD p] := (chineseRemainderOfFinset ..).property _ mi
 
 lemma crtShift_not_dvd {k : ℕ} (hk : k ∈ Icc 3 m) :
     ¬k ∣ v + crtShift v w m ∧ ¬k ∣ w + crtShift v w m := by
@@ -202,7 +206,7 @@ variable {n m s B : ℕ} {vw : VWPair (m + ∑ i ∈ range n, primeChain s i) B}
 variable (vw) in
 /-- An `(n + 3)`-tuple reducing to `chainTup n m s`. -/
 def vwTup (i : Fin (n + 3)) : ℤ :=
-  i.addCases (primeChain s ·.1) fun
+  i.addCases (primeChain s ·.val) fun
     | 0 => vw.v
     | 1 => -vw.w
     | 2 => m

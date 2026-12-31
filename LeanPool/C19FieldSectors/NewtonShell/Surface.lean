@@ -48,7 +48,7 @@ def height (x : UnitSphere) : ℝ := (x : Space) 0
 
 theorem height_measurable : Measurable height := by
   unfold height
-  exact (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 0).measurable.comp measurable_subtype_coe
+  exact (PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) 0).measurable.comp measurable_subtypeVal
 
 theorem height_abs_le (x : UnitSphere) : |height x| ≤ 1 := by
   simpa only [height, Real.norm_eq_abs, norm_unit] using PiLp.norm_apply_le (x : Space) 0
@@ -58,7 +58,7 @@ def sphereMap (e : Space ≃ₗᵢ[ℝ] Space) (x : UnitSphere) : UnitSphere :=
   ⟨e x, by simpa only [mem_sphere, dist_zero_right, e.norm_map] using norm_unit x⟩
 
 theorem sphereMap_measurable (e : Space ≃ₗᵢ[ℝ] Space) : Measurable (sphereMap e) :=
-  (e.continuous.measurable.comp measurable_subtype_coe).subtype_mk
+  (e.continuous.measurable.comp measurable_subtypeVal).subtype_mk
 
 private theorem cone_preimage (e : Space ≃ₗᵢ[ℝ] Space) (A : Set UnitSphere) :
     Ioo (0 : ℝ) 1 • (Subtype.val '' (sphereMap e ⁻¹' A)) =

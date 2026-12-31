@@ -142,7 +142,7 @@ end IsCuttingFragment
 their closure.
 There are finitely many arcs, so the arcs with `x` outside their closure stay away from `x`. -/
 theorem exists_nhds_arcs (hS : IsSurface S₁) {N : Set S₁} (hN : N.Finite)
-    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) (x : S₁) :
+    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) (x : S₁) :
     ∃ W ∈ 𝓝 x, ∀ z ∈ W, z ∈ bd S₁ → z = x ∨ ∃ R ∈ arcComponentsIn (bd S₁ \ N), z ∈ R
       ∧ x ∈ closure R := by
   have hfin := finite_arcComponentsIn_bd hS hN h2
@@ -171,7 +171,7 @@ theorem exists_nhds_arcs (hS : IsSurface S₁) {N : Set S₁} (hN : N.Finite)
 /-- The ends of an arc of `bd(Σ₁) \ N` lie in `N`, so a point of its closure off `N` is on the arc.
 -/
 theorem mem_of_mem_closure_arc (hS : IsSurface S₁) {N : Set S₁} (hN : N.Finite)
-    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {R : Set S₁}
+    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) {R : Set S₁}
     (hR : R ∈ arcComponentsIn (bd S₁ \ N)) {x : S₁} (hx : x ∈ closure R) (hxN : x ∉ N) : x ∈ R := by
   by_contra hxR
   obtain ⟨C, a, b, hab, hub, rfl, -, ha, hb⟩ := exists_arc_of_mem hS (cuffPar hS) hN h2 hR
@@ -186,8 +186,8 @@ theorem Frame.exists_line {T : Type} [TopologicalSpace T] [T2Space T] (Φ : Fram
     (hs : s ∈ arcComponentsIn (bd T \ Φ.V)) {v : T} (hv : v ∈ tilde s) :
     ∃ w, v ≠ w ∧ tilde s = {v, w} ∧ IsLineWithEnds (closure s) v w := by
   obtain ⟨hn, -, ⟨f⟩, he⟩ := Φ.side_shape s hs
-  have hL : IsLineWithEnds (closure s) (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
-  have ht : tilde s = {(f 0).1, (f 1).1} := by rw [← he]; exact (GM20.line_facts hL).2.2.2
+  have hL : IsLineWithEnds (closure s) (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
+  have ht : tilde s = {(f 0).val, (f 1).val} := by rw [← he]; exact (GM20.line_facts hL).2.2.2
   have hne := (GM20.line_facts hL).1
   rw [ht] at hv
   rcases hv with rfl | rfl

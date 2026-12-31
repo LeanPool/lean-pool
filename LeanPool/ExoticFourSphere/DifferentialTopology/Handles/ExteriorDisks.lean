@@ -33,7 +33,7 @@ lemma close_disk_in_exterior {n : ℕ} {v : euclidean n → X}
   let k : unitEuclideanSphere n → U := fun x => ⟨_, d x⟩
   obtain ⟨a, i, j⟩ := w k ((c.comp (continuousInjection_sphereToDisk _).continuous).subtype_mk d)
   obtain ⟨f, m, p, q⟩ := (stereographicCap_compactPushout (splitLastAxis n) zero_lt_one).paste c
-    (continuous_subtype_val.comp i)
+    (continuous_subtypeVal.comp i)
     (fun t => congr_arg Subtype.val (congr_fun j t).symm)
   refine ⟨f, m, p, fun x w => ?_⟩
   obtain ⟨y, rfl⟩ := (stereographicCap_comp (splitLastAxis n) zero_lt_one).symm ▸ w

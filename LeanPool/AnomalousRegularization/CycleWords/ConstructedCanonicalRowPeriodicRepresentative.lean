@@ -628,13 +628,10 @@ namespace AVRegularity.CycleWords
 /-! Actual chart renewal bounds for graded Taylor responses, given the
 adjoint weights that the construction supplies. -/
 
-theorem geometryResponse_cover_mass_budget_from_weights
-    (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2)
-    (q : ℝ) (hq : IsAdmissibleQ α s q) (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ)
-    (Λ : ℕ) (hΛ : 128 ≤ Λ) (D H K J n Kmax qJ : ℕ) (hD : 2 ≤ D)
-    (_hK : 1 ≤ K) (hqJ : K + 1 + Kmax ≤ qJ)
-    (Cenv CG Cw : ℕ → ℝ) (Cb CT g0 : ℝ) (hg0 : g0 ≤ 1 / 4) :
-    ∃ C : ℝ, 1 ≤ C ∧
+/-- The response mass bound for a geometry cover with a fixed mass constant. -/
+abbrev GeometryResponseCoverMassBudget
+    (α q : ℝ) (ζ : ℝ → ℝ) (Λ D H K J n Kmax qJ : ℕ)
+    (Cenv CG Cw : ℕ → ℝ) (Cb CT g0 C : ℝ) : Prop :=
     ∀ {ι : Type*} [Fintype ι] {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]
         [∀ i, InnerProductSpace ℝ (h i)] [∀ i, FiniteDimensional ℝ (h i)]
         [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)]
@@ -695,7 +692,16 @@ theorem geometryResponse_cover_mass_budget_from_weights
           (Z i j x) (Zw i j x)) ≤
         (ENNReal.ofReal C) ^ (j.val + 1) * (ENNReal.ofReal ((g * ζr) ^ 2)) ^ j.val *
           ∑ x, ENNReal.ofReal ((π x)⁻¹) *
-            weightedFactorialNormSq (n + (J + H) * K) ϖ 0 rstar (Kslot x) (F x) := by
+            weightedFactorialNormSq (n + (J + H) * K) ϖ 0 rstar (Kslot x) (F x)
+
+theorem geometryResponse_cover_mass_budget_from_weights
+    (α s : ℝ) (hα₀ : 0 < α) (hα₁ : α < 1 / 3) (hs₀ : 0 < s) (hs₁ : s < (1 - α) / 2)
+    (q : ℝ) (hq : IsAdmissibleQ α s q) (ζ : ℝ → ℝ) (hζ : IsFastProfile ζ)
+    (Λ : ℕ) (hΛ : 128 ≤ Λ) (D H K J n Kmax qJ : ℕ) (hD : 2 ≤ D)
+    (_hK : 1 ≤ K) (hqJ : K + 1 + Kmax ≤ qJ)
+    (Cenv CG Cw : ℕ → ℝ) (Cb CT g0 : ℝ) (hg0 : g0 ≤ 1 / 4) :
+    ∃ C : ℝ, 1 ≤ C ∧
+    GeometryResponseCoverMassBudget α q ζ Λ D H K J n Kmax qJ Cenv CG Cw Cb CT g0 C := by
   classical
   let M := n + (J + H) * K
   let CGu := fun r => |CG r|

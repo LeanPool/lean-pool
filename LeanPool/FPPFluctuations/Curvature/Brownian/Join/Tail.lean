@@ -97,7 +97,7 @@ theorem join_profileGap_tail {L m : ℕ} (hL : 1 ≤ L) (hm : 1 ≤ m)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t : ℝ)
-    {κ : ℝ} (hκ : 0 < κ) (hq : |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+    {κ : ℝ} (hκ : 0 < κ) (hq : |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (hN : 2 ≤ m * L) (ht : |t| ≤ 5 / 4) {b : ℝ}
     (hb : b * scaleW μ (m * L : ℕ) t ≤ (3 / 4) * (m * L : ℕ))
     {a : ℝ} (ha : 0 ≤ a) (R S : ℝ≥0∞)

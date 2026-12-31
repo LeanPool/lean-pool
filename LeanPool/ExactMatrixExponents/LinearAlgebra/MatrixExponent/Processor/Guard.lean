@@ -492,7 +492,7 @@ theorem feasible_valid : A.feasible hn R ∧ A.valid hn R ↔ ∃ s, R = A.repor
     exact (t c).property z
   · rintro ⟨s, hs⟩
     obtain ⟨hv, hc⟩ := (A.checks_iff hn R s).mpr hs
-    exact ⟨fun c => ⟨⟨fun p => s p.1, (A.counts_match hn R s).mpr hc c⟩⟩, hv⟩
+    exact ⟨fun c => ⟨⟨fun p => s p.val, (A.counts_match hn R s).mpr hc c⟩⟩, hv⟩
 
 open Classical in
 theorem feasible_symbols (N : ℕ) {T : Type} :

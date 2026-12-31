@@ -44,7 +44,7 @@ theorem corErase_used_start_bound {k N : ℤ} {μ : PtNorm 1} {ε C κ V : ℝ}
     {K r B W : ℕ} {ω : Config 1} {p x : Vertex 1} (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (hK : 2 ≤ K) (hr : 1 ≤ r) (hε : 0 ≤ ε) (hε' : 2 * ε ≤ κ / 2)
     (hC : 0 ≤ C) (hκ : 0 < κ)
-    (hV : corVertical μ k ≤ V) (hV' : μ.1 (pt2 1 0) ≤ V)
+    (hV : corVertical μ k ≤ V) (hV' : μ.val (pt2 1 0) ≤ V)
     (hreg : corRegularAbove μ k N ε C K ω p (2 * r))
     (hB : (corColumn k p).natAbs ≤ B * r) (hx : x ∈ corBox k p (W * r))
     (hxs : corInStrip k 0 N x)
@@ -82,9 +82,9 @@ theorem corErase_used_start_bound {k N : ℤ} {μ : PtNorm 1} {ε C κ V : ℝ}
     rw [sub_add_sub_cancel,
       show |(i : ℝ) - x.2 0| = |(x.2 0 : ℝ) - i| from abs_sub_comm _ _] at ht
     linarith only [ht, hm.2, hx']
-  have hv₀ := apply_nonneg μ.1 (point (corVtx k 0 1))
+  have hv₀ := apply_nonneg μ.val (point (corVtx k 0 1))
   change 0 ≤ corVertical μ k at hv₀
-  have hhor₀ := apply_nonneg μ.1 (pt2 1 0)
+  have hhor₀ := apply_nonneg μ.val (pt2 1 0)
   have hs' : (s : ℝ) = (2 + (B : ℝ) + W) * r + |(i : ℝ) - j| := by
     have he : (((i - j).natAbs : ℕ) : ℝ) = |(i : ℝ) - j| := by rw [corErase_cast_natAbs,
     Int.cast_sub]

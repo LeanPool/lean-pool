@@ -106,8 +106,8 @@ response at every sample of the coefficient space. -/
 theorem ResponseJ_translateSet_intTranslation (z : Fin d → ℤ) (U : Set (Vec d))
     (p q : Vec d) (a : CoeffSpace d) :
     ResponseJ (translateSet (Source.AKL.intTranslation z) U) p q
-        (⇑a.1 : Vec d → Mat d) =
-      ResponseJ U p q (⇑(translateCoeff z a).1 : Vec d → Mat d) := by
+        (⇑a.val : Vec d → Mat d) =
+      ResponseJ U p q (⇑(translateCoeff z a).val : Vec d → Mat d) := by
   rw [ResponseJ_translateSet_eq_translateCoeffField]
   exact (ResponseJ_congr_of_ae_eq U p q (Recurrence.coe_translateCoeff_ae_eq z a)).symm
 
@@ -169,9 +169,9 @@ centered cube of the same scale, at a translated sample. -/
 theorem exists_translateCoeff_ResponseJ_openCubeSet (R : TriadicCube d)
     (hscale : 0 ≤ R.scale) (p q : Vec d) :
     ∃ z : Fin d → ℤ, ∀ a : CoeffSpace d,
-      ResponseJ (openCubeSet R) p q (⇑a.1 : Vec d → Mat d) =
+      ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d) =
         ResponseJ (openCubeSet (originCube d R.scale)) p q
-          (⇑(translateCoeff z a).1 : Vec d → Mat d) := by
+          (⇑(translateCoeff z a).val : Vec d → Mat d) := by
   obtain ⟨z, hz⟩ := exists_intVec_openCubeSet_eq_translateSet R hscale
   refine ⟨z, fun a => ?_⟩
   rw [hz]
@@ -189,16 +189,16 @@ theorem integral_descendantsAverage_cutoffWeighted_ResponseJ_eq_zero
     (p q : Vec d) {φ : Vec d → ℝ}
     (hint : ∀ R ∈ descendantsAtDepth Q j,
       Integrable (fun a : CoeffSpace d =>
-        ResponseJ (openCubeSet R) p q (⇑a.1 : Vec d → Mat d)) P)
+        ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d)) P)
     (hbase : Integrable (fun a : CoeffSpace d =>
       ResponseJ (openCubeSet (originCube d (Q.scale - (j : ℤ)))) p q
-        (⇑a.1 : Vec d → Mat d)) P)
+        (⇑a.val : Vec d → Mat d)) P)
     (hφ : IntegrableOn φ (cubeSet Q) volume) (hmean : cubeAverage Q φ = 1) :
     ∫ a, descendantsAverage Q j
         (fun R => (1 - cubeAverage R φ) *
-          ResponseJ (openCubeSet R) p q (⇑a.1 : Vec d → Mat d)) ∂P = 0 := by
+          ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d)) ∂P = 0 := by
   refine integral_descendantsAverage_cutoffWeighted_eq_zero_of_covariance hP Q j
-    (fun R a => ResponseJ (openCubeSet R) p q (⇑a.1 : Vec d → Mat d))
+    (fun R a => ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d))
     (originCube d (Q.scale - (j : ℤ))) hint hbase ?_ hφ hmean
   intro R hR
   have hRs : R.scale = Q.scale - (j : ℤ) :=
@@ -206,9 +206,9 @@ theorem integral_descendantsAverage_cutoffWeighted_ResponseJ_eq_zero
   have hRscale : 0 ≤ R.scale := by rw [hRs]; exact hscale
   obtain ⟨z, hz⟩ := exists_translateCoeff_ResponseJ_openCubeSet R hRscale p q
   refine ⟨z, fun a => ?_⟩
-  show ResponseJ (openCubeSet R) p q (⇑a.1 : Vec d → Mat d) =
+  show ResponseJ (openCubeSet R) p q (⇑a.val : Vec d → Mat d) =
     ResponseJ (openCubeSet (originCube d (Q.scale - (j : ℤ)))) p q
-      (⇑(translateCoeff z a).1 : Vec d → Mat d)
+      (⇑(translateCoeff z a).val : Vec d → Mat d)
   rw [← hRs]
   exact hz a
 

@@ -253,15 +253,15 @@ theorem exists_maximal_flat {Y₀ : Set T} (hY₀o : IsOpen Y₀) (hY₀c : IsPa
     · intro a b p q hp hq
       have hK : IsCompact (range p ∪ range q) := (isCompact_range p.continuous).union
         (isCompact_range q.continuous)
-      have hsub : range p ∪ range q ⊆ ⋃ s : c, s.1 := by
+      have hsub : range p ∪ range q ⊆ ⋃ s : c, s.val := by
         rw [← sUnion_eq_iUnion]
         rintro _ (⟨u, rfl⟩ | ⟨u, rfl⟩)
         · exact hp u
         · exact hq u
       have : Nonempty c := ⟨⟨Y₁, hY₁⟩⟩
-      obtain ⟨s, hs⟩ := hK.elim_directed_cover _ (fun s : c => (hc s.2).2.1) hsub
+      obtain ⟨s, hs⟩ := hK.elim_directed_cover _ (fun s : c => (hc s.property).2.1) hsub
         (directedOn_iff_directed.mp hch.directedOn)
-      exact (hc s.2).2.2.2 p q (fun u => hs (Or.inl ⟨u, rfl⟩)) fun u => hs (Or.inr ⟨u, rfl⟩)
+      exact (hc s.property).2.2.2 p q (fun u => hs (Or.inl ⟨u, rfl⟩)) fun u => hs (Or.inr ⟨u, rfl⟩)
   obtain ⟨Y, -, hY⟩ := zorn_subset_nonempty 𝓕 hchain Y₀ ⟨subset_rfl, hY₀o, hY₀c, hY₀f⟩
   refine ⟨Y, hY.prop.1, hY.prop.2.1, hY.prop.2.2.1, hY.prop.2.2.2, fun Y' h₁ h₂ h₃ h₄ => ?_⟩
   exact hY.le_of_ge ⟨hY.prop.1.trans h₁, h₂, h₃, h₄⟩ h₁
@@ -297,7 +297,7 @@ theorem exists_open_flat (hS : IsClosedSurface S) {W X : Set S} (hW : IsOpen W)
   -- path-connected.
   let Good : Set S → Prop := fun O => IsOpen O ∧ (O ⊆ Xᶜ ∨ ∃ D, IsClosedDisc D ∧ O ⊆ D ∧ D ⊆ W ∧
     ∀ a ∈ X ∩ O, ∀ b ∈ X ∩ O, JoinedIn (X ∩ O) a b)
-  have hcover : (univ : Set S) ⊆ ⋃ O : {O // Good O}, O.1 := by
+  have hcover : (univ : Set S) ⊆ ⋃ O : {O // Good O}, O.val := by
     intro z _
     by_cases hz : z ∈ X
     · obtain ⟨D, D', hD, hD'o, hzD', hD'D, hDW, -⟩ := exists_closedDisc_nbhd hS hW (hXW hz)
@@ -308,10 +308,11 @@ theorem exists_open_flat (hS : IsClosedSurface S) {W X : Set S} (hW : IsOpen W)
         exact JoinedIn.refl ha
       · obtain ⟨L, hL, hl⟩ := hAc a ha b hb hab
         obtain ⟨f, h0, h1⟩ := hl
-        exact (show JoinedIn L a b from ⟨⟨⟨fun t => (f t).1, by fun_prop⟩, h0, h1⟩,
-          fun t => (f t).2⟩).mono hL
+        exact (show JoinedIn L a b from ⟨⟨⟨fun t => (f t).val, by fun_prop⟩, h0, h1⟩,
+          fun t => (f t).property⟩).mono hL
     · exact mem_iUnion.mpr ⟨⟨Xᶜ, hXc.isOpen_compl, Or.inl subset_rfl⟩, hz⟩
-  obtain ⟨R, hR, hN⟩ := exists_small_rel (fun O : {O // Good O} => O.1) (fun O => O.2.1) hcover
+  obtain ⟨R, hR, hN⟩ :=
+      exists_small_rel (fun O : {O // Good O} => O.val) (fun O => O.property.1) hcover
   -- The neighbourhoods.
   have hnb : ∀ z : S, ∃ V : Set S, z ∈ X → (IsOpen V ∧ z ∈ V ∧ V ⊆ W ∧ IsPathConnected V ∧
       ∀ a ∈ V, ∀ b ∈ V, R a b) := by
@@ -326,39 +327,40 @@ theorem exists_open_flat (hS : IsClosedSurface S) {W X : Set S} (hW : IsOpen W)
         fun a ha b hb => hNr a (hV ha).1 b (hV hb).1⟩⟩
     · exact ⟨∅, fun h => (hz h).elim⟩
   choose V hV using hnb
-  let N : W → Set W := fun z => Subtype.val ⁻¹' V z.1
-  have hNf := flat_iUnion hXf N (fun z hz => (hV z.1 hz).1.preimage continuous_subtype_val)
-    (fun z hz => (hV z.1 hz).2.1) (fun z hz => isPathConnected_preimage (hV z.1 hz).2.2.2.1
-      (hV z.1 hz).2.2.1)
+  let N : W → Set W := fun z => Subtype.val ⁻¹' V z.val
+  have hNf := flat_iUnion hXf N (fun z hz => (hV z.val hz).1.preimage continuous_subtypeVal)
+    (fun z hz => (hV z.val hz).2.1) (fun z hz => isPathConnected_preimage (hV z.val hz).2.2.2.1
+      (hV z.val hz).2.2.1)
     (fun z hz z' hz' hne => ?_)
   · refine ⟨⋃ z ∈ (Subtype.val ⁻¹' X : Set W), N z, fun z hz => ?_, ?_, ?_, hNf⟩
-    · exact mem_biUnion hz (hV z.1 hz).2.1
-    · exact isOpen_biUnion fun z hz => (hV z.1 hz).1.preimage continuous_subtype_val
+    · exact mem_biUnion hz (hV z.val hz).2.1
+    · exact isOpen_biUnion fun z hz => (hV z.val hz).1.preimage continuous_subtypeVal
     · obtain ⟨x₀, hx₀, hj⟩ := isPathConnected_preimage hXp hXW
       have hsub : ∀ z ∈ (Subtype.val ⁻¹' X : Set W), N z ⊆ ⋃ z ∈ (Subtype.val ⁻¹' X : Set W), N z :=
         fun z hz => subset_biUnion_of_mem (u := N) hz
-      have hmem : ∀ z ∈ (Subtype.val ⁻¹' X : Set W), z ∈ N z := fun z hz => (hV z.1 hz).2.1
+      have hmem : ∀ z ∈ (Subtype.val ⁻¹' X : Set W), z ∈ N z := fun z hz => (hV z.val hz).2.1
       refine ⟨x₀, hsub x₀ hx₀ (hmem x₀ hx₀), fun y hy => ?_⟩
       simp only [mem_iUnion, exists_prop] at hy
       obtain ⟨z, hz, hy⟩ := hy
       have h₁ : JoinedIn (⋃ z ∈ (Subtype.val ⁻¹' X : Set W), N z) x₀ z :=
         (hj hz).mono fun w hw => hsub w hw (hmem w hw)
       have h₂ : JoinedIn (N z) z y :=
-        (isPathConnected_preimage (hV z.1 hz).2.2.2.1 (hV z.1 hz).2.2.1).joinedIn z (hmem z hz) y hy
+        (isPathConnected_preimage (hV z.val hz).2.2.2.1 (hV z.val hz).2.2.1).joinedIn z
+            (hmem z hz) y hy
       exact h₁.trans (h₂.mono (hsub z hz))
   · obtain ⟨u, hu, hu'⟩ := hne
-    obtain ⟨⟨O, hOo, hO⟩, hOr⟩ := hR u.1
-    have hin : ∀ y ∈ N z, y.1 ∈ O := fun y hy => hOr _ ((hV z.1 hz).2.2.2.2 _ hu _ hy)
-    have hin' : ∀ y ∈ N z', y.1 ∈ O := fun y hy => hOr _ ((hV z'.1 hz').2.2.2.2 _ hu' _ hy)
+    obtain ⟨⟨O, hOo, hO⟩, hOr⟩ := hR u.val
+    have hin : ∀ y ∈ N z, y.val ∈ O := fun y hy => hOr _ ((hV z.val hz).2.2.2.2 _ hu _ hy)
+    have hin' : ∀ y ∈ N z', y.val ∈ O := fun y hy => hOr _ ((hV z'.val hz').2.2.2.2 _ hu' _ hy)
     rcases hO with hO | ⟨D, hD, hOD, hDW, hj⟩
-    · exact (hO (hin z (hV z.1 hz).2.1) hz).elim
+    · exact (hO (hin z (hV z.val hz).2.1) hz).elim
     · refine ⟨Subtype.val ⁻¹' O, (flat_of_simplyConnected (IsClosedDisc.isSimplyConnectedSet hD)
         hDW).mono
         (preimage_mono hOD), ?_, fun a ha b hb => ?_⟩
       · rintro y (hy | hy)
         · exact hin y hy
         · exact hin' y hy
-      · have := hj a.1 ha b.1 hb
+      · have := hj a.val ha b.val hb
         have e : (Subtype.val '' ((Subtype.val ⁻¹' X : Set W) ∩ Subtype.val ⁻¹' O)) = X ∩ O := by
           rw [← preimage_inter, Subtype.image_preimage_coe, inter_eq_right.mpr
             (inter_subset_left.trans hXW)]
@@ -379,27 +381,28 @@ theorem exists_open_around [ConnectedSpace S] (hS : IsClosedSurface S) {W X : Se
   have hopen : IsOpen (Subtype.val '' Y) := hW.isOpenEmbedding_subtypeVal.isOpenMap _ hYo
   refine ⟨Subtype.val '' Y, fun x hx => ⟨⟨x, hXW hx⟩, hY₀ (hsub hx), rfl⟩, ?_, ?_⟩
   · rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hbody : ∀ F : Set S, F ⊆ Subtype.val '' Y → IsOArc F →
       ∃ Δ : Set S, Δ ⊆ Subtype.val '' Y ∧ IsClosedDisc Δ ∧ discBd Δ = F := by
     intro F hFY hF
     have hFW : F ⊆ W := by
       rintro x hx
       obtain ⟨y, -, rfl⟩ := hFY hx
-      exact y.2
+      exact y.property
     obtain ⟨ψ⟩ := id hF
-    let φ : C(Circle, S) := ⟨fun x => (ψ x).1, continuous_subtype_val.comp ψ.continuous⟩
-    have hmem : ∀ t, φ (arcParam 1 t) ∈ W := fun t => hFW (ψ _).2
+    let φ : C(Circle, S) := ⟨fun x => (ψ x).val, continuous_subtypeVal.comp ψ.continuous⟩
+    have hmem : ∀ t, φ (arcParam 1 t) ∈ W := fun t => hFW (ψ _).property
     let a : W := ⟨φ (arcParam 1 0), hmem 0⟩
     let γ : Path a a := ⟨⟨fun t => ⟨φ (arcParam 1 t), hmem t⟩, by fun_prop⟩, rfl,
       Subtype.ext (by simp [a])⟩
     have hγ : ∀ u, γ u ∈ Y := fun u => by
-      obtain ⟨y, hy, e⟩ := hFY (ψ (arcParam 1 u)).2
+      obtain ⟨y, hy, e⟩ := hFY (ψ (arcParam 1 u)).property
       have : γ u = y := Subtype.ext e.symm
       rwa [this]
     have hh : γ.Homotopic (Path.refl a) := hYf _ _ (hγ) (fun _ => by simpa using hγ 0)
-    have hnull : IsNullHomotopicOArcIn W F := ⟨ψ, a.1, a.2, closedCurvesHomotopicIn_of_path 1 φ
-      (ContinuousMap.const _ a.1) γ (Path.refl a) (fun _ => rfl) (fun _ => rfl) hh⟩
+    have hnull : IsNullHomotopicOArcIn W F := ⟨ψ, a.val, a.property,
+        closedCurvesHomotopicIn_of_path 1 φ
+      (ContinuousMap.const _ a.val) γ (Path.refl a) (fun _ => rfl) (fun _ => rfl) hh⟩
     have hbd : Disjoint F (bd S) := disjoint_left.mpr fun x _ hx => hx (hS.2.2 x)
     obtain ⟨Δ, hΔW, hΔ, hb⟩ := (epstein S W F (IsClosedSurface.isSurface hS) inferInstance hF hFW
       hbd).1 hnull
@@ -408,7 +411,7 @@ theorem exists_open_around [ConnectedSpace S] (hS : IsClosedSurface S) {W X : Se
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        exact (ψ _).2
+        exact (ψ _).property
       · intro hx
         obtain ⟨w, hw⟩ := ψ.surjective ⟨x, hx⟩
         obtain ⟨t, rfl⟩ := arcParam_surjective 1 w
@@ -423,7 +426,7 @@ theorem exists_open_around [ConnectedSpace S] (hS : IsClosedSurface S) {W X : Se
     have hDG : D \ G = Subtype.val ⁻¹' (Δ \ F) := rfl
     have hDo : IsOpen (D \ G) := by
       rw [hDG, ← hb]
-      exact (isOpenDisc_interior hS hΔ).1.preimage continuous_subtype_val
+      exact (isOpenDisc_interior hS hΔ).1.preimage continuous_subtypeVal
     have hFΔ : F ⊆ Δ := by
       rw [← hb]
       exact discBd_subset Δ
@@ -437,8 +440,8 @@ theorem exists_open_around [ConnectedSpace S] (hS : IsClosedSurface S) {W X : Se
     have hGp : IsPathConnected G := isPathConnected_preimage hpF hFW
     have hflat : Flat (Y ∪ D) := flat_union_disc hYo hYc hYf
       (flat_of_simplyConnected (IsClosedDisc.isSimplyConnectedSet hΔ) hΔW)
-      ((IsClosedDisc.isCompact hΔ).isClosed.preimage continuous_subtype_val) hDp hDo
-        (hFc.preimage continuous_subtype_val)
+      ((IsClosedDisc.isCompact hΔ).isClosed.preimage continuous_subtypeVal) hDp hDo
+        (hFc.preimage continuous_subtypeVal)
       hGp hGY hGD
     have hopen' : IsOpen (Y ∪ D) := by
       have e : Y ∪ D = Y ∪ (D \ G) := by
@@ -459,6 +462,6 @@ theorem exists_open_around [ConnectedSpace S] (hS : IsClosedSurface S) {W X : Se
     have hsubD := hmax _ subset_union_left hopen' hpc hflat
     refine ⟨Δ, fun x hx => ⟨⟨x, hΔW hx⟩, hsubD (Or.inr hx), rfl⟩, hΔ, hb⟩
   exact open_disc S _ hS inferInstance (hYc.isConnected.image _
-    continuous_subtype_val.continuousOn) hopen hbody
+    continuous_subtypeVal.continuousOn) hopen hbody
 
 end GraphMinor.GM11

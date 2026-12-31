@@ -184,7 +184,7 @@ private theorem infiniteOverlap_eq {h : ℝ} (hs : StableStep h) (n : ℕ) :
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   change conj (timeRoot h (energySq x)^0 * dephasingSpectrum hs x) *
     (timeRoot h (energySq x)^n * dephasingSpectrum hs x) = _
-  rw [pow_zero, one_mul, timeRoot_eq_angle hs, ← Complex.exp_nat_mul]
+  rw [pow_zero, one_mul, timeRoot_eq_angle hs, ← Complex.exp_natCast_mul]
   have hwave : Complex.exp ((n : ℂ) * -((angle h x : ℂ) * I)) = wave n (angle h x) := by
     unfold wave; congr 1; ring
   rw [hwave, show conj (dephasingSpectrum hs x) * (wave n (angle h x) * dephasingSpectrum hs x) =

@@ -530,61 +530,41 @@ private theorem iterationLemmaProvider_comparisonBounds2 :
 
 The frozen theorem's statement verbatim, at the explicit witness `C = iterConst
 d`. -/
-theorem iteration_lemma_provider
-    (d : ℕ) (hd : d ≠ 0) :
-    ∃ C : ℝ, 0 < C ∧
+theorem iteration_lemma_provider (d : ℕ) (hd : d ≠ 0) : ∃ C : ℝ, 0 < C ∧
       ∀ (h : ℕ) (θ : ℝ), θ ∈ Set.Ioo (0 : ℝ) 1 → θ ^ h ∈ Set.Ioo (0 : ℝ) (3 / 5) →
-        ∀ n m : ℤ, n < m →
-          ∀ U : ℤ → Set (HCPolySupport.Vec d),
+        ∀ n m : ℤ, n < m → ∀ U : ℤ → Set (HCPolySupport.Vec d),
             (∀ j : ℤ, j ≤ m → MeasurableSet (U j)) →
             (∀ j : ℤ, j ≤ m → U (j - 1) ⊆ U j) →
-            (∀ j : ℤ, j ≤ m →
-                ∃ x y : HCPolySupport.Vec d,
-                  (fun v => x + v) ''
-                      HCPolySupport.openCubeSet
-                        (HCPolySupport.originCube d (j - 2)) ⊆ U j ∧
-                    U j ⊆
-                      (fun v => y + v) ''
+            (∀ j : ℤ, j ≤ m → ∃ x y : HCPolySupport.Vec d, (fun v => x + v) ''
+                      HCPolySupport.openCubeSet (HCPolySupport.originCube d (j - 2)) ⊆ U j ∧
+                    U j ⊆ (fun v => y + v) ''
                         HCPolySupport.openCubeSet (HCPolySupport.originCube d j)) →
             ∀ u : HCPolySupport.Vec d → ℝ,
               MeasureTheory.MemLp u 2 (MeasureTheory.volume.restrict (U m)) →
-              ∀ B : Finset ℤ, B ⊆ Finset.Icc n m →
-                ∀ ε δ : ℤ → ℝ,
+              ∀ B : Finset ℤ, B ⊆ Finset.Icc n m → ∀ ε δ : ℤ → ℝ,
                   (∀ j : ℤ, n ≤ j → j ≤ m → 0 ≤ ε j) →
                   (∀ j : ℤ, n ≤ j → j ≤ m → 0 ≤ δ j) →
-                  ∀ (c : ℤ → ℝ) (g : ℤ → HCPolySupport.Vec d),
-                    (∀ j : ℤ, j ≤ m →
-                        Algsuperdiff.Section4.Support.IsAffineMinimizer
-                          (U j) u (c j) (g j)) →
-                    (∀ j : ℤ, n ≤ j → j ≤ m → j ∉ B →
-                        Algsuperdiff.Section4.Support.affineExcess
+                  ∀ (c : ℤ → ℝ) (g : ℤ → HCPolySupport.Vec d), (∀ j : ℤ, j ≤ m →
+                        Algsuperdiff.Section4.Support.IsAffineMinimizer (U j) u (c j) (g j)) →
+                    (∀ j : ℤ, n ≤ j → j ≤ m → j ∉ B → Algsuperdiff.Section4.Support.affineExcess
                             (U (j - (h : ℤ))) u ≤
-                          θ ^ h *
-                              Algsuperdiff.Section4.Support.affineExcess (U j) u +
-                            ε j *
+                          θ ^ h * Algsuperdiff.Section4.Support.affineExcess (U j) u + ε j *
                               Algsuperdiff.Section4.Support.slopeMagnitude (g j) +
                             δ j) →
-                    ((3 : ℝ) ^ (-n) *
-                        Algsuperdiff.Section4.Support.normalizedL2On (U n)
+                    ((3 : ℝ) ^ (-n) * Algsuperdiff.Section4.Support.normalizedL2On (U n)
                           (fun x => u x - HCPolySupport.volumeAverage (U n) u) ≤
-                      Real.exp
-                          (C * ((h : ℝ) + 1) * ((B.card : ℝ) + 1) +
+                      Real.exp (C * ((h : ℝ) + 1) * ((B.card : ℝ) + 1) +
                             C * ∑ j ∈ Finset.Icc n m, ε j) *
-                        ((3 : ℝ) ^ (-m) *
-                            Algsuperdiff.Section4.Support.normalizedL2On (U m)
+                        ((3 : ℝ) ^ (-m) * Algsuperdiff.Section4.Support.normalizedL2On (U m)
                               (fun x => u x - HCPolySupport.volumeAverage (U m) u) +
                           ∑ j ∈ Finset.Icc n m, δ j)) ∧
                       ∀ M : ℝ, (∀ j : ℤ, n ≤ j → j ≤ m → ε j ≤ M) →
-                          Algsuperdiff.Section4.Support.affineExcess (U n) u ≤
-                            Real.rpow θ
+                          Algsuperdiff.Section4.Support.affineExcess (U n) u ≤ Real.rpow θ
                                   (-(C * ((h : ℝ) + 1) * ((B.card : ℝ) + 1))) *
-                                Real.exp
-                                  (C * ((h : ℝ) + 1) * ((B.card : ℝ) + 1) +
+                                Real.exp (C * ((h : ℝ) + 1) * ((B.card : ℝ) + 1) +
                                     C * ∑ j ∈ Finset.Icc n m, ε j) *
-                              (θ ^ (m - n) *
-                                  Algsuperdiff.Section4.Support.affineExcess (U m) u +
-                                M *
-                                    ((3 : ℝ) ^ (-m) *
+                              (θ ^ (m - n) * Algsuperdiff.Section4.Support.affineExcess (U m) u +
+                                M * ((3 : ℝ) ^ (-m) *
                                       Algsuperdiff.Section4.Support.normalizedL2On (U m)
                                         (fun x => u x - HCPolySupport.volumeAverage (U m) u)) +
                                 (1 + M) * ∑ j ∈ Finset.Icc n m, δ j)
@@ -608,10 +588,8 @@ theorem iteration_lemma_provider
         (hqout) (hmeasc) (hnestc)
   refine ⟨?_, ?_⟩
   · -- conclusion (i): the engine plus the normalizer bridges and the prefactor budget
-    have hcbi : oscillationOn (cappedWindows U m n) u
-        ≤ iterCi d ^ 2
-            * (goodConst h (iterKappa d) (iterCstab d)
-              * badConst (iterKappa d) (iterCstab d))
+    have hcbi : oscillationOn (cappedWindows U m n) u ≤ iterCi d ^ 2
+            * (goodConst h (iterKappa d) (iterCstab d) * badConst (iterKappa d) (iterCstab d))
               ^ (3 * (B ∩ Finset.Icc n m).card + 3)
             * Real.exp (goodRate (iterCstab d) * ∑ j ∈ Finset.Icc n m, εt j)
             * (oscillationOn (cappedWindows U m m) u + ∑ j ∈ Finset.Icc n m, δt j) :=
@@ -621,8 +599,7 @@ theorem iteration_lemma_provider
         hδt0 hκ1 hCs0 hmonoE hstabE hnmle B hdecayt
         (fun k => oscillationOn (cappedWindows U m k) u) hCi1 (hend n).1 (hend m).2
     rw [hUn, hUm, hSe, hSd, Finset.inter_eq_left.2 hB] at hcbi
-    have hQ0 : (0 : ℝ) ≤ iterCi d ^ 2
-        * (goodConst h (iterKappa d) (iterCstab d)
+    have hQ0 : (0 : ℝ) ≤ iterCi d ^ 2 * (goodConst h (iterKappa d) (iterCstab d)
           * badConst (iterKappa d) (iterCstab d)) ^ (3 * B.card + 3)
         * Real.exp (goodRate (iterCstab d) * ∑ j ∈ Finset.Icc n m, ε j) := by
       have h1 : (0 : ℝ) ≤ iterCi d ^ 2 := by positivity
@@ -655,8 +632,7 @@ theorem iteration_lemma_provider
       have h1 : (1 : ℝ) ≤ (goodConst h (iterKappa d) (iterCstab d)
           * badConst (iterKappa d) (iterCstab d)) ^ (3 * B.card + 3) :=
         one_le_pow₀ hgcbc1
-      have h2 : (1 : ℝ) ≤ Real.exp (goodRate (iterCstab d)
-          * ∑ j ∈ Finset.Icc n m, εt j) := by
+      have h2 : (1 : ℝ) ≤ Real.exp (goodRate (iterCstab d) * ∑ j ∈ Finset.Icc n m, εt j) := by
         rw [Real.one_le_exp_iff]
         exact mul_nonneg (goodRate_nonneg hCs0) hSe0
       have hm := mul_le_mul h1 h2 (by norm_num) (by linarith only [h1])
@@ -674,8 +650,7 @@ theorem iteration_lemma_provider
     have hEpm : affineExcess (cappedWindows U m m) u + slopeMagnitude (gg (min m m))
         ≤ 9 * iterCi d * oscillationScaled m (U m) u := by
       have h1 := (hend m).2
-      have h2 : oscillationOn (cappedWindows U m m) u
-          ≤ 9 * oscillationScaled m (U m) u := by
+      have h2 : oscillationOn (cappedWindows U m m) u ≤ 9 * oscillationScaled m (U m) u := by
         rw [hUm]
         exact hhighM
       have h3 := mul_le_mul_of_nonneg_left h2 hCi0
@@ -687,8 +662,7 @@ theorem iteration_lemma_provider
       (p := fun k => slopeMagnitude (gg (min k m))) (ε := εt) (δ := δt) (θ := θ) (h := h)
       (κ := iterKappa d) (Cstab := iterCstab d) hθ0 hθh35 hEnn hpnn hεt0 hδt0 hκ1 hCs0
       hmonoE hstabE B hdecayt
-    have hpQ : ∀ j : ℤ, n ≤ j → j ≤ m →
-        slopeMagnitude (gg (min j m))
+    have hpQ : ∀ j : ℤ, n ≤ j → j ≤ m → slopeMagnitude (gg (min j m))
           ≤ ((goodConst h (iterKappa d) (iterCstab d)
                 * badConst (iterKappa d) (iterCstab d)) ^ (3 * B.card + 3)
               * Real.exp (goodRate (iterCstab d) * ∑ j ∈ Finset.Icc n m, εt j))

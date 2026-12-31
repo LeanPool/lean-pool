@@ -55,7 +55,7 @@ private theorem zRow_lower (t : TorusAngles) (i : ↥t.roots) :
   exact ((lowerAxis_injective t).comp Subtype.val_injective).extend_apply _ _ _
 
 private theorem zRow_zero {t : TorusAngles} {a : Axis} (ha : a ∉ lows t) : zRow t a = 0 :=
-  Function.extend_apply' _ (fun _ => 0) _ (fun ⟨i,h⟩ => ha (mem_lows.mpr ⟨i,i.2,h⟩))
+  Function.extend_apply' _ (fun _ => 0) _ (fun ⟨i,h⟩ => ha (mem_lows.mpr ⟨i,i.property,h⟩))
 
 private def transverseLiftFull (t : TorusAngles) : LowTransverse t →ₗ[ℝ] ComplexAdjoint where
   toFun v := ComplexAdjoint.ofFun fun a => zRow t a v
@@ -136,7 +136,7 @@ theorem spinorLift_apply (c : Chamber) (t : TorusAngles) (v : LowSpinor c t) (j 
 
 @[simp] theorem wLow_spinorLift (c : Chamber) (t : TorusAngles) (v : LowSpinor c t) :
     wLow c t (spinorLift c t v) = v := by
-  funext i; rw [wLow_apply, spinorLift_apply, dite_eq_left i.2]
+  funext i; rw [wLow_apply, spinorLift_apply, dite_eq_left i.property]
 
 /-- The rej w obtained by composing `spinorLift c t ∘L wLow c t ∘L (spinorSpace t).subtypeL`. -/
 def rejW (c : Chamber) (t : TorusAngles) : spinorSpace t →L[ℝ] spinorSpace t :=

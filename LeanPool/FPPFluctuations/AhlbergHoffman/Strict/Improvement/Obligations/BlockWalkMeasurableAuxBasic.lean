@@ -113,7 +113,7 @@ theorem anyWalk_eq_of_support {w w' : AnyWalk} (h : w.2.2.support = w'.2.2.suppo
 /-- The list of vertices visited by the segment of `p` between the occurrence indices `a` and `b`.
 -/
 def segList (p : ParametrizedWalk) (a b : ℤ) : List (ℤ × ℤ) :=
-  (List.range ((b - a).toNat + 1)).map fun j : ℕ => p.1.1 (a + (j : ℤ))
+  (List.range ((b - a).toNat + 1)).map fun j : ℕ => p.val.1 (a + (j : ℤ))
 
 open Classical in
 /-- Decoding a list of vertices into a lattice walk (a fixed choice; unique by
@@ -129,7 +129,8 @@ theorem occSegment_eq_decode (p : ParametrizedWalk) (a b : ℤ) :
   classical
   by_cases hab : a ≤ b
   · have hex : ∃ w : AnyWalk, w.2.2.support = segList p a b := by
-      refine ⟨⟨p.1.1 a, p.1.1 b, (occWalk p a (b - a).toNat).copy rfl (congrArg p.1.1 (by omega))⟩,
+      refine ⟨⟨p.val.1 a, p.val.1 b,
+          (occWalk p a (b - a).toNat).copy rfl (congrArg p.val.1 (by omega))⟩,
         ?_⟩
       simp only [SimpleGraph.Walk.support_copy, PrimaryBlockWalkLocalAux.occWalk_support, segList]
     simp only [segDecode, hab, ite_true, hex, dite_true]
@@ -156,11 +157,12 @@ theorem measurable_range_map {α : Type*} [Countable α] [MeasurableSpace α]
 /-- The segment of a measurable family of parametrized walks between fixed occurrence indices is
 measurable.
 -/
-theorem measurable_occSegment_const {R : Ω → ParametrizedWalk} (hR : Measurable (fun x => (R x).1))
+theorem measurable_occSegment_const {R : Ω → ParametrizedWalk} (hR : Measurable (fun x =>
+    (R x).val))
     (a b : ℤ) : Measurable (fun x => occSegment (R x) a b) := by
   have hl : Measurable (fun x => segList (R x) a b) := by
     unfold segList
-    refine measurable_range_map (fun j x => (R x).1.1 (a + (j : ℤ))) (fun j => ?_) _
+    refine measurable_range_map (fun j x => (R x).val.1 (a + (j : ℤ))) (fun j => ?_) _
     exact Roads.measurable_walkVertex hR measurable_const
   have := (measurable_of_countable (segDecode a b)).comp hl
   convert this using 2 with x
@@ -169,7 +171,7 @@ theorem measurable_occSegment_const {R : Ω → ParametrizedWalk} (hR : Measurab
 /-- The segment of a measurable family of parametrized walks between measurable occurrence indices
 is measurable.
 -/
-theorem measurable_occSegment {R : Ω → ParametrizedWalk} (hR : Measurable (fun x => (R x).1))
+theorem measurable_occSegment {R : Ω → ParametrizedWalk} (hR : Measurable (fun x => (R x).val))
     {a b : Ω → ℤ} (ha : Measurable a) (hb : Measurable b) :
     Measurable (fun x => occSegment (R x) (a x) (b x)) :=
   copyMeasurable_select (k := fun x => (a x, b x)) (ha.prodMk hb)

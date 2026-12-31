@@ -192,7 +192,7 @@ theorem prod_cpow_stdSimplexCoordMap_scale
     rw [stdSimplexCoordMap_apply_of_ne i q q.property, Complex.ofReal_mul]
   rw [hprod]
   have ht' : 0 ≤ 1 - t := (sub_pos.mpr ht.2).le
-  simp_rw [Complex.mul_cpow_ofReal_nonneg ht' (hv.1 _)]
+  simp_rw [Complex.ofReal_mul_cpow ht']
   rw [Finset.prod_mul_distrib]
   have hbase : ((1 - t : ℝ) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (sub_ne_zero.mpr ht.2.ne')

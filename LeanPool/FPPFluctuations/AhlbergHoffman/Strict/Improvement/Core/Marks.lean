@@ -223,7 +223,7 @@ local window of the road at the corner `b` (`occurrenceWindow`: nominal levels w
 def wallOccurrences (π : RoadPair P g n) (ap : AccessParams) (b : ℤ × ℤ) (ℓ : Bool × ℤ) (x : World
 π.U (Bool × ℤ))
     (v : ℤ × ℤ) : Set ℤ :=
-  {u | (copyWalk π (gridRoad g n 0 ℓ) x).1.1 u = v ∧ (u : ℝ) ∈ occurrenceWindow π ap.H b ℓ x}
+  {u | (copyWalk π (gridRoad g n 0 ℓ) x).val.1 u = v ∧ (u : ℝ) ∈ occurrenceWindow π ap.H b ℓ x}
 
 open Classical in
 /-- The vertex index of the cut of the mark at the vertex index `t` (Part V, Section 7.3: "one may
@@ -321,7 +321,7 @@ bonds of the enlargement. -/
 def IsMarkedCell (g : RoadGeometry f) (n : ℕ+) (CK : ℕ) (z₀ : ℤ × ℤ) (ω : Config) : Prop :=
   ∃ x y : ℤ × ℤ, inWindow g n CK z₀ x ∧ inWindow g n CK z₀ y ∧
     restrictedPassage ω (windowEdges g n CK z₀) x y <
-      ENNReal.ofReal (μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ))
+      ENNReal.ofReal (μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ))
 
 open Classical in
 /-- `max_{π ∈ 𝒫_L} ∑_{z₀ ∈ π} 1{z₀ marked}` (Part V, Section 8.3: `J_n = C_K n³ max_{π ∈ 𝒫_{⌈AN⌉}}

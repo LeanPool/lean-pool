@@ -225,15 +225,11 @@ theorem exists_contDiff_compact_weak_deriv_approximation {n : ℕ}
       HasCompactSupport.convolution (ContinuousLinearMap.lsmul ℝ ℝ)
         ((φ m).hasCompactSupport_normed (μ := volume)) hηc
   have hθsupport (m : ℕ) : Function.support (θ m) ⊆ Kη := by
-    change
-      Function.support
-          ((φ m).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) ⊆ Kη
+    change Function.support ((φ m).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) ⊆ Kη
     simpa [Kη] using
       (Mollification.support_convolution_subset_cthickening (φ m) (hφle m) η)
   have hdvsupport (m : ℕ) : Function.support (dvm m) ⊆ Ka := by
-    change
-      Function.support
-          ((φ m).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] a) ⊆ Ka
+    change Function.support ((φ m).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] a) ⊆ Ka
     simpa [Ka] using
       (Mollification.support_convolution_subset_cthickening (φ m) (hφle m) a)
   have hdwsupport (m : ℕ) : Function.support (dwm m) ⊆ Kb := by
@@ -292,10 +288,7 @@ theorem exists_contDiff_compact_weak_deriv_approximation {n : ℕ}
       Tendsto (fun m => eLpNorm (dwm m - b) 2
         (volume : Measure (EuclideanSpace ℝ (Fin n)))) atTop (𝓝 0) :=
     Mollification.tendsto_eLpNorm_convolution_sub hφlim hb2
-  have hdvlim' :
-      Tendsto
-        (fun m => eLpNorm
-          (fun x => fderiv ℝ (θ m) x v - a x) 2
+  have hdvlim' : Tendsto (fun m => eLpNorm (fun x => fderiv ℝ (θ m) x v - a x) 2
           (volume : Measure (EuclideanSpace ℝ (Fin n)))) atTop (𝓝 0) := by
     have heq :
         (fun m => eLpNorm
@@ -310,10 +303,7 @@ theorem exists_contDiff_compact_weak_deriv_approximation {n : ℕ}
       rw [hderivv m x]
     rw [heq]
     exact hdvlim
-  have hdwlim' :
-      Tendsto
-        (fun m => eLpNorm
-          (fun x => fderiv ℝ (θ m) x w - b x) 2
+  have hdwlim' : Tendsto (fun m => eLpNorm (fun x => fderiv ℝ (θ m) x w - b x) 2
           (volume : Measure (EuclideanSpace ℝ (Fin n)))) atTop (𝓝 0) := by
     have heq :
         (fun m => eLpNorm

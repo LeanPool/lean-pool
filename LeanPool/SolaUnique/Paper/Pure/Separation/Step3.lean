@@ -31,11 +31,11 @@ theorem map_carrier_volume {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
     (volume.comap (Subtype.val : ↥(P.carrier Ω) → Fin n → ℝ)).map Subtype.val =
       volume.restrict (Ω : Set (Fin n → ℝ)) := by
   cases P with
-  | dirichlet => exact map_comap_subtype_coe Ω.isOpen.measurableSet _
+  | dirichlet => exact map_comap_subtypeVal Ω.isOpen.measurableSet _
   | neumann =>
     change (volume.comap (Subtype.val : ↥(closure (Ω : Set (Fin n → ℝ))) → Fin n → ℝ)).map
       Subtype.val = volume.restrict (Ω : Set (Fin n → ℝ))
-    rw [map_comap_subtype_coe isClosed_closure.measurableSet]
+    rw [map_comap_subtypeVal isClosed_closure.measurableSet]
     apply Measure.restrict_congr_set
     have hz : ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), x ∈ (frontier (Ω : Set (Fin n → ℝ)))ᶜ :=
       ae_iff.mpr (by
@@ -175,6 +175,74 @@ private theorem domination_of_disjoint_sum (f : ℝ) (r w : Fin 4 → ℝ)
   · have hz : ∀ i, r i = 0 := fun i => not_not.mp (not_exists.mp hx i)
     simp [hz]
 
+/-- Weak convergence of the two Jordan parts of the densities `f j`, stated with the positive part
+of `±f j` as an ordinary density. -/
+private theorem tendsto_integral_signed_part {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+    {m : Measure X} {f : ℕ → X → ℝ} (hf : ∀ j, Integrable (f j) m) {lam : SignedMeasure X}
+    (ψ : BoundedContinuousFunction X ℝ)
+    (hp : Tendsto (fun j => ∫ x, ψ x ∂(SignedMeasure.toJordanDecomposition
+      (m.withDensityᵥ (f j))).posPart) atTop (𝓝 (∫ x, ψ x ∂lam.toJordanDecomposition.posPart)))
+    (hn : Tendsto (fun j => ∫ x, ψ x ∂(SignedMeasure.toJordanDecomposition
+      (m.withDensityᵥ (f j))).negPart) atTop (𝓝 (∫ x, ψ x ∂lam.toJordanDecomposition.negPart)))
+    (i : Fin 4) :
+    Tendsto (fun j => ∫ x, ψ x * max (separationSign i * f j x) 0 ∂m) atTop
+      (𝓝 (∫ x, ψ x ∂(if i = 0 ∨ i = 2 then lam.toJordanDecomposition.posPart
+        else lam.toJordanDecomposition.negPart))) := by
+  by_cases hi : i = 0 ∨ i = 2
+  · rw [ite_eq_left hi]
+    refine hp.congr fun j => ?_
+    obtain ⟨J, hJ, hpart, _⟩ := density_jordan m (hf j)
+    rw [hJ, hpart, integral_via_part m (hf j)]
+    simp [separationSign, hi]
+  · rw [ite_eq_right hi]
+    refine hn.congr fun j => ?_
+    obtain ⟨J, hJ, _, hpart⟩ := density_jordan m (hf j)
+    have hInt : Integrable (fun x => -f j x) m := (hf j).neg
+    rw [hJ, hpart, integral_via_part m hInt]
+    simp [separationSign, hi]
+
+/-- A cutoff of the positive part of `±f` is essentially bounded when `f` is. -/
+private theorem memLp_top_of_cutoff_part {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {θ f r : α → ℝ} {i : Fin 4} (hθ : AEStronglyMeasurable θ μ) (hf : MemLp f ⊤ μ)
+    (hr : ∀ x, r x = θ x * max (separationSign i * f x) 0)
+    (hbound : ∀ x, 0 ≤ r x ∧ r x ≤ max (separationSign i * f x) 0) : MemLp r ⊤ μ := by
+  have hmeas : AEStronglyMeasurable r μ := by
+    have hprod : AEStronglyMeasurable (fun x => θ x * max (separationSign i * f x) 0) μ :=
+      hθ.mul ((hf.aestronglyMeasurable.const_mul (separationSign i)).sup
+        (aestronglyMeasurable_const (b := (0 : ℝ))))
+    exact hprod.congr (Eventually.of_forall fun x => (hr x).symm)
+  refine MemLp.mono' hf.norm hmeas (Eventually.of_forall fun x => ?_)
+  rw [Real.norm_of_nonneg (hbound x).1]
+  refine (hbound x).2.trans (max_le ?_ (norm_nonneg _))
+  rcases sign_cases i with h | h
+  · rw [h, one_mul, Real.norm_eq_abs]
+    exact le_abs_self _
+  · rw [h, neg_mul, one_mul, Real.norm_eq_abs]
+    exact neg_le_abs _
+
+/-- The balancing factors make the signed sum of the four pieces have mean zero. -/
+private theorem integral_balanced_sum_eq_zero {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {P : Problem} (hP : P = .neumann) {r : Fin 4 → α → ℝ} (hr : ∀ i x, 0 ≤ r i x)
+    (hrInt : ∀ i, Integrable (r i) μ) :
+    ∫ x, ∑ i, separationSign i * (pieceFactor P (∫ y, r 0 y + r 2 y ∂μ)
+      (∫ y, r 1 y + r 3 y ∂μ) i * r i x) ∂μ = 0 := by
+  set a := ∫ y, r 0 y + r 2 y ∂μ with ha_def
+  set b := ∫ y, r 1 y + r 3 y ∂μ with hb_def
+  have ha : 0 ≤ a := integral_nonneg fun x => add_nonneg (hr 0 x) (hr 2 x)
+  have hb : 0 ≤ b := integral_nonneg fun x => add_nonneg (hr 1 x) (hr 3 x)
+  have hg : (fun x => ∑ i, separationSign i * (pieceFactor P a b i * r i x)) = fun x =>
+      (balanceFactors a b).1 * (r 0 x + r 2 x) - (balanceFactors a b).2 * (r 1 x + r 3 x) := by
+    funext x
+    rw [Fin.sum_univ_four]
+    simp [separationSign, pieceFactor, hP]
+    ring
+  have hPos : Integrable (fun x => (balanceFactors a b).1 * (r 0 x + r 2 x)) μ :=
+    ((hrInt 0).add (hrInt 2)).const_mul _
+  have hNeg : Integrable (fun x => (balanceFactors a b).2 * (r 1 x + r 3 x)) μ :=
+    ((hrInt 1).add (hrInt 3)).const_mul _
+  rw [hg, integral_sub hPos hNeg, integral_const_mul, integral_const_mul, ← ha_def, ← hb_def,
+    (balance_mass ha hb).2.2.1, (balance_mass ha hb).2.2.2, sub_self]
+
 /-- `lem:separation#step3`: cut off the four Jordan densities on a common
 diagonal and combine them with the indicated factors. The retained approximation is defined at
 every original index, including the finite prefix. -/
@@ -244,8 +312,8 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     exact hΩb.measure_lt_top⟩
   have hem : MeasurableEmbedding (Subtype.val : X → Fin n → ℝ) := by
     cases P
-    · exact MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
-    · exact MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet
+    · exact MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
+    · exact MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet
   have hmap : m.map (Subtype.val : X → Fin n → ℝ) = μΩ := map_carrier_volume P Ω hΩb hΩL
   have hfInt (j : ℕ) : Integrable (f j) μΩ := (hf j).integrable (by simp)
   have hfX (j : ℕ) : Integrable (fun x : X => f j x) m := by
@@ -258,30 +326,10 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hweak (i : Fin 4) (φ : C(Y, ℝ)) :
       Tendsto (fun j => ∫ x : X, closureTest P Ω φ x * pos i j x ∂m) atTop
         (𝓝 (∫ x, closureTest P Ω φ x ∂jp i)) := by
-    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.2⟩,
-      continuous_subtype_val.subtype_mk _⟩
+    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.property⟩,
+      continuous_subtypeVal.subtype_mk _⟩
     let ψ := (BoundedContinuousFunction.mkOfCompact φ).compContinuous incl
-    have hpart (j : ℕ) := density_jordan m (hfX j)
-    by_cases hi : i = 0 ∨ i = 2
-    · have hEq (j : ℕ) : (∫ x, ψ x ∂(dens (f j)).toJordanDecomposition.posPart) =
-          ∫ x : X, closureTest P Ω φ x * pos i j x ∂m := by
-        obtain ⟨J, hJ, hp, _⟩ := hpart j
-        rw [show (dens (f j)).toJordanDecomposition = J from hJ, hp, integral_via_part m (hfX j)]
-        simp [ψ, incl, closureTest, pos, separationSign, hi]
-      have h : Tendsto (fun j => ∫ x, ψ x ∂(dens (f j)).toJordanDecomposition.posPart) atTop
-          (𝓝 (∫ x, closureTest P Ω φ x ∂lam.toJordanDecomposition.posPart)) := hwk.1 ψ
-      rw [show jp i = lam.toJordanDecomposition.posPart from ite_eq_left hi]
-      exact h.congr hEq
-    · have hEq (j : ℕ) : (∫ x, ψ x ∂(dens (f j)).toJordanDecomposition.negPart) =
-          ∫ x : X, closureTest P Ω φ x * pos i j x ∂m := by
-        obtain ⟨J, hJ, _, hn⟩ := hpart j
-        have hInt : Integrable (fun x : X => -f j x) m := (hfX j).neg
-        rw [show (dens (f j)).toJordanDecomposition = J from hJ, hn, integral_via_part m hInt]
-        simp [ψ, incl, closureTest, pos, separationSign, hi]
-      have h : Tendsto (fun j => ∫ x, ψ x ∂(dens (f j)).toJordanDecomposition.negPart) atTop
-          (𝓝 (∫ x, closureTest P Ω φ x ∂lam.toJordanDecomposition.negPart)) := hwk.2 ψ
-      rw [show jp i = lam.toJordanDecomposition.negPart from ite_eq_right hi]
-      exact h.congr hEq
+    exact tendsto_integral_signed_part hfX ψ (hwk.1 ψ) (hwk.2 ψ) i
   obtain ⟨l₀, θ, J, L, rTail, _, hθ, _, hLt, htail, hlim, _, _, _⟩ :=
     diagonal P Ω hΩb K hK hKd lam pieces f hrest hfX hweak
   let j₀ := J l₀
@@ -322,21 +370,9 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         hlδ)).trans hx)
   have hrBound (j : ℕ) (i : Fin 4) : MemLp (r j i) ⊤ μΩ := by
     by_cases hj : j₀ ≤ j
-    · have ht := (hθ i (L j) (htail j hj).1.1.1).1
-      have hmeas : AEStronglyMeasurable (r j i) μΩ := by
-        have hprod : AEStronglyMeasurable (fun x => θ i (L j) x * pos i j x) μΩ :=
-          ht.continuous.measurable.aestronglyMeasurable.mul
-            (((hf j).aestronglyMeasurable.const_mul (separationSign i)).sup
-              (aestronglyMeasurable_const (b := (0 : ℝ))))
-        exact hprod.congr (Eventually.of_forall fun x => (hrTail j hj i x).symm)
-      refine MemLp.mono' (hf j).norm hmeas (Eventually.of_forall fun x => ?_)
-      rw [Real.norm_of_nonneg (hpos j i x).1]
-      refine (hpos j i x).2.trans (max_le ?_ (norm_nonneg _))
-      rcases sign_cases i with h | h
-      · rw [h, one_mul, Real.norm_eq_abs]
-        exact le_abs_self _
-      · rw [h, neg_mul, one_mul, Real.norm_eq_abs]
-        exact neg_le_abs _
+    · exact memLp_top_of_cutoff_part
+        (hθ i (L j) (htail j hj).1.1.1).1.continuous.measurable.aestronglyMeasurable (hf j)
+        (hrTail j hj i) (hpos j i)
     · rw [show r j i = 0 from ite_eq_right hj]
       exact MemLp.zero
   have hrLim (i : Fin 4) (φ : C(Y, ℝ)) :
@@ -383,23 +419,8 @@ theorem step3 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     intro i
     exact le_antisymm ((hpos j i x).2.trans_eq (by simp [pos, hx hxc])) (hpos j i x).1
   have hHatMean (hp : P = .neumann) (j : ℕ) : ∫ x, fHat j x ∂μΩ = 0 := by
-    have hg : g j = fun x =>
-        (balanceFactors (a j) (b j)).1 * (r j 0 x + r j 2 x) -
-          (balanceFactors (a j) (b j)).2 * (r j 1 x + r j 3 x) := by
-      funext x
-      unfold g
-      rw [Fin.sum_univ_four]
-      simp [separationSign, w, pieceFactor, hp]
-      ring
-    rw [hsum j, hg]
-    have hPos : Integrable (fun x => (balanceFactors (a j) (b j)).1 * (r j 0 x + r j 2 x)) μΩ :=
-      ((hrInt j 0).add (hrInt j 2)).const_mul _
-    have hNeg : Integrable (fun x => (balanceFactors (a j) (b j)).2 * (r j 1 x + r j 3 x)) μΩ :=
-      ((hrInt j 1).add (hrInt j 3)).const_mul _
-    dsimp only
-    rw [integral_sub hPos hNeg, integral_const_mul, integral_const_mul]
-    change (balanceFactors (a j) (b j)).1 * a j - (balanceFactors (a j) (b j)).2 * b j = 0
-    rw [(balance_mass (ha j) (hb j)).2.2.1, (balance_mass (ha j) (hb j)).2.2.2, sub_self]
+    rw [hsum j]
+    exact integral_balanced_sum_eq_zero hp (fun i x => (hpos j i x).1) (hrInt j)
   have hOn (j : ℕ) (i : Fin 4) (x : Fin n → ℝ) (hx : x ∈ Subtype.val '' N i) :
       separationSign i * fHat j x = w j i * r j i x := by
     obtain ⟨y, hy, rfl⟩ := hx

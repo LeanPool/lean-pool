@@ -81,13 +81,13 @@ private theorem exists_equiv_of_partition {ν α : Type*} [Finite α] {s : Set �
       exact ⟨fun h ↦ congrArg Subtype.val h, fun h ↦ Subtype.ext h⟩
     · simp only [ek, Equiv.trans_apply, Equiv.Set.sumCompl_symm_apply_of_notMem hG,
         Equiv.sumCongr_apply, Sum.map_inr, reduceCtorEq, false_iff]
-      exact fun h ↦ hG (h ▸ (es i).2)
+      exact fun h ↦ hG (h ▸ (es i).property)
   have hk₂ : ∀ G j, ek G = Sum.inr j ↔ G = et j := by
     intro G j
     by_cases hG : G ∈ s
     · simp only [ek, Equiv.trans_apply, Equiv.Set.sumCompl_symm_apply_of_mem hG,
         Equiv.sumCongr_apply, Sum.map_inl, reduceCtorEq, false_iff]
-      exact fun h ↦ (et j).2 (h ▸ hG)
+      exact fun h ↦ (et j).property (h ▸ hG)
     · simp only [ek, Equiv.trans_apply, Equiv.Set.sumCompl_symm_apply_of_notMem hG,
         Equiv.sumCongr_apply, Sum.map_inr, Sum.inr.injEq, Equiv.symm_apply_eq]
       exact ⟨fun h ↦ congrArg Subtype.val h, fun h ↦ Subtype.ext h⟩
@@ -106,21 +106,21 @@ private theorem exists_equiv_of_partition {ν α : Type*} [Finite α] {s : Set �
       · exact h
     rw [hH, e₁, e₂]
   let g : Fin (p + 1) × Fin (q + 1) → ν := fun ij ↦
-    Classical.choose (h₂ (es ij.1) (es ij.1).2 (et ij.2) (et ij.2).2).exists
+    Classical.choose (h₂ (es ij.1) (es ij.1).property (et ij.2) (et ij.2).property).exists
   have hg : ∀ ij, avoid (g ij) (es ij.1) ∧ avoid (g ij) (et ij.2) := fun ij ↦
-    Classical.choose_spec (h₂ (es ij.1) (es ij.1).2 (et ij.2) (et ij.2).2).exists
+    Classical.choose_spec (h₂ (es ij.1) (es ij.1).property (et ij.2) (et ij.2).property).exists
   have hbij : Function.Bijective g := by
     constructor
     · intro ij ij' h
-      have k := key (g ij) _ (es ij.1).2 _ (et ij.2).2 (hg ij).1 (hg ij).2
+      have k := key (g ij) _ (es ij.1).property _ (et ij.2).property (hg ij).1 (hg ij).2
       have k' := hg ij'
       rw [← h] at k'
       refine Prod.ext (es.injective (Subtype.ext ?_)) (et.injective (Subtype.ext ?_))
       · rcases (k _).1 k'.1 with h' | h'
         · exact h'.symm
-        · exact absurd (es ij'.1).2 (by rw [h']; exact (et ij.2).2)
+        · exact absurd (es ij'.1).property (by rw [h']; exact (et ij.2).property)
       · rcases (k _).1 k'.2 with h' | h'
-        · exact absurd (es ij.1).2 (by rw [← h']; exact (et ij'.2).2)
+        · exact absurd (es ij.1).property (by rw [← h']; exact (et ij'.2).property)
         · exact h'.symm
     · intro v
       obtain ⟨H₁, hH₁, H₂, hH₂, hH⟩ := h₁ v
@@ -133,7 +133,7 @@ private theorem exists_equiv_of_partition {ν α : Type*} [Finite α] {s : Set �
   refine ⟨ek, ev, fun v G ↦ ?_⟩
   have hv : g (ev v) = v := (Equiv.ofBijective g hbij).apply_symm_apply v
   rw [hk₁, hk₂]
-  have k := key (g (ev v)) _ (es (ev v).1).2 _ (et (ev v).2).2 (hg _).1 (hg _).2 G
+  have k := key (g (ev v)) _ (es (ev v).1).property _ (et (ev v).2).property (hg _).1 (hg _).2 G
   rwa [hv] at k
 
 end Partition
@@ -184,8 +184,8 @@ private theorem false_of_isPyramid_empty {a : E} (hX : PolytopeSet X) (hP : IsPy
   rw [hX1, vectorSpan_singleton, finrank_bot] at hd
   subst hd
   have : Subsingleton {G : Face X // G.rank = 0} := ⟨fun G G' ↦ Subtype.ext
-    (SetLike.coe_injective (((Face.rank_eq_zero_iff _).1 G.2).trans
-      ((Face.rank_eq_zero_iff _).1 G'.2).symm))⟩
+    (SetLike.coe_injective (((Face.rank_eq_zero_iff _).1 G.property).trans
+      ((Face.rank_eq_zero_iff _).1 G'.property).symm))⟩
   have := Finite.card_le_one_iff_subsingleton.2 this
   omega
 
@@ -228,9 +228,10 @@ private theorem exists_of_forall_not_isPyramid (hX : PolytopeSet X)
   have hp1 : 1 ≤ p := by omega
   have hq1 : 1 ≤ q := by omega
   obtain ⟨ek, ev, hev⟩ := exists_equiv_of_partition (ν := extremePoints ℝ X) hp hq'
-    (fun v G ↦ (v : E) ∉ ((G.1 : Face X) : Set E)) (fun v ↦ hv v v.2) fun G₁ hG₁ G₂ hG₂ ↦ by
+    (fun v G ↦ (v : E) ∉ ((G.val : Face X) : Set E)) (fun v ↦ hv v v.property) fun G₁ hG₁ G₂ hG₂
+        ↦ by
     obtain ⟨v, ⟨hv, a, b⟩, huniq⟩ := hpair G₁ hG₁ G₂ hG₂
-    exact ⟨⟨v, hv⟩, ⟨a, b⟩, fun w ⟨a', b'⟩ ↦ Subtype.ext (huniq w ⟨w.2, a', b'⟩)⟩
+    exact ⟨⟨v, hv⟩, ⟨a, b⟩, fun w ⟨a', b'⟩ ↦ Subtype.ext (huniq w ⟨w.property, a', b'⟩)⟩
   have hY := polytopeSet_simplexModel_prod p q
   have hdY := finrank_vectorSpan_simplexModel_prod p q
   obtain ⟨e, he⟩ := exists_facetEquiv_simplexModel_prod hp1 hq1
@@ -253,7 +254,8 @@ private theorem exists_of_forall_not_isPyramid (hX : PolytopeSet X)
     Equiv.subtypeEquivRight fun G ↦ by rw [hdY]
   have hinc : ∀ (v : extremePoints ℝ X)
       (G : {G : Face X // G.rank = finrank ℝ (vectorSpan ℝ X)}),
-      (v : E) ∈ (G.1 : Set E) ↔ (ev' v).1 ∈ (((ι.trans (ek.trans (e.trans κ))) G).1 : Set _) := by
+      (v : E) ∈ (G.val : Set E) ↔
+          (ev' v).val ∈ (((ι.trans (ek.trans (e.trans κ))) G).val : Set _) := by
     intro v G
     rw [← not_iff_not]
     exact (hev v (ι G)).trans (he (ev v).1 (ev v).2 (ek (ι G))).symm

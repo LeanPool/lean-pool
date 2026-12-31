@@ -44,14 +44,14 @@ theorem normalizedTarget_uniform_contour_submean {θ : ℝ} (hθ : 0 < Real.sin 
   have hmeas : Measurable (fun w : ComplexSpacetime => ENNReal.ofReal (‖F w‖ ^ 2)) :=
     ENNReal.measurable_ofReal.comp (hF.continuous.norm.pow 2).measurable
   have hi := lintegral_mono' (hdom t)
-    (f := fun w : complexShell t => ENNReal.ofReal (‖F w.1‖ ^ 2)) le_rfl
+    (f := fun w : complexShell t => ENNReal.ofReal (‖F w.val‖ ^ 2)) le_rfl
   rw [lintegral_smul_measure, contourMixtureShellMeasure_lintegral t D hmeas] at hi
   calc
-    _ ≤ C * ∫⁻ w in {w : complexShell t | (t, w.1) ∈ contourMixtureNeighborhood D},
-        ENNReal.ofReal (‖F w.1‖ ^ 2) ∂inducedRegularShellVolume t := hsub t z hz F hF
+    _ ≤ C * ∫⁻ w in {w : complexShell t | (t, w.val) ∈ contourMixtureNeighborhood D},
+        ENNReal.ofReal (‖F w.val‖ ^ 2) ∂inducedRegularShellVolume t := hsub t z hz F hF
     _ = (C * k⁻¹) * (k * ∫⁻ w in
-        {w : complexShell t | (t, w.1) ∈ contourMixtureNeighborhood D},
-          ENNReal.ofReal (‖F w.1‖ ^ 2) ∂inducedRegularShellVolume t) := by
+        {w : complexShell t | (t, w.val) ∈ contourMixtureNeighborhood D},
+          ENNReal.ofReal (‖F w.val‖ ^ 2) ∂inducedRegularShellVolume t) := by
       rw [mul_assoc, ENNReal.inv_mul_cancel_left hk.ne' hkt.ne]
     _ ≤ _ := _root_.mul_le_mul_right hi _
 

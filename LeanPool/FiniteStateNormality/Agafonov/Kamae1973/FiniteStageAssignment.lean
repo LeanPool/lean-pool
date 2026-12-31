@@ -244,7 +244,7 @@ private theorem sum_fiber_card {I V : Type*}
     ∑ v : V, Fintype.card {i : I // f i = v} = Fintype.card I := by
   classical
   let e : (Σ v : V, {i : I // f i = v}) ≃ I := {
-    toFun := fun z => z.2.1
+    toFun := fun z => z.2.val
     invFun := fun i => ⟨f i, ⟨i, rfl⟩⟩
     left_inv := by
       intro z

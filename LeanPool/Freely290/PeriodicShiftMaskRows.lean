@@ -60,7 +60,7 @@ def shiftedCheck (P doubled : ℕ) (cost : ℕ → ℕ) (g : ShiftMaskRow) : Boo
 private theorem displaced_congr {P i s : ℕ} (hp : 0 < P) :
     (((P-s%P+i : ℕ) : ℤ)) ≡ (i : ℤ)-(s : ℤ) [ZMOD (P : ℤ)] := by
   have hm : ((s%P : ℕ) : ℤ) ≡ (s : ℤ) [ZMOD (P : ℤ)] := by
-    simp only [Int.ModEq,Int.natCast_mod,Int.emod_emod]
+    simp only [Int.ModEq,Int.natCast_emod,Int.emod_emod]
   have hz : (P : ℤ) ≡ 0 [ZMOD (P : ℤ)] := by simp [Int.ModEq]
   have h := ((Int.ModEq.refl (i : ℤ)).add hz).sub hm
   rw [Nat.cast_add,Nat.cast_sub (Nat.le_of_lt (Nat.mod_lt s hp))]

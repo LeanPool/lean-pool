@@ -108,7 +108,7 @@ theorem memLp_polyFun (P : ℂ[X]) (p : ℝ≥0∞) (α β : ℝ) :
 `Polynomial.eval_eq_sum_degreeLTEquiv`). -/
 theorem polyFun_degreeLTEquiv_symm (r : ℕ) (c : Fin r → ℂ) (x : ℝ) :
     polyFun ((degreeLTEquiv ℂ r).symm c : ℂ[X]) x = ∑ i : Fin r, c i * (x : ℂ) ^ (i : ℕ) := by
-  rw [polyFun, eval_eq_sum_degreeLTEquiv ((degreeLTEquiv ℂ r).symm c).2, Subtype.coe_eta,
+  rw [polyFun, eval_eq_sum_degreeLTEquiv ((degreeLTEquiv ℂ r).symm c).property, Subtype.coe_eta,
     LinearEquiv.apply_symm_apply]
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]

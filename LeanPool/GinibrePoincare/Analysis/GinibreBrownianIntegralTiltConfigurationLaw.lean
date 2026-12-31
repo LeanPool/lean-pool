@@ -148,7 +148,7 @@ theorem ginibreInteraction_actual_configuration_continuous_noise_law {Ω : Type*
           := by
     filter_upwards [hBc] with ω hω
     exact (ginibreInteractionCorrectedBrownian_noise_continuous n α B Y ω hω
-      (hYC ω) (fun t => hCF t ω)).1.comp continuous_subtype_val
+      (hYC ω) (fun t => hCF t ω)).1.comp continuous_subtypeVal
   have hMc : ∀ᵐ ω ∂P, Continuous (fun t : Icc (0 : ℝ) (T : ℝ) =>
       ginibreConfigurationBrownianNoise n (fun i r ω => B i r ω-B i 0 ω) α ω t.val) := by
     filter_upwards [hBc] with ω hω
@@ -157,7 +157,7 @@ theorem ginibreInteraction_actual_configuration_continuous_noise_law {Ω : Type*
     apply (ginibreBrownianEmbeddingCLM n α).continuous.comp
     apply continuous_pi
     intro i
-    exact ((hω i).comp (continuous_real_toNNReal.comp continuous_subtype_val)).sub continuous_const
+    exact ((hω i).comp (continuous_real_toNNReal.comp continuous_subtypeVal)).sub continuous_const
   exact ginibreFiniteContinuousNoiseNormalize_law n T P Q _ _ hNm hMm hNc hMc
     (withDensity_absolutelyContinuous P _) hConfig
 

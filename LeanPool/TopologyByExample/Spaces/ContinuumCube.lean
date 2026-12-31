@@ -151,8 +151,8 @@ theorem isEmbedding_sorgenfreyCoordinates : IsEmbedding sorgenfreyCoordinates :=
       let U : Set (SorgenfreyLine → unitInterval) :=
         {f | (1 / 2 : ℝ) < f x} ∩ {f | (f b : ℝ) < 1 / 2}
       have hU : IsOpen U :=
-        (isOpen_lt continuous_const ((continuous_apply x).subtype_val)).inter
-          (isOpen_lt ((continuous_apply b).subtype_val) continuous_const)
+        (isOpen_lt continuous_const ((continuous_apply x).subtypeVal)).inter
+          (isOpen_lt ((continuous_apply b).subtypeVal) continuous_const)
       have hxU : sorgenfreyCoordinates x ∈ U := by
         norm_num [U, sorgenfreyCoordinates, not_le.mpr hb]
       have hm := preimage_mem_comap (m := sorgenfreyCoordinates) (hU.mem_nhds hxU)

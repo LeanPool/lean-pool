@@ -34,7 +34,7 @@ vertex `e Ψ_bar_f slash(A) Ψ_f` for each flavor `f`, so a gauge vertex may hav
 counterterms act on the electron, flavor `0`. A sequence of flavored vertex kinds is exactly a
 pair `(κ, φ)`. -/
 abbrev Flavoring {N : ℕ} (κ : Fin N → Wick.VertexKind) : Type :=
-  {φ : Wick.FermionVertex κ → Fin 3 // ∀ t, κ t.1 ≠ .gauge → φ t = 0}
+  {φ : Wick.FermionVertex κ → Fin 3 // ∀ t, κ t.val ≠ .gauge → φ t = 0}
 
 end QED.WickModel
 

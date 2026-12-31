@@ -46,7 +46,7 @@ theorem card_blockedBy_le {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {d : ℕ} (hG : G.IsRegularOfDegree d)
     (e : Sym2 V) : (blockedBy G e).card ≤ 2 * d := by
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     rw [blockedBy_mk]
     calc
       _ ≤ (G.incidenceFinset u).card + (G.incidenceFinset v).card := card_union_le _ _

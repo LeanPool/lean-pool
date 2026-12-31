@@ -31,7 +31,7 @@ theorem memSobolevLoc_of_sobolevSpace {Ω : TopologicalSpace.Opens (Fin n → �
     MemSobolevLoc Ω r hr (⇑w.value) (fun x i => w.grad x i) := by
   let e := EuclideanSpace.equiv (Fin n) ℝ
   have hw : MemSobolev Ω r hr (⇑w.value) (fun x i => w.grad x i) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp w.grad, w.property⟩
   exact ⟨fun V _ hV => hw.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
     fun V _ hV => hw.2.1.mono_measure (Measure.restrict_mono (subset_closure.trans hV) le_rfl),
     hw.2.2⟩
@@ -86,7 +86,7 @@ theorem memSobolev_of_sobolevSpace {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n
     [Fact (1 ≤ p)]
     (w : SobolevSpace Ω p) :
     MemSobolev Ω p Fact.out (⇑w.value) (fun x => WithLp.ofLp (w.grad x)) := by
-  refine ⟨Lp.memLp _, ?_, w.2⟩
+  refine ⟨Lp.memLp _, ?_, w.property⟩
   have hL : MemLp (fun x => w.grad x) (ENNReal.ofReal p)
       (volume.restrict (Ω : Set (Fin n → ℝ))) := Lp.memLp _
   exact (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp' hL
@@ -112,8 +112,8 @@ theorem sobolev_ofLp_grad_ae_eq {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
   refine weakGradient_ae_eq (G := fun x => WithLp.ofLp (v.grad x))
     (H := fun x => WithLp.ofLp (w.grad x)) (hloc v) (hloc w) ?_
   intro i φ hφ hc hs
-  obtain ⟨-, -, h3⟩ := v.2 i φ hφ hc hs
-  obtain ⟨-, -, h3'⟩ := w.2 i φ hφ hc hs
+  obtain ⟨-, -, h3⟩ := v.property i φ hφ hc hs
+  obtain ⟨-, -, h3'⟩ := w.property i φ hφ hc hs
   have e : ∫ x in (Ω : Set (Fin n → ℝ)), v.value x * fderiv ℝ φ x (Pi.single i 1) =
       ∫ x in (Ω : Set (Fin n → ℝ)), w.value x * fderiv ℝ φ x (Pi.single i 1) :=
     integral_congr_ae (by filter_upwards [h] with x hx; rw [hx])

@@ -200,7 +200,7 @@ private theorem exists_exteriorParity_sum_symbol_iso :
   all_goals
     have h := exteriorSumTensorMap_symbol (innerₛₗ ℂ v) (innerₛₗ ℂ w) v w a.val b.val
     simp only [LinearMap.comp_apply, LinearMap.inl_apply, LinearMap.inr_apply,
-      LinearEquiv.coe_coe, Submodule.subtype_apply,
+      LinearEquiv.coe_toLinearMap, Submodule.subtype_apply,
       reciprocalTensorSymbol, reciprocalTensorSymbolReverse,
       LinearMap.prod_apply, Function.prod_apply, LinearMap.coprod_apply, TensorProduct.map_tmul,
       LinearMap.neg_apply, LinearMap.id_apply, map_zero, add_zero, zero_add,

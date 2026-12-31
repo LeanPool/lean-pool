@@ -61,7 +61,7 @@ variable {p : Nat}
 
 /-- A cylinder point belongs to one of the two fixed horizontal boundary layers. -/
 def IsHorizontalPoint (z : CylinderPoint p) : Prop :=
-  z.time.1 = 0 ∨ z.time.1 = 1
+  z.time.val = 0 ∨ z.time.val = 1
 
 /-! ## Genuine finite affine-cell data -/
 
@@ -93,8 +93,8 @@ structure RelativeAffineCellSystem
     (chart q w).spatial c =
       ∑ i : Fin (p + 1), w i * (vertex q i).spatial c
   chart_time_affine : ∀ q w,
-    (chart q w).time.1 =
-      ∑ i : Fin (p + 1), w i * (vertex q i).time.1
+    (chart q w).time.val =
+      ∑ i : Fin (p + 1), w i * (vertex q i).time.val
   chart_injective : ∀ q, Function.Injective (chart q)
   vertex_injective : ∀ q, Function.Injective (vertex q)
   vertex_orbit_injective : ∀ q (g : PrimeSymmetry p) i j,
@@ -167,7 +167,7 @@ noncomputable def facetClass (o : C.FacetOccurrence) : C.Facet :=
 
 /-- Alternating boundary sign attached to an omitted local vertex. -/
 def alternatingSign (k : Fin (p + 1)) : ZMod p :=
-  (-1 : ZMod p) ^ k.1
+  (-1 : ZMod p) ^ k.val
 
 /-- Total signed incidence coefficient of one ordered prime-orbit facet. -/
 noncomputable def facetIncidence (s : C.Facet) : ZMod p :=
@@ -176,11 +176,11 @@ noncomputable def facetIncidence (s : C.Facet) : ZMod p :=
 
 /-- A local facet occurrence lies in the fixed lower horizontal boundary. -/
 def IsLowerFacetOccurrence (o : C.FacetOccurrence) : Prop :=
-  ∀ i : Fin p, (C.facetSignature o i).time.1 = 0
+  ∀ i : Fin p, (C.facetSignature o i).time.val = 0
 
 /-- A local facet occurrence lies in the fixed upper horizontal boundary. -/
 def IsUpperFacetOccurrence (o : C.FacetOccurrence) : Prop :=
-  ∀ i : Fin p, (C.facetSignature o i).time.1 = 1
+  ∀ i : Fin p, (C.facetSignature o i).time.val = 1
 
 /-- Lower-horizontal status is well-defined on ordered quotient-facet classes because
 prime symmetry preserves the interval coordinate. -/
@@ -190,9 +190,9 @@ noncomputable def IsLowerFacet : C.Facet → Prop :=
     rcases hab with ⟨g, hg⟩
     apply propext
     have htime : ∀ i : Fin p,
-        (C.facetSignature a i).time.1 = (C.facetSignature b i).time.1 := by
+        (C.facetSignature a i).time.val = (C.facetSignature b i).time.val := by
       intro i
-      have hi := congrArg (fun z : CylinderPoint p => z.time.1) (congrFun hg i)
+      have hi := congrArg (fun z : CylinderPoint p => z.time.val) (congrFun hg i)
       simpa using hi
     constructor
     · intro ha i
@@ -210,9 +210,9 @@ noncomputable def IsUpperFacet : C.Facet → Prop :=
     rcases hab with ⟨g, hg⟩
     apply propext
     have htime : ∀ i : Fin p,
-        (C.facetSignature a i).time.1 = (C.facetSignature b i).time.1 := by
+        (C.facetSignature a i).time.val = (C.facetSignature b i).time.val := by
       intro i
-      have hi := congrArg (fun z : CylinderPoint p => z.time.1) (congrFun hg i)
+      have hi := congrArg (fun z : CylinderPoint p => z.time.val) (congrFun hg i)
       simpa using hi
     constructor
     · intro ha i
@@ -278,10 +278,10 @@ def upperCylinderPoint (x : Realization p) : CylinderPoint p :=
   ⟨x, ⟨1, by simp⟩⟩
 
 @[simp] theorem lowerCylinderPoint_time (x : Realization p) :
-    (lowerCylinderPoint x).time.1 = 0 := rfl
+    (lowerCylinderPoint x).time.val = 0 := rfl
 
 @[simp] theorem upperCylinderPoint_time (x : Realization p) :
-    (upperCylinderPoint x).time.1 = 1 := rfl
+    (upperCylinderPoint x).time.val = 1 := rfl
 
 /-- A relative affine collar whose horizontal boundary chain is exactly the independently refined
 Fox--Neuwirth orbit cycle.  The endpoint maps need not be injective: several refined top cells may
@@ -509,8 +509,8 @@ noncomputable def replaceMovable
 @[simp] theorem replaceMovable_eq_move
     (base : Assignment hp C) (move : MovableParameter hp C → Real)
     (q : MovableParameter hp C) :
-    replaceMovable hp C base move q.1 = move q := by
-  simp [replaceMovable, q.2]
+    replaceMovable hp C base move q.val = move q := by
+  simp [replaceMovable, q.property]
 
 /-- Full polynomial ring before fixing the horizontal boundary. -/
 abbrev FullPolynomialRing := MvPolynomial (Parameter hp C) Real
@@ -597,9 +597,9 @@ noncomputable def endpointAdjustedSiteValue
     (A₀ : RefinedAffineMap.RegularApproximation hp F₀.map)
     (A₁ : RefinedAffineMap.RegularApproximation hp F₁.map)
     (s : ScalarSite hp C) : Real :=
-  if _h₀ : (globalPoint hp C s.1).time.1 = 0 then
+  if _h₀ : (globalPoint hp C s.1).time.val = 0 then
     A₀.map (globalPoint hp C s.1).spatial s.2
-  else if _h₁ : (globalPoint hp C s.1).time.1 = 1 then
+  else if _h₁ : (globalPoint hp C s.1).time.val = 1 then
     A₁.map (globalPoint hp C s.1).spatial s.2
   else
     H.map (CylinderPoint.toProd (globalPoint hp C s.1)) s.2
@@ -617,9 +617,9 @@ theorem endpointAdjustedSiteValue_eq_of_orbitRel
   rw [MulAction.orbitRel_apply] at hab
   rcases hab with ⟨g, hgab⟩
   subst a
-  have htime : (globalPoint hp C (g • b).1).time.1 =
-      (globalPoint hp C b.1).time.1 := by
-    change (globalPoint hp C (g • b.1)).time.1 = _
+  have htime : (globalPoint hp C (g • b).1).time.val =
+      (globalPoint hp C b.1).time.val := by
+    change (globalPoint hp C (g • b.1)).time.val = _
     rw [globalPoint_smul]
     rfl
   simp only [endpointAdjustedSiteValue]
@@ -657,7 +657,7 @@ theorem vectorValue_endpointAdjustedAssignment_lower
     (A₀ : RefinedAffineMap.RegularApproximation hp F₀.map)
     (A₁ : RefinedAffineMap.RegularApproximation hp F₁.map)
     (x : GlobalVertex hp C)
-    (hx : (globalPoint hp C x).time.1 = 0) :
+    (hx : (globalPoint hp C x).time.val = 0) :
     vectorValue hp C (endpointAdjustedAssignment hp C H A₀ A₁) x =
       A₀.map (globalPoint hp C x).spatial := by
   funext j
@@ -672,10 +672,10 @@ theorem vectorValue_endpointAdjustedAssignment_upper
     (A₀ : RefinedAffineMap.RegularApproximation hp F₀.map)
     (A₁ : RefinedAffineMap.RegularApproximation hp F₁.map)
     (x : GlobalVertex hp C)
-    (hx : (globalPoint hp C x).time.1 = 1) :
+    (hx : (globalPoint hp C x).time.val = 1) :
     vectorValue hp C (endpointAdjustedAssignment hp C H A₀ A₁) x =
       A₁.map (globalPoint hp C x).spatial := by
-  have hx₀ : (globalPoint hp C x).time.1 ≠ 0 := by
+  have hx₀ : (globalPoint hp C x).time.val ≠ 0 := by
     rw [hx]
     norm_num
   funext j
@@ -690,8 +690,8 @@ theorem vectorValue_endpointAdjustedAssignment_interior
     (A₀ : RefinedAffineMap.RegularApproximation hp F₀.map)
     (A₁ : RefinedAffineMap.RegularApproximation hp F₁.map)
     (x : GlobalVertex hp C)
-    (hx₀ : (globalPoint hp C x).time.1 ≠ 0)
-    (hx₁ : (globalPoint hp C x).time.1 ≠ 1) :
+    (hx₀ : (globalPoint hp C x).time.val ≠ 0)
+    (hx₁ : (globalPoint hp C x).time.val ≠ 1) :
     vectorValue hp C (endpointAdjustedAssignment hp C H A₀ A₁) x =
       H.map (CylinderPoint.toProd (globalPoint hp C x)) := by
   funext j
@@ -914,12 +914,12 @@ theorem eval_restrictedCodimTwoMinorPolynomial
 /-- An ordered codimension-two face is purely lower horizontal. -/
 def IsLowerHorizontalCodimTwo
     (q : C.Cell) (f : CodimTwoFace p) : Prop :=
-  ∀ i : Fin (p - 1), (C.vertex q (codimTwoVertex hp f i)).time.1 = 0
+  ∀ i : Fin (p - 1), (C.vertex q (codimTwoVertex hp f i)).time.val = 0
 
 /-- An ordered codimension-two face is purely upper horizontal. -/
 def IsUpperHorizontalCodimTwo
     (q : C.Cell) (f : CodimTwoFace p) : Prop :=
-  ∀ i : Fin (p - 1), (C.vertex q (codimTwoVertex hp f i)).time.1 = 1
+  ∀ i : Fin (p - 1), (C.vertex q (codimTwoVertex hp f i)).time.val = 1
 
 /-- Purely horizontal codimension-two faces are excluded from the movable full-minor family. -/
 def IsPurelyHorizontalCodimTwo
@@ -953,13 +953,13 @@ noncomputable def restrictedGenericityPolynomial
     (base : Assignment hp C) :
     RelativeGenericityIndex hp C → MovablePolynomialRing hp C
   | Sum.inl qk => restrictedFacetDeterminantPolynomial hp C base qk.1 qk.2
-  | Sum.inr qf => restrictedCodimTwoMinorPolynomial hp C base qf.1.1 qf.1.2
+  | Sum.inr qf => restrictedCodimTwoMinorPolynomial hp C base qf.val.1 qf.val.2
 
 /-- Real determinant family corresponding to a full boundary-relative assignment. -/
 noncomputable def genericityValue
     (a : Assignment hp C) : RelativeGenericityIndex hp C → Real
   | Sum.inl qk => VertexMap.facetDeterminant hp (localVertexMap hp C a qk.1) qk.2
-  | Sum.inr qf => Matrix.det (codimTwoDeviationMatrix hp C a qf.1.1 qf.1.2)
+  | Sum.inr qf => Matrix.det (codimTwoDeviationMatrix hp C a qf.val.1 qf.val.2)
 
 /-- Evaluation identity for the combined relative genericity family. -/
 theorem eval_restrictedGenericityPolynomial
@@ -971,7 +971,7 @@ theorem eval_restrictedGenericityPolynomial
   | inl qk =>
       exact eval_restrictedFacetDeterminantPolynomial hp C base move qk.1 qk.2
   | inr qf =>
-      exact eval_restrictedCodimTwoMinorPolynomial hp C base move qf.1.1 qf.1.2
+      exact eval_restrictedCodimTwoMinorPolynomial hp C base move qf.val.1 qf.val.2
 
 end Polynomials
 

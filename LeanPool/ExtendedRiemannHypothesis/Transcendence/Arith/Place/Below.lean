@@ -40,7 +40,7 @@ variable (K) in
 open scoped Classical in
 lemma pPlaces_nonempty (p : ℕ) [Fact p.Prime] : (pPlaces K p).Nonempty := by
   let v : PPlace K p := Classical.ofNonempty
-  exact ⟨v.1, mem_pPlaces.mpr v.2⟩
+  exact ⟨v.val, mem_pPlaces.mpr v.property⟩
 
 variable (K) in
 open scoped Classical in

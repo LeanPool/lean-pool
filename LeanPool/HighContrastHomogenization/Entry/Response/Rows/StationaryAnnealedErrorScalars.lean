@@ -395,7 +395,7 @@ theorem integral_responseJ_respCoeffMinus_adaptedCellAtCenter_eq_direct {d : ℕ
   have hq : IsUnit (respGrid jStar F) := by
     simpa [respGrid] using Geometry.isUnit_roundedGrid hjStar hm
   have hquad : ∀ a : CoeffSpace d,
-      HasQuadraticMu (adaptedCellAtCenter (respGrid jStar F) j w) (⇑a.1 : CoeffField d) :=
+      HasQuadraticMu (adaptedCellAtCenter (respGrid jStar F) j w) (⇑a.val : CoeffField d) :=
     fun a => by
       simpa only [adaptedCellAtCenter] using
         hasQuadraticMu_adaptedCellTranslate (respGrid jStar F) hq j
@@ -405,7 +405,7 @@ theorem integral_responseJ_respCoeffMinus_adaptedCellAtCenter_eq_direct {d : ℕ
         = blockCongr (respG F) (coarseBlock (adaptedCellAtCenter (respGrid jStar F) j w) a) :=
     fun a => coarseBlockMatrix_sub_skew_eq_blockCongr (U := adaptedCellAtCenter (respGrid jStar
       F) j w)
-      (a := (⇑a.1 : CoeffField d)) (g := respg F) (respg_isSkew F) (hquad a)
+      (a := (⇑a.val : CoeffField d)) (g := respg F) (respg_isSkew F) (hquad a)
   have hpath : ∀ a : CoeffSpace d,
       ResponseJ (adaptedCellAtCenter (respGrid jStar F) j w) p r (respCoeffMinus F a)
         = (1 / 2 : ℝ) * blockVecDot (-p, r)
@@ -555,7 +555,7 @@ private theorem coarseBlockMatrix_adaptedCellTranslate_respCoeffMinus {d : ℕ}
     coarseBlockMatrix_translateSet_eq_translateCoeffField]
   apply coarseBlockMatrix_congr_of_ae_eq
   apply ae_restrict_of_ae
-  filter_upwards [Source.AKL.translateField_ae z a.1] with x hxpt
+  filter_upwards [Source.AKL.translateField_ae z a.val] with x hxpt
   exact (congrArg (fun M : Mat d => M - respg F) hxpt).symm
 
 /-- The coarse block of the recentred field `a_+ = aᵀ + g` on an integer translate of a cell is
@@ -572,7 +572,7 @@ private theorem coarseBlockMatrix_adaptedCellTranslate_respCoeffPlus {d : ℕ}
     coarseBlockMatrix_translateSet_eq_translateCoeffField]
   apply coarseBlockMatrix_congr_of_ae_eq
   apply ae_restrict_of_ae
-  filter_upwards [Source.AKL.translateField_ae z a.1] with x hxpt
+  filter_upwards [Source.AKL.translateField_ae z a.val] with x hxpt
   exact (congrArg (fun M : Mat d => matTranspose M + respg F) hxpt).symm
 
 /-- Stationarity of a scalar functional of the coefficient field: precomposing with an integer

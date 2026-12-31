@@ -79,13 +79,13 @@ theorem measurable_markovRec {Ω' : Type*} [MeasurableSpace Ω'] (N : Ω' → Me
     Measurable fun ω => (Sum.inl ⟨1, fun _ => markovEntry (liftU (markovNgood N ω)) t⟩ :
       CycRec Unit d) := by
   have hpath :
-    Measurable fun ω => ((markovEntry (liftU (markovNgood N ω)) t).2.1 : CPath (Fin d → ℤ)) := by
+    Measurable fun ω => ((markovEntry (liftU (markovNgood N ω)) t).2.val : CPath (Fin d → ℤ)) := by
     rw [CPath.measurable_iff]
     refine ⟨?_, fun r => ?_⟩
-    · have : (fun ω => ((markovEntry (liftU (markovNgood N ω)) t).2.1 : CPath (Fin d → ℤ)).len) =
+    · have : (fun ω => ((markovEntry (liftU (markovNgood N ω)) t).2.val : CPath (Fin d → ℤ)).len) =
         fun _ => (t : ℝ≥0∞) := funext fun ω => markovEntry_len _ _
       rw [this]; exact measurable_const
-    · have : (fun ω => ((markovEntry (liftU (markovNgood N ω)) t).2.1 : CPath (Fin d → ℤ)).fn r) =
+    · have : (fun ω => ((markovEntry (liftU (markovNgood N ω)) t).2.val : CPath (Fin d → ℤ)).fn r) =
         fun ω => markovW N ω ((min r t : ℝ≥0) : ℝ) :=
         funext fun ω => markovEntry_fn_markovW N ω t r
       rw [this]; exact hW _ (min_le_right _ _)
@@ -106,11 +106,11 @@ theorem iSup_comap_markovW_eq {N : Ω → Measure (RingSpace d β)} (t : ℝ≥0
   apply le_antisymm
   · refine iSup₂_le fun s hs => ?_
     have hg : Measurable fun ρ : CycRec Unit d =>
-        (CycRec.coord (CycPlan.junk (onePlan d β)) ρ 0).2.1.fn s :=
-      (CPath.measurable_eval s).comp (measurable_subtype_coe.comp (measurable_snd.comp
+        (CycRec.coord (CycPlan.junk (onePlan d β)) ρ 0).2.val.fn s :=
+      (CPath.measurable_eval s).comp (measurable_subtypeVal.comp (measurable_snd.comp
         (CycRec.measurable_coord (CycPlan.junk (onePlan d β)) 0)))
     have heq : (fun ω => ElboimSly.cycWalk (markovNgood N ω) 0 0 (s : ℝ)) =
-        (fun ρ : CycRec Unit d => (CycRec.coord (CycPlan.junk (onePlan d β)) ρ 0).2.1.fn s) ∘
+        (fun ρ : CycRec Unit d => (CycRec.coord (CycPlan.junk (onePlan d β)) ρ 0).2.val.fn s) ∘
           (fun ω => (Sum.inl ⟨1, fun _ => markovEntry (liftU (markovNgood N ω)) t⟩ :
             CycRec Unit d)) := by
       funext ω
@@ -134,7 +134,7 @@ noncomputable def cycMarkovFilt (h𝒢 : 𝒢₀ ≤ mΩ)
   seq t := 𝒢₀ ⊔ cycWalkFiltration Pr (markovNgood N) t
   mono' _ _ hab := sup_le_sup_left (cycWalkFiltration_mono Pr _ hab) _
   le' t := sup_le h𝒢 (cycWalkFiltration_le_ambient Pr (markovNgood N)
-    (fun s => measurable_markovW hN s.2) t)
+    (fun s => measurable_markovW hN s.val_nonneg) t)
 
 /-- `ℱ_t = 𝒢₀ ∨ ℱ^W_t` is the joint exploration filtration of the plan `𝒫_W` for `liftU ∘ N`. -/
 theorem cycMarkovFilt_eq (h𝒢 : 𝒢₀ ≤ mΩ)

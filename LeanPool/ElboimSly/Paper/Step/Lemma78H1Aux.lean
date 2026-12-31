@@ -39,7 +39,7 @@ theorem exists_h1_cutoff {β : ℝ} (hβ : 0 < β) {T T' : ℝ≥0} (hT : T < T'
   have hmT' : m ≤ T' := min_le_right _ _
   have hmk : m ≤ k0 * β := min_le_left _ _
   have hc0 : (0 : ℝ) ≤ ((T : ℝ) + m) / 2 := by
-    have := T.2; linarith
+    have := T.val_nonneg; linarith
   refine ⟨(((T : ℝ) + m) / 2).toNNReal, ?_, ?_, ?_⟩
   · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hc0]; linarith
   · rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hc0]; linarith
@@ -49,7 +49,7 @@ theorem exists_h1_cutoff {β : ℝ} (hβ : 0 < β) {T T' : ℝ≥0} (hT : T < T'
     have h2 : (k : ℝ) < k0 := lt_of_mul_lt_mul_right h1 hβ.le
     have h3 : k < ⌊(T : ℝ) / β⌋₊ + 1 := by exact_mod_cast h2
     have h4 : k ≤ ⌊(T : ℝ) / β⌋₊ := by omega
-    have h5 : (k : ℝ) ≤ (T : ℝ) / β := (Nat.le_floor_iff (div_nonneg T.2 hβ.le)).1 h4
+    have h5 : (k : ℝ) ≤ (T : ℝ) / β := (Nat.le_floor_iff (div_nonneg T.val_nonneg hβ.le)).1 h4
     rw [le_div_iff₀ hβ] at h5
     exact h5
 

@@ -184,7 +184,7 @@ theorem notMem_spectrum_addBounded_of_spectrum_gap
         ContinuousLinearMap.comp_apply]
       linear_combination (norm := module) hstep
     rw [this, hUV y]
-  · have hxA : ((x : H)) ∈ A.domain := x.2
+  · have hxA : ((x : H)) ∈ A.domain := x.property
     have hadd : (TauCeti.LinearPMap.addBounded A K) x
         = A ⟨(x : H), hxA⟩ + K (x : H) := rfl
     change (R ∘L V) (((c : ℝ) : ℂ) • (x : H) -

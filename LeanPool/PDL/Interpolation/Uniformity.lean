@@ -854,6 +854,7 @@ decreasing_by
 
 lemma uniLocalTab_isUni (X : Sequent) : (uniLocalTab X).IsUni := by
   rw [uniLocalTab]
+  dsimp only
   split
   · rw [LocalTableau.IsUni]; trivial
   · rename_i bas
@@ -1683,7 +1684,7 @@ Same as `LocalPathIn.mem_endNodesOf_ltAt` in `Pdl.ClusterInterpolation`. -/
 lemma mem_endNodesOf_ltAt {Z : Sequent} {lt : LocalTableau Z} (lp : LocalPathIn lt) :
     ∀ Yh ∈ lp.endNodesBelow, (Yh : Sequent) ∈ endNodesOf lp.ltAt := by
   induction lp with
-  | nil => intro Yh _; exact Yh.2
+  | nil => intro Yh _; exact Yh.property
   | cons Y_in tail IH =>
     intro Yh h
     simp only [LocalPathIn.endNodesBelow, List.mem_map, Subtype.exists] at h

@@ -61,8 +61,8 @@ def ginibreDrivenHamiltonianFirstLevel (n : ℕ) (α : ℝ) (N : ℝ → Configu
     (z : Configuration n) (R : ℝ) : ℝ≥0∞ :=
   if h : (ginibreDrivenLevelHit n α N z R).Nonempty then
     let b := h.choose
-    ((hittingBtwn (fun t (_ : Unit) => ginibreHamiltonian n
-      (ginibreDrivenMaximalValue n α N z (min t b))) (Ici R) 0 b () : ℝ≥0) : ℝ≥0∞)
+    ((Function.hittingBtwn (fun t => ginibreHamiltonian n
+      (ginibreDrivenMaximalValue n α N z (min t b))) (Ici R) 0 b : ℝ≥0) : ℝ≥0∞)
   else ⊤
 
 theorem ginibreDrivenHamiltonianPrefix_continuous {n : ℕ} {α : ℝ}
@@ -93,12 +93,13 @@ theorem ginibreDrivenHamiltonianFirstLevel_le_iff {n : ℕ} {α : ℝ}
       (ginibreDrivenMaximalValue n α N z (min t b))
     have hc : Continuous (fun t => u t ()) := ginibreDrivenHamiltonianPrefix_continuous b hb.1
     have hhit : ∃ j ∈ Icc 0 b, u j () ∈ Ici R := ⟨b, by simp, by simpa [u] using hb.2⟩
-    have hτb : hittingBtwn u (Ici R) 0 b () ≤ b := hittingBtwn_le ()
+    have hτb : Function.hittingBtwn (u · ()) (Ici R) 0 b ≤ b :=
+      Function.hittingBtwn_le _ _ _ _
     have hτhit := drivenContinuous_closed_hitting_mem u (Ici R) isClosed_Ici b () hc hhit
-    have hτmem : hittingBtwn u (Ici R) 0 b () ∈ ginibreDrivenLevelHit n α N z R := by
+    have hτmem : Function.hittingBtwn (u · ()) (Ici R) 0 b ∈ ginibreDrivenLevelHit n α N z R := by
       refine ⟨(ENNReal.coe_le_coe.mpr hτb).trans_lt hb.1, ?_⟩
       simpa only [u, min_eq_left hτb, mem_Ici] using hτhit
-    change ((hittingBtwn u (Ici R) 0 b () : ℝ≥0) : ℝ≥0∞) ≤ (s : ℝ≥0∞) ↔ _
+    change ((Function.hittingBtwn (u · ()) (Ici R) 0 b : ℝ≥0) : ℝ≥0∞) ≤ (s : ℝ≥0∞) ↔ _
     rw [ENNReal.coe_le_coe]
     constructor
     · intro hs
@@ -106,8 +107,8 @@ theorem ginibreDrivenHamiltonianFirstLevel_le_iff {n : ℕ} {α : ℝ}
     · rintro ⟨t, ht, hts⟩
       by_cases htb : t ≤ b
       · have hi : u t () ∈ Ici R := by simpa only [u, min_eq_left htb, mem_Ici] using ht.2
-        exact (hittingBtwn_le_of_mem (u := u) (s := Ici R) (n := 0) (m := b)
-          (i := t) (ω := ()) (bot_le) htb hi).trans hts
+        exact (Function.hittingBtwn_le_of_mem' (f := (u · ())) (A := Ici R) (t₀ := 0) (t₁ := b)
+          (t := t) (bot_le) htb hi).trans hts
       · exact hτb.trans ((le_of_not_ge htb).trans hts)
   · simp only [top_le_iff, ENNReal.coe_ne_top, false_iff]
     rintro ⟨t, ht, _⟩
@@ -116,15 +117,15 @@ theorem ginibreDrivenHamiltonianFirstLevel_le_iff {n : ℕ} {α : ℝ}
 theorem drivenContinuous_real_le_until_hitting {Ω : Type*}
     (u : ℝ≥0 → Ω → ℝ) (R : ℝ) (T : ℝ≥0) (ω : Ω)
     (hu : Continuous (fun t => u t ω)) (h0 : u 0 ω ≤ R)
-    (t : ℝ≥0) (ht : t ≤ hittingBtwn u (Ici R) 0 T ω) : u t ω ≤ R := by
+    (t : ℝ≥0) (ht : t ≤ Function.hittingBtwn (u · ω) (Ici R) 0 T) : u t ω ≤ R := by
   by_contra hn
   have hrt : R < u t ω := lt_of_not_ge hn
   obtain ⟨j, hj, hjr⟩ := intermediate_value_Icc (bot_le : (0 : ℝ≥0) ≤ t)
     hu.continuousOn ⟨h0, hrt.le⟩
   have hjt : j < t := lt_of_le_of_ne hj.2 (by intro he; rw [he] at hjr; linarith)
-  have hjT := hj.2.trans (ht.trans (hittingBtwn_le (u := u) (s := Ici R) (n := 0) (m := T) ω))
-  have hτj := hittingBtwn_le_of_mem (u := u) (s := Ici R) (n := 0) (m := T)
-    (i := j) (ω := ω) hj.1 hjT (show u j ω ∈ Ici R from hjr.ge)
+  have hjT := hj.2.trans (ht.trans (Function.hittingBtwn_le (u · ω) (Ici R) 0 T))
+  have hτj := Function.hittingBtwn_le_of_mem' (f := (u · ω)) (A := Ici R) (t₀ := 0) (t₁ := T)
+    (t := j) hj.1 hjT (show u j ω ∈ Ici R from hjr.ge)
   exact (not_lt_of_ge (ht.trans hτj)) hjt
 
 theorem ginibreDrivenHamiltonianFirstLevel_attained {n : ℕ} {α : ℝ}
@@ -137,8 +138,8 @@ theorem ginibreDrivenHamiltonianFirstLevel_attained {n : ℕ} {α : ℝ}
   have hb : b ∈ ginibreDrivenLevelHit n α N z R := h.choose_spec
   let u : ℝ≥0 → Unit → ℝ := fun t _ => ginibreHamiltonian n
     (ginibreDrivenMaximalValue n α N z (min t b))
-  let τ := hittingBtwn u (Ici R) 0 b ()
-  have hτb : τ ≤ b := hittingBtwn_le ()
+  let τ := Function.hittingBtwn (u · ()) (Ici R) 0 b
+  have hτb : τ ≤ b := Function.hittingBtwn_le _ _ _ _
   have hc : Continuous (fun t => u t ()) := ginibreDrivenHamiltonianPrefix_continuous b hb.1
   have hh : ∃ j ∈ Icc 0 b, u j () ∈ Ici R := ⟨b, by simp, by simpa [u] using hb.2⟩
   have hτhit := drivenContinuous_closed_hitting_mem u (Ici R) isClosed_Ici b () hc hh

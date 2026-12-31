@@ -157,29 +157,29 @@ theorem lpsCurve_continuous (hab : a < b)
         -∫ p in vlSlab a b, r p * φ p)
     {k : Vec3 → ℝ} (hk : IsVlKernel k) :
     Continuous (fun t : Icc a b =>
-      lpsCurve a b k w r t.1 (lps_prim_memLp hab hwm hrm hw hr hweak hk t.2)) := by
+      lpsCurve a b k w r t.val (lps_prim_memLp hab hwm hrm hw hr hweak hk t.property)) := by
   set K := ∫ p in vlSlab a b, (vlConvT k r p.1 p.2) ^ 2 with hK
   have hK0 : 0 ≤ K := integral_nonneg fun p => sq_nonneg _
   have hbound : ∀ t t' : Icc a b,
-      dist (lpsCurve a b k w r t.1 (lps_prim_memLp hab hwm hrm hw hr hweak hk t.2))
-        (lpsCurve a b k w r t'.1 (lps_prim_memLp hab hwm hrm hw hr hweak hk t'.2)) ≤
-      Real.sqrt (K * |t.1 - t'.1|) := by
+      dist (lpsCurve a b k w r t.val (lps_prim_memLp hab hwm hrm hw hr hweak hk t.property))
+        (lpsCurve a b k w r t'.val (lps_prim_memLp hab hwm hrm hw hr hweak hk t'.property)) ≤
+      Real.sqrt (K * |t.val - t'.val|) := by
     intro t t'
     rw [dist_eq_norm]
-    rcases le_total t'.1 t.1 with h | h
-    · have := lpsCurve_dist_sq_le_time hab hwm hrm hw hr hweak hk t.2 t'.2 h
+    rcases le_total t'.val t.val with h | h
+    · have := lpsCurve_dist_sq_le_time hab hwm hrm hw hr hweak hk t.property t'.property h
       rw [abs_of_nonneg (sub_nonneg.2 h)]
       apply Real.le_sqrt_of_sq_le
       linarith only [this]
-    · have := lpsCurve_dist_sq_le_time hab hwm hrm hw hr hweak hk t'.2 t.2 h
+    · have := lpsCurve_dist_sq_le_time hab hwm hrm hw hr hweak hk t'.property t.property h
       rw [abs_of_nonpos (sub_nonpos.2 h), norm_sub_rev]
       apply Real.le_sqrt_of_sq_le
       linarith only [this]
   refine continuous_iff_continuousAt.2 fun t₀ => ?_
   refine tendsto_iff_dist_tendsto_zero.2 ?_
-  have hlim : Tendsto (fun t : Icc a b => Real.sqrt (K * |t.1 - t₀.1|)) (𝓝 t₀) (𝓝 0) := by
-    have hc : Continuous (fun t : Icc a b => Real.sqrt (K * |t.1 - t₀.1|)) :=
-      (continuous_const.mul ((continuous_subtype_val.sub continuous_const).abs)).sqrt
+  have hlim : Tendsto (fun t : Icc a b => Real.sqrt (K * |t.val - t₀.val|)) (𝓝 t₀) (𝓝 0) := by
+    have hc : Continuous (fun t : Icc a b => Real.sqrt (K * |t.val - t₀.val|)) :=
+      (continuous_const.mul ((continuous_subtypeVal.sub continuous_const).abs)).sqrt
     have := hc.tendsto t₀
     simpa using this
   exact squeeze_zero (fun t => dist_nonneg) (fun t => hbound t t₀) hlim

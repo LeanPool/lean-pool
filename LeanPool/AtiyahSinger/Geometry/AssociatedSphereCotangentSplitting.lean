@@ -81,10 +81,10 @@ private def fiberProductToPullbackProduct {B Z Y U V : Type*}
     · rw [(inducing_pullbackTotalSpaceEmbedding U A q).continuous_iff]
       have hz : Continuous (fun u : Fp ↦ (e u.val.2).proj) :=
         (FiberBundle.continuous_proj V W).comp
-          (e.continuous.comp continuous_subtype_val.snd)
-      exact (hz.prodMk continuous_subtype_val.fst).congr fun u ↦
+          (e.continuous.comp continuous_subtypeVal.snd)
+      exact (hz.prodMk continuous_subtypeVal.fst).congr fun u ↦
         Prod.ext rfl (hcovector u).symm
-    · exact e.continuous.comp continuous_subtype_val.snd
+    · exact e.continuous.comp continuous_subtypeVal.snd
   have hi : Continuous inverse := by
     have hd := (FiberBundle.Prod.isInducing_diag U Aq V W).continuous
     exact (((Pullback.continuous_lift U A q).comp hd.fst).prodMk

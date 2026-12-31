@@ -74,7 +74,7 @@ lemma VG_bernoulli' [Fact p.Prime] (hp3 : 3 ≤ p) (k : ℕ) : VG p (bernoulli' 
       rw [← bernoulli_eq_bernoulli'_of_ne_one hk1, show k = 2 * m by omega]
       exact VG_bernoulli_even m
   · by_cases hk1 : k = 1
-    · subst hk1; rw [bernoulli'_one]; exact (VG_half hp3).mono (by norm_num)
+    · subst hk1; rw [bernoulli'_one, ← one_div]; exact (VG_half hp3).mono (by norm_num)
     · rw [bernoulli'_eq_zero_of_odd hodd (by obtain ⟨j, rfl⟩ := hodd; omega)]
       exact VG.zero _
 
@@ -92,7 +92,7 @@ lemma VG_bernoulli'_zero [Fact p.Prime] (hp3 : 3 ≤ p) {k : ℕ} (hk : k = 0 �
       rw [← bernoulli_eq_bernoulli'_of_ne_one hk1, show k = 2 * m by omega]
       exact VG_bernoulli_even_of_not_dvd m (by rw [show 2 * m = k by omega]; exact hnd)
   · by_cases hk1 : k = 1
-    · subst hk1; rw [bernoulli'_one]; exact VG_half hp3
+    · subst hk1; rw [bernoulli'_one, ← one_div]; exact VG_half hp3
     · rw [bernoulli'_eq_zero_of_odd hodd (by obtain ⟨j, rfl⟩ := hodd; omega)]
       exact VG.zero _
 

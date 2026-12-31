@@ -26,11 +26,11 @@ variable {d : ℕ} {w : ℝ → Fin d → ℤ} {t₀ : ℝ} {n : ℕ}
 
 theorem heavyTauPrime_eq_iInf :
     heavyTauPrime d t₀ n w = ⨅ p : {p : ℕ × (Fin d → ℤ) // heavyM0 d t₀ n ≤ p.1},
-      heavyTauPrimeBlock d n w p.1.1 p.1.2 := by
+      heavyTauPrimeBlock d n w p.val.1 p.val.2 := by
   refine le_antisymm (le_iInf fun p => ?_) (le_iInf fun m => le_iInf fun hm => le_iInf fun ι => ?_)
-  · exact iInf_le_of_le p.1.1 (iInf_le_of_le p.2 (iInf_le _ p.1.2))
+  · exact iInf_le_of_le p.val.1 (iInf_le_of_le p.property (iInf_le _ p.val.2))
   · exact iInf_le (fun p : {p : ℕ × (Fin d → ℤ) // heavyM0 d t₀ n ≤ p.1} =>
-      heavyTauPrimeBlock d n w p.1.1 p.1.2) ⟨(m, ι), hm⟩
+      heavyTauPrimeBlock d n w p.val.1 p.val.2) ⟨(m, ι), hm⟩
 
 /-- Measurability (b): the infimum defining `τ'` is attained when finite. -/
 theorem heavyTauPrime_attained (hw : IsCyclicPath w) (hn : 1 ≤ n)
@@ -39,10 +39,10 @@ theorem heavyTauPrime_attained (hw : IsCyclicPath w) (hn : 1 ≤ n)
   rw [heavyTauPrime_eq_iInf] at h ⊢
   obtain ⟨p, hp⟩ := iInf_attained_of_finite_sublevel
     (fun p : {p : ℕ × (Fin d → ℤ) // heavyM0 d t₀ n ≤ p.1} =>
-      heavyTauPrimeBlock d n w p.1.1 p.1.2)
+      heavyTauPrimeBlock d n w p.val.1 p.val.2)
     (fun T hT => (heavyTauPrimeBlock_sublevel_finite hw hn hT).preimage
       Subtype.val_injective.injOn) h
-  exact ⟨p.1.1, p.2, p.1.2, hp⟩
+  exact ⟨p.val.1, p.property, p.val.2, hp⟩
 
 theorem heavyTauPrime_le_iff (hw : IsCyclicPath w) (hn : 1 ≤ n) {T : ℝ} :
     heavyTauPrime d t₀ n w ≤ ENNReal.ofReal T ↔

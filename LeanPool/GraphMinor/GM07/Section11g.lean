@@ -72,7 +72,7 @@ Circle.exp (s * (2 * τ)))`
 for some `s ∈ 𝕀`, whenever `Real.pi / 2 ≤ τ`. -/
 theorem right_semicircle_subset_arc {τ : ℝ} (hτ : Real.pi / 2 ≤ τ) (hτ_pos : 0 < τ)
     {z : ℂ} (hz : ‖z‖ = 5 / 2) (hre : 0 ≤ z.re) :
-    ∃ s : 𝕀, (5 / 2 : ℂ) * ↑(Circle.exp (-τ) * Circle.exp (s.1 * (2 * τ))) = z := by
+    ∃ s : 𝕀, (5 / 2 : ℂ) * ↑(Circle.exp (-τ) * Circle.exp (s.val * (2 * τ))) = z := by
   obtain ⟨harg_ge, harg_le⟩ := abs_le.mp (Complex.abs_arg_le_pi_div_two_iff.mpr hre)
   let s_val : ℝ := (Complex.arg z + τ) / (2 * τ)
   have hs0 : 0 ≤ s_val := div_nonneg (by linarith) (by positivity)
@@ -307,9 +307,9 @@ theorem cos_neg_of_mem_Ioo_pi_div_two_three_pi_div_two {θ : ℝ}
 private theorem scaled_collar_arcs
     {τ r : ℝ} (hτ_gt : Real.pi / 2 < τ) (hτ_lt2 : τ < 2) (hrpos : 0 < r)
     (a₀ b₀ : 𝕀 → Circle)
-    (ha₀ : ∀ s, a₀ s = Circle.exp (-τ) * Circle.exp (s.1 * (2 * τ)))
+    (ha₀ : ∀ s, a₀ s = Circle.exp (-τ) * Circle.exp (s.val * (2 * τ)))
     (hb₀ : ∀ s, b₀ s = Circle.exp (-τ) *
-      Circle.exp (2 * Real.pi - s.1 * (2 * Real.pi - 2 * τ))) :
+      Circle.exp (2 * Real.pi - s.val * (2 * Real.pi - 2 * τ))) :
     let κ : Circle → ℂ := fun w => (r : ℂ) * w
     (∀ w : Circle, (w : ℂ) ≠ -1 → κ w ∈ Complex.slitPlane) ∧
       (∀ s, (a₀ s : ℂ) ≠ -1) ∧ (∀ s, (κ (b₀ s)).re < 0) := by
@@ -327,10 +327,10 @@ private theorem scaled_collar_arcs
     have h1 : a₀ s = Circle.exp Real.pi := Circle.ext (by simpa using he)
     rw [ha₀, ← Circle.exp_add] at h1
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp h1
-    have hs0 := s.2.1
-    have hs1 := s.2.2
-    have h2 : -τ ≤ -τ + s.1 * (2 * τ) := by nlinarith
-    have h3 : -τ + s.1 * (2 * τ) ≤ τ := by nlinarith
+    have hs0 := s.property.1
+    have hs1 := s.property.2
+    have h2 : -τ ≤ -τ + s.val * (2 * τ) := by nlinarith
+    have h3 : -τ + s.val * (2 * τ) ≤ τ := by nlinarith
     rcases le_or_gt 0 m with h | h
     · have h4 : (0 : ℝ) ≤ m := by exact_mod_cast h
       nlinarith
@@ -338,9 +338,9 @@ private theorem scaled_collar_arcs
       nlinarith
   have hb₀_neg : ∀ s, (κ (b₀ s)).re < 0 := fun s => by
     rw [hb₀, ← Circle.exp_add]
-    set θ := -τ + (2 * Real.pi - s.1 * (2 * Real.pi - 2 * τ))
-    have hs0 := s.2.1
-    have hs1 := s.2.2
+    set θ := -τ + (2 * Real.pi - s.val * (2 * Real.pi - 2 * τ))
+    have hs0 := s.property.1
+    have hs1 := s.property.2
     have hθ1 : Real.pi / 2 < θ := by
       have : τ ≤ θ := by nlinarith
       linarith
@@ -421,30 +421,30 @@ theorem exists_boundary_tame_curve (hS : IsSurface S)
   have hgκc : Continuous fun w => g (κ w) := c.gc.comp hκc
   have hgκi : Function.Injective fun w => g (κ w) := fun w w' he =>
     hκi (c.hg.injOn.eq_iff (hκ_bHalf w) (hκ_bHalf w') |>.mp he)
-  have ha : IsArcMap a := ⟨hgκc.comp hab.1.1, hgκi.comp hab.1.2⟩
-  have hb : IsArcMap b := ⟨hgκc.comp hab.2.1, hgκi.comp hab.2.2⟩
+  have ha : IsArcMap a := ⟨hgκc.comp hab.arc_left.1, hgκi.comp hab.arc_left.2⟩
+  have hb : IsArcMap b := ⟨hgκc.comp hab.arc_right.1, hgκi.comp hab.arc_right.2⟩
   have ha_disj_D : Disjoint (range a) D := by
     rw [Set.disjoint_left]
     rintro _ ⟨s, rfl⟩ hxD
-    have hθ_mem : -τ + s.1 * (2 * τ) ∈ thickening δ₁ (Icc (-(Real.pi / 2)) (Real.pi / 2)) := by
+    have hθ_mem : -τ + s.val * (2 * τ) ∈ thickening δ₁ (Icc (-(Real.pi / 2)) (Real.pi / 2)) := by
       rw [mem_thickening_iff]
-      have hs0 := s.2.1
-      have hs1 := s.2.2
-      have h1 : -τ ≤ -τ + s.1 * (2 * τ) := by nlinarith
-      have h2 : -τ + s.1 * (2 * τ) ≤ τ := by nlinarith
-      rcases lt_or_ge (-τ + s.1 * (2 * τ)) (-(Real.pi / 2)) with hlt | hge
+      have hs0 := s.property.1
+      have hs1 := s.property.2
+      have h1 : -τ ≤ -τ + s.val * (2 * τ) := by nlinarith
+      have h2 : -τ + s.val * (2 * τ) ≤ τ := by nlinarith
+      rcases lt_or_ge (-τ + s.val * (2 * τ)) (-(Real.pi / 2)) with hlt | hge
       · refine ⟨-(Real.pi / 2), ⟨le_rfl, by linarith⟩, ?_⟩
         rw [Real.dist_eq, abs_of_neg (by linarith)]
         linarith
-      · rcases le_or_gt (-τ + s.1 * (2 * τ)) (Real.pi / 2) with hle | hgt
-        · refine ⟨-τ + s.1 * (2 * τ), ⟨hge, hle⟩, ?_⟩
+      · rcases le_or_gt (-τ + s.val * (2 * τ)) (Real.pi / 2) with hle | hgt
+        · refine ⟨-τ + s.val * (2 * τ), ⟨hge, hle⟩, ?_⟩
           rw [dist_self]
           exact hδ₁
         · refine ⟨Real.pi / 2, ⟨by linarith, le_rfl⟩, ?_⟩
           rw [Real.dist_eq, abs_of_pos (by linarith)]
           linarith
-    have hnotD : f_arc (-τ + s.1 * (2 * τ)) ∈ Dᶜ := hth_δ₁ hθ_mem
-    have heq : a s = f_arc (-τ + s.1 * (2 * τ)) := by
+    have hnotD : f_arc (-τ + s.val * (2 * τ)) ∈ Dᶜ := hth_δ₁ hθ_mem
+    have heq : a s = f_arc (-τ + s.val * (2 * τ)) := by
       dsimp [a, f_arc]
       rw [ha₀, ← Circle.exp_add]
     exact hnotD (heq ▸ hxD)
@@ -458,8 +458,8 @@ theorem exists_boundary_tame_curve (hS : IsSurface S)
     exact ⟨κ (b₀ s), ⟨hκΩ _, hb₀_neg s⟩, rfl⟩
   obtain ⟨ε₂, hε₂, hth₂⟩ := (isCompact_range hb.1).exists_thickening_subset_open hNbS hbN
   obtain ⟨b', hb', hb'0, hb'1, hm', hrb, htame⟩ :=
-    exists_tame_single_arc G hG ha hb (congrArg (fun w => g (κ w)) hab.3)
-      (congrArg (fun w => g (κ w)) hab.4) (fun s t he => hab.5 s t (hgκi he))
+    exists_tame_single_arc G hG ha hb (congrArg (fun w => g (κ w)) hab.zero)
+      (congrArg (fun w => g (κ w)) hab.one) (fun s t he => hab.meet s t (hgκi he))
       (ha_disj_D.mono_right hGD) hε₂
   have hrb' : range b' ⊆ g '' Nb := hrb.trans hth₂
   set P : Set S := range a ∪ range b' with hPdef
@@ -586,16 +586,16 @@ theorem exists_boundary_disc_merge (hS : IsSurface S) [ConnectedSpace S]
         hxb⟩)⟩)
   have hG := hD.isOArc_discBd
   obtain ⟨φG⟩ := id hG
-  have hne : (φG 1).1 ≠ (φG (Circle.exp Real.pi)).1 := fun he => by
+  have hne : (φG 1).val ≠ (φG (Circle.exp Real.pi)).val := fun he => by
     have h1 := φG.injective (Subtype.ext he)
     have h2 := congrArg (fun w : Circle => (w : ℂ)) h1
     simp at h2
     norm_num at h2
-  obtain ⟨α, β, hαβ, -, -, hr⟩ := hG.exists_arcs (φG 1).2 (φG _).2 hne
+  obtain ⟨α, β, hαβ, -, -, hr⟩ := hG.exists_arcs (φG 1).property (φG _).property hne
   have hU2 : (⋃ g' ∈ [α, β], range g') = discBd D := by rw [← hr]; simp
   obtain ⟨P, E, hPO, htame, hE, hEb, hclosedin, hhalf_E, hE_bHalf, hP_sub⟩ :=
     exists_boundary_tame_curve hS c hD.isClosed hD_disj [α, β]
-      (by simpa using ⟨hαβ.1, hαβ.2⟩) (hU2.trans_subset (discBd_subset D))
+      (by simpa using ⟨hαβ.arc_left, hαβ.arc_right⟩) (hU2.trans_subset (discBd_subset D))
   have hbInt_Y : g '' bInt ⊆ Y \ bd S := by
     rintro _ ⟨z, hz, rfl⟩
     refine ⟨hgY ⟨z, bInt_subset_bHalf hz, rfl⟩, fun hbd => ?_⟩
@@ -823,7 +823,7 @@ noncomputable def mkCollarChart [T2Space S]
   { U := g '' bHalf
     h := h
     g := g
-    W := b '' ((Circle.exp '' Ioo a d) ×ˢ {t : 𝕀 | t.1 < ε})
+    W := b '' ((Circle.exp '' Ioo a d) ×ˢ {t : 𝕀 | t.val < ε})
     bdArc := b '' ((Circle.exp '' Icc (a - 2 * δ) (d + 2 * δ)) ×ˢ {0}) }
 
 theorem mkCollarChart_valid (hS : IsSurface S) {Y C : Set S} (hC_sub_bd : C ⊆ bd S)
@@ -833,7 +833,7 @@ theorem mkCollarChart_valid (hS : IsSurface S) {Y C : Set S} (hC_sub_bd : C ⊆ 
     (hbC : ∀ w, b (w, 0) ∈ C)
     {a d δ₀ δ ε : ℝ} (hδ₀ : 0 < δ₀) (ha : δ₀ ≤ a) (had : a < d) (hd : d ≤ 2 * Real.pi - δ₀)
     (hδ : 0 < δ) (h2δ : 2 * δ < δ₀) (hε : 0 < ε) (h6ε : 6 * ε < 1)
-    (hbY : ∀ θ ∈ Icc (a - 2 * δ) (d + 2 * δ), ∀ t : 𝕀, t.1 ≤ 6 * ε → b (Circle.exp θ, t) ∈ Y) :
+    (hbY : ∀ θ ∈ Icc (a - 2 * δ) (d + 2 * δ), ∀ t : 𝕀, t.val ≤ 6 * ε → b (Circle.exp θ, t) ∈ Y) :
     let ch := @mkCollarChart S _ hS.2.1 b hbc hbi a d δ₀ δ ε hδ₀ ha had hd hδ h2δ hε h6ε
     IsValidCollarChart Y ch ∧
     ch.bdArc = b '' ((Circle.exp '' Icc (a - 2 * δ) (d + 2 * δ)) ×ˢ {0}) ∧
@@ -881,16 +881,16 @@ theorem mkCollarChart_valid (hS : IsSurface S) {Y C : Set S} (hC_sub_bd : C ⊆ 
   have hW_open : IsOpen ch.W := by
     refine isOpen_image_of_collar hbc hbi hopen ?_ ?_
     · exact (isLocalHomeomorph_circleExp.isOpenMap _ isOpen_Ioo).prod
-        (isOpen_lt continuous_subtype_val continuous_const)
+        (isOpen_lt continuous_subtypeVal continuous_const)
     · rintro ⟨_, t⟩ ⟨_, ht⟩
       exact Subtype.mk_lt_mk.mpr (ht.trans (by linarith))
   have hW_half : ch.W ⊆ ch.g '' {z : ℂ | ‖z‖ ≤ 5 / 2 ∧ 0 ≤ z.re} := by
-    rintro _ ⟨⟨_, t⟩, ⟨⟨θ, hθ, rfl⟩, ht : t.1 < ε⟩, rfl⟩
-    let w : ℂ := ⟨-(t.1 / ε), unstretchFrom a d δ θ⟩
+    rintro _ ⟨⟨_, t⟩, ⟨⟨θ, hθ, rfl⟩, ht : t.val < ε⟩, rfl⟩
+    let w : ℂ := ⟨-(t.val / ε), unstretchFrom a d δ θ⟩
     let z : ℂ := psiShift.symm w
     have hw_re : w.re ∈ Icc (-2 : ℝ) 0 := by
-      have h1 : t.1 / ε ≤ 1 := (div_le_one hε).mpr ht.le
-      have h2 : 0 ≤ t.1 / ε := div_nonneg t.2.1 hε.le
+      have h1 : t.val / ε ≤ 1 := (div_le_one hε).mpr ht.le
+      have h2 : 0 ≤ t.val / ε := div_nonneg t.property.1 hε.le
       exact ⟨by dsimp [w]; linarith, by dsimp [w]; linarith⟩
     have hw_im : w.im ∈ Icc (-3 / 2 : ℝ) (3 / 2) := by
       dsimp [w]
@@ -909,8 +909,8 @@ theorem mkCollarChart_valid (hS : IsSurface S) {Y C : Set S} (hC_sub_bd : C ⊆ 
     have htc : tClamped ε w.re = t := by
       ext
       dsimp [w]
-      have hmul : -ε * -(t.1 / ε) = t.1 := by field_simp
-      rw [hmul, min_eq_right t.2.2, max_eq_right t.2.1]
+      have hmul : -ε * -(t.val / ε) = t.val := by field_simp
+      rw [hmul, min_eq_right t.property.2, max_eq_right t.property.1]
     rw [hst, htc]
   have hbd_arc : ch.g '' {z ∈ bHalf | z.re = capH52 z.im} ⊆ ch.bdArc := by
     rintro _ ⟨z, ⟨hz, hre_eq⟩, rfl⟩
@@ -947,9 +947,9 @@ private theorem exists_finite_angular_neighborhoods
       (∀ p ∈ L_raw, δ₀ ≤ p.1 ∧ p.2 ≤ 2 * Real.pi - δ₀) ∧
       K_θ ⊆ unionIoo L_raw ∧ unionIcc L_raw ⊆ target := by
   obtain ⟨s, hs_cov⟩ := hK_θ.elim_finite_subcover
-    (fun θ : K_θ => Ioo (θ.1 - η) (θ.1 + η)) (fun _ => isOpen_Ioo)
+    (fun θ : K_θ => Ioo (θ.val - η) (θ.val + η)) (fun _ => isOpen_Ioo)
     (fun θ hθ => mem_iUnion.mpr ⟨⟨θ, hθ⟩, by linarith, by linarith⟩)
-  let L_raw : List (ℝ × ℝ) := s.toList.map (fun θ : K_θ => (θ.1 - η, θ.1 + η))
+  let L_raw : List (ℝ × ℝ) := s.toList.map (fun θ : K_θ => (θ.val - η, θ.val + η))
   have hL_lt : ∀ p ∈ L_raw, p.1 < p.2 := by
     rintro p hp
     obtain ⟨θ, _, rfl⟩ := List.mem_map.mp hp
@@ -957,20 +957,20 @@ private theorem exists_finite_angular_neighborhoods
   have hL_cd : ∀ p ∈ L_raw, δ₀ ≤ p.1 ∧ p.2 ≤ 2 * Real.pi - δ₀ := by
     rintro p hp
     obtain ⟨θ, _, rfl⟩ := List.mem_map.mp hp
-    exact ⟨by linarith [(hK_sub θ.2).1], by linarith [(hK_sub θ.2).2]⟩
+    exact ⟨by linarith [(hK_sub θ.property).1], by linarith [(hK_sub θ.property).2]⟩
   have hK_cov : K_θ ⊆ unionIoo L_raw := by
     intro x hx
     obtain ⟨θ, hθs, hx_Ioo⟩ := mem_iUnion₂.mp (hs_cov hx)
-    refine mem_unionIoo.mpr ⟨(θ.1 - η, θ.1 + η), ?_, hx_Ioo⟩
+    refine mem_unionIoo.mpr ⟨(θ.val - η, θ.val + η), ?_, hx_Ioo⟩
     exact List.mem_map.mpr ⟨θ, Finset.mem_toList.mpr hθs, rfl⟩
   have hL_Y : unionIcc L_raw ⊆ target := by
     intro x hx
     obtain ⟨p, hp, hxp⟩ := mem_unionIcc.mp hx
     obtain ⟨θ, _, rfl⟩ := List.mem_map.mp hp
-    refine hr₁_sub (Metric.mem_thickening_iff.mpr ⟨θ.1, θ.2, ?_⟩)
+    refine hr₁_sub (Metric.mem_thickening_iff.mpr ⟨θ.val, θ.property, ?_⟩)
     rw [Real.dist_eq]
-    have hx_ge : θ.1 - η ≤ x := hxp.1
-    have hx_le : x ≤ θ.1 + η := hxp.2
+    have hx_ge : θ.val - η ≤ x := hxp.1
+    have hx_le : x ≤ θ.val + η := hxp.2
     exact (abs_le.mpr ⟨by linarith, by linarith⟩).trans_lt hη_r₁
   exact ⟨L_raw, hL_lt, hL_cd, hK_cov, hL_Y⟩
 
@@ -991,12 +991,12 @@ theorem exists_collar_charts_for_cuff (hS : IsSurface S) {Z Y C : Set S}
   obtain ⟨φ₀⟩ := id hCO
   let u_miss : Circle := φ₀.symm ⟨y_miss, hy_miss⟩
   let φ : Circle ≃ₜ C := (Homeomorph.mulRight u_miss).trans φ₀
-  have hφ1 : (φ 1).1 = y_miss := by
-    change (φ₀ (1 * u_miss)).1 = y_miss
+  have hφ1 : (φ 1).val = y_miss := by
+    change (φ₀ (1 * u_miss)).val = y_miss
     rw [one_mul, Homeomorph.apply_symm_apply]
   obtain ⟨b, hbc, hbi, _, hb0, hopen, hbd_iff⟩ :=
     exists_isolated_collar hS hC φ isOpen_univ (subset_univ _)
-  have hbC : ∀ w, b (w, 0) ∈ C := fun w => by rw [hb0]; exact (φ w).2
+  have hbC : ∀ w, b (w, 0) ∈ C := fun w => by rw [hb0]; exact (φ w).property
   have hC_sub_bd : C ⊆ bd S := by
     obtain ⟨x, hx, rfl⟩ := hC
     exact connectedComponentIn_subset _ _
@@ -1063,7 +1063,7 @@ theorem exists_collar_charts_for_cuff (hS : IsSurface S) {Z Y C : Set S}
     have : ε ≤ r_box / 7 := min_le_right _ _
     linarith
   have hbY_all : ∀ p ∈ L_merged, ∀ θ ∈ Icc (p.1 - 2 * δ) (p.2 + 2 * δ),
-      ∀ t : 𝕀, t.1 ≤ 6 * ε → b (Circle.exp θ, t) ∈ Y := by
+      ∀ t : 𝕀, t.val ≤ 6 * ε → b (Circle.exp θ, t) ∈ Y := by
     intro p hp θ hθ t ht
     have hp_lt := (hm_bounds p hp).1
     let θ₀ : ℝ := max p.1 (min p.2 θ)
@@ -1092,7 +1092,7 @@ theorem exists_collar_charts_for_cuff (hS : IsSurface S) {Z Y C : Set S}
             · simp [max_eq_left h2]; linarith [hθ.1]
           · simp only [θ₀, min_eq_left h1, max_eq_right hp_lt.le]
             linarith [hθ.2]
-      · rw [Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero, abs_of_nonneg t.2.1]
+      · rw [Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero, abs_of_nonneg t.property.1]
         exact ht.trans_lt h6ε_lt_r
     exact hmem_pre
   let mkP : {p : ℝ × ℝ // p ∈ L_merged} → CollarChartData S := fun ⟨p, hp⟩ =>
@@ -1174,11 +1174,11 @@ theorem exists_collar_charts_for_cuff (hS : IsSurface S) {Z Y C : Set S}
 theorem exists_combined_collar_charts (hS : IsSurface S) {Z Y : Set S}
     (hZ : IsCompact Z) (hYo : IsOpen Y) (hZY : Z ⊆ Y)
     (cs : List {C : Set S // C ∈ cuffs S}) (hnodup : cs.Nodup)
-    (hnotCY : ∀ c ∈ cs, ¬ c.1 ⊆ Y) :
+    (hnotCY : ∀ c ∈ cs, ¬ c.val ⊆ Y) :
     ∃ L_all : List (CollarChartData S),
-      (∀ d ∈ L_all, IsValidCollarChart Y d ∧ ∃ c ∈ cs, d.bdArc ⊆ c.1) ∧
+      (∀ d ∈ L_all, IsValidCollarChart Y d ∧ ∃ c ∈ cs, d.bdArc ⊆ c.val) ∧
       L_all.Pairwise (fun d1 d2 => Disjoint d1.bdArc d2.bdArc) ∧
-      ∀ c ∈ cs, Z ∩ c.1 ⊆ ⋃ d ∈ L_all, d.W := by
+      ∀ c ∈ cs, Z ∩ c.val ⊆ ⋃ d ∈ L_all, d.W := by
   induction cs with
   | nil =>
     exact ⟨[], by simp, List.Pairwise.nil, by simp⟩
@@ -1187,7 +1187,7 @@ theorem exists_combined_collar_charts (hS : IsSurface S) {Z Y : Set S}
     obtain ⟨L_rest, hrest_val, hrest_pw, hrest_cov⟩ :=
       ih hnodup_rest (fun c' hc' => hnotCY c' (List.mem_cons_of_mem c hc'))
     obtain ⟨L_c, hc_val, hc_pw, hc_cov⟩ :=
-      exists_collar_charts_for_cuff hS hZ hYo hZY c.2 (hnotCY c List.mem_cons_self)
+      exists_collar_charts_for_cuff hS hZ hYo hZY c.property (hnotCY c List.mem_cons_self)
     refine ⟨L_c ++ L_rest, ?_, ?_, ?_⟩
     · intro d hd
       rcases List.mem_append.mp hd with hdc | hdr
@@ -1197,16 +1197,16 @@ theorem exists_combined_collar_charts (hS : IsSurface S) {Z Y : Set S}
         exact ⟨h1, c', List.mem_cons_of_mem c hc', h2⟩
     · refine List.pairwise_append.mpr ⟨hc_pw, hrest_pw, ?_⟩
       intro d₁ hd₁ d₂ hd₂
-      have hd₁_sub : d₁.bdArc ⊆ c.1 := (hc_val d₁ hd₁).2
+      have hd₁_sub : d₁.bdArc ⊆ c.val := (hc_val d₁ hd₁).2
       obtain ⟨_, c', hc', hd₂_sub⟩ := hrest_val d₂ hd₂
       refine Disjoint.mono hd₁_sub hd₂_sub (Set.disjoint_left.mpr fun x hxc hxc' => ?_)
-      obtain ⟨y₁, _, hEq₁⟩ := c.2
-      obtain ⟨y₂, _, hEq₂⟩ := c'.2
+      obtain ⟨y₁, _, hEq₁⟩ := c.property
+      obtain ⟨y₂, _, hEq₂⟩ := c'.property
       have hx₁ : x ∈ connectedComponentIn (bd S) y₁ := by rwa [hEq₁]
       have hx₂ : x ∈ connectedComponentIn (bd S) y₂ := by rwa [hEq₂]
-      have h1 : connectedComponentIn (bd S) x = c.1 :=
+      have h1 : connectedComponentIn (bd S) x = c.val :=
         (connectedComponentIn_eq hx₁).symm.trans hEq₁
-      have h2 : connectedComponentIn (bd S) x = c'.1 :=
+      have h2 : connectedComponentIn (bd S) x = c'.val :=
         (connectedComponentIn_eq hx₂).symm.trans hEq₂
       exact hc_notMem (Subtype.ext (h1.symm.trans h2) ▸ hc')
     · intro c' hc'
@@ -1249,7 +1249,7 @@ theorem solidFlat_boundarySurface_planar_core (hS : IsSurface S) [ConnectedSpace
         exact Finset.mem_toList.mpr (Finset.mem_attach _ _)
       obtain ⟨L_all, hL_val, hL_pw, hL_cov⟩ :=
         exists_combined_collar_charts hS hZc.isCompact hYo hZY cs hcs_nodup
-          (fun c _ => hcuff c.1 c.2)
+          (fun c _ => hcuff c.val c.property)
       have hvalid : ∀ d ∈ L_all, IsValidCollarChart Y d := fun d hd => (hL_val d hd).1
       let W_union : Set S := ⋃ d ∈ L_all, d.W
       have hW_open : IsOpen W_union :=

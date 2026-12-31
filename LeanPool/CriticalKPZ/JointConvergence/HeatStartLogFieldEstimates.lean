@@ -245,27 +245,27 @@ private theorem aemeasurable_latticeSiteSum {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (m : ℕ) (S : Finset Site)
     (F : Site → Ω → ℝ) (hF : ∀ z, AEMeasurable (F z) P) :
     AEMeasurable (fun q : Plane × Ω =>
-      ∑ z : S.attach, if latticePoint m q.1 = z.1 then F z.1 q.2 else 0)
+      ∑ z : S.attach, if latticePoint m q.1 = z.val then F z.val q.2 else 0)
       (volume.prod P) := by
   classical
   have hterm (z : ↥S.attach) : AEMeasurable
-      (fun q : Plane × Ω => if latticePoint m q.1 = z.1 then F z.1 q.2 else 0)
+      (fun q : Plane × Ω => if latticePoint m q.1 = z.val then F z.val q.2 else 0)
       (volume.prod P) := by
-    let E : Set (Plane × Ω) := {q | latticePoint m q.1 = z.1}
+    let E : Set (Plane × Ω) := {q | latticePoint m q.1 = z.val}
     have hE : MeasurableSet E := by
       change MeasurableSet
-        ((fun q : Plane × Ω => latticePoint m q.1) ⁻¹' ({(z.1 : Site)} : Set Site))
-      exact (measurableSet_singleton (z.1 : Site)).preimage
+        ((fun q : Plane × Ω => latticePoint m q.1) ⁻¹' ({(z.val : Site)} : Set Site))
+      exact (measurableSet_singleton (z.val : Site)).preimage
         ((measurable_latticePoint m).comp measurable_fst)
-    have hFz : AEMeasurable (fun q : Plane × Ω => F z.1 q.2) (volume.prod P) :=
-      (hF z.1).comp_snd
+    have hFz : AEMeasurable (fun q : Plane × Ω => F z.val q.2) (volume.prod P) :=
+      (hF z.val).comp_snd
     have h := (aemeasurable_indicator_iff hE).2
       (hFz.mono_measure Measure.restrict_le_self)
     convert h using 1
     ext q
     simp [Set.indicator, E]
   have hsum : ∀ s : Finset (↥S.attach), AEMeasurable
-      (fun q : Plane × Ω => ∑ z ∈ s, if latticePoint m q.1 = z.1 then F z.1 q.2 else 0)
+      (fun q : Plane × Ω => ∑ z ∈ s, if latticePoint m q.1 = z.val then F z.val q.2 else 0)
       (volume.prod P) := by
     intro s
     induction s using Finset.induction_on with
@@ -279,17 +279,17 @@ private theorem latticeSiteSum_eq_sample_of_mem {Ω : Type*} (m : ℕ)
     (S : Finset Site) (F : Site → Ω → ℝ) {x : Plane} (ω : Ω)
     (hx : latticePoint m x ∈ S) :
     (∑ z : S.attach,
-      if latticePoint m x = z.1 then F z.1 ω else 0) = F (latticePoint m x) ω := by
+      if latticePoint m x = z.val then F z.val ω else 0) = F (latticePoint m x) ω := by
   classical
   let z₀ : ↥S := ⟨latticePoint m x, hx⟩
   let z₀' : ↥S.attach := ⟨z₀, Finset.mem_attach S z₀⟩
   change (∑ z ∈ (Finset.univ : Finset (↥S.attach)),
-      if latticePoint m x = z.1.1 then F z.1.1 ω else 0) =
+      if latticePoint m x = z.val.val then F z.val.val ω else 0) =
     F (latticePoint m x) ω
   rw [Finset.sum_eq_single z₀']
   · simp [z₀, z₀']
   · intro z hz hzne
-    have hne : latticePoint m x ≠ z.1.1 := by
+    have hne : latticePoint m x ≠ z.val.val := by
       intro heq
       apply hzne
       apply Subtype.ext
@@ -317,18 +317,18 @@ private theorem aemeasurable_latticeSiteSum_section {Ω : Type*} [MeasurableSpac
     (P : Measure Ω) (m : ℕ) (S : Finset Site) (F : Site → Ω → ℝ)
     (hF : ∀ z, AEMeasurable (F z) P) (x : Plane) :
     AEMeasurable (fun ω => ∑ z : S.attach,
-      if latticePoint m x = z.1 then F z.1 ω else 0) P := by
+      if latticePoint m x = z.val then F z.val ω else 0) P := by
   classical
   apply aemeasurable_sum_of_finite_index
   intro z
-  by_cases hz : latticePoint m x = z.1
-  · simpa [hz] using hF z.1
+  by_cases hz : latticePoint m x = z.val
+  · simpa [hz] using hF z.val
   · simp [hz]
 
 private theorem latticeSiteSum_eq_siteFunction {Ω : Type*} (m : ℕ)
     (S : Finset Site) (F : Site → Ω → ℝ) (x : Plane) (ω : Ω) :
     (∑ z : S.attach,
-      if latticePoint m x = z.1 then F z.1 ω else 0) =
+      if latticePoint m x = z.val then F z.val ω else 0) =
       if latticePoint m x ∈ S then F (latticePoint m x) ω else 0 := by
   classical
   by_cases hx : latticePoint m x ∈ S
@@ -339,33 +339,33 @@ private theorem latticeSiteSum_eq_siteFunction {Ω : Type*} (m : ℕ)
     rw [hrhs]
     apply Finset.sum_eq_zero
     intro z hz
-    have hne : latticePoint m x ≠ z.1.1 := by
+    have hne : latticePoint m x ≠ z.val.val := by
       intro heq
-      exact hx (heq ▸ z.1.2)
+      exact hx (heq ▸ z.val.property)
     simp [hne]
 
 private theorem sum_attached_sites_type {S : Finset Site} (f : Site → ℝ) :
-    (∑ z : S.attach, f z.1) = ∑ z ∈ S, f z := by
+    (∑ z : S.attach, f z.val) = ∑ z ∈ S, f z := by
   classical
   have huniv : (Finset.univ : Finset (↥S.attach)) = S.attach.attach := by
     ext z
     simp
-  change (∑ z ∈ (Finset.univ : Finset (↥S.attach)), f z.1.1) = _
+  change (∑ z ∈ (Finset.univ : Finset (↥S.attach)), f z.val.val) = _
   rw [huniv]
   calc
-    (∑ z ∈ S.attach.attach, f z.1.1) = ∑ z ∈ S.attach, f z.1 :=
-      Finset.sum_attach (s := S.attach) (f := fun z => f z.1)
+    (∑ z ∈ S.attach.attach, f z.val.val) = ∑ z ∈ S.attach, f z.val :=
+      Finset.sum_attach (s := S.attach) (f := fun z => f z.val)
     _ = ∑ z ∈ S, f z := Finset.sum_attach (s := S) (f := f)
 
 private theorem integral_test_latticeSiteSum_eq {φ : TestFn} (m : ℕ) (S : Finset Site)
     (F : Site → ℝ) (hS : ∀ x, φ x ≠ 0 → latticePoint m x ∈ S) :
     (∫ x, φ x * (∑ z : S.attach,
-      if latticePoint m x = z.1 then F z.1 else 0)) =
-      ∑ z : S.attach, (∫ x in cell m z.1, φ x) * F z.1 := by
+      if latticePoint m x = z.val then F z.val else 0)) =
+      ∑ z : S.attach, (∫ x in cell m z.val, φ x) * F z.val := by
   classical
   let G : Site → ℝ := fun z => if z ∈ S then F z else 0
   have hEq (x : Plane) :
-      (∑ z : S.attach, if latticePoint m x = z.1 then F z.1 else 0) =
+      (∑ z : S.attach, if latticePoint m x = z.val then F z.val else 0) =
         G (latticePoint m x) := by
     simpa [G] using latticeSiteSum_eq_siteFunction m S
       (fun (z : Site) (_ : Unit) => F z) x ()
@@ -381,7 +381,7 @@ private theorem integral_test_latticeSiteSum_eq {φ : TestFn} (m : ℕ) (S : Fin
       apply Finset.sum_congr rfl
       intro z hz
       simp [G, hz]
-    _ = ∑ z : S.attach, (∫ x in cell m z.1, φ x) * F z.1 :=
+    _ = ∑ z : S.attach, (∫ x in cell m z.val, φ x) * F z.val :=
       (sum_attached_sites_type (S := S)
         (fun z => (∫ x in cell m z, φ x) * F z)).symm
 

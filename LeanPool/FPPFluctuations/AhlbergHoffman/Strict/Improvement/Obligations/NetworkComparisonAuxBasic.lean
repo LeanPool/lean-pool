@@ -37,7 +37,7 @@ namespace AhlbergHoffman.Strict.Improvement.NetworkComparisonAux
 
 /-- The potential at an integer occurrence coordinate is the potential at its vertex. -/
 theorem occurrencePotential_intCast (h : Plane →L[ℝ] ℝ) (n : ℕ+) (ω : Config) (p : ParametrizedWalk)
-    (k : ℤ) : occurrencePotential h n ω p (k : ℝ) = potential h n ω (p.1.1 k) := by
+    (k : ℤ) : occurrencePotential h n ω p (k : ℝ) = potential h n ω (p.val.1 k) := by
   simp [occurrencePotential]
 
 /-- The signed excess differs from the signed potential increment by the signed defect. -/
@@ -87,17 +87,17 @@ theorem leg_le {h : Plane →L[ℝ] ℝ} {n : ℕ+} {ω : Config} (hx : Covering
 /-- The first cut of an integer level is at most every occurrence coordinate whose clock reaches the
 level.
 -/
-theorem cut_le_of_clock (q : ParametrizedWalk) {t : ℤ} {u : ℝ} (h : (t : ℝ) ≤ q.1.2 u) :
+theorem cut_le_of_clock (q : ParametrizedWalk) {t : ℤ} {u : ℝ} (h : (t : ℝ) ≤ q.val.2 u) :
     cutParameter q t ≤ u :=
   (Roads.cutParameter_le_iff q t u).2 h
 
 /-- Every occurrence coordinate whose clock is strictly below the level is at most the first cut of
 the level.
 -/
-theorem le_cut_of_clock (q : ParametrizedWalk) {t : ℤ} {u : ℝ} (h : q.1.2 u < t) :
+theorem le_cut_of_clock (q : ParametrizedWalk) {t : ℤ} {u : ℝ} (h : q.val.2 u < t) :
     u ≤ cutParameter q t := by
   by_contra hlt
-  have h1 : q.1.2 (cutParameter q t) ≤ q.1.2 u := q.2.2.1 (not_le.1 hlt).le
+  have h1 : q.val.2 (cutParameter q t) ≤ q.val.2 u := q.property.2.1 (not_le.1 hlt).le
   rw [Roads.clock_cutParameter] at h1
   exact absurd h (not_lt.2 h1)
 
@@ -115,7 +115,7 @@ theorem winLo_le_winHi (t r6 : ℝ) (i : ℤ) : winLo t r6 i ≤ winHi t r6 i :=
   (min_le_left _ _).trans (le_max_left _ _)
 
 /-- The window covers the cut `i` and every occurrence whose clock is within `r6` of `t`. -/
-theorem window_mem (q : ParametrizedWalk) (t r6 : ℝ) (i k : ℤ) (hk : |q.1.2 k - t| ≤ r6) :
+theorem window_mem (q : ParametrizedWalk) (t r6 : ℝ) (i k : ℤ) (hk : |q.val.2 k - t| ≤ r6) :
     cutParameter q (winLo t r6 i) ≤ cutParameter q i ∧ cutParameter q i ≤ cutParameter q (winHi t r6
     i) ∧
     cutParameter q (winLo t r6 i) ≤ k ∧ (k : ℝ) ≤ cutParameter q (winHi t r6 i) := by

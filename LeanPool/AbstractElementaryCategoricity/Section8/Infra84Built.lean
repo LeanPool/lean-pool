@@ -173,18 +173,15 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   have hTailpull : Tail W.eligible Tpull :=
     ⟨hTpullW.1, hTpullW.2.1⟩
   have hLang : ∀ μ, μ ∈ Tpull → SL.L.card < μ := by
-    intro μ hμ
-    exact (Order.lt_succ _).trans_le hμ.2
+    intro μ hμ; exact (Order.lt_succ _).trans_le hμ.2
   let WpullBase := W.restrictEligible Tpull hTailpull.1 hTailpull.2
-  let pullTemplate := Charts83G.chPullTemplate Hc
-  let Wpull := WpullBase.withTemplate pullTemplate
+  let pullTemplate := Charts83G.chPullTemplate Hc; let Wpull := WpullBase.withTemplate pullTemplate
   let pullN := chPullNaturalPresentation Hc fs SL.pres Tpull hTailpull hLang
   have hWpull : IsWorkingPackageCore Wpull :=
     WorkingScheme.isWorkingPackageCore_withTemplate WpullBase pullTemplate
       (IsWorkingPackageCore.restrictEligible hpack.core Tpull hTailpull.1 hTailpull.2)
   have hRpull : EligibleSubclass Wpull.eligible Tpull := by
-    change EligibleSubclass Tpull Tpull
-    exact ⟨subset_rfl, hTpullW.2.1, hTpullW.2.2⟩
+    change EligibleSubclass Tpull Tpull; exact ⟨subset_rfl, hTpullW.2.1, hTpullW.2.2⟩
   let chartTerms := Classical.choice source.chart.baseTerms
   let Realizes := fun (fs' : Wpull.template.FiniteSupport)
       (N : General.NaturalPresentation Wpull fs' (fun J _ => IsPadded J)) =>
@@ -198,8 +195,7 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨TT, hreal⟩ := infra_72_testing_tail_of Wpull hWpull Tpull hRpull
     (Charts83G.chPullFS Hc fs) pullN.toNaturalPresentation Realizes
     (fun hμ J _ _ _ _ hc hJ => infra_84_strip_iso chartTerms hTailpull hLang hμ J hc hJ)
-  have hTeligible : EligibleSubclass W.eligible TT.T :=
-    EligibleSubclass.trans TT.subclass hTpullW
+  have hTeligible := EligibleSubclass.trans TT.subclass hTpullW
   have hTail : Tail W.eligible TT.T := ⟨hTeligible.1, hTeligible.2.1⟩
   refine ⟨D, rfl, TT.T, hTail, ?_, hTeligible, ?_, ?_, ?_⟩
   · intro μ hμ
@@ -212,10 +208,8 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   · intro F hνT hμT
     have hνTpull : F.ν ∈ Tpull := TT.subclass.1 hνT
     have hμTpull : F.μ ∈ Tpull := TT.subclass.1 hμT
-    have hνR67 : F.ν ∈ R67 := hνTpull.1
-    have hμR67 : F.μ ∈ R67 := hμTpull.1
-    have hνR : F.ν ∈ R := hR67.1 hνR67
-    have hMR : F.M.μ ∈ R := by rw [F.hM]; exact hνR
+    have hνR67 : F.ν ∈ R67 := hνTpull.1; have hμR67 : F.μ ∈ R67 := hμTpull.1
+    have hνR : F.ν ∈ R := hR67.1 hνR67; have hMR : F.M.μ ∈ R := by rw [F.hM]; exact hνR
     obtain ⟨H⟩ := infra_84_built_V hsub F
     obtain ⟨I, linI, wfI, neI, hI, hcardI, presIso, presX, presY,
       wfI', hI', hcardI', step, hstepX, hstepY⟩ :=
@@ -226,16 +220,12 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     let I' := stripAppend I (RetFiber F.M.μ)
     let : WellFoundedLT I' := wfI'
     let : Nonempty I' := stripAppend_nonempty I (RetFiber F.M.μ)
-    have hlevI : (D.valOf I linI wfI neI hI).μ = F.ν :=
-      ((D.values I hI).1.trans hcardI)
-    have hlevI' : (D.valOf I' _ wfI' ‹Nonempty I'› hI').μ = F.ν :=
-      ((D.values I' hI').1.trans hcardI')
+    have hlevI := (D.values I hI).1.trans hcardI
+    have hlevI' := (D.values I' hI').1.trans hcardI'
     have : Fact (IsPadded I) := infra_67s_padded_of_wf I
     have : Fact (IsPadded I') := infra_67s_padded_of_wf I'
-    have hlevIM : (D.valOf I linI wfI neI hI).μ = F.M.μ :=
-      hlevI.trans F.hM.symm
-    have hlevI'M : (D.valOf I' _ wfI' ‹Nonempty I'› hI').μ = F.M.μ :=
-      hlevI'.trans F.hM.symm
+    have hlevIM := hlevI.trans F.hM.symm
+    have hlevI'M := hlevI'.trans F.hM.symm
     have hνP : F.M.μ ∈ Wpull.eligible := F.hM.symm ▸ hνTpull
     have hcardIM : #I = F.M.μ := hcardI.trans F.hM.symm
     have hcardI'M : #I' = F.M.μ := hcardI'.trans F.hM.symm
@@ -254,13 +244,11 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     let eI : ∀ v, ((D.template.present I).obj (Sum.inl v)).carrier ≃[K.τ]
         ((W.asSystem F.M.hμ G).obj v).carrier := fun v => by
       change ((source.source.data.F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
-        ((W.asSystem F.M.hμ G).obj v).carrier
-      exact eI_source v
+        ((W.asSystem F.M.hμ G).obj v).carrier; exact eI_source v
     let eI' : ∀ v, ((D.template.present I').obj (Sum.inl v)).carrier ≃[K.τ]
         ((W.asSystem F.M.hμ G').obj v).carrier := fun v => by
       change ((source.source.data.F.present I').obj (Sum.inl v)).carrier ≃[K.τ]
-        ((W.asSystem F.M.hμ G').obj v).carrier
-      exact (TT.N.e hνP I' hcardI'M v).comp (bI' v)
+        ((W.asSystem F.M.hμ G').obj v).carrier; exact (TT.N.e hνP I' hcardI'M v).comp (bI' v)
     obtain ⟨isoI, hisoIbij, hisoIterm, hisoIperm⟩ := hreal hνP I hcardIM hI
     obtain ⟨isoI', -, hisoI'term, hisoI'perm⟩ := hreal hνP I' hcardI'M hI'
     let stripEmb : I ↪o I' := stripInl I (RetFiber F.M.μ)
@@ -286,10 +274,8 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     have hνMT : F.M.μ ∈ Tpull := F.hM.symm ▸ hνTpull
     have hνR67M : F.M.μ ∈ R67 := F.hM.symm ▸ hνR67
     have hνMTT : F.M.μ ∈ TT.T := F.hM.symm ▸ hνT
-    have hIeligible : (D.valOf I linI wfI neI hI).μ ∈ Wpull.eligible :=
-      hlevIM.symm ▸ hνP
-    have hI'eligible : (D.valOf I' _ wfI' ‹Nonempty I'› hI').μ ∈ Wpull.eligible :=
-      hlevI'M.symm ▸ hνP
+    have hIeligible := hlevIM.symm ▸ hνP
+    have hI'eligible := hlevI'M.symm ▸ hνP
     obtain ⟨emb, hemb, htri⟩ := infra84_built_embed_aligned hWpull TT hνMTT hνMT
       I hcardIM hcardI'M F.M.X H.V (hA := hIeligible) (hA' := hI'eligible)
       (D.valOf I linI wfI neI hI).X (D.valOf I' _ wfI' ‹Nonempty I'› hI').X

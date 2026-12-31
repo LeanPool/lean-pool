@@ -106,19 +106,19 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
   obtain ⟨K, hU, hV, -⟩ := exists_boundaryDrawing hX s.isClosedEmbedding s.finite_Nb
     inter_subset_right s.two
   rw [s.image_bd] at hU
-  have hNQ : ∀ x : ↥Tᶜ, x ∈ s.N ↔ x.1 ∈ s.Q.Γ.V := fun x ↦ s.mem_QV.symm
-  have hVNb : ∀ x : ↥Tᶜ, x.1 ∈ K.V ↔ x ∈ s.Nb := fun x ↦ by
+  have hNQ : ∀ x : ↥Tᶜ, x ∈ s.N ↔ x.val ∈ s.Q.Γ.V := fun x ↦ s.mem_QV.symm
+  have hVNb : ∀ x : ↥Tᶜ, x.val ∈ K.V ↔ x ∈ s.Nb := fun x ↦ by
     rw [hV]
     exact ⟨fun ⟨y, hy, e⟩ ↦ Subtype.ext e ▸ hy, fun h ↦ ⟨x, h, rfl⟩⟩
-  have hUb : ∀ x : ↥Tᶜ, x.1 ∈ K.U ↔ x ∈ bd ↥Tᶜ := fun x ↦ by
+  have hUb : ∀ x : ↥Tᶜ, x.val ∈ K.U ↔ x ∈ bd ↥Tᶜ := fun x ↦ by
     rw [s.facts.2.2.1, hU]
     rfl
   have hfrag : IsCuttingFragment S K ↥Tᶜ Subtype.val := by
-    have hoff : ∀ x : ↥Tᶜ, x ∉ bd ↥Tᶜ → x.1 ∉ bd S ∪ K.U := fun x hx ↦ by
+    have hoff : ∀ x : ↥Tᶜ, x ∉ bd ↥Tᶜ → x.val ∉ bd S ∪ K.U := fun x hx ↦ by
       rintro (h | h)
-      · exact x.2 (s.bd_sub_T h)
+      · exact x.property (s.bd_sub_T h)
       · exact hx ((hUb x).mp h)
-    refine ⟨hX, hconn, continuous_subtype_val, Subtype.val_injective.injOn, fun x ↦
+    refine ⟨hX, hconn, continuous_subtypeVal, Subtype.val_injective.injOn, fun x ↦
       Set.Subsingleton.finite fun a ha b hb ↦ Subtype.ext (ha.trans hb.symm), ?_, ?_, ?_⟩
     · refine disjoint_left.mpr ?_
       rintro _ ⟨x, hx, rfl⟩
@@ -126,13 +126,13 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
     · rintro _ ⟨x, hx, rfl⟩
       exact .inr ((hUb x).mpr hx)
     · obtain ⟨z, hz⟩ := nonempty_interior hX
-      refine ⟨z.1, hoff z hz, ?_⟩
+      refine ⟨z.val, hoff z hz, ?_⟩
       have hI : IsOpen (Subtype.val '' (bd ↥Tᶜ)ᶜ : Set S) := by
         have he : (Subtype.val '' (bd ↥Tᶜ)ᶜ : Set S) = (T ∪ cutF (cap.emb ∘ s.f) s.𝒲)ᶜ := by
           ext x
           constructor
           · rintro ⟨y, hy, rfl⟩ (h | h)
-            · exact y.2 h
+            · exact y.property h
             · exact hy ((hUb y).mp (hU ▸ h))
           · intro hx
             have hxT : x ∈ Tᶜ := fun h ↦ hx (.inl h)
@@ -140,16 +140,16 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
         rw [he]
         exact s.isClosed_T_F.isOpen_compl
       have hpre : IsPreconnected (Subtype.val '' (bd ↥Tᶜ)ᶜ : Set S) :=
-        (isPreconnected_compl_bd hX).image _ continuous_subtype_val.continuousOn
+        (isPreconnected_compl_bd hX).image _ continuous_subtypeVal.continuousOn
       have hsubF : (Subtype.val '' (bd ↥Tᶜ)ᶜ : Set S) ⊆ (bd S ∪ K.U)ᶜ := by
         rintro _ ⟨x, hx, rfl⟩
         exact hoff x hx
       refine Subset.antisymm ?_ (hpre.subset_connectedComponentIn ⟨z, hz, rfl⟩ hsubF)
       refine isPreconnected_connectedComponentIn.subset_left_of_subset_union hI s.isOpen_T ?_ ?_
-        ⟨z.1, mem_connectedComponentIn (hoff z hz), z, hz, rfl⟩
+        ⟨z.val, mem_connectedComponentIn (hoff z hz), z, hz, rfl⟩
       · refine disjoint_left.mpr ?_
         rintro _ ⟨x, hx, rfl⟩ h
-        exact x.2 h
+        exact x.property h
       · intro x hx
         have hx' := connectedComponentIn_subset _ _ hx
         by_cases hT : x ∈ T
@@ -168,7 +168,7 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
         exact ⟨s.mem_QU.mp hx₁, hU'⟩
       refine ⟨s.mem_QV.mpr hh, ?_⟩
       obtain ⟨y, hy, e⟩ := s.exists_pt hW hxW
-      have hyx : y.1 = x := s.f.injective (cap.isEmbedding.injective e)
+      have hyx : y.val = x := s.f.injective (cap.isEmbedding.injective e)
       exact hyx ▸ (hVNb y).mpr ⟨show s.e y ∈ D.P.Γ.hatV cap by rw [e]; exact hh, s.cf_sub_bd hW hy⟩
     · obtain ⟨p, hp, q, hq, hne⟩ := s.two C
       exact ⟨p, ⟨.inr ((hVNb p).mpr hp.1), hp.2⟩, q, ⟨.inr ((hVNb q).mpr hq.1), hq.2⟩, hne⟩
@@ -178,7 +178,7 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
   · rintro x ⟨h₁, h₂⟩
     exfalso
     obtain ⟨y, hy, rfl⟩ := (show x ∈ Subtype.val '' bd ↥Tᶜ by rw [s.image_bd, ← hU]; exact h₁)
-    exact y.2 (s.bd_sub_T h₂)
+    exact y.property (s.bd_sub_T h₂)
   · intro u x hx hxu
     rw [hU] at hx
     obtain ⟨W, hW, hxW⟩ := mem_iUnion₂.mp hx
@@ -187,7 +187,7 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
     set C := (cap.emb ∘ s.f) ⁻¹' (discBd W \ {cap.emb (s.f u)}) with hC
     have hsubr : discBd W \ {cap.emb (s.f u)} ⊆ range (cap.emb ∘ s.f) := fun y hy ↦ by
       obtain ⟨z, -, e⟩ := s.exists_pt hW hy.1
-      exact ⟨z.1, e⟩
+      exact ⟨z.val, e⟩
     have hsubK : C ⊆ K.U \ {u} := fun y hy ↦
       ⟨by rw [hU]; exact mem_iUnion₂.mpr ⟨W, hW, hy.1⟩,
         fun e ↦ hy.2 (by rw [mem_singleton_iff.mp e]; rfl)⟩
@@ -204,7 +204,7 @@ theorem exists_K : ∃ K : Drawing S, K.U = cutF (cap.emb ∘ s.f) s.𝒲 ∧ K.
         have e₁ := hn 1 (by omega)
         exact absurd ((s.fr ⟨W, hW⟩).R.vert_inj (by omega) (by omega) (e₀.trans e₁.symm)) (by omega)
       obtain ⟨y, hy, e⟩ := s.exists_pt hW (s.vert_bd ⟨W, hW⟩ i)
-      exact ⟨y.1, ⟨show s.e y ∈ discBd W by rw [e]; exact s.vert_bd ⟨W, hW⟩ i,
+      exact ⟨y.val, ⟨show s.e y ∈ discBd W by rw [e]; exact s.vert_bd ⟨W, hW⟩ i,
           fun h' ↦ hne (e.symm.trans h')⟩,
         s.mem_QV.mpr (show s.e y ∈ D.P.Γ.hatV cap by
           rw [e]

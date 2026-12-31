@@ -76,7 +76,7 @@ private theorem cxFreq_transverse_layer (L d : ℕ) (f : Edge 1) :
     simp only [layerOf, hh]
   obtain ⟨f, hf⟩ := f
   induction f using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     change min (x.1 + 0) (y.1 + 0) = min x.1 y.1
     simp only [add_zero]
 
@@ -108,7 +108,7 @@ theorem cxFreq_iIndepFun_of_local {ι J : Type*} (ν : ι → Measure ℝ≥0)
     (hlocal : ∀ j x y, EqOn x y (S j) → V j x = V j y) :
     iIndepFun V (Measure.infinitePi ν) := by
   classical
-  let coord : (j : J) × S j → ι := fun e => e.2.1
+  let coord : (j : J) × S j → ι := fun e => e.2.val
   have hinj : Function.Injective coord := by
     rintro ⟨i, e⟩ ⟨j, f⟩ h
     have hef : e.val = f.val := h
@@ -126,7 +126,7 @@ theorem cxFreq_iIndepFun_of_local {ι J : Type*} (ν : ι → Measure ℝ≥0)
       Measurable.of_eval fun e => measurable_pi_apply (coord e)
     rw [← Measure.map_map (MeasurableEquiv.measurable _) hflat,
       Measure.map_infinitePi_infinitePi_of_inj hinj,
-      Measure.infinitePi_map_piCurry (fun (j : J) (e : S j) => ν e.1)]
+      Measure.infinitePi_map_piCurry (fun (j : J) (e : S j) => ν e.val)]
     congr 1
     funext j
     exact (Measure.map_infinitePi_infinitePi_of_inj (P := ν)

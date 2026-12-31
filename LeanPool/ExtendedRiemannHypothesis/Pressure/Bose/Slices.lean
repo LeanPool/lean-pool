@@ -88,9 +88,9 @@ lemma hasSum_slice (F : MvPowerSeries (X ⊕ Y) K) :
   obtain ⟨⟨d, e⟩, rfl⟩ := sumIndex.surjective i
   rw [show sumIndex (d, e) = d.sumElim e from rfl]
   simp only [coeff_flat, slice_embed, MvPolynomial.coeff_monomial]
-  let f n := coeff d (if n = e then slice F n else 0)
+  let f n := coeff d (if e = n then slice F n else 0)
   rw [show coeff d (slice F e) = f e by simp [f]]
-  exact hasSum_single (f := f) e fun n hn => by simp [f, hn]
+  exact hasSum_single (f := f) e fun n hn => by simp [f, Ne.symm hn]
 
 /-- Translate slice-by-slice. -/
 def HasShift (a : Y → MvPowerSeries X K) (F G : MvPowerSeries (X ⊕ Y) K) : Prop :=

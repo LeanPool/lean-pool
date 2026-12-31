@@ -140,7 +140,7 @@ theorem exists_levels (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClo
     ∃ L : Levels D, ∀ (A B : PointedModel K D)
       (f : Language.Embedding K.τ A.M.carrier B.M.carrier) (a : B.M.carrier),
       Model.card A.M ∈ L.T → K.Strong f → (∀ x, f x ≠ a) →
-      ∃ d : {d : Descriptor D L.κ // Anchored L d}, Matches L d.1 A B f a := by
+      ∃ d : {d : Descriptor D L.κ // Anchored L d}, Matches L d.val A B f a := by
   classical
   let P := singleModelDataOfCategorical K
   let l := P.D.t D.lam0

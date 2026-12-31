@@ -75,7 +75,7 @@ private theorem baselinePower {b : ℕ → ℕ} {z : ℕ → ℝ} {a : ℝ}
   have hpow : Tendsto (fun t => (1-z t)^(b t)) atTop (𝓝 (Real.exp (-a))) := by
     refine (Real.continuous_exp.continuousAt.tendsto.comp hlog).congr' ?_
     filter_upwards [hbase.eventually_const_lt (by norm_num : (0:ℝ)<1)] with t ht
-    simp [f, Real.exp_nat_mul, Real.exp_log ht]
+    simp [f, Real.exp_natCast_mul, Real.exp_log ht]
   have hh := hpow.div (hbase.pow j) (by simp)
   simp only [one_pow, div_one] at hh
   refine hh.congr' ?_

@@ -85,8 +85,8 @@ def basic (A : Set ℕ) : Set Carrier := {p | A ∈ p.val}
 
 /-- The basic sets in the remainder are clopen. -/
 theorem isClopen_basic (A : Set ℕ) : IsClopen (basic A) :=
-  ⟨(ultrafilter_isClosed_basic A).preimage continuous_subtype_val,
-    (ultrafilter_isOpen_basic A).preimage continuous_subtype_val⟩
+  ⟨(ultrafilter_isClosed_basic A).preimage continuous_subtypeVal,
+    (ultrafilter_isOpen_basic A).preimage continuous_subtypeVal⟩
 
 /-- An infinite support gives a nonempty basic set in the remainder. -/
 theorem basic_nonempty_iff (A : Set ℕ) : (basic A).Nonempty ↔ A.Infinite := by

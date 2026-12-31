@@ -102,7 +102,7 @@ theorem parityVec_bijective (k : ℕ) :
   rw [Fintype.bijective_iff_injective_and_card]
   refine ⟨fun r r' h => Fin.ext ?_, rfl⟩
   have h' : parityVec k r = parityVec k r' := congrArg Fin.val h
-  rw [parityVec_eq_iff, Nat.mod_eq_of_lt r.2, Nat.mod_eq_of_lt r'.2] at h'
+  rw [parityVec_eq_iff, Nat.mod_eq_of_lt r.isLt, Nat.mod_eq_of_lt r'.isLt] at h'
   exact h'
 
 end Collatz

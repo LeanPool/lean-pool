@@ -309,8 +309,8 @@ def POVM.kron {ι κ : Type*} [Fintype ι] [Fintype κ] (P : POVM ι dA) (Q : PO
     POVM (ι × κ) (dA × anc) where
   mats p := ⟨((P.mats p.1).val) ⊗ₖ ((Q.mats p.2).val), by
     rw [selfAdjoint.mem_iff, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_kronecker,
-      ← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose, (P.mats p.1).2,
-      (Q.mats p.2).2]⟩
+      ← Matrix.star_eq_conjTranspose, ← Matrix.star_eq_conjTranspose, (P.mats p.1).property,
+      (Q.mats p.2).property]⟩
   nonneg p := Subtype.coe_le_coe.mp (Matrix.nonneg_iff_posSemidef.mpr
     ((P.posSemidef p.1).kronecker (Q.posSemidef p.2)))
   normalized := by
@@ -362,6 +362,7 @@ def kronEquiv : Matrix anc anc (Matrix dA dA ℂ) ≃⋆+* Matrix (dA × anc) (d
     (Matrix.reindexAlgEquiv ℂ ℂ (Equiv.prodComm anc dA)).toRingEquiv
   map_star' _ := rfl
 
+omit [DecidableEq anc] in
 theorem kronEquiv_smulKron (X : Matrix dA dA ℂ) (P : Matrix anc anc ℂ) :
     kronEquiv (smulKron X P) = X ⊗ₖ P := by
   ext ⟨i, a⟩ ⟨j, b⟩

@@ -32,7 +32,100 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.1) :
+private theorem positive_diamond_stencil (K : DiamondParameter) (hk : 1 < K.val)
+    (i : Fin 3) (T U : ProtoTile)
+    (h l : PartialOdometer) (p r : ℝ × ℝ)
+    (g : IntegerLatticeFunction) (x : GaussianInt)
+    (hT : TileOdometer ((DiamondRecursiveQuadruple K) 0) T h)
+    (hU : TileOdometer ((DiamondRecursiveQuadruple K) 0) U l)
+    (hp : PartialOdometerSlope h = some p)
+    (hr : PartialOdometerSlope l = some r)
+    (hc : TileCentroid U - TileCentroid T =
+      GaussianRealPoint (BandVectors.1 ((DiamondRecursiveQuadruple K) 0)
+        ((DiamondRecursiveQuadruple K) i.succ)))
+    (hsx : r.1 - p.1 = (BandVectors.2 ((DiamondRecursiveQuadruple K) 0)
+        ((DiamondRecursiveQuadruple K) i.succ)).re)
+    (hsy : r.2 - p.2 = (BandVectors.2 ((DiamondRecursiveQuadruple K) 0)
+        ((DiamondRecursiveQuadruple K) i.succ)).im)
+    (he : GlobalOdometerExtends g h) (he' : GlobalOdometerExtends g l)
+    (hx : x ∈ h.domain) (hx' : x ∈ l.domain)
+    (hcover : ∀ y, y = x ∨ y = x + 1 ∨ y = x - 1 ∨
+      y = x + ⟨0, 1⟩ ∨ y = x - ⟨0, 1⟩ → y ∈ h.domain ∨ y ∈ l.domain) :
+    ((∀ y, y = x ∨ y = x - 1 ∨ y = x - ⟨0, 1⟩ ∨ y = x - 1 - ⟨0, 1⟩ →
+      y ∈ T.cells ∨ y ∈ U.cells) → FourNeighborLaplacian g x = 1) ∧
+    (¬ (∀ y, y = x ∨ y = x - 1 ∨ y = x - ⟨0, 1⟩ ∨ y = x - 1 - ⟨0, 1⟩ →
+      y ∈ T.cells ∨ y ∈ U.cells) → FourNeighborLaplacian g x = 0) := by
+  classical
+  obtain ⟨w,d,a,B,f,hd,hd',hcell,hcell',hfoot,hcent,hs,hs',hv,hv',hlap⟩ :=
+    P5352T2LiteralNormalization K hk 0 T U h l p r g hT hU hp hr he he'
+  obtain ⟨hvec,hsl,_⟩ := P5352T2VectorPlacements K hk i 0
+  rw [hvec] at hc
+  rw [hsl] at hsx hsy
+  have deq : d = (P5352T2PlacementData K.val i).1.1 := by
+    have h := hcent.symm.trans hc
+    simp only [sub_self, zero_add] at h
+    apply Zsqrtd.ext
+    · have e := congrArg Prod.fst h
+      change (d.re : ℝ) = ((P5352T2PlacementData K.val i).1.1.re : ℝ) at e
+      exact_mod_cast e
+    · have e := congrArg Prod.snd h
+      change (d.im : ℝ) = ((P5352T2PlacementData K.val i).1.1.im : ℝ) at e
+      exact_mod_cast e
+  have aeq : a = (P5352T2PlacementData K.val i).1.2 := by
+    simp only [sub_self, zero_add] at hs hs'
+    apply Zsqrtd.ext
+    · exact_mod_cast hs.symm.trans hsx
+    · exact_mod_cast hs'.symm.trans hsy
+  subst d
+  subst a
+  have cover : ∀ y, y=x-w ∨ y=x-w+1 ∨ y=x-w-1 ∨
+      y=x-w+⟨0,1⟩ ∨ y=x-w-⟨0,1⟩ →
+      y ∈ FootprintVertices (P5352T2Sources K hk 0).1 ∨
+      y-(P5352T2PlacementData K.val i).1.1 ∈
+        FootprintVertices (P5352T2Sources K hk 0).1 := by
+    intro y hy
+    have hh := hcover (y+w) (by
+      rcases hy with rfl | rfl | rfl | rfl | rfl <;>
+        simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm])
+    rcases hh with hh | hh
+    · exact Or.inl (by simpa only [add_sub_cancel_right] using (hd _).mp hh)
+    · exact Or.inr (by simpa only [add_sub_cancel_right] using (hd' _).mp hh)
+  have cells :
+      (∀ y, y=x-w ∨ y=x-w-1 ∨ y=x-w-⟨0,1⟩ ∨ y=x-w-1-⟨0,1⟩ →
+        y ∈ (P5352T2Sources K hk 0).1.cells ∨
+        y-(P5352T2PlacementData K.val i).1.1 ∈ (P5352T2Sources K hk 0).1.cells) ↔
+      (∀ y, y=x ∨ y=x-1 ∨ y=x-⟨0,1⟩ ∨ y=x-1-⟨0,1⟩ →
+        y∈T.cells ∨ y∈U.cells) := by
+    constructor
+    · intro H y hy
+      have hh := H (y-w) (by
+        rcases hy with rfl | rfl | rfl | rfl <;>
+          simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm])
+      exact hh.imp ((hcell y).mpr) ((hcell' y).mpr)
+    · intro H y hy
+      have hh := H (y+w) (by
+        rcases hy with rfl | rfl | rfl | rfl <;>
+          simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm])
+      rcases hh with hh | hh
+      · exact Or.inl (by simpa only [add_sub_cancel_right] using (hcell _).mp hh)
+      · exact Or.inr (by simpa only [add_sub_cancel_right] using (hcell' _).mp hh)
+  have hcase :
+      ((∀ y, y=x-w ∨ y=x-w-1 ∨ y=x-w-⟨0,1⟩ ∨ y=x-w-1-⟨0,1⟩ →
+        y ∈ (P5352T2Sources K hk 0).1.cells ∨
+        y-(P5352T2PlacementData K.val i).1.1 ∈ (P5352T2Sources K hk 0).1.cells) →
+        FourNeighborLaplacian f (x-w)=1) ∧
+      (¬ (∀ y, y=x-w ∨ y=x-w-1 ∨ y=x-w-⟨0,1⟩ ∨ y=x-w-1-⟨0,1⟩ →
+        y ∈ (P5352T2Sources K hk 0).1.cells ∨
+        y-(P5352T2PlacementData K.val i).1.1 ∈ (P5352T2Sources K hk 0).1.cells) →
+        FourNeighborLaplacian f (x-w)=0) := by
+    fin_cases i
+    · exact P5352T2RightFirst K hk f B (x-w) hv hv' ((hd x).mp hx) ((hd' x).mp hx') cover
+    · exact P5352T2RightSecond K hk f B (x-w) hv hv' ((hd x).mp hx) ((hd' x).mp hx') cover
+    · exact P5352T2RightHorizontal K hk f B (x-w) hv hv' ((hd x).mp hx) ((hd' x).mp hx') cover
+  rw [hlap x]
+  exact ⟨fun H => hcase.1 (cells.mpr H), fun H => hcase.2 (fun h => H (cells.mp h))⟩
+
+theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.val) :
     let q := DiamondRecursiveQuadruple K
     (∀ (i : Fin 3) (e : Bool) (T T' : ProtoTile)
         (h h' : PartialOdometer) (p p' : ℝ × ℝ)
@@ -93,96 +186,6 @@ theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.1) :
 -- BODY
   classical
   dsimp only
-  have positive (i : Fin 3) (T U : ProtoTile)
-      (h l : PartialOdometer) (p r : ℝ × ℝ)
-      (g : IntegerLatticeFunction) (x : GaussianInt)
-      (hT : TileOdometer ((DiamondRecursiveQuadruple K) 0) T h)
-      (hU : TileOdometer ((DiamondRecursiveQuadruple K) 0) U l)
-      (hp : PartialOdometerSlope h = some p)
-      (hr : PartialOdometerSlope l = some r)
-      (hc : TileCentroid U - TileCentroid T =
-        GaussianRealPoint (BandVectors.1 ((DiamondRecursiveQuadruple K) 0)
-          ((DiamondRecursiveQuadruple K) i.succ)))
-      (hsx : r.1-p.1 = (BandVectors.2 ((DiamondRecursiveQuadruple K) 0)
-          ((DiamondRecursiveQuadruple K) i.succ)).re)
-      (hsy : r.2-p.2 = (BandVectors.2 ((DiamondRecursiveQuadruple K) 0)
-          ((DiamondRecursiveQuadruple K) i.succ)).im)
-      (he : GlobalOdometerExtends g h) (he' : GlobalOdometerExtends g l)
-      (hx : x ∈ h.domain) (hx' : x ∈ l.domain)
-      (hcover : ∀ y, y=x ∨ y=x+1 ∨ y=x-1 ∨
-        y=x+⟨0,1⟩ ∨ y=x-⟨0,1⟩ → y∈h.domain ∨ y∈l.domain) :
-      ((∀ y, y=x ∨ y=x-1 ∨ y=x-⟨0,1⟩ ∨ y=x-1-⟨0,1⟩ →
-        y∈T.cells ∨ y∈U.cells) → FourNeighborLaplacian g x=1) ∧
-      (¬ (∀ y, y=x ∨ y=x-1 ∨ y=x-⟨0,1⟩ ∨ y=x-1-⟨0,1⟩ →
-        y∈T.cells ∨ y∈U.cells) → FourNeighborLaplacian g x=0) := by
-    obtain ⟨w,d,a,B,f,hd,hd',hcell,hcell',hfoot,hcent,hs,hs',hv,hv',hlap⟩ :=
-      P5352T2LiteralNormalization K hk 0 T U h l p r g hT hU hp hr he he'
-    obtain ⟨hvec,hsl,_⟩ := P5352T2VectorPlacements K hk i 0
-    rw [hvec] at hc
-    rw [hsl] at hsx hsy
-    have deq : d = (P5352T2PlacementData K.1 i).1.1 := by
-      have h := hcent.symm.trans hc
-      simp only [sub_self, zero_add] at h
-      apply Zsqrtd.ext
-      · have e := congrArg Prod.fst h
-        change (d.re : ℝ) = ((P5352T2PlacementData K.1 i).1.1.re : ℝ) at e
-        exact_mod_cast e
-      · have e := congrArg Prod.snd h
-        change (d.im : ℝ) = ((P5352T2PlacementData K.1 i).1.1.im : ℝ) at e
-        exact_mod_cast e
-    have aeq : a = (P5352T2PlacementData K.1 i).1.2 := by
-      simp only [sub_self, zero_add] at hs hs'
-      apply Zsqrtd.ext
-      · exact_mod_cast hs.symm.trans hsx
-      · exact_mod_cast hs'.symm.trans hsy
-    subst d
-    subst a
-    have cover : ∀ y, y=x-w ∨ y=x-w+1 ∨ y=x-w-1 ∨
-        y=x-w+⟨0,1⟩ ∨ y=x-w-⟨0,1⟩ →
-        y ∈ FootprintVertices (P5352T2Sources K hk 0).1 ∨
-        y-(P5352T2PlacementData K.1 i).1.1 ∈
-          FootprintVertices (P5352T2Sources K hk 0).1 := by
-      intro y hy
-      have hh := hcover (y+w) (by
-        rcases hy with rfl | rfl | rfl | rfl | rfl <;>
-          simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm])
-      rcases hh with hh | hh
-      · exact Or.inl (by simpa only [add_sub_cancel_right] using (hd _).mp hh)
-      · exact Or.inr (by simpa only [add_sub_cancel_right] using (hd' _).mp hh)
-    have cells :
-        (∀ y, y=x-w ∨ y=x-w-1 ∨ y=x-w-⟨0,1⟩ ∨ y=x-w-1-⟨0,1⟩ →
-          y ∈ (P5352T2Sources K hk 0).1.cells ∨
-          y-(P5352T2PlacementData K.1 i).1.1 ∈ (P5352T2Sources K hk 0).1.cells) ↔
-        (∀ y, y=x ∨ y=x-1 ∨ y=x-⟨0,1⟩ ∨ y=x-1-⟨0,1⟩ →
-          y∈T.cells ∨ y∈U.cells) := by
-      constructor
-      · intro H y hy
-        have hh := H (y-w) (by
-          rcases hy with rfl | rfl | rfl | rfl <;>
-            simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm])
-        exact hh.imp ((hcell y).mpr) ((hcell' y).mpr)
-      · intro H y hy
-        have hh := H (y+w) (by
-          rcases hy with rfl | rfl | rfl | rfl <;>
-            simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm])
-        rcases hh with hh | hh
-        · exact Or.inl (by simpa only [add_sub_cancel_right] using (hcell _).mp hh)
-        · exact Or.inr (by simpa only [add_sub_cancel_right] using (hcell' _).mp hh)
-    have hcase :
-        ((∀ y, y=x-w ∨ y=x-w-1 ∨ y=x-w-⟨0,1⟩ ∨ y=x-w-1-⟨0,1⟩ →
-          y ∈ (P5352T2Sources K hk 0).1.cells ∨
-          y-(P5352T2PlacementData K.1 i).1.1 ∈ (P5352T2Sources K hk 0).1.cells) →
-          FourNeighborLaplacian f (x-w)=1) ∧
-        (¬ (∀ y, y=x-w ∨ y=x-w-1 ∨ y=x-w-⟨0,1⟩ ∨ y=x-w-1-⟨0,1⟩ →
-          y ∈ (P5352T2Sources K hk 0).1.cells ∨
-          y-(P5352T2PlacementData K.1 i).1.1 ∈ (P5352T2Sources K hk 0).1.cells) →
-          FourNeighborLaplacian f (x-w)=0) := by
-      fin_cases i
-      · exact P5352T2RightFirst K hk f B (x-w) hv hv' ((hd x).mp hx) ((hd' x).mp hx') cover
-      · exact P5352T2RightSecond K hk f B (x-w) hv hv' ((hd x).mp hx) ((hd' x).mp hx') cover
-      · exact P5352T2RightHorizontal K hk f B (x-w) hv hv' ((hd x).mp hx) ((hd' x).mp hx') cover
-    rw [hlap x]
-    exact ⟨fun H => hcase.1 (cells.mpr H), fun H => hcase.2 (fun h => H (cells.mp h))⟩
   constructor
   · intro i e T U h l p r g x hT hU hp hr hc hsx hsy _ he he' hx hx' hcover
     cases e
@@ -199,10 +202,10 @@ theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.1) :
             ((DiamondRecursiveQuadruple K) i.succ)).im := by
         simp only [Bool.false_eq_true, ite_false, neg_one_mul] at hsy
         linarith
-      have H := positive i U T l h r p g x hU hT hr hp hc' hsx' hsy'
+      have H := positive_diamond_stencil K hk i U T l h r p g x hU hT hr hp hc' hsx' hsy'
         he' he hx' hx (fun y hy => (hcover y hy).symm)
       simpa only [or_comm] using H
-    · apply positive i T U h l p r g x hT hU hp hr
+    · apply positive_diamond_stencil K hk i T U h l p r g x hT hU hp hr
       · simpa using hc
       · simpa using hsx
       · simpa using hsy
@@ -215,18 +218,18 @@ theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.1) :
     obtain ⟨w,d,a,B,f,hd,hd',hcell,hcell',hfoot,hcent,hs,hs',hv,hv',hlap⟩ :=
       P5352T2LiteralNormalization K hk i.succ T U h l p r g hT hU hp hr he he'
     obtain ⟨_,_,hvect,hslt,hright⟩ := P5352T2VectorPlacements K hk i s
-    have deq : d = ((P5352T2PlacementData K.1 i).2 s).1 := by
+    have deq : d = ((P5352T2PlacementData K.val i).2 s).1 := by
       have hh := hcent.symm.trans (hc.trans hvect)
       apply Zsqrtd.ext
       · have e := congrArg Prod.fst hh
         dsimp at e
         exact_mod_cast (show (d.re : ℝ) =
-          (((P5352T2PlacementData K.1 i).2 s).1.re : ℝ) by linarith only [e])
+          (((P5352T2PlacementData K.val i).2 s).1.re : ℝ) by linarith only [e])
       · have e := congrArg Prod.snd hh
         dsimp at e
         exact_mod_cast (show (d.im : ℝ) =
-          (((P5352T2PlacementData K.1 i).2 s).1.im : ℝ) by linarith only [e])
-    have aeq : a = ((P5352T2PlacementData K.1 i).2 s).2.1 := by
+          (((P5352T2PlacementData K.val i).2 s).1.im : ℝ) by linarith only [e])
+    have aeq : a = ((P5352T2PlacementData K.val i).2 s).2.1 := by
       have ex := congrArg Prod.fst hslt
       have ey := congrArg Prod.snd hslt
       dsimp only at ex ey
@@ -234,15 +237,15 @@ theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.1) :
       rw [ey] at hsy
       apply Zsqrtd.ext
       · exact_mod_cast (show (a.re : ℝ) =
-          (((P5352T2PlacementData K.1 i).2 s).2.1.re : ℝ) by linarith only [hs, hsx])
+          (((P5352T2PlacementData K.val i).2 s).2.1.re : ℝ) by linarith only [hs, hsx])
       · exact_mod_cast (show (a.im : ℝ) =
-          (((P5352T2PlacementData K.1 i).2 s).2.1.im : ℝ) by linarith only [hs', hsy])
+          (((P5352T2PlacementData K.val i).2 s).2.1.im : ℝ) by linarith only [hs', hsy])
     subst d
     subst a
     have cover : ∀ y, y=x-w ∨ y=x-w+1 ∨ y=x-w-1 ∨
         y=x-w+⟨0,1⟩ ∨ y=x-w-⟨0,1⟩ →
         y ∈ FootprintVertices (P5352T2Sources K hk 0).1 ∨
-        y-((P5352T2PlacementData K.1 i).2 s).1 ∈
+        y-((P5352T2PlacementData K.val i).2 s).1 ∈
           FootprintVertices (P5352T2Sources K hk i.succ).1 := by
       intro y hy
       have hh := hcover (y+w) (by
@@ -252,10 +255,10 @@ theorem DiamondTerminalWebStencilLedger (K : DiamondParameter) (hk : 1 < K.1) :
       · exact Or.inl (by simpa only [add_sub_cancel_right] using (hd _).mp hh)
       · exact Or.inr (by simpa only [add_sub_cancel_right] using (hd' _).mp hh)
     have hcase :
-        (x-w-((P5352T2PlacementData K.1 i).2 s).2.2 ∈
+        (x-w-((P5352T2PlacementData K.val i).2 s).2.2 ∈
           FootprintVertices (P5352T2Sources K hk 0).1 →
           FourNeighborLaplacian f (x-w)=0) ∧
-        (x-w-((P5352T2PlacementData K.1 i).2 s).2.2 ∉
+        (x-w-((P5352T2PlacementData K.val i).2 s).2.2 ∉
           FootprintVertices (P5352T2Sources K hk 0).1 →
           FourNeighborLaplacian f (x-w)=1) := by
       fin_cases i

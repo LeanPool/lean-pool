@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Analysis.Calculus.DSlope
 
 /-!
 # Cauchy's formula on an annulus

@@ -171,7 +171,7 @@ theorem log_Bz_le (T : ℝ) : Real.log (Bz T / 0.355) ≤ 2 + 37 + 2.6 * |T| := 
     rw [Real.log_le_iff_le_exp (by norm_num)]
     have h := Real.exp_one_gt_d9
     have e13 : Real.exp 13.94 = Real.exp 1 ^ 13 * Real.exp 0.94 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h094 : 2.5588 ≤ Real.exp 0.94 := by
       have := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 0.94) 6
       norm_num [Finset.sum_range_succ, Nat.factorial] at this ⊢; linarith
@@ -188,7 +188,7 @@ theorem log_Bz_le (T : ℝ) : Real.log (Bz T / 0.355) ≤ 2 + 37 + 2.6 * |T| := 
     rw [Real.log_le_iff_le_exp (by norm_num)]
     have h := Real.exp_one_gt_d9
     have e3 : Real.exp 3.0911 = Real.exp 1 ^ 3 * Real.exp 0.0911 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
     have h09 : 1.09537 ≤ Real.exp 0.0911 := by
       have := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 0.0911) 4
       norm_num [Finset.sum_range_succ, Nat.factorial] at this ⊢; linarith

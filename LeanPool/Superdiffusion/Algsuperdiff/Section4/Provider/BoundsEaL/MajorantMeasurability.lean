@@ -88,13 +88,13 @@ theorem measurable_tailLayerTerm (m k : ℤ) (v : Fin d → ℤ) (i : ℤ) :
   · have hfun : (fun omega : Cutoff.CutoffSample d => tailLayerTerm m k v omega i) =
         fun omega : Cutoff.CutoffSample d =>
           Support.shellW1InfGradNorm k
-            (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 i)) := by
+            (ShellField.translate (Support.triadicLatticePoint k v) (omega.val i)) := by
       funext omega
       rw [tailLayerTerm, ite_eq_left h]
     rw [hfun]
     exact ((Support.measurable_shellW1InfGradNorm k).comp
       (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-      ((measurable_pi_apply i).comp measurable_subtype_coe)
+      ((measurable_pi_apply i).comp measurable_subtypeVal)
   · have hfun : (fun omega : Cutoff.CutoffSample d => tailLayerTerm m k v omega i) =
         fun _ : Cutoff.CutoffSample d => (0 : ℝ) := by
       funext omega
@@ -114,7 +114,7 @@ theorem measurable_headLayerSum (m k : ℤ) (v : Fin d → ℤ) :
   refine Finset.measurable_sum _ fun i _ => ?_
   exact ((Support.measurable_shellW1InfGradNorm k).comp
     (ShellField.measurable_translate (Support.triadicLatticePoint k v))).comp
-    ((measurable_pi_apply i).comp measurable_subtype_coe)
+    ((measurable_pi_apply i).comp measurable_subtypeVal)
 
 /-- The `L`-free gradient slot is measurable whenever the tail gauge is. -/
 theorem measurable_lFreeGradSlot (m : ℤ) (T : ℤ → (Fin d → ℤ) → Cutoff.CutoffSample d → ℝ)
@@ -237,7 +237,7 @@ theorem aemeasurable_step3DisplayAt [NeZero d] (M : ABKModel d) (C : ℝ) (m : �
         step3DisplayAt C M m R omega (s : ℝ) (GB R omega) (VB R omega))
       (Cutoff.cutoffSampleLaw M).toMeasure := by
   have hgam0 : 0 < M.gamma := M.shellPrefix.gamma_pos
-  obtain ⟨he1, he2⟩ := step3_exponents_nonneg' hgam0 hgam s.2
+  obtain ⟨he1, he2⟩ := step3_exponents_nonneg' hgam0 hgam s.property
   have hlam := (measurable_unitCubeLambda_inv_unitRescaledCutoffCoeff M R
     (t := 2 * M.gamma) (by linarith only [hgam0])).aemeasurable
     (μ := (Cutoff.cutoffSampleLaw M).toMeasure)

@@ -218,7 +218,9 @@ theorem centroid_mem_of_diamond (hX : PolytopeSet X) (h4 : finrank ℝ (vectorSp
     have hc''K := hext.right_mem_of_mem_openSegment hqX hc'' hc'K h2
     refine eq_of_diamond_subset hX h4 hp hq hlp hlq hEp hEq K ?_
     simp only [insert_subset_iff, singleton_subset_iff]
-    exact ⟨hext.2 hpX hc' hK h1, hext.2 hqX hc'' hc'K h2, hext.2 haX hbX hc''K h3,
+    exact ⟨hext.left_mem_of_mem_openSegment hpX hc' hK h1,
+        hext.left_mem_of_mem_openSegment hqX hc'' hc'K h2, hext.left_mem_of_mem_openSegment haX hbX
+            hc''K h3,
       hext.right_mem_of_mem_openSegment haX hbX hc''K h3⟩
   refine ⟨hc, hface, ?_⟩
   by_contra hcore

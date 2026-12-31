@@ -68,7 +68,7 @@ theorem aperture_point_sub (x y : Vertex 1) :
 theorem aperture_reduced_eq_shape_add (c : ApertureChart) (μ : PtNorm 1)
     (b : ℝ) (x y : Vertex 1) (cost : ℝ) :
     c.reduced μ b x y cost = c.shape μ b (c.coords μ y - c.coords μ x) +
-      (cost - μ.1 (point y - point x)) / c.Q := by
+      (cost - μ.val (point y - point x)) / c.Q := by
   have hn := c.length_pos.ne'
   have hw := (c.width_pos μ).ne'
   have h₁ : c.length * ((c.coords μ y - c.coords μ x).1) = (y.1 : ℝ) - x.1 := by
@@ -112,7 +112,8 @@ private theorem apCells_trial_translate (F : Measure ℝ≥0) [IsProbabilityMeas
     (x y : Vertex 1) {k : ℤ} (hxy : y - x = vtx s k) (hk : |(k : ℝ)| ≤ 2 * s)
     {v : ℝ} (hv : 1 ≤ v) :
     P {ω | apertureQ t₀ s ((k : ℝ) / s) (A * v) <
-        |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
+        |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤ ENNReal.ofReal (Real.exp
+            (-v)) := by
   have hd := identDistrib_passageTime_add (IsIIDWeights.measurePreserving_translate hP x) 0 (vtx s
     k)
   have he : vtx s k + x = y := by rw [← hxy, sub_add_cancel]
@@ -309,7 +310,7 @@ theorem exists_measure_aperture_pair_residual_le (F : Measure ℝ≥0) [IsProbab
         P {ω | C * apertureCellTail (v / S.x j) *
           (aperturePairFactor R Y + E ^ ((3 : ℝ) / 5) * R ^ ((1 : ℝ) / 3) *
             max 1 (R ^ ((7 : ℝ) / 40))) <
-          |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / c.Q|} ≤
+          |((passageTime ω x y : ℝ) - μ.val (point y - point x)) / c.Q|} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨L, _, hsize⟩ :=
     apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
@@ -421,7 +422,7 @@ theorem exists_measure_aperture_pair_residual_le (F : Measure ℝ≥0) [IsProbab
     x y he (by rwa [hk, hNr]) hv)
   intro ω hω
   apply hbound.trans_lt
-  change _ < |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / c.Q| at hω
+  change _ < |((passageTime ω x y : ℝ) - μ.val (point y - point x)) / c.Q| at hω
   rw [abs_div, abs_of_pos c.Q_pos, lt_div_iff₀ c.Q_pos] at hω
   exact hω
 
@@ -442,7 +443,7 @@ theorem exists_measure_aperture_pair_le (F : Measure ℝ≥0) [IsProbabilityMeas
         let c := S.chart hQ j
         let d := c.coords μ y - c.coords μ x
         P {ω | C * apertureCellTail (v / S.x j) * aperturePairFactor d.1 d.2 <
-          |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / c.Q|} ≤
+          |((passageTime ω x y : ℝ) - μ.val (point y - point x)) / c.Q|} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨C, hC, hpair⟩ :=
     exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀

@@ -93,7 +93,7 @@ def cycSubRootOdd (E : WeierstrassCurve H) [E.IsElliptic] {N : ℕ} [NeZero N] (
 
 theorem cycSubRootOdd_coe (E : WeierstrassCurve H) [E.IsElliptic] {N : ℕ} [NeZero N] (hN : Odd N)
     (data : ModularPolynomialData N) (G : CycSubH E N) :
-    (cycSubRootOdd E hN data G).1 =
+    (cycSubRootOdd E hN data G).val =
       @WeierstrassCurve.j H _ (E.veluQuotient (cycSubSummingSet E G))
         (isElliptic_veluQuotient_cycSubSummingSet_of_odd E hN G) := rfl
 
@@ -148,7 +148,7 @@ def dictOdd (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N) (
 
 theorem dictOdd_symm_apply_coe (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N)
     (j₀ : Qbar) (G : CycSubH (nearCurve j₀) N) :
-    ((dictOdd N hN data j₀).symm G).1 =
+    ((dictOdd N hN data j₀).symm G).val =
       @WeierstrassCurve.j H _ ((nearCurve j₀).veluQuotient (cycSubSummingSet (nearCurve j₀) G))
         (isElliptic_veluQuotient_cycSubSummingSet_of_odd (nearCurve j₀) hN G) := rfl
 

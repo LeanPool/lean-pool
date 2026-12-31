@@ -43,9 +43,9 @@ theorem exists_threshold_sameComponent_maximalRotation_of_large_firstCoordinate
       letI : Invertible (3 : ZMod p) :=
         invertibleOfNonzero (endgame_three_ne_zero_zmod_of_prime_ne_three p hpThree)
       ∀ x : NormalizedMarkoffSurface (ZMod p),
-        (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u1 →
+        (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u1 →
         ∃ y : NormalizedMarkoffSurface (ZMod p),
-          SameNormalizedComponent x y ∧ rotationOrder y.1.u2 = p - 1 := by
+          SameNormalizedComponent x y ∧ rotationOrder y.val.u2 = p - 1 := by
   obtain ⟨threshold, hthreshold⟩ :=
     exists_threshold_point_with_maximal_secondRotation
       splitCoefficient hSplitWeil nonsplitCoefficient hNonsplitWeil hδ
@@ -55,11 +55,11 @@ theorem exists_threshold_sameComponent_maximalRotation_of_large_firstCoordinate
     invertibleOfNonzero (endgame_three_ne_zero_zmod_of_prime_ne_three p hpThree)
   intro x hlarge
   have hpThreshold : threshold ≤ p := (le_max_left threshold 5).trans hp
-  let xf : ↥(normalizedFiber1 x.1.u1) := ⟨x.1, x.property, rfl⟩
-  obtain ⟨n, hrotation⟩ := hthreshold p hpThreshold x.1.u1 xf hlarge
+  let xf : ↥(normalizedFiber1 x.val.u1) := ⟨x.val, x.property, rfl⟩
+  obtain ⟨n, hrotation⟩ := hthreshold p hpThreshold x.val.u1 xf hlarge
   let y := (normalizedRotate1Surface^[n]) x
   refine ⟨y, sameNormalizedComponent_iterate_normalizedRotate1Surface x n, ?_⟩
-  rw [show y.1 = (normalizedRotate1^[n]) x.1 by
+  rw [show y.val = (normalizedRotate1^[n]) x.val by
     exact coe_iterate_normalizedRotate1Surface x n]
   exact hrotation
 
@@ -75,11 +75,11 @@ theorem exists_threshold_sameComponent_maximalRotation_of_some_largeCoordinate
       letI : Invertible (3 : ZMod p) :=
         invertibleOfNonzero (endgame_three_ne_zero_zmod_of_prime_ne_three p hpThree)
       ∀ x : NormalizedMarkoffSurface (ZMod p),
-        ((p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u1 ∨
-          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u2 ∨
-          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.1.u3) →
+        ((p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u1 ∨
+          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u2 ∨
+          (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x.val.u3) →
         ∃ y : NormalizedMarkoffSurface (ZMod p),
-          SameNormalizedComponent x y ∧ rotationOrder y.1.u2 = p - 1 := by
+          SameNormalizedComponent x y ∧ rotationOrder y.val.u2 = p - 1 := by
   obtain ⟨threshold, hfirst⟩ :=
     exists_threshold_sameComponent_maximalRotation_of_large_firstCoordinate
       splitCoefficient hSplitWeil nonsplitCoefficient hNonsplitWeil hδ
@@ -93,7 +93,7 @@ theorem exists_threshold_sameComponent_maximalRotation_of_some_largeCoordinate
   · let x' := normalizedSwap12Surface x
     have hx' : SameNormalizedComponent x x' := sameNormalizedComponent_swap12Surface x
     have hlarge' :
-        (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x'.1.u1 := by
+        (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x'.val.u1 := by
       simpa [x', normalizedSwap12, coe_normalizedSwap12Surface] using hsecondLarge
     obtain ⟨y, hy, hyOrder⟩ := hfirst p hp hpThree x' hlarge'
     exact ⟨y, sameNormalizedComponent_trans hx' hy, hyOrder⟩
@@ -103,7 +103,7 @@ theorem exists_threshold_sameComponent_maximalRotation_of_some_largeCoordinate
     have hx12 : SameNormalizedComponent (normalizedSwap23Surface x) x' :=
       sameNormalizedComponent_swap12Surface (normalizedSwap23Surface x)
     have hlarge' :
-        (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x'.1.u1 := by
+        (p : ℝ) ^ ((1 : ℝ) / 2 + δ) ≤ rotationOrder x'.val.u1 := by
       simpa [x', normalizedSwap12, normalizedSwap23, coe_normalizedSwap12Surface,
         coe_normalizedSwap23Surface] using hthirdLarge
     obtain ⟨y, hy, hyOrder⟩ := hfirst p hp hpThree x' hlarge'

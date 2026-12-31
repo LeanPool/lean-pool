@@ -40,7 +40,7 @@ normalize the covariance. An empty set of finite bounds gives `⊤`. A zero-dime
 coordinate space has value zero, as proved below. -/
 def Intrinsic.optimalConstant (μ : ProbabilityMeasure E) : ENNReal :=
   ⨅ C : {C : NNReal // Poincare.LocalSlope.Holds (Probability.intrinsicMeasure μ) C},
-    (C.1 : ENNReal)
+    (C.val : ENNReal)
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] [BorelSpace E]
   [SecondCountableTopology E] [FiniteDimensional ℝ E] in
@@ -140,7 +140,7 @@ theorem Holds.memLp_two {ν : ProbabilityMeasure E} {C : NNReal} (hC : Holds ν 
     refine Energy.LocalSlope.apply_le_of_dist_le one_pos fun y _ ↦ ?_
     simpa using (lipschitzWith_clamp (k : ℝ)).dist_le_mul (f y) (f x)
   have henergy : ∀ k, Energy.LocalSlope.energy ν (T k) ≤ Energy.LocalSlope.energy ν f :=
-    fun k ↦ lintegral_mono fun x ↦ pow_le_pow_left' (hslope k x) 2
+    fun k ↦ lintegral_mono fun x ↦ pow_le_pow_left (hslope k x) 2
   have hadm : ∀ k, Energy.LocalSlope.Admissible ν (T k) := fun k ↦
     { locallyLipschitz := (lipschitzWith_clamp (k : ℝ)).locallyLipschitz.comp hf
       memLp_two := MemLp.of_bound (hTc k).aestronglyMeasurable (k : ℝ)

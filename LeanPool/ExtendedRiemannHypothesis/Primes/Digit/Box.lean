@@ -34,7 +34,7 @@ lemma absNorm_span_eq_prod (x : 𝓞 K) :
 
 lemma WidthLE.absNorm_span_le (hx : WidthLE x h) :
     Ideal.absNorm (Ideal.span {x}) ≤ Real.exp (finrank ℚ K * h) := by
-  rw [absNorm_span_eq_prod, Real.exp_nat_mul, ← InfinitePlace.sum_mult_eq,
+  rw [absNorm_span_eq_prod, Real.exp_natCast_mul, ← InfinitePlace.sum_mult_eq,
     ← Finset.prod_pow_eq_pow_sum]
   exact Finset.prod_le_prod₀ (fun v _ => pow_nonneg (apply_nonneg v _) _)
     (fun v _ => pow_le_pow_left₀ (apply_nonneg v _) (hx.place v) _)
@@ -78,7 +78,7 @@ private lemma box_bound (K : Type*) [Field K] [NumberField K] (h : ℝ) :
   have e : Ideal.absNorm I = m ^ finrank ℚ K := by
     rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank]
   have hi : Real.exp (finrank ℚ K * (h + Real.log 2)) < Ideal.absNorm I := by
-    rw [e, Nat.cast_pow, Real.exp_nat_mul, Real.exp_add, Real.exp_log (by norm_num), mul_comm]
+    rw [e, Nat.cast_pow, Real.exp_natCast_mul, Real.exp_add, Real.exp_log (by norm_num), mul_comm]
     exact pow_lt_pow_left₀ hm (by positivity) Module.finrank_pos.ne'
   have hnorm : 0 < Ideal.absNorm I := Nat.cast_pos.mp ((Real.exp_pos _).trans hi)
   have : Finite (𝓞 K ⧸ I) :=
@@ -103,7 +103,7 @@ instance : Nonempty (WidthBox K h) := ⟨0, WidthLE.zero⟩
 /-- A field-independent bound per degree. -/
 lemma log_card_widthBox_le (K : Type*) [Field K] [NumberField K] {h : ℝ} (hh : 0 ≤ h) :
     Real.log (Nat.card (WidthBox K h)) ≤ finrank ℚ K * (h + Real.log 3) := by
-  rw [Real.log_le_iff_le_exp (Nat.cast_pos.mpr Nat.card_pos), Real.exp_nat_mul, Real.exp_add,
+  rw [Real.log_le_iff_le_exp (Nat.cast_pos.mpr Nat.card_pos), Real.exp_natCast_mul, Real.exp_add,
     Real.exp_log (by norm_num)]
   exact (box_bound K h).2.trans
     (pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp h]) _)

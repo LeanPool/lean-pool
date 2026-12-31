@@ -145,7 +145,7 @@ theorem finiteExtensionPrincipalDivisor_mul
           ((ratFuncFiniteIntegralClosureFractionRingEquiv K L).symm y)
           hx' hy')
       simpa only [finiteExtensionPrincipalDivisor_inl, map_mul,
-        finitePrincipalDivisor_apply, Finsupp.add_apply] using h
+        finitePrincipalDivisor_apply, add_apply] using h
   | inr P =>
       let w := primeOverHeightOne (ratFuncInfinityPlace K) P
       have hx' :
@@ -163,7 +163,7 @@ theorem finiteExtensionPrincipalDivisor_mul
           ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm y)
           hx' hy')
       simpa only [finiteExtensionPrincipalDivisor_inr, map_mul,
-        finitePrincipalDivisor_apply, Finsupp.add_apply] using h
+        finitePrincipalDivisor_apply, add_apply] using h
 
 omit [DecidableEq K] in
 /-- Exhaustive principal divisors turn a nonzero power into a multiple. -/
@@ -390,7 +390,7 @@ private theorem finsuppWeightedNegativeDegree_add_le
   intro i _
   have hlocal : (-(D i + E i)).toNat ≤
       (-D i).toNat + (-E i).toNat := by omega
-  simpa [Finsupp.add_apply, add_mul] using
+  simpa [add_apply, add_mul] using
     Nat.mul_le_mul_right (weight i) hlocal
 
 private theorem finiteExtensionHeight_eq_finsuppWeightedNegativeDegree
@@ -585,13 +585,13 @@ def finiteExtensionFamilyMemberSupportEmbedding
     (f : A → L) (a : A) :
     {w // w ∈ (finiteExtensionPrincipalDivisor K L (f a)).support} ↪
       FiniteExtensionFamilyPlace K L f where
-  toFun w := ⟨w.1,
-    finiteExtensionPrincipalDivisor_support_subset_familySupport K L f a w.2⟩
+  toFun w := ⟨w.val,
+    finiteExtensionPrincipalDivisor_support_subset_familySupport K L f a w.property⟩
   inj' := by
     intro w z hwz
     apply Subtype.ext
     exact congrArg
-      (fun q : FiniteExtensionFamilyPlace K L f => q.1) hwz
+      (fun q : FiniteExtensionFamilyPlace K L f => q.val) hwz
 
 /-- The support of one family member, lifted to the common family place
 type. -/
@@ -606,25 +606,25 @@ omit [DecidableEq K] in
 theorem mem_finiteExtensionFamilyMemberSupport_iff
     (f : A → L) (a : A) (w : FiniteExtensionFamilyPlace K L f) :
     w ∈ finiteExtensionFamilyMemberSupport K L f a ↔
-      w.1 ∈ (finiteExtensionPrincipalDivisor K L (f a)).support := by
+      w.val ∈ (finiteExtensionPrincipalDivisor K L (f a)).support := by
   classical
   constructor
   · intro hw
     rw [finiteExtensionFamilyMemberSupport, Finset.mem_map] at hw
     obtain ⟨z, _, hz⟩ := hw
-    have hval : z.1 = w.1 := congrArg
-      (fun q : FiniteExtensionFamilyPlace K L f => q.1) hz
-    simpa only [hval] using z.2
+    have hval : z.val = w.val := congrArg
+      (fun q : FiniteExtensionFamilyPlace K L f => q.val) hz
+    simpa only [hval] using z.property
   · intro hw
     rw [finiteExtensionFamilyMemberSupport, Finset.mem_map]
-    refine ⟨⟨w.1, hw⟩, by simp, ?_⟩
+    refine ⟨⟨w.val, hw⟩, by simp, ?_⟩
     apply Subtype.ext
     rfl
 
 theorem sum_finiteExtensionFamilyMemberSupport_placeDegree
     (f : A → L) (a : A) :
     ∑ w ∈ finiteExtensionFamilyMemberSupport K L f a,
-        finiteExtensionPlaceDegree K L w.1 =
+        finiteExtensionPlaceDegree K L w.val =
       ∑ w ∈ (finiteExtensionPrincipalDivisor K L (f a)).support,
         finiteExtensionPlaceDegree K L w := by
   classical
@@ -648,8 +648,8 @@ omit [DecidableEq K] in
 theorem mem_finiteExtensionExceptionalSet_iff
     (f : A → L) (iU iV : A) (w : FiniteExtensionFamilyPlace K L f) :
     w ∈ finiteExtensionExceptionalSet K L f iU iV ↔
-      w.1 ∈ (finiteExtensionPrincipalDivisor K L (f iU)).support ∨
-        w.1 ∈ (finiteExtensionPrincipalDivisor K L (f iV)).support := by
+      w.val ∈ (finiteExtensionPrincipalDivisor K L (f iU)).support ∨
+        w.val ∈ (finiteExtensionPrincipalDivisor K L (f iV)).support := by
   classical
   simp [finiteExtensionExceptionalSet]
 
@@ -657,20 +657,20 @@ theorem mem_finiteExtensionExceptionalSet_iff
 theorem finiteExtensionExceptionalSet_weightedDegree_le
     (f : A → L) (iU iV : A) (hu : f iU ≠ 0) (hv : f iV ≠ 0) :
     ∑ w ∈ finiteExtensionExceptionalSet K L f iU iV,
-        finiteExtensionPlaceDegree K L w.1 ≤
+        finiteExtensionPlaceDegree K L w.val ≤
       2 * (finiteExtensionPositiveDegree K L (f iU) +
         finiteExtensionPositiveDegree K L (f iV)) := by
   calc
     _ ≤
         (∑ w ∈ finiteExtensionFamilyMemberSupport K L f iU,
-          finiteExtensionPlaceDegree K L w.1) +
+          finiteExtensionPlaceDegree K L w.val) +
         ∑ w ∈ finiteExtensionFamilyMemberSupport K L f iV,
-          finiteExtensionPlaceDegree K L w.1 := by
+          finiteExtensionPlaceDegree K L w.val := by
       simpa only [finiteExtensionExceptionalSet] using
         sum_union_le_sum_add_sum
           (finiteExtensionFamilyMemberSupport K L f iU)
           (finiteExtensionFamilyMemberSupport K L f iV)
-          (fun w => finiteExtensionPlaceDegree K L w.1)
+          (fun w => finiteExtensionPlaceDegree K L w.val)
     _ =
         (∑ w ∈ (finiteExtensionPrincipalDivisor K L (f iU)).support,
           finiteExtensionPlaceDegree K L w) +
@@ -862,7 +862,7 @@ theorem finiteExtensionPrincipalDivisor_gridMonomial_eq_zero_outside
     (r s : ℕ) (w : FiniteExtensionFamilyPlace K L f)
     (hw : w ∉ finiteExtensionExceptionalSet K L f iU iV) :
     finiteExtensionPrincipalDivisor K L
-        (f iU ^ r * f iV ^ s) w.1 = 0 := by
+        (f iU ^ r * f iV ^ s) w.val = 0 := by
   rw [finiteExtensionPrincipalDivisor_mul K L _ _
       (pow_ne_zero _ hu) (pow_ne_zero _ hv),
     finiteExtensionPrincipalDivisor_pow K L (f iU) hu,
@@ -871,8 +871,8 @@ theorem finiteExtensionPrincipalDivisor_gridMonomial_eq_zero_outside
     K L f iU iV w hw
   have hv0 := finiteExtensionFamilyOrder_v_eq_zero_outsideExceptionalSet
     K L f iU iV w hw
-  change finiteExtensionPrincipalDivisor K L (f iU) w.1 = 0 at hu0
-  change finiteExtensionPrincipalDivisor K L (f iV) w.1 = 0 at hv0
+  change finiteExtensionPrincipalDivisor K L (f iU) w.val = 0 at hu0
+  change finiteExtensionPrincipalDivisor K L (f iV) w.val = 0 at hv0
   simp [hu0, hv0]
 
 omit [DecidableEq K] in
@@ -883,15 +883,15 @@ theorem finiteExtensionPrincipalDivisor_auxiliaryGridProduct_eq_zero_outside
     (h k : ℕ) (w : FiniteExtensionFamilyPlace K L f)
     (hw : w ∉ finiteExtensionExceptionalSet K L f iU iV) :
     finiteExtensionPrincipalDivisor K L
-        (finiteExtensionAuxiliaryGridProduct L (f iU) (f iV) h k) w.1 = 0 := by
+        (finiteExtensionAuxiliaryGridProduct L (f iU) (f iV) h k) w.val = 0 := by
   rw [finiteExtensionPrincipalDivisor_auxiliaryGridProduct K L
     (f iU) (f iV) hu hv h k]
   have hu0 := finiteExtensionFamilyOrder_u_eq_zero_outsideExceptionalSet
     K L f iU iV w hw
   have hv0 := finiteExtensionFamilyOrder_v_eq_zero_outsideExceptionalSet
     K L f iU iV w hw
-  change finiteExtensionPrincipalDivisor K L (f iU) w.1 = 0 at hu0
-  change finiteExtensionPrincipalDivisor K L (f iV) w.1 = 0 at hv0
+  change finiteExtensionPrincipalDivisor K L (f iU) w.val = 0 at hu0
+  change finiteExtensionPrincipalDivisor K L (f iV) w.val = 0 at hv0
   simp [hu0, hv0]
 
 omit [DecidableEq K] in

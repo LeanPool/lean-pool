@@ -6,7 +6,7 @@ Authors: Lasse Rempe
 module
 
 public import LeanPool.EremenkosConjecture.FunctionTheory.Conformal.InverseLimits
-public import TauCeti.Analysis.Complex.Conformal.Montel.Basic
+public import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 public import Mathlib.Topology.Connected.LocallyConnected
 
 /-! # A convergent subsequence for locally bounded kernel systems

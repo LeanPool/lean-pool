@@ -98,7 +98,8 @@ theorem constantsComparison_mollification_memLp
   have hbound := constantsComparison_spaceTimeConvolution_eLpNorm_le hpq
     (measurable_periodise ρ hρ) (integrable_periodise ρ hρ hε) hfm hmass
     (Eventually.of_forall fun x => hconv x) hf
-  exact memLp_iff.mpr (lt_of_le_of_lt hbound (by finiteness))
+  exact (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr (zero_lt_one.trans hpq.lt))).mpr
+    (hbound.trans_lt (by finiteness))
 
 /-- Mollification converges in every translated `L⁴ × L^(4/3)` covariance pairing. -/
 theorem constantsComparison_mollifiedPairing_tendsto

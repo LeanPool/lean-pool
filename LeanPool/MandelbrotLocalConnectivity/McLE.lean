@@ -175,7 +175,7 @@ lemma QE.lift {k : ℂ → ℂ} (hk : DifferentiableOn ℂ k (ball 0 1))
   have hσ2 : ∀ t ∈ ball (0 : ℂ) 1, σ t ^ 2 = q t := fun t ht =>
     by
     rw [hσ]; simp only
-    rw [mul_pow, ← Complex.exp_nat_mul,
+    rw [mul_pow, ← Complex.exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (l t / 2) = l t by push_cast; ring, hle t ht, hsq,
       mul_div_cancel₀ _ (hq0 0 b0)]
   have hσm : MapsTo σ (ball 0 1) (ball 0 1) := fun t ht =>

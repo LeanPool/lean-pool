@@ -60,7 +60,7 @@ lemma Envelope.raw (e : Envelope T i n P U H N L p) {R : ℕ} (hR : R ≤ T)
     exact he.trans (hx.trans (by rw [mul_comm]; exact mul_le_mul_of_nonneg_left hd (by positivity)))
   have h₂ : H ^ (R * i) * (1 + U + (↑(R * i : ℕ) : ℝ) + (R : ℝ) ^ 2 * (2 * l)) ^ (R * i) ≤
     exp ((p / 128) * R) := by
-    rw [← mul_pow, mul_comm (p / 128), exp_nat_mul]
+    rw [← mul_pow, mul_comm (p / 128), exp_natCast_mul]
     have he : H * (1 + U + (↑(R * i : ℕ) : ℝ) + (R : ℝ) ^ 2 * (2 * l)) ≤ perSlot T i U H L := by
       unfold perSlot
       have hr : (R : ℝ) ≤ T := Nat.cast_le.mpr hR
@@ -118,7 +118,7 @@ private lemma exp_step {R : ℕ} (hr : 1 ≤ R) (hp : 64 ≤ p) {q : ℝ} (hpq :
   have h1 : (2 : ℝ) ^ R ≤ exp R := by
     have he := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2)
       (show 2 ≤ exp 1 by linarith only [add_one_le_exp 1]) R
-    rw [← exp_nat_mul, mul_one] at he
+    rw [← exp_natCast_mul, mul_one] at he
     exact he
   have h2 : 2 ≤ exp R := by linarith only [hr', add_one_le_exp R]
   have h3 : 1 + (R : ℝ) ^ 2 ≤ exp R * exp R := by

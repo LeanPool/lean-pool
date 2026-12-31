@@ -159,8 +159,8 @@ theorem integral_passageTime_sub_timeConstant_bounds (F : Measure ℝ≥0)
     [IsProbabilityMeasure F] (hW : AssumptionW 1 F) :
     ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ x y : Vertex 1, x ≠ y →
-        μ.1 (point y - point x) ≤ ∫ ω, (passageTime ω x y : ℝ) ∂P ∧
-          ∫ ω, (passageTime ω x y : ℝ) ∂P ≤ μ.1 (point y - point x) +
+        μ.val (point y - point x) ≤ ∫ ω, (passageTime ω x y : ℝ) ∂P ∧
+          ∫ ω, (passageTime ω x y : ℝ) ∂P ≤ μ.val (point y - point x) +
             C * Real.sqrt ‖point y - point x‖ * Real.log (2 + ‖point y - point x‖) := by
   obtain ⟨C₀, hC₀, hmean⟩ := CurvatureVariance.integral_passageTime_le_timeConstant_add le_rfl F hW
   obtain ⟨b, hb, hmoment⟩ := hW.1
@@ -178,7 +178,7 @@ theorem integral_passageTime_sub_timeConstant_bounds (F : Measure ℝ≥0)
     simpa only [show 1 + (r + 1) = 2 + r by ring] using
       hratio.trans (Real.le_log_one_add_of_nonneg h)
   refine ⟨le_meanTime hT hI hμ z, ?_⟩
-  change meanTime P z ≤ μ.1 (point z) + C * Real.sqrt r * Real.log (2 + r)
+  change meanTime P z ≤ μ.val (point z) + C * Real.sqrt r * Real.log (2 + r)
   by_cases hr' : 1 < r
   · have hlogr : Real.log r ≤ Real.log (2 + r) := Real.log_le_log (by linarith) (by linarith)
     have hs : Real.sqrt (Real.log r) ≤ Real.log (2 + r) := by
@@ -187,7 +187,7 @@ theorem integral_passageTime_sub_timeConstant_bounds (F : Measure ℝ≥0)
         sq_nonneg (Real.sqrt (Real.log r) - 1), mul_nonneg (sub_nonneg.mpr hlog) (by linarith :
           0 ≤ Real.log (2 + r))]
     refine (hmean P hP μ hμ z hr').2.trans ?_
-    change μ.1 (point z) + C₀ * Real.sqrt (r * Real.log r) ≤ _
+    change μ.val (point z) + C₀ * Real.sqrt (r * Real.log r) ≤ _
     rw [Real.sqrt_mul (by linarith : 0 ≤ r), ← mul_assoc]
     gcongr
     exact le_max_left _ _
@@ -200,7 +200,7 @@ theorem integral_passageTime_sub_timeConstant_bounds (F : Measure ℝ≥0)
     have hm := IsIIDWeights.integral_passageTime_le hP (integrable_coe_of_exp hb hmoment) 0 z
     change meanTime P z ≤ (l1Dist 0 z : ℝ) * weightMean F at hm
     have hC : 0 ≤ C := hC₀.le.trans (le_max_left _ _)
-    have hμ₀ : 0 ≤ μ.1 (point z) := apply_nonneg _ _
+    have hμ₀ : 0 ≤ μ.val (point z) := apply_nonneg _ _
     calc meanTime P z ≤ (l1Dist 0 z : ℝ) * weightMean F := hm
       _ ≤ 2 * weightMean F := mul_le_mul_of_nonneg_right hn (weightMean_nonneg F)
       _ ≤ C := le_max_right _ _

@@ -103,6 +103,11 @@ theorem lookupBound_le (N lp : ℕ) : lookupBound N lp ≤ 50 * (N + lp + 3) ^ 2
   unfold lookupBound
   nlinarith
 
+private theorem length_scanCellBody (c : Cell) :
+    (Sym.mk 0 :: (bits c.addr ++ .nd :: .tag c.tag :: encFields c.fields).reverse).length + 1 =
+      (encCell c).length := by
+  simp [encCell, cellBody]; omega
+
 theorem lookup_sat {h : List Cell} (hwf : HeapWF h) {c : Cfg Stk Sym Rg} {p : List Bool}
     {rp : List Sym} (hv : c.regs = Regs.empty) (hh : c.stk .heap = encHeap h)
     (hs : c.stk .scan = []) (hp : c.stk .ptr = bits p ++ .nd :: rp)
@@ -206,9 +211,7 @@ theorem lookup_sat {h : List Cell} (hwf : HeapWF h) {c : Cfg Stk Sym Rg} {p : Li
       encFields h[i].fields).reverse) ++ .mk 1 :: encScan (h.drop (i + 1)) := by
     rw [hs₄]
     simp [Act.run, hs₂, cellBody]
-  have hw₄ : (.mk 0 :: (bits h[i].addr ++ .nd :: .tag h[i].tag ::
-      encFields h[i].fields).reverse).length + 1 = (encCell h[i]).length := by
-    simp [encCell, cellBody]; omega
+  have hw₄ := length_scanCellBody h[i]
   refine Sat.seq_le (moveSeg2_sat (by decide) (by decide) (by decide) (mk1_not_mem_reverse _)
     hr₄ hs₄') (by unfold lookupBound; omega) fun c₅ ⟨hr₅, hs₅, hh₅, hw₅, hj₅⟩ => ?_
   have hcopy : ∀ rest : List Sym, Sym.mk 1 :: (Sym.mk 0 :: (bits h[i].addr ++ .nd ::
@@ -238,10 +241,7 @@ theorem lookup_sat {h : List Cell} (hwf : HeapWF h) {c : Cfg Stk Sym Rg} {p : Li
         simp [Act.run, hs₇]
       have hw := length_cellBody h[n - (m + 1)]
       have hc := hcell (n - (m + 1)) hj
-      have hw' : (.mk 0 :: (bits h[n - (m + 1)].addr ++ .nd :: .tag h[n - (m + 1)].tag ::
-          encFields h[n - (m + 1)].fields).reverse).length + 1 =
-          (encCell h[n - (m + 1)]).length := by
-        simp [encCell, cellBody]; omega
+      have hw' := length_scanCellBody h[n - (m + 1)]
       refine Sat.seq_le (moveSeg_sat (by decide) (mk1_not_mem_reverse _) hv₈ hs₈) (by omega)
         fun c₉ ⟨hr₉, hs₉, hh₉, hj₉⟩ => Sat.act_le (by omega) ⟨?_, by omega, ?_, ?_, ?_⟩
       · simp [Act.run, hr₉, empty_eq_rv]

@@ -63,7 +63,7 @@ lemma measurable_poissonFiniteCloudMeasure :
   apply poisson_measurable_sigma
   intro n
   exact Finset.measurable_sum Finset.univ fun i _ =>
-    Measure.measurable_dirac.comp ((measurable_pi_apply i).comp measurable_subtype_coe)
+    Measure.measurable_dirac.comp ((measurable_pi_apply i).comp measurable_subtypeVal)
 
 /-- Singleton evaluations of a finite Dirac sum are the multiplicities in its point list. -/
 lemma finiteDiracSum_singleton [DecidableEq E] {n : ℕ} (x : Fin n → E) (a : E) :

@@ -31,8 +31,8 @@ abbrev FixesColsOff z :=
 
 /-- The subgroup of A in GL_N(R) whose columns outside the image of e are those of 1 and with
 w·φ(A) = w. -/
-noncomputable def rowStabilizer : Subgroup (GL N R) := .copy (s := {A | FixesColsOff e A.1 ∧
-  w * A.1.map φ = w}) (MulAction.stabilizer .. ⊓ ((MulAction.stabilizer _ w.row).comap
+noncomputable def rowStabilizer : Subgroup (GL N R) := .copy (s := {A | FixesColsOff e A.val ∧
+  w * A.val.map φ = w}) (MulAction.stabilizer .. ⊓ ((MulAction.stabilizer _ w.row).comap
   Units.opEquiv.symm.toMonoidHom).unop.comap (GeneralLinearGroup.map φ)) rfl
 
 /-- The function of an N×r matrix σ equal to χ(det of the rows e of σ) if w·φ(σ) = w·inc(e), and
@@ -43,7 +43,7 @@ noncomputable def columnDatum σ :=
 /-- Let F be invariant under left multiplication by H = `rowStabilizer`, z square. Then
 `columnDatum` at the columns e of z, times F(y) if `FixesColsOff` e z and 0 if not, equals
 χ(det z)F(z⁻¹y) for z ∈ H and 0 otherwise. -/
-lemma columnDatum_mul_ite_eq {F : _ → ℂ} (hF : ∀ A ∈ rowStabilizer φ w e, ∀ y, F (A.1 * y) = F y)
+lemma columnDatum_mul_ite_eq {F : _ → ℂ} (hF : ∀ A ∈ rowStabilizer φ w e, ∀ y, F (A.val * y) = F y)
   (y : Matrix N a R) z : columnDatum χ φ w e (z.submatrix id e) * ite (FixesColsOff e z) (F y) 0 =
   ite (∃ Z ∈ rowStabilizer φ w e, Z = z) (χ z.det * F (z⁻¹ * y)) 0 := by
   have K (c : FixesColsOff e z) : columnDatum χ φ w e (z.submatrix id e) = ite (w * z.map φ =

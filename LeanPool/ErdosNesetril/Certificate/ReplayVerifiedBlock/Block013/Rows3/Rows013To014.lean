@@ -19,8 +19,8 @@ namespace EN.Certificate.ReplayGluingRows.Block013
 
 
 
-/-- The pattern keys and flag relabelings for row 013 starting at column 000. -/
-def Row013From000 : Array (List PatternKey × List (ℕ × ReplayPermutation)) := #[
+/-- Consecutive entries of Row013From000, part 0. -/
+def Row013From000Chunk0 : Array (List PatternKey × List (ℕ × ReplayPermutation)) := #[
   ([], []),
   ([], []),
   ([], []),
@@ -211,7 +211,11 @@ def Row013From000 : Array (List PatternKey × List (ℕ × ReplayPermutation)) :
     #[0, 5, 4, 2, 1, 3]⟩), (910, ⟨#[0, 3, 5, 1, 2, 4], #[0, 3, 4, 1, 5, 2]⟩), (1047, ⟨#[0, 4, 5,
     2, 1, 3], #[0, 4, 3, 5, 1, 2]⟩), (1126, ⟨#[0, 4, 5, 3, 2, 1], #[0, 5, 4, 3, 1, 2]⟩), (1190,
     ⟨#[0, 5, 3, 4, 1, 2], #[0, 4, 5, 2, 3, 1]⟩)]),
-  ([⟨4, 7, 0, 0, #[1, 2, 0, 0]⟩], [(66, ⟨#[0, 1, 2, 3], #[0, 1, 2, 3]⟩)]),
+  ([⟨4, 7, 0, 0, #[1, 2, 0, 0]⟩], [(66, ⟨#[0, 1, 2, 3], #[0, 1, 2, 3]⟩)])
+]
+
+/-- Consecutive entries of Row013From000, part 1. -/
+def Row013From000Chunk1 : Array (List PatternKey × List (ℕ × ReplayPermutation)) := #[
   ([⟨5, 29, 0, 0, #[1, 1, 0, 0, 0]⟩, ⟨5, 62, 1, 1, #[1, 0, 1, 0, 0]⟩, ⟨5, 62, 1, 1, #[1, 0, 1,
     0, 0]⟩, ⟨5, 126, 1, 1, #[1, 0, 1, 0, 0]⟩], [(284, ⟨#[0, 1, 3, 4, 2], #[0, 1, 4, 2, 3]⟩),
     (371, ⟨#[0, 2, 3, 4, 1], #[0, 4, 1, 2, 3]⟩), (371, ⟨#[0, 2, 4, 3, 1], #[0, 4, 1, 3, 2]⟩),
@@ -237,6 +241,10 @@ def Row013From000 : Array (List PatternKey × List (ℕ × ReplayPermutation)) :
     (389, ⟨#[0, 2, 3, 4, 1], #[0, 4, 1, 2, 3]⟩), (389, ⟨#[0, 2, 4, 3, 1], #[0, 4, 1, 3, 2]⟩),
     (456, ⟨#[1, 2, 3, 4, 0], #[4, 0, 1, 2, 3]⟩)])
 ]
+
+/-- The pattern keys and flag relabelings for row 013 starting at column 000. -/
+def Row013From000 : Array (List PatternKey × List (ℕ × ReplayPermutation)) :=
+  Row013From000Chunk0 ++ Row013From000Chunk1
 
 /-- The block column at an offset from column 000 in row 013. -/
 def Row013From000Column (j : Fin 35) : Fin block.flags.size :=

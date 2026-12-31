@@ -68,14 +68,16 @@ noncomputable def sk (n : ℕ) : TopCat.{u} :=
   | 0 => TopCat.of (zeroOne × X.toTopCat)
   | n + 1 => Limits.pushout (IProd.l X n) (IProd.r X n)
 
+/-- `isIso` helper for `skZeroIsoSkOne`. -/
+lemma skZeroIsoSkOne_isIso :
+    IsIso (ofHom <| zeroOneIncl.prodMap <| ContinuousMap.id <| X.sk 0) := by
+  have := X.isEmpty_sk_zero
+  infer_instance  -- TopCat.isIso_of_isEmpty
+
 /-- `skZeroIsoSkOne` -/
 noncomputable def skZeroIsoSkOne : CWComplex.IProd.sk X 0 ≅ CWComplex.IProd.sk X 1 :=
-  have : IsIso <| ofHom <| zeroOneIncl.prodMap <| ContinuousMap.id <| X.sk 0 := by
-    have := X.isEmpty_sk_zero
-    infer_instance  -- TopCat.isIso_of_isEmpty
-  haveI : IsIso (r X 0) := this
   @asIso _ _ _ _ (Limits.pushout.inl (l X 0) (r X 0))
-    (Limits.pushout_inl_iso_of_right_iso _ _)
+    (@Limits.pushout_inl_iso_of_right_iso _ _ _ _ _ (l X 0) (r X 0) (skZeroIsoSkOne_isIso X))
 
 end IProd
 
@@ -100,7 +102,7 @@ namespace IProd
 noncomputable def cubeAttBotOrTop {n : ℕ} (α : (X.attachCells n).cells) (t : zeroOne) :
     𝕀 n ⟶ IProd.sk X (n + 1) :=  -- bottom face of `∂𝕀 (n + 1)`
   X.cubeIncl α ≫
-  ofHom ⟨fun x ↦ ⟨t, x⟩, by fun_prop⟩ ≫  -- X ⟶ {0, 1} × X
+  ofHom ⟨fun x ↦ ⟨t, x⟩, continuous_const.prodMk continuous_id⟩ ≫  -- X ⟶ {0, 1} × X
   Limits.pushout.inl ..
 
 /-- `cubeAttSides` -/
@@ -174,23 +176,31 @@ noncomputable def sigmaDisksInclToSk (n : ℕ) :
       ofHom ((ContinuousMap.id I).prodMap (X.cubeInclToSk α).hom) )
   ≫ Limits.pushout.inr ..
 
+/-- Pushout compatibility helper for `skInclSucc`. -/
+lemma skInclSucc_w (n : ℕ) :
+    l X n ≫ (Limits.pushout.inl (l X (n + 1)) (r X (n + 1)) :
+      TopCat.of (zeroOne × X.toTopCat) ⟶ IProd.sk X (n + 1 + 1)) =
+    r X n ≫ (ofHom ((ContinuousMap.id I).prodMap (X.skInclSucc n).hom) ≫
+      Limits.pushout.inr (l X (n + 1)) (r X (n + 1))) := by
+  ext ⟨t, x⟩
+  simp only [TopCat.hom_comp, hom_ofHom, ContinuousMap.comp_apply, ContinuousMap.prodMap_apply,
+    ContinuousMap.coe_id, Prod.map_apply, id_eq, ContinuousMap.coe_mk]
+  change _ = (r X (n + 1) ≫ Limits.pushout.inr ..) ⟨t, X.skInclSucc _ x⟩
+  have : (Limits.pushout.inl (l X (n + 1)) (r X (n + 1))) ⟨t, (X.skIncl n) x⟩ =
+      (l X (n + 1) ≫ Limits.pushout.inl ..) ⟨t, X.skInclSucc _ x⟩ := by
+    simp only [TopCat.hom_comp, hom_ofHom, ContinuousMap.comp_apply, ContinuousMap.prodMap_apply,
+      ContinuousMap.coe_id, Prod.map_apply, id_eq]
+    congr 2
+    rw [← X.skInclSucc_skIncl_eq]; rfl
+  rw [this, Limits.pushout.condition]
+
 /-- `skInclSucc` -/
 noncomputable def skInclSucc (n : ℕ) : IProd.sk X (n + 1) ⟶ IProd.sk X (n + 1 + 1) :=
-  let il : TopCat.of (zeroOne × X.toTopCat) ⟶ IProd.sk X (n + 1 + 1) := Limits.pushout.inl ..
-  let ir : TopCat.of (I × X.sk n) ⟶ IProd.sk X (n + 1 + 1) :=
-    ofHom ((ContinuousMap.id I).prodMap (X.skInclSucc _).hom) ≫ Limits.pushout.inr ..
-  Limits.pushout.desc il ir <| by
-    ext ⟨t, x⟩
-    simp only [TopCat.hom_comp, hom_ofHom, ContinuousMap.comp_apply, ContinuousMap.prodMap_apply,
-      ContinuousMap.coe_id, Prod.map_apply, id_eq, ContinuousMap.coe_mk]
-    change _ = (r X (n + 1) ≫ Limits.pushout.inr ..) ⟨t, X.skInclSucc _ x⟩
-    have : il ⟨t, (X.skIncl n) x⟩ =
-        (l X (n + 1) ≫ Limits.pushout.inl ..) ⟨t, X.skInclSucc _ x⟩ := by
-      simp only [TopCat.hom_comp, hom_ofHom, ContinuousMap.comp_apply, ContinuousMap.prodMap_apply,
-        ContinuousMap.coe_id, Prod.map_apply, id_eq, il]
-      congr 2
-      rw [← X.skInclSucc_skIncl_eq]; rfl
-    rw [this, Limits.pushout.condition]
+  Limits.pushout.desc
+    (Limits.pushout.inl (l X (n + 1)) (r X (n + 1)))
+    (ofHom ((ContinuousMap.id I).prodMap (X.skInclSucc _).hom) ≫
+      Limits.pushout.inr (l X (n + 1)) (r X (n + 1)))
+    (skInclSucc_w X n)
 
 @[reassoc]
 lemma inl_skInclSucc {n : ℕ} :

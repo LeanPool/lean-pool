@@ -35,11 +35,11 @@ variable {X : Type u} [TopologicalSpace X]
 
 theorem IsLineWithEnds.left_mem {L : Set X} {u v : X} (h : IsLineWithEnds L u v) : u ∈ L := by
   obtain ⟨f, h0, -⟩ := h
-  exact h0 ▸ (f 0).2
+  exact h0 ▸ (f 0).property
 
 theorem IsLineWithEnds.right_mem {L : Set X} {u v : X} (h : IsLineWithEnds L u v) : v ∈ L := by
   obtain ⟨f, -, h1⟩ := h
-  exact h1 ▸ (f 1).2
+  exact h1 ▸ (f 1).property
 
 /-- Both endpoints of a line belong to the line. -/
 theorem IsLineWithEnds.ends_mem {L : Set X} {u v : X} (h : IsLineWithEnds L u v) :
@@ -63,15 +63,15 @@ theorem IsLineWithEnds.nonempty_sdiff {S : Type*} [TopologicalSpace S]
 theorem IsLineWithEnds.isCompact {L : Set X} {u v : X} (h : IsLineWithEnds L u v) : IsCompact L
   := by
   obtain ⟨f, -, -⟩ := h
-  have : L = range fun t => (f t).1 := by
+  have : L = range fun t => (f t).val := by
     ext x
     constructor
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp⟩
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
   rw [this]
-  exact isCompact_range (continuous_subtype_val.comp f.continuous)
+  exact isCompact_range (continuous_subtypeVal.comp f.continuous)
 
 /-- The carrier of a graph. -/
 def gr (V : Set X) (E : Set (Set X)) : Set X := V ∪ ⋃₀ E
@@ -360,13 +360,13 @@ theorem IsGraph.add_path [T2Space X] {a : 𝕀 → X} (ha : IsArcMap a) (n : ℕ
 
 theorem IsOArc.exists_ne {P : Set X} (hP : IsOArc P) (x : X) : ∃ y ∈ P, y ≠ x := by
   obtain ⟨φ⟩ := id hP
-  by_cases h3 : (φ 1).1 = x
-  · refine ⟨(φ (Circle.exp Real.pi)).1, (φ _).2, fun h4 => ?_⟩
+  by_cases h3 : (φ 1).val = x
+  · refine ⟨(φ (Circle.exp Real.pi)).val, (φ _).property, fun h4 => ?_⟩
     have h5 := φ.injective (Subtype.ext (h4.trans h3.symm))
     have h6 := congrArg (fun w : Circle => (w : ℂ)) h5
     simp at h6
     norm_num at h6
-  · exact ⟨_, (φ 1).2, h3⟩
+  · exact ⟨_, (φ 1).property, h3⟩
 
 theorem IsTwoArcs.inter {a b : 𝕀 → X} (h : IsTwoArcs a b) : range a ∩ range b = {a 0, a 1} := by
   ext y
@@ -390,8 +390,8 @@ theorem IsGraph.add_curve [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
     obtain ⟨a, b, hab, rfl, rfl, rfl⟩ := hP.exists_arcs hxP hyP hxy
     obtain ⟨F, hFf, hFc, hFu⟩ := hF
     have hi := hab.inter
-    have hca : IsClosed (range a) := (isCompact_range hab.1.1).isClosed
-    have hcb : IsClosed (range b) := (isCompact_range hab.2.1).isClosed
+    have hca : IsClosed (range a) := (isCompact_range hab.arc_left.1).isClosed
+    have hcb : IsClosed (range b) := (isCompact_range hab.arc_right.1).isClosed
     have hside : ∀ J ∈ F, J ⊆ range a ∨ J ⊆ range b := fun J hJ => by
       have h3 : J ⊆ (range a ∪ range b) \ gr V E := hFu ▸ subset_sUnion_of_mem hJ
       by_contra hcon
@@ -409,7 +409,7 @@ theorem IsGraph.add_curve [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
       · exact (h3 hv).2 hyG
     let Fa : Set (Set X) := {J ∈ F | J ⊆ range a}
     let Fb : Set (Set X) := {J ∈ F | J ⊆ range b}
-    obtain ⟨V1, E1, hV1, hG1, hg1, hno1⟩ := IsGraph.add_path hab.1 _ V E Fa h hxG hyG
+    obtain ⟨V1, E1, hV1, hG1, hg1, hno1⟩ := IsGraph.add_path hab.arc_left _ V E Fa h hxG hyG
       (hFf.subset fun J hJ => hJ.1) rfl
       (fun J hJ => hFc J hJ.1) (by
         ext z
@@ -429,7 +429,7 @@ theorem IsGraph.add_curve [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
             · exact absurd hyG hz')
     have h0b : b 0 ∈ gr V1 E1 := by rw [hg1, hab.zero]; exact .inl hxG
     have h1b : b 1 ∈ gr V1 E1 := by rw [hg1, hab.one]; exact .inl hyG
-    obtain ⟨V2, E2, hV2, hG2, hg2, hno2⟩ := IsGraph.add_path hab.2 _ V1 E1 Fb hG1 h0b h1b
+    obtain ⟨V2, E2, hV2, hG2, hg2, hno2⟩ := IsGraph.add_path hab.arc_right _ V1 E1 Fb hG1 h0b h1b
       (hFf.subset fun J hJ => hJ.1) rfl
       (fun J hJ => hFc J hJ.1) (by
         rw [hg1]
@@ -460,7 +460,7 @@ theorem IsGraph.add_curve [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
       · push Not at h3
         obtain ⟨x, hxP, -⟩ := hP.exists_ne (Classical.choice (by
           obtain ⟨φ⟩ := hP
-          exact ⟨(φ 1).1⟩))
+          exact ⟨(φ 1).val⟩))
         exact ⟨x, hxP, fun z hz hzG => absurd hzG (h3 z hz)⟩
     obtain ⟨y, hyP, hyx⟩ := hP.exists_ne x
     obtain ⟨a, b, hab, ha0, ha1, hu⟩ := hP.exists_arcs hxP hyP (Ne.symm hyx)
@@ -472,7 +472,7 @@ theorem IsGraph.add_curve [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
     have hra : range a ⊆ P := hu ▸ subset_union_left
     have hrb : range b ⊆ P := hu ▸ subset_union_right
     obtain ⟨hG3, hg4⟩ := hG2.add_arc (Ne.symm hyx) (by
-      have := hab.1.isLineWithEnds
+      have := hab.arc_left.isLineWithEnds
       rwa [ha0, ha1] at this) (.inr (.inl rfl)) (.inl rfl) (by
       rw [hg3]
       ext z
@@ -485,7 +485,7 @@ theorem IsGraph.add_curve [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph
         · exact ⟨⟨0, ha0⟩, .inr (.inl rfl)⟩
         · exact ⟨⟨1, ha1⟩, .inl rfl⟩)
     obtain ⟨hG4, hg5⟩ := hG3.add_arc (Ne.symm hyx) (by
-      have := hab.2.isLineWithEnds
+      have := hab.arc_right.isLineWithEnds
       rwa [hab.zero, hab.one, ha0, ha1] at this) (.inr (.inl rfl)) (.inl rfl) (by
       rw [hg4, hg3]
       ext z
@@ -540,9 +540,9 @@ theorem IsOArc.twoConn {P : Set X} (hP : IsOArc P) : TwoConn P := by
   obtain ⟨φ⟩ := id hP
   by_cases hp : p ∈ P
   · obtain ⟨θ, hθ⟩ : ∃ θ : ℝ, Circle.exp θ = φ.symm ⟨p, hp⟩ := ⟨Complex.arg _, Circle.exp_arg _⟩
-    have hc : Continuous fun t : ℝ => (φ (Circle.exp t)).1 :=
-      continuous_subtype_val.comp (φ.continuous.comp Circle.exp.continuous)
-    have heq : P \ {p} = (fun t : ℝ => (φ (Circle.exp t)).1) '' Ioo θ (θ + 2 * Real.pi) := by
+    have hc : Continuous fun t : ℝ => (φ (Circle.exp t)).val :=
+      continuous_subtypeVal.comp (φ.continuous.comp Circle.exp.continuous)
+    have heq : P \ {p} = (fun t : ℝ => (φ (Circle.exp t)).val) '' Ioo θ (θ + 2 * Real.pi) := by
       ext z
       constructor
       · rintro ⟨hz, hzp⟩
@@ -558,7 +558,7 @@ theorem IsOArc.twoConn {P : Set X} (hP : IsOArc P) : TwoConn P := by
         rw [← e]
         simp
       · rintro ⟨t, ⟨h1, h2⟩, rfl⟩
-        refine ⟨(φ _).2, fun he => ?_⟩
+        refine ⟨(φ _).property, fun he => ?_⟩
         have e : φ (Circle.exp t) = φ (Circle.exp θ) := Subtype.ext (by rw [hθ]; simpa using he)
         obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (φ.injective e)
         have hpi := Real.pi_pos
@@ -608,8 +608,8 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
     rw [isOpen_iff_mem_nhds]
     rintro t ⟨ht, htP⟩
     obtain ⟨φ⟩ := id hP
-    let ψ : ℝ → X := fun θ => (φ (Circle.exp θ)).1
-    have hψ : Continuous ψ := continuous_subtype_val.comp (φ.continuous.comp Circle.exp.continuous)
+    let ψ : ℝ → X := fun θ => (φ (Circle.exp θ)).val
+    have hψ : Continuous ψ := continuous_subtypeVal.comp (φ.continuous.comp Circle.exp.continuous)
     obtain ⟨θ0, hθ0⟩ : ∃ θ : ℝ, ψ θ = extI a t := by
       refine ⟨Complex.arg (φ.symm ⟨_, htP⟩), ?_⟩
       simp [ψ, Circle.exp_arg]
@@ -634,7 +634,7 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
         rw [Metric.mem_ball, Real.dist_eq, abs_lt]
         exact ⟨by linarith [hθ.1], by linarith [hθ.2]⟩
       have h2 := hball h1
-      have h3 : ψ θ ∈ gr V E := hPG (φ _).2
+      have h3 : ψ θ ∈ gr V E := hPG (φ _).property
       refine ⟨?_, fun hV => h2 (.inl hV)⟩
       rcases h3 with h3 | ⟨f, hf, h3⟩
       · exact absurd (.inl h3) h2
@@ -656,7 +656,7 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
         nlinarith
     let q : ℝ → ℝ := fun θ => k (ψ θ)
     have hqc : ContinuousOn q I := by
-      refine continuous_subtype_val.comp_continuousOn (hkc.comp hψ.continuousOn fun θ hθ =>
+      refine continuous_subtypeVal.comp_continuousOn (hkc.comp hψ.continuousOn fun θ hθ =>
         (hIO θ hθ).1)
     have hqi : InjOn q I := fun x hx y hy he => by
       have h1 : k (ψ x) = k (ψ y) := Subtype.ext he
@@ -671,7 +671,8 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
       have hu1 : a 1 ∈ V := by
         have : a 1 ∈ range a ∩ V := hi ▸ mem_insert_of_mem _ rfl
         exact this.2
-      refine ⟨lt_of_le_of_ne (k (ψ θ)).2.1 fun h0 => ?_, lt_of_le_of_ne (k (ψ θ)).2.2 fun h0 => ?_⟩
+      refine ⟨lt_of_le_of_ne (k (ψ θ)).property.1 fun h0 => ?_,
+          lt_of_le_of_ne (k (ψ θ)).property.2 fun h0 => ?_⟩
       · have : k (ψ θ) = 0 := Subtype.ext h0.symm
         apply h1.2
         rw [← hqa θ hθ, this]
@@ -709,7 +710,7 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
     rw [extI_coe]
     show a (k (ψ θ)) ∈ P
     rw [hqa θ hθ]
-    exact (φ _).2
+    exact (φ _).property
   by_cases hemp : T.Nonempty
   · left
     have hall : Ioo (0 : ℝ) 1 ⊆ extI a ⁻¹' P := by
@@ -727,7 +728,7 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
       rw [← closure_Ioo (zero_ne_one' ℝ)]
       exact closure_minimal hall (hP0.preimage hc)
     rintro _ ⟨t, rfl⟩
-    have := hcl t.2
+    have := hcl t.property
     rwa [mem_preimage, extI_coe] at this
   · right
     rw [Set.disjoint_left]
@@ -743,7 +744,7 @@ theorem IsGraph.edge_or [T2Space X] {V : Set X} {E : Set (Set X)} (h : IsGraph V
       rw [this]
       have : a 1 ∈ range a ∩ V := hi ▸ mem_insert_of_mem _ rfl
       exact this.2)
-    refine ⟨t, ⟨lt_of_le_of_ne t.2.1 (Ne.symm h0), lt_of_le_of_ne t.2.2 h1⟩, ?_⟩
+    refine ⟨t, ⟨lt_of_le_of_ne t.property.1 (Ne.symm h0), lt_of_le_of_ne t.property.2 h1⟩, ?_⟩
     rwa [extI_coe]
 
 end GraphMinor.Surface

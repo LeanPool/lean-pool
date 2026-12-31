@@ -111,7 +111,7 @@ theorem eq_algebraMap_of_mem_bernsteinPiece_zero {n : ℕ}
             Finsupp.weight_apply, smul_eq_mul] using hle
         exact hm ((Finsupp.degree_eq_zero_iff m).mp hdeg)
       rw [hcoeff]
-      simp [Ne.symm hm]
+      simp [hm]
   refine ⟨c, ?_⟩
   apply (presentedNormalFormLinearEquiv k n).injective
   rw [show presentedNormalFormLinearEquiv k n d = f by rfl, hf]
@@ -178,7 +178,7 @@ theorem exists_normalized_symplectic_image [CharZero k]
       (standardSymplecticAlgHom_preserves_bernsteinPiece k M hM hd)
   · rw [normalizedSymplecticImage, map_smul]
     rw [standardSymplecticAlgHom_principal_compatibility k M hM hd]
-    simp only [map_smul, MvPolynomial.coeff_smul]
+    simp only [map_smul, AddMonoidAlgebra.coeff_smul]
     change c⁻¹ * c = 1
     exact inv_mul_cancel₀ hc'
 

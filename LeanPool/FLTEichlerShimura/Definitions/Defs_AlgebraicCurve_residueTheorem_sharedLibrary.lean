@@ -446,7 +446,7 @@ theorem single_add_single_apply_eq_ord {p : K[X]} (hp : Irreducible p)
         + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) v
       = v.ord (algebraMap K[X] (RatFunc K) p) := by
   have hp0 : p ≠ 0 := hp.ne_zero
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
   · rw [Finsupp.single_eq_of_ne (Ne.symm (placeInfty_ne_ofHeightOneSpectrum K w)), add_zero]
     by_cases hcase :
@@ -508,7 +508,7 @@ theorem degree_eq_zero_of_forall_eq_ord_algebraMap (q : K[X]) :
     have hDa : ∀ v : Place K (RatFunc K),
         (D - Dp) v = v.ord (algebraMap K[X] (RatFunc K) a) := by
       intro v
-      rw [Finsupp.sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
+      rw [sub_apply, hD v, hDp v, map_mul, v.ord_mul hp' ha']
       ring
     have hdeg_p : Divisor.degree Dp = 0 := degree_single_add_single hp.irreducible
     have hdeg_a : Divisor.degree (D - Dp) = 0 := ih (D - Dp) hDa
@@ -536,7 +536,7 @@ theorem degree_eq_zero_of_forall_eq_ord {f : RatFunc K} (D : Divisor K (RatFunc 
     have hsplit : ∀ v : Place K (RatFunc K),
         (D + principalDivisor hdenF) v = v.ord (algebraMap K[X] (RatFunc K) f.num) := by
       intro v
-      rw [Finsupp.add_apply, hD v, principalDivisor_apply]
+      rw [add_apply, hD v, principalDivisor_apply]
       have hmul : f * algebraMap K[X] (RatFunc K) f.denom
           = algebraMap K[X] (RatFunc K) f.num :=
         ((div_eq_iff hdenF).mp f.num_div_denom).symm
@@ -693,7 +693,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
   have hx : (x : F') ∈ HeightOneSpectrum.valuationSubringAtPrime F' (fiberCenter F' v hw) := by
     rw [← toValuationSubring_eq_of_restrict_eq hw]
-    exact x.2
+    exact x.property
   obtain ⟨a, s, hs, hxas⟩ := hx
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
@@ -755,8 +755,8 @@ def residueFieldEquivQuotientCenter (hw : w.restrict F = v) :
 
 def placeCongrEquiv {u u' : Place K F} (h : u = u') :
     u.toValuationSubring ≃+* u'.toValuationSubring where
-  toFun x := ⟨x.1, h ▸ x.2⟩
-  invFun x := ⟨x.1, h.symm ▸ x.2⟩
+  toFun x := ⟨x.val, h ▸ x.property⟩
+  invFun x := ⟨x.val, h.symm ▸ x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -1509,7 +1509,7 @@ theorem exists_divisor_smul_dX_of_perfectField {c : RatFunc K} (hc : c ≠ 0) :
   obtain ⟨Dc, hDc, hDcdeg⟩ :=
     HasPrincipalDivisors.exists_divisor (K := K) (F := RatFunc K) c hc
   refine ⟨Dc + Finsupp.single (placeInfty K) (-2), fun v => ?_, ?_⟩
-  · rw [Finsupp.add_apply, hDc v,
+  · rw [add_apply, hDc v,
       v.ordDifferential_smul hc (v.differentialCoeff_ne_zero (dX_ne_zero K))]
     rcases eq_or_ne v (placeInfty K) with rfl | hne
     · rw [ordDifferential_dX_placeInfty_of_perfectField K, Finsupp.single_eq_same]

@@ -86,7 +86,7 @@ def IsCubeStreamExitTimeData (M : ABKModel d) (n : ℤ) (omega : Field.FullSampl
     ∃ (u : ℤ → H1Function (cubeSetAt y n)) (uRep : ℤ → Vec d → ℝ)
       (v : H1Function (cubeSetAt y n)) (vRep : Vec d → ℝ),
       (∀ L : ℤ, IsDirichletSolutionAt
-        ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) y n (u L)
+        ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) y n (u L)
           (linearAxisDatum i)) ∧
         (∀ L : ℤ, IsCubeRepresentative y n (u L) (uRep L)) ∧
         IsDirichletSolutionAt (fun _ => (Annealed.sigmaBar M n : ℝ) • (1 : Mat d)) y n v
@@ -132,7 +132,7 @@ theorem abs_isCubeRepresentative_stream_le_of_mem_qEvent (d : ℕ) (hdim : 2 ≤
       ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 4) →
       ∀ n : ℤ,
       ∀ (y : Vec d) (i : Fin d),
-      ∀ omega : Field.FullSample d M.gamma, omega.1 ∈ qEvent M Creg Cev n y ep →
+      ∀ omega : Field.FullSample d M.gamma, omega.val ∈ qEvent M Creg Cev n y ep →
       ∀ (w : H1Function (cubeSetAt y n)) (wRep : Vec d → ℝ),
         IsCubeStreamExitTimeData M n omega i y w wRep →
         ∀ z ∈ cubeSetAt y n, |wRep z| ≤ C * exitTimeScale M n := by
@@ -144,7 +144,7 @@ theorem abs_isCubeRepresentative_stream_le_of_mem_qEvent (d : ℕ) (hdim : 2 ≤
   have hlim := tendsto_l2_exitTime_cutoff M omega y n i hu hw
   have hcut : ∀ L : ℤ, n ≤ L → ∀ x ∈ cubeSetAt y n,
       |uRep L x| ≤ C * exitTimeScale M n := fun L hL x hx =>
-    hmain M hcs hgam ep hep n y i omega.1 homega L hL (u L) v (uRep L) vRep (hu L) hv
+    hmain M hcs hgam ep hep n y i omega.val homega L hL (u L) v (uRep L) vRep (hu L) hv
       (huRep L) hvRep x hx
   have hupperEv : ∀ᶠ L : ℤ in Filter.atTop,
       ∀ x ∈ cubeSetAt y n, uRep L x ≤ C * exitTimeScale M n :=
@@ -173,7 +173,7 @@ theorem exit_time_exponential_moment_on_good_cube_stream (d : ℕ) (hdim : 2 ≤
       ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 4) →
       ∀ n : ℤ,
       ∀ (y : Vec d) (i : Fin d),
-      ∀ omega : Field.FullSample d M.gamma, omega.1 ∈ qEvent M Creg Cev n y ep →
+      ∀ omega : Field.FullSample d M.gamma, omega.val ∈ qEvent M Creg Cev n y ep →
       ∀ (alpha : Type) [MetricSpace alpha] [CompleteSpace alpha] [MeasurableSpace alpha]
         [BorelSpace alpha] [SecondCountableTopology alpha] [Nonempty alpha]
         [LocallyCompactSpace alpha]
@@ -292,7 +292,7 @@ theorem isCubeExitTimeSolutionDataStream_onePoint_of_mem_qEvent (d : ℕ) [NeZer
       ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 4) →
       ∀ n : ℤ,
       ∀ (y : Vec d) (i : Fin d),
-      ∀ omega : Field.FullSample d M.gamma, omega.1 ∈ qEvent M Creg Cev n y ep →
+      ∀ omega : Field.FullSample d M.gamma, omega.val ∈ qEvent M Creg Cev n y ep →
         HasCubeStreamExitTimeData M n omega i y →
       ∀ (R : PositiveC0ContractiveResolvent (Vec d)) (hreg : R.OnePointRegular),
         R.kernelSemigroup.IsConservative →

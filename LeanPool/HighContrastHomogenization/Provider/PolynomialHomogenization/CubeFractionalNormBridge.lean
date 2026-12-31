@@ -70,7 +70,7 @@ theorem normalizedEuclideanLpENorm_two_sq_eq_eVolumeAverage
 private theorem cubeEuclideanWspScalePowerWeight_two_eq_hsWeight
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (s : FractionalOrder) :
     cubeEuclideanWspScalePowerWeight Q s FiniteLpExponent.two =
-      volume (openCubeSet Q) ^ (-(2 * s.1) / (d : ℝ)) := by
+      volume (openCubeSet Q) ^ (-(2 * s.val) / (d : ℝ)) := by
   have hvol : volume (openCubeSet Q) = ENNReal.ofReal (cubeVolume Q) := by
     exact (ENNReal.toReal_eq_toReal_iff'
       (volume_openCubeSet_lt_top Q).ne ENNReal.ofReal_ne_top).1 (by
@@ -94,15 +94,15 @@ private theorem enorm_cubeEuclideanWspKernel_two_sq_eq
     ‖cubeEuclideanWspKernel s FiniteLpExponent.two F z‖ₑ ^ (2 : ℝ) =
       ENNReal.ofReal
         (vecNormSq (F z.1 - F z.2) /
-          euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1)) := by
+          euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val)) := by
   rw [← ofReal_norm]
   rw [ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _)
     (by norm_num : (0 : ℝ) ≤ 2)]
   rw [norm_cubeEuclideanWspKernel]
   norm_num
-  let a : ℝ := s.1 * 2 + (d : ℝ)
-  rw [show (d : ℝ) + 2 * s.1 = a by simp [a, add_comm, mul_comm]]
-  rw [show -((d : ℝ) / 2) + -s.1 = -a / 2 by dsimp [a]; ring]
+  let a : ℝ := s.val * 2 + (d : ℝ)
+  rw [show (d : ℝ) + 2 * s.val = a by simp [a, add_comm, mul_comm]]
+  rw [show -((d : ℝ) / 2) + -s.val = -a / 2 by dsimp [a]; ring]
   rw [mul_pow, euclideanNorm_sq]
   by_cases hxy : z.1 = z.2
   · rw [hxy]
@@ -123,11 +123,11 @@ private theorem enorm_cubeEuclideanWspKernel_two_sq_eq
 private theorem enorm_cubeEuclideanWspKernel_two_unfolded_sq_eq
     {d : ℕ} (s : FractionalOrder) (F : Vec d → Vec d)
     (z : Vec d × Vec d) :
-    ‖(euclideanDist z.1 z.2 ^ (-((d : ℝ) / 2) + -s.1)) •
+    ‖(euclideanDist z.1 z.2 ^ (-((d : ℝ) / 2) + -s.val)) •
         (HilbertVec.ofVec (F z.1) - HilbertVec.ofVec (F z.2))‖ₑ ^ (2 : ℕ) =
       ENNReal.ofReal
         (vecNormSq (F z.1 - F z.2) /
-          euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1)) := by
+          euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val)) := by
   rw [← ENNReal.rpow_natCast]
   simpa only [cubeEuclideanWspKernel_apply,
     FiniteLpExponent.two_exponent, ENNReal.toReal_ofNat, map_sub,
@@ -141,7 +141,7 @@ theorem cubeEuclideanWspESeminorm_two_sq_eq_fracSeminormSq
     (hFmeas : AEStronglyMeasurable F
       (volume.restrict (openCubeSet Q))) :
     (cubeEuclideanWspESeminorm Q s FiniteLpExponent.two F) ^ (2 : ℕ) =
-      fracSeminormSq (openCubeSet Q) s.1 F := by
+      fracSeminormSq (openCubeSet Q) s.val F := by
   have hK : AEStronglyMeasurable (cubeEuclideanWspKernel s FiniteLpExponent.two F)
       (Gagliardo.gagliardoCubeMeasure Q) := by
     have : SFinite (cubeMeasure Q) := by
@@ -171,15 +171,15 @@ theorem cubeEuclideanWspESeminorm_two_sq_eq_fracSeminormSq
   rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
   change (∫⁻ z : Vec d × Vec d,
-      ‖(euclideanDist z.1 z.2 ^ (-((d : ℝ) / 2) + -s.1)) •
+      ‖(euclideanDist z.1 z.2 ^ (-((d : ℝ) / 2) + -s.val)) •
         (HilbertVec.ofVec (F z.1) - HilbertVec.ofVec (F z.2))‖ₑ ^ (2 : ℕ)
       ∂Gagliardo.gagliardoCubeMeasure Q) =
-    fracSeminormSq (openCubeSet Q) s.1 F
+    fracSeminormSq (openCubeSet Q) s.val F
   simp_rw [enorm_cubeEuclideanWspKernel_two_unfolded_sq_eq]
   let μ : Measure (Vec d) := volume.restrict (cubeSet Q)
   let K : Vec d × Vec d → ℝ≥0∞ := fun z => ENNReal.ofReal
     (vecNormSq (F z.1 - F z.2) /
-      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1))
+      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val))
   have hFcube : AEStronglyMeasurable F μ := by
     simpa only [μ, volume_restrict_cubeSet_eq_volume_restrict_openCubeSet] using hFmeas
   have hfst : AEStronglyMeasurable (fun z : Vec d × Vec d => F z.1)
@@ -197,7 +197,7 @@ theorem cubeEuclideanWspESeminorm_two_sq_eq_fracSeminormSq
     unfold euclideanDist euclideanNorm
     exact (continuous_vecNormSq.comp (continuous_fst.sub continuous_snd)).sqrt
   have hden : Measurable (fun z : Vec d × Vec d =>
-      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.1)) := by
+      euclideanDist z.1 z.2 ^ ((d : ℝ) + 2 * s.val)) := by
     exact hdist.measurable.pow measurable_const
   have hK : AEMeasurable K (μ.prod μ) := by
     exact (hnum.div hden.aemeasurable).ennreal_ofReal
@@ -224,7 +224,7 @@ theorem cubeEuclideanWspFullENorm_two_sq_eq_hsNormSq
     (hFmeas : AEStronglyMeasurable F
       (volume.restrict (openCubeSet Q))) :
     (cubeEuclideanWspFullENorm Q s FiniteLpExponent.two F) ^ (2 : ℝ) =
-      hsNormSq (openCubeSet Q) s.1 F := by
+      hsNormSq (openCubeSet Q) s.val F := by
   unfold cubeEuclideanWspFullENorm hsNormSq
   norm_num only [FiniteLpExponent.two_exponent, ENNReal.toReal_ofNat]
   rw [← ENNReal.rpow_mul]

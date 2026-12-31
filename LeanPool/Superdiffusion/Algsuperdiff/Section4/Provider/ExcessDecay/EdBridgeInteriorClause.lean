@@ -285,7 +285,7 @@ theorem exists_oneStepAnchorBound_interior (d : ℕ) :
   have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * ((n - 2 : ℤ) : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M (n - 2) : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (n - 2)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (n - 2)).property.le
   have hgate' : (((fun y' => z + y') ''
         openCubeSet (originCube d (n - 2 + 2))) ∩
       frontier (openCubeSet (originCube d m))) = ∅ := by

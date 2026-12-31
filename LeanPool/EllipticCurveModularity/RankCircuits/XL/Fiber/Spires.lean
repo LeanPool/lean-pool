@@ -62,14 +62,14 @@ lemma unique (s : Sail q) (e : s.push (helm_harbor (Reel.upper 1)) = s) :
   obtain ⟨g,l⟩ := B.whirling s
   let C := Page.first q (2*A.n)
   let u := Reel.upper (q := q) 1
-  have hline : line C.n (u*g).1 = line C.n g.1 := by
+  have hline : line C.n (u*g).val = line C.n g.val := by
     apply C.panel_line
     refine (C.same ..).mpr fun y k => ?_
     have z := Page.mono b k
     have t := B.staysF _ (inv_mem (helm_mem u)) z
     rw [← push_whirl,Sail.push_w,← l t,← l z]
     exact congrArg (fun s : Sail q => s.w y) e
-  have gu : line A.n g.1 = line A.n 1 :=
+  have gu : line A.n g.val = line A.n 1 :=
     line_eq_one.mpr (fixed_upper_line (Reel.det g) hline)
   rw [l (Page.mono a h),
     (A.same ..).mp ((A.line_panel g 1).mp gu) h,whirl_one]
@@ -97,7 +97,7 @@ lemma pinned {a} (g : a ∈ harbor q) (h : (evG q a.ga).c = 0) :
 
 end Mast
 
-lemma ev_helm (g : Reel q) : evG q (helm g).ga = kin q g.1 := by
+lemma ev_helm (g : Reel q) : evG q (helm g).ga = kin q g.val := by
   rw [helm_ga, ← hereG_kin, evG_hereG]
 
 open Glacier (Agree)

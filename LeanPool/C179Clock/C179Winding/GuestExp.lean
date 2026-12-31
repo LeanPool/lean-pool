@@ -22,21 +22,21 @@ open scoped Topology
 
 /-- The exponential of a function analytic at the chosen center. -/
 @[expose] def eFun {c : ℝ} (b : analyticFuncs c) : analyticFuncs c :=
-  ⟨fun t => Real.exp (b.1 t),(show AnalyticAt ℝ b.1 c from b.2).rexp'⟩
+  ⟨fun t => Real.exp (b.val t),(show AnalyticAt ℝ b.val c from b.property).rexp'⟩
 
 /-- The hyperbolic cosine of a function analytic at the chosen center. -/
 @[expose] def coshFun {c : ℝ} (b : analyticFuncs c) : analyticFuncs c :=
-  ⟨fun t => Real.cosh (b.1 t),Real.analyticAt_cosh.comp b.2⟩
+  ⟨fun t => Real.cosh (b.val t),Real.analyticAt_cosh.comp b.property⟩
 
 /-- The derivative of a function analytic at the chosen center. -/
 @[expose] def df {c : ℝ} (b : analyticFuncs c) : analyticFuncs c :=
-  ⟨deriv b.1,(show AnalyticAt ℝ b.1 c from b.2).deriv⟩
+  ⟨deriv b.val,(show AnalyticAt ℝ b.val c from b.property).deriv⟩
 
 theorem real_ODE_map {c : ℝ} (b : analyticFuncs c) :
     D (realComplexMap c b) = realComplexMap c (df b) := by
   ext n
-  change (D (PowerSeries.map Complex.ofRealHom (realJet c b.1))).coeff n =
-    (PowerSeries.map Complex.ofRealHom (realJet c (deriv b.1))).coeff n
+  change (D (PowerSeries.map Complex.ofRealHom (realJet c b.val))).coeff n =
+    (PowerSeries.map Complex.ofRealHom (realJet c (deriv b.val))).coeff n
   rw [coeff_D,PowerSeries.coeff_map,PowerSeries.coeff_map,coeff_realJet,coeff_realJet,
     iteratedDeriv_succ',Nat.factorial_succ]
   simp only [Complex.ofRealHom_eq_coe,Complex.ofReal_mul,Complex.ofReal_inv,Nat.cast_mul,
@@ -44,18 +44,18 @@ theorem real_ODE_map {c : ℝ} (b : analyticFuncs c) :
   have h1 : (n:ℂ)+1≠0 := by exact_mod_cast n.succ_ne_zero
   field_simp [h1,Nat.factorial_ne_zero]
 
-private theorem T_congr {c : ℝ} {b a : analyticFuncs c} (h : b.1 =ᶠ[𝓝 c] a.1) :
+private theorem T_congr {c : ℝ} {b a : analyticFuncs c} (h : b.val =ᶠ[𝓝 c] a.val) :
     realComplexMap c b = realComplexMap c a := by
-  change PowerSeries.map Complex.ofRealHom (realJet c b.1)=PowerSeries.map Complex.ofRealHom
-    (realJet c a.1)
+  change PowerSeries.map Complex.ofRealHom (realJet c b.val)=PowerSeries.map Complex.ofRealHom
+    (realJet c a.val)
   congr 1
   ext n
   rw [coeff_realJet,coeff_realJet]
   exact congrArg ((n.factorial : ℝ)⁻¹ * ·) (h.iteratedDeriv_eq n)
 
 private theorem T_constant {c : ℝ} (b : analyticFuncs c) :
-    (realComplexMap c b).constantCoeff = (b.1 c : ℂ) := by
-  change (PowerSeries.map Complex.ofRealHom (realJet c b.1)).constantCoeff=_
+    (realComplexMap c b).constantCoeff = (b.val c : ℂ) := by
+  change (PowerSeries.map Complex.ofRealHom (realJet c b.val)).constantCoeff=_
   rw [←PowerSeries.coeff_zero_eq_constantCoeff_apply,PowerSeries.coeff_map,
     PowerSeries.coeff_zero_eq_constantCoeff_apply,realJet_zero_value]
   rfl
@@ -77,12 +77,12 @@ theorem true_guest_ode_and_quadratic {c : ℝ} (b : analyticFuncs c) :
   constructor
   · rw [real_ODE_map,real_ODE_map,←map_mul]
     apply T_congr
-    filter_upwards [(show AnalyticAt ℝ b.1 c from b.2).eventually_analyticAt] with t ht
+    filter_upwards [(show AnalyticAt ℝ b.val c from b.property).eventually_analyticAt] with t ht
     exact ht.differentiableAt.hasDerivAt.exp.deriv
   · have h : eFun b^2-2*coshFun b*eFun b+1=0 := by
       apply Subtype.ext
       funext t
-      change Real.exp (b.1 t)^2-2*Real.cosh (b.1 t)*Real.exp (b.1 t)+1=0
+      change Real.exp (b.val t)^2-2*Real.cosh (b.val t)*Real.exp (b.val t)+1=0
       rw [Real.cosh_eq,Real.exp_neg]
       field_simp [Real.exp_ne_zero]
       ring

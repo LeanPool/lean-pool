@@ -72,7 +72,7 @@ theorem rc_regenW {Ω : Type} {N'' : Ω → Measure (ℕ × RingSpace d β)} {ω
     (hg : CycGood (N'' ω)) : RC (regenW N'' ω) := by
   intro s
   obtain ⟨ε, hε, hc⟩ := regenWalk_const_near (ν := fun k => cycSlice k (N'' ω)) hg
-    (t := (s : ℝ)) s.2
+    (t := (s : ℝ)) s.val_nonneg
   have hlt : s < s + ε.toNNReal := by
     have : (0 : ℝ≥0) < ε.toNNReal := Real.toNNReal_pos.2 hε
     exact lt_add_of_pos_right _ this

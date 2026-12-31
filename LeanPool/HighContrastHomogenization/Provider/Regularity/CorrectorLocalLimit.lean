@@ -143,13 +143,13 @@ namespace LocalValueCarrier
 @[expose]
 def component {d : ℕ} (f : LocalValueCarrier d) (n : ℕ) :
     LocalValueL2 d n :=
-  f.1 n
+  f.val n
 
 /-- Projective scalar components agree under restriction. -/
 theorem restrict_component {d : ℕ} (f : LocalValueCarrier d)
     {m n : ℕ} (hmn : m ≤ n) :
     localValueRestrict hmn (component f n) = component f m :=
-  f.2 m n hmn
+  f.property m n hmn
 
 /-- A projective scalar value is determined by its local components. -/
 @[ext] theorem ext {d : ℕ} {f g : LocalValueCarrier d}

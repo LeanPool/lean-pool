@@ -65,7 +65,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {Q : Set E}
 private theorem nonempty_and_ne_of_rank_eq (hfull : FullDim Q) (hd : 1 ≤ finrank ℝ E)
     {G : Face Q} (hG : G.rank = finrank ℝ E) : (G : Set E).Nonempty ∧ (G : Set E) ≠ Q := by
   have hne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     omega
   refine ⟨hne, fun h ↦ ?_⟩
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -135,18 +135,18 @@ theorem CentralAt.two_mul_card_add_one_le_natCard_facets (hQ : PolytopeSet Q)
     intro R hR
     have hRr := (hY R hR).1
     have hR0 : R.rank ≠ 0 := by
-      rw [Ne, Face.rank_eq_zero_iff, ← Ne, ← nonempty_iff_ne_empty]
+      rw [Ne, Face.rank_eq_zero_iff, ← Ne, ne_empty_iff_nonempty]
       simpa using hYY R hR R hR
     obtain ⟨k, hk⟩ : ∃ k, R.rank = k + 1 := ⟨R.rank - 1, by omega⟩
     obtain ⟨x, y, hxy, -⟩ := Nat.card_eq_two_iff.1 (hQ.natCard_facets_ge_ridge (k := k)
       (by omega) R hk)
-    by_cases hx : x.1 = F
-    · exact ⟨y.1, by omega, y.2.1, fun hy ↦ hxy (Subtype.ext (hx.trans hy.symm))⟩
-    · exact ⟨x.1, by omega, x.2.1, hx⟩
+    by_cases hx : x.val = F
+    · exact ⟨y.val, by omega, y.property.1, fun hy ↦ hxy (Subtype.ext (hx.trans hy.symm))⟩
+    · exact ⟨x.val, by omega, x.property.1, hx⟩
   choose! G hGr hRG hGF using hother
   -- the facets `g none = F` and `g (some R) = F_R`, with witnesses `W o ≤ g o`
-  let g : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ G R.1
-  let W : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ R.1
+  let g : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ G R.val
+  let W : Option Y → Face Q := fun o ↦ o.elim F fun R ↦ R.val
   have hgr : ∀ o, (g o).rank = finrank ℝ E := by
     rintro (_ | ⟨R, hR⟩)
     exacts [hF, hGr R hR]
@@ -195,7 +195,7 @@ theorem CentralAt.two_mul_card_add_one_le_natCard_facets (hQ : PolytopeSet Q)
   let φ : Option Y × Bool → {K : Face Q // K.rank = finrank ℝ E} := fun p ↦ ⟨⟨s p, hs p⟩, hsr p⟩
   have hφ : Function.Injective φ := by
     rintro ⟨o, b⟩ ⟨o', b'⟩ h
-    have h' : s (o, b) = s (o', b') := congrArg (fun K : {K : Face Q // _} ↦ (K.1 : Set E)) h
+    have h' : s (o, b) = s (o', b') := congrArg (fun K : {K : Face Q // _} ↦ (K.val : Set E)) h
     cases b <;> cases b' <;> simp only [s, Bool.cond_true, Bool.cond_false, neg_inj] at h'
     · rw [hginj o o' (SetLike.coe_set_eq.1 h')]
     · exact absurd h'.symm (hneg o' o)

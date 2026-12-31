@@ -37,13 +37,13 @@ variable {hp : Nat.Prime p}
 
 /-- Reflection of the realization cylinder in its interval coordinate. -/
 def reflectPoint (z : CylinderPoint p) : CylinderPoint p :=
-  ⟨z.spatial, ⟨1 - z.time.1, by constructor <;> linarith [z.time.2.1, z.time.2.2]⟩⟩
+  ⟨z.spatial, ⟨1 - z.time.val, by constructor <;> linarith [z.time.property.1, z.time.property.2]⟩⟩
 
 @[simp] theorem reflectPoint_spatial (z : CylinderPoint p) :
     (reflectPoint z).spatial = z.spatial := rfl
 
 @[simp] theorem reflectPoint_time (z : CylinderPoint p) :
-    (reflectPoint z).time.1 = 1 - z.time.1 := rfl
+    (reflectPoint z).time.val = 1 - z.time.val := rfl
 
 @[simp] theorem reflectPoint_involutive (z : CylinderPoint p) :
     reflectPoint (reflectPoint z) = z := by
@@ -81,9 +81,9 @@ noncomputable abbrev reverseCells
     intro q w
     simp only [reflectPoint_time]
     rw [C.chart_time_affine]
-    have hw : ∑ i : Fin (p + 1), w i * (1 - (C.vertex q i).time.1) =
+    have hw : ∑ i : Fin (p + 1), w i * (1 - (C.vertex q i).time.val) =
         (∑ i : Fin (p + 1), (w : Fin (p + 1) → Real) i) -
-          ∑ i : Fin (p + 1), w i * (C.vertex q i).time.1 := by
+          ∑ i : Fin (p + 1), w i * (C.vertex q i).time.val := by
       rw [← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl (fun i _ => by ring)
     rw [hw, SphereOddDegree.FiniteSimplex.sum_eq_one]
@@ -162,8 +162,8 @@ theorem reverse_isLower_iff_isUpper
     (reverseCells C).IsLowerFacet s ↔ C.IsUpperFacet (facetEquiv C s) := by
   refine Quotient.inductionOn s ?_
   intro o
-  change (∀ i, 1 - (C.facetSignature o i).time.1 = 0) ↔
-    ∀ i, (C.facetSignature o i).time.1 = 1
+  change (∀ i, 1 - (C.facetSignature o i).time.val = 0) ↔
+    ∀ i, (C.facetSignature o i).time.val = 1
   constructor <;> intro h i
   · linarith [h i]
   · linarith [h i]
@@ -175,8 +175,8 @@ theorem reverse_isUpper_iff_isLower
     (reverseCells C).IsUpperFacet s ↔ C.IsLowerFacet (facetEquiv C s) := by
   refine Quotient.inductionOn s ?_
   intro o
-  change (∀ i, 1 - (C.facetSignature o i).time.1 = 1) ↔
-    ∀ i, (C.facetSignature o i).time.1 = 0
+  change (∀ i, 1 - (C.facetSignature o i).time.val = 1) ↔
+    ∀ i, (C.facetSignature o i).time.val = 0
   constructor <;> intro h i
   · linarith [h i]
   · linarith [h i]

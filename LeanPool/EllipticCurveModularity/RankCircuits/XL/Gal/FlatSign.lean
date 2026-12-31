@@ -148,7 +148,7 @@ lemma swap (L : LodeLaw r) (hne : q ≠ p) (hv : V.StSign s) (a b i j u v) :
   have ne : B ≠ 0 := by
     intro h
     have e := (scalar_diag (sign_sq _) hv.2 (frob_det hne V) ⟨_, sub_eq_zero.mp h⟩).2
-    exact q.2.ne_one (by exact_mod_cast e)
+    exact q.property.ne_one (by exact_mod_cast e)
   have kill (a : Bool) : B * twist s V a = 0 := by
     rw [twist, ← mul_assoc]
     suffices B * raw s V a = 0 by rw [this, zero_mul]

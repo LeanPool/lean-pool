@@ -504,15 +504,15 @@ theorem integral_vecNormSq_badFamilyPotentialApproximation_sub_succ_le
         ring_nf
   rw [hgtsum] at hweighted
   have hInt := badFamilyPotentialIncrement_integrable hb0 hb hk₀ hne N p
-  have hUnionSub : (⋃ T : ↑(simplexPartition (d := d) m hn), T.1.openCarrier) ⊆ U := by
+  have hUnionSub : (⋃ T : ↑(simplexPartition (d := d) m hn), T.val.openCarrier) ⊆ U := by
     intro x hx
     obtain ⟨T, hxT⟩ := Set.mem_iUnion.mp hx
-    have hxCarrier : x ∈ T.1.carrier := T.1.openCarrier_subset_carrier hxT
+    have hxCarrier : x ∈ T.val.carrier := T.val.openCarrier_subset_carrier hxT
     dsimp [U]
     rw [← iUnion_carrier_simplexPartition_eq_openCubeSet hstep]
-    exact Set.mem_iUnion.mpr ⟨T.1, Set.mem_iUnion.mpr ⟨T.2, hxCarrier⟩⟩
+    exact Set.mem_iUnion.mpr ⟨T.val, Set.mem_iUnion.mpr ⟨T.property, hxCarrier⟩⟩
   have haeSet : U =ᵐ[volume]
-      ⋃ T : ↑(simplexPartition (d := d) m hn), T.1.openCarrier := by
+      ⋃ T : ↑(simplexPartition (d := d) m hn), T.val.openCarrier := by
     apply MeasureTheory.ae_eq_set.mpr
     constructor
     · dsimp [U]
@@ -521,49 +521,49 @@ theorem integral_vecNormSq_badFamilyPotentialApproximation_sub_succ_le
     · rw [Set.sdiff_eq_empty.mpr hUnionSub]
       exact measure_empty
   have hdisj : Pairwise (Function.onFun Disjoint
-      (fun T : ↑(simplexPartition (d := d) m hn) => T.1.openCarrier)) := by
+      (fun T : ↑(simplexPartition (d := d) m hn) => T.val.openCarrier)) := by
     intro T T' hTT'
-    exact (simplexPartition_pairwiseDisjoint T.2 T'.2
+    exact (simplexPartition_pairwiseDisjoint T.property T'.property
       (Subtype.coe_ne_coe.mpr hTT')).mono
-        T.1.openCarrier_subset_carrier T'.1.openCarrier_subset_carrier
+        T.val.openCarrier_subset_carrier T'.val.openCarrier_subset_carrier
   have hHasSum : HasSum (fun T : ↑(simplexPartition (d := d) m hn) =>
-      ∫ x in T.1.openCarrier, vecNormSq (fN x - fNs x) ∂volume)
+      ∫ x in T.val.openCarrier, vecNormSq (fN x - fNs x) ∂volume)
       (∫ x in U, vecNormSq (fN x - fNs x) ∂volume) := by
     have h := MeasureTheory.hasSum_integral_iUnion
       (f := fun x => vecNormSq (fN x - fNs x))
       (fun T : ↑(simplexPartition (d := d) m hn) =>
-        (isOpen_openCarrier T.1).measurableSet)
+        (isOpen_openCarrier T.val).measurableSet)
       hdisj (hInt.mono_set hUnionSub)
     rwa [← MeasureTheory.setIntegral_congr_set haeSet] at h
   have hcellIntegral : ∀ T : ↑(simplexPartition (d := d) m hn),
-      (∫ x in T.1.openCarrier, vecNormSq (fN x - fNs x) ∂volume) =
-        cubeVolume (originCube d m) * (cellWeight m T.1 * e T.1) := by
+      (∫ x in T.val.openCarrier, vecNormSq (fN x - fNs x) ∂volume) =
+        cubeVolume (originCube d m) * (cellWeight m T.val * e T.val) := by
     intro T
-    have hconst : ∀ x ∈ T.1.openCarrier,
-        vecNormSq (fN x - fNs x) = e T.1 := by
+    have hconst : ∀ x ∈ T.val.openCarrier,
+        vecNormSq (fN x - fNs x) = e T.val := by
       intro x hx
       dsimp [fN, fNs, e]
-      rw [badFamilyPotentialApproximation_eq_cell hb0 hb hk₀ hne p T.2 x hx,
-        badFamilyPotentialApproximation_eq_cell hb0 hb hk₀ hne p T.2 x hx]
+      rw [badFamilyPotentialApproximation_eq_cell hb0 hb hk₀ hne p T.property x hx,
+        badFamilyPotentialApproximation_eq_cell hb0 hb hk₀ hne p T.property x hx]
     rw [MeasureTheory.setIntegral_congr_fun
-      (isOpen_openCarrier T.1).measurableSet hconst,
+      (isOpen_openCarrier T.val).measurableSet hconst,
       MeasureTheory.setIntegral_const, MeasureTheory.measureReal_def,
       smul_eq_mul, cellWeight, volume_openCubeSet_toReal]
     field_simp [(cubeVolume_pos (originCube d m)).ne']
   have hIntegralEq :
       (∫ x in U, vecNormSq (fN x - fNs x) ∂volume) =
         cubeVolume (originCube d m) *
-          (∑' T : ↑(simplexPartition (d := d) m hn), cellWeight m T.1 * e T.1) := by
+          (∑' T : ↑(simplexPartition (d := d) m hn), cellWeight m T.val * e T.val) := by
     rw [← hHasSum.tsum_eq, tsum_congr hcellIntegral, tsum_mul_left]
   have htoReal :
-      (∑' T : ↑(simplexPartition (d := d) m hn), cellWeight m T.1 * e T.1) =
-        (∑' T : ↑(simplexPartition (d := d) m hn), F T.1).toReal := by
+      (∑' T : ↑(simplexPartition (d := d) m hn), cellWeight m T.val * e T.val) =
+        (∑' T : ↑(simplexPartition (d := d) m hn), F T.val).toReal := by
     rw [ENNReal.tsum_toReal_eq]
     · apply tsum_congr
       intro T
       dsimp [F]
       rw [ENNReal.toReal_ofReal]
-      exact mul_nonneg (hcellWeight0 T.1) (he0 T.1)
+      exact mul_nonneg (hcellWeight0 T.val) (he0 T.val)
     · intro T
       exact ENNReal.ofReal_ne_top
   rw [hIntegralEq, htoReal]

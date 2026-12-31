@@ -76,18 +76,18 @@ theorem lps_towerCurve_continuousOn
   refine continuousWithinAt_pi.2 fun i => ?_
   refine (Topology.IsInducing.subtypeVal.continuousWithinAt_iff).2 ?_
   refine continuousWithinAt_pi.2 fun α => ?_
-  have hα : α.1.length ≤ n + 1 := mem_sobolevWords.1 α.2
+  have hα : α.val.length ≤ n + 1 := mem_sobolevWords.1 α.property
   have hg : ContinuousWithinAt
-      (fun s => (lps_towerCurve_memLp hfam i s hα).toLp (Zm (n + 1) i s α.1)) (Icc a T) t := by
+      (fun s => (lps_towerCurve_memLp hfam i s hα).toLp (Zm (n + 1) i s α.val)) (Icc a T) t := by
     rw [ContinuousWithinAt, tendsto_iff_edist_tendsto_0]
-    refine (hcont (n + 1) i α.1 hα t ht).congr' ?_
+    refine (hcont (n + 1) i α.val hα t ht).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with s hs
     rw [Lp.edist_toLp_toLp]
   refine hg.congr (fun s hs => ?_) ?_
   · change ((lpsTowerCurve Zm hfam n s i : lpsSobolevSpace (n + 1)) : LpsSlots (n + 1)) α = _
-    rw [← lpsSlotCLM_of_mem α.2, lps_towerCurve_slot hfam n i s hα]
+    rw [← lpsSlotCLM_of_mem α.property, lps_towerCurve_slot hfam n i s hα]
   · change ((lpsTowerCurve Zm hfam n t i : lpsSobolevSpace (n + 1)) : LpsSlots (n + 1)) α = _
-    rw [← lpsSlotCLM_of_mem α.2, lps_towerCurve_slot hfam n i t hα]
+    rw [← lpsSlotCLM_of_mem α.property, lps_towerCurve_slot hfam n i t hα]
 
 /-- The order-zero slot of the projected Navier–Stokes right-hand side along the tower curve
 is almost everywhere the right-hand side computed from the slot data (`prop:lps-smoothing`);

@@ -29,9 +29,9 @@ theorem matrix_theorem {n : Type*} [Fintype n] [DecidableEq n] [LinearOrder n]
     (hwz : ∀ i, 0 ≤ w ⬝ᵥ z i) :
     IsCompletelyPositive (M (gram z)) := by
   rw [isCompletelyPositive_M_gram_iff_nonzero]
-  set z' : {i // z i ≠ 0} → Fin 2 → ℝ := fun i => z i.1
-  have hnz : ∀ i, z' i ≠ 0 := fun i => i.2
-  have hwz' : ∀ i, 0 ≤ w ⬝ᵥ z' i := fun i => hwz i.1
+  set z' : {i // z i ≠ 0} → Fin 2 → ℝ := fun i => z i.val
+  have hnz : ∀ i, z' i ≠ 0 := fun i => i.property
+  have hwz' : ∀ i, 0 ≤ w ⬝ᵥ z' i := fun i => hwz i.val
   by_cases hnn : ∀ i j, 0 ≤ z' i ⬝ᵥ z' j
   · exact isCompletelyPositive_M_of_nonneg_inners z' hnn
   · push Not at hnn

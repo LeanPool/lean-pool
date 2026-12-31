@@ -705,14 +705,15 @@ def ordValuation : Valuation (ring N) (WithZero (Multiplicative ℤ)) where
     · rw [ordFun_zero' N hG, ordFun_zero' N (by simp [hG]), mul_zero]
     have hFG : ((F * G : ring N) : ℍ → ℂ) ≠ 0 := by
       intro h
-      rcases eq_zero_or_eq_zero_of_mul_eq_zero N F.2 G.2 (by simpa using h) with h' | h'
+      rcases eq_zero_or_eq_zero_of_mul_eq_zero N F.property G.property (by simpa using h) with h' |
+          h'
       · exact hF h'
       · exact hG h'
     rw [ordFun_of_ne_zero N hF, ordFun_of_ne_zero N hG, ordFun_of_ne_zero N hFG,
       ← WithZero.exp_add]
     congr 1
     rw [show ((F * G : ring N) : ℍ → ℂ) = (F : ℍ → ℂ) * (G : ℍ → ℂ) from rfl,
-      ordInf_mul N F.2 G.2 hF hG]
+      ordInf_mul N F.property G.property hF hG]
     ring
   map_add_le_max' F G := by
     by_cases hFG : ((F + G : ring N) : ℍ → ℂ) = 0
@@ -730,7 +731,7 @@ def ordValuation : Valuation (ring N) (WithZero (Multiplicative ℤ)) where
       rw [this, ordFun_zero' N hG]
       exact le_max_left _ _
     rw [ordFun_of_ne_zero N hF, ordFun_of_ne_zero N hG, ordFun_of_ne_zero N hFG]
-    have hmin := min_ordInf_le_ordInf_add N F.2 G.2 hF hG (by simpa using hFG)
+    have hmin := min_ordInf_le_ordInf_add N F.property G.property hF hG (by simpa using hFG)
     rw [show ((F + G : ring N) : ℍ → ℂ) = (F : ℍ → ℂ) + (G : ℍ → ℂ) from rfl]
     rcases le_total (ordInf N (F : ℍ → ℂ)) (ordInf N (G : ℍ → ℂ)) with h | h
     · rw [min_eq_left h] at hmin
@@ -829,7 +830,7 @@ def cuspPlace : AlgebraicCurve.Place ℂ K :=
             funext τ; simp [Algebra.algebraMap_eq_smul_one]
           rw [this]
           exact Filter.const_boundedAtFilter _ _
-        rw [ordInf_eq N (algebraMap ℂ (ring N) a).2 hne hPB]
+        rw [ordInf_eq N (algebraMap ℂ (ring N) a).property hne hPB]
         unfold ordAux
         rw [pow_zero, mul_one, Nat.cast_zero, zero_mul, sub_zero, neg_nonpos]
         exact_mod_cast Nat.zero_le _
@@ -889,7 +890,7 @@ theorem ordFun_comp_T_inv (F : ring N)
       rw [Ne, hiff]; exact hF
     rw [ordFun_of_ne_zero N hF, ordFun_of_ne_zero N (F := ⟨_, hF₁⟩) hF']
     congr 2
-    exact ordInf_comp_T_inv N F.2 hF₁
+    exact ordInf_comp_T_inv N F.property hF₁
 
 omit [IsScalarTower ℂ (↥(ring N)) K] in
 theorem ordValuationK_algEquiv
@@ -900,8 +901,8 @@ theorem ordValuationK_algEquiv
     (x : K) : ordValuationK N K (φ x) = ordValuationK N K x := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := ring N) x
   rw [map_div₀, map_div₀, map_div₀]
-  have ha := hφ (a : ℍ → ℂ) a.2
-  have hb' := hφ (b : ℍ → ℂ) b.2
+  have ha := hφ (a : ℍ → ℂ) a.property
+  have hb' := hφ (b : ℍ → ℂ) b.property
   simp only [Subtype.coe_eta] at ha hb'
   rw [ha, hb', ordValuationK_algebraMap, ordValuationK_algebraMap, ordValuationK_algebraMap,
     ordValuationK_algebraMap, ordFun_comp_T_inv N a, ordFun_comp_T_inv N b]

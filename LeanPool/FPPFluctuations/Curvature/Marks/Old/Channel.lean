@@ -35,6 +35,33 @@ private theorem old_cost_nil (μ : PtNorm 1) (t : ℝ) (ω : Config 1) (z : Vert
     reducedCost μ t (deriv (slopeCost μ) t) ω (.nil : (latticeGraph 1).Walk z z) = 0 := by
   simp [reducedCost, walkCost, tangentLine]
 
+private theorem old_round_cut_near (t : ℝ) (L : ℕ) (z : Vertex 1) (i : ℤ)
+    {G B w H : ℝ} (hw : 1 ≤ w) (hH : |G| + B * w ≤ H)
+    (hz : |lineOffset t 0 z - G| ≤ B * w) :
+    let v := cutSite L i (round ((z.2 0 : ℝ) - t * (z.1 - i * L)))
+    |lineOffset t 0 v - G| ≤ B * w + 1 / 2 ∧ |lineOffset t 0 v| ≤ H + w := by
+  intro v
+  have hv : |lineOffset t 0 v - lineOffset t 0 z| ≤ 1 / 2 := old_round_cut_offset t L i z
+  have hnear : |lineOffset t 0 v - G| ≤ B * w + 1 / 2 := calc
+    _ ≤ |lineOffset t 0 v - lineOffset t 0 z| + |lineOffset t 0 z - G| := by
+      simpa only [sub_add_sub_cancel] using abs_add_le
+        (lineOffset t 0 v - lineOffset t 0 z) (lineOffset t 0 z - G)
+    _ ≤ _ := by linarith only [hv, hz]
+  exact ⟨hnear, old_offset_near t G (H + w) (B * w + 1 / 2) v
+    (by linarith only [hH, hw]) hnear⟩
+
+private theorem old_cut_chord {t G B w : ℝ} (hw : 1 ≤ w) (x y : Vertex 1)
+    (hx : |lineOffset t 0 x - G| ≤ B * w) (hy : |lineOffset t 0 y - G| ≤ B * w + 1 / 2) :
+    |lineOffset t 0 (y - x)| ≤ (2 * B + 1) * w := by
+  rw [← lineOffset_sub t G x y]
+  have ht (v : Vertex 1) : lineOffset t G v = lineOffset t 0 v - G := by
+    unfold lineOffset
+    ring
+  rw [ht, ht]
+  have htri := abs_add_le (lineOffset t 0 y - G) (-(lineOffset t 0 x - G))
+  rw [← sub_eq_add_neg, abs_neg] at htri
+  linarith only [htri, hx, hy, hw]
+
 /-- Passing the upper tests, the layer-end and the all-walk estimates implies the original-weight
 tests at the origin. -/
 theorem old_channel_tests_at_origin (μ : PtNorm 1) (t : ℝ) (L ℓ K : ℕ) {D D₁ c PK W H U E B : ℝ}
@@ -169,35 +196,8 @@ theorem old_channel_tests_at_origin (μ : PtNorm 1) (t : ℝ) (L ℓ K : ℕ) {D
       (mul_le_mul_of_nonneg_right (hib'.le.trans (hend (j + 1) (by omega))) (by positivity))
     have hz0 : 0 ≤ z.1 := (mul_nonneg hi0 (by positivity)).trans hiz
     obtain ⟨⟨p, hp, hpC⟩, ⟨q, hq, hqC⟩⟩ := hends i z hzH hz0 hzb hiz hzi
-    have hround (i' : ℤ) :
-        let v := cutSite L i' (round ((z.2 0 : ℝ) - t * (z.1 - i' * L)))
-        |lineOffset t 0 v - G| ≤ B * w + 1 / 2 ∧ |lineOffset t 0 v| ≤ H + w := by
-      intro v
-      have hv : |lineOffset t 0 v - lineOffset t 0 z| ≤ 1 / 2 := old_round_cut_offset t L i' z
-      refine ⟨?_, ?_⟩
-      · calc
-          _ ≤ |lineOffset t 0 v - lineOffset t 0 z| + |lineOffset t 0 z - G| := by
-            simpa only [sub_add_sub_cancel] using abs_add_le
-              (lineOffset t 0 v - lineOffset t 0 z) (lineOffset t 0 z - G)
-          _ ≤ _ := by linarith only [hv, hz']
-      · exact old_offset_near t G (H + w) (B * w + 1 / 2) v
-          (by linarith only [hH', hw]) (by
-            calc
-              _ ≤ |lineOffset t 0 v - lineOffset t 0 z| + |lineOffset t 0 z - G| := by
-                simpa only [sub_add_sub_cancel] using abs_add_le
-                  (lineOffset t 0 v - lineOffset t 0 z) (lineOffset t 0 z - G)
-              _ ≤ _ := by linarith only [hv, hz'])
-    have hchord (x y : Vertex 1) (hx : |lineOffset t 0 x - G| ≤ B * w)
-        (hy : |lineOffset t 0 y - G| ≤ B * w + 1 / 2) :
-        |lineOffset t 0 (y - x)| ≤ (2 * B + 1) * w := by
-      rw [← lineOffset_sub t G x y]
-      have ht (v : Vertex 1) : lineOffset t G v = lineOffset t 0 v - G := by
-        unfold lineOffset
-        ring
-      rw [ht, ht]
-      have htri := abs_add_le (lineOffset t 0 y - G) (-(lineOffset t 0 x - G))
-      rw [← sub_eq_add_neg, abs_neg] at htri
-      linarith only [htri, hx, hy, hw]
+    have hround (i' : ℤ) := old_round_cut_near t L z i' hw hH' hz'
+    have hchord := old_cut_chord (t := t) (G := G) (B := B) hw
     constructor
     · intro v hv
       let x := cutSite L a v

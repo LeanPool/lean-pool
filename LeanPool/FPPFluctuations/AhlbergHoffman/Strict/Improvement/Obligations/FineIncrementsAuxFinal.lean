@@ -55,11 +55,11 @@ theorem walk_cost_le (f : FlatFace μ) {e : Plane} (hhe : f.h e = 1) (n : ℕ+) 
   linarith
 
 /-- The endpoint of the sum of the increments and the triangle inequality. -/
-theorem lower_bound {e : Plane} (hμe : μ.1 e = 1) {c₁ : ℝ} (hc0 : 0 ≤ c₁) (hc₁ : ∀ x : Plane,
-  μ.1 x ≤ c₁ * ‖x‖) (n : ℕ+) (N : ℕ)
+theorem lower_bound {e : Plane} (hμe : μ.val e = 1) {c₁ : ℝ} (hc0 : 0 ≤ c₁) (hc₁ : ∀ x : Plane,
+  μ.val x ≤ c₁ * ‖x‖) (n : ℕ+) (N : ℕ)
     (hN : 1 ≤ N) {z : ℤ × ℤ} (hz : ‖toPlane z - ((n : ℝ) * (N : ℝ)) • e‖ ≤ 1) (incr : ℕ → Plane)
     (s : Finset ℕ) (hsum : ∑ i ∈ s, incr i = (1 / (n : ℝ)) • toPlane z) :
-    ‖∑ i ∈ s, incr i - (N : ℝ) • e‖ ≤ 1 / (n : ℝ) ∧ (N : ℝ) - c₁ / n ≤ ∑ i ∈ s, μ.1 (incr i) := by
+    ‖∑ i ∈ s, incr i - (N : ℝ) • e‖ ≤ 1 / (n : ℝ) ∧ (N : ℝ) - c₁ / n ≤ ∑ i ∈ s, μ.val (incr i) := by
   have hnpos : (0 : ℝ) < n := by exact_mod_cast n.pos
   have hNpos : (0 : ℝ) < N := by exact_mod_cast hN
   have hvec : ‖(∑ i ∈ s, incr i) - (N : ℝ) • e‖ ≤ 1 / (n : ℝ) := by
@@ -70,21 +70,23 @@ theorem lower_bound {e : Plane} (hμe : μ.1 e = 1) {c₁ : ℝ} (hc0 : 0 ≤ c�
     calc 1 / (n : ℝ) * ‖toPlane z - ((n : ℝ) * N) • e‖ ≤ 1 / (n : ℝ) * 1 := by gcongr
       _ = 1 / (n : ℝ) := mul_one _
   refine ⟨hvec, ?_⟩
-  have h1 : μ.1 ((N : ℝ) • e) ≤ μ.1 (∑ i ∈ s, incr i) + μ.1 ((N : ℝ) • e - ∑ i ∈ s, incr i) := by
+  have h1 : μ.val ((N : ℝ) • e) ≤ μ.val (∑ i ∈ s, incr i) +
+      μ.val ((N : ℝ) • e - ∑ i ∈ s, incr i) := by
     have hh : (N : ℝ) • e = (∑ i ∈ s, incr i) + ((N : ℝ) • e - ∑ i ∈ s, incr i) := by abel
     calc
-      μ.1 ((N : ℝ) • e) = μ.1 ((∑ i ∈ s, incr i) + ((N : ℝ) • e - ∑ i ∈ s, incr i)) := by rw [← hh]
+      μ.val ((N : ℝ) • e) = μ.val ((∑ i ∈ s, incr i) + ((N : ℝ) • e - ∑ i ∈ s, incr i)) := by
+          rw [← hh]
       _ ≤ _ := map_add_le_add _ _ _
-  have h2 : μ.1 ((N : ℝ) • e) = N := by
+  have h2 : μ.val ((N : ℝ) • e) = N := by
     rw [map_smul_eq_mul, hμe, Real.norm_eq_abs, abs_of_pos hNpos, mul_one]
-  have h3 : μ.1 ((N : ℝ) • e - ∑ i ∈ s, incr i) ≤ c₁ / n := by
+  have h3 : μ.val ((N : ℝ) • e - ∑ i ∈ s, incr i) ≤ c₁ / n := by
     calc _ ≤ c₁ * ‖(N : ℝ) • e - ∑ i ∈ s, incr i‖ := hc₁ _
       _ = c₁ * ‖(∑ i ∈ s, incr i) - (N : ℝ) • e‖ := by rw [norm_sub_rev]
       _ ≤ c₁ * (1 / (n : ℝ)) := by
         gcongr
       _ = c₁ / n := by ring
-  have h4 : μ.1 (∑ i ∈ s, incr i) ≤ ∑ i ∈ s, μ.1 (incr i) :=
-    Finset.le_sum_of_subadditive μ.1 (map_zero μ.1).le (map_add_le_add μ.1) _ _
+  have h4 : μ.val (∑ i ∈ s, incr i) ≤ ∑ i ∈ s, μ.val (incr i) :=
+    Finset.le_sum_of_subadditive μ.val (map_zero μ.val).le (map_add_le_add μ.val) _ _
   linarith
 
 open Classical in
@@ -107,13 +109,13 @@ theorem fineIncrements_aux (μ : PlaneNorm) (f : FlatFace μ) (g : RoadGeometry 
           i) 0))) →
       ∀ d : ℝ, d = C_d * (1 / (n : ℝ) ^ 2 + 1 / ((n : ℝ) * (N : ℝ)) + (n : ℝ) ^ (-(1 / 10 : ℝ)) + τ
       / (n : ℝ)) →
-        (r : ℝ) ≤ C_r * (N : ℝ) ∧ (∀ i, i < r → c_μ * ϱ ≤ μ.1 (incr i)) ∧
+        (r : ℝ) ≤ C_r * (N : ℝ) ∧ (∀ i, i < r → c_μ * ϱ ≤ μ.val (incr i)) ∧
         ‖∑ i ∈ Finset.range (r + 1), incr i - (N : ℝ) • e‖ ≤ d * (N : ℝ) ∧
-        |∑ i ∈ Finset.range (r + 1), μ.1 (incr i) - (N : ℝ)| ≤ d * (N : ℝ) := by
+        |∑ i ∈ Finset.range (r + 1), μ.val (incr i) - (N : ℝ)| ≤ d * (N : ℝ) := by
   obtain ⟨C₁, C₂, C₃, N₁, hC₁, hC₂, hmarks⟩ := marksOnPath μ f g ϱ hϱ
   obtain ⟨Cμ, hCμ0, hCμ⟩ := exists_mu_le_abCoord μ g
   obtain ⟨L, hL0, hL⟩ := exists_abCoord_le_mu μ g
-  obtain ⟨c₁, hc₁0, hc₁⟩ := Convex.exists_le_mul_norm μ.1
+  obtain ⟨c₁, hc₁0, hc₁⟩ := Convex.exists_le_mul_norm μ.val
   obtain ⟨hhe, hμe⟩ := h_eq_one_of_endpoint f he
   have hCr0 : 0 ≤ C₁ * C₀ := mul_nonneg hC₁.le hC₀
   have hBC : 0 ≤ Cμ * (CK : ℝ) := mul_nonneg hCμ0 (Nat.cast_nonneg _)

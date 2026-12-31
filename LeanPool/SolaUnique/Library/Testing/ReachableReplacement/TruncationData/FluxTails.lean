@@ -170,7 +170,7 @@ theorem RR4_sobolev_zero {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   have hw' : (w : SobolevSpace Ω p) ∈ closure (smoothSobolevTests Ω p) := by
     have hw : (w : SobolevSpace Ω p) ∈ ((Submodule.span ℝ (smoothSobolevTests Ω
         p)).topologicalClosure :
-        Set (SobolevSpace Ω p)) := w.2
+        Set (SobolevSpace Ω p)) := w.property
     rw [Submodule.topologicalClosure_coe] at hw
     exact closure_mono span_smoothSobolevTests_subset hw
   obtain ⟨y, hyS, hylim⟩ := mem_closure_iff_seq_limit.1 hw'
@@ -239,7 +239,7 @@ theorem RR4_level_decay {Ω : TopologicalSpace.Opens (Fin n → ℝ)}
   intro j m hm
   have hm0 : 0 < m := by linarith
   obtain ⟨z, hz⟩ := (exists_truncation m hm0 (v j : SobolevSpace Ω p)).exists
-  let Z : zeroTraceSubspace Ω p := ⟨z, RR4_truncW_mem_zero m hm0 (v j).2 hz⟩
+  let Z : zeroTraceSubspace Ω p := ⟨z, RR4_truncW_mem_zero m hm0 (v j).property hz⟩
   have hgrad : ∫ x in (Ω : Set (Fin n → ℝ)), ‖z.grad x‖ ^ p ≤ E * m := hen j m hm0 z hz hm
   have hnorm : ‖z.grad‖ ≤ (E * m) ^ (1 / p) := by
     rw [integral_Lp_norm_rpow] at hgrad

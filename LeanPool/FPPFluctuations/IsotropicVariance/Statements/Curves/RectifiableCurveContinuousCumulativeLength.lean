@@ -59,7 +59,7 @@ lemma continuous_cumulativeLength (γ : RectifiableCurve E) : Continuous γ.cumu
     intro t ht
     exact (γ.boundedVariationOn.continuousWithinAt_variationOnFromTo_iff
       (by simp) ht).mpr (γ.continuousOn t ht)
-  exact h.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
+  exact h.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
     (fun t => (projIcc 0 1 zero_le_one t).property)
 
 end RectifiableCurve

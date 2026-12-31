@@ -150,7 +150,7 @@ theorem Rs_deriv_le {B s : ℝ} (hs : 0 ≤ Real.log 8 + s) (hB : s < B) :
 
 theorem exp_six_le : rexp 6 ≤ 670 := by
   have h := Real.exp_one_lt_d9
-  have e : rexp 6 = rexp 1 ^ 6 := by rw [← Real.exp_nat_mul]; norm_num
+  have e : rexp 6 = rexp 1 ^ 6 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [e]
   calc rexp 1 ^ 6 ≤ 2.7182818286 ^ 6 := by gcongr
     _ ≤ 670 := by norm_num
@@ -158,10 +158,10 @@ theorem exp_six_le : rexp 6 ≤ 670 := by
 theorem exp_two_point_five_le : rexp 2.5 ≤ 13.4 := by
   have h := Real.exp_one_lt_d9
   have hh : rexp 0.5 ≤ 1.65 := by
-    have e : rexp 0.5 ^ 2 = rexp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have e : rexp 0.5 ^ 2 = rexp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     nlinarith [Real.exp_pos 0.5]
   have e : rexp 2.5 = rexp 1 ^ 2 * rexp 0.5 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   rw [e]
   calc rexp 1 ^ 2 * rexp 0.5 ≤ 2.7182818286 ^ 2 * 1.65 := by gcongr
     _ ≤ 13.4 := by norm_num
@@ -254,7 +254,7 @@ theorem QC_antitoneOn (S₂ : ℝ) : AntitoneOn (fun s => QC s * rexp (-1 * s)) 
 
 theorem exp_nine_le : rexp 9 ≤ 8200 := by
   have h := Real.exp_one_lt_d9
-  have e : rexp 9 = rexp 1 ^ 9 := by rw [← Real.exp_nat_mul]; norm_num
+  have e : rexp 9 = rexp 1 ^ 9 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [e]
   calc rexp 1 ^ 9 ≤ 2.7182818286 ^ 9 := by gcongr
     _ ≤ 8200 := by norm_num

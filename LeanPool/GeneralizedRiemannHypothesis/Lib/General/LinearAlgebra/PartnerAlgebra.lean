@@ -30,17 +30,17 @@ variable {R a b n : Type} [CommRing R] [Fintype b] [Fintype n] (O : Subring R)
   {y : Matrix n b R} (e : b ⊕ a ≃ n) (k : GL n R)
 
 /-- For k in GL_n(R) and the indices split as b ⊔ a, the rows of k⁻¹ indexed by a. -/
-abbrev invLastRows := k⁻¹.1.submatrix (e ∘ .inr) id
+abbrev invLastRows := k⁻¹.val.submatrix (e ∘ .inr) id
 
 /-- For k in GL_n(R) and the indices split as b ⊔ a, the columns of k indexed by b. -/
-abbrev firstCols := k.1.submatrix id (e ∘ .inl)
+abbrev firstCols := k.val.submatrix id (e ∘ .inl)
 
 /-- Φ vanishes off the matrices x_k, Ψ off the y_k (k in GL_n(O); `invLastRows`, `firstCols`), and
 Φ(x_k) = χ(det k)Ψ(y_k) for all such k. -/
 structure IsPartner (χ : MulChar R ℂ) (Φ Ψ : _ → ℂ) where
   supp_left x : Φ x ≠ 0 → ∃ k ∈ intGL n O, x = invLastRows e k
   supp_right y : Ψ y ≠ 0 → ∃ k ∈ intGL n O, y = firstCols e k
-  apply_eq : ∀ k ∈ intGL n O, Φ (invLastRows e k) = χ k.1.det * Ψ (firstCols e k)
+  apply_eq : ∀ k ∈ intGL n O, Φ (invLastRows e k) = χ k.val.det * Ψ (firstCols e k)
 
 variable {O}
 attribute [local simp ←] submatrix_mul ext_iff map_inv
@@ -48,7 +48,7 @@ attribute [local simp] mem_intGL liftIntegralFn extend
 
 /-- For an invertible matrix k and a splitting of the indices into two blocks, the rows of k⁻¹
 indexed by the first block. -/
-abbrev invFirstRows := k⁻¹.1.submatrix (e ∘ .inl) id
+abbrev invFirstRows := k⁻¹.val.submatrix (e ∘ .inl) id
 
 omit [Fintype b] in
 lemma invFirstRows_mul_firstCols : invFirstRows e k * firstCols e k = 1 := by simp
@@ -62,7 +62,7 @@ lemma IsPrimitiveMatrix.mul_iff {x : Matrix b a R} : IsPrimitiveMatrix O y →
   use fun ⟨i, s, r, _⟩ ↦ .and ⟨(cast ?_ <| r.mul ·), i.mul⟩ ⟨.imp' (· * y) ?_, .imp' (· * s)
     ?_⟩ <;> simp +contextual [← s.mul_assoc, IsIntMatrix.mul, *]
 
-lemma isPrimitiveMatrix_iff_mem_intGL : IsPrimitiveMatrix O k.1 ↔
+lemma isPrimitiveMatrix_iff_mem_intGL : IsPrimitiveMatrix O k.val ↔
   k ∈ intGL n O := by simp [isPrimitiveMatrix_iff, Units.val_inj]
 
 omit [Fintype b] in
@@ -75,7 +75,8 @@ lemma exists_invLastRows_iff_transpose {x} : (∃ k ∈ intGL n O, x = invLastRo
   invTransposeGL.exists_congr' (invTransposeGL_mem_intGL · |>.and transpose_inj)
 
 lemma det_fromRows_invLastRows s :
-  ((fromRows s (invLastRows e k)).submatrix e.symm id).det * k.1.det = (s * firstCols e k).det := by
+  ((fromRows s (invLastRows e k)).submatrix e.symm id).det * k.val.det =
+      (s * firstCols e k).det := by
   let : Fintype a := Fintype.ofInjective (e ∘ Sum.inr) (e.injective.comp Sum.inr_injective)
   let lastCols : Matrix n a R := k.val.submatrix id (e ∘ Sum.inr)
   have lastBlock : invLastRows e k * lastCols = 1 := by
@@ -113,8 +114,9 @@ lemma firstCols_mul_invFirstRows (h : invLastRows e k * y = 0) :
   simpa [Matrix.add_mul, Matrix.mul_assoc, h] using congrArg (· * y) blocks
 
 lemma exists_firstCols_eq_mul O g (hg : g ∈ intGL b O) f (hf : f ∈ intGL a O) (hk : k ∈ intGL n O) :
-  ∃ j ∈ intGL n O, firstCols e j = firstCols e k * g.1 ∧ invLastRows e j = f.1 * invLastRows e k ∧
-  j.1.det * f.1.det = k.1.det * g.1.det := by
+  ∃ j ∈ intGL n O, firstCols e j = firstCols e k * g.val ∧ invLastRows e j = f.val *
+      invLastRows e k ∧
+  j.val.det * f.val.det = k.val.det * g.val.det := by
   let d : GL n R := reindexGL e (blockGL (g, f⁻¹))
   have hd : d ∈ intGL n O := by simp_all [d, reindex_equiv e]
   refine ⟨k * d, mul_mem hk hd, ?_, ?_, by simp [d, mul_assoc, Ring.inverse_mul_cancel]⟩
@@ -162,23 +164,25 @@ lemma lift_of_reduction {O : Subring F} (π : O →+* R) (_ : IsLocalHom π) (h�
     (e ∘ .inl) (y i) (surjInv hπ ∘ k i))
     (by convert k.isUnit; aesop (add simp surjInv_eq))).unit, rfl⟩, by simp⟩
   ⟨by simpa [↓exists_invLastRows_iff_transpose] using! fun _ _ ↦
-    L ∘ (exists_invLastRows_iff_transpose e).1 ∘ h.1 _, by simpa using! fun _ _ ↦ L ∘ h.2 _,
+    L ∘ (exists_invLastRows_iff_transpose e).1 ∘ h.supp_left _, by
+        simpa using! fun _ _ ↦ L ∘ h.supp_right _,
     fun | _, ⟨k, rfl⟩ => by
           simpa [hχ,
-            ↓← GeneralLinearGroup.val_det_apply, k.map_det, -coe_units_inv] using! h.3 (k.map π)⟩
+            ↓← GeneralLinearGroup.val_det_apply, k.map_det,
+            -coe_units_inv] using! h.apply_eq (k.map π)⟩
 
 include h
 
 omit [Fintype b] in
 /-- If Φ, Ψ are partners for χ, then χ(det g)·Φ(gx) = Φ(x) for all g in GL_a(O) and all a × n
 matrices x. -/
-lemma left_mul {g x} (m : g ∈ intGL a O) : χ g.1.det * Φ (g.1 * x) = Φ x := by
+lemma left_mul {g x} (m : g ∈ intGL a O) : χ g.val.det * Φ (g.val * x) = Φ x := by
   let : Fintype b := Fintype.ofInjective (e ∘ Sum.inl) (e.injective.comp Sum.inl_injective)
   grind +splitImp
     [inv_mem m, (exists_firstCols_eq_mul e · O 1), Matrix.mul_one, nonsing_inv_mul_cancel_left]
 
 omit [Fintype a] in
-lemma right_mul g (m : g ∈ intGL b O) y : Ψ (y * g.1) * χ g.1.det = Ψ y := by
+lemma right_mul g (m : g ∈ intGL b O) y : Ψ (y * g.val) * χ g.val.det = Ψ y := by
   let : Fintype a := Fintype.ofInjective (e ∘ Sum.inr) (e.injective.comp Sum.inr_injective)
   grind +splitImp
     [χ.apply_ne_zero_iff, inv_mem m, exists_firstCols_eq_mul e (f := 1), Matrix.one_mul,

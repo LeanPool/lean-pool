@@ -52,17 +52,17 @@ noncomputable def finiteExtensionPlaceDegreeDvdEquivOfAlgEquiv
     (e : L ≃ₐ[RatFunc K] M) (r : ℕ) :
     {P : {P : FiniteExtensionPlace K L //
           finiteExtensionPlaceDegree K L P ≤ r} //
-        finiteExtensionPlaceDegree K L P.1 ∣ r} ≃
+        finiteExtensionPlaceDegree K L P.val ∣ r} ≃
       {P : {P : FiniteExtensionPlace K M //
           finiteExtensionPlaceDegree K M P ≤ r} //
-        finiteExtensionPlaceDegree K M P.1 ∣ r} :=
+        finiteExtensionPlaceDegree K M P.val ∣ r} :=
   Equiv.subtypeEquiv
     (finiteExtensionPlaceDegreeLEEquivOfAlgEquiv K L M e r) (by
       intro P
-      change finiteExtensionPlaceDegree K L P.1 ∣ r ↔
+      change finiteExtensionPlaceDegree K L P.val ∣ r ↔
         finiteExtensionPlaceDegree K M
-          (finiteExtensionPlaceEquivOfAlgEquiv K L M e P.1) ∣ r
-      rw [finiteExtensionPlaceEquivOfAlgEquiv_degree K L M e P.1])
+          (finiteExtensionPlaceEquivOfAlgEquiv K L M e P.val) ∣ r
+      rw [finiteExtensionPlaceEquivOfAlgEquiv_degree K L M e P.val])
 
 /-- Every closed-place extension count is invariant under an equivalence of
 finite `K(X)`-algebras. -/
@@ -77,10 +77,10 @@ theorem finiteExtensionClosedPlaceExtensionCount_eq_of_algEquiv
   apply Fintype.sum_equiv
     (finiteExtensionPlaceDegreeDvdEquivOfAlgEquiv K L M e r)
   intro P
-  change finiteExtensionPlaceDegree K L P.1.1 =
+  change finiteExtensionPlaceDegree K L P.val.val =
     finiteExtensionPlaceDegree K M
-      (finiteExtensionPlaceEquivOfAlgEquiv K L M e P.1.1)
-  exact (finiteExtensionPlaceEquivOfAlgEquiv_degree K L M e P.1.1).symm
+      (finiteExtensionPlaceEquivOfAlgEquiv K L M e P.val.val)
+  exact (finiteExtensionPlaceEquivOfAlgEquiv_degree K L M e P.val.val).symm
 
 end
 

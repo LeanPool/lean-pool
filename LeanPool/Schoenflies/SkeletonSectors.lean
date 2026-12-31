@@ -1020,7 +1020,7 @@ theorem IsDrawing.not_three_localDirs_on_edge (h : IsDrawing G drawing)
   have hpre : ∀ dd : Plane, segment ℝ x (x + r • dd) ⊆ edgeArc drawing e →
       IsPreconnected (Subtype.val '' (φ ⁻¹' segment ℝ x (x + r • dd))) := by
     intro dd hsub
-    refine IsPreconnected.image ?_ _ continuous_subtype_val.continuousOn
+    refine IsPreconnected.image ?_ _ continuous_subtypeVal.continuousOn
     exact ((convex_segment x (x + r • dd)).isPreconnected).preimage_of_isClosedMap hφi hcm
       (by rw [hrange]; exact hsub)
   -- The parameter of `x`, and one parameter on each of the three branches.

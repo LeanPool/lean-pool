@@ -70,7 +70,8 @@ theorem IsMonomial.ne_zero {b : Nonpositive G K} (hb : IsMonomial b) : b ≠ 0 :
   obtain ⟨g, hg⟩ := hb
   intro hzero
   subst b
-  simp at hg
+  have h := congrArg Set.Nonempty hg
+  simp at h
 
 /-- A monomial has finite support. -/
 theorem IsMonomial.support_finite {b : Nonpositive G K} (hb : IsMonomial b) :

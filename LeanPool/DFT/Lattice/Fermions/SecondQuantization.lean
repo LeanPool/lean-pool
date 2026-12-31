@@ -61,7 +61,7 @@ lemma slater_perm (φ : Fin N → Fin M → ℝ) (τ : Fin N → Fin M) (σ : Eq
   rw [this, det_permute]
 
 lemma exists_perm_of_injective (s : Conf M N) {τ : Fin N → Fin M} (hinj : Function.Injective τ)
-    (hmem : ∀ k, τ k ∈ s.1) : ∃ σ : Equiv.Perm (Fin N), ∀ k, τ k = τs s (σ k) := by
+    (hmem : ∀ k, τ k ∈ s.val) : ∃ σ : Equiv.Perm (Fin N), ∀ k, τ k = τs s (σ k) := by
   choose f hf using fun k => τs_surj s (hmem k)
   have finj : Function.Injective f := by
     intro a b hab; apply hinj; rw [← hf a, ← hf b, hab]
@@ -78,8 +78,8 @@ lemma amp_self (s : Conf M N) : amp s (τs s) = 1 := by
     · simp [h, (τs_injective s).ne h]
   rw [this, det_one]
 
-lemma amp_of_not_mem (s : Conf M N) {τ : Fin N → Fin M} {k : Fin N} (hk : τ k ∉ s.1) : amp s τ =
-    0 := by
+lemma amp_of_not_mem (s : Conf M N) {τ : Fin N → Fin M} {k : Fin N} (hk : τ k ∉ s.val) :
+    amp s τ = 0 := by
   unfold amp slater
   apply det_eq_zero_of_row_eq_zero k
   intro j
@@ -97,7 +97,7 @@ lemma amp_antisym (c : Conf M N) : Antisym (fun τ => amp c τ) := fun τ σ => 
 lemma amp_tau_eq (s s' : Conf M N) : amp s' (τs s) = if s = s' then 1 else 0 := by
   split_ifs with h
   · subst h; exact amp_self s
-  · have : ∃ k, τs s k ∉ s'.1 := by
+  · have : ∃ k, τs s k ∉ s'.val := by
       by_contra hall
       push Not at hall
       apply h
@@ -106,7 +106,7 @@ lemma amp_tau_eq (s s' : Conf M N) : amp s' (τs s) = if s = s' then 1 else 0 :=
       · intro x hx
         obtain ⟨k, rfl⟩ := τs_surj s hx
         exact hall k
-      · rw [s.2, s'.2]
+      · rw [s.property, s'.property]
     obtain ⟨k, hk⟩ := this
     exact amp_of_not_mem s' hk
 
@@ -132,7 +132,7 @@ lemma antisym_expand {f : (Fin N → Fin M) → ℝ} (hf : Antisym f) (τ : Fin 
   · set S := Finset.univ.image τ
     have hS : S.card = N := by rw [Finset.card_image_of_injective _ hinj]; simp
     set s0 : Conf M N := ⟨S, hS⟩
-    have hmem : ∀ k, τ k ∈ s0.1 := fun k => Finset.mem_image_of_mem τ (Finset.mem_univ k)
+    have hmem : ∀ k, τ k ∈ s0.val := fun k => Finset.mem_image_of_mem τ (Finset.mem_univ k)
     obtain ⟨σ, hσ⟩ := exists_perm_of_injective s0 hinj hmem
     have hτ : τ = fun k => τs s0 (σ k) := funext hσ
     rw [Finset.sum_eq_single s0]

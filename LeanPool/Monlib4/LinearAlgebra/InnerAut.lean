@@ -45,7 +45,6 @@ section
 
 variable {n 𝕜 : Type _} [Fintype n] [Field 𝕜] [StarRing 𝕜]
 
-@[simp]
 theorem StarAlgEquiv.trace_preserving (f : Matrix n n 𝕜 ≃⋆ₐ[𝕜] Matrix n n 𝕜)
     (x : Matrix n n 𝕜) : (f x).trace = x.trace := by
   classical
@@ -548,9 +547,10 @@ theorem _root_.Matrix.diagonal.spectrum {𝕜 n : Type _} [Field 𝕜] [Fintype 
     [DecidableEq n] (A : n → 𝕜) :
     spectrum 𝕜 (toLin' (diagonal A : Matrix n n 𝕜)) = {x : 𝕜 | ∃ i : n, A i = x} := by
   simp_rw [Set.ext_iff, ← Module.End.hasEigenvalue_iff_mem_spectrum, ←
-    Module.End.has_eigenvector_iff_hasEigenvalue, toLin'_apply, funext_iff, mulVec,
-    diagonal_dotProduct, Pi.smul_apply, smul_eq_mul, mul_eq_mul_right_iff, ne_eq,
-    Set.mem_ofPred_eq, funext_iff, Pi.zero_apply, Classical.not_forall]
+    Module.End.has_eigenvector_iff_hasEigenvalue, toLin'_apply', mulVecLin_apply,
+    funext_iff, mulVec, diagonal_dotProduct, Pi.smul_apply, smul_eq_mul,
+    mul_eq_mul_right_iff, ne_eq, Set.mem_ofPred_eq, funext_iff, Pi.zero_apply,
+    Classical.not_forall]
   intro x
   constructor
   · rintro ⟨v, ⟨h, ⟨j, hj⟩⟩⟩
@@ -622,7 +622,7 @@ theorem _root_.Matrix.innerAut_commutes_with_map_lid_symm (U : Matrix.unitaryGro
         (TensorProduct.lid 𝕜 (Matrix n n 𝕜)).symm.toLinearMap =
       (TensorProduct.lid 𝕜 (Matrix n n 𝕜)).symm.toLinearMap ∘ₗ innerAut U := by
   simp_rw [LinearMap.ext_iff, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, TensorProduct.lid_symm_apply, TensorProduct.map_tmul,
+    LinearEquiv.coe_toLinearMap, TensorProduct.lid_symm_apply, TensorProduct.map_tmul,
     one_apply_eq_self]
   simp_all
 
@@ -634,7 +634,7 @@ theorem _root_.Matrix.innerAut_commutes_with_lid_comm (U : Matrix.unitaryGroup n
         (TensorProduct.lid 𝕜 (Matrix n n 𝕜)).toLinearMap ∘ₗ
           (TensorProduct.comm 𝕜 (Matrix n n 𝕜) 𝕜).toLinearMap := by
   simp_rw [TensorProduct.ext_iff', LinearMap.comp_apply, TensorProduct.map_apply,
-    LinearEquiv.coe_coe, TensorProduct.comm_tmul, TensorProduct.lid_tmul,
+    LinearEquiv.coe_toLinearMap, TensorProduct.comm_tmul, TensorProduct.lid_tmul,
     one_apply_eq_self, _root_.map_smul, forall₂_true_iff]
 
 theorem _root_.Matrix.innerAut_comp_inj (U : Matrix.unitaryGroup n 𝕜)
@@ -670,7 +670,7 @@ theorem _root_.Matrix.unitaryGroup.conj_mem [Fintype n] [DecidableEq n]
         rw [Matrix.conj_mul]
         rfl
     _ = 1 := by
-        rw [U.2.2]
+        rw [U.property.2]
         simp [Matrix.conj_one]
 
 /-- Entrywise conjugate of a unitary matrix as a unitary. -/

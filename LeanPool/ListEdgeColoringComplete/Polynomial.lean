@@ -143,7 +143,10 @@ theorem graphPoly_eq [Fintype V] (f : V ≃ Fin n) :
 
 theorem expo_inr [Fintype V] (f : V ≃ Fin n) (P : V → Equiv.Perm (Fin n)) (u : V) :
     expo f P (Sum.inr u) = P u (f u) := by
-  simp only [expo, Finsupp.finsetSum_apply, Finsupp.single_apply, starMember_eq_inr]
+  have hmember (w : V) (k : Fin n) :
+      Sum.inr u = starMember f w k ↔ w = u ∧ k = f w :=
+    eq_comm.trans (starMember_eq_inr f w u k)
+  simp only [expo, sum_apply, Finsupp.single_apply, hmember]
   rw [Fintype.sum_eq_single u, Fintype.sum_eq_single (f u)]
   · simp
   · intro k hk
@@ -155,7 +158,11 @@ theorem expo_inl [Fintype V] (f : V ≃ Fin n) (P : V → Equiv.Perm (Fin n)) (a
     (hab : s(a, b) ∈ (⊤ : SimpleGraph V).edgeSet) :
     expo f P (Sum.inl ⟨s(a, b), hab⟩) = P a (f b) + P b (f a) := by
   have hne : a ≠ b := by simpa using hab
-  simp only [expo, Finsupp.finsetSum_apply, Finsupp.single_apply, starMember_eq_inl]
+  have hmember (w : V) (k : Fin n) :
+      Sum.inl ⟨s(a, b), hab⟩ = starMember f w k ↔
+        (w = a ∧ k = f b) ∨ (w = b ∧ k = f a) :=
+    eq_comm.trans (starMember_eq_inl f w a b k hab)
+  simp only [expo, sum_apply, Finsupp.single_apply, hmember]
   rw [Fintype.sum_eq_add a b hne, Fintype.sum_eq_single (f b), Fintype.sum_eq_single (f a)]
   · simp [hne, Ne.symm hne]
   · intro k hk
@@ -218,7 +225,7 @@ theorem coeff_graphPoly_certificate [Fintype V] (f : V ≃ Fin n) :
   rw [Finset.sum_eq_single (canonicalPerm f)]
   · simp
   · intro P _ hP
-    exact ite_eq_right_iff.mpr fun h => absurd (eq_canonicalPerm_of_expo_eq f P h) hP
+    exact ite_eq_right_iff.mpr fun h => absurd (eq_canonicalPerm_of_expo_eq f P h.symm) hP
   · simp
 
 theorem coeff_graphPoly_certificate_ne_zero [Fintype V] (f : V ≃ Fin n) :

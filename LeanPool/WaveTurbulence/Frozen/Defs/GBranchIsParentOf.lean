@@ -34,7 +34,7 @@ variable {w : ℕ}
 
 /-- `b` is the parent of the leaf `ℓ`. -/
 def GBranch.IsParentOf {w : ℕ} {tree : Fin w → TTree} (b : GBranch tree) (ℓ : GLeaf tree) : Prop :=
-  ℓ.1.1 = b.1.1 ∧ ∃ i : Fin 3, ℓ.1.2 = b.1.2 ++ [i]
+  ℓ.val.1 = b.val.1 ∧ ∃ i : Fin 3, ℓ.val.2 = b.val.2 ++ [i]
 
 end Kernels
 end WaveTurbulence

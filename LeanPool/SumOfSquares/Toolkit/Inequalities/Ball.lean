@@ -215,6 +215,7 @@ private theorem sum_sum_ite [DecidableEq σ] {a b : ℕ} {α : σ →₀ ℕ} (h
   have h := coeff_sum_X_pow_of_fintype (R := ℝ) α (a + b)
   rw [pow_add, sum_X_pow, sum_X_pow, sum_mul_sum] at h
   simp only [monomial_mul_monomial, mul_one, coeff_sum, MvPolynomial.coeff_monomial] at h
+  simp_rw [eq_comm (a := tdeg _ + tdeg _)]
   rw [h, ite_eq_left (by rw [← hα, Finsupp.degree_apply]; rfl)]
 
 /-- Summing `h (deg I + deg J)` over pairs of tuples counts each `α` of degree `a + b` with

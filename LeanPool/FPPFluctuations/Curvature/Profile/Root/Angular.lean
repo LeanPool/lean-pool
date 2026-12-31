@@ -38,7 +38,7 @@ private theorem profileRoot_sublinear_eventually {C d p : ℝ} (hd : 0 < d) (hp 
 /-- Under polynomially sublinear width bounds, the angular tolerance can be enforced
 at a growing test level without losing a uniform radius cutoff. -/
 theorem exists_profileRoot_angle_control (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 2)) {a A D G β K e : ℝ}
     (ha : 0 < a) (hA : 0 < A) (hD : 0 < D) (hG : 0 < G)
     (hβ : 0 ≤ β) (hβ' : β < 1) (hK : 0 < K) (he : 0 < e)
@@ -60,12 +60,12 @@ theorem exists_profileRoot_angle_control (μ : PtNorm 1)
   have hη : 0 < η := by dsimp [η]; linarith
   have hγ : 0 ≤ γ := add_nonneg hβ hη.le
   have hγ' : γ < 1 := by dsimp [γ, η]; linarith
-  let U := |slopeCost μ 0| + (5 / 4) * μ.1 (pt2 0 1)
-  have hV : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg μ.1 _
+  let U := |slopeCost μ 0| + (5 / 4) * μ.val (pt2 0 1)
+  have hV : 0 ≤ μ.val (pt2 0 1) := apply_nonneg μ.val _
   have hU : 0 ≤ U := by dsimp [U]; positivity
   let L := 2 * (D + 2 * A) / a
   have hL : 0 < L := by dsimp [L]; positivity
-  let V := (D + μ.1 (pt2 0 1) * L) * G
+  let V := (D + μ.val (pt2 0 1) * L) * G
   let H := 1 + 4 * U / κ
   have hH : 1 ≤ H := le_add_of_nonneg_right (by positivity)
   have hH₀ : 0 < H := zero_lt_one.trans_le hH

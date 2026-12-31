@@ -81,11 +81,11 @@ theorem exists_equation_with_differentialAt_eq
   obtain ⟨c, hc⟩ :=
     coordinate_mem_affineConormalSpace_exists_finsupp y ξ I hξ
   let h : MvPolynomial (Fin n) k :=
-    ∑ p ∈ c.support, MvPolynomial.C (c p) * p.1
+    ∑ p ∈ c.support, MvPolynomial.C (c p) * p.val
   refine ⟨h, ?_, fun i => ?_⟩
   · apply Ideal.sum_mem
     intro p hp
-    exact I.mul_mem_left _ p.2
+    exact I.mul_mem_left _ p.property
   · rw [hc i]
     simp only [h, differentialAt, map_sum, MvPolynomial.pderiv_mul,
       MvPolynomial.pderiv_C, zero_mul, zero_add,

@@ -72,7 +72,7 @@ private lemma local_cone {v} (hv : ψ.Unramified v) :
   · intro x
     rw [← Complex.ofReal_natCast, Complex.norm_cpow_eq_rpow_re_of_pos (by positivity),
       Complex.neg_re, Complex.ofReal_re]
-    exact Real.rpow_lt_one_of_one_lt_of_neg hq (neg_neg_of_pos (zero_lt_one.trans x.2))
+    exact Real.rpow_lt_one_of_one_lt_of_neg hq (neg_neg_of_pos (zero_lt_one.trans x.property))
 
 open scoped Classical in
 private def cycleL : ℂ → ℂ :=
@@ -88,7 +88,7 @@ private lemma cycle_cone (hS : ∀ v ∉ S, ψ.Unramified v) :
     simp only [Finset.prod_apply, f, cycleL]
     simp_rw [Finset.prod_comm (t := Finset.range (orderOf ψ))]
     exact tendsto_finsetProd _ (fun i _ =>
-      ((ψ ^ i).isL_proof S).euler x (by simpa using (show 1 < (x:ℝ) from x.2)))
+      ((ψ ^ i).isL_proof S).euler x (by simpa using (show 1 < (x:ℝ) from x.property)))
   · refine Eventually.of_forall fun T => ringCone.prod_mem fun v _ => ?_
     unfold f
     by_cases hv : v ∈ S
@@ -124,7 +124,7 @@ private lemma cycle_order (hS : ∀ v ∉ S, ψ.Unramified v) (hne : S.Nonempty)
   have hc : (fun x : Ray => F x) ∈ ringCone := by
     convert ψ.cycle_cone S hS using 1
     funext x
-    exact he (by exact_mod_cast (show 1 < (x:ℝ) from x.2).ne')
+    exact he (by exact_mod_cast (show 1 < (x:ℝ) from x.property).ne')
   have h2 : F 2 ≠ 0 := by
     rw [he (by norm_num), cycleL, Finset.prod_apply]
     exact Finset.prod_ne_zero_iff.mpr fun i _ => L_ne_proof _ _ _ (by norm_num)

@@ -65,10 +65,10 @@ structure ChordData (Γ : Painting S) (r : Set S) (u v : S) (F C₁ C₂ Δ₁ �
 
 /-- The class of cells inside a set. -/
 noncomputable def inside (Γ : Painting S) (Δ : Set S) : Finset (CellT Γ)
-  := open Classical in Finset.univ.filter fun c => c.1 ⊆ Δ
+  := open Classical in Finset.univ.filter fun c => c.val ⊆ Δ
 
 omit [T2Space S] in
-theorem mem_inside {Δ : Set S} {c : CellT Γ} : c ∈ inside Γ Δ ↔ c.1 ⊆ Δ := by simp [inside]
+theorem mem_inside {Δ : Set S} {c : CellT Γ} : c ∈ inside Γ Δ ↔ c.val ⊆ Δ := by simp [inside]
 
 theorem exists_chordData [ConnectedSpace S] (hS : IsSurface S) (h : CellHyps Γ) {r : Set S} {u v :
   S} (hr : r ∈ Γ.regions) (hu : u ∈ closure r \ r) (hv : v ∈ closure r \ r) (huN : u ∈ Γ.N)
@@ -205,9 +205,9 @@ theorem chord_chg (hS : IsSurface S) (h : CellHyps Γ) (sys : ArcSystem cellOf f
     refine chord_part hS D.disc h2 hX hXu hXi hXb hCx' hC hwr (fun h3 => hwF
       (hsub h3)) hw.1 ⟨hwΔ, fun h3 => ?_⟩
     exact (D.bdry h3).elim hwF fun hb => region_off_bd hr hwr hb
-  have hgap : ∀ g : GapT Γ, (g.1 ⊆ C₁ → (cellOf g ∈ inside Γ Δ ↔ Δ₁ ⊆ Δ)) ∧ (g.1 ⊆ C₂ →
+  have hgap : ∀ g : GapT Γ, (g.val ⊆ C₁ → (cellOf g ∈ inside Γ Δ ↔ Δ₁ ⊆ Δ)) ∧ (g.val ⊆ C₂ →
     (cellOf g ∈ inside Γ Δ ↔ Δ₂ ⊆ Δ)) := fun g => by
-    obtain ⟨c, a, b, hG⟩ := id g.2
+    obtain ⟨c, a, b, hG⟩ := id g.property
     obtain ⟨z, hz⟩ := line_inner_nonempty hG.2.1
     have hzN : z ∉ Γ.N := hG.not_mem_N hz.1 (fun e => hz.2 (.inl e)) (fun e => hz.2 (.inr e))
     have hzF := off_curve D hG hz.1 hzN
@@ -228,8 +228,8 @@ theorem chord_chg (hS : IsSurface S) (h : CellHyps Γ) (sys : ArcSystem cellOf f
   have hvA : v ∈ Γ.N ∩ (closure r \ r) := ⟨hvN, hsub₁ C.line₁.right_mem⟩
   have hfin : (Γ.N ∩ (closure r \ r)).Finite := Γ.finite_N.subset inter_subset_left
   have harc : ∀ {g : GapT Γ}, faceOf g = closure r \ r → IsArcOf (closure r \ r) (Γ.N ∩
-    (closure r \ r)) g.1 := fun {g} hg => by
-    obtain ⟨c', u', v', hG'⟩ := id g.2
+    (closure r \ r)) g.val := fun {g} hg => by
+    obtain ⟨c', u', v', hG'⟩ := id g.property
     exact gap_arc_face hG' (hg ▸ (faceOf_spec hS h g).2)
   constructor
   · intro hc
@@ -262,7 +262,7 @@ theorem chord_chg (hS : IsSurface S) (h : CellHyps Γ) (sys : ArcSystem cellOf f
     have hab : a ≠ b := by
       intro e
       have e' : L₁ = L₂ := congrArg Subtype.val e
-      obtain ⟨c', s, t, hG'⟩ := a.2
+      obtain ⟨c', s, t, hG'⟩ := a.property
       obtain ⟨z, hz⟩ := line_inner_nonempty hG'.2.1
       have hzN : z ∉ Γ.N := hG'.not_mem_N hz.1 (fun e => hz.2 (.inl e)) (fun e => hz.2 (.inr e))
       have hzu : z ∈ ({u, v} : Set S) := C.inter.subset ⟨h4 hz.1, h7 (e' ▸ hz.1)⟩

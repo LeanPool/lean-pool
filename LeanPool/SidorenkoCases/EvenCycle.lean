@@ -55,7 +55,7 @@ theorem trace_le_cycle_count {W : Type} [Fintype W] [DecidableEq W]
       Nat.card (cycleGraph (n + 3) →g G) := by
   classical
   let F (x : Σ r : W, {p : G.Walk r r // p.length = n + 3}) :=
-    cycleHomOfWalk x.2.1 x.2.2
+    cycleHomOfWalk x.2.val x.2.property
   have inj : Function.Injective F := by
     rintro ⟨r, p, hp⟩ ⟨s, q, hq⟩ h
     have he (i : Fin (n + 3)) : p.getVert i.val = q.getVert i.val :=

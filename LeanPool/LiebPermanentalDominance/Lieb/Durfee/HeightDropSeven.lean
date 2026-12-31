@@ -7,6 +7,7 @@ module
 
 public import LeanPool.LiebPermanentalDominance.Lieb.BoundedBox.SharpWidthDrop
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Fintype.CardEmbedding
 
 /-!
 # First-row height drop for all cores of height `2 ≤ h ≤ 7`
@@ -485,14 +486,14 @@ theorem mVal_full_le_q_mul_single {s q : ℕ} (a : (Fin s → Fin q) → ℂ)
   let eS : {l : Fin s // l ∉ msupp M} ⊕ Fin q ≃ Fin s :=
     (Equiv.sumCongr (Equiv.refl _) eL).trans (Equiv.sumCompl (fun l => l ∉ msupp M))
   have heS_inr : ∀ j : Fin q, eS (Sum.inr j) = σ j := fun j => rfl
-  have heS_inl : ∀ l : {l : Fin s // l ∉ msupp M}, eS (Sum.inl l) = l.1 := fun l => rfl
+  have heS_inl : ∀ l : {l : Fin s // l ∉ msupp M}, eS (Sum.inl l) = l.val := fun l => rfl
   -- Merge `(f_out, c)` into `Fin s → Fin q`
   let merge : ({l : Fin s // l ∉ msupp M} → Fin q) → (Fin q → Fin q) → (Fin s → Fin q) :=
     fun f_out c l => Sum.elim f_out c (eS.symm l)
   have hmerge_σ : ∀ f_out c j, merge f_out c (σ j) = c j := by
     intro f_out c j
     simp only [merge, ← heS_inr j, Equiv.symm_apply_apply, Sum.elim_inr]
-  have hmerge_out : ∀ f_out c (l : {l : Fin s // l ∉ msupp M}), merge f_out c l.1 = f_out l := by
+  have hmerge_out : ∀ f_out c (l : {l : Fin s // l ∉ msupp M}), merge f_out c l.val = f_out l := by
     intro f_out c l
     simp only [merge, ← heS_inl l, Equiv.symm_apply_apply, Sum.elim_inl]
   have hsum_split : ∀ (F : (Fin s → Fin q) → ℂ),
@@ -516,10 +517,10 @@ theorem mVal_full_le_q_mul_single {s q : ℕ} (a : (Fin s → Fin q) → ℂ)
     rw [← Fintype.sum_prod_type']
     let eQ : (({j : Fin q // j ≠ j₀} → Fin q) × Fin q) ≃ (Fin q → Fin q) :=
       { toFun := fun p => ins p.2 p.1
-        invFun := fun c => (fun j => c j.1, c j₀)
+        invFun := fun c => (fun j => c j.val, c j₀)
         left_inv := fun ⟨c', x⟩ => by
           ext j
-          · simp [ins, j.2]
+          · simp [ins, j.property]
           · simp [ins]
         right_inv := fun c => by
           funext j; by_cases hj : j = j₀ <;> simp [ins, hj] }
@@ -667,7 +668,7 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
   rw [← Fintype.card_coe]
   let invM (f : {j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀}) : Fin s → Option (Fin q) :=
     fun l => if l = l₀ then some j₀
-      else if h : ∃ j : {j : Fin q // j ≠ j₀}, (f j).1 = l then some h.choose.1 else none
+      else if h : ∃ j : {j : Fin q // j ≠ j₀}, (f j).val = l then some h.choose.val else none
   have hinvM_mem : ∀ f, invM f ∈ Fq.filter (fun M => M l₀ = some j₀) := by
     intro f
     simp only [Finset.mem_filter, Fq, Finset.mem_univ, true_and]
@@ -680,11 +681,11 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
       · simp only [hl1, hl2, ↓reduceIte] at h1 h2
         split_ifs at h2 with hex2
         have := Option.some_injective _ (h1.trans h2.symm)
-        exact absurd this.symm hex2.choose.2
+        exact absurd this.symm hex2.choose.property
       · simp only [hl1, hl2, ↓reduceIte] at h1 h2
         split_ifs at h1 with hex1
         have := Option.some_injective _ (h1.trans h2.symm)
-        exact absurd this hex1.choose.2
+        exact absurd this hex1.choose.property
       · simp only [hl1, hl2, ↓reduceIte] at h1 h2
         split_ifs at h1 with hex1
         split_ifs at h2 with hex2
@@ -692,7 +693,7 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
           Subtype.ext (Option.some_injective _ (h1.trans h2.symm))
         rw [← hex1.choose_spec, ← hex2.choose_spec, hjeq]
     have hsupp : msupp (invM f) = insert l₀ (univ.image (fun j : {j : Fin q // j ≠ j₀} =>
-      (f j).1)) := by
+      (f j).val)) := by
       ext l
       simp only [msupp, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
         Finset.mem_image, invM]
@@ -700,9 +701,9 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
       · simp [hl]
       · simp only [hl, ↓reduceIte, false_or]
         split_ifs with h <;> simp [h]
-    have hnotmem : l₀ ∉ univ.image (fun j : {j : Fin q // j ≠ j₀} => (f j).1) := by
+    have hnotmem : l₀ ∉ univ.image (fun j : {j : Fin q // j ≠ j₀} => (f j).val) := by
       simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]
-      intro j; exact (f j).2
+      intro j; exact (f j).property
     have hcard : (msupp (invM f)).card = q := by
       rw [hsupp, Finset.card_insert_of_notMem hnotmem,
         Finset.card_image_of_injective _ (fun j1 j2 h => f.injective (Subtype.ext h)),
@@ -714,19 +715,19 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
       {j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀} :=
     have hMF : M ∈ Fq := (Finset.mem_filter.1 hM).1
     have hMl0 : M l₀ = some j₀ := (Finset.mem_filter.1 hM).2
-    ⟨fun j => ⟨(hex M hMF j.1).choose, fun h => by
-      have hspec := (hex M hMF j.1).choose_spec
+    ⟨fun j => ⟨(hex M hMF j.val).choose, fun h => by
+      have hspec := (hex M hMF j.val).choose_spec
       rw [h, hMl0] at hspec
-      exact j.2 (Option.some_injective _ hspec).symm⟩,
+      exact j.property (Option.some_injective _ hspec).symm⟩,
     fun j1 j2 h => Subtype.ext (by
-      have h1 := (hex M hMF j1.1).choose_spec
-      have h2 := (hex M hMF j2.1).choose_spec
-      have heq : (hex M hMF j1.1).choose = (hex M hMF j2.1).choose := congrArg Subtype.val h
+      have h1 := (hex M hMF j1.val).choose_spec
+      have h2 := (hex M hMF j2.val).choose_spec
+      have heq : (hex M hMF j1.val).choose = (hex M hMF j2.val).choose := congrArg Subtype.val h
       rw [heq] at h1
       exact Option.some_injective _ (h1.symm.trans h2))⟩
   let e : {M // M ∈ Fq.filter (fun M => M l₀ = some j₀)} ≃
       ({j : Fin q // j ≠ j₀} ↪ {l : Fin s // l ≠ l₀}) :=
-    { toFun := fun M => toEmb M.1 M.2
+    { toFun := fun M => toEmb M.val M.property
       invFun := fun f => ⟨invM f, hinvM_mem f⟩
       left_inv := fun ⟨M, hM⟩ => by
         apply Subtype.ext
@@ -739,8 +740,8 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
         · subst hl; simp [hMl0]
         · simp only [hl, ↓reduceIte]
           split_ifs with h
-          · have hspec := (hex M hMF h.choose.1).choose_spec
-            have hval : (hex M hMF h.choose.1).choose = l := h.choose_spec
+          · have hspec := (hex M hMF h.choose.val).choose_spec
+            have hval : (hex M hMF h.choose.val).choose = l := h.choose_spec
             rw [hval] at hspec
             exact hspec.symm
           · symm
@@ -754,12 +755,12 @@ private theorem card_full_matching_fiber {s q : ℕ} (l₀ : Fin s) (j₀ : Fin 
         intro j
         apply Subtype.ext
         have hMF : invM f ∈ Fq := (Finset.mem_filter.1 (hinvM_mem f)).1
-        have hspec : invM f (hex (invM f) hMF j.1).choose = some j.1 :=
-          (hex (invM f) hMF j.1).choose_spec
-        change (hex (invM f) hMF j.1).choose = (f j).1
+        have hspec : invM f (hex (invM f) hMF j.val).choose = some j.val :=
+          (hex (invM f) hMF j.val).choose_spec
+        change (hex (invM f) hMF j.val).choose = (f j).val
         simp only [invM] at hspec
         split_ifs at hspec with hl0 hex1
-        · exact absurd (Option.some_injective _ hspec).symm j.2
+        · exact absurd (Option.some_injective _ hspec).symm j.property
         · have hjeq : hex1.choose = j := Subtype.ext (Option.some_injective _ hspec)
           exact (hjeq ▸ hex1.choose_spec).symm }
   rw [Fintype.card_congr e, Fintype.card_embedding_eq, Fintype.card_subtype_compl,
@@ -2056,13 +2057,12 @@ open scoped ComplexOrder
 /-- **Core positivity at `r = 6, q ∈ {8, 10}`**: for a tensor `a` on
 `(ℂ^q)^{⊗ s}` whose isotypic components lie in `(q^6)` and a symmetrized product `w`,
 `Φ_6(a, w) / 6^{\overline q} - Φ_{-q}(a, w) / (-q)^{\overline q} ≥ 0`. -/
-theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
-    (a : (Fin s → Fin (n + 2)) → ℂ)
-    (ha : ∀ γ : Nat.Partition s, centralProj (d := n + 2) γ *ᵥ a ≠ 0 →
-      (YoungDiagram.ofPartition γ).colLen 0 ≤ 6 ∧ (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2)
-    (w : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw : IsSymProdT w) :
-    0 ≤ mPhi a w (6 : ℂ) / ∏ k ∈ range (n + 2), ((6 : ℂ) + k) -
-      mPhi a w (-((n + 2 : ℕ) : ℂ)) / ∏ k ∈ range (n + 2), (-((n + 2 : ℕ) : ℂ) + k) := by
+theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10) (a : (Fin s → Fin (n + 2)) →
+    ℂ) (ha : ∀ γ : Nat.Partition s, centralProj (d := n + 2) γ *ᵥ a ≠ 0 →
+    (YoungDiagram.ofPartition γ).colLen 0 ≤ 6 ∧ (YoungDiagram.ofPartition γ).rowLen 0 ≤ n + 2) (w
+    : (Fin (n + 2) → Fin (n + 2)) → ℂ) (hw : IsSymProdT w) : 0 ≤ mPhi a w (6 : ℂ) / ∏ k ∈ range (n
+    + 2), ((6 : ℂ) + k) - mPhi a w (-((n + 2 : ℕ) : ℂ)) / ∏ k ∈ range (n + 2), (-((n + 2 : ℕ) : ℂ)
+    + k) := by
   have hwS : IsSymT w := isSymT_of_isSymProdT hw
   rw [mPhi_eq_sum_centralProj a w hwS, mPhi_eq_sum_centralProj a w hwS,
     Finset.sum_div, Finset.sum_div, ← Finset.sum_sub_distrib]
@@ -2085,10 +2085,9 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
   have hcpos : (0 : ℂ) ≤ c⁻¹ := by
     have : c⁻¹ = ((((n + 1).factorial : ℝ) ^ s)⁻¹ : ℝ) := by simp [c]
     rw [this]; exact Complex.zero_le_real.2 (by positivity)
-  have hH : ∀ z : ℂ, mPhi a' w z = c⁻¹ * ((-1) ^ (n + 2) * ∑ μ : Nat.Partition (s * (n + 1)),
-      ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-        skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν)
-          (1 - z - s - (n + 2)) * eigenW (dualTN a') w μ ν) := by
+  have hH : ∀ z : ℂ, mPhi a' w z = c⁻¹ * ((-1) ^ (n + 2) * ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν
+      : Nat.Partition (s * (n + 1) + (n + 2)), skewContentProd (YoungDiagram.ofPartition μ)
+      (YoungDiagram.ofPartition ν) (1 - z - s - (n + 2)) * eigenW (dualTN a') w μ ν) := by
     intro z
     rw [eq_inv_mul_iff_mul_eq₀ hc, ← mPhi_eq_sum_eigenW _ w hwS]
     have h := mPhi_hodge a' w hwS z
@@ -2104,8 +2103,7 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
   have hfpos : (0 : ℝ) < ((n + 2).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
   have hX : mPhi a' w (6 : ℂ) / P6 - mPhi a' w (-((n + 2 : ℕ) : ℂ)) / Pq =
       c⁻¹ * ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-        eigenW (dualTN a') w μ ν *
-          ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
+        eigenW (dualTN a') w μ ν * ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
               (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
             (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
               (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) := by
@@ -2154,13 +2152,12 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
       have := add_nonneg hrep hcorr
       simpa using this
     rw [hX, mSum_one_eq_eigenW a' w hwS, mSum_q_eq_eigenW a' w hwS]
-    have hcomb : c⁻¹ * (∑ μ, ∑ ν, eigenW (dualTN a') w μ ν *
-          ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-              (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
-            (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-              (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq)) -
-        ((c⁻¹ * ∑ μ, ∑ ν, eigenW (dualTN a') w μ ν *
-          (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n + 2
+    have hcomb : c⁻¹ * (∑ μ, ∑ ν, eigenW (dualTN a') w μ ν * ((-1) ^ (n + 2) * skewContentProd
+        (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
+        (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν)
+        (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq)) - ((c⁻¹ * ∑ μ, ∑ ν, eigenW (dualTN a') w μ
+        ν * (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card = n
+        + 2
            then (∑ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
              ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2), (i : ℂ)
            else 0)) / (s : ℂ) -
@@ -2170,13 +2167,11 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
              ((s : ℂ) - ((x.2 : ℂ) - x.1))
            else 0)) / (s.descFactorial (n + 2) : ℂ)) =
         c⁻¹ * ∑ μ : Nat.Partition (s * (n + 1)), ∑ ν : Nat.Partition (s * (n + 1) + (n + 2)),
-          eigenW (dualTN a') w μ ν *
-            (((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-                (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
-              (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-                (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) -
-             (if ((YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells).card =
-               n + 2
+          eigenW (dualTN a') w μ ν * (((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition
+          μ) (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 - (-1) ^ (n + 2) *
+          skewContentProd (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - (-((n + 2
+          : ℕ) : ℂ)) - s - (n + 2)) / Pq) - (if ((YoungDiagram.ofPartition ν).cells \
+          (YoungDiagram.ofPartition μ).cells).card = n + 2
               then (∑ x ∈ (YoungDiagram.ofPartition ν).cells \ (YoungDiagram.ofPartition μ).cells,
                 ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2), (i : ℂ)
               else 0) / (s : ℂ) +
@@ -2208,22 +2203,20 @@ theorem core_nonneg_six_exc {n s : ℕ} (hq : n + 2 = 8 ∨ n + 2 = 10)
         ((∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1)) : ℝ) : ℂ) := by
       rw [← skewContentProd_dual' _ _ s]; congr 1; push_cast; ring
     have hbr : ((-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-          (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 -
-        (-1) ^ (n + 2) * skewContentProd (YoungDiagram.ofPartition μ)
-          (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s - (n + 2)) / Pq) -
-        (if S.card = n + 2
+        (YoungDiagram.ofPartition ν) (1 - 6 - s - (n + 2)) / P6 - (-1) ^ (n + 2) * skewContentProd
+        (YoungDiagram.ofPartition μ) (YoungDiagram.ofPartition ν) (1 - (-((n + 2 : ℕ) : ℂ)) - s -
+        (n + 2)) / Pq) - (if S.card = n + 2
          then (∑ x ∈ S, ((s : ℂ) + (n + 2 : ℕ) - 1 - ((x.2 : ℂ) - x.1))) - ∑ i ∈ range (n + 2),
            (i : ℂ)
          else 0) / (s : ℂ) +
         (if S.card = n + 2
          then ∏ x ∈ S, ((s : ℂ) - ((x.2 : ℂ) - x.1))
          else 0) / (s.descFactorial (n + 2) : ℂ) =
-        (((∏ x ∈ S, ((6 : ℝ) + s + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) /
-            (∏ k ∈ range (n + 2), ((6 : ℝ) + k)) -
-          (∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / ((n + 2).factorial : ℝ) -
-          ((∑ x ∈ S, ((s : ℝ) + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) -
-            (∑ k ∈ range (n + 2), (k : ℝ))) / (s : ℝ) +
-          (∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial (n + 2) : ℝ) : ℝ) : ℂ) := by
+        (((∏ x ∈ S, ((6 : ℝ) + s + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) / (∏ k ∈ range (n + 2),
+          ((6 : ℝ) + k)) - (∏ x ∈ S, (1 - (s : ℝ) + ((x.2 : ℝ) - x.1))) / ((n + 2).factorial : ℝ)
+          - ((∑ x ∈ S, ((s : ℝ) + (n + 2 : ℕ) - 1 - ((x.2 : ℝ) - x.1))) - (∑ k ∈ range (n + 2), (k
+          : ℝ))) / (s : ℝ) + (∏ x ∈ S, ((s : ℝ) - ((x.2 : ℝ) - x.1))) / (s.descFactorial (n + 2) :
+          ℝ) : ℝ) : ℂ) := by
       rw [h1, h2, hPq, hP6R, ite_eq_left hcard, ite_eq_left hcard]
       have hs1 : ((-1 : ℂ)) ^ (n + 2) ≠ 0 := pow_ne_zero _ (by norm_num)
       have hf : ((n + 2).factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _

@@ -225,7 +225,7 @@ theorem setEdge_is_flip (n : ℕ) (a : Adj) (u v : Vert n) (present : Bool)
     have hflip : getAdj (setEdge a u.val v.val present) x.val y.val =
         (if x.val = u.val ∧ y.val = v.val ∨ x.val = v.val ∧ y.val = u.val
           then present else getAdj a x.val y.val) := by
-      exact getAdj_setEdge_of_lt hshape u.val v.val present x.val y.val x.2 y.2
+      exact getAdj_setEdge_of_lt hshape u.val v.val present x.val y.val x.isLt y.isLt
     rw [hflip]
     by_cases hc : x.val = u.val ∧ y.val = v.val ∨ x.val = v.val ∧ y.val = u.val
     · rcases hc with h | h

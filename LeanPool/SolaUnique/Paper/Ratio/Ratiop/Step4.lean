@@ -49,7 +49,7 @@ theorem step4
     {Pi : Set.Ici (1 : ℝ) → Measure (↥Q' × unitInterval)}
     (hPi : ∀ N : Set.Ici (1 : ℝ), IsBandMeasure Q p hp hpn b I hI mSeq vSeq v₁ v₂ H₁ H₂ Q' u₁ u₂
         cStar hset A E hAE
-      N N.2 (Pi N))
+      N N.property (Pi N))
     {s : ℕ → Set.Ici (1 : ℝ)} (hs : Tendsto s atTop atTop)
     {P : Measure (↥Q' × unitInterval)} [IsLocallyFiniteMeasure P]
     (hv : ∀ φ : C_c(↥Q' × unitInterval, ℝ),
@@ -72,7 +72,7 @@ theorem step4
   filter_upwards [hd] with x hx
   obtain ⟨hM, hd₁, hd₂, R, hR, ha, h26, hinf, hrec⟩ := hx
   let records := {k | IsRecordRadius Q m p hp hpn
-    ⟨x, hset.closure_subset (subset_closure x.2)⟩ R hR ha κ hκ θ hθ hθ' k}
+    ⟨x, hset.closure_subset (subset_closure x.property)⟩ R hR ha κ hκ θ hθ hθ' k}
   let l := (atTop : Filter ℕ) ⊓ 𝓟 records
   have : l.NeBot := frequently_mem_iff_neBot.mp (Nat.frequently_atTop_iff_infinite.mpr hinf)
   let r := fun k : ℕ => θ ^ k * R

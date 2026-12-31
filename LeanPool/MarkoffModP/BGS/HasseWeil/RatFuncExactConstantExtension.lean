@@ -43,6 +43,9 @@ variable (C S N : Type*) [Field C] [Field S] [Field N]
   [Algebra (RatFunc C) N] [Algebra C S]
   [FiniteDimensional C S] [IsGalois C S]
 
+-- Find scalar actions on tensor products through the algebra structures first.
+attribute [local instance high] Algebra.toSMul
+
 /-- The algebra structure from `C` to `N` used in the rat func exact constant extension
     construction. -/
 local instance constantAlgebra : Algebra C N :=

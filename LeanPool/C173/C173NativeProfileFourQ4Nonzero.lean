@@ -80,7 +80,7 @@ theorem nativeProfile_actual_q4_four_probe_pairing {Ω Ω' : Type}
   let J (t : Fin 4 → Horizon (H : ℝ)) := nativeProfileFourTimeKernel α κ (fun i ↦ (t i : ℝ))
   let B (i : Fin 4) (s : ℝ) := brightBridgeCovariance α T (a i) (b i) (c i) s
   have hJ : Continuous J := (nativeProfile_four_time_kernel_continuous α κ).comp
-    (continuous_pi (fun i ↦ continuous_subtype_val.comp (continuous_apply i)))
+    (continuous_pi (fun i ↦ continuous_subtypeVal.comp (continuous_apply i)))
   obtain ⟨M, hM⟩ := ((isCompact_univ : IsCompact (univ : Set (Fin 4 → Horizon (H :
     ℝ)))).image hJ.norm).bddAbove
   have hB (i : Fin 4) : Continuous (B i) := bright_bridge_covariance_continuous α T _ _ _

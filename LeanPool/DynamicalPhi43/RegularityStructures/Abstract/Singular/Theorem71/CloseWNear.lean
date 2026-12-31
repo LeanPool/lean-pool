@@ -66,12 +66,13 @@ theorem exists_abs_kGammaS_sub_gamma_apply_emb_le_close_win_near (𝒯 : Regular
         C * (max 1 CGam * CPi) * Cf * parabolicNorm (y - x) ^ (γ + 2 - polyDeg N' kk) *
           min (singularWeight timeZeroDist x) (singularWeight timeZeroDist y) ^
             (min α η - γ) := by
-  have hk' : (multiDeg kk.1 : ℝ) < γ + 2 := hk
+  have hk' : (multiDeg kk.val : ℝ) < γ + 2 := hk
   have hnie : ∀ i, i ∉ Set.range P.emb → (Pi.single i 1 : ι → ℝ) ∈ V → 𝒯.deg i < γ →
-      (multiDeg kk.1 : ℝ) ≠ 𝒯.deg i + 2 :=
-    fun i hp hiV hi => hni kk.1 hk' i hp (hVα i hiV) hi
-  obtain ⟨C, hC0, hC⟩ := exists_abs_tsum_polyUS_le_win_near hh hc hN kk.1 𝒯 η α hγ hdeg hαγ hαη hk'
-    (hnat kk.1 hk') P hV hVb hnie
+      (multiDeg kk.val : ℝ) ≠ 𝒯.deg i + 2 :=
+    fun i hp hiV hi => hni kk.val hk' i hp (hVα i hiV) hi
+  obtain ⟨C, hC0, hC⟩ :=
+    exists_abs_tsum_polyUS_le_win_near hh hc hN kk.val 𝒯 η α hγ hdeg hαγ hαη hk'
+    (hnat kk.val hk') P hV hVb hnie
   refine ⟨C, hC0, fun M f T Cf CPi CGam S I hreal hInt hIp hfV x y hx hy hd hW => ?_⟩
   obtain ⟨_, _, _, _, _, _, G⟩ := S.hgrowth
   obtain ⟨-, hb⟩ := hC M f T Cf CPi CGam S hreal.poly hfV hx hy hd hW
@@ -80,24 +81,24 @@ theorem exists_abs_kGammaS_sub_gamma_apply_emb_le_close_win_near (𝒯 : Regular
   have hN' : ∀ j, (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j < γ →
       ∀ k : Fin 4 →₀ ℕ, (multiDeg k : ℝ) < 𝒯.deg j + 2 → multiDeg k < N' :=
     fun j _ hj k hkj => hNγ k (by linarith)
-  have hSy := summable_singShellPairing_win_near 𝒯 γ η α hdeg hγ hαγ hαη hh hc kk.1 hk' P hN
-    (hni kk.1 hk') M f T Cf CPi CGam S hreal.poly hy
-  have hSe : ∀ l ∈ taylorIdx (γ + 2 - multiDeg kk.1), Summable fun n =>
-      M.singShellPairing h f x (kk.1 + l) n := by
+  have hSy := summable_singShellPairing_win_near 𝒯 γ η α hdeg hγ hαγ hαη hh hc kk.val hk' P hN
+    (hni kk.val hk') M f T Cf CPi CGam S hreal.poly hy
+  have hSe : ∀ l ∈ taylorIdx (γ + 2 - multiDeg kk.val), Summable fun n =>
+      M.singShellPairing h f x (kk.val + l) n := by
     intro l hl
     have hl' := (mem_taylorIdx_iff l).1 hl
-    have hkl : (multiDeg (kk.1 + l) : ℝ) < γ + 2 := by
-      have : multiDeg (kk.1 + l) = multiDeg kk.1 + multiDeg l := map_add _ _ _
+    have hkl : (multiDeg (kk.val + l) : ℝ) < γ + 2 := by
+      have : multiDeg (kk.val + l) = multiDeg kk.val + multiDeg l := map_add _ _ _
       rw [this]; push_cast; linarith
-    exact summable_singShellPairing_win_near 𝒯 γ η α hdeg hγ hαγ hαη hh hc (kk.1 + l) hkl P hN
+    exact summable_singShellPairing_win_near 𝒯 γ η α hdeg hγ hαγ hαη hh hc (kk.val + l) hkl P hN
       (hni _ hkl) M f T Cf CPi CGam S hreal.poly hx
   obtain ⟨-, heq⟩ := poly_bracketS_of_summable_growth hh hreal hInt hV hVb hdeg2 G hN'
     hNγ hIp S.hfT hfV x y kk hSy hSe hk
-  have hf1 : (1 : ℝ) ≤ multiFactorial kk.1 := by exact_mod_cast multiFactorial_pos kk.1
+  have hf1 : (1 : ℝ) ≤ multiFactorial kk.val := by exact_mod_cast multiFactorial_pos kk.val
   have habs : |(M.kGammaS h P I γ f y -
       M.gammaMap y x (M.kGammaS h P I γ f x)) (P.emb kk)| ≤
-        |∑' n, polyUS M h γ f x y kk.1 n| := by
-    rw [← heq, abs_mul, abs_of_nonneg (by linarith : (0 : ℝ) ≤ multiFactorial kk.1)]
+        |∑' n, polyUS M h γ f x y kk.val n| := by
+    rw [← heq, abs_mul, abs_of_nonneg (by linarith : (0 : ℝ) ≤ multiFactorial kk.val)]
     exact le_mul_of_one_le_right (abs_nonneg _) hf1
   exact habs.trans hb
 

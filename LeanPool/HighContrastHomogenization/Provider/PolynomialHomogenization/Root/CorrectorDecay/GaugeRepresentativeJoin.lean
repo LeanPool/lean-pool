@@ -38,13 +38,13 @@ theorem rawIdentityFamily_aeeq
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1)
+          ⇑(normalizedCenteredCoeff a abar hS).val)
     (hI : (symmPart (1 : Mat d)).PosDef)
     (aIdentity : Book.Ch03.CoeffFamily d)
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
         (⇑(geom.centeredCoeffSpace (1 : Mat d) hI
-          (exactGaugeCoeffSpace a abar hS)).1 : CoeffField d)) :
+          (exactGaugeCoeffSpace a abar hS)).val : CoeffField d)) :
     Book.Ch02.TriadicCoeffFamily.AEEq aRaw aIdentity := by
   intro Q
   unfold Book.Ch02.CoeffOn.AEEq
@@ -67,13 +67,13 @@ theorem rawIdentityCoeff_ae_global
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1)
+          ⇑(normalizedCenteredCoeff a abar hS).val)
     (hI : (symmPart (1 : Mat d)).PosDef)
     (aIdentity : Book.Ch03.CoeffFamily d)
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
         (⇑(geom.centeredCoeffSpace (1 : Mat d) hI
-          (exactGaugeCoeffSpace a abar hS)).1 : CoeffField d))
+          (exactGaugeCoeffSpace a abar hS)).val : CoeffField d))
     (Q : TriadicCube d) :
     (aRaw.coeffOn Q).toCoeffField =ᵐ[volume]
       (aIdentity.coeffOn Q).toCoeffField := by
@@ -97,7 +97,7 @@ theorem physicalPair_le_identityGaugePair
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          ⇑(normalizedCenteredCoeff a abar hS).1)
+          ⇑(normalizedCenteredCoeff a abar hS).val)
     (hCauchy : FiniteAffineCorrectionLocalCauchy aRaw)
     (hRawJoint : IsFiniteAffineCorrectionJointLocalEquation aRaw
       (finiteAffineCorrectionJointLocalLimit aRaw hCauchy))
@@ -106,7 +106,7 @@ theorem physicalPair_le_identityGaugePair
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
         (⇑(geom.centeredCoeffSpace (1 : Mat d) hI
-          (exactGaugeCoeffSpace a abar hS)).1 : CoeffField d))
+          (exactGaugeCoeffSpace a abar hS)).val : CoeffField d))
     (PhiIdentity : Vec d → NormalizedLocalH1Carrier d)
     (hIdentityJoint : IsFiniteAffineCorrectionJointLocalEquation
       aIdentity PhiIdentity)
@@ -129,7 +129,7 @@ theorem physicalPair_le_identityGaugePair
         ENNReal.ofReal r⁻¹ *
           negOneNorm (ellipsoid abar r)
             (fun x ↦ matVecMul (matSqrt (symmPart abar))⁻¹
-              (matVecMul ((a.1 x : Mat d) - skewPart abar)
+              (matVecMul ((a.val x : Mat d) - skewPart abar)
                   (e + gradPhi e a x) -
                 matVecMul (symmPart abar) e)) ≤
       ENNReal.ofReal
@@ -179,7 +179,7 @@ theorem physicalPair_le_identityGaugePair
     rw [hcoeffY, hgradY]
   have h₂ : (fun y ↦ matVecMul (matSqrt (symmPart abar))⁻¹
       (matVecMul
-          ((a.1 (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
+          ((a.val (matVecMul (Selection.normalizedRoot (symmPart abar)) y) : Mat d) -
             skewPart abar)
           (e + gradPhi e a
             (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) -
@@ -213,7 +213,7 @@ theorem physicalPair_le_identityGaugePair
     hS hr m hm
     (fun x ↦ matVecMul (matSqrt (symmPart abar)) (gradPhi e a x))
     (fun x ↦ matVecMul (matSqrt (symmPart abar))⁻¹
-      (matVecMul ((a.1 x : Mat d) - skewPart abar)
+      (matVecMul ((a.val x : Mat d) - skewPart abar)
           (e + gradPhi e a x) - matVecMul (symmPart abar) e))
     F G h₁ h₂ (by simpa only [Q] using hF)
       (by simpa only [Q] using hG)

@@ -6,7 +6,6 @@ Authors: Andrej Bauer
 module
 
 public import LeanPool.PartialCombinatoryAlgebras.CombinatoryAlgebra
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.SetLike
 
 /-! We derive from a given section-retraction `List α → α` the

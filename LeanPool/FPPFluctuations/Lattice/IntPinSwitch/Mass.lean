@@ -27,14 +27,14 @@ namespace FPPLattice
 
 theorem int_pin_switch_mass_le (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (μ : PtNorm 1) (N : ℕ) (hn : 2 ≤ N) (t p lam H κ sep : ℝ) (i a : ℤ)
-    (hκ : 0 < κ) (hp : |p| ≤ μ.1 (pt2 0 1) - 4 * κ)
+    (hκ : 0 < κ) (hp : |p| ≤ μ.val (pt2 0 1) - 4 * κ)
     (hsep : sep ≤ -(i : ℝ)) (hd : 0 < -(i : ℝ))
     (hH : H / 2 + 2 ≤ κ * -(i : ℝ))
     (hgeo : ∀ᵐ ω ∂P, ∀ y : ℤ, ∃ q : (latticeGraph 1).Walk (vtx 0 0) (vtx N y),
       IsStripWalk 0 N q ∧ q.IsPath ∧ (walkCost ω q : ℝ≥0∞) = stripTime 0 N ω (vtx 0 0) (vtx N y))
     (B : Set (Config 1))
     (hgood : ∀ ω ∉ B, IntPinCommonEndpoint μ N t p lam i 0 a ω ∧
-      (μ.1 (pt2 0 1) - 2 * κ) * -(i : ℝ) ≤
+      (μ.val (pt2 0 1) - 2 * κ) * -(i : ℝ) ≤
         (stripTime 0 N ω (vtx 0 i) (vtx 0 0)).toReal) :
     let C := intPinCompetition μ N t p lam i a
     let E := intPinSmallEvent μ N t p lam H i a ∩ intPinSmallEvent μ N t p lam H 0 a
@@ -97,7 +97,7 @@ theorem int_pin_switch_mass_le (P : Measure (Config 1)) [IsProbabilityMeasure P]
       dsimp [C, intPinCompetition, powCompetition]
       rw [mul_comm t (N : ℝ)]
     apply hns
-    exact pow_gain_switch_of_common_endpoint hn ω i 0 p (μ.1 (pt2 0 1)) κ
+    exact pow_gain_switch_of_common_endpoint hn ω i 0 p (μ.val (pt2 0 1)) κ
       (H / 2 + 2) lag sep C.F hκ hp (by simpa only [Int.cast_zero, zero_sub] using hsep)
       (by simpa only [Int.cast_zero, zero_sub] using hd)
       (by simpa only [Int.cast_zero, zero_sub] using hH) hlag

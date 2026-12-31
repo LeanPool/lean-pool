@@ -71,6 +71,6 @@ def frameSphereStereographicDiffeomorph :
     contMDiff_invFun := by
       intro z
       exact ((hs.2.2.2.2.1 z z.property).contMDiffAt
-        (e.open_source.mem_nhds z.property)).comp z (contMDiff_subtype_val (n := ∞) z) }
+        (e.open_source.mem_nhds z.property)).comp z (contMDiff_subtypeVal (n := ∞) z) }
 
 end AtiyahSinger

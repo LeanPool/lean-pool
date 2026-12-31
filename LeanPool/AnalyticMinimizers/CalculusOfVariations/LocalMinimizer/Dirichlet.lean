@@ -99,9 +99,9 @@ theorem isLocalMinimizerOn_of_forall_testFunction_le (hΩ : IsOpen Ω)
     IsLocalMinimizerOn F Ω (baseRepresentative U) := by
   intro V hV hVc hVΩ UV hUV φ
   have hsub : V ⊆ Ω := subset_closure.trans hVΩ
-  have hφV : tsupport φ.1.toFun ⊆ V := φ.2
+  have hφV : tsupport φ.val.toFun ⊆ V := φ.property
   let R := restrictCLM (n := n) (k := 1) (p := 2) hV.measurableSet hsub
-  let φΩ : TestFunctionOn n Ω := ⟨φ.1, hφV.trans hsub⟩
+  let φΩ : TestFunctionOn n Ω := ⟨φ.val, hφV.trans hsub⟩
   let W : H¹(Ω) := U + testFunctionToWkp φΩ
   -- The representative on `V` is the restriction of `U`, and likewise for the test function.
   have hUV' : UV = R U :=
@@ -136,13 +136,13 @@ theorem isLocalMinimizerOn_of_forall_testFunction_le (hΩ : IsOpen Ω)
       ae_restrict_of_ae_restrict_of_subset sdiff_subset
         (wkpGradientCLM_testFunctionToWkp_ae (p := 2) φΩ),
       ae_restrict_mem (hΩ.measurableSet.diff hV.measurableSet)] with x hx hφx hxV
-    have hzero : fderiv ℝ φ.1.toFun x = 0 :=
+    have hzero : fderiv ℝ φ.val.toFun x = 0 :=
       fderiv_of_notMem_tsupport ℝ fun h ↦ hxV.2 (hφV h)
-    have hgrad : ∇ φ.1.toFun x = 0 := by rw [gradient, hzero, map_zero]
+    have hgrad : ∇ φ.val.toFun x = 0 := by rw [gradient, hzero, map_zero]
     have hW : ∇ W x = ∇ U x := by
       calc
         ∇ W x = ∇ U x + ∇ (testFunctionToWkp φΩ : H¹(Ω)) x := hx
-        _ = ∇ U x + ∇ φ.1.toFun x := congrArg (∇ U x + ·) hφx
+        _ = ∇ U x + ∇ φ.val.toFun x := congrArg (∇ U x + ·) hφx
         _ = ∇ U x := by rw [hgrad, add_zero]
     rw [hW]
   -- Split both energies over `Ω` into the parts over `V` and over `Ω \ V`.

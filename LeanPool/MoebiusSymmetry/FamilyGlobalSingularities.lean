@@ -33,8 +33,11 @@ lemma family_critical_infinity_finite_false {m : ℕ} (hm : 0 < m) (α y : ℂ) 
   have hy := (familyProjective_infinity_finite hm α y).mp
     (familyProjectiveCritical_subset m α h)
   subst y
-  rw [sphereProjectiveEquiv_infinity, sphereProjectiveEquiv_finite,
-    familyProjectiveCritical_mk_iff, family_critical_mixed_iff] at h
+  have hinfinity : sphereProjectiveEquiv (∞ : Sphere) =
+      Projectivization.mk ℂ ![1, 0] (by simp) := sphereProjectiveEquiv_infinity
+  have hfinite (z : ℂ) : sphereProjectiveEquiv (z : Sphere) =
+      Projectivization.mk ℂ ![z, 1] (by simp) := sphereProjectiveEquiv_finite z
+  rw [hinfinity, hfinite, familyProjectiveCritical_mk_iff, family_critical_mixed_iff] at h
   exact family_mixed_not_singular hm α (star α) h
 
 /-- Exact classification of the global homogeneous Jacobian locus on the
@@ -44,11 +47,15 @@ theorem family_projective_critical_pair {m : ℕ} (hm : 2 ≤ m) {α : ℂ}
     (sphereProjectiveEquiv p, sphereProjectiveEquiv q) ∈ familyProjectiveCritical m α ↔
       (p = (0 : ℂ) ∧ q = (0 : ℂ)) ∨ (p = ∞ ∧ q = ∞) := by
   have hm0 : 0 < m := by omega
+  have hinfinity : sphereProjectiveEquiv (∞ : Sphere) =
+      Projectivization.mk ℂ ![1, 0] (by simp) := sphereProjectiveEquiv_infinity
+  have hfinite (z : ℂ) : sphereProjectiveEquiv (z : Sphere) =
+      Projectivization.mk ℂ ![z, 1] (by simp) := sphereProjectiveEquiv_finite z
   cases p using OnePoint.rec with
   | infty =>
       cases q using OnePoint.rec with
       | infty =>
-          rw [sphereProjectiveEquiv_infinity, familyProjectiveCritical_mk_iff,
+          rw [hinfinity, familyProjectiveCritical_mk_iff,
             family_critical_reciprocal_iff, family_infinity_singular_iff hm ha]
           simp
       | coe y =>
@@ -65,8 +72,7 @@ theorem family_projective_critical_pair {m : ℕ} (hm : 2 ≤ m) {α : ℂ}
             exact family_critical_infinity_finite_false hm0 (star α) x hs
           simp [hn]
       | coe y =>
-          rw [sphereProjectiveEquiv_finite, sphereProjectiveEquiv_finite,
-            familyProjectiveCritical_mk_iff, family_critical_affine_iff,
+          rw [hfinite, hfinite, familyProjectiveCritical_mk_iff, family_critical_affine_iff,
             family_affine_singular_iff hm ha]
           simp
 

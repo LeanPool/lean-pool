@@ -144,7 +144,7 @@ lemma S_join {i : Fin N} {s : Bool} {V : Set T} (hV : X.S i s ⊆ V) {x y : V}
   obtain ⟨⟨_, z⟩, ⟨rfl, hz⟩, rfl⟩ := hx
   obtain ⟨⟨i, z'⟩, ⟨rfl, hz'⟩, rfl⟩ := hy
   have h1 : ∀ t : I, X.B (i, (1 - t : ℝ) • z + (t : ℝ) • z') ∈ X.S i s := fun t =>
-    ⟨_, ⟨rfl, sg_convex hz hz' (by linarith [t.2.2]) t.2.1 (by ring)⟩, rfl⟩
+    ⟨_, ⟨rfl, sg_convex hz hz' (by linarith [t.property.2]) t.property.1 (by ring)⟩, rfl⟩
   exact
     ⟨⟨⟨fun t => ⟨_, hV (h1 t)⟩, (X.emb.continuous.comp (by fun_prop)).subtype_mk _⟩,
         Subtype.ext (by simp), Subtype.ext (by simp)⟩,
@@ -157,7 +157,7 @@ lemma S_null {i : Fin N} {s : Bool} {V : Set T} (hV : X.S i s ⊆ V) {x : V} (γ
   have hr : ∀ t, (γ t : T) ∈ range X.B := fun t => image_subset_range _ _ (hγ t)
   let b : I → Fin N × ℝ × ℝ := fun t => X.inv ⟨γ t, hr t⟩
   have hb : Continuous b :=
-    X.inv_cont.comp ((continuous_subtype_val.comp γ.continuous).subtype_mk _)
+    X.inv_cont.comp ((continuous_subtypeVal.comp γ.continuous).subtype_mk _)
   have hbf : ∀ t, X.B (b t) = γ t := fun t => X.B_inv _
   have hbi : ∀ t, (b t).1 = i ∧ Sg s (b t).2.2 := fun t =>
     by
@@ -167,7 +167,8 @@ lemma S_null {i : Fin N} {s : Bool} {V : Set T} (hV : X.S i s ⊆ V) {x : V} (γ
   have h1 :
     ∀ z : I × I, X.B (i, (1 - z.1 : ℝ) • (b z.2).2 + (z.1 : ℝ) • (b 0).2) ∈ X.S i s :=
     fun z =>
-    ⟨_, ⟨rfl, sg_convex (hbi _).2 (hbi _).2 (by linarith [z.1.2.2]) z.1.2.1 (by ring)⟩, rfl⟩
+    ⟨_, ⟨rfl, sg_convex (hbi _).2 (hbi _).2 (by linarith [z.1.property.2])
+      z.1.property.1 (by ring)⟩, rfl⟩
   have h2 : ∀ t, X.B (i, (b t).2) = γ t := fun t => by
     rw [← hbf t]
     exact congrArg X.B (Prod.ext (hbi t).1.symm rfl)
@@ -194,37 +195,37 @@ lemma S_null {i : Fin N} {s : Bool} {V : Set T} (hV : X.S i s ⊆ V) {x : V} (γ
 abbrev Face : Type := {U : Set T // ∃ x ∈ X.Lᶜ, U = pathComponentIn X.Lᶜ x}
 
 variable {X} in
-lemma Face.pc (v : X.Face) : IsPathConnected v.1 := by
+lemma Face.pc (v : X.Face) : IsPathConnected v.val := by
   obtain ⟨_, x, hx, rfl⟩ := v
   exact isPathConnected_pathComponentIn hx
 
 variable {X} in
-lemma Face.sub (v : X.Face) : v.1 ⊆ X.Lᶜ := by
+lemma Face.sub (v : X.Face) : v.val ⊆ X.Lᶜ := by
   obtain ⟨_, x, hx, rfl⟩ := v
   exact pathComponentIn_subset
 
 variable {X} in
-lemma Face.isOpen [LocallyPathConnectedSpace T] (v : X.Face) : IsOpen v.1 := by
+lemma Face.isOpen [LocallyPathConnectedSpace T] (v : X.Face) : IsOpen v.val := by
   obtain ⟨_, x, hx, rfl⟩ := v
   exact X.closed.isOpen_compl.pathComponentIn _
 
 variable {X} in
 /-- a path connected set off the lines that meets a face lies in it -/
 lemma Face.absorb (v : X.Face) {A : Set T} (hA : IsPathConnected A) (hAL : A ⊆ X.Lᶜ) {x : T}
-    (hx : x ∈ A) (hv : x ∈ v.1) : A ⊆ v.1 :=
+    (hx : x ∈ A) (hv : x ∈ v.val) : A ⊆ v.val :=
   by
   obtain ⟨_, y, hy, rfl⟩ := v
   change A ⊆ pathComponentIn X.Lᶜ y
   rw [← pathComponentIn_congr hv]
   exact hA.subset_pathComponentIn hx hAL
 
-lemma Face.uniq {v v' : X.Face} {x : T} (h : x ∈ v.1) (h' : x ∈ v'.1) : v = v' :=
+lemma Face.uniq {v v' : X.Face} {x : T} (h : x ∈ v.val) (h' : x ∈ v'.val) : v = v' :=
   Subtype.ext ((v'.absorb v.pc v.sub h h').antisymm (v.absorb v'.pc v'.sub h' h))
 
 /-- the face of a point -/
 def face {x : T} (hx : x ∉ X.L) : X.Face := ⟨_, x, hx, rfl⟩
 
-lemma mem_face {x : T} (hx : x ∉ X.L) : x ∈ (X.face hx).1 := mem_pathComponentIn_self hx
+lemma mem_face {x : T} (hx : x ∉ X.L) : x ∈ (X.face hx).val := mem_pathComponentIn_self hx
 
 lemma S_pc (i : Fin N) (s : Bool) : IsPathConnected (X.S i s) :=
   by
@@ -232,10 +233,10 @@ lemma S_pc (i : Fin N) (s : Bool) : IsPathConnected (X.S i s) :=
   obtain ⟨q, hq⟩ :=
     X.S_join (V := univ) (subset_univ _) (x := ⟨_, trivial⟩) (y := ⟨y, trivial⟩)
       (X.m_mem i s) hy
-  exact ⟨q.map continuous_subtype_val, hq⟩
+  exact ⟨q.map continuous_subtypeVal, hq⟩
 
-lemma S_face {i : Fin N} {s : Bool} {v : X.Face} {x : T} (h : x ∈ X.S i s) (hv : x ∈ v.1) :
-    X.S i s ⊆ v.1 :=
+lemma S_face {i : Fin N} {s : Bool} {v : X.Face} {x : T} (h : x ∈ X.S i s) (hv : x ∈ v.val) :
+    X.S i s ⊆ v.val :=
   v.absorb (X.S_pc i s) (X.S_sub i s) h hv
 
 /-- the crossing of a center line -/
@@ -269,28 +270,28 @@ lemma wt_S {K : Type} [CommGroup K] (w : Fin N → K) {i : Fin N} {s : Bool} {x 
 **Extension of cocycles.** Given are a base point `a v` in each face, and paths `κ` in the faces
 from the base points to the sides of the strips. The homomorphisms `φ v` and the values `w i` are
 arbitrary. -/
-theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : X.Face, v.1)
-    (κ : ∀ (v : X.Face) (i s) (h : X.m i s ∈ v.1), Path (a v) ⟨X.m i s, h⟩)
-    (φ : ∀ v : X.Face, FundamentalGroup v.1 (a v) →* K) (w : Fin N → K) :
+theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : X.Face, v.val)
+    (κ : ∀ (v : X.Face) (i s) (h : X.m i s ∈ v.val), Path (a v) ⟨X.m i s, h⟩)
+    (φ : ∀ v : X.Face, FundamentalGroup v.val (a v) →* K) (w : Fin N → K) :
     ∃ F : Coc T K,
       (∀ (v : X.Face) (γ : Path (a v) (a v)),
-          F.c (γ.map continuous_subtype_val) =
+          F.c (γ.map continuous_subtypeVal) =
             φ v (.fromPath (Path.Homotopic.Quotient.mk γ))) ∧
-        (∃ u : X.Face → K, ∀ v i s h, F.c ((κ v i s h).map continuous_subtype_val) = u v) ∧
+        (∃ u : X.Face → K, ∀ v i s h, F.c ((κ v i s h).map continuous_subtypeVal) = u v) ∧
           ∀ i, F.c (X.cross i) = w i :=
   by
   classical
     -- paths to all points
   have h2 :
-    ∀ (v : X.Face) (y : v.1),
+    ∀ (v : X.Face) (y : v.val),
       ∃ τ : Path (a v) y,
-        ∀ i s (_ : (y : T) ∈ X.S i s) (hm : X.m i s ∈ v.1),
-          ∃ q : Path (⟨X.m i s, hm⟩ : v.1) y,
+        ∀ i s (_ : (y : T) ∈ X.S i s) (hm : X.m i s ∈ v.val),
+          ∃ q : Path (⟨X.m i s, hm⟩ : v.val) y,
             (∀ t, (q t : T) ∈ X.S i s) ∧ τ = (κ v i s hm).trans q :=
     fun v y => by
     by_cases h : ∃ i s, (y : T) ∈ X.S i s
     · obtain ⟨i, s, hy⟩ := h
-      have hS := X.S_face hy y.2
+      have hS := X.S_face hy y.property
       obtain ⟨q, hq⟩ :=
         X.S_join hS (x := ⟨X.m i s, hS (X.m_mem i s)⟩) (y := y) (X.m_mem i s) hy
       refine ⟨(κ v i s _).trans q, fun i' s' hy' hm => ?_⟩
@@ -299,7 +300,7 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
     · have := isPathConnected_iff_pathConnectedSpace.1 v.pc
       exact ⟨PathConnectedSpace.somePath _ _, fun i s hy => absurd ⟨i, s, hy⟩ h⟩
   choose τ hτ using h2
-  let c : ∀ v : X.Face, Coc v.1 K := fun v =>
+  let c : ∀ v : X.Face, Coc v.val K := fun v =>
     .ofHom (φ v)
       (τ v)
         -- values on loops
@@ -309,7 +310,7 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
     fun v γ =>
     by
     have e :
-      ∀ α β : FundamentalGroup v.1 (a v),
+      ∀ α β : FundamentalGroup v.val (a v),
         φ v (.fromPath ((α.toPath.trans β.toPath))) = φ v α * φ v β :=
       fun α β => by rw [mul_comm, ← map_mul]; rfl
     change φ v (.fromPath (Path.Homotopic.Quotient.mk _)) = _
@@ -355,8 +356,8 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
       -- values on the sides of the strips
   have h4 :
     ∀ v i s,
-      X.S i s ⊆ v.1 →
-        ∀ (x y : v.1) (γ : Path x y), (∀ t, (γ t : T) ∈ X.S i s) → (c v).c γ = 1 :=
+      X.S i s ⊆ v.val →
+        ∀ (x y : v.val) (γ : Path x y), (∀ t, (γ t : T) ∈ X.S i s) → (c v).c γ = 1 :=
     fun v i s hS x y γ hγ =>
     by
     have hx : (x : T) ∈ X.S i s := by simpa using hγ 0
@@ -394,7 +395,7 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
       Path.Homotopic.Quotient.trans_assoc (Path.Homotopic.Quotient.mk (κ v i s hm)), h8,
       Path.Homotopic.Quotient.trans_symm]
       -- gluing
-  let U : Option X.Face → Set T := fun o => o.elim (range X.B) fun v => v.1
+  let U : Option X.Face → Set T := fun o => o.elim (range X.B) fun v => v.val
   let F : ∀ o, Coc (U o) K := fun o =>
     match o with
     | none => X.stripCoc w
@@ -405,20 +406,23 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
     · exact ⟨none, X.emb.isOpen_range.mem_nhds (image_subset_range _ _ hx)⟩
     · exact ⟨some (X.face hx), (X.face hx).isOpen.mem_nhds (X.mem_face hx)⟩
   have hvB :
-    ∀ (v : X.Face) (x y : v.1) (x' y' : range X.B) (γ : Path x y) (γ' : Path x' y'),
+    ∀ (v : X.Face) (x y : v.val) (x' y' : range X.B) (γ : Path x y) (γ' : Path x' y'),
       (∀ t, (γ t : T) = γ' t) → (c v).c γ = (X.stripCoc w).c γ' :=
     fun v x y x' y' γ γ' h =>
     by
     obtain ⟨i, s, h5⟩ :=
-      X.stay (continuous_subtype_val.comp γ.continuous)
-        (fun t => by change (γ t : T) ∈ _; rw [h t]; exact (γ' t).2) fun t => v.sub (γ t).2
+      X.stay (continuous_subtypeVal.comp γ.continuous)
+        (fun t => by
+          change (γ t : T) ∈ _
+          rw [h t]
+          exact (γ' t).property) fun t => v.sub (γ t).property
     have hx : (x' : T) ∈ X.S i s := by
       have := h5 0
       rwa [comp_apply, h 0, γ'.source] at this
     have hy : (y' : T) ∈ X.S i s := by
       have := h5 1
       rw [comp_apply, h 1, γ'.target] at this; exact this
-    rw [h4 v i s (X.S_face (h5 0) (γ 0).2) x y γ h5]
+    rw [h4 v i s (X.S_face (h5 0) (γ 0).property) x y γ h5]
     change 1 = X.wt w y' / X.wt w x'
     rw [X.wt_S w hx, X.wt_S w hy, div_self']
   obtain ⟨G, hG⟩ :=
@@ -428,7 +432,7 @@ theorem ext [LocallyPathConnectedSpace T] {K : Type} [CommGroup K] (a : ∀ v : 
       · rfl
       · exact (hvB v' _ _ _ _ _ _ fun t => rfl).symm
       · exact hvB v _ _ _ _ _ _ fun t => rfl
-      · obtain rfl : v = v' := Face.uniq X x.2.1 x.2.2
+      · obtain rfl : v = v' := Face.uniq X x.property.1 x.property.2
         rfl
   refine
     ⟨G, fun v γ => (hG (some v) _ _ γ).trans (h3 v γ),

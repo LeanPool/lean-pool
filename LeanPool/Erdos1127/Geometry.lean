@@ -116,41 +116,43 @@ theorem erdos1127Statement_iff_all : Erdos1127Statement ↔ ∀ n : ℕ, Erdos11
 theorem erdos1127Dim_mono {m n : ℕ} (hmn : m ≤ n) (h : Erdos1127Dim n) : Erdos1127Dim m := by
   rcases h with ⟨c, hc⟩
   let emb : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n) := fun x =>
-    WithLp.toLp 2 (fun i : Fin n => if hi : i.1 < m then x.ofLp ⟨i.1, hi⟩ else 0)
+    WithLp.toLp 2 (fun i : Fin n => if hi : i.val < m then x.ofLp ⟨i.val, hi⟩ else 0)
   have hemb_inj : Function.Injective emb := by
     intro x y hxy
     ext i
-    have h1 := congrFun (congrArg WithLp.ofLp hxy) ⟨i.1, lt_of_lt_of_le i.2 hmn⟩
-    simpa [emb, i.2] using h1
+    have h1 := congrFun (congrArg WithLp.ofLp hxy) ⟨i.val, lt_of_lt_of_le i.isLt hmn⟩
+    simpa [emb, i.isLt] using h1
   have hemb_sq : ∀ x y : EuclideanSpace ℝ (Fin m),
       sqDist (emb x).ofLp (emb y).ofLp = sqDist x.ofLp y.ofLp := by
     intro x y
     unfold sqDist
     have hsplit :
         ∑ i : Fin n, ((emb x).ofLp i - (emb y).ofLp i) ^ 2 =
-        ∑ i : Fin n, if hi : i.1 < m then (x.ofLp ⟨i.1, hi⟩ - y.ofLp ⟨i.1, hi⟩) ^ 2 else 0 := by
+        ∑ i : Fin n,
+          if hi : i.val < m then (x.ofLp ⟨i.val, hi⟩ - y.ofLp ⟨i.val, hi⟩) ^ 2 else 0 := by
       refine Finset.sum_congr rfl fun i _ => ?_
-      by_cases hi : i.1 < m <;> simp [emb, hi]
+      by_cases hi : i.val < m <;> simp [emb, hi]
     rw [hsplit]
-    have hfilt : ∑ i : Fin n, (if hi : i.1 < m then (x.ofLp ⟨i.1, hi⟩ - y.ofLp ⟨i.1, hi⟩) ^ 2 else
-      0) =
-        ∑ i ∈ Finset.univ.filter (fun i : Fin n => i.1 < m),
-          (if hi : i.1 < m then (x.ofLp ⟨i.1, hi⟩ - y.ofLp ⟨i.1, hi⟩) ^ 2 else 0) := by
+    have hfilt : (∑ i : Fin n,
+        if hi : i.val < m then (x.ofLp ⟨i.val, hi⟩ - y.ofLp ⟨i.val, hi⟩) ^ 2 else 0) =
+        ∑ i ∈ Finset.univ.filter (fun i : Fin n => i.val < m),
+          (if hi : i.val < m then (x.ofLp ⟨i.val, hi⟩ - y.ofLp ⟨i.val, hi⟩) ^ 2 else 0) := by
       symm
       refine Finset.sum_subset (Finset.filter_subset _ _) fun i _ hi => ?_
-      have hnot : ¬ (i.1 < m) := fun h => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
+      have hnot : ¬ (i.val < m) := fun h => hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       simp [hnot]
     rw [hfilt]
     symm
-    refine Finset.sum_nbij (fun i : Fin m => (⟨i.1, lt_of_lt_of_le i.2 hmn⟩ : Fin n)) ?_ ?_ ?_ ?_
-    · intro i _; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, i.2⟩
+    refine Finset.sum_nbij (fun i : Fin m => (⟨i.val, lt_of_lt_of_le i.isLt hmn⟩ : Fin n))
+      ?_ ?_ ?_ ?_
+    · intro i _; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, i.isLt⟩
     · intro i _ j _ hij; exact Fin.ext (by simpa using congrArg Fin.val hij)
     · intro j hj
-      have hj' : j.1 < m := (Finset.mem_filter.mp hj).2
-      exact ⟨⟨j.1, hj'⟩, Finset.mem_univ _, Fin.ext rfl⟩
+      have hj' : j.val < m := (Finset.mem_filter.mp hj).2
+      exact ⟨⟨j.val, hj'⟩, Finset.mem_univ _, Fin.ext rfl⟩
     · intro i _
       dsimp only
-      simp [i.2]
+      simp [i.isLt]
   refine ⟨fun x => c (emb x), fun k x hx y hy u hu v hv hxy huv hdist => ?_⟩
   have hdist' : dist (emb x) (emb y) = dist (emb u) (emb v) := by
     rw [euclidean_dist_eq_iff_sqDist_eq, hemb_sq, hemb_sq]
@@ -1054,7 +1056,7 @@ private noncomputable def enumVec {n : ℕ} (F : EuclidSubfield) (hF : (F : Set 
   letI : Countable F := Set.countable_coe_iff.mpr hF
   letI : Countable {x : Fin n → ℝ // VecIn F x} :=
     Function.Injective.countable (f := fun x : {x : Fin n → ℝ // VecIn F x} =>
-      fun i : Fin n => (⟨x.1 i, x.2 i⟩ : F))
+      fun i : Fin n => (⟨x.val i, x.property i⟩ : F))
       (fun _ _ h => Subtype.ext (funext fun i => congrArg Subtype.val (congrFun h i)))
   letI : Nonempty {x : Fin n → ℝ // VecIn F x} := ⟨⟨0, VecIn.zero F⟩⟩
   Classical.choose (exists_surjective_nat {x : Fin n → ℝ // VecIn F x})
@@ -1064,7 +1066,7 @@ private lemma enumVec_surj {n : ℕ} (F : EuclidSubfield) (hF : (F : Set ℝ).Co
   have : Countable F := Set.countable_coe_iff.mpr hF
   have : Countable {x : Fin n → ℝ // VecIn F x} :=
     Function.Injective.countable (f := fun x : {x : Fin n → ℝ // VecIn F x} =>
-      fun i : Fin n => (⟨x.1 i, x.2 i⟩ : F))
+      fun i : Fin n => (⟨x.val i, x.property i⟩ : F))
       (fun _ _ h => Subtype.ext (funext fun i => congrArg Subtype.val (congrFun h i)))
   have : Nonempty {x : Fin n → ℝ // VecIn F x} := ⟨⟨0, VecIn.zero F⟩⟩
   exact Classical.choose_spec (exists_surjective_nat {x : Fin n → ℝ // VecIn F x})
@@ -1099,64 +1101,64 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
   let s0 : State := ⟨(∅, fun _ => 0), fun _ h => by simp at h, fun _ h => by simp at h,
     fun _ ha => by simp at ha⟩
   have hstep_ex : ∀ (m : ℕ) (st : State), ∃ st' : State,
-      st.1.1 ⊆ st'.1.1 ∧
-      (∀ y ∈ st.1.1, st'.1.2 y = st.1.2 y) ∧
-      (m % 2 = 0 → (enumVec (n := n) F0 hF0_cnt (m / 2)).1 ∈ st'.1.1) ∧
+      st.val.1 ⊆ st'.val.1 ∧
+      (∀ y ∈ st.val.1, st'.val.2 y = st.val.2 y) ∧
+      (m % 2 = 0 → (enumVec (n := n) F0 hF0_cnt (m / 2)).val ∈ st'.val.1) ∧
       (m % 2 ≠ 0 →
         let task := enumTask hn F0 hF0_cnt (m / 2)
         task.1.validBall task.2.1 →
           ∃ k : ℕ, task.2.2 ≤ k ∧ ballEnum n k = task.2.1 ∧
-            HasThreeInLocus (st'.1.1 : Set (Fin n → ℝ)) st'.1.2 k task.1) := by
+            HasThreeInLocus (st'.val.1 : Set (Fin n → ℝ)) st'.val.2 k task.1) := by
     intro m st
     by_cases hev : m % 2 = 0
-    · let x := (enumVec (n := n) F0 hF0_cnt (m / 2)).1
-      let hxF := (enumVec (n := n) F0 hF0_cnt (m / 2)).2
-      by_cases hxD : x ∈ st.1.1
+    · let x := (enumVec (n := n) F0 hF0_cnt (m / 2)).val
+      let hxF := (enumVec (n := n) F0 hF0_cnt (m / 2)).property
+      by_cases hxD : x ∈ st.val.1
       · exact ⟨st, Finset.Subset.refl _, fun _ _ => rfl, fun _ => hxD, fun h => (h hev).elim⟩
       · obtain ⟨B, hxB, _⟩ := exists_ratBall_containing x zero_lt_one
         obtain ⟨k, hkB, hkNot⟩ :=
-          ((ballEnum_infinite_preimage n B).sdiff (st.1.1.image st.1.2).finite_toSet).nonempty
-        have hkFresh : ∀ p ∈ st.1.1, st.1.2 p ≠ k := fun p hp hEq =>
+          ((ballEnum_infinite_preimage n B).sdiff (st.val.1.image st.val.2).finite_toSet).nonempty
+        have hkFresh : ∀ p ∈ st.val.1, st.val.2 p ≠ k := fun p hp hEq =>
           hkNot (Finset.mem_image.mpr ⟨p, hp, hEq⟩)
         let st' : State :=
-          ⟨(insert x st.1.1, Function.update st.1.2 x k),
+          ⟨(insert x st.val.1, Function.update st.val.2 x k),
            fun y hy => by
              rcases Finset.mem_insert.mp hy with rfl | hyD
              · exact hxF
-             · exact st.2.1 y hyD,
+             · exact st.property.1 y hyD,
            fun y hy => by
              rcases Finset.mem_insert.mp hy with rfl | hyD
-             · change x ∈ (ballEnum n (Function.update st.1.2 x k x)).carrier
+             · change x ∈ (ballEnum n (Function.update st.val.2 x k x)).carrier
                rw [Function.update_self, hkB]; exact hxB
              · have hne : y ≠ x := fun h : y = x => hxD (h ▸ hyD)
-               change y ∈ (ballEnum n (Function.update st.1.2 x k y)).carrier
-               rw [Function.update_of_ne hne]; exact st.2.2.1 y hyD,
-           by rw [Finset.coe_insert]; exact extend_fresh_color st.2.2.2 hkFresh⟩
+               change y ∈ (ballEnum n (Function.update st.val.2 x k y)).carrier
+               rw [Function.update_of_ne hne]; exact st.property.2.1 y hyD,
+           by rw [Finset.coe_insert]; exact extend_fresh_color st.property.2.2 hkFresh⟩
         exact ⟨st', Finset.subset_insert _ _,
           fun y hy => Function.update_of_ne (fun h : y = x => hxD (h ▸ hy)) _ _,
           fun _ => Finset.mem_insert_self _ _, fun h => (h hev).elim⟩
     · let task := enumTask hn F0 hF0_cnt (m / 2)
       let L := task.1; let B := task.2.1; let j := task.2.2
       by_cases hB : L.validBall B
-      · have hfin : (({k : ℕ | k < j} : Set ℕ) ∪ (st.1.1.image st.1.2 : Set ℕ)).Finite :=
+      · have hfin : (({k : ℕ | k < j} : Set ℕ) ∪ (st.val.1.image st.val.2 : Set ℕ)).Finite :=
           (Set.finite_lt_nat j).union (Finset.finite_toSet _)
         obtain ⟨k, hkB, hkNot⟩ := ((ballEnum_infinite_preimage n B).sdiff hfin).nonempty
         simp only [Set.mem_union, Set.mem_ofPred_eq, Finset.mem_coe, not_or, not_lt] at hkNot
-        have hkFresh : ∀ p ∈ st.1.1, st.1.2 p ≠ k := fun p hp hEq =>
+        have hkFresh : ∀ p ∈ st.val.1, st.val.2 p ≠ k := fun p hp hEq =>
           hkNot.2 (Finset.mem_image.mpr ⟨p, hp, hEq⟩)
         obtain ⟨p1, p2, p3, hp1B, hp2B, hp3B, hp1L, hp2L, hp3L, hp1F, hp2F, hp3F,
           hp1D, hp2D, hp3D, h12, h13, h23, hd1, hd2, hd3⟩ :=
-          L.exists_non_isosceles_triple_in_F hB.1 st.1.1
-        let c' := Function.update (Function.update (Function.update st.1.2 p1 k) p2 k) p3 k
+          L.exists_non_isosceles_triple_in_F hB.1 st.val.1
+        let c' := Function.update (Function.update (Function.update st.val.2 p1 k) p2 k) p3 k
         have hc'1 : c' p1 = k := by simp [c', Function.update_of_ne h13, Function.update_of_ne h12]
         have hc'2 : c' p2 = k := by simp [c', Function.update_of_ne h23]
         have hc'3 : c' p3 = k := by simp [c']
-        have hc'D : ∀ y ∈ st.1.1, c' y = st.1.2 y := fun y hy => by
+        have hc'D : ∀ y ∈ st.val.1, c' y = st.val.2 y := fun y hy => by
           have h1 : y ≠ p1 := fun h => hp1D (h ▸ hy)
           have h2 : y ≠ p2 := fun h => hp2D (h ▸ hy)
           have h3 : y ≠ p3 := fun h => hp3D (h ▸ hy)
           simp [c', Function.update_of_ne h3, Function.update_of_ne h2, Function.update_of_ne h1]
-        let D' := insert p3 (insert p2 (insert p1 st.1.1))
+        let D' := insert p3 (insert p2 (insert p1 st.val.1))
         let st' : State :=
           ⟨(D', c'),
            fun y hy => by
@@ -1166,7 +1168,7 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
                · exact hp2F
                · rcases Finset.mem_insert.mp hy2 with rfl | hyD
                  · exact hp1F
-                 · exact st.2.1 y hyD,
+                 · exact st.property.1 y hyD,
            fun y hy => by
              change y ∈ (ballEnum n (c' y)).carrier
              rcases Finset.mem_insert.mp hy with rfl | hy1
@@ -1175,10 +1177,11 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
                · rwa [hc'2, hkB]
                · rcases Finset.mem_insert.mp hy2 with rfl | hyD
                  · rwa [hc'1, hkB]
-                 · rw [hc'D y hyD]; exact st.2.2.1 y hyD,
+                 · rw [hc'D y hyD]; exact st.property.2.1 y hyD,
            by
              simp only [D', Finset.coe_insert]
-             exact extend_fresh_triple st.2.2.2 hkFresh hp1D hp2D hp3D h12 h13 h23 hd1 hd2 hd3⟩
+             exact extend_fresh_triple st.property.2.2 hkFresh hp1D hp2D hp3D
+               h12 h13 h23 hd1 hd2 hd3⟩
         refine ⟨st', fun y hy => Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
           (Finset.mem_insert_of_mem hy)),
           hc'D, fun h => (hev h).elim, fun _ _ => ⟨k, hkNot.1, hkB, p1, p2, p3,
@@ -1189,24 +1192,24 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
           fun _ h => (hB h).elim⟩
   let seq : ℕ → State := Nat.rec s0 fun m prev => Classical.choose (hstep_ex m prev)
   have hseq_step : ∀ m,
-      (seq m).1.1 ⊆ (seq (m + 1)).1.1 ∧
-      (∀ y ∈ (seq m).1.1, (seq (m + 1)).1.2 y = (seq m).1.2 y) ∧
-      (m % 2 = 0 → (enumVec (n := n) F0 hF0_cnt (m / 2)).1 ∈ (seq (m + 1)).1.1) ∧
+      (seq m).val.1 ⊆ (seq (m + 1)).val.1 ∧
+      (∀ y ∈ (seq m).val.1, (seq (m + 1)).val.2 y = (seq m).val.2 y) ∧
+      (m % 2 = 0 → (enumVec (n := n) F0 hF0_cnt (m / 2)).val ∈ (seq (m + 1)).val.1) ∧
       (m % 2 ≠ 0 →
         let task := enumTask hn F0 hF0_cnt (m / 2)
         task.1.validBall task.2.1 →
           ∃ k : ℕ, task.2.2 ≤ k ∧ ballEnum n k = task.2.1 ∧
-            HasThreeInLocus ((seq (m + 1)).1.1 : Set (Fin n → ℝ)) (seq (m + 1)).1.2 k task.1) :=
+            HasThreeInLocus ((seq (m + 1)).val.1 : Set (Fin n → ℝ)) (seq (m + 1)).val.2 k task.1) :=
     fun m => Classical.choose_spec (hstep_ex m (seq m))
-  have hmono : ∀ {a b}, a ≤ b → (seq a).1.1 ⊆ (seq b).1.1 ∧
-      ∀ y ∈ (seq a).1.1, (seq b).1.2 y = (seq a).1.2 y := by
+  have hmono : ∀ {a b}, a ≤ b → (seq a).val.1 ⊆ (seq b).val.1 ∧
+      ∀ y ∈ (seq a).val.1, (seq b).val.2 y = (seq a).val.2 y := by
     intro a b hab
     induction hab with
     | refl => exact ⟨Finset.Subset.refl _, fun _ _ => rfl⟩
     | step _ ih =>
       exact ⟨ih.1.trans (hseq_step _).1, fun y hy => ((hseq_step _).2.1 y (ih.1 hy)).trans
         (ih.2 y hy)⟩
-  have hcov : ∀ x : Fin n → ℝ, VecIn F0 x → ∃ m, x ∈ (seq m).1.1 := by
+  have hcov : ∀ x : Fin n → ℝ, VecIn F0 x → ∃ m, x ∈ (seq m).val.1 := by
     intro x hxF
     obtain ⟨idx, hidx⟩ := enumVec_surj F0 hF0_cnt ⟨x, hxF⟩
     refine ⟨2 * idx + 1, ?_⟩
@@ -1214,13 +1217,13 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
     have hdiv : (2 * idx) / 2 = idx := by omega
     rwa [hdiv, hidx] at h
   let c0 : (Fin n → ℝ) → ℕ := fun x =>
-    if hx : VecIn F0 x then (seq (Classical.choose (hcov x hx))).1.2 x else 0
-  have hc0_eq : ∀ m x, x ∈ (seq m).1.1 → c0 x = (seq m).1.2 x := by
+    if hx : VecIn F0 x then (seq (Classical.choose (hcov x hx))).val.2 x else 0
+  have hc0_eq : ∀ m x, x ∈ (seq m).val.1 → c0 x = (seq m).val.2 x := by
     intro m x hxm
-    have hxF : VecIn F0 x := (seq m).2.1 x hxm
+    have hxF : VecIn F0 x := (seq m).property.1 x hxm
     simp only [c0, hxF, ↓reduceDIte]
     set m0 := Classical.choose (hcov x hxF)
-    have hxm0 : x ∈ (seq m0).1.1 := Classical.choose_spec (hcov x hxF)
+    have hxm0 : x ∈ (seq m0).val.1 := Classical.choose_spec (hcov x hxF)
     rcases le_total m0 m with hle | hle
     · exact ((hmono hle).2 x hxm0).symm
     · exact (hmono hle).2 x hxm
@@ -1231,21 +1234,24 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
       hBall := fun x hxF => by
         obtain ⟨m, hm⟩ := hcov x hxF
         rw [hc0_eq m x hm]
-        exact (seq m).2.2.1 x hm
+        exact (seq m).property.2.1 x hm
       hDist := fun a ha b hb u hu v hv hab hau hav hne1 hne2 hsq => by
         obtain ⟨ma, hma⟩ := hcov a ha
         obtain ⟨mb, hmb⟩ := hcov b hb
         obtain ⟨mu, hmu⟩ := hcov u hu
         obtain ⟨mv, hmv⟩ := hcov v hv
         let M := max (max ma mb) (max mu mv)
-        have haM : a ∈ (seq M).1.1 := (hmono (le_trans (le_max_left _ _) (le_max_left _ _))).1 hma
-        have hbM : b ∈ (seq M).1.1 := (hmono (le_trans (le_max_right _ _) (le_max_left _ _))).1 hmb
-        have huM : u ∈ (seq M).1.1 := (hmono (le_trans (le_max_left _ _) (le_max_right _ _))).1 hmu
-        have hvM : v ∈ (seq M).1.1 := (hmono (le_trans (le_max_right _ _) (le_max_right _ _))).1 hmv
+        have haM : a ∈ (seq M).val.1 := (hmono (le_trans (le_max_left _ _) (le_max_left _ _))).1 hma
+        have hbM : b ∈ (seq M).val.1 :=
+          (hmono (le_trans (le_max_right _ _) (le_max_left _ _))).1 hmb
+        have huM : u ∈ (seq M).val.1 :=
+          (hmono (le_trans (le_max_left _ _) (le_max_right _ _))).1 hmu
+        have hvM : v ∈ (seq M).val.1 :=
+          (hmono (le_trans (le_max_right _ _) (le_max_right _ _))).1 hmv
         rw [hc0_eq M a haM, hc0_eq M b hbM] at hab
         rw [hc0_eq M a haM, hc0_eq M u huM] at hau
         rw [hc0_eq M a haM, hc0_eq M v hvM] at hav
-        exact (seq M).2.2.2 a haM b hbM u huM v hvM hab hau hav hne1 hne2 hsq
+        exact (seq M).property.2.2 a haM b hbM u huM v hvM hab hau hav hne1 hne2 hsq
       hRich := fun L B hB => by
         rw [Set.infinite_iff_exists_gt]
         intro j
@@ -1256,15 +1262,15 @@ private noncomputable def baseStage (n : ℕ) (hn : 1 ≤ n) : Stage n := by
         have h' : (enumTask hn F0 hF0_cnt idx).1.validBall (enumTask hn F0 hF0_cnt idx).2.1 →
             ∃ k : ℕ, (enumTask hn F0 hF0_cnt idx).2.2 ≤ k ∧
               ballEnum n k = (enumTask hn F0 hF0_cnt idx).2.1 ∧
-              HasThreeInLocus ((seq (m + 1)).1.1 : Set (Fin n → ℝ)) (seq (m + 1)).1.2 k
+              HasThreeInLocus ((seq (m + 1)).val.1 : Set (Fin n → ℝ)) (seq (m + 1)).val.2 k
                 (enumTask hn F0 hF0_cnt idx).1 := by
           simpa [hdiv] using h
         rw [hidx] at h'
         obtain ⟨k, hjk, hkB, p1, p2, p3, hm1, hm2, hm3, hL1, hL2, hL3, hc1, hc2, hc3, h12, h13,
           h23⟩ := h' hB
         dsimp only at hjk
-        exact ⟨k, ⟨hkB, p1, p2, p3, (seq (m + 1)).2.1 p1 hm1, (seq (m + 1)).2.1 p2 hm2,
-          (seq (m + 1)).2.1 p3 hm3, hL1, hL2, hL3,
+        exact ⟨k, ⟨hkB, p1, p2, p3, (seq (m + 1)).property.1 p1 hm1,
+          (seq (m + 1)).property.1 p2 hm2, (seq (m + 1)).property.1 p3 hm3, hL1, hL2, hL3,
           (hc0_eq (m + 1) p1 hm1).trans hc1, (hc0_eq (m + 1) p2 hm2).trans hc2,
           (hc0_eq (m + 1) p3 hm3).trans hc3, h12, h13, h23⟩, by omega⟩ }
 
@@ -1289,6 +1295,25 @@ private structure SuccHist (n : ℕ) (S : Stage n) (st0 : SuccStepState n S) (m 
     (atStep i).D ⊆ (atStep j).D ∧
     ∀ y ∈ (atStep i).D, (atStep j).g y = (atStep i).g y
 
+private lemma exists_validBall_containing {n : ℕ} {F : EuclidSubfield} (L : Locus n F)
+    {x : Fin n → ℝ} (hxL : x ∈ L.carrier) :
+    ∃ B : RatBall n, x ∈ B.carrier ∧ L.validBall B := by
+  cases hR : L.radSq with
+  | none =>
+    obtain ⟨B, hxB, _⟩ := exists_ratBall_containing x zero_lt_one
+    exact ⟨B, hxB, ⟨x, hxB, hxL⟩, fun _ h => by simp [hR] at h⟩
+  | some R0 =>
+    have hR0_pos : 0 < R0 := (L.radSq_spec R0 hR).2.1
+    have hε : 0 < Real.sqrt R0 / 2 := div_pos (Real.sqrt_pos.mpr hR0_pos) two_pos
+    obtain ⟨B, hxB, hBrad⟩ := exists_ratBall_containing x hε
+    refine ⟨B, hxB, ⟨x, hxB, hxL⟩, fun R' hR' => ?_⟩
+    rw [hR] at hR'; cases hR'
+    have hpos : (0 : ℝ) < (B.rad : ℝ) := by exact_mod_cast B.rad_pos
+    have hsq : (2 * (B.rad : ℝ)) ^ 2 < (Real.sqrt R0) ^ 2 :=
+      sq_lt_sq' (by linarith [Real.sqrt_pos.mpr hR0_pos]) (by linarith)
+    rw [Real.sq_sqrt (le_of_lt hR0_pos)] at hsq
+    linarith
+
 /-- Extend a finite dovetailing history by its next point or locus task. -/
 private lemma exists_successor_step {n : ℕ} (hn : 1 ≤ n) (S : Stage n)
     (st0 : SuccStepState n S) :
@@ -1301,7 +1326,7 @@ private lemma exists_successor_step {n : ℕ} (hn : 1 ≤ n) (S : Stage n)
         let p := Nat.unpair (m / 2)
         let hs : p.1 ≤ m := le_trans (Nat.unpair_left_le (m / 2)) (Nat.div_le_self m 2)
         let stS := H.atStep ⟨p.1, Nat.lt_succ_of_le hs⟩
-        let x := (enumVec (n := n) stS.E stS.hE_cnt p.2).1
+        let x := (enumVec (n := n) stS.E stS.hE_cnt p.2).val
         VecIn S.F x ∨ x ∈ stNew.D) ∧
       (m % 2 ≠ 0 →
         let p := Nat.unpair (m / 2)
@@ -1320,8 +1345,8 @@ private lemma exists_successor_step {n : ℕ} (hn : 1 ≤ n) (S : Stage n)
   have hEs_cur : stS.E ≤ cur.E :=
     (H.hmono ⟨p.1, Nat.lt_succ_of_le hs⟩ (Fin.last m) (Fin.mk_le_mk.mpr hs)).1
   by_cases hev : m % 2 = 0
-  · let x := (enumVec (n := n) stS.E stS.hE_cnt p.2).1
-    have hxE : VecIn cur.E x := (enumVec (n := n) stS.E stS.hE_cnt p.2).2.mono hEs_cur
+  · let x := (enumVec (n := n) stS.E stS.hE_cnt p.2).val
+    have hxE : VecIn cur.E x := (enumVec (n := n) stS.E stS.hE_cnt p.2).property.mono hEs_cur
     by_cases hxF : VecIn S.F x
     · exact ⟨cur, le_rfl, Finset.Subset.refl _, fun _ _ => rfl,
         fun _ => Or.inl hxF, fun h => (h hev).elim⟩
@@ -1329,23 +1354,7 @@ private lemma exists_successor_step {n : ℕ} (hn : 1 ≤ n) (S : Stage n)
       · exact ⟨cur, le_rfl, Finset.Subset.refl _, fun _ _ => rfl,
           fun _ => Or.inr hxD, fun h => (h hev).elim⟩
       · obtain ⟨L, hxL, hL_hyp, hL_sph⟩ := exists_minLocus S.F hxF
-        have hBex : ∃ B : RatBall n, x ∈ B.carrier ∧ L.validBall B := by
-          cases hR : L.radSq with
-          | none =>
-            obtain ⟨B, hxB, _⟩ := exists_ratBall_containing x zero_lt_one
-            exact ⟨B, hxB, ⟨x, hxB, hxL⟩, fun _ h => by simp [hR] at h⟩
-          | some R0 =>
-            have hR0_pos : 0 < R0 := (L.radSq_spec R0 hR).2.1
-            have hε : 0 < Real.sqrt R0 / 2 := div_pos (Real.sqrt_pos.mpr hR0_pos) two_pos
-            obtain ⟨B, hxB, hBrad⟩ := exists_ratBall_containing x hε
-            refine ⟨B, hxB, ⟨x, hxB, hxL⟩, fun R' hR' => ?_⟩
-            rw [hR] at hR'; cases hR'
-            have hpos : (0 : ℝ) < (B.rad : ℝ) := by exact_mod_cast B.rad_pos
-            have hsq : (2 * (B.rad : ℝ)) ^ 2 < (Real.sqrt R0) ^ 2 :=
-              sq_lt_sq' (by linarith [Real.sqrt_pos.mpr hR0_pos]) (by linarith)
-            rw [Real.sq_sqrt (le_of_lt hR0_pos)] at hsq
-            linarith
-        rcases hBex with ⟨B, hxB, hLB⟩
+        obtain ⟨B, hxB, hLB⟩ := exists_validBall_containing L hxL
         obtain ⟨k, ⟨hkB, hk3⟩, hkNot⟩ :=
           ((S.hRich L B hLB).sdiff (cur.D.image cur.g).finite_toSet).nonempty
         have hD_ne : ∀ d ∈ cur.D, cur.g d ≠ k := fun d hd hEq =>
@@ -1551,7 +1560,7 @@ private lemma exists_succStage {n : ℕ} (hn : 1 ≤ n) (S : Stage n) (r : ℝ) 
   have hseq_succ : ∀ m, seq (m + 1) = Classical.choose (hnext m (chain m)) := fun m =>
     Fin.snoc_last (α := fun _ => SuccStepState n S) (Classical.choose (hnext m (chain m)))
       (chain m).atStep
-  have hchain_agree : ∀ (m : ℕ) (i : Fin (m + 1)), (chain m).atStep i = seq i.1 := by
+  have hchain_agree : ∀ (m : ℕ) (i : Fin (m + 1)), (chain m).atStep i = seq i.val := by
     intro m
     induction m with
     | zero => intro i; fin_cases i; rfl
@@ -1561,7 +1570,7 @@ private lemma exists_succStage {n : ℕ} (hn : 1 ≤ n) (S : Stage n) (r : ℝ) 
       | last => rfl
       | cast k =>
         change Fin.snoc (α := fun _ => SuccStepState n S) (chain m).atStep
-          (Classical.choose (hnext m (chain m))) k.castSucc = seq k.1
+          (Classical.choose (hnext m (chain m))) k.castSucc = seq k.val
         rw [Fin.snoc_castSucc]
         exact ih k
   have hmono : ∀ {a b}, a ≤ b →
@@ -1694,66 +1703,71 @@ private lemma exists_limitStage {n : ℕ} {α : Ordinal.{0}}
     ∃ S_lim : Stage n, ∀ β (hβ : β < α), StageExtends (S β hβ) S_lim := by
   classical
   have : Nonempty (Set.Iio α) := ⟨⟨0, hα_pos⟩⟩
+  let stages (i : Set.Iio α) : Stage n := S i.val i.property
   have hdir : ∀ i j : Set.Iio α, ∃ k : Set.Iio α,
-      (S i.1 i.2).F ≤ (S k.1 k.2).F ∧ (S j.1 j.2).F ≤ (S k.1 k.2).F := fun i j =>
-    ⟨⟨max i.1 j.1, Set.mem_Iio.mpr (max_lt i.2 j.2)⟩,
-     (hcoh i.1 (max i.1 j.1) i.2 (max_lt i.2 j.2) (le_max_left _ _)).1,
-     (hcoh j.1 (max i.1 j.1) j.2 (max_lt i.2 j.2) (le_max_right _ _)).1⟩
-  let F_lim : EuclidSubfield := euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir
+      (stages i).F ≤ (stages k).F ∧ (stages j).F ≤ (stages k).F := fun i j =>
+    ⟨⟨max i.val j.val, Set.mem_Iio.mpr (max_lt i.property j.property)⟩,
+     (hcoh i.val (max i.val j.val) i.property (max_lt i.property j.property) (le_max_left _ _)).1,
+     (hcoh j.val (max i.val j.val) j.property (max_lt i.property j.property) (le_max_right _ _)).1⟩
+  let F_lim : EuclidSubfield := euclidUnion (fun i => (stages i).F) hdir
   have hIio_cnt : Countable (Set.Iio α) := by
     rw [← Cardinal.mk_le_aleph0_iff, Ordinal.cardinalMk_Iio, ← Cardinal.lift_aleph0.{1, 0}]
     have hlt : α.card < Cardinal.aleph 1 := by
       have h1 := (Ordinal.isInitial_omega 1).card_lt_card.mpr hα_cnt
       rwa [Ordinal.card_omega] at h1
     exact Cardinal.lift_le.mpr (Cardinal.lt_aleph_one_iff.mp hlt)
-  have hF_cnt : (F_lim : Set ℝ).Countable := Set.countable_iUnion fun i => (S i.1 i.2).hF_cnt
+  have hF_cnt : (F_lim : Set ℝ).Countable := Set.countable_iUnion fun i => (stages i).hF_cnt
   let c_lim : (Fin n → ℝ) → ℕ := fun x =>
     if hx : VecIn F_lim x then
-      let i := Classical.choose (vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hx)
-      (S i.1 i.2).c x
+      let i := Classical.choose (vecIn_euclidUnion (fun i => (stages i).F) hdir hx)
+      (stages i).c x
     else 0
-  have hc_eq : ∀ (i : Set.Iio α) (x : Fin n → ℝ), VecIn (S i.1 i.2).F x →
-      c_lim x = (S i.1 i.2).c x := by
+  have hc_eq : ∀ (i : Set.Iio α) (x : Fin n → ℝ), VecIn (stages i).F x →
+      c_lim x = (stages i).c x := by
     intro i x hxi
     have hx_lim : VecIn F_lim x := hxi.mono (le_euclidUnion _ hdir i)
     simp only [c_lim, hx_lim, ↓reduceDIte]
-    set j := Classical.choose (vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hx_lim)
-    have hxj : VecIn (S j.1 j.2).F x :=
-      Classical.choose_spec (vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hx_lim)
-    rcases le_total j.1 i.1 with hji | hij
-    · exact ((hcoh j.1 i.1 j.2 i.2 hji).2 x hxj).symm
-    · exact (hcoh i.1 j.1 i.2 j.2 hij).2 x hxi
+    set j := Classical.choose (vecIn_euclidUnion (fun i => (stages i).F) hdir hx_lim)
+    have hxj : VecIn (stages j).F x :=
+      Classical.choose_spec (vecIn_euclidUnion (fun i => (stages i).F) hdir hx_lim)
+    rcases le_total j.val i.val with hji | hij
+    · exact ((hcoh j.val i.val j.property i.property hji).2 x hxj).symm
+    · exact (hcoh i.val j.val i.property j.property hij).2 x hxi
   let S_lim : Stage n :=
     { F := F_lim
       hF_cnt := hF_cnt
       c := c_lim
       hBall := fun x hx => by
-        obtain ⟨i, hxi⟩ := vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hx
+        obtain ⟨i, hxi⟩ := vecIn_euclidUnion (fun i => (stages i).F) hdir hx
         rw [hc_eq i x hxi]
-        exact (S i.1 i.2).hBall x hxi
+        exact (stages i).hBall x hxi
       hDist := fun a ha b hb u hu v hv hab hau hav hne1 hne2 hsq => by
-        obtain ⟨ia, ha'⟩ := vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir ha
-        obtain ⟨ib, hb'⟩ := vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hb
-        obtain ⟨iu, hu'⟩ := vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hu
-        obtain ⟨iv, hv'⟩ := vecIn_euclidUnion (fun i : Set.Iio α => (S i.1 i.2).F) hdir hv
-        let M : Set.Iio α := ⟨max (max ia.1 ib.1) (max iu.1 iv.1),
-          Set.mem_Iio.mpr (max_lt (max_lt ia.2 ib.2) (max_lt iu.2 iv.2))⟩
-        have haM : VecIn (S M.1 M.2).F a :=
-          ha'.mono (hcoh ia.1 M.1 ia.2 M.2 (le_trans (le_max_left _ _) (le_max_left _ _))).1
-        have hbM : VecIn (S M.1 M.2).F b :=
-          hb'.mono (hcoh ib.1 M.1 ib.2 M.2 (le_trans (le_max_right _ _) (le_max_left _ _))).1
-        have huM : VecIn (S M.1 M.2).F u :=
-          hu'.mono (hcoh iu.1 M.1 iu.2 M.2 (le_trans (le_max_left _ _) (le_max_right _ _))).1
-        have hvM : VecIn (S M.1 M.2).F v :=
-          hv'.mono (hcoh iv.1 M.1 iv.2 M.2 (le_trans (le_max_right _ _) (le_max_right _ _))).1
+        obtain ⟨ia, ha'⟩ := vecIn_euclidUnion (fun i => (stages i).F) hdir ha
+        obtain ⟨ib, hb'⟩ := vecIn_euclidUnion (fun i => (stages i).F) hdir hb
+        obtain ⟨iu, hu'⟩ := vecIn_euclidUnion (fun i => (stages i).F) hdir hu
+        obtain ⟨iv, hv'⟩ := vecIn_euclidUnion (fun i => (stages i).F) hdir hv
+        let M : Set.Iio α := ⟨max (max ia.val ib.val) (max iu.val iv.val),
+          Set.mem_Iio.mpr
+            (max_lt (max_lt ia.property ib.property) (max_lt iu.property iv.property))⟩
+        have haM : VecIn (stages M).F a :=
+          ha'.mono (hcoh ia.val M.val ia.property M.property
+            (le_trans (le_max_left _ _) (le_max_left _ _))).1
+        have hbM : VecIn (stages M).F b :=
+          hb'.mono (hcoh ib.val M.val ib.property M.property
+            (le_trans (le_max_right _ _) (le_max_left _ _))).1
+        have huM : VecIn (stages M).F u :=
+          hu'.mono (hcoh iu.val M.val iu.property M.property
+            (le_trans (le_max_left _ _) (le_max_right _ _))).1
+        have hvM : VecIn (stages M).F v :=
+          hv'.mono (hcoh iv.val M.val iv.property M.property
+            (le_trans (le_max_right _ _) (le_max_right _ _))).1
         rw [hc_eq M a haM, hc_eq M b hbM] at hab
         rw [hc_eq M a haM, hc_eq M u huM] at hau
         rw [hc_eq M a haM, hc_eq M v hvM] at hav
-        exact (S M.1 M.2).hDist a haM b hbM u huM v hvM hab hau hav hne1 hne2 hsq
+        exact (stages M).hDist a haM b hbM u huM v hvM hab hau hav hne1 hne2 hsq
       hRich := fun L B hB => by
-        obtain ⟨i, L0, hL0_car, hL0_val⟩ := locus_descends (fun i : Set.Iio α => (S i.1 i.2).F)
-          hdir L
-        have hinf := (S i.1 i.2).hRich L0 B ((hL0_val B).mpr hB)
+        obtain ⟨i, L0, hL0_car, hL0_val⟩ := locus_descends (fun i => (stages i).F) hdir L
+        have hinf := (stages i).hRich L0 B ((hL0_val B).mpr hB)
         refine hinf.mono fun k hk => ?_
         rcases hk with ⟨hkB, p1, p2, p3, hp1, hp2, hp3, hL1, hL2, hL3, hc1, hc2, hc3, h12, h13, h23⟩
         exact ⟨hkB, p1, p2, p3,
@@ -1831,16 +1845,16 @@ theorem CH_imp_erdos1127Dim {n : ℕ} (hn : 1 ≤ n) (hCH : ContinuumHypothesis)
   have hR_cov : ∀ r : ℝ, ∃ α < Ordinal.omega 1, r ∈ (S α).F := by
     intro r
     let i := eR.symm r
-    have hi_succ : Order.succ i.1 < Ordinal.omega 1 :=
-      (Cardinal.isSuccLimit_omega 1).succ_lt i.2
-    refine ⟨Order.succ i.1, hi_succ, ?_⟩
-    rw [hS_succ i.1]
-    have heq : enumR i.1 = r := by
-      have hi2 : i.1 < Ordinal.omega 1 := i.2
+    have hi_succ : Order.succ i.val < Ordinal.omega 1 :=
+      (Cardinal.isSuccLimit_omega 1).succ_lt i.property
+    refine ⟨Order.succ i.val, hi_succ, ?_⟩
+    rw [hS_succ i.val]
+    have heq : enumR i.val = r := by
+      have hi2 : i.val < Ordinal.omega 1 := i.property
       simp only [enumR, hi2, ↓reduceDIte]
       exact eR.apply_symm_apply r
     rw [← heq]
-    exact (hsuccFn (S i.1) (enumR i.1)).2
+    exact (hsuccFn (S i.val) (enumR i.val)).2
   have hVec_cov : ∀ x : Fin n → ℝ, ∃ α < Ordinal.omega 1, VecIn (S α).F x := by
     intro x
     let αOf : Fin n → Ordinal.{0} := fun i => Classical.choose (hR_cov (x i))

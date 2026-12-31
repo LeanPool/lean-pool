@@ -77,7 +77,7 @@ theorem properCyclicKernelBasisBound_le_exp {r : ℕ} {p : ℝ}
   have hpow (k : ℕ) : (2 : ℝ) ^ k ≤ Real.exp (2 * (k : ℝ)) := by
     calc
       _ ≤ (Real.exp 2) ^ k := pow_le_pow_left₀ (by norm_num) htwo k
-      _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
   have hk : r * (r - 1) / 2 ≤ r * r :=
     (Nat.div_le_self _ _).trans (Nat.mul_le_mul_left r (Nat.sub_le _ _))
   have hkR : ((r * (r - 1) / 2 : ℕ) : ℝ) ≤ p ^ 2 := by
@@ -119,7 +119,7 @@ theorem properCyclicCoordinateBound_le_exp {r : ℕ} {p : ℝ}
       Real.exp (p * (p + 4) ^ 3) := by
     calc
       _ ≤ (Real.exp ((p + 4) ^ 3)) ^ (r - 1) := pow_le_pow_left₀ hB0 hB _
-      _ = Real.exp (((r - 1 : ℕ) : ℝ) * (p + 4) ^ 3) := by rw [Real.exp_nat_mul]
+      _ = Real.exp (((r - 1 : ℕ) : ℝ) * (p + 4) ^ 3) := by rw [Real.exp_natCast_mul]
       _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hsub (by positivity))
   have hmain : properCyclicCoordinateBound r (Real.exp (-p)) ≤
       Real.exp (p + p ^ 2 + p * (p + 4) ^ 3) := by
@@ -305,7 +305,7 @@ theorem local_cyclic_torus_cell_count_le_exp {r : ℕ} {p : ℝ}
       _ = _ := by rw [← Real.exp_add]; congr 1; ring
   calc
     _ ≤ (Real.exp ((p + 4) ^ 5 + 17)) ^ r := pow_le_pow_left₀ (Nat.cast_nonneg _) hcount r
-    _ = _ := (Real.exp_nat_mul _ _).symm
+    _ = _ := (Real.exp_natCast_mul _ _).symm
 
 theorem local_cyclic_torus_total_loss_le {r : ℕ} {p : ℝ}
     (hp : 0 ≤ p) (hr : (r : ℝ) ≤ p) :

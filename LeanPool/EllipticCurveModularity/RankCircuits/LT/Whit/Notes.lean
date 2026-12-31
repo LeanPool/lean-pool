@@ -58,7 +58,7 @@ private lemma played (F : CuspForm (Gamma1 M) 1) (z : ℍ) :
     (SlashInvariantFormClass.periodic_comp_ofComplex F (strictPeriod M))
     F.holo' (ModularFormClass.bdd_at_infty F) z using 1
   funext n
-  rw [smul_eq_mul, gleam, Function.Periodic.qParam, ← Complex.exp_nat_mul, key]
+  rw [smul_eq_mul, gleam, Function.Periodic.qParam, ← Complex.exp_natCast_mul, key]
   push_cast
   ring_nf
 

@@ -25,7 +25,7 @@ product over the closed fermion loops (X₆) of the coefficient of the loop's fl
 representative field. -/
 noncomputable def loopWeight {F : Type} (Φ : Flavors F) {nf nA N : ℕ}
     {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) (φ : Flavoring Φ κ) : ℝ :=
-  ∏ q : ClosedLoop C, Φ.coeff (fermionFlavor Φ φ q.1.out)
+  ∏ q : ClosedLoop C, Φ.coeff (fermionFlavor Φ φ q.val.out)
 
 end QED.Lepton
 

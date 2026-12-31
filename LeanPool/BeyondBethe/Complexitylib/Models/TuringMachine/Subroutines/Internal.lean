@@ -990,125 +990,64 @@ private theorem blankWorkTM_loop_frame {n : ℕ}
       have hk_lt : k < x.length := by omega
       have hread : (c.work idx).read = Γ.ofBool (x[k]'hk_lt) := by
         simp [Tape.read, hhead, hdata k le_rfl hk_lt]
-      cases hbit : x[k]'hk_lt with
-      | false =>
-          have hread0 : (c.work idx).read = Γ.zero := by simpa [hbit] using! hread
-          let c1 : Cfg n (blankWorkTM idx).Q :=
-            { state := ScanPhase.scanning
-              input := c.input.move (TM.idleDir c.input.read)
-              work := fun i =>
-                (c.work i).writeAndMove
-                  ((if i = idx then Γw.blank else TM.readBackWrite ((c.work i).read)).toΓ)
-                  (if i = idx then Dir3.right else TM.idleDir ((c.work i).read))
-              output := c.output.writeAndMove (TM.readBackWrite c.output.read).toΓ
-                (TM.idleDir c.output.read) }
-          have hstep1 : (blankWorkTM idx).step c = some c1 := by
-            simp [TM.step, hstate, blankWorkTM, hread0, c1]
-          have hinput_keep : c1.input = inp := by
-            simpa [c1, hinp_c] using input_idle_preserve inp hinp_ns
-          have houtput_keep : c1.output = out := by
-            simpa [c1, hout_c] using tape_idle_preserve out hout_ns hout_h
-          have hwork_keep : ∀ i, i ≠ idx → c1.work i = work i := by
-            intro i hi
-            simpa [c1, hi, hw_c i hi] using
-              tape_idle_preserve (work i) (hother_wf i hi).1 (hother_wf i hi).2
-          have hhead1 : (c1.work idx).head = k + 2 := by
-            simp [c1, hhead, Tape.writeAndMove, Tape.move, Tape.write_head]
-          have hcell01 : (c1.work idx).cells 0 = Γ.start := by
-            simp [c1, Tape.writeAndMove, Tape.move_cells, Tape.write, hhead, hcell0]
-          have hblank_prefix1 : ∀ i, i < k + 1 → (c1.work idx).cells (i + 1) = Γ.blank := by
-            intro i hi
-            by_cases hik : i < k
-            · have hblanki := hblank_prefix i hik
-              have hne : i + 1 ≠ k + 1 := by omega
-              simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
-                one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
-              rw [Function.update_of_ne hne]
-              exact hblanki
-            · have hik_eq : i = k := by omega
-              subst hik_eq
-              simp [c1, Tape.writeAndMove, Tape.move_cells, Tape.write, hhead]
-          have hdata1 : ∀ i, ∀ _ : k + 1 ≤ i, ∀ hi : i < x.length,
-              (c1.work idx).cells (i + 1) = Γ.ofBool (x[i]'hi) := by
-            intro i _ hix
-            have hcell := hdata i (by omega) hix
-            have hne : i + 1 ≠ k + 1 := by omega
-            simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
-              one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
-            rw [Function.update_of_ne hne]
-            exact hcell
-          have hblank_tail1 : ∀ i, x.length ≤ i → (c1.work idx).cells (i + 1) = Γ.blank := by
-            intro i hi
-            have hcell := hblank_tail i hi
-            have hne : i + 1 ≠ k + 1 := by omega
-            simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
-              one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
-            rw [Function.update_of_ne hne]
-            exact hcell
-          have hrem1 : rem = x.length - (k + 1) := by omega
-          obtain ⟨c', hreach, hhalt, hhead', hcell0', hblank', hinp', hout', hwork'⟩ :=
-            ih (k + 1) c1 hrem1 (by omega) rfl hhead1 hcell01 hblank_prefix1 hdata1
-              hblank_tail1 hinput_keep houtput_keep hwork_keep
-          exact ⟨c', .step hstep1 hreach, hhalt, hhead', hcell0', hblank', hinp', hout', hwork'⟩
-      | true =>
-          have hread1 : (c.work idx).read = Γ.one := by simpa [hbit] using! hread
-          let c1 : Cfg n (blankWorkTM idx).Q :=
-            { state := ScanPhase.scanning
-              input := c.input.move (TM.idleDir c.input.read)
-              work := fun i =>
-                (c.work i).writeAndMove
-                  ((if i = idx then Γw.blank else TM.readBackWrite ((c.work i).read)).toΓ)
-                  (if i = idx then Dir3.right else TM.idleDir ((c.work i).read))
-              output := c.output.writeAndMove (TM.readBackWrite c.output.read).toΓ
-                (TM.idleDir c.output.read) }
-          have hstep1 : (blankWorkTM idx).step c = some c1 := by
-            simp [TM.step, hstate, blankWorkTM, hread1, c1]
-          have hinput_keep : c1.input = inp := by
-            simpa [c1, hinp_c] using input_idle_preserve inp hinp_ns
-          have houtput_keep : c1.output = out := by
-            simpa [c1, hout_c] using tape_idle_preserve out hout_ns hout_h
-          have hwork_keep : ∀ i, i ≠ idx → c1.work i = work i := by
-            intro i hi
-            simpa [c1, hi, hw_c i hi] using
-              tape_idle_preserve (work i) (hother_wf i hi).1 (hother_wf i hi).2
-          have hhead1 : (c1.work idx).head = k + 2 := by
-            simp [c1, hhead, Tape.writeAndMove, Tape.move, Tape.write_head]
-          have hcell01 : (c1.work idx).cells 0 = Γ.start := by
-            simp [c1, Tape.writeAndMove, Tape.move_cells, Tape.write, hhead, hcell0]
-          have hblank_prefix1 : ∀ i, i < k + 1 → (c1.work idx).cells (i + 1) = Γ.blank := by
-            intro i hi
-            by_cases hik : i < k
-            · have hblanki := hblank_prefix i hik
-              have hne : i + 1 ≠ k + 1 := by omega
-              simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
-                one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
-              rw [Function.update_of_ne hne]
-              exact hblanki
-            · have hik_eq : i = k := by omega
-              subst hik_eq
-              simp [c1, Tape.writeAndMove, Tape.move_cells, Tape.write, hhead]
-          have hdata1 : ∀ i, ∀ _ : k + 1 ≤ i, ∀ hi : i < x.length,
-              (c1.work idx).cells (i + 1) = Γ.ofBool (x[i]'hi) := by
-            intro i _ hix
-            have hcell := hdata i (by omega) hix
-            have hne : i + 1 ≠ k + 1 := by omega
-            simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
-              one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
-            rw [Function.update_of_ne hne]
-            exact hcell
-          have hblank_tail1 : ∀ i, x.length ≤ i → (c1.work idx).cells (i + 1) = Γ.blank := by
-            intro i hi
-            have hcell := hblank_tail i hi
-            have hne : i + 1 ≠ k + 1 := by omega
-            simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
-              one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
-            rw [Function.update_of_ne hne]
-            exact hcell
-          have hrem1 : rem = x.length - (k + 1) := by omega
-          obtain ⟨c', hreach, hhalt, hhead', hcell0', hblank', hinp', hout', hwork'⟩ :=
-            ih (k + 1) c1 hrem1 (by omega) rfl hhead1 hcell01 hblank_prefix1 hdata1
-              hblank_tail1 hinput_keep houtput_keep hwork_keep
-          exact ⟨c', .step hstep1 hreach, hhalt, hhead', hcell0', hblank', hinp', hout', hwork'⟩
+      let c1 : Cfg n (blankWorkTM idx).Q :=
+        { state := ScanPhase.scanning
+          input := c.input.move (TM.idleDir c.input.read)
+          work := fun i =>
+            (c.work i).writeAndMove
+              ((if i = idx then Γw.blank else TM.readBackWrite ((c.work i).read)).toΓ)
+              (if i = idx then Dir3.right else TM.idleDir ((c.work i).read))
+          output := c.output.writeAndMove (TM.readBackWrite c.output.read).toΓ
+            (TM.idleDir c.output.read) }
+      have hstep1 : (blankWorkTM idx).step c = some c1 := by
+        cases hbit : x[k]'hk_lt <;>
+          simp [TM.step, hstate, blankWorkTM, hread, hbit, Γ.ofBool, c1]
+      have hinput_keep : c1.input = inp := by
+        simpa [c1, hinp_c] using input_idle_preserve inp hinp_ns
+      have houtput_keep : c1.output = out := by
+        simpa [c1, hout_c] using tape_idle_preserve out hout_ns hout_h
+      have hwork_keep : ∀ i, i ≠ idx → c1.work i = work i := by
+        intro i hi
+        simpa [c1, hi, hw_c i hi] using
+          tape_idle_preserve (work i) (hother_wf i hi).1 (hother_wf i hi).2
+      have hhead1 : (c1.work idx).head = k + 2 := by
+        simp [c1, hhead, Tape.writeAndMove, Tape.move, Tape.write_head]
+      have hcell01 : (c1.work idx).cells 0 = Γ.start := by
+        simp [c1, Tape.writeAndMove, Tape.move_cells, Tape.write, hhead, hcell0]
+      have hblank_prefix1 : ∀ i, i < k + 1 → (c1.work idx).cells (i + 1) = Γ.blank := by
+        intro i hi
+        by_cases hik : i < k
+        · have hblanki := hblank_prefix i hik
+          have hne : i + 1 ≠ k + 1 := by omega
+          simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
+            one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
+          rw [Function.update_of_ne hne]
+          exact hblanki
+        · have hik_eq : i = k := by omega
+          subst hik_eq
+          simp [c1, Tape.writeAndMove, Tape.move_cells, Tape.write, hhead]
+      have hdata1 : ∀ i, ∀ _ : k + 1 ≤ i, ∀ hi : i < x.length,
+          (c1.work idx).cells (i + 1) = Γ.ofBool (x[i]'hi) := by
+        intro i _ hix
+        have hcell := hdata i (by omega) hix
+        have hne : i + 1 ≠ k + 1 := by omega
+        simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
+          one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
+        rw [Function.update_of_ne hne]
+        exact hcell
+      have hblank_tail1 : ∀ i, x.length ≤ i → (c1.work idx).cells (i + 1) = Γ.blank := by
+        intro i hi
+        have hcell := hblank_tail i hi
+        have hne : i + 1 ≠ k + 1 := by omega
+        simp only [Tape.writeAndMove, Tape.write, hhead, Nat.add_eq_zero_iff,
+          one_ne_zero, and_false, ↓reduceIte, Γw.toΓ, Tape.move_cells, c1]
+        rw [Function.update_of_ne hne]
+        exact hcell
+      have hrem1 : rem = x.length - (k + 1) := by omega
+      obtain ⟨c', hreach, hhalt, hhead', hcell0', hblank', hinp', hout', hwork'⟩ :=
+        ih (k + 1) c1 hrem1 (by omega) rfl hhead1 hcell01 hblank_prefix1 hdata1
+          hblank_tail1 hinput_keep houtput_keep hwork_keep
+      exact ⟨c', .step hstep1 hreach, hhalt, hhead', hcell0', hblank', hinp', hout', hwork'⟩
 
 /-- Rich HoareTime for `blankWorkTM`: erase a started Boolean work tape while
 preserving arbitrary frame data on the input tape, output tape, and all other

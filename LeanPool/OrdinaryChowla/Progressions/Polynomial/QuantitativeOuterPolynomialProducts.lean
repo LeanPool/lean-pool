@@ -59,20 +59,20 @@ theorem CoefficientBound.mono (b : Basis ι ℝ L) (T : σ → ℝ) (hT : ∀ i,
 theorem CoefficientBound.neg (b : Basis ι ℝ L) (T : σ → ℝ) {M : ℝ}
     {P : VectorPolynomial σ ℚ L} (h : CoefficientBound b T M P) : CoefficientBound b T M (-P) := by
   intro α i
-  simpa only [map_neg, Finsupp.neg_apply, abs_neg] using h α i
+  simpa only [map_neg, neg_apply, abs_neg] using h α i
 
 theorem CoefficientBound.sub (b : Basis ι ℝ L) (T : σ → ℝ) {M N : ℝ}
     {P Q : VectorPolynomial σ ℚ L} (hP : CoefficientBound b T M P) (hQ : CoefficientBound b T N Q) :
     CoefficientBound b T (M + N) (P - Q) := by
   intro α i
-  simp only [map_sub, Finsupp.sub_apply]
+  simp only [map_sub, sub_apply]
   exact (abs_sub _ _).trans ((add_le_add (hP α i) (hQ α i)).trans_eq (by ring))
 
 theorem CoefficientGrid.sub (b : Basis ι ℝ L) (l : ℕ)
     {P Q : VectorPolynomial σ ℚ L} (hP : CoefficientGrid b l P) (hQ : CoefficientGrid b l Q) :
     CoefficientGrid b l (P - Q) := by
   intro α
-  simp only [map_sub, Finsupp.sub_apply]
+  simp only [map_sub, sub_apply]
   exact realDenominatorGrid_sub l _ _ (hP α) (hQ α)
 
 end VectorPolynomial
@@ -276,7 +276,7 @@ noncomputable def sectionCorrectedPolynomial (φ : L →ₗ[ℚ] M) (S : M →�
     coefficients (sectionCorrectedPolynomial φ S p q) α =
       coefficients p α - S.baseChange ℝ
         (φ.baseChange ℝ (coefficients p α) - coefficients q α) := by
-  simp only [sectionCorrectedPolynomial, map_sub, Finsupp.sub_apply, coefficients_map,
+  simp only [sectionCorrectedPolynomial, map_sub, sub_apply, coefficients_map,
     LinearMap.restrictScalars_apply]
 
 variable [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -408,7 +408,7 @@ noncomputable def positiveUnivariate (v : Fin s → V) : VectorPolynomial Unit �
 theorem positiveUnivariate_coefficient (v : Fin s → V) (d : Fin s) :
     coefficients (positiveUnivariate v) (Finsupp.single () (d.val + 1)) = v d := by
   classical
-  simp only [positiveUnivariate, map_sum, Finsupp.finsetSum_apply, coefficients_monomial]
+  simp only [positiveUnivariate, map_sum, sum_apply, coefficients_monomial]
   rw [Finset.sum_eq_single d]
   · simp only [Finsupp.single_eq_same]
   · intro j _ hj
@@ -425,14 +425,14 @@ theorem positiveUnivariate_coefficient_eq_zero (v : Fin s → V) (α : Unit →�
     (hα : ∀ d : Fin s, Finsupp.single () (d.val + 1) ≠ α) :
     coefficients (positiveUnivariate v) α = 0 := by
   classical
-  simp only [positiveUnivariate, map_sum, Finsupp.finsetSum_apply, coefficients_monomial]
+  simp only [positiveUnivariate, map_sum, sum_apply, coefficients_monomial]
   exact Finset.sum_eq_zero (fun d _ => Finsupp.single_eq_of_ne (hα d).symm)
 
 theorem positiveUnivariate_zero (v : Fin s → V) : coefficients (positiveUnivariate v) 0 = 0 := by
   apply positiveUnivariate_coefficient_eq_zero
   intro d h
   have h' := congrArg (fun α : Unit →₀ ℕ => α ()) h
-  simp only [Finsupp.single_eq_same, Finsupp.zero_apply] at h'
+  simp only [Finsupp.single_eq_same, zero_apply] at h'
   omega
 
 theorem positiveUnivariate_coefficients_mem (v : Fin s → V) (U : (Unit →₀ ℕ) → Submodule ℚ V)

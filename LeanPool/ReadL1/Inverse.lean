@@ -35,10 +35,10 @@ noncomputable def invCoeff (y : ℂ[X]) (m : ℕ) : ℕ → ℂ
     if _h1 : i < m then 0
     else if _h2 : i = m then (y.coeff 0)⁻¹
     else -(y.coeff 0)⁻¹ * ∑ j ∈ (Finset.Icc 1 (i - m)).attach,
-      y.coeff j.1 * invCoeff y m (i - j.1)
+      y.coeff j.val * invCoeff y m (i - j.val)
   termination_by i => i
   decreasing_by
-    have := (Finset.mem_Icc.1 j.2).1
+    have := (Finset.mem_Icc.1 j.property).1
     omega
 
 lemma invCoeff_of_lt {y : ℂ[X]} {m i : ℕ} (hi : i < m) : invCoeff y m i = 0 := by
@@ -93,7 +93,7 @@ lemma coeff_invPoly (y : ℂ[X]) (m n i : ℕ) :
     (invPoly y m n).coeff i = if i ≤ n then invCoeff y m i else 0 := by
   classical
   rw [invPoly, finsetSum_coeff]
-  simp [coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [coeff_monomial, Finsupp.single_apply]
 
 lemma natDegree_invPoly_le (y : ℂ[X]) (m n : ℕ) : (invPoly y m n).natDegree ≤ n := by
   rw [natDegree_le_iff_coeff_eq_zero]

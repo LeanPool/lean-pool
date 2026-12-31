@@ -32,15 +32,15 @@ noncomputable def primePowerWeight
   let j := z.1
   let P := z.2.1
   let u := z.2.2
-  (P.1.natDegree : ℂ) *
-    etaPoly p t P.1 ^ ((j.1 + 1) / P.1.natDegree) *
+  (P.val.natDegree : ℂ) *
+    etaPoly p t P.val ^ ((j.val + 1) / P.val.natDegree) *
       factorWeight p t u
 
 /-- The factor weight multiplied by the degree of the marked irreducible. -/
 noncomputable def pointedWeight
     (p n : ℕ) [Fact p.Prime] (t : ZMod p)
     (z : PointedFactorData p n) : ℂ :=
-  (z.2.1.1.natDegree : ℂ) * factorWeight p t z.1
+  (z.2.1.val.natDegree : ℂ) * factorWeight p t z.1
 
 theorem pointedWeight_primePowerToPointed
     (p n : ℕ) [Fact p.Prime] (t : ZMod p)
@@ -111,55 +111,55 @@ theorem pointedFiber_sum
     (p n : ℕ) [Fact p.Prime] (t : ZMod p)
     (s : FactorData p n) :
     (∑ z :
-        (Σ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-          Fin (s.1.count q.1)),
-      (z.1.1.natDegree : ℂ) * factorWeight p t s) =
+        (Σ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+          Fin (s.val.count q.val)),
+      (z.1.val.natDegree : ℂ) * factorWeight p t s) =
       (n : ℂ) * factorWeight p t s := by
   classical
   have hsplit :
       (∑ z :
-          (Σ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-            Fin (s.1.count q.1)),
-        (z.1.1.natDegree : ℂ) * factorWeight p t s) =
-        ∑ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-          ∑ _k : Fin (s.1.count q.1),
-            (q.1.natDegree : ℂ) * factorWeight p t s := by
+          (Σ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+            Fin (s.val.count q.val)),
+        (z.1.val.natDegree : ℂ) * factorWeight p t s) =
+        ∑ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+          ∑ _k : Fin (s.val.count q.val),
+            (q.val.natDegree : ℂ) * factorWeight p t s := by
     simpa using
       (Fintype.sum_sigma'
-        (fun (q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset})
-          (_k : Fin (s.1.count q.1)) =>
-            (q.1.natDegree : ℂ) * factorWeight p t s))
+        (fun (q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset})
+          (_k : Fin (s.val.count q.val)) =>
+            (q.val.natDegree : ℂ) * factorWeight p t s))
   have hqsum :
-      (∑ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-        (s.1.count q.1 : ℂ) * (q.1.natDegree : ℂ)) = (n : ℂ) := by
-    let S := s.1.toFinset
+      (∑ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+        (s.val.count q.val : ℂ) * (q.val.natDegree : ℂ)) = (n : ℂ) := by
+    let S := s.val.toFinset
     let f : Polynomial (ZMod p) → ℂ :=
-      fun q => (s.1.count q : ℂ) * (q.natDegree : ℂ)
-    change (∑ q : S, f q.1) = (n : ℂ)
+      fun q => (s.val.count q : ℂ) * (q.natDegree : ℂ)
+    change (∑ q : S, f q.val) = (n : ℂ)
     rw [show (Finset.univ : Finset S) = S.attach from Finset.univ_eq_attach S]
     rw [Finset.sum_attach]
     dsimp [S, f]
-    have hdeg := sum_count_natDegree s.1
-    rw [s.2.2] at hdeg
+    have hdeg := sum_count_natDegree s.val
+    rw [s.property.2] at hdeg
     exact_mod_cast hdeg
   calc
     (∑ z :
-        (Σ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-          Fin (s.1.count q.1)),
-      (z.1.1.natDegree : ℂ) * factorWeight p t s) =
-      ∑ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-        ∑ _k : Fin (s.1.count q.1),
-          (q.1.natDegree : ℂ) * factorWeight p t s := hsplit
+        (Σ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+          Fin (s.val.count q.val)),
+      (z.1.val.natDegree : ℂ) * factorWeight p t s) =
+      ∑ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+        ∑ _k : Fin (s.val.count q.val),
+          (q.val.natDegree : ℂ) * factorWeight p t s := hsplit
     _ =
-      ∑ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-        ((s.1.count q.1 : ℂ) * (q.1.natDegree : ℂ)) *
+      ∑ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+        ((s.val.count q.val : ℂ) * (q.val.natDegree : ℂ)) *
           factorWeight p t s := by
             apply Fintype.sum_congr
             intro q
             simp [nsmul_eq_mul]
             ring
-    _ = (∑ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-          (s.1.count q.1 : ℂ) * (q.1.natDegree : ℂ)) *
+    _ = (∑ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+          (s.val.count q.val : ℂ) * (q.val.natDegree : ℂ)) *
         factorWeight p t s := by
           rw [Finset.sum_mul]
     _ = (n : ℂ) * factorWeight p t s := by rw [hqsum]
@@ -189,23 +189,23 @@ theorem sum_pointedWeight_eq_n_mul_A
       (∑ z : PointedFactorData p n, pointedWeight p n t z) =
         ∑ s : FactorData p n,
           ∑ z :
-            (Σ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-              Fin (s.1.count q.1)),
-            (z.1.1.natDegree : ℂ) * factorWeight p t s := by
+            (Σ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+              Fin (s.val.count q.val)),
+            (z.1.val.natDegree : ℂ) * factorWeight p t s := by
     simpa [pointedWeight] using
       (Fintype.sum_sigma'
         (fun (s : FactorData p n)
           (z :
-            (Σ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-              Fin (s.1.count q.1))) =>
-            (z.1.1.natDegree : ℂ) * factorWeight p t s))
+            (Σ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+              Fin (s.val.count q.val))) =>
+            (z.1.val.natDegree : ℂ) * factorWeight p t s))
   calc
     (∑ z : PointedFactorData p n, pointedWeight p n t z) =
         ∑ s : FactorData p n,
           ∑ z :
-            (Σ q : {a : Polynomial (ZMod p) // a ∈ s.1.toFinset},
-              Fin (s.1.count q.1)),
-            (z.1.1.natDegree : ℂ) * factorWeight p t s := hsplit
+            (Σ q : {a : Polynomial (ZMod p) // a ∈ s.val.toFinset},
+              Fin (s.val.count q.val)),
+            (z.1.val.natDegree : ℂ) * factorWeight p t s := hsplit
     _ = ∑ s : FactorData p n,
           (n : ℂ) * factorWeight p t s := by
           apply Fintype.sum_congr
@@ -221,57 +221,57 @@ theorem sum_primePowerWeight_eq_ghost_convolution
     (p n : ℕ) [Fact p.Prime] (t : ZMod p) :
     (∑ z : PrimePowerDecomp p n, primePowerWeight p n t z) =
       ∑ j : Fin n,
-        irredGhost p (j.1 + 1) t *
-          A p t (n - (j.1 + 1)) := by
+        irredGhost p (j.val + 1) t *
+          A p t (n - (j.val + 1)) := by
   classical
   have hsplit :
       (∑ z : PrimePowerDecomp p n, primePowerWeight p n t z) =
         ∑ j : Fin n,
           ∑ pu :
-            RelevantIrred p (j.1 + 1) ×
-              FactorData p (n - (j.1 + 1)),
+            RelevantIrred p (j.val + 1) ×
+              FactorData p (n - (j.val + 1)),
             primePowerWeight p n t ⟨j, pu⟩ := by
     simpa using
       (Fintype.sum_sigma'
         (fun (j : Fin n)
           (pu :
-            RelevantIrred p (j.1 + 1) ×
-              FactorData p (n - (j.1 + 1))) =>
+            RelevantIrred p (j.val + 1) ×
+              FactorData p (n - (j.val + 1))) =>
             primePowerWeight p n t ⟨j, pu⟩))
   rw [hsplit]
   apply Fintype.sum_congr
   intro j
   rw [Fintype.sum_prod_type]
   change
-    (∑ P : RelevantIrred p (j.1 + 1),
-      ∑ u : FactorData p (n - (j.1 + 1)),
-        (P.1.natDegree : ℂ) *
-          etaPoly p t P.1 ^ ((j.1 + 1) / P.1.natDegree) *
+    (∑ P : RelevantIrred p (j.val + 1),
+      ∑ u : FactorData p (n - (j.val + 1)),
+        (P.val.natDegree : ℂ) *
+          etaPoly p t P.val ^ ((j.val + 1) / P.val.natDegree) *
             factorWeight p t u) =
-      irredGhost p (j.1 + 1) t *
-        A p t (n - (j.1 + 1))
+      irredGhost p (j.val + 1) t *
+        A p t (n - (j.val + 1))
   calc
-    (∑ P : RelevantIrred p (j.1 + 1),
-      ∑ u : FactorData p (n - (j.1 + 1)),
-        (P.1.natDegree : ℂ) *
-          etaPoly p t P.1 ^ ((j.1 + 1) / P.1.natDegree) *
+    (∑ P : RelevantIrred p (j.val + 1),
+      ∑ u : FactorData p (n - (j.val + 1)),
+        (P.val.natDegree : ℂ) *
+          etaPoly p t P.val ^ ((j.val + 1) / P.val.natDegree) *
             factorWeight p t u) =
-      ∑ P : RelevantIrred p (j.1 + 1),
-        ((P.1.natDegree : ℂ) *
-          etaPoly p t P.1 ^ ((j.1 + 1) / P.1.natDegree)) *
-          (∑ u : FactorData p (n - (j.1 + 1)),
+      ∑ P : RelevantIrred p (j.val + 1),
+        ((P.val.natDegree : ℂ) *
+          etaPoly p t P.val ^ ((j.val + 1) / P.val.natDegree)) *
+          (∑ u : FactorData p (n - (j.val + 1)),
             factorWeight p t u) := by
               apply Fintype.sum_congr
               intro P
               rw [Finset.mul_sum]
-    _ = (∑ P : RelevantIrred p (j.1 + 1),
-          (P.1.natDegree : ℂ) *
-            etaPoly p t P.1 ^ ((j.1 + 1) / P.1.natDegree)) *
-        (∑ u : FactorData p (n - (j.1 + 1)),
+    _ = (∑ P : RelevantIrred p (j.val + 1),
+          (P.val.natDegree : ℂ) *
+            etaPoly p t P.val ^ ((j.val + 1) / P.val.natDegree)) *
+        (∑ u : FactorData p (n - (j.val + 1)),
           factorWeight p t u) := by
             rw [Finset.sum_mul]
-    _ = irredGhost p (j.1 + 1) t *
-        A p t (n - (j.1 + 1)) := by
+    _ = irredGhost p (j.val + 1) t *
+        A p t (n - (j.val + 1)) := by
           rw [A_eq_factorData_sum]
           rfl
 
@@ -284,8 +284,8 @@ theorem newton_irredGhost
     (p n : ℕ) [Fact p.Prime] (t : ZMod p) :
     (n : ℂ) * A p t n =
       ∑ j : Fin n,
-        irredGhost p (j.1 + 1) t *
-          A p t (n - (j.1 + 1)) := by
+        irredGhost p (j.val + 1) t *
+          A p t (n - (j.val + 1)) := by
   calc
     (n : ℂ) * A p t n =
         ∑ z : PointedFactorData p n, pointedWeight p n t z :=
@@ -293,16 +293,16 @@ theorem newton_irredGhost
     _ = ∑ z : PrimePowerDecomp p n, primePowerWeight p n t z :=
       (sum_primePowerWeight_eq_sum_pointedWeight p n t).symm
     _ = ∑ j : Fin n,
-        irredGhost p (j.1 + 1) t *
-          A p t (n - (j.1 + 1)) :=
+        irredGhost p (j.val + 1) t *
+          A p t (n - (j.val + 1)) :=
       sum_primePowerWeight_eq_ghost_convolution p n t
 
 theorem newton_Kext
     (p n : ℕ) [Fact p.Prime] (t : ZMod p) :
     (n : ℂ) * A p t n =
       ∑ j : Fin n,
-        Kext p (j.1 + 1) t *
-          A p t (n - (j.1 + 1)) := by
+        Kext p (j.val + 1) t *
+          A p t (n - (j.val + 1)) := by
   rw [newton_irredGhost p n t]
   apply Fintype.sum_congr
   intro j

@@ -14,7 +14,8 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import Mathlib.Probability.Moments.SubGaussian
 public import Mathlib.Probability.Moments.Variance
-public import TauCeti.Probability.Moments.SubGaussian
+public import TauCeti.Probability.Moments.SubGaussian.Basic
+public import TauCeti.Probability.Moments.SubGaussian.ExponentialMoments
 
 /-!
 # Moments of a sub-Gaussian random variable

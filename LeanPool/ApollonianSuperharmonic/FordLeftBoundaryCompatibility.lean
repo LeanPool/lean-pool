@@ -125,9 +125,9 @@ private theorem hcentbar :
       classical
       exact
         ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (T' : ProtoTile), ∀ (q : Fin 4 ->
-            CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.1.1) → (∀ (w : Fin (4 : ℕ) →
+            CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.val.val) → (∀ (w : Fin (4 : ℕ) →
             CircleCoordinates), ∀ (iw : Fin (3 : ℕ)), ∀ (ew : Bool), (w (0 : Fin (4 : ℕ)) =
-            C.1.1) → ((TileCentroid T' - TileCentroid T = (if ew = true then (1 : ℝ) else (-1 :
+            C.val.val) → ((TileCentroid T' - TileCentroid T = (if ew = true then (1 : ℝ) else (-1 :
             ℝ)) • GaussianRealPoint (BandVectors.1 (w iw.succ) (w (0 : Fin (4 : ℕ))))) → (∀ (r2 :
             Fin (3 : ℕ)),
         let barq : Fin 4 → CircleCoordinates :=
@@ -144,9 +144,10 @@ private theorem hslopebar :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (q : Fin 4 -> CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.1.1) →
+        ∀ (C : BandCircle), ∀ (q : Fin 4 -> CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.val.val) →
             (∀ (p : ℝ × ℝ), ∀ (p' : ℝ × ℝ), ∀ (w : Fin (4 : ℕ) → CircleCoordinates), ∀ (iw : Fin
-            (3 : ℕ)), ∀ (ew : Bool), (w (0 : Fin (4 : ℕ)) = C.1.1) → ((p'.1 - p.1 = (if ew = true
+            (3 : ℕ)), ∀ (ew : Bool), (w (0 : Fin (4 : ℕ)) = C.val.val)
+              → ((p'.1 - p.1 = (if ew = true
             then (1 : ℝ) else (-1 : ℝ)) * (↑(BandVectors.2 (w iw.succ) (w (0 : Fin (4 : ℕ)))).re
             : ℝ)) → (∀ (r2 : Fin (3 : ℕ)),
         let barq : Fin 4 → CircleCoordinates :=
@@ -162,9 +163,10 @@ private theorem hslopebar' :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (q : Fin 4 -> CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.1.1) →
+        ∀ (C : BandCircle), ∀ (q : Fin 4 -> CircleCoordinates), (q (0 : Fin (4 : ℕ)) = C.val.val) →
             (∀ (p : ℝ × ℝ), ∀ (p' : ℝ × ℝ), ∀ (w : Fin (4 : ℕ) → CircleCoordinates), ∀ (iw : Fin
-            (3 : ℕ)), ∀ (ew : Bool), (w (0 : Fin (4 : ℕ)) = C.1.1) → ((p'.2 - p.2 = (if ew = true
+            (3 : ℕ)), ∀ (ew : Bool), (w (0 : Fin (4 : ℕ)) = C.val.val)
+              → ((p'.2 - p.2 = (if ew = true
             then (1 : ℝ) else (-1 : ℝ)) * (↑(BandVectors.2 (w iw.succ) (w (0 : Fin (4 : ℕ)))).im
             : ℝ)) → (∀ (r2 : Fin (3 : ℕ)),
         let barq : Fin 4 → CircleCoordinates :=
@@ -612,7 +614,7 @@ theorem FordLeftBoundaryCompatibility
     (C : BandCircle) (T T' : ProtoTile) (h h' : PartialOdometer)
     (hadj : LeftLatticeAdjacent C T T' h h')
     (q : Fin 4 -> CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hC : q 0 = C.1.1) (hline : exists i : Fin 4, (q i).1 = 0) :
+    (hC : q 0 = C.val.val) (hline : exists i : Fin 4, (q i).1 = 0) :
     OdometerCompatibility h h' := by
 -- BODY
   classical

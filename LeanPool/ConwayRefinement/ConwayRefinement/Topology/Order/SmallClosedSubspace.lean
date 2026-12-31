@@ -81,7 +81,7 @@ theorem exists_span_between_of_ne (S : Set C)
     have hm : m ∈ closure (P : Set C) := by
       have hm' : m ∈ P.topologicalClosure := by
         simpa [m] using P.topologicalClosure.smul_mem ((2 : ℚ)⁻¹)
-          (P.topologicalClosure.add_mem x.2 y.2)
+          (P.topologicalClosure.add_mem x.property y.property)
       rw [← topologicalClosure_coe]
       exact hm'
     have hxm : (x : C) < m := by
@@ -110,7 +110,7 @@ theorem exists_span_between_of_ne (S : Set C)
     have hm : m ∈ closure (P : Set C) := by
       have hm' : m ∈ P.topologicalClosure := by
         simpa [m] using P.topologicalClosure.smul_mem ((2 : ℚ)⁻¹)
-          (P.topologicalClosure.add_mem y.2 x.2)
+          (P.topologicalClosure.add_mem y.property x.property)
       rw [← topologicalClosure_coe]
       exact hm'
     have hym : (y : C) < m := by
@@ -189,12 +189,12 @@ theorem mk_lt_of_isPWO_topologicalClosure_span
     if h : (upper x).Nonempty then Sum.inl (between x h) else Sum.inr ()
   have hf : Function.Injective f := by
     have f_ne_of_lt {x y : W} (hxy : x < y) : f x ≠ f y := by
-      have hx : (upper x).Nonempty := ⟨y, y.2, hxy⟩
+      have hx : (upper x).Nonempty := ⟨y, y.property, hxy⟩
       by_cases hy : (upper y).Nonempty
       · intro heq
         have heq' : between x hx = between y hy := by
           simpa only [f, dite_eq_left hx, dite_eq_left hy, Sum.inl.injEq] using heq
-        have hnle : next x hx ≤ y := (upperWF x).min_le hx ⟨y.2, hxy⟩
+        have hnle : next x hx ≤ y := (upperWF x).min_le hx ⟨y.property, hxy⟩
         have hlt : (between x hx : C) < between y hy := by
           calc
             (between x hx : C) < next x hx := (between_spec x hx).2

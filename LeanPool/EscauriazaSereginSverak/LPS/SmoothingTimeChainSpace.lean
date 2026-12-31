@@ -73,17 +73,18 @@ theorem lps_cons_mem_sobolevWords {M : ℕ} {α : List (Fin 3)} (k : Fin 3)
 continuous linear functional (`prop:lps-smoothing`). -/
 @[expose] def lpsRelCLM (M : ℕ) (α : List (Fin 3)) (j : Fin 3) (h : α ++ [j] ∈ sobolevWords M)
     (φ : LpsTestFunction) : LpsSlots M →L[ℝ] ℝ :=
-  (lpsPairCLM (spatialDeriv φ.1 j) (lpsLeray_memLp_spatialDeriv_test φ.2.1 φ.2.2 j)).comp
+  (lpsPairCLM (spatialDeriv φ.val j)
+    (lpsLeray_memLp_spatialDeriv_test φ.property.1 φ.property.2 j)).comp
       (ContinuousLinearMap.proj ⟨α, lps_mem_sobolevWords_of_append h⟩) +
-    (lpsPairCLM φ.1 (lpsLeray_memLp_test φ.2.1 φ.2.2)).comp
+    (lpsPairCLM φ.val (lpsLeray_memLp_test φ.property.1 φ.property.2)).comp
       (ContinuousLinearMap.proj ⟨α ++ [j], h⟩)
 
 /-- The weak derivative relation functional evaluated on a slot vector (`prop:lps-smoothing`). -/
 theorem lpsRelCLM_apply (M : ℕ) (α : List (Fin 3)) (j : Fin 3) (h : α ++ [j] ∈ sobolevWords M)
     (φ : LpsTestFunction) (v : LpsSlots M) :
     lpsRelCLM M α j h φ v =
-      (∫ x, v ⟨α, lps_mem_sobolevWords_of_append h⟩ x * spatialDeriv φ.1 j x) +
-      ∫ x, v ⟨α ++ [j], h⟩ x * φ.1 x := by
+      (∫ x, v ⟨α, lps_mem_sobolevWords_of_append h⟩ x * spatialDeriv φ.val j x) +
+      ∫ x, v ⟨α ++ [j], h⟩ x * φ.val x := by
   simp only [lpsRelCLM, add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.proj_apply, lpsPairCLM_apply]
 
@@ -109,10 +110,10 @@ theorem mem_lpsSobolevSpace {M : ℕ} {v : LpsSlots M} :
     change ∫ x, _ * spatialDeriv φ j x = _
     linarith only [hrel]
   · intro hv φ
-    have hrel := hv φ.1 φ.2.1 φ.2.2 (subset_univ _)
+    have hrel := hv φ.val φ.property.1 φ.property.2 (subset_univ _)
     simp only [Measure.restrict_univ] at hrel
     rw [ContinuousLinearMap.coe_coe, lpsRelCLM_apply]
-    change ∫ x, _ * spatialDeriv φ.1 j x = _ at hrel
+    change ∫ x, _ * spatialDeriv φ.val j x = _ at hrel
     linarith only [hrel]
 
 /-- `H^M(ℝ³)` is closed in the space of slot vectors (`prop:lps-smoothing`). -/
@@ -156,7 +157,7 @@ theorem lps_isSobolevFamilyOn_slot {M : ℕ} (v : lpsSobolevSpace M) :
       rw [mem_sobolevWords]
       simp only [List.length_append, List.length_singleton]
       omega
-    have hrel := (mem_lpsSobolevSpace.1 v.2) α j h
+    have hrel := (mem_lpsSobolevSpace.1 v.property) α j h
     rw [lpsSlotCLM_of_mem (lps_mem_sobolevWords_of_append h), lpsSlotCLM_of_mem h]
     exact hrel
 
@@ -165,8 +166,8 @@ theorem lps_sobolevSpace_ext {M : ℕ} {v w : lpsSobolevSpace M}
     (h : ∀ α : List (Fin 3), α.length ≤ M → lpsSlotCLM M α v = lpsSlotCLM M α w) : v = w := by
   apply Subtype.ext
   funext α
-  have := h α.1 (mem_sobolevWords.1 α.2)
-  rwa [lpsSlotCLM_of_mem α.2, lpsSlotCLM_of_mem α.2] at this
+  have := h α.val (mem_sobolevWords.1 α.property)
+  rwa [lpsSlotCLM_of_mem α.property, lpsSlotCLM_of_mem α.property] at this
 
 /-- An element of `H^M(ℝ³)` is determined by its order-zero slot, since weak derivatives are
 unique (`prop:lps-smoothing`). -/
@@ -203,11 +204,11 @@ theorem lps_Lp_eq_of_pairing {f g : Lp ℝ 2 (volume : Measure Vec3)}
 /-- The inclusion `H^(M+1)(ℝ³) → H^M(ℝ³)` (`prop:lps-smoothing`). -/
 @[expose] def lpsInclCLM (M : ℕ) : lpsSobolevSpace (M + 1) →L[ℝ] lpsSobolevSpace M :=
   ((ContinuousLinearMap.pi fun α : {α : List (Fin 3) // α ∈ sobolevWords M} =>
-      (ContinuousLinearMap.proj ⟨α.1, lps_mem_sobolevWords_succ α.2⟩ :
+      (ContinuousLinearMap.proj ⟨α.val, lps_mem_sobolevWords_succ α.property⟩ :
         LpsSlots (M + 1) →L[ℝ] Lp ℝ 2 (volume : Measure Vec3))).comp
       (lpsSobolevSpace (M + 1)).subtypeL).codRestrict (lpsSobolevSpace M) fun v =>
     mem_lpsSobolevSpace.2 fun α j h =>
-      (mem_lpsSobolevSpace.1 v.2) α j (lps_mem_sobolevWords_succ h)
+      (mem_lpsSobolevSpace.1 v.property) α j (lps_mem_sobolevWords_succ h)
 
 /-- The inclusion keeps the slots of order at most `M` (`prop:lps-smoothing`). -/
 theorem lpsSlotCLM_incl {M : ℕ} (v : lpsSobolevSpace (M + 1)) {α : List (Fin 3)}
@@ -220,11 +221,11 @@ theorem lpsSlotCLM_incl {M : ℕ} (v : lpsSobolevSpace (M + 1)) {α : List (Fin 
 slot `k :: α` of `v` (`prop:lps-smoothing`). -/
 @[expose] def lpsDerivCLM (M : ℕ) (k : Fin 3) : lpsSobolevSpace (M + 1) →L[ℝ] lpsSobolevSpace M :=
   ((ContinuousLinearMap.pi fun α : {α : List (Fin 3) // α ∈ sobolevWords M} =>
-      (ContinuousLinearMap.proj ⟨k :: α.1, lps_cons_mem_sobolevWords k α.2⟩ :
+      (ContinuousLinearMap.proj ⟨k :: α.val, lps_cons_mem_sobolevWords k α.property⟩ :
         LpsSlots (M + 1) →L[ℝ] Lp ℝ 2 (volume : Measure Vec3))).comp
       (lpsSobolevSpace (M + 1)).subtypeL).codRestrict (lpsSobolevSpace M) fun v =>
     mem_lpsSobolevSpace.2 fun α j h =>
-      (mem_lpsSobolevSpace.1 v.2) (k :: α) j (lps_cons_mem_sobolevWords k h)
+      (mem_lpsSobolevSpace.1 v.property) (k :: α) j (lps_cons_mem_sobolevWords k h)
 
 /-- The slot `α` of `∂_k v` is the slot `k :: α` of `v` (`prop:lps-smoothing`). -/
 theorem lpsSlotCLM_deriv {M : ℕ} (k : Fin 3) (v : lpsSobolevSpace (M + 1)) {α : List (Fin 3)}
@@ -245,7 +246,8 @@ theorem lps_memLp_of_family {M : ℕ} {D : List (Fin 3) → Vec3 → ℝ}
 theorem lps_slots_mem_of_family {M : ℕ} {D : List (Fin 3) → Vec3 → ℝ}
     (hD : IsSobolevFamilyOn M univ (D []) D) :
     (fun α : {α : List (Fin 3) // α ∈ sobolevWords M} =>
-      (lps_memLp_of_family hD (mem_sobolevWords.1 α.2)).toLp (D α.1)) ∈ lpsSobolevSpace M := by
+      (lps_memLp_of_family hD (mem_sobolevWords.1 α.property)).toLp (D α.val)) ∈
+        lpsSobolevSpace M := by
   refine mem_lpsSobolevSpace.2 fun α j h => ?_
   have hlen : (α ++ [j]).length ≤ M := mem_sobolevWords.1 h
   have hα : α.length < M := by

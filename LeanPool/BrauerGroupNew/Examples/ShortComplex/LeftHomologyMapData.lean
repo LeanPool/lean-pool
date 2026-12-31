@@ -25,9 +25,9 @@ variable (R : Type u) [CommRing R] (S₁ : ShortComplex (ModuleCat.{v} R))
 /-- The map on explicit cycle modules induced by a morphism of short complexes. -/
 abbrev φK : ↥(LinearMap.ker (ModuleCat.Hom.hom S₁.g)) →ₗ[R]
     ↥(LinearMap.ker (ModuleCat.Hom.hom S₂.g)) :=
-  LinearMap.restrict f.2.hom
+  LinearMap.restrict f.τ₂.hom
     fun x hx ↦ by
-      have := (LinearMap.ext_iff.1 <| ModuleCat.hom_ext_iff|>.1 f.5) x
+      have := (LinearMap.ext_iff.1 <| ModuleCat.hom_ext_iff|>.1 f.comm₂₃) x
       simp_all
 
 /-- The underlying element of `S.moduleCatToCycles x` is `S.f x`.

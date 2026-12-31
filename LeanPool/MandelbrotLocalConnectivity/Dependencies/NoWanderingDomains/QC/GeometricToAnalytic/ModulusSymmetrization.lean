@@ -498,9 +498,8 @@ theorem curveModulus_radialFamily_ge {p : ℂ} {R₁ R₂ : ℝ} (hR₁ : 0 < R�
   -- ======================================================================
   -- Affine substitution helper: `∫_{[0,1]} F(R₁+t·(R₂−R₁)) = (R₂−R₁)⁻¹·∫_{[R₁,R₂]} F`.
   -- ======================================================================
-  have subst_helper : ∀ (F : ℝ → ℝ≥0∞), Measurable F →
-      ∫⁻ t in Icc (0 : ℝ) 1, F (R₁ + t * (R₂ - R₁))
-        = ENNReal.ofReal (R₂ - R₁)⁻¹ * ∫⁻ r in Icc R₁ R₂, F r := by
+  have subst_helper : ∀ (F : ℝ → ℝ≥0∞), Measurable F → ∫⁻ t in Icc (0 : ℝ) 1, F (R₁ + t * (R₂ -
+      R₁)) = ENNReal.ofReal (R₂ - R₁)⁻¹ * ∫⁻ r in Icc R₁ R₂, F r := by
     intro F hF
     set d := R₂ - R₁ with hd
     have hdpos : 0 < d := by rw [hd]; linarith
@@ -564,9 +563,8 @@ theorem curveModulus_radialFamily_ge {p : ℂ} {R₁ R₂ : ℝ} (hR₁ : 0 < R�
     intro θ
     have hmem : radialSegment p R₁ R₂ θ ∈ {γ : ℝ → ℂ | ∃ θ : ℝ, γ = radialSegment p R₁ R₂ θ} :=
       ⟨θ, rfl⟩
-    have hadm0 : 1 ≤ ∫⁻ t in Icc (0 : ℝ) 1,
-        ρ (radialSegment p R₁ R₂ θ t) * (‖deriv (radialSegment p R₁ R₂ θ) t‖₊ : ℝ≥0∞) :=
-      hρadm _ hmem
+    have hadm0 : 1 ≤ ∫⁻ t in Icc (0 : ℝ) 1, ρ (radialSegment p R₁ R₂ θ t) * (‖deriv (radialSegment
+      p R₁ R₂ θ) t‖₊ : ℝ≥0∞) := hρadm _ hmem
     -- the derivative of the radial segment has constant `nnnorm = R₂ − R₁`.
     have hderiv : ∀ t,
         (‖deriv (radialSegment p R₁ R₂ θ) t‖₊ : ℝ≥0∞) = ENNReal.ofReal (R₂ - R₁) := by
@@ -662,8 +660,7 @@ theorem curveModulus_radialFamily_ge {p : ℂ} {R₁ R₂ : ℝ} (hR₁ : 0 < R�
   -- ---- Step 3: integrate the per-angle bound over `θ ∈ (−π, π)`. ----
   have hstep3 : ENNReal.ofReal (2 * π / L)
       ≤ ∫⁻ θ in Ioo (-π) π, ∫⁻ r in Icc R₁ R₂, (g θ r) ^ 2 * ENNReal.ofReal r := by
-    calc ENNReal.ofReal (2 * π / L)
-        = ∫⁻ θ in Ioo (-π) π, ENNReal.ofReal (1 / L) := by
+    calc ENNReal.ofReal (2 * π / L) = ∫⁻ θ in Ioo (-π) π, ENNReal.ofReal (1 / L) := by
           rw [setLIntegral_const, Real.volume_Ioo, show π - (-π) = 2 * π from by ring,
             ← ENNReal.ofReal_mul (by positivity)]
           congr 1; field_simp

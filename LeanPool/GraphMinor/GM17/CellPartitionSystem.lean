@@ -52,37 +52,37 @@ noncomputable instance : Fintype (CellT Γ) :=
 variable {Γ}
 
 /-- The cell of a gap. -/
-noncomputable def cellOf (L : GapT Γ) : CellT Γ := ⟨L.2.choose, by
-  obtain ⟨u, v, h⟩ := L.2.choose_spec
+noncomputable def cellOf (L : GapT Γ) : CellT Γ := ⟨L.property.choose, by
+  obtain ⟨u, v, h⟩ := L.property.choose_spec
   exact h.1⟩
 
 omit [T2Space S] in
-theorem cellOf_spec (L : GapT Γ) : ∃ u v, Γ.IsGap (cellOf L).1 L.1 u v := L.2.choose_spec
+theorem cellOf_spec (L : GapT Γ) : ∃ u v, Γ.IsGap (cellOf L).val L.val u v := L.property.choose_spec
 
 open Classical in
 /-- The face of a gap. -/
 noncomputable def faceOf (L : GapT Γ) : Set S := if h : ∃ O, Γ.IsFace O
-  ∧ L.1 ⊆ O then h.choose else ∅
+  ∧ L.val ⊆ O then h.choose else ∅
 
 open Classical in
 /-- The two ends of a gap. -/
-noncomputable def gapEnds (L : GapT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ L.1)
+noncomputable def gapEnds (L : GapT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ L.val)
 
 open Classical in
 /-- The nodes of a cell. -/
-noncomputable def cellNodes (c : CellT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ tilde c.1)
+noncomputable def cellNodes (c : CellT Γ) : Finset S := Γ.finite_N.toFinset.filter (· ∈ tilde c.val)
 
 omit [T2Space S] in
-theorem mem_gapEnds {L : GapT Γ} {n : S} : n ∈ gapEnds L ↔ n ∈ Γ.N ∧ n ∈ L.1 := by simp [gapEnds]
+theorem mem_gapEnds {L : GapT Γ} {n : S} : n ∈ gapEnds L ↔ n ∈ Γ.N ∧ n ∈ L.val := by simp [gapEnds]
 
 omit [T2Space S] in
-theorem mem_cellNodes {c : CellT Γ} {n : S} : n ∈ cellNodes c ↔ n ∈ tilde c.1 := by
+theorem mem_cellNodes {c : CellT Γ} {n : S} : n ∈ cellNodes c ↔ n ∈ tilde c.val := by
   simp only [cellNodes, Finset.mem_filter, Set.Finite.mem_toFinset, and_iff_right_iff_imp]
-  exact fun h => Γ.tilde_subset_N c.2 h
+  exact fun h => Γ.tilde_subset_N c.property h
 
 omit [T2Space S] in
 open Classical in
-theorem gapEnds_eq {L : GapT Γ} {c : Set S} {u v : S} (h : Γ.IsGap c L.1 u v) : gapEnds L = {u, v}
+theorem gapEnds_eq {L : GapT Γ} {c : Set S} {u v : S} (h : Γ.IsGap c L.val u v) : gapEnds L = {u, v}
   := by
   ext n
   rw [mem_gapEnds, Finset.mem_insert, Finset.mem_singleton]
@@ -90,7 +90,7 @@ theorem gapEnds_eq {L : GapT Γ} {c : Set S} {u v : S} (h : Γ.IsGap c L.1 u v) 
   simp only [mem_inter_iff, mem_insert_iff, mem_singleton_iff] at this
   rw [← this, and_comm]
 
-theorem cellOf_eq {L : GapT Γ} {c : Set S} {u v : S} (h : Γ.IsGap c L.1 u v) : (cellOf L).1 = c
+theorem cellOf_eq {L : GapT Γ} {c : Set S} {u v : S} (h : Γ.IsGap c L.val u v) : (cellOf L).val = c
   := by
   obtain ⟨u', v', h'⟩ := cellOf_spec L
   obtain ⟨z, hz⟩ := line_inner_nonempty h.2.1
@@ -100,15 +100,15 @@ theorem cellOf_eq {L : GapT Γ} {c : Set S} {u v : S} (h : Γ.IsGap c L.1 u v) :
 variable [ConnectedSpace S]
 
 theorem faceOf_spec (hS : IsSurface S) (h : CellHyps Γ) (L : GapT Γ) : Γ.IsFace (faceOf L)
-  ∧ L.1 ⊆ faceOf L := by
-  obtain ⟨c, u, v, hL⟩ := L.2
-  have hex : ∃ O, Γ.IsFace O ∧ L.1 ⊆ O := exists_face hS h hL
+  ∧ L.val ⊆ faceOf L := by
+  obtain ⟨c, u, v, hL⟩ := L.property
+  have hex : ∃ O, Γ.IsFace O ∧ L.val ⊆ O := exists_face hS h hL
   rw [faceOf, dite_eq_left hex]
   exact hex.choose_spec
 
 theorem faceOf_eq (hS : IsSurface S) (h : CellHyps Γ) {L : GapT Γ} {O : Set S} (hO : Γ.IsFace O)
-  (hs : L.1 ⊆ O) : faceOf L = O := by
-  obtain ⟨c, u, v, hL⟩ := L.2
+  (hs : L.val ⊆ O) : faceOf L = O := by
+  obtain ⟨c, u, v, hL⟩ := L.property
   obtain ⟨h1, h2⟩ := faceOf_spec hS h L
   exact face_unique hS h hL h1 hO h2 hs
 
@@ -124,24 +124,25 @@ theorem card_gapset (T : Finset (GapT Γ)) (A : Set (Set S)) (h : ∀ L : Set S,
     · rintro ⟨hL, hm⟩
       exact ⟨_, hm, rfl⟩
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨x.2, hx⟩
+      exact ⟨x.property, hx⟩
   rw [hA, Set.ncard_coe_finset, Finset.card_image_of_injective _ Subtype.val_injective]
 
 open Classical in
 omit [ConnectedSpace S] in
 theorem cell_two_gaps (h : CellHyps Γ) (c : CellT Γ) {n : S}
   (hn : n ∈ cellNodes c) : ({a | cellOf a = c ∧ n ∈ gapEnds a} : Finset (GapT Γ)).card = 2 := by
-  obtain ⟨x, hx, y, hy, hxy⟩ := h.two c.1 c.2
-  rw [card_gapset _ {L | IsArcOf (discBd (closure c.1)) (tilde c.1) L ∧ n ∈ L}]
-  · exact arcs_at_mark (Γ.isClosedDisc_closure_cell c.2).isOArc_discBd (Γ.finite_tilde_cell c.2)
-      (Γ.tilde_subset_discBd c.2) hx hy hxy (mem_cellNodes.mp hn)
+  obtain ⟨x, hx, y, hy, hxy⟩ := h.two c.val c.property
+  rw [card_gapset _ {L | IsArcOf (discBd (closure c.val)) (tilde c.val) L ∧ n ∈ L}]
+  · exact arcs_at_mark (Γ.isClosedDisc_closure_cell c.property).isOArc_discBd
+        (Γ.finite_tilde_cell c.property)
+      (Γ.tilde_subset_discBd c.property) hx hy hxy (mem_cellNodes.mp hn)
   · intro L
-    have hnN : n ∈ Γ.N := Γ.tilde_subset_N c.2 (mem_cellNodes.mp hn)
+    have hnN : n ∈ Γ.N := Γ.tilde_subset_N c.property (mem_cellNodes.mp hn)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, mem_gapEnds]
     constructor
     · rintro ⟨h1, h2⟩
-      obtain ⟨u, v, hG⟩ := arc_cell_gap c.2 h1
-      have hL : ∃ c u v, Γ.IsGap c L u v := ⟨c.1, u, v, hG⟩
+      obtain ⟨u, v, hG⟩ := arc_cell_gap c.property h1
+      have hL : ∃ c u v, Γ.IsGap c L u v := ⟨c.val, u, v, hG⟩
       refine ⟨hL, Subtype.ext ?_, hnN, h2⟩
       exact cellOf_eq (L := ⟨L, hL⟩) hG
     · rintro ⟨hL, h1, -, h3⟩
@@ -154,7 +155,7 @@ theorem face_two_gaps (hS : IsSurface S) (h : CellHyps Γ) (a : GapT Γ) {n : S}
   (hn : n ∈ gapEnds a) : ({b | faceOf b = faceOf a ∧ n ∈ gapEnds b} : Finset (GapT Γ)).card = 2
     := by
   obtain ⟨hO, hsub⟩ := faceOf_spec hS h a
-  obtain ⟨c, u, v, hG⟩ := id a.2
+  obtain ⟨c, u, v, hG⟩ := id a.property
   rw [card_gapset _ {L | IsArcOf (faceOf a) (Γ.N ∩ faceOf a) L ∧ n ∈ L}]
   · have hu : u ∈ Γ.N ∩ faceOf a := ⟨hG.left_mem_N, hsub hG.2.1.left_mem⟩
     have hv : v ∈ Γ.N ∩ faceOf a := ⟨hG.right_mem_N, hsub hG.2.1.right_mem⟩
@@ -177,7 +178,7 @@ theorem face_two_gaps (hS : IsSurface S) (h : CellHyps Γ) (a : GapT Γ) {n : S}
 /-- **`E(δ(I)) ≠ ∅`, on regions.** If the sides of each region have their cells on one side of the
 class `K`, then `K` is empty or all cells. -/
 theorem trivial_of_regions (hS : IsSurface S) (h : CellHyps Γ) (K : Set (CellT Γ))
-    (hno : ∀ r ∈ Γ.regions, ∀ L L' : GapT Γ, Γ.SideOf r L.1 → Γ.SideOf r L'.1 →
+    (hno : ∀ r ∈ Γ.regions, ∀ L L' : GapT Γ, Γ.SideOf r L.val → Γ.SideOf r L'.val →
       (cellOf L ∈ K ↔ cellOf L' ∈ K)) : K = ∅ ∨ K = univ := by
   classical
   have hcS : CompactSpace S := hS.1
@@ -188,8 +189,8 @@ theorem trivial_of_regions (hS : IsSurface S) (h : CellHyps Γ) (K : Set (CellT 
   obtain ⟨c, hc⟩ := hK
   obtain ⟨c', hc'⟩ := (ne_univ_iff_exists_notMem _).mp hK'
   have hfr := finite_regions hS h
-  let cellsOf : Set (CellT Γ) → Set (Set S) := fun T => (fun d : CellT Γ => closure d.1) '' T
-  let regOf : Prop → Set (Set S) := fun p => {r | r ∈ Γ.regions ∧ ∃ L : GapT Γ, Γ.SideOf r L.1 ∧
+  let cellsOf : Set (CellT Γ) → Set (Set S) := fun T => (fun d : CellT Γ => closure d.val) '' T
+  let regOf : Prop → Set (Set S) := fun p => {r | r ∈ Γ.regions ∧ ∃ L : GapT Γ, Γ.SideOf r L.val ∧
     (cellOf L ∈ K ↔ p)}
   let W : Set S := ⋃₀ (cellsOf K ∪ (fun r => closure r) '' regOf True)
   let W' : Set S := ⋃₀ (cellsOf Kᶜ ∪ (fun r => closure r) '' regOf False)
@@ -215,12 +216,12 @@ theorem trivial_of_regions (hS : IsSurface S) (h : CellHyps Γ) (K : Set (CellT 
       by_cases hk : cellOf L' ∈ K
       · exact .inl ⟨closure r, .inr ⟨r, ⟨hr, L', hL, by simpa using hk⟩, rfl⟩, subset_closure hyr⟩
       · exact .inr ⟨closure r, .inr ⟨r, ⟨hr, L', hL, by simpa using hk⟩, rfl⟩, subset_closure hyr⟩
-  have hsame : ∀ {p r}, r ∈ regOf p → ∀ L : GapT Γ, Γ.SideOf r L.1 → (cellOf L ∈ K ↔ p)
+  have hsame : ∀ {p r}, r ∈ regOf p → ∀ L : GapT Γ, Γ.SideOf r L.val → (cellOf L ∈ K ↔ p)
     := fun {p r} hr L hL => by
     obtain ⟨hr1, L₀, hL₀, he⟩ := hr
     exact (hno r hr1 L L₀ hL hL₀).trans he
   have hcr : ∀ {d r : Set S} (hd : d ∈ Γ.C) {y : S}, r ∈ Γ.regions → y ∈ closure d → y ∈ closure r
-    → y ∉ Γ.N → ∃ L : GapT Γ, Γ.SideOf r L.1 ∧ (cellOf L).1 = d := fun {d r} hd {y} hr h1 h2 hyN
+    → y ∉ Γ.N → ∃ L : GapT Γ, Γ.SideOf r L.val ∧ (cellOf L).val = d := fun {d r} hd {y} hr h1 h2 hyN
       => by
     have hyr : y ∉ r := fun h3 => disjoint_left.mp (region_disjoint_closure hr hd) h3 h1
     obtain ⟨L, hL, hyL⟩ := frontier_region hS h.hopen h.two hr h2 hyr hyN
@@ -234,14 +235,15 @@ theorem trivial_of_regions (hS : IsSurface S) (h : CellHyps Γ) (K : Set (CellT 
     rintro y ⟨_, h1, hy⟩ ⟨_, h2, hy'⟩
     by_contra hyN
     rcases h1 with ⟨d, hd, rfl⟩ | ⟨r, hr, rfl⟩ <;> rcases h2 with ⟨d', hd', rfl⟩ | ⟨r', hr', rfl⟩
-    · have he : d.1 = d'.1 := Γ.cell_eq_of_mem d.2 d'.2 (closure_eq_cell d.2 hy hyN)
-        (closure_eq_cell d'.2 hy' hyN)
+    · have he : d.val = d'.val :=
+          Γ.cell_eq_of_mem d.property d'.property (closure_eq_cell d.property hy hyN)
+        (closure_eq_cell d'.property hy' hyN)
       exact hd' ((Subtype.ext he : d = d') ▸ hd)
-    · obtain ⟨L, hL, he⟩ := hcr d.2 hr'.1 hy hy' hyN
+    · obtain ⟨L, hL, he⟩ := hcr d.property hr'.1 hy hy' hyN
       have h3 := hsame hr' L hL
       rw [Subtype.ext he] at h3
       exact h3.mp hd
-    · obtain ⟨L, hL, he⟩ := hcr d'.2 hr.1 hy' hy hyN
+    · obtain ⟨L, hL, he⟩ := hcr d'.property hr.1 hy' hy hyN
       have h3 := hsame hr L hL
       rw [Subtype.ext he] at h3
       exact hd' (h3.mpr trivial)
@@ -264,26 +266,26 @@ theorem trivial_of_regions (hS : IsSurface S) (h : CellHyps Γ) (K : Set (CellT 
       exact hrr (SideOf.unique hS h.hopen hr.1 hr'.1 hL hL')
   have hwc : IsClosed W := hcl K True
   have hwc' : IsClosed W' := hcl Kᶜ False
-  obtain ⟨x, hx⟩ := arcComponentsIn_nonempty c.2
-  have hxN : x ∉ Γ.N := disjoint_left.mp (Γ.cell_disjoint_N c.2) hx
-  obtain ⟨y, hy⟩ := arcComponentsIn_nonempty c'.2
-  have hyN : y ∉ Γ.N := disjoint_left.mp (Γ.cell_disjoint_N c'.2) hy
-  have hxW : x ∈ W := ⟨closure c.1, .inl ⟨c, hc, rfl⟩, subset_closure hx⟩
-  have hyW' : y ∈ W' := ⟨closure c'.1, .inl ⟨c', hc', rfl⟩, subset_closure hy⟩
+  obtain ⟨x, hx⟩ := arcComponentsIn_nonempty c.property
+  have hxN : x ∉ Γ.N := disjoint_left.mp (Γ.cell_disjoint_N c.property) hx
+  obtain ⟨y, hy⟩ := arcComponentsIn_nonempty c'.property
+  have hyN : y ∉ Γ.N := disjoint_left.mp (Γ.cell_disjoint_N c'.property) hy
+  have hxW : x ∈ W := ⟨closure c.val, .inl ⟨c, hc, rfl⟩, subset_closure hx⟩
+  have hyW' : y ∈ W' := ⟨closure c'.val, .inl ⟨c', hc', rfl⟩, subset_closure hy⟩
   have hnb : ∀ z ∈ W, z ∉ Γ.N → W ∈ 𝓝 z := fun z hz hzN =>
     Filter.mem_of_superset (hwc'.isOpen_compl.mem_nhds fun h3 => hzN (hinter z hz h3)) fun w hw =>
       (hcover w).resolve_right hw
   exact hyN (hinter y (cover_off hman hwc Γ.finite_N ⟨x, hxW, hxN⟩ hnb hyN) hyW')
 
 theorem side_faceOf (hS : IsSurface S) (h : CellHyps Γ) {r : Set S} (hr : r ∈ Γ.regions) {L : GapT
-  Γ} (hL : Γ.SideOf r L.1) : faceOf L = closure r \ r := by
+  Γ} (hL : Γ.SideOf r L.val) : faceOf L = closure r \ r := by
   obtain ⟨c, u, v, hs, hcl⟩ := hL
   exact faceOf_eq hS h (.inl ⟨r, hr, rfl⟩) fun x hx => ⟨hcl hx, fun hxr =>
     (arcComponentsIn_subset hr hxr).2 (hs.1.subset_U hx)⟩
 
 theorem face_side (hS : IsSurface S) (h : CellHyps Γ) {r : Set S} (hr : r ∈ Γ.regions) {L : GapT Γ}
-  (hL : faceOf L = closure r \ r) : Γ.SideOf r L.1 := by
-  obtain ⟨c, u, v, hG⟩ := L.2
+  (hL : faceOf L = closure r \ r) : Γ.SideOf r L.val := by
+  obtain ⟨c, u, v, hG⟩ := L.property
   exact side_of_frontier hS h hr hG (hL ▸ (faceOf_spec hS h L).2)
 
 /-- Two gaps on the same face at a node are in the same class if the node is not a change. -/
@@ -303,16 +305,16 @@ theorem class_const (hS : IsSurface S) (h : CellHyps Γ) {K : Finset (CellT Γ)}
   have hsb := (faceOf_spec hS h b).2
   rw [hb] at hsb
   have hOa := face_oarc hS h hO
-  obtain ⟨c, u, v, hG⟩ := id a.2
+  obtain ⟨c, u, v, hG⟩ := id a.property
   have hu : u ∈ Γ.N ∩ O := ⟨hG.left_mem_N, hsa hG.2.1.left_mem⟩
   have hv : v ∈ Γ.N ∩ O := ⟨hG.right_mem_N, hsa hG.2.1.right_mem⟩
   have hfin : (Γ.N ∩ O).Finite := Γ.finite_N.subset inter_subset_left
   obtain ⟨hf, hcov⟩ := arcOf_family hOa hfin inter_subset_right hu hv hG.2.1.ne'
-  let p : Set S → Prop := fun L => ∃ g : GapT Γ, g.1 = L ∧ cellOf g ∈ K
-  have hp : ∀ g : GapT Γ, p g.1 ↔ cellOf g ∈ K := fun g => ⟨fun ⟨g', e, h'⟩ => (Subtype.ext e : g'
+  let p : Set S → Prop := fun L => ∃ g : GapT Γ, g.val = L ∧ cellOf g ∈ K
+  have hp : ∀ g : GapT Γ, p g.val ↔ cellOf g ∈ K := fun g => ⟨fun ⟨g', e, h'⟩ => (Subtype.ext e : g'
     = g) ▸ h', fun h' => ⟨g, rfl, h'⟩⟩
-  have harc : ∀ {g : GapT Γ}, faceOf g = O → IsArcOf O (Γ.N ∩ O) g.1 := fun {g} hg => by
-    obtain ⟨c', u', v', hG'⟩ := id g.2
+  have harc : ∀ {g : GapT Γ}, faceOf g = O → IsArcOf O (Γ.N ∩ O) g.val := fun {g} hg => by
+    obtain ⟨c', u', v', hG'⟩ := id g.property
     exact gap_arc_face hG' (hg ▸ (faceOf_spec hS h g).2)
   have hne : ∀ {L}, IsArcOf O (Γ.N ∩ O) L → L.Nonempty := fun {L} hL => by
     obtain ⟨s, t, hl, -, -⟩ := hL
@@ -325,8 +327,8 @@ theorem class_const (hS : IsSurface S) (h : CellHyps Γ) {K : Finset (CellT Γ)}
     have hxA : x ∈ Γ.N ∩ O := by
       by_contra hxA
       exact heq (arcOf_eq hOa hL hL' hx hx' hxA)
-    obtain ⟨g, rfl⟩ : ∃ g : GapT Γ, g.1 = L := ⟨⟨L, arc_face_gap hS h hO hL⟩, rfl⟩
-    obtain ⟨g', rfl⟩ : ∃ g : GapT Γ, g.1 = L' := ⟨⟨L', arc_face_gap hS h hO hL'⟩, rfl⟩
+    obtain ⟨g, rfl⟩ : ∃ g : GapT Γ, g.val = L := ⟨⟨L, arc_face_gap hS h hO hL⟩, rfl⟩
+    obtain ⟨g', rfl⟩ : ∃ g : GapT Γ, g.val = L' := ⟨⟨L', arc_face_gap hS h hO hL'⟩, rfl⟩
     have hg : faceOf g = O := faceOf_eq hS h hO hL.subset
     have hg' : faceOf g' = O := faceOf_eq hS h hO hL'.subset
     rw [hp, hp]
@@ -353,15 +355,15 @@ theorem arcSystem (hS : IsSurface S) (h : CellHyps Γ) (h83 : Hyp83 Γ)
   (h85 : Hyp85 Γ) : ArcSystem cellOf faceOf gapEnds (cellNodes (Γ := Γ)) Γ.finite_N.toFinset where
   ends_card a := by
     classical
-    obtain ⟨c, u, v, hG⟩ := a.2
+    obtain ⟨c, u, v, hG⟩ := a.property
     rw [gapEnds_eq (L := a) hG, Finset.card_pair hG.2.1.ne']
   ends_sub a n hn := by
     obtain ⟨u, v, hG⟩ := cellOf_spec a
     have hna := mem_gapEnds.mp hn
     exact mem_cellNodes.mpr ⟨hG.subset_closure hna.2, fun hx => disjoint_left.mp (Γ.cell_disjoint_N
-      (cellOf a).2) hx hna.1⟩
+      (cellOf a).property) hx hna.1⟩
   ti_sub c n hn := by
-    simpa using Γ.tilde_subset_N c.2 (mem_cellNodes.mp hn)
+    simpa using Γ.tilde_subset_N c.property (mem_cellNodes.mp hn)
   cover n hn := by
     obtain ⟨c, hc, hnc⟩ := h.hn n (by simpa using hn)
     exact ⟨⟨c, hc⟩, mem_cellNodes.mpr hnc⟩

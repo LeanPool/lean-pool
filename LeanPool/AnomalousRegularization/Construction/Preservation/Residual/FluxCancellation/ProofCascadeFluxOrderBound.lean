@@ -58,10 +58,10 @@ def HLZeroLiftStatement : Prop :=
     {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
-    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k),
     HLHilbertLift Mn G ρ depth k hk CcT → (HLWindow D G k).Nonempty →
-    ∀ (v₀ : CompIn G.comps) (ℓ₀ : hr v₀.1.root →L[ℝ] ℝ) (e₀ : hr v₀.1.root), ℓ₀ e₀ = 1 →
+    ∀ (v₀ : CompIn G.comps) (ℓ₀ : hr v₀.val.root →L[ℝ] ℝ) (e₀ : hr v₀.val.root), ℓ₀ e₀ = 1 →
       ∃ C0 : ℕ → ℕ → LiftCoeff (Fin 1) (fun _ => ℝ), HLZeroLift Mn G ρ k C0
 
 /-- **The decomposition for `Dm < 2`.** With no edge at all, the lift of the fibre and the path
@@ -73,7 +73,7 @@ def HLLowOrderStatement : Prop :=
     (P : ProvParams) (Mn : SuccMenu) (G : GenStage D hr Dm b j₀),
     StageSuccessor.Input P Mn G → ActualFluxJointSmooth G →
     Mn.N + Dm + 2 ≤ Mn.sX → Mn.N + Dm + 2 ≤ Mn.sZ →
-    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    ∀ (ρ : ℝ) (depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
       (k : ℤ) (hk : Odd k) (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)),
     HLHilbertLift Mn G ρ depth k hk CcT → (HLWindow D G k).Nonempty →
     ∀ (g : ℕ), g + 1 ≤ depth →
@@ -104,8 +104,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 /-- When every fibre is trivial the scalar input of a path vanishes. -/
 theorem hl_hlIn_eq_zero {G : GenStage D hr Dm b j₀}
-    (htriv : ∀ (v : CompIn G.comps) (x : hr v.1.root), x = 0) {h : ℕ} (π : StagePath G h)
-    {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) :
+    (htriv : ∀ (v : CompIn G.comps) (x : hr v.val.root), x = 0) {h : ℕ} (π : StagePath G h)
+    {r : ℕ} (ℓ : hr r →L[ℝ] ℝ) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) :
     hlIn G π ℓ a = fun _ _ => 0 := by
   classical
   funext s' X'
@@ -119,7 +119,7 @@ theorem hl_decomposed_or_trivial [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftS
     (hL : HLLowOrderStatement) {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT)
     (hne : (HLWindow D G k).Nonempty) {g : ℕ} (hd : g + 1 ≤ depth)
@@ -134,8 +134,8 @@ theorem hl_decomposed_or_trivial [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftS
         (D.slotStart G.level k / D.cellScaleSq G.level)
         ((((k : ℝ) + 61 / 48) * ocTau D.α D.q D.Λ G.level) / D.cellScaleSq G.level)
         (g + 1) (CcT k) (hlLifts C0 Cπ)) ∨
-      ∀ (v : CompIn G.comps) (x : hr v.1.root), x = 0 := by
-  by_cases h : ∃ (v₀ : CompIn G.comps) (x : hr v₀.1.root), x ≠ 0
+      ∀ (v : CompIn G.comps) (x : hr v.val.root), x = 0 := by
+  by_cases h : ∃ (v₀ : CompIn G.comps) (x : hr v₀.val.root), x ≠ 0
   · left
     obtain ⟨v₀, x, hx⟩ := h
     have hn : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hx)
@@ -158,16 +158,16 @@ theorem hl_pointwise_core [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftStatemen
     (hL : HLLowOrderStatement) {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT) {g : ℕ} (hd : g + 1 ≤ depth)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ))
     (hπ : HLPathLifts Mn G ρ k hk hadm g Cπ) {τ : ℝ} (hτ : τ ∈ HLWindow D G k)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
-    (n : ℕ) (X : Vec 2) (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (z : Vec 2) :
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
+    (n : ℕ) (X : Vec 2) (j : Fin 2) (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (z : Vec 2) :
     ℓ (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v) =
-      ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.val ∧ π.src ∈ G.comps then
         hlPathFlux G ρ k hk hadm g Cπ π ℓ a n τ X z j
       else 0 := by
   rcases hl_decomposed_or_trivial hZ hL hin hE hsX hsZ ρ hk hadm hlift ⟨τ, hτ⟩ hd Cπ hπ with
@@ -190,12 +190,12 @@ theorem hl_pathContinuous_core [∀ r, CompleteSpace (hr r)] (hZ : HLZeroLiftSta
     (hL : HLLowOrderStatement) {P : ProvParams} {Mn : SuccMenu} {G : GenStage D hr Dm b j₀}
     (hin : StageSuccessor.Input P Mn G) (hE : ActualFluxJointSmooth G)
     (hsX : Mn.N + Dm + 2 ≤ Mn.sX) (hsZ : Mn.N + Dm + 2 ≤ Mn.sZ) (ρ : ℝ) {depth : ℕ}
-    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)} {k : ℤ} (hk : Odd k)
+    {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)} {k : ℤ} (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k))
     (hlift : HLHilbertLift Mn G ρ depth k hk CcT) {g : ℕ} (hd : g + 1 ≤ depth)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ))
     (hπ : HLPathLifts Mn G ρ k hk hadm g Cπ) {τ : ℝ} (hτ : τ ∈ HLWindow D G k)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (ha : ∀ s, ContDiff ℝ (⊤ : ℕ∞) (a s))
     (n : ℕ) (X : Vec 2) (j : Fin 2) (r : ℕ) (ℓ : hr r →L[ℝ] ℝ) (π : StagePath G (g + 1)) :
     Continuous fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
       (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩)) (Cπ (g + 1) π) (hlIn G π ℓ a)
@@ -215,15 +215,15 @@ open scoped Classical in
 as its only hypotheses. -/
 theorem hl_cellMean_core
     [∀ r, CompleteSpace (hr r)] {G : GenStage D hr Dm b j₀} (ρ : ℝ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)) (k : ℤ) (hk : Odd k)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)) (k : ℤ) (hk : Odd k)
     (hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k)) (g : ℕ)
     (Cπ : ∀ h' : ℕ, StagePath G h' → ℕ → ℕ → LiftCoeff (Fin (h' + 1)) (fun _ => ℝ)) (τ : ℝ)
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (n : ℕ) (X : Vec 2) (j : Fin 2)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ)
-    (hpt : ∀ (v' : CompIn G.comps) (ℓ' : hr v'.1.root →L[ℝ] ℝ) (z : Vec 2),
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (n : ℕ) (X : Vec 2) (j : Fin 2)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ)
+    (hpt : ∀ (v' : CompIn G.comps) (ℓ' : hr v'.val.root →L[ℝ] ℝ) (z : Vec 2),
       ℓ' (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v') =
-        ∑ᶠ π : StagePath G (g + 1), if π.tgt = v'.1 ∧ π.src ∈ G.comps then
+        ∑ᶠ π : StagePath G (g + 1), if π.tgt = v'.val ∧ π.src ∈ G.comps then
           hlPathFlux G ρ k hk hadm g Cπ π ℓ' a n τ X z j
         else 0)
     (hco : ∀ (r : ℕ) (ℓ' : hr r →L[ℝ] ℝ) (π : StagePath G (g + 1)),
@@ -232,7 +232,7 @@ theorem hl_cellMean_core
         (g + 1) n τ X z j) :
     ℓ (fieldCellMean (fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j) v) =
-      ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ᶠ π : StagePath G (g + 1), if π.tgt = v.val ∧ π.src ∈ G.comps then
         fieldCellMean (fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩)) (Cπ (g + 1) π) (hlIn G π ℓ a)
           (g + 1) n τ X z j) (Fin.last (g + 1))
@@ -245,7 +245,7 @@ theorem hl_cellMean_core
     refine HLTools.hl_continuous_of_functionals fun ℓ' => ?_
     have : (fun z => ℓ' (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v')) =
-        fun z => ∑ π : StagePath G (g + 1), if π.tgt = v'.1 ∧ π.src ∈ G.comps then
+        fun z => ∑ π : StagePath G (g + 1), if π.tgt = v'.val ∧ π.src ∈ G.comps then
           hlPathFlux G ρ k hk hadm g Cπ π ℓ' a n τ X z j else 0 := by
       funext z
       rw [hpt v' ℓ' z, finsum_eq_sum_of_fintype]
@@ -258,12 +258,12 @@ theorem hl_cellMean_core
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j :=
     continuous_pi hcomp
   have h1 := fieldCellMean_clm (ℓ.comp (ContinuousLinearMap.proj (R := ℝ)
-    (φ := fun v' : CompIn G.comps => hr v'.1.root) v)) hF
+    (φ := fun v' : CompIn G.comps => hr v'.val.root) v)) hF
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply] at h1
   rw [← h1]
   have h2 : (fun z => ℓ (liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
         (G.fam.fiber ⟨k, hk⟩ (G.actual ⟨k, hk⟩))) (CcT k) a (g + 1) n τ X z j v)) =
-        fun z => ∑ π : StagePath G (g + 1), if π.tgt = v.1 ∧ π.src ∈ G.comps then
+        fun z => ∑ π : StagePath G (g + 1), if π.tgt = v.val ∧ π.src ∈ G.comps then
           hlPathFlux G ρ k hk hadm g Cπ π ℓ a n τ X z j else 0 := by
     funext z
     rw [hpt v ℓ z, finsum_eq_sum_of_fintype]
@@ -291,9 +291,9 @@ theorem hilbertLiftPathSum_of_parts (h0 : HilbertLiftGradeZeroStatement)
     (fun r ℓ' π => hl_pathContinuous_core hZ hL hin hE hsX hsZ ρ hk hadm hlift hd Cπ hπ hτ a ha
       n X j r ℓ' π)]
   refine finsum_congr fun π => ?_
-  by_cases h : π.tgt = v.1 ∧ π.src ∈ G.comps
+  by_cases h : π.tgt = v.val ∧ π.src ∈ G.comps
   · have hin' : hlIn G π ℓ a = fun s' X' => Pi.single (0 : Fin (g + 1 + 1))
-        (ℓ (rootPathMap hr π.src.root π.mapList v.1.root (a s' X' ⟨π.src, h.2⟩))) := by
+        (ℓ (rootPathMap hr π.src.root π.mapList v.val.root (a s' X' ⟨π.src, h.2⟩))) := by
       funext s' X'
       simp [hlIn, h.2]
     simp only [h, and_self, dite_true, ite_true, hin']
@@ -729,8 +729,8 @@ theorem directFlux_singleton_eq_zero (G : GenStage D hr Dm b j₀) (p : OddSlot)
 theorem pathEdges_coeff_eq_zero {G : GenStage D hr Dm b j₀} {h : ℕ} (π : StagePath G h)
     (p : OddSlot) (c : StageCtx D b j₀ G.level p) {E : ℕ}
     (hev : ∀ j, EdgeVanish G E (π.step j).2.2) (cs lam : ℝ) (v u : Fin (h + 1))
-    (d : Finset.Icc 2 Dm) (hd : max 2 E < d.1) (γ : Constituent d.1 ℝ ℝ)
-    (hγ : γ ∈ liftEdges cs lam (pathEdges G π p c) v u d) (α : DerivativeWord2 (d.1 - 1))
+    (d : Finset.Icc 2 Dm) (hd : max 2 E < d.val) (γ : Constituent d.val ℝ ℝ)
+    (hγ : γ ∈ liftEdges cs lam (pathEdges G π p c) v u d) (α : DerivativeWord2 (d.val - 1))
     (t : ℝ) (X z : Vec 2) (k : Fin 2) : γ.coeff α t X z k = 0 := by
   simp only [liftEdges, List.mem_map] at hγ
   obtain ⟨γ₀, hγ₀, rfl⟩ := hγ
@@ -738,8 +738,8 @@ theorem pathEdges_coeff_eq_zero {G : GenStage D hr Dm b j₀} {h : ℕ} (π : St
   split_ifs at hγ₀ with hvu hdm
   · rw [List.mem_singleton] at hγ₀
     subst hγ₀
-    change G.fam.flux p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.1 α (cs * t) (lam • X) z k = 0
-    rw [hev ⟨u, hvu.2⟩ p c d.1 α (by omega) (by omega)]
+    change G.fam.flux p c _ _ (π.step ⟨u, hvu.2⟩).2.2 d.val α (cs * t) (lam • X) z k = 0
+    rw [hev ⟨u, hvu.2⟩ p c d.val α (by omega) (by omega)]
     rfl
   · simp at hγ₀
   · simp at hγ₀
@@ -918,7 +918,7 @@ open Providers.QuietAtlas Providers.GenSem CycleComparison.Reconstruction
 theorem tc_sum_obsPulses_eq_activeSlots (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : ℝ) {E : Type*}
     [AddCommGroup E] [Module ℝ E] (F : ℤ → E) :
     ∑ k ∈ ocObsPulses D.α D.q D.Λ (m + 1) t t, ocCutoff D.α D.q D.Λ (m + 1) k t • F k =
-      ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t • F k.1 := by
+      ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t • F k.val := by
   classical
   have hτ : 0 < ocTau D.α D.q D.Λ (m + 1) := Construction.Stream.ocTau_pos hΛ
   refine Eq.trans ?_ (Finset.sum_map (activeSlots D hΛ m t) (Function.Embedding.subtype _)
@@ -927,8 +927,8 @@ theorem tc_sum_obsPulses_eq_activeSlots (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ
   refine Finset.sum_subset ?_ ?_
   · intro k hk
     obtain ⟨k', hk', rfl⟩ := Finset.mem_map.mp hk
-    have hc : ocCutoff D.α D.q D.Λ (m + 1) k'.1 t ≠ 0 := by simpa [activeSlots] using hk'
-    exact Construction.Residual.Presentation.mem_obsPulses_time D.α D.q D.Λ (m + 1) hτ k'.2
+    have hc : ocCutoff D.α D.q D.Λ (m + 1) k'.val t ≠ 0 := by simpa [activeSlots] using hk'
+    exact Construction.Residual.Presentation.mem_obsPulses_time D.α D.q D.Λ (m + 1) hτ k'.property
       (mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hc)
   · intro k hk hnot
     by_contra hne
@@ -949,45 +949,45 @@ theorem tc_coarse_transport (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (p : ℤ) 
     (lam : ℝ) (order : ℕ) (L : ℤ → (Vec 2 → ℝ) → Vec 2 → Vec 2) (r : ℕ)
     (A : DerivativeWord2 r) :
     transportedCoeff (chartInvJacobian fun x' => D.flowOf (m - 1) (D.slotAnchor m p) x' t) order
-        (fun d' I => lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-          transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.1 t)
+        (fun d' I => lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+          transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.val t)
               (D.flowOf (m - 1) (D.slotAnchor m p) x t + h)) order
-            (fun d J => fluxCoeff (L k.1) d J
-              (labelChange D m p k.1 t (D.flowOf (m - 1) (D.slotAnchor m p) x t))) (d' - 1) I 0)
+            (fun d J => fluxCoeff (L k.val) d J
+              (labelChange D m p k.val t (D.flowOf (m - 1) (D.slotAnchor m p) x t))) (d' - 1) I 0)
         r A x =
-      lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-        transportedCoeff (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t)
-          order (fun d J => fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+      lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+        transportedCoeff (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t)
+          order (fun d J => fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
           r A x := by
   have h1 := transportedCoeff_smul
     (chartInvJacobian fun x' => D.flowOf (m - 1) (D.slotAnchor m p) x' t) order lam
-    (fun d' I => ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-      transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.1 t)
+    (fun d' I => ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+      transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.val t)
           (D.flowOf (m - 1) (D.slotAnchor m p) x t + h)) order
-        (fun d J => fluxCoeff (L k.1) d J
-          (labelChange D m p k.1 t (D.flowOf (m - 1) (D.slotAnchor m p) x t))) (d' - 1) I 0)
+        (fun d J => fluxCoeff (L k.val) d J
+          (labelChange D m p k.val t (D.flowOf (m - 1) (D.slotAnchor m p) x t))) (d' - 1) I 0)
     r A x
   have h2 := transportedCoeff_finset_sum (activeSlots D hΛ m t)
     (chartInvJacobian fun x' => D.flowOf (m - 1) (D.slotAnchor m p) x' t) order
-    (fun k => ocCutoff D.α D.q D.Λ (m + 1) k.1 t)
-    (fun k d' I => transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.1 t)
+    (fun k => ocCutoff D.α D.q D.Λ (m + 1) k.val t)
+    (fun k d' I => transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.val t)
           (D.flowOf (m - 1) (D.slotAnchor m p) x t + h)) order
-        (fun d J => fluxCoeff (L k.1) d J
-          (labelChange D m p k.1 t (D.flowOf (m - 1) (D.slotAnchor m p) x t))) (d' - 1) I 0)
+        (fun d J => fluxCoeff (L k.val) d J
+          (labelChange D m p k.val t (D.flowOf (m - 1) (D.slotAnchor m p) x t))) (d' - 1) I 0)
     r A x
   refine h1.trans (congrArg (fun v => lam • v) (h2.trans ?_))
   refine Finset.sum_congr rfl fun k _ => ?_
-  refine congrArg (fun v => ocCutoff D.α D.q D.Λ (m + 1) k.1 t • v) ?_
-  have hv : labelChange D m p k.1 t (D.flowOf (m - 1) (D.slotAnchor m p) x t) =
-      D.flowOf m (D.slotAnchor (m + 1) k.1) x t := congrFun (tc_labelChange_comp D m p k.1 t) x
+  refine congrArg (fun v => ocCutoff D.α D.q D.Λ (m + 1) k.val t • v) ?_
+  have hv : labelChange D m p k.val t (D.flowOf (m - 1) (D.slotAnchor m p) x t) =
+      D.flowOf m (D.slotAnchor (m + 1) k.val) x t := congrFun (tc_labelChange_comp D m p k.val t) x
   have h := tc_transport_comp (Υ := fun x' => D.flowOf (m - 1) (D.slotAnchor m p) x' t)
-    (Φ := fun y => D.flowOf (m - 1) t y (D.slotAnchor m p)) (φ := labelChange D m p k.1 t)
-    (φi := labelChangeInv D m p k.1 t) (flowOf_contDiff D (m - 1) _ _)
+    (Φ := fun y => D.flowOf (m - 1) t y (D.slotAnchor m p)) (φ := labelChange D m p k.val t)
+    (φi := labelChangeInv D m p k.val t) (flowOf_contDiff D (m - 1) _ _)
     (flowOf_contDiff D (m - 1) _ _) (fun y => flowOf_inv D (m - 1) _ _ y)
-    (fun x' => flowOf_inv D (m - 1) _ _ x') (contDiff_labelChange D m p k.1 t)
-    (contDiff_labelChangeInv D m p k.1 t) (labelChange_inv D m p k.1 t)
-    (labelChangeInv_inv D m p k.1 t) order
-    (fun d J => fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t)) r A x
+    (fun x' => flowOf_inv D (m - 1) _ _ x') (contDiff_labelChange D m p k.val t)
+    (contDiff_labelChangeInv D m p k.val t) (labelChange_inv D m p k.val t)
+    (labelChangeInv_inv D m p k.val t) order
+    (fun d J => fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t)) r A x
   rw [tc_labelChange_comp] at h
   rw [hv]
   exact h
@@ -997,22 +997,22 @@ labels of the point are the permutation sums of the transported arrays. -/
 theorem tc_fluxCoeff_glued (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : ℝ) (x : Vec 2) (order : ℕ)
     (L : ℤ → (Vec 2 → ℝ) → Vec 2 → Vec 2)
     (hfo : ∀ k ∈ activeSlots D hΛ m t, ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g →
-      L k.1 g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) =
+      L k.val g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) =
         ∑ d ∈ Finset.Icc 1 order, ∑ J : DerivativeWord2 (d - 1),
-          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) •
-            fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) •
+            fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
     {d : ℕ} (hd : 2 ≤ d) (I : DerivativeWord2 (d - 1)) (a₀ : Fin 2) :
     ((d - 1).factorial : ℝ) * fluxCoeff (gluedFluxOp D (m + 1) L t) d I x a₀ =
       ∑ σ : Equiv.Perm (Fin (d - 1)),
-        (∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
+        (∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
           transportedCoeff
-            (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t) order
-            (fun d' J => fluxCoeff (L k.1) d' J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+            (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t) order
+            (fun d' J => fluxCoeff (L k.val) d' J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
             (d - 1) (I ∘ σ) x) a₀ := by
   have hglue : fluxCoeff (gluedFluxOp D (m + 1) L t) d I x =
-      ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-        fluxCoeff (pushFlux (fun y => D.flowOf m t y (D.slotAnchor (m + 1) k.1))
-          (fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t) (L k.1)) d I x := by
+      ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+        fluxCoeff (pushFlux (fun y => D.flowOf m t y (D.slotAnchor (m + 1) k.val))
+          (fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t) (L k.val)) d I x := by
     unfold fluxCoeff gluedFluxOp
     simp only [Nat.add_sub_cancel]
     rw [tc_sum_obsPulses_eq_activeSlots D hΛ m t (fun k =>
@@ -1027,7 +1027,7 @@ theorem tc_fluxCoeff_glued (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (t : ℝ) (
   refine Finset.sum_congr rfl fun k hk => ?_
   rw [← Finset.mul_sum, ← tc_fluxCoeff_pushFlux (flowOf_contDiff D m _ _)
     (flowOf_contDiff D m _ _) (fun y => flowOf_inv D m _ _ y) (fun x' => flowOf_inv D m _ _ x')
-    (L k.1) order x (hfo k hk) hd I a₀]
+    (L k.val) order x (hfo k hk) hd I a₀]
   ring
 
 /-- **An array and the symmetric coefficients with the same permutation sums** give the same
@@ -1061,21 +1061,21 @@ times the differential operator of the symmetric coefficients of the glue of the
 theorem tc_piece_eulerian (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (p : ℤ) (t : ℝ) (x : Vec 2)
     (lam : ℝ) (order : ℕ) (L : ℤ → (Vec 2 → ℝ) → Vec 2 → Vec 2)
     (hfo : ∀ k ∈ activeSlots D hΛ m t, ∀ g : Vec 2 → ℝ, ContDiff ℝ (⊤ : ℕ∞) g →
-      L k.1 g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) =
+      L k.val g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) =
         ∑ d ∈ Finset.Icc 1 order, ∑ J : DerivativeWord2 (d - 1),
-          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.1) x t) •
-            fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+          orderedDerivative J g (D.flowOf m (D.slotAnchor (m + 1) k.val) x t) •
+            fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
     {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
     [NormedSpace ℝ E'] (C : E →L[ℝ] E') (Dm : ℕ) {f : Vec 2 → E}
     (hf : ContDiff ℝ (Dm - 1 : ℕ) f) (κ : Fin 2) :
     ∑ d ∈ Finset.Icc 2 Dm, ∑ A : DerivativeWord2 (d - 1),
         transportedCoeff (chartInvJacobian fun x' => D.flowOf (m - 1) (D.slotAnchor m p) x' t)
           order
-          (fun d' I => lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-            transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.1 t)
+          (fun d' I => lam • ∑ k ∈ activeSlots D hΛ m t, ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+            transportedCoeff (fun h => chartInvJacobian (labelChange D m p k.val t)
                 (D.flowOf (m - 1) (D.slotAnchor m p) x t + h)) order
-              (fun d J => fluxCoeff (L k.1) d J
-                (labelChange D m p k.1 t (D.flowOf (m - 1) (D.slotAnchor m p) x t)))
+              (fun d J => fluxCoeff (L k.val) d J
+                (labelChange D m p k.val t (D.flowOf (m - 1) (D.slotAnchor m p) x t)))
               (d' - 1) I 0)
           (d - 1) A x κ • C (orderedDerivative A f x) =
       lam • ∑ d ∈ Finset.Icc 2 Dm, ∑ I : DerivativeWord2 (d - 1),
@@ -1092,9 +1092,9 @@ theorem tc_piece_eulerian (D : OCData) (hΛ : 1 ≤ D.Λ) (m : ℕ) (p : ℤ) (t
   rw [← Finset.smul_sum]
   congr 1
   exact tc_word_sum C (fun A => (∑ k ∈ activeSlots D hΛ m t,
-      ocCutoff D.α D.q D.Λ (m + 1) k.1 t •
-        transportedCoeff (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.1) x' t)
-          order (fun d J => fluxCoeff (L k.1) d J (D.flowOf m (D.slotAnchor (m + 1) k.1) x t))
+      ocCutoff D.α D.q D.Λ (m + 1) k.val t •
+        transportedCoeff (chartInvJacobian fun x' => D.flowOf m (D.slotAnchor (m + 1) k.val) x' t)
+          order (fun d J => fluxCoeff (L k.val) d J (D.flowOf m (D.slotAnchor (m + 1) k.val) x t))
           (d - 1) A x) κ) (gluedFluxOp D (m + 1) L t) x κ
     (fun I => tc_fluxCoeff_glued D hΛ m t x order L hfo hd2 I κ) hfd
 
@@ -1129,13 +1129,13 @@ def CascadeFluxOrderBoundWeak : Prop :=
     (seed G : GenStage D hr Dm b j₀),
     P.N = Mn.N → P.p = Mn.p →
     Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad →
-    (∀ v : CompIn seed.comps, v.1.births = []) →
+    (∀ v : CompIn seed.comps, v.val.births = []) →
     (∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀) →
     1 ≤ D.Λ → IsFastProfile D.ζ → IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ →
     Dm + 2 ≤ Mn.sX → Dm + 2 ≤ Mn.sZ → IsCascadeStage D P Mn seed G →
     ∀ (p : OddSlot) (c : StageCtx D b j₀ G.level p) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
       (d : ℕ) (I : DerivativeWord2 (d - 1)), 2 < d →
-      succSchedD D₀ Mn.N Mn.p (compGrade v.1) < d → G.fam.flux p c v u γ d I = fun _ _ _ => 0
+      succSchedD D₀ Mn.N Mn.p (compGrade v.val) < d → G.fam.flux p c v u γ d I = fun _ _ _ => 0
 
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
   {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
@@ -1148,7 +1148,7 @@ theorem cascadeFluxOrderBound_of_highDegree
     (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ) (seed G : GenStage D hr Dm b j₀)
     (hPN : P.N = Mn.N) (hPp : P.p = Mn.p)
     (hA : Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad)
-    (hbirth : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hbirth : ∀ v : CompIn seed.comps, v.val.births = [])
     (hmax : ∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hκ : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hsX : Dm ≤ Mn.sX) (hsZ : Dm ≤ Mn.sZ) (hG : IsCascadeStage D P Mn seed G) :
@@ -1157,7 +1157,7 @@ theorem cascadeFluxOrderBound_of_highDegree
   | seed =>
     intro pp c v u γ d I _ hd
     refine seed.fam.flux_zero pp c v u γ d I ?_
-    have h0 : compGrade v.1 = 0 := by simp [compGrade, hbirth v]
+    have h0 : compGrade v.val = 0 := by simp [compGrade, hbirth v]
     rw [h0] at hd
     have := hmax v u γ
     intro hh
@@ -1169,7 +1169,8 @@ theorem cascadeFluxOrderBound_of_highDegree
     have hst := orderBound_step' P Mn D₀ hMax npad hPN hPp hA G G' hsucc hgm hΛ hζ hκ hsX hsZ ih
       hmean hcov
     intro pp c v u γ d I h2 hd
-    exact hst pp c ⟨v.1, Finset.filter_subset _ _ v.2⟩ ⟨u.1, Finset.filter_subset _ _ u.2⟩ γ d I
+    exact hst pp c ⟨v.val, Finset.filter_subset _ _ v.property⟩ ⟨u.val,
+      Finset.filter_subset _ _ u.property⟩ γ d I
       h2 hd
 
 /-- **The cascade flux order bound**: in a stage of the cascade the flux arrays of the orders
@@ -1177,7 +1178,7 @@ theorem cascadeFluxOrderBound_of_highDegree
 theorem cascadeFluxOrderBound (P : ProvParams) (Mn : SuccMenu) (D₀ hMax npad : ℕ)
     (seed G : GenStage D hr Dm b j₀) (hPN : P.N = Mn.N) (hPp : P.p = Mn.p)
     (hA : Mn.A = succAlphabet (Mn.N + succSchedD D₀ Mn.N Mn.p Mn.H) hMax Mn.p npad)
-    (hbirth : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hbirth : ∀ v : CompIn seed.comps, v.val.births = [])
     (hmax : ∀ v u (γ : seed.fam.Γ v u), (seed.fam.identity v u γ).maxOrder ≤ D₀)
     (hΛ : 1 ≤ D.Λ) (hζ : IsFastProfile D.ζ) (hκ : IsOCBandChain D.α D.q D.Λ D.ζ D.term D.κ)
     (hsX : Dm ≤ Mn.sX) (hsZ : Dm ≤ Mn.sZ) (hG : IsCascadeStage D P Mn seed G) :

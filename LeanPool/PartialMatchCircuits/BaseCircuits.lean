@@ -11,6 +11,7 @@ public import LeanPool.PartialMatchCircuits.Preliminaries
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # Base `PM1` Circuits on Query Slices
@@ -256,7 +257,7 @@ abbrev QuerySlice (N K : ℕ) : Type :=
 
 /-- The slice submatrix `P_{N, K} = P₁^{\otimes N}[{0, 1}^N, 𝒴_{N, K}]`. -/
 def sliceMat (N K : ℕ) : Matrix (BinStr N) (QuerySlice N K) ℤ :=
-  Matrix.of fun x y => partialMatchKron N x y.1
+  Matrix.of fun x y => partialMatchKron N x y.val
 
 /-- Coordinate characterization of `P₁^{\otimes n}`. -/
 lemma partialMatchKron_eq_ite (n : ℕ) (x : BinStr n) (y : Query n) :
@@ -286,11 +287,11 @@ def sliceCircuitZero (N : ℕ) : PM1Circuit (sliceMat N 0) :=
       ext x y
       simp only [Matrix.mul_apply, Matrix.of_apply, Finset.univ_unique, Fin.default_eq_zero,
         Finset.sum_singleton, mul_one, sliceMat, partialMatchKron_eq_ite]
-      have hstar : ∀ i : Fin N, y.1 i = qStar := by
+      have hstar : ∀ i : Fin N, y.val i = qStar := by
         intro i
         by_contra hne
-        have hmem : i ∈ specSet y.1 := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hne⟩
-        have hpos : 0 < (specSet y.1).card := Finset.card_pos.mpr ⟨i, hmem⟩
+        have hmem : i ∈ specSet y.val := Finset.mem_filter.mpr ⟨Finset.mem_univ i, hne⟩
+        have hpos : 0 < (specSet y.val).card := Finset.card_pos.mpr ⟨i, hmem⟩
         omega
       simp [hstar] }
 
@@ -316,7 +317,7 @@ lemma sliceCircuitZero_maxDeg (N : ℕ) : (sliceCircuitZero N).maxDeg ≤ 1 := b
 noncomputable def sliceCircuitFull (N : ℕ) : PM1Circuit (sliceMat N N) := by
   let L : Matrix (BinStr N) (BinStr N) ℤ := Matrix.of fun x σ => if x = σ then 1 else 0
   let R : Matrix (BinStr N) (QuerySlice N N) ℤ :=
-    Matrix.of fun σ y => if ∀ i : Fin N, (σ i).val = (y.1 i).val then 1 else 0
+    Matrix.of fun σ y => if ∀ i : Fin N, (σ i).val = (y.val i).val then 1 else 0
   have hL : ∀ x σ, |L x σ| ≤ 1 := fun x σ => by dsimp [L]; split_ifs <;> norm_num
   have hR : ∀ σ y, |R σ y| ≤ 1 := fun σ y => by dsimp [R]; split_ifs <;> norm_num
   refine ⟨PM1Subcircuit.ofFintype L R hL hR, ?_⟩
@@ -324,18 +325,18 @@ noncomputable def sliceCircuitFull (N : ℕ) : PM1Circuit (sliceMat N N) := by
   ext x y
   simp only [L, R, Matrix.mul_apply, Matrix.of_apply, sliceMat, partialMatchKron_eq_ite]
   have hsum : (∑ σ : BinStr N, (if x = σ then (1 : ℤ) else 0) *
-      (if ∀ i : Fin N, (σ i).val = (y.1 i).val then 1 else 0)) =
-      if ∀ i : Fin N, (x i).val = (y.1 i).val then 1 else 0 := by
+      (if ∀ i : Fin N, (σ i).val = (y.val i).val then 1 else 0)) =
+      if ∀ i : Fin N, (x i).val = (y.val i).val then 1 else 0 := by
     rw [Finset.sum_eq_single x]
     · simp
     · intro σ _ hne; simp [Ne.symm hne]
     · intro hx; exact absurd (Finset.mem_univ x) hx
   rw [hsum]
-  have hnostar : ∀ i : Fin N, y.1 i ≠ qStar := by
-    have hEq : specSet y.1 = Finset.univ :=
-      Finset.eq_univ_of_card _ (by rw [y.2, Fintype.card_fin])
+  have hnostar : ∀ i : Fin N, y.val i ≠ qStar := by
+    have hEq : specSet y.val = Finset.univ :=
+      Finset.eq_univ_of_card _ (by rw [y.property, Fintype.card_fin])
     intro i
-    have hi : i ∈ specSet y.1 := hEq ▸ Finset.mem_univ i
+    have hi : i ∈ specSet y.val := hEq ▸ Finset.mem_univ i
     exact (Finset.mem_filter.mp hi).2
   simp [hnostar]
 
@@ -359,22 +360,22 @@ lemma sliceCircuitFull_maxDeg (N : ℕ) : (sliceCircuitFull N).maxDeg ≤ 1 := b
     intro y
     unfold sliceCircuitFull
     rw [PM1Subcircuit.ofFintype_degR]
-    have hnostar : ∀ i : Fin N, y.1 i ≠ qStar := by
-      have hEq : specSet y.1 = Finset.univ :=
-        Finset.eq_univ_of_card _ (by rw [y.2, Fintype.card_fin])
+    have hnostar : ∀ i : Fin N, y.val i ≠ qStar := by
+      have hEq : specSet y.val = Finset.univ :=
+        Finset.eq_univ_of_card _ (by rw [y.property, Fintype.card_fin])
       intro i
-      have hi : i ∈ specSet y.1 := by rw [hEq]; exact Finset.mem_univ i
+      have hi : i ∈ specSet y.val := by rw [hEq]; exact Finset.mem_univ i
       exact (Finset.mem_filter.mp hi).2
-    let σy : BinStr N := fun i => ⟨(y.1 i).val, by
-      have hlt : (y.1 i).val < 3 := (y.1 i).isLt
-      have hne : (y.1 i).val ≠ 2 := fun h => hnostar i (Fin.ext h)
+    let σy : BinStr N := fun i => ⟨(y.val i).val, by
+      have hlt : (y.val i).val < 3 := (y.val i).isLt
+      have hne : (y.val i).val ≠ 2 := fun h => hnostar i (Fin.ext h)
       omega⟩
     have hsub : (Finset.univ.filter (fun σ : BinStr N =>
-        (if ∀ i : Fin N, (σ i).val = (y.1 i).val then (1 : ℤ) else 0) ≠ 0)) ⊆ {σy} := by
+        (if ∀ i : Fin N, (σ i).val = (y.val i).val then (1 : ℤ) else 0) ≠ 0)) ⊆ {σy} := by
       intro σ hσ
       rw [Finset.mem_filter] at hσ
       rw [Finset.mem_singleton]
-      have hall : ∀ i : Fin N, (σ i).val = (y.1 i).val := by
+      have hall : ∀ i : Fin N, (σ i).val = (y.val i).val := by
         by_contra hnot
         exact hσ.2 (by simp [hnot])
       ext i
@@ -387,7 +388,7 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
     {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     let β := min N (K + Nat.ceil (r * (N : ℝ)))
     ∃ (M : ℕ) (B_fam : Fin M → {B : Finset (Fin N) // B.card = β}),
-      (∀ U : {U : Finset (Fin N) // U.card = K}, ∃ i : Fin M, U.1 ⊆ (B_fam i).1) ∧
+      (∀ U : {U : Finset (Fin N) // U.card = K}, ∃ i : Fin M, U.val ⊆ (B_fam i).val) ∧
       (N ≤ K + Nat.ceil (r * (N : ℝ)) → M ≤ 1) ∧
       (K + Nat.ceil (r * (N : ℝ)) < N →
         (M : ℝ) ≤ ((N : ℝ) + 1) ^ 2 * (2 : ℝ) ^ (lamS ((K : ℝ) / N) r * (N : ℝ))) ∧
@@ -432,18 +433,18 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
       rw [div_le_one (Nat.cast_pos.mpr hchoose_K_pos)]
       exact_mod_cast Nat.choose_le_choose K hβN
     have hcov : ∀ U : α, q * (Fintype.card βT : ℝ) ≤
-        ((Finset.univ.filter (fun B : βT => U.1 ⊆ B.1)).card : ℝ) := by
+        ((Finset.univ.filter (fun B : βT => U.val ⊆ B.val)).card : ℝ) := by
       intro U
-      have hfilt_card : (Finset.univ.filter (fun B : βT => U.1 ⊆ B.1)).card =
+      have hfilt_card : (Finset.univ.filter (fun B : βT => U.val ⊆ B.val)).card =
           (N - K).choose (β - K) := by
-        have hsupersets := Finset.card_filter_powersetCard_subset U.1 Finset.univ β
-          (Finset.subset_univ _) (U.2.symm ▸ hKβ)
-        rw [Finset.card_univ, Fintype.card_fin, U.2] at hsupersets
+        have hsupersets := Finset.card_filter_powersetCard_subset U.val Finset.univ β
+          (Finset.subset_univ _) (U.property.symm ▸ hKβ)
+        rw [Finset.card_univ, Fintype.card_fin, U.property] at hsupersets
         rw [← hsupersets]
-        refine Finset.card_bij (fun B _ => B.1) ?_ ?_ ?_
+        refine Finset.card_bij (fun B _ => B.val) ?_ ?_ ?_
         · intro B hB
           rw [Finset.mem_filter] at hB ⊢
-          exact ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, B.2⟩, hB.2⟩
+          exact ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, B.property⟩, hB.2⟩
         · intro B₁ _ B₂ _ h; exact Subtype.ext h
         · intro B hB
           rw [Finset.mem_filter, Finset.mem_powersetCard] at hB
@@ -477,7 +478,7 @@ private lemma exists_fv_covering_family {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤
         have := mul_le_mul_of_nonneg_left hceil hq_pos.le
         rwa [mul_comm (N : ℝ) q⁻¹, ← mul_assoc, mul_inv_cancel₀ hq_pos.ne', one_mul] at this
       linarith
-    obtain ⟨B_fam, hB_fam⟩ := exists_cover_of_log_lt (fun (B : βT) (U : α) => U.1 ⊆ B.1)
+    obtain ⟨B_fam, hB_fam⟩ := exists_cover_of_log_lt (fun (B : βT) (U : α) => U.val ⊆ B.val)
       hcov (hcard_α ▸ hchoose_K_pos) hlog_lt
     -- Bound M using Fact 1 (binomial-entropy bounds) and monotonicity of h2
     have hM_le_lam : (M : ℝ) ≤ ((N : ℝ) + 1) ^ 2 * (2 : ℝ) ^ (lamS ((K : ℝ) / N) r * (N : ℝ))
@@ -581,15 +582,15 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
   -- Assign each query `y ∈ QuerySlice N K` an owner index `owner y : Fin M` with `S(y) ⊆ B_{owner
   -- y}`
   let owner : QuerySlice N K → Fin M := fun y =>
-    Classical.choose (hB_cov ⟨specSet y.1, y.2⟩)
-  have howner : ∀ y : QuerySlice N K, specSet y.1 ⊆ (B_fam (owner y)).1 := fun y =>
-    Classical.choose_spec (hB_cov ⟨specSet y.1, y.2⟩)
-  -- Middle gates: `G = Σ i : Fin M, ((B_fam i).1 → Fin 2)`
-  let G := Σ i : Fin M, ((B_fam i).1 → Fin 2)
+    Classical.choose (hB_cov ⟨specSet y.val, y.property⟩)
+  have howner : ∀ y : QuerySlice N K, specSet y.val ⊆ (B_fam (owner y)).val := fun y =>
+    Classical.choose_spec (hB_cov ⟨specSet y.val, y.property⟩)
+  -- Middle gates: `G = Σ i : Fin M, ((B_fam i).val → Fin 2)`
+  let G := Σ i : Fin M, ((B_fam i).val → Fin 2)
   let L : Matrix (BinStr N) G ℤ := Matrix.of fun x g =>
-    if ∀ t : (B_fam g.1).1, x t.1 = g.2 t then 1 else 0
+    if ∀ t : (B_fam g.1).val, x t.val = g.2 t then 1 else 0
   let R : Matrix G (QuerySlice N K) ℤ := Matrix.of fun g y =>
-    if g.1 = owner y ∧ ∀ t : (B_fam g.1).1, y.1 t.1 = qStar ∨ (g.2 t).val = (y.1 t.1).val
+    if g.1 = owner y ∧ ∀ t : (B_fam g.1).val, y.val t.val = qStar ∨ (g.2 t).val = (y.val t.val).val
     then 1 else 0
   have hL_pm1 : ∀ x g, |L x g| ≤ 1 := fun x g => by dsimp [L]; split_ifs <;> norm_num
   have hR_pm1 : ∀ g y, |R g y| ≤ 1 := fun g y => by dsimp [R]; split_ifs <;> norm_num
@@ -598,26 +599,26 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
     rw [PM1Subcircuit.ofFintype_mul]
     ext x y
     simp only [L, R, Matrix.mul_apply, Matrix.of_apply, sliceMat, partialMatchKron_eq_ite]
-    let g0 : G := ⟨owner y, fun t => x t.1⟩
+    let g0 : G := ⟨owner y, fun t => x t.val⟩
     rw [Finset.sum_eq_single g0]
-    · have hL0 : (if ∀ t : (B_fam g0.1).1, x t.1 = g0.2 t then (1 : ℤ) else 0) = 1 :=
+    · have hL0 : (if ∀ t : (B_fam g0.1).val, x t.val = g0.2 t then (1 : ℤ) else 0) = 1 :=
         ite_eq_left fun _ => rfl
       rw [hL0, one_mul]
-      have hiff : (g0.1 = owner y ∧ ∀ t : (B_fam g0.1).1, y.1 t.1 = qStar ∨ (g0.2 t).val =
-        (y.1 t.1).val) ↔
-          (∀ i : Fin N, y.1 i = qStar ∨ (x i).val = (y.1 i).val) := by
-        refine ⟨fun ⟨_, h⟩ i => ?_, fun h => ⟨rfl, fun t => h t.1⟩⟩
-        by_cases hs : y.1 i = qStar
+      have hiff : (g0.1 = owner y ∧ ∀ t : (B_fam g0.1).val, y.val t.val = qStar ∨ (g0.2 t).val =
+        (y.val t.val).val) ↔
+          (∀ i : Fin N, y.val i = qStar ∨ (x i).val = (y.val i).val) := by
+        refine ⟨fun ⟨_, h⟩ i => ?_, fun h => ⟨rfl, fun t => h t.val⟩⟩
+        by_cases hs : y.val i = qStar
         · exact Or.inl hs
-        · have hi : i ∈ (B_fam (owner y)).1 := howner y (Finset.mem_filter.mpr ⟨Finset.mem_univ i,
+        · have hi : i ∈ (B_fam (owner y)).val := howner y (Finset.mem_filter.mpr ⟨Finset.mem_univ i,
           hs⟩)
           exact h ⟨i, hi⟩
-      by_cases h : ∀ i : Fin N, y.1 i = qStar ∨ (x i).val = (y.1 i).val
+      by_cases h : ∀ i : Fin N, y.val i = qStar ∨ (x i).val = (y.val i).val
       · rw [ite_eq_left (hiff.mpr h), ite_eq_left h]
       · rw [ite_eq_right (fun h' => h (hiff.mp h')), ite_eq_right h]
     · intro g _ hne
       by_cases h1 : g.1 = owner y
-      · have h2 : ¬∀ t : (B_fam g.1).1, x t.1 = g.2 t := by
+      · have h2 : ¬∀ t : (B_fam g.1).val, x t.val = g.2 t := by
           intro hall
           apply hne
           rcases g with ⟨i, σ⟩
@@ -626,7 +627,7 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
           exact Sigma.ext rfl (heq_of_eq (funext fun t => (hall t).symm))
         rw [ite_eq_right h2, zero_mul]
       · have hR0 : (if g.1 = owner y ∧
-            ∀ t : (B_fam g.1).1, y.1 t.1 = qStar ∨ (g.2 t).val = (y.1 t.1).val
+            ∀ t : (B_fam g.1).val, y.val t.val = qStar ∨ (g.2 t).val = (y.val t.val).val
             then (1 : ℤ) else 0) = 0 := ite_eq_right (fun hc => h1 hc.1)
         rw [hR0, mul_zero]
     · intro hg; exact absurd (Finset.mem_univ g0) hg
@@ -644,12 +645,12 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
             · intro _ _; exact Finset.mem_univ _
             · intro g₁ hg₁ g₂ hg₂ heq
               rw [Finset.mem_filter] at hg₁ hg₂
-              have h1 : ∀ t, x t.1 = g₁.2 t := by
+              have h1 : ∀ t, x t.val = g₁.2 t := by
                 by_contra hnot
                 apply hg₁.2
                 dsimp only [L]
                 rw [Matrix.of_apply, ite_eq_right hnot]
-              have h2 : ∀ t, x t.1 = g₂.2 t := by
+              have h2 : ∀ t, x t.val = g₂.2 t := by
                 by_contra hnot
                 apply hg₂.2
                 dsimp only [L]
@@ -660,7 +661,7 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
               subst heq
               congr 1; ext t; rw [← h1 t, ← h2 t]
             · intro i _
-              refine ⟨⟨i, fun t => x t.1⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, rfl⟩
+              refine ⟨⟨i, fun t => x t.val⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, rfl⟩
               simp [L]
         _ = M := by simp
     omega
@@ -671,26 +672,28 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
       intro y
       change sub.degR y ≤ 2 ^ (β - K)
       rw [PM1Subcircuit.ofFintype_degR]
-      let B := (B_fam (owner y)).1
-      let W : Finset (Fin N) := B \ specSet y.1
+      let B := (B_fam (owner y)).val
+      let W : Finset (Fin N) := B \ specSet y.val
       have hW_card : W.card = β - K := by
-        rw [Finset.card_sdiff, Finset.inter_eq_left.mpr (howner y), (B_fam (owner y)).2, y.2]
+        rw [Finset.card_sdiff, Finset.inter_eq_left.mpr (howner y),
+          (B_fam (owner y)).property, y.property]
       have h2W : 2 ^ (β - K) = Fintype.card (W → Fin 2) := by
         simp [Fintype.card_fin, hW_card]
       rw [h2W]
       refine Finset.card_le_card_of_injOn (fun g => fun t : W =>
-          if h : g.1 = owner y then g.2 ⟨t.1, h.symm ▸ (Finset.mem_sdiff.mp t.2).1⟩ else 0) ?_ ?_
+          if h : g.1 = owner y then
+            g.2 ⟨t.val, h.symm ▸ (Finset.mem_sdiff.mp t.property).1⟩ else 0) ?_ ?_
       · intro _ _; exact Finset.mem_univ _
       · intro g₁ hg₁ g₂ hg₂ heq
         rw [Finset.mem_coe, Finset.mem_filter] at hg₁ hg₂
-        have h1 : g₁.1 = owner y ∧ ∀ t : (B_fam g₁.1).1, y.1 t.1 = qStar ∨ (g₁.2 t).val =
-          (y.1 t.1).val := by
+        have h1 : g₁.1 = owner y ∧ ∀ t : (B_fam g₁.1).val, y.val t.val = qStar ∨ (g₁.2 t).val =
+          (y.val t.val).val := by
           by_contra hnot
           apply hg₁.2
           dsimp only [R]
           rw [Matrix.of_apply, ite_eq_right hnot]
-        have h2 : g₂.1 = owner y ∧ ∀ t : (B_fam g₂.1).1, y.1 t.1 = qStar ∨ (g₂.2 t).val =
-          (y.1 t.1).val := by
+        have h2 : g₂.1 = owner y ∧ ∀ t : (B_fam g₂.1).val, y.val t.val = qStar ∨ (g₂.2 t).val =
+          (y.val t.val).val := by
           by_contra hnot
           apply hg₂.2
           dsimp only [R]
@@ -703,10 +706,11 @@ theorem exists_fv_circuit {N K : ℕ} (hK1 : 1 ≤ K) (hKN : K ≤ N - 1)
         simp only at heq
         congr 1
         ext t
-        by_cases hstar : y.1 t.1 = qStar
-        · have htW : t.1 ∈ W := Finset.mem_sdiff.mpr ⟨t.2, fun hm => (Finset.mem_filter.mp hm).2
+        by_cases hstar : y.val t.val = qStar
+        · have htW : t.val ∈ W :=
+            Finset.mem_sdiff.mpr ⟨t.property, fun hm => (Finset.mem_filter.mp hm).2
           hstar⟩
-          have := congr_fun heq ⟨t.1, htW⟩
+          have := congr_fun heq ⟨t.val, htW⟩
           exact congr_arg Fin.val this
         · have h1v := (hσ₁ t).resolve_left hstar
           have h2v := (hσ₂ t).resolve_left hstar
@@ -1139,7 +1143,7 @@ private lemma card_dRight_color_le {k A B_sz S u : ℕ} {B : Finset (Fin k)} (hB
   rcases hne_or with hempty | ⟨T0, hT0⟩
   · rw [hempty, Finset.card_empty]; exact Nat.zero_le _
   refine Finset.card_le_card_of_injOn
-    (fun σ => (fun t : W_B => σ t.1,
+    (fun σ => (fun t : W_B => σ t.val,
       if h : (Opt.filter fun t => σ t = 0) ∈ Opt.powersetCard u
       then ⟨Opt.filter fun t => σ t = 0, h⟩
       else ⟨T0, hT0⟩)) ?_ ?_
@@ -1256,25 +1260,25 @@ private lemma card_dLeft_color_le {k j : ℕ} {B : Finset (Fin k)} (ε : Bool) (
 private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k)
     (h2AC : 2 * A ≤ C_sz) (y : QuerySlice k S) :
     ((Finset.univ.powersetCard B_sz ×ˢ (Finset.univ : Finset (BinStr k))).filter
-      fun p => isBalanced A p.1 (flipY p.2 y.1)).card =
+      fun p => isBalanced A p.1 (flipY p.2 y.val)).card =
       S.choose (2 * A) * (k - S).choose (C_sz - 2 * A) * (2 * A).choose A * 2 ^ (k - 2 * A) := by
   classical
   -- Group by `B ∈ powersetCard B_sz`
   rw [Finset.card_filter, Finset.sum_product]
   have hinner : ∀ B ∈ Finset.univ.powersetCard B_sz,
-      (∑ φ : BinStr k, if isBalanced A B (flipY φ y.1) then 1 else 0) =
-        if (specSet y.1 \ B).card = 2 * A then (2 * A).choose A * 2 ^ (k - 2 * A) else 0 := by
+      (∑ φ : BinStr k, if isBalanced A B (flipY φ y.val) then 1 else 0) =
+        if (specSet y.val \ B).card = 2 * A then (2 * A).choose A * 2 ^ (k - 2 * A) else 0 := by
     intro B hB
     rw [← Finset.card_filter]
-    set U : Finset (Fin k) := specSet y.1 \ B
+    set U : Finset (Fin k) := specSet y.val \ B
     by_cases hU : U.card = 2 * A
     · rw [ite_eq_left hU]
       -- Count `φ : BinStr k` with `|{t ∈ U : flipQ (φ t) (y t) = qZero}| = A`
-      have hiff : ∀ φ : BinStr k, isBalanced A B (flipY φ y.1) ↔
-          (U.filter fun t => flipQ (φ t) (y.1 t) = qZero).card = A := by
+      have hiff : ∀ φ : BinStr k, isBalanced A B (flipY φ y.val) ↔
+          (U.filter fun t => flipQ (φ t) (y.val t) = qZero).card = A := by
         intro φ
-        have hZ0 : (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.1 t = qZero) =
-            U.filter fun t => flipQ (φ t) (y.1 t) = qZero := by
+        have hZ0 : (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.val t = qZero) =
+            U.filter fun t => flipQ (φ t) (y.val t) = qZero := by
           ext t
           simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           dsimp only [U, flipY]
@@ -1284,8 +1288,8 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
             refine ⟨⟨?_, htB⟩, h0⟩
             exact (flipQ_ne_qStar _ _).mp (by rw [h0]; decide)
           · rintro ⟨⟨_, htB⟩, h0⟩; exact ⟨htB, h0⟩
-        have hZ1 : (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.1 t = qOne) =
-            U.filter fun t => flipQ (φ t) (y.1 t) ≠ qZero := by
+        have hZ1 : (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.val t = qOne) =
+            U.filter fun t => flipQ (φ t) (y.val t) ≠ qZero := by
           ext t
           simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           dsimp only [U, flipY]
@@ -1295,16 +1299,16 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
             refine ⟨⟨?_, htB⟩, by rw [h1]; decide⟩
             exact (flipQ_ne_qStar _ _).mp (by rw [h1]; decide)
           · rintro ⟨⟨hne, htB⟩, hne0⟩
-            exact ⟨htB, flipQ_eq_qOne_of_ne (φ t) (y.1 t) hne hne0⟩
-        have hsumU : (U.filter fun t => flipQ (φ t) (y.1 t) = qZero).card +
-            (U.filter fun t => flipQ (φ t) (y.1 t) ≠ qZero).card = 2 * A := by
+            exact ⟨htB, flipQ_eq_qOne_of_ne (φ t) (y.val t) hne hne0⟩
+        have hsumU : (U.filter fun t => flipQ (φ t) (y.val t) = qZero).card +
+            (U.filter fun t => flipQ (φ t) (y.val t) ≠ qZero).card = 2 * A := by
           rw [← hU]
-          have hdisj : Disjoint (U.filter fun t => flipQ (φ t) (y.1 t) = qZero)
-              (U.filter fun t => flipQ (φ t) (y.1 t) ≠ qZero) := by
+          have hdisj : Disjoint (U.filter fun t => flipQ (φ t) (y.val t) = qZero)
+              (U.filter fun t => flipQ (φ t) (y.val t) ≠ qZero) := by
             rw [Finset.disjoint_left]; intro t h1 h2
             exact (Finset.mem_filter.mp h2).2 (Finset.mem_filter.mp h1).2
           rw [← Finset.card_union_of_disjoint hdisj]
-          congr 1; ext t; by_cases h : flipQ (φ t) (y.1 t) = qZero <;> simp [h]
+          congr 1; ext t; by_cases h : flipQ (φ t) (y.val t) = qZero <;> simp [h]
         unfold isBalanced
         rw [hZ0, hZ1]
         omega
@@ -1320,19 +1324,19 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
           Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, hU]
       rw [← hcard_rhs]
       refine Finset.card_bij
-        (fun φ hφ => (⟨U.filter fun t => flipQ (φ t) (y.1 t) = qZero,
+        (fun φ hφ => (⟨U.filter fun t => flipQ (φ t) (y.val t) = qZero,
             Finset.mem_powersetCard.mpr ⟨Finset.filter_subset _ _, (Finset.mem_filter.mp hφ).2⟩⟩,
-          fun t => φ t.1)) ?_ ?_ ?_
+          fun t => φ t.val)) ?_ ?_ ?_
       · intro _ _; exact Finset.mem_univ _
       · intro φ₁ _ φ₂ _ heq
         simp only [Prod.mk.injEq, Subtype.mk.injEq] at heq
         ext t
         by_cases htU : t ∈ U
-        · have hne : y.1 t ≠ qStar := (Finset.mem_filter.mp (Finset.mem_sdiff.mp htU).1).2
-          have hiff0 : flipQ (φ₁ t) (y.1 t) = qZero ↔ flipQ (φ₂ t) (y.1 t) = qZero := by
+        · have hne : y.val t ≠ qStar := (Finset.mem_filter.mp (Finset.mem_sdiff.mp htU).1).2
+          have hiff0 : flipQ (φ₁ t) (y.val t) = qZero ↔ flipQ (φ₂ t) (y.val t) = qZero := by
             have := Finset.ext_iff.mp heq.1 t
             simpa [htU] using this
-          exact congr_arg Fin.val (flipQ_inj (y.1 t) hne (φ₁ t) (φ₂ t) hiff0)
+          exact congr_arg Fin.val (flipQ_inj (y.val t) hne (φ₁ t) (φ₂ t) hiff0)
         · have htc : t ∈ (Finset.univ \ U : Finset (Fin k)) :=
             Finset.mem_sdiff.mpr ⟨Finset.mem_univ t, htU⟩
           exact congr_arg Fin.val (congr_fun heq.2 ⟨t, htc⟩)
@@ -1340,25 +1344,25 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
         rw [Finset.mem_powersetCard] at hT
         let φ : BinStr k := fun t =>
           if htU : t ∈ U then
-            if (y.1 t = qZero ∧ t ∈ T) ∨ (y.1 t = qOne ∧ t ∉ T) then 0 else 1
+            if (y.val t = qZero ∧ t ∈ T) ∨ (y.val t = qOne ∧ t ∉ T) then 0 else 1
           else ψ ⟨t, Finset.mem_sdiff.mpr ⟨Finset.mem_univ t, htU⟩⟩
-        have hfilt : (U.filter fun t => flipQ (φ t) (y.1 t) = qZero) = T := by
+        have hfilt : (U.filter fun t => flipQ (φ t) (y.val t) = qZero) = T := by
           ext t
           simp only [Finset.mem_filter]
           constructor
           · rintro ⟨htU, h0⟩
-            have hne : y.1 t ≠ qStar := (Finset.mem_filter.mp (Finset.mem_sdiff.mp htU).1).2
+            have hne : y.val t ≠ qStar := (Finset.mem_filter.mp (Finset.mem_sdiff.mp htU).1).2
             dsimp only [φ] at h0; rw [dite_eq_left htU] at h0
-            rcases fin3_cases (y.1 t) with hq | hq | hq
+            rcases fin3_cases (y.val t) with hq | hq | hq
             · rw [hq] at h0; by_cases htT : t ∈ T <;> simp_all [flipQ, qZero, qOne, qStar]
             · rw [hq] at h0; by_cases htT : t ∈ T <;> simp_all [flipQ, qZero, qOne, qStar]
             · exact absurd hq hne
           · intro htT
             have htU : t ∈ U := hT.1 htT
-            have hne : y.1 t ≠ qStar := (Finset.mem_filter.mp (Finset.mem_sdiff.mp htU).1).2
+            have hne : y.val t ≠ qStar := (Finset.mem_filter.mp (Finset.mem_sdiff.mp htU).1).2
             refine ⟨htU, ?_⟩
             dsimp only [φ]; rw [dite_eq_left htU]
-            rcases fin3_cases (y.1 t) with hq | hq | hq
+            rcases fin3_cases (y.val t) with hq | hq | hq
             · rw [hq]; simp [htT, flipQ, qZero, qOne, qStar]
             · rw [hq]; simp [htT, flipQ, qZero, qOne, qStar]
             · exact absurd hq hne
@@ -1373,19 +1377,19 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
       rw [Finset.filter_eq_empty_iff]
       intro φ _ hbal
       apply hU
-      have hdisj : Disjoint (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.1 t = qZero)
-          (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.1 t = qOne) := by
+      have hdisj : Disjoint (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.val t = qZero)
+          (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.val t = qOne) := by
         rw [Finset.disjoint_left]; intro t h0 h1
         have e0 := (Finset.mem_filter.mp h0).2.2
         have e1 := (Finset.mem_filter.mp h1).2.2
         rw [e0] at e1; exact absurd e1 (by decide)
-      have heq : U = (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.1 t = qZero) ∪
-          (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.1 t = qOne) := by
+      have heq : U = (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.val t = qZero) ∪
+          (Finset.univ.filter fun t : Fin k => t ∉ B ∧ flipY φ y.val t = qOne) := by
         ext t
         simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
         dsimp only [U, flipY]
         simp only [Finset.mem_sdiff, specSet, Finset.mem_filter, Finset.mem_univ, true_and]
-        have hfm := flipQ_mem_iff (φ t) (y.1 t)
+        have hfm := flipQ_mem_iff (φ t) (y.val t)
         tauto
       rw [heq, Finset.card_union_of_disjoint hdisj, hbal.1, hbal.2]; omega
   rw [Finset.sum_congr rfl hinner, Finset.sum_ite, Finset.sum_const_zero, add_zero,
@@ -1394,34 +1398,39 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
   -- Count `B ∈ powersetCard B_sz` with `|(specSet y) \ B| = 2A`
   -- Biject with `(specSet y).powersetCard (2A) × (Finset.univ \ specSet y).powersetCard
   -- (C_sz - 2A)` via `B ↦ (Bᶜ ∩ S, Bᶜ \ S)`
-  have hcomp_card : (Finset.univ \ specSet y.1 : Finset (Fin k)).card = k - S := by
-    rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, y.2]
-  have hcard_prod : ((specSet y.1).powersetCard (2 * A) ×ˢ
-      (Finset.univ \ specSet y.1).powersetCard (C_sz - 2 * A)).card =
+  have hcomp_card : (Finset.univ \ specSet y.val : Finset (Fin k)).card = k - S := by
+    rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, y.property]
+  have hcard_prod : ((specSet y.val).powersetCard (2 * A) ×ˢ
+      (Finset.univ \ specSet y.val).powersetCard (C_sz - 2 * A)).card =
       S.choose (2 * A) * (k - S).choose (C_sz - 2 * A) := by
-    rw [Finset.card_product, Finset.card_powersetCard, Finset.card_powersetCard, y.2, hcomp_card]
+    rw [Finset.card_product, Finset.card_powersetCard,
+      Finset.card_powersetCard, y.property, hcomp_card]
   rw [← hcard_prod]
-  refine Finset.card_bij (fun B _ => (specSet y.1 \ B, (Finset.univ \ specSet y.1) \ B)) ?_ ?_ ?_
+  refine Finset.card_bij
+    (fun B _ => (specSet y.val \ B, (Finset.univ \ specSet y.val) \ B)) ?_ ?_ ?_
   · intro B hB
     rw [Finset.mem_filter, Finset.mem_powersetCard] at hB
     rw [Finset.mem_product, Finset.mem_powersetCard, Finset.mem_powersetCard]
     have hBc_card : (Finset.univ \ B).card = C_sz := by
-      rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, hB.1.2]; omega
-    have hdisj : Disjoint (specSet y.1 \ B) ((Finset.univ \ specSet y.1) \ B) := by
+      calc
+        (Finset.univ \ B).card = k - B.card := by
+          rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin]
+        _ = C_sz := by rw [hB.1.2]; omega
+    have hdisj : Disjoint (specSet y.val \ B) ((Finset.univ \ specSet y.val) \ B) := by
       rw [Finset.disjoint_left]; intro t h1 h2
       exact (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp h2).1).2 (Finset.mem_sdiff.mp h1).1
-    have hunion : (specSet y.1 \ B) ∪ ((Finset.univ \ specSet y.1) \ B) = Finset.univ \ B := by
-      ext t; by_cases ht : t ∈ specSet y.1 <;> simp [ht]
-    have hcard2 : ((Finset.univ \ specSet y.1) \ B).card = C_sz - 2 * A := by
+    have hunion : (specSet y.val \ B) ∪ ((Finset.univ \ specSet y.val) \ B) = Finset.univ \ B := by
+      ext t; by_cases ht : t ∈ specSet y.val <;> simp [ht]
+    have hcard2 : ((Finset.univ \ specSet y.val) \ B).card = C_sz - 2 * A := by
       have := Finset.card_union_of_disjoint hdisj
       rw [hunion, hBc_card, hB.2] at this; omega
     exact ⟨⟨Finset.sdiff_subset, hB.2⟩, ⟨Finset.sdiff_subset, hcard2⟩⟩
   · intro B₁ _ B₂ _ heq
     simp only [Prod.mk.injEq] at heq
-    have hc1 : Finset.univ \ B₁ = (specSet y.1 \ B₁) ∪ ((Finset.univ \ specSet y.1) \ B₁) := by
-      ext t; by_cases ht : t ∈ specSet y.1 <;> simp [ht]
-    have hc2 : Finset.univ \ B₂ = (specSet y.1 \ B₂) ∪ ((Finset.univ \ specSet y.1) \ B₂) := by
-      ext t; by_cases ht : t ∈ specSet y.1 <;> simp [ht]
+    have hc1 : Finset.univ \ B₁ = (specSet y.val \ B₁) ∪ ((Finset.univ \ specSet y.val) \ B₁) := by
+      ext t; by_cases ht : t ∈ specSet y.val <;> simp [ht]
+    have hc2 : Finset.univ \ B₂ = (specSet y.val \ B₂) ∪ ((Finset.univ \ specSet y.val) \ B₂) := by
+      ext t; by_cases ht : t ∈ specSet y.val <;> simp [ht]
     have hceq : Finset.univ \ B₁ = Finset.univ \ B₂ := by rw [hc1, hc2, heq.1, heq.2]
     ext t
     have hmem : t ∉ B₁ ↔ t ∉ B₂ := by simpa using Finset.ext_iff.mp hceq t
@@ -1436,7 +1445,7 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
       rw [Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin,
         Finset.card_union_of_disjoint hdisj, hU.1.2, hU.2.2]
       omega
-    have h1 : specSet y.1 \ B = U₁ := by
+    have h1 : specSet y.val \ B = U₁ := by
       ext t
       simp only [B, Finset.mem_sdiff, Finset.mem_univ, true_and, not_not, Finset.mem_union]
       constructor
@@ -1444,7 +1453,7 @@ private lemma card_balanced_pairs {k A B_sz C_sz S : ℕ} (hBC : B_sz + C_sz = k
         · exact ht1
         · exact absurd htS (Finset.mem_sdiff.mp (hU.2.1 ht2)).2
       · intro ht1; exact ⟨hU.1.1 ht1, Or.inl ht1⟩
-    have h2 : (Finset.univ \ specSet y.1) \ B = U₂ := by
+    have h2 : (Finset.univ \ specSet y.val) \ B = U₂ := by
       ext t
       simp only [B, Finset.mem_sdiff, Finset.mem_univ, true_and, not_not, Finset.mem_union]
       constructor
@@ -1691,8 +1700,8 @@ private def mirrorTriangleLeft {k B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
     (sgn : Fin M → BinStr k → Bool) (color : ℕ) : Matrix (BinStr k) (MirrorTriangleGate M k) ℤ :=
   Matrix.of fun x g =>
-    if gateColor (fam g.1).1.1 g.2.2 = color ∧ g.2.1 = sgn g.1 x then
-      dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2
+    if gateColor (fam g.1).1.val g.2.2 = color ∧ g.2.1 = sgn g.1 x then
+      dLeft (fam g.1).1.val g.2.1 (flipX (fam g.1).2 x) g.2.2
     else 0
 
 private def mirrorTriangleRight {k S B_sz M : ℕ}
@@ -1700,8 +1709,8 @@ private def mirrorTriangleRight {k S B_sz M : ℕ}
     (owner : QuerySlice k S → Fin M) (color : ℕ) :
     Matrix (MirrorTriangleGate M k) (QuerySlice k S) ℤ :=
   Matrix.of fun g y =>
-    if gateColor (fam g.1).1.1 g.2.2 = color ∧ g.1 = owner y then
-      dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1)
+    if gateColor (fam g.1).1.val g.2.2 = color ∧ g.1 = owner y then
+      dRight (fam g.1).1.val g.2.1 g.2.2 (flipY (fam g.1).2 y.val)
     else 0
 
 private lemma mirrorTriangleLeft_pm1 {k B_sz M : ℕ}
@@ -1726,16 +1735,16 @@ private lemma mirrorTriangleLeft_ne_zero_iff {k B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
     (sgn : Fin M → BinStr k → Bool) (color : ℕ) (x : BinStr k) (g : MirrorTriangleGate M k) :
     mirrorTriangleLeft fam sgn color x g ≠ 0 ↔
-      (gateColor (fam g.1).1.1 g.2.2 = color ∧ g.2.1 = sgn g.1 x) ∧
-        dLeft (fam g.1).1.1 g.2.1 (flipX (fam g.1).2 x) g.2.2 ≠ 0 := by
+      (gateColor (fam g.1).1.val g.2.2 = color ∧ g.2.1 = sgn g.1 x) ∧
+        dLeft (fam g.1).1.val g.2.1 (flipX (fam g.1).2 x) g.2.2 ≠ 0 := by
   simp only [mirrorTriangleLeft, Matrix.of_apply, ite_ne_right_iff]
 
 private lemma mirrorTriangleRight_ne_zero_iff {k S B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
     (owner : QuerySlice k S → Fin M) (color : ℕ) (g : MirrorTriangleGate M k) (y : QuerySlice k S) :
     mirrorTriangleRight fam owner color g y ≠ 0 ↔
-      (gateColor (fam g.1).1.1 g.2.2 = color ∧ g.1 = owner y) ∧
-        dRight (fam g.1).1.1 g.2.1 g.2.2 (flipY (fam g.1).2 y.1) ≠ 0 := by
+      (gateColor (fam g.1).1.val g.2.2 = color ∧ g.1 = owner y) ∧
+        dRight (fam g.1).1.val g.2.1 g.2.2 (flipY (fam g.1).2 y.val) ≠ 0 := by
   simp only [mirrorTriangleRight, Matrix.of_apply, ite_ne_right_iff]
 
 private noncomputable def mirrorTrianglePart {k S A B_sz M : ℕ}
@@ -1751,7 +1760,7 @@ private lemma mirrorTrianglePart_sum {k S A B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
     (owner : QuerySlice k S → Fin M)
     (sgn : Fin M → BinStr k → Bool)
-    (howner : ∀ y, isBalanced A (fam (owner y)).1.1 (flipY (fam (owner y)).2 y.1)) :
+    (howner : ∀ y, isBalanced A (fam (owner y)).1.val (flipY (fam (owner y)).2 y.val)) :
     ∑ u : Fin (A + 1), (mirrorTrianglePart (A := A) fam owner sgn u).L *
       (mirrorTrianglePart (A := A) fam owner sgn u).R = sliceMat k S := by
   classical
@@ -1761,10 +1770,10 @@ private lemma mirrorTrianglePart_sum {k S A B_sz M : ℕ}
   rw [Matrix.sum_apply]
   have hterm : ∀ u : Fin (A + 1),
       ((part u).L * (part u).R) x y =
-        ∑ σ ∈ Finset.univ.filter (fun σ : BinStr k => gateColor (fam (owner y)).1.1 σ = A +
+        ∑ σ ∈ Finset.univ.filter (fun σ : BinStr k => gateColor (fam (owner y)).1.val σ = A +
           u.val),
-          dLeft (fam (owner y)).1.1 (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
-            dRight (fam (owner y)).1.1 (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.1) := by
+          dLeft (fam (owner y)).1.val (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
+            dRight (fam (owner y)).1.val (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.val) := by
     intro u
     have hmul : (part u).L * (part u).R =
         mirrorTriangleLeft fam sgn (A + u.val) * mirrorTriangleRight fam owner (A + u.val) :=
@@ -1775,7 +1784,7 @@ private lemma mirrorTrianglePart_sum {k S A B_sz M : ℕ}
     · rw [Fintype.sum_prod_type, Finset.sum_eq_single (sgn (owner y) x)]
       · rw [Finset.sum_filter]
         refine Finset.sum_congr rfl fun σ _ => ?_
-        by_cases hc : gateColor (fam (owner y)).1.1 σ = A + u.val <;> simp [hc]
+        by_cases hc : gateColor (fam (owner y)).1.val σ = A + u.val <;> simp [hc]
       · intro ε _ hne; apply Finset.sum_eq_zero; intro σ _; simp [hne]
       · intro h; exact absurd (Finset.mem_univ _) h
     · intro i _ hne
@@ -1788,22 +1797,22 @@ private lemma mirrorTrianglePart_sum {k S A B_sz M : ℕ}
   -- Recombine the `A + 1` disjoint color classes into all `σ : BinStr k`
   have hrecomb :
       ∑ u : Fin (A + 1),
-        ∑ σ ∈ Finset.univ.filter (fun σ : BinStr k => gateColor (fam (owner y)).1.1 σ = A +
+        ∑ σ ∈ Finset.univ.filter (fun σ : BinStr k => gateColor (fam (owner y)).1.val σ = A +
           u.val),
-          dLeft (fam (owner y)).1.1 (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
-            dRight (fam (owner y)).1.1 (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.1) =
+          dLeft (fam (owner y)).1.val (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
+            dRight (fam (owner y)).1.val (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.val) =
       ∑ σ : BinStr k,
-        dLeft (fam (owner y)).1.1 (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
-          dRight (fam (owner y)).1.1 (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.1) := by
+        dLeft (fam (owner y)).1.val (sgn (owner y) x) (flipX (fam (owner y)).2 x) σ *
+          dRight (fam (owner y)).1.val (sgn (owner y) x) σ (flipY (fam (owner y)).2 y.val) := by
     rw [← Finset.sum_biUnion]
     · refine Finset.sum_subset (Finset.subset_univ _) fun σ _ hnot => ?_
-      by_cases hR0 : dRight (fam (owner y)).1.1 (sgn (owner y) x) σ (flipY (fam
-        (owner y)).2 y.1) = 0
+      by_cases hR0 : dRight (fam (owner y)).1.val (sgn (owner y) x) σ (flipY (fam
+        (owner y)).2 y.val) = 0
       · simp [hR0]
       · exfalso
         have hb := dRight_ne_zero_color_bounds (howner y) hR0
         apply hnot
-        refine Finset.mem_biUnion.mpr ⟨⟨gateColor (fam (owner y)).1.1 σ - A, by omega⟩,
+        refine Finset.mem_biUnion.mpr ⟨⟨gateColor (fam (owner y)).1.val σ - A, by omega⟩,
           Finset.mem_univ _, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by dsimp; omega⟩⟩
     · intro u₁ _ u₂ _ hne
       dsimp only [Function.onFun]
@@ -1821,12 +1830,12 @@ private lemma mirrorTrianglePart_maxDegL {k S A B_sz M C_half : ℕ}
     (hBC : B_sz + 2 * C_half = k) :
     let sgn : Fin M → BinStr k → Bool := fun i x =>
       decide ((Finset.univ.filter fun t : Fin k =>
-        t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0).card ≤ C_half)
+        t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 0).card ≤ C_half)
     ∀ u : Fin (A + 1), (mirrorTrianglePart (A := A) fam owner sgn u).maxDegL ≤
       M * C_half.choose (A + u.val) := by
   classical
   let sgn : Fin M → BinStr k → Bool := fun i x =>
-    decide ((Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0).card ≤
+    decide ((Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 0).card ≤
       C_half)
   let part := mirrorTrianglePart (A := A) fam owner sgn
   change ∀ u, (part u).maxDegL ≤ _
@@ -1838,53 +1847,53 @@ private lemma mirrorTrianglePart_maxDegL {k S A B_sz M C_half : ℕ}
   have hsplit : (∑ g : MirrorTriangleGate M k,
       if mirrorTriangleLeft fam sgn (A + u.val) x g ≠ 0 then 1 else 0) =
       ∑ i : Fin M, (Finset.univ.filter fun σ : BinStr k =>
-        gateColor (fam i).1.1 σ = A + u.val ∧
-          dLeft (fam i).1.1 (sgn i x) (flipX (fam i).2 x) σ ≠ 0).card := by
+        gateColor (fam i).1.val σ = A + u.val ∧
+          dLeft (fam i).1.val (sgn i x) (flipX (fam i).2 x) σ ≠ 0).card := by
     simp only [mirrorTriangleLeft_ne_zero_iff]
     rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Fintype.sum_prod_type, Finset.sum_eq_single (sgn i x)]
     · rw [Finset.card_filter]
       refine Finset.sum_congr rfl fun σ _ => ?_
-      by_cases h1 : gateColor (fam i).1.1 σ = A + u.val <;> simp [h1]
+      by_cases h1 : gateColor (fam i).1.val σ = A + u.val <;> simp [h1]
     · intro ε _ hne
       apply Finset.sum_eq_zero; intro σ _; simp [hne]
     · intro h; exact absurd (Finset.mem_univ _) h
   rw [hsplit]
   calc ∑ i : Fin M, (Finset.univ.filter fun σ : BinStr k =>
-          gateColor (fam i).1.1 σ = A + u.val ∧
-            dLeft (fam i).1.1 (sgn i x) (flipX (fam i).2 x) σ ≠ 0).card
+          gateColor (fam i).1.val σ = A + u.val ∧
+            dLeft (fam i).1.val (sgn i x) (flipX (fam i).2 x) σ ≠ 0).card
       ≤ ∑ _i : Fin M, C_half.choose (A + u.val) := by
         refine Finset.sum_le_sum fun i _ => ?_
-        have hle := card_dLeft_color_le (j := A + u.val) (B := (fam i).1.1) (sgn i x) (flipX
+        have hle := card_dLeft_color_le (j := A + u.val) (B := (fam i).1.val) (sgn i x) (flipX
           (fam i).2 x)
         have hcard_le : (Finset.univ.filter fun t : Fin k =>
-            t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = if sgn i x then 0 else 1).card ≤ C_half := by
+            t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = if sgn i x then 0 else 1).card ≤ C_half := by
           by_cases hs : (Finset.univ.filter fun t : Fin k =>
-              t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0).card ≤ C_half
+              t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 0).card ≤ C_half
           · have hsgn : sgn i x = true := decide_eq_true hs
             simpa [hsgn] using hs
           · have hsgn : sgn i x = false := decide_eq_false hs
             simp only [hsgn, Bool.false_eq_true, ite_false]
             have hdisj : Disjoint
-                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0)
-                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 1)
+                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 0)
+                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 1)
                   := by
               rw [Finset.disjoint_left]; intro t h0 h1
               have e0 := (Finset.mem_filter.mp h0).2.2
               have e1 := (Finset.mem_filter.mp h1).2.2
               rw [e0] at e1; exact absurd e1 (by decide)
             have hunion :
-                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0) ∪
-                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 1) =
-                Finset.univ \ (fam i).1.1 := by
+                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 0) ∪
+                (Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 1) =
+                Finset.univ \ (fam i).1.val := by
               ext t
               simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
                 Finset.mem_sdiff]
               rcases fin2_cases (flipX (fam i).2 x t) with h | h <;> simp [h]
             have htot := Finset.card_union_of_disjoint hdisj
             rw [hunion, Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin,
-              (fam i).1.2] at htot
+              (fam i).1.property] at htot
             omega
         exact le_trans hle (Nat.choose_le_choose _ hcard_le)
     _ = M * C_half.choose (A + u.val) := by simp [Finset.sum_const]
@@ -1893,7 +1902,7 @@ private lemma mirrorTrianglePart_maxDegR {k S A B_sz M : ℕ}
     (fam : Fin M → {B : Finset (Fin k) // B.card = B_sz} × BinStr k)
     (owner : QuerySlice k S → Fin M)
     (sgn : Fin M → BinStr k → Bool)
-    (howner : ∀ y, isBalanced A (fam (owner y)).1.1 (flipY (fam (owner y)).2 y.1)) :
+    (howner : ∀ y, isBalanced A (fam (owner y)).1.val (flipY (fam (owner y)).2 y.val)) :
     ∀ u : Fin (A + 1), (mirrorTrianglePart (A := A) fam owner sgn u).maxDegR ≤
       2 * 2 ^ (B_sz - (S - 2 * A)) * A.choose u.val := by
   classical
@@ -1906,8 +1915,8 @@ private lemma mirrorTrianglePart_maxDegR {k S A B_sz M : ℕ}
   have hsplit : (∑ g : MirrorTriangleGate M k,
       if mirrorTriangleRight fam owner (A + u.val) g y ≠ 0 then 1 else 0) =
       ∑ ε : Bool, (Finset.univ.filter fun σ : BinStr k =>
-        gateColor (fam (owner y)).1.1 σ = A + u.val ∧
-          dRight (fam (owner y)).1.1 ε σ (flipY (fam (owner y)).2 y.1) ≠ 0).card := by
+        gateColor (fam (owner y)).1.val σ = A + u.val ∧
+          dRight (fam (owner y)).1.val ε σ (flipY (fam (owner y)).2 y.val) ≠ 0).card := by
     rw [Fintype.sum_prod_type, Finset.sum_eq_single (owner y)]
     · rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun ε _ => ?_
@@ -1921,17 +1930,17 @@ private lemma mirrorTrianglePart_maxDegR {k S A B_sz M : ℕ}
       simp [mirrorTriangleRight_ne_zero_iff, hne]
     · intro h; exact absurd (Finset.mem_univ _) h
   rw [hsplit]
-  have hyflipS : (specSet (flipY (fam (owner y)).2 y.1)).card = S := by
-    have heq : specSet (flipY (fam (owner y)).2 y.1) = specSet y.1 := by
+  have hyflipS : (specSet (flipY (fam (owner y)).2 y.val)).card = S := by
+    have heq : specSet (flipY (fam (owner y)).2 y.val) = specSet y.val := by
       ext t
       simp [specSet, flipY, flipQ_ne_qStar]
-    rw [heq, y.2]
+    rw [heq, y.property]
   calc ∑ ε : Bool, (Finset.univ.filter fun σ : BinStr k =>
-          gateColor (fam (owner y)).1.1 σ = A + u.val ∧
-            dRight (fam (owner y)).1.1 ε σ (flipY (fam (owner y)).2 y.1) ≠ 0).card
+          gateColor (fam (owner y)).1.val σ = A + u.val ∧
+            dRight (fam (owner y)).1.val ε σ (flipY (fam (owner y)).2 y.val) ≠ 0).card
       ≤ ∑ _ε : Bool, 2 ^ (B_sz - (S - 2 * A)) * A.choose u.val :=
         Finset.sum_le_sum fun ε _ =>
-          card_dRight_color_le (fam (owner y)).1.2 ε hyflipS (howner y)
+          card_dRight_color_le (fam (owner y)).1.property ε hyflipS (howner y)
     _ = 2 * 2 ^ (B_sz - (S - 2 * A)) * A.choose u.val := by
         simp [Finset.sum_const, mul_assoc]
 
@@ -2155,16 +2164,17 @@ theorem exists_mirror_triangle_circuit
   -- Apply probabilistic covering to `QuerySlice k S`
   have hcov : ∀ y : QuerySlice k S,
       p_bal * (Fintype.card Pair : ℝ) ≤
-        ((Finset.univ.filter fun p : Pair => isBalanced A p.1.1 (flipY p.2 y.1)).card : ℝ) := by
+        ((Finset.univ.filter fun p : Pair => isBalanced A p.1.val (flipY p.2 y.val)).card : ℝ) := by
     intro y
-    have hfilt : (Finset.univ.filter fun p : Pair => isBalanced A p.1.1 (flipY p.2 y.1)).card =
+    have hfilt : (Finset.univ.filter fun p : Pair => isBalanced A p.1.val (flipY p.2 y.val)).card =
         ((Finset.univ.powersetCard B_sz ×ˢ (Finset.univ : Finset (BinStr k))).filter
-          fun p => isBalanced A p.1 (flipY p.2 y.1)).card := by
-      refine Finset.card_bij (fun p _ => (p.1.1, p.2)) ?_ ?_ ?_
+          fun p => isBalanced A p.1 (flipY p.2 y.val)).card := by
+      refine Finset.card_bij (fun p _ => (p.1.val, p.2)) ?_ ?_ ?_
       · intro p hp
         rw [Finset.mem_filter] at hp ⊢
-        exact ⟨Finset.mem_product.mpr ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, p.1.2⟩,
-          Finset.mem_univ _⟩, hp.2⟩
+        exact ⟨Finset.mem_product.mpr
+          ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, p.1.property⟩,
+            Finset.mem_univ _⟩, hp.2⟩
       · intro p₁ _ p₂ _ heq
         simp only [Prod.mk.injEq] at heq
         exact Prod.ext (Subtype.ext heq.1) heq.2
@@ -2220,12 +2230,13 @@ theorem exists_mirror_triangle_circuit
         at this
     linarith
   obtain ⟨fam, hfam⟩ := exists_cover_of_log_lt
-    (fun (p : Pair) (y : QuerySlice k S) => isBalanced A p.1.1 (flipY p.2 y.1))
+    (fun (p : Pair) (y : QuerySlice k S) => isBalanced A p.1.val (flipY p.2 y.val))
     hcov hSlice_pos hlog_lt
   have hp_bal_le1 : p_bal ≤ 1 := by
     obtain ⟨y0⟩ := Fintype.card_pos_iff.mp hSlice_pos
     have h1 := hcov y0
-    have h2 : ((Finset.univ.filter fun p : Pair => isBalanced A p.1.1 (flipY p.2 y0.1)).card : ℝ) ≤
+    have h2 :
+        ((Finset.univ.filter fun p : Pair => isBalanced A p.1.val (flipY p.2 y0.val)).card : ℝ) ≤
         (Fintype.card Pair : ℝ) := by exact_mod_cast Finset.card_filter_le _ _
     have hP : (0 : ℝ) < Fintype.card Pair := Nat.cast_pos.mpr hPair_pos
     nlinarith
@@ -2248,11 +2259,11 @@ theorem exists_mirror_triangle_circuit
       _ = 2 * ((k : ℝ) + 1) ^ 4 * (2 : ℝ) ^ (kappa a c s * (k : ℝ)) := by ring
   -- Step 2: Owner index `owner y` and deterministic rarer-symbol sign `sgn i x`
   let owner : QuerySlice k S → Fin M := fun y => Classical.choose (hfam y)
-  have howner : ∀ y : QuerySlice k S, isBalanced A (fam (owner y)).1.1 (flipY (fam
-    (owner y)).2 y.1) :=
+  have howner : ∀ y : QuerySlice k S, isBalanced A (fam (owner y)).1.val (flipY (fam
+    (owner y)).2 y.val) :=
     fun y => Classical.choose_spec (hfam y)
   let sgn : Fin M → BinStr k → Bool := fun i x =>
-    decide ((Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.1 ∧ flipX (fam i).2 x t = 0).card ≤
+    decide ((Finset.univ.filter fun t : Fin k => t ∉ (fam i).1.val ∧ flipX (fam i).2 x t = 0).card ≤
       C_half)
   -- Step 3: Build the `(A + 1)`-color circuit `C_tri` directly by color `u : Fin (A + 1)`
   -- (`j = A + u`)

@@ -7,17 +7,7 @@ Authors: PFR contributors
 module
 
 public import Mathlib.Data.Finset.Empty
-import Mathlib.Data.Finset.Attr
 
 /-!
 # Elementary lemmas about finite sets
 -/
-
-namespace Finset
-variable {α : Type*} {s : Finset α}
-
-@[simp]
-public
-lemma ne_empty_iff_nonempty : s ≠ ∅ ↔ s.Nonempty := nonempty_iff_ne_empty.symm
-
-end Finset

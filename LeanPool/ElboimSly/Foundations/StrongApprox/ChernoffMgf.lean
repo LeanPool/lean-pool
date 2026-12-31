@@ -26,7 +26,7 @@ namespace ElboimSly.StrongApprox
 
 lemma exp_two_gt : (7.389 : ℝ) < Real.exp 2 := by
   have h := Real.exp_one_gt_d9
-  have : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 2 = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]; nlinarith
 
 lemma sq_le_exp {v : ℝ} (hv : 0 ≤ v) : v ^ 2 ≤ 4 / Real.exp 2 * Real.exp v := by
@@ -39,8 +39,8 @@ lemma sq_le_exp {v : ℝ} (hv : 0 ≤ v) : v ^ 2 ≤ 4 / Real.exp 2 * Real.exp v
   have h2 : (Real.exp 1 * (v / 2)) ^ 2 ≤ Real.exp (v / 2) ^ 2 :=
     pow_le_pow_left₀ (by positivity) h1 2
   have e2 : Real.exp (v / 2) ^ 2 = Real.exp v := by
-    rw [← Real.exp_nat_mul]; ring_nf
-  have e3 : Real.exp 1 ^ 2 = Real.exp 2 := by rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; ring_nf
+  have e3 : Real.exp 1 ^ 2 = Real.exp 2 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [e2, mul_pow, e3] at h2
   rw [div_mul_eq_mul_div, le_div_iff₀ (Real.exp_pos 2)]
   nlinarith

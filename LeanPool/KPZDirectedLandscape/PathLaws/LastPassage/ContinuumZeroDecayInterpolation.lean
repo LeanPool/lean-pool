@@ -275,17 +275,17 @@ theorem zeroDecay_interpolation :
     ∃ K : ℝ, 0 < K ∧
       ∀ (b A B : ℝ), 2 ≤ b → 0 ≤ A → 0 ≤ B → ∀ F : X → ℝ,
         (∀ (k : ℕ), 1 ≤ k → ∀ p ∈ zeroDecayNet b k,
-          |F p| ≤ A * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) *
-            (Real.log (4 * b / (p.1 3 - p.1 2))) ^ ((2 : ℝ) / 3)) →
-        (∀ p u : X, (∀ i : Fin 4, |p.1 i| ≤ b) → (∀ i : Fin 4, |u.1 i| ≤ b) →
-          0 < ‖p.1 - u.1‖ →
-          b * ‖p.1 - u.1‖ ^ ((1 : ℝ) / 3) ≤
-            min (min (p.1 3 - p.1 2) (u.1 3 - u.1 2)) 1 / 2 →
-          |F p - F u| ≤ B * ‖p.1 - u.1‖ ^ ((1 : ℝ) / 3) *
-            (Real.log (‖p.1 - u.1‖⁻¹)) ^ ((4 : ℝ) / 3)) →
-        ∀ p : X, (∀ i : Fin 4, |p.1 i| ≤ b) →
-          |F p| ≤ K * (A + B) * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) *
-            (Real.log (4 * b / (p.1 3 - p.1 2))) ^ ((4 : ℝ) / 3) := by
+          |F p| ≤ A * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) *
+            (Real.log (4 * b / (p.val 3 - p.val 2))) ^ ((2 : ℝ) / 3)) →
+        (∀ p u : X, (∀ i : Fin 4, |p.val i| ≤ b) → (∀ i : Fin 4, |u.val i| ≤ b) →
+          0 < ‖p.val - u.val‖ →
+          b * ‖p.val - u.val‖ ^ ((1 : ℝ) / 3) ≤
+            min (min (p.val 3 - p.val 2) (u.val 3 - u.val 2)) 1 / 2 →
+          |F p - F u| ≤ B * ‖p.val - u.val‖ ^ ((1 : ℝ) / 3) *
+            (Real.log (‖p.val - u.val‖⁻¹)) ^ ((4 : ℝ) / 3)) →
+        ∀ p : X, (∀ i : Fin 4, |p.val i| ≤ b) →
+          |F p| ≤ K * (A + B) * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) *
+            (Real.log (4 * b / (p.val 3 - p.val 2))) ^ ((4 : ℝ) / 3) := by
   -- Choose the constant before any box or field data.
   let Cnet := (2 : ℝ) ^ ((2 : ℝ) / 3) / (Real.log 2) ^ ((2 : ℝ) / 3)
   let Cpair := (3 : ℝ) ^ ((4 : ℝ) / 3) * (2 : ℝ) ^ ((4 : ℝ) / 3) *
@@ -302,11 +302,11 @@ theorem zeroDecay_interpolation :
   -- Select the inward net point in the same box and retain its mesh bounds.
   obtain ⟨k, hk, _, _, u, hu, hu_low, hu_high, hdist, hmesh, hnear, _⟩ :=
     zeroDecayNet_approx hb p hp
-  have hu_box : ∀ i : Fin 4, |u.1 i| ≤ b := ((mem_zeroDecayNet hb k u).mp hu).1
-  let d := p.1 3 - p.1 2
-  let e := u.1 3 - u.1 2
+  have hu_box : ∀ i : Fin 4, |u.val i| ≤ b := ((mem_zeroDecayNet hb k u).mp hu).1
+  let d := p.val 3 - p.val 2
+  let e := u.val 3 - u.val 2
   let W := d ^ ((1 : ℝ) / 3) * (Real.log (4 * b / d)) ^ ((4 : ℝ) / 3)
-  have hd : 0 < d := sub_pos.mpr p.2
+  have hd : 0 < d := sub_pos.mpr p.property
   have hd_box : d ≤ 2 * b := by
     dsimp only [d]
     linarith only [(abs_le.mp (hp 3)).2, (abs_le.mp (hp 2)).1]
@@ -325,8 +325,8 @@ theorem zeroDecay_interpolation :
       _ ≤ A * (K * W) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hK_net hW) hA
       _ = _ := by ring
   -- Use the exact nearness test when the points differ.
-  let δ := ‖p.1 - u.1‖
-  have hδ_eq : δ = ‖u.1 - p.1‖ := norm_sub_rev _ _
+  let δ := ‖p.val - u.val‖
+  have hδ_eq : δ = ‖u.val - p.val‖ := norm_sub_rev _ _
   have hincrement : |F p - F u| ≤ K * B * W := by
     by_cases hzero : δ = 0
     · have hpu : p = u := Subtype.ext (sub_eq_zero.mp (norm_eq_zero.mp hzero))

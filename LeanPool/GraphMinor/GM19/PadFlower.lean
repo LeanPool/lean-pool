@@ -150,19 +150,19 @@ theorem exists_pad_flower {C : Set T} {c : T → ℂ} {g : ℂ → T} (hC : IsCo
     (hX : IsClosed X) (hfar : ∀ x ∈ C ∩ X, 1 / 2 < ‖c x‖) (hnear : ∀ y ∈ Y, ∀ᶠ z in 𝓝 (ee
       (U y) : ℂ), z ∈ closedBall (0 : ℂ) 1 → g z ∈ X) {s : ℝ} (hs : 0 < s) :
     ∃ ρ : Circle → ℝ, Continuous ρ ∧ (∀ x, 0 < ρ x ∧ ρ x < 1) ∧ ∃ u : {y // y ∈ Y} → Circle,
-      (∀ y, ‖(u y : ℂ) - ee (U y.1)‖ < s) ∧ (∀ y, (ρ (u y) : ℂ) * u y ∈ c '' (C ∩ X)) ∧
+      (∀ y, ‖(u y : ℂ) - ee (U y.val)‖ < s) ∧ (∀ y, (ρ (u y) : ℂ) * u y ∈ c '' (C ∩ X)) ∧
       (∀ z (hz : z ≠ 0), z ∈ c '' (C ∩ X) → ‖z‖ ≤ ρ (unitOf z hz) → ∃ y, z = (ρ (u y) : ℂ) * u y)
-        ∧ ∃ τ : Circle ≃ₜ Circle, PreservesCircleOrientation τ ∧ ∀ y, q (τ (u y)) = y.1 := by
+        ∧ ∃ τ : Circle ≃ₜ Circle, PreservesCircleOrientation τ ∧ ∀ y, q (τ (u y)) = y.val := by
   classical
   let Y' := {y // y ∈ Y}
   have : Finite Y' := hO.finite.to_subtype
   let F : Set ℂ := c '' (C ∩ X)
   have hF : IsCompact F := (hC.inter_right hX).image_of_continuousOn (hch.hc.mono inter_subset_left)
-  let wf : ℝ → Y' → ℝ := fun ε y => (1 - 3 * ε) * U y.1 + ε * A y.1 + ε
-  have hev : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ y : Y', ‖(ee (wf ε y) : ℂ) - ee (U y.1)‖ < s / 2
+  let wf : ℝ → Y' → ℝ := fun ε y => (1 - 3 * ε) * U y.val + ε * A y.val + ε
+  have hev : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ y : Y', ‖(ee (wf ε y) : ℂ) - ee (U y.val)‖ < s / 2
     ∧ ∃ t : ℝ, 0 < t ∧ t < 1 ∧ (t : ℂ) * ee (wf ε y) ∈ F := by
     refine eventually_all.mpr fun y => ?_
-    obtain ⟨η, hη, hb⟩ := Metric.eventually_nhds_iff.mp (hnear y.1 y.2)
+    obtain ⟨η, hη, hb⟩ := Metric.eventually_nhds_iff.mp (hnear y.val y.property)
     let η₁ := min (min η s) 1 / 2
     have hη₁ : 0 < η₁ := by simp only [η₁]; positivity
     have hη₂ : η₁ ≤ η / 2 := by
@@ -177,10 +177,10 @@ theorem exists_pad_flower {C : Set T} {c : T → ℂ} {g : ℂ → T} (hC : IsCo
       have : min (min η s) 1 ≤ 1 := min_le_right _ _
       simp only [η₁]
       linarith
-    have hc : Continuous fun ε : ℝ => (ee ((1 - 3 * ε) * U y.1 + ε * A y.1 + ε) : ℂ)
+    have hc : Continuous fun ε : ℝ => (ee ((1 - 3 * ε) * U y.val + ε * A y.val + ε) : ℂ)
       := continuous_ee_coe.comp (by fun_prop)
-    have ht : Tendsto (fun ε : ℝ => (ee ((1 - 3 * ε) * U y.1 + ε * A y.1 + ε) : ℂ)) (𝓝 0) (𝓝 (ee
-      (U y.1) : ℂ)) := by
+    have ht : Tendsto (fun ε : ℝ => (ee ((1 - 3 * ε) * U y.val + ε * A y.val + ε) : ℂ)) (𝓝 0) (𝓝 (ee
+      (U y.val) : ℂ)) := by
       have := hc.tendsto 0
       simpa using this
     have hev := (Metric.tendsto_nhds.mp ht η₁ hη₁).filter_mono (nhdsWithin_le_nhds (s := Ioi 0))
@@ -193,9 +193,9 @@ theorem exists_pad_flower {C : Set T} {c : T → ℂ} {g : ℂ → T} (hC : IsCo
     have hmem : ((1 - η₁ : ℝ) : ℂ) * ee (wf ε y) ∈ closedBall (0 : ℂ) 1 := by
       rw [mem_closedBall_zero_iff, hn]
       linarith
-    have hd : dist (((1 - η₁ : ℝ) : ℂ) * ee (wf ε y)) (ee (U y.1)) < η := by
+    have hd : dist (((1 - η₁ : ℝ) : ℂ) * ee (wf ε y)) (ee (U y.val)) < η := by
       rw [dist_eq_norm]
-      have : ((1 - η₁ : ℝ) : ℂ) * ee (wf ε y) - ee (U y.1) = ((ee (wf ε y) : ℂ) - ee (U y.1)) -
+      have : ((1 - η₁ : ℝ) : ℂ) * ee (wf ε y) - ee (U y.val) = ((ee (wf ε y) : ℂ) - ee (U y.val)) -
         ((η₁ : ℝ) : ℂ) * ee (wf ε y) := by
         push_cast
         ring
@@ -208,8 +208,8 @@ theorem exists_pad_flower {C : Set T} {c : T → ℂ} {g : ℂ → T} (hC : IsCo
     exact ⟨_, ⟨hch.gm hmem, hb hd hmem⟩, hch.hg hmem⟩
   obtain ⟨ε, hev', hε0, hε1⟩ := (hev.and (Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1 / 4))).exists
   let w : Y' → ℝ := wf ε
-  have hA := fun y : Y' => hO.A_mem y.1 y.2
-  have hU := fun y : Y' => hO.U_mem y.1 y.2
+  have hA := fun y : Y' => hO.A_mem y.val y.property
+  have hU := fun y : Y' => hO.U_mem y.val y.property
   have hp : 0 < 1 - 3 * ε := by linarith
   have hw0 : ∀ y, 0 < w y := fun y => by
     have h1 := mul_nonneg hp.le (hU y).1
@@ -221,13 +221,13 @@ theorem exists_pad_flower {C : Set T} {c : T → ℂ} {g : ℂ → T} (hC : IsCo
     have h2 := mul_le_mul_of_nonneg_left (hA y).2 hε0.le
     simp only [w, wf]
     linarith
-  have hlt : ∀ x y : Y', A x.1 < A y.1 → w x < w y := fun x y hxy => by
-    have h1 := mul_le_mul_of_nonneg_left (hO.mono x.1 x.2 y.1 y.2 hxy) hp.le
+  have hlt : ∀ x y : Y', A x.val < A y.val → w x < w y := fun x y hxy => by
+    have h1 := mul_le_mul_of_nonneg_left (hO.mono x.val x.property y.val y.property hxy) hp.le
     have h2 := mul_lt_mul_of_pos_left hxy hε0
     simp only [w, wf]
     linarith
-  have hAne : ∀ x y : Y', x ≠ y → A x.1 ≠ A y.1 := fun x y hne h => hne (Subtype.ext
-    (hO.inj x.2 y.2 h))
+  have hAne : ∀ x y : Y', x ≠ y → A x.val ≠ A y.val := fun x y hne h => hne (Subtype.ext
+    (hO.inj x.property y.property h))
   have hwi : Function.Injective w := fun x y he => by
     by_contra hne
     rcases lt_or_gt_of_ne (hAne x y hne) with h | h
@@ -245,29 +245,31 @@ theorem exists_pad_flower {C : Set T} {c : T → ℂ} {g : ℂ → T} (hC : IsCo
   refine ⟨ρ, hρc, hρ, u, fun y => ?_, hupk, hF', ?_⟩
   · have h1 : ‖(u y : ℂ) - ee (w y)‖ < s / 2 := (hud y).trans_le (min_le_right _ _)
     have h2 := (hev' y).1
-    have : (u y : ℂ) - ee (U y.1) = ((u y : ℂ) - ee (w y)) + ((ee (w y) : ℂ) - ee (U y.1)) := by
+    have : (u y : ℂ) - ee (U y.val) = ((u y : ℂ) - ee (w y)) + ((ee (w y) : ℂ) - ee (U y.val)) := by
       ring
     rw [this]
     refine (norm_add_le _ _).trans_lt ?_
-    have h2' : ‖(ee (w y) : ℂ) - ee (U y.1)‖ < s / 2 := h2
+    have h2' : ‖(ee (w y) : ℂ) - ee (U y.val)‖ < s / 2 := h2
     linarith
   obtain ⟨b, hbe, hb01, hbl⟩ := hnear' u fun y => (hud y).trans_le (min_le_left _ _)
   have hbi : Function.Injective b := fun x y he => hu (by rw [← hbe, ← hbe, he])
-  have hto : ∀ y : Y', ∃ t, q t = y.1 := fun y => hO.sub y.2
+  have hto : ∀ y : Y', ∃ t, q t = y.val := fun y => hO.sub y.property
   choose t ht using hto
   have hti : Function.Injective t := fun x y he => Subtype.ext (by rw [← ht, ← ht, he])
-  have hord : ∀ x y : Y', A x.1 < A y.1 ↔ b x < b y := fun x y => by
+  have hord : ∀ x y : Y', A x.val < A y.val ↔ b x < b y := fun x y => by
     refine ⟨fun h => hbl x y (hlt x y h), fun h => ?_⟩
     by_contra hn
     rcases (not_lt.mp hn).lt_or_eq with h' | h'
     · exact absurd h (hbl y x (hlt y x h')).not_gt
-    · have := Subtype.ext (hO.inj y.2 x.2 h')
+    · have := Subtype.ext (hO.inj y.property x.property h')
       rw [this] at h
       exact lt_irrefl _ h
   obtain ⟨τ, hτ, hτe⟩ := exists_circle_interp b hbi (fun x y => by linarith [(hb01 x).2,
     (hb01 y).1]) t hti (fun x y z hxy hyz hxz => by
-    have hc := hO.cyc (t x) (t y) (t z) (by rw [ht]; exact x.2) (by rw [ht]; exact y.2)
-      (by rw [ht]; exact z.2) (fun h => hxy (hti h)) (fun h => hyz (hti h)) (fun h => hxz (hti h))
+    have hc := hO.cyc (t x) (t y) (t z) (by rw [ht]; exact x.property)
+        (by rw [ht]; exact y.property)
+      (by rw [ht]; exact z.property) (fun h => hxy (hti h)) (fun h => hyz (hti h)) (fun h => hxz
+          (hti h))
     rw [hc, ht, ht, ht]
     exact cycOrder_congr (hord x y) (hord y z) (hord z x))
   refine ⟨τ, hτ, fun y => ?_⟩

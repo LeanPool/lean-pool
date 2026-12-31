@@ -69,20 +69,20 @@ theorem restrictScalarL2ToPart_boundedMeasurableToScalarL2
     (hU : IsOpenBoundedConvexDomain U) (hVU : V ⊆ U)
     {f : Vec d → ℝ} (hf : Measurable f) {D : ℝ} (hfD : ∀ x, |f x| ≤ D) :
     restrictScalarL2ToPart (V := V) hU.isOpen.measurableSet
-        (boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+        (boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
           (fun y => hfD y)) =
-      boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
         (fun y => hfD y) := by
   refine (Lp.ext_iff).2 ?_
   have hrestrict := restrictScalarL2ToPart_coeFn hV.isOpen.measurableSet
     hU.isOpen.measurableSet hVU
-    (boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    (boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y => hfD y))
   have hlarge := boundedMeasurableToScalarL2_coeFn hU
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   have hlargeV := ae_restrict_of_ae_restrict_of_subset hVU hlarge
   have hsmall := boundedMeasurableToScalarL2_coeFn hV
-    (hf.comp measurable_subtype_coe) (fun y => hfD y)
+    (hf.comp measurable_subtypeVal) (fun y => hfD y)
   filter_upwards [hrestrict, hlargeV, hsmall,
     self_mem_ae_restrict hV.isOpen.measurableSet] with x h1 h2 h3 hx
   rw [h1, h2, h3, domainExtension_of_mem (hVU hx), domainExtension_of_mem hx]
@@ -94,10 +94,10 @@ theorem ae_nonneg_boundedMeasurableToScalarL2 {U : Set (Vec d)}
     (hU : IsOpenBoundedConvexDomain U) {f : Vec d → ℝ} (hf : Measurable f)
     (hf0 : ∀ x, 0 ≤ f x) {D : ℝ} (hfD : ∀ x, |f x| ≤ D) :
     ∀ᵐ x ∂volumeMeasureOn U,
-      0 ≤ boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+      0 ≤ boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
         (fun y => hfD y) x := by
   filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-      (hf.comp measurable_subtype_coe) (fun y => hfD y),
+      (hf.comp measurable_subtypeVal) (fun y => hfD y),
     self_mem_ae_restrict hU.isOpen.measurableSet] with x hx hxU
   rw [hx, domainExtension_of_mem hxU]
   exact hf0 x
@@ -107,7 +107,7 @@ measurable observable. -/
 def partDatumL2 {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
     {f : Vec d → ℝ} (hf : Measurable f) {D : ℝ} (hfD : ∀ x, |f x| ≤ D) :
     ScalarL2 V :=
-  boundedMeasurableToScalarL2 hV (hf.comp measurable_subtype_coe)
+  boundedMeasurableToScalarL2 hV (hf.comp measurable_subtypeVal)
     (fun y => hfD y)
 
 /-- Every bounded set lies inside an exhaustion cube. -/
@@ -212,7 +212,7 @@ theorem partSolution_eq_of_cube (m : ℕ) (hVU : P.V ⊆ wholeSpaceCube d m) :
           (isOpenBoundedConvexDomain_wholeSpaceCube d m).isOpen.measurableSet
           (boundedMeasurableToScalarL2
             (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-            (P.hf.comp measurable_subtype_coe) (fun y => P.hfD y))) =
+            (P.hf.comp measurable_subtypeVal) (fun y => P.hfD y))) =
       P.partSolution := by
   rw [restrictScalarL2ToPart_boundedMeasurableToScalarL2 P.hV
     (isOpenBoundedConvexDomain_wholeSpaceCube d m) hVU P.hf P.hfD]

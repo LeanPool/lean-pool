@@ -266,7 +266,7 @@ lemma finite_kolmogorov_chentsov
     rw [Filter.eventually_all]; intro t
     apply hX.edist_eq_zero
     refine le_antisymm ?_ zero_le
-    exact le_trans (Metric.edist_le_ediam_of_mem (hT'U s.2) (hT'U t.2)) h_ae
+    exact le_trans (Metric.edist_le_ediam_of_mem (hT'U s.property) (hT'U t.property)) h_ae
   have h_diam_real : 0 < (Metric.ediam U).toReal :=
     ENNReal.toReal_pos_iff.mpr ⟨h_diam_zero, h_diam⟩
   apply le_trans

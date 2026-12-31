@@ -39,11 +39,11 @@ namespace AhlbergHoffman.Strict.Improvement
 `ω`.
 -/
 noncomputable def portionPrimitive (ω : Config) (p : ParametrizedWalk) : ℤ → ℝ :=
-  Roads.integerPrimitive (fun k => (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ))
+  Roads.integerPrimitive (fun k => (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ))
 
 theorem portionPrimitive_succ_sub (ω : Config) (p : ParametrizedWalk) (k : ℤ) :
     portionPrimitive ω p (k + 1) - portionPrimitive ω p k =
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) := by
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) := by
   unfold portionPrimitive
   rw [Roads.integerPrimitive_add_one]
   ring
@@ -72,7 +72,7 @@ edge weight.
 theorem fractionalOccurrenceCost_of_mem_Icc (ω : Config) (p : ParametrizedWalk) (k : ℤ) {u t : ℝ}
     (hu : u ∈ Icc (k : ℝ) ((k : ℝ) + 1)) (ht : t ∈ Icc (k : ℝ) ((k : ℝ) + 1)) (hut : u ≤ t) :
     fractionalOccurrenceCost ω p u t =
-      (t - u) * (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) := by
+      (t - u) * (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) := by
   rw [fractionalOccurrenceCost_eq_primitive ω p hut, Roads.interpolateSequence_on_interval _ k hu,
     Roads.interpolateSequence_on_interval _ k ht, ← portionPrimitive_succ_sub ω p k]
   ring
@@ -81,10 +81,11 @@ theorem fractionalOccurrenceCost_of_mem_Icc (ω : Config) (p : ParametrizedWalk)
 -/
 theorem walkPoint_of_mem_Icc (p : ParametrizedWalk) (k : ℤ) {u : ℝ}
     (hu : u ∈ Icc (k : ℝ) ((k : ℝ) + 1)) :
-    walkPoint p u = (1 - (u - (k : ℝ))) • toPlane (p.1.1 k) + (u - (k : ℝ)) • toPlane (p.1.1 (k +
+    walkPoint p u = (1 - (u - (k : ℝ))) • toPlane (p.val.1 k) +
+        (u - (k : ℝ)) • toPlane (p.val.1 (k +
       1)) := by
   by_cases he : u = (k : ℝ) + 1
-  · have h1 : walkPoint p u = toPlane (p.1.1 (k + 1)) := by
+  · have h1 : walkPoint p u = toPlane (p.val.1 (k + 1)) := by
       have h := Roads.walkPoint_int p (k + 1)
       push_cast at h
       rw [he]
@@ -100,7 +101,8 @@ theorem exists_edgeWalk (ω : Config) (p : ParametrizedWalk) (k : ℤ) {u t : �
     ∃ q : MetricGraphWalk (Roads.walkPointGraph p u) (Roads.walkPointGraph p t),
       (metricGraphWalkCost ω q : ℝ) = fractionalOccurrenceCost ω p u t := by
   let step : MetricGraphStep (Roads.walkPointGraph p u) (Roads.walkPointGraph p t) :=
-    ⟨p.1.1 k, p.1.1 (k + 1), p.2.1 k, ⟨u - (k : ℝ), by linarith [hu.1], by linarith [hu.2]⟩,
+    ⟨p.val.1 k, p.val.1 (k + 1), p.property.1 k, ⟨u - (k : ℝ), by linarith [hu.1],
+        by linarith [hu.2]⟩,
       ⟨t - (k : ℝ), by linarith [ht.1], by linarith [ht.2]⟩, walkPoint_of_mem_Icc p k hu,
       walkPoint_of_mem_Icc p k ht⟩
   refine ⟨.cons step (.nil _), ?_⟩
@@ -176,11 +178,11 @@ theorem tilt_le_one (n : ℕ+) : tilt n ≤ 1 := by
 
 /-- The tilted supporting form is dominated by the norm: `λ_n h ≤ μ`. -/
 theorem tilt_mul_le {μ : PlaneNorm} (f : FlatFace μ) (n : ℕ+) (z : Plane) :
-    tilt n * f.h z ≤ μ.1 z := by
+    tilt n * f.h z ≤ μ.val z := by
   have h0 := tilt_nonneg n
   have h1 := tilt_le_one n
   have hz := f.dominated z
-  have hμ : 0 ≤ μ.1 z := apply_nonneg μ.1 z
+  have hμ : 0 ≤ μ.val z := apply_nonneg μ.val z
   by_cases hh : 0 ≤ f.h z
   · nlinarith
   · push Not at hh
@@ -191,7 +193,7 @@ theorem tilt_mul_le {μ : PlaneNorm} (f : FlatFace μ) (n : ℕ+) (z : Plane) :
 theorem neg_forwardExcess_le {μ : PlaneNorm} (f : FlatFace μ) (n : ℕ+) (ω : Config)
     (p : ParametrizedWalk) {u u' : ℝ} (huu' : u ≤ u') :
     -forwardExcess f.h n ω p u u' ≤
-      μ.1 (walkPoint p u' - walkPoint p u) -
+      μ.val (walkPoint p u' - walkPoint p u) -
         (metricGraphPassageTime ω (Roads.walkPointGraph p u) (Roads.walkPointGraph p u') : ℝ) := by
   have h1 := passageTime_le_fractionalOccurrenceCost ω p huu'
   have h2 := tilt_mul_le f n (walkPoint p u' - walkPoint p u)

@@ -111,8 +111,8 @@ theorem parameterizedRadialCutoff_one_of_norm_le
     parameterizedRadialCutoff h y = 1 := by
   apply Real.smoothTransition.one_of_one_le
   unfold parameterizedRadialArgument
-  have hh : 0 < (h : ℝ) := h.2.1
-  have hr : 0 ≤ 1 - (h : ℝ) := by linarith [h.2.2]
+  have hh : 0 < (h : ℝ) := h.property.1
+  have hr : 0 ≤ 1 - (h : ℝ) := by linarith [h.property.2]
   apply (le_div_iff₀ (by positivity : 0 < 4 * (h : ℝ))).2
   have hsquare : ‖y‖ ^ 2 ≤ (1 - (h : ℝ)) ^ 2 :=
     (sq_le_sq₀ (norm_nonneg y) hr).2 hy
@@ -126,7 +126,7 @@ theorem parameterizedRadialCutoff_zero_of_radius_le_norm
     parameterizedRadialCutoff h y = 0 := by
   apply Real.smoothTransition.zero_of_nonpos
   unfold parameterizedRadialArgument
-  have hh : 0 < (h : ℝ) := h.2.1
+  have hh : 0 < (h : ℝ) := h.property.1
   apply div_nonpos_iff.mpr
   right
   constructor
@@ -273,8 +273,8 @@ theorem volume_ponomarenkoSmoothingClosedAnnulus
   rw [measure_sdiff]
   · rw [EuclideanSpace.volume_closedBall_fin_two,
       EuclideanSpace.volume_ball_fin_two]
-    have hh0 : 0 ≤ (h : ℝ) := h.2.1.le
-    have hinner : 0 ≤ 1 - (h : ℝ) := by linarith [h.2.2]
+    have hh0 : 0 ≤ (h : ℝ) := h.property.1.le
+    have hinner : 0 ≤ 1 - (h : ℝ) := by linarith [h.property.2]
     have houter : 0 ≤ 1 + (h : ℝ) := by linarith
     rw [← ENNReal.ofReal_pow houter, ← ENNReal.ofReal_pow hinner,
       ← ENNReal.ofReal_mul (sq_nonneg (1 + (h : ℝ))),
@@ -285,7 +285,7 @@ theorem volume_ponomarenkoSmoothingClosedAnnulus
     · positivity
   · intro y hy
     simp only [mem_ball, mem_closedBall, dist_zero_right] at hy ⊢
-    linarith [h.2.1]
+    linarith [h.property.1]
   · exact measurableSet_ball.nullMeasurableSet
   · rw [EuclideanSpace.volume_ball_fin_two]
     finiteness

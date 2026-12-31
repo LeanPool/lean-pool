@@ -203,7 +203,7 @@ private lemma interpolate :
     (s := fun c : r.b.C => P.map c) (hi.comp Subtype.val_injective)
     (fun c h => r.b.zero_notMem_C (by
       have hc : (c : R) = 0 := hi (h.trans (map_zero _).symm)
-      rw [← hc]; exact c.2))
+      rw [← hc]; exact c.property))
     (by simpa using r.b.card)
   obtain ⟨h, _, _, hc, hl⟩ := r.src_has V
   refine P.maskPrice_decode hp ht _ r.combined_neg _ _ _ _ h (fun _ => 1)
@@ -224,11 +224,11 @@ private lemma combined_read (i) :
   rcases i with ⟨k, i|i⟩
   · exact (h (k, i)).read
   · obtain ⟨_, hn, hp, _, hl⟩ := r.src_has V
-    refine i.2.2.read_catalyst (s := r.s) (h (k, i)) (fun l => (l.2 : R))
+    refine i.property.2.read_catalyst (s := r.s) (h (k, i)) (fun l => (l.2 : R))
       (z := fun l => (l.1 k).2) (hn.comp _) (hp.comp _) ?_
     intro x y h
     have hh := congrArg (fun a => ((a k : r.b.Z') : R)) (hl h)
-    simpa [originalSignal, i.2.1, lines, out, Box.line] using hh
+    simpa [originalSignal, i.property.1, lines, out, Box.line] using hh
 
 private lemma full_le :
     r.fullPrice P t V ≤ r.rawPrice P t (r.src V) :=

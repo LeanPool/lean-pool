@@ -1,0 +1,107 @@
+version: v0.4
+project:
+  name: A quotient product for the six-state Hamiltonian-cycle join
+  description: >-
+    Equation (13) in the journal version of Włodarczyk's Clifford Algebras Meet Tree
+    Decompositions combines integer tables by signed union. The raw operation
+    preserves legal support on every pair of input tables exactly when the bag
+    is empty. We give a corrected product by folding each local label 110 into
+    010. On legal tables it is exactly the product obtained by applying the
+    published block transform, multiplying with the crossing sign and inverting.
+    The block transform is invertible over the integers in both directions.
+    Filtering after inversion by the total first-set cardinality recovers the
+    disjoint legal join. We formalize the coefficient identities, including the
+    empty bag. The obstruction concerns the closure proof in Appendix C. No
+    counterexample to the counting bound is claimed.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex (GPT-6), with native subagents conducting mathematical exploration,
+      independent derivations, adversarial checks, literature searches, Lean proof development
+      and submission drafting.
+  notes: Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native research
+    agents produced the mathematical derivations, Lean implementation, exposition, literature search
+    and automated reviews. No human mathematical verification or human peer review is claimed.
+    This port uses Lean 4.36.0. Both original comparison targets are retained.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6), with independent native research agents
+  notes: >-
+    Separate agents checked the source coordinates, signs, support conditions,
+    inverse formulas and both comparison statements of the source project. No human mathematical verification or peer review is claimed.
+sources:
+- title: Clifford Algebras Meet Tree Decompositions
+  type: paper
+  authors:
+  - Michał Włodarczyk
+  relationship: adapts
+  note: >-
+    Algorithmica 81 (2019), 497–518. We use the six labels of Lemma 5 and
+    finite blocks of Appendix C. At (13) the legal words 100 and 010 have
+    forbidden product 110. We replace raw union by a pushforward, keep the
+    block transform (14) with the full reverse lookup and crossing sign,
+    and prove corrected versions of the algebra identities in Lemma 9 and
+    Corollary 2. We recover the disjoint coefficients of (12) after inversion.
+    Neither the entire counting algorithm nor its complexity in Theorem 10
+    is a comparison target. https://doi.org/10.1007/s00453-018-0489-3
+- title: Clifford Algebras Meet Tree Decompositions (IPEC 2016)
+  type: paper
+  authors:
+  - Michał Włodarczyk
+  relationship: background
+  note: >-
+    Earlier conference presentation of the framework. The equation numbers
+    above refer to the journal paper. https://doi.org/10.4230/LIPIcs.IPEC.2016.29
+- title: Solving weighted and counting variants of connectivity problems parameterized by treewidth deterministically in single exponential time
+  type: paper
+  authors:
+  - Hans L. Bodlaender
+  - Marek Cygan
+  - Stefan Kratsch
+  - Jesper Nederlof
+  relationship: background
+  note: >-
+    The determinant recurrence and deleted-row convention in Theorem 4.3
+    motivate the auxiliary child tables in the original source. https://arxiv.org/pdf/1211.1505#page=24
+related_formalizations:
+- name: Original six-state join project
+  id: https://github.com/Ranbaixin/signed-join-repair/tree/d8462c1f6baccafcad6edc975c730dae4d623938
+  relationship: adapts
+scope:
+  compared_claims:
+  - ClosureOriginal.exact_repair
+  - ClosureBlockProof.block_transform_spec
+  definitions: >-
+    Each of n ordered positions carries three bits for the first set and the two
+    row sets. A legal index has no local 001 or 110. Support is tested on the net
+    coefficients. The two row sets are combined by disjoint union, with a sign
+    for each inversion between the ordered factors in each row family. The first
+    sets are combined by union and the fold erases the first bit at 110. The
+    desired disjoint join tests all three disjointness conditions and legality
+    before any fold.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- The two comparison statements certify integer coefficient identities, not a running time or an implementation of fast convolution.
+- The separate child-table applications and minimum sizes in the original project are outside these targets and omitted here.
+- We claim neither priority nor an official correction to the cited publication.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: ClosureOriginal.exact_repair
+  - declaration: ClosureBlockProof.block_transform_spec

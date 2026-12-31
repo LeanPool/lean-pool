@@ -750,19 +750,16 @@ The reversed lattice fields converge jointly in law to this family, whose finite
 agree with those of any critical KPZ solution at reversed times. -/
 theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (Z : ℝ → ℝ → Ω → Measure (Plane × Plane)) (hZ : IsCriticalSHF ϑ P Z)
-    (T : ℝ) (hT : 0 < T)
-    (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ → ∀ (x : Plane) (g : Plane →ᵇ ℝ),
-      (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane => heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
-      Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
-      (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧
-      TendstoInDistribution
-        (fun (N : ℕ) (ω : Disorder) => ∫ p, heatKernel δ (p.1 - x) * g p.2 ∂(polymerMeasure ϑ N s t
-          ω))
-        atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) (fun _ => disorderLaw) P)
-    (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane) (g : Fin k → (Plane →ᵇ ℝ)),
-      (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) →
-      TendstoInDistribution
-        (fun (N : ℕ) (ω : Disorder) (i : Fin k) =>
+    (T : ℝ) (hT : 0 < T) (hpair : ∀ {s t δ : ℝ}, 0 ≤ s → s < t → 0 < δ → ∀ (x : Plane)
+    (g : Plane →ᵇ ℝ),
+    (∀ᵐ ω ∂P, Integrable (fun p : Plane × Plane => heatKernel δ (p.1 - x) * g p.2) (Z s t ω)) ∧
+    Integrable (shfPairing Z s t (fun y => heatKernel δ (y - x)) g) P ∧
+    (∫ ω, |shfPairing Z s t (fun y => heatKernel δ (y - x)) g ω| ∂P ≤ ‖g‖) ∧ TendstoInDistribution
+    (fun (N : ℕ) (ω : Disorder) => ∫ p, heatKernel δ (p.1 - x) * g p.2
+    ∂(polymerMeasure ϑ N s t ω)) atTop (shfPairing Z s t (fun y => heatKernel δ (y - x)) g)
+    (fun _ => disorderLaw) P) (hjoint : ∀ (k : ℕ) (s t δ : Fin k → ℝ) (x : Fin k → Plane)
+    (g : Fin k → (Plane →ᵇ ℝ)), (∀ i, 0 ≤ s i ∧ s i < t i ∧ 0 < δ i) → TendstoInDistribution
+    (fun (N : ℕ) (ω : Disorder) (i : Fin k) =>
           ∫ p, heatKernel (δ i) (p.1 - x i) * g i p.2 ∂(polymerMeasure ϑ N (s i) (t i) ω))
         atTop (fun ω i => shfPairing Z (s i) (t i) (fun y => heatKernel (δ i) (y - x i)) (g i) ω)
         (fun _ => disorderLaw) P)
@@ -774,21 +771,18 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
       P.map (fun ω i => (Z (T - t i) (T - s i) ω).map Prod.swap) = P.map (fun ω i =>
         Z (s i) (t i) ω))
     (hC11 : ExtensionApproxBound) :
-    ∃ X : ℝ → (Plane →ᵇ ℝ) → TestFn → Ω → ℝ,
-      (∀ (t : ℝ) (h₀ : Plane →ᵇ ℝ) (φ : TestFn), 0 ≤ t → t < T → Measurable[shfSigma Z] (X t h₀ φ))
-        ∧
-      (∀ (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (a : ℝ), 0 < a → a ≤ T → ∃ C δ₁ : ℝ, 0 < δ₁ ∧
-        ∀ δ : ℝ, 0 < δ → δ < δ₁ → ∀ t : ℝ, 0 ≤ t → t ≤ T - a →
-          eLpNorm (fun ω => (∫ x, φ x * kpzRegularizedReversed P Z t T δ h₀ x ω) - X t h₀ φ ω) 2 P ≤
-            ENNReal.ofReal (C * |Real.log (δ / (T - t))| ^ (-(1 : ℝ) / 40))) ∧
-      (∀ (t : ℝ) (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (p : ℝ≥0∞), 0 ≤ t → t < T → 1 ≤ p → p ≠ ⊤ →
-        Tendsto (fun δ => eLpNorm (fun ω =>
+    ∃ X : ℝ → (Plane →ᵇ ℝ) → TestFn → Ω → ℝ, (∀ (t : ℝ) (h₀ : Plane →ᵇ ℝ) (φ : TestFn), 0 ≤ t → t
+      < T → Measurable[shfSigma Z] (X t h₀ φ)) ∧ (∀ (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (a : ℝ), 0 < a
+      → a ≤ T → ∃ C δ₁ : ℝ, 0 < δ₁ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₁ → ∀ t : ℝ, 0 ≤ t → t ≤ T - a →
+      eLpNorm (fun ω => (∫ x, φ x * kpzRegularizedReversed P Z t T δ h₀ x ω) - X t h₀ φ ω) 2 P ≤
+      ENNReal.ofReal (C * |Real.log (δ / (T - t))| ^ (-(1 : ℝ) / 40))) ∧ (∀ (t : ℝ)
+      (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (p : ℝ≥0∞), 0 ≤ t → t < T → 1 ≤ p → p ≠ ⊤ → Tendsto
+      (fun δ => eLpNorm (fun ω =>
             (∫ x, φ x * kpzRegularizedReversed P Z t T δ h₀ x ω) - X t h₀ φ ω) p P)
           (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) ∧
       (∀ (k : ℕ) (t : Fin k → ℝ) (h₀ : Fin k → (Plane →ᵇ ℝ)) (φ : Fin k → TestFn),
         (∀ i, 0 ≤ t i ∧ t i < T) →
-        TendstoInDistribution
-          (fun (N : ℕ) (ω : Disorder) (i : Fin k) =>
+        TendstoInDistribution (fun (N : ℕ) (ω : Disorder) (i : Fin k) =>
             ∫ x, φ i x * kpzLatticeReversed ϑ N (t i) T (h₀ i) x ω)
           atTop (fun ω i => X (t i) (h₀ i) (φ i) ω) (fun _ => disorderLaw) P) ∧
       (∀ H : ℝ → (Plane →ᵇ ℝ) → Ω → Distr, IsCriticalKPZ P Z H →
@@ -797,8 +791,7 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
           P.map (fun ω i => X (t i) (h₀ i) (φ i) ω) = P.map (fun ω i => H (T - t i) (h₀ i) ω (φ i)))
             := by
   classical
-  obtain ⟨X, hXm, hRate⟩ := exists_thm_toy_joint_l2_family
-    ϑ P Z hZ hpair hjoint hpos hC11 T hT
+  obtain ⟨X, hXm, hRate⟩ := exists_thm_toy_joint_l2_family ϑ P Z hZ hpair hjoint hpos hC11 T hT
   refine ⟨X, hXm, hRate, ?_, ?_, ?_⟩
   · exact tendsto_kpzRegularizedReversed_finite_Lp ϑ P Z hZ T hjoint hpos X hRate
   · intro k t h₀ φ ht
@@ -812,13 +805,10 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
     have hu_le (i : Fin k) : u i ≤ T := by
       dsimp [u]
       linarith [(ht i).1]
-    have hsmall : Tendsto (fun n : ℕ => Real.exp (-Real.exp (n : ℝ)))
-        atTop (𝓝 0) := by
+    have hsmall : Tendsto (fun n : ℕ => Real.exp (-Real.exp (n : ℝ))) atTop (𝓝 0) := by
       have hn : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
       exact Real.tendsto_exp_neg_atTop_nhds_zero.comp (Real.tendsto_exp_atTop.comp hn)
-    have hratePack (i : Fin k) :
-        ∃ C d : ℝ, 0 < d ∧ ∀ δ ∈ Set.Ioo 0 d,
-          eLpNorm (fun ω =>
+    have hratePack (i : Fin k) : ∃ C d : ℝ, 0 < d ∧ ∀ δ ∈ Set.Ioo 0 d, eLpNorm (fun ω =>
             (∫ x, φ i x * kpzRegularizedReversed P Z (t i) T δ (h₀ i) x ω) -
               X (t i) (h₀ i) (φ i) ω) 2 P ≤
             ENNReal.ofReal (C * |Real.log (δ / u i)| ^ (-(1 : ℝ) / 40)) := by
@@ -862,16 +852,14 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
         Real.exp_lt_one_iff.mpr (neg_neg_of_pos (Real.exp_pos _))
       dsimp [δseq]
       simpa only [mul_one] using mul_lt_mul_of_pos_left he (hc i)
-    have hδlt (n : ℕ) (i : Fin k) : δseq n i < u i :=
-      lt_of_lt_of_le (hδltc n i) (hcu i)
+    have hδlt (n : ℕ) (i : Fin k) : δseq n i < u i := lt_of_lt_of_le (hδltc n i) (hcu i)
     have hδtendsto (i : Fin k) :
         Tendsto (fun n : ℕ => δseq n i) atTop (nhdsWithin 0 (Set.Ioi 0)) := by
       have hzero : Tendsto (fun n : ℕ => δseq n i) atTop (𝓝 0) := by
         simpa [δseq] using hsmall.const_mul (c i)
       apply tendsto_nhdsWithin_iff.mpr
       exact ⟨hzero, Filter.Eventually.of_forall fun n => hδpos n i⟩
-    have hrate (i : Fin k) (δ : ℝ) (hδ : δ ∈ Set.Ioo 0 (c i)) :
-        eLpNorm (fun ω =>
+    have hrate (i : Fin k) (δ : ℝ) (hδ : δ ∈ Set.Ioo 0 (c i)) : eLpNorm (fun ω =>
           (∫ x, φ i x * kpzRegularizedReversed P Z (t i) T δ (h₀ i) x ω) -
             X (t i) (h₀ i) (φ i) ω) 2 P ≤
           ENNReal.ofReal (max (C i) 0 *
@@ -883,13 +871,11 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
       have hr₂one : δ / c i < 1 := (div_lt_one (hc i)).2 hδ.2
       have hlog₁ : Real.log (δ / u i) < 0 := Real.log_neg hr₁ hr₁one
       have hlog₂ : Real.log (δ / c i) < 0 := Real.log_neg hr₂ hr₂one
-      have hratio : δ / u i ≤ δ / c i :=
-        div_le_div_of_nonneg_left hδ.1.le (hc i) (hcu i)
+      have hratio : δ / u i ≤ δ / c i := div_le_div_of_nonneg_left hδ.1.le (hc i) (hcu i)
       have hlogabs : |Real.log (δ / c i)| ≤ |Real.log (δ / u i)| := by
         rw [abs_of_neg hlog₂, abs_of_neg hlog₁]
         exact neg_le_neg (Real.log_le_log hr₁ hratio)
-      have hpow := Real.rpow_le_rpow_of_nonpos
-        (abs_pos.mpr (ne_of_lt hlog₂)) hlogabs
+      have hpow := Real.rpow_le_rpow_of_nonpos (abs_pos.mpr (ne_of_lt hlog₂)) hlogabs
         (by norm_num : (-(1 : ℝ) / 40) ≤ 0)
       have hCC₀ : C i ≤ max (C i) 0 := le_max_left _ _
       have hcoeff : C i * |Real.log (δ / u i)| ^ (-(1 : ℝ) / 40) ≤
@@ -899,18 +885,15 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
             mul_le_mul_of_nonneg_right hCC₀ (Real.rpow_nonneg (abs_nonneg _) _)
           _ ≤ _ := mul_le_mul_of_nonneg_left hpow (le_max_right _ _)
       exact hsrc.trans (ENNReal.ofReal_le_ofReal hcoeff)
-    have hFcoordMeas (n : ℕ) (i : Fin k) :
-        AEMeasurable (fun ω => F n ω i) P := by
+    have hFcoordMeas (n : ℕ) (i : Fin k) : AEMeasurable (fun ω => F n ω i) P := by
       apply aemeasurable_integral_kpzRegularized ϑ P Z hZ (u i) (δseq n i)
       · exact hδlt n i
       · exact hδpos n i
-    have hGcoordMeas (n : ℕ) (i : Fin k) :
-        AEStronglyMeasurable (fun ω => G n ω i) P := by
+    have hGcoordMeas (n : ℕ) (i : Fin k) : AEStronglyMeasurable (fun ω => G n ω i) P := by
       obtain ⟨M, hM, hmoment⟩ := kpzRegularizedReversed_test_rpow_log_width_bound
         ϑ P Z hZ hjoint hpos (t i) T (c i) (ht i).1 (ht i).2 (hc i)
         (by simpa [u] using hcu i) (h₀ i) (φ i) (q := 2) (by norm_num)
-      have hδmem : δseq n i ∈ Set.Ioo 0 (c i) := by
-        exact ⟨hδpos n i, hδltc n i⟩
+      have hδmem : δseq n i ∈ Set.Ioo 0 (c i) := by exact ⟨hδpos n i, hδltc n i⟩
       simpa [G] using (hmoment (δseq n i) hδmem).1
     have hFm : ∀ n, AEMeasurable (F n) P := by
       intro n
@@ -928,8 +911,7 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
       let Y : ℝ → Ω → ℝ := fun δ ω =>
         ∫ x, φ i x * kpzRegularizedReversed P Z (t i) T δ (h₀ i) x ω
       have hδconv := tendstoInMeasure_of_logarithmic_L2_rate P Y
-        (X (t i) (h₀ i) (φ i)) (c := c i) (C := max (C i) 0) (δ₁ := c i)
-        (hc i) (hc i)
+        (X (t i) (h₀ i) (φ i)) (c := c i) (C := max (C i) 0) (δ₁ := c i) (hc i) (hc i)
         (fun δ hδ hδc => hrate i δ ⟨hδ, hδc⟩)
       have hs := hδconv.comp (hδtendsto i)
       simpa [G, LG, Y, Function.comp_def] using hs
@@ -955,13 +937,11 @@ theorem thm_toy_joint_of (ϑ : ℝ) {Ω : Type*} [MeasurableSpace Ω] (P : Measu
       intro i
       exact ((hXm (t i) (h₀ i) (φ i) (ht i).1 (ht i).2).mono hSigmaLe le_rfl).aemeasurable
     have hlaw (n : ℕ) : P.map (F n) = P.map (G n) := by
-      have hδvalid (i : Fin k) :
-          0 < δseq n i ∧ δseq n i < u i ∧ u i ≤ T :=
+      have hδvalid (i : Fin k) : 0 < δseq n i ∧ δseq n i < u i ∧ u i ≤ T :=
         ⟨hδpos n i, hδlt n i, hu_le i⟩
       simpa [F, G, u] using
         kpzRegularized_reverse_law_of ϑ P Z hZ T hrev k u (δseq n) h₀ φ hδvalid
-    have hmap := map_eq_of_tendstoInMeasure P F G LF LG
-      hFconv hGconv hFm hGm hlaw hLFmeas hLGmeas
+    have hmap := map_eq_of_tendstoInMeasure P F G LF LG hFconv hGconv hFm hGm hlaw hLFmeas hLGmeas
     exact hmap.symm
 
 end Critical2DKPZ.JointConvergence

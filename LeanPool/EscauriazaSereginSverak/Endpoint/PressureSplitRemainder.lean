@@ -243,37 +243,28 @@ theorem pressureSplit_remainder_pairing_zero
     (hpmeas : AEStronglyMeasurable p (volume.restrict pressureSplitDomain))
     (hL2 : essSup (fun t : ℝ => ∫⁻ x in pressureSplitBall,
       ‖u (x, t)‖ₑ ^ (2 : ℝ)) (volume.restrict pressureSplitTime) < ⊤)
-    (henergy : (∫⁻ z in pressureSplitDomain,
-      ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ))
-      (volume.restrict pressureSplitDomain))
+    (henergy : (∫⁻ z in pressureSplitDomain, ‖u z‖ₑ ^ (2 : ℝ) + ‖Du z‖ₑ ^ (2 : ℝ)) < ⊤)
+    (hp : MemLp p (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict pressureSplitDomain))
     (hL3 : essSup (fun t : ℝ => ∫⁻ x in pressureSplitBall,
       ENNReal.ofReal (vec3EuclideanNorm (u (x, t))) ^ (3 : ℝ))
       (volume.restrict pressureSplitTime) < ⊤)
     (hgrad : ∀ᵐ t ∂(volume.restrict pressureSplitTime), ∀ i : Fin 3,
-      HasWeakGradientOn pressureSplitBall (fun x => u (x, t) i)
-        (fun x => Du (x, t) i))
+      HasWeakGradientOn pressureSplitBall (fun x => u (x, t) i) (fun x => Du (x, t) i))
     (hdiv : ∀ χ : Vec3 × ℝ → ℝ,
       χ ∈ spaceTimeTestFunction (V := ℝ) pressureSplitBall pressureSplitTime →
-      ∫ z in pressureSplitDomain,
-        ∑ i : Fin 3, u z i * spatialPartial χ i z = 0)
+      ∫ z in pressureSplitDomain, ∑ i : Fin 3, u z i * spatialPartial χ i z = 0)
     (hMomentum : ∀ φ : ParabolicPoint → Vec3,
       φ ∈ spaceTimeTestFunction (V := Vec3) pressureSplitBall pressureSplitTime →
-      ∫ z in pressureSplitDomain,
-        (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
-          - ∑ i : Fin 3, ∑ j : Fin 3,
-              u z i * u z j * spatialPartial (fun y => φ y i) j z
-          + ∑ i : Fin 3, ∑ j : Fin 3,
-              Du z i j * spatialPartial (fun y => φ y i) j z
+      ∫ z in pressureSplitDomain, (-(∑ i : Fin 3, u z i * timePartial (fun y => φ y i) z)
+          - ∑ i : Fin 3, ∑ j : Fin 3, u z i * u z j * spatialPartial (fun y => φ y i) j z
+          + ∑ i : Fin 3, ∑ j : Fin 3, Du z i j * spatialPartial (fun y => φ y i) j z
           - p z * ∑ i : Fin 3, spatialPartial (fun y => φ y i) i z
           - ∑ i : Fin 3, ((0 : ParabolicPoint → Vec3) z i) * φ z i) = 0)
     {ψ : Vec3 → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (hψB : tsupport ψ ⊆ pressureSplitBall)
     {θ : ℝ → ℝ} (hθ : ContDiff ℝ (⊤ : ℕ∞) θ)
     (hθc : HasCompactSupport θ) (hθI : tsupport θ ⊆ pressureSplitTime) :
-    ∫ z : Vec3 × ℝ,
-      pressureSplitRemainder p
-        (pressureSplitRieszPressure (pressureSplitTensor u)
+    ∫ z : Vec3 × ℝ, pressureSplitRemainder p (pressureSplitRieszPressure (pressureSplitTensor u)
           (pressureSplitTensor_memLp hu hDu henergy hL3 hgrad))
         (parabolicHomeomorph.symm z) *
         (θ z.2 * CKN.spatialLaplacian ψ z.1) = 0 := by
@@ -349,9 +340,7 @@ theorem pressureSplit_remainder_pairing_zero
     exact mul_eq_zero_of_right _
       (image_eq_zero_of_notMem_tsupport
         (f := fun w : Vec3 × ℝ => θ w.2 * CKN.mixedSecond ψ j i w.1) hnot)
-  have hsumOrient :
-      (∑ i : Fin 3, ∑ j : Fin 3,
-        ∫ z, pressureSplitTensor u i j z *
+  have hsumOrient : (∑ i : Fin 3, ∑ j : Fin 3, ∫ z, pressureSplitTensor u i j z *
           (θ z.2 * CKN.mixedSecond ψ j i z.1)) =
       (∑ i : Fin 3, ∑ j : Fin 3,
         ∫ z, pressureSplitTensor u i j z *
@@ -371,9 +360,7 @@ theorem pressureSplit_remainder_pairing_zero
           filter_upwards [] with z
           rw [CKN.mixedSecond_swap hψ j i z.1]
       _ = _ := by rw [Finset.sum_comm]
-  have hpoissonFull : ∫ z in D,
-      p (parabolicHomeomorph.symm z) * W z =
-      -∑ i : Fin 3, ∑ j : Fin 3,
+  have hpoissonFull : ∫ z in D, p (parabolicHomeomorph.symm z) * W z = -∑ i : Fin 3, ∑ j : Fin 3,
         ∫ z, pressureSplitTensor u i j z *
           (θ z.2 * CKN.mixedSecond ψ j i z.1) := by
     calc

@@ -52,7 +52,7 @@ private theorem isPathConnected_line_diff {L : Set S'} {u v : S'}
       rw [Set.projIcc_of_mem zero_le_one ⟨hr.1.le, hr.2⟩] at this
       exact hr.1.ne' this
     · rintro ⟨⟨r, rfl⟩, hr⟩
-      refine ⟨r.1, ⟨lt_of_le_of_ne r.2.1 fun h => hr ?_, r.2.2⟩, ?_⟩
+      refine ⟨r.val, ⟨lt_of_le_of_ne r.property.1 fun h => hr ?_, r.property.2⟩, ?_⟩
       · exact congrArg a (Subtype.ext h.symm)
       · simp
   rw [← heq]
@@ -247,8 +247,10 @@ theorem exists_pullback_graph {J G : Drawing S} {φ : S' → S} (hS : IsSurface 
     · exact hN ⟨h, hz⟩
   have hVf : (φ ⁻¹' G.V).Finite := Set.Finite.preimage' G.finite_V fun x _ => hcut.finite_fiber x
   have hedge : ∀ e : G.E, ∃ Le : Set S', (∃ D : Drawing S', D.U = Le ∧ D.V = Le ∩ φ ⁻¹' G.V) ∧
-      Le ⊆ φ ⁻¹' closure e.1 ∧ (∀ z, φ z ∈ e.1 → z ∈ Le) ∧ IsPathConnected (φ ⁻¹' e.1) := fun e =>
-    exists_lift_edge hφ hB e.2 (fun z hz => hUB z (G.closure_subset_U e.2 hz.1) hz.2) hVf
+      Le ⊆ φ ⁻¹' closure e.val ∧ (∀ z, φ z ∈ e.val → z ∈ Le) ∧ IsPathConnected (φ ⁻¹' e.val) :=
+          fun e =>
+    exists_lift_edge hφ hB e.property (fun z hz => hUB z (G.closure_subset_U e.property hz.1) hz.2)
+        hVf
   choose Le hdraw hsub hcov hconn using hedge
   have key : ∀ T : Finset (Set S), (∀ e ∈ T, e ∈ G.E) →
       ∃ C : Drawing S', C.U = φ ⁻¹' G.V ∪ ⋃ e ∈ T, ⋃ he : e ∈ G.E, Le ⟨e, he⟩ ∧ C.V = φ ⁻¹' G.V

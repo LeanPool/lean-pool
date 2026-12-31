@@ -75,7 +75,7 @@ theorem la_lin {μ : Measure (Fin m × ℝ)} {L : Fin m × ℝ → ℝ≥0∞} (
             calc
               1 + 2 * θ ≤ (1 + θ) ^ 2 := by
                 rw [show (1 + θ) ^ 2 = 1 + 2 * θ + θ ^ 2 by ring]; exact le_self_add
-              _ ≤ _ := pow_le_pow_left' h2 2
+              _ ≤ _ := pow_le_pow_left h2 2
           · simp only [indicator_of_mem (show ℓ ∈ {ℓ | 1 ≤ L ℓ} from h1),
               indicator_of_notMem (show ℓ ∉ {ℓ | 1 + θ ≤ L ℓ} from h2), Pi.one_apply,
               add_zero]

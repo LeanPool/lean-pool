@@ -10,6 +10,7 @@ module
 
 public import LeanPool.NonpluripolarProducts.Foundations.Analysis.FirstPass.MongeAmpere
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # A regularized maximum preserving smooth plurisubharmonicity

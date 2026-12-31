@@ -106,7 +106,7 @@ domain. -/
 theorem sum_stdSimplexAggregateFiberCard {κ : Type*} [Fintype κ] (f : ι → κ) :
     ∑ k, stdSimplexAggregateFiberCard f k = Fintype.card ι := by
   let e : (Σ k, {i : ι // f i = k}) ≃ ι :=
-    { toFun := fun x => x.2.1
+    { toFun := fun x => x.2.val
       invFun := fun i => ⟨f i, i, rfl⟩
       left_inv := by rintro ⟨k, i, hi⟩; subst k; rfl
       right_inv := fun _ => rfl }

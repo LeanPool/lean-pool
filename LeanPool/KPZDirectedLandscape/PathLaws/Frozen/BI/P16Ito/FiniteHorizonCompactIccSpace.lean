@@ -25,7 +25,7 @@ instance finiteHorizonCompactIccSpace (T : ℝ≥0) : CompactIccSpace (Set.Iic T
   isCompact_Icc := by
     intro s t
     exact isClosed_Iic.isClosedEmbedding_subtypeVal.isProperMap.isCompact_preimage
-      (isCompact_Icc (a := s.1) (b := t.1))
+      (isCompact_Icc (a := s.val) (b := t.val))
 
 end PathLaws
 

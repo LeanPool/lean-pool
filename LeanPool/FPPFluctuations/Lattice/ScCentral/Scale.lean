@@ -76,10 +76,10 @@ theorem sc_central_exists_long_chord {ρ h C η : ℝ} (hρ : 0 < ρ) (hh : 0 < 
 theorem sc_central_walk_cost_le_linear (b : ScStripFrame) (μ : PtNorm 1)
     (s : ℕ) {cost H R : ℝ} (ht : |b.t| ≤ 2) (hR : 0 ≤ R)
     (hs : (s : ℝ) ≤ H * b.n) (hQ : b.Q ≤ b.n)
-    (hp : |b.secant μ| ≤ μ.1 (pt2 0 1))
+    (hp : |b.secant μ| ≤ μ.val (pt2 0 1))
     (hcost : b.reduced μ 0 (vtx s ⌊b.t * s⌋) cost ≤ R) :
-    cost ≤ (H * (slopeCost μ 0 + 2 * μ.1 (pt2 0 1)) + μ.1 (pt2 0 1) + R) * b.n := by
-  let V := μ.1 (pt2 0 1)
+    cost ≤ (H * (slopeCost μ 0 + 2 * μ.val (pt2 0 1)) + μ.val (pt2 0 1) + R) * b.n := by
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   have hn : (1 : ℝ) ≤ b.n := by exact_mod_cast b.hn
   have hbase : slopeCost μ b.t ≤ slopeCost μ 0 + 2 * V := by

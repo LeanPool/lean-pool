@@ -127,7 +127,7 @@ private theorem lift_raw (K : Set (s.parameters × l.Configuration)) (hK : IsCom
   have := isCompact_iff_compactSpace.mp hK
   let e : C(K, s.parameters × l.a.OrbitSpace) :=
     ⟨fun k => (k.val.1, k.val.2.val),
-     continuous_subtype_val.fst.prodMk (continuous_subtype_val.comp continuous_subtype_val.snd)⟩
+     continuous_subtypeVal.fst.prodMk (continuous_subtypeVal.comp continuous_subtypeVal.snd)⟩
   have he (k : K) : e k ∈ P.proj '' P.U := by
     obtain ⟨x, hx, hxk⟩ := k.val.2.property
     exact ⟨(k.val.1, x), hx, Prod.ext rfl hxk⟩

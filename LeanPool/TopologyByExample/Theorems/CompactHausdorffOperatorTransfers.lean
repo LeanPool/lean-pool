@@ -952,7 +952,7 @@ private theorem sequentialSpace_prod_coneHeight [SequentialSpace X] :
   let V : ℕ → Set ConeHeight := fun n ↦ {t | |t.val - t₀.val| < r n}
   let K : ℕ → Set ConeHeight := fun n ↦ {t | |t.val - t₀.val| ≤ r n}
   have hVo : ∀ n, IsOpen (V n) := fun n ↦
-    (isOpen_lt (continuous_abs.comp (continuous_subtype_val.sub continuous_const)) continuous_const)
+    (isOpen_lt (continuous_abs.comp (continuous_subtypeVal.sub continuous_const)) continuous_const)
   have ht₀V : ∀ n, t₀ ∈ V n := fun n ↦ by
     change |t₀.val - t₀.val| < r n
     simpa only [sub_self, abs_zero] using hrpos n
@@ -1294,7 +1294,7 @@ private theorem isEmbedding_coneEmbed [CompactSpace X] {Γ : Type u}
       | some p =>
         change ContinuousAt (fun w : UniformCone X ↦ coneEmbed e w (some γ)) (UniformCone.of p)
         have hpos : Continuous (fun q : X × ConeHeight ↦ q.2.val * squashReal (e q.1 γ)) :=
-          (continuous_subtype_val.comp continuous_snd).mul
+          (continuous_subtypeVal.comp continuous_snd).mul
             (continuous_squashReal.comp ((continuous_apply γ).comp
               (he.continuous.comp continuous_fst)))
         exact (UniformCone.isOpenEmbedding_of.continuousAt_iff (x := p)).1 hpos.continuousAt
@@ -1779,14 +1779,14 @@ private def wedgeAtSubtypeMemGlueHomeomorph (S : Set (WedgeAt X Y x₀ y₀))
   continuous_invFun := by
     rw [WedgeAt.continuous_iff]
     refine ⟨Continuous.subtype_mk ?_ _, Continuous.subtype_mk ?_ _⟩
-    · convert WedgeAt.continuous_inl.comp continuous_subtype_val using 1
+    · convert WedgeAt.continuous_inl.comp continuous_subtypeVal using 1
       ext ⟨x, hx⟩
       by_cases hx0 : x = x₀
       · subst hx0; simp [WedgeAt.inl]
       · have hne : (⟨x, hx⟩ : WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' S) ≠
             ⟨x₀, by simpa using hglue⟩ := fun h ↦ hx0 (congrArg Subtype.val h)
         simp [WedgeAt.inl_of_ne hne, WedgeAt.inl_of_ne hx0]
-    · convert WedgeAt.continuous_inr.comp continuous_subtype_val using 1
+    · convert WedgeAt.continuous_inr.comp continuous_subtypeVal using 1
       ext ⟨y, hy⟩
       by_cases hy0 : y = y₀
       · subst hy0; simp [WedgeAt.inr]
@@ -1896,8 +1896,8 @@ private def wedgeAtSubtypeNotMemGlueHomeomorph (hx₀ : IsClosed ({x₀} : Set X
         rwa [WedgeAt.inr_of_ne y.property]
       exact Set.ext_iff.1 hUYeq ⟨y.val, hyS⟩
   continuous_invFun := continuous_sum_dom.2
-    ⟨Continuous.subtype_mk (WedgeAt.continuous_inl.comp continuous_subtype_val) _,
-      Continuous.subtype_mk (WedgeAt.continuous_inr.comp continuous_subtype_val) _⟩
+    ⟨Continuous.subtype_mk (WedgeAt.continuous_inl.comp continuous_subtypeVal) _,
+      Continuous.subtype_mk (WedgeAt.continuous_inr.comp continuous_subtypeVal) _⟩
 
 /-- Closure in `WedgeAt X Y x₀ y₀` splits as the union of closures inside the two closed
 summands. -/
@@ -2427,14 +2427,14 @@ theorem wedge_hereditarilyParacompact_iff :
             Set (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) = Subtype.val ⁻¹' {x₀} := by
           ext ⟨x, _⟩; simp [Subtype.ext_iff]
         rw [hEq]
-        exact hx₀.preimage continuous_subtype_val
+        exact hx₀.preimage continuous_subtypeVal
       have hclY : IsClosed ({⟨y₀, by simpa using hglue⟩} :
           Set (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) := by
         have hEq : ({⟨y₀, by simpa using hglue⟩} :
             Set (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' S)) = Subtype.val ⁻¹' {y₀} := by
           ext ⟨y, _⟩; simp [Subtype.ext_iff]
         rw [hEq]
-        exact hy₀.preimage continuous_subtype_val
+        exact hy₀.preimage continuous_subtypeVal
       have : ParacompactSpace (WedgeAt (WedgeAt.inl (x₀ := x₀) (y₀ := y₀) ⁻¹' S)
           (WedgeAt.inr (x₀ := x₀) (y₀ := y₀) ⁻¹' S)
           ⟨x₀, by simpa using hglue⟩ ⟨y₀, by simpa using hglue⟩) :=

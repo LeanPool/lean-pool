@@ -52,7 +52,7 @@ theorem tail_room (bp : 2 ≤ B) (yp : 0 < y) (yb : y ≤ 2 ^ B)
     field_simp
     ring
   have a : (2 : ℝ) ^ (4 * B) ≤ exp ((4 * B : ℕ) : ℝ) := by
-    simpa only [← exp_nat_mul, mul_one] using
+    simpa only [← exp_natCast_mul, mul_one] using
       pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2)
         (show (2 : ℝ) ≤ exp 1 by linarith only [add_one_le_exp (1 : ℝ)]) (4 * B)
   have b : d * (4 * y ^ 2) ≤ k * 2 ^ (4 * B) := by

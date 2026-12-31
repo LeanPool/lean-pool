@@ -60,7 +60,7 @@ private theorem sc_trim_measure_face_pair_le
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {κ : ℝ} (hκ : 0 < κ) :
     ∃ B : ℝ, 0 < B ∧ ∀ (o : Vertex 1) (k i j : ℤ) (v : ℝ), 1 ≤ v →
       P {ω | (passageTime ω (o + vtx k i) (o + vtx k j) : ℝ) <
-        (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - i| - B * v} ≤
+        (μ.val (pt2 0 1) - κ) * |(j : ℝ) - i| - B * v} ≤
         ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨A, hA, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
@@ -70,7 +70,7 @@ private theorem sc_trim_measure_face_pair_le
   by_cases hij : i = j
   · subst j
     have hs : {ω | (passageTime ω (o + vtx k i) (o + vtx k i) : ℝ) <
-        (μ.1 (pt2 0 1) - κ) * |(i : ℝ) - i| - B * v} = ∅ := by
+        (μ.val (pt2 0 1) - κ) * |(i : ℝ) - i| - B * v} = ∅ := by
       ext ω
       simp only [sub_self, abs_zero, mul_zero, zero_sub, mem_ofPred_eq, mem_empty_iff_false,
         iff_false]
@@ -150,7 +150,7 @@ theorem sc_trim_measure_face_failure_le
       P {ω | ∃ (k i j : ℤ), (k = 0 ∨ k = (N : ℤ)) ∧
         |(i : ℝ)| ≤ (2 + (n : ℝ)) ^ D ∧ |(j : ℝ)| ≤ (2 + (n : ℝ)) ^ D ∧
         (passageTime ω (o + vtx k i) (o + vtx k j) : ℝ) <
-          (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - i| - K * Real.log (2 + n) ^ 2} ≤
+          (μ.val (pt2 0 1) - κ) * |(j : ℝ) - i| - K * Real.log (2 + n) ^ 2} ≤
       ENNReal.ofReal ((2 + n)⁻¹) := by
   classical
   obtain ⟨B, hB, hpair⟩ := sc_trim_measure_face_pair_le F hW P hP μ hμ hκ
@@ -175,7 +175,7 @@ theorem sc_trim_measure_face_failure_le
   let J := ({0, (N : ℤ)} : Finset ℤ) ×ˢ (I ×ˢ I)
   let E (p : ℤ × ℤ × ℤ) : Set (Config 1) :=
     {ω | (passageTime ω (o + vtx p.1 p.2.1) (o + vtx p.1 p.2.2) : ℝ) <
-      (μ.1 (pt2 0 1) - κ) * |(p.2.2 : ℝ) - p.2.1| - B * v}
+      (μ.val (pt2 0 1) - κ) * |(p.2.2 : ℝ) - p.2.1| - B * v}
   have hR : (R : ℝ) = X ^ D :=
     (Int.cast_natCast (R := ℝ) ((2 + n) ^ D)).trans (by simp [X])
   have hmem {i : ℤ} (hi : |(i : ℝ)| ≤ X ^ D) : i ∈ I := by
@@ -194,7 +194,7 @@ theorem sc_trim_measure_face_failure_le
     rw [← ENNReal.ofReal_mul (by positivity)]
     apply ENNReal.ofReal_le_ofReal
     change X ^ (2 * D + 3) * Real.exp (-v) ≤ X⁻¹
-    rw [Real.exp_neg, show v = (L : ℝ) * Real.log X from rfl, Real.exp_nat_mul,
+    rw [Real.exp_neg, show v = (L : ℝ) * Real.log X from rfl, Real.exp_natCast_mul,
       Real.exp_log hX₀, show L = (2 * D + 3) + 1 by dsimp [L], pow_succ X (2 * D + 3), mul_inv, ←
       mul_assoc,
       mul_inv_cancel₀ (pow_ne_zero _ hX₀.ne'), one_mul]

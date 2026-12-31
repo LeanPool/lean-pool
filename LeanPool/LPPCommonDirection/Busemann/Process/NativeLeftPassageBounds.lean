@@ -37,16 +37,16 @@ theorem ae_native_passage_difference_bounds_left_of_support_face
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hg : IsExpectedRateShape μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
+    (hh : SupportsAt g η h.val)
     (hext : (∀ k : SupportTilt g,
-      SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
+      SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
       (∀ k : SupportTilt g,
-        SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+        SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
       (∫ s, B 0 (finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate h.1 i)
+        -finiteTiltCoordinate h.val i)
     (θ : ℝ) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
-    (hθface : ∀ ζ ∈ supportFace g h, θ < (ζ.1.1 : ℝ)) :
+    (hθface : ∀ ζ ∈ supportFace g h, θ < (ζ.val.1 : ℝ)) :
     ∀ᵐ s ∂P, ∀ x : Lattice, ∀ d : ℕ → ℕ × ℕ,
       (∀ n, (d n).1 + (d n).2 = n) →
       (∀ᶠ n : ℕ in atTop, ((d n).1 : ℝ) / (n : ℝ) ≤ θ) →
@@ -67,18 +67,18 @@ theorem ae_native_passage_difference_bounds_left_of_support_face
   obtain ⟨left, right, hleft, _, hleftMin, _, _⟩ :=
     ae_native_calibrated_endpoints_confined μ hmoment hnonconstant P hMarginal hShift
       B hB hInt hRec g hg η h hh hext hMean
-  let τ : ℝ := (θ + (left.1.1 : ℝ)) / 2
-  have hθleft : θ < (left.1.1 : ℝ) := hθface left hleft
-  have hleftOne : (left.1.1 : ℝ) < 1 := by
-    have hsum := left.2.2.2
-    have hpositive : (0 : ℝ) < (left.1.2 : ℝ) := by exact_mod_cast left.2.2.1
+  let τ : ℝ := (θ + (left.val.1 : ℝ)) / 2
+  have hθleft : θ < (left.val.1 : ℝ) := hθface left hleft
+  have hleftOne : (left.val.1 : ℝ) < 1 := by
+    have hsum := left.property.2.2
+    have hpositive : (0 : ℝ) < (left.val.2 : ℝ) := by exact_mod_cast left.property.2.1
     linarith
   have hθτ : θ < τ := by dsimp [τ]; linarith
   have hτ0 : 0 ≤ τ := le_trans hθ0 hθτ.le
   have hτ1 : τ < 1 := by dsimp [τ]; linarith only [hθlt, hθleft, hleftOne]
-  have hτface : ∀ ζ ∈ supportFace g h, τ < (ζ.1.1 : ℝ) := by
+  have hτface : ∀ ζ ∈ supportFace g h, τ < (ζ.val.1 : ℝ) := by
     intro ζ hζ
-    exact lt_of_lt_of_le (by dsimp [τ]; linarith : τ < (left.1.1 : ℝ))
+    exact lt_of_lt_of_le (by dsimp [τ]; linarith : τ < (left.val.1 : ℝ))
       (hleftMin ζ hζ)
   have hNative := ae_native_strict_north_boundary_deficit
     μ hmoment hnonconstant P hMarginal hShift B hB hInt hRec

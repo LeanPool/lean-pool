@@ -5,6 +5,7 @@ Authors: Brian Sanders
 -/
 module
 
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic

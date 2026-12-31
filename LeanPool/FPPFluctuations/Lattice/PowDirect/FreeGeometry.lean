@@ -55,13 +55,14 @@ private theorem pow_direct_unit_neg (v : Pt 1) : powDirectUnit (-v) = -powDirect
 private theorem pow_direct_free_suffix_direction (μ : PtNorm 1) {R K ε : ℝ}
     (hdir : ∀ (ω : Config 1) {x y : Vertex 1}, point y - point x ≠ 0 →
       ∀ (p : (latticeGraph 1).Walk x y), walkCost ω p = passageTime ω x y →
-        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ z ∈ p.support, R ≤ ‖point z - point x‖ →
           ‖powDirectUnit (point z - point x) - powDirectUnit (point y - point x)‖ ≤ ε / 2)
     (ω : Config 1) {x y : Vertex 1} (γ : (latticeGraph 1).Walk x y)
     (hγ : walkCost ω γ = passageTime ω x y)
-    (hfit : ∀ u ∈ γ.support, ∀ v ∈ γ.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+    (hfit : ∀ u ∈ γ.support, ∀ v ∈ γ.support, |(passageTime ω u v : ℝ) - μ.val
+        (point v - point u)| ≤
       K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ))
     (i j : ℕ) (hij : i ≤ j) (hw : point y - point x ≠ 0)
     (ha : R ≤ ‖point y - point (γ.getVert i)‖)
@@ -102,14 +103,14 @@ private theorem pow_direct_free_suffix_direction (μ : PtNorm 1) {R K ε : ℝ}
     (by linarith only [hda, hwa])
 
 private theorem pow_direct_exists_free_macro_direction (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {K B ε : ℝ} (hK : 0 < K) (hB : 1 ≤ B) (hε : 0 < ε) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ (R : ℝ), T ≤ R →
       ∀ (ω : Config 1) {x y : Vertex 1} (γ : (latticeGraph 1).Walk x y),
         0 < ‖point y - point x‖ → R ≤ ‖point y - point x‖ / 4 →
         walkCost ω γ = passageTime ω x y →
         (∀ u ∈ γ.support, ∀ v ∈ γ.support, ‖point v - point u‖ ≤ B * ‖point y - point x‖) →
-        (∀ u ∈ γ.support, ∀ v ∈ γ.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ γ.support, ∀ v ∈ γ.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ i j : ℕ, i ≤ j → ‖point y - point x‖ / 2 ≤ ‖point (γ.getVert j) - point (γ.getVert i)‖ →
           ‖‖point (γ.getVert j) - point (γ.getVert i)‖⁻¹ •
@@ -129,12 +130,12 @@ private theorem pow_direct_exists_free_macro_direction (μ : PtNorm 1)
   let d := point (γ.getVert j) - point (γ.getVert i)
   have hw : w ≠ 0 := norm_pos_iff.mp hl
   change ‖powDirectUnit d - powDirectUnit w‖ ≤ ε
-  let L := fderiv ℝ (fun z => μ.1 z) w
-  have hL : ∀ z, L z ≤ μ.1 z := fderiv_apply_le_norm μ hw (hC1.1 _ hw)
-  have hLw : L w = μ.1 w := fderiv_apply_self μ hw (hC1.1 _ hw)
+  let L := fderiv ℝ (fun z => μ.val z) w
+  have hL : ∀ z, L z ≤ μ.val z := fderiv_apply_le_norm μ hw (hC1.1 _ hw)
+  have hLw : L w = μ.val w := fderiv_apply_self μ hw (hC1.1 _ hw)
   let E := K * (B * ‖w‖) ^ (3 / 4 : ℝ)
   have hfit' (u : Vertex 1) (hu : u ∈ γ.support) (v : Vertex 1) (hv : v ∈ γ.support) :
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤ E := by
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤ E := by
     have hBR : R ≤ B * ‖w‖ :=
       hcut.trans (by linarith only [le_mul_of_one_le_left hl.le hB, hl])
     exact (hfit u hu v hv).trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow
@@ -150,7 +151,7 @@ private theorem pow_direct_exists_free_macro_direction (μ : PtNorm 1)
     rw [Walk.drop_getVert, Nat.add_sub_of_le hij] at hj
     exact_mod_cast (add_assoc _ _ _).trans ((congrArg (passageTime ω x (γ.getVert i) + ·) hj).trans
       hi.2.2)
-  have hdef : μ.1 d - L d ≤ 4 * E := by
+  have hdef : μ.val d - L d ≤ 4 * E := by
     have hsum : L w = L p + L d + L s := by rw [hwps, map_add, map_add]
     linarith only [(abs_le.mp (hfit' x γ.start_mem_support _ (γ.getVert_mem_support i))).1,
       (abs_le.mp (hfit' _ (γ.getVert_mem_support i) _ (γ.getVert_mem_support j))).1,
@@ -158,7 +159,7 @@ private theorem pow_direct_exists_free_macro_direction (μ : PtNorm 1)
       (abs_le.mp (hfit' x γ.start_mem_support y γ.end_mem_support)).2, hcost, hsum, hLw, hL p, hL s]
   have hd₀ : 0 < ‖d‖ := by linarith only [hdl, hl]
   have hdne := norm_pos_iff.mp hd₀
-  have hratio : (μ.1 d - L d) / ‖d‖ ≤ A * ‖w‖ ^ (-(1 / 4) : ℝ) := by
+  have hratio : (μ.val d - L d) / ‖d‖ ≤ A * ‖w‖ ^ (-(1 / 4) : ℝ) := by
     calc
       _ ≤ (4 * E) / (‖w‖ / 2) :=
         (div_le_div_of_nonneg_right hdef hd₀.le).trans (div_le_div_of_nonneg_left
@@ -189,14 +190,14 @@ private theorem pow_direct_exists_free_macro_direction (μ : PtNorm 1)
 /-- A common test over the support gives a direction estimate for every sufficiently long
 travel-order chord. The box diameter bound is measured relative to the endpoint displacement. -/
 theorem exists_pow_direct_free_chord_direction (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     {K B ε : ℝ} (hK : 0 < K) (hB : 1 ≤ B) (hε : 0 < ε) :
     ∃ T : ℝ, 1 ≤ T ∧ ∀ (R : ℝ), T ≤ R →
       ∀ (ω : Config 1) {x y : Vertex 1} (γ : (latticeGraph 1).Walk x y),
         0 < ‖point y - point x‖ → R ≤ ‖point y - point x‖ / 4 →
         walkCost ω γ = passageTime ω x y →
         (∀ u ∈ γ.support, ∀ v ∈ γ.support, ‖point v - point u‖ ≤ B * ‖point y - point x‖) →
-        (∀ u ∈ γ.support, ∀ v ∈ γ.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ γ.support, ∀ v ∈ γ.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ)) →
         ∀ i j : ℕ, i ≤ j → j ≤ γ.length → R ≤ ‖point (γ.getVert j) - point (γ.getVert i)‖ →
           ‖‖point (γ.getVert j) - point (γ.getVert i)‖⁻¹ •

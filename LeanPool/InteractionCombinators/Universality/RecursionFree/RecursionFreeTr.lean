@@ -466,7 +466,9 @@ theorem _root_.INet.System.RecursionFreeData.translation_net
     (D : I.RecursionFreeData)
     (α : S.Sym) :
     D.translation.net α = cellNet D.translation D α := by
-  change (measure D.rank).wf.fix _ α = _
+  conv_lhs => unfold INet.System.RecursionFreeData.translation
+  change (measure D.rank).wf.fix
+    (fun β rec => cellNet (D.lowerTr β rec) D β) α = _
   rw [WellFounded.fix_eq]
   refine cellNet_congr fun γ hγ => ?_
   change (if h : D.rank γ < D.rank α then _ else _) = _

@@ -69,7 +69,7 @@ theorem vlLimit_initial (sol : VlHeatSolution a τ w H f w₀) :
   have hsq : ∀ n, ‖vlCurve sol n t₀ - sol.w₀_L2.toLp w₀‖ ^ 2 =
       ∫ x, (vlConv (vlMoll n) w₀ x - w₀ x) ^ 2 := by
     intro n
-    have hn := (vlPrim_energy_le sol (vlMoll_kernel n) t₀.2).1
+    have hn := (vlPrim_energy_le sol (vlMoll_kernel n) t₀.property).1
     rw [vlCurve, ← MemLp.toLp_sub, vl_norm_toLp_sq]
     congr 1
     funext x

@@ -84,9 +84,9 @@ private theorem inertiaDegree_le_fractionField_finrank
   calc
     q.inertiaDeg R ≤ q.ramificationIdx R * q.inertiaDeg R :=
       Nat.le_mul_of_pos_left _ (q.ramificationIdx_pos R)
-    _ ≤ ∑ Q : p.primesOver S, Q.1.ramificationIdx R * Q.1.inertiaDeg R :=
+    _ ≤ ∑ Q : p.primesOver S, Q.val.ramificationIdx R * Q.val.inertiaDeg R :=
       Finset.single_le_sum
-        (f := fun Q : p.primesOver S => Q.1.ramificationIdx R * Q.1.inertiaDeg R)
+        (f := fun Q : p.primesOver S => Q.val.ramificationIdx R * Q.val.inertiaDeg R)
         (fun _ _ => Nat.zero_le _) (Finset.mem_univ Q)
     _ = Module.finrank R S := Ideal.sum_ramification_inertia_eq_finrank p S
     _ = Module.finrank K L := (IsFractionRing.finrank_eq R K S L).symm
@@ -97,17 +97,17 @@ theorem ratFuncIdentityInfinityPlace_degree_eq_one :
     finiteExtensionPlaceDegree K (RatFunc K)
         (.inr (ratFuncIdentityInfinityPlace K)) = 1 := by
   let P := ratFuncIdentityInfinityPlace K
-  change P.1.inertiaDeg (RatFuncInfinityIntegers K) = 1
-  have hpos : 0 < P.1.inertiaDeg (RatFuncInfinityIntegers K) :=
-    Ideal.inertiaDeg_pos P.1 (RatFuncInfinityIntegers K)
-  let : P.1.IsPrime := P.2.1
-  let : P.1.LiesOver (ratFuncInfinityPlace K).asIdeal := P.2.2
+  change P.val.inertiaDeg (RatFuncInfinityIntegers K) = 1
+  have hpos : 0 < P.val.inertiaDeg (RatFuncInfinityIntegers K) :=
+    Ideal.inertiaDeg_pos P.val (RatFuncInfinityIntegers K)
+  let : P.val.IsPrime := P.property.1
+  let : P.val.LiesOver (ratFuncInfinityPlace K).asIdeal := P.property.2
   let : Fintype (FiniteExtensionInfinityPlace K (RatFunc K)) :=
     Set.Finite.fintype (IsDedekindDomain.primesOver_finite
       (ratFuncInfinityPlace K).asIdeal (RatFuncInfinityIntegralClosure K (RatFunc K)))
   have hle := inertiaDegree_le_fractionField_finrank
     (RatFuncInfinityIntegers K) (RatFuncInfinityIntegralClosure K (RatFunc K))
-    (RatFunc K) (RatFunc K) (ratFuncInfinityPlace K).asIdeal P.1
+    (RatFunc K) (RatFunc K) (ratFuncInfinityPlace K).asIdeal P.val
   rw [Module.finrank_self] at hle
   omega
 

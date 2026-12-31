@@ -202,7 +202,7 @@ private def CuspRetraction.tubeChangeTwist (C D : ℂ → Matrix (Fin 2) (Fin 2)
     by
     change ToricSpace.time (changeTwist C D x) ∈ CuspQuotient.disc ε
     rw [time_changeTwist]
-    exact x.2⟩
+    exact x.property⟩
 
 private abbrev CuspRetraction.ClosedTube (η : ℝ) :=
   { x : ToricSpace.Space // ‖ToricSpace.time x‖ ≤ η }
@@ -211,7 +211,7 @@ private def CuspRetraction.closedTubeChangeTwist (C D : ℂ → Matrix (Fin 2) (
     (x : ClosedTube η) : ClosedTube η :=
   ⟨changeTwist C D x, by
     rw [time_changeTwist]
-    exact x.2⟩
+    exact x.property⟩
 
 private def CuspRetraction.complexEntryNorm (A : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=
   ‖fun i : Fin 2 => fun j : Fin 2 => A i j‖
@@ -605,7 +605,7 @@ private def CuspRetraction.tubeHomeomorph (C D : ℂ → Matrix (Fin 2) (Fin 2) 
     exact
       changeTwist_inverse_on_disc C D hε1 hRC hRD
         (by
-          have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.2
+          have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.property
           simpa only [Metric.mem_ball, dist_zero_right] using hx)
   right_inv
     x := by
@@ -613,7 +613,7 @@ private def CuspRetraction.tubeHomeomorph (C D : ℂ → Matrix (Fin 2) (Fin 2) 
     exact
       changeTwist_inverse_on_disc D C hε1 hRD hRC
         (by
-          have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.2
+          have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε := x.property
           simpa only [Metric.mem_ball, dist_zero_right] using hx)
   continuous_toFun := tubeChangeTwist_continuous C D hε hε1 hC hD hzero hRC
   continuous_invFun := tubeChangeTwist_continuous D C hε hε1 hD hC hzero.symm hRD
@@ -637,20 +637,21 @@ private def CuspRetraction.closedTubeHomeomorph (C D : ℂ → Matrix (Fin 2) (F
     where
   toFun := closedTubeChangeTwist C D η
   invFun := closedTubeChangeTwist D C η
-  left_inv x := Subtype.ext (changeTwist_inverse_on_disc C D hε1 hRC hRD (x.2.trans_lt hηε))
-  right_inv x := Subtype.ext (changeTwist_inverse_on_disc D C hε1 hRD hRC (x.2.trans_lt hηε))
+  left_inv x := Subtype.ext (changeTwist_inverse_on_disc C D hε1 hRC hRD (x.property.trans_lt hηε))
+  right_inv x := Subtype.ext (changeTwist_inverse_on_disc D C hε1 hRD hRC (x.property.trans_lt hηε))
   continuous_toFun := closedTubeChangeTwist_continuous C D hε hε1 hC hD hzero hRC hηε
   continuous_invFun := closedTubeChangeTwist_continuous D C hε hε1 hD hC hzero.symm hRD hηε
 
 private def
     CuspRetraction.closedTranslate (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ) (v : Fin 2 → ℤ)
     (x : ClosedTube η) : ClosedTube η :=
-  ⟨ToricSpace.twistedTranslate C v x, by simpa only [ToricSpace.time_twistedTranslate] using x.2⟩
+  ⟨ToricSpace.twistedTranslate C v x,
+      by simpa only [ToricSpace.time_twistedTranslate] using x.property⟩
 
 private def
     CuspRetraction.closedFibreAction (η : ℝ) (u : Fin 2 → ℂˣ) (x : ClosedTube η) : ClosedTube η :=
   ⟨ToricSpace.torusAction (ToricSpace.fibreMultiplier u) x, by
-    simpa only [ToricSpace.time_fibreMultiplier] using x.2⟩
+    simpa only [ToricSpace.time_fibreMultiplier] using x.property⟩
 
 private theorem
     CuspRetraction.closedTubeHomeomorph_base (C D : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ}
@@ -681,7 +682,7 @@ private theorem CuspRetraction.closedTubeHomeomorph_equivariant (C D : ℂ → M
     (v : Fin 2 → ℤ) (x : ClosedTube η) :
     closedTubeHomeomorph C D hε hε1 hC hD hzero hRC hRD hηε (closedTranslate C η v x) =
       closedTranslate D η v (closedTubeHomeomorph C D hε hε1 hC hD hzero hRC hRD hηε x) :=
-  Subtype.ext (changeTwist_equivariant_on_disc C D hzero hε1 hRC v (x.2.trans_lt hηε))
+  Subtype.ext (changeTwist_equivariant_on_disc C D hzero hε1 hRC v (x.property.trans_lt hηε))
 
 private theorem CuspRetraction.closedTubeHomeomorph_fibre_torus (C D : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
     {ε η : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
@@ -719,8 +720,8 @@ private def
   ⟨CuspQuotient.quotientMap C ε
       ⟨x, by
         change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-        simpa only [Metric.mem_ball, dist_zero_right] using x.2.trans_lt hηε⟩,
-    x.2⟩
+        simpa only [Metric.mem_ball, dist_zero_right] using x.property.trans_lt hηε⟩,
+    x.property⟩
 
 @[simp]
 private theorem
@@ -747,18 +748,18 @@ private def CuspRetraction.closedTubePreimageHomeomorph_mo1973_10381
     x :=
     ⟨⟨x, by
         change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-        simpa only [Metric.mem_ball, dist_zero_right] using x.2.trans_lt hηε⟩,
-      x.2⟩
-  invFun x := ⟨x.1.1, x.2⟩
+        simpa only [Metric.mem_ball, dist_zero_right] using x.property.trans_lt hηε⟩,
+      x.property⟩
+  invFun x := ⟨x.val.val, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem
     CuspRetraction.closedQuotientMap_isOpenQuotientMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -809,11 +810,11 @@ private def
     (x : ToricSpace.Tube (CuspQuotient.disc δ)) : OpenQuotient C r δ :=
   ⟨CuspQuotient.quotientMap C r
       ⟨x, by
-        have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 δ := x.2
+        have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 δ := x.property
         exact Metric.ball_subset_ball hδr hx⟩,
     by
     change ‖ToricSpace.time (x : ToricSpace.Space)‖ < δ
-    have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 δ := x.2
+    have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 δ := x.property
     simpa only [Metric.mem_ball, dist_zero_right] using hx⟩
 
 private theorem CuspCentralHomology.openQuotientMap_surjective (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -833,26 +834,26 @@ private def CuspCentralHomology.openTubePreimageHomeomorph_mo1973_10400
     where
   toFun
     x :=
-    ⟨⟨x, Metric.ball_subset_ball hδr x.2⟩,
+    ⟨⟨x, Metric.ball_subset_ball hδr x.property⟩,
       by
       change ‖ToricSpace.time (x : ToricSpace.Space)‖ < δ
-      have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 δ := x.2
+      have hx : ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 δ := x.property
       simpa only [Metric.mem_ball, dist_zero_right] using hx⟩
   invFun
     x :=
-    ⟨x.1.1, by
-      change ToricSpace.time (x.1 : ToricSpace.Space) ∈ Metric.ball 0 δ
-      have hx : ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ < δ := x.2
+    ⟨x.val.val, by
+      change ToricSpace.time (x.val : ToricSpace.Space) ∈ Metric.ball 0 δ
+      have hx : ‖ToricSpace.time (x.val : ToricSpace.Space)‖ < δ := x.property
       simpa only [Metric.mem_ball, dist_zero_right] using hx⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.comp continuous_subtype_val
+    exact continuous_subtypeVal.comp continuous_subtypeVal
 
 private theorem
     CuspCentralHomology.openQuotientMap_isOpenQuotientMap (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ)
@@ -969,33 +970,33 @@ private instance CuspPositiveRetraction.instLocal1 : ProperSpace Orthant :=
   ProperSpace.of_isClosed orthant_isClosed
 
 private def CuspPositiveRetraction.height (r : Orthant) : ℝ :=
-  ∏ i, r.1 i
+  ∏ i, r.val i
 
 private theorem CuspPositiveRetraction.height_nonneg (r : Orthant) : 0 ≤ height r :=
-  Finset.prod_nonneg fun i _ => r.2 i
+  Finset.prod_nonneg fun i _ => r.property i
 
 private theorem
-    CuspPositiveRetraction.height_eq_zero_iff (r : Orthant) : height r = 0 ↔ ∃ i, r.1 i = 0 :=
+    CuspPositiveRetraction.height_eq_zero_iff (r : Orthant) : height r = 0 ↔ ∃ i, r.val i = 0 :=
   by simp only [height, Finset.prod_eq_zero_iff, Finset.mem_univ, true_and]
 
 private def CuspPositiveRetraction.minimum (r : Orthant) : ℝ :=
-  Min.min (r.1 0) (Min.min (r.1 1) (r.1 2))
+  Min.min (r.val 0) (Min.min (r.val 1) (r.val 2))
 
 private theorem CuspPositiveRetraction.minimum_nonneg (r : Orthant) : 0 ≤ minimum r :=
-  le_min (r.2 0) (le_min (r.2 1) (r.2 2))
+  le_min (r.property 0) (le_min (r.property 1) (r.property 2))
 
 private theorem
-    CuspPositiveRetraction.minimum_le (r : Orthant) (i : Fin 3) : minimum r ≤ r.1 i := by
+    CuspPositiveRetraction.minimum_le (r : Orthant) (i : Fin 3) : minimum r ≤ r.val i := by
   fin_cases i
   · exact min_le_left _ _
   · exact (min_le_right _ _).trans (min_le_left _ _)
   · exact (min_le_right _ _).trans (min_le_right _ _)
 
 private theorem CuspPositiveRetraction.minimum_eq_coordinate (r : Orthant) :
-    ∃ i : Fin 3, minimum r = r.1 i := by
-  rcases min_choice (r.1 0) (Min.min (r.1 1) (r.1 2)) with h | h
+    ∃ i : Fin 3, minimum r = r.val i := by
+  rcases min_choice (r.val 0) (Min.min (r.val 1) (r.val 2)) with h | h
   · exact ⟨0, h⟩
-  · rcases min_choice (r.1 1) (r.1 2) with h' | h'
+  · rcases min_choice (r.val 1) (r.val 2) with h' | h'
     · exact ⟨1, h.trans h'⟩
     · exact ⟨2, h.trans h'⟩
 
@@ -1011,17 +1012,17 @@ private theorem
     exact le_antisymm (by simpa only [hi] using minimum_le r i) (minimum_nonneg r)
 
 private theorem CuspPositiveRetraction.minimum_continuous : Continuous minimum :=
-  ((continuous_apply 0).comp continuous_subtype_val).min
-    (((continuous_apply 1).comp continuous_subtype_val).min
-      ((continuous_apply 2).comp continuous_subtype_val))
+  ((continuous_apply 0).comp continuous_subtypeVal).min
+    (((continuous_apply 1).comp continuous_subtypeVal).min
+      ((continuous_apply 2).comp continuous_subtypeVal))
 
 private def CuspPositiveRetraction.shrink (s : unitInterval) (r : Orthant) : Orthant :=
-  ⟨fun i => r.1 i - (s : ℝ) * minimum r, fun i =>
-    sub_nonneg.mpr ((mul_le_of_le_one_left (minimum_nonneg r) s.2.2).trans (minimum_le r i))⟩
+  ⟨fun i => r.val i - (s : ℝ) * minimum r, fun i =>
+    sub_nonneg.mpr ((mul_le_of_le_one_left (minimum_nonneg r) s.property.2).trans (minimum_le r i))⟩
 
 @[simp]
 private theorem CuspPositiveRetraction.shrink_apply (s : unitInterval) (r : Orthant) (i : Fin 3) :
-    (shrink s r).1 i = r.1 i - (s : ℝ) * minimum r :=
+    (shrink s r).val i = r.val i - (s : ℝ) * minimum r :=
   rfl
 
 private theorem CuspPositiveRetraction.shrink_continuous :
@@ -1030,8 +1031,8 @@ private theorem CuspPositiveRetraction.shrink_continuous :
   apply continuous_pi
   intro i
   exact
-    ((continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)).sub
-      ((continuous_subtype_val.comp continuous_fst).mul (minimum_continuous.comp continuous_snd))
+    ((continuous_apply i).comp (continuous_subtypeVal.comp continuous_snd)).sub
+      ((continuous_subtypeVal.comp continuous_fst).mul (minimum_continuous.comp continuous_snd))
 
 @[simp]
 private theorem CuspPositiveRetraction.shrink_zero (r : Orthant) : shrink 0 r = r := by
@@ -1055,37 +1056,37 @@ private theorem
 
 private theorem
     CuspPositiveRetraction.shrink_coordinate_le (s : unitInterval) (r : Orthant) (i : Fin 3) :
-    (shrink s r).1 i ≤ r.1 i :=
-  sub_le_self _ (mul_nonneg s.2.1 (minimum_nonneg r))
+    (shrink s r).val i ≤ r.val i :=
+  sub_le_self _ (mul_nonneg s.property.1 (minimum_nonneg r))
 
 private theorem CuspPositiveRetraction.shrink_height_le (s : unitInterval) (r : Orthant) :
     height (shrink s r) ≤ height r :=
-  Finset.prod_le_prod₀ (fun i _ => (shrink s r).2 i) (fun i _ => shrink_coordinate_le s r i)
+  Finset.prod_le_prod₀ (fun i _ => (shrink s r).property i) (fun i _ => shrink_coordinate_le s r i)
 
 private theorem CuspPositiveRetraction.shrink_dist_eq (s : unitInterval) (r : Orthant) :
     Dist.dist (shrink s r) r = (s : ℝ) * minimum r := by
   rw [Subtype.dist_eq, dist_eq_norm]
-  have he : (shrink s r).1 - r.1 = fun _ : Fin 3 => -((s : ℝ) * minimum r) := by
+  have he : (shrink s r).val - r.val = fun _ : Fin 3 => -((s : ℝ) * minimum r) := by
     funext i
     simp only [Pi.sub_apply, shrink_apply]
     ring
   rw [he, pi_norm_const, norm_neg, Real.norm_eq_abs,
-    abs_of_nonneg (mul_nonneg s.2.1 (minimum_nonneg r))]
+    abs_of_nonneg (mul_nonneg s.property.1 (minimum_nonneg r))]
 
 private theorem CuspPositiveRetraction.shrink_dist_le_minimum (s : unitInterval) (r : Orthant) :
     Dist.dist (shrink s r) r ≤ minimum r := by
   rw [shrink_dist_eq]
-  exact mul_le_of_le_one_left (minimum_nonneg r) s.2.2
+  exact mul_le_of_le_one_left (minimum_nonneg r) s.property.2
 
 private theorem
     CuspPositiveRetraction.minimum_le_dist_of_height_eq_zero (r : Orthant) {r₀ : Orthant}
     (hr₀ : height r₀ = 0) : minimum r ≤ Dist.dist r r₀ := by
   obtain ⟨i, hi⟩ := (height_eq_zero_iff r₀).mp hr₀
   calc
-    minimum r ≤ r.1 i := minimum_le r i
-    _ = ‖(r.1 - r₀.1) i‖ := by
-      simp only [Pi.sub_apply, hi, sub_zero, Real.norm_eq_abs, abs_of_nonneg (r.2 i)]
-    _ ≤ ‖r.1 - r₀.1‖ := (norm_le_pi_norm _ i)
+    minimum r ≤ r.val i := minimum_le r i
+    _ = ‖(r.val - r₀.val) i‖ := by
+      simp only [Pi.sub_apply, hi, sub_zero, Real.norm_eq_abs, abs_of_nonneg (r.property i)]
+    _ ≤ ‖r.val - r₀.val‖ := (norm_le_pi_norm _ i)
     _ = Dist.dist r r₀ := (dist_eq_norm _ _).symm
 
 private theorem CuspPositiveRetraction.shrink_dist_le_twice_dist (s : unitInterval) (r : Orthant)
@@ -1149,7 +1150,7 @@ private theorem CuspPositiveRetraction.localShrink_continuous (r₀ : Orthant) (
   have hp : Continuous (fun p : unitInterval × Orthant => p.1 * cutoffParameter r₀ R p.2) := by
     apply Continuous.subtype_mk
     exact
-      (continuous_subtype_val.comp continuous_fst).mul
+      (continuous_subtypeVal.comp continuous_fst).mul
         ((cutoff_continuous r₀ R).comp continuous_snd)
   exact shrink_continuous.comp (hp.prodMk continuous_snd)
 
@@ -1233,8 +1234,8 @@ private theorem CuspPositiveRetraction.Supported.extend_chart {S X Y : Type*} [T
     [TopologicalSpace X] [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y)
     (H : C(S × e.source, e.source)) (s : S) (x : e.source) :
     CuspPositiveRetraction.Supported.extend e H (s, e x) = e (H (s, x)) := by
-  rw [extend_target e H s (e x) (e.map_source x.2)]
-  exact congrArg (fun z : e.source => e (H (s, z))) (Subtype.ext (e.left_inv x.2))
+  rw [extend_target e H s (e x) (e.map_source x.property)]
+  exact congrArg (fun z : e.source => e (H (s, z))) (Subtype.ext (e.left_inv x.property))
 
 private theorem
     CuspPositiveRetraction.Supported.extend_not_mem_image {S X Y : Type*} [TopologicalSpace S]
@@ -1255,17 +1256,17 @@ private theorem CuspPositiveRetraction.Supported.extend_continuousOn_target {S X
     ContinuousOn (CuspPositiveRetraction.Supported.extend e H) (Prod.snd ⁻¹' e.target) := by
   rw [continuousOn_iff_continuous_domRestrict]
   let g : (Prod.snd ⁻¹' e.target : Set (S × Y)) → S × e.source := fun p =>
-    (p.1.1, e.toHomeomorphSourceTarget.symm ⟨p.1.2, p.2⟩)
+    (p.val.1, e.toHomeomorphSourceTarget.symm ⟨p.val.2, p.property⟩)
   have hg : Continuous g :=
-    (continuous_fst.comp continuous_subtype_val).prodMk
+    (continuous_fst.comp continuous_subtypeVal).prodMk
       (e.toHomeomorphSourceTarget.symm.continuous.comp
-        ((continuous_snd.comp continuous_subtype_val).subtype_mk _))
+        ((continuous_snd.comp continuous_subtypeVal).subtype_mk _))
   have hc :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (e.toHomeomorphSourceTarget.continuous.comp (H.continuous.comp hg))
   apply hc.congr
   intro p
-  exact (extend_target e H p.1.1 p.1.2 p.2).symm
+  exact (extend_target e H p.val.1 p.val.2 p.property).symm
 
 private theorem
     CuspPositiveRetraction.Supported.extend_continuous {S X Y : Type*} [TopologicalSpace S]
@@ -1296,10 +1297,10 @@ private noncomputable def CuspPositiveRetraction.Supported.embeddingLocalMap_mo1
     (e : X → Y) (he : Topology.IsOpenEmbedding e) (H : C(S × X, X)) :
     C(S × (he.toOpenPartialHomeomorph e).source, (he.toOpenPartialHomeomorph e).source)
     where
-  toFun p := ⟨H (p.1, p.2.1), Set.mem_univ _⟩
+  toFun p := ⟨H (p.1, p.2.val), Set.mem_univ _⟩
   continuous_toFun :=
     (H.continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
 
 private noncomputable def CuspPositiveRetraction.Supported.embeddingExtend {S X Y : Type*}
@@ -1490,7 +1491,7 @@ private theorem CuspRetraction.Patching.exists_localCollapse_covering_zero_of_lo
     (hlocal : ∀ x : X, f x = 0 → ∃ A : LocalCollapse f, x ∈ A.collapseSet) :
     ∃ B : LocalCollapse f, {x : X | f x = 0} ⊆ B.collapseSet := by
   classical
-  choose A hA using fun x : { x : X // f x = 0 } => hlocal x x.2
+  choose A hA using fun x : { x : X // f x = 0 } => hlocal x x.property
   apply exists_localCollapse_covering_zero A hcompact
   intro x hx
   exact Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hA ⟨x, hx⟩⟩
@@ -1513,16 +1514,16 @@ private theorem CuspPositiveRetraction.exists_localCollapse_of_orthant_chart {X 
   obtain ⟨R, hR, hball⟩ := Metric.isOpen_iff.mp e.open_source r₀ hr₀
   let U := Metric.ball r₀ R
   let : Nonempty U := ⟨⟨r₀, Metric.mem_ball_self hR⟩⟩
-  let ep : U → X := fun r => e r.1
+  let ep : U → X := fun r => e r.val
   have hep : Topology.IsOpenEmbedding ep := by
     exact
       e.isOpenEmbedding_restrict.comp
         (Topology.IsOpenEmbedding.inclusion hball
-          (Metric.isOpen_ball.preimage continuous_subtype_val))
+          (Metric.isOpen_ball.preimage continuous_subtypeVal))
   let H : C(unitInterval × U, U) :=
-    ⟨fun p => ⟨localShrink r₀ R p.1 p.2.1, localShrink_map_ball hzero hR p.1 p.2.2⟩,
+    ⟨fun p => ⟨localShrink r₀ R p.1 p.2.val, localShrink_map_ball hzero hR p.1 p.2.property⟩,
       ((localShrink_continuous r₀ R).comp
-            (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+            (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
         _⟩
   let K : Set U := Subtype.val ⁻¹' Metric.closedBall r₀ (R / 3)
   have hK : IsCompact K := by
@@ -1540,18 +1541,18 @@ private theorem CuspPositiveRetraction.exists_localCollapse_of_orthant_chart {X 
     exact Subtype.ext (localShrink_eq_self_of_not_mem_closedBall r₀ hR s hr)
   have hH0 : ∀ r : U, H (0, r) = r := by
     intro r
-    exact Subtype.ext (localShrink_zero r₀ R r.1)
+    exact Subtype.ext (localShrink_zero r₀ R r.val)
   have hHfix : ∀ (s : unitInterval) (r : U), f (ep r) = 0 → H (s, r) = r := by
     intro s r hr
-    have hz : height r.1 = 0 := (hheight r.1 (hball r.2)).symm.trans hr
+    have hz : height r.val = 0 := (hheight r.val (hball r.property)).symm.trans hr
     exact Subtype.ext (localShrink_fixed r₀ R s hz)
   have hHle : ∀ (s : unitInterval) (r : U), f (ep (H (s, r))) ≤ f (ep r) := by
     intro s r
-    change f (e (H (s, r)).1) ≤ f (e r.1)
-    rw [hheight (H (s, r)).1 (hball (H (s, r)).2), hheight r.1 (hball r.2)]
-    exact localShrink_height_le r₀ R s r.1
+    change f (e (H (s, r)).val) ≤ f (e r.val)
+    rw [hheight (H (s, r)).val (hball (H (s, r)).property), hheight r.val (hball r.property)]
+    exact localShrink_height_le r₀ R s r.val
   let L : Set U := Subtype.val ⁻¹' Metric.ball r₀ (R / 4)
-  have hL : IsOpen L := Metric.isOpen_ball.preimage continuous_subtype_val
+  have hL : IsOpen L := Metric.isOpen_ball.preimage continuous_subtypeVal
   let A : CuspRetraction.Patching.LocalCollapse f :=
     { homotopy := Supported.embeddingMap ep hep H K hK hfix
       map_zero := Supported.embeddingExtend_id ep hep H 0 hH0
@@ -1564,8 +1565,8 @@ private theorem CuspPositiveRetraction.exists_localCollapse_of_orthant_chart {X 
         rintro x ⟨r, hr, rfl⟩
         change f (Supported.embeddingExtend ep hep H (1, ep r)) = 0
         rw [Supported.embeddingExtend_chart]
-        change f (e (H (1, r)).1) = 0
-        rw [hheight (H (1, r)).1 (hball (H (1, r)).2)]
+        change f (e (H (1, r)).val) = 0
+        rw [hheight (H (1, r)).val (hball (H (1, r)).property)]
         exact localShrink_one_height_of_mem_ball r₀ hR hr }
   refine ⟨A, ⟨⟨r₀, Metric.mem_ball_self hR⟩, ?_, rfl⟩⟩
   exact Metric.mem_ball_self (by linarith)
@@ -1668,11 +1669,11 @@ private def CuspPositiveRetraction.Covering.liftSublevel {E B : Type*} [Topologi
     where
   toFun
     p :=
-    ⟨CuspPositiveRetraction.Covering.lift hq H hzero (p.1, p.2.1),
-      (lift_height_le hq H hzero f hsize p.1 p.2.1).trans p.2.2⟩
+    ⟨CuspPositiveRetraction.Covering.lift hq H hzero (p.1, p.2.val),
+      (lift_height_le hq H hzero f hsize p.1 p.2.val).trans p.2.property⟩
   continuous_toFun :=
     ((CuspPositiveRetraction.Covering.lift hq H hzero).continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
 
 private def CuspPositive.positiveTwist (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (_t : ℂ) :
@@ -1826,7 +1827,7 @@ private abbrev CuspPositive.PositiveTube (ε : ℝ) :=
   positiveTubeSet ε
 
 private theorem CuspPositive.positiveTubeSet_isClosed (ε : ℝ) : IsClosed (positiveTubeSet ε) :=
-  ToricSpace.positivePart_isClosed.preimage continuous_subtype_val
+  ToricSpace.positivePart_isClosed.preimage continuous_subtypeVal
 
 private instance CuspPositive.positiveTube_locallyCompactSpace (ε : ℝ) :
     LocallyCompactSpace (PositiveTube ε) :=
@@ -1834,11 +1835,11 @@ private instance CuspPositive.positiveTube_locallyCompactSpace (ε : ℝ) :
 
 private def
     CuspPositive.positiveTubeToPositive (ε : ℝ) (x : PositiveTube ε) : ToricSpace.PositivePart :=
-  ⟨(x.1 : ToricSpace.Space), x.2⟩
+  ⟨(x.val : ToricSpace.Space), x.property⟩
 
 private theorem CuspPositive.positiveTube_norm_time_lt (ε : ℝ) (x : PositiveTube ε) :
-    ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ < ε := by
-  have hx : ToricSpace.time (x.1 : ToricSpace.Space) ∈ Metric.ball 0 ε := x.1.2
+    ‖ToricSpace.time (x.val : ToricSpace.Space)‖ < ε := by
+  have hx : ToricSpace.time (x.val : ToricSpace.Space) ∈ Metric.ball 0 ε := x.val.property
   simpa only [Metric.mem_ball, dist_zero_right] using hx
 
 private def CuspPositive.positiveTubeHomeomorph (ε : ℝ) :
@@ -1848,23 +1849,24 @@ private def CuspPositive.positiveTubeHomeomorph (ε : ℝ) :
   toFun x := ⟨positiveTubeToPositive ε x, positiveTube_norm_time_lt ε x⟩
   invFun
     x :=
-    ⟨⟨(x.1 : ToricSpace.Space),
+    ⟨⟨(x.val : ToricSpace.Space),
         by
-        change ToricSpace.time (x.1 : ToricSpace.Space) ∈ Metric.ball 0 ε
-        simpa only [Metric.mem_ball, dist_zero_right] using x.2⟩,
-      x.1.2⟩
+        change ToricSpace.time (x.val : ToricSpace.Space) ∈ Metric.ball 0 ε
+        simpa only [Metric.mem_ball, dist_zero_right] using x.property⟩,
+      x.val.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun :=
-    ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _
+    ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _
 
 private def
     CuspPositive.positiveTubeTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (v : Fin 2 → ℤ)
     (x : PositiveTube ε) : PositiveTube ε :=
-  ⟨ToricSpace.tubeTranslate (positiveTwist C₀) (CuspQuotient.disc ε) v x.1,
-    (twistedTranslate_positiveTwist_mem_positivePart_iff C₀ v (x.1 : ToricSpace.Space)).mpr x.2⟩
+  ⟨ToricSpace.tubeTranslate (positiveTwist C₀) (CuspQuotient.disc ε) v x.val,
+    (twistedTranslate_positiveTwist_mem_positivePart_iff C₀ v (x.val : ToricSpace.Space)).mpr
+        x.property⟩
 
 @[instance_reducible]
 private def CuspPositive.positiveAction (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
@@ -1875,19 +1877,19 @@ private def CuspPositive.positiveAction (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε 
     x := by
     apply Subtype.ext
     apply Subtype.ext
-    exact ToricSpace.twistedTranslate_zero (positiveTwist C₀) (x.1 : ToricSpace.Space)
+    exact ToricSpace.twistedTranslate_zero (positiveTwist C₀) (x.val : ToricSpace.Space)
   mul_smul g h
     x := by
     apply Subtype.ext
     apply Subtype.ext
     exact
       (ToricSpace.twistedTranslate_add (positiveTwist C₀) g.toAdd h.toAdd
-          (x.1 : ToricSpace.Space)).symm
+          (x.val : ToricSpace.Space)).symm
 
 private theorem CuspPositive.positiveAction_compatible (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
     letI := ToricSpace.tubeAction (positiveTwist C₀) (CuspQuotient.disc ε)
     letI := positiveAction C₀ ε
-    ∀ (g : LatticeGroup) (x : PositiveTube ε), (g • x).1 = g • x.1 := by
+    ∀ (g : LatticeGroup) (x : PositiveTube ε), (g • x).val = g • x.val := by
   intros
   rfl
 
@@ -1900,7 +1902,7 @@ private theorem CuspPositive.positiveAction_continuous (C₀ : Matrix (Fin 2) (F
   exact
     ((ToricSpace.tubeTranslate_holomorphic (positiveTwist C₀) (CuspQuotient.disc ε) g.toAdd
               (fun i j => (positiveTwist_holomorphic C₀ i j).contDiffOn)).continuous.comp
-          continuous_subtype_val).subtype_mk
+          continuous_subtypeVal).subtype_mk
       _
 
 private theorem
@@ -1915,7 +1917,7 @@ private theorem
   let := positiveAction C₀ ε
   constructor
   intro g h x he
-  exact IsCancelSMul.right_cancel g h x.1 (congrArg Subtype.val he)
+  exact IsCancelSMul.right_cancel g h x.val (congrArg Subtype.val he)
 
 private theorem
     CuspPositive.positiveAction_properlyDiscontinuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -1931,10 +1933,10 @@ private theorem
   intro K L hK hL
   have hf :=
     ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := LatticeGroup)
-      (hK.image continuous_subtype_val) (hL.image continuous_subtype_val)
+      (hK.image continuous_subtypeVal) (hL.image continuous_subtypeVal)
   apply hf.subset
   rintro g ⟨z, ⟨y, hy, rfl⟩, hz⟩
-  refine ⟨(g • y).1, ⟨y.1, ⟨y, hy, rfl⟩, rfl⟩, ?_⟩
+  refine ⟨(g • y).val, ⟨y.val, ⟨y, hy, rfl⟩, rfl⟩, ?_⟩
   exact ⟨g • y, hz, rfl⟩
 
 private def
@@ -1981,18 +1983,18 @@ private theorem CuspPositive.quotient_t2Space (C₀ : Matrix (Fin 2) (Fin 2) ℂ
 
 private def CuspPositive.quotientInclusion (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
     QuotientSpace C₀ ε → CuspQuotient.QuotientSpace (positiveTwist C₀) ε :=
-  Quotient.lift (fun x : PositiveTube ε => CuspQuotient.quotientMap (positiveTwist C₀) ε x.1)
+  Quotient.lift (fun x : PositiveTube ε => CuspQuotient.quotientMap (positiveTwist C₀) ε x.val)
     (by
       let := positiveAction C₀ ε
       intro x y h
       change x ∈ MulAction.orbit LatticeGroup y at h
       obtain ⟨g, rfl⟩ := h
-      exact CuspQuotient.quotientMap_translate (positiveTwist C₀) ε g.toAdd y.1)
+      exact CuspQuotient.quotientMap_translate (positiveTwist C₀) ε g.toAdd y.val)
 
 private theorem CuspPositive.quotientInclusion_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
     Continuous (quotientInclusion C₀ ε) :=
   ((CuspQuotient.quotientMap_continuous (positiveTwist C₀) ε).comp
-        continuous_subtype_val).quotient_lift
+        continuous_subtypeVal).quotient_lift
     _
 
 private def
@@ -2002,7 +2004,7 @@ private def
 @[simp]
 private theorem
     CuspPositive.height_project (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) (x : PositiveTube ε) :
-    height C₀ ε (project C₀ ε x) = ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ :=
+    height C₀ ε (project C₀ ε x) = ‖ToricSpace.time (x.val : ToricSpace.Space)‖ :=
   rfl
 
 private theorem CuspPositive.height_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
@@ -2084,11 +2086,11 @@ private def CuspPositive.orthantComplexHomeomorph :
     CuspPositiveRetraction.Orthant ≃ₜ
       (ToricCharts.nonnegativeCoordinates : Set (ToricCharts.CoordinateSpace 3))
     where
-  toFun r := ⟨fun i => (r.1 i : ℂ), ⟨r.1, r.2, rfl⟩⟩
+  toFun r := ⟨fun i => (r.val i : ℂ), ⟨r.val, r.property, rfl⟩⟩
   invFun
     z :=
-    ⟨fun i => (z.1 i).re, by
-      obtain ⟨r, hr, hz⟩ := z.2
+    ⟨fun i => (z.val i).re, by
+      obtain ⟨r, hr, hz⟩ := z.property
       intro i
       rw [hz]
       exact hr i⟩
@@ -2099,18 +2101,18 @@ private def CuspPositive.orthantComplexHomeomorph :
   right_inv
     z := by
     apply Subtype.ext
-    obtain ⟨r, hr, hz⟩ := z.2
+    obtain ⟨r, hr, hz⟩ := z.property
     simp only [hz, Complex.ofReal_re]
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact
       continuous_pi fun i =>
-        Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtype_val)
+        Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtypeVal)
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact
       continuous_pi fun i =>
-        Complex.continuous_re.comp ((continuous_apply i).comp continuous_subtype_val)
+        Complex.continuous_re.comp ((continuous_apply i).comp continuous_subtypeVal)
 
 private theorem CuspPositive.inclusion_preimage_positivePart (s : ToricFan.Triangle) :
     ToricSpace.inclusion s ⁻¹' ToricSpace.positivePart =
@@ -2121,8 +2123,8 @@ private theorem CuspPositive.inclusion_preimage_positivePart (s : ToricFan.Trian
 private def
     CuspPositive.positiveInclusion (s : ToricFan.Triangle) (r : CuspPositiveRetraction.Orthant) :
     ToricSpace.PositivePart :=
-  ⟨ToricSpace.inclusion s (fun i => (r.1 i : ℂ)),
-    (ToricSpace.inclusion_mem_positivePart_iff s _).mpr ⟨r.1, r.2, rfl⟩⟩
+  ⟨ToricSpace.inclusion s (fun i => (r.val i : ℂ)),
+    (ToricSpace.inclusion_mem_positivePart_iff s _).mpr ⟨r.val, r.property, rfl⟩⟩
 
 private theorem CuspPositive.positiveInclusion_openEmbedding (s : ToricFan.Triangle) :
     Topology.IsOpenEmbedding (positiveInclusion s) := by
@@ -2195,7 +2197,7 @@ private theorem CuspPositive.positiveInclusion_jointly_surjective (x : ToricSpac
 private def
     CuspPositive.positiveOpenTube (ε : ℝ) : TopologicalSpace.Opens ToricSpace.PositivePart :=
   ⟨{x | ‖ToricSpace.time (x : ToricSpace.Space)‖ < ε},
-    isOpen_lt (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val).norm
+    isOpen_lt (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal).norm
       continuous_const⟩
 
 private def
@@ -2256,7 +2258,7 @@ private theorem
 private theorem
     CuspPositive.positiveTubeChart_height_symm (ε : ℝ) (hε : 0 < ε) (s : ToricFan.Triangle)
     {r : CuspPositiveRetraction.Orthant} (hr : r ∈ (positiveTubeChart ε hε s).target) :
-    ‖ToricSpace.time (((positiveTubeChart ε hε s).symm r).1 : ToricSpace.Space)‖ =
+    ‖ToricSpace.time (((positiveTubeChart ε hε s).symm r).val : ToricSpace.Space)‖ =
       CuspPositiveRetraction.height r := by
   have h :=
     congrArg (fun x : ToricSpace.PositivePart => ‖ToricSpace.time (x : ToricSpace.Space)‖)
@@ -2265,7 +2267,7 @@ private theorem
 
 private theorem CuspPositive.positiveTubeChart_height (ε : ℝ) (hε : 0 < ε) (s : ToricFan.Triangle)
     {x : PositiveTube ε} (hx : x ∈ (positiveTubeChart ε hε s).source) :
-    ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ =
+    ‖ToricSpace.time (x.val : ToricSpace.Space)‖ =
       CuspPositiveRetraction.height (positiveTubeChart ε hε s x) := by
   have h := positiveTubeChart_height_symm ε hε s ((positiveTubeChart ε hε s).map_source hx)
   rwa [(positiveTubeChart ε hε s).left_inv hx] at h
@@ -2396,15 +2398,15 @@ private theorem CuspPositive.twistedTranslate_constant_polar (C₀ : Matrix (Fin
 private def
     CuspPositive.closedPositiveTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ) (v : Fin 2 → ℤ)
     (q : ToricSpace.ClosedPositiveTube η) : ToricSpace.ClosedPositiveTube η :=
-  ⟨⟨ToricSpace.twistedTranslate (positiveTwist C₀) v q.1,
-      twistedTranslate_positiveTwist_preserves_positivePart C₀ v q.1.2⟩,
-    by simpa only [ToricSpace.time_twistedTranslate] using q.2⟩
+  ⟨⟨ToricSpace.twistedTranslate (positiveTwist C₀) v q.val,
+      twistedTranslate_positiveTwist_preserves_positivePart C₀ v q.val.property⟩,
+    by simpa only [ToricSpace.time_twistedTranslate] using q.property⟩
 
 @[simp]
 private theorem CuspPositive.closedPositiveTranslate_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (v : Fin 2 → ℤ) (q : ToricSpace.ClosedPositiveTube η) :
-    ((closedPositiveTranslate C₀ η v q).1 : ToricSpace.Space) =
-      ToricSpace.twistedTranslate (positiveTwist C₀) v q.1 :=
+    ((closedPositiveTranslate C₀ η v q).val : ToricSpace.Space) =
+      ToricSpace.twistedTranslate (positiveTwist C₀) v q.val :=
   rfl
 
 private def CuspPositiveRetraction.quotientHeight (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) :
@@ -2445,14 +2447,14 @@ private def CuspPositiveRetraction.closedPositiveSublevelHomeomorph (C₀ : Matr
         CuspPositive.height C₀ ε (CuspPositive.project C₀ ε x) ≤ η } :=
     fun x =>
     by
-    have hx : ToricSpace.time (x.1 : ToricSpace.Space) ∈ Metric.ball 0 ε := by
-      simpa only [Metric.mem_ball, dist_zero_right] using x.2.trans_lt hηε
-    exact ⟨⟨⟨(x.1 : ToricSpace.Space), hx⟩, x.1.2⟩, x.2⟩
+    have hx : ToricSpace.time (x.val : ToricSpace.Space) ∈ Metric.ball 0 ε := by
+      simpa only [Metric.mem_ball, dist_zero_right] using x.property.trans_lt hηε
+    exact ⟨⟨⟨(x.val : ToricSpace.Space), hx⟩, x.val.property⟩, x.property⟩
   let G :
     { x : CuspPositive.PositiveTube ε //
         CuspPositive.height C₀ ε (CuspPositive.project C₀ ε x) ≤ η } →
       ToricSpace.ClosedPositiveTube η :=
-    fun x => ⟨⟨(x.1.1 : ToricSpace.Space), x.1.2⟩, x.2⟩
+    fun x => ⟨⟨(x.val.val : ToricSpace.Space), x.val.property⟩, x.property⟩
   exact
     { toFun := F
       invFun := G
@@ -2460,26 +2462,26 @@ private def CuspPositiveRetraction.closedPositiveSublevelHomeomorph (C₀ : Matr
       right_inv := fun _ => rfl
       continuous_toFun :=
         Continuous.subtype_mk
-          (((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _).subtype_mk _) _
+          (((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _).subtype_mk _) _
       continuous_invFun :=
-        (((continuous_subtype_val.comp continuous_subtype_val).comp
-                  continuous_subtype_val).subtype_mk
+        (((continuous_subtypeVal.comp continuous_subtypeVal).comp
+                  continuous_subtypeVal).subtype_mk
               _).subtype_mk
           _ }
 
 private theorem CuspPositiveRetraction.closedPositiveSublevelHomeomorph_coe
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) {η : ℝ} (hηε : η < ε)
     (x : ToricSpace.ClosedPositiveTube η) :
-    (((closedPositiveSublevelHomeomorph C₀ ε hηε x).1).1 : ToricSpace.Space) =
-      (x.1 : ToricSpace.Space) :=
+    (((closedPositiveSublevelHomeomorph C₀ ε hηε x).val).val : ToricSpace.Space) =
+      (x.val : ToricSpace.Space) :=
   rfl
 
 private theorem CuspPositiveRetraction.closedPositiveSublevelHomeomorph_translate
     (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ) {η : ℝ} (hηε : η < ε) (v : Fin 2 → ℤ)
     (x : ToricSpace.ClosedPositiveTube η) :
     (closedPositiveSublevelHomeomorph C₀ ε hηε
-          (CuspPositive.closedPositiveTranslate C₀ η v x)).1 =
-      CuspPositive.positiveTubeTranslate C₀ ε v (closedPositiveSublevelHomeomorph C₀ ε hηε x).1 :=
+          (CuspPositive.closedPositiveTranslate C₀ η v x)).val =
+      CuspPositive.positiveTubeTranslate C₀ ε v (closedPositiveSublevelHomeomorph C₀ ε hηε x).val :=
   rfl
 
 private theorem CuspPositiveRetraction.positiveCovering (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
@@ -2526,12 +2528,12 @@ private theorem
 private theorem CuspPositiveRetraction.positiveLift_fixed (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (hε1 : ε < 1) (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε)
     (A : CuspRetraction.Patching.LocalCollapse (quotientHeight C₀ ε)) (s : unitInterval)
-    (x : CuspPositive.PositiveTube ε) (hx : ToricSpace.time (x.1 : ToricSpace.Space) = 0) :
+    (x : CuspPositive.PositiveTube ε) (hx : ToricSpace.time (x.val : ToricSpace.Space) = 0) :
     positiveLift C₀ ε hε hε1 hR A (s, x) = x := by
   apply Covering.lift_fixed (positiveCovering C₀ ε hε hε1 hR) A.homotopy A.map_zero x
   intro t
   apply A.fixes_zero
-  change ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ = 0
+  change ‖ToricSpace.time (x.val : ToricSpace.Space)‖ = 0
   simp only [hx, norm_zero]
 
 private theorem
@@ -2539,8 +2541,8 @@ private theorem
     (hε : 0 < ε) (hε1 : ε < 1) (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε)
     (A : CuspRetraction.Patching.LocalCollapse (quotientHeight C₀ ε)) (s : unitInterval)
     (x : CuspPositive.PositiveTube ε) :
-    ‖ToricSpace.time ((positiveLift C₀ ε hε hε1 hR A (s, x)).1 : ToricSpace.Space)‖ ≤
-      ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ :=
+    ‖ToricSpace.time ((positiveLift C₀ ε hε hε1 hR A (s, x)).val : ToricSpace.Space)‖ ≤
+      ‖ToricSpace.time (x.val : ToricSpace.Space)‖ :=
   Covering.lift_height_le (positiveCovering C₀ ε hε hε1 hR) A.homotopy A.map_zero
     (CuspPositive.height C₀ ε) A.nonincreasing s x
 
@@ -2561,8 +2563,8 @@ private theorem
     (hε : 0 < ε) (hε1 : ε < 1) (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε)
     (A : CuspRetraction.Patching.LocalCollapse (quotientHeight C₀ ε)) {η : ℝ} (hηε : η < ε)
     (s : unitInterval) (x : ToricSpace.ClosedPositiveTube η) :
-    ((positiveDeformation C₀ ε hε hε1 hR A hηε (s, x)).1 : ToricSpace.Space) =
-      ((positiveLift C₀ ε hε hε1 hR A (s, (closedPositiveSublevelHomeomorph C₀ ε hηε x).1)).1 :
+    ((positiveDeformation C₀ ε hε hε1 hR A hηε (s, x)).val : ToricSpace.Space) =
+      ((positiveLift C₀ ε hε hε1 hR A (s, (closedPositiveSublevelHomeomorph C₀ ε hηε x).val)).val :
         ToricSpace.Space) :=
   rfl
 
@@ -2583,16 +2585,16 @@ private theorem
     (hε : 0 < ε) (hε1 : ε < 1) (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε)
     (A : CuspRetraction.Patching.LocalCollapse (quotientHeight C₀ ε)) {η : ℝ} (hηε : η < ε)
     (s : unitInterval) (x : ToricSpace.ClosedPositiveTube η)
-    (hx : ToricSpace.time (x.1 : ToricSpace.Space) = 0) :
+    (hx : ToricSpace.time (x.val : ToricSpace.Space) = 0) :
     positiveDeformation C₀ ε hε hε1 hR A hηε (s, x) = x := by
   apply Subtype.ext
   apply Subtype.ext
   rw [positiveDeformation_coe]
   have hy := (congrArg ToricSpace.time (closedPositiveSublevelHomeomorph_coe C₀ ε hηε x)).trans hx
   have he :=
-    positiveLift_fixed C₀ ε hε hε1 hR A s (closedPositiveSublevelHomeomorph C₀ ε hηε x).1 hy
+    positiveLift_fixed C₀ ε hε hε1 hR A s (closedPositiveSublevelHomeomorph C₀ ε hηε x).val hy
   exact
-    (congrArg (fun y : CuspPositive.PositiveTube ε => (y.1 : ToricSpace.Space)) he).trans
+    (congrArg (fun y : CuspPositive.PositiveTube ε => (y.val : ToricSpace.Space)) he).trans
       (closedPositiveSublevelHomeomorph_coe C₀ ε hηε x)
 
 private theorem
@@ -2601,9 +2603,9 @@ private theorem
     (hR : ToricSpace.SmallDrift (CuspPositive.positiveTwist C₀) ε)
     (A : CuspRetraction.Patching.LocalCollapse (quotientHeight C₀ ε)) {η : ℝ} (hηε : η < ε)
     (s : unitInterval) (x : ToricSpace.ClosedPositiveTube η) :
-    ‖ToricSpace.time ((positiveDeformation C₀ ε hε hε1 hR A hηε (s, x)).1 : ToricSpace.Space)‖ ≤
-      ‖ToricSpace.time (x.1 : ToricSpace.Space)‖ :=
-  positiveLift_nonincreasing C₀ ε hε hε1 hR A s (closedPositiveSublevelHomeomorph C₀ ε hηε x).1
+    ‖ToricSpace.time ((positiveDeformation C₀ ε hε hε1 hR A hηε (s, x)).val : ToricSpace.Space)‖ ≤
+      ‖ToricSpace.time (x.val : ToricSpace.Space)‖ :=
+  positiveLift_nonincreasing C₀ ε hε hε1 hR A s (closedPositiveSublevelHomeomorph C₀ ε hηε x).val
 
 private theorem
     CuspPositiveRetraction.positiveDeformation_one_central (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -2612,17 +2614,17 @@ private theorem
     (A : CuspRetraction.Patching.LocalCollapse (quotientHeight C₀ ε)) {η : ℝ} (hηε : η < ε)
     (hA : {x | CuspPositive.height C₀ ε x ≤ η} ⊆ A.collapseSet)
     (x : ToricSpace.ClosedPositiveTube η) :
-    ToricSpace.time ((positiveDeformation C₀ ε hε hε1 hR A hηε (1, x)).1 : ToricSpace.Space) =
+    ToricSpace.time ((positiveDeformation C₀ ε hε hε1 hR A hηε (1, x)).val : ToricSpace.Space) =
       0 := by
   apply norm_eq_zero.mp
   rw [positiveDeformation_coe]
   change
     CuspPositive.height C₀ ε
         (CuspPositive.project C₀ ε
-          (positiveLift C₀ ε hε hε1 hR A (1, (closedPositiveSublevelHomeomorph C₀ ε hηε x).1))) =
+          (positiveLift C₀ ε hε hε1 hR A (1, (closedPositiveSublevelHomeomorph C₀ ε hηε x).val))) =
       0
   rw [positiveLift_projection]
-  exact A.map_one_zero _ (hA (closedPositiveSublevelHomeomorph C₀ ε hηε x).2)
+  exact A.map_one_zero _ (hA (closedPositiveSublevelHomeomorph C₀ ε hηε x).property)
 
 private theorem
     CuspPositiveRetraction.positiveDeformation_equivariant (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
@@ -2653,14 +2655,14 @@ private theorem CuspPositiveRetraction.exists_positive_closed_deformation_below
                     ToricSpace.ClosedPositiveTube η),
                   (∀ q, P (0, q) = q) ∧
                     (∀ s q,
-                      ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q) ∧
-                      (∀ q, ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0) ∧
+                      ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q) ∧
+                      (∀ q, ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0) ∧
                         (∀ s v q,
                             P (s, CuspPositive.closedPositiveTranslate C₀ η v q) =
                               CuspPositive.closedPositiveTranslate C₀ η v (P (s, q))) ∧
                           (∀ s q,
-                            ‖ToricSpace.time ((P (s, q)).1 : ToricSpace.Space)‖ ≤
-                              ‖ToricSpace.time (q.1 : ToricSpace.Space)‖) := by
+                            ‖ToricSpace.time ((P (s, q)).val : ToricSpace.Space)‖ ≤
+                              ‖ToricSpace.time (q.val : ToricSpace.Space)‖) := by
   obtain ⟨η₀, hη₀, hη₀ε, A, hA⟩ := exists_positiveQuotient_collapse C₀ ε hε hε1 hR
   refine ⟨η₀, hη₀, hη₀ε, ?_⟩
   intro η _hη hηη₀
@@ -2680,20 +2682,20 @@ private def
   ⟨ToricSpace.compactTorusAction u x,
     by
     rw [ToricSpace.norm_time_compactTorusAction]
-    exact x.2⟩
+    exact x.property⟩
 
 private theorem
     CuspRetraction.closedCompactAction_closedPolarMap (η : ℝ) (u v : ToricSpace.CompactTorus)
     (q : ToricSpace.ClosedPositiveTube η) :
     closedCompactAction η u (ToricSpace.closedPolarMap η (v, q)) =
       ToricSpace.closedPolarMap η (u * v, q) :=
-  Subtype.ext (ToricSpace.compactTorusAction_mul u v q.1)
+  Subtype.ext (ToricSpace.compactTorusAction_mul u v q.val)
 
 private theorem CuspRetraction.positiveHomotopy_polar_compatible {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (u v : ToricSpace.CompactTorus) (q r : ToricSpace.ClosedPositiveTube η)
     (h : ToricSpace.closedPolarMap η (u, q) = ToricSpace.closedPolarMap η (v, r)) :
     ToricSpace.closedPolarMap η (u, P (s, q)) = ToricSpace.closedPolarMap η (v, P (s, r)) := by
@@ -2701,13 +2703,14 @@ private theorem CuspRetraction.positiveHomotopy_polar_compatible {η : ℝ}
     apply Subtype.ext
     apply Subtype.ext
     have hm :
-      ToricSpace.modulus (ToricSpace.compactTorusAction u q.1) =
-        ToricSpace.modulus (ToricSpace.compactTorusAction v r.1) :=
+      ToricSpace.modulus (ToricSpace.compactTorusAction u q.val) =
+        ToricSpace.modulus (ToricSpace.compactTorusAction v r.val) :=
       congrArg (fun x : ClosedTube η => ToricSpace.modulus (x : ToricSpace.Space)) h
-    rwa [ToricSpace.modulus_compactTorusAction, ToricSpace.modulus_compactTorusAction, q.1.2,
-      r.1.2] at hm
+    rwa [ToricSpace.modulus_compactTorusAction, ToricSpace.modulus_compactTorusAction,
+        q.val.property,
+      r.val.property] at hm
   subst r
-  by_cases hq : ToricSpace.time (q.1 : ToricSpace.Space) = 0
+  by_cases hq : ToricSpace.time (q.val : ToricSpace.Space) = 0
   · rw [hfix s q hq]
     exact h
   · have huv : u = v :=
@@ -2732,7 +2735,7 @@ private theorem CuspRetraction.polarSpread_closedPolarMap {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (p : ToricSpace.CompactTorus × ToricSpace.ClosedPositiveTube η) :
     polarSpread P s (ToricSpace.closedPolarMap η p) =
       ToricSpace.closedPolarMap η (p.1, P (s, p.2)) := by
@@ -2751,7 +2754,7 @@ private theorem CuspRetraction.polarSpread_continuous {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q) :
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q) :
     Continuous (fun p : unitInterval × ClosedTube η => polarSpread P p.1 p.2) := by
   apply (ToricSpace.closedPolarMap_isQuotientMap η).continuous_lift_prod_right
   have h :
@@ -2767,7 +2770,7 @@ private theorem CuspRetraction.polarSpread_compactTorus_equivariant {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (u : ToricSpace.CompactTorus) (x : ClosedTube η) :
     polarSpread P s (closedCompactAction η u x) = closedCompactAction η u (polarSpread P s x) := by
   obtain ⟨⟨v, q⟩, rfl⟩ := ToricSpace.closedPolarMap_surjective η x
@@ -2778,7 +2781,7 @@ private theorem CuspRetraction.polarSpread_zero {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (hzero : ∀ q : ToricSpace.ClosedPositiveTube η, P (0, q) = q) (x : ClosedTube η) :
     polarSpread P 0 x = x := by
   obtain ⟨p, rfl⟩ := ToricSpace.closedPolarMap_surjective η x
@@ -2788,13 +2791,13 @@ private theorem CuspRetraction.polarSpread_fixed {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (x : ClosedTube η) (hx : ToricSpace.time (x : ToricSpace.Space) = 0) :
     polarSpread P s x = x := by
   obtain ⟨⟨u, q⟩, rfl⟩ := ToricSpace.closedPolarMap_surjective η x
-  have hq : ToricSpace.time (q.1 : ToricSpace.Space) = 0 := by
+  have hq : ToricSpace.time (q.val : ToricSpace.Space) = 0 := by
     have hn := congrArg Norm.norm hx
-    change ‖ToricSpace.time (ToricSpace.compactTorusAction u q.1)‖ = ‖(0 : ℂ)‖ at hn
+    change ‖ToricSpace.time (ToricSpace.compactTorusAction u q.val)‖ = ‖(0 : ℂ)‖ at hn
     rw [ToricSpace.norm_time_compactTorusAction, norm_zero] at hn
     exact norm_eq_zero.mp hn
   rw [polarSpread_closedPolarMap P hfix, hfix s q hq]
@@ -2803,14 +2806,14 @@ private theorem CuspRetraction.polarSpread_one_central {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (hone :
       ∀ q : ToricSpace.ClosedPositiveTube η,
-        ToricSpace.time ((P (1, q)).1 : ToricSpace.Space) = 0)
+        ToricSpace.time ((P (1, q)).val : ToricSpace.Space) = 0)
     (x : ClosedTube η) : ToricSpace.time (polarSpread P 1 x : ToricSpace.Space) = 0 := by
   obtain ⟨⟨u, q⟩, rfl⟩ := ToricSpace.closedPolarMap_surjective η x
   rw [polarSpread_closedPolarMap P hfix]
-  change ToricSpace.time (ToricSpace.compactTorusAction u ((P (1, q)).1 : ToricSpace.Space)) = 0
+  change ToricSpace.time (ToricSpace.compactTorusAction u ((P (1, q)).val : ToricSpace.Space)) = 0
   simp only [ToricSpace.compactTorusAction, ToricSpace.time_torusAction, hone q,
     MulZeroClass.mul_zero]
 
@@ -2820,21 +2823,21 @@ private abbrev CuspRetraction.CentralFibre :=
 private def
     CuspRetraction.centralIntoClosedTube (η : ℝ) (hη : 0 ≤ η) : C(CentralFibre, ClosedTube η)
     where
-  toFun x := ⟨x, by rw [x.2, norm_zero]; exact hη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun x := ⟨x, by rw [x.property, norm_zero]; exact hη⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem CuspPositive.closedTranslate_closedPolarMap (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (η : ℝ)
     (v : Fin 2 → ℤ) (u : ToricSpace.CompactTorus) (q : ToricSpace.ClosedPositiveTube η) :
     CuspRetraction.closedTranslate (fun _ => C₀) η v (ToricSpace.closedPolarMap η (u, q)) =
       ToricSpace.closedPolarMap η (phaseTransform C₀ v u, closedPositiveTranslate C₀ η v q) :=
-  Subtype.ext (twistedTranslate_constant_polar C₀ v u q.1)
+  Subtype.ext (twistedTranslate_constant_polar C₀ v u q.val)
 
 private theorem
     CuspRetraction.polarSpread_frozen_equivariant (C₀ : Matrix (Fin 2) (Fin 2) ℂ) {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (hequiv :
       ∀ (s : unitInterval) (v : Fin 2 → ℤ) (q : ToricSpace.ClosedPositiveTube η),
         P (s, CuspPositive.closedPositiveTranslate C₀ η v q) =
@@ -2850,11 +2853,11 @@ private theorem CuspRetraction.polarSpread_norm_time_le {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (hmono :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ‖ToricSpace.time ((P (s, q)).1 : ToricSpace.Space)‖ ≤
-          ‖ToricSpace.time (q.1 : ToricSpace.Space)‖)
+        ‖ToricSpace.time ((P (s, q)).val : ToricSpace.Space)‖ ≤
+          ‖ToricSpace.time (q.val : ToricSpace.Space)‖)
     (s : unitInterval) (x : ClosedTube η) :
     ‖ToricSpace.time (polarSpread P s x : ToricSpace.Space)‖ ≤
       ‖ToricSpace.time (x : ToricSpace.Space)‖ := by
@@ -2890,7 +2893,7 @@ private theorem CuspRetraction.polarSpread_fibre_torus_equivariant {η : ℝ}
     (P : C(unitInterval × ToricSpace.ClosedPositiveTube η, ToricSpace.ClosedPositiveTube η))
     (hfix :
       ∀ (s : unitInterval) (q : ToricSpace.ClosedPositiveTube η),
-        ToricSpace.time (q.1 : ToricSpace.Space) = 0 → P (s, q) = q)
+        ToricSpace.time (q.val : ToricSpace.Space) = 0 → P (s, q) = q)
     (s : unitInterval) (u : Fin 2 → ℂˣ) (hu : ∀ i, ‖(u i : ℂ)‖ = 1) (x : ClosedTube η) :
     polarSpread P s (closedFibreAction η u x) = closedFibreAction η u (polarSpread P s x) := by
   simpa only [closedCompactAction_compactFibrePhase] using
@@ -3291,8 +3294,8 @@ private abbrev CuspRetraction.QuotientCentralFibre (C : ℂ → Matrix (Fin 2) (
 private def CuspRetraction.quotientCentralIntoClosed (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε η : ℝ)
     (hη : 0 ≤ η) : C(QuotientCentralFibre C ε, ClosedQuotient C ε η)
     where
-  toFun q := ⟨q, by rw [q.2, norm_zero]; exact hη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun q := ⟨q, by rw [q.property, norm_zero]; exact hη⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private noncomputable def CuspRetraction.closedHomotopyDescentRetraction
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hηε : η < ε)
@@ -3307,7 +3310,7 @@ private noncomputable def CuspRetraction.closedHomotopyDescentRetraction
   toFun
     q := ⟨closedHomotopyDescent C hηε H 1 q, closedHomotopyDescent_one_central C hηε H hH hone q⟩
   continuous_toFun :=
-    (continuous_subtype_val.comp
+    (continuous_subtypeVal.comp
           ((closedHomotopyDescent_continuous C hηε H hH hC).comp
             (continuous_const.prodMk continuous_id))).subtype_mk
       _
@@ -3335,7 +3338,8 @@ private theorem CuspRetraction.closedHomotopyDescentRetraction_comp_inclusion
       (q : CuspQuotient.QuotientSpace C ε)
   exact
     congrArg Subtype.val
-      (closedHomotopyDescent_fixed C hηε H hH hfix 1 (quotientCentralIntoClosed C ε η hη q) q.2)
+      (closedHomotopyDescent_fixed C hηε H hH hfix 1 (quotientCentralIntoClosed C ε η hη q)
+          q.property)
 
 private noncomputable def CuspRetraction.closedHomotopyDescentHomotopyRel
     (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) {ε η : ℝ} (hηε : η < ε)
@@ -3445,18 +3449,18 @@ private def CuspCentralHomology.centralIntoOpen (C : ℂ → Matrix (Fin 2) (Fin
     where
   toFun
     q :=
-    ⟨q.1, by
-      rw [q.2, norm_zero]
+    ⟨q.val, by
+      rw [q.property, norm_zero]
       exact hδ⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 private def CuspCentralHomology.openIntoClosed (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ η : ℝ)
     (hδη : δ ≤ η) : C(OpenQuotient C r δ, CuspRetraction.ClosedQuotient C r η)
     where
-  toFun q := ⟨q, q.2.le.trans hδη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun q := ⟨q, q.property.le.trans hδη⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private def
     CuspCentralHomology.restrictClosedRetraction (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ η : ℝ)
@@ -3493,11 +3497,11 @@ private def
   toFun
     p :=
     ⟨H (p.1, openIntoClosed C r δ η hδη p.2),
-      (hmono p.1 (openIntoClosed C r δ η hδη p.2)).trans_lt p.2.2⟩
+      (hmono p.1 (openIntoClosed C r δ η hδη p.2)).trans_lt p.2.property⟩
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         (H.continuous.comp
           (continuous_fst.prodMk ((openIntoClosed C r δ η hδη).continuous.comp continuous_snd)))
   map_zero_left
@@ -3545,7 +3549,7 @@ private def
     CuspCentralHomology.centralIntoSmallerQuotient (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (r δ : ℝ)
     (hδ : 0 < δ) (hδr : δ ≤ r) (hC : ∀ i j, ContDiffOn ℂ ω (fun z => C z i j) (Metric.ball 0 r)) :
     C(CuspRetraction.QuotientCentralFibre C r, CuspQuotient.QuotientSpace C δ) :=
-  ((openQuotientRadiusHomeomorph C hδr hC).symm :
+  ((openQuotientRadiusHomeomorph C hδr hC).symm.toContinuousMap :
         C(OpenQuotient C r δ, CuspQuotient.QuotientSpace C δ)).comp
     (centralIntoOpen C r δ hδ)
 
@@ -3567,7 +3571,8 @@ private theorem
   intro δ hδ hδδ₀ hδr
   obtain ⟨R, hR, H, hmono⟩ := hex δ₀ hδ₀ le_rfl
   let e := openCentralHomotopyEquiv C r δ δ₀ hδ hδδ₀ R hR H hmono
-  refine ⟨e.trans (openQuotientRadiusHomeomorph C hδr hC).symm.toHomotopyEquiv, rfl⟩
+  refine ⟨e.trans (openQuotientRadiusHomeomorph C hδr hC).symm.toHomotopyEquiv, ?_⟩
+  rfl
 
 private abbrev CuspPositiveRetraction.PositiveCentralFibre :=
   { q : ToricSpace.PositivePart // ToricSpace.time (q : ToricSpace.Space) = 0 }
@@ -3575,8 +3580,8 @@ private abbrev CuspPositiveRetraction.PositiveCentralFibre :=
 private def CuspPositiveRetraction.positiveCentralInclusion (η : ℝ) (hη : 0 ≤ η) :
     C(PositiveCentralFibre, ToricSpace.ClosedPositiveTube η)
     where
-  toFun q := ⟨q.1, by rw [q.2, norm_zero]; exact hη⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  toFun q := ⟨q.val, by rw [q.property, norm_zero]; exact hη⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 private theorem CuspCollapse.exists_compactFibreAction_modulus {x : ToricSpace.Space}
     (hx : ToricSpace.time x = 0) :
@@ -3608,44 +3613,44 @@ private theorem CuspCollapse.exists_compactFibreAction_modulus {x : ToricSpace.S
 
 private theorem CuspCollapse.positiveCentral_isClosed :
     IsClosed {q : ToricSpace.PositivePart | ToricSpace.time (q : ToricSpace.Space) = 0} :=
-  isClosed_eq (ToricSpace.time_holomorphic.continuous.comp continuous_subtype_val)
+  isClosed_eq (ToricSpace.time_holomorphic.continuous.comp continuous_subtypeVal)
     continuous_const
 
 private theorem CuspCollapse.positiveCentralVal_isClosedEmbedding :
     Topology.IsClosedEmbedding
-      (fun q : CuspPositiveRetraction.PositiveCentralFibre => (q.1 : ToricSpace.Space)) :=
+      (fun q : CuspPositiveRetraction.PositiveCentralFibre => (q.val : ToricSpace.Space)) :=
   ToricSpace.positivePart_isClosed.isClosedEmbedding_subtypeVal.comp
     positiveCentral_isClosed.isClosedEmbedding_subtypeVal
 
 private def CuspCollapse.centralPolarMap
     (p : ToricSpace.CompactFibreTorus × CuspPositiveRetraction.PositiveCentralFibre) :
     CuspRetraction.CentralFibre :=
-  ⟨ToricSpace.compactFibreAction p.1 (p.2.1 : ToricSpace.Space), by
-    rw [ToricSpace.time_compactFibreAction, p.2.2]⟩
+  ⟨ToricSpace.compactFibreAction p.1 (p.2.val : ToricSpace.Space), by
+    rw [ToricSpace.time_compactFibreAction, p.2.property]⟩
 
 @[simp]
 private theorem CuspCollapse.centralPolarMap_coe
     (p : ToricSpace.CompactFibreTorus × CuspPositiveRetraction.PositiveCentralFibre) :
     (centralPolarMap p : ToricSpace.Space) =
-      ToricSpace.compactFibreAction p.1 (p.2.1 : ToricSpace.Space) :=
+      ToricSpace.compactFibreAction p.1 (p.2.val : ToricSpace.Space) :=
   rfl
 
 private theorem CuspCollapse.centralPolarMap_continuous : Continuous centralPolarMap :=
   (ToricSpace.compactFibreAction_continuous.comp
         (continuous_fst.prodMk
-          ((continuous_subtype_val.comp continuous_subtype_val).comp continuous_snd))).subtype_mk
+          ((continuous_subtypeVal.comp continuous_subtypeVal).comp continuous_snd))).subtype_mk
     _
 
 private theorem CuspCollapse.modulus_centralPolarMap
     (p : ToricSpace.CompactFibreTorus × CuspPositiveRetraction.PositiveCentralFibre) :
-    ToricSpace.modulus (centralPolarMap p : ToricSpace.Space) = (p.2.1 : ToricSpace.Space) := by
+    ToricSpace.modulus (centralPolarMap p : ToricSpace.Space) = (p.2.val : ToricSpace.Space) := by
   rw [centralPolarMap_coe, ToricSpace.modulus_compactFibreAction]
-  exact p.2.1.2
+  exact p.2.val.property
 
 private def CuspCollapse.centralModulus (x : CuspRetraction.CentralFibre) :
     CuspPositiveRetraction.PositiveCentralFibre :=
   ⟨ToricSpace.modulusRetraction x, by
-    simp only [ToricSpace.modulusRetraction_coe, ToricSpace.time_modulus, x.2, norm_zero,
+    simp only [ToricSpace.modulusRetraction_coe, ToricSpace.time_modulus, x.property, norm_zero,
       Complex.ofReal_zero]⟩
 
 @[simp]
@@ -3656,14 +3661,14 @@ private theorem CuspCollapse.centralModulus_centralPolarMap
 
 private theorem CuspCollapse.centralPolarMap_surjective : Function.Surjective centralPolarMap := by
   intro x
-  obtain ⟨u, hu⟩ := exists_compactFibreAction_modulus x.2
+  obtain ⟨u, hu⟩ := exists_compactFibreAction_modulus x.property
   exact ⟨(u, centralModulus x), Subtype.ext hu⟩
 
 private theorem CuspCollapse.centralPolarMap_isProperMap : IsProperMap centralPolarMap := by
   have hinc :
     IsProperMap
       (fun p : ToricSpace.CompactFibreTorus × CuspPositiveRetraction.PositiveCentralFibre =>
-        (p.1, (p.2.1 : ToricSpace.Space))) :=
+        (p.1, (p.2.val : ToricSpace.Space))) :=
     ((Homeomorph.refl ToricSpace.CompactFibreTorus).isClosedEmbedding.prodMap
         positiveCentralVal_isClosedEmbedding).isProperMap
   have hcomp :
@@ -3671,7 +3676,7 @@ private theorem CuspCollapse.centralPolarMap_isProperMap : IsProperMap centralPo
       ((Subtype.val : CuspRetraction.CentralFibre → ToricSpace.Space) ∘ centralPolarMap) :=
     ToricSpace.compactFibreAction_isProperMap.comp hinc
   exact
-    isProperMap_of_comp_of_inj centralPolarMap_continuous continuous_subtype_val hcomp
+    isProperMap_of_comp_of_inj centralPolarMap_continuous continuous_subtypeVal hcomp
       Subtype.val_injective
 
 private theorem CuspCollapse.centralPolarMap_isClosedMap : IsClosedMap centralPolarMap :=
@@ -3686,7 +3691,7 @@ private theorem CuspCollapse.centralPolarMap_eq_iff
     centralPolarMap p = centralPolarMap q ↔
       p.2 = q.2 ∧
         p.1⁻¹ * q.1 ∈
-          MulAction.stabilizer ToricSpace.CompactFibreTorus (p.2.1 : ToricSpace.Space) := by
+          MulAction.stabilizer ToricSpace.CompactFibreTorus (p.2.val : ToricSpace.Space) := by
   rcases p with ⟨u, x⟩
   rcases q with ⟨v, y⟩
   constructor
@@ -3696,7 +3701,7 @@ private theorem CuspCollapse.centralPolarMap_eq_iff
     subst y
     refine ⟨rfl, ?_⟩
     rw [MulAction.mem_stabilizer_iff]
-    have he : u • (x.1 : ToricSpace.Space) = v • (x.1 : ToricSpace.Space) :=
+    have he : u • (x.val : ToricSpace.Space) = v • (x.val : ToricSpace.Space) :=
       congrArg Subtype.val h
     rw [SemigroupAction.mul_smul, ← he, inv_smul_smul]
   · rintro ⟨hxy, h⟩
@@ -3704,7 +3709,7 @@ private theorem CuspCollapse.centralPolarMap_eq_iff
     subst y
     have hs := congrArg (fun z : ToricSpace.Space => u • z) (MulAction.mem_stabilizer_iff.mp h)
     apply Subtype.ext
-    change u • (x.1 : ToricSpace.Space) = v • (x.1 : ToricSpace.Space)
+    change u • (x.val : ToricSpace.Space) = v • (x.val : ToricSpace.Space)
     simpa only [smul_smul, mul_inv_cancel_left] using hs.symm
 
 private def CuspCollapse.deckFibrePhase (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℤ) :
@@ -3739,34 +3744,34 @@ private theorem CuspCollapse.phaseTransform_compactFibrePhase (C₀ : Matrix (Fi
 private def CuspCollapse.positiveCentralTranslate (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℤ)
     (q : CuspPositiveRetraction.PositiveCentralFibre) :
     CuspPositiveRetraction.PositiveCentralFibre :=
-  ⟨⟨ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.1 : ToricSpace.Space),
-      CuspPositive.twistedTranslate_positiveTwist_preserves_positivePart C₀ v q.1.2⟩,
-    by rw [ToricSpace.time_twistedTranslate, q.2]⟩
+  ⟨⟨ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.val : ToricSpace.Space),
+      CuspPositive.twistedTranslate_positiveTwist_preserves_positivePart C₀ v q.val.property⟩,
+    by rw [ToricSpace.time_twistedTranslate, q.property]⟩
 
 @[simp]
 private theorem
     CuspCollapse.positiveCentralTranslate_coe (C₀ : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℤ)
     (q : CuspPositiveRetraction.PositiveCentralFibre) :
-    ((positiveCentralTranslate C₀ v q).1 : ToricSpace.Space) =
-      ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.1 : ToricSpace.Space) :=
+    ((positiveCentralTranslate C₀ v q).val : ToricSpace.Space) =
+      ToricSpace.twistedTranslate (CuspPositive.positiveTwist C₀) v (q.val : ToricSpace.Space) :=
   rfl
 
 @[simp]
 private theorem CuspCollapse.positiveCentralTranslate_zero (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (q : CuspPositiveRetraction.PositiveCentralFibre) : positiveCentralTranslate C₀ 0 q = q :=
-  Subtype.ext (Subtype.ext (ToricSpace.twistedTranslate_zero (CuspPositive.positiveTwist C₀) q.1))
+  Subtype.ext (Subtype.ext (ToricSpace.twistedTranslate_zero (CuspPositive.positiveTwist C₀) q.val))
 
 private theorem CuspCollapse.positiveCentralTranslate_add (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (v w : Fin 2 → ℤ) (q : CuspPositiveRetraction.PositiveCentralFibre) :
     positiveCentralTranslate C₀ v (positiveCentralTranslate C₀ w q) =
       positiveCentralTranslate C₀ (v + w) q :=
   Subtype.ext
-    (Subtype.ext (ToricSpace.twistedTranslate_add (CuspPositive.positiveTwist C₀) v w q.1))
+    (Subtype.ext (ToricSpace.twistedTranslate_add (CuspPositive.positiveTwist C₀) v w q.val))
 
 private theorem CuspCollapse.positiveCentralTranslate_continuous (C₀ : Matrix (Fin 2) (Fin 2) ℂ)
     (v : Fin 2 → ℤ) : Continuous (positiveCentralTranslate C₀ v) :=
   (((ToricSpace.centralTranslationHomeomorph (CuspPositive.positiveTwist C₀) v).continuous.comp
-            (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk
+            (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk
         _).subtype_mk
     _
 
@@ -3799,12 +3804,12 @@ private theorem CuspCollapse.centralPolarMap_phaseDeckMap (C : ℂ → Matrix (F
     (p : ToricSpace.CompactFibreTorus × CuspPositiveRetraction.PositiveCentralFibre) :
     (centralPolarMap (phaseDeckMap (C 0) v p) : ToricSpace.Space) =
       ToricSpace.twistedTranslate C v (centralPolarMap p : ToricSpace.Space) := by
-  rw [twistedTranslate_central_eq_constant C v (centralPolarMap p).2]
+  rw [twistedTranslate_central_eq_constant C v (centralPolarMap p).property]
   change
     ToricSpace.compactFibreAction (deckFibrePhase (C 0) v * p.1)
-        ((positiveCentralTranslate (C 0) v p.2).1 : ToricSpace.Space) =
+        ((positiveCentralTranslate (C 0) v p.2).val : ToricSpace.Space) =
       ToricSpace.twistedTranslate (fun _ => C 0) v
-        (ToricSpace.compactFibreAction p.1 (p.2.1 : ToricSpace.Space))
+        (ToricSpace.compactFibreAction p.1 (p.2.val : ToricSpace.Space))
   rw [ToricSpace.compactFibreAction_eq_compact, ToricSpace.compactFibreAction_eq_compact,
     CuspPositive.twistedTranslate_constant_polar, phaseTransform_compactFibrePhase]
   rfl
@@ -3833,9 +3838,9 @@ private noncomputable def CuspCollapse.centralProject (C : ℂ → Matrix (Fin 2
   ⟨CuspQuotient.quotientMap C ε
       ⟨x, by
         change ToricSpace.time (x : ToricSpace.Space) ∈ Metric.ball 0 ε
-        rw [x.2]
+        rw [x.property]
         simpa only [Metric.mem_ball, dist_self] using hε⟩,
-    x.2⟩
+    x.property⟩
 
 private theorem CuspCollapse.centralProject_eq_comp (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) :
@@ -3847,7 +3852,7 @@ private theorem CuspCollapse.centralProject_eq_comp (C : ℂ → Matrix (Fin 2) 
 private theorem CuspCollapse.centralProject_continuous (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) : Continuous (centralProject C ε hε) := by
   apply Continuous.subtype_mk
-  exact (CuspQuotient.quotientMap_continuous C ε).comp (continuous_subtype_val.subtype_mk _)
+  exact (CuspQuotient.quotientMap_continuous C ε).comp (continuous_subtypeVal.subtype_mk _)
 
 private theorem CuspCollapse.centralProject_surjective (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) : Function.Surjective (centralProject C ε hε) := by
@@ -3914,7 +3919,7 @@ private def CuspCollapse.centralCollapseRelation (C₀ : Matrix (Fin 2) (Fin 2) 
   ∃ v : Fin 2 → ℤ,
     p.2 = positiveCentralTranslate C₀ v q.2 ∧
       p.1⁻¹ * (deckFibrePhase C₀ v * q.1) ∈
-        MulAction.stabilizer ToricSpace.CompactFibreTorus (p.2.1 : ToricSpace.Space)
+        MulAction.stabilizer ToricSpace.CompactFibreTorus (p.2.val : ToricSpace.Space)
 
 private theorem CuspCollapse.centralCollapseMap_eq_iff (C : ℂ → Matrix (Fin 2) (Fin 2) ℂ) (ε : ℝ)
     (hε : 0 < ε) (p q : PhasePositiveSpace) :

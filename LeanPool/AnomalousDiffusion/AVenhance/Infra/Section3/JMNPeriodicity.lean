@@ -21,12 +21,12 @@ open AVenhance
 
 /-- Translate an odd integer index by four, preserving its parity. -/
 def JMNPeriodicity.oddIndexShiftFour : {k : ℤ // Odd k} ≃ {k : ℤ // Odd k} where
-  toFun k := ⟨k.1 + 4, by
-    rcases k.2 with ⟨z, hz⟩
+  toFun k := ⟨k.val + 4, by
+    rcases k.property with ⟨z, hz⟩
     refine ⟨z + 2, ?_⟩
     omega⟩
-  invFun k := ⟨k.1 - 4, by
-    rcases k.2 with ⟨z, hz⟩
+  invFun k := ⟨k.val - 4, by
+    rcases k.property with ⟨z, hz⟩
     refine ⟨z - 2, ?_⟩
     omega⟩
   left_inv k := by
@@ -39,9 +39,9 @@ def JMNPeriodicity.oddIndexShiftFour : {k : ℤ // Odd k} ≃ {k : ℤ // Odd k}
 /-- One odd-index matrix term in the cutoff-derivative moment sum. -/
 def JMNPeriodicity.jMNSummand {β : ℝ} (I : Ingredients β) (m n : ℕ)
     (k : {k : ℤ // Odd k}) (t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  (I.zetaMK m k.1 t * iteratedDeriv n (I.zetaMK m k.1) t) •
-    ((if k.1 % 4 = 1 then !![0, 0; 0, 1] else 0) +
-      (if k.1 % 4 = 3 then !![1, 0; 0, 0] else 0) :
+  (I.zetaMK m k.val t * iteratedDeriv n (I.zetaMK m k.val) t) •
+    ((if k.val % 4 = 1 then !![0, 0; 0, 1] else 0) +
+      (if k.val % 4 = 3 then !![1, 0; 0, 0] else 0) :
         Matrix (Fin 2) (Fin 2) ℝ)
 
 theorem JMNPeriodicity.zetaMK_add_four {β : ℝ} (I : Ingredients β) {m : ℕ}
@@ -75,9 +75,9 @@ theorem JMNPeriodicity.jMNSummand_shift {β : ℝ} (I : Ingredients β)
     {m n : ℕ} (k : {k : ℤ // Odd k}) (t : ℝ) :
     JMNPeriodicity.jMNSummand I m n (JMNPeriodicity.oddIndexShiftFour k) (t + 4 * tau β I.Λ m) =
       JMNPeriodicity.jMNSummand I m n k t := by
-  have hz := JMNPeriodicity.zetaMK_add_four I (m := m) k.1 t
-  have hd := JMNPeriodicity.iteratedDeriv_zetaMK_add_four I (m := m) (n := n) k.1 t
-  have hmod : (k.1 + 4) % 4 = k.1 % 4 := by omega
+  have hz := JMNPeriodicity.zetaMK_add_four I (m := m) k.val t
+  have hd := JMNPeriodicity.iteratedDeriv_zetaMK_add_four I (m := m) (n := n) k.val t
+  have hmod : (k.val + 4) % 4 = k.val % 4 := by omega
   simp [JMNPeriodicity.jMNSummand, JMNPeriodicity.oddIndexShiftFour, hz, hd, hmod]
 
 /-- Each explicit coefficient `j_{m,n}` has period `4τ_m`. -/

@@ -189,7 +189,7 @@ theorem integrable_Q_density_pow_of_polynomial {β : PositiveReal} {n : ℕ}
       (normalization β (n - k.val) * weight β M.val x k γ / Z M x k) ^ p =
         (normalization β (n - k.val) / Z M x k) ^ p *
           Real.exp ((p : ℝ) * β.val * H M.val x k γ) := by
-    rw [weight, mul_div_right_comm, mul_pow, ← Real.exp_nat_mul]
+    rw [weight, mul_div_right_comm, mul_pow, ← Real.exp_natCast_mul]
     congr 2
     ring
   simpa only [zero_mul, zero_add, hh] using

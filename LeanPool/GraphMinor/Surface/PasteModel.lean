@@ -52,7 +52,7 @@ theorem glue_model {S S' : Type u} [TopologicalSpace S] [TopologicalSpace S']
     obtain ⟨x, -, rfl⟩ := hC
     exact connectedComponentIn_subset _ _
   let ψ : S ⊕ Δ → S' := Sum.elim ι Subtype.val
-  have hψc : Continuous ψ := hι.continuous.sumElim continuous_subtype_val
+  have hψc : Continuous ψ := hι.continuous.sumElim continuous_subtypeVal
   have hF : ∀ x ∈ ι '' C, x ∈ Δ := fun x hx => (hm ▸ hx : x ∈ range ι ∩ Δ).2
   let B : Set Δ := Subtype.val ⁻¹' (ι '' C)
   have hY : IsSurface (S ⊕ Δ) := ⟨inferInstance, inferInstance, fun x => by
@@ -85,12 +85,12 @@ theorem glue_model {S S' : Type u} [TopologicalSpace S] [TopologicalSpace S']
       · exact ⟨.inr ⟨x, h1⟩, rfl⟩
     · rintro (x | x) hx (y | y) hy he
       · rw [hι.injective he]
-      · exact absurd (hm ▸ (⟨⟨x, rfl⟩, he ▸ y.2⟩ : ψ (.inl x) ∈ range ι ∩ Δ)) hx
+      · exact absurd (hm ▸ (⟨⟨x, rfl⟩, he ▸ y.property⟩ : ψ (.inl x) ∈ range ι ∩ Δ)) hx
       · have h2 : ι y ∈ Δ := by
-          have h3 : ψ (.inr x) = x.1 := rfl
+          have h3 : ψ (.inr x) = x.val := rfl
           have h4 : ψ (.inl y) = ι y := rfl
           rw [← h4, ← he, h3]
-          exact x.2
+          exact x.property
         exact absurd (show ι y ∈ ι '' C from hm ▸ ⟨⟨y, rfl⟩, h2⟩) hy
       · rw [Subtype.ext he]
     · rintro _ ⟨x, hx, rfl⟩
@@ -147,7 +147,7 @@ theorem glue_model {S S' : Type u} [TopologicalSpace S] [TopologicalSpace S']
       (hpre ▸ .inr hx))
   have hne : Nonempty S' := by
     obtain ⟨φ'⟩ := hOF
-    exact ⟨(φ' 1).1⟩
+    exact ⟨(φ' 1).val⟩
   obtain ⟨hN₁, hL₁⟩ := erase_facts c i
   obtain ⟨hN₂, hL₂⟩ := erase_facts c₂ j
   obtain ⟨e'⟩ := homeo_of_two_loop hi hj hN₁ hN₂ hL₁ hL₂ hf
@@ -182,7 +182,7 @@ theorem paste_model {S S' : Type u} [TopologicalSpace S] [TopologicalSpace S']
     simpa using h2⟩
   have hcS' : T2Space S' := hS'.2.1
   have hBb : Subtype.val ⁻¹' (ι '' C) ⊆ bd Δ := fun x hx => by
-    have h1 : x.1 ∈ discBd Δ := hb ▸ hx
+    have h1 : x.val ∈ discBd Δ := hb ▸ hx
     obtain ⟨y, hy, he⟩ := h1
     exact Subtype.ext he ▸ hy
   have hOF : IsOArc (ι '' C) := hb ▸ hΔ.isOArc_discBd

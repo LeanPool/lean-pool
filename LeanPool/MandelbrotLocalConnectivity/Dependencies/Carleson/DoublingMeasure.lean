@@ -29,9 +29,9 @@ open scoped NNReal
 
 noncomputable section
 
-lemma seven_le_c : 7 ≤ 𝕔 := by simp [𝕔]
+lemma seven_le_c : 7 ≤ 𝕔 := by simp [𝕔_def]
 
-lemma c_le_100 : 𝕔 ≤ 100 := by simp [𝕔]
+lemma c_le_100 : 𝕔 ≤ 100 := by simp [𝕔_def]
 
 /- To check that the value of `c` is irrelevant, you can take `𝕔 = 7` above, or you can comment
 the previous lines and uncomment the next ones.
@@ -179,7 +179,8 @@ attribute [local instance] fact_isCompact_ball
 
 section FunctionDistances
 
-instance [FunctionDistances 𝕜 X] : ContinuousMapClass (Θ X) X 𝕜 := ⟨fun f ↦ (f : C(X, 𝕜)).2⟩
+instance [FunctionDistances 𝕜 X] : ContinuousMapClass (Θ X) X 𝕜 :=
+    ⟨fun f ↦ (f : C(X, 𝕜)).continuous_toFun⟩
 
 /-- Regard a point as lying in the space equipped with distance scaled by the specified radius. -/
 def toWithFunctionDistance {x : X} {r : ℝ} [FunctionDistances 𝕜 X] :
@@ -188,7 +189,7 @@ def toWithFunctionDistance {x : X} {r : ℝ} [FunctionDistances 𝕜 X] :
 end FunctionDistances
 
 /-- The `ℝ≥0`-valued distance function on `WithFunctionDistance x r`. Preferably use `edist` -/
-notation3 "nndist_{" x ", " r "}" => @nndist (WithFunctionDistance x r) _
+notation3 "nndist_{" x ", " r "}" => @nnDist (WithFunctionDistance x r) _
 /-- The ball with center `x` and radius `r` in `WithFunctionDistance x r`. -/
 notation3 "ball_{" x ", " r "}" => @ball (WithFunctionDistance x r) _ in
 instance nonempty_Space [CompatibleFunctions 𝕜 X A] : Nonempty X := by
@@ -422,7 +423,7 @@ lemma enorm_K_le_ball_complement' [ProperSpace X] [IsFiniteMeasureOnCompacts (vo
     ‖K x y‖ₑ ≤ (kernelBound a / volume (ball x r)).toNNReal := by
   rw [ENNReal.coe_toNNReal ?ne_top]
   case ne_top =>
-    rw [Ne, ENNReal.div_eq_top]
+    rw [Ne, ENNReal.div_eq_top_iff]
     push Not
     simp [ne_of_gt (measure_ball_pos volume x hr)]
   exact enorm_K_le_ball_complement hy

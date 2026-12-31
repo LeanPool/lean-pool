@@ -8,7 +8,6 @@ module
 public import Aesop.BuiltinRules
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Basic.Unique
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Measurability.Init
 import Mathlib.Tactic.NormNum.Abs

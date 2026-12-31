@@ -990,9 +990,9 @@ theorem _root_.ZFSet.ZFInt.outof_inj (x y : {x // x ∈ Int}) : outof x = outof 
 
 end ZFInt
 
-theorem _root_.ZFSet.ZFNat.mem_Nat_sub_one {n : ZFNat} : (n - 1).1 ∈ Nat := by
+theorem _root_.ZFSet.ZFNat.mem_Nat_sub_one {n : ZFNat} : (n - 1).val ∈ Nat := by
   simp_all
-theorem _root_.ZFSet.ZFNat.mem_Nat_sub {n m : ZFNat} : (n - m).1 ∈ Nat := by
+theorem _root_.ZFSet.ZFNat.mem_Nat_sub {n m : ZFNat} : (n - m).val ∈ Nat := by
   simp_all
 theorem mem_Int_empty_not_mem {x : ZFSet} {h : x ∈ Int} : ∅ ∉ x := by
   intro contr
@@ -1018,20 +1018,20 @@ This function maps `ZFInt` to `Int` by taking the first projection of the pair.
 def _root_.ZFSet.ZFInt.into (x : ZFInt) : {x // x ∈ Int} :=
   let ⟨a,b⟩ := x.out
   if a < b then
-    let n := ZFSet.pair ∅ (b-a).1
+    let n := ZFSet.pair ∅ (b-a).val
     have : n ∈ Int := by
       rw [mem_union]
       right
       rw [mem_prod]
-      exact ⟨∅, mem_singleton.mpr rfl, (b-a).1, ZFNat.mem_Nat_sub, rfl⟩
+      exact ⟨∅, mem_singleton.mpr rfl, (b-a).val, ZFNat.mem_Nat_sub, rfl⟩
     ⟨n, this⟩
   else
-    let n := ZFSet.pair (a-b).1 ∅
+    let n := ZFSet.pair (a-b).val ∅
     have : n ∈ Int := by
       rw [mem_union]
       left
       rw [mem_prod]
-      exact ⟨(a-b).1, ZFNat.mem_Nat_sub, ∅, mem_singleton.mpr rfl, rfl⟩
+      exact ⟨(a-b).val, ZFNat.mem_Nat_sub, ∅, mem_singleton.mpr rfl, rfl⟩
     ⟨n, this⟩
 theorem _root_.ZFSet.ZFInt.into_inj_aux (x y : ZFInt) : into x = into y → x.out ≈ y.out := by
   dsimp [into]
@@ -1163,7 +1163,7 @@ instance : Coe {x // x ∈ Int} ZFInt := ⟨instEquivZFIntInt.invFun⟩
 theorem _root_.ZFSet.instEquivZFIntInt.mono_iff (x y : { x // x ∈ Int.{u} }) :
   instEquivZFIntInt.{u}.invFun x < instEquivZFIntInt.{u}.invFun y ↔ x < y := by
   have mono : ∀ a b : ZFInt.{u}, instEquivZFIntInt.{u} a < instEquivZFIntInt.{u} b ↔ a < b :=
-    (Classical.choice ZFInt.exists_mono_bij_zero_eq.{u}).2.2.1
+    (Classical.choice ZFInt.exists_mono_bij_zero_eq.{u}).property.2.1
   have hx : instEquivZFIntInt.{u} (instEquivZFIntInt.{u}.invFun x) = x :=
     instEquivZFIntInt.{u}.apply_symm_apply x
   have hy : instEquivZFIntInt.{u} (instEquivZFIntInt.{u}.invFun y) = y :=

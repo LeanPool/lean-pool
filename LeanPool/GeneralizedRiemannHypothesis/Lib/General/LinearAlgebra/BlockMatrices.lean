@@ -49,13 +49,13 @@ acting on the indices in the image of u. -/
 @[local simp] noncomputable def extendGL : GL r R →* GL n R := Units.map ⟨⟨fun g ↦ 1 + inclMatrix R
   u * (g - 1) * (inclMatrix R u)ᵀ, by simp⟩, by simp [-inclMatrix, add_assoc, ← _ᵀ.mul_assoc]⟩
 
-@[simp] lemma extendGL_mul_inclMatrix : (extendGL u g).1 * inclMatrix R u =
-  inclMatrix R u * g.1 := by aesop
+@[simp] lemma extendGL_mul_inclMatrix : (extendGL u g).val * inclMatrix R u =
+  inclMatrix R u * g.val := by aesop
 
-lemma extendGL_spec : (extendGL u g).1.submatrix u u = g ∧ ∀ i ∉ range u, ∀ j, extendGL u g i j =
+lemma extendGL_spec : (extendGL u g).val.submatrix u u = g ∧ ∀ i ∉ range u, ∀ j, extendGL u g i j =
     (1 : Matrix ..) i j := by simp [eq_comm]; aesop
 
-lemma mem_stabilizer_col_iff : x ∈ MulAction.stabilizer _ T.col ↔ x.1 * T = T := transpose_inj
+lemma mem_stabilizer_col_iff : x ∈ MulAction.stabilizer _ T.col ↔ x.val * T = T := transpose_inj
 
 omit [Fintype n] in
 lemma eq_inclMatrix_mul_iff : T = inclMatrix R u * T.submatrix u id ↔ ∀ i ∉ range u, ∀ j,
@@ -72,9 +72,9 @@ omit [Fintype r] in
 lemma mem_rangeParabolic_iff : x ∈ rangeParabolic u ↔ ∀ i, ∀ j ∉ range u, x (u i) j = 0 := by
   erw [← inv_mem_iff, mem_image_equiv]; aesop
 
-lemma submatrix_mul_of_mem_rangeParabolic (h : x ∈ rangeParabolic u) : (x.1 * T).submatrix u f =
-  x.1.submatrix u u * T.submatrix u f :=
-  ext (by simp; grind [Fintype.sum_of_injective u u.2, mem_rangeParabolic_iff])
+lemma submatrix_mul_of_mem_rangeParabolic (h : x ∈ rangeParabolic u) : (x.val * T).submatrix u f =
+  x.val.submatrix u u * T.submatrix u f :=
+  ext (by simp; grind [Fintype.sum_of_injective u u.inj', mem_rangeParabolic_iff])
 
 omit [Fintype r] in
 lemma index_rangeParabolic : (rangeParabolic (R := R) u).index =

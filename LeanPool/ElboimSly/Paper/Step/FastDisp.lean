@@ -60,7 +60,7 @@ theorem fast_disp {W : ℝ≥0 → Fin d → ℤ} {L : ℝ} (hL : 0 < L) {T : �
   · have h' : ENNReal.ofReal (u' : ℝ) < pathTfast (stepExt W) L :=
       lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by exact_mod_cast hu'T)) h
     have := norm_sub_lt_of_lt_pathTfast' (w := stepExt W) hL (u := (u : ℝ)) (u' := (u' : ℝ))
-      u.2 (by exact_mod_cast hlt) h'
+      u.val_nonneg (by exact_mod_cast hlt) h'
     simp only [stepExt, Real.toNNReal_coe] at this
     refine this.le.trans ?_
     have hx : (0 : ℝ) ≤ (u' : ℝ) - u := by

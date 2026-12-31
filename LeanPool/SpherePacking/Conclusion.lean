@@ -581,7 +581,7 @@ private theorem orthogonalAction_continuous {d : ℕ} (x : Ambient d) :
   change Continuous (fun U : OrthogonalGroup d =>
     WithLp.toLp 2 ((U : Matrix (Fin d) (Fin d) ℝ) *ᵥ WithLp.ofLp x))
   exact (EuclideanSpace.equiv (Fin d) ℝ).symm.continuous.comp
-    (continuous_subtype_val.matrix_mulVec continuous_const)
+    (continuous_subtypeVal.matrix_mulVec continuous_const)
 
 private theorem orthogonalAction_joint_continuous (d : ℕ) :
     Continuous (fun p : OrthogonalGroup d × Ambient d =>
@@ -590,7 +590,7 @@ private theorem orthogonalAction_joint_continuous (d : ℕ) :
     WithLp.toLp 2
       (((p.1 : Matrix (Fin d) (Fin d) ℝ) *ᵥ WithLp.ofLp p.2)))
   exact (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).comp
-    ((continuous_subtype_val.comp continuous_fst).matrix_mulVec
+    ((continuous_subtypeVal.comp continuous_fst).matrix_mulVec
       ((PiLp.continuous_ofLp 2 (fun _ : Fin d => ℝ)).comp continuous_snd))
 
 private noncomputable def orthogonalMatrixOfIsometry {d : ℕ}
@@ -764,7 +764,7 @@ private theorem orthogonalLinearIsometry_continuousLinearMap_continuous
   exact
     (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ)).toAlgEquiv.toLinearEquiv.toLinearMap
       |>.continuous_of_finiteDimensional
-      |>.comp continuous_subtype_val
+      |>.comp continuous_subtypeVal
 
 private theorem orthogonalSchwartzIteratedFDeriv_continuous
     {d : ℕ} (f : Schwartz d) (n : ℕ) (x : Ambient d) :

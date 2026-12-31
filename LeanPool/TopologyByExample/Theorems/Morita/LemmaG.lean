@@ -126,7 +126,7 @@ theorem exists_deltaSystem_of_card_eq {α ι : Type} [DecidableEq ι] {κ : Card
         have hUκ : #U < κ := by
           refine (card_biUnion_lt_iff_forall_of_isRegular hκ hlt).2 fun a _ ↦ ?_
           refine (card_biUnion_lt_iff_forall_of_isRegular hκ ?_).2 fun i _ ↦ hex i
-          exact (lt_aleph0_of_finite _).trans_le hκ.aleph0_le
+          exact (mk_lt_aleph0 _).trans_le hκ.aleph0_le
         have hnsub : ¬(S ⊆ U) := fun hsub ↦
           (hUκ.trans_le hS).not_ge (mk_le_mk_of_subset hsub)
         rw [not_subset] at hnsub
@@ -216,7 +216,7 @@ theorem not_normalSpace_prod_bingH {X P : Type} [TopologicalSpace X] [T1Space X]
     exists_deltaSystem hκ hκ₁ (S := univ) (by rwa [mk_univ]) (fun f ↦ (a f).1)
   let φ : P → (↥R → Prop) := fun f q ↦ f ∈ (q : Set P)
   obtain ⟨c, hc⟩ := exists_fiber_card_le hκ hTκ φ
-    ((lt_aleph0_of_finite _).trans_le hκ.aleph0_le)
+    ((mk_lt_aleph0 _).trans_le hκ.aleph0_le)
   obtain ⟨x, h, ⟨hhT, hhc⟩, hxW, hI⟩ :=
     hG (T ∩ φ ⁻¹' {c}) hc G fun f _ ↦ hGx f
   have hxC : (x, BingH.point h) ∈ C := ⟨h, hxW, rfl⟩

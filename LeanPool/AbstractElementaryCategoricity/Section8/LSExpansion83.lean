@@ -49,26 +49,26 @@ variable {A : Model K.τ} (incl : A.carrier ↪[K.τ] M.carrier)
 
 /-- The image in `M` of a nonempty finite set of elements of `A`. -/
 def mapS (t : {t : Finset A.carrier // t.Nonempty}) : {t : Finset M.carrier // t.Nonempty} :=
-  ⟨t.1.map incl.toEmbedding, t.2.map⟩
+  ⟨t.val.map incl.toEmbedding, t.property.map⟩
 
-theorem mapS_mono {t s : {t : Finset A.carrier // t.Nonempty}} (h : t.1 ⊆ s.1) :
-    (mapS incl t).1 ⊆ (mapS incl s).1 :=
+theorem mapS_mono {t s : {t : Finset A.carrier // t.Nonempty}} (h : t.val ⊆ s.val) :
+    (mapS incl t).val ⊆ (mapS incl s).val :=
   Finset.map_subset_map.mpr h
 
 /-- The `M`-indexed LS system pulled back to the nonempty finite subsets of `A`. -/
 noncomputable def pullSystem [Nonempty A.carrier] : DirectedSystem K.τ where
   ι := {t : Finset A.carrier // t.Nonempty}
   nonempty := ⟨⟨{Classical.arbitrary A.carrier}, Finset.singleton_nonempty _⟩⟩
-  rel t s := t.1 ⊆ s.1
+  rel t s := t.val ⊆ s.val
   refl t := Finset.Subset.refl _
   trans h h' := h.trans h'
   directed t s := by
     classical
-    exact ⟨⟨t.1 ∪ s.1, t.2.mono Finset.subset_union_left⟩,
+    exact ⟨⟨t.val ∪ s.val, t.property.mono Finset.subset_union_left⟩,
       Finset.subset_union_left, Finset.subset_union_right⟩
   obj t := subModel ch id (mapS incl t)
   map {t s} h := sysMap ch id (mapS incl t) (mapS incl s)
-    (show (mapS incl t).1 ⊆ (mapS incl s).1 from Finset.map_subset_map.mpr h)
+    (show (mapS incl t).val ⊆ (mapS incl s).val from Finset.map_subset_map.mpr h)
   map_refl t := by
     ext x
     exact (subIncl ch id _).injective (sysMap_spec ch id _ _ _ x)
@@ -128,7 +128,7 @@ def entries [DecidableEq M.carrier] {n : ℕ} (x : Fin (n + 1) → M.carrier) :
 
 theorem subModel_nonempty (s : {t : Finset M.carrier // t.Nonempty}) :
     Nonempty (subModel ch id s).carrier := by
-  obtain ⟨a, ha⟩ := s.2
+  obtain ⟨a, ha⟩ := s.property
   have hmem : a ∈ (subHull ch id s).1 := by
     rw [subHull_eq ch id s]
     exact Or.inl ⟨a, ha, rfl⟩
@@ -182,18 +182,18 @@ theorem strong_of_witness_closed {A : Model K.τ} [Nonempty A.carrier]
       ∃ a, incl a = witFun ch η (fun i => incl (x i))) :
     K.Strong incl := by
   refine strong_of_hull_closed' ch incl fun t y => ?_
-  obtain ⟨k, hk⟩ : ∃ k, t.1.card = k + 1 :=
-    Nat.exists_eq_succ_of_ne_zero ((Finset.card_pos.mpr t.2).ne')
-  let x : Fin (k + 1) → A.carrier := fun i => (t.1.equivFin.symm (Fin.cast hk.symm i)).1
+  obtain ⟨k, hk⟩ : ∃ k, t.val.card = k + 1 :=
+    Nat.exists_eq_succ_of_ne_zero ((Finset.card_pos.mpr t.property).ne')
+  let x : Fin (k + 1) → A.carrier := fun i => (t.val.equivFin.symm (Fin.cast hk.symm i)).val
   have himg : entries (fun i => incl (x i)) = mapS incl t := by
     apply Subtype.ext
     ext b
     simp only [entries, mapS, Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_map]
     constructor
     · rintro ⟨i, rfl⟩
-      exact ⟨x i, (t.1.equivFin.symm (Fin.cast hk.symm i)).2, rfl⟩
+      exact ⟨x i, (t.val.equivFin.symm (Fin.cast hk.symm i)).property, rfl⟩
     · rintro ⟨a, ha, rfl⟩
-      refine ⟨Fin.cast hk (t.1.equivFin ⟨a, ha⟩), ?_⟩
+      refine ⟨Fin.cast hk (t.val.equivFin ⟨a, ha⟩), ?_⟩
       simp [x]
       rfl
   obtain ⟨η, hη⟩ := witFun_onto ch _ _ himg y

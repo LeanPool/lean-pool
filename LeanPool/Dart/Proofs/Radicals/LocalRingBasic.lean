@@ -110,7 +110,7 @@ theorem isUnit_or_mem_jacobson (a : R) : IsUnit a ∨ a ∈ Ring.jacobson R := b
 /-- In a local ring the Jacobson radical is a maximal left ideal. -/
 theorem isCoatom_jacobson : IsCoatom (Ring.jacobson R) := by
   refine ⟨(Ring.jacobson_lt_top R).ne, fun N hN => ?_⟩
-  obtain ⟨a, haN, haJ⟩ := IsConcreteLE.exists_of_lt hN
+  obtain ⟨a, haN, haJ⟩ := exists_mem_notMem_of_lt hN
   exact Ideal.eq_top_of_isUnit_mem _ haN ((isUnit_or_mem_jacobson a).resolve_right haJ)
 
 end IsLocalRing

@@ -25,7 +25,7 @@ namespace ApollonianSuperharmonic
 
 theorem CircleMatrixIncomingVector (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : SemiProperQuadruple q)
-    (hchild : q 0 = C.1.1) (j : Fin 3) :
+    (hchild : q 0 = C.val.val) (j : Fin 3) :
     Matrix.mulVec (CircleMatrix C)
         ![((BandVectors.1 (q j.succ) (q 0)).re : ℝ),
           ((BandVectors.1 (q j.succ) (q 0)).im : ℝ)] =
@@ -34,9 +34,9 @@ theorem CircleMatrixIncomingVector (C : BandCircle)
 -- BODY
   have hmatrix :
       CircleMatrix C =
-        let c : ℝ := C.1.1.1
-        let x : ℝ := C.1.1.2.re
-        let y : ℝ := C.1.1.2.im
+        let c : ℝ := C.val.val.1
+        let x : ℝ := C.val.val.2.re
+        let y : ℝ := C.val.val.2.im
         (2 * c)⁻¹ • ![![1 + x, y], ![y, 1 - x]] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
@@ -48,7 +48,7 @@ theorem CircleMatrixIncomingVector (C : BandCircle)
     simp at this
   have hpos : 0 < (q 0).1 := by
     rw [hchild]
-    exact C.2
+    exact C.property
   have hv : BandVectors.1 (q j.succ) (q 0) ≠ 0 :=
     VectorNonvanishing q hq j.succ 0 hidx (Or.inr hpos)
   have hident := VectorSquareProduct q hq j.succ 0 hidx
@@ -127,18 +127,18 @@ theorem CircleMatrixIncomingVector (C : BandCircle)
       Zsqrtd.im_mul, zero_mul, Zsqrtd.im_add] at hre him
   rw [hchild] at hre him
   have hrer :
-      ((BandVectors.1 (q j.succ) (C.1.1)).re : ℝ) +
-          ((C.1.1.2.re : ℝ) * (BandVectors.1 (q j.succ) (C.1.1)).re +
-            (C.1.1.2.im : ℝ) * (BandVectors.1 (q j.succ) (C.1.1)).im) =
-        2 * (C.1.1.1 : ℝ) * (BandVectors.2 (q j.succ) (C.1.1)).re := by
+      ((BandVectors.1 (q j.succ) (C.val.val)).re : ℝ) +
+          ((C.val.val.2.re : ℝ) * (BandVectors.1 (q j.succ) (C.val.val)).re +
+            (C.val.val.2.im : ℝ) * (BandVectors.1 (q j.succ) (C.val.val)).im) =
+        2 * (C.val.val.1 : ℝ) * (BandVectors.2 (q j.succ) (C.val.val)).re := by
     exact_mod_cast hre
   have himr :
-      ((BandVectors.1 (q j.succ) (C.1.1)).im : ℝ) +
-          (-((C.1.1.2.re : ℝ) * (BandVectors.1 (q j.succ) (C.1.1)).im) +
-            (C.1.1.2.im : ℝ) * (BandVectors.1 (q j.succ) (C.1.1)).re) =
-        2 * (C.1.1.1 : ℝ) * (BandVectors.2 (q j.succ) (C.1.1)).im := by
+      ((BandVectors.1 (q j.succ) (C.val.val)).im : ℝ) +
+          (-((C.val.val.2.re : ℝ) * (BandVectors.1 (q j.succ) (C.val.val)).im) +
+            (C.val.val.2.im : ℝ) * (BandVectors.1 (q j.succ) (C.val.val)).re) =
+        2 * (C.val.val.1 : ℝ) * (BandVectors.2 (q j.succ) (C.val.val)).im := by
     exact_mod_cast him
-  have hcurv : 0 < (C.1.1.1 : ℝ) := by exact_mod_cast C.2
+  have hcurv : 0 < (C.val.val.1 : ℝ) := by exact_mod_cast C.property
   rw [hmatrix]
   dsimp
   ext k

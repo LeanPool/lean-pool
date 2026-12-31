@@ -157,7 +157,7 @@ theorem natDegree_norm_weilNum {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point
     · have := exp_injective h1; omega
     · rw [← exp_zero] at h1; have := exp_injective h1; omega
   set V : Set (HeightOneSpectrum (W⁄K).CoordinateRing) :=
-    (fun x : A => placeOf W K x.1 x.2.1) '' Set.univ with hV
+    (fun x : A => placeOf W K x.val x.property.1) '' Set.univ with hV
   have hsummand : (fun v : HeightOneSpectrum (W⁄K).CoordinateRing =>
       FractionalIdeal.count (W⁄K).FunctionField v (FractionalIdeal.spanSingleton
         (W⁄K).CoordinateRing⁰ (algebraMap _ (W⁄K).FunctionField (weilNum W K n T)))) =
@@ -179,8 +179,8 @@ theorem natDegree_norm_weilNum {n : ℕ} (hn : (n : K) ≠ 0) {T : (W⁄K).Point
   have hAfin : A.Finite := by rw [hAeq]; exact (fibSet_finite W hn T).sdiff
   have : Finite A := hAfin.to_subtype
   have hVfin : V.Finite := Set.finite_univ.image _
-  have hinj : Function.Injective (fun x : A => placeOf W K x.1 x.2.1) := by
-    intro x y hxy; exact Subtype.ext (placeOf_injective W K x.2.1 y.2.1 hxy)
+  have hinj : Function.Injective (fun x : A => placeOf W K x.val x.property.1) := by
+    intro x y hxy; exact Subtype.ext (placeOf_injective W K x.property.1 y.property.1 hxy)
   have hVcard : V.ncard = (fibSet W K n T \ {0}).ncard := by
     rw [hV, Set.ncard_image_of_injective _ hinj, Set.ncard_univ, Nat.card_coe_set_eq, hAeq]
   rw [hsummand, ← finsum_mem_def]

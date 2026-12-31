@@ -1308,24 +1308,26 @@ theorem local_profile_moments (P : Patch) (b A G : ℝ) (c : Coeff) (U E : ℝ �
   simp_rw [local_profile_change P b A G c U E hU hE]
   exact physicalMoments_positive_axis P b A G c i
 
-/-- Normalization continuous linear map, given by `∑ i : Fin 5, ContinuousLinearMap.smulRightL ℝ
-Debt Coeff (ContinuousLinearMap.proj i) (normalizedDebt A G (Pi.single i 1))`. -/
+/-- The normalization map given by the weighted sum of the normalized coordinate vectors. -/
 noncomputable def normalizationCLM (A G : ℝ) : Debt →L[ℝ] Coeff :=
-  ∑ i : Fin 5, ContinuousLinearMap.smulRightL ℝ Debt Coeff
+  ∑ i : Fin 5, ContinuousLinearMap.smulRightL ℝ ℝ ℝ Debt Coeff
     (ContinuousLinearMap.proj i) (normalizedDebt A G (Pi.single i 1))
 
 theorem normalizationCLM_apply (A G : ℝ) (d : Debt) : normalizationCLM A G d = normalizedDebt A G d
     := by
-  rw [normalizedDebt_eq_sum]
-  rfl
+  simp only [normalizationCLM, normalizedDebt_eq_sum A G d, sum_apply,
+    ContinuousLinearMap.smulRightL_apply_apply, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.proj_apply]
 
 theorem normalizationCLM_contDiff {A G : ℝ → ℝ}
     (hA : ContDiff ℝ ∞ A) (hG : ContDiff ℝ ∞ G) (hAn : ∀ p, A p ≠ 0) :
     ContDiff ℝ ∞ (fun p => normalizationCLM (A p) (G p)) := by
+  unfold normalizationCLM
   apply ContDiff.sum
   intro i _
-  exact (ContinuousLinearMap.smulRightL ℝ Debt Coeff (ContinuousLinearMap.proj i)).contDiff.comp
-    (normalizedDebt_contDiff hA hG contDiff_const hAn)
+  exact
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Debt Coeff (ContinuousLinearMap.proj i)).contDiff.comp
+      (normalizedDebt_contDiff (d := fun _ => Pi.single i 1) hA hG contDiff_const hAn)
 
 theorem compact_global_jet_bound {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (S : Set ℝ) (hS : IsCompact S) {f : ℝ → F} (hf : ContDiff ℝ ∞ f) (N : ℕ) :

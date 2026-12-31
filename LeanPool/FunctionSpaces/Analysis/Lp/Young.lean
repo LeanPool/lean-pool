@@ -182,10 +182,11 @@ theorem eLpNorm_complexConvolution_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K f : G 
 /-- The convolution of an integrable kernel with an `L_p` function is in `L_p`. -/
 theorem memLp_convolution {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K f : G → ℂ}
     (hK : Integrable K μ) (hf : MemLp f p μ) :
-    MemLp (K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f) p μ :=
-  lt_top_iff_ne_top.2 (ne_top_of_le_ne_top (ENNReal.mul_ne_top
-    (memLp_one_iff_integrable.2 hK).eLpNorm_ne_top hf.eLpNorm_ne_top)
-    (eLpNorm_complexConvolution_le hp1 hK.aestronglyMeasurable hf.aestronglyMeasurable))
+    MemLp (K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f) p μ := by
+  refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2 ?_
+  exact (eLpNorm_complexConvolution_le hp1 hK.aestronglyMeasurable
+    hf.aestronglyMeasurable).trans_lt <|
+    ENNReal.mul_lt_top (memLp_one_iff_integrable.2 hK).eLpNorm_lt_top hf.eLpNorm_lt_top
 
 /-- **The convolution integral converges absolutely almost everywhere** for an integrable
 kernel and `f ∈ L_p`, `1 ≤ p < ∞`: the integral form of Young's inequality is finite. -/

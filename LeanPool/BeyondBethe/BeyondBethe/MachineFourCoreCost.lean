@@ -218,10 +218,10 @@ evaluation. -/
 def fourCoreMachineInput {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ)
     (r s a b : Fin n) : List Bool :=
-  pair (List.replicate r.1 true)
-    (pair (List.replicate s.1 true)
-      (pair (List.replicate a.1 true)
-        (pair (List.replicate b.1 true)
+  pair (List.replicate r.val true)
+    (pair (List.replicate s.val true)
+      (pair (List.replicate a.val true)
+        (pair (List.replicate b.val true)
           (rationalOptimizerOutputCode ⟨X, R, C⟩))))
 
 @[simp] theorem machineFourCoreRACostRawCode_encode {n : ℕ}

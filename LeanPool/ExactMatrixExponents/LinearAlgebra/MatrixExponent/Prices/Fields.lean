@@ -318,10 +318,10 @@ theorem extend_field_real [Nonempty S] [Algebra K L] (f : Tensor K S →+* ℝ) 
   have h (A : Tensor K S) : 0 ≤ f A := by simpa using hf (zero_le A)
   let g : Tensor K S →+* ℝ≥0 :=
     { toFun := fun A => ⟨f A, h A⟩
-      map_zero' := Subtype.ext (map_zero f)
-      map_one' := Subtype.ext (map_one f)
-      map_add' := fun a b => Subtype.ext (f.map_add a b)
-      map_mul' := fun a b => Subtype.ext (f.map_mul a b) }
+      map_zero' := NNReal.eq (map_zero f)
+      map_one' := NNReal.eq (map_one f)
+      map_add' := fun a b => NNReal.eq (f.map_add a b)
+      map_mul' := fun a b => NNReal.eq (f.map_mul a b) }
   obtain ⟨p, hp, he⟩ := extend_field L g hf
   exact ⟨NNReal.toRealHom.comp p, hp, fun A => congrArg NNReal.toReal (he A)⟩
 

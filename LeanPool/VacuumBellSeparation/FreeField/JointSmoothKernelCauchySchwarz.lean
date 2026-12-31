@@ -51,7 +51,7 @@ theorem weighted_schwartz_pairing_le (K H : SchwartzMap V ℂ)
     dsimp only [b]
     rw [mul_pow, inv_pow, Real.sq_sqrt (hWpos ξ).le]
   have hib : Integrable (fun ξ => (W ξ)⁻¹ * ‖(𝓕 H) ξ‖ ^ 2) := by
-    apply (((𝓕 H).memLp 2).norm.integrable_sq).mono'
+    apply (((𝓕 H).memLp 2 two_ne_zero).norm.integrable_sq).mono'
       (((hWc.inv₀ (fun ξ => (hWpos ξ).ne')).mul ((𝓕 H).continuous.norm.pow 2)).aestronglyMeasurable)
     exact Filter.Eventually.of_forall fun ξ => by
       change ‖(W ξ)⁻¹ * ‖(𝓕 H) ξ‖ ^ 2‖ ≤ ‖(𝓕 H) ξ‖ ^ 2

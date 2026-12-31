@@ -24,7 +24,7 @@ namespace GRH
 /-- For a finite idele x, the integer −ord_w(x): the logarithm of its multiplicative valuation
 at w, equal to −1 on a uniformiser. -/
 noncomputable def ideleLogVal {E} [Field E] [NumberField E] (x : (𝔸f E)ˣ) w :=
-  (Valued.v (x.1 w)).log
+  (Valued.v (x.val w)).log
 
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero instCharZeroOfIsSemireal
 
@@ -75,6 +75,6 @@ lemma Grading.formAdjoint_stringMap_mul_stringMap : V.formAdjoint V' (Y.stringMa
   cases s <;> simp [reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv, Fin.sum_univ_castSucc,
     shift, ne_of_lt, apply_ite toAdele, Fin.forall_fin_succ', Fin.val_inj]
   simp [Y.formAdjoint_apply Y', apply_ite star, gradedGram, stringReversal]
-  grind -etaStruct (splits := 20) [Y.3]
+  grind -etaStruct [Y.N_spec]
 
 end GRH

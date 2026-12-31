@@ -31,8 +31,8 @@ theorem normalizedTarget_uniform_holomorphic_submean
       ∀ t z, (t, z) ∈ normalizedTarget →
         ∀ F : ComplexSpacetime → ℂ, Differentiable ℂ F →
           ENNReal.ofReal (‖F z‖ ^ 2) ≤ C *
-            ∫⁻ w in {w : complexShell t | (t, w.1) ∈ V},
-              ENNReal.ofReal (‖F w.1‖ ^ 2) ∂inducedRegularShellVolume t := by
+            ∫⁻ w in {w : complexShell t | (t, w.val) ∈ V},
+              ENNReal.ofReal (‖F w.val‖ ^ 2) ∂inducedRegularShellVolume t := by
   obtain ⟨R, d, hR, hd, hcharts⟩ := normalizedTarget_uniform_submean_charts hV hcover
   let K : ℝ≥0∞ := ENNReal.ofReal d * volume (ball (0 : ℂ) R) ^ 3
   have hK : 0 < K := by
@@ -46,10 +46,10 @@ theorem normalizedTarget_uniform_holomorphic_submean
   refine ⟨K⁻¹, ENNReal.inv_pos.mpr hKt, ENNReal.inv_lt_top.mpr hK, ?_⟩
   intro t z hz F hF
   obtain ⟨Λ, c, hΛ, him, hball⟩ := hcharts t z hz
-  let B : Set (complexShell t) := {w | (t, w.1) ∈ V}
+  let B : Set (complexShell t) := {w | (t, w.val) ∈ V}
   let S : Set (complexShell t) := B ∩ inducedShellPatch t Λ
   have hB : MeasurableSet B :=
-    (hV.preimage (continuous_const.prodMk continuous_subtype_val)).measurableSet
+    (hV.preimage (continuous_const.prodMk continuous_subtypeVal)).measurableSet
   have hS : MeasurableSet S := hB.inter (isOpen_inducedShellPatch t Λ).measurableSet
   have hsub : ball c (2 * R) ⊆ euclideanShellChartDomain t := fun w hw => (hball w hw).1
   have hj : ∀ w ∈ ball c (2 * R), d ≤ inducedShellChartDensity t Λ w :=
@@ -62,8 +62,8 @@ theorem normalizedTarget_uniform_holomorphic_submean
     rw [ENNReal.ofReal_one, one_smul]
     exact Measure.restrict_mono (show S ⊆ B from fun _ hw => hw.1) le_rfl
   have h := holomorphicShellWave_measure_submean
-    (fun w : complexShell t => F w.1)
-    (hF.continuous.comp continuous_subtype_val).measurable Λ hΛ
+    (fun w : complexShell t => F w.val)
+    (hF.continuous.comp continuous_subtypeVal).measurable Λ hΛ
     (fun w hw => (hF _).comp w
       ((differentiableAt_lorentzComplexShellChart Λ hw).comp w
         shellEuclideanCoordinates.differentiableAt))
@@ -71,7 +71,7 @@ theorem normalizedTarget_uniform_holomorphic_submean
     ((inducedRegularShellVolume t).restrict B) hlower
   simp only [ENNReal.ofReal_one, one_mul, shellPatchPoint, him] at h
   have hmul : K * ENNReal.ofReal (‖F z‖ ^ 2) ≤
-      ∫⁻ w in B, ENNReal.ofReal (‖F w.1‖ ^ 2) ∂inducedRegularShellVolume t := by
+      ∫⁻ w in B, ENNReal.ofReal (‖F w.val‖ ^ 2) ∂inducedRegularShellVolume t := by
     simpa only [K, mul_assoc, mul_comm, mul_left_comm] using h
   calc
     _ = K⁻¹ * (K * ENNReal.ofReal (‖F z‖ ^ 2)) :=

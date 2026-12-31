@@ -101,7 +101,7 @@ theorem exists_uniform_radial_polynomial (d : ℕ) {P C₀ : ℝ} (hP : 0 ≤ P)
     dsimp [V]
     ring
   have hrpow : R^d ≤ Real.exp ((d:ℝ)*R) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ hR0 (by linarith [Real.add_one_le_exp R]) _
   have hvexp : V ≤ Real.exp (V*R) := calc
     V = V*1 := (mul_one _).symm

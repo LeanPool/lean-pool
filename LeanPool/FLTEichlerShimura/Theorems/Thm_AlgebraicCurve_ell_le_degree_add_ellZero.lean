@@ -157,9 +157,9 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
   classical
   have : Module.Finite K P.ResidueField := IsCurveOver.finite_residueField P
   set E : Divisor K F := D - Finsupp.single P 1 with hE
-  have hEP : E P = D P - 1 := by rw [hE, Finsupp.sub_apply, Finsupp.single_eq_same]
+  have hEP : E P = D P - 1 := by rw [hE, sub_apply, Finsupp.single_eq_same]
   have hEv : ∀ v, v ≠ P → E v = D v := by
-    intro v hv; rw [hE, Finsupp.sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
+    intro v hv; rw [hE, sub_apply, Finsupp.single_eq_of_ne hv, sub_zero]
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible P.toValuationSubring
   set t : F := (π : F) with ht
   have ht0 : t ≠ 0 := by
@@ -178,7 +178,7 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
       have := (mem_lSpace_iff_ord.mp hg).resolve_left hg0 P
       linarith
   let ψ : LSpace D →ₗ[K] P.toValuationSubring :=
-    { toFun := fun f => ⟨t ^ (D P) * (f : F), hmem _ f.2⟩
+    { toFun := fun f => ⟨t ^ (D P) * (f : F), hmem _ f.property⟩
       map_add' := by intro f g; apply Subtype.ext; push_cast; ring
       map_smul' := by
         intro c f; apply Subtype.ext
@@ -194,14 +194,14 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
       IsLocalRing.ResidueField.algebraMap_eq]
   let φ : LSpace D →ₗ[K] P.ResidueField := res ∘ₗ ψ
   have hphi : ∀ f : LSpace D, φ f = 0 ↔
-      (⟨t ^ (D P) * (f : F), hmem _ f.2⟩ : P.toValuationSubring)
+      (⟨t ^ (D P) * (f : F), hmem _ f.property⟩ : P.toValuationSubring)
         ∈ IsLocalRing.maximalIdeal P.toValuationSubring := by
     intro f
-    rw [show φ f = IsLocalRing.residue P.toValuationSubring ⟨t ^ (D P) * (f : F), hmem _ f.2⟩
+    rw [show φ f = IsLocalRing.residue P.toValuationSubring ⟨t ^ (D P) * (f : F), hmem _ f.property⟩
           from hres (ψ f),
       IsLocalRing.residue_eq_zero_iff]
   have hED : E ≤ D := by
-    rw [Finsupp.le_def]; intro v; rw [hE, Finsupp.sub_apply]
+    rw [Finsupp.le_def]; intro v; rw [hE, sub_apply]
     have : (0 : ℤ) ≤ Finsupp.single P 1 v := by
       rcases eq_or_ne v P with rfl | hv
       · simp
@@ -216,7 +216,7 @@ theorem ell_le_ell_sub_single_add_deg [IsCurveOver K F] (D : Divisor K F) (P : P
     · simp only [hf0, mul_zero, true_or, true_iff]
       exact (LSpace E).zero_mem
     · rw [mem_lSpace_iff_ord]
-      have hfD := (mem_lSpace_iff_ord.mp f.2).resolve_left hf0
+      have hfD := (mem_lSpace_iff_ord.mp f.property).resolve_left hf0
       constructor
       · rintro (h | h)
         · exact absurd h (mul_ne_zero htn0 hf0)
@@ -268,7 +268,7 @@ theorem ell_le_degree_add_ellZero_port [IsCurveOver K F] {D : Divisor K F}
         have := hD P; omega
       set E : Divisor K F := D - Finsupp.single P 1 with hE
       have hEeff : ∀ v, 0 ≤ E v := by
-        intro v; rw [hE, Finsupp.sub_apply]
+        intro v; rw [hE, sub_apply]
         rcases eq_or_ne v P with rfl | hv
         · rw [Finsupp.single_eq_same]; omega
         · rw [Finsupp.single_eq_of_ne hv, sub_zero]; exact hD v

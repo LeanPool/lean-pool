@@ -158,7 +158,7 @@ theorem primaryBlockWalk_geometry_main
         ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (wall g n φ j) (completionWorld π L
           .primary x)) u -
           (1 / (n : ℝ)) • toPlane (wall g n φ j).shift -
-          (copyWalk π (wall g n φ j) (completionWorld π L .primary x)).1.2 u • copyDirection g
+          (copyWalk π (wall g n φ j) (completionWorld π L .primary x)).val.2 u • copyDirection g
             (wall g n φ j))‖ ≤
           (g.s : ℝ) / 1000 :=
       ae_all_iff.2 fun j =>

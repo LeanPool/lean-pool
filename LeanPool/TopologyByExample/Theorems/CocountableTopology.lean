@@ -104,7 +104,7 @@ theorem isOpen_iff {s : Set (CocountableTopology X)} : IsOpen s ↔ s.Nonempty �
 /-- A set is open in the cocountable topology if and only if it is empty or its complement is
 countable. -/
 theorem isOpen_iff' {s : Set (CocountableTopology X)} : IsOpen s ↔ s = ∅ ∨ sᶜ.Countable := by
-  simp only [isOpen_iff, ← (nonempty_iff_ne_empty.symm), or_iff_not_imp_left]
+  simp only [isOpen_iff, ← (ne_empty_iff_nonempty), or_iff_not_imp_left]
 
 /-- A set is closed in the cocountable topology if and only if it is the whole space or it is
 countable. -/

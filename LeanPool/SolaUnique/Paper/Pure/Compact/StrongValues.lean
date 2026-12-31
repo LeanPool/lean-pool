@@ -70,7 +70,7 @@ theorem lem_compact.strong_values {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
   have humeas : AEStronglyMeasurable u μ :=
     (continuous_apply (0 : Fin 1)).comp_aestronglyMeasurable hv.1
   have hu : MemLp u (ENNReal.ofReal s) μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (by linarith))]
     rw [← eLpNorm_norm _ humeas]
     simpa only [v, e, compact_len_const_fin_one, ← Real.norm_eq_abs] using hv.2.eLpNorm_lt_top
   refine ⟨hu, ?_⟩

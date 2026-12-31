@@ -86,7 +86,7 @@ theorem couplingStepStatement_holds : CouplingStepStatement := by
     obtain ⟨h300, hAℓ, hten, hlarge⟩ := hℓ₀ ℓ hℓ
     set c := Real.exp (-(ℓ / 3))
     have hc3 : c ^ 3 = Real.exp (-ℓ) := by
-      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
     have hcr : t - s = c ^ 3 := by rw [hc3, hexp]
     have hsum : 0 ≤ ∑ i, |y i| := Finset.sum_nonneg fun i _ => abs_nonneg _
     have hθinv : 0 < 1 / θ := by positivity

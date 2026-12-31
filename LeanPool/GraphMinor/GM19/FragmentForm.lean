@@ -43,6 +43,26 @@ private theorem component_pair_covers (A A' U : Set T)
   · exact Or.inl (h ▸ hm)
   · exact Or.inr ((mem_singleton_iff.1 h) ▸ hm)
 
+omit [T2Space T] in
+private theorem exists_split_hbd₂ (Δ E β : Set T) (s t : T) (hβΔ : β ⊆ discBd Δ) (D' A' : Set T)
+    (hbd' : discBd D' = A' ∪ β) (hAs' : A' ⊆ discBd E \ {s, t})
+    (hub : discBd (Δ ∪ D') = (discBd Δ ∪ discBd D') \ (β \ {s, t}))
+    (hoffA : ∀ {B : Set T}, B ⊆ discBd E \ {s, t} → ∀ {x : T}, x ∈ B → x ∉ β) :
+    discBd (Δ ∪ D') = (discBd Δ \ (β \ {s, t})) ∪ A' := by
+  classical
+  rw [hub]
+  ext x
+  constructor
+  · rintro ⟨hx | hx, hn⟩
+    · exact Or.inl ⟨hx, hn⟩
+    · rw [hbd'] at hx
+      rcases hx with h | h
+      · exact Or.inr h
+      · exact Or.inl ⟨hβΔ h, hn⟩
+  · rintro (⟨hx, hn⟩ | hx)
+    · exact ⟨Or.inl hx, hn⟩
+    · exact ⟨Or.inr (hbd' ▸ Or.inl hx), fun h ↦ hoffA hAs' hx h.1⟩
+
 /-- A line `β` of the boundary of `Δ` crosses a closed disc `E` that meets the boundary of `Δ` only
 in `β`. Taking out of `Δ` the half
 of `E` in `Δ`, or adding the other half, gives closed discs `Δ₁` and `Δ₂`. -/
@@ -134,19 +154,8 @@ theorem exists_split (hT : IsClosedSurface T) {Δ E β : Set T} (hΔ : IsClosedD
       · rintro (⟨hx, hn⟩ | hx)
         · exact ⟨Or.inr hx, hn⟩
         · exact ⟨Or.inl (hbd ▸ Or.inl hx), fun h ↦ hoffA hAs hx h.1⟩
-    have hbd₂ : discBd (Δ ∪ D') = (discBd Δ \ (β \ {s, t})) ∪ A' := by
-      rw [hub]
-      ext x
-      constructor
-      · rintro ⟨hx | hx, hn⟩
-        · exact Or.inl ⟨hx, hn⟩
-        · rw [hbd'] at hx
-          rcases hx with h | h
-          · exact Or.inr h
-          · exact Or.inl ⟨hβΔ h, hn⟩
-      · rintro (⟨hx, hn⟩ | hx)
-        · exact ⟨Or.inl hx, hn⟩
-        · exact ⟨Or.inr (hbd' ▸ Or.inl hx), fun h ↦ hoffA hAs' hx h.1⟩
+    have hbd₂ : discBd (Δ ∪ D') = (discBd Δ \ (β \ {s, t})) ∪ A' :=
+      exists_split_hbd₂ Δ E β s t hβΔ D' A' hbd' hAs' hub hoffA
     have hEsub : E ⊆ Δ ∪ D' := by
       rw [← hun]
       rintro x (h | h)
@@ -209,9 +218,9 @@ theorem exists_split (hT : IsClosedSurface T) {Δ E β : Set T} (hΔ : IsClosedD
   have hDE : D ⊆ E := by rw [hEun]; exact subset_union_left
   have hDE' : D' ⊆ E := by rw [hEun]; exact subset_union_right
   obtain ⟨f, hf0, hf1⟩ := hl
-  let b : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).1
-  have hbβ : b ∈ β := (f _).2
-  have hb_ne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).1 ≠ b
+  let b : T := (f (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)).val
+  have hbβ : b ∈ β := (f _).property
+  have hb_ne : ∀ {r : unitInterval}, r ≠ ⟨1 / 2, by norm_num, by norm_num⟩ → (f r).val ≠ b
     := fun hr he ↦ hr (f.injective (Subtype.ext he))
   have hbs : b ≠ s := fun he ↦
     hb_ne (r := 0) (fun h ↦ by have := congrArg Subtype.val h; norm_num at this) (hf0.trans he.symm)

@@ -166,8 +166,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
     Book.Ch02.doubledMu Q a (p, q) ≤
       (∑ i ∈ J, ((volume (S i : Set (Vec d))).toReal / (volume (Q : Set (Vec d))).toReal) *
           Book.Ch02.doubledMu (S i) (aS i) (Fc i, Gc i)) +
-        (volume (Q : Set (Vec d))).toReal⁻¹ *
-          ((∫ x in (Q : Set (Vec d)),
+        (volume (Q : Set (Vec d))).toReal⁻¹ * ((∫ x in (Q : Set (Vec d)),
               Book.Ch02.blockEnergyDensityAt a ((F x, G x) : BlockVec d) x ∂volume) -
             ∑ i ∈ J, ∫ x in (S i : Set (Vec d)),
               Book.Ch02.blockEnergyDensityAt a ((F x, G x) : BlockVec d) x ∂volume) := by
@@ -200,8 +199,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
       flux := fun x => G x + ∑ i ∈ J, cFlux i x } with hY
   have hYadm : Book.Ch02.IsDoubledMuAdmissible Q (p, q) Y := by
     constructor
-    · have hterm : ∀ i ∈ J,
-          Book.Ch01.PotentialZeroTraceFieldOn (Q : Set (Vec d)) (cPot i) := by
+    · have hterm : ∀ i ∈ J, Book.Ch01.PotentialZeroTraceFieldOn (Q : Set (Vec d)) (cPot i) := by
         intro i _
         exact potentialZeroTraceFieldOn_indicator_of_subset hQopen
           (hSopen i).measurableSet (hsub i) (hX i).1.1
@@ -222,8 +220,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
       rw [Finset.sum_eq_single i]
       · simp [hcPot, Set.indicator_of_mem hx]
       · intro j _ hj
-        have hxj : x ∉ (S j : Set (Vec d)) :=
-          Set.disjoint_left.mp (hdisj (Ne.symm hj)) hx
+        have hxj : x ∉ (S j : Set (Vec d)) := Set.disjoint_left.mp (hdisj (Ne.symm hj)) hx
         simp [hcPot, Set.indicator_of_notMem hxj]
       · intro hmem
         exact absurd hi hmem
@@ -231,8 +228,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
       rw [Finset.sum_eq_single i]
       · simp [hcFlux, Set.indicator_of_mem hx]
       · intro j _ hj
-        have hxj : x ∉ (S j : Set (Vec d)) :=
-          Set.disjoint_left.mp (hdisj (Ne.symm hj)) hx
+        have hxj : x ∉ (S j : Set (Vec d)) := Set.disjoint_left.mp (hdisj (Ne.symm hj)) hx
         simp [hcFlux, Set.indicator_of_notMem hxj]
       · intro hmem
         exact absurd hi hmem
@@ -263,8 +259,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
     intro i hi x hx
     rw [Book.Ch02.blockEnergyDensityAt, Book.Ch02.blockEnergyDensityAt, hYeq i hi x hx, hblock i x]
   -- integrability of the cell energies and of the glued energy
-  have hIntCell : ∀ i,
-      MeasureTheory.IntegrableOn
+  have hIntCell : ∀ i, MeasureTheory.IntegrableOn
         (fun x => Book.Ch02.blockEnergyDensityAt (aS i) ((X i).eval x) x)
         (S i : Set (Vec d)) volume := by
     intro i
@@ -278,8 +273,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
     blockEnergyDensityAt_integrableOn a Y
       (memBlockL2_pair (memVectorL2_of_sub_const (c := p) hYadm.1.1)
         (memVectorL2_of_sub_const (c := q) hYadm.2.1))
-  have hIntGlue : ∀ i ∈ J,
-      MeasureTheory.IntegrableOn
+  have hIntGlue : ∀ i ∈ J, MeasureTheory.IntegrableOn
         (fun x => Book.Ch02.blockEnergyDensityAt a (Y.eval x) x)
         (S i : Set (Vec d)) volume := by
     intro i hi
@@ -291,8 +285,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
     Finset.measurableSet_biUnion J fun i _ => (hSopen i).measurableSet
   have hAsub : (⋃ i ∈ J, (S i : Set (Vec d))) ⊆ (Q : Set (Vec d)) :=
     Set.iUnion₂_subset fun i _ => hsub i
-  have hinter : (Q : Set (Vec d)) ∩ ⋃ i ∈ J, (S i : Set (Vec d)) =
-      ⋃ i ∈ J, (S i : Set (Vec d)) :=
+  have hinter : (Q : Set (Vec d)) ∩ ⋃ i ∈ J, (S i : Set (Vec d)) = ⋃ i ∈ J, (S i : Set (Vec d)) :=
     Set.inter_eq_self_of_subset_right hAsub
   have hdisjJ : Set.Pairwise (↑J : Set ι)
       (Function.onFun Disjoint fun i => (S i : Set (Vec d))) :=
@@ -317,8 +310,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
     · exact MeasureTheory.setIntegral_congr_fun (Q.measurableSet.diff hAmeas)
         fun x hx => by rw [hYoff x hx]
   -- splitting the pair energy
-  have hdiffW :
-      ∫ x in (Q : Set (Vec d)) \ ⋃ i ∈ J, (S i : Set (Vec d)),
+  have hdiffW : ∫ x in (Q : Set (Vec d)) \ ⋃ i ∈ J, (S i : Set (Vec d)),
           Book.Ch02.blockEnergyDensityAt a ((F x, G x) : BlockVec d) x ∂volume =
         (∫ x in (Q : Set (Vec d)),
             Book.Ch02.blockEnergyDensityAt a ((F x, G x) : BlockVec d) x ∂volume) -
@@ -330,8 +322,7 @@ theorem doubledMu_le_finset_weighted_sum_add_remainder
       hdisjJ fun i _ => hIntW.mono_set (hsub i)] at hsplit
     linarith
   -- the glued competitor's energy value
-  have hvalue :
-      Book.Ch02.doubledMuValue Q a Y =
+  have hvalue : Book.Ch02.doubledMuValue Q a Y =
         (∑ i ∈ J, ((volume (S i : Set (Vec d))).toReal / (volume (Q : Set (Vec d))).toReal) *
             Book.Ch02.doubledMuValue (S i) (aS i) (X i)) +
           (volume (Q : Set (Vec d))).toReal⁻¹ *

@@ -38,6 +38,12 @@ namespace LPPDifferentiability
 abbrev PathInRegion (u : Lattice) (d : ℕ × ℕ) (R : Finset Lattice) :=
   {p : Path u d // ∀ j, p.vertex j ∈ R}
 
+private theorem PathInRegion.mem_of_mem_collectedSites
+    {u : Lattice} {d : ℕ × ℕ} {R : Finset Lattice}
+    (p : PathInRegion u d R) {z : Lattice} (hz : z ∈ p.val.collectedSites) : z ∈ R := by
+  obtain ⟨j, rfl⟩ := (p.val.mem_collectedSites_iff z).mp hz
+  exact p.property j.castSucc
+
 open Classical in
 /-- The number of marked sites collected by the path. The terminal vertex is excluded. -/
 noncomputable abbrev PathInRegion.countMarkedSites {u : Lattice} {d : ℕ × ℕ} {R : Finset Lattice}
@@ -79,10 +85,6 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
       (∀ x b, 0 ≤ b →
         (F x > b ↔ ∃ p : Eligible, b < (count p x : ℝ))) ∧
       (∀ x, F x ≤ lastPassage (extended x) u d)
-  have hcollected_mem (p : Eligible) {z : Lattice}
-      (hz : z ∈ p.val.collectedSites) : z ∈ R := by
-    obtain ⟨j, rfl⟩ := (p.val.mem_collectedSites_iff z).mp hz
-    exact p.property j.castSucc
   have hcount_le (p : Eligible) (x : I → Bool) :
       count p x ≤ d.1 + d.2 := by
     calc
@@ -95,10 +97,10 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
       (fun z => if hz : z ∈ R then x ⟨z, hz⟩ = true else False)
     let B := p.val.collectedSites.filter
       (fun z => if hz : z ∈ R then Function.update x i b ⟨z, hz⟩ = true else False)
-    have hsubset : B ⊆ A ∪ ({i.1} : Finset Lattice) := by
+    have hsubset : B ⊆ A ∪ ({i.val} : Finset Lattice) := by
       intro z hz
       obtain ⟨hzcol, hyfilter⟩ := Finset.mem_filter.mp hz
-      have hzR := hcollected_mem p hzcol
+      have hzR := PathInRegion.mem_of_mem_collectedSites p hzcol
       by_cases heq : (⟨z, hzR⟩ : I) = i
       · apply Finset.mem_union_right
         simp only [Finset.mem_singleton]
@@ -114,10 +116,10 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
         simpa [hzR] using hx
     have hcard : B.card ≤ A.card + 1 := by
       calc
-        B.card ≤ (A ∪ ({i.1} : Finset Lattice)).card :=
+        B.card ≤ (A ∪ ({i.val} : Finset Lattice)).card :=
           Finset.card_le_card hsubset
-        _ ≤ A.card + ({i.1} : Finset Lattice).card :=
-          Finset.card_union_le A ({i.1} : Finset Lattice)
+        _ ≤ A.card + ({i.val} : Finset Lattice).card :=
+          Finset.card_union_le A ({i.val} : Finset Lattice)
         _ = A.card + 1 := by simp
     simpa [A, B, count, PathInRegion.countMarkedSites] using hcard
   have hupdate_back (x : I → Bool) (i : I) (b : Bool) :
@@ -214,7 +216,7 @@ private theorem restrictedPathCountMaximum_core (u : Lattice) (d : ℕ × ℕ)
               then (1 : ℝ) else 0 := by
         apply Finset.sum_congr rfl
         intro z hz
-        have hzR := hcollected_mem p hz
+        have hzR := PathInRegion.mem_of_mem_collectedSites p hz
         cases hx : x ⟨z, hzR⟩ <;> simp [extended, hzR, hx]
       have hcard_sum :
           (count p x : ℝ) =

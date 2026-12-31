@@ -64,7 +64,7 @@ theorem evalPkappa_smul
     rw [Finsupp.sum, Finsupp.sum, Finsupp.support_smul_eq hc, Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro alpha halpha
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     simp [mul_left_comm, mul_comm]
 
 theorem evalPkappa_sub
@@ -234,9 +234,9 @@ theorem Phi_rotate_one_exp
 
 private lemma fourier_mk_eq_exp
     (n : ℤ) (θ : ℝ) :
-    (fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
+    (AddCircle.fourier n (QuotientAddGroup.mk θ : Circle) : ℂ) =
       Complex.exp (Complex.I * (n : ℂ) * θ) := by
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   congr 1
   push_cast
   field_simp
@@ -244,10 +244,10 @@ private lemma fourier_mk_eq_exp
 theorem Phi_rotateCoord_circle_phase
     {d : Nat} (kappa alpha : MultiIndex d) (q0 : Fin d)
     (x : Circle) (z : Cd d) :
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+    (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
       Phi kappa alpha
-        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) =
-    (fourier ((alpha q0 : Nat) : Int) x : ℂ) *
+        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) =
+    (AddCircle.fourier ((alpha q0 : Nat) : Int) x : ℂ) *
       Phi kappa alpha z := by
   induction x using Quotient.inductionOn with
   | h θ =>
@@ -275,9 +275,9 @@ theorem Phi_rotateCoord_circle_phase
 theorem evalPkappa_rotateCoord_circle_phase_sum
     {d : Nat} (kappa : MultiIndex d) (q0 : Fin d)
     (F : Pkappa d kappa) (x : Circle) (z : Cd d) :
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+    (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
       evalPkappa kappa F
-        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) =
+        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) =
       ∑ alpha ∈ F.support,
         F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
   classical
@@ -288,18 +288,19 @@ theorem evalPkappa_rotateCoord_circle_phase_sum
   have hphase :=
     Phi_rotateCoord_circle_phase
       (kappa := kappa) (alpha := alpha) (q0 := q0) x z
-  have hchar : circleChar (alpha q0) x = (fourier ((alpha q0 : Nat) : Int) x : ℂ) :=
+  have hchar : circleChar (alpha q0) x = (AddCircle.fourier ((alpha q0 : Nat) : Int) x : ℂ) :=
     circleChar_eq_fourier_nat (alpha q0) x
   calc
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+    (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
         (F alpha *
           Phi kappa alpha
-            (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)))
+            (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)))
       = F alpha *
-          ((fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+          ((AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
             Phi kappa alpha
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by ring
-    _ = F alpha * ((fourier ((alpha q0 : Nat) : Int) x : ℂ) * Phi kappa alpha z) := by rw [hphase]
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) := by ring
+    _ = F alpha * ((AddCircle.fourier ((alpha q0 : Nat) : Int) x : ℂ) * Phi kappa alpha z) := by
+        rw [hphase]
     _ = F alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
           rw [hchar]
           ring
@@ -449,15 +450,15 @@ theorem summable_skappa_eval_mul
 theorem toFun_rotateCoord_circle_phase_tsum
     {d : Nat} (kappa : MultiIndex d) (q0 : Fin d)
     (U : Skappa d kappa) (x : Circle) (z : Cd d) :
-    (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+    (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
       toFun kappa U
-        (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)) =
+        (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)) =
       ∑' alpha : Idx d,
         coeffSkappa U alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
   classical
   let zrot : Cd d :=
-    Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)
-  let cκ : ℂ := fourier ((kappa q0 : Nat) : Int) x
+    Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)
+  let cκ : ℂ := AddCircle.fourier ((kappa q0 : Nat) : Int) x
   have hsum_rot : Summable (fun alpha : Idx d => coeffSkappa U alpha * Phi kappa alpha zrot) :=
     summable_skappa_eval_mul kappa U zrot
   unfold toFun
@@ -467,20 +468,21 @@ theorem toFun_rotateCoord_circle_phase_tsum
   exact tsum_congr fun alpha => by
     have hphase :=
       Phi_rotateCoord_circle_phase (kappa := kappa) (alpha := alpha) (q0 := q0) x z
-    have hchar : circleChar (alpha q0) x = (fourier ((alpha q0 : Nat) : Int) x : ℂ) :=
+    have hchar : circleChar (alpha q0) x = (AddCircle.fourier ((alpha q0 : Nat) : Int) x : ℂ) :=
       circleChar_eq_fourier_nat (alpha q0) x
     dsimp [cκ, zrot]
     calc
-      (fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+      (AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
           (coeffSkappa U alpha *
             Phi kappa alpha
-              (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0)))
+              (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0)))
         = coeffSkappa U alpha *
-            ((fourier ((kappa q0 : Nat) : Int) x : ℂ) *
+            ((AddCircle.fourier ((kappa q0 : Nat) : Int) x : ℂ) *
               Phi kappa alpha
-                (Function.update z q0 ((fourier (1 : Int) x : ℂ) * z q0))) := by ring
+                (Function.update z q0 ((AddCircle.fourier (1 : Int) x : ℂ) * z q0))) := by ring
       _ = coeffSkappa U alpha *
-            ((fourier ((alpha q0 : Nat) : Int) x : ℂ) * Phi kappa alpha z) := by rw [hphase]
+            ((AddCircle.fourier ((alpha q0 : Nat) : Int) x : ℂ) * Phi kappa alpha z) := by
+                rw [hphase]
       _ = coeffSkappa U alpha * Phi kappa alpha z * circleChar (alpha q0) x := by
             rw [hchar]
             ring
@@ -1328,7 +1330,7 @@ theorem coeff_recovery
             exact (finite_coeff_recovery hd kappa (truncateFinset (box J) U) beta).symm
       _ = coeffSkappa U beta := by
             simp only [coeffPkappa, coeffSkappa, truncateFinset]
-            rw [Finsupp.finsetSum_apply, Finset.sum_eq_single beta]
+            rw [sum_apply, Finset.sum_eq_single beta]
             · simp
             · simp_all
             · simp_all

@@ -784,12 +784,9 @@ theorem simultaneousReturn (s : ℕ) (hs : 2 ≤ s) (W : PositiveWord)
   rw [lastCornerValue, indexOfCorner] at hcal'
   have hmult := normalizedMultiplierLimits W hlengthPad hgammaFinal d hratio κ rho tau q hκat hκzero
     (fun k _ ↦ hrhoAt k) (fun k _ ↦ hrhoZero k) hrhoS hrec hq htau hcal'
-  have hparamLimit : Filter.Tendsto (fun σ ↦ (q σ, tau σ))
-      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (0 : HostSourceFamily.Parameters s)) :=
-    hq.prodMk_nhds htau
   have hPevent : ∀ᶠ σ in nhdsWithin (0 : ℝ) (Set.Ioi 0),
       (q σ, tau σ) ∈ Metric.closedBall (0 : HostSourceFamily.Parameters s) r :=
-    hparamLimit.eventually (Metric.closedBall_mem_nhds _ hr)
+    (hq.prodMk_nhds htau).eventually (Metric.closedBall_mem_nhds _ hr)
   have hbase : ∀ᶠ σ in nhdsWithin (0 : ℝ) (Set.Ioi 0),
       σ ∈ Set.Ioo 0 εgap ∧ tau σ ∈ Set.Ioo (-δ) δ ∧
       (q σ, tau σ) ∈ Metric.closedBall (0 : HostSourceFamily.Parameters s) r :=

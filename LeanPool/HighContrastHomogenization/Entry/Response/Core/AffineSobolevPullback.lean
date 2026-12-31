@@ -407,12 +407,12 @@ theorem map_matVecMul_volume_restrict {q : Mat d} (hq : IsUnit q) (V : Set (Vec 
       = ENNReal.ofReal |q.det|⁻¹ • volume.restrict (matVecMul q '' V) := by
   have hdet : q.det ≠ 0 :=
     isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det q).mp hq)
-  have hlin : LinearMap.det (Matrix.toLin' q) = q.det := LinearMap.det_toLin' q
-  have hcoe : ⇑(Matrix.toLin' q) = matVecMul q := rfl
+  have hlin : LinearMap.det (Matrix.mulVecLin q) = q.det := Matrix.det_mulVecLin q
+  have hcoe : ⇑(Matrix.mulVecLin q) = matVecMul q := rfl
   have hmap : Measure.map (matVecMul q) (volume : Measure (Vec d))
       = ENNReal.ofReal |q.det|⁻¹ • volume := by
     have h := Real.map_linearMap_volume_pi_eq_smul_volume_pi
-      (f := Matrix.toLin' q) (by rw [hlin]; exact hdet)
+      (f := Matrix.mulVecLin q) (by rw [hlin]; exact hdet)
     rw [hlin, hcoe, abs_inv] at h
     exact h
   have hemb := measurableEmbedding_matVecMul hq

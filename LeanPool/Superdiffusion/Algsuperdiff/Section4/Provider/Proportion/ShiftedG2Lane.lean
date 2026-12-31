@@ -103,7 +103,7 @@ theorem ratioTail_Xcal_shift (M : ABKModel d) (s : {s : ℝ // 0 < s}) (D : ℝ)
         {omega | theta < scaleProp (fun k => (Ev (m0 + k))ᶜ) n omega}
       ≤ ENNReal.ofReal (Real.exp (-c1 * (n : ℝ)) / Q) := by
   classical
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hs40 : (0 : ℝ) < (s : ℝ) / 4 := by linarith only [hs0]
   have hs41 : (s : ℝ) / 4 ≤ 1 := by linarith only [hs1, hs0]
   have hmomL := lintegral_rpow_le_one_Xcal M s hA1 hA2 hp hD hcube hnorm

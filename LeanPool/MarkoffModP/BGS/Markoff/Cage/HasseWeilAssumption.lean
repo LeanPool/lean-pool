@@ -84,7 +84,7 @@ def cageMiddleWitnessTrace
     {p : ℕ}
     {axis other : NormalizedCoordinateAxis} {xi eta : ZMod p}
     (z : CageMiddleWitnessPair p axis other xi eta) : ZMod p :=
-  normalizedCoordinateAt (cageBridgeAxis axis other) z.1.1
+  normalizedCoordinateAt (cageBridgeAxis axis other) z.val.1
 
 /-- Witness-bearing solutions with the middle unit restricted to a power-map image. -/
 abbrev cageMiddleWitnessPowerRangeSolutions

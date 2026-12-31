@@ -356,7 +356,7 @@ omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 theorem continuousOn_gext (f : G.P) (i : Fin G.n) :
     ContinuousOn (G.gext f i) (G.K i) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  have : (G.K i).domRestrict (G.gext f i) = ⇑(f i) := funext fun z => G.gext_apply f z.2
+  have : (G.K i).domRestrict (G.gext f i) = ⇑(f i) := funext fun z => G.gext_apply f z.property
   rw [this]
   exact (f i).continuous
 
@@ -458,8 +458,8 @@ theorem isClosed_ball_inter_range [CompactSpace X] :
       ((((Form1.ofCoeffs D).analyticOnNhd_coeffIn (G.e_mem_maximalAtlas i)).continuousOn).mono
         (G.K_subset_target i))
       (G.continuousOn_gext f i) heqO
-  rw [heqK z.2]
-  exact G.gext_apply f z.2
+  rw [heqK z.property]
+  exact G.gext_apply f z.property
 
 /-- **Compactness** (Montel + closedness): the unit ball of the range of `J` is compact. -/
 theorem isCompact_ball_inter_range [CompactSpace X] :

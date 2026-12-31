@@ -196,20 +196,17 @@ private theorem annealed_v2_bounds_of_components {d : ℕ} [NeZero d]
                     ((0 : Vec d) : OnePoint (Vec d)))) -
               2 * (d : ℝ) * R ^ 2| ^ p)
         ∂(fullSampleLaw M).toMeasure) ≤
-      ENNReal.ofReal (C0 *
-        (C0 * Fp * Real.sqrt M.gamma * L ^ (3 : ℕ) *
+      ENNReal.ofReal (C0 * (C0 * Fp * Real.sqrt M.gamma * L ^ (3 : ℕ) *
             (C0 * Real.sqrt L * R) ^ (2 : ℕ) +
           (Real.sqrt M.gamma * L) * (C0 * Real.sqrt L * R) ^ (2 : ℕ))) ^ p ∧
     (∫⁻ omega : FullSample d M.gamma,
         (letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
          letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
-         ENNReal.ofReal
-            (vecNormSq (∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
+         ENNReal.ofReal (vecNormSq (∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
                 ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                     ((0 : Vec d) : OnePoint (Vec d))))) ^ p)
         ∂(fullSampleLaw M).toMeasure) ≤
-      ENNReal.ofReal (C0 *
-        ((C0 * Fp * Real.sqrt M.gamma * L ^ (3 : ℕ)) ^ (2 : ℕ) *
+      ENNReal.ofReal (C0 * ((C0 * Fp * Real.sqrt M.gamma * L ^ (3 : ℕ)) ^ (2 : ℕ) *
             (C0 * Real.sqrt L * R) ^ (2 : ℕ) +
           M.gamma ^ (80 : ℕ) * (C0 * Real.sqrt L * R) ^ (2 : ℕ))) ^ p := by
   dsimp only
@@ -234,24 +231,19 @@ private theorem annealed_v2_bounds_of_components {d : ℕ} [NeZero d]
     exact H.renormalizationError_moment_four
   have hSm4 : (∫⁻ omega, S omega ^ (4 * p) ∂mu) ≤ ENNReal.ofReal RS ^ (4 * p) := by
     exact H.confinementRadius_moment_four
-  have hS2m2 : (∫⁻ omega, S2 omega ^ (2 * p) ∂mu) ≤
-      ENNReal.ofReal (RS ^ (2 : ℕ)) ^ (2 * p) := by
-    have h := lintegral_sq_rpow_le_of_moment (mu := mu) (F := S) (RF := RS)
-      (p := 2 * p) hRS0
+  have hS2m2 : (∫⁻ omega, S2 omega ^ (2 * p) ∂mu) ≤ ENNReal.ofReal (RS ^ (2 : ℕ)) ^ (2 * p) := by
+    have h := lintegral_sq_rpow_le_of_moment (mu := mu) (F := S) (RF := RS) (p := 2 * p) hRS0
     apply h
     convert hSm4 using 1 <;> ring_nf
-  have hS2mp : (∫⁻ omega, S2 omega ^ p ∂mu) ≤
-      ENNReal.ofReal (RS ^ (2 : ℕ)) ^ p :=
+  have hS2mp : (∫⁻ omega, S2 omega ^ p ∂mu) ≤ ENNReal.ofReal (RS ^ (2 : ℕ)) ^ p :=
     lintegral_rpow_le_of_exponent_le hS2meas (lt_of_lt_of_le zero_lt_one hp)
       (by linarith only [hp]) hS2m2
-  have hES2 : (∫⁻ omega, (E omega * S2 omega) ^ p ∂mu) ≤
-      ENNReal.ofReal (RE * RS ^ (2 : ℕ)) ^ p :=
+  have hES2 : (∫⁻ omega, (E omega * S2 omega) ^ p ∂mu) ≤ ENNReal.ofReal (RE * RS ^ (2 : ℕ)) ^ p :=
     lintegral_mul_rpow_le_of_moments mu hp0 hEmeas hS2meas hRE0 H.renormalizationError_moment_two
       hS2m2
   have hE2m2 : (∫⁻ omega, (E omega ^ (2 : ℝ)) ^ (2 * p) ∂mu) ≤
       ENNReal.ofReal (RE ^ (2 : ℕ)) ^ (2 * p) := by
-    have h := lintegral_sq_rpow_le_of_moment (mu := mu) (F := E) (RF := RE)
-      (p := 2 * p) hRE0
+    have h := lintegral_sq_rpow_le_of_moment (mu := mu) (F := E) (RF := RE) (p := 2 * p) hRE0
     apply h
     convert hEm4 using 1 <;> ring_nf
   have hE2S2 : (∫⁻ omega, ((E omega ^ (2 : ℝ)) * S2 omega) ^ p ∂mu) ≤

@@ -128,17 +128,17 @@ theorem exists_one_sided_integral_constant_on_cylinder
     exists_finite_one_sided_cylinder_cover_on_cylinder a ρ₀ ha ha34 hρ₀
   refine ⟨s.card, fun F B hB => ?_⟩
   have hcover : parabolicCylinder (0 : Vec3) 0 a ⊆
-      ⋃ z : s, parabolicCylinder z.1.1 z.1.2 (ρ₀ / 2) := by
+      ⋃ z : s, parabolicCylinder z.val.1 z.val.2 (ρ₀ / 2) := by
     intro w hw
     obtain ⟨z, hz⟩ := mem_iUnion.mp (hscover hw)
     obtain ⟨hzs, hwz⟩ := mem_iUnion.mp hz
     exact mem_iUnion.mpr ⟨⟨z, hzs⟩, hwz⟩
   calc
-    _ ≤ ∫⁻ w in ⋃ z : s, parabolicCylinder z.1.1 z.1.2 (ρ₀ / 2), F w :=
+    _ ≤ ∫⁻ w in ⋃ z : s, parabolicCylinder z.val.1 z.val.2 (ρ₀ / 2), F w :=
       lintegral_mono_set hcover
-    _ ≤ ∑' z : s, ∫⁻ w in parabolicCylinder z.1.1 z.1.2 (ρ₀ / 2), F w :=
+    _ ≤ ∑' z : s, ∫⁻ w in parabolicCylinder z.val.1 z.val.2 (ρ₀ / 2), F w :=
       lintegral_iUnion_le _ _
-    _ ≤ ∑' _z : s, B := tsum_le_tsum fun z => hB z.1 (hscenters z.1 z.2)
+    _ ≤ ∑' _z : s, B := tsum_le_tsum fun z => hB z.val (hscenters z.val z.property)
     _ = (s.card : ℝ≥0∞) * B := by simp only [tsum_fintype, Finset.sum_const,
       Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]
 

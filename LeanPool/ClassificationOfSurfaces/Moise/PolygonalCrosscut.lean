@@ -417,8 +417,7 @@ theorem insertZero_last_subset_edge_zero (J : PolygonalCircle) {p : Plane}
 /-- Splitting edge zero preserves disjointness of every pair of non-adjacent edges. -/
 theorem insertZero_nonadjacent_disjoint (J : PolygonalCircle) {p : Plane}
     (hp : p ∈ J.edgeSegment 0) (hp0 : p ≠ J.vertex 0) (hp1 : p ≠ J.vertex 1)
-    (i j : ZMod (J.n + 1)) (hij : i ≠ j) (hprev : i ≠ j + 1)
-    (hnext : j ≠ i + 1) :
+    (i j : ZMod (J.n + 1)) (hij : i ≠ j) (hprev : i ≠ j + 1) (hnext : j ≠ i + 1) :
     J.insertZeroEdgeSegment p i ∩ J.insertZeroEdgeSegment p j = ∅ := by
   let : Fact (1 < J.n) := ⟨by have := J.three_le; omega⟩
   let m := i.val
@@ -447,8 +446,7 @@ theorem insertZero_nonadjacent_disjoint (J : PolygonalCircle) {p : Plane}
       exact (hprev hwrap.symm).elim
     have hlpos : 0 < l := Nat.pos_of_ne_zero hl0
     have hllt : l < J.n := lt_of_le_of_ne hlle hln
-    rw [J.insertZeroEdgeSegment_zero,
-      J.insertZeroEdgeSegment_middle p hlpos hllt]
+    rw [J.insertZeroEdgeSegment_zero,       J.insertZeroEdgeSegment_middle p hlpos hllt]
     by_cases hl1 : l = 1
     · rw [hl1] at hnext ⊢
       exact (hnext (by norm_num)).elim
@@ -488,8 +486,7 @@ theorem insertZero_nonadjacent_disjoint (J : PolygonalCircle) {p : Plane}
       exact (hij rfl).elim
     have hlpos : 0 < l := Nat.pos_of_ne_zero hl0
     have hllt : l < J.n := lt_of_le_of_ne hlle hln
-    rw [J.insertZeroEdgeSegment_last,
-      J.insertZeroEdgeSegment_middle p hlpos hllt]
+    rw [J.insertZeroEdgeSegment_last,       J.insertZeroEdgeSegment_middle p hlpos hllt]
     by_cases hl1 : l = 1
     · rw [hl1]
       rw [Set.inter_comm]

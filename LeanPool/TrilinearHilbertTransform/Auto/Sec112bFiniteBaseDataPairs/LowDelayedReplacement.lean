@@ -377,7 +377,7 @@ open scoped Classical in
 noncomputable def predScalarB (K K' : ℤ × ℤ) (v : Xi.Λ × Xk.Λ × Fin (⌊D⌋₊)) (y : ℝ) : ℂ :=
   if h : (v.2.2 : ℕ) < (pkg K K' v.1 v.2.1).L.card then
     conj (quadraticChartAtom ((pkg K K' v.1 v.2.1).ψa
-      ((pkg K K' v.1 v.2.1).L.equivFin.symm ⟨v.2.2, h⟩).1) y)
+      ((pkg K K' v.1 v.2.1).L.equivFin.symm ⟨v.2.2, h⟩).val) y)
   else 0
 
 open scoped Classical in
@@ -423,7 +423,7 @@ theorem predScalar_bound (c : ℤ × ℤ) (v : Xi.Λ × Xk.Λ × Fin (⌊D⌋₊
   unfold predScalar predScalarB
   split_ifs with h1 h2
   · rw [Complex.norm_conj]
-    exact ((pkg _ _ _ _).bdd _ ((pkg _ _ _ _).L.equivFin.symm ⟨v.2.2, h2⟩).2).1 y
+    exact ((pkg _ _ _ _).bdd _ ((pkg _ _ _ _).L.equivFin.symm ⟨v.2.2, h2⟩).property).1 y
   · simp
   · simp
 
@@ -466,7 +466,7 @@ theorem predSystem_cover {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hD1 : 1 �
   have hpos : 0 < ⌊D⌋₊ := Nat.floor_pos.mpr hD1
   have hcardD : P.L.card ≤ ⌊D⌋₊ := Nat.le_floor P.card_le
   set! m : P.ι → Fin (⌊D⌋₊) := fun ℓ => if h : ℓ ∈ P.L then
-    ⟨(P.L.equivFin ⟨ℓ, h⟩ : ℕ), lt_of_lt_of_le (P.L.equivFin ⟨ℓ, h⟩).2 hcardD⟩ else ⟨0, hpos⟩
+    ⟨(P.L.equivFin ⟨ℓ, h⟩ : ℕ), lt_of_lt_of_le (P.L.equivFin ⟨ℓ, h⟩).isLt hcardD⟩ else ⟨0, hpos⟩
   obtain ⟨hIJ', hJ'T, hJ'i, hJ'k⟩ := jointBirth_spec Xi Xk hci hck
   set J' := jointBirth Xi Xk I li lk
   have hai : Xi.avail I li := Xi.coef_avail I li hci
@@ -486,7 +486,7 @@ theorem predSystem_cover {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hD1 : 1 �
     refine ⟨hJ'T, hJ'ai, hJ'ak, ?_⟩
     simp only
     rw [hbe1, hbe2, hmval ℓ hℓ]
-    exact (P.L.equivFin ⟨ℓ, hℓ⟩).2
+    exact (P.L.equivFin ⟨ℓ, hℓ⟩).isLt
   refine ⟨P.ι, P.L, P.ψa, P.ψb, P.lam, P.coef, fun ℓ => (li, lk, m ℓ), P.approx, P.card_le,
     P.coef_le, P.lam_le, fun ℓ hℓ => ⟨(P.bdd ℓ hℓ).1, (P.bdd ℓ hℓ).2.1⟩, fun ℓ hℓ => ⟨?_, ?_⟩,
     fun ℓ _ => le_rfl⟩
@@ -498,7 +498,7 @@ theorem predSystem_cover {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hD1 : 1 �
     rw [hbe1, hbe2]
     unfold predScalarB
     have hlt : ((m ℓ : Fin (⌊D⌋₊)) : ℕ) < P.L.card := by
-      rw [hmval ℓ hℓ]; exact (P.L.equivFin ⟨ℓ, hℓ⟩).2
+      rw [hmval ℓ hℓ]; exact (P.L.equivFin ⟨ℓ, hℓ⟩).isLt
     rw [show pkg (Xi.birth I li) (Xk.birth I lk) li lk = P from rfl]
     simp only [hlt, ↓reduceDIte]
     have he : P.L.equivFin.symm ⟨(m ℓ : ℕ), hlt⟩ = ⟨ℓ, hℓ⟩ := by
@@ -2749,7 +2749,7 @@ theorem sixTheta_fourier_bound {W : ℝ × ℝ → ℂ} {K R S : ℝ} (hR : 0 �
   have! hcont : Continuous F := by
     have! hins : Continuous fun p : ℝ × (Fin 2 → ℝ) => (Fin.insertNth 0 p.1 p.2 : Fin 3 → ℝ) :=
       Continuous.finInsertNth (A := fun _ : Fin 3 => ℝ) 0 continuous_fst continuous_snd
-    refine Continuous.mul ?_ (continuous_subtype_val.comp
+    refine Continuous.mul ?_ (continuous_subtypeVal.comp
       (Real.continuous_fourierChar.comp ((continuous_const.dotProduct continuous_id).comp hins)))
     simp only [sixTheta]
     exact (hW.comp (((continuous_apply 0).comp hins).prodMk ((continuous_apply 1).comp hins))).mul
@@ -3042,13 +3042,13 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
       4 * K * (4 * Real.pi * K * α₁ + 2 * L / β₁) + 8 * (K ^ 2 * (2 * Real.pi * (9 * α))) := by
     intro p hp
     have! hcont1 : Continuous fun z => sixTheta W z * ph p z :=
-      (sixTheta_continuous hW).mul (continuous_subtype_val.comp
+      (sixTheta_continuous hW).mul (continuous_subtypeVal.comp
         (Real.continuous_fourierChar.comp (continuous_const.dotProduct continuous_id)))
     have! hcont2 : Continuous fun z => sixTheta W z * ((e2 z - 1) * ph p z) := by
       refine (sixTheta_continuous hW).mul ((Continuous.sub ?_ continuous_const).mul
-        (continuous_subtype_val.comp
+        (continuous_subtypeVal.comp
           (Real.continuous_fourierChar.comp (continuous_const.dotProduct continuous_id))))
-      exact continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      exact continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
         (continuous_id.dotProduct ((continuous_const.matrix_mulVec continuous_id))))
     have! hcs := sixTheta_hasCompactSupport hs
     have! hi1 : Integrable fun z => sixTheta W z * ph p z :=
@@ -3078,10 +3078,10 @@ theorem sixTheta_expansion_bound {W : ℝ × ℝ → ℂ} {K L : ℝ} (hW : Cont
     have! hiF : ∀ p ∈ F, Integrable fun z => sixTheta W z * (a p * (e2 z * ph p z)) := by
       intro p _
       refine Continuous.integrable_of_hasCompactSupport ?_ hcs.mul_right
-      refine (sixTheta_continuous hW).mul (continuous_const.mul ((continuous_subtype_val.comp
+      refine (sixTheta_continuous hW).mul (continuous_const.mul ((continuous_subtypeVal.comp
         (Real.continuous_fourierChar.comp (continuous_id.dotProduct
           (continuous_const.matrix_mulVec continuous_id)))).mul
-        (continuous_subtype_val.comp
+        (continuous_subtypeVal.comp
           (Real.continuous_fourierChar.comp (continuous_const.dotProduct continuous_id)))))
     have! hsumI : Integrable fun z => ∑ p ∈ F, sixTheta W z * (a p * (e2 z * ph p z)) :=
       integrable_finsetSum F hiF
@@ -3346,7 +3346,7 @@ theorem sixTheta_count_thresholds (c₀ : ℕ) (hc : 1 ≤ c₀) :
       rcases Nat.eq_zero_or_pos d with hd | hd
       · subst hd
         have : ∀ p : ι × (Fin (0 + 0) → ℤ), p.2 ∈ frequencyTruncationSet (0 + 0) K₀ := fun p =>
-          mem_frequencyTruncationSet.mpr (Or.inl (funext fun i => absurd i.2 (by omega)))
+          mem_frequencyTruncationSet.mpr (Or.inl (funext fun i => absurd i.isLt (by omega)))
         simp only [this, ↓reduceIte, tsum_zero]
         positivity
       · have h := fintype_prod_tail (D := d + d) (k := (d + 1) ^ 2) (by omega) (by nlinarith only) a
@@ -3488,7 +3488,7 @@ theorem kernelSlice_lipschitz {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r
     have := norm_fst_le (p - q); rwa [Prod.fst_sub, Real.norm_eq_abs] at this
   have h2 : |p.2 - q.2| ≤ ‖p - q‖ := by
     have := norm_snd_le (p - q); rwa [Prod.snd_sub, Real.norm_eq_abs] at this
-  have hm3 : (m : ℝ) ≤ 3 := by exact_mod_cast Nat.lt_succ_iff.mp m.2
+  have hm3 : (m : ℝ) ≤ 3 := by exact_mod_cast Nat.lt_succ_iff.mp m.isLt
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg _
   have e1 : |y + r * (p.1 - (m : ℝ) * p.2) - (y + r * (q.1 - (m : ℝ) * q.2))| ≤
       r * (|p.1 - q.1| + 3 * |p.2 - q.2|) := by

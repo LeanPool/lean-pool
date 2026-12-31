@@ -28,23 +28,29 @@ attribute [local instance] Classical.propDecidable
 noncomputable section
 
 /-- The elliptic point i as an element of ℍ. -/
-def ellipticPointI' : UpperHalfPlane := ⟨I, by simp [Complex.I_im]⟩
+def ellipticPointI' : UpperHalfPlane := ⟨I, one_pos.trans_eq Complex.I_im.symm⟩
 
 /-- The elliptic point `i` as a complex number. -/
 abbrev ellipticPointI : ℂ := (ellipticPointI' : ℂ)
 
+/-- The number `-1/2 + (√3/2)i` lies in the upper half plane. -/
+theorem ellipticPointRho_im_pos : 0 < (-1/2 + (Real.sqrt 3 / 2) * I : ℂ).im := by
+  simp
+
 /-- The elliptic point ρ = e^{2πi/3} = -1/2 + (√3/2)i as an element of ℍ. -/
 def ellipticPointRho' : UpperHalfPlane :=
-  ⟨-1/2 + (Real.sqrt 3 / 2) * I, by
-    simp_all⟩
+  ⟨-1/2 + (Real.sqrt 3 / 2) * I, ellipticPointRho_im_pos⟩
 
 /-- The elliptic point `ρ` as a complex number. -/
 abbrev ellipticPointRho : ℂ := (ellipticPointRho' : ℂ)
 
+/-- The number `1/2 + (√3/2)i` lies in the upper half plane. -/
+theorem ellipticPointRhoPlusOne_im_pos : 0 < (1/2 + (Real.sqrt 3 / 2) * I : ℂ).im := by
+  simp
+
 /-- The T-translate ρ+1 = e^{πi/3} = 1/2 + (√3/2)i. -/
 def ellipticPointRhoPlusOne' : UpperHalfPlane :=
-  ⟨1/2 + (Real.sqrt 3 / 2) * I, by
-    simp_all⟩
+  ⟨1/2 + (Real.sqrt 3 / 2) * I, ellipticPointRhoPlusOne_im_pos⟩
 
 /-- The T-translate `ρ + 1` as a complex number. -/
 abbrev ellipticPointRhoPlusOne : ℂ := (ellipticPointRhoPlusOne' : ℂ)

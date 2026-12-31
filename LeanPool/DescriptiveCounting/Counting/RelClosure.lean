@@ -171,11 +171,13 @@ theorem witnessCount_mapRel (J : RelFOInterpretation L₁ L₂ Tag dm) (B : SOBl
     rw [Sentence.Realize, Formula.realize_inf]
     exact and_congr h1 h2
   exact Nat.card_congr
-    { toFun := fun ρ => ⟨B.pullAssignRel J ρ.1, (key _).mpr
-        ⟨(B.readAssignRel_pullAssignRel J ρ.1).symm ▸ ρ.2, B.supported_pullAssignRel J ρ.1⟩⟩
-      invFun := fun σ => ⟨B.readAssignRel J σ.1, ((key σ.1).mp σ.2).1⟩
-      left_inv := fun ρ => Subtype.ext (B.readAssignRel_pullAssignRel J ρ.1)
-      right_inv := fun σ => Subtype.ext (B.pullAssignRel_readAssignRel J ((key σ.1).mp σ.2).2) }
+    { toFun := fun ρ => ⟨B.pullAssignRel J ρ.val, (key _).mpr
+        ⟨(B.readAssignRel_pullAssignRel J ρ.val).symm ▸ ρ.property,
+          B.supported_pullAssignRel J ρ.val⟩⟩
+      invFun := fun σ => ⟨B.readAssignRel J σ.val, ((key σ.val).mp σ.property).1⟩
+      left_inv := fun ρ => Subtype.ext (B.readAssignRel_pullAssignRel J ρ.val)
+      right_inv := fun σ =>
+        Subtype.ext (B.pullAssignRel_readAssignRel J ((key σ.val).mp σ.property).2) }
 
 end Count
 

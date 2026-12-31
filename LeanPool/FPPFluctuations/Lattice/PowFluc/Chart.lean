@@ -60,8 +60,8 @@ theorem powFluc_chart_tail {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {μ : PtNorm 1} (hμ : IsTimeConstant P μ) (z : Vertex 1) (hz : z ≠ 0) :
     ∃ (n : ℕ) (y : ℤ), 1 ≤ n ∧ |(y : ℝ)| ≤ n ∧ (n : ℝ) ≤ ‖point z‖ ∧
       ∀ K : ℝ,
-        P {ω | K < |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} =
-          P {ω | K < |(passageTime ω 0 (vtx n y) : ℝ) - μ.1 (point (vtx n y))|} := by
+        P {ω | K < |(passageTime ω 0 z : ℝ) - μ.val (point z)|} =
+          P {ω | K < |(passageTime ω 0 (vtx n y) : ℝ) - μ.val (point (vtx n y))|} := by
   classical
   obtain ⟨k, hk, hmax⟩ := powFluc_exists_largest_coord z hz
   let σ : Equiv.Perm (Option (Fin 1)) := Equiv.swap none k
@@ -99,24 +99,24 @@ theorem powFluc_chart_tail {F : Measure ℝ≥0} [IsProbabilityMeasure F]
       have hi : i = 0 := Subsingleton.elim _ _
       subst i
       exact one_mul y
-  have hcenter : μ.1 (point (Φ z)) = μ.1 (point z) := by
+  have hcenter : μ.val (point (Φ z)) = μ.val (point z) := by
     have hnorm := isTimeConstant_unique hμ
       (isTimeConstant_transportNorm hP hμ Φ hzero (signedPermIso_add hs) A hA)
-    rw [hA, show μ.1 (A (point z)) = (transportNorm μ A).1 (A (point z)) from
-      congrArg (fun ν : PtNorm 1 => ν.1 (A (point z))) hnorm,
+    rw [hA, show μ.val (A (point z)) = (transportNorm μ A).val (A (point z)) from
+      congrArg (fun ν : PtNorm 1 => ν.val (A (point z))) hnorm,
       transportNorm_apply, A.symm_apply_apply]
   refine ⟨n, y, by omega, ?_, hnreal ▸ powFluc_abs_coord_le_norm z k, ?_⟩
   · rw [hnreal]
     exact_mod_cast hmax (σ (some 0))
   intro K
-  let E := {ω : Config 1 | K < |(passageTime ω 0 z : ℝ) - μ.1 (point z)|}
+  let E := {ω : Config 1 | K < |(passageTime ω 0 z : ℝ) - μ.val (point z)|}
   have hE : MeasurableSet E :=
     measurableSet_lt measurable_const (continuous_abs.measurable.comp ((measurable_passageTime_real
       0 z).sub_const _))
   have heq : transport Φ ⁻¹' E =
-      {ω | K < |(passageTime ω 0 (vtx n y) : ℝ) - μ.1 (point (vtx n y))|} := by
+      {ω | K < |(passageTime ω 0 (vtx n y) : ℝ) - μ.val (point (vtx n y))|} := by
     ext ω
-    change (K < |(passageTime (transport Φ ω) 0 z : ℝ) - μ.1 (point z)|) ↔ _
+    change (K < |(passageTime (transport Φ ω) 0 z : ℝ) - μ.val (point z)|) ↔ _
     rw [passageTime_transport, hzero, ← hcenter, hchart]
     rfl
   rw [← heq]

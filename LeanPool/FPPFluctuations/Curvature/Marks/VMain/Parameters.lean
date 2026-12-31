@@ -50,7 +50,7 @@ theorem vmain_charge_price {C₂ c₃ C H x : ℝ} (h₃ : 0 < c₃) (hC : 0 < C
     _ ≤ Real.exp (-(20 * Real.log x)) := Real.exp_le_exp.mpr hb
     _ = _ := by
       rw [Real.exp_neg, show (20 : ℝ) = ((20 : ℕ) : ℝ) by norm_num,
-        Real.exp_nat_mul, Real.exp_log hx]
+        Real.exp_natCast_mul, Real.exp_log hx]
 
 private theorem charge_le_mul_pow {C₂ c₃ C z H U a : ℝ} (h₂ : 0 ≤ C₂) (h₃ : 0 < c₃)
     (hz : 1 ≤ z) (ha : 1 ≤ a) (hU : 0 ≤ U) (hH : 0 ≤ H) (hHU : H ≤ U * z ^ a) :

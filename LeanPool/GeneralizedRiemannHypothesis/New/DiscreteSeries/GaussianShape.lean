@@ -71,10 +71,11 @@ log g = `logOneAdd`(g−1), Λ = `HCParam.lowestKType`.
 
 Discrete series coefficients near 1 and explicitly large Bessel functions. -/
 lemma dsCoeff_gaussian_shape [Nonempty n]
-    (hg : l.HasLargeGap A) (hL : ∀ a, |l a| ≤ L) {g : USign ε} (hZ : ‖g.1.1
+    (hg : l.HasLargeGap A) (hL : ∀ a, |l a| ≤ L) {g : USign ε} (hZ : ‖g.val.val
   - 1‖ ≤ δ) (hT : 1 ≤ T) (a : card n ^ 2 ≤ T := by nlinarith) (b : card n ^ 2 * Real.log (card n +
   L + 1) ≤ T := by bound) (hδ : δ * T ≤ 1e-12 := by bound) : ∃ κ ∈ Set.Icc (0 : ℝ) 1, ‖l.dsCoeff g /
-  (intDiagonal l.lowestKType * logOneAdd (g.1.1 - 1)).trace.exp - κ‖ ≤ κ / 10 + (-100 * T).exp := by
+  (intDiagonal l.lowestKType * logOneAdd (g.val.val - 1)).trace.exp - κ‖ ≤ κ / 10 +
+      (-100 * T).exp := by
   obtain ⟨this, ⟨y, y1, y2⟩, H0, t, h⟩ := (norm_nonneg _).trans hZ,
     exists_principalMinor_eq_exp hg g (by nlinarith), kTypeNormSq_pos l.lowestKType,
     (norm_exp_sub_sum_le_exp_norm_sub_sum · 1), measure_ball_le_integral_dsCoeff hL
@@ -100,7 +101,7 @@ lemma dsCoeff_gaussian_shape [Nonempty n]
       y2 (t ≤ (-paramAddRho l) ·) (by simp [← hg.paramAddRho_lt_iff]; lia) k
     refine ⟨_, by rw [weightMinors_eq_det_zpow_mul_prod (d k ▸ exp_ne_zero _) _ _
       (neg_sum_abs_le_and_le_sum_abs _), d, funext f,
-      ← exp_int_mul, ← exp_sum, ← exp_add, sub_sub_self], ?_⟩
+      ← exp_intCast_mul, ← exp_sum, ← exp_add, sub_sub_self], ?_⟩
     simp_rw [sum_add_distrib, ← sub_sub, sum_norm_lie_coordProj_sq, ← sum_div, add_mul]
     conv_lhs => enter [1, 1]; simp [lowestKType, E, q, trace, sub_mul, mul_sum,
       ← sum_norm_lie_coordProj_sq]; ring_nf
@@ -110,7 +111,7 @@ lemma dsCoeff_gaussian_shape [Nonempty n]
       frobenius_norm_sq_eq_sum, ← single_le_sum, ← single_le_sum] <;>
       simp [Finset.sum_nonneg])), hZ,
       sum_add_distrib, (sum_norm_lie_coordProj_sq ..).1, (sum_norm_lie_coordProj_sq ..).1.trans_le
-      (c := gapWeightedNormSq l.lowestKType k + 2 * card n * re (k.1.1.1ᴴ *
+      (c := gapWeightedNormSq l.lowestKType k + 2 * card n * re (k.val.val.valᴴ *
       k).trace) (by simp only [gapWeightedNormSq, Pi.neg_apply, sub_neg_eq_add, Int.cast_abs,
             Int.cast_add, Int.cast_neg, Int.cast_sub,
             trace_star_mul_self_eq_norm_sq, frobenius_norm_sq_eq_sum,

@@ -175,7 +175,7 @@ theorem velocity_integral_equation (U : Evolution T hT) (hpos : 0 < T) :
     (extendPath T hT U.velocityPath) hd t
   simpa only [extendPath,projIcc_of_mem hT t.property,
     projIcc_of_mem hT (show (0 : ℝ) ∈ Icc 0 T from ⟨le_rfl,hT⟩),
-    ContinuousMap.add_apply,ContinuousMap.const_apply] using h
+    add_apply,ContinuousMap.const_apply] using h
 
 end Evolution
 end EulerOrdinarySobolev

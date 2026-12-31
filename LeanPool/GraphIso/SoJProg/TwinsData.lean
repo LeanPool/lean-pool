@@ -263,11 +263,11 @@ theorem twinPart_decode (hV₁ : V₁.Nodup) (hV₁m : ∀ x ∈ V₁, x < m) (h
   congr 1
   · funext x
     rw [twinColD, get, Array.getD_eq_getD_getElem?, List.getElem?_toArray, List.getElem?_map,
-      List.getElem?_range x.2, tw_decode hV₁ hV₁m hcs, deg_decode hcs]
+      List.getElem?_range x.isLt, tw_decode hV₁ hV₁m hcs, deg_decode hcs]
     rfl
   · funext x
     rw [twinBlkD, Array.getD_eq_getD_getElem?, List.getElem?_toArray, List.getElem?_map,
-      List.getElem?_range x.2, tw_decode hV₁ hV₁m hcs, deg_decode hcs]
+      List.getElem?_range x.isLt, tw_decode hV₁ hV₁m hcs, deg_decode hcs]
     simp only [Option.map_some, Option.getD_some, beq_iff_eq]
     split_ifs
     · exact (tfDeg_decode hV₁ hV₁m hcs _).symm

@@ -69,7 +69,7 @@ theorem measurePreserving_fract_add_restrict_Ico (a : ℝ) :
   let U : Set (AddCircle (1 : ℝ)) :=
     (fun y => ((AddCircle.equivIco (1 : ℝ) 0 y : Ico (0 : ℝ) (0 + 1)) : ℝ)) ⁻¹' S
   have hU : MeasurableSet U :=
-    hS.preimage (measurable_subtype_coe.comp (AddCircle.measurableEquivIco (1 : ℝ) 0).measurable)
+    hS.preimage (measurable_subtypeVal.comp (AddCircle.measurableEquivIco (1 : ℝ) 0).measurable)
   have hpre : (fun t : ℝ => Int.fract (t + a)) ⁻¹' S =
       ((↑) : ℝ → AddCircle (1 : ℝ)) ⁻¹' ((fun y => y + (a : AddCircle (1 : ℝ))) ⁻¹' U) := by
     ext t

@@ -60,12 +60,12 @@ theorem cappedWordSlots_isWordSlots {π : ι → ℝ} {dom : Set (ℝ × Vec 2)}
     {d : Fin Nw → ℕ} (hd : ∀ i, (letters i).order = d i) {κ : Fin (Nw + 1) → ι → ℕ}
     (hκ : IsWordSlots letters κ) (Kf : ℕ) : IsWordSlots letters (cappedWordSlots κ Kf d) := by
   intro j x y o hne
-  have ho2 : 2 ≤ o.1 := (Finset.mem_Icc.1 o.2).1
-  have hod : o.1 ≤ d j := by
+  have ho2 : 2 ≤ o.val := (Finset.mem_Icc.1 o.property).1
+  have hod : o.val ≤ d j := by
     rw [← hd j]
     by_contra hlt
     exact hne ((hlet j).edge_order x y o (not_le.1 hlt))
-  exact cappedWordSlots_edge_compatible κ Kf d j x y o.1 ho2 hod (hκ j x y o hne)
+  exact cappedWordSlots_edge_compatible κ Kf d j x y o.val ho2 hod (hκ j x y o hne)
 
 omit [Fintype ι] in
 /-- The capped slots stay below the fast reserve of the statement. -/

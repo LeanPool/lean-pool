@@ -70,7 +70,7 @@ theorem exists_attained_positive_complement_gain
   have hne : (Metric.sphere (0 : Kᗮ) 1).Nonempty :=
     NormedSpace.sphere_nonempty.mpr (by norm_num)
   have hcont : Continuous (fun u : Kᗮ => ‖M (u : E)‖) :=
-    (M.continuous_of_finiteDimensional.comp continuous_subtype_val).norm
+    (M.continuous_of_finiteDimensional.comp continuous_subtypeVal).norm
   obtain ⟨u, hu, hmin⟩ := (isCompact_sphere (0 : Kᗮ) 1).exists_isMinOn hne
     hcont.continuousOn
   have hun : ‖u‖ = 1 := by simpa only [Metric.mem_sphere, dist_zero_right] using hu

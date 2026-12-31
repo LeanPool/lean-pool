@@ -596,9 +596,9 @@ theorem logb_card_succ_le_logb_ramseyNumber (hlk : B.l = B.k)
         omega
       refine B.noRedClique ⟨K ∪ B.aSeq B.haltedPoint, ?_, ?_⟩
       · rw [Finset.coe_union]
-        exact isClique_union hKred.1 (B.aRedClique hvalid) hKcrossA
+        exact isClique_union hKred.isClique (B.aRedClique hvalid) hKcrossA
       · have hdisjKA : Disjoint K (B.aSeq B.haltedPoint) := hvalid.1.2.2.2.1.mono_left hKsub
-        rw [Finset.card_union_of_disjoint hdisjKA, hcardA, hKred.2]
+        rw [Finset.card_union_of_disjoint hdisjKA, hcardA, hKred.card_eq]
         omega
     · rw [← hlk] at hKblue
       exact B.noBlueClique ⟨K, hKblue⟩

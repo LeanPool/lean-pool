@@ -170,7 +170,7 @@ theorem exponentialLoss_of_log_rate (G : WeightedGambler α Q) (x : ℕ → Fin 
   · simpa using Real.exp_lt_exp.mpr (show L / 2 < 0 by linarith)
   · have hnR : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
     have he := Real.exp_lt_exp.mpr ((div_lt_iff₀ hnR).mp (hN n (by omega)))
-    rw [Real.exp_log (hc n), mul_comm, Real.exp_nat_mul] at he
+    rw [Real.exp_log (hc n), mul_comm, Real.exp_natCast_mul] at he
     exact he.le
 
 open Classical in

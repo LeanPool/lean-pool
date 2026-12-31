@@ -91,7 +91,7 @@ and the rank of `J¹` is bounded by the rank of `J(K₀)`, so the rank hypothesi
 produces an annihilating differential. -/
 noncomputable def lambda (c : J1 K₀ f₀ hf hdeg hf₀) : FractionRing O :=
   lambdaOne hu hne hv hw hbez cs hf hdeg hfdeg hsq hroot hcc ha hbv hsplit hunit hd hram hpe
-    ⟨mapBase K₀ f₀ hf₀ ↑c, c.2⟩
+    ⟨mapBase K₀ f₀ hf₀ ↑c, c.property⟩
 
 /-- **`λ` is a homomorphism on `J¹`** (blueprint `thm:glue`, first half):
 the class group is written multiplicatively and `λ` is additive. -/
@@ -102,9 +102,9 @@ theorem lambda_mul (c c' : J1 K₀ f₀ hf hdeg hf₀) :
           hsplit hunit hd hram hpe hf₀ c
         + lambda hu hne hv hw hbez cs hf hdeg hfdeg hsq hroot hcc ha hbv
             hsplit hunit hd hram hpe hf₀ c' := by
-  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑(c * c'), (c * c').2⟩ :
+  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑(c * c'), (c * c').property⟩ :
         (redJHom (K := FractionRing O) (f := f) hf hdeg).ker)
-      = ⟨mapBase K₀ f₀ hf₀ ↑c, c.2⟩ * ⟨mapBase K₀ f₀ hf₀ ↑c', c'.2⟩ :=
+      = ⟨mapBase K₀ f₀ hf₀ ↑c, c.property⟩ * ⟨mapBase K₀ f₀ hf₀ ↑c', c'.property⟩ :=
     Subtype.ext (by simp only [Subgroup.coe_mul, map_mul])
   rw [lambda, lambda, lambda, hsub,
     lambdaOne_mul hu hne hv hw hbez cs hf hdeg hfdeg hsq hroot hcc ha hbv
@@ -271,7 +271,7 @@ theorem lambda_glue (hf : f.Monic) (hdeg : 0 < f.natDegree)
     hbez hgτ hcerts hfdeg hsq hroot hcc ha hbv hsplit hunit hd hram hpe hz
   have hval' := hasSum_lambdaOne_diskDiffClass cs hf hdeg hsep hm hm₀ hb hfa h2 hyQ hu hv hw
     hbez hgτ hcerts hfdeg hsq hroot hcc ha hbv hsplit hunit hd hram hpe hz'
-  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑c, c.2⟩ :
+  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑c, c.property⟩ :
         (redJHom (K := FractionRing O) (f := f) hf hdeg).ker)
       = diskDiffClass hf hdeg hb hfa h2 hz' * (diskDiffClass hf hdeg hb hfa h2 hz)⁻¹ :=
     Subtype.ext (by simpa using hc)

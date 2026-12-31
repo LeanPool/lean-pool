@@ -61,11 +61,11 @@ def SmoothC (X : Type*) [TopologicalSpace X] [ChartedSpace ℂ X] :
 namespace SmoothC
 
 instance : FunLike (SmoothC X) X ℂ where
-  coe f := f.1
+  coe f := f.val
   coe_injective _ _ h := Subtype.ext h
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
-theorem contMDiff (f : SmoothC X) : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (⇑f) := f.2
+theorem contMDiff (f : SmoothC X) : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (⇑f) := f.property
 
 /-- **Compat** (design §4.7): the chart representative of a `SmoothC` function is planar-smooth
 on the whole chart target (not just at the chart's own centre): compose the globally `ContMDiff`

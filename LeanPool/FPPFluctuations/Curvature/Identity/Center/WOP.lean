@@ -134,29 +134,29 @@ theorem center_holdsWOP_of_inputs
     (_hζ : 0 < ζ) (_hζ' : ζ < 1 / 100),
     ∃ Cp Bp : ℝ, 0 < Cp ∧ 0 < Bp ∧
       HoldsWOP P (fun q : {q : ℕ × ℝ × ℝ // 2 ≤ q.1 ∧ |q.2.1| ≤ 1 ∧
-          |q.2.2 - q.2.1| ≤ C₀ * scaleU μ ((q.1 : ℝ) ^ 20) q.2.1} => q.1.1 ^ 20) fun q =>
+          |q.2.2 - q.2.1| ≤ C₀ * scaleU μ ((q.1 : ℝ) ^ 20) q.2.1} => q.val.1 ^ 20) fun q =>
         {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-          (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-          ∀ s₀ : ℝ, ((q.1.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.1.1 ^ 19) →
-          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-              (cutSite ((q.1.1 ^ 19)) b w)), IsLayeredWalk ((q.1.1 ^ 19)) a b π →
-            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.1.1 ^ 19)) a y)
-                (cutSite ((q.1.1 ^ 19)) b w')), IsLayeredWalk ((q.1.1 ^ 19)) a b π' →
-              reducedCost μ q.1.2.2 (deriv (slopeCost μ) q.1.2.2) ω π ≤
-                reducedCost μ q.1.2.2 (deriv (slopeCost μ) q.1.2.2) ω π' +
-                  Real.log ((q.1.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.1.2.2) →
+          (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+          ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+          ∀ s₀ : ℝ, ((q.val.1 : ℝ) ^ 19) ≤ s₀ → s₀ ≤ (b - a) * (q.val.1 ^ 19) →
+          ∀ (w : ℤ) (π : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+              (cutSite ((q.val.1 ^ 19)) b w)), IsLayeredWalk ((q.val.1 ^ 19)) a b π →
+            (∀ (w' : ℤ) (π' : (latticeGraph 1).Walk (cutSite ((q.val.1 ^ 19)) a y)
+                (cutSite ((q.val.1 ^ 19)) b w')), IsLayeredWalk ((q.val.1 ^ 19)) a b π' →
+              reducedCost μ q.val.2.2 (deriv (slopeCost μ) q.val.2.2) ω π ≤
+                reducedCost μ q.val.2.2 (deriv (slopeCost μ) q.val.2.2) ω π' +
+                  Real.log ((q.val.1 : ℝ) ^ 20) ^ A₀ * scaleR μ s₀ q.val.2.2) →
             ∀ i j : ℕ, i ≤ j → j ≤ π.length →
-              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
-              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.1.1 : ℤ) ^ 19)) →
+              (π.getVert i).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
+              (π.getVert j).1 ∈ Set.range (fun c : ℤ => c * ((q.val.1 : ℤ) ^ 19)) →
               s₀ ≤ ((π.getVert j).1 - (π.getVert i).1 : ℤ) →
-              (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) ≤ q.1.1 ^ 20 →
-                |lineOffset q.1.2.1 0 (π.getVert j - π.getVert i)| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2.1 ∧
-                |segmentReduced μ q.1.2.1 ω π i j| ≤
-                    Cp * Real.log ((q.1.1 : ℝ) ^ 20) ^ Bp *
-                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.1.2.1})
+              (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) ≤ q.val.1 ^ 20 →
+                |lineOffset q.val.2.1 0 (π.getVert j - π.getVert i)| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleW μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2.1 ∧
+                |segmentReduced μ q.val.2.1 ω π i j| ≤
+                    Cp * Real.log ((q.val.1 : ℝ) ^ 20) ^ Bp *
+                      scaleR μ (((π.getVert j).1 - (π.getVert i).1 : ℤ) : ℝ) q.val.2.1})
     (h_respTilt_slope_scales_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),

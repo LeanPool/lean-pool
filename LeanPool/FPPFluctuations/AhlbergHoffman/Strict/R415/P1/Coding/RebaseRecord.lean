@@ -38,7 +38,7 @@ theorem roadRecord_eq_occurrenceRecord (R : ParametrizedWalk) (a b : ℝ) (hab :
   dsimp only [roadRecord, occurrenceRecord, lastParameter]
   congr 1
   simp only [List.bind_eq_flatMap, List.pure_def, ← List.map_eq_flatMap, List.filterMap_map]
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro j hj
   dsimp only [Function.comp_apply, occurrenceOption, occurrenceEntry, occurrenceLeft,
     occurrenceRight, occurrenceIndex, segmentClock]
@@ -60,8 +60,8 @@ theorem occurrenceRight_rebase (R S : ParametrizedWalk) (l r : ℝ) (k : ℤ) (j
     occurrenceIndex (S, l, r) j + 1 + k by ring, min_add_add_right]
 
 theorem occurrenceEntry_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × ℤ) (c : ℝ)
-    (hv : ∀ i : ℤ, R.1.1 (i + k) = S.1.1 i + z)
-    (hc : ∀ u : ℝ, R.1.2 (u + k) = S.1.2 u + c) (l r : ℝ) (j : ℕ) :
+    (hv : ∀ i : ℤ, R.val.1 (i + k) = S.val.1 i + z)
+    (hc : ∀ u : ℝ, R.val.2 (u + k) = S.val.2 u + c) (l r : ℝ) (j : ℕ) :
     occurrenceEntry (R, l + k, r + k) j = translateEntry z c (occurrenceEntry (S, l, r) j) := by
   simp only [occurrenceEntry, occurrenceIndex_rebase R S, occurrenceLeft_rebase R S,
     occurrenceRight_rebase R S, translateEntry]
@@ -73,9 +73,9 @@ theorem occurrenceEntry_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × �
   · simp only [Int.cast_add, add_sub_add_right_eq_sub]
   apply ContinuousMap.ext
   intro t
-  change R.1.2 (occurrenceLeft (S, l, r) j + k + (t : ℝ) *
+  change R.val.2 (occurrenceLeft (S, l, r) j + k + (t : ℝ) *
     (occurrenceRight (S, l, r) j + k - (occurrenceLeft (S, l, r) j + k))) =
-      S.1.2 (occurrenceLeft (S, l, r) j + (t : ℝ) *
+      S.val.2 (occurrenceLeft (S, l, r) j + (t : ℝ) *
         (occurrenceRight (S, l, r) j - occurrenceLeft (S, l, r) j)) + c
   rw [show occurrenceLeft (S, l, r) j + k + (t : ℝ) *
       (occurrenceRight (S, l, r) j + k - (occurrenceLeft (S, l, r) j + k)) =
@@ -83,8 +83,8 @@ theorem occurrenceEntry_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × �
       (occurrenceRight (S, l, r) j - occurrenceLeft (S, l, r) j)) + k by ring, hc]
 
 theorem occurrenceOption_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × ℤ) (c : ℝ)
-    (hv : ∀ i : ℤ, R.1.1 (i + k) = S.1.1 i + z)
-    (hc : ∀ u : ℝ, R.1.2 (u + k) = S.1.2 u + c) (l r : ℝ) (j : ℕ) :
+    (hv : ∀ i : ℤ, R.val.1 (i + k) = S.val.1 i + z)
+    (hc : ∀ u : ℝ, R.val.2 (u + k) = S.val.2 u + c) (l r : ℝ) (j : ℕ) :
     occurrenceOption (R, l + k, r + k) j =
       (occurrenceOption (S, l, r) j).map (translateEntry z c) := by
   simp only [occurrenceOption, occurrenceLeft_rebase R S, occurrenceRight_rebase R S,
@@ -94,8 +94,8 @@ theorem occurrenceOption_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × �
 
 /-- No global occurrence label appears in the translated record. -/
 theorem roadRecord_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × ℤ) (c : ℝ)
-    (hv : ∀ i : ℤ, R.1.1 (i + k) = S.1.1 i + z)
-    (hc : ∀ u : ℝ, R.1.2 (u + k) = S.1.2 u + c) (a b : ℝ) (hab : a ≤ b) :
+    (hv : ∀ i : ℤ, R.val.1 (i + k) = S.val.1 i + z)
+    (hc : ∀ u : ℝ, R.val.2 (u + k) = S.val.2 u + c) (a b : ℝ) (hab : a ≤ b) :
     roadRecord R (a + c) (b + c) (by linarith only [hab]) =
       (((roadRecord S a b hab).1.1 + toPlane z, (roadRecord S a b hab).1.2 + toPlane z),
         (roadRecord S a b hab).2.map (translateEntry z c)) := by
@@ -105,7 +105,7 @@ theorem roadRecord_rebase (R S : ParametrizedWalk) (k : ℤ) (z : ℤ × ℤ) (c
     Int.ceil_add_intCast, Int.floor_add_intCast, add_sub_add_right_eq_sub]
   congr 1
   rw [List.map_filterMap]
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro j hj
   exact occurrenceOption_rebase R S k z c hv hc _ _ j
 

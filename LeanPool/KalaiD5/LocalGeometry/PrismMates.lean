@@ -194,7 +194,7 @@ private theorem natCard_ofFace {P : Set E} (R : Face P) (q : Face P → Prop) :
     Nat.card {K : Face (R : Set E) // q (R.ofFace K)} =
       Nat.card {K : Face P // (K : Set E) ⊆ R ∧ q K} := by
   refine Nat.card_congr (Equiv.ofBijective
-    (fun K ↦ ⟨R.ofFace K.1, K.1.isFaceOf.isExtreme.subset, K.2⟩) ⟨?_, ?_⟩)
+    (fun K ↦ ⟨R.ofFace K.val, K.val.isFaceOf.isExtreme.subset, K.property⟩) ⟨?_, ?_⟩)
   · exact fun K L h ↦ Subtype.ext (Face.ofFace_injective R (congrArg Subtype.val h))
   · rintro ⟨K, hK, hq⟩
     obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq R K hK

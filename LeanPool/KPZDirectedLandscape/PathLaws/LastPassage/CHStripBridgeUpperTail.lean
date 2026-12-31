@@ -70,7 +70,7 @@ private theorem unit_bridge_tube_mass :
   rw [ContinuousMap.norm_lt_iff _ hr] at hp ⊢
   intro u
   change ‖p (bridgeUnitTime hT u) - z‖ < (1 / 2 : ℝ) * Real.sqrt T
-  simpa only [ContinuousMap.sub_apply, ContinuousMap.const_apply] using hp (bridgeUnitTime hT u)
+  simpa only [sub_apply, ContinuousMap.const_apply] using hp (bridgeUnitTime hT u)
 
 -- Independent rows retain a uniform positive simultaneous tube probability.
 private theorem unit_bridge_product_tube_mass (n : ℕ) :
@@ -141,7 +141,7 @@ private theorem narrow_tubes_clear_floor {n : ℕ} {T H : ℝ} (hT : 0 < T)
     intro i t
     have h := (ContinuousMap.norm_lt_iff _ (show 0 < (1 / 2 : ℝ) * Real.sqrt T by positivity)).mp
       (hP i) t
-    simpa only [ContinuousMap.sub_apply, ContinuousMap.const_apply, Real.norm_eq_abs,
+    simpa only [sub_apply, ContinuousMap.const_apply, Real.norm_eq_abs,
       one_div, div_eq_mul_inv, mul_comm, one_mul] using h
   obtain ⟨hord, hwall, htop⟩ := narrow_raised_tubes hs P hpoint
   -- The continuous bottom row has a positive minimum gap above the constant H.
@@ -375,8 +375,8 @@ theorem ch_strip_bridge_top_upper_tail (n : ℕ) :
   -- The physical conditional law equals its measurable uniform-clearance representative.
   let Tnn : NNReal := ⟨T, hT'.le⟩
   let S : Set (Icc (0 : ℝ) T) := {s | s.val ≤ 1 ∨ T - 1 ≤ s.val}
-  have hS : IsCompact S := ((isClosed_le continuous_subtype_val continuous_const).union
-    (isClosed_le continuous_const continuous_subtype_val)).isCompact
+  have hS : IsCompact S := ((isClosed_le continuous_subtypeVal continuous_const).union
+    (isClosed_le continuous_const continuous_subtypeVal)).isCompact
   let B : Set L := {Z | (∀ s ∈ S, StrictMono (fun i => Z i s)) ∧
     ∃ δ : ℝ, 0 < δ ∧ ∀ s ∈ S, f s + δ ≤ Z 0 s}
   obtain ⟨hg₀, hgT⟩ := ch_leastConcaveMajorant_endpoints hT' f g hg hfg hleast

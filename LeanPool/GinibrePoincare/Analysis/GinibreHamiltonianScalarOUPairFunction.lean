@@ -68,7 +68,7 @@ def ginibreScalarOUPairHorizon (rate T : ℝ≥0) (p : ℝ × C(ℝ≥0, ℝ)) :
   ⟨fun t => drivenOUPath rate p.1 (fun s => Real.sqrt (rate : ℝ) * p.2 s.toNNReal) t.val,
     (drivenOUPath_continuous _ p.1 _
       (continuous_const.mul (p.2.continuous.comp continuous_real_toNNReal))).comp
-      (NNReal.continuous_coe.comp continuous_subtype_val)⟩
+      (NNReal.continuous_coe.comp continuous_subtypeVal)⟩
 
 theorem ginibreScalarOUPairHorizon_measurable (rate T : ℝ≥0) :
     Measurable (ginibreScalarOUPairHorizon rate T) := by

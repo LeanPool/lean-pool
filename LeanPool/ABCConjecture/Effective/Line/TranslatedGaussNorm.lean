@@ -12,6 +12,7 @@ public import LeanPool.ABCConjecture.RingTheory.LogValuation.Gauss
 import LeanPool.ABCConjecture.Witt.Determinant
 import LeanPool.ABCConjecture.Effective.Line.Tangent
 import LeanPool.ABCConjecture.Witt.TranslateBounds
+import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-! # Translated Gauss Norm -/
 

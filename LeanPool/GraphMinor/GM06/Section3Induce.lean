@@ -332,8 +332,8 @@ theorem exists_subregion_at_point (hS : IsClosedDiscSpace S) {G G₁ : Drawing S
       rintro _ ⟨t, ht, rfl⟩
       apply hball
       rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
-      change |t.1 - 0| < ε
-      rw [sub_zero, abs_of_nonneg t.2.1]
+      change |t.val - 0| < ε
+      rw [sub_zero, abs_of_nonneg t.property.1]
       exact lt_of_le_of_lt ht.2 (lt_of_le_of_lt (min_le_right _ _) (half_lt_self hε_pos))
     have hIoc_sub : γ '' Ioc 0 t₀ ⊆ univ \ G.U := by
       rintro _ ⟨t, ht, rfl⟩
@@ -359,7 +359,7 @@ theorem exists_subregion_at_point (hS : IsClosedDiscSpace S) {G G₁ : Drawing S
           rw [projIcc_of_mem zero_le_one hx_mem]
           exact hx
         · intro ht
-          exact ⟨t.1, ht, projIcc_val zero_le_one t⟩
+          exact ⟨t.val, ht, projIcc_val zero_le_one t⟩
       rw [← hemb_eq, ← image_comp]
       exact h_real.image _ (γ.continuous.comp continuous_projIcc).continuousOn
     have hIoc_in_r : γ '' Ioc 0 t₀ ⊆ r :=
@@ -393,12 +393,12 @@ theorem exists_subregion_at_point (hS : IsClosedDiscSpace S) {G G₁ : Drawing S
           rw [projIcc_of_mem zero_le_one hx_mem]
           exact hx
         · intro ht
-          exact ⟨t.1, ht, projIcc_val zero_le_one t⟩
+          exact ⟨t.val, ht, projIcc_val zero_le_one t⟩
       rw [← hemb_eq, ← image_comp]
       exact h_real.image _ (γ.continuous.comp continuous_projIcc).continuousOn
     have hp_comp : p ∈ connectedComponentIn (univ \ K₂) a := by
-      refine hIcc_conn.subset_connectedComponentIn ?_ hIcc_sub ⟨t₀, ⟨t₀.2.1, le_rfl⟩, rfl⟩
-      exact ⟨0, ⟨le_rfl, t₀.2.1⟩, hγ0⟩
+      refine hIcc_conn.subset_connectedComponentIn ?_ hIcc_sub ⟨t₀, ⟨t₀.property.1, le_rfl⟩, rfl⟩
+      exact ⟨0, ⟨le_rfl, t₀.property.1⟩, hγ0⟩
     exact ⟨r, hrG, hr_sub, ha_cl_r, fun h => (ha_in h).elim, p, hp_r, hp_comp⟩
 
 /-- **Master Region-Lifting Lemma**: if `G₁` is a subdrawing of `G` such that `K₂ := G.U \ G₁.U`
@@ -500,18 +500,18 @@ private theorem chain_endpoints_in_region_closure
     let leftPt := ChainTerm.leftEndpoint A x
     let rightPt := ChainTerm.rightEndpoint A y
     (∀ (i : Fin A.length) (r' : Set S),
-      A[i.1]'i.2 = .inr r' → leftPt i ∈ closure r' ∧ leftPt i ∈ G₁.U ∪ U₁) ∧
+      A[i.val]'i.isLt = .inr r' → leftPt i ∈ closure r' ∧ leftPt i ∈ G₁.U ∪ U₁) ∧
     (∀ (i : Fin A.length) (r' : Set S),
-      A[i.1]'i.2 = .inr r' → rightPt i ∈ closure r' ∧ rightPt i ∈ G₁.U ∪ U₁) := by
+      A[i.val]'i.isLt = .inr r' → rightPt i ∈ closure r' ∧ rightPt i ∈ G₁.U ∪ U₁) := by
   intro leftPt rightPt
   have h_chain_rel : ∀ (j : ℕ) (hj : j + 1 < A.length),
       ChainTerm.AreIncident G₁ A[j] A[j + 1] :=
     fun j hj => List.isChain_iff_getElem.mp hChain.isChain j hj
   have h_left_props : ∀ (i : Fin A.length) (r' : Set S),
-      A[i.1]'i.2 = .inr r' → leftPt i ∈ closure r' ∧ leftPt i ∈ G₁.U ∪ U₁ := by
+      A[i.val]'i.isLt = .inr r' → leftPt i ∈ closure r' ∧ leftPt i ∈ G₁.U ∪ U₁ := by
     intro i r' hir
-    by_cases hi0 : i.1 = 0
-    · have hhead : A.head hChain.ne_nil = A[i.1]'i.2 := by
+    by_cases hi0 : i.val = 0
+    · have hhead : A.head hChain.ne_nil = A[i.val]'i.isLt := by
         rw [List.head_eq_getElem_zero]; congr 1; omega
       have hmatch := hChain.head_matches
       rw [hhead, hir] at hmatch
@@ -519,12 +519,12 @@ private theorem chain_endpoints_in_region_closure
         dsimp only [leftPt, ChainTerm.leftEndpoint]; rw [hir]; simp only [hi0, ite_true]
       rw [hleft]
       exact ⟨subset_closure hmatch, hx_mem⟩
-    · have hprev_lt : i.1 - 1 < A.length := Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.2
-      have hstep : (i.1 - 1) + 1 < A.length := by omega
-      have hinc := h_chain_rel (i.1 - 1) hstep
-      have h_idx_eq : A[(i.1 - 1) + 1]'hstep = A[i.1]'i.2 := by congr 1; omega
+    · have hprev_lt : i.val - 1 < A.length := Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.isLt
+      have hstep : (i.val - 1) + 1 < A.length := by omega
+      have hinc := h_chain_rel (i.val - 1) hstep
+      have h_idx_eq : A[(i.val - 1) + 1]'hstep = A[i.val]'i.isLt := by congr 1; omega
       rw [h_idx_eq, hir] at hinc
-      rcases h_prev : A[i.1 - 1]'hprev_lt with v | r''
+      rcases h_prev : A[i.val - 1]'hprev_lt with v | r''
       · rw [h_prev] at hinc
         have hleft : leftPt i = v := by
           dsimp only [leftPt, ChainTerm.leftEndpoint]; rw [hir]; simp only [hi0, ↓reduceIte, h_prev]
@@ -532,10 +532,10 @@ private theorem chain_endpoints_in_region_closure
         exact ⟨hinc.2.2, Or.inl (G₁.V_subset_U hinc.1)⟩
       · rw [h_prev] at hinc; exact False.elim hinc
   have h_right_props : ∀ (i : Fin A.length) (r' : Set S),
-      A[i.1]'i.2 = .inr r' → rightPt i ∈ closure r' ∧ rightPt i ∈ G₁.U ∪ U₁ := by
+      A[i.val]'i.isLt = .inr r' → rightPt i ∈ closure r' ∧ rightPt i ∈ G₁.U ∪ U₁ := by
     intro i r' hir
-    by_cases hi1 : i.1 + 1 = A.length
-    · have hlast : A.getLast hChain.ne_nil = A[i.1]'i.2 := by
+    by_cases hi1 : i.val + 1 = A.length
+    · have hlast : A.getLast hChain.ne_nil = A[i.val]'i.isLt := by
         rw [List.getLast_eq_getElem]; congr 1; omega
       have hmatch := hChain.last_matches
       rw [hlast, hir] at hmatch
@@ -543,10 +543,10 @@ private theorem chain_endpoints_in_region_closure
         dsimp only [rightPt, ChainTerm.rightEndpoint]; rw [hir]; simp only [hi1, ↓reduceDIte]
       rw [hright]
       exact ⟨subset_closure hmatch, hy_mem⟩
-    · have hnext_lt : i.1 + 1 < A.length := Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.2) hi1
-      have hinc := h_chain_rel i.1 hnext_lt
+    · have hnext_lt : i.val + 1 < A.length := Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.isLt) hi1
+      have hinc := h_chain_rel i.val hnext_lt
       rw [hir] at hinc
-      rcases h_next : A[i.1 + 1]'hnext_lt with v | r''
+      rcases h_next : A[i.val + 1]'hnext_lt with v | r''
       · rw [h_next] at hinc
         have hright : rightPt i = v := by
           dsimp only [rightPt, ChainTerm.rightEndpoint]
@@ -608,12 +608,12 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
     fun j hj => List.isChain_iff_getElem.mp hChain.isChain j hj
   obtain ⟨h_left_props, h_right_props⟩ := chain_endpoints_in_region_closure hChain (hmem hx)
     (hmem hy)
-  have h_lift_reg : ∀ (i : Fin A.length) (r' : Set S), A[i.1]'i.2 = .inr r' →
+  have h_lift_reg : ∀ (i : Fin A.length) (r' : Set S), A[i.val]'i.isLt = .inr r' →
       ∃ r ∈ G.R, r ⊆ r' ∧ leftPt i ∈ closure r ∧ rightPt i ∈ closure r ∧
         (leftPt i ∈ r' → leftPt i ∈ r) ∧ (rightPt i ∈ r' → rightPt i ∈ r) := by
     intro i r' hir
     have hr' : r' ∈ G₁.R := by
-      have hv := hChain.valid (A[i.1]'i.2) (List.getElem_mem i.2)
+      have hv := hChain.valid (A[i.val]'i.isLt) (List.getElem_mem i.isLt)
       simpa [hir, ChainTerm.IsValid] using hv
     obtain ⟨hl_cl, hl_mem⟩ := h_left_props i r' hir
     obtain ⟨hr_cl, hr_mem⟩ := h_right_props i r' hir
@@ -623,7 +623,7 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
   choose! r_lift hr_lift_R hr_lift_sub hr_lift_left_cl hr_lift_right_cl
     hr_lift_left_in hr_lift_right_in using h_lift_reg
   let termG : Fin A.length → ChainTerm S := fun i =>
-    match A[i.1]'i.2 with
+    match A[i.val]'i.isLt with
     | .inl v => .inl v
     | .inr r' => .inr (r_lift i r')
   let A_G : List (ChainTerm S) := List.ofFn termG
@@ -654,27 +654,28 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
     have hinc := h_chain_rel j hjA
     change ChainTerm.AreIncident G (termG i) (termG i1)
     dsimp only [termG]
-    rcases hir : A[i.1]'i.2 with v | r'
+    rcases hir : A[i.val]'i.isLt with v | r'
     · rw [hir] at hinc
-      rcases hir1 : A[i1.1]'i1.2 with v' | r''
+      rcases hir1 : A[i1.val]'i1.isLt with v' | r''
       · rw [hir1] at hinc; exact False.elim hinc
       · rw [hir1] at hinc
         have hleft : leftPt i1 = v := by
           dsimp only [leftPt, ChainTerm.leftEndpoint, i1]
           rw [hir1]
           simp only [Nat.succ_ne_zero, ↓reduceIte]
-          have h_idx : A[(j + 1) - 1]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) hjA) = A[i.1]'i.2 := rfl
+          have h_idx : A[(j + 1) - 1]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) hjA) = A[i.val]'i.isLt :=
+              rfl
           rw [h_idx, hir]
         refine ⟨hSub.1 hinc.1, hr_lift_R i1 r'' hir1, ?_⟩
         rw [← hleft]
         exact hr_lift_left_cl i1 r'' hir1
     · rw [hir] at hinc
-      rcases hir1 : A[i1.1]'i1.2 with v' | r''
+      rcases hir1 : A[i1.val]'i1.isLt with v' | r''
       · rw [hir1] at hinc
-        have hne_last : i.1 + 1 ≠ A.length := ne_of_lt hjA
+        have hne_last : i.val + 1 ≠ A.length := ne_of_lt hjA
         have hright : rightPt i = v' := by
           dsimp only [rightPt, ChainTerm.rightEndpoint]; rw [hir]; simp only [hne_last, ↓reduceDIte]
-          have h_idx : A[i.1 + 1]'hjA = A[i1.1]'i1.2 := rfl
+          have h_idx : A[i.val + 1]'hjA = A[i1.val]'i1.isLt := rfl
           rw [h_idx, hir1]
         refine ⟨hSub.1 hinc.1, hr_lift_R i r' hir, ?_⟩
         rw [← hright]
@@ -699,39 +700,39 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
     have hlast_G : A_G.getLast hne_nil = termG i_last := by
       rw [List.getLast_eq_getElem, hget]
       congr 1; ext; dsimp [i_last]; omega
-    have hlast_A : A.getLast hChain.ne_nil = A[i_last.1]'i_last.2 :=
+    have hlast_A : A.getLast hChain.ne_nil = A[i_last.val]'i_last.isLt :=
       List.getLast_eq_getElem _
     have hmatch := hChain.last_matches
     rw [hlast_A] at hmatch
     rw [hlast_G]
     dsimp only [termG]
-    rcases hir_last : A[i_last.1]'i_last.2 with v | r'
+    rcases hir_last : A[i_last.val]'i_last.isLt with v | r'
     · rw [hir_last] at hmatch; exact hmatch
     · rw [hir_last] at hmatch
       change y ∈ r_lift i_last r'
-      have hi1 : i_last.1 + 1 = A.length := by dsimp [i_last]; omega
+      have hi1 : i_last.val + 1 = A.length := by dsimp [i_last]; omega
       have hright : rightPt i_last = y := by
         dsimp only [rightPt, ChainTerm.rightEndpoint]; rw [hir_last]; simp only [hi1, ↓reduceDIte]
       rw [← hright]
       exact hr_lift_right_in i_last r' hir_last (hright.symm ▸ hmatch)
   · intro iG
-    let i : Fin A.length := ⟨iG.1, hlen_eq ▸ iG.2⟩
+    let i : Fin A.length := ⟨iG.val, hlen_eq ▸ iG.isLt⟩
     have hper_A := hChain.peripheral_iff i
-    change (A_G[iG.1]'iG.2).IsPeripheral G ↔ (iG.1 = 0 ∨ iG.1 + 1 = A_G.length)
-    rw [hget iG.1 iG.2]
-    change (termG i).IsPeripheral G ↔ (i.1 = 0 ∨ i.1 + 1 = A_G.length)
+    change (A_G[iG.val]'iG.isLt).IsPeripheral G ↔ (iG.val = 0 ∨ iG.val + 1 = A_G.length)
+    rw [hget iG.val iG.isLt]
+    change (termG i).IsPeripheral G ↔ (i.val = 0 ∨ i.val + 1 = A_G.length)
     rw [hlen_eq]
-    suffices h_iff : (termG i).IsPeripheral G ↔ (A[i.1]'i.2).IsPeripheral G₁ by
+    suffices h_iff : (termG i).IsPeripheral G ↔ (A[i.val]'i.isLt).IsPeripheral G₁ by
       exact h_iff.trans hper_A
     dsimp only [termG]
-    rcases hir : A[i.1]'i.2 with v | r'
+    rcases hir : A[i.val]'i.isLt with v | r'
     · have hv : v ∈ G₁.V := by
-        have hval := hChain.valid (A[i.1]'i.2) (List.getElem_mem i.2)
+        have hval := hChain.valid (A[i.val]'i.isLt) (List.getElem_mem i.isLt)
         simpa [hir, ChainTerm.IsValid] using hval
       simp only [ChainTerm.IsPeripheral]
       exact ⟨fun h => ⟨hv, h.2⟩, fun h => ⟨hSub.1 hv, h.2⟩⟩
     · have hr' : r' ∈ G₁.R := by
-        have hval := hChain.valid (A[i.1]'i.2) (List.getElem_mem i.2)
+        have hval := hChain.valid (A[i.val]'i.isLt) (List.getElem_mem i.isLt)
         simpa [hir, ChainTerm.IsValid] using hval
       have hr : r_lift i r' ∈ G.R := hr_lift_R i r' hir
       have hr_sub : r_lift i r' ⊆ r' := hr_lift_sub i r' hir
@@ -740,13 +741,13 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
       constructor
       · exact fun h => h.mono (inter_subset_inter_left _ hr_sub)
       · intro h_non
-        have h_ends : i.1 = 0 ∨ i.1 + 1 = A.length := by
+        have h_ends : i.val = 0 ∨ i.val + 1 = A.length := by
           rw [← hper_A]
-          change (A[i.1]'i.2).IsPeripheral G₁
+          change (A[i.val]'i.isLt).IsPeripheral G₁
           rw [hir, isPeripheral_inr_iff_inter_bd_nonempty hS hProper₁ hV₁_ne hr']
           exact h_non
         rcases h_ends with hi0 | hi1
-        · have hhead_A : A.head hChain.ne_nil = A[i.1]'i.2 := by
+        · have hhead_A : A.head hChain.ne_nil = A[i.val]'i.isLt := by
             rw [List.head_eq_getElem_zero]; congr 1; omega
           have hmatch := hChain.head_matches
           rw [hhead_A, hir] at hmatch
@@ -757,7 +758,7 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
             rw [← hleft]
             exact hr_lift_left_in i r' hir (hleft.symm ▸ hmatch)
           exact ⟨x, hx_r, chainEndpoint_mem_boundary hU₁ hx⟩
-        · have hlast_A : A.getLast hChain.ne_nil = A[i.1]'i.2 := by
+        · have hlast_A : A.getLast hChain.ne_nil = A[i.val]'i.isLt := by
             rw [List.getLast_eq_getElem]; congr 1; omega
           have hmatch := hChain.last_matches
           rw [hlast_A, hir] at hmatch
@@ -774,7 +775,7 @@ theorem liftChain_of_subdrawing (hS : IsClosedDiscSpace S) {G G₁ : Drawing S}
       have hjG : j < A_G.length := by simpa using hj₁
       rw [hget j hjG]
       let i : Fin A.length := ⟨j, hlen_eq ▸ hjG⟩
-      exact decide_isVertex_match (A[i.1]'i.2) (r_lift i)
+      exact decide_isVertex_match (A[i.val]'i.isLt) (r_lift i)
     exact chainLength_eq_of_vertex_indicators h_map
 
 /-! ## 4. Restricting a Dual Point Set to a Subset `V' ⊆ V` -/

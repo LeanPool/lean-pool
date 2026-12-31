@@ -85,12 +85,12 @@ theorem volume_eq_covolume_smul_basis_addHaar (Λ : Submodule ℤ E) [DiscreteTo
     (volume : Measure E) = ENNReal.ofReal (ZLattice.covolume Λ) •
       (b.ofZLatticeBasis ℝ Λ).addHaar := by
   let bR := b.ofZLatticeBasis ℝ Λ
-  have hcov : ZLattice.covolume Λ = volume.real (parallelepiped bR) := by
+  have hcov : ZLattice.covolume Λ = volume.real (parallelepiped ℝ bR) := by
     rw [ZLattice.covolume_eq_measure_fundamentalDomain Λ volume
       (ZLattice.isAddFundamentalDomain b volume)]
     exact measureReal_congr (ZSpan.fundamentalDomain_ae_parallelepiped bR volume)
   have h := Measure.addHaarMeasure_unique (volume : Measure E) bR.parallelepiped
-  have hfinite : volume (parallelepiped bR) ≠ ⊤ := by
+  have hfinite : volume (parallelepiped ℝ bR) ≠ ⊤ := by
     simpa only [Basis.coe_parallelepiped] using bR.parallelepiped.isCompact.measure_ne_top
       (μ := volume)
   rw [Basis.addHaar_def]

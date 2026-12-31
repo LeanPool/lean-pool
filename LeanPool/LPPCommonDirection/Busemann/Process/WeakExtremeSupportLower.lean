@@ -41,14 +41,14 @@ theorem ae_uniform_recovering_cocycle_lower_at_extreme_support
     (hRec : recoversWeightMapAE P processEnvironment B)
     (g : Quadrant → ℝ) (hShape : LPPStatements.IsShapeFunction μ g)
     (η : InteriorDirection) (h : SupportTilt g)
-    (hh : SupportsAt g η h.1)
-    (hext : (∀ k : SupportTilt g, SupportsAt g η k.1 → h.1.1 ≤ k.1.1) ∨
-      (∀ k : SupportTilt g, SupportsAt g η k.1 → k.1.1 ≤ h.1.1))
+    (hh : SupportsAt g η h.val)
+    (hext : (∀ k : SupportTilt g, SupportsAt g η k.val → h.val.1 ≤ k.val.1) ∨
+      (∀ k : SupportTilt g, SupportsAt g η k.val → k.val.1 ≤ h.val.1))
     (hMean : ∀ i : Fin 2,
-      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.1 i) :
+      (∫ s, B 0 (finiteEdgeStep i) s ∂P) = -finiteTiltCoordinate h.val i) :
     ∀ᵐ s ∂P, ∀ (x : Lattice) (ε : ℝ), 0 < ε → ∃ N : ℕ, 1 ≤ N ∧
       ∀ z : ℕ × ℕ, N ≤ z.1 + z.2 →
-        -h.1.1 * (z.1 : ℝ) + -h.1.2 * (z.2 : ℝ) -
+        -h.val.1 * (z.1 : ℝ) + -h.val.2 * (z.2 : ℝ) -
           ε * ((z.1 + z.2 : ℕ) : ℝ) ≤
             B x (x + ((z.1 : ℤ), (z.2 : ℤ))) s := by
   classical
@@ -68,7 +68,7 @@ theorem ae_uniform_recovering_cocycle_lower_at_extreme_support
     μ P hMarginal g hShape B hB.2.2 hRec u hOriginRays
   have hHom (c : ℝ≥0) (z : Quadrant) : g (c • z) = (c : ℝ) * g z :=
     hShape.2.1 c z
-  have hUMean (i : Fin 2) : (∫ s, u i s ∂P) = -finiteTiltCoordinate h.1 i :=
+  have hUMean (i : Fin 2) : (∫ s, u i s ∂P) = -finiteTiltCoordinate h.val i :=
     (hu i).2.2.2.1.trans (hMean i)
   have hPinned := ae_drift_eq_of_extreme_support_mean g hHom P u
     (fun i => (hu i).2.1) η h hh hext hUMean hMajorant
@@ -76,9 +76,9 @@ theorem ae_uniform_recovering_cocycle_lower_at_extreme_support
     μ hneg P processShift processEnvironment measurable_fst hMarginal
     processShift_zero processShift_add hShift B hB hInt hRec u hAxis huInv
   filter_upwards [hPinned, hLower] with s hp hl
-  have hFirst : u 0 s = -h.1.1 := by
+  have hFirst : u 0 s = -h.val.1 := by
     simpa only [finiteTiltCoordinate, Fin.val_zero, ite_true] using hp.2 0
-  have hSecond : u 1 s = -h.1.2 := by
+  have hSecond : u 1 s = -h.val.2 := by
     simpa only [finiteTiltCoordinate, Fin.val_one, one_ne_zero, ite_false] using hp.2 1
   simpa only [hFirst, hSecond] using hl
 

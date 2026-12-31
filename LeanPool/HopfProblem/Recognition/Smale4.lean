@@ -1849,7 +1849,7 @@ private def Degree.SmoothODE.pathPrimitive {E : Type*} [NormedAddCommGroup E] [N
   ⟨fun t => ∫ s in (0 : ℝ)..(t : ℝ), pathExtend u s,
     (intervalIntegral.differentiable_integral_of_continuous
           (continuous_pathExtend u)).continuous.comp
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
 
 private theorem Degree.SmoothODE.norm_pathPrimitive_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (u : C(PathTime, E)) : ‖pathPrimitive u‖ ≤ 2 * ‖u‖ := by
@@ -2927,7 +2927,7 @@ private theorem
       (c.splitChart.symm.contMDiffOn_toFun.continuousOn.mono
           (t := K) (fun _ hz => hblock hz.1)).domRestrict
   have hg : Continuous (fun z : K => ‖(z : c.NegativeCoordinates × c.PositiveCoordinates).1‖) :=
-    continuous_subtype_val.fst.norm
+    continuous_subtypeVal.fst.norm
   have hzero :
     ∀ z : K, ‖(z : c.NegativeCoordinates × c.PositiveCoordinates).1‖ = 0 → z ∈ ψ ⁻¹' U := by
     intro z hz
@@ -3033,7 +3033,7 @@ private theorem
       (c.splitChart.symm.contMDiffOn_toFun.continuousOn.mono
           (t := K) (fun _ hz => hblock hz.1)).domRestrict
   have hg : Continuous (fun z : K => ‖(z : c.NegativeCoordinates × c.PositiveCoordinates).2‖) :=
-    continuous_subtype_val.snd.norm
+    continuous_subtypeVal.snd.norm
   have hzero :
     ∀ z : K, ‖(z : c.NegativeCoordinates × c.PositiveCoordinates).2‖ = 0 → z ∈ ψ ⁻¹' U := by
     intro z hz
@@ -4241,12 +4241,12 @@ private def
       Continuous
         (fun z : unitInterval × Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1 =>
           (z.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
+      continuous_subtypeVal.comp continuous_fst
     have hdir :
       Continuous
         (fun z : unitInterval × Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1 =>
           z.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     have hcoords :
       Continuous
         (fun z : unitInterval × Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1 =>
@@ -4289,7 +4289,7 @@ private def MorseCancel.nativeUpperMeridian {E M : Type*} [NormedAddCommGroup E]
         Continuous
           (fun u : Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1 =>
             ((S.data q).radius * (s : ℝ)) • u.val) :=
-        (continuous_subtype_val :
+        (continuous_subtypeVal :
               Continuous
                 (fun u : Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1 =>
                   u.val)).const_smul
@@ -5011,7 +5011,7 @@ private theorem Smale.ManifoldMorse.SignedMorseChart.continuous_beltRawCoordinat
     Continuous (c.beltRawCoordinates ρ) :=
   continuous_swap.comp
     ((Smale.MorseHandle.ambientHomeomorph ρ hρ).continuous.comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd))
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd))
 
 attribute [local instance 100] Classical.propDecidable in
 private def Smale.ManifoldMorse.SignedMorseChart.beltSource {E M : Type*} [NormedAddCommGroup E]
@@ -5027,7 +5027,7 @@ private def Smale.ManifoldMorse.SignedMorseChart.beltTarget {E M : Type*} [Norme
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ} {p : M}
     (c : Smale.ManifoldMorse.SignedMorseChart (E := E) f p) (ρ : ℝ) :
     TopologicalSpace.Opens { y : M // f y = f p + ρ ^ 2 } :=
-  ⟨Subtype.val ⁻¹' c.splitChart.source, c.splitChart.open_source.preimage continuous_subtype_val⟩
+  ⟨Subtype.val ⁻¹' c.splitChart.source, c.splitChart.open_source.preimage continuous_subtypeVal⟩
 
 attribute [local instance 100] Classical.propDecidable in
 private def
@@ -5053,7 +5053,7 @@ private theorem Smale.ManifoldMorse.SignedMorseChart.continuous_beltNeighborhood
   have hc :
     Continuous (fun z : c.beltSource ρ hρ => c.splitChart.symm (c.beltRawCoordinates ρ z.val)) :=
     c.splitChart.contMDiffOn_invFun.continuousOn.comp_continuous
-      ((c.continuous_beltRawCoordinates ρ hρ).comp continuous_subtype_val) (fun z => z.property)
+      ((c.continuous_beltRawCoordinates ρ hρ).comp continuous_subtypeVal) (fun z => z.property)
   exact (hc.subtype_mk _).subtype_mk _
 
 attribute [local instance 100] Classical.propDecidable in
@@ -5127,7 +5127,7 @@ private theorem
     Continuous (c.beltNeighborhoodInverse ρ hρ) := by
   have hc : Continuous (fun y : c.beltTarget ρ => c.beltInverseCoordinates ρ (y.val : M)) :=
     (c.continuousOn_beltInverseCoordinates ρ hρ).comp_continuous
-      (continuous_subtype_val.comp continuous_subtype_val) (fun y => y.property)
+      (continuous_subtypeVal.comp continuous_subtypeVal) (fun y => y.property)
   exact ((hc.fst.subtype_mk _).prodMk hc.snd).subtype_mk _
 
 attribute [local instance 100] Classical.propDecidable in
@@ -5208,7 +5208,7 @@ attribute [local instance 100] Classical.propDecidable in
 private theorem Smale.ManifoldMorse.MorseSurgeryData.isOpen_beltNormalDomain {E M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ}
     {p : M} (d : Smale.ManifoldMorse.MorseSurgeryData E f p) : IsOpen d.beltNormalDomain :=
-  d.chart.splitChart.open_source.preimage continuous_subtype_val
+  d.chart.splitChart.open_source.preimage continuous_subtypeVal
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem Smale.ManifoldMorse.MorseSurgeryData.belt_model_mem_target {E M : Type*}

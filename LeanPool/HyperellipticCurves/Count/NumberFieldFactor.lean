@@ -442,7 +442,7 @@ theorem map_eq_span [𝔭.IsMaximal] (hε : IsIdempotentElem ε) {e : ℕ} (he :
   refine le_antisymm ?_ ?_
   · rw [Ideal.map_le_iff_le_comap]
     intro x hx
-    obtain ⟨s, hsC, hs𝔭⟩ := IsConcreteLE.not_le_iff_exists.mp hC
+    obtain ⟨s, hsC, hs𝔭⟩ := not_le_iff_exists_mem_notMem.mp hC
     have hxs : x * s ∈ Ideal.span {ϖ} := hϖC ▸ Ideal.mul_mem_mul hx hsC
     obtain ⟨a, ha⟩ := Ideal.mem_span_singleton.mp hxs
     have hsu := isUnit_resO_of_notMem p 𝔭 σ hε he hpJ hεJ hker hs𝔭

@@ -108,8 +108,7 @@ private theorem deleted_heart_core_sets
 theorem exists_sideSet_heart [Infinite β] {P Q : UnlabeledPatchwork α β}
     {e : RootedHypergraph α β → β} (hD : SideData P.G ℒ ℳ) (hQ : IsPatchworkHeart P ℒ e Q)
     (hfinM : ℳ.Finite) {k : ℕ} (hk : ∀ p ∈ ℳ, separationOrder p.1 p.2 ≤ k) :
-    ∃ Q', HasPatchworkHeart P (sideSet P.G ℒ ℳ) Q' ∧
-      Q' ∈ locationReplaced {Q} k ℳ.ncard := by
+    ∃ Q', HasPatchworkHeart P (sideSet P.G ℒ ℳ) Q' ∧ Q' ∈ locationReplaced {Q} k ℳ.ncard := by
   classical
   have hfine := hD.fine
   have hfin : ℒ.Finite := hQ.finite hfine
@@ -119,8 +118,7 @@ theorem exists_sideSet_heart [Infinite β] {P Q : UnlabeledPatchwork α β}
   let f : Hypergraph α β × Hypergraph α β → RootedHypergraph α β := fun p ↦ sepRooted p.1 p.2
   have hfinj : InjOn f ℳ := fun p hp q hq h ↦ hD.inj p hp q hq (congrArg (·.toHypergraph) h)
   have hmainfin : (mainSet P.G ℒ ℳ).Finite := hfin.subset fun _ h ↦ h.1
-  obtain ⟨fresh, hfresh, havoid⟩ := exists_injOn_avoid (δ := β) (hfinM.image f)
-    (hmainfin.image e)
+  obtain ⟨fresh, hfresh, havoid⟩ := exists_injOn_avoid (δ := β) (hfinM.image f) (hmainfin.image e)
   let e' : RootedHypergraph α β → β := fun L ↦ if L ∈ mainSet P.G ℒ ℳ then e L else fresh L
   have he₁ : ∀ {C}, C ∈ mainSet P.G ℒ ℳ → e' C = e C := fun hC ↦ ite_eq_left hC
   have he₂ : ∀ {p}, p ∈ ℳ → e' (f p) = fresh (f p) := fun hp ↦ ite_eq_right (hD.sep_notMem_main hp)
@@ -275,8 +273,7 @@ theorem exists_sideSet_heart [Infinite β] {P Q : UnlabeledPatchwork α β}
     · rw [Patchwork.restrict_dom hdelLe]
       ext g
       change g ∈ Q'.dom \ F ↔ _
-      rw [hQ'.dom_eq_image hfine', hQ.dom_eq_image hfine, ← hQ'.edgeSet_eq_image hfine',
-        hedge']
+      rw [hQ'.dom_eq_image hfine', hQ.dom_eq_image hfine, ← hQ'.edgeSet_eq_image hfine', hedge']
       constructor
       · rintro ⟨C, hC, rfl⟩
         exact ⟨⟨C, hC.1, rfl⟩, hedge'.mpr ⟨C, hC, rfl⟩⟩

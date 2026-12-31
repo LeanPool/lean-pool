@@ -52,7 +52,7 @@ public lemma stretch_pos {x : QSpace} (hx : x ∈ interior Q) :
   dsimp only [stretch]
   constructor <;> positivity
 
-private def rep (p : UnitAddCircle) : ℝ := (AddCircle.equivIco (1:ℝ) 0 p).1
+private def rep (p : UnitAddCircle) : ℝ := (AddCircle.equivIco (1:ℝ) 0 p).val
 
 private def unstretch (w y : ℝ) (p : CornerCoord) : QSpace :=
   ![p.1.1 / (2*w), rep p.1.2, (p.2.1 - y/2)/(3*y/2), rep p.2.2]
@@ -73,7 +73,7 @@ public lemma stretch_image : stretch w y '' Q = box w y := by
   intro p hp
   have hr (a : UnitAddCircle) : rep a ∈ Icc (0:ℝ) 1 := by
     apply Ico_subset_Icc_self
-    simpa [rep] using (AddCircle.equivIco (1:ℝ) 0 a).2
+    simpa [rep] using (AddCircle.equivIco (1:ℝ) 0 a).property
   refine ⟨unstretch w y p, ?_, ?_⟩
   · rw [← pi_univ_Icc]
     intro i _

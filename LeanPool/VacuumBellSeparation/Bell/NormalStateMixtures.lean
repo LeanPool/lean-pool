@@ -83,11 +83,11 @@ theorem positiveFunctional_real_tendsto_of_normal (M : VonNeumannAlgebra H)
     (φ : M.toStarSubalgebra →ₚ[ℂ] ℂ) (hn : IsNormalFunctional M φ)
     {s : Set M.toStarSubalgebra} (hs : s.Nonempty) (hd : DirectedOn (· ≤ ·) s)
     (hp : ∀ X ∈ s, 0 ≤ X) {X : M.toStarSubalgebra} (hX : IsLUB s X) :
-    Tendsto (fun i : s => (φ i.1).re) atTop (𝓝 (φ X).re) := by
-  have he : Set.range (fun i : s => (φ i.1).re) = (fun Y => (φ Y).re) '' s := by
+    Tendsto (fun i : s => (φ i.val).re) atTop (𝓝 (φ X).re) := by
+  have he : Set.range (fun i : s => (φ i.val).re) = (fun Y => (φ Y).re) '' s := by
     ext r
     constructor
-    · rintro ⟨i, rfl⟩; exact ⟨i.1, i.2, rfl⟩
+    · rintro ⟨i, rfl⟩; exact ⟨i.val, i.property, rfl⟩
     · rintro ⟨Y, hY, rfl⟩; exact ⟨⟨Y, hY⟩, rfl⟩
   apply tendsto_atTop_isLUB
   · intro i j hij
@@ -104,7 +104,7 @@ theorem stateMixture_isNormal (M : VonNeumannAlgebra H)
   intro s hs hd hp X hX
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hd.isDirectedOrder
-  have hlim : Tendsto (fun i : s => (stateMixture φ ψ t ht ht1 i.1).re) atTop
+  have hlim : Tendsto (fun i : s => (stateMixture φ ψ t ht ht1 i.val).re) atTop
       (𝓝 (stateMixture φ ψ t ht ht1 X).re) := by
     simpa only [stateMixture_apply, Complex.add_re, Complex.smul_re, smul_eq_mul] using
       ((positiveFunctional_real_tendsto_of_normal M φ hnφ hs hd hp hX).const_mul (1 - t)).add
@@ -113,7 +113,7 @@ theorem stateMixture_isNormal (M : VonNeumannAlgebra H)
   · rintro _ ⟨Y, hY, rfl⟩
     exact (Complex.le_def.mp ((stateMixture φ ψ t ht ht1).monotone' (hX.1 hY))).1
   · intro r hr
-    exact le_of_tendsto hlim (Filter.Eventually.of_forall fun i : s => hr ⟨i.1, i.2, rfl⟩)
+    exact le_of_tendsto hlim (Filter.Eventually.of_forall fun i : s => hr ⟨i.val, i.property, rfl⟩)
 
 theorem stateMixture_isNormalState (M : VonNeumannAlgebra H)
     (φ ψ : M.toStarSubalgebra →ₚ[ℂ] ℂ) (hφ : φ 1 = 1) (hψ : ψ 1 = 1)

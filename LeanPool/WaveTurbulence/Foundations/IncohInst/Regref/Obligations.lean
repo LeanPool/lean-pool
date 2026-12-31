@@ -109,8 +109,8 @@ def RA1Tree : Prop :=
       →
       (∀ a, LG.layer a = 0) →
       Fourier.mixedRestrictionNorm η (30 * d) 0 (timeBoxGt 0 0) Set.univ
-        (fun ts k => KTstar L γ δ (fun _ => F) LG (ts.1 0) (ts.1 1) k.1 -
-          X.app δ 0 F (LG.garden.sig 0) (ts.1 0) (ts.1 1) k.1) ≤
+        (fun ts k => KTstar L γ δ (fun _ => F) LG (ts.val 0) (ts.val 1) k.val -
+          X.app δ 0 F (LG.garden.sig 0) (ts.val 0) (ts.val 1) k.val) ≤
         ENNReal.ofReal (C * (C * δ) ^ n * L ^ (-(gam1 d γ - Real.sqrt η)))) ∧
     (∀ X : RegChain, X.wf = true → X.dominant = true → X.size = 2 * n → ∀ ζ : ℤˣ,
       XNorm00Restr (V := Unit) (1 - η) (timeBoxGt 0 0) Set.univ

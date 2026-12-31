@@ -28,7 +28,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝒯 : RegularityStructure 
 /-- The coefficients `D^k F(x) / k!`, `|k|_𝔰 < γ₀`, of the Taylor polynomial of `F` at `x`. -/
 def liftCoeff (N : ℕ) (γ₀ : ℝ) (F : ParabolicSpace → ℝ) (x : ParabolicSpace) :
     PolyIndex N → ℝ :=
-  fun k => if polyDeg N k < γ₀ then D ⇑k.1 F x / multiFactorial ⇑k.1 else 0
+  fun k => if polyDeg N k < γ₀ then D ⇑k.val F x / multiFactorial ⇑k.val else 0
 
 /-- The Taylor polynomial of `F` at `x`, as an element of `TBar ⊂ T`. -/
 def liftOf (P : PolynomialSector 𝒯 N) (γ₀ : ℝ) (F : ParabolicSpace → ℝ) (x : ParabolicSpace) :

@@ -46,7 +46,7 @@ theorem intCaps_chord_norm (μ : PtNorm 1) {n q w t : ℝ} (hn : 0 < n) (hq : 0 
   have hr : 0 < r := div_pos hm hn
   have hnr : n * r = m := mul_div_cancel₀ _ hn.ne'
   have hwx : w * x = (j : ℝ) - i - t * m := mul_div_cancel₀ _ hw.ne'
-  have hpt : μ.1 (pt2 (n * r) (t * (n * r) + w * x)) =
+  have hpt : μ.val (pt2 (n * r) (t * (n * r) + w * x)) =
       (m : ℝ) * slopeCost μ (((j : ℝ) - i) / m) := by
     rw [hnr, hwx, show t * (m : ℝ) + ((j : ℝ) - i - t * m) = j - i by ring]
     have e : pt2 (m : ℝ) ((j : ℝ) - i) =

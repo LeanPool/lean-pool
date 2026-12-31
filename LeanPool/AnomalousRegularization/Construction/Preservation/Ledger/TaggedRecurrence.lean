@@ -22,7 +22,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 theorem identityPrice_nonneg (G : GenStage D hr Dm bw j₀) (a : Comp → ℝ)
     (ha : ∀ v ∈ G.comps, 0 < a v) (e : LedgerEdge G) : 0 ≤ identityPrice G a e :=
-  mul_nonneg (div_pos (ha _ e.1.2) (ha _ e.2.1.2)).le
+  mul_nonneg (div_pos (ha _ e.1.property) (ha _ e.2.1.property)).le
     (mul_nonneg (mul_nonneg (norm_nonneg _) (G.fam.identity _ _ e.2.2).record.size_nonneg)
       (le_trans zero_le_one (le_max_left _ _)))
 
@@ -54,10 +54,10 @@ theorem restrict_diagonal_schur (G : GenStage D hr Dm bw j₀) (a : Comp → ℝ
     (ha : ∀ v ∈ G.comps, 0 < a v) (T : Finset Comp) (hT : T ⊆ G.comps)
     {B : ℝ} (hb : SchurBound B (fun v u => ∑ γ, identityPrice G a ⟨v, u, γ⟩)) :
     SchurBound B (fun v u => ∑ γ, identityPrice (G.restrict T hT) a ⟨v, u, γ⟩) := by
-  let emb := fun v : CompIn T => (⟨v.1, hT v.2⟩ : CompIn G.comps)
+  let emb := fun v : CompIn T => (⟨v.val, hT v.property⟩ : CompIn G.comps)
   have hi : Function.Injective emb := by
     intro x y h
-    have hv : (emb x).1 = (emb y).1 := congrArg (fun z : CompIn G.comps => z.1) h
+    have hv : (emb x).val = (emb y).val := congrArg (fun z : CompIn G.comps => z.val) h
     exact Subtype.ext hv
   constructor
   · intro v
@@ -86,7 +86,7 @@ theorem diagonal_fullLedger_le {G : GenStage D hr Dm bw j₀} (hq : 1 < D.q) (h�
     (hb : SchurBound B (fun v u => ∑ γ,
       identityPrice G (ledgerDiagonal D.q D.Λ law marked) ⟨v, u, γ⟩)) :
     fullLedger (pricedRecordMajorant (G.mass law)
-      (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) ≤ B := by
+      (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) ≤ B := by
   apply fullLedger_le_of_schur hB
   simpa only [sum_identityPrice_eq hq hΛ law marked] using hb
 
@@ -237,7 +237,7 @@ theorem full_tagged_ledger_recurrence : Assembly.FullTaggedLedgerRecurrenceState
     positivity
   have hbound (marked : Bool) :
       fullLedger (pricedRecordMajorant (G'.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) ≤ B := by
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) ≤ B := by
     let a := ledgerDiagonal D.q D.Λ law marked
     let F := birthDiagonalFactor D.q D.Λ G.level law marked
     let Ffresh := F * D.eps (G.level - 1) ^ (ocDelta D.α D.q - succEta0 α q s - σ₀ * (d : ℝ))
@@ -248,15 +248,15 @@ theorem full_tagged_ledger_recurrence : Assembly.FullTaggedLedgerRecurrenceState
     have hc : ∀ e, 0 ≤ c e := identityPrice_nonneg G a ha
     have hrowcol : SchurBound S (fun v u => ∑ γ, c ⟨v, u, γ⟩) := by
       have hh : fullLedger (pricedRecordMajorant (G.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) ≤ S := by
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) ≤ S := by
         cases marked with
         | false => exact (le_max_left _ _).trans hledger
         | true => exact (le_max_right _ _).trans hledger
       have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam)
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam)
       simpa only [c, a, sum_identityPrice_eq hqD hΛ law marked] using
         (show SchurBound S (pricedRecordMajorant (G.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G.fam) from
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G.fam) from
             ⟨fun v => (hb.1 v).trans hh, fun u => (hb.2 u).trans hh⟩)
     have hcost (e : LedgerEdge G') : identityPrice G' a e ≤ sourcePrice Cw Ffresh c (E.source e) :=
       by
@@ -266,7 +266,7 @@ theorem full_tagged_ledger_recurrence : Assembly.FullTaggedLedgerRecurrenceState
       rw [E.tgt e, E.src e] at hratio
       have hh := source_record_price_le a ha hCw.le he.1 he.2.1 hσ (le_trans zero_le_one hF)
         rfl hletters hG (E.source e) (E.valid e) (G'.fam.identity e.1 e.2.1 e.2.2).record
-        (E.tags e) e.2.1.1.root e.1.1.root (a e.1.1 / a e.2.1.1) hratio
+        (E.tags e) e.2.1.val.root e.1.val.root (a e.1.val / a e.2.1.val) hratio
       simpa only [identityPrice, E.map_eq e, Ffresh, c, OCData.eps] using hh
     have hschur := actual_diagonal_schur hs hold a Cw Ffresh hCw.le hF0 c hc hS hhalf
       hrowcol.1 hrowcol.2 E hcost
@@ -301,19 +301,19 @@ theorem tagged_ledger_recurrence : Assembly.TaggedLedgerRecurrenceStatement := b
   have hqD : 1 < D.q := hDq.symm ▸ hq
   have hbound (marked : Bool) :
       fullLedger (pricedRecordMajorant ((G'.retained G.level H J).mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) (G'.retained G.level H J).fam) ≤ B := by
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) (G'.retained G.level H J).fam) ≤ B := by
     have hh : fullLedger (pricedRecordMajorant (G'.mass law)
-        (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) ≤ B := by
+        (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) ≤ B := by
       cases marked with
       | false => exact (le_max_left _ _).trans hfull
       | true => exact (le_max_right _ _).trans hfull
     have hb := FullLift.fullLedger_schur_bound (pricedRecordMajorant (G'.mass law)
-      (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam)
+      (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam)
     have hschur : SchurBound B (fun v u => ∑ γ,
         identityPrice G' (ledgerDiagonal D.q D.Λ law marked) ⟨v, u, γ⟩) := by
       simpa only [sum_identityPrice_eq hqD hΛ law marked] using
         (show SchurBound B (pricedRecordMajorant (G'.mass law)
-          (fun c => ledgerMarker D.q D.Λ law marked c.1) G'.fam) from
+          (fun c => ledgerMarker D.q D.Λ law marked c.val) G'.fam) from
           ⟨fun v => (hb.1 v).trans hh, fun u => (hb.2 u).trans hh⟩)
     apply diagonal_fullLedger_le hqD hΛ law marked hB
     exact restrict_diagonal_schur G' (ledgerDiagonal D.q D.Λ law marked)

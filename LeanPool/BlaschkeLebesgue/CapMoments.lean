@@ -25,7 +25,7 @@ namespace BlaschkeLebesgue
 
 theorem integrable_sphere_inner (v : Space) :
     Integrable (fun n : UnitSphere ↦ ⟪v, (n : Space)⟫_ℝ) sphereMeasure :=
-  (continuous_const.inner continuous_subtype_val).integrable_of_hasCompactSupport
+  (continuous_const.inner continuous_subtypeVal).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 /-- The cap's first moment, tested against any ambient vector. -/

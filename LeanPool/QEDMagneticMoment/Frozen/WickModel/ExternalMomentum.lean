@@ -37,9 +37,9 @@ conservation is a hypothesis of later theorems. -/
 noncomputable def externalMomentum {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (pOut pIn : Fin nf → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (v : Fin N) : Fin 4 → ℝ :=
-  (∑ i, if ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inr t) = .inl i then pIn i else 0)
-    + (∑ j, if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.1.2 (.inl j) = .inr a then kIn j else 0)
-    - (∑ i, if ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inl i) = .inr t then pOut i else 0)
+  (∑ i, if ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inr t) = .inl i then pIn i else 0)
+    + (∑ j, if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.val.2 (.inl j) = .inr a then kIn j else 0)
+    - (∑ i, if ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inl i) = .inr t then pOut i else 0)
 
 end QED.WickModel
 

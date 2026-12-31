@@ -23,6 +23,35 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
+private theorem reverse_mixed_path {V : Set GaussianInt} {E : Set (Finset GaussianInt)}
+    {x y : GaussianInt} (hp : SimpleGridPathBetween V E x y) :
+    SimpleGridPathBetween V E y x := by
+  obtain ⟨p, hn, hl, hh, ht, hv, hs, he⟩ := hp
+  have reverseRaw (r : List GaussianInt) (e : Finset GaussianInt) :
+      (∃ u v l₁ l₂, r = l₁ ++ u :: v :: l₂ ∧ e = {u, v}) →
+        ∃ u v l₁ l₂, r.reverse = l₁ ++ u :: v :: l₂ ∧ e = {u, v} := by
+    rintro ⟨u, v, l₁, l₂, hr, he⟩
+    exact ⟨v, u, l₂.reverse, l₁.reverse, by
+      simp [hr, List.reverse_append, List.append_assoc], by
+      simpa only [Finset.pair_comm] using he⟩
+  refine ⟨p.reverse, List.nodup_reverse.mpr hn, by simpa using hl,
+    by simpa using ht, by simpa using hh, by simpa using hv, ?_, ?_⟩
+  · intro u v l₁ l₂ hr
+    have hpform : p = l₂.reverse ++ v :: u :: l₁.reverse := by
+      have hr' := congrArg List.reverse hr
+      simpa [List.reverse_append, List.append_assoc] using hr'
+    rcases hs v u l₂.reverse l₁.reverse hpform with h | h | h | h
+    · exact Or.inr (Or.inl (by rw [h]; simp))
+    · exact Or.inl (by rw [h]; simp)
+    · exact Or.inr (Or.inr (Or.inr (by rw [h]; simp)))
+    · exact Or.inr (Or.inr (Or.inl (by rw [h]; simp)))
+  · intro e
+    constructor
+    · exact fun h => reverseRaw p e ((he e).mp h)
+    · intro h
+      apply (he e).mpr
+      simpa using reverseRaw p.reverse e h
+
 theorem P4616T1OriginalMixedPaths
     (q : Fin 4 → CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
     (C : BandCircle) (T : ProtoTile)
@@ -85,34 +114,6 @@ theorem P4616T1OriginalMixedPaths
       (FootprintVertices (U k) ∩ FootprintVertices (W k))
       (FootprintEdges (U k) ∩ FootprintEdges (W k)) (p k) (l k) ∧
     p k ∈ FootprintVertices (K k) ∧ l k ∈ FootprintVertices (H k)
-  have reversePath {V : Set GaussianInt} {E : Set (Finset GaussianInt)}
-      {x y : GaussianInt} (hp : SimpleGridPathBetween V E x y) :
-      SimpleGridPathBetween V E y x := by
-    obtain ⟨p, hn, hl, hh, ht, hv, hs, he⟩ := hp
-    have reverseRaw (r : List GaussianInt) (e : Finset GaussianInt) :
-        (∃ u v l₁ l₂, r = l₁ ++ u :: v :: l₂ ∧ e = {u, v}) →
-          ∃ u v l₁ l₂, r.reverse = l₁ ++ u :: v :: l₂ ∧ e = {u, v} := by
-      rintro ⟨u, v, l₁, l₂, hr, he⟩
-      exact ⟨v, u, l₂.reverse, l₁.reverse, by
-        simp [hr, List.reverse_append, List.append_assoc], by
-        simpa only [Finset.pair_comm] using he⟩
-    refine ⟨p.reverse, List.nodup_reverse.mpr hn, by simpa using hl,
-      by simpa using ht, by simpa using hh, by simpa using hv, ?_, ?_⟩
-    · intro u v l₁ l₂ hr
-      have hpform : p = l₂.reverse ++ v :: u :: l₁.reverse := by
-        have hr' := congrArg List.reverse hr
-        simpa [List.reverse_append, List.append_assoc] using hr'
-      rcases hs v u l₂.reverse l₁.reverse hpform with h | h | h | h
-      · exact Or.inr (Or.inl (by rw [h]; simp))
-      · exact Or.inl (by rw [h]; simp)
-      · exact Or.inr (Or.inr (Or.inr (by rw [h]; simp)))
-      · exact Or.inr (Or.inr (Or.inl (by rw [h]; simp)))
-    · intro e
-      constructor
-      · exact fun h => reverseRaw p e ((he e).mp h)
-      · intro h
-        apply (he e).mpr
-        simpa using reverseRaw p.reverse e h
   have regular := (PeriodicTileIntersectionClassification cert.modified).2
   have pathFor (a b : PeriodicSubtileIndex) (hab : a ≠ b)
       (hadj : AllowedSubtileIncidence a b) (f g : PeriodicSubtileFaceIndex)
@@ -152,7 +153,7 @@ theorem P4616T1OriginalMixedPaths
       rcases hfc with hfc | hfc <;> rcases hgc with hgc | hgc
       · exact (hne (hfc.trans hgc.symm)).elim
       · simpa only [hfc, hgc] using hp
-      · simpa only [hfc, hgc] using reversePath hp
+      · simpa only [hfc, hgc] using reverse_mixed_path hp
       · exact (hne (hfc.trans hgc.symm)).elim
     simpa only [cert.modified_face_points, rho] using hpath
   have modifiedPath (k : Fin 6) : SimpleGridPathBetween

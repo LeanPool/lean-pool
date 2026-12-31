@@ -192,7 +192,7 @@ theorem torus_envelope_uniform_mass {A c : ℝ} (A0 : 0 ≤ A) (c0 : 0 < c) :
   have eq (x : Site L) :
       torusEnvelope A c x=A*(q^gapIndex x.1*q^gapIndex x.2) := by
     unfold torusEnvelope q
-    rw [mul_add,Real.exp_add,←Real.exp_nat_mul,←Real.exp_nat_mul]
+    rw [mul_add,Real.exp_add,←Real.exp_natCast_mul,←Real.exp_natCast_mul]
     congr 2 <;> ring_nf
   simp_rw [eq]
   rw [←mul_sum,Fintype.sum_prod_type]

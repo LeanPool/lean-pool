@@ -144,7 +144,7 @@ private lemma reference (θ : K →+* E) (b : Basis I K Ω[K⁄ℚ]) :
     have : Matrix.of (fun i j => f i (u (b j))) = 1 := by
       ext i j
       rw [Matrix.of_apply, hf, LinearMap.comp_apply, Algebra.linearMap_apply]
-      simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+      simp [Matrix.one_apply, Finsupp.single_apply]
     rw [this, Matrix.det_one]
     exact one_ne_zero
   · intro d x

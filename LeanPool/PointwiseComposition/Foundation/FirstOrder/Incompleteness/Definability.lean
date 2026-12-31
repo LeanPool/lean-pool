@@ -178,7 +178,7 @@ lemma _root_.PointwiseComposition.FFL.FirstOrder.Semiformula.hasFreeVariable_fvS
   by
   by_cases he : φ.freeVariables = ∅
   · simp [Semiformula.fvSup, he] at h
-  · obtain ⟨k, hk⟩ := Finset.max_of_nonempty (Finset.nonempty_iff_ne_empty.mpr he)
+  · obtain ⟨k, hk⟩ := Finset.max_of_nonempty (Finset.ne_empty_iff_nonempty.mp he)
     rw [show φ.fvSup = k + 1 from by simp [Semiformula.fvSup, hk]]
     simpa using Finset.mem_of_max hk
 

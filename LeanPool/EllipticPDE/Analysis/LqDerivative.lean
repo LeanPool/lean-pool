@@ -81,10 +81,12 @@ theorem integrable_abs_rpow_sub_one_mul {p : ℝ≥0∞} (hptop : p ≠ ∞) (hp
   have hprod : p' * ENNReal.ofReal (r - 1) = p := by
     rw [hp'def, ← ENNReal.ofReal_mul (by positivity), div_mul_cancel₀ _ (by linarith), hpeq]
   have hmem : MemLp (fun x => (‖u x‖ + ‖v x‖) ^ (r - 1)) p' μ := by
+    have hp'pos : 0 < p' := ENNReal.ofReal_pos.mpr (div_pos hr0 (sub_pos.mpr hp1))
     have hcongr : eLpNorm (fun x => (‖u x‖ + ‖v x‖) ^ (r - 1)) p' μ
         = eLpNorm (fun x => ‖(‖u x‖ + ‖v x‖)‖ ^ (r - 1)) p' μ :=
       eLpNorm_congr_ae (Eventually.of_forall (fun x => by simp only [hwnn]))
-    rw [memLp_iff, hcongr, eLpNorm_norm_rpow _ hw.aestronglyMeasurable (by linarith), hprod]
+    rw [memLp_iff_eLpNorm_of_pos hp'pos, hcongr,
+      eLpNorm_norm_rpow _ hw.aestronglyMeasurable (by linarith), hprod]
     exact ENNReal.rpow_lt_top_of_nonneg (by linarith) hw.eLpNorm_ne_top
   have : ENNReal.HolderTriple p' p 1 := by
     refine ⟨?_⟩

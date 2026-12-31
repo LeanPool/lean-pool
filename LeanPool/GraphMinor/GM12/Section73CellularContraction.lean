@@ -38,8 +38,8 @@ theorem exists_region_homeomorph_of_complement
       ∀ x : r, (h x).val = (e ⟨x.val, region_subset hr x.property⟩).val := by
   obtain ⟨y, hyq⟩ := region_nonempty hq
   let g : q → S := fun z => (e.symm ⟨z.val, region_subset hq z.property⟩).val
-  have hgc : Continuous g := continuous_subtype_val.comp (e.symm.continuous.comp
-    (continuous_subtype_val.subtype_mk fun z => region_subset hq z.property))
+  have hgc : Continuous g := continuous_subtypeVal.comp (e.symm.continuous.comp
+    (continuous_subtypeVal.subtype_mk fun z => region_subset hq z.property))
   let : PreconnectedSpace q := isPreconnected_iff_preconnectedSpace.mp (region_isPreconnected hq)
   have hgnot : ∀ z : q, g z ∉ K.U := fun z => (e.symm ⟨z.val, region_subset hq z.property⟩).property
   obtain ⟨r, hr, hxr⟩ := exists_region_of_notMem (hgnot ⟨y, hyq⟩)
@@ -47,8 +47,8 @@ theorem exists_region_homeomorph_of_complement
     (disjoint_left.mpr fun _ ⟨z, hzx⟩ hx => hgnot z (hzx ▸ hx))
     (mem_range_self ⟨y, hyq⟩) hxr
   let p : r → S := fun z => (e ⟨z.val, region_subset hr z.property⟩).val
-  have hpc : Continuous p := continuous_subtype_val.comp (e.continuous.comp
-    (continuous_subtype_val.subtype_mk fun z => region_subset hr z.property))
+  have hpc : Continuous p := continuous_subtypeVal.comp (e.continuous.comp
+    (continuous_subtypeVal.subtype_mk fun z => region_subset hr z.property))
   let : PreconnectedSpace r := isPreconnected_iff_preconnectedSpace.mp (region_isPreconnected hr)
   have hpnot : ∀ z : r, p z ∉ H.U := fun z => (e ⟨z.val, region_subset hr z.property⟩).property
   have hpx : p ⟨g ⟨y, hyq⟩, hxr⟩ = y := congrArg Subtype.val (e.apply_symm_apply ⟨y, region_subset

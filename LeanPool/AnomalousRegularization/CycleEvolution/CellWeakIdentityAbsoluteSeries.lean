@@ -118,7 +118,7 @@ theorem CellWeakTimeData.primitive_curves_cauchy {a b : ℝ} (hab : a < b)
   intro t
   rw [dist_eq_norm]
   apply cellScaled_square_bound hT (norm_nonneg _) hε
-  have ht := h.primitive_difference_tail_bound hab.le N M t t.2
+  have ht := h.primitive_difference_tail_bound hab.le N M t t.property
   have ht' : T * ‖cellGalerkinValue N (cellDualPrimitive N a initial g t) -
       cellGalerkinValue M (cellDualPrimitive M a initial g t)‖ ^ 2 ≤ β N + β M := by
     dsimp only [T, β, J, A, B]
@@ -673,7 +673,7 @@ theorem fibreCoefficient_weighted_forcing_total_le (ρ B : ℝ≥0∞)
       _ ≤ (2 * ρ) * (B + (B + 8) * 1 + B * 1 ^ 2) :=
         mul_le_mul' le_rfl (add_le_add
           (add_le_add le_rfl (mul_le_mul' le_rfl (hp K)))
-          (mul_le_mul' le_rfl (pow_le_pow_left' (hp K) 2)))
+          (mul_le_mul' le_rfl (pow_le_pow_left (hp K) 2)))
       _ = _ := by ring
 
 /-! A finite-prefix absorption bound for triangular reciprocal coefficient majorants. -/
@@ -947,11 +947,14 @@ theorem cellLiteralZeroRHS_series_L1 {J : Type*}
   let ff := fun (k : Fin 2) (n : J) (p : ℝ × Vec 2) =>
     F n p.1 p.2 k * ψ.jet ⟨⟨1, by decide⟩, fun _ => k⟩ p.2
   have hdm (k : Fin 2) (n : J) : MemLp (fun p : ℝ × Vec 2 => du n p.1 k p.2) 2 μ :=
-    (le_tsum _ n).trans_lt (hdu k)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ n).trans_lt (hdu k))
   have hsm (n : J) : MemLp (Function.uncurry (src n)) 2 μ :=
-    (le_tsum _ n).trans_lt hsrc
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ n).trans_lt hsrc)
   have hfm (k : Fin 2) (n : J) : MemLp (fun p : ℝ × Vec 2 => F n p.1 p.2 k) 2 μ :=
-    (le_tsum _ n).trans_lt (hF k)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ n).trans_lt (hF k))
   have hdg j k : (∑' n, eLpNorm (dg j k n) 1 μ) < ⊤ :=
     cellL2_product_series_eLpNorm_one_lt_top μ _ _
       (fun n => (hdm j n).aestronglyMeasurable)
@@ -1030,8 +1033,12 @@ theorem cellWeakIdentity_series_of_absolute_rhs {J : Type*} [Countable J]
   let R := fun (j : J) (p : ℝ × Vec 2) =>
     cellLiteralRHS C p.1 (u j p.1) (du j p.1) ψ dψ (src j p.1) (F j p.1) p.2
   let S := fun p : ℝ × Vec 2 => cellLiteralRHS C p.1 (U p.1) (DU p.1) ψ dψ (Src p.1) (Flux p.1) p.2
-  have hm₀ j : MemLp (u₀ j) 2 μ := (le_tsum _ j).trans_lt h₀
-  have hm₁ j : MemLp (u₁ j) 2 μ := (le_tsum _ j).trans_lt h₁
+  have hm₀ j : MemLp (u₀ j) 2 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt h₀)
+  have hm₁ j : MemLp (u₁ j) 2 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt h₁)
   have hpair₀ := cellL2_product_series_eLpNorm_one_lt_top μ u₀ ψ
     (fun j => (hm₀ j).aestronglyMeasurable) hψ h₀
   have hpair₁ := cellL2_product_series_eLpNorm_one_lt_top μ u₁ ψ
@@ -1039,7 +1046,9 @@ theorem cellWeakIdentity_series_of_absolute_rhs {J : Type*} [Countable J]
   have hA₀ := cellL1Series_integrals_summable μ (fun j x => u₀ j x * ψ x) hpair₀
   have hA₁ := cellL1Series_integrals_summable μ (fun j x => u₁ j x * ψ x) hpair₁
   have hRj j : Integrable (R j) (ν.prod μ) :=
-    memLp_one_iff_integrable.mp (show MemLp (R j) 1 (ν.prod μ) from (le_tsum _ j).trans_lt hR)
+    memLp_one_iff_integrable.mp <|
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (1 : ENNReal) ≠ 0)).2
+        ((le_tsum _ j).trans_lt hR)
   have hS : Integrable S (ν.prod μ) :=
     (cellL1Series_integrable (ν.prod μ) R hR).congr he.symm
   change Integrable (fun x => (∑' j, u₁ j x) * ψ x) μ ∧

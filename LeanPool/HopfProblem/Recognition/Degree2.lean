@@ -2828,7 +2828,7 @@ private theorem Degree.TransverseGerms.splitCoordinates_negative_zero_iff {ι : 
     exact hh
   · intro h
     ext i
-    exact h i.1 i.2
+    exact h i.val i.property
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem Degree.TransverseGerms.splitCoordinates_positive_zero_iff {ι : Type*} [Fintype ι]
@@ -2841,7 +2841,7 @@ private theorem Degree.TransverseGerms.splitCoordinates_positive_zero_iff {ι : 
     exact hh
   · intro h
     ext i
-    exact h i.1 ((hw i.1).resolve_left i.2)
+    exact h i.val ((hw i.val).resolve_left i.property)
 
 private structure MorseCancel.NativeEndpointSliceData {E M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] {m : ℕ} (σ : Fin m → ℝ) (a : ℝ)
@@ -3274,14 +3274,14 @@ private theorem Degree.SignedCoordinates.exists_adjacent_sign_enumerations {m : 
     omega
   let j₀ := Classical.choice (Fintype.card_pos_iff.mp hPpos)
   let j₁ := Classical.choice (Fintype.card_pos_iff.mp hNpos)
-  obtain ⟨ρ₀, hρ₀⟩ := MorseCancel.exists_coordinate_enum rfl j₀.1
-  obtain ⟨ρ₁, hρ₁⟩ := MorseCancel.exists_coordinate_enum rfl j₁.1
+  obtain ⟨ρ₀, hρ₀⟩ := MorseCancel.exists_coordinate_enum rfl j₀.val
+  obtain ⟨ρ₁, hρ₁⟩ := MorseCancel.exists_coordinate_enum rfl j₁.val
   have hfirst₀ : w₀ (ρ₀ Option.none) = 1 := by
     rw [hρ₀]
-    exact positive_of_not_negative h₀ j₀.2
+    exact positive_of_not_negative h₀ j₀.property
   have hfirst₁ : w₁ (ρ₁ Option.none) = -1 := by
     rw [hρ₁]
-    exact j₁.2
+    exact j₁.property
   let σ₀ := fun i : Fin m => w₀ (ρ₀ (Option.some i))
   let σ₁ := fun i : Fin m => w₁ (ρ₁ (Option.some i))
   have hrest : Fintype.card { i // σ₀ i = -1 } = Fintype.card { i // σ₁ i = -1 } := by
@@ -5594,11 +5594,11 @@ private theorem MorseCancel.signed_split_transverse_rate {m : ℕ} (σ : Fin m �
         (1 : ℝ) • (Smale.MorseHandle.splitCoordinates σ z).2) := by
   apply Prod.ext
   · ext i
-    change σ i.1 * z i.1 = (-1 : ℝ) * z i.1
-    simp [i.2]
+    change σ i.val * z i.val = (-1 : ℝ) * z i.val
+    simp [i.property]
   · ext i
-    change σ i.1 * z i.1 = (1 : ℝ) * z i.1
-    simp [(hσ i.1).resolve_left i.2]
+    change σ i.val * z i.val = (1 : ℝ) * z i.val
+    simp [(hσ i.val).resolve_left i.property]
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem MorseCancel.signed_split_transverse_exponential {m : ℕ} (σ : Fin m → ℝ)
@@ -5608,11 +5608,11 @@ private theorem MorseCancel.signed_split_transverse_exponential {m : ℕ} (σ : 
         Real.exp (-t) • (Smale.MorseHandle.splitCoordinates σ z).2) := by
   apply Prod.ext
   · ext i
-    change Real.exp (-σ i.1 * t) * z i.1 = Real.exp t * z i.1
-    simp [i.2]
+    change Real.exp (-σ i.val * t) * z i.val = Real.exp t * z i.val
+    simp [i.property]
   · ext i
-    change Real.exp (-σ i.1 * t) * z i.1 = Real.exp (-t) * z i.1
-    simp [(hσ i.1).resolve_left i.2]
+    change Real.exp (-σ i.val * t) * z i.val = Real.exp (-t) * z i.val
+    simp [(hσ i.val).resolve_left i.property]
 
 attribute [local instance 100] Classical.propDecidable in
 private theorem MorseCancel.signed_block_change_cubic_cylinder {m : ℕ} (σ : Fin m → ℝ)

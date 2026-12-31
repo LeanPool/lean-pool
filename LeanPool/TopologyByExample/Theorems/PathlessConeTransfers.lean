@@ -149,7 +149,7 @@ theorem regularSpace [RegularSpace X] : RegularSpace (PathlessCone X) := by
     have hp_pos : (⊥ : LexicographicHilbertCube) < p.2.val := p.2.property
     obtain ⟨δ, hδ0, hδp⟩ := exists_between hp_pos
     have hc : Continuous (fun q : X × PathlessConeHeight ↦ q.2.val) :=
-      continuous_subtype_val.comp continuous_snd
+      continuous_subtypeVal.comp continuous_snd
     let H := K ∩ {q : X × PathlessConeHeight | δ ≤ q.2.val}
     have hHn : H ∈ 𝓝 p := inter_mem hKn
       (mem_of_superset ((isOpen_lt continuous_const hc).mem_nhds hδp)
@@ -204,7 +204,7 @@ theorem t25Space [T25Space X] : T25Space (PathlessCone X) := by
           (show (⊥ : LexicographicHilbertCube) < q.2.val from q.2.property)
       obtain ⟨δ, hδ0, hδmin⟩ := exists_between hmin
       have hc : Continuous (fun r : X × PathlessConeHeight ↦ r.2.val) :=
-        continuous_subtype_val.comp continuous_snd
+        continuous_subtypeVal.comp continuous_snd
       let U' := U ∩ {r : X × PathlessConeHeight | δ < r.2.val}
       let V' := V ∩ {r : X × PathlessConeHeight | δ < r.2.val}
       have hU' : U' ∈ 𝓝 p := inter_mem hU
@@ -259,14 +259,14 @@ theorem functionallyHausdorffSpace [FunctionallyHausdorffSpace X] :
           p.2.val (Iic a) isClosed_Iic (not_le.mpr hap)
         let F : X × PathlessConeHeight → unitInterval := fun r ↦ max (φ r.1) (g r.2.val)
         have hF : Continuous F := (φ.continuous.comp continuous_fst).max
-          (hg.comp (continuous_subtype_val.comp continuous_snd))
+          (hg.comp (continuous_subtypeVal.comp continuous_snd))
         have hF1 : ∀ r : X × PathlessConeHeight, r.2.val < a → F r = 1 := by
           intro r hr
           change max (φ r.1) (g r.2.val) = 1
           rw [hg1 hr.le]
           exact max_eq_right (unitInterval.le_one _)
         refine ⟨⟨fun u ↦ (extendOne F u : ℝ),
-          continuous_subtype_val.comp (continuous_extendOne hF ha hF1)⟩, ?_⟩
+          continuous_subtypeVal.comp (continuous_extendOne hF ha hF1)⟩, ?_⟩
         change (max (φ p.1) (g p.2.val) : unitInterval).val ≠
           (max (φ q.1) (g q.2.val) : unitInterval).val
         have hqp_h : q.2.val = p.2.val := hh.symm

@@ -92,14 +92,14 @@ theorem coarseBlockMatrix_respCoeffPlus_eq_blockCongr {d : ℕ} [NeZero d]
     linarith only [h]
   have hquad := hasQuadraticMu_adaptedCell q hq u a
   have h1 : respCoeffPlus F a
-      = fun x => (adjointCoeffField (⇑a.1 : CoeffField d)) x - (-(respg F)) := by
+      = fun x => (adjointCoeffField (⇑a.val : CoeffField d)) x - (-(respg F)) := by
     funext x
     simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
   have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := HighContrast.adaptedCell q u)
-    (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+    (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
     (hasQuadraticMu_adjointCoeffField hquad)
   have h3 : coarseBlockMatrix (HighContrast.adaptedCell q u)
-        (adjointCoeffField (⇑a.1 : CoeffField d))
+        (adjointCoeffField (⇑a.val : CoeffField d))
       = blockCongr (blockD d) (coarseBlock (HighContrast.adaptedCell q u) a) := by
     rw [coarseBlockMatrix_adjointCoeffField_of_exists
       (exists_coarseBlockMatrix_of_hasQuadraticMu hquad), ← blockCongr_blockD]
@@ -217,7 +217,7 @@ theorem memLqSchatten_coarseBlock_adaptedCellTranslate [NeZero d]
   set D : ℝ := (12 * (d : ℝ) ^ ((3 : ℝ) / 2) / (1 - (3 : ℝ) ^ (-(1 - γ)))) *
     (3 : ℝ) ^ (γ * max ((J : ℝ) - (j : ℝ)) 0) with hDdef
   apply Source.memLqSchatten_of_order_envelope (E := E) hN hmeas
-    (ae_of_all _ (fun a => isSymmetricBlockMat_coarseBlockMatrix W (⇑a.1)))
+    (ae_of_all _ (fun a => isSymmetricBlockMat_coarseBlockMatrix W (⇑a.val)))
     (ae_of_all _ (fun a => Annealed.blockPosDef_coarseBlock_adapted q hq j y a)) (hXN N hN) D
   filter_upwards [hbound] with a ha
   have hb := ha q (inverseNormLE_roundedGrid hj hm) j y Set.Subset.rfl

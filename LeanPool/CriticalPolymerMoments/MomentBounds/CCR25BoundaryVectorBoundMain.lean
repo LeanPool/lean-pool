@@ -621,16 +621,8 @@ theorem finiteLpNorm_hattedReplicaBoundaryVector_le (h : ℕ) (hh : 2 ≤ h) :
   have hdelta : 0 < 1 - 1 / p := sub_pos.mpr ((div_lt_one hp0).2 hp)
   have hdelta_le : 1 - 1 / p ≤ 1 := sub_le_self _ (one_div_nonneg.mpr hp0.le)
   have hq : 0 < p / (p - 1) := div_pos hp0 (sub_pos.mpr hp)
-  have hH : 1 ≤ H := by
-    dsimp [H]
-    have harg : 0 ≤ 2 * c * t ^ 2 * L := by positivity
-    have hexp : 1 ≤ Real.exp (2 * c * t ^ 2 * L) := by
-      nlinarith [Real.add_one_le_exp (2 * c * t ^ 2 * L)]
-    calc
-      1 ≤ c := hc
-      _ = c * 1 := by ring
-      _ ≤ c * Real.exp (2 * c * t ^ 2 * L) :=
-        mul_le_mul_of_nonneg_left hexp hc0
+  have hH : 1 ≤ H :=
+    one_le_mul_of_one_le_of_one_le hc (Real.one_le_exp_iff.mpr (by positivity))
   have hHnonneg : 0 ≤ H := le_trans (by norm_num) hH
   by_cases hPzero : P = 0
   · exact hattedReplicaBoundaryVector_zero_bound h hh c hc t L p hp A f s I hP hB hp0 hPzero

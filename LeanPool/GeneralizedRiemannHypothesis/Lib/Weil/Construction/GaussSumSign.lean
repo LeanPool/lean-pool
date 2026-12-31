@@ -35,6 +35,6 @@ lemma eq_one_of_orbits {X} [AddCommGroup X] [Fintype X] (f : X → X) (F : X →
   · rw [Finset.sum_div, ← Finset.sum_fiberwise_of_maps_to fun _ ↦ Finset.mem_image_of_mem s]
     refine .sum _ (Finset.forall_mem_image.2 fun y _ ↦ ?_)
     convert IsPrimitiveRoot.isIntegral (.orderOf _) (h y).1.orderOf_pos
-    rw [(_ : Finset.filter .. = s y), Finset.sum_insert] <;> grind (splits := 20)
+    rw [(_ : Finset.filter .. = s y), Finset.sum_insert] <;> grind
 
 end GRH

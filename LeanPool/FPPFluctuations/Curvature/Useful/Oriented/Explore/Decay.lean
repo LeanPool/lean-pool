@@ -112,7 +112,7 @@ theorem percolation_orientedArm_one_eq (p : unitInterval) (v : Vertex 1) :
     simp only [bernoulliMeasure_false, Finset.prod_const, Finset.card_insert_of_notMem
       (show e ∉ ({f} : Finset (Edge 1)) by simpa only [Finset.mem_singleton] using hef),
       Finset.card_singleton]
-    rw [ENNReal.ofReal_pow (sub_nonneg.2 p.2.2)]
+    rw [ENNReal.ofReal_pow (sub_nonneg.2 p.property.2)]
   have heq : orientedArm v 1 = Bᶜ := by
     ext ω
     constructor
@@ -202,7 +202,7 @@ private theorem exists_percolation_orientedArm_pos_le_exp {p : unitInterval}
     set j := (n - 1) / L
     have hlog : Real.log q < 0 := Real.log_neg hpos hq1
     have e1 : q ^ (j + 1) = Real.exp (((j + 1 : ℕ) : ℝ) * Real.log q) := by
-      rw [Real.exp_nat_mul, Real.exp_log hpos]
+      rw [Real.exp_natCast_mul, Real.exp_log hpos]
     rw [e1]
     refine Real.exp_le_exp.2 ?_
     have := hnle n hn

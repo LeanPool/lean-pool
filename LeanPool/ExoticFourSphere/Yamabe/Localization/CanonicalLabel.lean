@@ -356,7 +356,7 @@ private lemma wind_line (h : CoreConnectionFormula z g M) (v : ℝ × ℝ) :
     UniversalGaugeCover.wind (fun s => SpinGaugeGroup.vert (g ((coreMap M ∘ line M v) s))) =
       (D 0)⁻¹ * D v.1 := by
   rw [UniversalGaugeCover.wind_of_lift (g := fun s => D ((s : ℝ) * v.1))
-    (continuous_D.comp (continuous_subtype_val.mul continuous_const))]
+    (continuous_D.comp (continuous_subtypeVal.mul continuous_const))]
   · simp
   · intro s
     rw [Function.comp_apply, h.deck _ (line_normal ..), R, d_line, split_D,

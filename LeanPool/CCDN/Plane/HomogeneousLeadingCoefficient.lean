@@ -38,7 +38,7 @@ lemma exponent_le_pure_first {n d : ℕ} (m : Fin (n + 1) →₀ ℕ)
       refine Fin.cases ?_ (fun j => ?_) i
       · simpa using he
       · have h := congrArg (fun t => t j) ht
-        simpa only [chartExponent_apply, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_eq_of_ne
+        simpa only [chartExponent_apply, FunLike.coe_zero, Pi.zero_apply, Finsupp.single_eq_of_ne
           (show j.succ ≠ (0 : Fin (n + 1)) from Fin.succ_ne_zero j)] using h
     rw [hm']
   · apply le_of_lt

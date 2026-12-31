@@ -60,8 +60,8 @@ theorem isIso_iff (hX : X.ValidD Δ n) (hY : Y.ValidD Δ n) (φ : Perm (Fin n)) 
   simp only [toSimpleGraph_adj hX, toSimpleGraph_adj hY]
   constructor
   · intro h u v
-    have := h u v u.2 v.2
-    rwa [act_of_lt _ u.2, act_of_lt _ v.2] at this
+    have := h u v u.isLt v.isLt
+    rwa [act_of_lt _ u.isLt, act_of_lt _ v.isLt] at this
   · intro h u v hu hv
     have := h ⟨u, hu⟩ ⟨v, hv⟩
     rwa [act_of_lt _ hu, act_of_lt _ hv]
@@ -116,7 +116,7 @@ theorem conn_iff_connected (hG : G.ValidD Δ n) (hn : 0 < n) :
         refine (ih u hu (by omega)).trans (SimpleGraph.Adj.reachable ?_)
         exact (toSimpleGraph_adj hG _ _).2 (hG.symm _ _ hvu)
     rw [SimpleGraph.connected_iff_exists_forall_reachable]
-    exact ⟨⟨0, hn⟩, fun w => key _ w.1 w.2 rfl⟩
+    exact ⟨⟨0, hn⟩, fun w => key _ w.val w.isLt rfl⟩
   · intro hc v hv
     obtain ⟨p, hp⟩ := (hc.preconnected ⟨0, hn⟩ ⟨v, hv⟩).exists_isPath
     have hlen := hp.length_lt
@@ -151,7 +151,7 @@ theorem adj_ofSimpleGraph {u v : ℕ} :
     simp only [List.mem_map, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq]
     constructor
     · rintro ⟨w, hw, rfl⟩
-      exact ⟨hu, w.2, hw⟩
+      exact ⟨hu, w.isLt, hw⟩
     · rintro ⟨_, hv, h⟩
       exact ⟨⟨v, hv⟩, h, rfl⟩
   · rw [Adj, nbrs_ofSimpleGraph_of_ge (by omega)]
@@ -166,7 +166,7 @@ theorem toSimpleGraph_ofSimpleGraph : (GraphData.ofSimpleGraph H).toSimpleGraph 
     · exact h
     · exact h.symm
   · intro h
-    exact ⟨H.ne_of_adj h, Or.inl ⟨u.2, v.2, h⟩⟩
+    exact ⟨H.ne_of_adj h, Or.inl ⟨u.isLt, v.isLt, h⟩⟩
 
 theorem length_nbrs_ofSimpleGraph (u : Fin n) :
     (nbrs (GraphData.ofSimpleGraph H) u).length = H.degree u := by

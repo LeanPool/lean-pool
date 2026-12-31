@@ -641,8 +641,7 @@ private theorem helper_hi_686.{u_1, u_2} :
   rw [he]
   exact Sym2.mem_mk_left _ _
 
-theorem HierarchyLEMStable {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+theorem HierarchyLEMStable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
     (input : PartialEdgeColoring E k) (T : TreeSequence G e0)
     (phi sigma : PartialEdgeColoring E k)
@@ -657,16 +656,13 @@ theorem HierarchyLEMStable {V E : Type*}
     (hrecolor : OutsideKempeRecoloring T phi sigma alpha beta) :
     let n : Fin (ett.rounds + 1) := Fin.last ett.rounds
     let Dn := TashkinovStoredColors ett.series.data n
-    IsProperEdgeColoring G sigma ∧
-      IsOneEdgeUncolored sigma e0 ∧
-        StableColoring T Dn phi sigma ∧
+    IsProperEdgeColoring G sigma ∧ IsOneEdgeUncolored sigma e0 ∧ StableColoring T Dn phi sigma ∧
           TreeColoringInvariant T phi sigma ∧
             ∃ corr : CorrespondingExtendedTashkinovTree G k e0 ett sigma T,
               MaximumProperty corr.replacementETT ∧
                 ∃ baseSigma : HierarchyBase corr.replacementETT sigma,
                   ∃ K : TashkinovHierarchy corr.replacementETT baseSigma,
-                    ∃ goodSigma : GoodHierarchy K,
-                      SameGoodHierarchy good goodSigma ∧
+                    ∃ goodSigma : GoodHierarchy K, SameGoodHierarchy good goodSigma ∧
                         (TreeColorSetMinusClosed G phi T
                             ((HierarchyTerminalStoredColors H).biUnion
                               (good.gamma (Fin.last H.dividerCount))) →
@@ -683,8 +679,7 @@ theorem HierarchyLEMStable {V E : Type*}
   rcases hdetail with ⟨_, _, _, _, hfixed⟩
   have hsegOuter := ett.abovePenultimate
   have hsub := hsegOuter.vertexSet_subset
-  have hinc : ∀ f, TreeIncidentEdge
-      (ett.series.data.tree (Fin.last ett.rounds).castSucc) f →
+  have hinc : ∀ f, TreeIncidentEdge (ett.series.data.tree (Fin.last ett.rounds).castSucc) f →
       TreeIncidentEdge T f := by
     intro f hf
     rcases hf with ⟨v, hv, hi⟩
@@ -702,9 +697,7 @@ theorem HierarchyLEMStable {V E : Type*}
   have sequenceSegment {A B : TreeSequence G e0}
       (sequence : TashkinovAugmentationSequence phi A B) : TreeSequenceInitialSegment A B :=
     TashkinovAugmentationSequenceInitialSegment phi A B sequence
-  have eligible :
-      (ett.series.data.kind (Fin.last ett.rounds) =
-          some TashkinovExtensionKind.PE ∧
+  have eligible : (ett.series.data.kind (Fin.last ett.rounds) = some TashkinovExtensionKind.PE ∧
         TashkinovAugmentationSequence sigma
           (ett.series.data.tree (Fin.last ett.rounds).castSucc) T) ∨
       ((ett.series.data.kind (Fin.last ett.rounds) =

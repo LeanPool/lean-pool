@@ -191,7 +191,7 @@ theorem sheets {Pm : Type*} [TopologicalSpace Pm] {D : Set Pm} {c t : Pm → ℂ
   set a : Fin (2 ^ m) → ℂ := fun i => (e.symm i : ℂ) with ha
   have hainj : Injective a := Subtype.val_injective.comp e.symm.injective
   have hamem : ∀ i, a i ∈ Sol c t m x := fun i =>
-    Q_root.1 (Multiset.mem_toFinset.1 (e.symm i).2)
+    Q_root.1 (Multiset.mem_toFinset.1 (e.symm i).property)
   obtain ⟨ε, hε, hsep⟩ : ∃ ε > 0, ∀ i j, i ≠ j → 2 * ε ≤ ‖a i - a j‖ :=
     by
     have h1 :

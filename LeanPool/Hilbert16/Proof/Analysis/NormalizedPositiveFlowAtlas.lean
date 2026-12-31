@@ -22,6 +22,60 @@ open Set
 open scoped ContDiff
 namespace Hilbert16
 
+/- Compare in the original state coordinate, so competitors need not be positive. -/
+private theorem eqOn_exp_of_normalized_ode
+    {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+    (Ω : Set (Q × ℝ × ℝ)) (hΩ : IsOpen Ω) (E : Q → ℝ → ℝ → ℝ)
+    (hE : ContDiffOn ℝ ∞ (fun z : Q × ℝ × ℝ ↦ E z.1 z.2.1 z.2.2) Ω)
+    (p : Q) (r s : ℝ) (hs : 0 < s) (hs1 : s ≤ 1) (z φ : ℝ → ℝ)
+    (hz : ContinuousOn z (Icc s 1)) (hφ : ContinuousOn φ (Icc s 1))
+    (hzinit : z s = 1) (hφinit : φ s = 0)
+    (hzΩ : ∀ y ∈ Icc s 1, (p, z y, y) ∈ Ω)
+    (hφΩ : ∀ y ∈ Icc s 1, (p, Real.exp (φ y), y) ∈ Ω)
+    (hzode : ∀ y ∈ Ioo s 1, HasDerivAt z (z y * (-r + E p (z y) y) / y) y)
+    (hφode : ∀ y ∈ Ioo s 1, HasDerivAt φ ((-r + E p (Real.exp (φ y)) y) / y) y) :
+    ∀ y ∈ Icc s 1, z y = Real.exp (φ y) := by
+  intro y hy
+  let U : Set ((Q × ℝ) × ℝ × ℝ) :=
+    {w | 0 < w.2.1 ∧ (w.1.1, w.2.2, w.2.1) ∈ Ω}
+  let G : ((Q × ℝ) × ℝ × ℝ) → ((Q × ℝ) × ℝ × ℝ) :=
+    fun w ↦ (0, 1, w.2.2 * (-w.1.2 + E w.1.1 w.2.2 w.2.1) / w.2.1)
+  have hU : IsOpen U := (isOpen_lt continuous_const continuous_snd.fst).inter
+    (hΩ.preimage (continuous_fst.fst.prodMk
+      (continuous_snd.snd.prodMk continuous_snd.fst)))
+  have hG : ContDiffOn ℝ 1 G U := by
+    have hmap : ContDiff ℝ ∞ (fun w : (Q × ℝ) × ℝ × ℝ ↦
+        (w.1.1, w.2.2, w.2.1)) :=
+      contDiff_fst.fst.prodMk (contDiff_snd.snd.prodMk contDiff_snd.fst)
+    have hfield : ContDiffOn ℝ ∞ (fun w : (Q × ℝ) × ℝ × ℝ ↦
+        w.2.2 * (-w.1.2 + E w.1.1 w.2.2 w.2.1) / w.2.1) U :=
+      (contDiffOn_snd.snd.mul (contDiffOn_fst.snd.neg.add
+        (hE.comp (s := U) hmap.contDiffOn (fun _ hw ↦ hw.2)))).div contDiffOn_snd.fst
+        (fun w hw ↦ ne_of_gt hw.1)
+    exact (contDiffOn_const.prodMk (contDiffOn_const.prodMk hfield)).of_le (by simp)
+  have heq := continuousEndpointUniqueness U G hU hG (Icc s 1) ordConnected_Icc
+    s ⟨le_rfl, hs1⟩ (fun t ↦ ((p, r), t, z t)) (fun t ↦ ((p, r), t, Real.exp (φ t)))
+    (continuousOn_const.prodMk (continuousOn_id.prodMk hz))
+    (continuousOn_const.prodMk (continuousOn_id.prodMk
+      (Real.continuous_exp.comp_continuousOn hφ)))
+    (fun t ht ↦ ⟨lt_of_lt_of_le hs ht.1, hzΩ t ht⟩)
+    (fun t ht ↦ ⟨lt_of_lt_of_le hs ht.1, hφΩ t ht⟩)
+    (by
+      intro t ht
+      have ht' : t ∈ Ioo s 1 := by simpa only [interior_Icc] using ht
+      exact (hasDerivAt_const t (p, r)).prodMk
+        ((hasDerivAt_id t).prodMk (hzode t ht')))
+    (by
+      intro t ht
+      have ht' : t ∈ Ioo s 1 := by simpa only [interior_Icc] using ht
+      have hder : HasDerivAt (fun u ↦ Real.exp (φ u))
+          (Real.exp (φ t) * (-r + E p (Real.exp (φ t)) t) / t) t := by
+        convert (hφode t ht').exp using 1
+        ring
+      exact (hasDerivAt_const t (p, r)).prodMk ((hasDerivAt_id t).prodMk hder))
+    (by rw [hzinit, hφinit, Real.exp_zero])
+  exact congrArg (fun w : (Q × ℝ) × ℝ × ℝ ↦ w.2.2) (heq hy)
+
 /-- Glue actual positive reference passages into one smooth independent-rate family.
 Source: manuscript §2.4, lines 265–274; positive-orbit proof steps 4–5.
 
@@ -233,60 +287,16 @@ theorem normalizedPositiveFlowAtlas
     · rw [hZ i _ _ _ _ hi.1 hs, hinit i _ hi.1]
       exact Real.exp_zero
   · intro p hp s hs z hz hzinit hzΩ hzode y hy
-    -- Compare in the original state coordinate, so competitors need not be positive.
-    let U : Set ((Q × ℝ) × ℝ × ℝ) :=
-      {w | 0 < w.2.1 ∧ (w.1.1, w.2.2, w.2.1) ∈ Ω}
-    let G : ((Q × ℝ) × ℝ × ℝ) → ((Q × ℝ) × ℝ × ℝ) :=
-      fun w ↦ (0, 1, w.2.2 * (-w.1.2 + E w.1.1 w.2.2 w.2.1) / w.2.1)
-    have hU : IsOpen U := (isOpen_lt continuous_const continuous_snd.fst).inter
-      (hΩ.preimage (continuous_fst.fst.prodMk
-        (continuous_snd.snd.prodMk continuous_snd.fst)))
-    have hG : ContDiffOn ℝ 1 G U := by
-      have hmap : ContDiff ℝ ∞ (fun w : (Q × ℝ) × ℝ × ℝ ↦
-          (w.1.1, w.2.2, w.2.1)) :=
-        contDiff_fst.fst.prodMk (contDiff_snd.snd.prodMk contDiff_snd.fst)
-      have hfield : ContDiffOn ℝ ∞ (fun w : (Q × ℝ) × ℝ × ℝ ↦
-          w.2.2 * (-w.1.2 + E w.1.1 w.2.2 w.2.1) / w.2.1) U :=
-        (contDiffOn_snd.snd.mul (contDiffOn_fst.snd.neg.add
-          (hE.comp (s := U) hmap.contDiffOn (fun _ hw ↦ hw.2)))).div contDiffOn_snd.fst
-          (fun w hw ↦ ne_of_gt hw.1)
-      exact (contDiffOn_const.prodMk (contDiffOn_const.prodMk hfield)).of_le (by simp)
     let i : R := ⟨(p, s), hp, hs⟩
-    let d : (Q × ℝ) × ℝ × ℝ := ((p, nu p), s, 0)
-    have hd : d ∈ W i := hbase i
+    have hd : ((p, nu p), s, 0) ∈ W i := hbase i
     have hJ : Icc s 1 ⊆ J i := by
       intro t ht
       exact ⟨by dsimp [J, i]; linarith [hε i, ht.1],
         by linarith [hε i, ht.2]⟩
-    let f : ℝ → (Q × ℝ) × ℝ × ℝ := fun t ↦ ((p, nu p), t, z t)
-    let g : ℝ → (Q × ℝ) × ℝ × ℝ :=
-      fun t ↦ ((p, nu p), t, Real.exp (Φ i d t))
-    have heq := continuousEndpointUniqueness U G hU hG (Icc s 1) ordConnected_Icc
-      s ⟨le_rfl, hs.2.le⟩ f g
-      (continuousOn_const.prodMk (continuousOn_id.prodMk hz))
-      (continuousOn_const.prodMk (continuousOn_id.prodMk
-        ((Real.continuous_exp.comp_continuousOn (hcont i d hd)).mono hJ)))
-      (fun t ht ↦ ⟨lt_of_lt_of_le hs.1 ht.1, hzΩ t ht⟩)
-      (fun t ht ↦ hmaps i d hd t (hJ ht))
-      (by
-        intro t ht
-        have ht' : t ∈ Ioo s 1 := by simpa only [interior_Icc] using ht
-        exact (hasDerivAt_const t (p, nu p)).prodMk
-          ((hasDerivAt_id t).prodMk (hzode t ht')))
-      (by
-        intro t ht
-        have htJ := hJ (interior_subset ht)
-        have hdexp := (hode i d hd t htJ).exp
-        have hder : HasDerivAt (fun u ↦ Real.exp (Φ i d u))
-            (Real.exp (Φ i d t) * (-nu p + E p (Real.exp (Φ i d t)) t) / t) t := by
-          convert hdexp using 1
-          dsimp [F, d]
-          ring
-        exact (hasDerivAt_const t (p, nu p)).prodMk ((hasDerivAt_id t).prodMk hder))
-      (by
-        dsimp [f, g]
-        rw [hzinit, show Φ i d s = 0 from hinit i d hd, Real.exp_zero])
     rw [hZ i p (nu p) s y hd (hJ hy)]
-    exact congrArg (fun w : (Q × ℝ) × ℝ × ℝ ↦ w.2.2) (heq hy)
+    exact eqOn_exp_of_normalized_ode Ω hΩ E hE p (nu p) s hs.1 hs.2.le z _ hz
+      ((hcont i _ hd).mono hJ) hzinit (hinit i _ hd) hzΩ
+      (fun t ht ↦ (hmaps i _ hd t (hJ ht)).2) hzode
+      (fun t ht ↦ hode i _ hd t (hJ (Ioo_subset_Icc_self ht))) y hy
 
 end Hilbert16

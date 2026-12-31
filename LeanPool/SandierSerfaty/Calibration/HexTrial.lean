@@ -44,7 +44,7 @@ theorem R₀_lt_a : R₀ < a := by
 /-- `Re (w^n) = |w|^n cos (n arg w)`. -/
 theorem re_pow_eq (w : ℂ) (n : ℕ) : (w ^ n).re = ‖w‖ ^ n * Real.cos ((n : ℝ) * Complex.arg w) := by
   conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I w]
-  rw [mul_pow, ← Complex.exp_nat_mul, ← Complex.ofReal_pow, Complex.re_ofReal_mul]
+  rw [mul_pow, ← Complex.exp_natCast_mul, ← Complex.ofReal_pow, Complex.re_ofReal_mul]
   have : (n : ℂ) * ((Complex.arg w : ℂ) * Complex.I) = (((n : ℝ) * Complex.arg w : ℝ) : ℂ) *
     Complex.I := by
     push_cast; ring

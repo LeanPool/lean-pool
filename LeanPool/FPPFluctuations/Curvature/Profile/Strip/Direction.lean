@@ -113,10 +113,10 @@ private theorem exists_profileStrip_norm_fderiv_sub_le (μ : PtNorm 1) {α : ℝ
       ∀ (v : ℕ → Pt 1) (N : ℕ) (R : ℝ), 1 ≤ R → v N ≠ 0 →
         (∀ i < N, ‖v (i + 1) - v i‖ ≤ 1) →
         (∀ i j, i ≤ j → j ≤ N →
-          μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤
+          μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤
             3 * K * (max R (‖v i‖ + ‖v j‖)) ^ (9 / 10 : ℝ)) →
         ∀ i ≤ N, R ≤ ‖v i‖ →
-          ‖fderiv ℝ (fun z => μ.1 z) (v i) - fderiv ℝ (fun z => μ.1 z) (v N)‖ ≤
+          ‖fderiv ℝ (fun z => μ.val z) (v i) - fderiv ℝ (fun z => μ.val z) (v N)‖ ≤
             A * R ^ (-β) := by
   obtain ⟨C, hC, hdual⟩ := exists_norm_fderiv_sub_le_triangle μ hα hα₁ hC1
   let γ := α / (1 + α)
@@ -129,7 +129,7 @@ private theorem exists_profileStrip_norm_fderiv_sub_le (μ : PtNorm 1) {α : ℝ
   have hA : 0 < A := div_pos hB (sub_pos.mpr
     (Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (neg_lt_zero.mpr hβ)))
   refine ⟨A, β, hA, hβ, fun v N R hR hN hstep hdef i hi hir => ?_⟩
-  let D := fderiv ℝ (fun z => μ.1 z)
+  let D := fderiv ℝ (fun z => μ.val z)
   have hlocal (i j : ℕ) (hij : i ≤ j) (hj : j ≤ N) (hir : R ≤ ‖v i‖)
       (hj₀ : v j ≠ 0) (hjr : ‖v j‖ ≤ 3 * ‖v i‖) :
       ‖D (v i) - D (v j)‖ ≤ B * ‖v i‖ ^ (-β) := by
@@ -141,9 +141,9 @@ private theorem exists_profileStrip_norm_fderiv_sub_le (μ : PtNorm 1) {α : ℝ
       (by positivity))
     have hratio := div_le_div_of_nonneg_right hdef' hri.le
     rw [profileStrip_error_ratio hri (by norm_num : (0 : ℝ) ≤ 4)] at hratio
-    have hnon : 0 ≤ μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) := by
+    have hnon : 0 ≤ μ.val (v i) + μ.val (v j - v i) - μ.val (v j) := by
       rw [sub_nonneg]
-      simpa only [add_sub_cancel] using map_add_le_add μ.1 (v i) (v j - v i)
+      simpa only [add_sub_cancel] using map_add_le_add μ.val (v i) (v j - v i)
     refine (hdual _ _ (norm_pos_iff.mp hri) hj₀).trans (mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow (div_nonneg hnon hri.le) hratio hγ.le) hC.le |>.trans_eq ?_)
     rw [Real.mul_rpow (by positivity) (Real.rpow_nonneg hri.le _), ← Real.rpow_mul hri.le,
@@ -198,13 +198,13 @@ private theorem profileStrip_passageTime_eq_add {ω : Config 1} {x y : Vertex 1}
 /-- If free passage-time errors are controlled in expanding balls about a geodesic's start,
 its displacements beyond the cutoff have direction within `ε` of its total displacement. -/
 theorem exists_profileStrip_geodesic_direction (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {α : ℝ}
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {α : ℝ}
     (hα : 0 < α) (hα₁ : α ≤ 1) (hC1 : IsC1HolderOnCircle μ α)
     {K ε : ℝ} (hK : 0 < K) (hε : 0 < ε) :
     ∃ R₀ : ℝ, 1 ≤ R₀ ∧ ∀ (R : ℝ), R₀ ≤ R →
       ∀ (ω : Config 1) {x y : Vertex 1}, point y - point x ≠ 0 →
       ∀ (p : (latticeGraph 1).Walk x y), walkCost ω p = passageTime ω x y →
-        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        (∀ u ∈ p.support, ∀ v ∈ p.support, |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R (‖point u - point x‖ + ‖point v - point x‖)) ^ (9 / 10 : ℝ)) →
         ∀ z ∈ p.support, R ≤ ‖point z - point x‖ →
           ‖(‖point z - point x‖ : ℝ)⁻¹ • (point z - point x) -
@@ -224,7 +224,7 @@ theorem exists_profileStrip_geodesic_direction (μ : PtNorm 1)
       norm_sub_rev]
     exact (norm_point_sub_point_of_adj (p.adj_getVert_succ hi)).le
   have hdef (i j : ℕ) (hij : i ≤ j) (_hj : j ≤ p.length) :
-      μ.1 (v i) + μ.1 (v j - v i) - μ.1 (v j) ≤
+      μ.val (v i) + μ.val (v j - v i) - μ.val (v j) ≤
         3 * K * (max R (‖v i‖ + ‖v j‖)) ^ (9 / 10 : ℝ) := by
     have h1 := htest x p.start_mem_support (p.getVert i) (p.getVert_mem_support i)
     have h2 := htest (p.getVert i) (p.getVert_mem_support i) (p.getVert j) (p.getVert_mem_support j)

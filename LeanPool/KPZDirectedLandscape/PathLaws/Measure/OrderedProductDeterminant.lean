@@ -170,7 +170,7 @@ private theorem restrict_chamber_eq_of_ordered_test_integrals {n : ℕ}
   let Q := {q : (Fin n → ℚ) × (Fin n → ℚ) //
     ∀ i j, i < j → (q.2 i : ℝ) < (q.1 j : ℝ)}
   let K (q : Q) : Set (Fin n → ℝ) :=
-    univ.pi fun i => Icc (q.1.1 i : ℝ) (q.1.2 i : ℝ)
+    univ.pi fun i => Icc (q.val.1 i : ℝ) (q.val.2 i : ℝ)
   -- Strict configurations are covered by the countably many separated rational compact boxes.
   have hcover : {w : Fin n → ℝ | StrictMono w} = ⋃ q : Q, K q := by
     ext w
@@ -190,10 +190,10 @@ private theorem restrict_chamber_eq_of_ordered_test_integrals {n : ℕ}
     · intro hw
       obtain ⟨q, hq⟩ := mem_iUnion.mp hw
       intro i j hij
-      exact ((hq i (mem_univ i)).2.trans_lt (q.2 i j hij)).trans_le (hq j (mem_univ j)).1
+      exact ((hq i (mem_univ i)).2.trans_lt (q.property i j hij)).trans_le (hq j (mem_univ j)).1
   rw [hcover, Measure.restrict_iUnion_congr]
   intro q
-  exact restrict_box_eq_of_ordered_test_integrals μ ν htest _ _ q.2
+  exact restrict_box_eq_of_ordered_test_integrals μ ν htest _ _ q.property
 
 private theorem integral_density_parts {n : ℕ} (d : (Fin n → ℝ) → ℝ)
     (hd : Integrable d volume) (f : (Fin n → ℝ) →ᵇ ℝ) :

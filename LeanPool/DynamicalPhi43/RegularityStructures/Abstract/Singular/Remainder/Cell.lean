@@ -121,7 +121,7 @@ theorem exists_cell_mul_scaled_bound :
         latticeCell_eq_zero_of_one_lt (by simpa using hu)
       simp [this]
     rw [(hev.iteratedFDeriv ℝ k).self_of_nhds]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     positivity
 
 end RegularityStructures

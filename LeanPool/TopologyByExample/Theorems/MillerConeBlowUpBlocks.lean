@@ -856,7 +856,7 @@ theorem baire_step {f : C(SorgenfreyLine × SorgenfreyLine, ℝ)}
     exact hxnot (mem_iUnion.mpr ⟨n, subset_closure hxn⟩)
   obtain ⟨n, hn⟩ := hex_n
   rw [IsNowhereDense, closure_closure] at hn
-  obtain ⟨z, hzint⟩ := Set.nonempty_iff_ne_empty.mpr hn
+  obtain ⟨z, hzint⟩ := Set.ne_empty_iff_nonempty.mp hn
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp isOpen_interior z hzint
   have hball_sub : Metric.ball z r ⊆ closure (E n) := hball.trans interior_subset
   obtain ⟨w, hwball, hwE⟩ := mem_closure_iff.mp (hball_sub (Metric.mem_ball_self hr))
@@ -1115,7 +1115,7 @@ instance instFunctionallyHausdorffSpace :
       obtain ⟨U, hUclop, haU, hbU, _, _⟩ :=
         SorgenfreyCorkscrew.exists_clopen_avoiding n p b.val hba
       let V : Set (DeletedSorgenfreyCorkscrew hCH) := Subtype.val ⁻¹' U
-      have hVclop : IsClopen V := hUclop.preimage continuous_subtype_val
+      have hVclop : IsClopen V := hUclop.preimage continuous_subtypeVal
       classical
       let f : C(DeletedSorgenfreyCorkscrew hCH, ℝ) :=
         ⟨V.indicator (fun _ ↦ (1 : ℝ)), hVclop.continuous_indicator continuous_const⟩
@@ -1143,7 +1143,7 @@ theorem not_completelyRegularSpace :
   obtain ⟨U, V, hUo, hVo, hnegU, hposV, hUV⟩ := t2_separation
     (show (DoubleJones.Space.neg : SorgenfreyCorkscrew hCH) ≠ .pos by intro h; cases h)
   obtain ⟨f, hfcont, hfpos, hfout⟩ := hcr.completely_regular_isOpen pos
-    (Subtype.val ⁻¹' V) (hVo.preimage continuous_subtype_val) hposV
+    (Subtype.val ⁻¹' V) (hVo.preimage continuous_subtypeVal) hposV
   let F : SorgenfreyCorkscrew hCH → ℝ := fun z ↦
     if hz : z = .neg then 1 else (f ⟨z, hz⟩ : ℝ)
   have hFcont : Continuous F := by
@@ -1173,7 +1173,7 @@ theorem not_completelyRegularSpace :
           dsimp [F]
           rw [dite_eq_right hwne]
         rw [heq]
-        exact continuous_subtype_val.comp hfcont
+        exact continuous_subtypeVal.comp hfcont
       exact hcontOn.continuousAt (hopen_compl.mem_nhds hz)
   have heq := SorgenfreyCorkscrew.eq_at_ends ⟨F, hFcont⟩
   have hFneg : F DoubleJones.Space.neg = 1 := by simp [F]

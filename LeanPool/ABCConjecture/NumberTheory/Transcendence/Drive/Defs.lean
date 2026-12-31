@@ -105,7 +105,7 @@ def Cube (ι : Type) (A : ℕ) :=
 
 instance {A : ℕ} : Fintype (Cube ι A) := by
   let f : Cube ι A → ι → Set.Icc (-(A : ℤ)) (A : ℤ) :=
-    fun a i => ⟨a.1 i, by have := a.2 i; constructor <;> omega⟩
+    fun a i => ⟨a.val i, by have := a.property i; constructor <;> omega⟩
   exact Fintype.ofInjective f fun _ _ h =>
     Subtype.ext (funext fun i => congrArg Subtype.val (congrFun h i))
 
@@ -171,9 +171,9 @@ structure Gate (V : Vertex K ι) (D : Deck K ι n) (ρ : AGL ι ℂ →* Matrix 
     Arith.affineHeight (fun t : Cube ι A × D.State m J × D.State m J =>
       mat t.1 t.2.1 t.2.2) ≤ c * m * Real.log ((n : ℝ) * d * A)
   ref (a) :
-    MatSmall (-((k : ℝ) * m)) ((mat a).map qbar.val - D.ideal V ρ m a.1)
+    MatSmall (-((k : ℝ) * m)) ((mat a).map qbar.val - D.ideal V ρ m a.val)
   loc (a : Cube ι A) {B : ℕ} :
-    2 ≤ B → B ≤ A → (∀ i, (a.1 i).natAbs ≤ B) →
+    2 ≤ B → B ≤ A → (∀ i, (a.val i).natAbs ≤ B) →
     ∃ M, D.Localizes V ρ B M ∧
       Near ((Fintype.card (D.State m J) : ℝ) / B) (-((B : ℝ) * m)) ((mat a).map qbar.val) M
 

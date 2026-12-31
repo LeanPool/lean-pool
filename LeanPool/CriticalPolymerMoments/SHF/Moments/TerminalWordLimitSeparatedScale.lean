@@ -85,7 +85,7 @@ theorem eventually_wordTerminalTest_mass_le_uniform_of_potentialDomination
     (hw : (α :: w).IsChain (· ≠ ·)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ n : ℕ,
       (n : ℝ) ≤ T * N → ∀ x : Fin h → Site,
-      δ ≤ ‖latticeRepresentative N (x α.1.2 - x α.1.1)‖ →
+      δ ≤ ‖latticeRepresentative N (x α.val.2 - x α.val.1)‖ →
       wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (α :: w) n x (fun _ => 1) ≤ C := by
   obtain ⟨C0, hC0, hmass⟩ := hD hT α w hw
   obtain ⟨C1, hC1, hpotential⟩ := exists_scaled_wordGapPotential_separated_bound
@@ -93,8 +93,8 @@ theorem eventually_wordTerminalTest_mass_le_uniform_of_potentialDomination
   filter_upwards [hmass, eventually_ge_atTop 1] with N hmassN hN
   intro n hn x hx
   calc
-    _ ≤ C0 * Real.sqrt (N : ℝ) * wordGapPotential n (x α.1.2 - x α.1.1) := hmassN n hn x
-    _ = C0 * (Real.sqrt (N : ℝ) * wordGapPotential n (x α.1.2 - x α.1.1)) := by ring
+    _ ≤ C0 * Real.sqrt (N : ℝ) * wordGapPotential n (x α.val.2 - x α.val.1) := hmassN n hn x
+    _ = C0 * (Real.sqrt (N : ℝ) * wordGapPotential n (x α.val.2 - x α.val.1)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (hpotential T δ hT hδ N n hN hn _ hx) hC0.le
 
 end Critical2DKPZ.SHF.Moments

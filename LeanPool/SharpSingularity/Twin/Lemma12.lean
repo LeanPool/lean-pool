@@ -171,7 +171,7 @@ theorem twinConst_nonneg (d : ℕ) : 0 ≤ twinConst d := by
 /-- Transfer of a limit along `n → ∞` with `nd` even to the subtype index. -/
 theorem tendsto_evenAtTop_iff {f : ℕ → ℝ} {L : ℝ} :
     Tendsto f (evenAtTop d) (𝓝 L) ↔
-      Tendsto (fun i : {n // Even (n * d)} => f i.1) (comap Subtype.val atTop) (𝓝 L) := by
+      Tendsto (fun i : {n // Even (n * d)} => f i.val) (comap Subtype.val atTop) (𝓝 L) := by
   unfold evenAtTop
   rw [show {n : ℕ | Even (n * d)} = Set.range (Subtype.val : {n // Even (n * d)} → ℕ) from
     Subtype.range_coe_subtype.symm, ← Filter.map_comap, tendsto_map'_iff]
@@ -220,13 +220,13 @@ theorem twinA_eq (n d : ℕ) (hn : Even (n * d)) :
 
 /-- **First moment.** `n^(d-2) · E[X; simple] → c_d e^{-(d²-1)/4}`. -/
 theorem tendsto_twinA (d : ℕ) (hd : 2 ≤ d) :
-    Tendsto (fun i : {n // Even (n * d)} => (i.1 : ℝ) ^ (d - 2) * twinA i.1 d)
+    Tendsto (fun i : {n // Even (n * d)} => (i.val : ℝ) ^ (d - 2) * twinA i.val d)
       (comap Subtype.val atTop) (𝓝 (twinConst d * Real.exp (-(((d : ℝ) ^ 2 - 1) / 4)))) := by
   set l := comap (Subtype.val : {n // Even (n * d)} → ℕ) atTop
   set E : ℝ := Real.exp (-(((d : ℝ) ^ 2 - 1) / 4))
   have hM := tendsto_twinData_mass d hd
   have hunif : ∀ ε > 0, ∀ᶠ i : {n // Even (n * d)} in l,
-      ∀ D ∈ twinData i.1 d, |resSimpleProb D - E| < ε := by
+      ∀ D ∈ twinData i.val d, |resSimpleProb D - E| < ε := by
     intro ε hε
     have h1 := Metric.tendsto_nhds.mp (tendsto_resSimpleProb d (by omega)) ε hε
     rw [patFilter, eventually_comap, eventually_atTop] at h1
@@ -235,8 +235,8 @@ theorem tendsto_twinA (d : ℕ) (hd : 2 ≤ d) :
     refine ⟨N0, fun b hb i hi D hD => ?_⟩
     have := hN0 b hb ⟨i, ⟨D, mem_twinData.mp hD⟩⟩ hi
     rwa [Real.dist_eq] at this
-  have hdiff : Tendsto (fun i : {n // Even (n * d)} => (i.1 : ℝ) ^ (d - 2) * twinA i.1 d -
-      ((i.1 : ℝ) ^ (d - 2) * pairRatio (i.1 * d) (2 * d)) * (twinData i.1 d).card * E) l
+  have hdiff : Tendsto (fun i : {n // Even (n * d)} => (i.val : ℝ) ^ (d - 2) * twinA i.val d -
+      ((i.val : ℝ) ^ (d - 2) * pairRatio (i.val * d) (2 * d)) * (twinData i.val d).card * E) l
       (𝓝 0) := by
     rw [Metric.tendsto_nhds]
     intro ε hε
@@ -245,22 +245,22 @@ theorem tendsto_twinA (d : ℕ) (hd : 2 ≤ d) :
     have hε' : 0 < ε / (c + 2) := by positivity
     filter_upwards [hunif _ hε', (hM.eventually (gt_mem_nhds (by linarith : c < c + 1)))]
       with i hi hMi
-    rw [Real.dist_eq, sub_zero, twinA_eq i.1 d i.2]
-    have hpr := pairRatio_nonneg (i.1 * d) (2 * d)
-    have hnp : (0 : ℝ) ≤ (i.1 : ℝ) ^ (d - 2) := by positivity
-    set K := (i.1 : ℝ) ^ (d - 2) * pairRatio (i.1 * d) (2 * d)
+    rw [Real.dist_eq, sub_zero, twinA_eq i.val d i.property]
+    have hpr := pairRatio_nonneg (i.val * d) (2 * d)
+    have hnp : (0 : ℝ) ≤ (i.val : ℝ) ^ (d - 2) := by positivity
+    set K := (i.val : ℝ) ^ (d - 2) * pairRatio (i.val * d) (2 * d)
     have hK : 0 ≤ K := mul_nonneg hnp hpr
-    have key : (i.1 : ℝ) ^ (d - 2) * (pairRatio (i.1 * d) (2 * d) *
-        ∑ D ∈ twinData i.1 d, resSimpleProb D) - K * (twinData i.1 d).card * E =
-        K * ∑ D ∈ twinData i.1 d, (resSimpleProb D - E) := by
+    have key : (i.val : ℝ) ^ (d - 2) * (pairRatio (i.val * d) (2 * d) *
+        ∑ D ∈ twinData i.val d, resSimpleProb D) - K * (twinData i.val d).card * E =
+        K * ∑ D ∈ twinData i.val d, (resSimpleProb D - E) := by
       simp only [K, sum_sub_distrib, sum_const, nsmul_eq_mul]
       ring
     rw [key, abs_mul, abs_of_nonneg hK]
-    calc K * |∑ D ∈ twinData i.1 d, (resSimpleProb D - E)|
-        ≤ K * ∑ _D ∈ twinData i.1 d, ε / (c + 2) := by
+    calc K * |∑ D ∈ twinData i.val d, (resSimpleProb D - E)|
+        ≤ K * ∑ _D ∈ twinData i.val d, ε / (c + 2) := by
           refine mul_le_mul_of_nonneg_left ?_ hK
           exact (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun D hD => (hi D hD).le)
-      _ = K * (twinData i.1 d).card * (ε / (c + 2)) := by
+      _ = K * (twinData i.val d).card * (ε / (c + 2)) := by
           rw [sum_const, nsmul_eq_mul]; ring
       _ ≤ (c + 1) * (ε / (c + 2)) := mul_le_mul_of_nonneg_right hMi.le hε'.le
       _ < ε := by
@@ -272,28 +272,28 @@ theorem tendsto_twinA (d : ℕ) (hd : 2 ≤ d) :
 
 /-- **Second moment.** `n^(d-2) · E[C(X,2)] → 0` for `d ≥ 3`. -/
 theorem tendsto_twinS (d : ℕ) (hd : 3 ≤ d) :
-    Tendsto (fun i : {n // Even (n * d)} => (i.1 : ℝ) ^ (d - 2) * twinS i.1 d)
+    Tendsto (fun i : {n // Even (n * d)} => (i.val : ℝ) ^ (d - 2) * twinS i.val d)
       (comap Subtype.val atTop) (𝓝 0) := by
   set l := comap (Subtype.val : {n // Even (n * d)} → ℕ) atTop
-  have hn : Tendsto (fun i : {n // Even (n * d)} => i.1) l atTop := tendsto_comap
-  have hnr : Tendsto (fun i : {n // Even (n * d)} => (i.1 : ℝ)) l atTop :=
+  have hn : Tendsto (fun i : {n // Even (n * d)} => i.val) l atTop := tendsto_comap
+  have hnr : Tendsto (fun i : {n // Even (n * d)} => (i.val : ℝ)) l atTop :=
     tendsto_natCast_atTop_atTop.comp hn
   obtain ⟨C, hC⟩ := twin_second_moment_le d hd
-  have h0 : Tendsto (fun i : {n // Even (n * d)} => 1 / (i.1 : ℝ)) l (𝓝 0) :=
+  have h0 : Tendsto (fun i : {n // Even (n * d)} => 1 / (i.val : ℝ)) l (𝓝 0) :=
     tendsto_const_nhds.div_atTop hnr
-  have hup : Tendsto (fun i : {n // Even (n * d)} => C * (1 / (i.1 : ℝ)) ^ (d - 2)) l (𝓝 0) := by
+  have hup : Tendsto (fun i : {n // Even (n * d)} => C * (1 / (i.val : ℝ)) ^ (d - 2)) l (𝓝 0) := by
     have := (h0.pow (d - 2)).const_mul C
     rwa [zero_pow (by omega : d - 2 ≠ 0), mul_zero] at this
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hup ?_ ?_
   · filter_upwards with i
     exact mul_nonneg (by positivity) (twinS_nonneg _ _)
   · filter_upwards [hn.eventually (eventually_ge_atTop (8 * d + 16))] with i hi
-    have h : twinS i.1 d ≤ C * (1 / (i.1 : ℝ)) ^ (2 * d - 4) := hC i.1 i.2 hi
-    have hpos : (0 : ℝ) < i.1 := by exact_mod_cast (by omega : 0 < i.1)
-    calc (i.1 : ℝ) ^ (d - 2) * twinS i.1 d
-        ≤ (i.1 : ℝ) ^ (d - 2) * (C * (1 / (i.1 : ℝ)) ^ (2 * d - 4)) :=
+    have h : twinS i.val d ≤ C * (1 / (i.val : ℝ)) ^ (2 * d - 4) := hC i.val i.property hi
+    have hpos : (0 : ℝ) < i.val := by exact_mod_cast (by omega : 0 < i.val)
+    calc (i.val : ℝ) ^ (d - 2) * twinS i.val d
+        ≤ (i.val : ℝ) ^ (d - 2) * (C * (1 / (i.val : ℝ)) ^ (2 * d - 4)) :=
           mul_le_mul_of_nonneg_left h (by positivity)
-      _ = C * (1 / (i.1 : ℝ)) ^ (d - 2) := by
+      _ = C * (1 / (i.val : ℝ)) ^ (d - 2) := by
           rw [show 2 * d - 4 = (d - 2) + (d - 2) by omega, pow_add, one_div_pow]
           field_simp
 
@@ -307,20 +307,20 @@ theorem twinAsymptotic (d : ℕ) (hd : 3 ≤ d) : TwinAsymptotic d := by
   have hE0 : 0 < E := Real.exp_pos _
   have hA := tendsto_twinA d (by omega)
   have hS := tendsto_twinS d hd
-  have hP : Tendsto (fun i : {n // Even (n * d)} => (i.1 : ℝ) ^ (d - 2) * twinP i.1 d) l
+  have hP : Tendsto (fun i : {n // Even (n * d)} => (i.val : ℝ) ^ (d - 2) * twinP i.val d) l
       (𝓝 (twinConst d * E)) := by
     have hlow := hA.sub hS
     rw [sub_zero] at hlow
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow hA ?_ ?_
     · filter_upwards with i
       rw [← mul_sub]
-      exact mul_le_mul_of_nonneg_left (twinA_sub_twinS_le i.1 d i.2) (by positivity)
+      exact mul_le_mul_of_nonneg_left (twinA_sub_twinS_le i.val d i.property) (by positivity)
     · filter_upwards with i
-      exact mul_le_mul_of_nonneg_left (twinP_le_twinA i.1 d) (by positivity)
-  have hsimp : Tendsto (fun i : {n // Even (n * d)} => pairProb i.1 d IsSimplePairing) l
+      exact mul_le_mul_of_nonneg_left (twinP_le_twinA i.val d) (by positivity)
+  have hsimp : Tendsto (fun i : {n // Even (n * d)} => pairProb i.val d IsSimplePairing) l
       (𝓝 E) := tendsto_evenAtTop_iff.mp (tendsto_pairProb_simple d (by omega))
   have hnum : ∀ i : {n // Even (n * d)},
-      pairProb i.1 d (fun σ => IsSimplePairing σ ∧ HasTwins (pairGraph σ)) = twinP i.1 d := by
+      pairProb i.val d (fun σ => IsSimplePairing σ ∧ HasTwins (pairGraph σ)) = twinP i.val d := by
     intro i
     rw [pairProb_eq_lex _ (fun τ => badCount stubVertex τ = 0 ∧ 0 < twinCount τ)
       (fun σ hp => simple_twins_iff hp), card_allPairings, card_stub]

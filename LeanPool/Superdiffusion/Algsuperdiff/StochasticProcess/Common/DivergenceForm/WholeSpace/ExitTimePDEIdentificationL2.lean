@@ -71,14 +71,14 @@ variable {d : ℕ} [NeZero d]
 /-- The `L²` class of the constant datum of an exhaustion cube. -/
 def cubeOneL2 (d v : ℕ) : ScalarL2 (wholeSpaceCube d v) :=
   boundedMeasurableToScalarL2 (isOpenBoundedConvexDomain_wholeSpaceCube d v)
-    ((measurable_cubeOneDatum d v).comp measurable_subtype_coe)
+    ((measurable_cubeOneDatum d v).comp measurable_subtypeVal)
     (fun y => abs_cubeOneDatum_le d v y)
 
 theorem cubeOneL2_ae (d v : ℕ) :
     ∀ᵐ x ∂volumeMeasureOn (wholeSpaceCube d v), cubeOneL2 d v x = 1 := by
   filter_upwards [boundedMeasurableToScalarL2_coeFn
       (isOpenBoundedConvexDomain_wholeSpaceCube d v)
-      ((measurable_cubeOneDatum d v).comp measurable_subtype_coe)
+      ((measurable_cubeOneDatum d v).comp measurable_subtypeVal)
       (fun y => abs_cubeOneDatum_le d v y),
     ae_restrict_mem
       (isOpenBoundedConvexDomain_wholeSpaceCube d v).isOpen.measurableSet]

@@ -95,7 +95,7 @@ theorem continuous_lower : Continuous lower :=
   (continuous_id.prodMk continuous_displacement.neg).subtype_mk _
 
 /-- The projection is continuous. -/
-theorem continuous_projection : Continuous projection := continuous_fst.comp continuous_subtype_val
+theorem continuous_projection : Continuous projection := continuous_fst.comp continuous_subtypeVal
 
 /-- Projection inverts the upper inclusion. -/
 @[simp] theorem projection_upper (x : Seed) : projection (upper x) = x := rfl
@@ -246,7 +246,7 @@ theorem not_sigmaCompactSpace : ¬ SigmaCompactSpace Space := by
 def height (x : Seed) : ℝ := x.val.2
 
 /-- Height is continuous on the seed. -/
-theorem continuous_height : Continuous height := continuous_snd.comp continuous_subtype_val
+theorem continuous_height : Continuous height := continuous_snd.comp continuous_subtypeVal
 
 /-- The apex has height zero. -/
 @[simp] theorem height_apex : height apex = 0 := rfl
@@ -295,7 +295,7 @@ def circleMap (z : Space) : Circle :=
 /-- The circle map is continuous, including at both identified points. -/
 theorem continuous_circleMap : Continuous circleMap := by
   have hs : Continuous (fun z : Space ↦ z.val.2) :=
-    continuous_snd.comp continuous_subtype_val
+    continuous_snd.comp continuous_subtypeVal
   have hu : Continuous upperCircle :=
     (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_height.div_const 2)
   have hl : Continuous lowerCircle :=

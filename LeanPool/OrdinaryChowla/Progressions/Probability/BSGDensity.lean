@@ -41,7 +41,7 @@ open scoped _root_.Finset
 variable {K α β : Type*} [DivisionRing K] [CharZero K] [Fintype α] [Fintype β]
   {s t : Finset α} {a : α}
 
-@[simp] lemma dens_product (s : Finset α) (t : Finset β) : (s ×ˢ t).dens = s.dens * t.dens := by
+lemma dens_product (s : Finset α) (t : Finset β) : (s ×ˢ t).dens = s.dens * t.dens := by
   simp [_root_.Finset.dens, mul_div_mul_comm]
 
 variable [DecidableEq α]

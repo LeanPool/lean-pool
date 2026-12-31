@@ -139,24 +139,24 @@ theorem no_large_twins [Finite Γ] {K : ℕ → ℕ} {k : ℕ} (x : Ω → L) (h
   have hTim : Finset.univ.image T = A := by
     ext a
     simp only [Finset.mem_image, Finset.mem_univ, true_and, hTdef]
-    refine ⟨fun ⟨i, hi⟩ => hi ▸ (A.equivFin.symm _).2,
+    refine ⟨fun ⟨i, hi⟩ => hi ▸ (A.equivFin.symm _).property,
       fun ha => ⟨Fin.cast hk (A.equivFin ⟨a, ha⟩), ?_⟩⟩
     simp
-  have hTA : ∀ i, T i ∈ A := fun i => (A.equivFin.symm _).2
+  have hTA : ∀ i, T i ∈ A := fun i => (A.equivFin.symm _).property
   have hmemT : ∀ d, (∃ i, T i = d) ↔ d ∈ A := fun d => by
     simpa using Finset.ext_iff.1 hTim d
   -- the transposition of two points of `A` is induced by `H(A)`
   have hswap : ∀ a b : A, ∃ h ∈ beardH φ A x, psiA φ A h = Equiv.swap a b := by
     intro a b
     have hS : ∀ i, T i ∉ supp φ (fullGroup φ k x) := fun i => hUS _ (hAU (hTA i))
-    rcases htw a (hAU a.2) b (hAU b.2) T hS with ⟨hn, -⟩ | ⟨-, -, g, hgT, hgW, hgx⟩
+    rcases htw a (hAU a.property) b (hAU b.property) T hS with ⟨hn, -⟩ | ⟨-, -, g, hgT, hgW, hgx⟩
     · exact absurd hTinj hn
     have hsA : ∀ c, Equiv.swap (a : Γ) b c ∈ A ↔ c ∈ A := by
       intro c
       rcases eq_or_ne c a with rfl | hca
-      · simp [a.2, b.2]
+      · simp [a.property, b.property]
       rcases eq_or_ne c b with rfl | hcb
-      · simp [a.2, b.2]
+      · simp [a.property, b.property]
       rw [Equiv.swap_apply_of_ne_of_ne hca hcb]
     have hTim' : Finset.univ.image (Equiv.swap (a : Γ) b ∘ T) = A := by
       ext c
@@ -179,7 +179,8 @@ theorem no_large_twins [Finite Γ] {K : ℕ → ℕ} {k : ℕ} (x : Ω → L) (h
     · rw [beardH_eq_autW]
       exact ⟨Subgroup.mem_top _, hgW, hgx⟩
     · ext c
-      obtain ⟨i, -, hi⟩ := Finset.mem_image.1 (hTim.symm ▸ c.2 : (c : Γ) ∈ Finset.univ.image T)
+      obtain ⟨i, -, hi⟩ :=
+        Finset.mem_image.1 (hTim.symm ▸ c.property : (c : Γ) ∈ Finset.univ.image T)
       have hc : c = ⟨T i, hTA i⟩ := Subtype.ext hi.symm
       subst hc
       rw [psiA_apply_coe, hgT i, Function.comp_apply, ← Subtype.val_injective.swap_apply]
@@ -206,7 +207,7 @@ theorem no_large_twins [Finite Γ] {K : ℕ → ℕ} {k : ℕ} (x : Ω → L) (h
       Equiv.Perm.sign_swap hbc]
     decide
   obtain ⟨h, hhK, hψ⟩ := (cert_full φ x hTA' hgiant).2 hmem
-  refine hUS a (hAU a.2) ⟨_, hle (Subgroup.mem_map_of_mem _ hhK), fun hfix => ?_⟩
+  refine hUS a (hAU a.property) ⟨_, hle (Subgroup.mem_map_of_mem _ hhK), fun hfix => ?_⟩
   have hmove : (Equiv.swap a b * Equiv.swap b c) a = b := by
     rw [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne hab hac, Equiv.swap_apply_left]
   have : (psiA φ A h a : Γ) = a := by

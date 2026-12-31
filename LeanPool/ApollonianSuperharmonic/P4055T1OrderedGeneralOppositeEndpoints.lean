@@ -932,25 +932,10 @@ theorem P4055T1OrderedGeneralOppositeEndpoints :
   have hq3 := OppositeEndpointGeometry.hq3 hq2
   have hq2act := OppositeEndpointGeometry.hq2act hq2
   have hpower := OppositeEndpointGeometry.hpower s hq2 hq4
-  have hWsrc : TileCentroid Wp - TileCentroid U = (1 / 2 : Real) •
-      GaussianRealPoint (q ^ t.val *
-        (BandVectors.1 (r i.succ) (r 0) + BandVectors.1 (r 0) (r i.succ))) :=
-            OppositeEndpointGeometry.hWsrc r i s U W aU aW hWpCent hWrot hpower
-  have hZrot := OppositeEndpointGeometry.hZrot r i s U Z
-                hZcent
-  have hZsrc : TileCentroid Zp - TileCentroid U = (1 / 2 : Real) •
-      GaussianRealPoint (q ^ t.val *
-        (if Even t.val then
-          BandVectors.1 (r ((i + 1).succ)) (r 0) -
-            BandVectors.1 (r 0) (r ((i + 1).succ))
-        else
-          BandVectors.1 (r 0) (r ((i - 1).succ)) -
-            BandVectors.1 (r ((i - 1).succ)) (r 0))) := OppositeEndpointGeometry.hZsrc r i s U Z
-                aU aZ hZpCent htpar hpower hZrot
-  have hZlabel :
-      (r ((if Even t.val then i + 1 else i - 1).succ)) =
-        (r ((if Even s.val then i - 1 else i + 1).succ)) := OppositeEndpointGeometry.hZlabel r i
-            s htpar
+  have hWsrc := OppositeEndpointGeometry.hWsrc r i s U W aU aW hWpCent hWrot hpower
+  have hZrot := OppositeEndpointGeometry.hZrot r i s U Z hZcent
+  have hZsrc := OppositeEndpointGeometry.hZsrc r i s U Z aU aZ hZpCent htpar hpower hZrot
+  have hZlabel := OppositeEndpointGeometry.hZlabel r i s htpar
   have sourceData :=
     (BandOrderedGeneralMixedAggregatePatches r cfg C₀ U cert hsymU).2.2
       i t Wp Zp hWp (by rw [hZlabel]; exact hZp) hWsrc hZsrc
@@ -967,13 +952,10 @@ theorem P4055T1OrderedGeneralOppositeEndpoints :
     simp [f, F, GaussianQuarterTurn]
   have hf := OppositeEndpointGeometry.hf aU hfF
   have hUedges := OppositeEndpointGeometry.hUedges U aU hUc
-  have hFvU := OppositeEndpointGeometry.hFvU U
-      aU hUv
+  have hFvU := OppositeEndpointGeometry.hFvU U aU hUv
   have hFeU := OppositeEndpointGeometry.hFeU U aU hUedges
-  have hFvW := OppositeEndpointGeometry.hFvW W
-      aU aW hWv
-  have hFvZ := OppositeEndpointGeometry.hFvZ Z
-      aU aZ hZv
+  have hFvW := OppositeEndpointGeometry.hFvW W aU aW hWv
+  have hFvZ := OppositeEndpointGeometry.hFvZ Z aU aZ hZv
   have hFeW := OppositeEndpointGeometry.hFeW W aU aW (OppositeEndpointGeometry.hWedges W aW hWc)
   have hFeZ := OppositeEndpointGeometry.hFeZ Z aU aZ (OppositeEndpointGeometry.hZedges Z aZ hZc)
   have hinvV := OppositeEndpointGeometry.hinvV aU hFf
@@ -986,8 +968,7 @@ theorem P4055T1OrderedGeneralOppositeEndpoints :
   have hFchildV := OppositeEndpointGeometry.hFchildV U aU hFvU hFtranslate setImageComp
   have hFchildE := OppositeEndpointGeometry.hFchildE U aU hFeU hFtranslateE setImageComp
   have hQq3 := OppositeEndpointGeometry.hQq3
-  have hbaseV := OppositeEndpointGeometry.hbaseV
-      U aU hFvU hinvV
+  have hbaseV := OppositeEndpointGeometry.hbaseV U aU hFvU hinvV
   have hbaseE := OppositeEndpointGeometry.hbaseE U aU hFeU hinvE
   have hparentWV := OppositeEndpointGeometry.hparentWV W aU aW hFvW hinvV
   have hparentZV := OppositeEndpointGeometry.hparentZV Z aU aZ hFvZ hinvV

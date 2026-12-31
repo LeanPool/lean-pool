@@ -146,7 +146,7 @@ theorem exists_alignedSubdivisionVarianceConstant (d : ℕ) (hd : 2 ≤ d) :
     rwa [hzero] at h
   obtain ⟨Z, hZ, hZcard⟩ := Recurrence.exists_finset_adaptedCellCenter_mem hqpd hjp
   have hZne : Z.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hZe
     rw [hZe, Finset.card_empty] at hZcard
     have : 0 < 3 ^ (d * (p - j).toNat) := pow_pos (by omega) _

@@ -91,19 +91,19 @@ theorem IsOArc.isPreconnected_sdiff_of_ncard_le_one {F A : Set S} (hF : IsOArc F
     rw [hx₀]
     obtain ⟨φ⟩ := id hF
     let w₀ : Circle := φ.symm ⟨x₀, hx₀F⟩
-    have himg : F \ {x₀} = (fun w : Circle => (φ w).1) '' ((univ : Set Circle) \ {w₀}) := by
+    have himg : F \ {x₀} = (fun w : Circle => (φ w).val) '' ((univ : Set Circle) \ {w₀}) := by
       ext x
       constructor
       · rintro ⟨hxF, hne⟩
         refine ⟨φ.symm ⟨x, hxF⟩, ⟨mem_univ _, fun h => hne ?_⟩, ?_⟩
-        · have h' := congrArg (fun z : Circle => (φ z).1) (mem_singleton_iff.mp h)
+        · have h' := congrArg (fun z : Circle => (φ z).val) (mem_singleton_iff.mp h)
           simp only [w₀, Homeomorph.apply_symm_apply] at h'
           exact mem_singleton_iff.mpr h'
-        · change (φ (φ.symm ⟨x, hxF⟩)).1 = x
+        · change (φ (φ.symm ⟨x, hxF⟩)).val = x
           rw [Homeomorph.apply_symm_apply]
       · rintro ⟨w, ⟨-, hw⟩, rfl⟩
-        refine ⟨(φ w).2, fun h => hw ?_⟩
-        have hw_eq : (φ w).1 = x₀ := mem_singleton_iff.mp h
+        refine ⟨(φ w).property, fun h => hw ?_⟩
+        have hw_eq : (φ w).val = x₀ := mem_singleton_iff.mp h
         apply mem_singleton_iff.mpr
         apply φ.injective
         change φ w = φ (φ.symm ⟨x₀, hx₀F⟩)
@@ -111,7 +111,7 @@ theorem IsOArc.isPreconnected_sdiff_of_ncard_le_one {F A : Set S} (hF : IsOArc F
         exact Subtype.ext hw_eq
     rw [himg]
     exact (isPreconnected_circle_compl_singleton w₀).image _
-      (continuous_subtype_val.comp φ.continuous).continuousOn
+      (continuous_subtypeVal.comp φ.continuous).continuousOn
 
 /-- If `Λ` is an open disc in a connected surface `S` with `Disjoint (closure Λ) (bd S)`,
 `IsOArc (closure Λ \ Λ)`, and `(closure Λ)ᶜ.Nonempty`, then every point of `closure Λ \ Λ` lies in
@@ -125,7 +125,7 @@ theorem closure_disc_of_compl_nonempty [ConnectedSpace S] (hS : IsSurface S)
   have ht2 : T2Space S := hS.2.1
   have hΛo : IsOpen Λ := hΛ.1
   obtain ⟨φ₀⟩ := id hF
-  have hneΛ : (closure Λ).Nonempty := ⟨(φ₀ 1).1, (φ₀ 1).2.1⟩
+  have hneΛ : (closure Λ).Nonempty := ⟨(φ₀ 1).val, (φ₀ 1).property.1⟩
   have hfr_ne : (frontier (closure Λ)).Nonempty := by
     by_contra hfr_emp
     have hclop : IsClopen (closure Λ) :=
@@ -425,20 +425,22 @@ theorem isClosedDisc_closure_of_region_tangle [ConnectedSpace S] (hS : IsClosedS
   exact ⟨hout, hCD, hdiscBd, hsubBd_cl, hdiscInt⟩
 
 private lemma isManifoldPoint_of_open_nhd {A B U : Set S} (hU : IsOpen U)
-    (hUA : A ∩ U = B ∩ U) {x : ↥A} (hxU : x.1 ∈ U) (hxB : x.1 ∈ B)
-    (hm : IsManifoldPoint (⟨x.1, hxB⟩ : ↥B)) : IsManifoldPoint x := by
-  have hUA' : IsOpen (Subtype.val ⁻¹' U : Set ↥A) := hU.preimage continuous_subtype_val
-  have hUB' : IsOpen (Subtype.val ⁻¹' U : Set ↥B) := hU.preimage continuous_subtype_val
+    (hUA : A ∩ U = B ∩ U) {x : ↥A} (hxU : x.val ∈ U) (hxB : x.val ∈ B)
+    (hm : IsManifoldPoint (⟨x.val, hxB⟩ : ↥B)) : IsManifoldPoint x := by
+  have hUA' : IsOpen (Subtype.val ⁻¹' U : Set ↥A) := hU.preimage continuous_subtypeVal
+  have hUB' : IsOpen (Subtype.val ⁻¹' U : Set ↥B) := hU.preimage continuous_subtypeVal
   let e : ↥(Subtype.val ⁻¹' U : Set ↥A) ≃ₜ ↥(Subtype.val ⁻¹' U : Set ↥B) :=
-    { toFun := fun z => ⟨⟨z.1.1, ((Set.ext_iff.mp hUA z.1.1).mp ⟨z.1.2, z.2⟩).1⟩, z.2⟩
-      invFun := fun z => ⟨⟨z.1.1, ((Set.ext_iff.mp hUA z.1.1).mpr ⟨z.1.2, z.2⟩).1⟩, z.2⟩
+    { toFun := fun z => ⟨⟨z.val.val, ((Set.ext_iff.mp hUA z.val.val).mp ⟨z.val.property,
+        z.property⟩).1⟩, z.property⟩
+      invFun := fun z => ⟨⟨z.val.val, ((Set.ext_iff.mp hUA z.val.val).mpr ⟨z.val.property,
+          z.property⟩).1⟩, z.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       continuous_toFun := Continuous.subtype_mk
-        (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _) _
+        (Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal) _) _
       continuous_invFun := Continuous.subtype_mk
-        (Continuous.subtype_mk (continuous_subtype_val.comp continuous_subtype_val) _) _ }
-  have h1 : IsManifoldPoint (⟨⟨x.1, hxB⟩, hxU⟩ : ↥(Subtype.val ⁻¹' U : Set ↥B)) :=
+        (Continuous.subtype_mk (continuous_subtypeVal.comp continuous_subtypeVal) _) _ }
+  have h1 : IsManifoldPoint (⟨⟨x.val, hxB⟩, hxU⟩ : ↥(Subtype.val ⁻¹' U : Set ↥B)) :=
     isManifoldPoint_sub hUB' hm
   have h2 : IsManifoldPoint (⟨x, hxU⟩ : ↥(Subtype.val ⁻¹' U : Set ↥A)) :=
     (isManifoldPoint_iff_of_isOpenEmbedding e.isOpenEmbedding).mp h1
@@ -472,7 +474,7 @@ theorem compl_open_isSurface [ConnectedSpace S] (hS : IsClosedSurface S)
     have hcompl_eq : (univ \ Λ : Set S)ᶜ = Λ := by
       ext z; simp
     rw [hx, hcompl_eq, mem_preimage, ← hsubBd_eq]
-    exact ⟨fun h => ⟨h, x.2.2⟩, fun h => h.1⟩
+    exact ⟨fun h => ⟨h, x.property.2⟩, fun h => h.1⟩
   have hval : IsEmbedding (Subtype.val : ↥(univ \ Λ : Set S) → S) := IsEmbedding.subtypeVal
   have himg_bd : Subtype.val '' bd ↥(univ \ Λ : Set S) = subBd Λ := by
     rw [hbd, Subtype.image_preimage_coe]
@@ -486,11 +488,11 @@ theorem compl_open_isSurface [ConnectedSpace S] (hS : IsClosedSurface S)
     rw [← hsubBd_eq]
     ext z
     exact ⟨fun ⟨h1, _, h2⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨h1, mem_univ z, h2⟩⟩
-  have hφ_not_Λ : (φ 1).1 ∉ Λ := by
-    have hmem : (φ 1).1 ∈ closure Λ \ Λ := hsubBd_eq.symm ▸ (φ 1).2
+  have hφ_not_Λ : (φ 1).val ∉ Λ := by
+    have hmem : (φ 1).val ∈ closure Λ \ Λ := hsubBd_eq.symm ▸ (φ 1).property
     exact hmem.2
   have hconn : ConnectedSpace ↥(univ \ Λ : Set S) := by
-    refine connected_compl (isClosed_univ.sdiff hΛ_open) ⟨(φ 1).1, mem_univ _, hφ_not_Λ⟩
+    refine connected_compl (isClosed_univ.sdiff hΛ_open) ⟨(φ 1).val, mem_univ _, hφ_not_Λ⟩
       (𝓖 := {closure Λ}) (by simp) ?_ ?_ ?_ ?_ ?_
     · rintro G rfl
       exact isClosed_closure
@@ -499,7 +501,7 @@ theorem compl_open_isSurface [ConnectedSpace S] (hS : IsClosedSurface S)
       exact hOArc.isPreconnected
     · rintro G rfl
       rw [hmeet]
-      exact ⟨(φ 1).1, (φ 1).2⟩
+      exact ⟨(φ 1).val, (φ 1).property⟩
     · rintro G rfl G' rfl hne
       exact absurd rfl hne
     · rw [eq_univ_iff_forall]
@@ -548,16 +550,16 @@ theorem compl_two_open_isSurface [ConnectedSpace S] (hS : IsClosedSurface S)
     isClosed_univ.sdiff (hΛ₁_open.union hΛ₂_open)
   have hsurf : IsSurface ↥(univ \ (Λ₁ ∪ Λ₂) : Set S) := by
     refine ⟨isCompact_iff_compactSpace.mp hcl₁₂.isCompact, inferInstance, fun x => ?_⟩
-    by_cases hx₂ : x.1 ∈ closure Λ₂
-    · have hx₁ : x.1 ∈ (closure Λ₁)ᶜ :=
+    by_cases hx₂ : x.val ∈ closure Λ₂
+    · have hx₁ : x.val ∈ (closure Λ₁)ᶜ :=
         fun h1 => disjoint_left.mp hdisj_cl h1 hx₂
-      have hxB₂ : x.1 ∈ (univ \ Λ₂ : Set S) := ⟨mem_univ _, fun h => x.2.2 (Or.inr h)⟩
+      have hxB₂ : x.val ∈ (univ \ Λ₂ : Set S) := ⟨mem_univ _, fun h => x.property.2 (Or.inr h)⟩
       refine isManifoldPoint_of_open_nhd isClosed_closure.isOpen_compl ?_ hx₁ hxB₂ (hsurf₂.2.2 _)
       ext z
       exact ⟨fun ⟨⟨_, hz⟩, hzc⟩ => ⟨⟨mem_univ z, fun h => hz (Or.inr h)⟩, hzc⟩,
         fun ⟨⟨_, hz⟩, hzc⟩ => ⟨⟨mem_univ z, fun h => h.elim (fun h1 => hzc
           (subset_closure h1)) hz⟩, hzc⟩⟩
-    · have hxB₁ : x.1 ∈ (univ \ Λ₁ : Set S) := ⟨mem_univ _, fun h => x.2.2 (Or.inl h)⟩
+    · have hxB₁ : x.val ∈ (univ \ Λ₁ : Set S) := ⟨mem_univ _, fun h => x.property.2 (Or.inl h)⟩
       refine isManifoldPoint_of_open_nhd isClosed_closure.isOpen_compl ?_ hx₂ hxB₁ (hsurf₁.2.2 _)
       ext z
       exact ⟨fun ⟨⟨_, hz⟩, hzc⟩ => ⟨⟨mem_univ z, fun h => hz (Or.inl h)⟩, hzc⟩,
@@ -569,8 +571,8 @@ theorem compl_two_open_isSurface [ConnectedSpace S] (hS : IsClosedSurface S)
     have hcompl_eq : (univ \ (Λ₁ ∪ Λ₂) : Set S)ᶜ = Λ₁ ∪ Λ₂ := by
       rw [← compl_eq_univ_sdiff, compl_compl]
     rw [hx, hcompl_eq, closure_union, mem_preimage, mem_union, ← hsubBd₁_eq, ← hsubBd₂_eq]
-    exact ⟨fun h => h.imp (fun h1 => ⟨h1, fun h' => x.2.2 (Or.inl h')⟩)
-        (fun h2 => ⟨h2, fun h' => x.2.2 (Or.inr h')⟩),
+    exact ⟨fun h => h.imp (fun h1 => ⟨h1, fun h' => x.property.2 (Or.inl h')⟩)
+        (fun h2 => ⟨h2, fun h' => x.property.2 (Or.inr h')⟩),
       fun h => h.imp And.left And.left⟩
   obtain ⟨φ₁⟩ := id hOArc₁
   obtain ⟨φ₂⟩ := id hOArc₂
@@ -587,18 +589,18 @@ theorem compl_two_open_isSurface [ConnectedSpace S] (hS : IsClosedSurface S)
       fun ⟨h1, h2⟩ => ⟨h1, mem_univ z, fun h =>
         h.elim (fun h' => disjoint_left.mp hdisj_cl (subset_closure h') h1) h2⟩⟩
   have hconn : ConnectedSpace ↥(univ \ (Λ₁ ∪ Λ₂) : Set S) := by
-    have hmem₁ : (φ₁ 1).1 ∈ closure Λ₁ ∩ (univ \ (Λ₁ ∪ Λ₂)) := by
+    have hmem₁ : (φ₁ 1).val ∈ closure Λ₁ ∩ (univ \ (Λ₁ ∪ Λ₂)) := by
       rw [hmeet₁]
-      exact (φ₁ 1).2
+      exact (φ₁ 1).property
     refine connected_compl (isClosed_univ.sdiff (hΛ₁_open.union hΛ₂_open))
-      ⟨(φ₁ 1).1, hmem₁.2⟩ (𝓖 := {closure Λ₁, closure Λ₂}) (by simp) ?_ ?_ ?_ ?_ ?_
+      ⟨(φ₁ 1).val, hmem₁.2⟩ (𝓖 := {closure Λ₁, closure Λ₂}) (by simp) ?_ ?_ ?_ ?_ ?_
     · rintro G (rfl | rfl) <;> exact isClosed_closure
     · rintro G (rfl | rfl)
       · rw [hmeet₁]; exact hOArc₁.isPreconnected
       · rw [hmeet₂]; exact hOArc₂.isPreconnected
     · rintro G (rfl | rfl)
-      · rw [hmeet₁]; exact ⟨(φ₁ 1).1, (φ₁ 1).2⟩
-      · rw [hmeet₂]; exact ⟨(φ₂ 1).1, (φ₂ 1).2⟩
+      · rw [hmeet₁]; exact ⟨(φ₁ 1).val, (φ₁ 1).property⟩
+      · rw [hmeet₂]; exact ⟨(φ₂ 1).val, (φ₂ 1).property⟩
     · rintro G (rfl | rfl) G' (rfl | rfl) hne
       · exact absurd rfl hne
       · exact hdisj_cl
@@ -673,7 +675,7 @@ theorem disjoint_closure_of_no_common_region [T2Space S] [ConnectedSpace S]
   have hdisj_reg : Disjoint Λ₁ Λ₂ := by
     rw [disjoint_iff_inter_eq_empty]
     by_contra h
-    obtain ⟨w, hw₁, hw₂⟩ := nonempty_iff_ne_empty.mpr h
+    obtain ⟨w, hw₁, hw₂⟩ := ne_empty_iff_nonempty.mp h
     exact hne (GM11.region_eq_of_mem hΛ₁ hΛ₂ hw₁ hw₂)
   obtain ⟨v₁, hv₁V, hv₁_bd⟩ := hne_V₁
   have hdisj_cl₁_V₂ : Disjoint (closure Λ₁) (H.V ∩ subBd Λ₂) :=
@@ -732,32 +734,32 @@ theorem disjoint_closure_of_no_common_region [T2Space S] [ConnectedSpace S]
 
 /-- Map a cylinder point to the annulus with radius the square root of its first coordinate. -/
 noncomputable def cylToAnnulus (p : ClosedCylinder) : EuclideanPlane :=
-  Real.sqrt p.1.1 • complexPlane (p.1.2 : ℂ)
+  Real.sqrt p.val.1 • complexPlane (p.val.2 : ℂ)
 
 theorem continuous_cylToAnnulus : Continuous cylToAnnulus := by
   unfold cylToAnnulus
   fun_prop
 
 theorem norm_cylToAnnulus (p : ClosedCylinder) :
-    ‖cylToAnnulus p‖ = Real.sqrt p.1.1 := by
-  have hr : 0 ≤ Real.sqrt p.1.1 := Real.sqrt_nonneg _
+    ‖cylToAnnulus p‖ = Real.sqrt p.val.1 := by
+  have hr : 0 ≤ Real.sqrt p.val.1 := Real.sqrt_nonneg _
   simp [cylToAnnulus, norm_smul, abs_of_nonneg hr]
 
 theorem injective_cylToAnnulus : Function.Injective cylToAnnulus := by
   intro p q hpq
   have hnorm : ‖cylToAnnulus p‖ = ‖cylToAnnulus q‖ := congrArg norm hpq
   rw [norm_cylToAnnulus, norm_cylToAnnulus] at hnorm
-  have hp1 : 0 ≤ p.1.1 := by linarith [p.2.1.1]
-  have hq1 : 0 ≤ q.1.1 := by linarith [q.2.1.1]
-  have hr_eq : p.1.1 = q.1.1 := (Real.sqrt_inj hp1 hq1).mp hnorm
-  have hpos : Real.sqrt p.1.1 ≠ 0 := by
-    have : 0 < p.1.1 := by linarith [p.2.1.1]
+  have hp1 : 0 ≤ p.val.1 := by linarith [p.property.1.1]
+  have hq1 : 0 ≤ q.val.1 := by linarith [q.property.1.1]
+  have hr_eq : p.val.1 = q.val.1 := (Real.sqrt_inj hp1 hq1).mp hnorm
+  have hpos : Real.sqrt p.val.1 ≠ 0 := by
+    have : 0 < p.val.1 := by linarith [p.property.1.1]
     exact Real.sqrt_ne_zero'.mpr this
-  have hsmul : Real.sqrt p.1.1 • complexPlane (p.1.2 : ℂ) =
-      Real.sqrt p.1.1 • complexPlane (q.1.2 : ℂ) := by
+  have hsmul : Real.sqrt p.val.1 • complexPlane (p.val.2 : ℂ) =
+      Real.sqrt p.val.1 • complexPlane (q.val.2 : ℂ) := by
     simpa [cylToAnnulus, hr_eq] using hpq
   have hcp := smul_right_injective EuclideanPlane hpos hsmul
-  have hcircle : p.1.2 = q.1.2 := Subtype.ext (complexPlane.injective hcp)
+  have hcircle : p.val.2 = q.val.2 := Subtype.ext (complexPlane.injective hcp)
   exact Subtype.ext (Prod.ext hr_eq hcircle)
 
 theorem norm_sq_euclideanPlane (v : EuclideanPlane) :
@@ -771,8 +773,8 @@ theorem range_cylToAnnulus :
   simp only [mem_range, GM12.ClosedAnnulus, mem_ofPred_eq, ← norm_sq_euclideanPlane]
   constructor
   · rintro ⟨p, rfl⟩
-    rw [norm_cylToAnnulus, Real.sq_sqrt (by linarith [p.2.1.1])]
-    exact ⟨p.2.1.1, p.2.1.2⟩
+    rw [norm_cylToAnnulus, Real.sq_sqrt (by linarith [p.property.1.1])]
+    exact ⟨p.property.1.1, p.property.1.2⟩
   · rintro ⟨h1, h2⟩
     have hv_pos : 0 < ‖v‖ := by nlinarith [norm_nonneg v]
     have hv_ne : ‖v‖ ≠ 0 := ne_of_gt hv_pos
@@ -1158,7 +1160,7 @@ theorem exists_subline_of_closed_cover_Ordered [T2Space S]
     have ht_not_B₁ : t ∉ B₁ := fun h => not_le.mpr ht.2 (csInf_le hB₁_bdd h)
     have ht_Icc₀ : t ∈ Icc (t₀ : ℝ) (t₁ : ℝ) := ⟨hs₀_Icc.1.trans ht.1.le, ht.2.le.trans hs₁_Icc.2⟩
     have ht_Icc₁ : t ∈ Icc s₀ (t₁ : ℝ) := ⟨ht.1.le, ht.2.le.trans hs₁_Icc.2⟩
-    have ht_01 : t ∈ Icc (0 : ℝ) 1 := ⟨t₀.2.1.trans ht_Icc₀.1, ht_Icc₀.2.trans t₁.2.2⟩
+    have ht_01 : t ∈ Icc (0 : ℝ) 1 := ⟨t₀.property.1.trans ht_Icc₀.1, ht_Icc₀.2.trans t₁.property.2⟩
     have hat_not_K₀ : extI a t ∉ K₀ := fun h => ht_not_A₀ ⟨ht_Icc₀, h⟩
     have hat_not_K₁ : extI a t ∉ K₁ := fun h => ht_not_B₁ ⟨ht_Icc₁, h⟩
     rcases hsub (hmem_range t ht_01) with (h | h) | h
@@ -1171,16 +1173,17 @@ theorem exists_subline_of_closed_cover_Ordered [T2Space S]
       (hS₁.closure_subset_iff.mpr (image_subset_iff.mpr hIoo_S₁))
   let F_sub : Set S := range (pieceA a s₀ s₁)
   have hF_sub_eq : F_sub = extI a '' Icc s₀ s₁ :=
-    range_pieceA a (t₀.2.1.trans hs₀_Icc.1) hs₀_lt_s₁.le (hs₁_Icc.2.trans t₁.2.2)
+    range_pieceA a (t₀.property.1.trans hs₀_Icc.1) hs₀_lt_s₁.le (hs₁_Icc.2.trans t₁.property.2)
   have hF_sub_line : IsLine F_sub := by
     obtain ⟨f_sub, _, _⟩ :=
-      (isArcMap_pieceA ha (t₀.2.1.trans hs₀_Icc.1) hs₀_lt_s₁ (hs₁_Icc.2.trans
-        t₁.2.2)).isLineWithEnds
+      (isArcMap_pieceA ha (t₀.property.1.trans hs₀_Icc.1) hs₀_lt_s₁ (hs₁_Icc.2.trans
+        t₁.property.2)).isLineWithEnds
     exact ⟨f_sub⟩
   refine ⟨F_sub, ?_, hF_sub_line, hF_sub_eq ▸ hIcc_S₁, ?_, ?_⟩
   · rw [hF_sub_eq]
     rintro x ⟨r, hr, rfl⟩
-    exact hmem_range r ⟨(t₀.2.1.trans hs₀_Icc.1).trans hr.1, hr.2.trans (hs₁_Icc.2.trans t₁.2.2)⟩
+    exact hmem_range r ⟨(t₀.property.1.trans hs₀_Icc.1).trans hr.1,
+        hr.2.trans (hs₁_Icc.2.trans t₁.property.2)⟩
   · refine ⟨extI a s₀, ?_, has₀_K₀, hIcc_S₁ ⟨s₀, ⟨le_rfl, hs₀_lt_s₁.le⟩, rfl⟩⟩
     rw [hF_sub_eq]
     exact ⟨s₀, ⟨le_rfl, hs₀_lt_s₁.le⟩, rfl⟩
@@ -1199,7 +1202,7 @@ theorem exists_subline_of_closed_cover [T2Space S]
     ∃ F_sub ⊆ F, IsLine F_sub ∧ F_sub ⊆ S₁ ∧
       (F_sub ∩ (K₀ ∩ S₁)).Nonempty ∧ (F_sub ∩ (K₁ ∩ S₁)).Nonempty := by
   obtain ⟨f⟩ := hF
-  have hLuv : IsLineWithEnds F (f 0).1 (f 1).1 := ⟨f, rfl, rfl⟩
+  have hLuv : IsLineWithEnds F (f 0).val (f 1).val := ⟨f, rfl, rfl⟩
   obtain ⟨a, ha, rfl, -, -⟩ := hLuv.exists_arc
   obtain ⟨_, ⟨t₀, rfl⟩, ha₀⟩ := hF₀
   obtain ⟨_, ⟨t₁, rfl⟩, ha₁⟩ := hF₁
@@ -1222,18 +1225,18 @@ private theorem closed_disc_coordinates_map_interior
     (hsubBd_eq : closure Λ \ Λ = subBd Λ)
     (φ₀ : ↑ClosedUnitDisc ≃ₜ ↑(closure Λ))
     (f₀ : ↑ClosedUnitDisc → S)
-    (hf₀_def : f₀ = fun x => (φ₀ x).1)
+    (hf₀_def : f₀ = fun x => (φ₀ x).val)
     (hf₀_inj : Function.Injective f₀)
     (hf₀_range : range f₀ = closure Λ)
     (hf₀_bd : f₀ '' {x | ↑x ∈ UnitCircle} = subBd Λ)
     (hCD_split : ∀ (x : ↑ClosedUnitDisc), ↑x ∈ OpenUnitDisc ↔ ↑x ∉ UnitCircle) :
     f₀ '' {x | ↑x ∈ OpenUnitDisc} = Λ := by
   subst f₀
-  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).1
+  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).val
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    have hx_cl : f₀ x ∈ closure Λ := (φ₀ x).2
+    have hx_cl : f₀ x ∈ closure Λ := (φ₀ x).property
     have hx_not_bd : f₀ x ∉ subBd Λ := by
       rw [← hf₀_bd]
       rintro ⟨x', hx', h_eq⟩
@@ -1259,12 +1262,12 @@ private theorem boundary_coordinates_are_surjective
     (hf₀_bd : f₀ '' {x | ↑x ∈ UnitCircle} = subBd Λ)
     (α₀ : Circle → ↑ClosedUnitDisc)
     (α : Circle → EuclideanPlane)
-    (hα_def : α = fun z => (α₀ z).1)
+    (hα_def : α = fun z => (α₀ z).val)
     (hf₀_α₀ : ∀ (z : Circle), f₀ (α₀ z) = ↑(g z))
     (hα_unit : ∀ (z : Circle), α z ∈ UnitCircle) :
     range α = UnitCircle := by
   subst α
-  let α : Circle → EuclideanPlane := fun z => (α₀ z).1
+  let α : Circle → EuclideanPlane := fun z => (α₀ z).val
   refine subset_antisymm (range_subset_iff.mpr hα_unit) ?_
   intro u hu
   have hu_cl : u ∈ ClosedUnitDisc := Metric.sphere_subset_closedBall hu
@@ -1283,7 +1286,7 @@ private theorem pinched_disc_image_is_open
     (hΛ_open : IsOpen Λ)
     (φ₀ : ↑ClosedUnitDisc ≃ₜ ↑(closure Λ))
     (f₀ : ↑ClosedUnitDisc → S)
-    (hf₀_def : f₀ = fun x => (φ₀ x).1)
+    (hf₀_def : f₀ = fun x => (φ₀ x).val)
     (U_sub : Set ↑ClosedUnitDisc)
     (D : Set S)
     (hD_def : D = f₀ '' U_sub)
@@ -1291,7 +1294,7 @@ private theorem pinched_disc_image_is_open
     (hD_sub_Λ : D ⊆ Λ) :
     IsOpen D := by
   subst f₀ D
-  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).1
+  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).val
   let D : Set S := f₀ '' U_sub
   have hopen_cl : IsOpen (φ₀ '' U_sub) := φ₀.isOpenMap _ hU_sub_open
   obtain ⟨V, hV_open, hV_eq⟩ := isOpen_induced_iff.mp hopen_cl
@@ -1301,7 +1304,7 @@ private theorem pinched_disc_image_is_open
     · intro hy
       have hy_Λ : y ∈ Λ := hD_sub_Λ hy
       rcases hy with ⟨x, hx, rfl⟩
-      have hx_V : (φ₀ x).1 ∈ V := by
+      have hx_V : (φ₀ x).val ∈ V := by
         change φ₀ x ∈ Subtype.val ⁻¹' V
         rw [hV_eq]
         exact ⟨x, hx, rfl⟩
@@ -1333,14 +1336,14 @@ private theorem closure_of_pinched_open_unit_disc
   let K_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' (pinchHomeo S_pts '' ClosedUnitDisc)
   apply subset_antisymm
   · have hK_sub_cl : IsClosed K_sub :=
-      ((pinchHomeo S_pts).isClosedMap _ Metric.isClosed_closedBall).preimage continuous_subtype_val
+      ((pinchHomeo S_pts).isClosedMap _ Metric.isClosed_closedBall).preimage continuous_subtypeVal
     exact hK_sub_cl.closure_subset_iff.mpr fun x hx =>
       image_mono Metric.ball_subset_closedBall hx
   · intro x hx
     rw [mem_closure_iff]
     intro V hV hxV
     obtain ⟨V', hV'_open, rfl⟩ := isOpen_induced_iff.mp hV
-    have hx_clE : x.1 ∈ closure U_E := by
+    have hx_clE : x.val ∈ closure U_E := by
       rw [closure_image_openUnitDisc_pinchHomeo]
       exact hx
     obtain ⟨y, hyV', hyU⟩ := mem_closure_iff.mp hx_clE V' hV'_open hxV
@@ -1366,10 +1369,10 @@ private theorem pinched_closed_disc_image
   let K_E : Set EuclideanPlane := pinchHomeo S_pts '' ClosedUnitDisc
   let K_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' K_E
   let ψ_D : ClosedUnitDisc → S := fun x =>
-    f₀ ⟨pinchHomeo S_pts x.1, hK_E_sub_cl ⟨x.1, x.2, rfl⟩⟩
+    f₀ ⟨pinchHomeo S_pts x.val, hK_E_sub_cl ⟨x.val, x.property, rfl⟩⟩
   have hψ_cont : Continuous ψ_D :=
     hf₀_cont.comp (Continuous.subtype_mk ((pinchHomeo S_pts).continuous.comp
-      continuous_subtype_val) _)
+      continuous_subtypeVal) _)
   have hψ_inj : Function.Injective ψ_D := by
     intro x₁ x₂ h
     have h1 := Subtype.ext_iff.mp (hf₀_inj h)
@@ -1381,7 +1384,8 @@ private theorem pinched_closed_disc_image
     ext y
     constructor
     · rintro ⟨x, rfl⟩
-      exact ⟨⟨pinchHomeo S_pts x.1, hK_E_sub_cl ⟨x.1, x.2, rfl⟩⟩, ⟨x.1, x.2, rfl⟩, rfl⟩
+      exact ⟨⟨pinchHomeo S_pts x.val, hK_E_sub_cl ⟨x.val, x.property, rfl⟩⟩, ⟨x.val, x.property,
+          rfl⟩, rfl⟩
     · rintro ⟨z, ⟨x, hx, hzx⟩, rfl⟩
       refine ⟨⟨x, hx⟩, ?_⟩
       dsimp [ψ_D]
@@ -1450,7 +1454,7 @@ private theorem pinched_boundary_meets_original_at_marks
     (hf₀_bd : f₀ '' {x | ↑x ∈ UnitCircle} = subBd Λ)
     (α₀ : Circle → ↑ClosedUnitDisc)
     (α : Circle → EuclideanPlane)
-    (hα_def : α = fun z => (α₀ z).1)
+    (hα_def : α = fun z => (α₀ z).val)
     (hf₀_α₀ : ∀ (z : Circle), f₀ (α₀ z) = ↑(g z))
     (S_pts : Set EuclideanPlane)
     (hS_pts_def : S_pts = α '' W_pts)
@@ -1463,12 +1467,12 @@ private theorem pinched_boundary_meets_original_at_marks
     (hsubBd_D_f₀ : subBd D = f₀ '' C_sub) :
     subBd D ∩ subBd Λ = (fun z => ↑(g z)) '' W_pts := by
   subst α S_pts C_sub
-  let α : Circle → EuclideanPlane := fun z => (α₀ z).1
+  let α : Circle → EuclideanPlane := fun z => (α₀ z).val
   let S_pts : Set EuclideanPlane := α '' W_pts
   let C_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' (pinchHomeo S_pts '' UnitCircle)
-  have hinter_sub : C_sub ∩ {x : ClosedUnitDisc | x.1 ∈ UnitCircle} = α₀ '' W_pts := by
+  have hinter_sub : C_sub ∩ {x : ClosedUnitDisc | x.val ∈ UnitCircle} = α₀ '' W_pts := by
     ext x
-    change x.1 ∈ (pinchHomeo S_pts '' UnitCircle) ∩ UnitCircle ↔ x ∈ α₀ '' W_pts
+    change x.val ∈ (pinchHomeo S_pts '' UnitCircle) ∩ UnitCircle ↔ x ∈ α₀ '' W_pts
     rw [image_unitCircle_pinchHomeo_inter_unitCircle hS_cl hS_ne hS_sub]
     constructor
     · rintro ⟨z, hz, hzx⟩
@@ -1476,12 +1480,12 @@ private theorem pinched_boundary_meets_original_at_marks
     · rintro ⟨z, hz, rfl⟩
       exact ⟨z, hz, rfl⟩
   calc subBd D ∩ subBd Λ
-    _ = f₀ '' C_sub ∩ f₀ '' {x : ClosedUnitDisc | x.1 ∈ UnitCircle} := by
+    _ = f₀ '' C_sub ∩ f₀ '' {x : ClosedUnitDisc | x.val ∈ UnitCircle} := by
       rw [hsubBd_D_f₀, hf₀_bd]
-    _ = f₀ '' (C_sub ∩ {x : ClosedUnitDisc | x.1 ∈ UnitCircle}) :=
+    _ = f₀ '' (C_sub ∩ {x : ClosedUnitDisc | x.val ∈ UnitCircle}) :=
       (image_inter hf₀_inj).symm
     _ = (f₀ ∘ α₀) '' W_pts := by rw [hinter_sub, ← image_comp]
-    _ = (fun z => (g z).1) '' W_pts := image_congr fun z _ => hf₀_α₀ z
+    _ = (fun z => (g z).val) '' W_pts := image_congr fun z _ => hf₀_α₀ z
 
 private theorem pinched_boundary_off_marks_in_outer_closure
     {S : Type w}
@@ -1494,7 +1498,7 @@ private theorem pinched_boundary_off_marks_in_outer_closure
     (hf₀_inj : Function.Injective f₀)
     (hf₀_int : f₀ '' {x | ↑x ∈ OpenUnitDisc} = Λ)
     (α₀ : Circle → ↑ClosedUnitDisc)
-    (α : Circle → EuclideanPlane) (hα_def : α = fun z => (α₀ z).1)
+    (α : Circle → EuclideanPlane) (hα_def : α = fun z => (α₀ z).val)
     (hf₀_α₀ : ∀ (z : Circle), f₀ (α₀ z) = ↑(g z))
     (S_pts : Set EuclideanPlane)
     (hS_pts_def : S_pts = α '' W_pts)
@@ -1512,24 +1516,24 @@ private theorem pinched_boundary_off_marks_in_outer_closure
     (hsubBd_D_f₀ : subBd D = f₀ '' C_sub) :
     subBd D \ (fun z => ↑(g z)) '' W_pts ⊆ closure (Λ \ closure D) := by
   subst α S_pts K_E K_sub C_sub
-  let α : Circle → EuclideanPlane := fun z => (α₀ z).1
+  let α : Circle → EuclideanPlane := fun z => (α₀ z).val
   let S_pts : Set EuclideanPlane := α '' W_pts
   let K_E : Set EuclideanPlane := pinchHomeo S_pts '' ClosedUnitDisc
   let K_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' K_E
   let C_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' (pinchHomeo S_pts '' UnitCircle)
   intro y hy
   rcases (hsubBd_D_f₀ ▸ hy.1) with ⟨x, hxC, rfl⟩
-  have hx_not_S : x.1 ∉ S_pts := by
+  have hx_not_S : x.val ∉ S_pts := by
     rintro ⟨z, hz, hzx⟩
     apply hy.2
     refine ⟨z, hz, ?_⟩
     dsimp only
     rw [← hf₀_α₀]
     congr 1
-    exact Subtype.ext (show (α₀ z).1 = x.1 from hzx)
-  have hx_clE : x.1 ∈ closure (OpenUnitDisc \ K_E) :=
+    exact Subtype.ext (show (α₀ z).val = x.val from hzx)
+  have hx_clE : x.val ∈ closure (OpenUnitDisc \ K_E) :=
     mem_closure_openUnitDisc_sdiff_pinchHomeo hS_cl hS_ne hS_sub ⟨hxC, hx_not_S⟩
-  let W_sub : Set ClosedUnitDisc := {w : ClosedUnitDisc | w.1 ∈ OpenUnitDisc \ K_E}
+  let W_sub : Set ClosedUnitDisc := {w : ClosedUnitDisc | w.val ∈ OpenUnitDisc \ K_E}
   have hx_clW : x ∈ closure W_sub := by
     rw [mem_closure_iff]
     intro V hV hxV
@@ -1586,7 +1590,7 @@ private theorem radial_collar_covers_disc_complement
     {Λ : Set S}
     (φ₀ : ↑ClosedUnitDisc ≃ₜ ↑(closure Λ))
     (f₀ : ↑ClosedUnitDisc → S)
-    (hf₀_def : f₀ = fun x => (φ₀ x).1)
+    (hf₀_def : f₀ = fun x => (φ₀ x).val)
     (hf₀_inj : Function.Injective f₀)
     (hf₀_range : range f₀ = closure Λ)
     (α : Circle → EuclideanPlane)
@@ -1610,7 +1614,7 @@ private theorem radial_collar_covers_disc_complement
     (hcMap_clamp : ∀ (p : ℝ × Circle), 0 ≤ p.1 → p.1 ≤ δ p.2 → max 0 (min 1 (1 - p.1)) = 1 - p.1) :
     cMap '' {p | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} = closure Λ \ D := by
   subst f₀ δ U_E U_sub D cMap
-  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).1
+  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).val
   let δ : Circle → ℝ := fun z => 1 - pinchScale S_pts (α z)
   let U_E : Set EuclideanPlane := pinchHomeo S_pts '' OpenUnitDisc
   let U_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' U_E
@@ -1620,32 +1624,32 @@ private theorem radial_collar_covers_disc_complement
   constructor
   · rintro ⟨p, ⟨hp0, hpδ⟩, rfl⟩
     let x : ClosedUnitDisc := ⟨max 0 (min 1 (1 - p.1)) • α p.2, hcMap_mem p⟩
-    have hx_eq : x.1 = (1 - p.1) • α p.2 := by
+    have hx_eq : x.val = (1 - p.1) • α p.2 := by
       dsimp [x]
       rw [hcMap_clamp p hp0 hpδ]
     have hr_pos : 0 < 1 - p.1 := by linarith [(hδ_bounds p.2).2, hpδ]
-    have hx_norm : ‖x.1‖ = 1 - p.1 := by
+    have hx_norm : ‖x.val‖ = 1 - p.1 := by
       rw [hx_eq, norm_smul, Real.norm_of_nonneg hr_pos.le, hα_norm p.2, mul_one]
-    have hx_dir : unitDir x.1 = α p.2 := by
+    have hx_dir : unitDir x.val = α p.2 := by
       rw [hx_eq, unitDir_smul hr_pos, unitDir_of_mem_unitCircle (hα_unit p.2)]
-    refine ⟨(φ₀ x).2, ?_⟩
+    refine ⟨(φ₀ x).property, ?_⟩
     rintro ⟨x', hx', h_eq⟩
     have hxx' : x = x' := hf₀_inj h_eq.symm
-    have hx_in_UE : x.1 ∈ U_E := hxx' ▸ hx'
-    have hlt : ‖x.1‖ < pinchScale S_pts (unitDir x.1) :=
-      (mem_image_openUnitDisc_pinchHomeo S_pts x.1).mp hx_in_UE
+    have hx_in_UE : x.val ∈ U_E := hxx' ▸ hx'
+    have hlt : ‖x.val‖ < pinchScale S_pts (unitDir x.val) :=
+      (mem_image_openUnitDisc_pinchHomeo S_pts x.val).mp hx_in_UE
     rw [hx_norm, hx_dir] at hlt
     dsimp only at hpδ
     linarith
   · rintro ⟨hy_cl, hy_not_D⟩
     obtain ⟨x, rfl⟩ : y ∈ range f₀ := hf₀_range ▸ hy_cl
-    have hx_not_UE : x.1 ∉ U_E := fun hx => hy_not_D ⟨x, hx, rfl⟩
-    have hge : pinchScale S_pts (unitDir x.1) ≤ ‖x.1‖ :=
-      not_lt.mp (mt (mem_image_openUnitDisc_pinchHomeo S_pts x.1).mpr hx_not_UE)
-    have hx_pos : 0 < ‖x.1‖ := (pinchScale_pos S_pts (unitDir x.1)).trans_le hge
-    have hx_le_one : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
-    obtain ⟨z, hz⟩ : unitDir x.1 ∈ range α := hα_range ▸ unitDir_mem_unitCircle hx_pos.ne'
-    let t : ℝ := 1 - ‖x.1‖
+    have hx_not_UE : x.val ∉ U_E := fun hx => hy_not_D ⟨x, hx, rfl⟩
+    have hge : pinchScale S_pts (unitDir x.val) ≤ ‖x.val‖ :=
+      not_lt.mp (mt (mem_image_openUnitDisc_pinchHomeo S_pts x.val).mpr hx_not_UE)
+    have hx_pos : 0 < ‖x.val‖ := (pinchScale_pos S_pts (unitDir x.val)).trans_le hge
+    have hx_le_one : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
+    obtain ⟨z, hz⟩ : unitDir x.val ∈ range α := hα_range ▸ unitDir_mem_unitCircle hx_pos.ne'
+    let t : ℝ := 1 - ‖x.val‖
     have ht0 : 0 ≤ t := by dsimp [t]; linarith
     have htδ : t ≤ δ z := by
       dsimp [t, δ]
@@ -1654,9 +1658,9 @@ private theorem radial_collar_covers_disc_complement
     refine ⟨(t, z), ⟨ht0, htδ⟩, ?_⟩
     apply congrArg f₀
     apply Subtype.ext
-    change max (0 : ℝ) (min 1 (1 - t)) • α z = x.1
+    change max (0 : ℝ) (min 1 (1 - t)) • α z = x.val
     rw [hcMap_clamp (t, z) ht0 htδ]
-    have h1 : 1 - t = ‖x.1‖ := by dsimp [t]; ring
+    have h1 : 1 - t = ‖x.val‖ := by dsimp [t]; ring
     rw [h1, hz, norm_smul_unitDir]
 
 private theorem radial_collar_inner_edge_is_disc_boundary
@@ -1693,9 +1697,9 @@ private theorem radial_collar_inner_edge_is_disc_boundary
     have hpδ : p.1 ≤ δ p.2 := hp_eq.le
     let x : ClosedUnitDisc := ⟨max 0 (min 1 (1 - p.1)) • α p.2, hcMap_mem p⟩
     refine ⟨x, ?_, rfl⟩
-    change x.1 ∈ pinchHomeo S_pts '' UnitCircle
+    change x.val ∈ pinchHomeo S_pts '' UnitCircle
     rw [mem_image_unitCircle_pinchHomeo]
-    have hx_eq : x.1 = (1 - δ p.2) • α p.2 := by
+    have hx_eq : x.val = (1 - δ p.2) • α p.2 := by
       dsimp [x]
       rw [hcMap_clamp p hp0 hpδ, hp_eq]
     have hr_pos : 0 < 1 - δ p.2 := by linarith [(hδ_bounds p.2).2]
@@ -1704,16 +1708,16 @@ private theorem radial_collar_inner_edge_is_disc_boundary
     dsimp [δ]
     ring
   · rintro ⟨x, hxC, rfl⟩
-    have hnorm_eq : ‖x.1‖ = pinchScale S_pts (unitDir x.1) :=
-      (mem_image_unitCircle_pinchHomeo S_pts x.1).mp hxC
-    have hx_pos : 0 < ‖x.1‖ := hnorm_eq.symm ▸ pinchScale_pos S_pts (unitDir x.1)
-    obtain ⟨z, hz⟩ : unitDir x.1 ∈ range α := hα_range ▸ unitDir_mem_unitCircle hx_pos.ne'
+    have hnorm_eq : ‖x.val‖ = pinchScale S_pts (unitDir x.val) :=
+      (mem_image_unitCircle_pinchHomeo S_pts x.val).mp hxC
+    have hx_pos : 0 < ‖x.val‖ := hnorm_eq.symm ▸ pinchScale_pos S_pts (unitDir x.val)
+    obtain ⟨z, hz⟩ : unitDir x.val ∈ range α := hα_range ▸ unitDir_mem_unitCircle hx_pos.ne'
     refine ⟨(δ z, z), rfl, ?_⟩
     apply congrArg f₀
     apply Subtype.ext
-    change max (0 : ℝ) (min 1 (1 - δ z)) • α z = x.1
+    change max (0 : ℝ) (min 1 (1 - δ z)) • α z = x.val
     rw [hcMap_clamp (δ z, z) (hδ_bounds z).1 le_rfl]
-    have h1 : 1 - δ z = ‖x.1‖ := by
+    have h1 : 1 - δ z = ‖x.val‖ := by
       dsimp [δ]
       rw [hz, hnorm_eq]
       ring
@@ -1725,7 +1729,7 @@ private theorem open_radial_collar_covers_closed_disc_complement
     {Λ : Set S}
     (φ₀ : ↑ClosedUnitDisc ≃ₜ ↑(closure Λ))
     (f₀ : ↑ClosedUnitDisc → S)
-    (hf₀_def : f₀ = fun x => (φ₀ x).1)
+    (hf₀_def : f₀ = fun x => (φ₀ x).val)
     (hf₀_inj : Function.Injective f₀)
     (hf₀_range : range f₀ = closure Λ)
     (α : Circle → EuclideanPlane)
@@ -1749,7 +1753,7 @@ private theorem open_radial_collar_covers_closed_disc_complement
     (hcMap_clamp : ∀ (p : ℝ × Circle), 0 ≤ p.1 → p.1 ≤ δ p.2 → max 0 (min 1 (1 - p.1)) = 1 - p.1) :
     cMap '' {p | 0 ≤ p.1 ∧ p.1 < δ p.2} = closure Λ \ closure D := by
   subst f₀ δ K_E K_sub cMap
-  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).1
+  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).val
   let δ : Circle → ℝ := fun z => 1 - pinchScale S_pts (α z)
   let K_E : Set EuclideanPlane := pinchHomeo S_pts '' ClosedUnitDisc
   let K_sub : Set ClosedUnitDisc := Subtype.val ⁻¹' K_E
@@ -1758,33 +1762,33 @@ private theorem open_radial_collar_covers_closed_disc_complement
   constructor
   · rintro ⟨p, ⟨hp0, hpδ⟩, rfl⟩
     let x : ClosedUnitDisc := ⟨max 0 (min 1 (1 - p.1)) • α p.2, hcMap_mem p⟩
-    have hx_eq : x.1 = (1 - p.1) • α p.2 := by
+    have hx_eq : x.val = (1 - p.1) • α p.2 := by
       dsimp [x]
       rw [hcMap_clamp p hp0 hpδ.le]
     have hr_pos : 0 < 1 - p.1 := by linarith [(hδ_bounds p.2).2, hpδ]
-    have hx_norm : ‖x.1‖ = 1 - p.1 := by
+    have hx_norm : ‖x.val‖ = 1 - p.1 := by
       rw [hx_eq, norm_smul, Real.norm_of_nonneg hr_pos.le, hα_norm p.2, mul_one]
-    have hx_dir : unitDir x.1 = α p.2 := by
+    have hx_dir : unitDir x.val = α p.2 := by
       rw [hx_eq, unitDir_smul hr_pos, unitDir_of_mem_unitCircle (hα_unit p.2)]
-    refine ⟨(φ₀ x).2, ?_⟩
+    refine ⟨(φ₀ x).property, ?_⟩
     rw [hcl_D]
     rintro ⟨x', hx', h_eq⟩
     have hxx' : x = x' := hf₀_inj h_eq.symm
-    have hx_in_KE : x.1 ∈ K_E := hxx' ▸ hx'
-    have hle : ‖x.1‖ ≤ pinchScale S_pts (unitDir x.1) :=
-      (mem_image_closedUnitDisc_pinchHomeo S_pts x.1).mp hx_in_KE
+    have hx_in_KE : x.val ∈ K_E := hxx' ▸ hx'
+    have hle : ‖x.val‖ ≤ pinchScale S_pts (unitDir x.val) :=
+      (mem_image_closedUnitDisc_pinchHomeo S_pts x.val).mp hx_in_KE
     rw [hx_norm, hx_dir] at hle
     dsimp only at hpδ
     linarith
   · rintro ⟨hy_cl, hy_not_clD⟩
     obtain ⟨x, rfl⟩ : y ∈ range f₀ := hf₀_range ▸ hy_cl
-    have hx_not_KE : x.1 ∉ K_E := fun hx => hy_not_clD (hcl_D ▸ ⟨x, hx, rfl⟩)
-    have hgt : pinchScale S_pts (unitDir x.1) < ‖x.1‖ :=
-      not_le.mp (mt (mem_image_closedUnitDisc_pinchHomeo S_pts x.1).mpr hx_not_KE)
-    have hx_pos : 0 < ‖x.1‖ := (pinchScale_pos S_pts (unitDir x.1)).trans hgt
-    have hx_le_one : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
-    obtain ⟨z, hz⟩ : unitDir x.1 ∈ range α := hα_range ▸ unitDir_mem_unitCircle hx_pos.ne'
-    let t : ℝ := 1 - ‖x.1‖
+    have hx_not_KE : x.val ∉ K_E := fun hx => hy_not_clD (hcl_D ▸ ⟨x, hx, rfl⟩)
+    have hgt : pinchScale S_pts (unitDir x.val) < ‖x.val‖ :=
+      not_le.mp (mt (mem_image_closedUnitDisc_pinchHomeo S_pts x.val).mpr hx_not_KE)
+    have hx_pos : 0 < ‖x.val‖ := (pinchScale_pos S_pts (unitDir x.val)).trans hgt
+    have hx_le_one : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
+    obtain ⟨z, hz⟩ : unitDir x.val ∈ range α := hα_range ▸ unitDir_mem_unitCircle hx_pos.ne'
+    let t : ℝ := 1 - ‖x.val‖
     have ht0 : 0 ≤ t := by dsimp [t]; linarith
     have htδ : t < δ z := by
       dsimp [t, δ]
@@ -1793,89 +1797,73 @@ private theorem open_radial_collar_covers_closed_disc_complement
     refine ⟨(t, z), ⟨ht0, htδ⟩, ?_⟩
     apply congrArg f₀
     apply Subtype.ext
-    change max (0 : ℝ) (min 1 (1 - t)) • α z = x.1
+    change max (0 : ℝ) (min 1 (1 - t)) • α z = x.val
     rw [hcMap_clamp (t, z) ht0 htδ.le]
-    have h1 : 1 - t = ‖x.1‖ := by dsimp [t]; ring
+    have h1 : 1 - t = ‖x.val‖ := by dsimp [t]; ring
     rw [h1, hz, norm_smul_unitDir]
 
 /-- Given a region `Λ` of `S` whose closure is a closed disc with boundary `subBd Λ`, a boundary
 parametrization `g : Circle ≃ₜ subBd Λ`, and a nonempty closed subset `W_pts ⊆ Circle`, there exist
 a continuous radial collar depth `δ : Circle → ℝ`, an open subdisc `D ⊆ Λ`, and a continuous map
 `cMap : ℝ × Circle → S` parametrizing the pinched collar `closure Λ \ D`. -/
-theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
-    {Λ : Set S} (hΛ_open : IsOpen Λ) (hCD : IsClosedDisc (closure Λ))
-    (hdiscBd : discBd (closure Λ) = subBd Λ)
-    (hout : ∀ x ∈ closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ)
-    (g : Circle ≃ₜ subBd Λ)
-    {W_pts : Set Circle} (hW_cl : IsClosed W_pts) (hW_ne : W_pts.Nonempty) :
-    ∃ (δ : Circle → ℝ) (D : Set S) (cMap : ℝ × Circle → S),
-      Continuous δ ∧
-      (∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) ∧
-      (∀ z, δ z = 0 ↔ z ∈ W_pts) ∧
-      IsOpen D ∧ D ⊆ Λ ∧
-      IsClosedDisc (closure D) ∧
-      subBd D = closure D \ D ∧
-      IsOArc (subBd D) ∧
-      (∀ x ∈ closure D \ D, x ∈ closure (closure D)ᶜ) ∧
-      subBd D ∩ subBd Λ = (fun z => (g z).1) '' W_pts ∧
-      subBd D \ ((fun z => (g z).1) '' W_pts) ⊆ Λ ∧
-      subBd D \ ((fun z => (g z).1) '' W_pts) ⊆ closure (Λ \ closure D) ∧
-      Continuous cMap ∧
-      Set.InjOn cMap {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} ∧
-      (∀ z : Circle, cMap (0, z) = (g z).1) ∧
-      cMap '' {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} = closure Λ \ D ∧
-      cMap '' {p : ℝ × Circle | p.1 = δ p.2} = subBd D ∧
-      cMap '' {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 < δ p.2} = closure Λ \ closure D := by
+theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S) {Λ : Set S} (hΛ_open : IsOpen Λ)
+    (hCD : IsClosedDisc (closure Λ)) (hdiscBd : discBd (closure Λ) = subBd Λ) (hout : ∀ x ∈
+    closure Λ \ Λ, x ∈ closure (closure Λ)ᶜ) (g : Circle ≃ₜ subBd Λ) {W_pts : Set Circle} (hW_cl :
+    IsClosed W_pts) (hW_ne : W_pts.Nonempty) : ∃ (δ : Circle → ℝ) (D : Set S) (cMap : ℝ × Circle →
+    S), Continuous δ ∧ (∀ z, 0 ≤ δ z ∧ δ z ≤ 1 / 4) ∧ (∀ z, δ z = 0 ↔ z ∈ W_pts) ∧ IsOpen D ∧ D ⊆
+    Λ ∧ IsClosedDisc (closure D) ∧ subBd D = closure D \ D ∧ IsOArc (subBd D) ∧ (∀ x ∈ closure D \
+    D, x ∈ closure (closure D)ᶜ) ∧ subBd D ∩ subBd Λ = (fun z => (g z).val) '' W_pts ∧ subBd D \
+    ((fun z => (g z).val) '' W_pts) ⊆ Λ ∧ subBd D \ ((fun z => (g z).val) '' W_pts) ⊆ closure (Λ \
+    closure D) ∧ Continuous cMap ∧ Set.InjOn cMap {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} ∧ (∀ z
+    : Circle, cMap (0, z) = (g z).val) ∧ cMap '' {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} =
+    closure Λ \ D ∧ cMap '' {p : ℝ × Circle | p.1 = δ p.2} = subBd D ∧ cMap '' {p : ℝ × Circle | 0
+    ≤ p.1 ∧ p.1 < δ p.2} = closure Λ \ closure D := by
   have : T2Space S := hS.2.1
   have : CompactSpace S := hS.1
-  have hsubBd_eq : closure Λ \ Λ = subBd Λ := by
-    rw [subBd_eq_frontier, hΛ_open.frontier_eq]
+  have hsubBd_eq : closure Λ \ Λ = subBd Λ := by rw [subBd_eq_frontier, hΛ_open.frontier_eq]
   obtain ⟨φ₀⟩ := hCD
-  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).1
-  have hf₀_cont : Continuous f₀ := continuous_subtype_val.comp φ₀.continuous
+  let f₀ : ClosedUnitDisc → S := fun x => (φ₀ x).val
+  have hf₀_cont : Continuous f₀ := continuous_subtypeVal.comp φ₀.continuous
   have hf₀_inj : Function.Injective f₀ := Subtype.val_injective.comp φ₀.injective
   have hf₀_emb : IsClosedEmbedding f₀ := hf₀_cont.isClosedEmbedding hf₀_inj
   have hf₀_range : range f₀ = closure Λ := by
     ext y
-    exact ⟨by rintro ⟨x, rfl⟩; exact (φ₀ x).2, fun hy => ⟨φ₀.symm ⟨y, hy⟩, by simp [f₀]⟩⟩
-  have hf₀_bd : f₀ '' {x : ClosedUnitDisc | x.1 ∈ UnitCircle} = subBd Λ := by
+    exact ⟨by rintro ⟨x, rfl⟩; exact (φ₀ x).property, fun hy => ⟨φ₀.symm ⟨y, hy⟩, by simp [f₀]⟩⟩
+  have hf₀_bd : f₀ '' {x : ClosedUnitDisc | x.val ∈ UnitCircle} = subBd Λ := by
     rw [← hdiscBd, disc_boundary (closure Λ) φ₀]
-  have hCD_split : ∀ x : ClosedUnitDisc, x.1 ∈ OpenUnitDisc ↔ x.1 ∉ UnitCircle := by
+  have hCD_split : ∀ x : ClosedUnitDisc, x.val ∈ OpenUnitDisc ↔ x.val ∉ UnitCircle := by
     intro x
-    have hx_le : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
+    have hx_le : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
     simp only [OpenUnitDisc, UnitCircle, Metric.mem_ball, Metric.mem_sphere, dist_zero_right]
     exact ⟨fun h => ne_of_lt h, fun h => lt_of_le_of_ne hx_le h⟩
-  have hf₀_int : f₀ '' {x : ClosedUnitDisc | x.1 ∈ OpenUnitDisc} = Λ := by
+  have hf₀_int : f₀ '' {x : ClosedUnitDisc | x.val ∈ OpenUnitDisc} = Λ := by
     exact closed_disc_coordinates_map_interior (S := S) (Λ := Λ) hsubBd_eq φ₀ f₀ rfl hf₀_inj
       hf₀_range hf₀_bd hCD_split
-  have hgz_cl : ∀ z : Circle, (g z).1 ∈ closure Λ := fun z => by
-    have hmem : (g z).1 ∈ closure Λ \ Λ := by
+  have hgz_cl : ∀ z : Circle, (g z).val ∈ closure Λ := fun z => by
+    have hmem : (g z).val ∈ closure Λ \ Λ := by
       rw [hsubBd_eq]
-      exact (g z).2
+      exact (g z).property
     exact hmem.1
   let α₀ : Circle → ClosedUnitDisc := fun z =>
-    φ₀.symm ⟨(g z).1, hgz_cl z⟩
-  let α : Circle → EuclideanPlane := fun z => (α₀ z).1
-  have hf₀_α₀ : ∀ z : Circle, f₀ (α₀ z) = (g z).1 := fun z => by
-    simp [f₀, α₀]
-  have hα_cont : Continuous α :=
-    continuous_subtype_val.comp (φ₀.symm.continuous.comp
-      (Continuous.subtype_mk (continuous_subtype_val.comp g.continuous) _))
+    φ₀.symm ⟨(g z).val, hgz_cl z⟩
+  let α : Circle → EuclideanPlane := fun z => (α₀ z).val
+  have hf₀_α₀ : ∀ z : Circle, f₀ (α₀ z) = (g z).val := fun z => by simp [f₀, α₀]
+  have hα_cont : Continuous α := continuous_subtypeVal.comp (φ₀.symm.continuous.comp
+      (Continuous.subtype_mk (continuous_subtypeVal.comp g.continuous) _))
   have hα_inj : Function.Injective α := by
     intro z₁ z₂ h
     have h₀ : α₀ z₁ = α₀ z₂ := Subtype.ext h
-    have hg : (g z₁).1 = (g z₂).1 := by rw [← hf₀_α₀, h₀, hf₀_α₀]
+    have hg : (g z₁).val = (g z₂).val := by rw [← hf₀_α₀, h₀, hf₀_α₀]
     exact g.injective (Subtype.ext hg)
   have hα_unit : ∀ z : Circle, α z ∈ UnitCircle := by
     intro z
-    have hmem : f₀ (α₀ z) ∈ f₀ '' {x : ClosedUnitDisc | x.1 ∈ UnitCircle} := by
+    have hmem : f₀ (α₀ z) ∈ f₀ '' {x : ClosedUnitDisc | x.val ∈ UnitCircle} := by
       rw [hf₀_bd, hf₀_α₀]
-      exact (g z).2
+      exact (g z).property
     rcases hmem with ⟨x, hx, h_eq⟩
-    have hxx : α z = x.1 := congrArg Subtype.val (hf₀_inj h_eq.symm)
+    have hxx : α z = x.val := congrArg Subtype.val (hf₀_inj h_eq.symm)
     exact hxx.symm ▸ hx
-  have hα_norm : ∀ z : Circle, ‖α z‖ = 1 := fun z => by
-    simpa [UnitCircle] using hα_unit z
+  have hα_norm : ∀ z : Circle, ‖α z‖ = 1 := fun z => by simpa [UnitCircle] using hα_unit z
   have hα_range : range α = UnitCircle := by
     exact boundary_coordinates_are_surjective (S := S) (Λ := Λ) g f₀ hf₀_inj hf₀_bd α₀ α rfl hf₀_α₀
       hα_unit
@@ -1885,8 +1873,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   have hS_sub : S_pts ⊆ UnitCircle := image_subset_iff.mpr fun z _ => hα_unit z
   have hS_mem : ∀ z : Circle, α z ∈ S_pts ↔ z ∈ W_pts := fun z => hα_inj.mem_set_image
   let δ : Circle → ℝ := fun z => 1 - pinchScale S_pts (α z)
-  have hδ_cont : Continuous δ :=
-    continuous_const.sub ((continuous_pinchScale S_pts).comp hα_cont)
+  have hδ_cont : Continuous δ := continuous_const.sub ((continuous_pinchScale S_pts).comp hα_cont)
   have hδ_bounds : ∀ z : Circle, 0 ≤ δ z ∧ δ z ≤ 1 / 4 := by
     intro z
     have hb := pinchScale_bounds S_pts (α z)
@@ -1908,10 +1895,10 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   have hC_E_eq : K_E \ U_E = C_E := image_closedUnitDisc_sdiff_openUnitDisc_pinchHomeo S_pts
   have hC_sub_eq : K_sub \ U_sub = C_sub := by
     ext x
-    change x.1 ∈ K_E \ U_E ↔ x.1 ∈ C_E
+    change x.val ∈ K_E \ U_E ↔ x.val ∈ C_E
     rw [hC_E_eq]
   have hU_sub_open : IsOpen U_sub :=
-    ((pinchHomeo S_pts).isOpenMap _ Metric.isOpen_ball).preimage continuous_subtype_val
+    ((pinchHomeo S_pts).isOpenMap _ Metric.isOpen_ball).preimage continuous_subtypeVal
   have hD_sub_Λ : D ⊆ Λ := by
     rw [← hf₀_int]
     refine image_mono ?_
@@ -1928,8 +1915,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
     · exact (hf₀_emb.isClosedMap _ isClosed_closure).closure_subset_iff.mpr
         (image_mono subset_closure)
     · exact image_closure_subset_closure_image hf₀_cont
-  have hsubBd_D_eq : subBd D = closure D \ D := by
-    rw [subBd_eq_frontier, hD_open.frontier_eq]
+  have hsubBd_D_eq : subBd D = closure D \ D := by rw [subBd_eq_frontier, hD_open.frontier_eq]
   have hsubBd_D_f₀ : subBd D = f₀ '' C_sub := by
     rw [hsubBd_D_eq, hcl_D, ← image_sdiff hf₀_inj, hC_sub_eq]
   have hCD_D : IsClosedDisc (closure D) := by
@@ -1938,20 +1924,20 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   have hOArc_D : IsOArc (subBd D) := by
     exact pinched_disc_boundary_is_closed_curve (S := S) f₀ hf₀_cont hf₀_inj α hα_cont hα_inj
       hα_unit hα_range S_pts K_E rfl C_sub rfl D hK_E_sub_cl hsubBd_D_f₀
-  have hsubBd_inter : subBd D ∩ subBd Λ = (fun z => (g z).1) '' W_pts := by
+  have hsubBd_inter : subBd D ∩ subBd Λ = (fun z => (g z).val) '' W_pts := by
     exact pinched_boundary_meets_original_at_marks (S := S) (Λ := Λ) g (W_pts := W_pts) f₀ hf₀_inj
       hf₀_bd α₀ α rfl hf₀_α₀ S_pts rfl hS_cl hS_ne hS_sub C_sub rfl D hsubBd_D_f₀
-  have hsubBd_sdiff_Λ : subBd D \ ((fun z => (g z).1) '' W_pts) ⊆ Λ := by
+  have hsubBd_sdiff_Λ : subBd D \ ((fun z => (g z).val) '' W_pts) ⊆ Λ := by
     intro y hy
     have hy_cl : y ∈ closure Λ := by
       have hy_clD : y ∈ closure D := (hsubBd_D_eq ▸ hy.1).1
       rw [hcl_D] at hy_clD
       rcases hy_clD with ⟨x, _, rfl⟩
-      exact (φ₀ x).2
+      exact (φ₀ x).property
     have hy_not_bd : y ∉ subBd Λ := fun hy_bd => hy.2 (hsubBd_inter ▸ ⟨hy.1, hy_bd⟩)
     by_contra hy_not_Λ
     exact hy_not_bd (hsubBd_eq ▸ ⟨hy_cl, hy_not_Λ⟩)
-  have hsubBd_sdiff_cl : subBd D \ ((fun z => (g z).1) '' W_pts) ⊆ closure (Λ \ closure D) := by
+  have hsubBd_sdiff_cl : subBd D \ ((fun z => (g z).val) '' W_pts) ⊆ closure (Λ \ closure D) := by
     exact pinched_boundary_off_marks_in_outer_closure (S := S) (Λ := Λ) g (W_pts := W_pts) f₀
       hf₀_cont hf₀_inj hf₀_int α₀ α rfl hf₀_α₀ S_pts rfl hS_cl hS_ne hS_sub K_E rfl K_sub rfl C_sub
         rfl
@@ -1959,7 +1945,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   have hout_D : ∀ x ∈ closure D \ D, x ∈ closure (closure D)ᶜ := by
     intro x hx
     rw [← hsubBd_D_eq] at hx
-    by_cases hxW : x ∈ (fun z => (g z).1) '' W_pts
+    by_cases hxW : x ∈ (fun z => (g z).val) '' W_pts
     · have hx_bdΛ : x ∈ closure Λ \ Λ := by
         rw [hsubBd_eq]
         exact (hsubBd_inter ▸ hxW).2
@@ -1992,7 +1978,7 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
   have hcMap_inj : Set.InjOn cMap {p : ℝ × Circle | 0 ≤ p.1 ∧ p.1 ≤ δ p.2} := by
     exact radial_collar_map_injective (S := S) f₀ hf₀_inj α hα_inj hα_norm δ hδ_bounds
       hcMap_mem cMap rfl hcMap_clamp
-  have hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).1 := by
+  have hcMap_zero : ∀ z : Circle, cMap (0, z) = (g z).val := by
     intro z
     dsimp [cMap]
     have hsub : (⟨max (0 : ℝ) (min 1 (1 - 0)) • α z, hcMap_mem (0, z)⟩ : ClosedUnitDisc) = α₀ z
@@ -2022,8 +2008,8 @@ theorem exists_pinched_subdisc_of_region (hS : IsClosedSurface S)
 def glueRel {X : Type w} {Y : Type} {B : Set Y} (b : ↥B → X)
     (a a' : X ⊕ ULift.{w} Y) : Prop :=
   a = a' ∨
-    (∃ z : ↥B, a = .inl (b z) ∧ a' = .inr (ULift.up z.1)) ∨
-    (∃ z : ↥B, a = .inr (ULift.up z.1) ∧ a' = .inl (b z))
+    (∃ z : ↥B, a = .inl (b z) ∧ a' = .inr (ULift.up z.val)) ∨
+    (∃ z : ↥B, a = .inr (ULift.up z.val) ∧ a' = .inl (b z))
 
 /-- The equivalence relation `glueRel b` when `b` is injective. -/
 def glueSetoid {X : Type w} {Y : Type} {B : Set Y} {b : ↥B → X}
@@ -2097,9 +2083,9 @@ theorem GluedSpace.inl_eq_inr {X : Type w} {Y : Type}
   · intro h
     obtain h1 | ⟨z, h1, h2⟩ | ⟨z, h1, -⟩ := Quotient.exact h
     · exact absurd h1 (by simp)
-    · have hyz : y = z.1 := ULift.up.inj (Sum.inr.inj h2)
+    · have hyz : y = z.val := ULift.up.inj (Sum.inr.inj h2)
       subst hyz
-      exact ⟨z.2, Sum.inl.inj h1⟩
+      exact ⟨z.property, Sum.inl.inj h1⟩
     · exact absurd h1 (by simp)
   · rintro ⟨hy, rfl⟩
     exact Quotient.sound (.inr (.inl ⟨⟨y, hy⟩, rfl, rfl⟩))
@@ -2132,7 +2118,7 @@ theorem GluedSpace.range_inl_inter_range_inr {X : Type w}
     obtain ⟨hy, rfl⟩ := (GluedSpace.inl_eq_inr hb).mp he.symm
     exact ⟨b ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨z, rfl⟩, rfl⟩
-    exact ⟨⟨b z, rfl⟩, ⟨z.1, ((GluedSpace.inl_eq_inr hb).mpr ⟨z.2, rfl⟩).symm⟩⟩
+    exact ⟨⟨b z, rfl⟩, ⟨z.val, ((GluedSpace.inl_eq_inr hb).mpr ⟨z.property, rfl⟩).symm⟩⟩
 
 theorem GluedSpace.range_inl_inter_range_inr_eq_inr {X : Type w}
     {Y : Type} {B : Set Y} {b : ↥B → X} (hb : Function.Injective b) :
@@ -2159,10 +2145,10 @@ theorem GluedSpace.t2Space {X : Type w} [TopologicalSpace X] [CompactSpace X] [T
   have : CompactSpace ↥B := isCompact_iff_compactSpace.mp hB.isCompact
   refine t2Space_quotient_of_isClosed (glueSetoid hb) ?_
   let f : ↥B → (X ⊕ ULift.{w} Y) × (X ⊕ ULift.{w} Y) :=
-    fun z => (.inl (b z), .inr (ULift.up z.1))
+    fun z => (.inl (b z), .inr (ULift.up z.val))
   have hf_cont : Continuous f :=
     (_root_.continuous_inl.comp hb_cont).prodMk
-      (_root_.continuous_inr.comp (continuous_uliftUp.comp continuous_subtype_val))
+      (_root_.continuous_inr.comp (continuous_uliftUp.comp continuous_subtypeVal))
   have hG : IsCompact (range f) := isCompact_range hf_cont
   have hG' : IsCompact (Prod.swap '' range f) := hG.image continuous_swap
   have hrel : {p : (X ⊕ ULift.{w} Y) × (X ⊕ ULift.{w} Y) | (glueSetoid hb) p.1 p.2} =
@@ -2355,7 +2341,7 @@ theorem isClosedSurface_of_crosscap_glue [ConnectedSpace S] (hS : IsClosedSurfac
     rw [Subtype.range_coe]
     exact h1
   have hBb : Subtype.val ⁻¹' (Subtype.val '' bd ↥S₁) ⊆ bd ↥S₂ := fun z hz => by
-    have h3 : z.1 ∈ Subtype.val '' bd ↥S₂ := by
+    have h3 : z.val ∈ Subtype.val '' bd ↥S₂ := by
       rw [← h2, h1]
       exact hz
     obtain ⟨k, hk, he⟩ := h3

@@ -36,15 +36,15 @@ theorem regularisedGlobalComplexShiftPath_linearMild
     (a T : ℝ) (ha : 0 ≤ a) (hT : 0 ≤ T)
     (t : RegularizedMildTimeInterval T) :
     let g := regularisedGlobalComplexShiftPath ρ ε hε b₀ hbJ a T
-    g t = heatSemigroup t.1 t.2.1
+    g t = heatSemigroup t.val t.property.1
         (complexifyVectorL2
           (regularizedGlobalMildCurve ρ ε hε b₀ hbJ a)) -
       ∫ τ in (0 : ℝ)..T,
-        if h : 0 < τ ∧ τ < t.1 then
+        if h : 0 < τ ∧ τ < t.val then
           stokesL2Operator h.1
             (regularisedTensorPhysicalMap ρ ε hε
-              (g (regularizedMildTimeClamp T hT (t.1 - τ)))
-              (g (regularizedMildTimeClamp T hT (t.1 - τ))))
+              (g (regularizedMildTimeClamp T hT (t.val - τ)))
+              (g (regularizedMildTimeClamp T hT (t.val - τ))))
         else 0 := by
   dsimp only
   let v := regularizedGlobalMildCurveShiftPath ρ ε hε b₀ hbJ a T
@@ -52,7 +52,7 @@ theorem regularisedGlobalComplexShiftPath_linearMild
   have hvbound : ∀ q, ‖v q‖ ≤ ‖b₀‖ := by
     intro q
     exact regularizedGlobalMildCurve_norm_le_initial
-      ρ ε hε b₀ hbJ (a + q.1) (add_nonneg ha q.2.1)
+      ρ ε hε b₀ hbJ (a + q.val) (add_nonneg ha q.property.1)
   have hFcont : Continuous F :=
     regularizedMildClampedTensorTrajectory_continuous ρ ε hε T hT v
   have hFbound : ∀ s, ‖F s‖ ≤
@@ -62,8 +62,8 @@ theorem regularisedGlobalComplexShiftPath_linearMild
   have hC : 0 ≤ regularizedMildMollifierConstant ρ ε * ‖b₀‖ ^ 2 :=
     mul_nonneg ENNReal.toReal_nonneg (sq_nonneg _)
   have hInt : IntervalIntegrable
-      (mildShiftedStokesIntegrand F t.1) volume 0 T :=
-    mildShiftedStokesIntegrand_intervalIntegrable F hFcont _ hFbound hC T t.1 hT
+      (mildShiftedStokesIntegrand F t.val) volume 0 T :=
+    mildShiftedStokesIntegrand_intervalIntegrable F hFcont _ hFbound hC T t.val hT
   have hTrajectory : IsRegularizedMildTrajectory ρ ε hε
       (regularizedGlobalMildCurve ρ ε hε b₀ hbJ a) T v :=
     regularizedGlobalMildCurve_shift_isTrajectory
@@ -78,32 +78,32 @@ theorem regularisedGlobalComplexShiftPath_linearMild
   rw [hlocal, map_sub, ← heatSemigroup_complexify_real]
   have hphysicalIntegral :
       complexifyVectorL2
-        (∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ) =
+        (∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ) =
       ∫ τ in (0 : ℝ)..T,
-        if h : 0 < τ ∧ τ < t.1 then
+        if h : 0 < τ ∧ τ < t.val then
           stokesL2Operator h.1
             (regularisedTensorPhysicalMap ρ ε hε
               (regularisedGlobalComplexShiftPath ρ ε hε b₀ hbJ a T
-                (regularizedMildTimeClamp T hT (t.1 - τ)))
+                (regularizedMildTimeClamp T hT (t.val - τ)))
               (regularisedGlobalComplexShiftPath ρ ε hε b₀ hbJ a T
-                (regularizedMildTimeClamp T hT (t.1 - τ))))
+                (regularizedMildTimeClamp T hT (t.val - τ))))
         else 0 := by
     calc
       complexifyVectorL2
-          (∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.1 τ) =
+          (∫ τ in (0 : ℝ)..T, mildShiftedStokesIntegrand F t.val τ) =
         ∫ τ in (0 : ℝ)..T,
-          complexifyVectorL2 (mildShiftedStokesIntegrand F t.1 τ) :=
+          complexifyVectorL2 (mildShiftedStokesIntegrand F t.val τ) :=
             (complexifyVectorL2.intervalIntegral_comp_comm hInt).symm
       _ = _ := by
         apply intervalIntegral.integral_congr
         intro τ _
-        by_cases h : 0 < τ ∧ τ < t.1
+        by_cases h : 0 < τ ∧ τ < t.val
         · simp only [mildShiftedStokesIntegrand, dite_eq_left h]
           rw [← stokesL2Operator_complexify_real]
           apply congrArg (stokesL2Operator h.1)
           change complexifyTensorL2
               (regularizedMildTensor ρ ε hε
-                (v (regularizedMildTimeClamp T hT (t.1 - τ)))) = _
+                (v (regularizedMildTimeClamp T hT (t.val - τ)))) = _
           rw [← regularisedTensorPhysicalMap_real_diagonal]
           rfl
         · simp [mildShiftedStokesIntegrand, h]

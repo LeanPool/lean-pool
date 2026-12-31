@@ -28,7 +28,7 @@ theorem exp_101249_div_10000_lower : (24915 : ℝ) ≤ Real.exp (10 * (1 + 0.012
   calc
     _ ≤ ((2.71828 * 1.01249 : ℝ) ^ 10) := by norm_num
     _ ≤ (Real.exp (1 + 0.01249)) ^ 10 := pow_le_pow_left₀ (by norm_num) hbase 10
-    _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+    _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
 
 /-- The Chernoff error for K=4.5, w=101/v and δ=2.8/v, once the
 representation has height v=√x≥10^6. -/

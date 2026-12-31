@@ -92,7 +92,7 @@ private theorem aperture_measure_abs_sub_le (F : Measure ℝ≥0) [IsProbability
   rw [point_zero, sub_zero, norm_point_vtx_eq_mul_slopeCost μ n hn y] at hlo
   change g ≤ m at hlo
   have hhi' : m ≤ g + B * Real.sqrt r * Real.log (2 + r) := by
-    change m ≤ μ.1 (point (vtx n y) - point 0) + B * Real.sqrt r * Real.log (2 + r) at hhi
+    change m ≤ μ.val (point (vtx n y) - point 0) + B * Real.sqrt r * Real.log (2 + r) at hhi
     simpa only [g, point_zero, sub_zero, norm_point_vtx_eq_mul_slopeCost μ n hn y] using hhi
   have hmean' : |m - g| ≤ 4 * B * (Real.sqrt n * Real.log (2 + n)) := by
     rw [abs_of_nonneg (sub_nonneg.mpr hlo)]

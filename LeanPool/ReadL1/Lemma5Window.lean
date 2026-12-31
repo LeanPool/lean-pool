@@ -81,7 +81,7 @@ noncomputable def truncL1 (N : ℕ) (e : L1) : ℕ →₀ ℂ :=
   ∑ l ∈ Finset.range (N + 1), single l (e l)
 
 lemma truncL1_apply (N : ℕ) (e : L1) (i : ℕ) : truncL1 N e i = if i ≤ N then e i else 0 := by
-  simp [truncL1, Finsupp.finsetSum_apply, Finsupp.single_apply]
+  simp [truncL1, _root_.sum_apply, Finsupp.single_apply]
 
 lemma mem_support_truncL1 {N : ℕ} {e : L1} {j : ℕ} (hj : j ∈ (truncL1 N e).support) : j ≤ N := by
   rw [Finsupp.mem_support_iff, truncL1_apply] at hj
@@ -117,8 +117,8 @@ lemma sum_norm_le_nrm (g : ℕ →₀ ℂ) (s : Finset ℕ) : ∑ i ∈ s, ‖g 
 lemma toCoord_apply_eq_sum {p : ℂ[X]} {N : ℕ} (hp : p.natDegree ≤ N) (i : ℕ) :
     toCoord d p i = ∑ j ∈ Finset.range (N + 1), p.coeff j * xPow d j i := by
   rw [toCoord_apply, Polynomial.sum_over_range' p (f := fun i c ↦ c • xPow d i)
-    (fun n ↦ zero_smul ℂ _) (N + 1) (by omega), Finsupp.finsetSum_apply]
-  simp [Finsupp.smul_apply]
+    (fun n ↦ zero_smul ℂ _) (N + 1) (by omega), _root_.sum_apply]
+  simp [smul_apply]
 
 lemma support_subset_range {p : ℂ[X]} {N : ℕ} (hp : p.natDegree ≤ N) :
     p.support ⊆ Finset.range (N + 1) := fun k hk ↦

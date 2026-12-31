@@ -273,7 +273,7 @@ noncomputable def layerSum {𝔸 : Type*} [NormedRing 𝔸] [Algebra ℝ 𝔸] {
     (B : 𝔸) (p : ℕ) : ℝ :=
   ∑ j : Fin s, ∑ q ∈ (finAntidiagonal (j + 1) p).filter (fun q => q (Fin.last j) ≠ 0),
     (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) *
-      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖
+      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖
 
 /-- Splitting `αCommConj` over `Fin (s + 1)` into the inner `Fin s` part (zero on the last
 layer) and the part with nonzero outermost multiplicity. -/
@@ -327,7 +327,7 @@ lemma layerSum_le_αCommConj {𝔸 : Type*} [NormedRing 𝔸] [Algebra ℝ 𝔸]
           (fun j : Fin (s + 1) =>
             ∑ q ∈ (finAntidiagonal (j + 1) p).filter (fun q => q (Fin.last j) ≠ 0),
               (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) *
-                ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖) j.castSucc)
+                ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖) j.castSucc)
           = layerSum (fun i : Fin s => A i.castSucc) B p := rfl
       rw [hsplit, αCommConj_snoc_split A B p]
       exact add_le_add (ih (fun i : Fin s => A i.castSucc)) (le_refl _)
@@ -378,10 +378,10 @@ lemma norm_mul_commutatorRemainderTerm_le {s : ℕ} {𝔸 : Type*} [NormedRing �
     (hL : ‖L‖ ≤ Real.exp (|τ| * C)) :
     ‖L * (List.ofFn (fun k : Fin s => exp (τ • A k))).prod *
         commutatorRemainderTerm A B (-τ) j q‖ ≤
-      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
         (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) *
         |τ| ^ p / (Nat.factorial p : ℝ) * Real.exp (|τ| * (C + ∑ k : Fin s, ‖A k‖)) := by
-  let X : 𝔸 := adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B
+  let X : 𝔸 := adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B
   let D : ℝ := (Nat.factorial (q (Fin.last j) - 1) : ℝ) *
     ∏ i : Fin j, (Nat.factorial (q i.castSucc) : ℝ)
   let E : List 𝔸 := List.ofFn (fun k : Fin s => exp (τ • A k))
@@ -502,7 +502,7 @@ lemma norm_mul_commutatorRemainderTerm_le {s : ℕ} {𝔸 : Type*} [NormedRing �
             (Nat.factorial p : ℝ)) *
             Real.exp (|τ| * (C + ∑ k : Fin s, ‖A k‖)) := by
             rw [remainderTerm_coeff_eq_multinomial τ hq hlast, hexp_arg]
-    _ = ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+    _ = ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
             (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) * |τ| ^ p /
               (Nat.factorial p : ℝ) * Real.exp (|τ| * (C + ∑ k : Fin s, ‖A k‖)) := by
             dsimp [X]
@@ -537,10 +537,10 @@ lemma norm_commutatorRemainderTerm_le {s} {𝔸 : Type*} [NormedRing 𝔸] [Norm
     (j : Fin s) (q : Fin (j + 1) → ℕ) (hq : q ∈ finAntidiagonal (j + 1) p)
     (hlast : q (Fin.last j) ≠ 0) :
     ‖commutatorRemainderTerm A B τ j q‖ ≤
-      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
         (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) * |τ| ^ p /
           (Nat.factorial p : ℝ) * Real.exp (2 * |τ| * ∑ i : Fin s, ‖A i‖) := by
-  let X : 𝔸 := adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B
+  let X : 𝔸 := adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B
   let D : ℝ := (Nat.factorial (q (Fin.last j) - 1) : ℝ) *
     ∏ i : Fin j, (Nat.factorial (q i.castSucc) : ℝ)
   have hD : 0 < D := by positivity
@@ -579,7 +579,7 @@ lemma norm_commutatorRemainderTerm_le {s} {𝔸 : Type*} [NormedRing 𝔸] [Norm
               rw [remainderTerm_coeff_eq_multinomial τ hq hlast]
               gcongr
               exact exp_bound_combine A j τ
-    _ = ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+    _ = ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
           (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) * |τ| ^ p /
             (Nat.factorial p : ℝ) * Real.exp (2 * |τ| * ∑ i : Fin s, ‖A i‖) := by
               dsimp [X]; ring
@@ -594,7 +594,7 @@ lemma norm_mul_commutatorRemainder_le_of_term_bound {s} {𝔸 : Type*} [NormedRi
     (hterm : ∀ j : Fin s, ∀ q : Fin (j + 1) → ℕ,
       q ∈ (finAntidiagonal (j + 1) p).filter (fun q => q (Fin.last j) ≠ 0) →
         ‖M * commutatorRemainderTerm A B τ j q‖ ≤
-          ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+          ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
             (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) * |τ| ^ p /
               (Nat.factorial p : ℝ) * F) :
     ‖M * commutatorRemainder A B p τ‖ ≤ αCommConj A B p * |τ| ^ p / (Nat.factorial p : ℝ) * F := by
@@ -633,10 +633,10 @@ theorem norm_commutatorRemainderTerm_le_of_le_one {s : ℕ}
     (hA : ∀ i (u : ℝ), ‖exp (u • A i)‖ ≤ 1) (j : Fin s) (q : Fin (j + 1) → ℕ)
     (hq : q ∈ finAntidiagonal (j + 1) p) (hlast : q (Fin.last j) ≠ 0) :
     ‖commutatorRemainderTerm A B t j q‖ ≤
-      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
         (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) * |t| ^ p /
           (Nat.factorial p : ℝ) := by
-  let X := adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B
+  let X := adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B
   let D : ℝ := (Nat.factorial (q (Fin.last j) - 1) : ℝ) *
     ∏ i : Fin j, (Nat.factorial (q i.castSucc) : ℝ)
   have hlast_le : 1 ≤ q (Fin.last j) := Nat.succ_le_iff.mpr (Nat.pos_of_ne_zero hlast)
@@ -712,7 +712,7 @@ lemma norm_commutatorRemainderTerm_le_of_skewAdjoint {s} {𝔸 : Type*} [NormedR
     (τ : ℝ) (hskew : ∀ i, star (A i) = -A i) (j : Fin s) (q : Fin (j + 1) → ℕ)
     (hq : q ∈ finAntidiagonal (j + 1) p) (hlast : q (Fin.last j) ≠ 0) :
     ‖commutatorRemainderTerm A B τ j q‖ ≤
-      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.2)) q B‖ *
+      ‖adSequence (A ∘ Fin.castLE (Nat.succ_le_of_lt j.isLt)) q B‖ *
         (Nat.multinomial (univ : Finset (Fin (j + 1))) q : ℝ) * |τ| ^ p /
           (Nat.factorial p : ℝ) :=
   norm_commutatorRemainderTerm_le_of_le_one A B p τ

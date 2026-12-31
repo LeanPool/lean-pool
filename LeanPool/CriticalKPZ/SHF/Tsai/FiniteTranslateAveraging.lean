@@ -51,7 +51,8 @@ theorem memLp_translates_prod {Y : Type*} [MeasurableSpace Y]
     rw [heq]
     exact ENNReal.mul_ne_top (measure_ne_top ν Set.univ) (ENNReal.pow_ne_top hw.eLpNorm_ne_top)
   refine ⟨?_, heq⟩
-  exact ((ENNReal.pow_ne_top_iff.1 hfin).resolve_right (by norm_num : (2 : ℕ) ≠ 0)).lt_top
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+    ((ENNReal.pow_ne_top_iff.1 hfin).resolve_right (by norm_num : (2 : ℕ) ≠ 0)).lt_top
 
 /-- Averaging spatial translates against a finite measure preserves `L²`, with absolute
 convergence almost everywhere and the total-mass squared norm bound. -/
@@ -98,7 +99,7 @@ theorem memLp_integral_bounded_translates_finite {Y : Type*} [MeasurableSpace Y]
   refine ⟨havg.1, havg.2.1, havg.2.2.trans ?_⟩
   calc
     _ ≤ ν Set.univ * eLpNorm b 2 (volume.prod ν) ^ (2 : ℕ) :=
-      mul_le_mul' le_rfl (pow_le_pow_left' hn 2)
+      mul_le_mul' le_rfl (pow_le_pow_left hn 2)
     _ = _ := by
       change ν Set.univ * eLpNorm (fun q : Plane × Y => w (a q.2 - q.1)) 2 (volume.prod ν) ^ (2 : ℕ)
         = _

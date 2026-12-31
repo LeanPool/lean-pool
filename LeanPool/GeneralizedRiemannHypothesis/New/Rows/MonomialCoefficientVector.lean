@@ -44,7 +44,7 @@ lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] 
   simp only [← card_eq_fintype_card, pow_one, mul_one, Nat.card_prod, Nat.card_unique, cast_pow,
     cast_mul,
     PNat.val_ofNat, cast_one, Finset.range_one, diagramWeight, Pi.zero_apply, zero_nsmul,
-    Finset.sum_const_zero, Finsupp.coe_zero, CharP.cast_eq_zero, div_one, factorial_zero,
+    Finset.sum_const_zero, FunLike.coe_zero, CharP.cast_eq_zero, div_one, factorial_zero,
       log_one, add_zero,
     RCLike.star_def, zero_mul, zero_div, Real.sqrt_one, Finset.sum_const, Finset.card_univ,
       Nat.card_pi, Sum.elim_inr,
@@ -55,12 +55,13 @@ lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] 
     ge_iff_le] at k this ⊢
   grw [this, k, k, mul_self_sqrt (by bound),
     D.card_stdClasses_le_exp (D.principalLevel_le_chosenLevel ⟨_, rfl⟩), prod_eq_one _ nofun,
-    D.card_stdClasses_le_exp (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.2.1) nofun))
+    D.card_stdClasses_le_exp (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.property.1)
+        nofun))
     (H.2.1 ▸ D.nat_le_of_hasLogBound), ← le_exp_of_log_le]
   simpa [denomBound, H, log_mul, NeZero.ne] using D.le_of_hasLogBound
 
 lemma Data.iota_goodProjTranslate_apply {P} {D : Data P} ϑ s z g : (ι ϑ (D.goodProjTranslate s
-  z).1).1 g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).1 (g * groupLift ϑ (t * s)) := by
+  z).val).val g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).val (g * groupLift ϑ (t * s)) := by
   simp [asAlgebraHom_eq_sum, ← mul_apply_eq_comp, ← map_mul, iota_principalRep, Finset.smul_sum,
     mul_smul]
 
@@ -70,19 +71,20 @@ so is a·ι(|𝐆|e₀sz), with e₀ =
 `Data.e₀`. -/
 lemma Data.goodProjTranslate_mem_integralForms {P} {D : Data P} {l} [Fact l.Prime] (j :
   PadicPlace l) {ϑ} {a : ℂ} {z} (h : a • iotaAtLevel ϑ z ∈ LevelForm.integralForms j) s :
-  a • iotaAtLevel ϑ (D.goodProjTranslate s z).1 ∈ LevelForm.integralForms j := fun _ ↦ by
+  a • iotaAtLevel ϑ (D.goodProjTranslate s z).val ∈ LevelForm.integralForms j := fun _ ↦ by
   erw [weylGauge_smul, iota_goodProjTranslate_apply, ← weylGauge_smul, Finset.smul_sum]
   apply weylGauge_sum_le <;> intros
   · simp
   · grw [smul_comm, weylGauge_smul, norm_le_one_of_isIntegral, one_mul, ← weylGauge_mul]
-    exacts [h _, Kf_le_localLevel (groupLift ..).2, norm_nonneg _,
+    exacts [h _, Kf_le_localLevel (groupLift ..).property, norm_nonneg _,
       D.isCentralProj_e₀.isChar.isIntegral _]
 
 /-- For the trivial twist, σ in Aut ℂ and s in 𝐆: if all values of σι_μ(z) have squared norm at
 most e^B, then σι_μ(|𝐆|e₀sz) has squared class-sum norm at most exp(x^99 + B). -/
 lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,
-  weylNormSq (σ ∘ (D.ι .one z).1 g)
-  ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).1).normSqAt σ ≤ exp (D.x ^ 99 + B) := by
+  weylNormSq (σ ∘ (D.ι .one z).val g)
+  ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).val).normSqAt σ ≤
+  exp (D.x ^ 99 + B) := by
   have k s := by simpa [apply_ite, inv_mul_eq_one] using (Finset.single_le_sum (by simp)
     (Finset.mem_univ s)).trans ((D.isCentralProj_e₀.map σ).sum_norm_conv_le (.id _)
     (Pi.single 1 (1 : ℂ)))
@@ -93,7 +95,8 @@ lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {
       RCLike.norm_natCast, weylNormSq_nonneg, sqrt_mul', sqrt_sq_eq_abs, abs_mul, cast_nonneg,
         abs_of_nonneg, norm_nonneg]
     grw [h, k], D.card_stdClasses_le_exp
-    (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.2.1) nofun)) (D.card_Y_le .refl)]
+    (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.property.1) nofun))
+        (D.card_Y_le .refl)]
   simp only [← card_eq_fintype_card, mul_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     exp_add,
     fieldLe, exp_nonneg, sq_sqrt]
@@ -112,7 +115,7 @@ lemma exists_int_vector_harmonicPoly_eq {P} {D : Data P} {n} [Fintype n] (X :
   LValueData D.E n) {r} (e : Fin r ↪ n) {α : _ →₀ ℕ} (hα : ∀ τ, ∑ i, α (τ, i, ()) = X.jetDeg τ) :
   ∃ v : _ → ℤ, X.auxPair.harmonicPoly (star ((↑) ∘ v)) = ((∏ τ, (X.jetDeg τ)!) / α.prod fun _ k ↦
   (k ! : ℂ)) • renameRowsCols e id (monomial α 1) ∧ ∀ {R} [CommRing R] [IsDomain R] [CharZero R]
-  {g : _ → GL n R} {w}, w = (↑) ∘ v → (∀ i a b, (g i).1 b (e a) = ite (b = e a) 1 0) →
+  {g : _ → GL n R} {w}, w = (↑) ∘ v → (∀ i a b, (g i).val b (e a) = ite (b = e a) 1 0) →
   weylRep _ X.auxPair.detExp g *ᵥ w = w := ⟨fun k ↦ (nablaBasis ℤ _ _ k).coeff ?δ,
   rename_injective _ (by simp) ((X.toPoly_eq_rename_harmonicPoly _).symm.trans ((range_toPoly.ge
   (by
@@ -142,7 +145,7 @@ lemma exists_int_vector_harmonicPoly_eq {P} {D : Data P} {n} [Fintype n] (X :
   apply mul_left_cancel₀ factorials
   simpa [k, ↓← sum_schur_smul_nablaBasis, weylRep, coeff_sum, mulVec_eq_sum,
     ← map_nablaBasis (algebraMap ℤ R)] using
-    congr((fockPairing R $(show IsFixedPt (rowSubst (g · |>.1.transpose)) (monomial ?δ 1) by
+    congr((fockPairing R $(show IsFixedPt (rowSubst (g · |>.val.transpose)) (monomial ?δ 1) by
       simp [IsFixedPt, rowSubst, h, monomial_eq])) (nablaBasis R _ _ i))⟩
 
 end GRH

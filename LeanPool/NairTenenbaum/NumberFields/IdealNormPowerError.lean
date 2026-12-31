@@ -42,10 +42,10 @@ theorem nonzeroIdealNormCount_eq_sum_classes {x : ℝ} (hx : 0 ≤ x) :
     simp_rw [← Nat.le_floor_iff hx]
     exact @Fintype.ofFinite _ (Ring.HasFiniteQuotients.finite_absNorm_le₀ ⌊x⌋₊)
   let e := fun A : ClassGroup (𝓞 K) => Equiv.subtypeSubtypeEquivSubtypeInter
-    (fun I : (Ideal (𝓞 K))⁰ => absNorm I.1 ≤ x) (fun I => ClassGroup.mk0 I = A)
+    (fun I : (Ideal (𝓞 K))⁰ => absNorm I.val ≤ x) (fun I => ClassGroup.mk0 I = A)
   unfold nonzeroIdealNormCount idealClassNormCount
   simp_rw [← Nat.card_congr (e _), Nat.card_eq_fintype_card, Fintype.subtype_card]
-  rw [Fintype.card, Finset.card_eq_sum_card_fiberwise (f := fun I => ClassGroup.mk0 I.1)
+  rw [Fintype.card, Finset.card_eq_sum_card_fiberwise (f := fun I => ClassGroup.mk0 I.val)
     (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
 
 theorem exists_nonzeroIdealNormCount_power_error :

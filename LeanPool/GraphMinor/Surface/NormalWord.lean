@@ -234,7 +234,7 @@ theorem encard_le_two_of {α : Type*} {S : Set α} (h : ∀ x ∈ S, ∀ y ∈ S
   classical
   by_cases h0 : S = ∅
   · simp [h0]
-  obtain ⟨x, hx⟩ := nonempty_iff_ne_empty.mpr h0
+  obtain ⟨x, hx⟩ := ne_empty_iff_nonempty.mp h0
   by_cases h1 : S ⊆ {x}
   · refine (encard_le_encard h1).trans ?_
     rw [encard_singleton]

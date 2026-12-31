@@ -49,14 +49,16 @@ private theorem rowspace_apply_mem_vectorSpan {Y : Set E} {B : Set (Sym2 E)}
     (hB : ∀ e ∈ B, ∀ z ∈ e, z ∈ Y → ∀ z' ∈ e, z' ∈ Y) {r : E →₀ E} (hr : r ∈ rowspace B)
     {y : E} (hy : y ∈ Y) : r y ∈ vectorSpan ℝ Y := by
   classical
-  have hle : rowspace B ≤ ⨅ y ∈ Y, (vectorSpan ℝ Y).comap (Finsupp.lapply y) := by
+  have hle : rowspace B ≤
+      ⨅ y ∈ Y, (vectorSpan ℝ Y).comap (FunLike.evalLinearMap ℝ (E →₀ E) y) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨e, he, rfl⟩
-    simp only [SetLike.mem_coe, Submodule.mem_iInf, Submodule.mem_comap, Finsupp.lapply_apply]
+    simp only [SetLike.mem_coe, Submodule.mem_iInf, Submodule.mem_comap,
+      FunLike.evalLinearMap_apply]
     intro y hy
     induction e using Sym2.ind with
-    | h a b =>
-      rw [barRow_mk, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
+    | mk a b =>
+      rw [barRow_mk, add_apply, Finsupp.single_apply, Finsupp.single_apply]
       have hab : a ∈ Y ↔ b ∈ Y :=
         ⟨fun h => hB _ he a (Sym2.mem_mk_left a b) h b (Sym2.mem_mk_right a b),
           fun h => hB _ he b (Sym2.mem_mk_right a b) h a (Sym2.mem_mk_left a b)⟩
@@ -68,7 +70,7 @@ private theorem rowspace_apply_mem_vectorSpan {Y : Set E} {B : Set (Sym2 E)}
         simpa [vsub_eq_sub] using vsub_mem_vectorSpan ℝ hy (hab.2 hy)
       · simp
   have := hle hr
-  simp only [Submodule.mem_iInf, Submodule.mem_comap, Finsupp.lapply_apply] at this
+  simp only [Submodule.mem_iInf, Submodule.mem_comap, FunLike.evalLinearMap_apply] at this
   exact this y hy
 
 omit [Module ℝ E] in
@@ -76,9 +78,8 @@ open scoped Classical in
 /-- The value at `z ≠ w` of the row of the bar `s(y, w)`. -/
 private theorem barRow_apply_of_ne {y w z : E} (hz : z ≠ w) :
     barRow s(y, w) z = if y = z then y - w else 0 := by
-  have h : ¬ w = z := fun h => hz h.symm
-  rw [barRow_mk, Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply]
-  simp only [h, ite_false, add_zero]
+  simp only [barRow_mk, add_apply, Finsupp.single_apply, hz, ite_false, add_zero]
+  rw [eq_comm (a := z) (b := y)]
 
 /-- The rows `ρ_{y,w}`, `y ∈ Y`, are linearly independent modulo `Row(B)` when `w ∉ aff Y` and
 every bar of `B` meeting `Y` lies inside `Y`. -/
@@ -93,11 +94,11 @@ theorem linearIndependent_barRow_cone {Y : Set E} {w : E} (hw : w ∉ affineSpan
     rw [← Submodule.ker_mkQ (rowspace B), LinearMap.mem_ker, map_sum]
     simpa only [map_smul] using hl
   ext y0
-  have hy0 := rowspace_apply_mem_vectorSpan hB hmem y0.2
-  have hne : (y0 : E) ≠ w := fun h => hw (h ▸ subset_affineSpan ℝ Y y0.2)
+  have hy0 := rowspace_apply_mem_vectorSpan hB hmem y0.property
+  have hne : (y0 : E) ≠ w := fun h => hw (h ▸ subset_affineSpan ℝ Y y0.property)
   have hval : (∑ y ∈ l.support, l y • barRow s((y : E), w)) y0 = l y0 • ((y0 : E) - w) := by
-    rw [Finsupp.finsetSum_apply]
-    simp only [Finsupp.smul_apply, barRow_apply_of_ne hne, smul_ite, smul_zero]
+    rw [sum_apply]
+    simp only [smul_apply, barRow_apply_of_ne hne, smul_ite, smul_zero]
     have : ∀ y : Y, (y : E) = y0 ↔ y = y0 := fun y => Subtype.ext_iff.symm
     simp only [this, Finset.sum_ite_eq']
     split_ifs with h
@@ -109,7 +110,7 @@ theorem linearIndependent_barRow_cone {Y : Set E} {w : E} (hw : w ∉ affineSpan
   have h1 : (y0 : E) - w ∈ vectorSpan ℝ Y := by
     have := Submodule.smul_mem _ (l y0)⁻¹ hy0
     rwa [smul_smul, inv_mul_cancel₀ hl0', one_smul] at this
-  exact sub_notMem_vectorSpan_of_notMem_affineSpan y0.2 hw (by simpa using neg_mem h1)
+  exact sub_notMem_vectorSpan_of_notMem_affineSpan y0.property hw (by simpa using neg_mem h1)
 
 /-! ### Cone loads -/
 
@@ -128,11 +129,11 @@ theorem coneLoad_apply (x : E) (l : E →₀ ℝ) (z : E) :
     coneLoad x l z =
       l z • (z - x) + if z = x then l.sum (fun y a => a • (x - y)) else 0 := by
   unfold coneLoad
-  rw [Finsupp.sum, Finsupp.finsetSum_apply]
-  simp only [Finsupp.smul_apply, barRow_mk, Finsupp.add_apply, Finsupp.single_apply, smul_add,
+  rw [Finsupp.sum, sum_apply]
+  simp only [smul_apply, barRow_mk, add_apply, Finsupp.single_apply, smul_add,
     Finset.sum_add_distrib]
   congr 1
-  · simp only [smul_ite, smul_zero, Finset.sum_ite_eq']
+  · simp only [smul_ite, smul_zero, Finset.sum_ite_eq]
     split_ifs with h
     · rfl
     · rw [Finsupp.notMem_support_iff.1 h]
@@ -140,7 +141,7 @@ theorem coneLoad_apply (x : E) (l : E →₀ ℝ) (z : E) :
   · by_cases hz : z = x
     · subst hz
       simp [Finsupp.sum]
-    · simp [hz, Ne.symm hz]
+    · simp [hz]
 
 /-- The rows `ρ_{y,x}`, `y ∈ X'`, span a cone load whose coefficients are supported on
 `insert x X'` (the coefficient at `x` multiplies the zero row). -/
@@ -159,8 +160,9 @@ theorem span_cone_le_rowspace {X' : Set E} {x : E} (hx : x ∉ X') :
       rowspace (completeBars (insert x X')) := by
   refine Submodule.span_le.2 ?_
   rintro _ ⟨y, rfl⟩
-  refine Submodule.subset_span ⟨s((y : E), x), ⟨y, Or.inr y.2, x, Set.mem_insert _ _, ?_, rfl⟩, rfl⟩
-  exact fun h => hx (h ▸ y.2)
+  refine Submodule.subset_span
+    ⟨s((y : E), x), ⟨y, Or.inr y.property, x, Set.mem_insert _ _, ?_, rfl⟩, rfl⟩
+  exact fun h => hx (h ▸ y.property)
 
 omit [AddCommGroup E] [Module ℝ E] in
 /-- Every point of a bar of the complete framework on `X` lies in `X`. -/
@@ -250,13 +252,13 @@ private theorem exists_cone_decomp_of_mem_affineSpan {X' : Set E} {x : E} (hx : 
   have hvec : vectorSpan ℝ (insert x X') = vectorSpan ℝ X' := vectorSpan_insert_eq_vectorSpan hA
   have hv : ∀ z, f z ∈ vectorSpan ℝ X' := fun z => hvec ▸ (mem_eqLoads_iff.1 hf).2.1 z
   obtain ⟨l, hl, hlx⟩ := exists_coneLoad_apply_self ((mem_eqLoads_iff.1 hf).2.1 x)
-  have h0 : (f - coneLoad x l) x = 0 := by rw [Finsupp.sub_apply, hlx, sub_self]
+  have h0 : (f - coneLoad x l) x = 0 := by rw [sub_apply, hlx, sub_self]
   refine ⟨l, hl, mem_eqLoads_of_apply_eq_zero (sub_mem hf (coneLoad_mem_eqLoads hx hl)) h0 ?_⟩
   intro z
   by_cases hz : z = x
   · rw [hz, h0]
     exact zero_mem _
-  · rw [Finsupp.sub_apply, coneLoad_apply]
+  · rw [sub_apply, coneLoad_apply]
     simp only [hz, ↓reduceIte, add_zero]
     refine sub_mem (hv z) ?_
     rcases eq_or_ne (l z) 0 with hlz | hlz
@@ -299,7 +301,7 @@ private theorem exists_cone_decomp_of_notMem_affineSpan {X' : Set E} {x x₀ : E
   have hgE : g ∈ eqLoads (insert x X') := sub_mem hf (coneLoad_mem_eqLoads hx hl)
   have hga : ∀ z, z ≠ x → ψ (g z) = 0 := by
     intro z hz
-    rw [hg, Finsupp.sub_apply, coneLoad_apply]
+    rw [hg, sub_apply, coneLoad_apply]
     simp only [hz, ↓reduceIte, add_zero]
     rw [map_sub, map_smul, hlapp, smul_eq_mul]
     by_cases hzX : z ∈ X'
@@ -409,7 +411,7 @@ private theorem finrank_vectorSpan_insert_of_notMem {X' : Set E} {x x₀ : E} (h
     (hx₀ : x₀ ∈ X') (hA : x ∉ affineSpan ℝ X') :
     finrank ℝ (vectorSpan ℝ (insert x X')) = finrank ℝ (vectorSpan ℝ X') + 1 := by
   have hv0 := sub_notMem_vectorSpan_of_notMem_affineSpan hx₀ hA
-  have : FiniteDimensional ℝ (vectorSpan ℝ X') := finiteDimensional_vectorSpan_of_finite ℝ hX'
+  have : FiniteDimensional ℝ (vectorSpan ℝ X') := finite_vectorSpan_of_finite ℝ hX'
   have hinf : Submodule.span ℝ {x - x₀} ⊓ vectorSpan ℝ X' = ⊥ := by
     refine (Submodule.eq_bot_iff _).2 fun u hu => ?_
     obtain ⟨hu1, hu2⟩ := hu
@@ -464,20 +466,21 @@ private theorem finrank_eqLoads_insert_of_mem_affineSpan {X' : Set E} {x : E} (h
     finrank ℝ (eqLoads (insert x X')) = finrank ℝ (vectorSpan ℝ X') + finrank ℝ (eqLoads X') := by
   have := finiteDimensional_eqLoads (hX'.insert x)
   have hvec := vectorSpan_insert_eq_vectorSpan hA
-  have hker : eqLoads (insert x X') ⊓ LinearMap.ker (Finsupp.lapply x : (E →₀ E) →ₗ[ℝ] E) =
+  let evalX := FunLike.evalLinearMap ℝ (E →₀ E) x
+  have hker : eqLoads (insert x X') ⊓ LinearMap.ker evalX =
       eqLoads X' := by
     refine le_antisymm ?_ fun f hf => ⟨eqLoads_mono (Set.subset_insert x X') hf, ?_⟩
     · rintro f ⟨hf, hf0⟩
       exact mem_eqLoads_of_apply_eq_zero hf hf0 fun z => hvec ▸ (mem_eqLoads_iff.1 hf).2.1 z
     · change f x = 0
       exact Finsupp.notMem_support_iff.1 fun h => hx ((mem_eqLoads_iff.1 hf).1 h)
-  have hmap : (eqLoads (insert x X')).map (Finsupp.lapply x) = vectorSpan ℝ X' := by
+  have hmap : (eqLoads (insert x X')).map evalX = vectorSpan ℝ X' := by
     refine le_antisymm ?_ fun v hv => ?_
     · rintro _ ⟨f, hf, rfl⟩
       exact hvec ▸ (mem_eqLoads_iff.1 hf).2.1 x
     · obtain ⟨l, hl, hlx⟩ := exists_coneLoad_apply_self (hvec ▸ hv)
       exact ⟨coneLoad x l, coneLoad_mem_eqLoads hx hl, hlx⟩
-  rw [finrank_eq_finrank_map_add_finrank_inf_ker _ (Finsupp.lapply x), hker, hmap]
+  rw [finrank_eq_finrank_map_add_finrank_inf_ker _ evalX, hker, hmap]
 
 /-- `dim Eq(X) + C(k+1, 2) = k n` for finite `X` with `k = dim W_X` and `n = |X|`, that is
 `dim Eq(X) = k n - C(k+1, 2)` without natural-number subtraction. -/

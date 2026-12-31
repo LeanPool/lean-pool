@@ -230,41 +230,37 @@ testing the supersolution inequality of `h_j` with `θ (v - h_j)` (`θ` a cutoff
 `V = B(x0, r)`) shows that the monotone defect `θ (b(x, H_j) - b(x, G)) · (H_j - G)` tends to
 zero in `L¹(W)` along the weakly convergent subsequence; a further subsequence converges a.e.,
 and strict monotonicity (`UT2_tendsto_of_monotone`) gives `H_j → G` a.e. on `V`. -/
-theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
-    (D : TopologicalSpace.Opens (Fin n → ℝ)) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ))
-    (ν : ℝ) (hS : StructureOn D p ν (κ * ν) b) (hΛ : 0 ≤ κ * ν)
-    (hmb : ∀ᵐ x ∂(volume.restrict (D : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠ η →
-      0 < dot (b x ξ - b x η) (ξ - η))
-    (h : ℕ → (Fin n → ℝ) → ℝ) (H : ℕ → (Fin n → ℝ) → (Fin n → ℝ))
-    (hsup : ∀ j, IsSupersolution D p b (h j) (H j)) (v : (Fin n → ℝ) → ℝ) (m M : ℝ)
+theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p) (D : TopologicalSpace.Opens (Fin n → ℝ))
+    (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (ν : ℝ) (hS : StructureOn D p ν (κ * ν) b)
+    (hΛ : 0 ≤ κ * ν) (hmb : ∀ᵐ x ∂(volume.restrict (D : Set (Fin n → ℝ))), ∀ ξ η : Fin n → ℝ, ξ ≠
+    η → 0 < dot (b x ξ - b x η) (ξ - η)) (h : ℕ → (Fin n → ℝ) → ℝ)
+    (H : ℕ → (Fin n → ℝ) → (Fin n → ℝ)) (hsup : ∀ j, IsSupersolution D p b (h j) (H j))
+    (v : (Fin n → ℝ) → ℝ) (m M : ℝ)
     (hbd : ∀ j, ∀ x ∈ (D : Set (Fin n → ℝ)), m ≤ h j x ∧ h j x ≤ M)
     (hvbd : ∀ x ∈ (D : Set (Fin n → ℝ)), m ≤ v x ∧ v x ≤ M)
     (hhv : ∀ j, ∀ x ∈ (D : Set (Fin n → ℝ)), h j x ≤ v x)
     (hlim : ∀ x ∈ (D : Set (Fin n → ℝ)), Tendsto (fun j => h j x) atTop (𝓝 (v x)))
     (x0 : Fin n → ℝ) (r : ℝ) (hr : 0 < r) (W V : TopologicalSpace.Opens (Fin n → ℝ))
     (hWdef : (W : Set (Fin n → ℝ)) = Metric.ball x0 (2 * r))
-    (hVdef : (V : Set (Fin n → ℝ)) = Metric.ball x0 r)
-    (hWD : (W : Set (Fin n → ℝ)) ⊆ D) (hVW : (V : Set (Fin n → ℝ)) ⊆ W)
-    [IsFiniteMeasure (volume.restrict (W : Set (Fin n → ℝ)))]
+    (hVdef : (V : Set (Fin n → ℝ)) = Metric.ball x0 r) (hWD : (W : Set (Fin n → ℝ)) ⊆ D)
+    (hVW : (V : Set (Fin n → ℝ)) ⊆ W) [IsFiniteMeasure (volume.restrict (W : Set (Fin n → ℝ)))]
     (hhW : ∀ j, MemLp (h j) (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))))
     (hHW : ∀ j, MemLp (H j) (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))))
-    (hwW : ∀ j, HasWeakGradient W (h j) (H j)) (C0 : ℝ)
-    (hHWn : ∀ j, eLpNorm (H j) (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))) ≤
-      ENNReal.ofReal (C0 ^ (1 / p)))
+    (hwW : ∀ j, HasWeakGradient W (h j) (H j)) (C0 : ℝ) (hHWn : ∀ j, eLpNorm (H j)
+    (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))) ≤ ENNReal.ofReal (C0 ^ (1 / p)))
     (G : (Fin n → ℝ) → (Fin n → ℝ))
     (hvW : MemLp v (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))))
     (hGW : MemLp G (ENNReal.ofReal p) (volume.restrict (W : Set (Fin n → ℝ))))
-    (hgradW : HasWeakGradient W v G) (k : ℕ → ℕ) (hk : StrictMono k)
-    (hwk : ∀ (i : Fin n) (g : (Fin n → ℝ) → ℝ),
-      MemLp g (ENNReal.ofReal (p / (p - 1))) (volume.restrict (W : Set (Fin n → ℝ))) →
-      Tendsto (fun j => ∫ x in (W : Set (Fin n → ℝ)), H (k j) x i * g x) atTop
-        (𝓝 (∫ x in (W : Set (Fin n → ℝ)), G x i * g x))) :
-    ∃ ns : ℕ → ℕ, StrictMono ns ∧ ∀ᵐ x ∂(volume.restrict (V : Set (Fin n → ℝ))),
-      Tendsto (fun i => H (k (ns i)) x) atTop (𝓝 (G x)) := by
+    (hgradW : HasWeakGradient W v G) (k : ℕ → ℕ) (hk : StrictMono k) (hwk : ∀ (i : Fin n)
+    (g : (Fin n → ℝ) → ℝ), MemLp g (ENNReal.ofReal (p / (p - 1)))
+    (volume.restrict (W : Set (Fin n → ℝ))) → Tendsto
+    (fun j => ∫ x in (W : Set (Fin n → ℝ)), H (k j) x i * g x) atTop
+    (𝓝 (∫ x in (W : Set (Fin n → ℝ)), G x i * g x))) : ∃ ns : ℕ → ℕ, StrictMono ns ∧ ∀ᵐ x
+    ∂(volume.restrict (V : Set (Fin n → ℝ))), Tendsto (fun i => H (k (ns i)) x) atTop (𝓝 (G x)) :=
+    by
   have hp0 : 0 < p := by linarith
   have hpq : ENNReal.ofReal p ≠ 0 := (ENNReal.ofReal_pos.2 hp0).ne'
-  have hp1' : (1 : ENNReal) ≤ ENNReal.ofReal p := by
-    simpa using ENNReal.ofReal_le_ofReal hp1.le
+  have hp1' : (1 : ENNReal) ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp1.le
   have hWm : MeasurableSet (W : Set (Fin n → ℝ)) := W.isOpen.measurableSet
   have hVm : MeasurableSet (V : Set (Fin n → ℝ)) := V.isOpen.measurableSet
   -- Step D: the fluxes
@@ -275,12 +271,11 @@ theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
     ENNReal.one_lt_ofReal.2 (by rw [one_lt_div (by linarith)]; linarith)
   have hμWD : volume.restrict (W : Set (Fin n → ℝ)) ≤ volume.restrict (D : Set (Fin n → ℝ)) :=
     Measure.restrict_mono hWD le_rfl
-  have hfluxm : ∀ F : (Fin n → ℝ) → (Fin n → ℝ),
-      AEStronglyMeasurable F (volume.restrict (W : Set (Fin n → ℝ))) →
-      AEStronglyMeasurable (fun x => b x (F x)) (volume.restrict (W : Set (Fin n → ℝ))) :=
-    fun F hF => PLaplace.aestronglyMeasurable_flux_of_aeContinuous (fun z => (hbm
-        z).mono_measure hμWD)
-      (ae_mono hμWD hbc) hF
+  have hfluxm : ∀ F : (Fin n → ℝ) → (Fin n → ℝ), AEStronglyMeasurable F
+    (volume.restrict (W : Set (Fin n → ℝ))) → AEStronglyMeasurable (fun x => b x (F x))
+    (volume.restrict (W : Set (Fin n → ℝ))) := fun F hF =>
+    PLaplace.aestronglyMeasurable_flux_of_aeContinuous (fun z => (hbm z).mono_measure hμWD)
+    (ae_mono hμWD hbc) hF
   set Cb : ENNReal := ENNReal.ofReal (κ * ν * Real.sqrt n ^ (p - 1)) *
     ENNReal.ofReal (C0 ^ (1 / p)) ^ (p - 1) with hCb
   have hCbt : Cb ≠ ⊤ := ENNReal.mul_ne_top ENNReal.ofReal_ne_top
@@ -291,12 +286,14 @@ theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
       (mul_le_mul' le_rfl (ENNReal.rpow_le_rpow (hHWn j) (by linarith)))
   have hfluxWm : ∀ j, MemLp (fun x => b x (H j x)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (W : Set (Fin n → ℝ))) := fun j =>
-    (hfluxW j).trans_lt hCbt.lt_top
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2
+      ((hfluxW j).trans_lt hCbt.lt_top)
   have hfluxG : MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1)))
-      (volume.restrict (W : Set (Fin n → ℝ))) :=
-    (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-        (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
+    (volume.restrict (W : Set (Fin n → ℝ))) :=
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2 <|
+      (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+          (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
   -- the cutoff `θ`
   let θ : ContDiffBump x0 := ⟨r, 3 * r / 2, hr, by linarith⟩
   have hθK : IsCompact (tsupport (θ : (Fin n → ℝ) → ℝ)) := θ.hasCompactSupport
@@ -322,12 +319,11 @@ theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
   have hKm : MeasurableSet (tsupport (θ : (Fin n → ℝ) → ℝ)) := hθK.measurableSet
   have hμK : volume.restrict (tsupport (θ : (Fin n → ℝ) → ℝ)) ≤
       volume.restrict (W : Set (Fin n → ℝ)) := Measure.restrict_mono hθW le_rfl
-  have htestW : ∀ j, ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-      tsupport φ ⊆ (W : Set (Fin n → ℝ)) → (∀ x, 0 ≤ φ x) →
-      Integrable (fun x => dot (b x (H j x)) (fun i => fderiv ℝ φ x (Pi.single i 1)))
-          (volume.restrict (W : Set (Fin n → ℝ))) ∧
-        0 ≤ ∫ x in (W : Set (Fin n → ℝ)),
-          dot (b x (H j x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) := fun j => by
+  have htestW : ∀ j, ∀ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆
+      (W : Set (Fin n → ℝ)) → (∀ x, 0 ≤ φ x) → Integrable
+      (fun x => dot (b x (H j x)) (fun i => fderiv ℝ φ x (Pi.single i 1)))
+      (volume.restrict (W : Set (Fin n → ℝ))) ∧ 0 ≤ ∫ x in (W : Set (Fin n → ℝ)), dot
+      (b x (H j x)) (fun i => fderiv ℝ φ x (Pi.single i 1)) := fun j => by
     obtain ⟨_, _, ht⟩ := PLaplace.isSupersolution_mono (hsup j) hWD
     exact ht
   have huW : ∀ j, MemLp (fun x => v x - h j x) (ENNReal.ofReal p)
@@ -373,8 +369,7 @@ theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
       · rw [hψ0 x hx]
     have hΨK : MemLp Ψ (ENNReal.ofReal p) (volume.restrict (tsupport (θ : (Fin n → ℝ) → ℝ))) := by
       have h1 : MemLp (fun x => G x - H j x) (ENNReal.ofReal p)
-          (volume.restrict (tsupport (θ : (Fin n → ℝ) → ℝ))) :=
-        (hGW.sub (hHW j)).mono_measure hμK
+        (volume.restrict (tsupport (θ : (Fin n → ℝ) → ℝ))) := (hGW.sub (hHW j)).mono_measure hμK
       have h2 := (huDθ j).mono_measure hμK
       refine (h1.norm.add h2.norm).mono'
         ((θ.continuous.aestronglyMeasurable.smul h1.aestronglyMeasurable).add
@@ -433,9 +428,8 @@ theorem UT2_ball_aeConv (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
     have e : ∫ x in (W : Set (Fin n → ℝ)), dot (b x (H j x)) (Ψ x) =
         -(∫ x in (W : Set (Fin n → ℝ)), θ x * dot (b x (H j x)) (H j x - G x)) +
           ∫ x in (W : Set (Fin n → ℝ)), dot (b x (H j x)) ((v x - h j x) • Dθ x) := by
-      rw [integral_congr_ae (ae_of_all _ hsplit),
-        integral_add (f := fun x => -(θ x * dot (b x (H j x)) (H j x - G x))) I1.neg I2,
-        integral_neg]
+      rw [integral_congr_ae (ae_of_all _ hsplit), integral_add
+        (f := fun x => -(θ x * dot (b x (H j x)) (H j x - G x))) I1.neg I2, integral_neg]
     linarith
   -- the right side tends to zero
   exact UT2_gradient_convergence_of_energy hmb hbd hvbd hhv hlim hWD hVW hHW hGW hk hwk
@@ -488,12 +482,14 @@ theorem UT2_ball_limit (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
       (mul_le_mul' le_rfl (ENNReal.rpow_le_rpow (hHWn j) (by linarith)))
   have hfluxWm : ∀ j, MemLp (fun x => b x (H j x)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (W : Set (Fin n → ℝ))) := fun j =>
-    (hfluxW j).trans_lt hCbt.lt_top
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2
+      ((hfluxW j).trans_lt hCbt.lt_top)
   have hfluxG : MemLp (fun x => b x (G x)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (W : Set (Fin n → ℝ))) :=
-    (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
-      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-        (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
+    (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2 <|
+      (PLaplace.eLpNorm_flux_le hS hΛ hWD hGW.aestronglyMeasurable).trans_lt
+        (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+          (ENNReal.rpow_lt_top_of_nonneg (by linarith) hGW.eLpNorm_ne_top))
   -- Step F: the supersolution inequality passes to the limit on `V`
   have hμVW : volume.restrict (V : Set (Fin n → ℝ)) ≤ volume.restrict (W : Set (Fin n → ℝ)) :=
     Measure.restrict_mono hVW le_rfl
@@ -530,8 +526,10 @@ theorem UT2_ball_limit (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
       (volume.restrict (V : Set (Fin n → ℝ)))) atTop (𝓝 0) :=
     tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top
       (fun i => (hfV i).aestronglyMeasurable) (hgV.mono_exponent hq'1.le) hui hfg
-  have hDφinf : eLpNorm Dφ ⊤ (volume.restrict (V : Set (Fin n → ℝ))) ≠ ⊤ :=
-    (hDφc.memLp_top_of_hasCompactSupport hDφs _).ne
+  have hDφinf : eLpNorm Dφ ⊤ (volume.restrict (V : Set (Fin n → ℝ))) ≠ ⊤ := by
+    simpa only [inhmgELpNorm_eq_eLpNorm (le_top : (1 : ENNReal) ≤ ⊤)]
+      using (hDφc.memLp_top_of_hasCompactSupport hDφs
+        (volume.restrict (V : Set (Fin n → ℝ)))).ne
   have hlimI : Tendsto (fun i => ∫ x in (V : Set (Fin n → ℝ)), dot (b x (H (k (ns i)) x)) (Dφ x))
       atTop (𝓝 (∫ x in (V : Set (Fin n → ℝ)), dot (b x (G x)) (Dφ x))) := by
     refine tendsto_integral_of_L1 _ (PLaplace.integrable_dot hgV hDφp).aestronglyMeasurable
@@ -565,7 +563,8 @@ theorem UT2_ball_limit (n : ℕ) (p κ : ℝ) (hp1 : 1 < p)
 
 /-- **Bounded pointwise limits from below of supersolutions are supersolutions (local
 form).** If supersolutions `h_j` in `D` with values in `[m, M]` lie below `v` and converge to `v`
-pointwise in `D`, then `v` is a supersolution on every ball `B(x0, r)` with `B̄(x0, 4r) ⊆ D`
+pointwise in `D`, then `v` is a supersolution on every ball `B(x0, r)` with
+`closedBall x0 (4 * r) ⊆ D`
 (assembled from `UT2_ball_weakLimit`, `UT2_ball_aeConv` and `UT2_ball_limit`). -/
 theorem UT2_isSupersolution_ball_of_approx (n : ℕ) (p κ : ℝ) (hp : 2 < p ∧ p < (n : ℝ))
     (hκ : 1 ≤ κ) (D : TopologicalSpace.Opens (Fin n → ℝ))

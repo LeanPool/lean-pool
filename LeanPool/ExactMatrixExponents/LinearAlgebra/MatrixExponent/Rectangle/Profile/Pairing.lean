@@ -525,10 +525,10 @@ theorem exists_point :
   have hn (B : Tensor K S) : 0 ≤ f B := by simpa using hf (Tensor.zero_le B)
   let g : Tensor K S →+* NNReal :=
     { toFun := fun B => ⟨f B, hn B⟩
-      map_zero' := Subtype.ext (map_zero f)
-      map_one' := Subtype.ext (map_one f)
-      map_add' := fun a b => Subtype.ext (f.map_add a b)
-      map_mul' := fun a b => Subtype.ext (f.map_mul a b) }
+      map_zero' := NNReal.eq (map_zero f)
+      map_one' := NNReal.eq (map_one f)
+      map_add' := fun a b => NNReal.eq (f.map_add a b)
+      map_mul' := fun a b => NNReal.eq (f.map_mul a b) }
   refine ⟨g, hf, fun B => ?_⟩
   change Real.log 2 * A.price v B = A.price v 2 * Real.log (f B)
   rw [he, Tensor.values, Tensor.values, map_ofNat]

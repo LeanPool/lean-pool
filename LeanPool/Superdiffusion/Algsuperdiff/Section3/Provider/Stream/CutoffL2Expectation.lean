@@ -208,7 +208,7 @@ theorem continuous_frobeniusMass_finiteShellIncrement (n m : ℤ)
       (fun x : Vec d => finiteShellIncrement omega n m x i l) := by
     simp only [finiteShellIncrement_apply_entry]
     exact continuous_finsetSum _ fun k _ =>
-      (continuous_apply l).comp ((continuous_apply i).comp (omega k).1.1.continuous)
+      (continuous_apply l).comp ((continuous_apply i).comp (omega k).val.1.continuous)
   exact hentry.pow 2
 
 /-- The Frobenius mass of a finite stream increment at a fixed point is

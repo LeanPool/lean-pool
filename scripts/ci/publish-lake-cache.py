@@ -34,10 +34,9 @@ import json
 import os
 import re
 import sys
+import threading
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 import xml.etree.ElementTree as ElementTree
 from collections.abc import Callable, Iterable
 from contextlib import nullcontext
@@ -58,6 +57,7 @@ REVISION = re.compile(r"[0-9a-f]{40}")
 RETRIED_STATUSES = {408, 429, 500, 502, 503, 504}
 ATTEMPTS = 4
 RETRY_DELAY_SECONDS = 2.0
+TIMEOUT_SECONDS = 300
 WORKERS = 32
 # Keep artifacts accessible to readers of recently retired maps.
 GRACE_PERIOD = timedelta(days=1)
@@ -94,6 +94,21 @@ class Container:
         """Address the container at `url`."""
         self.url = url.rstrip("/")
         self.token = token
+        self.local = threading.local()
+
+    def connection(self) -> http.client.HTTPConnection:
+        """Return the calling thread's connection, which its requests share.
+
+        The pool has over 100,000 artifacts. A GitHub runner can open about 4,000
+        connections to one address in four minutes, then waits for old ones to
+        expire, so a connection for each artifact takes hours.
+        """
+        if not hasattr(self.local, "connection"):
+            address = urllib.parse.urlsplit(self.url)
+            secure = address.scheme == "https"
+            kind = http.client.HTTPSConnection if secure else http.client.HTTPConnection
+            self.local.connection = kind(address.netloc, timeout=TIMEOUT_SECONDS)
+        return self.local.connection
 
     def send(
         self,
@@ -109,28 +124,15 @@ class Container:
         With `missing_ok`, a 404 counts as success: a retried deletion finds
         the blob gone when the first attempt's reply was lost.
         """
-        url = f"{self.url}/{urllib.parse.quote(name)}" if name else self.url
-        if query:
-            url += "?" + urllib.parse.urlencode(query)
         for attempt in range(1, ATTEMPTS + 1):
             try:
-                return self.attempt(method, url, upload, sample)
-            except urllib.error.HTTPError as error:
-                with error:
-                    if error.code == 404 and missing_ok:
-                        return b""
-                    if error.code not in RETRIED_STATUSES or attempt == ATTEMPTS:
-                        detail = error.read(500).decode(errors="replace")
-                        message = f"{method} {name or '(container)'}: HTTP {error.code}"
-                        raise BlobRequestError(
-                            error.code, f"{message}\n{detail}"
-                        ) from error
-            except (
-                urllib.error.URLError,
-                TimeoutError,
-                ConnectionError,
-                http.client.HTTPException,
-            ) as error:
+                return self.attempt(method, name, query, upload, sample)
+            except BlobRequestError as error:
+                if error.status == 404 and missing_ok:
+                    return b""
+                if error.status not in RETRIED_STATUSES or attempt == ATTEMPTS:
+                    raise
+            except (OSError, http.client.HTTPException) as error:
                 if attempt == ATTEMPTS:
                     raise PublishError(
                         f"{method} {name or '(container)'}: {error}"
@@ -141,11 +143,17 @@ class Container:
     def attempt(
         self,
         method: str,
-        url: str,
+        name: str,
+        query: dict[str, str] | None,
         upload: tuple[Path | bytes, str] | None,
         sample: bool,
     ) -> bytes:
         """Send a request once; an upload streams its file as a block blob."""
+        target = urllib.parse.urlsplit(self.url).path
+        if name:
+            target += f"/{urllib.parse.quote(name)}"
+        if query:
+            target += "?" + urllib.parse.urlencode(query)
         headers = {}
         if self.token is not None:
             headers = {
@@ -155,21 +163,34 @@ class Container:
             }
         if sample:
             headers["Range"] = "bytes=0-0"
-        if upload is None:
-            request = urllib.request.Request(url, headers=headers, method=method)
-            with urllib.request.urlopen(request, timeout=300) as response:
-                return response.read(1) if sample else response.read()
-        data, content_type = upload
-        size = len(data) if isinstance(data, bytes) else data.stat().st_size
-        headers |= {
-            "x-ms-blob-type": "BlockBlob",
-            "Content-Type": content_type,
-            "Content-Length": str(size),
-        }
-        with nullcontext(data) if isinstance(data, bytes) else data.open("rb") as body:
-            request = urllib.request.Request(url, body, headers, method=method)
-            with urllib.request.urlopen(request, timeout=300) as response:
-                return response.read()
+        data = None
+        if upload is not None:
+            data, content_type = upload
+            size = data.stat().st_size if isinstance(data, Path) else len(data)
+            headers |= {
+                "x-ms-blob-type": "BlockBlob",
+                "Content-Type": content_type,
+                "Content-Length": str(size),
+            }
+        opened = data.open("rb") if isinstance(data, Path) else nullcontext(data)
+        connection = self.connection()
+        try:
+            with opened as body:
+                connection.request(method, target, body, headers)
+                response = connection.getresponse()
+            if response.status >= 300:
+                detail = response.read(500).decode(errors="replace")
+                message = f"{method} {name or '(container)'}: HTTP {response.status}"
+                raise BlobRequestError(response.status, f"{message}\n{detail}")
+            contents = response.read(1) if sample else response.read()
+        except BaseException:
+            # The next request reconnects.
+            connection.close()
+            raise
+        if not response.isclosed():
+            # Unread bytes would be taken for the next response.
+            connection.close()
+        return contents
 
     def list(self, prefix: str) -> dict[str, BlobProperties]:
         """Return the blobs under `prefix`, with their modification times and sizes."""
@@ -279,10 +300,13 @@ def publish(container: Container, publication: Path, scope: str, map_blob: str) 
         for name, path in staged.items()
         if name not in present or present[name].size != path.stat().st_size
     )
-    print(f"Uploading {len(new)} of {len(staged)} artifacts; the rest are published.")
+    print(
+        f"Uploading {len(new)} of {len(staged)} artifacts; the rest are published.",
+        flush=True,
+    )
     run_parallel(lambda item: container.put(*item, ARTIFACT_TYPE), new)
     container.put(map_blob, publication / MAP_NAME, MAP_TYPE)
-    print(f"Uploaded {map_blob}")
+    print(f"Uploaded {map_blob}", flush=True)
 
 
 def verify_public(

@@ -77,11 +77,11 @@ theorem homogeneousSymbol_diffeomorphPullback_apply
   have hderiv (y : (⊤ : Opens N)) : mfderiv I I (diffeomorphTop e).symm y =
       mfderiv I I e.symm y.val := by
     have hleft := mfderiv_comp y
-      ((contMDiff_subtype_val (U := (⊤ : Opens M)) (n := ∞)).mdifferentiable
+      ((contMDiff_subtypeVal (U := (⊤ : Opens M)) (n := ∞)).mdifferentiable
         (by simp) ((diffeomorphTop e).symm y))
       ((diffeomorphTop e).symm.mdifferentiable (by simp) y)
     have hright := mfderiv_comp y (e.symm.mdifferentiable (by simp) y.val)
-      ((contMDiff_subtype_val (U := (⊤ : Opens N)) (n := ∞)).mdifferentiable (by simp) y)
+      ((contMDiff_subtypeVal (U := (⊤ : Opens N)) (n := ∞)).mdifferentiable (by simp) y)
     rw [mfderiv_openSubtypeVal] at hleft hright
     apply ContinuousLinearMap.ext
     intro v

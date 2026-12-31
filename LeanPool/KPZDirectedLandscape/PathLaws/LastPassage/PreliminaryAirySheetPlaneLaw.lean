@@ -48,8 +48,8 @@ theorem preliminary_sheet_plane_tightness_and_stationary_limits
       intro m
       let W := {u : (Set.univ : Set ℝ) // |(u : ℝ)| ≤ (m + 1 : ℕ)}
       let e : C(W × W, ℝ × ℝ) := ⟨fun u => (u.1.val.val, u.2.val.val),
-        (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst)).prodMk
-          (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))⟩
+        (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_fst)).prodMk
+          (continuous_subtypeVal.comp (continuous_subtypeVal.comp continuous_snd))⟩
       have hs := preliminary_sheet_square_laws_tight μ B hB hind (m + 1 : ℕ)
         (by positivity)
       convert hs using 1

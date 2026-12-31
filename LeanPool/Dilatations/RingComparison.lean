@@ -10,6 +10,8 @@ public import LeanPool.Dilatations.Rings
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.RingTheory.Localization.Basic
 
+import all Mathlib.CategoryTheory.Localization.Construction
+
 /-!
 # Exponent-profile centers recover ring dilatations
 
@@ -317,7 +319,10 @@ in the raw localization's endomorphism monoid — it commutes with everything. P
 composition, containing every generator-image and every formal inverse, is everything. -/
 lemma genImage_central (a : A') :
     ∀ ⦃X Y : (CenterMorphismProperty (centerOfMulticenter M)).Localization⦄ (v : X ⟶ Y),
-      (toLocEnd M a).asHom ≫ v = v ≫ (toLocEnd M a).asHom := by
+      let v' : CategoryTheory.End
+          ((LocalizationFunctor (centerOfMulticenter M)).obj (SingleObj.star A')) :=
+        .of (cast (by rfl) v)
+      (toLocEnd M a).asHom ≫ v'.asHom = v'.asHom ≫ (toLocEnd M a).asHom := by
   let P : CategoryTheory.MorphismProperty
       (CenterMorphismProperty (centerOfMulticenter M)).Localization :=
     fun _ _ v => (toLocEnd M a).asHom ≫ v = v ≫ (toLocEnd M a).asHom
@@ -338,7 +343,7 @@ lemma genImage_central (a : A') :
       rw [← CategoryTheory.End.mul_asHom, ← CategoryTheory.End.mul_asHom, ← map_mul, ← map_mul,
         mul_comm]
   intro X Y v
-  simpa only [← hP] using CategoryTheory.MorphismProperty.top_apply v
+  simpa only [← hP] using! CategoryTheory.MorphismProperty.top_apply v
 
 /-- The single object of the raw localization, viewed as an object of
 `(CenterMorphismProperty (centerOfMulticenter M)).Localization`. -/

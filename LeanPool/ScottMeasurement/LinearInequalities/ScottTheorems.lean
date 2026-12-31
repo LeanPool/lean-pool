@@ -64,10 +64,10 @@ theorem weightedCancellation_of_sequence {X N : Set L}
   let I := I₁ ⊕ I₂
   let v : I → L
     | Sum.inl i => a i
-    | Sum.inr y => if 0 < d y.1.1 then -y.1.1 else y.1.1
+    | Sum.inr y => if 0 < d y.val.val then -y.val.val else y.val.val
   let c : I → ℝ
     | Sum.inl i => w i
-    | Sum.inr y => |d y.1.1|
+    | Sum.inr y => |d y.val.val|
   have hI : Nonempty I := by
     have hwne : ∃ i, w i ≠ 0 := by
       by_contra h
@@ -78,7 +78,7 @@ theorem weightedCancellation_of_sequence {X N : Set L}
   have hvX : ∀ i, v i ∈ X := by
     rintro (i | y)
     · exact (ha i).1
-    · rcases ht y.1.2 with ⟨hyX, hyN, hnyN⟩
+    · rcases ht y.val.property with ⟨hyX, hyN, hnyN⟩
       dsimp [v]
       split_ifs
       · exact hsym hyX
@@ -86,7 +86,7 @@ theorem weightedCancellation_of_sequence {X N : Set L}
   have hvN : ∀ i, v i ∈ N := by
     rintro (i | y)
     · exact (ha i).2.1
-    · rcases ht y.1.2 with ⟨hyX, hyN, hnyN⟩
+    · rcases ht y.val.property with ⟨hyX, hyN, hnyN⟩
       dsimp [v]
       split_ifs
       · exact hnyN
@@ -113,26 +113,26 @@ theorem weightedCancellation_of_sequence {X N : Set L}
             -∑ y ∈ t, d y • y := by
         rw [← Finset.sum_neg_distrib]
         rw [show (∑ y : I₂, c (.inr y) • v (.inr y)) =
-            (∑ y : {y : ↥t // d y.1 ≠ 0}, -(d y.1.1 • y.1.1)) by
+            (∑ y : {y : ↥t // d y.val ≠ 0}, -(d y.val.val • y.val.val)) by
           apply Finset.sum_congr rfl
           intro y hy
           dsimp [I₂, c, v]
           split_ifs with hdy
           · rw [abs_of_pos hdy, smul_neg]
-          · have hdyneg : d y.1.1 < 0 := lt_of_le_of_ne (le_of_not_gt hdy) y.2
+          · have hdyneg : d y.val.val < 0 := lt_of_le_of_ne (le_of_not_gt hdy) y.property
             rw [abs_of_neg hdyneg, neg_smul]]
         calc
-          ∑ y : {y : ↥t // d y.1 ≠ 0}, -(d y.1.1 • y.1.1) =
-              ∑ y ∈ Finset.univ.filter (fun y : ↥t ↦ d y.1 ≠ 0),
-                -(d y.1 • y.1) := by
+          ∑ y : {y : ↥t // d y.val ≠ 0}, -(d y.val.val • y.val.val) =
+              ∑ y ∈ Finset.univ.filter (fun y : ↥t ↦ d y.val ≠ 0),
+                -(d y.val • y.val) := by
                   exact (Finset.sum_subtype
-                    (Finset.univ.filter fun y : ↥t ↦ d y.1 ≠ 0)
-                    (by simp) (fun y : ↥t ↦ -(d y.1 • y.1))).symm
-          _ = ∑ y : ↥t, -(d y.1 • y.1) := by
+                    (Finset.univ.filter fun y : ↥t ↦ d y.val ≠ 0)
+                    (by simp) (fun y : ↥t ↦ -(d y.val • y.val))).symm
+          _ = ∑ y : ↥t, -(d y.val • y.val) := by
                 exact Finset.sum_filter_of_ne fun y hy hterm hdy ↦
                   hterm (by simp [hdy])
           _ = ∑ y ∈ t, -(d y • y) := by
-                change (t.attach.sum fun y ↦ -(d y.1 • y.1)) = _
+                change (t.attach.sum fun y ↦ -(d y.val • y.val)) = _
                 exact Finset.sum_attach t (fun y ↦ -(d y • y))
       exact hsub
     rw [hleft, hright]

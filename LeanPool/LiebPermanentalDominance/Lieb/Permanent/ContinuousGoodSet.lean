@@ -153,7 +153,7 @@ private theorem cgsExtMat_mulVec_apply (G : Finset ι) (y : G → ℂ) (i : ι) 
       have : i ≠ g := fun e => hg (Subtype.ext e.symm)
       simp [this]
   · refine Finset.sum_eq_zero fun g _ => ?_
-    have : i ≠ g := fun e => h (e ▸ g.2)
+    have : i ≠ g := fun e => h (e ▸ g.property)
     simp [this]
 
 private theorem cgsExtMat_conjTranspose_mulVec_apply (G : Finset ι) (x : ι → ℂ) (g : G) :
@@ -918,7 +918,7 @@ variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ}
 private theorem cgsK0423_lt : (2571218895 / 37636 : ℝ) / (1 / 50) ^ 2 < Real.exp 19 := by
   have he := Real.exp_one_gt_d9
   have h19 : Real.exp 19 = Real.exp 1 ^ 19 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   rw [h19]
   calc (2571218895 / 37636 : ℝ) / (1 / 50) ^ 2 < 2.7182818283 ^ 19 := by norm_num
     _ ≤ Real.exp 1 ^ 19 := pow_le_pow_left₀ (by norm_num) he.le 19
@@ -1548,13 +1548,13 @@ private lemma pfx_exp_quarter_lt : Real.exp (1 / 4) < 12841 / 10000 := by
   push Not at h
   have h4 : (12841 / 10000 : ℝ) ^ 4 ≤ Real.exp (1 / 4) ^ 4 :=
     pow_le_pow_left₀ (by norm_num) h 4
-  rw [← Real.exp_nat_mul] at h4
+  rw [← Real.exp_natCast_mul] at h4
   norm_num at h4
   linarith [Real.exp_one_lt_d9]
 
 private lemma pfx_exp_three_lt : Real.exp 3 < 200856 / 10000 := by
   have h : Real.exp 3 = Real.exp 1 ^ 3 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   rw [h]
   have h1 := Real.exp_one_lt_d9
   have h0 := Real.exp_pos 1
@@ -2046,29 +2046,29 @@ private lemma pfx_support_of_perm {n : ℕ} {C_k P u_cut : ℝ}
   have hScard : S.card = H_tot.card := Finset.card_map _
   let e : Fin H_tot.card ≃o S := S.orderIsoOfFin hScard
   let idx : ℕ → Option (Fin n) := fun m =>
-    if h : 1 ≤ m ∧ m ≤ H_tot.card then some (σ (e ⟨m - 1, by omega⟩).1) else none
+    if h : 1 ≤ m ∧ m ≤ H_tot.card then some (σ (e ⟨m - 1, by omega⟩).val) else none
   let q_ord : ℕ → ℝ := fun m =>
     match idx m with
     | some i => q i
     | none => 0
-  have hstrict : StrictMono fun k : Fin H_tot.card => ((e k).1 : ℕ) := by
+  have hstrict : StrictMono fun k : Fin H_tot.card => ((e k).val : ℕ) := by
     intro a b hab
     exact e.strictMono hab
-  have hge : ∀ k : Fin H_tot.card, (k : ℕ) ≤ ((e k).1 : ℕ) := by
+  have hge : ∀ k : Fin H_tot.card, (k : ℕ) ≤ ((e k).val : ℕ) := by
     intro ⟨k, hk⟩
     induction k with
     | zero => exact Nat.zero_le _
     | succ k ih =>
-      have hlt : ((e ⟨k, by omega⟩).1 : ℕ) < ((e ⟨k + 1, hk⟩).1 : ℕ) :=
+      have hlt : ((e ⟨k, by omega⟩).val : ℕ) < ((e ⟨k + 1, hk⟩).val : ℕ) :=
         hstrict (show (⟨k, by omega⟩ : Fin H_tot.card) < ⟨k + 1, hk⟩ from Nat.lt_succ_self k)
       have hprev := ih (by omega)
       dsimp at hprev ⊢
       omega
-  have hmem_H : ∀ k : Fin H_tot.card, σ (e k).1 ∈ H_tot := by
+  have hmem_H : ∀ k : Fin H_tot.card, σ (e k).val ∈ H_tot := by
     intro k
-    have hS : (e k).1 ∈ S := (e k).2
+    have hS : (e k).val ∈ S := (e k).property
     rcases Finset.mem_map.mp hS with ⟨a, ha, hEq⟩
-    have : σ (e k).1 = a := by
+    have : σ (e k).val = a := by
       simpa using congrArg σ hEq.symm
     rwa [this]
   have hsum_eq : ∀ f : ℝ → ℝ, f 0 = 0 →
@@ -2080,15 +2080,15 @@ private lemma pfx_support_of_perm {n : ℕ} {C_k P u_cut : ℝ}
       intro i _ hi
       rw [hq_supp i hi, hf0]
     rw [h1]
-    have h2 : ∑ i ∈ H_tot, f (q i) = ∑ k : Fin H_tot.card, f (q (σ (e k).1)) := by
+    have h2 : ∑ i ∈ H_tot, f (q i) = ∑ k : Fin H_tot.card, f (q (σ (e k).val)) := by
       have hmap : ∑ i ∈ H_tot, f (q i) = ∑ j ∈ S, f (q (σ j)) := by
         rw [Finset.sum_map]
         refine Finset.sum_congr rfl fun i _ => ?_
         simp
       rw [hmap]
       symm
-      refine Finset.sum_bij (fun (k : Fin H_tot.card) _ => (e k).1)
-        (fun k _ => (e k).2)
+      refine Finset.sum_bij (fun (k : Fin H_tot.card) _ => (e k).val)
+        (fun k _ => (e k).property)
         (fun a _ b _ h => e.injective (Subtype.ext h))
         (fun j hj => ⟨e.symm ⟨j, hj⟩, Finset.mem_univ _, by simp⟩)
         (fun _ _ => rfl)
@@ -2105,7 +2105,7 @@ private lemma pfx_support_of_perm {n : ℕ} {C_k P u_cut : ℝ}
         have hval := congrArg Fin.val h
         dsimp at hval
         omega)
-      (fun k _ => ⟨k.1 + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by
+      (fun k _ => ⟨k.val + 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by
         apply Fin.ext
         simp⟩)
       (fun m hm => by
@@ -2126,16 +2126,16 @@ private lemma pfx_support_of_perm {n : ℕ} {C_k P u_cut : ℝ}
     have hm' := Finset.mem_Icc.mp hm
     simp only [q_ord, idx, hm'.1, hm'.2, and_self, ↓reduceDIte]
     set k : Fin H_tot.card := ⟨m - 1, by omega⟩
-    have hm_le_n : m - 1 < n := lt_of_le_of_lt (hge k) (e k).1.isLt
+    have hm_le_n : m - 1 < n := lt_of_le_of_lt (hge k) (e k).val.isLt
     set j₀ : Fin n := ⟨m - 1, hm_le_n⟩
-    have hj_le : j₀ ≤ (e k).1 := hge k
+    have hj_le : j₀ ≤ (e k).val := hge k
     have hj_cast : ((j₀ : ℕ) + 1 : ℝ) = (m : ℝ) := by
-      have : j₀.1 + 1 = m := by
+      have : j₀.val + 1 = m := by
         dsimp [j₀]
         omega
       exact_mod_cast this
     calc
-      q (σ (e k).1) ≤ d (σ (e k).1) := hq_le _ (hmem_H k)
+      q (σ (e k).val) ≤ d (σ (e k).val) := hq_le _ (hmem_H k)
       _ ≤ d (σ j₀) := hd_anti hj_le
       _ ≤ (C_k / ((j₀ : ℕ) + 1 : ℝ)) * Real.exp (P / ((j₀ : ℕ) + 1 : ℝ)) := hd_bound j₀
       _ = (C_k / (m : ℝ)) * Real.exp (P / (m : ℝ)) := by rw [hj_cast]
@@ -2334,7 +2334,7 @@ private theorem lyrTail_real {n M : ℕ} (q : Fin n → ℝ) (hq0 : ∀ i, 0 ≤
     {c P : ℝ} (hc : 0 < c) (hP0 : 0 ≤ P) (hM1 : 1 ≤ M) (hPM : P ≤ M) (hMn : M < n)
     (hG : ∀ t, 0 < t → ∑ i, (Real.log (max (q i) t) - Real.log t) ≤ c / t + P)
     (hpre : 0 < q ⟨M, hMn⟩ → q ⟨M, hMn⟩ ≤ Real.exp 1 * c / M * Real.exp (P / M)) :
-    ∑ i : Fin n, (if M ≤ i.1 then q i else 0) ≤
+    ∑ i : Fin n, (if M ≤ i.val then q i else 0) ≤
       c * (Real.log ((n : ℝ) / M) + 3 + P / M) := by
   classical
   set m : Fin n := ⟨M, hMn⟩
@@ -2345,12 +2345,12 @@ private theorem lyrTail_real {n M : ℕ} (q : Fin n → ℝ) (hq0 : ∀ i, 0 ≤
   have hlognM : 0 ≤ Real.log ((n : ℝ) / M) :=
     Real.log_nonneg (by rw [le_div_iff₀ (by linarith)]; linarith)
   have hPM0 : 0 ≤ P / M := div_nonneg hP0 (by linarith)
-  have hterm : ∀ i : Fin n, (if M ≤ i.1 then q i else 0) ≤ t₂ := fun i => by
+  have hterm : ∀ i : Fin n, (if M ≤ i.val then q i else 0) ≤ t₂ := fun i => by
     split_ifs with h
     · exact hanti (show m ≤ i from h)
     · exact hq0 m
   rcases le_or_gt t₂ (c / n) with hsmall | hbig
-  · calc ∑ i : Fin n, (if M ≤ i.1 then q i else 0) ≤ ∑ _i : Fin n, t₂ :=
+  · calc ∑ i : Fin n, (if M ≤ i.val then q i else 0) ≤ ∑ _i : Fin n, t₂ :=
           sum_le_sum fun i _ => hterm i
       _ = n * t₂ := by simp
       _ ≤ c := by rw [le_div_iff₀ hnR] at hsmall; linarith
@@ -2361,15 +2361,15 @@ private theorem lyrTail_real {n M : ℕ} (q : Fin n → ℝ) (hq0 : ∀ i, 0 ≤
   have hnt₁ : n * t₁ = c := by rw [ht₁]; field_simp
   -- `∑ min (q i) t₂ = M t₂ + T_L`
   have hmin : ∑ i, min (q i) t₂ =
-      ∑ i, ((if i < m then t₂ else 0) + (if M ≤ i.1 then q i else 0)) := by
+      ∑ i, ((if i < m then t₂ else 0) + (if M ≤ i.val then q i else 0)) := by
     refine sum_congr rfl fun i _ => ?_
     by_cases h : i < m
-    · have h' : ¬ M ≤ i.1 := by
-        have : i.1 < M := h
+    · have h' : ¬ M ≤ i.val := by
+        have : i.val < M := h
         omega
       simp only [h, h', ite_true, ite_false, add_zero]
       exact min_eq_right (hanti h.le)
-    · have h' : M ≤ i.1 := not_lt.mp h
+    · have h' : M ≤ i.val := not_lt.mp h
       simp only [h, h', ite_true, ite_false, zero_add]
       exact min_eq_left (hanti (show m ≤ i from h'))
   have hcount : ∑ i : Fin n, (if i < m then t₂ else 0) = M * t₂ := by
@@ -2415,12 +2415,12 @@ private theorem lyrSumLog_le {n k : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ} (hA 
       S.card * (1 + Real.eulerMascheroniConstant + Real.log k - Real.log S.card) := by
   set m := S.card with hm
   set e : Fin m ≃ S := S.equivFin.symm
-  set f : Fin m → Fin n := fun a => (e a).1
+  set f : Fin m → Fin n := fun a => (e a).val
   set QS := Q.submatrix f f
   set US : Matrix (Fin m) (Fin k) ℂ := U.submatrix f id
   have hQS : QS = US * USᴴ := by
     ext a b; simp [QS, US, hQU, Matrix.mul_apply, Matrix.conjTranspose_apply]
-  have hdQS : ∀ a, 0 < (QS a a).re := fun a => hpos _ (e a).2
+  have hdQS : ∀ a, 0 < (QS a a).re := fun a => hpos _ (e a).property
   have hrank := log_permanent_ge_of_rank_le hQS hdQS
   have hmR : (0 : ℝ) < m := by exact_mod_cast hS
   have hkR : (0 : ℝ) < k := by exact_mod_cast hk
@@ -2436,7 +2436,7 @@ private theorem lyrSumLog_le {n k : ℕ} {A Q : Matrix (Fin n) (Fin n) ℂ} (hA 
   have hlog := Real.log_le_log hQSpos hle
   have hsum : ∑ a, Real.log (QS a a).re = ∑ i ∈ S, Real.log (Q i i).re := by
     rw [← Finset.sum_coe_sort S]
-    exact e.sum_comp (fun i : S => Real.log (Q i.1 i.1).re)
+    exact e.sum_comp (fun i : S => Real.log (Q i.val i.val).re)
   have hmk : (m : ℝ) * Real.log m - m * Real.log k ≤ (m + k) * Real.log (1 + (m : ℝ) / k) := by
     have h1 : Real.log m - Real.log k ≤ Real.log (1 + (m : ℝ) / k) := by
       rw [← Real.log_div hmR.ne' hkR.ne']
@@ -2503,7 +2503,7 @@ theorem exists_gram_of_rank_le {n k : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ 
     rw [← hQ.isHermitian.rank_eq_card_non_zero_eigs]; exact hrank
   let f : {r // hQ.isHermitian.eigenvalues r ≠ 0} ↪ Fin k :=
     (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb hT)
-  refine ⟨Matrix.of fun i => Function.extend f (fun r => V i r.1) 0, ?_⟩
+  refine ⟨Matrix.of fun i => Function.extend f (fun r => V i r.val) 0, ?_⟩
   have hV0 : ∀ i r, hQ.isHermitian.eigenvalues r = 0 → V i r = 0 := by
     intro i r hr; simp [hV, hr]
   ext i j
@@ -2518,7 +2518,7 @@ theorem exists_gram_of_rank_le {n k : ℕ} {Q : Matrix (Fin n) (Fin n) ℂ} (hQ 
   · intro b _ hb
     by_cases hex : ∃ r, f r = b
     · obtain ⟨r, rfl⟩ := hex
-      refine ⟨r.1, mem_univ _, ?_, rfl⟩
+      refine ⟨r.val, mem_univ _, ?_, rfl⟩
       simpa [f.injective.extend_apply] using hb
     · exfalso; apply hb; rw [Function.extend_apply' _ _ _ hex]; simp
   · intro r _ _
@@ -2534,7 +2534,7 @@ theorem layerCake_light_tail_le_0431_of_gram {n k M : ℕ} {A Q : Matrix (Fin n)
     {U : Matrix (Fin n) (Fin k) ℂ} (hQU : Q = U * Uᴴ) (hk : 1 ≤ k) (σ : Equiv.Perm (Fin n))
     (hσ : Antitone fun i => (Q (σ i) (σ i)).re) (hP : 0 < Real.log A.permanent.re)
     (hM1 : 1 ≤ M) (hPM : Real.log A.permanent.re ≤ M) (hMn : M < n) :
-    ∑ i : Fin n, (if M ≤ i.1 then (Q (σ i) (σ i)).re else 0) ≤
+    ∑ i : Fin n, (if M ≤ i.val then (Q (σ i) (σ i)).re else 0) ≤
       Real.exp Real.eulerMascheroniConstant * k *
         (Real.log ((n : ℝ) / M) + 3 + Real.log A.permanent.re / M) := by
   have hQpsd : Q.PosSemidef := hQU ▸ posSemidef_self_mul_conjTranspose U
@@ -2559,7 +2559,7 @@ theorem layerCake_light_tail_le_0431 {n k M : ℕ} {A Q : Matrix (Fin n) (Fin n)
     (hrank : Q.rank ≤ k) (hk : 1 ≤ k) (σ : Equiv.Perm (Fin n))
     (hσ : Antitone fun i => (Q (σ i) (σ i)).re) (hP : 0 < Real.log A.permanent.re)
     (hM1 : 1 ≤ M) (hPM : Real.log A.permanent.re ≤ M) (hMn : M < n) :
-    ∑ i : Fin n, (if M ≤ i.1 then (Q (σ i) (σ i)).re else 0) ≤
+    ∑ i : Fin n, (if M ≤ i.val then (Q (σ i) (σ i)).re else 0) ≤
       Real.exp Real.eulerMascheroniConstant * k *
         (Real.log ((n : ℝ) / M) + 3 + Real.log A.permanent.re / M) := by
   obtain ⟨U, hQU⟩ := exists_gram_of_rank_le hQ hrank

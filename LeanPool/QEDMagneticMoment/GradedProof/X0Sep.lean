@@ -98,23 +98,24 @@ theorem jointEnergyFirstIntegrable_sepEntries {F G : Type*} [Fintype F]
   set G1 := Finset.univ.filter fun g => ¬ d₀ g ≠ 0 ∧ d₁ g ≠ 0
   set Gn := Finset.univ.filter fun g => ¬ d₀ g ≠ 0 ∧ ¬ d₁ g ≠ 0
   have hA : QED.TwoLoop.jointEnergyFirstIntegrable 1 fun ℓ' =>
-      (∏ f : F0, (1 / I) * QED.OneLoop.electronPropagator (MF f.1) ε
-        ((c₀ f.1 : ℝ) • ℓ' 0 + pF f.1) (aF f.1) (bF f.1)) *
+      (∏ f : F0, (1 / I) * QED.OneLoop.electronPropagator (MF f.val) ε
+        ((c₀ f.val : ℝ) • ℓ' 0 + pF f.val) (aF f.val) (bF f.val)) *
       ∏ g : G0, (1 / I) * QED.OneLoop.photonPropagator mγ Λ ε
-        ((d₀ g.1 : ℝ) • ℓ' 0 + pG g.1) (μG g.1) (νG g.1) :=
-    jointEnergyFirstIntegrable_entries (fun f : F0 => (c₀ f.1 : ℝ))
-      (fun f => Int.cast_ne_zero.mpr (Finset.mem_filter.mp f.2).2) _ _ _ _
-      (fun g : G0 => (d₀ g.1 : ℝ)) (fun g => Int.cast_ne_zero.mpr (Finset.mem_filter.mp g.2).2)
+        ((d₀ g.val : ℝ) • ℓ' 0 + pG g.val) (μG g.val) (νG g.val) :=
+    jointEnergyFirstIntegrable_entries (fun f : F0 => (c₀ f.val : ℝ))
+      (fun f => Int.cast_ne_zero.mpr (Finset.mem_filter.mp f.property).2) _ _ _ _
+      (fun g : G0 => (d₀ g.val : ℝ)) (fun g => Int.cast_ne_zero.mpr
+          (Finset.mem_filter.mp g.property).2)
       _ _ _ mγ Λ hε (by rwa [Fintype.card_coe]) (by rwa [Fintype.card_coe, Fintype.card_coe])
   have hB : QED.TwoLoop.jointEnergyFirstIntegrable 1 fun ℓ' =>
-      (∏ f : F1, (1 / I) * QED.OneLoop.electronPropagator (MF f.1) ε
-        ((c₁ f.1 : ℝ) • ℓ' 0 + pF f.1) (aF f.1) (bF f.1)) *
+      (∏ f : F1, (1 / I) * QED.OneLoop.electronPropagator (MF f.val) ε
+        ((c₁ f.val : ℝ) • ℓ' 0 + pF f.val) (aF f.val) (bF f.val)) *
       ∏ g : G1, (1 / I) * QED.OneLoop.photonPropagator mγ Λ ε
-        ((d₁ g.1 : ℝ) • ℓ' 0 + pG g.1) (μG g.1) (νG g.1) :=
-    jointEnergyFirstIntegrable_entries (fun f : F1 => (c₁ f.1 : ℝ))
-      (fun f => Int.cast_ne_zero.mpr (Finset.mem_filter.mp f.2).2.2) _ _ _ _
-      (fun g : G1 => (d₁ g.1 : ℝ))
-      (fun g => Int.cast_ne_zero.mpr (Finset.mem_filter.mp g.2).2.2)
+        ((d₁ g.val : ℝ) • ℓ' 0 + pG g.val) (μG g.val) (νG g.val) :=
+    jointEnergyFirstIntegrable_entries (fun f : F1 => (c₁ f.val : ℝ))
+      (fun f => Int.cast_ne_zero.mpr (Finset.mem_filter.mp f.property).2.2) _ _ _ _
+      (fun g : G1 => (d₁ g.val : ℝ))
+      (fun g => Int.cast_ne_zero.mpr (Finset.mem_filter.mp g.property).2.2)
       _ _ _ mγ Λ hε (by rwa [Fintype.card_coe]) (by rwa [Fintype.card_coe, Fintype.card_coe])
   have hK := QED.TwoLoop.ClassLimit.jointEnergyFirstIntegrable_const_mul
     ((∏ f ∈ Fn, (1 / I) * QED.OneLoop.electronPropagator (MF f) ε (pF f) (aF f) (bF f)) *
@@ -233,8 +234,9 @@ theorem jointEnergyFirstIntegrable_of_sepCrit (P : Params) (hε : 0 < P.ε)
     (fun g => edgeCoeff (lineData C) (edgeOf (.inr g : Line C)) 0)
     (fun g => edgeCoeff (lineData C) (edgeOf (.inr g : Line C)) 1)
     (fun f => hsep' _) (fun g => hsep' _) (fun f => extPart C pOut pIn kIn (.inl f))
-    (fun f => P.mass (φ.1 f.1)) (fun f => β f.1) (fun f => α f.tail)
-    (fun g => extPart C pOut pIn kIn (.inr g)) (fun g => lor g.1) (fun g => lor g.head) P.mγ P.Λ hε
+    (fun f => P.mass (φ.val f.val)) (fun f => β f.val) (fun f => α f.tail)
+    (fun g => extPart C pOut pIn kIn (.inr g)) (fun g => lor g.val) (fun g => lor g.head) P.mγ P.Λ
+        hε
     (by have e1 := card_filter_fermion (C := C) p0; beta_reduce at e1 ⊢; rw [e1]; exact h0F)
     (by
       have e1 := card_filter_fermion (C := C) p0
@@ -246,9 +248,9 @@ theorem jointEnergyFirstIntegrable_of_sepCrit (P : Params) (hε : 0 < P.ε)
       have e2 := card_filter_photon (C := C) p1
       beta_reduce at e1 e2 ⊢; rw [e1, e2]; exact h1)
   have h' := QED.TwoLoop.ClassLimit.jointEnergyFirstIntegrable_const_mul
-    (c * ((if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-          (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-          (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+    (c * ((if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+          (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+          (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
       ∏ t, Wick.vertexFactor P.e P.δ₁ P.δ₂ P.δm P.δ₃ P.m α β lor 0 0 t)) h
   refine (congrArg _ (funext fun ℓ => ?_)).mp h'
   simp only [hv, hk]

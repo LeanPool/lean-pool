@@ -103,9 +103,10 @@ open scoped Classical in
 theorem coeff_permPoly {m : ℕ} (h : Equiv.Perm (Fin m) → ℤ) (v : FreeMonoid (Fin m)) :
     (permPoly h).coeff v = ∑ τ : Equiv.Perm (Fin m), if permWord τ = v then h τ else 0 := by
   classical
-  rw [permPoly, MonoidAlgebra.coeff_sum, Finset.sum_apply']
+  rw [permPoly, MonoidAlgebra.coeff_sum, sum_apply]
   exact Finset.sum_congr rfl fun σ _ => by
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
+    simp [eq_comm]
 
 theorem coeff_permPoly_permWord {m : ℕ} (h : Equiv.Perm (Fin m) → ℤ) (τ : Equiv.Perm (Fin m)) :
     (permPoly h).coeff (permWord τ) = h τ := by

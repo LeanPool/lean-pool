@@ -30,9 +30,9 @@ noncomputable def IncidentCore {V E : Type*} (G : LooplessMultigraph V E) :
       ⟨(G.ends e).out.2, e, Sym2.out_snd_mem (G.ends e)⟩)
   refine ⟨coreEnds, ?_⟩
   intro e v hloop
-  apply G.loopless e v.1
-  have hmapped := congrArg (Sym2.map (fun x : IncidentVertex G => x.1)) hloop
-  have hout : Sym2.map (fun x : IncidentVertex G => x.1) (coreEnds e) = G.ends e := by
+  apply G.loopless e v.val
+  have hmapped := congrArg (Sym2.map (fun x : IncidentVertex G => x.val)) hloop
+  have hout : Sym2.map (fun x : IncidentVertex G => x.val) (coreEnds e) = G.ends e := by
     simp only [coreEnds]
     exact (G.ends e).out_eq
   rw [hout] at hmapped

@@ -295,12 +295,8 @@ theorem exists_scalarIdentityFiniteAffineBestFitEnergyConstants
           ∀ (k : ℤ) (hk : k ∈ Finset.Icc n m) (b : Vec d),
             finiteCenteredCubeSolutionEnergy a m
                 (finiteAffineCubeSolution a m b) k ≤
-              C * euclideanNorm
-                (finiteAffineBestFitSlope a k m
-                  (Finset.mem_Icc.mp hk).2 b) ∧
-            euclideanNorm
-                (finiteAffineBestFitSlope a k m
-                  (Finset.mem_Icc.mp hk).2 b) ≤
+              C * euclideanNorm (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ∧
+            euclideanNorm (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) ≤
               C * finiteCenteredCubeSolutionEnergy a m
                 (finiteAffineCubeSolution a m b) k := by
   obtain ⟨B, cb, hB, hcb, hbounds⟩ :=
@@ -416,9 +412,7 @@ theorem exists_scalarIdentityFiniteAffineBestFitEnergyConstants
             euclideanNorm
               (finiteAffineBestFitSlope a (k + 2) m hinterior b)) :=
           mul_le_mul_of_nonneg_left (add_le_add hpack2.1 (le_refl _)) hKc.le
-        _ ≤ Kc * ((1 / 2 : ℝ) *
-              ((9 / 4 : ℝ) * euclideanNorm
-                (finiteAffineBestFitSlope a k m
+        _ ≤ Kc * ((1 / 2 : ℝ) * ((9 / 4 : ℝ) * euclideanNorm (finiteAffineBestFitSlope a k m
                   (Finset.mem_Icc.mp hk).2 b)) +
             (9 / 4 : ℝ) * euclideanNorm
               (finiteAffineBestFitSlope a k m
@@ -431,9 +425,7 @@ theorem exists_scalarIdentityFiniteAffineBestFitEnergyConstants
                 (Finset.mem_Icc.mp hk).2 b) := by
           nlinarith only [hKc.le, euclideanNorm_nonneg
             (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b)]
-        _ ≤ C * euclideanNorm
-              (finiteAffineBestFitSlope a k m
-                (Finset.mem_Icc.mp hk).2 b) :=
+        _ ≤ C * euclideanNorm (finiteAffineBestFitSlope a k m (Finset.mem_Icc.mp hk).2 b) :=
           mul_le_mul_of_nonneg_right hKcC (euclideanNorm_nonneg _)
     · have hkm : k ≤ m := (Finset.mem_Icc.mp hk).2
       have hterminalIndex : k = m ∨ k = m - 1 := by omega

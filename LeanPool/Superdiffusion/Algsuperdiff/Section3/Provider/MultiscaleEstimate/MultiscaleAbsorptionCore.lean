@@ -319,7 +319,7 @@ theorem sqrt_rareLaneAmplitude {K s eps X : ℝ} (hK : 0 ≤ K) (hs : 0 < s)
   have hsinv : (0 : ℝ) ≤ s⁻¹ := (inv_pos.2 hs).le
   have hx : (0 : ℝ) ≤ Real.sqrt K * eps * (s⁻¹) ^ 2 * Real.exp (-X) := by positivity
   have hexp : Real.exp (-(2 * X)) = Real.exp (-X) ^ 2 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   have harg : K * ((s⁻¹) ^ 4 * (eps ^ 2 * Real.exp (-(2 * X)))) =

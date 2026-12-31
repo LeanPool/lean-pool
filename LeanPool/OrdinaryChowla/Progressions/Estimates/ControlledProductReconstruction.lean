@@ -47,7 +47,7 @@ theorem realification_pi_basis_repr (f : ∀ a, Basis (κ a) ℚ (M a))
   induction x using TensorProduct.inductionOn with
   | tmul r x => simp only [realificationLieHom_tmul, Basis.baseChange_repr_tmul,
       Pi.basis_repr, liePiEval_apply]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 omit [Fintype α] in
 theorem realification_liePiMap_eq_zero_iff [Finite α] (f : ∀ a, Basis (κ a) ℚ (M a))
@@ -61,7 +61,7 @@ theorem realification_liePiMap_eq_zero_iff [Finite α] (f : ∀ a, Basis (κ a) 
     apply ((Pi.basis f).baseChange ℝ).repr.injective
     ext ⟨a, i⟩
     rw [realification_pi_basis_repr, realification_liePiEval_liePiMap, hx]
-    simp only [map_zero, Finsupp.zero_apply]
+    simp only [map_zero, zero_apply]
 
 omit [Fintype α] in
 theorem mem_realification_liePiMap_ker_iff [Finite α] {s : ℕ}
@@ -191,9 +191,9 @@ theorem exists_controlled_rational_image_reconstruction (s : ℕ) :
       (realification_lowerCentralSeries_eq_bot hM) y⁻¹ x 1
       (fun i j k => (realLieBasis_structure f i j k).symm) hq (hκ.trans hpq)
       (hHp.trans (Real.exp_le_exp.mpr hpq)) hcM
-      (fun j => by simpa only [coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hlarge hy j)
+      (fun j => by simpa only [coord_inv, map_neg, neg_apply, abs_neg] using hlarge hy j)
       (hlarge hx) (fun j => by
-        simp only [coord_one, map_zero, Finsupp.zero_apply, abs_zero]; positivity) i
+        simp only [coord_one, map_zero, zero_apply, abs_zero]; positivity) i
     change |(f.baseChange ℝ).repr (y⁻¹ * x).coord i| ≤ Real.exp ((q + D) ^ D)
     simpa only [mul_one] using h
   obtain ⟨Kleft, _, hKleftBound, hKleft⟩ := hleft (f.baseChange ℝ) (lieStructureConstants f) H q
@@ -205,7 +205,7 @@ theorem exists_controlled_rational_image_reconstruction (s : ℕ) :
     Q HQ W Kleft hW hQabs m hm J (Λ.map realificationHom) hJ
     (realification_subgroup_grid f Λ m hΛout) S (fun _ h => h.1) hprodS
     (fun y hy => hKleft y⁻¹ (fun j => by
-      simpa only [coord_inv, map_neg, Finsupp.neg_apply, abs_neg] using hlarge hy j))
+      simpa only [coord_inv, map_neg, neg_apply, abs_neg] using hlarge hy j))
   obtain ⟨σ, hσ, hσH⟩ := exists_bounded_linear_image_section e f φ.toLinearMap hH hφ
   have hσB : ∀ i j, |(e.baseChange ℝ).repr (σ.baseChange ℝ ((f.baseChange ℝ) j)) i| ≤
       (rationalKernelHeight (Fintype.card κ) H : ℝ) := by

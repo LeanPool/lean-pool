@@ -85,14 +85,14 @@ theorem ae_brownianBridge_product_endpoint {n : ℕ} (T : ℝ≥0)
     ∀ᵐ X ∂(Measure.pi fun i =>
       (brownianBridgeLaw hT (x i) (y i) standardWienerPathLaw :
         Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))),
-      (fun i => X i ⟨T, T.2, le_rfl⟩) = y := by
+      (fun i => X i ⟨T, T.val_nonneg, le_rfl⟩) = y := by
   classical
   have hm : Measurable (fun w : Fin n → NonnegativePath =>
       fun i => brownianBridgePath hT (x i) (y i) (w i)) :=
     (measurable_brownianBridge_product T hT x).comp
       (measurable_const.prodMk measurable_id)
   have he : Measurable (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
-      fun i => X i ⟨T, T.2, le_rfl⟩) :=
+      fun i => X i ⟨T, T.val_nonneg, le_rfl⟩) :=
     measurable_pi_iff.mpr fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   -- Represent the product law by the measurable sampler.
@@ -119,14 +119,14 @@ theorem lintegral_brownianBridge_product_ordered_endpoint {n : ℕ} (T : ℝ≥0
       (brownianBridgeLaw hT (x i) (y i) standardWienerPathLaw :
         Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))
     (∫⁻ X, B.indicator (fun _ => (1 : ℝ≥0∞))
-      (fun i => X i ⟨T, T.2, le_rfl⟩) ∂(Q.restrict A)) =
+      (fun i => X i ⟨T, T.val_nonneg, le_rfl⟩) ∂(Q.restrict A)) =
       B.indicator (fun _ => Q A) y := by
   classical
   intro A Q
   -- Pinning persists after restriction to the survival event.
   have hp := ae_restrict_of_ae (s := A) (ae_brownianBridge_product_endpoint T hT x y)
   have hi : (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
-      B.indicator (fun _ => (1 : ℝ≥0∞)) (fun i => X i ⟨T, T.2, le_rfl⟩))
+      B.indicator (fun _ => (1 : ℝ≥0∞)) (fun i => X i ⟨T, T.val_nonneg, le_rfl⟩))
       =ᵐ[Q.restrict A] fun _ => B.indicator (fun _ => (1 : ℝ≥0∞)) y := by
     filter_upwards [hp] with X hX
     rw [hX]
@@ -142,7 +142,7 @@ theorem lintegral_brownian_chamber_endpoint {n : ℕ} (T : ℝ≥0)
     let A := {X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) |
       ∀ u : Icc (0 : ℝ) (T : ℝ), StrictMono (fun i => X i u)}
     (∫⁻ w, A.indicator (fun X => B.indicator (fun _ => (1 : ℝ≥0∞))
-      (fun i => X i ⟨T, T.2, le_rfl⟩))
+      (fun i => X i ⟨T, T.val_nonneg, le_rfl⟩))
       (fun i => brownianChamberPath T (x i) (w i))
       ∂(brownianRowLaw n : Measure (Fin n → NonnegativePath))) =
     ∫⁻ y, B.indicator (fun y => (Measure.pi fun i =>
@@ -152,12 +152,12 @@ theorem lintegral_brownian_chamber_endpoint {n : ℕ} (T : ℝ≥0)
   classical
   intro A
   have he : Measurable (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
-      fun i => X i ⟨T, T.2, le_rfl⟩) :=
+      fun i => X i ⟨T, T.val_nonneg, le_rfl⟩) :=
     measurable_pi_iff.mpr fun i =>
       (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   -- Disintegrate the path indicator using the product bridge identity.
   rw [lintegral_brownianBridge_product_ordered T hT x (fun X => B.indicator (fun _ => (1 : ℝ≥0∞))
-    (fun i => X i ⟨T, T.2, le_rfl⟩))
+    (fun i => X i ⟨T, T.val_nonneg, le_rfl⟩))
     ((measurable_const.indicator hB).comp he)]
   -- Endpoint pinning converts each inner integral to its survival mass.
   congr 1
@@ -172,14 +172,14 @@ theorem brownian_chamber_endpoint_bridge_density {n : ℕ} (T : ℝ≥0)
       ∀ u : Icc (0 : ℝ) (T : ℝ), StrictMono (fun i => X i u)}
     let Q := fun i => (standardWienerPathLaw : Measure NonnegativePath).map
       (brownianChamberPath T (x i))
-    ((Measure.pi Q).restrict A).map (fun X => fun i => X i ⟨T, T.2, le_rfl⟩) =
+    ((Measure.pi Q).restrict A).map (fun X => fun i => X i ⟨T, T.val_nonneg, le_rfl⟩) =
       (Measure.pi fun i => gaussianReal (x i) T).withDensity (fun y =>
         (Measure.pi fun i => (brownianBridgeLaw hT (x i) (y i)
           standardWienerPathLaw : Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))) A) := by
   classical
   intro A Q
   let e := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
-    fun i => X i ⟨T, T.2, le_rfl⟩
+    fun i => X i ⟨T, T.val_nonneg, le_rfl⟩
   let g := fun w : Fin n → NonnegativePath =>
     fun i => brownianChamberPath T (x i) (w i)
   let p := fun y : Fin n → ℝ => (Measure.pi fun i =>

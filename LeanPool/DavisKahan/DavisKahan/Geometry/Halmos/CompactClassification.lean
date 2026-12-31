@@ -129,9 +129,9 @@ theorem genericCosineBlock_eq_compress_halmos :
   refine ContinuousLinearMap.ext fun m => ?_
   apply Subtype.ext
   have hmU : U.starProjection (m : H) = (m : H) :=
-    Submodule.starProjection_eq_self_iff.mpr m.2.1
+    Submodule.starProjection_eq_self_iff.mpr m.property.1
   have hgen : V.starProjection (m : H) ∈ halmosGenericPart U V :=
-    projection_mem_halmosGenericPart_right U V m.2.2
+    projection_mem_halmosGenericPart_right U V m.property.2
   have hMV : (genericLeftHalf U V).starProjection (V.starProjection (m : H)) =
       U.starProjection (V.starProjection (m : H)) :=
     starProjection_genericLeftHalf_of_mem_generic U V hgen

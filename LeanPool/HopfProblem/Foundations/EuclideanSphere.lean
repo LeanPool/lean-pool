@@ -323,7 +323,7 @@ theorem EuclideanSphere.homotopic_refl_of_not_surjective {n : ℕ}
   have h : SimplyConnectedSpace w_compl := inferInstance
   let incl :
     C(w_compl, (fun (n : ℕ) => Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) n) :=
-    ⟨Subtype.val, continuous_subtype_val⟩
+    ⟨Subtype.val, continuous_subtypeVal⟩
   exact Path.Homotopic.map ((simply_connected_iff_loops_nullhomotopic.mp h).right v' γ') incl
 
 private protected theorem EuclideanSphere.simplyConnectedSpace (n : ℕ) :

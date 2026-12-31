@@ -24,8 +24,8 @@ noncomputable section
 
 namespace LeanPool.Besicovitch
 
-/-- One local Gram certificate for each of the thirty radius rectangles. -/
-def gramCertificates : Fin 30 → GramCertificate := ![
+/-- The Gram certificates with first radius in one of the two lowest bands. -/
+def gramCertificatesFirstBands : Fin 13 → GramCertificate := ![
   -- `I0xI0`
   { pLower := 967/2500, pUpper := 1/2, wLower := 967/2500, wUpper := 1/2,
     alpha₀ := 1880 / 10000, alpha₁ := 3752 / 10000, alpha₂ := 1215 / 10000,
@@ -142,7 +142,10 @@ def gramCertificates : Fin 30 → GramCertificate := ![
     factor := tenThousandthFactor ![
       ![-7331, -7533, -7927, -658, -42],
       ![-5824, 2639, 3474, -6817, -5673],
-      ![-556, -2341, 2544, 2465, -1922]] },
+      ![-556, -2341, 2544, 2465, -1922]] }]
+
+/-- One local Gram certificate for each of the thirty radius rectangles. -/
+def gramCertificates : Fin 30 → GramCertificate := Fin.append gramCertificatesFirstBands ![
   -- `I2xI3`
   { pLower := 3/5, pUpper := 7/10, wLower := 7/10, wUpper := 3/4,
     alpha₀ := 1884 / 10000, alpha₁ := 2569 / 10000, alpha₂ := 1219 / 10000,
@@ -663,7 +666,7 @@ The four box endpoints of each stored certificate, for the cover argument. -/
 
 
 local macro "verify_gram_certificate" : tactic =>
-  `(tactic| norm_num [gramCertificates, GramCertificate.Valid, GramCertificate.upperBound,
+  `(tactic| norm_num [gramCertificatesFirstBands, GramCertificate.Valid, GramCertificate.upperBound,
     dualRadialBound, balance₀, balance₁, balance₂, balance₃, balance₄,
     diagonal₀, diagonal₁, diagonal₂, diagonal₃, diagonal₄, factorGram, factorRow,
     Matrix.vecMulVec, residual, targetOffDiagonal, positivePart, negativePart,
@@ -674,6 +677,7 @@ local macro "verify_gram_certificate" : tactic =>
 
 /-- Arithmetic validation for certificate 0. -/
 theorem gramCertificates_valid_0 : (gramCertificates 0).Valid := by
+  change (gramCertificatesFirstBands 0).Valid
   verify_gram_certificate
 
 /-! ## Rational certificate validation -/

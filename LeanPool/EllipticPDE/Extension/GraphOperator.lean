@@ -212,27 +212,27 @@ theorem exists_extW12 (hd : 0 < d) (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBou
   have hwgi : ∀ U : W12 Ω, ∀ k, IntegrableOn ((w U).2 k) Ω volume := fun U k =>
     (Lp.memLp _).integrable one_le_two
   have hwg : ∀ U : W12 Ω, HasWeakGradOn Ω (w U).1 (w U).2 := fun U =>
-    hasWeakGradOn_of_mem_W12 U.2
+    hasWeakGradOn_of_mem_W12 U.property
   -- the class of the image depends on the class of the input alone
   have hN : ∀ U : W12 Ω, eLpNorm (w U).1 2 (volume.restrict Ω)
-      + ∑ i, eLpNorm ((w U).2 i) 2 (volume.restrict Ω) ≤ ENNReal.ofReal ((d + 1) * ‖U‖) := by
-    exact graph_coordinate_norm_sum_le
+      + ∑ i, eLpNorm ((w U).2 i) 2 (volume.restrict Ω) ≤ ENNReal.ofReal ((d + 1) * ‖U‖) :=
+    graph_coordinate_norm_sum_le
   have hKfin : ∀ U : W12 Ω, (K : ℝ≥0∞) * (eLpNorm (w U).1 2 (volume.restrict Ω)
       + ∑ i, eLpNorm ((w U).2 i) 2 (volume.restrict Ω)) < ⊤ := fun U =>
     ENNReal.mul_lt_top ENNReal.coe_lt_top (lt_of_le_of_lt (hN U) ENNReal.ofReal_lt_top)
   have hspec := fun U : W12 Ω => hT (w U) (hwi U) (hwgi U) (hwg U)
   have hMF : ∀ U : W12 Ω, MemLp (T (w U)).1 2 volume := fun U =>
-    lt_of_le_of_lt (hspec U).2.2.2.2.2.2.1 (hKfin U)
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr ((hspec U).2.2.2.2.2.2.1.trans_lt (hKfin U))
   have hMG : ∀ U : W12 Ω, ∀ k, MemLp ((T (w U)).2 k) 2 volume := fun U k =>
-    lt_of_le_of_lt ((hspec U).2.2.2.2.2.2.2 k) (hKfin U)
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (((hspec U).2.2.2.2.2.2.2 k).trans_lt (hKfin U))
   -- a pair of seminorm zero on the domain has an image of seminorm zero
   have hcongr : ∀ (p q : SobolevPair d), IntegrableOn p.1 Ω volume →
       (∀ k, IntegrableOn (p.2 k) Ω volume) → HasWeakGradOn Ω p.1 p.2 →
       IntegrableOn q.1 Ω volume → (∀ k, IntegrableOn (q.2 k) Ω volume) →
       HasWeakGradOn Ω q.1 q.2 →
       p.1 =ᵐ[volume.restrict Ω] q.1 → (∀ k, p.2 k =ᵐ[volume.restrict Ω] q.2 k) →
-      (T p).1 =ᵐ[volume] (T q).1 ∧ ∀ k, (T p).2 k =ᵐ[volume] (T q).2 k := by
-    exact extension_pair_congr_ae T K hT
+      (T p).1 =ᵐ[volume] (T q).1 ∧ ∀ k, (T p).2 k =ᵐ[volume] (T q).2 k :=
+    extension_pair_congr_ae T K hT
   -- the classes of the image, on the whole space
   have hMF' : ∀ U : W12 Ω, MemLp (T (w U)).1 2 (volume.restrict Set.univ) := fun U => by
     rw [Measure.restrict_univ]; exact hMF U
@@ -359,12 +359,8 @@ theorem exists_extW12 (hd : 0 < d) (hΩopen : IsOpen Ω) (hΩb : Bornology.IsBou
   let E₁ : W12 Ω →L[ℝ] H1amb (Set.univ : Set (EuclideanSpace ℝ (Fin d))) :=
     E₀.mkContinuous C hbound
   -- the image lies in the graph space of the whole space
-  have hmem : ∀ U : W12 Ω, E₁ U ∈ W12 (Set.univ : Set (EuclideanSpace ℝ (Fin d))) := by
-    intro U
-    have h := mem_W12_of_hasWeakGradOn (hMF' U) (hMG' U) (by
-      have := (hspec U).1
-      exact this)
-    exact h
+  have hmem : ∀ U : W12 Ω, E₁ U ∈ W12 (Set.univ : Set (EuclideanSpace ℝ (Fin d))) :=
+    fun U => mem_W12_of_hasWeakGradOn (hMF' U) (hMG' U) (hspec U).1
   refine ⟨E₁.codRestrict _ hmem, C, fun U => ⟨?_, fun k => ?_⟩, fun U => ?_, fun U => ?_⟩
   · -- agreement of the function coordinate on the domain
     change (((hMF' U).toLp (T (w U)).1 : L2D Set.univ) : EuclideanSpace ℝ (Fin d) → ℝ)

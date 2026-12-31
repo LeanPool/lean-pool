@@ -8,6 +8,7 @@ module
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Analyticity
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.SeparateAnalytic.Baire
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.SeparateAnalytic.FiberExtension
+import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-!
 # Separate analyticity

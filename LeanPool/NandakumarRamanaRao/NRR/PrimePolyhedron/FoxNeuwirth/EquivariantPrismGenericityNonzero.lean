@@ -140,7 +140,7 @@ def spatialIndex (hp : Nat.Prime p) (i : Fin p) : Fin (p - 1 + 1) :=
 /-- Spatial weights away from the doubled staircase vertex recover a unique domain coordinate. -/
 theorem spatialWeight_eq_of_lt
     (hp : Nat.Prime p) (k : Fin p) (w : StandardSimplex p)
-    (i : Fin p) (hi : i.1 < k.1) :
+    (i : Fin p) (hi : i.val < k.val) :
     spatialWeight hp k w (spatialIndex hp i) = w i.castSucc := by
   classical
   unfold spatialWeight
@@ -155,10 +155,10 @@ theorem spatialWeight_eq_of_lt
       intro h
       simp only [staircaseSpatial] at h
       split_ifs at h with hjk
-      · have : j.1 = i.1 := by simpa using congrArg Fin.val h
+      · have : j.val = i.val := by simpa using congrArg Fin.val h
         exact hji (Fin.ext this)
-      · have hklt : k.1 < j.1 := Nat.lt_of_not_ge hjk
-        have : j.1 - 1 = i.1 := by simpa using congrArg Fin.val h
+      · have hklt : k.val < j.val := Nat.lt_of_not_ge hjk
+        have : j.val - 1 = i.val := by simpa using congrArg Fin.val h
         omega
     exact ite_eq_right hne
   · simp
@@ -166,11 +166,11 @@ theorem spatialWeight_eq_of_lt
 /-- Spatial weights above the doubled staircase vertex recover the successor domain coordinate. -/
 theorem spatialWeight_eq_of_gt
     (hp : Nat.Prime p) (k : Fin p) (w : StandardSimplex p)
-    (i : Fin p) (hi : k.1 < i.1) :
+    (i : Fin p) (hi : k.val < i.val) :
     spatialWeight hp k w (spatialIndex hp i) =
-      w ⟨i.1 + 1, by have := i.2; omega⟩ := by
+      w ⟨i.val + 1, by have := i.isLt; omega⟩ := by
   classical
-  let j : Fin (p + 1) := ⟨i.1 + 1, by have := i.2; omega⟩
+  let j : Fin (p + 1) := ⟨i.val + 1, by have := i.isLt; omega⟩
   unfold spatialWeight
   simp only [spatialIndex, Fin.cast_inj]
   rw [Finset.sum_eq_single j]
@@ -183,14 +183,14 @@ theorem spatialWeight_eq_of_gt
       intro h
       simp only [staircaseSpatial] at h
       split_ifs at h with hjk
-      · have hjle : j'.1 ≤ k.1 := hjk
-        have : j'.1 = i.1 := by simpa using congrArg Fin.val h
+      · have hjle : j'.val ≤ k.val := hjk
+        have : j'.val = i.val := by simpa using congrArg Fin.val h
         omega
-      · have : j'.1 - 1 = i.1 := by simpa using congrArg Fin.val h
-        have hpos : 0 < j'.1 := by
+      · have : j'.val - 1 = i.val := by simpa using congrArg Fin.val h
+        have hpos : 0 < j'.val := by
           have := Nat.lt_of_not_ge hjk
           omega
-        have : j'.1 = i.1 + 1 := by omega
+        have : j'.val = i.val + 1 := by omega
         exact hjne (Fin.ext this)
     exact ite_eq_right hne
   · simp
@@ -226,13 +226,13 @@ theorem spatialWeight_pivot
     intro h
     simp only [staircaseSpatial] at h
     split_ifs at h with hjk
-    · have : j.1 = k.1 := by simpa using congrArg Fin.val h
+    · have : j.val = k.val := by simpa using congrArg Fin.val h
       exact hj0 (Fin.ext this)
-    · have : j.1 - 1 = k.1 := by simpa using congrArg Fin.val h
-      have hjpos : 0 < j.1 := by
+    · have : j.val - 1 = k.val := by simpa using congrArg Fin.val h
+      have hjpos : 0 < j.val := by
         have := Nat.lt_of_not_ge hjk
         omega
-      have : j.1 = k.1 + 1 := by omega
+      have : j.val = k.val + 1 := by omega
       exact hj1 (Fin.ext this)
   exact ite_eq_right hne
 
@@ -241,7 +241,7 @@ cut. -/
 theorem intervalWeight_eq_sum_gt
     (k : Fin p) (w : StandardSimplex p) :
     intervalWeight k w =
-      ∑ j : Fin (p + 1), if k.1 < j.1 then w j else 0 := by
+      ∑ j : Fin (p + 1), if k.val < j.val then w j else 0 := by
   apply Finset.sum_congr rfl
   intro j hj
   simp [ staircaseTime]
@@ -251,20 +251,20 @@ theorem intervalWeight_eq_pivot_add_spatial_tail
     (hp : Nat.Prime p) (k : Fin p) (w : StandardSimplex p) :
     intervalWeight k w =
       w k.succ +
-        ∑ i : Fin p, if k.1 < i.1 then
+        ∑ i : Fin p, if k.val < i.val then
           spatialPoint hp k w (spatialIndex hp i) else 0 := by
   classical
   rw [intervalWeight_eq_sum_gt]
   let kp : Fin (p + 1) := k.succ
   rw [Fin.sum_univ_succAbove (fun j : Fin (p + 1) =>
-    if k.1 < j.1 then w j else 0) kp]
-  have hpivot : (if k.1 < kp.1 then w kp else 0) = w kp := by
+    if k.val < j.val then w j else 0) kp]
+  have hpivot : (if k.val < kp.val then w kp else 0) = w kp := by
     simp [kp]
   rw [hpivot]
   congr 1
   apply Finset.sum_congr rfl
   intro i hi
-  by_cases hki : k.1 < i.1
+  by_cases hki : k.val < i.val
   · have hle : kp ≤ i.castSucc := by
       apply Fin.mk_le_mk.mpr
       simp []
@@ -294,8 +294,8 @@ theorem staircasePoint_injective
     congrArg Prod.snd hwv
   let kp : Fin (p + 1) := k.succ
   have htail :
-      (∑ i : Fin p, if k.1 < i.1 then spatialPoint hp k w (spatialIndex hp i) else 0) =
-        ∑ i : Fin p, if k.1 < i.1 then spatialPoint hp k v (spatialIndex hp i) else 0 := by
+      (∑ i : Fin p, if k.val < i.val then spatialPoint hp k w (spatialIndex hp i) else 0) =
+        ∑ i : Fin p, if k.val < i.val then spatialPoint hp k v (spatialIndex hp i) else 0 := by
     apply Finset.sum_congr rfl
     intro i hi
     rw [congrArg (fun u : StandardSimplex (p - 1) => u (spatialIndex hp i)) hsp]
@@ -309,31 +309,31 @@ theorem staircasePoint_injective
     linarith
   apply Subtype.ext
   funext j
-  by_cases hjlt : j.1 < k.1
-  · let i : Fin p := ⟨j.1, by have := k.2; omega⟩
+  by_cases hjlt : j.val < k.val
+  · let i : Fin p := ⟨j.val, by have := k.isLt; omega⟩
     have h := congrArg (fun u : StandardSimplex (p - 1) =>
         u (spatialIndex hp i)) hsp
     simpa [spatialPoint,
       spatialWeight_eq_of_lt hp k w i hjlt,
       spatialWeight_eq_of_lt hp k v i hjlt, i] using h
-  by_cases hjpivot : j.1 = k.1
+  by_cases hjpivot : j.val = k.val
   · have hj : j = k.castSucc := Fin.ext hjpivot
     subst j
     have hpivot := congrArg (fun u : StandardSimplex (p - 1) =>
       u (spatialIndex hp k)) hsp
     simp [spatialPoint, spatialWeight_pivot, kp, hkp] at hpivot
     linarith
-  by_cases hjupper : j.1 = k.1 + 1
+  by_cases hjupper : j.val = k.val + 1
   · have hj : j = kp := Fin.ext hjupper
     subst j
     exact hkp
-  · have hjgt : k.1 + 1 < j.1 := by omega
-    have hjle : j.1 ≤ p := Nat.le_of_lt_succ j.2
-    let i : Fin p := ⟨j.1 - 1, by omega⟩
-    have hi : k.1 < i.1 := by simp [i]; omega
+  · have hjgt : k.val + 1 < j.val := by omega
+    have hjle : j.val ≤ p := Nat.le_of_lt_succ j.isLt
+    let i : Fin p := ⟨j.val - 1, by omega⟩
+    have hi : k.val < i.val := by simp [i]; omega
     have h := congrArg (fun u : StandardSimplex (p - 1) =>
       u (spatialIndex hp i)) hsp
-    have hjform : (⟨i.1 + 1, by have := i.2; omega⟩ : Fin (p + 1)) = j := by
+    have hjform : (⟨i.val + 1, by have := i.isLt; omega⟩ : Fin (p + 1)) = j := by
       apply Fin.ext
       simp [i]
       omega
@@ -548,7 +548,7 @@ noncomputable def localRealizingAssignment
 theorem coordinateLabel_injective
     (hp : Nat.Prime p) : Function.Injective (coordinateLabel hp) := by
   intro r s hrs
-  have hval : (coordinateLabel hp r).1 = (coordinateLabel hp s).1 :=
+  have hval : (coordinateLabel hp r).val = (coordinateLabel hp s).val :=
     congrArg Fin.val hrs
   exact Fin.ext hval
 

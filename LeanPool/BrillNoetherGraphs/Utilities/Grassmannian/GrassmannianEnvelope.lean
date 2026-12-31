@@ -43,7 +43,7 @@ theorem grassmannianPerm_se_finset_zero_eq_Ico_s
   by_cases hEmpty : S = ∅
   · have hZero : tau.s (a + 1) 0 = 0 := by simp [hSlip, hEmpty]
     simp [S, hEmpty, hZero]
-  · have hNonempty : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  · have hNonempty : S.Nonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
     let top := S.max' hNonempty
     have hTopMem : top ∈ S := S.max'_mem hNonempty
     have hTopNonneg : 0 ≤ top := by

@@ -28,7 +28,7 @@ namespace Lift
 /-- The condition that the finite set U of integers lies in [−η, η] ∪ ε·[b, b + W], the union of
 a low and a far window, for a sign ε. -/
 abbrev IsInJumpWindow (η : ℕ) (ε : ℤˣ) (b W : ℕ) (U : Finset ℤ) := ∀ u ∈ U, -η ≤ u ∧ u ≤ η ∨
-  ε.1 = 1 ∧ b ≤ u ∧ u ≤ b + W ∨ ε.1 = -1 ∧ b ≤ -u ∧ -u ≤ b + W
+  ε.val = 1 ∧ b ≤ u ∧ u ≤ b + W ∨ ε.val = -1 ∧ b ≤ -u ∧ -u ≤ b + W
 
 attribute [scoped grind =] Units.val_neg
 
@@ -128,8 +128,8 @@ lemma phi_pow_mem_liftIdeal_iff l : FrobGroup.φ ^ l • s ∈ S.liftIdeal r l (
     ← phi_pow_smul_constantAt, smul_comm r, ← smul_sub, ← frobGroup_smul_smul,
     phi_pow_smul_mem_letterPart_iff, -nsmul_eq_mul])
 
-lemma p_pow_mul_z_pow_mem_liftIdeal_iff : p ^ c * k.z.1 ^ (p * a) ∈ S.liftIdeal r 1
-  (k.letterFrob i) ↔ p ^ c * k.z.1 ^ a ∈ S.liftIdeal r 0 i := by
+lemma p_pow_mul_z_pow_mem_liftIdeal_iff : p ^ c * k.z.val ^ (p * a) ∈ S.liftIdeal r 1
+  (k.letterFrob i) ↔ p ^ c * k.z.val ^ a ∈ S.liftIdeal r 0 i := by
     simp [← phi_pow_mem_liftIdeal_iff 1, ↓phi_pow_smul_z, ↓smul_mul', ↓smul_pow']
 
 /-- If f in S lies in the ideal `Lift.KummerChart.PairingSide.liftIdeal` (modulus r, level l, letter
@@ -137,7 +137,7 @@ i), there is t in S such that (f − rt)y lifts to φ^{l*}N of the extension at 
 φ^{l*}N(C) at i. -/
 lemma exists_lift_of_mem_liftIdeal (H : ↑f ∈ S.liftIdeal r l i) : ∃ t, ∀ y ∈
   S.trivLattice.locLetterPart l i, ∃ x ∈ S.extLattice.locLetterPart l i, S.projTriv.wittMap x =
-  (f - r • t).1 • y := (mem_span_singleton_sup.1 H).imp' k.coord₀ fun t ⟨s, H, e⟩ y ⟨m, hy⟩ ↦
+  (f - r • t).val • y := (mem_span_singleton_sup.1 H).imp' k.coord₀ fun t ⟨s, H, e⟩ y ⟨m, hy⟩ ↦
   (H ⟨y, ⟨_, tau_pow_smul_mem_ainfLattice_of_chi 0 (mem_withExponents_of_le
   hy), by simp [mem_letterPart_iff_letterProj.1 hy.1.2]⟩, rfl⟩).rec fun x ⟨hx, q⟩ ↦ ⟨_,
   ⟨Submodule.coe_mem _, coordRetract_mem_withExponents ⟨_, hx.1.1⟩ hx⟩, by
@@ -166,7 +166,7 @@ lies in J_1 at the letter i^p, pa ≤ n and c + v_p(n!) ≤ κ + v_p((pa)!), the
 i. -/
 lemma mem_liftIdeal_zero_of_mem_one c κ (hm : p * a ≤ n) (H :
   ↑(p ^ c * k.z ^ n) ∈ S.liftIdeal r 1 (k.letterFrob i)) (e : c + padicValNat p
-  n.factorial ≤ κ + padicValNat p (p * a).factorial) : p ^ κ * k.z.1 ^ a ∈ S.liftIdeal r 0 i := by
+  n.factorial ≤ κ + padicValNat p (p * a).factorial) : p ^ κ * k.z.val ^ a ∈ S.liftIdeal r 0 i := by
   induction hm generalizing c with
   | refl => exact mem_of_dvd _ (by simp_all) (p_pow_mul_z_pow_mem_liftIdeal_iff.1 H)
   | @step m _ ih =>
@@ -183,7 +183,7 @@ letter i, then so does p^b z^κ whenever b ≥ c + dn + v_p(n!) and κ ≥ a + n
 d = `Lift.KummerChart.differentExp`. -/
 lemma mem_liftIdeal_of_mul_E_pow {b} (H : ↑(p ^ c * k.z ^ a * k.E ^ n) ∈ S.liftIdeal r 1 i) (e :
   c + k.differentExp * n + padicValNat p
-  n.factorial ≤ b ∧ a + n ≤ κ) : p ^ b * k.z.1 ^ κ ∈ S.liftIdeal r 1 i := by
+  n.factorial ≤ b ∧ a + n ≤ κ) : p ^ b * k.z.val ^ κ ∈ S.liftIdeal r 1 i := by
   induction n generalizing a c with
   | zero =>
     have exponents : c ≤ b ∧ a ≤ κ := by simpa [Nat.padicValNat_def] using e
@@ -216,7 +216,7 @@ private lemma mul_add_pow_mem_of_mul_pow_mem {R : Type*} [CommRing R]
 
 /-- If all allowed jumps are ≤ n, then for each κ some power z^a with (p − 1)a ≤ e(n + κ) lies,
 at every letter, in the level-zero ideal `Lift.KummerChart.PairingSide.liftIdeal` of modulus p^κ. -/
-lemma exists_z_pow_mem_liftIdeal (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) κ : ∃ a, (∀ i, k.z.1 ^ a ∈
+lemma exists_z_pow_mem_liftIdeal (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) κ : ∃ a, (∀ i, k.z.val ^ a ∈
   S.liftIdeal (p ^ κ) 0 i) ∧ a * p ≤ k.e * (n + κ) + a := by
   let I : Ideal Ainf := ⨅ i : Letter, S.liftIdeal (p ^ κ) 0 i
   have primePower : (p : Ainf) ^ κ ∈ I := mem_iInf.2 fun _ ↦ p_pow_mem_liftIdeal_self
@@ -228,16 +228,16 @@ lemma exists_z_pow_mem_liftIdeal (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) κ : ∃
     Ideal.span_le.2 (Set.pair_subset ⟨κ, primePower⟩ ⟨_, mem_iInf.2 tauPower⟩)
   obtain ⟨a, minimum⟩ := exists_minimal_of_wellFoundedLT _
     (Ideal.mem_radical_iff.1 ((radical_le_radical_iff.2 radical)
-      (Ainf.mem_radical_of_not_isUnit (a := k.z) (by exact k.chart.4) not_p_dvd_tau)))
+      (Ainf.mem_radical_of_not_isUnit (a := k.z) (by exact k.chart.not_isUnit_z) not_p_dvd_tau)))
   obtain ⟨u, v, h⟩ := Ideal.mem_span_pair.1 k.z_pow_mem_span
-  have coordinate : ↑u * (↑k.E : Ainf) + ↑v * p = k.z.1 ^ k.e :=
+  have coordinate : ↑u * (↑k.E : Ainf) + ↑v * p = k.z.val ^ k.e :=
     congrArg Subtype.val h
-  have up (i : Letter) : k.z.1 ^ (a + k.e * (n + κ)) ∈
+  have up (i : Letter) : k.z.val ^ (a + k.e * (n + κ)) ∈
       S.liftIdeal (p ^ κ) 1 (k.letterFrob i) := by
-    rw [pow_add k.z.1, pow_mul, ← coordinate]
+    rw [pow_add k.z.val, pow_mul, ← coordinate]
     exact mul_add_pow_mem_of_mul_pow_mem
       (mul_E_pow_mem_liftIdeal_one (mem_iInf.1 minimum.1 _) (hn _)) p_pow_mem_liftIdeal_self
-  have down (i : Letter) : k.z.1 ^ ((a + k.e * (n + κ)) / p) ∈ S.liftIdeal (p ^ κ) 0 i := by
+  have down (i : Letter) : k.z.val ^ ((a + k.e * (n + κ)) / p) ∈ S.liftIdeal (p ^ κ) 0 i := by
     simpa using mem_liftIdeal_zero_of_mem_one (i := i) 0 0 (Nat.mul_div_le _ _)
       (by simpa using up i) (by simp [Nat.padicValNat_def])
   have minimal : a ≤ (a + k.e * (n + κ)) / p := minimum.le (mem_iInf.2 down)
@@ -276,10 +276,10 @@ lemma killsCokernel_of_isUnramified (s t : ℕ) (hn : ∀ i, ∀ u ∈ S.U i, u 
     MulMemClass.coe_mul, SubmonoidClass.coe_pow, SubringClass.coe_natCast]
   have costBound : b + multiplicity p b.factorial ≤ s + t :=
     unramified_exponent_bound hp (by assumption)
-  have K (m : ℕ) : (p : Ainf) ^ (s + t - m) * k.z.1 ^ m ∈
+  have K (m : ℕ) : (p : Ainf) ^ (s + t - m) * k.z.val ^ m ∈
       S.liftIdeal (p ^ (s + t + 1)) 0 i := by
-    have power : (p : Ainf) ^ 0 * k.z.1 ^ max b m ∈ S.liftIdeal (p ^ (s + t + 1)) 0 i := by
-      simpa using mem_of_dvd _ (pow_dvd_pow k.z.1 (le_max_left b m)) (H i)
+    have power : (p : Ainf) ^ 0 * k.z.val ^ max b m ∈ S.liftIdeal (p ^ (s + t + 1)) 0 i := by
+      simpa using mem_of_dvd _ (pow_dvd_pow k.z.val (le_max_left b m)) (H i)
     refine mem_liftIdeal_zero_of_mem_one 0 (s + t - m)
       (Nat.mul_le_mul_left _ (le_max_right b m)) (p_pow_mul_z_pow_mem_liftIdeal_iff.2 power) ?_
     simp only [Nat.padicValNat_def, multiplicity_factorial_mul, zero_add]

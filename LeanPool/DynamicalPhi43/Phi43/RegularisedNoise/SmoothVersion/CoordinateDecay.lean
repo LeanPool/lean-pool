@@ -32,51 +32,51 @@ theorem integral_mFourier_coordinate_eq_const_mul_fourierCoeffOn
     (∫ t : UnitAddCircle,
         UnitAddTorus.mFourier (-k) (coordinateInsert i t x) •
           f (coordinateInsert i t x)) =
-      (∏ j : Fin n, fourier (-(k (i.succAbove j))) (x j)) *
-        fourierCoeffOn (show (0 : ℝ) < 1 by norm_num)
+      (∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j))) (x j)) *
+        AddCircle.fourierCoeffOn (show (0 : ℝ) < 1 by norm_num)
           (fun t : ℝ => f (coordinateInsert i (t : UnitAddCircle) x)) (k i) := by
-  let c : ℂ := ∏ j : Fin n, fourier (-(k (i.succAbove j))) (x j)
+  let c : ℂ := ∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j))) (x j)
   let s : UnitAddCircle → ℂ := fun t => f (coordinateInsert i t x)
   have hprod : ∀ t : UnitAddCircle,
-      (∏ j : Fin (n + 1), fourier (-(k j)) (coordinateInsert i t x j)) =
-        fourier (-(k i)) t * c := by
+      (∏ j : Fin (n + 1), AddCircle.fourier (-(k j)) (coordinateInsert i t x j)) =
+        AddCircle.fourier (-(k i)) t * c := by
     intro t
-    let p : Fin n → ℂ := fun j => fourier (-(k (i.succAbove j))) (x j)
+    let p : Fin n → ℂ := fun j => AddCircle.fourier (-(k (i.succAbove j))) (x j)
     have hp : (fun j : Fin (n + 1) =>
-        fourier (-(k j)) (coordinateInsert i t x j)) =
-        Fin.insertNth i (fourier (-(k i)) t) p := by
+        AddCircle.fourier (-(k j)) (coordinateInsert i t x j)) =
+        Fin.insertNth i (AddCircle.fourier (-(k i)) t) p := by
       funext j
       refine Fin.succAboveCases i ?_ (fun q => ?_) j
       · simp [p, coordinateInsert]
       · simp [p, coordinateInsert]
     rw [show (∏ j : Fin (n + 1),
-        fourier (-(k j)) (coordinateInsert i t x j)) =
-        ∏ j, (Fin.insertNth i (fourier (-(k i)) t) p) j by rw [hp]]
+        AddCircle.fourier (-(k j)) (coordinateInsert i t x j)) =
+        ∏ j, (Fin.insertNth i (AddCircle.fourier (-(k i)) t) p) j by rw [hp]]
     rw [Fin.prod_insertNth]
   have hrewrite : ∀ t : UnitAddCircle,
       UnitAddTorus.mFourier (-k) (coordinateInsert i t x) •
           f (coordinateInsert i t x) =
-        c * (fourier (-(k i)) t * s t) := by
+        c * (AddCircle.fourier (-(k i)) t * s t) := by
     intro t
     change (∏ j : Fin (n + 1),
-        fourier ((-k) j) (coordinateInsert i t x j)) *
+        AddCircle.fourier ((-k) j) (coordinateInsert i t x j)) *
       f (coordinateInsert i t x) = _
     rw [show (fun j : Fin (n + 1) =>
-        fourier ((-k) j) (coordinateInsert i t x j)) =
-        (fun j : Fin (n + 1) => fourier (-(k j)) (coordinateInsert i t x j)) by
+        AddCircle.fourier ((-k) j) (coordinateInsert i t x j)) =
+        (fun j : Fin (n + 1) => AddCircle.fourier (-(k j)) (coordinateInsert i t x j)) by
       funext j
       rw [Pi.neg_apply]]
     rw [hprod]
     ring
   have hinterval :
-      (∫ t : UnitAddCircle, fourier (-(k i)) t * s t) =
-        fourierCoeffOn (show (0 : ℝ) < 1 by norm_num)
+      (∫ t : UnitAddCircle, AddCircle.fourier (-(k i)) t * s t) =
+        AddCircle.fourierCoeffOn (show (0 : ℝ) < 1 by norm_num)
           (fun t : ℝ => s (t : UnitAddCircle)) (k i) := by
-    rw [fourierCoeffOn_eq_integral (fun t : ℝ => s (t : UnitAddCircle)) (k i)
+    rw [AddCircle.fourierCoeffOn_eq_integral (fun t : ℝ => s (t : UnitAddCircle)) (k i)
       (show (0 : ℝ) < 1 by norm_num)]
     simp only [one_div, sub_zero, inv_one, one_smul, smul_eq_mul]
     rw [← UnitAddCircle.intervalIntegral_preimage (E := ℂ) 0
-      (fun t : UnitAddCircle => fourier (-(k i)) t * s t)]
+      (fun t : UnitAddCircle => AddCircle.fourier (-(k i)) t * s t)]
     rw [show (0 : ℝ) + 1 = 1 by norm_num]
     convert rfl using 1
     norm_num
@@ -140,11 +140,11 @@ theorem norm_mFourierCoeff_le_of_coordinate_decay_periodic
         (show (0 : ℝ) < 1 by norm_num) hki hderiv hperiod' hinterval
       have hinner := integral_mFourier_coordinate_eq_const_mul_fourierCoeffOn i f k x
       rw [hinner]
-      have hc : ‖∏ j : Fin n, fourier (-(k (i.succAbove j))) (x j)‖ = 1 := by
-        simp only [norm_prod, fourier_apply, Circle.norm_coe, Finset.prod_const_one]
+      have hc : ‖∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j))) (x j)‖ = 1 := by
+        simp only [norm_prod, AddCircle.fourier_apply, Circle.norm_coe, Finset.prod_const_one]
       rw [norm_mul, hc, one_mul]
       calc
-        ‖fourierCoeffOn (show (0 : ℝ) < 1 by norm_num)
+        ‖AddCircle.fourierCoeffOn (show (0 : ℝ) < 1 by norm_num)
             (fun t : ℝ => f (coordinateInsert i (t : UnitAddCircle) x)) (k i)‖ ≤
             ((1 - 0) / (2 * Real.pi * |(k i : ℝ)|)) ^ m *
               ((1 - 0)⁻¹ * ∫ t in (0 : ℝ)..1,

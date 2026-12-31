@@ -111,8 +111,9 @@ theorem metricOrderFlux_sum_eq (D : ℕ) (hD : 2 ≤ D) (K : ι → ℕ)
     (A : Matrix (Fin 2) (Fin 2) ℝ) (U : ∀ u, PlaneHk Set.univ (K u + 1) (h u))
     (v : ι) (z : Vec 2) :
     (∑ u, ∑ d : admissibleOrders K D v u,
-      (if hv : v = u ∧ d.1 = 2 then metricFlux A (d.1 - 1) hv.1 (by omega) else 0)
-        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) => planeJetOrder (U u) (d.1 - 1) word
+      (if hv : v = u ∧ d.val = 2 then metricFlux A (d.val - 1) hv.1 (by omega) else 0)
+        (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+          planeJetOrder (U u) (d.val - 1) word
           z))) =
       WithLp.toLp 2 (fun k : Fin 2 => ∑ l : Fin 2, A k l •
         (U v).toFunction.jet ⟨⟨1, by omega⟩, fun _ : Fin 1 => l⟩ z) := by
@@ -398,7 +399,7 @@ theorem schwartzConvolution_hasFDerivAt (k : 𝓢(Vec 2, ℝ)) (f : Vec 2 → E)
     exact (kd.continuous.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
   have hD (x : Vec 2) : AEStronglyMeasurable
       (fun y => (fderiv ℝ k (x - y)).smulRight (f y)) volume := by
-    exact (ContinuousLinearMap.smulRightL ℝ (Vec 2) E).continuous₂.comp_aestronglyMeasurable
+    exact (StrongDual.smulRightL ℝ (Vec 2) E).continuous₂.comp_aestronglyMeasurable
       ((hA x).prodMk hf.aestronglyMeasurable)
   apply hasFDerivAt_integral_of_dominated_of_fderiv_le
     (F := fun x y => k (x - y) • f y)
@@ -685,7 +686,7 @@ theorem schwartzConvolution_directional_deriv (k : 𝓢(Vec 2, ℝ)) (f : Vec 2 
   have hA : AEStronglyMeasurable (fun y => fderiv ℝ k (x - y)) volume :=
     (kd.continuous.comp (continuous_const.sub continuous_id)).aestronglyMeasurable
   have hD : AEStronglyMeasurable (fun y => (fderiv ℝ k (x - y)).smulRight (f y)) volume :=
-    (ContinuousLinearMap.smulRightL ℝ (Vec 2) E).continuous₂.comp_aestronglyMeasurable
+    (StrongDual.smulRightL ℝ (Vec 2) E).continuous₂.comp_aestronglyMeasurable
       (hA.prodMk hf.aestronglyMeasurable)
   have hi : Integrable (fun y => (fderiv ℝ k (x - y)).smulRight (f y)) := by
     apply (hf.norm.const_mul C).mono' hD

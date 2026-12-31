@@ -61,7 +61,7 @@ theorem hypersimplex_mixture {ρ : Fin M → ℝ} (hbox : ∀ i, 0 ≤ ρ i ∧ 
   let base : Conf M N := ⟨Finset.univ.map (Fin.castLEEmb hfill), by simp⟩
   let w : Fin M → ℝ := fun i => occF i base
   have w_eq (i : Fin M) : w i = if (i : ℕ) < N then 1 else 0 := by
-    have hm : i ∈ base.1 ↔ (i : ℕ) < N := by
+    have hm : i ∈ base.val ↔ (i : ℕ) < N := by
       simp only [base, Finset.mem_map, Finset.mem_univ, true_and, Fin.castLEEmb_apply]
       exact ⟨fun ⟨j, hj⟩ => hj ▸ j.isLt, fun hi => ⟨⟨i, hi⟩, rfl⟩⟩
     simp only [w, occF, hm]
@@ -79,7 +79,7 @@ theorem hypersimplex_mixture {ρ : Fin M → ℝ} (hbox : ∀ i, 0 ≤ ρ i ∧ 
   · have himage : Set.range (fun σ : Equiv.Perm (Fin M) => w ∘ σ) ⊆
         (↑(Finset.univ.image (fun s : Conf M N => fun i => occF i s)) : Set (Fin M → ℝ)) := by
       rintro _ ⟨σ, rfl⟩
-      let s : Conf M N := ⟨base.1.map σ.symm.toEmbedding, by rw [Finset.card_map, base.2]⟩
+      let s : Conf M N := ⟨base.val.map σ.symm.toEmbedding, by rw [Finset.card_map, base.property]⟩
       refine Finset.mem_image.mpr ⟨s, Finset.mem_univ _, ?_⟩
       funext i
       simp only [Function.comp_apply, w, occF, s, Finset.mem_map, Equiv.toEmbedding_apply,
@@ -90,7 +90,7 @@ theorem hypersimplex_mixture {ρ : Fin M → ℝ} (hbox : ∀ i, 0 ≤ ρ i ∧ 
       apply Subtype.ext
       ext i
       have h := congrFun hab i
-      by_cases ha : i ∈ a.1 <;> by_cases hb : i ∈ b.1 <;> simp_all [occF]
+      by_cases ha : i ∈ a.val <;> by_cases hb : i ∈ b.val <;> simp_all [occF]
     obtain ⟨μ, hn, ht, he⟩ := Finset.mem_convexHull'.mp (convexHull_mono himage horbit)
     have hinjOn : Set.InjOn (fun s : Conf M N => fun i => occF i s)
         (↑(Finset.univ : Finset (Conf M N)) : Set (Conf M N)) := hinjective.injOn

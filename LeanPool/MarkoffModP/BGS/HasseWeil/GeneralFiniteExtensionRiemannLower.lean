@@ -85,7 +85,7 @@ theorem infinitySupported_riemann_lower_of_monomial
   have hD : ∀ v, 0 ≤ D v := by
     intro v
     dsimp only [D, planeMonomialPoleBudget]
-    simp only [Finsupp.add_apply, Finsupp.nsmul_apply]
+    simp only [add_apply, smul_apply]
     exact add_nonneg
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L x v) n)
       (nsmul_nonneg (finiteExtensionPoleDivisor_effective K L y v) (b - 1))

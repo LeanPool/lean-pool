@@ -46,8 +46,8 @@ def Submodule.continuousEquivSubtypeMap {R M : Type*} [Semiring R] [AddCommMonoi
     [Module R M] [TopologicalSpace M] (p : Submodule R M) (q : Submodule R p) :
     q ≃L[R] q.map p.subtype where
   toLinearEquiv := p.equivSubtypeMap q
-  continuous_toFun := .codRestrict (continuous_subtype_val.comp continuous_subtype_val) _
-  continuous_invFun := .codRestrict (.codRestrict continuous_subtype_val _) _
+  continuous_toFun := .codRestrict (continuous_subtypeVal.comp continuous_subtypeVal) _
+  continuous_invFun := .codRestrict (.codRestrict continuous_subtypeVal _) _
 
 /-- Continuous linear equivalence from the top submodule to the ambient module. -/
 @[simps!]
@@ -55,7 +55,7 @@ def Submodule.topContinuousEquiv {R M : Type*} [Semiring R] [AddCommMonoid M]
     [Module R M] [TopologicalSpace M] :
     (⊤ : Submodule R M) ≃L[R] M where
   toLinearEquiv := topEquiv
-  continuous_toFun := continuous_subtype_val
+  continuous_toFun := continuous_subtypeVal
   continuous_invFun := continuous_id.subtype_mk _
 
 theorem ContinuousLinearEquiv.map_nhdsWithin_eq {R M N : Type*} [Semiring R]

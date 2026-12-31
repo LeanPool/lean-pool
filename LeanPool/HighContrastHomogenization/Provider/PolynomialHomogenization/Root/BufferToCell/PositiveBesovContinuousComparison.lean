@@ -231,10 +231,10 @@ private theorem cubeAmbientHilbertWspKernel_two_aestronglyMeasurable
 private theorem forceSobolevRegularity_of_hsNormSq_lt_top
     [NeZero d] (Q : TriadicCube d) (sF : FractionalOrder)
     (F : Vec d → Vec d)
-    (hBesov : ForceBesovRegularity Q sF.1 F)
+    (hBesov : ForceBesovRegularity Q sF.val F)
     (hFcube : MemVectorL2 (openCubeSet Q) F)
-    (hHs : hsNormSq (openCubeSet Q) sF.1 F < ⊤) :
-    Legacy.ForceSobolevRegularity Q sF.1 F := by
+    (hHs : hsNormSq (openCubeSet Q) sF.val F < ⊤) :
+    Legacy.ForceSobolevRegularity Q sF.val F := by
   intro i
   have hmem : MemLp (fun x => F x i) (2 : ℝ≥0∞)
       (normalizedCubeMeasure Q) := by
@@ -242,19 +242,19 @@ private theorem forceSobolevRegularity_of_hsNormSq_lt_top
   refine ⟨hmem, ?_⟩
   rw [Gagliardo.memWsp_iff]
   constructor
-  · exact scalarGagliardoKernel_aestronglyMeasurable Q sF.1 F
+  · exact scalarGagliardoKernel_aestronglyMeasurable Q sF.val F
       hBesov.memLp.aestronglyMeasurable (by
         simpa [cubeMeasure,
           volume_restrict_cubeSet_eq_volume_restrict_openCubeSet] using
             hFcube.aestronglyMeasurable) i
   · have hcoord :
-        (Gagliardo.cubeGagliardoESeminorm Q sF.1 (2 : ℝ≥0∞)
+        (Gagliardo.cubeGagliardoESeminorm Q sF.val (2 : ℝ≥0∞)
           (fun x => F x i)) ^ (2 : ℝ) ≤
           cubeCoordinateGagliardoPowerEnergy Q sF FiniteLpExponent.two F := by
       unfold cubeCoordinateGagliardoPowerEnergy
       exact Finset.single_le_sum (s := Finset.univ)
         (f := fun j : Fin d =>
-          (Gagliardo.cubeGagliardoESeminorm Q sF.1 (2 : ℝ≥0∞)
+          (Gagliardo.cubeGagliardoESeminorm Q sF.val (2 : ℝ≥0∞)
             (fun x => F x j)) ^ (2 : ℝ))
         (fun _j _ => zero_le)
         (Finset.mem_univ i)
@@ -269,21 +269,21 @@ private theorem forceSobolevRegularity_of_hsNormSq_lt_top
             hFcube.aestronglyMeasurable))
     have hfrac := cubeEuclideanWspESeminorm_two_sq_eq_fracSeminormSq
       Q sF F hFcube.aestronglyMeasurable
-    have hfrac_le : fracSeminormSq (openCubeSet Q) sF.1 F ≤
-        hsNormSq (openCubeSet Q) sF.1 F := by
+    have hfrac_le : fracSeminormSq (openCubeSet Q) sF.val F ≤
+        hsNormSq (openCubeSet Q) sF.val F := by
       unfold hsNormSq
       exact le_add_left le_rfl
     have hright :
         (d : ℝ≥0∞) * cubeEuclideanWspMetricComparisonConstant d
             FiniteLpExponent.two *
-          fracSeminormSq (openCubeSet Q) sF.1 F < ⊤ := by
+          fracSeminormSq (openCubeSet Q) sF.val F < ⊤ := by
       exact ENNReal.mul_lt_top
         (ENNReal.mul_lt_top (by simp)
           (cubeEuclideanWspMetricComparisonConstant_lt_top d
             FiniteLpExponent.two))
         (lt_of_le_of_lt hfrac_le hHs)
     have hpow :
-        (Gagliardo.cubeGagliardoESeminorm Q sF.1 (2 : ℝ≥0∞)
+        (Gagliardo.cubeGagliardoESeminorm Q sF.val (2 : ℝ≥0∞)
           (fun x => F x i)) ^ (2 : ℝ) < ⊤ := by
       refine lt_of_le_of_lt (hcoord.trans (hamb.trans ?_)) hright
       calc
@@ -297,7 +297,7 @@ private theorem forceSobolevRegularity_of_hsNormSq_lt_top
           mul_le_mul_right heuc _
         _ = (d : ℝ≥0∞) *
             cubeEuclideanWspMetricComparisonConstant d FiniteLpExponent.two *
-              fracSeminormSq (openCubeSet Q) sF.1 F := by
+              fracSeminormSq (openCubeSet Q) sF.val F := by
           norm_num only [FiniteLpExponent.two_exponent, ENNReal.toReal_ofNat]
           rw [ENNReal.rpow_two, hfrac]
           ring_nf
@@ -340,19 +340,19 @@ private theorem cube_hsScale_eq_ofReal [NeZero d]
 
 private theorem positive_sobolev_square_le_fractional_energy
     [NeZero d] (Q : TriadicCube d) (sF : FractionalOrder) (F : Vec d → Vec d)
-    (hBesov : ForceBesovRegularity Q sF.1 F)
+    (hBesov : ForceBesovRegularity Q sF.val F)
     (hFcube : MemVectorL2 (openCubeSet Q) F)
-    (hSob : Legacy.ForceSobolevRegularity Q sF.1 F)
-    (hW2top : fracSeminormSq (openCubeSet Q) sF.1 F ≠ ⊤) :
-    (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.1 F) ^ 2 ≤
-      (cubeScaleFactor Q) ^ (2 * sF.1) *
+    (hSob : Legacy.ForceSobolevRegularity Q sF.val F)
+    (hW2top : fracSeminormSq (openCubeSet Q) sF.val F ≠ ⊤) :
+    (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.val F) ^ 2 ≤
+      (cubeScaleFactor Q) ^ (2 * sF.val) *
         ((d : ℝ) ^ 2 *
           (cubeEuclideanWspMetricComparisonConstant d FiniteLpExponent.two).toReal *
-          (fracSeminormSq (openCubeSet Q) sF.1 F).toReal) := by
+          (fracSeminormSq (openCubeSet Q) sF.val F).toReal) := by
   let ell : ℝ := cubeScaleFactor Q
   let M : ℝ := (cubeEuclideanWspMetricComparisonConstant d
     FiniteLpExponent.two).toReal
-  let W2 : ℝ≥0∞ := fracSeminormSq (openCubeSet Q) sF.1 F
+  let W2 : ℝ≥0∞ := fracSeminormSq (openCubeSet Q) sF.val F
   have hell : 0 < ell := cubeScaleFactor_pos' Q
   have hcoord := cubeCoordinateGagliardoPowerEnergy_le_dimension_mul_ambientHilbert
     Q sF FiniteLpExponent.two F
@@ -392,7 +392,7 @@ private theorem positive_sobolev_square_le_fractional_energy
         (cubeEuclideanWspMetricComparisonConstant_lt_top d FiniteLpExponent.two))
       (lt_top_iff_ne_top.mpr hW2top))).ne
   let G : Fin d → ℝ := fun i =>
-    Gagliardo.cubeGagliardoSeminorm Q sF.1 (2 : ℝ≥0∞) (fun x => F x i)
+    Gagliardo.cubeGagliardoSeminorm Q sF.val (2 : ℝ≥0∞) (fun x => F x i)
   have hGnonneg : ∀ i, 0 ≤ G i := fun _ => ENNReal.toReal_nonneg
   have hsumSq : (∑ i, G i) ^ 2 ≤ (d : ℝ) * ∑ i, (G i) ^ 2 := by
     simpa [Finset.card_univ, Fintype.card_fin] using
@@ -426,25 +426,25 @@ private theorem positive_sobolev_square_le_fractional_energy
         mul_le_mul_of_nonneg_left hCoordRealLe (Nat.cast_nonneg d)
       _ = (d : ℝ) ^ 2 * M * W2.toReal := by ring_nf
   have hWformula :
-      Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.1 F =
-        ell ^ sF.1 * ∑ i, G i := by
+      Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.val F =
+        ell ^ sF.val * ∑ i, G i := by
     unfold Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo
       cubeBesovScaleWeight
     dsimp only [ell, G]
     congr 1
     ring_nf
   have hWSq :
-      (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.1 F) ^ 2 ≤
-        ell ^ (2 * sF.1) * ((d : ℝ) ^ 2 * M * W2.toReal) := by
+      (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.val F) ^ 2 ≤
+        ell ^ (2 * sF.val) * ((d : ℝ) ^ 2 * M * W2.toReal) := by
     rw [hWformula, mul_pow]
-    have hscale0 : 0 ≤ ell ^ (2 * sF.1) := Real.rpow_nonneg hell.le _
+    have hscale0 : 0 ≤ ell ^ (2 * sF.val) := Real.rpow_nonneg hell.le _
     calc
-      (ell ^ sF.1) ^ 2 * (∑ i, G i) ^ 2 =
-          ell ^ (2 * sF.1) * (∑ i, G i) ^ 2 := by
+      (ell ^ sF.val) ^ 2 * (∑ i, G i) ^ 2 =
+          ell ^ (2 * sF.val) * (∑ i, G i) ^ 2 := by
         rw [← Real.rpow_natCast, ← Real.rpow_mul hell.le]
         congr 2
         ring_nf
-      _ ≤ ell ^ (2 * sF.1) * ((d : ℝ) ^ 2 * M * W2.toReal) :=
+      _ ≤ ell ^ (2 * sF.val) * ((d : ℝ) ^ 2 * M * W2.toReal) :=
         mul_le_mul_of_nonneg_left hsumLe hscale0
   exact hWSq
 
@@ -453,17 +453,17 @@ fractional square, with the exact side-length factor exposed. -/
 theorem positiveBesovNorm_sq_le_continuousFractionalSquare
     [NeZero d] (Q : TriadicCube d) (sF : FractionalOrder)
     (F : Vec d → Vec d)
-    (hBesov : ForceBesovRegularity Q sF.1 F)
+    (hBesov : ForceBesovRegularity Q sF.val F)
     (hFcube : MemVectorL2 (openCubeSet Q) F) :
     ENNReal.ofReal
-        (scaleNormalizedPositiveBesovVectorNormTwo Q sF.1 F) ^ 2 ≤
+        (scaleNormalizedPositiveBesovVectorNormTwo Q sF.val F) ^ 2 ≤
       ENNReal.ofReal (positiveBesovContinuousComparisonConstant d) *
-        ENNReal.ofReal ((cubeScaleFactor Q) ^ (2 * sF.1)) *
-          hsNormSq (openCubeSet Q) sF.1 F := by
-  let E : ℝ≥0∞ := hsNormSq (openCubeSet Q) sF.1 F
+        ENNReal.ofReal ((cubeScaleFactor Q) ^ (2 * sF.val)) *
+          hsNormSq (openCubeSet Q) sF.val F := by
+  let E : ℝ≥0∞ := hsNormSq (openCubeSet Q) sF.val F
   let L : ℝ≥0∞ := eVolumeAverage (openCubeSet Q)
     (fun x => ENNReal.ofReal (vecNormSq (F x)))
-  let W2 : ℝ≥0∞ := fracSeminormSq (openCubeSet Q) sF.1 F
+  let W2 : ℝ≥0∞ := fracSeminormSq (openCubeSet Q) sF.val F
   let ell : ℝ := cubeScaleFactor Q
   let K : ℝ := (3 : ℝ) ^ ((d : ℝ) / 2) *
     Book.Ch01.Legacy.wspVsBsppConstant d
@@ -475,35 +475,35 @@ theorem positiveBesovNorm_sq_le_continuousFractionalSquare
   have hC : 0 < positiveBesovContinuousComparisonConstant d :=
     positiveBesovContinuousComparisonConstant_pos d
   by_cases hEtop : E = ⊤
-  · have hscale : 0 < ell ^ (2 * sF.1) := Real.rpow_pos_of_pos hell _
+  · have hscale : 0 < ell ^ (2 * sF.val) := Real.rpow_pos_of_pos hell _
     change _ ≤ ENNReal.ofReal (positiveBesovContinuousComparisonConstant d) *
-      ENNReal.ofReal (ell ^ (2 * sF.1)) * E
+      ENNReal.ofReal (ell ^ (2 * sF.val)) * E
     rw [hEtop]
     simp [hscale, hC]
   have hElt : E < ⊤ := lt_top_iff_ne_top.mpr hEtop
-  have hSob : Legacy.ForceSobolevRegularity Q sF.1 F :=
+  have hSob : Legacy.ForceSobolevRegularity Q sF.val F :=
     forceSobolevRegularity_of_hsNormSq_lt_top Q sF F hBesov hFcube hElt
-  have hLle : L ≤ E * ENNReal.ofReal (ell ^ (2 * sF.1)) := by
-    have hterm : ENNReal.ofReal (ell ^ (-2 * sF.1)) * L ≤ E := by
+  have hLle : L ≤ E * ENNReal.ofReal (ell ^ (2 * sF.val)) := by
+    have hterm : ENNReal.ofReal (ell ^ (-2 * sF.val)) * L ≤ E := by
       dsimp only [E, L]
       unfold hsNormSq
-      rw [cube_hsScale_eq_ofReal Q sF.1]
+      rw [cube_hsScale_eq_ofReal Q sF.val]
       exact le_add_right le_rfl
-    have hcancel : ENNReal.ofReal (ell ^ (2 * sF.1)) *
-        ENNReal.ofReal (ell ^ (-2 * sF.1)) = 1 := by
+    have hcancel : ENNReal.ofReal (ell ^ (2 * sF.val)) *
+        ENNReal.ofReal (ell ^ (-2 * sF.val)) = 1 := by
       rw [← ENNReal.ofReal_mul (Real.rpow_nonneg hell.le _),
         ← Real.rpow_add hell]
       ring_nf
       simp only [Real.rpow_zero, ENNReal.ofReal_one]
     calc
       L = 1 * L := by rw [one_mul]
-      _ = (ENNReal.ofReal (ell ^ (2 * sF.1)) *
-          ENNReal.ofReal (ell ^ (-2 * sF.1))) * L := by rw [hcancel]
-      _ = ENNReal.ofReal (ell ^ (2 * sF.1)) *
-          (ENNReal.ofReal (ell ^ (-2 * sF.1)) * L) := mul_assoc _ _ _
-      _ ≤ ENNReal.ofReal (ell ^ (2 * sF.1)) * E :=
+      _ = (ENNReal.ofReal (ell ^ (2 * sF.val)) *
+          ENNReal.ofReal (ell ^ (-2 * sF.val))) * L := by rw [hcancel]
+      _ = ENNReal.ofReal (ell ^ (2 * sF.val)) *
+          (ENNReal.ofReal (ell ^ (-2 * sF.val)) * L) := mul_assoc _ _ _
+      _ ≤ ENNReal.ofReal (ell ^ (2 * sF.val)) * E :=
         mul_le_mul_right hterm _
-      _ = E * ENNReal.ofReal (ell ^ (2 * sF.1)) := mul_comm _ _
+      _ = E * ENNReal.ofReal (ell ^ (2 * sF.val)) := mul_comm _ _
   have hW2le : W2 ≤ E := by
     dsimp only [W2, E]
     unfold hsNormSq
@@ -519,8 +519,8 @@ theorem positiveBesovNorm_sq_le_continuousFractionalSquare
     have hmean0 := ENNReal.toReal_mono hLtop
       (by simpa only [L] using hmeanENN)
     simpa [ENNReal.toReal_ofReal (vecNormSq_nonneg _)] using hmean0
-  have hLreal : L.toReal ≤ ell ^ (2 * sF.1) * E.toReal := by
-    have hrightTop : E * ENNReal.ofReal (ell ^ (2 * sF.1)) ≠ ⊤ :=
+  have hLreal : L.toReal ≤ ell ^ (2 * sF.val) * E.toReal := by
+    have hrightTop : E * ENNReal.ofReal (ell ^ (2 * sF.val)) ≠ ⊤ :=
       (ENNReal.mul_lt_top hElt ENNReal.ofReal_lt_top).ne
     have := ENNReal.toReal_mono hrightTop hLle
     simpa [ENNReal.toReal_mul, ENNReal.toReal_ofReal
@@ -534,79 +534,79 @@ theorem positiveBesovNorm_sq_le_continuousFractionalSquare
   have hMnonneg : 0 ≤ M := ENNReal.toReal_nonneg
   have hSemi :=
     Book.Ch03.Legacy.scaleNormalizedPositiveBesovVectorSeminormTwo_le_const_mul_sobolev
-      Q F sF.2.1 sF.2.2.le hSob
+      Q F sF.property.1 sF.property.2.le hSob
   have hSeminonneg : 0 ≤ scaleNormalizedPositiveBesovVectorSeminormTwo
-      Q sF.1 F :=
+      Q sF.val F :=
     scaleNormalizedPositiveBesovVectorSeminormTwo_nonneg_of_forceBesovRegularity
       hBesov
   have hWnonneg : 0 ≤ Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo
-      Q sF.1 F := Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo_nonneg Q sF.1 F
+      Q sF.val F := Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo_nonneg Q sF.val F
   have hSemiSq :
-      scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.1 F ^ 2 ≤
+      scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.val F ^ 2 ≤
         K ^ 2 *
           (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo
-            Q sF.1 F) ^ 2 := by
+            Q sF.val F) ^ 2 := by
     have hp := pow_le_pow_left₀ hSeminonneg hSemi 2
     simpa only [K, mul_pow] using hp
   have hWSq :
-      (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.1 F) ^ 2 ≤
-        ell ^ (2 * sF.1) * ((d : ℝ) ^ 2 * M * W2.toReal) :=
+      (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo Q sF.val F) ^ 2 ≤
+        ell ^ (2 * sF.val) * ((d : ℝ) ^ 2 * M * W2.toReal) :=
     positive_sobolev_square_le_fractional_energy Q sF F hBesov hFcube hSob hW2top
   have hBsemi :
-      scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.1 F ^ 2 ≤
-        K ^ 2 * (ell ^ (2 * sF.1) *
+      scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.val F ^ 2 ≤
+        K ^ 2 * (ell ^ (2 * sF.val) *
           ((d : ℝ) ^ 2 * M * E.toReal)) := by
     calc
-      scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.1 F ^ 2 ≤
+      scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.val F ^ 2 ≤
           K ^ 2 *
             (Legacy.scaleNormalizedPositiveSobolevVectorSeminormTwo
-              Q sF.1 F) ^ 2 := hSemiSq
-      _ ≤ K ^ 2 * (ell ^ (2 * sF.1) *
+              Q sF.val F) ^ 2 := hSemiSq
+      _ ≤ K ^ 2 * (ell ^ (2 * sF.val) *
           ((d : ℝ) ^ 2 * M * W2.toReal)) :=
         mul_le_mul_of_nonneg_left hWSq (sq_nonneg K)
-      _ ≤ K ^ 2 * (ell ^ (2 * sF.1) *
+      _ ≤ K ^ 2 * (ell ^ (2 * sF.val) *
           ((d : ℝ) ^ 2 * M * E.toReal)) := by
         gcongr
   have hmeanSq : (Real.sqrt (vecNormSq (cubeAverageVec Q F))) ^ 2 ≤
-      ell ^ (2 * sF.1) * E.toReal := by
+      ell ^ (2 * sF.val) * E.toReal := by
     rw [Real.sq_sqrt (vecNormSq_nonneg _)]
     exact hmean.trans hLreal
   have hreal :
-      (scaleNormalizedPositiveBesovVectorNormTwo Q sF.1 F) ^ 2 ≤
+      (scaleNormalizedPositiveBesovVectorNormTwo Q sF.val F) ^ 2 ≤
         positiveBesovContinuousComparisonConstant d *
-          ell ^ (2 * sF.1) * E.toReal := by
+          ell ^ (2 * sF.val) * E.toReal := by
     unfold scaleNormalizedPositiveBesovVectorNormTwo
     calc
       (Real.sqrt (vecNormSq (cubeAverageVec Q F)) +
-          scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.1 F) ^ 2 ≤
+          scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.val F) ^ 2 ≤
           2 * ((Real.sqrt (vecNormSq (cubeAverageVec Q F))) ^ 2 +
-            scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.1 F ^ 2) :=
+            scaleNormalizedPositiveBesovVectorSeminormTwo Q sF.val F ^ 2) :=
         add_sq_le
-      _ ≤ 2 * (ell ^ (2 * sF.1) * E.toReal +
-          K ^ 2 * (ell ^ (2 * sF.1) *
+      _ ≤ 2 * (ell ^ (2 * sF.val) * E.toReal +
+          K ^ 2 * (ell ^ (2 * sF.val) *
             ((d : ℝ) ^ 2 * M * E.toReal))) := by
         gcongr
       _ = positiveBesovContinuousComparisonConstant d *
-          ell ^ (2 * sF.1) * E.toReal := by
+          ell ^ (2 * sF.val) * E.toReal := by
         unfold positiveBesovContinuousComparisonConstant
         dsimp only [K, M]
         ring_nf
   have hBnonneg : 0 ≤
-      scaleNormalizedPositiveBesovVectorNormTwo Q sF.1 F := by
+      scaleNormalizedPositiveBesovVectorNormTwo Q sF.val F := by
     unfold scaleNormalizedPositiveBesovVectorNormTwo
     exact add_nonneg (Real.sqrt_nonneg _) hSeminonneg
   calc
     ENNReal.ofReal
-        (scaleNormalizedPositiveBesovVectorNormTwo Q sF.1 F) ^ 2 =
+        (scaleNormalizedPositiveBesovVectorNormTwo Q sF.val F) ^ 2 =
       ENNReal.ofReal
-        ((scaleNormalizedPositiveBesovVectorNormTwo Q sF.1 F) ^ 2) := by
+        ((scaleNormalizedPositiveBesovVectorNormTwo Q sF.val F) ^ 2) := by
         rw [ENNReal.ofReal_pow hBnonneg]
     _ ≤
       ENNReal.ofReal
         (positiveBesovContinuousComparisonConstant d *
-          ell ^ (2 * sF.1) * E.toReal) := ENNReal.ofReal_le_ofReal hreal
+          ell ^ (2 * sF.val) * E.toReal) := ENNReal.ofReal_le_ofReal hreal
     _ = ENNReal.ofReal (positiveBesovContinuousComparisonConstant d) *
-        ENNReal.ofReal (ell ^ (2 * sF.1)) * E := by
+        ENNReal.ofReal (ell ^ (2 * sF.val)) * E := by
       rw [ENNReal.ofReal_mul
           (mul_nonneg hC.le (Real.rpow_nonneg hell.le _)),
         ENNReal.ofReal_mul hC.le,

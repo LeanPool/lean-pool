@@ -66,15 +66,16 @@ def ν := (#(parameters.κω × parameters.κωEquinumerousSubsets)).ord
 def γX : parameters.ν.ToType ≃ parameters.κω × parameters.κωEquinumerousSubsets :=
   Cardinal.eq.mp (mk_ord_toType _) |>.some
 /-- The `γ` declaration. -/
-def γ (α : parameters.ν.ToType) : parameters.M := (parameters.γX α).1.1
+def γ (α : parameters.ν.ToType) : parameters.M := (parameters.γX α).1.val
 /-- The `X` declaration. -/
-def X (α : parameters.ν.ToType) : parameters.M := (parameters.γX α).2.1
+def X (α : parameters.ν.ToType) : parameters.M := (parameters.γX α).2.val
 
-lemma γ_mem_κω (α : parameters.ν.ToType) : parameters.γ α ∈ parameters.κω := (parameters.γX α).1.2
+lemma γ_mem_κω (α : parameters.ν.ToType) : parameters.γ α ∈ parameters.κω :=
+  (parameters.γX α).1.property
 lemma X_subset_κω (α : parameters.ν.ToType) : parameters.X α ⊆ parameters.κω :=
-  (parameters.γX α).2.2.1
+  (parameters.γX α).2.property.1
 lemma card_X_eq_card_κω (α : parameters.ν.ToType) : #(parameters.X α) = #parameters.κω :=
-  (parameters.γX α).2.2.2
+  (parameters.γX α).2.property.2
 
 lemma card_ωₘ : #(ωₘ : parameters.M) = ℵ₀ := by
   have := (omegaEquiv (M₀ := parameters.M)).lift_cardinal_eq
@@ -99,13 +100,13 @@ lemma bddAbove_ordinal_κ :
   rfl
 
 lemma κω_eq_ordinal_sSup : parameters.κω =
-    (⨆ n : ℕ, (⟨parameters.κ n, isOrdinal_crit_iter _⟩ : Ordinals parameters.M)).1 := by
+    (⨆ n : ℕ, (⟨parameters.κ n, isOrdinal_crit_iter _⟩ : Ordinals parameters.M)).val := by
   rw [κω, comOrdinals.map_iSup Subtype.val]
   exact bddAbove_ordinal_κ
 
 lemma κ_mem_κω (n : ℕ) : parameters.κ n ∈ parameters.κω := by
   erw [show parameters.κ n =
-      (⟨parameters.κ n, isOrdinal_crit_iter _⟩ : Ordinals parameters.M).1 from rfl,
+      (⟨parameters.κ n, isOrdinal_crit_iter _⟩ : Ordinals parameters.M).val from rfl,
     κω_eq_ordinal_sSup, IsOrdinal.mem_iff_lt (Subtype.property _) (Subtype.property _),
     Subtype.coe_lt_coe, lt_ciSup_iff bddAbove_ordinal_κ]
   refine ⟨n + 1, ?_⟩
@@ -136,7 +137,7 @@ lemma isOrdinal_κω : IsOrdinal parameters.κω := by
 lemma exists_lt_κ {α : parameters.M} (hα : α ∈ parameters.κω) : ∃ n, α < parameters.κ n := by
   have ord_α := isOrdinal_κω.mem hα
   rw [ord_α.mem_iff_lt isOrdinal_κω, κω_eq_ordinal_sSup,
-    show α = (⟨α, ord_α⟩ : Ordinals parameters.M).1 from rfl, Subtype.coe_lt_coe] at hα
+    show α = (⟨α, ord_α⟩ : Ordinals parameters.M).val from rfl, Subtype.coe_lt_coe] at hα
   obtain ⟨_, ⟨⟨n, ⟨_⟩⟩, hn⟩⟩ := exists_lt_of_lt_csSup' hα
   exact ⟨n, hn⟩
 
@@ -170,7 +171,7 @@ instance : Nonempty (parameters.ν.ToType) := by simp [ν]
 
 /-- The `s` declaration. -/
 def s (α : parameters.ν.ToType) : ℕ → parameters.κω := by
-  have s' (β : Set.Iio α) : ℕ → parameters.κω := s β.1
+  have s' (β : Set.Iio α) : ℕ → parameters.κω := s (Subtype.val β)
   suffices {x : ℕ → parameters.κω |
       (∀ n, ↑(x n) ∈ parameters.X α) ∧ ∀ β, s' β ≠ x}.Nonempty from this.some
   convert_to ({x : ℕ → parameters.κω | ∀ n, ↑(x n) ∈ parameters.X α} \ Set.range s').Nonempty
@@ -183,7 +184,9 @@ def s (α : parameters.ν.ToType) : ℕ → parameters.κω := by
     have equivType :
         {x : ℕ → parameters.κω | ∀ n, ↑(x n) ∈ parameters.X α} ≃ (ℕ → parameters.X α) := {
       toFun := fun | ⟨x, hx⟩, n => ⟨x n, hx n⟩,
-      invFun := fun | x => ⟨fun n => ⟨↑(x n), X_subset_κω _ (x n).2⟩, fun n => (x n).2⟩,
+      invFun := fun | x =>
+                    ⟨fun n => ⟨↑(x n), X_subset_κω _ (x n).property⟩,
+                      fun n => (x n).property⟩,
     }
     rw [← mul_def, equivType.cardinal_eq, mk_arrow,
       card_X_eq_card_κω, mk_nat, Cardinal.lift_id', lift_aleph0,
@@ -191,7 +194,7 @@ def s (α : parameters.ν.ToType) : ℕ → parameters.κω := by
       sup_le_iff, and_iff_right (self_le_power _ (by simp))]
     exact card_κωEquinumerousSubsets_le
 termination_by α
-decreasing_by exact β.2
+decreasing_by exact β.property
 
 lemma injective_s : Injective parameters.s := by
   intro α β s_eq
@@ -201,13 +204,14 @@ lemma injective_s : Injective parameters.s := by
     · exact this s_eq.symm (lt_of_le_of_ne (not_lt.mp lt) eq.symm) |>.symm
   · nth_rw 2 [s] at s_eq
     generalize_proofs _ hβ at s_eq
-    dsimp only at hβ
+    specialize hβ (fun β => parameters.s (Subtype.val β))
     exact (hβ.some_mem.2 ⟨_, lt⟩ s_eq).elim
 
-lemma s_mem_X : ∀ α n, (parameters.s α n).1 ∈ parameters.X α := by
+lemma s_mem_X : ∀ α n, (parameters.s α n).val ∈ parameters.X α := by
   intro α n
-  simp only [s]
+  rw [s]
   generalize_proofs _ hα
+  specialize hα (fun β => parameters.s (Subtype.val β))
   exact hα.some_mem.1 n
 
 /-- The `f` declaration. -/
@@ -216,7 +220,7 @@ def f (x : ℕ → parameters.κω) : parameters.κω := ⟨parameters.γ (param
 def fSet : parameters.M := funcToSet fun x => parameters.f (setToFunc x ∘ omegaEquiv.symm)
 
 lemma fSet_mem : parameters.fSet ∈ Func (Func ωₘ parameters.κω) parameters.κω :=
-  (funcEquiv.symm fun x => parameters.f (funcEquiv x ∘ omegaEquiv.symm)).2
+  (funcEquiv.symm fun x => parameters.f (funcEquiv x ∘ omegaEquiv.symm)).property
 
 lemma funcToSet_subset {A B C : parameters.M} {f : A → B} (hsub : B ⊆ C) :
     funcToSet f = funcToSet (injSubset hsub ∘ f) := by
@@ -228,7 +232,7 @@ lemma funcToSet_subset {A B C : parameters.M} {f : A → B} (hsub : B ⊆ C) :
   · rintro ⟨⟨hpair, hfst, _⟩, hx, heq⟩
     refine ⟨⟨hpair, hfst, ?_⟩, hx, heq⟩
     rw [← heq]
-    exact (f ⟨fst x, hx⟩).2
+    exact (f ⟨fst x, hx⟩).property
 
 lemma funcToSet_mem_Func_of_subset {A B C : parameters.M} {f : A → B} (hsub : B ⊆ C) :
     funcToSet f ∈ Func A C := by
@@ -246,7 +250,7 @@ lemma f_s_eq_γ {α : parameters.ν.ToType} : ↑(parameters.f (parameters.s α)
   generalize_proofs hne_ν _ hne_s γ_mem
   dsimp only
   congr 1
-  suffices parameters.s α = hne_s.some by
+  suffices parameters.s α = (hne_s (fun β => parameters.s (Subtype.val β))).some by
     apply_fun parameters.s
     · rwa [Function.invFun_eq ⟨_, this⟩, eq_comm]
     · exact injective_s
@@ -343,7 +347,7 @@ lemma crit_not_in_range_j_f :
   rw [forall_func]
   intro f
   have (n : (ωₘ : parameters.M)) : ∃ α : parameters.κω, parameters.j α = f n := by
-    have := (mem_separate_iff _).mp (f n).2
+    have := (mem_separate_iff _).mp (f n).property
     rcases this with ⟨hf, α, hα⟩
     refine ⟨⟨α, ?_⟩, hα⟩
     rwa [← hα, ← j_κω, Membership.mem.elementarity] at hf
@@ -388,7 +392,7 @@ theorem kunen_inconsistency_vonNeumann
       bddAbove_crit_iter := ?_
     }
     · exact params.kunen_inconsistency
-    · rw [show (Set.range fun n => (κ n).1) = (·.1) '' Set.range κ by
+    · rw [show (Set.range fun n => (κ n).val) = (·.val) '' Set.range κ by
         rw [← Set.range_comp]; rfl, comOrdinals.bddAbove_iff]
       rw [← WithTop.coe_lt_coe, ← maxOrdinal_vonNeumann (μ := μ)] at hα
       obtain ⟨β, hβ⟩ := exists_toOrdinal_eq hα

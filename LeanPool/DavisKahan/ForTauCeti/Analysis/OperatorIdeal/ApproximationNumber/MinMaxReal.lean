@@ -241,7 +241,7 @@ theorem exists_linearIndependent_lowerBound_of_lt_approximationNumber_real
   have hVle : V ≤ W := by
     apply Submodule.span_le.mpr
     rintro x ⟨i, rfl⟩
-    exact (f i).2
+    exact (f i).property
   refine ⟨u, hru, v, hv, ?_⟩
   intro x hxV
   have hxW : x ∈ W := hVle hxV

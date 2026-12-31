@@ -23,7 +23,7 @@ namespace TopologyByExample.DeletedTychonoffPlank
 theorem isClosedEmbedding_mkCoe_infty :
     IsClosedEmbedding (fun x : OmegaOne ↦ mkCoe x ∞) := by
   refine ⟨IsEmbedding.of_comp (continuous_mkCoe_left _)
-    (continuous_fst.comp continuous_subtype_val) isOpenEmbedding_coe.isEmbedding, ?_⟩
+    (continuous_fst.comp continuous_subtypeVal) isOpenEmbedding_coe.isEmbedding, ?_⟩
   have he : range (fun x : OmegaOne ↦ mkCoe x ∞) =
       (fun z : DeletedTychonoffPlank ↦ z.val.2) ⁻¹' {∞} := by
     ext ⟨⟨x, y⟩, hz⟩
@@ -37,7 +37,7 @@ theorem isClosedEmbedding_mkCoe_infty :
       | infty => exact (hz rfl).elim
       | coe a => exact ⟨a, rfl⟩
   rw [he]
-  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- The deleted Tychonoff plank is not metacompact. -/
 theorem not_metacompactSpace : ¬ MetacompactSpace DeletedTychonoffPlank := by

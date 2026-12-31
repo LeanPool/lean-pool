@@ -52,7 +52,7 @@ theorem infra_83_bm_elem_rep_label_general {K : AbstractElementaryClass.{u}} {S 
     ((SL.repTag 2 y.1 u.label).formula₁ t)
   simp only [Language.Formula.realize_rel₁] at htr
   have hSamp := htr.mp (by simpa [EvalCol83G.tH, ht] using htag)
-  have htv : B.tv s t = Language.Term.realize (fun p => B.base (B.φ p.1.1) p.2) t := rfl
+  have htv : B.tv s t = Language.Term.realize (fun p => B.base (B.φ p.1.val) p.2) t := rfl
   rw [← htv, ← hys t ht] at hSamp
   exact huniq u.label hSamp
 

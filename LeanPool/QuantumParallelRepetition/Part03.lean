@@ -1700,8 +1700,7 @@ private theorem dSVDensityRationalMixedSpectralAtomBlock_eq_projectorProduct
   unfold dSVDensityRationalMixedSpectralAtomBlock
     dSVDensityRationalLeftProjectiveThresholdPOVM
     dSVDensityRationalProjectiveThresholdPOVM
-    spectralPartitionPOVM
-  simp only [Finset.sum_filter]
+  simp only [spectralPartitionPOVM_effect, Finset.sum_filter]
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
@@ -7012,9 +7011,7 @@ theorem matrixLogEntropy_weighted_jensen_posSemidef
   let hM : M.PosSemidef := by
     rw [← mean]
     exact weighted_positive_matrix_mean weight F nonnegative positive
-  have hgap := finite_purification_log_entropy_jensen
-    weight F M nonnegative normalized mean positive
-  change
+  have hgap :
     ((∑ i : ι, weight i •
         cfc (fun z : ℝ => z * Real.log z) (F i)) -
       cfc (fun z : ℝ => z * Real.log z) M -
@@ -7022,8 +7019,9 @@ theorem matrixLogEntropy_weighted_jensen_posSemidef
         ((finitePurificationMatrix F M positive hM i -
             meanFinitePurificationMatrix F M positive hM).conjTranspose *
           (finitePurificationMatrix F M positive hM i -
-            meanFinitePurificationMatrix F M positive hM)))).PosSemidef
-    at hgap
+            meanFinitePurificationMatrix F M positive hM)))).PosSemidef :=
+    finite_purification_log_entropy_jensen
+      weight F M nonnegative normalized mean positive
   have hvariance :
       (∑ i : ι, weight i •
         ((finitePurificationMatrix F M positive hM i -

@@ -428,7 +428,7 @@ theorem inner_reflectionResidualCorner (K : H →L[ℂ] H) (u : Uᗮ) (v : U) :
   have h2 : ⟪u, reflectionResidualCorner U K v⟫_ℂ =
       ⟪(u : H), ((reflectionResidualCorner U K v : Uᗮ) : H)⟫_ℂ := rfl
   rw [h2, h, ← Submodule.inner_starProjection_left_eq_right,
-    Submodule.starProjection_eq_self_iff.mpr u.2]
+    Submodule.starProjection_eq_self_iff.mpr u.property]
 
 omit [CompleteSpace H] in
 /-- A linear combination of a family inside a subspace has the same norm read in

@@ -89,12 +89,12 @@ theorem orthogonalDirectSumMatrix_properties (p q : ℕ) :
     cases e i <;> cases e j <;>
       dsimp only [Matrix.fromBlocks, Matrix.of_apply, Sum.elim_inl, Sum.elim_inr]
     · have hval : Continuous (fun A : Matrix.orthogonalGroup (Fin p) ℝ ↦
-          (A.val : Matrix (Fin p) (Fin p) ℝ)) := continuous_subtype_val
+          (A.val : Matrix (Fin p) (Fin p) ℝ)) := continuous_subtypeVal
       exact ((continuous_apply _).comp ((continuous_apply _).comp hval)).comp continuous_fst
     · exact continuous_const
     · exact continuous_const
     · have hval : Continuous (fun A : Matrix.orthogonalGroup (Fin q) ℝ ↦
-          (A.val : Matrix (Fin q) (Fin q) ℝ)) := continuous_subtype_val
+          (A.val : Matrix (Fin q) (Fin q) ℝ)) := continuous_subtypeVal
       exact ((continuous_apply _).comp ((continuous_apply _).comp hval)).comp continuous_snd
 
 /-- The standard continuous inclusion of two orthogonal groups by ordered direct sum. -/

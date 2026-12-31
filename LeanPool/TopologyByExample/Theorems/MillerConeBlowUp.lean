@@ -76,7 +76,7 @@ theorem widelyConnectedSpace_compl_singleton {X : Type*} [TopologicalSpace X] [T
       intro x hx y hy
       exact Subtype.ext (hsub (mem_image_of_mem _ hx) (mem_image_of_mem _ hy))
     have hd := WidelyConnectedSpace.dense_of_preconnected (Subtype.val '' S)
-      (hS.image Subtype.val continuous_subtype_val.continuousOn) hnon
+      (hS.image Subtype.val continuous_subtypeVal.continuousOn) hnon
     intro x
     exact hd x.val
 
@@ -102,7 +102,7 @@ private theorem isLocallyDenseInStrip_sdiff_finite {δ F : Set MillerPlane.carri
   refine ⟨x, l, r, c, d, hl, hr, hc, hcd, hd, fun p hp ↦ ?_⟩
   let W : Set MillerPlane.carrier :=
     (Subtype.val : MillerPlane.carrier → ℝ × ℝ) ⁻¹' (Ioo l r ×ˢ Ioo c d)
-  have hWo : IsOpen W := (isOpen_Ioo.prod isOpen_Ioo).preimage continuous_subtype_val
+  have hWo : IsOpen W := (isOpen_Ioo.prod isOpen_Ioo).preimage continuous_subtypeVal
   rw [mem_closure_iff]
   intro U hUo hpU
   have hUW : IsOpen (U ∩ W) := hUo.inter hWo
@@ -249,7 +249,7 @@ theorem isPreconnected_compl_pair (hCH : continuum.{0} = aleph 1)
       · rintro ⟨hxp, hxq⟩
         exact ⟨⟨x, hxp⟩, fun h ↦ hxq (congrArg Subtype.val h), rfl⟩
     rw [← himg]
-    exact hpc.image Subtype.val continuous_subtype_val.continuousOn
+    exact hpc.image Subtype.val continuous_subtypeVal.continuousOn
 
 end MillerBiconnectedSet
 
@@ -415,7 +415,7 @@ theorem continuous_rayMap {D : Type*} [TopologicalSpace D] (d : D) :
     have hf : Continuous f :=
       UniformCone.continuous_of.comp
         (continuous_const.prodMk
-          ((continuous_subtype_val.min continuous_const).subtype_mk _))
+          ((continuous_subtypeVal.min continuous_const).subtype_mk _))
     have hcontOn : ContinuousOn (rayMap d) (Ioi 0) := by
       rw [continuousOn_iff_continuous_domRestrict]
       have heq : (Ioi (0 : ℝ)).domRestrict (rayMap d) = f := by
@@ -606,7 +606,7 @@ def graph (x : ({basePt hCH}ᶜ : Set MillerBiconnectedSet)) : MillerConeBlowUp 
 def proj (z : MillerConeBlowUp hCH D) : MillerBiconnectedSet := z.val.1
 
 theorem continuous_proj : Continuous (proj (hCH := hCH) (D := D)) :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 theorem fibre_injective : Function.Injective (fibre (hCH := hCH) (D := D)) := by
   intro d₁ d₂ h
@@ -675,7 +675,7 @@ theorem continuous_graphMap_restrict :
   have hd_pos : 0 < dist x.val (basePt hCH) := dist_pos.mpr x.property
   have hdist : ContinuousAt (fun y : ({basePt hCH}ᶜ : Set MillerBiconnectedSet) ↦
       dist y.val (basePt hCH)) x :=
-    (continuous_subtype_val.dist continuous_const).continuousAt
+    (continuous_subtypeVal.dist continuous_const).continuousAt
   exact ContinuousAt.comp (g := oscCurve (TopologicalSpace.denseSeq D))
     (f := fun y : ({basePt hCH}ᶜ : Set MillerBiconnectedSet) ↦ dist y.val (basePt hCH))
     (continuousAt_oscCurve (TopologicalSpace.denseSeq D) hd_pos) hdist
@@ -683,7 +683,7 @@ theorem continuous_graphMap_restrict :
 /-- The graph map `{basePt hCH}ᶜ → MillerConeBlowUp hCH D` is an open embedding. -/
 theorem isOpenEmbedding_graph : IsOpenEmbedding (graph (hCH := hCH) (D := D)) := by
   have hcont : Continuous (graph (hCH := hCH) (D := D)) :=
-    (continuous_subtype_val.prodMk continuous_graphMap_restrict).subtype_mk _
+    (continuous_subtypeVal.prodMk continuous_graphMap_restrict).subtype_mk _
   have hemb : IsEmbedding (graph (hCH := hCH) (D := D)) :=
     IsEmbedding.of_comp hcont continuous_proj IsEmbedding.subtypeVal
   refine ⟨hemb, ?_⟩
@@ -903,7 +903,7 @@ instance functionallyHausdorffSpace [FunctionallyHausdorffSpace D] :
     FunctionallyHausdorffSpace (MillerConeBlowUp hCH D) := by
   let _ : FunctionallyHausdorffSpace (UniformCone D) := UniformCone.functionallyHausdorffSpace
   exact FunctionallyHausdorffSpace.of_injective_continuous Subtype.val_injective
-    continuous_subtype_val
+    continuous_subtypeVal
 
 instance regularSpace [RegularSpace D] : RegularSpace (MillerConeBlowUp hCH D) := inferInstance
 
@@ -927,7 +927,7 @@ private theorem isOpen_collar {V : Set D} (hV : IsOpen V) (ε : ℝ) :
   let W₂ : Set (MillerBiconnectedSet × UniformCone D) :=
     Prod.snd ⁻¹' (UniformCone.of '' S)
   have hW₁ : IsOpen W₁ := isOpen_lt (continuous_fst.dist continuous_const) continuous_const
-  have hS : IsOpen S := hV.prod (isOpen_lt continuous_const continuous_subtype_val)
+  have hS : IsOpen S := hV.prod (isOpen_lt continuous_const continuous_subtypeVal)
   have hW₂ : IsOpen W₂ := (UniformCone.isOpen_image_of hS).preimage continuous_snd
   have heq : collar (hCH := hCH) V ε = Subtype.val ⁻¹' (W₁ ∩ W₂) := by
     ext z
@@ -938,7 +938,7 @@ private theorem isOpen_collar {V : Set D} (hV : IsOpen V) (ε : ℝ) :
     · rintro ⟨hd, ⟨d, t⟩, ⟨hdV, ht⟩, h2⟩
       exact ⟨hd, d, t, h2.symm, hdV, ht⟩
   rw [heq]
-  exact (hW₁.inter hW₂).preimage continuous_subtype_val
+  exact (hW₁.inter hW₂).preimage continuous_subtypeVal
 
 private theorem fibre_mem_collar {V : Set D} {d : D} {ε : ℝ} (hd : d ∈ V) (hε : 0 < ε) :
     fibre (hCH := hCH) d ∈ collar (hCH := hCH) V ε := by
@@ -1040,7 +1040,7 @@ private theorem exists_halfCollar {A B : Set (MillerConeBlowUp hCH D)}
     have hx_height_ge : 3 / 4 ≤ UniformCone.height (graphMap hCH D x.val) :=
       closure_minimal hG₀_height
         (isClosed_le continuous_const
-          (UniformCone.continuous_height.comp (continuous_snd.comp continuous_subtype_val))) hzcl
+          (UniformCone.continuous_height.comp (continuous_snd.comp continuous_subtypeVal))) hzcl
     set t := dist x.val (basePt hCH)
     have ht_pos : 0 < t := dist_pos.mpr x.property
     have ht_lt1 : t < 1 := by linarith
@@ -1077,7 +1077,7 @@ private theorem exists_halfCollar {A B : Set (MillerConeBlowUp hCH D)}
       have hdist_cont : Continuous (fun w : MillerConeBlowUp hCH D ↦ dist w.val.1 (basePt hCH)) :=
         continuous_proj.dist continuous_const
       have hht_cont : Continuous (fun w : MillerConeBlowUp hCH D ↦ UniformCone.height w.val.2) :=
-        UniformCone.continuous_height.comp (continuous_snd.comp continuous_subtype_val)
+        UniformCone.continuous_height.comp (continuous_snd.comp continuous_subtypeVal)
       refine ((((isOpen_lt continuous_const hdist_cont).inter
         (isOpen_lt hdist_cont continuous_const)).inter
         (isOpen_lt continuous_const hdist_cont)).inter

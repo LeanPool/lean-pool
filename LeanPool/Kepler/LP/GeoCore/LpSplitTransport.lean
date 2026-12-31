@@ -293,14 +293,385 @@ theorem ctx_diag_not_in_listOfDarts (ctx : LpGeoCtx) {d : ℕ × ℕ} (hd : d �
 
 /-! ## §3 Single-step geometric context transport `lpCondTrans1` (HOL `lp_cond_trans1`) -/
 
+/-- Edge and face commutation of the dart map force node commutation, because
+`edgeMap * nodeMap * faceMap = 1` in both hypermaps. -/
+theorem comm_of_edge_face_comm (ctx : LpGeoCtx) {L' : fgraph ℕ} {E' : Set (Set V3)}
+    (hL' : GoodList L') (hfan' : FAN 0 ctx.V E')
+    (hcomm_ef : ∀ x ∈ (hypermapOfList L' hL').darts,
+      (hypermapOfFanTl ctx.V E' hfan').edgeMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').edgeMap x) ∧
+      (hypermapOfFanTl ctx.V E' hfan').faceMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').faceMap x)) :
+    ∀ x ∈ (hypermapOfList L' hL').darts,
+      (hypermapOfFanTl ctx.V E' hfan').edgeMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').edgeMap x) ∧
+      (hypermapOfFanTl ctx.V E' hfan').nodeMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').nodeMap x) ∧
+      (hypermapOfFanTl ctx.V E' hfan').faceMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').faceMap x) := by
+  intro x hx
+  refine ⟨(hcomm_ef x hx).1, ?_, (hcomm_ef x hx).2⟩
+  -- Let `y = faceMap⁻¹ x ∈ darts L'`; then `faceMap y = x`, and `e (n x) = y` in both hypermaps!
+  set HL := hypermapOfList L' hL'
+  set HF := hypermapOfFanTl ctx.V E' hfan'
+  set y := HL.faceMap.symm x with hy_def
+  have hy_mem : y ∈ HL.darts := by
+    by_contra hnot
+    have hfix : HL.faceMap y = y := HL.faceMap_permutes y hnot
+    have hxy : x = y := (Equiv.apply_symm_apply HL.faceMap x).symm.trans hfix
+    exact hnot (hxy ▸ hx)
+  have hfy : HL.faceMap y = x := Equiv.apply_symm_apply _ _
+  have hny_mem : HL.nodeMap x ∈ HL.darts := by
+    by_contra hnot
+    have hfix := HL.nodeMap_permutes (HL.nodeMap x) hnot
+    have h1 : HL.nodeMap x = x := HL.nodeMap.injective hfix
+    exact hnot (h1.symm ▸ hx)
+  have hcompL : HL.edgeMap (HL.nodeMap x) = y := by
+    have hc := Equiv.Perm.congr_fun HL.comp_eq_one y
+    simp only [Equiv.Perm.mul_apply, Equiv.Perm.one_apply, hfy] at hc
+    exact hc
+  have hcompF : HF.edgeMap (HF.nodeMap (ctx.g x)) = ctx.g y := by
+    have hc := Equiv.Perm.congr_fun HF.comp_eq_one (ctx.g y)
+    simp only [Equiv.Perm.mul_apply, Equiv.Perm.one_apply] at hc
+    rw [(hcomm_ef y hy_mem).2, hfy] at hc
+    exact hc
+  have he_eq : HF.edgeMap (ctx.g (HL.nodeMap x)) = ctx.g y := by
+    rw [(hcomm_ef (HL.nodeMap x) hny_mem).1, hcompL]
+  exact HF.edgeMap.injective (hcompF.trans he_eq.symm)
+
+/-- A dart bijection commuting with the hypermap structure transports the node condition
+`GoodListNodesTl` from the fan to the list hypermap. -/
+theorem goodListNodesTl_of_comm (ctx : LpGeoCtx) {L' : fgraph ℕ} {E' : Set (Set V3)}
+    (hL' : GoodList L') (hfan' : FAN 0 ctx.V E')
+    (hbijH' : Set.BijOn ctx.h (elementsOfList L') ctx.V)
+    (hgBij' : Set.BijOn ctx.g ↑(hypermapOfList L' hL').darts
+      ↑(hypermapOfFanTl ctx.V E' hfan').darts)
+    (hcomm' : ∀ x ∈ (hypermapOfList L' hL').darts,
+      (hypermapOfFanTl ctx.V E' hfan').edgeMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').edgeMap x) ∧
+      (hypermapOfFanTl ctx.V E' hfan').nodeMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').nodeMap x) ∧
+      (hypermapOfFanTl ctx.V E' hfan').faceMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').faceMap x)) :
+    GoodListNodesTl L' hL' := by
+  set HL := hypermapOfList L' hL'
+  set HF := hypermapOfFanTl ctx.V E' hfan'
+  have hnode_img : ∀ a ∈ listOfDarts L',
+      ctx.g '' HL.node a = HF.node (ctx.g a) := by
+    intro a ha
+    have haH : a ∈ HL.darts := List.mem_toFinset.mpr ha
+    have hiter : ∀ k : ℕ, HF.nodeMap^[k] (ctx.g a) = ctx.g (HL.nodeMap^[k] a) ∧
+        HL.nodeMap^[k] a ∈ HL.darts := by
+      intro k
+      induction k with
+      | zero => exact ⟨rfl, haH⟩
+      | succ k ih =>
+        rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih.1,
+          (hcomm' _ ih.2).2.1]
+        refine ⟨rfl, ?_⟩
+        by_contra hnot
+        have hfix := HL.nodeMap_permutes _ hnot
+        exact hnot ((HL.nodeMap.injective hfix).symm ▸ ih.2)
+    ext y
+    constructor
+    · rintro ⟨z, ⟨k, rfl⟩, rfl⟩
+      exact ⟨k, by simpa [Equiv.Perm.coe_pow] using (hiter k).1⟩
+    · rintro ⟨k, rfl⟩
+      exact ⟨HL.nodeMap^[k] a, ⟨k, by simp [Equiv.Perm.coe_pow]⟩,
+        by simpa [Equiv.Perm.coe_pow] using (hiter k).1.symm⟩
+  have hnode_eq : ∀ a ∈ listOfDarts L',
+      HL.node a = {z | z ∈ listOfDarts L' ∧ z.1 = a.1} := by
+    intro a ha
+    have hga_d1 : ctx.g a ∈ dart1OfFan ctx.V E' := by
+      have h := hgBij'.mapsTo (Finset.mem_coe.mpr (List.mem_toFinset.mpr ha))
+      rwa [dartsTl_coe] at h
+    have hnf : HF.node (ctx.g a) = {y | y ∈ dart1OfFan ctx.V E' ∧ y.1 = (ctx.g a).1} := by
+      rw [nodeTl_eq_image hfan' hga_d1]
+      ext y
+      simp only [Set.mem_image, Set.mem_ofPred_eq]
+      constructor
+      · rintro ⟨w, hw, rfl⟩
+        exact ⟨(properties_of_setOfEdge_fan 0 ctx.V E' (ctx.g a).1 w hfan').mpr hw, rfl⟩
+      · rintro ⟨hy1, hyfst⟩
+        refine ⟨y.2, ?_, Prod.ext hyfst.symm rfl⟩
+        have hy1' : ((ctx.g a).1, y.2) ∈ dart1OfFan ctx.V E' := by
+          rwa [← hyfst]
+        exact (properties_of_setOfEdge_fan 0 ctx.V E' (ctx.g a).1 y.2 hfan').mp hy1'
+    ext z
+    constructor
+    · intro hz
+      have hzD : z ∈ HL.darts := by
+        obtain ⟨k, rfl⟩ := hz
+        have := Kepler.Text.Hypermap.dart_invariant_power_node HL (List.mem_toFinset.mpr ha) k
+        exact this
+      have hzL : z ∈ listOfDarts L' := List.mem_toFinset.mp hzD
+      have hgz : ctx.g z ∈ HF.node (ctx.g a) := by
+        rw [← hnode_img a ha]; exact Set.mem_image_of_mem _ hz
+      rw [hnf] at hgz
+      have hfst : ctx.h z.1 = ctx.h a.1 := by
+        have h := hgz.2; rwa [ctx.hgdec, ctx.hgdec] at h
+      have hz_el := (Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList hzL).1
+      have ha_el := (Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList ha).1
+      exact ⟨hzL, hbijH'.injOn hz_el ha_el hfst⟩
+    · rintro ⟨hzL, hzfst⟩
+      have hgz_d1 : ctx.g z ∈ dart1OfFan ctx.V E' := by
+        have h := hgBij'.mapsTo (Finset.mem_coe.mpr (List.mem_toFinset.mpr hzL))
+        rwa [dartsTl_coe] at h
+      have hgz_in : ctx.g z ∈ HF.node (ctx.g a) := by
+        rw [hnf]; refine ⟨hgz_d1, ?_⟩
+        rw [ctx.hgdec, ctx.hgdec, hzfst]
+      rw [← hnode_img a ha] at hgz_in
+      obtain ⟨z', hz'n, hgz'⟩ := hgz_in
+      have hz'D : z' ∈ HL.darts := by
+        obtain ⟨k, rfl⟩ := hz'n
+        exact Kepler.Text.Hypermap.dart_invariant_power_node HL (List.mem_toFinset.mpr ha) k
+      have heq : z' = z := hgBij'.injOn (Finset.mem_coe.mpr hz'D)
+        (Finset.mem_coe.mpr (List.mem_toFinset.mpr hzL)) hgz'
+      rwa [← heq]
+  unfold GoodListNodesTl
+  ext S
+  simp only [Hypermap.nodeSet, setOfOrbits, nodesOfListSet, Set.mem_image, Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    have haL : a ∈ listOfDarts L' := List.mem_toFinset.mp (Finset.mem_coe.mp ha)
+    have ha1 := (Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList haL).1
+    exact ⟨a.1, ha1, (hnode_eq a haL).symm⟩
+  · rintro ⟨v, hv, rfl⟩
+    -- Every `v ∈ listOfElements L'` appears in some face of `L'`, hence as `a.1` of some dart!
+    have hv_flat : v ∈ L'.flatten := List.mem_eraseDups.mp hv
+    obtain ⟨f0, hf0, hvf0⟩ := List.mem_flatten.mp hv_flat
+    have hlen_f0 : (listPairs f0).length = f0.length := listPairs_length f0
+    obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hvf0
+    have hj' : j < (listPairs f0).length := by omega
+    have ha_in_lp : (listPairs f0)[j] ∈ listPairs f0 := List.getElem_mem hj'
+    have ha_fst : (listPairs f0)[j].1 = f0[j] := by
+      simp only [listPairs, List.getElem_zip]
+    have haL : (listPairs f0)[j] ∈ listOfDarts L' :=
+      List.mem_flatten.mpr ⟨listPairs f0, List.mem_map.mpr ⟨f0, hf0, rfl⟩, ha_in_lp⟩
+    refine ⟨(listPairs f0)[j], Finset.mem_coe.mpr (List.mem_toFinset.mpr haL), ?_⟩
+    change HL.node (listPairs f0)[j] = {d | d ∈ listOfDarts L' ∧ d.1 = f0[j]}
+    rw [hnode_eq _ haL, ha_fst]
+
+/-- The dart map of `ctx` stays a bijection after splitting the face of `d` in both the list
+hypermap and the fan. -/
+theorem lpCondTrans1_bijOn (ctx : LpGeoCtx) {d : ℕ × ℕ}
+    (hd : d ∈ listOfDarts ctx.L) (h3 : 3 < (findFaceDarts ctx.L d).length)
+    (hL' : GoodList (u2splitFacesAt ctx.L d))
+    (hfan' : FAN 0 ctx.V (addDiag ctx.V ctx.E (ctx.g d)))
+    (hfs' : FullySurrounded ctx.V (addDiag ctx.V ctx.E (ctx.g d)))
+    (hbijH' : Set.BijOn ctx.h (elementsOfList (u2splitFacesAt ctx.L d)) ctx.V) :
+    Set.BijOn ctx.g ↑(hypermapOfList (u2splitFacesAt ctx.L d) hL').darts
+      ↑(hypermapOfFanTl ctx.V (addDiag ctx.V ctx.E (ctx.g d)) hfan').darts := by
+  let w1_nat := (prevEl (findFaceDarts ctx.L d) d).1
+  let L' := u2splitFacesAt ctx.L d
+  let E' := addDiag ctx.V ctx.E (ctx.g d)
+  have hd1 : ctx.g d ∈ dart1OfFan ctx.V ctx.E := ctx.g_mem_dart1 hd
+  have hd_fan : ctx.g d ∈ dartOfFan ctx.V ctx.E := Or.inr hd1
+  have hE'_eq : E' = splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g d).2 := by
+    change addDiag ctx.V ctx.E (ctx.g d) = _
+    rw [addDiag_of_mem hd1]; rfl
+  have hsplit := fan_split_fan_face ctx.hfan ctx.hlpfan.2.1 hd_fan
+  have hw1 : ctx.h w1_nat = sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2 :=
+    ctx_h_w1_eq_sigma ctx hd
+  have hperm := u2splitFacesAt_darts_perm ctx.hL hd h3
+  have hdart1_E' : dart1OfFan ctx.V E' =
+      dart1OfFan ctx.V ctx.E ∪
+        ({(sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2),
+          ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2)} : Set (V3 × V3)) := by
+    rw [← p22b_fs_dartOfFan_eq hfan' hfs']
+    change dartOfFan ctx.V E' = _
+    rw [hE'_eq]
+    simpa only [splitFanFace_snd] using hsplit.2.1
+  change Set.BijOn ctx.g ↑(hypermapOfList L' hL').darts
+    ↑(hypermapOfFanTl ctx.V E' hfan').darts
+  rw [darts_hypermapOfList, dartsTl_coe, hdart1_E']
+  refine ⟨?_, ?_, ?_⟩
+  · -- MapsTo
+    intro x hx
+    have hx' : x ∈ listOfDarts L' := hx
+    rw [hperm.mem_iff] at hx'
+    rcases List.mem_cons.mp hx' with rfl | hx1
+    · right; rw [ctx.hgdec (d.2, w1_nat), hw1, ctx.hgdec d]; simp
+    · rcases List.mem_cons.mp hx1 with rfl | hxL
+      · right; rw [ctx.hgdec (w1_nat, d.2), hw1, ctx.hgdec d]; simp
+      · left; exact ctx.g_mem_dart1 hxL
+  · -- InjOn (via `hbijH'.injOn` on both coordinates!)
+    intro a ha b hb hab
+    have haL : a ∈ listOfDarts L' := ha
+    have hbL : b ∈ listOfDarts L' := hb
+    have ha_el := Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList haL
+    have hb_el := Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList hbL
+    rw [ctx.hgdec, ctx.hgdec, Prod.mk.injEq] at hab
+    exact Prod.ext
+      (hbijH'.injOn ha_el.1 hb_el.1 hab.1)
+      (hbijH'.injOn ha_el.2 hb_el.2 hab.2)
+  · -- SurjOn
+    intro y hy
+    rcases hy with hyE | hyNew
+    · have hyD : y ∈ (↑(hypermapOfFanTl ctx.V ctx.E ctx.hfan).darts : Set (V3 × V3)) := by
+        rw [dartsTl_coe]; exact hyE
+      obtain ⟨x, hx, hgx⟩ := ctx.hgBij.surjOn hyD
+      have hxL : x ∈ listOfDarts ctx.L := by
+        rwa [darts_hypermapOfList] at hx
+      exact ⟨x, hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hxL)), hgx⟩
+    · rcases Set.mem_insert_iff.mp hyNew with rfl | hy2
+      · refine ⟨(w1_nat, d.2), hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_self ..)),
+        ?_⟩
+        rw [ctx.hgdec (w1_nat, d.2), hw1, ctx.hgdec d]
+      · rw [Set.mem_singleton_iff] at hy2; subst hy2
+        refine ⟨(d.2, w1_nat), hperm.mem_iff.mpr (List.mem_cons_self ..), ?_⟩
+        rw [ctx.hgdec (d.2, w1_nat), hw1, ctx.hgdec d]
+
+/-- The dart map of `ctx` commutes with the edge and face maps after splitting the face of `d`:
+the exact five-case match between `u2splitFacesAt_fList` and `f_split_fan_face`. -/
+theorem lpCondTrans1_edge_face_comm (ctx : LpGeoCtx) {d : ℕ × ℕ}
+    (hd : d ∈ listOfDarts ctx.L) (h3 : 3 < (findFaceDarts ctx.L d).length)
+    (hL' : GoodList (u2splitFacesAt ctx.L d))
+    (hfan' : FAN 0 ctx.V (addDiag ctx.V ctx.E (ctx.g d)))
+    (hgBij' : Set.BijOn ctx.g ↑(hypermapOfList (u2splitFacesAt ctx.L d) hL').darts
+      ↑(hypermapOfFanTl ctx.V (addDiag ctx.V ctx.E (ctx.g d)) hfan').darts) :
+    ∀ x ∈ (hypermapOfList (u2splitFacesAt ctx.L d) hL').darts,
+      (hypermapOfFanTl ctx.V (addDiag ctx.V ctx.E (ctx.g d)) hfan').edgeMap (ctx.g x) =
+        ctx.g ((hypermapOfList (u2splitFacesAt ctx.L d) hL').edgeMap x) ∧
+      (hypermapOfFanTl ctx.V (addDiag ctx.V ctx.E (ctx.g d)) hfan').faceMap (ctx.g x) =
+        ctx.g ((hypermapOfList (u2splitFacesAt ctx.L d) hL').faceMap x) := by
+  let w1_nat := (prevEl (findFaceDarts ctx.L d) d).1
+  let d_prev2 := prevEl (findFaceDarts ctx.L d) (w1_nat, d.1)
+  let L' := u2splitFacesAt ctx.L d
+  let E' := addDiag ctx.V ctx.E (ctx.g d)
+  have hd1 : ctx.g d ∈ dart1OfFan ctx.V ctx.E := ctx.g_mem_dart1 hd
+  have hd_fan : ctx.g d ∈ dartOfFan ctx.V ctx.E := Or.inr hd1
+  have hE'_eq : E' = splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g d).2 := by
+    change addDiag ctx.V ctx.E (ctx.g d) = _
+    rw [addDiag_of_mem hd1]; rfl
+  have hdiag_info := ctx_diag_not_in_listOfDarts ctx hd h3
+  have hw1 : ctx.h w1_nat = sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2 :=
+    ctx_h_w1_eq_sigma ctx hd
+  have hperm := u2splitFacesAt_darts_perm ctx.hL hd h3
+  change ∀ x ∈ (hypermapOfList L' hL').darts,
+      (hypermapOfFanTl ctx.V E' hfan').edgeMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').edgeMap x) ∧
+      (hypermapOfFanTl ctx.V E' hfan').faceMap (ctx.g x) =
+        ctx.g ((hypermapOfList L' hL').faceMap x)
+  intro x hx
+  have hxL' : x ∈ listOfDarts L' := List.mem_toFinset.mp hx
+  have hgx_d1 : ctx.g x ∈ dart1OfFan ctx.V E' := by
+    have h := hgBij'.mapsTo (Finset.mem_coe.mpr hx)
+    rwa [dartsTl_coe] at h
+  constructor
+  · -- edgeMap
+    rw [edgeMap_hypermapOfList L' hL' hx, edgeMapTl_apply hgx_d1]
+    unfold eFanPair eList
+    rw [ctx.hgdec, ctx.hgdec]
+  · -- faceMap: exact 5-case match between `u2splitFacesAt_fList` and `f_split_fan_face`!
+    rw [faceMap_hypermapOfList L' hL' hx, faceMapTl_apply hgx_d1]
+    have h3fan : 3 < ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g d)).ncard := by
+      rw [ctx_face_ncard_eq ctx hd]; exact h3
+    have hf_fan := f_split_fan_face ctx.hfan ctx.hlpfan.2.1 hd_fan h3fan
+    dsimp only at hf_fan
+    have hf_list := u2splitFacesAt_fList ctx.hL hd h3 hdiag_info.1 hdiag_info.2
+    dsimp only at hf_list
+    have hg_ww1 : ctx.g (d.2, w1_nat) =
+        ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) := by
+      rw [ctx.hgdec (d.2, w1_nat), hw1, ctx.hgdec d]
+    have hg_w1w : ctx.g (w1_nat, d.2) =
+        (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2) := by
+      rw [ctx.hgdec (w1_nat, d.2), hw1, ctx.hgdec d]
+    have hg_w1v : ctx.g (w1_nat, d.1) =
+        (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).1) := by
+      rw [ctx.hgdec (w1_nat, d.1), hw1, ctx.hgdec d]
+    have hg_dp2 : ctx.g d_prev2 =
+        (sigmaFan 0 ctx.V ctx.E (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) (ctx.g d).1,
+         sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) :=
+      ctx_g_prevEl2_eq_sigma ctx hd h3
+    have hE'_rw : fFanPair 0 ctx.V E' (ctx.g x) =
+        fFanPair 0 ctx.V (splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) (ctx.g x) := by
+      rw [hE'_eq]
+    rw [hE'_rw]
+    by_cases h1 : x = d
+    · subst h1
+      rw [hf_list.1, hg_ww1]
+      exact hf_fan.1
+    · by_cases h2 : x = (d.2, w1_nat)
+      · subst h2
+        rw [hf_list.2.1, hg_ww1, hg_w1v]
+        exact hf_fan.2.1
+      · by_cases h3' : x = (w1_nat, d.2)
+        · subst h3'
+          rw [hf_list.2.2.1, hg_w1w, hf_fan.2.2.1]
+          have hcf := (ctx.hcomm d (List.mem_toFinset.mpr hd)).2.2
+          rw [faceMap_hypermapOfList ctx.L ctx.hL (List.mem_toFinset.mpr hd),
+            faceMapTl_apply hd1] at hcf
+          exact hcf
+        · by_cases h4 : x = d_prev2
+          · subst h4
+            rw [hf_list.2.2.2.1, hg_dp2, hg_w1w]
+            exact hf_fan.2.2.2.1
+          · -- General case: `x` is an old dart different from the 4 special darts!
+            have hxL : x ∈ listOfDarts ctx.L := by
+              rw [hperm.mem_iff] at hxL'
+              rcases List.mem_cons.mp hxL' with rfl | h_
+              · exact absurd rfl h2
+              · rcases List.mem_cons.mp h_ with rfl | hL_
+                · exact absurd rfl h3'
+                · exact hL_
+            have hne1 : ctx.g x ≠ ctx.g d := fun heq =>
+              h1 (hgBij'.injOn (Finset.mem_coe.mpr hx)
+                (Finset.mem_coe.mpr (List.mem_toFinset.mpr
+                  (hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hd))))) heq)
+            have hne2 : ctx.g x ≠ ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) :=
+              by
+              rw [← hg_ww1]
+              exact fun heq => h2 (hgBij'.injOn (Finset.mem_coe.mpr hx)
+                (Finset.mem_coe.mpr (List.mem_toFinset.mpr (hperm.mem_iff.mpr (List.mem_cons_self
+                  ..)))) heq)
+            have hne3 : ctx.g x ≠ (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2) :=
+              by
+              rw [← hg_w1w]
+              exact fun heq => h3' (hgBij'.injOn (Finset.mem_coe.mpr hx)
+                (Finset.mem_coe.mpr (List.mem_toFinset.mpr
+                  (hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_self ..))))) heq)
+            have hdp2_mem_L : d_prev2 ∈ listOfDarts ctx.L := by
+              obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, -, -, -, hfind, -, hperm_lp, -, -, hprev_d,
+                -, hprev_w1v⟩ :=
+                u2splitFacesAt_decomp ctx.hL hd h3
+              have hw1_eq : w1_nat = w1' := by
+                change (prevEl (findFaceDarts ctx.L d) d).1 = w1'
+                rw [hprev_d]
+              have hdp2_in_f : d_prev2 ∈ listPairs f := by
+                change prevEl (findFaceDarts ctx.L d) (w1_nat, d.1) ∈ listPairs f
+                rw [hw1_eq, hfind]
+                have hm : (w1', d.1) ∈ listPairs f :=
+                  hperm_lp.mem_iff.mp (by rw [listPairs_four_plus]; exact List.mem_cons_self ..)
+                exact prevEl_mem_of_mem hm
+              rw [hLeq]; unfold listOfDarts
+              exact List.mem_flatten.mpr ⟨listPairs f, List.mem_map.mpr ⟨f, by simp, rfl⟩,
+                hdp2_in_f⟩
+            have hne4 : ctx.g x ≠
+                (sigmaFan 0 ctx.V ctx.E (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) (ctx.g
+                    d).1,
+                 sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) := by
+              rw [← hg_dp2]
+              exact fun heq => h4 (hgBij'.injOn (Finset.mem_coe.mpr hx)
+                (Finset.mem_coe.mpr (List.mem_toFinset.mpr
+                  (hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
+                    hdp2_mem_L))))) heq)
+            have hgx_dof : ctx.g x ∈ dartOfFan ctx.V (splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g
+              d).2) := by
+              rw [← hE'_eq]; exact Or.inr hgx_d1
+            rw [hf_fan.2.2.2.2 _ hgx_dof hne1 hne2 hne3 hne4,
+              hf_list.2.2.2.2 x hxL' h1 h2 h3' h4]
+            have hcf := (ctx.hcomm x (List.mem_toFinset.mpr hxL)).2.2
+            rw [faceMap_hypermapOfList ctx.L ctx.hL (List.mem_toFinset.mpr hxL),
+              faceMapTl_apply (ctx.g_mem_dart1 hxL)] at hcf
+            exact hcf
+
 /-- **HOL `lp_cond_trans1` (`lp_ineqs_proofs.vhl:227`)**:
 Splitting a face of `ctx : LpGeoCtx` at dart `d ∈ listOfDarts ctx.L` with
 `3 < (findFaceDarts ctx.L d).length` yields a valid `LpGeoCtx` on
 `(u2splitFacesAt ctx.L d, addDiag ctx.V ctx.E (ctx.g d))` with the SAME `V`, `g`, `h`. -/
 noncomputable def lpCondTrans1 (ctx : LpGeoCtx) {d : ℕ × ℕ}
     (hd : d ∈ listOfDarts ctx.L) (h3 : 3 < (findFaceDarts ctx.L d).length) : LpGeoCtx :=
-  let w1_nat := (prevEl (findFaceDarts ctx.L d) d).1
-  let d_prev2 := prevEl (findFaceDarts ctx.L d) (w1_nat, d.1)
   let L' := u2splitFacesAt ctx.L d
   let E' := addDiag ctx.V ctx.E (ctx.g d)
   have hd1 : ctx.g d ∈ dart1OfFan ctx.V ctx.E := ctx.g_mem_dart1 hd
@@ -325,307 +696,13 @@ noncomputable def lpCondTrans1 (ctx : LpGeoCtx) {d : ℕ × ℕ}
     rw [hels_eq]; exact ctx.hbijH
   have hiff' : ∀ x, x ∈ elementsOfList L' ↔ ctx.h x ∈ ctx.V := by
     intro x; rw [hels_eq]; exact ctx.hiff x
-  have hw1 : ctx.h w1_nat = sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2 :=
-    ctx_h_w1_eq_sigma ctx hd
-  have hperm := u2splitFacesAt_darts_perm ctx.hL hd h3
-  have hdart1_E' : dart1OfFan ctx.V E' =
-      dart1OfFan ctx.V ctx.E ∪
-        ({(sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2),
-          ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2)} : Set (V3 × V3)) := by
-    rw [← p22b_fs_dartOfFan_eq hfan' hfs', hE'_eq]
-    simpa only [splitFanFace_snd] using hsplit.2.1
   have hgBij' : Set.BijOn ctx.g ↑(hypermapOfList L' hL').darts
-      ↑(hypermapOfFanTl ctx.V E' hfan').darts := by
-    rw [darts_hypermapOfList, dartsTl_coe, hdart1_E']
-    refine ⟨?_, ?_, ?_⟩
-    · -- MapsTo
-      intro x hx
-      have hx' : x ∈ listOfDarts L' := hx
-      rw [hperm.mem_iff] at hx'
-      rcases List.mem_cons.mp hx' with rfl | hx1
-      · right; rw [ctx.hgdec (d.2, w1_nat), hw1, ctx.hgdec d]; simp
-      · rcases List.mem_cons.mp hx1 with rfl | hxL
-        · right; rw [ctx.hgdec (w1_nat, d.2), hw1, ctx.hgdec d]; simp
-        · left; exact ctx.g_mem_dart1 hxL
-    · -- InjOn (via `hbijH'.injOn` on both coordinates!)
-      intro a ha b hb hab
-      have haL : a ∈ listOfDarts L' := ha
-      have hbL : b ∈ listOfDarts L' := hb
-      have ha_el := Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList haL
-      have hb_el := Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList hbL
-      rw [ctx.hgdec, ctx.hgdec, Prod.mk.injEq] at hab
-      exact Prod.ext
-        (hbijH'.injOn ha_el.1 hb_el.1 hab.1)
-        (hbijH'.injOn ha_el.2 hb_el.2 hab.2)
-    · -- SurjOn
-      intro y hy
-      rcases hy with hyE | hyNew
-      · have hyD : y ∈ (↑(hypermapOfFanTl ctx.V ctx.E ctx.hfan).darts : Set (V3 × V3)) := by
-          rw [dartsTl_coe]; exact hyE
-        obtain ⟨x, hx, hgx⟩ := ctx.hgBij.surjOn hyD
-        have hxL : x ∈ listOfDarts ctx.L := by
-          rwa [darts_hypermapOfList] at hx
-        exact ⟨x, hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hxL)), hgx⟩
-      · rcases Set.mem_insert_iff.mp hyNew with rfl | hy2
-        · refine ⟨(w1_nat, d.2), hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_self ..)),
-          ?_⟩
-          rw [ctx.hgdec (w1_nat, d.2), hw1, ctx.hgdec d]
-        · rw [Set.mem_singleton_iff] at hy2; subst hy2
-          refine ⟨(d.2, w1_nat), hperm.mem_iff.mpr (List.mem_cons_self ..), ?_⟩
-          rw [ctx.hgdec (d.2, w1_nat), hw1, ctx.hgdec d]
-  have hcomm_ef : ∀ x ∈ (hypermapOfList L' hL').darts,
-      (hypermapOfFanTl ctx.V E' hfan').edgeMap (ctx.g x) =
-        ctx.g ((hypermapOfList L' hL').edgeMap x) ∧
-      (hypermapOfFanTl ctx.V E' hfan').faceMap (ctx.g x) =
-        ctx.g ((hypermapOfList L' hL').faceMap x) := by
-    intro x hx
-    have hxL' : x ∈ listOfDarts L' := List.mem_toFinset.mp hx
-    have hgx_d1 : ctx.g x ∈ dart1OfFan ctx.V E' := by
-      have h := hgBij'.mapsTo (Finset.mem_coe.mpr hx)
-      rwa [dartsTl_coe] at h
-    constructor
-    · -- edgeMap
-      rw [edgeMap_hypermapOfList L' hL' hx, edgeMapTl_apply hgx_d1]
-      unfold eFanPair eList
-      rw [ctx.hgdec, ctx.hgdec]
-    · -- faceMap: exact 5-case match between `u2splitFacesAt_fList` and `f_split_fan_face`!
-      rw [faceMap_hypermapOfList L' hL' hx, faceMapTl_apply hgx_d1]
-      have h3fan : 3 < ((hypermapOfFanTl ctx.V ctx.E ctx.hfan).face (ctx.g d)).ncard := by
-        rw [ctx_face_ncard_eq ctx hd]; exact h3
-      have hf_fan := f_split_fan_face ctx.hfan ctx.hlpfan.2.1 hd_fan h3fan
-      dsimp only at hf_fan
-      have hf_list := u2splitFacesAt_fList ctx.hL hd h3 hdiag_info.1 hdiag_info.2
-      dsimp only at hf_list
-      have hg_ww1 : ctx.g (d.2, w1_nat) =
-          ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) := by
-        rw [ctx.hgdec (d.2, w1_nat), hw1, ctx.hgdec d]
-      have hg_w1w : ctx.g (w1_nat, d.2) =
-          (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2) := by
-        rw [ctx.hgdec (w1_nat, d.2), hw1, ctx.hgdec d]
-      have hg_w1v : ctx.g (w1_nat, d.1) =
-          (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).1) := by
-        rw [ctx.hgdec (w1_nat, d.1), hw1, ctx.hgdec d]
-      have hg_dp2 : ctx.g d_prev2 =
-          (sigmaFan 0 ctx.V ctx.E (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) (ctx.g d).1,
-           sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) :=
-        ctx_g_prevEl2_eq_sigma ctx hd h3
-      have hE'_rw : fFanPair 0 ctx.V E' (ctx.g x) =
-          fFanPair 0 ctx.V (splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) (ctx.g x) := by
-        rw [hE'_eq]
-      rw [hE'_rw]
-      by_cases h1 : x = d
-      · subst h1
-        rw [hf_list.1, hg_ww1]
-        exact hf_fan.1
-      · by_cases h2 : x = (d.2, w1_nat)
-        · subst h2
-          rw [hf_list.2.1, hg_ww1, hg_w1v]
-          exact hf_fan.2.1
-        · by_cases h3' : x = (w1_nat, d.2)
-          · subst h3'
-            rw [hf_list.2.2.1, hg_w1w, hf_fan.2.2.1]
-            have hcf := (ctx.hcomm d (List.mem_toFinset.mpr hd)).2.2
-            rw [faceMap_hypermapOfList ctx.L ctx.hL (List.mem_toFinset.mpr hd),
-              faceMapTl_apply hd1] at hcf
-            exact hcf
-          · by_cases h4 : x = d_prev2
-            · subst h4
-              rw [hf_list.2.2.2.1, hg_dp2, hg_w1w]
-              exact hf_fan.2.2.2.1
-            · -- General case: `x` is an old dart different from the 4 special darts!
-              have hxL : x ∈ listOfDarts ctx.L := by
-                rw [hperm.mem_iff] at hxL'
-                rcases List.mem_cons.mp hxL' with rfl | h_
-                · exact absurd rfl h2
-                · rcases List.mem_cons.mp h_ with rfl | hL_
-                  · exact absurd rfl h3'
-                  · exact hL_
-              have hne1 : ctx.g x ≠ ctx.g d := fun heq =>
-                h1 (hgBij'.injOn (Finset.mem_coe.mpr hx)
-                  (Finset.mem_coe.mpr (List.mem_toFinset.mpr
-                    (hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hd))))) heq)
-              have hne2 : ctx.g x ≠ ((ctx.g d).2, sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) :=
-                by
-                rw [← hg_ww1]
-                exact fun heq => h2 (hgBij'.injOn (Finset.mem_coe.mpr hx)
-                  (Finset.mem_coe.mpr (List.mem_toFinset.mpr (hperm.mem_iff.mpr (List.mem_cons_self
-                    ..)))) heq)
-              have hne3 : ctx.g x ≠ (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2, (ctx.g d).2) :=
-                by
-                rw [← hg_w1w]
-                exact fun heq => h3' (hgBij'.injOn (Finset.mem_coe.mpr hx)
-                  (Finset.mem_coe.mpr (List.mem_toFinset.mpr
-                    (hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_self ..))))) heq)
-              have hdp2_mem_L : d_prev2 ∈ listOfDarts ctx.L := by
-                obtain ⟨L₁, f, L₂, w1', u, tail, hLeq, -, -, -, hfind, -, hperm_lp, -, -, hprev_d,
-                  -, hprev_w1v⟩ :=
-                  u2splitFacesAt_decomp ctx.hL hd h3
-                have hw1_eq : w1_nat = w1' := by
-                  change (prevEl (findFaceDarts ctx.L d) d).1 = w1'
-                  rw [hprev_d]
-                have hdp2_in_f : d_prev2 ∈ listPairs f := by
-                  change prevEl (findFaceDarts ctx.L d) (w1_nat, d.1) ∈ listPairs f
-                  rw [hw1_eq, hfind]
-                  have hm : (w1', d.1) ∈ listPairs f :=
-                    hperm_lp.mem_iff.mp (by rw [listPairs_four_plus]; exact List.mem_cons_self ..)
-                  exact prevEl_mem_of_mem hm
-                rw [hLeq]; unfold listOfDarts
-                exact List.mem_flatten.mpr ⟨listPairs f, List.mem_map.mpr ⟨f, by simp, rfl⟩,
-                  hdp2_in_f⟩
-              have hne4 : ctx.g x ≠
-                  (sigmaFan 0 ctx.V ctx.E (sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) (ctx.g
-                      d).1,
-                   sigmaFan 0 ctx.V ctx.E (ctx.g d).1 (ctx.g d).2) := by
-                rw [← hg_dp2]
-                exact fun heq => h4 (hgBij'.injOn (Finset.mem_coe.mpr hx)
-                  (Finset.mem_coe.mpr (List.mem_toFinset.mpr
-                    (hperm.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _
-                      hdp2_mem_L))))) heq)
-              have hgx_dof : ctx.g x ∈ dartOfFan ctx.V (splitFanEdge ctx.V ctx.E (ctx.g d).1 (ctx.g
-                d).2) := by
-                rw [← hE'_eq]; exact Or.inr hgx_d1
-              rw [hf_fan.2.2.2.2 _ hgx_dof hne1 hne2 hne3 hne4,
-                hf_list.2.2.2.2 x hxL' h1 h2 h3' h4]
-              have hcf := (ctx.hcomm x (List.mem_toFinset.mpr hxL)).2.2
-              rw [faceMap_hypermapOfList ctx.L ctx.hL (List.mem_toFinset.mpr hxL),
-                faceMapTl_apply (ctx.g_mem_dart1 hxL)] at hcf
-              exact hcf
-  -- Derive `nodeMap` commutation automatically from `edgeMap` + `faceMap` + `comp_eq_one`!
-  have hcomm' : ∀ x ∈ (hypermapOfList L' hL').darts,
-      (hypermapOfFanTl ctx.V E' hfan').edgeMap (ctx.g x) =
-        ctx.g ((hypermapOfList L' hL').edgeMap x) ∧
-      (hypermapOfFanTl ctx.V E' hfan').nodeMap (ctx.g x) =
-        ctx.g ((hypermapOfList L' hL').nodeMap x) ∧
-      (hypermapOfFanTl ctx.V E' hfan').faceMap (ctx.g x) =
-        ctx.g ((hypermapOfList L' hL').faceMap x) := by
-    intro x hx
-    refine ⟨(hcomm_ef x hx).1, ?_, (hcomm_ef x hx).2⟩
-    -- Let `y = faceMap⁻¹ x ∈ darts L'`; then `faceMap y = x`, and `e (n x) = y` in both hypermaps!
-    set HL := hypermapOfList L' hL'
-    set HF := hypermapOfFanTl ctx.V E' hfan'
-    set y := HL.faceMap.symm x with hy_def
-    have hy_mem : y ∈ HL.darts := by
-      by_contra hnot
-      have hfix : HL.faceMap y = y := HL.faceMap_permutes y hnot
-      have hxy : x = y := (Equiv.apply_symm_apply HL.faceMap x).symm.trans hfix
-      exact hnot (hxy ▸ hx)
-    have hfy : HL.faceMap y = x := Equiv.apply_symm_apply _ _
-    have hny_mem : HL.nodeMap x ∈ HL.darts := by
-      by_contra hnot
-      have hfix := HL.nodeMap_permutes (HL.nodeMap x) hnot
-      have h1 : HL.nodeMap x = x := HL.nodeMap.injective hfix
-      exact hnot (h1.symm ▸ hx)
-    have hcompL : HL.edgeMap (HL.nodeMap x) = y := by
-      have hc := Equiv.Perm.congr_fun HL.comp_eq_one y
-      simp only [Equiv.Perm.mul_apply, Equiv.Perm.one_apply, hfy] at hc
-      exact hc
-    have hcompF : HF.edgeMap (HF.nodeMap (ctx.g x)) = ctx.g y := by
-      have hc := Equiv.Perm.congr_fun HF.comp_eq_one (ctx.g y)
-      simp only [Equiv.Perm.mul_apply, Equiv.Perm.one_apply] at hc
-      rw [(hcomm_ef y hy_mem).2, hfy] at hc
-      exact hc
-    have he_eq : HF.edgeMap (ctx.g (HL.nodeMap x)) = ctx.g y := by
-      rw [(hcomm_ef (HL.nodeMap x) hny_mem).1, hcompL]
-    exact HF.edgeMap.injective (hcompF.trans he_eq.symm)
-  -- Derive `GoodListNodesTl L' hL'` directly from `hgBij'` + `hcomm'` + `nodeTl_eq_image`!
-  have hnodes' : GoodListNodesTl L' hL' := by
-    set HL := hypermapOfList L' hL'
-    set HF := hypermapOfFanTl ctx.V E' hfan'
-    have hnode_img : ∀ a ∈ listOfDarts L',
-        ctx.g '' HL.node a = HF.node (ctx.g a) := by
-      intro a ha
-      have haH : a ∈ HL.darts := List.mem_toFinset.mpr ha
-      have hiter : ∀ k : ℕ, HF.nodeMap^[k] (ctx.g a) = ctx.g (HL.nodeMap^[k] a) ∧
-          HL.nodeMap^[k] a ∈ HL.darts := by
-        intro k
-        induction k with
-        | zero => exact ⟨rfl, haH⟩
-        | succ k ih =>
-          rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih.1,
-            (hcomm' _ ih.2).2.1]
-          refine ⟨rfl, ?_⟩
-          by_contra hnot
-          have hfix := HL.nodeMap_permutes _ hnot
-          exact hnot ((HL.nodeMap.injective hfix).symm ▸ ih.2)
-      ext y
-      constructor
-      · rintro ⟨z, ⟨k, rfl⟩, rfl⟩
-        exact ⟨k, by simpa [Equiv.Perm.coe_pow] using (hiter k).1⟩
-      · rintro ⟨k, rfl⟩
-        exact ⟨HL.nodeMap^[k] a, ⟨k, by simp [Equiv.Perm.coe_pow]⟩,
-          by simpa [Equiv.Perm.coe_pow] using (hiter k).1.symm⟩
-    have hnode_eq : ∀ a ∈ listOfDarts L',
-        HL.node a = {z | z ∈ listOfDarts L' ∧ z.1 = a.1} := by
-      intro a ha
-      have hga_d1 : ctx.g a ∈ dart1OfFan ctx.V E' := by
-        have h := hgBij'.mapsTo (Finset.mem_coe.mpr (List.mem_toFinset.mpr ha))
-        rwa [dartsTl_coe] at h
-      have hnf : HF.node (ctx.g a) = {y | y ∈ dart1OfFan ctx.V E' ∧ y.1 = (ctx.g a).1} := by
-        rw [nodeTl_eq_image hfan' hga_d1]
-        ext y
-        simp only [Set.mem_image, Set.mem_ofPred_eq]
-        constructor
-        · rintro ⟨w, hw, rfl⟩
-          exact ⟨(properties_of_setOfEdge_fan 0 ctx.V E' (ctx.g a).1 w hfan').mpr hw, rfl⟩
-        · rintro ⟨hy1, hyfst⟩
-          refine ⟨y.2, ?_, Prod.ext hyfst.symm rfl⟩
-          have hy1' : ((ctx.g a).1, y.2) ∈ dart1OfFan ctx.V E' := by
-            rwa [← hyfst]
-          exact (properties_of_setOfEdge_fan 0 ctx.V E' (ctx.g a).1 y.2 hfan').mp hy1'
-      ext z
-      constructor
-      · intro hz
-        have hzD : z ∈ HL.darts := by
-          obtain ⟨k, rfl⟩ := hz
-          have := Kepler.Text.Hypermap.dart_invariant_power_node HL (List.mem_toFinset.mpr ha) k
-          exact this
-        have hzL : z ∈ listOfDarts L' := List.mem_toFinset.mp hzD
-        have hgz : ctx.g z ∈ HF.node (ctx.g a) := by
-          rw [← hnode_img a ha]; exact Set.mem_image_of_mem _ hz
-        rw [hnf] at hgz
-        have hfst : ctx.h z.1 = ctx.h a.1 := by
-          have h := hgz.2; rwa [ctx.hgdec, ctx.hgdec] at h
-        have hz_el := (Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList hzL).1
-        have ha_el := (Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList ha).1
-        exact ⟨hzL, hbijH'.injOn hz_el ha_el hfst⟩
-      · rintro ⟨hzL, hzfst⟩
-        have hgz_d1 : ctx.g z ∈ dart1OfFan ctx.V E' := by
-          have h := hgBij'.mapsTo (Finset.mem_coe.mpr (List.mem_toFinset.mpr hzL))
-          rwa [dartsTl_coe] at h
-        have hgz_in : ctx.g z ∈ HF.node (ctx.g a) := by
-          rw [hnf]; refine ⟨hgz_d1, ?_⟩
-          rw [ctx.hgdec, ctx.hgdec, hzfst]
-        rw [← hnode_img a ha] at hgz_in
-        obtain ⟨z', hz'n, hgz'⟩ := hgz_in
-        have hz'D : z' ∈ HL.darts := by
-          obtain ⟨k, rfl⟩ := hz'n
-          exact Kepler.Text.Hypermap.dart_invariant_power_node HL (List.mem_toFinset.mpr ha) k
-        have heq : z' = z := hgBij'.injOn (Finset.mem_coe.mpr hz'D)
-          (Finset.mem_coe.mpr (List.mem_toFinset.mpr hzL)) hgz'
-        rwa [← heq]
-    unfold GoodListNodesTl
-    ext S
-    simp only [Hypermap.nodeSet, setOfOrbits, nodesOfListSet, Set.mem_image, Set.mem_ofPred_eq]
-    constructor
-    · rintro ⟨a, ha, rfl⟩
-      have haL : a ∈ listOfDarts L' := List.mem_toFinset.mp (Finset.mem_coe.mp ha)
-      have ha1 := (Kepler.Text.LP.GeoCore.Cond.listOfDarts_fst_snd_mem_elementsOfList haL).1
-      exact ⟨a.1, ha1, (hnode_eq a haL).symm⟩
-    · rintro ⟨v, hv, rfl⟩
-      -- Every `v ∈ listOfElements L'` appears in some face of `L'`, hence as `a.1` of some dart!
-      have hv_flat : v ∈ L'.flatten := List.mem_eraseDups.mp hv
-      obtain ⟨f0, hf0, hvf0⟩ := List.mem_flatten.mp hv_flat
-      have hlen_f0 : (listPairs f0).length = f0.length := listPairs_length f0
-      obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hvf0
-      have hj' : j < (listPairs f0).length := by omega
-      have ha_in_lp : (listPairs f0)[j] ∈ listPairs f0 := List.getElem_mem hj'
-      have ha_fst : (listPairs f0)[j].1 = f0[j] := by
-        simp only [listPairs, List.getElem_zip]
-      have haL : (listPairs f0)[j] ∈ listOfDarts L' :=
-        List.mem_flatten.mpr ⟨listPairs f0, List.mem_map.mpr ⟨f0, hf0, rfl⟩, ha_in_lp⟩
-      refine ⟨(listPairs f0)[j], Finset.mem_coe.mpr (List.mem_toFinset.mpr haL), ?_⟩
-      change HL.node (listPairs f0)[j] = {d | d ∈ listOfDarts L' ∧ d.1 = f0[j]}
-      rw [hnode_eq _ haL, ha_fst]
+      ↑(hypermapOfFanTl ctx.V E' hfan').darts :=
+    lpCondTrans1_bijOn ctx hd h3 hL' hfan' hfs' hbijH'
+  have hcomm' := comm_of_edge_face_comm ctx hL' hfan'
+    (lpCondTrans1_edge_face_comm ctx hd h3 hL' hfan' hgBij')
+  have hnodes' : GoodListNodesTl L' hL' :=
+    goodListNodesTl_of_comm ctx hL' hfan' hbijH' hgBij' hcomm'
   { V := ctx.V
     E := E'
     hfan := hfan'

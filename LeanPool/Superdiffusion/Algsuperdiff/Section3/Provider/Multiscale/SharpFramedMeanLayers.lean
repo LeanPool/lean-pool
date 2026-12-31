@@ -115,7 +115,7 @@ theorem probeFramedMeanCellMajorant_potential_le
         probeMeanGoodWaveConst M *
           (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
           M.gamma * (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
-          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.1 T) ^ 2 *
+          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.val T) ^ 2 *
           vecNormSq p := by
   have hSimp : 0 ≤ simplexCrudeConst d (1 / 4) :=
     simplexCrudeConst_nonneg d (s := (1 / 4 : ℝ)) (by norm_num)
@@ -136,7 +136,7 @@ theorem probeFramedMeanCellMajorant_potential_le
           (Algsuperdiff.Section3.Disorder.cstar M)⁻¹ * M.gamma *
           (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
           (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
-          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.1 T) ^ 2 := by
+          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.val T) ^ 2 := by
     positivity
   have hcoef : 0 ≤
       640 * simplexCrudeConst d (1 / 4) *
@@ -146,7 +146,7 @@ theorem probeFramedMeanCellMajorant_potential_le
             (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
             (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
             matrixOperatorNorm
-              (simplexIncrementValue Q.scale L omega.1 T) ^ 2) *
+              (simplexIncrementValue Q.scale L omega.val T) ^ 2) *
         vecNormSq p := by
     exact mul_nonneg
       (mul_nonneg (mul_nonneg (by norm_num) hSimp) hinner)
@@ -160,7 +160,7 @@ theorem probeFramedMeanCellMajorant_potential_le
               (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
               (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
               matrixOperatorNorm
-                (simplexIncrementValue Q.scale L omega.1 T) ^ 2) *
+                (simplexIncrementValue Q.scale L omega.val T) ^ 2) *
           vecNormSq p) * Ch02.multiscaleDescendantWeight Q k (1 / 4) := by
       rw [probeFramedMeanCellMajorant]
       simp only [vecNormSq, vecDot_zero_left, mul_zero, add_zero]
@@ -172,14 +172,14 @@ theorem probeFramedMeanCellMajorant_potential_le
               (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
               (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
               matrixOperatorNorm
-                (simplexIncrementValue Q.scale L omega.1 T) ^ 2) *
+                (simplexIncrementValue Q.scale L omega.val T) ^ 2) *
           vecNormSq p) * 3 :=
       mul_le_mul_of_nonneg_left hW hcoef
     _ = probeMeanGoodBaseConst d * vecNormSq p +
         probeMeanGoodWaveConst M *
           (3 : ℝ) ^ (-(M.gamma * ((i - Q.scale : ℤ) : ℝ))) *
           M.gamma * (3 : ℝ) ^ (-(2 * M.gamma * (Q.scale : ℝ))) *
-          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.1 T) ^ 2 *
+          matrixOperatorNorm (simplexIncrementValue Q.scale L omega.val T) ^ 2 *
           vecNormSq p := by
       unfold probeMeanGoodBaseConst probeMeanGoodWaveConst
       ring
@@ -328,7 +328,7 @@ theorem probe_sum_ofReal_goodCellForm_layer_le_framedMeanFourth_ae
             (0 : Vec d) T) ≤
           ENNReal.ofReal (cellWeight m T *
             ((1 : ℝ) * (B + C * matrixOperatorNorm
-              (simplexIncrementValue j L omega.1 T) ^ 2))) := by
+              (simplexIncrementValue j L omega.val T) ^ 2))) := by
     intro Q hQ T hT
     have hn1 : 1 ≤ n := (mem_whitneyLayer_iff.mp hQ).1
     have hscale : Q.scale = j := by
@@ -357,7 +357,7 @@ theorem probe_sum_ofReal_goodCellForm_layer_le_framedMeanFourth_ae
     m hn n hstep j L omega
   have hagg := probe_framed_sum_ofReal_weight_mul_scaled_affine_sq_le
     (whitneyLayer (d := d) m hn n) (by exact subset_rfl) hstep
-    (fun T => matrixOperatorNorm (simplexIncrementValue j L omega.1 T))
+    (fun T => matrixOperatorNorm (simplexIncrementValue j L omega.val T))
     (A := 1) (B := B) (C := C)
     (R := Real.sqrt (∑ Q ∈ whitneyLayer (d := d) m hn n,
       cubeMassRatio (originCube d m) Q) *
@@ -429,7 +429,7 @@ theorem probe_sum_ofReal_collarCellForm_layer_le_framedMeanFourth_ae
               ((Algsuperdiff.Section3.Annealed.sigmaBar M i : ℝ)) • Gv U) T) ≤
           ENNReal.ofReal (cellWeight m T *
             (A * (B + C * matrixOperatorNorm
-              (simplexIncrementValue j L omega.1 T) ^ 2))) := by
+              (simplexIncrementValue j L omega.val T) ^ 2))) := by
     intro Q hQ T hT
     have hQ' := collarLayer_subset M m hn n omega hQ
     have hn1 : 1 ≤ n := (mem_whitneyLayer_iff.mp hQ').1
@@ -463,7 +463,7 @@ theorem probe_sum_ofReal_collarCellForm_layer_le_framedMeanFourth_ae
     M m hn n hstep j L omega
   have hagg := probe_framed_sum_ofReal_weight_mul_scaled_affine_sq_le
     (collarLayer M m hn n omega) (collarLayer_subset M m hn n omega) hstep
-    (fun T => matrixOperatorNorm (simplexIncrementValue j L omega.1 T))
+    (fun T => matrixOperatorNorm (simplexIncrementValue j L omega.val T))
     (A := A) (B := B) (C := C)
     (R := Real.sqrt (∑ Q ∈ collarLayer M m hn n omega,
       cubeMassRatio (originCube d m) Q) *

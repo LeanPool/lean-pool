@@ -230,11 +230,11 @@ theorem responseJ_offGridCube_le_tsum_maximalCubes {w : Vec d} {P : TriadicCube 
     (fun Q => measurableSet_openCubeSet _)
     (fun Q => by
       refine subset_trans (openCubeSet_subset_cubeSet _) ?_
-      exact Q.2.1)
+      exact Q.property.1)
     (by
       intro Q R hne
       refine Disjoint.mono (openCubeSet_subset_cubeSet _) (openCubeSet_subset_cubeSet _) ?_
-      exact disjoint_cubeSet_of_maximalCubeIn Q.2 R.2 (fun h => hne (Subtype.ext h)))
+      exact disjoint_cubeSet_of_maximalCubeIn Q.property R.property (fun h => hne (Subtype.ext h)))
     (fun Q => lt_of_le_of_ne le_top (volume_openCubeSet_lt_top _).ne)
     (fun Q => by
       rw [hcellreal Q]

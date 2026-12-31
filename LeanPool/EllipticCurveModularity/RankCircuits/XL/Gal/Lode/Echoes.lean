@@ -55,7 +55,7 @@ lemma recurs (w) (n : ℕ) :
 lemma two_tests (Z : Lifting r) (h : ∀ w ∈ wild q,
     Y.tr w = Z.tr w ∧ Y.tr (tau q * w) = Z.tr (tau q * w)) : Y.profile = Z.profile := by
   funext i
-  refine spread i.2 (isClosed_eq Y.continuous_tr Z.continuous_tr) fun n w hw => ?_
+  refine spread i.property (isClosed_eq Y.continuous_tr Z.continuous_tr) fun n w hw => ?_
   induction n using Nat.twoStepInduction with
   | zero => rw [pow_zero, one_mul]; exact (h w hw).1
   | one => rw [pow_one]; exact (h w hw).2
@@ -80,11 +80,11 @@ lemma eigen :
   obtain ⟨u,e⟩ := Two.has_t (Y.tr (tau q))
   have d := detY hq Y (tau_mem q)
   refine ⟨u, ?_, e, Two.vec d e⟩
-  rw [← Units.val_pow_eq_pow_val, Two.tame_period d e q.2.pos (tau_trace Y), Units.val_one]
+  rw [← Units.val_pow_eq_pow_val, Two.tame_period d e q.property.pos (tau_trace Y), Units.val_one]
 
 lemma tau_power (d : ℕ) : Y.tr (tau q ^ (d * (q.val^2 - 1))) = 2 := by
   rw [Lifting.tr, map_pow]
-  exact Two.trace_tame (detY hq Y (tau_mem q)) q.2.pos (tau_trace Y) d
+  exact Two.trace_tame (detY hq Y (tau_mem q)) q.property.pos (tau_trace Y) d
 
 lemma tame_two (ht : Y.Tame) (h : Y.tr (tau q) = 2) :
     Y.profile = (fun _ => 2) ∧ Y.HasInv := by
@@ -92,7 +92,7 @@ lemma tame_two (ht : Y.Tame) (h : Y.tr (tau q) = 2) :
   have e := h.trans Two.t_one.symm
   constructor
   · funext i
-    refine spread i.2 (isClosed_eq Y.continuous_tr continuous_const) fun n w hw => ?_
+    refine spread i.property (isClosed_eq Y.continuous_tr continuous_const) fun n w hw => ?_
     rw [tr_tail Y ht _ hw, Lifting.tr, map_pow, Two.trace_pow d e, one_pow, Two.t_one]
   obtain ⟨v,hv,he⟩ := Two.vec d e
   rw [Units.val_one, one_smul] at he
@@ -127,7 +127,7 @@ lemma interface (hu : r.Ur) (hy : Y.Solid) {s} (hs : Y.StSign s) :
     intro i hi
     change Y.rho (f i) = 1
     rw [hf i hi, map_one]
-  exact ⟨Z, fun g => hy (f g), hz, funext (fun i => tr_one Z (hz _ i.2)),
+  exact ⟨Z, fun g => hy (f g), hz, funext (fun i => tr_one Z (hz _ i.property)),
     (congrArg Y.tr e).trans hs.2⟩
 
 end OAI.NumberTheory.RankCircuits.XL.Gal.Lode

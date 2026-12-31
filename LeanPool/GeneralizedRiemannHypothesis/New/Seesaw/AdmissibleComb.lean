@@ -46,15 +46,16 @@ lemma bind {e C} d' B' (H : ∀ x ∈ A, IsAdmissibleComb v' A' n d' p B' (v x))
   d * d' ∣ e := by simp) (hB : p → B * |B'| ≤ C := by simp) : IsAdmissibleComb v' A' n e p C z := by
   obtain ⟨⟨c, hc, ⟨⟩⟩, ⟨⟩⟩ := h, hd; choose! r hr e using H
   use c.support.sum (⇑c • r), ⟨?_, ?_, ?_⟩ <;> intros <;> simp_all only
-    [forall_const, mem_support_iff, ne_eq, hc.1,
-      ↓← @linearCombination_apply α', sum, Pi.smul_apply', coe_finsetSum, coe_smul,
+    [forall_const, mem_support_iff, ne_eq, hc.support_subset,
+      ↓← @linearCombination_apply α', sum, Pi.smul_apply', FunLike.coe_sum, FunLike.coe_smul,
       Finset.sum_apply,
       Pi.smul_apply, smul_eq_mul, map_sum, map_smul, map_mul, Nat.cast_mul, Finset.mul_sum] <;>
     (try apply sum_mem) <;> try grind [IsAdmissibleCoeffs, Finset.sum_eq_zero, mul_mem,
       natCast_mem, mul_comm, mul_assoc]
-  grw [← hB, ← hc.3 ⟨⟩, sum_mul, sum, ← le_abs_self, norm_sum_le, Finset.sum_comm, norm_mul_le]
+  grw [← hB, ← hc.size_le ⟨⟩, sum_mul, sum, ← le_abs_self, norm_sum_le, Finset.sum_comm,
+      norm_mul_le]
   · gcongr
-    grw [← (hr _ (hc.1 _ ‹_›)).3 ⟨⟩, mul_sum, ← Finset.sum_filter_ne_zero, sum]
+    grw [← (hr _ (hc.support_subset _ ‹_›)).size_le ⟨⟩, mul_sum, ← Finset.sum_filter_ne_zero, sum]
     gcongr
     intro x hx
     apply mem_support_iff.mpr
@@ -68,8 +69,10 @@ lemma smul {c} (hc : c ∈ integralAway n) (hc' : p → ∀ σ : ℂ ≃+* ℂ, 
   (fun _ ↦ ⟨.single · c, by simp_all [apply_ite]⟩)
 
 lemma smul_of_eq_zero_or_isOfFinOrder {ζ : ℂ} (o : ζ = 0 ∨ IsOfFinOrder ζ) : IsAdmissibleComb v A n
-  d p B (ζ • z) := have {R} [NormedField R] (f : ℂ →+* R) := o.elim (by aesop) (f.1.isOfFinOrder ·
-    |>.norm_eq_one.le); h.smul (by tauto) fun _ σ ↦ this σ.toRingHom
+  d p B (ζ • z) :=
+  have {R} [NormedField R] (f : ℂ →+* R) :=
+    o.elim (by aesop) (f.toMonoidHom.isOfFinOrder · |>.norm_eq_one.le)
+  h.smul (by tauto) fun _ σ ↦ this σ.toRingHom
 
 lemma of_eq_isOfFinOrder_smul : (∀ x ∈ A, ∃ ζ : ℂ, IsOfFinOrder ζ ∧ ∃ y ∈ A', v x = ζ • v' y) →
     IsAdmissibleComb v' A' n d p B z :=
@@ -86,7 +89,7 @@ every module over ι⁻¹(𝒪_{ℂ_l}) containing all v x. -/
 lemma smul_mem {l} [Fact l.Prime] [PadicPlace l] (hq : l.Coprime n) {M : Submodule embValRing Z}
     (hv : ∀ x ∈ A, v x ∈ M) : (d : ℂ) • z ∈ M := by
   obtain ⟨r, h, ⟨⟩⟩ := h
-  simpa using! sum_mem (M.smul_mem ⟨_, h.2 _ l hq _⟩ ∘ hv · ∘ h.1 _)
+  simpa using! sum_mem (M.smul_mem ⟨_, h.integral _ l hq _⟩ ∘ hv · ∘ h.support_subset _)
 
 omit h
 
@@ -99,7 +102,7 @@ lemma pure {α F : ℕ → _} [∀ j, AddGroup (α j)] [∀ j, AddCommGroup (F j
   u, by grind [SetLike.mem_coe], congr($(by simp) ⊗ₜ $(TensorChain.pure_congr (by grind)))⟩
 
 lemma normUnit_smul {C : ℂ} a (hd : d ≠ 0) : IsAdmissibleComb (C • v ·) A n d p B z →
-  IsAdmissibleComb v A n 1 p (d * B) ((normUnit (a * C / d)).1 • a • z) := by
+  IsAdmissibleComb v A n 1 p (d * B) ((normUnit (a * C / d)).val • a • z) := by
   rintro ⟨r, ⟨⟩, ⟨⟩⟩; convert smul_of_eq_zero_or_isOfFinOrder (ζ := normalize (a * C / d)) ⟨d • r,
     _, rfl⟩ _ using 1 <;> simp_all
     [sum_smul_index', ← mul_sum, hd.pos, or_iff_not_imp_left, normalize]; field_simp

@@ -473,7 +473,7 @@ theorem exists_quadratic_exchanged_correlations :
   obtain ⟨Q, hQ, hQsize, hQcorr⟩ := exists_many_exchanged_derivative_correlations f g H hf hg hzero
     (Real.exp_pos (-q)) (Real.exp_pos (-q)) (by simpa only [ZMod.card] using hdense) hc
   have hprod : Real.exp (-q) * Real.exp (-q) ^ 2 = Real.exp (-(3 * q)) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     norm_num
     ring
@@ -538,7 +538,7 @@ theorem exists_quadratic_reflected_model :
     (fun y x => M.evalCyclic N i (correlationInput y x))
     b₁ b₂ b₃ hb₁ hb₂ hb₃ (Real.exp_nonneg (-q)) hc
   have hpower : Real.exp (-q) ^ 2 = Real.exp (-(2 * q)) := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     norm_num
   rw [hpower] at hreflected

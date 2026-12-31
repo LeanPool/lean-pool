@@ -116,7 +116,7 @@ theorem lemma10_of_residues_gen {K Q : ℕ} (hK : 2 ≤ K) (hQ : K ^ 2 + 1 ≤ Q
   set ii : ℤ := ((i : ℕ) : ℤ) + 1
   have hii1 : (1 : ℤ) ≤ ii := by dsimp only [ii]; omega
   have hiiK : ii ≤ (K : ℤ) := by
-    have hi_lt : (i : ℕ) < K := i.2
+    have hi_lt : (i : ℕ) < K := i.isLt
     dsimp only [ii]; omega
   obtain ⟨a, ha⟩ := Int.modEq_iff_dvd.mp (hx i).symm
   have hxi : x i = ii + (Q : ℤ) * a := by linarith

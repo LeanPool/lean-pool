@@ -58,7 +58,7 @@ theorem cor3_actual_depletion_rate_observed {d : ℕ} (hd : 0 < d)
   have hI : cor3ActualDepletionRate A F x = eq15NativeDepletionRate h x := by
     unfold cor3ActualDepletionRate
     rw [heq]
-    exact (hDual x hx).csSup_eq ⟨eq16NativeNegativePressure h 0-0 * x, 0, le_rfl, rfl⟩
+    exact (hDual x hx).sSup_eq
   rw [hI]
   exact hCount k hx hxν hk
 

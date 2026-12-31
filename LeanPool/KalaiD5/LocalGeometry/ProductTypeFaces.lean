@@ -64,13 +64,13 @@ theorem ncard_extremePoints_face_eq (hX : PolytopeSet X) (K : Face X) :
     (extremePoints ℝ (K : Set E)).ncard = Nat.card {G : Face X // G.rank = 1 ∧ G ≤ K} := by
   rw [← Nat.card_coe_set_eq]
   refine Nat.card_congr (Equiv.ofBijective
-    (fun w ↦ ⟨⟨{w.1}, convex_singleton _, isExtreme_singleton.2
-      (mem_extremePoints_face.1 w.2).2⟩, ?_, ?_⟩) ⟨?_, ?_⟩)
-  · exact (Face.rank_eq_one_iff hX _).2 ⟨w.1, (mem_extremePoints_face.1 w.2).2, rfl⟩
-  · exact singleton_subset_iff.2 (mem_extremePoints_face.1 w.2).1
+    (fun w ↦ ⟨⟨{w.val}, convex_singleton _, isExtreme_singleton.2
+      (mem_extremePoints_face.1 w.property).2⟩, ?_, ?_⟩) ⟨?_, ?_⟩)
+  · exact (Face.rank_eq_one_iff hX _).2 ⟨w.val, (mem_extremePoints_face.1 w.property).2, rfl⟩
+  · exact singleton_subset_iff.2 (mem_extremePoints_face.1 w.property).1
   · intro w w' h
     exact Subtype.ext (singleton_eq_singleton_iff.1
-      (congrArg (fun G : {G : Face X // G.rank = 1 ∧ G ≤ K} ↦ ((G.1 : Face X) : Set E)) h))
+      (congrArg (fun G : {G : Face X // G.rank = 1 ∧ G ≤ K} ↦ ((G.val : Face X) : Set E)) h))
   · rintro ⟨G, hG, hGK⟩
     obtain ⟨v, hv, hGv⟩ := (Face.rank_eq_one_iff hX G).1 hG
     have hvK : v ∈ (K : Set E) := hGK (mem_of_coe_eq_singleton hGv)
@@ -124,7 +124,7 @@ abbrev PairFace (p q : ℕ) :=
 
 /-- The rank `|I| + |J| - 1` of the pair `(I, J)`, and `0` for the empty face `⊥`. -/
 def rkB {p q : ℕ} : WithBot (PairFace p q) → ℕ :=
-  WithBot.recBotCoe 0 fun z ↦ z.1.1.card + z.2.1.card - 1
+  WithBot.recBotCoe 0 fun z ↦ z.1.val.card + z.2.val.card - 1
 
 /-- The pairs of rank `1` below `z`, that is, the vertices `({i}, {j})` of the face `z`. -/
 def atomsB {p q : ℕ} (z : WithBot (PairFace p q)) : Finset (WithBot (PairFace p q)) :=
@@ -146,7 +146,7 @@ private instance {p q : ℕ} (z z' : WithBot (PairFace p q)) : Decidable (meetB 
 
 /-- The pair `(I, J)` has rank `|I| + |J| - 1`. -/
 @[simp] theorem rkB_coe {p q : ℕ} (z : PairFace p q) :
-    rkB (z : WithBot (PairFace p q)) = z.1.1.card + z.2.1.card - 1 := rfl
+    rkB (z : WithBot (PairFace p q)) = z.1.val.card + z.2.val.card - 1 := rfl
 
 /-- The faces of a simplex are the subsets of its vertex set, with rank the cardinality. -/
 private theorem exists_orderIso_simplexModel (n : ℕ) :
@@ -163,7 +163,7 @@ private def nonemptyOrderIsoFinset {n : ℕ} (e : Face (simplexModel n) ≃o Fin
   toEquiv := e.toEquiv.subtypeEquiv fun G ↦ by
     change _ ↔ (e G).Nonempty
     rw [← Finset.card_pos, ← he, Nat.pos_iff_ne_zero, Ne, Face.rank_eq_zero_iff,
-      nonempty_iff_ne_empty]
+      ← ne_empty_iff_nonempty]
   map_rel_iff' := e.le_iff_le
 
 /-- Part (a) on the model `Δ_p × Δ_q`: an order isomorphism from the faces
@@ -172,7 +172,7 @@ to `⊥` and the pairs `(I, J)` of nonempty sets, under which `⊥` is the empty
 private theorem exists_pairIso (p q : ℕ) :
     ∃ Θ : Face (simplexModel p ×ˢ simplexModel q) ≃o WithBot (PairFace p q),
       (∀ K, Θ K = ⊥ → K.rank = 0) ∧
-        ∀ z : PairFace p q, (Θ.symm z).rank + 1 = z.1.1.card + z.2.1.card := by
+        ∀ z : PairFace p q, (Θ.symm z).rank + 1 = z.1.val.card + z.2.val.card := by
   obtain ⟨eP, hP⟩ := exists_orderIso_simplexModel p
   obtain ⟨eQ, hQ⟩ := exists_orderIso_simplexModel q
   let Θ : Face (simplexModel p ×ˢ simplexModel q) ≃o WithBot (PairFace p q) :=
@@ -185,8 +185,9 @@ private theorem exists_pairIso (p q : ℕ) :
     rw [Face.rank_eq_zero_iff, hK']
     rfl
   · have hrank := Face.rank_prod_add_one (polytopeSet_simplexModel p) (polytopeSet_simplexModel q)
-      (eP.symm z.1.1) (eQ.symm z.2.1)
-      ((nonemptyOrderIsoFinset eP hP).symm z.1).2 ((nonemptyOrderIsoFinset eQ hQ).symm z.2).2
+      (eP.symm z.1.val) (eQ.symm z.2.val)
+      ((nonemptyOrderIsoFinset eP hP).symm z.1).property ((nonemptyOrderIsoFinset eQ hQ).symm
+          z.2).property
     rw [hP, hQ, eP.apply_symm_apply, eQ.apply_symm_apply] at hrank
     exact hrank
 
@@ -196,7 +197,7 @@ private theorem exists_pairIso (p q : ℕ) :
 pairs `(I, J)`, with the empty face of rank `0` and the pair `(I, J)` of rank `|I| + |J| - 1`. -/
 def IsPairIso {p q : ℕ} (Θ : Face X ≃o WithBot (PairFace p q)) : Prop :=
   (∀ K, Θ K = ⊥ → K.rank = 0) ∧
-    ∀ z : PairFace p q, (Θ.symm z).rank + 1 = z.1.1.card + z.2.1.card
+    ∀ z : PairFace p q, (Θ.symm z).rank + 1 = z.1.val.card + z.2.val.card
 
 /-- Under a pair description, the rank of a face is `rkB` of its pair. -/
 theorem rank_eq_rkB {p q : ℕ} {Θ : Face X ≃o WithBot (PairFace p q)} (h : IsPairIso Θ)

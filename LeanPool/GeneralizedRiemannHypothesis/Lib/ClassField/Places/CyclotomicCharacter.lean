@@ -40,7 +40,7 @@ valuation of A: σx and x have the same valuation for every x in Ω. -/
 lemma decompGroup.val_smul (h : σ ∈ decompGroup Γ A) x : A (σ • x) = A x :=
   have (s : decompGroup Γ A) x := (Set.exists_min_image _ A (isLocallyConstant_smul x).range_finite
     ⟨_, s, rfl⟩).elim fun _ ⟨⟨t, e⟩, H⟩ ↦ ((A.valuation.comap (MulSemiringAction.toRingHom
-    ..)).isEquiv_of_val_le_one (by simpa using t.2) ..).1 (e ▸ H _ ⟨t * s, mul_smul ..⟩)
+    ..)).isEquiv_of_val_le_one (by simpa using t.property) ..).1 (e ▸ H _ ⟨t * s, mul_smul ..⟩)
   ((this ⟨_, inv_mem h⟩ _).trans (by simp)).antisymm (this ⟨_, h⟩ x)
 
 instance isClosed_inertiaGroup : IsClosed (inertiaGroup Γ A : Set Γ) := isClosed_decompGroup.and
@@ -63,33 +63,34 @@ variable {Γ Ω : Type*} [Group Γ] [Field Ω] [MulSemiringAction Γ Ω] {N q : 
   [MulSemiringAction Γ' Ω'] [IsAlgClosed Ω'] [CharZero Ω'] {j : Ω →+* Ω'} {g' : Γ'} {K : Type*}
   [Field K]
 
-lemma cycCharMod_spec (g : Γ) (h : ζ ^ N = 1) : g • ζ = ζ ^ (cycCharMod Ω N g).1.val :=
-  modularCyclotomicCharacter.spec Ω _ _ (mkOfPowEq ζ h).2 ▸ rfl
+lemma cycCharMod_spec (g : Γ) (h : ζ ^ N = 1) : g • ζ = ζ ^ (cycCharMod Ω N g).val.val :=
+  modularCyclotomicCharacter.spec Ω _ _ (mkOfPowEq ζ h).property ▸ rfl
 
 lemma cycCharMod_eq_of_isPrimitiveRoot (h : IsPrimitiveRoot ζ N) (e : g • ζ = ζ ^ a) :
-  (cycCharMod Ω N g).1 = a := val_injective
-  N (by grind [h.pow_inj, cycCharMod_spec, pow_eq_pow_mod, val_natCast, h.1])
+  (cycCharMod Ω N g).val = a := val_injective
+  N (by grind [h.pow_inj, cycCharMod_spec, pow_eq_pow_mod, val_natCast, h.pow_eq_one])
 
-lemma cycCharMod_eq_iff : (cycCharMod Ω N g).1 = a ↔ ∀ ζ : Ω, ζ ^ N = 1 → g • ζ = ζ ^ a := by
+lemma cycCharMod_eq_iff : (cycCharMod Ω N g).val = a ↔ ∀ ζ : Ω, ζ ^ N = 1 → g • ζ = ζ ^ a := by
   grind [→ cycCharMod_spec g, pow_eq_pow_mod, val_natCast, @prim Ω,
     cycCharMod_eq_of_isPrimitiveRoot, IsPrimitiveRoot]
 
-lemma cycCharMod_eq_of_dvd : M ∣ N → (cycCharMod Ω N g).1 = a → (cycCharMod Ω M g).1 = a := by
+lemma cycCharMod_eq_of_dvd : M ∣ N → (cycCharMod Ω N g).val = a → (cycCharMod Ω M g).val = a := by
   simp_all [cycCharMod_eq_iff, pow_mul, dvd_def]
 
 lemma cycCharMod_eq_one_of_dvd : M ∣ N → cycCharMod Ω N g = 1 →
   cycCharMod Ω M g = 1 := by simpa using cycCharMod_eq_of_dvd (a := 1)
 
-lemma cycCharMod_eq_iff_unitsRep : (cycCharMod Ω N g).1 = a ↔ ∀ ⦃u : DiscreteUnits Ω⦄, N • u = 0 →
+lemma cycCharMod_eq_iff_unitsRep : (cycCharMod Ω N g).val = a ↔ ∀ ⦃u : DiscreteUnits Ω⦄, N • u = 0 →
   unitsRep g u = a • u :=
-  cycCharMod_eq_iff.trans ⟨(Units.ext ∘ · ·.1 ∘ val_inj.2), (val_inj.2 <| · <| mkOfPowEq · · |>.2)⟩
+  cycCharMod_eq_iff.trans ⟨(Units.ext ∘ · ·.val ∘ val_inj.2),
+      (val_inj.2 <| · <| mkOfPowEq · · |>.property)⟩
 
 lemma cycCharMod_eq_one_iff : cycCharMod Ω N g = 1 ↔ ∀ y : DiscreteUnits Ω, N • y = 0 →
   unitsRep g y = y := by simpa using cycCharMod_eq_iff_unitsRep (a := 1)
 
 include h hN in
 lemma IsFrob.cycCharMod_eq :
-  (_root_.GRH.cycCharMod Ω N σ).1 = q := cycCharMod_eq_iff.2 fun _ _ ↦ by
+  (_root_.GRH.cycCharMod Ω N σ).val = q := cycCharMod_eq_iff.2 fun _ _ ↦ by
   apply eq_of_val_sub_lt_one hN <;>
     simp_all [h.2, ← smul_pow', pow_right_comm, ← map_pow, ← pow_le_one_iff (ne N)]
 
@@ -105,27 +106,30 @@ lemma cycCharMod_of_mem_inertiaGroup : σ ∈ inertiaGroup Γ A → A N = 1 → 
 lemma zmod_eq_natCast_val {g : ZMod N} : g = g.val := by simp
 
 lemma map_cycCharMod_mul (μ : _ →+ DiscreteUnits Ω) (g : Γ) a :
-    μ ((cycCharMod Ω N g).1 * a) = unitsRep g
+    μ ((cycCharMod Ω N g).val * a) = unitsRep g
   (μ a) := by simp [cycCharMod_eq_iff_unitsRep.1 (@zmod_eq_natCast_val N ..), ← map_nsmul]
 
-lemma cycCharMod_prime_pow_eq r : cycCharMod (Γ := Γ) Ω _ = (Units.map (toZModPow r).1).comp
+lemma cycCharMod_prime_pow_eq r : cycCharMod (Γ := Γ) Ω _ =
+    (Units.map (toZModPow r).toMonoidHom).comp
   (cycChar Ω l) := by ext; symm; apply cyclotomicCharacter.toZModPow
 
-lemma pow_dvd_cycChar_sub_iff r : l.cast ^ r ∣ (cycChar Ω l σ).1 - q ↔ (cycCharMod Ω (l ^ r) σ).1 =
+lemma pow_dvd_cycChar_sub_iff r : l.cast ^ r ∣ (cycChar Ω l σ).val - q ↔
+    (cycCharMod Ω (l ^ r) σ).val =
   q := by simp [← Ideal.mem_span_singleton, ← ker_toZModPow, cycCharMod_prime_pow_eq]
 
 /-- Let Ω be algebraically closed of characteristic 0, A a ℤ_l-module and f : A → B additive
 with image killed by l^r. Then f(χ_l(σ)x) = χ_{l^r}(σ)·f(x), with χ_l the l-adic and χ_{l^r}
 the mod l^r cyclotomic character. -/
 lemma map_cycChar_smul {A B} [AddCommGroup A] [Module ℤ_[l] A] [AddCommGroup B] (f : A →+ B) r (h :
-  ∀ x, l ^ r • f x = 0) x : f ((cycChar Ω l σ).1 • x) = (cycCharMod Ω (l ^ r) σ).1.val • f x := by
+  ∀ x, l ^ r • f x = 0) x : f ((cycChar Ω l σ).val • x) = (cycCharMod Ω (l ^ r) σ).val.val • f x :=
+      by
   rw [eq_add_of_sub_eq ((pow_dvd_cycChar_sub_iff r).2 zmod_eq_natCast_val).choose_spec, add_smul,
     mul_smul]
   norm_cast; grind
 
 variable (l)
 
-lemma IsFrob.cycChar_eq (h : IsFrob A q σ) : A l = 1 → (_root_.GRH.cycChar Ω l σ).1 = q := by
+lemma IsFrob.cycChar_eq (h : IsFrob A q σ) : A l = 1 → (_root_.GRH.cycChar Ω l σ).val = q := by
   simp_all [← ext_of_toZModPow, ← h.cycCharMod_eq, cycCharMod_prime_pow_eq]
 
 lemma cycChar_of_mem_inertiaGroup : σ ∈ inertiaGroup Γ A → A l = 1 → cycChar Ω l σ = 1 :=
@@ -146,7 +150,8 @@ lemma continuous_cycChar [Algebra K Ω] [TopologicalSpace Γ] [G : IsProGalois �
 
 instance isOpen_ker_cycCharMod [Algebra K Ω] [TopologicalSpace Γ] [G : IsProGalois Γ K Ω] :
     Fact (cycCharMod (Γ := Γ) Ω N).ker.IsOpen := ⟨isOpen_mono
-  (fun _ ↦ by simpa using cycCharMod_eq_of_isPrimitiveRoot (a := 1) prim.choose_spec) (G.6 _)⟩
+  (fun _ ↦ by simpa using cycCharMod_eq_of_isPrimitiveRoot (a := 1) prim.choose_spec)
+      (G.isOpen_stabilizer _)⟩
 
 variable (Ω N)
 
@@ -157,8 +162,8 @@ noncomputable def rootPowHom : {f : ZMod N →+ DiscreteUnits Ω // Injective f 
   h.zpow_eq_one⟩, Subtype.val_injective.comp h.zmodEquivZPowers.injective,
   by simpa [intCast_surjective.exists, SetLike.ext_iff] using! h.zpowers_eq⟩
 
-lemma isPrimitiveRoot_rootPowHom_one : IsPrimitiveRoot ((rootPowHom Ω N).1 1).toMul N :=
-  .iff_orderOf.2 ((addOrderOf_injective _ (rootPowHom ..).2.1 1).trans (by simp))
+lemma isPrimitiveRoot_rootPowHom_one : IsPrimitiveRoot ((rootPowHom Ω N).val 1).toMul N :=
+  .iff_orderOf.2 ((addOrderOf_injective _ (rootPowHom ..).property.1 1).trans (by simp))
 
 /-- The subgroup of Gal(ℚBar/ℚ) fixing all N-th roots of unity: the absolute Galois group of
 ℚ(ζ_N). -/

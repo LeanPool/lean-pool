@@ -597,7 +597,8 @@ theorem eLpNorm_mollify_le {k f : ℝ × Vec 2 → ℝ} (hk_nonneg : ∀ x, 0 �
 theorem memLp_mollify {k f : ℝ × Vec 2 → ℝ} (hk_nonneg : ∀ x, 0 ≤ k x)
     (hk_cont : Continuous k) (hk_comp : HasCompactSupport k) (hk_one : ∫ x, k x = 1)
     (hf : MemLp f (2 : ℝ≥0∞) volume) : MemLp (mollify f k) (2 : ℝ≥0∞) volume := by
-  exact (eLpNorm_mollify_le hk_nonneg hk_cont hk_comp hk_one hf).trans_lt hf
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
+  exact (eLpNorm_mollify_le hk_nonneg hk_cont hk_comp hk_one hf).trans_lt hf.eLpNorm_lt_top
 
 private theorem tendsto_eLpNorm_mollify_of_continuous
     {f : ℝ × Vec 2 → ℝ} (hf_cont : Continuous f) (hf_supp : HasCompactSupport f)

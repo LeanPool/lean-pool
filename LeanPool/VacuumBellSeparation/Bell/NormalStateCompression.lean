@@ -38,10 +38,10 @@ theorem isLUB_compression_image_positive (M : VonNeumannAlgebra H)
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hdir.isDirectedOrder
   have ht (x : H) : Tendsto (fun i : s =>
-      (compressionPositive q i.1 : H →L[ℂ] H) x) atTop
+      (compressionPositive q i.val : H →L[ℂ] H) x) atTop
       (𝓝 ((compressionPositive q X : H →L[ℂ] H) x)) := by
     change Tendsto (fun i : s => (star (q : H →L[ℂ] H))
-      ((i.1 : H →L[ℂ] H) ((q : H →L[ℂ] H) x))) atTop
+      ((i.val : H →L[ℂ] H) ((q : H →L[ℂ] H) x))) atTop
       (𝓝 ((star (q : H →L[ℂ] H)) ((X : H →L[ℂ] H) ((q : H →L[ℂ] H) x))))
     exact (star (q : H →L[ℂ] H)).continuous.continuousAt.tendsto.comp
       (strong_tendsto_of_isLUB_positive M hs hdir hpos hX ((q : H →L[ℂ] H) x))
@@ -52,8 +52,8 @@ theorem isLUB_compression_image_positive (M : VonNeumannAlgebra H)
     change (compressionPositive q X : H →L[ℂ] H) ≤ (Y : H →L[ℂ] H)
     exact Gaussian.operator_le_of_strong_tendsto ht (fun _ => tendsto_const_nhds)
       (Filter.Eventually.of_forall fun i : s =>
-        (show (compressionPositive q i.1 : H →L[ℂ] H) ≤ (Y : H →L[ℂ] H) from
-          hY ⟨i.1, i.2, rfl⟩))
+        (show (compressionPositive q i.val : H →L[ℂ] H) ≤ (Y : H →L[ℂ] H) from
+          hY ⟨i.val, i.property, rfl⟩))
 
 /-- Positive conjugation is normal for arbitrary, not just sequential, suprema. -/
 theorem IsNormalFunctional.compression {M : VonNeumannAlgebra H}

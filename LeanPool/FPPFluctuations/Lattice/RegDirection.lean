@@ -109,7 +109,7 @@ theorem reg_measure_geodesic_direction_failure_le_of_inputs
       ∃ x ∈ w.support, (M : ℝ) * n < ‖point x‖}
   let G : Set (Config 1) := {ω | ∃ a ∈ S, ∃ b ∈ S,
     K * (max R ‖point b - point a‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω a b : ℝ) - μ.1 (point b - point a)|}
+      |(passageTime ω a b : ℝ) - μ.val (point b - point a)|}
   have hE : P E ≤ ENNReal.ofReal (B * (n : ℝ) ^ (-p)) :=
     (hloc P hP t ht n hn₁).trans
       (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hexptail hB.le))
@@ -132,7 +132,7 @@ theorem reg_measure_geodesic_direction_failure_le_of_inputs
     rw [point_zero, sub_zero, Nat.cast_mul]
     exact hrad x hx
   have hfit (a : Vertex 1) (ha : a ∈ w.support) (b : Vertex 1) (hb : b ∈ w.support) :
-      |(passageTime ω a b : ℝ) - μ.1 (point b - point a)| ≤
+      |(passageTime ω a b : ℝ) - μ.val (point b - point a)| ≤
         K * (max R ‖point b - point a‖) ^ (3 / 4 : ℝ) :=
     le_of_not_gt fun h => hgood ⟨a, hmem ha, b, hmem hb, h⟩
   have hsep := reg_direction_target_norm_ge n t

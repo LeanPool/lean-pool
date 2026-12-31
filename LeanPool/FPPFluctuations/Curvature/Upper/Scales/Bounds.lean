@@ -37,10 +37,10 @@ namespace FPPCurvature
 
 open CurvatureVariance FPPLattice
 
-private theorem scales_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem scales_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun p : Pt 1 => p.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
@@ -52,7 +52,7 @@ theorem scaleRA_rough_of_abs_le (μ : PtNorm 1) (K : ℝ) :
   · exact ⟨1, 1, zero_lt_one, zero_lt_one, fun t ht =>
       (hKneg.not_ge ((abs_nonneg t).trans ht)).elim⟩
   have hK := le_of_not_gt hKneg
-  let v := μ.1 (pt2 0 1)
+  let v := μ.val (pt2 0 1)
   let G := slopeCost μ 0 + K * v
   have hv : 0 < v := scales_vertical_pos μ
   have hg0 : 0 ≤ slopeCost μ 0 := apply_nonneg _ _
@@ -261,7 +261,7 @@ theorem scWidth_envelopeB_bounds (μ : PtNorm 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ'
       c * (n : ℝ) ^ ρ ≤ envelopeB μ ρ 1 n t ∧
       envelopeB μ ρ 1 n t ≤ C * Real.sqrt n := by
   obtain ⟨c₀, C₀, hc₀, hC₀, hbound⟩ := envelopeB_bounds_of_abs_le μ hρ hρ' K
-  let M := μ.1 (pt2 0 1)
+  let M := μ.val (pt2 0 1)
   have hM : 0 < M := scales_vertical_pos μ
   refine ⟨min c₀ M⁻¹, 2 * C₀, lt_min hc₀ (inv_pos.mpr hM), mul_pos (by norm_num) hC₀, ?_⟩
   intro t ht n hn

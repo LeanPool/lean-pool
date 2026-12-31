@@ -79,7 +79,7 @@ theorem IsUpperSemiFredholm.comp
       ((fun y : B.toLinearMap.range => (y : Z)) ''
         ((Submodule.map f.toLinearMap A.toLinearMap.range :
           Submodule ℝ B.toLinearMap.range) : Set B.toLinearMap.range)) :=
-    hB.2.isClosedMap_subtype_val _ himage
+    hB.2.isClosedMap_subtypeVal _ himage
   rw [show ((B.comp A).toLinearMap.range : Set Z) =
       (fun y : B.toLinearMap.range => (y : Z)) ''
         ((Submodule.map f.toLinearMap A.toLinearMap.range :

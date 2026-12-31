@@ -559,7 +559,7 @@ theorem prod_p_div_le : ∏ p ∈ oddPrimes 150000, ((p : ℝ) / (p - 1)) ≤ 15
   have hexp : Real.exp (1 / 4) ≤ 1.29 := by
     by_contra hc
     rw [not_le] at hc
-    have h4 : Real.exp (1 / 4) ^ 4 = Real.exp 1 := by rw [← Real.exp_nat_mul]; norm_num
+    have h4 : Real.exp (1 / 4) ^ 4 = Real.exp 1 := by rw [← Real.exp_natCast_mul]; norm_num
     have := Real.exp_one_lt_d9
     have h129 : (1.29 : ℝ) ^ 4 < Real.exp (1 / 4) ^ 4 := pow_lt_pow_left₀ hc (by norm_num) (by
       norm_num)
@@ -575,7 +575,7 @@ theorem prod_p_div_le : ∏ p ∈ oddPrimes 150000, ((p : ℝ) / (p - 1)) ≤ 15
       _ ≤ Real.exp (1 / 100000) ^ 25000 := by
           gcongr
           have := Real.add_one_le_exp (1 / 100000 : ℝ); linarith
-      _ = Real.exp (1 / 4) := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp (1 / 4) := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ 1.29 := hexp
   calc (∏ p ∈ S, ((p : ℝ) / (p - 1))) * ∏ p ∈ oddPrimes 100000, ((p : ℝ) / (p - 1))
       ≤ 1.29 * 10.2558 := mul_le_mul h2 h1 (hnn _ hsub) (by norm_num)

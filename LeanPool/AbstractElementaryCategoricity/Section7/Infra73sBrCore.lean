@@ -109,7 +109,7 @@ private theorem blockReservoir_card {Bk M R : Type u} [LinearOrder M] [LinearOrd
     #({x : Bk ×ₗ M | (ofLex x).2 ∈ Set.range ρ} : Set (Bk ×ₗ M)) ≤ bound := by
   classical
   let Res : Set (Bk ×ₗ M) := {x | (ofLex x).2 ∈ Set.range ρ}
-  let Fm : Res → Bk × R := fun x => ((ofLex x.1).1, Classical.choose x.2)
+  let Fm : Res → Bk × R := fun x => ((ofLex x.val).1, Classical.choose x.property)
   have hF : Function.Injective Fm := by
     rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
     simp only [Fm, Prod.mk.injEq] at hxy
@@ -143,7 +143,7 @@ private theorem unionBlock_card {Bk M : Type u} {μ : Cardinal.{u}}
   rw [← hM]
   refine mk_le_of_injective (f := fun m : M => (⟨toLex (b, m), Or.inr rfl⟩ : Sset)) ?_
   intro m m' hmm
-  exact congrArg (fun x : Sset => (ofLex x.1).2) hmm
+  exact congrArg (fun x : Sset => (ofLex x.val).2) hmm
 
 private theorem moveSupportIntoReservoir {Bk M lab ι : Type u} {arity : lab → ℕ}
     [LinearOrder Bk] [LinearOrder M] [WellFoundedLT M]
@@ -162,11 +162,11 @@ private theorem moveSupportIntoReservoir {Bk M lab ι : Type u} {arity : lab →
   intro T hs
   let Tb : Set M := {m | toLex (b, m) ∈ T}
   have hTb : #Tb ≤ χ := by
-    refine (mk_le_of_injective (f := fun m : Tb => (⟨toLex (b, m.1), m.2⟩ : T)) ?_).trans
+    refine (mk_le_of_injective (f := fun m : Tb => (⟨toLex (b, m.val), m.property⟩ : T)) ?_).trans
       (termSupportUnion_card s hχ hι)
     intro m m' hmm
     apply Subtype.ext
-    exact congrArg (fun x : T => (ofLex x.1).2) hmm
+    exact congrArg (fun x : T => (ofLex x.val).2) hmm
   obtain ⟨emb⟩ := infra_73_reservoir χ Tb hTb
   let mv := infra73Mv b ρ T emb
   have mono : StrictMonoOn mv T := infra_73_mv_strictMonoOn b ρ T emb
@@ -207,6 +207,31 @@ private theorem comparisonBound_power {x σ : Cardinal.{u}} (hinf : ℵ₀ ≤ �
     ((2 : Cardinal.{u}) ^ x) ^ σ = 2 ^ x := by
   rw [← power_mul, mul_eq_left (hinf.trans hσx) hσx (aleph0_pos.trans_le hinf).ne']
 
+private theorem infra73_card_terms_bound {ι α : Type u} {L0 H : Cardinal.{u}}
+    {J0 : Set α} (hterms : #ι ≤ L0 * max ℵ₀ #J0) (hL0H : L0 ≤ H) (hHinf : ℵ₀ ≤ H)
+    (hJ0 : #J0 ≤ H) : #ι ≤ H := by
+  calc
+    #ι ≤ L0 * max ℵ₀ #J0 := hterms
+    _ ≤ H * H := mul_le_mul' hL0H (max_le hHinf hJ0)
+    _ = H := mul_eq_self hHinf
+
+private theorem infra73_union_card_bound {α : Type u} {H : Cardinal.{u}} {S R : Set α}
+    (hHinf : ℵ₀ ≤ H) (hS : #S ≤ H) (hR : #R ≤ H) : #((S ∪ R : Set α)) ≤ H :=
+  (mk_union_le _ _).trans ((add_le_add hS hR).trans (add_eq_self hHinf).le)
+
+private theorem infra73_full_bound {ι α : Type u} {L0 H : Cardinal.{u}} {J0 S R : Set α}
+    (hterms : #ι ≤ L0 * max ℵ₀ #J0) (hL0H : L0 ≤ H) (hHinf : ℵ₀ ≤ H)
+    (hJ0 : J0 = S ∪ R) (hS : #S ≤ H) (hR : #R ≤ H) : #ι ≤ H := by
+  apply infra73_card_terms_bound hterms hL0H hHinf
+  rw [hJ0]
+  exact infra73_union_card_bound hHinf hS hR
+
+private theorem infra73_max_components_lt {a b c μ : Cardinal.{u}}
+    (h : max (max a b) c < μ) : a < μ ∧ b < μ ∧ c < μ :=
+  ⟨lt_of_le_of_lt (le_trans (le_max_left _ _) (le_max_left _ _)) h,
+    lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_left _ _)) h,
+    lt_of_le_of_lt (le_max_right _ _) h⟩
+
 /-- **Prop 7.3, block restriction: the block copy A_* (any scheme).** -/
 theorem infra_73s_br_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
@@ -245,52 +270,39 @@ theorem infra_73s_br_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     (tail.subclass.inter hT69).inter (infra_73s_br_levels hT5 tail F), ?_⟩
   rintro μ ⟨⟨hμT, hμ69⟩, hμF⟩ hμ A q uIdx cIdx e hq hidx
   set σ : Cardinal.{u} := #q.idx + ℵ₀ with hσdef
-  have hσ : ℵ₀ ≤ σ := le_add_self
-  have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
-  have hμinf : ℵ₀ ≤ μ := hμ0.le
-  have hσμ : σ < μ := add_lt_of_lt hμinf hidx hμ0
+  have hσ : ℵ₀ ≤ σ := le_add_self; have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
+  have hμinf : ℵ₀ ≤ μ := hμ0.le; have hσμ : σ < μ := add_lt_of_lt hμinf hidx hμ0
   have hFμ : F σ < μ := hμF.2.2 σ hσ hσμ
-  have hτμ : τf σ < μ := ((le_max_left _ _).trans (le_max_left _ _)).trans_lt hFμ
-  have hχμ : χf σ < μ := ((le_max_right _ _).trans (le_max_left _ _)).trans_lt hFμ
-  have hhμ : hf σ < μ := (le_max_right _ _).trans_lt hFμ
+  obtain ⟨hτμ, hχμ, hhμ⟩ := infra73_max_components_lt hFμ; let χ : Cardinal.{u} := χf σ
   -- an approximation list of length `(τ + ℵ₀)⁺`
   obtain ⟨seq0, hlam, hlong0, hτ0μ, hτ0⟩ := H69 μ hμ69 hμ q hq hidx (max (c σ) σ)
     ((le_max_left _ _).trans_lt hτμ)
   obtain ⟨seq, hτeq, hκcard, -⟩ := infra_73s_br_seq seq0 hlong0
-  have hτ : seq.τ = τf σ := hτeq.trans hτ0
   refine ⟨seq, ?_, ?_, ?_, ?_⟩
-  · rw [hτ]; exact (le_max_left _ _).trans (le_max_left _ _)
-  · rw [hτ]; exact hτμ
+  · rw [hτeq.trans hτ0]; exact (le_max_left _ _).trans (le_max_left _ _)
+  · rw [hτeq.trans hτ0]; exact hτμ
   · rw [hκcard, hτeq]; exact Order.lt_succ (seq0.τ + ℵ₀)
   -- bounds
-  let χ : Cardinal.{u} := χf σ
   let H : Cardinal.{u} := hf σ
   have hHinf : ℵ₀ ≤ H := (le_max_right L0 ℵ₀).trans (le_max_left _ _)
-  have hL0H : L0 ≤ H := (le_max_left L0 ℵ₀).trans (le_max_left _ _)
   have hτH : Order.succ (τf σ + ℵ₀) ≤ H := (le_max_left _ _).trans (le_max_right _ _)
   have hχH : Order.succ χ ≤ H := (le_max_right _ _).trans (le_max_right _ _)
   have hσH : σ ≤ H := (le_max_right (c σ) σ).trans ((le_max_left _ ℵ₀).trans
     (le_self_add.trans ((Order.le_succ _).trans hτH)))
-  have hidxσ : #q.idx ≤ σ := le_self_add
   let x0 : Cardinal.{u} := max (tail.g σ) (max σ (General.labelSup tail.fs))
   have hx0 : ℵ₀ ≤ x0 := hσ.trans ((le_max_left _ _).trans (le_max_right _ _))
   have hxχ : x0 < χ := cantor x0
   have hσχ : σ < χ := ((le_max_left _ _).trans (le_max_right _ _)).trans_lt hxχ
-  have hgχ : tail.g σ ≤ χ := (le_max_left _ _).trans hxχ.le
-  have hχinf : ℵ₀ ≤ χ := hx0.trans hxχ.le
   have hlabχ : ∀ v, #(tail.fs.Lab v) < χ := fun v =>
     ((le_ciSup (f := fun v => #(tail.fs.Lab v)) (Set.finite_range _).bddAbove v).trans
       ((le_max_right _ _).trans (le_max_right _ _))).trans_lt hxχ
-  have hpow : χ ^ σ = χ := comparisonBound_power hσ
-    ((le_max_left _ _).trans (le_max_right _ _))
+  have hpow : χ ^ σ = χ := comparisonBound_power hσ ((le_max_left _ _).trans (le_max_right _ _))
   -- the block presentation `A ≅ F(Bk ×ₗ M)`
   let Bk : Type u := (Order.succ σ).ord.ToType
   let M : Type u := lvlOrder μ
-  have hBk : #Bk = Order.succ σ := mk_ord_toType _
-  have hM : #M = μ := mk_lvlOrder hμinf
-  have : Nonempty Bk := by
-    rw [← mk_ne_zero_iff, hBk]
-    exact ((zero_le (a := σ)).trans_lt (Order.lt_succ σ)).ne'
+  have hBk : #Bk = Order.succ σ := mk_ord_toType _; have hM : #M = μ := mk_lvlOrder hμinf
+  have : Nonempty Bk := Cardinal.mk_ne_zero_iff.mp
+    (hBk ▸ ((zero_le (a := σ)).trans_lt (Order.lt_succ σ)).ne')
   have : Nonempty (Bk ×ₗ M) := ⟨toLex (Classical.arbitrary Bk, Classical.arbitrary M)⟩
   have : Fact (IsPadded (Bk ×ₗ M)) := ⟨ret_padded _⟩
   have hI : #(Bk ×ₗ M) = μ := blockOrder_card hμinf hσμ
@@ -310,31 +322,27 @@ theorem infra_73s_br_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     {t : SupportTerm (General.SigLab tail.fs) (General.sigArity tail.fs) (Bk ×ₗ M) //
       termSupport t ⊆ J0}
   let Z : ιZ → Occurrence K S (W.asSystem hμ A) :=
-    fun t => General.occMap ψ (tail.N.occ hμ (Bk ×ₗ M) hI t.1)
+    fun t => General.occMap ψ (tail.N.occ hμ (Bk ×ₗ M) hI t.val)
   have hfam : #(seq.κIndex × q.idx) ≤ H := by
     rw [mk_prod, lift_id, lift_id, hκcard, hτ0]
-    calc Order.succ (τf σ + ℵ₀) * #q.idx ≤ H * H := mul_le_mul' hτH (hidxσ.trans hσH)
+    calc Order.succ (τf σ + ℵ₀) * #q.idx ≤ H * H := mul_le_mul' hτH (le_self_add.trans hσH)
       _ = H := mul_eq_self hHinf
-  have hSeq : #SeqSupp ≤ H := termSupportUnion_card L hHinf hfam
-  have hRes : #Res ≤ H := blockReservoir_card ρres hHinf
-    (hBk.trans_le ((Order.succ_le_succ hσχ.le).trans hχH)) (by rwa [mk_ord_toType])
-  have hJ0 : #J0 ≤ H :=
-    (mk_union_le _ _).trans ((add_le_add hSeq hRes).trans (add_eq_self hHinf).le)
-  have hιZ : #ιZ ≤ H := by
-    refine (infra_73_card_terms J0).trans ?_
-    calc L0 * max ℵ₀ #J0 ≤ H * H := mul_le_mul' hL0H (max_le hHinf hJ0)
-      _ = H := mul_eq_self hHinf
+  have hιZ := infra73_full_bound (ι := ιZ) (S := SeqSupp) (R := Res)
+    (infra_73_card_terms J0) (by exact (le_max_left L0 ℵ₀).trans (le_max_left _ _)) hHinf rfl
+    (termSupportUnion_card L hHinf hfam)
+    (blockReservoir_card ρres hHinf
+      (hBk.trans_le ((Order.succ_le_succ hσχ.le).trans hχH)) (by rwa [mk_ord_toType]))
   refine ⟨ιZ, Z, hιZ, hιZ.trans_lt hhμ, ?_⟩
   intro q' e' hq'ν hMarg hDE
   -- Lemma 6.4 placements of `q` and `q'`
   have hidx' : #q'.idx = #q.idx := Cardinal.mk_congr (e'.trans e.symm)
-  have hidxσ' : #q'.idx ≤ σ := hidx'.le.trans hidxσ
+  have hidxσ' : #q'.idx ≤ σ := hidx'.le.trans le_self_add
   obtain ⟨Jq, _, _, _, hJq, slot0, z0, hz0⟩ :=
-    infra_73s_br_place hW tail hμT hI ψ hψp q hq σ χ hσ hσχ hχμ hpow hlabχ hidxσ
+    infra_73s_br_place hW tail hμT hI ψ hψp q hq σ χ hσ hσχ hχμ hpow hlabχ le_self_add
   obtain ⟨Jq', _, _, _, hJq', slot1, z1, hz1⟩ :=
     infra_73s_br_place hW tail hμT hI ψ hψp q' hq'ν σ χ hσ hσχ hχμ hpow hlabχ hidxσ'
   -- a candidate block met by neither placement
-  obtain ⟨b, clean0, clean1⟩ := blockAvoidsTermSupports slot0 slot1 z0 z1 hσ hidxσ hidxσ'
+  obtain ⟨b, clean0, clean1⟩ := blockAvoidsTermSupports slot0 slot1 z0 z1 hσ le_self_add hidxσ'
     (hBk.symm ▸ Order.lt_succ σ)
   -- `A_* = F(J₀ ∪ J)`
   let Sset : Set (Bk ×ₗ M) := J0 ∪ {x | (ofLex x).1 = b}
@@ -354,8 +362,8 @@ theorem infra_73s_br_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
       (tail.N.occ hμ Sset hS t)
     have h2 := (tail.N.atLevel hμ).pushOcc_term incS hS hI t.label.1 (General.sigTerm t)
     exact (congrArg (General.occMap ψ) h1).trans (congrArg (General.occMap ψ) h2)
-  have hsub : ∀ x, termSupport (L x) ⊆ Sset :=
-    fun x y hy => Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨x, hy⟩))
+  have hsub : ∀ x, termSupport (L x) ⊆ Sset := fun x y hy =>
+    Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨x, hy⟩))
   let xs : seq.κIndex × q.idx → Occurrence K S (W.asSystem hμ Astar) :=
     fun x => tail.N.occ hμ Sset hS ((L x).restrict Sset (hsub x))
   refine ⟨Astar, i, hi, xs, ?_, ?_⟩
@@ -371,20 +379,19 @@ theorem infra_73s_br_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have hσ' : max #(uIdx ⊕ cIdx) ℵ₀ = σ := by
     rw [← Cardinal.mk_congr e, hσdef, add_eq_max' le_rfl]
   rw [hσ'] at hβ
-  have hβχ : #β ≤ χ := hβ.trans hgχ
+  have hβχ : #β ≤ χ := hβ.trans ((le_max_left _ _).trans hxχ.le)
   apply hnot
   choose repS hrepS using tail.N.exists_termRep hμ Sset hS
   let sT : β → SupportTerm (General.SigLab tail.fs) (General.sigArity tail.fs) (Bk ×ₗ M) :=
     fun j => SupportTerm.along incS (repS (Y j))
   have hY : ∀ j, General.occMap i (Y j) =
       General.occMap ψ (tail.N.occ hμ (Bk ×ₗ M) hI (sT j)) := by
-    intro j
-    rw [← himg, hrepS]
+    intro j; rw [← himg, hrepS]
   let T : Set (Bk ×ₗ M) := ⋃ j, termSupport (sT j)
   have hsT : ∀ j k, (sT j).pos k ∈ T := fun j k => Set.mem_iUnion.mpr ⟨j, k, rfl⟩
   obtain ⟨mv, hmono, hout, hin, hmJ0⟩ :=
-    moveSupportIntoReservoir hχinf hβχ b ρres J0 (fun _ hr => Or.inr hr) sT
-      (fun j k => ((repS (Y j)).pos k).2)
+    moveSupportIntoReservoir (hx0.trans hxχ.le) hβχ b ρres J0 (fun _ hr => Or.inr hr) sT
+      (fun j k => ((repS (Y j)).pos k).property)
   let mT : β → SupportTerm (General.SigLab tail.fs) (General.sigArity tail.fs) (Bk ×ₗ M) :=
     fun j => infra73MoveTerm mv T hmono (sT j) (hsT j)
   let κm : β → ιZ := fun j => ⟨mT j, hmJ0 j⟩

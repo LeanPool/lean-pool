@@ -53,9 +53,9 @@ theorem measure_exists_pair_le_prod (F : Measure ℝ≥0) [IsProbabilityMeasure 
     intro s t
     refine ⟨s ∪ t, ?_, ?_⟩
     · rintro ω ⟨k, hk⟩
-      exact ⟨⟨k, Finset.mem_union_left _ k.2⟩, hk⟩
+      exact ⟨⟨k, Finset.mem_union_left _ k.property⟩, hk⟩
     · rintro ω ⟨k, hk⟩
-      exact ⟨⟨k, Finset.mem_union_right _ k.2⟩, hk⟩
+      exact ⟨⟨k, Finset.mem_union_right _ k.property⟩, hk⟩
   rw [← hC, hd.measure_iUnion]
   refine iSup_le fun s => ?_
   have hfinite :=

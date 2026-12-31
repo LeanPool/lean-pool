@@ -39,7 +39,7 @@ theorem paths_homotopic_in_subspace_of_patch {S : Type*} [TopologicalSpace S]
   have hb : b.val ∈ X := p.target ▸ hp 1
   let pX : Path (⟨a.val, ha⟩ : X) ⟨b.val, hb⟩ := {
     toFun := fun t => ⟨(p t).val, hp t⟩
-    continuous_toFun := (continuous_subtype_val.comp p.continuous).subtype_mk _
+    continuous_toFun := (continuous_subtypeVal.comp p.continuous).subtype_mk _
     source' := by
       apply Subtype.ext
       change (p 0).val = a.val
@@ -50,7 +50,7 @@ theorem paths_homotopic_in_subspace_of_patch {S : Type*} [TopologicalSpace S]
       exact congrArg Subtype.val p.target }
   let qX : Path (⟨a.val, ha⟩ : X) ⟨b.val, hb⟩ := {
     toFun := fun t => ⟨(q t).val, hq t⟩
-    continuous_toFun := (continuous_subtype_val.comp q.continuous).subtype_mk _
+    continuous_toFun := (continuous_subtypeVal.comp q.continuous).subtype_mk _
     source' := by
       apply Subtype.ext
       change (q 0).val = a.val
@@ -60,7 +60,7 @@ theorem paths_homotopic_in_subspace_of_patch {S : Type*} [TopologicalSpace S]
       change (q 1).val = b.val
       exact congrArg Subtype.val q.target }
   let inclusion : C(X, Z) := ⟨fun x => ⟨x.val, hXZ x.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   exact (hX.pathsHomotopic pX qX).map inclusion
 
 /-- Two sufficiently short paths in a sector with its boundary vertex

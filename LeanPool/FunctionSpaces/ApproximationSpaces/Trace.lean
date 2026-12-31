@@ -332,8 +332,8 @@ theorem ext_smul [CompleteSpace Y] (hβ : 0 ≤ β) {f : X} (hf : A.MemApprox β
 noncomputable def extLinear [CompleteSpace Y] (hβ : 0 ≤ β) :
     A.approxSpace β 1 hβ le_rfl →ₗ[ℝ] Y where
   toFun f := TB.ext f
-  map_add' f g := TB.ext_add hβ (mem_approxSpace.1 f.2) (mem_approxSpace.1 g.2)
-  map_smul' r f := TB.ext_smul hβ (mem_approxSpace.1 f.2) r
+  map_add' f g := TB.ext_add hβ (mem_approxSpace.1 f.property) (mem_approxSpace.1 g.property)
+  map_smul' r f := TB.ext_smul hβ (mem_approxSpace.1 f.property) r
 
 /-- **The distance of a traced approximant to the trace**: for near-best approximants with
 decreasing tolerances and `∑_k 2^(kβ) (E_{2^k}(f) + t_k) < ∞`,

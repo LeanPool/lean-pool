@@ -137,7 +137,7 @@ lemma measurable_simpleDoleans {s : ℕ → ℝ≥0} (hs : Monotone s) {c : ℕ 
     (hc_bdd : ∀ i ω, |c i ω| ≤ K) (N : ℕ) (T : ℝ≥0) :
     Measurable (fun ω ↦ simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N T ω) :=
   (((simpleDoleansExp_isMartingale (X := X) (P := P) s hs (fun i ω ↦ -(c i ω))
-    (fun i ↦ (hc i).neg) (fun i ω ↦ by rw [abs_neg]; exact hc_bdd i ω) N).1 T).mono
+    (fun i ↦ (hc i).neg) (fun i ω ↦ by rw [abs_neg]; exact hc_bdd i ω) N).stronglyAdapted T).mono
       (𝓕.le T)).measurable
 
 include hX in
@@ -159,7 +159,7 @@ lemma quad_integral_simpleDoleans_le {s : ℕ → ℝ≥0} (hs : Monotone s) (hs
       ≤ Real.exp (6 * K ^ 2 * (T : ℝ)) * simpleDoleansExp (X := X) s
           (fun i ω ↦ (-4 : ℝ) * c i ω) N T ω := by
     intro ω
-    rw [simpleDoleansExp_neg_eq, simpleDoleansExp_scaled_eq, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [simpleDoleansExp_neg_eq, simpleDoleansExp_scaled_eq, ← Real.exp_natCast_mul, ← Real.exp_add]
     exact Real.exp_le_exp.mpr
         (by push_cast; linarith [simpleQuadVar_le (Ω := Ω) hs hs0 hc_bdd N hNT ω])
   calc ∫ ω, (simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N T ω) ^ 4 ∂P
@@ -236,7 +236,7 @@ lemma integrable_simpleDoleans_four {s : ℕ → ℝ≥0} (hs : Monotone s) (hs0
     ((measurable_simpleDoleans (X := X) (P := P) hs hc hc_bdd N T).pow_const 4).aestronglyMeasurable
     (ae_of_all _ fun ω ↦ ?_)
   rw [Real.norm_of_nonneg (by positivity), simpleDoleansExp_neg_eq, simpleDoleansExp_scaled_eq,
-    ← Real.exp_nat_mul, ← Real.exp_add]
+    ← Real.exp_natCast_mul, ← Real.exp_add]
   exact Real.exp_le_exp.mpr
       (by push_cast; linarith [simpleQuadVar_le (Ω := Ω) hs hs0 hc_bdd N hNT ω])
 
@@ -270,7 +270,7 @@ lemma quad_integral_driftExp_le {s : ℕ → ℝ≥0} (hs : Monotone s) (hs0 : s
       ≤ Real.exp (4 * |a| * K * (T : ℝ)) * Real.exp (4 * a * X u ω) := by
     intro ω
     have hK0 : (0 : ℝ) ≤ K := (abs_nonneg _).trans (hc_bdd 0 ω)
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     refine Real.exp_le_exp.mpr ?_
     have h4 : a * simpleDrift s c N u ω ≤ |a| * (K * (T : ℝ)) :=
       calc a * simpleDrift s c N u ω ≤ |a * simpleDrift s c N u ω| := le_abs_self _
@@ -302,7 +302,7 @@ lemma integrable_driftExp_four {s : ℕ → ℝ≥0} (hs : Monotone s) (hs0 : s 
     ((measurable_driftExp (X := X) (P := P) hs hc a N u).pow_const 4).aestronglyMeasurable
     (ae_of_all _ fun ω ↦ ?_)
   have hK0 : (0 : ℝ) ≤ K := (abs_nonneg _).trans (hc_bdd 0 ω)
-  rw [Real.norm_of_nonneg (by positivity), ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [Real.norm_of_nonneg (by positivity), ← Real.exp_natCast_mul, ← Real.exp_add]
   refine Real.exp_le_exp.mpr ?_
   have h4 : a * simpleDrift s c N u ω ≤ |a| * (K * (T : ℝ)) :=
     calc a * simpleDrift s c N u ω ≤ |a * simpleDrift s c N u ω| := le_abs_self _

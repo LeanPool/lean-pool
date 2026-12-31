@@ -33,7 +33,7 @@ structure PredictableElementary
   left_le_right : ∀ k, left k ≤ right k
   /-- The random coefficient associated with each interval. -/
   coeff : Fin count → Ω → ℝ
-  measurable_coeff : ∀ k, Measurable[ℱ (left k).1] (coeff k)
+  measurable_coeff : ∀ k, Measurable[ℱ (left k).val] (coeff k)
   memLp_coeff : ∀ k, MemLp (coeff k) 2 P
 
 end PathLaws

@@ -236,7 +236,7 @@ private lemma continuous_dens1 : Continuous (dens1 (ι := ι)) :=
 private lemma continuous_dens2 : Continuous (dens2 (ι := ι)) := by
   unfold dens2
   have : Continuous fun w : 𝔼 ↦ (ipL w).smulRight (ipL w) :=
-    ((ContinuousLinearMap.smulRightL ℝ 𝔼 (𝔼 →L[ℝ] ℝ)).continuous₂.comp
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ 𝔼 (𝔼 →L[ℝ] ℝ)).continuous₂.comp
       (ipL.continuous.prodMk ipL.continuous) :)
   exact continuous_stdGaussianDensity.smul (this.sub continuous_const)
 

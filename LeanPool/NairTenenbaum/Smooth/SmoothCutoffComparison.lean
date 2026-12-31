@@ -28,15 +28,15 @@ theorem sum_positive_factored_le_tsum {f : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n) 
     (hT : ∀ n ∈ T, (n : ℕ) ∈ Nat.factoredNumbers s) :
     (∑ n ∈ T, f n) ≤ ∑' n : Nat.factoredNumbers s, f n := by
   classical
-  let e : {n : ℕ+ // n ∈ T} → Nat.factoredNumbers s := fun n => ⟨n.1, hT n.1 n.2⟩
+  let e : {n : ℕ+ // n ∈ T} → Nat.factoredNumbers s := fun n => ⟨n.val, hT n.val n.property⟩
   have he : Function.Injective e := by
     intro n m h
     apply Subtype.ext
     exact PNat.coe_injective
-      (show (n.1 : ℕ) = (m.1 : ℕ) from congrArg (fun x : Nat.factoredNumbers s => (x : ℕ)) h)
+      (show (n.val : ℕ) = (m.val : ℕ) from congrArg (fun x : Nat.factoredNumbers s => (x : ℕ)) h)
   have hb := hs.sum_le_tsum (T.attach.image e) (fun n _ => hf n)
   rw [Finset.sum_image (fun n _ m _ h => he h)] at hb
-  change (∑ n ∈ T.attach, f (n.1 : ℕ)) ≤ _ at hb
+  change (∑ n ∈ T.attach, f (n.val : ℕ)) ≤ _ at hb
   rw [Finset.sum_attach T (fun n : ℕ+ => f (n : ℕ))] at hb
   exact hb
 

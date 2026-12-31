@@ -170,7 +170,7 @@ theorem weightsStatement_holds (hPr : ProfileStatement) (hC : CRTStatement)
     rw [hηdef, div_mul_eq_mul_div, one_mul, div_le_div_iff₀ (by positivity) hTpos]
     nlinarith only [hTpos]
   obtain ⟨P₀, hP₀⟩ := hPh Sp (fun v => (∑ i, L i * (v : Fin (k + 1) → ℤ) i).toNat)
-    (fun v => by have := hLpos v v.2; omega) hLind η hη
+    (fun v => by have := hLpos v v.property; omega) hLind η hη
   intro p₀
   set D : ℕ := ∑ v ∈ S, (∑ i, L i * v i).natAbs with hD
   set M₁ : ℕ := ⌈8 * E * T / c⌉₊ with hM₁

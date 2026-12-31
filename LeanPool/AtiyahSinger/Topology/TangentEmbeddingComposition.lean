@@ -172,12 +172,12 @@ private theorem openPushforward_eq_of_timePreservingHomeomorph
   let K : ContinuousMap.Homotopy G₀ G₁ :=
     { toFun p := (Φ ((p.1 : ℝ), p.2)).2
       continuous_toFun := hΦ.continuous.snd.comp
-        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+        ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
       map_zero_left := h₀
       map_one_left := h₁ }
   have hK : IsOpenEmbedding (fun p : I × X ↦ (p.1, K p)) :=
     isOpenEmbedding_parameter_comp_of_isOpenEmbedding (fun p ↦ (Φ p).2) hΦ
-      (fun t : I ↦ (t : ℝ)) continuous_subtype_val
+      (fun t : I ↦ (t : ℝ)) continuous_subtypeVal
   exact compactSupportKZeroOpenPushforward_eq_of_isotopy hG₀ hG₁ K hK
 
 private theorem supportedThomHom_nested_isotopy
@@ -393,15 +393,8 @@ private theorem tangentEmbeddingPushforwardWith_comp
   have hTcomp : TgMap.comp TfMap = TgfMap := by
     apply DFunLike.ext
     intro z
-    change (⟨g (f z.proj), mfderiv 𝓘(ℝ, F) 𝓘(ℝ, G) g (f z.proj)
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f z.proj z.snd)⟩ : TP) =
-      ⟨g (f z.proj), mfderiv 𝓘(ℝ, E) 𝓘(ℝ, G) (g.comp f) z.proj z.snd⟩
-    have hd := mfderiv_comp z.proj (g.contMDiff.mdifferentiable (by simp) _)
-      (f.contMDiff.mdifferentiable (by simp) _)
-    rw [show mfderiv 𝓘(ℝ, E) 𝓘(ℝ, G) (g.comp f) z.proj =
-      (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, G) g (f z.proj)).comp
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f z.proj) from hd]
-    rfl
+    exact (tangentMap_comp_at z (g.contMDiff.mdifferentiableAt (by simp))
+      (f.contMDiff.mdifferentiableAt (by simp))).symm
   have hTC : IsImmersion 𝓘(ℝ, E × E) 𝓘(ℝ, G × G) ∞ (TgMap.comp TfMap) := by
     rw [hTcomp]
     exact isImmersion_smoothTangentMap (g.comp f) hgf
@@ -523,14 +516,7 @@ private theorem tangentEmbeddingPushforwardWith_comp
   have isotopy : ∃ K : ContinuousMap.Homotopy τref NN,
       IsOpenEmbedding (fun p : I × Xsum ↦ (p.1, K p)) ∧
         ∀ (t : I) (z : TM), K (t, ⟨z, 0⟩) = TgfMap z := by
-    refine isotopyRule L Q ?_ ?_ R ?_ ?_ ?_ NN hNN ?_ ?_
-    · exact hQL
-    · exact hvertical
-    · exact hRc
-    · exact hRic
-    · exact hRzero
-    · exact hNNformula
-    · exact hNNzero
+    exact isotopyRule L Q hQL hvertical R hRc hRic hRzero NN hNN hNNformula hNNzero
   have hpush := supportedThomHom_nested_isotopy hCgf (hCf.sum (hCg.pullback j)) ec Hsum Cgf
     H hHtime τN hτN Q.toHomeomorph NN hNN isotopy.choose isotopy.choose_spec.1 hEnd
   exact hpush.trans hNNpush

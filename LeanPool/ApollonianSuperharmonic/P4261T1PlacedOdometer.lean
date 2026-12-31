@@ -64,8 +64,8 @@ structure P4261T1PlacedOdometer
       | .D => (1, false)
       | .E => (2, true)
       | .F => (2, false)
-    C.1.1 = q slot.1.succ
-  odometer : TileOdometer C.1.1 T h
+    C.val.val = q slot.1.succ
+  odometer : TileOdometer C.val.val T h
   cells : T.cells = (SubtileOccurrenceInterpretation cert.P cert.u cert.v a).cells
   centroid : TileCentroid T =
     TileCentroid (SubtileOccurrenceInterpretation cert.P cert.u cert.v a)

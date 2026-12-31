@@ -657,13 +657,9 @@ theorem boundBridge_legN
         powDetach X (a + 1) b ≫
           (tensorPow D X (a + 1) ◁ (powPeel X b).inv) :=
     concat_split_bound X a b
-  have hN : ((tensorPow D X a ◁
-        ((α_ X A X).hom ≫ (X ◁ actLeft A X))) ▷
-        tensorPow D X b) ≫
+  have hN : ((tensorPow D X a ◁ ((α_ X A X).hom ≫ (X ◁ actLeft A X))) ▷ tensorPow D X b) ≫
       ((α_ (tensorPow D X a) X X).inv ▷ tensorPow D X b) ≫
-      powDetach X (a + 1) b =
-        (α_ (tensorPow D X a) ((X ⊗ A) ⊗ X)
-            (tensorPow D X b)).hom ≫
+      powDetach X (a + 1) b = (α_ (tensorPow D X a) ((X ⊗ A) ⊗ X) (tensorPow D X b)).hom ≫
           (tensorPow D X a ◁
             (α_ (X ⊗ A) X (tensorPow D X b)).hom) ≫
           (α_ (tensorPow D X a) (X ⊗ A)
@@ -685,9 +681,7 @@ theorem boundBridge_legN
           (actLeft A X ▷ tensorPow D X b))) ≫
       (modPowπ A X (a + 1) ⊗ₘ headMod A X b) =
         (modPowπ A X (a + 1) ⊗ₘ
-          (((α_ A X (tensorPow D X b)).inv ≫
-            (actLeft A X ▷ tensorPow D X b)) ≫
-            headMod A X b)) :=
+          (((α_ A X (tensorPow D X b)).inv ≫ (actLeft A X ▷ tensorPow D X b)) ≫ headMod A X b)) :=
     whiskerLeft_comp_tensorHom _ (modPowπ A X (a + 1))
       (headMod A X b)
   have n3 : ((α_ A X (tensorPow D X b)).inv ≫
@@ -713,9 +707,7 @@ theorem boundBridge_legN
         (modPow A X (b + 1))).hom ≫
       (modPow A X (a + 1) ◁ modPowAct A X b) =
         modTensorLegN A (modPowMod A X a) (modPowMod A X b) := rfl
-  set w₁ := (tensorPow D X a ◁
-    ((α_ X A X).hom ≫ (X ◁ actLeft A X))) ▷ tensorPow D X b
-    with hw₁
+  set w₁ := (tensorPow D X a ◁ ((α_ X A X).hom ≫ (X ◁ actLeft A X))) ▷ tensorPow D X b with hw₁
   set w₂ := (α_ (tensorPow D X a) X X).inv ▷ tensorPow D X b
     with hw₂
   set cc := (tensorPowConcat X (a + 2) b).hom with hcc
@@ -743,9 +735,7 @@ theorem boundBridge_legN
     (modPow A X (b + 1))).hom with haₘ
   set cs := powCast X
     (by omega : a + 2 + b = a + 1 + (b + 1)) with hcs
-  have E1 : cc ≫ (cs ≫ (ci ≫ (ππ ≫ mT))) =
-      pd ≫ (pl ≫ (ππ ≫ mT)) :=
-    (reassoc_of% hsplit) (ππ ≫ mT)
+  have E1 : cc ≫ (cs ≫ (ci ≫ (ππ ≫ mT))) = pd ≫ (pl ≫ (ππ ≫ mT)) := (reassoc_of% hsplit) (ππ ≫ mT)
   have E2 : σ₅ ≫ (wv ≫ (pl ≫ (ππ ≫ mT))) =
       tH ≫ (modTensorLegN A (modPowMod A X a) (modPowMod A X b) ≫
         mT) := by
@@ -782,9 +772,7 @@ theorem boundBridge_legN
           congrArg (· ≫ (wq ≫ mT)) n5
       _ = tH ≫ (aₘ ≫ (wq ≫ mT)) :=
           Category.assoc tH aₘ (wq ≫ mT)
-      _ = tH ≫ ((aₘ ≫ wq) ≫ mT) :=
-          congrArg (fun z => tH ≫ z)
-            (Category.assoc aₘ wq mT).symm
+      _ = tH ≫ ((aₘ ≫ wq) ≫ mT) := congrArg (fun z => tH ≫ z) (Category.assoc aₘ wq mT).symm
       _ = tH ≫ (modTensorLegN A (modPowMod A X a)
             (modPowMod A X b) ≫ mT) :=
           congrArg (fun z => tH ≫ (z ≫ mT)) hLegN
@@ -804,9 +792,7 @@ theorem boundBridge_legN
     _ = (σ₁ ≫ (σ₂ ≫ (σ₃ ≫ (bA ≫ (σ₅ ≫ wv))))) ≫
           (pl ≫ (ππ ≫ mT)) :=
         congrArg (· ≫ (pl ≫ (ππ ≫ mT))) hN
-    _ = σ₁ ≫ ((σ₂ ≫ (σ₃ ≫ (bA ≫ (σ₅ ≫ wv)))) ≫
-          (pl ≫ (ππ ≫ mT))) :=
-        Category.assoc σ₁ _ _
+    _ = σ₁ ≫ ((σ₂ ≫ (σ₃ ≫ (bA ≫ (σ₅ ≫ wv)))) ≫ (pl ≫ (ππ ≫ mT))) := Category.assoc σ₁ _ _
     _ = σ₁ ≫ (σ₂ ≫ ((σ₃ ≫ (bA ≫ (σ₅ ≫ wv))) ≫
           (pl ≫ (ππ ≫ mT)))) :=
         congrArg (fun z => σ₁ ≫ z) (Category.assoc σ₂ _ _)
@@ -845,9 +831,7 @@ theorem boundBridge_legN
           (modTensorLegN A (modPowMod A X a) (modPowMod A X b) ≫
             mT) :=
         (Category.assoc σ₁ _ _).symm
-    _ = boundBridge A X a b ≫
-          (modTensorLegN A (modPowMod A X a) (modPowMod A X b) ≫
-            mT) := rfl
+    _ = boundBridge A X a b ≫ (modTensorLegN A (modPowMod A X a) (modPowMod A X b) ≫ mT) := rfl
 
 /-- **The boundary slot condition**: the slot relation straddling
 the two halves is absorbed by the split, through the coequalizer

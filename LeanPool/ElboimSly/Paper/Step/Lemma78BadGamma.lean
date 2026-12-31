@@ -51,7 +51,7 @@ theorem heavyGamma_single {E : HeavyEscConsts} {n₀ n : ℕ} {t₀ : ℝ}
     have hcyc := isCyclicPath_cycWalk hg
     have hmem : (⟨fun s : ℝ => cycWalk ν 0 0 s, hcyc⟩ : CycPathSpace d) ∈ gammaSet d β t₀ n ↔
         heavyGamma d β t₀ n (fun s => cycWalk ν 0 0 s) := Iff.rfl
-    have hval : (fun (p : CycPathSpace d) (s : ℝ≥0) => p.1 (s : ℝ))
+    have hval : (fun (p : CycPathSpace d) (s : ℝ≥0) => p.val (s : ℝ))
         ⟨fun s : ℝ => cycWalk ν 0 0 s, hcyc⟩ = trajProc ν 0 0 := by
       funext s; exact cycWalk_eq_trajProc hg 0 0 s
     have k2 : (trajProc ν 0 0 ∈ S) ↔ heavyGamma d β t₀ n (fun s => cycWalk ν 0 0 s) := by

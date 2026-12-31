@@ -161,8 +161,12 @@ theorem conjReflectLp_conjReflectLp (σ : F ≃ₗᵢ[ℝ] F) (hσσ : ∀ x, σ
 @[expose]
 def conjReflectEquiv (σ : F ≃ₗᵢ[ℝ] F) (hσσ : ∀ x, σ (σ x) = x) :
     Lp (α := L2Vec3) F 2 ≃L[ℝ] Lp (α := L2Vec3) F 2 :=
-  ContinuousLinearEquiv.equivOfInverse (conjReflectLp σ) (conjReflectLp σ)
-    (conjReflectLp_conjReflectLp σ hσσ) (conjReflectLp_conjReflectLp σ hσσ)
+  let hcomp : conjReflectLp σ ∘SL conjReflectLp σ = ContinuousLinearMap.id ℝ _ := by
+    apply ContinuousLinearMap.ext
+    intro f
+    exact conjReflectLp_conjReflectLp σ hσσ f
+  ContinuousLinearEquiv.ofContinuousLinearMap (conjReflectLp σ) (conjReflectLp σ)
+    hcomp hcomp
 
 theorem conjReflectEquiv_apply (σ : F ≃ₗᵢ[ℝ] F) (hσσ : ∀ x, σ (σ x) = x)
     (f : Lp (α := L2Vec3) F 2) :
@@ -190,7 +194,8 @@ theorem fourierTransform_conjLp [CompleteSpace F] (σ : F ≃ₗᵢ[ℝ] F)
     with hg'
   have hconj : conjLp σ (g.toLp 2) = g'.toLp 2 := by
     apply Lp.ext
-    filter_upwards [conjLp_ae σ (g.toLp 2), g.coeFn_toLp 2 volume, g'.coeFn_toLp 2 volume]
+    filter_upwards [conjLp_ae σ (g.toLp 2), g.coeFn_toLp (p := 2) (by norm_num) volume,
+      g'.coeFn_toLp (p := 2) (by norm_num) volume]
       with ξ h1 h2 h3
     rw [h1, h2, h3, hg', SchwartzMap.postcompCLM_apply]
     rfl
@@ -198,8 +203,10 @@ theorem fourierTransform_conjLp [CompleteSpace F] (σ : F ≃ₗᵢ[ℝ] F)
   change 𝓕 (g'.toLp 2) = conjReflectLp σ (𝓕 (g.toLp 2))
   rw [SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq]
   apply Lp.ext
-  filter_upwards [(𝓕 g').coeFn_toLp 2 volume, conjReflectLp_ae σ ((𝓕 g).toLp 2),
-    hneg.quasiMeasurePreserving.ae ((𝓕 g).coeFn_toLp 2 volume)] with ξ h1 h2 h3
+  filter_upwards [(𝓕 g').coeFn_toLp (p := 2) (by norm_num) volume,
+    conjReflectLp_ae σ ((𝓕 g).toLp 2),
+    hneg.quasiMeasurePreserving.ae ((𝓕 g).coeFn_toLp (p := 2) (by norm_num) volume)]
+    with ξ h1 h2 h3
   rw [h1, h2, h3, SchwartzMap.fourier_coe, SchwartzMap.fourier_coe]
   have hfun : (g' : L2Vec3 → F) = fun v => σ (g v) := by
     funext v

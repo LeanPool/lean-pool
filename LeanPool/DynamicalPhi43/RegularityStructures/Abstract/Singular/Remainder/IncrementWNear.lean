@@ -90,30 +90,31 @@ theorem exists_abs_remVec_sub_gammaMap_le_win_near (𝒯 : RegularityStructure �
       |(M.remVecG r P γ f y - M.gammaMap y x (M.remVecG r P γ f x)) (P.emb k)| ≤
         C * (max 1 CGam * CPi) * Cf * parabolicNorm (y - x) ^ (γ + 2 - polyDeg N' k) := by
   obtain ⟨C₂, hC₂0, hC₂⟩ := exists_remSumm_abs_remPairing_le_win_near 𝒯 γ η α hdeg hγ hαγ hαη
-  have hσdef : polyDeg N' k = (multiDeg k.1 : ℝ) := rfl
-  have hσ : 0 < γ + 2 - (multiDeg k.1 : ℝ) := by rw [hσdef] at hk; linarith
+  have hσdef : polyDeg N' k = (multiDeg k.val : ℝ) := rfl
+  have hσ : 0 < γ + 2 - (multiDeg k.val : ℝ) := by rw [hσdef] at hk; linarith
   obtain ⟨n, c, hc0, hT⟩ := exists_remDecay_taylorProfile hσ
-  obtain ⟨BG, hBG0, hBG⟩ := hr.exists_remDecay_lineIter k.1 n 7
+  obtain ⟨BG, hBG0, hBG⟩ := hr.exists_remDecay_lineIter k.val n 7
   refine ⟨C₂ * (c * BG), by positivity, fun M f T Cf CPi CGam S hM x y hx hy hd => ?_⟩
   set d : ℝ := parabolicNorm (y - x) with hdd
   have hd0 : 0 ≤ d := parabolicNorm_nonneg _
-  have hGs : ContDiff ℝ ∞ (lineIter (multiDirs k.1) r) :=
+  have hGs : ContDiff ℝ ∞ (lineIter (multiDirs k.val) r) :=
     contDiff_lineIter hr.contDiff _
-  have hΦ : IsRemKernel (taylorProfile (lineIter (multiDirs k.1) r)
-      (γ + 2 - (multiDeg k.1 : ℝ)) (y - x)) (c * BG * d ^ (γ + 2 - (multiDeg k.1 : ℝ))) :=
+  have hΦ : IsRemKernel (taylorProfile (lineIter (multiDirs k.val) r)
+      (γ + 2 - (multiDeg k.val : ℝ)) (y - x)) (c * BG * d ^ (γ + 2 - (multiDeg k.val : ℝ))) :=
     ⟨contDiff_taylorProfile hGs _ _, by positivity, fun i hi u hu =>
       hT hGs hBG0 hBG (y - x) hd i hi u (by linarith)⟩
   obtain ⟨-, hb⟩ := hC₂ M f T Cf CPi CGam S hΦ hx (fun w hw =>
-    hr.taylorProfile_lineIter_sub_eq_zero k.1 _ (by linarith) (by linarith))
-  obtain ⟨-, heq⟩ := remPairing_taylorProfile_eq_win_near S hr k.1 (γ + 2 - (multiDeg k.1 : ℝ)) hx
+    hr.taylorProfile_lineIter_sub_eq_zero k.val _ (by linarith) (by linarith))
+  obtain ⟨-, heq⟩ :=
+    remPairing_taylorProfile_eq_win_near S hr k.val (γ + 2 - (multiDeg k.val : ℝ)) hx
     hy
   have hD := Model.remVecG_sub_gammaMap_apply_emb hM r γ f x y k hk hNγ
   rw [← heq] at hD
-  have hk1 : (1 : ℝ) ≤ multiFactorial k.1 := by exact_mod_cast multiFactorial_pos k.1
+  have hk1 : (1 : ℝ) ≤ multiFactorial k.val := by exact_mod_cast multiFactorial_pos k.val
   have hDabs : |(M.remVecG r P γ f y - M.gammaMap y x (M.remVecG r P γ f x)) (P.emb k)| ≤
-      |M.remPairing f (fun w => taylorProfile (lineIter (multiDirs k.1) r)
-        (γ + 2 - (multiDeg k.1 : ℝ)) (y - x) (x - w))| := by
-    rw [← hD, abs_mul, abs_of_nonneg (by linarith : (0 : ℝ) ≤ multiFactorial k.1)]
+      |M.remPairing f (fun w => taylorProfile (lineIter (multiDirs k.val) r)
+        (γ + 2 - (multiDeg k.val : ℝ)) (y - x) (x - w))| := by
+    rw [← hD, abs_mul, abs_of_nonneg (by linarith : (0 : ℝ) ≤ multiFactorial k.val)]
     exact le_mul_of_one_le_right (abs_nonneg _) hk1
   refine hDabs.trans (hb.trans (le_of_eq ?_))
   rw [hσdef]

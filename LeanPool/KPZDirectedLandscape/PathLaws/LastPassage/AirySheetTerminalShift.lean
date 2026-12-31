@@ -149,8 +149,8 @@ theorem continuous_terminalShiftFiniteField (A q c : ℝ) :
       fun f => q⁻¹ • f.comp U + D := by
     funext f
     ext p
-    simp only [terminalShiftFiniteField, ContinuousMap.coe_mk, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, ContinuousMap.comp_apply, smul_eq_mul, U, D]
+    simp only [terminalShiftFiniteField, ContinuousMap.coe_mk, add_apply,
+      smul_apply, ContinuousMap.comp_apply, smul_eq_mul, U, D]
     rw [div_eq_mul_inv, mul_comm]
     ring
   rw [h]
@@ -200,7 +200,7 @@ theorem preliminaryAirySheet_terminal_dilation_law {Ω : Type*} [MeasurableSpace
         change brownianAffinePath 0 A hA (B (-(i.val : ℤ)) ω) u =
           B (-(i.val : ℤ)) ω (A * u) / Real.sqrt A -
             B (-(i.val : ℤ)) ω 0 / Real.sqrt A
-        simp only [brownianAffinePath, ContinuousMap.smul_apply, ContinuousMap.comp_apply,
+        simp only [brownianAffinePath, smul_apply, ContinuousMap.comp_apply,
           smul_eq_mul, reanchorPath, ContinuousMap.coe_mk, div_eq_mul_inv, mul_sub, mul_comm,
             add_zero]) x y
     exact h

@@ -121,9 +121,7 @@ theorem exists_entryScale_le_natCeil_logSq
         let N0 : ℕ :=
           annealedAlgebraicEntryScale P
             hΓ.toQuantitativeCoarseGrainedEllipticity Centry
-        N0 ≤
-          Nat.ceil (CentryScale *
-            (Real.log (2 + hΓ.thetaHat)) ^ (2 : ℕ)) := by
+        N0 ≤ Nat.ceil (CentryScale * (Real.log (2 + hΓ.thetaHat)) ^ (2 : ℕ)) := by
   classical
   let xi : ℝ := (params.xi : ℝ)
   let G : ℝ := Ch04.gammaMomentConst σ * xi ^ σ⁻¹
@@ -203,9 +201,7 @@ theorem exists_entryScale_le_natCeil_logSq
   have hT₂_nonneg : 0 ≤ Centry * xi * T := by positivity
   have hT₂_le : Centry * xi * T ≤ A₂ * θ ^ (2 : ℕ) := by
     calc
-      Centry * xi * T
-          ≤ Centry * xi * (A * θ ^ (2 : ℕ)) :=
-            mul_le_mul_of_nonneg_left hT_le_Aθ
+      Centry * xi * T ≤ Centry * xi * (A * θ ^ (2 : ℕ)) := mul_le_mul_of_nonneg_left hT_le_Aθ
               (mul_nonneg hCentry.le hxi_pos.le)
       _ = A₂ * θ ^ (2 : ℕ) := by
           dsimp [A₂]
@@ -243,12 +239,8 @@ theorem exists_entryScale_le_natCeil_logSq
       (Nat.ceil (Centry * LT ^ (2 : ℕ)) : ℝ) ≤
         Centry * Clog₁ ^ (2 : ℕ) * Lθ ^ (2 : ℕ) + 1 := by
     have hx_nonneg : 0 ≤ Centry * LT ^ (2 : ℕ) := by positivity
-    have hceil :=
-      Section51.natCeil_le_add_one (x := Centry * LT ^ (2 : ℕ))
-        hx_nonneg
-    have hmain :
-        Centry * LT ^ (2 : ℕ) ≤
-          Centry * Clog₁ ^ (2 : ℕ) * Lθ ^ (2 : ℕ) := by
+    have hceil := Section51.natCeil_le_add_one (x := Centry * LT ^ (2 : ℕ)) hx_nonneg
+    have hmain : Centry * LT ^ (2 : ℕ) ≤ Centry * Clog₁ ^ (2 : ℕ) * Lθ ^ (2 : ℕ) := by
       calc
         Centry * LT ^ (2 : ℕ)
             ≤ Centry * (Clog₁ ^ (2 : ℕ) * Lθ ^ (2 : ℕ)) :=
@@ -280,10 +272,7 @@ theorem exists_entryScale_le_natCeil_logSq
     norm_num at hscaled
     exact hscaled
   have hN_real : (N0 : ℝ) ≤ Ncoef * Lθ ^ (2 : ℕ) := by
-    have hN_eq :
-        N0 =
-          Nat.ceil (Centry * LT ^ (2 : ℕ)) +
-            Nat.ceil (Centry * xi * L₂) := by
+    have hN_eq : N0 = Nat.ceil (Centry * LT ^ (2 : ℕ)) + Nat.ceil (Centry * xi * L₂) := by
       dsimp [N0, annealedAlgebraicEntryScale, T, LT, L₂, hP4, xi]
       rw [hP4_xi]
     calc
@@ -309,10 +298,7 @@ theorem exists_entryScale_le_natCeil_logSq
             _ = Ncoef * Lθ ^ (2 : ℕ) := by
                 dsimp [Ncoef]
                 ring
-  have hceil :
-      Ncoef * Lθ ^ (2 : ℕ) ≤
-        (Nat.ceil (Ncoef * Lθ ^ (2 : ℕ)) : ℝ) :=
-    Nat.le_ceil _
+  have hceil : Ncoef * Lθ ^ (2 : ℕ) ≤ (Nat.ceil (Ncoef * Lθ ^ (2 : ℕ)) : ℝ) := Nat.le_ceil _
   have hN_real' :
       (N0 : ℝ) ≤ (Nat.ceil (Ncoef * Lθ ^ (2 : ℕ)) : ℝ) :=
     hN_real.trans hceil

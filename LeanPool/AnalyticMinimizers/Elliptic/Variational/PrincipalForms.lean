@@ -286,7 +286,7 @@ theorem integrable_inner_gradient (u v : H¹₀(Ω)) :
 derivatives of that test function and the weak derivatives of `u`. -/
 theorem dirichletForm_testFunction_eq_integral (u : H¹₀(Ω)) (φ : TestFunctionOn n Ω) :
     dirichletForm u (testFunctionToH10 φ) =
-      ∑ i : Fin n, ∫ x, derivCoordCLM i u x * (∂[i] φ.1.toFun) x
+      ∑ i : Fin n, ∫ x, derivCoordCLM i u x * (∂[i] φ.val.toFun) x
         ∂domainMeasure n Ω := by
   rw [dirichletForm_apply]
   exact Finset.sum_congr rfl fun i _ ↦ inner_deriv_testFunction_eq_integral u i φ

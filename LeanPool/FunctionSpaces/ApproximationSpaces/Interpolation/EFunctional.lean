@@ -230,7 +230,7 @@ theorem eFunctional_le {b u : U} (hb : A.norm1 b ≤ t) : A.eFunctional t u ≤ 
 /-- A lower bound of `N₀(u - b)` for every admissible `b` is a lower bound of `E(t, u)`. -/
 theorem le_eFunctional {F : ℝ≥0∞} {u : U} (h : ∀ b, A.norm1 b ≤ t → F ≤ A.norm0 (u - b)) :
     F ≤ A.eFunctional t u :=
-  le_iInf fun b => h b b.2
+  le_iInf fun b => h b b.property
 
 /-- **The E-functional decreases in `t`** (Bergh–Löfström, Lemma 7.1.1): more elements are
 admissible for a larger `t`. -/
@@ -266,7 +266,7 @@ theorem eFunctional_neg (h0 : ∀ a, A.norm0 (-a) = A.norm0 a) (h1 : ∀ a, A.no
 theorem exists_norm0_sub_le_eFunctional_add {u : U} {ε : ℝ≥0∞} (h : A.eFunctional t u ≠ ∞)
     (hε : ε ≠ 0) : ∃ b, A.norm1 b ≤ t ∧ A.norm0 (u - b) ≤ A.eFunctional t u + ε := by
   obtain ⟨b, hb⟩ := iInf_lt_iff.1 (ENNReal.lt_add_right h hε)
-  exact ⟨b, b.2, hb.le⟩
+  exact ⟨b, b.property, hb.le⟩
 
 /-- The decomposition bound behind the subadditivity of the E-functional: if `N₀` satisfies the
 quasi-triangle inequality with constant `C`, `N₁` is subadditive, `N₁(b) ≤ t` and `N₁(b') ≤ s`,
@@ -295,7 +295,7 @@ theorem eFunctional_add_le (hC : C ≠ ∞) (h10 : A.norm1 0 = 0)
     ENNReal.mul_iInf_of_ne hC0 hC
   rw [mul_add, hu, hv]
   exact ENNReal.le_iInf_add_iInf fun b b' =>
-    (eFunctional_add_le_of_le h0 h1 b.2 b'.2).trans_eq (mul_add _ _ _)
+    (eFunctional_add_le_of_le h0 h1 b.property b'.property).trans_eq (mul_add _ _ _)
 
 /-- **`ρ`-subadditivity of the E-functional**: if `N₀^ρ` is subadditive for some `ρ > 0` and
 `N₁` is subadditive, then `E(t + s, u + v)^ρ ≤ E(t, u)^ρ + E(s, v)^ρ`. The power `x ↦ x^ρ` is an
@@ -313,7 +313,7 @@ theorem eFunctional_add_rpow_le (hρ : 0 < ρ)
   calc A.eFunctional (t + s) (u + v) ^ ρ ≤ A.norm0 ((u - b) + (v - b')) ^ ρ := by
         refine ENNReal.rpow_le_rpow ?_ hρ.le
         rw [← add_sub_add_comm]
-        exact eFunctional_le ((h1 _ _).trans (add_le_add b.2 b'.2))
+        exact eFunctional_le ((h1 _ _).trans (add_le_add b.property b'.property))
     _ ≤ _ := h0 _ _
 
 /-! ### The spaces `E_{α,q}` -/
@@ -527,7 +527,7 @@ theorem mem_of_complexity_norm1_le (hS : Monotone S) {b : U} {n : ℕ}
   have hge : (((n + 1 : ℕ)) : ℝ≥0∞) ≤ (complexity N S).norm1 b := le_iInf fun m => by
     have hm : n < m := by
       by_contra hm
-      exact hb (hS (not_lt.1 hm) m.2)
+      exact hb (hS (not_lt.1 hm) m.property)
     exact Nat.cast_le.2 hm
   have := Nat.cast_le.1 (hge.trans h)
   omega
@@ -552,20 +552,21 @@ theorem complexity_norm1_zero (h : (0 : U) ∈ S 0) : (complexity N S).norm1 0 =
 theorem complexity_norm1_neg (hneg : ∀ n, ∀ b ∈ S n, -b ∈ S n) (b : U) :
     (complexity N S).norm1 (-b) = (complexity N S).norm1 b := by
   have key : ∀ a : U, (complexity N S).norm1 (-a) ≤ (complexity N S).norm1 a := fun a =>
-    le_iInf fun n => complexity_norm1_le_of_mem (hneg n a n.2)
+    le_iInf fun n => complexity_norm1_le_of_mem (hneg n a n.property)
   exact le_antisymm (key b) (by simpa using key (-b))
 
 /-- If `S m + S n ⊆ S (m + n)`, the complexity is subadditive. -/
 theorem complexity_norm1_add_le (hadd : ∀ m n, S m + S n ⊆ S (m + n)) (a b : U) :
     (complexity N S).norm1 (a + b) ≤ (complexity N S).norm1 a + (complexity N S).norm1 b :=
   ENNReal.le_iInf_add_iInf fun m n =>
-    (complexity_norm1_le_of_mem (hadd m n (Set.add_mem_add m.2 n.2))).trans_eq (Nat.cast_add _ _)
+    (complexity_norm1_le_of_mem (hadd m n (Set.add_mem_add m.property n.property))).trans_eq
+      (Nat.cast_add _ _)
 
 /-- If `S 0 = {0}`, every `b` with complexity below `1` is `0`. -/
 theorem eq_zero_of_complexity_norm1_lt_one (hS0 : S 0 = {0}) {b : U}
     (hb : (complexity N S).norm1 b < 1) : b = 0 := by
   obtain ⟨n, hn⟩ := iInf_lt_iff.1 hb
-  have h := n.2
+  have h := n.property
   rw [Nat.cast_lt_one.1 hn, hS0] at h
   exact Set.mem_singleton_iff.1 h
 

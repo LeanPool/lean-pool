@@ -29,10 +29,10 @@ omit [DecidableEq V] in
 lemma degree_toSimpleGraph_le {H : SimpleGraph V} [DecidableRel H.Adj]
     (Cp : H.ConnectedComponent)
     [∀ z : ↥Cp, Fintype (Cp.toSimpleGraph.neighborSet z)] (z : ↥Cp) :
-    Cp.toSimpleGraph.degree z ≤ H.degree z.1 := by
+    Cp.toSimpleGraph.degree z ≤ H.degree z.val := by
   classical
   rw [← card_neighborFinset_eq_degree, ← card_neighborFinset_eq_degree]
-  refine Finset.card_le_card_of_injOn (fun t => t.1) ?_ ?_
+  refine Finset.card_le_card_of_injOn (fun t => t.val) ?_ ?_
   · intro t ht
     simp only [Finset.mem_coe, mem_neighborFinset] at ht ⊢
     exact ht
@@ -56,7 +56,7 @@ theorem no_three_endpoints {H : SimpleGraph V} [DecidableRel H.Adj]
   set u' : ↥Cp := ⟨u, humem⟩ with hu'
   set v' : ↥Cp := ⟨v, hvmem⟩ with hv'
   set w' : ↥Cp := ⟨w, hwmem⟩ with hw'
-  have hdegK : ∀ z : ↥Cp, K.degree z ≤ H.degree z.1 := fun z => degree_toSimpleGraph_le Cp z
+  have hdegK : ∀ z : ↥Cp, K.degree z ≤ H.degree z.val := fun z => degree_toSimpleGraph_le Cp z
   set N := Fintype.card ↥Cp with hN
   set T : Finset ↥Cp := {u', v', w'} with hT
   have hTcard : T.card = 3 := by
@@ -84,7 +84,7 @@ theorem no_three_endpoints {H : SimpleGraph V} [DecidableRel H.Adj]
         _ = 3 := by simp [hTcard]
     have hR : ∑ z ∈ (Finset.univ \ T), K.degree z ≤ 2 * (N - 3) := by
       calc ∑ z ∈ (Finset.univ \ T), K.degree z ≤ ∑ _z ∈ (Finset.univ \ T), 2 :=
-            Finset.sum_le_sum fun z _ => le_trans (hdegK z) (hdeg z.1)
+            Finset.sum_le_sum fun z _ => le_trans (hdegK z) (hdeg z.val)
         _ = 2 * (N - 3) := by
             rw [Finset.sum_const, Finset.card_univ_sdiff, smul_eq_mul, hTcard, mul_comm, ← hN]
     omega

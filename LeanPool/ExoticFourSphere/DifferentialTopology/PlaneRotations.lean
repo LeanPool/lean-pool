@@ -84,7 +84,7 @@ lemma homotopic_identity_of_pos {B : X → (ℝ →L[ℝ] ℝ)}
                       (i x)])
 
 /-- Sends `x` to `(ContinuousLinearMap.mul ℝ ℂ) x.1`. -/
-def planeRotation : unitCircle → ℂ →L[ℝ] ℂ:=fun x=>(ContinuousLinearMap.mul ℝ ℂ) x.1
+def planeRotation : unitCircle → ℂ →L[ℝ] ℂ:=fun x=>(ContinuousLinearMap.mul ℝ ℂ) x.val
 lemma planeRotation_apply (x : unitCircle) (v : ℂ) : planeRotation x v = x.val * v := rfl
 @[simp] lemma planeRotation_one : planeRotation 1 = 1 := ContinuousLinearMap.ext fun _ => one_mul _
 @[fun_prop] lemma planeRotation_smoothAt (x : unitCircle) : SmoothAt planeRotation x

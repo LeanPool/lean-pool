@@ -198,16 +198,16 @@ theorem rank_hgpHX_add (A : Matrix (Fin r₁) (Fin n₁) (ZMod 2))
   have hsup := Submodule.finrank_sup_add_finrank_inf_eq (K := ZMod 2) (V := VMat r₁ n₂)
     (s := L1) (t := L2)
   have h1 : Module.finrank (ZMod 2) L1 = A.rank * n₂ := by
-    rw [hL1, finrank_colsSub]
+    rw [hL1, finrank_colsSub, Matrix.finrank_range_mulVecLin]
     exact mul_comm _ _
   have h2 : Module.finrank (ZMod 2) L2 = B.rank * r₁ := by
     rw [hL2, finrank_rowsSub, ← Matrix.rank_eq_finrank_rowSpace B]
     exact mul_comm _ _
   have h3 : Module.finrank (ZMod 2) ↥(L1 ⊓ L2) = A.rank * B.rank := by
     rw [hL1, hL2, finrank_colsRows, ← Matrix.rank_eq_finrank_rowSpace B]
-    rfl
+    rw [Matrix.finrank_range_mulVecLin]
   have hrank : (hgpHX A B).rank = Module.finrank (ZMod 2) ↥(L1 ⊔ L2) := by
-    rw [Matrix.rank, hrange]
+    rw [← Matrix.finrank_range_mulVecLin, hrange]
   rw [hrank]
   rw [h3, h1, h2] at hsup
   exact hsup
@@ -235,7 +235,7 @@ theorem rank_hgpHZ_eq (A : Matrix (Fin r₁) (Fin n₁) (ZMod 2))
         congr 1
         funext c
         simp only [swapBlocks_swapBlocks]⟩
-  rw [Matrix.rank, Matrix.rank, hrange]
+  rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin, hrange]
 
 /-- **The rank of `H_Z`**: the same shape as `rank_hgpHX_add`, with `n₂ ↦ r₂` and
 `r₁ ↦ n₁`. -/

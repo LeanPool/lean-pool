@@ -271,7 +271,7 @@ theorem weakIBP_against_W12 {v : ℂ} {F G φ φ' : ℂ → ℂ}
       rw [hφ'n_conv_eq n]
       exact lt_of_le_of_lt (eLpNorm_convolution_le (hρn_memLpℂ n) hφ')
         (lt_of_le_of_ne le_top hfin)
-    exact hlt
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hlt
   -- (5) `L²` convergence of the two mollified sequences to `φ`, `φ'`.
   have hconvφ : Filter.Tendsto (fun n => eLpNorm (φn n - φ) 2 volume)
       Filter.atTop (nhds 0) := convolution_tends_to_L2 hφ φ₀ hφ₀rout
@@ -882,7 +882,8 @@ private lemma cutoff_gradient_half_energy_le {B B2 : Set ℂ} {χ : ℂ → ℝ}
       (μ := volume) (f := G) (φ := μ) ?_ hGmem
     · refine MemLp.ae_eq ?_ this
       filter_upwards with z; simp [smul_eq_mul]
-    · rw [MemLp, eLpNorm_exponent_top hμmeas.aestronglyMeasurable, hμessSup_eq]
+    · rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero,
+        eLpNorm_exponent_top hμmeas.aestronglyMeasurable, hμessSup_eq]
       exact ENNReal.ofReal_lt_top
   have hχμG2 : MemLp (fun z => χ z • (μ z * G z)) 2 volume :=
     MemLp.smul (r := 2) (p := ∞) (q := 2) hχmemTop hμG2

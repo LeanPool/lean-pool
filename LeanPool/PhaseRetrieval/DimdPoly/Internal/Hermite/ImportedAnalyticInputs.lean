@@ -78,7 +78,7 @@ theorem high_frequency_circle_estimate
   have hband_nat : 1343 * L ^ 2 ≤ N ^ 2 := by exact_mod_cast hband
   have hpoly :
       positiveTrigonometricPolynomial (frequencyBand N L) c =
-        fun t => ∑ m : Fin L, c (N + m.val) * fourier ((N + m.val : ℕ) : ℤ) t := by
+        fun t => ∑ m : Fin L, c (N + m.val) * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t := by
     ext t
     rw [positiveTrigonometricPolynomial, frequencyBand, sum_Icc_eq_sum_Fin N L hL]
   have h := FockSPR.high_freq_band_estimate hN hL hband_nat (fun m => c (N + m.val))

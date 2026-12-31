@@ -75,14 +75,14 @@ theorem exists_twoCell_after_gluing_corners
     {next : halfEdges Γ γ v → halfEdges Γ γ v}
     {ρ : halfEdges Γ γ v → Set S} (hcor : IsCorners Γ γ v next ρ)
     (hρ : Function.Injective ρ)
-    (hEdges : Function.Injective (fun k : halfEdges Γ γ v => k.1.1))
+    (hEdges : Function.Injective (fun k : halfEdges Γ γ v => k.val.1))
     (keep : halfEdges Γ γ v) :
     ∃ D : Drawing S, D.IsSubdrawing Γ ∧ D.V = Γ.V ∧
-      D.E = Γ.E \ {e | ∃ k : halfEdges Γ γ v, k ≠ keep ∧ k.1.1 = e} ∧
+      D.E = Γ.E \ {e | ∃ k : halfEdges Γ γ v, k ≠ keep ∧ k.val.1 = e} ∧
       (PaintingOrDrawing.drawing D).IsTwoCell := by
   let α := halfEdges Γ γ v
   let : Fintype α := (finite_halfEdges Γ γ v).fintype
-  let f : α → Set S := fun k => k.1.1
+  let f : α → Set S := fun k => k.val.1
   let R := removedCornerEdges f keep
   let good : ℕ → Prop := fun n => ∃ (A : Finset α) (D : Drawing S) (T : Set S),
     keep ∈ A ∧ (Finset.univ \ A).card = n ∧ D.IsSubdrawing Γ ∧ D.V = Γ.V ∧
@@ -119,7 +119,7 @@ theorem exists_twoCell_after_gluing_corners
   have hbkeep : b ≠ keep := fun h => hbA ((congrArg (fun x => x ∈ A) h.symm).mp hkeep)
   have hbD : f b ∈ D.E := by
     rw [hDE]
-    refine ⟨b.2.1, ?_⟩
+    refine ⟨b.property.1, ?_⟩
     rintro ⟨k, hk, _, hke⟩
     exact hbA ((congrArg (fun x => x ∈ A) (hEdges hke)).mp hk)
   have hneT : ∀ k ∉ A, ρ k ≠ T := by
@@ -174,29 +174,29 @@ theorem isTwoCell_delete_vertex_of_corner_data
     {next : halfEdges Γ γ v → halfEdges Γ γ v}
     {ρ : halfEdges Γ γ v → Set S} (hcor : IsCorners Γ γ v next ρ)
     (hρ : Function.Injective ρ)
-    (hEdges : Function.Injective (fun k : halfEdges Γ γ v => k.1.1))
+    (hEdges : Function.Injective (fun k : halfEdges Γ γ v => k.val.1))
     (keep : halfEdges Γ γ v) {u : S} (huv : u ≠ v)
-    (hcap : closure keep.1.1 ∩ Γ.V = {u, v})
-    (hLine : IsLineWithEnds (closure keep.1.1) u v) :
+    (hcap : closure keep.val.1 ∩ Γ.V = {u, v})
+    (hLine : IsLineWithEnds (closure keep.val.1) u v) :
     (PaintingOrDrawing.drawing (deleteVertices Γ {v})).IsTwoCell := by
   obtain ⟨D, hDΓ, hDV, hDE, hD⟩ := exists_twoCell_after_gluing_corners hS hΓ hcor hρ hEdges keep
-  have hhalf : ∀ k : halfEdges Γ γ v, v ∈ closure k.1.1 := by
+  have hhalf : ∀ k : halfEdges Γ γ v, v ∈ closure k.val.1 := by
     intro k
-    exact (congrArg (fun x => x ∈ closure k.1.1) k.2.2).mp
-      (end_mem_closure hγ k.2.1 k.1.2)
-  have hkept : keep.1.1 ∈ D.E := by
+    exact (congrArg (fun x => x ∈ closure k.val.1) k.property.2).mp
+      (end_mem_closure hγ k.property.1 k.val.2)
+  have hkept : keep.val.1 ∈ D.E := by
     rw [hDE]
-    refine ⟨keep.2.1, ?_⟩
+    refine ⟨keep.property.1, ?_⟩
     rintro ⟨k, hk, hke⟩
     exact hk (hEdges hke)
-  have hleaf : ∀ f ∈ D.E, f ≠ keep.1.1 → v ∉ closure f := by
+  have hleaf : ∀ f ∈ D.E, f ≠ keep.val.1 → v ∉ closure f := by
     intro f hf hne hvf
     have hfΓ : f ∈ Γ.E := hDΓ.2 hf
     obtain ⟨b, hb⟩ := exists_end_eq hγ hfΓ hv hvf
     let k : halfEdges Γ γ v := ⟨(f, b), hfΓ, hb⟩
-    have hk : k ≠ keep := fun hk => hne (congrArg (fun j : halfEdges Γ γ v => j.1.1) hk)
+    have hk : k ≠ keep := fun hk => hne (congrArg (fun j : halfEdges Γ γ v => j.val.1) hk)
     exact (hDE.subset hf).2 ⟨k, hk, rfl⟩
-  have hcapD : closure keep.1.1 ∩ D.V = {u, v} := hDV.symm ▸ hcap
+  have hcapD : closure keep.val.1 ∩ D.V = {u, v} := hDV.symm ▸ hcap
   have hcell := isTwoCell_delete_leaf hS hD hkept huv hcapD hLine hleaf
   have heq : deleteVertices D {v} = deleteVertices Γ {v} := by
     apply Drawing.ext_of_V_E

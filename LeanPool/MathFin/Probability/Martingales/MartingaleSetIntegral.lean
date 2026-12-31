@@ -50,7 +50,7 @@ theorem martingale_iff_setIntegral_eq [SigmaFiniteFiltration μ 𝒢] :
       ∀ ⦃i j⦄, i ≤ j → ∀ s : Set Ω, MeasurableSet[𝒢 i] s →
         ∫ ω in s, f i ω ∂μ = ∫ ω in s, f j ω ∂μ :=
   ⟨fun hf ↦ ⟨hf.stronglyAdapted, hf.integrable, fun _ _ hij _ hs ↦ hf.setIntegral_eq hij hs⟩,
-    fun ⟨hadp, hint, hf⟩ ↦ ⟨hadp, fun _ _ hij ↦
+    fun ⟨hadp, hint, hf⟩ ↦ ⟨hadp, fun {_ _} hij ↦
       (ae_eq_condExp_of_forall_setIntegral_eq (𝒢.le _) (hint _)
         (fun _ _ _ ↦ (hint _).integrableOn) (fun s hs _ ↦ hf hij s hs)
         (hadp _).aestronglyMeasurable).symm⟩⟩

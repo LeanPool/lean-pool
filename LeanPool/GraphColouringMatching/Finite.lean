@@ -28,8 +28,8 @@ theorem card_edges_eq_sum [Finite G.edgeSet] [Fintype C] (D : MatchingDecomposit
   classical
   let : Fintype G.edgeSet := Fintype.ofFinite _
   let : ∀ c, Finite (D.matching c).edgeSet := fun c =>
-    Finite.of_injective (fun e => (⟨e.1, (D.matching c).edgeSet_subset e.2⟩ : G.edgeSet))
-      (fun x y h => Subtype.ext (congrArg (fun e : G.edgeSet => e.1) h))
+    Finite.of_injective (fun e => (⟨e.val, (D.matching c).edgeSet_subset e.property⟩ : G.edgeSet))
+      (fun x y h => Subtype.ext (congrArg (fun e : G.edgeSet => e.val) h))
   let : ∀ c, Fintype (D.matching c).edgeSet := fun c => Fintype.ofFinite _
   simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma] using
     Fintype.card_congr D.edgeEquivSigma

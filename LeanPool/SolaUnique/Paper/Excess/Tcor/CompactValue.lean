@@ -215,12 +215,12 @@ theorem Tcor.compact_value {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens 
   have hvgInt : μd.Integrable vg := by
     rw [VectorMeasure.Integrable, ← SignedMeasure.totalVariation_eq_variation]
     refine (integrable_const ((eLpNorm (v : SobolevSpace Ω p).value ⊤ ρ).toReal)).mono'
-      (hvtm.comp measurable_subtype_coe).aestronglyMeasurable ?_
+      (hvtm.comp measurable_subtypeVal).aestronglyMeasurable ?_
     exact Eventually.of_forall fun x => by simpa [vg, Real.norm_eq_abs] using hvtb (x : Fin n → ℝ)
   refine ⟨hInt.congr hFlux, hvgInt.congr (hae hdec.2.1), ?_⟩
   rw [← integral_congr_ae hFlux, hEq, VectorMeasure.integral_congr_ae (hae hmdiff)]
   refine integral_of_sublevel_restrict (m k) μd (S := {x | |ut (x : Fin n → ℝ)| < k}) ?_ ?_ ?_
-  · exact measurableSet_lt (continuous_abs.measurable.comp (hutm.comp measurable_subtype_coe))
+  · exact measurableSet_lt (continuous_abs.measurable.comp (hutm.comp measurable_subtypeVal))
       measurable_const
   · rw [hdiff]
     exact hsublevel k hk

@@ -231,12 +231,12 @@ theorem equicontinuous_cayleyUp {c : ℂ} {ρ : ℝ} (hρ : 0 < ρ)
     {T : Set ℕ} (hT : ∀ n ∈ T, ∀ z ∈ ball c (2 * ρ), 0 < (expIterate n z).im)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ n : T, ∀ x ∈ ball c ρ, ∀ y ∈ ball c ρ, ‖x - y‖ < δ →
-      ‖(expIterate n.1 x - Complex.I) / (expIterate n.1 x + Complex.I)
-        - (expIterate n.1 y - Complex.I) / (expIterate n.1 y + Complex.I)‖ < ε := by
+      ‖(expIterate n.val x - Complex.I) / (expIterate n.val x + Complex.I)
+        - (expIterate n.val y - Complex.I) / (expIterate n.val y + Complex.I)‖ < ε := by
   refine equicontinuous_of_bounded (F := fun n : T => fun w =>
-      (expIterate n.1 w - Complex.I) / (expIterate n.1 w + Complex.I)) hρ
-    (fun n => differentiableOn_cayleyUp (fun z hz => hT n.1 n.2 z hz))
-    (fun n w hw => le_of_lt (norm_cayleyUp_lt_one (hT n.1 n.2 w hw))) hε
+      (expIterate n.val w - Complex.I) / (expIterate n.val w + Complex.I)) hρ
+    (fun n => differentiableOn_cayleyUp (fun z hz => hT n.val n.property z hz))
+    (fun n w hw => le_of_lt (norm_cayleyUp_lt_one (hT n.val n.property w hw))) hε
 
 /-- The Cayley transform never takes the value `1`. -/
 theorem cayleyUp_ne_one {w : ℂ} (hw : w + Complex.I ≠ 0) :

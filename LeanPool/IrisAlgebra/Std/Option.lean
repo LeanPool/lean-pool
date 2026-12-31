@@ -34,9 +34,9 @@ theorem Forall₂.getD {R : α → β → Prop} {a : α} {b : β} (hab : R a b) 
 
 theorem Forall₂.equivalence {R : α → α → Prop}
     (H : Equivalence R) : Equivalence (Option.Forall₂ R) where
-  refl | none => trivial | some _ => H.1 _
-  symm {x y} := by cases x <;> cases y <;> simp only [Forall₂, imp_self]; apply H.2
+  refl | none => trivial | some _ => H.refl _
+  symm {x y} := by cases x <;> cases y <;> simp only [Forall₂, imp_self]; apply H.symm
   trans {x y z} := by cases x <;> cases y <;> cases z <;> simp only [Forall₂, imp_self,
-      implies_true, imp_false, false_implies, not_true_eq_false]; apply H.3
+      implies_true, imp_false, false_implies, not_true_eq_false]; apply H.trans
 
 end Option

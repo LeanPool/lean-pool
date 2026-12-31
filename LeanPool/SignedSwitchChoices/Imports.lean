@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 Lean Pool contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Lean Pool contributors
+-/
+module  -- shake: keep-all --deprecated_module: ignore
+
+-- Generated project imports; run `lake exe mk_all`.
+public import LeanPool.SignedSwitchChoices
+public import LeanPool.SignedSwitchChoices.Submission
+public import LeanPool.SignedSwitchChoices.TraceCounter
+public import LeanPool.SignedSwitchChoices.TraceCounterBlocked
+public import LeanPool.SignedSwitchChoices.TraceCounterBounds
+public import LeanPool.SignedSwitchChoices.TraceCounterChoices
+public import LeanPool.SignedSwitchChoices.TraceCounterCommon
+public import LeanPool.SignedSwitchChoices.TraceCounterComplete
+public import LeanPool.SignedSwitchChoices.TraceCounterCore
+public import LeanPool.SignedSwitchChoices.TraceCounterCorrection
+public import LeanPool.SignedSwitchChoices.TraceCounterCross
+public import LeanPool.SignedSwitchChoices.TraceCounterDistance
+public import LeanPool.SignedSwitchChoices.TraceCounterExact
+public import LeanPool.SignedSwitchChoices.TraceCounterExtract
+public import LeanPool.SignedSwitchChoices.TraceCounterFamily
+public import LeanPool.SignedSwitchChoices.TraceCounterFive
+public import LeanPool.SignedSwitchChoices.TraceCounterFlip
+public import LeanPool.SignedSwitchChoices.TraceCounterFlipCore
+public import LeanPool.SignedSwitchChoices.TraceCounterFour
+public import LeanPool.SignedSwitchChoices.TraceCounterFourStep
+public import LeanPool.SignedSwitchChoices.TraceCounterGreedy
+public import LeanPool.SignedSwitchChoices.TraceCounterInduction
+public import LeanPool.SignedSwitchChoices.TraceCounterKeep
+public import LeanPool.SignedSwitchChoices.TraceCounterLift
+public import LeanPool.SignedSwitchChoices.TraceCounterNoCross
+public import LeanPool.SignedSwitchChoices.TraceCounterPadding
+public import LeanPool.SignedSwitchChoices.TraceCounterParity
+public import LeanPool.SignedSwitchChoices.TraceCounterParityCore
+public import LeanPool.SignedSwitchChoices.TraceCounterParityEven
+public import LeanPool.SignedSwitchChoices.TraceCounterParityOdd
+public import LeanPool.SignedSwitchChoices.TraceCounterPeel
+public import LeanPool.SignedSwitchChoices.TraceCounterPeelCore
+public import LeanPool.SignedSwitchChoices.TraceCounterPivot
+public import LeanPool.SignedSwitchChoices.TraceCounterReduce
+public import LeanPool.SignedSwitchChoices.TraceCounterResidual
+public import LeanPool.SignedSwitchChoices.TraceCounterRevision
+public import LeanPool.SignedSwitchChoices.TraceCounterSegmentIndex
+public import LeanPool.SignedSwitchChoices.TraceCounterSegmentSplice
+public import LeanPool.SignedSwitchChoices.TraceCounterShape
+public import LeanPool.SignedSwitchChoices.TraceCounterSigned
+public import LeanPool.SignedSwitchChoices.TraceCounterSmall
+public import LeanPool.SignedSwitchChoices.TraceCounterStep
+public import LeanPool.SignedSwitchChoices.TraceCounterSupport
+public import LeanPool.SignedSwitchChoices.TraceCounterSwitch
+public import LeanPool.SignedSwitchChoices.TraceCounterTest
+public import LeanPool.SignedSwitchChoices.TraceCounterWhite

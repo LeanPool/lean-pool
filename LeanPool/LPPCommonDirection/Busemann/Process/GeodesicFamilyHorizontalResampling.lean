@@ -164,8 +164,7 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_horizontal_halfPlane_resa
     {μ : Measure ℝ} [IsProbabilityMeasure μ]
     {π : Lattice → Environment → (ℕ → Lattice)}
     (hSystem : IsShiftCovariantCoalescingGeodesicSystem μ π) :
-    ∀ᵐ p : Environment × Environment ∂
-      (((environmentLaw μ).prod (environmentLaw μ)).map
+    ∀ᵐ p : Environment × Environment ∂ (((environmentLaw μ).prod (environmentLaw μ)).map
         (fun q : Environment × Environment =>
           (q.1, fun z : Lattice => if 0 ≤ z.2 then q.1 z else q.2 z))),
       π 0 p.1 = π 0 p.2 := by
@@ -192,14 +191,12 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_horizontal_halfPlane_resa
   have hSecondMap : Q.map Prod.snd = P := by
     dsimp [Q, input]
     rw [Measure.map_map measurable_snd hC]
-    change input.map
-      (fun q : Environment × Environment =>
+    change input.map (fun q : Environment × Environment =>
         fun z : Lattice => if 0 ≤ z.2 then q.1 z else q.2 z) = P
     exact environmentLaw_map_horizontal_halfPlane_resample μ
   -- Countability makes the supplied geodesic, shift, and coalescence facts
   -- simultaneous over all signed roots of one environment.
-  have hGeoAll : ∀ᵐ ω ∂P, ∀ u : Lattice,
-      IsLocallyRightmostGeodesic ω u (π u ω) := by
+  have hGeoAll : ∀ᵐ ω ∂P, ∀ u : Lattice, IsLocallyRightmostGeodesic ω u (π u ω) := by
     exact ae_all_iff.mpr fun u => hGeo u
   have hShiftAll : ∀ᵐ ω ∂P, ∀ u : Lattice,
       π u ω = (fun n : ℕ => π 0 (environmentTranslationEquiv u ω) n + u) := by
@@ -348,12 +345,8 @@ theorem IsShiftCovariantCoalescingGeodesicSystem.ae_eq_horizontal_halfPlane_resa
       exact ⟨hReverseOrderTransport ell hellA.1,
         (hDifferentTransport ell hellA.2.symm).symm⟩
   -- The full geodesic set transfers from the second output to the first.
-    have hGeoFirst (u : Lattice) :
-      IsLocallyRightmostGeodesic p.1 u (ray p.1 u) :=
-      hfirstGeo u
-    have hGeoSecond (u : Lattice) :
-      IsLocallyRightmostGeodesic p.2 u (ray p.2 u) :=
-      hsecondGeo u
+    have hGeoFirst (u : Lattice) : IsLocallyRightmostGeodesic p.1 u (ray p.1 u) := hfirstGeo u
+    have hGeoSecond (u : Lattice) : IsLocallyRightmostGeodesic p.2 u (ray p.2 u) := hsecondGeo u
     have hGeoTransferred (n : ℕ) :
       IsLocallyRightmostGeodesic p.1 ((n : ℤ), 0)
         (ray p.2 ((n : ℤ), 0)) := by

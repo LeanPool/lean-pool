@@ -18,6 +18,23 @@ namespace BurnsideX.Proof
 
 open ART -- Pinned upstream proof declarations
 
+private theorem erase_and_restore_pair {ι : Type*} [DecidableEq ι] {T : Finset ι} {i j : ι}
+    (hi : i ∈ T) (hj : j ∈ T) (hne : i ≠ j) :
+    let U := T.erase j
+    let V := U.erase i
+    insert i V = U ∧ insert j U = T ∧ insert j V = T.erase i ∧ insert i (insert j V) = T := by
+  have hiU : i ∈ T.erase j := Finset.mem_erase.mpr ⟨hne, hi⟩
+  have hFinalIndex : insert j ((T.erase j).erase i) = T.erase i := by
+    rw [Finset.erase_right_comm,
+      Finset.insert_erase (Finset.mem_erase.mpr ⟨hne.symm, hj⟩)]
+  exact ⟨Finset.insert_erase hiU, Finset.insert_erase hj, hFinalIndex,
+    by rw [hFinalIndex, Finset.insert_erase hi]⟩
+
+private theorem observer_boundary_of_active_neighbor {period length count : ℕ} {isolated : Prop}
+    (hlower : (16 + 31 * count) * period ≤ length) (h : 0 < count ∨ isolated) :
+    47 * period ≤ length ∨ isolated :=
+  h.imp (fun hpos => (Nat.mul_le_mul_right period (by omega)).trans hlower) id
+
 /-- Choose the proved complementary profiles once for all labels, and
 assemble their processed sides with the original active-family sides. Both
 orientations retain fixed protected cores and actual cross-face transport. -/
@@ -60,9 +77,8 @@ theorem exists_rank_certification_signed_family (m n : ℕ)
   let signedRight := fun T j => if j ∈ T then observerRight j (T.erase j) else familyRight T j
   let sideCores := fun j (b : Bool) => if b then observerCores j else cores j
   let sideCoreRoots := fun j (b : Bool) => if b then observerCoreRoots j else coreRoots j
-  have erase_subset (T : Finset (Fin N)) (j : Fin N) : T.erase j ⊆ Finset.univ.erase j := by
-    intro k hk
-    exact Finset.mem_erase.mpr ⟨Finset.ne_of_mem_erase hk, Finset.mem_univ k⟩
+  have erase_subset (T : Finset (Fin N)) (j : Fin N) : T.erase j ⊆ Finset.univ.erase j :=
+    Finset.erase_subset_erase j (Finset.subset_univ T)
   have hside (T : Finset (Fin N)) (j : Fin N) :
       RankTurnFamilySideHypotheses m n r lengths words familyOcc familyRoots
         T j (signedOcc T j) (signedRoots T j) := by
@@ -117,17 +133,12 @@ theorem exists_rank_certification_signed_family (m n : ℕ)
     · by_cases hj : j ∈ T
       · let U := T.erase j
         let V := U.erase i
-        have hiU : i ∈ U := Finset.mem_erase.mpr ⟨ne_of_lt hij, hi⟩
         have hU : U ⊆ Finset.univ.erase j := erase_subset T j
         have hV : V ⊆ Finset.univ.erase i := erase_subset U i
-        have hInserti : insert i V = U := Finset.insert_erase hiU
-        have hInsertj : insert j U = T := Finset.insert_erase hj
-        have hFinalIndex : insert j V = T.erase i := by
-          dsimp only [V, U]
-          rw [Finset.erase_right_comm,
-            Finset.insert_erase (Finset.mem_erase.mpr ⟨ne_of_gt hij, hj⟩)]
-        have hTIndex : insert i (insert j V) = T := by
-          rw [hFinalIndex, Finset.insert_erase hi]
+        obtain ⟨hInserti, hInsertj, hFinalIndex, hTIndex⟩ :
+            insert i V = U ∧ insert j U = T ∧ insert j V = T.erase i ∧
+              insert i (insert j V) = T :=
+          erase_and_restore_pair hi hj (ne_of_lt hij)
         have hOi := (hprofile i).stage V hV
         rw [hInserti] at hOi
         have hjActive : j ∈ Finset.univ \ U := Finset.mem_sdiff.mpr
@@ -151,14 +162,11 @@ theorem exists_rank_certification_signed_family (m n : ℕ)
             16 ≤ 16 + 31 * ((Finset.univ \ U).filter (E i)).card)).trans hOi.lower
         have hboundary : 47 * (observerRoots i V).toWord.length ≤ (observerOcc i V).2.1.length ∨
             IsRankIsolatedToRight n r (words U) (observerOcc i V) (familyOcc U j) := by
+          rw [hOi.period_length]
+          apply observer_boundary_of_active_neighbor hOi.lower
           by_cases hedge : E j i
           · have heij : E i j := (hCert.graph i j).mpr ((hCert.graph j i).mp hedge).symm
-            have hpos : 0 < ((Finset.univ \ U).filter (E i)).card := Finset.card_pos.mpr
-              ⟨j, Finset.mem_filter.mpr ⟨hjActive, heij⟩⟩
-            left
-            rw [hOi.period_length]
-            exact (Nat.mul_le_mul_right (lengths i) (by omega :
-              47 ≤ 16 + 31 * ((Finset.univ \ U).filter (E i)).card)).trans hOi.lower
+            exact Or.inl (Finset.card_pos.mpr ⟨j, Finset.mem_filter.mpr ⟨hjActive, heij⟩⟩)
           · exact Or.inr (hOi.separated_right j hjActive hij hedge)
         have hbefore := left_occurrence_start_lt_designated_complement m n hm hn hbound r hr hprev
           (words U) (words T) (familyRoots U j) hstage.canonical (hstage.relator j hjActive)

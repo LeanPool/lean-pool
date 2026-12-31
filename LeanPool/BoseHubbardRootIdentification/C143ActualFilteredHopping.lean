@@ -146,15 +146,15 @@ theorem hopExponent_some (m : Option V →₀ ℕ) (receiver donor w : V)
       if w = receiver then m (some w) + 1
       else if w = donor then m (some w) - 1 else m (some w) := by
   classical
-  simp only [hopExponent, Finsupp.add_apply, Finsupp.tsub_apply,
+  simp only [hopExponent, add_apply, Finsupp.tsub_apply,
     Finsupp.single_apply, Option.some.injEq]
   by_cases hr : w = receiver
   · subst w
-    simp [Ne.symm hne]
+    simp [hne]
   · by_cases hd : w = donor
     · subst w
-      simp [hne, Ne.symm hne]
-    · simp [hr, Ne.symm hr, hd, Ne.symm hd]
+      simp [Ne.symm hne]
+    · simp [hr, hd]
 
 theorem hop_up_iff (r : ℕ) (e : V ≃ Fin (Fintype.card V))
     (i : Fin (Fintype.card V)) (receiver donor w : V) (hne : receiver ≠ donor)
@@ -210,7 +210,7 @@ theorem creation_up_iff (r : ℕ) (e : V ≃ Fin (Fintype.card V))
   classical
   by_cases hr : w = receiver
   · subst w
-    simp only [Finsupp.add_apply, assignment_some, Finsupp.single_eq_same, true_and]
+    simp only [add_apply, assignment_some, Finsupp.single_eq_same, true_and]
     constructor
     · intro h
       exact (label_value_iff e receiver i).mp (by omega)
@@ -219,7 +219,7 @@ theorem creation_up_iff (r : ℕ) (e : V ≃ Fin (Fintype.card V))
       omega
   · have hsome : some receiver ≠ some w := by
       simpa only [ne_eq, Option.some.injEq] using (Ne.symm hr)
-    simp only [Finsupp.add_apply, assignment_some, Finsupp.single_eq_of_ne' hsome,
+    simp only [add_apply, assignment_some, Finsupp.single_eq_of_ne' hsome,
       add_zero, hr, false_and, iff_false]
     omega
 

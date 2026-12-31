@@ -83,7 +83,7 @@ theorem memClass_of_local_germs {s : StripData D} {w : ℕ → D → ℝ} {α : 
     rcases hcover n x hx with ⟨i, hxi, hg⟩ | hg
     · rw [jets_eq_of_germ hg j]
       exact hB n i x hx hxi j hj
-    · simp only [jets_eq_of_germ hg j, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    · simp only [jets_eq_of_germ hg j, iteratedFDeriv_fun_zero, norm_zero]
       exact majorant_nonneg s w α hC p n x (hw n x hx)
 
 /-- The actual locally finite copy sum.  Local finiteness is proved from
@@ -153,7 +153,7 @@ theorem copySum_jet_bound (K : Cells D I) {s : StripData D} {w : ℕ → D → �
   rcases copySum_germ_cover K n (f n) (hs n) x with ⟨i, hxi, hg⟩ | hg
   · rw [jets_eq_of_germ hg j]
     exact hb n i x hx hxi j hj
-  · simp only [jets_eq_of_germ hg j, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+  · simp only [jets_eq_of_germ hg j, iteratedFDeriv_fun_zero, norm_zero]
     exact majorant_nonneg s w α hC p n x (hw n x hx)
 
 omit [NormedSpace ℝ D] [NormedSpace ℝ E] in
@@ -291,7 +291,7 @@ theorem uniformClass_of_local_germs {s : StripData D} {w : L → ℕ → D → �
   rcases hcover l n x hx with ⟨i, hi, hg⟩ | hg
   · rw [jets_eq_of_germ hg j]
     exact hb l n i x hx hi j hjm
-  · simp only [jets_eq_of_germ hg j, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+  · simp only [jets_eq_of_germ hg j, iteratedFDeriv_fun_zero, norm_zero]
     exact majorant_nonneg s (w l) α hC p n x (hw l n x hx)
 
 theorem copySum_uniformClass {s : StripData D} {w : L → ℕ → D → ℝ} {α : ℝ}
@@ -400,10 +400,12 @@ private theorem bilinear_jet_at (L : E →L[ℝ] F →L[ℝ] G)
     (hbu : ∀ k ≤ m, ‖iteratedFDeriv ℝ k u x‖ ≤ A)
     (hbv : ∀ k ≤ m, ‖iteratedFDeriv ℝ k v x‖ ≤ B) :
     ‖iteratedFDeriv ℝ j (fun y => L (u y) (v y)) x‖ ≤ ‖L‖ * (2 : ℝ) ^ m * A * B := by
-  obtain ⟨U, hU, huU⟩ := hu.contDiffOn (finite_le_infty j) (by simp only [ENat.natCast_ne_coe_top,
-      WithTop.coe_ne_top, imp_self])
-  obtain ⟨V, hV, hvV⟩ := hv.contDiffOn (finite_le_infty j) (by simp only [ENat.natCast_ne_coe_top,
-      WithTop.coe_ne_top, imp_self])
+  obtain ⟨U, hU, huU⟩ := hu.contDiffOn (finite_le_infty j)
+    (by simp only [WithTop.natCast_eq_some_iff, ENat.natCast_ne_top, WithTop.coe_ne_top,
+      imp_self])
+  obtain ⟨V, hV, hvV⟩ := hv.contDiffOn (finite_le_infty j)
+    (by simp only [WithTop.natCast_eq_some_iff, ENat.natCast_ne_top, WithTop.coe_ne_top,
+      imp_self])
   obtain ⟨O, hOsub, hO, hxO⟩ := mem_nhds_iff.mp (inter_mem hU hV)
   have hle := JetBounds.norm_iteratedFDeriv_bilinear_le_on L hO
     (huU.mono (hOsub.trans inter_subset_left))
@@ -562,7 +564,7 @@ theorem local_gaussian_tail_bound {s : StripData D} {K : ℕ → I → Set D}
   have hQ := ChartScales.Q_pos n
   by_cases hmid : |θ n i x - 1 / 2| < 1 / 5
   · rw [jets_eq_of_germ (hzero n i x hx hi hmid) j]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     have hS : 0 ≤ ChartScales.S n := sq_nonneg _
     exact mul_nonneg (mul_nonneg hABC (pow_nonneg (add_nonneg zero_le_one hS) _))
       (Real.exp_pos _).le
@@ -758,7 +760,7 @@ theorem divergence_germ {a b : D → ComplexVector} {x : D}
 @[simp] theorem along_zero (V : D → D) :
     along V (fun _ : D => (0 : ℂ)) = fun _ => 0 := by
   funext x
-  simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply]
+  simp only [along, fderiv_fun_const, zero_apply]
 
 @[simp] theorem remainder_zero (ε K : ℝ) (R B F G Φ : D → ℝ) (Vr Vθ Vz Vf Vs : D → D) :
     LinearWaveResidual.remainder ε K R B F G Vr Vθ Vz Vf Vs Φ
@@ -996,7 +998,7 @@ theorem localTail_zero_germ (d : GraphDirections D)
   filter_upwards [hD] with y hy
   change along (d.fastField n) (a.cutoff n i) y • _ = 0
   rw [hy]
-  simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply, zero_smul]
+  simp only [along, fderiv_fun_const, zero_apply, zero_smul]
 
 theorem localGood_support (K : Cells D I)
     (hs : ∀ n i, support (a.cutoff n i) ⊆ K.carrier n i)
@@ -1364,7 +1366,7 @@ theorem localGaussian_zero_of_cutoff_one (d : GraphDirections D)
   filter_upwards [hψ, hD] with y hψy hDy
   change along (d.fastField n) (a.cutoff n i) y • _ + (1 - a.cutoff n i y) • _ = 0
   rw [hDy, hψy]
-  simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply, zero_smul, sub_self, add_zero]
+  simp only [along, fderiv_fun_const, zero_apply, zero_smul, sub_self, add_zero]
 
 theorem localGaussian_zero_of_fields (d : GraphDirections D)
     {n : ℕ} {i : I} {x : D}

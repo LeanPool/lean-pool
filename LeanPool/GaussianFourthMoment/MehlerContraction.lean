@@ -364,7 +364,8 @@ private lemma memLp_two_expIntegral_piMehlerVec {ι : Type*} [Fintype ι]
   have := isProbabilityMeasure_expProbMeasure
   have hle := eLpNorm_expIntegral_piMehlerVec_le (p := 2) (by norm_num) hg_sm
   rw [show ENNReal.ofReal (2 : ℝ) = 2 by norm_num] at hle
-  exact hle.trans_lt hg_lp.eLpNorm_lt_top
+  exact (memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)).2
+    (hle.trans_lt hg_lp.eLpNorm_lt_top)
 
 private lemma integral_hermitePiFun_mul_piMehlerVec {ι : Type*} [Fintype ι] {t : ℝ} (ht : 0 ≤ t)
     {g : (ι → ℝ) → ℝ} (hg_lp : MemLp g 2 γ^[ι]) (b : ι → ℕ) :
@@ -515,6 +516,7 @@ theorem eLpNorm_malliavinDeriv_pseudoInvOU_vec_le {N : ℕ} {H : Type*} [NormedA
         eLpNorm (fun x ↦ ∑ i : Fin N, malliavinDeriv f i x • e i)
           (ENNReal.ofReal p) γ^[Fin N] := by
   have := isProbabilityMeasure_expProbMeasure
+  have hp_pos : 0 < p := by linarith
   let u_i' : Fin N → (Fin N → ℝ) → ℝ := fun i ↦
     (Lp.aestronglyMeasurable (malliavinDeriv f i)).mk (malliavinDeriv f i)
   have hu_i'_sm : ∀ i, StronglyMeasurable (u_i' i) := fun i ↦
@@ -630,7 +632,8 @@ theorem eLpNorm_malliavinDeriv_pseudoInvOU_vec_le {N : ℕ} {H : Type*} [NormedA
           (ENNReal.ofReal p) γ^[Fin N] := by
     rw [← eLpNorm_congr_ae hv'_eq, eLpNorm_congr_ae hu'_ae]
     exact hv'_le
-  exact ⟨hle_final.trans_lt hu.eLpNorm_lt_top, hle_final⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp_pos)).2
+      (hle_final.trans_lt hu.eLpNorm_lt_top), hle_final⟩
 
 end FinDimContraction
 
@@ -713,7 +716,7 @@ private lemma exists_compMeasurePreserving_proj {W : H →ₗ[ℝ] (Ω → ℝ)}
     exact ⟨g, tendsto_nhds_unique hιg htu⟩
   have : CompleteSpace K := hK_closed.completeSpace_coe
   let pG : K := K.orthogonalProjectionOnto G
-  obtain ⟨g, hg_eq⟩ : ∃ g : Lp ℝ 2 γ^[Fin N], ι g = (pG : Lp ℝ 2 P) := pG.2
+  obtain ⟨g, hg_eq⟩ : ∃ g : Lp ℝ 2 γ^[Fin N], ι g = (pG : Lp ℝ 2 P) := pG.property
   have hortho : ∀ h : Lp ℝ 2 γ^[Fin N], inner ℝ (G - ι g) (ι h) = 0 := fun h ↦ by
     have hmem : G - (pG : Lp ℝ 2 P) ∈ Kᗮ := Submodule.sub_starProjection_mem_orthogonal G
     rw [real_inner_comm, hg_eq]
@@ -812,7 +815,7 @@ private lemma finDim_proj_malliavinDeriv {W : H →ₗ[ℝ] (Ω → ℝ)} {P : M
   have hsum_i : ∀ i : Fin N, Summable (fun a : Fin N → ℕ ↦ (a i : ℝ) * ‖B.repr g a‖ ^ 2) := by
     intro i
     have hu_sum : Summable (fun b : Fin N → ℕ ↦ ‖B.repr (u i) b‖ ^ 2) := by
-      simpa only [B.repr_apply_apply] using (B.hasSum_norm_sq_inner (u i)).summable
+      simpa only [B.repr_apply_apply] using (B.hasSum_norm_inner_sq (u i)).summable
     have hshift : Summable (fun b : Fin N → ℕ ↦
         ((Function.update b i (b i + 1)) i : ℝ) * ‖B.repr g (Function.update b i (b i + 1))‖ ^ 2) :=
       hu_sum.congr fun b ↦ by
@@ -958,7 +961,7 @@ private lemma pseudoInvOU_sub_const {ι : Type*} [Fintype ι]
   split_ifs with ha0
   · rfl
   · congr 1
-    rw [map_sub, lp.coeFn_sub, Pi.sub_apply]
+    rw [map_sub, FunLike.coe_sub, Pi.sub_apply]
     have hc0 : B.repr (Lp.const 2 γ^[ι] c) a = 0 := by
       have ha_ne : a ≠ 0 := fun h ↦ ha0 (by rw [h, multiIndexDeg_zero])
       rw [B.repr_apply_apply]
@@ -1012,7 +1015,7 @@ private lemma isonormalNegDerivPseudoInvOU_comp_eq {W : H →ₗ[ℝ] (Ω → �
       Submodule.subtypeL_apply]
     exact congrArg Subtype.val hu_eq
   refine ext_inner_left ℝ fun v ↦ ?_
-  obtain ⟨H₀, hH₀, hmH₀, hDH₀⟩ := (mem_isonormalCenteredDerivRange_iff hW).mp v.2
+  obtain ⟨H₀, hH₀, hmH₀, hDH₀⟩ := (mem_isonormalCenteredDerivRange_iff hW).mp v.property
   have hv_lhs : inner ℝ v u_lhs =
       ∫ ω, H₀ ω * (Lp.compMeasurePreserving X hmp g) ω ∂P := by
     have hcoe : inner ℝ v u_lhs =
@@ -1143,7 +1146,9 @@ theorem isonormalNegDerivPseudoInvOU_contraction_lp {W : H →ₗ[ℝ] (Ω → �
       exact hf_min (hψ.memLp_two_pi_gaussianReal.toLp ψ)
     · have hDf_le := eLpNorm_finDim_proj_malliavinDeriv_le hW he hF hf_inner hp
       have hDf_mem : MemLp (fun x ↦ ∑ i : Fin m, malliavinDeriv f i x • e i)
-          (ENNReal.ofReal p) γ^[Fin m] := hDf_le.trans_lt hDp.eLpNorm_lt_top
+          (ENNReal.ofReal p) γ^[Fin m] :=
+        (memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp_pos)).2
+          (hDf_le.trans_lt hDp.eLpNorm_lt_top)
       have hcontr := (eLpNorm_malliavinDeriv_pseudoInvOU_vec_le he hf_sob hp hDf_mem).2
       have hcomp_eq := isonormalNegDerivPseudoInvOU_comp_eq hW he f
       let W_fin : (Fin m → ℝ) → H :=
@@ -1216,7 +1221,8 @@ theorem isonormalNegDerivPseudoInvOU_contraction_lp {W : H →ₗ[ℝ] (Ω → �
       _ ≤ liminf (fun _ : ℕ ↦ ∫⁻ ω, ‖isonormalDeriv W P F ω‖ₑ ^ p ∂P) atTop :=
           liminf_le_liminf (Eventually.of_forall hbound_k)
       _ = ∫⁻ ω, ‖isonormalDeriv W P F ω‖ₑ ^ p ∂P := liminf_const _
-  exact ⟨hle_final.trans_lt hDp.eLpNorm_lt_top, hle_final⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp_pos)).2
+      (hle_final.trans_lt hDp.eLpNorm_lt_top), hle_final⟩
 
 end IsonormalContraction
 

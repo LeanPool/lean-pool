@@ -45,9 +45,9 @@ variable {N N₁ N₂ nA : ℕ} {F : Type} {κ : Fin N → Wick.VertexKind}
 /-! ### External index conditions -/
 
 theorem extOut_iff {M nA' : ℕ} {κ' : Fin M → Wick.VertexKind} {C : Contraction 1 nA' κ'}
-    {x : Wick.FermionVertex κ'} (hx : C.1.1 (.inl 0) = .inr x) (α : Wick.FermionVertex κ' → Fin 4)
+    {x : Wick.FermionVertex κ'} (hx : C.val.1 (.inl 0) = .inr x) (α : Wick.FermionVertex κ' → Fin 4)
     (αOut : Fin 1 → Fin 4) :
-    (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ↔ α x = αOut 0 := by
+    (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ↔ α x = αOut 0 := by
   constructor
   · exact fun h => h 0 x hx
   · intro h i t ht
@@ -57,23 +57,23 @@ theorem extOut_iff {M nA' : ℕ} {κ' : Fin M → Wick.VertexKind} {C : Contract
     rwa [← Sum.inr_injective ht]
 
 theorem extIn_iff {M nA' : ℕ} {κ' : Fin M → Wick.VertexKind} {C : Contraction 1 nA' κ'}
-    {a : Wick.FermionVertex κ'} (ha : C.1.1 (.inr a) = .inl 0) (β : Wick.FermionVertex κ' → Fin 4)
+    {a : Wick.FermionVertex κ'} (ha : C.val.1 (.inr a) = .inl 0) (β : Wick.FermionVertex κ' → Fin 4)
     (βIn : Fin 1 → Fin 4) :
-    (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ↔ β a = βIn 0 := by
+    (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ↔ β a = βIn 0 := by
   constructor
   · exact fun h => h a 0 ha
   · intro h t i ht
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
-    rwa [Sum.inr_injective (C.1.1.injective (ht.trans ha.symm))]
+    rwa [Sum.inr_injective (C.val.1.injective (ht.trans ha.symm))]
 
 theorem lorOK_glue_iff {nf₁ nf₂ nf : ℕ} {C₁ : Contraction nf₁ nA (leftKinds κ e)}
     {C₂ : Contraction nf₂ 0 (rightKinds κ e)} {C : Contraction nf nA κ}
-    (hC : C.1.2 = dsum (pL κ e nA) C₁.1.2 C₂.1.2) (μ : Fin nA → Fin 4)
+    (hC : C.val.2 = dsum (pL κ e nA) C₁.val.2 C₂.val.2) (μ : Fin nA → Fin 4)
     (lor₁ : Wick.PhotonSlot (leftKinds κ e) → Fin 4)
     (lor₂ : Wick.PhotonSlot (rightKinds κ e) → Fin 4) :
-    (∀ j s, C.1.2 (.inl j) = .inr s → joinF (psSplit κ e) lor₁ lor₂ s = μ j) ↔
-      ∀ j s, C₁.1.2 (.inl j) = .inr s → lor₁ s = μ j := by
+    (∀ j s, C.val.2 (.inl j) = .inr s → joinF (psSplit κ e) lor₁ lor₂ s = μ j) ↔
+      ∀ j s, C₁.val.2 (.inl j) = .inr s → lor₁ s = μ j := by
   constructor
   · intro h j s hs
     have := h j _ ((photon_inl_left_iff hC j s).2 hs)
@@ -110,7 +110,7 @@ section GlueIn
 variable (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 nA (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) (he : IsShuffle e)
 
 /-- **The vertex and line factors of `glueIn` at a joined index assignment** are those of the
 pieces times the bridge propagator. -/
@@ -186,8 +186,8 @@ open scoped Classical in
 /-- **The amplitude of `glueIn` factorizes** over the bridge indices `γ` (row of the bridge
 propagator, the incoming index of `C₁`) and `δ` (the outgoing index of `C₂`). -/
 theorem contractionAmplitude_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
-    {y : Wick.FermionVertex (rightKinds κ e)} (hx : C₁.1.1 (.inl 0) = .inr x)
-    (hy : C₂.1.1 (.inr y) = .inl 0) (φ : Flavoring F κ) (g : Grading κ)
+    {y : Wick.FermionVertex (rightKinds κ e)} (hx : C₁.val.1 (.inl 0) = .inr x)
+    (hy : C₂.val.1 (.inr y) = .inl 0) (φ : Flavoring F κ) (g : Grading κ)
     (pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ) (k₁ : Line C₁ → Fin 4 → ℝ)
     (k₂ : Line C₂ → Fin 4 → ℝ) (r : Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4)
     (μ : Fin nA → Fin 4) :
@@ -197,7 +197,7 @@ theorem contractionAmplitude_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
         ((1 / I) * QED.OneLoop.electronPropagator (Φ.mass (flL κ e φ a)) P.ε r γ δ) *
         contractionAmplitude P Φ D C₂ (flR κ e φ) (gradR κ e g) pIn ![] k₂ ![δ] βIn ![] := by
   have hI₁ : ∀ γ (v : IdxAsg (leftKinds κ e)), IndOf C₁ αOut ![γ] μ v.1 v.2.1 v.2.2 ↔
-      v.2.1 a = γ ∧ (v.1 x = αOut 0 ∧ ∀ j s, C₁.1.2 (.inl j) = .inr s → v.2.2 s = μ j) := by
+      v.2.1 a = γ ∧ (v.1 x = αOut 0 ∧ ∀ j s, C₁.val.2 (.inl j) = .inr s → v.2.2 s = μ j) := by
     intro γ v
     unfold IndOf
     rw [extOut_iff hx, extIn_iff ha]
@@ -211,14 +211,14 @@ theorem contractionAmplitude_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
     simp only [Matrix.cons_val_fin_one, IsEmpty.forall_iff, and_true]
   have hIG : ∀ v₁ v₂, IndOf (glueIn e C₁ C₂) αOut βIn μ (joinT κ e v₁ v₂).1
       (joinT κ e v₁ v₂).2.1 (joinT κ e v₁ v₂).2.2 ↔
-        (v₁.1 x = αOut 0 ∧ ∀ j s, C₁.1.2 (.inl j) = .inr s → v₁.2.2 s = μ j) ∧
+        (v₁.1 x = αOut 0 ∧ ∀ j s, C₁.val.2 (.inl j) = .inr s → v₁.2.2 s = μ j) ∧
           v₂.2.1 y = βIn 0 := by
     intro v₁ v₂
     unfold IndOf
-    have hx' : (glueIn e C₁ C₂).1.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
+    have hx' : (glueIn e C₁ C₂).val.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
       have h := glueIn_left C₁ C₂ hx
       rwa [fL_inl_inl] at h
-    have hy' : (glueIn e C₁ C₂).1.1 (.inr (fvSplit κ e (.inr y))) = .inl 0 := by
+    have hy' : (glueIn e C₁ C₂).val.1 (.inr (fvSplit κ e (.inr y))) = .inl 0 := by
       rw [glueIn_right, hy, fR_inr_inl]
     rw [extOut_iff hx', extIn_iff hy']
     simp only [joinT, joinF_inl, joinF_inr]
@@ -227,7 +227,8 @@ theorem contractionAmplitude_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
   symm
   rw [contractionAmplitude_eq_sum, sum_joinT]
   refine glue_sum_algebra
-    (fun v => (if v.1 x = αOut 0 ∧ ∀ j s, C₁.1.2 (.inl j) = .inr s → v.2.2 s = μ j then 1 else 0) *
+    (fun v => (if v.1 x = αOut 0 ∧ ∀ j s, C₁.val.2 (.inl j) = .inr s → v.2.2 s =
+        μ j then 1 else 0) *
       bodyOf P Φ D C₁ (flL κ e φ) (gradL κ e g) ![r] kIn k₁ v.1 v.2.1 v.2.2)
     (fun v => (if v.2.1 y = βIn 0 then 1 else 0) *
       bodyOf P Φ D C₂ (flR κ e φ) (gradR κ e g) pIn ![] k₂ v.1 v.2.1 v.2.2)

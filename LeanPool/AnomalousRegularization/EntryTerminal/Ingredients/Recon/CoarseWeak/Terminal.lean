@@ -147,7 +147,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The weak components have no births, hence grade `0`. -/
 theorem termWeak_grade_zero
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
-      Ce cker j₀ M) (v : CompIn c.Gw.comps) : compGrade v.1 = 0 := by
+      Ce cker j₀ M) (v : CompIn c.Gw.comps) : compGrade v.val = 0 := by
   simp [compGrade, c.weak.2.2.2.2.1 v]
 
 /-- **W.b: the native input of the terminal frame.** -/
@@ -309,7 +309,7 @@ theorem terminalSplitInput
       have hh := Providers.CascadeInvariants.stagePath_length_le c.weak.2.2.2.1 π
       exact ⟨hh, hh⟩
   · refine ⟨kW, hinv.2.2.2.2.2.1, hinv.2.2.2.2.1, fun v => ?_⟩
-    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.1
+    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.val
       (c.weak.2.2.2.2.1 v)
   · rw [hDα, hDq, hDΛ, hDζ]
     exact hseq
@@ -430,7 +430,7 @@ theorem terminal_order_one_positive_grade
     (reindex_succ_window_data hin.profile (A.Mt M sXT sZT c.tp cr) c.Gw)
   have hadm : IsAdmissibleChain c.D A.bw j₀ c.Gw.level k (nativeChain c.Gw.level k) := by
     rw [← hin.natural.2.2.1 ⟨k, hk⟩]
-    exact (c.Gw.actual ⟨k, hk⟩).2
+    exact (c.Gw.actual ⟨k, hk⟩).property
   have hwin := hw 0 π0 k (nativeChain c.Gw.level k) ⟨hadm, hk⟩
   dsimp only [familyLiftData] at hwin
   simp only [hlev, TermArgs.Mt, termMenu] at hwin
@@ -497,7 +497,7 @@ theorem terminalFirstInput
       have hh := Providers.CascadeInvariants.stagePath_length_le c.weak.2.2.2.1 π
       exact ⟨hh, hh⟩
   · refine ⟨kW, hinv.2.2.2.2.2.1, hinv.2.2.2.2.1, fun v => ?_⟩
-    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.1
+    exact QuietEntrance.qe_compReserve_bounds kW (Nat.le_succ_of_le x.reserve1) v.val
       (c.weak.2.2.2.2.1 v)
   · rw [hDα, hDq, hDΛ, hDζ]
     exact hseq
@@ -516,7 +516,7 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 theorem terminal_order_one_plain_diagonal
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (hDW : A.DW = 1)
-    (g : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) :
+    (g : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) :
     rootFluxOn (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.φ₀ c.Gw c.Gt' .plain g =
       rootDiagFlux c.Gw c.Gt' g := by
   classical
@@ -534,7 +534,7 @@ theorem terminal_order_one_plain_diagonal
   have hprov (v' u' : CompIn c.Gt'.comps) (γ : c.Gt'.fam.Γ v' u') :
       c.Gt'.prov v' u' γ = Prov.letter c.Gw.level WordLetter.diag [] := by
     rw [(W.spec v' u' γ).1]
-    exact (rsb_isDiag_iff _ _).1 (hdiag _ (W.e v' u' γ).2.1)
+    exact (rsb_isDiag_iff _ _).1 (hdiag _ (W.e v' u' γ).property.1)
   funext v' t y
   unfold rootFluxOn rootDiagFlux
   refine Finset.sum_congr rfl fun u' _ => ?_
@@ -547,7 +547,7 @@ theorem terminal_order_one_mean_zero
     (c : TermResCtx A Kout sXT sZT Kw Lt nW hk₀w cr kS cK CK CL Cχ Cread Cid kW cP CP cHP Cw
       Ce cker j₀ M) (x : TermResAux c) (hΛ : 128 ≤ A.Λ) (hA : A.Valid) (hM : j₀ + 2 ≤ M)
     (hDW : A.DW = 1) (hsZ : 1 ≤ sZT)
-    (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.1.root) (t : ℝ) (y : Vec 2)
+    (a : ℝ → Vec 2 → ∀ v : CompIn c.Gw.comps, ScalarH v.val.root) (t : ℝ) (y : Vec 2)
     (v : CompIn c.Gw.comps) :
     menuMeanFluxE (A.Mt M sXT sZT c.tp cr) c.Gw M A.NT A.dW c.CcT a t y v = 0 := by
   classical

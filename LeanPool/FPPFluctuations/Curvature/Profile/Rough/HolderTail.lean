@@ -241,22 +241,22 @@ private theorem measurable_rough_holder_event {Ω : Type} [MeasurableSpace Ω] (
       let U : Set (I × I) := {q | A * |(q.1 : ℝ) - q.2| ^ α < |X q.1 ω - X q.2 ω|}
       have hU : IsOpen U := by
         have h₁ : Continuous (fun q : I × I => (q.1 : ℝ)) :=
-          continuous_subtype_val.comp continuous_fst
+          continuous_subtypeVal.comp continuous_fst
         have h₂ : Continuous (fun q : I × I => (q.2 : ℝ)) :=
-          continuous_subtype_val.comp continuous_snd
+          continuous_subtypeVal.comp continuous_snd
         exact isOpen_lt (continuous_const.mul ((h₁.sub h₂).abs.rpow_const (fun _ => Or.inr hα.le)))
           (((hX ω).comp h₁).sub ((hX ω).comp h₂)).abs
       obtain ⟨q, hq, hqu⟩ := (hSd.prod hSd).exists_mem_open hU ⟨(⟨x, hx⟩, ⟨y, hy⟩), hxy⟩
       exact ⟨(⟨q.1, hq.1⟩, ⟨q.2, hq.2⟩), hqu⟩
     · rintro ⟨p, hp⟩
-      exact ⟨p.1.val, p.1.val.2, p.2.val, p.2.val.2, hne _ _ ω hp, hp⟩
+      exact ⟨p.1.val, p.1.val.property, p.2.val, p.2.val.property, hne _ _ ω hp, hp⟩
   rw [heq]
   exact MeasurableSet.iUnion fun p => measurableSet_lt measurable_const
     (continuous_abs.measurable.comp ((hm (p.1 : I)).sub (hm (p.2 : I))))
 
 private theorem rough_two_pow_le_exp (j : ℕ) :
     (2 : ℝ) ^ j ≤ Real.exp (j : ℝ) := by
-  rw [← mul_one (j : ℝ), Real.exp_nat_mul]
+  rw [← mul_one (j : ℝ), Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by norm_num) (by linarith only [Real.add_one_le_exp (1 : ℝ)]) _
 
 private theorem rough_geometric_tail_bound (C a d : ℝ) (hC : 0 ≤ C) (ha : 0 ≤ a)
@@ -283,7 +283,7 @@ private theorem rough_geometric_tail_bound (C a d : ℝ) (hC : 0 ≤ C) (ha : 0 
         Real.exp_add, mul_assoc]
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
-      rw [Real.exp_neg, ← mul_one (j : ℝ), Real.exp_nat_mul, ← inv_pow, one_div]
+      rw [Real.exp_neg, ← mul_one (j : ℝ), Real.exp_natCast_mul, ← inv_pow, one_div]
       exact pow_le_pow_left₀ (by positivity)
         (inv_anti₀ (by norm_num) (by linarith only [Real.add_one_le_exp (1 : ℝ)])) _
 

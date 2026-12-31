@@ -73,7 +73,7 @@ private theorem interval_tight (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, �
       ∃ d : ℝ, 0 < d ∧ ∀ᶠ n : ℕ in atTop,
         (Q n : Measure (ℕ → C(ℝ, ℝ)))
           {f | ∃ s t : Icc (-(m : ℝ)) (m : ℝ),
-            dist s t ≤ d ∧ ρ < dist (f i s.1) (f i t.1)} ≤ ENNReal.ofReal ε) :
+            dist s t ≤ d ∧ ρ < dist (f i s.val) (f i t.val)} ≤ ENNReal.ofReal ε) :
     IsTightMeasureSet (range fun n => (((Q n).map (fun f => f i)).map
       (WholeLine.restrictToWindow m)).toMeasure) := by
   classical
@@ -147,8 +147,8 @@ private theorem interval_tight (Q : ℕ → ProbabilityMeasure (ℕ → C(ℝ, �
             u).dist (continuous_eval_const v))
           · simp [h]
         have hmap : (R n).toMeasure {f | ∃ u v, dist u v ≤ min d d' ∧ ε < dist (f u) (f v)} =
-            (Q n).toMeasure {f | ∃ u v : Icc a b, dist u v ≤ min d d' ∧ ε < dist (f i u.1) (f i
-              v.1)} := by
+            (Q n).toMeasure {f | ∃ u v : Icc a b, dist u v ≤ min d d' ∧ ε < dist (f i u.val) (f i
+              v.val)} := by
           simp only [R, ProbabilityMeasure.toMeasure_map]
           rw [Measure.map_apply (WholeLine.continuous_restrictToWindow_provider m).measurable
             hopen.measurableSet,
@@ -178,7 +178,7 @@ theorem rescaledMelon_padded_path_tightness
       ∃ d : ℝ, 0 < d ∧ ∀ᶠ n : ℕ in atTop,
         (Q n : Measure (ℕ → C(ℝ, ℝ)))
           {f | ∃ s t : Icc (-(m : ℝ)) (m : ℝ),
-            dist s t ≤ d ∧ ρ < dist (f i s.1) (f i t.1)} ≤ ENNReal.ofReal ε) :
+            dist s t ≤ d ∧ ρ < dist (f i s.val) (f i t.val)} ≤ ENNReal.ofReal ε) :
     IsTightMeasureSet (range fun n => (Q n : Measure (ℕ → C(ℝ, ℝ)))) := by
   classical
   have hw (i m : ℕ) : IsTightMeasureSet
@@ -194,17 +194,17 @@ theorem rescaledMelon_padded_path_tightness
       filter_upwards [ht] with n hn
       apply (measure_mono ?_).trans hn
       rintro f ⟨s, t, hst, hbad⟩
-      have hs : s.1 ∈ Icc (-((1 : ℕ) : ℝ)) ((1 : ℕ) : ℝ) := by
-        have := s.2
+      have hs : s.val ∈ Icc (-((1 : ℕ) : ℝ)) ((1 : ℕ) : ℝ) := by
+        have := s.property
         norm_num at this
         simp only [mem_Icc, Nat.cast_one]
         constructor <;> linarith
-      have ht : t.1 ∈ Icc (-((1 : ℕ) : ℝ)) ((1 : ℕ) : ℝ) := by
-        have := t.2
+      have ht : t.val ∈ Icc (-((1 : ℕ) : ℝ)) ((1 : ℕ) : ℝ) := by
+        have := t.property
         norm_num at this
         simp only [mem_Icc, Nat.cast_one]
         constructor <;> linarith
-      exact ⟨⟨s.1, hs⟩, ⟨t.1, ht⟩, hst, hbad⟩
+      exact ⟨⟨s.val, hs⟩, ⟨t.val, ht⟩, hst, hbad⟩
     · exact hmod i m
   have hr (i : ℕ) : IsTightMeasureSet
       ((fun P : ProbabilityMeasure C(ℝ, ℝ) => P.toMeasure) ''

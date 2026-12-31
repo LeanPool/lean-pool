@@ -47,10 +47,11 @@ theorem map_window_eq_withDensity {W V : PathLaw} {m : ℝ}
     (s : ℝ) (T : ℝ≥0) :
     (V : Measure C(ℝ, ℝ)).map (window s T) =
       ((W : Measure C(ℝ, ℝ)).map (window s T)).withDensity
-        (fun f => ENNReal.ofReal (Real.exp (m / 2 * f ⟨T, T.property, le_rfl⟩ - m ^ 2 * T / 4)))
+        (fun f => ENNReal.ofReal
+          (Real.exp (m / 2 * f ⟨T, T.val_nonneg, le_rfl⟩ - m ^ 2 * T / 4)))
           := by
   classical
-  let e : Icc (0 : ℝ) (T : ℝ) := ⟨T, T.property, le_rfl⟩
+  let e : Icc (0 : ℝ) (T : ℝ) := ⟨T, T.val_nonneg, le_rfl⟩
   let d (f : C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
     ENNReal.ofReal (Real.exp (m / 2 * f e - m ^ 2 * T / 4))
   have hd : Measurable d :=
@@ -74,9 +75,9 @@ theorem map_window_eq_withDensity {W V : PathLaw} {m : ℝ}
     (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))
   have hbounds (x : ℝ) (hx : x ∈ J) : s ≤ x ∧ x ≤ s + T := by
     rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact ⟨le_rfl, le_add_of_nonneg_right T.property⟩
+    · exact ⟨le_rfl, le_add_of_nonneg_right T.val_nonneg⟩
     rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact ⟨le_add_of_nonneg_right T.property, le_rfl⟩
+    · exact ⟨le_add_of_nonneg_right T.val_nonneg, le_rfl⟩
     obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
     exact ⟨le_add_of_nonneg_right (a i).property.1, add_le_add le_rfl (a i).property.2⟩
   have hzero : p 0 = s :=

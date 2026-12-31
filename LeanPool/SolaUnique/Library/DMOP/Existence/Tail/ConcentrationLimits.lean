@@ -63,7 +63,7 @@ theorem DE1_tendsto_narrow {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ
   let fb : BoundedContinuousFunction ↥(Problem.dirichlet.carrier Ω) ℝ :=
     BoundedContinuousFunction.mkOfBound
       ⟨fun x : ↥(Problem.dirichlet.carrier Ω) => φ (x : Fin n → ℝ),
-        hφ.comp continuous_subtype_val⟩ (2 * C) fun x y => by
+        hφ.comp continuous_subtypeVal⟩ (2 * C) fun x y => by
       have h1 := hC x
       have h2 := hC y
       change dist (φ x) (φ y) ≤ 2 * C

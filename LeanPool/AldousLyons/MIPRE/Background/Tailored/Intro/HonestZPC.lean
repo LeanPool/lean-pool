@@ -59,10 +59,10 @@ variable {c : ℕ} (W : Verifier 7) {lam n : ℕ}
   (he : Even c) (hs : W.sampler.dim (2 ^ n) ≤ registerBits c lam n)
   (V : TailoredVerifier 7) (hc : 2 ≤ c)
   (hlen : ∀ p a, RW.P.M p a ≠ 0 →
-    a.1.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true)
-  (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.1.getD j false)
+    a.val.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true)
+  (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.val.getD j false)
   (hZ : ∀ p j, j < V.lenOf (2 ^ n) (toBits p.2) false →
-    IsZBit (RW.P.M p) fun a => a.1.getD j false)
+    IsZBit (RW.P.M p) fun a => a.val.getD j false)
 
 theorem pauliRead_eq_true {T : QLD.Ty} (h : pauliRead T = true) : T = .pauli .Z := by
   cases T <;> simp_all only [QLD.Ty.pauli.injEq, pauliRead, reduceCtorEq]
@@ -292,8 +292,8 @@ theorem srcSplitL_symm (t : AuxType 7 × Bool) (ht : t.1 ≠ .sample)
 theorem encodeAnswer_pair (y : BinaryComplete.Seed (registerPower c lam n) (fieldBits c lam n))
     (α : Verifier.Answers ((2 ^ n) ^ lam)) :
     (CanonicalComplete.encodeAnswer c hc lam n
-      ((AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm (.pair y α))).1 =
-      pairBits (toBits ((reindexEquiv (numbering c lam n)).symm y)) α.1 := rfl
+      ((AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm (.pair y α))).val =
+      pairBits (toBits ((reindexEquiv (numbering c lam n)).symm y)) α.val := rfl
 
 theorem take_enc_pair {t : AuxType 7 × Bool} (ht : t.1 = .introspect ∨ t.1 = .sample)
     {y α : BitStr} (hy : y.length = registerBits c lam n) :
@@ -309,13 +309,13 @@ theorem support_introspect (w' w : Bool) (z : Fin (PauliSampler.dimension c lam 
     (ha : (canonical W RW (one_le_c hc) he hs).P.M (w', (.inr (.introspect, w), z)) a ≠ 0) :
     Complete.OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.introspect, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1 ∧
+        (CanonicalComplete.encodeAnswer c hc lam n a).val ∧
       Typed.readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.introspect, w))
         (enc (P := QLD.Ty) (registerBits c lam n)
         ((2 ^ n) ^ lam)
         (srcSplitR V W hs) (.inr (.introspect, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1) := by
+        (CanonicalComplete.encodeAnswer c hc lam n a).val) := by
   have h1 := canonical_aux_ne_zero W RW he hs (one_le_c hc) w' (.introspect, w) z a ha
   obtain ⟨y', α, hb, hM⟩ := parsedCoreOp_support (family W hs) (decider W hs)
     (reindexed W RW hs) (false, w) _ h1
@@ -326,7 +326,7 @@ theorem support_introspect (w' w : Bool) (z : Fin (PauliSampler.dimension c lam 
   have hM' : RW.P.M (w, pull (AuxiliaryProgram.firstEmbedding hs)
       ((reindexEquiv (numbering c lam n)).symm y')) α ≠ 0 := hM
   have hl := hlen _ α hM'
-  have hα := α.2
+  have hα := α.property
   have hR := srcSplitR_symm W hs V (.introspect, w) (by simp) y'
   have hL := srcSplitL_symm W hs V (.introspect, w) (by simp) y'
   have hR' := lenOf_le W RW V hlen (w, pull (AuxiliaryProgram.firstEmbedding hs)
@@ -335,11 +335,11 @@ theorem support_introspect (w' w : Bool) (z : Fin (PauliSampler.dimension c lam 
     ((reindexEquiv (numbering c lam n)).symm y')) true
   dsimp only at hl hR' hL'
   rw [encodeAnswer_pair hc]
-  refine ⟨⟨_, α.1, rfl, length_toBits_symm _, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨_, α.val, rfl, length_toBits_symm _, ?_, ?_, ?_⟩, ?_⟩
   · dsimp only [Typed.sR, Typed.sL]; omega
   · dsimp only [Typed.sR, Typed.sL]; omega
   · dsimp only [Typed.sR, Typed.sL]; omega
-  · have ht := take_enc_pair W hs V (Or.inl rfl) (length_toBits_symm y') (α := α.1)
+  · have ht := take_enc_pair W hs V (Or.inl rfl) (length_toBits_symm y') (α := α.val)
       (t := (.introspect, w))
     refine ⟨?_, trivial, fun _ => ?_⟩
     · change Typed.sR (fieldBits c lam n) (selectorBits c lam n) V W hs _ _ +
@@ -376,12 +376,12 @@ theorem support_sample (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) �
     (ha : (canonical W RW (one_le_c hc) he hs).P.M (w', (.inr (.sample, w), z)) a ≠ 0) :
     Complete.OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.sample, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1 ∧
+        (CanonicalComplete.encodeAnswer c hc lam n a).val ∧
       Typed.readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.sample, w))
         (enc (P := QLD.Ty) (registerBits c lam n)
         ((2 ^ n) ^ lam) (srcSplitR V W hs) (.inr (.sample, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1) := by
+        (CanonicalComplete.encodeAnswer c hc lam n a).val) := by
   have h1 := canonical_aux_ne_zero W RW he hs (one_le_c hc) w' (.sample, w) z a ha
   obtain ⟨y', α, hb, hM⟩ := parsedCoreOp_support (family W hs) (decider W hs)
     (reindexed W RW hs) (true, w) _ h1
@@ -397,7 +397,7 @@ theorem support_sample (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) �
     rw [← family_eval_symm]
     exact hM'
   have hl := hlen _ α hM''
-  have hα := α.2
+  have hα := α.property
   have hR := srcSplitR_sample_symm W hs V w y'
   have hL := srcSplitL_sample_symm W hs V w y'
   have hR' := lenOf_le W RW V hlen (w, pull (AuxiliaryProgram.firstEmbedding hs)
@@ -406,11 +406,11 @@ theorem support_sample (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) �
     ((AuxiliaryDecision.padded W hs w).eval ((reindexEquiv (numbering c lam n)).symm y'))) true
   dsimp only at hl hR' hL'
   rw [encodeAnswer_pair hc]
-  refine ⟨⟨_, α.1, rfl, length_toBits_symm _, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨_, α.val, rfl, length_toBits_symm _, ?_, ?_, ?_⟩, ?_⟩
   · dsimp only [Typed.sR, Typed.sL]; omega
   · dsimp only [Typed.sR, Typed.sL]; omega
   · dsimp only [Typed.sR, Typed.sL]; omega
-  · have ht := take_enc_pair W hs V (Or.inr rfl) (length_toBits_symm y') (α := α.1)
+  · have ht := take_enc_pair W hs V (Or.inr rfl) (length_toBits_symm y') (α := α.val)
       (t := (.sample, w))
     refine ⟨?_, trivial, fun h => absurd h (by simp)⟩
     change Typed.sR (fieldBits c lam n) (selectorBits c lam n) V W hs _ _ +
@@ -449,12 +449,12 @@ theorem support_read (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) →
     (a : CanonicalComplete.Answer c lam n)
     (ha : (canonical W RW (one_le_c hc) he hs).P.M (w', (.inr (.read, w), z)) a ≠ 0) :
     Complete.OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs (.inr (.read, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1 ∧
+        (CanonicalComplete.encodeAnswer c hc lam n a).val ∧
       Typed.readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.read, w))
         (enc (P := QLD.Ty) (registerBits c lam n)
         ((2 ^ n) ^ lam) (srcSplitR V W hs) (.inr (.read, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1) := by
+        (CanonicalComplete.encodeAnswer c hc lam n a).val) := by
   have hpre := canonical_prefixGuard W RW (one_le_c hc) he hs _ a ha
   have h1 := canonical_aux_ne_zero W RW he hs (one_le_c hc) w' (.read, w) z a ha
   obtain ⟨y', yp', α, hb, hM⟩ := parsedReadOp_support (family W hs) (decider W hs)
@@ -467,7 +467,7 @@ theorem support_read (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) →
   have hM' : RW.P.M (w, pull (AuxiliaryProgram.firstEmbedding hs)
       ((reindexEquiv (numbering c lam n)).symm y')) α ≠ 0 := hM
   have hl := hlen _ α hM'
-  have hα := α.2
+  have hα := α.property
   have hR := srcSplitR_symm W hs V (.read, w) (by simp) y'
   have hL := srcSplitL_symm W hs V (.read, w) (by simp) y'
   have hR' := lenOf_le W RW V hlen (w, pull (AuxiliaryProgram.firstEmbedding hs)
@@ -476,12 +476,12 @@ theorem support_read (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) →
     ((reindexEquiv (numbering c lam n)).symm y')) true
   dsimp only at hl hR' hL'
   rw [encodeAnswer_read hc]
-  refine ⟨⟨_, _, α.1, rfl, length_toBits_symm _, length_toBits_symm _, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨_, _, α.val, rfl, length_toBits_symm _, length_toBits_symm _, ?_, ?_, ?_⟩, ?_⟩
   · dsimp only [Typed.sR, Typed.sL]; omega
   · dsimp only [Typed.sR, Typed.sL]; omega
   · dsimp only [Typed.sR, Typed.sL]; omega
   · have ht := take_enc_read W hs V w (length_toBits_symm y') (length_toBits_symm yp')
-      (α := α.1)
+      (α := α.val)
     refine ⟨?_, ?_, fun h => absurd h (by simp)⟩
     · change Typed.sR (fieldBits c lam n) (selectorBits c lam n) V W hs _ _ +
           Typed.sL (fieldBits c lam n) (selectorBits c lam n) V W hs _ _ ≤ _
@@ -500,12 +500,12 @@ theorem support_hide (w' : Bool) (k : Fin 7) (w : Bool)
     (ha : (canonical W RW (one_le_c hc) he hs).P.M (w', (.inr (.hide k, w), z)) a ≠ 0) :
     Complete.OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.hide k, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1 ∧
+        (CanonicalComplete.encodeAnswer c hc lam n a).val ∧
       Typed.readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs
         (.inr (.hide k, w))
         (enc (P := QLD.Ty) (registerBits c lam n)
         ((2 ^ n) ^ lam) (srcSplitR V W hs) (.inr (.hide k, w))
-        (CanonicalComplete.encodeAnswer c hc lam n a).1) := by
+        (CanonicalComplete.encodeAnswer c hc lam n a).val) := by
   have hpre := canonical_prefixGuard W RW (one_le_c hc) he hs _ a ha
   have h1 := canonical_aux_ne_zero W RW he hs (one_le_c hc) w' (.hide k, w) z a ha
   obtain ⟨y', yp', x', hb⟩ := parsedHideOp_support (family W hs) (decider W hs)
@@ -531,11 +531,11 @@ theorem support_pauli (w' : Bool) (T : QLD.Ty) (z : Fin (PauliSampler.dimension 
     (a : CanonicalComplete.Answer c lam n)
     (ha : (canonical W RW (one_le_c hc) he hs).P.M (w', (.inl T, z)) a ≠ 0) :
     Complete.OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs (.inl T)
-        (CanonicalComplete.encodeAnswer c hc lam n a).1 ∧
+        (CanonicalComplete.encodeAnswer c hc lam n a).val ∧
       Typed.readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs (.inl T)
         (enc (P := QLD.Ty) (registerBits c lam n)
         ((2 ^ n) ^ lam) (srcSplitR V W hs) (.inl T)
-        (CanonicalComplete.encodeAnswer c hc lam n a).1) := by
+        (CanonicalComplete.encodeAnswer c hc lam n a).val) := by
   obtain ⟨x, rfl⟩ := canonical_pauli_shape W RW he hs (one_le_c hc) w' T z a ha
   have hf := canonical_pauli_format W RW (one_le_c hc) he hs w' T z x ha
   refine ⟨?_, trivial⟩
@@ -549,10 +549,10 @@ theorem canonical_support (q : Bool × CL.Detyping.Question DecisionKernel.Label
       (Fin (PauliSampler.dimension c lam n))) (a : CanonicalComplete.Answer c lam n)
     (ha : (canonical W RW (one_le_c hc) he hs).P.M q a ≠ 0) :
     Complete.OkL (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs q.2.1
-        (CanonicalComplete.encodeAnswer c hc lam n a).1 ∧
+        (CanonicalComplete.encodeAnswer c hc lam n a).val ∧
       Typed.readOK (fieldBits c lam n) (selectorBits c lam n) ((2 ^ n) ^ lam) V W hs q.2.1
         (enc (P := QLD.Ty) (registerBits c lam n) ((2 ^ n) ^ lam)
-        (srcSplitR V W hs) q.2.1 (CanonicalComplete.encodeAnswer c hc lam n a).1) := by
+        (srcSplitR V W hs) q.2.1 (CanonicalComplete.encodeAnswer c hc lam n a).val) := by
   rcases q with ⟨w', p | ⟨t, w⟩, z⟩
   · exact support_pauli W RW he hs V hc w' p z a ha
   · cases t with
@@ -626,7 +626,7 @@ theorem inputSync_M (p : Bool × V.Questions (2 ^ n)) :
 /-- **The input's answers have the tailored verifier's lengths.** -/
 theorem inputSync_len (p : Bool × V.Questions (2 ^ n)) (a : Verifier.Answers T)
     (ha : (inputSync V U hT SV).P.M p a ≠ 0) :
-    a.1.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true := by
+    a.val.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true := by
   rw [inputSync_M] at ha
   by_cases h : ∃ a₀, Verifier.Answers.castLE hT a₀ = a
   · obtain ⟨a₀, rfl⟩ := h
@@ -639,13 +639,13 @@ theorem inputSync_len (p : Bool × V.Questions (2 ^ n)) (a : Verifier.Answers T)
 
 /-- **The input's answer bits are signed permutations, diagonal below the readable length.** -/
 theorem inputSync_bit (p : Bool × V.Questions (2 ^ n)) (j : ℕ) :
-    IsXBit ((inputSync V U hT SV).P.M p) (fun a => a.1.getD j false) ∧
+    IsXBit ((inputSync V U hT SV).P.M p) (fun a => a.val.getD j false) ∧
       (j < V.lenOf (2 ^ n) (toBits p.2) false →
-        IsZBit ((inputSync V U hT SV).P.M p) (fun a => a.1.getD j false)) := by
+        IsZBit ((inputSync V U hT SV).P.M p) (fun a => a.val.getD j false)) := by
   have hle := (V.tgame (2 ^ n)).len_le_maxLen p.2
-  have e : bitObs ((inputSync V U hT SV).P.M p) (fun a => a.1.getD j false) =
+  have e : bitObs ((inputSync V U hT SV).P.M p) (fun a => a.val.getD j false) =
       encObs (SV.ansProj (V.tgame (2 ^ n)).maxLen p)
-        (fun a (_ : Fin 1) => a.1.getD j false) 0 := by
+        (fun a (_ : Fin 1) => a.val.getD j false) 0 := by
     rw [inputSync_M]
     exact bitObs_extend _ (Verifier.Answers.castLE hT).injective _
   have h2 : (V.tgame (2 ^ n)).doubled.len p = (V.tgame (2 ^ n)).len p.2 := rfl
@@ -679,10 +679,10 @@ theorem honest_zpc (c : ℕ) (hc : 2 ≤ c) (he : Even c) (U : ClockedUniversalM
     (RW : SyncStrategy (W.game (2 ^ n) ((2 ^ n) ^ lam)).doubled) (hRW : RW.IsPCC)
     (hv : RW.value = 1) (V : TailoredVerifier 7)
     (hlen : ∀ p a, RW.P.M p a ≠ 0 →
-      a.1.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true)
-    (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.1.getD j false)
+      a.val.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true)
+    (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.val.getD j false)
     (hZ : ∀ p j, j < V.lenOf (2 ^ n) (toBits p.2) false →
-      IsZBit (RW.P.M p) fun a => a.1.getD j false) :
+      IsZBit (RW.P.M p) fun a => a.val.getD j false) :
     ∃ R : SyncStrategy (rawGame c (one_le_c hc) he U (W.sampler.prog, W.decider.prog)
         lam n).doubled,
       R.IsPCC ∧ R.value = 1 ∧

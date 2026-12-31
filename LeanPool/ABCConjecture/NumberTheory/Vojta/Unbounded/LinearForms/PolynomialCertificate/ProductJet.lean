@@ -11,6 +11,8 @@ public import LeanPool.ABCConjecture.NumberTheory.Vojta.Unbounded.LinearForms.Po
 public import LeanPool.ABCConjecture.Split.Core
 import LeanPool.ABCConjecture.Split.DisplacementEncoding
 import LeanPool.BealConjecture.ABC.Witt.Eval
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
 # Splitting powers on a product jet

@@ -69,7 +69,7 @@ theorem actual_airy_interval_jammed_factorial_moment :
           (𝓝 (P.map (fun z (k : Fin (1 * r)) =>
             z (rank (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2) - s ^ 2))))
       (μ : Measure (PathLaws.LastPassage.AiryIntervalSource s)) [IsProbabilityMeasure μ]
-      (hμ : μ.map (fun Z j => Z.1 j s) = (P : Measure (ℕ → ℝ))) (n : ℕ),
+      (hμ : μ.map (fun Z j => Z.val j s) = (P : Measure (ℕ → ℝ))) (n : ℕ),
       let hac : -a ≤ -a + L := by linarith
       let ν := μ.map (PathLaws.LastPassage.intervalConfiguration s (-a) (-a + L) hac)
       Integrable (fun z => (((coordinateJammed z.snd.val δ / 3).choose n * n.factorial : ℕ) : ℝ)) ν
@@ -106,7 +106,7 @@ theorem actual_airy_interval_jammed_power_moment :
           (𝓝 (P.map (fun z (k : Fin (1 * r)) =>
             z (rank (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2) - s ^ 2))))
       (μ : Measure (PathLaws.LastPassage.AiryIntervalSource s)) [IsProbabilityMeasure μ]
-      (hμ : μ.map (fun Z j => Z.1 j s) = (P : Measure (ℕ → ℝ))) (n : ℕ),
+      (hμ : μ.map (fun Z j => Z.val j s) = (P : Measure (ℕ → ℝ))) (n : ℕ),
       let hac : -a ≤ -a + L := by linarith
       let ν := μ.map (PathLaws.LastPassage.intervalConfiguration s (-a) (-a + L) hac)
       Integrable (fun z => ((coordinateJammed z.snd.val δ : ℕ) : ℝ) ^ n) ν ∧
@@ -123,7 +123,7 @@ theorem actual_airy_interval_jammed_power_moment :
     dsimp [ν]
     infer_instance
   let J : IntervalConfiguration (-a) (-a + L) → ℕ :=
-    fun z => coordinateJammed z.2.1 δ
+    fun z => coordinateJammed z.2.val δ
   let F : IntervalConfiguration (-a) (-a + L) → ℝ :=
     fun z => (((J z / 3).choose n * n.factorial : ℕ) : ℝ)
   let _ : IsProbabilityMeasure ν := hprob
@@ -135,7 +135,7 @@ theorem actual_airy_interval_jammed_power_moment :
   have hle (z : IntervalConfiguration (-a) (-a + L)) :
       (J z : ℝ) ^ n ≤ (4 : ℝ) ^ n * F z + (12 * n : ℝ) ^ n := by
     dsimp [F, J]
-    exact_mod_cast (jammed_count_power_le_choose (coordinateJammed z.2.1 δ) n)
+    exact_mod_cast (jammed_count_power_le_choose (coordinateJammed z.2.val δ) n)
   have hmeas : AEStronglyMeasurable (fun z => (J z : ℝ) ^ n) ν := by
     exact (((measurable_of_countable (fun k : ℕ => (k : ℝ))).comp
       (measurable_configurationJammed δ)).pow_const n).aestronglyMeasurable
@@ -176,7 +176,7 @@ theorem jammed_exponential_coefficient_le (A b : ℝ) (hA : 0 ≤ A) (hb : 0 ≤
   apply (div_le_iff₀ hf).2
   have hseries := Real.pow_div_factorial_le_exp (n : ℝ) (by positivity) n
   have hexp : Real.exp (n : ℝ) = (Real.exp 1) ^ n := by
-    rw [show (n : ℝ) = (n : ℕ) * 1 by simp, Real.exp_nat_mul]
+    rw [show (n : ℝ) = (n : ℕ) * 1 by simp, Real.exp_natCast_mul]
   have hmul := mul_le_mul_of_nonneg_left hseries (pow_nonneg (mul_nonneg hA hb) n)
   rw [hexp] at hmul
   have heq : (A * b) ^ n * (Real.exp 1) ^ n = (A * b * Real.exp 1) ^ n := by
@@ -241,10 +241,10 @@ theorem jammed_exponential_coefficients_geometric (C S : ℝ) (hC : 0 < C)
 Dauvergne–Virág Proposition 5.7. -/
 theorem interval_jammed_exponential_lintegral_series {a c δ : ℝ}
     (μ : Measure (IntervalConfiguration a c)) (b : ℝ) (hb : 0 ≤ b) :
-    (∫⁻ z, ENNReal.ofReal (Real.exp (b * (coordinateJammed z.2.1 δ : ℝ))) ∂μ) =
+    (∫⁻ z, ENNReal.ofReal (Real.exp (b * (coordinateJammed z.2.val δ : ℝ))) ∂μ) =
       ∑' n : ℕ, ∫⁻ z, ENNReal.ofReal
-        ((b * (coordinateJammed z.2.1 δ : ℝ)) ^ n / (n.factorial : ℝ)) ∂μ := by
-  let X : IntervalConfiguration a c → ℝ := fun z => (coordinateJammed z.2.1 δ : ℝ)
+        ((b * (coordinateJammed z.2.val δ : ℝ)) ^ n / (n.factorial : ℝ)) ∂μ := by
+  let X : IntervalConfiguration a c → ℝ := fun z => (coordinateJammed z.2.val δ : ℝ)
   have hX : Measurable X :=
     (measurable_of_countable (fun k : ℕ => (k : ℝ))).comp
       (measurable_configurationJammed δ)
@@ -314,15 +314,15 @@ degree terms contribute at most one more. -/
 theorem jammed_exponential_integral_bound {a c δ : ℝ}
     (ν : Measure (IntervalConfiguration a c)) [IsProbabilityMeasure ν]
     (C S : ℝ) (hC : 0 < C) (hS : 0 ≤ S)
-    (hm : ∀ n : ℕ, Integrable (fun z => (coordinateJammed z.2.1 δ : ℝ) ^ n) ν ∧
-      (∫ z, (coordinateJammed z.2.1 δ : ℝ) ^ n ∂ν) ≤
+    (hm : ∀ n : ℕ, Integrable (fun z => (coordinateJammed z.2.val δ : ℝ) ^ n) ν ∧
+      (∫ z, (coordinateJammed z.2.val δ : ℝ) ^ n ∂ν) ≤
         (4 * C * S * n) ^ n + (12 * n : ℝ) ^ n) :
     let b := (1 / (4 * Real.exp 1 * (12 + 4 * C))) / (1 + S)
-    Integrable (fun z => Real.exp (b * (coordinateJammed z.2.1 δ : ℝ))) ν ∧
-      (∫ z, Real.exp (b * (coordinateJammed z.2.1 δ : ℝ)) ∂ν) ≤ 2 := by
+    Integrable (fun z => Real.exp (b * (coordinateJammed z.2.val δ : ℝ))) ν ∧
+      (∫ z, Real.exp (b * (coordinateJammed z.2.val δ : ℝ)) ∂ν) ≤ 2 := by
   dsimp only
   let b : ℝ := (1 / (4 * Real.exp 1 * (12 + 4 * C))) / (1 + S)
-  let X : IntervalConfiguration a c → ℝ := fun z => (coordinateJammed z.2.1 δ : ℝ)
+  let X : IntervalConfiguration a c → ℝ := fun z => (coordinateJammed z.2.val δ : ℝ)
   let term : ℕ → ENNReal := fun n => ∫⁻ z, ENNReal.ofReal ((b * X z) ^ n / (n.factorial : ℝ)) ∂ν
   have hb : 0 ≤ b := (jammed_exponential_ratios C S hC hS).1.le
   have hterm (n : ℕ) : term (n + 1) ≤ (2 : ENNReal) * (1 / 4) ^ (n + 1) := by
@@ -387,10 +387,10 @@ theorem actual_airy_interval_jammed_tail :
           (𝓝 (P.map (fun z (k : Fin (1 * r)) =>
             z (rank (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2) - s ^ 2))))
       (μ : Measure (PathLaws.LastPassage.AiryIntervalSource s)) [IsProbabilityMeasure μ]
-      (hμ : μ.map (fun Z j => Z.1 j s) = (P : Measure (ℕ → ℝ))),
+      (hμ : μ.map (fun Z j => Z.val j s) = (P : Measure (ℕ → ℝ))),
       let hac : -a ≤ -a + L := by linarith
       let ν := μ.map (PathLaws.LastPassage.intervalConfiguration s (-a) (-a + L) hac)
-      ν {z | T < (coordinateJammed z.2.1 δ : ℝ)} ≤
+      ν {z | T < (coordinateJammed z.2.val δ : ℝ)} ≤
         ENNReal.ofReal (2 * Real.exp (-d * T / (1 + a ^ 2 * δ ^ 3 * L))) := by
   obtain ⟨C, hC, hm⟩ := actual_airy_interval_jammed_power_moment
   let d : ℝ := 1 / (4 * Real.exp 1 * (12 + 4 * C))
@@ -404,7 +404,7 @@ theorem actual_airy_interval_jammed_tail :
   let S : ℝ := a ^ 2 * δ ^ 3 * L
   let b : ℝ := d / (1 + S)
   let X : IntervalConfiguration (-a) (-a + L) → ℝ :=
-    fun z => (coordinateJammed z.2.1 δ : ℝ)
+    fun z => (coordinateJammed z.2.val δ : ℝ)
   have hS : 0 ≤ S := by dsimp [S]; positivity
   have hb : 0 < b := by dsimp [b]; positivity
   -- The ordinary moments have the coefficient form used in the geometric sum.

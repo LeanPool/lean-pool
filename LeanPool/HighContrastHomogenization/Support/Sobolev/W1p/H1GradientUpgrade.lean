@@ -445,7 +445,8 @@ theorem memLp_of_gradMemLp_on_isOpenBoundedConvexDomain
       simp [ψ, convexApproxSmoothH1W1p_toFun]
     have hnorm := eLpNorm_le_of_tendstoInMeasure (p := p.exponent) hbound' hmeasureψ
       (fun n => (ψ n).memLp.aestronglyMeasurable)
-    exact lt_of_le_of_lt hnorm ENNReal.ofReal_lt_top
+    exact (memLp_iff_eLpNorm_of_ne_zero (zero_lt_one.trans p.one_lt).ne').mpr
+      (hnorm.trans_lt ENNReal.ofReal_lt_top)
   · have hempty : U = ∅ := Set.not_nonempty_iff_eq_empty.mp hnonempty
     subst U
     simp [MemLpOn]

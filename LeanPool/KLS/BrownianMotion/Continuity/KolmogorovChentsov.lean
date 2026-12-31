@@ -124,7 +124,8 @@ lemma Dense.holderOnWith_extend {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMet
     · exact hfx.comp tendsto_fst
     · exact hfy.comp tendsto_snd
   · simp_rw [g', Subtype.edist_eq]
-    change Tendsto ((fun z ↦ C * edist z.1 z.2 ^ r.toReal) ∘ (fun z : s × s ↦ (z.1.1, z.2.1))) _ _
+    change Tendsto
+      ((fun z ↦ C * edist z.1 z.2 ^ r.toReal) ∘ (fun z : s × s ↦ (z.1.val, z.2.val))) _ _
     refine (Continuous.tendsto ?_ (x, y)).comp ?_
     · fun_prop (disch := exact ENNReal.coe_ne_top)
     exact Tendsto.prodMk_nhds (tendsto_comap.comp tendsto_fst) (tendsto_comap.comp tendsto_snd)
@@ -237,7 +238,7 @@ lemma _root_.IsCoverWithBoundedCoveringNumber.HasBoundedCoveringNumber_univ
   · simp only [le_iInf_iff]
     intro A hA hA_cover
     refine (iInf₂_le {x : C n | (x : T) ∈ A} (fun x _ ↦ ?_)).trans ?_
-    · have ⟨c, hc_mem, hc_edist⟩ := hA_cover x.2
+    · have ⟨c, hc_mem, hc_edist⟩ := hA_cover x.property
       exact ⟨⟨c, hA hc_mem⟩, by simpa using hc_mem, hc_edist⟩
     · exact Set.encard_le_encard_of_injOn (f := fun x ↦ (x : T)) (fun _ hx ↦ hx)
         fun x hx y hy hxy ↦ (by ext; exact hxy)
@@ -348,13 +349,14 @@ lemma holderOnWith_of_mem_holderSet (hT : HasBoundedCoveringNumber U c d)
       NNReal.zero_le_coe, implies_true, nonpos_iff_eq_zero, true_and]
     exact fun h_eq_top ↦ absurd h_eq_top h_edist_lt_top.ne
   by_cases h_dist_zero : edist s t = 0
-  · simpa [h_dist_zero, hβ_pos] using hω.2 ⟨s, ⟨s.2, hs⟩⟩ ⟨t, ⟨t.2, ht⟩⟩ h_dist_zero
+  · simpa [h_dist_zero, hβ_pos] using hω.2 ⟨s, ⟨s.property, hs⟩⟩ ⟨t, ⟨t.property, ht⟩⟩ h_dist_zero
   rw [← ENNReal.div_le_iff (by simp [h_dist_zero]) h_dist_top]
   rw [ENNReal.coe_toNNReal]
   swap; · exact ENNReal.rpow_ne_top_of_nonneg (by positivity) hω.1.ne
   rw [ENNReal.le_rpow_inv_iff hp_pos, ENNReal.div_rpow_of_nonneg _ _ hp_pos.le,
     ← ENNReal.rpow_mul]
-  exact le_iSup₂ ⟨s, ⟨s.2, hs⟩⟩ ⟨t, ⟨t.2, ht⟩⟩ (f := fun (s t : (T' ∩ U : Set T)) ↦
+  exact le_iSup₂ ⟨s, ⟨s.property, hs⟩⟩ ⟨t, ⟨t.property, ht⟩⟩
+    (f := fun (s t : (T' ∩ U : Set T)) ↦
     edist (X s ω) (X t ω) ^ p / edist s t ^ (β * p))
 
 lemma uniformContinuousOn_of_mem_holderSet
@@ -407,11 +409,11 @@ lemma IsKolmogorovProcess.tendstoInMeasure (hX : IsKolmogorovProcess X P p q M)
   have h_tendsto : Tendsto (fun n ↦ ∫⁻ ω, edist (X (u n) ω) (X t ω) ^ p ∂P) atTop (𝓝 0) := by
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ ↦ zero_le)
       (fun n ↦ hX.kolmogorovCondition (u n) t)
-    have : Tendsto (fun n ↦ edist (u n).1 t) atTop (𝓝 0) := by
+    have : Tendsto (fun n ↦ edist (u n).val t) atTop (𝓝 0) := by
       rwa [← tendsto_iff_edist_tendsto_0]
     rw [← mul_zero (M : ℝ≥0∞)]
     refine ENNReal.Tendsto.const_mul ?_ (by simp)
-    change Tendsto ((fun x : ℝ≥0∞ ↦ x ^ q) ∘ (fun n ↦ edist (u n).1 t)) atTop (𝓝 0)
+    change Tendsto ((fun x : ℝ≥0∞ ↦ x ^ q) ∘ (fun n ↦ edist (u n).val t)) atTop (𝓝 0)
     refine Tendsto.comp ?_ this
     convert ENNReal.continuous_rpow_const.tendsto 0
     simp [hq_pos]
@@ -928,7 +930,7 @@ lemma exists_modification_holder''' {C : ℕ → Set T} {c : ℕ → ℝ≥0∞}
       by_cases hnm' : n ≤ m
       · specialize hm hnm'
         rw [edist_congr_right hm]
-        exact hω m t (hC.mono _ _ hnm' t.2)
+        exact hω m t (hC.mono _ _ hnm' t.property)
       · have : n = m + 1 := by omega
         simp [this]
   have hA : MeasurableSet A := by

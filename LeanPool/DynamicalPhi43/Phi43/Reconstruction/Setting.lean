@@ -75,12 +75,12 @@ theorem phi43_hAG (κ : Kappa) (M : Model (phi43RegularityStructureF κ) parabol
 
 /-- The cube of an element of the slab space is the truncated cube. -/
 theorem Phi43NearHyp.val_cube (h : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) {η : ℝ}
-    (hκη : κ.1 < -1 / 2 - η)
+    (hκη : κ.val < -1 / 2 - η)
     (U : M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T)) :
     (Model.SlabSpace.cube (phi43ProductF κ) (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * η) U).val =
       (phi43ProductF κ).truncCube (gamma κ + phi43Alpha κ + phi43Alpha κ) U.val := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   exact Model.SlabSpace.val_cube_near (phi43ProductF κ) (α := phi43Alpha κ) (γ₀ := gamma κ)
     (η₀ := η) (η' := 2 * η) (η'' := 3 * η) (CΓ := CΓ) (phi43SectorV_isSector κ)
     (phi43SectorW_isSector κ) (phi43SectorV_ofRegularity κ) (phi43SectorW_ofRegularity κ)
@@ -96,8 +96,8 @@ theorem Phi43NearHyp.layerSetting (h : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ 
     LayerSettingWNear M (Model.SlabSpace.blockProj phi43XiFreeF (phi43_hAG κ M) g).val
       (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * η) (phi43Zeta κ)
       ‖Model.SlabSpace.blockProj phi43XiFreeF (phi43_hAG κ M) g‖ CPi CGam T := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   exact Model.layerSettingW_blockProj_near phi43XiFreeF (phi43_hAG κ M) g
     (by simp only [gamma, phi43Alpha]; linarith) h.pi h.cPi h.gamNear h.growth h.hT1
     (fun j _ => phi43DegreeF_gt_neg_four κ j) (fun i hi => phi43DegreeF_xiFree_ge κ hi)

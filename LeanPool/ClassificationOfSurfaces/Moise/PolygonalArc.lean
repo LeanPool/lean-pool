@@ -585,7 +585,7 @@ theorem position_mem_support_of_mem_walk {u v w : K.Vertex}
     exact K.cellCarrier_subset_support hv
       (subset_convexHull ℝ _ ⟨v, Finset.mem_singleton_self _, rfl⟩)
   · induction e using Sym2.inductionOn with
-    | hf a b =>
+    | mk a b =>
         rcases Sym2.mem_iff.mp hwe with hwa | hwb
         · rw [hwa]
           have hab := p.adj_of_mem_edges he

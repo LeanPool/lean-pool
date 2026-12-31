@@ -164,7 +164,7 @@ theorem reservoir_properties : IsMeagre planeReservoir ∧
 theorem nowhereDense_preimage_dense {X : Type*} [TopologicalSpace X]
     {S F : Set X} (hS : Dense S) (hF : IsClosed F) (hn : IsNowhereDense F) :
     IsNowhereDense (((↑) : S → X) ⁻¹' F) := by
-  rw [IsNowhereDense, (hF.preimage continuous_subtype_val).closure_eq]
+  rw [IsNowhereDense, (hF.preimage continuous_subtypeVal).closure_eq]
   apply Set.eq_empty_iff_forall_notMem.mpr
   intro x hx
   obtain ⟨U, hU, he⟩ := Topology.IsInducing.subtypeVal.isOpen_iff.mp

@@ -40,28 +40,29 @@ variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind} {F : Type} {C : Contracti
 
 /-- The fermion vertices whose outgoing fermion line carries the loop momentum `ℓ_j`. -/
 def grpZ (C : Contraction 1 nA κ) (j : ℕ) (s : Wick.FermionVertex κ) : Prop :=
-  ∃ h : (C.1.1 (.inr s)).isRight, loopCoeff C (.inl ⟨s, h⟩) j ≠ 0
+  ∃ h : (C.val.1 (.inr s)).isRight, loopCoeff C (.inl ⟨s, h⟩) j ≠ 0
 
 instance (C : Contraction 1 nA κ) (j : ℕ) : DecidablePred (grpZ C j) := fun _ => by
   unfold grpZ; infer_instance
 
-theorem grpZ_iff (j : ℕ) (f : FermionLine C) : grpZ C j f.1 ↔ loopCoeff C (.inl f) j ≠ 0 :=
-  ⟨fun ⟨_, h⟩ => h, fun h => ⟨f.2, h⟩⟩
+theorem grpZ_iff (j : ℕ) (f : FermionLine C) : grpZ C j f.val ↔ loopCoeff C (.inl f) j ≠ 0 :=
+  ⟨fun ⟨_, h⟩ => h, fun h => ⟨f.property, h⟩⟩
 
 /-- A product of fermion propagator entries over a set of fermion lines. -/
 noncomputable def fProd (P : Params) (Φ : Lepton.Flavors F) (φ : Flavoring F κ)
     (α β : Wick.FermionVertex κ → Fin 4) (S : Finset (FermionLine C))
     (k : FermionLine C → Fin 4 → ℝ) : ℂ :=
-  ∏ f ∈ S, (1 / I) * QED.OneLoop.electronPropagator (Φ.mass (φ f.1)) P.ε (k f) (β f.1) (α f.tail)
+  ∏ f ∈ S, (1 / I) * QED.OneLoop.electronPropagator (Φ.mass (φ f.val)) P.ε (k f) (β f.val)
+      (α f.tail)
 
 /-- A product of photon propagator entries over a set of photon lines. -/
 noncomputable def gProd (P : Params) (lor : Wick.PhotonSlot κ → Fin 4) (S : Finset (PhotonLine C))
     (k : PhotonLine C → Fin 4 → ℝ) : ℂ :=
-  ∏ g ∈ S, (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k g) (lor g.1) (lor g.head)
+  ∏ g ∈ S, (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k g) (lor g.val) (lor g.head)
 
 theorem fProd_congr (P : Params) (Φ : Lepton.Flavors F) {φ ψ : Flavoring F κ}
     (α β : Wick.FermionVertex κ → Fin 4) {S : Finset (FermionLine C)}
-    (h : ∀ f ∈ S, φ f.1 = ψ f.1) (k : FermionLine C → Fin 4 → ℝ) :
+    (h : ∀ f ∈ S, φ f.val = ψ f.val) (k : FermionLine C → Fin 4 → ℝ) :
     fProd P Φ φ α β S k = fProd P Φ ψ α β S k :=
   Finset.prod_congr rfl fun f hf => by rw [h f hf]
 
@@ -116,9 +117,9 @@ noncomputable def sepConst (P : Params) (Φ : Lepton.Flavors F) (C : Contraction
     (φ : Flavoring F κ) (pOut pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (αOut βIn : Fin 1 → Fin 4) (μ : Fin nA → Fin 4) (α β : Wick.FermionVertex κ → Fin 4)
     (lor : Wick.PhotonSlot κ → Fin 4) : ℂ :=
-  (if (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-      (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-      (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
+  (if (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+      (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+      (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) then 1 else 0) *
     (∏ t, Wick.vertexFactor P.e 0 0 0 0 0 α β lor 0 0 t) *
     fProd P Φ φ α β (treeF C) (fun f => extPart C pOut pIn kIn (.inl f)) *
     gProd P lor (treeG C) (fun g => extPart C pOut pIn kIn (.inr g))
@@ -147,10 +148,10 @@ theorem ampTerm_sep (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
       (photonMomentum₂ C kIn (lineMomentum₂ C pOut pIn kIn ℓ)) t =
       Wick.vertexFactor P.e 0 0 0 0 0 α β lor 0 0 t := fun t => vf0_gauge _ _ _ _ _ _ _ _ _ t (hκ t)
   have hXF := prod_sep₂ (fun f k => (1 / I) * QED.OneLoop.electronPropagator
-    (Φ.mass (φ f.1)) P.ε k (β f.1) (α f.tail)) (fun f => loopCoeff C (.inl f) 0)
+    (Φ.mass (φ f.val)) P.ε k (β f.val) (α f.tail)) (fun f => loopCoeff C (.inl f) 0)
     (fun f => loopCoeff C (.inl f) 1) (fun f => hF _) (fun f => extPart C pOut pIn kIn (.inl f)) ℓ
   have hYG := prod_sep₂ (fun g k => (1 / I) * QED.OneLoop.photonPropagator P.mγ P.Λ P.ε k
-    (lor g.1) (lor g.head)) (fun g => loopCoeff C (.inr g) 0)
+    (lor g.val) (lor g.head)) (fun g => loopCoeff C (.inr g) 0)
     (fun g => loopCoeff C (.inr g) 1) (fun g => hF _) (fun g => extPart C pOut pIn kIn (.inr g)) ℓ
   beta_reduce at hXF hYG
   unfold ampTerm sepConst fProd gProd grpF grpG treeF treeG kF kG
@@ -181,8 +182,8 @@ theorem not_blk_of_prod_ne_zero (e : ℝ) (hκ : ∀ t, κ t = .gauge)
     (α β : Wick.FermionVertex κ → Fin 4) (lor : Wick.PhotonSlot κ → Fin 4)
     (h : ∏ t, Wick.vertexFactor e 0 0 0 0 0 α β lor 0 0 t ≠ 0) (s : Wick.FermionVertex κ) :
     ¬ blk (α s) = blk (β s) := fun hb =>
-  (Finset.prod_ne_zero_iff.mp h) s.1 (Finset.mem_univ _)
-    (vertexFactor_gauge_eq_zero_of_blk e α β lor s (hκ s.1) hb)
+  (Finset.prod_ne_zero_iff.mp h) s.val (Finset.mem_univ _)
+    (vertexFactor_gauge_eq_zero_of_blk e α β lor s (hκ s.val) hb)
 
 /-! ### The two kinds of groups -/
 
@@ -197,12 +198,13 @@ theorem jointEnergyFirstIntegrable_openGrp (P : Params) (Φ : Lepton.Flavors F)
         gProd P lor (grpG C j) (kG C j pOut pIn kIn (ℓ 0)) := by
   classical
   have h := jointEnergyFirstIntegrable_entries (F := {f // f ∈ grpF C j})
-    (G := {g // g ∈ grpG C j}) (fun f => ((loopCoeff C (.inl f.1) j : ℤ) : ℝ))
-    (fun f => Int.cast_ne_zero.mpr (Finset.mem_filter.mp f.2).2)
-    (fun f => extPart C pOut pIn kIn (.inl f.1)) (fun f => Φ.mass (ψ f.1.1))
-    (fun f => β f.1.1) (fun f => α f.1.tail) (fun g => ((loopCoeff C (.inr g.1) j : ℤ) : ℝ))
-    (fun g => Int.cast_ne_zero.mpr (Finset.mem_filter.mp g.2).2)
-    (fun g => extPart C pOut pIn kIn (.inr g.1)) (fun g => lor g.1.1) (fun g => lor g.1.head)
+    (G := {g // g ∈ grpG C j}) (fun f => ((loopCoeff C (.inl f.val) j : ℤ) : ℝ))
+    (fun f => Int.cast_ne_zero.mpr (Finset.mem_filter.mp f.property).2)
+    (fun f => extPart C pOut pIn kIn (.inl f.val)) (fun f => Φ.mass (ψ f.val.val))
+    (fun f => β f.val.val) (fun f => α f.val.tail) (fun g => ((loopCoeff C (.inr g.val) j : ℤ) : ℝ))
+    (fun g => Int.cast_ne_zero.mpr (Finset.mem_filter.mp g.property).2)
+    (fun g => extPart C pOut pIn kIn (.inr g.val)) (fun g => lor g.val.val)
+        (fun g => lor g.val.head)
     P.mγ P.Λ hε (by rwa [Fintype.card_coe]) (by rwa [Fintype.card_coe, Fintype.card_coe])
   refine (congrArg _ (funext fun ℓ => ?_)).mp h
   unfold fProd gProd kF kG
@@ -217,7 +219,7 @@ theorem jointEnergyFirstIntegrable_closedGrp (P : Params) (Φ : Lepton.Flavors F
     (hPV₁ : ∀ b, rep b = b → ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f = 0)
     (hPV₂ : ∀ b, rep b = b →
       ∑ f ∈ Finset.univ.filter (fun f => rep f = b), Φ.coeff f * Φ.mass f ^ 2 = 0)
-    (hε : 0 < P.ε) (j : ℕ) (hZ : ∀ x, isZ (grpZ C j) (C.1.1 x) = isZ (grpZ C j) x)
+    (hε : 0 < P.ε) (j : ℕ) (hZ : ∀ x, isZ (grpZ C j) (C.val.1 x) = isZ (grpZ C j) x)
     (α β : Wick.FermionVertex κ → Fin 4) (hd : ∀ s : Wick.FermionVertex κ, ¬ blk (α s) = blk (β s))
     (pOut pIn : Fin 1 → Fin 4 → ℝ) (kIn : Fin nA → Fin 4 → ℝ)
     (h1 : 1 ≤ Fintype.card (ZLine C (grpZ C j))) (h4 : Fintype.card (ZLine C (grpZ C j)) ≤ 4) :
@@ -225,17 +227,17 @@ theorem jointEnergyFirstIntegrable_closedGrp (P : Params) (Φ : Lepton.Flavors F
       ∑ f, (Φ.coeff f : ℂ) * fProd P Φ (closedFlavoring Φ (grpZ C j) f) α β (grpF C j)
         (kF C j pOut pIn kIn (ℓ 0)) := by
   classical
-  have h := jointEnergyFirstIntegrable_zGroup Φ rep hrep hPV₁ hPV₂ hε hZ α β (fun s => hd s.1)
-    (fun l => ((loopCoeff C (.inl l.1) j : ℤ) : ℝ))
-    (fun l => Int.cast_ne_zero.mpr ((grpZ_iff j l.1).mp l.2))
-    (fun l => extPart C pOut pIn kIn (.inl l.1)) h1 h4
+  have h := jointEnergyFirstIntegrable_zGroup Φ rep hrep hPV₁ hPV₂ hε hZ α β (fun s => hd s.val)
+    (fun l => ((loopCoeff C (.inl l.val) j : ℤ) : ℝ))
+    (fun l => Int.cast_ne_zero.mpr ((grpZ_iff j l.val).mp l.property))
+    (fun l => extPart C pOut pIn kIn (.inl l.val)) h1 h4
   refine (congrArg _ (funext fun ℓ => Finset.sum_congr rfl fun f _ => ?_)).mp h
   congr 1
   unfold fProd kF grpF
-  rw [Finset.prod_subtype _ (p := fun l : FermionLine C => grpZ C j l.1)
+  rw [Finset.prod_subtype _ (p := fun l : FermionLine C => grpZ C j l.val)
     fun l => by rw [Finset.mem_filter, grpZ_iff]; simp]
   refine Finset.prod_congr rfl fun l _ => ?_
-  simp only [closedFlavoring, l.2, ite_true]
+  simp only [closedFlavoring, l.property, ite_true]
 
 end QED.GradedProof.X0
 

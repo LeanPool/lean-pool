@@ -45,32 +45,25 @@ noncomputable section
 (`p.fixed.geometry.one.grid.propagation`): add the new fluctuations, the mean terms and the
 transported
 initial-history term. -/
-theorem profile_contraction_reduction (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
-    (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
-    ∃ Csrc : ℝ, 0 < Csrc ∧
-      ∃ C : ℝ, 0 < C ∧
+theorem profile_contraction_reduction (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) :
+    ∃ Csrc : ℝ, 0 < Csrc ∧ ∃ C : ℝ, 0 < C ∧
         ∀ (P : Measure (CoeffSpace d)) (E : BlockMat d) (Ψ : ℝ → ℝ) (K : ℝ)
           (S : CoeffSpace d → ℝ),
           IsProbabilityMeasure P →
           IsStationaryLaw P →
           IsUnitRangeLaw P →
           CoarseEllipticityDagger P γ E Ψ K S →
-          ∀ (h : ℕ), 2 * bigQ d γ ≤ h →
-            ∀ (jStar : ℕ), 2 * d ≤ 3 ^ jStar →
-              ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) →
-                ∀ (metric : Mat d), metric.PosDef →
+          ∀ (h : ℕ), 2 * bigQ d γ ≤ h → ∀ (jStar : ℕ), 2 * d ≤ 3 ^ jStar →
+              ⌈Csrc * Real.logb 3 (2 * K)⌉ ≤ (jStar : ℤ) → ∀ (metric : Mat d), metric.PosDef →
                   ∀ n m : ℤ, (jStar : ℤ) ≤ n → n + (h : ℤ) ≤ m →
                     profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n (m + (h : ℤ)) ≤
-                      ((3 : ℝ) ^ (-((1 - γ) / 4) * (h : ℝ)) +
-                              (2 : ℝ) ^ (bigQ d γ - 1) *
+                      ((3 : ℝ) ^ (-((1 - γ) / 4) * (h : ℝ)) + (2 : ℝ) ^ (bigQ d γ - 1) *
                                 ((3 : ℝ) ^ d * (bigQ d γ : ℝ)) ^ bigQ d γ *
                                 (3 : ℝ) ^ (-((bigQ d γ : ℝ) * (d : ℝ) / 2) * (h : ℝ))) *
-                            Real.exp ((bigQ d γ : ℝ) *
-                              synchCharge P
+                            Real.exp ((bigQ d γ : ℝ) * synchCharge P
                                 (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) *
                             profile P γ (Geometry.explicitRoundedGrid jStar metric) jStar n m +
-                          C * (Real.exp ((bigQ d γ : ℝ) *
-                            synchCharge P
+                          C * (Real.exp ((bigQ d γ : ℝ) * synchCharge P
                               (Geometry.explicitRoundedGrid jStar metric) (h : ℤ) m) - 1) := by
   obtain ⟨Csrc, hCsrc, C3, hC3, hnew⟩ := new_fluctuation_sum_le d hd γ hγ
   obtain ⟨C1, hC1, htr⟩ := meanHistory_transport_le d hd γ hγ
@@ -147,8 +140,7 @@ theorem profile_contraction_reduction (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
   have hfirst : w (((m + (h : ℤ) : ℤ) : ℝ) - (n : ℝ)) * (1 + p n (m + (h : ℤ))) *
       history P γ q jStar n ≤
       w (h : ℝ) * e0 * (w ((m : ℝ) - (n : ℝ)) * (1 + p n m) * history P γ q jStar n) := by
-    have hweight : w (((m + (h : ℤ) : ℤ) : ℝ) - (n : ℝ)) =
-        w (h : ℝ) * w ((m : ℝ) - (n : ℝ)) := by
+    have hweight : w (((m + (h : ℤ) : ℤ) : ℝ) - (n : ℝ)) = w (h : ℝ) * w ((m : ℝ) - (n : ℝ)) := by
       have heq := hsplit ((m : ℝ) - (n : ℝ))
       rw [show (((m + (h : ℤ) : ℤ) : ℝ) - (n : ℝ)) = ((h : ℤ) : ℝ) + ((m : ℝ) - (n : ℝ)) by
         push_cast; ring]

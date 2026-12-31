@@ -85,9 +85,9 @@ theorem stationaryField_version_window_cross_even_moment_bound_uniform
     rw [eDist_eq_eNorm_sub, ← toHolderBesov_sub, enorm_toHolderBesov]
   have hZcont (ω : Ω) : Continuous (Z · ω) :=
     (toHolderBesov_lipschitzWith η).continuous.comp
-      (((X ω).continuous.comp ((continuous_const.mul continuous_subtype_val).sub
+      (((X ω).continuous.comp ((continuous_const.mul continuous_subtypeVal).sub
         continuous_const)).sub
-        ((Y ω).continuous.comp ((continuous_const.mul continuous_subtype_val).sub
+        ((Y ω).continuous.comp ((continuous_const.mul continuous_subtypeVal).sub
           continuous_const)))
   have hZmeas (u v : UnitInterval) : AEMeasurable (fun ω => edist (Z u ω) (Z v ω)) P := by
     simp_rw [hedist]

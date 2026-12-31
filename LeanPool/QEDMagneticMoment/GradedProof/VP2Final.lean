@@ -81,7 +81,7 @@ theorem vacuumPolarizationPart_two_existsUnique' (P : Params) {F : Type} [Fintyp
     fun f => ⟨(hD f).2.1, (hD f).2.2⟩
   set c : ℂ := ((P.e ^ 4 * D.d₃ 1 : ℝ) : ℂ)
   let Pol : {s : ℝ // -(4 * m₀ ^ 2) < s} → ℂ := fun s =>
-    -c + I * (PV s.1 + polG P Φ D rep s.1 + polG P Φ D rep s.1 + PF s.1)
+    -c + I * (PV s.val + polG P Φ D rep s.val + polG P Φ D rep s.val + PF s.val)
   have hex : ∀ (k : Fin 4 → ℝ) (hk : -(4 * m₀ ^ 2) < Minkowski.dot k k) (μ ν : Fin 4),
       Tendsto (fun ε : ℝ => vacuumPolarizationPart { P with ε := ε } Φ D 2 k μ ν) (𝓝[>] 0)
         (𝓝 (Pol ⟨_, hk⟩ * vpT k μ ν)) := fun k hk μ ν => by

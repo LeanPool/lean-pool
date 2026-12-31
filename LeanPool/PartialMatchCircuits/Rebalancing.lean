@@ -11,6 +11,7 @@ public import LeanPool.PartialMatchCircuits.Preliminaries
 public import LeanPool.PartialMatchCircuits.BaseCircuits
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Nat.Choose.Bounds
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Order.Lattice
@@ -89,19 +90,21 @@ private noncomputable def kronStepCircuit {ι : Type*} {X Y : ι → Type*}
   { sub :=
       PM1Subcircuit.ofFintype
         (Matrix.of fun (x : ∀ t : Fin (d + 1), X (S t))
-          (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m) =>
-          (B0.parts g.1.1).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2)
-        (Matrix.of fun (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m)
+          (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m) =>
+          (B0.parts g.fst.val).L (x 0) g.snd.1 * (E' g.fst).sub.L (Fin.tail x) g.snd.2)
+        (Matrix.of fun (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m)
           (y : ∀ t : Fin (d + 1), Y (S t)) =>
-          (B0.parts g.1.1).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y))
+          (B0.parts g.fst.val).R g.snd.1 (y 0) * (E' g.fst).sub.R g.snd.2 (Fin.tail y))
         (fun x g => by
           dsimp only [Matrix.of_apply]; rw [abs_mul]
-          calc _ ≤ 1 * _ := mul_le_mul_of_nonneg_right ((B0.parts g.1.1).L_pm1 _ _) (abs_nonneg _)
-            _ ≤ 1 := by simpa using (E' g.1).sub.L_pm1 _ _)
+          calc _ ≤ 1 * _ :=
+              mul_le_mul_of_nonneg_right ((B0.parts g.fst.val).L_pm1 _ _) (abs_nonneg _)
+            _ ≤ 1 := by simpa using (E' g.fst).sub.L_pm1 _ _)
         (fun g y => by
           dsimp only [Matrix.of_apply]; rw [abs_mul]
-          calc _ ≤ 1 * _ := mul_le_mul_of_nonneg_right ((B0.parts g.1.1).R_pm1 _ _) (abs_nonneg _)
-            _ ≤ 1 := by simpa using (E' g.1).sub.R_pm1 _ _)
+          calc _ ≤ 1 * _ :=
+              mul_le_mul_of_nonneg_right ((B0.parts g.fst.val).R_pm1 _ _) (abs_nonneg _)
+            _ ≤ 1 := by simpa using (E' g.fst).sub.R_pm1 _ _)
     mul_eq := by
       classical
       rw [PM1Subcircuit.ofFintype_mul]
@@ -109,14 +112,14 @@ private noncomputable def kronStepCircuit {ι : Type*} {X Y : ι → Type*}
       simp only [Matrix.mul_apply, Matrix.of_apply, kronFamily]
       rw [Fintype.sum_sigma]
       have hterm : ∀ ζ : B0.usedColors,
-          (∑ p : Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m,
-            ((B0.parts ζ.1).L (x 0) p.1 * (E' ζ).sub.L (Fin.tail x) p.2) *
-              ((B0.parts ζ.1).R p.1 (y 0) * (E' ζ).sub.R p.2 (Fin.tail y))) =
-          ((B0.parts ζ.1).L * (B0.parts ζ.1).R) (x 0) (y 0) *
+          (∑ p : Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m,
+            ((B0.parts ζ.val).L (x 0) p.1 * (E' ζ).sub.L (Fin.tail x) p.2) *
+              ((B0.parts ζ.val).R p.1 (y 0) * (E' ζ).sub.R p.2 (Fin.tail y))) =
+          ((B0.parts ζ.val).L * (B0.parts ζ.val).R) (x 0) (y 0) *
             kronFamily N (Fin.tail S) (Fin.tail x) (Fin.tail y) := by
         intro ζ
-        have h1 : ((B0.parts ζ.1).L * (B0.parts ζ.1).R) (x 0) (y 0) =
-            ∑ u : Fin (B0.parts ζ.1).m, (B0.parts ζ.1).L (x 0) u * (B0.parts ζ.1).R u (y 0) :=
+        have h1 : ((B0.parts ζ.val).L * (B0.parts ζ.val).R) (x 0) (y 0) =
+            ∑ u : Fin (B0.parts ζ.val).m, (B0.parts ζ.val).L (x 0) u * (B0.parts ζ.val).R u (y 0) :=
           Matrix.mul_apply
         have h2 : kronFamily N (Fin.tail S) (Fin.tail x) (Fin.tail y) =
             ∑ v : Fin (E' ζ).sub.m, (E' ζ).sub.L (Fin.tail x) v * (E' ζ).sub.R v (Fin.tail y) :=
@@ -142,73 +145,73 @@ private lemma kronStepCircuit_deg {ι : Type*} {X Y : ι → Type*}
     (B0 : ColoredPM1Circuit (N (S 0)))
     (E' : ∀ _ : B0.usedColors, PM1Circuit (kronFamily N (Fin.tail S))) :
     (kronStepCircuit N S B0 E').maxDegL ≤
-      ∑ ζ : B0.usedColors, (B0.parts ζ.1).maxDegL * (E' ζ).maxDegL ∧
+      ∑ ζ : B0.usedColors, (B0.parts ζ.val).maxDegL * (E' ζ).maxDegL ∧
     (kronStepCircuit N S B0 E').maxDegR ≤
-      ∑ ζ : B0.usedColors, (B0.parts ζ.1).maxDegR * (E' ζ).maxDegR := by
+      ∑ ζ : B0.usedColors, (B0.parts ζ.val).maxDegR * (E' ζ).maxDegR := by
   classical
   constructor
   · apply PM1Subcircuit.maxDegL_le
     intro x
     dsimp only [kronStepCircuit]
     rw [PM1Subcircuit.ofFintype_degL, Finset.card_filter]
-    have hcongr : (∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m,
+    have hcongr : (∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m,
         if (Matrix.of fun (x : ∀ t : Fin (d + 1), X (S t))
-            (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m) =>
-            (B0.parts g.1.1).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2) x g ≠ 0 then 1
+            (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m) =>
+            (B0.parts g.1.val).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2) x g ≠ 0 then 1
               else 0) =
-        ∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m,
-        if (B0.parts g.1.1).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2 ≠ 0 then 1 else 0 :=
+        ∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m,
+        if (B0.parts g.1.val).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2 ≠ 0 then 1 else 0 :=
       Finset.sum_congr rfl fun g _ => by
-        by_cases h : (B0.parts g.1.1).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2 ≠ 0 <;>
+        by_cases h : (B0.parts g.1.val).L (x 0) g.2.1 * (E' g.1).sub.L (Fin.tail x) g.2.2 ≠ 0 <;>
           simp [Matrix.of_apply, h]
     rw [hcongr, Fintype.sum_sigma]
     refine Finset.sum_le_sum fun ζ _ => ?_
     rw [Fintype.sum_prod_type]
     have hprod :
-        (∑ u : Fin (B0.parts ζ.1).m, ∑ v : Fin (E' ζ).sub.m,
-          if (B0.parts ζ.1).L (x 0) u * (E' ζ).sub.L (Fin.tail x) v ≠ 0 then 1 else 0) =
-        (B0.parts ζ.1).degL (x 0) * (E' ζ).sub.degL (Fin.tail x) := by
+        (∑ u : Fin (B0.parts ζ.val).m, ∑ v : Fin (E' ζ).sub.m,
+          if (B0.parts ζ.val).L (x 0) u * (E' ζ).sub.L (Fin.tail x) v ≠ 0 then 1 else 0) =
+        (B0.parts ζ.val).degL (x 0) * (E' ζ).sub.degL (Fin.tail x) := by
       unfold PM1Subcircuit.degL CircuitDegree.nonzeroCount
       rw [Finset.card_filter, Finset.card_filter, Finset.sum_mul]
       refine Finset.sum_congr rfl fun u _ => ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun v _ => ?_
-      by_cases h1 : (B0.parts ζ.1).L (x 0) u = 0 <;> by_cases h2 : (E' ζ).sub.L
+      by_cases h1 : (B0.parts ζ.val).L (x 0) u = 0 <;> by_cases h2 : (E' ζ).sub.L
         (Fin.tail x) v = 0 <;>
         simp [h1, h2]
     rw [hprod]
-    exact Nat.mul_le_mul ((B0.parts ζ.1).degL_le_maxDegL _) ((E' ζ).sub.degL_le_maxDegL _)
+    exact Nat.mul_le_mul ((B0.parts ζ.val).degL_le_maxDegL _) ((E' ζ).sub.degL_le_maxDegL _)
   · apply PM1Subcircuit.maxDegR_le
     intro y
     dsimp only [kronStepCircuit]
     rw [PM1Subcircuit.ofFintype_degR, Finset.card_filter]
-    have hcongr : (∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m,
-        if (Matrix.of fun (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m)
+    have hcongr : (∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m,
+        if (Matrix.of fun (g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m)
             (y : ∀ t : Fin (d + 1), Y (S t)) =>
-            (B0.parts g.1.1).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y)) g y ≠ 0 then 1
+            (B0.parts g.1.val).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y)) g y ≠ 0 then 1
               else 0) =
-        ∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.1).m × Fin (E' ζ).sub.m,
-        if (B0.parts g.1.1).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y) ≠ 0 then 1 else 0 :=
+        ∑ g : Σ ζ : B0.usedColors, Fin (B0.parts ζ.val).m × Fin (E' ζ).sub.m,
+        if (B0.parts g.1.val).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y) ≠ 0 then 1 else 0 :=
       Finset.sum_congr rfl fun g _ => by
-        by_cases h : (B0.parts g.1.1).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y) ≠ 0 <;>
+        by_cases h : (B0.parts g.1.val).R g.2.1 (y 0) * (E' g.1).sub.R g.2.2 (Fin.tail y) ≠ 0 <;>
           simp [Matrix.of_apply, h]
     rw [hcongr, Fintype.sum_sigma]
     refine Finset.sum_le_sum fun ζ _ => ?_
     rw [Fintype.sum_prod_type]
     have hprod :
-        (∑ u : Fin (B0.parts ζ.1).m, ∑ v : Fin (E' ζ).sub.m,
-          if (B0.parts ζ.1).R u (y 0) * (E' ζ).sub.R v (Fin.tail y) ≠ 0 then 1 else 0) =
-        (B0.parts ζ.1).degR (y 0) * (E' ζ).sub.degR (Fin.tail y) := by
+        (∑ u : Fin (B0.parts ζ.val).m, ∑ v : Fin (E' ζ).sub.m,
+          if (B0.parts ζ.val).R u (y 0) * (E' ζ).sub.R v (Fin.tail y) ≠ 0 then 1 else 0) =
+        (B0.parts ζ.val).degR (y 0) * (E' ζ).sub.degR (Fin.tail y) := by
       unfold PM1Subcircuit.degR CircuitDegree.nonzeroCount
       rw [Finset.card_filter, Finset.card_filter, Finset.sum_mul]
       refine Finset.sum_congr rfl fun u _ => ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun v _ => ?_
-      by_cases h1 : (B0.parts ζ.1).R u (y 0) = 0 <;> by_cases h2 : (E' ζ).sub.R v
+      by_cases h1 : (B0.parts ζ.val).R u (y 0) = 0 <;> by_cases h2 : (E' ζ).sub.R v
         (Fin.tail y) = 0 <;>
         simp [h1, h2]
     rw [hprod]
-    exact Nat.mul_le_mul ((B0.parts ζ.1).degR_le_maxDegR _) ((E' ζ).sub.degR_le_maxDegR _)
+    exact Nat.mul_le_mul ((B0.parts ζ.val).degR_le_maxDegR _) ((E' ζ).sub.degR_le_maxDegR _)
 
 /-! ## Lemma 4: Uniform Mixed-Slice Rebalancing -/
 
@@ -536,55 +539,58 @@ private lemma gaussianPot_rebalance_of_contract
       have hchild : ∀ ζ : B0.usedColors,
           ∃ E' : PM1Circuit (kronFamily N (Fin.tail S)),
             (E'.maxDegL : ℝ) +
-              (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL : ℝ))) *
+              (lam * (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL : ℝ))) *
                 (E'.maxDegR : ℝ) ≤
             Real.exp (K₀ / 2) * M ^ d *
-              gaussianPot T K₀ (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL :
+              gaussianPot T K₀ (lam * (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL :
                 ℝ))) := by
         intro ζ
-        have hused := (Finset.mem_filter.mp ζ.2).2
-        have ha_pos : (0 : ℝ) < ((B0.parts ζ.1).maxDegL : ℝ) := Nat.cast_pos.mpr (by omega)
-        have hb_pos : (0 : ℝ) < ((B0.parts ζ.1).maxDegR : ℝ) := Nat.cast_pos.mpr (by omega)
-        exact ih (Fin.tail S) (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL : ℝ)))
+        have hused := (Finset.mem_filter.mp ζ.property).2
+        have ha_pos : (0 : ℝ) < ((B0.parts ζ.val).maxDegL : ℝ) := Nat.cast_pos.mpr (by omega)
+        have hb_pos : (0 : ℝ) < ((B0.parts ζ.val).maxDegR : ℝ) := Nat.cast_pos.mpr (by omega)
+        exact ih (Fin.tail S) (lam *
+            (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL : ℝ)))
           (by positivity)
       let E' : ∀ _ : B0.usedColors, PM1Circuit (kronFamily N (Fin.tail S)) :=
         fun ζ => Classical.choose (hchild ζ)
       have hE' : ∀ ζ : B0.usedColors,
           ((E' ζ).maxDegL : ℝ) +
-            (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL : ℝ))) *
+            (lam * (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL : ℝ))) *
               ((E' ζ).maxDegR : ℝ) ≤
           Real.exp (K₀ / 2) * M ^ d *
-            gaussianPot T K₀ (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL : ℝ)))
+            gaussianPot T K₀ (lam *
+                (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL : ℝ)))
               :=
         fun ζ => Classical.choose_spec (hchild ζ)
       let E := kronStepCircuit N S B0 E'
       refine ⟨E, ?_⟩
       have hdeg := kronStepCircuit_deg N S B0 E'
       have hL_le : (E.maxDegL : ℝ) ≤
-          ∑ ζ : B0.usedColors, (((B0.parts ζ.1).maxDegL : ℝ) * ((E' ζ).maxDegL : ℝ)) := by
+          ∑ ζ : B0.usedColors, (((B0.parts ζ.val).maxDegL : ℝ) * ((E' ζ).maxDegL : ℝ)) := by
         exact_mod_cast hdeg.1
       have hR_le : (E.maxDegR : ℝ) ≤
-          ∑ ζ : B0.usedColors, (((B0.parts ζ.1).maxDegR : ℝ) * ((E' ζ).maxDegR : ℝ)) := by
+          ∑ ζ : B0.usedColors, (((B0.parts ζ.val).maxDegR : ℝ) * ((E' ζ).maxDegR : ℝ)) := by
         exact_mod_cast hdeg.2
       calc (E.maxDegL : ℝ) + lam * (E.maxDegR : ℝ)
-          ≤ (∑ ζ : B0.usedColors, (((B0.parts ζ.1).maxDegL : ℝ) * ((E' ζ).maxDegL : ℝ))) +
-              lam * (∑ ζ : B0.usedColors, (((B0.parts ζ.1).maxDegR : ℝ) * ((E' ζ).maxDegR : ℝ)))
+          ≤ (∑ ζ : B0.usedColors, (((B0.parts ζ.val).maxDegL : ℝ) * ((E' ζ).maxDegL : ℝ))) +
+              lam * (∑ ζ : B0.usedColors, (((B0.parts ζ.val).maxDegR : ℝ) * ((E' ζ).maxDegR : ℝ)))
                 := by
             gcongr
         _ = ∑ ζ : B0.usedColors,
-              ((B0.parts ζ.1).maxDegL : ℝ) *
+              ((B0.parts ζ.val).maxDegL : ℝ) *
                 (((E' ζ).maxDegL : ℝ) +
-                  (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL : ℝ))) *
+                  (lam * (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL : ℝ))) *
                     ((E' ζ).maxDegR : ℝ)) := by
             rw [Finset.mul_sum, ← Finset.sum_add_distrib]
             refine Finset.sum_congr rfl fun ζ _ => ?_
-            have hused := (Finset.mem_filter.mp ζ.2).2
-            have ha_ne : ((B0.parts ζ.1).maxDegL : ℝ) ≠ 0 := (Nat.cast_pos.mpr (by omega)).ne'
+            have hused := (Finset.mem_filter.mp ζ.property).2
+            have ha_ne : ((B0.parts ζ.val).maxDegL : ℝ) ≠ 0 := (Nat.cast_pos.mpr (by omega)).ne'
             field_simp [ha_ne]
         _ ≤ ∑ ζ : B0.usedColors,
-              ((B0.parts ζ.1).maxDegL : ℝ) *
+              ((B0.parts ζ.val).maxDegL : ℝ) *
                 (Real.exp (K₀ / 2) * M ^ d *
-                  gaussianPot T K₀ (lam * (((B0.parts ζ.1).maxDegR : ℝ) / ((B0.parts ζ.1).maxDegL
+                  gaussianPot T K₀ (lam *
+                      (((B0.parts ζ.val).maxDegR : ℝ) / ((B0.parts ζ.val).maxDegL
                     : ℝ)))) := by
             refine Finset.sum_le_sum fun ζ _ =>
               mul_le_mul_of_nonneg_left (hE' ζ) (Nat.cast_nonneg _)
@@ -1150,14 +1156,14 @@ private lemma card_subsets_with_profile {k d : ℕ} (c : Fin d → ℕ) :
     simpa using hmem
   · intro f _
     let W : Finset (Fin (k * d)) :=
-      Finset.univ.filter fun x => ((blockEquiv k d).symm x).2 ∈ (f ((blockEquiv k d).symm x).1).1
+      Finset.univ.filter fun x => ((blockEquiv k d).symm x).2 ∈ (f ((blockEquiv k d).symm x).1).val
     have hprof : ∀ t : Fin d,
-        (Finset.univ.filter fun j : Fin k => blockEquiv k d (t, j) ∈ W) = (f t).1 := by
+        (Finset.univ.filter fun j : Fin k => blockEquiv k d (t, j) ∈ W) = (f t).val := by
       intro t; ext j
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, W]
       rw [Equiv.symm_apply_apply]
     refine ⟨W, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun t => by
-      rw [hprof t]; exact (Finset.mem_powersetCard.mp (f t).2).2⟩, ?_⟩
+      rw [hprof t]; exact (Finset.mem_powersetCard.mp (f t).property).2⟩, ?_⟩
     ext t j
     have := Finset.ext_iff.mp (hprof t) j
     simpa using this
@@ -1169,7 +1175,7 @@ private lemma blockBalancedPermutation_density {k d K : ℕ}
     ∀ U : {U : Finset (Fin (k * d)) // U.card = K},
       (((k + 1) ^ d : ℕ) : ℝ)⁻¹ * (Fintype.card (Equiv.Perm (Fin (k * d))) : ℝ) ≤
         ((Finset.univ.filter fun ι : Equiv.Perm (Fin (k * d)) =>
-          isBal (U.1.map ι.toEmbedding)).card : ℝ) := by
+          isBal (U.val.map ι.toEmbedding)).card : ℝ) := by
   classical
   let N := k * d
   let KSub := {U : Finset (Fin N) // U.card = K}
@@ -1177,51 +1183,54 @@ private lemma blockBalancedPermutation_density {k d K : ℕ}
     simpa only [KSub, Fintype.card_fin] using
       (Fintype.card_finset_len (α := Fin N) K)
   have hfiber_eq : ∀ (U : KSub) (W₁ W₂ : KSub),
-      (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.1.map ι.toEmbedding = W₁.1).card =
-      (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.1.map ι.toEmbedding = W₂.1).card := by
+      (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.val.map ι.toEmbedding = W₁.val).card =
+      (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.val.map ι.toEmbedding = W₂.val).card := by
     intro U W₁ W₂
     -- Build `σ : Equiv.Perm (Fin N)` mapping `W₁` to `W₂`
-    have heq1 : Fintype.card W₁.1 = Fintype.card W₂.1 := by
-      rw [Fintype.card_coe, Fintype.card_coe, W₁.2, W₂.2]
-    have heq2 : Fintype.card {x : Fin N // x ∉ W₁.1} = Fintype.card {x : Fin N // x ∉ W₂.1} := by
-      have hc : ∀ W : KSub, Fintype.card {x : Fin N // x ∉ W.1} = N - K := by
+    have heq1 : Fintype.card W₁.val = Fintype.card W₂.val := by
+      rw [Fintype.card_coe, Fintype.card_coe, W₁.property, W₂.property]
+    have heq2 : Fintype.card {x : Fin N // x ∉ W₁.val} =
+        Fintype.card {x : Fin N // x ∉ W₂.val} := by
+      have hc : ∀ W : KSub, Fintype.card {x : Fin N // x ∉ W.val} = N - K := by
         intro W
         rw [Fintype.card_subtype]
-        have : (Finset.univ.filter fun x : Fin N => x ∉ W.1) = Finset.univ \ W.1 := by
+        have : (Finset.univ.filter fun x : Fin N => x ∉ W.val) = Finset.univ \ W.val := by
           ext x; simp
-        rw [this, Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin, W.2]
+        rw [this, Finset.card_sdiff, Finset.inter_univ, Finset.card_univ, Fintype.card_fin,
+            W.property]
       rw [hc W₁, hc W₂]
-    let eIn : {x : Fin N // x ∈ W₁.1} ≃ {x : Fin N // x ∈ W₂.1} := Fintype.equivOfCardEq heq1
-    let eOut : {x : Fin N // x ∉ W₁.1} ≃ {x : Fin N // x ∉ W₂.1} := Fintype.equivOfCardEq heq2
+    let eIn : {x : Fin N // x ∈ W₁.val} ≃ {x : Fin N // x ∈ W₂.val} := Fintype.equivOfCardEq heq1
+    let eOut : {x : Fin N // x ∉ W₁.val} ≃ {x : Fin N // x ∉ W₂.val} := Fintype.equivOfCardEq heq2
     let σ : Equiv.Perm (Fin N) :=
-      (Equiv.sumCompl (· ∈ W₁.1)).symm.trans ((Equiv.sumCongr eIn eOut).trans (Equiv.sumCompl
-        (· ∈ W₂.1)))
-    have hσ_map : W₁.1.map σ.toEmbedding = W₂.1 := by
+      (Equiv.sumCompl (· ∈ W₁.val)).symm.trans ((Equiv.sumCongr eIn eOut).trans (Equiv.sumCompl
+        (· ∈ W₂.val)))
+    have hσ_map : W₁.val.map σ.toEmbedding = W₂.val := by
       ext x
       simp only [Finset.mem_map, Equiv.toEmbedding_apply]
       constructor
       · rintro ⟨a, ha, rfl⟩
-        have h1 : (Equiv.sumCompl (· ∈ W₁.1)).symm a = Sum.inl ⟨a, ha⟩ := by
-          apply (Equiv.sumCompl (· ∈ W₁.1)).injective; simp
+        have h1 : (Equiv.sumCompl (· ∈ W₁.val)).symm a = Sum.inl ⟨a, ha⟩ := by
+          apply (Equiv.sumCompl (· ∈ W₁.val)).injective; simp
         simp [σ, h1]
       · intro hx
         let y := eIn.symm ⟨x, hx⟩
-        refine ⟨y.1, y.2, ?_⟩
-        have h1 : (Equiv.sumCompl (· ∈ W₁.1)).symm y.1 = Sum.inl y := by
-          apply (Equiv.sumCompl (· ∈ W₁.1)).injective; simp
+        refine ⟨y.val, y.property, ?_⟩
+        have h1 : (Equiv.sumCompl (· ∈ W₁.val)).symm y.val = Sum.inl y := by
+          apply (Equiv.sumCompl (· ∈ W₁.val)).injective; simp
         simp [σ, h1, y]
     refine Finset.card_bij (fun ι _ => σ * ι) ?_ ?_ ?_
     · intro ι hι
       rw [Finset.mem_filter] at hι ⊢
       refine ⟨Finset.mem_univ _, ?_⟩
-      have hcomp : U.1.map (σ * ι).toEmbedding = (U.1.map ι.toEmbedding).map σ.toEmbedding := by
+      have hcomp : U.val.map (σ * ι).toEmbedding = (U.val.map ι.toEmbedding).map σ.toEmbedding := by
         rw [Finset.map_map]; rfl
       rw [hcomp, hι.2, hσ_map]
     · intro ι₁ _ ι₂ _ h; exact mul_left_cancel h
     · intro ι hι
       rw [Finset.mem_filter] at hι
       refine ⟨σ⁻¹ * ι, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, by simp⟩
-      have hcomp : U.1.map (σ⁻¹ * ι).toEmbedding = (U.1.map ι.toEmbedding).map σ⁻¹.toEmbedding := by
+      have hcomp :
+          U.val.map (σ⁻¹ * ι).toEmbedding = (U.val.map ι.toEmbedding).map σ⁻¹.toEmbedding := by
         rw [Finset.map_map]; rfl
       rw [hcomp, hι.2, ← hσ_map, Finset.map_map]
       have hid : σ.toEmbedding.trans σ⁻¹.toEmbedding = Function.Embedding.refl _ := by
@@ -1230,22 +1239,22 @@ private lemma blockBalancedPermutation_density {k d K : ℕ}
   let BalSet := Finset.univ.filter isBal
   set q : ℝ := (((k + 1) ^ d : ℕ) : ℝ)⁻¹
   intro U
-  let f_map : Equiv.Perm (Fin N) → KSub := fun ι => ⟨U.1.map ι.toEmbedding, by simp [U.2]⟩
+  let f_map : Equiv.Perm (Fin N) → KSub := fun ι => ⟨U.val.map ι.toEmbedding, by simp [U.property]⟩
   have htot := Finset.card_eq_sum_card_fiberwise (s := Finset.univ) (t := (Finset.univ : Finset
     KSub))
     (f := f_map) (fun _ _ => Finset.mem_univ _)
   have hbal_fib := Finset.card_eq_sum_card_fiberwise
-    (s := Finset.univ.filter fun ι : Equiv.Perm (Fin N) => isBal (U.1.map ι.toEmbedding))
-    (t := Finset.univ.filter fun W : KSub => isBal W.1)
+    (s := Finset.univ.filter fun ι : Equiv.Perm (Fin N) => isBal (U.val.map ι.toEmbedding))
+    (t := Finset.univ.filter fun W : KSub => isBal W.val)
     (f := f_map) (fun ι hι => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp
       hι).2⟩)
-  set c0 : ℕ := (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.1.map ι.toEmbedding =
-    U.1).card
+  set c0 : ℕ := (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.val.map ι.toEmbedding =
+    U.val).card
   have hfib_c0 : ∀ W : KSub, (Finset.univ.filter fun ι : Equiv.Perm (Fin N) =>
     f_map ι = W).card = c0 := by
     intro W
     have heq : (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => f_map ι = W) =
-        Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.1.map ι.toEmbedding = W.1 := by
+        Finset.univ.filter fun ι : Equiv.Perm (Fin N) => U.val.map ι.toEmbedding = W.val := by
       ext ι
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, f_map]
       exact Subtype.ext_iff
@@ -1256,21 +1265,21 @@ private lemma blockBalancedPermutation_density {k d K : ℕ}
         = ∑ _W : KSub, c0 := Finset.sum_congr rfl fun W _ => hfib_c0 W
       _ = Fintype.card KSub * c0 := by simp [Finset.sum_const]
       _ = N.choose K * c0 := by rw [hcard_KSub]
-  have hBalSub_card : (Finset.univ.filter fun W : KSub => isBal W.1).card = BalSet.card := by
-    refine Finset.card_bij (fun W _ => W.1) ?_ ?_ ?_
+  have hBalSub_card : (Finset.univ.filter fun W : KSub => isBal W.val).card = BalSet.card := by
+    refine Finset.card_bij (fun W _ => W.val) ?_ ?_ ?_
     · intro W hW; exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hW).2⟩
     · intro W₁ _ W₂ _ h; exact Subtype.ext h
     · intro W hW
       have hb := (Finset.mem_filter.mp hW).2
       exact ⟨⟨W, hbal_sub_K W hb⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hb⟩, rfl⟩
-  have hbal_eq : (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => isBal (U.1.map
+  have hbal_eq : (Finset.univ.filter fun ι : Equiv.Perm (Fin N) => isBal (U.val.map
     ι.toEmbedding)).card =
       BalSet.card * c0 := by
     rw [hbal_fib]
-    calc ∑ W ∈ Finset.univ.filter (fun W : KSub => isBal W.1),
-            ((Finset.univ.filter fun ι => isBal (U.1.map ι.toEmbedding)).filter fun ι =>
+    calc ∑ W ∈ Finset.univ.filter (fun W : KSub => isBal W.val),
+            ((Finset.univ.filter fun ι => isBal (U.val.map ι.toEmbedding)).filter fun ι =>
               f_map ι = W).card
-        = ∑ W ∈ Finset.univ.filter (fun W : KSub => isBal W.1),
+        = ∑ W ∈ Finset.univ.filter (fun W : KSub => isBal W.val),
             (Finset.univ.filter fun ι => f_map ι = W).card := by
           refine Finset.sum_congr rfl fun W hW => ?_
           congr 1; ext ι
@@ -1280,7 +1289,7 @@ private lemma blockBalancedPermutation_density {k d K : ℕ}
           · intro h; refine ⟨?_, h⟩
             have heq := congr_arg Subtype.val h
             dsimp [f_map] at heq; rw [heq]; exact (Finset.mem_filter.mp hW).2
-      _ = ∑ _W ∈ Finset.univ.filter (fun W : KSub => isBal W.1), c0 :=
+      _ = ∑ _W ∈ Finset.univ.filter (fun W : KSub => isBal W.val), c0 :=
           Finset.sum_congr rfl fun W _ => hfib_c0 W
       _ = BalSet.card * c0 := by rw [Finset.sum_const, smul_eq_mul, hBalSub_card]
   rw [htot_eq, hbal_eq]
@@ -1393,21 +1402,22 @@ theorem exists_block_balanced_circuit {k d K : ℕ} (hk : 1 ≤ k) (hd : 1 ≤ d
     nlinarith [log_two_lt_one]
   have hKSub_pos : 0 < Fintype.card KSub := by rw [hcard_KSub]; exact Nat.choose_pos hK
   obtain ⟨perms, hperms⟩ := exists_cover_of_log_lt
-    (fun (ι : Equiv.Perm (Fin N)) (U : KSub) => isBal (U.1.map ι.toEmbedding))
+    (fun (ι : Equiv.Perm (Fin N)) (U : KSub) => isBal (U.val.map ι.toEmbedding))
     hcov hKSub_pos hlog_lt
   -- Step 4: Build circuit `C` on gates `Fin E.sub.m × Fin M`
-  let owner : QuerySlice N K → Fin M := fun y => Classical.choose (hperms ⟨specSet y.1, y.2⟩)
-  have howner : ∀ y : QuerySlice N K, isBal ((specSet y.1).map (perms (owner y)).toEmbedding) :=
-    fun y => Classical.choose_spec (hperms ⟨specSet y.1, y.2⟩)
+  let owner : QuerySlice N K → Fin M :=
+    fun y => Classical.choose (hperms ⟨specSet y.val, y.property⟩)
+  have howner : ∀ y : QuerySlice N K, isBal ((specSet y.val).map (perms (owner y)).toEmbedding) :=
+    fun y => Classical.choose_spec (hperms ⟨specSet y.val, y.property⟩)
   let splitX : Equiv.Perm (Fin N) → BinStr N → (Fin d → BinStr k) :=
     fun ι x t j => x (ι.symm (blockEquiv k d (t, j)))
   let splitY : ∀ y : QuerySlice N K, ∀ t : Fin d, QuerySlice k (sched t) :=
     fun y t =>
-      ⟨fun j => y.1 ((perms (owner y)).symm (blockEquiv k d (t, j))), by
-        have hspec : specSet (fun j : Fin k => y.1 ((perms (owner y)).symm (blockEquiv k d (t,
+      ⟨fun j => y.val ((perms (owner y)).symm (blockEquiv k d (t, j))), by
+        have hspec : specSet (fun j : Fin k => y.val ((perms (owner y)).symm (blockEquiv k d (t,
           j)))) =
             Finset.univ.filter fun j : Fin k =>
-              blockEquiv k d (t, j) ∈ (specSet y.1).map (perms (owner y)).toEmbedding := by
+              blockEquiv k d (t, j) ∈ (specSet y.val).map (perms (owner y)).toEmbedding := by
           ext j
           simp only [specSet, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map,
             Equiv.toEmbedding_apply]

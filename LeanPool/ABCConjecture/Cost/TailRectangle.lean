@@ -52,9 +52,10 @@ variable (R : UpperPrice F)
 
 include R
 
-omit [Fintype M] [Fintype T] in
+omit [Fintype A] [Fintype L] [Fintype M] [Fintype T] in
 /-- Horizontal collapse has price bounded by the hcut rank. -/
-private theorem cheap_horizontal [Finite M] [Finite T] (x y : Plane) {Z : A × L × M × T → F} {h : ℝ}
+private theorem cheap_horizontal [Finite A] [Finite L] [Finite M] [Finite T] (x y : Plane)
+    {Z : A × L × M × T → F} {h : ℝ}
     (hh : (hcut Z).rank ≤ exp h) :
     R.Cheap (quad x x y y) Z (dist y x * h) := by
   let := Fintype.ofFinite M
@@ -64,9 +65,10 @@ private theorem cheap_horizontal [Finite M] [Finite T] (x y : Plane) {Z : A × L
   intro _ _ _ r
   exact ⟨fun e => Prod.ext (r.2.2.1 e) (r.2.2.2 e), fun e => Prod.ext (r.1 e) (r.2.1 e)⟩
 
-omit [Fintype L] [Fintype M] in
+omit [Fintype A] [Fintype L] [Fintype M] [Fintype T] in
 /-- Vertical collapse has price bounded by the vcut rank. -/
-private theorem cheap_vertical [Finite L] [Finite M] (x y : Plane) {Z : A × L × M × T → F} {v : ℝ}
+private theorem cheap_vertical [Finite A] [Finite L] [Finite M] [Finite T] (x y : Plane)
+    {Z : A × L × M × T → F} {v : ℝ}
     (hv : (vcut Z).rank ≤ exp v) :
     R.Cheap (quad x y y x) Z (dist y x * v) := by
   let := Fintype.ofFinite L
@@ -76,9 +78,10 @@ private theorem cheap_vertical [Finite L] [Finite M] (x y : Plane) {Z : A × L �
   intro _ _ _ r
   exact ⟨fun e => Prod.ext (r.2.1 e) (r.2.2.1 e), fun e => Prod.ext (r.1 e) (r.2.2.2 e)⟩
 
-omit [Fintype M] in
+omit [Fintype A] [Fintype L] [Fintype M] [Fintype T] in
 /-- Midpoint step on the rectangle itself. We take nonnegative height here. -/
-private theorem cheap_mid [Finite M] (s : Scene) (ht : 0 ≤ s.t) {w : ℝ} {n : ℕ}
+private theorem cheap_mid [Finite A] [Finite L] [Finite M] [Finite T] (s : Scene)
+    (ht : 0 ≤ s.t) {w : ℝ} {n : ℕ}
     (mid : R.HasMid w n) (hw : 2 ≤ w) (hn : Nat.card (A × L × M × T) ≤ n)
     {Z : A × L × M × T → F} {h v : ℝ}
     (hh : (hcut Z).rank ≤ exp h) (hv : (vcut Z).rank ≤ exp v) :
@@ -142,9 +145,9 @@ private theorem move [Finite A] [Finite L] [Finite M] [Finite T] {a l m t : Plan
     classical
     simp [Fintype.sum_prod_type, OAI.NumberTheory.Transcendence.Tensor.wire]
 
-omit [Fintype M] in
+omit [Fintype L] [Fintype M] in
 /-- Rectangle inequality including outward motions along the bottom row. -/
-public theorem cheap_rectangle [Finite M] (s : Scene) (ht : 0 ≤ s.t) {w : ℝ} {n : ℕ}
+public theorem cheap_rectangle [Finite L] [Finite M] (s : Scene) (ht : 0 ≤ s.t) {w : ℝ} {n : ℕ}
     (mid : R.HasMid w n) (hw : 2 ≤ w) (hn : Nat.card (A × L × M × T) ≤ n)
     {Z : A × L × M × T → F} {h v : ℝ}
     (hh : (hcut Z).rank ≤ exp h) (hv : (vcut Z).rank ≤ exp v) :

@@ -24,7 +24,7 @@ open CategoryTheory ShortComplex Subfunctor Splitting Equiv
 variable {C D} [Category C] [Category D] {P : AbFunctor C → _} {E Y : C ⥤ Type 1}
 
 lemma IsClosedClass.of_bijective (hP : IsClosedClass P) (g : E ⟶ Y) (h : AllBijective (g ·)) :
-  P (freeAb E) → P (freeAb Y) := (hP.iff_of_isIso (freeAb.map (isoOfAppBijective g h).1)).1
+  P (freeAb E) → P (freeAb Y) := (hP.iff_of_isIso (freeAb.map (isoOfAppBijective g h).hom)).1
 
 /-- Let P satisfy `IsClosedClass` and S be a set of subfunctors of Y closed under intersection,
 with ℤ[V] in P for all V in S. Then ℤ[⋃ U_i] is in P for every finite family U_i in S. -/
@@ -41,6 +41,6 @@ term has P, holds for the middle term iff for the last, then N ↦ P(ΦN) has th
 features, for Φ exact. -/
 lemma IsClosedClass.comap (h : IsClosedClass P) (Φ : AbFunctor D ⥤ _) [IsExactFunctor Φ] :
   IsClosedClass (P <| Φ ·) :=
-  ⟨by simp_all [← Φ.3, IsClosedClass], fun _ e ↦ h.2 _ (e.map_of_exact Φ)⟩
+  ⟨by simp_all [← Φ.map_id, IsClosedClass], fun _ e ↦ h.2 _ (e.map_of_exact Φ)⟩
 
 end GRH

@@ -64,7 +64,7 @@ noncomputable def overlapEnergy (T : Set E) (μ : Measure E) : ℝ≥0∞ :=
 @[expose]
 noncomputable def minimumOverlapEnergy (A T : Set E) : ℝ≥0∞ :=
   ⨅ p : {μ : ProbabilityMeasure E // (μ : Measure E) Aᶜ = 0},
-    overlapEnergy T (p.1 : Measure E)
+    overlapEnergy T (p.val : Measure E)
 
 /-- Integrating the translate mass over all points gives the tile volume times the total mass. -/
 theorem lintegral_translateMass {T : Set E} (hT : MeasurableSet T) (μ : Measure E)
@@ -206,7 +206,7 @@ theorem volume_sq_le_mul_overlapEnergy {A T : Set E} (hA : IsCompact A)
     (f := f) (g := fun _ => 1) hf.aemeasurable measurable_const.aemeasurable
   simp only [Pi.mul_apply, mul_one, lintegral_const, Measure.restrict_apply_univ,
     ENNReal.rpow_two, hLin, hSq] at hHolder
-  have h := pow_le_pow_left' hHolder 2
+  have h := pow_le_pow_left hHolder 2
   rw [mul_pow, ← ENNReal.rpow_mul_natCast, ← ENNReal.rpow_mul_natCast] at h
   norm_num [pow_two, mul_comm, W] at h ⊢
   exact h
@@ -345,7 +345,7 @@ theorem minimumOverlapEnergy_le {A T : Set E} {μ : ProbabilityMeasure E}
     (hμ : (μ : Measure E) Aᶜ = 0) :
     minimumOverlapEnergy A T ≤ overlapEnergy T (μ : Measure E) :=
   iInf_le (fun p : {ν : ProbabilityMeasure E // (ν : Measure E) Aᶜ = 0} =>
-    overlapEnergy T (p.1 : Measure E)) ⟨μ, hμ⟩
+    overlapEnergy T (p.val : Measure E)) ⟨μ, hμ⟩
 
 end
 

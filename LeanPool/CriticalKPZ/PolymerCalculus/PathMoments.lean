@@ -100,7 +100,7 @@ theorem integrable_exp_mul_log_finitePathMass {ι : Type*} [Fintype ι]
     · exact (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos hq hl)).trans
         (le_add_of_nonneg_right (pow_nonneg (finitePathMass_pos β a n w hc hpos ω).le k))
     · have he := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hk (le_of_not_ge hl))
-      rw [Real.exp_nat_mul, Real.exp_log (finitePathMass_pos β a n w hc hpos ω)] at he
+      rw [Real.exp_natCast_mul, Real.exp_log (finitePathMass_pos β a n w hc hpos ω)] at he
       exact he.trans (le_add_of_nonneg_left zero_le_one)
 
 /-- The exponential-integrability domain of the logarithm of a positive finite path mass is all of

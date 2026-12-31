@@ -702,7 +702,7 @@ theorem mul_along_zero {U : Set D} (hU : IsOpen U) {f g : D → ℂ} {x : D}
     exact (mul_eq_zero.mp (hfg y hy)).resolve_left hfy
   unfold along
   rw [hgn.fderiv_eq]
-  simp only [fderiv_fun_const, Pi.zero_apply, zero_apply, mul_zero]
+  simp only [fderiv_fun_const, zero_apply, mul_zero]
 
 theorem transport_zero_of_products {U : Set D} (hU : IsOpen U)
     (R : D → ℝ) (Vr Vθ Vz : D → D) {a b : D → ComplexVector}

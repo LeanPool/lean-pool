@@ -127,9 +127,9 @@ theorem differenceScale :
           (Int.natAbs a : Int)*((Int.natAbs a : Int)-1)/2-(a-b)^2/4
         let S (a b : Int) : Int := 2*a^2-2*|a|-(a-b)^2+(a-b)%2
         (∀ (a : Int), ∀ (b : Int), 4*Q a b = S a b) → ((∀ (x : GaussianInt), (x ∈
-            FootprintVertices (DiamondTile K.1)) → (f x = Q x.re x.im)) → (∀ (x : GaussianInt), ∀
-            (y : GaussianInt), x ∈ FootprintVertices (DiamondTile K.1) → y ∈ FootprintVertices
-            (DiamondTile K.1) → (4 : ℤ) * (f y - f x) = S y.re y.im - S x.re x.im)) ) := by
+            FootprintVertices (DiamondTile K.val)) → (f x = Q x.re x.im)) → (∀ (x : GaussianInt), ∀
+            (y : GaussianInt), x ∈ FootprintVertices (DiamondTile K.val) → y ∈ FootprintVertices
+            (DiamondTile K.val) → (4 : ℤ) * (f y - f x) = S y.re y.im - S x.re x.im)) ) := by
   classical
   intro K f Q S scale valC x y hx hy
   rw [valC x hx, valC y hy]

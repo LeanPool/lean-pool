@@ -86,7 +86,7 @@ theorem isSmoothSection_restrict_opens (U : Opens M)
   intro e he
   rcases he with ⟨e, he, rfl⟩
   -- The native pulled-back chart evaluates the same original fiber coordinates.
-  exact (s.property e he).comp contMDiff_subtype_val.contMDiffOn (fun x hx ↦ hx)
+  exact (s.property e he).comp contMDiff_subtypeVal.contMDiffOn (fun x hx ↦ hx)
 
 /-- The actual restriction map evaluates a section at the underlying ambient point. -/
 def smoothSectionRestriction (U : Opens M) :

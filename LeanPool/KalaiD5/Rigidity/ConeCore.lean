@@ -117,7 +117,7 @@ private theorem le_finrank_dualCore [Finite α] [Finite β]
     bK.linearIndependent.map' K.subtype (ker_subtype K)
   let f : Fin (finrank ℝ L) × Fin (finrank ℝ K) → dualCore L K := fun jk =>
     ⟨fun p => (bL jk.1 : α → ℝ) p.1 * (bK jk.2 : β → ℝ) p.2,
-      mul_mem_dualCore (bL jk.1).2 (bK jk.2).2⟩
+      mul_mem_dualCore (bL jk.1).property (bK jk.2).property⟩
   have hcomp : (dualCore L K).subtype ∘ f =
       fun jk p => (bL jk.1 : α → ℝ) p.1 * (bK jk.2 : β → ℝ) p.2 := by
     ext jk p
@@ -158,7 +158,7 @@ private theorem sum_barRow_cone_mem_eqLoads {y₀ : E} (hy₀ : y₀ ∈ Y) (σ 
   classical
   -- zero force and zero moment: the rows are equilibrium loads on `Y ∪ range w`
   have hbig : ∑ p : Y × Fin q, σ p • barRow s((p.1 : E), w p.2) ∈ eqLoads (Y ∪ range w) :=
-    sum_mem fun p _ => smul_mem _ _ (barRow_mem_eqLoads (Or.inl p.1.2) (Or.inr ⟨p.2, rfl⟩))
+    sum_mem fun p _ => smul_mem _ _ (barRow_mem_eqLoads (Or.inl p.1.property) (Or.inr ⟨p.2, rfl⟩))
   obtain ⟨-, -, hforce, hmom⟩ := mem_eqLoads_iff.1 hbig
   -- columns in `L`: the load vanishes at every apex
   have hw0 : ∀ i, ∑ v : Y, σ (v, i) • (w i - v) = 0 := by
@@ -174,7 +174,7 @@ private theorem sum_barRow_cone_mem_eqLoads {y₀ : E} (hy₀ : y₀ ∈ Y) (σ 
     have : ∀ i, σ (v, i) • ((v : E) - w i) = σ (v, i) • ((v : E) - y₀) - σ (v, i) • (w i - y₀) :=
       fun i => by rw [← smul_sub]; congr 1; abel
     rw [Finset.sum_congr rfl fun i _ => this i, Finset.sum_sub_distrib, ← Finset.sum_smul]
-    exact sub_mem (smul_mem _ _ (vsub_mem_vectorSpan ℝ v.2 hy₀)) (hrow v)
+    exact sub_mem (smul_mem _ _ (vsub_mem_vectorSpan ℝ v.property hy₀)) (hrow v)
   have hF : ∑ p : Y × Fin q, σ p • barRow s((p.1 : E), w p.2) =
       ∑ v : Y, Finsupp.single (v : E) (∑ i, σ (v, i) • ((v : E) - w i)) := by
     rw [sum_barRow_cone_eq]
@@ -183,8 +183,8 @@ private theorem sum_barRow_cone_mem_eqLoads {y₀ : E} (hy₀ : y₀ ∈ Y) (σ 
   refine mem_eqLoads_iff.2 ⟨fun z hz => ?_, fun z => ?_, hforce, hmom⟩
   · obtain ⟨v, -, hv⟩ := Finset.mem_biUnion.1 (Finsupp.support_finsetSum hz)
     rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hv)]
-    exact v.2
-  · rw [Finsupp.finsetSum_apply]
+    exact v.property
+  · rw [sum_apply]
     refine sum_mem fun v _ => ?_
     rw [Finsupp.single_apply]
     split_ifs
@@ -199,7 +199,7 @@ private theorem finite_of_forall_mem (hY : Y.Finite) (hBY : ∀ e ∈ BY, ∀ z 
     BY.Finite := by
   refine ((hY.prod hY).image fun x : E × E => s(x.1, x.2)).subset fun e he => ?_
   induction e using Sym2.ind with
-  | h a b =>
+  | mk a b =>
     exact ⟨(a, b), ⟨hBY _ he a (Sym2.mem_mk_left a b), hBY _ he b (Sym2.mem_mk_right a b)⟩, rfl⟩
 
 /-- (b) of the cone-core-stress lemma: for a space `M` of coefficient matrices whose cone loads lie
@@ -223,15 +223,16 @@ private theorem finrank_stressSpace_add_le_cone (hBY : ∀ e ∈ BY, ∀ z ∈ e
   have : Finite BY := hBYfin.to_subtype
   have hsub : BY ⊆ H := subset_union_left
   -- the cone bars, their chains and the restriction to them
-  let cb : Y × Fin q → H := fun p => ⟨s((p.1 : E), w p.2), Or.inr ⟨p.1, p.1.2, p.2, rfl⟩⟩
+  let cb : Y × Fin q → H := fun p => ⟨s((p.1 : E), w p.2), Or.inr ⟨p.1, p.1.property, p.2, rfl⟩⟩
   have hcb : Function.Injective cb := by
     rintro ⟨v, i⟩ ⟨v', i'⟩ h
     rcases Sym2.eq_iff.1 (congrArg Subtype.val h) with ⟨h1, h2⟩ | ⟨h1, -⟩
     · exact Prod.ext (Subtype.ext h1) (hw h2)
-    · exact absurd (h1 ▸ v.2) (hwY i')
+    · exact absurd (h1 ▸ v.property) (hwY i')
   let chain : (Y × Fin q → ℝ) →ₗ[ℝ] (H →₀ ℝ) :=
     Fintype.linearCombination ℝ fun p => Finsupp.single (cb p) 1
-  let res : (H →₀ ℝ) →ₗ[ℝ] (Y × Fin q → ℝ) := LinearMap.pi fun p => Finsupp.lapply (cb p)
+  let res : (H →₀ ℝ) →ₗ[ℝ] (Y × Fin q → ℝ) := LinearMap.pi fun p =>
+    FunLike.evalLinearMap ℝ (H →₀ ℝ) (cb p)
   let ext : (BY →₀ ℝ) →ₗ[ℝ] (H →₀ ℝ) := Finsupp.lmapDomain ℝ ℝ (Set.inclusion hsub)
   have hres_chain : ∀ σ, res (chain σ) = σ := by
     intro σ
@@ -244,7 +245,7 @@ private theorem finrank_stressSpace_add_le_cone (hBY : ∀ e ∈ BY, ∀ z ∈ e
     rintro ⟨e, he⟩
     have h := congrArg Subtype.val he
     simp only [cb] at h
-    exact hwY p.2 (hBY _ (h ▸ e.2) _ (Sym2.mem_mk_right _ _))
+    exact hwY p.2 (hBY _ (h ▸ e.property) _ (Sym2.mem_mk_right _ _))
   have hδchain : ∀ σ, equilibriumMap H (chain σ) =
       ∑ p : Y × Fin q, σ p • barRow s((p.1 : E), w p.2) := by
     intro σ
@@ -264,7 +265,7 @@ private theorem finrank_stressSpace_add_le_cone (hBY : ∀ e ∈ BY, ∀ z ∈ e
     congrArg Subtype.val (LinearMap.congr_fun hR x)
   let lam : M →ₗ[ℝ] eqLoads Y :=
     LinearMap.codRestrict (eqLoads Y) (equilibriumMap H ∘ₗ chain ∘ₗ M.subtype) fun σ => by
-      simpa [hδchain] using hM σ σ.2
+      simpa [hδchain] using hM σ σ.property
   -- the map `S(B_Y) × M → S(H)`
   let Ψ₀ : stressSpace BY × M →ₗ[ℝ] (H →₀ ℝ) :=
     (ext ∘ₗ (stressSpace BY).subtype).coprod (chain ∘ₗ M.subtype - ext ∘ₗ R ∘ₗ lam)
@@ -274,7 +275,7 @@ private theorem finrank_stressSpace_add_le_cone (hBY : ∀ e ∈ BY, ∀ z ∈ e
       rw [map_sub, hδext, hR']
       simp [lam]
     have h2 : chain σ - ext (R (lam σ)) ∈ stressSpace H := h1
-    simpa [Ψ₀] using add_mem (hext ω ω.2) h2
+    simpa [Ψ₀] using add_mem (hext ω ω.property) h2
   let Ψ : stressSpace BY × M →ₗ[ℝ] stressSpace H := Ψ₀.codRestrict (stressSpace H) hΨ₀
   have hinj : Function.Injective Ψ := by
     refine (injective_iff_map_eq_zero Ψ).2 ?_
@@ -311,7 +312,7 @@ private noncomputable def affDepMap [Fintype Y] {y₀ : E} (hy₀ : y₀ ∈ Y) 
     ((Fintype.linearCombination ℝ fun v : Y => (v : E) - y₀).codRestrict (vectorSpan ℝ Y)
       fun l => by
         rw [Fintype.linearCombination_apply]
-        exact sum_mem fun v _ => smul_mem _ _ (vsub_mem_vectorSpan ℝ v.2 hy₀))
+        exact sum_mem fun v _ => smul_mem _ _ (vsub_mem_vectorSpan ℝ v.property hy₀))
 
 /-- The map `μ ↦ ∑ μ_i (w_i - y₀) mod U`, whose kernel is the space `K` of dependencies of the
 quotient vectors `z_i = (w_i - y₀) + U ∈ E ⧸ U`. -/
@@ -337,7 +338,7 @@ private theorem finrank_ker_affDepMap_ge [Fintype Y] {y₀ : E} (hy₀ : y₀ �
     (Fintype.card Y : ℤ) - finrank ℝ (vectorSpan ℝ Y) - 1 ≤
       finrank ℝ (LinearMap.ker (affDepMap Y hy₀)) := by
   have : FiniteDimensional ℝ (vectorSpan ℝ Y) :=
-    finiteDimensional_vectorSpan_of_finite ℝ (Set.toFinite Y)
+    finite_vectorSpan_of_finite ℝ (Set.toFinite Y)
   have h1 := LinearMap.finrank_range_add_finrank_ker (affDepMap Y hy₀)
   have h2 := Submodule.finrank_le (LinearMap.range (affDepMap Y hy₀))
   rw [Module.finrank_fintype_fun_eq_card] at h1

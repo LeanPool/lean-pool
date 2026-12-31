@@ -57,13 +57,13 @@ noncomputable def faceCoords (T : K.toTriangleMesh.Triangle) :
     (K.toTriangleMesh.position ∘ K.toTriangleMesh.orderedVertex T)
     (K.toTriangleMesh.orderedVertex_affineIndependent T)
   exact AffineMap.pi fun v =>
-    if hv : v ∈ T.1 then
+    if hv : v ∈ T.val then
       b.coord (K.toTriangleMesh.triangleEquiv T ⟨v, hv⟩)
     else
       AffineMap.const ℝ Plane 0
 
 @[simp] theorem faceCoords_apply_of_mem (T : K.toTriangleMesh.Triangle)
-    {v : K.Vertex} (hv : v ∈ T.1) (p : Plane) :
+    {v : K.Vertex} (hv : v ∈ T.val) (p : Plane) :
     K.faceCoords T p v =
       (affineBasisOfTriangle
         (K.toTriangleMesh.position ∘ K.toTriangleMesh.orderedVertex T)
@@ -74,13 +74,13 @@ noncomputable def faceCoords (T : K.toTriangleMesh.Triangle) :
     ↓reduceDIte]
 
 @[simp] theorem faceCoords_apply_of_notMem (T : K.toTriangleMesh.Triangle)
-    {v : K.Vertex} (hv : v ∉ T.1) (p : Plane) :
+    {v : K.Vertex} (hv : v ∉ T.val) (p : Plane) :
     K.faceCoords T p v = 0 := by
   classical
   simp [faceCoords, hv]
 
 theorem faceCoords_support (T : K.toTriangleMesh.Triangle) (p : Plane) :
-    ∀ v ∉ T.1, K.faceCoords T p v = 0 :=
+    ∀ v ∉ T.val, K.faceCoords T p v = 0 :=
   fun _ hv => K.faceCoords_apply_of_notMem T hv p
 
 theorem sum_faceCoords (T : K.toTriangleMesh.Triangle) (p : Plane) :
@@ -91,19 +91,19 @@ theorem sum_faceCoords (T : K.toTriangleMesh.Triangle) (p : Plane) :
     (K.toTriangleMesh.orderedVertex_affineIndependent T)
   rw [K.sum_eq_sum_of_support (K.faceCoords_support T p)]
   calc
-    ∑ v ∈ T.1, K.faceCoords T p v =
-        ∑ v : T.1, K.faceCoords T p v.1 := (Finset.sum_coe_sort T.1 _).symm
+    ∑ v ∈ T.val, K.faceCoords T p v =
+        ∑ v : T.val, K.faceCoords T p v.val := (Finset.sum_coe_sort T.val _).symm
     _ =
-        ∑ v : T.1, b.coord (K.toTriangleMesh.triangleEquiv T v) p := by
+        ∑ v : T.val, b.coord (K.toTriangleMesh.triangleEquiv T v) p := by
       apply Finset.sum_congr rfl
       intro v hv
-      exact K.faceCoords_apply_of_mem T v.2 p
+      exact K.faceCoords_apply_of_mem T v.property p
     _ = ∑ i : Fin 3, b.coord i p :=
       (K.toTriangleMesh.triangleEquiv T).sum_comp (fun i => b.coord i p)
     _ = 1 := b.sum_coord_apply_eq_one p
 
-theorem orderedVertex_triangleEquiv (T : K.toTriangleMesh.Triangle) (v : T.1) :
-    K.toTriangleMesh.orderedVertex T (K.toTriangleMesh.triangleEquiv T v) = v.1 := by
+theorem orderedVertex_triangleEquiv (T : K.toTriangleMesh.Triangle) (v : T.val) :
+    K.toTriangleMesh.orderedVertex T (K.toTriangleMesh.triangleEquiv T v) = v.val := by
   simp [TriangleMesh.orderedVertex]
 
 theorem baryEval_faceCoords (T : K.toTriangleMesh.Triangle) (p : Plane) :
@@ -114,19 +114,19 @@ theorem baryEval_faceCoords (T : K.toTriangleMesh.Triangle) (p : Plane) :
     (K.toTriangleMesh.orderedVertex_affineIndependent T)
   rw [K.baryEval_eq_sum_of_support (K.faceCoords_support T p)]
   calc
-    ∑ v ∈ T.1, K.faceCoords T p v • K.position v =
-        ∑ v : T.1, K.faceCoords T p v.1 • K.position v.1 :=
-      (Finset.sum_coe_sort T.1 _).symm
+    ∑ v ∈ T.val, K.faceCoords T p v • K.position v =
+        ∑ v : T.val, K.faceCoords T p v.val • K.position v.val :=
+      (Finset.sum_coe_sort T.val _).symm
     _ =
-        ∑ v : T.1, b.coord (K.toTriangleMesh.triangleEquiv T v) p •
-          K.position v.1 := by
+        ∑ v : T.val, b.coord (K.toTriangleMesh.triangleEquiv T v) p •
+          K.position v.val := by
       apply Finset.sum_congr rfl
       intro v hv
-      rw [K.faceCoords_apply_of_mem T v.2 p]
+      rw [K.faceCoords_apply_of_mem T v.property p]
     _ = ∑ i : Fin 3, b.coord i p •
           K.position (K.toTriangleMesh.orderedVertex T i) := by
       calc
-        _ = ∑ v : T.1, b.coord (K.toTriangleMesh.triangleEquiv T v) p •
+        _ = ∑ v : T.val, b.coord (K.toTriangleMesh.triangleEquiv T v) p •
             K.position (K.toTriangleMesh.orderedVertex T
               (K.toTriangleMesh.triangleEquiv T v)) := by
           apply Finset.sum_congr rfl
@@ -142,9 +142,9 @@ theorem baryEval_faceCoords (T : K.toTriangleMesh.Triangle) (p : Plane) :
 /-- The affine coordinates of a geometric triangle vertex are the corresponding unit
 barycentric coordinates. -/
 theorem faceCoords_position (T : K.toTriangleMesh.Triangle) {v : K.Vertex}
-    (hv : v ∈ T.1) :
+    (hv : v ∈ T.val) :
     K.faceCoords T (K.position v) = Pi.single v 1 := by
-  apply K.baryEval_injOn_face (K.mem_simplexes_of_mem_cells T.2)
+  apply K.baryEval_injOn_face (K.mem_simplexes_of_mem_cells T.property)
   · exact K.faceCoords_support T (K.position v)
   · intro w hw
     have hwv : w ≠ v := by
@@ -161,12 +161,12 @@ theorem faceCoords_position (T : K.toTriangleMesh.Triangle) {v : K.Vertex}
 the corresponding intrinsic face. -/
 theorem realizationHomeomorph_symm_mem_faceCarrier (hpure : K.IsPure2)
     (T : K.toTriangleMesh.Triangle) (p : K.support)
-    (hp : p.1 ∈ K.cellCarrier T.1) :
-    (K.realizationHomeomorph hpure).symm p ∈ K.toIntrinsic.faceCarrier T.1 := by
+    (hp : p.val ∈ K.cellCarrier T.val) :
+    (K.realizationHomeomorph hpure).symm p ∈ K.toIntrinsic.faceCarrier T.val := by
   classical
   obtain ⟨x, hxsupp, hx0, hx1, hxeval⟩ := K.exists_weights_of_mem_cellCarrier hp
   let z : K.toIntrinsic.realization :=
-    ⟨x, ⟨hx0, hx1⟩, T.1, T.2, hxsupp⟩
+    ⟨x, ⟨hx0, hx1⟩, T.val, T.property, hxsupp⟩
   have hz : (K.realizationHomeomorph hpure).symm p = z := by
     have hzimage : K.realizationHomeomorph hpure z = p := by
       apply Subtype.ext
@@ -183,33 +183,33 @@ theorem realizationHomeomorph_symm_mem_faceCarrier (hpure : K.IsPure2)
 explicit affine barycentric-coordinate map for that triangle. -/
 theorem realizationHomeomorph_symm_val_eq_faceCoords (hpure : K.IsPure2)
     (T : K.toTriangleMesh.Triangle) (p : K.support)
-    (hp : p.1 ∈ K.cellCarrier T.1) :
-    ((K.realizationHomeomorph hpure).symm p).1 = K.faceCoords T p.1 := by
+    (hp : p.val ∈ K.cellCarrier T.val) :
+    ((K.realizationHomeomorph hpure).symm p).val = K.faceCoords T p.val := by
   let z := (K.realizationHomeomorph hpure).symm p
-  apply K.baryEval_injOn_face (K.mem_simplexes_of_mem_cells T.2)
+  apply K.baryEval_injOn_face (K.mem_simplexes_of_mem_cells T.property)
   · exact K.realizationHomeomorph_symm_mem_faceCarrier hpure T p hp
-  · exact K.faceCoords_support T p.1
-  · exact z.2.1.2
-  · exact K.sum_faceCoords T p.1
+  · exact K.faceCoords_support T p.val
+  · exact z.property.1.2
+  · exact K.sum_faceCoords T p.val
   · calc
-      K.baryEval z.1 = (K.realizationHomeomorph hpure z).1 := by
+      K.baryEval z.val = (K.realizationHomeomorph hpure z).val := by
         rw [K.realizationHomeomorph_apply]
-      _ = p.1 := congrArg Subtype.val
+      _ = p.val := congrArg Subtype.val
         ((K.realizationHomeomorph hpure).apply_symm_apply p)
-      _ = K.baryEval (K.faceCoords T p.1) := (K.baryEval_faceCoords T p.1).symm
+      _ = K.baryEval (K.faceCoords T p.val) := (K.baryEval_faceCoords T p.val).symm
 
 /-- Barycentric realization carries every abstract face carrier exactly onto its geometric
 convex hull. -/
 theorem realizationHomeomorph_image_faceCarrier (hpure : K.IsPure2)
     {s : Finset K.Vertex} (hs : s ∈ K.simplexes) :
-    (fun x : K.toIntrinsic.realization => (K.realizationHomeomorph hpure x).1) ''
+    (fun x : K.toIntrinsic.realization => (K.realizationHomeomorph hpure x).val) ''
         K.toIntrinsic.faceCarrier s = K.cellCarrier s := by
   classical
   apply Set.Subset.antisymm
   · rintro p ⟨x, hx, rfl⟩
-    change (K.realizationHomeomorph hpure x).1 ∈ K.cellCarrier s
+    change (K.realizationHomeomorph hpure x).val ∈ K.cellCarrier s
     rw [K.realizationHomeomorph_apply]
-    exact K.baryEval_mem_cellCarrier hx x.2.1.1 x.2.1.2
+    exact K.baryEval_mem_cellCarrier hx x.property.1.1 x.property.1.2
   · intro p hp
     obtain ⟨t, ht, hst, htcard⟩ := hpure s hs
     have htcell : t ∈ K.cells := Finset.mem_filter.mpr ⟨ht, htcard⟩
@@ -218,7 +218,7 @@ theorem realizationHomeomorph_image_faceCarrier (hpure : K.IsPure2)
     let z : K.toIntrinsic.realization :=
       ⟨x, ⟨hx0, hx1⟩, ⟨t, htcell, hxt⟩⟩
     refine ⟨z, hxsupp, ?_⟩
-    change (K.realizationHomeomorph hpure z).1 = p
+    change (K.realizationHomeomorph hpure z).val = p
     rw [K.realizationHomeomorph_apply]
     exact hxeval
 
@@ -236,14 +236,14 @@ noncomputable def subdivisionHomeomorph {L K : PlaneComplex}
 theorem baryEval_subdivisionHomeomorph {L K : PlaneComplex}
     (hLpure : L.IsPure2) (hKpure : K.IsPure2) (hLK : L.Subdivides K)
     (x : L.toIntrinsic.realization) :
-    K.baryEval ((subdivisionHomeomorph hLpure hKpure hLK x).1) = L.baryEval x.1 := by
+    K.baryEval ((subdivisionHomeomorph hLpure hKpure hLK x).val) = L.baryEval x.val := by
   let q : L.support := L.realizationHomeomorph hLpure x
   let p : K.support := Homeomorph.setCongr hLK.1 q
   have h := congrArg Subtype.val
     ((K.realizationHomeomorph hKpure).apply_symm_apply p)
-  change K.baryEval ((K.realizationHomeomorph hKpure).symm p).1 = p.1 at h
-  change K.baryEval ((subdivisionHomeomorph hLpure hKpure hLK x).1) =
-    L.baryEval x.1
+  change K.baryEval ((K.realizationHomeomorph hKpure).symm p).val = p.val at h
+  change K.baryEval ((subdivisionHomeomorph hLpure hKpure hLK x).val) =
+    L.baryEval x.val
   exact h
 
 /-- A geometric subdivision of pure finite plane complexes is a faithful subdivision of their
@@ -263,19 +263,19 @@ noncomputable def subdivisionOfPlaneSubdivision {L K : PlaneComplex}
     refine ⟨(K.faceCoords T).comp L.baryEvalAffine, ?_⟩
     intro x hx
     let y := subdivisionHomeomorph hLpure hKpure hLK x
-    have hxGeom : L.baryEval x.1 ∈ L.cellCarrier s :=
-      L.baryEval_mem_cellCarrier hx x.2.1.1 x.2.1.2
-    have hpGeom : L.baryEval x.1 ∈ K.cellCarrier t :=
+    have hxGeom : L.baryEval x.val ∈ L.cellCarrier s :=
+      L.baryEval_mem_cellCarrier hx x.property.1.1 x.property.1.2
+    have hpGeom : L.baryEval x.val ∈ K.cellCarrier t :=
       convexHull_mono (Set.image_mono hut) (hsu hxGeom)
-    let p : K.support := ⟨L.baryEval x.1, by
+    let p : K.support := ⟨L.baryEval x.val, by
       rw [← hLK.1]
       exact L.cellCarrier_subset_support hsSimplex hxGeom⟩
     have hyFace : y ∈ K.toIntrinsic.faceCarrier t := by
       change (K.realizationHomeomorph hKpure).symm p ∈ K.toIntrinsic.faceCarrier t
       exact K.realizationHomeomorph_symm_mem_faceCarrier hKpure T p hpGeom
     have hcoord := K.baryEval_injOn_face (K.mem_simplexes_of_mem_cells htCell)
-      hyFace (K.faceCoords_support T (L.baryEval x.1)) y.2.1.2
-      (K.sum_faceCoords T (L.baryEval x.1))
+      hyFace (K.faceCoords_support T (L.baryEval x.val)) y.property.1.2
+      (K.sum_faceCoords T (L.baryEval x.val))
       (by rw [baryEval_subdivisionHomeomorph hLpure hKpure hLK,
         K.baryEval_faceCoords])
     rw [AffineMap.comp_apply, PlaneComplex.baryEvalAffine_apply]
@@ -289,11 +289,11 @@ noncomputable def subdivisionOfPlaneSubdivision {L K : PlaneComplex}
     let T : K.toTriangleMesh.Triangle := ⟨t, htCell⟩
     refine ⟨t, htCell, ?_⟩
     intro x hx
-    have hxGeom : L.baryEval x.1 ∈ L.cellCarrier s :=
-      L.baryEval_mem_cellCarrier hx x.2.1.1 x.2.1.2
-    have hpGeom : L.baryEval x.1 ∈ K.cellCarrier t :=
+    have hxGeom : L.baryEval x.val ∈ L.cellCarrier s :=
+      L.baryEval_mem_cellCarrier hx x.property.1.1 x.property.1.2
+    have hpGeom : L.baryEval x.val ∈ K.cellCarrier t :=
       convexHull_mono (Set.image_mono hut) (hsu hxGeom)
-    let p : K.support := ⟨L.baryEval x.1, by
+    let p : K.support := ⟨L.baryEval x.val, by
       rw [← hLK.1]
       exact L.cellCarrier_subset_support hsSimplex hxGeom⟩
     change (K.realizationHomeomorph hKpure).symm p ∈ K.toIntrinsic.faceCarrier t

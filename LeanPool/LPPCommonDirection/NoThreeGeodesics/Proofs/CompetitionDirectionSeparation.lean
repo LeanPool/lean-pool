@@ -190,13 +190,13 @@ theorem different_face_rays_ne
     (g : DifferentiableShape)
     (left right : Direction → Direction)
     (hInterval : ∀ ξ : Direction,
-      𝒰[g, ξ] = {η | (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1})
+      𝒰[g, ξ] = {η | (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1})
     (ξ ζ : Direction) (u : Lattice) (π ρ : ℕ → Lattice)
     (hπstart : π 0 = u) (hπray : IsUpRightRay π)
     (hπdirected : IsFaceDirected g ξ π)
     (hρstart : ρ 0 = u) (hρray : IsUpRightRay ρ)
     (hρdirected : IsFaceDirected g ζ ρ)
-    (hseparate : (right ξ).1.1 < (left ζ).1.1) : π ≠ ρ := by
+    (hseparate : (right ξ).val.1 < (left ζ).val.1) : π ≠ ρ := by
   intro hEq
   change IsDirectedInto π (Subtype.val '' 𝒰[g, ξ]) at hπdirected
   change IsDirectedInto ρ (Subtype.val '' 𝒰[g, ζ]) at hρdirected
@@ -207,14 +207,14 @@ theorem different_face_rays_ne
     (fun η hη => by
       have h := hη
       rw [hInterval ξ] at h
-      change (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 at h
+      change (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 at h
       exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩) hπdirected
   have hBoundsρ := GeodesicGeometry.horizontal_ratio_bounds_of_isDirectedInto
     u ρ hρstart hρray (𝒰[g, ζ]) (left ζ) (right ζ)
     (fun η hη => by
       have h := hη
       rw [hInterval ζ] at h
-      change (left ζ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ζ).1.1 at h
+      change (left ζ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ζ).val.1 at h
       exact ⟨by exact_mod_cast h.1, by exact_mod_cast h.2⟩) hρdirected
   have hData := ordinary_ray_normalized_cluster_bounds u π hπstart hπray
   have hRatioBelow : (atTop : Filter ℕ).IsBoundedUnder (· ≥ ·) (ratio π) :=
@@ -225,11 +225,11 @@ theorem different_face_rays_ne
       (Filter.Eventually.of_forall fun n => (hData.1 n).2)
   have hLiminfLimsup : liminf (ratio π) atTop ≤ limsup (ratio π) atTop :=
     liminf_le_limsup hRatioAbove hRatioBelow
-  have hρLower : (left ζ).1.1 ≤ liminf (ratio π) atTop := by
+  have hρLower : (left ζ).val.1 ≤ liminf (ratio π) atTop := by
     simpa [ratio, hEq] using hBoundsρ.1
-  have hπUpper : limsup (ratio π) atTop ≤ (right ξ).1.1 := by
+  have hπUpper : limsup (ratio π) atTop ≤ (right ξ).val.1 := by
     exact hBoundsπ.2
-  have hseparateReal : ((right ξ).1.1 : ℝ) < ((left ζ).1.1 : ℝ) := by
+  have hseparateReal : ((right ξ).val.1 : ℝ) < ((left ζ).val.1 : ℝ) := by
     exact_mod_cast hseparate
   exact (not_le_of_gt hseparateReal)
     (le_trans hρLower (le_trans hLiminfLimsup hπUpper))
@@ -256,7 +256,7 @@ noncomputable def eastApproachSequence (n : ℕ) : Direction := by
 
 /-- First-coordinate formula for the deterministic bracket sequence, supporting Remark 4.4(3). -/
 theorem eastApproachSequence_fst (n : ℕ) :
-    ((eastApproachSequence n).1.1 : ℝ) =
+    ((eastApproachSequence n).val.1 : ℝ) =
       1 - 1 / ((n : ℝ) + 2) := by
   change (Real.toNNReal (((n : ℝ) + 1) / ((n : ℝ) + 2)) : ℝ) = _
   rw [Real.coe_toNNReal]
@@ -266,7 +266,7 @@ theorem eastApproachSequence_fst (n : ℕ) :
 
 /-- The bracket directions are strictly ordered, supporting Remark 4.4(3). -/
 theorem strictMono_eastApproachSequence_fst : StrictMono
-    (fun n : ℕ => ((eastApproachSequence n).1.1 : ℝ)) := by
+    (fun n : ℕ => ((eastApproachSequence n).val.1 : ℝ)) := by
   apply strictMono_nat_of_lt_succ
   intro n
   rw [eastApproachSequence_fst, eastApproachSequence_fst]
@@ -283,7 +283,7 @@ theorem strictMono_eastApproachSequence_fst : StrictMono
 
 /-- The deterministic bracket sequence tends to the east endpoint, supporting Remark 4.4(3). -/
 theorem tendsto_eastApproachSequence_fst :
-    Tendsto (fun n : ℕ => ((eastApproachSequence n).1.1 : ℝ))
+    Tendsto (fun n : ℕ => ((eastApproachSequence n).val.1 : ℝ))
       atTop (𝓝 1) := by
   have hIndex : Tendsto (fun n : ℕ => n + 2) atTop atTop :=
     Filter.tendsto_add_atTop_nat 2
@@ -303,21 +303,21 @@ theorem exists_later_direction_outside_face
     (g : DifferentiableShape)
     (left right : Direction → Direction)
     (hInterval : ∀ ξ : Direction,
-      𝒰[g, ξ] = {η | (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1})
+      𝒰[g, ξ] = {η | (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1})
     (i : ℕ) :
     ∃ j, i < j ∧ eastApproachSequence j ∉
       𝒰[g, eastApproachSequence i] := by
   have hRightSum :
-      ((right (eastApproachSequence i)).1.1 : ℝ) +
-        ((right (eastApproachSequence i)).1.2 : ℝ) = 1 :=
-    (right (eastApproachSequence i)).2.2.2
-  have hRightSecond : 0 < ((right (eastApproachSequence i)).1.2 : ℝ) :=
-    (right (eastApproachSequence i)).2.2.1
-  have hRightLtOne : ((right (eastApproachSequence i)).1.1 : ℝ) < 1 := by
+      ((right (eastApproachSequence i)).val.1 : ℝ) +
+        ((right (eastApproachSequence i)).val.2 : ℝ) = 1 :=
+    (right (eastApproachSequence i)).property.2.2
+  have hRightSecond : 0 < ((right (eastApproachSequence i)).val.2 : ℝ) :=
+    (right (eastApproachSequence i)).property.2.1
+  have hRightLtOne : ((right (eastApproachSequence i)).val.1 : ℝ) < 1 := by
     linarith
   have hEventually : ∀ᶠ n : ℕ in atTop,
-      ((right (eastApproachSequence i)).1.1 : ℝ) <
-        ((eastApproachSequence n).1.1 : ℝ) :=
+      ((right (eastApproachSequence i)).val.1 : ℝ) <
+        ((eastApproachSequence n).val.1 : ℝ) :=
     (tendsto_order.mp tendsto_eastApproachSequence_fst).1 _ hRightLtOne
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hEventually
   let j := max (i + 1) N
@@ -327,15 +327,15 @@ theorem exists_later_direction_outside_face
   · intro hmem
     have hcoords := hmem
     rw [hInterval (eastApproachSequence i)] at hcoords
-    change (left (eastApproachSequence i)).1.1 ≤
-        (eastApproachSequence j).1.1 ∧
-      (eastApproachSequence j).1.1 ≤
-        (right (eastApproachSequence i)).1.1 at hcoords
+    change (left (eastApproachSequence i)).val.1 ≤
+        (eastApproachSequence j).val.1 ∧
+      (eastApproachSequence j).val.1 ≤
+        (right (eastApproachSequence i)).val.1 at hcoords
     have hj : N ≤ j := by dsimp [j]; omega
     have hlarge := hN j hj
     have hcoordsReal :
-        ((eastApproachSequence j).1.1 : ℝ) ≤
-          ((right (eastApproachSequence i)).1.1 : ℝ) := by
+        ((eastApproachSequence j).val.1 : ℝ) ≤
+          ((right (eastApproachSequence i)).val.1 : ℝ) := by
       exact_mod_cast hcoords.2
     exact (not_le_of_gt hlarge) hcoordsReal
 

@@ -101,7 +101,7 @@ lemma gaussian_normalization_maxwellian
     simp_all only [prod_const, card_univ, Fintype.card_fin, neg_neg, div_eq_mul_inv, inv_neg,
       mul_neg, mul_comm]
     have hnn : (0 : ℝ) ≤ -(π * c₀⁻¹) := by
-      nlinarith [Real.pi_pos, inv_neg''.mpr hc₀]
+      nlinarith [Real.pi_pos, inv_neg_iff.mpr hc₀]
     rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hnn]
     norm_num
   simp_all only [exp_add, integral_const_mul]

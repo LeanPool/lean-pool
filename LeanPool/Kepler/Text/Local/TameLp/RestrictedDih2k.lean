@@ -416,7 +416,7 @@ theorem yk2_FAN_vPrime_ePrime (hfan : FAN x V E) (b : V3 × V3)
     · exact Or.inr ⟨v, hv.1, rfl⟩
   refine ⟨?_, ?_,
     ⟨hfan.2.2.1.1.subset fun _ hv => hv.1,
-      Set.nonempty_iff_ne_empty.mp ⟨b.1, yk2_face_fst_mem_vPrime hfan b hb (mem_orbitMap_self _
+      Set.ne_empty_iff_nonempty.mpr ⟨b.1, yk2_face_fst_mem_vPrime hfan b hb (mem_orbitMap_self _
         _)⟩⟩,
     fun h0 => hfan.2.2.2.1 h0.1, ?_,
     fun e1 he1 e2 he2 => hfan.2.2.2.2.2 e1 (htr he1) e2 (htr he2)⟩
@@ -826,7 +826,7 @@ private theorem yk8_face_inter_swap {x : V3} {V : Set V3} {E : Set (Set V3)}
     f ∩ (fun d : V3 × V3 => (d.2, d.1)) '' f = ∅ := by
   set H := hypermapOfFan x V E hfan
   by_contra hcon
-  obtain ⟨z, hz1, y, hy, rfl⟩ := Set.nonempty_iff_ne_empty.mpr hcon
+  obtain ⟨z, hz1, y, hy, rfl⟩ := Set.ne_empty_iff_nonempty.mp hcon
   have hdiag : y.1 ≠ y.2 := yk8_fst_ne_snd hfan hconf hV b hb f hf hk y hy
   have hsy := yk8_symm_snd hfan b hb f hf hz1
   have hinv : H.faceMap.symm (y.2, y.1) = y :=

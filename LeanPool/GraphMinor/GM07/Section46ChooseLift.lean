@@ -65,10 +65,10 @@ theorem Net.exists_common_lifted_first_edge {S : Type u} [TopologicalSpace S]
     rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq, Fintype.card_fin]
     exact (Nat.mul_le_mul_right _ hbound).trans (constants_bounds_4_6 hc).2.2
   obtain ⟨l₀, hcount⟩ := Fintype.exists_le_card_fiber_of_mul_le_card f hmul
-  refine ⟨l₀, l₀.2, Finset.univ.filter (fun i => f i = l₀), hcount, ?_⟩
+  refine ⟨l₀, l₀.property, Finset.univ.filter (fun i => f i = l₀), hcount, ?_⟩
   intro i hi
   have hi' : f i = l₀ := (Finset.mem_filter.mp hi).2
-  have hil : l i = l₀.1 := congrArg Subtype.val hi'
+  have hil : l i = l₀.val := congrArg Subtype.val hi'
   refine ⟨e i, he i, hil ▸ hle i, ?_⟩
   intro x hx hxz
   exact (hu i x hx hxz).trans hil

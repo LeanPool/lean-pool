@@ -72,8 +72,8 @@ theorem ginibreBrownian_compact_stopped_local_solution_selection {Ω : Type*} [M
   have hr : 0 < r := drivenNoiseClipRadius_pos δ hδ
   let T : ℝ≥0 := min τ.toNNReal 1
   have hT : 0 < T := lt_min (Real.toNNReal_pos.mpr hτ) (by norm_num)
-  let θ : Ω → ℝ≥0 := hittingBtwn U {x | r ≤ ‖x‖} 0 T
-  have hθT (ω : Ω) : θ ω ≤ T := hittingBtwn_le (u := U) (s := {x | r ≤ ‖x‖}) (n := 0) (m := T) ω
+  let θ : Ω → ℝ≥0 := fun ω => Function.hittingBtwn (U · ω) {x | r ≤ ‖x‖} 0 T
+  have hθT (ω : Ω) : θ ω ≤ T := Function.hittingBtwn_le _ _ _ _
   have hθ1 (ω : Ω) : θ ω ≤ 1 := (hθT ω).trans (min_le_right _ _)
   have hθτ (ω : Ω) : (θ ω : ℝ) ≤ τ := by
     have hh := (hθT ω).trans (min_le_left _ _)

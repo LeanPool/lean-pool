@@ -40,9 +40,9 @@ lemma concat_mem {S : Set (Pt m)} {γ δ : RectifiableCurve (Pt m)} (hend : γ.t
   change RectifiableCurve.concatFun γ δ t ∈ S
   rcases le_total t (1 / 2) with h | h
   · rw [RectifiableCurve.concatFun_left _ _ h]
-    exact hγ _ (projIcc 0 1 zero_le_one _).2
+    exact hγ _ (projIcc 0 1 zero_le_one _).property
   · rw [RectifiableCurve.concatFun_right _ _ hend h]
-    exact hδ _ (projIcc 0 1 zero_le_one _).2
+    exact hδ _ (projIcc 0 1 zero_le_one _).property
 
 /-- A subcurve of a curve in `S` stays in `S`. -/
 lemma subcurve_mem {S : Set (Pt m)} {γ : RectifiableCurve (Pt m)}

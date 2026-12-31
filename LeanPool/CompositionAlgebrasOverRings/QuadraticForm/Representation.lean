@@ -98,7 +98,7 @@ theorem Module.hasFullSupport_iff_support_eq_univ [Module.Finite R M] :
     (Module.mem_support_iff_nontrivial_residueField_tensorProduct p).mpr
       (h p.asIdeal.ResidueField), fun h F _ _ ↦ ?_⟩
   let p : PrimeSpectrum R := ⟨RingHom.ker (algebraMap R F), RingHom.ker_isPrime _⟩
-  have : p.asIdeal.IsPrime := p.2
+  have : p.asIdeal.IsPrime := p.isPrime
   have : Nontrivial (p.asIdeal.ResidueField ⊗[R] M) :=
     (Module.mem_support_iff_nontrivial_residueField_tensorProduct p).mp (h ▸ Set.mem_univ p)
   let f : p.asIdeal.ResidueField →+* F :=

@@ -300,7 +300,7 @@ private theorem rieszPressure_exists_slice_subsequence
     exact hrootTendsto
   refine ⟨?_, hprofileTendsto⟩
   intro k
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_ne_zero_iff.mpr (zero_lt_one.trans hr))]
   have hHk : H k t < ⊤ := lt_of_le_of_lt
     (le_tsum (fun j : ℕ => H j t) k) ht
   have hpowfin :
@@ -421,56 +421,6 @@ theorem rieszPressureSpaceTimeComponent_slice_ae_eq
       exact hGconv₁)
   filter_upwards [hInputAE, hOutputAE,
     ae_all_iff.mpr (fun k => hGslice (n₁ (n₂ k)))] with t hIn hOut hGs
-  have hFt : MemLp (fun x : Vec3 => F (x, t)) (ENNReal.ofReal r)
-      (volume : Measure Vec3) := by
-    have hBaseSlice : MemLp (fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t))
-        (ENNReal.ofReal r) (volume : Measure Vec3) :=
-      (C (n₁ (n₂ 0))).continuous_value.comp
-        (continuous_id.prodMk continuous_const) |>.memLp_of_hasCompactSupport
-          (continuous_spaceTimeSlice_hasCompactSupport
-            (C (n₁ (n₂ 0))).compact_support_value t)
-    have hRaw : MemLp
-        (fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t) -
-          (fseq (n₁ (n₂ 0)) (x, t) - F (x, t)))
-        (ENNReal.ofReal r) (volume : Measure Vec3) := by
-      change MemLp ((fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t)) -
-        (fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t) - F (x, t)))
-        (ENNReal.ofReal r) (volume : Measure Vec3)
-      exact hBaseSlice.sub (hIn.1 (n₂ 0))
-    have hEq : (fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t) -
-        (fseq (n₁ (n₂ 0)) (x, t) - F (x, t))) =ᵐ[volume]
-          fun x => F (x, t) := by
-      filter_upwards [] with x
-      ring
-    exact (memLp_congr_ae hEq).1 hRaw
-  have hPsliceMem : MemLp (fun x : Vec3 => Prep (x, t))
-      (ENNReal.ofReal r) (volume : Measure Vec3) := by
-    have hfBaseSlice : MemLp
-        (fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t))
-        (ENNReal.ofReal r) (volume : Measure Vec3) :=
-      (C (n₁ (n₂ 0))).continuous_value.comp
-        (continuous_id.prodMk continuous_const) |>.memLp_of_hasCompactSupport
-          (continuous_spaceTimeSlice_hasCompactSupport
-            (C (n₁ (n₂ 0))).compact_support_value t)
-    have hSpatial := Lp.memLp (rieszPressureOperator r hr i j
-      (hfBaseSlice.toLp (fun x : Vec3 => fseq (n₁ (n₂ 0)) (x, t))))
-    have hBaseSlice : MemLp (fun x : Vec3 => G (n₁ (n₂ 0)) (x, t))
-        (ENNReal.ofReal r) (volume : Measure Vec3) :=
-      (memLp_congr_ae (hGs 0)).2 hSpatial
-    have hRaw : MemLp
-        (fun x : Vec3 => G (n₁ (n₂ 0)) (x, t) -
-          (G (n₁ (n₂ 0)) (x, t) - Prep (x, t)))
-        (ENNReal.ofReal r) (volume : Measure Vec3) := by
-      change MemLp ((fun x : Vec3 => G (n₁ (n₂ 0)) (x, t)) -
-        (fun x : Vec3 => G (n₁ (n₂ 0)) (x, t) - Prep (x, t)))
-        (ENNReal.ofReal r) (volume : Measure Vec3)
-      exact hBaseSlice.sub (hOut.1 0)
-    have hEq : (fun x : Vec3 => G (n₁ (n₂ 0)) (x, t) -
-        (G (n₁ (n₂ 0)) (x, t) - Prep (x, t))) =ᵐ[volume]
-          fun x => Prep (x, t) := by
-      filter_upwards [] with x
-      ring
-    exact (memLp_congr_ae hEq).1 hRaw
   let finput (k : ℕ) : Vec3 → ℝ := fun x => fseq (n₁ (n₂ k)) (x, t)
   let goutput (k : ℕ) : Vec3 → ℝ := fun x => G (n₁ (n₂ k)) (x, t)
   have hfinput (k : ℕ) : MemLp (finput k) (ENNReal.ofReal r)
@@ -479,6 +429,21 @@ theorem rieszPressureSpaceTimeComponent_slice_ae_eq
       (continuous_id.prodMk continuous_const) |>.memLp_of_hasCompactSupport
         (continuous_spaceTimeSlice_hasCompactSupport
           (C (n₁ (n₂ k))).compact_support_value t)
+  have hGsliceMem (k : ℕ) : MemLp (goutput k)
+      (ENNReal.ofReal r) (volume : Measure Vec3) :=
+    (memLp_congr_ae (hGs k)).2
+      (Lp.memLp (rieszPressureOperator r hr i j
+        ((hfinput k).toLp (finput k))))
+  have hInputDiff : MemLp (finput 0 - fun x => F (x, t))
+      (ENNReal.ofReal r) (volume : Measure Vec3) := hIn.1 (n₂ 0)
+  have hFt : MemLp (fun x : Vec3 => F (x, t)) (ENNReal.ofReal r)
+      (volume : Measure Vec3) := by
+    simpa only [sub_sub_cancel] using (hfinput 0).sub hInputDiff
+  have hOutputDiff : MemLp (goutput 0 - fun x => Prep (x, t))
+      (ENNReal.ofReal r) (volume : Measure Vec3) := hOut.1 0
+  have hPsliceMem : MemLp (fun x : Vec3 => Prep (x, t)) (ENNReal.ofReal r)
+      (volume : Measure Vec3) := by
+    simpa only [sub_sub_cancel] using (hGsliceMem 0).sub hOutputDiff
   have hInputClassConv : Tendsto
       (fun k => (hfinput k).toLp (finput k)) atTop
       (𝓝 (hFt.toLp (fun x : Vec3 => F (x, t)))) := by
@@ -501,11 +466,6 @@ theorem rieszPressureSpaceTimeComponent_slice_ae_eq
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.1
       (hDistTendsto.eventually (gt_mem_nhds hε))
     exact ⟨N, fun k hk => hN k hk⟩
-  have hGsliceMem (k : ℕ) : MemLp (goutput k)
-      (ENNReal.ofReal r) (volume : Measure Vec3) :=
-    (memLp_congr_ae (hGs k)).2
-      (Lp.memLp (rieszPressureOperator r hr i j
-        ((hfinput k).toLp (finput k))))
   have hOutputClassConv : Tendsto
       (fun k => (hGsliceMem k).toLp (goutput k)) atTop
       (𝓝 (hPsliceMem.toLp (fun x : Vec3 => Prep (x, t)))) := by

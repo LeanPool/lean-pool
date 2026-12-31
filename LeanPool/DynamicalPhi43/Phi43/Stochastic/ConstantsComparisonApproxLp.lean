@@ -391,7 +391,7 @@ private theorem constantsComparison_periodise_convolution_sub_eLpNorm_eq
       (k := periodise ρ ε) (f := g) (p := p) (q := q)
       hpq (measurable_periodise ρ hρ)
       (integrable_periodise ρ hρ hε) hg.measurable hmass hconv_ae hgmem
-    exact (memLp_iff.mpr (lt_of_le_of_lt hTbound (by finiteness)))
+    exact (memLp_iff_eLpNorm_of_ne_zero hgp0).mpr (hTbound.trans_lt (by finiteness))
   have hdiffmem : MemLp (fun x => spaceTimeConvolution (periodise ρ ε) g x - g x)
       (ENNReal.ofReal p) := hTmem.sub hgmem
   have hp0 : 0 ≤ p := le_trans zero_le_one hp.le

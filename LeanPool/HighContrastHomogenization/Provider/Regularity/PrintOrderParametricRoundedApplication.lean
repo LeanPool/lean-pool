@@ -198,12 +198,12 @@ structure PrintOrderParametricRoundedCoefficientApplication
     ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =
         (⇑(roundedCenteredCoeffSpaceAtGeneration
-          generation generation_admissible abar hS a).1 : CoeffField d)
+          generation generation_admissible abar hS a).val : CoeffField d)
   aRounded_ae :
     ∀ Q : TriadicCube d,
       (aRounded.coeffOn Q).toCoeffField =ᵐ[volume]
         roundedCenteredCoefficientAtGeneration
-          generation generation_admissible abar hS (⇑a.1)
+          generation generation_admissible abar hS (⇑a.val)
 
 end
 

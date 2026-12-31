@@ -615,7 +615,7 @@ theorem gradedTensorKernelInclusion_decomposition
     apply Submodule.span_le.mpr
     rintro z (⟨⟨x, y⟩, rfl⟩ | ⟨⟨x, y⟩, rfl⟩)
     · refine ⟨(x ⊗ₜ[ℂ] y, 0), ?_⟩
-      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Function.prod_apply, Function.comp_apply, LinearMap.prodMap_apply,
         ContinuousLinearMap.coe_coe, Completion.coe_toComplL, map_zero,
         WithLp.linearEquiv_symm_apply, AddEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe,
@@ -624,7 +624,7 @@ theorem gradedTensorKernelInclusion_decomposition
         and_true, Z, u₀, u₁, a, d, b, c]
       exact ⟨rfl, rfl, rfl⟩
     · refine ⟨(0, x ⊗ₜ[ℂ] y), ?_⟩
-      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Function.prod_apply, Function.comp_apply, LinearMap.prodMap_apply,
         ContinuousLinearMap.coe_coe, Completion.coe_toComplL, map_zero,
         WithLp.linearEquiv_symm_apply, AddEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe,
@@ -823,7 +823,7 @@ theorem isClosed_range_gradedTensorOperator
     apply Submodule.span_le.mpr
     rintro z (⟨⟨x, y⟩, rfl⟩ | ⟨⟨x, y⟩, rfl⟩)
     · refine ⟨(x ⊗ₜ[ℂ] y, 0), ?_⟩
-      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Function.prod_apply, Function.comp_apply, LinearMap.prodMap_apply,
         ContinuousLinearMap.coe_coe, Completion.coe_toComplL, map_zero,
         WithLp.linearEquiv_symm_apply, AddEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe,
@@ -832,7 +832,7 @@ theorem isClosed_range_gradedTensorOperator
         and_true, Z, u₀, u₁, a, d, b, c]
       exact ⟨rfl, rfl, rfl⟩
     · refine ⟨(0, x ⊗ₜ[ℂ] y), ?_⟩
-      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [LinearMap.prod_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Function.prod_apply, Function.comp_apply, LinearMap.prodMap_apply,
         ContinuousLinearMap.coe_coe, Completion.coe_toComplL, map_zero,
         WithLp.linearEquiv_symm_apply, AddEquiv.toEquiv_eq_coe, Equiv.invFun_as_coe,

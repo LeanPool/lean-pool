@@ -43,7 +43,7 @@ instance (a : ℝ≥0) : Countable (RatLe a) :=
 omit mΩ in
 lemma pastSet_eq {ω : Ω} (hc : Continuous fun u => B u ω) (a : ℝ≥0) (c : ℝ) :
     pastSet B a c ω =
-      ⋂ n : ℕ, ⋃ q : RatLe a, {y | ‖y - B q.1 ω‖ < c + 1 / ((n : ℝ) + 1)} := by
+      ⋂ n : ℕ, ⋃ q : RatLe a, {y | ‖y - B q.val ω‖ < c + 1 / ((n : ℝ) + 1)} := by
   ext y
   simp only [pastSet, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_iUnion]
   rw [exists_le_iff_rat hc y a c]
@@ -131,11 +131,11 @@ theorem hit_le [IsProbabilityMeasure P] (hB : IsStandardBrownianMotion 5 B P) {a
     @MeasurableSet.inter Ω (bmFiltration B a) _ _ (measurableSet_good hB t ρ (3 * R) M a) hF
   have hA : MeasurableSet A := bmFiltration_le hB.measurable a _ hAF
   have hcont : ∀ ω, Continuous fun u => B u ω := fun ω => (hB.continuous_zero ω).1
-  let Z : Ω → R5 × (RatLe a → R5) := fun ω => (B a ω, fun q => B q.1 ω)
+  let Z : Ω → R5 × (RatLe a → R5) := fun ω => (B a ω, fun q => B q.val ω)
   have hZ : Measurable[bmFiltration B a] Z := by
     let _ : MeasurableSpace Ω := bmFiltration B a
     refine Measurable.prodMk (measurable_bmFiltration le_rfl) (measurable_pi_iff.2 fun q => ?_)
-    exact measurable_bmFiltration q.2.2
+    exact measurable_bmFiltration q.property.2
   have hZ' : Measurable Z := hZ.mono (bmFiltration_le hB.measurable a) le_rfl
   let Φ : R5 × (RatLe a → R5) → PathSpace 5 → ℝ≥0∞ := fun e w =>
     (hitSet a v (1 + ρ)).indicator 1 (e, w)

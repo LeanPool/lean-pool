@@ -35,64 +35,64 @@ def czGood {level : ℝ} (F : Vec3 → ℝ) (D : CZDecomposition F level) : Vec3
 /-- Mean-zero bad piece associated with one cube of a Calderón–Zygmund decomposition. -/
 def czBad {level : ℝ} (F : Vec3 → ℝ) (D : CZDecomposition F level)
     (Q : {Q // Q ∈ D.cubes}) : Vec3 → ℝ :=
-  dyadicBadPart F Q.1
+  dyadicBadPart F Q.val
 
 theorem dyadic_good_part_memLp_two
     {F : Vec3 → ℝ} {level : ℝ} (D : CZDecomposition F level)
     (hF₂ : MemLp F (2 : ℝ≥0∞) volume) :
     MemLp (dyadicGoodPart F D.cubes) (2 : ℝ≥0∞) volume := by
-  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, dyadicCubeSet Q.1
+  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, dyadicCubeSet Q.val
   have hU : MeasurableSet U := by
     dsimp [U]
     apply MeasurableSet.iUnion
     intro Q
-    exact dyadicCube_measurable Q.1.scale Q.1.corner
+    exact dyadicCube_measurable Q.val.scale Q.val.corner
   have hsum : AEMeasurable (fun x : Vec3 =>
       ∑' Q : {Q // Q ∈ D.cubes},
-        (dyadicCubeSet Q.1).indicator (fun _ => dyadicAverage F Q.1) x) := by
+        (dyadicCubeSet Q.val).indicator (fun _ => dyadicAverage F Q.val) x) := by
     apply AEMeasurable.tsum
     intro Q
     exact (measurable_const : Measurable (fun _ : Vec3 => dyadicAverage F
-      Q.1)).aemeasurable.indicator
-      (dyadicCube_measurable Q.1.scale Q.1.corner)
+      Q.val)).aemeasurable.indicator
+      (dyadicCube_measurable Q.val.scale Q.val.corner)
   have hrep : AEMeasurable (fun x : Vec3 =>
       U.indicator (fun x => ∑' Q : {Q // Q ∈ D.cubes},
-        (dyadicCubeSet Q.1).indicator (fun _ => dyadicAverage F Q.1) x) x +
+        (dyadicCubeSet Q.val).indicator (fun _ => dyadicAverage F Q.val) x) x +
       Uᶜ.indicator F x) := by
     exact (hsum.indicator hU).add
       (hF₂.aestronglyMeasurable.indicator hU.compl).aemeasurable
   have hgeq : (fun x => dyadicGoodPart F D.cubes x) =ᵐ[volume]
       (fun x => U.indicator (fun x => ∑' Q : {Q // Q ∈ D.cubes},
-        (dyadicCubeSet Q.1).indicator (fun _ => dyadicAverage F Q.1) x) x +
+        (dyadicCubeSet Q.val).indicator (fun _ => dyadicAverage F Q.val) x) x +
       Uᶜ.indicator F x) := by
     apply ae_of_all
     intro x
     by_cases hxU : x ∈ U
     · obtain ⟨Q, hQx⟩ := mem_iUnion.1 hxU
-      have hxmem : dyadicCubeMember D.cubes x := ⟨Q.1, Q.2, hQx⟩
-      have hchoose : Classical.choose hxmem = Q.1 := by
+      have hxmem : dyadicCubeMember D.cubes x := ⟨Q.val, Q.property, hQx⟩
+      have hchoose : Classical.choose hxmem = Q.val := by
         by_contra hne
         exact (Set.disjoint_left.1
           (D.cubes_pairwise_disjoint (Classical.choose_spec hxmem).1
-            Q.2 hne)) (Classical.choose_spec hxmem).2 hQx
-      have hgood : dyadicGoodPart F D.cubes x = dyadicAverage F Q.1 := by
+            Q.property hne)) (Classical.choose_spec hxmem).2 hQx
+      have hgood : dyadicGoodPart F D.cubes x = dyadicAverage F Q.val := by
         simp only [dyadicGoodPart, dite_eq_left hxmem]
         rw [hchoose]
       have hzero : ∀ R : {R // R ∈ D.cubes},
-          x ∉ dyadicCubeSet R.1 →
-            (dyadicCubeSet R.1).indicator
-              (fun _ => dyadicAverage F R.1) x = 0 := by
+          x ∉ dyadicCubeSet R.val →
+            (dyadicCubeSet R.val).indicator
+              (fun _ => dyadicAverage F R.val) x = 0 := by
         intro R hR
         exact Set.indicator_of_notMem hR _
       have huniq : ∀ R : {R // R ∈ D.cubes}, R ≠ Q →
-          x ∉ dyadicCubeSet R.1 := by
+          x ∉ dyadicCubeSet R.val := by
         intro R hRQ hxR
         exact (Set.disjoint_left.1
-          (D.cubes_pairwise_disjoint R.2 Q.2
+          (D.cubes_pairwise_disjoint R.property Q.property
             (Subtype.coe_ne_coe.mpr hRQ))) hxR hQx
       have hsum : ∑' R : {R // R ∈ D.cubes},
-          (dyadicCubeSet R.1).indicator
-            (fun _ => dyadicAverage F R.1) x = dyadicAverage F Q.1 := by
+          (dyadicCubeSet R.val).indicator
+            (fun _ => dyadicAverage F R.val) x = dyadicAverage F Q.val := by
         rw [tsum_eq_single Q]
         · exact Set.indicator_of_mem hQx _
         · intro R hRQ
@@ -107,18 +107,18 @@ theorem dyadic_good_part_memLp_two
         obtain ⟨Q, hQ, hQx⟩ := hxmem
         exact hxU (mem_iUnion.2 ⟨⟨Q, hQ⟩, hQx⟩)
       have hzero : ∀ R : {R // R ∈ D.cubes},
-          (dyadicCubeSet R.1).indicator
-            (fun _ => dyadicAverage F R.1) x = 0 := by
+          (dyadicCubeSet R.val).indicator
+            (fun _ => dyadicAverage F R.val) x = 0 := by
         intro R
         apply Set.indicator_of_notMem
         intro hxR
-        exact hxmem ⟨R.1, R.2, hxR⟩
+        exact hxmem ⟨R.val, R.property, hxR⟩
       have hsum : ∑' R : {R // R ∈ D.cubes},
-          (dyadicCubeSet R.1).indicator
-            (fun _ => dyadicAverage F R.1) x = 0 := by
+          (dyadicCubeSet R.val).indicator
+            (fun _ => dyadicAverage F R.val) x = 0 := by
         have hz : (fun R : {R // R ∈ D.cubes} =>
-            (dyadicCubeSet R.1).indicator
-              (fun _ => dyadicAverage F R.1) x) = fun _ => 0 := by
+            (dyadicCubeSet R.val).indicator
+              (fun _ => dyadicAverage F R.val) x) = fun _ => 0 := by
           funext R
           exact hzero R
         rw [hz]
@@ -128,7 +128,7 @@ theorem dyadic_good_part_memLp_two
         Set.indicator_of_notMem hxU, Set.indicator_of_mem hmemU]
       simp
   have hgmem : MemLp (fun x => U.indicator (fun x => ∑' Q : {Q // Q ∈ D.cubes},
-        (dyadicCubeSet Q.1).indicator (fun _ => dyadicAverage F Q.1) x) x +
+        (dyadicCubeSet Q.val).indicator (fun _ => dyadicAverage F Q.val) x) x +
       Uᶜ.indicator F x) (2 : ℝ≥0∞) volume := by
     have hFtop : dyadicL1Norm F < ∞ := by
       dsimp [dyadicL1Norm]
@@ -229,31 +229,31 @@ theorem dyadic_bad_part_memLp_two
     {F : Vec3 → ℝ} {level : ℝ} (D : CZDecomposition F level)
     (hF₂ : MemLp F (2 : ℝ≥0∞) volume)
     (Q : {Q // Q ∈ D.cubes}) :
-    MemLp (dyadicBadPart F Q.1) (2 : ℝ≥0∞) volume := by
-  have hmeas : MeasurableSet (dyadicCubeSet Q.1) :=
-    dyadicCube_measurable Q.1.scale Q.1.corner
-  have hvol : volume (dyadicCubeSet Q.1) ≠ ∞ := by
-    change volume (dyadicCube Q.1.scale Q.1.corner) ≠ ∞
+    MemLp (dyadicBadPart F Q.val) (2 : ℝ≥0∞) volume := by
+  have hmeas : MeasurableSet (dyadicCubeSet Q.val) :=
+    dyadicCube_measurable Q.val.scale Q.val.corner
+  have hvol : volume (dyadicCubeSet Q.val) ≠ ∞ := by
+    change volume (dyadicCube Q.val.scale Q.val.corner) ≠ ∞
     rw [volume_dyadicCube_eq_pow]
     exact ENNReal.ofReal_ne_top
   have hF' := hF₂.indicator hmeas.nullMeasurableSet
   have hc := memLp_indicator_const (2 : ℝ≥0∞) hmeas.nullMeasurableSet
-    (dyadicAverage F Q.1) (Or.inr hvol)
+    (dyadicAverage F Q.val) (Or.inr hvol)
   have hsub := hF'.sub hc
   convert hsub using 1
   funext x
-  by_cases hx : x ∈ dyadicCubeSet Q.1
+  by_cases hx : x ∈ dyadicCubeSet Q.val
   · simp [dyadicBadPart, Set.indicator_of_mem hx]
   · simp [dyadicBadPart, Set.indicator, hx]
 
 theorem dyadic_good_bad_decomposition_ae
     {F : Vec3 → ℝ} {level : ℝ} (D : CZDecomposition F level) :
     F =ᵐ[volume] (fun x => dyadicGoodPart F D.cubes x +
-      ∑' Q : {Q // Q ∈ D.cubes}, dyadicBadPart F Q.1 x) := by
+      ∑' Q : {Q // Q ∈ D.cubes}, dyadicBadPart F Q.val x) := by
   apply ae_of_all
   intro x
   change F x = dyadicGoodPart F D.cubes x +
-    ∑' Q : {Q // Q ∈ D.cubes}, dyadicBadPart F Q.1 x
+    ∑' Q : {Q // Q ∈ D.cubes}, dyadicBadPart F Q.val x
   by_cases hxmem : dyadicCubeMember D.cubes x
   · obtain ⟨Q, hQ, hQx⟩ := hxmem
     have hmem : dyadicCubeMember D.cubes x := ⟨Q, hQ, hQx⟩
@@ -267,16 +267,16 @@ theorem dyadic_good_bad_decomposition_ae
       simp only [dyadicGoodPart, dite_eq_left hmem]
       rw [hchoose]
     have hzero : ∀ R : {R // R ∈ D.cubes}, R ≠ Q' →
-        dyadicBadPart F R.1 x = 0 := by
+        dyadicBadPart F R.val x = 0 := by
       intro R hRQ
-      have hnot : x ∉ dyadicCubeSet R.1 := by
+      have hnot : x ∉ dyadicCubeSet R.val := by
         intro hxR
         exact (Set.disjoint_left.1
-          (D.cubes_pairwise_disjoint R.2 Q'.2
+          (D.cubes_pairwise_disjoint R.property Q'.property
             (Subtype.coe_ne_coe.mpr hRQ))) hxR hQx
       exact Set.indicator_of_notMem hnot _
     have hsum : ∑' R : {R // R ∈ D.cubes},
-        dyadicBadPart F R.1 x = dyadicBadPart F Q x := by
+        dyadicBadPart F R.val x = dyadicBadPart F Q x := by
       rw [tsum_eq_single Q']
       · intro R hRQ
         exact hzero R hRQ
@@ -285,15 +285,15 @@ theorem dyadic_good_bad_decomposition_ae
     rw [hgood, hsum, hbad]
     ring
   · have hzero : ∀ R : {R // R ∈ D.cubes},
-        dyadicBadPart F R.1 x = 0 := by
+        dyadicBadPart F R.val x = 0 := by
       intro R
       apply Set.indicator_of_notMem
       intro hxR
-      exact hxmem ⟨R.1, R.2, hxR⟩
+      exact hxmem ⟨R.val, R.property, hxR⟩
     have hsum : ∑' R : {R // R ∈ D.cubes},
-        dyadicBadPart F R.1 x = 0 := by
+        dyadicBadPart F R.val x = 0 := by
       have hz : (fun R : {R // R ∈ D.cubes} =>
-          dyadicBadPart F R.1 x) = fun _ => 0 := by
+          dyadicBadPart F R.val x) = fun _ => 0 := by
         funext R
         exact hzero R
       rw [hz]
@@ -372,42 +372,42 @@ theorem rieszSecond_bad_part_interface_of_cube
     {i j : Fin 3} {F : Vec3 → ℝ} {level : ℝ}
     (D : CZDecomposition F level)
     (hdata : ∀ Q : {Q // Q ∈ D.cubes},
-      IntegrableOn (dyadicBadPart F Q.1) (dyadicCubeSet Q.1) volume ∧
-      (∀ x ∈ (rieszSecondCubeStar Q.1)ᶜ,
+      IntegrableOn (dyadicBadPart F Q.val) (dyadicCubeSet Q.val) volume ∧
+      (∀ x ∈ (rieszSecondCubeStar Q.val)ᶜ,
         IntegrableOn (fun y => rieszSecondKernel i j (x - y) *
-          dyadicBadPart F Q.1 y) (dyadicCubeSet Q.1) volume) ∧
+          dyadicBadPart F Q.val y) (dyadicCubeSet Q.val) volume) ∧
       AEMeasurable (fun z : Vec3 × Vec3 =>
         ENNReal.ofReal |(rieszSecondKernel i j (z.1 - z.2) -
-          rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
-            dyadicBadPart F Q.1 z.2|)
-        ((volume.restrict (rieszSecondCubeStar Q.1)ᶜ).prod
-          (volume.restrict (dyadicCubeSet Q.1))) ∧
+          rieszSecondKernel i j (z.1 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
+            dyadicBadPart F Q.val z.2|)
+        ((volume.restrict (rieszSecondCubeStar Q.val)ᶜ).prod
+          (volume.restrict (dyadicCubeSet Q.val))) ∧
       AEMeasurable (fun z : Vec3 × Vec3 =>
         ENNReal.ofReal |(rieszSecondKernel i j (z.2 - z.1) -
-          rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.1.scale Q.1.corner)) *
-            dyadicBadPart F Q.1 z.1|)
-        ((volume.restrict (dyadicCubeSet Q.1)).prod
-          (volume.restrict (rieszSecondCubeStar Q.1)ᶜ))) :
+          rieszSecondKernel i j (z.2 - dyadicCubeCenter Q.val.scale Q.val.corner)) *
+            dyadicBadPart F Q.val z.1|)
+        ((volume.restrict (dyadicCubeSet Q.val)).prod
+          (volume.restrict (rieszSecondCubeStar Q.val)ᶜ))) :
     ∀ Q : {Q // Q ∈ D.cubes}, ∃ Tbad : Vec3 → ℝ,
-      (∀ x, Tbad x = ∫ y in dyadicCubeSet Q.1,
-        rieszSecondKernel i j (x - y) * dyadicBadPart F Q.1 y) ∧
+      (∀ x, Tbad x = ∫ y in dyadicCubeSet Q.val,
+        rieszSecondKernel i j (x - y) * dyadicBadPart F Q.val y) ∧
       AEMeasurable (fun x => ENNReal.ofReal |Tbad x|)
         (volume.restrict
-          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ) ∧
-      IntegrableOn Tbad (rieszSecondCubeStar Q.1)ᶜ volume ∧
-      (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ) ∧
+      IntegrableOn Tbad (rieszSecondCubeStar Q.val)ᶜ volume ∧
+      (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
         ENNReal.ofReal |Tbad x|) ≤
         ENNReal.ofReal (64 * Real.pi * rieszSecondKernelC₂) *
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x| := by
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x| := by
   intro Q
   obtain ⟨hb, hterm, hjoint, hjointSwap⟩ := hdata Q
   obtain ⟨Tbad, hTbad, hmeas, hIntegrable, hbound⟩ :=
-    rieszSecond_bad_cube_hormander (Q := Q.1)
-      (b := dyadicBadPart F Q.1) i j (D.bad_part_mean Q.2)
+    rieszSecond_bad_cube_hormander (Q := Q.val)
+      (b := dyadicBadPart F Q.val) i j (D.bad_part_mean Q.property)
       hb hterm hjoint hjointSwap
-  have hsubset : (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ ⊆
-      (rieszSecondCubeStar Q.1)ᶜ := by
+  have hsubset : (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ ⊆
+      (rieszSecondCubeStar Q.val)ᶜ := by
     intro x hx hxQ
     exact hx (mem_iUnion.2 ⟨Q, hxQ⟩)
   have hmeas' := hmeas.mono_measure
@@ -438,7 +438,7 @@ def rieszSecondL2CzCertificateOfInterfaces
     (hcountable : ∀ D : CZDecomposition F level, ∃ Tbad :
         {Q // Q ∈ D.cubes} → Vec3 → ℝ,
       (∀ᵐ x ∂(volume.restrict
-        (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+        (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
         (rieszSecondL2MeasurableOperator hL2 (MemLp.toLp F hF₂) x -
           rieszSecondL2MeasurableOperator hL2
             (MemLp.toLp (dyadicGoodPart F D.cubes)
@@ -447,13 +447,13 @@ def rieszSecondL2CzCertificateOfInterfaces
       (∀ Q : {Q // Q ∈ D.cubes},
         AEMeasurable (fun x => ENNReal.ofReal |Tbad Q x|)
           (volume.restrict
-            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ)) ∧
+            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ)) ∧
       (∀ Q : {Q // Q ∈ D.cubes},
-        (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+        (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
           ENNReal.ofReal |Tbad Q x|) ≤
           ENNReal.ofReal (64 * Real.pi * rieszSecondKernelC₂) *
-            ∫⁻ x in dyadicCubeSet Q.1,
-              ENNReal.ofReal |dyadicBadPart F Q.1 x|)) :
+            ∫⁻ x in dyadicCubeSet Q.val,
+              ENNReal.ofReal |dyadicBadPart F Q.val x|)) :
     RieszSecondL2CZCertificate hL2 F hF₂ level := by
   let A : ℝ := (dyadicL1Norm F).toReal
   have hnormtop : dyadicL1Norm F < ∞ := dyadicL1Norm_lt_top_of_integrable hF
@@ -503,27 +503,27 @@ def rieszSecondL2CzCertificateOfInterfaces
   have hbad : ∀ D, ∃ Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ,
       Integrable (B D) volume ∧
       (∀ᵐ x ∂(volume.restrict
-          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
         ENNReal.ofReal |B D x| ≤
           ∑' Q : {Q // Q ∈ D.cubes}, ENNReal.ofReal |Tbad Q x|) ∧
       (∀ Q : {Q // Q ∈ D.cubes},
         AEMeasurable (fun x => ENNReal.ofReal |Tbad Q x|)
           (volume.restrict
-            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ)) ∧
+            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ)) ∧
       (∀ Q : {Q // Q ∈ D.cubes},
-        (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+        (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
           ENNReal.ofReal |Tbad Q x|) ≤
           ENNReal.ofReal (64 * Real.pi * rieszSecondKernelC₂) *
-            ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |dyadicBadPart F Q.1 x|) := by
+            ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |dyadicBadPart F Q.val x|) := by
     intro D
-    let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1
+    let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val
     obtain ⟨Tbad, hcountable_eq, hmeas, hbridge⟩ := hcountable D
     have hU : MeasurableSet U := by
       dsimp [U]
       apply MeasurableSet.iUnion
       intro Q
-      exact measurableSet_rieszSecondCubeStar_assembly Q.1
+      exact measurableSet_rieszSecondCubeStar_assembly Q.val
     have hpoint : ∀ᵐ x ∂(volume.restrict Uᶜ),
         ENNReal.ofReal |B D x| ≤
           ∑' Q : {Q // Q ∈ D.cubes}, ENNReal.ofReal |Tbad Q x| := by
@@ -554,10 +554,10 @@ def rieszSecondL2CzCertificateOfInterfaces
       exact lt_of_le_of_lt (by
         calc
           volume U ≤ ∑' Q : {Q // Q ∈ D.cubes},
-              volume (rieszSecondCubeStar Q.1) := by
+              volume (rieszSecondCubeStar Q.val) := by
             dsimp [U]
             exact measure_iUnion_le
-              (s := fun Q : {Q // Q ∈ D.cubes} => rieszSecondCubeStar Q.1)
+              (s := fun Q : {Q // Q ∈ D.cubes} => rieszSecondCubeStar Q.val)
           _ ≤ ENNReal.ofReal (32 * Real.pi * Real.sqrt 3) *
               (dyadicL1Norm F / ENNReal.ofReal level) := hsum) hright
     have hBin : IntegrableOn (B D) U volume := by

@@ -33,8 +33,8 @@ variable {V E L J R K : Type} (W : Plan V E L J R K)
 private theorem portion (j : J) (s : I) :
     ∃ p u v, ∃ t : I, W.w j = u ++ p :: v ∧
       (s : ℝ) * ((W.w j).length : ℝ) = (v.length : ℝ) + (t : ℝ) :=
-  Model.Polygon.divide _ (W.positions_ne j) _ (mul_nonneg s.2.1 (Nat.cast_nonneg _))
-    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.2.2)
+  Model.Polygon.divide _ (W.positions_ne j) _ (mul_nonneg s.property.1 (Nat.cast_nonneg _))
+    (mul_le_of_le_one_left (Nat.cast_nonneg _) s.property.2)
 
 theorem space_based [Finite V] [Finite E] [Finite J] [Finite K] [Finite L]
     [Nonempty V] : ∃ S : Space.{u} W, ∀ i, S.f (S.A.base (S.G.point i)).val = S.B.pt.val := by
@@ -53,7 +53,7 @@ theorem space_based [Finite V] [Finite E] [Finite J] [Finite K] [Finite L]
       W.word_interval B j.1 p u v word t s time]
   let l : C(A.disks.lower, B.stage.carrier) :=
     ⟨fun x => (f (A.base.symm x)).val,
-      continuous_subtype_val.comp (f.continuous.comp A.base.symm.continuous)⟩
+      continuous_subtypeVal.comp (f.continuous.comp A.base.symm.continuous)⟩
   let d (i : K) := B.disks.chart (W.face.symm i).1
   have rim (i : K) (z : Disk 2) (hz : ‖z.val‖ = 1) :
       d i z = l ⟨A.disks.chart i z, A.disks.boundary i z hz⟩ := by

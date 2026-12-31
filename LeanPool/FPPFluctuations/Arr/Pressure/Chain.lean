@@ -29,16 +29,16 @@ namespace FPPFluctuations.Arr
 private theorem lintegral_pressure_colored {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {k b : ℕ} (hb : 0 < b) (color : Fin k → Fin b)
     (f : Fin k → Ω → ℝ) (hf : ∀ i, Measurable (f i))
-    (hind : ∀ c : Fin b, iIndepFun (fun i : {i // color i = c} => f i.1) P) :
+    (hind : ∀ c : Fin b, iIndepFun (fun i : {i // color i = c} => f i.val) P) :
     (∫⁻ ω, ENNReal.ofReal (Real.exp (∑ i, f i ω)) ∂P) ≤
       ∏ i, (∫⁻ ω, ENNReal.ofReal (Real.exp ((b : ℝ) * f i ω)) ∂P) ^ ((b : ℝ)⁻¹) := by
   classical
   have hb' : (0 : ℝ) < b := by exact_mod_cast hb
   let G (i : Fin k) (ω : Ω) := ENNReal.ofReal (Real.exp ((b : ℝ) * f i ω))
-  let H (c : Fin b) (ω : Ω) := ∏ i : {i // color i = c}, G i.1 ω
+  let H (c : Fin b) (ω : Ω) := ∏ i : {i // color i = c}, G i.val ω
   have hG (i) : Measurable (G i) := ((hf i).const_mul _).exp.ennreal_ofReal
   have hH (c) : Measurable (H c) :=
-    Finset.measurable_fun_prod _ fun i _ => hG i.1
+    Finset.measurable_fun_prod _ fun i _ => hG i.val
   have hweight : (∑ _c : Fin b, (b : ℝ)⁻¹) = 1 := by
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_inv_cancel₀ hb'.ne']
   have hsplit (ω : Ω) :
@@ -53,11 +53,11 @@ private theorem lintegral_pressure_colored {Ω : Type*} [MeasurableSpace Ω] {P 
       ← Real.exp_mul, mul_assoc ((b : ℝ)), mul_comm (f i ω), ← mul_assoc, mul_inv_cancel₀ hb'.ne',
       one_mul]
   have hfactor (c : Fin b) :
-      (∫⁻ ω, H c ω ∂P) = ∏ i : {i // color i = c}, ∫⁻ ω, G i.1 ω ∂P := by
+      (∫⁻ ω, H c ω ∂P) = ∏ i : {i // color i = c}, ∫⁻ ω, G i.val ω ∂P := by
     apply lintegral_prod_eq_prod_lintegral_of_indepFun
     · exact (hind c).comp (fun _ x => ENNReal.ofReal (Real.exp ((b : ℝ) * x)))
         (fun _ => (measurable_id.const_mul _).exp.ennreal_ofReal)
-    · exact fun i => hG i.1
+    · exact fun i => hG i.val
   simp_rw [hsplit]
   refine (ENNReal.lintegral_prod_norm_pow_le univ (fun c _ => (hH c).aemeasurable)
     hweight (fun _ _ => inv_nonneg.mpr hb'.le)).trans_eq ?_
@@ -86,7 +86,7 @@ theorem lintegral_pressure_chain_colored {Ω : Type*} [MeasurableSpace Ω] (P : 
  {k b : ℕ} (hb : 0 < b) (color : Fin k → Fin b)
     (Y : Fin k → ℤ → ℤ → Ω → ℝ) (hY : ∀ i j j', Measurable (Y i j j'))
     (hind : ∀ (c : Fin b) (js : Fin (k + 1) → ℤ),
-      iIndepFun (fun i : {i // color i = c} => Y i.1 (js i.1.castSucc) (js i.1.succ)) P)
+      iIndepFun (fun i : {i // color i = c} => Y i.val (js i.val.castSucc) (js i.val.succ)) P)
     (a θ : ℝ) (hθ : 0 ≤ θ) (g : ℤ → ℝ≥0∞)
     (hg : ∀ i j j', ∫⁻ ω, ENNReal.ofReal (Real.exp (b * θ * (a - Y i j j' ω))) ∂P ≤ g (j' - j))
     (T : Ω → ℝ)
@@ -143,9 +143,9 @@ theorem lintegral_exp_chain_le_tsum {Ω : Type*} {mΩ : MeasurableSpace Ω} (P :
     a θ hθ g hg T (Eventually.of_forall hT)
   rw [iIndepFun_iff_iIndep]
   let e (i : {i // color i = c}) : {i : Fin k // (i : ℕ) % b = c.val} :=
-    ⟨i.1, congrArg Fin.val i.2⟩
+    ⟨i.val, congrArg Fin.val i.property⟩
   refine iIndep_of_iIndep_of_le ((hind c.val).precomp (g := e) (fun _ _ he => Subtype.ext
-    (congrArg (fun q : {i : Fin k // (i : ℕ) % b = c.val} => q.1) he))) ?_
-  exact fun i => (hY i.1 _ _).comap_le
+    (congrArg (fun q : {i : Fin k // (i : ℕ) % b = c.val} => q.val) he))) ?_
+  exact fun i => (hY i.val _ _).comap_le
 
 end FPPFluctuations.Arr

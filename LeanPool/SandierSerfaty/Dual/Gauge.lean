@@ -99,7 +99,7 @@ theorem abs_gaugeLin_le' (hq : q ∈ P) (w : ℂ) : |gaugeLin p q w| ≤ ‖w‖
 theorem bddAbove_gaugeLin (w : ℂ) : BddAbove (range fun q : P => gaugeLin p q w) := by
   refine ⟨‖w‖ / d₀, ?_⟩
   rintro _ ⟨q, rfl⟩
-  exact (le_abs_self _).trans (abs_gaugeLin_le' hS hp q.2 w)
+  exact (le_abs_self _).trans (abs_gaugeLin_le' hS hp q.property w)
 
 theorem gaugeLin_le_gauge (hq : q ∈ P) (w : ℂ) : gaugeLin p q w ≤ gauge P p w :=
   le_ciSup (f := fun q : P => gaugeLin p q w) (bddAbove_gaugeLin hS hp w) ⟨q, hq⟩
@@ -112,7 +112,7 @@ theorem gauge_le_iff {c : ℝ} (w : ℂ) : gauge P p w ≤ c ↔ ∀ q ∈ P, ga
   have : Nonempty P := ⟨⟨p, hp⟩⟩
   unfold gauge
   rw [ciSup_le_iff (bddAbove_gaugeLin hS hp w)]
-  exact ⟨fun h q hq => h ⟨q, hq⟩, fun h q => h q q.2⟩
+  exact ⟨fun h q hq => h ⟨q, hq⟩, fun h q => h q q.property⟩
 
 theorem gauge_le_norm_div (w : ℂ) : gauge P p w ≤ ‖w‖ / d₀ := by
   rw [gauge_le_iff hS hp]

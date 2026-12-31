@@ -36,7 +36,7 @@ noncomputable def cleanCycleFactors
     (h : Equiv.Perm (Fin n)) : Finset h.cycleFactorsFinset := by
   classical
   exact Finset.univ.filter fun c ↦
-    (c : Equiv.Perm (Fin n)).support.card = 2 ∧
+    (c : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
       cycleGoodCount η P h c = 2
 
 theorem cleanCycleFactors_card
@@ -48,7 +48,7 @@ theorem cleanCycleFactors_card
   calc
     (cleanCycleFactors η P h).card =
         ∑ c : h.cycleFactorsFinset,
-          if (c : Equiv.Perm (Fin n)).support.card = 2 ∧
+          if (c : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
               cycleGoodCount η P h c = 2 then 1 else 0 := by
       simp [cleanCycleFactors]
     _ = ∑ c : h.cycleFactorsFinset, cleanCycleIndicator η P h c := by
@@ -59,11 +59,11 @@ theorem cleanCycleFactors_card
 theorem cleanCycleFactor_property
     {n : ℕ} {η : ℝ} {P : Matrix (Fin n) (Fin n) ℝ}
     {h : Equiv.Perm (Fin n)} (c : cleanCycleFactors η P h) :
-    (c.1 : Equiv.Perm (Fin n)).support.card = 2 ∧
-      cycleGoodCount η P h c.1 = 2 := by
-  have hc := c.2
-  change c.1 ∈ Finset.univ.filter (fun d : h.cycleFactorsFinset ↦
-    (d : Equiv.Perm (Fin n)).support.card = 2 ∧
+    (c.val : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
+      cycleGoodCount η P h c.val = 2 := by
+  have hc := c.property
+  change c.val ∈ Finset.univ.filter (fun d : h.cycleFactorsFinset ↦
+    (d : Equiv.Perm (Fin n)).supportFinset.card = 2 ∧
       cycleGoodCount η P h d = 2) at hc
   exact (Finset.mem_filter.mp hc).2
 
@@ -72,22 +72,22 @@ noncomputable def cleanCycleRow
     {n : ℕ} {η : ℝ} {P : Matrix (Fin n) (Fin n) ℝ}
     {h : Equiv.Perm (Fin n)} (c : cleanCycleFactors η P h) :
     Fin 2 → Fin n := fun k ↦
-  ((c.1 : Equiv.Perm (Fin n)).support.orderIsoOfFin
-    (cleanCycleFactor_property c).1 k).1
+  ((c.val : Equiv.Perm (Fin n)).supportFinset.orderIsoOfFin
+    (cleanCycleFactor_property c).1 k).val
 
 theorem cleanCycleRow_mem_support
     {n : ℕ} {η : ℝ} {P : Matrix (Fin n) (Fin n) ℝ}
     {h : Equiv.Perm (Fin n)} (c : cleanCycleFactors η P h) (k : Fin 2) :
-    cleanCycleRow c k ∈ (c.1 : Equiv.Perm (Fin n)).support := by
-  exact ((c.1 : Equiv.Perm (Fin n)).support.orderIsoOfFin
-    (cleanCycleFactor_property c).1 k).2
+    cleanCycleRow c k ∈ (c.val : Equiv.Perm (Fin n)).supportFinset := by
+  exact ((c.val : Equiv.Perm (Fin n)).supportFinset.orderIsoOfFin
+    (cleanCycleFactor_property c).1 k).property
 
 theorem cleanCycleRow_injective
     {n : ℕ} {η : ℝ} {P : Matrix (Fin n) (Fin n) ℝ}
     {h : Equiv.Perm (Fin n)} (c : cleanCycleFactors η P h) :
     Function.Injective (cleanCycleRow c) := by
   intro k l hkl
-  apply ((c.1 : Equiv.Perm (Fin n)).support.orderIsoOfFin
+  apply ((c.val : Equiv.Perm (Fin n)).supportFinset.orderIsoOfFin
     (cleanCycleFactor_property c).1).injective
   exact Subtype.ext hkl
 
@@ -105,8 +105,8 @@ theorem cleanCycleRow_mem_goodRows
     cleanCycleRow c k ∈ goodRows η P := by
   have hcard := cleanCycleFactor_property c
   have hinter :
-      (c.1 : Equiv.Perm (Fin n)).support ∩ goodRows η P =
-        (c.1 : Equiv.Perm (Fin n)).support := by
+      (c.val : Equiv.Perm (Fin n)).supportFinset ∩ goodRows η P =
+        (c.val : Equiv.Perm (Fin n)).supportFinset := by
     apply Finset.eq_of_subset_of_card_le Finset.inter_subset_left
     rw [hcard.1]
     simpa [cycleGoodCount] using hcard.2.symm.le
@@ -124,13 +124,13 @@ theorem cleanCycle_core_columns
     let s := cleanCycleRow c 1
     r ≠ s ∧ f r ≠ g r ∧ f r = g s ∧ g r = f s := by
   let h := alternatingRowPerm f g
-  let q : Equiv.Perm (Fin n) := c.1
+  let q : Equiv.Perm (Fin n) := c.val
   let r := cleanCycleRow c 0
   let s := cleanCycleRow c 1
   have hrs : r ≠ s := cleanCycleRows_ne c
-  have hrq : r ∈ q.support := cleanCycleRow_mem_support c 0
-  have hsq : s ∈ q.support := cleanCycleRow_mem_support c 1
-  have hpair : q.support = {r, s} := by
+  have hrq : r ∈ q.supportFinset := cleanCycleRow_mem_support c 0
+  have hsq : s ∈ q.supportFinset := cleanCycleRow_mem_support c 1
+  have hpair : q.supportFinset = {r, s} := by
     symm
     apply Finset.eq_of_subset_of_card_le
     · intro i hi
@@ -138,15 +138,15 @@ theorem cleanCycle_core_columns
       rcases hi with rfl | rfl
       · exact hrq
       · exact hsq
-    · have hqcard : q.support.card = 2 := (cleanCycleFactor_property c).1
+    · have hqcard : q.supportFinset.card = 2 := (cleanCycleFactor_property c).1
       simp [hrs, hqcard]
-  have hqr_ne : q r ≠ r := Equiv.Perm.mem_support.mp hrq
-  have hqs_ne : q s ≠ s := Equiv.Perm.mem_support.mp hsq
-  have hqr_mem : q r ∈ q.support := by
-    rw [Equiv.Perm.mem_support]
+  have hqr_ne : q r ≠ r := Equiv.Perm.mem_supportFinset_iff.mp hrq
+  have hqs_ne : q s ≠ s := Equiv.Perm.mem_supportFinset_iff.mp hsq
+  have hqr_mem : q r ∈ q.supportFinset := by
+    rw [Equiv.Perm.mem_supportFinset_iff]
     exact mt q.injective.eq_iff.mp hqr_ne
-  have hqs_mem : q s ∈ q.support := by
-    rw [Equiv.Perm.mem_support]
+  have hqs_mem : q s ∈ q.supportFinset := by
+    rw [Equiv.Perm.mem_supportFinset_iff]
     exact mt q.injective.eq_iff.mp hqs_ne
   have hqr : q r = s := by
     rw [hpair] at hqr_mem
@@ -156,7 +156,7 @@ theorem cleanCycle_core_columns
     rw [hpair] at hqs_mem
     simp only [Finset.mem_insert, Finset.mem_singleton] at hqs_mem
     exact hqs_mem.resolve_right hqs_ne
-  have hfactor := Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.1.2
+  have hfactor := Equiv.Perm.mem_cycleFactorsFinset_iff.mp c.val.property
   have hhr : h r = s := by
     rw [← hfactor.2 r hrq, hqr]
   have hhs : h s = r := by
@@ -227,22 +227,22 @@ theorem cleanCycleWeightedCost_eq_support_sum
     (U : Matrix (Fin n) (Fin n) ℝ)
     (c : cleanCycleFactors η P (alternatingRowPerm f g)) :
     cleanCycleWeightedCost U c =
-      ∑ i ∈ (c.1 : Equiv.Perm (Fin n)).support,
+      ∑ i ∈ (c.val : Equiv.Perm (Fin n)).supportFinset,
         encodedCoreRowTransferCost f g P U i := by
-  let e := (c.1 : Equiv.Perm (Fin n)).support.orderIsoOfFin
+  let e := (c.val : Equiv.Perm (Fin n)).supportFinset.orderIsoOfFin
     (cleanCycleFactor_property c).1
   unfold cleanCycleWeightedCost
   calc
     (∑ k : Fin 2, encodedCoreRowTransferCost f g P U (cleanCycleRow c k)) =
-        ∑ i : (c.1 : Equiv.Perm (Fin n)).support,
-          encodedCoreRowTransferCost f g P U i.1 := by
+        ∑ i : (c.val : Equiv.Perm (Fin n)).supportFinset,
+          encodedCoreRowTransferCost f g P U i.val := by
       exact Equiv.sum_comp e.toEquiv
-        (fun i : (c.1 : Equiv.Perm (Fin n)).support ↦
-          encodedCoreRowTransferCost f g P U i.1)
-    _ = ∑ i ∈ (c.1 : Equiv.Perm (Fin n)).support,
+        (fun i : (c.val : Equiv.Perm (Fin n)).supportFinset ↦
+          encodedCoreRowTransferCost f g P U i.val)
+    _ = ∑ i ∈ (c.val : Equiv.Perm (Fin n)).supportFinset,
           encodedCoreRowTransferCost f g P U i := by
       simpa using Finset.sum_coe_sort
-        (c.1 : Equiv.Perm (Fin n)).support
+        (c.val : Equiv.Perm (Fin n)).supportFinset
         (encodedCoreRowTransferCost f g P U)
 
 theorem encodedCoreRowTransferCost_nonneg
@@ -275,7 +275,7 @@ theorem sum_cleanCycleWeightedCost_le_coreTransferCost
         (fun i j ↦ transferU τ (X i) j) := by
   let S := cleanCycleFactors η P (alternatingRowPerm f g)
   let t : (alternatingRowPerm f g).cycleFactorsFinset → Finset (Fin n) :=
-    fun c ↦ (c : Equiv.Perm (Fin n)).support
+    fun c ↦ (c : Equiv.Perm (Fin n)).supportFinset
   let w : Fin n → ℝ := fun i ↦ encodedCoreRowTransferCost f g P
     (fun a b ↦ transferU τ (X a) b) i
   have hpair : (↑S : Set (alternatingRowPerm f g).cycleFactorsFinset).PairwiseDisjoint t := by
@@ -285,11 +285,11 @@ theorem sum_cleanCycleWeightedCost_le_coreTransferCost
       apply hcd
       exact Subtype.ext heq
     exact (alternatingRowPerm f g).cycleFactorsFinset_pairwise_disjoint
-      c.2 d.2 hcd' |>.disjoint_support
-  have hunion : (∑ c : S, ∑ i ∈ t c.1, w i) =
+      c.property d.property hcd' |>.disjoint_supportFinset
+  have hunion : (∑ c : S, ∑ i ∈ t c.val, w i) =
       ∑ i ∈ S.biUnion t, w i := by
     calc
-      (∑ c : S, ∑ i ∈ t c.1, w i) =
+      (∑ c : S, ∑ i ∈ t c.val, w i) =
           ∑ c ∈ S, ∑ i ∈ t c, w i := by
         simpa using Finset.sum_coe_sort S (fun c ↦ ∑ i ∈ t c, w i)
       _ = ∑ i ∈ S.biUnion t, w i := (Finset.sum_biUnion hpair).symm
@@ -297,7 +297,7 @@ theorem sum_cleanCycleWeightedCost_le_coreTransferCost
     (fun a b => transferU τ (X a) b) c) ≤ ∑ i, w i
   simp_rw [cleanCycleWeightedCost_eq_support_sum
     (fun a b => transferU τ (X a) b)]
-  change (∑ c : S, ∑ i ∈ t c.1, w i) ≤ ∑ i, w i
+  change (∑ c : S, ∑ i ∈ t c.val, w i) ≤ ∑ i, w i
   rw [hunion]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
     (fun i _ _ ↦ encodedCoreRowTransferCost_nonneg hτ hP hXint f g i)
@@ -577,11 +577,11 @@ abbrev RowPair (n : ℕ) := {q : Finset (Fin n) // q.card = 2}
 
 /-- Enumerates the two rows of a row pair through their increasing finite-set order isomorphism. -/
 def rowPairRow {n : ℕ} (q : RowPair n) : Fin 2 → Fin n :=
-  fun k ↦ (q.1.orderIsoOfFin q.2 k).1
+  fun k ↦ (q.val.orderIsoOfFin q.property k).val
 
 /-- Requires distinct selected row pairs to have disjoint underlying row sets. -/
 def IsRowMatching {n : ℕ} (M : Finset (RowPair n)) : Prop :=
-  (↑M : Set (RowPair n)).PairwiseDisjoint fun q ↦ q.1
+  (↑M : Set (RowPair n)).PairwiseDisjoint fun q ↦ q.val
 
 /-- Assigns a row pair the nonnegative part of its logarithmic pair gain. -/
 noncomputable def rowPairWeight
@@ -703,7 +703,7 @@ noncomputable def cleanCycleRowPair
     {n : ℕ} {η : ℝ} {P : Matrix (Fin n) (Fin n) ℝ}
     {f g : Equiv.Perm (Fin n)}
     (c : cleanCycleFactors η P (alternatingRowPerm f g)) : RowPair n :=
-  ⟨(c.1 : Equiv.Perm (Fin n)).support,
+  ⟨(c.val : Equiv.Perm (Fin n)).supportFinset,
     (cleanCycleFactor_property c).1⟩
 
 theorem rowPairRow_cleanCycleRowPair
@@ -722,14 +722,14 @@ theorem cleanCycleRowPair_injective
   intro c d heq
   apply Subtype.ext
   by_contra hcd
-  have hcd' : (c.1 : Equiv.Perm (Fin n)) ≠ d.1 := by
+  have hcd' : (c.val : Equiv.Perm (Fin n)) ≠ d.val := by
     intro h
     apply hcd
     exact Subtype.ext h
   have hdisj := (alternatingRowPerm f g).cycleFactorsFinset_pairwise_disjoint
-    c.1.2 d.1.2 hcd' |>.disjoint_support
-  have hsupp : (c.1 : Equiv.Perm (Fin n)).support =
-      (d.1 : Equiv.Perm (Fin n)).support := congrArg Subtype.val heq
+    c.val.property d.val.property hcd' |>.disjoint_supportFinset
+  have hsupp : (c.val : Equiv.Perm (Fin n)).supportFinset =
+      (d.val : Equiv.Perm (Fin n)).supportFinset := congrArg Subtype.val heq
   have hr := cleanCycleRow_mem_support c 0
   exact (Finset.disjoint_left.mp hdisj) hr (by rwa [← hsupp])
 
@@ -752,12 +752,12 @@ theorem successfulRowPairs_isRowMatching
     intro heq
     subst d
     exact hqq' rfl
-  have hcd' : (c.1 : Equiv.Perm (Fin n)) ≠ d.1 := by
+  have hcd' : (c.val : Equiv.Perm (Fin n)) ≠ d.val := by
     intro heq
     apply hcd
     exact Subtype.ext (Subtype.ext heq)
   exact (alternatingRowPerm f g).cycleFactorsFinset_pairwise_disjoint
-    c.1.2 d.1.2 hcd' |>.disjoint_support
+    c.val.property d.val.property hcd' |>.disjoint_supportFinset
 
 theorem successfulRowPairs_weight_eq
     {n : ℕ} {κ τ η : ℝ}
@@ -1028,13 +1028,13 @@ theorem nearCase_maximumMatchingGain_ge_threeEighths
   nlinarith
 
 theorem rowPairRow_mem
-    {n : ℕ} (q : RowPair n) (k : Fin 2) : rowPairRow q k ∈ q.1 := by
-  exact (q.1.orderIsoOfFin q.2 k).2
+    {n : ℕ} (q : RowPair n) (k : Fin 2) : rowPairRow q k ∈ q.val := by
+  exact (q.val.orderIsoOfFin q.property k).property
 
 theorem rowPairRow_injective
     {n : ℕ} (q : RowPair n) : Function.Injective (rowPairRow q) := by
   intro k l hkl
-  apply (q.1.orderIsoOfFin q.2).injective
+  apply (q.val.orderIsoOfFin q.property).injective
   exact Subtype.ext hkl
 
 theorem rowPairRow_ne
@@ -1046,7 +1046,7 @@ theorem rowPairRow_ne
 /-- Takes the union of all rows occurring in the selected row pairs. -/
 noncomputable def matchingRows
     {n : ℕ} (M : Finset (RowPair n)) : Finset (Fin n) :=
-  M.biUnion fun q ↦ q.1
+  M.biUnion fun q ↦ q.val
 
 /-- The subtype of rows absent from all selected row pairs. -/
 abbrev UnmatchedRow {n : ℕ} (M : Finset (RowPair n)) :=
@@ -1066,8 +1066,8 @@ def matchingClusterSize
 noncomputable def matchingRowMap
     {n : ℕ} (M : Finset (RowPair n)) :
     (Σ c : MatchingCluster M, Fin (matchingClusterSize c)) → Fin n
-  | ⟨Sum.inl q, k⟩ => rowPairRow q.1 k
-  | ⟨Sum.inr i, _⟩ => i.1
+  | ⟨Sum.inl q, k⟩ => rowPairRow q.val k
+  | ⟨Sum.inr i, _⟩ => i.val
 
 theorem matchingRowMap_bijective
     {n : ℕ} {M : Finset (RowPair n)} (hM : IsRowMatching M) :
@@ -1076,31 +1076,31 @@ theorem matchingRowMap_bijective
   · rintro ⟨c, k⟩ ⟨d, l⟩ heq
     rcases c with q | i <;> rcases d with q' | i'
     · change Fin 2 at k l
-      change rowPairRow q.1 k = rowPairRow q'.1 l at heq
+      change rowPairRow q.val k = rowPairRow q'.val l at heq
       have hqq : q = q' := by
         by_contra hne
-        have hne' : q.1 ≠ q'.1 := by
+        have hne' : q.val ≠ q'.val := by
           intro h
           exact hne (Subtype.ext h)
-        have hdisj := hM q.2 q'.2 hne'
+        have hdisj := hM q.property q'.property hne'
         exact (Finset.disjoint_left.mp hdisj)
-          (rowPairRow_mem q.1 k) (by rw [heq]; exact rowPairRow_mem q'.1 l)
+          (rowPairRow_mem q.val k) (by rw [heq]; exact rowPairRow_mem q'.val l)
       subst q'
-      have hkl : k = l := rowPairRow_injective q.1 heq
+      have hkl : k = l := rowPairRow_injective q.val heq
       subst l
       rfl
     · change Fin 2 at k
-      change rowPairRow q.1 k = i'.1 at heq
-      have hmatched : rowPairRow q.1 k ∈ matchingRows M := by
-        exact Finset.mem_biUnion.mpr ⟨q.1, q.2, rowPairRow_mem q.1 k⟩
-      have : i'.1 ∈ matchingRows M := by rwa [← heq]
-      exact False.elim (i'.2 this)
+      change rowPairRow q.val k = i'.val at heq
+      have hmatched : rowPairRow q.val k ∈ matchingRows M := by
+        exact Finset.mem_biUnion.mpr ⟨q.val, q.property, rowPairRow_mem q.val k⟩
+      have : i'.val ∈ matchingRows M := by rwa [← heq]
+      exact False.elim (i'.property this)
     · change Fin 2 at l
-      change i.1 = rowPairRow q'.1 l at heq
-      have hmatched : rowPairRow q'.1 l ∈ matchingRows M := by
-        exact Finset.mem_biUnion.mpr ⟨q'.1, q'.2, rowPairRow_mem q'.1 l⟩
-      have : i.1 ∈ matchingRows M := by rwa [heq]
-      exact False.elim (i.2 this)
+      change i.val = rowPairRow q'.val l at heq
+      have hmatched : rowPairRow q'.val l ∈ matchingRows M := by
+        exact Finset.mem_biUnion.mpr ⟨q'.val, q'.property, rowPairRow_mem q'.val l⟩
+      have : i.val ∈ matchingRows M := by rwa [heq]
+      exact False.elim (i.property this)
     · have hii : i = i' := Subtype.ext heq
       subst i'
       change Fin 1 at k l
@@ -1111,7 +1111,7 @@ theorem matchingRowMap_bijective
     by_cases hi : i ∈ matchingRows M
     · obtain ⟨q, hqM, hiq⟩ := Finset.mem_biUnion.mp hi
       let qM : M := ⟨q, hqM⟩
-      obtain ⟨k, hk⟩ := (q.1.orderIsoOfFin q.2).surjective ⟨i, hiq⟩
+      obtain ⟨k, hk⟩ := (q.val.orderIsoOfFin q.property).surjective ⟨i, hiq⟩
       exact ⟨⟨Sum.inl qM, k⟩, by exact congrArg Subtype.val hk⟩
     · let k : Fin (matchingClusterSize (Sum.inr ⟨i, hi⟩ : MatchingCluster M)) :=
         ⟨0, by simp [matchingClusterSize]⟩
@@ -1154,27 +1154,27 @@ theorem rowClusteringOfMatching_singletonPairs
 theorem singletonClusterRow_rowClusteringOfMatching
     {n : ℕ} (M : Finset (RowPair n)) (hM : IsRowMatching M)
     (i : UnmatchedRow M) :
-    singletonClusterRow (rowClusteringOfMatching M hM) (Sum.inr i) rfl = i.1 := by
+    singletonClusterRow (rowClusteringOfMatching M hM) (Sum.inr i) rfl = i.val := by
   rfl
 
 theorem pairClusterRow_rowClusteringOfMatching
     {n : ℕ} (M : Finset (RowPair n)) (hM : IsRowMatching M)
     (q : M) (k : Fin 2) :
     pairClusterRow (rowClusteringOfMatching M hM) (Sum.inl q) rfl k =
-      rowPairRow q.1 k := by
+      rowPairRow q.val k := by
   rfl
 
 theorem rowClusteringOfMatching_rows_pair
     {n : ℕ} (M : Finset (RowPair n)) (hM : IsRowMatching M)
     (q : M) (k : Fin 2) :
     (rowClusteringOfMatching M hM).rows ⟨Sum.inl q, k⟩ =
-      rowPairRow q.1 k := by
+      rowPairRow q.val k := by
   rfl
 
 theorem rowClusteringOfMatching_rows_singleton
     {n : ℕ} (M : Finset (RowPair n)) (hM : IsRowMatching M)
     (i : UnmatchedRow M) (k : Fin 1) :
-    (rowClusteringOfMatching M hM).rows ⟨Sum.inr i, k⟩ = i.1 := by
+    (rowClusteringOfMatching M hM).rows ⟨Sum.inr i, k⟩ = i.val := by
   have hk : k = 0 := Subsingleton.elim _ _
   subst k
   rfl
@@ -1236,7 +1236,7 @@ noncomputable def matchingClusterLogGain
     {n : ℕ} (A X : Matrix (Fin n) (Fin n) ℝ)
     {M : Finset (RowPair n)} : MatchingCluster M → ℝ
   | Sum.inl q => Real.log
-      (pairGain A X (rowPairRow q.1 0) (rowPairRow q.1 1))
+      (pairGain A X (rowPairRow q.val 0) (rowPairRow q.val 1))
   | Sum.inr _ => 0
 
 theorem sum_matchingClusterLogGain_eq_rowMatchingWeight
@@ -1252,7 +1252,7 @@ theorem sum_matchingClusterLogGain_eq_rowMatchingWeight
   rw [hzero, add_zero]
   calc
     (∑ q : M, Real.log
-        (pairGain A X (rowPairRow q.1 0) (rowPairRow q.1 1))) =
+        (pairGain A X (rowPairRow q.val 0) (rowPairRow q.val 1))) =
         ∑ q ∈ M, Real.log
           (pairGain A X (rowPairRow q 0) (rowPairRow q 1)) :=
       by
@@ -1278,23 +1278,23 @@ theorem paperClusterFactor_rowClusteringOfMatching
         ∏ k, singletonFactor A X
           ((rowClusteringOfMatching M hM).rows ⟨c, k⟩) := by
   rcases c with q | i
-  · change pairCertificateValue A X (rowPairRow q.1 0) (rowPairRow q.1 1) = _
+  · change pairCertificateValue A X (rowPairRow q.val 0) (rowPairRow q.val 1) = _
     rw [pairCertificateValue_eq_exp_logGain_mul_singletons hcard hA hX hXpos
-      (rowPairRow q.1 0) (rowPairRow q.1 1) (rowPairRow_ne q.1)
-      (hpositive q.1 q.2)]
+      (rowPairRow q.val 0) (rowPairRow q.val 1) (rowPairRow_ne q.val)
+      (hpositive q.val q.property)]
     rw [matchingClusterLogGain]
-    change Real.exp (Real.log (pairGain A X (rowPairRow q.1 0) (rowPairRow q.1 1))) *
-      (singletonFactor A X (rowPairRow q.1 0) * singletonFactor A X (rowPairRow q.1 1)) =
-      Real.exp (Real.log (pairGain A X (rowPairRow q.1 0) (rowPairRow q.1 1))) *
-        ∏ k : Fin 2, singletonFactor A X (rowPairRow q.1 k)
+    change Real.exp (Real.log (pairGain A X (rowPairRow q.val 0) (rowPairRow q.val 1))) *
+      (singletonFactor A X (rowPairRow q.val 0) * singletonFactor A X (rowPairRow q.val 1)) =
+      Real.exp (Real.log (pairGain A X (rowPairRow q.val 0) (rowPairRow q.val 1))) *
+        ∏ k : Fin 2, singletonFactor A X (rowPairRow q.val k)
     have hprod := Fin.prod_univ_two (fun k : Fin 2 ↦
-      singletonFactor A X (rowPairRow q.1 k))
+      singletonFactor A X (rowPairRow q.val k))
     exact congrArg (Real.exp
-      (Real.log (pairGain A X (rowPairRow q.1 0) (rowPairRow q.1 1))) * ·)
+      (Real.log (pairGain A X (rowPairRow q.val 0) (rowPairRow q.val 1))) * ·)
       hprod.symm
-  · change singletonFactor A X i.1 = _
-    change singletonFactor A X i.1 = Real.exp 0 *
-      ∏ _k : Fin 1, singletonFactor A X i.1
+  · change singletonFactor A X i.val = _
+    change singletonFactor A X i.val = Real.exp 0 *
+      ∏ _k : Fin 1, singletonFactor A X i.val
     simp
 
 theorem prod_paperClusterFactor_rowClusteringOfMatching

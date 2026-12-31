@@ -65,7 +65,7 @@ private def ThreefoldHomology.originalRegularInclusion :
 
 private def ThreefoldHomology.overlapToRegularFamily (i : SpecialPeriods.Threefold.Puncture) :
     C(SpecialPeriods.Threefold.RegularOverlap i, SpecialPeriods.Threefold.SpecialRegularFamily) :=
-  (originalRegularPatchHomeomorph.symm :
+  (originalRegularPatchHomeomorph.symm.toContinuousMap :
         C(SpecialPeriods.Threefold.liftedPatch Option.none,
           SpecialPeriods.Threefold.SpecialRegularFamily)).comp
     (ContinuousMap.inclusion
@@ -77,7 +77,7 @@ private def ThreefoldHomology.overlapToRegularFamily (i : SpecialPeriods.Threefo
 private def ThreefoldHomology.overlapToFilling (i : SpecialPeriods.Threefold.Puncture) :
     C(SpecialPeriods.Threefold.RegularOverlap i,
       SpecialPeriods.Threefold.localPiece (Option.some i)) :=
-  ((originalPatchHomeomorph (Option.some i)).symm :
+  ((originalPatchHomeomorph (Option.some i)).symm.toContinuousMap :
         C(SpecialPeriods.Threefold.liftedPatch (Option.some i),
           SpecialPeriods.Threefold.localPiece (Option.some i))).comp
     (SpecialPeriods.Threefold.overlapFillingInclusion i)

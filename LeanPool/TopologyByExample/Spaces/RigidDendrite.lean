@@ -521,7 +521,7 @@ private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendriteP
         ⋂ e : ℕ, {x : ℕ → I | (x e : ℝ) ≤ edgeLen e} := by ext x; simp
     rw [heq]
     exact isClosed_iInter fun e ↦ isClosed_le
-      (continuous_subtype_val.comp (continuous_apply e)) continuous_const
+      (continuous_subtypeVal.comp (continuous_apply e)) continuous_const
   have h2 : IsClosed {x : ℕ → I | ∀ e, e ≠ 0 → 0 < (x e : ℝ) →
       (x (parent e) : ℝ) = attach e} := by
     have heq : {x : ℕ → I | ∀ e, e ≠ 0 → 0 < (x e : ℝ) → (x (parent e) : ℝ) = attach e} =
@@ -540,8 +540,8 @@ private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendriteP
         · exact ha
     rw [heq]
     refine isClosed_iInter fun e ↦ isClosed_iInter fun _ ↦ IsClosed.union ?_ ?_
-    · exact isClosed_eq (continuous_subtype_val.comp (continuous_apply e)) continuous_const
-    · exact isClosed_eq (continuous_subtype_val.comp (continuous_apply (parent e))) continuous_const
+    · exact isClosed_eq (continuous_subtypeVal.comp (continuous_apply e)) continuous_const
+    · exact isClosed_eq (continuous_subtypeVal.comp (continuous_apply (parent e))) continuous_const
   have h3 : IsClosed {x : ℕ → I | ∀ e₁ e₂, e₁ ≠ 0 → e₂ ≠ 0 → e₁ ≠ e₂ → parent e₁ = parent e₂ →
       (x e₁ : ℝ) = 0 ∨ (x e₂ : ℝ) = 0} := by
     have heq : {x : ℕ → I | ∀ e₁ e₂, e₁ ≠ 0 → e₂ ≠ 0 → e₁ ≠ e₂ → parent e₁ = parent e₂ →
@@ -552,8 +552,8 @@ private theorem isClosed_isDendritePoint : IsClosed {x : ℕ → I | IsDendriteP
     rw [heq]
     refine isClosed_iInter fun e₁ ↦ isClosed_iInter fun e₂ ↦ isClosed_iInter fun _ ↦
       isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦ isClosed_iInter fun _ ↦ IsClosed.union ?_ ?_
-    · exact isClosed_eq (continuous_subtype_val.comp (continuous_apply e₁)) continuous_const
-    · exact isClosed_eq (continuous_subtype_val.comp (continuous_apply e₂)) continuous_const
+    · exact isClosed_eq (continuous_subtypeVal.comp (continuous_apply e₁)) continuous_const
+    · exact isClosed_eq (continuous_subtypeVal.comp (continuous_apply e₂)) continuous_const
   have heq : {x : ℕ → I | IsDendritePoint x} =
       {x : ℕ → I | ∀ e, (x e : ℝ) ≤ edgeLen e} ∩
       {x : ℕ → I | ∀ e, e ≠ 0 → 0 < (x e : ℝ) → (x (parent e) : ℝ) = attach e} ∩
@@ -591,7 +591,7 @@ private theorem coord_disjoint_siblings (x : RigidDendrite) {e₁ e₂ : ℕ}
   x.property.2.2 e₁ e₂ h1 h2 hne hp
 
 private theorem continuous_coord (e : ℕ) : Continuous (fun x : RigidDendrite ↦ coord x e) :=
-  continuous_subtype_val.comp ((continuous_apply e).comp continuous_subtype_val)
+  continuous_subtypeVal.comp ((continuous_apply e).comp continuous_subtypeVal)
 
 private theorem ext_coord {x y : RigidDendrite} (h : ∀ e, coord x e = coord y e) : x = y := by
   apply Subtype.ext
@@ -820,7 +820,7 @@ private theorem continuous_edgeParam (e : ℕ) : Continuous (edgeParam e) := by
       funext t; exact coord_edgePoint_self d _ _ _
     change Continuous (fun t : I ↦ coord (edgeParam d t) d)
     rw [heq]
-    exact continuous_subtype_val.mul continuous_const
+    exact continuous_subtypeVal.mul continuous_const
   · by_cases h0 : e = 0
     · subst h0
       have heq : (fun t : I ↦ coord (edgeParam 0 t) d) = fun _ ↦ 0 := by
@@ -1874,7 +1874,7 @@ private theorem continuous_trunc (N : ℕ) : Continuous (trunc N) := by
   rw [Topology.IsInducing.subtypeVal.continuous_iff]
   refine continuous_pi fun e ↦ ?_
   by_cases he : e < N
-  · refine ((continuous_apply e).comp continuous_subtype_val).congr fun a ↦ ?_
+  · refine ((continuous_apply e).comp continuous_subtypeVal).congr fun a ↦ ?_
     change a.val e = (trunc N a).val e
     simp [trunc, he]
   · refine (continuous_const (y := (0 : I))).congr fun a ↦ ?_
@@ -1934,7 +1934,7 @@ private theorem fixedPointProperty_treeN (N : ℕ) : FixedPointProperty (TreeN (
             exact edgeCoord_of_notMem 0 _ (by simp [ancestors, hd0]))
         continuous_toFun := (continuous_edgeParam 0).subtype_mk _
         continuous_invFun :=
-          (continuous_apply 0).comp (continuous_subtype_val.comp continuous_subtype_val) }
+          (continuous_apply 0).comp (continuous_subtypeVal.comp continuous_subtypeVal) }
     exact (Homeomorph.fixedPointProperty_iff eI).1 PolishSpaces.unitInterval_fixedPointProperty
   | succ N ih =>
     refine ⟨fun g hg ↦ ?_⟩
@@ -1942,11 +1942,11 @@ private theorem fixedPointProperty_treeN (N : ℕ) : FixedPointProperty (TreeN (
     have he0 : e ≠ 0 := Nat.succ_ne_zero N
     let incl : TreeN (N + 1) → TreeN (N + 2) :=
       fun x ↦ ⟨x.val, fun d hd ↦ x.property d (by omega)⟩
-    have hincl_cont : Continuous incl := continuous_subtype_val.subtype_mk _
+    have hincl_cont : Continuous incl := continuous_subtypeVal.subtype_mk _
     let rTree : TreeN (N + 2) → TreeN (N + 1) :=
       fun x ↦ ⟨trunc (N + 1) x.val, fun d hd ↦ coord_trunc_ge hd x.val⟩
     have hrTree_cont : Continuous rTree :=
-      ((continuous_trunc (N + 1)).comp continuous_subtype_val).subtype_mk _
+      ((continuous_trunc (N + 1)).comp continuous_subtypeVal).subtype_mk _
     obtain ⟨x₀, hx₀⟩ := ih.out (rTree ∘ g ∘ incl) (hrTree_cont.comp (hg.comp hincl_cont))
     by_cases hgx : coord (g (incl x₀)).val e = 0
     · refine ⟨incl x₀, ?_⟩
@@ -1995,7 +1995,7 @@ private theorem fixedPointProperty_treeN (N : ℕ) : FixedPointProperty (TreeN (
           div_nonneg (coord_nonneg _ e) (edgeLen_pos e).le,
           (div_le_one (edgeLen_pos e)).2 (coord_le_len _ e)⟩
       have hφ_cont : Continuous φ :=
-        (((continuous_coord e).comp (continuous_subtype_val.comp (hg.comp hseg_cont))).div_const
+        (((continuous_coord e).comp (continuous_subtypeVal.comp (hg.comp hseg_cont))).div_const
           (edgeLen e)).subtype_mk _
       obtain ⟨t₀, ht₀⟩ := UnitInterval.exists_isFixedPt hφ_cont
       have ht₀_val : coord (g (seg t₀)).val e = (t₀ : ℝ) * edgeLen e := by
@@ -2079,7 +2079,7 @@ theorem contractibleSpace : ContractibleSpace RigidDendrite := by
       (ContinuousMap.id RigidDendrite) :=
     { toFun := fun p ↦ geodesic ((p.1 : ℝ) * totalLen p.2) p.2
       continuous_toFun := continuous_geodesic.comp
-        (((continuous_subtype_val.comp continuous_fst).mul
+        (((continuous_subtypeVal.comp continuous_fst).mul
           (continuous_totalLen.comp continuous_snd)).prodMk continuous_snd)
       map_zero_left := fun x ↦ by simp [geodesic_zero]
       map_one_left := fun x ↦ by simp [geodesic_totalLen] }
@@ -2330,7 +2330,7 @@ theorem fixedPointProperty : FixedPointProperty RigidDendrite := by
     let g : TreeN (N + 1) → TreeN (N + 1) :=
       fun x ↦ ⟨trunc (N + 1) (f x.val), fun d hd ↦ coord_trunc_ge hd (f x.val)⟩
     have hg : Continuous g :=
-      ((continuous_trunc (N + 1)).comp (hf.comp continuous_subtype_val)).subtype_mk _
+      ((continuous_trunc (N + 1)).comp (hf.comp continuous_subtypeVal)).subtype_mk _
     obtain ⟨x, hx⟩ := (fixedPointProperty_treeN N).out g hg
     refine ⟨x.val, fun e he ↦ ?_⟩
     have h1 := congrArg (fun z : TreeN (N + 1) ↦ coord z.val e) hx
@@ -2434,7 +2434,7 @@ theorem rigidSpace : RigidSpace RigidDendrite := by
     let U' : Fin (k + 3) → Set ({h (branchPoint k)}ᶜ : Set RigidDendrite) :=
       fun i ↦ Subtype.val ⁻¹' (h '' Uk i)
     have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
-      (h.isOpenMap _ (hUko i)).preimage continuous_subtype_val
+      (h.isOpenMap _ (hUko i)).preimage continuous_subtypeVal
     have hU'ne : ∀ i, (U' i).Nonempty := fun i ↦ by
       obtain ⟨x, hxU, -⟩ := hUkne i
       have hxne : x ≠ branchPoint k := by
@@ -2497,7 +2497,7 @@ theorem rigidSpace : RigidSpace RigidDendrite := by
       let U'' : Fin (k' + 3) → Set ({branchPoint k}ᶜ : Set RigidDendrite) :=
         fun i ↦ Subtype.val ⁻¹' (h.symm '' Uk' i)
       have hU''o : ∀ i, IsOpen (U'' i) := fun i ↦
-        (h.symm.isOpenMap _ (hUk'o i)).preimage continuous_subtype_val
+        (h.symm.isOpenMap _ (hUk'o i)).preimage continuous_subtypeVal
       have hU''ne : ∀ i, (U'' i).Nonempty := fun i ↦ by
         obtain ⟨x, hxU, -⟩ := hUk'ne i
         have hxne : x ≠ branchPoint k' := by
@@ -2550,7 +2550,7 @@ theorem not_embeddableInRealLine : ¬EmbeddableInRealLine RigidDendrite := by
   obtain ⟨U, hUo, hUne, hUdisj, -, -, hUcov⟩ := branchPoint_complement_partition 0
   let U' : Fin 3 → Set ({branchPoint 0}ᶜ : Set RigidDendrite) :=
     fun i ↦ Subtype.val ⁻¹' U i
-  have hU'o : ∀ i, IsOpen (U' i) := fun i ↦ (hUo i).preimage continuous_subtype_val
+  have hU'o : ∀ i, IsOpen (U' i) := fun i ↦ (hUo i).preimage continuous_subtypeVal
   have hU'ne : ∀ i, (U' i).Nonempty := fun i ↦ by
     obtain ⟨x, hxU, -⟩ := hUne i
     have hxne : x ≠ branchPoint 0 := by
@@ -2696,7 +2696,7 @@ theorem sigmaCompactSpace : SigmaCompactSpace OpenRigidDendrite := by
 theorem not_compactSpace : ¬CompactSpace OpenRigidDendrite := by
   intro _
   have hcmp : IsCompact (range (Subtype.val : OpenRigidDendrite → RigidDendrite)) :=
-    isCompact_range continuous_subtype_val
+    isCompact_range continuous_subtypeVal
   have hrange : range (Subtype.val : OpenRigidDendrite → RigidDendrite) =
       {RigidDendrite.root}ᶜ := by
     ext x; simp
@@ -2731,20 +2731,20 @@ theorem contractibleSpace : ContractibleSpace OpenRigidDendrite := by
     else
       edgeParam 0 (sFun p)
   have hH_cont : Continuous Hfun := by
-    refine Continuous.if_le ?_ ?_ (continuous_subtype_val.comp continuous_fst) continuous_const ?_
+    refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
     · exact continuous_geodesic.comp
-        ((((continuous_const.sub (continuous_const.mul (continuous_subtype_val.comp
+        ((((continuous_const.sub (continuous_const.mul (continuous_subtypeVal.comp
           continuous_fst))).mul
-          (continuous_totalLen.comp (continuous_subtype_val.comp continuous_snd))).add
-          ((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).mul
-            ((continuous_coord 0).comp (continuous_subtype_val.comp continuous_snd)))).prodMk
-          (continuous_subtype_val.comp continuous_snd))
+          (continuous_totalLen.comp (continuous_subtypeVal.comp continuous_snd))).add
+          ((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).mul
+            ((continuous_coord 0).comp (continuous_subtypeVal.comp continuous_snd)))).prodMk
+          (continuous_subtypeVal.comp continuous_snd))
     · refine (continuous_edgeParam 0).comp (Continuous.subtype_mk ?_ _)
       exact continuous_const.max (continuous_const.min
-        (((continuous_const.sub (continuous_const.mul (continuous_subtype_val.comp
+        (((continuous_const.sub (continuous_const.mul (continuous_subtypeVal.comp
           continuous_fst))).mul
-          ((continuous_coord 0).comp (continuous_subtype_val.comp continuous_snd))).add
-          ((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).sub
+          ((continuous_coord 0).comp (continuous_subtypeVal.comp continuous_snd))).add
+          ((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).sub
             continuous_const)))
     · intro p hp
       have h1 : (1 - 2 * (p.1 : ℝ)) * totalLen p.2.val + 2 * (p.1 : ℝ) * coord p.2.val 0 =
@@ -2849,7 +2849,7 @@ theorem not_fixedPointProperty : ¬FixedPointProperty OpenRigidDendrite := by
   let f : OpenRigidDendrite → OpenRigidDendrite := fun x ↦ ⟨fval x, hfne x⟩
   have hf : Continuous f :=
     ((continuous_edgeParam 0).comp
-      ((((continuous_coord 0).comp continuous_subtype_val).div_const 2).subtype_mk _)).subtype_mk _
+      ((((continuous_coord 0).comp continuous_subtypeVal).div_const 2).subtype_mk _)).subtype_mk _
   obtain ⟨x, hx⟩ := h f hf
   have h0 : coord (fval x) 0 = coord x.val 0 :=
     congrArg (fun z : OpenRigidDendrite ↦ coord z.val 0) hx
@@ -2868,7 +2868,7 @@ theorem hasCountableDispersionSet : HasCountableDispersionSet OpenRigidDendrite 
   have hsub : Subtype.val '' S ⊆ Dᶜ := by
     rintro _ ⟨x, hx, rfl⟩
     exact hSD hx
-  exact Subtype.ext (hDtd _ hsub (hSconn.image Subtype.val continuous_subtype_val.continuousOn)
+  exact Subtype.ext (hDtd _ hsub (hSconn.image Subtype.val continuous_subtypeVal.continuousOn)
     ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩)
 
 /-- `OpenRigidDendrite` has covering dimension at most `1`. -/
@@ -2888,7 +2888,7 @@ theorem rigidSpace : RigidSpace OpenRigidDendrite := by
     let U' : Fin (k + 3) → Set ({h (openBranchPoint k)}ᶜ : Set OpenRigidDendrite) :=
       fun i ↦ Subtype.val ⁻¹' (h '' (Subtype.val ⁻¹' Uk i))
     have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
-      (h.isOpenMap _ ((hUko i).preimage continuous_subtype_val)).preimage continuous_subtype_val
+      (h.isOpenMap _ ((hUko i).preimage continuous_subtypeVal)).preimage continuous_subtypeVal
     have hU'ne : ∀ i, (U' i).Nonempty := fun i ↦ by
       obtain ⟨x, hxU, hx0⟩ := hUkne i
       have hxne : x ≠ branchPoint k := by
@@ -2979,8 +2979,8 @@ theorem rigidSpace : RigidSpace OpenRigidDendrite := by
       let U'' : Fin (k' + 3) → Set ({openBranchPoint k}ᶜ : Set OpenRigidDendrite) :=
         fun i ↦ Subtype.val ⁻¹' (h.symm '' (Subtype.val ⁻¹' Uk' i))
       have hU''o : ∀ i, IsOpen (U'' i) := fun i ↦
-        (h.symm.isOpenMap _ ((hUk'o i).preimage continuous_subtype_val)).preimage
-          continuous_subtype_val
+        (h.symm.isOpenMap _ ((hUk'o i).preimage continuous_subtypeVal)).preimage
+          continuous_subtypeVal
       have hU''ne : ∀ i, (U'' i).Nonempty := fun i ↦ by
         obtain ⟨x, hxU, hx0⟩ := hUk'ne i
         have hxne : x ≠ branchPoint k' := by
@@ -3038,7 +3038,7 @@ theorem rigidSpace : RigidSpace OpenRigidDendrite := by
     rw [dense_iff_inter_open]
     intro U hUo ⟨x, hxU⟩
     have hUo' : IsOpen (Subtype.val '' U) :=
-      (isOpen_compl_singleton (x := RigidDendrite.root)).isOpenMap_subtype_val _ hUo
+      (isOpen_compl_singleton (x := RigidDendrite.root)).isOpenMap_subtypeVal _ hUo
     obtain ⟨y, ⟨z, hzU, rfl⟩, k, hk⟩ :=
       dense_range_branchPoint.inter_open_nonempty _ hUo' ⟨x.val, x, hxU, rfl⟩
     exact ⟨z, hzU, k, Subtype.ext hk⟩
@@ -3055,7 +3055,7 @@ theorem not_embeddableInRealLine : ¬EmbeddableInRealLine OpenRigidDendrite := b
   let U' : Fin 3 → Set ({openBranchPoint 0}ᶜ : Set OpenRigidDendrite) :=
     fun i ↦ Subtype.val ⁻¹' (Subtype.val ⁻¹' U i)
   have hU'o : ∀ i, IsOpen (U' i) := fun i ↦
-    ((hUo i).preimage continuous_subtype_val).preimage continuous_subtype_val
+    ((hUo i).preimage continuous_subtypeVal).preimage continuous_subtypeVal
   have hU'ne : ∀ i, (U' i).Nonempty := fun i ↦ by
     obtain ⟨x, hxU, hx0⟩ := hUne i
     have hxne : x ≠ branchPoint 0 := by

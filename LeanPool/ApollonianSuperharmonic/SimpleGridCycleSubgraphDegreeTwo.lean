@@ -29,7 +29,7 @@ theorem SimpleGridCycleSubgraphDegreeTwo
     (hX : X ⊆ W) (hE : E ⊆ F)
      :
     let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-      ({a.1, b.1} : Finset GaussianInt) ∈ E
+      ({a.val, b.val} : Finset GaussianInt) ∈ E
     ∀ v : X, Set.ncard (G.neighborSet v) ≤ 2 := by
 -- BODY
   classical
@@ -37,7 +37,7 @@ theorem SimpleGridCycleSubgraphDegreeTwo
   let C : SimpleGraph GaussianInt := SimpleGraph.fromRel fun a b =>
     ({a, b} : Finset GaussianInt) ∈ F
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   change ∀ v : X, Set.ncard (G.neighborSet v) ≤ 2
   have pair_eq_iff_sym2 (a b r s : GaussianInt) :
       ({a, b} : Finset GaussianInt) = {r, s} ↔ s(a, b) = s(r, s) := by
@@ -162,26 +162,26 @@ theorem SimpleGridCycleSubgraphDegreeTwo
         have hieq' : s(p[i], p[i + 1]) = s(a, b) := by simpa using hieq
         exact (pair_eq_iff_sym2 a b p[i] p[i + 1]).mpr hieq'.symm
   intro v
-  have hvSupport : v.1 ∈ d.support := by
-    have hvp : v.1 ∈ p := by
-      have hvW : v.1 ∈ W := hX v.2
+  have hvSupport : v.val ∈ d.support := by
+    have hvp : v.val ∈ p := by
+      have hvW : v.val ∈ W := hX v.property
       rw [hW] at hvW
       simpa using hvW
     simp only [d, SimpleGraph.Walk.support_cons, List.mem_cons]
     exact Or.inr (hqSupport.symm ▸ hvp)
   calc
     Set.ncard (G.neighborSet v) ≤
-        Set.ncard (d.toSubgraph.neighborSet v.1) := by
+        Set.ncard (d.toSubgraph.neighborSet v.val) := by
       apply Set.ncard_le_ncard_of_injOn Subtype.val
         (ht := SimpleGraph.Walk.finite_neighborSet_toSubgraph d)
       · intro w hw
         have hG : G.Adj v w := hw
-        have hvw : v.1 ≠ w.1 := by
+        have hvw : v.val ≠ w.val := by
           intro h
           apply hG.ne
           exact Subtype.ext h
         apply (hdEdges hvw).mp
-        have hrel : ({v.1, w.1} : Finset GaussianInt) ∈ E := by
+        have hrel : ({v.val, w.val} : Finset GaussianInt) ∈ E := by
           simp only [G, SimpleGraph.fromRel_adj] at hG
           rcases hG.2 with hG | hG
           · exact hG

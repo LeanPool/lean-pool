@@ -203,12 +203,12 @@ theorem exists_fromToPaths_or_graphSeparation {G : Graph α β} [Finite V(G)]
       (V(G₁) ∩ V(G₂)).ncard < k) := by
   classical
   let K : SimpleGraph ↥V(G) := {
-    Adj u v := u ≠ v ∧ ∃ e : β, G.IsLink e u.1 v.1
+    Adj u v := u ≠ v ∧ ∃ e : β, G.IsLink e u.val v.val
     symm := ⟨fun _ _ ⟨hne, e, he⟩ => ⟨hne.symm, e, he.symm⟩⟩
     loopless := ⟨fun _ h => h.1 rfl⟩
   }
-  let X₀ : Set ↥V(G) := {u : ↥V(G) | u.1 ∈ X}
-  let Y₀ : Set ↥V(G) := {u : ↥V(G) | u.1 ∈ Y}
+  let X₀ : Set ↥V(G) := {u : ↥V(G) | u.val ∈ X}
+  let Y₀ : Set ↥V(G) := {u : ↥V(G) | u.val ∈ Y}
   by_cases hM : ∀ S₀ : Set ↥V(G),
       (∀ P : PathFromTo K X₀ Y₀, ∃ x ∈ P.walk.support, x ∈ S₀) → k ≤ S₀.ncard
   · left
@@ -216,11 +216,11 @@ theorem exists_fromToPaths_or_graphSeparation {G : Graph α β} [Finite V(G)]
       GraphMinor.Menger.exists_disjointPaths K X₀ Y₀ inferInstance k hM
     -- Lift any `SimpleGraph.Walk` in `K` to a `GraphWalk` in `G` with the same vertex support.
     have hlift_walk : ∀ {u v : ↥V(G)} (w : K.Walk u v),
-        ∃ W : GraphWalk G u.1 v.1, W.support = w.support.map Subtype.val := by
+        ∃ W : GraphWalk G u.val v.val, W.support = w.support.map Subtype.val := by
       intro u v w
       induction w with
       | @nil u =>
-        exact ⟨.nil u.2, rfl⟩
+        exact ⟨.nil u.property, rfl⟩
       | @cons u u' v hadj rest ih =>
         obtain ⟨_, e, he⟩ := hadj
         obtain ⟨W', hW'⟩ := ih
@@ -234,7 +234,7 @@ theorem exists_fromToPaths_or_graphSeparation {G : Graph α β} [Finite V(G)]
         unfold GraphWalk.IsSimple
         rw [hW_i_supp]
         exact (P₀ i).isPath.support_nodup.map Subtype.val_injective
-      have hP_i : IsGraphPathWithEnds G (walkSubgraph W_i) (P₀ i).first.1 (P₀ i).last.1 :=
+      have hP_i : IsGraphPathWithEnds G (walkSubgraph W_i) (P₀ i).first.val (P₀ i).last.val :=
         isGraphPathWithEnds_walkSubgraph hW_i_simple
       obtain ⟨x_i, _, y_i, _, Q_i, hQ_i_le, hQ_i⟩ :=
         hP_i.exists_isFromToPathWithEnds (P₀ i).first_mem (P₀ i).last_mem
@@ -254,13 +254,13 @@ theorem exists_fromToPaths_or_graphSeparation {G : Graph α β} [Finite V(G)]
     push Not at hM
     obtain ⟨S₀, hS₀_sep, hS₀_lt⟩ := hM
     let S : Set α := Subtype.val '' S₀
-    have hS_sub : S ⊆ V(G) := by rintro _ ⟨u, _, rfl⟩; exact u.2
+    have hS_sub : S ⊆ V(G) := by rintro _ ⟨u, _, rfl⟩; exact u.property
     have hS_card : S.ncard < k := by
       rwa [ncard_image_of_injective S₀ Subtype.val_injective]
     -- Every `GraphWalk G x y` projects to a `K.Walk` with support contained in `W.support`.
     have hproj_walk : ∀ {x y : α} (W : GraphWalk G x y),
         ∃ (hx : x ∈ V(G)) (hy : y ∈ V(G)) (w : K.Walk ⟨x, hx⟩ ⟨y, hy⟩),
-          ∀ u ∈ w.support, u.1 ∈ W.support := by
+          ∀ u ∈ w.support, u.val ∈ W.support := by
       intro x y W
       induction W with
       | @nil x hx =>
@@ -287,7 +287,7 @@ theorem exists_fromToPaths_or_graphSeparation {G : Graph α β} [Finite V(G)]
       let p : PathFromTo K X₀ Y₀ :=
         ⟨⟨x, hxG⟩, ⟨y, hyG⟩, w.bypass, w.bypass_isPath, hxX, hyY⟩
       obtain ⟨u, hu_supp, hu_S₀⟩ := hS₀_sep p
-      exact ⟨u.1, hw u (w.support_bypass_subset_support hu_supp), u, hu_S₀, rfl⟩
+      exact ⟨u.val, hw u (w.support_bypass_subset_support hu_supp), u, hu_S₀, rfl⟩
     obtain ⟨G₁, G₂, hsep, hG₁_ind, hX₁, hY₂, hinter⟩ :=
       exists_graphSeparation_of_vertexSeparator hX hY hS_sub hsep_walk
     exact ⟨G₁, G₂, hsep, hG₁_ind, hX₁, hY₂, hinter ▸ hS_card⟩

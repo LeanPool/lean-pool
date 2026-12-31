@@ -97,7 +97,7 @@ so `b (w, t) ∈ bd S ↔ t = 0`. -/
 theorem exists_isolated_collar (hS : IsSurface S) {C U : Set S} (hC : IsCuff C)
     (φ : Circle ≃ₜ C) (hU : IsOpen U) (hCU : C ⊆ U) :
     ∃ b : Circle × 𝕀 → S, Continuous b ∧ Function.Injective b ∧ range b ⊆ U ∧
-      (∀ w, b (w, 0) = (φ w).1) ∧ IsOpen (range b \ b '' {x | x.2 = 1}) ∧
+      (∀ w, b (w, 0) = (φ w).val) ∧ IsOpen (range b \ b '' {x | x.2 = 1}) ∧
       (∀ w t, b (w, t) ∈ bd S ↔ t = 0) := by
   have : T2Space S := hS.2.1
   have hU' : IsOpen (U \ (bd S \ C)) := hU.sdiff (isClosed_bd_diff_cuff hS hC)
@@ -120,7 +120,7 @@ theorem exists_isolated_collar (hS : IsSurface S) {C U : Set S} (hC : IsCuff C)
     exact (Prod.ext_iff.mp (hbi heq)).2
   · rintro rfl
     rw [hb0]
-    exact hCb (φ w).2
+    exact hCb (φ w).property
 
 /-- The open collar `b '' {x : Circle × 𝕀 | x.2 < 1}` is open in `S`, and `b` maps open subsets of
 `{x : Circle × 𝕀 | x.2 < 1}` to open subsets of `S`. -/
@@ -177,8 +177,9 @@ theorem isPlanar_of_cuff_subset (hS : IsSurface S) [ConnectedSpace S] {Z Y : Set
         intro h
         apply hyC
         rw [h, hb0]
-        exact (φ w).2
-      refine ⟨(w, t), ⟨trivial, lt_of_le_of_ne t.2.1 ht0.symm, lt_of_le_of_ne t.2.2 ht1⟩, rfl⟩
+        exact (φ w).property
+      refine ⟨(w, t), ⟨trivial, lt_of_le_of_ne t.property.1 ht0.symm,
+          lt_of_le_of_ne t.property.2 ht1⟩, rfl⟩
     · rintro ⟨⟨w, t⟩, ⟨_, ht0, ht1⟩, rfl⟩
       refine ⟨⟨⟨(w, t), rfl⟩, ?_⟩, ?_⟩
       · rintro ⟨⟨w', t'⟩, ht'1, he⟩
@@ -206,7 +207,7 @@ theorem isPlanar_of_cuff_subset (hS : IsSurface S) [ConnectedSpace S] {Z Y : Set
   have hb10_cl : b (1, 0) ∈ closure (discInt Δ) := by
     refine hΔ.subset_closure_discInt (discBd_subset Δ ?_)
     rw [hΔb, hb0]
-    exact (φ 1).2
+    exact (φ 1).property
   obtain ⟨z, hzW, hzInt⟩ := mem_closure_iff.mp hb10_cl W hopen hb10_W
   have hz_notC : z ∉ C := by
     rw [← hΔb]
@@ -330,8 +331,8 @@ theorem isPreconnected_diff_bd (hS : IsSurface S) {Y : Set S} (hYo : IsOpen Y)
         intro t ht
         refine hε₀_sub ?_
         rw [Metric.mem_ball, Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero,
-          abs_of_nonneg t.2.1]
-        have ht' : t.1 < min (ε₀ / 2) (1 / 2) := ht
+          abs_of_nonneg t.property.1]
+        have ht' : t.val < min (ε₀ / 2) (1 / 2) := ht
         linarith [min_le_left (ε₀ / 2) (1 / 2)]
       let R : Set (Circle × 𝕀) := Vw ×ˢ Vt
       have hR_open : IsOpen R := hVw_open.prod hVt_open
@@ -346,13 +347,13 @@ theorem isPreconnected_diff_bd (hS : IsSurface S) {Y : Set S} (hYo : IsOpen Y)
         constructor
         · rintro ⟨⟨⟨w, t⟩, ⟨hw, ht⟩, rfl⟩, hzb⟩
           have ht0 : t ≠ 0 := fun h => hzb ((hbd_iff w t).mpr h)
-          exact ⟨(w, t), ⟨hw, lt_of_le_of_ne t.2.1 ht0.symm, ht⟩, rfl⟩
+          exact ⟨(w, t), ⟨hw, lt_of_le_of_ne t.property.1 ht0.symm, ht⟩, rfl⟩
         · rintro ⟨⟨w, t⟩, ⟨hw, ht0, htε⟩, rfl⟩
           exact ⟨⟨(w, t), ⟨hw, htε⟩, rfl⟩, fun hzb => ht0.ne' ((hbd_iff w t).mp hzb)⟩
-      let t_mid : 𝕀 := ⟨ε.1 / 2, by positivity, by linarith [ε.2.2]⟩
+      let t_mid : 𝕀 := ⟨ε.val / 2, by positivity, by linarith [ε.property.2]⟩
       have ht_mid : t_mid ∈ Ioo (0 : 𝕀) ε := by
-        change (0 : ℝ) < ε.1 / 2 ∧ ε.1 / 2 < ε.1
-        have hpos : (0 : ℝ) < ε.1 := hε_pos
+        change (0 : ℝ) < ε.val / 2 ∧ ε.val / 2 < ε.val
+        have hpos : (0 : ℝ) < ε.val := hε_pos
         exact ⟨by positivity, by linarith⟩
       refine ⟨b '' R, hN_open, hy_N, hN_sub, ?_, ?_⟩
       · rw [hN_diff]
@@ -575,11 +576,11 @@ theorem exists_initial_disc_interior (hS : IsSurface S) {Y : Set S} (hYo : IsOpe
       obtain ⟨ε₀, hε₀, hε₀_sub⟩ := Metric.isOpen_iff.mp hBo 0 h0B
       let t₀ : 𝕀 := ⟨min (ε₀ / 2) (1 / 2), le_min (by positivity) (by norm_num),
         (min_le_right _ _).trans (by norm_num)⟩
-      have ht₀_pos : (0 : ℝ) < t₀.1 := lt_min (by positivity) (by norm_num)
+      have ht₀_pos : (0 : ℝ) < t₀.val := lt_min (by positivity) (by norm_num)
       have ht₀_B : t₀ ∈ B := by
         refine hε₀_sub ?_
         rw [Metric.mem_ball, Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero,
-          abs_of_nonneg t₀.2.1]
+          abs_of_nonneg t₀.property.1]
         linarith [min_le_left (ε₀ / 2) (1 / 2)]
       refine ⟨b (w₀, t₀), hAB_sub ⟨hw₀A, ht₀_B⟩, fun hzb => ?_⟩
       have ht0 := (hbd_iff w₀ t₀).mp hzb

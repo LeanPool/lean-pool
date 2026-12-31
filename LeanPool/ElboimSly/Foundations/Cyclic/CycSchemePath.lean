@@ -154,10 +154,10 @@ theorem CPath.UnitJumps.extend {p : CPath (Fin d → ℤ)} (hp : p.UnitJumps) (T
 
 /-- The extension of a nearest-neighbour path (total, see the module docstring). -/
 noncomputable def CycPath.extend (p : CycPath d) (T : ℝ≥0) (v : Fin d → ℤ) : CycPath d :=
-  ⟨p.1.extend T v, p.2.extend T v⟩
+  ⟨p.val.extend T v, p.property.extend T v⟩
 
 @[simp] theorem CycPath.extend_len (p : CycPath d) (T : ℝ≥0) (v : Fin d → ℤ) :
-    (p.extend T v).1.len = T := rfl
+    (p.extend T v).val.len = T := rfl
 
 /-! ### Measurability -/
 
@@ -212,7 +212,7 @@ theorem measurable_cpath_extend : Measurable fun q : CPath (Fin d → ℤ) × �
 theorem measurable_cycPath_extend :
     Measurable fun q : CycPath d × ℝ≥0 × (Fin d → ℤ) => q.1.extend q.2.1 q.2.2 := by
   refine Measurable.subtype_mk ?_
-  exact measurable_cpath_extend.comp ((measurable_subtype_coe.comp measurable_fst).prodMk
+  exact measurable_cpath_extend.comp ((measurable_subtypeVal.comp measurable_fst).prodMk
     measurable_snd)
 
 end ElboimSly.Cyclic

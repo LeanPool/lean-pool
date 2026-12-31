@@ -118,7 +118,7 @@ def numbered [CompactSpace X] [Finite J] (hd : DimLETwo (univ : Set X))
     quotient := by
       let : CompactSpace a.lower := isCompact_iff_compactSpace.mp a.closed_lower.isCompact
       refine IsQuotientMap.of_surjective_continuous ?_
-        (continuous_sum_dom.mpr ⟨continuous_subtype_val,
+        (continuous_sum_dom.mpr ⟨continuous_subtypeVal,
           continuous_sigma fun j => (a.chart (e j)).continuous⟩)
       intro x
       obtain ⟨r, rfl⟩ := a.quotient.surjective x

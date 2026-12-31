@@ -47,14 +47,14 @@ theorem hooleyRootSum_le_powerful_mul_squarefree {Q : ℤ[X]} (hQ : NoFixedPrime
   let r (n : ℕ+) : {m : ℕ // Powerful m} := ⟨repeatedPrimePart n, powerful_repeatedPrimePart n⟩
   let e (n : ℕ+) : {m : ℕ // Powerful m} × ℕ := (r n, singlePrimePart n)
   let R := S.image r
-  have hprod (n : ℕ+) : (r n).1 * (singlePrimePart n : ℕ) = n := by
+  have hprod (n : ℕ+) : (r n).val * (singlePrimePart n : ℕ) = n := by
     rw [mul_comm]
     exact congrArg PNat.val (singlePrimePart_mul_repeatedPrimePart n)
   have he : Function.Injective e := by
     intro n m h
     apply PNat.coe_injective
     rw [← hprod n, ← hprod m]
-    exact congrArg (fun v : {m : ℕ // Powerful m} × ℕ => v.1.1 * v.2) h
+    exact congrArg (fun v : {m : ℕ // Powerful m} × ℕ => v.1.val * v.2) h
   have hT (n : ℕ+) (hn : n ∈ S) : (singlePrimePart n : ℕ) ∈ T := by
     have hs : (singlePrimePart n : ℕ) ≤ n := by
       have H := Nat.le_mul_of_pos_right (singlePrimePart n : ℕ) (repeatedPrimePart n).pos
@@ -71,8 +71,8 @@ theorem hooleyRootSum_le_powerful_mul_squarefree {Q : ℤ[X]} (hQ : NoFixedPrime
       exact mem_product.mpr ⟨mem_image.mpr ⟨n, hn, rfl⟩, hT n hn⟩
     · intro n _
       have H := hooleyRootWeight_mul_le Q ht (singlePrimePart_coprime_repeatedPrimePart n).symm
-      change (hooleyDelta ((r n).1 * (singlePrimePart n : ℕ)) : ℝ) ^ t *
-        ((rootCount Q ((r n).1 * (singlePrimePart n : ℕ)) : ℝ) / ((r n).1 * (singlePrimePart n :
+      change (hooleyDelta ((r n).val * (singlePrimePart n : ℕ)) : ℝ) ^ t *
+        ((rootCount Q ((r n).val * (singlePrimePart n : ℕ)) : ℝ) / ((r n).val * (singlePrimePart n :
             ℕ) : ℕ)) ≤ _ at H
       rw [hprod n] at H
       exact H

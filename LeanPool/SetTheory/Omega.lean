@@ -44,7 +44,7 @@ namespace SetTheory
   simp only [IsWellFoundedRevMem, toV_simps, empty.toV (M := M)]
 
 @[toZFSet_simps] lemma forall_set {x : ZFSet} {p : Set x → Prop} :
-    (∀ y : Set x, p y) ↔ (∀ y ⊆ x, p {z : x | z.1 ∈ y}) := by
+    (∀ y : Set x, p y) ↔ (∀ y ⊆ x, p {z : x | z.val ∈ y}) := by
   refine ⟨fun h _ _ => h _, fun h y => ?_⟩
   convert h y.toZFSet ?_
   · simp_all
@@ -113,7 +113,7 @@ lemma wf_rev_of_lt_ωₛ {α} (hα : α ∈ ωₛ) : WellFounded (fun x y : α =
   · have ord_α := (isOrdinal_toZFSet _).mem hα
     refine ⟨fun x y z hy hz => ?_⟩
     simp only [mem_inside_ZFSet] at *
-    exact ord_α.2 hz hy x.2
+    exact ord_α.mem_trans' hz hy x.property
   · refine ⟨fun x => ?_⟩
     simp [mem_inside_ZFSet, mem_irrefl]
 

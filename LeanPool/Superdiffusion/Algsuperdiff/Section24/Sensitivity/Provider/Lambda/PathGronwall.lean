@@ -59,8 +59,8 @@ theorem perturbCoeffOn_perturbCoeffOn (U : Domain d) (a : CoeffOn U)
     CoeffOn.AEEq (perturbCoeffOn U (perturbCoeffOn U a h t) h s)
       (perturbCoeffOn U a h (t + s)) := by
   refine Filter.Eventually.of_forall fun x => ?_
-  change (a.toCoeffField x + t • h.1.1 x) + s • h.1.1 x =
-    a.toCoeffField x + (t + s) • h.1.1 x
+  change (a.toCoeffField x + t • h.val.val x) + s • h.val.val x =
+    a.toCoeffField x + (t + s) • h.val.val x
   rw [add_smul, add_assoc]
 
 /-- The pure-flux response along the path is unchanged by reparametrizing the
@@ -79,7 +79,7 @@ pure-flux response along the perturbation path. -/
 def dhFluxForm (U : Domain d) (a : CoeffOn U) (h : LInfSkewMatrixFieldOn U)
     (q : Vec d) : ℝ :=
   blockVecDot ((0 : Vec d), -q)
-    (blockMatVecMul (coarseMatrixDerivative U a h.1) ((0 : Vec d), -q))
+    (blockMatVecMul (coarseMatrixDerivative U a h.val) ((0 : Vec d), -q))
 
 /-! ## Differentiability of the pure-flux response along the whole path -/
 
@@ -99,7 +99,7 @@ theorem hasDerivAt_responseJ_perturbCoeffOn (dimension : 2 ≤ d) (U : Domain d)
   rw [hcongr] at hbase
   have hbase' : HasDerivAt (fun s => responseJ U (perturbCoeffOn U a h (t + s)) 0 q)
       ((1 / 2 : ℝ) * blockVecDot ((0 : Vec d), -q)
-        (blockMatVecMul (coarseMatrixDerivative U (perturbCoeffOn U a h t) h.1)
+        (blockMatVecMul (coarseMatrixDerivative U (perturbCoeffOn U a h t) h.val)
           ((0 : Vec d), -q))) (-t + t) := by
     simpa using hbase
   have hcomp := hbase'.comp_const_add (-t) t

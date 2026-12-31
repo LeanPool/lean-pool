@@ -74,7 +74,7 @@ theorem brownian_fixed_slab_finite_law {Ω : Type*} [MeasurableSpace Ω]
           (continuous_const.add (continuous_const.mul continuous_id))).sub
             continuous_const).div_const _⟩ := by
     ext u
-    simp only [brownianAffinePath, ContinuousMap.smul_apply, smul_eq_mul,
+    simp only [brownianAffinePath, smul_apply, smul_eq_mul,
       ContinuousMap.comp_apply, reanchorPath, ContinuousMap.coe_mk]
     rw [add_comm (L * u) t, sub_eq_add_neg, div_eq_mul_inv]
     ring_nf

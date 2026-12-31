@@ -49,17 +49,17 @@ theorem corActivate_of_tests {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1) (hN : 
     (htime : 6 * C₀ * R + err ≤ timeErr)
     (hgap : B₀ * r + u + 3 * h ≤ m / 2 * R)
     (hmargin : gain + 5 * h + 3 * u + 2 * h ≤ margin) (hsave : margin < save)
-    (hnorm : ∀ z : Vertex 1, m * corRadius k z ≤ μ.1 (point z) ∧
-      μ.1 (point z) ≤ B₀ * corRadius k z)
+    (hnorm : ∀ z : Vertex 1, m * corRadius k z ≤ μ.val (point z) ∧
+      μ.val (point z) ≤ B₀ * corRadius k z)
     {p x y e : Vertex 1} (hxp : R ≤ corRadius k (x - p)) (hxbox : x ∈ corBox k p (2 * R))
     (hxb : x ∈ corBox k x r) (hyb : y ∈ corBox k x r)
     {B : Set (Vertex 1)} (hB : B ⊆ corBox k x r)
     (hBp : B ⊆ corBox k p (3 * R))
     (hsep : ∀ a ∈ B, ∀ b ∈ B, ∀ v ∈ B, ∀ w : Vertex 1, corRadius k (w - x) = r →
-      μ.1 (point (b - a)) < μ.1 (point (w - v)) - h)
+      μ.val (point (b - a)) < μ.val (point (w - v)) - h)
     (hxe : x + e ∈ B) (hye : y + e ∈ B)
     (hBs : ∀ v ∈ B, corInStrip k 0 N v)
-    (hoffset : 5 * h + 2 * u + 2 * μ.1 (point e) ≤ gain)
+    (hoffset : 5 * h + 2 * u + 2 * μ.val (point e) ≤ gain)
     {S T : Finset ℤ} {G H f : ℤ → ℝ} {c : ℝ} {ω ξ : Config 1}
     (hout : ∀ a ∈ corStripEdges k 0 N \ corInternalEdges (corBox k x r), ω a = ξ a)
     (huOld : corFineUpper μ k N x r u ω) (hlOld : corFineLower μ k N x r s h ∅ ω)
@@ -79,7 +79,7 @@ theorem corActivate_of_tests {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1) (hN : 
     (hexit : corExit k N f ω p =
       (((walkCost ω ((α.append β).append δ) : ℝ) + f j : ℝ) : EReal))
     {fast : (latticeGraph 1).Walk (x + e) (y + e)} (hfast : corWalkIn (corStripEdges k 0 N) fast)
-    (hfastCost : (walkCost ξ fast : ℝ) ≤ μ.1 (point (y - x)) - save + h)
+    (hfastCost : (walkCost ξ fast : ℝ) ≤ μ.val (point (y - x)) - save + h)
     {saving gainErr : ℝ} (hnet : -saving + gainErr = -save + gain) :
     corActivated k N S T G H f h c saving err gainErr timeErr p ω ξ := by
   let old := corArrivalMin k N (↑S) (↑T) G H c ω
@@ -104,7 +104,7 @@ theorem corActivate_of_tests {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1) (hN : 
       (opt : EReal) ≤ old v + corExit k N f ω v := by
     rw [← hopt]
     exact iInf_le (fun z : {z : Vertex 1 // corInStrip k 0 N z} =>
-      old z.1 + corExit k N f ω z.1) ⟨v, hv⟩
+      old z.val + corExit k N f ω z.val) ⟨v, hv⟩
   have holdexit : opt ≤ d + t := EReal.coe_le_coe_iff.mp
     (by rw [EReal.coe_add, ← hD, ← hexit]; exact optAt hp.1)
   have hDx : ((opt - ((walkCost ω (β.append δ) : ℝ) + f j) : ℝ) : EReal) ≤ old x := by
@@ -143,7 +143,7 @@ theorem corActivate_of_tests {μ : PtNorm 1} {k N : ℤ} (hk : |k| ≤ 1) (hN : 
     exact (EReal.addLECancellable_coe _).add_le_add_iff_right.mp he
   obtain ⟨hDp, hwitness⟩ := corActivate_preserve_witnesses hout hN hh hp.1 hD hfirst
   have hboxNorm (v : Vertex 1) (hv : v ∈ corBox k x r) (w : Vertex 1)
-      (hw : w ∈ corBox k x r) : μ.1 (point (w - v)) + u ≤ err := by
+      (hw : w ∈ corBox k x r) : μ.val (point (w - v)) + u ≤ err := by
     have H : (corRadius k (w - v) : ℝ) ≤ 2 * r := by
       exact_mod_cast corCoarse_chord_radius_le hv hw
     linarith only [(hnorm (w - v)).2, mul_le_mul_of_nonneg_left H hB₀, herr]

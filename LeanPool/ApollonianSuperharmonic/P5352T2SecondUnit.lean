@@ -25,11 +25,11 @@ Changes: pool module paths, public exports, project namespace and current Mathli
 
 namespace ApollonianSuperharmonic
 
-theorem P5352T2SecondUnit (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5352T2SecondUnit (K : DiamondParameter) (hk : 1 < K.val)
     (s : Fin 4) (f : IntegerLatticeFunction) (B : Int) (z : GaussianInt) :
     let A := P5352T2Sources K hk 0
     let D := P5352T2Sources K hk 2
-    let M := (P5352T2PlacementData K.1 1).2 s
+    let M := (P5352T2PlacementData K.val 1).2 s
     (∀ y, y ∈ FootprintVertices A.1 → f y = A.2.1 y) →
     (∀ y, y - M.1 ∈ FootprintVertices D.1 →
       f y = D.2.1 (y - M.1) + M.2.1.re*y.re + M.2.1.im*y.im + B) →
@@ -41,14 +41,14 @@ theorem P5352T2SecondUnit (K : DiamondParameter) (hk : 1 < K.1)
     (z - M.2.2 ∉ FootprintVertices A.1 → FourNeighborLaplacian f z = 1) := by
 -- BODY
   classical
-  let k : Int := K.1
+  let k : Int := K.val
   have hk2 : 2 ≤ k := by dsimp [k]; omega
   let C (p q : Int) : Prop :=
     0 ≤ q ∧ q ≤ 2*k ∧ -k ≤ p ∧ p ≤ k ∧
       -q-1 ≤ p ∧ p ≤ q+1 ∧ -(2*k-q+1) ≤ p ∧ p ≤ 2*k-q+1
   let U (p q : Int) : Prop := 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 1
   have cmem (x : GaussianInt) :
-      x ∈ FootprintVertices (DiamondTile K.1) ↔ C x.re x.im :=
+      x ∈ FootprintVertices (DiamondTile K.val) ↔ C x.re x.im :=
     (P5352T2DomainRows K x).1
   have umem (x : GaussianInt) :
       x ∈ FootprintVertices (P5352T2Sources K hk 2).1 ↔ U x.re x.im := by
@@ -60,15 +60,15 @@ theorem P5352T2SecondUnit (K : DiamondParameter) (hk : 1 < K.1)
     omega
   dsimp only
   intro hA hP hzA hzP hcov
-  change ∀ y, y ∈ FootprintVertices (DiamondTile K.1) →
+  change ∀ y, y ∈ FootprintVertices (DiamondTile K.val) →
     f y = DiamondOdometer K y at hA
   have child (p q : Int) (h : C p q) :
       f ⟨p,q⟩ = P4207T1DiamondFormula ⟨p,q⟩ := by as_aux_lemma =>
     rw [hA _ ((cmem _).mpr h)]
     exact (P5352T2DomainRows K _).2 ((cmem _).mpr h)
   obtain ⟨center, marked⟩ := P5416T1SecondUnitGeometry K hk s z hzA hzP hcov
-  let d := ((P5352T2PlacementData K.1 1).2 s).1
-  let a := ((P5352T2PlacementData K.1 1).2 s).2.1
+  let d := ((P5352T2PlacementData K.val 1).2 s).1
+  let a := ((P5352T2PlacementData K.val 1).2 s).2.1
   have parent (p q : Int) (h : U (p-d.re) (q-d.im)) :
       f ⟨p,q⟩ = a.re*p + a.im*q + B := by as_aux_lemma =>
     have hh := hP ⟨p,q⟩ ((umem _).mpr h)

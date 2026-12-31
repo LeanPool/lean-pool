@@ -22,8 +22,8 @@ namespace PathLaws.DL
 /-- The points with both time coordinates on the level-`k` dyadic grid
 (DOV `L:landscape-S`). -/
 def dyadicTimeLevel (k : ℕ) : Set {z : Fin 4 → ℝ // z 2 < z 3} :=
-  {z | (∃ a : ℤ, (2 : ℝ) ^ k * z.1 2 = a) ∧
-       (∃ b : ℤ, (2 : ℝ) ^ k * z.1 3 = b)}
+  {z | (∃ a : ℤ, (2 : ℝ) ^ k * z.val 2 = a) ∧
+       (∃ b : ℤ, (2 : ℝ) ^ k * z.val 3 = b)}
 
 /-- The dyadic-time points of DOV `L:landscape-S`. -/
 def dyadicTimePoints : Set {z : Fin 4 → ℝ // z 2 < z 3} :=
@@ -106,23 +106,23 @@ theorem dense_dyadicTimePoints : Dense dyadicTimePoints := by
   rw [dense_iff_closure_eq, ← Set.univ_subset_iff]
   intro z _
   let f : ℕ → Fin 4 → ℝ := fun k i =>
-    if i = 2 then (⌊(2 : ℝ) ^ k * z.1 2⌋ : ℝ) / (2 : ℝ) ^ k
-    else if i = 3 then (⌊(2 : ℝ) ^ k * z.1 3⌋ : ℝ) / (2 : ℝ) ^ k
-    else z.1 i
+    if i = 2 then (⌊(2 : ℝ) ^ k * z.val 2⌋ : ℝ) / (2 : ℝ) ^ k
+    else if i = 3 then (⌊(2 : ℝ) ^ k * z.val 3⌋ : ℝ) / (2 : ℝ) ^ k
+    else z.val i
   -- Floor approximations converge coordinatewise, keeping space fixed.
-  have hf : Filter.Tendsto f Filter.atTop (nhds z.1) := by
+  have hf : Filter.Tendsto f Filter.atTop (nhds z.val) := by
     apply tendsto_pi_nhds.mpr
     intro i
     by_cases h₂ : i = 2
     · subst i
-      simpa [f] using tendsto_dyadic_floor (z.1 2)
+      simpa [f] using tendsto_dyadic_floor (z.val 2)
     · by_cases h₃ : i = 3
       · subst i
-        simpa [f] using tendsto_dyadic_floor (z.1 3)
+        simpa [f] using tendsto_dyadic_floor (z.val 3)
       · simp [f, h₂, h₃]
   have hord : ∀ᶠ k in Filter.atTop, f k 2 < f k 3 :=
     Filter.Tendsto.eventually_lt ((tendsto_pi_nhds.mp hf) 2)
-      ((tendsto_pi_nhds.mp hf) 3) z.2
+      ((tendsto_pi_nhds.mp hf) 3) z.property
   let fallback : {z : Fin 4 → ℝ // z 2 < z 3} := ⟨![0, 0, 0, 1], by norm_num⟩
   let g : ℕ → {z : Fin 4 → ℝ // z 2 < z 3} := fun k =>
     if h : f k 2 < f k 3 then ⟨f k, h⟩ else fallback
@@ -144,9 +144,9 @@ theorem dense_dyadicTimePoints : Dense dyadicTimePoints := by
     (∃ b : ℤ, (2 : ℝ) ^ k * f k 3 = b)
   simp only [f, ↓reduceIte, show (3 : Fin 4) ≠ 2 by decide]
   constructor
-  · refine ⟨⌊(2 : ℝ) ^ k * z.1 2⌋, ?_⟩
+  · refine ⟨⌊(2 : ℝ) ^ k * z.val 2⌋, ?_⟩
     field_simp
-  · refine ⟨⌊(2 : ℝ) ^ k * z.1 3⌋, ?_⟩
+  · refine ⟨⌊(2 : ℝ) ^ k * z.val 3⌋, ?_⟩
     field_simp
 
 
@@ -156,13 +156,13 @@ theorem finite_dyadicTime_bounded_numerators
     (F : Finset {z : Fin 4 → ℝ // z 2 < z 3})
     (hF : ∀ z ∈ F, z ∈ dyadicTimePoints) :
     ∃ k M : ℕ, ∀ z ∈ F, ∃ a b : ℤ,
-      (2 : ℝ) ^ k * z.1 2 = a ∧ (2 : ℝ) ^ k * z.1 3 = b ∧
+      (2 : ℝ) ^ k * z.val 2 = a ∧ (2 : ℝ) ^ k * z.val 3 = b ∧
       -(M : ℤ) ≤ a ∧ a ≤ M ∧ -(M : ℤ) ≤ b ∧ b ≤ M := by
   classical
   obtain ⟨k, hk⟩ := finite_common_dyadicTimeLevel F hF
   -- Select numerators at the common level and bound them by a finite supremum.
-  let a : {z // z ∈ F} → ℤ := fun z => Classical.choose (hk z.1 z.2).1
-  let b : {z // z ∈ F} → ℤ := fun z => Classical.choose (hk z.1 z.2).2
+  let a : {z // z ∈ F} → ℤ := fun z => Classical.choose (hk z.val z.property).1
+  let b : {z // z ∈ F} → ℤ := fun z => Classical.choose (hk z.val z.property).2
   let M : ℕ := Finset.univ.sup fun z : {z // z ∈ F} => max (a z).natAbs (b z).natAbs
   refine ⟨k, M, ?_⟩
   intro z hz
@@ -189,7 +189,7 @@ theorem finite_dyadicTime_grid
     ∃ k N : ℕ, ∃ grid : Fin (N + 1) → ℝ,
       StrictMono grid ∧
       (∀ i : Fin N, grid i.succ - grid i.castSucc = ((2 : ℝ) ^ k)⁻¹) ∧
-      ∀ z ∈ F, ∃ i j, i < j ∧ grid i = z.1 2 ∧ grid j = z.1 3 := by
+      ∀ z ∈ F, ∃ i j, i < j ∧ grid i = z.val 2 ∧ grid j = z.val 3 := by
   obtain ⟨k, M, hM⟩ := finite_dyadicTime_bounded_numerators F hF
   let grid : Fin (2 * M + 1) → ℝ := fun i => ((i.val : ℝ) - M) / (2 : ℝ) ^ k
   have hp : 0 < (2 : ℝ) ^ k := by positivity
@@ -218,7 +218,7 @@ theorem finite_dyadicTime_grid
     let j : Fin (2 * M + 1) := ⟨(b + M).toNat, hib⟩
     -- Strict time order transfers to numerator and index order.
     have hab : a < b := by
-      have h := mul_lt_mul_of_pos_left z.2 hp
+      have h := mul_lt_mul_of_pos_left z.property hp
       rw [ha, hb] at h
       exact_mod_cast h
     refine ⟨i, j, ?_, ?_, ?_⟩

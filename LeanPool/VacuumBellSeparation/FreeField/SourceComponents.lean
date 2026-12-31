@@ -34,42 +34,42 @@ variable {m : ℝ} (hm : 0 < m) (U : Set (EuclideanSpace ℝ (Fin 3)))
 
 /-- First literal source component, with unchanged localization. -/
 def sourceTestFirst : SourceTestSpace hm U →ₗ[ℝ] SourceTestSpace hm U where
-  toFun u := ⟨(u.1.1, 0), u.2.1, by
+  toFun u := ⟨(u.val.1, 0), u.property.1, by
     change tsupport (0 : EuclideanSpace ℝ (Fin 3) → ℝ) ⊆ U
     simp⟩
   map_add' u v := by
     apply Subtype.ext
-    change (u.1.1 + v.1.1, 0) = (u.1.1 + v.1.1, 0 + 0)
+    change (u.val.1 + v.val.1, 0) = (u.val.1 + v.val.1, 0 + 0)
     simp
   map_smul' a u := by
     apply Subtype.ext
-    change (a • u.1.1, 0) = (a • u.1.1, a • (0 : SpatialTestFunction))
+    change (a • u.val.1, 0) = (a • u.val.1, a • (0 : SpatialTestFunction))
     simp
 
 /-- Second literal source component, with unchanged localization. -/
 def sourceTestSecond : SourceTestSpace hm U →ₗ[ℝ] SourceTestSpace hm U where
-  toFun u := ⟨(0, u.1.2), by
+  toFun u := ⟨(0, u.val.2), by
     change tsupport (0 : EuclideanSpace ℝ (Fin 3) → ℝ) ⊆ U
-    simp, u.2.2⟩
+    simp, u.property.2⟩
   map_add' u v := by
     apply Subtype.ext
-    change (0, u.1.2 + v.1.2) = (0 + 0, u.1.2 + v.1.2)
+    change (0, u.val.2 + v.val.2) = (0 + 0, u.val.2 + v.val.2)
     simp
   map_smul' a u := by
     apply Subtype.ext
-    change (0, a • u.1.2) = (a • (0 : SpatialTestFunction), a • u.1.2)
+    change (0, a • u.val.2) = (a • (0 : SpatialTestFunction), a • u.val.2)
     simp
 
 @[simp] theorem sourceTestFirst_val (u : SourceTestSpace hm U) :
-    (sourceTestFirst hm U u).1 = (u.1.1, 0) := rfl
+    (sourceTestFirst hm U u).val = (u.val.1, 0) := rfl
 
 @[simp] theorem sourceTestSecond_val (u : SourceTestSpace hm U) :
-    (sourceTestSecond hm U u).1 = (0, u.1.2) := rfl
+    (sourceTestSecond hm U u).val = (0, u.val.2) := rfl
 
 theorem sourceTestFirst_add_second (u : SourceTestSpace hm U) :
     sourceTestFirst hm U u + sourceTestSecond hm U u = u := by
   apply Subtype.ext
-  change (u.1.1, 0) + (0, u.1.2) = u.1
+  change (u.val.1, 0) + (0, u.val.2) = u.val
   simp
 
 /-- The exact covariance has no mixed real term between the two source components. -/
@@ -193,14 +193,14 @@ theorem sourceSecond_first_eq_zero (u : SourceHilbert hm U) :
 /-- The completed first component agrees with the literal `f` vector on tests. -/
 theorem sourceEmbedding_first_coe (u : SourceTestSpace hm U) :
     sourceEmbedding hm U (sourceFirst hm U (u : SourceHilbert hm U)) =
-      timeZeroL2 hm (u.1.1, 0) := by
+      timeZeroL2 hm (u.val.1, 0) := by
   rw [sourceFirst_coe, sourceEmbedding_coe]
   rfl
 
 /-- The completed second component agrees with the literal `iωg` vector on tests. -/
 theorem sourceEmbedding_second_coe (u : SourceTestSpace hm U) :
     sourceEmbedding hm U (sourceSecond hm U (u : SourceHilbert hm U)) =
-      timeZeroL2 hm (0, u.1.2) := by
+      timeZeroL2 hm (0, u.val.2) := by
   rw [sourceSecond_coe, sourceEmbedding_coe]
   rfl
 

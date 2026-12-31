@@ -141,7 +141,7 @@ lemma LocalTableau.pathsLast_eq_endNodes {X} {lt : LocalTableau X} :
 /-- Any open local tableau has at least one path (from root to some end node).
 Does not hold for `LocalTableau` which might end with "contradiction/closing" rule applications. -/
 lemma OpenLocalTableau.paths_nonempty {X} (lt : OpenLocalTableau X) :
-    lt.1.paths ≠ {} := by
+    lt.val.paths ≠ {} := by
   rcases lt with ⟨lt, lt_has_ends⟩
   have := @LocalTableau.pathsLast_eq_endNodes X lt
   grind

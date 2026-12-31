@@ -81,7 +81,7 @@ lemma IsAEKolmogorovProcess.lintegral_sup_rpow_edist_eq_zero (hX : IsAEKolmogoro
     filter_upwards [this] with ω hω
     simp [hω, hX.p_pos]
   simp_rw [ae_all_iff]
-  exact fun s t ↦ hX.edist_eq_zero (h s.1 s.2 t.1 t.2)
+  exact fun s t ↦ hX.edist_eq_zero (h s.val s.property t.val t.property)
 
 lemma IsAEKolmogorovProcess.lintegral_sup_rpow_edist_eq_zero' (hX : IsAEKolmogorovProcess X P p q M)
     {J : Set T} (hJ : J.Countable) {δ : ℝ≥0∞}
@@ -98,7 +98,7 @@ lemma IsAEKolmogorovProcess.lintegral_sup_rpow_edist_eq_zero' (hX : IsAEKolmogor
 
 lemma lintegral_sup_rpow_edist_le_card_mul_rpow (hX : IsAEKolmogorovProcess X P p q M)
     {ε : ℝ≥0∞} (C : Finset (T × T)) (hC : ∀ u ∈ C, edist u.1 u.2 ≤ ε) :
-    ∫⁻ ω, ⨆ u : C, edist (X u.1.1 ω) (X u.1.2 ω) ^ p ∂P
+    ∫⁻ ω, ⨆ u : C, edist (X u.val.1 ω) (X u.val.2 ω) ^ p ∂P
       ≤ #C * M * ε ^ q := calc
   _ = ∫⁻ ω, C.sup (fun u => edist (X u.1 ω) (X u.2 ω) ^ p) ∂P := by
         simp only [iSup_subtype, Finset.sup_eq_iSup]
@@ -120,8 +120,8 @@ lemma lintegral_sup_rpow_edist_le_card_mul_rpow_of_dist_le
   obtain ⟨K, ⟨-, _, hKeps, hKle⟩⟩ := EMetric.pair_reduction hJ_card c E
   calc
     _ = ∫⁻ ω, (⨆ (s : J) (t : { t : J // edist s t ≤ c}), edist (X s ω) (X t ω)) ^ p ∂P := ?_
-    _ ≤ ∫⁻ ω, (2 * ⨆ p : K, edist (X p.1.1 ω) (X p.1.2 ω)) ^ p ∂P := ?_
-    _ = 2 ^ p * ∫⁻ ω, (⨆ p : K, edist (X p.1.1 ω) (X p.1.2 ω)) ^ p ∂P := ?_
+    _ ≤ ∫⁻ ω, (2 * ⨆ p : K, edist (X p.val.1 ω) (X p.val.2 ω)) ^ p ∂P := ?_
+    _ = 2 ^ p * ∫⁻ ω, (⨆ p : K, edist (X p.val.1 ω) (X p.val.2 ω)) ^ p ∂P := ?_
     _ ≤ 2 ^ p * (#K * M * (n * c) ^ q) := ?_
     _ ≤ 2 ^ p * a * #J * M * (c * n) ^ q := ?_
   · simp only [← (ENNReal.monotone_rpow_of_nonneg (le_of_lt hX.p_pos)).map_iSup_of_continuousAt
@@ -192,15 +192,16 @@ lemma lintegral_sup_rpow_edist_cover_rescale (hX : IsAEKolmogorovProcess X P p q
   simp only [iSup_sigma']
   have hf (p : (s : { s // s ∈ C k }) × { t : { t // t ∈ C k } // edist s t ≤ δ }) :
       edist (chainingSequence C p.1 k m) (chainingSequence C p.2 k m) ≤ ε₀ * 8 * 2⁻¹ ^ m := by
-    refine (edist_chainingSequence_pow_two_le hC hC_subset p.1.2 p.2.1.2 _ hmk hmk).trans ?_
+    refine (edist_chainingSequence_pow_two_le hC hC_subset p.1.property
+      p.2.val.property _ hmk hmk).trans ?_
     rw [(show (8 : ℝ≥0∞) = 4 + 4 by norm_num), mul_add, add_mul]
-    refine add_le_add_left (p.2.2.trans ?_) _
+    refine add_le_add_left (p.2.property.trans ?_) _
     have hm₂' : (δ : ℝ≥0∞) ≤ ((ε₀ * 4 * 2⁻¹ ^ m : ℝ≥0) : ℝ≥0∞) := mod_cast hm₂
     simpa [ENNReal.inv_pow] using hm₂'
   let f : (s : C k) × { t : C k // edist s t ≤ δ } →
       (s : C m) × { t : C m // edist s t ≤ ε₀ * 8 * 2⁻¹ ^ m } :=
-    fun p => ⟨⟨chainingSequence C p.1 k m, chainingSequence_mem hC hJ' p.1.2 _ hmk⟩,
-      ⟨⟨chainingSequence C p.2 k m, chainingSequence_mem hC hJ' p.2.1.2 _ hmk⟩, hf _⟩⟩
+    fun p => ⟨⟨chainingSequence C p.1 k m, chainingSequence_mem hC hJ' p.1.property _ hmk⟩,
+      ⟨⟨chainingSequence C p.2 k m, chainingSequence_mem hC hJ' p.2.val.property _ hmk⟩, hf _⟩⟩
   refine (lintegral_mono
     (fun ω => iSup_comp_le (fun st => edist (X st.1 ω) (X st.2 ω) ^ p) f)).trans ?_
   simp only [iSup_sigma]
@@ -239,16 +240,16 @@ lemma lintegral_sup_rpow_edist_succ (hX : IsAEKolmogorovProcess X P p q M)
       ≤ #(C (j + 1)) * M * ε j ^ q := by
   refine (Set.eq_empty_or_nonempty J).elim (by rintro rfl; simp_all [iSup_subtype]) (fun hJ => ?_)
   -- Define the set `C'`, which is called `C` in the blueprint
-  let f₀ : { x : T // x ∈ C (j + 1) } → T × T := fun x => (chainingSequence C x (j + 1) j, x.1)
+  let f₀ : { x : T // x ∈ C (j + 1) } → T × T := fun x => (chainingSequence C x (j + 1) j, x.val)
   have hf₀ : Function.Injective f₀ := fun x y h => Subtype.ext (congrArg Prod.snd h)
   let C' : Finset (T × T) := (C (j + 1)).attach.map ⟨f₀, hf₀⟩
   have hC' : #C' = #(C (j + 1)) := by simp [C']
   -- First step: reindex from a `C k`-indexed supremum to a `C'`-indexed supremum
   let f (ω : Ω) : { x : T × T // x ∈ C' } → ℝ≥0∞ :=
-    fun x => (edist (X x.1.1 ω) (X x.1.2 ω)) ^ p
+    fun x => (edist (X x.val.1 ω) (X x.val.2 ω)) ^ p
   let g (ω : Ω) : { x : T // x ∈ C k } → { x : T × T // x ∈ C' } :=
     fun x => ⟨f₀ ⟨chainingSequence C x k (j + 1),
-      chainingSequence_mem hC hJ x.2 (j + 1) (by omega)⟩, by simp [C']⟩
+      chainingSequence_mem hC hJ x.property (j + 1) (by omega)⟩, by simp [C']⟩
   have hle := lintegral_mono (μ := P) (fun ω => iSup_comp_le (f ω) (g ω))
   simp only [f, g, f₀] at hle
   conv_lhs at hle =>
@@ -259,7 +260,7 @@ lemma lintegral_sup_rpow_edist_succ (hX : IsAEKolmogorovProcess X P p q M)
   rintro u hu
   obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hu
   simp only [Function.Embedding.coeFn_mk, f₀]
-  exact edist_chainingSequence_add_one_self hC hC_subset u.2
+  exact edist_chainingSequence_add_one_self hC hC_subset u.property
 
 lemma lintegral_sup_rpow_edist_le_sum_rpow (hp : 1 ≤ p) (hX : IsAEKolmogorovProcess X P p q M)
     (hm : m ≤ k) :
@@ -581,23 +582,24 @@ lemma lintegral_sup_cover_eq_of_lt_iInf_dist {C : Set T} {ε : ℝ≥0}
   apply le_antisymm
   · gcongr with ω
     refine iSup_le fun s ↦ iSup_le fun t ↦ ?_
-    exact le_iSup_of_le ⟨s.1, hC_subset s.2⟩ <| le_iSup_of_le ⟨⟨t.1, hC_subset t.1.2⟩, t.2⟩ le_rfl
+    exact le_iSup_of_le ⟨s.val, hC_subset s.property⟩ <|
+      le_iSup_of_le ⟨⟨t.val, hC_subset t.val.property⟩, t.property⟩ le_rfl
   · choose f' hf'C hf'_edist using hC_zero
     simp only [ENNReal.coe_zero, nonpos_iff_eq_zero, Set.mem_ofPred_eq] at hf'_edist
-    let f : J → C := fun s ↦ ⟨f' s.2, hf'C s.2⟩
-    have hf_edist (s : J) : edist s.1 (f s).1 = 0 := hf'_edist s.2
+    let f : J → C := fun s ↦ ⟨f' s.property, hf'C s.property⟩
+    have hf_edist (s : J) : edist s.val (f s).val = 0 := hf'_edist s.property
     have hfX_edist (s : J) : ∀ᵐ ω ∂P, edist (X s ω) (X (f s) ω) = 0 := hX.edist_eq_zero (hf_edist s)
     let g : (s : J) → { t : J // edist s t ≤ δ } → { t : C // edist (f s) t ≤ δ } := by
-      refine fun s t ↦ ⟨⟨f' t.1.2, hf'C t.1.2⟩, ?_⟩
-      let t' : C := ⟨f' t.1.2, hf'C t.1.2⟩
-      suffices edist (f s).1 t'.1 ≤ δ from this
-      calc edist (f s).1 t'.1
-      _ ≤ edist (f s).1 s.1 + edist s t.1 + edist t.1.1 t' := edist_triangle4 _ _ _ _
+      refine fun s t ↦ ⟨⟨f' t.val.property, hf'C t.val.property⟩, ?_⟩
+      let t' : C := ⟨f' t.val.property, hf'C t.val.property⟩
+      suffices edist (f s).val t'.val ≤ δ from this
+      calc edist (f s).val t'.val
+      _ ≤ edist (f s).val s.val + edist s t.val + edist t.val.val t' := edist_triangle4 _ _ _ _
       _ ≤ δ := by
         rw [edist_comm]
-        simpa [hf_edist s, hf'_edist t.1.2, t'] using t.2
-    have hg_edist (s : J) (t : { t : J // edist s t ≤ δ }) : edist t.1.1 (g s t).1 = 0 :=
-      hf'_edist t.1.2
+        simpa [hf_edist s, hf'_edist t.val.property, t'] using t.property
+    have hg_edist (s : J) (t : { t : J // edist s t ≤ δ }) : edist t.val.val (g s t).val = 0 :=
+      hf'_edist t.val.property
     have hgX_edist (s : J) (t : { t : J // edist s t ≤ δ }) :
       ∀ᵐ ω ∂P, edist (X t ω) (X (g s t) ω) = 0 := hX.edist_eq_zero (hg_edist s t)
     have h_edist_le (s : J) (t : { t : J // edist s t ≤ δ }) :
@@ -686,7 +688,7 @@ lemma finite_set_bound_of_edist_le_of_diam_le (hJ : HasBoundedCoveringNumber J c
     refine hX.lintegral_sup_rpow_edist_eq_zero' hJ_finite.countable ?_
     refine fun s t ↦ le_antisymm ?_ zero_le
     calc edist s t
-    _ ≤ Metric.ediam J := Metric.edist_le_ediam_of_mem s.2 t.1.2
+    _ ≤ Metric.ediam J := Metric.edist_le_ediam_of_mem s.property t.val.property
     _ = 0 := hε₀_eq_zero
   obtain ⟨k, hk⟩ : ∃ k : ℕ, (ε₀ : ℝ≥0∞) * 2⁻¹ ^ k <
       ⨅ (s : J) (t : J) (_h : 0 < edist s t), edist s t := by
@@ -729,8 +731,8 @@ lemma finite_set_bound_of_edist_le_of_diam_le (hJ : HasBoundedCoveringNumber J c
     intro s t
     suffices chainingSequence C s k 0 = chainingSequence C t k 0 by simp [this, hX.p_pos]
     rw [Finset.card_le_one_iff] at hC_zero
-    exact hC_zero (chainingSequence_mem hC hJ_nonempty s.2 0 zero_le)
-      (chainingSequence_mem hC hJ_nonempty t.1.2 0 zero_le)
+    exact hC_zero (chainingSequence_mem hC hJ_nonempty s.property 0 zero_le)
+      (chainingSequence_mem hC hJ_nonempty t.val.property 0 zero_le)
   simp only [h_first_eq_zero, mul_zero, zero_add]
   -- the second term is bounded by the result we want
   simp_rw [mul_assoc]
@@ -777,7 +779,7 @@ lemma finite_set_bound_of_edist_le_of_le_diam (hJ : HasBoundedCoveringNumber J c
     refine hX.lintegral_sup_rpow_edist_eq_zero' hJ_finite.countable ?_
     refine fun s t ↦ le_antisymm ?_ zero_le
     calc edist s t
-    _ ≤ Metric.ediam J := Metric.edist_le_ediam_of_mem s.2 t.1.2
+    _ ≤ Metric.ediam J := Metric.edist_le_ediam_of_mem s.property t.val.property
     _ = 0 := hε₀_eq_zero
   have hδ_le_mul : δ ≤ ε₀ * 4 := by
     rw [← ENNReal.coe_toNNReal hε'.ne, ENNReal.div_le_iff (by simp) (by simp)] at hδ_le
@@ -827,9 +829,9 @@ lemma finite_set_bound_of_edist_le_of_le_diam (hJ : HasBoundedCoveringNumber J c
         have hδ_lt'' : (δ : ℝ≥0∞) <((ε₀ * 2⁻¹ ^ k : ℝ≥0) : ℝ≥0∞) := mod_cast hδ_lt
         simpa [ENNReal.inv_pow] using hδ_lt''
       refine (hδ_lt'.trans hk).trans_le ?_
-      refine (iInf_le _ ⟨s, hC_subset k s.2⟩).trans ?_
-      exact (iInf_le _ ⟨t.1, hC_subset k t.1.2⟩).trans (iInf_le _ h_pos)
-    exact not_le.mpr hδ_lt_st t.2
+      refine (iInf_le _ ⟨s, hC_subset k s.property⟩).trans ?_
+      exact (iInf_le _ ⟨t.val, hC_subset k t.val.property⟩).trans (iInf_le _ h_pos)
+    exact not_le.mpr hδ_lt_st t.property
   -- introduce `m` such that `ε₀ * 2⁻¹ ^ m ≤ δ ≤ ε₀ * 4 * 2⁻¹ ^ m` and `m ≤ k`
   let m := min k ⌊Real.logb 2⁻¹ (δ / (ε₀ * 4))⌋₊
   have hmk : m ≤ k := min_le_left _ _
@@ -868,7 +870,7 @@ lemma finite_set_bound_of_edist_le_of_le_diam (hJ : HasBoundedCoveringNumber J c
     _ = ε₀ * 4 * 2⁻¹ ^ ⌊Real.logb 2⁻¹ (δ / (ε₀ * 4))⌋₊ := by simp
     _ ≤ ε₀ * 4 * 2⁻¹ ^ m := by
       gcongr _ * ?_
-      exact pow_le_pow_right_of_le_one' (by simp) (min_le_right _ _)
+      exact pow_le_pow_right_of_le_one (by simp) (min_le_right _ _)
   -- change the scale: go to `C m`
   refine (scale_change_lintegral_iSup hX δ m k).trans ?_
   -- cut into two terms and apply previous lemmas

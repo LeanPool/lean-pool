@@ -42,14 +42,14 @@ theorem dichotomy {F : Type*} [Field F] {ρ κ : Type*} [Finite ρ] [Fintype κ]
   by_cases hc : LinearIndependent F (fun j i => A i j)
   · right
     have hrank : finrank F (span F (Set.range A.row)) = Fintype.card κ := by
-      rw [← Matrix.rank_eq_finrank_span_row, Matrix.rank_eq_finrank_span_cols]
+      rw [Matrix.finrank_span_range_row, ← Matrix.finrank_span_range_col]
       exact finrank_span_eq_card hc
     obtain ⟨b, hbt, hbspan, hli⟩ := exists_linearIndependent F (Set.range A.row)
     let _ : Fintype b := ((Set.finite_range _).subset hbt).fintype
     have hcard : Fintype.card b = Fintype.card κ := by
       rw [← hrank, ← hbspan, ← finrank_span_eq_card hli, Subtype.range_coe]
     let e : κ ≃ b := (Fintype.equivOfCardEq hcard.symm)
-    have hpre : ∀ x : b, ∃ r, A.row r = x := fun x => hbt x.2
+    have hpre : ∀ x : b, ∃ r, A.row r = x := fun x => hbt x.property
     choose sel hsel using hpre
     refine ⟨fun j => sel (e j), ?_⟩
     have hrow : (A.submatrix (fun j => sel (e j)) id).row = fun j => ((e j : b) : κ → F) := by
@@ -84,13 +84,13 @@ instance (L0 L1 : ℕ) : DecidableEq (Mono d0 d1 L0 L1) := by
 
 /-- The exponent vector of a monomial. -/
 noncomputable def Mono.exps {L0 L1 : ℕ} (m : Mono d0 d1 L0 L1) : Var d0 d1 →₀ ℕ :=
-  Finsupp.equivFunOnFinite.symm (Sum.elim (fun i => (m.1.1 i : ℕ)) fun j => (m.1.2 j : ℕ))
+  Finsupp.equivFunOnFinite.symm (Sum.elim (fun i => (m.val.1 i : ℕ)) fun j => (m.val.2 j : ℕ))
 
 theorem Mono.exps_inl {L0 L1 : ℕ} (m : Mono d0 d1 L0 L1) (i : Fin d0) :
-    m.exps (Sum.inl i) = m.1.1 i := rfl
+    m.exps (Sum.inl i) = m.val.1 i := rfl
 
 theorem Mono.exps_inr {L0 L1 : ℕ} (m : Mono d0 d1 L0 L1) (j : Fin d1) :
-    m.exps (Sum.inr j) = m.1.2 j := rfl
+    m.exps (Sum.inr j) = m.val.2 j := rfl
 
 theorem Mono.exps_injective {L0 L1 : ℕ} : Function.Injective (Mono.exps (d0 := d0) (d1 := d1)
     (L0 := L0) (L1 := L1)) := by
@@ -156,7 +156,7 @@ theorem vanishing_of_kernel (W : Submodule ℂ (E d0 d1)) (hwb : WK W = span Qb 
     rw [hP, coeff_sum]
     rw [Finset.sum_eq_single m (fun m' _ hm' => by
         have hne : m'.exps ≠ m.exps := fun h => hm' (Mono.exps_injective h)
-        simp [coeff_monomial, hne])
+        simp [coeff_monomial, hne.symm])
       (fun h => absurd (Finset.mem_univ m) h)]
     simp
   refine ⟨P, fun h => ?_, fun e he => ?_, fun s hs => ?_⟩
@@ -169,9 +169,9 @@ theorem vanishing_of_kernel (W : Submodule ℂ (E d0 d1)) (hwb : WK W = span Qb 
       push Not at hno
       apply he
       rw [hP, coeff_sum]
-      exact Finset.sum_eq_zero fun m _ => by simp [coeff_monomial, hno m]
+      exact Finset.sum_eq_zero fun m _ => by simp [coeff_monomial, (hno m).symm]
     obtain ⟨m, rfl⟩ := this
-    exact ⟨by simpa [Mono.exps_inl] using m.2.1, by simpa [Mono.exps_inr] using m.2.2⟩
+    exact ⟨by simpa [Mono.exps_inl] using m.property.1, by simpa [Mono.exps_inr] using m.property.2⟩
   · refine vanishesAlong_of_words (WK W) wb hwb P TJ _ fun word hlen => ?_
     let r : Row t ℓ TJ S := (⟨⟨word.length, hlen⟩, word.get⟩, fun i => ⟨s i, Nat.lt_succ_of_le
       (hs i)⟩)
@@ -196,11 +196,11 @@ theorem exists_data {Y : Submodule ℚ (E d0 d1)} {W V : Submodule ℂ (E d0 d1)
       ∃ (t : ℕ) (wb : Fin t → LieG Qb d0 d1), WK W = span Qb (Set.range wb) := by
   have := H.fin
   let b := Module.finBasis ℚ Y
-  refine ⟨_, fun i => (b i : E d0 d1), ?_, fun i => (b i).2, ?_, ?_⟩
+  refine ⟨_, fun i => (b i : E d0 d1), ?_, fun i => (b i).property, ?_, ?_⟩
   · have h := congrArg (Submodule.map Y.subtype) b.span_eq
     rw [Submodule.map_span, ← Set.range_comp, Submodule.map_top, Submodule.range_subtype] at h
     exact h
-  · exact ⟨fun i => (exists_ptData (H.pts _ (b i).2)).some⟩
+  · exact ⟨fun i => (exists_ptData (H.pts _ (b i).property)).some⟩
   · let bw := Module.finBasis Qb (WK W)
     refine ⟨_, fun j => (bw j : LieG Qb d0 d1), ?_⟩
     have h := congrArg (Submodule.map (WK W).subtype) bw.span_eq

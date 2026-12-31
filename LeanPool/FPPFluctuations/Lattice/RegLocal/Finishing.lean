@@ -44,7 +44,7 @@ theorem reg_measure_point_test_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabil
       ∀ v : ℝ, 1 ≤ v →
         let Q := scaleR μ m t
         P {ω | C * v ^ 2 * (r ^ (1 / 10 : ℝ) + Real.sqrt (|regTransverse t x y| / Q ^ 2)) * Q <
-          |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
+          |(passageTime ω x y : ℝ) - μ.val (point y - point x)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
             by
   exact reg_measure_point_test_of_atom_lt_half_of_inputs
     @reg_scaleR_bounds_wide_chart @reg_passageTime_scaleR_bounds_wide_chart F hexp hatom P hP μ hμ

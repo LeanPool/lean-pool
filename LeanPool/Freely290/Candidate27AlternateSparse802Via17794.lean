@@ -51,7 +51,8 @@ private def candidate27AlternateSparse802Via17794Option0 :
           by decide +kernel]
       exact hy)
 
-private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       (packedWordAppend 17792
         (packedWordAppend 8896
@@ -211,8 +212,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x22222a22222222222222e2a222222a6222a222222622262222a22a2a22226aa2,
                 0x222a2a22662a62222a2622222262a222a222222a6222222a2a622a6226662222,
                 0x22a222222a222222a222a222ae2a22a222a2262622262aa22222262262a26222,
-                0x2a2222226262a262262262ea22222222222622a2222aae2a62222226222a2a22]))))⟩,
-    ⟨2,
+                0x2a2222226262a262262262ea22222222222622a2222aae2a62222226222a2a22]))))⟩]
+
+/-- Chunk 1 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk1 : List ShiftMaskRow :=
+  [⟨2,
       (packedWordAppend 17792
         (packedWordAppend 8896
           (packedWordAppend 4448
@@ -371,8 +375,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x8888808888888888888c08088888808c8c088c888888888c884880c088888008,
                 0x88c0c088888488c8c088888888880c880888888488c888808488808888888888,
                 0x880888c8c08888cc088808c80080cc088808888888c884088888888888088888,
-                0xc0888cc88c8808888888880088c8888888888c08cc804080888c888888c080c8]))))⟩,
-    ⟨3,
+                0xc0888cc88c8808888888880088c8888888888c08cc804080888c888888c080c8]))))⟩]
+
+/-- Chunk 2 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk2 : List ShiftMaskRow :=
+  [⟨3,
       (packedWordAppend 17780
         (packedWordAppend 8888
           (packedWordAppend 4444
@@ -531,8 +538,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000044000000004000000400000000000004004000000404000000000000400,
                 0x0000000000000000040000000400000004040000000000400000400040000000,
                 0x0040000000400400000000040000000440000000040000000004000000000000,
-                0x0040000000000000000000000000004404000000000000040000400000000400]))))⟩,
-    ⟨4,
+                0x0040000000000000000000000000004404000000000000040000400000000400]))))⟩]
+
+/-- Chunk 3 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk3 : List ShiftMaskRow :=
+  [⟨4,
       (packedWordAppend 17760
         (packedWordAppend 8880
           (packedWordAppend 4440
@@ -690,8 +700,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0400000000000000000000000040000000400000000000000000000004000000,
                 0x0000040400000000000004004000000000000000000000000000040000000000,
                 0x0004000000000000000040000000004000000000000040000000000000000040,
-                0x0004000000000000400000000000040000000000000000000000000004040000]))))⟩,
-    ⟨5,
+                0x0004000000000000400000000000040000000000000000000000000004040000]))))⟩]
+
+/-- Chunk 4 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk4 : List ShiftMaskRow :=
+  [⟨5,
       (packedWordAppend 17784
         (packedWordAppend 8892
           (packedWordAppend 4448
@@ -850,8 +863,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0044000000000000000000004000040000000040000400000000000000000000,
                 0x0400000000000000000000000000000040004000000040000000000000000000,
                 0x0000000000000000000004000000000000400040000000000040400000000000,
-                0x0000000000000000000000000004000000000000000000000400000000000004]))))⟩,
-    ⟨6,
+                0x0000000000000000000000000004000000000000000000000400000000000004]))))⟩]
+
+/-- Chunk 5 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk5 : List ShiftMaskRow :=
+  [⟨6,
       (packedWordAppend 17776
         (packedWordAppend 8888
           (packedWordAppend 4444
@@ -1010,8 +1026,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000040400040000040400000000000000000040000000040000400000,
                 0x0000000000000000000000040000000400000440000000040000000000000000,
                 0x0000000400000000404000000000000000004000000000000400000004000000,
-                0x0400000000000400000000004000000000404040004400000040000000000000]))))⟩,
-    ⟨7,
+                0x0400000000000400000000004000000000404040004400000040000000000000]))))⟩]
+
+/-- Chunk 6 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk6 : List ShiftMaskRow :=
+  [⟨7,
       (packedWordAppend 17772
         (packedWordAppend 8888
           (packedWordAppend 4444
@@ -1170,8 +1189,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000400000000004000000000400000000000000000000404000000000000,
                 0x0004000000000404000000000000000000000000000004000000000000000000,
                 0x0000040000000000000400000004000004000000000000004000000400000004,
-                0x0000000000000000004000000400000040000000000000400000000000000000]))))⟩,
-    ⟨8,
+                0x0000000000000000004000000400000040000000000000400000000000000000]))))⟩]
+
+/-- Chunk 7 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk7 : List ShiftMaskRow :=
+  [⟨8,
       (packedWordAppend 17768
         (packedWordAppend 8884
           (packedWordAppend 4440
@@ -1327,8 +1349,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000400004000000000000000000000040000000000000000000000000040000,
                 0x0000000000000000000000000000004000000000000000000000000000000000,
                 0x4400000000000000000000000000000000000000000000400000000000000000,
-                0x0000000000000000000000000000000000000000000000000000000000000000]))))⟩,
-    ⟨9,
+                0x0000000000000000000000000000000000000000000000000000000000000000]))))⟩]
+
+/-- Chunk 8 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk8 : List ShiftMaskRow :=
+  [⟨9,
       (packedWordAppend 17784
         (packedWordAppend 8892
           (packedWordAppend 4444
@@ -1482,8 +1507,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000004000400000000000000000000000000000000000000000000000,
                 0x0000000000000000000000400000400000000000000400000000000000000000,
                 0x0000000000000000000000004000000000000000000000000000000000000000,
-                0x0000000000004000000000000000000000000000000000000000000040000000]))))⟩,
-    ⟨10,
+                0x0000000000004000000000000000000000000000000000000000000040000000]))))⟩]
+
+/-- Chunk 9 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk9 : List ShiftMaskRow :=
+  [⟨10,
       (packedWordAppend 17792
         (packedWordAppend 8896
           (packedWordAppend 4448
@@ -1639,8 +1667,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000000000000000000000000000000000000000000000000000000040,
                 0x4000000000000000000000000000000000000000000000000000000000004004,
                 0x0000400004000000000000000000000000000000000000000000000000040000,
-                0x0000000000000000000400000000000000000000000000000000000000000000]))))⟩,
-    ⟨11,
+                0x0000000000000000000400000000000000000000000000000000000000000000]))))⟩]
+
+/-- Chunk 10 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk10 : List ShiftMaskRow :=
+  [⟨11,
       (packedWordAppend 17748
         (packedWordAppend 8872
           (packedWordAppend 4436
@@ -1799,8 +1830,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000040000000000000000000000000000000000000000000000400000000,
                 0x0000000000000000000000000000000000000000000000000000000000000400,
                 0x0000000000000000000000000000000000000000000000000000000000000000,
-                0x0000000000000000000000040000000000000000000000000000004000000000]))))⟩,
-    ⟨12,
+                0x0000000000000000000000040000000000000000000000000000004000000000]))))⟩]
+
+/-- Chunk 11 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk11 : List ShiftMaskRow :=
+  [⟨12,
       (packedWordAppend 17708
         (packedWordAppend 8852
           (packedWordAppend 4428
@@ -1959,8 +1993,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 3 × 0x0000000000000000000000000000000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000040000000000000000000000000000,
                 0x0000000000000000000000000000400000000000000000000000000000000000
-  ]))))⟩,
-    ⟨13,
+  ]))))⟩]
+
+/-- Chunk 12 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk12 : List ShiftMaskRow :=
+  [⟨13,
       (packedWordAppend 17500
         (packedWordAppend 8748
           (packedWordAppend 4376
@@ -2103,8 +2140,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000004000000000000000000000000000000000000000000000000000,
                 4 × 0x0000000000000000000000000000000000000000000000000000000000000000,
                 0x0000000000000004000004000000000000000000000000000000000000000000
-  ]))))⟩,
-    ⟨14,
+  ]))))⟩]
+
+/-- Chunk 13 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk13 : List ShiftMaskRow :=
+  [⟨14,
       (packedWordAppend 17788
         (packedWordAppend 8892
           (packedWordAppend 4448
@@ -2259,8 +2299,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000000000000004000000000000000000004000000000000000000000,
                 0x0000000000000000000040000000000000000000040000000000000000000000,
                 0x0000000000000000000000000040000000000000400000000000004000400000,
-                0x0000000000000000000000000000000000000000000000000000000000000000]))))⟩,
-    ⟨15,
+                0x0000000000000000000000000000000000000000000000000000000000000000]))))⟩]
+
+/-- Chunk 14 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk14 : List ShiftMaskRow :=
+  [⟨15,
       (packedWordAppend 17104
         (packedWordAppend 8552
           (packedWordAppend 4276
@@ -2392,8 +2435,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000400000000000000000000000000000000000000000000000000000,
                 0x0000000000040000000000000000000000000000000000000000000000000000,
                 0x0000000400000000000000000000000000000000000000000000000000000000
-  ]))))⟩,
-    ⟨16,
+  ]))))⟩]
+
+/-- Chunk 15 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk15 : List ShiftMaskRow :=
+  [⟨16,
       (packedWordAppend 17792
         (packedWordAppend 8896
           (packedWordAppend 4448
@@ -2516,8 +2562,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000400000000000000000000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000000000400000000000000000000000,
                 3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]))))⟩,
-    ⟨17,
+  ]))))⟩]
+
+/-- Chunk 16 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk16 : List ShiftMaskRow :=
+  [⟨17,
       (packedWordAppend 16280
         (packedWordAppend 8140
           (packedWordAppend 4068
@@ -2604,8 +2653,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
               0x0000000000000000000000000000000000000000000000000000000400000000,
               0x0000000000000000000000000004000000000000000000000000000000000000,
               3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ])))⟩,
-    ⟨18,
+  ])))⟩]
+
+/-- Chunk 17 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk17 : List ShiftMaskRow :=
+  [⟨18,
       (packedWordAppend 17260
         (packedWordAppend 8628
           (packedWordAppend 4316
@@ -2775,8 +2827,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
               freelyPackedNat%[
                 0x400000000000,
                 3 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]))))⟩,
-    ⟨20,
+  ]))))⟩]
+
+/-- Chunk 18 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk18 : List ShiftMaskRow :=
+  [⟨20,
       (packedWordAppend 17136
         (packedWordAppend 8568
           (packedWordAppend 4284
@@ -2833,8 +2888,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
               freelyPackedNat%[
                 0x4000000000000000000000000000000000000000000000,
                 5 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]))))⟩,
-    ⟨21,
+  ]))))⟩]
+
+/-- Chunk 19 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk19 : List ShiftMaskRow :=
+  [⟨21,
       (packedWordAppend 17604
         (packedWordAppend 8804
           (packedWordAppend 4400
@@ -2983,8 +3041,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000000000000000000000000000000000000000000000000000000004,
                 0x0000000000000000000000000000000000400000000000000000000000000040,
                 0x0000000000004000000000000000000000000000000000000000000000000000,
-                0x0000400000000000000000000000000000000000000000000000000000000000]))))⟩,
-    ⟨22,
+                0x0000400000000000000000000000000000000000000000000000000000000000]))))⟩]
+
+/-- Chunk 20 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk20 : List ShiftMaskRow :=
+  [⟨22,
       (packedWordAppend 17732
         (packedWordAppend 8868
           (packedWordAppend 4432
@@ -3143,8 +3204,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
               0x4,
               10 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]
-            0x0)))⟩,
-    ⟨25,
+            0x0)))⟩]
+
+/-- Chunk 21 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk21 : List ShiftMaskRow :=
+  [⟨25,
       (packedWordAppend 12888
         (packedWordAppend 6444
           (packedWordAppend 3224
@@ -3201,8 +3265,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
           (packedWordAppend 4448 (packedWordAppend 2224 0x0 0x0)
             (packedWordAppend 2224 0x0 0x0))
           (packedWordAppend 4444 (packedWordAppend 2224 0x0 0x0)
-            (packedWordAppend 2220 0x0 0x0))))⟩,
-    ⟨28,
+            (packedWordAppend 2220 0x0 0x0))))⟩]
+
+/-- Chunk 22 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk22 : List ShiftMaskRow :=
+  [⟨28,
       (packedWordAppend 17732
         (packedWordAppend 8864
           (packedWordAppend 4432
@@ -3359,8 +3426,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000000040000000000000000000040000000000000000000000000000,
                 0x0000004000000000000000000000000000000000000000004000000000000000,
                 0x0000000000000000000000000000000000000000000000000000000000000000,
-                0x0000000000040000000000000000000000000000000000000000000000004000]))))⟩,
-    ⟨29,
+                0x0000000000040000000000000000000000000000000000000000000000004000]))))⟩]
+
+/-- Chunk 23 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk23 : List ShiftMaskRow :=
+  [⟨29,
       (packedWordAppend 10284
         (packedWordAppend 5144
           (packedWordAppend 2572
@@ -3402,8 +3472,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
       freelyPackedNat%[
         0x40,
         34 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]⟩,
-    ⟨35,
+  ]⟩]
+
+/-- Chunk 24 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk24 : List ShiftMaskRow :=
+  [⟨35,
       (packedWordAppend 17424
         (packedWordAppend 8712
           (packedWordAppend 4356
@@ -3565,8 +3638,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
               7 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]
             0x0)
-          (packedWordAppend 3252 0x0 0x0)))⟩,
-    ⟨42,
+          (packedWordAppend 3252 0x0 0x0)))⟩]
+
+/-- Chunk 25 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk25 : List ShiftMaskRow :=
+  [⟨42,
       (packedWordAppend 17648
         (packedWordAppend 8824
           (packedWordAppend 4412
@@ -3700,8 +3776,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x0000000000000000000000000004000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000000000000000000000040000000000
-  ]))))⟩,
-    ⟨49,
+  ]))))⟩]
+
+/-- Chunk 26 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk26 : List ShiftMaskRow :=
+  [⟨49,
       (packedWordAppend 17660
         (packedWordAppend 8832
           (packedWordAppend 4416
@@ -3827,8 +3906,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
               freelyPackedNat%[
                 0x4000,
                 7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-  ]))))⟩,
-    ⟨56,
+  ]))))⟩]
+
+/-- Chunk 27 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk27 : List ShiftMaskRow :=
+  [⟨56,
       (packedWordAppend 17184
         (packedWordAppend 8592
           (packedWordAppend 4296
@@ -3933,8 +4015,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
             (packedWordAppend 2148
               freelyPackedNat%[0x4000000000000000000000000000000000000000,
                 0x0000000000000000000000000000000000000000000000000000000000000000]
-              0x0))))⟩,
-    ⟨63,
+              0x0))))⟩]
+
+/-- Chunk 28 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk28 : List ShiftMaskRow :=
+  [⟨63,
       (packedWordAppend 17256
         (packedWordAppend 8628
           (packedWordAppend 4312
@@ -4096,8 +4181,11 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
                 0x4000000000000000000000000000000000,
                 4 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]
-              0x0))))⟩,
-    ⟨77,
+              0x0))))⟩]
+
+/-- Chunk 29 of the table `candidate27AlternateSparse802Via17794Masks`. -/
+private def candidate27AlternateSparse802Via17794MasksChunk29 : List ShiftMaskRow :=
+  [⟨77,
       (packedWordAppend 16556
         (packedWordAppend 8276
           (packedWordAppend 4140
@@ -4236,6 +4324,38 @@ private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
         0x400000000000000000000000000000000000000000000000000,
         16 × 0x0000000000000000000000000000000000000000000000000000000000000000
   ]⟩]
+
+private def candidate27AlternateSparse802Via17794Masks : List ShiftMaskRow :=
+  candidate27AlternateSparse802Via17794MasksChunk0 ++
+    candidate27AlternateSparse802Via17794MasksChunk1 ++
+    candidate27AlternateSparse802Via17794MasksChunk2 ++
+    candidate27AlternateSparse802Via17794MasksChunk3 ++
+    candidate27AlternateSparse802Via17794MasksChunk4 ++
+    candidate27AlternateSparse802Via17794MasksChunk5 ++
+    candidate27AlternateSparse802Via17794MasksChunk6 ++
+    candidate27AlternateSparse802Via17794MasksChunk7 ++
+    candidate27AlternateSparse802Via17794MasksChunk8 ++
+    candidate27AlternateSparse802Via17794MasksChunk9 ++
+    candidate27AlternateSparse802Via17794MasksChunk10 ++
+    candidate27AlternateSparse802Via17794MasksChunk11 ++
+    candidate27AlternateSparse802Via17794MasksChunk12 ++
+    candidate27AlternateSparse802Via17794MasksChunk13 ++
+    candidate27AlternateSparse802Via17794MasksChunk14 ++
+    candidate27AlternateSparse802Via17794MasksChunk15 ++
+    candidate27AlternateSparse802Via17794MasksChunk16 ++
+    candidate27AlternateSparse802Via17794MasksChunk17 ++
+    candidate27AlternateSparse802Via17794MasksChunk18 ++
+    candidate27AlternateSparse802Via17794MasksChunk19 ++
+    candidate27AlternateSparse802Via17794MasksChunk20 ++
+    candidate27AlternateSparse802Via17794MasksChunk21 ++
+    candidate27AlternateSparse802Via17794MasksChunk22 ++
+    candidate27AlternateSparse802Via17794MasksChunk23 ++
+    candidate27AlternateSparse802Via17794MasksChunk24 ++
+    candidate27AlternateSparse802Via17794MasksChunk25 ++
+    candidate27AlternateSparse802Via17794MasksChunk26 ++
+    candidate27AlternateSparse802Via17794MasksChunk27 ++
+    candidate27AlternateSparse802Via17794MasksChunk28 ++
+    candidate27AlternateSparse802Via17794MasksChunk29
 private def candidate27AlternateSparse802Via17794Rows (r : Fin 35588) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27AlternateSparse802Via17794Masks r.val)
 private def candidate27AlternateSparse802Via17794Tail :=
@@ -4273,8 +4393,9 @@ private theorem candidate27AlternateSparse802Via17794Checked (v : Fin 2) :
   · exact candidate27AlternateSparse802Via17794Check0
   · exact candidate27AlternateSparse802Via17794Check1
 
-private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
-  #[freelyPackedNat%[0x2e0580a80002804c0900002,
+/-- Chunk 0 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk0 : List ℕ :=
+  [freelyPackedNat%[0x2e0580a80002804c0900002,
       0x20400780001c034060000160280480001001c0300000a0100180000400400000],
     freelyPackedNat%[0x5e0b8168000580ac1500005,
       0x20a01380004c094120000460881080004007c0f00003a0700d8000340640c000],
@@ -4408,8 +4529,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
       0x0764000000000000000000076000000000000000000000000000000075c00000],
     3371144199597348526472198451260278021687827873588381114252284784415711690752,
     freelyPackedNat%[0x78c000000000000000000,
-      0x07880000000078400000000780000000000000000000077c0000000077800000],
-    195644706888543164325292366916137650186160216623084921545555968,
+      0x07880000000078400000000780000000000000000000077c0000000077800000]]
+
+/-- Chunk 1 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk1 : List ℕ :=
+  [195644706888543164325292366916137650186160216623084921545555968,
     freelyPackedNat%[0x7b0000000000000000000,
       0x07ac00000000000000000007a8000000007a4000000007a00000000000000000],
     freelyPackedNat%[0x7c4000000000000000000,
@@ -4552,8 +4676,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
       0x0c0800000000c040000000000000000000c0000000000bfc0000000000000000],
     freelyPackedNat%[0xc1c0000000,
       0x0c180000000000000000000c1400000000000000000000000000000000000000],
-    0,
-    freelyPackedNat%[0xc24000000000000000000,
+    0]
+
+/-- Chunk 2 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk2 : List ℕ :=
+  [freelyPackedNat%[0xc24000000000000000000,
       0x00000000000000000000000000000000000000000000000000000000c2000000],
     0,
     freelyPackedNat%[0xc38000000000000000000,
@@ -4698,8 +4825,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
       0x0f8c000000000000000000000000000000000000000000000000000000000000],
     7046186094336196706378190432962759041120005780739968404988965530754967666688,
     freelyPackedNat%[0xfa4000000000000000000,
-      0x0fa000000000f9c00000000f9800000000000000000000000000000000000000],
-    1301968437277681962404269382434816000, 1304564585706949523792487220275838976,
+      0x0fa000000000f9c00000000f9800000000000000000000000000000000000000]]
+
+/-- Chunk 3 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk3 : List ℕ :=
+  [1301968437277681962404269382434816000, 1304564585706949523792487220275838976,
     freelyPackedNat%[0xfc0000000000000000000,
       0x000000000000fbc00000000000000000000000000000000000000000fb800000],
     freelyPackedNat%[0xfc40000000,
@@ -4848,8 +4978,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
     1569371725492151650723342515506774016,
     freelyPackedNat%[0x12f0000000000000000000,
       0x0000000000012ec0000000000000000000000000000012e80000000000000000],
-    0,
-    freelyPackedNat%[0x12f40000000,
+    0]
+
+/-- Chunk 4 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk4 : List ℕ :=
+  [freelyPackedNat%[0x12f40000000,
       0x0000000000000000000000000000000000000000000000000000000000000000],
     8579809346563834304456492663607612312858261803228005660638519713476961632256, 0,
     27745695146203860087773079246098185451280594370560,
@@ -5000,8 +5133,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
       0x0000000000000000000000000000000000000000000000000000000000000000],
     freelyPackedNat%[0x15b40000000,
       0x0000000000000000000000000000000000000000000000000000000000000000],
-    9823669680167816872483134104130626948000810466628441407156130479186965954560,
-    558812704891063868319717317611639295027096091087966208476053504, 0,
+    9823669680167816872483134104130626948000810466628441407156130479186965954560]
+
+/-- Chunk 5 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk5 : List ℕ :=
+  [558812704891063868319717317611639295027096091087966208476053504, 0,
     1808217380984856433106747761434296320,
     560419642935322858595259279703980457629721153126704005771165696,
     freelyPackedNat%[0x15d4000000000000000000,
@@ -5161,8 +5297,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
       0x0000000000000000000000000000000000000000000000000000000183c00000],
     0,
     freelyPackedNat%[0x1848000000000000000000,
-      0x1844000000000000000000000000000000000000000000000000000000000000],
-    10996856131181288764491149327093541780273657401115582901762710057559988895744, 0, 0,
+      0x1844000000000000000000000000000000000000000000000000000000000000]]
+
+/-- Chunk 6 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk6 : List ℕ :=
+  [10996856131181288764491149327093541780273657401115582901762710057559988895744, 0, 0,
     114886322091063087464448, 6534725632, 0, 0,
     626304102749941459892479725489968124333028616826843507558711296, 0,
     2024995774828582775126893568395837440, 115181469996242440290304,
@@ -5319,8 +5458,11 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
       0x1ab8000000000000000000000000000000000000000000000000000000000000],
     687769482942847837931959775522017593879502881339035333508988928,
     688572951965016451074492441516608220682614654598624708246110208, 0,
-    126544664345647524085760,
-    freelyPackedNat%[0x1ad4000000000000000000,
+    126544664345647524085760]
+
+/-- Chunk 7 of the table `candidate27AlternateSparse802Via17794HeadPacked`. -/
+private def candidate27AlternateSparse802Via17794HeadPackedChunk7 : List ℕ :=
+  [freelyPackedNat%[0x1ad4000000000000000000,
       0x00000000000000000000000000000000000000000000000000000001ad000000],
     freelyPackedNat%[0x1ad80000000,
       0x0000000000000000000000000000000000000000000000000000000000000000],
@@ -5476,6 +5618,16 @@ private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
     freelyPackedNat%[0x1d380000000,
       0x0000000000000000000000000000000000000000000000000000000000000000],
     0]
+
+private def candidate27AlternateSparse802Via17794HeadPacked : Array ℕ :=
+  (candidate27AlternateSparse802Via17794HeadPackedChunk0 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk1 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk2 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk3 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk4 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk5 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk6 ++
+    candidate27AlternateSparse802Via17794HeadPackedChunk7).toArray
 private def candidate27AlternateSparse802Via17794Head (r : Fin 35588) : ℕ :=
   ((candidate27AlternateSparse802Via17794HeadPacked.getD (r.val / 32) 0) >>>
       (11 * (r.val % 32))) %

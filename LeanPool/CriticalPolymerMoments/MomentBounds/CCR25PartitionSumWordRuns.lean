@@ -201,10 +201,6 @@ theorem ccr25GapRunKey_validGapProfileSum_le_of_gapFacts {h L : ℕ}
       0 ≤ replicaBoundaryVector (n + 1) key.firstLabel A φ x :=
     replicaBoundaryVector_nonneg (n + 1) key.firstLabel A φ
       (fun z hz => hφ z) x
-  have hhattedNonneg (x : LatticeConfiguration h) :
-      0 ≤ hattedReplicaBoundaryVector L key.firstLabel A φ x :=
-    hattedReplicaBoundaryVector_nonneg L key.firstLabel A φ
-      (fun z hz => hφ z) x
   have hmomentEq (n : ℕ) :
       ccr25GapRunMomentProduct β
           (ccr25GapRunKeyRestore key (n + 1)) = coeff := by
@@ -219,10 +215,8 @@ theorem ccr25GapRunKey_validGapProfileSum_le_of_gapFacts {h L : ℕ}
       Real.exp (lam * L) * coeff *
         ∑ x ∈ B,
           replicaBoundaryVector (n + 1) key.firstLabel A φ x * tail x := by
-    have hgapPos : ∀ run ∈ key.laterRuns, 1 ≤ run.firstGap :=
-      hkeyFacts.1
     have hprof := ccr25GapRunKey_profilePairing_eq_finiteBox_word
-      β A φ key n hgapPos (hbudget n hn)
+      β A φ key n hkeyFacts.1 (hbudget n hn)
     have hwordExp := finiteKernelWordApply_undampedTimedCode_eq_exp_mul_damped
       B lam β (ccr25GapRunKeyTimedCode key) (fun _ => 1)
     have hsumCode :
@@ -256,8 +250,7 @@ theorem ccr25GapRunKey_validGapProfileSum_le_of_gapFacts {h L : ℕ}
       apply Finset.sum_nonneg
       intro x hx
       exact mul_nonneg (hboundaryNonneg n x) (htailNonneg x)
-    have hmomentEq' := hmomentEq n
-    rw [hprof, hmomentEq', hsumCode]
+    rw [hprof, hmomentEq n, hsumCode]
     calc
       coeff * (Real.exp
           (lam * (ccr25GapRunTimedCodeInteractionCost

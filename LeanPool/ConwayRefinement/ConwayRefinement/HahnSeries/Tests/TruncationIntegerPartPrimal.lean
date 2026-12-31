@@ -27,13 +27,13 @@ theorem truncationIntegerPart_primality_cases
       (Nonpositive.constantCoeffAlgHom (b : Nonpositive G L) ≠ 0 ∧
         IsPrimal (⟨Nonpositive.constantCoeffAlgHom (b : Nonpositive G L), by
           rw [Nonpositive.constantCoeffAlgHom_apply]
-          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2⟩ : Z) ∧
+          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property⟩ : Z) ∧
         IsPrimal (b : Nonpositive G L)) ∨
       (Nonpositive.constantCoeffAlgHom (b : Nonpositive G L) = 0 ∧
         IsPrimal (⟨(b : Nonpositive G L), Subring.le_fracSubring (by
           change Nonpositive.constantCoeffAlgHom (b : Nonpositive G L) ∈ Z
           rw [Nonpositive.constantCoeffAlgHom_apply]
-          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.2)⟩ :
+          exact (mem_truncationIntegerPart (R := L) (Γ := G)).mp b.property)⟩ :
           Subring.residueSubring Nonpositive.constantCoeffAlgHom
             (Subring.fracSubring Z))) :=
   Nonpositive.isPrimal_truncationIntegerPart_iff Z b

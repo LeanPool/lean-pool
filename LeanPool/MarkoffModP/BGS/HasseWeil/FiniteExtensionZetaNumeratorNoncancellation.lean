@@ -272,8 +272,8 @@ theorem finiteExtensionEffectiveDivisorCount_eq_zero_of_not_dvd_index
   apply Fintype.card_eq_zero_iff.mpr
   refine ⟨fun D =>
     (not_exists_finiteExtensionDivisor_degree_eq_of_not_dvd K L n hn) ?_⟩
-  refine ⟨finiteExtensionEffectiveDivisorToDivisor K L D.1, ?_⟩
-  rw [← finiteExtensionEffectiveDivisorDegree_cast K L D.1, D.2]
+  refine ⟨finiteExtensionEffectiveDivisorToDivisor K L D.val, ?_⟩
+  rw [← finiteExtensionEffectiveDivisorDegree_cast K L D.val, D.property]
 
 /-- Strict growth witnesses supplied by uniform Riemann--Roch can be chosen
 beyond any prescribed lower degree and remain divisible by the canonical

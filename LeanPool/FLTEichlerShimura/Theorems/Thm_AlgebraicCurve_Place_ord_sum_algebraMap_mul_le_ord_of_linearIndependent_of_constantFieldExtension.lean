@@ -152,7 +152,7 @@ theorem solution
     · rw [heq, ho0, mul_zero] at haj1ord
       exact haj_ne j₁ hj₁ (by rw [heq, ho0, mul_zero])
     · rw [heq, v.ord_mul hπ0 ho0, hπord] at haj1ord
-      have := v.ord_nonneg_of_mem (o' j₁ hj₁).2
+      have := v.ord_nonneg_of_mem (o' j₁ hj₁).property
       omega
   let c' : ι → K := fun j => if hj : j ∈ g.support then c j hj else 0
   have hc'eq : ∀ j (hj : j ∈ g.support), c' j = c j hj := fun j hj => dite_eq_left hj
@@ -161,7 +161,7 @@ theorem solution
   have he'eq : ∀ j (hj : j ∈ g.support), e' j = ((o' j hj : v.toValuationSubring) : F) :=
     fun j hj => dite_eq_left hj
   have he'mem : ∀ j ∈ g.support, e' j ∈ v.toValuationSubring := fun j hj =>
-    (he'eq j hj) ▸ (o' j hj).2
+    (he'eq j hj) ▸ (o' j hj).property
   let d : K' := ∑ j ∈ g.support, c' j • B j
   have hd : d ≠ 0 := by
     intro hd0

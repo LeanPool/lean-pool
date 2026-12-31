@@ -204,31 +204,31 @@ theorem vorticityTop_finiteCover {R₂ : ℝ} (hR₂ : 0 < R₂) {S : Set (Vec3 
       have hnn : (0 : ℝ) ≤ if (cen p).2 = 0 then 1 else 0 := by split_ifs <;> norm_num
       rw [e] at hnn ⊢
       exact ⟨by linarith only [], by linarith only [hnn]⟩
-  obtain ⟨T, hT⟩ := hK.elim_finite_subcover (fun p : closure S => O p.1) (fun p => hOo p.1)
+  obtain ⟨T, hT⟩ := hK.elim_finite_subcover (fun p : closure S => O p.val) (fun p => hOo p.val)
     (fun p hp => mem_iUnion.2 ⟨⟨p, hp⟩, hmem p hp⟩)
-  refine ⟨T.image fun p => cen p.1, ?_, ?_⟩
+  refine ⟨T.image fun p => cen p.val, ?_, ?_⟩
   · intro c hc
     obtain ⟨p, -, rfl⟩ := Finset.mem_image.1 hc
-    have ht := (hKsub p.2).2
-    have hR : R₂ ≤ vec3EuclideanNorm p.1.1 := (hKsub p.2).1
-    refine ⟨by rw [hcen1 p.1 p.2]; linarith only [hR], ?_, ?_⟩
-    · change -2 < if -1 / 8 < p.1.2 then (0 : ℝ) else p.1.2 + 1 / 16
+    have ht := (hKsub p.property).2
+    have hR : R₂ ≤ vec3EuclideanNorm p.val.1 := (hKsub p.property).1
+    refine ⟨by rw [hcen1 p.val p.property]; linarith only [hR], ?_, ?_⟩
+    · change -2 < if -1 / 8 < p.val.2 then (0 : ℝ) else p.val.2 + 1 / 16
       split_ifs
       · norm_num
       · linarith only [ht.1]
-    · change (if -1 / 8 < p.1.2 then (0 : ℝ) else p.1.2 + 1 / 16) ≤ 0
+    · change (if -1 / 8 < p.val.2 then (0 : ℝ) else p.val.2 + 1 / 16) ≤ 0
       split_ifs with h
       · exact le_rfl
       · linarith only [not_lt.1 h]
   · intro z hz
     obtain ⟨p, hpT, hzp⟩ := mem_iUnion₂.1 (hT (subset_closure hz))
-    refine mem_iUnion₂.2 ⟨cen p.1, Finset.mem_image_of_mem _ hpT, hzp.1, hzp.2.1, ?_⟩
+    refine mem_iUnion₂.2 ⟨cen p.val, Finset.mem_image_of_mem _ hpT, hzp.1, hzp.2.1, ?_⟩
     have hz0 : z.2 < 0 := (hS hz).2.2
     have h3 := hzp.2.2
-    change z.2 < (cen p.1).2
-    by_cases h0 : (cen p.1).2 = 0
+    change z.2 < (cen p.val).2
+    by_cases h0 : (cen p.val).2 = 0
     · rw [h0]; exact hz0
-    · have e3 : (if (cen p.1).2 = 0 then (1 : ℝ) else 0) = 0 := by simp [h0]
+    · have e3 : (if (cen p.val).2 = 0 then (1 : ℝ) else 0) = 0 := by simp [h0]
       rw [e3, add_zero] at h3
       exact h3
 

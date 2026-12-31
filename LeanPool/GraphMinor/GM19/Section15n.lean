@@ -76,15 +76,15 @@ theorem short_γ_eq (P : ColouredPainting χ) {s : Set S}
   rw [hb] at h₁ h₂
   simp only [List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton,
     Option.some.injEq] at h₁ h₂ h₃ h₄
-  have hinj : Function.Injective fun t => (f t).1 := Subtype.val_injective.comp f.injective
+  have hinj : Function.Injective fun t => (f t).val := Subtype.val_injective.comp f.injective
   have ht₁ : a' = a := by
     rcases hset a' (hset' a' (by simp)) with h | h
     · exact h
     · exfalso
       rw [h₃, h₂] at h
       have := hinj h
-      have h' : t₂.1 ≤ 1 := t₂.2.2
-      have h'' : t₁.1 < t₂.1 := hlt
+      have h' : t₂.val ≤ 1 := t₂.property.2
+      have h'' : t₁.val < t₂.val := hlt
       rw [this] at h''
       simp only at h''
       linarith
@@ -93,8 +93,8 @@ theorem short_γ_eq (P : ColouredPainting χ) {s : Set S}
     · exfalso
       rw [h₄, h₁] at h
       have := hinj h
-      have h' : 0 ≤ t₁.1 := t₁.2.1
-      have h'' : t₁.1 < t₂.1 := hlt
+      have h' : 0 ≤ t₁.val := t₁.property.1
+      have h'' : t₁.val < t₂.val := hlt
       rw [this] at h''
       simp only at h''
       linarith

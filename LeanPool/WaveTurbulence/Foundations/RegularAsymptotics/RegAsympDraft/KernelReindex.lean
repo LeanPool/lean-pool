@@ -31,7 +31,7 @@ theorem KQstar_integerLinkEquiv {d : ℕ} (L γ δ : ℝ) (F : Mom d → ℝ)
         let κ := ((integerLinkEquiv hQ hG d).symm θ).val
         ((∏ j, epsXY (θ j).1 (θ j).2 ^ 2 : ℝ) : ℂ) *
           phaseIntegral L γ δ LG.garden
-            (kDomain LG (fun b => if b.1.1 = 0 then t else s) 0) 0
+            (kDomain LG (fun b => if b.val.1 = 0 then t else s) 0) 0
             (cosetDecoration LG.garden L k κ) *
           ∏ ℓ ∈ inputLeaves LG.garden, (F (cosetDecoration LG.garden L k κ ℓ.toNode) : ℂ) := by
   unfold KQstar kernelK

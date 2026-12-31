@@ -132,6 +132,14 @@ theorem hasWeakGradOn_of_contDiffOn {W : Set (EuclideanSpace ℝ (Fin d))} (hW :
 
 /-! ### The pointwise equation -/
 
+private theorem restrictL2_extendL2_ae_eq_of_subset {Ω W : Set (EuclideanSpace ℝ (Fin d))}
+    (hΩm : MeasurableSet Ω) (hWm : MeasurableSet W) (hWΩ : W ⊆ Ω) (g : L2D Ω) :
+    (restrictL2 (Ω := W) (extendL2 hΩm g) : EuclideanSpace ℝ (Fin d) → ℝ)
+      =ᵐ[volume.restrict W] (g : EuclideanSpace ℝ (Fin d) → ℝ) := by
+  filter_upwards [coeFn_restrictL2 (Ω := W) (extendL2 hΩm g),
+    ae_restrict_of_ae (coeFn_extendL2 hΩm g), ae_restrict_mem hWm] with x h1 h2 h3
+  rw [h1, h2, Set.indicator_of_mem (hWΩ h3)]
+
 /-- **Pointwise equation of a smooth representative.** A weak solution of the Dirichlet
 problem whose function coordinate has a representative that is `C²` on an open subset of the
 domain satisfies the equation there almost everywhere, in the classical divergence form, the
@@ -167,7 +175,7 @@ theorem weakSolution_ae_eq_of_contDiffOn (Op : FullEllipticOp d)
   -- the weak gradient of the solution is the classical gradient of the representative
   have hweak : HasWeakGradOn W (fun x => ((u : H1amb Ω) 0 : L2D Ω) x)
       (fun i x => ((u : H1amb Ω) i.succ : L2D Ω) x) :=
-    (hasWeakGradOn_of_mem_W12 (H01_le_W12 Ω u.2)).mono hWΩ
+    (hasWeakGradOn_of_mem_W12 (H01_le_W12 Ω u.property)).mono hWΩ
   have hclass : HasWeakGradOn W (fun x => ((u : H1amb Ω) 0 : L2D Ω) x)
       (fun i => partialD i u') :=
     (hasWeakGradOn_of_contDiffOn hWo (hsm.of_le one_le_two)).congr_ae hu' fun _ =>
@@ -187,14 +195,7 @@ theorem weakSolution_ae_eq_of_contDiffOn (Op : FullEllipticOp d)
     · intro k
       exact (((hgradc k).mono hrW).integrableOn_compact (isCompact_closedBall x r)).mono_set
         ball_subset_closedBall
-  -- the restriction of the extension by zero is the class on the set
-  have hres : ∀ g : L2D Ω,
-      (restrictL2 (Ω := W) (extendL2 hΩm g) : EuclideanSpace ℝ (Fin d) → ℝ)
-        =ᵐ[volume.restrict W] (g : EuclideanSpace ℝ (Fin d) → ℝ) := by
-    intro g
-    filter_upwards [coeFn_restrictL2 (Ω := W) (extendL2 hΩm g),
-      ae_restrict_of_ae (coeFn_extendL2 hΩm g), ae_restrict_mem hWm] with x h1 h2 h3
-    rw [h1, h2, Set.indicator_of_mem (hWΩ h3)]
+  have hres := restrictL2_extendL2_ae_eq_of_subset hΩm hWm hWΩ
   have hfK : ∀ K : Set (EuclideanSpace ℝ (Fin d)), K ⊆ W → IsCompact K →
       IntegrableOn (f : EuclideanSpace ℝ (Fin d) → ℝ) K volume := by
     intro K hKW hK

@@ -51,7 +51,7 @@ theorem exists_sector_entry_neighbourhood {S : Type*} [TopologicalSpace S]
   obtain ⟨ε, hε, hεD⟩ := hgerm
   have hβN : (β 0).val ∈ N := by rw [β.source]; exact hvN
   obtain ⟨s, hs, hsε, hsN⟩ := GM11.exists_pos_le
-    (continuous_subtype_val.comp β.continuous) hN hβN hε
+    (continuous_subtypeVal.comp β.continuous) hN hβN hε
   have hXsub : X ⊆ Z := fun _ hx => hlocal (hXlocal hx)
   have hXR : ∀ z : Z, z.val ∈ X \ {v.val} → z.val ∈ r := by
     intro z hz

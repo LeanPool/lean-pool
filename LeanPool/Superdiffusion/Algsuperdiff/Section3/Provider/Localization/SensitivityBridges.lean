@@ -133,7 +133,7 @@ carries.
   Same short name, same left-hand side
   `(incrementUnitCube₂ Q n L omega).w1Infinity`, different right-hand sides:
   that one bounds by `max (incrementOscGauge₂ Q n L omega)
-  (cubeSupBound Q n L omega.1)`, the one here by the pair of raw scale-weighted
+  (cubeSupBound Q n L omega.val)`, the one here by the pair of raw scale-weighted
   cube norms.  The two namespaces are disjoint, so nothing is ambiguous as
   things stand; a consumer that opens both `...Provider.Localization` and
   `...Provider.Multiscale` will have to disambiguate.
@@ -406,9 +406,9 @@ theorem gradientW1Infinity_sq_incrementUnitCube₂_le (Q : TriadicCube d) (n L :
     (omega : CutoffSample d) :
     (incrementUnitCube₂ Q n L omega).gradientW1Infinity ^ 2 ≤
       (3 : ℝ) ^ (4 * Q.scale) *
-        underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2 := by
+        underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2 := by
   have hbase := gradientW1Infinity_cubeUnitCube_le_underlineW2Gauge Q
-    (shellIncrement omega.1 n L)
+    (shellIncrement omega.val n L)
   have hnn : (0 : ℝ) ≤ (incrementUnitCube₂ Q n L omega).gradientW1Infinity :=
     Algsuperdiff.Section24.Sensitivity.Provider.DhBound.Lipschitz.gradientW1Infinity_nonneg _
   have hsq : (3 : ℝ) ^ (4 * Q.scale) = ((3 : ℝ) ^ (2 * Q.scale)) ^ 2 := by
@@ -425,9 +425,9 @@ theorem w1Infinity_sq_incrementUnitCube₂_le (Q : TriadicCube d) (n L : ℤ)
     (omega : CutoffSample d) :
     (incrementUnitCube₂ Q n L omega).w1Infinity ^ 2 ≤
       (3 : ℝ) ^ (4 * Q.scale) *
-        underlineW2Gauge Q (shellIncrement omega.1 n L) ^ 2 := by
+        underlineW2Gauge Q (shellIncrement omega.val n L) ^ 2 := by
   have hbase := w1Infinity_cubeUnitCube_le_underlineW2Gauge Q
-    (shellIncrement omega.1 n L)
+    (shellIncrement omega.val n L)
   have hnn : (0 : ℝ) ≤ (incrementUnitCube₂ Q n L omega).w1Infinity :=
     Algsuperdiff.Section24.Sensitivity.Provider.DhBound.Lipschitz.w1Infinity_nonneg _
   have hsq : (3 : ℝ) ^ (4 * Q.scale) = ((3 : ℝ) ^ (2 * Q.scale)) ^ 2 := by

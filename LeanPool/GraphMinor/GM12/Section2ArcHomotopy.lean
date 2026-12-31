@@ -137,7 +137,7 @@ theorem nullHomotopic_union_of_homotopic_arcs {X : Type*}
     (γ.continuous.isClosedEmbedding hγi).isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr hrange)
   refine ⟨φ, ?_⟩
-  have heq : (⟨fun z => (φ z).val, continuous_subtype_val.comp φ.continuous⟩ : C(Circle, X)) = γ
+  have heq : (⟨fun z => (φ z).val, continuous_subtypeVal.comp φ.continuous⟩ : C(Circle, X)) = γ
     := by
     ext z
     rfl
@@ -153,7 +153,7 @@ theorem nullHomotopic_oArc_image {X Y : Type*}
     IsNullHomotopicOArcIn (f '' Z) (f '' F) := by
   obtain ⟨φ, c, hc, H, hHZ, hH0, hH1⟩ := hF
   let γ : C(Circle, Y) := ⟨fun z => f (φ z).val,
-    hf.continuous.comp (continuous_subtype_val.comp φ.continuous)⟩
+    hf.continuous.comp (continuous_subtypeVal.comp φ.continuous)⟩
   have hγi : Function.Injective γ :=
     (hf.comp (IsEmbedding.subtypeVal.comp φ.isEmbedding)).injective
   have hrange : range γ = f '' F := by

@@ -367,7 +367,7 @@ theorem orb_ker_adSl2 (X : Mat2) (hX : X.trace = 0) (hX0 : X ≠ 0) :
   rw [LinearMap.mem_ker, Submodule.mem_span_singleton, orb_adSl2_apply]
   constructor
   · intro h
-    obtain ⟨k, hk⟩ := orb_centralizer X Y hX hX0 (by simpa [sl2] using Y.2) h
+    obtain ⟨k, hk⟩ := orb_centralizer X Y hX hX0 (by simpa [sl2] using Y.property) h
     exact ⟨k, Subtype.ext hk.symm⟩
   · rintro ⟨k, rfl⟩
     change (k • X) * X - X * (k • X) = 0

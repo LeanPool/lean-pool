@@ -44,7 +44,7 @@ structure Geom (g : RoadGeometry f) (n : ℕ+) (φ : ℝ) (j : ℤ) (E : Set Edg
   disjA : StripDisj g n E (gridRoad g n φ (true, j))
   disjB : StripDisj g n E (gridRoad g n φ (true, j + 1))
   up : ∀ {u v : ℤ × ℤ} (γ : grid.Walk u v), IsAdmissibleCrossing g n φ j (primaryRow j true) γ →
-    ∀ e ∈ E, e.1 ∉ γ.edges
+    ∀ e ∈ E, e.val ∉ γ.edges
 
 /-- The truncated price difference of the two rows of the column `j`. -/
 noncomputable def Phi (π : RoadPair P g n) (φ : ℝ) (j : ℤ) (a Δ : ℝ) (w : World π.U (Bool × ℤ)) : ℝ
@@ -123,11 +123,11 @@ theorem Phi_saving {a Δ ε : ℝ} (hΔ : 0 < Δ) {bHi ℓ : ℝ≥0} (hℓ : (�
     {ℓ₀ : ℝ} (hlink : link π φ j (primaryRow j false) w = (ℓ₀ : EReal))
     (hband : |(gRow π φ j true w).toReal - (gRow π φ j false w).toReal| ≤ a)
     (x y : ℤ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 x)
-      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 y))
+    (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 x)
+      ((copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 y))
     (hγ : IsAdmissibleCrossing g n φ j (primaryRow j false) γ)
     (hcand : linkCost π φ j (primaryRow j false) w x y γ < ℓ₀ + ε) (e₀ : Edge)
-    (hedge : e₀.1 ∈ γ.edges) (hhigh : bHi < w.1 e₀) (hε0 : 0 ≤ ε)
+    (hedge : e₀.val ∈ γ.edges) (hhigh : bHi < w.1 e₀) (hε0 : 0 ≤ ε)
     {w'' : World π.U (Bool × ℤ)} (h : AgreeOff E w'' w) (hle : ∀ e, w''.1 e ≤ w.1 e)
     (hlow : (w''.1 e₀ : ℝ) ≤ ℓ) :
     Phi π φ j a Δ w + (Δ - ε) ≤ Phi π φ j a Δ w'' := by
@@ -229,10 +229,10 @@ theorem defect_ge (hemb : Function.Injective emb) (hE : Geom g n φ j (Set.range
     (hA : RoadOK π (Set.range emb) (gridRoad g n φ (true, j)) w)
     (hB : RoadOK π (Set.range emb) (gridRoad g n φ (true, j + 1)) w) {k : ℝ} (hk : 0 ≤ k)
     (hT : ∀ ε : ℝ, 0 < ε → ε ≤ Δ → ∃ T : Finset ι, k ≤ T.card ∧ ∀ i ∈ T, bHi < w.1 (emb i) ∧
-      ∃ (x y : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).1.1 x)
-        ((copyWalk π (gridRoad g n φ (true, j + 1)) w).1.1 y)),
+      ∃ (x y : ℤ) (γ : grid.Walk ((copyWalk π (gridRoad g n φ (true, j)) w).val.1 x)
+        ((copyWalk π (gridRoad g n φ (true, j + 1)) w).val.1 y)),
         IsAdmissibleCrossing g n φ j (primaryRow j false) γ ∧
-        linkCost π φ j (primaryRow j false) w x y γ < ℓ₀ + ε ∧ (emb i).1 ∈ γ.edges) :
+        linkCost π φ j (primaryRow j false) w x y γ < ℓ₀ + ε ∧ (emb i).val ∈ γ.edges) :
     k * Δ ≤ defect emb F bHi ℓ (Phi π φ j a Δ) w := by
   have := isProbabilityMeasure_lowLaw F hL
   have hℓb : ℓ ≤ bHi := by

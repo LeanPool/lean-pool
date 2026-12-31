@@ -113,7 +113,7 @@ theorem exists_mem_cantorSet_ne {c : ℝ} (hc : c ∈ cantorSet) {ε : ℝ} (hε
     filter_upwards [eventually_gt_atTop k] with n hn
     simp [s, Function.update_of_ne hn.ne]
   have hlim : Tendsto (fun n ↦ (h.symm (s n) : ℝ)) atTop (𝓝 c) := by
-    have := ((continuous_subtype_val.comp h.symm.continuous).tendsto x).comp hs
+    have := ((continuous_subtypeVal.comp h.symm.continuous).tendsto x).comp hs
     simpa [x, Function.comp_def] using this
   obtain ⟨n, hn⟩ := (Metric.tendsto_atTop.1 hlim ε hε)
   refine ⟨h.symm (s n), (h.symm (s n)).property, fun heq ↦ ?_,
@@ -465,9 +465,9 @@ noncomputable def paramsHomeomorph : PuncturedKnasterKuratowskiFan ≃ₜ params
   invFun q := ⟨legPoint q, mem_image_of_mem _ q.property⟩
   left_inv z := Subtype.ext (legPoint_legParam (mem_puncturedFan_iff.1 z.property).1)
   right_inv q := Subtype.ext (legParam_legPoint (snd_ne_of_mem_params q.property))
-  continuous_toFun := (continuousOn_legParam.comp_continuous continuous_subtype_val
+  continuous_toFun := (continuousOn_legParam.comp_continuous continuous_subtypeVal
     fun z ↦ (mem_puncturedFan_iff.1 z.property).1).subtype_mk _
-  continuous_invFun := (continuous_legPoint.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_legPoint.comp continuous_subtypeVal).subtype_mk _
 
 /-! ### The Knaster–Kuratowski lemma -/
 
@@ -553,7 +553,7 @@ theorem mem_of_isClopen {A : Set params} (hA : IsClopen A) {a b : params}
     ((isClosed_closure.inter isClosed_closure).inter (isClosed_univ.prod isClosed_uIcc)).preimage
       (by fun_prop)
   let W : Set cantorSet := (↑) ⁻¹' Metric.ball c (min ε₁ ε₂)
-  have hW : IsOpen W := Metric.isOpen_ball.preimage continuous_subtype_val
+  have hW : IsOpen W := Metric.isOpen_ball.preimage continuous_subtypeVal
   have hcW : (⟨c, a.property.1⟩ : cantorSet) ∈ W := Metric.mem_ball_self (lt_min hε₁ hε₂)
   have hcov : ∀ x ∈ W, (x : ℝ) ∉ endpoints → ∃ r, x ∈ Z r := by
     intro x hx hxe
@@ -636,7 +636,7 @@ def toFan (q : params) : KnasterKuratowskiFan :=
 
 /-- `toFan` is continuous. -/
 theorem continuous_toFan : Continuous toFan :=
-  (continuous_legPoint.comp continuous_subtype_val).subtype_mk _
+  (continuous_legPoint.comp continuous_subtypeVal).subtype_mk _
 
 /-- `toFan` is an embedding: the punctured fan is a subspace of the fan. -/
 theorem isEmbedding_toFan : IsEmbedding toFan := by
@@ -706,13 +706,13 @@ theorem eq_univ_of_isClopen {s : Set KnasterKuratowskiFan} (hs : IsClopen s) (h 
 instance : TotallyDisconnectedSpace params := by
   refine ⟨fun t _ ht x hx y hy ↦ ?_⟩
   let f : params → cantorSet := fun q ↦ ⟨q.val.1, q.property.1⟩
-  have hf : Continuous f := (continuous_fst.comp continuous_subtype_val).subtype_mk _
+  have hf : Continuous f := (continuous_fst.comp continuous_subtypeVal).subtype_mk _
   have hsub := isTotallyDisconnected_of_totallyDisconnectedSpace _ _ subset_rfl
     (ht.image f hf.continuousOn)
   have hc : ∀ z ∈ t, z.val.1 = x.val.1 := fun z hz ↦
     congrArg Subtype.val (hsub (mem_image_of_mem f hz) (mem_image_of_mem f hx))
   have hh : IsPreconnected ((fun z : params ↦ z.val.2) '' t) :=
-    ht.image _ (continuous_snd.comp continuous_subtype_val).continuousOn
+    ht.image _ (continuous_snd.comp continuous_subtypeVal).continuousOn
   have key : ∀ u ∈ t, ∀ v ∈ t, ¬u.val.2 < v.val.2 := by
     intro u hu v hv hlt
     have hI := hh.Icc_subset (mem_image_of_mem _ hu) (mem_image_of_mem _ hv)
@@ -879,9 +879,9 @@ theorem not_exists_isClosed_cover :
   set K := cantorSet ×ˢ Icc (0 : ℝ) (1 / 2)
   have : CompactSpace K := isCompact_iff_compactSpace.1 (isCompact_cantorSet.prod isCompact_Icc)
   have : Nonempty K := ⟨⟨(0, 0), zero_mem_cantorSet, by norm_num⟩⟩
-  have h₁ : IsGδ (((↑) : K → ℝ × ℝ) ⁻¹' generic) := isGδ_generic.preimage continuous_subtype_val
+  have h₁ : IsGδ (((↑) : K → ℝ × ℝ) ⁻¹' generic) := isGδ_generic.preimage continuous_subtypeVal
   have h₂ : IsGδ (((↑) : K → ℝ × ℝ) ⁻¹' (⋃ n, F n)ᶜ) := by
-    refine IsGδ.preimage continuous_subtype_val ?_
+    refine IsGδ.preimage continuous_subtypeVal ?_
     rw [compl_iUnion]
     exact .iInter_of_isOpen fun n ↦ (hF n).isOpen_compl
   have d₁ : Dense (((↑) : K → ℝ × ℝ) ⁻¹' generic) := by
@@ -900,7 +900,7 @@ theorem not_exists_isClosed_cover :
 theorem not_sigmaCompactSpace_params : ¬SigmaCompactSpace params := by
   intro _
   refine not_exists_isClosed_cover ⟨fun n ↦ (↑) '' compactCovering params n,
-    fun n ↦ ((isCompact_compactCovering params n).image continuous_subtype_val).isClosed, ?_, ?_⟩
+    fun n ↦ ((isCompact_compactCovering params n).image continuous_subtypeVal).isClosed, ?_, ?_⟩
   · intro g hg
     obtain ⟨n, hn⟩ := mem_iUnion.1
       ((iUnion_compactCovering params).symm ▸ mem_univ (⟨g, generic_subset_params hg⟩ : params))
@@ -917,7 +917,7 @@ theorem not_isCompletelyMetrizableSpace_params : ¬IsCompletelyMetrizableSpace p
   intro _
   set e := someEndpoint
   let L : Set params := {q | q.val.1 = e}
-  have hL : IsClosed L := isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const
+  have hL : IsClosed L := isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
   have : IsCompletelyMetrizableSpace L := hL.isCompletelyMetrizableSpace
   have hrat : ∀ q : L, ∃ r : ℚ, (r : ℝ) = q.val.val.2 := fun q ↦
     (q.val.property.2.2).1 (q.property ▸ someEndpoint_mem)
@@ -979,7 +979,7 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace KnasterKuratowskiFan := by
   intro _
   refine not_exists_isClosed_cover ⟨fun n ↦ legPoint ⁻¹'
       (((↑) : KnasterKuratowskiFan → ℝ × ℝ) '' compactCovering KnasterKuratowskiFan n),
-    fun n ↦ ((isCompact_compactCovering _ n).image continuous_subtype_val).isClosed.preimage
+    fun n ↦ ((isCompact_compactCovering _ n).image continuous_subtypeVal).isClosed.preimage
       continuous_legPoint, ?_, ?_⟩
   · intro g hg
     obtain ⟨n, hn⟩ := mem_iUnion.1 ((iUnion_compactCovering KnasterKuratowskiFan).symm ▸
@@ -1061,7 +1061,7 @@ theorem exists_isClopen_iff {x y : PuncturedKnasterKuratowskiFan} :
     let f : PuncturedKnasterKuratowskiFan → cantorSet := fun z ↦
       ⟨(paramsHomeomorph z).val.1, (paramsHomeomorph z).property.1⟩
     have hf : Continuous f :=
-      ((continuous_fst.comp continuous_subtype_val).comp paramsHomeomorph.continuous).subtype_mk _
+      ((continuous_fst.comp continuous_subtypeVal).comp paramsHomeomorph.continuous).subtype_mk _
     have hne : f x ≠ f y := fun e ↦ h (congrArg Subtype.val e)
     obtain ⟨V, hV, hxV, hyV⟩ := totallySeparatedSpace_iff_exists_isClopen.1 this hne
     exact ⟨f ⁻¹' V, hV.preimage hf, hxV, hyV⟩

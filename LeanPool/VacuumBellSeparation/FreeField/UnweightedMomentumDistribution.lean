@@ -122,7 +122,7 @@ theorem integrable_unweightedMomentum_pairing {m : ℝ} (hm : 0 < m)
     Integrable (fun p => φ p * u p) := by
   let := oneParticleMeasure_hasTemperateGrowth hm
   have h := ((SchwartzMap.smulLeftCLM ℂ (inverseShellDensity m) φ).memLp
-    2 (oneParticleMeasure m)).integrable_mul (Lp.memLp u)
+    2 two_ne_zero (oneParticleMeasure m)).integrable_mul (Lp.memLp u)
   change Integrable (fun p =>
     (SchwartzMap.smulLeftCLM ℂ (inverseShellDensity m) φ) p * u p)
     (oneParticleMeasure m) at h

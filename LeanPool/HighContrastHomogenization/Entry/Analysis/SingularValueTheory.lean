@@ -178,9 +178,11 @@ theorem singularValueAt_eq_zero (X : Matrix n n ℝ) {r : ℕ}
     (hr : Fintype.card n ≤ r) : singularValueAt X r = 0 := by
   exact dite_eq_right (not_lt_of_ge hr)
 
-omit [DecidableEq n] in
-theorem rank_add_le (X Y : Matrix n n ℝ) : (X + Y).rank ≤ X.rank + Y.rank := by
-  unfold Matrix.rank
+omit [DecidableEq n] [Fintype n] in
+theorem rank_add_le [Finite n] (X Y : Matrix n n ℝ) : (X + Y).rank ≤ X.rank + Y.rank := by
+  classical
+  let _ := Fintype.ofFinite n
+  simp only [← Matrix.finrank_range_mulVecLin]
   rw [Matrix.mulVecLin_add]
   exact (Submodule.finrank_mono (LinearMap.range_add_le X.mulVecLin Y.mulVecLin)).trans
     (Submodule.finrank_add_le_finrank_add_finrank _ _)
@@ -239,9 +241,8 @@ private theorem exists_supported_kernel (B : Matrix n n ℝ)
   have hCJ : (B * J).rank ≤ r := (Matrix.rank_mul_le_left B J).trans hB
   have hker : LinearMap.ker (B * J).mulVecLin ≠ ⊥ := by
     apply Submodule.one_le_finrank_iff.mp
-    change (B * J).rank + Module.finrank ℝ (LinearMap.ker (B * J).mulVecLin) =
-      Module.finrank ℝ (Fin (r + 1) → ℝ) at hdim
-    rw [Module.finrank_pi, Fintype.card_fin] at hdim
+    rw [Matrix.finrank_range_mulVecLin, Module.finrank_fintype_fun_eq_card,
+      Fintype.card_fin] at hdim
     omega
   obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker
   refine ⟨J *ᵥ w, ?_, ?_, ?_⟩

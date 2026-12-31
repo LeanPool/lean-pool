@@ -10,6 +10,7 @@ module
 
 public import LeanPool.Freely290.OneTwoFiveNeighborThirtyTwoJointTail
 public import LeanPool.Freely290.OneTwoFiveNeighborThirtyTwoDivisibleThree
+public import LeanPool.Freely290.BalancedFiniteBool
 
 /-! # Compressed initial certificates for the parity-union subforms
 
@@ -292,7 +293,7 @@ theorem candidate32TwiceCrossOddPrimeResidue_covers :
                       r.val % 169 = 117 ∨ r.val % 169 = 130 ∨ r.val % 169 = 156) ∨
                 (r.val % 12 = 2 ∨ r.val % 12 = 7 ∨ r.val % 12 = 10 ∨ r.val % 12 = 11)) →
               ∃ j : Fin 48, candidate32TwiceCrossOddPrimeResidue j = r.val :=
-  by decide +kernel
+  forall_fin_of_balanced_decide 11 (by decide) (by decide +kernel)
 
 theorem candidate32TwiceCrossEvenPrimeResidue_covers :
     ∀ r : Fin 338,

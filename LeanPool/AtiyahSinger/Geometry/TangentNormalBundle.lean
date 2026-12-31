@@ -220,8 +220,7 @@ private theorem mfderiv_tangent_affine (z : TangentBundle 𝓘(ℝ, E) M) :
   convert! ((hasFDerivAt_const (chartAt E z.proj z.proj) (0 : E)).prodMk
     ((hasFDerivAt_const (show E from z.snd) (0 : E)).add (hasFDerivAt_id (0 : E)))).fderiv using 1
   · ext w <;> simp
-  · infer_instance
-  · infer_instance
+  all_goals infer_instance
 
 omit [FiniteDimensional ℝ E] in
 private theorem tangentVerticalLift_eq_inr (z : TangentBundle 𝓘(ℝ, E) M) :
@@ -689,53 +688,37 @@ theorem exists_tangentNormal_exactSequence :
   let WP := ((πM : TM → M) *ᵖ W)
   let WT := ((smoothTangentMap f : TM → TN) *ᵖ (TangentSpace 𝓘(ℝ, F × F)))
   let (x : M) : AddCommGroup (W x) := by
-    change AddCommGroup (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change AddCommGroup (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let wModule (x : M) : Module ℝ (W x) := by
-    change Module ℝ (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change Module ℝ (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let (x : M) : IsTopologicalAddGroup (W x) := by
-    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let (x : M) : ContinuousSMul ℝ (W x) := by
-    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F) (f x))
-    infer_instance
+    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F) (f x)); infer_instance
   let (x : TM) : AddCommGroup (WP x) := by
-    change AddCommGroup (W x.proj)
-    infer_instance
+    change AddCommGroup (W x.proj); infer_instance
   let wPullbackModule (x : TM) : Module ℝ (WP x) := by
-    change Module ℝ (W x.proj)
-    infer_instance
+    change Module ℝ (W x.proj); infer_instance
   let (x : TM) : IsTopologicalAddGroup (WP x) := by
-    change IsTopologicalAddGroup (W x.proj)
-    infer_instance
+    change IsTopologicalAddGroup (W x.proj); infer_instance
   let wPullbackContinuousSMul (x : TM) : ContinuousSMul ℝ (WP x) := by
-    change ContinuousSMul ℝ (W x.proj)
-    infer_instance
+    change ContinuousSMul ℝ (W x.proj); infer_instance
   let (x : TM) : AddCommGroup (WT x) := by
-    change AddCommGroup (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x))
-    infer_instance
+    change AddCommGroup (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x)); infer_instance
   let tangentPullbackModule (x : TM) : Module ℝ (WT x) := by
-    change Module ℝ (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x))
-    infer_instance
+    change Module ℝ (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x)); infer_instance
   let (x : TM) : IsTopologicalAddGroup (WT x) := by
-    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x))
-    infer_instance
+    change IsTopologicalAddGroup (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x)); infer_instance
   let tangentPullbackContinuousSMul (x : TM) : ContinuousSMul ℝ (WT x) := by
-    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x))
-    infer_instance
+    change ContinuousSMul ℝ (TangentSpace 𝓘(ℝ, F × F) (smoothTangentMap f x)); infer_instance
   let (x : TM) : AddCommGroup (νP x) := by
-    change AddCommGroup (ν x.proj)
-    infer_instance
+    change AddCommGroup (ν x.proj); infer_instance
   let normalPullbackModule (x : TM) : Module ℝ (νP x) := by
-    change Module ℝ (ν x.proj)
-    infer_instance
+    change Module ℝ (ν x.proj); infer_instance
   let (x : TM) : IsTopologicalAddGroup (νP x) := by
-    change IsTopologicalAddGroup (ν x.proj)
-    infer_instance
+    change IsTopologicalAddGroup (ν x.proj); infer_instance
   let (x : TM) : ContinuousSMul ℝ (νP x) := by
-    change ContinuousSMul ℝ (ν x.proj)
-    infer_instance
+    change ContinuousSMul ℝ (ν x.proj); infer_instance
   let : VectorBundle ℝ F W :=
     VectorBundle.pullback ℝ (F := F) (E := TangentSpace 𝓘(ℝ, F)) f
   let : ContMDiffVectorBundle ∞ F W 𝓘(ℝ, E) :=

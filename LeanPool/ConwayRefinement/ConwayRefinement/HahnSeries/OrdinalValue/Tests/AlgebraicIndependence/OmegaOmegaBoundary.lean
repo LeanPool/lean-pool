@@ -41,13 +41,13 @@ example :
     finitePowerExponent_succ, finitePowerExponent_zero, scale_eq_one_div_three]
 
 example :
-    boundaryOz.1.coeff (boundaryExponentAtIndex (toLex ⟨0, ()⟩)) = 1 :=
+    boundaryOz.val.coeff (boundaryExponentAtIndex (toLex ⟨0, ()⟩)) = 1 :=
   boundaryOz_coeff_exponent _
 
-example : boundaryOz.1.coeff 0 = 0 :=
+example : boundaryOz.val.coeff 0 = 0 :=
   boundaryOz_coeff_zero
 
-example : boundaryOz.1.length = ω ^ ω :=
+example : boundaryOz.val.length = ω ^ ω :=
   boundaryOz_length
 
 example : ¬ ConwayRefinement.Standalone.Oz.IsOrdinaryInteger boundaryOz :=

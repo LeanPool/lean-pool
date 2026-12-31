@@ -63,7 +63,7 @@ theorem copyWalk_tracking
     letI := worldMeasurableSpace π.U Λ
     ∀ᵐ x ∂(worldLaw P π.U Λ), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift -
-        (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
+        (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000 := by
   let := worldMeasurableSpace π.U Λ
   let := π.U.sampleMeasurable
   have hlaw := prepare_law P F hPF p hp hMoment hAtom μ hμ f g n π c
@@ -71,7 +71,7 @@ theorem copyWalk_tracking
   have hcomp := hshift.comp hlaw
   have htrack : ∀ᵐ q ∂(P.prod (Measure.infinitePi π.U.law)), ∀ u : ℝ,
       ‖g.frame ((1 / (n : ℝ)) • walkPoint ((cond c.isB π.roadB.rule π.roadA.rule) q) u -
-        ((cond c.isB π.roadB.rule π.roadA.rule) q).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
+        ((cond c.isB π.roadB.rule π.roadA.rule) q).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000
           := by
     cases hb : c.isB
     · simpa [copyDirection, hb] using π.roadA.tracking

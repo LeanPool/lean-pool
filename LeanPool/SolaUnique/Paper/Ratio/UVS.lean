@@ -18,7 +18,7 @@ import LeanPool.SolaUnique.Library.Common.Potential.WeakGradientProduct
 Subsection "The sum and the ratio of two solutions": "Assume (L) with
 `I ≥ 2` and `m_{i,j} ≥ 0`, and consider the two limits `v₁, v₂`. Let `u₁, u₂` be their
 `b`-superharmonic representatives provided by Lemma `lem:super`. We fix an open set `Q' ⋐ Q`. …
-we can choose a constant `c_*` such that `uᵢ + c_* ≥ 1` holds on `Q̄'` for `i ∈ {1,2}`. We then set
+we can choose a constant `c_*` such that `uᵢ + c_* ≥ 1` holds on `Q‾'` for `i ∈ {1,2}`. We then set
 `U := v₁ + c_*`, `V := v₂ + c_*`, `S := U + V`, `t := U/S`, … and
 `ξ := DU = Dv₁`, `ζ := DV = Dv₂`, `𝒢 := |ξ| + |ζ|`, `Z := (1-t)ξ - tζ`. With `N ≥ 1` we define the
 band of the sum `D_N := {x ∈ Q' : N < S(x) < 2N}`." The section's standing context
@@ -67,7 +67,7 @@ def IsLocalFluxLimit {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p :
 with `I ≥ 2` and `m_{i,j} ≥ 0`, `b` is a centered field with recession rate in `Q`, `v₁, v₂` with
 weak gradients `H₁, H₂` are the limits in (L3) of the first two sequences, `Q'` is open with
 `Q' ⋐ Q`, `u₁, u₂` are `b`-superharmonic representatives of `v₁, v₂`, and the shift `c_*`
-satisfies `uᵢ + c_* ≥ 1` on `Q̄'` for `i = 1, 2`. -/
+satisfies `uᵢ + c_* ≥ 1` on `Q‾'` for `i = 1, 2`. -/
 structure IsRatioSetting {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) (hp : 2 < p)
     (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (I : ℕ) (hI : 2 ≤ I)
     (mSeq : Fin I → ℕ → Radon.LocalSigned Q) (vSeq : Fin I → ℕ → (Fin n → ℝ) → ℝ)
@@ -93,7 +93,7 @@ structure IsRatioSetting {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) 
   /-- `u₂` is a `b`-superharmonic representative of `v₂`. -/
   superharmonic₂ : IsSuperharmonic Q p hp hpn b localFlux.1 u₂
   ae_eq₂ : ∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), u₂ x = (v₂ x : EReal)
-  /-- `uᵢ + c_* ≥ 1` on `Q̄'` for `i ∈ {1, 2}`. -/
+  /-- `uᵢ + c_* ≥ 1` on `Q‾'` for `i ∈ {1, 2}`. -/
   shift : ∀ x ∈ closure (Q' : Set (Fin n → ℝ)), 1 ≤ u₁ x + cStar ∧ 1 ≤ u₂ x + cStar
 
 /-- `eq:UVS`: `U = v₁ + c_*`. -/

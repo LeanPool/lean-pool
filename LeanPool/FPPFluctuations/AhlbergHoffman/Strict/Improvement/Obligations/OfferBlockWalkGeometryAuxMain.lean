@@ -113,7 +113,8 @@ theorem geometry_main
         ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (wall g n φ j) (completionWorld π L κ x)) u
           -
           (1 / (n : ℝ)) • toPlane (wall g n φ j).shift -
-          (copyWalk π (wall g n φ j) (completionWorld π L κ x)).1.2 u • copyDirection g (wall g n φ
+          (copyWalk π (wall g n φ j) (completionWorld π L κ x)).val.2 u • copyDirection g
+              (wall g n φ
             j))‖ ≤
           (g.s : ℝ) / 1000 :=
       ae_all_iff.2 fun j =>
@@ -132,11 +133,11 @@ theorem geometry_main
     ae_all_iff.2 fun m => ae_all_iff.2 fun c => htr (.offer m c)
   have hagree : ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∀ (m : ℤ) (c : Fin 4),
       ∀ e ∈ ({(pairEnds L m c).1, (pairEnds L m c).2} : Set ℤ), ∀ u : ℝ,
-        (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u →
-        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2 →
-        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+        (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u →
+        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2 →
+        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
             (u + longShift π L (.offer m c) e x) =
-          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ∧
+          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ∧
         walkPoint (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x))
             (u + longShift π L (.offer m c) e x) =
           walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u := by

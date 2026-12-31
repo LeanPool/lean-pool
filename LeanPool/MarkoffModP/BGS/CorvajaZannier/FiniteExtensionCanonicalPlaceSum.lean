@@ -75,9 +75,9 @@ private theorem sum_negative_outside_subtype
     {X : Type*} [DecidableEq X] (D : X →₀ ℤ) (S T : Finset X)
     (hDT : D.support ⊆ T) (weight : X → ℤ)
     (S' : Finset {x // x ∈ T})
-    (hS' : ∀ x : {x // x ∈ T}, x ∈ S' ↔ x.1 ∈ S) :
-    ∑ x ∈ Finset.univ.filter (fun x : {x // x ∈ T} => x ∉ S' ∧ D x.1 < 0),
-      D x.1 * weight x.1 =
+    (hS' : ∀ x : {x // x ∈ T}, x ∈ S' ↔ x.val ∈ S) :
+    ∑ x ∈ Finset.univ.filter (fun x : {x // x ∈ T} => x ∉ S' ∧ D x.val < 0),
+      D x.val * weight x.val =
     ∑ x ∈ D.support.filter (fun x => x ∉ S ∧ D x < 0), D x * weight x := by
   classical
   rw [Finset.sum_filter]
@@ -92,6 +92,72 @@ private theorem sum_negative_outside_subtype
       intro x hx hnot
       simp [Finsupp.notMem_support_iff.mp hnot]
     _ = _ := by rw [Finset.sum_filter]
+
+private theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds_aux
+    (S : Finset (FiniteExtensionPlace K L)) (canonical : FiniteExtensionPlace K L →₀ ℤ)
+    (u v rho grid W : L)
+    (hVPositiveSupport : ∀ (P : FiniteExtensionPlace K L), 0 < (finiteExtensionPrincipalDivisor K L
+      v) P → P ∈ S) :
+    let T : Finset (FiniteExtensionPlace K L) := finiteExtensionCanonicalSummationSupport K L S
+      canonical u v rho grid W
+    let I := ↥T
+    ∀ (S' : Finset I),
+    let ord : L → I → ℤ := fun (x : L) (P : I) ↦ (finiteExtensionPrincipalDivisor K L x :
+      FiniteExtensionPlace K L → ℤ) (Subtype.val P)
+    (∀ (P : I), P ∈ S' ↔ Subtype.val P ∈ S) →
+    ∑ i ∈ S' with 0 < ord v i, ord v i * ↑(finiteExtensionPlaceDegree K L (Subtype.val i)) =
+      ↑(finiteExtensionPositiveDegree K L v) := by
+  classical
+  intro T I S' ord hS'_iff
+  have hpositive : ∀ P : I, 0 < ord v P → P ∈ S' := by
+    intro P hP
+    rw [hS'_iff]
+    exact hVPositiveSupport P.val hP
+  let D := finiteExtensionPrincipalDivisor K L v
+  have hDsupport : D.support ⊆ T := by
+    intro P hP
+    have hne : finiteExtensionPrincipalDivisor K L v P ≠ 0 := by
+      simpa [D, Finsupp.mem_support_iff] using
+        (Finsupp.mem_support_iff.mp hP)
+    simp [T, finiteExtensionCanonicalSummationSupport,
+      Finsupp.mem_support_iff, hne]
+  have hPositiveAll :
+      (∑ P : I, if 0 < ord v P then
+        ord v P * (finiteExtensionPlaceDegree K L P.val : ℤ) else 0) =
+      (finiteExtensionPositiveDegree K L v : ℤ) := by
+    calc
+      _ = ∑ P ∈ T, if 0 < D P then
+          D P * (finiteExtensionPlaceDegree K L P : ℤ) else 0 := by
+            exact (Finset.sum_subtype T (fun P => by simp)
+              (fun P => if 0 < D P then
+                D P * (finiteExtensionPlaceDegree K L P : ℤ) else 0)).symm
+      _ = ∑ P ∈ D.support, if 0 < D P then
+          D P * (finiteExtensionPlaceDegree K L P : ℤ) else 0 := by
+            apply Eq.symm
+            apply Finset.sum_subset hDsupport
+            intro P hPT hnot
+            have hzero : D P = 0 := Finsupp.notMem_support_iff.mp hnot
+            simp [hzero]
+      _ = ∑ P ∈ D.support.filter (fun P => 0 < D P),
+          D P * (finiteExtensionPlaceDegree K L P : ℤ) := by
+            rw [Finset.sum_filter]
+      _ = (finiteExtensionPositiveDegree K L v : ℤ) := by
+            exact (finiteExtensionPositiveDegree_cast K L v).symm
+  calc
+    ∑ P ∈ S'.filter (fun P => 0 < ord v P),
+        ord v P * (finiteExtensionPlaceDegree K L P.val : ℤ) =
+        ∑ P ∈ S', if 0 < ord v P then
+          ord v P * (finiteExtensionPlaceDegree K L P.val : ℤ) else 0 := by
+            rw [Finset.sum_filter]
+    _ = ∑ P : I, if 0 < ord v P then
+          ord v P * (finiteExtensionPlaceDegree K L P.val : ℤ) else 0 := by
+            apply Finset.sum_subset (Finset.subset_univ S')
+            intro P hP hnotS
+            have hnotpos : ¬ 0 < ord v P := by
+              intro hpos
+              exact hnotS (hpositive P hpos)
+            simp [hnotpos]
+    _ = _ := hPositiveAll
 
 /-- Exhaustive residue-degree-weighted summation with a genuine canonical
 divisor and a nonzero global Wronskian. -/
@@ -148,23 +214,23 @@ theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds
   let T := finiteExtensionCanonicalSummationSupport K L S canonical u v rho grid W
   let I := {P // P ∈ T}
   let eS : {P // P ∈ S} ↪ I :=
-    ⟨fun P => ⟨P.1, by
-        change P.1 ∈ finiteExtensionCanonicalSummationSupport K L S canonical u v rho grid W
-        simp [finiteExtensionCanonicalSummationSupport, P.2]⟩,
+    ⟨fun P => ⟨P.val, by
+        change P.val ∈ finiteExtensionCanonicalSummationSupport K L S canonical u v rho grid W
+        simp [finiteExtensionCanonicalSummationSupport, P.property]⟩,
       fun P Q hPQ => Subtype.ext
-        (congrArg (fun R : I => R.1) hPQ)⟩
+        (congrArg (fun R : I => R.val) hPQ)⟩
   let S' : Finset I := S.attach.map eS
-  let ord (x : L) : I → ℤ := fun P => finiteExtensionPrincipalDivisor K L x P.1
+  let ord (x : L) : I → ℤ := fun P => finiteExtensionPrincipalDivisor K L x P.val
   let ordW : I → ℤ := fun P =>
-    (sigma : ℤ) * canonical P.1 + finiteExtensionPrincipalDivisor K L W P.1
-  have hS'_iff (P : I) : P ∈ S' ↔ P.1 ∈ S := by
+    (sigma : ℤ) * canonical P.val + finiteExtensionPrincipalDivisor K L W P.val
+  have hS'_iff (P : I) : P ∈ S' ↔ P.val ∈ S := by
     constructor
     · intro hP
       rcases Finset.mem_map.mp hP with ⟨Q, hQS, hQP⟩
-      have : Q.1 = P.1 := congrArg Subtype.val hQP
-      simpa [this] using Q.2
+      have : Q.val = P.val := congrArg Subtype.val hQP
+      simpa [this] using Q.property
     · intro hP
-      let Q : {P // P ∈ S} := ⟨P.1, hP⟩
+      let Q : {P // P ∈ S} := ⟨P.val, hP⟩
       have hQattach : Q ∈ S.attach := by simp [Q]
       apply Finset.mem_map.mpr
       refine ⟨Q, hQattach, ?_⟩
@@ -172,7 +238,7 @@ theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds
       rfl
   have hsum_of_support_subset
       (D : FiniteExtensionPlace K L →₀ ℤ) (hDT : D.support ⊆ T) :
-      ∑ P : I, D P.1 * (finiteExtensionPlaceDegree K L P.1 : ℤ) =
+      ∑ P : I, D P.val * (finiteExtensionPlaceDegree K L P.val : ℤ) =
         D.sum (fun P a => a * (finiteExtensionPlaceDegree K L P : ℤ)) := by
     rw [← Finset.sum_subtype T (fun P => by simp) (fun P =>
       D P * (finiteExtensionPlaceDegree K L P : ℤ))]
@@ -187,33 +253,33 @@ theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds
     intro P hP
     simp [T, finiteExtensionCanonicalSummationSupport, hP]
   have hUSum : ∑ P : I, ord u P *
-      (finiteExtensionPlaceDegree K L P.1 : ℤ) = 0 := by
+      (finiteExtensionPlaceDegree K L P.val : ℤ) = 0 := by
     rw [hsum_of_support_subset (finiteExtensionPrincipalDivisor K L u)]
     · exact finiteExtensionPrincipalDivisorDegreeSum_eq_zero K L u hu
     · intro P hP
       simp [T, finiteExtensionCanonicalSummationSupport, hP]
   have hGridSum : ∑ P : I, ord grid P *
-      (finiteExtensionPlaceDegree K L P.1 : ℤ) = 0 := by
+      (finiteExtensionPlaceDegree K L P.val : ℤ) = 0 := by
     rw [hsum_of_support_subset (finiteExtensionPrincipalDivisor K L grid)]
     · exact finiteExtensionPrincipalDivisorDegreeSum_eq_zero K L grid hgrid
     · intro P hP
       simp [T, finiteExtensionCanonicalSummationSupport, hP]
   have hCanonicalSum : ∑ P : I, ordW P *
-      (finiteExtensionPlaceDegree K L P.1 : ℤ) =
+      (finiteExtensionPlaceDegree K L P.val : ℤ) =
       (sigma : ℤ) * finiteExtensionDivisorDegree K L canonical := by
     change ∑ P : I,
-        ((sigma : ℤ) * canonical P.1 +
-          finiteExtensionPrincipalDivisor K L W P.1) *
-          (finiteExtensionPlaceDegree K L P.1 : ℤ) = _
+        ((sigma : ℤ) * canonical P.val +
+          finiteExtensionPrincipalDivisor K L W P.val) *
+          (finiteExtensionPlaceDegree K L P.val : ℤ) = _
     simp_rw [add_mul, Finset.sum_add_distrib]
     have hscale :
-        (∑ P : I, (sigma : ℤ) * canonical P.1 *
-          (finiteExtensionPlaceDegree K L P.1 : ℤ)) =
-        (sigma : ℤ) * ∑ P : I, canonical P.1 *
-          (finiteExtensionPlaceDegree K L P.1 : ℤ) := by
+        (∑ P : I, (sigma : ℤ) * canonical P.val *
+          (finiteExtensionPlaceDegree K L P.val : ℤ)) =
+        (sigma : ℤ) * ∑ P : I, canonical P.val *
+          (finiteExtensionPlaceDegree K L P.val : ℤ) := by
       calc
         _ = ∑ P : I, (sigma : ℤ) *
-            (canonical P.1 * (finiteExtensionPlaceDegree K L P.1 : ℤ)) := by
+            (canonical P.val * (finiteExtensionPlaceDegree K L P.val : ℤ)) := by
               apply Finset.sum_congr rfl
               intro P hP
               ring
@@ -226,21 +292,21 @@ theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds
       (fun P a => a * (finiteExtensionPlaceDegree K L P : ℤ)) = 0 at hprincipal
     rw [hprincipal, add_zero]
     rfl
-  have hDegreeS : ∑ P ∈ S', finiteExtensionPlaceDegree K L P.1 =
+  have hDegreeS : ∑ P ∈ S', finiteExtensionPlaceDegree K L P.val =
       ∑ P ∈ S, finiteExtensionPlaceDegree K L P := by
-    change ∑ P ∈ S.attach.map eS, finiteExtensionPlaceDegree K L P.1 = _
+    change ∑ P ∈ S.attach.map eS, finiteExtensionPlaceDegree K L P.val = _
     rw [Finset.sum_map]
-    change ∑ P ∈ S.attach, finiteExtensionPlaceDegree K L P.1 = _
+    change ∑ P ∈ S.attach, finiteExtensionPlaceDegree K L P.val = _
     exact Finset.sum_attach S (fun P => finiteExtensionPlaceDegree K L P)
   have hSumS (F : FiniteExtensionPlace K L → ℤ) :
-      ∑ P ∈ S', F P.1 = ∑ P ∈ S, F P := by
-    change ∑ P ∈ S.attach.map eS, F P.1 = _
+      ∑ P ∈ S', F P.val = ∑ P ∈ S, F P := by
+    change ∑ P ∈ S.attach.map eS, F P.val = _
     rw [Finset.sum_map]
-    change ∑ P ∈ S.attach, F P.1 = _
+    change ∑ P ∈ S.attach, F P.val = _
     exact Finset.sum_attach S F
   have hOutside :
       ∑ P ∈ Finset.univ.filter (fun P : I => P ∉ S' ∧ ord rho P < 0),
-        ord rho P * (finiteExtensionPlaceDegree K L P.1 : ℤ) =
+        ord rho P * (finiteExtensionPlaceDegree K L P.val : ℤ) =
       -(finiteExtensionOutsideHeight K L rho S : ℤ) := by
     have hsupport : (finiteExtensionPrincipalDivisor K L rho).support ⊆ T := by
       intro P hP
@@ -254,7 +320,7 @@ theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds
           hsupport (fun P => (finiteExtensionPlaceDegree K L P : ℤ)) S' hS'_iff
       _ = _ := finiteExtensionOutsideHeight_negativeSum K L rho S
   apply globalWronskianInequality_of_weightedPlacewiseBounds
-    (fun P : I => finiteExtensionPlaceDegree K L P.1) S'
+    (fun P : I => finiteExtensionPlaceDegree K L P.val) S'
     (ord u) (ord v) (ord rho) (ord grid) ordW
     h k n sigma
     (finiteExtensionPositiveDegree K L u)
@@ -262,79 +328,32 @@ theorem globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds
     chi (finiteExtensionOutsideHeight K L rho S)
     (finiteExtensionDivisorDegree K L canonical)
   · intro P hP
-    exact hUOutside P.1 ((hS'_iff P).not.mp hP)
+    exact hUOutside P.val ((hS'_iff P).not.mp hP)
   · intro P hP
-    exact hGridOutside P.1 ((hS'_iff P).not.mp hP)
+    exact hGridOutside P.val ((hS'_iff P).not.mp hP)
   · exact hUSum
   · exact hGridSum
-  · have hpositive : ∀ P : I, 0 < ord v P → P ∈ S' := by
-      intro P hP
-      rw [hS'_iff]
-      exact hVPositiveSupport P.1 hP
-    let D := finiteExtensionPrincipalDivisor K L v
-    have hDsupport : D.support ⊆ T := by
-      intro P hP
-      have hne : finiteExtensionPrincipalDivisor K L v P ≠ 0 := by
-        simpa [D, Finsupp.mem_support_iff] using
-          (Finsupp.mem_support_iff.mp hP)
-      simp [T, finiteExtensionCanonicalSummationSupport,
-        Finsupp.mem_support_iff, hne]
-    have hPositiveAll :
-        (∑ P : I, if 0 < ord v P then
-          ord v P * (finiteExtensionPlaceDegree K L P.1 : ℤ) else 0) =
-        (finiteExtensionPositiveDegree K L v : ℤ) := by
-      calc
-        _ = ∑ P ∈ T, if 0 < D P then
-            D P * (finiteExtensionPlaceDegree K L P : ℤ) else 0 := by
-              exact (Finset.sum_subtype T (fun P => by simp)
-                (fun P => if 0 < D P then
-                  D P * (finiteExtensionPlaceDegree K L P : ℤ) else 0)).symm
-        _ = ∑ P ∈ D.support, if 0 < D P then
-            D P * (finiteExtensionPlaceDegree K L P : ℤ) else 0 := by
-              apply Eq.symm
-              apply Finset.sum_subset hDsupport
-              intro P hPT hnot
-              have hzero : D P = 0 := Finsupp.notMem_support_iff.mp hnot
-              simp [hzero]
-        _ = ∑ P ∈ D.support.filter (fun P => 0 < D P),
-            D P * (finiteExtensionPlaceDegree K L P : ℤ) := by
-              rw [Finset.sum_filter]
-        _ = (finiteExtensionPositiveDegree K L v : ℤ) := by
-              exact (finiteExtensionPositiveDegree_cast K L v).symm
-    calc
-      ∑ P ∈ S'.filter (fun P => 0 < ord v P),
-          ord v P * (finiteExtensionPlaceDegree K L P.1 : ℤ) =
-          ∑ P ∈ S', if 0 < ord v P then
-            ord v P * (finiteExtensionPlaceDegree K L P.1 : ℤ) else 0 := by
-              rw [Finset.sum_filter]
-      _ = ∑ P : I, if 0 < ord v P then
-            ord v P * (finiteExtensionPlaceDegree K L P.1 : ℤ) else 0 := by
-              apply Finset.sum_subset (Finset.subset_univ S')
-              intro P hP hnotS
-              have hnotpos : ¬ 0 < ord v P := by
-                intro hpos
-                exact hnotS (hpositive P hpos)
-              simp [hnotpos]
-      _ = _ := hPositiveAll
+  · exact globalWronskianInequality_of_finiteExtensionCanonicalPlacewiseBounds_aux K L S canonical u
+      v rho grid W hVPositiveSupport S' hS'_iff
   · exact hOutside
   · exact hCanonicalSum
   · rw [hDegreeS]
     simpa only [Nat.cast_sum] using hEuler
   · change -((finiteExtensionPositiveDegree K L u : ℤ) +
         (finiteExtensionPositiveDegree K L v : ℤ)) ≤
-      ∑ P ∈ S', finiteExtensionPrincipalDivisor K L rho P.1 *
-        (finiteExtensionPlaceDegree K L P.1 : ℤ)
+      ∑ P ∈ S', finiteExtensionPrincipalDivisor K L rho P.val *
+        (finiteExtensionPlaceDegree K L P.val : ℤ)
     rw [hSumS (fun P => finiteExtensionPrincipalDivisor K L rho P *
       (finiteExtensionPlaceDegree K L P : ℤ))]
     exact hRhoSupport
   · intro P hPS hneg
-    exact hCaseI P.1 ((hS'_iff P).not.mp hPS) hneg
+    exact hCaseI P.val ((hS'_iff P).not.mp hPS) hneg
   · intro P hPS hnonneg
-    exact hCaseII P.1 ((hS'_iff P).not.mp hPS) hnonneg
+    exact hCaseII P.val ((hS'_iff P).not.mp hPS) hnonneg
   · intro P hPS hpos
-    exact hCaseIII P.1 ((hS'_iff P).mp hPS) hpos
+    exact hCaseIII P.val ((hS'_iff P).mp hPS) hpos
   · intro P hPS hnonpos
-    exact hCaseIV P.1 ((hS'_iff P).mp hPS) hnonpos
+    exact hCaseIV P.val ((hS'_iff P).mp hPS) hnonpos
 
 end
 

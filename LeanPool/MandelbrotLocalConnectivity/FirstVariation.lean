@@ -150,7 +150,7 @@ lemma one_add_pow_exp {ι : Type*} {F : Filter ι} {k : ι → ℕ} {u : ι → 
     have : u i = -1 := by linear_combination h0
     rw [this, norm_neg, norm_one] at hi; norm_num at hi
   rw [show (k i : ℂ) * (log (1 + u i) - u i) + k i * u i = k i * log (1 + u i) by ring,
-    exp_nat_mul, exp_log h7]
+    exp_natCast_mul, exp_log h7]
 
 lemma zeta_tendsto :
     Tendsto (fun k : ℕ => (k : ℂ) * (exp (2 * π * I / k) - 1)) atTop

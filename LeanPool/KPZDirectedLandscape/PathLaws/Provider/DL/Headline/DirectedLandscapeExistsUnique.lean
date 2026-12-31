@@ -109,10 +109,10 @@ theorem directedLandscape_exists_unique_provider_of_deps
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
     compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+      (A (f)) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
         ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
+          (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
         ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2))))
     (h_exists_continuumDyadicExtension_of_edge_bounds : ∀ (P : ProbabilityMeasure DyadicLandscape)
@@ -122,38 +122,40 @@ theorem directedLandscape_exists_unique_provider_of_deps
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
     compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+      (A (f)) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
         ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
+          (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
         ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))),
     ∃ G : DyadicLandscape → Field, Measurable G ∧
-      ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2 (G f)
+      ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val I.val.2.val
+          I.property (G f)
         = (f) I))
     (h_continuumDyadicExtension_zero_decay : ∀ (L : ProbabilityMeasure LineEnsemble) (_hL : Tendsto
       paddedLaw atTop (𝓝 L))
     (σ : ProbabilityMeasure Sheet) (_hσ : IsAirySheetLaw L σ)
     (P : ProbabilityMeasure DyadicLandscape) (_hP : IsDyadicLandscapeLaw σ P)
     (G : DyadicLandscape → Field) (_hG : Measurable G)
-    (_hAgree : ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.1.1.1 I.1.2.1 I.2
+    (_hAgree : ∀ᵐ f ∂P.toMeasure, (∀ I : DyadicInterval, continuumLandscapeSlab I.val.1.val
+        I.val.2.val I.property
       (G f) = (f) I)) (_hEdges : (∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ B : CompactModulusDyadicBox,
     ∃ (K : ℤ) (hK : ∀ j, compactEdgeBaseExponent B j ≤ (compactEdgePower j : ℤ) * K),
       Real.sqrt B.H ≤ (2 : ℝ) ^ K ∧ (2 : ℝ) ^ K ≤ 4 * Real.sqrt B.b ∧
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂(P).toMeasure, (∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily (B) (K) i n),
     compactEdgeIncrement (B) (K) (hK) i n e (f) ≤
-      (A (f)) * (compactEdgeMesh (B) (K) i e.1.1 n) ^
-        (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+      (A (f)) * (compactEdgeMesh (B) (K) i e.val.1 n) ^
+        (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
         ((n : ℝ) + 1) ^
-          (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
+          (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2)))) ∧
         ∀ m : ℝ, 0 < m → (P).toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)))),
     (∃ A a : ℝ, 0 < A ∧ 0 < a ∧
     ∀ b : ℝ, 2 ≤ b → ∃ H : Field → ℝ, Measurable H ∧ (∀ g, 0 ≤ H g) ∧
       (∀ m : ℝ, 0 < m → ((P.map G)).toMeasure.real {g | m < H g} ≤
         A * b ^ 12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-      (∀ᵐ g ∂((P.map G)).toMeasure, ∀ p : X, ‖p.1‖ ≤ b →
+      (∀ᵐ g ∂((P.map G)).toMeasure, ∀ p : X, ‖p.val‖ ≤ b →
         |Center[g,p]| ≤ H g * δ[p] ^ ((1 : ℝ) / 3) *
           (Real.log (4 * b / δ[p])) ^ ((4 : ℝ) / 3))))
     (h_continuumLandscape_ae_distant_seam_of_box : ∀ (ν : ProbabilityMeasure Field) (_hbox : (∃ A a
@@ -161,7 +163,7 @@ theorem directedLandscape_exists_unique_provider_of_deps
     ∀ b : ℝ, 2 ≤ b → ∃ H : Field → ℝ, Measurable H ∧ (∀ g, 0 ≤ H g) ∧
       (∀ m : ℝ, 0 < m → (ν).toMeasure.real {g | m < H g} ≤
         A * b ^ 12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-      (∀ᵐ g ∂(ν).toMeasure, ∀ p : X, ‖p.1‖ ≤ b →
+      (∀ᵐ g ∂(ν).toMeasure, ∀ p : X, ‖p.val‖ ≤ b →
         |Center[g,p]| ≤ H g * δ[p] ^ ((1 : ℝ) / 3) *
           (Real.log (4 * b / δ[p])) ^ ((4 : ℝ) / 3)))),
     ∀ᵐ g ∂ν.toMeasure, ∀ (R a b A : ℝ), ∃ Z : ℝ,

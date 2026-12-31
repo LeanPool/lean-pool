@@ -106,8 +106,8 @@ private theorem lintegral_translate_Ioo (r s : ℝ) (F : ℝ → ℝ≥0∞) :
 
 /-- The deleted-coordinate representation in the relative beta merge time. -/
 theorem headKernel_eq_lintegral_deleted_relative {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ s : ℝ)
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ s : ℝ)
     (x : Configuration 4) (w : FusedConfiguration β) :
     headKernel θ α β s x w =
       ∫⁻ r in Ioo 0 s, ∫⁻ v in Ioo 0 (s - r),
@@ -246,8 +246,8 @@ private theorem deletedHeadCoefficient_mono (θ p c r v q : ℝ)
     _ = _ := by ring
 
 private theorem weightedFormBound_headSpatialSlice_from_deleted {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ : ℝ) {p a : ℝ}
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ : ℝ) {p a : ℝ}
     (hp : 2 < p) (c : ℝ) (hc : 0 < c)
     (hDel : ∀ r v q : ℝ, 0 < r → 0 < v → 0 < q →
       WeightedFormBound volume volume
@@ -271,8 +271,8 @@ private theorem weightedFormBound_headSpatialSlice_from_deleted {α β : Collisi
   · exact deletedHeadCoefficient_mono θ p c r v q hp hc hr hv hq
 
 private theorem lintegral_headSpatialSlice_time_eq_headKernel {α β : CollisionPair 4}
-    (i : Fin 4) (hi₁ : α.1.1 ≠ i) (hi₂ : α.1.2 ≠ i)
-    (hβ : i = β.1.1 ∨ i = β.1.2) (θ s : ℝ)
+    (i : Fin 4) (hi₁ : α.val.1 ≠ i) (hi₂ : α.val.2 ≠ i)
+    (hβ : i = β.val.1 ∨ i = β.val.2) (θ s : ℝ)
     (x : Configuration 4) (w : FusedConfiguration β) :
     (∫⁻ t : ℝ × ℝ,
       headTriangleIntegrand s
@@ -442,8 +442,8 @@ theorem weightedFormBound_headKernel (θ T : ℝ) {p a : ℝ}
   classical
   obtain ⟨i, hiβ, hiα₁, hiα₂⟩ :=
     exists_beta_endpoint_outside_alpha α β hαβ
-  have hi₁ : α.1.1 ≠ i := hiα₁.symm
-  have hi₂ : α.1.2 ≠ i := hiα₂.symm
+  have hi₁ : α.val.1 ≠ i := hiα₁.symm
+  have hi₂ : α.val.2 ≠ i := hiα₂.symm
   obtain ⟨cDel, hcDel, hDel⟩ :=
     exists_weightedFormBound_deletedHeadSpatialSlice i hi₁ hi₂ hiβ θ hp ha
   obtain ⟨C, hC, hTimeCoeff⟩ :=

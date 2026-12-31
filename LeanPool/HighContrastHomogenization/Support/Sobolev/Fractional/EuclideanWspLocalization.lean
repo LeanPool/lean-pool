@@ -143,7 +143,7 @@ theorem descendantsENNAverage_normalizedEuclideanLpENorm_rpow_eq {d n : ℕ}
           AEStronglyMeasurable (fun x => euclideanNorm (F x))
             (volume.restrict (cubeSet (R : TriadicCube d))) := by
         intro R
-        have h1 := hall R R.2
+        have h1 := hall R R.property
         rw [normalizedCubeMeasure, cubeMeasure] at h1
         exact h1.mono_ac (Measure.absolutelyContinuous_smul
           (ENNReal.ofReal_ne_zero_iff.2 (inv_pos.2 (cubeVolume_pos (R : TriadicCube d)))))
@@ -326,14 +326,14 @@ theorem descendantsENNAverage_cubeEuclideanWspFullENorm_rpow_le {d : ℕ}
     (F : Vec d → Vec d) :
     descendantsENNAverage Q j
         (fun R => (cubeEuclideanWspFullENorm R s p F) ^ p.exponent.toReal) ≤
-      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1 * p.exponent.toReal) *
+      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val * p.exponent.toReal) *
         (cubeEuclideanWspFullENorm Q s p F) ^ p.exponent.toReal := by
-  let A : ℝ≥0∞ := (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1 * p.exponent.toReal)
+  let A : ℝ≥0∞ := (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val * p.exponent.toReal)
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have hA : 1 ≤ A := by
     simpa [A] using ENNReal.rpow_le_rpow (show (1 : ℝ≥0∞) ≤ ENNReal.ofReal 3 by norm_num)
-      (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) s.2.1.le) ENNReal.toReal_nonneg)
+      (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) s.property.1.le) ENNReal.toReal_nonneg)
   have hpow (R : TriadicCube d) :
       (cubeEuclideanWspFullENorm R s p F) ^ p.exponent.toReal =
         cubeEuclideanWspScalePowerWeight R s p *
@@ -347,7 +347,7 @@ theorem descendantsENNAverage_cubeEuclideanWspFullENorm_rpow_le {d : ℕ}
   have hw : ∀ R ∈ descendantsAtDepth Q j,
       cubeEuclideanWspScalePowerWeight R s p = A * cubeEuclideanWspScalePowerWeight Q s p := by
     intro R hR
-    exact descendant_scale_weight_algebra hR s.1 p.exponent s.2.1.le
+    exact descendant_scale_weight_algebra hR s.val p.exponent s.property.1.le
   have hL := descendantsENNAverage_normalizedEuclideanLpENorm_rpow_eq
     Q j p.exponent F (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have hS := descendantsENNAverage_cubeEuclideanWspESeminorm_rpow_le Q j s p F
@@ -379,14 +379,14 @@ theorem descendantsENNAverage_cubeEuclideanWspFullENorm_root_le {d : ℕ}
     (descendantsENNAverage Q j
         (fun R => (cubeEuclideanWspFullENorm R s p F) ^ p.exponent.toReal)) ^
           (p.exponent.toReal)⁻¹ ≤
-      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) *
+      (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) *
         cubeEuclideanWspFullENorm Q s p F := by
-  let A : ℝ≥0∞ := (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1 * p.exponent.toReal)
+  let A : ℝ≥0∞ := (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val * p.exponent.toReal)
   let N : ℝ≥0∞ := cubeEuclideanWspFullENorm Q s p F
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
   have hpower := descendantsENNAverage_cubeEuclideanWspFullENorm_rpow_le Q j s p F
-  change _ ≤ (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) * N
+  change _ ≤ (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) * N
   calc
     (descendantsENNAverage Q j
         (fun R => (cubeEuclideanWspFullENorm R s p F) ^ p.exponent.toReal)) ^
@@ -396,12 +396,12 @@ theorem descendantsENNAverage_cubeEuclideanWspFullENorm_root_le {d : ℕ}
     _ = A ^ (p.exponent.toReal)⁻¹ *
           (N ^ p.exponent.toReal) ^ (p.exponent.toReal)⁻¹ :=
       ENNReal.mul_rpow_of_nonneg _ _ (inv_nonneg.mpr hp.le)
-    _ = (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.1) * N := by
+    _ = (ENNReal.ofReal (3 : ℝ)) ^ ((j : ℝ) * s.val) * N := by
       congr 1
       · rw [show A = (ENNReal.ofReal (3 : ℝ)) ^
-          ((j : ℝ) * s.1 * p.exponent.toReal) by rfl, ← ENNReal.rpow_mul]
-        have h : ((j : ℝ) * s.1 * p.exponent.toReal) * p.exponent.toReal⁻¹ =
-            (j : ℝ) * s.1 := by field_simp
+          ((j : ℝ) * s.val * p.exponent.toReal) by rfl, ← ENNReal.rpow_mul]
+        have h : ((j : ℝ) * s.val * p.exponent.toReal) * p.exponent.toReal⁻¹ =
+            (j : ℝ) * s.val := by field_simp
         rw [h]
       · rw [← ENNReal.rpow_mul]
         have h : p.exponent.toReal * p.exponent.toReal⁻¹ = 1 := by field_simp

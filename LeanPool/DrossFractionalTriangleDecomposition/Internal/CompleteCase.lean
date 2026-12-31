@@ -71,7 +71,7 @@ public theorem triThrough_of_minDegree_eq_card_sub_one (G : SimpleGraph V)
     triThrough G e = Fintype.card V - 2 := by
   rw [SimpleGraph.mem_edgeFinset] at he
   induction e using Sym2.inductionOn with
-  | hf u v =>
+  | mk u v =>
     have huv : G.Adj u v := he
     rw [triThrough_edge G huv, codeg]
     have hnei (x : V) : G.neighborFinset x = Finset.univ \ {x} := by

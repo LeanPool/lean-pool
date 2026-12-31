@@ -64,19 +64,20 @@ theorem windowRaw_le_aux
       ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
               (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * (n : ℝ)) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤
                 C₁ * (n : ℝ))},
-            ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) - (metricGraphPassageTime ω xy.1.1 xy.1.2
+            ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+                (metricGraphPassageTime ω xy.val.1 xy.val.2
               : ℝ))
     let A' : World π.U Λ → ℝ≥0∞ := fun x =>
         ∑ c ∈ S, ∑ i ∈ Finset.Icc ⌊lo c⌋ ⌊hi c⌋,
           (2 * ENNReal.ofReal |markedGauge π c x i| + ENNReal.ofReal |markedGauge π c x (i + 1)| +
             2 * ENNReal.ofReal |copyForward π c x i 1| + 2 * K x.1)
     ∀ x : World π.U Λ,
-      (∀ c ∈ S, ∀ u : ℝ, lo c - 1 ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c + 1 →
+      (∀ c ∈ S, ∀ u : ℝ, lo c - 1 ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c + 1 →
         ∀ i : Fin 2, |walkPoint (copyWalk π c x) u i - a i| ≤ C₁ * (n : ℝ)) →
-      (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
+      (∀ c ∈ S, ∀ u : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
         ENNReal.ofReal |gaugeAt π c x u| ≤ A' x) ∧
-      (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-        lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+      (∀ c ∈ S, ∀ u u' : ℝ, lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+        lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
         ENNReal.ofReal |signedExcess f.h n x.1 (copyWalk π c x) u u'| ≤ A' x) := by
   exact WindowRawLeAuxAux.windowRaw_le_aux_main π S lo hi a C₁
 

@@ -181,11 +181,11 @@ theorem lcAt_of_lines (h : ∀ y ∈ M, y ≠ c → ∃ L v, Line L v ∧ c ∉ 
         ((hsc y hy).1.1.isOpen_compl.connectedComponentIn).mem_nhds
           (mem_connectedComponentIn (hsc y hy).2)
     refine
-      mem_of_superset (continuous_subtype_val.continuousAt.preimage_mem_nhds h4) fun x hx =>
-        ⟨x.2, ?_⟩
+      mem_of_superset (continuous_subtypeVal.continuousAt.preimage_mem_nhds h4) fun x hx =>
+        ⟨x.property, ?_⟩
     exact mem_iInter₂.2 fun y hy => Or.inl (mem_iInter₂.1 hx y hy)
   · by_contra hxW
-    obtain ⟨y, hy, hy'⟩ := mem_iUnion₂.1 (hs' ⟨x.2, hxW⟩)
+    obtain ⟨y, hy, hy'⟩ := mem_iUnion₂.1 (hs' ⟨x.property, hxW⟩)
     exact hy' (mem_iInter₂.1 hx.2 y hy)
   · rw [← Topology.IsInducing.subtypeVal.isPreconnected_image, Subtype.image_preimage_coe, ←
       inter_assoc, inter_self]
@@ -197,7 +197,7 @@ theorem fiber_conn (𝓛 : Set (Set ℂ)) (h𝓛 : ∀ L ∈ 𝓛, c ∉ L ∧ �
   classical
   choose! hcL v hv using h𝓛
   have hcl : ∀ L : 𝓛, IsClosed (M ∩ side L c) := fun L => isClosed_M.inter (isClosed_side (hv L
-      L.2).1 c)
+      L.property).1 c)
   rw [isPreconnected_iff_subset_of_disjoint_closed]
   intro t t' ht ht' hs hd
   set F := M ∩ ⋂ L ∈ 𝓛, side L c with hF
@@ -216,15 +216,15 @@ theorem fiber_conn (𝓛 : Set (Set ℂ)) (h𝓛 : ∀ L ∈ 𝓛, c ∉ L ∧ �
       rcases hs hxF with h | h
       exacts [hx2 (Or.inl (h1 ⟨hxF, h⟩)), hx2 (Or.inr (h2 ⟨hxF, h⟩))]
     obtain ⟨s, h5⟩ := (isCompact_M.diff (hO.union hO')).elim_finite_subfamily_closed (fun L : 𝓛 =>
-        side (L : Set ℂ) c) (fun L => isClosed_side (hv L L.2).1 c)
+        side (L : Set ℂ) c) (fun L => isClosed_side (hv L L.property).1 c)
         (Set.disjoint_iff_inter_eq_empty.2 h4)
     refine ⟨s, fun x hx => ?_⟩
     by_contra h6
     exact Set.disjoint_left.1 h5 ⟨hx.1, h6⟩ hx.2
   obtain ⟨k1, -⟩ := sides_conn hM hc s (fun L : 𝓛 => (L : Set ℂ)) (fun L => v L) fun L _ => ⟨hv L
-      L.2, hcL L L.2⟩
+      L.property, hcL L L.property⟩
   have hFs : F ⊆ M ∩ ⋂ L ∈ s, side (L : Set ℂ) c := fun x hx => ⟨hx.1, mem_iInter₂.2 fun L _ =>
-      mem_iInter₂.1 hx.2 L L.2⟩
+      mem_iInter₂.1 hx.2 L L.property⟩
   have hOO : M ∩ (⋂ L ∈ s, side (L : Set ℂ) c) ∩ (O ∩ O') = ∅ := by
     rw [Set.disjoint_iff_inter_eq_empty.1 h3, inter_empty]
   rcases (isPreconnected_iff_subset_of_disjoint.1 k1) O O' hO hO' hs' hOO with h | h
@@ -620,7 +620,7 @@ theorem graph_motion (hN : IsPreconnected N) (hNR : N ⊆ Mrep) (hR : Rays R)
   choose! l k hlk using hΘ
   exact
     Pseudo.graph_motion_of hN (fun c hc => (hNR hc).1) hR hlk fun θ h c =>
-      let ⟨w, h1, h2, _, h3⟩ := landing hR (hNR c.2) (hlk θ h).1 (hlk θ h).2;
+      let ⟨w, h1, h2, _, h3⟩ := landing hR (hNR c.property) (hlk θ h).1 (hlk θ h).2;
       ⟨w, h1, h2, h3⟩
 
 /--
@@ -692,10 +692,10 @@ theorem stay (hN : IsPreconnected N) (hNR : N ⊆ Mrep) (hR : Rays R) (hΘ : ∀
   have :=
     separated_const h1 h2 (u := fun s' : N => R s' s (1 / 2)) (v := fun s' : N => z s' i)
       (hR.cont.comp_continuous (f := fun s' : N => ((s' : ℂ), s, (1 / 2 : ℝ))) (by fun_prop)
-        fun s' => ⟨(hNR s'.2).1, mem_univ _, show (0 : ℝ) < 1 / 2 by norm_num⟩)
-      ((MLC.Thurston.continuous_z i).comp continuous_subtype_val)
-      (fun s' x hx => base_notMem_graph hR hΘ hs (hNR s'.2) (hx ▸ hin s' x))
-      (fun s' x hx => orbit_notMem_graph hR hΘ (hNR s'.2) i (hx ▸ hin s' x)) (s₀ := ⟨y, hy⟩)
+        fun s' => ⟨(hNR s'.property).1, mem_univ _, show (0 : ℝ) < 1 / 2 by norm_num⟩)
+      ((MLC.Thurston.continuous_z i).comp continuous_subtypeVal)
+      (fun s' x hx => base_notMem_graph hR hΘ hs (hNR s'.property) (hx ▸ hin s' x))
+      (fun s' x hx => orbit_notMem_graph hR hΘ (hNR s'.property) i (hx ▸ hin s' x)) (s₀ := ⟨y, hy⟩)
       (by rw [h3]; exact hcon) ⟨c, hc⟩
   rw [h3] at this
   exact
@@ -1393,11 +1393,11 @@ theorem lemma_B_16 {J : Type*} (c : M) (τ : J → M → M) (p : J → ℕ)
             rwa [show (⟨y, hy⟩ : M) = x from Subtype.ext e.symm]
         rw [h] at h1; exact congrArg Subtype.val (mem_singleton_iff.1 h1)
     · exact fun y hy =>
-        by_contra fun hne => hy.2 (hS.mis _ c.2 (mis_of_not c.2 hcR hr) y hy.1 hne)
+        by_contra fun hne => hy.2 (hS.mis _ c.property (mis_of_not c.property hcR hr) y hy.1 hne)
   exact
-    ⟨Subset.antisymm ((fiber_sub _).trans key) (singleton_subset_iff.2 (mem_fiber c.2)),
-      lcAt_of_rfiber hΦ hM c.2 key, fun _ hJ hSt =>
-      locConnAt_of_rfiber hΦ hJ hSt hM c.2 key⟩
+    ⟨Subset.antisymm ((fiber_sub _).trans key) (singleton_subset_iff.2 (mem_fiber c.property)),
+      lcAt_of_rfiber hΦ hM c.property key, fun _ hJ hSt =>
+      locConnAt_of_rfiber hΦ hJ hSt hM c.property key⟩
 
 end
 

@@ -209,14 +209,14 @@ theorem exists_monomial_separator_of_finite_radii {κ : Type*} [Finite κ] [None
   refine ⟨m, fun j => ?_⟩
   have hexp (v : ι → ℝ) (hv : ∀ i, 0 < v i) :
       Real.exp (∑ i, (m i : ℝ) * Real.log (v i)) = ∏ i, v i ^ m i := by
-    simp [Real.exp_sum, Real.exp_nat_mul, Real.exp_log (hv _)]
+    simp [Real.exp_sum, Real.exp_natCast_mul, Real.exp_log (hv _)]
   have hzexp : Real.exp (∑ i, (m i : ℝ) * x i) = ∏ i, ‖z i‖ ^ m i := by
     rw [Real.exp_sum]
     apply Finset.prod_congr rfl
     intro i _
     by_cases hi : z i = 0
     · simp [hm0 i (ha0 i hi)]
-    · simp [x, Real.exp_nat_mul, Real.exp_log (norm_pos_iff.mpr hi)]
+    · simp [x, Real.exp_natCast_mul, Real.exp_log (norm_pos_iff.mpr hi)]
   rw [← hexp (r j) (hr j), ← hzexp]
   exact Real.exp_lt_exp.mpr (hm j)
 

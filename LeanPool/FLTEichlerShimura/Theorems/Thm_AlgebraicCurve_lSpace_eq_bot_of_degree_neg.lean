@@ -102,7 +102,7 @@ theorem lSpace_eq_bot_of_degree_neg_port [IsCurveOver K F]
   obtain ⟨P, hPord, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
   have heff : ∀ v : Place K F, 0 ≤ (P + D) v := by
     intro v
-    rw [Finsupp.add_apply, hPord]
+    rw [add_apply, hPord]
     rcases mem_lSpace_iff_ord.mp hf with rfl | h
     · exact absurd rfl hf0
     · linarith [h v]

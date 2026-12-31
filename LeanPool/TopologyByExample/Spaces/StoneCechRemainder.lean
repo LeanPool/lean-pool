@@ -66,8 +66,8 @@ def basicSet (A : Set ℕ) : Set StoneCechRemainder := {u | A ∈ u.val}
 
 /-- Basic subsets of the remainder are clopen. -/
 theorem isClopen_basicSet (A : Set ℕ) : IsClopen (basicSet A) :=
-  ⟨(ultrafilter_isClosed_basic A).preimage continuous_subtype_val,
-    (ultrafilter_isOpen_basic A).preimage continuous_subtype_val⟩
+  ⟨(ultrafilter_isClosed_basic A).preimage continuous_subtypeVal,
+    (ultrafilter_isOpen_basic A).preimage continuous_subtypeVal⟩
 
 /-- The subsets determined by ultrafilter membership form a topological basis. -/
 theorem isTopologicalBasis_basic : IsTopologicalBasis (range basicSet) := by
@@ -347,7 +347,7 @@ theorem columnProjection_betaEmbedding (u : Ultrafilter ℕ) :
     (betaEmbedding u).val.map (fun k ↦ (Nat.unpair k).1) = u := by
   have heq : (fun u ↦ (betaEmbedding u).val.map (fun k ↦ (Nat.unpair k).1)) = id := by
     apply denseRange_pure.equalizer
-      (continuous_columnProjection.comp (continuous_subtype_val.comp continuous_betaEmbedding))
+      (continuous_columnProjection.comp (continuous_subtypeVal.comp continuous_betaEmbedding))
       continuous_id
     funext n
     have h := congrFun (ultrafilter_extend_extends columnPoint) n
@@ -405,7 +405,7 @@ instance : SequentiallyDiscreteSpace StoneCechRemainder where
     let := extremallyDisconnected_ultrafilter ℕ
     let := SequentiallyDiscreteSpace.of_extremallyDisconnected (X := Ultrafilter ℕ)
     have h := SequentiallyDiscreteSpace.eventually_eq_of_tendsto
-      (fun n ↦ (u n).val) x.val (continuous_subtype_val.tendsto x |>.comp hu)
+      (fun n ↦ (u n).val) x.val (continuous_subtypeVal.tendsto x |>.comp hu)
     exact h.mono fun _ hn ↦ Subtype.ext hn
 
 /-- Compactness of the remainder does not imply sequential compactness. -/

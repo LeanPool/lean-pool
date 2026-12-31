@@ -602,7 +602,7 @@ theorem tail_sum_gauss {T H δ a b x : ℝ} (hH : 0 < H) (hδ : 0 < δ) (hb : b 
       rw [sq_abs] at this; nlinarith
     have hgauss : Real.exp (-(δ ^ 2 * u.im ^ 2 / 2)) ≤
         Real.exp (-(δ ^ 2 * H ^ 2 / 2)) * rhoG δ H ^ idx u := by
-      rw [rhoG, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [rhoG, ← Real.exp_natCast_mul, ← Real.exp_add]
       apply Real.exp_le_exp.2
       nlinarith [sq_nonneg δ]
     have hMb : ‖Mg a b δ u‖ ≤ EBg a δ H * rhoG δ H ^ idx u := by

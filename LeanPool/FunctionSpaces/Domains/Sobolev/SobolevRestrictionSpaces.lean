@@ -232,7 +232,7 @@ theorem quotientEquivRestrictionSpace_mk (U : H^{s}(V)) :
       Submodule.Quotient.mk (restrictProj s Ω U : H^{s}(V)) :=
     (Submodule.Quotient.eq _).2 (sub_restrictProj_mem U)
   rw [quotientEquivRestrictionSpace, h,
-    Submodule.quotientEquivOrthogonal_mk _ _ (restrictProj s Ω U).2]
+    Submodule.quotientEquivOrthogonal_mk _ _ (restrictProj s Ω U).property]
 
 /-- **The norm of `H^s(Ω)` is at most that of every extension**: `‖U|_Ω‖ ≤ ‖U + W‖` for every
 `W` vanishing on `Ω` (Mathlib's `Submodule.Quotient.norm_mk_le`). -/
@@ -284,7 +284,7 @@ since its kernel lies in `vanishOn 1 Ω ⊓ (vanishOn 1 Ω)ᗮ = ⊥`
 theorem restrictL2_injective : Function.Injective (restrictL2 Ω) := by
   refine (injective_iff_map_eq_zero _).2 fun u hu => ?_
   have h1 : (u : H^{1}(V)) ∈ vanishOn 1 Ω := (mem_vanishOn_one_iff_restrict_eq_zero _).2 hu
-  have h2 : (u : H^{1}(V)) ∈ vanishOn 1 Ω ⊓ (vanishOn 1 Ω)ᗮ := ⟨h1, u.2⟩
+  have h2 : (u : H^{1}(V)) ∈ vanishOn 1 Ω ⊓ (vanishOn 1 Ω)ᗮ := ⟨h1, u.property⟩
   rw [Submodule.inf_orthogonal_eq_bot, Submodule.mem_bot] at h2
   exact Subtype.ext h2
 
@@ -325,14 +325,15 @@ theorem isCompactOperator_restrictL2 (hΩ : Bornology.IsBounded (Ω : Set V)) :
 
 /-- **`H^1(V) ⊆ W^1_2(V)`**: the `L_2` function of every `U ∈ H^1(V)` lies in the Sobolev space
 `W^1_2(V)` of weak derivatives (`Rd.memSobolev_one_iff`). -/
-theorem memSobolev_toL2 (U : H^{1}(V)) : MemSobolev 1 (toL2 U) := by
+theorem memSobolev_toL2 (U : H^{1}(V)) : MemSobolev 1 (SeminormLp.ofLp (toL2 U)) := by
   rw [memSobolev_one_iff, toTemperedDistribution_toL2]
   exact U.memSobolev_toDistr
 
 /-- **`W^1_2(V)` functions are elements of `H^1(V)`**: for `f ∈ L_2(V)` with `f ∈ W^1_2(V)` there
 is `U ∈ H^1(V)` whose `L_2` function is `f` (`Rd.memSobolev_one_iff`, `Rd.toL2_eq_of_toDistr_eq`);
 the converse of `Rd.memSobolev_toL2`. -/
-theorem exists_toL2_eq_of_memSobolev {f : Lp ℂ 2 (volume : Measure V)} (hf : MemSobolev 1 f) :
+theorem exists_toL2_eq_of_memSobolev {f : Lp ℂ 2 (volume : Measure V)}
+    (hf : MemSobolev 1 (SeminormLp.ofLp f)) :
     ∃ U : H^{1}(V), toL2 U = f :=
   ⟨_, toL2_eq_of_toDistr_eq ((memSobolev_one_iff f).1 hf).toBesselPotentialSpace
     (TemperedDistribution.MemSobolev.toBesselPotentialSpace_toDistr _).symm⟩
@@ -508,7 +509,7 @@ theorem toL2_ofTest_ae (φ : 𝓓(Ω, ℝ)) :
     (toL2 (ofTest 1 φ) : V → ℂ) =ᵐ[volume] testSchwartz φ := by
   rw [toL2_eq_of_toDistr_eq _ (f := (testSchwartz φ).toLp 2 (volume : Measure V))
     (by rw [Lp.toTemperedDistribution_toLp_eq]; exact (toDistr_ofTest φ).symm)]
-  exact (testSchwartz φ).coeFn_toLp 2 volume
+  exact (testSchwartz φ).coeFn_toLp two_ne_zero volume
 
 variable (s Ω) in
 /-- **The test functions of `Ω` in `H^s(V)`**: the complex linear span of the `ofTest s φ`,
@@ -581,9 +582,9 @@ theorem weakDerivL2_ofSchwartz (v : V) (w : 𝓢(V, ℂ)) :
   rw [LineDeriv.iteratedLineDerivOp_one] at h
   refine h.congr_ae ?_ ?_
   · rw [volume_restrict_top, toL2_ofSchwartz]
-    exact (w.coeFn_toLp 2 volume).symm
+    exact (w.coeFn_toLp two_ne_zero volume).symm
   · rw [volume_restrict_top]
-    exact ((∂_{v} w).coeFn_toLp 2 volume).symm
+    exact ((∂_{v} w).coeFn_toLp two_ne_zero volume).symm
 
 variable (s) in
 /-- **The Schwartz functions are dense in `H^s(V)`**, for every real `s`: `J_s` is an isometry of
@@ -714,7 +715,7 @@ theorem range_tildeToRestrictionL_le :
   change restrictProj s Ω (U : H^{s}(V)) ∈ _
   have hU : (U : H^{s}(V)) ∈ closure (testSpan s Ω : Set H^{s}(V)) := by
     rw [← Submodule.topologicalClosure_coe]
-    exact U.2
+    exact U.property
   rw [← SetLike.mem_coe, zeroBoundarySpace, Submodule.topologicalClosure_coe]
   exact map_mem_closure (restrictProj s Ω).continuous hU fun W hW => Submodule.mem_map_of_mem hW
 
@@ -759,7 +760,7 @@ theorem exists_opens_toL2_ae_eq_zero {U : H^{1}(V)} (hU : U ∈ testSpan 1 Ω) :
     toL2_eq_of_toDistr_eq U (by rw [Lp.toTemperedDistribution_toLp_eq]; exact hUw.symm)
   refine ⟨⟨(tsupport w)ᶜ, (isClosed_tsupport w).isOpen_compl⟩, Set.compl_subset_compl.2 hw, ?_⟩
   rw [h]
-  filter_upwards [ae_restrict_of_ae (w.coeFn_toLp 2 volume),
+  filter_upwards [ae_restrict_of_ae (w.coeFn_toLp two_ne_zero volume),
     ae_restrict_mem (isClosed_tsupport w).isOpen_compl.measurableSet] with x hx hxO
   rw [hx]
   exact image_eq_zero_of_notMem_tsupport hxO
@@ -863,7 +864,7 @@ restriction `HTilde^1(Ω) → H^1(Ω)` as a linear isometry (`Rd.norm_restrictPr
 the case `s = 1` of `HTilde^s(Ω) = H^s_0(Ω)`. -/
 noncomputable def tildeToRestriction : tildeSpace 1 Ω →ₗᵢ[ℂ] RestrictionSpace 1 Ω where
   toLinearMap := (tildeToRestrictionL 1 Ω).toLinearMap
-  norm_map' U := norm_restrictProj_of_mem_tildeSpace U.2
+  norm_map' U := norm_restrictProj_of_mem_tildeSpace U.property
 
 /-- `tildeToRestriction Ω U` is the restriction of `U` to `Ω`. -/
 theorem tildeToRestriction_apply (U : tildeSpace 1 Ω) :
@@ -912,7 +913,7 @@ theorem coe_tildeEquivZeroBoundary_symm_apply (u : zeroBoundarySpace 1 Ω) :
   have h := congrArg (fun v : zeroBoundarySpace 1 Ω => ((v : RestrictionSpace 1 Ω) : H^{1}(V)))
     ((tildeEquivZeroBoundary Ω).apply_symm_apply u)
   have h' := restrictProj_coe (⟨_, tildeSpace_one_le_orthogonal
-    ((tildeEquivZeroBoundary Ω).symm u).2⟩ : RestrictionSpace 1 Ω)
+    ((tildeEquivZeroBoundary Ω).symm u).property⟩ : RestrictionSpace 1 Ω)
   simp only [coe_tildeEquivZeroBoundary_apply] at h
   rw [← h]
   exact (congrArg Subtype.val h').symm

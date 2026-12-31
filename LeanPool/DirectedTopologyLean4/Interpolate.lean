@@ -26,13 +26,13 @@ universe u
 section
 
 lemma interp_mem_I (T a b : I) : (σ T : ℝ) * ↑a + ↑T * ↑b ∈ I := by
-  have ha₁ : (0 : ℝ) ≤ a := a.2.1
-  have ha₂ : (a : ℝ) ≤ 1 := a.2.2
-  have hb₁ : (0 : ℝ) ≤ b := b.2.1
-  have hb₂ : (b : ℝ) ≤ 1 := b.2.2
-  have hT₁ : (0 : ℝ) ≤ T := T.2.1
-  have hT₂ : (T : ℝ) ≤ 1 := T.2.2
-  have hσT₁ : (0 : ℝ) ≤ σ T := (σ T).2.1
+  have ha₁ : (0 : ℝ) ≤ a := a.property.1
+  have ha₂ : (a : ℝ) ≤ 1 := a.property.2
+  have hb₁ : (0 : ℝ) ≤ b := b.property.1
+  have hb₂ : (b : ℝ) ≤ 1 := b.property.2
+  have hT₁ : (0 : ℝ) ≤ T := T.property.1
+  have hT₂ : (T : ℝ) ≤ 1 := T.property.2
+  have hσT₁ : (0 : ℝ) ≤ σ T := (σ T).property.1
   have hσT₂ : (σ T : ℝ) = 1 - T := by simp [unitInterval.symm]
   exact ⟨by nlinarith, by nlinarith⟩
 
@@ -98,10 +98,10 @@ lemma directed_interpolate (h : ∀ t, f t ≤ g t) :
   have hfab : (f a₁ : ℝ) ≤ f b₁ := DirectedUnitInterval.monotone_of_directed f (γ_dipath.2 hxy)
   have hgab : (g a₁ : ℝ) ≤ g b₁ := DirectedUnitInterval.monotone_of_directed g (γ_dipath.2 hxy)
   have hga₁ : (f a₁ : ℝ) ≤ g a₁ := h a₁
-  have ha₀ : (0 : ℝ) ≤ a₀ := a₀.2.1
-  have ha₀' : (a₀ : ℝ) ≤ 1 := a₀.2.2
-  have hb₀ : (0 : ℝ) ≤ b₀ := b₀.2.1
-  have hb₀' : (b₀ : ℝ) ≤ 1 := b₀.2.2
+  have ha₀ : (0 : ℝ) ≤ a₀ := a₀.property.1
+  have ha₀' : (a₀ : ℝ) ≤ 1 := a₀.property.2
+  have hb₀ : (0 : ℝ) ≤ b₀ := b₀.property.1
+  have hb₀' : (b₀ : ℝ) ≤ 1 := b₀.property.2
   have ha₀b₀ : (a₀ : ℝ) ≤ b₀ := γ_dipath.1 hxy
   apply Subtype.coe_le_coe.mp
   change (1 - a₀ : ℝ) * (f a₁ : ℝ) + (a₀ : ℝ) * (g a₁ : ℝ) ≤

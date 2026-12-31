@@ -442,7 +442,7 @@ theorem normalizedCoefficient_measurable_extension (K p : ℕ) (ρ ϖ A : ℝ)
     · simp only [c', ite_eq_right ht]
       simpa using (show ρ ^ j * ‖iteratedFDeriv ℝ j (fun _ : Vec 2 => (0 : E)) x‖ ≤
         A * polynomialMomentRoot ϖ x ^ p by
-          simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero, mul_zero]
+          simp only [iteratedFDeriv_fun_zero, norm_zero, mul_zero]
           exact mul_nonneg hA (pow_nonneg (zero_le_one.trans (polynomialMomentRoot_one_le ϖ x)) p))
   refine ⟨c', fun x => (hm x).piecewise hs measurable_const, ?_, hb', ?_, ?_⟩
   · intro t

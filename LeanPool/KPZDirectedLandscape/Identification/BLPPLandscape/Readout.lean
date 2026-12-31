@@ -34,13 +34,13 @@ namespace KPZIdentification.BLPPLandscape
 
 /-- The DOV row of the end lies weakly below the row of the start. -/
 theorem blpp_rows_le (n : ℕ) (z : DirectedLandscapeDomain) :
-    -⌊z.1 3 * (n : ℝ)⌋ ≤ -⌊z.1 2 * (n : ℝ)⌋ :=
-  neg_le_neg (Int.floor_mono (mul_le_mul_of_nonneg_right z.2.le (Nat.cast_nonneg n)))
+    -⌊z.val 3 * (n : ℝ)⌋ ≤ -⌊z.val 2 * (n : ℝ)⌋ :=
+  neg_le_neg (Int.floor_mono (mul_le_mul_of_nonneg_right z.property.le (Nat.cast_nonneg n)))
 
 /-- The guard of DOV (112): positive scale and ordered physical endpoints. -/
 abbrev BlppGuard (n : ℕ) (z : DirectedLandscapeDomain) : Prop :=
-  1 ≤ (n : ℝ) ∧ z.1 2 + 2 * z.1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
-    z.1 3 + 2 * z.1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)
+  1 ≤ (n : ℝ) ∧ z.val 2 + 2 * z.val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3) ≤
+    z.val 3 + 2 * z.val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)
 
 /-- **DOV (112).** Brownian last passage percolation `L_n(x, t; y, s)` at the point
 `z = ![x, y, t, s]` of the DOV domain, in DOV's `(x, s)_n` coordinates; `0` off the
@@ -49,14 +49,14 @@ guard. -/
     (z : DirectedLandscapeDomain) (ω : Ω) : ℝ :=
   open Classical in
   if h : BlppGuard n z then
-    brownianPublicContinuumReadout W n (z.1 0) (z.1 1) (z.1 2) (z.1 3) h.1 z.2
+    brownianPublicContinuumReadout W n (z.val 0) (z.val 1) (z.val 2) (z.val 3) h.1 z.property
       (blpp_rows_le n z) h.2 ω
   else 0
 
 theorem blppLandscapeReadout_of_guard {Ω : Type*} (W : ℤ → Ω → C(ℝ, ℝ)) (n : ℕ)
     (z : DirectedLandscapeDomain) (h : BlppGuard n z) (ω : Ω) :
-    blppLandscapeReadout W n z ω = brownianPublicContinuumReadout W n (z.1 0) (z.1 1)
-      (z.1 2) (z.1 3) h.1 z.2 (blpp_rows_le n z) h.2 ω := by
+    blppLandscapeReadout W n z ω = brownianPublicContinuumReadout W n (z.val 0) (z.val 1)
+      (z.val 2) (z.val 3) h.1 z.property (blpp_rows_le n z) h.2 ω := by
   unfold blppLandscapeReadout
   split
   · rfl
@@ -87,12 +87,12 @@ theorem eventually_blppGuard (z : DirectedLandscapeDomain) :
     have h := (tendsto_rpow_neg_atTop (show (0 : ℝ) < 1 / 3 by norm_num)).comp
       tendsto_natCast_atTop_atTop
     simpa only [Function.comp_def, neg_div] using h
-  have hd : Tendsto (fun n : ℕ => (z.1 3 + 2 * z.1 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)) -
-      (z.1 2 + 2 * z.1 0 * (n : ℝ) ^ (-(1 : ℝ) / 3))) atTop (𝓝 (z.1 3 - z.1 2)) := by
-    have h := ((hp.const_mul (2 * z.1 1)).const_add (z.1 3)).sub
-      ((hp.const_mul (2 * z.1 0)).const_add (z.1 2))
+  have hd : Tendsto (fun n : ℕ => (z.val 3 + 2 * z.val 1 * (n : ℝ) ^ (-(1 : ℝ) / 3)) -
+      (z.val 2 + 2 * z.val 0 * (n : ℝ) ^ (-(1 : ℝ) / 3))) atTop (𝓝 (z.val 3 - z.val 2)) := by
+    have h := ((hp.const_mul (2 * z.val 1)).const_add (z.val 3)).sub
+      ((hp.const_mul (2 * z.val 0)).const_add (z.val 2))
     simpa only [mul_zero, add_zero, mul_assoc] using h
-  have hpos : 0 < z.1 3 - z.1 2 := sub_pos.mpr z.2
+  have hpos : 0 < z.val 3 - z.val 2 := sub_pos.mpr z.property
   filter_upwards [eventually_ge_atTop 1, hd.eventually (lt_mem_nhds hpos)] with n hn h
   exact ⟨by exact_mod_cast hn, by linarith⟩
 
@@ -125,8 +125,8 @@ theorem measurable_blppLandscapeReadout_env (n : ℕ) (z : DirectedLandscapeDoma
       blppLandscapeReadout (fun j (_ : Unit) => v j) n z ()) := by
   by_cases h : BlppGuard n z
   · have he : (fun v : ℤ → C(ℝ, ℝ) => blppLandscapeReadout (fun j (_ : Unit) => v j) n z ()) =
-        fun v => brownianPublicContinuumReadout (fun j (_ : Unit) => v j) n (z.1 0) (z.1 1)
-          (z.1 2) (z.1 3) h.1 z.2 (blpp_rows_le n z) h.2 () :=
+        fun v => brownianPublicContinuumReadout (fun j (_ : Unit) => v j) n (z.val 0) (z.val 1)
+          (z.val 2) (z.val 3) h.1 z.property (blpp_rows_le n z) h.2 () :=
       funext fun v => blppLandscapeReadout_of_guard _ n z h ()
     rw [he]
     exact measurable_continuumReadout_rows _ _ _ _ _ _ _ _ _

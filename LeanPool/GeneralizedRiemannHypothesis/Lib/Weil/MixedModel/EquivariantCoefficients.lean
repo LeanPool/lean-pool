@@ -41,8 +41,9 @@ variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype 
 /-- The integrand of the cone integral at (k, t): ∏(t_x/|t_x|)^(2μ(x)) · (∏|t_x|²)^σ times the
 real slice `lineTermReal` at t of v moved by the real part of k. -/
 noncomputable def coneIntegrand β (σ : ℝ) v (p : maxCompact E t' × (_ → ℂ)ˣ) :=
-    ((∏ x, (p.2.1 x / ‖p.2.1 x‖) ^ (2 * μ x)) * (ideleAbs (p.2.map (.inl ..)) ^ σ :)) • lineTermReal
-  A X β p.2 (realPairWeil ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.1.1) v)
+    ((∏ x, (p.2.val x / ‖p.2.val x‖) ^ (2 * μ x)) * (ideleAbs (p.2.map (.inl ..)) ^ σ :)) •
+        lineTermReal
+  A X β p.2 (realPairWeil ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.val.1) v)
 
 private lemma continuous_coneIntegrand β {σ : ℝ} (nonnegative : 0 ≤ σ) v :
     Continuous (coneIntegrand A X μ β σ v) := by
@@ -54,7 +55,7 @@ private lemma continuous_coneIntegrand β {σ : ℝ} (nonnegative : 0 ≤ σ) v 
 
 private lemma continuous_pairHom_at {E : Type} [Field E] [CMType E] {n n' : Type}
     [Fintype n] [Fintype n'] (s : n → ℤˣ) (s' : n' → ℤˣ) (w : NumberField.InfinitePlace E) :
-    Continuous fun k : maxCompact E s' ↦ pairHom s' s (1, k.1.1 w) := by
+    Continuous fun k : maxCompact E s' ↦ pairHom s' s (1, k.val.1 w) := by
   rw [continuous_U_iff_matrix]
   simp only [pairHom, U.val_kron_apply_coe]
   fun_prop [kroneckerMap]
@@ -124,11 +125,11 @@ lemma integrable_coneIntegrand β {σ} (h : 1 ≤ σ) {v} (hv : IsRapidDatum v) 
   obtain ⟨B, finite, sliceBound⟩ := mixed.exists_weightedNorm_slice_le N m
   let L (a : (NumberField.InfinitePlace E → ℂ)ˣ) := C * ∏ w, (1 + log ‖a.val w‖ ^ 2)⁻¹
   let u (k : maxCompact E t') : USign (realSigns E (homSigns s' t')) :=
-    pairHomInf ((1 : GInf E s'), k.1.1)
+    pairHomInf ((1 : GInf E s'), k.val.1)
   let χ (k : maxCompact E t') : ℂ :=
-    ∏ w, (k.1.1 w).1.1.det ^ ((card n' / 2 : ℤ) + -μ w)
+    ∏ w, (k.val.1 w).val.val.det ^ ((card n' / 2 : ℤ) + -μ w)
   let K (k : maxCompact E t') := B * (‖χ k‖ₑ * (‖realMultiplier (u k)‖ₑ *
-    ((1 + ‖(u k).1.1‖ₑ) ^ (N + m) * weightedNorm (N + m) (vacVector : PairFock E s' t') *
+    ((1 + ‖(u k).val.val‖ₑ) ^ (N + m) * weightedNorm (N + m) (vacVector : PairFock E s' t') *
       weightedNorm (N + m) v)))
   have finiteK (k) : K k ≠ ⊤ := by
     have vacuumFinite := (isRapidDatum_vacVector (ε := realSigns E (homSigns s' t'))) (N + m)
@@ -194,14 +195,15 @@ attribute [-simp] Prod.smul_snd
 
 /-- The additive character y ↦ ψ_f(jααBarσ(y)) of F, σ a chosen section of π onto the adeles
 supported on S. -/
-noncomputable def ReadsAt.ψ (h : ReadsAt S π) := (psi₀ E).compAddMonoidHom h.3.2.choose
+noncomputable def ReadsAt.ψ (h : ReadsAt S π) := (psi₀ E).compAddMonoidHom h.exists_section.2.choose
 
 lemma ReadsAt.psi_apply (h : ReadsAt S π) z : h.ψ (π z) =
   psi₀ E (idem S * z) := congr(psi₀ E $(by grind))
 
 lemma ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) :
-  HasIntegralConductor h.ψ := have ⟨c, e, _⟩ := h.3.2.choose_spec; ⟨continuous_psi₀.comp c, by
-    simp only [Function.Surjective.forall (⟨_, e ·⟩), h.2, ← map_mul, psi_apply]
+  HasIntegralConductor h.ψ := have ⟨c, e, _⟩ := h.exists_section.2.choose_spec;
+      ⟨continuous_psi₀.comp c, by
+    simp only [Function.Surjective.forall (⟨_, e ·⟩), h.mem_iff, ← map_mul, psi_apply]
     use fun x ↦ .trans ⟨by simp_all [mul_assoc, mul_mem], by grind [idem_mul_self]⟩
       (forall_psi₀_mul_eq_one_iff _)⟩
 
@@ -209,14 +211,14 @@ omit [WeilData E] in
 private lemma ReadsAt.measurePreserving_compLeft [Fintype p] (h : ReadsAt S π) :
     MeasurePreserving (fun (x : p → 𝔸f E) i ↦ π (x i))
       ((latticeMeasure E p).restrict (integralBox p Sᶜ)) volume := by
-  obtain ⟨_, sectionMap, _, projection, integral⟩ := h.3
+  obtain ⟨_, sectionMap, _, projection, integral⟩ := h.exists_section
   have measurable : Measurable (fun (x : p → 𝔸f E) i ↦ π (x i)) := by fun_prop
   refine ⟨measurable, ?_⟩
   simpa [volume_O, volume_pi] using! (map_restrict_addHaar_eq (latticeMeasure E p) volume
     (.compLeft π p) measurable isOpen_integralBox.measurableSet
     (⟨sectionMap ∘ ·, by simp [mem_integralBox, idem_compl, sub_mul, ← integral,
       projection, funext_iff]⟩)
-    (.univ_pi fun _ ↦ isCompact_O.measurableSet) (.trans (by simp [Set.ext_iff, h.2]; tauto)
+    (.univ_pi fun _ ↦ isCompact_O.measurableSet) (.trans (by simp [Set.ext_iff, h.mem_iff]; tauto)
       integralBox_compl_inter)).1
 
 open scoped Classical in
@@ -266,8 +268,9 @@ c∏∫_O ψ(xBar_i t)f_i(t)dt·(real slice) ⊗ Ψ, with c = `vacuumFactor`. -/
 lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Splitting _ p} {u} (hu :
   D.IsAdapted 1 u) {Φ U} (k : Φ ∈ schwartzBruhat U) x v {Ψ} (f : _ → _ → _) (H : ∀ y z, Φ (vecToMat
   ((D.frameAt 1 u).map (π ·.2) *ᵥ ((π ·.2) ∘ x ⊕ᵥ z ⊕ᵥ matToVec y))) = (∏ i, ite (z i ∈ O) (f i
-  (z i)) 0) * Ψ y) : D.mixedTerm (u⁻¹.1ᴴ *ᵥ WeilData.scaleIdele E • x) (localDatum _ _ v Φ h) = (ite
-  (∀ i, idem S.conjClosureᶜ * (x i).2 ∈ Ô E) (vacuumFactor hu).1 0 * ∏ i, ∫ t in V.O, h.ψ (π (star
+  (z i)) 0) * Ψ y) : D.mixedTerm (u⁻¹.valᴴ *ᵥ WeilData.scaleIdele E • x) (localDatum _ _ v Φ h) =
+  (ite
+  (∀ i, idem S.conjClosureᶜ * (x i).2 ∈ Ô E) (vacuumFactor hu).val 0 * ∏ i, ∫ t in V.O, h.ψ (π (star
   (x i).2) * t) * f i t) • localDatum W T (hu.mixedModel.slice (fun p ↦ (x p.2).1 p.1) v) Ψ h := by
   have evaluated := h.sliceDatum_eq_prod_setIntegral_smul k.1.continuous x f H
   rw [mixedTerm_integrated hu, projReal_of_mem_finitePart (name_mem_finitePart ..), ← map_smul,
@@ -275,7 +278,8 @@ lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Split
   congr!
   · simp [realCoord, Units.smul_def]
   refine .trans (by aesop)
-    ((hu.omega_name_of_isMixedLaw isMixedLaw_mixedTerm _ _ h.1 (h.isSchwartzBruhat k)).trans ?_)
+    ((hu.omega_name_of_isMixedLaw isMixedLaw_mixedTerm _ _ h.disjoint_star
+        (h.isSchwartzBruhat k)).trans ?_)
   rw [projOn_vacElem, hu.mixedTerm_omega_vacElem.choose_spec.2, map_smul, evaluated]; rcongr
   split <;> simp_all [vacuumFn, finVec, ← conjTranspose_mul, vacuumFactor]
 
@@ -296,8 +300,8 @@ noncomputable def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W r') [k : I
       card_sum, A.card_eq, ↓mul_eq_one_comm_of_card_eq _ n', and_self]
     obtain ⟨-, integral⟩ := k.isOrthoIntegral
     refine ⟨?_, ?_, ?_⟩
-    · simp_all [IsIntMatrix, h.2, mul_mem]
-    · simp_all [IsIntMatrix, h.2, mul_mem, kCoord, iCoord, lCoord, star_mem_Ô, stdForm]
+    · simp_all [IsIntMatrix, h.mem_iff, mul_mem]
+    · simp_all [IsIntMatrix, h.mem_iff, mul_mem, kCoord, iCoord, lCoord, star_mem_Ô, stdForm]
     · let hom := π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E))
       have identity := congrArg hom.mapMatrix A.sum_frame_mul_coord_eq_one
       rw [map_add, map_add, RingHom.mapMatrix_apply, RingHom.mapMatrix_apply,
@@ -319,7 +323,7 @@ lemma ReadsAt.sourceTerm_localDatum {E} [Field E] [CMType E] [WeilData E] {n a b
   [IsBaseAdapted D] {G Φ U} (k : Φ ∈ schwartzBruhat U) x v : let y := x.map (RingHom.snd ..)
   (∀ w : Matrix .., w * (adaptedFrame h D).K = y.map π → Φ w = (adaptedFrame h D).stdDatum G w) →
     D.sourceTerm V (WeilData.scaleIdele E • x) (localDatum X V v Φ h) = ite (IsIntMatrix (Ô E) y)
-    (vacuumFactor (isAdapted_homSource D V)).1 0 • localDatum _ V (realSlice D V x
+    (vacuumFactor (isAdapted_homSource D V)).val 0 • localDatum _ V (realSlice D V x
     v) (fun z ↦ ite (IsIntMatrix O z) (G (fromCols (y.map π) z)) 0) h := by
   intro y e
   set A := adaptedFrame h D
@@ -328,8 +332,8 @@ lemma ReadsAt.sourceTerm_localDatum {E} [Field E] [CMType E] [WeilData E] {n a b
     fun w z ↦ .trans (b := Φ (y.map π * A.K' + vecToMat z * A.L' + w * A.I')) ?_ ?_] <;> congr
   · simp [↓integral_mul_const, volume_O, Measure.real, mul_add, h.ψ.map_add_eq_mul,
       h.hasIntegralConductor_psi.2, mem_Ô, by simpa using (@setIntegral_char F _ _ volume _
-      O.toAddSubgroup _ _ _ isOpen_O ·), IsIntMatrix, h.2, prod_ite_zero, matToVec,
-      y, ↓idem_mul_mem_Ô, ↓show ∀ x, π (Star.star x) ∈ O ↔ _ from h.star.2]; grind
+      O.toAddSubgroup _ _ _ isOpen_O ·), IsIntMatrix, h.mem_iff, prod_ite_zero, matToVec,
+      y, ↓idem_mul_mem_Ô, ↓show ∀ x, π (Star.star x) ∈ O ↔ _ from h.star.mem_iff]; grind
   · ext; simp [frameAt_homSource, stdForm, entrywise, vecToMat, sum_prod_type, diagonal, A,
       adaptedFrame, y, matToVec,
       apply_ite, mul_comm, add_comm]
@@ -347,8 +351,9 @@ lemma SplitTameChar.invOnUnits_mul_div_star {u} (hu : u ∈ idelesUnitOff ∅) :
   star_mem_Ô ·))) / _).trans (by simp [coe_divStar, invOnUnits, isIntegralUnit_iff_v_eq_one,
   mem_idelesUnitOff.1 hu, mul_assoc, ← map_mul, ← star_mul, 𝔠.χ.apply_eq_zero_iff, IsUnit.map])
 
-lemma exists_idele_star_eq_unif : ∃ c, (∀ v, star v ∉ 𝔠.S → c.1 v = 1) ∧ evalPlaces 𝔠.S (star c.1) =
-  ϖ.1 ∧ finIdeleAbs c⁻¹ = ∏ i : 𝔠.S, ↑i.1.q := by
+lemma exists_idele_star_eq_unif : ∃ c, (∀ v, star v ∉ 𝔠.S → c.val v = 1) ∧
+    evalPlaces 𝔠.S (star c.val) =
+  ϖ.val ∧ finIdeleAbs c⁻¹ = ∏ i : 𝔠.S, ↑i.val.q := by
   use star (∏ i : 𝔠.S, locIdele _ (uniformizer i)), ?_,
     funext (by simp_all [evalPlaces, Finset.prod_eq_single ·,
     eq_comm, ϖ]) <;> simp [← GRH.evalAt_apply, star_locIdele, norm_locField_eq_q_zpow]
@@ -382,7 +387,7 @@ lemma IsEquivariantLift.centreCoeff_shear {Ψ} (hΨ : Ψ ∈ M) {ν} {c : Matrix
         Pi.mul_apply, Subtype.coe_prop, idem_of_mem, one_mul, SetLike.coe_mem, sub_zero,
         Subtype.forall, Prod.forall]
     bound : ∀ g, mat g = _ → g.2 = g ∧
-    g.2 ∈ _root_.GRH.Gf.supportedOn m 𝔠.S ∧ (atPlaces _ g.2).1 =
+    g.2 ∈ _root_.GRH.Gf.supportedOn m 𝔠.S ∧ (atPlaces _ g.2).val =
     Matrix.map (1 + x⁻¹.mat * c * (k * x.mat)) (componentsAt 𝔠)) _ e
   have := (h.law_on hΨ _ i).imp_right (· <| · * ν⁻¹ * x)
   erw [o, ← RingHom.map_det, det_one_add_mul_comm] at this
@@ -394,9 +399,10 @@ the idele `invDifferentIdele`, read at the ramified places S of 𝔠. -/
 lemma IsEquivariantLift.exists_linear_centreCoeff x : ∃ L : _ →ₗ[ℂ] ℂ, ∀ Ψ ∈ M, L Ψ =
   H.centreCoeff T (𝒟 Ψ) x ∧ ∀ z, let Ψ' y := Ψ (y + (x⁻¹.mat * H.kAdelic).map (componentsAt 𝔠) * z *
     ((H.lCoord * x.mat).map (componentsAt 𝔠) * y))
-  Ψ' ∈ M ∧ L Ψ' = 𝔠.readsAt.ψ (((invDifferentIdele E)⁻¹.1 • T.map toAdele).map (componentsAt 𝔠) *
+  Ψ' ∈ M ∧ L Ψ' = 𝔠.readsAt.ψ (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠) *
     z).trace • L Ψ := (LinearMap.exists_extend ⟨⟨fun Ψ : M ↦ H.centreCoeff T (𝒟 Ψ) x,
-  fun a c ↦ by simpa using ((centreCoeff_sub (h.isAutFunction a.2) (h.isAutFunction c.2)
+  fun a c ↦ by
+  simpa using ((centreCoeff_sub (h.isAutFunction a.property) (h.isAutFunction c.property)
   (-1) 1).2 ..)⟩, by simp [centreCoeff, ← quotMean_const_mul, mul_left_comm]⟩).imp (by
   simp_all only [DFunLike.ext_iff, LinearMap.coe_comp, Submodule.coe_subtype, Function.comp_apply,
     LinearMap.coe_mk, AddHom.coe_mk, Subtype.forall,
@@ -407,12 +413,12 @@ lemma IsEquivariantLift.exists_linear_centreCoeff x : ∃ L : _ →ₗ[ℂ] ℂ,
   have := h.centreCoeff_shear H T hΨ
     ((H.mat_radicalCentre (@idemAdele E _ _ _ • N)).trans (by aesop)) (by simp) x
   erw [← Matrix.map_mul, ← AddMonoidHom.map_trace, ReadsAt.psi_apply, psi₀_apply,
-    mul_left_comm (invDifferentIdele E).1.2, ← Prod.snd_mul]; simp_all [stdAddChar, -map_smul,
+    mul_left_comm (invDifferentIdele E).val.2, ← Prod.snd_mul]; simp_all [stdAddChar, -map_smul,
     ← H.centreCoeff_radicalCentre_mul (h.isAutFunction hΨ) (@idemAdele E _ _ 𝔠.S • N) (_ * _)])
 
 omit [WeilData E] in
 lemma IsEquivariantLift.comp_mul_mem_ker (g : GL m _) Ψ (a : Ψ ∈ M ⊓ 𝒟.ker) :
-    (Ψ <| g.1 * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦
+    (Ψ <| g.val * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦
   e ▸ (h.law_on a.1 _ i).imp_right (funext fun x ↦ by convert · (x / k) <;> aesop)
 
 end GRH

@@ -65,7 +65,7 @@ theorem ginibreDrivenMaximalLifetime_alive_isOpen {n : ℕ} (hn : 0 < n)
   obtain ⟨δ, hδ, hp⟩ := ginibreDrivenMaximalLifetime_uniform_noise_neighborhood hn α N.val z T hN
   have hc : Continuous (fun M : GinibreContinuousNoise n =>
       ‖N.val.restrict (Icc 0 (T : ℝ))-M.val.restrict (Icc 0 (T : ℝ))‖) :=
-    (continuous_const.sub ((ContinuousMap.continuous_restrict _).comp continuous_subtype_val)).norm
+    (continuous_const.sub ((ContinuousMap.continuous_restrict _).comp continuous_subtypeVal)).norm
   have ho : IsOpen {M : GinibreContinuousNoise n |
       ‖N.val.restrict (Icc 0 (T : ℝ))-M.val.restrict (Icc 0 (T : ℝ))‖ < δ} :=
     isOpen_lt hc continuous_const

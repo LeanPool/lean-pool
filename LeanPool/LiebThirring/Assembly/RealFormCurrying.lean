@@ -120,6 +120,7 @@ private theorem memLp_realFormTensor (f : Lp ℂ 2 (volume : Measure Position))
   have hm : StronglyMeasurable (fun z : Position × α => f z.1 • v z.2) :=
     ((Lp.stronglyMeasurable f).comp_measurable measurable_fst).smul
       ((Lp.stronglyMeasurable v).comp_measurable measurable_snd)
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
   apply (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
     hm.aestronglyMeasurable).mpr

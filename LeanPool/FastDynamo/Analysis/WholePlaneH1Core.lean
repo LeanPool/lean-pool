@@ -524,8 +524,8 @@ private theorem scalarVectorMul_h1RecoverMass_schwartz
   filter_upwards [scalarVectorMulL2_coe_ae (E := F) volume
       h1RecoverMassLInf (f.toLp 2 volume),
     h1RecoverMassLInf_coe_ae,
-    f.coeFn_toLp 2 volume,
-    (SchwartzMap.smulLeftCLM F h1RecoverMass f).coeFn_toLp 2 volume]
+    f.coeFn_toLp (p := 2) (by norm_num) volume,
+    (SchwartzMap.smulLeftCLM F h1RecoverMass f).coeFn_toLp (p := 2) (by norm_num) volume]
       with xi hmul hmass hf hout
   rw [hmul, hmass, hf, hout]
   exact (SchwartzMap.smulLeftCLM_apply_apply

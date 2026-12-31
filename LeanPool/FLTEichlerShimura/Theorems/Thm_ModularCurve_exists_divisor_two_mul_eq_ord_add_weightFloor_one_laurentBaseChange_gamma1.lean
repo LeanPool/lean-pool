@@ -132,7 +132,7 @@ theorem solution
     · obtain ⟨D, hD, -⟩ := AlgebraicCurve.HasPrincipalDivisors.exists_divisor (K := ℂ) v h0
       exact ⟨D, hD⟩
   refine ⟨(Dv + W).mapRange (fun n => n / 2) (by simp), fun P => ?_⟩
-  rw [Finsupp.mapRange_apply, Finsupp.add_apply, hDv P, hW P]
+  rw [Finsupp.mapRange_apply, add_apply, hDv P, hW P]
   simp only [Nat.cast_one, mul_one, one_mul]
   apply Int.two_mul_ediv_two_of_even
   by_cases hP : y ∈ P.toValuationSubring

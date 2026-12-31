@@ -49,17 +49,17 @@ theorem IsKrullDomainPred.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] [
   · -- 1) localizations at height-one primes are DVRs
     intro Q hQ hht
     have : Q.IsPrime := hQ
-    have hPp : (Q.comap φ).IsPrime := Ideal.comap_isPrime _ _
-    have hht' : (Q.comap φ).height = 1 := by
+    have hPp : (Q.comap (φ : R →+* S)).IsPrime := Q.comap_isPrime (φ : R →+* S)
+    have hht' : (Q.comap (φ : R →+* S)).height = 1 := by
       rw [RingEquiv.height_comap φ Q]; exact hht
     have := hdvr _ hPp hht'
-    have hmap : Submonoid.map (φ : R →* S) (Ideal.primeCompl (Q.comap φ)) =
+    have hmap : Submonoid.map (φ : R →* S) (Ideal.primeCompl (Q.comap (φ : R →+* S))) =
         Ideal.primeCompl Q := by
       ext x
       simp only [Ideal.primeCompl, Submonoid.mem_map, Submonoid.mem_mk, Subsemigroup.mem_mk,
         Set.mem_compl_iff, SetLike.mem_coe, Ideal.mem_comap]
       exact ⟨fun ⟨y, hy, hyx⟩ ↦ hyx ▸ hy, fun hx ↦ ⟨φ.symm x, by simpa using hx, by simp⟩⟩
-    let ε : Localization.AtPrime (Q.comap φ) ≃+* Localization.AtPrime Q :=
+    let ε : Localization.AtPrime (Q.comap (φ : R →+* S)) ≃+* Localization.AtPrime Q :=
       IsLocalization.ringEquivOfRingEquiv _ _ φ hmap
     exact IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing ε
   · -- 2) `S` is the intersection of those valuation rings in its fraction field
@@ -76,14 +76,16 @@ theorem IsKrullDomainPred.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] [
         e.symm x * algebraMap R (FractionRing R) s = algebraMap R (FractionRing R) a := by
       intro P hP hht
       have : P.IsPrime := hP
-      have hQp : (P.map φ).IsPrime :=
-        Ideal.map_isPrime_of_equiv (φ : R ≃+* S) (I := P)
-      have hht' : (P.map φ).height = 1 := by
+      let _ : P.IsPrime := hP
+      have hQp : (P.map (φ : R →+* S)).IsPrime := inferInstance
+      have hht' : (P.map (φ : R →+* S)).height = 1 := by
         rw [RingEquiv.height_map φ P]; exact hht
       obtain ⟨a, s, hs, hEq⟩ := hx _ hQp hht'
       refine ⟨φ.symm a, φ.symm s, ?_, ?_⟩
       · intro hmem
-        exact hs (by simpa using Ideal.mem_map_of_mem φ hmem)
+        apply hs
+        rw [← φ.apply_symm_apply s]
+        exact Ideal.mem_map_of_mem (φ : R →+* S) hmem
       · have := congrArg e.symm hEq
         rwa [map_mul, he', he'] at this
     obtain ⟨r, hr⟩ := hint _ hy
@@ -96,11 +98,12 @@ theorem IsKrullDomainPred.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] [
     refine Set.Finite.subset ((hfin _ hr').image (Ideal.map φ)) ?_
     rintro Q ⟨hQp, hQh, hQr⟩
     have : Q.IsPrime := hQp
-    refine ⟨Q.comap φ, ⟨Ideal.comap_isPrime _ _, ?_, ?_⟩, ?_⟩
+    refine ⟨Q.comap (φ : R →+* S), ⟨Q.comap_isPrime (φ : R →+* S), ?_, ?_⟩, ?_⟩
     · rw [RingEquiv.height_comap]; exact hQh
-    · simp only [Ideal.mem_comap, RingEquiv.apply_symm_apply]
+    · change φ (φ.symm r) ∈ Q
+      rw [φ.apply_symm_apply]
       exact hQr
-    · exact Ideal.map_comap_of_surjective φ φ.surjective Q
+    · exact Ideal.map_comap_of_surjective (φ : R →+* S) φ.surjective Q
 
 /-- `PROP_000130`, "Krull domain". DART marks it `commutative_only` and `symmetric`, so
 commutativity is wrapped existentially and symmetry comes from

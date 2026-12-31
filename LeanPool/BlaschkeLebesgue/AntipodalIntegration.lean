@@ -33,10 +33,10 @@ namespace BlaschkeLebesgue
   invFun u := ⟨-(u : Space), by simp only [mem_sphere, dist_zero_right, norm_neg, u.norm_eq_one]⟩
   left_inv u := by apply Subtype.ext; exact neg_neg (u : Space)
   right_inv u := by apply Subtype.ext; exact neg_neg (u : Space)
-  continuous_toFun := (continuous_subtype_val.neg).subtype_mk
+  continuous_toFun := (continuous_subtypeVal.neg).subtype_mk
     (fun u => by simp only [Pi.neg_apply, mem_sphere, dist_zero_right, norm_neg,
       UnitSphere.norm_eq_one u])
-  continuous_invFun := (continuous_subtype_val.neg).subtype_mk
+  continuous_invFun := (continuous_subtypeVal.neg).subtype_mk
     (fun u => by simp only [Pi.neg_apply, mem_sphere, dist_zero_right, norm_neg,
       UnitSphere.norm_eq_one u])
 

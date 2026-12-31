@@ -7,6 +7,7 @@ Authors: Marc Kegel, Shana Yunsheng Li, Qiuyu Ren
 module
 
 public import LeanPool.SmallUndecidableGroups.Thue.Matiyasevich.Reduction
+import Mathlib.Data.List.MinMax
 
 /-!
 The first, padding, stage of Section 2.2 of Matiyasevich (1995).  Starting

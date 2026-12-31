@@ -588,10 +588,10 @@ theorem iIndepFun_descendantsAtScaleColorClass_of_isRestrictionUnitRangeDependen
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) (γ R)) :
+        MeasurableLocalObservable d (cubeSet R.val) (γ R)) :
     ProbabilityTheory.iIndepFun (fun R => X R) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleColorClass (Q := Q) hk c
@@ -605,13 +605,13 @@ theorem indepFun_finset_descendantsAtScaleColorClass_of_isRestrictionUnitRangeDe
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) γ)
+        MeasurableLocalObservable d (cubeSet R.val) γ)
     (S T : Finset {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c})
     (hST : Disjoint S T) :
     ProbabilityTheory.IndepFun
       (fun a (R : S) => X R a) (fun a (R : T) => X R a) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleColorClass (Q := Q) hk c
@@ -626,13 +626,13 @@ theorem indepFun_finsetSum_descendantsAtScaleColorClass_of_isRestrictionUnitRang
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) γ)
+        MeasurableLocalObservable d (cubeSet R.val) γ)
     (S T : Finset {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c})
     (hST : Disjoint S T) :
     ProbabilityTheory.IndepFun
       (finsetSum (d := d) (s := S) X) (finsetSum (d := d) (s := T) X) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleColorClass (Q := Q) hk c
@@ -648,13 +648,13 @@ theorem indepFun_finsetAverage_descendantsAtScaleColorClass_of_isRestrictionUnit
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) γ)
+        MeasurableLocalObservable d (cubeSet R.val) γ)
     (S T : Finset {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c})
     (hST : Disjoint S T) :
     ProbabilityTheory.IndepFun
       (finsetAverage (d := d) (s := S) X) (finsetAverage (d := d) (s := T) X) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleColorClass (Q := Q) hk c
@@ -671,10 +671,10 @@ theorem iIndepFun_descendantsAtScaleScaleColorClass_of_isRestrictionUnitRangeDep
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) (γ R)) :
+        MeasurableLocalObservable d (cubeSet R.val) (γ R)) :
     ProbabilityTheory.iIndepFun (fun R => X R) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleScaleColorClass (Q := Q) c
@@ -688,13 +688,13 @@ theorem indepFun_finset_descendantsAtScaleScaleColorClass_of_isRestrictionUnitRa
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) γ)
+        MeasurableLocalObservable d (cubeSet R.val) γ)
     (S T : Finset {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c})
     (hST : Disjoint S T) :
     ProbabilityTheory.IndepFun
       (fun a (R : S) => X R a) (fun a (R : T) => X R a) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleScaleColorClass (Q := Q) c
@@ -709,13 +709,13 @@ theorem indepFun_finsetSum_descendantsAtScaleScaleColorClass_of_isRestrictionUni
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) γ)
+        MeasurableLocalObservable d (cubeSet R.val) γ)
     (S T : Finset {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c})
     (hST : Disjoint S T) :
     ProbabilityTheory.IndepFun
       (finsetSum (d := d) (s := S) X) (finsetSum (d := d) (s := T) X) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleScaleColorClass (Q := Q) c
@@ -731,13 +731,13 @@ theorem indepFun_finsetAverage_descendantsAtScaleScaleColorClass_of_isRestrictio
     (hP : IsRestrictionUnitRangeDependent P)
     (X :
       ∀ R : {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c},
-        MeasurableLocalObservable d (cubeSet R.1) γ)
+        MeasurableLocalObservable d (cubeSet R.val) γ)
     (S T : Finset {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c})
     (hST : Disjoint S T) :
     ProbabilityTheory.IndepFun
       (finsetAverage (d := d) (s := S) X) (finsetAverage (d := d) (s := T) X) P := by
   let I : Type := {R : TriadicCube d // R ∈ descendantsAtScaleScaleColorClass Q k c}
-  let V : I → Set (Vec d) := fun R => cubeSet R.1
+  let V : I → Set (Vec d) := fun R => cubeSet R.val
   have hsep : Pairwise fun R S : I => AreUnitSeparated (V R) (V S) := by
     simpa [I, V] using
       pairwise_areUnitSeparated_cubeSet_subtype_descendantsAtScaleScaleColorClass (Q := Q) c

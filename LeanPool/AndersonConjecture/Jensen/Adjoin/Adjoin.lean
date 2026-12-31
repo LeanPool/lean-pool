@@ -203,8 +203,8 @@ private theorem adjoin_surjectivity_avoidance_bound (R : NSubring T) (u : T)
           Cardinal.mk R.carrier := by
         apply (Cardinal.mk_biUnion_le _ _).trans
         have h_inner : ∀ (x : ↑C), Cardinal.mk ↑(⋃ (f : Polynomial R.carrier),
-            ⋃ (_ : Polynomial.map (φ x.1) f ≠ 0),
-              (fun α => liftQ x.1 α - u) '' {α | (Polynomial.map (φ x.1) f).IsRoot α}) ≤
+            ⋃ (_ : Polynomial.map (φ x.val) f ≠ 0),
+              (fun α => liftQ x.val α - u) '' {α | (Polynomial.map (φ x.val) f).IsRoot α}) ≤
             Cardinal.mk R.carrier := by
           intro ⟨P, hP⟩
           calc Cardinal.mk ↑(⋃ (f : Polynomial R.carrier),

@@ -83,27 +83,28 @@ lemma paste_mod_exact {n : ℤ} (cg : g.CanGlue n)
       (P x b ↔ ∃ c, g.Eq x (M.d c) (a - b))) :
     ∃ a, M.HasDegree n a ∧ ∀ x ∈ X₀, P x a := by
   let I := {u : Set X × M // IsOpen u.1 ∧ u.1 ⊆ X₀ ∧ M.HasDegree n u.2 ∧ ∀ x ∈ u.1, P x u.2}
-  let r (i j : I) := ∀ x, x ∈ i.1.1 → x ∈ j.1.1 → g.Eq x i.1.2 j.1.2
+  let r (i j : I) := ∀ x, x ∈ i.val.1 → x ∈ j.val.1 → g.Eq x i.val.2 j.val.2
   let C := maxChain r
   have m : IsMaxChain r C := maxChain_spec
-  let U (i : C) := i.1.1.1
-  obtain ⟨a', ha'⟩ := g.glue U (fun i => i.1.2.1) (fun i => i.1.1.2) (by
+  let U (i : C) := i.val.val.1
+  obtain ⟨a', ha'⟩ := g.glue U (fun i => i.val.property.1) (fun i => i.val.val.2) (by
     intro i j x hx hy
-    by_cases e : i.1 = j.1
+    by_cases e : i.val = j.val
     · rw [Subtype.ext e]
       exact g.refl
-    rcases m.1 i.2 j.2 e with h|h
+    rcases m.1 i.property j.property e with h|h
     · exact h x hx hy
     · exact g.symm (h x hy hx))
   let a := M.p n a'
   have aa : M.HasDegree n a := M.hasDegree_p ..
-  have ha (i : C) (x : X) (hx : x ∈ U i) : g.Eq x a i.1.1.2 := by
-    simpa only [i.1.2.2.2.1.eq] using g.p n (ha' i x hx)
+  have ha (i : C) (x : X) (hx : x ∈ U i) : g.Eq x a i.val.val.2 := by
+    simpa only [i.val.property.2.2.1.eq] using g.p n (ha' i x hx)
   let W := ⋃ i, U i
-  have ow : IsOpen W := isOpen_iUnion fun i => i.1.2.1
+  have ow : IsOpen W := isOpen_iUnion fun i => i.val.property.1
   have aW (x : X) (hx : x ∈ W) : P x a := by
     obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-    apply (modulo x (i.1.2.2.1 hi) i.1.1.2 a i.1.2.2.2.1 aa (i.1.2.2.2.2 x hi)).mpr
+    apply (modulo x (i.val.property.2.1 hi) i.val.val.2 a i.val.property.2.2.1 aa
+        (i.val.property.2.2.2 x hi)).mpr
     exact ⟨0, by simpa using g.sub (ha i x hi) (g.refl (a := a))⟩
   refine ⟨a, aa, fun x hx => aW x ?_⟩
   obtain ⟨b, bb, pb⟩ := loc x hx
@@ -381,7 +382,7 @@ variable (X)
 theorem bounded_cochainComplex : Germs.Bounded (cochainComplex X) :=
   ⟨-1, fun n hn a ha => ha.eq.symm.trans (cochainComplex.p_negative n (by omega) a)⟩
 
-def inc (p : C(E, B)) (y : B) : C(p ⁻¹' {y}, E) := ⟨Subtype.val,continuous_subtype_val⟩
+def inc (p : C(E, B)) (y : B) : C(p ⁻¹' {y}, E) := ⟨Subtype.val,continuous_subtypeVal⟩
 
 def ptMap := ContinuousMap.const X ()
 
@@ -420,11 +421,11 @@ variable (p : C(E, B)) (h : IsClosedMap p)
   g := (base E).g.push p h
   bounded := bounded_cochainComplex E
   ρ y := cochainComplex.pullbackHom (inc p y)
-  eq_res e := GermEq.ext fun x => GermEq.pull (e x.1 x.2)
+  eq_res e := GermEq.ext fun x => GermEq.pull (e x.val x.property)
   lift y a b ha hb := by
     have he : IsClosedEmbedding (inc p y) :=
       (isClosed_singleton.preimage p.continuous).isClosedEmbedding_subtypeVal
-    obtain ⟨c,hc,e⟩ := lift _ he a b (fun x => ha x.1 x.2) hb
+    obtain ⟨c,hc,e⟩ := lift _ he a b (fun x => ha x.val x.property) hb
     exact ⟨c,fun x hx => hc ⟨x,hx⟩,e⟩
 
 @[implicit_reducible] def rel : (base B).Hom (over p h) where
@@ -438,7 +439,7 @@ variable (p : C(E, B)) (h : IsClosedMap p)
       cochainComplex.pull (ptMap (p ⁻¹' {y})) (cochainComplex.pull (.const Unit y) a)
     rw [← cochainComplex.pull_comp, ← cochainComplex.pull_comp]
     congr 2
-    exact ContinuousMap.ext fun x => x.2
+    exact ContinuousMap.ext fun x => x.property
 
 end Base
 

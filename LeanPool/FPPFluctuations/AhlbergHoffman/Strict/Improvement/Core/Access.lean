@@ -95,7 +95,7 @@ noncomputable def gridCrossingVertex (π : RoadPair P g n) (i j : ℤ) (x : Worl
     Option (ℤ × ℤ) :=
   (crossingVertex π (gridRoad g n 0 (false, j)) (gridRoad g n 0 (true, i))
       ((i : ℝ) • directionA g + (j : ℝ) • directionB g) x).map
-    fun k => (copyWalk π (gridRoad g n 0 (false, j)) x).1.1 k.1
+    fun k => (copyWalk π (gridRoad g n 0 (false, j)) x).val.1 k.1
 
 /-- The southwest corner `p_z` of the box `z + [-S/2, S/2]²` (Part V, Section 7.1): the canonical
 intersection of the `A`-road on
@@ -172,7 +172,7 @@ coordinates `u` (a real number, so that occurrences inside edges and every occur
 nominal level lies in `[b_∥ - H - 6, b_∥ + H + 6]`. -/
 noncomputable def occurrenceWindow (π : RoadPair P g n) (H : ℕ) (b : ℤ × ℤ) (ℓ : Bool × ℤ)
     (x : World π.U (Bool × ℤ)) : Set ℝ :=
-  {u | (copyWalk π (gridRoad g n 0 ℓ) x).1.2 u ∈
+  {u | (copyWalk π (gridRoad g n 0 ℓ) x).val.2 u ∈
     Set.Icc ((longitudinal ℓ.1 b : ℝ) - (H : ℝ) - 6) ((longitudinal ℓ.1 b : ℝ) + (H : ℝ) + 6)}
 
 /-- `V_{b,W}` (`access:cut-control`, Part V, (7.5)), valued in `[0, ∞]` so that every supremum is

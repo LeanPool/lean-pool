@@ -27,7 +27,7 @@ variable {κ : Kappa} {N : ℕ} {M : Model (phi43RegularityStructureF κ) parabo
   {CPi CGam CΓ CGam₁ CΓ₁ T : ℝ} {η : ℝ}
 
 private theorem gamma_alpha_alpha (κ : Kappa) :
-    gamma κ + phi43Alpha κ + phi43Alpha κ = κ.1 := by
+    gamma κ + phi43Alpha κ + phi43Alpha κ = κ.val := by
   simp only [gamma, phi43Alpha]; ring
 
 /-- The identity `U = -𝒦 (U³) + v` read off at a point of the slab. -/
@@ -56,7 +56,7 @@ theorem phi43_slab_equation
   exact this
 
 theorem phi43_blockProj_cube_val
-    (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hκη : κ.1 < -1 / 2 - η)
+    (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hκη : κ.val < -1 / 2 - η)
     (U : M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T)) (y : ParabolicSpace) :
     (Model.SlabSpace.blockProj phi43XiFreeF (phi43_hAG κ M)
       (Model.SlabSpace.cube (phi43ProductF κ) (gamma κ + phi43Alpha κ + phi43Alpha κ)
@@ -67,7 +67,7 @@ theorem phi43_blockProj_cube_val
 
 /-- **B1 on the slab**: the expansion of the abstract solution. -/
 theorem phi43_slab_expansion
-    (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hκη : κ.1 < -1 / 2 - η)
+    (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ₁ T) (hκη : κ.val < -1 / 2 - η)
     (U v : M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T))
     (𝒦 : M.SlabSpace timeZeroDist ⊤ (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * η)
         (timeSlab T) →ₗ[ℝ] M.SlabSpace timeZeroDist phi43SectorV (gamma κ) η (timeSlab T))
@@ -90,7 +90,7 @@ theorem phi43_slab_expansion
   refine phi43_expansion_pointwise κ (U.val y) _ (v.val y) hV hT hU ?_ (hv y hy)
   have h := RegularityStructures.TwoModel.kGammaRemG_sub_mem_subspace (P := phi43PolynomialSectorF
     κ)
-    (I := phi43IntegrationF) (γ := κ.1) M (annKernel0C N) (annRemainderC N)
+    (I := phi43IntegrationF) (γ := κ.val) M (annKernel0C N) (annRemainderC N)
     (Model.SlabSpace.blockProj phi43XiFreeF (phi43_hAG κ M)
       (Model.SlabSpace.cube (phi43ProductF κ) (gamma κ + phi43Alpha κ + phi43Alpha κ)
         (3 * η) U)).val y

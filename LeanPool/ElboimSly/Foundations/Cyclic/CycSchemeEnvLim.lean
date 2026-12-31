@@ -73,14 +73,14 @@ theorem Traj.stage_form (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycSchem
 theorem Traj.limGood (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycScheme.init P)
     (hsc : sc = ⊤) {k : ℕ} (hc : P.Cont (rule P ν) k) : LimGood T.recSeq junk k () := by
   intro M
-  refine ⟨(pth P ν k).1.cnt (M : ℝ≥0) + 1, ?_⟩
-  have h1 : ((M : ℝ≥0) : ℝ≥0∞) < (pth P ν k).1.jt ((pth P ν k).1.cnt (M : ℝ≥0) + 1) :=
+  refine ⟨(pth P ν k).val.cnt (M : ℝ≥0) + 1, ?_⟩
+  have h1 : ((M : ℝ≥0) : ℝ≥0∞) < (pth P ν k).val.jt ((pth P ν k).val.cnt (M : ℝ≥0) + 1) :=
     lt_jt_cnt_succ _ _
   refine lt_of_lt_of_le (by simpa using h1) (le_iInf fun j => ?_)
   obtain ⟨ρ', -, hρ⟩ := T.stage_form junk hν hK h0 hsc hc j
   change _ ≤ (stageEntry T.recSeq junk k j ()).path.jt _
   rw [hρ]
-  change _ ≤ ((pth P ν k).1.cut ρ').jt _
+  change _ ≤ ((pth P ν k).val.cut ρ').jt _
   rw [CPath.jt_cut]
   split_ifs
   · exact le_rfl
@@ -128,7 +128,7 @@ theorem Traj.limEntry_eq (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycSche
     change (stageEntry T.recSeq junk k 0 ()).data = dat P ν k
     rw [hρ0]; rfl) (Subtype.ext (CPath.ext' ?_ (funext fun t => ?_)))
   · -- lengths
-    change (hchain.limPath hgood').len = ((pth P ν k).1.cut (sInf (cand P ν k))).len
+    change (hchain.limPath hgood').len = ((pth P ν k).val.cut (sInf (cand P ν k))).len
     rw [CPath.IsChain.limPath_len, CPath.cut_len]
     refine le_antisymm (iSup_le fun j => ?_) ?_
     · obtain ⟨ρ', hρ', hj⟩ := T.stage_form junk hν hK h0 hsc hc j
@@ -148,7 +148,7 @@ theorem Traj.limEntry_eq (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycSche
         change _ ≤ (stageEntry T.recSeq junk k J ()).len
         rw [hJ J le_rfl, E_eq]
         exact (CPath.cut_len _ _).ge
-  · change (hchain.limPath hgood').fn t = ((pth P ν k).1.cut (sInf (cand P ν k))).fn t
+  · change (hchain.limPath hgood').fn t = ((pth P ν k).val.cut (sInf (cand P ν k))).fn t
     rw [CPath.IsChain.limPath_fn]
     obtain ⟨J, hJ⟩ := hchain.limFn_spec hgood' t
     rcases hconv with ⟨htop, hM⟩ | ⟨hfin, J1, hJ1⟩
@@ -157,7 +157,7 @@ theorem Traj.limEntry_eq (hν : CycGood ν) (hK : 0 < P.K) (h0 : T.S 0 = CycSche
       rw [hJ (max J J2) (le_max_left _ _) t le_rfl]
       change (stageEntry T.recSeq junk k (max J J2) ()).path.fn t = _
       rw [hj, htop]
-      change ((pth P ν k).1.cut ρ'').fn t = ((pth P ν k).1.cut ⊤).fn t
+      change ((pth P ν k).val.cut ρ'').fn t = ((pth P ν k).val.cut ⊤).fn t
       rw [CPath.cut_fn, CPath.cut_fn]
       have : min (t : ℝ≥0∞) ρ'' = t := min_eq_left hρ''.le
       simp [this]
@@ -179,7 +179,7 @@ theorem CycRec.ext_nth' {ρ ρ' : CycRec I d} (h : ∀ k, ρ.nth k = ρ'.nth k) 
     subst hn
     congr
     funext i
-    simpa [CycRec.nth, i.2] using h i
+    simpa [CycRec.nth, i.isLt] using h i
   · have := h n
     simp [CycRec.nth] at this
   · have := h n'

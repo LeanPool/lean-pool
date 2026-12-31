@@ -229,7 +229,7 @@ theorem SR2_moment {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {p ν 
     rw [Ne, ENNReal.ofReal_eq_zero, not_le]
     exact hq0
   have hg : MemLp (fun y => (u y).toReal + -m) (ENNReal.ofReal q) (volume.restrict B) := by
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hq' ENNReal.ofReal_ne_top hmeasg,
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top hq' ENNReal.ofReal_ne_top hmeasg,
       ENNReal.toReal_ofReal hq0.le]
     refine lt_of_le_of_lt (lintegral_mono_ae ?_) (hlint.trans_lt ENNReal.ofReal_lt_top)
     filter_upwards [htop, ae_restrict_mem hBm] with y hyt hyB

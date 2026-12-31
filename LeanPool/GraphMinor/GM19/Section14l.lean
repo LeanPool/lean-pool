@@ -61,7 +61,7 @@ theorem SkJoined.mono {X Y : Set Shat} (h : X ⊆ Y) {x y : Shat} (hj : D.SkJoin
 omit [T2Space S] [T2Space Shat] in
 theorem skJoined_of_walk {Sk : Drawing Shat} {G : Drawing Δ} (hG : D.IsSkPart Δ Sk G) {a b : Δ}
   (K : GraphWalk G.toGraph a b) {X : Set Shat}
-    (hX : ∀ z ∈ K.support, z.1 ∈ X) : ∀ z ∈ K.support, D.SkJoined X a.1 z.1 := by
+    (hX : ∀ z ∈ K.support, z.val ∈ X) : ∀ z ∈ K.support, D.SkJoined X a.val z.val := by
   induction K with
   | nil h =>
     intro z hz
@@ -72,7 +72,7 @@ theorem skJoined_of_walk {Sk : Drawing Shat} {G : Drawing Δ} (hG : D.IsSkPart �
     rw [GraphWalk.support_cons, List.mem_cons] at hz
     rcases hz with rfl | hz
     · exact Relation.ReflTransGen.refl
-    · have hs : v.1 ∈ X := hX _ (by
+    · have hs : v.val ∈ X := hX _ (by
         rw [GraphWalk.support_cons]
         exact List.mem_cons_of_mem _ t.start_mem_support)
       have hrest := ih (fun z hz ↦ hX z (by
@@ -147,15 +147,15 @@ theorem IsFullSector.levels {K₁ : GraphWalk D.rad.G.toGraph v₁ h₁} {K₂ :
           rfl, e.symm, singleton_subset_iff.mpr hh₁, ?_, .inl ⟨e, rfl⟩⟩⟩
         rintro y rfl
         exact Relation.ReflTransGen.refl
-      · have hG' : ∀ z : Δ, z ∈ G.V ↔ z.1 ∈ D.P.Γ.hatV cap := hG.mem_V
-        refine ⟨{y | ∃ z ∈ K.support, z.1 = y}, fun _ ↦ ⟨?_, ⟨a, K.start_mem_support, ha⟩, ⟨b,
+      · have hG' : ∀ z : Δ, z ∈ G.V ↔ z.val ∈ D.P.Γ.hatV cap := hG.mem_V
+        refine ⟨{y | ∃ z ∈ K.support, z.val = y}, fun _ ↦ ⟨?_, ⟨a, K.start_mem_support, ha⟩, ⟨b,
           K.end_mem_support, hb'⟩, ?_, ?_, .inr ⟨n₁, n₂, ?_⟩⟩⟩
         · rintro _ ⟨z, hz, rfl⟩
           exact hK z hz
         · rintro _ ⟨z, hz, rfl⟩
           exact (hG' z).mp (GraphWalk.support_mem_V K hz)
         · rintro _ ⟨z, hz, rfl⟩
-          have := skJoined_of_walk hG K (X := {y | ∃ z ∈ K.support, z.1 = y})
+          have := skJoined_of_walk hG K (X := {y | ∃ z ∈ K.support, z.val = y})
             (fun z hz ↦ ⟨z, hz, rfl⟩) z hz
           rw [ha] at this
           exact this

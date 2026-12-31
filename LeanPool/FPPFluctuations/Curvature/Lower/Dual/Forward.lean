@@ -51,15 +51,15 @@ private theorem dual_pt2_one_ne_zero (t : ℝ) : pt2 1 t ≠ 0 := by
   intro h
   exact one_ne_zero (congrArg WithLp.fst h : (1 : ℝ) = 0)
 
-private theorem dual_vertical_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem dual_vertical_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) fun h => ?_
-  have he := μ.2 _ h.symm
+  have he := μ.property _ h.symm
   exact one_ne_zero (congrArg (fun z : Pt 1 => z.snd 0) he : (1 : ℝ) = 0)
 
 private theorem dual_vertical_le (μ : PtNorm 1)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (a b : ℝ) :
-    μ.1 (pt2 0 1) * |b| ≤ μ.1 (pt2 a b) := by
-  have href : μ.1 (pt2 (-a) b) = μ.1 (pt2 a b) := by
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (a b : ℝ) :
+    μ.val (pt2 0 1) * |b| ≤ μ.val (pt2 a b) := by
+  have href : μ.val (pt2 (-a) b) = μ.val (pt2 a b) := by
     have hneg : pt2 (-a) (-b) = -pt2 a b := dual_pt2_ext rfl rfl
     rw [hrefl (-a) b, hneg, map_neg_eq_map]
   have hsum : pt2 a b + pt2 (-a) b = (2 : ℝ) • (b • pt2 0 1) := by
@@ -68,14 +68,14 @@ private theorem dual_vertical_le (μ : PtNorm 1)
       ring
     · change b + b = 2 * (b * 1)
       ring
-  have h := map_add_le_add μ.1 (pt2 a b) (pt2 (-a) b)
+  have h := map_add_le_add μ.val (pt2 a b) (pt2 (-a) b)
   rw [hsum, href, map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at h
   linarith only [h]
 
 private theorem dual_slopeCost_hasDerivAt (μ : PtNorm 1) {α : ℝ}
     (hC1 : IsC1HolderOnCircle μ α) (t : ℝ) :
-    HasDerivAt (slopeCost μ) (fderiv ℝ (fun z => μ.1 z) (pt2 1 t) (pt2 0 1)) t := by
+    HasDerivAt (slopeCost μ) (fderiv ℝ (fun z => μ.val z) (pt2 1 t) (pt2 0 1)) t := by
   have hchart : HasDerivAt (fun s : ℝ => pt2 1 s) (pt2 0 1) t := by
     have hchart_eq (s : ℝ) : pt2 1 s = pt2 1 0 + s • pt2 0 1 := by
       rw [dual_pt2_basis 1 s, one_smul]
@@ -87,8 +87,8 @@ private theorem dual_slopeCost_hasDerivAt (μ : PtNorm 1) {α : ℝ}
 
 private theorem dual_support_apply_pt2 (μ : PtNorm 1) {α : ℝ}
     (hC1 : IsC1HolderOnCircle μ α) (t a b : ℝ) :
-    fderiv ℝ (fun z => μ.1 z) (pt2 1 t) (pt2 a b) =
-      a * fderiv ℝ (fun z => μ.1 z) (pt2 1 t) (pt2 1 0) + b * deriv (slopeCost μ) t := by
+    fderiv ℝ (fun z => μ.val z) (pt2 1 t) (pt2 a b) =
+      a * fderiv ℝ (fun z => μ.val z) (pt2 1 t) (pt2 1 0) + b * deriv (slopeCost μ) t := by
   have hpt := dual_pt2_basis a b
   conv_lhs => rw [hpt]
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
@@ -98,12 +98,12 @@ private theorem dual_support_apply_pt2 (μ : PtNorm 1) {α : ℝ}
 derivative, and all its preimages lie in a bounded window. -/
 theorem exists_deriv_slopeCost_eq_bounded (μ : PtNorm 1) {α : ℝ} (_hα : 0 < α)
     (hC1 : IsC1HolderOnCircle μ α)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (κ : ℝ) (hκ : 0 < κ) :
-    ∃ T : ℝ, 0 < T ∧ ∀ p : ℝ, |p| ≤ μ.1 (pt2 0 1) - κ →
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (κ : ℝ) (hκ : 0 < κ) :
+    ∃ T : ℝ, 0 < T ∧ ∀ p : ℝ, |p| ≤ μ.val (pt2 0 1) - κ →
       (∃ t : ℝ, deriv (slopeCost μ) t = p) ∧
       ∀ t : ℝ, deriv (slopeCost μ) t = p → |t| ≤ T := by
-  let A := μ.1 (pt2 1 0)
-  let m := μ.1 (pt2 0 1)
+  let A := μ.val (pt2 1 0)
+  let m := μ.val (pt2 0 1)
   let T := (A + 1) / κ
   have hA : 0 ≤ A := apply_nonneg _ _
   have hT : 0 < T := by dsimp [T]; positivity
@@ -154,14 +154,14 @@ theorem exists_deriv_slopeCost_eq_bounded (μ : PtNorm 1) {α : ℝ} (_hα : 0 <
 /-- The uniform forward bound of s:forward (pl:1290–1296). -/
 theorem exists_fst_ge_of_fderiv_close (μ : PtNorm 1) {α : ℝ} (_hα : 0 < α)
     (hC1 : IsC1HolderOnCircle μ α)
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (κ : ℝ) (hκ : 0 < κ) :
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (κ : ℝ) (hκ : 0 < κ) :
     ∃ β : ℝ, 0 < β ∧ ∀ (t : ℝ) (e : Pt 1), ‖e‖ = 1 →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ →
-      ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) (pt2 1 t)‖ ≤ β →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ →
+      ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) (pt2 1 t)‖ ≤ β →
       β ≤ e.fst := by
   obtain ⟨lo, _, hlo, _, hbounds⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
-  let A := μ.1 (pt2 1 0)
-  let m := μ.1 (pt2 0 1)
+  let A := μ.val (pt2 1 0)
+  let m := μ.val (pt2 0 1)
   let β := (κ / m * lo) / (A + 1)
   have hA : 0 ≤ A := apply_nonneg _ _
   have hm : 0 < m := dual_vertical_pos μ
@@ -170,7 +170,7 @@ theorem exists_fst_ge_of_fderiv_close (μ : PtNorm 1) {α : ℝ} (_hα : 0 < α)
   have hβeq : β * (A + 1) = κ / m * lo := div_mul_cancel₀ _ hden.ne'
   refine ⟨β, hβ, fun t e he hp hclose => ?_⟩
   let p := deriv (slopeCost μ) t
-  let q := fderiv ℝ (fun z => μ.1 z) (pt2 1 t)
+  let q := fderiv ℝ (fun z => μ.val z) (pt2 1 t)
   let x := e.fst
   let y := e.snd 0
   have hp' : |p| ≤ m - κ := hp
@@ -178,17 +178,17 @@ theorem exists_fst_ge_of_fderiv_close (μ : PtNorm 1) {α : ℝ} (_hα : 0 < α)
   have ht := dual_pt2_one_ne_zero t
   have hd := hC1.1 _ ht
   have hqA : q (pt2 1 0) ≤ A := fderiv_apply_le_norm μ ht hd _
-  have hqt : q (pt2 1 0) + t * p = μ.1 (pt2 1 t) := by
+  have hqt : q (pt2 1 0) + t * p = μ.val (pt2 1 t) := by
     have hh := fderiv_apply_self μ ht hd
     rwa [dual_support_apply_pt2 μ hC1, one_mul] at hh
   have hqpos : 0 < q (pt2 1 0) := by
     by_cases hz : t = 0
     · rw [hz, zero_mul, add_zero] at hqt
-      have hpos : 0 < μ.1 (pt2 1 0) := lt_of_le_of_ne (apply_nonneg μ.1 _) (fun h =>
-        dual_pt2_one_ne_zero 0 (μ.2 _ h.symm))
+      have hpos : 0 < μ.val (pt2 1 0) := lt_of_le_of_ne (apply_nonneg μ.val _) (fun h =>
+        dual_pt2_one_ne_zero 0 (μ.property _ h.symm))
       rw [hqt]
       exact hpos
-    · have hvert : m * |t| ≤ μ.1 (pt2 1 t) := dual_vertical_le μ hrefl 1 t
+    · have hvert : m * |t| ≤ μ.val (pt2 1 t) := dual_vertical_le μ hrefl 1 t
       have hprod : t * p ≤ |t| * (m - κ) := by
         calc
           _ ≤ |t * p| := le_abs_self _
@@ -200,28 +200,28 @@ theorem exists_fst_ge_of_fderiv_close (μ : PtNorm 1) {α : ℝ} (_hα : 0 < α)
     conv_lhs => rw [← he']
     exact dual_support_apply_pt2 μ hC1 t x y
   have he₀ : e ≠ 0 := norm_pos_iff.mp (by rw [he]; exact one_pos)
-  have hgap : μ.1 e - q e ≤ β := by
-    let D := fderiv ℝ (fun z => μ.1 z) e
-    have hself : D e = μ.1 e := fderiv_apply_self μ he₀ (hC1.1 _ he₀)
+  have hgap : μ.val e - q e ≤ β := by
+    let D := fderiv ℝ (fun z => μ.val z) e
+    have hself : D e = μ.val e := fderiv_apply_self μ he₀ (hC1.1 _ he₀)
     calc
       _ = (D - q) e := by rw [sub_apply, hself]
       _ ≤ ‖(D - q) e‖ := le_abs_self _
       _ ≤ β := by
         rw [← mul_one β, ← he]
         exact ((D - q).le_opNorm e).trans (mul_le_mul_of_nonneg_right hclose (norm_nonneg e))
-  have hy : |y| ≤ μ.1 e / m := by
+  have hy : |y| ≤ μ.val e / m := by
     apply (le_div_iff₀ hm).mpr
     rw [mul_comm, ← he']
     exact dual_vertical_le μ hrefl x y
   -- The slope margin keeps the vertical term below the norm by a fixed fraction.
-  have hprod : y * p ≤ (m - κ) * (μ.1 e / m) := by
+  have hprod : y * p ≤ (m - κ) * (μ.val e / m) := by
     calc
       _ ≤ |y * p| := le_abs_self _
       _ = |p| * |y| := by rw [abs_mul, mul_comm]
       _ ≤ _ := mul_le_mul hp' hy (abs_nonneg _) hmκ
-  have hlow : lo ≤ μ.1 e := by simpa only [he, mul_one] using (hbounds e).1
+  have hlow : lo ≤ μ.val e := by simpa only [he, mul_one] using (hbounds e).1
   have hscale := mul_le_mul_of_nonneg_left hlow (div_nonneg hκ.le hm.le)
-  have hsplit : (m - κ) * (μ.1 e / m) + κ / m * μ.1 e = μ.1 e := by
+  have hsplit : (m - κ) * (μ.val e / m) + κ / m * μ.val e = μ.val e := by
     field_simp
     ring
   by_contra! hxb

@@ -179,7 +179,7 @@ theorem exists_divider_between {χ : Cardinal.{u}} {b b' : Level χ → Bool} (h
     by_contra h
     exact wellFounded_lt.not_lt_min S (x := c) h hc
   -- the node `b ↾ a = b' ↾ a`
-  let n : Node χ := ⟨a, fun c => b c.1⟩
+  let n : Node χ := ⟨a, fun c => b c.val⟩
   have key : ∀ (x y : Level χ → Bool), (∀ c, c < a → x c = b c) → (∀ c, c < a → y c = b c) →
       x a = false → y a = true → branch x < divider n ∧ divider n < branch y := by
     intro x y hx hy hxa hya

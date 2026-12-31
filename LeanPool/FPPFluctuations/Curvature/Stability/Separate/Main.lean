@@ -78,13 +78,15 @@ private theorem separate_width_ratio {H c Q Qs : ℝ} (h80 : 80 ≤ H) (hQ₀ : 
           _ ≤ _ := by gcongr
   exact ⟨hRlo, hRhi⟩
 
-private theorem separate_scales (μ : PtNorm 1) {c : ℝ} (hc : 0 < c)
-    (growth : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+/-- The statement assumed as `growth` in `separate_scales`. -/
+private abbrev SeparateScalesGrowth (μ : PtNorm 1) (c : ℝ) : Prop :=
+    ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    {C C₀ A γ d j₁ j₂ : ℝ} (hC : 0 < C) (hC₀ : 0 < C₀) (hA : 0 < A) (hγ : 0 < γ)
-    (hd : 0 < d) (hj₁ : 1 / 4 < j₁) (hj₂ : j₂ < 3 / 4) (m₀ : ℕ) :
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The conclusion of `separate_scales`. -/
+private abbrev SeparateScalesConclusion (μ : PtNorm 1) (C C₀ A γ d j₁ j₂ : ℝ) (m₀ : ℕ) : Prop :=
     ∃ D L : ℕ, ∃ H₀ : ℝ, 1 ≤ H₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ H : ℝ, H₀ ≤ H →
       ∀ n : ℕ, H ^ L ≤ (n : ℝ) → ∀ lam : ℝ, lam ≤ H ^ (-(L : ℝ)) →
       let M := ⌈H ^ (40 : ℕ)⌉₊
@@ -101,7 +103,15 @@ private theorem separate_scales (μ : PtNorm 1) {c : ℝ} (hc : 0 < c)
       1 ≤ H ∧ 0 < W ∧ m₀ ≤ m ∧ C₀ * m ≤ s ∧
       1 ≤ R ∧ R ≤ (m : ℝ) ^ γ ∧ C * H * Q ≤ R * Qs ∧ 0 < d₀ ∧ lam * Q ≤ d₀ ∧
       C * H * (M : ℝ) ^ (-(1 / 10 : ℝ)) * W ≤ W / (100 * H) ∧
-      ((2 * M * (2 * N + 1) : ℕ) : ℝ) * (A * (m : ℝ) ^ (-γ)) ≤ H ^ (-d) := by
+      ((2 * M * (2 * N + 1) : ℕ) : ℝ) * (A * (m : ℝ) ^ (-γ)) ≤ H ^ (-d)
+
+/-- The proof of `separate_scales`, stated with names for its long hypotheses and its conclusion.
+-/
+private theorem separate_scales_core (μ : PtNorm 1) {c : ℝ} (hc : 0 < c)
+    (growth : SeparateScalesGrowth μ c) {C C₀ A γ d j₁ j₂ : ℝ} (hC : 0 < C) (hC₀ : 0 < C₀)
+    (hA : 0 < A) (hγ : 0 < γ) (hd : 0 < d) (hj₁ : 1 / 4 < j₁) (hj₂ : j₂ < 3 / 4) (m₀ : ℕ) :
+    SeparateScalesConclusion μ C C₀ A γ d j₁ j₂ m₀ := by
+  unfold SeparateScalesConclusion
   obtain ⟨D, hD⟩ := exists_nat_gt ((43 + d) / γ)
   have hDγ := (div_lt_iff₀ hγ).mp hD
   have hD₁ : 1 ≤ D := by
@@ -297,6 +307,32 @@ private theorem separate_scales (μ : PtNorm 1) {c : ℝ} (hc : 0 < c)
     linarith only [hh]
   · exact_mod_cast hmH.trans (hHD.trans hmlo)
 
+private theorem separate_scales (μ : PtNorm 1) {c : ℝ} (hc : 0 < c)
+    (growth : ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    {C C₀ A γ d j₁ j₂ : ℝ} (hC : 0 < C) (hC₀ : 0 < C₀) (hA : 0 < A) (hγ : 0 < γ)
+    (hd : 0 < d) (hj₁ : 1 / 4 < j₁) (hj₂ : j₂ < 3 / 4) (m₀ : ℕ) :
+    ∃ D L : ℕ, ∃ H₀ : ℝ, 1 ≤ H₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ H : ℝ, H₀ ≤ H →
+      ∀ n : ℕ, H ^ L ≤ (n : ℝ) → ∀ lam : ℝ, lam ≤ H ^ (-(L : ℝ)) →
+      let M := ⌈H ^ (40 : ℕ)⌉₊
+      let m := ⌈H ^ D⌉₊
+      let s := n / M
+      let N := ⌈100 * C * H ^ (2 : ℕ)⌉₊ + 1
+      let Q := scaleR μ n t
+      let Qs := scaleR μ s t
+      let W := scaleW μ n t
+      let R := W / (10 * H * scaleW μ s t)
+      let d₀ := Qs / (20 * Real.sqrt m)
+      0 < (n : ℝ) ∧ 0 < (M : ℝ) ∧ 0 < s ∧ (n : ℝ) / (2 * M) ≤ s ∧ (s : ℝ) ≤ n / M ∧
+      1 / 4 + 1 / (M : ℝ) < j₁ ∧ j₂ < 3 / 4 - 1 / (M : ℝ) ∧
+      1 ≤ H ∧ 0 < W ∧ m₀ ≤ m ∧ C₀ * m ≤ s ∧
+      1 ≤ R ∧ R ≤ (m : ℝ) ^ γ ∧ C * H * Q ≤ R * Qs ∧ 0 < d₀ ∧ lam * Q ≤ d₀ ∧
+      C * H * (M : ℝ) ^ (-(1 / 10 : ℝ)) * W ≤ W / (100 * H) ∧
+      ((2 * M * (2 * N + 1) : ℕ) : ℝ) * (A * (m : ℝ) ^ (-γ)) ≤ H ^ (-d) :=
+  separate_scales_core μ hc growth hC hC₀ hA hγ hd hj₁ hj₂ m₀
+
 private theorem separate_center {δ y : ℝ} (hδ : 0 < δ) {N : ℕ} (hy : |y| < N * δ) :
     ∃ k : Fin (2 * N + 1), |y - ((k.val : ℝ) - N) * δ| ≤ δ := by
   let j := ⌊y / δ⌋
@@ -345,13 +381,11 @@ private theorem separate_sum_condOutside {I : Type} [Fintype I] (F : Measure ℝ
 
 open scoped Classical in
 private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
-    {j₁ j₂ C t H lam h : ℝ} {n M m s N : ℕ} {a : ℤ}
-    (Ed : Set (Edge 1)) (f : Vertex 1 → Vertex 1 → Config 1 → ℝ)
-    (ok : Vertex 1 → Vertex 1 → Config 1 → Prop)
-    (hn₀ : (0 : ℝ) < n) (hM : (0 : ℝ) < M) (hs : 0 < s)
-    (hslo : (n : ℝ) / (2 * M) ≤ s) (hshi : (s : ℝ) ≤ (n : ℝ) / M)
-    (hj₁' : 1 / 4 + 1 / (M : ℝ) < j₁) (hj₂' : j₂ < 3 / 4 - 1 / (M : ℝ))
-    (hH₁ : 1 ≤ H) (hN : 100 * C * H ^ (2 : ℕ) < (N : ℝ)) :
+    {j₁ j₂ C t H lam h : ℝ} {n M m s N : ℕ} {a : ℤ} (Ed : Set (Edge 1))
+    (f : Vertex 1 → Vertex 1 → Config 1 → ℝ) (ok : Vertex 1 → Vertex 1 → Config 1 → Prop)
+    (hn₀ : (0 : ℝ) < n) (hM : (0 : ℝ) < M) (hs : 0 < s) (hslo : (n : ℝ) / (2 * M) ≤ s)
+    (hshi : (s : ℝ) ≤ (n : ℝ) / M) (hj₁' : 1 / 4 + 1 / (M : ℝ) < j₁)
+    (hj₂' : j₂ < 3 / 4 - 1 / (M : ℝ)) (hH₁ : 1 ≤ H) (hN : 100 * C * H ^ (2 : ℕ) < (N : ℝ)) :
     let W := scaleW μ n t
     let Q := scaleR μ n t
     let R := W / (10 * H * scaleW μ s t)
@@ -373,26 +407,22 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
     let avail (k : ι) (ω : Config 1) := adm ω (src k) (tgt k) (wk k)
     let cost (k : ι) (ω : Config 1) := val ω (src k) (tgt k) (wk k)
     let U := separateInf avail cost
-    (∀ᵐ ω ∂P, (∀ k, avail k ω → U ω ≤ cost k ω) ∧
-      ∃ k, avail k ω ∧ cost k ω = U ω) →
+    (∀ᵐ ω ∂P, (∀ k, avail k ω → U ω ≤ cost k ω) ∧ ∃ k, avail k ω ∧ cost k ω = U ω) →
     let I := Fin (2 * M) × Fin (2 * N + 1)
     let b (i : I) : ℤ := a + (i.1.val * s : ℕ)
     let Center (i : I) : ℝ := h + ((i.2.val : ℝ) - N) * δ
-    let Inside (i : I) : Prop := (a : ℝ) + n / 4 < b i ∧
-      ((b i + (s : ℤ) : ℤ) : ℝ) < a + 3 * n / 4
+    let Inside (i : I) : Prop := (a : ℝ) + n / 4 < b i ∧ ((b i + (s : ℤ) : ℤ) : ℝ) < a + 3 * n / 4
     let S (i : I) := bandBox t (Center i) (b i) s (2 * R * scaleW μ s t)
     let avoids (i : I) (k : ι) (ω : Config 1) :=
       avail k ω ∧ ∀ d ∈ (wk k).darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∉ S i
     let Z (i : I) := separateInf (avoids i) cost
     let E (i : I) : Set (Config 1) :=
       if Inside i then compareWitnessEvent wk avail cost U (Z i) μ t (Center i) R d₀ (b i) s else ∅
-    let Failure : Set (Config 1) :=
-      {ω | ∃ (x y x' y' z z' : Vertex 1) (π : (latticeGraph 1).Walk x y)
-            (π' : (latticeGraph 1).Walk x' y'),
-          adm ω x y π ∧ adm ω x' y' π' ∧
-          (∀ (x'' y'' : Vertex 1) (π'' : (latticeGraph 1).Walk x'' y''), adm ω x'' y'' π'' →
-            val ω x y π ≤ val ω x'' y'' π'' + lam * scaleR μ n t ∧
-            val ω x' y' π' ≤ val ω x'' y'' π'' + lam * scaleR μ n t) ∧
+    let Failure : Set (Config 1) := {ω | ∃ (x y x' y' z z' : Vertex 1)
+      (π : (latticeGraph 1).Walk x y) (π' : (latticeGraph 1).Walk x' y'), adm ω x y π ∧ adm ω x'
+      y' π' ∧ (∀ (x'' y'' : Vertex 1) (π'' : (latticeGraph 1).Walk x'' y''), adm ω x'' y'' π'' →
+      val ω x y π ≤ val ω x'' y'' π'' + lam * scaleR μ n t ∧ val ω x' y' π' ≤ val ω x'' y'' π'' +
+      lam * scaleR μ n t) ∧
           |lineOffset t h x| ≤ H * scaleW μ n t ∧ |lineOffset t h y| ≤ H * scaleW μ n t ∧
           |lineOffset t h x'| ≤ H * scaleW μ n t ∧ |lineOffset t h y'| ≤ H * scaleW μ n t ∧
           reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ H * scaleR μ n t ∧
@@ -415,8 +445,7 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
       a ≤ u.1 ∧ u.1 ≤ b₀ ∧ b₀ + (s : ℤ) ≤ v.1 ∧ v.1 ≤ a + (n : ℤ) := by
     have hh₁ : (u.1 : ℝ) ≤ b₀ := hρ.2.1.trans hbquarter.le
     have hh₂ : ((b₀ + (s : ℤ) : ℤ) : ℝ) ≤ v.1 := hkquarter.le.trans hρ.2.2.1
-    exact ⟨by exact_mod_cast hρ.1, by exact_mod_cast hh₁, by exact_mod_cast hh₂,
-      hρ.2.2.2.1⟩
+    exact ⟨by exact_mod_cast hρ.1, by exact_mod_cast hh₁, by exact_mod_cast hh₂, hρ.2.2.2.1⟩
   have hab : a ≤ b₀ := by
     have hh : (a : ℝ) ≤ b₀ := by linarith only [hn₀, hbquarter]
     exact_mod_cast hh
@@ -467,8 +496,7 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
     rw [hoff, hoff]
     congr 1
     ring
-  have hnear (w : Vertex 1) (hw : w ∈ π.support)
-      (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
+  have hnear (w : Vertex 1) (hw : w ∈ π.support) (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
       |lineOffset t (Center i) w| ≤ R * scaleW μ s t := by
     have hcl := hclose hz hzBand hctrlπ.2.2 w hw hbw hwb
     have htri := abs_sub_le (lineOffset t (Center i) w) (lineOffset t (Center i) z) 0
@@ -483,8 +511,7 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
     rw [heq]
     exact hsep
   have hδeq : W / H = 100 * δ := by dsimp [δ]; field_simp
-  have hfar (w : Vertex 1) (hw : w ∈ π'.support)
-      (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
+  have hfar (w : Vertex 1) (hw : w ∈ π'.support) (hbw : b₀ ≤ w.1) (hwb : w.1 ≤ b₀ + s) :
       2 * R * scaleW μ s t < |lineOffset t (Center i) w| := by
     have hcl := hclose hz' hzBand' hctrlπ'.2.2 w hw hbw hwb
     have htri₁ := abs_sub_le (lineOffset t (Center i) z) 0 (lineOffset t (Center i) z')
@@ -549,11 +576,9 @@ private theorem separate_failure_cover (P : Measure (Config 1)) (μ : PtNorm 1)
   · dsimp only [reducedCost] at hqr ⊢
     linarith only [hbypass, hqr, hRcost]
 
-/-- Separation in the middle slab, conditional on the published comparison, box, and growth results.
--/
-theorem separate_of_useful_of_inputs
-    (h_compare_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_compare_of_useful` in `separate_of_useful_of_inputs`. -/
+private abbrev CompareOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ γ B : ℝ, 0 < γ ∧ 0 ≤ B ∧ ∀ L₀ pstar : ℝ, 0 < pstar → ∀ l₀ : ℕ,
@@ -590,27 +615,35 @@ theorem separate_of_useful_of_inputs
                   (r : (latticeGraph 1).Walk y (tgt k)), wk k = p.append (q.append r) ∧
                   IsBandCrossing a s q ∧ (∀ z ∈ q.support, |lineOffset t h z| ≤ R * scaleW μ s t) ∧
                   reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ R * scaleR μ s t} ω ≤
-          ENNReal.ofReal (C * (m : ℝ) ^ (-γ)))
-    (h_boxEvent_prob_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          ENNReal.ofReal (C * (m : ℝ) ^ (-γ))
+
+/-- The statement assumed as `h_boxEvent_prob_of_useful` in `separate_of_useful_of_inputs`. -/
+private abbrev BoxEventProbOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ) (_hB : 0 ≤ B),
         ∃ L₀ pstar : ℝ, B + 3 < L₀ ∧ 0 < pstar ∧ ∃ l₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
           ∀ l : ℕ, l₀ ≤ l → ∀ l' : ℕ, l ≤ 2 * l' → l' ≤ 3 * l → ∀ (a : ℤ) (h : ℝ),
-          ENNReal.ofReal pstar ≤ P (boxEvent μ t h (fun _ _ _ => True) B L₀ l a l'))
-    (h_scaleR_growth :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          ENNReal.ofReal pstar ≤ P (boxEvent μ t h (fun _ _ _ => True) B L₀ l a l')
+
+/-- The statement assumed as `h_scaleR_growth` in `separate_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
           F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
         ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
           scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (j₁ j₂ : ℝ) (hj₁ : 1 / 4 < j₁) (_hj : j₁ < j₂)
-    (hj₂ : j₂ < 3 / 4) (d₁ : ℝ) (hd₁ : 0 < d₁) (C : ℝ) (hC : 0 < C) :
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The proof of `separate_of_useful_of_inputs`, stated with names for its long hypotheses. -/
+private theorem separate_of_useful_of_inputs_core (h_compare_of_useful : CompareOfUsefulInput)
+    (h_boxEvent_prob_of_useful : BoxEventProbOfUsefulInput) (h_scaleR_growth : ScaleRGrowthInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (j₁ j₂ : ℝ) (hj₁ : 1 / 4 < j₁) (_hj : j₁ < j₂) (hj₂ : j₂ < 3 / 4) (d₁ : ℝ) (hd₁ : 0 < d₁)
+    (C : ℝ) (hC : 0 < C) :
     ∃ L : ℕ, ∃ H₀ : ℝ, 1 ≤ H₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ H : ℝ, H₀ ≤ H →
     ∀ n : ℕ, H ^ L ≤ (n : ℝ) → ∀ lam : ℝ, 0 ≤ lam → lam ≤ H ^ (-(L : ℝ)) →
     ∀ (a : ℤ) (h : ℝ) (Ed : Set (Edge 1)), midHalfEdges a n ⊆ Ed →
@@ -804,5 +837,101 @@ theorem separate_of_useful_of_inputs
   simp only [I, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
     ← ENNReal.ofReal_mul (show 0 ≤ (((2 * M * (2 * N + 1) : ℕ) : ℝ)) by positivity)]
   exact ENNReal.ofReal_le_ofReal hprob
+
+/-- Separation in the middle slab, conditional on the published comparison, box, and growth results.
+-/
+theorem separate_of_useful_of_inputs
+    (h_compare_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ γ B : ℝ, 0 < γ ∧ 0 ≤ B ∧ ∀ L₀ pstar : ℝ, 0 < pstar → ∀ l₀ : ℕ,
+        ∃ C C₀ : ℝ, 0 < C ∧ 0 < C₀ ∧ ∃ m₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+        ∀ Adm : (x y : Vertex 1) → (latticeGraph 1).Walk x y → Prop, B + 3 < L₀ →
+        (∀ l : ℕ, l₀ ≤ l → ∀ l' : ℕ, l ≤ 2 * l' → l' ≤ 3 * l → ∀ (a' : ℤ) (h' : ℝ),
+          ENNReal.ofReal pstar ≤ P (boxEvent μ t h' Adm B L₀ l a' l')) →
+        ∀ m : ℕ, m₀ ≤ m → ∀ s : ℕ, C₀ * m ≤ s → ∀ R : ℝ, 1 ≤ R → R ≤ (m : ℝ) ^ γ →
+        ∀ d₀ : ℝ, 0 < d₀ → d₀ ≤ scaleR μ s t / (20 * Real.sqrt m) →
+        ∀ (a : ℤ) (h : ℝ) {ι : Type} [Countable ι] (src tgt : ι → Vertex 1)
+          (wk : (k : ι) → (latticeGraph 1).Walk (src k) (tgt k)) (avail : ι → Config 1 → Prop)
+          (val : ι → Config 1 → ℝ) (U Z : Config 1 → ℝ),
+        (∀ k, MeasurableSet {ω | avail k ω}) → (∀ k, Measurable (val k)) → Measurable U →
+        Measurable Z →
+        (∀ k (ω ω' : Config 1), (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+          (avail k ω ↔ avail k ω')) →
+        (∀ k (ω ω' : Config 1), (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+          ω ≤ ω' → val k ω ≤ val k ω') →
+        (∀ k (x y : Vertex 1) (p : (latticeGraph 1).Walk (src k) x) (q : (latticeGraph 1).Walk x y)
+          (r : (latticeGraph 1).Walk y (tgt k)), wk k = p.append (q.append r) →
+          ∀ q' : (latticeGraph 1).Walk x y, Adm x y q' →
+          (∀ d ∈ q'.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ bandBox t h a s (2 * R * scaleW μ s
+            t)) →
+          ∃ k', (∀ ω, avail k ω → avail k' ω) ∧
+                ∀ ω ω' : Config 1, (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+                  ω' ≤ ω → val k' ω' ≤ val k ω - walkCost ω q + walkCost ω' q') →
+        (∀ᵐ ω ∂P, (∀ k, avail k ω → U ω ≤ val k ω) ∧ ∃ k, avail k ω ∧ val k ω = U ω) →
+        (∀ ω ω' : Config 1, (∀ e ∉ bandBox t h a s (2 * R * scaleW μ s t), ω e = ω' e) →
+          Z ω = Z ω') →
+        ∀ᵐ ω ∂P, condOutside (fun _ : Edge 1 => F) (bandBox t h a s (2 * R * scaleW μ s t))
+          {ω | |U ω - Z ω| ≤ d₀ ∧ ∃ k, avail k ω ∧ val k ω ≤ U ω + d₀ ∧
+                ∃ (x y : Vertex 1) (p : (latticeGraph 1).Walk (src k) x) (q : (latticeGraph 1).Walk
+                  x y)
+                  (r : (latticeGraph 1).Walk y (tgt k)), wk k = p.append (q.append r) ∧
+                  IsBandCrossing a s q ∧ (∀ z ∈ q.support, |lineOffset t h z| ≤ R * scaleW μ s t) ∧
+                  reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ R * scaleR μ s t} ω ≤
+          ENNReal.ofReal (C * (m : ℝ) ^ (-γ)))
+    (h_boxEvent_prob_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (B : ℝ) (_hB : 0 ≤ B),
+        ∃ L₀ pstar : ℝ, B + 3 < L₀ ∧ 0 < pstar ∧ ∃ l₀ : ℕ, ∀ t : ℝ, |t| ≤ 5 / 4 →
+          ∀ l : ℕ, l₀ ≤ l → ∀ l' : ℕ, l ≤ 2 * l' → l' ≤ 3 * l → ∀ (a : ℤ) (h : ℝ),
+          ENNReal.ofReal pstar ≤ P (boxEvent μ t h (fun _ _ _ => True) B L₀ l a l'))
+    (h_scaleR_growth :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P
+          F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+        ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+          c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (j₁ j₂ : ℝ) (hj₁ : 1 / 4 < j₁) (_hj : j₁ < j₂)
+    (hj₂ : j₂ < 3 / 4) (d₁ : ℝ) (hd₁ : 0 < d₁) (C : ℝ) (hC : 0 < C) :
+    ∃ L : ℕ, ∃ H₀ : ℝ, 1 ≤ H₀ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ H : ℝ, H₀ ≤ H →
+    ∀ n : ℕ, H ^ L ≤ (n : ℝ) → ∀ lam : ℝ, 0 ≤ lam → lam ≤ H ^ (-(L : ℝ)) →
+    ∀ (a : ℤ) (h : ℝ) (Ed : Set (Edge 1)), midHalfEdges a n ⊆ Ed →
+    ∀ (f : Vertex 1 → Vertex 1 → Config 1 → ℝ) (ok : Vertex 1 → Vertex 1 → Config 1 → Prop),
+    (∀ x y, Measurable (f x y)) → (∀ x y, MeasurableSet {ω | ok x y ω}) →
+    (∀ x y (ω ω' : Config 1), (∀ e ∉ midHalfEdges a n, ω e = ω' e) →
+      f x y ω = f x y ω' ∧ (ok x y ω ↔ ok x y ω')) →
+    let adm : Config 1 → (x y : Vertex 1) → (latticeGraph 1).Walk x y → Prop :=
+      fun ω x y π => (a : ℝ) ≤ x.1 ∧ (x.1 : ℝ) ≤ a + n / 4 ∧ (a : ℝ) + 3 * n / 4 ≤ y.1 ∧
+        y.1 ≤ a + n ∧ ok x y ω ∧ ∀ d ∈ π.darts, (⟨d.edge, d.edge_mem⟩ : Edge 1) ∈ Ed
+    let val : Config 1 → (x y : Vertex 1) → (latticeGraph 1).Walk x y → ℝ :=
+      fun ω x y π => f x y ω + reducedCost μ t (deriv (slopeCost μ) t) ω π
+    (∀ᵐ ω ∂P, ∃ (x y : Vertex 1) (π : (latticeGraph 1).Walk x y), adm ω x y π ∧
+      ∀ (x' y' : Vertex 1) (π' : (latticeGraph 1).Walk x' y'), adm ω x' y' π' →
+        val ω x y π ≤ val ω x' y' π') →
+    ∀ᵐ ω ∂P, condOutside (fun _ : Edge 1 => F) (midHalfEdges a n)
+      ({ω | ∃ (x y x' y' z z' : Vertex 1) (π : (latticeGraph 1).Walk x y)
+          (π' : (latticeGraph 1).Walk x' y'),
+        adm ω x y π ∧ adm ω x' y' π' ∧
+        (∀ (x'' y'' : Vertex 1) (π'' : (latticeGraph 1).Walk x'' y''), adm ω x'' y'' π'' →
+          val ω x y π ≤ val ω x'' y'' π'' + lam * scaleR μ n t ∧
+          val ω x' y' π' ≤ val ω x'' y'' π'' + lam * scaleR μ n t) ∧
+        |lineOffset t h x| ≤ H * scaleW μ n t ∧ |lineOffset t h y| ≤ H * scaleW μ n t ∧
+        |lineOffset t h x'| ≤ H * scaleW μ n t ∧ |lineOffset t h y'| ≤ H * scaleW μ n t ∧
+        reducedCost μ t (deriv (slopeCost μ) t) ω π ≤ H * scaleR μ n t ∧
+        reducedCost μ t (deriv (slopeCost μ) t) ω π' ≤ H * scaleR μ n t ∧
+        z ∈ π.support ∧ z' ∈ π'.support ∧ z.1 = z'.1 ∧
+        j₁ * n ≤ ((z.1 - a : ℤ) : ℝ) ∧ ((z.1 - a : ℤ) : ℝ) ≤ j₂ * n ∧
+        scaleW μ n t / H < |((z.2 0 - z'.2 0 : ℤ) : ℝ)|} ∩
+        visitControlEvent μ t h a n ⌈H ^ (40 : ℕ)⌉₊ H C) ω ≤
+      ENNReal.ofReal (H ^ (-d₁)) :=
+  separate_of_useful_of_inputs_core h_compare_of_useful h_boxEvent_prob_of_useful h_scaleR_growth
+    F hU P hP μ hμ j₁ j₂ hj₁ _hj hj₂ d₁ hd₁ C hC
 
 end FPPCurvature

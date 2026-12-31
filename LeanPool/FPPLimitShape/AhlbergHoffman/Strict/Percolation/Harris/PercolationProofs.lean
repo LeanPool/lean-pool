@@ -208,8 +208,8 @@ theorem map_edgeThreshold_volume_restrict (G : SimpleGraph V) (p : unitInterval)
         (fun t : ℝ => (e ∈ G.edgeSet ∧ t ≤ (p : ℝ))) =
       unitInterval.toNNReal p • Measure.dirac (e ∈ G.edgeSet) +
         unitInterval.toNNReal (unitInterval.symm p) • Measure.dirac False := by
-  have hp0 : (0 : ℝ) ≤ p := p.2.1
-  have hp1 : (p : ℝ) ≤ 1 := p.2.2
+  have hp0 : (0 : ℝ) ≤ p := p.property.1
+  have hp1 : (p : ℝ) ≤ 1 := p.property.2
   refine Measure.ext_of_singleton fun a => ?_
   rw [Measure.map_apply (measurable_edgeThreshold G p e) (measurableSet_singleton a),
     Measure.restrict_apply ((measurable_edgeThreshold G p e) (measurableSet_singleton a))]

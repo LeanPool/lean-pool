@@ -88,7 +88,7 @@ theorem isPPP_drvUnit {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (fun b => ⟨b.1, mem_univ _, Prod.ext rfl (Subsingleton.elim _ _)⟩)
 
 theorem srwPath_drvUnit_fn (N₀ : Measure (Dir d × ℝ)) (s : ℝ≥0) :
-    (srwPath (drvUnit N₀) ()).1.fn s = walk d N₀ (s : ℝ) := by
+    (srwPath (drvUnit N₀) ()).val.fn s = walk d N₀ (s : ℝ) := by
   rw [srwPath_fn, relabel_sub_unit]
 
 end ElboimSly.Cyclic

@@ -139,20 +139,20 @@ private theorem continuousWithinAt_Ici (ω : Ω) (s : ℝ≥0) :
 /-- For $`A\in\mathcal V^+`$, the first time `A` reaches the level `s` is at most `t` iff
 $`A_t\ge s`$ (Tau Ceti's `Monotone.hittingAfter_Ici_le_iff`). -/
 theorem hittingAfter_Ici_le_coe_iff (s : ℝ) (t : ℝ≥0) (ω : Ω) :
-    hittingAfter A (Ici s) 0 ω ≤ t ↔ s ≤ A t ω := by
+    Function.hittingAfter (A · ω) (Ici s) 0 ≤ t ↔ s ≤ A t ω := by
   rw [(hA.monotone ω).hittingAfter_Ici_le_iff (hA.continuousWithinAt_Ici ω)]
   exact and_iff_right zero_le
 
 /-- The first time `A` reaches a level is a stopping time, by Tau Ceti's
 `MeasureTheory.Adapted.isStoppingTime_hittingAfter_Ici_of_monotone`. -/
 private theorem isStoppingTime_hittingAfter_Ici (s : ℝ) :
-    IsStoppingTime ℱ (hittingAfter A (Ici s) 0) :=
+    IsStoppingTime ℱ (fun ω ↦ Function.hittingAfter (A · ω) (Ici s) 0) :=
   hA.stronglyAdapted.adapted.isStoppingTime_hittingAfter_Ici_of_monotone
     (fun ω ↦ hA.continuousWithinAt_Ici ω) hA.monotone s 0
 
 /-- The first time `A` reaches the level `s`, as a function of `(s, ω)`, is measurable. -/
 private theorem measurable_hittingAfter_Ici :
-    Measurable fun p : ℝ × Ω ↦ hittingAfter A (Ici p.1) 0 p.2 := by
+    Measurable fun p : ℝ × Ω ↦ Function.hittingAfter (A · p.2) (Ici p.1) 0 := by
   refine measurable_of_Iic fun x ↦ ?_
   induction x using WithTop.recTopCoe with
   | top => simp
@@ -166,9 +166,9 @@ Lebesgue measure on `(0, ∞)` by $`s\mapsto\tau_s(\omega)`$, the first time `A`
 restricted to the levels that are reached. -/
 theorem pathStieltjesMeasure_eq_map_hittingAfter (ω : Ω) :
     pathStieltjesMeasure A ω =
-      (volume.restrict ({s : ℝ | hittingAfter A (Ici s) 0 ω ≠ ⊤} ∩ Ioi 0)).map
-        fun s ↦ (hittingAfter A (Ici s) 0 ω).untopA := by
-  have hτ : Measurable fun s : ℝ ↦ (hittingAfter A (Ici s) 0 ω).untopA :=
+      (volume.restrict ({s : ℝ | Function.hittingAfter (A · ω) (Ici s) 0 ≠ ⊤} ∩ Ioi 0)).map
+        fun s ↦ (Function.hittingAfter (A · ω) (Ici s) 0).untopA := by
+  have hτ : Measurable fun s : ℝ ↦ (Function.hittingAfter (A · ω) (Ici s) 0).untopA :=
     (hA.measurable_hittingAfter_Ici.comp measurable_prodMk_right).untopA
   refine Measure.ext_of_generateFrom_of_iUnion _ (fun n : ℕ ↦ Iic (n : ℝ≥0))
     (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Iic ℝ≥0)) isPiSystem_Iic
@@ -177,23 +177,23 @@ theorem pathStieltjesMeasure_eq_map_hittingAfter (ω : Ω) :
   rintro _ ⟨t, rfl⟩
   rw [hA.pathStieltjesMeasure_Iic, Measure.map_apply hτ measurableSet_Iic,
     Measure.restrict_apply (hτ measurableSet_Iic)]
-  have hset : (fun s ↦ (hittingAfter A (Ici s) 0 ω).untopA) ⁻¹' Iic t ∩
-      ({s : ℝ | hittingAfter A (Ici s) 0 ω ≠ ⊤} ∩ Ioi 0) = Ioc 0 (A t ω) := by
+  have hset : (fun s ↦ (Function.hittingAfter (A · ω) (Ici s) 0).untopA) ⁻¹' Iic t ∩
+      ({s : ℝ | Function.hittingAfter (A · ω) (Ici s) 0 ≠ ⊤} ∩ Ioi 0) = Ioc 0 (A t ω) := by
     ext s
     simp only [mem_inter_iff, mem_preimage, mem_Iic, mem_ofPred_eq, mem_Ioi, mem_Ioc,
       ← hA.hittingAfter_Ici_le_coe_iff s t ω]
-    induction hittingAfter A (Ici s) 0 ω using WithTop.recTopCoe <;>
+    induction Function.hittingAfter (A · ω) (Ici s) 0 using WithTop.recTopCoe <;>
       simp only [WithTop.untopD_coe, ne_eq, WithTop.coe_ne_top, top_le_iff, WithTop.coe_le_coe,
         not_true_eq_false, not_false_eq_true, false_and, true_and, and_comm]
   rw [hset, Real.volume_Ioc, sub_zero]
 
 /-- The set of `(s, ω)` such that `A(ω)` reaches the level `s`. -/
 private theorem measurableSet_hittingAfter_Ici_ne_top :
-    MeasurableSet {p : ℝ × Ω | hittingAfter A (Ici p.1) 0 p.2 ≠ ⊤} :=
+    MeasurableSet {p : ℝ × Ω | Function.hittingAfter (A · p.2) (Ici p.1) 0 ≠ ⊤} :=
   hA.measurable_hittingAfter_Ici (measurableSet_singleton ⊤).compl
 
 private theorem measurable_untopA_hittingAfter_Ici :
-    Measurable fun p : ℝ × Ω ↦ ((hittingAfter A (Ici p.1) 0 p.2).untopA, p.2) :=
+    Measurable fun p : ℝ × Ω ↦ ((Function.hittingAfter (A · p.2) (Ici p.1) 0).untopA, p.2) :=
   hA.measurable_hittingAfter_Ici.untopA.prodMk measurable_snd
 
 /-- **The Doléans measure under the change of time**: $`M^P_A`$ is the image of the product of
@@ -202,15 +202,15 @@ Lebesgue measure on `(0, ∞)` and `P`, restricted to the pairs `(s, ω)` such t
 reaches `s`. -/
 theorem doleansMeasure_eq_map_hittingAfter [SFinite P] :
     doleansMeasure A P = ((((volume : Measure ℝ).restrict (Ioi 0)).prod P).restrict
-      {p | hittingAfter A (Ici p.1) 0 p.2 ≠ ⊤}).map
-        fun p ↦ ((hittingAfter A (Ici p.1) 0 p.2).untopA, p.2) := by
+      {p | Function.hittingAfter (A · p.2) (Ici p.1) 0 ≠ ⊤}).map
+        fun p ↦ ((Function.hittingAfter (A · p.2) (Ici p.1) 0).untopA, p.2) := by
   have hG := hA.measurableSet_hittingAfter_Ici_ne_top
   have hΨ := hA.measurable_untopA_hittingAfter_Ici
   ext S hS
   rw [hA.doleansMeasure_apply hS, Measure.map_apply hΨ hS, Measure.restrict_apply (hΨ hS),
     Measure.prod_apply_symm ((hΨ hS).inter hG)]
   refine lintegral_congr fun ω ↦ ?_
-  have hτ : Measurable fun s : ℝ ↦ (hittingAfter A (Ici s) 0 ω).untopA :=
+  have hτ : Measurable fun s : ℝ ↦ (Function.hittingAfter (A · ω) (Ici s) 0).untopA :=
     (hA.measurable_hittingAfter_Ici.comp measurable_prodMk_right).untopA
   rw [hA.pathStieltjesMeasure_eq_map_hittingAfter ω, Measure.map_apply hτ
     (measurable_prodMk_right hS), Measure.restrict_apply (hτ (measurable_prodMk_right hS)),
@@ -222,9 +222,9 @@ omit hA in
 in terms of the change of time. -/
 private theorem stoppedValueTerminal_hittingAfter_Ici {E : Type*} [Zero E] (X : ℝ≥0 → Ω → E)
     (s : ℝ) (ω : Ω) :
-    stoppedValueTerminal X 0 (hittingAfter A (Ici s) 0) ω =
-      {p : ℝ × Ω | hittingAfter A (Ici p.1) 0 p.2 ≠ ⊤}.indicator
-        (uncurry X ∘ fun p ↦ ((hittingAfter A (Ici p.1) 0 p.2).untopA, p.2)) (s, ω) :=
+    stoppedValueTerminal X 0 (fun ω ↦ Function.hittingAfter (A · ω) (Ici s) 0) ω =
+      {p : ℝ × Ω | Function.hittingAfter (A · p.2) (Ici p.1) 0 ≠ ⊤}.indicator
+        (uncurry X ∘ fun p ↦ ((Function.hittingAfter (A · p.2) (Ici p.1) 0).untopA, p.2)) (s, ω) :=
   congr_fun (stoppedValueTerminal_zero_eq_indicator X _) ω
 
 /-- **Doléans measures by the change of time**:
@@ -234,7 +234,8 @@ $`\tau_s`$ is the first time `A` reaches `s`, a stopping time
 theorem lintegral_doleansMeasure_eq_lintegral_hittingAfter [SFinite P] {X : ℝ≥0 → Ω → ℝ≥0∞}
     (hX : AEMeasurable (uncurry X) (doleansMeasure A P)) :
     ∫⁻ p, X p.1 p.2 ∂doleansMeasure A P =
-      ∫⁻ s in Ioi 0, ∫⁻ ω, stoppedValueTerminal X 0 (hittingAfter A (Ici s) 0) ω ∂P := by
+      ∫⁻ s in Ioi 0, ∫⁻ ω,
+        stoppedValueTerminal X 0 (fun ω ↦ Function.hittingAfter (A · ω) (Ici s) 0) ω ∂P := by
   have hG := hA.measurableSet_hittingAfter_Ici_ne_top
   have hΨ := hA.measurable_untopA_hittingAfter_Ici
   simp_rw [stoppedValueTerminal_hittingAfter_Ici (A := A)]
@@ -249,7 +250,8 @@ reaches `s`. -/
 theorem integral_doleansMeasure_eq_integral_hittingAfter [SFinite P] {X : ℝ≥0 → Ω → ℝ}
     (hX : Integrable (uncurry X) (doleansMeasure A P)) :
     ∫ p, X p.1 p.2 ∂doleansMeasure A P =
-      ∫ s in Ioi 0, ∫ ω, stoppedValueTerminal X 0 (hittingAfter A (Ici s) 0) ω ∂P := by
+      ∫ s in Ioi 0, ∫ ω,
+        stoppedValueTerminal X 0 (fun ω ↦ Function.hittingAfter (A · ω) (Ici s) 0) ω ∂P := by
   have hG := hA.measurableSet_hittingAfter_Ici_ne_top
   have hΨ := hA.measurable_untopA_hittingAfter_Ici
   simp_rw [stoppedValueTerminal_hittingAfter_Ici (A := A)]

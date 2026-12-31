@@ -52,9 +52,9 @@ lemma eval_formW (s s' : Conf M N) (u : Fin M → ℝ) : eval u (formW s s') = w
 
 lemma formW_ne_zero {s s' : Conf M N} (h : s ≠ s') : formW s s' ≠ 0 := by
   classical
-  have : ¬ s.1 ⊆ s'.1 := by
+  have : ¬ s.val ⊆ s'.val := by
     intro hsub; apply h; apply Subtype.ext
-    exact Finset.eq_of_subset_of_card_le hsub (by rw [s.2, s'.2])
+    exact Finset.eq_of_subset_of_card_le hsub (by rw [s.property, s'.property])
   obtain ⟨i, his, his'⟩ := Finset.not_subset.mp this
   intro h0
   have := congrArg (eval (fun k => if k = i then (1 : ℝ) else 0)) h0
@@ -91,7 +91,7 @@ lemma formZ_ne_zero {y : Conf M N} {z : Fin N → Fin M}
     have h2r : (2 : ℝ) ≤
         ((Finset.univ.filter (fun l => z l = z l1)).card : ℝ) := by exact_mod_cast h2
     split_ifs at this <;> linarith
-  have hmem : ∀ l, z l ∈ y.1 := by
+  have hmem : ∀ l, z l ∈ y.val := by
     intro l
     have := hcount (z l)
     have hpos : 0 < (Finset.univ.filter (fun l' => z l' = z l)).card :=
@@ -124,11 +124,12 @@ theorem exists_good_u_of_Lval {G : SimpleGraph (Fin M)} [DecidableRel G.Adj] (hG
   obtain ⟨u, hu, hD, hR⟩ := exists_common_ne (κ := (κ1 ⊕ κ2) ⊕ κ)
     (fun y : Conf M N => fun u => DExp G t u c y) (fun y => ratOn_DExp G t c y)
     (fun y => exists_DExp_ne_of_Lval hG hL c y)
-    (Sum.elim (Sum.elim (fun p : κ1 => formW p.1.1 p.1.2) (fun p : κ2 => formZ p.1.1 p.1.2)) R)
+    (Sum.elim (Sum.elim (fun p : κ1 => formW p.val.1 p.val.2)
+      (fun p : κ2 => formZ p.val.1 p.val.2)) R)
     (fun k => by
       rcases k with (p | p) | k
-      · exact formW_ne_zero p.2
-      · exact formZ_ne_zero p.2
+      · exact formW_ne_zero p.property
+      · exact formZ_ne_zero p.property
       · exact hR0 k)
   have hw : Function.Injective (wC u : Conf M N → ℝ) := by
     intro s s' h

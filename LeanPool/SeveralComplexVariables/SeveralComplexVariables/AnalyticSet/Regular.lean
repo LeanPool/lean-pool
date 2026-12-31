@@ -9,6 +9,7 @@ public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.AnalyticS
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Biholomorphic
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ImplicitGraph
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.ZeroSets.Local
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 /-!
 # Regular points of analytic subsets
@@ -95,7 +96,7 @@ theorem isOpen_relative_analyticRegularLocus (A : Set E) :
   rw [isOpen_iff_mem_nhds]
   rintro a ⟨q, hq⟩
   obtain ⟨V, hV, haV, hreg⟩ := hq.exists_open
-  apply Filter.mem_of_superset ((hV.preimage continuous_subtype_val).mem_nhds haV)
+  apply Filter.mem_of_superset ((hV.preimage continuous_subtypeVal).mem_nhds haV)
   intro b hb
   exact ⟨q, hreg b ⟨hb, b.property⟩⟩
 

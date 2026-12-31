@@ -272,13 +272,15 @@ theorem infra_713s_wu_good (k : WithTop L.δ) :
   have hsE : ∀ i, ¬ i ⋖ E k := fun i hi => by
     have h1 : E (E.symm i) ⋖ E k := by rw [E.apply_symm_apply]; exact hi
     exact hs' _ ((apply_covBy_apply_iff E).1 h1)
-  let cf : Set.Iio k → infra713sWuState W μ hμ := fun j => O j.1
+  let cf : Set.Iio k → infra713sWuState W μ hμ := fun j => O j.val
   let mf : Set.Iio k → Set.Iio k → infra713sWuU W μ hμ → infra713sWuU W μ hμ :=
-    fun i j => Mp i.1 j.1
+    fun i j => Mp i.val j.val
   have HL : infra713sWuLimHyp C C' e ei k cf mf :=
-    ⟨hs', hne, fun i => (IH i.1 i.2).1, fun i j h => ((IH j.1 j.2).2.1 i.1 h).1,
-      fun i o => hselfo i.1 _, fun i j l hij hjl o => (IH l.1 l.2).2.2.1 i.1 j.1 hij hjl o,
-      fun i j h o => ((IH j.1 j.2).2.1 i.1 h).2.1 o, fun i j h o => ((IH j.1 j.2).2.1 i.1 h).2.2 o⟩
+    ⟨hs', hne, fun i => (IH i.val i.property).1, fun i j h => ((IH j.val j.property).2.1 i.val h).1,
+      fun i o => hselfo i.val _,
+      fun i j l hij hjl o => (IH l.val l.property).2.2.1 i.val j.val hij hjl o,
+      fun i j h o => ((IH j.val j.property).2.1 i.val h).2.1 o,
+      fun i j h o => ((IH j.val j.property).2.1 i.val h).2.2 o⟩
   have hO : O k = (infra713sWuLop C C' e ei hW k cf mf).1 :=
     (infra_78_engine_lim_eq _ _ _ _ _ hk hs).1
   have hM : ∀ i (hi : i < k), Mp i k = (infra713sWuLop C C' e ei hW k cf mf).2 ⟨i, hi⟩ :=
@@ -289,11 +291,11 @@ theorem infra_713s_wu_good (k : WithTop L.δ) :
       rw [dite_eq_left hi] at this
       exact this
   -- a trivial stretch below `k` makes the system stable
-  have hstab : ∀ b : Set.Iio k, (∀ β, b.1 ≤ β → β < k → infra713sWuTriv C C' e β) →
+  have hstab : ∀ b : Set.Iio k, (∀ β, b.val ≤ β → β < k → infra713sWuTriv C C' e β) →
       infra713sWuStableAt C C' e k cf mf b := by
     intro b hT
     have key := fun (i : Set.Iio k) (hbi : b ≤ i) =>
-      (IH i.1 i.2).2.2.2 b.1 hbi (fun β h1 h2 => hT β h1 (h2.trans i.2))
+      (IH i.val i.property).2.2.2 b.val hbi (fun β h1 h2 => hT β h1 (h2.trans i.property))
     exact ⟨fun i hbi => (key i hbi).1, fun i hbi => (key i hbi).2.1,
       fun i hbi => (key i hbi).2.2.1, fun i hbi => (key i hbi).2.2.2⟩
   have HSpec : infra713sWuLimSpec C C' e ei k cf mf (infra713sWuLop C C' e ei hW k cf mf) ∧
@@ -315,15 +317,15 @@ theorem infra_713s_wu_good (k : WithTop L.δ) :
       exact ⟨sp.1, fun _ => ⟨HS.choose, HS.choose_spec, sp.2⟩⟩
     · -- the nontrivial indices below `k` are cofinal, and there are at most `μ` of them
       have HC : ∃ D : Set (Set.Iio k), #D ≤ μ ∧ ∀ i, ∃ d ∈ D, i ≤ d := by
-        refine ⟨{i | ¬ infra713sWuTriv C C' e i.1}, ?_, fun i => ?_⟩
+        refine ⟨{i | ¬ infra713sWuTriv C C' e i.val}, ?_, fun i => ?_⟩
         · refine (Cardinal.mk_le_of_injective (f := fun d : {i : Set.Iio k |
-              ¬ infra713sWuTriv C C' e i.1} => (⟨d.1.1, d.2⟩ :
+              ¬ infra713sWuTriv C C' e i.val} => (⟨d.val.val, d.property⟩ :
               {β : WithTop L.δ // ¬ infra713sWuTriv C C' e β})) ?_).trans
             (infra_713s_wu_nontriv_card C C' e hsz)
           intro d1 d2 h
           apply Subtype.ext
           apply Subtype.ext
-          exact congrArg (fun z : {β : WithTop L.δ // ¬ infra713sWuTriv C C' e β} => z.1) h
+          exact congrArg (fun z : {β : WithTop L.δ // ¬ infra713sWuTriv C C' e β} => z.val) h
         · by_contra hcon
           apply HS
           refine ⟨i, hstab i fun β hb hβk => ?_⟩

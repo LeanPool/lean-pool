@@ -127,12 +127,12 @@ theorem measurable_drivenRegenFrom_at {b : ℝ≥0} (hb : 0 < b) {X : α → CPa
 /-- `W^x_reg(t)` is measurable on the set of regular driving paths, with the trace of the product
 `σ`-algebra. -/
 theorem measurable_drivenRegenFrom_subtype {b : ℝ≥0} (hb : 0 < b) (t : ℝ≥0) :
-    Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => drivenRegenFrom b x.1 t := by
+    Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => drivenRegenFrom b x.val t := by
   have hX : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-      mkCPath x.1 x.2 := by
+      mkCPath x.val x.property := by
     unfold mkCPath
     rw [CPath.measurable_iff]
-    exact ⟨measurable_const, fun s => (measurable_pi_apply s).comp measurable_subtype_coe⟩
+    exact ⟨measurable_const, fun s => (measurable_pi_apply s).comp measurable_subtypeVal⟩
   exact measurable_drivenRegenFrom_at hb hX t
 
 end ElboimSly.Cyclic

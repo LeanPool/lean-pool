@@ -202,7 +202,7 @@ theorem spatialRegularizerTorus_time_restrict {ρ a b c d r : ℝ} {k D : ℕ}
     fun t ht => hS.2.2.2 t (hsub ht)⟩
   intro z
   exact (hS.1 z).comp_measurable
-    (measurable_subtype_coe.subtype_mk (h := fun t : Set.Icc c d => hsub t.property))
+    (measurable_subtypeVal.subtype_mk (h := fun t : Set.Icc c d => hsub t.property))
 
 end AVRegularity.Construction.Preservation.Buffer
 end
@@ -770,7 +770,8 @@ theorem exponential_profile_series_jet_norm_le
     simpa only [ofReal_norm] using exponential_mode_fourier_jet_budget c a ha M hm j
   apply le_trans _ hsum
   exact (by
-    simpa only [profileFourierSeries, norm_mul, fourier_apply, Circle.norm_coe, one_mul] using
+    simpa only [profileFourierSeries, norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
+      using
       norm_tsum_le_tsum_norm
         (profileFourierSeries_term_summable (fun n => profileFourierFrequency n ^ j * c n)
           (hs j) x).norm)
@@ -914,14 +915,14 @@ namespace AVRegularity.Construction.Preservation.Buffer
 theorem finalPhaseCoeff_eq_fourierCoeffOn
     {n : ℕ} (q : Fin 2) (G : ChainParamsC n → ℂ) (x : ChainParamsC n) (h : ℤ) :
     finalPhaseCoeff q G x h =
-      fourierCoeffOn (show (0 : ℝ) < 1 from zero_lt_one)
+      AddCircle.fourierCoeffOn (show (0 : ℝ) < 1 from zero_lt_one)
         (fun s => G (x.1, x.2.1, x.2.2 + fun a => if a = q then (s : ℂ) else 0)) h := by
-  rw [finalPhaseCoeff, fourierCoeffOn_eq_integral]
+  rw [finalPhaseCoeff, AddCircle.fourierCoeffOn_eq_integral]
   norm_num only [sub_zero, div_one, one_smul]
   apply intervalIntegral.integral_congr
   intro s _
   dsimp only
-  rw [fourier_coe_apply]
+  rw [AddCircle.fourier_coe_apply]
   simp only [sub_zero, Complex.ofReal_one, div_one, smul_eq_mul, Int.cast_neg]
   rw [mul_comm]
   congr 1
@@ -1138,11 +1139,11 @@ theorem kernelFlux_truncate
   let Vlo : ∀ i, TorusHk (k + 1) (h i) :=
     fun i => truncateTorusHk (Nat.add_le_add_right hkl 1) (V i)
   have hj : ∀ᵐ x ∂volume.restrict AVenhance.unitCube,
-      ∀ j (α : Γ i j) (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.1 - 1)),
+      ∀ j (α : Γ i j) (d : ↥(Finset.Icc 2 D)) (word : DerivativeWord2 (d.val - 1)),
         (P.lift t ht Vlo i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x =
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x =
         (Q.lift t ht V i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x := by
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x := by
     apply ae_all_iff.mpr
     intro j
     apply ae_all_iff.mpr

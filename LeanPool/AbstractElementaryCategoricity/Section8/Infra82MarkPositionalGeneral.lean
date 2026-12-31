@@ -61,8 +61,8 @@ theorem infra_82_mark_positional_general {K : AbstractElementaryClass.{u}} {S : 
   have hinf : ℵ₀ ≤ M.μ := W.eligible_infinite M.μ M.hμ
   have hfinB : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity M.hμ M.X)).symm
   have hfinA : Finite (P.assign M.hμ M.X).idx := Finite.of_equiv _ (P.arity M.hμ M.X).symm
-  have hidxB : #M.bIdx < M.μ := (Cardinal.lt_aleph0_of_finite _).trans_le hinf
-  have hidxA : #(P.assign M.hμ M.X).idx < M.μ := (Cardinal.lt_aleph0_of_finite _).trans_le hinf
+  have hidxB : #M.bIdx < M.μ := (Cardinal.mk_lt_aleph0 _).trans_le hinf
+  have hidxA : #(P.assign M.hμ M.X).idx < M.μ := (Cardinal.mk_lt_aleph0 _).trans_le hinf
   -- the carried mark is a tied free lift of `tp(b/M.X)` (`infra_82_mark_tied_general`)
   have L1 := infra_82_mark_tied_general P hTA hle M.incl M.incl_arrow N.incl N.incl_arrow f.onX
     f.onX_arrow f.onY f.onY_arrow f.comm M.b N.b f.markMap M.realEq M.realizes N.realEq N.realizes

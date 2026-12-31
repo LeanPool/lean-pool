@@ -28,11 +28,11 @@ namespace VacuumBellSeparation
 /-- A spatial test function, complexified as a genuine Schwartz function. -/
 noncomputable def spatialSchwartz (f : SpatialTestFunction) :
     SchwartzMap (EuclideanSpace ℝ (Fin 3)) ℂ :=
-  (f.2.2.comp_left Complex.ofReal_zero).toSchwartzMap
-    (Complex.ofRealCLM.contDiff.comp f.2.1)
+  (f.property.2.comp_left Complex.ofReal_zero).toSchwartzMap
+    (Complex.ofRealCLM.contDiff.comp f.property.1)
 
 @[simp] theorem spatialSchwartz_apply (f : SpatialTestFunction)
-    (x : EuclideanSpace ℝ (Fin 3)) : spatialSchwartz f x = (f.1 x : ℂ) := rfl
+    (x : EuclideanSpace ℝ (Fin 3)) : spatialSchwartz f x = (f.val x : ℂ) := rfl
 
 /-- Exact conversion from the source Fourier convention to Mathlib's convention. -/
 theorem spatialFourier_two_pi (f : SpatialTestFunction) (p : EuclideanSpace ℝ (Fin 3)) :
@@ -87,18 +87,18 @@ theorem integrable_spatialFourier_product (f g : SpatialTestFunction) :
       conj (spatialFourier f p) * spatialFourier g p) := by
   apply (integrable_comp_smul_iff volume _ (show 2 * Real.pi ≠ 0 by positivity)).mp
   simp_rw [spatialFourier_two_pi]
-  simpa using ((𝓕 (spatialSchwartz f)).memLp 2).star.integrable_mul
-    ((𝓕 (spatialSchwartz g)).memLp 2)
+  simpa using ((𝓕 (spatialSchwartz f)).memLp 2 two_ne_zero).star.integrable_mul
+    ((𝓕 (spatialSchwartz g)).memLp 2 two_ne_zero)
 
 /-- Parseval with the manuscript's unnormalized transform and Lebesgue measures. -/
 theorem integral_spatialFourier_product (f g : SpatialTestFunction) :
     (∫ p : EuclideanSpace ℝ (Fin 3),
       conj (spatialFourier f p) * spatialFourier g p) =
       (((2 * Real.pi) ^ 3 : ℝ) : ℂ) *
-        (∫ x : EuclideanSpace ℝ (Fin 3), (f.1 x : ℂ) * (g.1 x : ℂ)) := by
+        (∫ x : EuclideanSpace ℝ (Fin 3), (f.val x : ℂ) * (g.val x : ℂ)) := by
   have hparseval : (∫ p : EuclideanSpace ℝ (Fin 3),
       conj ((𝓕 (spatialSchwartz f)) p) * (𝓕 (spatialSchwartz g)) p) =
-      ∫ x : EuclideanSpace ℝ (Fin 3), (f.1 x : ℂ) * (g.1 x : ℂ) := by
+      ∫ x : EuclideanSpace ℝ (Fin 3), (f.val x : ℂ) * (g.val x : ℂ) := by
     simpa only [RCLike.inner_apply', spatialSchwartz_apply, Complex.conj_ofReal] using
       SchwartzMap.integral_inner_fourier_fourier (spatialSchwartz f) (spatialSchwartz g)
   have hcov := Measure.integral_comp_smul volume

@@ -164,16 +164,11 @@ private theorem poincareEnergyTerm_le_of_coefficientBound
 private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
     {d : ℕ} [NeZero d] {C : ℝ}
     (hC_nonneg : 0 ≤ C) (hC_energy : Real.sqrt 250 ≤ C)
-    (hC_force :
-      Real.sqrt 15000 *
-          ((d : ℝ) *
-            (Real.rpow (3 : ℝ) ((d : ℝ) + 1) * Real.sqrt 2)) ≤ C)
+    (hC_force : Real.sqrt 15000 * ((d : ℝ) * (Real.rpow (3 : ℝ) ((d : ℝ) + 1) * Real.sqrt 2)) ≤ C)
     {Q : TriadicCube d} {a : CoeffFamily d} {s : ℝ}
     {g : Vec d → Vec d} (u : ForcedCubeSolution Q a g)
     (hs : 0 < s) (hs_lt : s < 1) (hg : ForceBesovRegularity Q s g) :
-    Real.sqrt
-      (250 * (s⁻¹) ^ 2 *
-          (lambdaSq Q (s / 2) (MultiscaleExponent.finite 2)
+    Real.sqrt (250 * (s⁻¹) ^ 2 * (lambdaSq Q (s / 2) (MultiscaleExponent.finite 2)
             (publicCoeffField Q a))⁻¹ *
           cubeAverage Q
             (coefficientEnergyDensity (publicCoeffField Q a)
@@ -188,9 +183,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
   let L : ℝ := lambdaSq Q (s / 2) (MultiscaleExponent.finite 2)
     (publicCoeffField Q a)
   let Lpub : ℝ := Ch02.lambdaSq Q (s / 2) (Ch02.MultiscaleExponent.finite 2) a
-  let E : ℝ :=
-    cubeAverage Q
-      (coefficientEnergyDensity (publicCoeffField Q a)
+  let E : ℝ := cubeAverage Q (coefficientEnergyDensity (publicCoeffField Q a)
         (forcedSolutionGradientField u))
   let B : ℝ := cubeBesovPositiveVectorSeminormTwo Q s g
   let D : ℝ :=
@@ -199,9 +192,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
   have hs_half : 0 < s / 2 := by nlinarith
   have hL_nonneg : 0 ≤ L := by
     dsimp [L]
-    exact
-      multiscale_ellipticity_lambdaSq_finite_nonneg
-        Q (s / 2) 2 (publicCoeffField Q a)
+    exact multiscale_ellipticity_lambdaSq_finite_nonneg Q (s / 2) 2 (publicCoeffField Q a)
         (by norm_num : (0 : ℝ) ≤ 2)
         (by positivity : 0 ≤ (s / 2) * (2 : ℝ))
   have hL_inv_nonneg : 0 ≤ L⁻¹ := inv_nonneg.mpr hL_nonneg
@@ -218,14 +209,9 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
   have hD_nonneg : 0 ≤ D := by
     dsimp [D]
     positivity
-  have hD_le :
-      D ≤
-        (d : ℝ) *
-          (Real.rpow (3 : ℝ) ((d : ℝ) + 1) * Real.sqrt 2) := by
+  have hD_le : D ≤ (d : ℝ) * (Real.rpow (3 : ℝ) ((d : ℝ) + 1) * Real.sqrt 2) := by
     dsimp [D]
-    have hpow :
-        Real.rpow (3 : ℝ) ((d : ℝ) + s) ≤
-          Real.rpow (3 : ℝ) ((d : ℝ) + 1) := by
+    have hpow : Real.rpow (3 : ℝ) ((d : ℝ) + s) ≤ Real.rpow (3 : ℝ) ((d : ℝ) + 1) := by
       exact rpow_three_nat_add_le_nat_add_one d hs_le
     have hinner :
         Real.rpow (3 : ℝ) ((d : ℝ) + s) * Real.sqrt 2 ≤
@@ -260,9 +246,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
         Real.sqrt 15000 * (s⁻¹) ^ 2 * L⁻¹ * D * B := by
     exact sqrt_const_mul_fourth_mul_sq_mul_sq_mul_sq
       (by norm_num : (0 : ℝ) ≤ 15000) hL_inv_nonneg hD_nonneg hB_nonneg
-  have henergy_coeff :
-      Real.sqrt 250 * s⁻¹ ≤
-        C * Real.rpow s (-(3 / 2 : ℝ)) := by
+  have henergy_coeff : Real.sqrt 250 * s⁻¹ ≤ C * Real.rpow s (-(3 / 2 : ℝ)) := by
     exact mul_le_mul hC_energy hs_inv_le hs_inv_nonneg hC_nonneg
   have henergy_term :
       Real.sqrt 250 * s⁻¹ * Real.sqrt L⁻¹ * Real.sqrt E ≤
@@ -274,10 +258,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
         C * Real.rpow s (-3 : ℝ) * L⁻¹ * B :=
     poincareForcingTerm_le_fractionalPowerBound hs hs_le hC_nonneg
       hC_force hD_le hL_inv_nonneg hB_nonneg
-  have hsqrtL_public :
-      Real.sqrt L⁻¹ ≤
-        (d : ℝ) *
-          poincareLowerEllipticityFactor Q a (s / 2)
+  have hsqrtL_public : Real.sqrt L⁻¹ ≤ (d : ℝ) * poincareLowerEllipticityFactor Q a (s / 2)
             (Ch02.MultiscaleExponent.finite 2) := by
     simpa [L] using
       sqrt_lambdaSq_publicCoeffField_finite_two_inv_le_dim_mul_poincareLowerEllipticityFactor
@@ -289,9 +270,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
         Q a hs_half
   have henergy_public :
       C * Real.rpow s (-(3 / 2 : ℝ)) * Real.sqrt L⁻¹ * Real.sqrt E ≤
-        C * Real.rpow s (-(3 / 2 : ℝ)) *
-          ((d : ℝ) *
-            poincareLowerEllipticityFactor Q a (s / 2)
+        C * Real.rpow s (-(3 / 2 : ℝ)) * ((d : ℝ) * poincareLowerEllipticityFactor Q a (s / 2)
               (Ch02.MultiscaleExponent.finite 2)) * Real.sqrt E := by
     have hcoeff_nonneg :
         0 ≤ C * Real.rpow s (-(3 / 2 : ℝ)) :=
@@ -313,10 +292,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
             poincareLowerEllipticityFactor Q a (s / 2)
               (Ch02.MultiscaleExponent.finite 2)) * Real.sqrt E) :=
           mul_le_mul_of_nonneg_left htail hcoeff_nonneg
-      _ =
-        C * Real.rpow s (-(3 / 2 : ℝ)) *
-          ((d : ℝ) *
-            poincareLowerEllipticityFactor Q a (s / 2)
+      _ = C * Real.rpow s (-(3 / 2 : ℝ)) * ((d : ℝ) * poincareLowerEllipticityFactor Q a (s / 2)
               (Ch02.MultiscaleExponent.finite 2)) * Real.sqrt E := by ring
   have hforce_public :
       C * Real.rpow s (-3 : ℝ) * L⁻¹ * B ≤
@@ -368,10 +344,7 @@ private theorem coarsePoincareRHSGradientExpanded_le_publicRHS
       C * Real.rpow s (-(3 / 2 : ℝ)) * Real.sqrt L⁻¹ * Real.sqrt E +
         C * Real.rpow s (-3 : ℝ) * L⁻¹ * B :=
         add_le_add henergy_term hforce_term
-    _ ≤
-      C * Real.rpow s (-(3 / 2 : ℝ)) *
-          ((d : ℝ) *
-            poincareLowerEllipticityFactor Q a (s / 2)
+    _ ≤ C * Real.rpow s (-(3 / 2 : ℝ)) * ((d : ℝ) * poincareLowerEllipticityFactor Q a (s / 2)
               (Ch02.MultiscaleExponent.finite 2)) * Real.sqrt E +
         C * Real.rpow s (-3 : ℝ) *
           ((d : ℝ) * Real.rpow Lpub (-1 : ℝ)) * B :=

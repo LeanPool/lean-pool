@@ -458,13 +458,13 @@ private theorem hmeet :
   have hhalf : (s : Real) = 1 / 2 := by
     have hcl : s ∈ closure A := hs.2.1
     have hnint : s ∉ interior A := hs.2.2
-    have hAclosed : IsClosed A := isClosed_Iic.preimage continuous_subtype_val
+    have hAclosed : IsClosed A := isClosed_Iic.preimage continuous_subtypeVal
     have hle : (s : Real) ≤ 1 / 2 := hAclosed.closure_subset hcl
     have hge : 1 / 2 ≤ (s : Real) := by
       by_contra h
       have hlt : (s : Real) < 1 / 2 := lt_of_not_ge h
       have hopen : IsOpen ((Subtype.val : Icc (0 : Real) 1 → Real) ⁻¹' Set.Iio (1 / 2 : Real)) :=
-        isOpen_Iio.preimage continuous_subtype_val
+        isOpen_Iio.preimage continuous_subtypeVal
       have hsub : ((Subtype.val : Icc (0 : Real) 1 → Real) ⁻¹' Set.Iio (1 / 2 : Real)) ⊆ A := by
         intro t ht
         change (t : Real) < 1 / 2 at ht
@@ -1734,14 +1734,10 @@ private theorem hpoly :
     else
       1 - polyba.time ⟨n + m - i.val, by omega⟩ / 2
   have left_eval (j : Fin (m + 1)) :
-      tm ⟨j.val, by omega⟩ = polyab.time j / 2 := (show
-          tm ⟨j.val, by omega⟩ = polyab.time j / 2
-        from by
-          classical
-          have hcond : j.val ≤ m := by omega
-          simp only [tm, dite_eq_left hcond]
-          have hj : (⟨j.val, by omega⟩ : Fin (m + 1)) = j := Fin.ext rfl
-          exact congrArg (fun k : Fin (m + 1) => polyab.time k / 2) hj)
+      tm ⟨j.val, by omega⟩ = polyab.time j / 2 := by
+    have hcond : j.val ≤ m := by omega
+    simp only [tm, dite_eq_left hcond]
+    rfl
   have right_eval (j : Fin n) := ContactDrawingGeometry.right_eval ι a b g polyab polyba j
   have htm_strict := ContactDrawingGeometry.htm_strict ι a b g polyab polyba hnpos left_eval
       right_eval
@@ -1765,10 +1761,8 @@ private theorem hpoly :
     affine_on := ?_
   }⟩
   intro i
-  have hcast : i.castSucc = (⟨i.val, by omega⟩ : Fin (m + n + 1)) := by
-    apply Fin.ext; rfl
-  have hsucc : i.succ = (⟨i.val + 1, by omega⟩ : Fin (m + n + 1)) := by
-    apply Fin.ext; rfl
+  have hcast : i.castSucc = (⟨i.val, by omega⟩ : Fin (m + n + 1)) := Fin.ext rfl
+  have hsucc : i.succ = (⟨i.val + 1, by omega⟩ : Fin (m + n + 1)) := Fin.ext rfl
   by_cases hleftidx : i.val < m
   · let j : Fin m := ⟨i.val, by omega⟩
     let j' : Fin (m + 1) := j.succ
@@ -1839,13 +1833,10 @@ private theorem hpoly :
       rw [← hsucc]
       exact hhi
     have hendIndex : (⟨i.val + 1, by omega⟩ : Fin (m + n + 1)) =
-        ⟨m + 1 + r, by omega⟩ := (show
-            (⟨i.val + 1, by omega⟩ : Fin (m + n + 1)) = ⟨m + 1 + r, by omega⟩
-          from by
-            classical
-            apply Fin.ext
-            dsimp [r]
-            omega)
+        ⟨m + 1 + r, by omega⟩ := by
+      apply Fin.ext
+      dsimp [r]
+      omega
     have hstart : tm ⟨i.val, by omega⟩ =
         1 - polyba.time k.succ / 2 := ContactDrawingGeometry.hstartAt848 ι a b g polyab polyba hnpos
             right_eval htm_mid i hleftidx hr
@@ -1943,9 +1934,9 @@ private theorem full_parameters :
   let A : Set (Icc (0 : Real) 1) := {s | (s : Real) ≤ 1 / 2}
   let f : Icc (0 : Real) 1 → Real × Real := A.piecewise left right
   have hleftc : Continuous left := hgab.comp (hclip_cont.comp (continuous_const.mul
-      continuous_subtype_val))
+      continuous_subtypeVal))
   have hrightc : Continuous right := hgba.comp
-    (hclip_cont.comp (continuous_const.sub (continuous_const.mul continuous_subtype_val)))
+    (hclip_cont.comp (continuous_const.sub (continuous_const.mul continuous_subtypeVal)))
   have hmeet (s : Icc (0 : Real) 1) (hs : s ∈ (Set.univ : Set (Icc (0 : Real) 1)) ∩ frontier A)
       := ContactDrawingGeometry.hmeet ι P D a b g hg1ab
       hg1ba s hs

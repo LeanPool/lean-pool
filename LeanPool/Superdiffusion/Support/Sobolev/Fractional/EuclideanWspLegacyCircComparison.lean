@@ -59,9 +59,9 @@ private theorem legacy_circ_depth_weight_eq_source {d : ℕ} (Q : TriadicCube d)
 private theorem source_weight_eq_legacy_weight_rpow {d : ℕ}
     (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent) (j : ℕ) :
     ENNReal.ofReal
-        (Real.rpow 3 (s.1 * p.exponent.toReal *
+        (Real.rpow 3 (s.val * p.exponent.toReal *
           (((Q.scale - (j : ℤ) : ℤ) : ℝ)))) =
-      (ENNReal.ofReal (cubeBesovCircDepthWeight Q s.1 j)) ^ p.exponent.toReal := by
+      (ENNReal.ofReal (cubeBesovCircDepthWeight Q s.val j)) ^ p.exponent.toReal := by
   rw [legacy_circ_depth_weight_eq_source]
   rw [ENNReal.ofReal_rpow_of_pos
     (Real.rpow_pos_of_pos (by norm_num : (0 : ℝ) < 3) _)]
@@ -76,7 +76,7 @@ private theorem legacy_circ_depth_average_eq_source_block_sum {d : ℕ}
     ENNReal.ofReal (cubeBesovCircDepthAverage Q p.exponent f j) =
       ((descendantsAtDepth Q j).card : ℝ≥0∞)⁻¹ *
         (descendantsAtDepth Q j).attach.sum (fun R =>
-          (ENNReal.ofReal |cubeAverage R.1 f|) ^ p.exponent.toReal) := by
+          (ENNReal.ofReal |cubeAverage R.val f|) ^ p.exponent.toReal) := by
   have hcard : (0 : ℝ) < ((descendantsAtDepth Q j).card : ℝ) := by
     exact_mod_cast Finset.card_pos.mpr (descendantsAtDepth_nonempty Q j)
   unfold cubeBesovCircDepthAverage descendantsAverage
@@ -98,15 +98,15 @@ theorem cubeEuclideanNegativeBesovScalarDepthEnergy_eq_legacy {d : ℕ}
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) (i : Fin d) (j : ℕ) :
     cubeEuclideanNegativeBesovScalarDepthEnergy Q s p F i j =
       (ENNReal.ofReal
-        (cubeBesovCircDepthSeminorm Q s.1 p.exponent (fun x => F.toField x i) j)) ^
+        (cubeBesovCircDepthSeminorm Q s.val p.exponent (fun x => F.toField x i) j)) ^
         p.exponent.toReal := by
   classical
   have hsource : Q.scale - (j : ℤ) ≤ Q.scale := by omega
   have hdepth : (Q.scale - (Q.scale - (j : ℤ))).toNat = j := by omega
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
-  have hweight : 0 ≤ cubeBesovCircDepthWeight Q s.1 j :=
-    cubeBesovCircDepthWeight_nonneg Q s.1 j
+  have hweight : 0 ≤ cubeBesovCircDepthWeight Q s.val j :=
+    cubeBesovCircDepthWeight_nonneg Q s.val j
   have havg : 0 ≤ cubeBesovCircDepthAverage Q p.exponent
       (fun x => F.toField x i) j :=
     cubeBesovCircDepthAverage_nonneg Q p.exponent (fun x => F.toField x i) j
@@ -131,7 +131,7 @@ theorem cubeEuclideanNegativeBesovScalarPartialENorm_succ_eq_legacy {d : ℕ}
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) (i : Fin d) (N : ℕ) :
     cubeEuclideanNegativeBesovScalarPartialENorm Q s p F i (N + 1) =
       ENNReal.ofReal
-        (cubeBesovCircPartialNorm Q s.1 p.exponent p.exponent
+        (cubeBesovCircPartialNorm Q s.val p.exponent p.exponent
           N (fun x => F.toField x i)) := by
   have hp : 0 < p.exponent.toReal :=
     ENNReal.toReal_pos (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne
@@ -145,15 +145,15 @@ theorem cubeEuclideanNegativeBesovScalarPartialENorm_succ_eq_legacy {d : ℕ}
       intro j hj
       rw [← ENNReal.ofReal_rpow_of_nonneg]
       · exact cubeEuclideanNegativeBesovScalarDepthEnergy_eq_legacy Q s p F i j
-      · exact cubeBesovCircDepthSeminorm_nonneg Q s.1 p.exponent
+      · exact cubeBesovCircDepthSeminorm_nonneg Q s.val p.exponent
           (fun x => F.toField x i) j
       · exact hp.le
     · intro j _
       exact Real.rpow_nonneg
-        (cubeBesovCircDepthSeminorm_nonneg Q s.1 p.exponent
+        (cubeBesovCircDepthSeminorm_nonneg Q s.val p.exponent
           (fun x => F.toField x i) j) _
   · exact Finset.sum_nonneg fun j _ => Real.rpow_nonneg
-      (cubeBesovCircDepthSeminorm_nonneg Q s.1 p.exponent
+      (cubeBesovCircDepthSeminorm_nonneg Q s.val p.exponent
         (fun x => F.toField x i) j) _
   · exact inv_nonneg.mpr hp.le
 
@@ -163,7 +163,7 @@ theorem ennreal_ofReal_cubeBesovCircPartialNorm_le_cubeEuclideanNegativeBesovESe
     {d : ℕ} (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent)
     (F : CubeEuclideanLpField Q FiniteLpExponent.two) (i : Fin d) (N : ℕ) :
     ENNReal.ofReal
-        (cubeBesovCircPartialNorm Q s.1 p.exponent p.exponent
+        (cubeBesovCircPartialNorm Q s.val p.exponent p.exponent
           N (fun x => F.toField x i)) ≤
       cubeEuclideanNegativeBesovESeminorm Q s p F := by
   rw [← cubeEuclideanNegativeBesovScalarPartialENorm_succ_eq_legacy Q s p F i N]

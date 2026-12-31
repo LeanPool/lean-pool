@@ -35,7 +35,7 @@ theorem toHolderBesov_lipschitzWith (η : NegExponent) :
   rw [dist_eq_norm (toHolderBesov η f) (toHolderBesov η g),
     ← toHolderBesov_sub η f g, norm_toHolderBesov, dist_eq_norm f g]
   rw [← ENNReal.toReal_ofReal (norm_nonneg (f - g)), ofReal_norm]
-  exact ENNReal.toReal_mono eNorm_ne_top (holderBesovENorm_le η.2.le (f - g))
+  exact ENNReal.toReal_mono eNorm_ne_top (holderBesovENorm_le η.property.le (f - g))
 
 end RegularityStructures.Phi43
 

@@ -51,7 +51,7 @@ theorem exists_clockwise_enumeration (hne : Ω.bar.Nonempty) :
   obtain ⟨w₀, hw₀⟩ := hne
   obtain ⟨L, hL_len, hL_set, _, hL_cw⟩ :=
     Ω.exists_isClockwiseSeq_of_subset_bar Subset.rfl hw₀
-  let t : Fin Ω.bar.ncard → α := fun i => L[i.1]'(by omega)
+  let t : Fin Ω.bar.ncard → α := fun i => L[i.val]'(by omega)
   have hofFn : List.ofFn t = L := by
     apply List.ext_getElem
     · simp [hL_len]
@@ -65,7 +65,7 @@ theorem exists_clockwise_enumeration (hne : Ω.bar.Nonempty) :
     refine Subset.antisymm ?_ ?_
     · rintro _ ⟨i, rfl⟩
       rw [← hL_set, mem_ofPred_eq, List.mem_iff_getElem]
-      exact ⟨i.1, by omega, rfl⟩
+      exact ⟨i.val, by omega, rfl⟩
     · intro x hx
       rw [← hL_set, mem_ofPred_eq, List.mem_iff_getElem] at hx
       rcases hx with ⟨i, hi, rfl⟩
@@ -74,11 +74,11 @@ theorem exists_clockwise_enumeration (hne : Ω.bar.Nonempty) :
 
 /-- The prefix set `A_j = {t_0, …, t_{j-1}}` of an enumeration `t : Fin n → α`. -/
 def prefixSet {n : ℕ} (t : Fin n → α) (j : ℕ) : Set α :=
-  {x : α | ∃ i : Fin n, i.1 < j ∧ t i = x}
+  {x : α | ∃ i : Fin n, i.val < j ∧ t i = x}
 
 /-- The suffix set `B_j = {t_j, …, t_{n-1}}` of an enumeration `t : Fin n → α`. -/
 def suffixSet {n : ℕ} (t : Fin n → α) (j : ℕ) : Set α :=
-  {x : α | ∃ i : Fin n, j ≤ i.1 ∧ t i = x}
+  {x : α | ∃ i : Fin n, j ≤ i.val ∧ t i = x}
 
 @[simp]
 theorem prefixSet_zero {n : ℕ} (t : Fin n → α) :
@@ -95,7 +95,7 @@ theorem prefixSet_all {n : ℕ} (t : Fin n → α) :
     prefixSet t n = range t := by
   ext x
   simp only [prefixSet, mem_ofPred_eq, mem_range]
-  exact ⟨fun ⟨i, _, hi⟩ => ⟨i, hi⟩, fun ⟨i, hi⟩ => ⟨i, i.2, hi⟩⟩
+  exact ⟨fun ⟨i, _, hi⟩ => ⟨i, hi⟩, fun ⟨i, hi⟩ => ⟨i, i.isLt, hi⟩⟩
 
 @[simp]
 theorem suffixSet_all {n : ℕ} (t : Fin n → α) :
@@ -116,11 +116,11 @@ theorem suffixSet_anti {n : ℕ} (t : Fin n → α) {i j : ℕ} (hij : i ≤ j) 
   exact ⟨r, Nat.le_trans hij hr, rfl⟩
 
 theorem mem_prefixSet_succ {n : ℕ} (t : Fin n → α) (i : Fin n) :
-    t i ∈ prefixSet t (i.1 + 1) :=
-  ⟨i, Nat.lt_succ_self i.1, rfl⟩
+    t i ∈ prefixSet t (i.val + 1) :=
+  ⟨i, Nat.lt_succ_self i.val, rfl⟩
 
 theorem mem_suffixSet_self {n : ℕ} (t : Fin n → α) (i : Fin n) :
-    t i ∈ suffixSet t i.1 :=
+    t i ∈ suffixSet t i.val :=
   ⟨i, le_rfl, rfl⟩
 
 theorem prefixSet_union_suffixSet {n : ℕ} (t : Fin n → α) (j : ℕ) :
@@ -130,7 +130,7 @@ theorem prefixSet_union_suffixSet {n : ℕ} (t : Fin n → α) (j : ℕ) :
   constructor
   · rintro (⟨i, _, rfl⟩ | ⟨i, _, rfl⟩) <;> exact ⟨i, rfl⟩
   · rintro ⟨i, rfl⟩
-    rcases lt_or_ge i.1 j with hlt | hge
+    rcases lt_or_ge i.val j with hlt | hge
     · exact Or.inl ⟨i, hlt, rfl⟩
     · exact Or.inr ⟨i, hge, rfl⟩
 
@@ -156,16 +156,16 @@ theorem isFence_prefixSet_suffixSet {n : ℕ} {t : Fin n → α}
   -- Helper: if `i₁ < i₂ < k₁` and `i₁ < i₂ < k₂` with `k₁ ≠ k₂`, then `{t i₁, t i₂}` does not
   -- cross `{t k₁, t k₂}`.
   have hno_cross_ord : ∀ (i₁ i₂ k₁ k₂ : Fin n),
-      i₁.1 < i₂.1 → i₂.1 < k₁.1 → i₂.1 < k₂.1 → k₁ ≠ k₂ →
+      i₁.val < i₂.val → i₂.val < k₁.val → i₂.val < k₂.val → k₁ ≠ k₂ →
       ¬ Ω.Crosses (t i₁) (t i₂) (t k₁) (t k₂) := by
     intro i₁ i₂ k₁ k₂ hi12 hik1 hik2 hk12 hcr
     have hlen : (List.ofFn t).length = n := List.length_ofFn
     have h_k1_in : t k₁ ∈ Ω.interval (t i₂) (t i₁) := by
-      have h := Ω.mem_interval_of_lt hcw hi12 hik1 (by rw [hlen]; exact k₁.2)
+      have h := Ω.mem_interval_of_lt hcw hi12 hik1 (by rw [hlen]; exact k₁.isLt)
       simp only [List.getElem_ofFn] at h
       exact Ω.mem_interval_rotate_left h
     have h_k2_in : t k₂ ∈ Ω.interval (t i₂) (t i₁) := by
-      have h := Ω.mem_interval_of_lt hcw hi12 hik2 (by rw [hlen]; exact k₂.2)
+      have h := Ω.mem_interval_of_lt hcw hi12 hik2 (by rw [hlen]; exact k₂.isLt)
       simp only [List.getElem_ofFn] at h
       exact Ω.mem_interval_rotate_left h
     rcases Ω.crosses_iff_interval.mp hcr with ⟨h1, _⟩ | ⟨h1, _⟩
@@ -489,18 +489,18 @@ theorem isLinearDecomposition_of_nested_separations {n k : ℕ}
     (hpref : ∀ j ≤ n, CyclicPerm.prefixSet t j ⊆ V(Y j))
     (hsuff : ∀ j ≤ n, CyclicPerm.suffixSet t j ⊆ V(Z j))
     (hdepth : ∀ j, 1 ≤ j → j < n → (V(Y j) ∩ V(Z j)).ncard ≤ k) :
-    let X : Fin n → Graph α β := fun i => subgraphInter S.G (Y (i.1 + 1)) (Z i.1)
+    let X : Fin n → Graph α β := fun i => subgraphInter S.G (Y (i.val + 1)) (Z i.val)
     S.IsLinearDecomposition t X ∧
       ∀ i i' : Fin n, i < i' → (V(X i) ∩ V(X i')).ncard ≤ k := by
   intro X
   have hX_le_G : ∀ i : Fin n, X i ≤ S.G := fun i =>
-    subgraphInter_le (hsep (i.1 + 1) (by omega)).1
-  have hX_le_Y : ∀ i : Fin n, X i ≤ Y (i.1 + 1) := fun i =>
-    subgraphInter_le_left (hsep (i.1 + 1) (by omega)).1 (hsep i.1 (by omega)).2.1
-  have hX_le_Z : ∀ i : Fin n, X i ≤ Z i.1 := fun i =>
-    subgraphInter_le_right (hsep (i.1 + 1) (by omega)).1 (hsep i.1 (by omega)).2.1
+    subgraphInter_le (hsep (i.val + 1) (by omega)).1
+  have hX_le_Y : ∀ i : Fin n, X i ≤ Y (i.val + 1) := fun i =>
+    subgraphInter_le_left (hsep (i.val + 1) (by omega)).1 (hsep i.val (by omega)).2.1
+  have hX_le_Z : ∀ i : Fin n, X i ≤ Z i.val := fun i =>
+    subgraphInter_le_right (hsep (i.val + 1) (by omega)).1 (hsep i.val (by omega)).2.1
   -- Condition (i): `⋃_{i} X_i = S.G`.
-  have hV_cover : ∀ m ≤ n, ∀ v ∈ V(Y m), ∃ i : Fin n, i.1 < m ∧ v ∈ V(X i) := by
+  have hV_cover : ∀ m ≤ n, ∀ v ∈ V(Y m), ∃ i : Fin n, i.val < m ∧ v ∈ V(X i) := by
     intro m
     induction m with
     | zero =>
@@ -516,7 +516,7 @@ theorem isLinearDecomposition_of_nested_separations {n k : ℕ}
         have hv_union : v ∈ V(Y m) ∪ V(Z m) := (hsep m (by omega)).2.2.1.symm ▸ hvG
         have hvZm : v ∈ V(Z m) := hv_union.resolve_left hv_m
         exact ⟨⟨m, hm⟩, Nat.lt_succ_self m, hv, hvZm⟩
-  have hE_cover : ∀ m ≤ n, ∀ e ∈ E(Y m), ∃ i : Fin n, i.1 < m ∧ e ∈ E(X i) := by
+  have hE_cover : ∀ m ≤ n, ∀ e ∈ E(Y m), ∃ i : Fin n, i.val < m ∧ e ∈ E(X i) := by
     intro m
     induction m with
     | zero =>
@@ -554,37 +554,37 @@ theorem isLinearDecomposition_of_nested_separations {n k : ℕ}
   -- Condition (ii): For `i < i'`, `Disjoint E(X i) E(X i')`.
   have hedge_disj : ∀ i i' : Fin n, i < i' → Disjoint E(X i) E(X i') := by
     intro i i' hii'
-    have h1 : E(X i) ⊆ E(Y (i.1 + 1)) := (hX_le_Y i).edgeSet_mono
-    have h2 : E(X i') ⊆ E(Z (i.1 + 1)) :=
+    have h1 : E(X i) ⊆ E(Y (i.val + 1)) := (hX_le_Y i).edgeSet_mono
+    have h2 : E(X i') ⊆ E(Z (i.val + 1)) :=
       (hX_le_Z i').edgeSet_mono.trans
-        (hZ_anti (i.1 + 1) i'.1 (by omega) (by omega)).edgeSet_mono
-    exact (hsep (i.1 + 1) (by omega)).2.2.2.2.mono h1 h2
+        (hZ_anti (i.val + 1) i'.val (by omega) (by omega)).edgeSet_mono
+    exact (hsep (i.val + 1) (by omega)).2.2.2.2.mono h1 h2
   -- Condition (iii): For `i : Fin n`, `t i ∈ V(X i)`.
   have hmem_V : ∀ i : Fin n, t i ∈ V(X i) := fun i =>
-    ⟨hpref (i.1 + 1) (by omega) (CyclicPerm.mem_prefixSet_succ t i),
-      hsuff i.1 (by omega) (CyclicPerm.mem_suffixSet_self t i)⟩
+    ⟨hpref (i.val + 1) (by omega) (CyclicPerm.mem_prefixSet_succ t i),
+      hsuff i.val (by omega) (CyclicPerm.mem_suffixSet_self t i)⟩
   -- Condition (iv): For `i ≤ i' ≤ i''`, `subgraphInter S.G (X i) (X i'') ≤ X i'`.
   have hinter_le : ∀ i i' i'' : Fin n, i ≤ i' → i' ≤ i'' →
       subgraphInter S.G (X i) (X i'') ≤ X i' := by
     intro i i' i'' hii' hi'i''
-    have hle₁ : subgraphInter S.G (X i) (X i'') ≤ Y (i'.1 + 1) :=
+    have hle₁ : subgraphInter S.G (X i) (X i'') ≤ Y (i'.val + 1) :=
       (subgraphInter_le_left (hX_le_G i) (hX_le_G i'')).trans
-        ((hX_le_Y i).trans (hY_mono (i.1 + 1) (i'.1 + 1) (by omega) (by omega)))
-    have hle₂ : subgraphInter S.G (X i) (X i'') ≤ Z i'.1 :=
+        ((hX_le_Y i).trans (hY_mono (i.val + 1) (i'.val + 1) (by omega) (by omega)))
+    have hle₂ : subgraphInter S.G (X i) (X i'') ≤ Z i'.val :=
       (subgraphInter_le_right (hX_le_G i) (hX_le_G i'')).trans
-        ((hX_le_Z i'').trans (hZ_anti i'.1 i''.1 (by omega) (by omega)))
-    exact le_subgraphInter (hsep (i'.1 + 1) (by omega)).1 (hsep i'.1 (by omega)).2.1 hle₁ hle₂
+        ((hX_le_Z i'').trans (hZ_anti i'.val i''.val (by omega) (by omega)))
+    exact le_subgraphInter (hsep (i'.val + 1) (by omega)).1 (hsep i'.val (by omega)).2.1 hle₁ hle₂
   -- Depth bound: For `i < i'`, `(V(X i) ∩ V(X i')).ncard ≤ k`.
   have hdepth_le : ∀ i i' : Fin n, i < i' → (V(X i) ∩ V(X i')).ncard ≤ k := by
     intro i i' hii'
-    have hsub : V(X i) ∩ V(X i') ⊆ V(Y (i.1 + 1)) ∩ V(Z (i.1 + 1)) :=
+    have hsub : V(X i) ∩ V(X i') ⊆ V(Y (i.val + 1)) ∩ V(Z (i.val + 1)) :=
       inter_subset_inter (hX_le_Y i).vertexSet_mono
         ((hX_le_Z i').vertexSet_mono.trans
-          (hZ_anti (i.1 + 1) i'.1 (by omega) (by omega)).vertexSet_mono)
-    have hfin : (V(Y (i.1 + 1)) ∩ V(Z (i.1 + 1))).Finite :=
-      S.finite_V.subset (inter_subset_left.trans (hsep (i.1 + 1) (by omega)).1.vertexSet_mono)
+          (hZ_anti (i.val + 1) i'.val (by omega) (by omega)).vertexSet_mono)
+    have hfin : (V(Y (i.val + 1)) ∩ V(Z (i.val + 1))).Finite :=
+      S.finite_V.subset (inter_subset_left.trans (hsep (i.val + 1) (by omega)).1.vertexSet_mono)
     exact (Set.ncard_le_ncard hsub hfin).trans
-      (hdepth (i.1 + 1) (by omega) (by omega))
+      (hdepth (i.val + 1) (by omega) (by omega))
   exact ⟨⟨hinj, hrange, hcw, hX_le_G, hunion_eq, hedge_disj, hmem_V, hinter_le⟩, hdepth_le⟩
 
 /-! ## Main Theorem: Graph Minors IX, (8.1) -/
@@ -705,7 +705,7 @@ theorem theorem_8_1_proof (S : Society α β) (hne : S.Ω.bar.Nonempty ∨ S.G =
       intro j hj1 hjn
       rw [hY_mid j hj1 hjn, hZ_mid j hj1 hjn, hcard_raw j]
       exact hk_le j
-    exact ⟨n, t, fun i => subgraphInter S.G (Y (i.1 + 1)) (Z i.1),
+    exact ⟨n, t, fun i => subgraphInter S.G (Y (i.val + 1)) (Z i.val),
       S.isLinearDecomposition_of_nested_separations hinj hrange hcw
         hY0 hYn hsep hY_mono hZ_anti hpref hsuff hdepth⟩
   · -- Degenerate case: `S.Ω.bar = ∅` and `S.G = ⊥`.

@@ -68,8 +68,10 @@ theorem eLpNorm_weakSolution_le (Op : FullEllipticOp (n + 1))
   have hlam : 0 < Op.lam := Op.lam_pos
   refine ⟨sobolevConstOfLe Ω q * (n + 1) * ((CP + 1) / Op.lam), by positivity,
     fun f u hu => ?_⟩
-  have hSob := eLpNorm_le_of_mem_H01_of_isBounded (d := n + 1) hΩm hΩb hd hq u.2
-  refine ⟨memLp_of_mem_H01 hSob, ?_⟩
+  have hSob := eLpNorm_le_of_mem_H01_of_isBounded (d := n + 1) hΩm hΩb hd hq u.property
+  have : IsFiniteMeasure (volume.restrict Ω) :=
+    ⟨by rw [Measure.restrict_apply_univ]; exact hΩb.measure_lt_top⟩
+  refine ⟨memLp_iff_eLpNorm_of_isFiniteMeasure.mpr (memLp_of_mem_H01 hSob), ?_⟩
   -- The energy bound on the solution, from the existence theorem.
   have hen : ‖u‖ ≤ (CP + 1) / Op.lam * ‖f‖ := (hsol f).2 u hu
   have hfnn : (0 : ℝ) ≤ ‖f‖ := norm_nonneg _

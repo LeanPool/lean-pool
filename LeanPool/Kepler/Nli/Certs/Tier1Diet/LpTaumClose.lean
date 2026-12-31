@@ -1381,17 +1381,15 @@ private theorem fold_d1_prelude :
       hfold0 hfS) hfu1) hfu2) hfinv) hfd41) hfd42) hfd43,
     hlenD43, hinvD43, hgetS_d43, hget_inv1, hget_inv2, hget_d41, hget_d42, hget_d43⟩
 
-private theorem fold_d1_gradient_core
+/-- The first fourteen steps of the gradient fold. -/
+private theorem fold_d1_gradient_head
     (accD43 : List ((Fin 6 → ℝ) → ℝ))
     (hlenD43 : accD43.length = 70) (hinvD43 : LpPreludeInv accD43)
     (hgetS_d43 : idxGetG accD43 28 = some sumX)
     (hget_inv1 : idxGetG accD43 41 = some d1FirstInverse)
     (hget_inv2 : idxGetG accD43 42 = some d1SecondInverse)
     (hget_d41 : idxGetG accD43 51 = some d1FirstDelta)
-    (hget_d42 : idxGetG accD43 60 = some d1SecondDelta)
-    (hget_d43 : idxGetG accD43 69 = some d1ThirdDelta)
-    (g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15 g16 g17 g18 g19
-      g20 g21 g22 g23 g24 g25 g26 g27 g28 g29 : (Fin 6 → ℝ) → ℝ)
+    (g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 : (Fin 6 → ℝ) → ℝ)
     (h_g0 : g0 = fun x => (x 0 * x 0) * 3)
     (h_g1 : g1 = fun x => (x 3 * x 3) * 3)
     (h_g2 : g2 = fun x => sumX x - g0 x)
@@ -1405,43 +1403,18 @@ private theorem fold_d1_gradient_core
     (h_g10 : g10 = fun x => g9 x * d1SecondInverse x)
     (h_g11 : g11 = fun x => g7 x + g10 x)
     (h_g12 : g12 = fun x => d1FirstDelta x * g11 x)
-    (h_g13 : g13 = fun x => g4 x + g12 x)
-    (h_g14 : g14 = fun x => (x 1)⁻¹)
-    (h_g15 : g15 = fun x => x 0 * g14 x)
-    (h_g16 : g16 = fun x => (x 1 * x 1) - (x 2 * x 2))
-    (h_g17 : g17 = fun x => g16 x + (x 3 * x 3))
-    (h_g18 : g18 = fun x => 0 - g17 x)
-    (h_g19 : g19 = fun x => d1SecondDelta x * g7 x)
-    (h_g20 : g20 = fun x => g18 x + g19 x)
-    (h_g21 : g21 = fun x => g15 x * g20 x)
-    (h_g22 : g22 = fun x => (x 2)⁻¹)
-    (h_g23 : g23 = fun x => x 0 * g22 x)
-    (h_g24 : g24 = fun x => (x 2 * x 2) - (x 1 * x 1))
-    (h_g25 : g25 = fun x => g24 x + (x 3 * x 3))
-    (h_g26 : g26 = fun x => 0 - g25 x)
-    (h_g27 : g27 = fun x => d1ThirdDelta x * g10 x)
-    (h_g28 : g28 = fun x => g26 x + g27 x)
-    (h_g29 : g29 = fun x => g23 x * g28 x) :
-     FoldI evalLpFunI
-      [mk2 4 6 15, mk2 4 9 15, mk2 3 28 70, mk2 3 72 71, mk2 3 12 73,
-       mk2 2 7 11, mk2 3 75 6, mk2 4 76 41,
-       mk2 2 8 10, mk2 3 78 6, mk2 4 79 42,
-       mk2 2 77 80, mk2 4 51 81, mk2 2 74 82,
-       mk2 5 1 0, mk2 4 0 84, mk2 3 7 8, mk2 2 86 9, mk2 3 12 87,
-       mk2 4 60 77, mk2 2 88 89, mk2 4 85 90,
-       mk2 5 2 0, mk2 4 0 92, mk2 3 8 7, mk2 2 94 9, mk2 3 12 95,
-       mk2 4 69 80, mk2 2 96 97, mk2 4 93 98] accD43 =
-      some ([g29, g28, g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14,
-       g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) := by
+    (h_g13 : g13 = fun x => g4 x + g12 x) :
+    FoldI evalLpFunI
+      [mk2 4 6 15, mk2 4 9 15, mk2 3 28 70, mk2 3 72 71, mk2 3 12 73, mk2 2 7 11, mk2 3 75 6,
+       mk2 4 76 41, mk2 2 8 10, mk2 3 78 6, mk2 4 79 42, mk2 2 77 80,
+       mk2 4 51 81, mk2 2 74 82] accD43 =
+      some ([g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) := by
   have hgo : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < 70 →
       idxGetG (m ++ accD43) idx = idxGetG accD43 idx := fun m idx hi =>
     idxGetG_append m accD43 idx (by rw [hlenD43]; exact hi)
   have hgx : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6) (k : Nat), k = 6 + j.val →
       idxGetG (m ++ accD43) k = some (fun x => x j * x j) := fun m j k hk => by
     subst hk; rw [hgo m (6 + j.val) (by omega)]; exact hinvD43.hx j
-  have hgy : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6) (k : Nat), k = j.val →
-      idxGetG (m ++ accD43) k = some (fun x => x j) := fun m j k hk => by
-    subst hk; rw [hgo m j.val (by omega)]; exact hinvD43.hy j
   have step : ∀ (f : (Fin 6 → ℝ) → ℝ) (p q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
       (hm : m = p ++ f :: q := by rfl) →
       idxGetG (m ++ accD43) (70 + q.length) = some f := fun f p q _ hm => by
@@ -1511,6 +1484,79 @@ private theorem fold_d1_gradient_core
     [g3, g2, g1, g0].length from rfl, step g4 [g12, g11, g10, g9, g8, g7, g6, g5] _, show (82 :
     Nat) = 70 + [g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g12 _,
     h_g13]
+  exact fold_cons_eq c0 (fold_cons_eq c1 (fold_cons_eq c2 (fold_cons_eq c3 (fold_cons_eq c4
+    (fold_cons_eq c5 (fold_cons_eq c6 (fold_cons_eq c7 (fold_cons_eq c8 (fold_cons_eq c9
+    (fold_cons_eq c10 (fold_cons_eq c11 (fold_cons_eq c12 (fold_cons_eq c13 rfl)))))))))))))
+
+private theorem fold_d1_gradient_core
+    (accD43 : List ((Fin 6 → ℝ) → ℝ))
+    (hlenD43 : accD43.length = 70) (hinvD43 : LpPreludeInv accD43)
+    (hgetS_d43 : idxGetG accD43 28 = some sumX)
+    (hget_inv1 : idxGetG accD43 41 = some d1FirstInverse)
+    (hget_inv2 : idxGetG accD43 42 = some d1SecondInverse)
+    (hget_d41 : idxGetG accD43 51 = some d1FirstDelta)
+    (hget_d42 : idxGetG accD43 60 = some d1SecondDelta)
+    (hget_d43 : idxGetG accD43 69 = some d1ThirdDelta)
+    (g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15 g16 g17 g18 g19
+      g20 g21 g22 g23 g24 g25 g26 g27 g28 g29 : (Fin 6 → ℝ) → ℝ)
+    (h_g0 : g0 = fun x => (x 0 * x 0) * 3)
+    (h_g1 : g1 = fun x => (x 3 * x 3) * 3)
+    (h_g2 : g2 = fun x => sumX x - g0 x)
+    (h_g3 : g3 = fun x => g2 x - g1 x)
+    (h_g4 : g4 = fun x => 0 - g3 x)
+    (h_g5 : g5 = fun x => (x 1 * x 1) + (x 5 * x 5))
+    (h_g6 : g6 = fun x => g5 x - (x 0 * x 0))
+    (h_g7 : g7 = fun x => g6 x * d1FirstInverse x)
+    (h_g8 : g8 = fun x => (x 2 * x 2) + (x 4 * x 4))
+    (h_g9 : g9 = fun x => g8 x - (x 0 * x 0))
+    (h_g10 : g10 = fun x => g9 x * d1SecondInverse x)
+    (h_g11 : g11 = fun x => g7 x + g10 x)
+    (h_g12 : g12 = fun x => d1FirstDelta x * g11 x)
+    (h_g13 : g13 = fun x => g4 x + g12 x)
+    (h_g14 : g14 = fun x => (x 1)⁻¹)
+    (h_g15 : g15 = fun x => x 0 * g14 x)
+    (h_g16 : g16 = fun x => (x 1 * x 1) - (x 2 * x 2))
+    (h_g17 : g17 = fun x => g16 x + (x 3 * x 3))
+    (h_g18 : g18 = fun x => 0 - g17 x)
+    (h_g19 : g19 = fun x => d1SecondDelta x * g7 x)
+    (h_g20 : g20 = fun x => g18 x + g19 x)
+    (h_g21 : g21 = fun x => g15 x * g20 x)
+    (h_g22 : g22 = fun x => (x 2)⁻¹)
+    (h_g23 : g23 = fun x => x 0 * g22 x)
+    (h_g24 : g24 = fun x => (x 2 * x 2) - (x 1 * x 1))
+    (h_g25 : g25 = fun x => g24 x + (x 3 * x 3))
+    (h_g26 : g26 = fun x => 0 - g25 x)
+    (h_g27 : g27 = fun x => d1ThirdDelta x * g10 x)
+    (h_g28 : g28 = fun x => g26 x + g27 x)
+    (h_g29 : g29 = fun x => g23 x * g28 x) :
+     FoldI evalLpFunI
+      [mk2 4 6 15, mk2 4 9 15, mk2 3 28 70, mk2 3 72 71, mk2 3 12 73,
+       mk2 2 7 11, mk2 3 75 6, mk2 4 76 41,
+       mk2 2 8 10, mk2 3 78 6, mk2 4 79 42,
+       mk2 2 77 80, mk2 4 51 81, mk2 2 74 82,
+       mk2 5 1 0, mk2 4 0 84, mk2 3 7 8, mk2 2 86 9, mk2 3 12 87,
+       mk2 4 60 77, mk2 2 88 89, mk2 4 85 90,
+       mk2 5 2 0, mk2 4 0 92, mk2 3 8 7, mk2 2 94 9, mk2 3 12 95,
+       mk2 4 69 80, mk2 2 96 97, mk2 4 93 98] accD43 =
+      some ([g29, g28, g27, g26, g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14,
+       g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43) := by
+  have hgo : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (idx : Nat), idx < 70 →
+      idxGetG (m ++ accD43) idx = idxGetG accD43 idx := fun m idx hi =>
+    idxGetG_append m accD43 idx (by rw [hlenD43]; exact hi)
+  have hgx : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6) (k : Nat), k = 6 + j.val →
+      idxGetG (m ++ accD43) k = some (fun x => x j * x j) := fun m j k hk => by
+    subst hk; rw [hgo m (6 + j.val) (by omega)]; exact hinvD43.hx j
+  have hgy : ∀ (m : List ((Fin 6 → ℝ) → ℝ)) (j : Fin 6) (k : Nat), k = j.val →
+      idxGetG (m ++ accD43) k = some (fun x => x j) := fun m j k hk => by
+    subst hk; rw [hgo m j.val (by omega)]; exact hinvD43.hy j
+  have step : ∀ (f : (Fin 6 → ℝ) → ℝ) (p q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
+      (hm : m = p ++ f :: q := by rfl) →
+      idxGetG (m ++ accD43) (70 + q.length) = some f := fun f p q _ hm => by
+    rw [← hlenD43]; exact get_in_m_lp p q accD43 f hm
+  have hd : ∀ (f : (Fin 6 → ℝ) → ℝ) (q : List ((Fin 6 → ℝ) → ℝ)) {m : List ((Fin 6 → ℝ) → ℝ)},
+      (hm : m = f :: q := by rfl) →
+      idxGetG (m ++ accD43) (70 + q.length) = some f := fun f q _ hm => by
+    rw [← hlenD43]; exact get_head_lp f q accD43 hm
   have c14 : evalLpFunI ([g13, g12, g11, g10, g9, g8, g7, g6, g5, g4, g3, g2, g1, g0] ++ accD43)
     (mk2 5 1 0) = some g14 := by
     simp only [evalLpFunI, evalLpFun, mk2]
@@ -1605,13 +1651,15 @@ private theorem fold_d1_gradient_core
     g0].length from rfl, step g23 [g28, g27, g26, g25, g24] _, show (98 : Nat) = 70 + [g27, g26,
     g25, g24, g23, g22, g21, g20, g19, g18, g17, g16, g15, g14, g13, g12, g11, g10, g9, g8, g7,
     g6, g5, g4, g3, g2, g1, g0].length from rfl, hd g28 _, h_g29]
-  exact fold_cons_eq c0 (fold_cons_eq c1 (fold_cons_eq c2 (fold_cons_eq c3 (fold_cons_eq c4
-    (fold_cons_eq c5 (fold_cons_eq c6 (fold_cons_eq c7 (fold_cons_eq c8 (fold_cons_eq c9
-    (fold_cons_eq c10 (fold_cons_eq c11 (fold_cons_eq c12 (fold_cons_eq c13 (fold_cons_eq c14
-    (fold_cons_eq c15 (fold_cons_eq c16 (fold_cons_eq c17 (fold_cons_eq c18 (fold_cons_eq c19
-    (fold_cons_eq c20 (fold_cons_eq c21 (fold_cons_eq c22 (fold_cons_eq c23 (fold_cons_eq c24
-    (fold_cons_eq c25 (fold_cons_eq c26 (fold_cons_eq c27 (fold_cons_eq c28 (fold_cons_eq c29
-      rfl)))))))))))))))))))))))))))))
+  have hhead := fold_d1_gradient_head accD43 hlenD43 hinvD43 hgetS_d43 hget_inv1 hget_inv2 hget_d41
+    g0 g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 h_g0 h_g1 h_g2 h_g3 h_g4 h_g5 h_g6 h_g7 h_g8 h_g9
+    h_g10 h_g11 h_g12 h_g13
+  have hall := fold_append_chain hhead (fold_cons_eq c14 (fold_cons_eq c15 (fold_cons_eq c16
+    (fold_cons_eq c17 (fold_cons_eq c18 (fold_cons_eq c19 (fold_cons_eq c20 (fold_cons_eq c21
+    (fold_cons_eq c22 (fold_cons_eq c23 (fold_cons_eq c24 (fold_cons_eq c25 (fold_cons_eq c26
+    (fold_cons_eq c27 (fold_cons_eq c28 (fold_cons_eq (rest := []) c29
+      rfl))))))))))))))))
+  exact hall
 
 private noncomputable def d1GradientFirst (x : Fin 6 → ℝ) : ℝ :=
   -(-2 * (x 0 * x 0) + x 1 * x 1 + x 2 * x 2 - 2 * (x 3 * x 3) + x 4 * x 4 + x 5 * x 5) +

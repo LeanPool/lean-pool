@@ -984,7 +984,8 @@ lemma InvL.move (h : InvL P p J V) {δ : ℝ} (hδ : 0 < δ) {z : ℍ} (hz : z �
     rw [dist_comm] at this
     exact this.trans (by gcongr)
   have h8 : Real.exp (3 / 2) * Real.exp (3 / 2) ≤ 20.09 := by
-    rw [← Real.exp_add, show (3 / 2 + 3 / 2 : ℝ) = ((3 : ℕ) : ℝ) * 1 by norm_num, Real.exp_nat_mul]
+    rw [← Real.exp_add, show (3 / 2 + 3 / 2 : ℝ) = ((3 : ℕ) : ℝ) * 1 by norm_num,
+        Real.exp_natCast_mul]
     have := Real.exp_one_lt_d9
     calc Real.exp 1 ^ 3 ≤ 2.7182818286 ^ 3 := by gcongr
       _ ≤ 20.09 := by norm_num
@@ -2348,7 +2349,7 @@ lemma fixed_disp {F : ℍ → ℍ} (hF : Hol (up F)) {x : ℍ} (hx : F x = x) {�
       have h6 : Real.exp (dist u x) ≤ 7.4 := by
         calc
           Real.exp (dist u x) ≤ Real.exp 2 := Real.exp_le_exp.2 hu
-          _ = Real.exp 1 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+          _ = Real.exp 1 ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
           _ ≤ 2.7182818286 ^ 2 := by gcongr; exact Real.exp_one_lt_d9.le
           _ ≤ 7.4 := by norm_num
       rw [h5] at h4
@@ -2541,7 +2542,7 @@ lemma dirich {u : ℂ} (hu : ‖u‖ = 1) {J : ℕ} (hJ : 0 < J) : ∃ h : ℕ, 
     have h2 : u = exp (arg u * I) := by
       have := norm_mul_exp_arg_mul_I u; rwa [hu, ofReal_one, one_mul, eq_comm] at this
     conv_lhs => rw [h2]
-    rw [← exp_nat_mul, exp_eq_exp_iff_exists_int]
+    rw [← exp_natCast_mul, exp_eq_exp_iff_exists_int]
     refine ⟨round ((k : ℝ) * (arg u / (2 * π))), ?_⟩
     simp only [r]; push_cast
     have : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
@@ -2806,7 +2807,7 @@ lemma Gr_lt_16 (hc : ‖c‖ ≤ 3) {z : ℂ} (hz : ‖z‖ < 10 ^ 4) : Gr c z <
     rw [← Real.log_mul (by norm_num) (by norm_num), Real.log_lt_iff_lt_exp (by norm_num)]
     calc (10 ^ 4 * 4 : ℝ) < 2.7 ^ 16 := by norm_num
       _ < Real.exp 1 ^ 16 := by gcongr; linarith [Real.exp_one_gt_d9]
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   linarith
 
 /-! ## Corollary A.7 -/
@@ -2845,7 +2846,7 @@ lemma log_ge {d : ℝ} (hd : 0 < d) {k : ℕ} (hk : 1 ≤ k) {m : ℂ} (hm : 1 <
     rw [this, norm_mul, norm_inv, norm_pow, hu, one_pow, inv_one, mul_one]; exact hn2
   have e2 : ‖1 - (m ^ n)⁻¹‖ ≤ ‖1 - (u ^ n)⁻¹‖ + n * ε := by
     have h1 : (m ^ n)⁻¹ = (u ^ n)⁻¹ * ((Real.exp (-(n * ε)) : ℝ) : ℂ) := by
-      have : Real.exp (-(n * ε)) = (‖m‖ ^ n)⁻¹ := by rw [Real.exp_neg, Real.exp_nat_mul,
+      have : Real.exp (-(n * ε)) = (‖m‖ ^ n)⁻¹ := by rw [Real.exp_neg, Real.exp_natCast_mul,
           Real.exp_log hm0]
       rw [this]; simp only [u, div_pow]; push_cast
       have hm' : m ≠ 0 := norm_pos_iff.1 hm0

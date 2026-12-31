@@ -413,22 +413,12 @@ private lemma iteration_hrec_2 :
           κ ^ ((n : ℝ) * ε * (1 / 2 : ℝ)) =
           (κ ^ ((n : ℝ) * ε * (1 / 2 : ℝ))) ^ 2 := by ring_nf
       _ = κ ^ ((n : ℝ) * ε) := hhalf'
-  have h₁ : κ ^ (2 / 3 - ε : ℝ) * κ ^ ε = κ ^ (2 / 3 : ℝ) := by
-    rw [← Real.rpow_add hκ]
-    congr 1
-    ring_nf
-  have h₂ : κ ^ (-5 - ε : ℝ) * κ ^ ε = κ ^ (-5 : ℝ) := by
-    rw [← Real.rpow_add hκ]
-    congr 1
-    ring_nf
-  have h₃ : κ ^ (-1 / 2 - ε : ℝ) * κ ^ ε = κ ^ (-1 / 2 : ℝ) := by
-    rw [← Real.rpow_add hκ]
-    congr 1
-    ring_nf
-  have h₄ : κ ^ (-3 - ε : ℝ) * κ ^ ε = κ ^ (-3 : ℝ) := by
-    rw [← Real.rpow_add hκ]
-    congr 1
-    ring_nf
+  have hpows (a : ℝ) : κ ^ (a - ε) * κ ^ ε = κ ^ a := by
+    rw [← Real.rpow_add hκ, sub_add_cancel]
+  have h₁ := hpows (2 / 3)
+  have h₂ := hpows (-5)
+  have h₃ := hpows (-1 / 2)
+  have h₄ := hpows (-3)
   have hdec'' : theta κ u Du p z (κ * (κ ^ n * r₅)) ≤
       C₂₇ * κ ^ (2 / 3 : ℝ) * (T n * κ ^ ((n : ℝ) * ε)) +
         2 * C₂₇ * κ ^ (-5 : ℝ) *

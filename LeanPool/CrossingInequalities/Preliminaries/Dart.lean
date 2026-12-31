@@ -14,7 +14,7 @@ Imports and surrounding sections have been adapted for this package.
 module
 
 public import LeanPool.CrossingInequalities.Preliminaries.Ribbon
-public import TauCeti.Combinatorics.SimpleGraph.Dart
+public import Mathlib.Combinatorics.SimpleGraph.Dart
 public import TauCeti.GroupTheory.Perm.Splice
 public import TauCeti.GroupTheory.Perm.SumCongr
 

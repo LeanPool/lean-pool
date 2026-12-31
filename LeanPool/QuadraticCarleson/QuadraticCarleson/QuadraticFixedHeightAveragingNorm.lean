@@ -106,6 +106,7 @@ theorem paperFixedHeightQuadraticMaximal_eLpNorm_decay
 theorem memLp_paperFixedHeightQuadraticMaximal
     (height : ℕ) {f : ℝ → ℂ} (hf : MemLp f 2) :
     MemLp (paperFixedHeightQuadraticMaximal height f) 2 := by
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
   apply (paperFixedHeightQuadraticMaximal_eLpNorm_decay height hf).trans_lt
   exact ENNReal.mul_lt_top (by finiteness) hf.eLpNorm_lt_top
 

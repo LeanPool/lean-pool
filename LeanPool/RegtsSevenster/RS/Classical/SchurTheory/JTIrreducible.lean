@@ -178,10 +178,10 @@ theorem jt_pm_nChar (μ : YoungDiagram) {J : Type} [Fintype J]
       (fun j => ((ε j : ℤ) : ℂ) * ((Z (g j) : ℤ) : ℂ))]
     refine Finset.sum_congr rfl fun q _ => ?_
     rw [show (∑ j : {j : J // g j = q},
-        ((ε j.1 : ℤ) : ℂ) * ((Z (g j.1) : ℤ) : ℂ)) =
+        ((ε j.val : ℤ) : ℂ) * ((Z (g j.val) : ℤ) : ℂ)) =
       ∑ j : {j : J // g j = q},
-        ((ε j.1 : ℤ) : ℂ) * ((Z q : ℤ) : ℂ) from
-      Finset.sum_congr rfl fun j _ => by rw [j.2]]
+        ((ε j.val : ℤ) : ℂ) * ((Z q : ℤ) : ℂ) from
+      Finset.sum_congr rfl fun j _ => by rw [j.property]]
     rw [← Finset.sum_mul]
     congr 1
     rw [hZc]
@@ -207,15 +207,15 @@ theorem jt_pm_nChar (μ : YoungDiagram) {J : Type} [Fintype J]
       (fun j => ((ε j : ℤ) : ℂ) * nChar (T j) π)]
     rw [Finset.sum_congr rfl (fun q (_ : q ∈ Finset.univ) => show
       (∑ j : {j : J // g j = q},
-        ((ε j.1 : ℤ) : ℂ) * nChar (T j.1) π) =
+        ((ε j.val : ℤ) : ℂ) * nChar (T j.val) π) =
       ((Z q : ℤ) : ℂ) * nChar (T q.out) π from by
       rw [show (∑ j : {j : J // g j = q},
-          ((ε j.1 : ℤ) : ℂ) * nChar (T j.1) π) =
+          ((ε j.val : ℤ) : ℂ) * nChar (T j.val) π) =
         ∑ j : {j : J // g j = q},
-          ((ε j.1 : ℤ) : ℂ) * nChar (T q.out) π from
+          ((ε j.val : ℤ) : ℂ) * nChar (T q.out) π from
         Finset.sum_congr rfl fun j _ => by
-          rw [nChar_of_equiv (((hgr j.1 q.out).mp
-            (by rw [j.2]; exact (Quotient.out_eq q).symm)).some)
+          rw [nChar_of_equiv (((hgr j.val q.out).mp
+            (by rw [j.property]; exact (Quotient.out_eq q).symm)).some)
             π]]
       rw [← Finset.sum_mul, hZc]
       congr 1

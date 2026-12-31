@@ -177,7 +177,7 @@ private theorem measure_pairCylinder_le (P : Measure intEpiSpace) [IsProbability
       rw [int_fixed_pairIndex_adjacent]
       exact h.2
     _ = η ^ s.card := Finset.prod_const _
-    _ ≤ _ := pow_le_pow_right_of_le_one' hη hcard
+    _ ≤ _ := pow_le_pow_right_of_le_one hη hcard
 
 private noncomputable def qualifiedCylinder {n B : ℕ} (a : Fin ((2 * n) * 2 + 1) → ℤ)
     (γ δ : ℝ) (s : Finset (Fin (2 * n))) : Set (Fin ((2 * n) * 2) → intEpiSpace) :=

@@ -43,10 +43,9 @@ private theorem runs_loss_budget {B₂ B₁ Qs Q ratio η : ℝ}
   have h := mul_le_mul hB hr (div_nonneg hQs.le hQ.le) (hB₂.trans hB)
   linarith only [h, hbound]
 
-/-- The selected candidates are a valid choice, and every competing layered walk visiting
-their boxes obeys (b), including closeness at every vertex (AUD-P3 P15). -/
-theorem channelChoice_forces_of_inputs
-    (h_channel_units : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_channel_units` in `channelChoice_forces_of_inputs`. -/
+private abbrev ChannelUnitsInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000),
       ∃ C ρ : ℝ, 0 < C ∧ 0 < ρ ∧ ∀ K : ℕ, (∃ a : ℕ, K = 2 ^ a) → ∀ b : ℕ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k
@@ -56,15 +55,21 @@ theorem channelChoice_forces_of_inputs
           2 ^ b * K ∣ ℓ ∧
           ((shortLen (k ^ 19) ℓ K : ℕ) : ℝ) * K = α * r ∧
           scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t ≤ C * (K : ℝ) ^ (-ρ) ∧
-          Real.sqrt (α * K) ≤ K * scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t)
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          Real.sqrt (α * K) ≤ K * scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t
+
+/-- The statement assumed as `h_scaleR_growth` in `channelChoice_forces_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
       ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
         c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
         scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_tubeMin_target : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_tubeMin_target` in `channelChoice_forces_of_inputs`. -/
+private abbrev TubeMinTargetInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000)
       (D δ₀ : ℝ) (_hD : 2 ≤ D) (_hδ₀ : 0 < δ₀) (_hδ₀' : δ₀ < 1)
@@ -92,13 +97,11 @@ theorem channelChoice_forces_of_inputs
                     (scaleW μ (shortLen (k ^ 19) ℓ K) t) (D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t)
                     (scaleW μ r t) σ ω ω' i)))
             ∃ u : ℝ, U j = (u : EReal) ∧
-              |u - σ * j / K| ≤ 3 * B₂ * scaleR μ (shortLen (k ^ 19) ℓ K) t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000)
-    (D δ₀ H ε : ℝ) (hD : 2 ≤ D) (hδ₀ : 0 < δ₀) (hδ₀' : δ₀ < 1) (hH : D + 1 ≤ H)
-    (hε : 0 < ε) (hε' : ε < δ₀ / 20)
-    (c₁ A A₂ D₁ : ℝ) (hc₁ : 0 < c₁) (hA : 1 ≤ A) (hA₂ : 1 ≤ A₂) (hD₁ : 1 ≤ D₁) :
+              |u - σ * j / K| ≤ 3 * B₂ * scaleR μ (shortLen (k ^ 19) ℓ K) t
+
+/-- The conclusion of `channelChoice_forces_of_inputs`. -/
+private abbrev ChannelChoiceForcesOfInputsConclusion (μ : PtNorm 1) (h₀ : ℝ)
+    (D δ₀ H ε : ℝ) (c₁ A A₂ D₁ : ℝ) : Prop :=
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → (∃ b : ℕ, K = 2 ^ b) →
       ∀ H₁ B₁ B₂ : ℝ, Cs * Real.log K ^ A ≤ H₁ → H₁ ≤ B₁ → 20 * B₁ ≤ B₂ →
       B₂ ≤ Real.log K ^ A₂ →
@@ -123,7 +126,64 @@ theorem channelChoice_forces_of_inputs
           channelTime (k ^ 19) r i₀ u ≤ ε ∧ α - ε ≤ channelTime (k ^ 19) r i₀ v ∧
           ∃ l, (∀ z ∈ p.support,
               |channelHeight μ t r (k ^ 19) i₀ y₀ z - f l (channelTime (k ^ 19) r i₀ z)| ≤ ε) ∧
-            -S + b l - ε ≤ reducedCost μ t (deriv (slopeCost μ) t) ω₁ p / scaleR μ r t := by
+            -S + b l - ε ≤ reducedCost μ t (deriv (slopeCost μ) t) ω₁ p / scaleR μ r t
+
+private theorem channelChoice_forces_of_inputs_core_hshort (μ : PtNorm (1 : ℕ))
+    (D δ₀ H ε c₁ A D₁ Cg : ℝ) (hCg : (0 : ℝ) < Cg)
+    (hgrow : ∀ (t : ℝ), |t| ≤ (1 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → Cg * (s / r) ^ (1 / 10
+        : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ Cg * s ^ (1
+        / 4 : ℝ) ≤ scaleR μ s t) (_Kt ku : ℕ) :
+    let M : ℝ := H + (2 : ℝ) * D + (10 : ℝ)
+    let ξ : ℝ := ε / (4 : ℝ)
+    let η : ℝ := min (1 / 2 : ℝ) (min (ε / (10 : ℝ)) (min (δ₀ / (60 : ℝ)) (min (c₁ * ξ / (H + (2 :
+        ℝ) * D + (7 : ℝ))) (c₁ * (δ₀ / (20 : ℝ)) / (M + (3 : ℝ))))))
+    ∀ (_Kg : ℕ) (_Kn : ℕ) (K : ℕ) (_hdyadic : ∃ (b : ℕ), K = (2 : ℕ) ^ b) (H₁ : ℝ) (B₁ : ℝ)
+        (B₂ : ℝ),
+    let PK : ℝ := Real.log (↑K : ℝ) ^ A
+    ∀ (_hKpos : (0 : ℕ) < K) (_hPK : (1 : ℝ) ≤ Real.log (↑K : ℝ) ^ A)
+      (_hsmallError : Real.log (↑K : ℝ) ^ A * (Cg⁻¹ * (↑K : ℝ) ^ (-(1 / 40 : ℝ))) ≤ η)
+      (_hKpos' : (0 : ℝ) < (↑K : ℝ)) (_hKone : (1 : ℝ) ≤ (↑K : ℝ)) (k₁ : ℕ) (k₂ : ℕ) (k : ℕ)
+      (_hk : max (max (8 : ℕ) ku) (max k₁ k₂) ≤ k) (t : ℝ) (_ht : |t| ≤ (1 : ℝ)) (r : ℕ) (α : ℝ)
+      (_hα : α = (1 : ℝ) ∨ α = (1 / 2 : ℝ)) (i₀ : ℤ) (ℓ : ℕ)
+      (_hℓ : (↑ℓ : ℝ) * (↑(k ^ (19 : ℕ)) : ℝ) = α * (↑r : ℝ)) (y₀ : ℤ) (ω : Config (1 : ℕ))
+      (ω' : ℕ × ℤ × Fin (2 : ℕ) → Config (1 : ℕ)) (c : ℕ) (f : Fin c → ℝ → ℝ) (_b : Fin c → ℝ),
+    let L : ℕ := k ^ (19 : ℕ)
+    let s : ℕ := shortLen L ℓ K
+    let Q : ℝ := scaleR μ (↑r : ℝ) t
+    let Qs : ℝ := scaleR μ (↑s : ℝ) t
+    let w : ℝ := scaleW μ (↑s : ℝ) t
+    ∀ (_hsK : (↑(shortLen (k ^ (19 : ℕ)) ℓ K) : ℝ) * (↑K : ℝ) = α * (↑r : ℝ))
+      (_hrat' : √(α * (↑K : ℝ)) ≤ (↑K : ℝ) * scaleR μ (↑(shortLen (k ^ (19 : ℕ)) ℓ K) : ℝ) t /
+          scaleR μ (↑r : ℝ) t) (_hk8 : (8 : ℕ) ≤ k) (_hkL : k ≤ L) (j : ℕ)
+      (_her : r = (2 : ℕ) ^ j * k ^ (19 : ℕ)) (_hrp : (0 : ℝ) < (↑r : ℝ)) (_hαp : (0 : ℝ) < α)
+      (_hαone : α ≤ (1 : ℝ)) (_hsp : (0 : ℕ) < s) (_hs1 : (1 : ℝ) ≤ (↑s : ℝ))
+      (_hsr : (↑s : ℝ) ≤ (↑r : ℝ)) (_hQp : (0 : ℝ) < Q) (hc₀ : (1 : ℕ) ≤ c),
+    let B : TubeSetup := TubeSetup.mk μ t (↑r : ℝ) α δ₀ L i₀ ℓ y₀ K D c₁ PK w (D₁ * w) Qs H₁ B₁ B₂
+        (fun (m : ℕ) ↦ scaleR μ ((↑m : ℝ) * (↑s : ℝ)) t) (f (Fin.mk (0 : ℕ) hc₀)) ω ω'
+    ∀ (m : ℕ) (_hm : (1 : ℕ) ≤ m) (_hmK : m ≤ K) (_hmshort : B.shortSpan m),
+    PK * B.gapScale m ≤ η := by
+  intro M ξ η Kg Kn K hdyadic H₁ B₁ B₂ PK hKpos hPK hsmallError hKpos' hKone k₁ k₂ k hk t ht r α
+    hα i₀ ℓ hℓ y₀ ω ω' c f b L s Q Qs w hsK hrat' hk8 hkL j her hrp hαp hαone hsp hs1 hsr hQp hc₀
+      B m hm hmK hmshort
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  have hsm : (s : ℝ) ≤ m * s := le_mul_of_one_le_left (Nat.cast_nonneg _) (by exact_mod_cast hm)
+  have hmsr := runs_short_block_span hmK (Nat.cast_nonneg s) hrp.le hαone hsK
+  have hg := (hgrow t ht (m * (s : ℝ)) r (hs1.trans hsm) hmsr).1
+  have hqm := runs_short_ratio_bound hCg hQp hKpos' (Nat.cast_pos.mpr hsp) hrp hm0 hαone hsK
+    hmshort hg
+  exact (mul_le_mul_of_nonneg_left hqm (zero_le_one.trans hPK)).trans hsmallError
+
+/-- The proof of `channelChoice_forces_of_inputs`, stated with names for its long hypotheses and
+its conclusion. -/
+private theorem channelChoice_forces_of_inputs_core (h_channel_units : ChannelUnitsInput)
+    (h_scaleR_growth : ScaleRGrowthInput) (h_tubeMin_target : TubeMinTargetInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (D δ₀ H ε : ℝ) (hD : 2 ≤ D) (hδ₀ : 0 < δ₀)
+    (hδ₀' : δ₀ < 1) (hH : D + 1 ≤ H) (hε : 0 < ε) (hε' : ε < δ₀ / 20) (c₁ A A₂ D₁ : ℝ)
+    (hc₁ : 0 < c₁) (hA : 1 ≤ A) (hA₂ : 1 ≤ A₂) (hD₁ : 1 ≤ D₁) :
+    ChannelChoiceForcesOfInputsConclusion μ h₀ D δ₀ H ε c₁ A A₂ D₁ := by
+  unfold ChannelChoiceForcesOfInputsConclusion
   obtain ⟨Cg, hCg, hgrow⟩ := h_scaleR_growth F hU P hP μ hμ 1 le_rfl
   obtain ⟨C, ρ, hC, hρ, hunits⟩ := h_channel_units F hU P hP μ hμ h₀ hh₀ hh₀'
   obtain ⟨Cs, hCs, Kt, hKt⟩ := h_tubeMin_target F hU P hP μ hμ h₀ hh₀ hh₀'
@@ -141,8 +201,7 @@ theorem channelChoice_forces_of_inputs
   have hη : 0 < η := by dsimp only [η]; positivity
   have hη₁ : η ≤ 1 := (min_le_left _ _).trans (by norm_num)
   have hηε : η ≤ ε / 10 := (min_le_right _ _).trans (min_le_left _ _)
-  have hηδ : η ≤ δ₀ / 60 := (min_le_right _ _).trans
-    ((min_le_right _ _).trans (min_le_left _ _))
+  have hηδ : η ≤ δ₀ / 60 := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hηm : (M + 3 * η) * η ≤ c₁ * (δ₀ / 20) := by
     have hh : η ≤ c₁ * (δ₀ / 20) / (M + 3) := (min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
@@ -260,13 +319,9 @@ theorem channelChoice_forces_of_inputs
     ring
   have hshort (m : ℕ) (hm : 1 ≤ m) (hmK : m ≤ K) (hmshort : B.shortSpan m) :
       PK * B.gapScale m ≤ η := by
-    have hm0 : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
-    have hsm : (s : ℝ) ≤ m * s := le_mul_of_one_le_left (Nat.cast_nonneg _) (by exact_mod_cast hm)
-    have hmsr := runs_short_block_span hmK (Nat.cast_nonneg s) hrp.le hαone hsK
-    have hg := (hgrow t ht (m * (s : ℝ)) r (hs1.trans hsm) hmsr).1
-    have hqm := runs_short_ratio_bound hCg hQp hKpos' (Nat.cast_pos.mpr hsp) hrp hm0 hαone hsK
-      hmshort hg
-    exact (mul_le_mul_of_nonneg_left hqm (zero_le_one.trans hPK)).trans hsmallError
+    exact channelChoice_forces_of_inputs_core_hshort μ D δ₀ H ε c₁ A D₁ Cg hCg hgrow Kt ku Kg Kn K
+      hdyadic H₁ B₁ B₂ hKpos hPK hsmallError hKpos' hKone k₁ k₂ k hk t ht r α hα i₀ ℓ hℓ y₀ ω ω' c
+      f b hsK hrat' hk8 hkL j her hrp hαp hαone hsp hs1 hsr hQp hc₀ m hm hmK hmshort
   have hloss := runs_loss_budget hB₂₀ hB₂max hQsp hQp hrat hsmallLoss
   have hscales : B.RunScales η M := B.runs_scales_of_ratios hK16 hαhalf hQp (div_pos hQsp hQp)
     (fun m hm _ => (hQm m hm).1) (fun m hm _ => by
@@ -278,8 +333,7 @@ theorem channelChoice_forces_of_inputs
       rw [← mul_div_assoc]
       exact hrat') hPK hPB hB₂ hloss hsmallTime hD₀ hlong
   let val (l : Fin c) (j : ℕ) := (T.tube l).value (T.schedule l) j
-  have hUval (l : Fin c) (j : ℕ) (hj : j ≤ K) :
-      val l j = ((val l j).toReal : EReal) ∧
+  have hUval (l : Fin c) (j : ℕ) (hj : j ≤ K) : val l j = ((val l j).toReal : EReal) ∧
         |(val l j).toReal - T.target l * j / K| ≤ 3 * B₂ * Qs := by
     obtain ⟨u, hu, herr⟩ := hk₂ k ((le_max_right k₁ k₂).trans ((le_max_right _ _).trans hk))
       t ht r hr α hα i₀ ℓ hℓ hdiv y₀ ω ω' hsuccess (f l) (b l) (hf l) (hfl l) (hb l) j hj
@@ -289,13 +343,11 @@ theorem channelChoice_forces_of_inputs
       exact hu
     rw [he, EReal.toReal_coe]
     exact ⟨rfl, herr⟩
-  let R : RunAnalysis T η M :=
-    ⟨hfits, hsep, hδ₀, hc₂, hb, by change 2 ≤ L; omega, hαone, hαhalf, hKpos, hD, hη,
-      hc₁, hscales, hS, hbox.trans (mul_le_mul_of_nonneg_right hδη hWpos.le), hB₂,
-      fun h => (hunit t ht h).trans ((le_max_right 1 U).trans
-        (hQsU.trans (le_mul_of_one_le_left hQsp.le hPK))),
-      hsuccess, fun l j => (val l j).toReal, fun l j hj => (hUval l j hj).1,
-      fun l j hj => (hUval l j hj).2⟩
+  let R : RunAnalysis T η M := ⟨hfits, hsep, hδ₀, hc₂, hb, by change 2 ≤ L; omega, hαone, hαhalf,
+    hKpos, hD, hη, hc₁, hscales, hS, hbox.trans (mul_le_mul_of_nonneg_right hδη hWpos.le), hB₂,
+    fun h => (hunit t ht h).trans
+    ((le_max_right 1 U).trans (hQsU.trans (le_mul_of_one_le_left hQsp.le hPK))), hsuccess, fun l j
+    => (val l j).toReal, fun l j hj => (hUval l j hj).1, fun l j hj => (hUval l j hj).2⟩
   have hcut : B.cut K = i₀ + ℓ := by
     change i₀ + ((K * (ℓ / K) : ℕ) : ℤ) = i₀ + ℓ
     have hKdvd : K ∣ ℓ := (dvd_mul_left K (2 ^ 8)).trans hdiv
@@ -317,9 +369,92 @@ theorem channelChoice_forces_of_inputs
   obtain ⟨run, hbefore, hafter⟩ := R.runs_single p hp' hη₁
     (by change 3 * η ≤ δ₀ / 20; linarith only [hηδ]) hM.le hηm hlarge hM' hcost hv
   obtain ⟨htime₁, htime₂, hclose, hlow⟩ := R.runs_read_single p hp' run hbefore hafter (ε := ε) (ξ
-  := ξ) hH₀ hη₁
-    (by linarith only [hηε, hε]) hηmotion (by dsimp only [ξ]; linarith only [hηε, hε', hδ₀'])
-    (by dsimp only [ξ]; linarith only [hηε, hε]) hlarge hcost
+  := ξ) hH₀ hη₁ (by linarith only [hηε, hε]) hηmotion (by dsimp only [ξ]; linarith only
+    [hηε, hε', hδ₀']) (by dsimp only [ξ]; linarith only [hηε, hε]) hlarge hcost
   exact ⟨htime₁, htime₂, run.curve, hclose, hlow⟩
+
+/-- The selected candidates are a valid choice, and every competing layered walk visiting
+their boxes obeys (b), including closeness at every vertex (AUD-P3 P15). -/
+theorem channelChoice_forces_of_inputs
+    (h_channel_units : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000),
+      ∃ C ρ : ℝ, 0 < C ∧ 0 < ρ ∧ ∀ K : ℕ, (∃ a : ℕ, K = 2 ^ a) → ∀ b : ℕ, ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k
+      →
+        ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) →
+        ∀ ℓ : ℕ, ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) →
+          2 ^ b * K ∣ ℓ ∧
+          ((shortLen (k ^ 19) ℓ K : ℕ) : ℝ) * K = α * r ∧
+          scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t ≤ C * (K : ℝ) ^ (-ρ) ∧
+          Real.sqrt (α * K) ≤ K * scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t)
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+      ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+        c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+        scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_tubeMin_target : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
+      (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000)
+      (D δ₀ : ℝ) (_hD : 2 ≤ D) (_hδ₀ : 0 < δ₀) (_hδ₀' : δ₀ < 1)
+      (c₁ A A₂ D₁ : ℝ) (_hc₁ : 0 < c₁) (_hA : 1 ≤ A) (_hA₂ : 1 ≤ A₂) (_hD₁ : 1 ≤ D₁),
+      ∃ Cs : ℝ, 1 ≤ Cs ∧ ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → (∃ b : ℕ, K = 2 ^ b) →
+        ∀ H₁ B₁ B₂ : ℝ, Cs * Real.log K ^ A ≤ H₁ → H₁ ≤ B₁ → 20 * B₁ ≤ B₂ →
+        B₂ ≤ Real.log K ^ A₂ →
+        ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k,
+        ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) → ∀ (i₀ : ℤ) (ℓ : ℕ), ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) →
+        2 ^ 8 * K ∣ ℓ → ∀ y₀ : ℤ, ∀ (ω : Config 1) (ω' : ℕ × ℤ × Fin 2 → Config 1),
+        ChannelSuccess μ t (k ^ 19) i₀ ℓ y₀ K D c₁ (Real.log K ^ A)
+          (scaleW μ (shortLen (k ^ 19) ℓ K) t) (D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t)
+          (scaleR μ (shortLen (k ^ 19) ℓ K) t) (scaleW μ r t) H₁ B₁ B₂
+          (fun m => scaleR μ (m * shortLen (k ^ 19) ℓ K) t) ω ω' →
+        ∀ (f : ℝ → ℝ) (b : ℝ), (∀ a ∈ Set.Icc (0 : ℝ) α, |f a| ≤ D) →
+          LipschitzOnWith (Real.toNNReal D) f (Set.Icc (0 : ℝ) α) → |b| ≤ D →
+          ∀ j : ℕ, j ≤ K →
+            let S := 4 * B₁ * K * scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t
+            let σ := (-S + b) * scaleR μ r t
+            let U := fun i : ℕ => tubeMin μ t r α δ₀ (k ^ 19) i₀ ℓ y₀ K i f
+              (gluedField t (k ^ 19) i₀ y₀ ℓ K (scaleW μ (shortLen (k ^ 19) ℓ K) t)
+                (D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t) ω ω'
+                (curveChoice α K f (scaleW μ (shortLen (k ^ 19) ℓ K) t) (scaleW μ r t)
+                  (strengthRule μ t r α δ₀ (k ^ 19) i₀ ℓ y₀ K f
+                    (scaleW μ (shortLen (k ^ 19) ℓ K) t) (D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t)
+                    (scaleW μ r t) σ ω ω' i)))
+            ∃ u : ℝ, U j = (u : EReal) ∧
+              |u - σ * j / K| ≤ 3 * B₂ * scaleR μ (shortLen (k ^ 19) ℓ K) t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000)
+    (D δ₀ H ε : ℝ) (hD : 2 ≤ D) (hδ₀ : 0 < δ₀) (hδ₀' : δ₀ < 1) (hH : D + 1 ≤ H)
+    (hε : 0 < ε) (hε' : ε < δ₀ / 20)
+    (c₁ A A₂ D₁ : ℝ) (hc₁ : 0 < c₁) (hA : 1 ≤ A) (hA₂ : 1 ≤ A₂) (hD₁ : 1 ≤ D₁) :
+    ∃ Cs : ℝ, 1 ≤ Cs ∧ ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → (∃ b : ℕ, K = 2 ^ b) →
+      ∀ H₁ B₁ B₂ : ℝ, Cs * Real.log K ^ A ≤ H₁ → H₁ ≤ B₁ → 20 * B₁ ≤ B₂ →
+      B₂ ≤ Real.log K ^ A₂ →
+      ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k,
+      ∀ α : ℝ, (α = 1 ∨ α = 1 / 2) → ∀ (i₀ : ℤ) (ℓ : ℕ), ((ℓ : ℝ) * (k ^ 19 : ℕ) = α * r) →
+      2 ^ 8 * K ∣ ℓ → ∀ y₀ : ℤ, ∀ (ω : Config 1) (ω' : ℕ × ℤ × Fin 2 → Config 1),
+      ChannelSuccess μ t (k ^ 19) i₀ ℓ y₀ K D c₁ (Real.log K ^ A)
+        (scaleW μ (shortLen (k ^ 19) ℓ K) t) (D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t)
+        (scaleR μ (shortLen (k ^ 19) ℓ K) t) (scaleW μ r t) H₁ B₁ B₂
+        (fun m => scaleR μ (m * shortLen (k ^ 19) ℓ K) t) ω ω' →
+      ∀ (c : ℕ) (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ), IsChannelData D δ₀ α f b →
+        let w := scaleW μ (shortLen (k ^ 19) ℓ K) t
+        let R := D₁ * scaleW μ (shortLen (k ^ 19) ℓ K) t
+        let S := 4 * B₁ * K * scaleR μ (shortLen (k ^ 19) ℓ K) t / scaleR μ r t
+        let Ach := channelChoice μ t r α δ₀ (k ^ 19) i₀ ℓ y₀ K w R (scaleW μ r t) S f b ω ω'
+        let ω₁ := gluedField t (k ^ 19) i₀ y₀ ℓ K w R ω ω' Ach
+        IsChannelChoice t (k ^ 19) i₀ y₀ ℓ K w R (scaleW μ r t) D Ach ∧
+        ∀ (u v : Vertex 1) (p : (latticeGraph 1).Walk u v),
+          IsLayeredWalk (k ^ 19) i₀ (i₀ + ℓ) p →
+          VisitsBox (k ^ 19) (⋃ a ∈ Ach, candidateBox t (k ^ 19) i₀ y₀ ℓ K a.1 a.2.1 w R) p →
+          reducedCost μ t (deriv (slopeCost μ) t) ω₁ p / scaleR μ r t ≤ -S + H →
+          channelTime (k ^ 19) r i₀ u ≤ ε ∧ α - ε ≤ channelTime (k ^ 19) r i₀ v ∧
+          ∃ l, (∀ z ∈ p.support,
+              |channelHeight μ t r (k ^ 19) i₀ y₀ z - f l (channelTime (k ^ 19) r i₀ z)| ≤ ε) ∧
+            -S + b l - ε ≤ reducedCost μ t (deriv (slopeCost μ) t) ω₁ p / scaleR μ r t :=
+  channelChoice_forces_of_inputs_core h_channel_units h_scaleR_growth h_tubeMin_target F hU P hP μ
+    hμ h₀ hh₀ hh₀' D δ₀ H ε hD hδ₀ hδ₀' hH hε hε' c₁ A A₂ D₁ hc₁ hA hA₂ hD₁
 
 end FPPCurvature

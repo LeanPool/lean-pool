@@ -411,7 +411,7 @@ theorem SimplyConnectedBasis.good {X : Type*} [TopologicalSpace X]
     ⟨⟨fun t => ⟨r t, hr (Set.mem_range_self t)⟩, r.continuous.subtype_mk _⟩,
       Subtype.ext r.source, Subtype.ext r.target⟩
   exact (SimplyConnectedSpace.paths_homotopic (aux p hp) (aux q hq)).map
-    (⟨Subtype.val,continuous_subtype_val⟩ : C(U,X))
+    (⟨Subtype.val,continuous_subtypeVal⟩ : C(U,X))
 
 theorem topologicalCovers_of_basis (A : Stage) [ConnectedSpace A.carrier]
     (h : SimplyConnectedBasis A.carrier) : TopologicalCovers A := by

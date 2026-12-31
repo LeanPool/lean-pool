@@ -407,7 +407,7 @@ lemma rhoSat_build (C : LoadedCluster tab) (hF : C.PaperFacts)
         C.Q.typAt z = some Typ.one) →
       C.RhoSat θ x := by
   intro Hist Δ
-  induction Hist, Δ using QuasiTab.build.induct (inC := C.lambdaTwo) with
+  induction Hist, Δ using QuasiTab.build_induction (inC := C.lambdaTwo) with
   | case1 Hist Δ h IH =>
     intro x hx hHist
     rw [QuasiTab.build_of_node h] at hx
@@ -427,7 +427,9 @@ lemma rhoSat_build (C : LoadedCluster tab) (hF : C.PaperFacts)
       have hat : C.Q.atOpt ((x ++ [0]) ++ [0] ++ [i])
           = some (QuasiTab.build C.lambdaTwo C.stepOfL (Δ :: Hist)
                     (C.stepOfL Δ)[i]) := by
-        rw [QuasiTab.atOpt_child h3 hi]
+        have hchild : C.Q.atOpt ((x ++ [0]) ++ [0] ++ [i]) = some next[i] :=
+          QuasiTab.atOpt_child h3 hi
+        rw [hchild]
         simp [hnextdef]
       refine IH (C.stepOfL Δ)[i] _ hat ?_
       intro Z hZ

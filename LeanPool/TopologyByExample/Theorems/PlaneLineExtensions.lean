@@ -115,7 +115,7 @@ theorem exists_short_segment (F : Finset Line) (p : ℝ × ℝ) {ε : ℝ} (hε 
     exact ⟨hpU, mem_ball_self hε⟩
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hpre 0 hzero
   let g : C(I, ℝ × ℝ) := (ray p s).comp
-    ⟨fun t ↦ (t : ℝ) * (δ / 2), continuous_subtype_val.mul_const _⟩
+    ⟨fun t ↦ (t : ℝ) * (δ / 2), continuous_subtypeVal.mul_const _⟩
   have hgmem (t : I) : g t ∈ U ∩ ball p ε := by
     apply hball
     change dist ((t : ℝ) * (δ / 2)) 0 < δ

@@ -48,9 +48,9 @@ variable {nf nA N : ℕ} {κ κ' : Fin N → Wick.VertexKind} {F : Type} (Φ : L
 /-- A preserved flavouring is constant on the cycles of the fermion pairing. -/
 theorem fermionFlavor_eq_of_sameCycle {C : Contraction nf nA κ} {φ : Flavoring F κ}
     (hφ : Preserves Φ C φ) {a b : Fin nf ⊕ Wick.FermionVertex κ}
-    (hab : C.1.1.SameCycle a b) : fermionFlavor Φ φ a = fermionFlavor Φ φ b := by
+    (hab : C.val.1.SameCycle a b) : fermionFlavor Φ φ a = fermionFlavor Φ φ b := by
   have key : ∀ (z : ℤ) (x : Fin nf ⊕ Wick.FermionVertex κ),
-      fermionFlavor Φ φ ((C.1.1 ^ z) x) = fermionFlavor Φ φ x := by
+      fermionFlavor Φ φ ((C.val.1 ^ z) x) = fermionFlavor Φ φ x := by
     intro z
     induction z using Int.induction_on with
     | zero => intro x; rfl
@@ -60,8 +60,8 @@ theorem fermionFlavor_eq_of_sameCycle {C : Contraction nf nA κ} {φ : Flavoring
     | pred z ih =>
       intro x
       rw [zpow_sub_one, Equiv.Perm.mul_apply, ih]
-      have := hφ (C.1.1⁻¹ x)
-      have hx : C.1.1 (C.1.1⁻¹ x) = x := by simp
+      have := hφ (C.val.1⁻¹ x)
+      have hx : C.val.1 (C.val.1⁻¹ x) = x := by simp
       rwa [hx, eq_comm] at this
   obtain ⟨z, rfl⟩ := hab
   exact (key z a).symm
@@ -80,10 +80,10 @@ def flavMapG : Flavoring F κ ≃ Flavoring F κ' :=
 
 /-- Relabelling the counterterm vertices across kind sequences. -/
 def ctMap : CtVertex κ ≃ CtVertex κ' where
-  toFun t := ⟨π t.1, by rw [hκ]; exact t.2⟩
-  invFun s := ⟨π.symm s.1, by rw [kind_symm_apply π hκ]; exact s.2⟩
-  left_inv t := Subtype.ext (π.symm_apply_apply t.1)
-  right_inv s := Subtype.ext (π.apply_symm_apply s.1)
+  toFun t := ⟨π t.val, by rw [hκ]; exact t.property⟩
+  invFun s := ⟨π.symm s.val, by rw [kind_symm_apply π hκ]; exact s.property⟩
+  left_inv t := Subtype.ext (π.symm_apply_apply t.val)
+  right_inv s := Subtype.ext (π.apply_symm_apply s.val)
 
 /-- Relabelling a grading across kind sequences. -/
 def gradMap (g : Grading κ) : Grading κ' :=
@@ -141,15 +141,15 @@ theorem loopWeight_relabelK {φ : Flavoring F κ} (hφ : Preserves Φ C φ) :
   symm
   apply Fintype.prod_equiv (closedLoopEquivK π hκ C)
   intro q
-  have hmk : (closedLoopEquivK π hκ C q).1 = Quotient.mk _ (extFK π hκ q.1.out) := by
-    change cycleEquivK π hκ C q.1 = _
-    conv_lhs => rw [← Quotient.out_eq q.1]
+  have hmk : (closedLoopEquivK π hκ C q).val = Quotient.mk _ (extFK π hκ q.val.out) := by
+    change cycleEquivK π hκ C q.val = _
+    conv_lhs => rw [← Quotient.out_eq q.val]
     rfl
-  have hsc : Equiv.Perm.SameCycle (relabelK π hκ C).1.1 (closedLoopEquivK π hκ C q).1.out
-      (extFK π hκ q.1.out) := by
-    have h : (Quotient.mk _ (closedLoopEquivK π hκ C q).1.out :
-        Quotient (Equiv.Perm.SameCycle.setoid (relabelK π hκ C).1.1)) =
-          Quotient.mk _ (extFK π hκ q.1.out) := by
+  have hsc : Equiv.Perm.SameCycle (relabelK π hκ C).val.1 (closedLoopEquivK π hκ C q).val.out
+      (extFK π hκ q.val.out) := by
+    have h : (Quotient.mk _ (closedLoopEquivK π hκ C q).val.out :
+        Quotient (Equiv.Perm.SameCycle.setoid (relabelK π hκ C).val.1)) =
+          Quotient.mk _ (extFK π hκ q.val.out) := by
       rw [Quotient.out_eq, hmk]
     exact Quotient.exact h
   rw [fermionFlavor_eq_of_sameCycle Φ hφ' hsc, fermionFlavor_flavMapG]
@@ -177,24 +177,24 @@ theorem contractionAmplitude_relabelK (P : Params) (D : Counterterms F) (φ : Fl
   refine Fintype.sum_equiv (Equiv.arrowCongr (psMap π hκ) (Equiv.refl (Fin 4))) _ _
     fun lor => ?_
   simp only [Equiv.arrowCongr_apply, Equiv.coe_refl, Function.id_comp]
-  have hα : (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ↔
-      (∀ i t, (relabelK π hκ C).1.1 (.inl i) = .inr t →
+  have hα : (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ↔
+      (∀ i t, (relabelK π hκ C).val.1 (.inl i) = .inr t →
         (α ∘ (fvMap π hκ).symm) t = αOut i) := by
     simp only [relabelK_fst_inl, extFK_eq_inr_iff, Function.comp_apply]
     exact forall_congr' fun i => ((fvMap π hκ).symm.forall_congr_right
-      (q := fun t => C.1.1 (.inl i) = .inr t → α t = αOut i)).symm
-  have hβ : (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ↔
-      (∀ t i, (relabelK π hκ C).1.1 (.inr t) = .inl i →
+      (q := fun t => C.val.1 (.inl i) = .inr t → α t = αOut i)).symm
+  have hβ : (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ↔
+      (∀ t i, (relabelK π hκ C).val.1 (.inr t) = .inl i →
         (β ∘ (fvMap π hκ).symm) t = βIn i) := by
     simp only [relabelK_fst_inr, extFK_eq_inl_iff, Function.comp_apply]
     exact ((fvMap π hκ).symm.forall_congr_right
-      (q := fun t => ∀ i, C.1.1 (.inr t) = .inl i → β t = βIn i)).symm
-  have hlor : (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j) ↔
-      (∀ j a, (relabelK π hκ C).1.2 (.inl j) = .inr a →
+      (q := fun t => ∀ i, C.val.1 (.inr t) = .inl i → β t = βIn i)).symm
+  have hlor : (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j) ↔
+      (∀ j a, (relabelK π hκ C).val.2 (.inl j) = .inr a →
         (lor ∘ (psMap π hκ).symm) a = μ j) := by
     simp only [relabelK_snd_inl, extPK_eq_inr_iff, Function.comp_apply]
     exact forall_congr' fun j => ((psMap π hκ).symm.forall_congr_right
-      (q := fun a => C.1.2 (.inl j) = .inr a → lor a = μ j)).symm
+      (q := fun a => C.val.2 (.inl j) = .inr a → lor a = μ j)).symm
   congr 1
   · exact if_congr (and_congr hα (and_congr hβ hlor)) rfl rfl
   congr 1
@@ -209,7 +209,7 @@ theorem contractionAmplitude_relabelK (P : Params) (D : Counterterms F) (φ : Fl
   · refine Fintype.prod_bijective (photonLineMapK π hκ C)
       ⟨photonLineMapK_injective π hκ C, photonLineMapK_surjective π hκ C⟩ _ _ fun g => ?_
     simp only [Function.comp_apply]
-    by_cases h : Wick.photonKey (psMap π hκ g.1) < Wick.photonKey (psMap π hκ g.head)
+    by_cases h : Wick.photonKey (psMap π hκ g.val) < Wick.photonKey (psMap π hκ g.head)
     · obtain ⟨h1, h2⟩ := photonLineMapK_of_lt π hκ C g h
       rw [h1, h2, Equiv.symm_apply_apply, Equiv.symm_apply_apply, pullK_inr_of_lt π hκ C k' g h]
     · obtain ⟨h1, h2⟩ := photonLineMapK_of_not_lt π hκ C g h

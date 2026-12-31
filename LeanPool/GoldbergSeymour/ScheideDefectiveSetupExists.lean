@@ -128,26 +128,26 @@ private theorem helper_initialData_208.{u_1, u_2} :
     ∀ (w : V), p.getVert (↑r : ℕ) = Sum.inl w → w ∉ X) ∧ u ∉ X ∧ v ∈ ScheideExitVertices T phi := by
   classical
   intro V E _ _ _ G k e0 phi T C _ pathLemma X y0 hy0 alpha0 halpha0 extractPath d
-  obtain ⟨z, p, hp⟩ := pathLemma d.1 alpha0 d.2 y0 hy0 halpha0
-  have hp' : ScheideDefectiveChainPath T phi d.1 alpha0 y0 z p := hp
-  let graphSwap : TwoColorIncidenceGraph G phi d.1 alpha0 =
-      TwoColorIncidenceGraph G phi alpha0 d.1 := by
+  obtain ⟨z, p, hp⟩ := pathLemma d.val alpha0 d.property y0 hy0 halpha0
+  have hp' : ScheideDefectiveChainPath T phi d.val alpha0 y0 z p := hp
+  let graphSwap : TwoColorIncidenceGraph G phi d.val alpha0 =
+      TwoColorIncidenceGraph G phi alpha0 d.val := by
     ext x y
     simp [TwoColorIncidenceGraph, or_comm]
-  let graphHom : TwoColorIncidenceGraph G phi d.1 alpha0 →g
-      TwoColorIncidenceGraph G phi alpha0 d.1 :=
+  let graphHom : TwoColorIncidenceGraph G phi d.val alpha0 →g
+      TwoColorIncidenceGraph G phi alpha0 d.val :=
     ⟨id, by intro x y h; simpa [TwoColorIncidenceGraph, or_comm] using h⟩
   let pnew := p.map graphHom
-  have componentSwap : TwoColorComponent G phi d.1 alpha0 (Sum.inl y0) =
-      TwoColorComponent G phi alpha0 d.1 (Sum.inl y0) := by
-    change ((TwoColorIncidenceGraph G phi d.1 alpha0).connectedComponentMk
+  have componentSwap : TwoColorComponent G phi d.val alpha0 (Sum.inl y0) =
+      TwoColorComponent G phi alpha0 d.val (Sum.inl y0) := by
+    change ((TwoColorIncidenceGraph G phi d.val alpha0).connectedComponentMk
         (Sum.inl y0) : Set (Sum V E)) =
-      ((TwoColorIncidenceGraph G phi alpha0 d.1).connectedComponentMk
+      ((TwoColorIncidenceGraph G phi alpha0 d.val).connectedComponentMk
         (Sum.inl y0) : Set (Sum V E))
     ext x
-    change x ∈ ((TwoColorIncidenceGraph G phi d.1 alpha0).connectedComponentMk
+    change x ∈ ((TwoColorIncidenceGraph G phi d.val alpha0).connectedComponentMk
         (Sum.inl y0)).supp ↔
-      x ∈ ((TwoColorIncidenceGraph G phi alpha0 d.1).connectedComponentMk
+      x ∈ ((TwoColorIncidenceGraph G phi alpha0 d.val).connectedComponentMk
         (Sum.inl y0)).supp
     rw [SimpleGraph.ConnectedComponent.mem_supp_iff,
       SimpleGraph.ConnectedComponent.mem_supp_iff,
@@ -157,15 +157,15 @@ private theorem helper_initialData_208.{u_1, u_2} :
     · intro h
       simpa [graphHom] using h.map graphHom
     · intro h
-      let reverseHom : TwoColorIncidenceGraph G phi alpha0 d.1 →g
-          TwoColorIncidenceGraph G phi d.1 alpha0 :=
+      let reverseHom : TwoColorIncidenceGraph G phi alpha0 d.val →g
+          TwoColorIncidenceGraph G phi d.val alpha0 :=
         ⟨id, by intro x y h; simpa [TwoColorIncidenceGraph, or_comm] using h⟩
       simpa [reverseHom] using h.map reverseHom
-  have hpnew : ScheideDefectiveChainPath T phi alpha0 d.1 y0 z pnew := by
+  have hpnew : ScheideDefectiveChainPath T phi alpha0 d.val y0 z pnew := by
     change y0 ∈ TreeSequenceVertexSet T ∧ pnew.IsPath ∧
       z ∉ TreeSequenceVertexSet T ∧
       {x | x ∈ pnew.support} =
-        TwoColorComponent G phi alpha0 d.1 (Sum.inl y0)
+        TwoColorComponent G phi alpha0 d.val (Sum.inl y0)
     refine ⟨hp.1, (pnew.isPath_def).2 ?_, hp.2.2.1, ?_⟩
     · simpa [pnew, graphHom] using (p.isPath_def.mp hp.2.1)
     · have hsupp : pnew.support = p.support := by simp [pnew, graphHom]
@@ -179,7 +179,7 @@ private theorem helper_initialData_208.{u_1, u_2} :
       exact hy0
     let iBack : Fin (p.length + 1) := ⟨i.val, by
       simpa [pnew] using i.isLt⟩
-    refine ⟨y0, alpha0, d.1, hy0', halpha0, d.2, z, p, hp, iBack, ?_, hv, ?_⟩
+    refine ⟨y0, alpha0, d.val, hy0', halpha0, d.property, z, p, hp, iBack, ?_, hv, ?_⟩
     · simpa [iBack, pnew, graphHom] using hiv
     · intro r hr w hw
       let rnew : Fin (pnew.length + 1) := ⟨r.val, by
@@ -210,27 +210,27 @@ private theorem helper_replacementData_301.{u_1, u_2} :
         (↑d : Fin k) (v0 d) z p := by
   classical
   intro V E _ _ _ G k e0 phi T C _ pathLemma X v0 gammaIndex gamma_missing v0mem d
-  obtain ⟨z, p, hp⟩ := pathLemma d.1 (C.gamma (gammaIndex d)) d.2
+  obtain ⟨z, p, hp⟩ := pathLemma d.val (C.gamma (gammaIndex d)) d.property
     (v0 d) (v0mem d) (gamma_missing d)
-  have graphSwap : TwoColorIncidenceGraph G phi d.1 (C.gamma (gammaIndex d)) =
-      TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1 := by
+  have graphSwap : TwoColorIncidenceGraph G phi d.val (C.gamma (gammaIndex d)) =
+      TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val := by
     ext x y
     simp [TwoColorIncidenceGraph, or_comm]
-  let graphHom : TwoColorIncidenceGraph G phi d.1 (C.gamma (gammaIndex d)) →g
-      TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1 :=
+  let graphHom : TwoColorIncidenceGraph G phi d.val (C.gamma (gammaIndex d)) →g
+      TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val :=
     ⟨id, by intro x y h; simpa [TwoColorIncidenceGraph, or_comm] using h⟩
   let pnew := p.map graphHom
-  have componentSwap : TwoColorComponent G phi d.1 (C.gamma (gammaIndex d))
-      (Sum.inl (v0 d)) = TwoColorComponent G phi (C.gamma (gammaIndex d)) d.1
+  have componentSwap : TwoColorComponent G phi d.val (C.gamma (gammaIndex d))
+      (Sum.inl (v0 d)) = TwoColorComponent G phi (C.gamma (gammaIndex d)) d.val
         (Sum.inl (v0 d)) := by
-    change ((TwoColorIncidenceGraph G phi d.1 (C.gamma (gammaIndex d))).connectedComponentMk
+    change ((TwoColorIncidenceGraph G phi d.val (C.gamma (gammaIndex d))).connectedComponentMk
         (Sum.inl (v0 d)) : Set (Sum V E)) =
-      ((TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1).connectedComponentMk
+      ((TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val).connectedComponentMk
         (Sum.inl (v0 d)) : Set (Sum V E))
     ext x
-    change x ∈ ((TwoColorIncidenceGraph G phi d.1 (C.gamma (gammaIndex d))).connectedComponentMk
+    change x ∈ ((TwoColorIncidenceGraph G phi d.val (C.gamma (gammaIndex d))).connectedComponentMk
         (Sum.inl (v0 d))).supp ↔
-      x ∈ ((TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1).connectedComponentMk
+      x ∈ ((TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val).connectedComponentMk
         (Sum.inl (v0 d))).supp
     rw [SimpleGraph.ConnectedComponent.mem_supp_iff,
       SimpleGraph.ConnectedComponent.mem_supp_iff,
@@ -240,15 +240,15 @@ private theorem helper_replacementData_301.{u_1, u_2} :
     · intro h
       simpa [graphHom] using h.map graphHom
     · intro h
-      let reverseHom : TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1 →g
-          TwoColorIncidenceGraph G phi d.1 (C.gamma (gammaIndex d)) :=
+      let reverseHom : TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val →g
+          TwoColorIncidenceGraph G phi d.val (C.gamma (gammaIndex d)) :=
         ⟨id, by intro x y h; simpa [TwoColorIncidenceGraph, or_comm] using h⟩
       simpa [reverseHom] using h.map reverseHom
   refine ⟨z, pnew, ?_⟩
   change v0 d ∈ TreeSequenceVertexSet T ∧ pnew.IsPath ∧
     z ∉ TreeSequenceVertexSet T ∧
     {x | x ∈ pnew.support} =
-      TwoColorComponent G phi (C.gamma (gammaIndex d)) d.1 (Sum.inl (v0 d))
+      TwoColorComponent G phi (C.gamma (gammaIndex d)) d.val (Sum.inl (v0 d))
   refine ⟨hp.1, (pnew.isPath_def).2 ?_, hp.2.2.1, ?_⟩
   · simpa [pnew, graphHom] using (p.isPath_def.mp hp.2.1)
   · have hsupp : pnew.support = p.support := by simp [pnew, graphHom]
@@ -284,7 +284,7 @@ private theorem helper_endpointData_353.{u_1, u_2} :
   rw [← hij, hi, hj] at hav
   have hav' : Incident G (v0 d) (f0 d) := by
     have htemp : Incident G (v0 d) (f0 d) ∧
-        (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.1) := by
+        (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.val) := by
       simpa [TwoColorIncidenceGraph] using hav
     exact htemp.1
   have hjl : (l0 d).val = (j0 d).val + 1 := by omega
@@ -292,7 +292,7 @@ private theorem helper_endpointData_353.{u_1, u_2} :
   rw [← hjl, hj, hl] at haw
   have haw' : Incident G (u0 d) (f0 d) := by
     have htemp : Incident G (u0 d) (f0 d) ∧
-        (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.1) := by
+        (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.val) := by
       simpa [TwoColorIncidenceGraph] using haw
     exact htemp.1
   let a := (Quot.out (G.ends (f0 d))).1
@@ -488,9 +488,9 @@ private theorem helper_continuation_587.{u_1, u_2} :
       rcases hinitial d with ⟨hp, hs, hf, hi, hj, hl, hij, hil, hm, ho, he⟩
       have hadj := p0 d |>.adj_getVert_succ (by omega : (i0 d).val < (p0 d).length)
       rw [← hij, hi, hj] at hadj
-      have hcol : phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.1 := by
+      have hcol : phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.val := by
         have htemp : Incident G (v0 d) (f0 d) ∧
-            (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.1) := by
+            (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.val) := by
           simpa [TwoColorIncidenceGraph] using hadj
         exact htemp.2
       rcases hcol with hcol | hcol
@@ -504,7 +504,7 @@ private theorem helper_continuation_587.{u_1, u_2} :
       rw [← hij, hi, hj] at hav
       have hav' : Incident G (v0 d) (f0 d) := by
         have htemp : Incident G (v0 d) (f0 d) ∧
-            (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.1) := by
+            (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.val) := by
           simpa [TwoColorIncidenceGraph] using hav
         exact htemp.1
       have haw := p0 d |>.adj_getVert_succ (by omega : (j0 d).val < (p0 d).length)
@@ -512,7 +512,7 @@ private theorem helper_continuation_587.{u_1, u_2} :
       rw [← hjl, hj, hl] at haw
       have haw' : Incident G (u0 d) (f0 d) := by
         have htemp : Incident G (u0 d) (f0 d) ∧
-            (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.1) := by
+            (phi (f0 d) = some alpha0 ∨ phi (f0 d) = some d.val) := by
           simpa [TwoColorIncidenceGraph] using haw
         exact htemp.1
       let a := (Quot.out (G.ends (f0 d))).1
@@ -624,10 +624,10 @@ theorem ScheideDefectiveSetupExists {V E : Type*}
         e0 phi T C (by assumption)
   have initialData :
     ∀ d : {delta // delta ∈ DefectiveColors G phi X},
-    ∃ (v : V) (f : E) (u : V) (z : V) (p : (TwoColorIncidenceGraph G phi alpha0 d.1).Walk (Sum.inl
+    ∃ (v : V) (f : E) (u : V) (z : V) (p : (TwoColorIncidenceGraph G phi alpha0 d.val).Walk (Sum.inl
         y0) (Sum.inl z)) (i j l : Fin (p.length + 1)), p.IsPath ∧ {x | x ∈ p.support} =
-        TwoColorComponent G phi alpha0 d.1 (Sum.inl y0) ∧ ScheideDefectiveChainPath T phi alpha0
-        d.1 y0 z p ∧ p.getVert i.val = Sum.inl v ∧ p.getVert j.val = Sum.inr f ∧ p.getVert l.val =
+        TwoColorComponent G phi alpha0 d.val (Sum.inl y0) ∧ ScheideDefectiveChainPath T phi alpha0
+        d.val y0 z p ∧ p.getVert i.val = Sum.inl v ∧ p.getVert j.val = Sum.inr f ∧ p.getVert l.val =
         Sum.inl u ∧ j.val = i.val + 1 ∧ l.val = i.val + 2 ∧ (
     ∀ r : Fin (p.length + 1), i.val < r.val →
     ∀ w : V, p.getVert r.val = Sum.inl w → w ∉ X) ∧ u ∉ X ∧ v ∈ ScheideExitVertices T phi := by
@@ -653,8 +653,8 @@ theorem ScheideDefectiveSetupExists {V E : Type*}
   have replacementData :
     ∀ d : {delta // delta ∈ DefectiveColors G phi X},
     ∃ z : V,
-    ∃ p : (TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.1).Walk (Sum.inl (v0 d))
-        (Sum.inl z), ScheideDefectiveChainPath T phi (C.gamma (gammaIndex d)) d.1 (v0 d) z p := by
+    ∃ p : (TwoColorIncidenceGraph G phi (C.gamma (gammaIndex d)) d.val).Walk (Sum.inl (v0 d))
+        (Sum.inl z), ScheideDefectiveChainPath T phi (C.gamma (gammaIndex d)) d.val (v0 d) z p := by
     exact @helper_replacementData_301 V E inferInstance inferInstance inferInstance G k e0 phi T
         C (by assumption) pathLemma v0 gammaIndex gamma_missing v0mem
   choose replacementZ replacementPath replacement_full using replacementData

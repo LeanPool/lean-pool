@@ -39,13 +39,13 @@ omit [ConnectedSpace S] in
 omit [T2Space S] in
 theorem line_left_mem {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : a ∈ L := by
   obtain ⟨f, h₀, -⟩ := h
-  exact h₀ ▸ (f 0).2
+  exact h₀ ▸ (f 0).property
 
 omit [ConnectedSpace S] in
 omit [T2Space S] in
 theorem line_right_mem {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : b ∈ L := by
   obtain ⟨f, -, h₁⟩ := h
-  exact h₁ ▸ (f 1).2
+  exact h₁ ▸ (f 1).property
 
 namespace IsDualLines
 

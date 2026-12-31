@@ -287,8 +287,7 @@ theorem originASlot_M2_correction_mass_instances :
     simpa only [vec3EuclideanNorm_zero] using hρ
   have hJsub : J ⊆ Ioc (0 - R₀^2) 0 := by
     intro s hs
-    have hmem : ((z.1, s) : ParabolicPoint) ∈ Sρ := ⟨hzmem, hs⟩
-    exact (hSρQ hmem).2
+    exact (hSρQ (show ((z.1, s) : ParabolicPoint) ∈ Sρ from ⟨hzmem, hs⟩)).2
   have hSQ : S ⊆ parabolicCylinder (0 : Vec3) 0 R₀ := fun w hw => ⟨hw.1, hJsub hw.2⟩
   have hS₃sub : S₃ ⊆ Sρ := fun w hw =>
     ⟨vec3Ball_mono (by linarith only [hρ]) hw.1, hw.2⟩
@@ -395,13 +394,13 @@ theorem originASlot_M2_correction_mass_instances :
       _ = 3 * KU * KD := by ring
   have hcollapse := @originASlot_M2_correction_mass_instances_hcollapse_2   KU KD Kη hKηdef X
     Mfree hMfreedef Mc hMcdef hKUKD
+  let correction (j : Fin 3) : ParabolicPoint → ℝ := S.indicator fun v =>
+    centredRawSourceCorrection (vec3Ball (0 : Vec3) R₀) (mollifiedBallCutoff z.1 hρ)
+      (spatialDeriv (mollifiedBallCutoff z.1 hρ))
+      (fun y => u (y, v.2)) (fun y => f (y, v.2)) (fun y => Du (y, v.2))
+      (sourceSliceCentredMean z.1 ρ u v.2) j v.1
   have hN : ∀ j : Fin 3, morreyNorm (6/5 : ℝ) (min ((1/τ + 8/25 : ℝ)⁻¹) q)
-      (S.indicator (fun v : ParabolicPoint =>
-        centredRawSourceCorrection (vec3Ball (0 : Vec3) R₀) (mollifiedBallCutoff z.1 hρ)
-          (spatialDeriv (mollifiedBallCutoff z.1 hρ))
-          (fun y => u (y, v.2)) (fun y => f (y, v.2)) (fun y => Du (y, v.2))
-          (sourceSliceCentredMean z.1 ρ u v.2) j v.1)) ≤
-      originASlotM2Coefficient * X := fun j => (hNraw j).trans hcollapse
+      (correction j) ≤ originASlotM2Coefficient * X := fun j => (hNraw j).trans hcollapse
   -- finiteness and the threshold
   have hXtop : X < ⊤ := by
     rw [hXdef]
@@ -420,26 +419,12 @@ theorem originASlot_M2_correction_mass_instances :
     rw [← hdef]
     linarith only [hCM2, habs]
   -- measurability and slice membership of the correction sources
-  have hFm : ∀ j : Fin 3, AEMeasurable (S.indicator (fun v : ParabolicPoint =>
-      centredRawSourceCorrection (vec3Ball (0 : Vec3) R₀) (mollifiedBallCutoff z.1 hρ)
-        (spatialDeriv (mollifiedBallCutoff z.1 hρ))
-        (fun y => u (y, v.2)) (fun y => f (y, v.2)) (fun y => Du (y, v.2))
-        (sourceSliceCentredMean z.1 ρ u v.2) j v.1)) volume := fun j =>
+  have hFm : ∀ j : Fin 3, AEMeasurable (correction j) volume := fun j =>
     originASlot_correction_aemeasurable hρ hSm hdataS.1 hdataS.2.1 hdataS.2.2 hcS j
   have hsupp0 : ∀ j : Fin 3, ∀ w ∉ parabolicCylinder (0 : Vec3) 0 R₀,
-      S.indicator (fun v : ParabolicPoint =>
-        centredRawSourceCorrection (vec3Ball (0 : Vec3) R₀) (mollifiedBallCutoff z.1 hρ)
-          (spatialDeriv (mollifiedBallCutoff z.1 hρ))
-          (fun y => u (y, v.2)) (fun y => f (y, v.2)) (fun y => Du (y, v.2))
-          (sourceSliceCentredMean z.1 ρ u v.2) j v.1) w = 0 := by
-    intro j w hw
-    exact Set.indicator_of_notMem (fun hc' => hw (hSQ hc')) _
-  have hFs : ∀ j : Fin 3, ∀ᵐ s ∂volume, MemLp (fun y =>
-      S.indicator (fun v : ParabolicPoint =>
-        centredRawSourceCorrection (vec3Ball (0 : Vec3) R₀) (mollifiedBallCutoff z.1 hρ)
-          (spatialDeriv (mollifiedBallCutoff z.1 hρ))
-          (fun y => u (y, v.2)) (fun y => f (y, v.2)) (fun y => Du (y, v.2))
-          (sourceSliceCentredMean z.1 ρ u v.2) j v.1) (y, s))
+      correction j w = 0 := fun j w hw =>
+    Set.indicator_of_notMem (fun hc' => hw (hSQ hc')) _
+  have hFs : ∀ j : Fin 3, ∀ᵐ s ∂volume, MemLp (fun y => correction j (y, s))
       (ENNReal.ofReal (6/5 : ℝ)) volume := by
     intro j
     refine glued_supported_source_slice_memLp (F := _)

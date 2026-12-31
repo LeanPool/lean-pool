@@ -50,8 +50,8 @@ theorem uc_integral_le_sum_of_finite_cover
       (∫⁻ z in S, ENNReal.ofReal (f z)) ≤
           ∫⁻ z in ⋃ c ∈ G, T c, ENNReal.ofReal (f z) :=
         lintegral_mono_set hcover
-      _ ≤ ∑' c : G, ∫⁻ z in T c.1, ENNReal.ofReal (f z) := by
-        convert lintegral_iUnion_le (fun c : G => T c.1) _ using 1
+      _ ≤ ∑' c : G, ∫⁻ z in T c.val, ENNReal.ofReal (f z) := by
+        convert lintegral_iUnion_le (fun c : G => T c.val) _ using 1
         simp only [iUnion_subtype]
       _ = ∑ c ∈ G, ∫⁻ z in T c, ENNReal.ofReal (f z) := by
         rw [tsum_fintype]

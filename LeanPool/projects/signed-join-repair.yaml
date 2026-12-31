@@ -1,0 +1,43 @@
+slug: signed-join-repair
+title: A quotient product for the six-state Hamiltonian-cycle join
+summary: >-
+  For the six-state join of Włodarczyk, raw signed union preserves legal
+  support for all legal table pairs only on the empty bag. Folding 110
+  into 010 gives the multiplication computed by the block transform.
+  After inversion, selection by the total first-set size recovers the
+  disjoint join. These identities repair the closure step following
+  equation (13) in Appendix C, without challenging the counting bound.
+branch: combinatorics
+entry_module: LeanPool.SignedJoinRepair
+authors:
+- Ran Baixin
+source:
+  title: A quotient product for the six-state Hamiltonian-cycle join
+  url: https://github.com/Ranbaixin/signed-join-repair/tree/d8462c1f6baccafcad6edc975c730dae4d623938
+  github_repo: Ranbaixin/signed-join-repair
+  commit: d8462c1f6baccafcad6edc975c730dae4d623938
+  provenance_url: https://github.com/Ranbaixin/signed-join-repair/blob/d8462c1f6baccafcad6edc975c730dae4d623938/README.md
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  Ran Baixin (Ranbaixin) directed and managed the research. OpenAI Codex
+  (GPT-6) and its native agents derived the proofs and wrote the Lean code.
+  No human peer review or determination of priority is claimed.
+main_declarations:
+- ClosureOriginal.exact_repair
+- ClosureBlockProof.block_transform_spec
+main_results:
+- declaration: ClosureOriginal.exact_repair
+  informal: "For every finite bag, the raw signed union product takes all legally supported integer tables to legal support exactly when the bag is empty. Folding the output gives the quotient product for arbitrary inputs. For legal inputs the block calculation returns that folded output."
+  source_ref: https://github.com/Ranbaixin/signed-join-repair/blob/d8462c1f6baccafcad6edc975c730dae4d623938/ClosureOriginal.lean (ClosureOriginal.exact_repair)
+- declaration: ClosureBlockProof.block_transform_spec
+  informal: "On the specified domains, the integer block transform has a two-sided inverse. It respects the quotient product. Direct multiplication in block coordinates followed by inversion gives that product on legally supported tables. Rank filtering after inversion recovers the disjoint join, separately for every pair of ranks and in the sum over ranks."
+  source_ref: https://github.com/Ranbaixin/signed-join-repair/blob/d8462c1f6baccafcad6edc975c730dae4d623938/ClosureBlockProof.lean (ClosureBlockProof.block_transform_spec)
+tags:
+- tree-decompositions
+- hamiltonian-cycles
+- signed-convolution
+msc:
+- 05C45
+- 05C85

@@ -1409,8 +1409,9 @@ private theorem candidate21GroupedFastMask425UnitRanges (r : Fin 84)
       candidate21GroupedFastMask425Unit.cost v < v.val at hv
   simp only [candidate21GroupedFastMask425UnitR, BitPlane.rangeCheck, ite_eq_left hv]
 
-private def candidate21GroupedFastMask425MultiplePoints : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[0xc1825880,
+/-- Chunk 0 of the table `candidate21GroupedFastMask425MultiplePoints`. -/
+private def candidate21GroupedFastMask425MultiplePointsChunk0 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0xc1825880,
           0x575ff3be0557f4bd311f27fd76dbcd585f7be56ff8ae2ebc587e74f8d9a3cfa2,
           0x1cab02e3df028ace789ec7ea084b364ac3a2a838899ff8f2677cee60c3f923ea,
           0x45497394146ddd235421ac6febcf36bf736f7e7f28ca5aae0549fafd76ecead2,
@@ -1464,8 +1465,11 @@ private def candidate21GroupedFastMask425MultiplePoints : BitPlane.Vector :=
           0x0000000000000000000000000000000000000000000000000000000000000003],
         freelyPackedNat%[0x400,
           0x0000000000000000000000000000000000000000000000000000000000000000,
-          0x0000000000000000000000000000000000000000000000000000000000000001]]⟩,
-    ⟨[freelyPackedNat%[0x3004082b8,
+          0x0000000000000000000000000000000000000000000000000000000000000001]]⟩
+
+/-- Chunk 1 of the table `candidate21GroupedFastMask425MultiplePoints`. -/
+private def candidate21GroupedFastMask425MultiplePointsChunk1 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0x3004082b8,
           0x40000004ea0643240808104308410248043006e1210e24820050820014088000,
           0x8804202200802801e080034112544000021002800086080406180110400681c4,
           0x00c122a36808500415d02210c3013141600004200620002e7080000c62a85908,
@@ -1553,8 +1557,11 @@ private def candidate21GroupedFastMask425MultiplePoints : BitPlane.Vector :=
           0x0010000000001000000000000000000000000000000000000000000000400000,
           0x00000880000000000000000080000000000020006c0000000080000080000000,
           0x0000000400000000000000000000000000000000110006008000000000000400,
-          0x2140000a00000000000000000020000000000000000000010000000000000000]]⟩,
-    ⟨[freelyPackedNat%[0x40042400,
+          0x2140000a00000000000000000020000000000000000000010000000000000000]]⟩
+
+/-- Chunk 2 of the table `candidate21GroupedFastMask425MultiplePoints`. -/
+private def candidate21GroupedFastMask425MultiplePointsChunk2 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0x40042400,
           0x04000100180308003002080000100400000002000000001e0000020600000001,
           0x8000100000010030001000822000000020002001080033000300030000000000,
           0x000000080000008040300000080006000000410020000000000001c00000b000,
@@ -1605,8 +1612,11 @@ private def candidate21GroupedFastMask425MultiplePoints : BitPlane.Vector :=
           0x8000000000000000000000000000000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000,
           0x0000000000000000000000000000000000000000000000400000000000000000
-  ]]⟩,
-    ⟨[freelyPackedNat%[0x10490f0124,
+  ]]⟩
+
+/-- Chunk 3 of the table `candidate21GroupedFastMask425MultiplePoints`. -/
+private def candidate21GroupedFastMask425MultiplePointsChunk3 : BitPlane.Signed :=
+  ⟨[freelyPackedNat%[0x10490f0124,
           0x93fc8261e0848e09021088200210425400e3e001220408a04220400820200042,
           0x08408882220801801f8040004107008400021024ff81c480100c4421f80200c0,
           0x0608022ac606100431c08f41158470400c60002000810088ef60000000200402,
@@ -1625,7 +1635,13 @@ private def candidate21GroupedFastMask425MultiplePoints : BitPlane.Vector :=
           0x6c037d8c037860f6cded77deedefb983ef1c1dee1dfbf701bdddbd71df1efbbc,
           0x77bf601dddf66e0de06bbf581ef8f7738ef00fd800760877ec03b8de0739ff3c,
           0xf9e7ccc019f9e733cc0e703e6073819e739fafdec03ef077001dfc3effdf483d,
-          0xc03dfef07ff7c03dbfdf07f7bfdfbf2f7edf7ebdfef7fef60f7dc0f7bfbdfe0f]]⟩⟩
+          0xc03dfef07ff7c03dbfdf07f7bfdfbf2f7edf7ebdfef7fef60f7dc0f7bfbdfe0f]]⟩
+
+private def candidate21GroupedFastMask425MultiplePoints : BitPlane.Vector :=
+  ⟨candidate21GroupedFastMask425MultiplePointsChunk0,
+   candidate21GroupedFastMask425MultiplePointsChunk1,
+   candidate21GroupedFastMask425MultiplePointsChunk2,
+   candidate21GroupedFastMask425MultiplePointsChunk3⟩
 private def candidate21GroupedFastMask425MultipleValues : BitPlane.Words :=
   [freelyPackedNat%[0x1c7e203dc7,
       0xfc000ffc00ffe03fc47de1fdd47ff47ffef8047ff87f2ef88ff80def3907ff00,

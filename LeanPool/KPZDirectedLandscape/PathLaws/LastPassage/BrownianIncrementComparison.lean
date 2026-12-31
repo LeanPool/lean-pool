@@ -94,33 +94,33 @@ theorem rectangleHorizontalValue_add_bulk_le (n : ℕ+) (c : ℝ) (s T : ℝ≥0
   have hbulk : bulk = shortExitBulkProfiles n g :=
     rowSlice_horizontal_eq_shortExitBulkProfiles n c g
   -- Compactness attains the earlier horizontal and later bulk maxima.
-  obtain ⟨A, hA, _⟩ := lastPassage_attained_ordinary full (horizontalInterval s s.2)
-  obtain ⟨B, hB, _⟩ := lastPassage_attained_ordinary bulk (horizontalInterval T T.2)
+  obtain ⟨A, hA, _⟩ := lastPassage_attained_ordinary full (horizontalInterval s s.val_nonneg)
+  obtain ⟨B, hB, _⟩ := lastPassage_attained_ordinary bulk (horizontalInterval T T.val_nonneg)
   obtain ⟨j, hj⟩ := pathOccupies_nonempty (Fin.le_last l) B
-    (show (s : ℝ) ∈ Set.Icc 0 (T : ℝ) from ⟨s.2, hs⟩)
+    (show (s : ℝ) ∈ Set.Icc 0 (T : ℝ) from ⟨s.val_nonneg, hs⟩)
   -- At zero the starting rows satisfy 0 ≤ 1; at s the first path is on row n.
   obtain ⟨v, _, q, hOA, hOB⟩ := finite_paths_cross (Fin.zero_le (Fin.last n.val))
-    (Fin.le_last l) (horizontalInterval s s.2) (horizontalInterval T T.2) A B
-    s.2 (fun _ h => h) (fun _ h => ⟨h.1, h.2.trans hs⟩)
+    (Fin.le_last l) (horizontalInterval s s.val_nonneg) (horizontalInterval T T.val_nonneg) A B
+    s.val_nonneg (fun _ h => h) (fun _ h => ⟨h.1, h.2.trans hs⟩)
     (occupies_start 0 (Fin.last n.val) _ A) (occupies_start l (Fin.last n.val) _ B)
     (Fin.zero_le l) (occupies_end 0 (Fin.last n.val) (Fin.zero_le _) _ A) hj
     (Fin.le_last j)
   -- Exchange both tuples in this one ambient profile, including endpoint jumps.
   obtain ⟨_, _, _, _, A', B', _, _, _, _, hex⟩ :=
     finite_paths_exchange f (Fin.zero_le (Fin.last n.val)) (Fin.le_last l)
-      (horizontalInterval s s.2) (horizontalInterval T T.2) A B hOA hOB
-  have hA' : pathLength full (horizontalInterval T T.2) A' ≤
-      lastPassage full (horizontalInterval T T.2) :=
+      (horizontalInterval s s.val_nonneg) (horizontalInterval T T.val_nonneg) A B hOA hOB
+  have hA' : pathLength full (horizontalInterval T T.val_nonneg) A' ≤
+      lastPassage full (horizontalInterval T T.val_nonneg) :=
     le_csSup (pathLength_range_compact_bounded_ordinary full
-      (horizontalInterval T T.2)).2.2.1 (Set.mem_range_self A')
-  have hB' : pathLength bulk (horizontalInterval s s.2) B' ≤
-      lastPassage bulk (horizontalInterval s s.2) :=
+      (horizontalInterval T T.val_nonneg)).2.2.1 (Set.mem_range_self A')
+  have hB' : pathLength bulk (horizontalInterval s s.val_nonneg) B' ≤
+      lastPassage bulk (horizontalInterval s s.val_nonneg) :=
     le_csSup (pathLength_range_compact_bounded_ordinary bulk
-      (horizontalInterval s s.2)).2.2.1 (Set.mem_range_self B')
-  have hsum : lastPassage full (horizontalInterval s s.2) +
-      lastPassage bulk (horizontalInterval T T.2) ≤
-      lastPassage full (horizontalInterval T T.2) +
-      lastPassage bulk (horizontalInterval s s.2) := by
+      (horizontalInterval s s.val_nonneg)).2.2.1 (Set.mem_range_self B')
+  have hsum : lastPassage full (horizontalInterval s s.val_nonneg) +
+      lastPassage bulk (horizontalInterval T T.val_nonneg) ≤
+      lastPassage full (horizontalInterval T T.val_nonneg) +
+      lastPassage bulk (horizontalInterval s s.val_nonneg) := by
     rw [← hA, ← hB, ← hex]
     exact add_le_add hA' hB'
   rw [hfull, hbulk] at hsum

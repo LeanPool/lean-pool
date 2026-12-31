@@ -46,6 +46,46 @@ namespace Hilbert16.HostCyclicPassage
 open HostSourceFamily
 open Hilbert16Target (Plane)
 
+private def restrictCompactSupports {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
+    {D : HostSectionGaps.Data d T} (K : CompactSupports D) (U : Set (Parameters s))
+    (hU : IsOpen U) (h0 : (0 : Parameters s) ∈ U) (hUD : U ⊆ D.parameters) :
+    CompactSupports (D.restrictParameters U hU h0 hUD) where
+  incoming := K.incoming
+  corner := K.corner
+  outgoing := K.outgoing
+  incoming_compact := K.incoming_compact
+  corner_compact := K.corner_compact
+  outgoing_compact := K.outgoing_compact
+  vertex_mem := K.vertex_mem
+  incoming_reference := K.incoming_reference
+  outgoing_reference := K.outgoing_reference
+  corner_incoming_reference := K.corner_incoming_reference
+  corner_outgoing_reference := K.corner_outgoing_reference
+
+private def shrinkNeighborhoods {s : ℕ} {d : HostSourceFamily.Data s} {T : ℝ}
+    {D : HostSectionGaps.Data d T} (N : Neighborhoods D) (K : CompactSupports D)
+    (U : Set (Parameters s)) (hU : IsOpen U) (h0 : (0 : Parameters s) ∈ U)
+    (hUD : U ⊆ D.parameters) (W : Edge s → Set Plane) (hW : ∀ k, IsOpen (W k))
+    (hin : ∀ k, K.incoming k ⊆ W (previous k)) (hout : ∀ k, K.outgoing k ⊆ W k) :
+    Neighborhoods (D.restrictParameters U hU h0 hUD) where
+  incoming := fun k ↦ N.incoming k ∩ W (previous k)
+  corner := N.corner
+  outgoing := fun k ↦ N.outgoing k ∩ W k
+  incoming_open := fun k ↦ (N.incoming_open k).inter (hW _)
+  corner_open := N.corner_open
+  outgoing_open := fun k ↦ (N.outgoing_open k).inter (hW _)
+  vertex_mem := N.vertex_mem
+  incoming_reference := fun k t ht ↦ ⟨N.incoming_reference k t ht,
+    hin k (K.incoming_reference k t ht)⟩
+  outgoing_reference := fun k t ht ↦ ⟨N.outgoing_reference k t ht,
+    hout k (K.outgoing_reference k t ht)⟩
+  corner_incoming_reference := N.corner_incoming_reference
+  corner_outgoing_reference := N.corner_outgoing_reference
+  sector := N.sector
+  sector_open := fun p hp ↦ N.sector_open p (hUD hp)
+  sector_sub := fun p hp ↦ N.sector_sub p (hUD hp)
+  sector_avoids_vertex := fun p hp ↦ N.sector_avoids_vertex p (hUD hp)
+
 /-- Construct the compatible cyclic neighborhoods, saddle charts, local transition
 strip and common regular tubes for the specified source family. The conclusion stops
 at the physical-time ODE identity for tube slices. The inverse-coordinate evolution
@@ -300,36 +340,9 @@ theorem cyclicNeighborhoodAnalyticSupports {s : ℕ} (d : HostSourceFamily.Data 
     exact Or.inr (by simpa only [next_previous] using hz)
   have hout (k : Edge s) : K.outgoing k ⊆ W k :=
     fun z hz ↦ (hW k).2.1 (Or.inl hz)
-  let K' : CompactSupports D' := {
-    incoming := K.incoming
-    corner := K.corner
-    outgoing := K.outgoing
-    incoming_compact := K.incoming_compact
-    corner_compact := K.corner_compact
-    outgoing_compact := K.outgoing_compact
-    vertex_mem := K.vertex_mem
-    incoming_reference := K.incoming_reference
-    outgoing_reference := K.outgoing_reference
-    corner_incoming_reference := K.corner_incoming_reference
-    corner_outgoing_reference := K.corner_outgoing_reference }
-  let N' : Neighborhoods D' := {
-    incoming := fun k ↦ N.incoming k ∩ W (previous k)
-    corner := N.corner
-    outgoing := fun k ↦ N.outgoing k ∩ W k
-    incoming_open := fun k ↦ (N.incoming_open k).inter (hW _).1
-    corner_open := N.corner_open
-    outgoing_open := fun k ↦ (N.outgoing_open k).inter (hW _).1
-    vertex_mem := N.vertex_mem
-    incoming_reference := fun k t ht ↦ ⟨N.incoming_reference k t ht,
-      hin k (K.incoming_reference k t ht)⟩
-    outgoing_reference := fun k t ht ↦ ⟨N.outgoing_reference k t ht,
-      hout k (K.outgoing_reference k t ht)⟩
-    corner_incoming_reference := N.corner_incoming_reference
-    corner_outgoing_reference := N.corner_outgoing_reference
-    sector := N.sector
-    sector_open := fun p hp ↦ N.sector_open p (hUD hp)
-    sector_sub := fun p hp ↦ N.sector_sub p (hUD hp)
-    sector_avoids_vertex := fun p hp ↦ N.sector_avoids_vertex p (hUD hp) }
+  let K' : CompactSupports D' := restrictCompactSupports K U hU h0 hUD
+  let N' : Neighborhoods D' :=
+    shrinkNeighborhoods N K U hU h0 hUD W (fun k ↦ (hW k).1) hin hout
   have hKN' (k : Edge s) : K'.incoming k ⊆ N'.incoming k ∧
       K'.corner k ⊆ N'.corner k ∧ K'.outgoing k ⊆ N'.outgoing k :=
     ⟨fun z hz ↦ ⟨(hKN k).1 hz, hin k hz⟩, (hKN k).2.1,

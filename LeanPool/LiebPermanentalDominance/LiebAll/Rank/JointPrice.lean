@@ -107,14 +107,14 @@ public theorem joint_price
     rw [hδ]; exact isHorizStripOver_removeDiag hS
   have hb (j : L) : YoungDiagram.ofPartition δ ≤ YoungDiagram.ofPartition (μ j) := by
     rw [hδ,hμ,← YoungDiagram.cells_subset_iff,removeDiag_cells hS,removeDiag_cells
-      (marks_mem.mp j.2).2]
-    exact sdiff_subset_sdiff Subset.rfl (marks_mem.mp j.2).1.1
+      (marks_mem.mp j.property).2]
+    exact sdiff_subset_sdiff Subset.rfl (marks_mem.mp j.property).1.1
   have hm (j : L) : YoungDiagram.ofPartition (μ j) ≤ α := by
-    rw [hμ]; exact (isHorizStripOver_removeDiag (marks_mem.mp j.2).2).1
+    rw [hμ]; exact (isHorizStripOver_removeDiag (marks_mem.mp j.property).2).1
   have h := joint_spectator hk hs hq γ δ μ hi hh hb hm a ha w hp (fun j => β j)
   dsimp only at h
-  have e (j : L) := (marks_mem.mp j.2).2
-  have ej (j : L) := (marks_mem.mp j.2).1.2
+  have e (j : L) := (marks_mem.mp j.property).2
+  have ej (j : L) := (marks_mem.mp j.property).1.2
   have ep (j : L) := price_ratio hS rfl δ hδ (e j) (ej j) (μ j) (hμ j)
   have ev (j : L) := paid_value hc hw ha (isSymT_of_isSymProd hp) (e j) (ej j)
     (hk.trans hs) (hk.trans hq) (μ j) (hμ j)

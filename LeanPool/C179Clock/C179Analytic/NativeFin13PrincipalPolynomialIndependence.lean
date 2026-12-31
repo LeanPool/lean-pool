@@ -51,12 +51,12 @@ public theorem native_B1_fin13_named_logs_no_polynomial_relation
   let closed (s : Fin 13 → ℂ) : Prop :=
     ∀ q, rel 0 q → rel s q
   let shift (s : Fin 13 → ℂ) (q : W) : W :=
-    MvPolynomial.bind₁ (fun a : Option (Fin 13) => MvPolynomial.X a +
+    MvPolynomial.aeval (fun a : Option (Fin 13) => MvPolynomial.X a +
       MvPolynomial.C (a.elim 0 s)) q
   have eval_shift (a b : Fin 13 → ℂ) (q : W) (z : ℂ) :
       MvPolynomial.eval (vals b z) (shift a q) = MvPolynomial.eval (vals (a+b) z) q := by
     unfold shift
-    rw [← MvPolynomial.aeval_eq_eval, MvPolynomial.aeval_bind₁, MvPolynomial.aeval_eq_eval]
+    rw [← MvPolynomial.aeval_eq_eval, MvPolynomial.comp_aeval_apply, MvPolynomial.aeval_eq_eval]
     apply congrArg (fun x : Option (Fin 13) → ℂ => MvPolynomial.eval x q)
     funext c
     rw [MvPolynomial.aeval_eq_eval, MvPolynomial.eval_add, MvPolynomial.eval_X, MvPolynomial.eval_C]
@@ -142,11 +142,11 @@ public theorem native_B1_fin13_named_logs_no_polynomial_relation
   have hSlice (z : ℂ) (hz : z ∈ ball t₀ r) (x : Fin 13 → ℂ) :
       MvPolynomial.eval (fun a : Option (Fin 13) => a.elim z x) f = 0 := by
     let Q : MvPolynomial (Fin 13) ℂ :=
-      MvPolynomial.bind₁ (fun a : Option (Fin 13) => a.elim (MvPolynomial.C z) MvPolynomial.X) f
+      MvPolynomial.aeval (fun a : Option (Fin 13) => a.elim (MvPolynomial.C z) MvPolynomial.X) f
     have eval_Slice (y : Fin 13 → ℂ) :
         MvPolynomial.eval y Q = MvPolynomial.eval (fun a : Option (Fin 13) => a.elim z y) f := by
       unfold Q
-      rw [← MvPolynomial.aeval_eq_eval, MvPolynomial.aeval_bind₁, MvPolynomial.aeval_eq_eval]
+      rw [← MvPolynomial.aeval_eq_eval, MvPolynomial.comp_aeval_apply, MvPolynomial.aeval_eq_eval]
       apply congrArg (fun g : Option (Fin 13) → ℂ => MvPolynomial.eval g f)
       funext a
       rw [MvPolynomial.aeval_eq_eval]

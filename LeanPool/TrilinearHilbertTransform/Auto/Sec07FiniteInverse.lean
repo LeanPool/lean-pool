@@ -2770,8 +2770,8 @@ theorem integerVector_mem_cyclicLiftLattice {ι : Type*} [Fintype ι] [Decidable
 noncomputable def cyclicLiftProjection {ι : Type*} [Fintype ι] [DecidableEq ι]
     (q : ℕ) [NeZero q] (a : ι → ℤ) (i₀ : ι) : cyclicLiftLattice q a i₀ →+ ZMod q where
   toFun x := (((cyclicLiftBasis q a i₀).restrictScalars ℤ).repr x i₀ : ZMod q)
-  map_zero' := by simp only [map_zero, Finsupp.zero_apply, Int.cast_zero]
-  map_add' x y := by simp only [map_add, Finsupp.add_apply, Int.cast_add]
+  map_zero' := by simp only [map_zero, zero_apply, Int.cast_zero]
+  map_add' x y := by simp only [map_add, add_apply, Int.cast_add]
 
 theorem cyclicLiftProjection_basis {ι : Type*} [Fintype ι] [DecidableEq ι]
     (q : ℕ) [NeZero q] (a : ι → ℤ) (i₀ i : ι) :

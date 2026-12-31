@@ -142,7 +142,7 @@ lemma IsCuspForm_weight_lt_eq_zero (k : ℤ) (hk : k < 12) (f : ModularForm Γ(1
   have hfc2:= CuspForm_to_ModularForm_coe _ _ f hf
   ext z
   simp only [_root_.zero_apply] at *
-  have hy := congr_arg (fun x ↦ x.1) hfc2
+  have hy := congr_arg (fun x ↦ x.toFun) hfc2
   have hz := congr_fun hy z
   simp only [SlashInvariantForm.toFun_eq_coe, CuspForm.toSlashInvariantForm_coe,
   toSlashInvariantForm_coe] at hz

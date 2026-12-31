@@ -57,7 +57,7 @@ theorem abs_kGammaS_sub_gamma_nonpoly_le_singular_win_near {γ η α Cf CPi CGam
     S.hfT hfV hj x y, linearMap_apply_eq_sum]
   set τ := f y - M.gammaMap y x (f x) with hτ
   have hτV : τ ∈ V :=
-    Submodule.sub_mem _ (hfV y) (hV.invariant _ (M.gamma y x).2 _ (hfV x))
+    Submodule.sub_mem _ (hfV y) (hV.invariant _ (M.gamma y x).property _ (hfV x))
   have hτl : τ ∈ lowerSubspace 𝒯.deg γ :=
     Submodule.sub_mem _ (S.hfT y) ((M.isGradedUnipotent_gammaMap y x).map_lowerSubspace
       (S.hfT x))

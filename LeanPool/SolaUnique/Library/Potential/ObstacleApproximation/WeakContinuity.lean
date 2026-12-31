@@ -50,7 +50,7 @@ theorem OA3_integrable_restrict {n : ℕ} {Q : TopologicalSpace.Opens (Fin n →
     rw [Subtype.isCompact_iff, Set.image_preimage_eq_inter_range, Subtype.range_coe,
       Set.inter_eq_left.2 hLQ]
     exact hL
-  refine (hg.comp continuous_subtype_val).integrable_of_hasCompactSupport
+  refine (hg.comp continuous_subtypeVal).integrable_of_hasCompactSupport
     (HasCompactSupport.intro hS fun y hy => hgL _ hy)
 
 /-- Convergence against smooth tests with compact support in `Q` gives convergence against
@@ -64,10 +64,10 @@ theorem OA3_cc {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {m : ℕ �
   intro f
   -- the support of `f` in `ℝⁿ` and the zero extension
   set K : Set (Fin n → ℝ) := Subtype.val '' tsupport f with hK_def
-  have hKc : IsCompact K := f.hasCompactSupport.isCompact.image continuous_subtype_val
+  have hKc : IsCompact K := f.hasCompactSupport.isCompact.image continuous_subtypeVal
   have hKQ : K ⊆ (Q : Set (Fin n → ℝ)) := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   obtain ⟨δ', hδ', hδ'Q⟩ := hKc.exists_thickening_subset_open Q.isOpen hKQ
   set δ0 := δ' / 3 with hδ0
   have hδ0pos : 0 < δ0 := by positivity
@@ -78,7 +78,7 @@ theorem OA3_cc {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → ℝ)} {m : ℕ �
   classical
   set F : (Fin n → ℝ) → ℝ := fun x => if h : x ∈ (Q : Set (Fin n → ℝ)) then f ⟨x, h⟩ else 0
     with hF_def
-  have hFQ : ∀ y : Q, F y = f y := fun y => by simp [hF_def, y.2]
+  have hFQ : ∀ y : Q, F y = f y := fun y => by simp [hF_def, y.property]
   have hFK : ∀ x, x ∉ K → F x = 0 := by
     intro x hx
     by_cases h : x ∈ (Q : Set (Fin n → ℝ))

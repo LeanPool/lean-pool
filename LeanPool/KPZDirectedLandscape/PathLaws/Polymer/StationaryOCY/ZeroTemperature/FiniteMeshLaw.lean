@@ -38,7 +38,7 @@ theorem measurable_L_eval {n : ℕ} (u : ℝ) (k : Fin (n + 1)) :
   have hc (γ : closedSimplex (n - k.val)) :
       Continuous (fun M : LastPassageModel n => lastPassageEnergy M.val u k γ) := by
     exact (((continuous_H_joint k).comp
-      ((continuous_subtype_val.prodMk continuous_const).prodMk
+      ((continuous_subtypeVal.prodMk continuous_const).prodMk
         continuous_const)).sub continuous_const)
   exact (lowerSemicontinuous_ciSup (fun M => M.property u k)
     (fun γ => (hc γ).lowerSemicontinuous)).measurable
@@ -62,7 +62,7 @@ theorem measurable_atTemperature {n : ℕ} (β : PositiveReal) :
     Measurable (fun M : R.Model 1 n => R.atTemperature M β) := by
   apply Measurable.subtype_mk
   simpa only [R.atTemperature, terminalEnvironment_one] using
-    (measurable_subtype_coe : Measurable (Subtype.val : R.Model 1 n → Environment n))
+    (measurable_subtypeVal : Measurable (Subtype.val : R.Model 1 n → Environment n))
 
 /-- The zero-temperature realization preserves the common environment
 measurably; Z, `eq:BLPP-value`. -/
@@ -70,7 +70,7 @@ theorem measurable_atZero {n : ℕ} :
     Measurable (R.atZero : R.Model 1 n → LastPassageModel n) := by
   apply Measurable.subtype_mk
   simpa only [R.atZero, terminalEnvironment_one] using
-    (measurable_subtype_coe : Measurable (Subtype.val : R.Model 1 n → Environment n))
+    (measurable_subtypeVal : Measurable (Subtype.val : R.Model 1 n → Environment n))
 
 /-- A compact supremum error bounds each of its evaluations; Z,
 `eq:finite-mesh-zero-temperature`. -/

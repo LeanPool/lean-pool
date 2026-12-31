@@ -69,7 +69,7 @@ theorem exists_traceBound_law {G : SimpleGraph V} {C : ℝ≥0} (hG : Linear G C
             exact Order.lt_succ o
           · rw [c.mem_N_iff, hv]
             exact lt_irrefl o
-    · choose ν hν hR hT using fun ζ : Set.Iio ξ => IH ζ.1 ζ.2
+    · choose ν hν hR hT using fun ζ : Set.Iio ξ => IH ζ.val ζ.property
       have := hν
       have : Nonempty (Set.Iio ξ) := ⟨⟨0, hξ.pos⟩⟩
       obtain ⟨μ, hμ, hlim⟩ :=

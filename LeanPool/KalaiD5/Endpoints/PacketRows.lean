@@ -93,7 +93,7 @@ private theorem ncard_prismNeighbours (hX : PolytopeSet X)
     {π : AntipodalPairs X 5} (hπ : IsSourcePair π) : {ν | IsPrismAdjacent π ν}.ncard = 4 := by
   obtain ⟨F, rfl, hA⟩ := hπ
   rw [← Nat.card_coe_set_eq]
-  exact (CentralAt.prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA).1
+  exact (CentralAt.prismNeighbours_of_source hX hfull hc h5 h18 F.property hA).1
 
 /-- Let `R ≤ F` and `R ≤ G` be a ridge in two distinct facets and `C ≤ R` a face of rank `3`. The
 ridge `Y` other than `R` between `C` and `G` is not contained in `F`, as `F ∩ G = R`. -/
@@ -165,7 +165,7 @@ theorem CentralAt.mem_qpTargets_of_selectsK4 (hX : PolytopeSet X)
   have hCF : F.ofFace C₀ ≤ F := C₀.isFaceOf.isExtreme.subset
   have hCR : F.ofFace C₀ ≤ F.ofFace R₀ := hC₀R
   -- the selected QP ridge `Y ≤ G` through `C`
-  obtain ⟨Y, hY, hCY, hYG, -, hYF⟩ := exists_ridge_ne_of_le hX hF G.2 hR hRF hRG hGF hC₀ hCR
+  obtain ⟨Y, hY, hCY, hYG, -, hYF⟩ := exists_ridge_ne_of_le hX hF G.property hR hRF hRG hGF hC₀ hCR
   exact ⟨G, rfl, ⟨Y, hY⟩, ⟨⟨Y, hY⟩, rfl, ⟨F, hF⟩, hF𝒜, F.ofFace C₀, hC₀, hC₀4, hCF,
     hK4 _ hC₀ hC₀4 hCF, hCY, hYF⟩, hYG⟩
 
@@ -179,8 +179,8 @@ theorem CentralAt.disjoint_star_of_polygonDefect_lt_six
     {π π' : AntipodalPairs X 5} (hπ : IsSourcePair π) (hπ' : IsSourcePair π') (hne : π ≠ π') :
     Disjoint (CentralAt.star π) (CentralAt.star π') := by
   obtain ⟨F, rfl, hA⟩ := hπ
-  exact CentralAt.disjoint_star_of_selectsK4 hX hfull hc h5 h18 F.2 hA
-    (CentralAt.selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.2 hA hV) hπ' hne.symm
+  exact CentralAt.disjoint_star_of_selectsK4 hX hfull hc h5 h18 F.property hA
+    (CentralAt.selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.property hA hV) hπ' hne.symm
 
 /-- **Packet rows (b)**, `K ≥ 4A`: at `V < 6` a selection `𝒜` has at least `4 * |𝒜|` target
 nodes, as the prism neighbours of its members are pairwise disjoint sets of four target nodes. -/
@@ -197,8 +197,8 @@ theorem CentralAt.four_mul_ncard_le_ncard_qpTargets_of_polygonDefect_lt_six
       (h𝒜 π hπ) (h𝒜 π' hπ') hne).mono (subset_insert _ _) (subset_insert _ _)]
   refine ncard_le_ncard (iUnion₂_subset fun π hπ ν hν ↦ ?_)
   obtain ⟨F, rfl, hA⟩ := h𝒜 π hπ
-  exact CentralAt.mem_qpTargets_of_selectsK4 hX hfull hc h5 F.2 hA
-    (CentralAt.selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.2 hA hV) hπ hν
+  exact CentralAt.mem_qpTargets_of_selectsK4 hX hfull hc h5 F.property hA
+    (CentralAt.selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.property hA hV) hπ hν
 
 /-- **Packet rows (b)**, `5A ≤ t`: at `V < 6` a selection `𝒜` and its pairwise disjoint
 stars of five nodes give at least `5 * |𝒜|` antipodal pairs of facets. -/

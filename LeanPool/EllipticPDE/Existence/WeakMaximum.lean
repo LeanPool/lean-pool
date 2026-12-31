@@ -104,7 +104,7 @@ theorem weak_maximum_principle (hd : 0 < d) (hΩopen : IsOpen Ω)
     rw [this]
     exact (hgint i).indicator hS
   -- `V` is the truncation together with its gradient
-  have hVW : (V : H1amb Ω) ∈ W12 Ω := H01_le_W12 Ω V.2
+  have hVW : (V : H1amb Ω) ∈ W12 Ω := H01_le_W12 Ω V.property
   have hwgV' : HasWeakGradOn Ω w fun i x => ((V : H1amb Ω) i.succ x : ℝ) :=
     (hasWeakGradOn_of_mem_W12 hVW).congr_ae hV0 fun _ => EventuallyEq.rfl
   have hVgrad : ∀ i, (fun x => ((V : H1amb Ω) i.succ x : ℝ)) =ᵐ[volume.restrict Ω] h i :=
@@ -154,7 +154,8 @@ theorem weak_maximum_principle (hd : 0 < d) (hΩopen : IsOpen Ω)
     exact le_of_mul_le_mul_left this hlam
   -- Poincaré forces the truncation to vanish
   obtain ⟨C, hC, hpoin⟩ := poincare_H01_of_bounded hΩb
-  have hV0norm : ‖(V : H1amb Ω) 0‖ ^ 2 ≤ 0 := (hpoin V V.2).trans (by nlinarith only [hS0, hC])
+  have hV0norm : ‖(V : H1amb Ω) 0‖ ^ 2 ≤ 0 :=
+    (hpoin V V.property).trans (by nlinarith only [hS0, hC])
   have hV0zero : (V : H1amb Ω) 0 = 0 := by
     have : ‖(V : H1amb Ω) 0‖ = 0 := by nlinarith only [hV0norm, norm_nonneg ((V : H1amb Ω) 0)]
     exact norm_eq_zero.mp this

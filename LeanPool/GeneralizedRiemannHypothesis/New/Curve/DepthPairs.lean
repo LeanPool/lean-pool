@@ -184,7 +184,7 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
   (h1 : constantCoeff Θ = 1) (r : IsCarriedBy N 5 Θ⁻¹) (H : Θ ∈ P.thetaProducts s 1 1 _) : ∃ b ≤ n,
   ∃ τ ≤ n, b.degree = ∑ σ, y σ * (p ^ i σ + 1) ∧ τ.degree = ∑ σ, y σ ∧ HasLargeSplit N 6 b (p ^ ((1
   - 1 / (p - 1)) * τ.degree + nonsplitWeight P.d p * b.degree + ∑ x, ↑(padicValNat p (τ x)!))) := by
-  obtain ⟨_, ϖ, _, hϖ, -, J⟩ := hp.1.pos, P.thetaProducts_normal_form s l
+  obtain ⟨_, ϖ, _, hϖ, -, J⟩ := hp.out.pos, P.thetaProducts_normal_form s l
   let t σ := (P.placeOfInt s (-p ^ i σ) * σ, ())
   let F := Θ.rescale fun _ ↦ ϖ
   let τ (s : Finset (Σ σ, Fin (y σ))) := ∑ x ∈ s, Finsupp.single (t x.1) 1
@@ -200,13 +200,20 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
     obtain ⟨γ, β, h, le⟩ := by simpa using q
     refine ⟨_, ?A, _, .trans (le_add_left le_add_self) ?A, ?_, ?_,
       ((r γ).mul (h0 (β + τ ⊤))).mono ?_⟩
-    iterate 3 simp +zetaDelta [Fintype.sum_sigma, mul_add, -single_mul, le_def, h,
-      single_apply, ← add_assoc, mul_comm, by simpa [sum_filter, mul_comm] using A.2.2]
+    · have packing (a : P.Φ s) (b : Unit) :
+          y a * p ^ i a +
+            (∑ x, if a = x * P.placeOfInt s (-p ^ i x) then y x else 0) ≤ n (a, b) := by
+        cases b
+        simpa [sum_filter, mul_comm, eq_comm] using A.2.2 a
+      simpa +zetaDelta [Fintype.sum_sigma, -single_mul, le_def, h, single_apply,
+        ← add_assoc, mul_comm] using packing
+    · simp +zetaDelta [Fintype.sum_sigma, mul_add, -single_mul, h, ← add_assoc, mul_comm]
+    · simp +zetaDelta [Fintype.sum_sigma]
     have e := (g (.monomial β 1)).le
     simp only [one_div, top_eq_univ, jet_monomial, factorial_zero, cast_one, implies_true,
       prod_fintype, one_mul, norm_mul, norm_prod, ne_eq, factorial_ne_zero, not_false_eq_true,
       norm_natCast_eq_inv_pow_padicValNat, inv_pow, prod_inv_distrib, prod_pow_eq_pow_sum,
-      MvPolynomial.monomial_mul_monomial, mul_one, Finsupp.coe_add, Pi.add_apply,
+      MvPolynomial.monomial_mul_monomial, mul_one, FunLike.coe_add, Pi.add_apply,
       ← add_choose_mul_factorial_mul_factorial, cast_mul, prod_mul_distrib, coeff_rescale, pow_zero,
       sum_add_distrib, ← degree_eq_sum, norm_pow, cast_nonneg, rpow_neg, fieldLe, F, hϖ] at e
     simp only [cast_nonneg, rpow_neg, inv_pow, prod_inv_distrib, prod_pow_eq_pow_sum,
@@ -217,7 +224,8 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
   · rintro ⟨σ, _, e⟩ z m ⟨Q, _, u, q, g⟩
     obtain ⟨o, κ, Ψ, V, w, Ψ0, H, D⟩ := (A.1 σ e.ne_bot).imp_right ((J 1 le_rfl Θ H).2 · rfl)
     have k :=
-      w.trans_gt (by apply one_lt_rpow <;> grw [← P.thirteen_le_of_chiK_ne_one hp.1 l] <;> norm_num)
+      w.trans_gt (by apply one_lt_rpow <;> grw [← P.thirteen_le_of_chiK_ne_one hp.out l] <;>
+          norm_num)
     have ⟨G, v⟩ := (V.isUnit_iff_constantCoeff.2 (by
       simpa [h1, Ψ0] using congr(‖coeff 0 $H‖).symm)).dvd (a := V.pderiv (t σ))
     let R := Ψ.pderiv (t σ) * Q + C ⟨_, norm_inv κ ▸ inv_le_one_of_one_le₀ k.le⟩ *
@@ -239,6 +247,6 @@ lemma exists_hasLargeSplit_of_pairs {P s p} [hp : Fact p.Prime] [PadicPlace p] (
       Prod.exists, not_exists, not_and, or_iff_not_imp_left, not_true_eq_false, imp_false,
       not_false_eq_true, true_and, @forall_comm (_ ≤ _), not_le, t]
     clear * - A e
-    grind [IsFrobPacking, Finite.le_ciSup i σ, pow_le_pow_iff_right₀ hp.1.one_lt, mul_right_inj]
+    grind [IsFrobPacking, Finite.le_ciSup i σ, pow_le_pow_iff_right₀ hp.out.one_lt, mul_right_inj]
 
 end GRH

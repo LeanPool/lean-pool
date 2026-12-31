@@ -394,7 +394,7 @@ theorem radialPartial_holomorphic {U : Set ℂ} (hU : IsOpen U) {F : ℝ × ℂ 
     have hb := (deriv V r - t⁻¹ • (V (r + t) - V r)).norm_coe_le_norm w'
     have hn : ‖radialPartial F (r, w) - Q t w‖ ≤
         ‖deriv V r - t⁻¹ • (V (r + t) - V r)‖ := by
-      simpa only [ContinuousMap.sub_apply, ContinuousMap.smul_apply, hderiv,
+      simpa only [sub_apply, smul_apply, hderiv,
         hval, Q, w'] using hb
     rw [dist_eq_norm]
     apply hn.trans_lt

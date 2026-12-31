@@ -50,13 +50,13 @@ theorem exists_decoupledRootPhysicalLipschitz
             DecoupledRootGoodScale d g c kappa abar a x →
             ∀ R : ℝ, x ≤ R →
               ∀ (u : Vec d → ℝ) (Du : Vec d → Vec d),
-                MemH1a (fun y ↦ a.1 y) (ellipsoid abar R) u Du →
-                IsWeakSolutionOn (fun y ↦ a.1 y) (ellipsoid abar R) Du →
+                MemH1a (fun y ↦ a.val y) (ellipsoid abar R) u Du →
+                IsWeakSolutionOn (fun y ↦ a.val y) (ellipsoid abar R) Du →
                   ∀ r : ℝ, r ∈ Icc x R →
-                    weightedGradNorm (fun y ↦ a.1 y)
+                    weightedGradNorm (fun y ↦ a.val y)
                         (ellipsoid abar r) Du ≤
                       ENNReal.ofReal Clip *
-                        weightedGradNorm (fun y ↦ a.1 y)
+                        weightedGradNorm (fun y ↦ a.val y)
                           (ellipsoid abar R) Du := by
   intro g hg
   obtain ⟨Crec, c, Cid, hCrec, hc, hcRange, hsurface⟩ :=
@@ -107,9 +107,9 @@ theorem exists_decoupledRootPhysicalLipschitz
       (physicalLipschitz_from_rootScale) in
       physicalLipschitz_from_rootScale)
       surface hg R hxR u Du hu hweak r hrange
-  have hrowK : weightedGradNorm (fun y ↦ a.1 y)
+  have hrowK : weightedGradNorm (fun y ↦ a.val y)
         (ellipsoid abar r) Du ≤
-      K * weightedGradNorm (fun y ↦ a.1 y)
+      K * weightedGradNorm (fun y ↦ a.val y)
         (ellipsoid abar R) Du := by
     simpa only [K, T, P, q, hrecurrence] using hrow
   exact hrowK.trans (mul_le_mul_left hKClip _)

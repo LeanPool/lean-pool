@@ -97,7 +97,7 @@ theorem sourceCrossBlockSum_same_ambientCrossSum
     -- The second coordinate lies in `Uᗮ`, so its `U`-projection vanishes, and
     -- anything already in `V` has vanishing `Vᗮ`-projection.
     have hUb : U.orthogonalProjectionOnto (↑x.snd : E) = 0 :=
-      Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal x.snd.2
+      Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal x.snd.property
     have hUbStar : U.starProjection (↑x.snd : E) = 0 := by
       rw [Submodule.starProjection_apply, hUb, Submodule.coe_zero]
     -- Anything already in `V` is annihilated by the projection onto `Vᗮ`.

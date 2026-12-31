@@ -78,7 +78,7 @@ theorem exists_simple_pole_of_genus_eq_zero (hg : genus X = 0) :
       rw [heq]
     rw [hl0] at hleq
     omega
-  obtain ⟨φ, hφD, hφ0⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hle hne)
+  obtain ⟨φ, hφD, hφ0⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hle hne)
   rw [RS.linSys_zero_eq_span_one] at hφ0
   have hreg0 : ∀ x, x ≠ P → 0 ≤ φ.ord x := by
     intro x hx

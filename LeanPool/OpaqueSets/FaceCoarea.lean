@@ -12,6 +12,7 @@ module
 
 public import LeanPool.OpaqueSets.CoareaFlat
 public import LeanPool.OpaqueSets.ConeCoordinates
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-! The coarea factor of a flat graph is the length of its unit normal's
 projection onto the two-dimensional slicing direction. -/

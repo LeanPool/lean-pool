@@ -83,19 +83,19 @@ structure Frame (D : OCData) (hr : ℕ → Type) [∀ r, NormedAddCommGroup (hr 
   /-- The final time of the covariance transport window. -/
   tf : ℝ
   /-- The retained successor Sobolev solution on the time window. -/
-  Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root)
+  Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root)
   /-- The pulsewise coefficient arrays of the lift at each derivative grade. -/
-  CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)
+  CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)
   /-- The covariance-corrected readout in the incoming stage components. -/
-  PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root)
+  PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root)
   /-- The classical representative of the corrected readout used by the lift. -/
-  aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root
+  aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root
   /-- The classical representative of the coarse successor readout before covariance correction. -/
-  aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root
+  aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root
   /-- The classical representative of the retained successor solution. -/
-  aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.1.root
+  aY : ℝ → Vec 2 → ∀ v : CompIn Gr.comps, hr v.val.root
   /-- The reconstructed incoming-stage field in the order-zero Sobolev space. -/
-  û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)
+  û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)
   lift : IsMenuLiftedField Mn G Gr m p Naux N depth sX sZ η₀ tp tf Y CcT PZ aRep û
   readout : ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep
     (succReadout m (D.eps (m - 1)) η₀ Naux (fun v' => Y v' t) v) (fun x => aZ t x v) Naux
@@ -105,9 +105,9 @@ namespace Frame
 variable (F : Frame D hr Dm bw j₀)
 
 /-- A time-dependent field valued in the incoming stage component fibres. -/
-abbrev Field := ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.1.root
+abbrev Field := ℝ → Vec 2 → ∀ v : CompIn F.G.comps, hr v.val.root
 /-- A two-coordinate space-time flux in each incoming stage component fibre. -/
-abbrev Flux := ∀ v : CompIn F.G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.1.root)
+abbrev Flux := ∀ v : CompIn F.G.comps, ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v.val.root)
 
 /-- The literal spatial lift of the corrected coarse readout on the incoming stage. -/
 def uh : F.Field := menuLiftedRep F.Mn F.G F.m F.N F.depth F.CcT F.aRep
@@ -152,7 +152,7 @@ def physSource (dRep dUh : F.Field) : F.Field := fun t x v => F.liftedMean t x v
 /-- One common convention for all weak equations, including every integrability conjunct. -/
 def weakEquation (ν : ℝ) (v : ℝ → Vec 2 → Vec 2) (a : F.Field)
     (A B : F.Flux) (f : F.Field) : Prop :=
-  ∀ w : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr w.1.root,
+  ∀ w : CompIn F.G.comps, ∀ t ∈ Set.Icc F.tp F.tf, ∀ φ : Vec 2 → hr w.val.root,
     ContDiff ℝ (⊤ : ℕ∞) φ → IsZ2Periodic φ →
     CoupledWeakIdentity (volume.restrict AVenhance.unitCube) ν F.tp t v
       (fun x => a t x w) (fun x => a F.tp x w) φ (fun k x => gradE φ x k)
@@ -216,7 +216,7 @@ structure ClassicalWindowBound {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     [MeasurableSpace E] [BorelSpace E] (a b : ℝ) (K : ℕ) (f : ℝ → Vec 2 → E) : Prop where
   smooth : ∀ t ∈ Set.Icc a b, ContDiff ℝ (K : ℕ) (f t)
   periodic : ∀ t ∈ Set.Icc a b, IsZ2Periodic (f t)
-  measurable : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc a b} => f z.1.1 z.1.2)
+  measurable : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Set.Icc a b} => f z.val.1 z.val.2)
   bound : ∀ n ≤ K, ∀ w : DerivativeWord2 n, ∃ B : ℝ → ℝ,
     IntegrableOn B (Set.Icc a b) ∧ ∀ t ∈ Set.Icc a b, ∀ x ∈ AVenhance.unitCube,
       ‖orderedDerivative w (f t) x‖ ≤ B t
@@ -266,7 +266,7 @@ structure Regularity (F : Frame D hr Dm bw j₀) (dZ dRep dUh : F.Field) : Prop 
 
 /-- Static duality for both covariance polynomials, already supplied by the classical API. -/
 def CovarianceAdjoints (F : Frame D hr Dm bw j₀) : Prop :=
-  ∀ (t : ℝ) (v : CompIn F.G.comps) (u φ : Vec 2 → hr v.1.root),
+  ∀ (t : ℝ) (v : CompIn F.G.comps) (u φ : Vec 2 → hr v.val.root),
     ContDiff ℝ ((2 * F.p : ℕ) : ℕ∞) u → ContDiff ℝ ((2 * F.p : ℕ) : ℕ∞) φ →
     IsZ2Periodic u → IsZ2Periodic φ →
     cellInner (covPolyP (menuCovPrimitive D F.Mn F.m t) F.p u) φ =
@@ -304,9 +304,9 @@ structure NativeInput (F : Frame D hr Dm bw j₀) where
   /-- The context and ledger results supply these certificates before the analytic
   time calculus; covariance transport does not reconstruct generated contexts. -/
   incoming_context : ∃ k : InvConsts, F.G.IsContextCertified k ∧
-    ∀ v : CompIn F.G.comps, 0 ≤ compReserve k v.1
+    ∀ v : CompIn F.G.comps, 0 ≤ compReserve k v.val
   outgoing_context : ∃ k : InvConsts, F.G'.IsContextCertified k ∧
-    ∀ v : CompIn F.G'.comps, 0 ≤ compReserve k v.1
+    ∀ v : CompIn F.G'.comps, 0 ≤ compReserve k v.val
   menuN : F.Mn.N = F.N
   menup : F.Mn.p = F.p
   menuH : F.Mn.H = F.H
@@ -333,11 +333,11 @@ structure NativeInput (F : Frame D hr Dm bw j₀) where
   successorKernels : ∃ Γ : ℝ, ∀ v u (γ : F.G'.fam.Γ v u),
     (F.G'.kernelOf F.P F.seedK F.freshK v u γ).IsAdmissible Γ 0
   /-- The initial Sobolev datum of the retained successor solution. -/
-  Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.1.root)
+  Y0 : ∀ v : CompIn F.Gr.comps, TorusHk F.Naux (hr v.val.root)
   /-- The one-order-higher representatives used for the retained solution gradients. -/
-  Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.1.root)
+  Yw : ∀ v : CompIn F.Gr.comps, ℝ → TorusHk (F.Naux + 1) (hr v.val.root)
   /-- The input profiles of the retained solution at the kernel derivative order. -/
-  Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.Naux + Dm - 1) (hr u.1.root)
+  Yk : ∀ v u (_ : F.Gr.fam.Γ v u), ℝ → TorusHk (F.Naux + Dm - 1) (hr u.val.root)
   solution : F.Gr.IsRegSolution F.P F.seedK F.freshK F.φ₀ integrable
     (D.κ (F.m - 1)) (streamVel (D.Φ (F.m - 1))) F.Naux F.tp F.tf Y0
     (fun _ _ => 0) (fun _ _ => 0) F.Y Yw Yk
@@ -463,30 +463,30 @@ def CovarianceTransportDataStatement (α s q : ℝ) (ζ : ℝ → ℝ) (Λ : ℕ
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∀ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ Cpr p Nout Naux s₀ tf tp Preg →
-    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+    ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
       weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+    ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+      (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
       (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ → TorusHk (Naux + succSchedD D₀ N p (H +
-        1) - 1) (hr u.1.root)),
+        1) - 1) (hr u.val.root)),
       IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
       (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
         (fun _ _ => 0) (fun _ _ => 0) Y Yw Yk →
-    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.1.root)),
+    ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+      (PZ : ∀ v : CompIn G.comps, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (û : ∀ v : CompIn G.comps, ℝ → TorusHk 0 (hr v.val.root)),
       ∀ hlift : IsLiftedField G (G'.retained m H J) m p Naux N (succSchedR r₀ J H) sX sZ (succEta0
         α q s) tp tf Y CcT PZ aRep û,
-    ∀ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.1.root),
+    ∀ (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+      (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.val.root),
       ∀ hZ : (∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep
         (succReadout m (D.eps (m - 1)) (succEta0 α q s) Naux (fun v' => Y v' t) v) (fun x => aZ t x
           v) Naux),
@@ -783,16 +783,16 @@ theorem kernelDefect_plain_eq_add (F : Frame D hr Dm bw j₀) {dZ dRep dUh : F.F
   rw [← map_add]
   congr 1
   ext word
-  have hd : d.1 - 1 ≤ Dm + 4 - 2 := by
-    have := (Finset.mem_Icc.mp d.2).2
+  have hd : d.val - 1 ≤ Dm + 4 - 2 := by
+    have := (Finset.mem_Icc.mp d.property).2
     omega
-  have hu : ContDiff ℝ ((d.1 - 1 : ℕ) : ℕ∞) (fun y => F.uh t y u) :=
+  have hu : ContDiff ℝ ((d.val - 1 : ℕ) : ℕ∞) (fun y => F.uh t y u) :=
     ((hR.lifted.field u).smooth t ht).of_le (Nat.cast_le.mpr hd)
-  have hk : ContDiff ℝ ((d.1 - 1 : ℕ) : ℕ∞)
+  have hk : ContDiff ℝ ((d.val - 1 : ℕ) : ℕ∞)
       ((F.G.kernelOf F.P F.seedK F.freshK v u γ).applyClassical F.φ₀ t (fun y => F.uh t y u)) :=
     (hR.kernelFields v u γ t ht).of_le (by
-      have := (Finset.mem_Icc.mp d.2).2
-      exact Nat.cast_le.mpr (by omega : d.1 - 1 ≤ Dm + 1))
+      have := (Finset.mem_Icc.mp d.property).2
+      exact Nat.cast_le.mpr (by omega : d.val - 1 ≤ Dm + 1))
   have hs := congrFun (orderedDerivative_sub word hu hk) x
   simp only [PiLp.add_apply]
   rw [hs]
@@ -870,9 +870,9 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   CompleteSpace (hr r)] in
 /-- The complete lift at time `t` only sees the lifted field at time `t`. -/
 theorem liftResidual_menuLiftedRep_local (Mn : SuccMenu) (G : GenStage D hr Dm bw j₀)
-    (m N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
+    (m N depth : ℕ) (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
     (hc : D.cellScaleSq m ≠ 0)
-    (g g' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (hgt : g t = g' t) :
+    (g g' : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (hgt : g t = g' t) :
     menuLiftedRep Mn G m N depth CcT g t = menuLiftedRep Mn G m N depth CcT g' t := by
   funext x
   simp only [menuLiftedRep, gluedLift, pulsePhysicalLift, diagSample]
@@ -944,7 +944,7 @@ theorem nativeBudget_windowBound_one_of_jointSmooth
         (ContinuousLinearMap.inr ℝ ℝ (Vec 2)) := hcomp.fderiv
     rw [this]; simp
   refine ⟨fun t _ => (hslice t).of_le (by exact_mod_cast le_top), fun t _ => hp t,
-    (hg.continuous.comp continuous_subtype_val).measurable, ?_⟩
+    (hg.continuous.comp continuous_subtypeVal).measurable, ?_⟩
   intro n hn w
   rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hn with rfl | rfl
   · obtain ⟨C, hC⟩ := hS.exists_bound_of_continuousOn (f := Function.uncurry g)

@@ -138,32 +138,32 @@ of `toH` (internal plumbing for `finrank_omegaSpace_le`). -/
 def resDual (toH : ↥(TailSpace D) →ₗ[ℂ] H)
     (hwd : ∀ Θ ∈ MForm.OmegaSpace (-D), ∀ τ : ↥(TailSpace D), toH τ = 0 → pair Θ (τ : Tail X) = 0)
     (hsurj : Function.Surjective toH) (Θ : ↥(MForm.OmegaSpace (-D))) : Module.Dual ℂ H where
-  toFun h := pair Θ.1 ((Function.surjInv hsurj h : ↥(TailSpace D)) : Tail X)
+  toFun h := pair Θ.val ((Function.surjInv hsurj h : ↥(TailSpace D)) : Tail X)
   map_add' h1 h2 := by
     have hc : toH (Function.surjInv hsurj (h1 + h2))
         = toH (Function.surjInv hsurj h1 + Function.surjInv hsurj h2) := by
       rw [Function.surjInv_eq hsurj, map_add, Function.surjInv_eq hsurj, Function.surjInv_eq hsurj]
-    have hcong := pair_congr_of_toH_eq toH hwd Θ.2 hc
-    change pair Θ.1 ((Function.surjInv hsurj (h1 + h2) : ↥(TailSpace D)) : Tail X)
-        = pair Θ.1 ((Function.surjInv hsurj h1 : ↥(TailSpace D)) : Tail X)
-          + pair Θ.1 ((Function.surjInv hsurj h2 : ↥(TailSpace D)) : Tail X)
+    have hcong := pair_congr_of_toH_eq toH hwd Θ.property hc
+    change pair Θ.val ((Function.surjInv hsurj (h1 + h2) : ↥(TailSpace D)) : Tail X)
+        = pair Θ.val ((Function.surjInv hsurj h1 : ↥(TailSpace D)) : Tail X)
+          + pair Θ.val ((Function.surjInv hsurj h2 : ↥(TailSpace D)) : Tail X)
     rw [hcong, Submodule.coe_add]
-    exact pair_add_right Θ.1 _ _
+    exact pair_add_right Θ.val _ _
   map_smul' c h := by
     have hc : toH (Function.surjInv hsurj (c • h)) = toH (c • Function.surjInv hsurj h) := by
       rw [Function.surjInv_eq hsurj, map_smul, Function.surjInv_eq hsurj]
-    have hcong := pair_congr_of_toH_eq toH hwd Θ.2 hc
-    change pair Θ.1 ((Function.surjInv hsurj (c • h) : ↥(TailSpace D)) : Tail X)
-        = (RingHom.id ℂ) c • pair Θ.1 ((Function.surjInv hsurj h : ↥(TailSpace D)) : Tail X)
+    have hcong := pair_congr_of_toH_eq toH hwd Θ.property hc
+    change pair Θ.val ((Function.surjInv hsurj (c • h) : ↥(TailSpace D)) : Tail X)
+        = (RingHom.id ℂ) c • pair Θ.val ((Function.surjInv hsurj h : ↥(TailSpace D)) : Tail X)
     rw [hcong, Submodule.coe_smul, RingHom.id_apply, smul_eq_mul]
-    exact pair_smul_right Θ.1 c _
+    exact pair_smul_right Θ.val c _
 
 omit [T1Space X] [ConnectedSpace X] [FiniteDimensional ℂ H] in
 theorem resDual_apply_toH (toH : ↥(TailSpace D) →ₗ[ℂ] H)
     (hwd : ∀ Θ ∈ MForm.OmegaSpace (-D), ∀ τ : ↥(TailSpace D), toH τ = 0 → pair Θ (τ : Tail X) = 0)
     (hsurj : Function.Surjective toH) (Θ : ↥(MForm.OmegaSpace (-D))) (τ : ↥(TailSpace D)) :
-    resDual toH hwd hsurj Θ (toH τ) = pair Θ.1 (τ : Tail X) :=
-  pair_congr_of_toH_eq toH hwd Θ.2 (Function.surjInv_eq hsurj (toH τ))
+    resDual toH hwd hsurj Θ (toH τ) = pair Θ.val (τ : Tail X) :=
+  pair_congr_of_toH_eq toH hwd Θ.property (Function.surjInv_eq hsurj (toH τ))
 
 /-- **D5** (the interface #26 discharges, generic in the target `H`): given a finite-dimensional
 `H` and a surjective linear map `toH` from `D`-bounded tails such that `pair Θ` vanishes on
@@ -181,7 +181,7 @@ theorem finrank_omegaSpace_le (toH : ↥(TailSpace D) →ₗ[ℂ] H) (hsurj : Fu
         obtain ⟨τ, rfl⟩ := hsurj h
         rw [LinearMap.add_apply, resDual_apply_toH, resDual_apply_toH, resDual_apply_toH,
           Submodule.coe_add]
-        exact pair_add_left Θ1.1 Θ2.1 (τ : Tail X)
+        exact pair_add_left Θ1.val Θ2.val (τ : Tail X)
       map_smul' := fun c Θ => by
         apply LinearMap.ext
         intro h
@@ -192,8 +192,9 @@ theorem finrank_omegaSpace_le (toH : ↥(TailSpace D) →ₗ[ℂ] H) (hsurj : Fu
     intro Θ1 Θ2 heq
     apply Subtype.ext
     by_contra hne
-    have hsub0 : Θ1.1 - Θ2.1 ≠ 0 := sub_ne_zero.2 hne
-    have hmem : Θ1.1 - Θ2.1 ∈ MForm.OmegaSpace (-D) := Submodule.sub_mem _ Θ1.2 Θ2.2
+    have hsub0 : Θ1.val - Θ2.val ≠ 0 := sub_ne_zero.2 hne
+    have hmem : Θ1.val - Θ2.val ∈ MForm.OmegaSpace (-D) :=
+        Submodule.sub_mem _ Θ1.property Θ2.property
     obtain ⟨τ0, hτ0bd, hτ0ne⟩ := exists_tail_pair_ne_zero hmem hsub0
     have hτ0mem : τ0 ∈ TailSpace D := hτ0bd
     apply hτ0ne
@@ -201,8 +202,8 @@ theorem finrank_omegaSpace_le (toH : ↥(TailSpace D) →ₗ[ℂ] H) (hsurj : Fu
         = resDual toH hwd hsurj Θ2 (toH ⟨τ0, hτ0mem⟩) :=
       LinearMap.ext_iff.1 heq (toH ⟨τ0, hτ0mem⟩)
     rw [resDual_apply_toH, resDual_apply_toH] at hΦ
-    have hlin : pair (Θ1.1 - Θ2.1) τ0 = pair Θ1.1 τ0 - pair Θ2.1 τ0 := by
-      change pairL (Θ1.1 - Θ2.1) τ0 = pairL Θ1.1 τ0 - pairL Θ2.1 τ0
+    have hlin : pair (Θ1.val - Θ2.val) τ0 = pair Θ1.val τ0 - pair Θ2.val τ0 := by
+      change pairL (Θ1.val - Θ2.val) τ0 = pairL Θ1.val τ0 - pairL Θ2.val τ0
       rw [map_sub, LinearMap.sub_apply]
     rw [hlin, hΦ, sub_self]
   rw [show Module.finrank ℂ (MForm.OmegaSpace (-D)) = Module.finrank ℂ ↥(MForm.OmegaSpace (-D))

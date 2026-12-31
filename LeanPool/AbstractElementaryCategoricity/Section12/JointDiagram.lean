@@ -41,13 +41,13 @@ infinite bound `σ`, the list and its prescribed image have the same `σ`-diagra
 def PrescribedBoundaryIso.JointDiagramAt {K : AbstractElementaryClass.{u}} {n : ℕ}
     {L : Set (Finset (Fin n))} (SD : StableDiagram K) {X Y : GeometricSystem K n L}
     (h : PrescribedBoundaryIso K X Y) {α : Type u}
-    (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) : Prop :=
+    (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.val).carrier) : Prop :=
   ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (_hσinf : aleph0 ≤ σ)
     (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
     (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
     SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
       (fun i => X.le (Finset.subset_univ _) (occ i).2)
-      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.val (occ i).1.property (occ i).2))
 
 end
 end AEC

@@ -100,7 +100,7 @@ private lemma scaleOut_mellin (h : 1 < s.re) :
       HasSum (fun n ↦ E.coeff n * Real.exp (-(n:ℝ)*t)) (scaleOut E t) := by
     refine (E.spray_sum _).congr_fun (fun n ↦ ?_)
     change 0 < t at ht
-    rw [qParam,nozzle_val (by positivity),← exp_nat_mul,ofReal_exp]
+    rw [qParam,nozzle_val (by positivity),← exp_natCast_mul,ofReal_exp]
     push_cast
     congr 2
     have : (π:ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero

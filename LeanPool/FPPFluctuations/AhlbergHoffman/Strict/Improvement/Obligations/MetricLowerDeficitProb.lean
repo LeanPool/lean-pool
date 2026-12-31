@@ -54,7 +54,7 @@ theorem metric_lowerDeficit_prob
         ⨆ a : Plane, P {ω | ∃ x y : ℤ × ℤ,
           (∀ i : Fin 2, |toPlane x i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |toPlane y i - a i| ≤ C₁ * n)
           ∧
-          (passageTime ω x y : ℝ) < μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)})
+          (passageTime ω x y : ℝ) < μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ)})
       atTop (𝓝 0) := by
   exact MetricLowerDeficitProbAux.tendsto_main P F hPF p hp hMoment hAtom μ hμ C₁ hC₁ k
 

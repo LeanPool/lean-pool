@@ -1481,11 +1481,8 @@ theorem boxAllocationResidual_main (ε : ℝ) (hε : 0 < ε) (s₀ : ℕ) :
     have hszP : ∀ c a, sz c a ≤ P := fun c a => le_trans (hs c a) hs0P
     -- an injective indexing of the clusters
     set idx : ι → ℕ := fun S => ((Fintype.equivFin ι S : Fin (Fintype.card ι)) : ℕ) with hidxdef
-    have hidx : Function.Injective idx := by
-      intro S T h
-      have : (Fintype.equivFin ι) S = (Fintype.equivFin ι) T := by
-        apply Fin.ext; exact h
-      exact (Fintype.equivFin ι).injective this
+    have hidx : Function.Injective idx := fun _ _ h =>
+      (Fintype.equivFin ι).injective (Fin.ext h)
     set n : ℕ := Fintype.card ι with hndef
     set K := placeFam P idx cl sz with hKdef
     set w : Finset (PlaceVtx ι κ P) → ℝ := placeWt P sz with hwdef
@@ -1500,8 +1497,7 @@ theorem boxAllocationResidual_main (ε : ℝ) (hε : 0 < ε) (s₀ : ℕ) :
     have hload : ∀ v : PlaceVtx ι κ P, Slack.wLoad K w v ≤ 1 := by
       rintro (⟨S, T, i, j⟩ | c)
       · by_cases hlt : idx S < idx T
-        · have hST : S ≠ T := by
-            intro h; rw [h] at hlt; exact lt_irrefl _ hlt
+        · have hST : S ≠ T := fun h => hlt.ne (congrArg idx h)
           refine le_trans (wLoad_inl_le hidx hcl hsz1 hszP hP S T i j) ?_
           rw [div_le_one (by positivity)]
           exact hdemP S T hST
@@ -1535,17 +1531,13 @@ theorem boxAllocationResidual_main (ε : ℝ) (hε : 0 < ε) (s₀ : ℕ) :
       intro hcd
       subst hcd
       have hdisj := hM.disjoint U hU V hV hUV
-      have hcU : (Sum.inr c : PlaceVtx ι κ P) ∈ U := by
-        have : c ∈ U.toRight := by rw [hc]; exact Finset.mem_singleton_self c
-        rwa [Finset.mem_toRight] at this
-      have hcV : (Sum.inr c : PlaceVtx ι κ P) ∈ V := by
-        have : c ∈ V.toRight := by rw [hd]; exact Finset.mem_singleton_self c
-        rwa [Finset.mem_toRight] at this
+      have hcU : (Sum.inr c : PlaceVtx ι κ P) ∈ U :=
+        Finset.mem_toRight.mp (hc.symm ▸ Finset.mem_singleton_self c)
+      have hcV : (Sum.inr c : PlaceVtx ι κ P) ∈ V :=
+        Finset.mem_toRight.mp (hd.symm ▸ Finset.mem_singleton_self c)
       exact absurd hcV (Finset.disjoint_left.mp hdisj hcU)
     have hgoodcard : #good = #M := by
-      have hcb := Finset.card_biUnion (s := M) (t := fun U : Finset (PlaceVtx ι κ P) => U.toRight)
-        (fun U hU V hV hUV => hpwd U hU V hV hUV)
-      rw [hgooddef, hcb]
+      rw [hgooddef, Finset.card_biUnion hpwd]
       rw [Finset.sum_congr rfl (fun U hU => ?_), Finset.sum_const, smul_eq_mul, mul_one]
       obtain ⟨c, hc⟩ := htoRight U hU
       change #U.toRight = 1

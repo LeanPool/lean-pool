@@ -433,7 +433,7 @@ theorem slow_resonance_measure_le (d : MeasureData a b) {lambda mu alpha2 : ℝ}
             freq d.H0 d.P0 d.Omega d.beta mu J i| <
             alpha2 / (∑ i, |((Fin.append (0 : Fin a → ℤ) ks.val i : ℤ) : ℝ)|) ^ d.tau} ≤
         ENNReal.ofReal (K * latticeWeight (d.tau+1) ks.val) * volume d.core :=
-    fun ks => slow_mode_measure_le d hl hl0 hmu ha2 hQ hQsub ks.2
+    fun ks => slow_mode_measure_le d hl hl0 hmu ha2 hQ hQsub ks.property
   have hlw0 : ∀ ks : Fin b → ℤ, 0 ≤ latticeWeight (d.tau+1) ks := fun ks =>
     Real.rpow_nonneg (Finset.sum_nonneg fun i _ => abs_nonneg _) _
   have hsum' : Summable fun ks : {ks : Fin b → ℤ // ks ≠ 0} => K * latticeWeight (d.tau+1) ks.val :=

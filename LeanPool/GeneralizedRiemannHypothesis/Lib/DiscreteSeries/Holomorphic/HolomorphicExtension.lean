@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.Rigidity.CasimirBound
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.DiscreteSeries.Holomorphic.MinorEquivariance
@@ -81,7 +82,7 @@ lemma hasFDerivAt_of_rays {E} [NormedAddCommGroup E] [NormedSpace ℂ E] f (D : 
 @[simp] lemma isBorelMatrix_diagonal (s : Circle) : IsBorelMatrix o (diagonal (s ^ o ·)) := by simp
 
 lemma exists_analytic_path (hε : ε' = 1 ∨ ε' = ε) g (hg : ↑g ∈ blockDiagAlg ε') : ∃ c : ℝ → USign ε,
-  c 0 = 1 ∧ c 1 = g ∧ (∀ t, AnalyticAt ℝ (c · |>.1.1) t) ∧ ∀ t,
+  c 0 = 1 ∧ c 1 = g ∧ (∀ t, AnalyticAt ℝ (c · |>.val.val) t) ∧ ∀ t,
   ↑(c t) ∈ blockDiagAlg ε' := by
   have := @NormedSpace.exp_analytic
   rcases hε with rfl | rfl
@@ -100,7 +101,7 @@ lemma exists_analytic_path (hε : ε' = 1 ∨ ε' = ε) g (hg : ↑g ∈ blockDi
 
 lemma IsHolOfWeight.continuous : IsHolOfWeight ε o u F → Continuous F := by
   rintro ⟨extension, agrees⟩
-  let lift (h : Φ → USign ε) : Φ → Matrix n n ℂ := fun τ ↦ (h τ).1.1
+  let lift (h : Φ → USign ε) : Φ → Matrix n n ℂ := fun τ ↦ (h τ).val.val
   have liftContinuous : Continuous lift := by
     dsimp [lift]
     fun_prop
@@ -113,7 +114,7 @@ lemma IsHolOfWeight.continuous : IsHolOfWeight ε o u F → Continuous F := by
     (fun h ↦ (atPoint h).2)
 
 lemma IsHolOfWeight.apply_mul_diagTorus (hF : IsHolOfWeight ε o u F) h t :
-  F (h * fun _ ↦ diagTorus ε t) = (∏ τ, ∏ i, (t i).1 ^ u τ i) * F h :=
+  F (h * fun _ ↦ diagTorus ε t) = (∏ τ, ∏ i, (t i).val ^ u τ i) * F h :=
   hF.elim fun _ f ↦ by rcases f h fun _ ↦ diagTorus ε t, f (h * fun _ ↦ diagTorus ε t) 1; simp_all
 
 include ho
@@ -124,7 +125,7 @@ lemma isHolOfWeight_weightMinors a (hw : ∀ τ, IsKDominant ε' o (u τ)) (ha :
   (hw _).weightMinors_mul_borel ho, field, -IsBorelMatrix]⟩⟩
 
 lemma IsBorelMatrix.exists_eq_diagonal_exp {t : USign ε} (h : IsBorelMatrix o t) : ∃ θ : n → ℝ, t =
-  diagonal (cexp <| θ · * I) := ⟨fun i ↦ (t.1 i i).arg, by ext i j; grind [diagonal_apply,
+  diagonal (cexp <| θ · * I) := ⟨fun i ↦ (t.val i i).arg, by ext i j; grind [diagonal_apply,
   ofReal_one, norm_mul_exp_arg_mul_I, norm_nonneg, @h.1 i j, by simpa [signMatrix, h.diag_ne_zero,
   field, inv_mat] using (And.intro congr(‖$(h.inv_apply_diag ho i)‖) (@h.inv.1 j i))]⟩
 
@@ -155,14 +156,14 @@ lemma HCParam.IsKHighest.isHolOfWeight_coeffMap {c : Φ → USign ε → M →�
     have d {c} s := ((hasDerivAt_mul_const c).const_sub c).cexp.comp_ofReal.smul (hd τ h Y (x τ) s)
     have := is_const_of_deriv_eq_zero (d · |>.differentiableAt) (d · |>.deriv.trans (by
       simp [*, Y]; module)) 1 0
-    simp_all [exp_sum, exp_int_mul, show expU Y = t by
+    simp_all [exp_sum, Complex.exp_intCast_mul, show expU Y = t by
       ext : 2; simp [*, Y, exp_diagonal, exp_eq_exp_ℂ]]; module
   obtain ⟨V, ψ, ⟨d, z⟩, r⟩ := lowerLiePart_mem_unitaryLie ε ε' o 0,
     exists_borel_chart ε' o (lowerLiePart ε ε' o 0) hasStrictFDerivAt_exp_zero
     fun Z ↦ by use mem_blockDiagAlg_iff_commute.2 (.exp_right (ext ?_)) <;> simp [lowerLiePart,
     signMatrix] <;> grind
   have K τ y := fun (⟨(h, b), p, m, f⟩ : (P y).Nonempty) ↦
-    let A := blockDiagPart ε' ∘L mulLeftRight ℂ _ h.1.1⁻¹ b⁻¹
+    let A := blockDiagPart ε' ∘L mulLeftRight ℂ _ h.val.val⁻¹ b⁻¹
     have a : A y = 1 := by simp_all [A, -mem_blockDiagAlg]
     And.imp_left ((a ▸ (z ▸ DifferentiableAt.smul (c := fun Z ↦ diagChar (u τ) ((1 + Z) ⊙ b))
     (by
@@ -194,7 +195,7 @@ invertible, triangular for o, m_w(x) = ∏ b_ii^{w_i} for K-dominant w. -/
 lemma eventually_exists_torus_entire_factor (hw : IsKDominant ε o w) (hP : P ∈ 𝓝 1) : ∀ᶠ x in 𝓝 1,
   x ∈ blockDiagAlg ε → ∃ A : ℂ → _, ∃ b ∈ blockDiagAlg ε, IsBorelMatrix o b ∧
   (∀ s, AnalyticAt ℂ A s) ∧ A 0 = 1 ∧ (∀ s ∈ closedBall 0 |1|, A s ∈ P) ∧ weightMinors w
-  x = diagChar w b ∧ ∀ s : Circle, letI d := diagonal (s.1 ^ o ·); d * x = A s * (d * b) := by
+  x = diagChar w b ∧ ∀ s : Circle, letI d := diagonal (s.val ^ o ·); d * x = A s * (d * b) := by
   let A Z s := 1 + of fun i j ↦ s ^ (o i - o j).toNat * lowerMask ε o Z i j
   have ⟨ψ, ⟨d, z⟩, r⟩ :=
     exists_borel_chart ε o ((lowerMask ε o).restrictScalars ℝ) (hasStrictFDerivAt_sub_const (-1))
@@ -230,7 +231,8 @@ lemma IsHolOfWeight.circle_mean_weightMinors (hF : IsHolOfWeight ε o u F ε') (
   IsKDominant ε' o (u τ)) (hg : ∀ τ, ↑(g τ) ∈ blockDiagAlg ε') q
   (hq : AnalyticOnNhd ℂ q (closedBall 0 |1|)) (hε : ε' = 1 ∨ ε' = ε := by simp) :
   ∫ θ : UnitAddCircle, (letI s := θ.toCircle; F ((fun _ ↦ diagTorus ε (s ^ o ·)) * g) *
-    ((∏ τ, ∏ i, (s.1 ^ o i) ^ u τ i)⁻¹ * q s.1)) = q 0 * (∏ τ, weightMinors (u τ) (g τ)) * F 1 := by
+    ((∏ τ, ∏ i, (s.val ^ o i) ^ u τ i)⁻¹ * q s.val)) = q 0 * (∏ τ, weightMinors (u τ) (g τ)) *
+    F 1 := by
   choose c z e m hc using (exists_analytic_path hε _ <| hg ·)
   obtain ⟨rfl, _, F', f⟩ := funext e, (hq ·), hF
   have H s t := f (diagTorus ε (s ^ o ·) * c · t)
@@ -258,7 +260,7 @@ lemma IsHolOfWeight.circle_mean_weightMinors (hF : IsHolOfWeight ε o u F ε') (
 
 lemma IsHolOfWeight.integral_mul_conj_weightMinors {w : HCParam ε} (hw : IsKDominant ε o w) (hF :
   IsHolOfWeight ε o (fun () ↦ w) F ε) (c : Continuous F := by simp; fun_prop (disch := simp_all)) :
-  ∫ k, F (fun _ ↦ k) * conj (weightMinors w k.1) ∂haarK ε = w.kTypeNormSq * F 1 :=
+  ∫ k, F (fun _ ↦ k) * conj (weightMinors w k.val) ∂haarK ε = w.kTypeNormSq * F 1 :=
   (integral_eq_of_circle_mean (fun θ ↦ map_mul_left_eq_self _ (diagTorusK
   (_ ^ o ·))) integrable_of_compactSpace fun k ↦ by simpa [← coe_inv_eq_conj] using
   (hF.circle_mean_weightMinors ho (by simpa) (by simp [← mem_maxCompactU]) _

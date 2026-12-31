@@ -69,7 +69,7 @@ theorem kernel_solution_truncate_torus (t₀ t₁ ν : ℝ) (v : ℝ → Vec 2 �
     [∀ i j α, InnerProductSpace ℝ (G i j α)]
     [∀ i j α, CompleteSpace (G i j α)]
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (S : ∀ i j (α : Γ i j), ℝ → (Lp (G i j α) 2 (volume.restrict AVenhance.unitCube)) →L[ℝ]
@@ -131,11 +131,11 @@ by
           (w i s).toFunction.jet ⟨⟨1, by omega⟩, fun _ => m⟩ :=
       truncateTorus_toFunction_sameIndex hcutW _ _
     have hy' (j : ι) (α : Γ i j) (s : ℝ) (d : ↥(Finset.Icc 2 D))
-        (a : DerivativeWord2 (d.1 - 1)) :
+        (a : DerivativeWord2 (d.val - 1)) :
         (truncateTorusHk hcutY (y i j α s)).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, a⟩ =
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, a⟩ =
           (y i j α s).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, a⟩ :=
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, a⟩ :=
       truncateTorus_toFunction_sameIndex hcutY _ _
     simpa only [hu, hf, hF, hg, hw', hy'] using hs
 
@@ -183,7 +183,7 @@ private theorem planeKernelFluxTerm_root_le_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
     [∀ i j α, InnerProductSpace ℝ (G i j α)] [∀ i j α, FiniteDimensional ℝ (G i j α)]
     [∀ i j α, CompleteSpace (G i j α)]
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hB_smooth : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (B i j α d t))
     (hB_fin : ∀ i j α d, coefficientSeminorm ρ k t₀ t₁ (B i j α d) ≠ ⊤)
@@ -208,23 +208,23 @@ private theorem planeKernelFluxTerm_root_le_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
         truncatePlaneHk (by omega : k + m ≤ k + (D - 2))
           (derivativePlaneHk (K := k + (D - 2)) (r := 1) (fun _ : Fin 1 => q) (Ybase i j α)) = Z) →
     let lowJet (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
-        PlaneHk Set.univ (k + ((d.1 - 2) + 1)) (G i j α) :=
-      truncatePlaneHk (by have := Finset.mem_Icc.1 d.2; dsimp [highBase]; omega)
+        PlaneHk Set.univ (k + ((d.val - 2) + 1)) (G i j α) :=
+      truncatePlaneHk (by have := Finset.mem_Icc.1 d.property; dsimp [highBase]; omega)
         (Ybase i j α)
     let term (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :=
-      planeKernelFluxTerm (K := k) (m := d.1 - 2) (r := d.1 - 1)
-        (by have := Finset.mem_Icc.1 d.2; omega) ρ hρ t₀ t₁
+      planeKernelFluxTerm (K := k) (m := d.val - 2) (r := d.val - 1)
+        (by have := Finset.mem_Icc.1 d.property; omega) ρ hρ t₀ t₁
         (B i j α d) (hB_fin i j α d) t ht_mem (hB_smooth i j α d t ht_mem)
         (lowJet i j α d)
     ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)),
       Real.sqrt (factorialNormSq ρ (term i j α d).val) ≤
         (coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal *
-          (c (d.1 - 2) / r i j α ^ (d.1 - 2)) * ‖C i j α‖ *
+          (c (d.val - 2) / r i j α ^ (d.val - 2)) * ‖C i j α‖ *
             Real.sqrt (gradFactorialNormSq ρ (V j).val) := by
   classical
   intro highBase Ybase hLiftGrad lowJet term i j α d
-  have hd := Finset.mem_Icc.1 d.2
-  let m := d.1 - 2
+  have hd := Finset.mem_Icc.1 d.property
+  let m := d.val - 2
   have hm : m + 2 ≤ D := by dsimp [m]; omega
   have hKL : k + m ≤ k + (D - 2) := by dsimp [m]; omega
   have hZex : ∀ q : Fin 2, ∃ Z : PlaneHk Set.univ (k + m) (G i j α),
@@ -309,9 +309,9 @@ private theorem planeKernelFluxTerm_root_le_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
     apply Finset.sum_nonneg
     intro word _
     positivity
-  have hrword : d.1 - 1 = m + 1 := by dsimp [m]; omega
+  have hrword : d.val - 1 = m + 1 := by dsimp [m]; omega
   simpa [m] using planeKernelFluxTerm_factorialNorm_le
-    (K := k) (m := m) (r := d.1 - 1) hrword ρ hρ t₀ t₁ (B i j α d)
+    (K := k) (m := m) (r := d.val - 1) hrword ρ hρ t₀ t₁ (B i j α d)
     (hB_fin i j α d) t ht_mem (hB_smooth i j α d t ht_mem)
     (lowJet i j α d) (c m / r i j α ^ m) hγ ‖C i j α‖ hCnonneg
     (gradFactorialNormSq ρ (V j).val) hgradNonneg hYbound
@@ -326,7 +326,7 @@ private theorem planeKernelFluxTerm_base_ae_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
     [∀ i j α, InnerProductSpace ℝ (G i j α)] [∀ i j α, FiniteDimensional ℝ (G i j α)]
     [∀ i j α, CompleteSpace (G i j α)]
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hB_smooth : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (B i j α d t))
     (hB_fin : ∀ i j α d, coefficientSeminorm ρ k t₀ t₁ (B i j α d) ≠ ⊤)
@@ -337,40 +337,40 @@ private theorem planeKernelFluxTerm_base_ae_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
     let Y : ∀ i j (α : Γ i j), PlaneHk Set.univ (k + D - 1) (G i j α) :=
       fun i j α => castPlaneHk hOrder (Ybase i j α)
     let lowJet (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
-        PlaneHk Set.univ (k + ((d.1 - 2) + 1)) (G i j α) :=
-      truncatePlaneHk (by have := Finset.mem_Icc.1 d.2; dsimp [highBase]; omega)
+        PlaneHk Set.univ (k + ((d.val - 2) + 1)) (G i j α) :=
+      truncatePlaneHk (by have := Finset.mem_Icc.1 d.property; dsimp [highBase]; omega)
         (Ybase i j α)
     let term (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :=
-      planeKernelFluxTerm (K := k) (m := d.1 - 2) (r := d.1 - 1)
-        (by have := Finset.mem_Icc.1 d.2; omega) ρ hρ t₀ t₁
+      planeKernelFluxTerm (K := k) (m := d.val - 2) (r := d.val - 1)
+        (by have := Finset.mem_Icc.1 d.property; omega) ρ hρ t₀ t₁
         (B i j α d) (hB_fin i j α d) t ht_mem (hB_smooth i j α d t ht_mem)
         (lowJet i j α d)
     ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)),
       (term i j α d).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict Set.univ]
-        fun x => B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        fun x => B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Y i j α).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
   classical
   intro highBase hOrder Ybase Y lowJet term i j α d
-  have hd := Finset.mem_Icc.1 d.2
-  have hm : d.1 - 1 = (d.1 - 2) + 1 := by omega
-  let lowOrder := k + ((d.1 - 2) + 1)
+  have hd := Finset.mem_Icc.1 d.property
+  have hm : d.val - 1 = (d.val - 2) + 1 := by omega
+  let lowOrder := k + ((d.val - 2) + 1)
   have hcut : lowOrder ≤ highBase := by dsimp [lowOrder, highBase]; omega
-  let hiIdx (word : DerivativeWord2 (d.1 - 1)) : JetIndex2 (k + D - 1) :=
-    ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩
-  let loIdx (word : DerivativeWord2 (d.1 - 1)) : JetIndex2 lowOrder :=
-    ⟨⟨d.1 - 1, by omega⟩, word⟩
-  have hidx (word : DerivativeWord2 (d.1 - 1)) :
+  let hiIdx (word : DerivativeWord2 (d.val - 1)) : JetIndex2 (k + D - 1) :=
+    ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩
+  let loIdx (word : DerivativeWord2 (d.val - 1)) : JetIndex2 lowOrder :=
+    ⟨⟨d.val - 1, by omega⟩, word⟩
+  have hidx (word : DerivativeWord2 (d.val - 1)) :
       cast (congrArg JetIndex2 hOrder.symm) (hiIdx word) =
         truncateJetIndex hcut (loIdx word) := by
-    have hrHi : d.1 - 1 < (k + D - 1) + 1 := by
-      have hd := Finset.mem_Icc.1 d.2
+    have hrHi : d.val - 1 < (k + D - 1) + 1 := by
+      have hd := Finset.mem_Icc.1 d.property
       omega
-    have hrLo : d.1 - 1 < lowOrder + 1 := by
+    have hrLo : d.val - 1 < lowOrder + 1 := by
       dsimp [lowOrder]
       omega
     exact castJetIndex_truncate hOrder hcut hrHi hrLo word
-  have hlow (word : DerivativeWord2 (d.1 - 1)) :
+  have hlow (word : DerivativeWord2 (d.val - 1)) :
       (lowJet i j α d).toFunction.jet
           (loIdx word) =ᵐ[
             volume.restrict Set.univ]
@@ -378,14 +378,14 @@ private theorem planeKernelFluxTerm_base_ae_of_lift (t₀ t₁ ρ : ℝ) (hρ : 
           (truncateJetIndex hcut (loIdx word)) := by
     simpa [lowJet, lowOrder] using
       truncatePlaneHk_toFunction_jet_ae hcut (Ybase i j α) (loIdx word)
-  have harray : (fun x => WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+  have harray : (fun x => WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (lowJet i j α d).toFunction.jet
-        ⟨⟨d.1 - 1, by omega⟩, word⟩ x) =ᵐ[
+        ⟨⟨d.val - 1, by omega⟩, word⟩ x) =ᵐ[
           volume.restrict Set.univ]
-      fun x => WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      fun x => WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         (Y i j α).toFunction.jet
-          ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x := by
-    have hall : ∀ᵐ x ∂(volume.restrict Set.univ), ∀ word : DerivativeWord2 (d.1 - 1),
+          ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x := by
+    have hall : ∀ᵐ x ∂(volume.restrict Set.univ), ∀ word : DerivativeWord2 (d.val - 1),
         (lowJet i j α d).toFunction.jet
             (loIdx word) x =
           (Y i j α).toFunction.jet
@@ -427,7 +427,7 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     [∀ i j α, CompleteSpace (G i j α)]
     (π : ι → ℝ) (hπ : ∀ i, 0 < π i)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hB_smooth : ∀ i j α d, ∀ t ∈ Set.Icc t₀ t₁, ContDiff ℝ (k : ℕ) (B i j α d t))
     (hB_fin : ∀ i j α d, coefficientSeminorm ρ k t₀ t₁ (B i j α d) ≠ ⊤)
@@ -447,9 +447,9 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (ρ : ℝ) (hρ : 0 < ρ)
           S i j α t ((C i j α).compLp ((V j).val (valueIndex2 (k + 1))))) ∧
       (∀ i, (A i).toFunction.jet (valueIndex2 k) =ᵐ[volume.restrict Set.univ]
           fun x => ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-            B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+            B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               (Y i j α).toFunction.jet
-                ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x)) ∧
+                ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x)) ∧
       massNormSq (E := fun i => PiLp 2 (fun _ : Fin 2 => h i)) (K := fun _ => k) ρ π
           (fun i => (A i).val)
         ≤ (ν * θ) ^ 2 * massGradNormSq (E := h) (K := fun _ => k) ρ π
@@ -478,12 +478,12 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (ρ : ℝ) (hρ : 0 < ρ)
   let Y : ∀ i j (α : Γ i j), PlaneHk Set.univ (k + D - 1) (G i j α) :=
     fun i j α => castPlaneHk hOrder (Ybase i j α)
   let lowJet (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
-      PlaneHk Set.univ (k + ((d.1 - 2) + 1)) (G i j α) :=
-    truncatePlaneHk (by have := Finset.mem_Icc.1 d.2; dsimp [highBase]; omega)
+      PlaneHk Set.univ (k + ((d.val - 2) + 1)) (G i j α) :=
+    truncatePlaneHk (by have := Finset.mem_Icc.1 d.property; dsimp [highBase]; omega)
       (Ybase i j α)
   let term (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :=
-    planeKernelFluxTerm (K := k) (m := d.1 - 2) (r := d.1 - 1)
-      (by have := Finset.mem_Icc.1 d.2; omega) ρ hρ t₀ t₁
+    planeKernelFluxTerm (K := k) (m := d.val - 2) (r := d.val - 1)
+      (by have := Finset.mem_Icc.1 d.property; omega) ρ hρ t₀ t₁
       (B i j α d) (hB_fin i j α d) t ht_mem (hB_smooth i j α d t ht_mem)
       (lowJet i j α d)
   let A : ∀ i, PlaneHk Set.univ k (PiLp 2 (fun _ : Fin 2 => h i)) :=
@@ -495,81 +495,35 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     planeKernelFluxTerm_base_ae_of_lift t₀ t₁ ρ hρ k D B hB_smooth hB_fin t ht_mem hOrder Ybase
   have hTermVal (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)) :
       (term i j α d).val (valueIndex2 k) =ᵐ[volume.restrict Set.univ]
-        fun x => B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        fun x => B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Y i j α).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
     exact (planeHk_toFunction_jet_ae (term i j α d) (valueIndex2 k)).symm.trans
       (hTermAE i j α d)
   have hInnerAE (i j : ι) (α : Γ i j) :
       (∑ d : ↥(Finset.Icc 2 D), (term i j α d).val (valueIndex2 k)) =ᵐ[
         volume.restrict Set.univ]
       fun x => ∑ d : ↥(Finset.Icc 2 D),
-        B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           (Y i j α).toFunction.jet
-            ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-    have hsum := Lp.coeFn_fun_finsetSum (Finset.univ : Finset (↥(Finset.Icc 2 D)))
-      (fun d => (term i j α d).val (valueIndex2 k))
-    have hall : ∀ᵐ x ∂(volume.restrict Set.univ), ∀ d : ↥(Finset.Icc 2 D),
-        (term i j α d).val (valueIndex2 k) x =
-          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            (Y i j α).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-      apply ae_all_iff.2
-      intro d
-      exact hTermVal i j α d
-    filter_upwards [hsum, hall] with x hsumx hallx
-    rw [hsumx]
-    apply Finset.sum_congr rfl
-    intro d hd
-    exact hallx d
+            ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
+    exact KernelEnergy.coeFn_sum_ae_of_eventuallyEq (hTermVal i j α)
   have hMiddleAE (i j : ι) :
       (∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
           (term i j α d).val (valueIndex2 k)) =ᵐ[volume.restrict Set.univ]
         fun x => ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             (Y i j α).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-    have hsum := Lp.coeFn_fun_finsetSum (Finset.univ : Finset (Γ i j))
-      (fun α => ∑ d : ↥(Finset.Icc 2 D), (term i j α d).val (valueIndex2 k))
-    have hall : ∀ᵐ x ∂(volume.restrict Set.univ), ∀ α : Γ i j,
-        (∑ d : ↥(Finset.Icc 2 D), (term i j α d).val (valueIndex2 k)) x =
-          ∑ d : ↥(Finset.Icc 2 D),
-            B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-              (Y i j α).toFunction.jet
-                ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-      apply ae_all_iff.2
-      intro α
-      exact hInnerAE i j α
-    filter_upwards [hsum, hall] with x hsumx hallx
-    rw [hsumx]
-    apply Finset.sum_congr rfl
-    intro α hα
-    exact hallx α
+              ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
+    exact KernelEnergy.coeFn_sum_ae_of_eventuallyEq (hInnerAE i j)
   have hOuterAE (i : ι) :
       (∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
           (term i j α d).val (valueIndex2 k)) =ᵐ[volume.restrict Set.univ]
         fun x => ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             (Y i j α).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-    have hsum := Lp.coeFn_fun_finsetSum (Finset.univ : Finset ι)
-      (fun j => ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-        (term i j α d).val (valueIndex2 k))
-    have hall : ∀ᵐ x ∂(volume.restrict Set.univ), ∀ j : ι,
-        (∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-          (term i j α d).val (valueIndex2 k)) x =
-          ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-            B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-              (Y i j α).toFunction.jet
-                ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := by
-      apply ae_all_iff.2
-      intro j
-      exact hMiddleAE i j
-    filter_upwards [hsum, hall] with x hsumx hallx
-    rw [hsumx]
-    apply Finset.sum_congr rfl
-    intro j hj
-    exact hallx j
+              ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := by
+    exact KernelEnergy.coeFn_sum_ae_of_eventuallyEq (hMiddleAE i)
   have hAfull (i : ι) : (A i).val =
       ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D), (term i j α d).val := by
     change (planeHkGraph (E := PiLp 2 (fun _ : Fin 2 => h i)) Set.univ k).toSubmodule.subtype
@@ -622,9 +576,9 @@ theorem kernel_flux_bound_plane (t₀ t₁ : ℝ) (ρ : ℝ) (hρ : 0 < ρ)
       _ = (∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
           (term i j α d).val (valueIndex2 k)) x := hval
       _ = ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             (Y i j α).toFunction.jet
-              ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x) := hall
+              ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x) := hall
   · exact AVRegularity.KernelEnergy.kernel_flux_mass_schur ρ ν θ hν k D t₀ t₁ π hπ B C c r hr
       (fun i j α m hm => (hS i j α).2.2.1 m hm)
       (fun i => (A i).val) (fun j => (V j).val)

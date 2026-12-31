@@ -153,7 +153,7 @@ private def swapJ (p : ℕ) : PairFace p 1 ≃o PairFace p 1 :=
         simp [Equiv.finsetCongr_apply]
       map_rel_iff' := by
         intro J J'
-        change (J.1.map _ : Finset (Fin 2)) ⊆ J'.1.map _ ↔ J.1 ⊆ J'.1
+        change (J.val.map _ : Finset (Fin 2)) ⊆ J'.val.map _ ↔ J.val ⊆ J'.val
         exact Finset.map_subset_map }
 
 /-- An order automorphism of `PairFace p 1`, extended to `P_h` by `⊥ ↦ ⊥` and the identity on the
@@ -167,7 +167,7 @@ labelled `G`, satisfying the incidence table `prismInc p`. -/
 private def IsLabelled {β : Type*} [LE β] (r : β → ℕ) (p : ℕ) (z : β) : Prop :=
   ∃ (ev : Fin 4 ⊕ Fin (p + 1) ≃ {v : β // r v = 1})
     (ef : Option (Option (Fin 4)) ≃ {K' : β // r K' = 4}),
-    (ef none).1 = z ∧ ∀ u k, (ev u).1 ≤ (ef k).1 ↔ prismInc p u k
+    (ef none).val = z ∧ ∀ u k, (ev u).val ≤ (ef k).val ↔ prismInc p u k
 
 /-- Labellings pull back along a rank-preserving order isomorphism. -/
 private theorem IsLabelled.of_orderIso {α β : Type*} [Preorder α] [Preorder β] {rα : α → ℕ}
@@ -178,9 +178,9 @@ private theorem IsLabelled.of_orderIso {α β : Type*} [Preorder α] [Preorder �
     rw [OrderIso.coe_toEquiv, hr, Θ.apply_symm_apply]
   refine ⟨ev.trans (Θ.symm.toEquiv.subtypeEquiv (he 1)),
     ef.trans (Θ.symm.toEquiv.subtypeEquiv (he 4)), ?_, fun u k ↦ ?_⟩
-  · change Θ.symm (ef none).1 = a
+  · change Θ.symm (ef none).val = a
     rw [hG, Θ.symm_apply_apply]
-  · change Θ.symm (ev u).1 ≤ Θ.symm (ef k).1 ↔ _
+  · change Θ.symm (ev u).val ≤ Θ.symm (ef k).val ↔ _
     rw [Θ.symm.le_iff_le, hinc]
 
 /-- An equivalence onto `{b // P b}` from an injective map onto the elements satisfying `P`. -/
@@ -189,7 +189,7 @@ private noncomputable def equivOfMapsTo {α β : Type*} (f : α → β) (P : β 
     α ≃ {b // P b} :=
   Equiv.ofBijective (fun a ↦ ⟨f a, hf a⟩)
     ⟨fun _ _ hab ↦ hi (congrArg Subtype.val hab), fun b ↦
-      (hs b.1 b.2).elim fun a ha ↦ ⟨a, Subtype.ext ha⟩⟩
+      (hs b.val b.property).elim fun a ha ↦ ⟨a, Subtype.ext ha⟩⟩
 
 /-- The finite facts about the labels at `Λ₀`, for `p + h = 3`. -/
 private theorem labels_facts (hp : 1 ≤ p) (hph : p + h = 3) :
@@ -274,7 +274,7 @@ theorem exists_pyrModel_prism_labels {p h : ℕ} (hp : 1 ≤ p) (hph : p + h = 3
         {v : Face (pyrModel h (simplexModel p ×ˢ simplexModel 1)) // v.rank = 1})
       (ef : Option (Option (Fin 4)) ≃
         {K' : Face (pyrModel h (simplexModel p ×ˢ simplexModel 1)) // K'.rank = 4}),
-      (ef none).1 = K ∧ ∀ u k, (ev u).1 ≤ (ef k).1 ↔ prismInc p u k := by
+      (ef none).val = K ∧ ∀ u k, (ev u).val ≤ (ef k).val ↔ prismInc p u k := by
   have hM := polytopeSet_prismModel p h
   obtain ⟨Θ, hΘ⟩ := exists_pyrModel_prism_orderIso p h
   change ∀ K, K.rank = rkP (Θ K) at hΘ

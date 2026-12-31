@@ -114,7 +114,7 @@ theorem isBigO_cesaroAvg_of_rDependent_centered [IsProbabilityMeasure P]
   have hIndepColor : ∀ b ∈ (Finset.Icc n m).image (fun j : ℤ => (j : ZMod (r + 1))),
       ProbabilityTheory.iIndepFun
         (fun (i : {i // i ∈ (Finset.Icc n m).filter
-          (fun j : ℤ => (j : ZMod (r + 1)) = b)}) => Y i.1) P := by
+          (fun j : ℤ => (j : ZMod (r + 1)) = b)}) => Y i.val) P := by
     intro b _hb
     refine hdep _ ?_
     intro i hi j hj hij

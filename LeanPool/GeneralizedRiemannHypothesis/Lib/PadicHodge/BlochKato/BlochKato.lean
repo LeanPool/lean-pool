@@ -161,7 +161,8 @@ private lemma rank_comap_frob_sub_prod_eq {ι : Type} {k : ι → ℤ}
     ext y
     simp only [MonoidHom.CompTriple.comp_eq, DistribMulAction.toModuleEnd_apply, ker_prod,
       Submodule.mem_inf, mem_ker, LinearMap.sub_apply, DistribSMul.toLinearMap_apply,
-      one_apply_eq_self, sub_eq_zero, funext_iff, Pi.smul_apply, coe_comp, LinearEquiv.coe_coe,
+      one_apply_eq_self, sub_eq_zero, funext_iff, Pi.smul_apply, coe_comp,
+          LinearEquiv.coe_toLinearMap,
       comp_def, Function.comp_apply, mkQ_apply, Quotient.mk_eq_zero, range_comp, range_compLeft,
       mem_map_equiv, LinearEquiv.symm_apply_apply, Submodule.mem_pi, Set.mem_univ, compLeft_apply,
       AlgHom.coe_toLinearMap, coe_toAlgHom', LinearMap.mem_range, AlgHom.toLinearMap_apply,
@@ -310,7 +311,7 @@ attribute [local simp] Algebra.smul_def eq_sub_iff_add_eq
 /-- Let Γ act on T, finite free over Z_p, through χ^(−a) with a ≥ 0. A crystalline cocycle c
 vanishes at every s with ρ(s) = 1, provided j(s) lies in inertia when a = 0. -/
 lemma crysCocycles.apply_eq_zero_of_cyclotomicGp {a : ℕ} (h : ∀ g x, ρ g x =
-  (χ g ^ (-a : ℤ)).1 • x) {c}
+  (χ g ^ (-a : ℤ)).val • x) {c}
   (hc : c ∈ crysCocycles ρ) {s} (e : ρ s = 1) (hs : a = 0 → IsWeilPair (toGp s) 0) : c s = 0 := by
   cases a
   -- a coordinate of `c` is `g y - y`; then `φ y - y` is invariant, so `y ∈ A_inf[1/p]`

@@ -40,7 +40,7 @@ theorem testedBlockWord_geometric_le_of_three_le (ϑ : ℝ) {h : ℕ}
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord h m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   classical
   obtain ⟨M, R, hM, hR, hφ, hφR⟩ := exists_collisionWord_compactTest_bounds φ
   obtain ⟨Cb, hCb, hboundary⟩ := finiteLpNorm_hattedBoundary_indicator_le h (by omega)
@@ -96,7 +96,7 @@ theorem testedBlockWord_geometric_le_of_three_le (ϑ : ℝ) {h : ℕ}
       have hQone : 1 ≤ 4 * cQ := by linarith
       have hpath :
           (∑ w : CollisionWord h (n + 1), ∑ x ∈ X, ∑ z ∈ X,
-            varianceWeightedHattedPairWordPath L κ β ⊥ (List.ofFn w.1) x z) ≤
+            varianceWeightedHattedPairWordPath L κ β ⊥ (List.ofFn w.val) x z) ≤
             d ^ 2 * (1 / 2 : ℝ) ^ n := by
         apply sum_varianceWeightedHattedPairWordPath_le_half_pow L κ β A cU (4 * cQ) d
           hcU hQone hd
@@ -116,19 +116,19 @@ theorem testedBlockWord_geometric_le_of_three_le (ϑ : ℝ) {h : ℕ}
       have he : 0 ≤ e := Real.exp_nonneg _
       have htest :
           (∑ w : CollisionWord h (n + 1),
-            |testedBlockWord ϑ N s t φ (List.ofFn w.1)|) ≤
+            |testedBlockWord ϑ N s t φ (List.ofFn w.val)|) ≤
             p * e * (d ^ 2 * (1 / 2 : ℝ) ^ n) := by
         calc
           _ ≤ ∑ w : CollisionWord h (n + 1), p * e *
                 (∑ x ∈ X, ∑ z ∈ X,
-                  varianceWeightedHattedPairWordPath L κ β ⊥ (List.ofFn w.1) x z) := by
+                  varianceWeightedHattedPairWordPath L κ β ⊥ (List.ofFn w.val) x z) := by
               apply Finset.sum_le_sum
               intro w hw
               exact testedBlockWord_nonnegative_le_variancePathPairing
                 ϑ hN L lam (by linarith) hwindow M R hM hR φ hφ hφR w
           _ = p * e *
                 (∑ w : CollisionWord h (n + 1), ∑ x ∈ X, ∑ z ∈ X,
-                  varianceWeightedHattedPairWordPath L κ β ⊥ (List.ofFn w.1) x z) :=
+                  varianceWeightedHattedPairWordPath L κ β ⊥ (List.ofFn w.val) x z) :=
               (Finset.mul_sum Finset.univ _ (p * e)).symm
           _ ≤ _ := mul_le_mul_of_nonneg_left hpath (mul_nonneg hp he)
       have he_le : e ≤ Real.exp lam := by
@@ -144,7 +144,7 @@ theorem testedBlockWord_geometric_le_of_three_le (ϑ : ℝ) {h : ℕ}
         simpa [p, d, K] using hb
       have hmain :
           (∑ w : CollisionWord h (n + 1),
-            |testedBlockWord ϑ N s t φ (List.ofFn w.1)|) ≤
+            |testedBlockWord ϑ N s t φ (List.ofFn w.val)|) ≤
             Real.exp lam * K * (1 / 2 : ℝ) ^ n := by
         calc
           _ ≤ p * e * (d ^ 2 * (1 / 2 : ℝ) ^ n) := htest
@@ -168,7 +168,7 @@ theorem testedBlockWord_geometric_le (ϑ : ℝ) {h : ℕ} (hh : h ≤ 4)
     ∃ C ρ : ℝ, 0 ≤ C ∧ 0 ≤ ρ ∧ ρ < 1 ∧
       ∀ᶠ N : ℕ in atTop, ∀ s t : ℝ, 0 ≤ s → τ ≤ t - s → t ≤ T →
         ∀ m : ℕ, ∑ w : CollisionWord h m,
-          |testedBlockWord ϑ N s t φ (List.ofFn w.1)| ≤ C * ρ ^ m := by
+          |testedBlockWord ϑ N s t φ (List.ofFn w.val)| ≤ C * ρ ^ m := by
   by_cases hh2 : h ≤ 2
   · exact testedBlockWord_geometric_le_of_h_le_two ϑ hh2 hτ φ
   · exact testedBlockWord_geometric_le_of_three_le ϑ hh (by omega) hτ φ

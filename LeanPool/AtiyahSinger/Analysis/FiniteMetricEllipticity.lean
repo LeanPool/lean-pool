@@ -131,6 +131,24 @@ private theorem exists_cotangentLength_le_chartNorm
       simpa only [mul_comm] using
         mul_le_mul_of_nonneg_left (hvalue.trans (le_max_left _ _)) (norm_nonneg ξ)
 
+private theorem exists_pos_le_all {ι : Type*} [Finite ι] (ε : ι → ℝ) (hε : ∀ i, 0 < ε i) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ i, ε₀ ≤ ε i := by
+  let := Fintype.ofFinite ι
+  let ε₀ := (1 + ∑ i, (ε i)⁻¹)⁻¹
+  have hsumε : 0 ≤ ∑ i, (ε i)⁻¹ :=
+    Finset.sum_nonneg (fun i _ ↦ inv_nonneg.mpr (hε i).le)
+  have hε₀ : 0 < ε₀ := by dsimp [ε₀]; positivity
+  refine ⟨ε₀, hε₀, ?_⟩
+  intro i
+  dsimp [ε₀]
+  rw [← one_div]
+  apply (div_le_iff₀ (by positivity : 0 < 1 + ∑ i, (ε i)⁻¹)).mpr
+  have hi := Finset.single_le_sum (fun j _ ↦ inv_nonneg.mpr (hε j).le)
+    (Finset.mem_univ i)
+  have hh := mul_le_mul_of_nonneg_left hi (hε i).le
+  rw [mul_inv_cancel₀ (hε i).ne'] at hh
+  nlinarith [hε i]
+
 -- Transfer metric estimates through the original source and target frame comparisons.
 /-- Finite compact metric estimates choose a common parameter and imply full ellipticity. -/
 theorem exists_isEllipticFullGlobalSymbol_of_finite_metric_bounds
@@ -153,19 +171,7 @@ theorem exists_isEllipticFullGlobalSymbol_of_finite_metric_bounds
   classical
   let := Fintype.ofFinite ι
   choose εj Rj Cj hεj hRj hCj hbound using hlocal
-  let ε₀ := (1 + ∑ i, (εj i)⁻¹)⁻¹
-  have hsumε : 0 ≤ ∑ i, (εj i)⁻¹ :=
-    Finset.sum_nonneg (fun i _ ↦ inv_nonneg.mpr (hεj i).le)
-  have hε₀ : 0 < ε₀ := by dsimp [ε₀]; positivity
-  have hεle (i : ι) : ε₀ ≤ εj i := by
-    dsimp [ε₀]
-    rw [← one_div]
-    apply (div_le_iff₀ (by positivity : 0 < 1 + ∑ i, (εj i)⁻¹)).mpr
-    have hi := Finset.single_le_sum (fun j _ ↦ inv_nonneg.mpr (hεj j).le)
-      (Finset.mem_univ i)
-    have hh := mul_le_mul_of_nonneg_left hi (hεj i).le
-    rw [mul_inv_cancel₀ (hεj i).ne'] at hh
-    nlinarith [hεj i]
+  obtain ⟨ε₀, hε₀, hεle⟩ := exists_pos_le_all εj hεj
   have hnorm (i : ι) := exists_cotangentLength_le_chartNorm g (c i) (hc i) (K i) (hK i) (hKc i)
   choose B hB hlength using hnorm
   let R₀ := 1 + ∑ i, B i * Rj i

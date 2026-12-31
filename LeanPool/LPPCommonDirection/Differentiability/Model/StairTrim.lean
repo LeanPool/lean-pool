@@ -129,8 +129,8 @@ private theorem exists_inj_into (S : Finset Lattice) (n : ℕ) (h : n ≤ S.card
     ∃ f : Fin n → Lattice, Function.Injective f ∧ ∀ i, f i ∈ S := by
   obtain ⟨t, hts, htc⟩ := Finset.exists_subset_card_eq h
   let e : t ≃ Fin n := Finset.equivFinOfCardEq htc
-  exact ⟨fun i => (e.symm i).1, fun a b hab => e.symm.injective (Subtype.ext hab),
-    fun i => hts (e.symm i).2⟩
+  exact ⟨fun i => (e.symm i).val, fun a b hab => e.symm.injective (Subtype.ext hab),
+    fun i => hts (e.symm i).property⟩
 
 /-- Consecutive vertices of a path, all in `Q`, form a chain: used to apply the bound on trapped
 components to the first `N + 1` vertices. -/

@@ -46,9 +46,9 @@ theorem exists_dual_eqOn_of_disjoint {V W : Submodule ℝ E} (hVW : Disjoint V W
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     rintro ⟨v, w⟩ h
     have h' : (v : E) + w = 0 := by simpa [hf] using h
-    have hv : (v : E) ∈ V ⊓ W := ⟨v.2, by
+    have hv : (v : E) ∈ V ⊓ W := ⟨v.property, by
       have : (v : E) = -(w : E) := eq_neg_of_add_eq_zero_left h'
-      rw [this]; exact W.neg_mem w.2⟩
+      rw [this]; exact W.neg_mem w.property⟩
     have hv0 : (v : E) = 0 := by simpa using (Submodule.disjoint_def.1 hVW) _ hv.1 hv.2
     have hw0 : (w : E) = 0 := by simpa [hv0] using h'
     exact Prod.ext (Subtype.ext hv0) (Subtype.ext hw0)

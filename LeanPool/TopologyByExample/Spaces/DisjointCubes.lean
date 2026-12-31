@@ -123,7 +123,7 @@ private def vPathX (p q : Fin 2 → I) (s : I) : Path p q where
             (2 - 2 * (t : ℝ)) * (((p 0 : ℝ) + (q 0 : ℝ)) / 2) + (2 * (t : ℝ) - 1) * (q 0 : ℝ)
           else
             (2 - 2 * (t : ℝ)) * (s : ℝ) + (2 * (t : ℝ) - 1) * (q 1 : ℝ)) := by
-      refine Continuous.if_le ?_ ?_ continuous_subtype_val continuous_const ?_
+      refine Continuous.if_le ?_ ?_ continuous_subtypeVal continuous_const ?_
       · by_cases hi : i = 0 <;> simp only [hi, ↓reduceIte] <;> fun_prop
       · by_cases hi : i = 0 <;> simp only [hi, ↓reduceIte] <;> fun_prop
       · intro t ht
@@ -394,9 +394,9 @@ private theorem cubePiece_zeroDimensional (k : ℕ) (b : Fin k → Bool) :
       left_inv := fun x ↦ by ext i; rfl
       right_inv := fun y ↦ by ext i; rfl
       continuous_toFun := continuous_pi fun i ↦
-        ((continuous_apply i).comp continuous_subtype_val).subtype_mk _
+        ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _
       continuous_invFun :=
-        (continuous_pi fun i ↦ continuous_subtype_val.comp (continuous_apply i)).subtype_mk _ }
+        (continuous_pi fun i ↦ continuous_subtypeVal.comp (continuous_apply i)).subtype_mk _ }
   exact (Homeomorph.zeroDimensionalSpace_iff e).2 inferInstance
 
 private theorem iUnion_cubePiece (k : ℕ) : (⋃ b : Fin k → Bool, cubePiece k b) = univ := by
@@ -819,7 +819,7 @@ theorem countableDimensionalSpace : CountableDimensionalSpace CompactCubes := by
           invFun := fun y ↦ ⟨y.property.choose, y.property.choose_spec.1⟩
           left_inv := fun x ↦ Subtype.ext (hemb.injective (f x).property.choose_spec.2)
           right_inv := fun y ↦ Subtype.ext y.property.choose_spec.2
-          continuous_toFun := (hemb.continuous.comp continuous_subtype_val).subtype_mk _
+          continuous_toFun := (hemb.continuous.comp continuous_subtypeVal).subtype_mk _
           continuous_invFun := by
             rw [Topology.IsInducing.subtypeVal.continuous_iff]
             rw [hemb.isInducing.continuous_iff]
@@ -830,7 +830,7 @@ theorem countableDimensionalSpace : CountableDimensionalSpace CompactCubes := by
               ext y
               exact y.property.choose_spec.2
             rw [heq]
-            exact continuous_subtype_val }
+            exact continuous_subtypeVal }
       exact (Homeomorph.zeroDimensionalSpace_iff eHomeo).1 inferInstance
   refine ⟨fun k ↦ piece (enum k), ?_, fun k ↦ hpiece_zd (enum k)⟩
   ext x
@@ -1047,7 +1047,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace DisjointCubes := by
     by_cases hk : k = 0
     · subst hk
       have hcont0 : Continuous (fun x : Fin 1 → I ↦ (x 0 : ℝ)) :=
-        continuous_subtype_val.comp (continuous_apply (0 : Fin 1))
+        continuous_subtypeVal.comp (continuous_apply (0 : Fin 1))
       convert (isOpen_Iio (a := (1 / 2 : ℝ))).preimage hcont0
       ext x
       simp [U, cubeMk]
@@ -1060,7 +1060,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace DisjointCubes := by
     by_cases hk : k = 0
     · subst hk
       have hcont0 : Continuous (fun x : Fin 1 → I ↦ (x 0 : ℝ)) :=
-        continuous_subtype_val.comp (continuous_apply (0 : Fin 1))
+        continuous_subtypeVal.comp (continuous_apply (0 : Fin 1))
       convert (isOpen_Ioi (a := (1 / 2 : ℝ))).preimage hcont0
       ext x
       simp [V, cubeMk]
@@ -1148,7 +1148,7 @@ theorem countableDimensionalSpace : CountableDimensionalSpace DisjointCubes := b
         invFun := fun y ↦ ⟨y.property.choose, y.property.choose_spec.1⟩
         left_inv := fun x ↦ Subtype.ext (hemb.injective (f x).property.choose_spec.2)
         right_inv := fun y ↦ Subtype.ext y.property.choose_spec.2
-        continuous_toFun := (hemb.continuous.comp continuous_subtype_val).subtype_mk _
+        continuous_toFun := (hemb.continuous.comp continuous_subtypeVal).subtype_mk _
         continuous_invFun := by
           rw [Topology.IsInducing.subtypeVal.continuous_iff]
           rw [hemb.isInducing.continuous_iff]
@@ -1157,7 +1157,7 @@ theorem countableDimensionalSpace : CountableDimensionalSpace DisjointCubes := b
                 (⟨y.property.choose, y.property.choose_spec.1⟩ : cubePiece (n + 1) b)) =
               Subtype.val := funext fun y ↦ y.property.choose_spec.2
           rw [heq]
-          exact continuous_subtype_val }
+          exact continuous_subtypeVal }
     exact (Homeomorph.zeroDimensionalSpace_iff eHomeo).1 inferInstance
   refine ⟨fun k ↦ piece (enum k), ?_, fun k ↦ hpiece_zd (enum k)⟩
   ext ⟨n, y⟩

@@ -63,7 +63,7 @@ theorem singularBoundary_boundary_zero (R : Type) [CommRing R] (X : TopCat.{0}) 
 
 theorem delta0_subsingleton (a b : Delta 0) : a = b := by
   apply Subtype.ext; funext i
-  have ha := a.2.2; have hb := b.2.2
+  have ha := a.property.2; have hb := b.property.2
   have hi : i = 0 := by omega
   subst hi; rw [Fin.sum_univ_one] at ha hb; rw [ha, hb]
 

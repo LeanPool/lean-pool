@@ -70,9 +70,9 @@ theorem continuous_squareDyadicInterpolant (n : ℕ) (H : SquareUnit → ℝ) :
   apply Continuous.prodMk
   · apply Continuous.prodMk continuous_const
     apply Continuous.subtype_mk
-    exact continuous_const.mul (continuous_subtype_val.comp continuous_fst)
+    exact continuous_const.mul (continuous_subtypeVal.comp continuous_fst)
   · apply Continuous.subtype_mk
-    exact continuous_const.mul (continuous_subtype_val.comp continuous_snd)
+    exact continuous_const.mul (continuous_subtypeVal.comp continuous_snd)
 
 /-- On every closed dyadic cell, the interpolant has the bilinear vertex formula
 `temporalGridField_eq_cell` (DV Lemma 3.3). -/

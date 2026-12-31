@@ -61,7 +61,7 @@ theorem toNat_lt_of_mem_qiIdx {r k : ℕ} {n : ℤ} (hn : n ∈ qiIdx r (2 ^ k))
 projection on `J(n)` (`Cube.ppKernel`), and `φ_n` is the B-spline `N_r(2^k x - n)` on `[0, 1)`. -/
 noncomputable def qiKernel {r : ℕ} (hr : 1 ≤ r) (k : ℕ) : KernelOp (qiIdx r (2 ^ k)) where
   kernel n s := ∑ i : Fin r, bsplineCoef hr (qiBasisPoly r k (n : ℤ).toNat i) n *
-    (ppKernel r k).kernel (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.2⟩, i) s
+    (ppKernel r k).kernel (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.property⟩, i) s
   rangeFn n := ppFun k (bsplinePieces r k n)
   bddMeas_kernel _ := bddMeas_sum _ fun _ _ => ((ppKernel r k).bddMeas_kernel _).const_mul _
   bddMeas_rangeFn _ := bddMeas_ppFun k _
@@ -73,7 +73,8 @@ theorem qiKernel_coef {r : ℕ} (hr : 1 ≤ r) (k : ℕ) {g : ℝ → ℂ}
     (qiKernel hr k).coef g n = qiCoeff hr k g n := by
   calc (qiKernel hr k).coef g n
       = ∫ s in Icc (0 : ℝ) 1, ∑ i : Fin r, bsplineCoef hr (qiBasisPoly r k (n : ℤ).toNat i) n *
-          (g s * (ppKernel r k).kernel (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.2⟩, i) s) := by
+          (g s * (ppKernel r k).kernel
+            (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.property⟩, i) s) := by
         rw [KernelOp.coef]
         congr 1
         funext s
@@ -81,7 +82,7 @@ theorem qiKernel_coef {r : ℕ} (hr : 1 ≤ r) (k : ℕ) {g : ℝ → ℂ}
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by ring
     _ = ∑ i : Fin r, ∫ s in Icc (0 : ℝ) 1, bsplineCoef hr (qiBasisPoly r k (n : ℤ).toNat i) n *
-          (g s * (ppKernel r k).kernel (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.2⟩, i) s) :=
+          (g s * (ppKernel r k).kernel (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.property⟩, i) s) :=
         integral_finsetSum _ fun i _ =>
           ((ppKernel r k).integrableOn_mul_kernel hg _).const_mul _
     _ = ∑ i : Fin r, bsplineCoef hr (qiBasisPoly r k (n : ℤ).toNat i) n *
@@ -116,7 +117,8 @@ theorem exists_eLpNorm_qiKernel_apply_le {r : ℕ} (hr : 1 ≤ r) {p : ℝ≥0�
   rcases eq_or_ne (eLpNorm u p unitVol) ∞ with hinf | hfin
   · rw [hinf, ENNReal.mul_top (ne_of_gt (lt_of_lt_of_le zero_lt_one le_add_self))]
     exact le_top
-  · have hmem : MemLp u p unitVol := lt_top_iff_ne_top.2 hfin
+  · have hmem : MemLp u p unitVol :=
+      (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out)).2 hfin.lt_top
     have hint : IntegrableOn u (Icc (0 : ℝ) 1) := (hmem.integrable Fact.out : Integrable u unitVol)
     rw [qiKernel_apply hr k hint]
     exact (hCb k hu fun m hm => hint.mono_set

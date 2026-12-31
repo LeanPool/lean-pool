@@ -40,7 +40,7 @@ theorem classical_unitary_inverse {f : X → ℂ} (h₁ : Integrable f) (h₂ : 
     _ = ∫ y, inner ℂ (𝓕 s y) (f y) := by
       rw [L2.inner_def]
       apply integral_congr_ae
-      filter_upwards [(𝓕 s).coeFn_toLp 2, h₂.coeFn_toLp] with y hy hz
+      filter_upwards [(𝓕 s).coeFn_toLp (p := 2) (by norm_num), h₂.coeFn_toLp] with y hy hz
       rw [hy,hz]
     _ = ∫ y, inner ℂ (s y) (𝓕⁻ f y) := by
       simpa [SchwartzMap.fourier_coe] using!
@@ -50,7 +50,7 @@ theorem classical_unitary_inverse {f : X → ℂ} (h₁ : Integrable f) (h₂ : 
     _ = _ := by
       rw [L2.inner_def]
       apply integral_congr_ae
-      filter_upwards [s.coeFn_toLp 2, hF.coeFn_toLp] with y hy hz
+      filter_upwards [s.coeFn_toLp (p := 2) (by norm_num), hF.coeFn_toLp] with y hy hz
       rw [hy,hz]
 
 end C182Rank

@@ -38,7 +38,7 @@ theorem measurableSet_tK (k : ℕ) : MeasurableSet (D.tK k) :=
 theorem monotone_tK : Monotone D.tK := by
   intro k k' h x hx
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
-  exact Set.mem_iUnion.2 ⟨⟨i, lt_of_lt_of_le i.2 h⟩, hi⟩
+  exact Set.mem_iUnion.2 ⟨⟨i, lt_of_lt_of_le i.isLt h⟩, hi⟩
 
 theorem iUnion_tK : ⋃ k, D.tK k = Set.univ := by
   ext x

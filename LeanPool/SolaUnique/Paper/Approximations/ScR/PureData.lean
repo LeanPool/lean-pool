@@ -98,7 +98,7 @@ private theorem energy_add_density {n : ℕ} (P : Problem)
     · exact (show ContDiff ℝ ∞ φ from hφ).continuous
   obtain ⟨C, hCφ⟩ := hcompact.bddAbove_image hφc.norm.continuousOn
   obtain ⟨hφI, hφeq⟩ := integral_density (g := fun x : ↥(P.carrier Ω) => φ x) hfI
-    (hφc.measurable.comp measurable_subtype_coe) (fun x => hCφ ⟨x, hsub x.property, rfl⟩)
+    (hφc.measurable.comp measurable_subtypeVal) (fun x => hCφ ⟨x, hsub x.property, rfl⟩)
   have hdensity : ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(μ.withDensityᵥ (fun x => f x)) =
       ∫ x in (Ω : Set (Fin n → ℝ)), f x * w.value x := by
     rw [hφeq, integral_subtype_comap hC (fun x => f x * φ x)]
@@ -130,7 +130,7 @@ private theorem energy_add_density {n : ℕ} (P : Problem)
       _ ≤ B * K * ‖w‖ := by
         rw [mul_assoc B K]
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-          (WithLp.norm_fst_le (x := w.1)) hK₀) hB₀
+          (WithLp.norm_fst_le (x := w.val)) hK₀) hB₀
   exact (abs_add_le ..).trans ((add_le_add hσb hb).trans_eq (add_mul ..).symm)
 
 private theorem bounded_density_sequence {X : Type*} {f : X → ℝ} {fs : ℕ → X → ℝ}
@@ -198,7 +198,7 @@ theorem eq_sc_R.pure_data {n : ℕ} (P : Problem)
   obtain ⟨hc, hC, hs⟩ := carrier_bounded_measurable P Ω hΩb
   have hμ : μ Set.univ < ⊤ := by
     rw [show μ = volume.comap (Subtype.val : X → (Fin n → ℝ)) from rfl,
-      comap_subtype_coe_apply hC, Set.image_univ, Subtype.range_coe]
+      comap_subtypeVal_apply hC, Set.image_univ, Subtype.range_coe]
     exact (measure_mono hs).trans_lt hc.measure_lt_top
   have : IsFiniteMeasure μ := ⟨hμ⟩
   have hdI {d : (Fin n → ℝ) → ℝ} (hd : Problem.dirichlet.IsSmoothTest Ω d) :

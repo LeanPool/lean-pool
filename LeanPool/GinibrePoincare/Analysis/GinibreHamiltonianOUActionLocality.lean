@@ -118,7 +118,7 @@ theorem ginibreHamiltonianOUReference_action_of_prefix {Ω : Type*}
     (hY : ∀ t ≤ T, Y t ω = ginibreHamiltonianOUReferenceProcess n α z B t ω) :
     ginibreHamiltonianGradientPathWeight n α (T : ℝ) (fun s => Y s.toNNReal ω) /
       ginibreQuadraticGradientPathWeight n α (T : ℝ) (fun s => Y s.toNNReal ω) =
-      ginibreHamiltonianOUActionWeight n α (T : ℝ) T.property
+      ginibreHamiltonianOUActionWeight n α (T : ℝ) T.val_nonneg
         (ginibreHamiltonianOUReferenceHorizon n α z B T ω) := by
   apply ginibreHamiltonianOUActionWeight_of_agrees
   intro s hs

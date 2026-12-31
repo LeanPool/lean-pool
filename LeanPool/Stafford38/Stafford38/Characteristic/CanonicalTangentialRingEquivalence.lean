@@ -43,7 +43,7 @@ private theorem oldTangentialVar_injective (n : ℕ) :
     Function.Injective (oldTangentialVar n) := by
   intro i j h
   apply Stafford38.WeylPBW.oldIndex_injective
-  exact congrArg (fun v : TangentialVar n => v.1.1) h
+  exact congrArg (fun v : TangentialVar n => v.val.val) h
 
 private theorem oldTangentialVar_surjective (n : ℕ) :
     Function.Surjective (oldTangentialVar n) := by
@@ -66,7 +66,7 @@ def oldTangentialVarEquiv (n : ℕ) :
 
 @[simp]
 theorem oldTangentialVarEquiv_apply (n : ℕ) (i : Fin n ⊕ Fin n) :
-    (oldTangentialVarEquiv n i).1.1 = oldIndex i :=
+    (oldTangentialVarEquiv n i).val.val = oldIndex i :=
   rfl
 
 /-- Rename old phase variables into the coefficient ring which omits both

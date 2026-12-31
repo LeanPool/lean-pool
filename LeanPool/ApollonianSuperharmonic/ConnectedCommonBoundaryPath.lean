@@ -57,7 +57,7 @@ theorem ConnectedCommonBoundaryPath (U V : ProtoTile)
   let E : Set (Finset GaussianInt) := FootprintEdges U ∩ FootprintEdges V
   let X : Set GaussianInt := CommonFootprintEdgeVertices U V
   let G : SimpleGraph X := SimpleGraph.fromRel fun a b =>
-    ({a.1, b.1} : Finset GaussianInt) ∈ E
+    ({a.val, b.val} : Finset GaussianInt) ∈ E
   have hgrid : ∀ e ∈ E, ∃ a b : GaussianInt,
       e = {a, b} ∧ FourNeighborAdjacent a b := by
     intro e he

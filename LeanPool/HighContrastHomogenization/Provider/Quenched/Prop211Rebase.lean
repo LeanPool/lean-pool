@@ -232,8 +232,7 @@ private theorem rebasing_cell_threshold_certificate (d : ℕ)
         (by simpa only [nBase, l0, Nat.cast_add, Nat.cast_mul, Nat.cast_one, hinner] using hhalf)
   exact ⟨hthr, hcell⟩
 /-- The one-time rebase provider used by the annealed-to-quenched step. -/
-theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
-    ∀ {cSc g cStar Centry : ℝ},
+theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) : ∀ {cSc g cStar Centry : ℝ},
       cStar ∈ Set.Ioo (0 : ℝ) cSc →
       g ∈ Set.Ico (0 : ℝ) 1 → 0 < Centry →
       ∃ Crebase : ℝ, 0 < Crebase ∧ Centry ≤ Crebase ∧
@@ -243,12 +242,9 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
           HCPoly.Frozen.IsStationaryLaw P →
           HCPoly.Frozen.IsUnitRangeLaw P →
           HCPoly.Frozen.CoarseEllipticityDagger P g E Psi K S →
-          (∃ mEnt : ℕ,
-            (mEnt : ℤ) ≤
-              ⌈Centry * Real.logb 3 (2 + aspectRatio E * K)⌉ ∧
+          (∃ mEnt : ℕ, (mEnt : ℤ) ≤ ⌈Centry * Real.logb 3 (2 + aspectRatio E * K)⌉ ∧
             annealedContrast P (mEnt : ℤ) - 1 ≤ cStar ∧
-            (3 : ℝ) ^ mEnt ≤
-              3 * (2 + aspectRatio E * K) ^ Centry) →
+            (3 : ℝ) ^ mEnt ≤ 3 * (2 + aspectRatio E * K) ^ Centry) →
           ∃ (nBase : ℕ) (Pbase : Measure (CoeffSpace d))
             (gBase : ℝ) (Ebase : BlockMat d) (PsiBase : ℝ → ℝ)
             (Kbase : ℝ) (Sbase : CoeffSpace d → ℝ),
@@ -256,21 +252,14 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
             IsProbabilityMeasure Pbase ∧
             HCPoly.Frozen.IsStationaryLaw Pbase ∧
             HCPoly.Frozen.IsUnitRangeLaw Pbase ∧
-            HCPoly.Frozen.CoarseEllipticityDagger
-              Pbase gBase Ebase PsiBase Kbase Sbase ∧
+            HCPoly.Frozen.CoarseEllipticityDagger Pbase gBase Ebase PsiBase Kbase Sbase ∧
             annealedContrast Pbase 0 - 1 ≤ cStar ∧
             blockContrast Ebase ≤ 1 + cSc ∧
-            (∀ j : ℕ,
-              annealedContrast Pbase (j : ℤ) =
-                annealedContrast P ((nBase + j : ℕ) : ℤ)) ∧
-            (∀ j : ℕ,
-              annealedBlock Pbase (centeredCube d (j : ℤ)) =
-                annealedBlock P
+            (∀ j : ℕ, annealedContrast Pbase (j : ℤ) = annealedContrast P ((nBase + j : ℕ) : ℤ)) ∧
+            (∀ j : ℕ, annealedBlock Pbase (centeredCube d (j : ℤ)) = annealedBlock P
                   (centeredCube d ((nBase + j : ℕ) : ℤ))) ∧
-            (3 : ℝ) ^ nBase ≤
-              (2 + aspectRatio E * K) ^ Crebase ∧
-            2 + aspectRatio Ebase * Kbase ≤
-              (2 + aspectRatio E * K) ^ Crebase := by
+            (3 : ℝ) ^ nBase ≤ (2 + aspectRatio E * K) ^ Crebase ∧
+            2 + aspectRatio Ebase * Kbase ≤ (2 + aspectRatio E * K) ^ Crebase := by
   have : NeZero d := ⟨by omega⟩
   intro cSc g cStar Centry hcStar hg hCentry
   let rho : ℝ := (1 + g) / 2
@@ -286,8 +275,7 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
     dsimp only [rho]
     constructor <;> linarith only [hg.1, hg.2]
   obtain ⟨delta, hdelta, hcal⟩ := exists_rebase_enlargement hcStar
-  let G0 : ℝ := 192 * (d : ℝ) ^ 2 * (3 : ℝ) ^ g * frThreshold d *
-    (1 + unitRangeRenormShift d)
+  let G0 : ℝ := 192 * (d : ℝ) ^ 2 * (3 : ℝ) ^ g * frThreshold d * (1 + unitRangeRenormShift d)
   have hG0 : 0 < G0 := by
     have hd0 : (0 : ℝ) < d := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)
     have hshift : 0 ≤ unitRangeRenormShift d := unitRangeRenormShift_nonneg d
@@ -297,8 +285,7 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
     have hfr : 0 < frThreshold d := frThreshold_pos d
     dsimp only [G0]
     positivity
-  obtain ⟨T, A, D, B, hT, hTthr, hA, hAcoef, hAburn,
-      hD, hDcoef, hDgain, hB, hBbuffer⟩ :=
+  obtain ⟨T, A, D, B, hT, hTthr, hA, hAcoef, hAburn, hD, hDcoef, hDgain, hB, hBbuffer⟩ :=
     exists_renormalization_parameters d hdiff hmu hdelta.1 hdelta.2 hG0
   let Kfix : ℝ := frPoweredGrowthWitness d mu
   let eK : ℝ := 2 * (1 + 4 * (B : ℝ) + Real.logb 3 Kfix)
@@ -306,10 +293,8 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
   let Cgen : ℝ := 1 + Centry + 4 * ((A + D + 1 : ℕ) : ℝ)
   let Cref : ℝ := 2 + Real.logb 3 Casp + eK
   let Crebase : ℝ := max 1 (max Centry (max Cgen Cref))
-  have hCrebase : 0 < Crebase :=
-    zero_lt_one.trans_le (le_max_left _ _)
-  have hCentryCrebase : Centry ≤ Crebase :=
-    (le_max_left _ _).trans (le_max_right _ _)
+  have hCrebase : 0 < Crebase := zero_lt_one.trans_le (le_max_left _ _)
+  have hCentryCrebase : Centry ≤ Crebase := (le_max_left _ _).trans (le_max_right _ _)
   refine ⟨Crebase, hCrebase, hCentryCrebase, ?_⟩
   intro P E Psi K S hprob hstat hunit hdag hentry
   let : IsProbabilityMeasure P := hprob
@@ -318,8 +303,7 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
     simpa only [base] using three_le_rebaseBase hdag
   have hbase0 : 0 < base := lt_of_lt_of_le (by norm_num) hbase
   obtain ⟨mEnt, -, hsmall, hmEntCost⟩ := hentry
-  obtain ⟨q, hqLow, hqHigh⟩ := Entry.exists_pow_three_bracket
-    (sq_nonneg base)
+  obtain ⟨q, hqLow, hqHigh⟩ := Entry.exists_pow_three_bracket (sq_nonneg base)
   obtain ⟨hq, hqCost⟩ := pow_three_bracket_sq_le_four hbase hqLow hqHigh
   let h : ℕ := A * q
   let l0 : ℕ := (A + D) * q
@@ -329,8 +313,7 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
   let Ahat : BlockMat d := annealedBlock P (centeredCube d (inner : ℤ))
   let Ebase : BlockMat d := blockScale (1 + delta) Ahat
   let Pbase : Measure (CoeffSpace d) := triadicRebasedLaw nBase P
-  let : IsProbabilityMeasure Pbase :=
-    isProbabilityMeasure_triadicRebasedLaw nBase P
+  let : IsProbabilityMeasure Pbase := isProbabilityMeasure_triadicRebasedLaw nBase P
   let PsiBase : ℝ → ℝ := renormalizedCombinedGauge d nBase b mu Psi
   let Kbase : ℝ := renormalizedCombinedGrowthWitness d b mu K
   let Sbase : CoeffSpace d → ℝ := rebasedPullbackSource nBase
@@ -348,28 +331,21 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
   have hGainPos : 0 < unitRangeCellGain d g E :=
     unitRangeCellGain_pos hdag.refBlock_isSymm hdag.refBlock_posDef
       (Initialization.blockMatLoewnerLE_blockSharp_reference hdag)
-  have hGainBound :=
-    rebasing_cell_gain_bound d hdag
-  have hl0Exp : g - (d : ℝ) / 2 +
-      mu * ((l0 : ℝ) - (h : ℝ)) =
-        mu * ((D * q : ℕ) : ℝ) - mu := by
+  have hGainBound := rebasing_cell_gain_bound d hdag
+  have hl0Exp : g - (d : ℝ) / 2 + mu * ((l0 : ℝ) - (h : ℝ)) = mu * ((D * q : ℕ) : ℝ) - mu := by
     dsimp only [mu, l0, h]
     push_cast
     ring
   have hbaseOne : 1 ≤ base := by linarith only [hbase]
   have hbaseSq : base ≤ base ^ 2 := by nlinarith only [hbaseOne]
   have hbaseq : base ≤ (3 : ℝ) ^ (q : ℤ) := hbaseSq.trans hqLow
-  have hDpow : G0 * T / delta * base ≤
-      (3 : ℝ) ^ (mu * ((D * q : ℕ) : ℝ) - mu) :=
+  have hDpow : G0 * T / delta * base ≤ (3 : ℝ) ^ (mu * ((D * q : ℕ) : ℝ) - mu) :=
     mul_base_le_rpow_mul_index hmu hq hDcoef hDgain hbase0.le hbaseq
-  have hTbase : T ≤ renormBase g ((d : ℝ) / 2) mu delta
-      (unitRangeCellGain d g E) l0 h :=
+  have hTbase : T ≤ renormBase g ((d : ℝ) / 2) mu delta (unitRangeCellGain d g E) l0 h :=
     T_le_renormBase_of_gain_bound hT hdelta.1 hGainPos hGainBound hDpow hl0Exp
-  have hl0 : 1 ≤ renormBase g ((d : ℝ) / 2) mu delta
-      (unitRangeCellGain d g E) l0 h :=
+  have hl0 : 1 ≤ renormBase g ((d : ℝ) / 2) mu delta (unitRangeCellGain d g E) l0 h :=
     hT.trans hTbase
-  obtain ⟨hthr, hcell⟩ :=
-    rebasing_cell_threshold_certificate d hdag hstat hunit hT
+  obtain ⟨hthr, hcell⟩ := rebasing_cell_threshold_certificate d hdag hstat hunit hT
       hTthr hinner hhalf hTbase hl0
   have hb1 : 1 ≤ b := by
     dsimp only [b]
@@ -381,12 +357,10 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
       frGaugeConst d * ((3 : ℝ) ^ (2 * mu * (b : ℝ)) - 1) := by
     simpa only [h, b] using renorm_buffer_of_multiplier hmu hA hq hBbuffer
   have href : BlockMatLoewnerLE E (blockScale (2 * kappaRef E) Ahat) := by
-    simpa only [Ahat] using
-      blockMatLoewnerLE_blockScale_annealedBlock_reference hdag (inner : ℤ)
+    simpa only [Ahat] using blockMatLoewnerLE_blockScale_annealedBlock_reference hdag (inner : ℤ)
         (hasIntegrableCoarseBlock_of_coarseEllipticityDagger hdag _)
         hhalf
-  have hburn : 2 * kappaRef E ≤
-      (1 + delta) * (3 : ℝ) ^ ((rho - g) * (h : ℝ)) := by
+  have hburn : 2 * kappaRef E ≤ (1 + delta) * (3 : ℝ) ^ ((rho - g) * (h : ℝ)) := by
     have hkappa := Initialization.kappaRef_le_six_mul_aspectRatio_of_coarseEllipticityDagger hdag
     have haspectBase : aspectRatio E ≤ base := by
       have hK1 : 1 ≤ K := le_of_lt hdag.one_lt_growthWitness
@@ -404,8 +378,7 @@ theorem exists_prop211_rebase_provider (d : ℕ) (hd : 2 ≤ d) :
     exact coarseEllipticityDagger_rebased_of_renormalization hdag hAhatSymm
       hAhatPos hdelta.1.le rfl hmu hgr
       hrho hGainPos hl0 hthr hcell hb1 hh1 hbuf href hburn
-  obtain ⟨hcontrastInner, hcontrastBase⟩ :=
-    rebased_block_contrast_bound d hdag hstat hsmall
+  obtain ⟨hcontrastInner, hcontrastBase⟩ := rebased_block_contrast_bound d hdag hstat hsmall
       hdelta hcal hAhatSymm hAhatPos
   have hnCost0 : (3 : ℝ) ^ nBase ≤ base ^ Cgen := by
     dsimp only [nBase, Cgen]

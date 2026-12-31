@@ -70,9 +70,9 @@ theorem sockets_count [DecidableEq K] [DecidableEq X] (m : Multiset X)
   obtain ⟨V,_,f,rfl⟩ := Multiset.exists_tab m
   rw [sockets_tab, Multiset.count_tab, Multiset.count_tab]
   exact Nat.card_congr {
-    toFun d := ⟨d.1.1,(hx _ _ d.2).1⟩
-    invFun i := ⟨(i.1,p), by simp [onPorts, i.2]⟩
-    left_inv d := Subtype.ext (Prod.ext rfl (hx _ _ d.2).2.symm)
+    toFun d := ⟨d.val.1,(hx _ _ d.property).1⟩
+    invFun i := ⟨(i.val,p), by simp [onPorts, i.property]⟩
+    left_inv d := Subtype.ext (Prod.ext rfl (hx _ _ d.property).2.symm)
     right_inv _ := rfl
   }
 
@@ -570,7 +570,7 @@ theorem valid_obs (m : Multiset L.R) :
       ((L.obs m).map Prod.fst).count ⟨0,L.pos⟩ = 1 ∧
       ∀ i y, (i,y) ∈ L.obs m → y = x i := by
   rw [← roots_obs, ← exposes_obs]
-  exact ⟨fun h => ⟨h.1,h.2,h.3⟩, fun h => ⟨h.1,h.2.1,h.2.2⟩⟩
+  exact ⟨fun h => ⟨h.bal,h.roots,h.exposes⟩, fun h => ⟨h.1,h.2.1,h.2.2⟩⟩
 
 theorem terms_zero (m : Multiset L.R) :
     L.terms m = 0 ↔ ∀ r ∈ m, L.terminal r = none := by
@@ -587,7 +587,7 @@ theorem Valid.terms {L} {m : Multiset (L : Knit b D).R} (h : L.Valid x m) :
   rw [obs, count_observations, Multiset.map_tab, Multiset.count_tab]
   obtain ⟨v,hv,hu⟩ := (h.sound rfl hm).2.each i
   simp only [Nat.card_eq_fintype_card, Multiset.count_univ]
-  exact Fintype.card_eq_one_iff.mpr ⟨⟨v,hv⟩, fun y => Subtype.ext (hu y y.2)⟩
+  exact Fintype.card_eq_one_iff.mpr ⟨⟨v,hv⟩, fun y => Subtype.ext (hu y y.property)⟩
 
 theorem terms_bind (m : Multiset X) (f : X → Multiset L.R) :
     L.terms (m.bind f) = (m.map (fun x => L.terms (f x))).sum := by

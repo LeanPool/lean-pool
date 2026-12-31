@@ -96,7 +96,7 @@ private theorem continuousSMul_restrictOpen
     letI := restrictOpenMulAction W h
     ContinuousSMul K W := by
   let := restrictOpenMulAction W h
-  exact ⟨(continuous_fst.smul (continuous_subtype_val.comp continuous_snd)).subtype_mk _⟩
+  exact ⟨(continuous_fst.smul (continuous_subtypeVal.comp continuous_snd)).subtype_mk _⟩
 
 omit [IsTopologicalGroup G] hG hGC hGT in
 private theorem contMDiffSMul_restrictOpen
@@ -109,7 +109,7 @@ private theorem contMDiffSMul_restrictOpen
   let := restrictOpenMulAction W h
   constructor
   exact (ContMDiff.subtypeVal_comp_iff W (fun p : G × W ↦ p.1 • p.2)).mp
-    (contMDiff_fst.smul (contMDiff_subtype_val.comp contMDiff_snd))
+    (contMDiff_fst.smul (contMDiff_subtypeVal.comp contMDiff_snd))
 
 private def isoWithEqualTopologies {X : Type*} {E F : X → Type*}
     [∀ x, AddCommGroup (E x)] [∀ x, Module ℂ (E x)]
@@ -335,7 +335,7 @@ private def HasEquivariantPuncturedSmoothing
     letI := cotangentEuclideanChartedSpace (n := n) (M := M)
     let p : C(CT, M) := cotangentProjection (n := n) (M := M)
     let W : Opens CT := ⟨cotangentZeroSetᶜ, isClosed_cotangentZeroSet.isOpen_compl⟩
-    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtype_val⟩
+    let incl : C(W, CT) := ⟨Subtype.val, continuous_subtypeVal⟩
     ∃ β : RelativeTriple (p *ᵖ E) (p *ᵖ F) cotangentZeroSetᶜ,
       IsSmoothBundleMap (n := n + n) (r := r) (q := q) (M := W)
         (E := incl *ᵖ (p *ᵖ E)) (F := incl *ᵖ (p *ᵖ F))
@@ -418,15 +418,15 @@ private theorem exists_equivariant_punctured_smoothing
   let RE := (incl : W → CT) *ᵖ E'
   let RF := (incl : W → CT) *ᵖ F'
   let hRE : IsSmoothComplexBundle (n := n + n) (r := r) RE :=
-    isSmoothComplexBundle_pullback E' incl contMDiff_subtype_val
+    isSmoothComplexBundle_pullback E' incl contMDiff_subtypeVal
   let hRF : IsSmoothComplexBundle (n := n + n) (r := q) RF :=
-    isSmoothComplexBundle_pullback F' incl contMDiff_subtype_val
+    isSmoothComplexBundle_pullback F' incl contMDiff_subtypeVal
   let proj : C(W, M) := p.comp incl
   let A : Set W := proj ⁻¹' Lᶜ
   let U : Opens W := ⟨proj ⁻¹' Kᶜ, hK.isClosed.isOpen_compl.preimage proj.continuous⟩
   let χW : W → ℝ := fun z ↦ χ (proj z)
   have hproj : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n)))
-      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ proj := hπ.comp contMDiff_subtype_val
+      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ proj := hπ.comp contMDiff_subtypeVal
   have hχW : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n))) 𝓘(ℝ, ℝ) ∞ χW :=
     hχsmooth.comp hproj
   have hχWU : tsupport χW ⊆ (U : Set W) := by
@@ -447,8 +447,8 @@ private theorem exists_equivariant_punctured_smoothing
   -- Pulling back the exterior map proves smoothness in the same three nested native atlases.
   let inclusion : C(U, W) := ContinuousMap.subtypeVal (U : Set W)
   let model := 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + n)))
-  have smoothInclusion : ContMDiff model model ∞ inclusion := contMDiff_subtype_val
-  have smoothPunctured : ContMDiff model model ∞ incl := contMDiff_subtype_val
+  have smoothInclusion : ContMDiff model model ∞ inclusion := contMDiff_subtypeVal
+  have smoothPunctured : ContMDiff model model ∞ incl := contMDiff_subtypeVal
   have hrestricted := hc.pullback_three_congr (m := n + n) (k := n + n) (l := n + n)
     p incl inclusion hπ smoothPunctured smoothInclusion
     (fun z ↦ (α.linearEquiv z.val).toLinearMap)
@@ -461,9 +461,9 @@ private theorem exists_equivariant_punctured_smoothing
   have hρE := σE.modelPullback_isSmooth IG hσE p (fun _ _ ↦ rfl) hπ
   have hρF := σF.modelPullback_isSmooth IG hσF p (fun _ _ ↦ rfl) hπ
   have hρRE :=
-    ρE.modelPullback_isSmooth IG hρE incl (fun _ _ ↦ rfl) contMDiff_subtype_val
+    ρE.modelPullback_isSmooth IG hρE incl (fun _ _ ↦ rfl) contMDiff_subtypeVal
   have hρRF :=
-    ρF.modelPullback_isSmooth IG hρF incl (fun _ _ ↦ rfl) contMDiff_subtype_val
+    ρF.modelPullback_isSmooth IG hρF incl (fun _ _ ↦ rfl) contMDiff_subtypeVal
   let : TopologicalSpace (TotalSpace Unit RE) := modelTopology (EuclideanSpace ℂ (Fin r)) RE
   let : TopologicalSpace (TotalSpace Unit RF) := modelTopology (EuclideanSpace ℂ (Fin q)) RF
   let αm : Iso RE RF := isoWithEqualTopologies hREtop.symm hRFtop.symm α

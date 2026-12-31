@@ -163,7 +163,7 @@ theorem measurableSet_isMarkedCell (g : RoadGeometry f) (n : ℕ+) (CK : ℕ) (z
   have h : {ω : Config | IsMarkedCell g n CK z ω} = ⋃ x : ℤ × ℤ, ⋃ y : ℤ × ℤ,
       ⋃ (_ : inWindow g n CK z x ∧ inWindow g n CK z y),
         {ω : Config | restrictedPassage ω (windowEdges g n CK z) x y <
-          ENNReal.ofReal (μ.1 (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ))} := by
+          ENNReal.ofReal (μ.val (toPlane y - toPlane x) - (n : ℝ) ^ (9 / 10 : ℝ))} := by
     ext ω
     simp only [mem_ofPred_eq, mem_iUnion, IsMarkedCell, exists_prop, and_assoc]
   rw [h]
@@ -251,12 +251,12 @@ theorem iIndepSet_isMarkedCell {P : Measure Config} [IsProbabilityMeasure P] {F 
     (r : Fin (q : ℕ)) :
     iIndepSet (fun z : {z : ℤ × ℤ // col z = r} => {ω : Config | IsMarkedCell g n CK z ω}) P := by
   rw [iIndepSet_iff_meas_biInter
-    (fun z : {z : ℤ × ℤ // col z = r} => measurableSet_isMarkedCell g n CK z.1)]
+    (fun z : {z : ℤ × ℤ // col z = r} => measurableSet_isMarkedCell g n CK z.val)]
   intro s
   refine Shape.measure_biInter_eq_prod hPF s (S := fun z => windowEdges g n CK z) ?_ ?_
   · intro a _ b _ hab
     exact windowEdges_disjoint g n CK
-      (hcol a b (a.2.trans b.2.symm) fun h => hab (Subtype.ext h))
+      (hcol a b (a.property.trans b.property.symm) fun h => hab (Subtype.ext h))
   · intro z _
     exact Shape.measurableSet_cylinderEvents_of_dependsOn (measurableSet_isMarkedCell g n CK z)
       (dependsOn_isMarkedCell g n CK z)

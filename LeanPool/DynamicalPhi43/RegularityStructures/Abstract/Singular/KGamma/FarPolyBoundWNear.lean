@@ -64,10 +64,10 @@ theorem exists_uniform_abs_kGammaS_apply_emb_le_win_near (𝒯 : RegularityStruc
           kk)) := by
     intro kk
     by_cases hk : polyDeg N' kk < γ + 2
-    · have hk' : (multiDeg kk.1 : ℝ) < γ + 2 := hk
+    · have hk' : (multiDeg kk.val : ℝ) < γ + 2 := hk
       obtain ⟨C, hC0, hC⟩ := exists_abs_kGammaS_apply_emb_le_win_near 𝒯 γ η α hdeg hγ hαγ hαη hh hc
-        kk.1 hk'
-        P hN (hni kk.1 hk')
+        kk.val hk'
+        P hN (hni kk.val hk')
       exact ⟨C, hC0, fun _ M f T Cf CPi CGam S hM I V hfV hIp x hx =>
         hC M f T Cf CPi CGam S hM I V hfV hIp hx kk rfl⟩
     · exact ⟨0, le_rfl, fun hk' => absurd hk' hk⟩

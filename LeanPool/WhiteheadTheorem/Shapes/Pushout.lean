@@ -271,7 +271,7 @@ lemma isOpenMap_pushoutInr' (hg : IsClosed {z | z ∈ Set.range g}) :
         exact pushoutInr_neq_pushoutInr_of_mem_compl_range_of_mem_range f g
           z hz z' (Set.notMem_compl_iff.mp hz')
     rw [this]
-    apply IsOpen.isOpenMap_subtype_val (isOpen_compl_iff.mpr hg)
+    apply IsOpen.isOpenMap_subtypeVal (isOpen_compl_iff.mpr hg)
     assumption
 
 /--

@@ -184,7 +184,7 @@ def finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor :
       {D : FiniteExtensionDivisor K L // ∀ P, 0 ≤ D P} where
   toFun D := ⟨finiteExtensionEffectiveDivisorToDivisor K L D,
     finiteExtensionEffectiveDivisorToDivisor_effective K L D⟩
-  invFun D := D.1.mapRange Int.toNat (by simp)
+  invFun D := D.val.mapRange Int.toNat (by simp)
   left_inv D := by
     ext P
     simp [finiteExtensionEffectiveDivisorToDivisor]
@@ -192,7 +192,7 @@ def finiteExtensionEffectiveDivisorEquivEffectiveIntegralDivisor :
     apply Subtype.ext
     ext P
     simp [finiteExtensionEffectiveDivisorToDivisor,
-      Int.toNat_of_nonneg (D.2 P)]
+      Int.toNat_of_nonneg (D.property P)]
 
 /-- Splitting an effective exhaustive divisor and replacing its finite part
 by the corresponding nonzero affine ideal. -/
@@ -275,10 +275,10 @@ noncomputable instance finiteExtensionEffectiveInfinityDivisorsOfDegreeFintype
       {D : FiniteExtensionEffectiveInfinityDivisor K L //
         finiteExtensionEffectiveInfinityDivisorDegree K L D = n} →
         (FiniteExtensionInfinityPlace K L → Fin (n + 1)) :=
-    fun D P => ⟨D.1 P, by
+    fun D P => ⟨D.val P, by
       rw [Nat.lt_succ_iff]
       exact (finiteExtensionEffectiveInfinityDivisor_apply_le_degree
-        K L D.1 P).trans_eq D.2⟩
+        K L D.val P).trans_eq D.property⟩
   letI : Finite
       (FiniteExtensionInfinityPlace K L → Fin (n + 1)) := inferInstance
   letI : Finite
@@ -304,15 +304,15 @@ def finiteExtensionEffectiveDivisorsOfDegreeSplitEquiv (n : ℕ) :
       Σ m : Fin (n + 1),
         {D : (FiniteExtensionFinitePlace K L →₀ ℕ) ×
             FiniteExtensionEffectiveInfinityDivisor K L //
-          finiteExtensionEffectiveFiniteDivisorDegree K L D.1 = m.1 ∧
+          finiteExtensionEffectiveFiniteDivisorDegree K L D.1 = m.val ∧
             finiteExtensionEffectiveInfinityDivisorDegree K L D.2 =
-              n - m.1} where
+              n - m.val} where
   toFun D := by
-    let parts := finiteExtensionEffectiveDivisorSplitEquiv K L D.1
+    let parts := finiteExtensionEffectiveDivisorSplitEquiv K L D.val
     have hsum :
         finiteExtensionEffectiveFiniteDivisorDegree K L parts.1 +
           finiteExtensionEffectiveInfinityDivisorDegree K L parts.2 = n := by
-      rw [← finiteExtensionEffectiveDivisorDegree_split K L D.1, D.2]
+      rw [← finiteExtensionEffectiveDivisorDegree_split K L D.val, D.property]
     have hle : finiteExtensionEffectiveFiniteDivisorDegree K L parts.1 ≤ n := by
       omega
     exact ⟨⟨finiteExtensionEffectiveFiniteDivisorDegree K L parts.1,
@@ -323,40 +323,40 @@ def finiteExtensionEffectiveDivisorsOfDegreeSplitEquiv (n : ℕ) :
         omega⟩⟩
   invFun D := by
     let E := (finiteExtensionEffectiveDivisorSplitEquiv K L).symm
-      D.2.1
+      D.2.val
     refine ⟨E, ?_⟩
     rw [finiteExtensionEffectiveDivisorDegree_split]
     dsimp [E]
     rw [(finiteExtensionEffectiveDivisorSplitEquiv K L).apply_symm_apply]
-    rw [D.2.2.1, D.2.2.2]
-    exact Nat.add_sub_of_le (Nat.le_of_lt_succ D.1.2)
+    rw [D.2.property.1, D.2.property.2]
+    exact Nat.add_sub_of_le (Nat.le_of_lt_succ D.1.isLt)
   left_inv D := by
     apply Subtype.ext
-    exact (finiteExtensionEffectiveDivisorSplitEquiv K L).symm_apply_apply D.1
+    exact (finiteExtensionEffectiveDivisorSplitEquiv K L).symm_apply_apply D.val
   right_inv D := by
     apply Sigma.subtype_ext
     · apply Fin.ext
       change finiteExtensionEffectiveFiniteDivisorDegree K L
         ((finiteExtensionEffectiveDivisorSplitEquiv K L)
-          ((finiteExtensionEffectiveDivisorSplitEquiv K L).symm D.2.1)).1 =
-            D.1.1
+          ((finiteExtensionEffectiveDivisorSplitEquiv K L).symm D.2.val)).1 =
+            D.1.val
       rw [(finiteExtensionEffectiveDivisorSplitEquiv K L).apply_symm_apply]
-      exact D.2.2.1
-    · exact (finiteExtensionEffectiveDivisorSplitEquiv K L).apply_symm_apply D.2.1
+      exact D.2.property.1
+    · exact (finiteExtensionEffectiveDivisorSplitEquiv K L).apply_symm_apply D.2.val
 
 /-- Each fixed split-degree fiber is the product of its finite and infinity
 fixed-degree components. -/
 def finiteExtensionEffectiveDivisorSplitFiberEquiv (n : ℕ) (m : Fin (n + 1)) :
     {D : (FiniteExtensionFinitePlace K L →₀ ℕ) ×
         FiniteExtensionEffectiveInfinityDivisor K L //
-      finiteExtensionEffectiveFiniteDivisorDegree K L D.1 = m.1 ∧
-        finiteExtensionEffectiveInfinityDivisorDegree K L D.2 = n - m.1} ≃
+      finiteExtensionEffectiveFiniteDivisorDegree K L D.1 = m.val ∧
+        finiteExtensionEffectiveInfinityDivisorDegree K L D.2 = n - m.val} ≃
       {D : FiniteExtensionFinitePlace K L →₀ ℕ //
-        finiteExtensionEffectiveFiniteDivisorDegree K L D = m.1} ×
+        finiteExtensionEffectiveFiniteDivisorDegree K L D = m.val} ×
       {D : FiniteExtensionEffectiveInfinityDivisor K L //
-        finiteExtensionEffectiveInfinityDivisorDegree K L D = n - m.1} where
-  toFun D := ⟨⟨D.1.1, D.2.1⟩, ⟨D.1.2, D.2.2⟩⟩
-  invFun D := ⟨(D.1.1, D.2.1), D.1.2, D.2.2⟩
+        finiteExtensionEffectiveInfinityDivisorDegree K L D = n - m.val} where
+  toFun D := ⟨⟨D.val.1, D.property.1⟩, ⟨D.val.2, D.property.2⟩⟩
+  invFun D := ⟨(D.1.val, D.2.val), D.1.property, D.2.property⟩
   left_inv D := by
     apply Subtype.ext
     rfl
@@ -367,8 +367,8 @@ noncomputable instance finiteExtensionEffectiveDivisorSplitFiberFintype
     (n : ℕ) (m : Fin (n + 1)) :
     Fintype {D : (FiniteExtensionFinitePlace K L →₀ ℕ) ×
         FiniteExtensionEffectiveInfinityDivisor K L //
-      finiteExtensionEffectiveFiniteDivisorDegree K L D.1 = m.1 ∧
-        finiteExtensionEffectiveInfinityDivisorDegree K L D.2 = n - m.1} :=
+      finiteExtensionEffectiveFiniteDivisorDegree K L D.1 = m.val ∧
+        finiteExtensionEffectiveInfinityDivisorDegree K L D.2 = n - m.val} :=
   Fintype.ofEquiv _
     (finiteExtensionEffectiveDivisorSplitFiberEquiv K L n m).symm
 
@@ -391,8 +391,8 @@ theorem finiteExtensionEffectiveDivisorCount_eq_sum_mul_infinityCount
     (n : ℕ) :
     finiteExtensionEffectiveDivisorCount K L n =
       ∑ m : Fin (n + 1),
-        finiteExtensionEffectiveFiniteDivisorCount K L m.1 *
-          finiteExtensionEffectiveInfinityDivisorCount K L (n - m.1) := by
+        finiteExtensionEffectiveFiniteDivisorCount K L m.val *
+          finiteExtensionEffectiveInfinityDivisorCount K L (n - m.val) := by
   rw [finiteExtensionEffectiveDivisorCount]
   rw [Fintype.card_congr
     (finiteExtensionEffectiveDivisorsOfDegreeSplitEquiv K L n)]
@@ -410,8 +410,8 @@ theorem finiteExtensionEffectiveDivisorCount_eq_sum_affineIdealCount_mul_infinit
     (n : ℕ) :
     finiteExtensionEffectiveDivisorCount K L n =
       ∑ m : Fin (n + 1),
-        finiteExtensionAffineIdealCount K L m.1 *
-          finiteExtensionEffectiveInfinityDivisorCount K L (n - m.1) := by
+        finiteExtensionAffineIdealCount K L m.val *
+          finiteExtensionEffectiveInfinityDivisorCount K L (n - m.val) := by
   rw [finiteExtensionEffectiveDivisorCount_eq_sum_mul_infinityCount]
   apply Finset.sum_congr rfl
   intro m _

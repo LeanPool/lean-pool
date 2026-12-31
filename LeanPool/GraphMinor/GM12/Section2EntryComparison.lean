@@ -98,7 +98,7 @@ theorem compare_entry_to_approach {S : Type*} [TopologicalSpace S] [T2Space S]
     rw [hβeq]
     exact entry_subpath_interior _ P ξ hPval hτ1 himage
   have hβrange : range (fun t => (β t).val) = closure e := by
-    have h := path_range_eq_closure_interior (β.map continuous_subtype_val)
+    have h := path_range_eq_closure_interior (β.map continuous_subtypeVal)
     change range (fun t => (β t).val) = closure ((fun t => (β t).val) '' Ioo
       (0 : unitInterval) 1) at h
     rwa [hβint] at h

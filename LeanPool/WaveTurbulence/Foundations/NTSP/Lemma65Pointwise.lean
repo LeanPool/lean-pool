@@ -45,7 +45,7 @@ theorem ntIntegral_eq_zero {lam : ℝ} {Φ : Mom d → Mom d → ℂ} (hΦ : ∀
 theorem enorm_tsum_nonzero_le {N : ℕ} (hN : d + 1 ≤ N) {D L lam s : ℝ} {Φ : Mom d → Mom d → ℂ}
     (hΦ : NTBounds N D Φ) (hlam : 1 ≤ lam) (a b ξ ζ : Mom d) :
     ‖∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-        ntIntegral lam Φ a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s‖ₑ ≤
+        ntIntegral lam Φ a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s‖ₑ ≤
       ENNReal.ofReal (termConst d N * D * lam ^ (2 * d)) * modeSum d N L lam s a b ξ ζ := by
   have hK : 0 ≤ termConst d N * D * lam ^ (2 * d) := by
     have := termConst_nonneg d N; have := hΦ.nonneg; have : 0 ≤ lam := by linarith

@@ -35,14 +35,21 @@ abbrev Square (n : ℕ) := I^(Fin n)
 
 variable {n : ℕ}
 
+theorem pack_mem (x : Square n) :
+    (fun i => 2 * (x i : ℝ) - 1) ∈ closedBall (0 : Fin n → ℝ) 1 := by
+  rw [mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
+  intro i
+  rw [Real.norm_eq_abs]
+  exact abs_le.mpr ⟨by linarith [(x i).property.1], by linarith [(x i).property.2]⟩
+
+theorem continuous_pack :
+    Continuous fun x : Square n => (⟨fun i => 2 * (x i : ℝ) - 1, pack_mem x⟩ : Disk n) := by
+  fun_prop
+
 /-- Rescale each cubical coordinate from the unit interval to the closed disk coordinate range. -/
 def pack : C(Square n, Disk n) where
-  toFun x := ⟨fun i => 2 * (x i : ℝ) - 1, by
-    rw [mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg zero_le_one]
-    intro i
-    rw [Real.norm_eq_abs]
-    exact abs_le.mpr ⟨by linarith [(x i).2.1], by linarith [(x i).2.2]⟩⟩
-  continuous_toFun := by fun_prop
+  toFun x := ⟨fun i => 2 * (x i : ℝ) - 1, pack_mem x⟩
+  continuous_toFun := continuous_pack
 
 theorem coordinate_bound (x : Disk n) (i : Fin n) : -1 ≤ x.val i ∧ x.val i ≤ 1 := by
   have hx := x.property
@@ -59,7 +66,7 @@ def unpack : C(Disk n, Square n) where
     intro i
     apply Continuous.subtype_mk
     have hv : Continuous (fun x : Disk n => x.val i) :=
-      (continuous_apply i).comp continuous_subtype_val
+      (continuous_apply i).comp continuous_subtypeVal
     exact (hv.add (continuous_const (y := (1 : ℝ)))).div_const (2 : ℝ)
 
 theorem pack_unpack (x : Disk n) : pack (unpack x) = x := by

@@ -29,7 +29,7 @@ universe u v
 
 variable {α : Type u} {β : Type v} {S : Type} [TopologicalSpace S] [T2Space S] {G : Graph α β} {Seg
   : Set (Society α β)} {D : Society α β → Set S} {ν : α → S} {ρ : ℕ}
-  {V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ}
+  {V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ}
 
 omit [T2Space S] in
 theorem VortexCut.nx_ne {s : Society α β} {E : Set S} (W : VortexCut s E ν ρ)
@@ -38,11 +38,11 @@ theorem VortexCut.nx_ne {s : Society α β} {E : Set S} (W : VortexCut s E ν ρ
   have h1 := W.hnx i
   rw [h] at h1
   have h2 := W.four
-  have h3 := i.2
-  by_cases hc : i.1 + 1 < W.k
+  have h3 := i.isLt
+  by_cases hc : i.val + 1 < W.k
   · rw [Nat.mod_eq_of_lt hc] at h1
     omega
-  · have : i.1 + 1 = W.k := by omega
+  · have : i.val + 1 = W.k := by omega
     rw [this, Nat.mod_self] at h1
     omega
 
@@ -72,11 +72,11 @@ theorem cut_surface [ConnectedSpace S] :
     (V m).disc_P) fun m m' h => disjoint_P harr h
 
 /-- A disc of the painting, in the cut surface. -/
-def dT (V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ) (i : Idx V) : Set ↥(Cut V)
+def dT (V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ) (i : Idx V) : Set ↥(Cut V)
   := Subtype.val ⁻¹' Ds V i
 
 /-- The nodes of the painting. -/
-def NT (V : ∀ m : Maj Seg, VortexCut m.1 (D m.1) ν ρ) : Set ↥(Cut V) := Subtype.val ⁻¹' Nd Seg ν
+def NT (V : ∀ m : Maj Seg, VortexCut m.val (D m.val) ν ρ) : Set ↥(Cut V) := Subtype.val ⁻¹' Nd Seg ν
 
 theorem dT_disc [ConnectedSpace S] (i : Idx V) : IsClosedDisc (dT V i) ∧ discBd (dT V i)
   = Subtype.val ⁻¹' discBd (Ds V i) := by
@@ -106,12 +106,13 @@ omit hS hfin in
 omit [T2Space S] in
 theorem pt_ne_next (m : Maj Seg) (i : Fin (V m).k) : ν ((V m).t i) ≠ ν ((V m).t ((V m).nx i))
   := fun he => by
-  have h1 := harr.1.injOn_pts (bar_sub_verts m.2.1 (t_mem_bar m i)) (bar_sub_verts m.2.1
+  have h1 := harr.1.injOn_pts (bar_sub_verts m.property.1 (t_mem_bar m i))
+      (bar_sub_verts m.property.1
     (t_mem_bar m _)) he
   exact (V m).nx_ne i ((V m).dec.injective_t h1).symm
 
 theorem lune_ends [ConnectedSpace S] (m : Maj Seg) (i : Fin (V m).k) :
-    ∃ u v : ↥(Cut V), u ≠ v ∧ u.1 = ν ((V m).t i) ∧ v.1 = ν ((V m).t ((V m).nx i)) ∧ NT V ∩ dT V
+    ∃ u v : ↥(Cut V), u ≠ v ∧ u.val = ν ((V m).t i) ∧ v.val = ν ((V m).t ((V m).nx i)) ∧ NT V ∩ dT V
       (.inr ⟨m, i⟩) = {u, v} ∧
       dT V (.inr ⟨m, i⟩) ∩ bd ↥(Cut V) = Subtype.val ⁻¹' (V m).F i ∧ IsLineWithEnds
         (Subtype.val ⁻¹' (V m).F i : Set ↥(Cut V)) u v := by
@@ -153,9 +154,9 @@ theorem exists_cut_painting [ConnectedSpace S] :
   · intro i
     refine (ncard_NT_le hfin i).trans ?_
     rcases i with a | ⟨m, a⟩
-    · change (Nd Seg ν ∩ D a.1).ncard ≤ 3
+    · change (Nd Seg ν ∩ D a.val).ncard ≤ 3
       rw [Nd_inter_inl harr]
-      exact (Set.ncard_image_le a.1.Ω.finite_bar).trans (not_lt.mp a.2.2)
+      exact (Set.ncard_image_le a.val.Ω.finite_bar).trans (not_lt.mp a.property.2)
     · change (Nd Seg ν ∩ (V m).L a).ncard ≤ 3
       rw [Nd_inter_inr harr]
       exact (Set.ncard_insert_le _ _).trans (by simp)
@@ -165,7 +166,7 @@ theorem exists_cut_painting [ConnectedSpace S] :
     rw [(V m).bd_P] at hm
     obtain ⟨j, hj⟩ := mem_iUnion.1 hm
     refine mem_iUnion.2 ⟨.inr ⟨m, j⟩, ?_⟩
-    change x.1 ∈ (V m).L j
+    change x.val ∈ (V m).L j
     rw [← (V m).L_inter j] at hj
     exact hj.1
   · rintro (a | ⟨m, a⟩) ⟨x, hx, hb⟩

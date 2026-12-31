@@ -193,7 +193,7 @@ def WeakCoarseSettingStatement (plan : WeakPassagePlan) : Prop :=
         (fun _ => c.D.κ c.M • (1 : Matrix (Fin 2) (Fin 2) ℝ))
         (cdAD c (A.Nw + (1 + A.Jw * A.Nw)) i v₀)
         (cdCE c (A.Nw + (1 + A.Jw * A.Nw)) i hi hit)
-        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) Aedge Cstar Θc
+        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) Aedge Cstar Θc
 
 end AVRegularity.Providers.WeakGen.Residual.CoarseDefect
 end
@@ -237,7 +237,7 @@ theorem cdAD_good (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance 
   classical
   unfold cdAD
   refine CsGood.sum _ _ fun n _ => CsGood.dite _ _ fun hh => CsGood.sum _ _ fun γ _ => ?_
-  exact (cd_physCoeff_good hcommon c i hi hit _ _ γ d.1 N t₀ t₁ ρ hρ hρe).smul _
+  exact (cd_physCoeff_good hcommon c i hi hit _ _ γ d.val N t₀ t₁ ρ hρ hρe).smul _
 
 /-- `cdCE` is `CsGood`. -/
 theorem cdCE_good (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance plan R)
@@ -247,7 +247,7 @@ theorem cdCE_good (hcommon : WeakPassageCommonOK plan) (c : WeakPassageInstance 
   classical
   unfold cdCE
   refine CsGood.dite _ _ fun hh => CsGood.sum _ _ fun γ _ => CsGood.ite _ _ fun _ => ?_
-  exact cd_physCoeff_good hcommon c i hi hit _ _ γ d.1 N t₀ t₁ ρ hρ hρe
+  exact cd_physCoeff_good hcommon c i hi hit _ _ γ d.val N t₀ t₁ ρ hρ hρe
 end
 
 /-! **The edge matrix of the stage `i`**: the 0/1 matrix of its identities, acyclic by
@@ -274,10 +274,10 @@ theorem cdAedge_le_one (c : WeakPassageInstance plan R) (i : ℕ) (v u) : cdAedg
 
 theorem cdAedge_acyclic (c : WeakPassageInstance plan R) (i : ℕ) (hi : c.M < i)
     (hit : i ≤ c.M + A.Jw) : cdAedge c i ^ (A.Jw * A.Rw + 1) = 0 := by
-  refine csPow_eq_zero_of_rank _ (fun v => weakComponentRank v.1) (A.Jw * A.Rw) ?_ ?_
+  refine csPow_eq_zero_of_rank _ (fun v => weakComponentRank v.val) (A.Jw * A.Rw) ?_ ?_
   · intro v
     have h := ((weakConstruction_rank_bounds c.P _ c.M A.Jw 0 _ c.stage c.construction i hi.le
-      hit).1 v.1 v.2)
+      hit).1 v.val v.property)
     exact h.trans (Nat.mul_le_mul_right A.Rw (by omega))
   · intro v u h
     have hne : Nonempty ((c.stage i).fam.Γ v u) := by
@@ -336,18 +336,18 @@ theorem cdCE_eq_zero_of_pow (c : WeakPassageInstance plan R) (Dc i : ℕ) (hi : 
     intro hg
     exfalso
     obtain ⟨hlev, hb⟩ := cd_stage_inv c i hi hit
-    generalize hs : (cdEdgeSource c i hi hit ⟨v.1, hh.1⟩ ⟨u.1, hh.2⟩ γ).1 = s' at hg
+    generalize hs : (cdEdgeSource c i hi hit ⟨v.val, hh.1⟩ ⟨u.val, hh.2⟩ γ).val = s' at hg
     cases s' with
     | eddy a w n => exact hg
     | inherited w h' π n =>
       have hg' : h' = r := hg
       subst hg'
       obtain ⟨q1, q2, q3, q4, -, -, -, q5, -⟩ := cd_inh_facts c i hi hit γ hs
-      have hu0 : compWord i u.1 = [] := compWord_nil_of_old i (by omega) u.1 (hb _ u.2)
-      have hv0 : compWord i v.1 = [] := compWord_nil_of_old i (by omega) v.1 (hb _ v.2)
-      have e1 : π.src = u.1 := by
+      have hu0 : compWord i u.val = [] := compWord_nil_of_old i (by omega) u.val (hb _ u.property)
+      have hv0 : compWord i v.val = [] := compWord_nil_of_old i (by omega) v.val (hb _ v.property)
+      have e1 : π.src = u.val := by
         rw [← q1]; exact compParent_eq_of_compWord_nil i _ hu0
-      have e2 : π.tgt = v.1 := by
+      have e2 : π.tgt = v.val := by
         rw [← q3]; exact compParent_eq_of_compWord_nil i _ hv0
       have hp := cdAedge_path c i π h' q5 le_rfl
       have e3 : (π.step ⟨h' - 1, by omega⟩).1 = v := by
@@ -405,9 +405,10 @@ theorem weakCoarseSetting (plan : WeakPassagePlan) (hcommon : WeakPassageCommonO
     hρpos hρe
   -- the left sides of `edge_mean`
   let lhs : ℕ → CompIn (c.stage i).comps → CompIn (c.stage i).comps → ℝ≥0∞ := fun r' v u =>
-    ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 / weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+    ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+      weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
       ∑ d : Finset.Icc 2 Dc, coefficientSeminorm ρ N (r.tq i) (r.a + A.T₀)
-          (cdCE c Dc i hi hit r' v u d) * (ENNReal.ofReal (c.D.κ c.M * ρ ^ (d.1 - 2)))⁻¹
+          (cdCE c Dc i hi hit r' v u d) * (ENNReal.ofReal (c.D.κ c.M * ρ ^ (d.val - 2)))⁻¹
   have hlhs : ∀ r' v u, lhs r' v u ≠ ⊤ := by
     intro r' v u
     refine ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.sum_ne_top.2 fun d _ => ?_)
@@ -428,7 +429,7 @@ theorem weakCoarseSetting (plan : WeakPassagePlan) (hcommon : WeakPassageCommonO
       p_pos := le_rfl
       L_eq := rfl
       N_eq := rfl
-      mass_pos := fun v => PartB.partB_mass_pos c v.1
+      mass_pos := fun v => PartB.partB_mass_pos c v.val
       drift_bdd := hd.bdd
       drift_meas := hd.meas
       drift_smooth := hd.smooth

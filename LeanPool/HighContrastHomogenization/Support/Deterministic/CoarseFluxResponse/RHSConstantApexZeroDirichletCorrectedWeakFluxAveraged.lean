@@ -603,9 +603,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
         (2 : ENNReal) (normalizedCubeMeasure Q) :=
     memLp_normalizedCubeMeasure_of_memVectorL2_cubeSet Q
       ρ.toH10.toH1Function.grad_memVectorL2
-  have hcorr :
-      ∀ k : ℕ,
-        coarsePoincareRHSDepthWeight s k *
+  have hcorr : ∀ k : ℕ, coarsePoincareRHSDepthWeight s k *
           weakFluxRHSLocalCorrectorEnergyErrorAverage Q a z s k ≤
           Bcorr := by
     intro k
@@ -618,22 +616,15 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
           intro R hR
           rcases hzdecomp k R hR with ⟨ωR, _wR, hzR, _hdecompR⟩
           exact ⟨ωR, hzR⟩)
-  have hcorrectorForceBudget :
-      Bcorr * (1 - Real.rpow (3 : ℝ) (-s))⁻¹ ≤
-        2500 * (s⁻¹) ^ 4 *
+  have hcorrectorForceBudget : Bcorr * (1 - Real.rpow (3 : ℝ) (-s))⁻¹ ≤ 2500 * (s⁻¹) ^ 4 *
           LambdaSq Q (s / 2) (.finite 2) a *
           (lambdaSq Q (s / 2) (.finite 2) a)⁻¹ *
           N ^ 2 * G ^ 2 := by
     simpa [Bcorr, N, G] using
       weakFluxRHSCorrectorEnergyForceScale_mul_inv_one_sub_step_le_noteForceScale
         (Q := Q) (a := a) (g := g) (s := s) hs hs_le
-  have hC_nonneg :
-      0 ≤ zeroTraceFluxApexConstant d s :=
-    zeroTraceFluxApexConstant_nonneg d s
-  have hweakFluxC_sq :
-      32500 *
-          ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 +
-        2500 *
+  have hC_nonneg : 0 ≤ zeroTraceFluxApexConstant d s := zeroTraceFluxApexConstant_nonneg d s
+  have hweakFluxC_sq : 32500 * ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 + 2500 *
           ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 ≤
         (zeroTraceFluxApexConstant d s) ^ 2 := by
     let Dscale : ℝ := zeroTraceFluxApexDisplayScale d s
@@ -644,9 +635,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
     simpa [Dscale, zeroTraceFluxApexConstant,
       zeroTraceFluxApexDisplayScale,
       add_assoc, add_comm, add_left_comm] using hsmall
-  have hweakρ :
-      IsH1DirichletRhsWeakSolutionOn a (cubeSet Q)
-        ρ.toH10.toH1Function g := by
+  have hweakρ : IsH1DirichletRhsWeakSolutionOn a (cubeSet Q) ρ.toH10.toH1Function g := by
     intro φ
     exact ρ.weakSolution φ
   have hgrad_mem_desc :
@@ -656,9 +645,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
     exact
       memVectorL2_cubeSet_of_memLp_normalizedCubeMeasure R
         (memLp_on_descendant_of_memLp_generic (E := Vec d) hR hρMemQ)
-  have hPoincareC_sq :
-      177500 *
-          ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 ≤
+  have hPoincareC_sq : 177500 * ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 ≤
         (zeroTraceFluxApexConstant d s) ^ 2 := by
     simpa [zeroTraceFluxApexDisplayScale] using
       zeroTraceDirichletCorrectedWeakFluxApexPoincareConstant_sq d s
@@ -673,23 +660,17 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
       hdefectW_bdd, ha0V_bdd⟩ :=
     fluxSplit_memVectorL2_and_negativePartialSeminorm_bounded ρ a0 hs hEll ha0
       ha0symm w hresponseSum hgrad_mem_desc
-  have henergyEnvelope :
-      cubeAverage Q
-          (coefficientEnergyDensity a ρ.toH10.toH1Function.grad) ≤
+  have henergyEnvelope : cubeAverage Q (coefficientEnergyDensity a ρ.toH10.toH1Function.grad) ≤
         zeroTraceDirichletEnergyEnvelope Q a s g :=
     ρ.coefficientEnergy_average_le_zeroTraceDirichletEnergyEnvelope_noteConstants_expanded
       (s := s) (lam := lam) (Lam := Lam) hs hs_le hEll hg hGlobalBdd
-  have hdisplay_ge_one :
-      1 ≤
-        (d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2) :=
+  have hdisplay_ge_one : 1 ≤ (d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2) :=
     one_le_zeroTraceDirichletDisplayScale_expr (d := d) (s := s) hs
   have hdisplay_nonneg :
       0 ≤ (d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2) := by
     simpa [zeroTraceFluxApexDisplayScale] using
       zeroTraceDirichletCorrectedWeakFluxApexDisplayScale_nonneg d s
-  have hhomogeneous :
-      coarseFluxResponseQOneBound Q a a0 s w ≤
-        zeroTraceFluxApexConstant d s *
+  have hhomogeneous : coarseFluxResponseQOneBound Q a a0 s w ≤ zeroTraceFluxApexConstant d s *
           coarseFluxResponseRHSHomogeneousSplitBound Q a a0 s gradU g :=
     coarseFluxResponseQOneBound_le_const_mul_RHSHomogeneousSplitBound_of_zeroTraceDirichlet
       (Q := Q) (a := a) (g := g) ρ a0 s gradU w
@@ -723,13 +704,9 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
   have hlambdaInv_nonneg :
       0 ≤ (lambdaSq Q (s / 2) (.finite 2) a)⁻¹ :=
     inv_nonneg.mpr hlambda_nonneg
-  have hPoincareCoeff_nonneg :
-      0 ≤ (matNorm a0) ^ 2 *
-          (250 * (s⁻¹) ^ 2 *
+  have hPoincareCoeff_nonneg : 0 ≤ (matNorm a0) ^ 2 * (250 * (s⁻¹) ^ 2 *
             (lambdaSq Q (s / 2) (.finite 2) a)⁻¹) := by
-    exact
-      mul_nonneg (sq_nonneg (matNorm a0))
-        (mul_nonneg
+    exact mul_nonneg (sq_nonneg (matNorm a0)) (mul_nonneg
           (mul_nonneg (by norm_num : 0 ≤ (250 : ℝ)) (sq_nonneg (s⁻¹)))
           hlambdaInv_nonneg)
   have hPoincareEnergy :
@@ -739,9 +716,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_of_fluxRHSBound
               (coefficientEnergyDensity a ρ.toH10.toH1Function.grad)) ≤
         BPoincareEnergy := by
     calc
-      (matNorm a0) ^ 2 *
-          (250 * (s⁻¹) ^ 2 * (lambdaSq Q (s / 2) (.finite 2) a)⁻¹ *
-            cubeAverage Q
+      (matNorm a0) ^ 2 * (250 * (s⁻¹) ^ 2 * (lambdaSq Q (s / 2) (.finite 2) a)⁻¹ * cubeAverage Q
               (coefficientEnergyDensity a ρ.toH10.toH1Function.grad))
           =
           ((matNorm a0) ^ 2 *

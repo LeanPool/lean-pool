@@ -63,7 +63,7 @@ theorem iInf_toReal_analyticPenalizedResolvent_le_cube_of_eventually_error
   let hV := isOpenBoundedConvexDomain_wholeSpaceCube d v
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d (v + 1)
   let F : ScalarL2 (wholeSpaceCube d (v + 1)) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y ↦ hf1 y)
   have hF0 : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d (v + 1)), 0 ≤ F y := by
     filter_upwards [boundedMeasurableToScalarL2_wholeSpaceCube_ae_eq hf hf1

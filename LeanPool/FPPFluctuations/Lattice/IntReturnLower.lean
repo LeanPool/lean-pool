@@ -134,26 +134,26 @@ theorem int_return_pin_lower_tail_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
     (hγ : |γ| ≤ 1) (hlam : 0 < lam) (hr : 0 < r)
     (hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) :
     Tendsto (fun j =>
-      let N := intDuration h.1 (n j)
+      let N := intDuration h.val (n j)
       let q := scaleR μ (n j) (t j)
       let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
       P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
         powPinCost μ N (t j) p lam i a ω < ((-r * q : ℝ) : EReal)})
       atTop (𝓝 0) := by
   classical
-  let H := (h.1 : ℝ) + 1
-  have hh : 0 < (h.1 : ℝ) := by exact_mod_cast h.2
+  let H := (h.val : ℝ) + 1
+  have hh : 0 < (h.val : ℝ) := by exact_mod_cast h.property
   have hH : 0 < H := by dsimp [H]; positivity
   obtain ⟨c, A, b, θ, hc, _, hb, hθ, n₀, hn₀, hcell⟩ :=
     h_int_cell_deficit F hexp hatom P hP μ hμ K H hK hH
-  let N j := intDuration h.1 (n j)
+  let N j := intDuration h.val (n j)
   let q j := scaleR μ (n j) (t j)
   let w j := q j ^ 2
   have hw (j : ℕ) : 0 < w j := sq_pos_of_pos (hq j)

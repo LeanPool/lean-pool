@@ -398,7 +398,7 @@ theorem lintegral_nonzeroModes_le (hd : 3 ≤ d) {κ η : ℝ} (hκ : 0 < κ)
       1 ≤ L → 1 ≤ lam → lam ≤ L ^ η → (∀ s, NTBounds (10 * d) D (Φ s)) →
       (∀ s, κ * L < |s| → ∀ x y, Φ s x y = 0) → ∀ a b ξ ζ : Mom d,
       ∫⁻ s, ‖∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-          ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s‖ₑ ≤
+          ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s‖ₑ ≤
         ENNReal.ofReal (termConst d (10 * d) * modeConst d κ * D * lam ^ (2 * d) *
           (L ^ (-1 + η) + {x : Mom d | L / 2 < ‖x‖}.indicator (fun _ => 1) ξ +
             {x : Mom d | L / 2 < ‖x‖}.indicator (fun _ => 1) ζ)) := by
@@ -413,19 +413,19 @@ theorem lintegral_nonzeroModes_le (hd : 3 ≤ d) {κ η : ℝ} (hκ : 0 < κ)
   set M : ℝ → ℝ≥0∞ := fun s => {s : ℝ | |s| ≤ κ * L}.indicator
     (fun s => modeSum d N L lam s a b ξ ζ) s
   have hstep1 : ∀ s, ‖∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-      ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s‖ₑ ≤
+      ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s‖ₑ ≤
       ENNReal.ofReal K * M s := fun s => by
     by_cases hs : |s| ≤ κ * L
     · simp only [M, Set.indicator_of_mem (show s ∈ {s : ℝ | |s| ≤ κ * L} from hs)]
       exact enorm_tsum_nonzero_le hN1 (hΦ s) hlam a b ξ ζ
     · have h0 : ∀ gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-          ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s = 0 :=
+          ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s = 0 :=
         fun gh => ntIntegral_eq_zero (hsupp s (not_le.1 hs)) _ _ _ _ s
       simp only [h0, tsum_zero, eNorm_zero]
       exact bot_le
   have hstep2 := lintegral_modeSum_le hd hκ hη hL hlam hle a b ξ ζ
   calc ∫⁻ s, ‖∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-        ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s‖ₑ
+        ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s‖ₑ
       ≤ ∫⁻ s, ENNReal.ofReal K * M s := lintegral_mono hstep1
     _ = ENNReal.ofReal K * ∫⁻ s, M s := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
     _ ≤ _ := by
@@ -482,7 +482,7 @@ theorem ntsp_two (d : ℕ) (hd : 3 ≤ d) {κ η : ℝ} (hκ : 0 < κ) (hη0 : 0
       (∀ s, Summable fun gh : (Fin d → ℤ) × (Fin d → ℤ) =>
         ‖ntIntegral lam (Φ s) a b (L • intVec gh.1 + ξ) (L • intVec gh.2 + ζ) s‖) ∧
       ∫⁻ s, ‖∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-          ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s‖ₑ ≤
+          ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s‖ₑ ≤
         ENNReal.ofReal (C * D * lam ^ (2 * d) * L ^ (-1 + 2 * η) * (1 + ‖ξ‖ + ‖ζ‖)) := by
   refine ⟨2 * (termConst d (10 * d) * modeConst d κ),
     fun D L lam Φ hL hlam hle hΦ hsupp a b ξ ζ => ⟨fun s =>
@@ -540,9 +540,9 @@ theorem ntsp_two_all (d : ℕ) (hd : 3 ≤ d) {κ η : ℝ} (hκ : 0 < κ) (hη 
         exact ENNReal.ofReal_le_ofReal (norm_ntIntegral_le_stat (by omega) (hΦ s) hlam a b _ _ s)
       · have he : ∑' gh, (if gh = 0 then 0 else J s gh) =
             ∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-              ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s := by
+              ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s := by
           have h1 : (∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0},
-              ntIntegral lam (Φ s) a b (L • intVec gh.1.1 + ξ) (L • intVec gh.1.2 + ζ) s) =
+              ntIntegral lam (Φ s) a b (L • intVec gh.val.1 + ξ) (L • intVec gh.val.2 + ζ) s) =
               ∑' gh, ({gh : (Fin d → ℤ) × (Fin d → ℤ) | gh ≠ 0} : Set _).indicator (J s) gh :=
             tsum_subtype ({gh : (Fin d → ℤ) × (Fin d → ℤ) | gh ≠ 0}) (J s)
           rw [h1]

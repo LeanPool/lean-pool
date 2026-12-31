@@ -43,7 +43,7 @@ theorem exists_abs_deriv_slopeCost_le_vertical (F : Measure ℝ≥0)
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ 1 →
       DifferentiableAt ℝ (slopeCost μ) t ∧
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ := by
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ := by
   exact exists_abs_deriv_slopeCost_le_vertical_of_inputs @le_mul_scaleR_mul_envelopeB_pow_three
     F hF P hP μ hμ
 

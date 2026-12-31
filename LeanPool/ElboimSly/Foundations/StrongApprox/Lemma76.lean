@@ -134,11 +134,10 @@ theorem sa_lemma76 (d : ℕ) (hd : 1 ≤ d) {n : ℕ} (hn : nX d ≤ n) {t : ℝ
   have hΞlaw : PG.map Ξ = Measure.pi fun _ : Fin ℓ => μ := by
     have h1 := (iIndepFun_iff_map_fun_eq_pi_map (fun i => (hVm i).aemeasurable)).1 hVind
     simp_rw [hVlaw] at h1
-    have hfam : Measurable fun (e : G) (i : Fin ℓ) => V i e := measurable_pi_iff.2 hVm
     have e : Ξ = (fun (w : Fin ℓ → E) i => Υ (w i)) ∘ (fun (e : G) (i : Fin ℓ) => V i e) := rfl
     have hm : Measurable fun (w : Fin ℓ → E) (i : Fin ℓ) => Υ (w i) :=
       measurable_pi_iff.2 fun i => hΥm.comp (measurable_pi_apply i)
-    rw [e, ← Measure.map_map hm hfam, h1]
+    rw [e, ← Measure.map_map hm (measurable_pi_iff.2 hVm), h1]
     exact Measure.pi_map_pi (μ := fun _ : Fin ℓ => ν) (f := fun _ => Υ) (fun _ => hΥm.aemeasurable)
   have hfst : Q.map Prod.fst = PG.map Ξ := hQ1.trans hΞlaw.symm
   set C : Set (Fin ℓ → Fin d → ℝ) := Set.pi univ fun _ : Fin ℓ => (fun y => σ⁻¹ • y) '' D with hCdef
@@ -232,10 +231,8 @@ theorem sa_lemma76 (d : ℕ) (hd : 1 ≤ d) {n : ℕ} (hn : nX d ≤ n) {t : ℝ
           rw [measureReal_def, ENNReal.ofReal_toReal (measure_ne_top _ _)]
       _ ≤ _ := ENNReal.ofReal_le_ofReal hQ3
   have hglaw : P'.map (fun ω : ((G × (Fin ℓ → Fin d → ℝ)) × SX d) × SH d => ω.1.1.1) = PG := by
-    have :
-      (fun ω : ((G × (Fin ℓ → Fin d → ℝ)) × SX d) × SH d => ω.1.1.1) = Prod.fst ∘ (Prod.fst ∘
-        Prod.fst) := rfl
-    rw [this, ← Measure.map_map measurable_fst (measurable_fst.comp measurable_fst), hfst2, hΓ1]
+    change P'.map (Prod.fst ∘ (Prod.fst ∘ Prod.fst)) = PG
+    rw [← Measure.map_map measurable_fst (measurable_fst.comp measurable_fst), hfst2, hΓ1]
   refine ⟨((G × (Fin ℓ → Fin d → ℝ)) × SX d) × SH d, inferInstance, P', fun ω => ω.1.1.1,
     fun s ω => √T • B' (T'⁻¹ * s) ω, inferInstance, hgm, hglaw, hsc, ?_, hbadPrf, ?_⟩
   · refine le_trans (measure_mono ?_) (hbadPrf.trans (ENNReal.ofReal_le_ofReal

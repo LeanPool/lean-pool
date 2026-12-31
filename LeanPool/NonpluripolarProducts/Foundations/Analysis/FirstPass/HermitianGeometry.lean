@@ -44,12 +44,12 @@ def IsOneOne (a : (ComplexModel n) [⋀^Fin 2]→L[ℝ] ℝ) : Prop :=
 theorem isOneOne_add {a b : (ComplexModel n) [⋀^Fin 2]→L[ℝ] ℝ}
     (ha : IsOneOne a) (hb : IsOneOne b) : IsOneOne (a + b) := by
   intro u v
-  simp only [ContinuousAlternatingMap.add_apply, ha u v, hb u v]
+  simp only [add_apply, ha u v, hb u v]
 
 theorem isOneOne_smul {a : (ComplexModel n) [⋀^Fin 2]→L[ℝ] ℝ} (c : ℝ)
     (ha : IsOneOne a) : IsOneOne (c • a) := by
   intro u v
-  simp only [ContinuousAlternatingMap.smul_apply, ha u v]
+  simp only [smul_apply, ha u v]
 
 /-- Antisymmetry of a real two-form in its two slots. -/
 theorem twoForm_swap {n : ℕ} (A : (ComplexModel n) [⋀^Fin 2]→L[ℝ] ℝ)

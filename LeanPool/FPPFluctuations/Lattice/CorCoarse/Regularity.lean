@@ -122,7 +122,7 @@ theorem corRegularAbove_time_bounds {μ : PtNorm 1} {k N : ℤ} {ε C : ℝ} {K 
     (hrs : r ≤ s) (hs : 1 ≤ s)
     {x y : Vertex 1} (hx : x ∈ corBox k p s) (hy : y ∈ corBox k p s)
     (hxs : corInStrip k 0 N x) (hys : corInStrip k 0 N y) :
-    ((μ.1 (point (y - x)) - 2 * ε * s : ℝ) : EReal) ≤ (corTime k 0 N ω x y : EReal) ∧
+    ((μ.val (point (y - x)) - 2 * ε * s : ℝ) : EReal) ≤ (corTime k 0 N ω x y : EReal) ∧
     corTime k 0 N ω x y ≤ ENNReal.ofReal (2 * C * s) := by
   obtain ⟨j, hj, hj'⟩ := corCoarse_exists_dyadic_ge hs
   obtain ⟨hlo, hup⟩ := corCoarse_time_bounds hk hK (hs.trans hj) (h j (hrs.trans hj))

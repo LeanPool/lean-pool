@@ -108,7 +108,7 @@ theorem exists_copy {G : SimpleGraph V} {M N : Set V} (hMN : ClosedOver G M N)
   let f : Fin P.S.card → V := fun j => (e.symm j : V)
   have hf : Function.Injective f := Subtype.val_injective.comp e.symm.injective
   obtain ⟨g, hg, hgN, hgd⟩ := hMN.2 P.R D _ f hP.roots_subset hD hf fun j =>
-    have h := hP.new_not_mem _ (e.symm j).2
+    have h := hP.new_not_mem _ (e.symm j).property
     ⟨fun h' => h (hMN.1 h'), fun h' => h (hD h'), fun h' => h (hP.roots_subset h')⟩
   have key : ∀ v (hv : v ∈ P.S), f (e ⟨v, hv⟩) = v := fun v hv => by simp [f]
   refine ⟨fun v => if h : v ∈ P.S then g (e ⟨v, h⟩) else v, ⟨?_, ?_, ?_, ?_⟩⟩

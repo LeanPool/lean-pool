@@ -314,10 +314,10 @@ theorem smoothL2_image_closedBall_isCompact (hK : IsCompact K) (hKm : Measurable
           ∀ f : ι,
             ∃ u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) (volume.restrict K),
               u ∈ U ∧
-                smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u = f.1 := by
+                smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs u = f.val := by
         intro f
-        have hf_t : f.1 ∈ t := (htFin_mem (f := f.1)).1 f.2
-        have hfA : f.1 ∈ A := htAsub hf_t
+        have hf_t : f.val ∈ t := (htFin_mem (f := f.val)).1 f.property
+        have hfA : f.val ∈ A := htAsub hf_t
         rcases hfA with ⟨u, huU, huEq⟩
         exact ⟨u, huU, huEq⟩
       choose uOf huOfU huOfEq using hrep

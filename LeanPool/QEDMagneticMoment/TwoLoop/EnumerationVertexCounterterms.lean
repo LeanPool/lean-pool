@@ -68,7 +68,7 @@ theorem classify_ggC : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGg
 
 /-- A contraction of `ggC` is 1PI iff it is one of the 6 listed. -/
 theorem isOnePI_iff_ggC (C : Contraction 1 1 kindsGgC) : IsOnePI C ↔ C ∈ onePIGgC :=
-  (classify_ggC C.1.1 C (mem_withSigmaK _ invs_ggC_complete C)).trans (by simp)
+  (classify_ggC C.val.1 C (mem_withSigmaK _ invs_ggC_complete C)).trans (by simp)
 
 /-- The signed sum over the 1PI contractions of `ggC`, for any instances. -/
 theorem sum_isOnePI_ggC {instF : Fintype (Contraction 1 1 kindsGgC)}
@@ -132,7 +132,7 @@ theorem classify_gCg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGC
 
 /-- A contraction of `gCg` is 1PI iff it is one of the 6 listed. -/
 theorem isOnePI_iff_gCg (C : Contraction 1 1 kindsGCg) : IsOnePI C ↔ C ∈ onePIGCg :=
-  (classify_gCg C.1.1 C (mem_withSigmaK _ invs_gCg_complete C)).trans (by simp)
+  (classify_gCg C.val.1 C (mem_withSigmaK _ invs_gCg_complete C)).trans (by simp)
 
 /-- The signed sum over the 1PI contractions of `gCg`, for any instances. -/
 theorem sum_isOnePI_gCg {instF : Fintype (Contraction 1 1 kindsGCg)}
@@ -196,7 +196,7 @@ theorem classify_Cgg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsCg
 
 /-- A contraction of `Cgg` is 1PI iff it is one of the 6 listed. -/
 theorem isOnePI_iff_Cgg (C : Contraction 1 1 kindsCgg) : IsOnePI C ↔ C ∈ onePICgg :=
-  (classify_Cgg C.1.1 C (mem_withSigmaK _ invs_Cgg_complete C)).trans (by simp)
+  (classify_Cgg C.val.1 C (mem_withSigmaK _ invs_Cgg_complete C)).trans (by simp)
 
 /-- The signed sum over the 1PI contractions of `Cgg`, for any instances. -/
 theorem sum_isOnePI_Cgg {instF : Fintype (Contraction 1 1 kindsCgg)}

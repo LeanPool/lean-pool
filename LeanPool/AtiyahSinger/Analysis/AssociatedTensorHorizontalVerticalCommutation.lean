@@ -301,6 +301,30 @@ private theorem associatedSphereTensorVertical_horizontalLift_eq_zero {m d : ℝ
     (congrArg (fun u : _ ↦ e (u.val y)) hmap).trans (map_zero e)
   exact hvalue.trans hfiber
 
+omit [IsManifold (𝓡 n) ∞ B] [T2Space B] in
+private theorem exists_normalized_principalRepresentative (b : B) (z : Z)
+    (hx : πS z ∈ (S.trivialization b).baseSet) :
+    ∃ p : P, ∃ y : OrthogonalSphere r,
+      projection p ∈ (S.trivialization b).baseSet ∧ (S.trivialization b p).2 = 1 ∧
+        associatedBundleMk G P (OrthogonalSphere r) p y = z := by
+  let t := associatedSphereTrivialization S b
+  have hbase : t.baseSet = (S.trivialization b).baseSet :=
+    (exists_associatedBundleTrivialization S.toIsPrincipalBundle
+      (S.trivialization b) (S.equivariant b)).choose_spec.1
+  have hz : z ∈ t.source := t.mem_source.mpr (hbase.symm ▸ hx)
+  have hfst : (t z).1 = πS z := t.proj_toFun z hz
+  let p := (S.trivialization b).toOpenPartialHomeomorph.symm (πS z, 1)
+  have hp : projection p = πS z := (S.trivialization b).proj_symm_apply' hx
+  have hg : (S.trivialization b p).2 = 1 :=
+    congrArg Prod.snd ((S.trivialization b).apply_symm_apply' hx)
+  have hrep : associatedBundleMk G P (OrthogonalSphere r) p (t z).2 = z := by
+    have h := (exists_associatedBundleTrivialization S.toIsPrincipalBundle
+      (S.trivialization b) (S.equivariant b)).choose_spec.2.2 (πS z) (t z).2 hx
+    have hpair : (πS z, (t z).2) = t z := Prod.ext hfst.symm rfl
+    rw [hpair] at h
+    exact h.symm.trans (t.left_inv hz)
+  exact ⟨p, (t z).2, hp.symm ▸ hx, hg, hrep⟩
+
 /-- A fixed original local horizontal piece commutes with the whole vertical sphere PDO. -/
 theorem associatedSphereTensorLocalHorizontalLift_vertical_commute {m d : ℝ}
     (L : PseudodifferentialPiece (n := n) (r := a) (q := a') E E' m)
@@ -487,29 +511,14 @@ theorem associatedSphereTensorLocalHorizontalLift_vertical_commute {m d : ℝ}
   apply Subtype.ext
   funext z
   by_cases hx : πS z ∈ (S.trivialization b).baseSet
-  · let t := associatedSphereTrivialization S b
-    have hbase : t.baseSet = (S.trivialization b).baseSet :=
-      (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-        (S.trivialization b) (S.equivariant b)).choose_spec.1
-    have hz : z ∈ t.source := t.mem_source.mpr (hbase.symm ▸ hx)
-    have hfst : (t z).1 = πS z := t.proj_toFun z hz
-    let p := (S.trivialization b).toOpenPartialHomeomorph.symm (πS z, 1)
-    have hp : projection p = πS z := (S.trivialization b).proj_symm_apply' hx
-    have hg : (S.trivialization b p).2 = 1 :=
-      congrArg Prod.snd ((S.trivialization b).apply_symm_apply' hx)
-    have hrep : associatedBundleMk G P (OrthogonalSphere r) p (t z).2 = z := by
-      have h := (exists_associatedBundleTrivialization S.toIsPrincipalBundle
-        (S.trivialization b) (S.equivariant b)).choose_spec.2.2 (πS z) (t z).2 hx
-      have hpair : (πS z, (t z).2) = t z := Prod.ext hfst.symm rfl
-      rw [hpair] at h
-      exact h.symm.trans (t.left_inv hz)
-    have heq := congrArg (fun R ↦ R.val (t z).2)
-      (hnormalized p (hp.symm ▸ hx) hg)
-    have hval := congrArg (associatedSphereTensorFiberEquiv S E' σ' p (t z).2) heq
+  · obtain ⟨p, y, hp, hg, hrep⟩ := exists_normalized_principalRepresentative S b z hx
+    have heq := congrArg (fun R ↦ R.val y)
+      (hnormalized p hp hg)
+    have hval := congrArg (associatedSphereTensorFiberEquiv S E' σ' p y) heq
     have hleft := associatedSphereTensorFiberRestriction_apply (a := a')
-      S E' A' σ' hσ' p (V' (H w)) (t z).2
+      S E' A' σ' hσ' p (V' (H w)) y
     have hright := associatedSphereTensorFiberRestriction_apply (a := a')
-      S E' A' σ' hσ' p (H' (V w)) (t z).2
+      S E' A' σ' hσ' p (H' (V w)) y
     exact hrep ▸ (hleft.symm.trans (hval.trans hright))
   · -- Outside the base output support the entire restricted family vanishes before Q acts.
     have hout : πS z ∉ L.chart.symm '' tsupport L.output.cutoff :=

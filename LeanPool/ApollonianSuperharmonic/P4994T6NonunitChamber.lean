@@ -25,9 +25,9 @@ namespace ApollonianSuperharmonic
 
 theorem P4994T6NonunitChamber
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (C : BandCircle) (i : Fin 3) (hC : q i.succ = C.1.1)
-    (hnonunit : C.1.1.1 ≠ 1)
-    (base : ProtoTile) (hbase : BandPrototile C.1.1 base)
+    (C : BandCircle) (i : Fin 3) (hC : q i.succ = C.val.val)
+    (hnonunit : C.val.val.1 ≠ 1)
+    (base : ProtoTile) (hbase : BandPrototile C.val.val base)
     (e f : GaussianInt) (hdet : 0 < e.re * f.im - e.im * f.re)
     (he : e ∈ TilingLattice C) (hf : f ∈ TilingLattice C)
     (hcoord : ∀ w : TilingLattice C, ∃! z : Int × Int,
@@ -46,7 +46,7 @@ theorem P4994T6NonunitChamber
 -- BODY
   induction hq.1 generalizing i C p r with
   | base z =>
-      have positive := C.2
+      have positive := C.property
       have occurrence := congrArg (fun x : CircleCoordinates => x.1) hC
       fin_cases i <;> simp at occurrence
       · exact (hnonunit occurrence.symm).elim
@@ -71,28 +71,28 @@ theorem P4994T6NonunitChamber
       rcases SemiProperForestClassification a ha with ⟨_, cases⟩
       rcases cases with root | root | root | proper
       · obtain ⟨z, rfl⟩ := root
-        have positive := C.2
+        have positive := C.property
         have occurrence := congrArg (fun x : CircleCoordinates => x.1) hC
         fin_cases i <;> simp at occurrence
         · exact (hnonunit occurrence.symm).elim
         · omega
         · omega
       · obtain ⟨z, rfl⟩ := root
-        have positive := C.2
+        have positive := C.property
         have occurrence := congrArg (fun x : CircleCoordinates => x.1) hC
         fin_cases i <;> simp at occurrence
         · exact (hnonunit occurrence.symm).elim
         · omega
         · exact (hnonunit occurrence.symm).elim
       · obtain ⟨z, rfl⟩ := root
-        have positive := C.2
+        have positive := C.property
         have occurrence := congrArg (fun x : CircleCoordinates => x.1) hC
         fin_cases i <;> simp at occurrence
         · exact (hnonunit occurrence.symm).elim
         · exact (hnonunit occurrence.symm).elim
         · omega
       · fin_cases i
-        · have haC : a 0 = C.1.1 := by simpa using hC
+        · have haC : a 0 = C.val.val := by simpa using hC
           have second : (r.1 : GaussianInt) * e + (r.2 : GaussianInt) * f =
               -BandVectors.1 (a 3) (a 0) := by
             have flip := ((VectorRecursionLaws a ha).2.2.2.2 proper 2).1

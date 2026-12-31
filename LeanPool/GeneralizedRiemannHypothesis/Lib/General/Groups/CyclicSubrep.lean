@@ -53,6 +53,6 @@ def smoothVectorRep [TopologicalSpace G] [IsTopologicalGroup G] :
     simpa only [← mul_apply_eq_comp, ← map_mul, commute] using congrArg (ρ a) fixed
 
 instance [TopologicalSpace G] [IsTopologicalGroup G] : IsSmoothRep (smoothVectorRep ρ) :=
-  ⟨fun x ↦ x.2.mono fun _ fixed ↦ Subtype.ext fixed⟩
+  ⟨fun x ↦ x.property.mono fun _ fixed ↦ Subtype.ext fixed⟩
 
 end GRH

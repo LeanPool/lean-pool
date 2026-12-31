@@ -103,7 +103,7 @@ precomposition with it injective on symbols, and what turns `Set.range (f ∘ _)
 `Set.range f`. -/
 theorem spectrumComplexifyMap_surjective (a : E →L[ℝ] E) :
     Function.Surjective (spectrumComplexifyMap a) := fun y =>
-  ⟨⟨(y : ℝ), by rw [spectrum_complexify]; exact y.2⟩, Subtype.ext rfl⟩
+  ⟨⟨(y : ℝ), by rw [spectrum_complexify]; exact y.property⟩, Subtype.ext rfl⟩
 
 /-! ## The calculus of `a`, computed in the complexification -/
 
@@ -288,7 +288,7 @@ Hilbert space, in unrestricted dimension.** -/
 instance instContinuousFunctionalCalculusRealIsSelfAdjoint :
     ContinuousFunctionalCalculus ℝ (E →L[ℝ] E) IsSelfAdjoint where
   predicate_zero := IsSelfAdjoint.zero _
-  compactSpace_spectrum a := isCompact_iff_compactSpace.mp (spectrum.isCompact a)
+  compactSpace_spectrum a := isCompact_iff_compactSpace.mp (spectrum.isCompact ℝ a)
   spectrum_nonempty a ha := by
     have hE : Nontrivial E := nontrivial_of_nontrivial_operator inferInstance
     have hc : Nontrivial (TauCeti.RealComplexification E) :=

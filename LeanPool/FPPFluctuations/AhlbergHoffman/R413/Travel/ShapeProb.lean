@@ -41,11 +41,11 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm}
 /-- Some lattice point of norm at least `R` has `|T(0, z) - μ(z)| > δ ‖z‖`. -/
 def shapeBad (μ : PlaneNorm) (δ R : ℝ) : Set Config :=
   {ω | ∃ z : ℤ × ℤ, R ≤ ‖toPlane z‖ ∧
-    δ * ‖toPlane z‖ < |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)|}
+    δ * ‖toPlane z‖ < |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)|}
 
 theorem measurableSet_shapeBad (μ : PlaneNorm) (δ R : ℝ) : MeasurableSet (shapeBad μ δ R) := by
   have : shapeBad μ δ R = ⋃ z : ℤ × ℤ, ⋃ (_ : R ≤ ‖toPlane z‖),
-      {ω | δ * ‖toPlane z‖ < |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)|} := by
+      {ω | δ * ‖toPlane z‖ < |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)|} := by
     ext ω; simp [shapeBad]
   rw [this]
   refine MeasurableSet.iUnion fun z => MeasurableSet.iUnion fun _ => ?_
@@ -70,7 +70,7 @@ theorem tendsto_measure_shapeBad (hμ : IsShapeNorm P μ) {δ : ℝ} (hδ : 0 < 
     obtain ⟨M, hM⟩ := (hev.image fun z => ‖toPlane z‖).bddAbove
     obtain ⟨z, hz, hlt⟩ := mem_iInter.1 hω (max M 1 + 1)
     have hpos : 0 < ‖toPlane z‖ := by linarith [le_max_right M 1]
-    have hz' : δ ≤ |(passageTime ω 0 z : ℝ) - μ.1 (toPlane z)| / ‖toPlane z‖ := by
+    have hz' : δ ≤ |(passageTime ω 0 z : ℝ) - μ.val (toPlane z)| / ‖toPlane z‖ := by
       rw [le_div_iff₀ hpos]; exact hlt.le
     have := hM ⟨z, not_lt.2 hz', rfl⟩
     linarith [le_max_left M 1]
@@ -96,7 +96,7 @@ theorem tendsto_measure_lt_passageTime (z : ℤ × ℤ) :
 
 /-- The shape theorem in probability at the origin, at scale `s`. -/
 def shapeGood (μ : PlaneNorm) (C η ρ κ s : ℝ) : Set Config :=
-  {ω | (∀ z : ℤ × ℤ, ‖toPlane z‖ ≤ C * s → (passageTime ω 0 z : ℝ) ≤ μ.1 (toPlane z) + η * s) ∧
+  {ω | (∀ z : ℤ × ℤ, ‖toPlane z‖ ≤ C * s → (passageTime ω 0 z : ℝ) ≤ μ.val (toPlane z) + η * s) ∧
     ∀ z : ℤ × ℤ, ρ * s ≤ ‖toPlane z‖ → κ * s ≤ (passageTime ω 0 z : ℝ)}
 
 /-- The lattice points in the Euclidean ball of radius `R`. -/
@@ -122,7 +122,7 @@ theorem mem_ballPts {R : ℝ} {z : ℤ × ℤ} (hz : ‖toPlane z‖ ≤ R) : z 
 /-- With probability tending to one, `T(0, z) ≤ μ(z) + ηs` for `‖z‖ ≤ Cs` and
 `T(0, z) ≥ κ s` for `‖z‖ ≥ ρ s`, provided `κ ≤ c ρ / 2` for a lower norm constant `c`. -/
 theorem tendsto_measure_shapeGood_compl (hμ : IsShapeNorm P μ) {c : ℝ} (hc : 0 < c)
-    (hcμ : ∀ x, c * ‖x‖ ≤ μ.1 x) {C η ρ κ : ℝ} (hC : 0 ≤ C) (hη : 0 < η) (hρ : 0 < ρ)
+    (hcμ : ∀ x, c * ‖x‖ ≤ μ.val x) {C η ρ κ : ℝ} (hC : 0 ≤ C) (hη : 0 < η) (hρ : 0 < ρ)
     (hκ : κ ≤ c * ρ / 2) :
     Tendsto (fun s : ℝ => P (shapeGood μ C η ρ κ s)ᶜ) atTop (𝓝 0) := by
   rw [ENNReal.tendsto_nhds_zero]
@@ -153,7 +153,7 @@ theorem tendsto_measure_shapeGood_compl (hμ : IsShapeNorm P μ) {c : ℝ} (hc :
     rcases hω with ⟨z, hz, hlt⟩ | ⟨z, hz, hlt⟩
     · by_cases hzR : ‖toPlane z‖ ≤ R
       · refine Or.inr (mem_iUnion₂.2 ⟨z, mem_ballPts hzR, ?_⟩)
-        have := apply_nonneg μ.1 (toPlane z)
+        have := apply_nonneg μ.val (toPlane z)
         change η * s < (passageTime ω 0 z : ℝ)
         linarith
       · push Not at hzR

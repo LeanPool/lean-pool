@@ -46,11 +46,11 @@ of left adjacency only.
 def LeftLatticeAdjacent (C : BandCircle) (T T' : ProtoTile)
     (h h' : PartialOdometer) : Prop :=
 -- BODY
-  TileOdometer C.1.1 T h ∧ TileOdometer C.1.1 T' h' ∧
+  TileOdometer C.val.val T h ∧ TileOdometer C.val.val T' h' ∧
     ∃ p p' : ℝ × ℝ,
       PartialOdometerSlope h = some p ∧
       PartialOdometerSlope h' = some p' ∧
-      ((C.1.1.1 = 1 ∧
+      ((C.val.val.1 = 1 ∧
           ∃ orientation : Bool, ∃ v : GaussianInt,
             UnitTriangularStep orientation v ∧
             TileCentroid T' - TileCentroid T = GaussianRealPoint v ∧
@@ -59,7 +59,7 @@ def LeftLatticeAdjacent (C : BandCircle) (T T' : ProtoTile)
             p'.2 - p.2 =
               CircleMatrix C 1 0 * v.re + CircleMatrix C 1 1 * v.im) ∨
        ∃ q : Fin 4 → CircleCoordinates, ∃ i : Fin 3, ∃ e : Bool,
-          ProperBandQuadruple q ∧ q 0 = C.1.1 ∧
+          ProperBandQuadruple q ∧ q 0 = C.val.val ∧
           TileCentroid T' - TileCentroid T =
             (if e = true then (1 : ℝ) else -1) •
               GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)) ∧

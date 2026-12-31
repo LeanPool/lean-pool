@@ -187,17 +187,17 @@ theorem hemiPoint_hemiPoint (n : ℕ) (δ ε ε' : Bool) {x : EuclideanSpace ℝ
 noncomputable def hemisphere (n : ℕ) (ε : Bool) : TopCat.disk.{0} n ⟶ TopCat.disk.{0} (n + 1) :=
   TopCat.ofHom
     ⟨ULift.map (fun p : Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 =>
-        (⟨hemiPoint n ε p.1, mem_closedBall_zero_iff.2
-          (norm_hemiPoint n ε (mem_closedBall_zero_iff.1 p.2)).le⟩ :
+        (⟨hemiPoint n ε p.val, mem_closedBall_zero_iff.2
+          (norm_hemiPoint n ε (mem_closedBall_zero_iff.1 p.property)).le⟩ :
           Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)),
       continuous_uliftMap _
-        (Continuous.subtype_mk ((continuous_hemiPoint n ε).comp continuous_subtype_val) _)⟩
+        (Continuous.subtype_mk ((continuous_hemiPoint n ε).comp continuous_subtypeVal) _)⟩
 
 /-- **Roadmap 1.1.** The coglobular identities for the hemisphere inclusions. -/
 theorem hemisphere_hemisphere (n : ℕ) (δ ε ε' : Bool) :
     hemisphere n δ ≫ hemisphere (n + 1) ε = hemisphere n δ ≫ hemisphere (n + 1) ε' :=
   TopCat.ext fun x => congrArg ULift.up (Subtype.ext
-    (hemiPoint_hemiPoint n δ ε ε' (mem_closedBall_zero_iff.1 x.down.2)))
+    (hemiPoint_hemiPoint n δ ε ε' (mem_closedBall_zero_iff.1 x.down.property)))
 
 /-- **Roadmap 1.1.** The coglobular space of disks `D^n` and hemisphere inclusions `σ, τ` (Ara 2013,
 Examples 1.5.2), the coglobular object of `TopCat` used throughout. -/

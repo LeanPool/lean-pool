@@ -113,7 +113,7 @@ theorem executableNearbyCertificate_twoSided
             congr 2
             ring
       _ = Real.exp F * (Real.exp (-error)) ^ n := by
-            rw [Real.exp_nat_mul]
+            rw [Real.exp_natCast_mul]
       _ = (Real.exp (-error)) ^ n * Real.exp F := by ring
   constructor
   · change L ≤ Matrix.permanent A

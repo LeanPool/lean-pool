@@ -122,7 +122,7 @@ lemma not_low {m : ℕ} {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {r : ℕ × 
   by
   obtain ⟨hτ, hτ'⟩ := τ_lt H
   have hz₀ : z ∈ Funnel.S t₀ := ⟨hz.1, hz.2.trans hτ'⟩
-  have h1 : Z.Q Y z ∈ (Y.1.2 ∩ F^[n] ⁻¹' Vt K P τ Y.1.1) \ Tn F K n := by
+  have h1 : Z.Q Y z ∈ (Y.val.2 ∩ F^[n] ⁻¹' Vt K P τ Y.val.1) \ Tn F K n := by
     rw [← Z.low Y τ hτ hτ'.le]; exact mem_image_of_mem _ hz
   have hin : InDisk R P τ Y (lp D.qh (ℓ, y)) := by rw [e]; exact ⟨h1.1.1, Strips.Vt_sub_Vc (K :=
       K) (P := P) _ h1.1.2⟩
@@ -238,9 +238,9 @@ theorem run_inj {m : ℕ} {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Z.L) {r : ℕ �
     rw [f1] at e
     set z₁ := ((Z.lift ℓ i (Z.c ℓ i)).re : ℂ) + (s : ℂ) * Complex.I
     set z₂ := ((zend Z ℓ j).re : ℂ) + (s' : ℂ) * Complex.I
-    have m1 : Z.Q Y₁ z₁ ∈ (Y₁.1.2 ∩ F^[n] ⁻¹' Vt K P τ Y₁.1.1) \ Tn F K n := by
+    have m1 : Z.Q Y₁ z₁ ∈ (Y₁.val.2 ∩ F^[n] ⁻¹' Vt K P τ Y₁.val.1) \ Tn F K n := by
       rw [← Z.low Y₁ τ hτ hτ'.le]; exact mem_image_of_mem _ (mem_S hs hs1 _)
-    have m2 : Z.Q Y₂ z₂ ∈ (Y₂.1.2 ∩ F^[n] ⁻¹' Vt K P τ Y₂.1.1) \ Tn F K n := by
+    have m2 : Z.Q Y₂ z₂ ∈ (Y₂.val.2 ∩ F^[n] ⁻¹' Vt K P τ Y₂.val.1) \ Tn F K n := by
       rw [← Z.low Y₂ τ hτ hτ'.le]; exact mem_image_of_mem _ (mem_S hs' hs'1 _)
     have hYY : Y₁ = Y₂ := disk_unique m1.1.1 (e ▸ m2.1.1)
     rw [hYY] at e
@@ -301,14 +301,14 @@ variable {hS : Annul.Schoenflies} {hBJ : AlignM.BasinJordan} {Cerr : ℝ} {Full 
 /-- **`Act.InjH`**: the prolonged time-`t` runs of a lift that does not escape are embedded. -/
 theorem injH (X : Act hS hBJ Cerr Full) : X.InjH := by
   intro t ht ℓ hℓ r hr
-  have hN := X.Z.N_pos ℓ.1 ℓ.2
+  have hN := X.Z.N_pos ℓ.val ℓ.property
   obtain ⟨i, hi⟩ := hℓ
-  have h4 : X.Z.tgt ℓ.1 (X.Z.N ℓ.1 - 1) = some (X.R.prim X.hn i) := by
-    have h5 : X.Z.sTgt (X.Z.cls ℓ.1 (X.Z.N ℓ.1 - 1)) = some (X.R.prim (by simp) i) := hi
-    rwa [X.Z.sTgt_cls X.T X.H ℓ.2 (by omega)] at h5
-  have hr' := (nruns_sub X.Z t ℓ.1).subset hr
-  obtain ⟨Y, hY, hY'⟩ := X.Z.run_end ℓ.2 ⟨_, prim_Ct X.R X.hn t i, h4⟩ hr'
-  exact run_inj X.Z X.T X.H ℓ.2 hr' hY hY'
+  have h4 : X.Z.tgt ℓ.val (X.Z.N ℓ.val - 1) = some (X.R.prim X.hn i) := by
+    have h5 : X.Z.sTgt (X.Z.cls ℓ.val (X.Z.N ℓ.val - 1)) = some (X.R.prim (by simp) i) := hi
+    rwa [X.Z.sTgt_cls X.T X.H ℓ.property (by omega)] at h5
+  have hr' := (nruns_sub X.Z t ℓ.val).subset hr
+  obtain ⟨Y, hY, hY'⟩ := X.Z.run_end ℓ.property ⟨_, prim_Ct X.R X.hn t i, h4⟩ hr'
+  exact run_inj X.Z X.T X.H ℓ.property hr' hY hY'
 
 end Act
 

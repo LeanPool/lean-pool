@@ -36,7 +36,7 @@ theorem at_most_two_geodesics_in_each_direction
     (_hμ : NotAPointMass μ)
     (_hneg : HasNegativePartMomentAbove μ 2)
     (_hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (_hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (_hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (E₂ : Set WeightEnvironment) (E₃ : MultiplicityEvent P E₂)
     (ω : WeightEnvironment) (hω : ω ∈ E₃.event) :

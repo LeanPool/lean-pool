@@ -35,7 +35,7 @@ theorem envFn_fwd' {I : Type*} [MeasurableSpace I] (ν : Measure (I × RingSpace
     (δ : CycData I d) (hf : δ.fwd = true) (s : ℝ≥0) :
     envFn ν δ s = ElboimSly.cycWalk (cycSlice δ.copy ν) δ.start δ.phase (s : ℝ) := by
   unfold envFn ElboimSly.cycWalk
-  have h0 : (0 : ℝ) ≤ s := s.2
+  have h0 : (0 : ℝ) ≤ s := s.val_nonneg
   simp only [h0, ↓reduceIte]
   rw [Real.toNNReal_coe]
   simp [envMeasure, hf, CycData.sgn]

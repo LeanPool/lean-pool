@@ -273,8 +273,7 @@ theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_split (d : �
 /-- **The split one-step family at the cadence consumer's minimum base.**
 The generation window is specialized to `n - ns`, the base index to
 `min n m`, and the zero-excess endpoint is included. -/
-theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ)
-    (hd : 2 ≤ d) :
+theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ) (hd : 2 ≤ d) :
     ∃ (Cpre : ℝ) (H : ℕ) (eta : ℝ), 1 ≤ Cpre ∧ 4 ≤ H ∧ 0 < eta ∧
       ∀ {g : ℝ}, g ∈ Set.Ico (0 : ℝ) 1 →
       ∀ {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
@@ -285,102 +284,67 @@ theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ
       ∀ {Cd : ℝ}, max 1 (12 * (d : ℝ) * Real.sqrt d) ≤ Cd →
       ∀ {mAl : Mat d}, mAl.PosDef →
       IsRoundedGrid lAl (roundedGrid lAl mAl) →
-      ∀ {Gacc : ℕ},
-        ‖roundedGrid lAl mAl‖ * Real.sqrt d ≤ (3 : ℝ) ^ Gacc →
+      ∀ {Gacc : ℕ}, ‖roundedGrid lAl mAl‖ * Real.sqrt d ≤ (3 : ℝ) ^ Gacc →
       boundaryConst Cd g mAl ≤ (3 : ℝ) ^ (Gacc + 1 : ℕ) →
       (∀ᵐ a ∂P, ∀ m : ℤ, S a ≤ (3 : ℝ) ^ m → ∀ k : ℤ, k ≤ m →
         ∀ w : Fin d → ℤ, standardCellCenter k w ∈ centeredCube d m →
-          BlockMatLoewnerLE (coarseBlock (standardCell d k w) a)
-            (blockScale
-              ((3 : ℝ) ^ (g * max ((m : ℝ) - 2 * ((Gacc + 1 : ℕ) : ℝ) -
-                (k : ℝ)) 0)) E)) →
+          BlockMatLoewnerLE (coarseBlock (standardCell d k w) a) (blockScale
+              ((3 : ℝ) ^ (g * max ((m : ℝ) - 2 * ((Gacc + 1 : ℕ) : ℝ) - (k : ℝ)) 0)) E)) →
       ∀ {rho : ℝ}, 0 < rho → rho < 1 → g ≤ rho →
       ∀ {sKw : ℤ}, growthBar K ≤ (3 : ℝ) ^ sKw →
       ∀ {delta : ℝ}, 0 ≤ delta → delta ≤ 1 / 9 →
       (∀ k : ℤ, lAl ≤ k → hatExcessAt P (roundedGrid lAl mAl) k ≤ delta) →
       ∀ {Csub : ℝ}, 0 < Csub →
-      (∀ (j' p' : ℤ), lAl ≤ j' → j' ≤ p' →
-        ∃ Z : Finset (Fin d → ℤ),
-          (↑Z : Set (Fin d → ℤ)) =
+      (∀ (j' p' : ℤ), lAl ≤ j' → j' ≤ p' → ∃ Z : Finset (Fin d → ℤ), (↑Z : Set (Fin d → ℤ)) =
               {w | adaptedCellCenter (roundedGrid lAl mAl) j' w ∈
                 adaptedCell (roundedGrid lAl mAl) p'} ∧
             Z.card = 3 ^ (d * (p' - j').toNat) ∧ Z.Nonempty ∧
-            lqSchattenSize P 2
-                (fun a ↦ blockSub
-                  (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-                    ∑ w ∈ Z,
-                      toFullBlockMat
-                        (coarseBlock
-                          (adaptedCellAt (roundedGrid lAl mAl) j' w) a)))
+            lqSchattenSize P 2 (fun a ↦ blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
+                      toFullBlockMat (coarseBlock (adaptedCellAt (roundedGrid lAl mAl) j' w) a)))
                   (adaptedMean P (roundedGrid lAl mAl) j'))
                   (adaptedMean P (roundedGrid lAl mAl) p') ≤
-              ENNReal.ofReal
-                  (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) *
-                lqSchattenSize P 2
-                  (fun a ↦ blockSub
-                    (coarseBlock (adaptedCell (roundedGrid lAl mAl) j') a)
+              ENNReal.ofReal (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) * lqSchattenSize P 2
+                  (fun a ↦ blockSub (coarseBlock (adaptedCell (roundedGrid lAl mAl) j') a)
                     (adaptedMean P (roundedGrid lAl mAl) j'))
                   (adaptedMean P (roundedGrid lAl mAl) p')) →
-      ∀ {N₀ ns : ℕ},
-        H + 1 ≤ ns →
-        lAl ≤ (N₀ : ℤ) + ((ns - H : ℕ) : ℤ) →
-        (∀ n : ℕ, ns ≤ n →
+      ∀ {N₀ ns : ℕ}, H + 1 ≤ ns → lAl ≤ (N₀ : ℤ) + ((ns - H : ℕ) : ℤ) → (∀ n : ℕ, ns ≤ n →
           lAl ≤ (N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) →
-        (∀ n : ℕ, ns ≤ n →
-          sKw ≤ (N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) →
+        (∀ n : ℕ, ns ≤ n → sKw ≤ (N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) →
         (∀ n : ℕ, ns ≤ n → sourceMomentTwo K ≤ (3 : ℝ) ^
-          (((N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) +
-            ((Gacc + 1 : ℕ) : ℤ) - sKw)) →
-      ∀ (M : ℕ),
-        (∀ n : ℕ, ns ≤ n →
-          1 + 2 * ((2 + M : ℕ) : ℝ) * (1 + Real.log (growthBar K)) *
+          (((N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) + ((Gacc + 1 : ℕ) : ℤ) - sKw)) →
+      ∀ (M : ℕ), (∀ n : ℕ, ns ≤ n → 1 + 2 * ((2 + M : ℕ) : ℝ) * (1 + Real.log (growthBar K)) *
               growthBar K ^ IndependentSums.natTriangular (2 + M) ≤
-            (3 : ℝ) ^ ((M : ℝ) *
-              ((((N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) +
+            (3 : ℝ) ^ ((M : ℝ) * ((((N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) +
                 ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw : ℤ) : ℝ))) →
       ∀ {sigma cEnt : ℝ}, refContrast E - 1 ≤ sigma → 0 ≤ sigma → 0 < cEnt →
       nearIdentityDefect cEnt sigma < 1 →
       0 ≤ euclideanEntryThreshold K (cEnt / 2) sKw →
       lAl ≤ isotropySplit K (cEnt / 2) Cd g mAl (Gacc + 1) sKw →
-      (∀ n : ℕ, ns ≤ n →
-        isotropySplit K (cEnt / 2) Cd g mAl (Gacc + 1) sKw ≤
+      (∀ n : ℕ, ns ≤ n → isotropySplit K (cEnt / 2) Cd g mAl (Gacc + 1) sKw ≤
           (N₀ : ℤ) + (n : ℤ) - ((n - ns : ℕ) : ℤ)) →
-      sourceMomentTwo K ≤ (3 : ℝ) ^
-        (isotropySplit K (cEnt / 2) Cd g mAl (Gacc + 1) sKw +
+      sourceMomentTwo K ≤ (3 : ℝ) ^ (isotropySplit K (cEnt / 2) Cd g mAl (Gacc + 1) sKw +
           ((Gacc + 1 : ℕ) : ℤ) - sKw) →
       ∀ {cDeep : ℝ},
-      (∀ n : ℕ, ns ≤ n →
-        capsDeepConstant Cd g mAl (Gacc + 1)
+      (∀ n : ℕ, ns ≤ n → capsDeepConstant Cd g mAl (Gacc + 1)
           (isotropySplit K (cEnt / 2) Cd g mAl (Gacc + 1) sKw)
           ((N₀ : ℤ) + ((n - H : ℕ) : ℤ)) ((N₀ : ℤ) + (n : ℤ)) ≤ cDeep) →
       ∀ {R lev : ℝ}, 1 ≤ R → 1 ≤ lev →
-      (∀ n : ℕ, ns ≤ n → ∀ᵐ a ∂P,
-        Response.diagonalWeakMaximum rho (roundedGrid lAl mAl)
+      (∀ n : ℕ, ns ≤ n → ∀ᵐ a ∂P, Response.diagonalWeakMaximum rho (roundedGrid lAl mAl)
             ((N₀ : ℤ) + (n : ℤ))
             (isotropyReference (nearIdentityDefect cEnt sigma) E) a ≤
-          ENNReal.ofReal (R *
-            ((max 1 (3 * S a *
-              (3 : ℝ) ^ (-((((N₀ : ℤ) + (n : ℤ) : ℤ) : ℝ) +
+          ENNReal.ofReal (R * ((max 1 (3 * S a * (3 : ℝ) ^ (-((((N₀ : ℤ) + (n : ℤ) : ℤ) : ℝ) +
                 ((Gacc + 1 : ℕ) : ℝ))))) ^ g / 2))) →
-      ∀ (S0 SStar0 K0 : ℕ → Mat d),
-        (∀ m : ℕ, (S0 m).PosDef) → (∀ m : ℕ, (SStar0 m).PosDef) →
-        (∀ m : ℕ, toFullBlockMat
-            (adaptedMean P (roundedGrid lAl mAl) ((N₀ : ℤ) + (m : ℤ))) =
+      ∀ (S0 SStar0 K0 : ℕ → Mat d), (∀ m : ℕ, (S0 m).PosDef) → (∀ m : ℕ, (SStar0 m).PosDef) →
+        (∀ m : ℕ, toFullBlockMat (adaptedMean P (roundedGrid lAl mAl) ((N₀ : ℤ) + (m : ℤ))) =
           schurBlock (S0 m) (SStar0 m) (K0 m)) →
-      ∀ m : ℕ, ns ≤ m → ∀ n : ℕ, ns ≤ n →
-        adaptedHattedContrast P (roundedGrid lAl mAl)
+      ∀ m : ℕ, ns ≤ m → ∀ n : ℕ, ns ≤ n → adaptedHattedContrast P (roundedGrid lAl mAl)
             ((N₀ : ℤ) + (n : ℤ)) - 1 ≤
-          4 * Cpre * ((3 / 2 + 1 / (4 * eta)) *
-                (16 * (d : ℝ) *
-                  (adaptedHattedContrast P (roundedGrid lAl mAl)
-                      ((N₀ : ℤ) + ((n - H : ℕ) : ℤ)) -
-                    adaptedHattedContrast P (roundedGrid lAl mAl)
-                      ((N₀ : ℤ) + (n : ℤ)))) +
-              rowValue2Isotropy d
-                (rowSplitConstant (nearIdentityDefect cEnt sigma) cDeep)
+          4 * Cpre * ((3 / 2 + 1 / (4 * eta)) * (16 * (d : ℝ) *
+                  (adaptedHattedContrast P (roundedGrid lAl mAl) ((N₀ : ℤ) + ((n - H : ℕ) : ℤ)) -
+                    adaptedHattedContrast P (roundedGrid lAl mAl) ((N₀ : ℤ) + (n : ℤ)))) +
+              rowValue2Isotropy d (rowSplitConstant (nearIdentityDefect cEnt sigma) cDeep)
                 (isotropyKap2 (nearIdentityDefect cEnt sigma))
-                (hatExcessAt P (roundedGrid lAl mAl)
-                  ((N₀ : ℤ) + (n : ℤ))) +
+                (hatExcessAt P (roundedGrid lAl mAl) ((N₀ : ℤ) + (n : ℤ))) +
               weakValueBoundSharpIsotropyAt (Response.recentConstantAtLevel lev)
                 (Response.maxGroupConstantAtLevel lev)
                 (Response.energyGoodConstantAtLevel lev) P mAl
@@ -389,8 +353,7 @@ theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ
                 (loadScaleOfScalar (1 + nearIdentityDefect cEnt sigma)
                   (isotropyKap2 (nearIdentityDefect cEnt sigma))) mAl rho
                 (n - ns)
-                (R ^ 4 * badMomentMajorant K
-                  (((N₀ : ℤ) + (n : ℤ)) +
+                (R ^ 4 * badMomentMajorant K (((N₀ : ℤ) + (n : ℤ)) +
                     ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw))
                 (R / 2) lev ((N₀ : ℤ) + (n : ℤ)) lAl
                 (fun j => slotFamilyValue d Csub (supplyMscSplit d E) delta
@@ -407,8 +370,7 @@ theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ
                   slotFamilyValue d Csub (supplyMscSplit d E) delta
                     (hatExcess P (roundedGrid lAl mAl) N₀ (min n m))
                     (n - min n m) 0)) +
-            2 * ((3 * (d : ℝ) + 4) *
-              hatExcessAt P (roundedGrid lAl mAl)
+            2 * ((3 * (d : ℝ) + 4) * hatExcessAt P (roundedGrid lAl mAl)
                 ((N₀ : ℤ) + (n : ℤ)) ^ 2) := by
   obtain ⟨Cpre, H, eta, hCpre1, hH4, heta, hfam⟩ :=
     exists_one_step_family_at_isotropy_var_at_level_conv_family_split d hd
@@ -422,16 +384,13 @@ theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ
   have := hP
   have : NeZero d := ⟨by omega⟩
   let : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
-  by_cases hpos : 0 < hatExcessAt P (roundedGrid lAl mAl)
-      ((N₀ : ℤ) + (n : ℤ))
-  · have hjb1 : ∀ n' : ℕ, ns ≤ n' →
-        (N₀ : ℤ) + (n' : ℤ) - ((n' - ns : ℕ) : ℤ) ≤
+  by_cases hpos : 0 < hatExcessAt P (roundedGrid lAl mAl) ((N₀ : ℤ) + (n : ℤ))
+  · have hjb1 : ∀ n' : ℕ, ns ≤ n' → (N₀ : ℤ) + (n' : ℤ) - ((n' - ns : ℕ) : ℤ) ≤
           (N₀ : ℤ) + ((min n' m : ℕ) : ℤ) := by
       intro n' hn'
       have hmin : ns ≤ min n' m := le_min hn' hm
       omega
-    have hjb2 : ∀ n' : ℕ, ns ≤ n' → min n' m ≤ n' :=
-      fun n' _ => min_le_left _ _
+    have hjb2 : ∀ n' : ℕ, ns ≤ n' → min n' m ≤ n' := fun n' _ => min_le_left _ _
     have hprod := hfam hg hdag hstat hl hCd hmAl hgrid hqnorm hDbc hmeso
       hrho0 hrho1 hrhog (fun k => k - ns) hsKw hdelta0 hdelta9 hray hCsub
       hsubdiv hHns hlAlS hlAlWn hsKwn hsrcn M hburnn (fun k => min k m)
@@ -479,9 +438,7 @@ theorem exists_one_step_family_at_isotropy_var_at_level_conv_family_min (d : ℕ
         (loadScaleOfScalar (1 + nearIdentityDefect cEnt sigma)
           (isotropyKap2 (nearIdentityDefect cEnt sigma))) mAl rho
         (n - ns)
-        (R ^ 4 * badMomentMajorant K
-          (((N₀ : ℤ) + (n : ℤ)) +
-            ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw))
+        (R ^ 4 * badMomentMajorant K (((N₀ : ℤ) + (n : ℤ)) + ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw))
         (R / 2) lev ((N₀ : ℤ) + (n : ℤ)) lAl
         (fun j => slotFamilyValue d Csub (supplyMscSplit d E) delta
           (hatExcess P (roundedGrid lAl mAl) N₀ (min n m))

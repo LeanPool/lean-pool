@@ -144,13 +144,13 @@ theorem isTorusPotential_comp [DiscreteTopology Γ] [IsZLattice ℝ Γ] {h : ℂ
   · have hfd := (torusDomain_spec Γ).1
     have hfd' : IsAddFundamentalDomain Γ (S.R ⁻¹' torusDomain Γ) volume := by
       refine hfd.preimage_of_equiv (f := S.R) S.measurePreserving_R.quasiMeasurePreserving
-        (e := fun γ : Γ => (⟨S.L γ, S.lat γ γ.2⟩ : Γ)) ?_ ?_
+        (e := fun γ : Γ => (⟨S.L γ, S.lat γ γ.property⟩ : Γ)) ?_ ?_
       · constructor
         · intro γ₁ γ₂ h12
           have := congrArg Subtype.val h12
           exact Subtype.ext (S.L.injective this)
         · intro γ'
-          refine ⟨⟨S.L γ', S.lat γ' γ'.2⟩, ?_⟩
+          refine ⟨⟨S.L γ', S.lat γ' γ'.property⟩, ?_⟩
           exact Subtype.ext (S.L_L γ')
       · intro γ x
         change S.R (S.L γ + x) = (γ : ℂ) + S.R x

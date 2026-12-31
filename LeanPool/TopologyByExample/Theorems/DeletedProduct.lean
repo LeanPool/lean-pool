@@ -88,9 +88,9 @@ theorem not_normalSpace_compl_singleton_prod [T1Space X] [T1Space Y] {p : X} {q 
   intro _
   set D : Set (X × Y) := {(p, q)}ᶜ
   have hA : IsClosed {d : D | d.val.2 = q} :=
-    isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
   have hB : IsClosed {d : D | d.val.1 = p} :=
-    isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+    isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   have hAB : Disjoint {d : D | d.val.2 = q} {d : D | d.val.1 = p} :=
     disjoint_left.2 fun d h₁ h₂ ↦ d.property (Prod.ext h₂ h₁)
   obtain ⟨V, U, hV, hU, hAV, hBU, hVU⟩ := normal_separation hA hB hAB
@@ -119,8 +119,8 @@ theorem not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod [
     have htail : Tendsto (fun m ↦ y (n + m)) atTop (𝓝 q) :=
       hy.comp (tendsto_atTop_atTop_of_monotone (fun _ _ h ↦ Nat.add_le_add_left h n)
         fun m ↦ ⟨m, Nat.le_add_left m n⟩)
-    exact (isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)).inter
-      (htail.isCompact_insert_range.isClosed.preimage (continuous_snd.comp continuous_subtype_val))
+    exact (isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)).inter
+      (htail.isCompact_insert_range.isClosed.preimage (continuous_snd.comp continuous_subtypeVal))
   have hFa : Antitone F := by
     intro n k hnk d ⟨hd1, hd2⟩
     refine ⟨hd1, ?_⟩

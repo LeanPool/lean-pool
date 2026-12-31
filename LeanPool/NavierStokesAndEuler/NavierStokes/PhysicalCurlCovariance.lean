@@ -701,7 +701,7 @@ theorem spatialCurl_zero_of_zero_near {A : VelocityField} {z : SpaceTime}
     hA.comp_tendsto (continuous_const.prodMk continuous_id).continuousAt
   change SpatialCurl.curl (fun y => A (z.1, y)) z.2 = 0
   rw [SpatialCurl.curl_eq_of_eventuallyEq hs]
-  simp only [SpatialCurl.curl, fderiv_fun_const, Pi.zero_apply, map_zero]
+  simp only [SpatialCurl.curl, fderiv_fun_const, map_zero]
 
 /-- Annularly localized potentials have zero actual curl on the axis,
 without assigning a cylindrical angle there. -/
@@ -719,7 +719,7 @@ theorem spatialCurl_axis_zero (A : VelocityField) (t : ℝ) (x : Space)
   have he : (fun y => A (t, y)) =ᶠ[𝓝 x] fun _ => 0 := eventually_of_mem hn hA
   change SpatialCurl.curl (fun y => A (t, y)) x = 0
   rw [SpatialCurl.curl_eq_of_eventuallyEq he]
-  simp only [SpatialCurl.curl, fderiv_fun_const, Pi.zero_apply, map_zero]
+  simp only [SpatialCurl.curl, fderiv_fun_const, map_zero]
 
 /-! ## A concrete Cartesian potential in an actual inverse polar chart -/
 

@@ -54,25 +54,25 @@ theorem isCuff_preimage (h : IsCappedSplit C P₁ P₂ ι D) (k : Fin n) :
     exact (isCompact_iff_compactSpace.mpr this).isClosed
   have hconn : ∀ i, IsPreconnected ((↑) ⁻¹' C i : Set P₁) := fun i => by
     obtain ⟨f⟩ := hO i
-    have hr : range (fun x : Circle => (f x).1) = (↑) ⁻¹' C i := by
+    have hr : range (fun x : Circle => (f x).val) = (↑) ⁻¹' C i := by
       ext x
       constructor
       · rintro ⟨w, rfl⟩
-        exact (f w).2
+        exact (f w).property
       · intro hx
         refine ⟨f.symm ⟨x, hx⟩, ?_⟩
         simp
     rw [← hr]
-    exact isPreconnected_range (continuous_subtype_val.comp f.continuous)
+    exact isPreconnected_range (continuous_subtypeVal.comp f.continuous)
   obtain ⟨g⟩ := hO k
   let x := (g 1)
-  have hxk : x.1 ∈ ((↑) ⁻¹' C k : Set P₁) := x.2
-  have hxbd : x.1 ∈ bd P₁ := by
+  have hxk : x.val ∈ ((↑) ⁻¹' C k : Set P₁) := x.property
+  have hxbd : x.val ∈ bd P₁ := by
     rw [hbd]
     exact mem_iUnion.mpr ⟨k, hxk⟩
-  refine ⟨x.1, hxbd, ?_⟩
+  refine ⟨x.val, hxbd, ?_⟩
   apply Subset.antisymm
-  · have hsub : connectedComponentIn (bd P₁) x.1 ⊆ (↑) ⁻¹' C k ∪ (⋃ i ∈ {i | i ≠ k}, (↑) ⁻¹' C i)
+  · have hsub : connectedComponentIn (bd P₁) x.val ⊆ (↑) ⁻¹' C k ∪ (⋃ i ∈ {i | i ≠ k}, (↑) ⁻¹' C i)
       := by
       intro y hy
       have hyb := connectedComponentIn_subset _ _ hy
@@ -89,7 +89,7 @@ theorem isCuff_preimage (h : IsCappedSplit C P₁ P₂ ι D) (k : Fin n) :
     have hy2 := (hsub hy).resolve_left hyn
     obtain ⟨z, hz, hzz⟩ := (isPreconnected_closed_iff.mp isPreconnected_connectedComponentIn) _ _
       (hcl k) hcl' hsub
-      ⟨x.1, mem_connectedComponentIn hxbd, hxk⟩ ⟨y, hy, hy2⟩
+      ⟨x.val, mem_connectedComponentIn hxbd, hxk⟩ ⟨y, hy, hy2⟩
     obtain ⟨i, hik, hi⟩ := mem_iUnion₂.mp hzz.2
     exact Set.disjoint_left.mp (h.disjoint k i (Ne.symm hik)) hzz.1 hi
   · apply (hconn k).subset_connectedComponentIn hxk
@@ -157,13 +157,13 @@ theorem exists_outerCollar (h : IsCappedSplit C P₁ P₂ ι D) :
   let φ : ∀ i, Circle ≃ₜ ((↑) ⁻¹' C i : Set P₁) := fun i => Classical.choice (hO' i)
   have hcoll := fun k => exists_collar h.manifold₁ (isCuff_preimage h k) (φ k) (hUo k) (hCU k)
   choose β hβc hβi hβU hβ0 hβo using hcoll
-  let b' : Fin n × (Circle × 𝕀) → S := fun q => (β q.1 q.2).1
+  let b' : Fin n × (Circle × 𝕀) → S := fun q => (β q.1 q.2).val
   have hb'c : Continuous b' := by
     apply continuous_prod_of_discrete_left.mpr
     intro k
-    exact continuous_subtype_val.comp (hβc k)
+    exact continuous_subtypeVal.comp (hβc k)
   let e : (Fin n × Circle) × 𝕀 ≃ₜ Fin n × (Circle × 𝕀) := Homeomorph.prodAssoc _ _ _
-  let b : (Fin n × Circle) × 𝕀 → S := fun p => (β p.1.1 (p.1.2, p.2)).1
+  let b : (Fin n × Circle) × 𝕀 → S := fun p => (β p.1.1 (p.1.2, p.2)).val
   have hbc : Continuous b := hb'c.comp e.continuous
   have hbi : Function.Injective b := by
     rintro ⟨⟨k, w⟩, s⟩ ⟨⟨l, w'⟩, s'⟩ he
@@ -175,19 +175,19 @@ theorem exists_outerCollar (h : IsCappedSplit C P₁ P₂ ι D) :
       rw [this.1, this.2]
     · exact (Set.disjoint_left.mp (hUd k l hkl) (hβU k ⟨_, rfl⟩) (he' ▸ hβU l ⟨_, rfl⟩)).elim
   have hb0 : ∀ y, b (y, 0) ∈ C y.1 := fun y => by
-    change (β y.1 (y.2, 0)).1 ∈ _
+    change (β y.1 (y.2, 0)).val ∈ _
     rw [hβ0]
-    exact (φ y.1 y.2).2
+    exact (φ y.1 y.2).property
   have hsurj : ∀ k, ∀ x ∈ C k, ∃ w, b ((k, w), 0) = x := by
     intro k x hx
     have hxk : (⟨x, h.C_sub₁ k hx⟩ : P₁) ∈ ((↑) ⁻¹' C k : Set P₁) := hx
     refine ⟨(φ k).symm ⟨_, hxk⟩, ?_⟩
-    change (β k (_, 0)).1 = x
+    change (β k (_, 0)).val = x
     rw [hβ0]
     simp
   have hP₂ : ∀ p, b p ∈ P₂ → p.2 = 0 := by
     rintro ⟨⟨k, w⟩, s⟩ hp
-    have hmem : b ((k, w), s) ∈ P₁ ∩ P₂ := ⟨(β k (w, s)).2, hp⟩
+    have hmem : b ((k, w), s) ∈ P₁ ∩ P₂ := ⟨(β k (w, s)).property, hp⟩
     rw [h.inter] at hmem
     obtain ⟨l, hl⟩ := mem_iUnion.mp hmem
     obtain ⟨w', hw'⟩ := hsurj l _ hl
@@ -195,7 +195,7 @@ theorem exists_outerCollar (h : IsCappedSplit C P₁ P₂ ι D) :
     exact (congrArg Prod.snd hinj).symm
   have hcol : IsOuterCollar P₂ b :=
     ⟨hbc, hbi, fun y => h.C_sub₂ y.1 (hb0 y), fun y s hs hm => hs (hP₂ (y, s) hm)⟩
-  refine ⟨b, hcol, fun p => (β p.1.1 (p.1.2, p.2)).2, hsurj, hb0, ?_⟩
+  refine ⟨b, hcol, fun p => (β p.1.1 (p.1.2, p.2)).property, hsurj, hb0, ?_⟩
   intro ε hε
   have hP₁ := h.isClosed₁
   have hε0 : (0 : 𝕀) < ε := unitInterval.pos_iff_ne_zero.mpr hε
@@ -236,7 +236,7 @@ theorem exists_outerCollar (h : IsCappedSplit C P₁ P₂ ι D) :
     constructor
     · rintro hx ⟨p, hp, rfl⟩
       rcases hx with hx | ⟨⟨⟨k, w⟩, s⟩, hs, he⟩
-      · have hmem : p.1 ∈ P₁ ∩ P₂ := ⟨p.2, hx⟩
+      · have hmem : p.val ∈ P₁ ∩ P₂ := ⟨p.property, hx⟩
         rw [h.inter] at hmem
         obtain ⟨l, hl⟩ := mem_iUnion.mp hmem
         obtain ⟨w, hw⟩ := hsurj l _ hl

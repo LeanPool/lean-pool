@@ -236,7 +236,8 @@ theorem mapDiv_toLib {G : CFGraph.{u}} {H : CFGraph.{v}} (φ : CFGraphIso G H)
 
 theorem pointedGenusOneRigid_toLib (H : CFGraph) (y : H.V) :
     PointedGenusOneRigid H y ↔ Utilities.PointedGenusOneRigid (toLib H) y :=
-  ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2, h.3, h.4⟩⟩
+  ⟨fun h => ⟨h.connected, h.genus_one, h.exists_ne, h.nontrivial⟩,
+    fun h => ⟨h.connected, h.genus_one, h.exists_ne, h.nontrivial⟩⟩
 
 /-- Cross a mark-swapping automorphism into the library's bundle. -/
 abbrev toLibSwap {M : TwiceMarked} (φ : MarkedPointSwap M) :

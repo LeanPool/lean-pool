@@ -76,8 +76,8 @@ theorem ginibreDrivenPath_canonical_restart {n : ℕ} {α : ℝ}
     ∀ t : ℝ≥0, ginibreDrivenMaximalValue n α (fun u => N (s+u)-N s) (X s) t = X (s+t) := by
   have h := ginibreDrivenPath_canonical_global
     (hX.comp (continuous_const.add continuous_id))
-    (fun t ht => hFree (s+t) (add_nonneg s.property ht))
-    (ginibreDrivenPath_shift n α N X hEq s s.property)
+    (fun t ht => hFree (s+t) (add_nonneg s.val_nonneg ht))
+    (ginibreDrivenPath_shift n α N X hEq s s.val_nonneg)
   simpa only [Function.comp_def, Pi.add_apply, id_eq, add_zero] using h
 
 end

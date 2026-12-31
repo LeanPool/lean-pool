@@ -169,13 +169,13 @@ theorem A_le {Q : AlgebraicCurve.Place ℂ (CF Γ)} (hQ : x ∈ Q.toValuationSub
     (a : CF Γ) ∈ Q.toValuationSubring := by
   have hle : A Γ x ≤ valSubalgebra Γ Q :=
     Algebra.adjoin_le (Set.singleton_subset_iff.mpr ((mem_valSubalgebra Γ).mpr hQ))
-  exact (mem_valSubalgebra Γ).mp (hle a.2)
+  exact (mem_valSubalgebra Γ).mp (hle a.property)
 
 theorem forall_algebraMap_B_mem {Q : AlgebraicCurve.Place ℂ (CF Γ)}
     (hQ : x ∈ Q.toValuationSubring) :
     ∀ b : B Γ x, algebraMap (B Γ x) (CF Γ) b ∈ Q.toValuationSubring := by
   intro b
-  obtain ⟨p, hp, hpb⟩ := (mem_B_iff Γ x).mp b.2
+  obtain ⟨p, hp, hpb⟩ := (mem_B_iff Γ x).mp b.property
   rw [algebraMap_B_apply]
   refine Q.mem_of_eval_monic_eq_zero (P := p.map (algebraMap (A Γ x) (CF Γ))) (hp.map _)
     (fun i => ?_) ?_
@@ -245,8 +245,9 @@ theorem qL_ne_zero [hT : Fact (ModularGroup.T ∈ Γ)] {k : ℤ}
 
 theorem H_ne_zero : H Γ ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact H_apply_ne_zero Γ I (by simpa using this)
+  have := congrArg
+    (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
+  exact H_apply_ne_zero Γ UpperHalfPlane.I (by simpa using this)
 
 theorem qL_G : qL Γ (G Γ) =
     ((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 := by
@@ -399,7 +400,7 @@ theorem exists_pt_eq [Γ.FiniteIndex] [hT : Fact (ModularGroup.T ∈ Γ)]
     fun τ => (D.mem_pt_iff τ y).mp (hyτ τ)
   obtain ⟨k, g, h, hh, hgh⟩ :=
     exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange_qExpFunctionFieldC Γ hT.out
-      (y : LaurentSeries ℂ) y.2
+      (y : LaurentSeries ℂ) y.property
   have hb' : ∀ τ : ℍ, IsBoundedUnder (· ≤ ·) (𝓝[≠] τ)
       (fun z : ℍ => ‖(g : ℍ → ℂ) z / (h : ℍ → ℂ) z‖) :=
     fun τ => isBoundedUnder_div_of_realizeOf Γ g h hh (y : LaurentSeries ℂ) hgh τ (hbdd τ)
@@ -415,7 +416,7 @@ theorem exists_pt_eq [Γ.FiniteIndex] [hT : Fact (ModularGroup.T ∈ Γ)]
     exact hint0
   have hint' : IsIntegral (A Γ x) y := by
     have := AlgebraicCurve.isIntegral_adjoin_intermediateField_mk
-      (laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ)) x.2 y.2 hint
+      (laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ)) x.property y.property hint
     simpa using this
   exact hyB ((FractionalIdeal.mem_one_iff _).mpr ⟨⟨y, (mem_B_iff Γ x).mpr hint'⟩, rfl⟩)
 

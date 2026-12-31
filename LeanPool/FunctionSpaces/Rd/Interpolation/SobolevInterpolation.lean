@@ -89,12 +89,12 @@ theorem exists_hasWeakLineDeriv_of_sobolevGridNorm_lt_top {m : ℕ}
   exact ⟨g, (iInf_lt_iff.1 hg).choose⟩
 
 /-- **Every `f ∈ W^m_p(V)` has finite grid norm**: the weak derivatives along the basis vectors
-exist in `L_p(V)` (`Rd.memSobolev_iff_exists_hasWeakLineDeriv`). -/
+exist in `L_p(V)` (`Rd.memSobolev_iff_exists_hasWeakLineDeriv_of_pos`). -/
 theorem sobolevGridNorm_lt_top_of_memSobolev {m : ℕ} {f : Lp ℂ p (volume : Measure V)}
-    (hf : MemSobolev m f) : sobolevGridNorm m f < ∞ := by
+    (hf : MemSobolev m (SeminormLp.ofLp f)) : sobolevGridNorm m f < ∞ := by
   have hd : ∀ i : Fin m → Fin (finrank ℝ V), ∃ g : Lp ℂ p (volume : Measure V),
       HasWeakLineDeriv ⊤ (fun k => gridBasis V (i k)) f g := fun i =>
-    (memSobolev_iff_exists_hasWeakLineDeriv f).1 hf m le_rfl _
+    (memSobolev_iff_exists_hasWeakLineDeriv_of_pos f).1 hf m le_rfl _
   choose g hg using hd
   exact (sobolevGridNorm_le hg).trans_lt
     (ENNReal.add_lt_top.2 ⟨eNorm_lt_top, ENNReal.sum_lt_top.2 fun _ _ => eNorm_lt_top⟩)
@@ -104,7 +104,8 @@ theorem sobolevGridNorm_lt_top_of_memSobolev {m : ℕ} {f : Lp ℂ p (volume : M
 of order `m` along the basis vectors give `f ∈ F^m_{p,2}(V) = W^m_p(V)`
 (`Rd.memTriebelLizorkin_of_hasWeakLineDeriv`, `Rd.memSobolev_iff_memTriebelLizorkin`). -/
 theorem sobolevGridNorm_lt_top_iff [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
-    {f : Lp ℂ p (volume : Measure V)} : sobolevGridNorm m f < ∞ ↔ MemSobolev m f := by
+    {f : Lp ℂ p (volume : Measure V)} : sobolevGridNorm m f < ∞ ↔
+      MemSobolev m (SeminormLp.ofLp f) := by
   refine ⟨fun hf => ?_, sobolevGridNorm_lt_top_of_memSobolev⟩
   obtain ⟨g, hg⟩ := exists_hasWeakLineDeriv_of_sobolevGridNorm_lt_top hf
   exact (memSobolev_iff_memTriebelLizorkin hp1 hp f).2

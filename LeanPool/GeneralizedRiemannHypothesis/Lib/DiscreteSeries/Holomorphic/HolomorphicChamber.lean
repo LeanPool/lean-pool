@@ -41,7 +41,8 @@ lemma dsCoeff_eq_holMinors {n} [Fintype n] {ε o} (ho :
     ← sum_add_distrib] using (L · ▸ two_mul_lowestKType hg _ :))] : l.lowestKType = w),
     isKHighest_dsGenerator hg
   simpa [holMinorsPi, hg] using
-    ((isHolOfWeight_coeffMap (c := fun _ g ↦ ⟨⟨(·.1.1 g), by simp⟩, by simp⟩) t (fun _ ↦ ⟨x.1, by
+    ((isHolOfWeight_coeffMap (c := fun _ g ↦ ⟨⟨(·.val.val g), by simp⟩,
+        by simp⟩) t (fun _ ↦ ⟨x.1, by
     have ⟨(a, b), m⟩ := exists_max fun (a, b) ↦
       ite (l.dsAction.E a b l.dsGenerator = 0) 0 (o b - o a)
     by_contra; have := casimir_bound hg.isUnitaryCasimirGe_dsAction.1

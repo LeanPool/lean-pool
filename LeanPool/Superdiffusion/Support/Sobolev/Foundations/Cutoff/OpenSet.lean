@@ -50,7 +50,7 @@ theorem exists_contDiff_one_on_compact_tsupport_subset
   have hlocal : ∀ x : K, ∃ d : ℝ, 0 < d ∧ Euclidean.closedBall (x : E) d ⊆ U := by
     intro x
     obtain ⟨d, hd, hdU⟩ :=
-      Euclidean.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hKU x.2))
+      Euclidean.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hKU x.property))
     exact ⟨d, hd, hdU⟩
   choose d hd_pos hdU using hlocal
   let b : (x : K) → ContDiffBump (toEuclidean (x : E)) := fun x =>

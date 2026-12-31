@@ -328,8 +328,8 @@ def capAux {Z : Type*} [TopologicalSpace Z]
   | 0 => ⟨fun _ => 0, by rw [capR_zero]; exact h0⟩
   | n + 1 =>
     ⟨Function.update (capAux π m hsup h0 n).val n
-        (cap_exists_ext π m hsup (capAux π m hsup h0 n).2).choose,
-     (cap_exists_ext π m hsup (capAux π m hsup h0 n).2).choose_spec⟩
+        (cap_exists_ext π m hsup (capAux π m hsup h0 n).property).choose,
+     (cap_exists_ext π m hsup (capAux π m hsup h0 n).property).choose_spec⟩
 
 /-- The diagonal bound. -/
 def capBound {Z : Type*} [TopologicalSpace Z]
@@ -350,7 +350,7 @@ theorem capAux_eq {Z : Type*} [TopologicalSpace Z]
     intro i hi
     have hval : (capAux π m hsup h0 (n + 1)).val
         = Function.update (capAux π m hsup h0 n).val n
-            (cap_exists_ext π m hsup (capAux π m hsup h0 n).2).choose := rfl
+            (cap_exists_ext π m hsup (capAux π m hsup h0 n).property).choose := rfl
     rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h
     · rw [hval, Function.update_of_ne (by omega)]
       exact ih i h
@@ -366,7 +366,8 @@ theorem cap_exists_bound {Z : Type*} [TopologicalSpace Z]
     {c : ℝ≥0∞} (h0 : c < m (capKernel π)) :
     ∃ β : ℕ → ℕ, ∀ n, c < m (capW π β n) := by
   refine ⟨capBound π m hsup h0, fun n => ?_⟩
-  have h1 : c < m (capR π (capAux π m hsup h0 n).val n) := (capAux π m hsup h0 n).2
+  have h1 : c < m (capR π (capAux π m hsup h0 n).val n) :=
+    (capAux π m hsup h0 n).property
   have h2 : capR π (capAux π m hsup h0 n).val n
       = capR π (capBound π m hsup h0) n :=
     capR_congr π fun i hi => capAux_eq π m hsup h0 n i hi

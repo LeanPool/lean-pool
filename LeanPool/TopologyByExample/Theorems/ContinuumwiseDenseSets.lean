@@ -49,7 +49,7 @@ def CountableLinearCover.ofRealInjection {X : Type*} [TopologicalSpace X] [Compa
   piece _ := univ
   compact _ := isCompact_univ
   covers _ := ⟨0, mem_univ _⟩
-  coordinate _ := g.comp ⟨Subtype.val, continuous_subtype_val⟩
+  coordinate _ := g.comp ⟨Subtype.val, continuous_subtypeVal⟩
   injective _ := hg.comp Subtype.val_injective
 
 namespace CountableLinearCover
@@ -75,7 +75,7 @@ theorem rationalSet_meets_subcontinuum {S : Set X} (hSc : IsCompact S)
     fun he ↦ hab₀ (congrArg Subtype.val he)⟩⟩
   let : ConnectedSpace S := ⟨inferInstance⟩
   have hclosed (n : ℕ) : IsClosed (Subtype.val ⁻¹' D.piece n : Set S) :=
-    (D.compact n).isClosed.preimage continuous_subtype_val
+    (D.compact n).isClosed.preimage continuous_subtypeVal
   have hcover : (⋃ n, Subtype.val ⁻¹' D.piece n : Set S) = univ := by
     apply eq_univ_of_forall
     intro z
@@ -97,7 +97,7 @@ theorem rationalSet_meets_subcontinuum {S : Set X} (hSc : IsCompact S)
     exact (Metric.mem_closedBall.mp (hC z.property)).trans_lt hre
   let j : C → D.piece n := fun z ↦ ⟨z.val.val, hmem z⟩
   have hj : Continuous j :=
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+    (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   let g : C → ℝ := fun z ↦ D.coordinate n (j z)
   have hg : Continuous g := (D.coordinate n).continuous.comp hj
   have hginj : Function.Injective g := by

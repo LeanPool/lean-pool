@@ -42,6 +42,36 @@ namespace AtiyahSinger
 open Bundle
 open scoped Manifold ContDiff TensorProduct
 
+private theorem totalSpaceMk_isInducing_of_trivialization
+    {Base K : Type*} [TopologicalSpace Base] [NormedAddCommGroup K] [NormedSpace ℂ K]
+    {Fiber : Base → Type*} [∀ x, NormedAddCommGroup (Fiber x)] [∀ x, NormedSpace ℂ (Fiber x)]
+    [TopologicalSpace (TotalSpace K Fiber)] {z : Base} [FiniteDimensional ℂ (Fiber z)]
+    (t : Trivialization K (π K Fiber)) [t.IsLinear ℂ] (hp : z ∈ t.baseSet) :
+    Topology.IsInducing (@TotalSpace.mk Base K Fiber z) := by
+  let L := (t.linearEquivAt ℂ z hp).toContinuousLinearEquiv
+  have hs (v : Fiber z) :
+      (⟨z, v⟩ : TotalSpace K Fiber) ∈ t.source :=
+    t.mem_source.mpr hp
+  have hc : Continuous (@TotalSpace.mk Base K Fiber z) := by
+    rw [t.toOpenPartialHomeomorph.continuous_iff_continuous_comp_left
+      (Set.eq_univ_of_forall hs)]
+    apply ((continuous_const (y := z)).prodMk L.continuous).congr
+    intro v
+    have hv : t ⟨z, v⟩ = (z, L v) :=
+      Prod.ext (t.proj_toFun _ (hs v)) rfl
+    exact hv.symm
+  apply Topology.IsInducing.of_codRestrict hs
+  have htc : Continuous (fun w : t.source ↦ t w.val) :=
+    continuousOn_iff_continuous_domRestrict.mp t.toOpenPartialHomeomorph.continuousOn
+  apply Topology.IsInducing.of_comp (hc.codRestrict hs) htc
+  have heq : (t ∘ @TotalSpace.mk Base K Fiber z) =
+      (Prod.mk z ∘ L) := by
+    funext v
+    exact Prod.ext (t.proj_toFun _ (hs v)) rfl
+  change Topology.IsInducing (t ∘ @TotalSpace.mk Base K Fiber z)
+  rw [heq]
+  exact (isInducing_prodMkRight z).comp L.toHomeomorph.isInducing
+
 variable {n m r s : ℕ} {M N : Type*}
   [TopologicalSpace M] [TopologicalSpace N]
   (E : M → Type*) (F : N → Type*)
@@ -354,29 +384,7 @@ theorem exists_externalTensorBundle :
       VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin r)) E z.1
     let : FiniteDimensional ℂ (F z.2) :=
       VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin s)) F z.2
-    let L := ((t p).linearEquivAt ℂ z hp).toContinuousLinearEquiv
-    have hs (v : externalTensorFiber E F z) :
-        (⟨z, v⟩ : TotalSpace K (externalTensorFiber E F)) ∈ (t p).source :=
-      (t p).mem_source.mpr hp
-    have hc : Continuous (@TotalSpace.mk (M × N) K (externalTensorFiber E F) z) := by
-      rw [(t p).toOpenPartialHomeomorph.continuous_iff_continuous_comp_left
-        (Set.eq_univ_of_forall hs)]
-      apply ((continuous_const (y := z)).prodMk L.continuous).congr
-      intro v
-      have hv : t p ⟨z, v⟩ = (z, L v) :=
-        Prod.ext ((t p).proj_toFun _ (hs v)) rfl
-      exact hv.symm
-    apply Topology.IsInducing.of_codRestrict hs
-    have htc : Continuous (fun w : (t p).source ↦ t p w.val) :=
-      continuousOn_iff_continuous_domRestrict.mp (t p).toOpenPartialHomeomorph.continuousOn
-    apply Topology.IsInducing.of_comp (hc.codRestrict hs) htc
-    have heq : (t p ∘ @TotalSpace.mk (M × N) K (externalTensorFiber E F) z) =
-        (Prod.mk z ∘ L) := by
-      funext v
-      exact Prod.ext ((t p).proj_toFun _ (hs v)) rfl
-    change Topology.IsInducing (t p ∘ @TotalSpace.mk (M × N) K (externalTensorFiber E F) z)
-    rw [heq]
-    exact (isInducing_prodMkRight z).comp L.toHomeomorph.isInducing
+    exact totalSpaceMk_isInducing_of_trivialization (t p) hp
   let hB : FiberBundle K (externalTensorFiber E F) := {
     totalSpaceMk_isInducing' := hinducing
     trivializationAtlas' := Set.range t
@@ -488,6 +496,24 @@ variable {E F}
   (h : SmoothHermitianMetric (n := n) (r := r) E)
   (k : SmoothHermitianMetric (n := m) (r := s) F)
 
+-- The temporary factor norms construct the positive algebraic core.
+@[instance_reducible]
+private def externalTensorMetricCore (z : M × N) :
+    InnerProductSpace.Core ℂ (externalTensorFiber E F z) := by
+  let ce := h.toCore z.1
+  let cf := k.toCore z.2
+  let me : Module ℂ (E z.1) := inferInstance
+  let mf : Module ℂ (F z.2) := inferInstance
+  let : NormedAddCommGroup (E z.1) := ce.toNormedAddCommGroup
+  let : Module ℂ (E z.1) := me
+  let : InnerProductSpace ℂ (E z.1) := InnerProductSpace.ofCore ce.toCore
+  let : NormedAddCommGroup (F z.2) := cf.toNormedAddCommGroup
+  let : Module ℂ (F z.2) := mf
+  let : InnerProductSpace ℂ (F z.2) := InnerProductSpace.ofCore cf.toCore
+  let : NormedAddCommGroup (E z.1 ⊗[ℂ] F z.2) := TensorProduct.instNormedAddCommGroup
+  let : InnerProductSpace ℂ (E z.1 ⊗[ℂ] F z.2) := TensorProduct.instInnerProductSpace
+  exact InnerProductSpace.toCore (𝕜 := ℂ) (E := E z.1 ⊗[ℂ] F z.2)
+
 /-- The product of the two specified forms defines the unique smooth tensor metric. -/
 theorem existsUnique_externalTensorMetric :
     letI := euclideanProductChartedSpace (n := n) (m := m) M N
@@ -522,21 +548,7 @@ theorem existsUnique_externalTensorMetric :
   let T := externalTensorFiber E F
   let K := EuclideanSpace ℂ (Fin (r * s))
   let I := 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + m)))
-  -- The temporary factor norms construct only the positive algebraic core, not a new bundle norm.
-  let core (z : M × N) : InnerProductSpace.Core ℂ (T z) := by
-      let ce := h.toCore z.1
-      let cf := k.toCore z.2
-      let me : Module ℂ (E z.1) := inferInstance
-      let mf : Module ℂ (F z.2) := inferInstance
-      let : NormedAddCommGroup (E z.1) := ce.toNormedAddCommGroup
-      let : Module ℂ (E z.1) := me
-      let : InnerProductSpace ℂ (E z.1) := InnerProductSpace.ofCore ce.toCore
-      let : NormedAddCommGroup (F z.2) := cf.toNormedAddCommGroup
-      let : Module ℂ (F z.2) := mf
-      let : InnerProductSpace ℂ (F z.2) := InnerProductSpace.ofCore cf.toCore
-      let : NormedAddCommGroup (E z.1 ⊗[ℂ] F z.2) := TensorProduct.instNormedAddCommGroup
-      let : InnerProductSpace ℂ (E z.1 ⊗[ℂ] F z.2) := TensorProduct.instInnerProductSpace
-      exact InnerProductSpace.toCore (𝕜 := ℂ) (E := E z.1 ⊗[ℂ] F z.2)
+  let core := externalTensorMetricCore h k
   have hpure (z : M × N) (a c : E z.1) (b d : F z.2) :
       (core z).inner (a ⊗ₜ[ℂ] b) (c ⊗ₜ[ℂ] d) =
         h.pairing z.1 a c * k.pairing z.2 b d := by

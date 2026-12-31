@@ -181,7 +181,7 @@ theorem plainCoupledFourierODE_existsUnique (N D : ℕ) (ν ρ : ℝ) (hρ : 0 <
     (hv_bdd : ∃ V : ℝ, ∀ t ∈ Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (hv_meas : Measurable (fun p : Icc a b × Vec 2 => v p.1 p.2))
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA_meas : ∀ i i' d, Measurable (fun p : Icc a b × Vec 2 => A i i' d p.1 p.2))
     (hA_fin : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)

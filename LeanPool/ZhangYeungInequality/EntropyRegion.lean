@@ -85,7 +85,7 @@ noncomputable def entropyFnN
     {n : ℕ} {S : Fin n → Type u}
     [∀ i, MeasurableSpace (S i)]
     (X : ∀ i : Fin n, Ω → S i) (μ : Measure Ω) : Finset (Fin n) → ℝ :=
-  fun α => H[(fun ω : Ω => fun i : α => X i.1 ω); μ]
+  fun α => H[(fun ω : Ω => fun i : α => X i.val ω); μ]
 
 /--
 The original four-variable entropy function surface, now as the `n = 4` specialization
@@ -157,22 +157,22 @@ theorem entropyFnN_restrictFirstFour
   let : ∀ i, Fintype (S i) := fun i => Fintype.ofFinite (S i)
   ext α
   let e : Fin 4 ↪ Fin n := Fin.castLEEmb hn
-  let π : (∀ j : α.map e, S j.1) → (∀ i : α, S (e i.1)) :=
-    fun g i => g ⟨e i.1, (Finset.mem_map' e).2 i.2⟩
+  let π : (∀ j : α.map e, S j.val) → (∀ i : α, S (e i.val)) :=
+    fun g i => g ⟨e i.val, (Finset.mem_map' e).2 i.property⟩
   have hπ : Function.Injective π := by
     intro g₁ g₂ hMapEq
     funext j
-    obtain ⟨i, hi, hij⟩ := Finset.mem_map.mp j.2
+    obtain ⟨i, hi, hij⟩ := Finset.mem_map.mp j.property
     have hValueEq : g₁ ⟨e i, by simpa using (Finset.mem_map' e).2 hi⟩ =
         g₂ ⟨e i, by simpa using (Finset.mem_map' e).2 hi⟩ :=
       congrFun hMapEq ⟨i, hi⟩
     have hj : j = ⟨e i, by simpa using (Finset.mem_map' e).2 hi⟩ := Subtype.ext hij.symm
     cases hj
     simpa using hValueEq
-  have h_meas : Measurable (fun ω : Ω => fun j : α.map e => X j.1 ω) :=
-    Measurable.of_eval (fun j => hX j.1)
-  change H[(fun ω : Ω => fun j : α.map e => X j.1 ω); μ] =
-    H[(fun ω : Ω => fun i : α => X (e i.1) ω); μ]
+  have h_meas : Measurable (fun ω : Ω => fun j : α.map e => X j.val ω) :=
+    Measurable.of_eval (fun j => hX j.val)
+  change H[(fun ω : Ω => fun j : α.map e => X j.val ω); μ] =
+    H[(fun ω : Ω => fun i : α => X (e i.val) ω); μ]
   simpa [π, Function.comp_def] using (entropy_comp_of_injective μ h_meas π hπ).symm
 
 /-- Entropic points remain entropic after restriction to the first four coordinates. -/

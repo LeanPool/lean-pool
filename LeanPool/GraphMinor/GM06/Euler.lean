@@ -237,13 +237,13 @@ theorem isPreconnected_sdiff_bd_of_isOpen (hS : IsClosedDiscSpace S) {O : Set S}
     have hP_open : IsOpen (φ ⁻¹' O) := hO.preimage φ.continuous
     rw [isOpen_induced_iff] at hP_open
     obtain ⟨W, hW_open, hW_eq⟩ := hP_open
-    have hcW : c.1 ∈ W := by
+    have hcW : c.val ∈ W := by
       have : c ∈ Subtype.val ⁻¹' W := by rwa [hW_eq]
       exact this
-    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hW_open c.1 hcW
-    let B : Set ClosedUnitDisc := Subtype.val ⁻¹' Metric.ball c.1 δ
-    have hB_open : IsOpen B := Metric.isOpen_ball.preimage continuous_subtype_val
-    let U_open : Set EuclideanPlane := Metric.ball c.1 δ ∩ OpenUnitDisc
+    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hW_open c.val hcW
+    let B : Set ClosedUnitDisc := Subtype.val ⁻¹' Metric.ball c.val δ
+    have hB_open : IsOpen B := Metric.isOpen_ball.preimage continuous_subtypeVal
+    let U_open : Set EuclideanPlane := Metric.ball c.val δ ∩ OpenUnitDisc
     have hU_sub : U_open ⊆ ClosedUnitDisc :=
       fun y hy => Metric.ball_subset_closedBall hy.2
     let B_int : Set ClosedUnitDisc := Subtype.val ⁻¹' U_open
@@ -257,8 +257,8 @@ theorem isPreconnected_sdiff_bd_of_isOpen (hS : IsClosedDiscSpace S) {O : Set S}
       constructor
       · rintro ⟨⟨y, hy, rfl⟩, hq_bd⟩
         refine ⟨y, ⟨hy, ?_⟩, rfl⟩
-        have hle : ‖y.1‖ ≤ 1 := mem_closedBall_zero_iff.mp y.2
-        have hne : ‖y.1‖ ≠ 1 := by
+        have hle : ‖y.val‖ ≤ 1 := mem_closedBall_zero_iff.mp y.property
+        have hne : ‖y.val‖ ≠ 1 := by
           intro h1
           apply hq_bd
           rw [← hbd_img]
@@ -270,13 +270,13 @@ theorem isPreconnected_sdiff_bd_of_isOpen (hS : IsClosedDiscSpace S) {O : Set S}
         rintro ⟨z, hz, hφz⟩
         have hzy : z = y := φ.injective hφz
         subst hzy
-        have h1 : ‖z.1‖ < 1 := by simpa [OpenUnitDisc] using hy2
-        have h2 : ‖z.1‖ = 1 := by simpa [UnitCircle] using hz
+        have h1 : ‖z.val‖ < 1 := by simpa [OpenUnitDisc] using hy2
+        have h2 : ‖z.val‖ = 1 := by simpa [UnitCircle] using hz
         linarith
     refine ⟨φ '' B, φ.isOpenMap _ hB_open, ⟨c, Metric.mem_ball_self hδ, φ.apply_symm_apply x⟩,
       ?_, ?_⟩
     · rintro _ ⟨y, hy, rfl⟩
-      have hyW : y.1 ∈ W := hball hy
+      have hyW : y.val ∈ W := hball hy
       have hyP : y ∈ φ ⁻¹' O := by rw [← hW_eq]; exact hyW
       exact hyP
     · rw [hZ_diff]
@@ -1508,10 +1508,10 @@ theorem dual_region_injective_on_V (hS : IsClosedDiscSpace S) {G G_dual : Drawin
     (hDual_bd : IsDualPointSet (bd S) (G.V ∩ bd S) (G_dual.V ∩ bd S))
     (edgeEquiv : G.E ≃ G_dual.E)
     (hedge : ∀ e : G.E,
-      ((edgeEquiv e).1 ∩ G.U = (edgeEquiv e).1 ∩ e.1) ∧
-      (e.1 ∩ G_dual.U = e.1 ∩ (edgeEquiv e).1) ∧
-      ((edgeEquiv e).1 ∩ e.1).ncard = 1 ∧
-      (∀ r' ∈ G_dual.R, G_dual.EdgeRegionIncident (edgeEquiv e).1 r' → (r' ∩ e.1).Nonempty)) :
+      ((edgeEquiv e).val ∩ G.U = (edgeEquiv e).val ∩ e.val) ∧
+      (e.val ∩ G_dual.U = e.val ∩ (edgeEquiv e).val) ∧
+      ((edgeEquiv e).val ∩ e.val).ncard = 1 ∧
+      (∀ r' ∈ G_dual.R, G_dual.EdgeRegionIncident (edgeEquiv e).val r' → (r' ∩ e.val).Nonempty)) :
     ∀ v₁ ∈ G.V, ∀ v₂ ∈ G.V,
       connectedComponentIn (univ \ G_dual.U) v₁ = connectedComponentIn (univ \ G_dual.U) v₂ →
         v₁ = v₂ := by
@@ -1530,11 +1530,11 @@ theorem dual_region_injective_on_V (hS : IsClosedDiscSpace S) {G G_dual : Drawin
       exact region_subset hr hvr (G.V_subset_U hv)
     · obtain ⟨e', he', hve'⟩ := G_dual.exists_edge_of_mem hvU hvVd
       let e := edgeEquiv.symm ⟨e', he'⟩
-      have he_eq : (edgeEquiv e).1 = e' :=
+      have he_eq : (edgeEquiv e).val = e' :=
         congrArg Subtype.val (edgeEquiv.apply_symm_apply ⟨e', he'⟩)
-      have hmem : v ∈ (edgeEquiv e).1 ∩ G.U := ⟨he_eq ▸ hve', G.V_subset_U hv⟩
+      have hmem : v ∈ (edgeEquiv e).val ∩ G.U := ⟨he_eq ▸ hve', G.V_subset_U hv⟩
       rw [(hedge e).1] at hmem
-      exact (e.2.2.1 hmem.2).2 hv
+      exact (e.property.2.1 hmem.2).2 hv
   let compV : S → Set S := fun v => connectedComponentIn (univ \ G_dual.U) v
   have hcompV_mem : ∀ {v : S}, v ∈ G.V → compV v ∈ G_dual.R ∧ v ∈ compV v := by
     intro v hv
@@ -1545,16 +1545,16 @@ theorem dual_region_injective_on_V (hS : IsClosedDiscSpace S) {G G_dual : Drawin
     by_cases hex : ∃ e' ∈ G_dual.E, G_dual.EdgeRegionIncident e' r_dual
     · obtain ⟨e', he', hinc⟩ := hex
       let e := edgeEquiv.symm ⟨e', he'⟩
-      have he_eq : (edgeEquiv e).1 = e' :=
+      have he_eq : (edgeEquiv e).val = e' :=
         congrArg Subtype.val (edgeEquiv.apply_symm_apply ⟨e', he'⟩)
       obtain ⟨_, he2, he3, he4⟩ := hedge e
       rw [he_eq] at he2 he3 he4
-      obtain ⟨γ, hγ, h0, h1, hinj, himg, _, _⟩ := exists_edge_param_isLink G e.2
+      obtain ⟨γ, hγ, h0, h1, hinj, himg, _, _⟩ := exists_edge_param_isLink G e.property
       obtain ⟨p, hp_eq⟩ := ncard_eq_one.mp he3
-      have hp_mem : p ∈ e' ∩ e.1 := by rw [hp_eq]; exact mem_singleton p
+      have hp_mem : p ∈ e' ∩ e.val := by rw [hp_eq]; exact mem_singleton p
       have hp_e' : p ∈ e' := hp_mem.1
-      have hp_e : p ∈ e.1 := hp_mem.2
-      have he_GdU : e.1 ∩ G_dual.U = {p} := by rw [he2, inter_comm, hp_eq]
+      have hp_e : p ∈ e.val := hp_mem.2
+      have he_GdU : e.val ∩ G_dual.U = {p} := by rw [he2, inter_comm, hp_eq]
       rw [← himg] at hp_e
       obtain ⟨t₀, ht₀, rfl⟩ := hp_e
       have hIco_sub : γ '' Ico 0 t₀ ⊆ univ \ G_dual.U := by
@@ -1564,7 +1564,7 @@ theorem dual_region_injective_on_V (hS : IsClosedDiscSpace S) {G G_dual : Drawin
         · subst ht0; exact disjoint_left.mp hdisj_V_U h0 htU
         · have ht_Ioo : t ∈ Ioo (0 : unitInterval) 1 :=
             ⟨unitInterval.pos_iff_ne_zero.mpr ht0, ht.2.trans ht₀.2⟩
-          have hmem : γ t ∈ e.1 ∩ G_dual.U := ⟨himg ▸ mem_image_of_mem γ ht_Ioo, htU⟩
+          have hmem : γ t ∈ e.val ∩ G_dual.U := ⟨himg ▸ mem_image_of_mem γ ht_Ioo, htU⟩
           rw [he_GdU, mem_singleton_iff] at hmem
           exact ht.2.ne (hinj ht_Ioo ht₀ hmem)
       have hIco_comp : γ '' Ico 0 t₀ ⊆ compV (γ 0) :=
@@ -1577,7 +1577,7 @@ theorem dual_region_injective_on_V (hS : IsClosedDiscSpace S) {G G_dual : Drawin
         · subst ht1; exact disjoint_left.mp hdisj_V_U h1 htU
         · have ht_Ioo : t ∈ Ioo (0 : unitInterval) 1 :=
             ⟨ht₀.1.trans ht.1, unitInterval.lt_one_iff_ne_one.mpr ht1⟩
-          have hmem : γ t ∈ e.1 ∩ G_dual.U := ⟨himg ▸ mem_image_of_mem γ ht_Ioo, htU⟩
+          have hmem : γ t ∈ e.val ∩ G_dual.U := ⟨himg ▸ mem_image_of_mem γ ht_Ioo, htU⟩
           rw [he_GdU, mem_singleton_iff] at hmem
           exact ht.1.ne' (hinj ht_Ioo ht₀ hmem)
       have hIoc_comp : γ '' Ioc t₀ 1 ⊆ compV (γ 1) :=

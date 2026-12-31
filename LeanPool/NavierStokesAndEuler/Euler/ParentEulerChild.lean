@@ -56,7 +56,7 @@ theorem transformedForce_continuous
   have hr : Continuous r := hY.const_smul A.ell⁻¹
   have hI₀ : Continuous (fun q : Icc (0 : ℝ) A.T × Space => A.inverse.field q.1 q.2) := by
     have hc : Continuous (fun q : Icc (0 : ℝ) A.T × Space => ((q.1 : ℝ),q.2)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
     have h := (A.inverse.realField_joint_continuous A.T A.T_pos.le).comp
       hc
     simpa only [Function.comp_def,Function.uncurry_def,SmoothTimeField.realField_apply] using h

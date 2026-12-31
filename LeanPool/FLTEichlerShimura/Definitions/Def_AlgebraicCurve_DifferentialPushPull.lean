@@ -116,7 +116,7 @@ theorem traceAlong_smul_pullbackAlong (φ : F →ₐ[K] F') (h : SeparableAlong 
   have : Algebra.IsSeparable F F' := h
   have : Algebra.FormallyEtale F F' := Algebra.FormallyEtale.of_isSeparable F F'
   rw [traceAlong, dite_eq_left h]
-  simp only [LinearMap.coe_restrictScalars, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_restrictScalars, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     Function.comp_apply]
   have hsymm : (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K F F').symm
       (u • pullbackAlong φ ω) = u ⊗ₜ ω := by

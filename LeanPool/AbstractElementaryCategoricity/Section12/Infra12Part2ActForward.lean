@@ -96,7 +96,7 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
   let P : Set (d.Vertex Finset.univ) := ⋃ i, Set.range (rb i).pos
   have hPμ : #P < μ := by
     refine (Cardinal.mk_iUnion_le _).trans_lt (Cardinal.mul_lt_of_lt hμ0.le ha ?_)
-    exact (ciSup_le' fun i => (Cardinal.lt_aleph0_of_finite _).le).trans_lt hμ0
+    exact (ciSup_le' fun i => (Cardinal.mk_lt_aleph0 _).le).trans_lt hμ0
   -- an unoccupied convex strip in the top-only tile (aec.tex 4784)
   obtain ⟨V, hVc, hVcard, hVP, hVtop⟩ := infra_12_2_fw_strip d htop μ hμ0.le hdTop P hPμ
   have hrbV : ∀ i k, (rb i).pos k ∉ V := fun i k hk =>

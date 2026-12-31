@@ -541,13 +541,13 @@ private lemma exp_add_lattice_ne_one (τ : ℍ) {z : ℂ} (hz : z ∉ (Lτ τ).l
 private lemma qpow_qz_eq (τ : ℍ) (z : ℂ) (k : ℕ) :
     q τ ^ (k + 1) * exp (2 * (π : ℂ) * I * z)
       = exp (2 * (π : ℂ) * I * ((((k : ℤ) + 1 : ℤ) : ℂ) * (τ : ℂ) + z)) := by
-  rw [q_eq, ← Complex.exp_nat_mul, ← Complex.exp_add]
+  rw [q_eq, ← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1; push_cast; ring
 
 private lemma qpow_qzinv_eq (τ : ℍ) (z : ℂ) (k : ℕ) :
     q τ ^ (k + 1) * (exp (2 * (π : ℂ) * I * z))⁻¹
       = exp (2 * (π : ℂ) * I * ((((k : ℤ) + 1 : ℤ) : ℂ) * (τ : ℂ) + (-z))) := by
-  rw [q_eq, ← Complex.exp_nat_mul, ← Complex.exp_neg, ← Complex.exp_add]
+  rw [q_eq, ← Complex.exp_natCast_mul, ← Complex.exp_neg, ← Complex.exp_add]
   congr 1; push_cast; ring
 
 private lemma qProd_qz_ne_zero (τ : ℍ) {z : ℂ} (hz : z ∉ (Lτ τ).lattice) :
@@ -591,22 +591,23 @@ private lemma φfun_ne_zero (τ : ℍ) {z : ℂ} (hz : z ∉ (Lτ τ).lattice) :
 /-- `σ'(0) = 1` from the normalisation `σ(z) = z·∏(…)` with the product `→ 1` at `0`. -/
 private lemma deriv_weierstrassSigma_zero (L : PeriodPair) : deriv L.weierstrassSigma 0 = 1 := by
   have hPdiff : Differentiable ℂ
-      (fun z => ∏' l : {l : L.lattice // l ≠ 0}, PeriodPair.weierstrassSigmaTerm z (l.1 : ℂ)) := by
+      (fun z =>
+        ∏' l : {l : L.lattice // l ≠ 0}, PeriodPair.weierstrassSigmaTerm z (l.val : ℂ)) := by
     rw [← differentiableOn_univ]
     refine (L.hasProdLocallyUniformly_weierstrassSigmaTerm.hasProdLocallyUniformlyOn
       |>.differentiableOn) (.of_forall fun _ => ?_) isOpen_univ
     simpa only [ne_eq, Finset.prod_fn] using DifferentiableOn.finsetProd (fun i _ =>
       (by unfold PeriodPair.weierstrassSigmaTerm; fun_prop :
-        DifferentiableOn ℂ (fun z => PeriodPair.weierstrassSigmaTerm z (i.1 : ℂ)) _))
+        DifferentiableOn ℂ (fun z => PeriodPair.weierstrassSigmaTerm z (i.val : ℂ)) _))
   have hP0 : (∏' l : {l : L.lattice // l ≠ 0},
-      PeriodPair.weierstrassSigmaTerm (0 : ℂ) (l.1 : ℂ)) = 1 := by
+      PeriodPair.weierstrassSigmaTerm (0 : ℂ) (l.val : ℂ)) = 1 := by
     rw [show (fun l : {l : L.lattice // l ≠ 0} =>
-        PeriodPair.weierstrassSigmaTerm (0 : ℂ) (l.1 : ℂ)) = fun _ => (1 : ℂ) from
+        PeriodPair.weierstrassSigmaTerm (0 : ℂ) (l.val : ℂ)) = fun _ => (1 : ℂ) from
       funext (fun l => by simp [PeriodPair.weierstrassSigmaTerm]), tprod_one]
   have hd : HasDerivAt L.weierstrassSigma
-      (1 * (∏' l : {l : L.lattice // l ≠ 0}, PeriodPair.weierstrassSigmaTerm (0 : ℂ) (l.1 : ℂ))
+      (1 * (∏' l : {l : L.lattice // l ≠ 0}, PeriodPair.weierstrassSigmaTerm (0 : ℂ) (l.val : ℂ))
         + 0 * deriv (fun z => ∏' l : {l : L.lattice // l ≠ 0},
-            PeriodPair.weierstrassSigmaTerm z (l.1 : ℂ)) 0) 0 :=
+            PeriodPair.weierstrassSigmaTerm z (l.val : ℂ)) 0) 0 :=
     (hasDerivAt_id (0 : ℂ)).mul (hPdiff 0).hasDerivAt
   rw [hd.deriv, hP0]; ring
 
@@ -693,7 +694,7 @@ theorem weierstrassSigma_Lτ (τ : ℍ) (z : ℂ) :
     (((differentiable_φfun τ).analyticAt w).meromorphicAt).div
       (((differentiable_gfun τ).analyticAt w).meromorphicAt)
   have hHell : (Lτ τ).IsEllipticWith H :=
-    ⟨hHmero, fun w l => hfun_add_lattice τ (l : ℂ) l.2 w⟩
+    ⟨hHmero, fun w l => hfun_add_lattice τ (l : ℂ) l.property w⟩
   -- `H` has order `0` everywhere.
   have hgmero : ∀ w, MeromorphicAt (gfun τ) w :=
     fun w => ((differentiable_gfun τ).analyticAt w).meromorphicAt

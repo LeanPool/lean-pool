@@ -88,16 +88,16 @@ theorem isSparse_insert_root_biUnion
     stoppingChildren_pairwiseDisjoint f monitor I hlam
   by_cases hC : C.Nonempty
   · let ι := {K : RealInterval // K ∈ C}
-    let F : ι → Set RealInterval := fun K ↦ ↑(R K.1)
-    let U : ι → Set ℝ := fun K ↦ K.1.carrier
+    let F : ι → Set RealInterval := fun K ↦ ↑(R K.val)
+    let U : ι → Set ℝ := fun K ↦ K.val.carrier
     let _ : Nonempty ι := Set.nonempty_coe_sort.mpr (by exact hC)
     have hFsparse : ∀ K : ι, IsSparse (1 / 4) (F K) := fun K ↦
-      hRsparse K.1 K.2
+      hRsparse K.val K.property
     have hFU : ∀ K : ι, ∀ J ∈ F K, J.carrier ⊆ U K := fun K J hJ ↦
-      hRsub K.1 K.2 J hJ
+      hRsub K.val K.property J hJ
     have hU : (Set.univ : Set ι).PairwiseDisjoint U := by
       intro K hKu L hLu hKL
-      exact hCdisj K.2 L.2 (fun h ↦ hKL (Subtype.ext h))
+      exact hCdisj K.property L.property (fun h ↦ hKL (Subtype.ext h))
     have hBsparse : IsSparse (1 / 4) (↑B : Set RealInterval) := by
       have hu := IsSparse.iUnion_of_disjoint_carriers F U hU hFU hFsparse
       convert hu using 1
@@ -108,54 +108,54 @@ theorem isSparse_insert_root_biUnion
         exact Set.mem_iUnion_of_mem ⟨K, hK⟩ hJR
       · intro hJ
         obtain ⟨K, hJR⟩ := Set.mem_iUnion.mp hJ
-        exact Finset.mem_biUnion.mpr ⟨K.1, K.2, hJR⟩
+        exact Finset.mem_biUnion.mpr ⟨K.val, K.property, hJR⟩
     rcases hBsparse with ⟨heta0, heta1, E, hEmeas, hEsub, hEdisj, hEmass⟩
     let Uchildren : Set ℝ := ⋃ K ∈ C, K.carrier
     let E' : {J : RealInterval // J ∈ (↑(insert I B) : Set RealInterval)} → Set ℝ :=
-      fun J ↦ if hJI : J.1 = I then I.carrier \ Uchildren
-        else E ⟨J.1, (Finset.mem_insert.mp J.2).resolve_left hJI⟩
+      fun J ↦ if hJI : J.val = I then I.carrier \ Uchildren
+        else E ⟨J.val, (Finset.mem_insert.mp J.property).resolve_left hJI⟩
     refine ⟨heta0, heta1, E', ?_, ?_, ?_, ?_⟩
     · intro J
-      by_cases hJI : J.1 = I
+      by_cases hJI : J.val = I
       · simp only [dite_eq_left hJI, E']
         exact I.measurableSet_carrier.diff
           (Finset.measurableSet_biUnion C fun K _ ↦ K.measurableSet_carrier)
       · simp only [dite_eq_right hJI, E']
         exact hEmeas _
     · intro J
-      by_cases hJI : J.1 = I
+      by_cases hJI : J.val = I
       · simp only [dite_eq_left hJI, E']
         simpa only [hJI] using (sdiff_subset : I.carrier \ Uchildren ⊆ I.carrier)
       · simp only [dite_eq_right hJI, E']
         exact hEsub _
     · intro J L hJL
-      by_cases hJI : J.1 = I
-      · have hLI : L.1 ≠ I := fun h ↦
+      by_cases hJI : J.val = I
+      · have hLI : L.val ≠ I := fun h ↦
           hJL (Subtype.ext (hJI.trans h.symm))
         simp only [dite_eq_left hJI, dite_eq_right hLI, E']
         apply Set.disjoint_left.mpr
         intro x hxroot hxL
-        have hLB : L.1 ∈ B := (Finset.mem_insert.mp L.2).resolve_left hLI
+        have hLB : L.val ∈ B := (Finset.mem_insert.mp L.property).resolve_left hLI
         obtain ⟨K, hK, hLK⟩ := Finset.mem_biUnion.mp hLB
         exact hxroot.2 (Set.mem_iUnion_of_mem K
-          (Set.mem_iUnion_of_mem hK (hRsub K hK L.1 hLK (hEsub _ hxL))))
-      · by_cases hLI : L.1 = I
+          (Set.mem_iUnion_of_mem hK (hRsub K hK L.val hLK (hEsub _ hxL))))
+      · by_cases hLI : L.val = I
         · simp only [dite_eq_right hJI, dite_eq_left hLI, E']
           apply Disjoint.symm
           apply Set.disjoint_left.mpr
           intro x hxroot hxJ
-          have hJB : J.1 ∈ B := (Finset.mem_insert.mp J.2).resolve_left hJI
+          have hJB : J.val ∈ B := (Finset.mem_insert.mp J.property).resolve_left hJI
           obtain ⟨K, hK, hJK⟩ := Finset.mem_biUnion.mp hJB
           exact hxroot.2 (Set.mem_iUnion_of_mem K
-            (Set.mem_iUnion_of_mem hK (hRsub K hK J.1 hJK (hEsub _ hxJ))))
+            (Set.mem_iUnion_of_mem hK (hRsub K hK J.val hJK (hEsub _ hxJ))))
         · simp only [dite_eq_right hJI, dite_eq_right hLI, E']
           apply hEdisj
           intro h
           apply hJL
           apply Subtype.ext
-          exact congrArg (fun z : {J : RealInterval // J ∈ (↑B : Set RealInterval)} ↦ z.1) h
+          exact congrArg (fun z : {J : RealInterval // J ∈ (↑B : Set RealInterval)} ↦ z.val) h
     · intro J
-      by_cases hJI : J.1 = I
+      by_cases hJI : J.val = I
       · simp only [dite_eq_left hJI, E']
         have hfour := stoppingMajorSubset_measure_ge_four_fifths f monitor I
           hf.integrableOn hm.integrableOn hlam
@@ -166,7 +166,7 @@ theorem isSparse_insert_root_biUnion
           exact hfour
         simpa only [hJI] using hquarter
       · simp only [dite_eq_right hJI, E']
-        exact hEmass ⟨J.1, (Finset.mem_insert.mp J.2).resolve_left hJI⟩
+        exact hEmass ⟨J.val, (Finset.mem_insert.mp J.property).resolve_left hJI⟩
   · have hCempty : C = ∅ := Finset.not_nonempty_iff_eq_empty.mp hC
     simp only [C] at hCempty
     have hs := root_insert_stoppingChildren_isSparse f monitor I hf hm hlam

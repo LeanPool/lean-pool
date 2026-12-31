@@ -612,7 +612,7 @@ noncomputable def singularHomologyULiftEquiv (R : Type) [CommRing R]
             Sigma.ι (fun _ ↦ F.obj R₁) s := by
         intro m s
         rw [← cancel_mono (PreservesCoproduct.iso F (fun _ ↦ R₁)).inv, Category.assoc,
-          Iso.hom_inv_id, Category.comp_id, PreservesCoproduct.inv_hom, ι_comp_sigmaComparison]
+          Iso.hom_inv_id, Category.comp_id, PreservesCoproduct.iso_inv, ι_comp_sigmaComparison]
       dsimp [isoObj, sigmaConst]
       rw [← Functor.map_comp_assoc]
       simp only [Sigma.ι_comp_map', Category.id_comp]

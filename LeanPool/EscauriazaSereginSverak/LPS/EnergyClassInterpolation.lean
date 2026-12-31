@@ -297,7 +297,7 @@ theorem lps_endpoint_branch_memLp_four
       _ < ⊤ := by
         apply ENNReal.mul_lt_top hKfinite
         simpa [N] using hEndpoint
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hLH.2.2.1]
   rw [show (ENNReal.ofReal (4 : ℝ)).toReal = 4 by norm_num]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hjoint.ne
@@ -474,7 +474,7 @@ theorem lps_finite_branch_memLp_four
   have hJoint : (∫⁻ z in Q, ‖u z‖ₑ ^ (4 : ℝ)) < ⊤ := by
     rw [hTonelli]
     exact lt_of_le_of_lt (lintegral_mono_ae hgoodSlice) hHolderFin
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num),
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) huMeas]
   rw [show (ENNReal.ofReal (4 : ℝ)).toReal = 4 by norm_num]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hJoint.ne

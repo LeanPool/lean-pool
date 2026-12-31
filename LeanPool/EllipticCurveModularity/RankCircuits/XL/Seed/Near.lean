@@ -140,7 +140,7 @@ lemma deep_apply (t : Finset (V K)) (n : ℕ) (v : V K) :
 
 open scoped Classical in
 lemma deep_nn (t : Finset (V K)) (n : ℕ) : 0 ≤ deep t n :=
-  fun v ↦ by simp only [Finsupp.coe_zero, Pi.zero_apply, deep_apply]; split <;> omega
+  fun v ↦ by simp only [FunLike.coe_zero, Pi.zero_apply, deep_apply]; split <;> omega
 
 open scoped Classical in
 @[simp] lemma deep_bad (t : Finset (V K)) (n : ℕ) : (deep t n).bad = t := by
@@ -197,10 +197,10 @@ lemma cancel (hx : Tight F.bad I x) (hy : y ∈ J.lat)
     (h : x * y ∈ D.lat (I + J + F)) : y ∈ D.lat (J+F) := by
   apply V.lat.mpr
   intro v
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   by_cases hv : v ∈ F.bad
   · have := (V.lat.mp h v).div (hx v hv)
-    rwa [Finsupp.add_apply,Finsupp.add_apply,
+    rwa [add_apply,add_apply,
       mul_div_cancel_left₀ _ (hx v hv).1, add_assoc, add_sub_cancel_left] at this
   exact (V.lat.mp hy v).mono (add_le_of_nonpos_right (not_lt.mp (mt D.mem_bad.mpr hv)))
 
@@ -293,13 +293,13 @@ lemma Away.move (h : Away F.bad J) (t : Finset (V K)) :
   have hat : ∀ v ∈ F.bad ∪ t, v.At ((-J) v) (if v ∈ F.bad then 1 else a v) := by
     intro v _
     split
-    · rw [Finsupp.neg_apply,h v ‹_›,neg_zero]
+    · rw [neg_apply,h v ‹_›,neg_zero]
       exact v.one_at
     · exact ha v
   obtain ⟨x,tight,le,close⟩ := approximate_tight hat F
   refine ⟨x,fun v hv ↦ ?_,fun v hv ↦ ?_,neg_le_iff_add_nonneg'.mp le⟩
   · simpa only [ite_eq_left hv] using close v (Finset.mem_union_left _ hv)
-  · rw [Finsupp.add_apply,(tight v (Finset.mem_union_right _ hv)).2]
+  · rw [add_apply,(tight v (Finset.mem_union_right _ hv)).2]
     simp
 
 end

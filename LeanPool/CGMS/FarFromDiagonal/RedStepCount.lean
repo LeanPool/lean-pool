@@ -83,7 +83,7 @@ private theorem far91_expexp_le_pow {k l m : ℕ} (hml : m < l) (hk : 0 < k)
     _ ≤ Real.exp ((m : ℝ) * Real.log (1 + 1 / 15)) :=
         Real.exp_le_exp.2 (by nlinarith [mul_le_mul_of_nonneg_left hln (Nat.cast_nonneg m :
           (0 : ℝ) ≤ m)])
-    _ = _ := by rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
 
 end CGMS
 

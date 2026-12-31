@@ -55,7 +55,7 @@ variable (A : WholeSpaceAnalyticData d)
 def partGreenPotentialL2 {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V) {f : Vec d → ℝ}
     (hf : Measurable f) {D : ℝ} (hD : 0 ≤ D) (hfD : ∀ x, |f x| ≤ D) : ScalarL2 V :=
   boundedMeasurableToScalarL2 hV
-    ((A.measurable_partGreenPotential hV hf hD hfD).comp measurable_subtype_coe)
+    ((A.measurable_partGreenPotential hV hf hD hfD).comp measurable_subtypeVal)
     (fun y ↦ A.abs_partGreenPotential_le hV hf hD hfD y)
 
 theorem partGreenPotentialL2_ae {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomain V)
@@ -65,7 +65,7 @@ theorem partGreenPotentialL2_ae {V : Set (Vec d)} (hV : IsOpenBoundedConvexDomai
   have hcoe : ⇑(A.partGreenPotentialL2 hV hf hD hfD) =ᵐ[volumeMeasureOn V]
       domainExtension (A.partGreenPotential hV f hf hD hfD ∘ Subtype.val) :=
     boundedMeasurableToScalarL2_coeFn hV
-      ((A.measurable_partGreenPotential hV hf hD hfD).comp measurable_subtype_coe)
+      ((A.measurable_partGreenPotential hV hf hD hfD).comp measurable_subtypeVal)
       (fun y ↦ A.abs_partGreenPotential_le hV hf hD hfD y)
   filter_upwards [hcoe, ae_restrict_mem hV.isOpen.measurableSet] with x hx hxmem
   rw [hx, domainExtension_of_mem hxmem]

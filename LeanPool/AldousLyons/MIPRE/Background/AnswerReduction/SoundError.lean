@@ -35,13 +35,23 @@ open Real MIPRE.LIDT
 /-! ## The constants -/
 
 /-- `simA`, rounded up to a natural number. -/
-irreducible_def simAN : ℕ := ⌈Simul.simA⌉₊
+@[no_expose] def simAN : ℕ := ⌈Simul.simA⌉₊
+
+theorem simAN_def : simAN = ⌈Simul.simA⌉₊ := (rfl)
+
+attribute [irreducible] simAN
+attribute [eqns simAN_def] simAN
 
 theorem simA_le_simAN : Simul.simA ≤ simAN := by rw [simAN_def]; exact Nat.le_ceil _
 
 /-- **The exponent of the field-size hypothesis**: `q ≥ Z^{fieldExp}` puts `q^{clB}` above
 `Z^{3A + 4}`. -/
-irreducible_def fieldExp : ℕ := 40000 * (3 * simAN + 4)
+@[no_expose] def fieldExp : ℕ := 40000 * (3 * simAN + 4)
+
+theorem fieldExp_def : fieldExp = 40000 * (3 * simAN + 4) := (rfl)
+
+attribute [irreducible] fieldExp
+attribute [eqns fieldExp_def] fieldExp
 
 /-! ## The prefactor and the field -/
 

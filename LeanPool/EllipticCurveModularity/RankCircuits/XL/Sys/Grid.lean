@@ -168,8 +168,9 @@ lemma cover (L) (g : KA) (hg : g ∈ (hiGrid p Q L).ka) :
   obtain ⟨i, hi⟩ := check_cover p n ok.hp (g p) (by simpa using hg p)
   have aux (q : Q) : ∃ j : Fin (p.val ^ n),
       (diamond q ^ (j : ℕ))⁻¹ * g q ∈ cut q (p.val ^ n) :=
-    (cut_reps _ _ (ok.dv _ q.2) (ok.ord _) _
-      (by rw [← rim_in (L := L) q.2, ← plug_ne (L := rim Q L) 2 (ok.ne q.2)]; exact hg _)).exists
+    (cut_reps _ _ (ok.dv _ q.property) (ok.ord _) _
+      (by rw [← rim_in (L := L) q.property,
+            ← plug_ne (L := rim Q L) 2 (ok.ne q.property)]; exact hg _)).exists
   choose j hj using aux
   refine ⟨(i,j), ?_⟩
   rw [Level.mem_ka, loGrid]

@@ -58,7 +58,7 @@ theorem mem_blockPreimage_singleton {v : V} {b : V'} :
 
 /-- The blocks partition the sites. -/
 theorem isComplPartition_blockPreimage :
-    IsComplPartition (∅ : Finset V) (fun b ↦ blockPreimage f {b}) (fun v ↦ f v.1) where
+    IsComplPartition (∅ : Finset V) (fun b ↦ blockPreimage f {b}) (fun v ↦ f v.val) where
   disjoint _ := Finset.disjoint_empty_right _
   mem _ := (mem_blockPreimage_singleton f).mpr rfl
   eq_of_mem _ _ h := (mem_blockPreimage_singleton f).mp h
@@ -90,9 +90,9 @@ theorem blockConfigEquiv_apply_of_eq {X : V → Type} (z : Config (blockSystem f
 /-- The configurations of a region `D'` of the blocked system are those of its preimage. -/
 def blockRegionConfigEquiv (X : V → Type) (D' : Finset V') :
     RegionConfig (blockSystem f X) D' ≃ RegionConfig X (blockPreimage f D') where
-  toFun z v := z ⟨f v, (Finset.mem_filter.mp v.2).2⟩ ⟨v, by simp⟩
+  toFun z v := z ⟨f v, (Finset.mem_filter.mp v.property).2⟩ ⟨v, by simp⟩
   invFun a b v := a ⟨v, Finset.mem_filter.mpr ⟨Finset.mem_univ _,
-    ((mem_blockPreimage_singleton f).mp v.2).symm ▸ b.2⟩⟩
+    ((mem_blockPreimage_singleton f).mp v.property).symm ▸ b.property⟩⟩
   left_inv z := by
     funext ⟨b, hb⟩ ⟨v, hv⟩
     have key : ∀ b' (_ : b' = b) (hb' : b' ∈ D') (hv' : v ∈ blockPreimage f {b'}),
@@ -120,7 +120,7 @@ theorem eq_of_mem_blockPreimage_of_fiber {u : V} (hu : u ∈ blockPreimage f {b}
 of `v`: a configuration of the block is read by its value at `v`. -/
 def blockFiberEquiv (X : V → Type) : blockSystem f X b ≃ X v where
   toFun z := z ⟨v, mem_blockPreimage_of_fiber f hf⟩
-  invFun x u := cast (congrArg X (eq_of_mem_blockPreimage_of_fiber f hf u.2).symm) x
+  invFun x u := cast (congrArg X (eq_of_mem_blockPreimage_of_fiber f hf u.property).symm) x
   left_inv z := funext fun ⟨u, hu⟩ ↦ by
     obtain rfl := eq_of_mem_blockPreimage_of_fiber f hf hu
     rfl
@@ -146,9 +146,9 @@ theorem reindex_blockConfigEquiv_place {X : V → Type} [∀ v, DecidableEq (X v
         (reindex (blockRegionConfigEquiv f X D') (blockRegionConfigEquiv f X D') K) := by
   ext σ τ
   rw [reindex_apply, submatrix_apply, place_apply, place_apply]
-  refine if_congr ⟨fun h v hv ↦ ?_, fun h b hb ↦ funext fun v ↦ h v.1 ?_⟩ rfl rfl
+  refine if_congr ⟨fun h v hv ↦ ?_, fun h b hb ↦ funext fun v ↦ h v.val ?_⟩ rfl rfl
   · exact congrFun (h (f v) (by simpa using hv)) ⟨v, by simp⟩
-  · simpa [(mem_blockPreimage_singleton f).mp v.2] using hb
+  · simpa [(mem_blockPreimage_singleton f).mp v.property] using hb
 
 omit [DecidableEq V] in
 /-- Blocking a product operator gives the product over the blocks of the product operators of
@@ -164,7 +164,7 @@ theorem reindex_blockConfigEquiv_symm_piKronecker {X Y : V → Type}
   rw [← Fintype.prod_sigma (fun p : (Σ b : V', {v // v ∈ blockPreimage f {b}}) ↦
     m p.2 (z p.1 p.2) (w p.1 p.2))]
   refine Fintype.prod_equiv
-    ⟨fun v ↦ (⟨f v, v, by simp⟩ : Σ b : V', {v // v ∈ blockPreimage f {b}}), fun p ↦ p.2.1,
+    ⟨fun v ↦ (⟨f v, v, by simp⟩ : Σ b : V', {v // v ∈ blockPreimage f {b}}), fun p ↦ p.2.val,
       fun _ ↦ rfl, fun ⟨b, v, hv⟩ ↦ ?_⟩ _ _ fun _ ↦ rfl
   obtain rfl : f v = b := by simpa using hv
   rfl

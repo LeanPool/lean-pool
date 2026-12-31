@@ -559,16 +559,16 @@ private theorem coefficient_entrance_term_le
     (C : ℕ → ℕ → LiftCoeff ι h) (hh N K L n m p : ℕ)
     (hn : n ∈ Finset.Icc 1 N) (hm : m ∈ Finset.Icc 1 n) (hp : p ≤ K)
     (α : DerivativeWord2 m) (a : ℝ) (v u : ι) :
-    (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) *
-        ⨆ X, modeJet (fun Y z => C hh n m α a Y z v u) ξ.1 p X) ≤
+    (∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) *
+        ⨆ X, modeJet (fun Y z => C hh n m α a Y z v u) ξ.val p X) ≤
       ENNReal.ofReal (K.factorial : ℝ) * layerEntry C hh N K L {a} (some a) v u := by
   classical
-  let S := ∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) *
-    ⨆ X, modeJet (fun Y z => C hh n m α a Y z v u) ξ.1 p X
+  let S := ∑' ξ : NZMode, ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) *
+    ⨆ X, modeJet (fun Y z => C hh n m α a Y z v u) ξ.val p X
   let T := fun (n d : ℕ) (β : DerivativeWord2 d) (j : ℕ) =>
     ENNReal.ofReal ((j.factorial : ℝ)⁻¹) * ∑' ξ : NZMode,
-      ENNReal.ofReal ((1 + modeLen ξ.1) ^ L) *
-        ⨆ X, modeJet (fun Y z => C hh n d β a Y z v u) ξ.1 j X
+      ENNReal.ofReal ((1 + modeLen ξ.val) ^ L) *
+        ⨆ X, modeJet (fun Y z => C hh n d β a Y z v u) ξ.val j X
   have hterm : ENNReal.ofReal ((p.factorial : ℝ)⁻¹) * S ≤
       layerEntry C hh N K L {a} (some a) v u := by
     have hj : T n m α p ≤ ∑ j ∈ Finset.range (K + 1), T n m α j :=

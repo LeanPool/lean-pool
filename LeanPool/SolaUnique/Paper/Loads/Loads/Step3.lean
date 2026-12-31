@@ -80,7 +80,7 @@ private theorem lower_sobolev_map {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n 
     _ ≤ D * ‖U.value‖ + D * ‖U.grad‖ := add_le_add hvb hgb
     _ ≤ D * ‖U‖ + D * ‖U‖ := add_le_add
       (mul_le_mul_of_nonneg_left (sobolev_norm_value_le _) hD)
-      (mul_le_mul_of_nonneg_left (WithLp.norm_snd_le (x := U.1)) hD)
+      (mul_le_mul_of_nonneg_left (WithLp.norm_snd_le (x := U.val)) hD)
     _ = (2 * D) * ‖U‖ := by ring
     _ ≤ (2 * D + 1) * ‖U‖ :=
       mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg _)
@@ -499,7 +499,7 @@ private theorem fixed_strict_approximation {n : ℕ} (Ω : TopologicalSpace.Open
   have ht : Tendsto h atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   let μs (j : ℕ) :=
     (volume.comap (Subtype.val : ↥(P.carrier Ω) → (Fin n → ℝ))).withDensityᵥ
-      (fun x => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).1 P lam (x : Fin n → ℝ))
+      (fun x => (smoothMeasureDiscretization Ω hΩb (h j) (hh j)).val P lam (x : Fin n → ℝ))
   cases P with
   | dirichlet =>
     have he := prop_loads.discrete_exists Ω hΩb hΩc hΩL p hp hpn .dirichlet b hb lam g ℒ hbal

@@ -67,12 +67,12 @@ structure SobolevExtensionOp (O : Opens V) (U : Set V) (C : ℝ≥0∞) where
   /-- The linear map on jets. -/
   toLinearMap : weakSobolevJet p O →ₗ[ℂ] sobolevJet (V := V) p
   /-- The values lie in `W^1_p(V)`. -/
-  memSobolev : ∀ u, MemSobolev 1 (toLinearMap u).1.1
+  memSobolev : ∀ u, MemSobolev 1 (SeminormLp.ofLp (toLinearMap u).val.1)
   /-- The value of `E u` agrees with the value of `u` almost everywhere on `U`. -/
-  ae_eq : ∀ u, ∀ᵐ x ∂volume, x ∈ U → (toLinearMap u).1.1 x = u.1.1 x
+  ae_eq : ∀ u, ∀ᵐ x ∂volume, x ∈ U → (toLinearMap u).val.1 x = u.val.1 x
   /-- The bound with the constant `C`. -/
-  bound : ∀ u, ‖(toLinearMap u).1.1‖ₑ + ∑ i, ‖(toLinearMap u).1.2 i‖ₑ ≤
-    C * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ)
+  bound : ∀ u, ‖(toLinearMap u).val.1‖ₑ + ∑ i, ‖(toLinearMap u).val.2 i‖ₑ ≤
+    C * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ)
 
 namespace SobolevExtensionOp
 
@@ -83,11 +83,12 @@ variable {O : Opens V} {U : Set V} {C : ℝ≥0∞}
 the jet of the classes of `f` and `g_i`. -/
 theorem extendsSobolev (E : SobolevExtensionOp p O U C) (hUO : U ⊆ O) :
     ExtendsSobolev p O U C := by
+  rw [extendsSobolev_iff_lp (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne']
   intro f g hf hg hfg
   let u : weakSobolevJet p O := ⟨(hf.toLp f, fun i => (hg i).toLp (g i)), fun i =>
     (hfg i).congr_ae hf.coeFn_toLp.symm (hg i).coeFn_toLp.symm⟩
-  refine ⟨(E.toLinearMap u).1.1, E.memSobolev u, ?_, (E.toLinearMap u).1.2,
-    (E.toLinearMap u).2, ?_⟩
+  refine ⟨(E.toLinearMap u).val.1, E.memSobolev u, ?_, (E.toLinearMap u).val.2,
+    (E.toLinearMap u).property, ?_⟩
   · filter_upwards [E.ae_eq u, (ae_restrict_iff' O.isOpen.measurableSet).1 hf.coeFn_toLp]
       with x h1 h2 hxU
     rw [h1 hxU]
@@ -103,11 +104,11 @@ theorem norm_apply_le (E : SobolevExtensionOp p O U C) (hC : C ≠ ∞) (u : wea
   have h1 := ENNReal.toReal_mono (ENNReal.mul_ne_top hC (ENNReal.add_ne_top.2
     ⟨eNorm_ne_top, ENNReal.sum_ne_top.2 fun _ _ => eNorm_ne_top⟩)) (E.bound u)
   rw [ENNReal.toReal_mul, toReal_enorm_add_sum, toReal_enorm_add_sum] at h1
-  have h2 := norm_fst_add_sum_le u.1
+  have h2 := norm_fst_add_sum_le u.val
   rw [Fintype.card_fin] at h2
-  calc ‖E.toLinearMap u‖ = ‖(E.toLinearMap u).1‖ := rfl
+  calc ‖E.toLinearMap u‖ = ‖(E.toLinearMap u).val‖ := rfl
     _ ≤ _ := norm_le_norm_fst_add_sum _
-    _ ≤ C.toReal * (‖u.1.1‖ + ∑ i, ‖u.1.2 i‖) := h1
+    _ ≤ C.toReal * (‖u.val.1‖ + ∑ i, ‖u.val.2 i‖) := h1
     _ ≤ C.toReal * ((finrank ℝ V + 1) * ‖u‖) := by gcongr; exact h2
     _ = _ := by ring
 
@@ -130,9 +131,9 @@ theorem restrictL_comp_toContinuousLinearMap (E : SobolevExtensionOp p O U C) (h
     (hOU : (O : Set V) ⊆ U) :
     (sobolevJet.restrictL O).comp (E.toContinuousLinearMap hC) = ContinuousLinearMap.id ℂ _ := by
   refine ContinuousLinearMap.ext fun u => weakSobolevJet.ext_of_fst_eq (Lp.ext ?_)
-  change ⇑(LpToLpRestrictCLM V ℂ ℂ volume p O (E.toLinearMap u).1.1) =ᵐ[volume.restrict O]
-    ⇑u.1.1
-  filter_upwards [LpToLpRestrictCLM_coeFn ℂ (O : Set V) (E.toLinearMap u).1.1,
+  change ⇑(LpToLpRestrictCLM V ℂ ℂ volume p O (E.toLinearMap u).val.1) =ᵐ[volume.restrict O]
+    ⇑u.val.1
+  filter_upwards [LpToLpRestrictCLM_coeFn ℂ (O : Set V) (E.toLinearMap u).val.1,
     (ae_restrict_iff' O.isOpen.measurableSet).2 ((E.ae_eq u).mono fun x hx hxO => hx (hOU hxO))]
     with x h1 h2
   exact h1.trans h2
@@ -153,13 +154,13 @@ theorem tlLocalNormOn_indicatorExtendLp_le [Nontrivial V] (hp1 : 1 < p) (hp : p 
     (hW : MeasurableSet W) {T O : Opens V} (hTO : T ≤ O)
     (hsupp : ∀ x ∈ W, ∀ j i, ∀ y ∈ tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)), x - y ∈ T)
     (u : weakSobolevJet p O) :
-    b.tlLocalNormOn hp hW 2 1 2 (indicatorExtendLp T.isOpen.measurableSet hTO u.1.1) ≤
-      b.patchConst p * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ) := by
+    b.tlLocalNormOn hp hW 2 1 2 (indicatorExtendLp T.isOpen.measurableSet hTO u.val.1) ≤
+      b.patchConst p * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ) := by
   have hμ : volume.restrict (T : Set V) ≤ volume.restrict (O : Set V) :=
     Measure.restrict_mono (show (T : Set V) ⊆ O from hTO) le_rfl
-  refine (b.tlLocalNormOn_le_patchConst hp1 hp hW ((Lp.memLp u.1.1).mono_measure hμ)
-    (fun i => (Lp.memLp (u.1.2 i)).mono_measure hμ) (fun i => (u.2 i).mono hTO) hsupp
-    (indicatorExtendLp_apply_ae _ _ u.1.1)).trans ?_
+  refine (b.tlLocalNormOn_le_patchConst hp1 hp hW ((Lp.memLp u.val.1).mono_measure hμ)
+    (fun i => (Lp.memLp (u.val.2 i)).mono_measure hμ) (fun i => (u.property i).mono hTO) hsupp
+    (indicatorExtendLp_apply_ae _ _ u.val.1)).trans ?_
   gcongr with i <;> exact (eLpNorm_mono_measure _ hμ).trans_eq (Lp.eNorm_def _).symm
 
 /-- The local means quasi-norm of Triebel–Lizorkin type of a jet is finite
@@ -168,7 +169,7 @@ theorem tlLocalNormOn_indicatorExtendLp_lt_top [Nontrivial V] (hp1 : 1 < p) (hp 
     {W : Set V} (hW : MeasurableSet W) {T O : Opens V} (hTO : T ≤ O)
     (hsupp : ∀ x ∈ W, ∀ j i, ∀ y ∈ tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)), x - y ∈ T)
     (u : weakSobolevJet p O) :
-    b.tlLocalNormOn hp hW 2 1 2 (indicatorExtendLp T.isOpen.measurableSet hTO u.1.1) < ∞ :=
+    b.tlLocalNormOn hp hW 2 1 2 (indicatorExtendLp T.isOpen.measurableSet hTO u.val.1) < ∞ :=
   (b.tlLocalNormOn_indicatorExtendLp_le hp1 hp hW hTO hsupp u).trans_lt (ENNReal.mul_lt_top
     (b.patchConst_ne_top hp1 hp).lt_top (ENNReal.add_lt_top.2 ⟨eNorm_lt_top,
       ENNReal.sum_lt_top.2 fun _ _ => eNorm_lt_top⟩))
@@ -180,7 +181,7 @@ theorem summable_localExtTerm_indicatorExtendLp [Nontrivial V] (hp1 : 1 < p) (hp
     (hsupp : ∀ x ∈ W, ∀ j i, ∀ y ∈ tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)), x - y ∈ T)
     (u : weakSobolevJet p O) :
     Summable fun j =>
-      b.localExtTerm hp hW 2 j (indicatorExtendLp T.isOpen.measurableSet hTO u.1.1) :=
+      b.localExtTerm hp hW 2 j (indicatorExtendLp T.isOpen.measurableSet hTO u.val.1) :=
   b.summable_localExtTerm_of_tlLocalNormOn hp hW 2 one_pos two_ne_zero
     (b.tlLocalNormOn_indicatorExtendLp_lt_top hp1 hp hW hTO hsupp u)
 
@@ -191,7 +192,7 @@ noncomputable def localExtensionJet [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞
     (hW : MeasurableSet W) {T O : Opens V} (hTO : T ≤ O)
     (hsupp : ∀ x ∈ W, ∀ j i, ∀ y ∈ tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)), x - y ∈ T) :
     weakSobolevJet p O →ₗ[ℂ] Lp ℂ p (volume : Measure V) where
-  toFun u := b.localExtension hp hW 2 (indicatorExtendLp T.isOpen.measurableSet hTO u.1.1)
+  toFun u := b.localExtension hp hW 2 (indicatorExtendLp T.isOpen.measurableSet hTO u.val.1)
   map_add' u v := by
     simp only [localExtension, Submodule.coe_add, Prod.fst_add, map_add, localExtTerm_add]
     exact (b.summable_localExtTerm_indicatorExtendLp hp1 hp hW hTO hsupp u).tsum_add
@@ -218,9 +219,9 @@ theorem ae_localExtensionJet_eq [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {U
     (hUW : ∀ x ∈ U, ∀ j y, b.dual 2 j y ≠ 0 → x - y ∈ W)
     (hsupp : ∀ x ∈ W, ∀ j i, ∀ y ∈ tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)), x - y ∈ T)
     (u : weakSobolevJet p O) :
-    ∀ᵐ x ∂volume, x ∈ U → b.localExtensionJet hp1 hp hW hTO hsupp u x = u.1.1 x :=
+    ∀ᵐ x ∂volume, x ∈ U → b.localExtensionJet hp1 hp hW hTO hsupp u x = u.val.1 x :=
   b.ae_localExtension_eq_of_ae_eq_indicator hp one_le_two hU hW hUT hUW
-    (indicatorExtendLp_apply_ae T.isOpen.measurableSet hTO u.1.1)
+    (indicatorExtendLp_apply_ae T.isOpen.measurableSet hTO u.val.1)
     (b.summable_localExtTerm_indicatorExtendLp hp1 hp hW hTO hsupp u)
 
 /-- **The bound of the local extension of jets**: for the local extension `F` of a jet
@@ -235,7 +236,7 @@ theorem enorm_localExtensionJet_add_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ 
     (hG : ∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i)
       (b.localExtensionJet hp1 hp hW hTO hsupp u) (G i)) :
     ‖b.localExtensionJet hp1 hp hW hTO hsupp u‖ₑ + ∑ i, ‖G i‖ₑ ≤
-      b.extensionConst p * (‖u.1.1‖ₑ + ∑ i, ‖u.1.2 i‖ₑ) :=
+      b.extensionConst p * (‖u.val.1‖ₑ + ∑ i, ‖u.val.2 i‖ₑ) :=
   b.enorm_localExtension_add_le_extensionConst hp1 hp hW
     (b.tlLocalNormOn_indicatorExtendLp_le hp1 hp hW hTO hsupp u)
     (b.tlLocalNormOn_indicatorExtendLp_lt_top hp1 hp hW hTO hsupp u) hG
@@ -258,7 +259,8 @@ noncomputable def sobolevExtensionOp [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ �
     memSobolev := fun u => memSobolev_of_memTriebelLizorkin hp1 hp
       (b.memTriebelLizorkin_localExtensionJet hp1 hp hW hTO hsupp u)
     ae_eq := fun u => b.ae_localExtensionJet_eq hp1 hp hU hW hTO hUT hUW hsupp u
-    bound := fun u => b.enorm_localExtensionJet_add_le hp1 hp hW hTO hsupp u fun i => (L u).2 i }
+    bound := fun u =>
+      b.enorm_localExtensionJet_add_le hp1 hp hW hTO hsupp u fun i => (L u).property i }
 
 omit [Fact (1 ≤ p)] in
 /-- **The extension from one patch** (Rychkov's local extension with the local means of the
@@ -292,7 +294,7 @@ linear map from the jets of `W^1_p(O)` into `L_p(V)` (`Rd.mulLp`, `Rd.mulLp_add`
 noncomputable def pasteValue (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k) (C k))
     (hc : ∀ k, Continuous fun x => ((ψ k x : ℝ) : ℂ)) (ha : ∀ k x, ‖((ψ k x : ℝ) : ℂ)‖ ≤ a k) :
     weakSobolevJet p O →ₗ[ℂ] Lp ℂ p (volume : Measure V) where
-  toFun u := ∑ k, mulLp (hc k) (ha k) ((E k).toLinearMap u).1.1
+  toFun u := ∑ k, mulLp (hc k) (ha k) ((E k).toLinearMap u).val.1
   map_add' u v := by
     simp only [map_add, Submodule.coe_add, Prod.fst_add, mulLp_add, Finset.sum_add_distrib]
   map_smul' c u := by
@@ -309,10 +311,10 @@ theorem hasWeakLineDeriv_pasteValue (E : ∀ k, SobolevExtensionOp p O ((O : Set
     (hd : ∀ k i x, ‖((fderiv ℝ (ψ k) x (gridBasis V i) : ℝ) : ℂ)‖ ≤ d k i)
     (u : weakSobolevJet p O) (i : Fin (finrank ℝ V)) :
     HasWeakLineDeriv ⊤ (fun _ : Fin 1 => gridBasis V i) (pasteValue E hc ha u)
-      (∑ k, (mulLp (hc k) (ha k) (((E k).toLinearMap u).1.2 i) +
-        mulLp (hc' k i) (hd k i) ((E k).toLinearMap u).1.1) : Lp ℂ p (volume : Measure V)) := by
+      (∑ k, (mulLp (hc k) (ha k) (((E k).toLinearMap u).val.2 i) +
+        mulLp (hc' k i) (hd k i) ((E k).toLinearMap u).val.1) : Lp ℂ p (volume : Measure V)) := by
   refine (HasWeakLineDeriv.sum (s := Finset.univ) fun k _ => hasWeakLineDeriv_mulLp
-    (((E k).toLinearMap u).2 i) (hψ k) (hc k) (ha k) (hc' k i) (hd k i)).congr_ae ?_ ?_ <;>
+    (((E k).toLinearMap u).property i) (hψ k) (hc k) (ha k) (hc' k i) (hd k i)).congr_ae ?_ ?_ <;>
     rw [volume_restrict_top]
   · exact (Lp.coeFn_finsetSum _ _).symm
   · exact (Lp.coeFn_finsetSum _ _).symm
@@ -323,12 +325,12 @@ theorem ae_pasteValue_eq (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k
     (hψU : ∀ k, tsupport (ψ k) ⊆ U k) (hψ1 : ∀ x ∈ (O : Set V), ∑ k, ψ k x = 1)
     (hc : ∀ k, Continuous fun x => ((ψ k x : ℝ) : ℂ)) (ha : ∀ k x, ‖((ψ k x : ℝ) : ℂ)‖ ≤ a k)
     (u : weakSobolevJet p O) :
-    ∀ᵐ x ∂volume, x ∈ (O : Set V) → pasteValue E hc ha u x = u.1.1 x := by
+    ∀ᵐ x ∂volume, x ∈ (O : Set V) → pasteValue E hc ha u x = u.val.1 x := by
   filter_upwards [Lp.coeFn_fun_finsetSum Finset.univ fun k =>
-      mulLp (hc k) (ha k) ((E k).toLinearMap u).1.1,
-    ae_all_iff.2 fun k => mulLp_apply_ae (hc k) (ha k) ((E k).toLinearMap u).1.1,
+      mulLp (hc k) (ha k) ((E k).toLinearMap u).val.1,
+    ae_all_iff.2 fun k => mulLp_apply_ae (hc k) (ha k) ((E k).toLinearMap u).val.1,
     ae_sum_mul_eq hψU hψ1 fun k => (E k).ae_eq u] with x h1 h2 h3 hxO
-  change (⇑(∑ k, mulLp (hc k) (ha k) ((E k).toLinearMap u).1.1)) x = u.1.1 x
+  change (⇑(∑ k, mulLp (hc k) (ha k) ((E k).toLinearMap u).val.1)) x = u.val.1 x
   rw [h1, ← h3 hxO]
   exact Finset.sum_congr rfl fun k _ => h2 k
 
@@ -347,14 +349,14 @@ noncomputable def paste (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k)
     where
   toLinearMap := sobolevJet.lift (pasteValue E hc ha) fun u i =>
     ⟨_, hasWeakLineDeriv_pasteValue E hψ hc ha hc' hd u i⟩
-  memSobolev u := MemSobolev.sum _ fun k _ =>
+  memSobolev u := MemSobolev.sum_ofLp _ fun k _ =>
     ((E k).memSobolev u).mulLp (hψ k) (hcs k) (hc k) (ha k)
   ae_eq u := ae_pasteValue_eq E hψU hψ1 hc ha u
   bound u := by
     simp only [sobolevJet.lift_apply_fst,
       sobolevJet.lift_apply_snd _ _ u _ (hasWeakLineDeriv_pasteValue E hψ hc ha hc' hd u _)]
-    exact pasting_bound (x := fun k => ‖((E k).toLinearMap u).1.1‖ₑ)
-      (y := fun k i => ‖((E k).toLinearMap u).1.2 i‖ₑ)
+    exact pasting_bound (x := fun k => ‖((E k).toLinearMap u).val.1‖ₑ)
+      (y := fun k i => ‖((E k).toLinearMap u).val.2 i‖ₑ)
       ((eNorm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => enorm_mulLp_le _ _ _))
       (fun i => (eNorm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => (eNorm_add_le _ _).trans
         (add_le_add (enorm_mulLp_le _ _ _) (enorm_mulLp_le _ _ _)))) fun k => (E k).bound u

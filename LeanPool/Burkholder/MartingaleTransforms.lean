@@ -574,12 +574,14 @@ private lemma burkholder_du_dx_Xn_Yn_Lq
       MemLp
         (fun ω => ‖X_{n}[w, f] ω‖ ^ (ENNReal.ofReal r).toReal)
         (p / ENNReal.ofReal r) μ :=
-    hX.norm_rpow_div (ENNReal.ofReal r)
+    hX.norm_rpow_div (q := ENNReal.ofReal r)
+      (by right; exact ENNReal.ofReal_ne_zero_iff.mpr hr_pos) ENNReal.ofReal_ne_top
   have hYpow₀ :
       MemLp
         (fun ω => ‖Y_{n}[w, f] ω‖ ^ (ENNReal.ofReal r).toReal)
         (p / ENNReal.ofReal r) μ :=
-    hY.norm_rpow_div (ENNReal.ofReal r)
+    hY.norm_rpow_div (q := ENNReal.ofReal r)
+      (by right; exact ENNReal.ofReal_ne_zero_iff.mpr hr_pos) ENNReal.ofReal_ne_top
   have hXpow :
       MemLp
         (fun ω => Real.rpow |X_{n}[w, f] ω| r)
@@ -681,12 +683,14 @@ private lemma burkholder_du_dy_Xn_Yn_Lq
       MemLp
         (fun ω => ‖X_{n}[w, f] ω‖ ^ (ENNReal.ofReal r).toReal)
         (p / ENNReal.ofReal r) μ :=
-    hX.norm_rpow_div (ENNReal.ofReal r)
+    hX.norm_rpow_div (q := ENNReal.ofReal r)
+      (by right; exact ENNReal.ofReal_ne_zero_iff.mpr hr_pos) ENNReal.ofReal_ne_top
   have hYpow₀ :
       MemLp
         (fun ω => ‖Y_{n}[w, f] ω‖ ^ (ENNReal.ofReal r).toReal)
         (p / ENNReal.ofReal r) μ :=
-    hY.norm_rpow_div (ENNReal.ofReal r)
+    hY.norm_rpow_div (q := ENNReal.ofReal r)
+      (by right; exact ENNReal.ofReal_ne_zero_iff.mpr hr_pos) ENNReal.ofReal_ne_top
   have hXpow :
       MemLp
         (fun ω => Real.rpow |X_{n}[w, f] ω| r)

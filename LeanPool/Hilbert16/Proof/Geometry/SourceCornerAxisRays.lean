@@ -221,7 +221,7 @@ private theorem incoming_axis_positive_ray {s : ℕ} (d : HostSourceFamily.Data 
       filter_upwards [hevent] with x hx
       exact hr x hx
     have hrlim : Tendsto (fun x ↦ (r x : ℝ)) (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds 1) :=
-      continuous_subtype_val.continuousAt.tendsto.comp hrsub
+      continuous_subtypeVal.continuousAt.tendsto.comp hrsub
     obtain ⟨a, ha, haray⟩ := D₀.incoming_direction e 0 (hWD h0)
     have hcneg : π (deriv c 1) < 0 := by
       have he := congrArg π haray
@@ -392,7 +392,7 @@ private theorem outgoing_axis_positive_ray {s : ℕ} (d : HostSourceFamily.Data 
       filter_upwards [hevent] with x hx
       exact hr x hx
     have hrlim : Tendsto (fun x ↦ (r x : ℝ)) (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds 0) :=
-      continuous_subtype_val.continuousAt.tendsto.comp hrsub
+      continuous_subtypeVal.continuousAt.tendsto.comp hrsub
     obtain ⟨a, ha, haray⟩ := D₀.outgoing_direction e 0 (hWD h0)
     have hcpos : 0 < π (deriv c 0) := by
       have he := congrArg π haray

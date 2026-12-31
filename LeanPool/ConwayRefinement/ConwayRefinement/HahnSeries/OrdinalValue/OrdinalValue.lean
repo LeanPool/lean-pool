@@ -182,7 +182,7 @@ private theorem mem_nearConstantSubgroup_of_supportOrderType_le_one
       · intro hx
         rw [Set.mem_singleton_iff] at hx
         subst x
-        exact g.2
+        exact g.property
     have hbSingle : (b : K⟦ℝ⟧) =
         HahnSeries.single (g : ℝ) ((b : K⟦ℝ⟧).coeff g) := by
       ext x
@@ -197,7 +197,7 @@ private theorem mem_nearConstantSubgroup_of_supportOrderType_le_one
           exact not_ne_iff.mp hxSupport
         simp [hx, hxCoeff]
     have hgNonpositive : (g : ℝ) ≤ 0 :=
-      HahnSeries.Nonpositive.support_subset b g.2
+      HahnSeries.Nonpositive.support_subset b g.property
     rcases hgNonpositive.eq_or_lt with hgZero | hgNegative
     · apply mem_nearConstantSubgroup_iff.mpr
       refine ⟨0, (HahnSeries.Nonpositive.negativeMonomialIdeal K).zero_mem,

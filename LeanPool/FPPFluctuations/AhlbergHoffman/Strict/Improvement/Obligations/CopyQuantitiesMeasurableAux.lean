@@ -49,7 +49,7 @@ theorem copyMeasurable_potential (h : Plane →L[ℝ] ℝ) (n : ℕ+)
 
 theorem copyMeasurable_occurrencePotential (h : Plane →L[ℝ] ℝ) (n : ℕ+)
     {w : Ω → Config} (hw : Measurable w) {R : Ω → ParametrizedWalk}
-    (hR : Measurable (fun x => (R x).1)) {u : Ω → ℝ} (hu : Measurable u) :
+    (hR : Measurable (fun x => (R x).val)) {u : Ω → ℝ} (hu : Measurable u) :
     Measurable (fun x => (occurrencePotential h n (w x) (R x) (u x)).toReal) := by
   have hf := Int.measurable_floor.comp hu
   have hc : Measurable (fun x => u x - (⌊u x⌋ : ℤ)) :=
@@ -61,7 +61,7 @@ theorem copyMeasurable_occurrencePotential (h : Plane →L[ℝ] ℝ) (n : ℕ+)
 
 theorem copyMeasurable_forward (h : Plane →L[ℝ] ℝ) (n : ℕ+)
     {w : Ω → Config} (hw : Measurable w) {R : Ω → ParametrizedWalk}
-    (hR : Measurable (fun x => (R x).1)) {a b : Ω → ℝ}
+    (hR : Measurable (fun x => (R x).val)) {a b : Ω → ℝ}
     (ha : Measurable a) (hb : Measurable b) :
     Measurable (fun x => forwardExcess h n (w x) (R x) (a x) (b x)) := by
   have hcost : Measurable (fun x => fractionalOccurrenceCost (w x) (R x) (a x) (b x)) := by
@@ -69,14 +69,14 @@ theorem copyMeasurable_forward (h : Plane →L[ℝ] ℝ) (n : ℕ+)
     refine copyMeasurable_select ((Int.measurable_floor.comp ha).prodMk
       (Int.measurable_ceil.comp hb)) (F := fun bounds x =>
         ∑ k ∈ Finset.Icc bounds.1 bounds.2, Roads.occurrenceOverlap (a x) (b x) k *
-          ((w x) ⟨s((R x).1.1 k, (R x).1.1 (k + 1)), (R x).2.1 k⟩ : ℝ)) ?_
+          ((w x) ⟨s((R x).val.1 k, (R x).val.1 (k + 1)), (R x).property.1 k⟩ : ℝ)) ?_
     intro bounds
     apply Finset.measurable_sum
     intro k _
     have hv := Roads.measurable_walkVertex hR (measurable_const (a := k))
     have hv' := Roads.measurable_walkVertex hR (measurable_const (a := k + 1))
-    have hweight : Measurable (fun x => ((w x) ⟨s((R x).1.1 k, (R x).1.1 (k + 1)),
-        (R x).2.1 k⟩ : ℝ)) := by
+    have hweight : Measurable (fun x => ((w x) ⟨s((R x).val.1 k, (R x).val.1 (k + 1)),
+        (R x).property.1 k⟩ : ℝ)) := by
       classical
       have hm := copyMeasurable_select (hv.prodMk hv')
         (F := fun v x => if h : grid.Adj v.1 v.2 then
@@ -84,7 +84,7 @@ theorem copyMeasurable_forward (h : Plane →L[ℝ] ℝ) (n : ℕ+)
             split_ifs
             · exact ((measurable_pi_apply _).comp hw).coe_nnreal_real
             · exact measurable_const)
-      simpa only [(R _).2.1 k, dite_true] using hm
+      simpa only [(R _).property.1 k, dite_true] using hm
     exact (measurable_const.max ((hb.min measurable_const).sub
       (ha.max measurable_const))).mul hweight
   exact hcost.sub (measurable_const.mul (h.continuous.measurable.comp
@@ -95,7 +95,7 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
 
 theorem copyMeasurable_walk (π : RoadPair P g n) (c : RoadCopy Λ) :
     letI := worldMeasurableSpace π.U Λ
-    Measurable (fun x : World π.U Λ => (copyWalk π c x).1) := by
+    Measurable (fun x : World π.U Λ => (copyWalk π c x).val) := by
   let _ := π.U.sampleMeasurable
   have hw : Measurable (fun x : World π.U Λ =>
       mixConfig (stripEdges g n (copyDirection g c) c.shift) x.1 (x.2 c.label).2
@@ -116,7 +116,7 @@ theorem copyMeasurable_walk (π : RoadPair P g n) (c : RoadCopy Λ) :
   have hr : Measurable (fun x : World π.U Λ =>
       ((cond c.isB π.roadB.rule π.roadA.rule)
         (mixConfig (stripEdges g n (copyDirection g c) c.shift) x.1 (x.2 c.label).2
-          ∘ Bridge.edgeShift c.shift, (x.2 c.label).1 ∘ π.U.shift c.shift)).1) := by
+          ∘ Bridge.edgeShift c.shift, (x.2 c.label).1 ∘ π.U.shift c.shift)).val) := by
     cases c.isB
     · exact π.roadA.measurable_rule.comp (hw.prodMk hu)
     · exact π.roadB.measurable_rule.comp (hw.prodMk hu)

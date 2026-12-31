@@ -242,7 +242,7 @@ variable (A) {ι : k →+* M}
 def fiberEquiv (z : M) (hz : IsUnit (L.d.eval₂ ι z)) :
     A.Fiber ι z ≃ Sol (L.eval ι z hz).toRingHom A where
   toFun p := ⟨p.val.toRingHom, fun r => by
-    have e : A.res p.val = L.eval ι z hz := L.sol_ext (p.2.trans (L.eval_t ..).symm)
+    have e : A.res p.val = L.eval ι z hz := L.sol_ext (p.property.trans (L.eval_t ..).symm)
     have := DFunLike.congr_fun e r
     exact this⟩
   invFun p :=

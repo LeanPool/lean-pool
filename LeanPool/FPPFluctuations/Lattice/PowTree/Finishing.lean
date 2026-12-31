@@ -57,7 +57,7 @@ theorem pow_pin_sup_of_atom_lt_half
     ∃ C : ℝ, 0 < C ∧ ∀ c₀ : ℝ, 0 < c₀ → ∃ n₀ : ℕ, 2 ≤ n₀ ∧
       ∀ n : ℕ, n₀ ≤ n → ∀ t w lam : ℝ, |t| ≤ 3 / 2 →
       (n : ℝ) ^ c₀ ≤ w → w ≤ n / 4 →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ →
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ →
       (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ κ →
       powErrorScale μ n t w ≤ Real.sqrt w →
       ∀ k : ℤ, |(k : ℝ)| ≤ w / 8 →

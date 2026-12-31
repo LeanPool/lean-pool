@@ -24,15 +24,15 @@ namespace PathLaws.BrownianBridgeGibbs
 /-- The affine time map sends the original interval into its scaled interval. -/
 def affineIntervalTime {a b : ℝ} (c : ℝ≥0) (e : ℝ) :
     C(Set.Icc a b, Set.Icc (e + c * a) (e + c * b)) :=
-  ⟨fun t => ⟨e + c * t.1,
-    add_le_add (le_refl e) (mul_le_mul_of_nonneg_left t.2.1 c.coe_nonneg),
-    add_le_add (le_refl e) (mul_le_mul_of_nonneg_left t.2.2 c.coe_nonneg)⟩,
+  ⟨fun t => ⟨e + c * t.val,
+    add_le_add (le_refl e) (mul_le_mul_of_nonneg_left t.property.1 c.coe_nonneg),
+    add_le_add (le_refl e) (mul_le_mul_of_nonneg_left t.property.2 c.coe_nonneg)⟩,
     Continuous.subtype_mk (by fun_prop) _⟩
 
 /-- Rescale a curve in time and space and add an affine function. -/
 noncomputable def affineBridgeRescale {a b : ℝ} (c : ℝ≥0) (e u v : ℝ)
     (p : C(Set.Icc (e + c * a) (e + c * b), ℝ)) : C(Set.Icc a b, ℝ) :=
-  ⟨fun t => (Real.sqrt c)⁻¹ * p (affineIntervalTime c e t) + u + v * t.1,
+  ⟨fun t => (Real.sqrt c)⁻¹ * p (affineIntervalTime c e t) + u + v * t.val,
     by fun_prop⟩
 
 /-- The rescaling is continuous in the curve, by `ContinuousMap.continuous_precomp`.
@@ -43,12 +43,12 @@ theorem continuous_affineBridgeRescale {a b : ℝ} (c : ℝ≥0) (e u v : ℝ) :
   -- Precomposition, scalar multiplication and adding a fixed curve are continuous.
   have h : Continuous (fun p : C(Set.Icc (e + c * a) (e + c * b), ℝ) =>
       (Real.sqrt c)⁻¹ • p.comp (affineIntervalTime c e) +
-        (⟨fun t => u + v * t.1, by fun_prop⟩ : C(Set.Icc a b, ℝ))) := by
+        (⟨fun t => u + v * t.val, by fun_prop⟩ : C(Set.Icc a b, ℝ))) := by
     fun_prop
   convert h using 1
   funext p
   ext t
-  simp only [affineBridgeRescale, ContinuousMap.add_apply, ContinuousMap.smul_apply,
+  simp only [affineBridgeRescale, add_apply, smul_apply,
     ContinuousMap.comp_apply, ContinuousMap.coe_mk, smul_eq_mul]
   ring
 
@@ -59,11 +59,11 @@ theorem monotone_affineBridgeRescale {a b : ℝ} (c : ℝ≥0) (e u v : ℝ) :
     Monotone (affineBridgeRescale (a := a) (b := b) c e u v) := by
   intro p q hp t
   -- The nonnegative spatial factor preserves the pointwise comparison.
-  change (Real.sqrt c)⁻¹ * p (affineIntervalTime c e t) + u + v * t.1 ≤
-    (Real.sqrt c)⁻¹ * q (affineIntervalTime c e t) + u + v * t.1
+  change (Real.sqrt c)⁻¹ * p (affineIntervalTime c e t) + u + v * t.val ≤
+    (Real.sqrt c)⁻¹ * q (affineIntervalTime c e t) + u + v * t.val
   exact add_le_add (add_le_add
     (mul_le_mul_of_nonneg_left (hp _) (inv_nonneg.mpr (Real.sqrt_nonneg _))) (le_refl u))
-      (le_refl (v * t.1))
+      (le_refl (v * t.val))
 
 private noncomputable def wienerScale (c : ℝ≥0) (w : C(ℝ≥0, ℝ)) : C(ℝ≥0, ℝ) :=
   ⟨fun t => (Real.sqrt c)⁻¹ * w (c * t), by fun_prop⟩
@@ -101,34 +101,35 @@ private theorem affineBridgeRescale_path {a b : ℝ} (h : a < b)
   ext t
   -- Both elapsed time and duration acquire the same factor c.
   have hc' : (c : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt hc)
-  have he : e + (c : ℝ) * t.1 - (e + (c : ℝ) * a) = c * (t.1 - a) := by ring
+  have he : e + (c : ℝ) * t.val - (e + (c : ℝ) * a) = c * (t.val - a) := by ring
   have hd : e + (c : ℝ) * b - (e + (c : ℝ) * a) = c * (b - a) := by ring
-  have hr : (e + (c : ℝ) * t.1 - (e + (c : ℝ) * a)) /
-      (e + (c : ℝ) * b - (e + (c : ℝ) * a)) = (t.1 - a) / (b - a) := by
+  have hr : (e + (c : ℝ) * t.val - (e + (c : ℝ) * a)) /
+      (e + (c : ℝ) * b - (e + (c : ℝ) * a)) = (t.val - a) / (b - a) := by
     rw [he, hd, mul_div_mul_left _ _ hc']
   -- Identify the two Brownian evaluations and expand the endpoint chord.
-  change (Real.sqrt c)⁻¹ * (w ⟨_, _⟩ - _ * w ⟨_, _⟩ + y + _ * (x - y)) + u + v * t.1 = _
+  change (Real.sqrt c)⁻¹ * (w ⟨_, _⟩ - _ * w ⟨_, _⟩ + y + _ * (x - y)) + u + v * t.val = _
   dsimp only [affineIntervalTime, ContinuousMap.coe_mk]
   rw [hr]
-  have ht : (⟨e + (c : ℝ) * t.1 - (e + (c : ℝ) * a),
+  have ht : (⟨e + (c : ℝ) * t.val - (e + (c : ℝ) * a),
       sub_nonneg.mpr
-        (add_le_add (le_refl e) (mul_le_mul_of_nonneg_left t.2.1 c.coe_nonneg))⟩ : ℝ≥0) =
-      c * NNReal.mk (t.1 - a) (sub_nonneg.mpr t.2.1) := by
-    apply Subtype.ext
+        (add_le_add (le_refl e) (mul_le_mul_of_nonneg_left t.property.1 c.coe_nonneg))⟩ : ℝ≥0) =
+      c * NNReal.mk (t.val - a) (sub_nonneg.mpr t.property.1) := by
+    apply NNReal.eq
     exact he
   have hT : (⟨e + (c : ℝ) * b - (e + (c : ℝ) * a),
       sub_nonneg.mpr
         (add_le_add (le_refl e) (mul_le_mul_of_nonneg_left h.le c.coe_nonneg))⟩ : ℝ≥0) =
       c * NNReal.mk (b - a) (sub_nonneg.mpr h.le) := by
-    apply Subtype.ext
+    apply NNReal.eq
     exact hd
   rw [ht, hT]
-  change (Real.sqrt c)⁻¹ * (w (c * NNReal.mk (t.1 - a) (sub_nonneg.mpr t.2.1)) -
-      ((t.1 - a) / (b - a)) * w (c * NNReal.mk (b - a) (sub_nonneg.mpr h.le)) +
-      y + ((t.1 - a) / (b - a)) * (x - y)) + u + v * t.1 =
-    (Real.sqrt c)⁻¹ * w (c * NNReal.mk (t.1 - a) (sub_nonneg.mpr t.2.1)) -
-      ((t.1 - a) / (b - a)) * ((Real.sqrt c)⁻¹ * w (c * NNReal.mk (b - a) (sub_nonneg.mpr h.le))) +
-      ((Real.sqrt c)⁻¹ * y + u + v * a) + ((t.1 - a) / (b - a)) *
+  change (Real.sqrt c)⁻¹ * (w (c * NNReal.mk (t.val - a) (sub_nonneg.mpr t.property.1)) -
+      ((t.val - a) / (b - a)) * w (c * NNReal.mk (b - a) (sub_nonneg.mpr h.le)) +
+      y + ((t.val - a) / (b - a)) * (x - y)) + u + v * t.val =
+    (Real.sqrt c)⁻¹ * w (c * NNReal.mk (t.val - a) (sub_nonneg.mpr t.property.1)) -
+      ((t.val - a) / (b - a)) * ((Real.sqrt c)⁻¹ * w (c * NNReal.mk (b - a) (sub_nonneg.mpr h.le)))
+          +
+      ((Real.sqrt c)⁻¹ * y + u + v * a) + ((t.val - a) / (b - a)) *
       (((Real.sqrt c)⁻¹ * x + u + v * b) - ((Real.sqrt c)⁻¹ * y + u + v * a))
   have hab : b - a ≠ 0 := ne_of_gt (sub_pos.mpr h)
   field_simp

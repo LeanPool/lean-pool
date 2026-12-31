@@ -184,7 +184,7 @@ theorem ConcHyp.measure_restrictedTime_ne_le (h : ConcHyp P F α a c) (u v : Ver
     rw [hR]
     nlinarith
   have h2 : exp (-α * (a * R)) * M ^ n ≤ exp (-(κ * (n + 1))) := by
-    rw [← exp_log (show 0 < M by linarith), ← exp_nat_mul, ← exp_add]
+    rw [← exp_log (show 0 < M by linarith), ← exp_natCast_mul, ← exp_add]
     refine exp_le_exp.2 ?_
     rw [hR]
     have : α * (a * (restrictFactor F α a c * ((n : ℝ) + 1))) =
@@ -304,7 +304,7 @@ theorem ConcHyp.integral_restrictedTime_sub_le (h : ConcHyp P F α a c) (u v : V
   have hint2 : Integrable (fun ω => ε / 2 * Γ ω ^ 2 + B.indicator (fun _ => 1 / (2 * ε)) ω) P :=
     (hsqi.const_mul _).add ((integrable_const _).indicator hB)
   have hexp : M ^ n * exp (-(κ * ((n : ℝ) + 1))) ≤ 1 := by
-    rw [← exp_log (show 0 < M by linarith), ← exp_nat_mul, ← exp_add]
+    rw [← exp_log (show 0 < M by linarith), ← exp_natCast_mul, ← exp_add]
     refine exp_le_one_iff.2 ?_
     simp only [κ, decayRate]
     nlinarith [Nat.cast_nonneg (α := ℝ) n]

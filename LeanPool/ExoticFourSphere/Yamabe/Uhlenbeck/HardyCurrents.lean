@@ -294,13 +294,13 @@ public theorem bound_of_diverg {s K : Set E4} {f g : E4 → ℝ} {B : ℝ}
   have hd0 : (∫ x in s, diverg Z x) = 0 := by
     simp only [diverg, integral_finsetSum _ (fun i _ => (h i).1), (h _).2, Finset.sum_const_zero]
   obtain ⟨m, hle, hm, hB⟩ := hg
-  have hm1 := memLp_one_iff_integrable.mp hm
+  have hm1 := memLp_one_iff_integrable.mp (hm.toMemLp one_ne_zero)
   let M x := a * diverg Z x + m x
   have hM : Integrable M (volume.restrict s) := (hd.const_mul a).add hm1
   have hle' : ∀ᵐ x ∂volume.restrict s, ‖f x‖ ≤ M x := by
     filter_upwards [hle, ae_restrict_mem hs.measurableSet] with x hx hx'
     exact (hine x hx').trans (add_le_add le_rfl ((le_abs_self _).trans hx))
-  refine ⟨M, hle', memLp_one_iff_integrable.mpr hM, ?_⟩
+  refine ⟨M, hle', MemLpSeminorm.ofMemLp (memLp_one_iff_integrable.mpr hM), ?_⟩
   apply le_trans _ hB
   rw [lpNorm_one_eq_integral_norm hm1.1, lpNorm_one_eq_integral_norm hM.1]
   have e : (fun x => ‖M x‖) =ᵐ[volume.restrict s] M :=

@@ -33,12 +33,12 @@ namespace FPPLattice
 private theorem int_support_large_chords
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (C : ℝ) (hC : 0 < C)
-    (htail : ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.1 : ℝ) →
+    (htail : ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.val : ℝ) →
       ∀ u : ℝ, 1 ≤ u →
         1 - ENNReal.ofReal (Real.exp (-u)) ≤
           (L h : Measure intEpiSpace)
-            {E | intEpiReach E 0 d ((h.1 : ℝ) +
-              C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))})
+            {E | intEpiReach E 0 d ((h.val : ℝ) +
+              C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |d|))})
     (ε : ℝ) (hε : 0 < ε) :
     ∃ r : ℝ, 0 < r ∧ ∀ d : ℝ, |d| = r →
       ∃ (h : {h : ℚ // 0 < h}) (E : intEpiSpace) (z : ℝ),
@@ -49,7 +49,7 @@ private theorem int_support_large_chords
   have hr : 0 < r := zero_lt_one.trans hr₁
   have hN₀ : 0 < (N : ℚ) := by exact_mod_cast (show (0 : ℝ) < (N : ℝ) from hr)
   let h : {h : ℚ // 0 < h} := ⟨N, hN₀⟩
-  have hhr : (h.1 : ℝ) = r := Rat.cast_natCast N
+  have hhr : (h.val : ℝ) = r := Rat.cast_natCast N
   have hf : intTimeFactor r = Real.sqrt r := ite_eq_right hr₁.not_ge
   have hroot := Real.sqrt_lt_sqrt (sq_nonneg (2 * C / ε)) ((le_max_right ..).trans_lt hN)
   rw [Real.sqrt_sq (by positivity : 0 ≤ 2 * C / ε), div_lt_iff₀ hε] at hroot
@@ -90,7 +90,7 @@ theorem int_limit_supporting_slope_of_inputs
       (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
       (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
       (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-        P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+        P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
       (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
       (h : {h : ℚ // 0 < h}) (E : intEpiSpace)
       (_hE : E ∈ (L h : Measure intEpiSpace).support)
@@ -98,7 +98,7 @@ theorem int_limit_supporting_slope_of_inputs
       (ε : ℝ) (_hε : 0 < ε),
       ∃ τ : ℚ, 0 < τ ∧ ∃ p : ℝ, 0 < p ∧
         ∀ᶠ j in atTop, ∀ a i : ℤ,
-          let m := intDuration (h.1 + 2 * τ) (n j)
+          let m := intDuration (h.val + 2 * τ) (n j)
           let q := scaleR μ (n j) (t j)
           let w := q ^ 2
           let b := symmSecant μ (t j) (w / n j)
@@ -119,14 +119,14 @@ theorem int_limit_supporting_slope_of_inputs
       (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
       (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
       (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-        P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+        P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
       (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))),
-      ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.1 : ℝ) →
+      ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.val : ℝ) →
         ∀ u : ℝ, 1 ≤ u →
           1 - ENNReal.ofReal (Real.exp (-u)) ≤
             (L h : Measure intEpiSpace)
-              {E | intEpiReach E 0 d ((h.1 : ℝ) +
-                C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))})
+              {E | intEpiReach E 0 d ((h.val : ℝ) +
+                C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |d|))})
     (h_int_pair_tail : ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -154,7 +154,7 @@ theorem int_limit_supporting_slope_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
     ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z := by
@@ -182,8 +182,9 @@ theorem int_limit_supporting_slope_of_inputs
         L Ldisc hmap hlim h₂ E₂ hE₂ x₂ y₂ z₂ hr₂ ε hε
     have hh := int_support_two_point_nonneg hP μ n t hn ht hq K hK hcmp hneg C hC htail
       (y₁ - x₁) (y₂ - x₂) (z₁ + ε) (z₂ + ε) a b ha hb hzero
-      (h₁.1 + 2 * τ₁) (h₂.1 + 2 * τ₂)
-      (add_pos h₁.2 (by positivity)) (add_pos h₂.2 (by positivity)) p₁ p₂ hp₁ hp₂ hj₁ hj₂
+      (h₁.val + 2 * τ₁) (h₂.val + 2 * τ₂)
+      (add_pos h₁.property (by positivity)) (add_pos h₂.property (by positivity)) p₁ p₂ hp₁ hp₂ hj₁
+          hj₂
     nlinarith only [hh, hεeq, hε, mul_nonneg hε.le ha, mul_nonneg hε.le hb]
   have hchords (ε : ℝ) (hε : 0 < ε) :
       ∃ r : ℝ, 0 < r ∧ ∀ d : ℝ, |d| = r → ∃ z, (d, z) ∈ S ∧ z ≤ (1 + ε) * r := by

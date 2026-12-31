@@ -79,13 +79,13 @@ theorem annealedBlockOf_respCoeffPlus_adapted [NeZero d]
     intro a
     have hquad := hasQuadraticMu_adaptedCellTranslate q hq j y a
     have h1 : respCoeffPlus F a
-        = fun x => (adjointCoeffField (⇑a.1 : CoeffField d)) x - (-(respg F)) := by
+        = fun x => (adjointCoeffField (⇑a.val : CoeffField d)) x - (-(respg F)) := by
       funext x
       simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
     have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := V)
-      (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+      (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
       (hasQuadraticMu_adjointCoeffField hquad)
-    have h3 : coarseBlockMatrix V (adjointCoeffField (⇑a.1 : CoeffField d))
+    have h3 : coarseBlockMatrix V (adjointCoeffField (⇑a.val : CoeffField d))
         = blockCongr (blockD d) (coarseBlock V a) := by
       rw [coarseBlockMatrix_adjointCoeffField_of_exists
         (exists_coarseBlockMatrix_of_hasQuadraticMu hquad), ← blockCongr_blockD]

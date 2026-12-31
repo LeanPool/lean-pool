@@ -104,7 +104,7 @@ theorem IsHolomorphicallyConvex.exists_compactExhaustion {U : Set E}
   have hcompact (S : Set U) (hS : IsCompact S) : IsCompact (H S) := by
     apply Topology.IsEmbedding.subtypeVal.isCompact_iff.mpr
     rw [himage]
-    exact hU _ (hS.image continuous_subtype_val) (by rintro _ ⟨z, _, rfl⟩; exact z.property)
+    exact hU _ (hS.image continuous_subtypeVal) (by rintro _ ⟨z, _, rfl⟩; exact z.property)
   have hsubset (S : Set U) : S ⊆ H S := by
     intro z hz
     exact subset_holomorphicHull (by rintro _ ⟨w, _, rfl⟩; exact w.property) ⟨z, hz, rfl⟩
@@ -196,7 +196,7 @@ theorem isHolomorphicallyConvex_iff_unbounded_on_escaping_sequences
   let : LocallyCompactSpace V := ho.locallyCompactSpace
   let K := CompactExhaustion.choice V
   let C (n : ℕ) : Set E := Subtype.val '' K n
-  have hC (n : ℕ) : IsCompact (C n) := (K.isCompact n).image continuous_subtype_val
+  have hC (n : ℕ) : IsCompact (C n) := (K.isCompact n).image continuous_subtypeVal
   have hCU (n : ℕ) : C n ⊆ U := by
     rintro _ ⟨z, _, rfl⟩
     exact z.property

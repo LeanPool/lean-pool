@@ -280,46 +280,47 @@ noncomputable def stageStep
     (Fp : {F : Finset (((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω) // MarkerHenkinConsistent M F})
     (n : ℕ) :
     {G : Finset (((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω) //
-      MarkerHenkinConsistent M G ∧ Fp.1 ⊆ G ∧
-      (((ρ n).1 ∈ G ∧ ∀ φs, (ρ n).1 = BoundedFormulaω.iSup φs → ∃ k, φs k ∈ G) ∨
-        ((ρ n).1.not ∈ G ∧
-          ∀ φs, (ρ n).1 = BoundedFormulaω.iInf φs → ∃ k, (φs k).not ∈ G))} := by
+      MarkerHenkinConsistent M G ∧ Fp.val ⊆ G ∧
+      (((ρ n).val ∈ G ∧ ∀ φs, (ρ n).val = BoundedFormulaω.iSup φs → ∃ k, φs k ∈ G) ∨
+        ((ρ n).val.not ∈ G ∧
+          ∀ φs, (ρ n).val = BoundedFormulaω.iInf φs → ∃ k, (φs k).not ∈ G))} := by
   classical
-  by_cases hpos : MarkerHenkinConsistent M (insert (ρ n).1 Fp.1)
-  · by_cases hSup : ∃ φs, (ρ n).1 = BoundedFormulaω.iSup φs
-    · have hφs : (ρ n).1 = BoundedFormulaω.iSup (Classical.choose hSup) :=
+  by_cases hpos : MarkerHenkinConsistent M (insert (ρ n).val Fp.val)
+  · by_cases hSup : ∃ φs, (ρ n).val = BoundedFormulaω.iSup φs
+    · have hφs : (ρ n).val = BoundedFormulaω.iSup (Classical.choose hSup) :=
         Classical.choose_spec hSup
-      have hmem : BoundedFormulaω.iSup (Classical.choose hSup) ∈ insert (ρ n).1 Fp.1 :=
+      have hmem : BoundedFormulaω.iSup (Classical.choose hSup) ∈ insert (ρ n).val Fp.val :=
         hφs ▸ Finset.mem_insert_self _ _
       have hk := Classical.choose_spec (MarkerHenkinConsistent.iSup_choice hpos hmem)
       set k := Classical.choose (MarkerHenkinConsistent.iSup_choice hpos hmem)
-      refine ⟨insert (Classical.choose hSup k) (insert (ρ n).1 Fp.1), hk,
+      refine ⟨insert (Classical.choose hSup k) (insert (ρ n).val Fp.val), hk,
         (Finset.subset_insert _ _).trans (Finset.subset_insert _ _),
         Or.inl ⟨Finset.mem_insert_of_mem (Finset.mem_insert_self _ _), fun φs' hφs' => ?_⟩⟩
       have hφeq : Classical.choose hSup = φs' := by
         have h := hφs.symm.trans hφs'
         rwa [BoundedFormulaInf.iSup.injEq] at h
       exact ⟨k, by rw [← congrFun hφeq k]; exact Finset.mem_insert_self _ _⟩
-    · refine ⟨insert (ρ n).1 Fp.1, hpos, Finset.subset_insert _ _,
+    · refine ⟨insert (ρ n).val Fp.val, hpos, Finset.subset_insert _ _,
         Or.inl ⟨Finset.mem_insert_self _ _, fun φs' hφs' => ?_⟩⟩
       exact absurd ⟨φs', hφs'⟩ hSup
-  · have hneg := (MarkerHenkinConsistent.extension Fp.2 (ρ n).1 (ρ n).2).resolve_left hpos
-    by_cases hInf : ∃ φs, (ρ n).1 = BoundedFormulaω.iInf φs
-    · have hφs : (ρ n).1 = BoundedFormulaω.iInf (Classical.choose hInf) :=
+  · have hneg := (MarkerHenkinConsistent.extension Fp.property (ρ n).val
+        (ρ n).property).resolve_left hpos
+    by_cases hInf : ∃ φs, (ρ n).val = BoundedFormulaω.iInf φs
+    · have hφs : (ρ n).val = BoundedFormulaω.iInf (Classical.choose hInf) :=
         Classical.choose_spec hInf
       have hmem : (BoundedFormulaω.iInf (Classical.choose hInf)).not ∈
-          insert (ρ n).1.not Fp.1 := by
+          insert (ρ n).val.not Fp.val := by
         rw [← hφs]; exact Finset.mem_insert_self _ _
       have hk := Classical.choose_spec (MarkerHenkinConsistent.neg_iInf_choice hneg hmem)
       set k := Classical.choose (MarkerHenkinConsistent.neg_iInf_choice hneg hmem)
-      refine ⟨insert (Classical.choose hInf k).not (insert (ρ n).1.not Fp.1), hk,
+      refine ⟨insert (Classical.choose hInf k).not (insert (ρ n).val.not Fp.val), hk,
         (Finset.subset_insert _ _).trans (Finset.subset_insert _ _),
         Or.inr ⟨Finset.mem_insert_of_mem (Finset.mem_insert_self _ _), fun φs' hφs' => ?_⟩⟩
       have hφeq : Classical.choose hInf = φs' := by
         have h := hφs.symm.trans hφs'
         rwa [BoundedFormulaInf.iInf.injEq] at h
       exact ⟨k, by rw [← congrFun hφeq k]; exact Finset.mem_insert_self _ _⟩
-    · refine ⟨insert (ρ n).1.not Fp.1, hneg, Finset.subset_insert _ _,
+    · refine ⟨insert (ρ n).val.not Fp.val, hneg, Finset.subset_insert _ _,
         Or.inr ⟨Finset.mem_insert_self _ _, fun φs' hφs' => ?_⟩⟩
       exact absurd ⟨φs', hφs'⟩ hInf
 
@@ -329,8 +330,8 @@ noncomputable def schemaCompletionStage
     ℕ → {F : Finset (((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω) // MarkerHenkinConsistent M F}
   | 0 => ⟨∅, by exact markerHenkinConsistent_empty hM⟩
   | n + 1 =>
-    ⟨(stageStep ρ (schemaCompletionStage hM n) n).1,
-      (stageStep ρ (schemaCompletionStage hM n) n).2.1⟩
+    ⟨(stageStep ρ (schemaCompletionStage hM n) n).val,
+      (stageStep ρ (schemaCompletionStage hM n) n).property.1⟩
 
 omit [WellFoundedLT M] in
 /-- **`C0` at the consistency level**: a `MarkerHenkinConsistent` fragment contains no sentence
@@ -350,17 +351,17 @@ variable (hM : Cardinal.beth (Ordinal.omega 1) ≤ Cardinal.mk M)
 
 /-- Each stage is `MarkerHenkinConsistent` (built into the subtype). -/
 private theorem schemaCompletionStage_consistent (n : ℕ) :
-    MarkerHenkinConsistent M (schemaCompletionStage ρ hM n).1 :=
-  (schemaCompletionStage ρ hM n).2
+    MarkerHenkinConsistent M (schemaCompletionStage ρ hM n).val :=
+  (schemaCompletionStage ρ hM n).property
 
 /-- One-step monotonicity: a stage is contained in its successor. -/
 private theorem schemaCompletionStage_subset_succ (n : ℕ) :
-    (schemaCompletionStage ρ hM n).1 ⊆ (schemaCompletionStage ρ hM (n + 1)).1 :=
-  (stageStep ρ (schemaCompletionStage ρ hM n) n).2.2.1
+    (schemaCompletionStage ρ hM n).val ⊆ (schemaCompletionStage ρ hM (n + 1)).val :=
+  (stageStep ρ (schemaCompletionStage ρ hM n) n).property.2.1
 
 /-- Monotonicity of the completion chain. -/
 private theorem schemaCompletionStage_mono {m n : ℕ} (h : m ≤ n) :
-    (schemaCompletionStage ρ hM m).1 ⊆ (schemaCompletionStage ρ hM n).1 := by
+    (schemaCompletionStage ρ hM m).val ⊆ (schemaCompletionStage ρ hM n).val := by
   induction n with
   | zero => rw [Nat.le_zero.mp h]
   | succ n ih =>
@@ -370,9 +371,9 @@ private theorem schemaCompletionStage_mono {m n : ℕ} (h : m ≤ n) :
 
 /-- **Stage `n` decides `ρ n`**: after stage `n+1`, either `(ρ n).1` or its negation is present. -/
 private theorem schemaCompletionStage_decides (n : ℕ) :
-    (ρ n).1 ∈ (schemaCompletionStage ρ hM (n + 1)).1 ∨
-      (ρ n).1.not ∈ (schemaCompletionStage ρ hM (n + 1)).1 := by
-  rcases (stageStep ρ (schemaCompletionStage ρ hM n) n).2.2.2 with ⟨hmem, -⟩ | ⟨hneg, -⟩
+    (ρ n).val ∈ (schemaCompletionStage ρ hM (n + 1)).val ∨
+      (ρ n).val.not ∈ (schemaCompletionStage ρ hM (n + 1)).val := by
+  rcases (stageStep ρ (schemaCompletionStage ρ hM n) n).property.2.2 with ⟨hmem, -⟩ | ⟨hneg, -⟩
   · exact Or.inl hmem
   · exact Or.inr hneg
 
@@ -380,27 +381,27 @@ private theorem schemaCompletionStage_decides (n : ℕ) :
 stage `n+1`, some component `φs k` is present too. -/
 private theorem schemaCompletionStage_witness (n : ℕ) {φs : ℕ → ((localColim
   s₀)[[ℕ]])[[ℕ]].Sentenceω}
-    (hiSup : (ρ n).1 = BoundedFormulaω.iSup φs)
-    (hpos : (ρ n).1 ∈ (schemaCompletionStage ρ hM (n + 1)).1) :
-    ∃ k, φs k ∈ (schemaCompletionStage ρ hM (n + 1)).1 := by
-  rcases (stageStep ρ (schemaCompletionStage ρ hM n) n).2.2.2 with ⟨-, hwit⟩ | ⟨hneg, -⟩
+    (hiSup : (ρ n).val = BoundedFormulaω.iSup φs)
+    (hpos : (ρ n).val ∈ (schemaCompletionStage ρ hM (n + 1)).val) :
+    ∃ k, φs k ∈ (schemaCompletionStage ρ hM (n + 1)).val := by
+  rcases (stageStep ρ (schemaCompletionStage ρ hM n) n).property.2.2 with ⟨-, hwit⟩ | ⟨hneg, -⟩
   · exact hwit φs hiSup
   · exact absurd ⟨hpos, hneg⟩
       (markerHenkinConsistent_not_mem_and_not_mem
-        (schemaCompletionStage_consistent ρ hM (n + 1)) (ρ n).1)
+        (schemaCompletionStage_consistent ρ hM (n + 1)) (ρ n).val)
 
 /-- **Stage `n` witnesses a negative `iInf`**: if `(ρ n).1` is `iInf φs` and its negation lands in
 stage `n+1`, some refuted component `(φs k).not` is present too. The mirror of
 `schemaCompletionStage_witness`, projecting the negative half of the balanced decision record. -/
 private theorem schemaCompletionStage_neg_iInf_witness (n : ℕ)
     {φs : ℕ → ((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω}
-    (hiInf : (ρ n).1 = BoundedFormulaω.iInf φs)
-    (hneg : (ρ n).1.not ∈ (schemaCompletionStage ρ hM (n + 1)).1) :
-    ∃ k, (φs k).not ∈ (schemaCompletionStage ρ hM (n + 1)).1 := by
-  rcases (stageStep ρ (schemaCompletionStage ρ hM n) n).2.2.2 with ⟨hpos, -⟩ | ⟨-, hwit⟩
+    (hiInf : (ρ n).val = BoundedFormulaω.iInf φs)
+    (hneg : (ρ n).val.not ∈ (schemaCompletionStage ρ hM (n + 1)).val) :
+    ∃ k, (φs k).not ∈ (schemaCompletionStage ρ hM (n + 1)).val := by
+  rcases (stageStep ρ (schemaCompletionStage ρ hM n) n).property.2.2 with ⟨hpos, -⟩ | ⟨-, hwit⟩
   · exact absurd ⟨hpos, hneg⟩
       (markerHenkinConsistent_not_mem_and_not_mem
-        (schemaCompletionStage_consistent ρ hM (n + 1)) (ρ n).1)
+        (schemaCompletionStage_consistent ρ hM (n + 1)) (ρ n).val)
   · exact hwit φs hiInf
 
 end Completion
@@ -433,12 +434,12 @@ variable (ρ : ℕ → FSentence (L'' := localColim s₀) (J := ℕ))
 
 /-- **The completed theory** (raw set of Marker sentences), the union of the completion stages. -/
 def schemaCompletionTheory : Set (((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω) :=
-  {τ | ∃ n, τ ∈ (schemaCompletionStage ρ hM n).1}
+  {τ | ∃ n, τ ∈ (schemaCompletionStage ρ hM n).val}
 
 /-- **Step 2.** A finite subset of the completed theory lands in a single stage. -/
 private theorem finite_subset_stage (F : Finset (((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω)) :
     (∀ τ ∈ F, τ ∈ schemaCompletionTheory ρ hM) →
-      ∃ N, F ⊆ (schemaCompletionStage ρ hM N).1 := by
+      ∃ N, F ⊆ (schemaCompletionStage ρ hM N).val := by
   classical
   induction F using Finset.induction with
   | empty => exact fun _ => ⟨0, Finset.empty_subset _⟩
@@ -463,7 +464,7 @@ completed theory (using `range ρ = universe`). -/
 private theorem schemaCompletionTheory_complete
     (hρrange : Set.range ρ = schemaFSentenceUniverse s₀)
     (τ : FSentence (L'' := localColim s₀) (J := ℕ)) (hτ : τ ∈ schemaFSentenceUniverse s₀) :
-    τ.1 ∈ schemaCompletionTheory ρ hM ∨ τ.1.not ∈ schemaCompletionTheory ρ hM := by
+    τ.val ∈ schemaCompletionTheory ρ hM ∨ τ.val.not ∈ schemaCompletionTheory ρ hM := by
   rw [← hρrange] at hτ
   obtain ⟨n, hn⟩ := hτ
   rcases schemaCompletionStage_decides ρ hM n with h | h
@@ -503,13 +504,13 @@ private theorem schemaCompletionTheory_iSup_witness_localColim
     Set.mem_biUnion hmemEM ⟨t, rfl⟩
   rw [← schemaEnumeration_range] at huniv
   obtain ⟨j, hj⟩ := huniv
-  have hj1 : (schemaEnumeration s₀ j).1 =
+  have hj1 : (schemaEnumeration s₀ j).val =
       (Lomega1omegaTemplate.templateSentence (BoundedFormulaω.iSup φs) t).mapLanguage
         (((localColim s₀)[[ℕ]]).lhomWithConstants ℕ) := congrArg Subtype.val hj
-  have hjT : (schemaEnumeration s₀ j).1 ∈ schemaCompletionTheory (schemaEnumeration s₀) hM := by
+  have hjT : (schemaEnumeration s₀ j).val ∈ schemaCompletionTheory (schemaEnumeration s₀) hM := by
     rw [hj1]; exact hT
   rcases schemaCompletionStage_decides (schemaEnumeration s₀) hM j with hpos | hneg
-  · have hiSup : (schemaEnumeration s₀ j).1 =
+  · have hiSup : (schemaEnumeration s₀ j).val =
         BoundedFormulaω.iSup (fun k => (Lomega1omegaTemplate.templateSentence (φs k) t).mapLanguage
           (((localColim s₀)[[ℕ]]).lhomWithConstants ℕ)) := hj1.trans hdist
     obtain ⟨k, hk⟩ := schemaCompletionStage_witness (schemaEnumeration s₀) hM j hiSup hpos
@@ -518,7 +519,7 @@ private theorem schemaCompletionTheory_iSup_witness_localColim
     obtain ⟨jn, hjn⟩ := hjT
     exact markerHenkinConsistent_not_mem_and_not_mem
       (schemaCompletionStage_consistent (schemaEnumeration s₀) hM (max jn (j + 1)))
-      (schemaEnumeration s₀ j).1
+      (schemaEnumeration s₀ j).val
       ⟨schemaCompletionStage_mono (schemaEnumeration s₀) hM (le_max_left jn (j + 1)) hjn,
         schemaCompletionStage_mono (schemaEnumeration s₀) hM (le_max_right jn (j + 1)) hneg⟩
 
@@ -529,12 +530,12 @@ generic in the universe member (the canonical-deForm closure in 5b-2 instantiate
 private theorem schemaCompletionTheory_iSup_witness_of_universe
     (τ : FSentence (L'' := localColim s₀) (J := ℕ)) (hτ : τ ∈ schemaFSentenceUniverse s₀)
     {φs : ℕ → ((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω}
-    (hiSup : τ.1 = BoundedFormulaω.iSup φs)
-    (hpos : τ.1 ∈ schemaCompletionTheory (schemaEnumeration s₀) hM) :
+    (hiSup : τ.val = BoundedFormulaω.iSup φs)
+    (hpos : τ.val ∈ schemaCompletionTheory (schemaEnumeration s₀) hM) :
     ∃ k, φs k ∈ schemaCompletionTheory (schemaEnumeration s₀) hM := by
   rw [← schemaEnumeration_range] at hτ
   obtain ⟨j, hj⟩ := hτ
-  have hj1 : (schemaEnumeration s₀ j).1 = τ.1 := congrArg Subtype.val hj
+  have hj1 : (schemaEnumeration s₀ j).val = τ.val := congrArg Subtype.val hj
   rcases schemaCompletionStage_decides (schemaEnumeration s₀) hM j with hposstage | hnegstage
   · obtain ⟨k, hk⟩ := schemaCompletionStage_witness (schemaEnumeration s₀) hM j
       (hj1.trans hiSup) hposstage
@@ -543,7 +544,7 @@ private theorem schemaCompletionTheory_iSup_witness_of_universe
     obtain ⟨jn, hjn⟩ := hpos
     exact markerHenkinConsistent_not_mem_and_not_mem
       (schemaCompletionStage_consistent (schemaEnumeration s₀) hM (max jn (j + 1)))
-      (schemaEnumeration s₀ j).1
+      (schemaEnumeration s₀ j).val
       ⟨schemaCompletionStage_mono (schemaEnumeration s₀) hM (le_max_left jn (j + 1))
           (by rw [hj1]; exact hjn),
         schemaCompletionStage_mono (schemaEnumeration s₀) hM (le_max_right jn (j + 1)) hnegstage⟩
@@ -558,18 +559,18 @@ certificate body. It is read off the stage that decided `τ`, exactly as in
 private theorem schemaCompletionTheory_neg_iInf_witness_of_universe
     (τ : FSentence (L'' := localColim s₀) (J := ℕ)) (hτ : τ ∈ schemaFSentenceUniverse s₀)
     {φs : ℕ → ((localColim s₀)[[ℕ]])[[ℕ]].Sentenceω}
-    (hiInf : τ.1 = BoundedFormulaω.iInf φs)
-    (hneg : τ.1.not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM) :
+    (hiInf : τ.val = BoundedFormulaω.iInf φs)
+    (hneg : τ.val.not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM) :
     ∃ k, (φs k).not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM := by
   rw [← schemaEnumeration_range] at hτ
   obtain ⟨j, hj⟩ := hτ
-  have hj1 : (schemaEnumeration s₀ j).1 = τ.1 := congrArg Subtype.val hj
+  have hj1 : (schemaEnumeration s₀ j).val = τ.val := congrArg Subtype.val hj
   rcases schemaCompletionStage_decides (schemaEnumeration s₀) hM j with hpos | hnegstage
   · exfalso
     obtain ⟨jn, hjn⟩ := hneg
     exact markerHenkinConsistent_not_mem_and_not_mem
       (schemaCompletionStage_consistent (schemaEnumeration s₀) hM (max (j + 1) jn))
-      (schemaEnumeration s₀ j).1
+      (schemaEnumeration s₀ j).val
       ⟨schemaCompletionStage_mono (schemaEnumeration s₀) hM (le_max_left (j + 1) jn) hpos,
         schemaCompletionStage_mono (schemaEnumeration s₀) hM (le_max_right (j + 1) jn)
           (by rw [hj1]; exact hjn)⟩
@@ -589,8 +590,8 @@ structure SchemaCompletionTheorySpec (hM : Cardinal.beth (Ordinal.omega 1) ≤ C
   /-- Every schema-universe sentence is decided by the completed theory. -/
   complete_on_universe : ∀ τ : FSentence (L'' := localColim s₀) (J := ℕ),
     τ ∈ schemaFSentenceUniverse s₀ →
-      τ.1 ∈ schemaCompletionTheory (schemaEnumeration s₀) hM ∨
-        τ.1.not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM
+      τ.val ∈ schemaCompletionTheory (schemaEnumeration s₀) hM ∨
+        τ.val.not ∈ schemaCompletionTheory (schemaEnumeration s₀) hM
   /-- A `ΓlocalColim` disjunction present in the theory has a component present. -/
   iSup_witness_localColim : ∀ {m : ℕ} {φs : ℕ → (localColim s₀).BoundedFormulaω Empty m},
     (⟨m, BoundedFormulaω.iSup φs⟩ : Σ n, (localColim s₀).BoundedFormulaω Empty n) ∈ ΓlocalColim s₀ →

@@ -30,7 +30,7 @@ theorem symbolSlowBound_one (T : σ → ℝ) (hT : ∀ i, 0 < T i) {M : ℝ} (hM
     F.SymbolSlowBound b ω hlayers w T M 1 := by
   intro z
   change |((F.polynomialSymbolBasis b ω hlayers w).baseChange ℝ).repr 0 z| ≤ _
-  simp only [map_zero, Finsupp.zero_apply, abs_zero]
+  simp only [map_zero, zero_apply, abs_zero]
   exact div_nonneg hM (monomialScale_pos T hT z.val.1).le
 
 theorem symbolRationalGrid_one (l : ℕ) : F.SymbolRationalGrid b ω hlayers w l 1 := by
@@ -39,7 +39,7 @@ theorem symbolRationalGrid_one (l : ℕ) : F.SymbolRationalGrid b ω hlayers w l
   have hzero : (fun z => ((F.polynomialSymbolBasis b ω hlayers w).baseChange ℝ).repr 0 z) =
       (0 : SymbolBasisIndex w ω → ℝ) := by
     funext z
-    simp only [map_zero, Finsupp.zero_apply, Pi.zero_apply]
+    simp only [map_zero, zero_apply, Pi.zero_apply]
   rw [hzero]
   exact realDenominatorGrid_zero l
 

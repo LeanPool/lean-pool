@@ -49,7 +49,7 @@ lemma meanPassage_toReal (z : ℤ × ℤ) :
 theorem tendsto_meanPassageTime_nsmul [IsProbabilityMeasure P] [IsProbabilityMeasure F]
     (hPF : IsIIDWeights P F) (hF : Integrable (fun t : ℝ≥0 => (t : ℝ)) F) {μ : PlaneNorm}
     (hμ : IsShapeNorm P μ) (z : ℤ × ℤ) :
-    Tendsto (fun n : ℕ => meanPassageTime P (n • z) / n) atTop (𝓝 (μ.1 (toPlane z))) := by
+    Tendsto (fun n : ℕ => meanPassageTime P (n • z) / n) atTop (𝓝 (μ.val (toPlane z))) := by
   have hs : Subadditive fun n : ℕ => meanPassageTime P (n • z) := fun a b => by
     simpa only [add_nsmul] using MI.meanPassageTime_add_le hPF hF (a • z) (b • z)
   have hb : BddBelow (Set.range fun n : ℕ => meanPassageTime P (n • z) / n) :=
@@ -57,7 +57,7 @@ theorem tendsto_meanPassageTime_nsmul [IsProbabilityMeasure P] [IsProbabilityMea
       rintro _ ⟨n, rfl⟩
       exact div_nonneg (integral_nonneg fun _ => NNReal.coe_nonneg _) n.cast_nonneg⟩
   have h := hs.tendsto_lim hb
-  have e : hs.lim = μ.1 (toPlane z) := by
+  have e : hs.lim = μ.val (toPlane z) := by
     rw [← MI.latticeTimeConstant_eq_shapeNorm hPF hF hμ, Shape.latticeTimeConstant_toVertex]
     unfold Subadditive.lim
     rw [Shape.image_Ici_one_eq_range, sInf_range]
@@ -72,7 +72,7 @@ theorem floorMean_tendsto_of_moment [IsProbabilityMeasure P] [IsProbabilityMeasu
     (hμ : IsShapeNorm P μ) (x : Plane) :
     Tendsto (fun k : ℕ+ =>
         ((k : ℕ) : ℝ)⁻¹ * (meanPassage P (latticeFloor (((k : ℕ) : ℝ) • x))).toReal)
-      atTop (𝓝 (μ.1 x)) := by
+      atTop (𝓝 (μ.val x)) := by
   simp only [meanPassage_toReal]
   refine floorMean_tendsto_pnat (G := meanPassageTime P) (m := meanWeight F)
     (fun z => integral_nonneg fun _ => NNReal.coe_nonneg _)

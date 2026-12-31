@@ -88,21 +88,21 @@ private lemma edgeMoments_hbound1 :
         (q0 - 1) ^ (r0 - b) := by
     intro T hT
     have hT_card : T.card = r0 - b := (Finset.mem_powersetCard.mp hT).2
-    let P_target := Fintype.piFinset (fun v : ↥T => Finset.univ.erase (x v.1))
+    let P_target := Fintype.piFinset (fun v : ↥T => Finset.univ.erase (x v.val))
     have hP_card : P_target.card = (q0 - 1) ^ (r0 - b) := by
       rw [Fintype.card_piFinset]
-      have h1 : ∀ v : ↥T, (Finset.univ.erase (x v.1)).card = q0 - 1 := by
+      have h1 : ∀ v : ↥T, (Finset.univ.erase (x v.val)).card = q0 - 1 := by
         intro v
         rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
       simp_rw [h1]
       simp [Finset.prod_const, hT_card]
     rw [← hP_card]
-    apply Finset.card_le_card_of_injOn (fun z (v : ↥T) => z v.1)
+    apply Finset.card_le_card_of_injOn (fun z (v : ↥T) => z v.val)
     · intro z hz
       simp only [Finset.mem_coe, Finset.mem_filter] at hz
       rw [Finset.mem_coe, Fintype.mem_piFinset]
       intro v
-      have hvT : v.1 ∈ T_of z := by rw [hz.2]; exact v.2
+      have hvT : v.val ∈ T_of z := by rw [hz.2]; exact v.property
       simp only [T_of, disagreeSet, Finset.mem_sdiff, Finset.mem_filter, Finset.mem_univ,
         true_and] at hvT
       exact Finset.mem_erase.mpr ⟨hvT.1.symm, Finset.mem_univ _⟩
@@ -317,8 +317,8 @@ private lemma edgeMoments_hX_bound :
       simp [U_target, Fintype.card_bool, hK₁_card]
     rw [← hU_card]
     apply Finset.card_le_card_of_injOn
-      (fun x' => ((fun v : ↥K₁ => decide (x' v.1 = x v.1)),
-                  (fun w : ↥(Finset.univ \ K₁) => x' w.1)))
+      (fun x' => ((fun v : ↥K₁ => decide (x' v.val = x v.val)),
+                  (fun w : ↥(Finset.univ \ K₁) => x' w.val)))
     · intro x' _; exact Finset.mem_coe.mpr (Finset.mem_univ _)
     · intro x'₁ hx₁ x'₂ hx₂ heq
       simp only [Finset.mem_coe, Finset.mem_filter] at hx₁ hx₂
@@ -397,13 +397,13 @@ private lemma edgeMoments_hY_bound :
         rw [hD_card, hK₂_card] at hadd
         omega
       let B_univ : Finset (↥K₂ → Bool) := Finset.univ
-      let P_rem := Fintype.piFinset (fun w : ↥(D \ K₂) => Finset.univ.erase (x' w.1))
+      let P_rem := Fintype.piFinset (fun w : ↥(D \ K₂) => Finset.univ.erase (x' w.val))
       have hBP_card : (B_univ ×ˢ P_rem).card = 2 ^ k₂ * (q0 - 1) ^ (r0 - k₂) := by
         rw [Finset.card_product]
         have hB : B_univ.card = 2 ^ k₂ := by simp [B_univ, Fintype.card_bool, hK₂_card]
         have hP : P_rem.card = (q0 - 1) ^ (r0 - k₂) := by
           rw [Fintype.card_piFinset]
-          have h1 : ∀ w : ↥(D \ K₂), (Finset.univ.erase (x' w.1)).card = q0 - 1 := by
+          have h1 : ∀ w : ↥(D \ K₂), (Finset.univ.erase (x' w.val)).card = q0 - 1 := by
             intro w
             rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]
           simp_rw [h1]
@@ -411,15 +411,15 @@ private lemma edgeMoments_hY_bound :
         rw [hB, hP]
       rw [← hBP_card]
       apply Finset.card_le_card_of_injOn
-        (fun y' => ((fun v : ↥K₂ => decide (y' v.1 = x v.1)),
-                    (fun w : ↥(D \ K₂) => y' w.1)))
+        (fun y' => ((fun v : ↥K₂ => decide (y' v.val = x v.val)),
+                    (fun w : ↥(D \ K₂) => y' w.val)))
       · intro y' hy'
         simp only [Finset.mem_coe, Finset.mem_filter] at hy'
         rw [Finset.mem_coe, Finset.mem_product]
         refine ⟨Finset.mem_univ _, Fintype.mem_piFinset.mpr (fun w => ?_)⟩
-        have hwD : w.1 ∈ disagreeSet x' y' := by
+        have hwD : w.val ∈ disagreeSet x' y' := by
           rw [hy'.1.2]
-          exact (Finset.mem_sdiff.mp w.2).1
+          exact (Finset.mem_sdiff.mp w.property).1
         simp only [disagreeSet, Finset.mem_filter, Finset.mem_univ, true_and] at hwD
         exact Finset.mem_erase.mpr ⟨hwD.symm, Finset.mem_univ _⟩
       · intro y'₁ hy₁ y'₂ hy₂ heq
@@ -925,7 +925,7 @@ private lemma hypergeometricMoment_bound : ∀ (L r0 q1 lam0 gamma0 : ℕ) (σ D
       calc
         (ε + 1) ^ r0 ≤ (Real.exp ε) ^ r0 :=
           pow_le_pow_left₀ (by linarith) (Real.add_one_le_exp ε) r0
-        _ = Real.exp ((r0 : ℝ) * ε) := (Real.exp_nat_mul ε r0).symm
+        _ = Real.exp ((r0 : ℝ) * ε) := (Real.exp_natCast_mul r0 ε).symm
     have h2 : Real.exp ((r0 : ℝ) * ε) ≤ cspGamma r0 := exponentialGammaBound r0
     have hγ_nn : 0 ≤ cspGamma r0 := by
       unfold cspGamma
@@ -951,11 +951,8 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
       let E_q := 2 * beta0 * 2 ^ L
       let σ := ((E_q + L + gamma0 + 2 : ℕ) : ℝ) / ((N0 - 1 : ℕ) : ℝ)
       let p_e := (2 : ℝ) ^ (- σ)
-      ∑ k₁ ∈ Finset.range (N0 + 1),
-        ∑ k₂ ∈ Finset.range (r0 + 1),
-          ((N0.choose k₁ : ℕ) : ℝ) *
-          ((r0.choose k₂ : ℕ) : ℝ) *
-          ((2 : ℝ) / ((2 ^ E_q : ℕ) : ℝ)) ^ (k₁ + k₂) *
+      ∑ k₁ ∈ Finset.range (N0 + 1), ∑ k₂ ∈ Finset.range (r0 + 1), ((N0.choose k₁ : ℕ) : ℝ) *
+          ((r0.choose k₂ : ℕ) : ℝ) * ((2 : ℝ) / ((2 ^ E_q : ℕ) : ℝ)) ^ (k₁ + k₂) *
           (p_e⁻¹) ^ ((k₁ + k₂).choose 2) ≤
         2 * cspGamma r0 := by
   intro L beta0 gamma0 r0 hL_ge20 hbeta0_ge hgam_le_L hr_ge N0 E_q σ p_e
@@ -971,12 +968,9 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
   have hw_nn : ∀ k : ℕ, 0 ≤ w k := by
     intro k
     dsimp [w]
-    exact mul_nonneg
-      (pow_nonneg (div_nonneg (by norm_num) (Nat.cast_nonneg _)) k)
+    exact mul_nonneg (pow_nonneg (div_nonneg (by norm_num) (Nat.cast_nonneg _)) k)
       (pow_nonneg (inv_nonneg.mpr (le_of_lt hpe_pos)) _)
-  have h_vand :
-      ∑ k₁ ∈ Finset.range (N0 + 1),
-        ∑ k₂ ∈ Finset.range (r0 + 1),
+  have h_vand : ∑ k₁ ∈ Finset.range (N0 + 1), ∑ k₂ ∈ Finset.range (r0 + 1),
           ((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) * w (k₁ + k₂) ≤
       ∑ k ∈ Finset.range (M + 1), (M.choose k : ℝ) * w k := by
     let S_prod := Finset.range (N0 + 1) ×ˢ Finset.range (r0 + 1)
@@ -1025,8 +1019,7 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
     calc
       1000 * ((L : ℝ) + 1) ≤ (beta0 : ℝ) * ((L : ℝ) + 1) :=
         mul_le_mul_of_nonneg_right hbeta0_real (by linarith only [hL_real])
-      _ ≤ (beta0 : ℝ) * (2 : ℝ) ^ L :=
-        mul_le_mul_of_nonneg_left h2L_real (Nat.cast_nonneg beta0)
+      _ ≤ (beta0 : ℝ) * (2 : ℝ) ^ L := mul_le_mul_of_nonneg_left h2L_real (Nat.cast_nonneg beta0)
   have hw_le_η : ∀ k ∈ Finset.range (M + 1), w k ≤ η ^ k := by
     intro k hk_mem
     have hk_le : k ≤ M := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk_mem)
@@ -1040,8 +1033,7 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
     have hwk_eq : w k = (2 : ℝ) ^ (((1 : ℝ) - (E_q : ℝ)) * (k : ℝ) + σ * (k.choose 2 : ℝ)) := by
       dsimp [w]
       rw [hdiv_eq, hinv_eq, ← Real.rpow_natCast _ k, ← Real.rpow_natCast _ (k.choose 2),
-        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
-        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
+        ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2), ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2),
         ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
     have hηk_eq : η ^ k = (2 : ℝ) ^ (- μ * (k : ℝ)) := by
       dsimp [η]
@@ -1106,9 +1098,8 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
     have hη_pos : 0 < η := Real.rpow_pos_of_pos (by norm_num) (- μ)
     have h1 : (η + 1) ^ M ≤ Real.exp ((M : ℝ) * η) := by
       calc
-        (η + 1) ^ M ≤ (Real.exp η) ^ M :=
-          pow_le_pow_left₀ (by linarith) (Real.add_one_le_exp η) M
-        _ = Real.exp ((M : ℝ) * η) := (Real.exp_nat_mul η M).symm
+        (η + 1) ^ M ≤ (Real.exp η) ^ M := pow_le_pow_left₀ (by linarith) (Real.add_one_le_exp η) M
+        _ = Real.exp ((M : ℝ) * η) := (Real.exp_natCast_mul M η).symm
     have hM_le : (M : ℝ) ≤ (r0 : ℝ) * (2 : ℝ) ^ ((L : ℝ) + 1) := by
       have hM_nat : M ≤ r0 * 2 ^ (L + 1) := by
         dsimp [M, N0]
@@ -1136,13 +1127,11 @@ private lemma vandermondeMoment_bound : ∀ (L beta0 gamma0 r0 : ℕ),
       exact Real.rpow_nonneg (by norm_num) _
     linarith only [h1, h2, hγ_nn]
   calc
-    ∑ k₁ ∈ Finset.range (N0 + 1),
-      ∑ k₂ ∈ Finset.range (r0 + 1),
+    ∑ k₁ ∈ Finset.range (N0 + 1), ∑ k₂ ∈ Finset.range (r0 + 1),
         ((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) *
         ((2 : ℝ) / ((2 ^ E_q : ℕ) : ℝ)) ^ (k₁ + k₂) *
         (p_e⁻¹) ^ ((k₁ + k₂).choose 2)
-      = ∑ k₁ ∈ Finset.range (N0 + 1),
-          ∑ k₂ ∈ Finset.range (r0 + 1),
+      = ∑ k₁ ∈ Finset.range (N0 + 1), ∑ k₂ ∈ Finset.range (r0 + 1),
             ((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) * w (k₁ + k₂) := by
           refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun k₂ _ => ?_))
           dsimp [w]
@@ -1175,15 +1164,10 @@ private lemma edgeMoments_hM0_const :
     rw [h_union xy.1 xy.2, hd]
   rw [hcongr, Finset.sum_const, nsmul_eq_mul]
 
-private lemma edgeMoments_hinner_bound :
-    ∀ (N0 q0 r0 : ℕ) (p_k p_e γ : ℝ),
-          (0 : ℝ) < p_k →
-            (0 : ℝ) < p_e →
-              (∀ (a b : Fin N0 → Fin q0),
-                  (homQueries a ∪ homQueries b).card =
+private lemma edgeMoments_hinner_bound : ∀ (N0 q0 r0 : ℕ) (p_k p_e γ : ℝ), (0 : ℝ) < p_k →
+            (0 : ℝ) < p_e → (∀ (a b : Fin N0 → Fin q0), (homQueries a ∪ homQueries b).card =
                     N0.choose (2 : ℕ) + dHam a b * (N0 - (1 : ℕ)) - (dHam a b).choose (2 : ℕ)) →
-                ∑ k₁ ∈ Finset.range (N0 + (1 : ℕ)),
-                      ∑ k₂ ∈ Finset.range (r0 + (1 : ℕ)),
+                ∑ k₁ ∈ Finset.range (N0 + (1 : ℕ)), ∑ k₂ ∈ Finset.range (r0 + (1 : ℕ)),
                         (↑(N0.choose k₁) : ℝ) * (↑(r0.choose k₂) : ℝ) * ((2 : ℝ) / (↑(q0 - (1 :
                             ℕ)) : ℝ)) ^ (k₁ + k₂) *
                           p_e⁻¹ ^ (k₁ + k₂).choose (2 : ℕ) ≤
@@ -1192,12 +1176,8 @@ private lemma edgeMoments_hinner_bound :
                   let E_all : Finset ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) :=
                     {xy : (Fin N0 → Fin q0) × (Fin N0 → Fin q0) | dHam xy.1 xy.2 = r0};
                   E_all.card = q0 ^ N0 * (N0.choose r0 * (q0 - (1 : ℕ)) ^ r0) →
-                    (0 : ℝ) < (↑(q0 - (1 : ℕ)) : ℝ) →
-                      (↑(q0 - (1 : ℕ)) : ℝ) ≤ (↑q0 : ℝ) →
-                        (1 : ℝ) ≤ p_e⁻¹ →
-                          ∀ xy ∈ E_all,
-                            ∑ xy' ∈ E_all,
-                                p_k ^ (4 : ℕ) *
+                    (0 : ℝ) < (↑(q0 - (1 : ℕ)) : ℝ) → (↑(q0 - (1 : ℕ)) : ℝ) ≤ (↑q0 : ℝ) →
+                        (1 : ℝ) ≤ p_e⁻¹ → ∀ xy ∈ E_all, ∑ xy' ∈ E_all, p_k ^ (4 : ℕ) *
                                   p_e ^ (homQueries xy.1 ∪ homQueries xy.2 ∪ homQueries xy'.1 ∪
                                       homQueries xy'.2).card ≤
                               (↑E_all.card : ℝ) * (p_k ^ (2 : ℕ) * p_e ^ U_r) ^ (2 : ℕ) * ((2 :
@@ -1226,8 +1206,7 @@ private lemma edgeMoments_hinner_bound :
   rw [← Finset.sum_fiberwise_of_maps_to hmaps_kr]
   have hkk_bound : ∀ kk ∈ S_kr,
       ∑ xy' ∈ E_all.filter (fun xy' => (k1_fn xy'.1, k2_fn xy'.1 xy'.2) = kk),
-        p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪
-                         homQueries xy'.1 ∪ homQueries xy'.2).card ≤
+        p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries xy'.1 ∪ homQueries xy'.2).card ≤
       ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) *
         (((N0.choose kk.1 : ℕ) : ℝ) * ((r0.choose kk.2 : ℕ) : ℝ) *
          ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (kk.1 + kk.2) *
@@ -1237,8 +1216,7 @@ private lemma edgeMoments_hinner_bound :
     have hk₁ : k₁ ≤ N0 := Nat.lt_succ_iff.mp hkk.1
     have hk₂ : k₂ ≤ r0 := Nat.lt_succ_iff.mp hkk.2
     have hpt : ∀ xy' ∈ E_all.filter (fun xy' => (k1_fn xy'.1, k2_fn xy'.1 xy'.2) = (k₁, k₂)),
-        p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪
-                         homQueries xy'.1 ∪ homQueries xy'.2).card ≤
+        p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries xy'.1 ∪ homQueries xy'.2).card ≤
         (p_k ^ 2 * p_e ^ U_r) ^ 2 * (p_e⁻¹) ^ ((k₁ + k₂).choose 2) := by
       intro xy' hxy'_f
       obtain ⟨hxy'E, hpair_eq⟩ := Finset.mem_filter.mp hxy'_f
@@ -1287,8 +1265,7 @@ private lemma edgeMoments_hinner_bound :
       have hnat := hs2_b k₁ k₂
       let q_r : ℝ := (q0 : ℝ)
       let q_1 : ℝ := ((q0 - 1 : ℕ) : ℝ)
-      have hcast : ((Finset.univ.filter
-          (fun (xy' : (Fin N0 → Fin q0) × (Fin N0 → Fin q0)) =>
+      have hcast : ((Finset.univ.filter (fun (xy' : (Fin N0 → Fin q0) × (Fin N0 → Fin q0)) =>
             dHam xy'.1 xy'.2 = r0 ∧ k1_fn xy'.1 = k₁ ∧ k2_fn xy'.1 xy'.2 = k₂)).card : ℝ) ≤
           ((N0.choose k₁ : ℕ) : ℝ) * (2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁) *
             ((N0.choose r0 : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) * (2 : ℝ) ^ k₂ * q_1 ^ (r0 - k₂)) := by
@@ -1303,8 +1280,7 @@ private lemma edgeMoments_hinner_bound :
           rw [← mul_pow]
           exact pow_le_pow_left₀ (by norm_num) h2_le k₁
         calc
-          (2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁)
-            ≤ (((2 : ℝ) / q_1) ^ k₁ * q_r ^ k₁) * q_r ^ (N0 - k₁) :=
+          (2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁) ≤ (((2 : ℝ) / q_1) ^ k₁ * q_r ^ k₁) * q_r ^ (N0 - k₁) :=
               mul_le_mul_of_nonneg_right hp1 (pow_nonneg (Nat.cast_nonneg q0) _)
           _ = ((2 : ℝ) / q_1) ^ k₁ * (q_r ^ k₁ * q_r ^ (N0 - k₁)) := by ring
           _ = ((2 : ℝ) / q_1) ^ k₁ * q_r ^ N0 := by
@@ -1320,8 +1296,7 @@ private lemma edgeMoments_hinner_bound :
           exact_mod_cast hE_card
         push_cast at hc
         exact hc
-      have hprod_le :
-          ((N0.choose k₁ : ℕ) : ℝ) * (2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁) *
+      have hprod_le : ((N0.choose k₁ : ℕ) : ℝ) * (2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁) *
             ((N0.choose r0 : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) * (2 : ℝ) ^ k₂ * q_1 ^ (r0 - k₂)) ≤
           (E_all.card : ℝ) * ((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) *
             ((2 : ℝ) / q_1) ^ (k₁ + k₂) := by
@@ -1332,11 +1307,9 @@ private lemma edgeMoments_hinner_bound :
         calc
           ((N0.choose k₁ : ℕ) : ℝ) * (2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁) *
               ((N0.choose r0 : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) * (2 : ℝ) ^ k₂ * q_1 ^ (r0 - k₂))
-            = ((2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁)) *
-                (((N0.choose k₁ : ℕ) : ℝ) * ((N0.choose r0 : ℝ) *
+            = ((2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁)) * (((N0.choose k₁ : ℕ) : ℝ) * ((N0.choose r0 : ℝ) *
                   ((r0.choose k₂ : ℕ) : ℝ) * ((2 : ℝ) ^ k₂ * q_1 ^ (r0 - k₂)))) := by ring
-          _ = ((2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁)) *
-                (((N0.choose k₁ : ℕ) : ℝ) * ((N0.choose r0 : ℝ) *
+          _ = ((2 : ℝ) ^ k₁ * q_r ^ (N0 - k₁)) * (((N0.choose k₁ : ℕ) : ℝ) * ((N0.choose r0 : ℝ) *
                   ((r0.choose k₂ : ℕ) : ℝ) * (((2 : ℝ) / q_1) ^ k₂ * q_1 ^ r0))) := by
                 rw [hpow2]
           _ ≤ (((2 : ℝ) / q_1) ^ k₁ * q_r ^ N0) *
@@ -1352,8 +1325,7 @@ private lemma edgeMoments_hinner_bound :
       exact le_trans hcast hprod_le
     calc
       ∑ xy' ∈ E_all.filter (fun xy' => (k1_fn xy'.1, k2_fn xy'.1 xy'.2) = (k₁, k₂)),
-          p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪
-                           homQueries xy'.1 ∪ homQueries xy'.2).card
+          p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries xy'.1 ∪ homQueries xy'.2).card
         ≤ ((E_all.filter (fun xy' => (k1_fn xy'.1, k2_fn xy'.1 xy'.2) = (k₁, k₂))).card : ℝ) *
             ((p_k ^ 2 * p_e ^ U_r) ^ 2 * (p_e⁻¹) ^ ((k₁ + k₂).choose 2)) := by
           simpa [nsmul_eq_mul] using Finset.sum_le_card_nsmul _ _ _ hpt
@@ -1366,54 +1338,42 @@ private lemma edgeMoments_hinner_bound :
              ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (k₁ + k₂) *
              (p_e⁻¹) ^ ((k₁ + k₂).choose 2)) := by ring
   calc
-    ∑ kk ∈ S_kr,
-        ∑ xy' ∈ E_all.filter (fun xy' => (k1_fn xy'.1, k2_fn xy'.1 xy'.2) = kk),
-          p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪
-                           homQueries xy'.1 ∪ homQueries xy'.2).card
-      ≤ ∑ kk ∈ S_kr,
-          ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) *
+    ∑ kk ∈ S_kr, ∑ xy' ∈ E_all.filter (fun xy' => (k1_fn xy'.1, k2_fn xy'.1 xy'.2) = kk),
+          p_k ^ 4 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries xy'.1 ∪ homQueries xy'.2).card
+      ≤ ∑ kk ∈ S_kr, ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) *
             (((N0.choose kk.1 : ℕ) : ℝ) * ((r0.choose kk.2 : ℕ) : ℝ) *
              ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (kk.1 + kk.2) *
              (p_e⁻¹) ^ ((kk.1 + kk.2).choose 2)) :=
         Finset.sum_le_sum hkk_bound
-    _ = ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) *
-          ∑ kk ∈ S_kr,
+    _ = ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) * ∑ kk ∈ S_kr,
             (((N0.choose kk.1 : ℕ) : ℝ) * ((r0.choose kk.2 : ℕ) : ℝ) *
              ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (kk.1 + kk.2) *
              (p_e⁻¹) ^ ((kk.1 + kk.2).choose 2)) :=
         (Finset.mul_sum _ _ _).symm
-    _ = ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) *
-          ∑ k₁ ∈ Finset.range (N0 + 1),
-            ∑ k₂ ∈ Finset.range (r0 + 1),
-              (((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) *
-               ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (k₁ + k₂) *
-               (p_e⁻¹) ^ ((k₁ + k₂).choose 2)) :=
+    _ = ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) * ∑ k₁ ∈ Finset.range (N0 + 1),
+            ∑ k₂ ∈ Finset.range (r0 + 1), (((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) *
+               ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (k₁ + k₂) * (p_e⁻¹) ^ ((k₁ + k₂).choose 2)) :=
         congrArg (((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) * ·)
           (Finset.sum_product' (Finset.range (N0 + 1)) (Finset.range (r0 + 1))
             (fun k₁ k₂ => ((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) *
-              ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (k₁ + k₂) *
-              (p_e⁻¹) ^ ((k₁ + k₂).choose 2)))
+              ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (k₁ + k₂) * (p_e⁻¹) ^ ((k₁ + k₂).choose 2)))
     _ ≤ ((E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2) * (2 * γ) :=
         mul_le_mul_of_nonneg_left h_s4_gen (by positivity)
     _ = (E_all.card : ℝ) * (p_k ^ 2 * p_e ^ U_r) ^ 2 * (2 * γ) := by ring
 
-private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ : ℝ),
-      2 ≤ q0 →
+private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ : ℝ), 2 ≤ q0 →
       0 < p_k → 0 < p_e → p_e < 1 →
-      (∀ a b : Fin N0 → Fin q0,
-        (homQueries a ∪ homQueries b).card =
+      (∀ a b : Fin N0 → Fin q0, (homQueries a ∪ homQueries b).card =
           N0.choose 2 + dHam a b * (N0 - 1) - (dHam a b).choose 2) →
       (∑ xy ∈ Finset.univ.filter
           (fun xy : (Fin N0 → Fin q0) × (Fin N0 → Fin q0) => dHam xy.1 xy.2 = r0),
         p_k ^ 2 * p_e ^ (homQueries xy.1 ∪ homQueries xy.2).card = n_0 * D_star) →
-      (∑ b ∈ Finset.range (r0 + 1),
-        p_k *
+      (∑ b ∈ Finset.range (r0 + 1), p_k *
           (((r0.choose b : ℝ) * (((N0 - b).choose (r0 - b) : ℕ) : ℝ) *
             ((q0 - 1 : ℕ) : ℝ) ^ (r0 - b)) *
            p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2)) ≤
         (3 / 2 : ℝ) * γ * D_star) →
-      (∑ k₁ ∈ Finset.range (N0 + 1),
-        ∑ k₂ ∈ Finset.range (r0 + 1),
+      (∑ k₁ ∈ Finset.range (N0 + 1), ∑ k₂ ∈ Finset.range (r0 + 1),
           ((N0.choose k₁ : ℕ) : ℝ) * ((r0.choose k₂ : ℕ) : ℝ) *
           ((2 : ℝ) / ((q0 - 1 : ℕ) : ℝ)) ^ (k₁ + k₂) *
           (p_e⁻¹) ^ ((k₁ + k₂).choose 2) ≤ 2 * γ) →
@@ -1422,8 +1382,7 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
             dHam xyz.1 xyz.2.1 = r0 ∧ dHam xyz.1 xyz.2.2 = r0 ∧ xyz.2.1 ≠ xyz.2.2),
         p_k ^ 3 * p_e ^ (homQueries xyz.1 ∪ homQueries xyz.2.1 ∪ homQueries xyz.2.2).card ≤
           (3 / 2 : ℝ) * γ * n_0 * D_star ^ 2) ∧
-      (∑ e₁₂ ∈ Finset.univ.filter
-          (fun e₁₂ : ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) ×
+      (∑ e₁₂ ∈ Finset.univ.filter (fun e₁₂ : ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) ×
                      ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) =>
             dHam e₁₂.1.1 e₁₂.1.2 = r0 ∧ dHam e₁₂.2.1 e₁₂.2.2 = r0 ∧
             e₁₂.2.1 ≠ e₁₂.1.1 ∧ e₁₂.2.1 ≠ e₁₂.1.2 ∧
@@ -1436,10 +1395,8 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
   let U_r := N0.choose 2 + r0 * (N0 - 1) - r0.choose 2
   let E_all := Finset.univ.filter
     (fun xy : (Fin N0 → Fin q0) × (Fin N0 → Fin q0) => dHam xy.1 xy.2 = r0)
-  have hM0_const :=
-    @edgeMoments_hM0_const N0 q0 r0 p_k p_e n_0 D_star h_union h_M0_gen
-  have hE_card :=
-    orderedHammingSphere_card (N := N0) (q := q0) r0
+  have hM0_const := @edgeMoments_hM0_const N0 q0 r0 p_k p_e n_0 D_star h_union h_M0_gen
+  have hE_card := orderedHammingSphere_card (N := N0) (q := q0) r0
   constructor
   · let T3_off := Finset.univ.filter
       (fun xyz : (Fin N0 → Fin q0) × (Fin N0 → Fin q0) × (Fin N0 → Fin q0) =>
@@ -1455,8 +1412,7 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
       intro xyz hxyz
       simp only [T3_all, E_all, Finset.mem_filter, Finset.mem_univ, true_and] at hxyz ⊢
       exact hxyz.1
-    have hxy_bound : ∀ xy ∈ E_all,
-        ∑ xyz ∈ T3_all.filter (fun xyz => (xyz.1, xyz.2.1) = xy),
+    have hxy_bound : ∀ xy ∈ E_all, ∑ xyz ∈ T3_all.filter (fun xyz => (xyz.1, xyz.2.1) = xy),
           p_k ^ 3 * p_e ^ (homQueries xyz.1 ∪ homQueries xyz.2.1 ∪ homQueries xyz.2.2).card ≤
         (p_k ^ 2 * p_e ^ U_r) * ((3 / 2 : ℝ) * γ * D_star) := by
       intro ⟨x, y⟩ hxy
@@ -1481,11 +1437,9 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
         have hdz : dHam x z = r0 := (Finset.mem_filter.mp hz).2
         exact Finset.mem_range.mpr (Nat.lt_succ_of_le (hs1_a z hdz).1)
       rw [← Finset.sum_fiberwise_of_maps_to hmaps_b]
-      have hb_bound : ∀ b ∈ Finset.range (r0 + 1),
-          ∑ z ∈ S_x.filter (fun z => b_fn z = b),
+      have hb_bound : ∀ b ∈ Finset.range (r0 + 1), ∑ z ∈ S_x.filter (fun z => b_fn z = b),
             p_k ^ 3 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries z).card ≤
-          (p_k ^ 2 * p_e ^ U_r) *
-            (p_k *
+          (p_k ^ 2 * p_e ^ U_r) * (p_k *
               (((r0.choose b : ℝ) * (((N0 - b).choose (r0 - b) : ℕ) : ℝ) *
                 ((q0 - 1 : ℕ) : ℝ) ^ (r0 - b)) *
                p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2))) := by
@@ -1493,8 +1447,7 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
         have hb : b ≤ r0 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hb_mem)
         have hpt : ∀ z ∈ S_x.filter (fun z => b_fn z = b),
             p_k ^ 3 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries z).card ≤
-            (p_k ^ 2 * p_e ^ U_r) *
-              (p_k * p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2)) := by
+            (p_k ^ 2 * p_e ^ U_r) * (p_k * p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2)) := by
           intro z hz
           obtain ⟨hzS, hbz⟩ := Finset.mem_filter.mp hz
           have hdz : dHam x z = r0 := (Finset.mem_filter.mp hzS).2
@@ -1528,8 +1481,7 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
         calc
           ∑ z ∈ S_x.filter (fun z => b_fn z = b),
               p_k ^ 3 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries z).card
-            ≤ ((S_x.filter (fun z => b_fn z = b)).card : ℝ) *
-                ((p_k ^ 2 * p_e ^ U_r) *
+            ≤ ((S_x.filter (fun z => b_fn z = b)).card : ℝ) * ((p_k ^ 2 * p_e ^ U_r) *
                   (p_k * p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2))) := by
               simpa [nsmul_eq_mul] using Finset.sum_le_card_nsmul _ _ _ hpt
           _ ≤ ((r0.choose b : ℝ) * (((N0 - b).choose (r0 - b) : ℕ) : ℝ) *
@@ -1537,25 +1489,19 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
                 ((p_k ^ 2 * p_e ^ U_r) *
                   (p_k * p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2))) :=
               mul_le_mul_of_nonneg_right hcard_fib (by positivity)
-          _ = (p_k ^ 2 * p_e ^ U_r) *
-                (p_k *
+          _ = (p_k ^ 2 * p_e ^ U_r) * (p_k *
                   (((r0.choose b : ℝ) * (((N0 - b).choose (r0 - b) : ℕ) : ℝ) *
                     ((q0 - 1 : ℕ) : ℝ) ^ (r0 - b)) *
                    p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2))) := by ring
       calc
-        ∑ b ∈ Finset.range (r0 + 1),
-            ∑ z ∈ S_x.filter (fun z => b_fn z = b),
+        ∑ b ∈ Finset.range (r0 + 1), ∑ z ∈ S_x.filter (fun z => b_fn z = b),
               p_k ^ 3 * p_e ^ (homQueries x ∪ homQueries y ∪ homQueries z).card
-          ≤ ∑ b ∈ Finset.range (r0 + 1),
-              (p_k ^ 2 * p_e ^ U_r) *
-                (p_k *
+          ≤ ∑ b ∈ Finset.range (r0 + 1), (p_k ^ 2 * p_e ^ U_r) * (p_k *
                   (((r0.choose b : ℝ) * (((N0 - b).choose (r0 - b) : ℕ) : ℝ) *
                     ((q0 - 1 : ℕ) : ℝ) ^ (r0 - b)) *
                    p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2))) :=
             Finset.sum_le_sum hb_bound
-        _ = (p_k ^ 2 * p_e ^ U_r) *
-              ∑ b ∈ Finset.range (r0 + 1),
-                p_k *
+        _ = (p_k ^ 2 * p_e ^ U_r) * ∑ b ∈ Finset.range (r0 + 1), p_k *
                   (((r0.choose b : ℝ) * (((N0 - b).choose (r0 - b) : ℕ) : ℝ) *
                     ((q0 - 1 : ℕ) : ℝ) ^ (r0 - b)) *
                    p_e ^ ((r0 - b) * (N0 - 1) - (r0 - b).choose 2)) :=
@@ -1568,8 +1514,7 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
         ≤ ∑ xyz ∈ T3_all,
             p_k ^ 3 * p_e ^ (homQueries xyz.1 ∪ homQueries xyz.2.1 ∪ homQueries xyz.2.2).card :=
           Finset.sum_le_sum_of_subset_of_nonneg hT3_sub (fun _ _ _ => by positivity)
-      _ = ∑ xy ∈ E_all,
-            ∑ xyz ∈ T3_all.filter (fun xyz => (xyz.1, xyz.2.1) = xy),
+      _ = ∑ xy ∈ E_all, ∑ xyz ∈ T3_all.filter (fun xyz => (xyz.1, xyz.2.1) = xy),
               p_k ^ 3 * p_e ^ (homQueries xyz.1 ∪ homQueries xyz.2.1 ∪ homQueries xyz.2.2).card :=
           (Finset.sum_fiberwise_of_maps_to hmaps3 _).symm
       _ ≤ (E_all.card : ℝ) * ((p_k ^ 2 * p_e ^ U_r) * ((3 / 2 : ℝ) * γ * D_star)) := by
@@ -1578,8 +1523,7 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
       _ = (3 / 2 : ℝ) * γ * n_0 * D_star ^ 2 := by
           rw [hM0_const]
           ring
-  · let E4_disj := Finset.univ.filter
-      (fun e₁₂ : ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) ×
+  · let E4_disj := Finset.univ.filter (fun e₁₂ : ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) ×
                  ((Fin N0 → Fin q0) × (Fin N0 → Fin q0)) =>
         dHam e₁₂.1.1 e₁₂.1.2 = r0 ∧ dHam e₁₂.2.1 e₁₂.2.2 = r0 ∧
         e₁₂.2.1 ≠ e₁₂.1.1 ∧ e₁₂.2.1 ≠ e₁₂.1.2 ∧
@@ -1598,16 +1542,13 @@ private lemma rawMoments_assembly : ∀ (N0 q0 r0 : ℕ) (p_k p_e n_0 D_star γ 
       @edgeMoments_hinner_bound N0 q0 r0 p_k p_e γ hpk_pos hpe_pos h_union h_s4_gen
           hE_card hq1_pos hq1_le_qr h1_le_inv_pe
     calc
-      ∑ e₁₂ ∈ E4_disj,
-          p_k ^ 4 * p_e ^ (homQueries e₁₂.1.1 ∪ homQueries e₁₂.1.2 ∪
+      ∑ e₁₂ ∈ E4_disj, p_k ^ 4 * p_e ^ (homQueries e₁₂.1.1 ∪ homQueries e₁₂.1.2 ∪
                            homQueries e₁₂.2.1 ∪ homQueries e₁₂.2.2).card
         ≤ ∑ e₁₂ ∈ E_all ×ˢ E_all,
             p_k ^ 4 * p_e ^ (homQueries e₁₂.1.1 ∪ homQueries e₁₂.1.2 ∪
                              homQueries e₁₂.2.1 ∪ homQueries e₁₂.2.2).card :=
           Finset.sum_le_sum_of_subset_of_nonneg hE4_sub (fun _ _ _ => by positivity)
-      _ = ∑ xy ∈ E_all,
-            ∑ xy' ∈ E_all,
-              p_k ^ 4 * p_e ^ (homQueries xy.1 ∪ homQueries xy.2 ∪
+      _ = ∑ xy ∈ E_all, ∑ xy' ∈ E_all, p_k ^ 4 * p_e ^ (homQueries xy.1 ∪ homQueries xy.2 ∪
                                homQueries xy'.1 ∪ homQueries xy'.2).card :=
           Finset.sum_product' E_all E_all (fun xy xy' =>
             p_k ^ 4 * p_e ^ (homQueries xy.1 ∪ homQueries xy.2 ∪

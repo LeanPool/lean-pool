@@ -309,7 +309,7 @@ def ndPerm {n : ℕ} {G : SimpleGraph (Fin n)} (t : SepTree (Fin n)) (hd : IsDis
       ext x; simp [mem_order, hv]
     rw [this, Finset.card_univ, Fintype.card_fin]
   have hmem : ∀ x, x ∈ t.order := fun x => mem_order.mpr (hv ▸ Finset.mem_univ x)
-  { toFun := fun k => t.order[k.val]'(lt_of_lt_of_eq k.2 hlen.symm)
+  { toFun := fun k => t.order[k.val]'(lt_of_lt_of_eq k.isLt hlen.symm)
     invFun := fun x => ⟨t.order.idxOf x, lt_of_lt_of_eq (List.idxOf_lt_length_of_mem (hmem x)) hlen⟩
     left_inv := fun k => Fin.ext ((nodup_order hd).idxOf_getElem _ _)
     right_inv := fun x => List.getElem_idxOf _ }

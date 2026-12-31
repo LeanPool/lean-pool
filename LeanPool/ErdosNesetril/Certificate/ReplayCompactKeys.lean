@@ -98,7 +98,7 @@ theorem compactKeysOfMask_eq {n : Fin 6} (m : ActiveMask n) (hmin : ∀ p, m ≤
     intro p _
     apply List.flatMap_congr
     intro q _
-    apply List.filterMap_congr
+    apply List.filterMap_congr rfl
     intro l _
     split <;> split <;> simp_all [serialize]
   · simp

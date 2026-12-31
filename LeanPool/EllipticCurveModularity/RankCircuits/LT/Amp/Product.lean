@@ -31,7 +31,7 @@ lemma fiber_cont {F : X → Y → ℂ} (h : Continuous fun z : X × Y => F z.1 z
   obtain ⟨c,t,ht,H⟩ := B.bounded
   have := isCompact_iff_compactSpace.mp ht
   let g : C(X, C(t,ℂ)) := ContinuousMap.curry
-    ⟨_, h.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))⟩
+    ⟨_, h.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))⟩
   rw [continuous_iff_continuousAt]
   intro x₀
   apply tendsto_iff_dist_tendsto_zero.mpr

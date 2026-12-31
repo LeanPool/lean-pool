@@ -109,7 +109,7 @@ theorem CombinedStableClosurePreserved {V E : Type*}
     let b : {psi : PartialEdgeColoring E k //
         IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0} :=
       ⟨sigma, ⟨hproperSigma, honeSigma⟩⟩
-    have hab : StableColoring base.closure ∅ a.1 b.1 := hstable.2
+    have hab : StableColoring base.closure ∅ a.val b.val := hstable.2
     have hba := (sc2 G e0 base.closure ∅).symm hab
     exact hba
   have hseqSigma : TashkinovAugmentationSequence sigma seed base.closure :=

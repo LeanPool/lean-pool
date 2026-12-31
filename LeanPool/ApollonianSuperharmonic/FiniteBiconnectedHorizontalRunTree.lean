@@ -36,7 +36,7 @@ private theorem edgeOf_injective :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (horizontal_adj : ∀ {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hz1 : z + 1 ∈ S), G.Adj ⟨z, hz⟩
         ⟨z + 1, hz1⟩), ∀ (selected_vertical_adj : ∀ {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hzI : z
@@ -44,20 +44,20 @@ private theorem edgeOf_injective :
     let D := {z : GaussianInt // z ∈ HF} ⊕ {z : GaussianInt // z ∈ JF}
     let edgeOf : D → G.edgeSet := fun d => match d with
       | Sum.inl z =>
-          let hz : z.1 ∈ S := (Finset.mem_filter.mp z.2).1
-          let hz1 : z.1 - 1 ∈ S := (Finset.mem_filter.mp z.2).2
-          ⟨s(⟨z.1 - 1, hz1⟩, ⟨z.1, hz⟩), by
+          let hz : z.val ∈ S := (Finset.mem_filter.mp z.property).1
+          let hz1 : z.val - 1 ∈ S := (Finset.mem_filter.mp z.property).2
+          ⟨s(⟨z.val - 1, hz1⟩, ⟨z.val, hz⟩), by
             rw [SimpleGraph.mem_edgeSet]
-            have h := horizontal_adj (z := z.1 - 1) hz1
+            have h := horizontal_adj (z := z.val - 1) hz1
               (by simpa [Zsqrtd.ext_iff] using hz)
             simpa [Zsqrtd.ext_iff] using h⟩
       | Sum.inr z =>
-          let hzV : z.1 ∈ VF := (Finset.mem_filter.mp z.2).1
-          let hz : z.1 ∈ S := (Finset.mem_filter.mp hzV).1
-          let hzI : z.1 + I ∈ S := (Finset.mem_filter.mp hzV).2
-          ⟨s(⟨z.1, hz⟩, ⟨z.1 + I, hzI⟩), by
+          let hzV : z.val ∈ VF := (Finset.mem_filter.mp z.property).1
+          let hz : z.val ∈ S := (Finset.mem_filter.mp hzV).1
+          let hzI : z.val + I ∈ S := (Finset.mem_filter.mp hzV).2
+          ⟨s(⟨z.val, hz⟩, ⟨z.val + I, hzI⟩), by
             rw [SimpleGraph.mem_edgeSet]
-            exact selected_vertical_adj hz hzI z.2⟩
+            exact selected_vertical_adj hz hzI z.property⟩
     Function.Injective edgeOf := by
   classical
   intro S I HF VF JF X rel G horizontal_adj selected_vertical_adj D edgeOf a b hab
@@ -67,35 +67,35 @@ private theorem edgeOf_injective :
     dsimp [edgeOf] at hab
     have hs := congrArg Subtype.val hab
     rcases Sym2.eq_iff.mp hs with h | h
-    · exact congrArg (fun z : X => z.1) h.2
-    · have h1 := congrArg (fun z : X => z.1.re) h.1
-      have h2 := congrArg (fun z : X => z.1.re) h.2
+    · exact congrArg (fun z : X => z.val) h.2
+    · have h1 := congrArg (fun z : X => z.val.re) h.1
+      have h2 := congrArg (fun z : X => z.val.re) h.2
       simp at h1 h2
       omega
   · dsimp [edgeOf] at hab
     have hs := congrArg Subtype.val hab
     rcases Sym2.eq_iff.mp hs with h | h
     · exfalso
-      have hi1 := congrArg (fun z : X => z.1.im) h.1
-      have hi2 := congrArg (fun z : X => z.1.im) h.2
+      have hi1 := congrArg (fun z : X => z.val.im) h.1
+      have hi2 := congrArg (fun z : X => z.val.im) h.2
       simp [I] at hi1 hi2
       omega
     · exfalso
-      have hi1 := congrArg (fun z : X => z.1.im) h.1
-      have hi2 := congrArg (fun z : X => z.1.im) h.2
+      have hi1 := congrArg (fun z : X => z.val.im) h.1
+      have hi2 := congrArg (fun z : X => z.val.im) h.2
       simp [I] at hi1 hi2
       omega
   · dsimp [edgeOf] at hab
     have hs := congrArg Subtype.val hab
     rcases Sym2.eq_iff.mp hs with h | h
     · exfalso
-      have hi1 := congrArg (fun z : X => z.1.im) h.1
-      have hi2 := congrArg (fun z : X => z.1.im) h.2
+      have hi1 := congrArg (fun z : X => z.val.im) h.1
+      have hi2 := congrArg (fun z : X => z.val.im) h.2
       simp [I] at hi1 hi2
       omega
     · exfalso
-      have hi1 := congrArg (fun z : X => z.1.im) h.1
-      have hi2 := congrArg (fun z : X => z.1.im) h.2
+      have hi1 := congrArg (fun z : X => z.val.im) h.1
+      have hi2 := congrArg (fun z : X => z.val.im) h.2
       simp [I] at hi1 hi2
       omega
   · apply congrArg Sum.inr
@@ -103,9 +103,9 @@ private theorem edgeOf_injective :
     dsimp [edgeOf] at hab
     have hs := congrArg Subtype.val hab
     rcases Sym2.eq_iff.mp hs with h | h
-    · exact congrArg (fun z : X => z.1) h.1
-    · have hi1 := congrArg (fun z : X => z.1.im) h.1
-      have hi2 := congrArg (fun z : X => z.1.im) h.2
+    · exact congrArg (fun z : X => z.val) h.1
+    · have hi1 := congrArg (fun z : X => z.val.im) h.1
+      have hi2 := congrArg (fun z : X => z.val.im) h.2
       simp [I] at hi1 hi2
       omega
 
@@ -117,7 +117,7 @@ private theorem edgeOf_surjective :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ (a : X), ∀ (b : X), G.Adj a b ↔ a ≠ b ∧ (rel a b ∨ rel b a)) → (∀ (horizontal_adj : ∀
         {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hz1 : z + 1 ∈ S), G.Adj ⟨z, hz⟩
@@ -126,20 +126,20 @@ private theorem edgeOf_surjective :
             ⊕ {z : GaussianInt // z ∈ JF}
     let edgeOf : D → G.edgeSet := fun d => match d with
       | Sum.inl z =>
-          let hz : z.1 ∈ S := (Finset.mem_filter.mp z.2).1
-          let hz1 : z.1 - 1 ∈ S := (Finset.mem_filter.mp z.2).2
-          ⟨s(⟨z.1 - 1, hz1⟩, ⟨z.1, hz⟩), by
+          let hz : z.val ∈ S := (Finset.mem_filter.mp z.property).1
+          let hz1 : z.val - 1 ∈ S := (Finset.mem_filter.mp z.property).2
+          ⟨s(⟨z.val - 1, hz1⟩, ⟨z.val, hz⟩), by
             rw [SimpleGraph.mem_edgeSet]
-            have h := horizontal_adj (z := z.1 - 1) hz1
+            have h := horizontal_adj (z := z.val - 1) hz1
               (by simpa [Zsqrtd.ext_iff] using hz)
             simpa [Zsqrtd.ext_iff] using h⟩
       | Sum.inr z =>
-          let hzV : z.1 ∈ VF := (Finset.mem_filter.mp z.2).1
-          let hz : z.1 ∈ S := (Finset.mem_filter.mp hzV).1
-          let hzI : z.1 + I ∈ S := (Finset.mem_filter.mp hzV).2
-          ⟨s(⟨z.1, hz⟩, ⟨z.1 + I, hzI⟩), by
+          let hzV : z.val ∈ VF := (Finset.mem_filter.mp z.property).1
+          let hz : z.val ∈ S := (Finset.mem_filter.mp hzV).1
+          let hzI : z.val + I ∈ S := (Finset.mem_filter.mp hzV).2
+          ⟨s(⟨z.val, hz⟩, ⟨z.val + I, hzI⟩), by
             rw [SimpleGraph.mem_edgeSet]
-            exact selected_vertical_adj hz hzI z.2⟩
+            exact selected_vertical_adj hz hzI z.property⟩
     Function.Surjective edgeOf) := by
   classical
   intro S I HF VF JF X rel G graph_adj horizontal_adj selected_vertical_adj D edgeOf
@@ -149,10 +149,10 @@ private theorem edgeOf_surjective :
     rw [SimpleGraph.mem_edgeSet, graph_adj] at he
     rcases he with ⟨hne, hab | hba⟩
     · rcases hab with hab | hab
-      · have hbS : b.1 ∈ S := b.2
-        have haS : b.1 - 1 ∈ S := by simp [hab]
-        have hbH : b.1 ∈ HF := by simp [HF, hbS, haS]
-        refine ⟨Sum.inl ⟨b.1, hbH⟩, ?_⟩
+      · have hbS : b.val ∈ S := b.property
+        have haS : b.val - 1 ∈ S := by simp [hab]
+        have hbH : b.val ∈ HF := by simp [HF, hbS, haS]
+        refine ⟨Sum.inl ⟨b.val, hbH⟩, ?_⟩
         apply Subtype.ext
         dsimp [edgeOf]
         rw [Sym2.eq_iff]
@@ -160,18 +160,18 @@ private theorem edgeOf_surjective :
         refine ⟨?_, rfl⟩
         apply Subtype.ext
         ext <;> simp [Zsqrtd.ext_iff] at hab ⊢ <;> omega
-      · have haJ : a.1 ∈ JF := hab.2
-        refine ⟨Sum.inr ⟨a.1, haJ⟩, ?_⟩
+      · have haJ : a.val ∈ JF := hab.2
+        refine ⟨Sum.inr ⟨a.val, haJ⟩, ?_⟩
         apply Subtype.ext
         dsimp [edgeOf]
         rw [Sym2.eq_iff]
         left
         exact ⟨rfl, Subtype.ext hab.1.symm⟩
     · rcases hba with hba | hba
-      · have haS : a.1 ∈ S := a.2
-        have hbS : a.1 - 1 ∈ S := by simp [hba]
-        have haH : a.1 ∈ HF := by simp [HF, haS, hbS]
-        refine ⟨Sum.inl ⟨a.1, haH⟩, ?_⟩
+      · have haS : a.val ∈ S := a.property
+        have hbS : a.val - 1 ∈ S := by simp [hba]
+        have haH : a.val ∈ HF := by simp [HF, haS, hbS]
+        refine ⟨Sum.inl ⟨a.val, haH⟩, ?_⟩
         apply Subtype.ext
         dsimp [edgeOf]
         rw [Sym2.eq_iff]
@@ -179,8 +179,8 @@ private theorem edgeOf_surjective :
         refine ⟨?_, rfl⟩
         apply Subtype.ext
         ext <;> simp [Zsqrtd.ext_iff] at hba ⊢ <;> omega
-      · have hbJ : b.1 ∈ JF := hba.2
-        refine ⟨Sum.inr ⟨b.1, hbJ⟩, ?_⟩
+      · have hbJ : b.val ∈ JF := hba.2
+        refine ⟨Sum.inr ⟨b.val, hbJ⟩, ?_⟩
         apply Subtype.ext
         dsimp [edgeOf]
         rw [Sym2.eq_iff]
@@ -195,7 +195,7 @@ private theorem vertical_reachable :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hz1 : z + 1 ∈ S), G.Adj ⟨z, hz⟩ ⟨z + 1, hz1⟩) → ((∀
         {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hzI : z + I ∈ S), (z ∈ JF) → (G.Adj ⟨z, hz⟩ ⟨z + I,
@@ -242,7 +242,7 @@ private theorem four_reachable :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hz1 : z + 1 ∈ S), G.Adj ⟨z, hz⟩ ⟨z + 1, hz1⟩) → ((∀
         (z : GaussianInt), ∀ (hz : z ∈ S), ∀ (hzI : z + I ∈ S), G.Reachable ⟨z, hz⟩ ⟨z + I, hzI⟩)
@@ -270,7 +270,7 @@ private theorem hconnected :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (base : LatticeCell), (base ∈ (↑S : Set LatticeCell)) → ((∀ {a : GaussianInt}, ∀
         {b : GaussianInt}, ∀ (ha : a ∈ S), ∀ (hb : b ∈ S), (FourNeighborAdjacent a b) →
@@ -280,7 +280,7 @@ private theorem hconnected :
   refine { nonempty := ⟨⟨base, hbase⟩⟩, preconnected := ?_ }
   intro a b
   obtain ⟨p, hphead, hplast, hpmem, hpadj⟩ :=
-    hinside.2 a.1 a.2 b.1 b.2
+    hinside.2 a.val a.property b.val b.property
   have hpne : p ≠ [] := by intro hp; simp [hp] at hphead
   let toX : GaussianInt → X := fun z =>
     if hz : z ∈ S then ⟨z, hz⟩ else ⟨base, hbase⟩
@@ -299,12 +299,12 @@ private theorem hconnected :
       (motive := fun {a b} _ => G.Reachable (toX a) (toX b))
       (fun _ => SimpleGraph.Reachable.rfl) (fun h => h)
       (fun _ _ h₁ h₂ => h₁.trans h₂)
-  have hhead : p.head hpne = a.1 := by
+  have hhead : p.head hpne = a.val := by
     exact (List.head_eq_iff_head?_eq_some hpne).2 hphead
-  have hlast : p.getLast hpne = b.1 := by
+  have hlast : p.getLast hpne = b.val := by
     exact (List.getLast_eq_iff_getLast?_eq_some hpne).2 hplast
   convert hreachRaw using 1 <;> apply Subtype.ext <;>
-    simp [toX, hhead, hlast, a.2, b.2]
+    simp [toX, hhead, hlast, a.property, b.property]
 
 private theorem neighbor_options :
     ∀ (S : Finset GaussianInt),
@@ -314,12 +314,13 @@ private theorem neighbor_options :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ (a : X), ∀ (b : X), G.Adj a b ↔ a ≠ b ∧ (rel a b ∨ rel b a)) → (∀ (u : X), ∀ (c : G.Walk u
-        u), ∀ (v : X), (∀ (w : X), (w ∈ c.support) → (w.1.im ≤ v.1.im)) → ((∀ (w : X), (w ∈
-        c.support) → ((w.1.im = v.1.im) → (w.1.re ≤ v.1.re))) → (∀ (w : X), (c.toSubgraph.Adj v
-        w) → (w.1 = v.1 - 1 ∨ w.1 = v.1 - I)))) := by
+        u), ∀ (v : X), (∀ (w : X), (w ∈ c.support) → (w.val.im ≤ v.val.im)) → ((∀ (w : X), (w ∈
+        c.support) → ((w.val.im = v.val.im) → (w.val.re ≤ v.val.re)))
+          → (∀ (w : X), (c.toSubgraph.Adj v
+        w) → (w.val = v.val - 1 ∨ w.val = v.val - I)))) := by
   classical
   intro S I VF JF X rel G graph_adj u c v hv_im_max hv_re_max w hvw
   have hwmem : w ∈ c.support :=
@@ -329,7 +330,7 @@ private theorem neighbor_options :
   rcases hadj.2 with hvwrel | hwvrel
   · rcases hvwrel with hright | hup
     · exfalso
-      have him : w.1.im = v.1.im := by rw [hright]; simp
+      have him : w.val.im = v.val.im := by rw [hright]; simp
       have hre := hv_re_max w hwmem him
       rw [hright] at hre
       simp at hre
@@ -353,10 +354,11 @@ private theorem hdownJ :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ (a : X), ∀ (b : X), G.Adj a b ↔ a ≠ b ∧ (rel a b ∨ rel b a)) → (∀ (u : X), ∀ (c : G.Walk u
-        u), ∀ (v : X), ∀ (hdownX : v.1 - I ∈ S), (c.toSubgraph.Adj v ⟨v.1 - I, hdownX⟩) → (v.1 -
+        u), ∀ (v : X), ∀ (hdownX : v.val - I ∈ S), (c.toSubgraph.Adj v ⟨v.val - I, hdownX⟩)
+          → (v.val -
         I ∈ JF)) := by
   classical
   intro S I VF JF X rel G graph_adj u c v hdownX hdownEdge
@@ -382,7 +384,7 @@ private theorem path_zip :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
@@ -411,12 +413,12 @@ private theorem cycle_edge_oriented :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    let cyclicEdges := path.zip path.tail ++ [(u.1, c.snd.1)]
-    ∀ {x : X}, ∀ {y : X}, (c.toSubgraph.Adj x y) → ((x.1, y.1) ∈ cyclicEdges ∨ (y.1, x.1) ∈
+    let cyclicEdges := path.zip path.tail ++ [(u.val, c.snd.val)]
+    ∀ {x : X}, ∀ {y : X}, (c.toSubgraph.Adj x y) → ((x.val, y.val) ∈ cyclicEdges ∨ (y.val, x.val) ∈
         cyclicEdges) := by
   classical
   intro S I VF JF X rel G u c path cyclicEdges x y hxy
@@ -428,16 +430,16 @@ private theorem cycle_edge_oriented :
       simp only [cyclicEdges, List.mem_append, List.mem_singleton]
       right
       apply Prod.ext
-      · simpa using congrArg (fun z : X => z.1) heq.1.symm
-      · simpa using congrArg (fun z : X => z.1) heq.2.symm
+      · simpa using congrArg (fun z : X => z.val) heq.1.symm
+      · simpa using congrArg (fun z : X => z.val) heq.2.symm
     · right
       simp only [cyclicEdges, List.mem_append, List.mem_singleton]
       right
       apply Prod.ext
-      · simpa using congrArg (fun z : X => z.1) heq.1.symm
-      · simpa using congrArg (fun z : X => z.1) heq.2.symm
+      · simpa using congrArg (fun z : X => z.val) heq.1.symm
+      · simpa using congrArg (fun z : X => z.val) heq.2.symm
   · have hpair :
-        (c.getVert (i + 1) |>.1, c.getVert (i + 2) |>.1) ∈
+        (c.getVert (i + 1) |>.val, c.getVert (i + 2) |>.val) ∈
           path.zip path.tail := by
       rw [List.mem_iff_getElem]
       refine ⟨i, ?_, ?_⟩
@@ -455,24 +457,24 @@ private theorem cycle_edge_oriented :
     · left
       dsimp only [cyclicEdges]
       apply List.mem_append_left
-      simpa [congrArg (fun z : X => z.1) heq.1,
-        congrArg (fun z : X => z.1) heq.2] using hpair
+      simpa [congrArg (fun z : X => z.val) heq.1,
+        congrArg (fun z : X => z.val) heq.2] using hpair
     · right
       dsimp only [cyclicEdges]
       apply List.mem_append_left
-      simpa [congrArg (fun z : X => z.1) heq.1,
-        congrArg (fun z : X => z.1) heq.2] using hpair
+      simpa [congrArg (fun z : X => z.val) heq.1,
+        congrArg (fun z : X => z.val) heq.2] using hpair
 
 private theorem crossing_step_zero :
     ∀ (S : Finset GaussianInt),
       let I : GaussianInt := ⟨0, 1⟩;
       let X := { z : GaussianInt // z ∈ S };
       ∀ (v : X),
-        let q : GaussianInt := v.1 - 1 - I
+        let q : GaussianInt := v.val - 1 - I
         ∀ (a : GaussianInt),
           ∀ (b : GaussianInt),
-            a.im ≤ v.1.im →
-              b.im ≤ v.1.im →
+            a.im ≤ v.val.im →
+              b.im ≤ v.val.im →
                 (if b = a + ⟨0, 1⟩ ∧ a.im = (q + I).im ∧ a.re ≤ (q + I).re then 1
                   else
                     if b = a - ⟨0, 1⟩ ∧ b.im = (q + I).im ∧ a.re ≤ (q + I).re then -1
@@ -499,15 +501,17 @@ private theorem htopzero :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), (c.IsCycle) → (∀ (v : X), (∀ (w : X), (w ∈ c.support) →
-        (w.1.im ≤ v.1.im)) → (
-    let q : GaussianInt := v.1 - 1 - I
+        (w.val.im ≤ v.val.im)) → (
+    let q : GaussianInt := v.val - 1 - I
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    (path.head? = some c.snd.1) → ((path.getLast? = some u.1) → ((∀ {z : GaussianInt}, (z ∈ path)
-        → (z.im ≤ v.1.im)) → ((∀ (a : GaussianInt), ∀ (b : GaussianInt), (a.im ≤ v.1.im) → ((b.im
-        ≤ v.1.im) → ((if b = a + ⟨0, 1⟩ ∧ a.im = (q + I).im ∧ a.re ≤ (q + I).re then 1 else if b
+    (path.head? = some c.snd.val) → ((path.getLast? = some u.val)
+        → ((∀ {z : GaussianInt}, (z ∈ path)
+        → (z.im ≤ v.val.im)) → ((∀ (a : GaussianInt), ∀ (b : GaussianInt), (a.im ≤ v.val.im)
+            → ((b.im
+        ≤ v.val.im) → ((if b = a + ⟨0, 1⟩ ∧ a.im = (q + I).im ∧ a.re ≤ (q + I).re then 1 else if b
         = a - ⟨0, 1⟩ ∧ b.im = (q + I).im ∧ a.re ≤ (q + I).re then -1 else 0) = 0))) →
         (GridRayCrossingIndex (q + I) path = 0)))))) := by
   classical
@@ -557,22 +561,22 @@ private theorem htarget :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
-    ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), ∀ (hleftX : v.1 - 1 ∈ S), (c.toSubgraph.Adj v ⟨v.1
+    ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), ∀ (hleftX : v.val - 1 ∈ S), (c.toSubgraph.Adj v ⟨v.val
         - 1, hleftX⟩) → (
-    let q : GaussianInt := v.1 - 1 - I
+    let q : GaussianInt := v.val - 1 - I
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    let cyclicEdges := path.zip path.tail ++ [(u.1, c.snd.1)]
-    (∀ {x : X}, ∀ {y : X}, (c.toSubgraph.Adj x y) → ((x.1, y.1) ∈ cyclicEdges ∨ (y.1, x.1) ∈
+    let cyclicEdges := path.zip path.tail ++ [(u.val, c.snd.val)]
+    (∀ {x : X}, ∀ {y : X}, (c.toSubgraph.Adj x y) → ((x.val, y.val) ∈ cyclicEdges ∨ (y.val, x.val) ∈
         cyclicEdges)) → ((q + 1 + ⟨0, 1⟩, q + ⟨0, 1⟩) ∈ cyclicEdges ∨
         (q + ⟨0, 1⟩, q + 1 + ⟨0, 1⟩) ∈ cyclicEdges)) := by
   classical
   intro S I VF JF X rel G u c v hleftX hleftEdge q path cyclicEdges cycle_edge_oriented
   have h := cycle_edge_oriented hleftEdge
-  have heast : q + 1 + ⟨0, 1⟩ = v.1 := by
+  have heast : q + 1 + ⟨0, 1⟩ = v.val := by
     ext <;> simp [q, I]
-  have hnorth : q + ⟨0, 1⟩ = v.1 - 1 := by
+  have hnorth : q + ⟨0, 1⟩ = v.val - 1 := by
     ext <;> simp [q, I]
   rw [heast, hnorth]
   exact h
@@ -583,13 +587,13 @@ private theorem cyclic_edge_occupied :
       let VF : Finset GaussianInt := S.filter fun z => z + I ∈ S;
       let JF : Finset GaussianInt := VF.filter fun z => ¬(z - 1 ∈ S ∧ z - 1 + I ∈ S);
       let X := { z : GaussianInt // z ∈ S };
-      let rel : X → X → Prop := fun a b => b.1 = a.1 + 1 ∨ b.1 = a.1 + I ∧ a.1 ∈ JF;
+      let rel : X → X → Prop := fun a b => b.val = a.val + 1 ∨ b.val = a.val + I ∧ a.val ∈ JF;
       let G : SimpleGraph X := SimpleGraph.fromRel rel;
       ∀ (u : X),
         ∀ (c : G.Walk u u),
           let path : List GaussianInt := c.support.tail.map Subtype.val
           3 ≤ path.length →
-            let cyclicEdges := path.zip path.tail ++ [(u.1, c.snd.1)]
+            let cyclicEdges := path.zip path.tail ++ [(u.val, c.snd.val)]
             (∀ {z : GaussianInt}, z ∈ path → z ∈ S) →
               ∀ {r : GaussianInt}, ∀ {s : GaussianInt}, (r, s) ∈ cyclicEdges → r ∈ S ∧ s ∈ S := by
   classical
@@ -618,7 +622,7 @@ private theorem cyclic_edge_occupied :
       exact List.getElem_mem (l := path) hip1
   · simp only [List.mem_singleton] at hrs
     injection hrs with hrs1 hrs2
-    simpa [← hrs1, ← hrs2] using And.intro u.2 c.snd.2
+    simpa [← hrs1, ← hrs2] using And.intro u.property c.snd.property
 
 private theorem index_eq_of_outside_adj :
     ∀ (S : Finset GaussianInt),
@@ -628,7 +632,7 @@ private theorem index_eq_of_outside_adj :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
@@ -646,7 +650,7 @@ private theorem index_eq_of_outside_adj :
         ℤ), (1 : ℤ)⟩) ∈ cyclicEdges ∨ (q + ⟨(0 : ℤ), (1 : ℤ)⟩, q + (1 : LatticeCell) + ⟨(0 : ℤ),
         (1 : ℤ)⟩) ∈ cyclicEdges → (GridRayCrossingIndex (q + ⟨(0 : ℤ), (1 : ℤ)⟩) path -
         GridRayCrossingIndex q path).natAbs = (1 : ℕ))) → (
-    let cyclicEdges := path.zip path.tail ++ [(u.1, c.snd.1)]
+    let cyclicEdges := path.zip path.tail ++ [(u.val, c.snd.val)]
     (∀ {r : GaussianInt}, ∀ {s : GaussianInt}, ((r, s) ∈ cyclicEdges) → (r ∈ S ∧ s ∈ S)) → (∀
         {r : GaussianInt}, ∀ {s : GaussianInt}, (r ∉ S) → ((s ∉ S) → ((FourNeighborAdjacent r s)
         → (GridRayCrossingIndex r path = GridRayCrossingIndex s path))))) := by
@@ -681,10 +685,10 @@ private theorem hqfar :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (leftmost : GaussianInt), ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X),
-    let q : GaussianInt := v.1 - 1 - I
+    let q : GaussianInt := v.val - 1 - I
     let path : List GaussianInt := c.support.tail.map Subtype.val
     let far : GaussianInt := leftmost - 1
     ∀ (outsidePath : List LatticeCell), (outsidePath.head? = some q) → ((outsidePath.getLast? =
@@ -734,11 +738,11 @@ private theorem hfarzero :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (leftmost : GaussianInt), (∀ x' ∈ S, leftmost.re ≤ x'.re) → (∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    (path.head? = some c.snd.1) → ((path.getLast? = some u.1) → (
+    (path.head? = some c.snd.val) → ((path.getLast? = some u.val) → (
     let far : GaussianInt := leftmost - 1
     (∀ {z : GaussianInt}, (z ∈ path) → (leftmost.re ≤ z.re)) → ((∀ (a : GaussianInt), ∀ (b :
         GaussianInt), (leftmost.re ≤ a.re) → ((if b = a + ⟨0, 1⟩ ∧ a.im = far.im ∧ a.re ≤ far.re
@@ -776,7 +780,7 @@ private theorem hfarzero :
     simp [← he1]
   rw [hsum, zero_add]
   apply far_step_zero
-  exact hmin u.1 u.2
+  exact hmin u.val u.property
 
 end HorizontalRunTreeProof
 
@@ -801,7 +805,7 @@ private theorem graph_adj :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (a : X), ∀ (b : X), G.Adj a b ↔
       a ≠ b ∧ (rel a b ∨ rel b a) := by
@@ -817,7 +821,7 @@ private theorem horizontal_adj :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ (a : X), ∀ (b : X), G.Adj a b ↔ a ≠ b ∧ (rel a b ∨ rel b a)) → (∀ {z : GaussianInt}, ∀ (hz
         : z ∈ S), ∀ (hz1 : z + 1 ∈ S), G.Adj ⟨z, hz⟩ ⟨z + 1, hz1⟩) := by
@@ -826,7 +830,7 @@ private theorem horizontal_adj :
   rw [graph_adj]
   refine ⟨?_, Or.inl (Or.inl rfl)⟩
   intro h
-  have := congrArg (fun w : X => (w.1.re : Int)) h
+  have := congrArg (fun w : X => (w.val.re : Int)) h
   simp at this
 
 private theorem selected_vertical_adj :
@@ -837,7 +841,7 @@ private theorem selected_vertical_adj :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ (a : X), ∀ (b : X), G.Adj a b ↔ a ≠ b ∧ (rel a b ∨ rel b a)) → (∀ {z : GaussianInt}, ∀ (hz
         : z ∈ S), ∀ (hzI : z + I ∈ S), (z ∈ JF) → (G.Adj ⟨z, hz⟩ ⟨z + I, hzI⟩)) := by
@@ -846,7 +850,7 @@ private theorem selected_vertical_adj :
   rw [graph_adj]
   refine ⟨?_, Or.inl (Or.inr ⟨rfl, hzJ⟩)⟩
   intro h
-  have := congrArg (fun w : X => (w.1.im : Int)) h
+  have := congrArg (fun w : X => (w.val.im : Int)) h
   simp [I] at this
 
 private theorem hedgecard :
@@ -858,7 +862,7 @@ private theorem hedgecard :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (horizontal_adj : ∀ {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hz1 : z + 1 ∈ S), G.Adj ⟨z, hz⟩
         ⟨z + 1, hz1⟩), ∀ (selected_vertical_adj : ∀ {z : GaussianInt}, ∀ (hz : z ∈ S), ∀ (hzI : z
@@ -866,20 +870,20 @@ private theorem hedgecard :
     let D := {z : GaussianInt // z ∈ HF} ⊕ {z : GaussianInt // z ∈ JF}
     let edgeOf : D → G.edgeSet := fun d => match d with
       | Sum.inl z =>
-          let hz : z.1 ∈ S := (Finset.mem_filter.mp z.2).1
-          let hz1 : z.1 - 1 ∈ S := (Finset.mem_filter.mp z.2).2
-          ⟨s(⟨z.1 - 1, hz1⟩, ⟨z.1, hz⟩), by
+          let hz : z.val ∈ S := (Finset.mem_filter.mp z.property).1
+          let hz1 : z.val - 1 ∈ S := (Finset.mem_filter.mp z.property).2
+          ⟨s(⟨z.val - 1, hz1⟩, ⟨z.val, hz⟩), by
             rw [SimpleGraph.mem_edgeSet]
-            have h := horizontal_adj (z := z.1 - 1) hz1
+            have h := horizontal_adj (z := z.val - 1) hz1
               (by simpa [Zsqrtd.ext_iff] using hz)
             simpa [Zsqrtd.ext_iff] using h⟩
       | Sum.inr z =>
-          let hzV : z.1 ∈ VF := (Finset.mem_filter.mp z.2).1
-          let hz : z.1 ∈ S := (Finset.mem_filter.mp hzV).1
-          let hzI : z.1 + I ∈ S := (Finset.mem_filter.mp hzV).2
-          ⟨s(⟨z.1, hz⟩, ⟨z.1 + I, hzI⟩), by
+          let hzV : z.val ∈ VF := (Finset.mem_filter.mp z.property).1
+          let hz : z.val ∈ S := (Finset.mem_filter.mp hzV).1
+          let hzI : z.val + I ∈ S := (Finset.mem_filter.mp hzV).2
+          ⟨s(⟨z.val, hz⟩, ⟨z.val + I, hzI⟩), by
             rw [SimpleGraph.mem_edgeSet]
-            exact selected_vertical_adj hz hzI z.2⟩
+            exact selected_vertical_adj hz hzI z.property⟩
     (Function.Injective edgeOf) → ((Function.Surjective edgeOf) → (Nat.card G.edgeSet = HF.card +
         JF.card)) := by
   classical
@@ -898,10 +902,10 @@ private theorem htopsne :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (top : X), (top ∈ c.support.toFinset) → (
-    let tops : Finset X := c.support.toFinset.filter fun z => z.1.im = top.1.im
+    let tops : Finset X := c.support.toFinset.filter fun z => z.val.im = top.val.im
     tops.Nonempty) := by
   classical
   intro S I VF JF X rel G u c top htop tops
@@ -916,10 +920,10 @@ private theorem hvmem :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (top : X),
-    let tops : Finset X := c.support.toFinset.filter fun z => z.1.im = top.1.im
+    let tops : Finset X := c.support.toFinset.filter fun z => z.val.im = top.val.im
     ∀ (v : X), (v ∈ tops) → (v ∈ c.support) := by
   classical
   intro S I VF JF X rel G u c top tops v hvtop
@@ -934,15 +938,15 @@ private theorem hv_im_max :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (top : X), (∀ x' ∈ c.support.toFinset, (↑x' :
         GaussianInt).im ≤ (↑top : GaussianInt).im) → (
-    let tops : Finset X := c.support.toFinset.filter fun z => z.1.im = top.1.im
-    ∀ (v : X), (v ∈ tops) → (∀ (w : X), (w ∈ c.support) → (w.1.im ≤ v.1.im))) := by
+    let tops : Finset X := c.support.toFinset.filter fun z => z.val.im = top.val.im
+    ∀ (v : X), (v ∈ tops) → (∀ (w : X), (w ∈ c.support) → (w.val.im ≤ v.val.im))) := by
   classical
   intro S I VF JF X rel G u c top htopmax tops v hvtop w hw
-  have hvim : v.1.im = top.1.im := (Finset.mem_filter.mp hvtop).2
+  have hvim : v.val.im = top.val.im := (Finset.mem_filter.mp hvtop).2
   rw [hvim]
   exact htopmax w (by simpa using hw)
 
@@ -954,12 +958,12 @@ private theorem hv_re_max :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (top : X),
-    let tops : Finset X := c.support.toFinset.filter fun z => z.1.im = top.1.im
+    let tops : Finset X := c.support.toFinset.filter fun z => z.val.im = top.val.im
     ∀ (v : X), (v ∈ tops) → ((∀ x' ∈ tops, (↑x' : GaussianInt).re ≤ (↑v : GaussianInt).re) → (∀
-        (w : X), (w ∈ c.support) → ((w.1.im = v.1.im) → (w.1.re ≤ v.1.re)))) := by
+        (w : X), (w ∈ c.support) → ((w.val.im = v.val.im) → (w.val.re ≤ v.val.re)))) := by
   classical
   intro S I VF JF X rel G u c top tops v hvtop hvright w hw him
   apply hvright w
@@ -975,7 +979,7 @@ private theorem haedge :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), ∀ (a : X), ∀ (b : X), (c.toSubgraph.neighborSet v =
         {a, b}) → (c.toSubgraph.Adj v a) := by
@@ -992,7 +996,7 @@ private theorem hbedge :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), ∀ (a : X), ∀ (b : X), (c.toSubgraph.neighborSet v =
         {a, b}) → (c.toSubgraph.Adj v b) := by
@@ -1007,9 +1011,9 @@ private theorem hpairs :
     let X := {z : GaussianInt // z ∈ S}
     ∀ (v : X), ∀ (a : X), ∀ (b : X), (a ≠ b) → (((↑a : GaussianInt) = (↑v : GaussianInt) - (1 :
         GaussianInt) ∨ (↑a : GaussianInt) = (↑v : GaussianInt) - I) → (((↑b : GaussianInt) = (↑v
-        : GaussianInt) - (1 : GaussianInt) ∨ (↑b : GaussianInt) = (↑v : GaussianInt) - I) → ((a.1
-        = v.1 - 1 ∧ b.1 = v.1 - I) ∨
-        (b.1 = v.1 - 1 ∧ a.1 = v.1 - I)))) := by
+        : GaussianInt) - (1 : GaussianInt) ∨ (↑b : GaussianInt) = (↑v : GaussianInt) - I) → ((a.val
+        = v.val - 1 ∧ b.val = v.val - I) ∨
+        (b.val = v.val - 1 ∧ a.val = v.val - I)))) := by
   classical
   intro S I X v a b hab haopt hbopt
   rcases haopt with ha | ha <;> rcases hbopt with hb | hb
@@ -1022,25 +1026,27 @@ private theorem hleftX :
     ∀ (S : Finset GaussianInt),
     let I : GaussianInt := ⟨0, 1⟩
     let X := {z : GaussianInt // z ∈ S}
-    ∀ (v : X), ∀ (a : X), ∀ (b : X), ((a.1 = v.1 - 1 ∧ b.1 = v.1 - I) ∨ (b.1 = v.1 - 1 ∧ a.1 =
-        v.1 - I)) → (v.1 - 1 ∈ S) := by
+    ∀ (v : X), ∀ (a : X), ∀ (b : X), ((a.val = v.val - 1 ∧ b.val = v.val - I)
+      ∨ (b.val = v.val - 1 ∧ a.val =
+        v.val - I)) → (v.val - 1 ∈ S) := by
   classical
   intro S I X v a b hpairs
   rcases hpairs with hp | hp
-  · simpa [hp.1] using a.2
-  · simpa [hp.1] using b.2
+  · simpa [hp.1] using a.property
+  · simpa [hp.1] using b.property
 
 private theorem hdownX :
     ∀ (S : Finset GaussianInt),
     let I : GaussianInt := ⟨0, 1⟩
     let X := {z : GaussianInt // z ∈ S}
-    ∀ (v : X), ∀ (a : X), ∀ (b : X), ((a.1 = v.1 - 1 ∧ b.1 = v.1 - I) ∨ (b.1 = v.1 - 1 ∧ a.1 =
-        v.1 - I)) → (v.1 - I ∈ S) := by
+    ∀ (v : X), ∀ (a : X), ∀ (b : X), ((a.val = v.val - 1 ∧ b.val = v.val - I)
+      ∨ (b.val = v.val - 1 ∧ a.val =
+        v.val - I)) → (v.val - I ∈ S) := by
   classical
   intro S I X v a b hpairs
   rcases hpairs with hp | hp
-  · simpa [hp.2] using b.2
-  · simpa [hp.2] using a.2
+  · simpa [hp.2] using b.property
+  · simpa [hp.2] using a.property
 
 private theorem hleftEdge :
     ∀ (S : Finset GaussianInt),
@@ -1050,11 +1056,12 @@ private theorem hleftEdge :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), ∀ (a : X), ∀ (b : X), (c.toSubgraph.Adj v a) →
-        ((c.toSubgraph.Adj v b) → (((a.1 = v.1 - 1 ∧ b.1 = v.1 - I) ∨ (b.1 = v.1 - 1 ∧ a.1 = v.1
-        - I)) → (∀ (hleftX : v.1 - 1 ∈ S), c.toSubgraph.Adj v ⟨v.1 - 1, hleftX⟩))) := by
+        ((c.toSubgraph.Adj v b) → (((a.val = v.val - 1 ∧ b.val = v.val - I)
+          ∨ (b.val = v.val - 1 ∧ a.val = v.val
+        - I)) → (∀ (hleftX : v.val - 1 ∈ S), c.toSubgraph.Adj v ⟨v.val - 1, hleftX⟩))) := by
   classical
   intro S I VF JF X rel G u c v a b haedge hbedge hpairs hleftX
   rcases hpairs with hp | hp
@@ -1069,11 +1076,12 @@ private theorem hdownEdge :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), ∀ (a : X), ∀ (b : X), (c.toSubgraph.Adj v a) →
-        ((c.toSubgraph.Adj v b) → (((a.1 = v.1 - 1 ∧ b.1 = v.1 - I) ∨ (b.1 = v.1 - 1 ∧ a.1 = v.1
-        - I)) → (∀ (hdownX : v.1 - I ∈ S), c.toSubgraph.Adj v ⟨v.1 - I, hdownX⟩))) := by
+        ((c.toSubgraph.Adj v b) → (((a.val = v.val - 1 ∧ b.val = v.val - I)
+          ∨ (b.val = v.val - 1 ∧ a.val = v.val
+        - I)) → (∀ (hdownX : v.val - I ∈ S), c.toSubgraph.Adj v ⟨v.val - I, hdownX⟩))) := by
   classical
   intro S I VF JF X rel G u c v a b haedge hbedge hpairs hdownX
   rcases hpairs with hp | hp
@@ -1087,8 +1095,8 @@ private theorem hqout :
     let JF : Finset GaussianInt := VF.filter fun z =>
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
-    ∀ (v : X), (v.1 - 1 ∈ S) → ((v.1 - I ∈ JF) → (
-    let q : GaussianInt := v.1 - 1 - I
+    ∀ (v : X), (v.val - 1 ∈ S) → ((v.val - I ∈ JF) → (
+    let q : GaussianInt := v.val - 1 - I
     q ∉ S)) := by
   classical
   intro S I VF JF X v hleftX hdownJ q hq
@@ -1106,10 +1114,10 @@ private theorem graph_adj_four :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     (∀ (a : X), ∀ (b : X), G.Adj a b ↔ a ≠ b ∧ (rel a b ∨ rel b a)) → (∀ (a : X), ∀ (b : X),
-        (G.Adj a b) → (FourNeighborAdjacent a.1 b.1)) := by
+        (G.Adj a b) → (FourNeighborAdjacent a.val b.val)) := by
   classical
   intro S I VF JF X rel G graph_adj a b hab
   rw [graph_adj] at hab
@@ -1127,11 +1135,11 @@ private theorem path_head :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    (3 ≤ path.length) → (path.head? = some c.snd.1) := by
+    (3 ≤ path.length) → (path.head? = some c.snd.val) := by
   classical
   intro S I VF JF X rel G u c path path_length
   have hlen : 1 < c.support.length := by
@@ -1149,11 +1157,11 @@ private theorem path_last :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    (3 ≤ path.length) → (path.getLast? = some u.1) := by
+    (3 ≤ path.length) → (path.getLast? = some u.val) := by
   classical
   intro S I VF JF X rel G u c path path_length
   have hlen : c.support.length ≠ 1 := by
@@ -1172,10 +1180,10 @@ private theorem path_chain :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
-    ∀ (u : X), ∀ (c : G.Walk u u), (∀ (a : X), ∀ (b : X), (G.Adj a b) → (FourNeighborAdjacent a.1
-        b.1)) → (
+    ∀ (u : X), ∀ (c : G.Walk u u), (∀ (a : X), ∀ (b : X), (G.Adj a b) → (FourNeighborAdjacent a.val
+        b.val)) → (
     let path : List GaussianInt := c.support.tail.map Subtype.val
     List.IsChain FourNeighborAdjacent path) := by
   classical
@@ -1193,11 +1201,12 @@ private theorem path_vertex_im_le :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
-    ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X), (∀ (w : X), (w ∈ c.support) → (w.1.im ≤ v.1.im)) → (
+    ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X),
+      (∀ (w : X), (w ∈ c.support) → (w.val.im ≤ v.val.im)) → (
     let path : List GaussianInt := c.support.tail.map Subtype.val
-    ∀ {z : GaussianInt}, (z ∈ path) → (z.im ≤ v.1.im)) := by
+    ∀ {z : GaussianInt}, (z ∈ path) → (z.im ≤ v.val.im)) := by
   classical
   intro S I VF JF X rel G u c v hv_im_max path z hz
   rcases List.mem_map.mp hz with ⟨w, hw, rfl⟩
@@ -1211,10 +1220,10 @@ private theorem hqnonzero :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u), ∀ (v : X),
-    let q : GaussianInt := v.1 - 1 - I
+    let q : GaussianInt := v.val - 1 - I
     let path : List GaussianInt := c.support.tail.map Subtype.val
     (GridRayCrossingIndex (q + I) path = 0) → (((GridRayCrossingIndex (q + ⟨(0 : ℤ), (1 : ℤ)⟩)
         path - GridRayCrossingIndex q path).natAbs = (1 : ℕ)) → (GridRayCrossingIndex q path ≠
@@ -1232,7 +1241,7 @@ private theorem path_vertex_mem :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
@@ -1240,7 +1249,7 @@ private theorem path_vertex_mem :
   classical
   intro S I VF JF X rel G u c path z hz
   rcases List.mem_map.mp hz with ⟨w, hw, rfl⟩
-  exact w.2
+  exact w.property
 
 private theorem hfarout :
     ∀ (S : Finset GaussianInt), ∀ (leftmost : GaussianInt), (∀ x' ∈ S, leftmost.re ≤ x'.re) → (
@@ -1256,7 +1265,7 @@ private theorem houtNe :
     let I : GaussianInt := ⟨0, 1⟩
     let X := {z : GaussianInt // z ∈ S}
     ∀ (v : X),
-    let q : GaussianInt := v.1 - 1 - I
+    let q : GaussianInt := v.val - 1 - I
     ∀ (outsidePath : List LatticeCell), (outsidePath.head? = some q) → (outsidePath ≠ []) := by
   classical
   intro S I X v q outsidePath houtHead h
@@ -1270,7 +1279,7 @@ private theorem houtChain :
       ¬ (z - 1 ∈ S ∧ z - 1 + I ∈ S)
     let X := {z : GaussianInt // z ∈ S}
     let rel : X → X → Prop := fun a b =>
-      b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+      b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
     let G : SimpleGraph X := SimpleGraph.fromRel rel
     ∀ (u : X), ∀ (c : G.Walk u u),
     let path : List GaussianInt := c.support.tail.map Subtype.val
@@ -1311,7 +1320,7 @@ theorem FiniteBiconnectedHorizontalRunTree (S : Finset GaussianInt)
   have hpartition : S.card = HF.card + RF.card := HorizontalRunDetails.hpartition S
   let X := {z : GaussianInt // z ∈ S}
   let rel : X → X → Prop := fun a b =>
-    b.1 = a.1 + 1 ∨ (b.1 = a.1 + I ∧ a.1 ∈ JF)
+    b.val = a.val + 1 ∨ (b.val = a.val + I ∧ a.val ∈ JF)
   let G : SimpleGraph X := SimpleGraph.fromRel rel
   have graph_adj (a b : X) : G.Adj a b ↔
       a ≠ b ∧ (rel a b ∨ rel b a) := HorizontalRunDetails.graph_adj S a b
@@ -1324,20 +1333,20 @@ theorem FiniteBiconnectedHorizontalRunTree (S : Finset GaussianInt)
   let D := {z : GaussianInt // z ∈ HF} ⊕ {z : GaussianInt // z ∈ JF}
   let edgeOf : D → G.edgeSet := fun d => match d with
     | Sum.inl z =>
-        let hz : z.1 ∈ S := (Finset.mem_filter.mp z.2).1
-        let hz1 : z.1 - 1 ∈ S := (Finset.mem_filter.mp z.2).2
-        ⟨s(⟨z.1 - 1, hz1⟩, ⟨z.1, hz⟩), by
+        let hz : z.val ∈ S := (Finset.mem_filter.mp z.property).1
+        let hz1 : z.val - 1 ∈ S := (Finset.mem_filter.mp z.property).2
+        ⟨s(⟨z.val - 1, hz1⟩, ⟨z.val, hz⟩), by
           rw [SimpleGraph.mem_edgeSet]
-          have h := horizontal_adj (z := z.1 - 1) hz1
+          have h := horizontal_adj (z := z.val - 1) hz1
             (by simpa [Zsqrtd.ext_iff] using hz)
           simpa [Zsqrtd.ext_iff] using h⟩
     | Sum.inr z =>
-        let hzV : z.1 ∈ VF := (Finset.mem_filter.mp z.2).1
-        let hz : z.1 ∈ S := (Finset.mem_filter.mp hzV).1
-        let hzI : z.1 + I ∈ S := (Finset.mem_filter.mp hzV).2
-        ⟨s(⟨z.1, hz⟩, ⟨z.1 + I, hzI⟩), by
+        let hzV : z.val ∈ VF := (Finset.mem_filter.mp z.property).1
+        let hz : z.val ∈ S := (Finset.mem_filter.mp hzV).1
+        let hzI : z.val + I ∈ S := (Finset.mem_filter.mp hzV).2
+        ⟨s(⟨z.val, hz⟩, ⟨z.val + I, hzI⟩), by
           rw [SimpleGraph.mem_edgeSet]
-          exact selected_vertical_adj hz hzI z.2⟩
+          exact selected_vertical_adj hz hzI z.property⟩
   have edgeOf_injective : Function.Injective edgeOf := HorizontalRunTreeProof.edgeOf_injective S
       horizontal_adj selected_vertical_adj
   have edgeOf_surjective : Function.Surjective edgeOf := HorizontalRunTreeProof.edgeOf_surjective
@@ -1362,19 +1371,21 @@ theorem FiniteBiconnectedHorizontalRunTree (S : Finset GaussianInt)
     have hsuppne : c.support.toFinset.Nonempty := by
       exact ⟨u, by simp⟩
     obtain ⟨top, htop, htopmax⟩ :=
-      Finset.exists_max_image c.support.toFinset (fun z : X => z.1.im) hsuppne
-    let tops : Finset X := c.support.toFinset.filter fun z => z.1.im = top.1.im
+      Finset.exists_max_image c.support.toFinset (fun z : X => z.val.im) hsuppne
+    let tops : Finset X := c.support.toFinset.filter fun z => z.val.im = top.val.im
     have htopsne : tops.Nonempty := HorizontalRunDetails.htopsne S u c top htop
     obtain ⟨v, hvtop, hvright⟩ :=
-      Finset.exists_max_image tops (fun z : X => z.1.re) htopsne
+      Finset.exists_max_image tops (fun z : X => z.val.re) htopsne
     have hvmem : v ∈ c.support := HorizontalRunDetails.hvmem S u c top v hvtop
-    have hv_im_max (w : X) (hw : w ∈ c.support) : w.1.im ≤ v.1.im :=
+    have hv_im_max (w : X) (hw : w ∈ c.support) : w.val.im ≤ v.val.im :=
         HorizontalRunDetails.hv_im_max S u c top htopmax v hvtop w hw
     have hv_re_max (w : X) (hw : w ∈ c.support)
-        (him : w.1.im = v.1.im) : w.1.re ≤ v.1.re := HorizontalRunDetails.hv_re_max S u c top v
+        (him : w.val.im = v.val.im) : w.val.re ≤ v.val.re :=
+          HorizontalRunDetails.hv_re_max S u c top v
             hvtop hvright w hw him
     have neighbor_options (w : X) (hvw : c.toSubgraph.Adj v w) :
-        w.1 = v.1 - 1 ∨ w.1 = v.1 - I := HorizontalRunTreeProof.neighbor_options S graph_adj u c
+        w.val = v.val - 1 ∨ w.val = v.val - I :=
+          HorizontalRunTreeProof.neighbor_options S graph_adj u c
             v hv_im_max hv_re_max w hvw
     obtain ⟨a, b, hab, hneighbors⟩ := Set.ncard_eq_two.mp
       (hc.ncard_neighborSet_toSubgraph_eq_two hvmem)
@@ -1383,42 +1394,43 @@ theorem FiniteBiconnectedHorizontalRunTree (S : Finset GaussianInt)
     have haopt := neighbor_options a haedge
     have hbopt := neighbor_options b hbedge
     have hpairs :
-        (a.1 = v.1 - 1 ∧ b.1 = v.1 - I) ∨
-          (b.1 = v.1 - 1 ∧ a.1 = v.1 - I) := HorizontalRunDetails.hpairs S v a b hab haopt hbopt
-    have hleftX : v.1 - 1 ∈ S := HorizontalRunDetails.hleftX S v a b hpairs
-    have hdownX : v.1 - I ∈ S := HorizontalRunDetails.hdownX S v a b hpairs
-    have hleftEdge : c.toSubgraph.Adj v ⟨v.1 - 1, hleftX⟩ := HorizontalRunDetails.hleftEdge S u c
+        (a.val = v.val - 1 ∧ b.val = v.val - I) ∨
+          (b.val = v.val - 1 ∧ a.val = v.val - I) :=
+            HorizontalRunDetails.hpairs S v a b hab haopt hbopt
+    have hleftX : v.val - 1 ∈ S := HorizontalRunDetails.hleftX S v a b hpairs
+    have hdownX : v.val - I ∈ S := HorizontalRunDetails.hdownX S v a b hpairs
+    have hleftEdge : c.toSubgraph.Adj v ⟨v.val - 1, hleftX⟩ := HorizontalRunDetails.hleftEdge S u c
         v a b haedge hbedge hpairs hleftX
-    have hdownEdge : c.toSubgraph.Adj v ⟨v.1 - I, hdownX⟩ := HorizontalRunDetails.hdownEdge S u c
+    have hdownEdge : c.toSubgraph.Adj v ⟨v.val - I, hdownX⟩ := HorizontalRunDetails.hdownEdge S u c
         v a b haedge hbedge hpairs hdownX
-    have hdownJ : v.1 - I ∈ JF := HorizontalRunTreeProof.hdownJ S graph_adj u c v hdownX hdownEdge
-    let q : GaussianInt := v.1 - 1 - I
+    have hdownJ : v.val - I ∈ JF := HorizontalRunTreeProof.hdownJ S graph_adj u c v hdownX hdownEdge
+    let q : GaussianInt := v.val - 1 - I
     have hqout : q ∉ S := HorizontalRunDetails.hqout S v hleftX hdownJ
     have graph_adj_four (a b : X) (hab : G.Adj a b) :
-        FourNeighborAdjacent a.1 b.1 := HorizontalRunDetails.graph_adj_four S graph_adj a b hab
+        FourNeighborAdjacent a.val b.val := HorizontalRunDetails.graph_adj_four S graph_adj a b hab
     let path : List GaussianInt := c.support.tail.map Subtype.val
     have path_nodup : path.Nodup :=
       hc.support_nodup.map Subtype.val_injective
     have path_length : 3 ≤ path.length := by
       simpa [path] using hc.three_le_length
-    have path_head : path.head? = some c.snd.1 := HorizontalRunDetails.path_head S u c path_length
-    have path_last : path.getLast? = some u.1 := HorizontalRunDetails.path_last S u c path_length
+    have path_head : path.head? = some c.snd.val := HorizontalRunDetails.path_head S u c path_length
+    have path_last : path.getLast? = some u.val := HorizontalRunDetails.path_last S u c path_length
     have path_chain : List.IsChain FourNeighborAdjacent path := HorizontalRunDetails.path_chain S
         u c graph_adj_four
-    have path_close : FourNeighborAdjacent u.1 c.snd.1 := by
+    have path_close : FourNeighborAdjacent u.val c.snd.val := by
       exact graph_adj_four _ _ (c.adj_snd hc.not_nil)
     have path_zip : ∀ a b, (a, b) ∈ path.zip path.tail →
         FourNeighborAdjacent a b := HorizontalRunTreeProof.path_zip S u c path_length path_chain
-    have index_control := GridRayCrossingIndexAdjacentCell path c.snd.1 u.1
+    have index_control := GridRayCrossingIndexAdjacentCell path c.snd.val u.val
       path_head path_last path_nodup path_length path_zip path_close
-    let cyclicEdges := path.zip path.tail ++ [(u.1, c.snd.1)]
+    let cyclicEdges := path.zip path.tail ++ [(u.val, c.snd.val)]
     have cycle_edge_oriented {x y : X} (hxy : c.toSubgraph.Adj x y) :
-        (x.1, y.1) ∈ cyclicEdges ∨ (y.1, x.1) ∈ cyclicEdges :=
+        (x.val, y.val) ∈ cyclicEdges ∨ (y.val, x.val) ∈ cyclicEdges :=
             HorizontalRunTreeProof.cycle_edge_oriented S u c (x := x) (y := y) hxy
     have path_vertex_im_le {z : GaussianInt} (hz : z ∈ path) :
-        z.im ≤ v.1.im := HorizontalRunDetails.path_vertex_im_le S u c v hv_im_max (z := z) hz
+        z.im ≤ v.val.im := HorizontalRunDetails.path_vertex_im_le S u c v hv_im_max (z := z) hz
     have crossing_step_zero (a b : GaussianInt)
-        (ha : a.im ≤ v.1.im) (hb : b.im ≤ v.1.im) :
+        (ha : a.im ≤ v.val.im) (hb : b.im ≤ v.val.im) :
         (if b = a + ⟨0, 1⟩ ∧ a.im = (q + I).im ∧ a.re ≤ (q + I).re then 1
           else if b = a - ⟨0, 1⟩ ∧ b.im = (q + I).im ∧
             a.re ≤ (q + I).re then -1 else 0) = 0 := HorizontalRunTreeProof.crossing_step_zero S

@@ -32,7 +32,7 @@ theorem lintegral_mul_sq_le {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
   have hconj : (2 : ℝ).HolderConjugate 2 :=
     Real.holderConjugate_iff.mpr ⟨by norm_num, by norm_num⟩
   have h := ENNReal.lintegral_mul_le_Lp_mul_Lq ν hconj hf.aemeasurable hg.aemeasurable
-  have hsq := pow_le_pow_left' h 2
+  have hsq := pow_le_pow_left h 2
   have hroot (a : ℝ≥0∞) : (a ^ (1 / 2 : ℝ)) ^ 2 = a := by
     rw [← ENNReal.rpow_two, ← ENNReal.rpow_mul]
     norm_num

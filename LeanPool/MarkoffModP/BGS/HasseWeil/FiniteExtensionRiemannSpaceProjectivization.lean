@@ -99,14 +99,14 @@ def effectiveDivisorInPrincipalClassOfNonzeroSection
     (D : FiniteExtensionDivisor K L)
     (x : {x : finiteExtensionRiemannSpace K L D // x ≠ 0}) :
     EffectiveDivisorInPrincipalClass K L D := by
-  have hx0 : (x.1.1 : L) ≠ 0 := Subtype.coe_injective.ne x.2
-  refine ⟨finiteExtensionPrincipalDivisor K L x.1.1 + D, ?_,
-    x.1.1, hx0, rfl⟩
-  have hxmem := x.1.2
+  have hx0 : (x.val.val : L) ≠ 0 := Subtype.coe_injective.ne x.property
+  refine ⟨finiteExtensionPrincipalDivisor K L x.val.val + D, ?_,
+    x.val.val, hx0, rfl⟩
+  have hxmem := x.val.property
   rw [mem_finiteExtensionRiemannSpace] at hxmem
   rcases hxmem with hx | ⟨_, hx⟩
   · exact (hx0 hx).elim
-  · simpa only [Finsupp.add_apply] using hx
+  · simpa only [add_apply] using hx
 
 /-- Multiplying a nonzero section by a nonzero base-field scalar does not
 change its associated effective divisor. -/
@@ -118,16 +118,16 @@ theorem effectiveDivisorInPrincipalClassOfNonzeroSection_smul
       effectiveDivisorInPrincipalClassOfNonzeroSection K L D b := by
   have hc : c ≠ 0 := by
     intro hc
-    apply a.2
+    apply a.property
     simpa [hc] using hab
   have hcL : algebraMap K L c ≠ 0 :=
     by simpa only [map_zero] using (algebraMap K L).injective.ne hc
-  have hb0 : (b.1.1 : L) ≠ 0 := Subtype.coe_injective.ne b.2
+  have hb0 : (b.val.val : L) ≠ 0 := Subtype.coe_injective.ne b.property
   apply Subtype.ext
   dsimp only [effectiveDivisorInPrincipalClassOfNonzeroSection]
-  have habL : (a.1.1 : L) = algebraMap K L c * (b.1.1 : L) := by
+  have habL : (a.val.val : L) = algebraMap K L c * (b.val.val : L) := by
     simpa [Algebra.smul_def] using
-      congrArg (fun z : finiteExtensionRiemannSpace K L D ↦ (z.1 : L)) hab
+      congrArg (fun z : finiteExtensionRiemannSpace K L D ↦ (z.val : L)) hab
   rw [habL, finiteExtensionPrincipalDivisor_mul K L _ _ hcL hb0,
     finiteExtensionPrincipalDivisor_algebraMap_constant K L c hc, zero_add]
 
@@ -157,13 +157,13 @@ theorem projectiveRiemannSectionToEffectiveDivisorInPrincipalClass_surjective
     Function.Surjective
       (projectiveRiemannSectionToEffectiveDivisorInPrincipalClass K L D) := by
   intro E
-  obtain ⟨hEeffective, x, hx0, hE⟩ := E.2
+  obtain ⟨hEeffective, x, hx0, hE⟩ := E.property
   have hxmem : x ∈ finiteExtensionRiemannSpace K L D := by
     rw [mem_finiteExtensionRiemannSpace]
     exact Or.inr ⟨hx0, by
       intro v
       have hv := hEeffective v
-      rw [hE, Finsupp.add_apply] at hv
+      rw [hE, add_apply] at hv
       exact hv⟩
   let xD : finiteExtensionRiemannSpace K L D := ⟨x, hxmem⟩
   have hxD0 : xD ≠ 0 := by
@@ -172,7 +172,7 @@ theorem projectiveRiemannSectionToEffectiveDivisorInPrincipalClass_surjective
     exact congrArg Subtype.val hxD
   refine ⟨Projectivization.mk K xD hxD0, ?_⟩
   apply Subtype.ext
-  change finiteExtensionPrincipalDivisor K L x + D = E.1
+  change finiteExtensionPrincipalDivisor K L x + D = E.val
   exact hE.symm
 
 omit [Fintype K] [DecidableEq K] in
@@ -246,22 +246,22 @@ theorem projectiveRiemannSectionToEffectiveDivisorInPrincipalClass_injective
               effectiveDivisorInPrincipalClassOfNonzeroSection K L D ⟨y, hy⟩
             at hpq
           have hdivAdd :
-              finiteExtensionPrincipalDivisor K L x.1 + D =
-                finiteExtensionPrincipalDivisor K L y.1 + D := by
+              finiteExtensionPrincipalDivisor K L x.val + D =
+                finiteExtensionPrincipalDivisor K L y.val + D := by
             exact congrArg Subtype.val hpq
-          have hdiv : finiteExtensionPrincipalDivisor K L x.1 =
-              finiteExtensionPrincipalDivisor K L y.1 := add_right_cancel hdivAdd
-          have hx0 : (x.1 : L) ≠ 0 := by
+          have hdiv : finiteExtensionPrincipalDivisor K L x.val =
+              finiteExtensionPrincipalDivisor K L y.val := add_right_cancel hdivAdd
+          have hx0 : (x.val : L) ≠ 0 := by
             intro hxzero
             apply hx
             exact Subtype.ext hxzero
-          have hy0 : (y.1 : L) ≠ 0 := by
+          have hy0 : (y.val : L) ≠ 0 := by
             intro hyzero
             apply hy
             exact Subtype.ext hyzero
           obtain ⟨c, hc⟩ :=
             (finiteExtensionPrincipalDivisor_eq_iff_exists_smul
-              K L hconstants x.1 y.1
+              K L hconstants x.val y.val
                 hx0 hy0).mp hdiv
           refine ⟨c, Subtype.ext ?_⟩
           exact hc

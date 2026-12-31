@@ -57,7 +57,7 @@ lemma Line.param (h : Line u a b) (d : ℕ)
   have h' : (a : ℂ) / N = (d : ℂ) / M := by
     simpa using congrArg (fun r : ℚ => (r : ℂ)) hd
   simp only [q, Function.Periodic.qParam, h.act, phase, Units.val_mk0,
-    Complex.ofReal_natCast, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    Complex.ofReal_natCast, ← Complex.exp_natCast_mul, ← Complex.exp_add]
   congr 1
   linear_combination 2 * Real.pi * Complex.I * (τ : ℂ) * h'
 
@@ -317,7 +317,8 @@ lemma Line.coeff (h : Line u⁻¹ a b) (x : X) (r : ℚ) :
     linear_combination (i : ℚ) * hd
   rw [e, (h.reads d hd hx hs).coeff, LaurentSeries.coeff_expand_mul,
     LaurentSeries.coeff_rescale, Units.val_zpow_eq_zpow_val, phase, Units.val_mk0,
-    ← Complex.exp_int_mul, hs.coeff, expn_apply, Rat.cast_div, Rat.cast_intCast, Rat.cast_natCast]
+    ← Complex.exp_intCast_mul, hs.coeff, expn_apply, Rat.cast_div, Rat.cast_intCast,
+        Rat.cast_natCast]
   ring_nf
 
 lemma Line.coeff_b0 (h : Line u⁻¹ a 0) (x : X) (r : ℚ) :

@@ -121,15 +121,14 @@ theorem hankelDet_eq (b : Fin p) :
   split_ifs with h0 hL
   · rw [hcast (show mult p b.val = 4 by simp [mult, h0]) (blockMoment p b.val)]
     congr 1; ext i k
-    simp only [Matrix.of_apply, M₀, h0]
+    change blockMoment p b.val (i.val + k.val) = _
+    rw [h0]
     exact blockMoment_zero p ⟨i.val + k.val, by omega⟩
   · rw [hcast (show mult p b.val = 3 by simp [mult, h0, hL]) (blockMoment p b.val)]
     congr 1; ext i k
-    simp only [Matrix.of_apply, lowBlockMatrix]
     exact blockMoment_low h0 hL ⟨i.val + k.val, by omega⟩
   · rw [hcast (show mult p b.val = 2 by simp [mult, h0, hL]) (blockMoment p b.val)]
     congr 1; ext i k
-    simp only [Matrix.of_apply, highBlockMatrix]
     exact blockMoment_high h0 hL ⟨i.val + k.val, by omega⟩
 
 lemma padicValRat_eq_zero_of_not_dvd [hp : Fact p.Prime] {z d : ℕ} (hz : z ≠ 0) (hd : d ≠ 0)

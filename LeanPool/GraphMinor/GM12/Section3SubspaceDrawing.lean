@@ -46,7 +46,7 @@ def drawingInSubspace {S : Type*} [TopologicalSpace S] (Γ : Drawing S)
   U := (Subtype.val : C → S) ⁻¹' Γ.U
   V := (Subtype.val : C → S) ⁻¹' Γ.V
   V_subset_U := preimage_mono Γ.V_subset_U
-  isClosed_U := Γ.isClosed_U.preimage continuous_subtype_val
+  isClosed_U := Γ.isClosed_U.preimage continuous_subtypeVal
   finite_V := Set.Finite.preimage Subtype.val_injective.injOn Γ.finite_V
   finite_edges := by
     rw [← preimage_sdiff, arcComponentsIn_subtype_preimage (sdiff_subset.trans hUC)]

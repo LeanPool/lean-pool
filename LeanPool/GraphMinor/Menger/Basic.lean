@@ -230,7 +230,7 @@ theorem menger : MengerStatement := by
     let S : Set α := Subtype.val '' S₀
     have hS_sub : S ⊆ G.vertexSet := by
       rintro _ ⟨v, _, rfl⟩
-      exact v.2
+      exact v.property
     have hS_sep : ∀ P : PathFromTo G.skeleton X Y, ∃ x ∈ P.walk.support, x ∈ S := by
       intro P
       have hw : ∀ x ∈ P.walk.support, x ∈ G.vertexSet :=
@@ -246,11 +246,11 @@ theorem menger : MengerStatement := by
           ⟨P.last, hw _ (Walk.end_mem_support _)⟩,
           w₀, hw₀_path, P.first_mem, P.last_mem⟩
       obtain ⟨x₀, hx₀_supp, hx₀_S₀⟩ := hS₀ P₀
-      have hx₀_in_P : x₀.1 ∈ P.walk.support := by
+      have hx₀_in_P : x₀.val ∈ P.walk.support := by
         change x₀ ∈ w₀.support at hx₀_supp
         rw [Walk.support_induce, List.mem_attachWith] at hx₀_supp
         exact hx₀_supp
-      exact ⟨x₀.1, hx₀_in_P, x₀, hx₀_S₀, rfl⟩
+      exact ⟨x₀.val, hx₀_in_P, x₀, hx₀_S₀, rfl⟩
     obtain ⟨G₁, G₂, hsep, hX₁, hY₂, hord⟩ :=
       exists_separation_of_separator hX hY hS_sub hS_sep
     have hk_le := hsep_ord G₁ G₂ hsep hX₁ hY₂

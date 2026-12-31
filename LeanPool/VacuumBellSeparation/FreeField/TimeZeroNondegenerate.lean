@@ -36,8 +36,8 @@ theorem spatialTestFunction_eq_zero_of_fourier_eq_zero (f : SpatialTestFunction)
   apply Subtype.ext
   funext x
   have hx := DFunLike.congr_fun hS x
-  change f.1 x = 0
-  change (f.1 x : ℂ) = 0 at hx
+  change f.val x = 0
+  change (f.val x : ℂ) = 0 at hx
   exact Complex.ofReal_injective hx
 
 theorem timeZeroSource_eq_zero_of_oneParticle_eq_zero {m : ℝ} (hm : 0 < m)

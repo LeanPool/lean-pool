@@ -32,44 +32,44 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 /-- The lower endpoints of the `j`-edges inside the ones of `g`. -/
 def Dn (g : Cube ι → Bool) (j : ι) : Finset (Ones g) :=
-  univ.filter fun x => x.1 j = false ∧ g (flipSet x.1 {j}) = true
+  univ.filter fun x => x.val j = false ∧ g (flipSet x.val {j}) = true
 
 /-- The ones of `g` whose `j`-neighbour is a zero of `g`. -/
 def Bd (g : Cube ι → Bool) (j : ι) : Finset (Ones g) :=
-  univ.filter fun x => g (flipSet x.1 {j}) = false
+  univ.filter fun x => g (flipSet x.val {j}) = false
 
 theorem mem_Dn {g : Cube ι → Bool} {j : ι} {x : Ones g} :
-    x ∈ Dn g j ↔ x.1 j = false ∧ g (flipSet x.1 {j}) = true := by
+    x ∈ Dn g j ↔ x.val j = false ∧ g (flipSet x.val {j}) = true := by
   simp [Dn]
 
 theorem mem_Bd {g : Cube ι → Bool} {j : ι} {x : Ones g} :
-    x ∈ Bd g j ↔ g (flipSet x.1 {j}) = false := by
+    x ∈ Bd g j ↔ g (flipSet x.val {j}) = false := by
   simp [Bd]
 
 theorem card_Dn (g : Cube ι → Bool) (j : ι) : (Dn g j).card = (Up g j).card := by
   apply Finset.card_bij
-    (fun x hx => (⟨flipSet x.1 {j}, (mem_Dn.mp hx).2⟩ : Ones g))
+    (fun x hx => (⟨flipSet x.val {j}, (mem_Dn.mp hx).2⟩ : Ones g))
   · intro x hx
     rw [mem_Up]
     have hx' := mem_Dn.mp hx
-    simp [hx'.1, x.2]
+    simp [hx'.1, x.property]
   · intro x hx y hy hxy
-    have h := congrArg (fun w : Ones g => flipSet w.1 {j}) hxy
+    have h := congrArg (fun w : Ones g => flipSet w.val {j}) hxy
     simp only [flipSet_flipSet_singleton] at h
     exact Subtype.ext h
   · intro y hy
     rw [mem_Up] at hy
-    refine ⟨⟨flipSet y.1 {j}, hy.2⟩, ?_, ?_⟩
+    refine ⟨⟨flipSet y.val {j}, hy.2⟩, ?_, ?_⟩
     · rw [mem_Dn]
-      simp [hy.1, y.2]
+      simp [hy.1, y.property]
     · exact Subtype.ext (by simp)
 
 theorem card_Bd (g : Cube ι → Bool) (j : ι) : (Bd g j).card = bdry g j := by
   unfold bdry
-  apply Finset.card_bij (fun x _ => x.1)
+  apply Finset.card_bij (fun x _ => x.val)
   · intro x hx
     have h := mem_Bd.mp hx
-    simp [x.2, h]
+    simp [x.property, h]
   · intro x _ y _ hxy
     exact Subtype.ext hxy
   · intro b hb
@@ -82,7 +82,7 @@ theorem card_ones_eq (g : Cube ι → Bool) (j : ι) :
   have h3 : (univ : Finset (Ones g)) = (Up g j ∪ Dn g j) ∪ Bd g j := by
     ext x
     simp only [mem_univ, mem_union, mem_Up, mem_Dn, mem_Bd, true_iff]
-    cases h : x.1 j <;> cases h' : g (flipSet x.1 {j}) <;> simp
+    cases h : x.val j <;> cases h' : g (flipSet x.val {j}) <;> simp
   have h4 : Disjoint (Up g j) (Dn g j) := by
     rw [Finset.disjoint_left]
     intro x hx hx'

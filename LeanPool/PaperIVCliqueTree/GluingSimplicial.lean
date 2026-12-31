@@ -23,10 +23,10 @@ variable {V : Type*} {G : SimpleGraph V}
 
 /-- Simpliciality inside a connected component is simpliciality in the whole graph. -/
 theorem ConnectedComponent.isSimplicial_coe (c : G.ConnectedComponent) (x : c)
-    (hx : c.toSimpleGraph.IsSimplicial x) : G.IsSimplicial x.1 := by
+    (hx : c.toSimpleGraph.IsSimplicial x) : G.IsSimplicial x.val := by
   intro a ha b hb hab
-  have haC : a ∈ c.supp := (c.mem_supp_congr_adj ha).mp x.2
-  have hbC : b ∈ c.supp := (c.mem_supp_congr_adj hb).mp x.2
+  have haC : a ∈ c.supp := (c.mem_supp_congr_adj ha).mp x.property
+  have hbC : b ∈ c.supp := (c.mem_supp_congr_adj hb).mp x.property
   have ha' : (⟨a, haC⟩ : c) ∈ c.toSimpleGraph.neighborSet x := ha
   have hb' : (⟨b, hbC⟩ : c) ∈ c.toSimpleGraph.neighborSet x := hb
   exact hx ha' hb' (fun h => hab (congrArg Subtype.val h))
@@ -45,13 +45,13 @@ theorem IsChordal.exists_isSimplicial_not_mem_clique [Finite V]
     exact hcomplete a b hab
   · obtain ⟨x, y, hne, hxy, hx, hy⟩ :=
       hC.exists_two_nonadj_isSimplicial c.connected_toSimpleGraph hcomplete
-    by_cases hxS : x.1 ∈ S
-    · have hyS : y.1 ∉ S := by
+    by_cases hxS : x.val ∈ S
+    · have hyS : y.val ∉ S := by
         intro hyS
         exact hxy (hS hxS hyS (fun h => by
           have heq : x = y := Subtype.ext h
           exact hne heq))
-      exact ⟨y.1, hyS, c.isSimplicial_coe y hy⟩
-    · exact ⟨x.1, hxS, c.isSimplicial_coe x hx⟩
+      exact ⟨y.val, hyS, c.isSimplicial_coe y hy⟩
+    · exact ⟨x.val, hxS, c.isSimplicial_coe x hx⟩
 
 end SimpleGraph

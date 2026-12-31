@@ -98,7 +98,7 @@ theorem exists_native_cyclic_small_modulus_correlation (s : ℕ) (hs : 1 ≤ s)
       ∑ χ : AddChar (ZMod N) ℂ, ‖finiteFourierCoeff f χ‖ := by
     calc
       _ = Real.exp (-p) ^ (2 ^ (s + 1)) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring
       _ ≤ gowersNorm (s + 1) f ^ (2 ^ (s + 1)) :=

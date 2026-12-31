@@ -704,7 +704,7 @@ theorem polynomialPartialDerivatives_commute
   by_cases h : i = j
   · subst j; rfl
   ext m
-  simp only [MvPolynomial.coeff_pderiv, Finsupp.add_apply, Finsupp.single_eq_of_ne h,
+  simp only [MvPolynomial.coeff_pderiv, add_apply, Finsupp.single_eq_of_ne h,
     Finsupp.single_eq_of_ne (Ne.symm h), add_zero]
   rw [add_right_comm m, mul_right_comm]
 
@@ -961,9 +961,9 @@ theorem multiFactorial_add_single {n : ℕ}
       intro j hj
       by_cases h : j = i
       · subst j
-        simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, Nat.factorial_succ,
+        simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same, Nat.factorial_succ,
           Nat.cast_mul, Nat.cast_add, Nat.cast_one, ↓reduceIte]
-      · simp only [Finsupp.coe_add, Pi.add_apply, ne_eq, h, not_false_eq_true,
+      · simp only [FunLike.coe_add, Pi.add_apply, ne_eq, h, not_false_eq_true,
           Finsupp.single_eq_of_ne, add_zero, ↓reduceIte, one_mul]
     _ = (∏ j : Fin n,
           if j = i then ((a i + 1 : ℕ) : ℝ) else 1) *
@@ -986,26 +986,26 @@ theorem coeff_pderiv (n : ℕ) (i : Fin n) (a : MultiIndex n)
         MvPolynomial.coeff_monomial,
         MvPolynomial.coeff_monomial]
       by_cases hb : b i = 0
-      · have hne : b ≠ a + Finsupp.single i 1 := by
+      · have hne : a + Finsupp.single i 1 ≠ b := by
           intro heq
-          have hi := congrArg (fun d : MultiIndex n => d i) heq
-          simp only [hb, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, Nat.right_eq_add,
+          have hi := congrArg (fun d : MultiIndex n => d i) heq.symm
+          simp only [hb, FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same, Nat.right_eq_add,
             Nat.add_eq_zero_iff, one_ne_zero, and_false] at hi
         simp only [hb, CharP.cast_eq_zero, mul_zero, ite_self, Nat.cast_add, Nat.cast_one, hne,
           ↓reduceIte]
-      · by_cases hba : b - Finsupp.single i 1 = a
+      · by_cases hba : a = b - Finsupp.single i 1
         · have hshift : b = a + Finsupp.single i 1 := by
             have hcancel := Finsupp.sub_add_single_one_cancel hb
-            rw [hba] at hcancel
+            rw [← hba] at hcancel
             exact hcancel.symm
           subst b
-          simp only [add_tsub_cancel_right, ↓reduceIte, Finsupp.coe_add, Pi.add_apply,
+          simp only [add_tsub_cancel_right, ↓reduceIte, FunLike.coe_add, Pi.add_apply,
             Finsupp.single_eq_same, Nat.cast_add, Nat.cast_one]
           ring
-        · have hne : b ≠ a + Finsupp.single i 1 := by
+        · have hne : a + Finsupp.single i 1 ≠ b := by
             intro heq
             apply hba
-            rw [heq]
+            rw [← heq]
             ext j
             by_cases hji : j = i
             · subst j
@@ -1013,7 +1013,7 @@ theorem coeff_pderiv (n : ℕ) (i : Fin n) (a : MultiIndex n)
             · simp only [add_tsub_cancel_right]
           simp only [hba, ↓reduceIte, Nat.cast_add, Nat.cast_one, hne, mul_zero]
   | add p q hp hq =>
-      simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+      simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
       ring
 
 /-- The polynomial inner used in the spherical-code argument. -/
@@ -1047,7 +1047,7 @@ theorem polynomialInner_add_right (n : ℕ)
     polynomialInner n p (q + r) =
       polynomialInner n p q + polynomialInner n p r := by
   unfold polynomialInner
-  simp only [MvPolynomial.sum_def, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  simp only [MvPolynomial.sum_def, AddMonoidAlgebra.coeff_add, add_apply]
   simp_rw [mul_add]
   rw [Finset.sum_add_distrib]
 
@@ -1129,7 +1129,7 @@ theorem polynomialInner_self_pos (n : ℕ)
     by_contra hp
     exact (ne_of_gt (polynomialInner_self_pos n hp)) h
   · rintro rfl
-    simp only [polynomialInner, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+    simp only [polynomialInner, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
       Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
 
 theorem polynomialInner_smul_left (n : ℕ) (c : ℝ)
@@ -1153,7 +1153,7 @@ theorem polynomialInner_smul_right (n : ℕ) (c : ℝ)
     (p q : MvPolynomial (Fin n) ℝ) :
     polynomialInner n p (c • q) = c * polynomialInner n p q := by
   unfold polynomialInner
-  simp only [MvPolynomial.sum_def, MvPolynomial.coeff_smul,
+  simp only [MvPolynomial.sum_def, AddMonoidAlgebra.coeff_smul_apply,
     smul_eq_mul]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -1181,7 +1181,7 @@ theorem polynomialInner_sum_right {ι : Type*} (n : ℕ)
   classical
   induction s using Finset.induction_on with
   | empty => simp only [polynomialInner, Finset.sum_empty, AddMonoidAlgebra.coeff_zero,
-               Finsupp.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero,
+               FunLike.coe_zero, Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero,
                MvPolynomial.sum_def]
   | @insert i s hi ih =>
       rw [Finset.sum_insert hi, polynomialInner_add_right,
@@ -1301,7 +1301,7 @@ def coefficientEmbedding (n m : ℕ) :
             (p : MvPolynomial (Fin n) ℝ).coeff (a : MultiIndex n) +
           Real.sqrt (multiFactorial (a : MultiIndex n)) *
             (q : MvPolynomial (Fin n) ℝ).coeff (a : MultiIndex n)
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [AddMonoidAlgebra.coeff_add, add_apply]
     ring
   map_smul' c p := by
     ext a
@@ -1311,7 +1311,7 @@ def coefficientEmbedding (n m : ℕ) :
       c *
         (Real.sqrt (multiFactorial (a : MultiIndex n)) *
           (p : MvPolynomial (Fin n) ℝ).coeff (a : MultiIndex n))
-    rw [MvPolynomial.coeff_smul]
+    rw [AddMonoidAlgebra.coeff_smul_apply]
     change
       Real.sqrt (multiFactorial (a : MultiIndex n)) *
         (c * (p : MvPolynomial (Fin n) ℝ).coeff (a : MultiIndex n)) =
@@ -2373,7 +2373,7 @@ theorem directionalDerivative_eq_zero_of_isHomogeneous_zero
 theorem fischer_polynomialInner_zero_right
     (n : ℕ) (p : MvPolynomial (Fin n) ℝ) :
     Fischer.polynomialInner n p 0 = 0 := by
-  simp only [Fischer.polynomialInner, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  simp only [Fischer.polynomialInner, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
     Pi.zero_apply, mul_zero, Finsupp.sum_fun_zero]
 
 theorem fischer_polynomialInner_sub_left
@@ -8932,7 +8932,7 @@ open HarmonicCoordinateOperators
 def harmonicDegreeCastLinearMap
     (n r s : ℕ) (h : r = s) :
     HarmonicSpace n r →ₗ[ℝ] HarmonicSpace n s where
-  toFun p := ⟨p.1, by simpa only [mem_harmonicHomogeneousSubmodule, h] using p.property⟩
+  toFun p := ⟨p.val, by simpa only [mem_harmonicHomogeneousSubmodule, h] using p.property⟩
   map_add' p q := by
     apply Subtype.ext
     rfl

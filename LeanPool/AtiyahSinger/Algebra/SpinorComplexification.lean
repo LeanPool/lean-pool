@@ -122,7 +122,7 @@ theorem complexSpinVectorComplexification_generator (m : ℕ)
     intro s
     obtain ⟨t, rfl⟩ := (complexSpinRepresentation m g).surjective s
     simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using
+      LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] using
       complexSpinRepresentation_cliffordSymbol m g v t
   -- Pure tensors span the native scalar extension; both generator expressions are complex linear.
   obtain ⟨z, rfl⟩ := (complexSpinorComplexificationEquiv m).surjective u

@@ -230,42 +230,27 @@ theorem descendantsAverageFluctuationOperatorNormSqWithNormalizer_integral_le_pr
     (m n k : ℕ) (hk : k ≤ n) (S : FullBlockMat d)
     (Ccoord : BlockCoord d → ℝ)
     (Cplus Cminus : BlockCoord d → BlockCoord d → ℝ)
-    (hcoord_int :
-      ∀ α : BlockCoord d,
-        Integrable
-          (fun a : RegCoeffField d =>
+    (hcoord_int : ∀ α : BlockCoord d, Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic
               (descendantsAverageFluctuationMatrixWithNormalizer
                 hP hStruct (m : ℤ) S (originCube d (n : ℤ)) (n - k) a)
               (Section54.VarianceBoundGoodScale.fullBlockCoordinateProbe α)) ^ (2 : ℕ)) P)
-    (hplus_int :
-      ∀ α β : BlockCoord d,
-        Integrable
-          (fun a : RegCoeffField d =>
+    (hplus_int : ∀ α β : BlockCoord d, Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic
               (descendantsAverageFluctuationMatrixWithNormalizer
                 hP hStruct (m : ℤ) S (originCube d (n : ℤ)) (n - k) a)
               (Section54.VarianceBoundGoodScale.fullBlockPlusProbe α β)) ^ (2 : ℕ)) P)
-    (hminus_int :
-      ∀ α β : BlockCoord d,
-        Integrable
-          (fun a : RegCoeffField d =>
+    (hminus_int : ∀ α β : BlockCoord d, Integrable (fun a : RegCoeffField d =>
             (fullBlockQuadratic
               (descendantsAverageFluctuationMatrixWithNormalizer
                 hP hStruct (m : ℤ) S (originCube d (n : ℤ)) (n - k) a)
               (Section54.VarianceBoundGoodScale.fullBlockMinusProbe α β)) ^ (2 : ℕ)) P)
-    (hcoord :
-      ∀ α : BlockCoord d,
-        (∫ a,
-          (fullBlockQuadratic
+    (hcoord : ∀ α : BlockCoord d, (∫ a, (fullBlockQuadratic
             (descendantsAverageFluctuationMatrixWithNormalizer
               hP hStruct (m : ℤ) S (originCube d (n : ℤ)) (n - k) a)
             (Section54.VarianceBoundGoodScale.fullBlockCoordinateProbe α)) ^
               (2 : ℕ) ∂P) ≤ Ccoord α)
-    (hplus :
-      ∀ α β : BlockCoord d,
-        (∫ a,
-          (fullBlockQuadratic
+    (hplus : ∀ α β : BlockCoord d, (∫ a, (fullBlockQuadratic
             (descendantsAverageFluctuationMatrixWithNormalizer
               hP hStruct (m : ℤ) S (originCube d (n : ℤ)) (n - k) a)
             (Section54.VarianceBoundGoodScale.fullBlockPlusProbe α β)) ^

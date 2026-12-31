@@ -45,22 +45,19 @@ namespace FPPLattice
 
 /-- Uniform positive mean and a fourth-moment bound for the real flat-strip minimum. -/
 theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
-    (h_reg_integral_flat_nonneg_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_reg_integral_flat_nonneg_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t : ℝ) (_ht : |t| ≤ 7 / 4)
         (a a' x : ℤ) (_ha : 2 ≤ |a' - a|),
         0 ≤ ∫ ω, (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P)
-    (h_reg_measure_low_le_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_reg_measure_low_le_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        ∃ c₁ c₂ C : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ 0 < C ∧
-          ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℕ, 1 ≤ s → ∀ h : ℝ,
+        ∃ c₁ c₂ C : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℕ, 1 ≤ s → ∀ h : ℝ,
           let b := deriv (slopeCost μ) t
           let q := scaleR μ s t
           (∀ k : ℕ, 1 ≤ k → k ≤ s →
@@ -68,22 +65,17 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
               ENNReal.ofReal (C * Real.exp (-(c₁ * k))) ∧
             P (regLowTerminalFailure μ t b s h (c₂ / q) (C * k * scaleR μ ((s : ℝ) / k) t)) ≤
               ENNReal.ofReal (C * Real.exp (-(c₁ * k)))) ∧
-          (∀ v : ℝ, 1 ≤ v →
-            P (regLowFailure μ t b s h (c₂ / q) (C * v * q)) ≤
+          (∀ v : ℝ, 1 ≤ v → P (regLowFailure μ t b s h (c₂ / q) (C * v * q)) ≤
               ENNReal.ofReal (C * Real.exp (-(c₁ * v))) ∧
             P (regLowTerminalFailure μ t b s h (c₂ / q) (C * v * q)) ≤
               ENNReal.ofReal (C * Real.exp (-(c₁ * v)))))
-    (h_reg_tangent_and_scale_powers_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_reg_tangent_and_scale_powers_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        ∃ p₀ P₀ β₀ β₁ c C u₀ : ℝ,
-          1 < p₀ ∧ p₀ ≤ P₀ ∧ 0 < β₀ ∧ β₀ ≤ β₁ ∧ β₁ < 1 / 2 ∧
-          0 < c ∧ 0 < C ∧ 0 < u₀ ∧
-          ∀ t : ℝ, |t| ≤ 1 →
-            (∀ u : ℝ, 0 < u → u ≤ u₀ →
+        ∃ p₀ P₀ β₀ β₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ P₀ ∧ 0 < β₀ ∧ β₀ ≤ β₁ ∧ β₁ < 1 / 2 ∧
+          0 < c ∧ 0 < C ∧ 0 < u₀ ∧ ∀ t : ℝ, |t| ≤ 1 → (∀ u : ℝ, 0 < u → u ≤ u₀ →
               let b := deriv (slopeCost μ) t
               c * secondDiff μ t u ≤ regTangent μ t b u ∧
               regTangent μ t b u ≤ 2 * secondDiff μ t u ∧
@@ -92,11 +84,9 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
             (∀ u v : ℝ, 0 < u → u ≤ v → v ≤ u₀ →
               c * (v / u) ^ p₀ * secondDiff μ t u ≤ secondDiff μ t v ∧
               secondDiff μ t v ≤ C * (v / u) ^ P₀ * secondDiff μ t u) ∧
-            (∀ r s : ℝ, 1 ≤ r → r ≤ s →
-              c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
+            (∀ r s : ℝ, 1 ≤ r → r ≤ s → c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
               scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
-    (h_int_scaleR_growth_and_isC1HolderOnCircle :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_int_scaleR_growth_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -106,8 +96,7 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
             c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
             scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
             c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_reg_passageTime_scaleR_bounds_wide_chart :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_reg_passageTime_scaleR_bounds_wide_chart : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -118,12 +107,10 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
               evariance (fun ω => (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ)) P ∧
           evariance (fun ω => (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ)) P ≤
               ENNReal.ofReal ((C * scaleR μ n t) ^ 2) ∧
-          (∀ x : ℝ, 1 ≤ x →
-            P {ω | C * x ^ 2 * scaleR μ n t <
+          (∀ x : ℝ, 1 ≤ x → P {ω | C * x ^ 2 * scaleR μ n t <
                 |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
               ENNReal.ofReal (Real.exp (-x))) ∧
-          ENNReal.ofReal c ≤
-            P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
+          ENNReal.ofReal c ≤ P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
                 n * slopeCost μ t - c * scaleR μ n t})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -154,8 +141,7 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
   have hW := assumptionW_of_atom_lt_half F hexp hatom
   have hdiff := regDouble_chart_differentiable μ hC1
   let X (t : ℝ) (s : ℕ) (ω : Config 1) := (regFlat μ t (deriv (slopeCost μ) t) 0 s 0 ω).toReal
-  have horigin (t : ℝ) (ht : |t| ≤ 1) (s : ℕ) (hs : N ≤ s) :
-      MemLp (X t s) 4 P ∧
+  have horigin (t : ℝ) (ht : |t| ≤ 1) (s : ℕ) (hs : N ≤ s) : MemLp (X t s) 4 P ∧
       (∫ ω, X t s ω ^ 4 ∂P) ≤ B * scaleR μ s t ^ 4 ∧
       V * scaleR μ s t ^ 2 ≤ variance (X t s) P ∧ 0 ≤ ∫ ω, X t s ω ∂P := by
     have hs₂ := hN.trans hs
@@ -170,8 +156,7 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
     have hmX : Measurable (X t s) := (regFlat_measurable μ t b 0 s 0).ereal_toReal
     obtain ⟨hi, ζ, _, _, hopt⟩ := regFlat_attained_integrable_of_atom_lt_half F hexp hatom P hP
       μ hμ t b (ht.trans (by norm_num)) (reg_deriv_supporting_slope μ (hdiff t)) 0 s 0 hwidth
-    have haatt : ∀ᵐ ω ∂P, ∃ y : ℤ,
-        regFlat μ t b 0 s 0 ω = regStripCost μ t b 0 s 0 y ω := by
+    have haatt : ∀ᵐ ω ∂P, ∃ y : ℤ, regFlat μ t b 0 s 0 ω = regStripCost μ t b 0 s 0 y ω := by
       filter_upwards [hopt] with ω hw
       exact ⟨ζ _, hw.2.2⟩
     let Xneg (ω : Config 1) := max 0 (-(X t s ω))
@@ -198,8 +183,7 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
       have he (ω : Config 1) : X t s ω ^ 4 = (max 0 (X t s ω)) ^ 4 + Xneg ω ^ 4 := by
         rcases le_total 0 (X t s ω) with h | h
         · simp only [Xneg, max_eq_right h, max_eq_left (neg_nonpos.mpr h), zero_pow (by decide : 4
-          ≠ 0),
-            add_zero]
+          ≠ 0), add_zero]
         · change X t s ω ^ 4 = (max 0 (X t s ω)) ^ 4 + (max 0 (-(X t s ω))) ^ 4
           rw [max_eq_left h, max_eq_right (neg_nonneg.mpr h), neg_pow]
           norm_num
@@ -214,8 +198,7 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
       t (ht.trans (by norm_num)) 0 s 0 hwidth
     have hv := regMean_variance_lower P hmX (hLp.mono_exponent (by norm_num)) hmean
       (show 0 ≤ c / 2 by positivity) (show 0 ≤ c / 2 * q by positivity) hprob
-    exact ⟨hLp, h4, (show V * q ^ 2 = (c / 2) * (c / 2 * q) ^ 2 by dsimp [V]; ring) ▸ hv,
-      hmean⟩
+    exact ⟨hLp, h4, (show V * q ^ 2 = (c / 2) * (c / 2 * q) ^ 2 by dsimp [V]; ring) ▸ hv, hmean⟩
   obtain ⟨k, hk, c₀, hc₀, hcouple⟩ := regMean_exists_mean_lower_of_coupling B V R β hB hV hR hβ
   refine ⟨c₀, B, hc₀, hB, N, hN, ?_⟩
   intro t ht s hs a a' x hw
@@ -229,8 +212,7 @@ theorem reg_flat_mean_fourth_of_atom_lt_half_of_inputs
   obtain ⟨Y, _, _, hZind, _, hZlaw, _, hgreedy⟩ :=
     exists_reg_greedy_strip_crossings_of_atom_lt_half F hexp hatom P hP μ hμ t b
       (ht.trans (by norm_num)) (reg_deriv_supporting_slope μ (hdiff t)) s hs₂
-  let inc (j : ℕ) (ω : Config 1) :=
-    ((regStripCost μ t b ((s : ℤ) * j) ((s : ℤ) * (j + 1))
+  let inc (j : ℕ) (ω : Config 1) := ((regStripCost μ t b ((s : ℤ) * j) ((s : ℤ) * (j + 1))
       (Y j ω) (Y (j + 1) ω) ω).toReal, Y (j + 1) ω - Y j ω)
   let Z (j : ℕ) (ω : Config 1) := (inc j ω).1
   have hind : iIndepFun Z P := hZind.comp (fun _ => Prod.fst) (fun _ => measurable_fst)

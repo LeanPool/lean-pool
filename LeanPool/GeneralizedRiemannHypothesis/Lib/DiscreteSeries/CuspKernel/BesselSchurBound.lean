@@ -23,6 +23,8 @@ Schur orthogonality: convolution with reproduced functions is an isometry up to 
 
 namespace GRH
 
+open scoped WithCStarModule
+
 open Matrix MeasureTheory ContinuousLinearMap ENNReal InnerProductSpace
 
 /-- The convolution F*x of a vector-valued function F and a complex function x on G: the
@@ -63,12 +65,13 @@ lemma lintegral_enorm_sq (t : MemLp F ∞ ν) : ∫⁻ y, ‖F y‖ₑ ^ 2 ∂ν
 
 lemma IsIdempotentKernel.integral_inv_mul_translate [(@volume G _).IsMulRightInvariant]
     [LocallyCompactSpace G] [PolishSpace G] (K : IsIdempotentKernel ψ) g y : ∫ a, ψ a⁻¹ * ψ
-  (g * (a * y)) = ψ g / ψ 1 * ψ y := by simpa using (integral_inv_eq_self ..).trans (K.5 g⁻¹ y)
+  (g * (a * y)) = ψ g / ψ 1 * ψ y := by
+      simpa using (integral_inv_eq_self ..).trans (K.convolution_eq g⁻¹ y)
 
 lemma convolve_star (K : IsIdempotentKernel ψ) (ex : convolve ψ x = x) : convolve (⟪x ·⁻¹, 1⟫_ℂ) ψ =
   (⟪x ·⁻¹, 1⟫_ℂ) := by
   ext y; rw [convolve, ← integral_mul_left_eq_self _ y⁻¹]
-  simp [← congrFun ex y⁻¹, ← K.3, ← integral_conj, mul_comm]
+  simp [← congrFun ex y⁻¹, ← K.apply_inv, ← integral_conj, mul_comm]
 
 variable [(@volume G _).IsMulRightInvariant] [LocallyCompactSpace G] [PolishSpace G]
 
@@ -88,7 +91,7 @@ lemma continuous_convolve : Continuous (convolve F x) := (by fun_prop : Continuo
   ..).smul hF.memLp_top.coeFn_toLp), ← integral_mul_left_eq_self _ y]; simp
 
 lemma convolve_right : IsBoundedMeasurable (convolve F x) :=
-  .of (hF.2.imp' _ fun C h _ ↦ norm_integral_le_of_norm_le
+  .of (hF.bounded.imp' _ fun C h _ ↦ norm_integral_le_of_norm_le
   (hx.comp_inv.norm.mul_const C) (by simp [*, mul_le_mul])) (hF.continuous_convolve hx)
 
 omit [(@volume G _).IsMulRightInvariant] [LocallyCompactSpace G] [PolishSpace G]
@@ -112,23 +115,24 @@ lemma lintegral_sq_convolve :
   have J {a} := hν ▸ identDistrib_orbitMeasure_mul_right a⁻¹ (by simp_all [f, smul_comm (x _),
             mul_left_comm (c _)]) (by fun_prop : StronglyMeasurable (f a)).measurable
   have k : Integrable f.uncurry _ := ((hx.smul_prod h2).norm.const_mul _).mono' ⟨_, by fun_prop,
-    .rfl⟩ (.of_forall fun _ ↦ (norm_inner_le_norm ..).trans (by grw [A.2.choose_spec]))
+    .rfl⟩ (.of_forall fun _ ↦ (norm_inner_le_norm ..).trans (by grw [A.bounded.choose_spec]))
   have g : Integrable (fun a y ↦ f a (y * a⁻¹)).uncurry (volume.prod ν) := (integrable_prod_iff
     ⟨_, by fun_prop, .rfl⟩).2 (by
     simp_all [J.integrable_iff, J.norm.integral_eq, integrable_prod_iff k.1])
   have D {w} (h : Integrable w) g : convolve (convolve ψ w) ψ g = convolve ψ w 1 / d * ψ g := by
     simpa [K.integral_inv_mul_translate, *, div_mul_comm (ψ g), ← mul_assoc (w _)] using
-      (_root_.GRH.integral_conv (g * ·) K.2.comp_inv h.comp_inv hb).1
+      (_root_.GRH.integral_conv (g * ·) K.integrable.comp_inv h.comp_inv hb).1
   obtain ⟨e, u, _⟩ := integral_integral_swap g, fun y ↦ (integral_inv_eq_self ..).trans
     (integral_inner (𝕜 := ℂ) (hF.integrable_smul hx.comp_inv y) (convolve F x y)), fun y ↦
     congr(starRingEnd ℂ $(integral_inner (A.integrable_smul i.comp_inv y) (F y))), convolve_star K
-    ex ▸ X.convolve_assoc i K.2 ▸ ex ▸ hb.convolve_assoc hx i ▸ D (integrable_convolve hx i),
+    ex ▸ X.convolve_assoc i K.integrable ▸ ex ▸ hb.convolve_assoc hx i ▸
+        D (integrable_convolve hx i),
     hF.convolve_assoc hx i
   simp only [funext_iff, convolve, smul_eq_mul, RCLike.inner_apply, one_mul, mul_assoc,
     J.integral_eq, integral_integral_swap k, inv_inv, inner_smul_right, inner_self_eq_norm_sq_to_K,
     Complex.coe_algebraMap, ← integral_conj, map_mul, RingHomCompTriple.comp_apply,
     RingHom.id_apply, inner_conj_symm] at *
-  simp only [f, convolve, mul_assoc, CStarModule.inner_op_smul_right, mul_smul, integral_smul,
+  simp only [f, convolve, mul_assoc, CStarModule.inner_smul_right, mul_smul, integral_smul,
     inner_smul_left, map_div₀, ← integral_conj, map_mul, RingHomCompTriple.comp_apply,
     RingHom.id_apply, Complex.mul_conj', Complex.conj_ofReal, inner_self_eq_norm_sq_to_K,
     Complex.coe_algebraMap, integral_const_mul, inv_mul_cancel_left, *] at e

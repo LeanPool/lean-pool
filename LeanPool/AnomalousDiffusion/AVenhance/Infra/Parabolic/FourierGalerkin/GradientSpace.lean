@@ -57,7 +57,7 @@ theorem GradientSpace.unitTorusRepresentative_mem_closedCell (x : Torus) :
   intro i
   have hi : AVenhance.Infra.Torus.unitTorusRepresentative 2 x i ∈ Set.Ioc (0 : ℝ) 1 := by
     simpa [AVenhance.Infra.Torus.unitTorusRepresentative] using
-      (AddCircle.equivIoc (1 : ℝ) 0 (x i)).2
+      (AddCircle.equivIoc (1 : ℝ) 0 (x i)).property
   exact ⟨le_of_lt hi.1, hi.2⟩
 
 /-- Every real Fourier gradient mode is an element of vector-valued spatial `L²`. -/

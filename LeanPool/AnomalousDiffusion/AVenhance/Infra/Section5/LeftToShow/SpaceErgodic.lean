@@ -317,17 +317,17 @@ theorem space_kill_term_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) 
           spaceGrad (T t) (I.xFlow hΦ m (lIdx β I.Λ m k) t y) j : ℝ) : ℂ)) Cf r)
     (hrN : 1 ≤ r * (ergodicFrequency β I.Λ m : ℝ)) (k : {k : ℤ // Odd k}) (i j : Fin 2) :
     |spaceAvg (fun x => (spaceGrad (T t) x i * spaceGrad (T t) x j) *
-        gramKernel (I.xiMK m k.1 t) (gradMatrix (I.chiMK κm m k.1 t)
-          (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x)) i j) -
+        gramKernel (I.xiMK m k.val t) (gradMatrix (I.chiMK κm m k.val t)
+          (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x)) i j) -
       spaceAvg (fun x => spaceGrad (T t) x i * spaceGrad (T t) x j) *
-        spaceAvg (fun y => gramKernel (I.xiMK m k.1 t)
-          (gradMatrix (I.chiMK κm m k.1 t) y) i j)| ≤
-      I.xiMK m k.1 t *
+        spaceAvg (fun y => gramKernel (I.xiMK m k.val t)
+          (gradMatrix (I.chiMK κm m k.val t) y) i j)| ≤
+      I.xiMK m k.val t *
         (512 * Cf * (2 * (a β I.Λ m * epsilon β I.Λ m ^ 2 / κm) +
           2 * (a β I.Λ m * epsilon β I.Λ m ^ 2 / κm) ^ 2) *
         (∑' k : Fin 2 → ℤ, Real.exp (-(1 / 1024 : ℝ) * ‖k‖)) *
         Real.exp (-(r * (ergodicFrequency β I.Λ m : ℝ)) / 1024)) := by
-  by_cases hξz : I.xiMK m k.1 t = 0
+  by_cases hξz : I.xiMK m k.val t = 0
   · simp [hξz, gramKernel, spaceAvg]
   set N := ergodicFrequency β I.Λ m with hNdef
   set B := a β I.Λ m * epsilon β I.Λ m ^ 2 / κm with hB
@@ -336,19 +336,19 @@ theorem space_kill_term_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) 
     have : N = 0 := Nat.eq_zero_of_not_pos h0
     rw [this] at hrN
     exact absurd hrN (by norm_num)
-  set ξ := I.xiMK m k.1 t with hξ
-  obtain ⟨hξ0, hξ1⟩ := xiMK_mem_Icc I hm k.1 t
-  set X := xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1) t with hX
-  let g : Vec 2 → ℝ := fun y => gramKernel ξ (gradMatrix (I.chiMK κm m k.1 t) y) i j
-  have hM := continuous_gramKernel_grad I κm (m := m) t k.2 ξ
+  set ξ := I.xiMK m k.val t with hξ
+  obtain ⟨hξ0, hξ1⟩ := xiMK_mem_Icc I hm k.val t
+  set X := xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val) t with hX
+  let g : Vec 2 → ℝ := fun y => gramKernel ξ (gradMatrix (I.chiMK κm m k.val t) y) i j
+  have hM := continuous_gramKernel_grad I κm (m := m) t k.property ξ
   have hgc : Continuous g := hM.matrix_elem i j
   have hfast : Infra.Ergodic.IsFastPeriodic N g := by
     intro y n
-    have := gradMatrix_chiMK_shift I hm κm k.1 t y n
+    have := gradMatrix_chiMK_shift I hm κm k.val t y n
     simp only [g]
     rw [this]
   have hgb : ∀ y, |g y| ≤ ξ * (2 * B + 2 * B ^ 2) := fun y =>
-    gramKernel_entry_abs_le hξ0 hξ1 (fun a b => gradMatrix_chiMK_entry_abs_le I hm hκm k.1 t y a b)
+    gramKernel_entry_abs_le hξ0 hξ1 (fun a b => gradMatrix_chiMK_entry_abs_le I hm hκm ↑k t y a b)
       i j
   have hfc : ContDiff ℝ ∞ (fun y => spaceGrad (T t) y i * spaceGrad (T t) y j) :=
     (contDiff_spaceGrad_coord hTs i).mul (contDiff_spaceGrad_coord hTs j)
@@ -363,7 +363,7 @@ theorem space_kill_term_bound (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) 
         isZPeriodic_spaceGrad_coord hTp j y n
       rw [h1, h2]
   have hflow := Infra.Ergodic.cellAverage_flow_mul_sub_le_of_composedCoordinateAnalyticL1Bounds
-    (d := 2) (N := N) (by norm_num) hN X hfc hfper Cf r hCf hr (hAn k.1 k.2 hξz i j)
+    (d := 2) (N := N) (by norm_num) hN X hfc hfper Cf r hCf hr (hAn k.val k.property hξz i j)
     hgc.locallyIntegrable hfast hrN
   have hgavg : Infra.Ergodic.cellAverage (fun x => |g x|) ≤ ξ * (2 * B + 2 * B ^ 2) :=
     cellAverage_le_of_forall_le hgb hgc.abs
@@ -405,8 +405,8 @@ theorem ergodic_space_kill_slice (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ 
   let H : Vec 2 → Matrix (Fin 2) (Fin 2) ℝ := fun x =>
     (leadingMatrix I hΦ m κm t x).transpose * leadingMatrix I hΦ m κm t x
   let g : {k : ℤ // Odd k} → Vec 2 → Fin 2 → Fin 2 → ℝ := fun k y i j =>
-    gramKernel (I.xiMK m k.1 t) (gradMatrix (I.chiMK κm m k.1 t) y) i j
-  let Y : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun k => I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t
+    gramKernel (I.xiMK m k.val t) (gradMatrix (I.chiMK κm m k.val t) y) i j
+  let Y : {k : ℤ // Odd k} → Vec 2 → Vec 2 := fun k => I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t
   let D : Fin 2 → Fin 2 → {k : ℤ // Odd k} → ℝ := fun i j k =>
     spaceAvg (fun x => (spaceGrad (T t) x i * spaceGrad (T t) x j) * g k (Y k x) i j) -
       spaceAvg (fun x => spaceGrad (T t) x i * spaceGrad (T t) x j) *
@@ -420,8 +420,8 @@ theorem ergodic_space_kill_slice (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ 
     simp only [Matrix.add_apply, Matrix.sum_apply]
     rfl
   have hgc : ∀ k i j, Continuous fun y => g k y i j := fun k i j =>
-    (continuous_gramKernel_grad I κm (m := m) t k.2 _).matrix_elem i j
-  have hYc : ∀ k, Continuous (Y k) := fun k => (xFlowDiffeo I hΦ m (lIdx β I.Λ m k.1)
+    (continuous_gramKernel_grad I κm (m := m) t k.property _).matrix_elem i j
+  have hYc : ∀ k, Continuous (Y k) := fun k => (xFlowDiffeo I hΦ m (lIdx β I.Λ m k.val)
       t).contDiff_invFun.continuous
   have hHc : ∀ i j, Continuous fun x => H x i j := by
     intro i j
@@ -446,14 +446,14 @@ theorem ergodic_space_kill_slice (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ 
     rw [mul_comm (spaceAvg (fun x => spaceGrad (T t) x i * spaceGrad (T t) x j))]
     refine spaceAvg_mul_sub_decomp S ((hu i).mul (hu j)) (fun k => hgc k i j) hYc (hH · i j)
       fun k _ => ?_
-    refine spaceAvg_comp_xFlowInv I hΦ m (lIdx β I.Λ m k.1) t (g := fun y => g k y i j) ?_
+    refine spaceAvg_comp_xFlowInv I hΦ m (lIdx β I.Λ m k.val) t (g := fun y => g k y i j) ?_
     intro y n
-    change gramKernel (I.xiMK m k.1 t) (gradMatrix (I.chiMK κm m k.1 t) (y + fun i => (n i : ℝ)))
-        i j = gramKernel (I.xiMK m k.1 t) (gradMatrix (I.chiMK κm m k.1 t) y) i j
-    have hp : gradMatrix (I.chiMK κm m k.1 t) (y + fun i => (n i : ℝ)) =
-        gradMatrix (I.chiMK κm m k.1 t) y := gradMatrix_chiMK_periodic I hm κm k.1 t y n
+    change gramKernel (I.xiMK m ↑k t) (gradMatrix (I.chiMK κm m ↑k t) (y + fun i => (n i : ℝ)))
+        i j = gramKernel (I.xiMK m k.val t) (gradMatrix (I.chiMK κm m k.val t) y) i j
+    have hp : gradMatrix (I.chiMK κm m k.val t) (y + fun i => (n i : ℝ)) =
+        gradMatrix (I.chiMK κm m k.val t) y := gradMatrix_chiMK_periodic I hm κm k.val t y n
     rw [hp]
-  have hterm : ∀ (k : {k : ℤ // Odd k}) i j, |D i j k| ≤ I.xiMK m k.1 t * W := fun k i j =>
+  have hterm : ∀ (k : {k : ℤ // Odd k}) i j, |D i j k| ≤ I.xiMK m k.val t * W := fun k i j =>
     space_kill_term_bound I hΦ hm hκm hTs hTp hCf hr hAn hrN k i j
   have hdiff : (∫ x in unitCube, vecNormSq (leadingGrad I hΦ m κm T t x)) -
       gradQuad T (leadingGramAvg I hΦ m κm t) t = ∑ i, ∑ j, ∑ k ∈ S, D i j k := by
@@ -461,13 +461,13 @@ theorem ergodic_space_kill_slice (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun j _ => hdecomp i j
-  have hxsum : ∑ k ∈ S, I.xiMK m k.1 t = 1 := xiMK_odd_partition_finset I hm t
+  have hxsum : ∑ k ∈ S, I.xiMK m k.val t = 1 := xiMK_odd_partition_finset I hm t
   rw [hdiff]
   calc |∑ i, ∑ j, ∑ k ∈ S, D i j k| ≤ ∑ i, |∑ j, ∑ k ∈ S, D i j k| :=
         Finset.abs_sum_le_sum_abs _ _
     _ ≤ ∑ i, ∑ j, |∑ k ∈ S, D i j k| :=
         Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ i : Fin 2, ∑ j : Fin 2, ∑ k ∈ S, I.xiMK m k.1 t * W :=
+    _ ≤ ∑ i : Fin 2, ∑ j : Fin 2, ∑ k ∈ S, I.xiMK m k.val t * W :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
           (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun k _ => hterm k i j)
     _ = 4 * W := by

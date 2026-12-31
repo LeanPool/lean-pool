@@ -99,10 +99,10 @@ theorem flat_univ_iff {A : Set T} : Flat (Subtype.val ⁻¹' A : Set (univ : Set
   constructor
   · intro h a b p q hp hq
     have := (h (p.map toUniv.continuous) (q.map toUniv.continuous) hp hq).map ⟨Subtype.val,
-      continuous_subtype_val⟩
+      continuous_subtypeVal⟩
     exact this
   · intro h a b p q hp hq
-    have := (h (p.map continuous_subtype_val) (q.map continuous_subtype_val) hp hq).map toUniv
+    have := (h (p.map continuous_subtypeVal) (q.map continuous_subtypeVal) hp hq).map toUniv
     exact this
 
 /-- An `O`-arc in a flat set is null-homotopic. -/
@@ -110,13 +110,13 @@ theorem null_of_flat {K F : Set T} (hK : Flat K) (hF : IsOArc F) (hFK : F ⊆ K)
   IsNullHomotopicOArc F := by
   have hK' := flat_univ_iff.mpr hK
   obtain ⟨ψ⟩ := id hF
-  let φ : C(Circle, T) := ⟨fun x => (ψ x).1, continuous_subtype_val.comp ψ.continuous⟩
+  let φ : C(Circle, T) := ⟨fun x => (ψ x).val, continuous_subtypeVal.comp ψ.continuous⟩
   let a : (univ : Set T) := ⟨φ (arcParam 1 0), trivial⟩
   let γ : Path a a := ⟨⟨fun t => ⟨φ (arcParam 1 t), trivial⟩, by fun_prop⟩, rfl, Subtype.ext
     (by simp [a])⟩
-  have hγ : ∀ u, γ u ∈ (Subtype.val ⁻¹' K : Set (univ : Set T)) := fun u => hFK (ψ _).2
+  have hγ : ∀ u, γ u ∈ (Subtype.val ⁻¹' K : Set (univ : Set T)) := fun u => hFK (ψ _).property
   have hh : γ.Homotopic (Path.refl a) := hK' _ _ hγ fun _ => by simpa using hγ 0
-  exact ⟨ψ, a.1, a.2, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.1) γ
+  exact ⟨ψ, a.val, a.property, closedCurvesHomotopicIn_of_path 1 φ (ContinuousMap.const _ a.val) γ
     (Path.refl a) (fun _ => rfl)
     (fun _ => rfl) hh⟩
 

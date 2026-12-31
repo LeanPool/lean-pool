@@ -12,7 +12,6 @@ module
 
 public import LeanPool.MatchingLogic.EntryIII.Renaming
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.Finiteness.Attr
 import Mathlib.Tactic.SetLike
 

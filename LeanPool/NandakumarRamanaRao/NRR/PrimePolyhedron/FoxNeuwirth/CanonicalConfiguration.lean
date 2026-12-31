@@ -35,7 +35,7 @@ instance : DiscreteTopology (BarredPermutation p) := ⟨rfl⟩
 
 /-- Canonical point assigned to a label in a barred-permutation stratum. -/
 noncomputable def canonicalPoint (c : BarredPermutation p) (i : Fin p) : E2 :=
-  !₂[(c.blockIndex i : ℝ), ((c.rank i).1 : ℝ)]
+  !₂[(c.blockIndex i : ℝ), ((c.rank i).val : ℝ)]
 
 @[simp] theorem canonicalPoint_x
     (c : BarredPermutation p) (i : Fin p) :
@@ -44,7 +44,7 @@ noncomputable def canonicalPoint (c : BarredPermutation p) (i : Fin p) : E2 :=
 
 @[simp] theorem canonicalPoint_y
     (c : BarredPermutation p) (i : Fin p) :
-    c.canonicalPoint i 1 = ((c.rank i).1 : ℝ) := by
+    c.canonicalPoint i 1 = ((c.rank i).val : ℝ) := by
   simp [canonicalPoint]
 
 theorem canonicalPoint_injective (c : BarredPermutation p) :
@@ -52,7 +52,7 @@ theorem canonicalPoint_injective (c : BarredPermutation p) :
   intro i j hij
   apply c.rank.injective
   apply Fin.ext
-  have hy : ((c.rank i).1 : ℝ) = ((c.rank j).1 : ℝ) := by
+  have hy : ((c.rank i).val : ℝ) = ((c.rank j).val : ℝ) := by
     simpa [canonicalPoint] using congrArg (fun x : E2 => x 1) hij
   exact_mod_cast hy
 

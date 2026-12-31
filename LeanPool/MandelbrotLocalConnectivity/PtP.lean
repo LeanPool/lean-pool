@@ -213,7 +213,7 @@ lemma exists_half (hv : ‖v‖ < 1) {K' : Set ℂ} {E : ℂ → ℂ} {h : ℝ}
     by
     have h1 := l2 z hz
     simp only [hF] at h1
-    simp only [he]; rw [← exp_nat_mul, ← h1]; congr 1; push_cast; ring
+    simp only [he]; rw [← exp_natCast_mul, ← h1]; congr 1; push_cast; ring
   have el : ∀ z ∈ S (h / 2), ‖e z‖ < 1 := fun z hz => rtl hv (El z hz) (e2 z hz)
   have e0 : ∀ z, e z ≠ 0 := fun z => exp_ne_zero _
   have eg : ∀ z ∈ S (h / 2), gg v (e z) = E (2 * z) := fun z hz =>
@@ -236,7 +236,7 @@ lemma exists_half (hv : ‖v‖ < 1) {K' : Set ℂ} {E : ℂ → ℂ} {h : ℝ}
     have g2 : ∀ z ∈ S (h / 2), g z ^ 2 = e z ^ 2 := fun z hz =>
       by
       rw [e2 z hz]; simp only [hg]
-      rw [← exp_nat_mul, Nat.cast_two, mul_div_cancel₀ _ two_ne_zero, exp_sub,
+      rw [← exp_natCast_mul, Nat.cast_two, mul_div_cancel₀ _ two_ne_zero, exp_sub,
         m2 _ (dbl_S.1 hz), u2 _ (A.maps (dbl_S.1 hz)).1, mob, sub_eq_add_neg]
     have gc : ContinuousOn g (S (h / 2)) := by
       refine

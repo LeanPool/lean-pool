@@ -189,11 +189,11 @@ end TangleDatum
 omit [T2Space Shat] in
 /-- Points of a connected set off `a, c` are not separated by `a, c`. -/
 theorem not_crossesOn_of_part {Δ : Set Shat} {C : Set Δ} {X : Set Shat} (hX : IsPreconnected X)
-  (hXC : X ⊆ Subtype.val '' C) {a c b d : Δ} (ha : a.1 ∉ X) (hc : c.1 ∉ X) (hb : b.1 ∈ X)
-    (hd : d.1 ∈ X) :
+  (hXC : X ⊆ Subtype.val '' C) {a c b d : Δ} (ha : a.val ∉ X) (hc : c.val ∉ X) (hb : b.val ∈ X)
+    (hd : d.val ∈ X) :
     ¬ CrossesOn C a c b d := by
   rintro ⟨-, -, -, -, -, -, -, -, -, -, hne⟩
-  have hsub : X ⊆ Δ := hXC.trans (by rintro _ ⟨z, -, rfl⟩; exact z.2)
+  have hsub : X ⊆ Δ := hXC.trans (by rintro _ ⟨z, -, rfl⟩; exact z.property)
   have hP : IsPreconnected (Subtype.val ⁻¹' X : Set Δ) := by
     rw [← IsInducing.subtypeVal.isPreconnected_image, Subtype.image_preimage_coe,
       inter_eq_right.mpr hsub]
@@ -218,7 +218,7 @@ theorem exists_isDualPointSet {T : Type} [TopologicalSpace T] (C V : Set T) : �
   have hne : ∀ s ∈ segmentsOf C V, s.Nonempty := fun s hs ↦ by
     obtain ⟨x, hx, rfl⟩ := hs.1
     exact ⟨x, mem_connectedComponentIn hx⟩
-  have : Nonempty T := ⟨(nonempty_iff_ne_empty.mpr hV).some⟩
+  have : Nonempty T := ⟨(ne_empty_iff_nonempty.mp hV).some⟩
   choose! pt hpt using hne
   have hsub : ∀ s ∈ segmentsOf C V, s ⊆ C \ V := fun s hs ↦ by
     obtain ⟨x, hx, rfl⟩ := hs.1

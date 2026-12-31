@@ -35,9 +35,12 @@ distinct χ_l∘det, of orders dividing Mω. Then `Data.occurringLabels` V p x h
 This is one step toward showing that good forms on different unitary groups have equal traces. -/
 lemma Data.occurringLabels_subsingleton {v : _ ↪ n} {S J χ' κ ν} {L : _ →ₗ[ℂ] LevelPlaces.LevelForm
   S J χ' κ ν} [Nonempty n] (hL : (⇑L).Injective) {p} {F : _ → _} (hF : ∀ y ∈ D.eigenPart V p, ∀ w
-  (h : D.IsSplitOffLevel w), IsSphericalWith (rightRegular ..) h.1 (F w) (L y).toSmoothForm.1) x {m
-  b} χ ψ (hk : ∀ y, HasParahoricType (s := m) (L y).toSmoothForm.1 (D.isConjApart_chosen.2 x x) v b
-  ψ χ fun g ↦ (L (D.principalRep V (Pi.mulSingle x g) y)).1.1) (hχ : χ.Injective) (hψ : ψ ^ P.Mω D.s
+  (h : D.IsSplitOffLevel w), IsSphericalWith (rightRegular ..) h.1 (F w) (L y).toSmoothForm.val) x
+  {m
+  b} χ ψ (hk : ∀ y,
+  HasParahoricType (s := m) (L y).toSmoothForm.val (D.isConjApart_chosen.star_ne x x) v b
+  ψ χ fun g ↦ (L (D.principalRep V (Pi.mulSingle x g) y)).val.val) (hχ : χ.Injective)
+  (hψ : ψ ^ P.Mω D.s
   = 1) (hM : ∀ l, χ l ^ P.Mω D.s = 1) : (D.occurringLabels V p x).Subsingleton := fun _ J _ J' ↦ by
   choose! t e using fun w (h : _ ≠ w) ↦ exists_heckeSplit_eq_smul (hw := h) (π :=
     rightRegular ℂ (Gf _ n) (WeylIndex n κ → ℂ)) (F w)
@@ -52,12 +55,12 @@ lemma Data.occurringLabels_subsingleton {v : _ ↪ n} {S J χ' κ ν} {L : _ →
       z.2.1.not_isRoot_of_natDegree_ne_one (z.1.2.2.1 ▸ D.nat_lt_of_hasLogBound.ne')
     have E := D.isEigenform_of_hasHeckePolyAt (H.2.2.2.2 <| by simp [·]) (hF y a.1 · · |> fun b ↦
       ⟨b.1, _, rfl, e _ _ _ b⟩)
-    (⟨z, (sphericalCompat_std x.2 (L y).toSmoothForm.2 E).1, fun {r} h ↦
-      (Attached.isLabelledAt (r := r) (L y).toSmoothForm.2 E h H G.1).2.2 G⟩ : _ ∧ _ ∧ _)
+    (⟨z, (sphericalCompat_std x.2 (L y).toSmoothForm.property E).1, fun {r} h ↦
+      (Attached.isLabelledAt (r := r) (L y).toSmoothForm.property E h H G.1).2.2 G⟩ : _ ∧ _ ∧ _)
   obtain ⟨⟨i, ⟨r, h⟩, B⟩, ⟨i', -, B'⟩, l⟩ := k J, k J', G.1.valuation_natCast_eq_one_iff.2
     (Nat.not_dvd_of_pos_of_lt two_pos D.nat_lt_of_hasLogBound ∘ (FinPlace.natCast_mem_iff_dvd _
-    x.2.2.2).1)
-  have e j := by simpa using congr(ιℓ (T (algebraMap _ _ (charName T $(hM j)).1)))
+    x.2.property.2).1)
+  have e j := by simpa using congr(ιℓ (T (algebraMap _ _ (charName T $(hM j)).val)))
   refine (scaleRootsEquiv (charName T ψ)).injective (by_contra fun hN ↦
     i.isPrimitiveRoot_prod_roots.1.pow_ne_one_of_pos_of_lt NeZero.out (D.dvd_card_resField_sub_one
     x).2.2.le_pred (IsFaithfulMulChar.injective (ιℓ.injective ?_)))

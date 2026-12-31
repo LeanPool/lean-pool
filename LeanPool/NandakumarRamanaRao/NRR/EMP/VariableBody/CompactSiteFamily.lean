@@ -103,7 +103,7 @@ theorem exists_uniformSiteSeparation
       intro p
       obtain ⟨x_p, hx_p⟩ := hm p
       have h_dist_pos : 0 < dist ((sites x_p).pts p.val.1) ((sites x_p).pts p.val.2) := by
-        exact dist_pos.mpr ( sites x_p |>.injective_pts.ne p.2 )
+        exact dist_pos.mpr ( sites x_p |>.injective_pts.ne p.property )
       exact hx_p x_p |>.2.symm ▸ h_dist_pos;
     -- Set `δ := min over p ∈ P of m p`, e.g. `Finset.univ.inf' (nonempty) m`.
     obtain ⟨δ, hδ⟩ : ∃ δ : ℝ, 0 < δ ∧ ∀ p : P, δ ≤ m p := by

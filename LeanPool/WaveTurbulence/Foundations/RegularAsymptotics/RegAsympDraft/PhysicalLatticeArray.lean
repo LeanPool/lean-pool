@@ -37,7 +37,7 @@ def coupleLatticeTimeCoefficient {d : ℕ} (L γ δ : ℝ) (LG : LayeredGarden 2
     (p : (Fin Q.links.length × Fin 2) → Fin d → ℤ) : ℂ :=
   ((∏ j, epsXY (p (j,0)) (p (j,1))^2:ℝ):ℂ) *
     phaseIntegral L γ δ LG.garden
-      (kDomain LG (fun b => if b.1.1=0 then t else s) 0) 0
+      (kDomain LG (fun b => if b.val.1=0 then t else s) 0) 0
       (cosetDecoration LG.garden L k
         ((integerLinkEquiv hQ hQ.1 d).symm (fun j => (p (j,0),p (j,1)))).val)
 

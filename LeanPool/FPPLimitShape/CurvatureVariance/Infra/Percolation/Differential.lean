@@ -105,7 +105,7 @@ theorem notMem_armEvent_of_mem_blockedSet {ω : G.edgeSet → Bool} {o : V} {n :
 configuration agreeing with `ω` on the inner edges not inside `S = 𝒮`. -/
 theorem walk_to_sphere_open {ω ω' : G.edgeSet → Bool} {o : V} {n : ℕ} {S : Finset V}
     (hS : blockedSet hG ω o n = S)
-    (hagree : ∀ e : G.edgeSet, e.1 ∈ innerEdges G o n → e.1 ∉ edgesWithin (S : Set V) →
+    (hagree : ∀ e : G.edgeSet, e.val ∈ innerEdges G o n → e.val ∉ edgesWithin (S : Set V) →
       ω e = ω' e) {w : V} (hw : G.dist o w = n) :
     ∀ {z : V} (q : G.Walk z w), IsOpenIn ω (innerEdges G o n) q →
       ReachesSphere G ω o n z ∧ IsOpenIn ω' (innerEdges G o n) q
@@ -124,7 +124,7 @@ theorem walk_to_sphere_open {ω ω' : G.edgeSet → Bool} {o : V} {n : ℕ} {S :
 `< n`). -/
 theorem blockedSet_eq_of_agree {ω ω' : G.edgeSet → Bool} {o : V} {n : ℕ} {S : Finset V}
     (hS : blockedSet hG ω o n = S)
-    (hagree : ∀ e : G.edgeSet, e.1 ∈ innerEdges G o n → e.1 ∉ edgesWithin (S : Set V) →
+    (hagree : ∀ e : G.edgeSet, e.val ∈ innerEdges G o n → e.val ∉ edgesWithin (S : Set V) →
       ω e = ω' e) :
     blockedSet hG ω' o n = S := by
   have hSB : ∀ z ∈ S, G.dist o z < n := fun z hz => by
@@ -172,7 +172,7 @@ def blockedEdges (o : V) (n : ℕ) (S : Finset V) : Set (Sym2 V) :=
 
 theorem dependsOn_blockedSet_eq (o : V) (n : ℕ) (S : Finset V) :
     DependsOn (· ∈ {ω : G.edgeSet → Bool | blockedSet hG ω o n = S})
-      {e : G.edgeSet | e.1 ∈ blockedEdges (G := G) o n S} := by
+      {e : G.edgeSet | e.val ∈ blockedEdges (G := G) o n S} := by
   intro ω ω' h
   simp only [Set.mem_ofPred_eq]
   exact propext ⟨fun hS => blockedSet_eq_of_agree hS fun e he he' => h e ⟨he, he'⟩,
@@ -227,7 +227,7 @@ noncomputable def innerEdgeFinset (o : V) (n : ℕ) : Finset G.edgeSet :=
 
 theorem coe_innerEdgeFinset (o : V) (n : ℕ) :
     ((innerEdgeFinset hG o n : Finset G.edgeSet) : Set G.edgeSet) =
-      {e : G.edgeSet | e.1 ∈ innerEdges G o n} :=
+      {e : G.edgeSet | e.val ∈ innerEdges G o n} :=
   Set.Finite.coe_toFinset _
 
 theorem dependsOn_armEvent_innerEdgeFinset (o : V) (n : ℕ) :
@@ -265,7 +265,7 @@ theorem mem_pivotalEvent_of_blockedSet {ω : G.edgeSet → Bool} {o : V} {n : �
   have hle := le_update_true ω ⟨s(x, y), h⟩
   have hox₁ : OpenConnected G ω₁ (innerEdges G o n) o x :=
     (hox.mono_edges fun e he =>
-      Sym2.ind (f := fun e => e ∈ edgesWithin (S : Set V) → e ∈ innerEdges G o n)
+      Sym2.ind (motive := fun e => e ∈ edgesWithin (S : Set V) → e ∈ innerEdges G o n)
         (fun a b hab => ⟨a, Sym2.mem_mk_left a b, hSB a (hab a (Sym2.mem_mk_left a b))⟩)
         e he).mono_config hle
   have hy₁ : ReachesSphere G ω₁ o n y := by
@@ -366,7 +366,7 @@ theorem sum_boundary_le_sum_innerEdges {o : V} {n : ℕ} {S : Finset V}
     _ = ∑ e ∈ innerEdgeFinset hG o n, F e := by
         rw [Finset.sum_map]
         refine Finset.sum_congr rfl fun e _ => ?_
-        simp [F', e.2]
+        simp [F', e.property]
 
 /-- **The differential inequality of Duminil-Copin and Tassion** (arXiv:1502.03051, Lemma 2.1),
 before Russo's formula: if `φ_p(S) ≥ c` for every `S ∋ o` at distance `< n`, then
@@ -428,7 +428,7 @@ theorem le_mul_sum_pivotal {o : V} {n : ℕ} (hn : 1 ≤ n) (p : I) {c : ℝ}
       (1 - p) * ∑ e ∈ innerEdgeFinset hG o n, (P (pivotalEvent A e)).toReal := by
     have h := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (ENNReal.sum_ne_top.2 fun e _ => measure_ne_top _ _)) hcount
-    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by linarith [p.2.2]),
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by linarith [p.property.2]),
       ENNReal.toReal_sum fun e _ => measure_ne_top _ _] at h
     refine le_of_eq_of_le ?_ h
     rw [ENNReal.toReal_sum fun S _ => ENNReal.sum_ne_top.2 fun x _ =>
@@ -460,7 +460,7 @@ theorem le_mul_sum_pivotal {o : V} {n : ℕ} (hn : 1 ≤ n) (p : I) {c : ℝ}
         refine Finset.sum_congr rfl fun S _ => ?_
         rw [phi]; ring
     _ ≤ p * ((1 - p) * ∑ e ∈ innerEdgeFinset hG o n, (P (pivotalEvent A e)).toReal) :=
-        mul_le_mul_of_nonneg_left hcount' p.2.1
+        mul_le_mul_of_nonneg_left hcount' p.property.1
     _ = p * (1 - p) * ∑ e ∈ innerEdgeFinset hG o n, (P (pivotalEvent A e)).toReal := by ring
 
 /-! ### Integrating the differential inequality -/

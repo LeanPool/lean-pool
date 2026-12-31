@@ -29,7 +29,7 @@ omit [Fintype n] in
   intro i
   refine Continuous.prodMk (continuous_pi fun w ↦ ?_) continuous_const
   change Continuous (fun y : NumberField.InfinitePlace E × n → ℂ ↦
-    (WeilData.scaleIdele E).1.1 w * y (w, i))
+    (WeilData.scaleIdele E).val.1 w * y (w, i))
   exact continuous_const.mul (continuous_apply _)
 
 /-- For f in 𝒮(V), the function Θ_f(y) = θ(ϱ(y)f)·exp(|y|²/2) of a real vector y in Fock

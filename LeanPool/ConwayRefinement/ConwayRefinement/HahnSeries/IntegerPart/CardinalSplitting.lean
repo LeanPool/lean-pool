@@ -47,16 +47,16 @@ theorem cardSupp_TClosed_le (c : FiniteArchimedeanClass G) (x : Nonpositive G R)
     (TClosed (K := K) c x).cardSupp ≤ (x : R⟦G⟧).cardSupp := by
   rw [cardSupp, cardSupp]
   let f : ↥(TClosed (K := K) c x).support → ↥(x : R⟦G⟧).support := fun g ↦
-    ⟨g.1.1, by
+    ⟨g.val.val, by
       rw [mem_support]
-      have hg := (mem_support _ _).mp g.2
-      rw [TClosed_coeff, coeff_T_of_mem c x g.1.2] at hg
+      have hg := (mem_support _ _).mp g.property
+      rw [TClosed_coeff, coeff_T_of_mem c x g.val.property] at hg
       exact hg⟩
   apply Cardinal.mk_le_of_injective (f := f)
   intro a b h
   dsimp only [f] at h
-  have hv : a.1.1 = b.1.1 :=
-    congrArg (fun z : ↥(x : R⟦G⟧).support ↦ z.1) h
+  have hv : a.val.val = b.val.val :=
+    congrArg (fun z : ↥(x : R⟦G⟧).support ↦ z.val) h
   exact Subtype.ext (Subtype.ext hv)
 
 /-- Flattening the Archimedean split is its ordered reindexing of the closed-ball series. -/

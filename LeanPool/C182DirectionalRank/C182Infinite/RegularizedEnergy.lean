@@ -64,8 +64,8 @@ theorem HSConverges.toReal_energy {T : ℕ → End H} {A : End H} (h : HSConverg
   let u (n : ℕ) := hsVector e (T n) (hT n)
   let v := hsVector e A hA
   have hvec (n : ℕ) : u n - v = hsVector e (T n-A) (hsEnergy_sub_ne_top e _ _ (hT n) hA) := by
-    apply Subtype.ext
-    exact lp.coeFn_sub (u n) v
+    apply lp.ext
+    rfl
   have ht : Tendsto (fun n => (hsEnergy e (T n-A)).toReal) atTop (𝓝 0) := by
     simpa only [Function.comp_def,ENNReal.toReal_zero] using
       (ENNReal.continuousAt_toReal (x := 0) (by simp)).tendsto.comp h

@@ -34,7 +34,7 @@ structure SignedPairing (α : Type*) where
 
 /-- The literal pairing carried by a garden. -/
 @[expose] def gardenPairing {w : ℕ} (G : Garden w) : SignedPairing (GLeaf G.tree) where
-  sign ℓ := nodeSign G.sig ℓ.1
+  sign ℓ := nodeSign G.sig ℓ.val
   pair := G.pair
   mark := G.mark
   pair_pair := G.pair_pair
@@ -57,19 +57,19 @@ structure SignedPairing (α : Type*) where
 /-- Restrict to a family closed under the involution. -/
 @[expose] def SignedPairing.subtype {α : Type*} (P : SignedPairing α) (S : α → Prop)
     (hS : ∀ a, S a → S (P.pair a)) : SignedPairing {a : α // S a} where
-  sign a := P.sign a.1
-  pair a := ⟨P.pair a.1, hS a.1 a.2⟩
-  mark a := P.mark a.1
-  pair_pair a := Subtype.ext (P.pair_pair a.1)
+  sign a := P.sign a.val
+  pair a := ⟨P.pair a.val, hS a.val a.property⟩
+  mark a := P.mark a.val
+  pair_pair a := Subtype.ext (P.pair_pair a.val)
   pair_eq_iff a := by
     rw [Subtype.ext_iff]
     exact P.pair_eq_iff _
-  pair_sign a h := P.pair_sign a.1 (fun he => h (Subtype.ext he))
+  pair_sign a h := P.pair_sign a.val (fun he => h (Subtype.ext he))
 
 /-- Move literal leaf pairing data through a bijection onto the new leaf set. -/
 @[expose] def gardenFromLeafEquiv {α : Type*} {w : ℕ} (tree : Fin w → TTree) (sig : Fin w → ℤˣ)
     (P : SignedPairing α) (e : GLeaf tree ≃ α)
-    (hs : ∀ ℓ, nodeSign sig ℓ.1 = P.sign (e ℓ)) : Garden w where
+    (hs : ∀ ℓ, nodeSign sig ℓ.val = P.sign (e ℓ)) : Garden w where
   tree := tree
   sig := sig
   pair ℓ := e.symm (P.pair (e ℓ))
@@ -80,9 +80,9 @@ structure SignedPairing (α : Type*) where
     exact P.pair_eq_iff _
   pair_sign ℓ h := by
     have hp : P.pair (e ℓ) ≠ e ℓ := fun he => h (by rw [he, Equiv.symm_apply_apply])
-    calc nodeSign sig (e.symm (P.pair (e ℓ))).1 = P.sign (e (e.symm (P.pair (e ℓ)))) := hs _
+    calc nodeSign sig (e.symm (P.pair (e ℓ))).val = P.sign (e (e.symm (P.pair (e ℓ)))) := hs _
       _ = P.sign (P.pair (e ℓ)) := by rw [Equiv.apply_symm_apply]
       _ = -P.sign (e ℓ) := P.pair_sign _ hp
-      _ = -nodeSign sig ℓ.1 := congrArg Neg.neg (hs ℓ).symm
+      _ = -nodeSign sig ℓ.val := congrArg Neg.neg (hs ℓ).symm
 
 end WaveTurbulence.Comb

@@ -130,7 +130,7 @@ lemma eq_coeffRep_smul_aMap {i j : I} (hij : i ≤ j) (φ : (A j).rep k ⟶ (A i
     · have hf0 : f = 0 := intervalRep_obj_eq_zero htj f
       rw [hf0, map_zero, map_zero]
   · exact (show Subsingleton (((A i).rep k).obj t) from
-      ⟨fun _ _ => funext fun x => absurd x.2 hti⟩).elim _ _
+      ⟨fun _ _ => funext fun x => absurd x.property hti⟩).elim _ _
 
 lemma eq_zero_of_not_le {i j : I} (hij : ¬ i ≤ j) (φ : (A j).rep k ⟶ (A i).rep k) : φ = 0 := by
   apply NatTrans.ext
@@ -141,6 +141,6 @@ lemma eq_zero_of_not_le {i j : I} (hij : ¬ i ≤ j) (φ : (A j).rep k ⟶ (A i)
   by_cases hti : t ∈ (A i).support
   · exact app_eq_zero_of_not_le hij φ hti f
   · exact (show Subsingleton (((A i).rep k).obj t) from
-      ⟨fun _ _ => funext fun x => absurd x.2 hti⟩).elim _ _
+      ⟨fun _ _ => funext fun x => absurd x.property hti⟩).elim _ _
 
 end ExtriangulatedRealization

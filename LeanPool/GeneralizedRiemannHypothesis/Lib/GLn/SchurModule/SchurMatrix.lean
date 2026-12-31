@@ -32,7 +32,7 @@ variable {Φ R S : Type} {F : Type _} [CommRing R] [CommRing S] [Fintype Φ] {n 
   [RingHomClass F R S] (φ : F) (g : ∀ τ, Matrix (n τ) (n τ) R) (x : ∀ τ, n τ → R)
 attribute [local simp] AlgHom.map_det Matrix.map Matrix.mul_apply minor tableauPoly prod_smul
   prod_univ_sum RingHom.map_det detPow sum_smul sum_mul Fintype.prod_sigma minorProduct
-  diagramWeight_apply smul_sum permArray bind₁_bind₁
+  diagramWeight_apply smul_sum permArray comp_aeval_apply
 attribute [local simp ←] rowSubst_rowSubst det_mul det_mul_column pow_mul
   diagramWeight_eq_columnWeight zsmul_eq_mul' C_mul'
   QuotientAddGroup.eq_zero_iff diagonal.eq_1 prod_pow_eq_pow_sum Fin.ext_iff mul_smul
@@ -70,8 +70,9 @@ lemma linearIndependent_nablaBasis : LinearIndependent R (nablaBasis R n κ) := 
     _ (· ≠ τ)])).2 (linearIndependent_smul (isStdTableauSet_epsilon.1 R).1 (ih (by simp [*]))))
 
 lemma isRegular_detPow {e} : IsRegular (detPow R n e) := isRegular_iff_mem_nonZeroDivisors.2
-  (mem_nonZeroDivisors_of_injective (f := (coeToMvPowerSeries.algHom _).comp (bind₁
-  (permArray (rowPos n) - X))) ((coe_injective _ R).comp (Involutive.injective (by aesop_cat)))
+  (mem_nonZeroDivisors_of_injective (f := (coeToMvPowerSeries.algHom _).comp (aeval
+  (permArray (rowPos n) - X))) ((coe_injective _ R).comp (Involutive.injective (by
+  aesop_cat (add simp aeval_X_left_apply))))
   (MvPowerSeries.mem_nonZeroDivisors_of_constantCoeff (by simp [map_pow, map_sub])))
 
 omit [Fintype Φ] [∀ τ, Fintype (n' τ)] in
@@ -113,7 +114,8 @@ lemma sum_coords_nablaBasis (h : f ∈ nablaFam R n κ) : ∑ i,
 /-- Over any commutative ring R and for any exponents e_τ, the polynomials b_i · ∏_τ
 det(y_τ)^{e_τ}, with b_i the basis minor products for κ, are linearly independent over R. -/
 lemma PolyRep.linearIndependent_nablaBasis_mul_detPow : LinearIndependent R (nablaBasis R n κ · *
-  detPow R n e) := linearIndependent_nablaBasis.map_injOn (.mulRight ..) isRegular_detPow.2.injOn
+  detPow R n e) := linearIndependent_nablaBasis.map_injOn (.mulRight ..)
+  isRegular_detPow.right.injOn
 
 /-- If f = Σ_j x_j b_j · ∏_τ det_τ^{e_τ}, with b_j the basis minor products, and all
 coefficients of f lie in an additive subgroup A of R, then every x_i lies in A. -/
@@ -137,7 +139,7 @@ lemma PolyRep.schur_eq_of_expansion {z} (h : ∀ i, ∑ j, M i j • (nablaBasis
   (.trans (invFun_eq ⟨_, h i⟩) (h i).symm)
 
 @[local simp] lemma schur_diagonal_eq_prod : schur κ (diagonal <| x ·) = diagonal fun i ↦ ∏ τ, ∏ h,
-  ∏ j, ∏ s, x τ ((i τ).1 h j s) :=
+  ∏ j, ∏ s, x τ ((i τ).val h j s) :=
   schur_eq_of_expansion (by simp [diagonal, nablaBasis, rowSubst, ← prod_mul_distrib])
 
 /-- Weyl's character formula over ℂ: for diagonal matrices with entries x_τ, the trace of
@@ -151,7 +153,7 @@ lemma weyl_character {a : Φ → ℕ} (e : ∀ τ, Fin (a τ) ≃ n τ) (x : ∀
     -univ_eq_attach] using! congr(∏ τ, $(isStdTableauSet_epsilon (M := rankAt n τ).2 _ (e τ) _))
 
 @[simp] lemma schur_one (h : ∀ τ, g τ = 1) : schur κ g = 1 :=
-  schur_eq_of_expansion (by simp [h, rowSubst])
+  schur_eq_of_expansion (by simp [h, rowSubst, aeval_X_left_apply])
 
 /-- The Schur matrix of a tuple of diagonal matrices diag(x_τ) is diagonal, with i-th entry ∏_τ
 ∏_a x_τ(a)^{w}, where w is the number of entries equal to a in the filling i_τ. -/
@@ -176,7 +178,8 @@ given by `schurDetExp`. -/
 /-- Base change: if the sizes fit κ (`FitsRanks`), then for a ring homomorphism φ the Schur
 matrix of φ(z), φ applied entrywise, is φ applied entrywise to the Schur matrix S_κ(z). -/
 @[simp ←] lemma schur_map : schur κ (z · |>.map φ) = (schur κ z).map φ := schur_eq_of_expansion (by
-  simpa [rowSubst, map_bind₁] using congr(map (φ : R →+* S) $(sum_schur_smul_nablaBasis h z ·)))
+  simpa [rowSubst, map_aeval_eq_aeval_map_map] using congr(map (φ : R →+*
+      S) $(sum_schur_smul_nablaBasis h z ·)))
 
 lemma map_schur i j : φ (schur κ z i j) = schur κ (fun τ ↦ of (φ <| z τ · ·)) i j :=
   schur_map h z φ ▸ rfl

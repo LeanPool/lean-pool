@@ -88,7 +88,7 @@ def pushforwardAlongDegZero :
     Divisor.degZero (K := K) (F := F') →+ Divisor.degZero (K := K) (F := F) :=
   ((Divisor.pushforwardAlong φ hφ).domRestrict
     (Divisor.degZero (K := K) (F := F'))).codRestrict _
-    (fun D => Divisor.pushforwardAlong_mem_degZero φ hφ D.2)
+    (fun D => Divisor.pushforwardAlong_mem_degZero φ hφ D.property)
 
 @[simp]
 theorem coe_pushforwardAlongDegZero (D : Divisor.degZero (K := K) (F := F')) :

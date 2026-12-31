@@ -58,15 +58,15 @@ noncomputable def Homeomorph.toOpenPartialHomeomorphOnOpens
   invFun y := if hy : y ∈ B then (h.symm ⟨y, hy⟩ : X) else Classical.arbitrary X
   source := A
   target := B
-  map_source' x hx := by simp only [dite_eq_left hx]; exact (h ⟨x, hx⟩).2
-  map_target' y hy := by simp only [dite_eq_left hy]; exact (h.symm ⟨y, hy⟩).2
+  map_source' x hx := by simp only [dite_eq_left hx]; exact (h ⟨x, hx⟩).property
+  map_target' y hy := by simp only [dite_eq_left hy]; exact (h.symm ⟨y, hy⟩).property
   left_inv' x hx := by
-    simp only [dite_eq_left hx, dite_eq_left (h ⟨x, hx⟩).2]
-    have : (⟨(h ⟨x, hx⟩ : Y), (h ⟨x, hx⟩).2⟩ : B) = h ⟨x, hx⟩ := rfl
+    simp only [dite_eq_left hx, dite_eq_left (h ⟨x, hx⟩).property]
+    have : (⟨(h ⟨x, hx⟩ : Y), (h ⟨x, hx⟩).property⟩ : B) = h ⟨x, hx⟩ := rfl
     rw [this, Homeomorph.symm_apply_apply]
   right_inv' y hy := by
-    simp only [dite_eq_left hy, dite_eq_left (h.symm ⟨y, hy⟩).2]
-    have : (⟨(h.symm ⟨y, hy⟩ : X), (h.symm ⟨y, hy⟩).2⟩ : A) = h.symm ⟨y, hy⟩ := rfl
+    simp only [dite_eq_left hy, dite_eq_left (h.symm ⟨y, hy⟩).property]
+    have : (⟨(h.symm ⟨y, hy⟩ : X), (h.symm ⟨y, hy⟩).property⟩ : A) = h.symm ⟨y, hy⟩ := rfl
     rw [this, Homeomorph.apply_symm_apply]
   open_source := hA
   open_target := hB
@@ -74,17 +74,17 @@ noncomputable def Homeomorph.toOpenPartialHomeomorphOnOpens
     rw [continuousOn_iff_continuous_domRestrict]
     have : (A.domRestrict fun x => if hx : x ∈ A then (h ⟨x, hx⟩ : Y) else Classical.arbitrary Y)
         = fun x : A => ((h x : B) : Y) := by
-      funext x; simp only [Set.domRestrict_apply, dite_eq_left x.2]
+      funext x; simp only [Set.domRestrict_apply, dite_eq_left x.property]
     rw [this]
-    exact continuous_subtype_val.comp h.continuous
+    exact continuous_subtypeVal.comp h.continuous
   continuousOn_invFun := by
     rw [continuousOn_iff_continuous_domRestrict]
     have : (B.domRestrict fun y => if hy : y ∈ B then (h.symm ⟨y, hy⟩ : X) else
         Classical.arbitrary X)
         = fun y : B => ((h.symm y : A) : X) := by
-      funext y; simp only [Set.domRestrict_apply, dite_eq_left y.2]
+      funext y; simp only [Set.domRestrict_apply, dite_eq_left y.property]
     rw [this]
-    exact continuous_subtype_val.comp h.symm.continuous
+    exact continuous_subtypeVal.comp h.symm.continuous
 
 /-- An `OpenPartialHomeomorph` from a preconnected Hausdorff space onto the whole of a
 compact space, with nonempty source, is a global homeomorphism: its source is compact

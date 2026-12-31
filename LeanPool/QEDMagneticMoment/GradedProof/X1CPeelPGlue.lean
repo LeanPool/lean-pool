@@ -90,7 +90,7 @@ variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ 
 
 theorem peelP_photonAt_one {M nf : ℕ} {κ' : Fin M → Wick.VertexKind} (C : Contraction nf 1 κ')
     (T : Fin M → Prop) :
-    (∃ j a, C.1.2 (.inl j) = .inr a ∧ T a.1) ↔ T (extSlot C).1 := by
+    (∃ j a, C.val.2 (.inl j) = .inr a ∧ T a.1) ↔ T (extSlot C).1 := by
   constructor
   · rintro ⟨j, a, hj, hT⟩
     rw [Subsingleton.elim j 0, extSlot_spec] at hj
@@ -101,43 +101,43 @@ theorem peelP_photonAt_one {M nf : ℕ} {κ' : Fin M → Wick.VertexKind} (C : C
 
 theorem peelP_noPhotonAt_iff {nf nA M : ℕ} {κ' : Fin M → Wick.VertexKind}
     (C : Contraction nf nA κ') (T : Fin M → Prop) :
-    PeelNoPhotonAt C T ↔ ¬ ∃ j a, C.1.2 (.inl j) = .inr a ∧ T a.1 := by
+    PeelNoPhotonAt C T ↔ ¬ ∃ j a, C.val.2 (.inl j) = .inr a ∧ T a.1 := by
   simp only [PeelNoPhotonAt, not_exists, not_and]
 
 variable (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
 
 theorem peelP_glue_out {x : Wick.FermionVertex (leftKinds κ e)}
-    (hx : C₁.1.1 (.inl 0) = .inr x) :
-    (glueP e C₁ C₂).1.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
+    (hx : C₁.val.1 (.inl 0) = .inr x) :
+    (glueP e C₁ C₂).val.1 (.inl 0) = .inr (fvSplit κ e (.inl x)) := by
   have h := glueP_fermion_left e C₁ C₂ (.inl 0)
   rw [hx] at h
   exact h
 
 theorem peelP_glue_in {y : Wick.FermionVertex (leftKinds κ e)}
-    (hy : C₁.1.1 (.inr y) = .inl 0) :
-    (glueP e C₁ C₂).1.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 := by
+    (hy : C₁.val.1 (.inr y) = .inl 0) :
+    (glueP e C₁ C₂).val.1 (.inr (fvSplit κ e (.inl y))) = .inl 0 := by
   have h := glueP_fermion_left e C₁ C₂ (.inr y)
   rw [hy] at h
   exact h
 
 theorem peelP_glue_out_inv {x : Wick.FermionVertex κ}
-    (hx : (glueP e C₁ C₂).1.1 (.inl 0) = .inr x) :
-    ∃ x₁, x = fvSplit κ e (.inl x₁) ∧ C₁.1.1 (.inl 0) = .inr x₁ := by
-  rcases h : C₁.1.1 (.inl 0) with i | x₁
+    (hx : (glueP e C₁ C₂).val.1 (.inl 0) = .inr x) :
+    ∃ x₁, x = fvSplit κ e (.inl x₁) ∧ C₁.val.1 (.inl 0) = .inr x₁ := by
+  rcases h : C₁.val.1 (.inl 0) with i | x₁
   · have h' := glueP_fermion_left e C₁ C₂ (.inl 0)
     rw [h] at h'
-    have h'' : (glueP e C₁ C₂).1.1 (.inl 0) = .inl i := h'
+    have h'' : (glueP e C₁ C₂).val.1 (.inl 0) = .inl i := h'
     rw [h''] at hx
     exact absurd hx Sum.inl_ne_inr
   · rw [peelP_glue_out C₁ C₂ h] at hx
     exact ⟨x₁, (Sum.inr_injective hx).symm, rfl⟩
 
 theorem peelP_glue_in_inv {y : Wick.FermionVertex κ}
-    (hy : (glueP e C₁ C₂).1.1 (.inr y) = .inl 0) :
-    ∃ y₁, y = fvSplit κ e (.inl y₁) ∧ C₁.1.1 (.inr y₁) = .inl 0 := by
+    (hy : (glueP e C₁ C₂).val.1 (.inr y) = .inl 0) :
+    ∃ y₁, y = fvSplit κ e (.inl y₁) ∧ C₁.val.1 (.inr y₁) = .inl 0 := by
   obtain ⟨z, rfl⟩ := (fvSplit κ e).surjective y
   rcases z with t | t
-  · rcases h : C₁.1.1 (.inr t) with i | s
+  · rcases h : C₁.val.1 (.inr t) with i | s
     · exact ⟨t, rfl, by rw [h, Subsingleton.elim i 0]⟩
     · rw [glueP_left' C₁ C₂ h] at hy
       exact absurd hy Sum.inr_ne_inl
@@ -158,17 +158,17 @@ theorem peelP_fermAt_glue (T : Fin N → Prop) :
     · exact .inl ⟨_, peelP_glue_out C₁ C₂ hs, hT⟩
     · exact .inr ⟨_, peelP_glue_in C₁ C₂ hs, hT⟩
 
-variable {w₁ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
+variable {w₁ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
 include hw₁
 
 theorem peelP_glue_photon :
-    (glueP e C₁ C₂).1.2 (.inl 0) = .inr (psSplit κ e (.inr w₁)) := by
+    (glueP e C₁ C₂).val.2 (.inl 0) = .inr (psSplit κ e (.inr w₁)) := by
   rw [glueP_photon_ext, hw₁]
   rfl
 
 /-- **The photon external of the glue sits at `w₁`.** -/
 theorem peelP_photonAt_glue (T : Fin N → Prop) :
-    (∃ j a, (glueP e C₁ C₂).1.2 (.inl j) = .inr a ∧ T a.1) ↔ T (e (.inr w₁.1)) := by
+    (∃ j a, (glueP e C₁ C₂).val.2 (.inl j) = .inr a ∧ T a.1) ↔ T (e (.inr w₁.1)) := by
   constructor
   · rintro ⟨j, a, hj, hT⟩
     rw [Subsingleton.elim j 0, peelP_glue_photon C₁ C₂ hw₁] at hj
@@ -180,7 +180,7 @@ theorem peelP_photonAt_glue (T : Fin N → Prop) :
 omit hw₁
 
 /-- **The glue of an attached vertex is attached.** -/
-theorem peelP_glue_attached (hA₁ : ExternalsAttached C₁) (hw₁ : C₂.1.2 (.inl 0) = .inr w₁) :
+theorem peelP_glue_attached (hA₁ : ExternalsAttached C₁) (hw₁ : C₂.val.2 (.inl 0) = .inr w₁) :
     ExternalsAttached (glueP e C₁ C₂) := by
   obtain ⟨x, hx⟩ := count_exists_out hA₁
   refine ⟨fun i j h => ?_, fun i j h => ?_⟩
@@ -191,15 +191,15 @@ theorem peelP_glue_attached (hA₁ : ExternalsAttached C₁) (hw₁ : C₂.1.2 (
 
 /-! ### The bridge and the sides of the lines of the vertex piece -/
 
-variable {w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw : C₂.1.2 (.inl 1) = .inr w₂)
+variable {w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw : C₂.val.2 (.inl 1) = .inr w₂)
   (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
-  (hbl : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+  (hbl : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
 
 include hw hbl in
 /-- The ends of the bridge. -/
 theorem peelP_ends :
-    (b.1.1 = e (.inl (extSlot C₁).1) ∧ b.head.1 = e (.inr w₂.1)) ∨
-      (b.1.1 = e (.inr w₂.1) ∧ b.head.1 = e (.inl (extSlot C₁).1)) := by
+    (b.val.1 = e (.inl (extSlot C₁).1) ∧ b.head.1 = e (.inr w₂.1)) ∨
+      (b.val.1 = e (.inr w₂.1) ∧ b.head.1 = e (.inl (extSlot C₁).1)) := by
   rcases hbl with h | h
   · have hh : b.head = psSplit κ e (.inr w₂) := head_eq b (by rw [h]; exact glueP_ext_w₂ C₁ C₂ hw)
     exact .inl ⟨by rw [h]; rfl, by rw [hh]; rfl⟩
@@ -253,10 +253,10 @@ theorem peelP_fermAt_side (l₁ : Line C₁) (s : Fin N₁) :
 
 include hw₁ in
 theorem peelP_photonAt_side (hV₂ : VerticesConnected C₂) (l₁ : Line C₁) (s : Fin N₁) :
-    (∃ j a, (glueP e C₁ C₂).1.2 (.inl j) = .inr a ∧
+    (∃ j a, (glueP e C₁ C₂).val.2 (.inl j) = .inr a ∧
         ReflTransGen (Joined (glueP e C₁ C₂) {(lineSplitP C₁ C₂ hw he hbl).equiv (.inl l₁)})
           (e (.inl s)) a.1) ↔
-      ∃ j a, C₁.1.2 (.inl j) = .inr a ∧ ReflTransGen (Joined C₁ {l₁}) s a.1 := by
+      ∃ j a, C₁.val.2 (.inl j) = .inr a ∧ ReflTransGen (Joined C₁ {l₁}) s a.1 := by
   rw [peelP_photonAt_glue C₁ C₂ hw₁, peelP_photonAt_one, peelP_side_right C₁ C₂ hw he hbl hV₂]
 
 include hw₁ in

@@ -30,9 +30,9 @@ theorem continuumLandscape_ae_distant_seam_of_box
       ∀ b : ℝ, 2 ≤ b → ∃ H : Field → ℝ, Measurable H ∧ (∀ g, 0 ≤ H g) ∧
         (∀ m : ℝ, 0 < m → ν.toMeasure.real {g | m < H g} ≤
           A * b ^ 12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-        (∀ᵐ g ∂ν.toMeasure, ∀ p : X, ‖p.1‖ ≤ b →
-          let d := p.1 3 - p.1 2
-          |g p + (p.1 0 - p.1 1)^2 / d| ≤ H g * d ^ ((1 : ℝ) / 3) *
+        (∀ᵐ g ∂ν.toMeasure, ∀ p : X, ‖p.val‖ ≤ b →
+          let d := p.val 3 - p.val 2
+          |g p + (p.val 0 - p.val 1)^2 / d| ≤ H g * d ^ ((1 : ℝ) / 3) *
             (Real.log (4 * b / d)) ^ ((4 : ℝ) / 3))) :
     ∀ᵐ g ∂ν.toMeasure, ∀ (R a b A : ℝ), ∃ Z : ℝ,
       ∀ (x z t u : ℝ), |x| ≤ R → Z ≤ |z| → a ≤ t → u ≤ b →

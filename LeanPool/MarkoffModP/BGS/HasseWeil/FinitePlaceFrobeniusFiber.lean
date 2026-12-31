@@ -55,7 +55,7 @@ theorem stabilizerRestriction_ker_eq_inertia_of_residue_finrank_one
     (π.comp (MulAction.stabilizer G q).subtype).ker =
       q.inertia (MulAction.stabilizer G q) := by
   ext g
-  change π g.1 = 1 ↔ ∀ x : A, g.1 • x - x ∈ q
+  change π g.val = 1 ↔ ∀ x : A, g.val • x - x ∈ q
   constructor
   · intro hg x
     have hsurj : Function.Surjective (algebraMap S q.ResidueField) :=
@@ -65,32 +65,32 @@ theorem stabilizerRestriction_ker_eq_inertia_of_residue_finrank_one
       rw [← Ideal.algebraMap_residueField_eq_zero]
       rw [map_sub, ← IsScalarTower.algebraMap_apply S A q.ResidueField, hs,
         sub_self]
-    have hgx : g.1 • (x - algebraMap S A s) ∈ q := by
-      have hmem := Ideal.smul_mem_pointwise_smul g.1
+    have hgx : g.val • (x - algebraMap S A s) ∈ q := by
+      have hmem := Ideal.smul_mem_pointwise_smul g.val
         (x - algebraMap S A s) q hx
-      rw [g.2] at hmem
+      rw [g.property] at hmem
       exact hmem
-    have hfixs : g.1 • algebraMap S A s = algebraMap S A s := by
+    have hfixs : g.val • algebraMap S A s = algebraMap S A s := by
       rw [hcompat, hg]
       rfl
     simpa [smul_sub, hfixs] using q.sub_mem hgx hx
   · intro hg
     apply AlgEquiv.ext
     intro s
-    have hsMem : algebraMap S A (π g.1 s) - algebraMap S A s ∈ q := by
+    have hsMem : algebraMap S A (π g.val s) - algebraMap S A s ∈ q := by
       simpa [hcompat] using hg (algebraMap S A s)
     have hAZero : algebraMap A q.ResidueField
-        (algebraMap S A (π g.1 s - s)) = 0 :=
+        (algebraMap S A (π g.val s - s)) = 0 :=
       Ideal.algebraMap_residueField_eq_zero.mpr (by
         simpa only [map_sub] using hsMem)
-    have hsZero : algebraMap S q.ResidueField (π g.1 s - s) = 0 := by
+    have hsZero : algebraMap S q.ResidueField (π g.val s - s) = 0 := by
       calc
-        algebraMap S q.ResidueField (π g.1 s - s) =
+        algebraMap S q.ResidueField (π g.val s - s) =
             algebraMap A q.ResidueField
-              (algebraMap S A (π g.1 s - s)) :=
+              (algebraMap S A (π g.val s - s)) :=
           IsScalarTower.algebraMap_apply S A q.ResidueField _
         _ = 0 := hAZero
-    have : π g.1 s - s = 0 := by
+    have : π g.val s - s = 0 := by
       apply (algebraMap S q.ResidueField).injective
       simpa using hsZero
     simpa using sub_eq_zero.mp this
@@ -160,15 +160,15 @@ noncomputable def finitePlaceOfDegreeGalAction (d : ℕ) :
     MulAction Gal(L/M) (FiniteExtensionFinitePlaceOfDegree K L d) := by
   letI := finitePlaceGalAction K M L
   exact
-    { smul := fun g P => ⟨finitePlaceGalSmul K M L g P.1, by
-        rw [finiteExtensionFinitePlace_degree_finitePlaceGalSmul K M L g P.1,
-          P.2]⟩
+    { smul := fun g P => ⟨finitePlaceGalSmul K M L g P.val, by
+        rw [finiteExtensionFinitePlace_degree_finitePlaceGalSmul K M L g P.val,
+          P.property]⟩
       one_smul := fun P => by
         apply Subtype.ext
-        exact one_smul Gal(L/M) P.1
+        exact one_smul Gal(L/M) P.val
       mul_smul := fun g h P => by
         apply Subtype.ext
-        exact mul_smul g h P.1 }
+        exact mul_smul g h P.val }
 
 /-- The relative Galois action on places above infinity restricts to places
 of any prescribed absolute degree. -/
@@ -177,15 +177,15 @@ noncomputable def infinityPlaceOfDegreeGalAction (d : ℕ) :
     MulAction Gal(L/M) (FiniteExtensionInfinityPlaceOfDegree K L d) := by
   letI := infinityPlaceGalAction K M L
   exact
-    { smul := fun g P => ⟨infinityPlaceGalSmul K M L g P.1, by
+    { smul := fun g P => ⟨infinityPlaceGalSmul K M L g P.val, by
         rw [finiteExtensionInfinityPlace_degree_infinityPlaceGalSmul
-          K M L g P.1, P.2]⟩
+          K M L g P.val, P.property]⟩
       one_smul := fun P => by
         apply Subtype.ext
-        exact one_smul Gal(L/M) P.1
+        exact one_smul Gal(L/M) P.val
       mul_smul := fun g h P => by
         apply Subtype.ext
-        exact mul_smul g h P.1 }
+        exact mul_smul g h P.val }
 
 omit [DecidableEq K] [DecidableEq (RatFunc K)]
     [Algebra.IsSeparable (RatFunc K) M] [FiniteDimensional (RatFunc K) L]
@@ -197,14 +197,14 @@ theorem finitePlaceUnderFiber_stabilizer_eq_decompositionGroup
     (Q : FinitePlaceUnderFiber K M L P) :
     letI := finitePlaceUnderFiberGalAction K M L P
     MulAction.stabilizer Gal(L/M) Q =
-      finitePlaceDecompositionGroup K M L Q.1 := by
+      finitePlaceDecompositionGroup K M L Q.val := by
   let := finiteIntegralClosureGalAction K M L
   let := finitePlaceUnderFiberGalAction K M L P
   ext g
-  change (g • Q = Q) ↔ g • Q.1.asIdeal = Q.1.asIdeal
+  change (g • Q = Q) ↔ g • Q.val.asIdeal = Q.val.asIdeal
   constructor
   · intro hg
-    have hplace : finitePlaceGalSmul K M L g Q.1 = Q.1 :=
+    have hplace : finitePlaceGalSmul K M L g Q.val = Q.val :=
       congrArg Subtype.val hg
     exact congrArg HeightOneSpectrum.asIdeal hplace
   · intro hg
@@ -221,14 +221,14 @@ theorem infinityPlaceUnderFiber_stabilizer_eq_decompositionGroup
     (Q : InfinityPlaceUnderFiber K M L P) :
     letI := infinityPlaceUnderFiberGalAction K M L P
     MulAction.stabilizer Gal(L/M) Q =
-      infinityPlaceDecompositionGroup K M L Q.1 := by
+      infinityPlaceDecompositionGroup K M L Q.val := by
   let := infinityIntegralClosureGalAction K M L
   let := infinityPlaceUnderFiberGalAction K M L P
   ext g
-  change (g • Q = Q) ↔ g • Q.1.1 = Q.1.1
+  change (g • Q = Q) ↔ g • Q.val.val = Q.val.val
   constructor
   · intro hg
-    have hplace : infinityPlaceGalSmul K M L g Q.1 = Q.1 :=
+    have hplace : infinityPlaceGalSmul K M L g Q.val = Q.val :=
       congrArg Subtype.val hg
     exact congrArg Subtype.val hplace
   · intro hg

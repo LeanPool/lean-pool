@@ -399,7 +399,7 @@ theorem evalHom_injective_one (p : ℕ) (hp : p.Prime) :
   change (MvPolynomial.eval₂ (Int.castRingHom (HeckeAlgebra 1))
     (fun k => TGen 1 p k) R) D = _
   rw [MvPolynomial.eval₂_eq']
-  erw [Finsupp.finsetSum_apply]
+  erw [_root_.sum_apply]
   simp only [Fin.prod_univ_one]
   -- Each summand: (int_cast * TGen^k) D → coeff * if delta
   have step : ∀ d ∈ R.support,
@@ -410,7 +410,8 @@ theorem evalHom_injective_one (p : ℕ) (hp : p.Prime) :
         Finsupp.single (TDiag (n := 1) (fun _ => p ^ d 0)) (1 : ℤ) from rfl,
       show (Int.castRingHom (HeckeAlgebra 1)) (R.coeff d) =
         (R.coeff d) • (1 : HeckeAlgebra 1) from by rw [Int.coe_castRingHom, zsmul_one],
-      smul_mul_assoc, one_mul, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+      smul_mul_assoc, one_mul, _root_.smul_apply, Finsupp.single_apply, smul_eq_mul]
+    exact congrArg (R.coeff d * ·) (if_congr eq_comm rfl rfl)
   erw [Finset.sum_congr rfl step]
   -- The TDiag condition in the sum is equivalent to d = s
   have hTd : ∀ d, (TDiag (n := 1) (fun _ => p ^ d 0) = D) ↔ d = s := by

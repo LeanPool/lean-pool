@@ -74,7 +74,7 @@ private theorem thinner (A : ℝ) (x : Site L) :
     torusEnvelope A (1/28) x=A*(rolled x)^3 := by
   unfold rolled
   unfold torusEnvelope
-  rw [one_mul,←Real.exp_nat_mul]
+  rw [one_mul,←Real.exp_natCast_mul]
   congr 2
   ring
 

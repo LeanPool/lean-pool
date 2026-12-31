@@ -10,6 +10,8 @@ module
 public import LeanPool.WaveTurbulence.Foundations.Torus.Series
 public import LeanPool.WaveTurbulence.Frozen.Defs.IsSmoothNLSSolution
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
+
 /-!
 # Time derivatives of torus Fourier coefficients
 

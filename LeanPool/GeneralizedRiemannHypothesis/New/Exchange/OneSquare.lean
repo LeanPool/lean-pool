@@ -47,7 +47,9 @@ lemma exists_integrable_kernel_bound {y y'} (r : y ∈ U₁.rapidFunctions) (r' 
   y' ∈ U₂.rapidFunctions) {b₁ b₂ : AutChar E} {K : fockSpace s → _ → _ → ℂ} (h : ∃ B N C, ∀ v g z,
   weightedNorm N v ≠ ⊤ → ‖K v g z‖ * A.height z ^ 0 ≤ C * (weightedNorm N v).toReal * (U₁.sum
   U₂).height g ^ B) (hK : ∀ v, Continuous ↿(K v) := by fun_prop) : ∃ N C, ∀ v, weightedNorm N
-  v ≠ ⊤ → let F q := y q.1.1 * y' q.1.2 * (b₁.1 q.1.1.det * b₂.1 q.1.2.det)⁻¹.1 * K v (.sum q.1) q.2
+  v ≠ ⊤ →
+  let F q := y q.1.1 * y' q.1.2 * (b₁.val q.1.1.det * b₂.val q.1.2.det)⁻¹.val *
+    K v (.sum q.1) q.2
   Integrable F ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧ ∀ q, ‖F q‖ ≤
     C * (weightedNorm N v).toReal := by
   obtain ⟨⟨⟨⟩, r⟩, ⟨⟨⟩, r'⟩, B, N, C, h⟩ := r, r', by simpa using h
@@ -112,13 +114,13 @@ lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ 
       (h₂.1.form_mem_rapidFunctions j.1.2)
       (pairTheta_decay_of_onto _ A (rankTwist (ν j.2.1)⁻¹ (n₁ ⊕ n₂)) 1
         (evalAt _) (𝔪 j.2.1).disjoint_places_star ((𝔪 _).isSchwartzBruhat_liftFn
-        (Pi.single j.2.2.1 1 ∘ vecToMat)) (fun _ c ↦ (isPrimitiveMatrix_of_liftFn_ne_zero _ (by
-        simpa using fun _ ↦ (· ▸ j.2.2.2)) (ht _).1.some.2 c).2.imp (by tauto)) 0)
+        (Pi.single j.2.2.val 1 ∘ vecToMat)) (fun _ c ↦ (isPrimitiveMatrix_of_liftFn_ne_zero _ (by
+        simpa using fun _ ↦ (· ▸ j.2.2.property)) (ht _).1.some.property c).2.imp (by tauto)) 0)
   choose N D hi hF using kernelBounds
   obtain ⟨⟨P, hP⟩, hp, S⟩ := exists_tendsto_weightedNorm h₀, (hi · _ <|
     weightedNorm_polyVector_ne_top _ ·), mem_rename_range_mul _ _
   let pairing : Samples → ℂ := fun j ↦
-    ∫ g, j.1.2 g * u _ j.2.2.1 j.1.1 g ∂U₂.quotMeasure
+    ∫ g, j.1.2 g * u _ j.2.2.val j.1.1 g ∂U₂.quotMeasure
   let span := (LinearMap.toSpanSingleton ℂ _ pairing).range
   have closed : IsSeqClosed (span : Set (Samples → ℂ)) :=
     span.isClosed_of_finiteDimensional.isSeqClosed
@@ -134,8 +136,8 @@ lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ 
       obtain ⟨⟨α, e₁⟩, β, e₂⟩ := h₁.exists_lift_eq_realConv P, h₂.exists_lift_eq_realConv Q
       have e F (F' : A.Form _) := by
         simpa [petersson, realConv, ← integral_conj] using
-          (conjForm (eq_star_of_eq_star (h₂.2.1 d).2) F).2.petersson_realConv_realConv
-            (h₁.2.1 _).1 F'.2 (star α).integrable β.integrable
+          (conjForm (eq_star_of_eq_star (h₂.2.1 d).2) F).property.petersson_realConv_realConv
+            (h₁.2.1 _).1 F'.property (star α).integrable β.integrable
       refine ⟨_, funext fun _ ↦ ((integral_prod_symm _ (hp ..)).trans
         (.trans ?_ ((e ..).trans (congrArg _
           (h₂.isArrow_modDatum.elim (·.integral_mul_formLift_swap · ..)))))).symm⟩
@@ -161,10 +163,11 @@ lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ 
   obtain ⟨L, R, K⟩ := fun x ↦ integral_integral_sum_eq fun y hy ↦ (⟨·, integral_prod_symm _ ‹_›⟩)
     ((exists_integrable_kernel_bound (h₁.1.form_mem_rapidFunctions f) (h₂.1.form_mem_rapidFunctions
     f') (pairTheta_modDatum_decay A' _ x x (Ψ := Pi.single y 1) (ht i).1 (by simpa using ⟨_,
-    (hP.2 y hy).choose_spec.2 ▸ invFirstRows_mul_firstCols ..⟩) 0)).choose_spec.choose_spec _
+    (hP.supp_right y hy).choose_spec.2 ▸ invFirstRows_mul_firstCols ..⟩) 0)).choose_spec.choose_spec
+    _
     (weightedNorm_polyVector_ne_top _ _)).1, integral_integral_sum_eq fun x hx ↦ by
     simpa +instances only using! (fun j ↦ (⟨hi j _ (h₀ _), congr($hκ j).symm⟩ : _ ∧ _ = κ * _)) ⟨(f,
-      f'), i, x, (hP.1 x hx).choose_spec.2 ▸ hasLeftInv_invLastRows_transpose ..⟩, by
+      f'), i, x, (hP.supp_left x hx).choose_spec.2 ▸ hasLeftInv_invLastRows_transpose ..⟩, by
     simpa only [thetaIntegral, pairTheta, modDatum_eq_sum _ _ Φ, modDatum_eq_sum _ _ Ψ, map_sum,
       map_smul] using H Φ Ψ hP
   simp only [← mul_smul_comm, ← Finset.mul_sum, pairTheta, mul_left_comm _ c, ← modDatum.eq_1, K,

@@ -44,7 +44,7 @@ theorem ringDensity_le_mul_exp {n : ℝ} (hn : 0 ≤ n) (s t : ℝ) :
   have h := cosh_le_cosh_mul_exp s t
   rw [abs_sub_comm] at h
   have h2 : Real.cosh s ^ 2 ≤ Real.cosh t ^ 2 * Real.exp (2 * |t - s|) := by
-    have : Real.exp (2 * |t - s|) = Real.exp |t - s| ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have : Real.exp (2 * |t - s|) = Real.exp |t - s| ^ 2 := by rw [← Real.exp_natCast_mul]; norm_num
     rw [this, ← mul_pow]
     exact pow_le_pow_left₀ hs.le h 2
   rw [ringDensity, ringDensity, div_div, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity)

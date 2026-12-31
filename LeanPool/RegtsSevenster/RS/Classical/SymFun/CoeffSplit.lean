@@ -49,7 +49,7 @@ theorem coeff_mul_split (P Q : MvPolynomial (Fin k) ℂ)
     have hpt : ∀ a, p.1 a + p.2 a = α a := by
       intro a
       have h1 := congrArg (fun f : Fin k →₀ ℕ => f a) hp
-      rw [Finsupp.add_apply, sum_single_apply] at h1
+      rw [_root_.add_apply, sum_single_apply] at h1
       exact h1
     rw [Finset.mem_filter]
     constructor
@@ -81,7 +81,7 @@ theorem coeff_mul_split (P Q : MvPolynomial (Fin k) ℂ)
     have hpt : ∀ a, p.1 a + p.2 a = α a := by
       intro a
       have h1 := congrArg (fun f : Fin k →₀ ℕ => f a) hp
-      rw [Finsupp.add_apply, sum_single_apply] at h1
+      rw [_root_.add_apply, sum_single_apply] at h1
       exact h1
     refine Prod.ext ?_ ?_
     · change (∑ a, Finsupp.single a (α a - p.2 a)) = p.1
@@ -103,7 +103,7 @@ theorem coeff_mul_split (P Q : MvPolynomial (Fin k) ℂ)
     have hpt : ∀ a, p.1 a + p.2 a = α a := by
       intro a
       have h1 := congrArg (fun f : Fin k →₀ ℕ => f a) hp
-      rw [Finsupp.add_apply, sum_single_apply] at h1
+      rw [_root_.add_apply, sum_single_apply] at h1
       exact h1
     congr 1
     · congr 1

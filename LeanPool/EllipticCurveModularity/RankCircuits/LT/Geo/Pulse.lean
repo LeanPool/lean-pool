@@ -55,7 +55,7 @@ variable [BorelSpace X] [BorelSpace Y]
 theorem tide_image_measurable {s} (hs : MeasurableSet s) (hsub : s ⊆ e.source) :
     MeasurableSet (e '' s) := by
   have h := e.isOpenEmbedding_restrict.measurableEmbedding.measurableSet_image'
-    (hs.preimage (measurable_subtype_coe (p := (· ∈ e.source))))
+    (hs.preimage (measurable_subtypeVal (p := (· ∈ e.source))))
   rwa [Set.domRestrict_eq, image_comp, Subtype.image_preimage_coe,
       inter_eq_self_of_subset_right hsub] at h
 

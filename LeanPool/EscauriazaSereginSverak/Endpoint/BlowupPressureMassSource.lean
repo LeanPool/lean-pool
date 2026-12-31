@@ -65,7 +65,7 @@ theorem blowupPressure_eventually_mass_bound_pastBox
       p p₁ hp₁ hp₂ x₀ t₀ (r k) (hr k)).restrict
   have hmem : MemLp (blowupPressure x₀ t₀ (r k) p)
       (3 / 2 : ℝ≥0∞) μ := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact hk.trans_lt hB
   have hcoeff : ENNReal.ofReal (3 / 2 : ℝ) = (3 / 2 : ℝ≥0∞) := by
     rw [ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]

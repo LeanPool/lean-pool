@@ -68,7 +68,7 @@ theorem sum_prod_sgn (F : Finset ι) :
   · subst hF
     simp
   · rw [ite_eq_right hF]
-    obtain ⟨v, hv⟩ := Finset.nonempty_iff_ne_empty.2 hF
+    obtain ⟨v, hv⟩ := Finset.ne_empty_iff_nonempty.1 hF
     refine Finset.prod_eq_zero (Finset.mem_univ v) ?_
     simp [hv, sgn]
 

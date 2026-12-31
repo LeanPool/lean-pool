@@ -19,7 +19,8 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Distribution.TemperateGrowth
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
@@ -1094,7 +1095,7 @@ theorem integral_generator_eq_zero (hμ : IsSmoothLogConcave μ V κ Λ)
     ∫ x, generator (gradient V) g x ∂μ = 0 := by
   have h := hμ.toIsConvexPotential.integral_exp_smul_neg_generator hμ.integrable_exp
     (hasPolyGrowth_const (1 : ℝ)) hg
-  simp only [one_smul, fderiv_fun_const, smul_neg, integral_neg, Pi.zero_apply, zero_apply,
+  simp only [one_smul, fderiv_fun_const, smul_neg, integral_neg, zero_apply,
     zero_smul, Finset.sum_const_zero, smul_zero, integral_zero, neg_eq_zero] at h
   rw [hμ.integral_eq, h, smul_zero]
 

@@ -142,7 +142,7 @@ theorem continuous_add_secondDeriv (j k : ShellField d) :
 
 /-- The pointwise sum of two shell fields, with the summed derivative data. -/
 def add (j k : ShellField d) : ShellField d :=
-  ⟨(⟨fun x => j x + k x, j.1.1.continuous.add k.1.1.continuous⟩,
+  ⟨(⟨fun x => j x + k x, j.val.1.continuous.add k.val.1.continuous⟩,
       (⟨fun x => deriv j x + deriv k x,
           (deriv j).continuous.add (deriv k).continuous⟩,
         ⟨fun x => secondDeriv j x + secondDeriv k x,
@@ -188,7 +188,7 @@ data.  This is the finite-sum carrier required by the literal oscillation
 event of `e.Bosc.def`. -/
 def sum {ι : Type*} (s : Finset ι) (f : ι → ShellField d) : ShellField d :=
   ⟨(⟨fun x => ∑ i ∈ s, f i x,
-        continuous_finsetSum s fun i _ => (f i).1.1.continuous⟩,
+        continuous_finsetSum s fun i _ => (f i).val.1.continuous⟩,
       (⟨fun x => ∑ i ∈ s, deriv (f i) x,
           continuous_finsetSum s fun i _ => (deriv (f i)).continuous⟩,
         ⟨fun x => ∑ i ∈ s, secondDeriv (f i) x,
@@ -272,7 +272,7 @@ theorem shellIncrement_apply (omega : ShellSeq d) (n m : ℤ) (x : Vec d) :
 This is the identification the literal oscillation event `e.Bosc.def` needs. -/
 theorem shellIncrement_apply_eq_cutoff_sub (omega : CutoffSample d) {n m : ℤ}
     (hnm : n ≤ m) (x : Vec d) :
-    shellIncrement omega.1 n m x = cutoff m omega x - cutoff n omega x := by
+    shellIncrement omega.val n m x = cutoff m omega x - cutoff n omega x := by
   rw [shellIncrement_apply,
     cutoff_sub_cutoff_eq_finiteShellIncrement omega hnm x]
 

@@ -631,6 +631,52 @@ private theorem geometric_moment_ne_top {A : ℝ≥0∞} {η : ℝ}
   exact ENNReal.mul_ne_top (ENNReal.mul_ne_top hA hinv) hinv
 
 omit [IsProbabilityMeasure P] in
+private theorem lintegral_gammaSplitGoodGlobalTerm_pow
+    (S : Set ParabolicSpace) (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
+    (i j : ι) (β δ : ℝ) (N l p : ℕ)
+    (hml : AEMeasurable (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l)) P)
+    (hmr : AEMeasurable (gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l)) P) :
+      ∫⁻ ω, gammaSplitGoodGlobalTerm S M D i j β δ N l ω ^ p ∂P =
+        (∫⁻ ω, (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
+          gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) ^ p ∂P) *
+          dyadicBase N ^ (-(p : ℝ) * β) *
+          dyadicBase l ^ (-(p : ℝ) * δ) := by
+  have hpow : ∀ ω,
+      gammaSplitGoodGlobalTerm S M D i j β δ N l ω ^ p =
+        (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
+          gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) ^ p *
+          dyadicBase N ^ (-(p : ℝ) * β) *
+          dyadicBase l ^ (-(p : ℝ) * δ) := by
+    intro ω
+    unfold gammaSplitGoodGlobalTerm
+    rw [mul_pow, mul_pow]
+    have hNpow : (dyadicBase N ^ (-β)) ^ p =
+        dyadicBase N ^ (-(p : ℝ) * β) := by
+      rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+      congr 1
+      ring
+    have hLpow : (dyadicBase l ^ (-δ)) ^ p =
+        dyadicBase l ^ (-(p : ℝ) * δ) := by
+      rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+      congr 1
+      ring
+    rw [hNpow, hLpow]
+  simp_rw [hpow]
+  calc
+    _ = (∫⁻ ω, (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
+          gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) ^ p *
+          dyadicBase N ^ (-(p : ℝ) * β) ∂P) *
+          dyadicBase l ^ (-(p : ℝ) * δ) := by
+      exact lintegral_mul_const'' (μ := P)
+        (dyadicBase l ^ (-(p : ℝ) * δ))
+        (((hml.add hmr).pow_const p).mul_const _)
+    _ = _ := by
+      congr 1
+      exact lintegral_mul_const'' (μ := P)
+        (dyadicBase N ^ (-(p : ℝ) * β))
+        ((hml.add hmr).pow_const p)
+
+omit [IsProbabilityMeasure P] in
 private theorem gammaSplit_good_global_envelope_moment
     (S : Set ParabolicSpace)
     (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
@@ -708,47 +754,7 @@ private theorem gammaSplit_good_global_envelope_moment
     have hnorm : AEMeasurable
         (gammaSplitGoodGlobalTerm S M D i j β δ N l) P :=
       gammaSplitGoodGlobalTerm_aemeasurable S M D i j β δ N l hm
-    have hpow : ∀ ω,
-        gammaSplitGoodGlobalTerm S M D i j β δ N l ω ^ p =
-          (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
-            gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) ^ p *
-            dyadicBase N ^ (-(p : ℝ) * β) *
-            dyadicBase l ^ (-(p : ℝ) * δ) := by
-      intro ω
-      unfold gammaSplitGoodGlobalTerm
-      rw [mul_pow, mul_pow]
-      have hNpow : (dyadicBase N ^ (-β)) ^ p =
-          dyadicBase N ^ (-(p : ℝ) * β) := by
-        rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
-        congr 1
-        ring
-      have hLpow : (dyadicBase l ^ (-δ)) ^ p =
-          dyadicBase l ^ (-(p : ℝ) * δ) := by
-        rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
-        congr 1
-        ring
-      rw [hNpow, hLpow]
-    have hnormeq :
-        ∫⁻ ω, gammaSplitGoodGlobalTerm S M D i j β δ N l ω ^ p ∂P =
-          (∫⁻ ω, (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
-            gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) ^ p ∂P) *
-            dyadicBase N ^ (-(p : ℝ) * β) *
-            dyadicBase l ^ (-(p : ℝ) * δ) := by
-      simp_rw [hpow]
-      calc
-        _ = (∫⁻ ω, (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
-              gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) ^ p *
-              dyadicBase N ^ (-(p : ℝ) * β) ∂P) *
-              dyadicBase l ^ (-(p : ℝ) * δ) := by
-          exact lintegral_mul_const'' (μ := P)
-            (dyadicBase l ^ (-(p : ℝ) * δ))
-            (((hml.add hmr).pow_const p).mul_const _)
-        _ = _ := by
-          congr 1
-          exact lintegral_mul_const'' (μ := P)
-            (dyadicBase N ^ (-(p : ℝ) * β))
-            ((hml.add hmr).pow_const p)
-    rw [hnormeq]
+    rw [lintegral_gammaSplitGoodGlobalTerm_pow S M D i j β δ N l p hml hmr]
     calc
       _ ≤ ((2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
           (Fintype.card (gammaCell S (N + l + 1)) : ℝ≥0∞) ^ 2 * L *
@@ -856,6 +862,75 @@ private theorem gammaSplit_good_global_envelope_moment
   have hterm' := gammaSplitGoodGlobalTerm_le_envelope_mul_scale
     S M D i j β δ N l ω
   simpa [G] using hterm'
+
+omit [MeasurableSpace Ω] [IsProbabilityMeasure P] in
+private theorem gammaSplit_stepSupAnnulus_le_good_envelope_add_bad
+    (S : Set ParabolicSpace)
+    (hbox : ∀ x ∈ S, x.1 ∈ Icc (0 : ℝ) 1 ∧ ∀ j, x.2 j ∈ Icc (0 : ℝ) 1)
+    (M : Ω → Model 𝒯 parabolicSemigroup) (D : Set (ι × ι))
+    (γ C δ : ℝ) (i j : ι) (r : ℕ) (hC : 0 ≤ C) (hδ : 0 < δ)
+    (hδleft : ∀ k, 𝒯.deg j < 𝒯.deg k → 𝒯.deg k < 𝒯.deg i →
+      δ ≤ (𝒯.deg k - 𝒯.deg j) / 2)
+    (hδright : ∀ k, 𝒯.deg j < 𝒯.deg k → 𝒯.deg k < 𝒯.deg i →
+      δ ≤ (𝒯.deg i - 𝒯.deg k) / 2)
+    (hdet : ∀ i j, (i, j) ∈ D → 𝒯.deg i < γ → 𝒯.deg j < 𝒯.deg i →
+      ∀ ω x y, |(M ω).gammaMap y x (Pi.single i 1) j| ≤
+        C * parabolicSemigroup.scaleDist y x ^ (𝒯.deg i - 𝒯.deg j))
+    (hi : 𝒯.deg i < γ) (hj : 𝒯.deg j < 𝒯.deg i)
+    (G : Ω → ℝ≥0∞)
+    (hGpoint : ∀ (ω : Ω) (N l : ℕ),
+      gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
+        gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω ≤
+      G ω * dyadicBase N ^ (𝒯.deg i - 𝒯.deg j) * dyadicBase l ^ δ) :
+    let β : ℝ := 𝒯.deg i - 𝒯.deg j
+    let Bbad : ℝ≥0∞ := gammaSplitBadConstant 𝒯 D i j C r
+    ∀ (ω : Ω) (N l : ℕ),
+      gammaProductLeftStepSupAnnulus S
+          (fun x y ω => (M ω).gammaMap x y (Pi.single i 1) j) N (N + l) ω +
+        gammaProductRightStepSupAnnulus S
+          (fun x y ω => (M ω).gammaMap x y (Pi.single i 1) j) N (N + l) ω ≤
+      (G ω + Bbad) * dyadicBase N ^ β * dyadicBase l ^ δ := by
+  classical
+  intro β Bbad
+  have hbad : ∀ (ω : Ω) (N l : ℕ),
+      gammaSplitLeftBadStepSupAnnulus S M D i j N (N + l) ω +
+        gammaSplitRightBadStepSupAnnulus S M D i j N (N + l) ω ≤
+      Bbad * dyadicBase N ^ β * dyadicBase l ^ δ := by
+    intro ω N l
+    have hl := gammaSplit_leftBadStepSupAnnulus_le S hbox M D γ C hC
+      hdet i j hi hj β δ (by rfl) hδ hδleft ω N l
+    have hr' := gammaSplit_rightBadStepSupAnnulus_le S hbox M D γ C hC
+      hdet i j hi hj β δ (by rfl) hδ hδright ω N l
+    calc
+      _ ≤ (∑ k ∈ gammaBadIntermediate 𝒯 D i j,
+          ENNReal.ofReal (C ^ 2 * 24 ^ (𝒯.deg i - 𝒯.deg k) *
+            4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
+              dyadicBase l ^ δ) +
+          (∑ k ∈ gammaBadIntermediate 𝒯 D i j,
+          ENNReal.ofReal (C ^ 2 * 24 ^ (𝒯.deg k - 𝒯.deg j) *
+            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
+              dyadicBase l ^ δ) := add_le_add hl hr'
+      _ = Bbad * dyadicBase N ^ β * dyadicBase l ^ δ := by
+        dsimp [Bbad, gammaSplitBadConstant]
+        simp only [← Finset.sum_mul]
+        ring
+  intro ω N l
+  have hl := gammaSplit_leftStepSupAnnulus_le S M D i j N (N + l) ω hj
+  have hr' := gammaSplit_rightStepSupAnnulus_le S M D i j N (N + l) ω hj
+  calc
+    _ ≤ (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
+        gammaSplitLeftBadStepSupAnnulus S M D i j N (N + l) ω) +
+        (gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω +
+        gammaSplitRightBadStepSupAnnulus S M D i j N (N + l) ω) :=
+      add_le_add hl hr'
+    _ = (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
+        gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) +
+        (gammaSplitLeftBadStepSupAnnulus S M D i j N (N + l) ω +
+        gammaSplitRightBadStepSupAnnulus S M D i j N (N + l) ω) := by ring
+    _ ≤ G ω * dyadicBase N ^ β * dyadicBase l ^ δ +
+        Bbad * dyadicBase N ^ β * dyadicBase l ^ δ :=
+      add_le_add (hGpoint ω N l) (hbad ω N l)
+    _ = _ := by ring
 
 /-! The following finite-sector coordinate theorem is the interface used by the
 compact assembly.  Its deterministic branch is pathwise, while its
@@ -989,51 +1064,8 @@ theorem gammaSplit_unit_coordinate_envelope
   obtain ⟨G, hGmeas, KG, hKG, hGmoment, hKGformula, hGpoint⟩ :=
     gammaSplit_good_global_envelope_moment S M D i j β κ δ hr
       hδ hreserveκ hreserveδ hm hLleft hLright hleft hright
-  have hbad : ∀ (ω : Ω) (N l : ℕ),
-      gammaSplitLeftBadStepSupAnnulus S M D i j N (N + l) ω +
-        gammaSplitRightBadStepSupAnnulus S M D i j N (N + l) ω ≤
-      Bbad * dyadicBase N ^ β * dyadicBase l ^ δ := by
-    intro ω N l
-    have hl := gammaSplit_leftBadStepSupAnnulus_le S hbox M D γ C hC
-      hdet i j hi hj β δ (by rfl) hδ hδleft ω N l
-    have hr' := gammaSplit_rightBadStepSupAnnulus_le S hbox M D γ C hC
-      hdet i j hi hj β δ (by rfl) hδ hδright ω N l
-    calc
-      _ ≤ (∑ k ∈ gammaBadIntermediate 𝒯 D i j,
-          ENNReal.ofReal (C ^ 2 * 24 ^ (𝒯.deg i - 𝒯.deg k) *
-            4 ^ (𝒯.deg k - 𝒯.deg j)) * dyadicBase N ^ β *
-              dyadicBase l ^ δ) +
-          (∑ k ∈ gammaBadIntermediate 𝒯 D i j,
-          ENNReal.ofReal (C ^ 2 * 24 ^ (𝒯.deg k - 𝒯.deg j) *
-            4 ^ (𝒯.deg i - 𝒯.deg k)) * dyadicBase N ^ β *
-              dyadicBase l ^ δ) := add_le_add hl hr'
-      _ = Bbad * dyadicBase N ^ β * dyadicBase l ^ δ := by
-        dsimp [Bbad, gammaSplitBadConstant]
-        simp only [← Finset.sum_mul]
-        ring
-  have hGfull : ∀ (ω : Ω) (N l : ℕ),
-      gammaProductLeftStepSupAnnulus S
-          (fun x y ω => (M ω).gammaMap x y (Pi.single i 1) j) N (N + l) ω +
-        gammaProductRightStepSupAnnulus S
-          (fun x y ω => (M ω).gammaMap x y (Pi.single i 1) j) N (N + l) ω ≤
-      (G ω + Bbad) * dyadicBase N ^ β * dyadicBase l ^ δ := by
-    intro ω N l
-    have hl := gammaSplit_leftStepSupAnnulus_le S M D i j N (N + l) ω hj
-    have hr' := gammaSplit_rightStepSupAnnulus_le S M D i j N (N + l) ω hj
-    calc
-      _ ≤ (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
-          gammaSplitLeftBadStepSupAnnulus S M D i j N (N + l) ω) +
-          (gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω +
-          gammaSplitRightBadStepSupAnnulus S M D i j N (N + l) ω) :=
-        add_le_add hl hr'
-      _ = (gammaSplitLeftGoodStepSupAnnulus S M D i j N (N + l) ω +
-          gammaSplitRightGoodStepSupAnnulus S M D i j N (N + l) ω) +
-          (gammaSplitLeftBadStepSupAnnulus S M D i j N (N + l) ω +
-          gammaSplitRightBadStepSupAnnulus S M D i j N (N + l) ω) := by ring
-      _ ≤ G ω * dyadicBase N ^ β * dyadicBase l ^ δ +
-          Bbad * dyadicBase N ^ β * dyadicBase l ^ δ :=
-        add_le_add (hGpoint ω N l) (hbad ω N l)
-      _ = _ := by ring
+  have hGfull := gammaSplit_stepSupAnnulus_le_good_envelope_add_bad S hbox M D γ C δ i j r
+    hC hδ hδleft hδright hdet hi hj G hGpoint
   obtain ⟨A0, hA0meas, KA, hKAtop, hA0moment, hKAeq, hA0eq, hA0point⟩ :=
     gammaSplit_cell_envelope_moment S hbox M D γ κ C hr
       (by omega : r ≤ q) hκ hC

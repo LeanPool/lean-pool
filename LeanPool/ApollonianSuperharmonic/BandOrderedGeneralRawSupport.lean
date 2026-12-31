@@ -656,13 +656,9 @@ theorem BandOrderedGeneralRawSupport
     let f3 := cert.modifiedFaceEquivalence.symm ⟨.I3, 0, 0⟩
     let z1 := cert.unmodified.core.rho (cert.unmodified.faceEquiv.symm ⟨.I1, 0, 0⟩)
     let z3 := cert.unmodified.core.rho (cert.unmodified.faceEquiv.symm ⟨.I3, 0, 0⟩)
-    have translation_zero (U : ProtoTile) : TileTranslation U 0 = U :=
-        TileTranslationProperties.zero U
-    have htileA : cert.modified.tile a =
-        TileCellComplement (cert.P 0 true) cert.O := RawSupportGeometry.htileAAt155 q cfg C₀ T
-            cert translation_zero
-    have htileC : cert.modified.tile c = cert.P 1 true := RawSupportGeometry.htileC q cfg C₀ T
-        cert translation_zero
+    have translation_zero := TileTranslationProperties.zero
+    have htileA := RawSupportGeometry.htileAAt155 q cfg C₀ T cert translation_zero
+    have htileC := RawSupportGeometry.htileC q cfg C₀ T cert translation_zero
     have hac : a ≠ c := by decide
     have hadj : cert.modified.plane.adjacent a c :=
       (cert.modified_adjacency a c).mpr (.AC 0 0)
@@ -677,10 +673,11 @@ theorem BandOrderedGeneralRawSupport
     have hpair : (f1 = f ∧ f3 = g) ∨ (f1 = g ∧ f3 = f) := PairAssignmentFacts.assignment
         (cert.modifiedFaceEquivalence.symm ⟨.I1, 0, 0⟩) (cert.modifiedFaceEquivalence.symm ⟨.I3,
         0, 0⟩) f g hf1 hf3 hf13
-    have hrho1 : cert.modified.rho f1 = z1 := cert.modified_face_points _
+    have hrho1 : cert.modified.rho f1 =
+        cert.unmodified.core.rho (cert.unmodified.faceEquiv.symm ⟨.I1, 0, 0⟩) :=
+      cert.modified_face_points _
     have hrho3 : cert.modified.rho f3 = z3 := cert.modified_face_points _
-    have hend : cert.modified.rho f ≠ cert.modified.rho g := RawSupportGeometry.hend q cfg C₀ T
-        cert f g hpath
+    have hend := RawSupportGeometry.hend q cfg C₀ T cert f g hpath
     have hz13 : z1 ≠ z3 := RawSupportGeometry.hz13 q cfg C₀ T cert f g hpair hrho1 hrho3 hend
     have hcomplete :
         SimpleGridPathBetween
@@ -697,37 +694,18 @@ theorem BandOrderedGeneralRawSupport
     have hz1Q : z1 ∈ FootprintVertices (cert.Q 1 true) := cert.inner_first.1
     have hz3Q : z3 ∈ FootprintVertices (cert.Q 1 true) := cert.inner_third.1
     have hz3C : z3 ∈ FootprintVertices (cert.P 1 true) := cert.inner_third.2
-    have hz1C : z1 ∈ FootprintVertices (cert.P 1 true) := RawSupportGeometry.hz1C q cfg C₀ T cert
-        htileC hrho1
-    have hQne : (cert.Q 1 true).cells.Nonempty := RawSupportGeometry.hQne q cfg C₀ T cert hz13
-        hz1Q hz3Q
+    have hz1C := RawSupportGeometry.hz1C q cfg C₀ T cert htileC hrho1
+    have hQne := RawSupportGeometry.hQne q cfg C₀ T cert hz13 hz1Q hz3Q
     have hCne : (cert.P 1 true).cells.Nonempty :=
       (LatticeTileGridStructure _ (cert.parent_lattice 1 true)).1.1
-    have hQC : Disjoint (cert.Q 1 true).cells (cert.P 1 true).cells ∧
-        SimpleGridPath
-          (BoundaryFootprintVertices (cert.Q 1 true) ∩
-            BoundaryFootprintVertices (cert.P 1 true))
-          (BoundaryFootprintEdges (cert.Q 1 true) ∩
-            BoundaryFootprintEdges (cert.P 1 true)) := RawSupportGeometry.hQC q cfg C₀ T cert
-                hQne hCne
-    have raw_incident (U : ProtoTile) (z : GaussianInt)
-        (hne : U.cells.Nonempty) (hz : z ∈ FootprintVertices U) :
-        ∃ j : Fin 4, LatticeVertexIncidentCell z j ∈ U.cells := RawSupportGeometry.raw_incident U
-            z hne hz
-    have raw_boundary (z : GaussianInt)
-        (hQ : z ∈ FootprintVertices (cert.Q 1 true))
-        (hC : z ∈ FootprintVertices (cert.P 1 true)) :
-        z ∈ BoundaryFootprintVertices (cert.Q 1 true) ∩
-          BoundaryFootprintVertices (cert.P 1 true) := RawSupportGeometry.raw_boundary q cfg C₀ T
-              cert hQne hCne hQC raw_incident z hQ hC
+    have hQC := RawSupportGeometry.hQC q cfg C₀ T cert hQne hCne
+    have raw_incident := RawSupportGeometry.raw_incident
+    have raw_boundary := RawSupportGeometry.raw_boundary q cfg C₀ T cert hQne hCne hQC raw_incident
     obtain ⟨w, hwhead, hwlast, hwvertices, hwedges⟩ :=
       P3161T2PathSubwalk hQC.2 z1 z3
         (raw_boundary z1 hz1Q hz1C) (raw_boundary z3 hz3Q hz3C)
-    have boundary_edge_footprint (U : ProtoTile) (e : Finset GaussianInt)
-        (he : e ∈ BoundaryFootprintEdges U) : e ∈ FootprintEdges U :=
-            BoundaryFootprintInclusion.boundaryEdge U e he
-    have hQO : Disjoint (cert.Q 1 true).cells cert.O.cells := RawSupportGeometry.hQO q cfg C₀ T
-        cert hQne
+    have boundary_edge_footprint := BoundaryFootprintInclusion.boundaryEdge
+    have hQO := RawSupportGeometry.hQO q cfg C₀ T cert hQne
     have hsupportEdges : ∀ x y : GaussianInt, ∀ l r : List GaussianInt,
         w = l ++ x :: y :: r →
         {x, y} ∈ FootprintEdges (TileCellComplement (cert.P 0 true) cert.O) ∩
@@ -741,24 +719,16 @@ theorem BandOrderedGeneralRawSupport
     have hOB : cert.O.cells ⊆ (cert.P 0 false).cells := RawSupportGeometry.hOB q cfg C₀ T cert
     have hsep := (BandOriginalPairSeparation cert.P cert.O cert.u cert.v
       hOA hOB cert.partition).2
-    have hCA : Disjoint (cert.P 1 true).cells (cert.P 0 true).cells := RawSupportGeometry.hCA q
-        cfg C₀ T cert translation_zero hsep
-    have hCB : Disjoint (cert.P 1 true).cells (cert.P 0 false).cells := RawSupportGeometry.hCB q
-        cfg C₀ T cert translation_zero hsep
-    have hisolated : ∀ z ∈ CellSupportedFootprintVertices cert.O,
-        ∀ cell : GaussianInt, z ∈ FootprintVertices (⟨{cell}, cell⟩ : ProtoTile) →
-          cell ∈ (cert.P 0 true).cells ∨ cell ∈ (cert.P 0 false).cells :=
-              RawSupportGeometry.hisolated q cfg C₀ T cert translation_zero
+    have hCA := RawSupportGeometry.hCA q cfg C₀ T cert translation_zero hsep
+    have hCB := RawSupportGeometry.hCB q cfg C₀ T cert translation_zero hsep
+    have hisolated := RawSupportGeometry.hisolated q cfg C₀ T cert translation_zero
     have hdeletedNe : (TileCellComplement (cert.P 0 true) cert.O).cells.Nonempty :=
       (LatticeTileGridStructure _ cert.precursor_complement_lattice.1).1.1
     have hretain := (FootprintDeletionRetention (cert.P 0 true) (cert.P 0 false)
       cert.O (cert.P 1 true) hOA hisolated hCA hCB).2.2
         (Or.inr ⟨hdeletedNe, hCne⟩)
     intro z hz
-    have hzmodified : z ∈ FootprintVertices
-        (TileCellComplement (cert.P 0 true) cert.O) ∩
-          FootprintVertices (cert.P 1 true) := RawSupportGeometry.hzmodified q cfg C₀ T cert
-              hretain z hz
+    have hzmodified := RawSupportGeometry.hzmodified q cfg C₀ T cert hretain z hz
     refine ⟨?_, hz.2⟩
     have hzboundary := (hwvertices z (hexhaust z hzmodified)).1
     simp only [BoundaryFootprintVertices, ite_eq_left hQne, Set.mem_ofPred_eq] at hzboundary
@@ -778,13 +748,9 @@ theorem BandOrderedGeneralRawSupport
     let b : PeriodicSubtileIndex := ⟨.B, 0, 0⟩
     let f1 := cert.modifiedFaceEquivalence.symm ⟨.I1, 0, 0⟩
     let f2 := cert.modifiedFaceEquivalence.symm ⟨.I2, 0, 0⟩
-    have translation_zero (U : ProtoTile) : TileTranslation U 0 = U :=
-        TileTranslationProperties.zero U
-    have htileA : cert.modified.tile a =
-        TileCellComplement (cert.P 0 true) cert.O := RawSupportGeometry.htileAAt155 q cfg C₀ T
-            cert translation_zero
-    have htileB : cert.modified.tile b = cert.P 0 false := RawSupportGeometry.htileB q cfg C₀ T
-        cert translation_zero
+    have translation_zero := TileTranslationProperties.zero
+    have htileA := RawSupportGeometry.htileAAt155 q cfg C₀ T cert translation_zero
+    have htileB := RawSupportGeometry.htileB q cfg C₀ T cert translation_zero
     have hab : a ≠ b := by decide
     have hadj : cert.modified.plane.adjacent a b :=
       (cert.modified_adjacency a b).mpr (.AB 0 0)
@@ -814,8 +780,7 @@ theorem BandOrderedGeneralRawSupport
             (FootprintVertices (cert.Q 2 true) ∩ FootprintVertices (cert.S 1 false)) :=
                 RawSupportGeometry.hmodifiedSupport q cfg C₀ T cert htileA htileB hraw hexhaust
     have hAne : (cert.P 0 true).cells.Nonempty := RawSupportGeometry.hAne q cfg C₀ T cert
-    have hdeletedNe : (TileCellComplement (cert.P 0 true) cert.O).cells.Nonempty :=
-        RawSupportGeometry.hdeletedNeAt478 q cfg C₀ T cert
+    have hdeletedNe := RawSupportGeometry.hdeletedNeAt478 q cfg C₀ T cert
     intro z hz
     rw [← cert.precursor_eq]
     by_cases hzO : z ∈ FootprintVertices cert.O

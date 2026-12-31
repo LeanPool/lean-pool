@@ -132,7 +132,7 @@ private theorem mass_bounds
     have him : (Subtype.val : Q' → Fin n → ℝ) '' Radon.closedBallIn Q' x (2 * r) = K :=
       Set.image_preimage_eq_of_subset fun y hy => ⟨⟨y, hs hy⟩, rfl⟩
     have hme : MeasurableEmbedding (Subtype.val : Q' → Fin n → ℝ) :=
-      MeasurableEmbedding.subtype_coe Q'.isOpen.measurableSet
+      MeasurableEmbedding.subtypeVal Q'.isOpen.measurableSet
     unfold ballMass ρ energyMeasure
     rw [measureReal_def, hme.comap_apply, him, withDensity_apply _ hK.measurableSet,
       ← integral_add hf he]

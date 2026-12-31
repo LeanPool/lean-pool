@@ -67,17 +67,18 @@ theorem linear_projection_filtered_finrank_le {K σ τ : Type*} [Field K]
     [Finite σ] [Finite τ]
     (I : Ideal (MvPolynomial τ K)) (a : σ → MvPolynomial τ K)
     (ha : ∀ i, (a i).totalDegree ≤ 1) (M : ℕ) :
-    Module.finrank K (filteredCoordinateSpace (RingHom.ker (projectionCoordinateMap I a)) M) ≤
+    Module.finrank K
+        (filteredCoordinateSpace (RingHom.ker (projectionCoordinateMap I a).toRingHom) M) ≤
       Module.finrank K (filteredCoordinateSpace I M) := by
   classical
   let := Fintype.ofFinite σ
   let := Fintype.ofFinite τ
   let ψ := projectionCoordinateMap I a
   let φ := Ideal.kerLiftAlg ψ
-  let V := filteredCoordinateSpace (RingHom.ker ψ) M
+  let V := filteredCoordinateSpace (RingHom.ker ψ.toRingHom) M
   have hmem (v : V) : φ v.val ∈ filteredCoordinateSpace I M := by
     obtain ⟨f, hf, he⟩ := Submodule.mem_map.mp v.property
-    change (Ideal.Quotient.mk (RingHom.ker ψ)) f = v.val at he
+    change (Ideal.Quotient.mk (RingHom.ker ψ.toRingHom)) f = v.val at he
     rw [← he]
     exact projectionCoordinateMap_filtered I a ha f ((mem_restrictTotalDegree _ _ _).mp hf)
   let T : V →ₗ[K] filteredCoordinateSpace I M :=

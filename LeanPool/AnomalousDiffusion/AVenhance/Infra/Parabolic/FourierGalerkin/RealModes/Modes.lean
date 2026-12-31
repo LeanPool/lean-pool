@@ -334,14 +334,14 @@ theorem Modes.integral_im_mul_re (k l : Fin 2 → ℤ) :
 /-- The ordered integer frequency of a positive representative. -/
 def representativeFrequency {N : ℕ}
     (p : {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives N}) : Fin 2 → ℤ :=
-  pairFrequency p.1
+  pairFrequency p.val
 
 theorem representativeFrequency_mem_box {N : ℕ}
     (p : {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives N}) :
     frequencyPair (representativeFrequency p) ∈ symmetricFrequencyBox N := by
-  have hp := (mem_positiveFrequencyRepresentatives p.2).1
-  have hpair : frequencyPair (pairFrequency p.1) = p.1 := by
-    rcases p.1 with ⟨a, b⟩
+  have hp := (mem_positiveFrequencyRepresentatives p.property).1
+  have hpair : frequencyPair (pairFrequency p.val) = p.val := by
+    rcases p.val with ⟨a, b⟩
     simp [frequencyPair, pairFrequency]
   simpa [representativeFrequency, hpair] using hp
 
@@ -355,11 +355,11 @@ theorem representativeFrequency_ne_neg {N : ℕ}
     (p q : {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives N}) :
     representativeFrequency p ≠ -representativeFrequency q := by
   intro h
-  have hpq : p.1 = -q.1 := by
+  have hpq : p.val = -q.val := by
     apply Modes.pairFrequency_injective
     simpa [representativeFrequency, pairFrequency_neg] using h
-  have hneg : -q.1 ∈ positiveFrequencyRepresentatives N := by rw [← hpq]; exact p.2
-  exact positiveFrequencyRepresentatives_neg_not q.2 hneg
+  have hneg : -q.val ∈ positiveFrequencyRepresentatives N := by rw [← hpq]; exact p.property
+  exact positiveFrequencyRepresentatives_neg_not q.property hneg
 
 /-- The finite real Fourier index: one constant mode and a cosine/sine pair for each representative.
 `Bool.false` selects cosine and `Bool.true` selects sine. -/
@@ -433,13 +433,13 @@ theorem representativeFrequency_ne_zero {N : ℕ}
   have hzero : pairFrequency (0, 0) = 0 := by
     funext i
     fin_cases i <;> simp [pairFrequency]
-  have hp : pairFrequency p.1 = pairFrequency (0, 0) := by
+  have hp : pairFrequency p.val = pairFrequency (0, 0) := by
     calc
-      pairFrequency p.1 = 0 := hz
+      pairFrequency p.val = 0 := hz
       _ = pairFrequency (0, 0) := hzero.symm
-  have hp0 : p.1 = (0, 0) := Modes.pairFrequency_injective hp
+  have hp0 : p.val = (0, 0) := Modes.pairFrequency_injective hp
   exact positiveFrequencyPair_ne_zero
-    (mem_positiveFrequencyRepresentatives p.2).2 hp0
+    (mem_positiveFrequencyRepresentatives p.property).2 hp0
 
 theorem Modes.representativeFrequency_eq_iff {N : ℕ}
     (p q : {p : ℤ × ℤ // p ∈ positiveFrequencyRepresentatives N}) :

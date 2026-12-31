@@ -52,7 +52,8 @@ def idealFn (x : Idele K) : (FracIdeal K)ˣ :=
 open scoped Classical in
 lemma count_idealFn (x : Idele K) (v : FinPlace K) :
     count K v (idealFn x).val = v.ord (x (.fin v)) :=
-  count_finprod K v _ ((Place.eventually_iff_fin.mp x.2).mono fun _ hv => mem_subgroup_ord.mpr hv)
+  count_finprod K v _ ((Place.eventually_iff_fin.mp x.property).mono fun _ hv =>
+      mem_subgroup_ord.mpr hv)
 
 open scoped Classical in
 /-- Ideal from valuations. -/
@@ -353,7 +354,7 @@ instance : DiscreteTopology (principal K) := by
       intro v
       change 0 ∈ U v
       cases v <;> simp [U]
-  exact he ▸ ho.preimage continuous_subtype_val
+  exact he ▸ ho.preimage continuous_subtypeVal
 
 end Adele
 
@@ -363,7 +364,7 @@ open scoped Classical in
 instance : DiscreteTopology (diag (K := K)).range := by
   let f (x : (diag (K := K)).range) : Adele.principal K :=
     ⟨toAdele x, by obtain ⟨_, a, rfl⟩ := x; exact ⟨_, (toAdele_diag a).symm⟩⟩
-  have hc : Continuous f := (continuous_toAdele.comp continuous_subtype_val).subtype_mk _
+  have hc : Continuous f := (continuous_toAdele.comp continuous_subtypeVal).subtype_mk _
   have hi : Function.Injective f :=
     fun _ _ e => Subtype.ext (toAdele_injective (congrArg Subtype.val e))
   apply discreteTopology_of_isOpen_singleton_one

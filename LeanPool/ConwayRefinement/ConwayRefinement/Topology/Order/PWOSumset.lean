@@ -150,8 +150,8 @@ theorem IsPWO.finite_sub_mem {B C : Set ℝ} (hB : B.IsPWO) (hC : C.IsPWO) (γ :
   set e := hinf.natEmbedding with he
   set u : ℕ → ℝ := fun n ↦ (e n : ℝ) with hu
   have huInj : Function.Injective u := fun m n hmn ↦ e.injective (Subtype.ext hmn)
-  have huB : ∀ n, u n ∈ B := fun n ↦ (e n).2.1
-  have huC : ∀ n, γ - u n ∈ C := fun n ↦ (e n).2.2
+  have huB : ∀ n, u n ∈ B := fun n ↦ (e n).property.1
+  have huC : ∀ n, γ - u n ∈ C := fun n ↦ (e n).property.2
   obtain ⟨g, hg⟩ := hB.exists_monotone_subseq huB
   set v : ℕ → ℝ := fun n ↦ u (g n) with hv
   have hvMono : Monotone v := fun _ _ hmn ↦ hg hmn

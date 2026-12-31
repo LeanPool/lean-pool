@@ -120,9 +120,9 @@ noncomputable def tgame (z : BitStr) : TailoredGame (Answers (V.B z)) where
   μ := (V.toPoly.game z).μ
   μ_nonneg := (V.toPoly.game z).μ_nonneg
   μ_sum_one := (V.toPoly.game z).μ_sum_one
-  lenR x := V.lenOf z x.1 false
-  lenL x := V.lenOf z x.1 true
-  cons x y := V.consOf z x.1 y.1
+  lenR x := V.lenOf z x.val false
+  lenL x := V.lenOf z x.val true
+  cons x y := V.consOf z x.val y.val
 
 /-- **Efficiency** on the input `z` (II:1505, clause (1)): the sampler's clause of
 `PolyVerifier.Efficient`, and the calculator and the processor halting within `P` of the total

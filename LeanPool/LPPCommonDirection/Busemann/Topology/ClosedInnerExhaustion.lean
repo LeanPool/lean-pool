@@ -47,7 +47,7 @@ theorem exists_closed_inner_exhaustion_of_isOpen
     intro m n hmn x hx
     change a ^ m ≤ Metric.infEDist x Uᶜ at hx
     change a ^ n ≤ Metric.infEDist x Uᶜ
-    exact (pow_le_pow_right_of_le_one' ha_lt_one.le hmn).trans hx
+    exact (pow_le_pow_right_of_le_one ha_lt_one.le hmn).trans hx
   have hpow := ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one ha_lt_one
   let G : ℕ → Set X := fun n => {x | a ^ n < Metric.infEDist x Uᶜ}
   have hGOpen (n : ℕ) : IsOpen (G n) := by

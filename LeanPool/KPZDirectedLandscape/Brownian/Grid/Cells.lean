@@ -35,7 +35,7 @@ Use distance zero if no such site exists. -/
     (d : ℝ≥0) (a : ℝ) (J : Finset ℝ) (x : J) : ℝ≥0 := by
   classical
   refine ⟨(d : ℝ) * (|(x : ℝ) - a| - gridPredecessorDistance a J x), ?_⟩
-  apply mul_nonneg d.property
+  apply mul_nonneg d.val_nonneg
   apply sub_nonneg.mpr
   unfold gridPredecessorDistance
   apply Finset.max'_le

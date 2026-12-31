@@ -163,10 +163,10 @@ def weightedSplitTraceTorusCurveLeftInversionEquiv
     (alpha beta : K) (d e : ℕ) :
     WeightedSplitTraceTorusCurve alpha beta d e ≃
       WeightedSplitTraceTorusCurve alpha beta d e where
-  toFun z := ⟨(z.1.1⁻¹, z.1.2),
-    (splitTraceCurveEquation_left_inv_iff alpha beta d e z.1.1 z.1.2).2 z.2⟩
-  invFun z := ⟨(z.1.1⁻¹, z.1.2),
-    (splitTraceCurveEquation_left_inv_iff alpha beta d e z.1.1 z.1.2).2 z.2⟩
+  toFun z := ⟨(z.val.1⁻¹, z.val.2),
+    (splitTraceCurveEquation_left_inv_iff alpha beta d e z.val.1 z.val.2).2 z.property⟩
+  invFun z := ⟨(z.val.1⁻¹, z.val.2),
+    (splitTraceCurveEquation_left_inv_iff alpha beta d e z.val.1 z.val.2).2 z.property⟩
   left_inv z := by ext <;> simp
   right_inv z := by ext <;> simp
 
@@ -175,12 +175,12 @@ def weightedSplitTraceTorusCurveRightInversionEquiv
     (alpha beta : K) (d e : ℕ) :
     WeightedSplitTraceTorusCurve alpha beta d e ≃
       WeightedSplitTraceTorusCurve beta alpha d e where
-  toFun z := ⟨(z.1.1, z.1.2⁻¹),
+  toFun z := ⟨(z.val.1, z.val.2⁻¹),
     (splitTraceCurveEquation_right_inv_iff_swapped
-      beta alpha d e z.1.1 z.1.2).2 z.2⟩
-  invFun z := ⟨(z.1.1, z.1.2⁻¹),
+      beta alpha d e z.val.1 z.val.2).2 z.property⟩
+  invFun z := ⟨(z.val.1, z.val.2⁻¹),
     (splitTraceCurveEquation_right_inv_iff_swapped
-      alpha beta d e z.1.1 z.1.2).2 z.2⟩
+      alpha beta d e z.val.1 z.val.2).2 z.property⟩
   left_inv z := by ext <;> simp
   right_inv z := by ext <;> simp
 
@@ -436,20 +436,20 @@ def affineSplitTraceCoverZerosEquivBiprojectiveOffBoundary
         splitTraceBiprojectiveAffineBoundary K alpha beta d e) :=
   Equiv.ofBijective
     (fun z =>
-      ⟨(some z.1.1, some z.1.2), by
+      ⟨(some z.val.1, some z.val.2), by
         rw [Finset.mem_sdiff]
         constructor
         · rw [splitTraceBiprojectiveZeros, Finset.mem_filter]
           refine ⟨Finset.mem_univ _, ?_⟩
           rw [splitTraceBiprojectiveValue_affine]
-          exact (mem_affineSplitTraceCoverZeros_iff K alpha beta d e z.1).mp z.2
+          exact (mem_affineSplitTraceCoverZeros_iff K alpha beta d e z.val).mp z.property
         · simp [splitTraceBiprojectiveAffineBoundary]⟩)
     ⟨by
       intro z w h
       apply Subtype.ext
       apply Prod.ext
-      · exact Option.some.inj (congrArg (fun q => q.1.1) h)
-      · exact Option.some.inj (congrArg (fun q => q.1.2) h), by
+      · exact Option.some.inj (congrArg (fun q => q.val.1) h)
+      · exact Option.some.inj (congrArg (fun q => q.val.2) h), by
       rintro ⟨⟨x, y⟩, hxy⟩
       rcases Finset.mem_sdiff.mp hxy with ⟨hzero, hnotBoundary⟩
       cases x with

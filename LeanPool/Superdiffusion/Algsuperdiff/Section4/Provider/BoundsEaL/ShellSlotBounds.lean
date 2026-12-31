@@ -98,7 +98,7 @@ variable {d : ℕ}
 def headLayerSum (m k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d) : ℝ :=
   ∑ i ∈ Finset.Ioc (k - 2) m,
     Support.shellW1InfGradNorm k
-      (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 i))
+      (ShellField.translate (Support.triadicLatticePoint k v) (omega.val i))
 
 /-- The tail block of the layer expansion at the cube `3^k v + □_k`: the layers
 `i ∈ (m, L]`, i.e. the `k > m` block.  This is the ONLY carrier of `L` in the
@@ -106,7 +106,7 @@ whole majorant. -/
 def tailLayerSum (m k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d) (L : ℤ) : ℝ :=
   ∑ i ∈ Finset.Ioc m L,
     Support.shellW1InfGradNorm k
-      (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 i))
+      (ShellField.translate (Support.triadicLatticePoint k v) (omega.val i))
 
 theorem headLayerSum_nonneg (m k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d) :
     0 ≤ headLayerSum m k v omega :=
@@ -117,7 +117,7 @@ theorem headLayerSum_nonneg (m k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.Cuto
 def tailLayerTerm (m k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d) (i : ℤ) : ℝ :=
   if m < i then
     Support.shellW1InfGradNorm k
-      (ShellField.translate (Support.triadicLatticePoint k v) (omega.1 i))
+      (ShellField.translate (Support.triadicLatticePoint k v) (omega.val i))
   else 0
 
 theorem tailLayerTerm_nonneg (m k : ℤ) (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d)
@@ -167,7 +167,7 @@ theorem gradientW1Infinity_step3Shell_le_head_add_tail (M : ABKModel d) {L m : �
     (Support.fluxIncrementAverage M L m (originCube d m) omega)
     (matTranspose_fluxIncrementAverage M L m (originCube d m) omega)) ?_
   refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg (by norm_num) _)
-  exact Support.shellW1InfGradNorm_translate_shellIncrement_split R.scale R.index omega.1
+  exact Support.shellW1InfGradNorm_translate_shellIncrement_split R.scale R.index omega.val
     h2m hmL
 
 /-- **The `L`-free gradient slot**, at a caller-supplied tail gauge `T`. -/
@@ -218,10 +218,10 @@ private theorem triadicLatticePoint_zero (k : ℤ) :
 origin cube of scale `m`, by the same triangle inequality. -/
 theorem shellW1InfGradNorm_shellIncrement_le_tailLayerSum (omega : Cutoff.CutoffSample d)
     (m L : ℤ) :
-    Support.shellW1InfGradNorm m (shellIncrement omega.1 m L) ≤
+    Support.shellW1InfGradNorm m (shellIncrement omega.val m L) ≤
       tailLayerSum m m (0 : Fin d → ℤ) omega L := by
   have hbase := Support.shellW1InfGradNorm_translate_shellIncrement_le m
-    (0 : Fin d → ℤ) omega.1 m L
+    (0 : Fin d → ℤ) omega.val m L
   rw [triadicLatticePoint_zero, shellField_translate_zero] at hbase
   refine le_trans hbase (le_of_eq (Finset.sum_congr rfl fun i _ => ?_))
   rw [triadicLatticePoint_zero, shellField_translate_zero]
@@ -237,7 +237,7 @@ theorem valueL2_step3Shell_le_head_add_tail (M : ABKModel d) {L m : ℤ}
     (step3Shell M L m R hle omega).valueL2 ≤
       Cutoff.localCubeControl R.scale
           (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-            (shellIncrement omega.1 (R.scale - 2) m)) +
+            (shellIncrement omega.val (R.scale - 2) m)) +
         centeringConst d *
           ((3 : ℝ) ^ (2 * m) * tailLayerSum m m (0 : Fin d → ℤ) omega L) := by
   have hCeq := fluxIncrementAverage_eq_cubeAverageMat M hmL (originCube d m) omega
@@ -246,9 +246,9 @@ theorem valueL2_step3Shell_le_head_add_tail (M : ABKModel d) {L m : ℤ}
   have hstep : (step3Shell M L m R hle omega).valueL2 ≤
       Cutoff.localCubeControl R.scale
           (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-            (shellIncrement omega.1 (R.scale - 2) m)) +
+            (shellIncrement omega.val (R.scale - 2) m)) +
         centeringConst d *
-          ((3 : ℝ) ^ (2 * m) * Support.shellW1InfGradNorm m (shellIncrement omega.1 m L)) := by
+          ((3 : ℝ) ^ (2 * m) * Support.shellW1InfGradNorm m (shellIncrement omega.val m L)) := by
     rw [step3Shell, centeredShellUnitCube_congr_const M R hle omega
       (matTranspose_fluxIncrementAverage M L m (originCube d m) omega)
       (matTranspose_cubeAverageMat_shellIncrement M hmL omega) hCeq]
@@ -265,7 +265,7 @@ def lFreeValueSlot (m : ℤ) (T : ℤ → (Fin d → ℤ) → Cutoff.CutoffSampl
     (R : TriadicCube d) (omega : Cutoff.CutoffSample d) : ℝ :=
   Cutoff.localCubeControl R.scale
       (ShellField.translate (Support.triadicLatticePoint R.scale R.index)
-        (shellIncrement omega.1 (R.scale - 2) m)) +
+        (shellIncrement omega.val (R.scale - 2) m)) +
     centeringConst d * ((3 : ℝ) ^ (2 * m) * T m (0 : Fin d → ℤ) omega)
 
 /-- **The value slot bound, `L`-free.** -/

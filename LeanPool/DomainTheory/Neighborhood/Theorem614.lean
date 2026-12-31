@@ -7,7 +7,6 @@ module
 
 public import LeanPool.DomainTheory.Neighborhood.Definition613
 import LeanPool.DomainTheory.Neighborhood.Theorem69
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod
@@ -360,7 +359,7 @@ with a strict
 structure map, there is a homomorphism `𝒟 → B`. -/
 theorem nonempty_algHom (s : Setup.{w}) (B : TAlgebra s.T) (hk : IsStrict B.str) :
     Nonempty (AlgHom (colimAlg s) B) :=
-  (nonempty_strict_algHom s B hk).map (·.1)
+  (nonempty_strict_algHom s B hk).map (·.val)
 
 /-! ### The projection chain `ρₙ = iₙ ∘ jₙ` and `⋃ₙ ρₙ = I_𝒟` -/
 

@@ -53,7 +53,7 @@ def IsFiniteTypeAt := (A.valuation ℓ = 1 → ∀ᶠ s in nhds 1, s ∈ inertia
 
 /-- P kills s at A: P(r(s)) = 0 if ℓ is a unit at A, and `IsKilledBy` holds for every Weil
 pair (s, k) along every embedding in ℚBar_ℓ inducing A. -/
-def PolyKillsAt s P := (A.valuation ℓ = 1 → Polynomial.aeval (r s).1 P = 0) ∧
+def PolyKillsAt s P := (A.valuation ℓ = 1 → Polynomial.aeval (r s).val P = 0) ∧
   ∀ [L : PadicPlaceEmbedding ..] ⦃h k⦄, IsWeilPair (L.toGp ⟨s, h⟩) k →
   IsKilledBy (decompRep r A) ⟨s, h⟩ k P
 
@@ -80,9 +80,10 @@ variable {ℓ : _} [ThePrime ℓ] {E : _} [Field E] [Algebra E Ω] {A : _} [h :
 
 /-- For s in the decomposition group of A and j = h.toGp, the map to Gal(ℚBar_ℓ/ℚ_ℓ): j(s) induces
 x ↦ x^q on the residue field of ℚBar_ℓ if and only if s induces x ↦ x^q on that of A. -/
-lemma PadicPlaceEmbedding.isFrob_iff {q s} : IsFrob (intQpBar ℓ) q (h.toGp s) ↔ IsFrob A q s.1 := by
+lemma PadicPlaceEmbedding.isFrob_iff {q s} : IsFrob (intQpBar ℓ) q (h.toGp s) ↔
+    IsFrob A q s.val := by
   obtain @⟨_, e, ⟨⟨⟩, k⟩, -⟩ := h
-  simpa [IsFrob, isLocalGalois_padic.4, val_comap_lt_one, ← k,
+  simpa [IsFrob, isLocalGalois_padic.mem_decompGroup, val_comap_lt_one, ← k,
     ← mem_ball_zero_iff, -Metric.mem_ball, -AlgEquiv.smul_def] using
     ⟨by tauto, (isClosed_property (denseRange_emb_padicAlgCl e) (isClosed_imp (Valued.isOpen_integer
     (PadicAlgCl ℓ)) (IsClosed.preimage (by fun_prop) (IsUltrametricDist.isClosed_ball ..))) ·)⟩
@@ -90,7 +91,7 @@ lemma PadicPlaceEmbedding.isFrob_iff {q s} : IsFrob (intQpBar ℓ) q (h.toGp s) 
 lemma PadicPlaceEmbedding.isWeilPair_zero_iff {s} : IsWeilPair (h.toGp s) 0 ↔
   s ∈ inertiaGroup _ A := (GRH.isWeilPair_zero_iff (s := h.toGp s)).trans isFrob_iff
 
-lemma PadicPlaceEmbedding.cyclotomicGp_eq_cycChar g : cyclotomicGp (h.toGp g) = cycChar Ω ℓ g.1 :=
+lemma PadicPlaceEmbedding.cyclotomicGp_eq_cycChar g : cyclotomicGp (h.toGp g) = cycChar Ω ℓ g.val :=
   (cycChar_eq_of_equivariant ℓ (symm ∘' h.inducesPlace.1.2 g)).symm
 
 end GRH

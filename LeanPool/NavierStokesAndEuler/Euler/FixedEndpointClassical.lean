@@ -288,14 +288,14 @@ theorem zero_of_projected_equation (T : ℝ) (hT : 0 ≤ T) (hTpos : 0 < T)
     intro t
     have hp0 := congrArg (fun w : C(Icc (0 : ℝ) T,E) => w t) hphysical.1
     change Q t (z t) = 0 at hp0
-    rw [← frameLeftInverse_apply (Q t) c hc (hQ t) (z t),hp0,map_zero,ContinuousMap.zero_apply]
+    rw [← frameLeftInverse_apply (Q t) c hc (hQ t) (z t),hp0,map_zero,zero_apply]
   refine ⟨hz0,?_⟩
   apply ContinuousMap.ext
   intro t
   have hu0 := congrArg (fun w : C(Icc (0 : ℝ) T,E) => w t) hphysical.2
   change Q₁ t (z t)+Q t (v t) = 0 at hu0
-  rw [hz0,ContinuousMap.zero_apply,map_zero,zero_add] at hu0
-  rw [← frameLeftInverse_apply (Q t) c hc (hQ t) (v t),hu0,map_zero,ContinuousMap.zero_apply]
+  rw [hz0,zero_apply,map_zero,zero_add] at hu0
+  rw [← frameLeftInverse_apply (Q t) c hc (hQ t) (v t),hu0,map_zero,zero_apply]
 
 theorem unique_of_projected_equation (T : ℝ) (hT : 0 ≤ T) (hTpos : 0 < T)
     (Q Q₁ Q₂ : C(Icc (0 : ℝ) T, U →L[ℝ] E))
@@ -327,11 +327,11 @@ theorem unique_of_projected_equation (T : ℝ) (hT : 0 ≤ T) (hTpos : 0 < T)
   have h := zero_of_projected_equation T hT hTpos Q Q₁ Q₂ H c hc hQ hd hd₁ hframe
     K hK hH hsmall (z-w) (v-r) (a-b) (fun t => (hz t).sub (hw t))
     (fun t => (hv t).sub (hr t))
-    (by simp only [ContinuousMap.sub_apply,hzero,sub_self])
-    (by simp only [ContinuousMap.sub_apply,hterminal,sub_self])
+    (by simp only [sub_apply,hzero,sub_self])
+    (by simp only [sub_apply,hterminal,sub_self])
     (by
       intro t
-      simp only [ContinuousMap.sub_apply,map_sub,smul_sub,heq,heq'])
+      simp only [sub_apply,map_sub,smul_sub,heq,heq'])
   exact ⟨sub_eq_zero.mp h.1,sub_eq_zero.mp h.2⟩
 
 end EulerFrameEndpointUniqueness
@@ -387,7 +387,7 @@ theorem displacement_terminal (hTpos : 0 < T) (Y : U) :
   have hr : initialTrace (E := U) T hT (r : TimeLp T U) = 0 := r.property
   change initialPrimitive (E := U) T hT
     (constantFieldOperator (E := U) T hT (T⁻¹ • Y)-(r : TimeLp T U)) _ = Y
-  rw [map_sub,ContinuousMap.sub_apply,initialPrimitive_constantFieldOperator,
+  rw [map_sub,sub_apply,initialPrimitive_constantFieldOperator,
     initialPrimitive_eq_terminal_sub,terminalPrimitive_terminal]
   change T • (T⁻¹ • Y)-(0-initialTrace (E := U) T hT (r : TimeLp T U)) = Y
   rw [hr,sub_self,sub_zero,smul_smul,mul_inv_cancel₀ hTpos.ne',one_smul]

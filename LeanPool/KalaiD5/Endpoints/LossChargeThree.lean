@@ -64,8 +64,8 @@ private theorem node_bounds (hX : PolytopeSet X) (σ : AntipodalPairs X 5) :
       pairLift flagDefect flagDefect_neg σ ≤ 3 * pairCharge σ := by
   induction σ using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set F) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
+    have hG : PolytopeSet (G.val : Set F) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
     exact ⟨hG.charge_nonneg_of_finrank_eq_four h4, hG.flagDefect_nonneg h4,
       hG.flagDefect_le_three_mul_charge h4⟩
 
@@ -123,7 +123,7 @@ private theorem vertexSurplus_le_five_of_le_twenty (hX : PolytopeSet X)
     (hfull : FullDim X) (hc : CentralAt 0 X) (h5 : finrank ℝ E = 5) (hn : fv X 1 ≤ 20)
     (G : Face X) (hG : G.rank = 5) : vertexSurplus (G : Set E) ≤ 5 := by
   have hGne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]; omega
   have hvs : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
   have hr := G.rank_eq_finrank_vectorSpan_add_one hGne
@@ -143,9 +143,9 @@ private theorem fifteen_le_of_node (hX : PolytopeSet X)
     15 ≤ pairLift facetLoss facetLoss_neg σ := by
   induction σ using Quotient.inductionOn with
   | h G =>
-    have hG : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have h4 := G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2
-    refine hG.fifteen_le_facetLoss h4 (hv G.1 G.2) ?_
+    have hG : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have h4 := G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property
+    refine hG.fifteen_le_facetLoss h4 (hv G.val G.property) ?_
     change charge _ = 3 at h3
     change flagDefect _ = 9 at h9
     omega

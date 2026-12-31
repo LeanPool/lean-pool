@@ -11,6 +11,7 @@ module
 
 public import LeanPool.Hilbert16.Proof.Geometry.HostSourceFamily
 public import LeanPool.Hilbert16.Algebra.MvPolynomial.LagrangeDegreeBounds
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-! Bounds for the actual source grids and interpolants (§§2.1–2.3, lines 170–227).
 Only the bottom root count uses the supplied geometry; all other bounds are algebraic. -/

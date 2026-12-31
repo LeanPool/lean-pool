@@ -37,7 +37,7 @@ theorem infra_11_12_bd_succ (K : AbstractElementaryClass.{u}) (S : SystemShape.{
   obtain ⟨U', sg', hsg', sh', hsh', g', h', extra', hsub', hcov, hfinp⟩ :=
     hfin μ hμ a.U Y a.sh a.hsh a.h a.sub.2.2.1 (ι := PUnit.{u + 1})
       (fun _ => (⟨t, y⟩ : Σ t : Finset (Fin n), ((Gd.G Y).vertex t).carrier))
-      (Cardinal.lt_aleph0_of_finite _)
+      (Cardinal.mk_lt_aleph0 _)
   obtain ⟨hc1, hc2, hc3, hc4, hc5, hc6⟩ := hsub'
   obtain ⟨ha1, ha2, ha3, ha4, ha5, ha6⟩ := a.sub
   have hsub : GLSubextension K S W Gd sf (SystemArrow.comp a.sg sg') sh' f (a.g.compArrow g') h'
@@ -74,7 +74,7 @@ theorem infra_11_12_bd_succ (K : AbstractElementaryClass.{u}) (S : SystemShape.{
   refine ⟨⟨U', SystemArrow.comp a.sg sg', W.comp _ _ a.hsg hsg', sh', hsh', a.g.compArrow g', h',
     fun s hs => g'.onVertex s '' a.extra s hs ∪ extra' s hs, hsub⟩, g', hc5,
     fun s hs => Set.subset_union_left, fun s hs => ?_, ?_⟩
-  · refine ((Cardinal.lt_aleph0_iff_set_finite.mp (hfinp s hs))).subset ?_
+  · refine ((Cardinal.mk_set_lt_aleph0_iff.mp (hfinp s hs))).subset ?_
     intro z hz
     rcases hz.1 with h | h
     · exact (hz.2 h).elim

@@ -191,7 +191,7 @@ private theorem shooting_signal_preserves_sign {R : ℝ} {u f F : ℝ → ℝ}
     let bad : Set I := {s | f s ≤ 0}
     have hclosed : IsClosed bad := isClosed_le hc.domRestrict continuous_const
     have hcompact : IsCompact ((Subtype.val : I → ℝ) '' bad) :=
-      hclosed.isCompact.image continuous_subtype_val
+      hclosed.isCompact.image continuous_subtypeVal
     have hnonempty : (((Subtype.val : I → ℝ) '' bad)).Nonempty := ⟨r, ⟨⟨r, hr⟩, hbad, rfl⟩⟩
     obtain ⟨T, ht⟩ := hcompact.exists_isLeast hnonempty
     obtain ⟨z, hz, rfl⟩ := ht.1

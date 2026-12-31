@@ -158,7 +158,7 @@ theorem ord_pos_of_mem_maximalIdeal (v : Place K F) {a : v.toValuationSubring}
     : 0 < v.ord (a : F) := by
   by_contra hle
   push Not at hle
-  have h0 : 0 ≤ v.ord (a : F) := v.ord_nonneg_of_mem a.2
+  have h0 : 0 ≤ v.ord (a : F) := v.ord_nonneg_of_mem a.property
   have heq : v.ord (a : F) = 0 := le_antisymm hle h0
   have hinv : (a : F)⁻¹ ∈ v.toValuationSubring := by
     rw [v.mem_iff_ord_nonneg (inv_ne_zero ha0), v.ord_inv, heq, neg_zero]
@@ -269,7 +269,7 @@ theorem main (x : 𝔽) (hx : x • D 𝕂 𝔽 (jB N) ∈ regularDifferentialsB
       obtain ⟨y, hy⟩ :=
         (IsIntegrallyClosed.isIntegral_iff (R := v₀.toValuationSubring) (K := 𝔽)).mp hint'
       rw [← hy]
-      exact y.2
+      exact y.property
     have := v₀.ord_nonneg_of_mem hmem
     omega
   have hJne1728 : J - algebraMap 𝕂 𝔽 1728 ≠ 0 := by

@@ -506,7 +506,7 @@ def dissectionCoeffOn (a : Ch02.TriadicCoeffFamily d) (T : KuhnCell d)
     (R : ↥(simplexDissection T)) : Ch02.CoeffOn (Ch02.cubeDomain (R : TriadicCube d)) :=
   restrictCoeffOn (a.coeffOn T.supportCube)
     ((openCubeSet_subset_cubeSet _).trans
-      ((cubeSet_subset_openCarrier_of_mem_simplexDissection R.2).trans
+      ((cubeSet_subset_openCarrier_of_mem_simplexDissection R.property).trans
         T.openCarrier_subset_openCubeSet))
 
 /-- On a dissection cube the restricted representative agrees a.e. with the
@@ -519,7 +519,7 @@ theorem responseJ_dissectionCoeffOn (a : Ch02.TriadicCoeffFamily d) (T : KuhnCel
   refine Ch02.responseJ_eq_ofAEEq ?_ p q
   exact (a.restrictsTo_of_subset
     ((openCubeSet_subset_cubeSet _).trans
-      ((cubeSet_subset_openCarrier_of_mem_simplexDissection R.2).trans
+      ((cubeSet_subset_openCarrier_of_mem_simplexDissection R.property).trans
         T.openCarrier_subset_openCubeSet))).symm
 
 /-! ## The crude response bounds at the simplex carrier -/
@@ -607,8 +607,8 @@ theorem responseJ_simplexDomain_zero_flux_le_LambdaSq [NeZero d]
     (ι := ↥(simplexDissection T)) (Q := simplexDomain T)
     (S := fun R => Ch02.cubeDomain (R : TriadicCube d))
     (simplexCoeffOn a T) (dissectionCoeffOn a T) (fun _ => rfl)
-    (fun R => openCubeSet_subset_openCarrier_of_mem_simplexDissection R.2)
-    (fun R R' hRR' => pairwiseDisjoint_openCubeSet_simplexDissection T R.2 R'.2
+    (fun R => openCubeSet_subset_openCarrier_of_mem_simplexDissection R.property)
+    (fun R R' hRR' => pairwiseDisjoint_openCubeSet_simplexDissection T R.property R'.property
       fun h => hRR' (Subtype.ext h))
     (volume_openCarrier_diff_iUnion_eq_zero T)
     p 0 (fun _ => p) (fun _ => (0 : Vec d)) (fun _ => p) (fun _ => (0 : Vec d))
@@ -632,7 +632,7 @@ theorem responseJ_simplexDomain_zero_flux_le_LambdaSq [NeZero d]
     intro R
     have hJ := responseJ_zero_flux_le_LambdaSq_of_mem_descendantsAtScale
       (Q := Q) (R := (R : TriadicCube d)) (k := (R : TriadicCube d).scale) a
-      (mem_descendantsAtScale_of_mem_simplexDissection hT R.2) hs0 hq p
+      (mem_descendantsAtScale_of_mem_simplexDissection hT R.property) hs0 hq p
     rw [blockVecDot_coarseBlockMatrix_pure_potential, responseJ_dissectionCoeffOn,
       ← ENNReal.ofReal_mul hKnn]
     simp only [Ch02.cubeDomain_coe, simplexDomain_coe, volume_openCubeSet_toReal]
@@ -702,8 +702,8 @@ theorem responseJ_simplexDomain_zero_slope_le_lambdaSq_inv [NeZero d]
     (ι := ↥(simplexDissection T)) (Q := simplexDomain T)
     (S := fun R => Ch02.cubeDomain (R : TriadicCube d))
     (simplexCoeffOn a T) (dissectionCoeffOn a T) (fun _ => rfl)
-    (fun R => openCubeSet_subset_openCarrier_of_mem_simplexDissection R.2)
-    (fun R R' hRR' => pairwiseDisjoint_openCubeSet_simplexDissection T R.2 R'.2
+    (fun R => openCubeSet_subset_openCarrier_of_mem_simplexDissection R.property)
+    (fun R R' hRR' => pairwiseDisjoint_openCubeSet_simplexDissection T R.property R'.property
       fun h => hRR' (Subtype.ext h))
     (volume_openCarrier_diff_iUnion_eq_zero T)
     0 q (fun _ => (0 : Vec d)) (fun _ => q) (fun _ => (0 : Vec d)) (fun _ => q)
@@ -727,7 +727,7 @@ theorem responseJ_simplexDomain_zero_slope_le_lambdaSq_inv [NeZero d]
     intro R
     have hJ := responseJ_zero_slope_le_lambdaSq_inv_of_mem_descendantsAtScale
       (Q := Q) (R := (R : TriadicCube d)) (k := (R : TriadicCube d).scale) a
-      (mem_descendantsAtScale_of_mem_simplexDissection hT R.2) hs0 hq q
+      (mem_descendantsAtScale_of_mem_simplexDissection hT R.property) hs0 hq q
     rw [blockVecDot_coarseBlockMatrix_pure_flux, responseJ_dissectionCoeffOn,
       ← ENNReal.ofReal_mul hKnn]
     simp only [Ch02.cubeDomain_coe, simplexDomain_coe, volume_openCubeSet_toReal]

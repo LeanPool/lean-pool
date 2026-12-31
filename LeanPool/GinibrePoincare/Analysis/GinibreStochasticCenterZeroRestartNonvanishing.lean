@@ -79,7 +79,7 @@ theorem ginibreBrownian_center_nonzero_after_positive_restart
     apply MeasurableSet.imp
     · exact measurableSet_lt measurable_const
         ((contDiff_ginibreCenterSquared n).continuous.measurable.comp
-          (measurable_subtype_coe.comp measurable_fst))
+          (measurable_subtypeVal.comp measurable_fst))
     · exact (ginibreDrivenGlobalPathElement_measurable (by omega) α)
         (ginibrePositiveCenterPaths_measurable n)
   have hp : ∀ᵐ p ∂μ.prod ν, q p := by
