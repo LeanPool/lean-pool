@@ -150,7 +150,8 @@ private def smooth_mul (a : Fin 3) {F G : Spectrum} (hF : AxisSmooth a F)
     (hG : AxisSmooth a G) : AxisSmooth a (F * G) :=
   ⟨hF.slope * G + F * hG.slope, fun x t => (hF.along x t).mul (hG.along x t)⟩
 
-private def chartAperture_smooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
+/-- Smoothness of the compact chart aperture along each torus axis. -/
+def chartApertureAxisSmooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
     AxisSmooth a (chartAperture radius edge) := by
   let f := fun b => apertureFactor (radius b) (edge b) b
   have h : chartAperture radius edge = f 0 * f 1 * f 2 := by
@@ -163,11 +164,6 @@ private def chartAperture_smooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
   exact smooth_mul a (smooth_mul a (apertureFactor_smooth _ _ 0 a)
     (apertureFactor_smooth _ _ 1 a)) (apertureFactor_smooth _ _ 2 a)
 
-/-- Smoothness of the existing compact chart aperture along each torus axis. -/
-def chartApertureAxisSmooth (radius edge : Fin 3 → ℝ) (a : Fin 3) :
-    AxisSmooth a (chartAperture radius edge) :=
-  chartAperture_smooth radius edge a
-
 /-- The compact product aperture multiplied by its prescribed cubic phase. -/
 def aperturePacket (axis : Fin 3) (strength : ℝ) (radius edge : Fin 3 → ℝ) : Spectrum :=
   periodicCubic axis strength (chartAperture radius edge)
@@ -177,7 +173,7 @@ theorem aperture_packet_center (dt : ℝ) (hs : StableStep dt) (axis direction :
     center direction (packetAt dt (aperturePacket axis strength radius edge) n) =
       center direction (packetAt dt (aperturePacket axis strength radius edge) 0) :=
   periodicCubic_center_fixed dt hs axis direction strength
-    (chartAperture_smooth radius edge direction)
+    (chartApertureAxisSmooth radius edge direction)
     (fun x => by rw [chartAperture_even]) n
 
 theorem aperture_packet_at_zero (axis : Fin 3) (strength : ℝ)
