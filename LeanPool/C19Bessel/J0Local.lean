@@ -48,12 +48,7 @@ theorem j0_second_deriv_origin : deriv (deriv (besselJ 0)) 0 = -1 / 2 := by
   have hf : deriv (besselJ 0) = fun z => -besselJ 1 z :=
     funext j0_deriv_eq_neg_j1
   rw [hf]
-  have hd : HasDerivAt (fun z : ℂ => -besselJ 1 z)
-      (-deriv (besselJ 1) 0) 0 :=
-    by simpa only [Int.cast_one, Pi.neg_apply] using
-      by simpa only [Int.cast_one, Pi.neg_apply] using
-      (analyticAt_besselJ_int (1 : ℤ) 0).differentiableAt.hasDerivAt.neg
-  rw [hd.deriv, j1_deriv_origin]
+  rw [deriv.fun_neg, j1_deriv_origin]
   ring
 
 end C19Bessel

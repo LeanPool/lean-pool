@@ -20,7 +20,7 @@ open MeasureTheory Ehrenfest
 preparation*. The profile has the same axial factor as the packet; both error
 terms are computed from its actual finite-width taper. There is no delta-ring
 substitution or assumed Bessel evolution. -/
-theorem prepared_native_ring_J0_profile (dt : ℝ)
+public theorem prepared_native_ring_J0_profile (dt : ℝ)
     (site : Stage1Native.SharedAction.CubicSite) :
     let R : ℝ := ‖(⟨(site 0 : ℝ),(site 1 : ℝ)⟩ : ℂ)‖
     let A : ℂ := ∫ z : ℝ, preparedAxialFactor site z
@@ -95,5 +95,30 @@ theorem prepared_native_ring_J0_profile (dt : ℝ)
       ‖A‖ * (Echart * Mchart + Ewidth * preparedRadialMass)
   rw [← mul_sub, norm_mul]
   exact mul_le_mul_of_nonneg_left hcombined (norm_nonneg A)
+
+/-- The exact prepared-ring J₀ statement shared by the challenge and solution. -/
+public def preparedNativeRingJ0Claim : Prop :=
+  ∀ (dt : ℝ) (site : Stage1Native.SharedAction.CubicSite),
+    let R : ℝ := ‖(⟨(site 0 : ℝ),(site 1 : ℝ)⟩ : ℂ)‖
+    let A : ℂ := ∫ z : ℝ, preparedAxialFactor site z
+      ∂(volume.restrict (Set.Ioc (-(1 / 2 : ℝ)) (1 / 2)))
+    let Mchart : ℝ := ∫ p in sineChartSquare,
+      preparedSinePlaneWeight p ∂(volume.prod volume)
+    let Echart : ℝ :=
+      ((625 / 624 : ℝ) ^ 2 *
+        (|(site 0 : ℝ)|+|(site 1 : ℝ)|) * ((2 / 25 : ℝ) ^ 3 / 6) +
+        ((625 / 624 : ℝ) ^ 2 - 1))
+    let Ewidth : ℝ := (2 * Real.pi) * R * (1 / 512 : ℝ)
+    ‖(2 * Real.pi : ℝ) • ((2 * Real.pi : ℝ) •
+        packetAt dt (narrowForwardRing (9 / 256)) 0 site) -
+      A * (preparedRadialMass •
+        (((2 * Real.pi : ℝ) : ℂ) *
+          Complex.besselJ 0 (((17 / 512 : ℝ) * R : ℝ) : ℂ)))‖ ≤
+      ‖A‖ * (Echart * Mchart + Ewidth * preparedRadialMass)
+
+/-- The proved profile discharges the public challenge proposition. -/
+public theorem prepared_native_ring_J0_claim : preparedNativeRingJ0Claim := by
+  intro dt site
+  exact prepared_native_ring_J0_profile dt site
 
 end C19Bessel

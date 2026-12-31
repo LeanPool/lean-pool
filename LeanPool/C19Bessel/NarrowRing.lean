@@ -16,7 +16,7 @@ namespace C19Bessel
 
 open Ehrenfest C19Airy MeasureTheory
 
-private theorem radialSinSq_continuous' : Continuous radialSinSq :=
+theorem radialSinSq_continuous' : Continuous radialSinSq :=
   ((Complex.continuous_im.comp (axisCharacter 0).continuous).pow 2).add
     ((Complex.continuous_im.comp (axisCharacter 1).continuous).pow 2)
 
@@ -227,7 +227,7 @@ theorem narrowForwardRing_transverse_chart_plateau {x : Torus}
   exact chartGate_angle_plateau (1 / 8) (1 / 4) (radians u a)
     (by norm_num) (by norm_num) hsmall
 
-private noncomputable def radialOuter_axis_smooth (upper : ℝ) :
+noncomputable def radialOuter_axis_smooth (upper : ℝ) :
     AxisSmooth 2 (radialOuterSpectrum upper) := by
   refine ⟨0, ?_⟩
   intro x t

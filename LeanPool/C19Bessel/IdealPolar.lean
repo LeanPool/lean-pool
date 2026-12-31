@@ -35,7 +35,6 @@ theorem ideal_radial_plane_polar (w : ℝ → ℝ) (m n : ℝ) :
       (p.1 * Real.cos p.2, p.1 * Real.sin p.2) := rfl
   dsimp only
   rw [hcoord]
-  simp only [Prod.fst, Prod.snd]
   have hsq : (p.1 * Real.cos p.2) ^ 2 + (p.1 * Real.sin p.2) ^ 2 = p.1 ^ 2 := by
     nlinarith [Real.sin_sq_add_cos_sq p.2]
   rw [hsq]

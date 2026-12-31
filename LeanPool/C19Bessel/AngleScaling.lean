@@ -108,12 +108,12 @@ theorem prepared_angle_integrand_support
     simpa using (sq_le_sq.mp hsq)
 
 theorem wide_sine_bound :
-    0 < Real.sin (2 * Real.pi/25) ∧
-      Real.sin (2 * Real.pi/25) < 1 := by
-  have hβ : 0 < 2 * Real.pi/25 := by positivity
-  have hβpi : 2 * Real.pi/25 < Real.pi := by
+    0 < Real.sin (2 * Real.pi / 25) ∧
+      Real.sin (2 * Real.pi / 25) < 1 := by
+  have hβ : 0 < 2 * Real.pi / 25 := by positivity
+  have hβpi : 2 * Real.pi / 25 < Real.pi := by
     nlinarith [Real.pi_pos]
-  have hβone : 2 * Real.pi/25 < 1 := by
+  have hβone : 2 * Real.pi / 25 < 1 := by
     nlinarith [Real.pi_lt_d2]
   exact ⟨Real.sin_pos_of_pos_of_lt_pi hβ hβpi,
     (Real.sin_le hβ.le).trans_lt hβone⟩
@@ -123,10 +123,10 @@ prepared Brillouin-square scaling. Its radial taper vanishes outside the
 smaller occupied band, but no support restriction is needed for this identity. -/
 theorem wide_sine_chart_interval_integral (h : ℝ → ℂ)
     (hh : Continuous h) :
-    (∫ u in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+    (∫ u in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
       ((1 / Real.sqrt (1 - u ^ 2) : ℝ) • h (Real.arcsin u))) =
-    ∫ θ in -(2 * Real.pi/25)..(2 * Real.pi/25), h θ := by
-  let σ : ℝ := Real.sin (2 * Real.pi/25)
+    ∫ θ in -(2 * Real.pi / 25)..(2 * Real.pi / 25), h θ := by
+  let σ : ℝ := Real.sin (2 * Real.pi / 25)
   have hσ : 0 < σ ∧ σ < 1 := wide_sine_bound
   have hb (u : ℝ) (hu : u ∈ Set.uIcc (-σ) σ) :
       -1 < u ∧ u < 1 := by
@@ -145,13 +145,13 @@ theorem wide_sine_chart_interval_integral (h : ℝ → ℂ)
     have hcont : ContinuousAt (fun v : ℝ => 1 / Real.sqrt (1 - v ^ 2)) u := by
       fun_prop (disch := assumption)
     exact hcont.continuousWithinAt
-  have hβ : -(Real.pi/2) ≤ 2 * Real.pi/25 ∧
-      2 * Real.pi/25 ≤ Real.pi/2 := by
+  have hβ : -(Real.pi/2) ≤ 2 * Real.pi / 25 ∧
+      2 * Real.pi / 25 ≤ Real.pi/2 := by
     constructor <;> nlinarith [Real.pi_pos]
-  have hplus : Real.arcsin σ = 2 * Real.pi/25 :=
+  have hplus : Real.arcsin σ = 2 * Real.pi / 25 :=
     Real.arcsin_sin hβ.1 hβ.2
-  have hminus : Real.arcsin (-σ) = -(2 * Real.pi/25) := by
-    have hnegsin : -σ = Real.sin (-(2 * Real.pi/25)) := by
+  have hminus : Real.arcsin (-σ) = -(2 * Real.pi / 25) := by
+    have hnegsin : -σ = Real.sin (-(2 * Real.pi / 25)) := by
       simp only [σ, Real.sin_neg]
     rw [hnegsin]
     exact Real.arcsin_sin (by nlinarith [Real.pi_pos])
@@ -165,26 +165,27 @@ coordinates, without omitting either square-root Jacobian. -/
 theorem wide_sine_chart_double_integral (g : ℝ → ℝ → ℂ)
     (hrow : ∀ θ, Continuous (g θ))
     (hcol : Continuous (fun θ =>
-      ∫ φ in -(2 * Real.pi/25)..(2 * Real.pi/25), g θ φ)) :
-    (∫ u in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+      ∫ φ in -(2 * Real.pi / 25)..(2 * Real.pi / 25), g θ φ)) :
+    (∫ u in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
       ((1 / Real.sqrt (1 - u ^ 2) : ℝ) •
-        (∫ v in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+        (∫ v in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
           ((1 / Real.sqrt (1 - v ^ 2) : ℝ) •
             g (Real.arcsin u) (Real.arcsin v))))) =
-    ∫ θ in -(2 * Real.pi/25)..(2 * Real.pi/25),
-      ∫ φ in -(2 * Real.pi/25)..(2 * Real.pi/25), g θ φ := by
+    ∫ θ in -(2 * Real.pi / 25)..(2 * Real.pi / 25),
+      ∫ φ in -(2 * Real.pi / 25)..(2 * Real.pi / 25), g θ φ := by
   have hinner (u : ℝ) :
-      (∫ v in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+      (∫ v in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
         ((1 / Real.sqrt (1 - v ^ 2) : ℝ) •
           g (Real.arcsin u) (Real.arcsin v))) =
-      ∫ φ in -(2 * Real.pi/25)..(2 * Real.pi/25),
+      ∫ φ in -(2 * Real.pi / 25)..(2 * Real.pi / 25),
         g (Real.arcsin u) φ :=
     wide_sine_chart_interval_integral (g (Real.arcsin u)) (hrow _)
   simp_rw [hinner]
   exact wide_sine_chart_interval_integral
-    (fun θ => ∫ φ in -(2 * Real.pi/25)..(2 * Real.pi/25), g θ φ) hcol
+    (fun θ => ∫ φ in -(2 * Real.pi / 25)..(2 * Real.pi / 25), g θ φ) hcol
 
 set_option maxHeartbeats 1000000 in
+-- The two-variable continuity and integral reductions need this budget.
 private theorem prepared_angle_integrand_continuous
     (site : Stage1Native.SharedAction.CubicSite) :
     Continuous (fun p : ℝ × ℝ => preparedAngleIntegrand site p.1 p.2) := by
@@ -192,12 +193,13 @@ private theorem prepared_angle_integrand_continuous
   fun_prop (disch := norm_num)
 
 set_option maxHeartbeats 1000000 in
+-- The two-variable continuity and integral reductions need this budget.
 /-- The two hypotheses of the wide sine change of variables hold for the
 actual smooth prepared angular integrand. -/
 theorem prepared_angle_integrand_continuity
     (site : Stage1Native.SharedAction.CubicSite) :
     (∀ θ, Continuous (preparedAngleIntegrand site θ)) ∧
-    Continuous (fun θ => ∫ φ in -(2 * Real.pi/25)..(2 * Real.pi/25),
+    Continuous (fun θ => ∫ φ in -(2 * Real.pi / 25)..(2 * Real.pi / 25),
       preparedAngleIntegrand site θ φ) := by
   have hc := prepared_angle_integrand_continuous site
   constructor
@@ -206,7 +208,7 @@ theorem prepared_angle_integrand_continuity
       continuous_const.prodMk continuous_id
     simpa only [Function.comp_def, Prod.fst, Prod.snd] using hc.comp hmap
   · have hset : Continuous (fun θ =>
-        ∫ φ in Set.Icc (-(2 * Real.pi/25)) (2 * Real.pi/25),
+        ∫ φ in Set.Icc (-(2 * Real.pi / 25)) (2 * Real.pi / 25),
           preparedAngleIntegrand site θ φ) :=
       continuous_parametric_integral_of_continuous hc isCompact_Icc
     convert hset using 1
@@ -215,18 +217,18 @@ theorem prepared_angle_integrand_continuity
     exact (intervalIntegral.integral_of_le
       (f := fun φ : ℝ => preparedAngleIntegrand site θ φ) (by
       nlinarith [Real.pi_pos] :
-      (-(2 * Real.pi/25)) ≤ (2 * Real.pi/25)))
+      (-(2 * Real.pi / 25)) ≤ (2 * Real.pi / 25)))
 
 /-- The exact prepared angular integral equals a two-coordinate sine-plane
 integral with both Jacobians and the original radial taper retained. -/
 theorem prepared_angle_integral_sine_chart
     (site : Stage1Native.SharedAction.CubicSite) :
-    (∫ θ in -(2 * Real.pi/25)..(2 * Real.pi/25),
-      ∫ φ in -(2 * Real.pi/25)..(2 * Real.pi/25),
+    (∫ θ in -(2 * Real.pi / 25)..(2 * Real.pi / 25),
+      ∫ φ in -(2 * Real.pi / 25)..(2 * Real.pi / 25),
         preparedAngleIntegrand site θ φ) =
-    ∫ u in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+    ∫ u in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
       ((1 / Real.sqrt (1 - u ^ 2) : ℝ) •
-        (∫ v in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+        (∫ v in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
           ((1 / Real.sqrt (1 - v ^ 2) : ℝ) •
             preparedAngleIntegrand site (Real.arcsin u) (Real.arcsin v)))) := by
   obtain ⟨hrow,hcol⟩ := prepared_angle_integrand_continuity site
@@ -236,9 +238,9 @@ theorem prepared_angle_integral_sine_chart
 /-- The sine-plane readout of the exact prepared ring, with both Jacobians. -/
 noncomputable def preparedSinePlaneIntegral
     (site : Stage1Native.SharedAction.CubicSite) : ℂ :=
-  ∫ u in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+  ∫ u in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
     ((1 / Real.sqrt (1 - u ^ 2) : ℝ) •
-      (∫ v in -(Real.sin (2 * Real.pi/25))..Real.sin (2 * Real.pi/25),
+      (∫ v in -(Real.sin (2 * Real.pi / 25))..Real.sin (2 * Real.pi / 25),
         ((1 / Real.sqrt (1 - v ^ 2) : ℝ) •
           preparedAngleIntegrand site (Real.arcsin u) (Real.arcsin v))))
 
@@ -251,8 +253,8 @@ theorem prepared_transverse_sine_chart
         preparedRadialPlaneIntegrand site p ∂(volume.prod volume))) =
     preparedSinePlaneIntegral site := by
   rw [prepared_transverse_angle_integral]
-  have hlow : (2 * Real.pi) * (-(1 / 25 : ℝ)) = -(2 * Real.pi/25) := by ring
-  have hhigh : (2 * Real.pi) * (1 / 25 : ℝ) = 2 * Real.pi/25 := by ring
+  have hlow : (2 * Real.pi) * (-(1 / 25 : ℝ)) = -(2 * Real.pi / 25) := by ring
+  have hhigh : (2 * Real.pi) * (1 / 25 : ℝ) = 2 * Real.pi / 25 := by ring
   rw [hlow, hhigh]
   exact prepared_angle_integral_sine_chart site
 
