@@ -67,8 +67,10 @@ TAG = re.compile(END_TAG + rb"|" + START_TAG + rb"|" + SELF_CLOSED_TAG)
 FOREIGN_CONTENT = re.compile(rb"<(?i:svg|math)(?:" + SPACE + rb"|[/>])")
 # What follows these start tags is text up to their end tag, whatever it looks like.
 UNREADABLE_TEXT = re.compile(
-    rb"<(script|style|title|textarea|iframe|xmp|noembed|noframes|noscript|plaintext)"
-    rb"\b[^>]*+>[^<]*+(?!</\1>)"
+    rb"<(?P<element>script|style|title|textarea|iframe|xmp|"
+    rb"noembed|noframes|noscript|plaintext)"
+    + ATTRIBUTE_LIST
+    + rb">[^<]*+(?!</(?P=element)>)"
 )
 NO_END_TAG = frozenset({b"meta", b"link", b"input"})
 ADDRESSES = frozenset({b"href", b"src"})
@@ -201,8 +203,13 @@ def compact_page(page: str, content: bytes) -> bytes:
     if unread is not None:
         excerpt = content[unread : unread + 80].decode(errors="replace")
         raise PageError(f"{page}: unknown markup at byte {unread}: {excerpt!r}")
-    if text := UNREADABLE_TEXT.search(content):
-        raise PageError(f"{page}: unknown text in <{text[1].decode()}>")
+    if suspect := UNREADABLE_TEXT.search(content):
+        # A tag spelling inside a quoted attribute does not start a text element.
+        for tag in TAG.finditer(content):
+            if tag.start() >= suspect.start() and (
+                text := UNREADABLE_TEXT.match(content, tag.start())
+            ):
+                raise PageError(f"{page}: unknown text in <{text['element'].decode()}>")
     if not content.startswith(b"<html") or not content.rstrip().endswith(b"</html>"):
         raise PageError(f"{page}: not a complete page")
     return short

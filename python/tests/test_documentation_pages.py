@@ -152,6 +152,21 @@ def test_brackets_in_quoted_values_are_kept() -> None:
     assert compact_page(PAGE, short) == short
 
 
+def test_tag_shaped_brackets_in_quoted_values_are_kept() -> None:
+    """A declaration ID can spell a tag without opening that element."""
+    content = '<html><title>Demo</title><a id="Demo.«<title>»">text</a></html>'.encode()
+    short = compact_page(PAGE, content)
+    assert Document(PAGE, short).parts == Document(PAGE, content).parts
+    assert compact_page(PAGE, short) == short
+
+
+def test_raw_text_check_starts_after_the_whole_tag() -> None:
+    """The text starts after the attributes, even when they contain brackets."""
+    content = b'<html><title data-shape="><">Demo</title></html>'
+    short = compact_page(PAGE, content)
+    assert Document(PAGE, short).parts == Document(PAGE, content).parts
+
+
 @pytest.mark.parametrize("name", [*VOID, "BR", "Meta"])
 def test_slash_goes_from_every_element_without_an_end_tag(name: str) -> None:
     """HTML ignores the slash on these elements, whatever precedes it."""
