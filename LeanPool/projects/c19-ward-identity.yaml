@@ -27,6 +27,10 @@ main_results:
   informal: >-
     The complete native V3.7 Lagrangian is constant on the two-angle
     orbit for arbitrary state, velocity, and directed C19 bonds.
+- declaration: C19Ward.action_two_angle_first_ward
+  informal: >-
+    Both full-action directional phase responses vanish at every pair of
+    angles without an equilibrium assumption.
 tags:
 - mathematical-physics
 - symmetry
