@@ -182,7 +182,7 @@ end Scale
 
 /-- A slot approximates a state warp, including an absolute rank allowance. -/
 def CloseFrom {F : Type} [NormedField F] {A M C M' A' C' : Type}
-    [Fintype A] [Fintype M] [Fintype A'] [Fintype C']
+    [Fintype A'] [Fintype C']
     (r h : ℝ) (T : Matrix (C × M') (A × M) F)
     (U : Matrix (C' × M') (A' × M) F) : Prop :=
   ∃ L R, Near r h T (warp L R U)

@@ -138,21 +138,25 @@ variable {F : Type} [NormedField F] {A C M M' A' C' A'' C'' : Type}
   {V : Matrix (C'' × M') (A'' × M) F}
   {r h s k : ℝ}
 
+omit [Fintype A] [Fintype M] in
 theorem mono (g : CloseFrom r h T U) (hr : r ≤ s) (hk : h ≤ k) : CloseFrom s k T U := by
   obtain ⟨_,_,ne⟩ := g
   exact ⟨_,_,ne.mono hr hk⟩
 
+omit [Fintype M] in
 theorem of_near [Fintype C] {Y : Matrix (C × M') (A × M) F}
     (g : Near r h T Y) : CloseFrom r h T Y := by
   classical
   exact ⟨1,1, by rw [warp_one]; exact g⟩
 
+omit [Fintype A] [Fintype M] in
 theorem of_warp {L : Matrix C C' F} {R : Matrix A' A F}
     (e : T = warp L R U) (hr : 0 ≤ r) :
     CloseFrom r h T U :=
   ⟨L, R, by rw [e]; exact (Near.refl h _).mono hr le_rfl⟩
 
-theorem of_near_left {Y : Matrix (C × M') (A × M) F}
+omit [Fintype A] [Fintype M] in
+theorem of_near_left [Finite A] [Finite M] {Y : Matrix (C × M') (A × M) F}
     (g : CloseFrom r h T U) (n : Near s k Y T) :
     CloseFrom (s+r) (max k h + 1) Y U := by
   obtain ⟨_,_,ne⟩ := g
@@ -160,6 +164,7 @@ theorem of_near_left {Y : Matrix (C × M') (A × M) F}
 
 variable [Fintype A'']
 
+omit [Fintype A] [Fintype M] in
 theorem trans_exact [Fintype C''] (g : CloseFrom r h T U)
     {L : Matrix C' C'' F} {R : Matrix A'' A' F} (e : U = warp L R V) :
     CloseFrom r h T V := by
@@ -167,6 +172,7 @@ theorem trans_exact [Fintype C''] (g : CloseFrom r h T U)
   rw [e, warp_warp] at ne
   exact ⟨_,_,ne⟩
 
+omit [Fintype A] [Fintype M] in
 theorem trans_submatrix [Fintype C''] (g : CloseFrom r h T U)
     {f : C' → C''} {j : A' → A''}
     (e : U = V.submatrix (Prod.map f id) (Prod.map j id)) :
@@ -174,15 +180,17 @@ theorem trans_submatrix [Fintype C''] (g : CloseFrom r h T U)
   classical
   exact g.trans_exact (e.trans (warp_pick V f j).symm)
 
-theorem submatrix (g : CloseFrom r h T U) (f : C'' → C) (j : A'' → A) :
+omit [Fintype A] [Fintype M] [Fintype A''] in
+theorem submatrix [Finite A] [Finite M] [Finite A''] (g : CloseFrom r h T U)
+    (f : C'' → C) (j : A'' → A) :
     CloseFrom r h (T.submatrix (Prod.map f id) (Prod.map j id)) U := by
   obtain ⟨L,R,ne⟩ := g
   exact ⟨L.submatrix f id, R.submatrix id j, ne.submatrix _ _⟩
 
 variable [Fintype C] [Fintype M']
 
-omit [Fintype M'] in
-theorem warp [Finite M'] (g : CloseFrom r h T U)
+omit [Fintype M'] [Fintype M] [Fintype A''] in
+theorem warp [Finite M'] [Finite M] [Finite A''] (g : CloseFrom r h T U)
     {L : Matrix C'' C F} {R : Matrix A A'' F}
     {a b : ℝ} (l : MatSmall a L) (m : MatSmall b R) :
     CloseFrom r (h + a + b + Real.log (card C) + Real.log (card A)) (warp L R T) U := by
@@ -202,16 +210,17 @@ variable {X : Type} [Fintype X] [DecidableEq X]
   {P : X → Matrix (C × M') (A × M) F}
   {Q : X → Matrix (C' × M') (A' × M) F}
 
-omit [Fintype C] [Fintype M'] in
-theorem stack_sum [Finite M'] [Finite C] {d : X → ℝ} (g : ∀ x, CloseFrom (d x) h (P x) (Q x)) :
+omit [Fintype C] [Fintype M'] [Fintype A] [Fintype M] in
+theorem stack_sum [Finite M'] [Finite C] [Finite A] [Finite M]
+    {d : X → ℝ} (g : ∀ x, CloseFrom (d x) h (P x) (Q x)) :
     CloseFrom (∑ x, d x) h (stack P) (stack Q) := by
   let := Fintype.ofFinite C
   let := Fintype.ofFinite M'
   choose L R ne using g
   exact ⟨_,_, stack_warp L R Q ▸ Near.stack ne⟩
 
-omit [Fintype C] [Fintype M'] in
-theorem stack [Finite M'] [Finite C] (g : ∀ x, CloseFrom r h (P x) (Q x)) :
+omit [Fintype C] [Fintype M'] [Fintype A] [Fintype M] in
+theorem stack [Finite M'] [Finite C] [Finite A] [Finite M] (g : ∀ x, CloseFrom r h (P x) (Q x)) :
     CloseFrom (card X * r) h (stack P) (stack Q) := by
   let := Fintype.ofFinite C
   let := Fintype.ofFinite M'
@@ -308,7 +317,8 @@ variable [Fintype M'] [Fintype C] [Fintype C']
   {e : p.Chart B H Y M Y' M'}
   {pick : Z → (B → ℂ) → Prop}
 
-theorem ready_iff :
+omit [Fintype Y] [Fintype M] in
+theorem ready_iff [Finite Y] [Finite M] :
     p.Ready e pick T ↔
     ∃ U : Matrix (Z × Y' × M') (Z × Y × M) ℂ,
       CloseFrom (p.rank (card B) (card H) (card Z)) (-p.target) (layout U) T ∧
@@ -357,6 +367,7 @@ end
 variable {h : ℕ} {P Q : ℝ} {K : Kernel B (Y' × M') (Y × M)}
   {w : Z → B → ℂ}
 
+omit [Fintype A] [Fintype M] in
 theorem ends_iff :
     p.Ends h P K w T ↔
     ∃ U, Expands w K U ∧
