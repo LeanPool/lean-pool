@@ -120,10 +120,10 @@ theorem quiet_point_source_coulomb_profiles (T : ℝ) (hT : 0 < T) :
     param,rel,hb,Radial.coulomb_one_profile k₀,
     fun r => Radial.coulomb_two_profile k₀ k₁ b r rel hb,?_,?_⟩
   · convert l₀ using 1
-    ring
+    ring_nf
   · convert l₁ using 1
     rw [rel]
-    ring
+    ring_nf
 
 end
 end Rydberg.Quiet

@@ -90,7 +90,7 @@ theorem airyProfile_eq_tauCeti (y : ℝ) :
   · funext n
     exact truncatedAiry_cosine n y
   · congr 1
-    ring
+    ring_nf
 
 /-- The independent Ai argument and normalization also preserve the exact
 native cutoff error, rather than using the infinite aperture as an identity
