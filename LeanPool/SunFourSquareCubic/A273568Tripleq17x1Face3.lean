@@ -325,6 +325,7 @@ noncomputable def q17x1f3_part_0123 : Tree := (.split [o17x877, o17x900, o17x108
 noncomputable def q17x1f3_part_0124 : Tree := (.split [] q17x1f3_part_0052 q17x1f3_part_0061
     q17x1f3_part_0070 q17x1f3_part_0123)
 
+/-- Generated certificate tree. -/
 noncomputable def q17x1f3 : Tree := q17x1f3_part_0124
 theorem okq17x1f3 : (covered 17 dirs17 (0, 4, 4) (0, -1, 0) (1, 0, 1) q17x1f3 |||
   (sunMask% [
