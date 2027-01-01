@@ -5,7 +5,9 @@ summary: Sharp spin uncertainty bounds for the cubical Dirac readout. On a perio
   V3.7 action phase pairing for a nonzero preparation on the quadratic mass-19 positive-frequency
   shell. Both eight-corner embeddings preserve the normalized readings. An exact covariance
   identity gives bounds for pairs of unit axes, and both rest polarizations attain the minimum
-  three-axis variance sum of one half.
+  three-axis variance sum of one half. The native Pauli readouts compare with general independent
+  filter operators. Under a unit-direction hypothesis and sign ±1, the filter matrix is Hermitian and
+  idempotent, giving an orthogonal projection.
 branch: mathematical physics
 entry_module: LeanPool.C19Pauli
 authors:
@@ -34,6 +36,8 @@ main_declarations:
 - C19Pauli.TauCetiComparison.native_commutator
 - C19Pauli.TauCetiComparison.native_determinant
 - C19Pauli.TauCetiComparison.native_range
+- C19Pauli.TauCetiComparison.projection_matrix_is_hermitian
+- C19Pauli.TauCetiComparison.projection_matrix_mul_self
 - C19Pauli.TauCetiComparison.both_native_projections
 - C19Pauli.TauCetiComparison.projected_weight
 - C19Pauli.TauCetiComparison.crossed_axis_witness
@@ -81,7 +85,14 @@ main_results:
   informal: The native directional generator matrices form exactly the traceless Hermitian matrices,
     using the independent Pauli range classifier and inverse rotation.
 - declaration: C19Pauli.TauCetiComparison.both_native_projections
-  informal: Both native spinor blocks are exactly the independently defined projected matrix readouts.
+  informal: Both native spinor blocks are exactly the independently defined filter-matrix readouts.
+- declaration: C19Pauli.TauCetiComparison.projection_matrix_is_hermitian
+  informal: The independent filter matrix is Hermitian for every direction and real filter parameter.
+- declaration: C19Pauli.TauCetiComparison.projection_matrix_mul_self
+  informal: >-
+    For a unit direction and filter sign equal to 1 or -1, the independent filter matrix is
+    idempotent. Together with its Hermitian property this gives the orthogonal-projection claim
+    under exactly those hypotheses.
 - declaration: C19Pauli.TauCetiComparison.projected_weight
   informal: The original positive-frequency native weights are computed from the actual imported
     Pauli matrix projections with the native scale and ratio.
@@ -95,10 +106,10 @@ main_results:
   informal: Both native spinor blocks exactly match the independent finite Euclidean Hilbert spin
     operator including the half scale.
 - declaration: C19Pauli.MathlibHilbertComparison.both_hilbert_projections
-  informal: Both native cubical projections are the corresponding independent finite-dimensional
-    Hilbert projections.
+  informal: Both native cubical filters are the corresponding independent finite-dimensional
+    Hilbert filter operators.
 - declaration: C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
-  informal: The existing positive-frequency native weights use the exact independent Hilbert projection
+  informal: The existing positive-frequency native weights use the exact independent Hilbert filter
     norm squares with the original scale coefficients.
 - declaration: C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
   informal: The two opposite independent operator outputs sum to the original native input in the

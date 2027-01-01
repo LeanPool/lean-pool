@@ -202,6 +202,7 @@ status:
   - declaration: LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error
   - declaration: LeanDirac.FiniteStepPacketRecovery.native_mode_component_error
   - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
+  - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_nonzero_moving_mode_witness
   - declaration: LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
   - declaration: LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment
   - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position

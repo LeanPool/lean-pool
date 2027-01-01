@@ -19,6 +19,9 @@ summary: Machine-checks a single proof chain from a declared reciprocal two-fiel
   converge together at bounded times. In the separate optical Metric extension,
   the squared ratio of clock-calibrated radar range to the baseline tends to the
   spatial coefficient under the stated fast-branch and round-trip timing assumptions.
+  The finite-torus packet estimate requires the long-wave radius only on modes with
+  nonzero native or tangent amplitude, and an explicit two-site torus witness carries
+  nonzero amplitude at positive momentum.
 branch: mathematical physics
 entry_module: LeanPool.LatticeDiracDerivation
 authors:
@@ -396,7 +399,14 @@ main_results:
   informal: The exact native versus tangent finite-step component error additionally retains the
     initial readout mismatch.
 - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
-  informal: Finite coherent packet pointwise bound in the actual periodic cubic character basis.
+  informal: >-
+    Finite coherent packet pointwise bound in the actual periodic cubic character basis.
+    The long-wave radius hypothesis is required only for modes with nonzero native or tangent
+    amplitude; modes with both amplitudes zero contribute zero and are discharged separately.
+- declaration: LeanDirac.FiniteStepPacketRecovery.periodic_nonzero_moving_mode_witness
+  informal: >-
+    On the nontrivial two-site torus, an explicit Fourier label has positive first-coordinate
+    momentum and a nonzero amplitude at that moving mode.
 - declaration: LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
   informal: The declared orthonormal-frame tangent packet has exactly preserved integrated density.
 - declaration: LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment

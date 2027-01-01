@@ -41,6 +41,8 @@ status:
   - declaration: C19Pauli.TauCetiComparison.native_commutator
   - declaration: C19Pauli.TauCetiComparison.native_determinant
   - declaration: C19Pauli.TauCetiComparison.native_range
+  - declaration: C19Pauli.TauCetiComparison.projection_matrix_is_hermitian
+  - declaration: C19Pauli.TauCetiComparison.projection_matrix_mul_self
   - declaration: C19Pauli.TauCetiComparison.both_native_projections
   - declaration: C19Pauli.TauCetiComparison.projected_weight
   - declaration: C19Pauli.TauCetiComparison.crossed_axis_witness

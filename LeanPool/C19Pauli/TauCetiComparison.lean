@@ -17,7 +17,7 @@ public import TauCeti.LinearAlgebra.Matrix.Pauli
 /-! The native cubical spin direction is expressed in the independent Pauli
 matrix coordinates by an orientation-preserving rotation. The matrix below
 is read from the native block on its basis inputs, not postulated as a Pauli
-matrix. Both spinor blocks and their projected densities are compared. -/
+matrix. Both spinor blocks and their filter-operator densities are compared. -/
 
 @[expose] public section
 
@@ -101,12 +101,42 @@ theorem native_range (A : Matrix (Fin 2) (Fin 2) ℂ) :
       fin_cases i <;> simp [coordinates, u]
     exact ⟨u, by rw [generator_eq, hu, hx]⟩
 
-/-- The shared independent matrix projection; both vector and Hilbert
-readouts use this same matrix. -/
+/-- The shared independent matrix filter. It is an orthogonal projection only
+under the unit-direction and sign hypotheses proved below. -/
 def projectionMatrix (u : Direction) (r : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (1 / 2 : ℂ) • 1 + (r : ℂ) • ((1 / 2 : ℂ) • TauCeti.pauli (coordinates u))
 
-/-- Independent spectral projection applied to the full native input. -/
+/-- The independent filter matrix is Hermitian for every real direction parameter. -/
+theorem projection_matrix_is_hermitian (u : Direction) (r : ℝ) :
+    (projectionMatrix u r).IsHermitian := by
+  rw [projectionMatrix]
+  apply IsHermitian.add
+  · apply IsHermitian.smul (isHermitian_one)
+    simp
+  · simpa [smul_smul] using
+      (TauCeti.isHermitian_pauli (coordinates u)).smul
+        (show IsSelfAdjoint ((r : ℂ) * (1 / 2 : ℂ)) by
+          simp [IsSelfAdjoint])
+
+/-- A unit direction with sign parameter `1` or `-1` makes the filter matrix idempotent. -/
+theorem projection_matrix_mul_self (u : Direction) (r : ℝ)
+    (hu : u.dot u = 1) (hr : r = 1 ∨ r = -1) :
+    projectionMatrix u r * projectionMatrix u r = projectionMatrix u r := by
+  have hdot : coordinates u ⬝ᵥ coordinates u = 1 := by
+    rw [coordinates_dot]
+    exact hu
+  have hp := TauCeti.pauli_mul_self (coordinates u)
+  rw [projectionMatrix]
+  rcases hr with rfl | rfl
+  · simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul,
+      smul_smul, one_mul, mul_one, hp, hdot, Complex.ofReal_one, one_smul]
+    module
+  · simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul,
+      smul_smul, one_mul, mul_one, hp, hdot, Complex.ofReal_one,
+      Complex.ofReal_neg, one_smul]
+    module
+
+/-- Independent spectral filter applied to the full native input. -/
 def importedProjection (u : Direction) (r : ℝ) (v : UniformCell2) : UniformCell2 :=
   (projectionMatrix u r).mulVec v
 
@@ -119,6 +149,7 @@ theorem projection_readout (u : Direction) (r : ℝ) (v : UniformCell2) :
   rw [spin_readout]
   rfl
 
+/-- Both native spinor blocks match the independent filter operator. -/
 theorem both_native_projections (u : Direction) (r : ℝ) (z : CubicalCell4) :
     top (projectSpin u r z) = importedProjection u r (top z) ∧
     bot (projectSpin u r z) = importedProjection u r (bot z) := by

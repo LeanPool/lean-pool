@@ -19,8 +19,9 @@ summary: >-
   The nonlinear results use a fixed matter polarization plane, a fixed perpendicular
   substrate axis and a common harmonic phase across sites on each layer. Under the
   stated recovery and amplitude bounds they quantify decay outside a nonempty finite core.
-  Exact native sampled histories converge to the independently defined TauCeti Fourier Laplacian.
-  The real continuum cosine readout solves the imported Laplacian Klein-Gordon equation; its slow,
+  Exact native sampled histories converge pointwise in mode to the independently defined TauCeti
+  Fourier Laplacian, with squared-energy limit 361 - 12 times its Laplacian symbol.
+  Separately, the real continuum cosine readout solves the imported Laplacian Klein-Gordon equation; its slow,
   rest-subtracted envelope phase converges to the independent Schrodinger multiplier at inherited
   time scale 6/19. These are pointwise mode results, not arbitrary L2 packet convergence.
 branch: mathematical physics

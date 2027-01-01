@@ -81,7 +81,9 @@ theorem both_hilbert_blocks (u : Direction) (v : CubicalCell4) :
   rw [ht, hb, operator_readout, operator_readout]
   exact ⟨rfl, rfl⟩
 
-/-- The common spin projection matrix as a Hilbert-space operator. -/
+/-- The common spin filter matrix as a Hilbert-space operator. It is an
+orthogonal projection under the unit-direction and sign hypotheses proved on
+the corresponding matrix in `TauCetiComparison`. -/
 def projectionOperator (u : Direction) (r : ℝ) : Carrier →L[ℂ] Carrier :=
   matrixOperator (projectionMatrix u r)
 
@@ -91,6 +93,7 @@ theorem projection_operator_readout (u : Direction) (r : ℝ) (v : UniformCell2)
   change readInput (importedProjection u r v) = _
   rw [projection_readout]
 
+/-- Both native spinor blocks match the independent Hilbert-space filter. -/
 theorem both_hilbert_projections (u : Direction) (r : ℝ) (v : CubicalCell4) :
     projectionOperator u r (readInput (top v)) = readInput (top (projectSpin u r v)) ∧
     projectionOperator u r (readInput (bot v)) = readInput (bot (projectSpin u r v)) := by
@@ -103,7 +106,7 @@ theorem hilbert_projection_norm (u : Direction) (r : ℝ) (v : UniformCell2) :
   rw [projection_operator_readout, read_norm_sq]
 
 /-- The original native positive-frequency weights use the exact squared
-norms of the independent finite-dimensional Hilbert projection operators. -/
+norms of the independent finite-dimensional Hilbert filter operators. -/
 theorem hilbert_operator_weights (u : Direction) (r m E x y z : ℝ) (v : UniformCell2) :
     nativeWeight u r m E x y z v =
       positiveFrequencyScale m E ^ 2 * ‖projectionOperator u r (readInput v)‖ ^ 2 +

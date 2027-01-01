@@ -427,7 +427,9 @@ def componentErrorBound (dt : ℝ) (k : LatticeMomentum) (n : ℕ)
 theorem finite_packet_pointwise_error {Mode Site : Type} [Fintype Mode]
     (basis : Mode → Site → ℂ) (k : Mode → LatticeMomentum)
     (a b : Mode → ℂ) (dt : ℝ) (n : ℕ) (site : Site)
-    (r : ℝ) (hr : 0 ≤ r) (hb : ∀ mode j, |k mode j| ≤ r) (hs : 2 * r ≤ 1) :
+    (r : ℝ) (hr : 0 ≤ r)
+    (hb : ∀ mode, (a mode ≠ 0 ∨ b mode ≠ 0) → ∀ j, |k mode j| ≤ r)
+    (hs : 2 * r ≤ 1) :
     ‖nativeScalarPacket basis k a dt n site - tangentScalarPacket basis k b dt n site‖ ≤
       ∑ mode, ‖basis mode site‖ * componentErrorBound dt (k mode) n (a mode) (b mode) r := by
   unfold nativeScalarPacket tangentScalarPacket
@@ -435,15 +437,23 @@ theorem finite_packet_pointwise_error {Mode Site : Type} [Fintype Mode]
   refine (norm_sum_le _ _).trans ?_
   apply Finset.sum_le_sum
   intro mode _
-  rw [← mul_sub,norm_mul]
-  exact mul_le_mul_of_nonneg_left
-    (native_mode_component_error dt (k mode) n (a mode) (b mode) r hr (hb mode) hs)
-    (norm_nonneg _)
+  by_cases hzero : a mode = 0 ∧ b mode = 0
+  · simp [hzero, componentErrorBound]
+  · rw [← mul_sub,norm_mul]
+    exact mul_le_mul_of_nonneg_left
+      (native_mode_component_error dt (k mode) n (a mode) (b mode) r hr
+        (hb mode (by
+          by_contra h
+          push Not at h
+          exact hzero h)) hs)
+      (norm_nonneg _)
 
 /-- The actual periodic cubic character basis specializes that same bound. -/
 theorem periodic_packet_pointwise_error (L : ℕ) [NeZero L]
     (a b : PeriodicCubicMomentum L → ℂ) (dt : ℝ) (n : ℕ) (site : PeriodicCubicSite L)
-    (r : ℝ) (hr : 0 ≤ r) (hb : ∀ mode j, |periodicQuantizedMomentum L mode j| ≤ r)
+    (r : ℝ) (hr : 0 ≤ r)
+    (hb : ∀ mode, (a mode ≠ 0 ∨ b mode ≠ 0) →
+      ∀ j, |periodicQuantizedMomentum L mode j| ≤ r)
     (hs : 2 * r ≤ 1) :
     ‖nativeScalarPacket (fun mode site => periodicQuantizedAddChar L mode site)
         (periodicQuantizedMomentum L) a dt n site -
@@ -453,6 +463,23 @@ theorem periodic_packet_pointwise_error (L : ℕ) [NeZero L]
   simpa [AddChar.norm_apply] using
     finite_packet_pointwise_error (fun mode site => periodicQuantizedAddChar L mode site)
       (periodicQuantizedMomentum L) a b dt n site r hr hb hs
+
+/-- A nonzero Fourier amplitude can carry a genuinely moving mode on the
+nontrivial two-site torus. -/
+theorem periodic_nonzero_moving_mode_witness :
+    ∃ (mode : PeriodicCubicMomentum 2)
+      (amplitude : PeriodicCubicMomentum 2 → ℂ),
+      mode 0 = 1 ∧ amplitude mode = 1 ∧
+        0 < (periodicQuantizedMomentum 2 mode) 0 := by
+  let mode : PeriodicCubicMomentum 2 := fun axis => if axis = 0 then 1 else 0
+  let amplitude : PeriodicCubicMomentum 2 → ℂ :=
+    fun candidate => if candidate = mode then 1 else 0
+  refine ⟨mode, amplitude, by simp [mode], by simp [amplitude], ?_⟩
+  change 0 < 2 * Real.pi * ((1 : ZMod 2).val : ℝ) / 2
+  have hv : (1 : ZMod 2).val = 1 := by
+    exact ZMod.val_natCast_of_lt (by norm_num)
+  rw [hv]
+  nlinarith [Real.pi_pos]
 
 /-- The scalar evolution of a two-channel amplitude is independent of the chosen frame. -/
 def modeAmplitude (dt : ℝ) (k : LatticeMomentum) (n : ℕ) (q : UniformCell2) : UniformCell2 :=
