@@ -52,6 +52,13 @@ row masks and emits the interval checks and joins. The strip and witness partiti
 the ordered upstream records.
 
 The command writes reconstructed modules into a new directory and fails on byte drift.
+It also expands every generated ordered join against the pinned source records. This
+independent comparison rejects a swapped tree child, cut group, chunk, or witness group
+even when the resulting certificate has the same shape and cardinality. The range replay
+validates the named `computed`, `packed1_checked` through `packed7_checked`, and `check0`
+through `check3` declarations from the upstream data module. The radial, row, and packed
+files are regenerated, while the four interval checks remain checked-in Lean proofs whose
+source statements are verified before they are retained.
 Use the Lean Pool checkout for the proof layouts. A regular Lean build checks the emitted
 certificates.
 -/
@@ -236,6 +243,35 @@ private def bindingParts (contents : String) : IO (String × String) :=
   match contents.splitOn ":=" with
   | header :: body :: rest => pure (header ++ ":=", String.intercalate ":=" (body :: rest))
   | _ => throw (IO.userError s!"Missing data body after {contents.take 60}")
+
+private def bindingDefinitions (sections : Array Section) : IO (Std.HashMap String String) := do
+  let mut result := {}
+  for block in sections do
+    if let .binding name contents := block then
+      let (_, body) ← bindingParts contents
+      result := result.insert name body
+  return result
+
+private def expandDefinition (definitions : Std.HashMap String String) (root : String) : IO (Array String) := do
+  let rec visit (fuel : Nat) (name : String) (active : Std.HashMap String Unit) : IO (Array String) := do
+    match fuel with
+    | 0 => throw (IO.userError s!"Reference cycle while expanding {root}")
+    | fuel + 1 =>
+      require (!active.contains name) s!"Reference cycle while expanding {name}"
+      let some body := definitions[name]? | throw (IO.userError s!"Missing generated binding {name}")
+      let mut result := #[]
+      for token in words body do
+        if definitions.contains token then
+          result := result ++ (← visit fuel token (active.insert name ()))
+        else if numeric token then
+          result := result.push token
+      return result
+  visit definitions.size root {}
+
+private def validateOrderedJoin (label : String) (definitions : Std.HashMap String String)
+    (root : String) (expected : Array String) : IO Unit := do
+  let actual ← expandDefinition definitions root
+  require (actual == expected) s!"Changed ordered join in {label}.{root}"
 
 private def camel (source : String) : String :=
   match source.splitOn "_" with
@@ -440,6 +476,12 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
     require (position == (originalNumbers source).size)
       s!"Missing cut values for {name}: {position}/{(originalNumbers source).size}"
   require (seen.size == bindings.size) s!"Missing original definitions in {moduleName}"
+  let definitions ← bindingDefinitions (converted.flatMap (·.sections))
+  for (name, source) in bindings.toArray do
+    if let some body := definitions[name]? then
+      if body.contains "_part_" then
+        if name.contains "cuts" || name.endsWith "Batch" then
+          validateOrderedJoin moduleName definitions name (originalNumbers source)
   return (converted, masks)
 
 private def render (converted : ConvertedModule) (masks : Std.HashMap String String) :
@@ -542,6 +584,8 @@ private def restoreTree (kind : Char) (name : String) (expected : Array String) 
         | throw (IO.userError s!"Extra tree entry in {name}")
       require ((token == "split") == (original == "split") &&
         (token == "leaf") == (original == "leaf")) s!"Changed tree constructor in {name}"
+      if entryToken kind token then
+        require (token == camel original) s!"Changed ordered tree reference in {name}"
       rendered := rendered.push (camel original)
       index := index + 1
     else rendered := rendered.push token
@@ -905,8 +949,14 @@ private def packedProof (parameter : Nat) (name _contents : String) : IO String 
 
 private def rangeFiles (upstream templates output : System.FilePath) : IO Nat := do
   let source ← IO.FS.readFile (upstream / "A273568Data.lean")
-  require ((source.splitOn "rows 917504 554").length > 1 &&
-    (source.splitOn "501").length > 1) "Unexpected upstream range parameters"
+  let requiredStatements := #[
+    "theorem computed : packed7 = make 917504 554 501 2 8",
+    "theorem packed1_checked", "theorem packed3_checked", "theorem packed5_checked",
+    "theorem packed7_checked", "theorem check0", "theorem check1", "theorem check2",
+    "theorem check3"]
+  for statement in requiredStatements do
+    require ((source.splitOn statement).length > 1)
+      s!"Missing pinned range declaration: {statement}"
   let radials := (Array.range 3).map (radialMask · 554)
   let names := #["certifiedRadialZero", "certifiedRadialOne", "certifiedRadialTwo"]
   let radialValues := (Array.range names.size).foldl (fun result index =>
@@ -1078,6 +1128,14 @@ private def pruningModules (name row : String) (files : Array IO.FS.DirEntry)
     for group in groups do
       partitionedPruning group.path output cuts bindings
     partitionedPruning target output cuts bindings
+    let rendered := (batches ++ groups).map fun entry => output / entry.path.fileName.getD ""
+    let rendered := rendered.push (output / (name ++ ".lean"))
+    let mut renderedSections := #[]
+    for path in rendered do
+      renderedSections := renderedSections ++ sections (← IO.FS.readFile path)
+    let definitions ← bindingDefinitions renderedSections
+    let expected := cuts.foldl (fun result cut => result ++ originalNumbers cut) #[]
+    validateOrderedJoin name definitions row expected
     return 1 + batches.size + groups.size
 
 private def witnessProof (name contents : String) : IO String :=
@@ -1108,6 +1166,14 @@ private def witnessModules (upstream templates output : System.FilePath)
   require (restored == expected) "Missing upstream witness records"
   let main := templates / "A273568Witnesses.lean"
   writeReplay main output (← IO.FS.readFile main)
+  let sourceDefinitions ← bindingDefinitions (sections (← IO.FS.readFile (upstream / "A273568Witnesses.lean")))
+  let expectedRecords ← expandDefinition sourceDefinitions "records"
+  let mut renderedSections := #[]
+  for group in groups do
+    renderedSections := renderedSections ++ sections (← IO.FS.readFile (output / group.path.fileName.getD ""))
+  renderedSections := renderedSections ++ sections (← IO.FS.readFile (output / "A273568Witnesses.lean"))
+  let renderedDefinitions ← bindingDefinitions renderedSections
+  validateOrderedJoin "A273568Witnesses" renderedDefinitions "records" expectedRecords
   return groups.size + 1
 
 private def isPlainReplay (name : String) : Bool :=
