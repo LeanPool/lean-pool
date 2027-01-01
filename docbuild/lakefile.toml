@@ -6,8 +6,11 @@ packagesDir = "../.lake/packages"
 [[require]]
 name = "doc-gen4"
 git = "https://github.com/kim-em/doc-gen4"
-# Interproject linking. This revision targets v4.35.0-rc3 and also builds on v4.35.0.
-rev = "9a591946b68fbb4cec5355d0c7a8187a0984c6ba"
+# Interproject linking (leanprover/doc-gen4#396), at that pull request's head of
+# 2026-12-01. It targets v4.37.0-rc1 and builds on v4.37.0. `Documentation
+# preflight` builds this revision, so a toolchain it does not compile under
+# cannot merge; choose a newer commit of the fork's `interproject-linking` branch.
+rev = "1f52ca8fa6114f0f9d193c28c7eca0471d0dcd21"
 
 # Required last so Mathlib's dependency versions (e.g. Cli) take precedence.
 [[require]]

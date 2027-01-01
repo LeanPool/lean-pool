@@ -23,6 +23,7 @@ Migrate the whole pool to the **target version given as the argument** (e.g. `v4
 - `git worktree add -b <branch> <dir> main`.
 - Bump `lean-toolchain`, `lakefile.toml` (mathlib `rev`), `docbuild/lean-toolchain`, `docbuild/lakefile.toml` (doc-gen4 `rev`).
 - `lake update mathlib` then `lake exe cache get`; later `cd docbuild && lake update doc-gen4` (verify its manifest's mathlib rev matches the main one).
+- Then `cd docbuild && lake build doc-gen4`. doc-gen is pinned to a commit of a fork (see `docbuild/lakefile.toml`), and a commit made for an older Lean may not compile: the v4.37.0 bump kept one that did not, and the first daily documentation run after the merge failed. If it fails, pin a commit of the fork's `interproject-linking` branch that targets the new version and update again. The required `Documentation preflight` check builds doc-gen and publishes one project, so the PR cannot merge until this works; `docbuild/README.md` ("Toolchain upgrades") has the details.
 
 ### 1. RAM control — CRITICAL, get this right first
 - **Lake 5.0 ignores `LAKE_JOBS` and `-j`.** The only working lever is `export LEAN_NUM_THREADS=2` in `~/.zshenv` (so agent shells inherit it) — caps lake to ~3 concurrent compiles. **Remove this line at the end.**

@@ -82,6 +82,8 @@ try {
 }
 """
 LINK = '<link rel="{}" href=".//declarations/declaration-data.bmp" as="image"></link>'
+# The same link as Lean's HTML printer writes it, which doc-gen uses since Lean 4.37.
+SELF_CLOSED_LINK = LINK.replace("></link>", "/>")
 PAGE = "<html><head>{}</head><body>x &lt; ℝ</body></html>"
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="needs Node.js")
 
@@ -213,6 +215,13 @@ def test_no_page_asks_for_the_old_file(site: Path) -> None:
     publish_search_data(site)
     for name in ("404.html", "index.html", "find/index.html"):
         assert (site / name).read_text() == PAGE.format("")
+
+
+@pytest.mark.parametrize("link", [LINK, SELF_CLOSED_LINK])
+@pytest.mark.parametrize("relation", ["prefetch", "preload"])
+def test_the_link_goes_in_either_spelling(link: str, relation: str) -> None:
+    """doc-gen wrote an end tag up to Lean 4.36 and closes the start tag since."""
+    assert remove_prefetch(PAGE.format(link.format(relation))) == PAGE.format("")
 
 
 def test_other_use_of_the_old_file_is_refused() -> None:

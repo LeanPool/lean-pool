@@ -1858,3 +1858,116 @@ def test_missing_public_artifact_keeps_conservative_configuration_identity(
         documentation.require_complete(repository)
     assert documentation.build_batches(repository, "lake", 60, 3)
     assert new_modules(analyzer) == ["LeanPool.A"]
+
+
+WORKFLOWS = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+PREFLIGHT_STEPS = (
+    "Build the pinned doc-gen",
+    "Keep one small project",
+    "Document that project from analysis to the validated site",
+)
+
+
+def sample_pool(root: Path) -> None:
+    """Write projects of growing size; only the third and fourth need Mathlib alone."""
+    (root / "LeanPool.lean").write_text("module\n")
+    sources = {
+        "LeanPool/Tiny.lean": "import TauCeti.Basic\n",
+        "LeanPool/Borrow/Main.lean": "public import LeanPool.Solo.Main\n-- note\n",
+        "LeanPool/Solo.lean": "module\npublic import LeanPool.Solo.Main\n",
+        "LeanPool/Solo/Main.lean": (
+            "module\npublic import Mathlib.Logic.Basic\n"
+            "/-\nimport TauCeti.Basic\n-/\ntheorem solo : True := trivial\n"
+        ),
+        "LeanPool/Large/Main.lean": "import Mathlib\n" + "-- filler\n" * 40,
+    }
+    for name, text in sources.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text)
+
+
+def test_sample_is_the_smallest_project_that_needs_mathlib_alone(
+    tmp_path: Path,
+) -> None:
+    """A project that imports Tau Ceti or another project would compile that first."""
+    sample_pool(tmp_path)
+    assert documentation.sample_project(tmp_path) == "Solo"
+    (tmp_path / "LeanPool/Solo/Main.lean").write_text("import LeanPool.Large.Main\n")
+    assert documentation.sample_project(tmp_path) == "Large"
+    (tmp_path / "LeanPool/Large/Main.lean").write_text("import TauCeti.Basic\n")
+    with pytest.raises(ValueError, match="no project imports only Mathlib"):
+        documentation.sample_project(tmp_path)
+
+
+def preflight_steps() -> list[dict]:
+    """Return the steps of the required documentation check, in order."""
+    workflow = yaml.safe_load((WORKFLOWS / "docs.yml").read_text())
+    return workflow["jobs"]["preflight"]["steps"]
+
+
+def test_preflight_publishes_one_project_with_the_commands_of_the_daily_run() -> None:
+    """A pin that the publisher does not fit fails in its pull request.
+
+    The first publication on Lean 4.37 found out a day after the merge.
+    """
+    steps = preflight_steps()
+    build, _, publish = steps[-3:]
+    assert tuple(step["name"] for step in steps[-3:]) == PREFLIGHT_STEPS
+    (install,) = [step for step in steps if step.get("name") == "Install Lean"]
+    assert {step["if"] for step in steps[-3:]} == {install["if"]}
+    stage = yaml.safe_load((WORKFLOWS / "docs-build.yml").read_text())
+    daily = {step.get("name"): step for step in stage["jobs"]["build"]["steps"]}
+    assert build["run"] == daily["Verify pinned doc-gen compatibility"]["run"]
+    # The links of a page depend on these, so the trial must render as the run does.
+    assert publish["env"] == stage["env"]
+    assert set(publish["env"]) == set(documentation.LINK_POLICY)
+    commands = [line.split() for line in publish["run"].splitlines()[1:]]
+    assert [command[4] for command in commands] == ["prepare", "batch", "render"]
+    for command, name in zip(
+        commands[1:],
+        ("Analyze a bounded batch", "Render and validate the complete local API"),
+        strict=True,
+    ):
+        expected = daily[name]["run"].split()
+        if "--seconds" in expected:
+            position = expected.index("--seconds") + 1
+            assert int(command[position]) <= int(expected[position])
+            command[position] = expected[position]
+        assert command == expected
+    assert commands[0] == daily["Verify documentation workspace"]["run"].split()
+
+
+def test_preflight_leaves_exactly_the_sample_project_in_the_working_tree(
+    tmp_path: Path,
+) -> None:
+    """The publisher documents every module it finds, so it must find one project."""
+    sample_pool(tmp_path)
+    (tmp_path / "docbuild").mkdir()
+    (tmp_path / "docbuild/lakefile.toml").write_text("pinned\n")
+    (tmp_path / "lakefile.toml").write_text("pinned\n")
+    git = ["git", "-c", "user.name=test", "-c", "user.email=test@example.org"]
+    for command in ("init --quiet", "add .", "commit --quiet -m sample"):
+        subprocess.run([*git, *command.split()], cwd=tmp_path, check=True)
+    # Untracked, like the tooling's own outputs in a real checkout.
+    (tmp_path / "python").symlink_to(Path(documentation.__file__).parents[1])
+    (step,) = [step for step in preflight_steps() if step["name"] == PREFLIGHT_STEPS[1]]
+    result = subprocess.run(
+        ["bash", "-c", step["run"]],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines()[-1] == "Documenting LeanPool.Solo"
+    assert set(documentation.module_sources(tmp_path)) == {
+        "LeanPool",
+        "LeanPool.Solo",
+        "LeanPool.Solo.Main",
+    }
+    assert sorted(path.name for path in (tmp_path / "LeanPool").iterdir()) == [
+        "Solo",
+        "Solo.lean",
+    ]
+    assert (tmp_path / "docbuild/lakefile.toml").is_file()
+    assert (tmp_path / "lakefile.toml").is_file()

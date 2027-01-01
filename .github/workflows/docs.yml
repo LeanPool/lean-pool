@@ -216,3 +216,41 @@ jobs:
       - name: Check regenerated LeanPool root without Lean
         if: steps.rebase.outputs.rebase_only == 'true'
         run: PYTHONPATH=python uv run --project python --locked python -m lean_pool.rebase_fastpath check-index
+
+      # Publication runs after a merge and takes a day from a cold start, so a
+      # toolchain or doc-gen pin that does not fit is found there too late. The
+      # first run on Lean 4.37 (2027-01-01) failed three times over: the pinned
+      # doc-gen did not compile, and the doc-gen that does spells its pages and
+      # its search link in a way the publisher did not read. The steps below
+      # try the change itself: they compile the pinned doc-gen and publish one
+      # project with the commands of the daily run.
+      - name: Build the pinned doc-gen
+        if: steps.scope.outputs.readme_only != 'true' && steps.rebase.outputs.rebase_only != 'true'
+        timeout-minutes: 20
+        run: cd docbuild && ~/.elan/bin/lake build doc-gen4
+
+      # Git takes every other project out of the working tree, so that the
+      # publisher sees a pool of one project. No step that reads the pool may
+      # follow this one.
+      - name: Keep one small project
+        if: steps.scope.outputs.readme_only != 'true' && steps.rebase.outputs.rebase_only != 'true'
+        run: |
+          set -euo pipefail
+          project=$(PYTHONPATH=python python3 -m lean_pool.documentation sample)
+          git sparse-checkout set --no-cone '/*' '!/LeanPool/*' \
+            "/LeanPool/${project}/" "/LeanPool/${project}.lean"
+          echo "Documenting LeanPool.${project}"
+
+      - name: Document that project from analysis to the validated site
+        if: steps.scope.outputs.readme_only != 'true' && steps.rebase.outputs.rebase_only != 'true'
+        timeout-minutes: 30
+        env:
+          # As in docs-build.yml: the links of a page depend on these.
+          DOCGEN_LOCAL_MODULE_ROOTS: LeanPool
+          DOCGEN_DEPS_DOCS_URL: https://leanprover-community.github.io/mathlib4_docs
+          DOCGEN_DEPS_DOCS_URLS: TauCeti=https://taucetiproject.github.io/TauCeti/docs
+        run: |
+          set -euo pipefail
+          PYTHONPATH=python python3 -m lean_pool.documentation prepare
+          PYTHONPATH=python python3 -m lean_pool.documentation batch --seconds 1200 --lake /home/runner/.elan/bin/lake
+          PYTHONPATH=python python3 -m lean_pool.documentation render --lake /home/runner/.elan/bin/lake

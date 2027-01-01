@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from html.parser import HTMLParser
@@ -48,6 +49,13 @@ href="{ROOT}LeanPool/Demo/Section/Part.html#Demo.f'"><span class="name">f'</span
 </iframe></nav></body></html>"""
 
 
+# The same page as doc-gen writes it since Lean 4.37, through Lean's HTML printer:
+# an element without an end tag is closed in its start tag.
+SELF_CLOSED = re.sub(r"<(meta|link|input)\b([^<>]*)></\1>", r"<\1\2/>", DOCUMENT)
+# `Lean.Html.isVoidElement`: the elements that printer closes this way.
+VOID = "area base br col embed hr img input link meta param source track wbr".split()
+
+
 class Document(HTMLParser):
     """Record what a page parses to, with addresses resolved against its own."""
 
@@ -72,6 +80,10 @@ class Document(HTMLParser):
                 ],
             )
         )
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Record a start tag that ends in a slash as a browser reads it in HTML."""
+        self.handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag: str) -> None:
         """Record an end tag, except those a browser ignores."""
@@ -108,6 +120,58 @@ def test_short_page_is_not_changed_again() -> None:
     """A second pass finds nothing to do."""
     once = compact_page(PAGE, DOCUMENT.encode())
     assert compact_page(PAGE, once) == once
+
+
+def test_self_closed_page_shortens_to_the_same_bytes() -> None:
+    """Lean 4.37's spelling of an element without an end tag publishes the same."""
+    assert SELF_CLOSED.count("/>") == DOCUMENT.count("></meta>") + DOCUMENT.count(
+        "></link>"
+    ) + DOCUMENT.count("></input>")
+    assert SELF_CLOSED.count("/>") == 5
+    assert compact_page(PAGE, SELF_CLOSED.encode()) == compact_page(
+        PAGE, DOCUMENT.encode()
+    )
+
+
+@pytest.mark.parametrize("name", [*VOID, "BR", "Meta"])
+def test_slash_goes_from_every_element_without_an_end_tag(name: str) -> None:
+    """HTML ignores the slash on these elements, whatever precedes it."""
+    for tag, short in (
+        (f"<{name}/>", f"<{name}>"),
+        (f'<{name} id="a"/>', f"<{name} id=a>"),
+        (f'<{name} id="a" hidden/>', f"<{name} id=a hidden>"),
+        (f'<{name} data-path="a/"/>', f'<{name} data-path="a/">'),
+        (f"<{name} id=a />", f"<{name} id=a>"),
+    ):
+        page = f"<html><p>{tag}</p></html>"
+        after = compact_page(PAGE, page.encode()).decode()
+        assert after == f"<html><p>{short}</p></html>"
+        parsed = Document(PAGE, page.encode()).parts
+        assert Document(PAGE, after.encode()).parts == parsed
+
+
+def test_slash_without_a_space_belongs_to_an_unquoted_value() -> None:
+    """`<a href=x/>` is an open element whose address ends in a slash."""
+    page = b"<html><link href=a/>text</html>"
+    assert compact_page(PAGE, page) == b'<html><link href="a/">text</html>'
+
+
+@pytest.mark.parametrize("foreign", ["svg", "SVG", "math"])
+def test_slash_stays_on_a_page_with_foreign_content(foreign: str) -> None:
+    """Inside SVG and MathML the slash closes the element, so no slash is touched."""
+    page = (
+        f'<html><head><meta charset="UTF-8"/></head><body><{foreign} width="1">'
+        f'<link href="{ROOT}a.css"/></{foreign}><br/></body></html>'
+    )
+    after = compact_page(PAGE, page.encode())
+    assert (
+        after
+        == (
+            f"<html><head><meta charset=UTF-8 /></head><body><{foreign} width=1>"
+            f"<link href=../../../a.css /></{foreign}><br /></body></html>"
+        ).encode()
+    )
+    assert compact_page(PAGE, after) == after
 
 
 @pytest.mark.parametrize(
@@ -194,7 +258,12 @@ def test_quotes_go_only_where_html_allows(attribute: str, expected: str) -> None
     [
         ("<html><!-- note --></html>", r"unknown markup at byte 6: '<!-- note"),
         ("<html>a < b</html>", "unknown markup at byte 8"),
-        ("<html><br/></html>", "unknown markup at byte 6"),
+        # A slash closes no element that can have content: this one would stay open.
+        ("<html><span/></html>", "unknown markup at byte 6"),
+        ('<html><div class="a"/></html>', "unknown markup at byte 6"),
+        ("<html><metadata/></html>", "unknown markup at byte 6"),
+        ('<html><svg><path d="M0 0"/></svg></html>', "unknown markup at byte 11"),
+        ("<html><br/ ></html>", "unknown markup at byte 6"),
         ('<html><a href="x<y">z</a></html>', "unknown markup at byte 6"),
         ('<html><p class="open></p></html>', "unknown markup at byte 6"),
         ('<html><script>f("<b>")</script></html>', "unknown text in <script>"),
