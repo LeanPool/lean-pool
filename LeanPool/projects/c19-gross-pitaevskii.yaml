@@ -1,0 +1,58 @@
+slug: c19-gross-pitaevskii
+title: Density-dependent frequency and the scalar Gross–Pitaevskii obstruction
+summary: >-
+  The live centered C19 action determines the carrier frequency as a function of matter
+  occupancy. The near-threshold limit preserves different phase and amplitude gradient
+  coefficients. A scalar cubic equation fixed by the density and phase readouts matches the
+  native sound term and falls strictly short of the native quartic term. The two-gradient linear
+  response recovers both coefficients.
+branch: mathematical physics
+entry_module: LeanPool.C19GrossPitaevskii
+authors:
+- G. D. Partin
+source:
+  title: LeanGrossPitaevskiiDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/33524ff89b73a29a612d34523403aa634bd8b79f
+  github_repo: gpartin/LeanGrossPitaevskiiDerivation
+  commit: 33524ff89b73a29a612d34523403aa634bd8b79f
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the derivation and set the scope.
+  Codex wrote the Lean implementation and port.
+main_declarations:
+- C19GrossPitaevskii.density_frequency_derivative
+- C19GrossPitaevskii.density_frequency_curvature
+- C19GrossPitaevskii.sound_matches
+- C19GrossPitaevskii.live_grid_eventually_above_cubic
+- C19GrossPitaevskii.two_gradient_recovers_native
+main_results:
+- declaration: C19GrossPitaevskii.density_frequency_derivative
+  informal: >-
+    The exact occupied carrier has a density derivative computed from its bare well balance and
+    measured phase.
+- declaration: C19GrossPitaevskii.density_frequency_curvature
+  informal: >-
+    The density-dependent carrier frequency has a second derivative at the restoring threshold.
+- declaration: C19GrossPitaevskii.sound_matches
+  informal: >-
+    The density shift and phase gradient give exactly the native sound coefficient.
+- declaration: C19GrossPitaevskii.live_grid_eventually_above_cubic
+  informal: >-
+    For each fixed positive resolved axis wave number, sufficiently refined live lattice modes
+    have squared frequencies exceeding the scalar cubic prediction.
+- declaration: C19GrossPitaevskii.two_gradient_recovers_native
+  informal: >-
+    Keeping the distinct live amplitude and phase gradients yields the full limiting curve.
+tags:
+- mathematical-physics
+- continuum-limit
+- difference-equations
+- spectral-theory
+msc:
+- 37M05
+- 39A30
+- 35Q55
