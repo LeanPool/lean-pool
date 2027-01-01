@@ -1,0 +1,116 @@
+version: "v0.4"
+project:
+  name: "Which powers are characteristic functions?"
+  description: >-
+    A subset of the open positive half-line occurs as the exact set of positive
+    characteristic powers of a nowhere-zero characteristic function on the real
+    line if and only if it is relatively closed, additive and contains one.
+    Powers use the continuous logarithm vanishing at zero. For finitely many
+    independently variable nonnegative exponents, require a closed additive
+    subset of the orthant containing zero and all coordinate unit vectors.
+    For signed exponents of strictly positive real characteristic functions,
+    the set must also contain the lineality space of its closed conic hull.
+    These conditions suffice. The free-base versions drop the requirement at
+    the unit vectors. Positive free bases can have arbitrarily small bounded
+    real logarithms. Three examples are included.
+  authors: ["John Tripodo"]
+  responsible_maintainers: ["John Tripodo"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60E10", "60E07"]
+sources:
+  - title: "Which powers are characteristic functions? Dugué's question and the geometry of signed exponents"
+    authors: ["John Tripodo"]
+    type: "paper"
+    id: "https://hexagonmath.org/pdf/2612.09880v1"
+    relationship: "formalizes"
+    note: "Companion manuscript, Theorems 1 to 3, Corollary 4 and three examples. The proof repository is self-contained apart from its pinned dependencies."
+  - title: "Sur certains exemples de décomposition en arithmétique des lois de probabilité"
+    authors: ["Daniel Dugué"]
+    id: "https://www.numdam.org/item/AIHP_1951__12_3_159_0/"
+    relationship: "background"
+    note: "The realization question and examples on page 169."
+  - title: "Partly divisible probability distributions"
+    authors: ["Sergio Albeverio", "Hanno Gottschalk", "Jiang-Lun Wu"]
+    id: "arXiv:math/0501183"
+    relationship: "background"
+    note: "Problem 1.3, the necessity in Proposition 2.1 and the inverse question in Section 4."
+  - title: "Partly divisible probability measures on locally compact Abelian groups"
+    authors: ["Sergio Albeverio", "Hanno Gottschalk", "Jiang-Lun Wu"]
+    id: "arXiv:math/0501185"
+    relationship: "background"
+    note: "Further discussion of the inverse problem."
+related_formalizations: []
+status:
+  scope: "Six equivalences and three examples. The signed classification requires positive real bases. All measures live on the real line. Placeholders occur only in the separate Comparator challenge."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Dugue.dugue
+    - declaration: Dugue.joint_law_iff
+    - declaration: Dugue.signed_law_iff
+    - declaration: Dugue.Free.classification
+    - declaration: Dugue.Free.joint
+    - declaration: Dugue.Free.scalar
+    - declaration: Dugue.two_generator_law
+    - declaration: Dugue.two_interval_law
+    - declaration: Dugue.fractional_part_laws
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT and Codex under human direction"
+      tool_setup: "Lean 4.36.0 and Mathlib at the committed revisions"
+  notes: "AI systems generated substantial portions of the mathematics, formalization and text. Gemini and Claude provided feedback on manuscript drafts."
+fidelity:
+  divergences: >-
+    The proof uses compact predecessors and multiplicative amplification in
+    place of slabs and empirical averages. The free orthant and scalar targets
+    quantify over normalized continuous complex logs. The strict supremum
+    bound follows by using half the requested pointwise budget. The written
+    discussion of arbitrary complex signed lineality is outside the targets.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "AI-assisted mathematical and statement checks and a local strict proof build with transitive axiom checks. No complete human proof review, editorial approval or priority determination is claimed."
+alignment:
+  namespace: "Dugue"
+  statements:
+    - source: "Corollary 4, probability bases"
+      lean: "Dugue.dugue"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3, probability bases"
+      lean: "Dugue.joint_law_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2"
+      lean: "Dugue.signed_law_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1"
+      lean: "Dugue.Free.classification"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3, free bases"
+      lean: "Dugue.Free.joint"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 4, free bases"
+      lean: "Dugue.Free.scalar"
+      module: "Solution"
+      status: "proved"
+    - source: "Two generators"
+      lean: "Dugue.two_generator_law"
+      module: "Solution"
+      status: "proved"
+    - source: "Two intervals"
+      lean: "Dugue.two_interval_law"
+      module: "Solution"
+      status: "proved"
+    - source: "Fractional part"
+      lean: "Dugue.fractional_part_laws"
+      module: "Solution"
+      status: "proved"

@@ -1,0 +1,74 @@
+slug: dugue-power-domains
+title: Which powers are characteristic functions?
+entry_module: LeanPool.DuguePowerDomains
+authors:
+  - John Tripodo
+source:
+  title: Which powers are characteristic functions? Dugué's question and the geometry of signed exponents
+  authors:
+    - John Tripodo
+  url: https://github.com/jjtripodo-lgtm/dugue-power-domains-lean/tree/9ce9dbbf29047f54f4b0a20f5bcaa1ac9ac9b00d
+  github_repo: jjtripodo-lgtm/dugue-power-domains-lean
+  paper_url: https://hexagonmath.org/pdf/2612.09880v1
+license: Apache-2.0
+status: verified
+provenance: AI
+summary: >-
+  Characterizes exact sets of positive powers of nowhere-zero characteristic functions on the
+  real line as relatively closed additive subsets containing one, with joint and signed variants.
+branch: >-
+  Problem 1 characterizes scalar power domains, and the joint and signed results classify the
+  corresponding multivariate domains. The development uses continuous logarithms of characteristic
+  functions, convolution, closed cones and a Poisson repair construction. The signed classification
+  is for positive real bases, and the examples concern laws on the real line.
+main_declarations:
+  - Dugue.dugue
+  - Dugue.joint_law_iff
+  - Dugue.signed_law_iff
+  - Dugue.Free.classification
+  - Dugue.Free.joint
+  - Dugue.Free.scalar
+  - Dugue.two_generator_law
+  - Dugue.two_interval_law
+  - Dugue.fractional_part_laws
+main_results:
+  - declaration: Dugue.dugue
+    informal: >-
+      A subset of the positive half-line is the exact power domain of a probability law if and
+      only if it is relatively closed, additive and contains one.
+  - declaration: Dugue.joint_law_iff
+    informal: >-
+      Joint power domains are characterized by closed additive subsets of the nonnegative
+      orthant containing zero and the coordinate unit vectors.
+  - declaration: Dugue.signed_law_iff
+    informal: >-
+      Signed power domains of positive real characteristic functions are characterized with the
+      lineality condition for the closed conic hull.
+  - declaration: Dugue.Free.classification
+    informal: >-
+      Free-base signed domains satisfy the corresponding closed-cone characterization without
+      the coordinate-unit hypotheses.
+  - declaration: Dugue.Free.joint
+    informal: >-
+      Joint free-base domains are characterized by the free orthant conditions.
+  - declaration: Dugue.Free.scalar
+    informal: >-
+      Scalar free-base domains are characterized by the scalar closed-additive condition.
+  - declaration: Dugue.two_generator_law
+    informal: >-
+      Two prescribed generators can be realized by one probability law under the stated domain
+      conditions.
+  - declaration: Dugue.two_interval_law
+    informal: >-
+      Two interval components can be realized in the scalar power-domain setting.
+  - declaration: Dugue.fractional_part_laws
+    informal: >-
+      The development supplies a realization example with a prescribed fractional-part domain.
+msc:
+  - 60E10
+  - 60E07
+tags:
+  - probability
+  - characteristic-functions
+  - convolution
+  - harmonic-analysis
