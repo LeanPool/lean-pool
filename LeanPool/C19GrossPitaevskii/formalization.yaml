@@ -22,9 +22,9 @@ sources:
   relationship: other
   note: Original MIT-licensed owner formalization.
 - title: Yvan Castin, Bose–Einstein condensates in atomic gases
-  id: https://www.phys.ens.fr/sites/default/files/2024-02/Y_Castin_Houches_1999.pdf#page=74
+  id: https://arxiv.org/pdf/cond-mat/0105058v1#page=74
   relationship: other
-  note: Section 7 describes the uniform Gross–Pitaevskii linearization.
+  note: Section 6.2.1, equation (261), gives the homogeneous continuum Bogoliubov spectrum.
 related_formalizations:
 - name: Live density modes and Bogoliubov dispersion
   id: https://github.com/gpartin/LeanBogoliubovDerivation
