@@ -279,6 +279,24 @@ private def camel (source : String) : String :=
   | first :: rest => first ++ String.join (rest.map fun piece =>
     if (piece.toList.headD ' ').isDigit then "x" ++ piece else piece.capitalize)
 
+private def generatedSuffix (source : String) : Bool :=
+  match source.toList with
+  | character :: _ => character.isDigit
+  | [] => false
+
+private def restoreGeneratedSeparator (source pattern replacement : String) : String :=
+  let pieces := source.splitOn pattern
+  match pieces with
+  | [_] => source
+  | _ :: rest =>
+      if rest.all generatedSuffix then String.intercalate replacement pieces else source
+  | [] => source
+
+private def restoreGeneratedName (source : String) : String :=
+  restoreGeneratedSeparator
+    (restoreGeneratedSeparator (restoreGeneratedSeparator source "Part" "_part_")
+      "Entry" "_entry_") "Hex" "_hex_"
+
 private def localName (moduleName name : String) : String :=
   let startText := (moduleName.drop 7).toString.decapitalize
   if name.startsWith startText then
@@ -336,7 +354,7 @@ private structure ConvertedModule where
   sections : Array Section
 
 private def cutPartRoot (name : String) : Option String :=
-  match name.splitOn "_part_" with
+  match (restoreGeneratedName name).splitOn "_part_" with
   | [batch, suffix] =>
       if suffix.toNat?.isSome && batch.endsWith "Batch" then
         some (batch.dropEnd 5).toString
@@ -344,15 +362,19 @@ private def cutPartRoot (name : String) : Option String :=
   | _ => none
 
 private def generatedHelper (name : String) : Bool :=
-  ["_part_", "_entry_", "_hex_"].any (fun pattern => name.contains pattern)
+  let patterns := ["_part_", "_entry_", "_hex_"]
+  patterns.any fun pattern =>
+    name.contains pattern ||
+      (words name).any fun token => (restoreGeneratedName token).contains pattern
 
 private def generatedPrefixFromTokens : List String → Option String
   | [] => none
   | token :: rest =>
-      if generatedHelper token then
-        (if token.contains "_part_" then token.splitOn "_part_"
-        else if token.contains "_entry_" then token.splitOn "_entry_"
-        else token.splitOn "_hex_").head?
+      let canonical := restoreGeneratedName token
+      if generatedHelper canonical then
+        (if canonical.contains "_part_" then canonical.splitOn "_part_"
+        else if canonical.contains "_entry_" then canonical.splitOn "_entry_"
+        else canonical.splitOn "_hex_").head?
       else generatedPrefixFromTokens rest
 
 private def generatedPrefix (source : String) : Option String :=
@@ -569,7 +591,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
           let parts ← fragments layout
           let previous := helperParts[helperPrefix]?.getD #[]
           helperParts := helperParts.insert helperPrefix (previous ++ parts)
-          if portName.contains "_hex_" then
+          if (restoreGeneratedName portName).contains "_hex_" then
             hexHelpers := hexHelpers.insert portName ()
           updated := updated.push block
           continue
@@ -597,7 +619,8 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
             | throw (IO.userError s!"Missing original cut list for {portName}")
           let data := originalNumbers source
           require (data.size > 100) s!"Unexpected balanced cut list {portName}"
-          if layout.trimAscii.toString.contains (portName ++ "_part_") then
+          if layout.trimAscii.toString.contains (portName ++ "Part") ||
+              layout.trimAscii.toString.contains (portName ++ "_part_") then
             updated := updated.push block
           else
             updated := updated.push (.binding portName (header ++ "\n" ++ renderCuts data))
@@ -618,7 +641,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
   let definitions ← bindingDefinitions (converted.flatMap (·.sections))
   for (name, source) in bindings.toArray do
     if let some body := definitions[name]? then
-      if body.contains "_part_" then
+      if (words body).any fun token => (restoreGeneratedName token).contains "_part_" then
         if name.contains "cuts" || name.endsWith "Batch" then
           validateOrderedJoin moduleName definitions name (originalNumbers source)
   return (converted, masks)
@@ -1241,7 +1264,7 @@ private def tripleMaskFile (upstream templates output : System.FilePath) (prime 
   let fields := (Array.range values.length).foldl (fun result index =>
     let suffix := String.ofList
       (List.replicate (3 - (toString index).length) '0' ++ (toString index).toList)
-    result.insert s!"masks{prime}_entry_{suffix}" values[index]!)
+    result.insert s!"masks{prime}Entry{suffix}" values[index]!)
     ({} : Std.HashMap String String)
   restoreValues (templates / s!"A273568TripleMasks{prime}.lean") output fields
     (fun name _ => pure

@@ -544,460 +544,460 @@ noncomputable def cutsR0X7T5Batch : CutBatch :=
 /-- Ordered certificate data `cutsR0X7T5` for the quad cut6r0x7a case. -/
 noncomputable def cutsR0X7T5 : List Nat := cutsR0X7T5Batch.toList
 /-- Balanced list of cuts `cutsR0X7T6Batch` for the quad cut6r0x7a case. -/
-noncomputable def cutsR0X7T6Batch_part_0000 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0000 : CutBatch := (.leaf [
                 4658368, 2921664, 2930880, 843040, 837192, 910592, 569800, 2994632, 2999752,
                 791017, 791081, 791087, 3982598, 1884740, 1950148, 5169640, 975108])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0001 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0001 : CutBatch := (.leaf [
                 909806, 889156, 431334, 4427104, 4033888, 4037984, 4033891, 4037987, 3022179,
                 6141283, 945507, 3577219, 4035971, 4044163, 4091267, 2940296, 2985355, 4044171])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0002 : CutBatch := (.branch cutsR0X7T6Batch_part_0000
-    cutsR0X7T6Batch_part_0001)
+noncomputable def cutsR0X7T6BatchPart0002 : CutBatch := (.branch cutsR0X7T6BatchPart0000
+    cutsR0X7T6BatchPart0001)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0003 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0003 : CutBatch := (.leaf [
                 6151563, 945547, 3411372, 2563523, 2995724, 5936259, 4969603, 2938248,
                 2332099, 2792899, 709124, 3854856, 3838478, 4052355, 1809859, 1809867, 3847683])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0004 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0004 : CutBatch := (.leaf [
                 3847688, 3847692, 3003916, 1477891, 1477992, 1805672, 1478024, 4951432,
                 2919816, 2938243, 1992067, 265740, 696844, 6182052, 1987972, 939397, 5715338,
                 931210])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0005 : CutBatch := (.branch cutsR0X7T6Batch_part_0003
-    cutsR0X7T6Batch_part_0004)
+noncomputable def cutsR0X7T6BatchPart0005 : CutBatch := (.branch cutsR0X7T6BatchPart0003
+    cutsR0X7T6BatchPart0004)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0006 : CutBatch := (.branch cutsR0X7T6Batch_part_0002
-    cutsR0X7T6Batch_part_0005)
+noncomputable def cutsR0X7T6BatchPart0006 : CutBatch := (.branch cutsR0X7T6BatchPart0002
+    cutsR0X7T6BatchPart0005)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0007 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0007 : CutBatch := (.leaf [
                 932234, 688613, 836135, 841260, 2937987, 832835, 833930, 841155, 841156,
                 604618, 838090, 702924, 833996, 1889740, 841251, 841252, 834090])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0008 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0008 : CutBatch := (.leaf [
                 834092, 834094, 841262, 3920228, 3920232, 4034060, 2930055, 1283527, 1475080,
                 6082817, 668993, 832833, 840008, 5676385, 472449, 6075777, 6076801, 4627553])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0009 : CutBatch := (.branch cutsR0X7T6Batch_part_0007
-    cutsR0X7T6Batch_part_0008)
+noncomputable def cutsR0X7T6BatchPart0009 : CutBatch := (.branch cutsR0X7T6BatchPart0007
+    cutsR0X7T6BatchPart0008)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0010 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0010 : CutBatch := (.leaf [
                 5020769, 6075489, 4863329, 2531713, 467329, 2924929, 2761217, 657537, 2918529,
                 839809, 2918785, 3377601, 3705281, 2525740, 2656814, 3843620, 3843631, 5940452])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0011 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0011 : CutBatch := (.leaf [
                 697831, 931137, 2836865, 1791467, 1968513, 3978469, 5836300, 3968524, 3983884,
                 833031, 603660, 833036, 437607, 732519, 2831719, 5941801, 436586, 3608046])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0012 : CutBatch := (.branch cutsR0X7T6Batch_part_0010
-    cutsR0X7T6Batch_part_0011)
+noncomputable def cutsR0X7T6BatchPart0012 : CutBatch := (.branch cutsR0X7T6BatchPart0010
+    cutsR0X7T6BatchPart0011)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0013 : CutBatch := (.branch cutsR0X7T6Batch_part_0009
-    cutsR0X7T6Batch_part_0012)
+noncomputable def cutsR0X7T6BatchPart0013 : CutBatch := (.branch cutsR0X7T6BatchPart0009
+    cutsR0X7T6BatchPart0012)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0014 : CutBatch := (.branch cutsR0X7T6Batch_part_0006
-    cutsR0X7T6Batch_part_0013)
+noncomputable def cutsR0X7T6BatchPart0014 : CutBatch := (.branch cutsR0X7T6BatchPart0006
+    cutsR0X7T6BatchPart0013)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0015 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0015 : CutBatch := (.leaf [
                 2918849, 2591172, 3967428, 3980740, 821708, 822732, 2918881, 100844, 821740,
                 822764, 2918894, 2919918, 362945, 461281, 5028321, 3607012, 5028324])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0016 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0016 : CutBatch := (.leaf [
                 3607022, 2394660, 3712559, 1615335, 3851823, 533731, 533987, 566755, 573923,
                 533991, 566819, 932228, 362625, 3967268, 833828, 833865, 3750345, 834025])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0017 : CutBatch := (.branch cutsR0X7T6Batch_part_0015
-    cutsR0X7T6Batch_part_0016)
+noncomputable def cutsR0X7T6BatchPart0017 : CutBatch := (.branch cutsR0X7T6BatchPart0015
+    cutsR0X7T6BatchPart0016)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0018 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0018 : CutBatch := (.leaf [
                 5028330, 3989734, 200962, 495874, 497922, 268551, 825607, 2924807, 334242,
                 2900390, 2902438, 563623, 792999, 2901415, 956840, 3277282, 197090])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0019 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0019 : CutBatch := (.leaf [
                 4522466, 201186, 3477986, 334306, 3277283, 4793830, 268775, 563687, 565735,
                 201192, 266728, 268776, 334317, 563693, 596461, 567789, 2697709, 607725])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0020 : CutBatch := (.branch cutsR0X7T6Batch_part_0018
-    cutsR0X7T6Batch_part_0019)
+noncomputable def cutsR0X7T6BatchPart0020 : CutBatch := (.branch cutsR0X7T6BatchPart0018
+    cutsR0X7T6BatchPart0019)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0021 : CutBatch := (.branch cutsR0X7T6Batch_part_0017
-    cutsR0X7T6Batch_part_0020)
+noncomputable def cutsR0X7T6BatchPart0021 : CutBatch := (.branch cutsR0X7T6BatchPart0017
+    cutsR0X7T6BatchPart0020)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0022 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0022 : CutBatch := (.leaf [
                 2163266, 3277378, 197186, 3506754, 2720322, 2230850, 199234, 2460226, 2722370,
                 201282, 3510850, 3772994, 367170, 629314, 3780162, 3277379, 4358723])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0023 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0023 : CutBatch := (.leaf [
                 3605059, 3314243, 3609155, 3610179, 3507782, 5703238, 525894, 2885190,
                 3966534, 3616326, 536134, 2895430, 2928198, 539206, 4995654, 3979846, 803398,
                 836166])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0024 : CutBatch := (.branch cutsR0X7T6Batch_part_0022
-    cutsR0X7T6Batch_part_0023)
+noncomputable def cutsR0X7T6BatchPart0024 : CutBatch := (.branch cutsR0X7T6BatchPart0022
+    cutsR0X7T6BatchPart0023)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0025 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0025 : CutBatch := (.leaf [
                 793159, 825927, 2941511, 201288, 823880, 954952, 825928, 957000, 4122184,
                 236109, 531021, 793165, 957005, 4726349, 4988493, 3055181, 2900557, 4112973])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0026 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0026 : CutBatch := (.leaf [
                 6218317, 2228815, 197199, 2851407, 201295, 3904079, 760399, 2230882, 199266,
                 2427490, 2591330, 2722402, 201314, 2593378, 3773026, 334434, 498274, 629346])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0027 : CutBatch := (.branch cutsR0X7T6Batch_part_0025
-    cutsR0X7T6Batch_part_0026)
+noncomputable def cutsR0X7T6BatchPart0027 : CutBatch := (.branch cutsR0X7T6BatchPart0025
+    cutsR0X7T6BatchPart0026)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0028 : CutBatch := (.branch cutsR0X7T6Batch_part_0024
-    cutsR0X7T6Batch_part_0027)
+noncomputable def cutsR0X7T6BatchPart0028 : CutBatch := (.branch cutsR0X7T6BatchPart0024
+    cutsR0X7T6BatchPart0027)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0029 : CutBatch := (.branch cutsR0X7T6Batch_part_0021
-    cutsR0X7T6Batch_part_0028)
+noncomputable def cutsR0X7T6BatchPart0029 : CutBatch := (.branch cutsR0X7T6BatchPart0021
+    cutsR0X7T6BatchPart0028)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0030 : CutBatch := (.branch cutsR0X7T6Batch_part_0014
-    cutsR0X7T6Batch_part_0029)
+noncomputable def cutsR0X7T6BatchPart0030 : CutBatch := (.branch cutsR0X7T6BatchPart0014
+    cutsR0X7T6BatchPart0029)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0031 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0031 : CutBatch := (.leaf [
                 2599522, 3779170, 268903, 201320, 266856, 496232, 268904, 498280, 3646056,
                 236141, 334445, 531053, 2432621, 3677805, 201327, 3412591, 2429551])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0032 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0032 : CutBatch := (.leaf [
                 268911, 334447, 2433647, 2230898, 199282, 2329202, 2624114, 201330, 2331250,
                 2626162, 2724466, 236146, 531058, 629362, 3677810, 2727538, 2736754, 1511875])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0033 : CutBatch := (.branch cutsR0X7T6Batch_part_0031
-    cutsR0X7T6Batch_part_0032)
+noncomputable def cutsR0X7T6BatchPart0033 : CutBatch := (.branch cutsR0X7T6BatchPart0031
+    cutsR0X7T6BatchPart0032)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0034 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0034 : CutBatch := (.leaf [
                 3949798, 573862, 770470, 6047142, 772518, 6053286, 560551, 789927, 3740141,
                 1806829, 2992224, 3884224, 2999488, 2996419, 2999520, 4048102, 3006694])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0035 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0035 : CutBatch := (.leaf [
                 2835878, 2906534, 1802667, 786859, 2690475, 810411, 2890215, 805357, 810477,
                 3867910, 3966214, 2902374, 2836902, 2231723, 2691499, 2691563, 2906630,
                 3006982])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0036 : CutBatch := (.branch cutsR0X7T6Batch_part_0034
-    cutsR0X7T6Batch_part_0035)
+noncomputable def cutsR0X7T6BatchPart0036 : CutBatch := (.branch cutsR0X7T6BatchPart0034
+    cutsR0X7T6BatchPart0035)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0037 : CutBatch := (.branch cutsR0X7T6Batch_part_0033
-    cutsR0X7T6Batch_part_0036)
+noncomputable def cutsR0X7T6BatchPart0037 : CutBatch := (.branch cutsR0X7T6BatchPart0033
+    cutsR0X7T6BatchPart0036)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0038 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0038 : CutBatch := (.leaf [
                 4055559, 1839627, 2822669, 1839629, 6052365, 525504, 4785344, 4916416,
                 5080256, 606400, 737472, 901312, 3885248, 1516739, 1942723, 1942755, 3941606])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0039 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0039 : CutBatch := (.leaf [
                 1942758, 131427, 2703776, 1786272, 299491, 3909094, 2400743, 299523, 1349123,
                 1943043, 1779206, 1943046, 2991623, 2396687, 726400, 890240, 2826632, 1180075])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0040 : CutBatch := (.branch cutsR0X7T6Batch_part_0038
-    cutsR0X7T6Batch_part_0039)
+noncomputable def cutsR0X7T6BatchPart0040 : CutBatch := (.branch cutsR0X7T6BatchPart0038
+    cutsR0X7T6BatchPart0039)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0041 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0041 : CutBatch := (.leaf [
                 1147308, 1769900, 3870124, 595456, 4360716, 4917772, 5081612, 2987532,
                 1991943, 1923462, 1924486, 1926534, 1960326, 1926535, 1960327, 3042823,
                 1989128, 936459])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0042 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0042 : CutBatch := (.leaf [
                 787650, 787682, 296166, 787686, 820454, 2894242, 1212899, 1737187, 1216995,
                 1741283, 1742307, 1752680, 1741423, 1747567, 3474594, 623778, 2599074, 632994])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0043 : CutBatch := (.branch cutsR0X7T6Batch_part_0041
-    cutsR0X7T6Batch_part_0042)
+noncomputable def cutsR0X7T6BatchPart0043 : CutBatch := (.branch cutsR0X7T6BatchPart0041
+    cutsR0X7T6BatchPart0042)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0044 : CutBatch := (.branch cutsR0X7T6Batch_part_0040
-    cutsR0X7T6Batch_part_0043)
+noncomputable def cutsR0X7T6BatchPart0044 : CutBatch := (.branch cutsR0X7T6BatchPart0040
+    cutsR0X7T6BatchPart0043)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0045 : CutBatch := (.branch cutsR0X7T6Batch_part_0037
-    cutsR0X7T6Batch_part_0044)
+noncomputable def cutsR0X7T6BatchPart0045 : CutBatch := (.branch cutsR0X7T6BatchPart0037
+    cutsR0X7T6BatchPart0044)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0046 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0046 : CutBatch := (.leaf [
                 638114, 705699, 3443941, 560357, 625893, 566501, 632037, 640229, 836837,
                 838885, 3986693, 2197893, 330117, 756101, 331141, 2493829, 757125])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0047 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0047 : CutBatch := (.leaf [
                 5016965, 403845, 764293, 829829, 766341, 3977605, 843141, 1871239, 132674,
                 493122, 624194, 496194, 638530, 692803, 693827, 67141, 493125, 624197])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0048 : CutBatch := (.branch cutsR0X7T6Batch_part_0046
-    cutsR0X7T6Batch_part_0047)
+noncomputable def cutsR0X7T6BatchPart0048 : CutBatch := (.branch cutsR0X7T6BatchPart0046
+    cutsR0X7T6BatchPart0047)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0049 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0049 : CutBatch := (.leaf [
                 689733, 755269, 820805, 494149, 625221, 690757, 756293, 821829, 638533,
                 704069, 769605, 835141, 708165, 773701, 839237, 775749, 841285, 843333])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0050 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0050 : CutBatch := (.leaf [
                 839239, 472648, 702024, 833096, 964168, 703048, 3979848, 3062344, 841288,
                 972360, 166476, 756300, 821836, 952908, 759372, 824908, 955980, 843340])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0051 : CutBatch := (.branch cutsR0X7T6Batch_part_0049
-    cutsR0X7T6Batch_part_0050)
+noncomputable def cutsR0X7T6BatchPart0051 : CutBatch := (.branch cutsR0X7T6BatchPart0049
+    cutsR0X7T6BatchPart0050)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0052 : CutBatch := (.branch cutsR0X7T6Batch_part_0048
-    cutsR0X7T6Batch_part_0051)
+noncomputable def cutsR0X7T6BatchPart0052 : CutBatch := (.branch cutsR0X7T6BatchPart0048
+    cutsR0X7T6BatchPart0051)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0053 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0053 : CutBatch := (.leaf [
                 974412, 976460, 1444453, 2591333, 625253, 1739365, 2599525, 633445, 1747557,
                 635493, 1749605, 638565, 1752677, 708197, 330348, 1444460, 404076])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0054 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0054 : CutBatch := (.leaf [
                 494194, 690802, 496242, 692850, 638578, 704114, 708210, 132160, 1672256,
                 626752, 655458, 3014754, 659554, 3018850, 938082, 528512, 954496, 966784])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0055 : CutBatch := (.branch cutsR0X7T6Batch_part_0053
-    cutsR0X7T6Batch_part_0054)
+noncomputable def cutsR0X7T6BatchPart0055 : CutBatch := (.branch cutsR0X7T6BatchPart0053
+    cutsR0X7T6BatchPart0054)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0056 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0056 : CutBatch := (.leaf [
                 3477634, 659586, 4001922, 665730, 2959490, 872578, 3313795, 2527363, 3805315,
                 3576963, 5903491, 3814531, 99488, 525472, 591008, 527520, 593056, 606368])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0057 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0057 : CutBatch := (.leaf [
                 32930, 327842, 491682, 655522, 852130, 917666, 656546, 853154, 918690, 665762,
                 862370, 927906, 670882, 867490, 933026, 872610, 938146, 944290])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0058 : CutBatch := (.branch cutsR0X7T6Batch_part_0056
-    cutsR0X7T6Batch_part_0057)
+noncomputable def cutsR0X7T6BatchPart0058 : CutBatch := (.branch cutsR0X7T6BatchPart0056
+    cutsR0X7T6BatchPart0057)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0059 : CutBatch := (.branch cutsR0X7T6Batch_part_0055
-    cutsR0X7T6Batch_part_0058)
+noncomputable def cutsR0X7T6BatchPart0059 : CutBatch := (.branch cutsR0X7T6BatchPart0055
+    cutsR0X7T6BatchPart0058)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0060 : CutBatch := (.branch cutsR0X7T6Batch_part_0052
-    cutsR0X7T6Batch_part_0059)
+noncomputable def cutsR0X7T6BatchPart0060 : CutBatch := (.branch cutsR0X7T6BatchPart0052
+    cutsR0X7T6BatchPart0059)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0061 : CutBatch := (.branch cutsR0X7T6Batch_part_0045
-    cutsR0X7T6Batch_part_0060)
+noncomputable def cutsR0X7T6BatchPart0061 : CutBatch := (.branch cutsR0X7T6BatchPart0045
+    cutsR0X7T6BatchPart0060)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0062 : CutBatch := (.branch cutsR0X7T6Batch_part_0030
-    cutsR0X7T6Batch_part_0061)
+noncomputable def cutsR0X7T6BatchPart0062 : CutBatch := (.branch cutsR0X7T6BatchPart0030
+    cutsR0X7T6BatchPart0061)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0063 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0063 : CutBatch := (.leaf [
                 295075, 655523, 688291, 917667, 664739, 697507, 926883, 708771, 938147,
                 939171, 534692, 665764, 764068, 862372, 671908, 770212, 868516])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0064 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0064 : CutBatch := (.leaf [
                 774308, 872612, 875684, 625888, 633058, 665826, 862434, 675042, 2968802,
                 872674, 664803, 665828, 2959588, 872676, 330981, 658661, 855269, 337125])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0065 : CutBatch := (.branch cutsR0X7T6Batch_part_0063
-    cutsR0X7T6Batch_part_0064)
+noncomputable def cutsR0X7T6BatchPart0065 : CutBatch := (.branch cutsR0X7T6BatchPart0063
+    cutsR0X7T6BatchPart0064)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0066 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0066 : CutBatch := (.leaf [
                 664805, 861413, 665829, 829669, 862437, 839909, 872677, 877797, 872706,
                 5911811, 4903171, 2766084, 2962692, 2969860, 708869, 839941, 872709])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0067 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0067 : CutBatch := (.leaf [
                 873733, 877829, 839943, 872711, 4023559, 2002304, 3839363, 4101508, 690565,
                 691589, 700805, 1576352, 1641888, 2632100, 331173, 527781, 593317, 534949])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0068 : CutBatch := (.branch cutsR0X7T6Batch_part_0066
-    cutsR0X7T6Batch_part_0067)
+noncomputable def cutsR0X7T6BatchPart0068 : CutBatch := (.branch cutsR0X7T6BatchPart0066
+    cutsR0X7T6BatchPart0067)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0069 : CutBatch := (.branch cutsR0X7T6Batch_part_0065
-    cutsR0X7T6Batch_part_0068)
+noncomputable def cutsR0X7T6BatchPart0069 : CutBatch := (.branch cutsR0X7T6BatchPart0065
+    cutsR0X7T6BatchPart0068)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0070 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0070 : CutBatch := (.leaf [
                 2697637, 606629, 331175, 132704, 525920, 1672800, 528992, 627296, 639584,
                 3638882, 2721378, 656994, 660066, 666210, 671330, 675426, 3805795])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0071 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0071 : CutBatch := (.leaf [
                 709219, 2429540, 5771876, 2757220, 2632292, 2763364, 2769508, 67173, 329317,
                 394853, 493157, 525925, 656997, 689765, 526949, 658021, 535141, 666213])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0072 : CutBatch := (.branch cutsR0X7T6Batch_part_0070
-    cutsR0X7T6Batch_part_0071)
+noncomputable def cutsR0X7T6BatchPart0072 : CutBatch := (.branch cutsR0X7T6BatchPart0070
+    cutsR0X7T6BatchPart0071)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0073 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0073 : CutBatch := (.leaf [
                 537189, 668261, 540261, 671333, 672357, 705125, 709221, 2730599, 666215,
                 675431, 709224, 690796, 701036, 721984, 1681472, 731200, 740416, 327778])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0074 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0074 : CutBatch := (.leaf [
                 331874, 927842, 4106368, 1380483, 3478659, 4118784, 874754, 3074308, 3834243,
                 3071364, 3069320, 3746208, 4925856, 731554, 1180162, 721410, 725506, 1180163])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0075 : CutBatch := (.branch cutsR0X7T6Batch_part_0073
-    cutsR0X7T6Batch_part_0074)
+noncomputable def cutsR0X7T6BatchPart0075 : CutBatch := (.branch cutsR0X7T6BatchPart0073
+    cutsR0X7T6BatchPart0074)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0076 : CutBatch := (.branch cutsR0X7T6Batch_part_0072
-    cutsR0X7T6Batch_part_0075)
+noncomputable def cutsR0X7T6BatchPart0076 : CutBatch := (.branch cutsR0X7T6BatchPart0072
+    cutsR0X7T6BatchPart0075)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0077 : CutBatch := (.branch cutsR0X7T6Batch_part_0069
-    cutsR0X7T6Batch_part_0076)
+noncomputable def cutsR0X7T6BatchPart0077 : CutBatch := (.branch cutsR0X7T6BatchPart0069
+    cutsR0X7T6BatchPart0076)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0078 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0078 : CutBatch := (.leaf [
                 3310083, 295427, 168452, 66060, 3310092, 1377888, 1682016, 1380963, 4328048,
                 3880328, 3888520, 2861508, 3680717, 1480195, 3880456, 1480204, 2831884])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0079 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0079 : CutBatch := (.leaf [
                 2838788, 742660, 2873604, 742788, 2873732, 2873736, 768451, 2839044, 2839048,
                 3874048, 1778088, 1778092, 1485155, 2861412, 2918791, 2984327, 1474955, 431555])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0080 : CutBatch := (.branch cutsR0X7T6Batch_part_0078
-    cutsR0X7T6Batch_part_0079)
+noncomputable def cutsR0X7T6BatchPart0080 : CutBatch := (.branch cutsR0X7T6BatchPart0078
+    cutsR0X7T6BatchPart0079)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0081 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0081 : CutBatch := (.leaf [
                 436675, 701891, 2430404, 701896, 436683, 767435, 431564, 2790860, 701900,
                 767436, 430606, 5100640, 2839808, 931075, 939267, 931176, 1740160, 2839936])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0082 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0082 : CutBatch := (.leaf [
                 4052352, 2636227, 931208, 1989000, 1992072, 2989377, 2983499, 1954145,
                 1934698, 2725191, 728353, 731429, 2825537, 4086081, 4922697, 230689, 230721,
                 886081])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0083 : CutBatch := (.branch cutsR0X7T6Batch_part_0081
-    cutsR0X7T6Batch_part_0082)
+noncomputable def cutsR0X7T6BatchPart0083 : CutBatch := (.branch cutsR0X7T6BatchPart0081
+    cutsR0X7T6BatchPart0082)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0084 : CutBatch := (.branch cutsR0X7T6Batch_part_0080
-    cutsR0X7T6Batch_part_0083)
+noncomputable def cutsR0X7T6BatchPart0084 : CutBatch := (.branch cutsR0X7T6BatchPart0080
+    cutsR0X7T6BatchPart0083)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0085 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0085 : CutBatch := (.leaf [
                 230729, 623969, 4031841, 904545, 5089873, 332329, 5140001, 5848321, 2836929,
                 2820549, 4031553, 2983266, 6143330, 2983371, 5966446, 5983854, 197922])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0086 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0086 : CutBatch := (.leaf [
                 497954, 2820421, 197986, 498018, 891234, 624997, 723301, 740709, 197993,
                 199017, 498025, 2983362, 625093, 657861, 675269, 740805, 741829, 886337])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0087 : CutBatch := (.branch cutsR0X7T6Batch_part_0085
-    cutsR0X7T6Batch_part_0086)
+noncomputable def cutsR0X7T6BatchPart0087 : CutBatch := (.branch cutsR0X7T6BatchPart0085
+    cutsR0X7T6BatchPart0086)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0088 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0088 : CutBatch := (.leaf [
                 198210, 886338, 498242, 891458, 900674, 198217, 493129, 498249, 198219,
                 493131, 498251, 2988619, 4046411, 493134, 886350, 900686, 723557, 675429])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0089 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0089 : CutBatch := (.leaf [
                 740965, 741989, 5966442, 658030, 675438, 741998, 920106, 1869289, 4988495,
                 3378369, 4754625, 2628032, 2660800, 3347552, 1382496, 2660576, 2988256,
                 3917030])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0090 : CutBatch := (.branch cutsR0X7T6Batch_part_0088
-    cutsR0X7T6Batch_part_0089)
+noncomputable def cutsR0X7T6BatchPart0090 : CutBatch := (.branch cutsR0X7T6BatchPart0088
+    cutsR0X7T6BatchPart0089)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0091 : CutBatch := (.branch cutsR0X7T6Batch_part_0087
-    cutsR0X7T6Batch_part_0090)
+noncomputable def cutsR0X7T6BatchPart0091 : CutBatch := (.branch cutsR0X7T6BatchPart0087
+    cutsR0X7T6BatchPart0090)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0092 : CutBatch := (.branch cutsR0X7T6Batch_part_0084
-    cutsR0X7T6Batch_part_0091)
+noncomputable def cutsR0X7T6BatchPart0092 : CutBatch := (.branch cutsR0X7T6BatchPart0084
+    cutsR0X7T6BatchPart0091)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0093 : CutBatch := (.branch cutsR0X7T6Batch_part_0077
-    cutsR0X7T6Batch_part_0092)
+noncomputable def cutsR0X7T6BatchPart0093 : CutBatch := (.branch cutsR0X7T6BatchPart0077
+    cutsR0X7T6BatchPart0092)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0094 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0094 : CutBatch := (.leaf [
                 3955942, 3988710, 4054246, 2907495, 2825638, 761254, 2868647, 2868679,
                 2988512, 909798, 2857447, 2988519, 2907623, 3005927, 909799, 2901184, 3954880])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0095 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0095 : CutBatch := (.leaf [
                 1775840, 2889952, 1787104, 2901216, 809184, 1787110, 1824998, 1857766,
                 1890534, 1780064, 2894176, 809312, 809318, 809319, 804256, 809376, 794022,
                 6044070])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0096 : CutBatch := (.branch cutsR0X7T6Batch_part_0094
-    cutsR0X7T6Batch_part_0095)
+noncomputable def cutsR0X7T6BatchPart0096 : CutBatch := (.branch cutsR0X7T6BatchPart0094
+    cutsR0X7T6BatchPart0095)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0097 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0097 : CutBatch := (.leaf [
                 1787303, 776615, 809383, 2907559, 739755, 936363, 809387, 1989035, 727488,
                 5981632, 728518, 3881414, 2835910, 4970950, 1579463, 2660807, 727495])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0098 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0098 : CutBatch := (.leaf [
                 2857415, 4768199, 737735, 1819079, 738759, 776647, 1989067, 728525, 925133,
                 3881421, 5981645, 776653, 5134797, 2890208, 2857454, 5038502, 942667, 844365])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0099 : CutBatch := (.branch cutsR0X7T6Batch_part_0097
-    cutsR0X7T6Batch_part_0098)
+noncomputable def cutsR0X7T6BatchPart0099 : CutBatch := (.branch cutsR0X7T6BatchPart0097
+    cutsR0X7T6BatchPart0098)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0100 : CutBatch := (.branch cutsR0X7T6Batch_part_0096
-    cutsR0X7T6Batch_part_0099)
+noncomputable def cutsR0X7T6BatchPart0100 : CutBatch := (.branch cutsR0X7T6BatchPart0096
+    cutsR0X7T6BatchPart0099)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0101 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0101 : CutBatch := (.leaf [
                 1991245, 943693, 6043840, 4984102, 791904, 6044128, 857408, 858432, 3706182,
                 6065478, 855366, 6079814, 869702, 877894, 1612103, 6068551, 1885511])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0102 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0102 : CutBatch := (.leaf [
                 1882534, 1606055, 1835431, 1868199, 1885607, 1892775, 5031338, 5129642,
                 5137834, 825831, 844263, 1849837, 834029, 5038573, 1250336, 563489, 1612225,
                 563657])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0103 : CutBatch := (.branch cutsR0X7T6Batch_part_0101
-    cutsR0X7T6Batch_part_0102)
+noncomputable def cutsR0X7T6BatchPart0103 : CutBatch := (.branch cutsR0X7T6BatchPart0101
+    cutsR0X7T6BatchPart0102)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0104 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0104 : CutBatch := (.leaf [
                 465376, 825825, 4109604, 4120868, 3072489, 5016769, 459972, 820420, 833732,
                 5016897, 820548, 4293958, 3966278, 492900, 820580, 1554788, 833892, 834916])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0105 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0105 : CutBatch := (.leaf [
                 820582, 833894, 820586, 822634, 492996, 951748, 2014660, 1967562, 820708,
                 2917866, 624107, 820715, 839147, 624110, 429380, 2559332, 394602, 787945])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0106 : CutBatch := (.branch cutsR0X7T6Batch_part_0104
-    cutsR0X7T6Batch_part_0105)
+noncomputable def cutsR0X7T6BatchPart0106 : CutBatch := (.branch cutsR0X7T6BatchPart0104
+    cutsR0X7T6BatchPart0105)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0107 : CutBatch := (.branch cutsR0X7T6Batch_part_0103
-    cutsR0X7T6Batch_part_0106)
+noncomputable def cutsR0X7T6BatchPart0107 : CutBatch := (.branch cutsR0X7T6BatchPart0103
+    cutsR0X7T6BatchPart0106)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0108 : CutBatch := (.branch cutsR0X7T6Batch_part_0100
-    cutsR0X7T6Batch_part_0107)
+noncomputable def cutsR0X7T6BatchPart0108 : CutBatch := (.branch cutsR0X7T6BatchPart0100
+    cutsR0X7T6BatchPart0107)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0109 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0109 : CutBatch := (.leaf [
                 951785, 2963651, 1918182, 3753318, 921003, 2704811, 935339, 5126670, 459971,
                 2832910, 2996611, 4045190, 1817036, 593318, 3870118, 571819, 1772998])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0110 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0110 : CutBatch := (.leaf [
                 1773004, 3881420, 4656589, 560589, 1773005, 3913958, 3979494, 99622, 3900710,
                 757030, 560490, 935274, 768518, 768519, 558374, 571686, 202049, 2921793])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0111 : CutBatch := (.branch cutsR0X7T6Batch_part_0109
-    cutsR0X7T6Batch_part_0110)
+noncomputable def cutsR0X7T6BatchPart0111 : CutBatch := (.branch cutsR0X7T6BatchPart0109
+    cutsR0X7T6BatchPart0110)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0112 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0112 : CutBatch := (.leaf [
                 2655590, 558441, 570729, 571753, 3016042, 858592, 1148390, 3605990, 1510886,
                 1871334, 1508841, 198122, 200170, 3605995, 1510891, 5770566, 5030214, 6062465])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0113 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0113 : CutBatch := (.leaf [
                 527750, 539014, 770438, 835974, 527754, 835978, 3574153, 472521, 2667979,
                 427529, 427530, 99878, 2655782, 560678, 2559171, 888003, 888166, 2559331])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0114 : CutBatch := (.branch cutsR0X7T6Batch_part_0112
-    cutsR0X7T6Batch_part_0113)
+noncomputable def cutsR0X7T6BatchPart0114 : CutBatch := (.branch cutsR0X7T6BatchPart0112
+    cutsR0X7T6BatchPart0113)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0115 : CutBatch := (.branch cutsR0X7T6Batch_part_0111
-    cutsR0X7T6Batch_part_0114)
+noncomputable def cutsR0X7T6BatchPart0115 : CutBatch := (.branch cutsR0X7T6BatchPart0111
+    cutsR0X7T6BatchPart0114)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0116 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0116 : CutBatch := (.leaf [
                 2559363, 4292998, 4653446, 2851206, 2916742, 2559427, 3246508, 2771469,
                 3983681, 1574214, 559136, 559648, 1281483, 3901996, 1509569, 1607873, 1706177])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0117 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0117 : CutBatch := (.leaf [
                 1870017, 1718465, 1721537, 1888449, 66854, 427302, 428326, 461094, 472358,
                 1475910, 1881414, 1717606, 1476998, 1509766, 1870214, 1521030, 1881478, 461193])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0118 : CutBatch := (.branch cutsR0X7T6Batch_part_0116
-    cutsR0X7T6Batch_part_0117)
+noncomputable def cutsR0X7T6BatchPart0118 : CutBatch := (.branch cutsR0X7T6BatchPart0116
+    cutsR0X7T6BatchPart0117)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0119 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0119 : CutBatch := (.leaf [
                 472457, 1477062, 1509830, 1608134, 1521094, 1619398, 428489, 2525644, 1115686,
                 1476134, 1477158, 1608230, 1619494, 427561, 428585, 1476138, 1478187, 2525742])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0120 : CutBatch := (.leaf [
+noncomputable def cutsR0X7T6BatchPart0120 : CutBatch := (.leaf [
                 2668078, 1967563, 1985995, 624105, 1674731, 5016705, 99684, 2603369, 5017057,
                 99812, 99876, 2264619, 99786, 1148363, 460235, 3771947, 2603465, 3771950])
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0121 : CutBatch := (.branch cutsR0X7T6Batch_part_0119
-    cutsR0X7T6Batch_part_0120)
+noncomputable def cutsR0X7T6BatchPart0121 : CutBatch := (.branch cutsR0X7T6BatchPart0119
+    cutsR0X7T6BatchPart0120)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0122 : CutBatch := (.branch cutsR0X7T6Batch_part_0118
-    cutsR0X7T6Batch_part_0121)
+noncomputable def cutsR0X7T6BatchPart0122 : CutBatch := (.branch cutsR0X7T6BatchPart0118
+    cutsR0X7T6BatchPart0121)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0123 : CutBatch := (.branch cutsR0X7T6Batch_part_0115
-    cutsR0X7T6Batch_part_0122)
+noncomputable def cutsR0X7T6BatchPart0123 : CutBatch := (.branch cutsR0X7T6BatchPart0115
+    cutsR0X7T6BatchPart0122)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0124 : CutBatch := (.branch cutsR0X7T6Batch_part_0108
-    cutsR0X7T6Batch_part_0123)
+noncomputable def cutsR0X7T6BatchPart0124 : CutBatch := (.branch cutsR0X7T6BatchPart0108
+    cutsR0X7T6BatchPart0123)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0125 : CutBatch := (.branch cutsR0X7T6Batch_part_0093
-    cutsR0X7T6Batch_part_0124)
+noncomputable def cutsR0X7T6BatchPart0125 : CutBatch := (.branch cutsR0X7T6BatchPart0093
+    cutsR0X7T6BatchPart0124)
 /-- Generated certificate helper. -/
-noncomputable def cutsR0X7T6Batch_part_0126 : CutBatch := (.branch cutsR0X7T6Batch_part_0062
-    cutsR0X7T6Batch_part_0125)
+noncomputable def cutsR0X7T6BatchPart0126 : CutBatch := (.branch cutsR0X7T6BatchPart0062
+    cutsR0X7T6BatchPart0125)
 
-noncomputable def cutsR0X7T6Batch : CutBatch := cutsR0X7T6Batch_part_0126
+noncomputable def cutsR0X7T6Batch : CutBatch := cutsR0X7T6BatchPart0126
 /-- Ordered certificate data `cutsR0X7T6` for the quad cut6r0x7a case. -/
 noncomputable def cutsR0X7T6 : List Nat := cutsR0X7T6Batch.toList
 /-- Balanced list of cuts `cutsR0X7T7Batch` for the quad cut6r0x7a case. -/

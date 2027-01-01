@@ -17,34 +17,34 @@ namespace Sun273568.Triples
 open Sun273568.Field
 
 /-- Cached direction masks for the three-prime modulus with third prime 29. -/
-noncomputable def masks29_entry_000 : Nat := sunMask% ["3g9787/"]
+noncomputable def masks29Entry000 : Nat := sunMask% ["3g9787/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_001 : Nat := sunMask% ["3g4893/8z4893/"]
+noncomputable def masks29Entry001 : Nat := sunMask% ["3g4893/8z4893/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_002 : Nat := sunMask% ["3g1630/ez3262/7g3261/ez1631/"]
+noncomputable def masks29Entry002 : Nat := sunMask% ["3g1630/ez3262/7g3261/ez1631/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_003 : Nat := sunMask% ["1g1631/z1631/7g1630/cz1630/1g1631/"]
+noncomputable def masks29Entry003 : Nat := sunMask% ["1g1631/z1631/7g1630/cz1630/1g1631/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_004 : Nat := sunMask% ["g1631/8z1630/3g3262/"]
+noncomputable def masks29Entry004 : Nat := sunMask% ["g1631/8z1630/3g3262/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_005 : Nat := sunMask% ["g13050/"]
+noncomputable def masks29Entry005 : Nat := sunMask% ["g13050/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_006 : Nat := sunMask% [
+noncomputable def masks29Entry006 : Nat := sunMask% [
       "g543/ez1087/7g543/z1087/3g543/8z1086/1g543/cz1087/g543/ez1087/7g543/z108",
       "7/3g543/8z1086/1g543/cz1087/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_007 : Nat := sunMask% [
+noncomputable def masks29Entry007 : Nat := sunMask% [
       "g108/ez434/1g434/ez652/7g108/z435/g435/z652/3g108/8z434/7g434/8z651/1g10",
       "8/cz434/3g434/cz652/g108/ez434/1g434/ez652/7g108/z435/g435/z652/3g108/8z",
       "434/7g434/8z651/1g108/cz434/3g434/cz652/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_008 : Nat := sunMask% [
+noncomputable def masks29Entry008 : Nat := sunMask% [
       "1g108/cz325/1g108/cz325/1g326/z435/g108/ez326/g108/ez326/g326/8z434/7g10",
       "8/z326/7g108/z326/7g325/cz434/3g108/8z325/3g108/8z325/3g325/ez434/1g108/",
       "cz325/1g108/cz325/1g326/z435/g108/ez326/g108/ez326/g326/8z434/7g108/z326",
       "/7g108/z326/7g325/cz434/3g108/8z325/3g108/8z325/3g325/ez326/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_009 : Nat := sunMask% [
+noncomputable def masks29Entry009 : Nat := sunMask% [
       "3g108/8z325/3g108/8z216/1g108/cz217/g217/cz325/1g108/cz325/1g108/cz217/g",
       "108/ez217/7g216/ez326/g108/ez326/g108/ez217/7g108/z217/3g217/z326/7g108/",
       "z326/7g108/z217/3g108/8z216/1g217/8z325/3g108/8z325/3g108/8z216/1g108/cz",
@@ -52,7 +52,7 @@ noncomputable def masks29_entry_009 : Nat := sunMask% [
       "/g108/ez217/7g108/z217/3g217/z326/7g108/z326/7g108/z217/3g108/8z216/1g21",
       "7/8z108/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_010 : Nat := sunMask% [
+noncomputable def masks29Entry010 : Nat := sunMask% [
       "7g108/z326/7g108/z217/3g108/8z108/g108/ez108/3g108/8z325/3g108/8z325/3g1",
       "08/8z216/1g108/cz108/7g108/z108/1g108/cz325/1g108/cz325/1g108/cz217/g108",
       "/ez108/3g108/8z108/g108/ez326/g108/ez326/g108/ez217/7g108/z108/1g108/cz1",
@@ -61,7 +61,7 @@ noncomputable def masks29_entry_010 : Nat := sunMask% [
       "108/cz217/g108/ez108/3g108/8z108/g108/ez326/g108/ez326/g108/ez217/7g108/",
       "z108/1g108/cz108/7g108/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_011 : Nat := sunMask% [
+noncomputable def masks29Entry011 : Nat := sunMask% [
       "g108/ez326/g108/ez217/7g108/z108/1g217/8z434/7g108/z326/7g108/z217/3g108",
       "/8z108/g217/cz434/3g108/8z325/3g108/8z216/1g108/cz108/7g216/ez434/1g108/",
       "cz325/1g108/cz217/g108/ez108/3g217/z435/g108/ez326/g108/ez217/7g108/z108",
@@ -69,9 +69,9 @@ noncomputable def masks29_entry_011 : Nat := sunMask% [
       "108/8z216/1g108/cz108/7g216/ez434/1g108/cz325/1g108/cz217/g108/ez108/3g2",
       "17/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_012 : Nat := sunMask% ["g13920/"]
+noncomputable def masks29Entry012 : Nat := sunMask% ["g13920/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_013 : Nat := sunMask% [
+noncomputable def masks29Entry013 : Nat := sunMask% [
       "fffffff8z100/1fffffffz101/3ffffffez101/7ffffffcz101/fffffff8z100/1ffffff",
       "fz101/3ffffffez101/7ffffffcz101/fffffff8z100/1fffffffz101/3ffffffez101/7",
       "ffffffcz101/fffffff8z100/1fffffffz101/3ffffffez101/7ffffffcz101/fffffff8",
@@ -97,7 +97,7 @@ noncomputable def masks29_entry_013 : Nat := sunMask% [
       "1/3ffffffez101/7ffffffcz101/fffffff8z100/1fffffffz101/3ffffffez101/7ffff",
       "ffcz101/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_014 : Nat := sunMask% [
+noncomputable def masks29Entry014 : Nat := sunMask% [
       "80000007ffffff8z93/10000000fffffffz94/20000001ffffffez94/40000003ffffffc",
       "z94/80000007ffffff8z93/10000000fffffffz94/20000001ffffffez94/40000003fff",
       "fffcz94/80000007ffffff8z93/10000000fffffffz94/20000001ffffffez94/4000000",
@@ -133,7 +133,7 @@ noncomputable def masks29_entry_014 : Nat := sunMask% [
       "000fffffffz94/20000001ffffffez94/40000003ffffffcz94/80000007ffffff8z93/1",
       "0000000fffffffz94/20000001ffffffez94/40000003ffffffcz94/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_015 : Nat := sunMask% [
+noncomputable def masks29Entry015 : Nat := sunMask% [
       "400000040000007ffffffz88/80000008000000ffffffez87/100000010000001ffffffc",
       "z87/200000020000003ffffff8z87/400000040000007ffffffz88/80000008000000fff",
       "fffez87/100000010000001ffffffcz87/200000020000003ffffff8z87/400000040000",
@@ -181,7 +181,7 @@ noncomputable def masks29_entry_015 : Nat := sunMask% [
       "040000007ffffffz88/80000008000000ffffffez87/100000010000001ffffffcz87/20",
       "0000020000003ffffff8z87/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_016 : Nat := sunMask% [
+noncomputable def masks29Entry016 : Nat := sunMask% [
       "200000020000004000000ffffffcz81/400000040000008000001ffffff8z81/80000008",
       "0000010000003ffffffz81/1000000100000020000007fffffez81/20000002000000400",
       "0000ffffffcz81/400000040000008000001ffffff8z81/800000080000010000003ffff",
@@ -240,7 +240,7 @@ noncomputable def masks29_entry_016 : Nat := sunMask% [
       "ffffcz81/400000040000008000001ffffff8z81/800000080000010000003ffffffz81/",
       "1000000100000020000007fffffez81/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_017 : Nat := sunMask% [
+noncomputable def masks29Entry017 : Nat := sunMask% [
       "1000000100000020000008000003fffffez75/2000000200000040000010000007fffffc",
       "z75/400000040000008000002000000ffffff8z75/800000080000010000004000001fff",
       "fffz75/1000000100000020000008000003fffffez75/200000020000004000001000000",
@@ -310,7 +310,7 @@ noncomputable def masks29_entry_017 : Nat := sunMask% [
       "cz75/400000040000008000002000000ffffff8z75/800000080000010000004000001ff",
       "ffffz75/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_018 : Nat := sunMask% [
+noncomputable def masks29Entry018 : Nat := sunMask% [
       "800000080000010000004000002000001fffffez69/10000001000000200000080000040",
       "00003fffffcz69/2000000200000040000010000008000007fffff8z69/4000000400000",
       "08000002000001000000ffffffz70/800000080000010000004000002000001fffffez69",
@@ -390,7 +390,7 @@ noncomputable def masks29_entry_018 : Nat := sunMask% [
       "ffffcz69/2000000200000040000010000008000007fffff8z69/4000000400000080000",
       "02000001000000ffffffz69/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_019 : Nat := sunMask% [
+noncomputable def masks29Entry019 : Nat := sunMask% [
       "400000040000008000002000001000001000001fffffcz64/80000008000001000000400",
       "0002000002000003fffff8z63/1000000100000020000008000004000004000007fffffz",
       "64/200000020000004000001000000800000800000fffffez64/40000004000000800000",
@@ -480,7 +480,7 @@ noncomputable def masks29_entry_019 : Nat := sunMask% [
       "0008000004000004000007fffffz64/200000020000004000001000000800000800000ff",
       "fffez63/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_020 : Nat := sunMask% [
+noncomputable def masks29Entry020 : Nat := sunMask% [
       "200000020000004000001000000800000800001000003fffffz59/400000040000008000",
       "002000001000001000002000007ffffez59/800000080000010000004000002000002000",
       "00400000fffffcz58/100000010000002000000800000400000400000800001fffff8z58",
@@ -579,7 +579,7 @@ noncomputable def masks29_entry_020 : Nat := sunMask% [
       "008000001000000400000200000200000400000fffffcz58/10000001000000200000080",
       "0000400000400000800001fffff8z57/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_021 : Nat := sunMask% [
+noncomputable def masks29Entry021 : Nat := sunMask% [
       "10000001000000200000080000040000040000080000200000fffff8z53/200000020000",
       "00400000100000080000080000100000400001fffffz54/4000000400000080000020000",
       "0100000100000200000800003ffffez54/80000008000001000000400000200000200000",
@@ -687,7 +687,7 @@ noncomputable def masks29_entry_021 : Nat := sunMask% [
       "0000100000100000200000800003ffffez54/80000008000001000000400000200000200",
       "000400001000007ffffcz52/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_022 : Nat := sunMask% [
+noncomputable def masks29Entry022 : Nat := sunMask% [
       "8000000800000100000040000020000020000040000100000800007ffff8z48/10000001",
       "00000020000008000004000004000008000020000100000fffffz49/2000000200000040",
       "000010000008000008000010000040000200001ffffez49/400000040000008000002000",
@@ -803,7 +803,7 @@ noncomputable def masks29_entry_022 : Nat := sunMask% [
       "2000000200000040000010000008000008000010000040000200001ffffez49/40000004",
       "00000080000020000010000010000020000080000400003ffffcz47/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_023 : Nat := sunMask% [
+noncomputable def masks29Entry023 : Nat := sunMask% [
       "400000040000008000002000001000001000002000008000040000400007ffffz45/8000",
       "0008000001000000400000200000200000400001000008000080000ffffez44/10000001",
       "0000002000000800000400000400000800002000010000100001ffffcz44/20000002000",
@@ -927,7 +927,7 @@ noncomputable def masks29_entry_023 : Nat := sunMask% [
       "00002000000800000400000400000800002000010000100001ffffcz44/2000000200000",
       "04000001000000800000800001000004000020000200003ffff8z42/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_024 : Nat := sunMask% [
+noncomputable def masks29Entry024 : Nat := sunMask% [
       "2000000200000040000010000008000008000010000040000200002000040000ffffcz40",
       "/4000000400000080000020000010000010000020000080000400004000080001ffff8z4",
       "0/8000000800000100000040000020000020000040000100000800008000100003ffffz4",
@@ -1059,7 +1059,7 @@ noncomputable def masks29_entry_024 : Nat := sunMask% [
       "800008000100003ffffz40/1000000100000020000008000004000004000008000020000",
       "1000010000200007fffez38/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_025 : Nat := sunMask% [
+noncomputable def masks29Entry025 : Nat := sunMask% [
       "100000010000002000000800000400000400000800002000010000100002000080003fff",
       "ez36/2000000200000040000010000008000008000010000040000200002000040001000",
       "07fffcz36/40000004000000800000200000100000100000200000800004000040000800",
@@ -1198,7 +1198,7 @@ noncomputable def masks29_entry_025 : Nat := sunMask% [
       "4000040000800020000ffff8z36/80000008000001000000400000200000200000400001",
       "000008000080001000040001ffffz34/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_026 : Nat := sunMask% [
+noncomputable def masks29Entry026 : Nat := sunMask% [
       "800000080000010000004000002000002000004000010000080000800010000400020001",
       "fffez32/1000000100000020000008000004000004000008000020000100001000020000",
       "800040003fffcz32/2000000200000040000010000008000008000010000040000200002",
@@ -1344,7 +1344,7 @@ noncomputable def masks29_entry_026 : Nat := sunMask% [
       "400000040000008000002000001000001000002000008000040000400008000200010000",
       "ffffz30/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_027 : Nat := sunMask% [
+noncomputable def masks29Entry027 : Nat := sunMask% [
       "400000040000008000002000001000001000002000008000040000400008000200010001",
       "0001fffcz29/800000080000010000004000002000002000004000010000080000800010",
       "0004000200020003fff8z28/100000010000002000000800000400000400000800002000",
@@ -1496,7 +1496,7 @@ noncomputable def masks29_entry_027 : Nat := sunMask% [
       "40007fffz29/200000020000004000001000000800000800001000004000020000200004",
       "0001000080008000fffez26/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_028 : Nat := sunMask% [
+noncomputable def masks29Entry028 : Nat := sunMask% [
       "200000020000004000001000000800000800001000004000020000200004000100008000",
       "80010003fffz26/400000040000008000002000001000001000002000008000040000400",
       "00800020001000100020007ffez26/800000080000010000004000002000002000004000",
@@ -1654,7 +1654,7 @@ noncomputable def masks29_entry_028 : Nat := sunMask% [
       "000000200000080000040000040000080000200001000010000200008000400040008001",
       "fff8z22/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_029 : Nat := sunMask% [
+noncomputable def masks29Entry029 : Nat := sunMask% [
       "100000010000002000000800000400000400000800002000010000100002000080004000",
       "40008002000fff8z22/20000002000000400000100000080000080000100000400002000",
       "020000400010000800080010004001fffz23/40000004000000800000200000100000100",
@@ -1817,7 +1817,7 @@ noncomputable def masks29_entry_029 : Nat := sunMask% [
       "0008003ffez23/8000000800000100000040000020000020000040000100000800008000",
       "1000040002000200040010007ffcz19/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_030 : Nat := sunMask% [
+noncomputable def masks29Entry030 : Nat := sunMask% [
       "800000080000010000004000002000002000004000010000080000800010000400020002",
       "00040010008007ff8z19/100000010000002000000800000400000400000800002000010",
       "00010000200008000400040008002001000fffz20/200000020000004000001000000800",
@@ -1985,7 +1985,7 @@ noncomputable def masks29_entry_030 : Nat := sunMask% [
       "20/400000040000008000002000001000001000002000008000040000400008000200010",
       "00100020008004003ffcz16/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_031 : Nat := sunMask% [
+noncomputable def masks29Entry031 : Nat := sunMask% [
       "400000040000008000002000001000001000002000008000040000400008000200010001",
       "00020008004004007ffz18/8000000800000100000040000020000020000040000100000",
       "800008000100004000200020004001000800800ffez17/10000001000000200000080000",
@@ -2157,7 +2157,7 @@ noncomputable def masks29_entry_031 : Nat := sunMask% [
       "8000400040008002001001001ffcz17/2000000200000040000010000008000008000010",
       "0000400002000020000400010000800080010004002002003ff8z13/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_032 : Nat := sunMask% [
+noncomputable def masks29Entry032 : Nat := sunMask% [
       "200000020000004000001000000800000800001000004000020000200004000100008000",
       "8001000400200200400ffcz15/4000000400000080000020000010000010000020000080",
       "000400004000080002000100010002000800400400801ff8z15/80000008000001000000",
@@ -2333,7 +2333,7 @@ noncomputable def masks29_entry_032 : Nat := sunMask% [
       "200020004001000800801003ffz15/100000010000002000000800000400000400000800",
       "00200001000010000200008000400040008002001001002007fez11/"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_033 : Nat := sunMask% [
+noncomputable def masks29Entry033 : Nat := sunMask% [
       "100000010000002000000800000400000400000800002000010000100002000080004000",
       "4000800200100100200803fez13/20000002000000400000100000080000080000100000",
       "40000200002000040001000080008001000400200200401007fcz13/4000000400000080",
@@ -2513,7 +2513,7 @@ noncomputable def masks29_entry_033 : Nat := sunMask% [
       "000080000010000004000002000002000004000010000080000800010000400020002000",
       "400100080080100401ff000000000"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_034 : Nat := sunMask% [
+noncomputable def masks29Entry034 : Nat := sunMask% [
       "800000080000010000004000002000002000004000010000080000800010000400020002",
       "00040010008008010040201fez11/1000000100000020000008000004000004000008000",
       "02000010000100002000080004000400080020010010020080403fcz11/2000000200000",
@@ -2696,7 +2696,7 @@ noncomputable def masks29_entry_034 : Nat := sunMask% [
       "11/400000040000008000002000001000001000002000008000040000400008000200010",
       "00100020008004004008020100ff0000000"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_035 : Nat := sunMask% [
+noncomputable def masks29Entry035 : Nat := sunMask% [
       "400000040000008000002000001000001000002000008000040000400008000200010001",
       "0002000800400400802010101fcz10/80000008000001000000400000200000200000400",
       "00100000800008000100004000200020004001000800801004020203f800000000010000",
@@ -2884,7 +2884,7 @@ noncomputable def masks29_entry_035 : Nat := sunMask% [
       "200000040000010000008000008000010000040000200002000040001000080008001000",
       "400200200401008080fe00000"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_036 : Nat := sunMask% [
+noncomputable def masks29Entry036 : Nat := sunMask% [
       "200000020000004000001000000800000800001000004000020000200004000100008000",
       "800100040020020040100808103f00000000040000004000000800000200000100000100",
       "0002000008000040000400008000200010001000200080040040080201010207e0000000",
@@ -3080,7 +3080,7 @@ noncomputable def masks29_entry_036 : Nat := sunMask% [
       "020000008000004000004000008000020000100001000020000800040004000800200100",
       "10020080404081f8000"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_037 : Nat := sunMask% [
+noncomputable def masks29Entry037 : Nat := sunMask% [
       "100000010000002000000800000400000400000800002000010000100002000080004000",
       "4000800200100100200804040820f8000000020000002000000400000100000080000080",
       "00010000040000200002000040001000080008001000400200200401008081041f000000",
@@ -3276,7 +3276,7 @@ noncomputable def masks29_entry_037 : Nat := sunMask% [
       "010000004000002000002000004000010000080000800010000400020002000400100080",
       "0801004020204107c00"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_038 : Nat := sunMask% [
+noncomputable def masks29Entry038 : Nat := sunMask% [
       "800000080000010000004000002000002000004000010000080000800010000400020002",
       "000400100080080100402020410878000000100000010000002000000800000400000400",
       "00080000200001000010000200008000400040008002001001002008040408210f000000",
@@ -3472,7 +3472,7 @@ noncomputable def masks29_entry_038 : Nat := sunMask% [
       "080000020000010000010000020000080000400004000080002000100010002000800400",
       "4008020101020843c0"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_039 : Nat := sunMask% [
+noncomputable def masks29Entry039 : Nat := sunMask% [
       "400000040000008000002000001000001000002000008000040000400008000200010001",
       "000200080040040080201010208447000000080000008000001000000400000200000200",
       "000400001000008000080001000040002000200040010008008010040202041088e00000",
@@ -3668,7 +3668,7 @@ noncomputable def masks29_entry_039 : Nat := sunMask% [
       "040000010000008000008000010000040000200002000040001000080008001000400200",
       "200401008081042238"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_040 : Nat := sunMask% [
+noncomputable def masks29Entry040 : Nat := sunMask% [
       "200000020000004000001000000800000800001000004000020000200004000100008000",
       "800100040020020040100808104224c00000040000004000000800000200000100000100",
       "000200000800004000040000800020001000100020008004004008020101020844980000",
@@ -3864,7 +3864,7 @@ noncomputable def masks29_entry_040 : Nat := sunMask% [
       "020000008000004000004000008000020000100001000020000800040004000800200100",
       "100200804040821126"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_041 : Nat := sunMask% [
+noncomputable def masks29Entry041 : Nat := sunMask% [
       "100000010000002000000800000400000400000800002000010000100002000080004000",
       "400080020010010020080404082112a00000020000002000000400000100000080000080",
       "000100000400002000020000400010000800080010004002002004010080810422540000",
@@ -4060,7 +4060,7 @@ noncomputable def masks29_entry_041 : Nat := sunMask% [
       "010000004000002000002000004000010000080000800010000400020002000400100080",
       "080100402020410895"]
 /-- Generated certificate helper. -/
-noncomputable def masks29_entry_042 : Nat := sunMask% [
+noncomputable def masks29Entry042 : Nat := sunMask% [
       "800000080000010000004000002000002000004000010000080000800010000400020002",
       "000400100080080100402020410896000000100000010000002000000800000400000400",
       "000800002000010000100002000080004000400080020010010020080404082112c00000",
@@ -4259,51 +4259,51 @@ noncomputable def masks29_entry_042 : Nat := sunMask% [
 /-- Generated certificate root. -/
 noncomputable def masks29 : MaskTable := ⟨
     #[
-      (masks29_entry_000),
-      (masks29_entry_001),
-      (masks29_entry_002),
-      (masks29_entry_003),
-      (masks29_entry_004)],
+      (masks29Entry000),
+      (masks29Entry001),
+      (masks29Entry002),
+      (masks29Entry003),
+      (masks29Entry004)],
     #[
-      (masks29_entry_005),
-      (masks29_entry_006),
-      (masks29_entry_007),
-      (masks29_entry_008),
-      (masks29_entry_009),
-      (masks29_entry_010),
-      (masks29_entry_011)],
+      (masks29Entry005),
+      (masks29Entry006),
+      (masks29Entry007),
+      (masks29Entry008),
+      (masks29Entry009),
+      (masks29Entry010),
+      (masks29Entry011)],
     #[
-      (masks29_entry_012),
-      (masks29_entry_013),
-      (masks29_entry_014),
-      (masks29_entry_015),
-      (masks29_entry_016),
-      (masks29_entry_017),
-      (masks29_entry_018),
-      (masks29_entry_019),
-      (masks29_entry_020),
-      (masks29_entry_021),
-      (masks29_entry_022),
-      (masks29_entry_023),
-      (masks29_entry_024),
-      (masks29_entry_025),
-      (masks29_entry_026),
-      (masks29_entry_027),
-      (masks29_entry_028),
-      (masks29_entry_029),
-      (masks29_entry_030),
-      (masks29_entry_031),
-      (masks29_entry_032),
-      (masks29_entry_033),
-      (masks29_entry_034),
-      (masks29_entry_035),
-      (masks29_entry_036),
-      (masks29_entry_037),
-      (masks29_entry_038),
-      (masks29_entry_039),
-      (masks29_entry_040),
-      (masks29_entry_041),
-      (masks29_entry_042)]⟩
+      (masks29Entry012),
+      (masks29Entry013),
+      (masks29Entry014),
+      (masks29Entry015),
+      (masks29Entry016),
+      (masks29Entry017),
+      (masks29Entry018),
+      (masks29Entry019),
+      (masks29Entry020),
+      (masks29Entry021),
+      (masks29Entry022),
+      (masks29Entry023),
+      (masks29Entry024),
+      (masks29Entry025),
+      (masks29Entry026),
+      (masks29Entry027),
+      (masks29Entry028),
+      (masks29Entry029),
+      (masks29Entry030),
+      (masks29Entry031),
+      (masks29Entry032),
+      (masks29Entry033),
+      (masks29Entry034),
+      (masks29Entry035),
+      (masks29Entry036),
+      (masks29Entry037),
+      (masks29Entry038),
+      (masks29Entry039),
+      (masks29Entry040),
+      (masks29Entry041),
+      (masks29Entry042)]⟩
 
 theorem masks29_checked : checkMasks dirs29 masks29 = true := by decide +kernel
 

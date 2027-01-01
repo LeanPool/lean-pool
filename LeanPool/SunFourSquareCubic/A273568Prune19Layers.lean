@@ -14,7 +14,7 @@ meta import LeanPool.SunFourSquareCubic.CertificateHex
 
 namespace Sun273568.Prune19
 /-- Pruning layer `layer0` for the prune19layers case. -/
-def layer0_part_000 : Layer := [
+def layer0Part000 : Layer := [
   ((0,1,3),(sunMask% [
     "400800a8z17/202000100000008088z11/1z22/100000000142a00000016800001z16/50000c100000100",
     "1028z32/1z14/208z14/2z25/2000800000001020500000008z11/1500000004200400010000000080000",
@@ -103,7 +103,7 @@ def layer0_part_000 : Layer := [
     "002cz30/300008z10/22z14/8z110/80000408z16/1z15/1z16/1z52/2z117/408008z17/"]))
 ]
 /-- Generated certificate helper. -/
-def layer0_part_001 : Layer := [
+def layer0Part001 : Layer := [
   ((2, 1, 4),
       (sunMask% [
     "400000112080002d1000040800144000001z42/1z23/1449000066401043200000048018z14/4z29/1z11",
@@ -200,7 +200,7 @@ def layer0_part_001 : Layer := [
     "8z17/20c41880000000004440"]))
 ]
 /-- Generated certificate helper. -/
-def layer0_part_002 : Layer := [
+def layer0Part002 : Layer := [
   ((4,0,4),(sunMask% [
     "4z15/2z11/8z10/4z34/200288z14/4400008z10/a4004404420a24z12/8z13/44008z34/4z29/1086018",
     "00050316300630000b8080222000000149f280f0000101800c183c02c0d80000008069cc8z18/41082004",
@@ -297,7 +297,7 @@ def layer0_part_002 : Layer := [
     "22z26/2z19/1z29/4z105/"]))
 ]
 
-def layer0 : Layer := layer0_part_000 ++ layer0_part_001 ++ layer0_part_002
+def layer0 : Layer := layer0Part000 ++ layer0Part001 ++ layer0Part002
 /-- Pruning layer `layer1` for the prune19layers case. -/
 def layer1 : Layer := [((0,1,3),(sunMask% [
     "1z235/20002z187/2az35/4z125/1z11/4z135/4z63/8z319/4z166/1z23/1z110/1z25/1z14/11004z10",
