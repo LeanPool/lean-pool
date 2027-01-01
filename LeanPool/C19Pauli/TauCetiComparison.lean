@@ -101,12 +101,13 @@ theorem native_range (A : Matrix (Fin 2) (Fin 2) ℂ) :
       fin_cases i <;> simp [coordinates, u]
     exact ⟨u, by rw [generator_eq, hu, hx]⟩
 
-/-- The shared independent matrix projection; both vector and Hilbert
+/-- The shared independent matrix filter; both vector and Hilbert
 readouts use this same matrix. -/
 def projectionMatrix (u : Direction) (r : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (1 / 2 : ℂ) • 1 + (r : ℂ) • ((1 / 2 : ℂ) • TauCeti.pauli (coordinates u))
 
-/-- Independent spectral projection applied to the full native input. -/
+/-- Independent matrix filter applied to the full native input;
+no general idempotence is asserted. -/
 def importedProjection (u : Direction) (r : ℝ) (v : UniformCell2) : UniformCell2 :=
   (projectionMatrix u r).mulVec v
 

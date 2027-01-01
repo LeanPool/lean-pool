@@ -81,12 +81,13 @@ main_results:
   informal: The native directional generator matrices form exactly the traceless Hermitian matrices,
     using the independent Pauli range classifier and inverse rotation.
 - declaration: C19Pauli.TauCetiComparison.both_native_projections
-  informal: Both native spinor blocks are exactly the independently defined projected matrix readouts.
+  informal: Both native spinor blocks match the independent Pauli matrix filter readouts for arbitrary
+    direction and real filter parameter. No general idempotence is asserted.
 - declaration: C19Pauli.TauCetiComparison.projected_weight
   informal: The original positive-frequency native weights are computed from the actual imported
-    Pauli matrix projections with the native scale and ratio.
+    Pauli matrix filter outputs with the native scale and ratio.
 - declaration: C19Pauli.TauCetiComparison.crossed_axis_witness
-  informal: Both crossed-axis projection densities are exactly one half for a concrete native basis
+  informal: Both crossed-axis filter densities are exactly one half for a concrete native basis
     input; not an exclusive detector record.
 - declaration: C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint
   informal: The independent TauCeti Pauli matrices induce Hermitian operators under Mathlib’s canonical
@@ -95,16 +96,17 @@ main_results:
   informal: Both native spinor blocks exactly match the independent finite Euclidean Hilbert spin
     operator including the half scale.
 - declaration: C19Pauli.MathlibHilbertComparison.both_hilbert_projections
-  informal: Both native cubical projections are the corresponding independent finite-dimensional
-    Hilbert projections.
+  informal: Both native cubical filter readouts agree with the independent finite-dimensional
+    Hilbert filter operators for arbitrary direction and real filter parameter. No general
+    orthogonal-projection claim is made.
 - declaration: C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
-  informal: The existing positive-frequency native weights use the exact independent Hilbert projection
+  informal: The existing positive-frequency native weights use the exact independent Hilbert filter-output
     norm squares with the original scale coefficients.
 - declaration: C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
   informal: The two opposite independent operator outputs sum to the original native input in the
     Hilbert carrier.
 - declaration: C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness
-  informal: A crossed-axis native basis input has both norm-squared projection weights exactly one
+  informal: A crossed-axis native basis input has both norm-squared filter weights exactly one
     half; no physical exclusive record follows.
 tags:
 - mathematical-physics

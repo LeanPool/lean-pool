@@ -42,11 +42,14 @@ related_formalizations:
   relationship: builds-on
   note: Transports the independent operator bound through the positive expectation of the actual normalized native
     word.
-- name: gpartin/LeanBellDerivation independent target extension
-  id: https://github.com/gpartin/LeanBellDerivation/tree/57c9e02d3c901facca83d10f27afce79ce1af0aa
+- name: gpartin/LeanBellDerivation classical CHSH bridge
+  id: https://github.com/gpartin/LeanBellDerivation/blob/57c9e02d3c901facca83d10f27afce79ce1af0aa/LeanBellDerivation/MathlibCHSHBridge.lean
   relationship: adapts
-  note: Separate binary local obstruction and normalized joint tensor matrix comparison, with no physical measurement
-    identification.
+  note: Exact source of the separate binary local obstruction.
+- name: gpartin/LeanBellDerivation joint CHSH bridge
+  id: https://github.com/gpartin/LeanBellDerivation/blob/cda90ecc65f838b56667e79fb7efd92488f786a7/LeanBellDerivation/MathlibJointBridge.lean
+  relationship: adapts
+  note: Exact source of the normalized joint tensor matrix comparison, without physical measurement identification.
 status:
   sorry_count: 0
   sorry_in_definitions: 0

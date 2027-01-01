@@ -691,8 +691,10 @@ public theorem problem_historical_native_mode_component_error :
 public theorem problem_historical_periodic_packet_pointwise_error :
     ∀ (L : ℕ) [NeZero L]
     (a b : PeriodicCubicMomentum L → ℂ) (dt : ℝ) (n : ℕ) (site : PeriodicCubicSite L)
-    (r : ℝ) (_ : 0 ≤ r) (_ : ∀ mode j, |periodicQuantizedMomentum L mode j| ≤ r)
-    (_ : 2*r ≤ 1),
+    (r : ℝ) (_ : 0 ≤ r)
+    (_ : ∀ mode, a mode ≠ 0 ∨ b mode ≠ 0 →
+      ∀ j, |periodicQuantizedMomentum L mode j| ≤ r)
+    (_ : 2 * r ≤ 1),
     ‖LeanDirac.FiniteStepPacketRecovery.nativeScalarPacket (fun mode site =>
       periodicQuantizedAddChar L mode site)
         (periodicQuantizedMomentum L) a dt n site -
@@ -701,6 +703,15 @@ public theorem problem_historical_periodic_packet_pointwise_error :
         (periodicQuantizedMomentum L) b dt n site‖ ≤
       ∑ mode, LeanDirac.FiniteStepPacketRecovery.componentErrorBound dt (periodicQuantizedMomentum L
         mode) n (a mode) (b mode) r :=
+  sorry
+
+public theorem problem_historical_periodic_packet_moving_occupied_mode :
+    ∃ (mode : PeriodicCubicMomentum 16) (a b : PeriodicCubicMomentum 16 → ℂ),
+      a mode ≠ 0 ∧ b mode ≠ 0 ∧
+      0 < c19ContinuumSpeed ^ 2 * periodicQuantizedMomentum 16 mode 0 /
+        tangentEnergy (periodicQuantizedMomentum 16 mode) ∧
+      ∀ m, a m ≠ 0 ∨ b m ≠ 0 →
+        ∀ j, |periodicQuantizedMomentum 16 m j| ≤ (1 / 2 : ℝ) :=
   sorry
 
 public theorem problem_historical_framed_tangent_density_preserved :

@@ -119,6 +119,7 @@ main_declarations:
 - LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error
 - LeanDirac.FiniteStepPacketRecovery.native_mode_component_error
 - LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
+- LeanDirac.FiniteStepPacketRecovery.periodic_packet_moving_occupied_mode
 - LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
 - LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment
 - LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position
@@ -396,7 +397,13 @@ main_results:
   informal: The exact native versus tangent finite-step component error additionally retains the
     initial readout mismatch.
 - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
-  informal: Finite coherent packet pointwise bound in the actual periodic cubic character basis.
+  informal: >-
+    Finite coherent packet pointwise bound in the actual cubic character basis,
+    imposing the radius only on labels occupied by either amplitude. Zero-amplitude labels vanish.
+- declaration: LeanDirac.FiniteStepPacketRecovery.periodic_packet_moving_occupied_mode
+  informal: >-
+    A nonzero occupied mode on the 16-cubed torus lies in the long-wave radius 1/2
+    and has strictly positive tangent group velocity along one axis.
 - declaration: LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
   informal: The declared orthonormal-frame tangent packet has exactly preserved integrated density.
 - declaration: LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment

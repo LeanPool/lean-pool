@@ -12,9 +12,11 @@ Historical proof recovery from current action endpoints.
 module
 
 public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketBridge
+public import LeanPool.LatticeDiracDerivation.FiniteFramePairing
 public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
 public import LeanPool.LatticeDiracDerivation.SpectralTails
 public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 Candidate recovery of DIRAC-019/020 (historical verified source 5cc58423).
@@ -157,6 +159,27 @@ theorem star_scalar_spatial_synthesis
   rw [map_mul]
   ring
 
+/-- Scaling both fields by the square root of the site count converts the
+normalized finite pairing of the shared frame API into the raw finite sum. -/
+private theorem scaled_pairing_eq_raw {Site : Type} [Fintype Site] [Nonempty Site]
+    (u v : Site → ℂ) :
+    ⟪((Real.sqrt (Fintype.card Site : ℝ) : ℂ) • u),
+      ((Real.sqrt (Fintype.card Site : ℝ) : ℂ) • v)⟫ₙ_[ℂ] =
+      ∑ site, starRingEnd ℂ (u site) * v site := by
+  let c : ℂ := (Real.sqrt (Fintype.card Site : ℝ) : ℂ)
+  have hstar : star c = c := by simp [c]
+  have hc : (Fintype.card Site : ℂ) ≠ 0 := by
+    exact_mod_cast (Fintype.card_ne_zero : Fintype.card Site ≠ 0)
+  have hsq : c ^ 2 = (Fintype.card Site : ℂ) := by
+    dsimp [c]
+    exact_mod_cast Real.sq_sqrt (show 0 ≤ (Fintype.card Site : ℝ) by positivity)
+  change ⟪c • u, c • v⟫ₙ_[ℂ] = _
+  rw [RCLike.wInner_smul_left, RCLike.wInner_smul_right,
+    RCLike.wInner_cWeight_eq_expect, Fintype.expect_eq_sum_div_card]
+  simp only [RCLike.inner_apply, smul_eq_mul, hstar]
+  rw [← mul_assoc, ← pow_two, hsq]
+  field_simp [hc]
+
 theorem scalar_spatial_synthesis_inner
     {Mode Site : Type} [Fintype Mode] [Fintype Site]
     [DecidableEq Mode]
@@ -164,28 +187,35 @@ theorem scalar_spatial_synthesis_inner
     (∑ site, starRingEnd ℂ (scalarSpatialSynthesis frame a site) *
       scalarSpatialSynthesis frame b site) =
     ∑ mode, starRingEnd ℂ (a mode) * b mode := by
-  simp_rw [star_scalar_spatial_synthesis]
-  unfold scalarSpatialSynthesis
-  simp_rw [Finset.sum_mul, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro first _
-  rw [Finset.sum_comm]
-  calc
-    (∑ second, ∑ site,
-      (starRingEnd ℂ (a first) * starRingEnd ℂ (frame.basis first site)) *
-        (frame.basis second site * b second)) =
-        ∑ second, (starRingEnd ℂ (a first) * b second) *
-          ∑ site, starRingEnd ℂ (frame.basis first site) *
-            frame.basis second site := by
-      apply Finset.sum_congr rfl
-      intro second _
+  classical
+  cases isEmpty_or_nonempty Site with
+  | inl he =>
+    letI := he
+    haveI : IsEmpty Mode := ⟨fun m => by
+      have h := frame.orthonormal m m
+      simp at h⟩
+    simp
+  | inr hn =>
+    letI := hn
+    let c : ℂ := (Real.sqrt (Fintype.card Site : ℝ) : ℂ)
+    let scaled : Mode → Site → ℂ := fun m => c • frame.basis m
+    have ho : ∀ first second, ⟪scaled first, scaled second⟫ₙ_[ℂ] =
+        if first = second then 1 else 0 := by
+      intro first second
+      exact (scaled_pairing_eq_raw (frame.basis first) (frame.basis second)).trans
+        (frame.orthonormal first second)
+    have hsyn (coeff : Mode → ℂ) : finiteFrameSynthesis scaled coeff =
+        c • scalarSpatialSynthesis frame coeff := by
+      funext site
+      change (∑ m, (c * frame.basis m site) * coeff m) =
+        c * ∑ m, frame.basis m site * coeff m
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
-      intro site _
+      intro m _
       ring
-    _ = starRingEnd ℂ (a first) * b first := by
-      simp [frame.orthonormal]
+    have h := finite_frame_synthesis_pairing scaled ho a b
+    rw [hsyn a, hsyn b, scaled_pairing_eq_raw] at h
+    exact h
 
 theorem scalar_spatial_synthesis_parseval
     {Mode Site : Type} [Fintype Mode] [Fintype Site]
@@ -427,7 +457,9 @@ def componentErrorBound (dt : ℝ) (k : LatticeMomentum) (n : ℕ)
 theorem finite_packet_pointwise_error {Mode Site : Type} [Fintype Mode]
     (basis : Mode → Site → ℂ) (k : Mode → LatticeMomentum)
     (a b : Mode → ℂ) (dt : ℝ) (n : ℕ) (site : Site)
-    (r : ℝ) (hr : 0 ≤ r) (hb : ∀ mode j, |k mode j| ≤ r) (hs : 2 * r ≤ 1) :
+    (r : ℝ) (hr : 0 ≤ r)
+    (hb : ∀ mode, a mode ≠ 0 ∨ b mode ≠ 0 → ∀ j, |k mode j| ≤ r)
+    (hs : 2 * r ≤ 1) :
     ‖nativeScalarPacket basis k a dt n site - tangentScalarPacket basis k b dt n site‖ ≤
       ∑ mode, ‖basis mode site‖ * componentErrorBound dt (k mode) n (a mode) (b mode) r := by
   unfold nativeScalarPacket tangentScalarPacket
@@ -436,14 +468,20 @@ theorem finite_packet_pointwise_error {Mode Site : Type} [Fintype Mode]
   apply Finset.sum_le_sum
   intro mode _
   rw [← mul_sub,norm_mul]
-  exact mul_le_mul_of_nonneg_left
-    (native_mode_component_error dt (k mode) n (a mode) (b mode) r hr (hb mode) hs)
-    (norm_nonneg _)
+  by_cases h : a mode ≠ 0 ∨ b mode ≠ 0
+  · exact mul_le_mul_of_nonneg_left
+      (native_mode_component_error dt (k mode) n (a mode) (b mode) r hr (hb mode h) hs)
+      (norm_nonneg _)
+  · push_neg at h
+    simp [h.1, h.2, componentErrorBound]
 
-/-- The actual periodic cubic character basis specializes that same bound. -/
+/-- The actual cubic character basis satisfies the finite error bound on occupied modes.
+Unoccupied labels make no contribution, irrespective of their momentum. -/
 theorem periodic_packet_pointwise_error (L : ℕ) [NeZero L]
     (a b : PeriodicCubicMomentum L → ℂ) (dt : ℝ) (n : ℕ) (site : PeriodicCubicSite L)
-    (r : ℝ) (hr : 0 ≤ r) (hb : ∀ mode j, |periodicQuantizedMomentum L mode j| ≤ r)
+    (r : ℝ) (hr : 0 ≤ r)
+    (hb : ∀ mode, a mode ≠ 0 ∨ b mode ≠ 0 →
+      ∀ j, |periodicQuantizedMomentum L mode j| ≤ r)
     (hs : 2 * r ≤ 1) :
     ‖nativeScalarPacket (fun mode site => periodicQuantizedAddChar L mode site)
         (periodicQuantizedMomentum L) a dt n site -
@@ -453,6 +491,50 @@ theorem periodic_packet_pointwise_error (L : ℕ) [NeZero L]
   simpa [AddChar.norm_apply] using
     finite_packet_pointwise_error (fun mode site => periodicQuantizedAddChar L mode site)
       (periodicQuantizedMomentum L) a b dt n site r hr hb hs
+
+/-- A nonzero moving, occupied mode on the genuine 16-cubed torus satisfies
+all occupied-mode long-wave hypotheses at radius 1/2. Its existing tangent
+group-velocity component is strictly positive. -/
+theorem periodic_packet_moving_occupied_mode :
+    ∃ (mode : PeriodicCubicMomentum 16) (a b : PeriodicCubicMomentum 16 → ℂ),
+      a mode ≠ 0 ∧ b mode ≠ 0 ∧
+      0 < c19ContinuumSpeed ^ 2 * periodicQuantizedMomentum 16 mode 0 /
+        tangentEnergy (periodicQuantizedMomentum 16 mode) ∧
+      ∀ m, a m ≠ 0 ∨ b m ≠ 0 →
+        ∀ j, |periodicQuantizedMomentum 16 m j| ≤ (1 / 2 : ℝ) := by
+  classical
+  let mode : PeriodicCubicMomentum 16 := fun j => if j = 0 then 1 else 0
+  let a : PeriodicCubicMomentum 16 → ℂ := fun m => if m = mode then 1 else 0
+  have h0 : periodicQuantizedMomentum 16 mode 0 = 2 * Real.pi / 16 := by
+    have hv : (mode 0).val = 1 := by decide
+    unfold periodicQuantizedMomentum
+    rw [hv]
+    norm_num
+  have h1 : periodicQuantizedMomentum 16 mode 1 = 0 := by
+    have hv : (mode 1).val = 0 := by decide
+    unfold periodicQuantizedMomentum
+    rw [hv]
+    norm_num
+  have h2 : periodicQuantizedMomentum 16 mode 2 = 0 := by
+    have hv : (mode 2).val = 0 := by decide
+    unfold periodicQuantizedMomentum
+    rw [hv]
+    norm_num
+  refine ⟨mode, a, a, by simp [a], by simp [a], ?_, ?_⟩
+  · rw [h0, c19_continuum_speed_square]
+    exact div_pos (by positivity) (by linarith [tangent_lower (periodicQuantizedMomentum 16 mode)])
+  · intro m hm j
+    have h : m = mode := by
+      by_contra hn
+      simp [a, hn] at hm
+    subst m
+    fin_cases j
+    · rw [h0, abs_of_pos (by positivity)]
+      linarith [Real.pi_lt_four]
+    · rw [h1]
+      norm_num
+    · rw [h2]
+      norm_num
 
 /-- The scalar evolution of a two-channel amplitude is independent of the chosen frame. -/
 def modeAmplitude (dt : ℝ) (k : LatticeMomentum) (n : ℕ) (q : UniformCell2) : UniformCell2 :=

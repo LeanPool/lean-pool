@@ -22,6 +22,10 @@ sources:
     MIT-licensed owner formalization. The accepted base covers the finite-path
     and quantitative kernel modules. The extension transports those exact
     results to the independent Tau Ceti transition and Mathlib Poisson law.
+- title: Upstream MIT Feynman–Kac Tau Ceti bridge
+  id: https://github.com/gpartin/LeanFeynmanKacDerivation/blob/5bd567e6c142bdd0eca911b4f7ce247c3cb2244d/LeanFeynmanKacDerivation/TauCetiBridge.lean
+  relationship: adapts
+  note: Exact bridge adapted to Lean Pool imports and proof style; upstream MIT notice retained in the port.
 - title: Tau Ceti matrix uniformization
   id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/Matrix/Exponential/Uniformization.lean
   relationship: other

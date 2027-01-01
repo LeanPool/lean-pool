@@ -87,7 +87,8 @@ def transportPhaseRate (k : LatticeMomentum) : ℝ :=
 def planePhaseAlongTransport (k : LatticeMomentum) (t : ℝ) : ℝ :=
   (∑ j, k j * (groupVelocity k j * t)) - tangentEnergy k * t
 
-/-- The tangent transport phase rate divided by the native rest gap. -/
+/-- The tangent transport phase rate divided by the native rest frequency 19.
+The separate positive-to-negative spectral gap is 38. -/
 def transportClockRatio (k : LatticeMomentum) : ℝ := transportPhaseRate k / 19
 
 /-- The directional tangent phase velocity. -/
