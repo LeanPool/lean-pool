@@ -179,6 +179,9 @@ private theorem scaled_pairing_eq_raw {Site : Type} [Fintype Site] [Nonempty Sit
   simp only [RCLike.inner_apply, smul_eq_mul, hstar]
   rw [← mul_assoc, ← pow_two, hsq]
   field_simp [hc]
+  apply Finset.sum_congr rfl
+  intro site _
+  exact mul_comm _ _
 
 theorem scalar_spatial_synthesis_inner
     {Mode Site : Type} [Fintype Mode] [Fintype Site]
@@ -190,13 +193,13 @@ theorem scalar_spatial_synthesis_inner
   classical
   cases isEmpty_or_nonempty Site with
   | inl he =>
-    letI := he
-    haveI : IsEmpty Mode := ⟨fun m => by
+    let := he
+    have : IsEmpty Mode := ⟨fun m => by
       have h := frame.orthonormal m m
       simp at h⟩
     simp
   | inr hn =>
-    letI := hn
+    let := hn
     let c : ℂ := (Real.sqrt (Fintype.card Site : ℝ) : ℂ)
     let scaled : Mode → Site → ℂ := fun m => c • frame.basis m
     have ho : ∀ first second, ⟪scaled first, scaled second⟫ₙ_[ℂ] =
@@ -472,7 +475,7 @@ theorem finite_packet_pointwise_error {Mode Site : Type} [Fintype Mode]
   · exact mul_le_mul_of_nonneg_left
       (native_mode_component_error dt (k mode) n (a mode) (b mode) r hr (hb mode h) hs)
       (norm_nonneg _)
-  · push_neg at h
+  · push Not at h
     simp [h.1, h.2, componentErrorBound]
 
 /-- The actual cubic character basis satisfies the finite error bound on occupied modes.
@@ -529,11 +532,14 @@ theorem periodic_packet_moving_occupied_mode :
       simp [a, hn] at hm
     subst m
     fin_cases j
-    · rw [h0, abs_of_pos (by positivity)]
+    · change |periodicQuantizedMomentum 16 mode 0| ≤ 1 / 2
+      rw [h0, abs_of_pos (by positivity)]
       linarith [Real.pi_lt_four]
-    · rw [h1]
+    · change |periodicQuantizedMomentum 16 mode 1| ≤ 1 / 2
+      rw [h1]
       norm_num
-    · rw [h2]
+    · change |periodicQuantizedMomentum 16 mode 2| ≤ 1 / 2
+      rw [h2]
       norm_num
 
 /-- The scalar evolution of a two-channel amplitude is independent of the chosen frame. -/
