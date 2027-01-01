@@ -46,12 +46,10 @@ status:
   - declaration: Tunneling.row_transmission_bound
   - declaration: Tunneling.sharp_lead_obstruction
   - declaration: Tunneling.IndependentStrip.transmission_chebyshev
-  - declaration: Tunneling.IndependentStrip.native_current_hyperbolic_from_chebyshev
   - declaration: Tunneling.IndependentStrip.depth_jacobi_basis
   - declaration: Tunneling.IndependentStrip.depth_jacobi_boundary
   - declaration: Tunneling.IndependentStrip.native_jacobi_green
   - declaration: Tunneling.IndependentStrip.native_current_from_jacobi
-  - declaration: Tunneling.IndependentStrip.imported_pair_wronskian
   - declaration: Tunneling.IndependentStrip.imported_strip_witness
 automation:
   methods:

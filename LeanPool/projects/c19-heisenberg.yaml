@@ -63,8 +63,8 @@ main_results:
     imported Mathlib Cauchy–Schwarz theorem, actual native Hilbert covariance and exact state-dependent
     commutator, matching the prior numeric scope without assuming exact finite canonical CCR.
 - declaration: C19Heisenberg.TauCetiComparison.nontrivial_witness
-  informal: An actual normalized growing cube provides a nontrivial strictly positive native imported
-    lower bound, separately for every axis.
+  informal: For each axis there is a normalized packet whose native uncertainty lower bound
+    exceeds one quarter and is bounded above by the product of its position and momentum spreads.
 tags:
 - mathematical-physics
 - uncertainty-principle

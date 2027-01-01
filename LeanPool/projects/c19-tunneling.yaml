@@ -28,12 +28,10 @@ main_declarations:
 - Tunneling.row_transmission_bound
 - Tunneling.sharp_lead_obstruction
 - Tunneling.IndependentStrip.transmission_chebyshev
-- Tunneling.IndependentStrip.native_current_hyperbolic_from_chebyshev
 - Tunneling.IndependentStrip.depth_jacobi_basis
 - Tunneling.IndependentStrip.depth_jacobi_boundary
 - Tunneling.IndependentStrip.native_jacobi_green
 - Tunneling.IndependentStrip.native_current_from_jacobi
-- Tunneling.IndependentStrip.imported_pair_wronskian
 - Tunneling.IndependentStrip.imported_strip_witness
 main_results:
 - declaration: Tunneling.transmission_pow_bounds
@@ -49,9 +47,6 @@ main_results:
 - declaration: Tunneling.IndependentStrip.transmission_chebyshev
   informal: The actual incident-normalized scalar bond current ratio equals the independently evaluated
     Chebyshev strip expression.
-- declaration: Tunneling.IndependentStrip.native_current_hyperbolic_from_chebyshev
-  informal: Mathlib’s independent hyperbolic Chebyshev law yields the exact finite scalar strip transmission
-    quotient.
 - declaration: Tunneling.IndependentStrip.depth_jacobi_basis
   informal: The exact outgoing scalar depth samples match the independently defined first and second
     kind Jacobi solutions, including the prescribed initial pair.
@@ -63,8 +58,6 @@ main_results:
     conjugate yields the fixed outgoing Wronskian.
 - declaration: Tunneling.IndependentStrip.native_current_from_jacobi
   informal: The independent Green identity gives the conserved oriented native scalar bond current.
-- declaration: Tunneling.IndependentStrip.imported_pair_wronskian
-  informal: The independent first and second kind Jacobi pair has unit Wronskian on every plane.
 - declaration: Tunneling.IndependentStrip.imported_strip_witness
   informal: A nonzero scalar bond current and exact 16/41 incident-normalized transmission witness
     follow through the independent comparisons.

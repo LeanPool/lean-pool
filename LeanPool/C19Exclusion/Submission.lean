@@ -99,16 +99,6 @@ public theorem problem_native_pair_iff_full_wedge_nonzero :
       pair u v ≠ 0 ↔ fullWedge b k u v ≠ 0 :=
   _root_.C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
 
-/-- The independent sesquilinear exterior pairing on the complete native words is exactly their
-two-by-two Hilbert Gram determinant. -/
-public theorem problem_fullGram_eq_det :
-    ∀ (b : Bool) (k : LatticeMomentum) (u v : UniformCell2),
-      fullGram b k u v =
-      (Matrix.of fun i j : Fin 2 =>
-        inner ℂ (![fullMode b k u, fullMode b k v] i)
-          (![fullMode b k u, fullMode b k v] j)).det :=
-  _root_.C19Bell.TauCetiExclusion.fullGram_eq_det
-
 /-- The native two-raise operator vanishes exactly when the independent Gram determinant
 vanishes, for a nonzero first spin input. -/
 public theorem problem_native_pair_zero_iff_fullGram_zero :

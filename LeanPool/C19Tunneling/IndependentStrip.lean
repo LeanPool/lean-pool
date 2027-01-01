@@ -47,9 +47,8 @@ theorem transmission_chebyshev {z : ℂ} (hz : 0 < z.im) (hUnit : Complex.normSq
       1 / (1 + (b - 2*z.re)^2 * ((U ℝ ((n : ℤ)-1)).eval (b/2))^2 / (4*z.im^2)) := by
   rw [transmitted_current_fraction hz, transmission_formula hz hUnit, strip_chebyshev]
 
-/-- Independent hyperbolic Chebyshev evaluation yields the usual exponential
- strip formula on the very same outgoing-normalized and incident-normalized
- amplitudes. No continuum barrier or physical frequency assumption is added. -/
+/-- The existing hyperbolic transmission formula, in the native bond-current
+ convention for the incident-normalized strip amplitudes. -/
 theorem native_current_hyperbolic_from_chebyshev {g θ : ℝ}
     (hg : 0 < g) (hθ : 0 < Real.sin θ) (n : ℕ) :
     current ((incoming (leadPhase θ) (through (2*Real.cosh g) (leadPhase θ) n))⁻¹ * leadPhase θ,

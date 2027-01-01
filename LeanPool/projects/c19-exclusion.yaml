@@ -35,7 +35,6 @@ main_declarations:
 - C19Bell.Creation.no_exclusion
 - C19Bell.CornerPair.no_sum_decision
 - C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
-- C19Bell.TauCetiExclusion.fullGram_eq_det
 - C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
 - C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
 - C19Bell.TauCetiExclusion.explicit_rest_gram_witness
@@ -72,10 +71,6 @@ main_results:
     At fixed native momentum and copy, a composed cubical pair operator is nonzero precisely
     when the independent exterior two-vector of the complete native words is nonzero, for a
     nonzero first input.
-- declaration: C19Bell.TauCetiExclusion.fullGram_eq_det
-  informal: >-
-    The independent sesquilinear exterior pairing on the complete native words is exactly their
-    two-by-two Hilbert Gram determinant.
 - declaration: C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
   informal: >-
     The native two-raise operator vanishes exactly when the independent Gram determinant

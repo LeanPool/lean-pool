@@ -52,16 +52,6 @@ public theorem problem_independent_transmission_chebyshev :
       1 / (1 + (b - 2*z.re)^2 * ((U ℝ ((n : ℤ)-1)).eval (b/2))^2 / (4*z.im^2)) :=
   sorry
 
-public theorem problem_independent_native_current_hyperbolic_from_chebyshev :
-    ∀ {g θ : ℝ}
-    (_ : 0 < g) (_ : 0 < Real.sin θ) (n : ℕ),
-      current ((incoming (leadPhase θ) (through (2*Real.cosh g) (leadPhase θ) n))⁻¹ * leadPhase θ,
-      (incoming (leadPhase θ) (through (2*Real.cosh g) (leadPhase θ) n))⁻¹ * 1) /
-      (leadPhase θ).im =
-      1 / (1 + ((Real.cosh g - Real.cos θ) / (Real.sin θ * Real.sinh g))^2 *
-        (Real.sinh ((n : ℝ)*g))^2) :=
-  sorry
-
 public theorem problem_independent_depth_jacobi_basis :
     ∀ (b : ℝ) (z : ℂ) (n : ℕ),
       depthValue b z n = z * jacobiFirst b n + (1 - (b : ℂ)*z) * jacobiSecond b n :=
@@ -82,11 +72,6 @@ public theorem problem_independent_native_jacobi_green :
 public theorem problem_independent_native_current_from_jacobi :
     ∀ (b : ℝ) (z : ℂ) (n : ℕ),
       current (through b z n) = z.im :=
-  sorry
-
-public theorem problem_independent_imported_pair_wronskian :
-    ∀ (b : ℝ) (n : ℕ),
-      TauCeti.JacobiMatrix.wronskian (fun _ => 1) (jacobiSecond b) (jacobiFirst b) n = 1 :=
   sorry
 
 public theorem problem_independent_imported_strip_witness :

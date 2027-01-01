@@ -60,8 +60,8 @@ main_results:
     along every continuous trajectory satisfying the complete native force equation on an open preconnected
     interval.
 - declaration: LeanNoether.TauCetiComparison.uniform_unit_charge
-  informal: A nonzero explicitly constructed one-site classical rotating matter solution with chi
-    zero obeys the native action and has conserved unit charge.
+  informal: The explicitly defined uniform one-site rotation has native phase charge one at
+    every time.
 tags:
 - symmetry
 - conservation-law

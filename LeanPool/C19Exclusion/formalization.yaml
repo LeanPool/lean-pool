@@ -72,7 +72,6 @@ status:
   - declaration: C19Bell.Creation.no_exclusion
   - declaration: C19Bell.CornerPair.no_sum_decision
   - declaration: C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
-  - declaration: C19Bell.TauCetiExclusion.fullGram_eq_det
   - declaration: C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
   - declaration: C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
   - declaration: C19Bell.TauCetiExclusion.explicit_rest_gram_witness
