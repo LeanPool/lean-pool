@@ -323,12 +323,9 @@ theorem equivocation_le_of_determined (X : Ω → α) (Y : Ω → β) (Z : Ω �
   have h2 := equivocation_pair μ Y X Z
   have h3 := equivocation_nonneg μ Y (fun ω => (X ω, Z ω))
   have h4 : equivocation μ (fun ω => (X ω, Y ω)) Z = equivocation μ (fun ω => (Y ω, X ω)) Z := by
-    have h5 := entropy_pair μ (fun ω => (X ω, Y ω)) Z
-    have h6 := entropy_pair μ (fun ω => (Y ω, X ω)) Z
-    have h7 := entropy_comp_of_injective μ (fun ω => ((X ω, Y ω), Z ω))
-      (f := Prod.map Prod.swap id) (Prod.swap_injective.prodMap Function.injective_id)
-    simp only [Prod.map_apply, id, Prod.swap_prod_mk] at h7
-    linarith
+    have h := equivocation_comp_left μ (fun ω => (X ω, Y ω)) Z
+      (f := Prod.swap) Prod.swap_injective
+    simpa [Prod.swap_prod_mk] using h.symm
   linarith
 
 /-- `H(X) ≤ log n` when `X` has `n` possible values. -/
