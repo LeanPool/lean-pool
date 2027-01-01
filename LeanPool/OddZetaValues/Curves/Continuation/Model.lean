@@ -116,11 +116,10 @@ theorem cut_gauge [DecidableEq Y] [Fintype Y'] [DecidableEq Y'] (d : ℂ)
 
 variable {a b}
 
-theorem small_gauge [Finite Y'] (hf : MatSmall h F) (ha : MatSmall u a) (hb : MatSmall v b)
+theorem small_gauge (hf : MatSmall h F) (ha : MatSmall u a) (hb : MatSmall v b)
     (hc : u + v + log (Fintype.card X) + log (Fintype.card Y) ≤ c) :
-    MatSmall (h+c) (gauge a b F) := by
-  let := Fintype.ofFinite Y'
-  exact ((hb.kron_one_mul hf).mul_kron_one ha).mono (by linarith only [hc])
+    MatSmall (h+c) (gauge a b F) :=
+  ((hb.kron_one_mul hf).mul_kron_one ha).mono (by linarith only [hc])
 
 variable [Fintype Y'] [DecidableEq Y] [DecidableEq Y']
 
