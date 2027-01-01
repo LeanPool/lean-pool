@@ -215,8 +215,8 @@ private theorem window_numerator_error (two : Bool) (n : ℕ) (hn : n ≤ beamTi
       norm_num [resolution]
       linarith [Real.pi_gt_three]
     have hp : 0 ≤ gaussianEnvelope k := (Real.exp_pos _).le
-    have hh := (fixed_phase_error (R := 8) (by norm_num) two _ _ hn k hk)
-      .trans fixed_budget_certificate
+    have hh := (fixed_phase_error (R := 8) (by norm_num) two _ _ hn k hk).trans
+      fixed_budget_certificate
     rw [fixedSignal, indicator_of_mem (fixed_band_subset two hr hk), windowGaussian,
       ← sub_mul, norm_mul, norm_real, Real.norm_of_nonneg hp]
     exact mul_le_mul_of_nonneg_right (by simpa only [one_div] using hh) hp
