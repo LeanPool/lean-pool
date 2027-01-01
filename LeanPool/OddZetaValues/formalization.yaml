@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Odd zeta values and the Hoffman basis
+  description: Proves joint algebraic independence of π and the odd Riemann zeta values
+    from ζ(3) onward over the algebraic numbers. Multiple zeta values indexed by words
+    in 2 and 3 give bases over the rationals and over the algebraic numbers, both
+    across all weights and at each fixed weight. The weighted dimensions satisfy Zagier's
+    recurrence.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 11M32
+  - 11J81
+sources:
+- title: Algebraic independence of odd zeta values
+  relationship: formalizes
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md
+  relationship: adapts
+  note: 'Source revision recorded on import: 25d68c071b4859f800ddbe07a3d51f37830104d2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three
+  - declaration: OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.
