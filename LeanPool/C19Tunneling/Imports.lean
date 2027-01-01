@@ -12,6 +12,7 @@ public import LeanPool.C19Tunneling.Barrier
 public import LeanPool.C19Tunneling.Decay
 public import LeanPool.C19Tunneling.Harmonic
 public import LeanPool.C19Tunneling.Hyperbolic
+public import LeanPool.C19Tunneling.IndependentStrip
 public import LeanPool.C19Tunneling.MeasuredCurrent
 public import LeanPool.C19Tunneling.Native
 public import LeanPool.C19Tunneling.OutgoingLead

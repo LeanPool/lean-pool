@@ -13,6 +13,7 @@ public import LeanPool.GlobalPhaseNoether.NoetherTheorem
 public import LeanPool.GlobalPhaseNoether.CanonicalMomentum
 public import LeanPool.GlobalPhaseNoether.PhaseCharge
 public import LeanPool.GlobalPhaseNoether.PhaseContraction
+public import LeanPool.GlobalPhaseNoether.TauCetiComparison
 
 /-!
 # Global phase symmetry of a finite lattice Lagrangian
@@ -23,7 +24,11 @@ Status: verified
 Main declarations: `LeanNoether.substrate_potential_phase_contraction_zero`,
   `LeanNoether.substrate_lagrangian_phase_directional_derivative_zero`,
   `LeanNoether.canonical_momentum_is_kinetic_directional_derivative`,
-  `LeanNoether.phaseLinkCharge_conserved`
+  `LeanNoether.phaseLinkCharge_conserved`, `LeanNoether.TauCetiComparison.native_euler_lagrange`,
+  `LeanNoether.TauCetiComparison.native_lagrangianVariation_zero`,
+  `LeanNoether.TauCetiComparison.charge_identification`,
+  `LeanNoether.TauCetiComparison.native_continuous_phase_charge_conserved`,
+  `LeanNoether.TauCetiComparison.uniform_unit_charge`
 Tags: symmetry, conservation-law, variational-calculus, lattice-dynamics
 MSC: 37J35, 49J40, 70H03
 -/

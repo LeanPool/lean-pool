@@ -13,7 +13,10 @@ project:
     magnitude divided by source strength as the strength tends to zero from above. The outgoing angle
     remains open. A finite reachable aperture captures the weighted, time-integrated crossing current
     summed over all components after subtraction of the matching empty-launch control; the carrier
-    energy balance separates local exchange from directed transfer.
+    energy balance separates local exchange from directed transfer. The full finite causal support also
+    gives an exact projected transverse impulse balance; the direct spring contribution cancels, and
+    local restoring-rate differences and area coupling determine the finite-time impulse sum. Neither
+    physical scattering angle nor a persistent late-time sign is established.
   authors:
   - G. D. Partin
   license: MIT
@@ -30,6 +33,10 @@ sources:
   id: https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
   relationship: other
   note: Seven selected source modules provide control-subtracted crossing completeness and energy balance.
+- title: Current-action recovered global impulse balance
+  id: https://github.com/gpartin/LeanLensingDerivation/tree/6081d477354a97e768dcfc0b87b9c3df13c734ec
+  relationship: other
+  note: Current owner proof #7 verified these three endpoints; historic V3 exact CI was not established.
 related_formalizations:
 - name: gpartin/LeanLensingDerivation
   id: https://github.com/gpartin/LeanLensingDerivation/tree/81c0e1e4f1a1fe92a24b5b2f91aacdd0207a7d90
@@ -46,12 +53,16 @@ status:
   - declaration: LightDeflection.Dynamic.weakPassage
   - declaration: LightDeflection.Dynamic.Flyby.complete
   - declaration: LightDeflection.Dynamic.Flyby.Carrier.balance
+  - declaration: LightDeflection.Dynamic.Flyby.GlobalImpulse.noSpringImpulse
+  - declaration: LightDeflection.Dynamic.Flyby.GlobalImpulse.transferLaw
+  - declaration: LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse
 automation:
   methods:
   - method: other
   notes: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this port. The
     original eight implementation files group 81 source modules, and seven additional modules give
-    the finite-flight and carrier-energy extension. The separate optical model is excluded.
+    the finite-flight and carrier-energy extension. One recovered global impulse module uses the same
+    action and dependencies. The separate optical model is excluded.
 review:
   status: Local verification
   notes: The transfer and fixed-cutoff bounds are unconditional under the stated preparation. Uniform

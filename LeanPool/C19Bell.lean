@@ -7,17 +7,21 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Bell.Comparison
+public import LeanPool.C19Bell.MathlibCHSHBridge
+public import LeanPool.C19Bell.MathlibJointBridge
 
 /-!
 # Bell bounds and singlet correlations from cubical spin readouts
 
-Source: url:https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+Source: url:https://github.com/gpartin/LeanBellDerivation/tree/57c9e02d3c901facca83d10f27afce79ce1af0aa
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Bell.Trial.separated`, `C19Bell.memory_bound`,
   `C19Bell.CommonTurn.invariant_iff`, `C19Bell.CommonTurn.unique_project`, `C19Bell.Origin.verdict`,
   `C19Bell.FixedPair.law`, `C19Bell.FixedPair.ceiling`, `C19Bell.FixedPair.bell`,
-  `C19Bell.FixedPair.example_family`
+  `C19Bell.FixedPair.example_family`, `C19Bell.binary_ensemble_mathlib_bound`,
+  `C19Bell.FixedPair.native_joint_CHSHTuple`, `C19Bell.FixedPair.native_expectation_corr`,
+  `C19Bell.FixedPair.native_joint_mathlib_score_bound`
 Tags: mathematical-physics, spin, bell-inequalities
 MSC: 81P45, 81Q05
 -/

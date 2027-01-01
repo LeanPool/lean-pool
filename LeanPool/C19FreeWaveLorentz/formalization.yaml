@@ -15,7 +15,10 @@ project:
     modes and determines the exact least error of a common calibration.
     In a two-tone vacuum tangent, the measured turn of a moving fringe identifies the
     signed quarter-turn wave number under an explicit error margin. Other bounds
-    separate aperture and pickup errors.
+    separate aperture and pickup errors. The imported Tau Ceti real Lorentzian Spin
+    group reproduces the exact reference chart in all three signed axial charts.
+    The native finite-spacing packet bound remains; no exact physical finite-lattice
+    covariance is claimed.
   authors:
   - G. D. Partin
   license: MIT
@@ -25,6 +28,10 @@ classification:
   - 35L05
   - 65M06
 sources:
+- title: LeanLorentzInvariance (current-action finite perpendicular boost recovery)
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/912b5d8e186a1c8c1bc644643b2ea4b439b9c597
+  relationship: other
+  note: Scoped spinor composition, resultant mass shell and rotation, not observed lattice covariance.
 - title: LeanLorentzInvariance (extension)
   id: https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff
   relationship: other
@@ -40,6 +47,10 @@ sources:
   id: https://github.com/LeanPool/lean-pool/commit/e19538f82cda038ad2ec24d4e8ad6874699f0a18
   relationship: other
   note: Source of the retained chart and packet proof refactors and stencil moment reuse.
+- title: LeanLorentzInvariance independent Lorentzian Spin action
+  id: https://github.com/gpartin/LeanLorentzInvariance/tree/96208f419a0e33807d6cb35ea6b1ef8d90a37a3a
+  relationship: other
+  note: Exact owner source of the independent signed axial and prepared packet comparison.
 related_formalizations:
 - name: gpartin/LeanLorentzInvariance
   id: https://github.com/gpartin/LeanLorentzInvariance
@@ -70,6 +81,18 @@ status:
   - declaration: LeanLorentz.rotation_pair_fixed_wavelength
   - declaration: LeanLorentz.rotation_pair_joint_limit
   - declaration: LeanLorentz.MovingFringe.signed_record
+  - declaration: LeanLorentz.TauCetiBridge.native_observed_shell_tauCeti
+  - declaration: LeanLorentz.TauCetiBridge.native_packet_tauCeti_phase_bound
+  - declaration: LeanLorentz.TauCetiBridge.native_nonzero_tauCeti_matter_boost
+  - declaration: LeanLorentz.inherited_half_commutator_01
+  - declaration: LeanLorentz.inherited_half_commutator_12
+  - declaration: LeanLorentz.inherited_half_commutator_20
+  - declaration: LeanLorentz.finite_boost_order_defect_01
+  - declaration: LeanLorentz.finite_wigner_spinor_factorization
+  - declaration: LeanLorentz.finite_resultant_boost_mass_shell
+  - declaration: LeanLorentz.finite_wigner_angle_ratio
+  - declaration: LeanLorentz.finite_wigner_rotor_eq_inherited_turn
+  - declaration: LeanLorentz.finite_wigner_inherited_turn_factorization
 automation:
   methods:
   - method: other

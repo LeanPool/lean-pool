@@ -7,6 +7,9 @@ summary: Finite antisymmetric bond currents yield exact first-moment and center-
   density need not determine the signed current moment, and the fixed-amplitude phase family is not closed
   under one native update. The material acceleration limit is conditional on a separately supplied positive
   response coefficient. No universal inverse-square matter force or gravitational trajectory is asserted.
+  The prepared native point-source derivative converges to the independently defined TauCeti Newtonian
+  kernel; a concrete positive unit-axis refinement establishes nonzero response, and the two-radius
+  contrast and successive short-baseline limit have the inverse-square sign.
 branch: mathematical physics
 entry_module: LeanPool.C19Newton
 authors:
@@ -15,9 +18,9 @@ source:
   title: LeanNewtonDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanNewtonDerivation/tree/fbc7ec2181f23927fac093c00ab30a5fb9061138
+  url: https://github.com/gpartin/LeanNewtonDerivation/tree/efbbd369ba485559e8657b9c556250c38c4c6f6b
   github_repo: gpartin/LeanNewtonDerivation
-  commit: fbc7ec2181f23927fac093c00ab30a5fb9061138
+  commit: efbbd369ba485559e8657b9c556250c38c4c6f6b
 license: MIT
 status: verified
 provenance: AI
@@ -32,6 +35,10 @@ main_declarations:
 - LeanNewton.two_site_phase_family_not_closed_one_step
 - LeanNewton.two_site_action_update_inward_current_witness
 - LeanNewton.center_acceleration_inverse_square_of_clock_response
+- LeanNewton.native_point_readout_to_independent_kernel
+- LeanNewton.native_clock_contrast_to_independent_kernel
+- LeanNewton.independent_clock_short_baseline_limit
+- LeanNewton.unit_axis_native_independent_witness
 main_results:
 - declaration: LeanNewton.action_phase_charge_first_moment_increment
   informal: Two consecutive phase-charge layers along a native action update have an exact first-moment
@@ -65,6 +72,14 @@ main_results:
   informal: For a positive preparation-independent response coefficient and a positive radius, an acceleration
     assumed to equal the clock response at every baseline has the negative inverse-square short-baseline
     limit. The response hypothesis is explicit.
+- declaration: LeanNewton.native_point_readout_to_independent_kernel
+  informal: At each nonzero continuum radius, the actual derivative readout on the prepared native point-source refinement converges to the independently normalized TauCeti three-dimensional Newtonian kernel.
+- declaration: LeanNewton.native_clock_contrast_to_independent_kernel
+  informal: The actual two-radius native clock contrast converges to a divided difference of the independent kernel.
+- declaration: LeanNewton.independent_clock_short_baseline_limit
+  informal: The independent kernel divided difference has a negative inverse-square limit as the positive baseline tends to zero, after the mesh limit.
+- declaration: LeanNewton.unit_axis_native_independent_witness
+  informal: An explicit first-axis lattice refinement has exact unit physical radius and positive nonzero independent kernel target, with the actual native readout converging to that target.
 tags:
 - mathematical-physics
 - lattice-dynamics

@@ -13,6 +13,7 @@ the permission granted by that license.
 
 module
 
+public import LeanPool.KleinGordonDerivation.Core.IndependentTauCetiTarget
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon010Certificate
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon014EvolutionConvergence
 public import LeanPool.KleinGordonDerivation.Core.KleinGordon017Spring
@@ -24,7 +25,7 @@ public import LeanPool.KleinGordonDerivation.Localization.C19IntegratedTail
 /-!
 # C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
 
-Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734
+Source: url:https://github.com/gpartin/LeanKleinGordonDerivation/tree/a1016a619695604d593f6a50c0c79f40d85bbf77
 Authors: G. D. Partin
 Status: verified
 Main declarations: `KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger`,
@@ -34,7 +35,11 @@ Main declarations: `KleinGordonFormal.v405_yields_klein_gordon_and_schrodinger`,
   `KleinGordonFormal.Localization.native_exterior_decay_in_cells`,
   `KleinGordonFormal.Localization.Rotating.harmonic_native_update`,
   `KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail`,
-  `KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail`
+  `KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail`,
+  `KleinGordonFormal.native_sampled_energy_to_independent_target`,
+  `KleinGordonFormal.native_kg_solves_independent_laplacian`,
+  `KleinGordonFormal.native_rest_envelope_to_independent_phase`,
+  `KleinGordonFormal.independent_native_mode_witness`
 Tags: mathematical-physics, klein-gordon-equation, schrodinger-equation, finite-differences, lattice
 MSC: 35L05, 35Q40, 65M12, 81T25
 -/

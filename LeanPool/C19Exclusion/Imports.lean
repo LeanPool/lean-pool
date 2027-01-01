@@ -16,3 +16,4 @@ public import LeanPool.C19Exclusion.Paths
 public import LeanPool.C19Exclusion.Propagation
 public import LeanPool.C19Exclusion.Record
 public import LeanPool.C19Exclusion.Submission
+public import LeanPool.C19Exclusion.TauCetiBridge

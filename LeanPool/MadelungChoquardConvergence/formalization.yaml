@@ -17,6 +17,10 @@ sources:
   id: https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635
   relationship: other
   note: Exact owner source of this downstream port.
+- title: Independently identified moving Newtonian potential
+  id: https://github.com/gpartin/LeanMadelungDerivation/tree/a98f1ece25e611b0f81aad0caf6a1aeaae513fc7
+  relationship: other
+  note: Exact moving Coulomb comparator extension.
 related_formalizations:
 - name: gpartin/LeanMadelungDerivation
   id: https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635
@@ -29,6 +33,7 @@ status:
   - declaration: C19Madelung.Launch.live_local_momentum_balance
   - declaration: C19Madelung.MatterJet.stress_madelung
   - declaration: C19Madelung.exists_live_moving_choquard
+  - declaration: C19Madelung.exists_live_moving_newtonian_kernel
 automation:
   methods:
   - method: other

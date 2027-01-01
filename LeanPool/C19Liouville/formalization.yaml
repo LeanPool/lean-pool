@@ -39,6 +39,10 @@ status:
   - declaration: Liouville.nativePairStep_iterate_symplectic
   - declaration: Liouville.c19_pair_symplectic
   - declaration: Liouville.c19_iterate_symplectic
+  - declaration: Liouville.phaseRead_eq_imp_eq
+  - declaration: Liouville.phaseRead_symplectic_form
+  - declaration: Liouville.phaseJacobian_mem_symplecticGroup
+  - declaration: Liouville.phaseJacobian_det_eq_one
 automation:
   methods:
   - method: other

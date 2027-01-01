@@ -94,6 +94,52 @@ main_declarations:
 - LeanMetric.operational_metric_signature
 - LeanMetric.Echo.clock_return
 - LeanMetric.Echo.twoLegs
+- LeanGauge.TauCetiHolonomy.native_phase_coboundary
+- LeanGauge.TauCetiHolonomy.native_phase_class_invariant
+- LeanGauge.TauCetiHolonomy.native_phase_closed_holonomy
+- LeanGauge.TauCetiHolonomy.curved_holonomy_nonidentity
+- LeanGauge.TauCetiHolonomy.curved_class_nontrivial
+- LeanDirac.TauCetiComparison.finite_native_fields
+- LeanDirac.TauCetiComparison.positive_phase_preimage
+- LeanDirac.TauCetiComparison.positive_slash
+- LeanDirac.TauCetiComparison.both_native_hamiltonians
+- LeanDirac.TauCetiComparison.moving_native_witness
+- LeanDirac.Zitterbewegung.periodic_rest_action
+- LeanDirac.Zitterbewegung.rest_eigenbranches
+- LeanDirac.Zitterbewegung.density_one
+- LeanDirac.Zitterbewegung.pure_branch_currents_zero
+- LeanDirac.Zitterbewegung.velocity_cross_term
+- LeanDirac.Zitterbewegung.trajectory_derivative
+- LeanDirac.Zitterbewegung.position_derivative
+- LeanDirac.Zitterbewegung.frequency_and_amplitude
+- LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_orthonormal
+- LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_translation_phase
+- LeanDirac.FiniteStepPacketRecovery.character_packet_current_preserved
+- LeanDirac.FiniteStepPacketRecovery.native_mode_recurrence
+- LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error
+- LeanDirac.FiniteStepPacketRecovery.native_mode_component_error
+- LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
+- LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
+- LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment
+- LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position
+- LeanDirac.FiniteStepPacketRecovery.periodic_amplitudes_follow_recurrence
+- LeanDirac.FiniteStepPacketRecovery.tangent_readout_current_preserved
+- LeanDirac.PhaseHarmony.transport_phase_rate_eq_mass_sq_div_energy
+- LeanDirac.PhaseHarmony.transport_clock_ratio_sqrt
+- LeanDirac.PhaseHarmony.transport_energy_clock_reciprocity
+- LeanDirac.PhaseHarmony.directional_group_phase_reciprocity
+- LeanDirac.PhaseHarmony.three_four_five_clock_control
+- LeanDirac.PhaseHarmony.longitudinal_operator_square
+- LeanDirac.PhaseHarmony.longitudinal_variance_is_clock_square
+- LeanDirac.PhaseHarmony.normalized_longitudinal_rms_is_clock_ratio
+- LeanDirac.PhaseHarmony.normalized_native_readout_rms_is_clock
+- LeanDirac.Zitterbewegung.one_cycle_negates
+- LeanDirac.Zitterbewegung.two_cycles_return
+- LeanDirac.Zitterbewegung.observables_return
+- LeanDirac.Zitterbewegung.half_cycle_not_return
+- LeanDirac.Zitterbewegung.both_copy_two_pi_endpoints
+- LeanDirac.Zitterbewegung.both_copy_four_pi_endpoints
+- LeanDirac.Zitterbewegung.same_spatial_spin_on_rest_branches
 main_results:
 - declaration: LeanDirac.complete_dirac_derivation
   informal: Packages the production chain from the substrate action and its derived first variation
@@ -273,6 +319,137 @@ main_results:
     nonzero r, p, h, and launch amplitude z give a nonzero arrival at the neighbor and a nonzero
     return contribution at the launch site after removing the known two-layer memory. The material
     clock reads |r| / 19 on the arrival interval at the neighbor and the return interval at launch.
+- declaration: LeanGauge.TauCetiHolonomy.native_phase_coboundary
+  informal: The native right frame phase change multiplies the actual nonzero projected link cochain
+    by the independently defined vertex coboundary on the same graph.
+- declaration: LeanGauge.TauCetiHolonomy.native_phase_class_invariant
+  informal: The resulting projected graph cohomology class is unchanged under native right site phases
+    on the nonzero-overlap domain.
+- declaration: LeanGauge.TauCetiHolonomy.native_phase_closed_holonomy
+  informal: Every closed-walk holonomy of the projected cochain is preserved under the same native
+    phase change, via Tau Ceti class criterion.
+- declaration: LeanGauge.TauCetiHolonomy.curved_holonomy_nonidentity
+  informal: The actual original curved native cycle has nonidentity holonomy in the independent graph
+    cochain group.
+- declaration: LeanGauge.TauCetiHolonomy.curved_class_nontrivial
+  informal: The original native projected cycle defines a nontrivial external first cohomology class
+    and hence cannot be flattened by arbitrary vertex phases on that graph.
+- declaration: LeanDirac.TauCetiComparison.finite_native_fields
+  informal: Actual finite native continuum reconstruction has zero residual in independently defined
+    Tau Ceti gamma matrices.
+- declaration: LeanDirac.TauCetiComparison.positive_phase_preimage
+  informal: The positive-frequency readout has an actual native phase-space preimage with the displayed
+    native generator eigenvalue.
+- declaration: LeanDirac.TauCetiComparison.positive_slash
+  informal: Positive native continuum branch satisfies the independent imported gamma mass-shell
+    equation.
+- declaration: LeanDirac.TauCetiComparison.both_native_hamiltonians
+  informal: Both independent cubical embeddings intertwine with the same imported gamma Hamiltonian
+    for every vector.
+- declaration: LeanDirac.TauCetiComparison.moving_native_witness
+  informal: Explicit nonzero moving native continuum-reference readout satisfies the independent
+    gamma mass-shell equation.
+- declaration: LeanDirac.Zitterbewegung.periodic_rest_action
+  informal: >-
+    Connects the actual zero-momentum finite-periodic transverse action with the prepared
+    coherent native phase.
+- declaration: LeanDirac.Zitterbewegung.rest_eigenbranches
+  informal: >-
+    The positive and negative prepared rest branches are exact opposite-energy eigenstates of
+    the cube-derived Hamiltonian.
+- declaration: LeanDirac.Zitterbewegung.density_one
+  informal: >-
+    The coherent mixed-frequency spinor has normalized unit density.
+- declaration: LeanDirac.Zitterbewegung.pure_branch_currents_zero
+  informal: >-
+    Each pure energy branch has zero current on all three axes.
+- declaration: LeanDirac.Zitterbewegung.velocity_cross_term
+  informal: >-
+    The coherent axial velocity expectation is the C19 continuum speed times the cosine of twice
+    the native rest frequency.
+- declaration: LeanDirac.Zitterbewegung.trajectory_derivative
+  informal: >-
+    The same coherent spectral phase has componentwise real and imaginary derivatives equal to
+    the exact native generator readout.
+- declaration: LeanDirac.Zitterbewegung.position_derivative
+  informal: >-
+    The integrated expectation-value readout differentiates to the coherent axial current.
+- declaration: LeanDirac.Zitterbewegung.frequency_and_amplitude
+  informal: >-
+    The angular frequency is 38 and native amplitude sqrt(12)/38 is half the native reduced
+    Compton length; no SI calibration.
+- declaration: LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_orthonormal
+  informal: General normalized finite additive-character orthonormal frame, mathematical comparison
+    only.
+- declaration: LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_translation_phase
+  informal: Character momentum agrees exactly with shift phase on its finite additive group.
+- declaration: LeanDirac.FiniteStepPacketRecovery.character_packet_current_preserved
+  informal: General character-matched finite tangent packet preserves its integrated current after
+    every characteristic phase step.
+- declaration: LeanDirac.FiniteStepPacketRecovery.native_mode_recurrence
+  informal: The exact stable native characteristic mode solves the committed two-layer recurrence
+    at every tick.
+- declaration: LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error
+  informal: Finite-tick phase error against the tangent branch retains native temporal angular-frequency
+    mismatch and the proven spatial error.
+- declaration: LeanDirac.FiniteStepPacketRecovery.native_mode_component_error
+  informal: The exact native versus tangent finite-step component error additionally retains the
+    initial readout mismatch.
+- declaration: LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
+  informal: Finite coherent packet pointwise bound in the actual periodic cubic character basis.
+- declaration: LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
+  informal: The declared orthonormal-frame tangent packet has exactly preserved integrated density.
+- declaration: LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment
+  informal: The same framed tangent readout has exactly the density-weighted group-velocity moment.
+- declaration: LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position
+  informal: Exact characteristic amplitudes synthesize to the existing actual native periodic position
+    readout.
+- declaration: LeanDirac.FiniteStepPacketRecovery.periodic_amplitudes_follow_recurrence
+  informal: Every component of every stable actual periodic native mode obeys its committed recurrence.
+- declaration: LeanDirac.FiniteStepPacketRecovery.tangent_readout_current_preserved
+  informal: The positive tangent spinor chart of root-evolved native amplitudes has exactly preserved
+    integrated current.
+- declaration: LeanDirac.PhaseHarmony.transport_phase_rate_eq_mass_sq_div_energy
+  informal: The current-derived transport phase advances at mass squared over tangent energy in the
+    continuum sector.
+- declaration: LeanDirac.PhaseHarmony.transport_clock_ratio_sqrt
+  informal: The normalized plane-phase rate agrees with the continuum speed factor under the native
+    momentum readout scaling.
+- declaration: LeanDirac.PhaseHarmony.transport_energy_clock_reciprocity
+  informal: The relative tangent phase rate and energy ratio are reciprocal.
+- declaration: LeanDirac.PhaseHarmony.directional_group_phase_reciprocity
+  informal: For a nonzero lattice momentum component, directional group and phase velocities multiply
+    to the continuum speed squared.
+- declaration: LeanDirac.PhaseHarmony.three_four_five_clock_control
+  informal: The phase-rate factor for the three-fifths speed control is four-fifths.
+- declaration: LeanDirac.PhaseHarmony.longitudinal_operator_square
+  informal: The actual longitudinal Hamiltonian momentum response squares to the continuum speed
+    squared.
+- declaration: LeanDirac.PhaseHarmony.longitudinal_variance_is_clock_square
+  informal: For arbitrary nonzero positive tangent eigenspinor at nonzero momentum, longitudinal
+    expectation variance equals continuum speed squared times the independently derived transport
+    phase ratio squared.
+- declaration: LeanDirac.PhaseHarmony.normalized_longitudinal_rms_is_clock_ratio
+  informal: The normalized longitudinal RMS velocity fluctuation is exactly the tangent transport
+    phase ratio.
+- declaration: LeanDirac.PhaseHarmony.normalized_native_readout_rms_is_clock
+  informal: The same relation holds on the explicit canonical native positive readout.
+- declaration: LeanDirac.Zitterbewegung.one_cycle_negates
+  informal: At one rest-branch beat cycle, the coherent spinor returns with opposite sign.
+- declaration: LeanDirac.Zitterbewegung.two_cycles_return
+  informal: At two beat cycles the coherent free rest spinor returns exactly.
+- declaration: LeanDirac.Zitterbewegung.observables_return
+  informal: The rest-sector current, density and integrated position readout are periodic after one
+    cycle.
+- declaration: LeanDirac.Zitterbewegung.half_cycle_not_return
+  informal: The half cycle is a concrete nonreturn control.
+- declaration: LeanDirac.Zitterbewegung.both_copy_two_pi_endpoints
+  informal: Both cubical spinor copies have matching projective one-cycle and two-pi endpoint values.
+- declaration: LeanDirac.Zitterbewegung.both_copy_four_pi_endpoints
+  informal: Both copies have matching exact two-cycle and four-pi endpoint values.
+- declaration: LeanDirac.Zitterbewegung.same_spatial_spin_on_rest_branches
+  informal: Both selected opposite-energy rest branches share the same spatial spin eigenvalue; the
+    energy and spin generators remain distinct.
 tags:
 - mathematical-physics
 - dirac-operator

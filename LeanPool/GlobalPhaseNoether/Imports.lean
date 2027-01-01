@@ -26,4 +26,5 @@ public import LeanPool.GlobalPhaseNoether.PhaseCharge
 public import LeanPool.GlobalPhaseNoether.PhaseContraction
 public import LeanPool.GlobalPhaseNoether.Submission
 public import LeanPool.GlobalPhaseNoether.Symmetry
+public import LeanPool.GlobalPhaseNoether.TauCetiComparison
 public import LeanPool.GlobalPhaseNoether.Variational

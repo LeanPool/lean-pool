@@ -20,6 +20,10 @@ sources:
   id: https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58
   relationship: other
   note: Primary source project. This card is a reviewed local adaptation pending external review.
+- title: Independent TauCeti comparison (owner source)
+  id: https://github.com/gpartin/LeanNoetherDerivation/tree/6ed82a87e2aa2c52260d053ceddfafefcb3e60da
+  relationship: other
+  note: Exact owner proof source for the new comparison; previous source pins retained.
 related_formalizations:
 - id: https://github.com/LeanPool/lean-pool/blob/c95030b136b32ea9f1715153fc42f5034155b2d5/LeanPool/LatticeDiracDerivation/Core/VariationalTools.lean
   relationship: builds-on
@@ -38,6 +42,11 @@ status:
   - declaration: LeanNoether.substrate_lagrangian_phase_directional_derivative_zero
   - declaration: LeanNoether.canonical_momentum_is_kinetic_directional_derivative
   - declaration: LeanNoether.phaseLinkCharge_conserved
+  - declaration: LeanNoether.TauCetiComparison.native_euler_lagrange
+  - declaration: LeanNoether.TauCetiComparison.native_lagrangianVariation_zero
+  - declaration: LeanNoether.TauCetiComparison.charge_identification
+  - declaration: LeanNoether.TauCetiComparison.native_continuous_phase_charge_conserved
+  - declaration: LeanNoether.TauCetiComparison.uniform_unit_charge
 automation:
   methods:
   - method: other

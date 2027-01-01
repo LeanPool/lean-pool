@@ -6,6 +6,8 @@ summary: >-
   and onsite residual is small in the whole-lattice square norm relative to the binding
   scale. Over any fixed positive slow-time interval the two phase readouts converge in the
   weak-source limit, and the ratio of the second to the first tends to one quarter.
+  Both actual reference profiles and live binding limits also match independently
+  formalized reduced Coulomb states under a common dilation and native readout scale.
 branch: mathematical physics
 entry_module: LeanPool.C19RydbergBinding
 authors:
@@ -24,6 +26,7 @@ provenance_evidence: >-
   AI assistants wrote the Lean implementation and its downstream port.
 main_declarations:
 - Rydberg.Quiet.quiet_point_source_live_binding
+- Rydberg.Quiet.quiet_point_source_coulomb_profiles
 main_results:
 - declaration: Rydberg.Quiet.quiet_point_source_live_binding
   informal: >-
@@ -31,6 +34,14 @@ main_results:
     point-source family and a shared sequence of observation layers such that the two
     prepared transverse radial packets have distinct binding-scaled phase limits.
     The ratio of the second measured gap to the first tends to one quarter.
+- declaration: Rydberg.Quiet.quiet_point_source_coulomb_profiles
+  informal: >-
+    On the same exact quiet source history and common observation schedule, the two distinct
+    prepared reduced radial profiles coincide with the independent TauCeti Coulomb 1s/2s profiles
+    under a common radius dilation and explicit constant rescaling. Their live binding-scaled
+    readouts converge separately to the magnitudes of Coulomb dimensionless energies −1 and −1/4
+    multiplied by one native scale. No physical hydrogen spectrum, fixed-source lattice eigenstate
+    or self-binding is claimed.
 tags:
 - mathematical-physics
 - continuum-limit

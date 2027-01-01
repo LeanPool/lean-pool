@@ -24,6 +24,11 @@ main_declarations:
 - YoungInterference.ScreenWitness.live_controls
 - YoungInterference.OutgoingScreen.screen_family
 - YoungInterference.OutgoingScreen.far_family
+- YoungInterference.HelmholtzComparison.outgoing_tone_eq_helmholtz
+- YoungInterference.HelmholtzComparison.pair_tone_eq_helmholtz
+- YoungInterference.HelmholtzComparison.kernel_screen_power_eq_native
+- YoungInterference.HelmholtzComparison.native_screen_family_helmholtz
+- YoungInterference.HelmholtzComparison.kernel_screen_midline_controls
 main_results:
 - declaration: YoungInterference.ScreenWitness.live_controls
   informal: Two prepared separated launches double the single-source signal at the
@@ -35,6 +40,27 @@ main_results:
 - declaration: YoungInterference.OutgoingScreen.far_family
   informal: The separate far-screen limit yields the complementary cosine-squared
     and sine-squared intensity laws for the two launch signs.
+- declaration: YoungInterference.HelmholtzComparison.outgoing_tone_eq_helmholtz
+  informal: >-
+    An actual native retarded outgoing tone at the detector-to-source displacement is four pi
+    times the independent three-dimensional Helmholtz kernel, times the original pulse tone.
+- declaration: YoungInterference.HelmholtzComparison.pair_tone_eq_helmholtz
+  informal: >-
+    The actual native two-source retarded tone equals the independently defined kernel amplitude
+    at the same detector and source positions, retaining the relative launch sign.
+- declaration: YoungInterference.HelmholtzComparison.kernel_screen_power_eq_native
+  informal: >-
+    The two-source independent Helmholtz kernel amplitude has exactly the normalized native
+    finite-screen trace power.
+- declaration: YoungInterference.HelmholtzComparison.native_screen_family_helmholtz
+  informal: >-
+    The actual two-stage weak-launch and fixed-geometry refinement limit of measured native screen
+    power equals the independent Helmholtz kernel power at the same positive-frequency detector
+    and source positions.
+- declaration: YoungInterference.HelmholtzComparison.kernel_screen_midline_controls
+  informal: >-
+    At the distinct-port midpoint R=17 and d=2, the constructive normalized kernel-screen power is
+    positive and the destructive normalized power is exactly zero for the original prepared pulse.
 tags:
 - mathematical-physics
 - lattice-waves

@@ -13,9 +13,9 @@ source:
   title: LeanBellDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+  url: https://github.com/gpartin/LeanBellDerivation/tree/57c9e02d3c901facca83d10f27afce79ce1af0aa
   github_repo: gpartin/LeanBellDerivation
-  commit: cbc5b2f421c5ef5e0031e671ea9608c8883d2705
+  commit: 57c9e02d3c901facca83d10f27afce79ce1af0aa
 license: MIT
 status: verified
 provenance: AI
@@ -31,6 +31,10 @@ main_declarations:
 - C19Bell.FixedPair.ceiling
 - C19Bell.FixedPair.bell
 - C19Bell.FixedPair.example_family
+- C19Bell.binary_ensemble_mathlib_bound
+- C19Bell.FixedPair.native_joint_CHSHTuple
+- C19Bell.FixedPair.native_expectation_corr
+- C19Bell.FixedPair.native_joint_mathlib_score_bound
 main_results:
 - declaration: C19Bell.Trial.separated
   informal: When remote choices leave both starting layers unchanged throughout the local past, the
@@ -59,6 +63,14 @@ main_results:
     the difference between the square root of two and one.
 - declaration: C19Bell.FixedPair.example_family
   informal: An explicit family of launch momenta realizes the comparison at every positive step.
+- declaration: C19Bell.binary_ensemble_mathlib_bound
+  informal: "The native binary separated trace and common normalized weights obey independently formalized CHSH."
+- declaration: C19Bell.FixedPair.native_joint_CHSHTuple
+  informal: "Native analyzer spinor axes instantiate the independent joint matrix CHSH tuple."
+- declaration: C19Bell.FixedPair.native_expectation_corr
+  informal: "The independent matrix expectation of the exact native normalized record equals its signed correlation."
+- declaration: C19Bell.FixedPair.native_joint_mathlib_score_bound
+  informal: "The independent Tsirelson operator bound transports to the actual native joint table score."
 tags:
 - mathematical-physics
 - spin

@@ -30,6 +30,9 @@ main_declarations:
 - C19Recurrence.infinite_overlap_dephases
 - C19Recurrence.sampled_overlap_tendsto
 - C19Recurrence.sampled_revival_escapes
+- C19Recurrence.packet_return_readout
+- C19Recurrence.tau_uniform_native_return
+- C19Recurrence.tau_edge_return_witness
 main_results:
 - declaration: C19Recurrence.periodic_quantitative_revival
   informal: >-
@@ -54,6 +57,16 @@ main_results:
     Under the stable-step and stable-band hypotheses, for a spectrum with nonzero
     initial infinite overlap, sufficiently large periodic grids keep the normalized
     overlap amplitude below 3/4 on each fixed post-dephasing horizon.
+- declaration: C19Recurrence.packet_return_readout
+  informal: Mode return gives an amplitude-weighted bound for the actual native spatial packet at
+    every site and every initial tick.
+- declaration: C19Recurrence.tau_uniform_native_return
+  informal: The independent compact-group theorem supplies a fixed-grid bound uniform in the stable
+    step and amplitude choices; a common return delay works for both components at all sites and
+    starting ticks.
+- declaration: C19Recurrence.tau_edge_return_witness
+  informal: The already normalized two-mode native packet gives a nonzero specialization of the imported
+    uniform recurrence bound.
 tags:
 - mathematical-physics
 - quantum-dynamics

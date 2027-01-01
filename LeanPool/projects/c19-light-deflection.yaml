@@ -12,6 +12,9 @@ summary: A finite patch of a Maxwell carrier traveling along (0, 1, 1) meets a w
   remains open. A growing-aperture scan captures the weighted, time-integrated crossing current summed
   over all components after subtraction of the matching empty-launch control, and a balance for
   nonnegative carrier energy separates native exchange from directed bond transport.
+  The prepared carrier also has an exact full-causal-support projected transverse impulse balance.
+  The direct spring contribution cancels, leaving local restoring-rate differences and area coupling.
+  The identity gives the finite-time impulse sum, not a physical scattering angle or late-time sign.
 branch: mathematical physics
 entry_module: LeanPool.C19LightDeflection
 authors:
@@ -20,14 +23,14 @@ source:
   title: LeanLensingDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
+  url: https://github.com/gpartin/LeanLensingDerivation/tree/6081d477354a97e768dcfc0b87b9c3df13c734ec
   github_repo: gpartin/LeanLensingDerivation
-  commit: e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3
+  commit: 6081d477354a97e768dcfc0b87b9c3df13c734ec
 license: MIT
 status: verified
 provenance: AI
 provenance_evidence: G. D. Partin directed the research. AI assistants wrote the Lean proofs and this
-  port. The original eight implementation files group 81 source modules; seven extension modules add finite-flight and carrier-energy identities. The separate optical model is excluded.
+  port. The original eight implementation files group 81 source modules; seven extension modules add finite-flight and carrier-energy identities. The recovered global impulse module is verified against the unchanged action; the separate optical model is excluded.
 main_declarations:
 - LightDeflection.Dynamic.behindTip
 - LightDeflection.Dynamic.allSitesTest
@@ -36,6 +39,9 @@ main_declarations:
 - LightDeflection.Dynamic.weakPassage
 - LightDeflection.Dynamic.Flyby.complete
 - LightDeflection.Dynamic.Flyby.Carrier.balance
+- LightDeflection.Dynamic.Flyby.GlobalImpulse.noSpringImpulse
+- LightDeflection.Dynamic.Flyby.GlobalImpulse.transferLaw
+- LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse
 main_results:
 - declaration: LightDeflection.Dynamic.behindTip
   informal: Splice the finite launch through its tip at lateral offset at least two, with every other
@@ -69,6 +75,15 @@ main_results:
     of the matching empty-launch control.
 - declaration: LightDeflection.Dynamic.Flyby.Carrier.balance
   informal: Under the native freely evolving update, the change in the nonnegative two-layer carrier energy equals local exchange plus the signed sum of bond flows.
+- declaration: LightDeflection.Dynamic.Flyby.GlobalImpulse.noSpringImpulse
+  informal: For the prepared finite carrier, summing the projected direct spring contribution over
+    its full causal support gives zero.
+- declaration: LightDeflection.Dynamic.Flyby.GlobalImpulse.transferLaw
+  informal: The change in the projected transverse impulse in one native tick equals the sum of
+    restoring-rate differences and directed area coupling.
+- declaration: LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse
+  informal: The projected impulse at any finite tick equals the initial impulse plus the accumulated
+    native transfer. This is not total system momentum or a physical scattering angle.
 tags:
 - mathematical-physics
 - lattice-dynamics

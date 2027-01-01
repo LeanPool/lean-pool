@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Talbot.SpatialRate
+public import LeanPool.C19Talbot.TauCetiGaussPhase
 meta import LeanPoolLinters.Challenge
 
 /-! # Fractional Talbot revivals on a cubic lattice -/
@@ -62,3 +63,61 @@ public theorem problem_native_spatial_quarter_revival :
           spatialInitial m a (spatialSample L x + fun d => quarterAxisShift (r d)))‖ ≤
         packetRateCap h T m a * gridSpacing L^2 :=
   C19Talbot.native_spatial_quarter_revival
+
+open C19Talbot C19SpeedLimit C19Wigner Complex TauCeti.FiniteQuadraticModule
+
+public theorem problem_tau_completed_square_center :
+    ∀ {p : ℤ} {q : ℕ}
+    (_ : IsCoprime p (q : ℤ)) (_ : Odd q) (r : ZMod q),
+      ∃! b : ZMod q, (2 : ZMod q) * (p : ZMod q) * b = r :=
+  _root_.C19Talbot.tau_completed_square_center
+
+public theorem problem_tau_odd_native_weight_phase :
+    ∀ {p : ℤ} {q : ℕ} [NeZero q]
+    (_ : IsCoprime p (q : ℤ)) (hq : Odd q) (r b : ZMod q)
+    (_ : (2 : ZMod q) * (p : ZMod q) * b = r),
+      gaussWeight p q r = (q : ℂ)⁻¹ *
+      ((Real.sqrt q : ℂ) * TauCeti.expCircle
+        (ZMod.toRatAddCircle 8 (oddCyclic q hq (2*p)).gaussSign) *
+          ZMod.stdAddChar (-(p : ZMod q)*b^2)) :=
+  _root_.C19Talbot.tau_odd_native_weight_phase
+
+public theorem problem_tau_third_native_phase :
+    gaussWeight 1 3 1 = (3 : ℂ)⁻¹ *
+      ((Real.sqrt 3 : ℂ) * TauCeti.expCircle
+        (ZMod.toRatAddCircle 8 (oddCyclic 3 (by decide) 2).gaussSign) *
+          ZMod.stdAddChar (-(1 : ZMod 3)*(2 : ZMod 3)^2)) ∧
+    0 < normSq (gaussWeight 1 3 1) :=
+  _root_.C19Talbot.tau_third_native_phase
+
+public theorem problem_native_tau_odd_gauss_revival :
+    ∀ {ι : Type*} [Fintype ι] {h : ℝ}
+    (_ : StableBand h) (m : ι → ℤ) (a : ι → ℂ) (p : ℤ) (_ : 0 ≤ p)
+    (q : ℕ) [NeZero q] (_ : IsCoprime p (q : ℤ)) (hq : Odd q)
+    {ε : ℝ} (_ : 0 < ε),
+      ∃ b : ZMod q → ZMod q, (∀ r, (2 : ZMod q)*(p : ZMod q)*b r = r) ∧
+      ∃ N : ℕ, ∀ (L : ℕ) [NeZero L], N ≤ L → ∀ (j : Fin 2) (x : ℤ),
+        ‖nativeEnvelope L h m a
+          (atTick h (gridSpacing L) ((p : ℝ) / q * revivalTime h)) j x -
+          (∑ r : ZMod q, ((q : ℂ)⁻¹ *
+            ((Real.sqrt q : ℂ) * TauCeti.expCircle
+              (ZMod.toRatAddCircle 8 (oddCyclic q hq (2*p)).gaussSign) *
+                ZMod.stdAddChar (-(p : ZMod q)*(b r)^2))) *
+            initialPacket m a (gridSpacing L * x + translateBy q r))‖ < ε :=
+  _root_.C19Talbot.native_tau_odd_gauss_revival
+
+public theorem problem_native_tau_odd_spatial_revival :
+    ∀ {ι : Type*} [Fintype ι] {h : ℝ}
+    (_ : StableBand h) (m : ι → IntegerMode) (a : ι → ℂ) (p : ℤ) (_ : 0 ≤ p)
+    (q : ℕ) [NeZero q] (_ : IsCoprime p (q : ℤ)) (hq : Odd q),
+      let T := (p : ℝ) / q * revivalTime h
+    ∃ b : ZMod q → ZMod q, (∀ r, (2 : ZMod q)*(p : ZMod q)*b r = r) ∧
+      ∃ N : ℕ, ∀ (L : ℕ) [NeZero L], N ≤ L → ∀ (j : Fin 2) (x : IntegerMode),
+        ‖spatialEnvelope L h m a (atTick h (gridSpacing L) T) j x -
+          (∑ r : Fin 3 → ZMod q, (∏ d, (q : ℂ)⁻¹ *
+            ((Real.sqrt q : ℂ) * TauCeti.expCircle
+              (ZMod.toRatAddCircle 8 (oddCyclic q hq (2*p)).gaussSign) *
+                ZMod.stdAddChar (-(p : ZMod q)*(b (r d))^2))) *
+            spatialInitial m a (spatialSample L x + fun d => translateBy q (r d)))‖ ≤
+          packetRateCap h T m a * gridSpacing L^2 :=
+  _root_.C19Talbot.native_tau_odd_spatial_revival

@@ -10,7 +10,8 @@ summary: >-
   selected stable step. Under the same uniform stability bound, the
   formalization also proves the angle bound at every tick for normalized
   positive-frequency transverse tangent packets, and separately proves a
-  fixed-step two-mode resonance law.
+  fixed-step two-mode resonance law. The actual native phase generator also
+  yields the independently defined Fubini–Study metric speed and four-tick equality.
 branch: mathematical physics
 entry_module: LeanPool.C19QuantumSpeedLimit
 authors:
@@ -19,9 +20,9 @@ source:
   title: LeanQuantumSpeedLimitDerivation
   authors:
   - G. D. Partin
-  url: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+  url: https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/df5484528fd9d74d38b1a21d51c130a32d2c9308
   github_repo: gpartin/LeanQuantumSpeedLimitDerivation
-  commit: b1d48f215dc5f649bb2c41dc993bbb6c33948c09
+  commit: df5484528fd9d74d38b1a21d51c130a32d2c9308
 license: MIT
 status: verified
 provenance: AI
@@ -32,6 +33,9 @@ main_declarations:
 - C19SpeedLimit.four_tick_native_witness
 - C19SpeedLimit.native_packet_angle
 - C19SpeedLimit.fixed_tick_pair_zero_iff
+- C19SpeedLimit.native_phase_fubiniStudy_variance
+- C19SpeedLimit.native_packet_fubiniStudy_angle
+- C19SpeedLimit.four_tick_fubiniStudy_witness
 main_results:
 - declaration: C19SpeedLimit.no_native_orthogonality_before_four
   informal: Under the uniform stability bound h > 0 and 425 h² < 4,
@@ -51,6 +55,18 @@ main_results:
 - declaration: C19SpeedLimit.fixed_tick_pair_zero_iff
   informal: At a fixed step, a normalized two-mode superposition has zero
     overlap exactly for equal weights and an odd half-turn of relative phase.
+- declaration: C19SpeedLimit.native_phase_fubiniStudy_variance
+  informal: >-
+    The native phase generator has independently defined Fubini–Study squared speed equal to its
+    frequency variance divided by π.
+- declaration: C19SpeedLimit.native_packet_fubiniStudy_angle
+  informal: >-
+    The same native tick overlap obeys the projective speed bound expressed using the imported
+    Fubini–Study metric.
+- declaration: C19SpeedLimit.four_tick_fubiniStudy_witness
+  informal: >-
+    The actual native period-four packet attains the imported projective speed bound and first
+    becomes orthogonal at tick four.
 tags:
 - mathematical-physics
 - quantum-dynamics

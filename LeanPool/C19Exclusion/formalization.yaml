@@ -8,7 +8,9 @@ project:
     as a two-layer field diagnostic. At a positive time step, repeating a nonzero spin input gives a zero
     record and a nonzero matter difference from the one-launch control.
     No decision using only the history prepared from the summed word can reproduce the test for all equal-strength
-    inputs. This is an algebraic exclusion criterion with explicit limits on occupation interpretations.
+    inputs. The complete prepared native pair also meets the independently formalized exterior wedge
+    and Gram pairing criterion, with explicit positive-step live record witness. This is
+    an algebraic exclusion criterion with explicit limits on occupation interpretations.
   authors:
   - G. D. Partin
   license: MIT
@@ -21,6 +23,10 @@ sources:
   id: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
   relationship: other
   note: Upstream Lean formalization.
+- title: LeanBellDerivation independent full exterior Gram comparison
+  id: https://github.com/gpartin/LeanBellDerivation/tree/6dce4ed67688d95eb784eb740779ad33025a0b5c
+  relationship: other
+  note: Source of the complete native word exterior pairing and positive-step ordered record comparison.
 related_formalizations:
 - name: gpartin/LeanBellDerivation
   id: https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed
@@ -65,6 +71,11 @@ status:
   - declaration: C19Bell.DirectExclusion.comparison
   - declaration: C19Bell.Creation.no_exclusion
   - declaration: C19Bell.CornerPair.no_sum_decision
+  - declaration: C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
+  - declaration: C19Bell.TauCetiExclusion.fullGram_eq_det
+  - declaration: C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
+  - declaration: C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
+  - declaration: C19Bell.TauCetiExclusion.explicit_rest_gram_witness
 alignment:
   - declaration: C19Bell.CornerPair.exchange
     claim: Standard exterior-creation anticommutation in the three-axis cube coordinates.

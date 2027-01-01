@@ -8,6 +8,9 @@ module
 
 public import LeanPool.C19Born.Memory
 public import LeanPool.C19Born.Trials
+public import LeanPool.C19Born.TauCetiComparison
+public import LeanPool.C19Born.MathlibProjectionComparison
+public import LeanPool.C19Born.AxQMComparison
 
 /-!
 # Exact spin fractions from discrete charge and face intensities
@@ -17,7 +20,28 @@ Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Born.Angles.unique_split`, `C19Born.Angles.weights_from_action`,
   `C19Born.Live.all_steps`, `C19Born.Optics.combined`, `C19Born.Memory.symmetry_iff`,
-  `C19Born.Memory.two_contacts`, `C19Born.Memory.equal_weights_no_wins`
+  `C19Born.Memory.two_contacts`, `C19Born.Memory.equal_weights_no_wins`,
+  `C19Born.TauCetiComparison.native_charge_to_ray`,
+  `C19Born.TauCetiComparison.complete_probability_mass`,
+  `C19Born.TauCetiComparison.native_charge_range`,
+  `C19Born.TauCetiComparison.native_charge_zero_iff`,
+  `C19Born.TauCetiComparison.native_charge_one_iff`,
+  `C19Born.TauCetiComparison.unequal_native_ray_weights`,
+  `C19Born.TauCetiComparison.native_ray_angle`,
+  `C19Born.TauCetiComparison.native_charge_to_reference_ray`,
+  `C19Born.TauCetiComparison.complex_reference_witness`,
+  `C19Born.MathlibProjectionComparison.positive_filter_eq`,
+  `C19Born.MathlibProjectionComparison.negative_filter_eq`,
+  `C19Born.MathlibProjectionComparison.independent_projection_pair`,
+  `C19Born.MathlibProjectionComparison.independent_norm_partition`,
+  `C19Born.MathlibProjectionComparison.native_charge_to_projector_norms`,
+  `C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities`,
+  `C19Born.MathlibProjectionComparison.coordinate_native_outcomes`,
+  `C19Born.AxQMComparison.native_measurement_projective`,
+  `C19Born.AxQMComparison.positive_measurement_filter`,
+  `C19Born.AxQMComparison.negative_measurement_filter`,
+  `C19Born.AxQMComparison.native_charge_to_measurement`,
+  `C19Born.AxQMComparison.independent_unequal_measurement_witness`
 Tags: mathematical-physics, polarization, spin
 MSC: 81P15, 81R05
 -/

@@ -9,6 +9,7 @@ module
 public import LeanPool.C19Wigner.PacketGrid
 public import LeanPool.C19Wigner.Negativity
 public import LeanPool.C19Wigner.Overlap
+public import LeanPool.C19Wigner.HudsonComparison
 meta import LeanPoolLinters.Challenge
 
 /-! # Wigner transport and interference on a cubic lattice -/
@@ -92,4 +93,25 @@ public theorem problem_native_two_mode_negativity :
     (∃ x, (wigner L e j x k).re ≤ -(‖u‖ * ‖v‖) / 2 ∧ (wigner L e j x k).re < 0) ∧
     (∀ x, 0 ≤ (∑ k, wigner L e j x k).re) ∧
       (∀ k, 0 ≤ (∑ x, wigner L e j x k).re) :=
+  sorry
+
+open scoped ComplexOrder
+
+public theorem problem_native_wigner_eq_hudson :
+    ∀ (L : ℕ) [NeZero L] (_ : Odd L) (a : PacketMode L → ℂ)
+      (j : Fin 2) (x k : Site L),
+    DiscreteHudson.wigner (synthesis L a j) (k, x) = wigner L a j x k :=
+  sorry
+
+public theorem problem_native_wigner_nonneg_iff_stabilizer :
+    ∀ (L : ℕ) [NeZero L] (_ : Odd L) (a : PacketMode L → ℂ) (j : Fin 2),
+    (∀ x k, 0 ≤ wigner L a j x k) ↔
+      DiscreteHudson.IsStabilizerState (synthesis L a j) :=
+  sorry
+
+public theorem problem_period_three_nonstabilizer :
+    ∀ {h : ℝ} (_ : StableBand h),
+    ∃ a : PacketMode 3 → ℂ, ∀ n : ℕ,
+      ¬ DiscreteHudson.IsStabilizerState
+        (synthesis 3 (modeAt h (packetRates 3) a n) 0) :=
   sorry

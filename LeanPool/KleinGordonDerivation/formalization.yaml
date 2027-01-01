@@ -23,6 +23,10 @@ project:
     and conditional matter-tail bounds without assuming the substrate is flat.
     Under the same hypotheses the profile is absolutely and square summable.
     The squared amplitude omitted by finite windows has an explicit geometric bound.
+    Exact native sampled-mode energies converge to the independent Fourier Laplacian symbol;
+    the real continuum mode solves the imported spatial Laplacian Klein-Gordon equation.
+    The native slow rest envelope converges pointwise to the independent Schrodinger phase at
+    inherited time scale 6/19. No arbitrary L2 packet convergence is asserted.
   authors:
   - G. D. Partin
   license: MIT
@@ -33,6 +37,10 @@ classification:
   - 65M12
   - 81T25
 sources:
+- title: Independent TauCeti endpoints of native sampled modes
+  id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/a1016a619695604d593f6a50c0c79f40d85bbf77
+  relationship: other
+  note: Exact owner revision for the new independent endpoints.
 - title: C19 Klein-Gordon convergence, nonlinear error bounds and local calibration
   id: https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734
   relationship: other
@@ -66,6 +74,10 @@ status:
   - declaration: KleinGordonFormal.Localization.Rotating.harmonic_native_update
   - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_nonlinear_tail
   - declaration: KleinGordonFormal.Localization.Rotating.native_rotating_integrated_tail
+  - declaration: KleinGordonFormal.native_sampled_energy_to_independent_target
+  - declaration: KleinGordonFormal.native_kg_solves_independent_laplacian
+  - declaration: KleinGordonFormal.native_rest_envelope_to_independent_phase
+  - declaration: KleinGordonFormal.independent_native_mode_witness
 automation:
   methods:
   - method: other

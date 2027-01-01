@@ -19,6 +19,7 @@ public import LeanPool.C19Airy.Preparation
 public import LeanPool.C19Airy.Profile
 public import LeanPool.C19Airy.RootApprox
 public import LeanPool.C19Airy.Submission
+public import LeanPool.C19Airy.TauCetiBridge
 public import LeanPool.C19Airy.Witness
 public import LeanPool.C19Airy.WitnessCertificate
 public import LeanPool.C19Airy.WitnessInterior

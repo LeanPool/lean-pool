@@ -12,8 +12,10 @@ public import LeanPool.C19Pauli.Basic
 public import LeanPool.C19Pauli.Corners
 public import LeanPool.C19Pauli.DirectionalMoments
 public import LeanPool.C19Pauli.Directions
+public import LeanPool.C19Pauli.MathlibHilbertComparison
 public import LeanPool.C19Pauli.Measured
 public import LeanPool.C19Pauli.Moments
 public import LeanPool.C19Pauli.Native
 public import LeanPool.C19Pauli.Submission
+public import LeanPool.C19Pauli.TauCetiComparison
 public import LeanPool.C19Pauli.Weights

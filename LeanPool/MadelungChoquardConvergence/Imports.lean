@@ -41,6 +41,7 @@ public import LeanPool.MadelungChoquardConvergence.RateError
 public import LeanPool.MadelungChoquardConvergence.SlowMomentum
 public import LeanPool.MadelungChoquardConvergence.StandingMadelung
 public import LeanPool.MadelungChoquardConvergence.Submission
+public import LeanPool.MadelungChoquardConvergence.TauCetiMovingPotential
 public import LeanPool.MadelungChoquardConvergence.TravelingReference
 public import LeanPool.MadelungChoquardConvergence.TravelingSamples
 public import LeanPool.MadelungChoquardConvergence.WeakCurrentLimit

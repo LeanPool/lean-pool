@@ -7,6 +7,8 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Bell.Comparison
+public import LeanPool.C19Bell.MathlibCHSHBridge
+public import LeanPool.C19Bell.MathlibJointBridge
 meta import LeanPoolLinters.Challenge
 
 /-! # Bell bounds and singlet correlations from cubical spin readouts -/
@@ -90,4 +92,37 @@ public theorem problem_bell_comparison :
 public theorem problem_bell_example_family :
     ∃ u v : Bool → UniformCell2, ∀ h t : ℝ, 0 < h → 0 < t →
       result h ![t,0,0] ![-2*t,0,0] (fun _ => 1) u v :=
+  sorry
+
+/-- The native binary separated trace and common normalized weights obey independently formalized
+CHSH. -/
+public theorem problem_binary_ensemble_mathlib_bound :
+    ∀ {n : ℕ} {A B : Set Site} {ι : Type} [Fintype ι],
+      ∀ (h : ℝ) (t : ι → Trial n A B)
+        (L : BinaryMeter n A) (R : BinaryMeter n B)
+        (w : ι → ℝ), (∀ i, 0 ≤ w i) → (∑ i, w i = 1) →
+        |score (correlations h t L.toMeter R.toMeter w)| ≤ 2 :=
+  sorry
+
+/-- Native analyzer spinor axes instantiate the independent joint matrix CHSH tuple. -/
+public theorem problem_native_joint_CHSHTuple :
+    ∀ (u v : Bool → UniformCell2), (∀ i, u i ≠ 0) → (∀ i, v i ≠ 0) →
+      IsCHSHTuple (leftMatrix (axis (u false))) (leftMatrix (axis (u true)))
+        (rightMatrix (axis (v false))) (rightMatrix (axis (v true))) :=
+  sorry
+
+/-- The independent matrix expectation of the exact native normalized record equals its signed
+correlation. -/
+public theorem problem_native_expectation_corr :
+    ∀ (W : CubicalCell8), W 6 ≠ 0 →
+      ∀ {u v : UniformCell2}, u ≠ 0 → v ≠ 0 →
+      expectation W (leftMatrix (axis u) * rightMatrix (axis v)) =
+        corr (unit W) u v :=
+  sorry
+
+/-- The independent Tsirelson operator bound transports to the actual native joint table score. -/
+public theorem problem_native_joint_mathlib_score_bound :
+    ∀ {W : CubicalCell8}, W 6 ≠ 0 →
+      ∀ (u v : Bool → UniformCell2), (∀ i, u i ≠ 0) → (∀ i, v i ≠ 0) →
+        score (table (unit W) u v) ≤ 2 * Real.sqrt 2 :=
   sorry

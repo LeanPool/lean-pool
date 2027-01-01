@@ -29,11 +29,16 @@ related_formalizations:
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19FieldSectors
   relationship: other
   note: Accepted point-source, Green kernel, and stencil modules invoked directly by the port.
+- name: TauCeti independent Coulomb radial bound states
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/SpecialFunctions/Coulomb/BoundState.lean
+  relationship: other
+  note: The new native profile comparison invokes the exact independently formalized 1s/2s radial profiles and radial equation.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
   - declaration: Rydberg.Quiet.quiet_point_source_live_binding
+  - declaration: Rydberg.Quiet.quiet_point_source_coulomb_profiles
 automation:
   methods:
   - method: other

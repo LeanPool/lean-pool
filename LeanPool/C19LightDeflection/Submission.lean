@@ -8,6 +8,7 @@ module
 
 public import LeanPool.C19LightDeflection.CarrierEnergy
 public import LeanPool.C19LightDeflection.FlightReturn
+public import LeanPool.C19LightDeflection.GlobalImpulse
 meta import LeanPoolLinters.Challenge
 
 /-! # Finite transfer and criteria for persistence -/
@@ -74,3 +75,21 @@ public theorem problem_balance :
     (n : ℕ) (i : CubicSite),
     energy q (n+1) i - energy q n i = exchange q n i + ∑ d, flow q n i d :=
   _root_.LightDeflection.Dynamic.Flyby.Carrier.balance
+
+public theorem problem_noSpringImpulse :
+    ∀ (r : Run) (s : ℝ) (a : GlobalImpulse.Axis) (n : ℕ),
+    let x := GlobalImpulse.launchField r s (n+1)
+    GlobalImpulse.projection a (GlobalImpulse.cloud r (n+1)) x (fun i => bonds i x) = 0 :=
+  _root_.LightDeflection.Dynamic.Flyby.GlobalImpulse.noSpringImpulse
+
+public theorem problem_transferLaw :
+    ∀ (r : Run) (s : ℝ) (a : GlobalImpulse.Axis) (n : ℕ),
+    GlobalImpulse.momentum r s a (n+1) - GlobalImpulse.momentum r s a n =
+      GlobalImpulse.transfer r s a n :=
+  _root_.LightDeflection.Dynamic.Flyby.GlobalImpulse.transferLaw
+
+public theorem problem_globalImpulse :
+    ∀ (r : Run) (s : ℝ) (a : GlobalImpulse.Axis) (n : ℕ),
+    GlobalImpulse.momentum r s a n = GlobalImpulse.momentum r s a 0 +
+      ∑ k ∈ Finset.range n, GlobalImpulse.transfer r s a k :=
+  _root_.LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse

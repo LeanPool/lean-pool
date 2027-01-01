@@ -31,6 +31,14 @@ classification:
   - 65M06
   - 81R20
 sources:
+- title: LeanDiracDerivation (restored historical native packet and phase proofs)
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/e9790fb49bdc4075f1af374918e24476be59d853
+  relationship: other
+  note: Current-action recovery of historical finite-step, phase and projective-cycle proofs.
+- title: LeanDiracDerivation (restored current-action coherent rest readout)
+  id: https://github.com/gpartin/LeanDiracDerivation/tree/becd260e0abe9adfa01f4bc2e9d9777a583ea7b6
+  relationship: other
+  note: Restores the historical free-sector zitterbewegung expectation on the current native action.
 - title: LeanDiracDerivation (real-cube and spectral-packet extension)
   id: https://github.com/gpartin/LeanDiracDerivation/tree/50fb939b16d7092fdbeb38a9e9671ecf05ca2ff2
   relationship: other
@@ -169,6 +177,52 @@ status:
       time step, the sum over the entire finite site type is preserved.
   - declaration: LeanGauge.Matter.zero_readout_has_zero_boundary
     informal: Uses the finite-sum identity to show the regional outward flux is zero when every summand is zero.
+  - declaration: LeanGauge.TauCetiHolonomy.native_phase_coboundary
+  - declaration: LeanGauge.TauCetiHolonomy.native_phase_class_invariant
+  - declaration: LeanGauge.TauCetiHolonomy.native_phase_closed_holonomy
+  - declaration: LeanGauge.TauCetiHolonomy.curved_holonomy_nonidentity
+  - declaration: LeanGauge.TauCetiHolonomy.curved_class_nontrivial
+  - declaration: LeanDirac.TauCetiComparison.finite_native_fields
+  - declaration: LeanDirac.TauCetiComparison.positive_phase_preimage
+  - declaration: LeanDirac.TauCetiComparison.positive_slash
+  - declaration: LeanDirac.TauCetiComparison.both_native_hamiltonians
+  - declaration: LeanDirac.TauCetiComparison.moving_native_witness
+  - declaration: LeanDirac.Zitterbewegung.periodic_rest_action
+  - declaration: LeanDirac.Zitterbewegung.rest_eigenbranches
+  - declaration: LeanDirac.Zitterbewegung.density_one
+  - declaration: LeanDirac.Zitterbewegung.pure_branch_currents_zero
+  - declaration: LeanDirac.Zitterbewegung.velocity_cross_term
+  - declaration: LeanDirac.Zitterbewegung.trajectory_derivative
+  - declaration: LeanDirac.Zitterbewegung.position_derivative
+  - declaration: LeanDirac.Zitterbewegung.frequency_and_amplitude
+  - declaration: LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_orthonormal
+  - declaration: LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_translation_phase
+  - declaration: LeanDirac.FiniteStepPacketRecovery.character_packet_current_preserved
+  - declaration: LeanDirac.FiniteStepPacketRecovery.native_mode_recurrence
+  - declaration: LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error
+  - declaration: LeanDirac.FiniteStepPacketRecovery.native_mode_component_error
+  - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error
+  - declaration: LeanDirac.FiniteStepPacketRecovery.framed_tangent_density_preserved
+  - declaration: LeanDirac.FiniteStepPacketRecovery.framed_current_is_velocity_moment
+  - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_native_scalar_packet_position
+  - declaration: LeanDirac.FiniteStepPacketRecovery.periodic_amplitudes_follow_recurrence
+  - declaration: LeanDirac.FiniteStepPacketRecovery.tangent_readout_current_preserved
+  - declaration: LeanDirac.PhaseHarmony.transport_phase_rate_eq_mass_sq_div_energy
+  - declaration: LeanDirac.PhaseHarmony.transport_clock_ratio_sqrt
+  - declaration: LeanDirac.PhaseHarmony.transport_energy_clock_reciprocity
+  - declaration: LeanDirac.PhaseHarmony.directional_group_phase_reciprocity
+  - declaration: LeanDirac.PhaseHarmony.three_four_five_clock_control
+  - declaration: LeanDirac.PhaseHarmony.longitudinal_operator_square
+  - declaration: LeanDirac.PhaseHarmony.longitudinal_variance_is_clock_square
+  - declaration: LeanDirac.PhaseHarmony.normalized_longitudinal_rms_is_clock_ratio
+  - declaration: LeanDirac.PhaseHarmony.normalized_native_readout_rms_is_clock
+  - declaration: LeanDirac.Zitterbewegung.one_cycle_negates
+  - declaration: LeanDirac.Zitterbewegung.two_cycles_return
+  - declaration: LeanDirac.Zitterbewegung.observables_return
+  - declaration: LeanDirac.Zitterbewegung.half_cycle_not_return
+  - declaration: LeanDirac.Zitterbewegung.both_copy_two_pi_endpoints
+  - declaration: LeanDirac.Zitterbewegung.both_copy_four_pi_endpoints
+  - declaration: LeanDirac.Zitterbewegung.same_spatial_spin_on_rest_branches
 automation:
   methods:
   - method: other

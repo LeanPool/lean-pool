@@ -28,6 +28,21 @@ main_declarations:
 - C19Pauli.action_uncertainty
 - C19Pauli.corner_sum
 - C19Pauli.action_sharp
+- C19Pauli.TauCetiComparison.generator_eq
+- C19Pauli.TauCetiComparison.both_native_blocks
+- C19Pauli.TauCetiComparison.native_product
+- C19Pauli.TauCetiComparison.native_commutator
+- C19Pauli.TauCetiComparison.native_determinant
+- C19Pauli.TauCetiComparison.native_range
+- C19Pauli.TauCetiComparison.both_native_projections
+- C19Pauli.TauCetiComparison.projected_weight
+- C19Pauli.TauCetiComparison.crossed_axis_witness
+- C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint
+- C19Pauli.MathlibHilbertComparison.both_hilbert_blocks
+- C19Pauli.MathlibHilbertComparison.both_hilbert_projections
+- C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
+- C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
+- C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness
 main_results:
 - declaration: C19Pauli.optimal_factor
   informal: The best universal coefficient in the three cyclic product inequalities for finite
@@ -47,6 +62,50 @@ main_results:
 - declaration: C19Pauli.action_sharp
   informal: Both rest polarizations attain the three-axis minimum on every periodic cubic C19
     lattice of positive side length.
+- declaration: C19Pauli.TauCetiComparison.generator_eq
+  informal: The native matrix reconstructed from basis input responses equals the independently defined
+    TauCeti Pauli map after the explicitly specified rotation.
+- declaration: C19Pauli.TauCetiComparison.both_native_blocks
+  informal: The actual native four-component spin readout has the independent Pauli operator, with
+    factor one half, on both blocks.
+- declaration: C19Pauli.TauCetiComparison.native_product
+  informal: The native basis-read matrices satisfy the imported Pauli product with the cube dot and
+    oriented cross products.
+- declaration: C19Pauli.TauCetiComparison.native_commutator
+  informal: The native basis-read matrix commutator is the imported cross-product relation in cube
+    coordinates.
+- declaration: C19Pauli.TauCetiComparison.native_determinant
+  informal: The native basis-read matrix determinant agrees with the negative direction norm squared
+    by the imported identity.
+- declaration: C19Pauli.TauCetiComparison.native_range
+  informal: The native directional generator matrices form exactly the traceless Hermitian matrices,
+    using the independent Pauli range classifier and inverse rotation.
+- declaration: C19Pauli.TauCetiComparison.both_native_projections
+  informal: Both native spinor blocks are exactly the independently defined projected matrix readouts.
+- declaration: C19Pauli.TauCetiComparison.projected_weight
+  informal: The original positive-frequency native weights are computed from the actual imported
+    Pauli matrix projections with the native scale and ratio.
+- declaration: C19Pauli.TauCetiComparison.crossed_axis_witness
+  informal: Both crossed-axis projection densities are exactly one half for a concrete native basis
+    input; not an exclusive detector record.
+- declaration: C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint
+  informal: The independent TauCeti Pauli matrices induce Hermitian operators under Mathlib’s canonical
+    Euclidean matrix-to-linear-map and actual adjoint.
+- declaration: C19Pauli.MathlibHilbertComparison.both_hilbert_blocks
+  informal: Both native spinor blocks exactly match the independent finite Euclidean Hilbert spin
+    operator including the half scale.
+- declaration: C19Pauli.MathlibHilbertComparison.both_hilbert_projections
+  informal: Both native cubical projections are the corresponding independent finite-dimensional
+    Hilbert projections.
+- declaration: C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
+  informal: The existing positive-frequency native weights use the exact independent Hilbert projection
+    norm squares with the original scale coefficients.
+- declaration: C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
+  informal: The two opposite independent operator outputs sum to the original native input in the
+    Hilbert carrier.
+- declaration: C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness
+  informal: A crossed-axis native basis input has both norm-squared projection weights exactly one
+    half; no physical exclusive record follows.
 tags:
 - mathematical-physics
 - uncertainty-principle

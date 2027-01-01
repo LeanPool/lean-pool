@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Exclusion.Pairs
+public import LeanPool.C19Exclusion.TauCetiBridge
 
 /-!
 # Pauli exclusion algebra from cubical Dirac modes
@@ -17,7 +18,12 @@ Status: verified
 Main declarations: `C19Bell.CornerPair.exchange`, `C19Bell.CornerPair.bonds`,
   `C19Bell.CornerPair.full_sector`, `C19Bell.CornerPair.live_record`,
   `C19Bell.DirectExclusion.classification`, `C19Bell.DirectExclusion.comparison`,
-  `C19Bell.Creation.no_exclusion`, `C19Bell.CornerPair.no_sum_decision`
+  `C19Bell.Creation.no_exclusion`, `C19Bell.CornerPair.no_sum_decision`,
+  `C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero`,
+  `C19Bell.TauCetiExclusion.fullGram_eq_det`,
+  `C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero`,
+  `C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero`,
+  `C19Bell.TauCetiExclusion.explicit_rest_gram_witness`
 Tags: mathematical-physics, spin, exterior-algebra
 MSC: 81R05, 81Q05
 -/

@@ -35,6 +35,11 @@ main_declarations:
 - C19Teleportation.teleportation
 - C19Teleportation.native_channel
 - C19Teleportation.example_launch
+- C19Teleportation.native_branch_eq_external
+- C19Teleportation.native_external_factor_norm
+- C19Teleportation.native_external_correction
+- C19Teleportation.native_external_matched_decode
+- C19Teleportation.native_pair_eq_external_bell
 main_results:
 - declaration: C19Teleportation.orthonormal
   informal: The four one-sided rotations of a normalized alternating pair are orthonormal.
@@ -63,6 +68,26 @@ main_results:
     coefficient level and a strict one-bit obstruction.
 - declaration: C19Teleportation.example_launch
   informal: Explicit momenta at any positive scale and positive time step realize exact reconstruction.
+- declaration: C19Teleportation.native_branch_eq_external
+  informal: >-
+    Each actual native branch equals the independent circuit branch gate applied to the same input
+    with explicitly converted branch bits and scalar phase.
+- declaration: C19Teleportation.native_external_factor_norm
+  informal: >-
+    Balanced native resources give the same squared unnormalized branch amplitude 1/4 as the
+    independent circuit.
+- declaration: C19Teleportation.native_external_correction
+  informal: >-
+    The independent circuit correction on the actual native branch recovers the input after
+    removing the exact scalar.
+- declaration: C19Teleportation.native_external_matched_decode
+  informal: >-
+    The independent correction and the native matched decoder recover the identical input from the
+    same branch.
+- declaration: C19Teleportation.native_pair_eq_external_bell
+  informal: >-
+    The native singlet coefficient array equals the independent Phi-plus Bell state rotated by XZ
+    on its second qubit, up to the explicit native scale.
 tags:
 - mathematical-physics
 - quantum-information

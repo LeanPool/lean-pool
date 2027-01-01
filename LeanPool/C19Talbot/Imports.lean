@@ -16,3 +16,4 @@ public import LeanPool.C19Talbot.Spatial
 public import LeanPool.C19Talbot.SpatialNative
 public import LeanPool.C19Talbot.SpatialRate
 public import LeanPool.C19Talbot.Submission
+public import LeanPool.C19Talbot.TauCetiGaussPhase

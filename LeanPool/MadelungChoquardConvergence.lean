@@ -9,6 +9,7 @@ module
 public import LeanPool.MadelungChoquardConvergence.NativeMomentum
 public import LeanPool.MadelungChoquardConvergence.ContinuumStress
 public import LeanPool.MadelungChoquardConvergence.MovingChoquardConvergence
+public import LeanPool.MadelungChoquardConvergence.TauCetiMovingPotential
 
 /-!
 # Madelung dynamics and moving Choquard convergence on a cubic lattice
@@ -17,7 +18,8 @@ Source: url:https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Madelung.Launch.live_local_momentum_balance`,
-  `C19Madelung.MatterJet.stress_madelung`, `C19Madelung.exists_live_moving_choquard`
+  `C19Madelung.MatterJet.stress_madelung`, `C19Madelung.exists_live_moving_choquard`,
+  `C19Madelung.exists_live_moving_newtonian_kernel`
 Tags: mathematical-physics, lattice-field-theory, continuum-limit
 MSC: 35Q55, 35Q40
 -/

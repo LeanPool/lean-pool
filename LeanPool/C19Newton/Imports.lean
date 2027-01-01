@@ -12,6 +12,7 @@ public import LeanPool.C19Newton.BackgroundCriterion
 public import LeanPool.C19Newton.CenterAcceleration
 public import LeanPool.C19Newton.Continuity
 public import LeanPool.C19Newton.Gradient
+public import LeanPool.C19Newton.IndependentNewtonianTarget
 public import LeanPool.C19Newton.MaterialCurrent
 public import LeanPool.C19Newton.NativeResponseWitness
 public import LeanPool.C19Newton.NewtonComparison

@@ -19,3 +19,35 @@ public theorem problem_nonzero_killing_control :
       (∀ y, 0 ≤ transition 5 (fun _ => 1) 3 x y) ∧
         (∑ y, transition 5 (fun _ => 1) 3 x y) = 2 / 3 :=
   sorry
+
+open MeasureTheory
+open scoped Matrix.Norms.Operator
+
+public theorem problem_native_tauUniformized_matrix :
+    ∀ (L : ℕ) [NeZero L] (V : Site L → ℝ)
+    {rate : ℝ} (_ : rate ≠ 0) (t : ℝ),
+      HasSum (fun n : ℕ => (Real.exp (-(rate * t)) * (rate * t)^n / n.factorial) •
+      (transition L V rate)^n) (NormedSpace.exp (t • generator L V)) :=
+  sorry
+
+public theorem problem_native_tauPoisson_integrable :
+    ∀ (L : ℕ) [NeZero L] (V f : Site L → ℝ)
+    {rate t : ℝ} (hrate : 0 < rate) (ht : 0 ≤ t)
+    (_ : ∀ x, 0 ≤ V x) (_ : ∀ x, 24 / 19 + V x ≤ rate) (x : Site L),
+      Integrable (fun n => pathPayoff ((generator L V).uniformized rate) f n x)
+      (ProbabilityTheory.poissonMeasure ⟨rate * t, mul_nonneg hrate.le ht⟩) :=
+  sorry
+
+public theorem problem_native_tauPoisson_expectation :
+    ∀ (L : ℕ) [NeZero L] (V f : Site L → ℝ)
+    {rate t : ℝ} (hrate : 0 < rate) (ht : 0 ≤ t) (x : Site L),
+      ((NormedSpace.exp (t • generator L V) *ᵥ f) x) =
+      ∫ n, pathPayoff ((generator L V).uniformized rate) f n x
+        ∂ProbabilityTheory.poissonMeasure ⟨rate * t, mul_nonneg hrate.le ht⟩ :=
+  sorry
+
+public theorem problem_tauPoisson_nonzero_killing_expectation :
+    ∀ (x : Site 5),
+      (∫ n, pathPayoff ((generator 5 (fun _ => 1)).uniformized 3) (fun _ => 1) n x
+      ∂ProbabilityTheory.poissonMeasure 3) = Real.exp (-1) :=
+  sorry

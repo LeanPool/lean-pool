@@ -24,6 +24,7 @@ main_declarations:
 - C19Madelung.Launch.live_local_momentum_balance
 - C19Madelung.MatterJet.stress_madelung
 - C19Madelung.exists_live_moving_choquard
+- C19Madelung.exists_live_moving_newtonian_kernel
 main_results:
 - declaration: C19Madelung.Launch.live_local_momentum_balance
   informal: >-
@@ -34,6 +35,8 @@ main_results:
 - declaration: C19Madelung.exists_live_moving_choquard
   informal: >-
     Both live fields track a single nonzero moving Choquard profile on each fixed slow-time interval.
+- declaration: C19Madelung.exists_live_moving_newtonian_kernel
+  informal: A nonzero moving native profile retains the independent Coulomb potential while both live fields track it on the prescribed horizon.
 tags:
 - mathematical-physics
 - lattice-field-theory

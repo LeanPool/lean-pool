@@ -35,6 +35,21 @@ status:
   - declaration: C19Pauli.action_uncertainty
   - declaration: C19Pauli.corner_sum
   - declaration: C19Pauli.action_sharp
+  - declaration: C19Pauli.TauCetiComparison.generator_eq
+  - declaration: C19Pauli.TauCetiComparison.both_native_blocks
+  - declaration: C19Pauli.TauCetiComparison.native_product
+  - declaration: C19Pauli.TauCetiComparison.native_commutator
+  - declaration: C19Pauli.TauCetiComparison.native_determinant
+  - declaration: C19Pauli.TauCetiComparison.native_range
+  - declaration: C19Pauli.TauCetiComparison.both_native_projections
+  - declaration: C19Pauli.TauCetiComparison.projected_weight
+  - declaration: C19Pauli.TauCetiComparison.crossed_axis_witness
+  - declaration: C19Pauli.MathlibHilbertComparison.independent_pauli_adjoint
+  - declaration: C19Pauli.MathlibHilbertComparison.both_hilbert_blocks
+  - declaration: C19Pauli.MathlibHilbertComparison.both_hilbert_projections
+  - declaration: C19Pauli.MathlibHilbertComparison.hilbert_operator_weights
+  - declaration: C19Pauli.MathlibHilbertComparison.hilbert_complementary_pair
+  - declaration: C19Pauli.MathlibHilbertComparison.hilbert_nonzero_projection_witness
 automation:
   methods:
   - method: other

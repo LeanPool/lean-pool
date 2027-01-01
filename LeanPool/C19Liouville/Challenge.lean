@@ -8,6 +8,7 @@ module
 public import LeanPool.C19Liouville.Consequences
 public import LeanPool.C19Liouville.Staggered
 public import LeanPool.C19Liouville.Symplectic
+public import LeanPool.C19Liouville.MathlibSymplectic
 meta import LeanPoolLinters.Challenge
 
 /-! # Finite native C19 phase-space volume and symplecticity -/
@@ -92,4 +93,32 @@ public theorem problem_native_iterate_symplectic :
           ((fderiv ℝ ((nativePairStep h bond)^[n]) z) u)
           ((fderiv ℝ ((nativePairStep h bond)^[n]) z) v) =
         nativeCanonicalForm u v :=
+  sorry
+
+open Liouville LeanDirac Matrix
+
+public theorem problem_phaseRead_eq_imp_eq :
+    ∀ {S : Type} (u v : Coord S × Coord S),
+      Liouville.phaseRead u = Liouville.phaseRead v → u = v :=
+  sorry
+
+public theorem problem_phaseRead_symplectic_form :
+    ∀ {S : Type} [Fintype S] [DecidableEq S]
+    (u v : Coord S × Coord S),
+      Liouville.phaseRead u ⬝ᵥ (Matrix.J (Liouville.RealCoord S) ℝ *ᵥ Liouville.phaseRead v) =
+      -nativeCanonicalForm u v :=
+  sorry
+
+public theorem problem_phaseJacobian_mem_symplecticGroup :
+    ∀ {S E : Type} [Fintype S] [Fintype E]
+    [DecidableEq S] (h : ℝ) (bond : E → LeanDirac.Bond S) (n : ℕ)
+    (z : Coord S × Coord S),
+      Liouville.phaseJacobian h bond n z ∈ Matrix.symplecticGroup (Liouville.RealCoord S) ℝ :=
+  sorry
+
+public theorem problem_phaseJacobian_det_eq_one :
+    ∀ {S E : Type} [Fintype S] [Fintype E]
+    [DecidableEq S] (h : ℝ) (bond : E → LeanDirac.Bond S) (n : ℕ)
+    (z : Coord S × Coord S),
+      (Liouville.phaseJacobian h bond n z).det = 1 :=
   sorry

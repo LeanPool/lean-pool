@@ -33,6 +33,12 @@ status:
   - declaration: C19Heisenberg.four_component
   - declaration: C19Heisenberg.optimal
   - declaration: C19Heisenberg.dirac_sharp
+  - declaration: C19Heisenberg.TauCetiComparison.compressed_formalAdjoint
+  - declaration: C19Heisenberg.TauCetiComparison.composed_image
+  - declaration: C19Heisenberg.TauCetiComparison.commutator_expectation
+  - declaration: C19Heisenberg.TauCetiComparison.centered_commutator_from_products
+  - declaration: C19Heisenberg.TauCetiComparison.robertson_schrodinger
+  - declaration: C19Heisenberg.TauCetiComparison.nontrivial_witness
 automation:
   methods:
   - method: other

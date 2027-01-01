@@ -13,6 +13,7 @@ public import LeanPool.C19FieldSectors.Stage2.SourceAudit
 public import LeanPool.C19FieldSectors.Stage2.ThreeSectors
 public import LeanPool.C19FieldSectors.Stage2.MeasuredBalance
 public import LeanPool.C19FieldSectors.NewtonShell.Theorem
+public import LeanPool.C19FieldSectors.NewtonShell.TauCetiPotential
 
 /-!
 # Clock Green function and inverse-distance response on C19
@@ -22,7 +23,13 @@ Authors: G. D. Partin
 Status: verified
 Main declarations: `LeanEinstein.Stage2.clock_from_measured_energy`,
   `LeanEinstein.Stage2.massive_ball_clock`, `LeanEinstein.Stage2.measuredWeakSourceResponse`,
-  `LeanEinstein.Stage2.NewtonShell.newton_shell`
+  `LeanEinstein.Stage2.NewtonShell.newton_shell`,
+  `LeanEinstein.Stage2.NewtonShell.native_shell_to_tau_integral`,
+  `LeanEinstein.Stage2.NewtonShell.native_tau_shell_regimes`,
+  `LeanEinstein.Stage2.NewtonShell.native_ball_to_tau_integral`,
+  `LeanEinstein.Stage2.NewtonShell.native_tau_ball_interior`,
+  `LeanEinstein.Stage2.NewtonShell.native_tau_ball_center_positive`,
+  `LeanEinstein.Stage2.NewtonShell.native_tau_ball_exterior`
 Tags: mathematical-physics, discrete-green-function, discrete-laplacian, continuum-limit
 MSC: 39A12, 35J08
 -/

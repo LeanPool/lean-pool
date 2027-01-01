@@ -27,6 +27,12 @@ main_declarations:
 - C19Heisenberg.four_component
 - C19Heisenberg.optimal
 - C19Heisenberg.dirac_sharp
+- C19Heisenberg.TauCetiComparison.compressed_formalAdjoint
+- C19Heisenberg.TauCetiComparison.composed_image
+- C19Heisenberg.TauCetiComparison.commutator_expectation
+- C19Heisenberg.TauCetiComparison.centered_commutator_from_products
+- C19Heisenberg.TauCetiComparison.robertson_schrodinger
+- C19Heisenberg.TauCetiComparison.nontrivial_witness
 main_results:
 - declaration: C19Heisenberg.unique_gain
   informal: A unit phase ramp, invariance under constant offsets and the native current law determine
@@ -40,6 +46,25 @@ main_results:
 - declaration: C19Heisenberg.dirac_sharp
   informal: For any nonzero polarization of the free rest mode, the finite bound and actual product
     both tend to one half on widening binomial envelopes.
+- declaration: C19Heisenberg.TauCetiComparison.compressed_formalAdjoint
+  informal: The actual zero-extended lattice observables satisfy the independent formal adjoint condition
+    for every vector in the finite Hilbert window.
+- declaration: C19Heisenberg.TauCetiComparison.composed_image
+  informal: Both successive compressed operator applications preserve the actual native packet observable
+    images with its stated halo.
+- declaration: C19Heisenberg.TauCetiComparison.commutator_expectation
+  informal: The actual product commutator expectation equals the native state-dependent overlap correction;
+    no exact canonical finite-spacing commutator is assumed.
+- declaration: C19Heisenberg.TauCetiComparison.centered_commutator_from_products
+  informal: The native centered Hilbert-vector antisymmetric inner product equals the actual expected
+    product commutator with the full native one-step halo.
+- declaration: C19Heisenberg.TauCetiComparison.robertson_schrodinger
+  informal: The full covariance-strengthened Robertson–Schrödinger inequality follows from the independently
+    imported Mathlib Cauchy–Schwarz theorem, actual native Hilbert covariance and exact state-dependent
+    commutator, matching the prior numeric scope without assuming exact finite canonical CCR.
+- declaration: C19Heisenberg.TauCetiComparison.nontrivial_witness
+  informal: An actual normalized growing cube provides a nontrivial strictly positive native imported
+    lower bound, separately for every axis.
 tags:
 - mathematical-physics
 - uncertainty-principle

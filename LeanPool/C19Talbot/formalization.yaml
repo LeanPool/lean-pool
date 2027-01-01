@@ -40,6 +40,11 @@ status:
   - declaration: C19Talbot.even_nonzero_weight_count
   - declaration: C19Talbot.native_spatial_rational_revival
   - declaration: C19Talbot.native_spatial_quarter_revival
+  - declaration: C19Talbot.tau_completed_square_center
+  - declaration: C19Talbot.tau_odd_native_weight_phase
+  - declaration: C19Talbot.tau_third_native_phase
+  - declaration: C19Talbot.native_tau_odd_gauss_revival
+  - declaration: C19Talbot.native_tau_odd_spatial_revival
 automation:
   methods:
   - method: other

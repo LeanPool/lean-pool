@@ -24,6 +24,15 @@ related_formalizations:
   id: https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab
   relationship: adapts
   note: The port imports the accepted cubic-lattice Ehrenfest project for native evolution and the exact center.
+- name: TauCeti real Airy integral
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/SpecialFunctions/Airy/RealIntegral.lean
+  relationship: builds-on
+  note: Uses the independently defined real Airy Ai's improper cosine integral to identify the already native-proved
+    symmetric cutoff limit.
+- name: gpartin/LeanAiryDerivation independent target extension
+  id: https://github.com/gpartin/LeanAiryDerivation/tree/4d7c935374fb073deb78da601294351f256fed82
+  relationship: adapts
+  note: Adds exact normalization and finite native detector comparison to the original accepted card.
 status:
   sorry_count: 0
   sorry_in_definitions: 0
@@ -31,6 +40,19 @@ status:
   - declaration: C19Airy.freeTruncation_airy_error
   - declaration: C19Airy.witness_cutoff_match
   - declaration: C19Airy.explicit_witness
+  - declaration: C19Airy.airyProfile_eq_tauCeti
+  - declaration: C19Airy.freeTruncation_tauCeti_error
+  - declaration: C19Airy.witness_tauCeti_match
+alignment:
+- declaration: C19Airy.airyProfile_eq_tauCeti
+  claim: The independently defined Ai equals the native symmetric cubic-phase limit after the exact Fourier normalization
+    2π.
+- declaration: C19Airy.freeTruncation_tauCeti_error
+  claim: The existing native translated comparison retains its explicit cutoff error relative to independently defined
+    Ai.
+- declaration: C19Airy.witness_tauCeti_match
+  claim: The certified finite native packet detector at the three stated ticks matches the translated independent
+    Ai modulus, with error at most 1/16 after the fixed gain.
 automation:
   methods:
   - method: other

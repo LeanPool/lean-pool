@@ -59,6 +59,7 @@ public import LeanPool.LatticeDiracDerivation.FiniteLorentz
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicFourierBasis
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicSector
 public import LeanPool.LatticeDiracDerivation.FinitePeriodicTangent
+public import LeanPool.LatticeDiracDerivation.FiniteStepPacketRecovery
 public import LeanPool.LatticeDiracDerivation.FirstPrinciplesFreeDirac
 public import LeanPool.LatticeDiracDerivation.FlavorClassification
 public import LeanPool.LatticeDiracDerivation.Foundation
@@ -99,6 +100,7 @@ public import LeanPool.LatticeDiracDerivation.Gauge.Source
 public import LeanPool.LatticeDiracDerivation.Gauge.Split
 public import LeanPool.LatticeDiracDerivation.Gauge.SquareEnergy
 public import LeanPool.LatticeDiracDerivation.Gauge.StencilLimit
+public import LeanPool.LatticeDiracDerivation.Gauge.TauCetiHolonomy
 public import LeanPool.LatticeDiracDerivation.Gauge.TimeCharge
 public import LeanPool.LatticeDiracDerivation.GeneratedLorentzTransformations
 public import LeanPool.LatticeDiracDerivation.GlobalSpectrum
@@ -161,6 +163,7 @@ public import LeanPool.LatticeDiracDerivation.NonrelativisticLimit
 public import LeanPool.LatticeDiracDerivation.NormalizationClassification
 public import LeanPool.LatticeDiracDerivation.OrientationCovariance
 public import LeanPool.LatticeDiracDerivation.PacketBenchmarks
+public import LeanPool.LatticeDiracDerivation.PhaseHarmonyAndVelocityVariance
 public import LeanPool.LatticeDiracDerivation.PositionSpaceFreeDirac
 public import LeanPool.LatticeDiracDerivation.PositiveFrequencyCurrentBridge
 public import LeanPool.LatticeDiracDerivation.PositiveFrequencyPacketBridge
@@ -186,6 +189,7 @@ public import LeanPool.LatticeDiracDerivation.Submission
 public import LeanPool.LatticeDiracDerivation.SubstrateAction
 public import LeanPool.LatticeDiracDerivation.SubstrateActionFreeDirac
 public import LeanPool.LatticeDiracDerivation.SubstrateActionVariation
+public import LeanPool.LatticeDiracDerivation.TauCetiComparison
 public import LeanPool.LatticeDiracDerivation.TransportObservables
 public import LeanPool.LatticeDiracDerivation.TransverseActionCompatibility
 public import LeanPool.LatticeDiracDerivation.UniformVacuumCurrentBridge
@@ -195,3 +199,5 @@ public import LeanPool.LatticeDiracDerivation.UniformVacuumTangent
 public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletDispersion
 public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletStability
 public import LeanPool.LatticeDiracDerivation.UniformVacuumVerletTime
+public import LeanPool.LatticeDiracDerivation.ZitterProjectiveCycle
+public import LeanPool.LatticeDiracDerivation.Zitterbewegung

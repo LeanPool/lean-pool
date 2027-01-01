@@ -7,6 +7,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19Teleportation.History
+public import LeanPool.C19Teleportation.QuantumAlgComparison
 
 /-!
 # Teleportation algebra from cubical Bell readouts
@@ -18,7 +19,10 @@ Main declarations: `C19Teleportation.orthonormal`, `C19Teleportation.decompositi
   `C19Teleportation.recoverable_iff`, `C19Teleportation.exact_recovery`,
   `C19Teleportation.line_capacity`, `C19Teleportation.decoupling`,
   `C19Teleportation.reference_channel`, `C19Teleportation.teleportation`,
-  `C19Teleportation.native_channel`, `C19Teleportation.example_launch`
+  `C19Teleportation.native_channel`, `C19Teleportation.example_launch`,
+  `C19Teleportation.native_branch_eq_external`, `C19Teleportation.native_external_factor_norm`,
+  `C19Teleportation.native_external_correction`, `C19Teleportation.native_external_matched_decode`,
+  `C19Teleportation.native_pair_eq_external_bell`
 Tags: mathematical-physics, quantum-information, teleportation
 MSC: 81P45, 81P40
 -/

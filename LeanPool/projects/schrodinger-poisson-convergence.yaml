@@ -24,11 +24,17 @@ provenance_evidence: G. D. Partin directed the research. AI assistance produced 
 main_declarations:
 - C19SchrodingerPoisson.choquard_live_slow_time_convergence
 - C19SchrodingerPoisson.standing_uniform_error_tends_to_zero
+- C19SchrodingerPoisson.standing_radial_newtonian_kernel
+- C19SchrodingerPoisson.choquard_native_newtonian_kernel
 main_results:
 - declaration: C19SchrodingerPoisson.choquard_live_slow_time_convergence
   informal: Both live fields converge uniformly to the same nonzero standing comparison at each fixed slow horizon.
 - declaration: C19SchrodingerPoisson.standing_uniform_error_tends_to_zero
   informal: The uniform tracking bound and continuum phase correction tend jointly to zero.
+- declaration: C19SchrodingerPoisson.standing_radial_newtonian_kernel
+  informal: The radial regulator equals the independently defined Newtonian potential of the actual density.
+- declaration: C19SchrodingerPoisson.choquard_native_newtonian_kernel
+  informal: A nonzero native standing profile satisfies that exact imported kernel identity.
 tags:
 - mathematical-physics
 - lattice-field-theory

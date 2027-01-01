@@ -5,7 +5,9 @@ project:
     The action-derived leading free transverse generator on a finite periodic
     C19 lattice has an imaginary-time Poisson path expansion. A declared
     nonnegative static killing potential yields comparison, survival,
-    reciprocity, semigroup and signed-data decay bounds.
+    reciprocity, semigroup and signed-data decay bounds. The independent
+    Tau Ceti transition and Mathlib Poisson expectation are identified on
+    the same native generator, with a nonzero static killing witness.
   authors:
   - G. D. Partin
   license: MIT
@@ -17,9 +19,12 @@ sources:
   id: https://github.com/gpartin/LeanFeynmanKacDerivation/tree/5bd567e6c142bdd0eca911b4f7ce247c3cb2244d
   relationship: other
   note: >-
-    MIT-licensed owner formalization. This Pool port covers the finite-path
-    and quantitative kernel modules; the separate Tau Ceti bridge on owner
-    main is not included in this candidate.
+    MIT-licensed owner formalization. The accepted base covers the finite-path
+    and quantitative kernel modules. The extension transports those exact
+    results to the independent Tau Ceti transition and Mathlib Poisson law.
+- title: Tau Ceti matrix uniformization
+  id: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/Matrix/Exponential/Uniformization.lean
+  relationship: other
 related_formalizations:
 - name: LeanPool C19Core
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
@@ -32,6 +37,10 @@ status:
   - declaration: C19FeynmanKac.periodic_feynman_kac_path
   - declaration: C19FeynmanKac.nonzero_killing_control
   - declaration: C19FeynmanKac.killedKernel_signed_l1_decay
+  - declaration: C19FeynmanKac.native_tauUniformized_matrix
+  - declaration: C19FeynmanKac.native_tauPoisson_integrable
+  - declaration: C19FeynmanKac.native_tauPoisson_expectation
+  - declaration: C19FeynmanKac.tauPoisson_nonzero_killing_expectation
 automation:
   methods:
   - method: agent
@@ -39,5 +48,5 @@ automation:
     framework: Codex
   notes: G. D. Partin directed the mathematical target and claim scope.
 review:
-  status: Staged Lean 4.37.0 build passed; official LeanPool precheck pending
+  status: 'Lean Pool: accepted base verified; independent extension pending'
   notes: No physical stochastic trajectory or live χ potential is claimed.

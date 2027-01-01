@@ -38,11 +38,9 @@ def c19TransportSymbol (momentum : LatticeMomentum) : ℝ :=
 theorem normSq_one_sub_exp_I (angle : ℝ) :
     Complex.normSq
         (1 - Complex.exp (Complex.I * (angle : ℂ))) =
-      2 * (1 - Real.cos angle) := by
-  rw [mul_comm, Complex.exp_ofReal_mul_I]
-  rw [Complex.normSq_apply]
-  simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re]
-  nlinarith [Real.sin_sq_add_cos_sq angle]
+      2 * (1 - Real.cos angle) :=
+  LeanDirac.normSq_one_sub_exp_I angle
+
 /-- Quadratic small-momentum term of the C19 transport symbol. -/
 def c19QuadraticSymbol (momentum : LatticeMomentum) : ℝ :=
   12 * (momentum 0 ^ 2 + momentum 1 ^ 2 + momentum 2 ^ 2)
@@ -60,14 +58,9 @@ theorem c19_spatial_remainder_is_bond_error_sum
     c19SpatialRemainder momentum =
       ∑ direction, c19Weight direction *
         (2 * (1 - Real.cos (c19PhaseAngle momentum direction)) -
-          c19PhaseAngle momentum direction ^ 2) := by
-  rw [c19SpatialRemainder, c19_quadratic_symbol_is_phase_square_sum]
-  unfold c19TransportSymbol
-  simp_rw [c19Character, normSq_one_sub_exp_I]
-  rw [← Finset.sum_sub_distrib]
-  apply Finset.sum_congr rfl
-  intro direction _
-  ring
+          c19PhaseAngle momentum direction ^ 2) :=
+  LeanDirac.c19_spatial_remainder_is_bond_error_sum momentum
+
 theorem c19_phase_angle_abs_le_two_mul
     (momentum : LatticeMomentum) (radius : ℝ) (hradius : 0 ≤ radius)
     (hmomentum : ∀ axis, |momentum axis| ≤ radius)
@@ -77,49 +70,16 @@ theorem c19_phase_angle_abs_le_two_mul
 theorem cosine_phase_error_bound
     (angle radius : ℝ) (_hradius : 0 ≤ radius)
     (hangle : |angle| ≤ 2 * radius) (hsmall : 2 * radius ≤ 1) :
-    |2 * (1 - Real.cos angle) - angle^2| ≤ (5/3 : ℝ) * radius^4 := by
-  have hunit : |angle| ≤ 1 := hangle.trans hsmall
-  have hcos := Real.cos_bound hunit
-  have hpow : |angle|^4 ≤ (2 * radius)^4 :=
-    pow_le_pow_left₀ (abs_nonneg angle) hangle 4
-  calc
-    |2 * (1 - Real.cos angle) - angle^2| =
-        2 * |Real.cos angle - (1 - angle^2 / 2)| := by
-          rw [show 2 * (1 - Real.cos angle) - angle^2 =
-            -2 * (Real.cos angle - (1 - angle^2 / 2)) by ring]
-          simp
-    _ ≤ 2 * (|angle|^4 * (5/96 : ℝ)) := by nlinarith
-    _ ≤ 2 * ((2 * radius)^4 * (5/96 : ℝ)) := by nlinarith
-    _ = (5/3 : ℝ) * radius^4 := by ring
+    |2 * (1 - Real.cos angle) - angle^2| ≤ (5/3 : ℝ) * radius^4 :=
+  LeanDirac.cosine_phase_error_bound angle radius hangle hsmall
+
 theorem c19_spatial_remainder_bound
     (momentum : LatticeMomentum) (radius : ℝ) (hradius : 0 ≤ radius)
     (hmomentum : ∀ axis, |momentum axis| ≤ radius)
     (hsmall : 2 * radius ≤ 1) :
-    |c19SpatialRemainder momentum| ≤ 40 * radius^4 := by
-  rw [c19_spatial_remainder_is_bond_error_sum]
-  calc
-    |∑ direction, c19Weight direction *
-        (2 * (1 - Real.cos (c19PhaseAngle momentum direction)) -
-          c19PhaseAngle momentum direction ^ 2)| ≤
-      ∑ direction, |c19Weight direction *
-        (2 * (1 - Real.cos (c19PhaseAngle momentum direction)) -
-          c19PhaseAngle momentum direction ^ 2)| :=
-        Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ direction, c19Weight direction * ((5/3 : ℝ) * radius^4) := by
-      apply Finset.sum_le_sum
-      intro direction _
-      rw [abs_mul, abs_of_pos (c19_weight_positive direction)]
-      exact mul_le_mul_of_nonneg_left
-        (cosine_phase_error_bound
-          (c19PhaseAngle momentum direction) radius hradius
-          (c19_phase_angle_abs_le_two_mul momentum radius hradius
-            hmomentum direction) hsmall)
-        (le_of_lt (c19_weight_positive direction))
-    _ = 40 * radius^4 := by
-      have hweights : ∑ direction, c19Weight direction = 24 := by
-        norm_num [c19Weight, LeanDirac.c19Weight, Fin.sum_univ_succ]
-      rw [← Finset.sum_mul, hweights]
-      ring
+    |c19SpatialRemainder momentum| ≤ 40 * radius^4 :=
+  LeanDirac.c19_spatial_remainder_bound momentum radius hradius hmomentum hsmall
+
 end
 end Stage1Native.V2
 

@@ -27,5 +27,6 @@ public import LeanPool.C19Maxwell.Sampling
 public import LeanPool.C19Maxwell.ScalarPacket
 public import LeanPool.C19Maxwell.Selection
 public import LeanPool.C19Maxwell.Submission
+public import LeanPool.C19Maxwell.TauCetiComparison
 public import LeanPool.C19Maxwell.Transport
 public import LeanPool.C19Maxwell.Vacuum

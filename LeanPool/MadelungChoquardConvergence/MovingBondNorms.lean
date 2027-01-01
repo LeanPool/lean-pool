@@ -10,6 +10,7 @@ public import LeanPool.MadelungChoquardConvergence.BoostedStencilSecond
 public import LeanPool.MadelungChoquardConvergence.BoostedWeightTransfer
 public import LeanPool.MadelungChoquardConvergence.BoostedProductRays
 public import LeanPool.MadelungChoquardConvergence.MovingWindow
+public import LeanPool.SchrodingerPoissonConvergence.StandingReferenceBudgets
 
 /-! # Actual bond and area-stencil norms of the moving reference -/
 
@@ -42,15 +43,6 @@ private theorem moving_matter_spatial_edge (m M : ℝ) (hm : 0 < m)
   have h0 : r 0 = f (samplePoint m i) := by simp [r, macroRay]
   rw [hv, h0, sub_zero, Real.norm_eq_abs, abs_of_pos hm] at hb
   exact hb
-
-private theorem moving_bond_scale {f : Profile CubicSite} {N : ℕ} {M : ℝ}
-    (z : ℂ) (h : BondBound N f M) : BondBound N (fun i => z * f i) (‖z‖ * M) := by
-  intro j
-  have he (i : CubicSite) :
-      edgeDifference infiniteC19 (fun i => z * f i) i j = z * edgeDifference infiniteC19 f i j := by
-    unfold edgeDifference
-    ring
-  exact (h j).mul_const z |>.of_site_norm_le (fun i => by rw [he])
 
 /-- The native moving Ψ and χ samples have third-norm bond changes
 at fourth order in the weak mesh parameter, uniformly over the horizon. -/
@@ -173,12 +165,12 @@ theorem moving_sample_bond_norms {A V : MacroPoint → ℝ} {freq C : ℝ}
     ring
   constructor
   · rw [hp]
-    have H := moving_bond_scale (z ^ n * ((m ^ 2 : ℝ) : ℂ)) h3ψ
+    have H := C19SchrodingerPoisson.bond_bound_scale (z ^ n * ((m ^ 2 : ℝ) : ℂ)) h3ψ
     rw [norm_mul, norm_pow, hz, one_pow, one_mul, hmScale] at H
     have hPlus : 0 ≤ δ ^ 4 * (C * Q ^ 2) := by positivity
     exact fun d => (H d).mono (by dsimp only [L]; linarith only [hPlus])
   · rw [hv]
-    have H := moving_bond_scale ((m ^ 2 : ℝ) : ℂ) h3χ
+    have H := C19SchrodingerPoisson.bond_bound_scale ((m ^ 2 : ℝ) : ℂ) h3χ
     rw [hmScale] at H
     have hPlus : 0 ≤ δ ^ 4 * (J * 20 * C * Q ^ 2) := by positivity
     exact fun d => (H d).mono (by dsimp only [L]; linarith only [hPlus])

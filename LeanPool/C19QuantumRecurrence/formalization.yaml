@@ -47,6 +47,9 @@ status:
   - declaration: C19Recurrence.infinite_overlap_dephases
   - declaration: C19Recurrence.sampled_overlap_tendsto
   - declaration: C19Recurrence.sampled_revival_escapes
+  - declaration: C19Recurrence.packet_return_readout
+  - declaration: C19Recurrence.tau_uniform_native_return
+  - declaration: C19Recurrence.tau_edge_return_witness
 automation:
   methods:
   - method: other

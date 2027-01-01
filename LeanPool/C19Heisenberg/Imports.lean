@@ -12,3 +12,4 @@ public import LeanPool.C19Heisenberg.Packets
 public import LeanPool.C19Heisenberg.Readout
 public import LeanPool.C19Heisenberg.Spin
 public import LeanPool.C19Heisenberg.Submission
+public import LeanPool.C19Heisenberg.TauCetiComparison

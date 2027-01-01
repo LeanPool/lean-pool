@@ -62,6 +62,8 @@ public import LeanPool.C19FreeWaveLorentz.MovingClock
 public import LeanPool.C19FreeWaveLorentz.MaterialPickup
 public import LeanPool.C19FreeWaveLorentz.Aperture
 public import LeanPool.C19FreeWaveLorentz.MovingFringe
+public import LeanPool.C19FreeWaveLorentz.TauCetiBridge
+public import LeanPool.C19FreeWaveLorentz.ThomasWigner
 
 /-!
 # Quantitative Lorentz bounds for free waves on the C19 cubic lattice
@@ -80,7 +82,15 @@ Main declarations: `LeanLorentz.free_wave_frame_refinement`,
   `LeanLorentz.dirac_packet_window_bound`, `LeanLorentz.fixed_boost_rest_dispersion_floor`,
   `LeanLorentz.fixed_calibrated_cell_cannot_shrink`, `LeanLorentz.rotation_pair_exists`,
   `LeanLorentz.rotation_pair_calibration`, `LeanLorentz.rotation_pair_fixed_wavelength`,
-  `LeanLorentz.rotation_pair_joint_limit`, `LeanLorentz.MovingFringe.signed_record`
+  `LeanLorentz.rotation_pair_joint_limit`, `LeanLorentz.MovingFringe.signed_record`,
+  `LeanLorentz.TauCetiBridge.native_observed_shell_tauCeti`,
+  `LeanLorentz.TauCetiBridge.native_packet_tauCeti_phase_bound`,
+  `LeanLorentz.TauCetiBridge.native_nonzero_tauCeti_matter_boost`,
+  `LeanLorentz.inherited_half_commutator_01`, `LeanLorentz.inherited_half_commutator_12`,
+  `LeanLorentz.inherited_half_commutator_20`, `LeanLorentz.finite_boost_order_defect_01`,
+  `LeanLorentz.finite_wigner_spinor_factorization`, `LeanLorentz.finite_resultant_boost_mass_shell`,
+  `LeanLorentz.finite_wigner_angle_ratio`, `LeanLorentz.finite_wigner_rotor_eq_inherited_turn`,
+  `LeanLorentz.finite_wigner_inherited_turn_factorization`
 Tags: mathematical-physics, cubic-lattice, lorentz-invariance, wave-equations, dispersion
 MSC: 81T25, 35L05, 65M06
 -/

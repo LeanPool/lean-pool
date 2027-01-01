@@ -12,6 +12,7 @@ public import LeanPool.C19YoungInterference.Causality
 public import LeanPool.C19YoungInterference.CenteredEnergy
 public import LeanPool.C19YoungInterference.Experiment
 public import LeanPool.C19YoungInterference.Geometry
+public import LeanPool.C19YoungInterference.HelmholtzComparison
 public import LeanPool.C19YoungInterference.LocalDetector
 public import LeanPool.C19YoungInterference.LocalScreen
 public import LeanPool.C19YoungInterference.Native

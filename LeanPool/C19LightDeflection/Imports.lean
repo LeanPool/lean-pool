@@ -18,6 +18,7 @@ public import LeanPool.C19LightDeflection.FlightBalance
 public import LeanPool.C19LightDeflection.FlightCenter
 public import LeanPool.C19LightDeflection.FlightReturn
 public import LeanPool.C19LightDeflection.FullSupport
+public import LeanPool.C19LightDeflection.GlobalImpulse
 public import LeanPool.C19LightDeflection.LaunchData
 public import LeanPool.C19LightDeflection.NativeFalloff
 public import LeanPool.C19LightDeflection.Persistence

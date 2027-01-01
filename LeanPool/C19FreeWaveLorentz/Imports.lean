@@ -42,6 +42,8 @@ public import LeanPool.C19FreeWaveLorentz.PairedRotation
 public import LeanPool.C19FreeWaveLorentz.RelativeRemainder
 public import LeanPool.C19FreeWaveLorentz.RotationReadout
 public import LeanPool.C19FreeWaveLorentz.Submission
+public import LeanPool.C19FreeWaveLorentz.TauCetiBridge
+public import LeanPool.C19FreeWaveLorentz.ThomasWigner
 public import LeanPool.C19FreeWaveLorentz.VacuumFourierBasis
 public import LeanPool.C19FreeWaveLorentz.VacuumQuadratic
 public import LeanPool.C19FreeWaveLorentz.VacuumSectorChecks

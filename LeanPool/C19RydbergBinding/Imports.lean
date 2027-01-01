@@ -34,4 +34,5 @@ public import LeanPool.C19RydbergBinding.RegulatorBand
 public import LeanPool.C19RydbergBinding.RotatingEnergy
 public import LeanPool.C19RydbergBinding.SourceReadout
 public import LeanPool.C19RydbergBinding.Submission
+public import LeanPool.C19RydbergBinding.TauCetiCoulomb
 public import LeanPool.C19RydbergBinding.TrialSpectrum

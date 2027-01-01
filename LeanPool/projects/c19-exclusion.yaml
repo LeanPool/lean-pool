@@ -6,7 +6,9 @@ summary: At fixed momentum in either positive-energy Dirac copy, two weighted cu
   as a two-layer field diagnostic. At a positive time step, repeating a nonzero spin input gives a zero
   record and a nonzero matter difference from the one-launch control.
   No decision using only the history prepared from the summed word can reproduce the test for all equal-strength
-  inputs. This is an algebraic exclusion criterion with explicit limits on occupation interpretations.
+  inputs. The complete prepared native pair also meets the independently formalized exterior wedge
+  and Gram pairing criterion, with explicit positive-step live record witness. This is
+  an algebraic exclusion criterion with explicit limits on occupation interpretations.
 branch: mathematical physics
 entry_module: LeanPool.C19Exclusion
 authors:
@@ -22,7 +24,7 @@ license: MIT
 status: verified
 provenance: AI
 provenance_evidence: G. D. Partin directed the project. AI assistants wrote the Lean proofs and local
-  port.
+  port. The independent exterior Gram comparison uses owner revision 6dce4ed67688d95eb784eb740779ad33025a0b5c.
 main_declarations:
 - C19Bell.CornerPair.exchange
 - C19Bell.CornerPair.bonds
@@ -32,6 +34,11 @@ main_declarations:
 - C19Bell.DirectExclusion.comparison
 - C19Bell.Creation.no_exclusion
 - C19Bell.CornerPair.no_sum_decision
+- C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
+- C19Bell.TauCetiExclusion.fullGram_eq_det
+- C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
+- C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
+- C19Bell.TauCetiExclusion.explicit_rest_gram_witness
 main_results:
 - declaration: C19Bell.CornerPair.exchange
   informal: The two weighted cubical raises satisfy the standard exterior-creation anticommutation
@@ -60,6 +67,29 @@ main_results:
 - declaration: C19Bell.CornerPair.no_sum_decision
   informal: No predicate on a full free history prepared from the total word alone can recognize exactly
     the nonzero pair operators, even at fixed positive input size.
+- declaration: C19Bell.TauCetiExclusion.native_pair_iff_full_wedge_nonzero
+  informal: >-
+    At fixed native momentum and copy, a composed cubical pair operator is nonzero precisely
+    when the independent exterior two-vector of the complete native words is nonzero, for a
+    nonzero first input.
+- declaration: C19Bell.TauCetiExclusion.fullGram_eq_det
+  informal: >-
+    The independent sesquilinear exterior pairing on the complete native words is exactly their
+    two-by-two Hilbert Gram determinant.
+- declaration: C19Bell.TauCetiExclusion.native_pair_zero_iff_fullGram_zero
+  informal: >-
+    The native two-raise operator vanishes exactly when the independent Gram determinant
+    vanishes, for a nonzero first spin input.
+- declaration: C19Bell.TauCetiExclusion.native_record_iff_full_wedge_nonzero
+  informal: >-
+    At a positive native time step the actual ordered record is nonzero if and only if the
+    independent full exterior pair is nonzero; the signed record is not identified with a Gram
+    amplitude.
+- declaration: C19Bell.TauCetiExclusion.explicit_rest_gram_witness
+  informal: >-
+    At the explicit positive native rest-mode time step 1/19 and unit spin input, repeated
+    input has zero record and zero Gram pairing while the opposite-spin input freely evolves,
+    has a nonzero ordered record and positive Gram pairing.
 tags:
 - mathematical-physics
 - spin

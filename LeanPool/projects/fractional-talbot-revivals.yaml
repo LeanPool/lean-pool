@@ -30,6 +30,11 @@ main_declarations:
 - C19Talbot.even_nonzero_weight_count
 - C19Talbot.native_spatial_rational_revival
 - C19Talbot.native_spatial_quarter_revival
+- C19Talbot.tau_completed_square_center
+- C19Talbot.tau_odd_native_weight_phase
+- C19Talbot.tau_third_native_phase
+- C19Talbot.native_tau_odd_gauss_revival
+- C19Talbot.native_tau_odd_spatial_revival
 main_results:
 - declaration: C19Talbot.gaussWeight_odd_normSq
   informal: >-
@@ -48,6 +53,22 @@ main_results:
   informal: >-
     The carrier-removed amplitude of a fixed positive-frequency transverse packet approaches
     the eight quarter-revival translates at committed ticks with quadratic grid error.
+- declaration: C19Talbot.tau_completed_square_center
+  informal: The native reduced odd denominator has a unique completed-square centre in every residue
+    class, strengthening the accepted existence construction.
+- declaration: C19Talbot.tau_odd_native_weight_phase
+  informal: The full complex native Talbot coefficient equals the imported Gauss-sign phase and uniquely
+    determined completed-square shift, reusing the accepted square completion and character sum.
+- declaration: C19Talbot.tau_third_native_phase
+  informal: Concrete reduced third revival has an identified complex shift coefficient and strictly
+    positive intensity.
+- declaration: C19Talbot.native_tau_odd_gauss_revival
+  informal: Actual stable forward native tick packet revival converges to coherent translates with
+    the independently evaluated complex Gauss-sign weights, under the original fixed-band and fine-grid
+    assumptions.
+- declaration: C19Talbot.native_tau_odd_spatial_revival
+  informal: The actual three-dimensional native packet obeys the same quadratic grid error rate with
+    products of independently evaluated complex Gauss-sign weights.
 tags:
 - mathematical-physics
 - quantum-dynamics

@@ -6,6 +6,7 @@ Authors: G. D. Partin
 module
 
 public import LeanPool.C19QuantumSpeedLimit.Resonance
+public import LeanPool.C19QuantumSpeedLimit.FubiniStudyBridge
 meta import LeanPoolLinters.Challenge
 
 /-! # Exact orthogonalization and distinguishability on a cubic lattice -/
@@ -53,3 +54,35 @@ public theorem problem_fixed_tick_zero :
         p = 1 / 2 ∧ ∃ m : ℤ, (n : ℝ) * (tickAngle h B - tickAngle h A) =
           (2 * m + 1) * Real.pi :=
   C19SpeedLimit.fixed_tick_pair_zero_iff
+
+/-- The native phase generator has independently defined Fubini–Study squared speed equal to its
+frequency variance divided by π. -/
+public theorem problem_native_phase_fubiniStudy_variance :
+    ∀ {ι : Type*} [Fintype ι] (a : ι → ℂ) (ω : ι → ℝ), (∑ j, Complex.normSq (a j) = 1) →
+      Real.pi * (TauCeti.fubiniStudyHermitian ℂ (modalHilbertState a)
+        (modalPhaseTangent a ω) (modalPhaseTangent a ω)).re = variance (fun j => Complex.normSq (a
+          j)) ω :=
+  C19SpeedLimit.native_phase_fubiniStudy_variance
+
+/-- The same native tick overlap obeys the projective speed bound expressed using the imported
+Fubini–Study metric. -/
+public theorem problem_native_packet_fubiniStudy_angle :
+    ∀ (L : ℕ) [NeZero L] {h : ℝ}, StableBand h →
+      ∀ (a : PacketMode L → ℂ), (∑ k, Complex.normSq (a k) = 1) →
+      ∀ n : ℕ, Real.arccos ‖nativeOverlap L (packet L h a 0) (packet L h a n)‖ ≤
+        ((n : ℝ) * h) * Real.sqrt (Real.pi * (TauCeti.fubiniStudyHermitian ℂ (modalHilbertState a)
+          (modalPhaseTangent a (fun k => frequency h (packetRates L k)))
+          (modalPhaseTangent a (fun k => frequency h (packetRates L k)))).re) :=
+  C19SpeedLimit.native_packet_fubiniStudy_angle
+
+/-- The actual native period-four packet attains the imported projective speed bound and first
+becomes orthogonal at tick four. -/
+public theorem problem_four_tick_fubiniStudy_witness :
+    ∃ h, StableBand h ∧
+      nativeOverlap 4 (packet 4 h edgePacket 0) (packet 4 h edgePacket 4) = 0 ∧
+      (4 : ℝ) * h * Real.sqrt (Real.pi * (TauCeti.fubiniStudyHermitian ℂ
+        (modalHilbertState edgePacket)
+        (modalPhaseTangent edgePacket (fun k => frequency h (packetRates 4 k)))
+        (modalPhaseTangent edgePacket (fun k => frequency h (packetRates 4 k)))).re) = Real.pi / 2 ∧
+      ∀ n : ℕ, n < 4 → nativeOverlap 4 (packet 4 h edgePacket 0) (packet 4 h edgePacket n) ≠ 0 :=
+  C19SpeedLimit.four_tick_fubiniStudy_witness
