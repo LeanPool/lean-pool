@@ -30,8 +30,9 @@ main_results:
     is nonnegative and has greatest lower bound zero.
 - declaration: C19Landau.receiver_band_trichotomy
   informal: >-
-    Each positive pitch has exactly one receiver sign, with zero confined
-    to the unique crossing on the specified medium.
+    For every receiver speed above the critical speed and every positive
+    pitch, the receiver frequency is negative below its unique crossing,
+    zero at it, and positive above it on the specified medium.
 tags:
 - mathematical-physics
 - spectral-theory
