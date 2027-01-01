@@ -4,11 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
 
-module
-
-public import LeanPool.C19Gouy.Witness
-public import LeanPool.C19Gouy.TauCetiBridge
-
 /-!
 # Gouy phase of a freely diffracting Gaussian wave packet
 
@@ -17,10 +12,16 @@ Authors: G. D. Partin
 Status: verified
 Main declarations: `Gouy.native_gouy_limit`, `Gouy.certified_window_angle`,
   `Gouy.explicit_one_axis_tick`, `Gouy.explicit_two_axis_tick`,
-  `Gouy.native_gouy_to_tauceti_center`, `Gouy.native_gouy_to_tauceti_angle`
+  `Gouy.tauGaussianRepresentative_existsUnique`, `Gouy.native_gouy_to_tauceti_center`,
+  `Gouy.native_gouy_to_tauceti_angle`, `Gouy.native_tauceti_one_spreading_witness`
 Tags: mathematical-physics, quantum-dynamics, fourier-analysis
 MSC: 81Q05, 39A14
 -/
+
+module
+
+public import LeanPool.C19Gouy.Witness
+public import LeanPool.C19Gouy.TauCetiBridge
 
 /-! ## Upstream MIT notice
 
