@@ -4,8 +4,9 @@
 # Usage: scripts/lake-cache-get.sh [--max-revs=N] [TARGET...]
 #
 # With targets, such as `LeanPool.RowlandPrimes.Imports`, it downloads only what
-# they need and builds them. Without, it downloads the whole pool (about 6 GB),
+# they need and builds them. Without, it downloads the whole pool (about 7 GB),
 # and `lake build` then unpacks what it needs instead of compiling it.
+# The whole pool takes about 130 GB unpacked.
 #
 # Run it from a Lean Pool checkout, or from a project that depends on Lean Pool,
 # as `.lake/packages/lean-pool/scripts/lake-cache-get.sh`. It fetches
