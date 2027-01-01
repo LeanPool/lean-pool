@@ -69,12 +69,12 @@ main_declarations:
 main_results:
   - declaration: LeanPool.DiscreteSoliton.amplitude_width_sym
     informal: >-
-      For gamma ≠ 0, a nonzero symmetric stationary amplitude satisfies gamma*A^2 = mu + C
+      For gamma ≠ 0 and A ≠ 0, a symmetric stationary amplitude satisfies gamma*A^2 = mu + C
       and has squared amplitude (mu + C)/gamma. The theorem also gives its dependence on
       coupling.
   - declaration: LeanPool.DiscreteSoliton.antisym_branch
     informal: >-
-      A nonzero antisymmetric stationary amplitude satisfies gamma*A^2 = mu - C.
+      For A ≠ 0, an antisymmetric stationary amplitude satisfies gamma*A^2 = mu - C.
       At fixed nonzero amplitude, the two branch frequencies differ by 2*C.
   - declaration: LeanPool.DiscreteSoliton.focusing_existence_regime
     informal: >-
@@ -95,8 +95,8 @@ main_results:
       difference witnesses satisfying the two specified square equations.
   - declaration: LeanPool.DiscreteSoliton.geometric_tail_linear
     informal: >-
-      For nonzero initial amplitude, the geometric profile solves the linear equation
-      exactly when its ratio obeys mu*r = -C*(1+r^2). At zero ratio this requires zero coupling.
+      For A ≠ 0 and arbitrary ratio r, the geometric profile solves the linear equation
+      exactly when its ratio obeys mu*r = -C*(1+r^2). At r = 0 this requires zero coupling.
   - declaration: LeanPool.DiscreteSoliton.tail_band_exclusion
     informal: >-
       For positive coupling, a decaying solution to the linear ratio equation forces the
