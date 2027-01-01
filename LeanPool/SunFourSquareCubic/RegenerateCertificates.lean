@@ -494,7 +494,7 @@ private def treeFingerprint (source : String) (helpers masks : Std.HashMap Strin
   IO.ofExcept (treeFingerprintResult source helpers masks)
 
 private def compareGeneratedTree (name source layout : String)
-    (helpers masks : Std.HashMap String String) : IO Unit := do
+    (helpers masks : Std.HashMap String String) (strict : Bool := false) : IO Unit := do
   let sourceTokens := treeLexemes source
   let isTree := match sourceTokens.toList with
     | "(" :: "." :: constructor :: _ =>
@@ -502,15 +502,25 @@ private def compareGeneratedTree (name source layout : String)
     | _ => false
   if !isTree then
     return
-  let .ok expected := treeFingerprintResult source {} {} | return
-  let .ok actual := treeFingerprintResult layout helpers masks | return
-  if actual != expected then
-    let mut index := 0
-    while index < min actual.size expected.size && actual[index]! == expected[index]! do
-      index := index + 1
-    let expectedValue := expected[index]?.getD "<end>"
-    let actualValue := actual[index]?.getD "<end>"
-    throw (IO.userError s!"Generated tree order differs in {name} at {index}: expected {expectedValue}, actual {actualValue}")
+  match treeFingerprintResult source {} {}, treeFingerprintResult layout helpers masks with
+  | .ok expected, .ok actual =>
+      if actual != expected then
+        let mut index := 0
+        while index < min actual.size expected.size && actual[index]! == expected[index]! do
+          index := index + 1
+        let expectedValue := expected[index]?.getD "<end>"
+        let actualValue := actual[index]?.getD "<end>"
+        throw (IO.userError s!"Generated tree order differs in {name} at {index}: expected {expectedValue}, actual {actualValue}")
+  | expectedResult, actualResult =>
+      if strict then
+        let expected := match expectedResult with
+          | .error message => message
+          | .ok _ => ""
+        let actual := match actualResult with
+          | .error message => message
+          | .ok _ => ""
+        if !expected.isEmpty || !actual.isEmpty then
+          throw (IO.userError s!"Could not compare generated tree {name}: {expected}; {actual}")
 
 private def convert (moduleName : String) (templates : Array System.FilePath)
     (bindings : Std.HashMap String String) :
@@ -634,6 +644,10 @@ private def render (converted : ConvertedModule) (masks : Std.HashMap String Str
         result := result.push contents
   return (String.intercalate "\n" result.toList, maskCount)
 
+private def certificateMaskCount (masks : Std.HashMap String String) : Nat :=
+  masks.toArray.foldl (fun total (key, _) =>
+    if key.startsWith "certificate" then total + 1 else total) 0
+
 private def familyModules (name : String) : Bool :=
   ["Geo", "Cut", "Moves", "Layers", "Done", "FacesFamily"].any fun startText =>
     name.startsWith ("A273568Quad" ++ startText)
@@ -681,7 +695,8 @@ private def regenerateModule (source : System.FilePath) (templates output : Syst
     if contents != (← IO.FS.readFile item.file) then
       drift := drift.push name
     count := count + renderedMasks
-  require (count == masks.size) s!"Missing mask definitions in {name}"
+  let expected := certificateMaskCount masks
+  require (count == expected) s!"Missing mask definitions in {name}: rendered {count}, expected {expected}"
   require drift.isEmpty s!"Regenerated files differ: {String.intercalate ", " drift.toList}"
   if name.startsWith "A273568QuadLayers" then
     writeLayerIndex name bindings.size (templates / file) (output / file)
@@ -855,8 +870,14 @@ private def panelFile (file output : System.FilePath) (data proofs : Std.HashMap
 
 private def tripleFile (file output : System.FilePath)
     (data proofs : Std.HashMap String String) : IO Unit := do
+  let blocks := sections (← IO.FS.readFile file)
+  let mut helperLayouts : Std.HashMap String String := {}
+  for block in blocks do
+    if let .binding helper contents := block then
+      let (_, layout) ← bindingParts contents
+      helperLayouts := helperLayouts.insert helper layout
   let mut rendered := #[]
-  for block in sections (← IO.FS.readFile file) do
+  for block in blocks do
     match block with
     | .binding name definition =>
       if generatedHelper name then
@@ -867,6 +888,7 @@ private def tripleFile (file output : System.FilePath)
         rendered := rendered.push definition
         continue
       let some raw := data[name]? | throw (IO.userError s!"Missing original triple tree {name}")
+      compareGeneratedTree name raw layout helperLayouts {} true
       rendered := rendered.push (header ++
         (← restoreTree 'o' name (treeTokens 'o' raw) layout))
     | .proof name proof =>
@@ -1025,6 +1047,43 @@ private def kernelCheck (contents : String) : IO String := do
     s!"Changed kernel replay in {statement.take 70}"
   return statement ++ ":=" ++ spacing ++ "decide +kernel" ++ suffix
 
+private def statementTokens (source : String) : Array String := Id.run do
+  let mut result := #[]
+  let mut current := ""
+  for character in source do
+    if wordCharacter character then
+      current := current.push character
+    else
+      if !current.isEmpty then
+        result := result.push current
+        current := ""
+      if !character.isWhitespace then
+        result := result.push character.toString
+  if !current.isEmpty then
+    result := result.push current
+  result
+
+private def statementMap (source : String) : IO (Std.HashMap String (Array String)) := do
+  let mut result := {}
+  for block in sections source do
+    if let .proof name contents := block then
+      let (statement, _) ← proved contents
+      result := result.insert name (statementTokens statement)
+  return result
+
+private def statementMatches (expected actual : Array String) : Bool :=
+  expected == actual
+
+private def mutateStatement (source : String) : Option String :=
+  let rec visit (accum : List Char) : List Char → Option String
+    | [] => none
+    | character :: rest =>
+        if character.isDigit then
+          let replacement := if character == '0' then '1' else '0'
+          some (String.ofList (accum.reverse ++ replacement :: rest))
+        else visit (character :: accum) rest
+  visit [] source.toList
+
 private def restoreValues (file output : System.FilePath) (values : Std.HashMap String String)
     (proof : String → String → IO String := retainProof) : IO Unit := do
   let source ← IO.FS.readFile file
@@ -1078,14 +1137,34 @@ private def packedProof (parameter : Nat) (name _contents : String) : IO String 
 
 private def rangeFiles (upstream templates output : System.FilePath) : IO Nat := do
   let source ← IO.FS.readFile (upstream / "A273568Data.lean")
-  let requiredStatements := #[
-    "theorem computed : packed7 = make 917504 554 501 2 8",
-    "theorem packed1_checked", "theorem packed3_checked", "theorem packed5_checked",
-    "theorem packed7_checked", "theorem check0", "theorem check1", "theorem check2",
-    "theorem check3"]
-  for statement in requiredStatements do
-    require ((source.splitOn statement).length > 1)
-      s!"Missing pinned range declaration: {statement}"
+  let sourceStatements ← statementMap source
+  let requiredNames := #[
+    "computed", "packed1_checked", "packed3_checked", "packed5_checked", "packed7_checked",
+    "check0", "check1", "check2", "check3"]
+  let templateFiles := #[
+    templates / "A273568Data.lean",
+    templates / "A273568DataPacked1.lean", templates / "A273568DataPacked3.lean",
+    templates / "A273568DataPacked5.lean", templates / "A273568DataPacked7.lean",
+    templates / "A273568DataCheck0.lean", templates / "A273568DataCheck1.lean",
+    templates / "A273568DataCheck2.lean", templates / "A273568DataCheck3.lean"]
+  let mut templateStatements : Std.HashMap String (Array String) := {}
+  for file in templateFiles do
+    let statements ← statementMap (← IO.FS.readFile file)
+    for (name, statement) in statements.toArray do
+      templateStatements := templateStatements.insert name statement
+  for name in requiredNames do
+    let some expected := sourceStatements[name]?
+      | throw (IO.userError s!"Missing pinned range declaration: theorem {name}")
+    let some actual := templateStatements[name]?
+      | throw (IO.userError s!"Missing range theorem in templates: {name}")
+    require (statementMatches expected actual)
+      s!"Changed pinned range statement: {name}"
+  let some packedStatement := templateStatements["packed1_checked"]?
+    | throw (IO.userError "Missing packed1_checked for negative replay")
+  let some altered := mutateStatement (String.intercalate " " packedStatement.toList)
+    | throw (IO.userError "Could not mutate packed1_checked for negative replay")
+  require (!statementMatches packedStatement (statementTokens altered))
+    "Negative range replay accepted an altered theorem statement"
   let radials := (Array.range 3).map (radialMask · 554)
   let names := #["certifiedRadialZero", "certifiedRadialOne", "certifiedRadialTwo"]
   let radialValues := (Array.range names.size).foldl (fun result index =>
@@ -1176,7 +1255,8 @@ private def plainParts (name : String) (files : Array IO.FS.DirEntry)
   let parts := (keyed.map (·.path)).push index
   let (converted, masks) ← convert name parts data
   let totals ← converted.mapM fun item => emitPlain item.file output item masks
-  require (totals.foldl (· + ·) 0 == masks.size) s!"Missing packed masks in {name}"
+  require (totals.foldl (· + ·) 0 == certificateMaskCount masks)
+    s!"Missing packed masks in {name}"
   if !keyed.isEmpty then
     let source ← IO.FS.readFile index
     let numbered := keyed.filter fun entry =>
