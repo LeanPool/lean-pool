@@ -52,6 +52,10 @@ href="{ROOT}LeanPool/Demo/Section/Part.html#Demo.f'"><span class="name">f'</span
 # The same page as doc-gen writes it since Lean 4.37, through Lean's HTML printer:
 # an element without an end tag is closed in its start tag.
 SELF_CLOSED = re.sub(r"<(meta|link|input)\b([^<>]*)></\1>", r"<\1\2/>", DOCUMENT)
+# That printer escapes only `&` and `"` in a value, so names keep their brackets.
+BRACKETS = re.sub(
+    r'="[^"]*"', lambda value: value[0].replace("&lt;", "<"), SELF_CLOSED
+).replace('id="Demo.f\'"', 'id="Demo.«term_<_»"')
 # `Lean.Html.isVoidElement`: the elements that printer closes this way.
 VOID = "area base br col embed hr img input link meta param source track wbr".split()
 
@@ -131,6 +135,21 @@ def test_self_closed_page_shortens_to_the_same_bytes() -> None:
     assert compact_page(PAGE, SELF_CLOSED.encode()) == compact_page(
         PAGE, DOCUMENT.encode()
     )
+
+
+def test_brackets_in_quoted_values_are_kept() -> None:
+    """A page with notation such as `a < b` has `<` in its ids and addresses."""
+    content = BRACKETS.encode()
+    assert content.count(b"<") > len(documentation_pages.TAG.findall(content))
+    short = compact_page(PAGE, content)
+    assert b'id="Demo.\xc2\xabterm_<_\xc2\xbb"' in short
+    assert b'href="../Other.html#Demo.\xc2\xaba < b\xc2\xbb"' in short
+    expected = Document(PAGE, content).parts
+    links = [part for part in expected if part[0] == "link"]
+    (prefetch,) = [link for link in links if ("rel", "prefetch") in link[1]]
+    expected.remove(prefetch)
+    assert Document(PAGE, short).parts == expected
+    assert compact_page(PAGE, short) == short
 
 
 @pytest.mark.parametrize("name", [*VOID, "BR", "Meta"])
@@ -264,7 +283,12 @@ def test_quotes_go_only_where_html_allows(attribute: str, expected: str) -> None
         ("<html><metadata/></html>", "unknown markup at byte 6"),
         ('<html><svg><path d="M0 0"/></svg></html>', "unknown markup at byte 11"),
         ("<html><br/ ></html>", "unknown markup at byte 6"),
-        ('<html><a href="x<y">z</a></html>', "unknown markup at byte 6"),
+        ("<html><a href=x<y>z</a></html>", "unknown markup at byte 6"),
+        # A bracket in a quoted value is read; one in the text beside it is not.
+        ('<html><a href="x<y">z</a> < </html>', "unknown markup at byte 26"),
+        ('<html> < <a href="x<y">z</a></html>', "unknown markup at byte 7"),
+        ('<html><a href="x<y">z</a></html><', "unknown markup at byte 32"),
+        ('<html><a title="x<y" <b>z</b></a></html>', "unknown markup at byte 6"),
         ('<html><p class="open></p></html>', "unknown markup at byte 6"),
         ('<html><script>f("<b>")</script></html>', "unknown text in <script>"),
         ("<html><body><p>cut", "not a complete page"),
@@ -303,7 +327,9 @@ def test_unreadable_page_stops_the_whole_site(tmp_path: Path) -> None:
     assert (tmp_path / "LeanPool/B.html").read_text() == "<html><!doctype html></html>"
 
 
-def test_every_tag_match_holds_one_opening_bracket() -> None:
-    """Counting `<` proves a page was read in full only while this holds."""
-    for tag in documentation_pages.TAG.finditer(DOCUMENT.encode()):
-        assert tag[0].count(b"<") == 1
+def test_tags_hold_further_brackets_only_in_quoted_values() -> None:
+    """Passing over the brackets inside a tag hides no markup only while this holds."""
+    tags = [tag[0] for tag in documentation_pages.TAG.finditer(BRACKETS.encode())]
+    assert any(tag.count(b"<") > 1 for tag in tags)
+    for tag in tags:
+        assert re.sub(rb"\"[^\"]*\"|'[^']*'", b"", tag).count(b"<") == 1

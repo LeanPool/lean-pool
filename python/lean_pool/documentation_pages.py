@@ -17,7 +17,9 @@ address. Only these spellings change:
   SVG or MathML keeps it, because there the slash does close the element.
 
 Since Lean 4.37 doc-gen renders through Lean's own HTML printer, which writes that
-slash; before, it wrote the end tags. Both spellings are read.
+slash; before, it wrote the end tags. That printer also leaves `<` as it is in a
+quoted value, as in the address of a notation (`id="Demo.«term_<_»"`), where doc-gen
+wrote `&lt;`. Both spellings are read.
 
 doc-gen's scripts do not depend on them. They build links from the `SITE_ROOT`
 constant, which stays, and otherwise read resolved addresses or follow a link.
@@ -43,7 +45,7 @@ LOGGER = logging.getLogger(__name__)
 SPACE = rb"[ \t\n\f\r]"
 ATTRIBUTE = (
     rb"([^\x00-\x20\"'<>/=]++)"
-    rb"(?:=(?:\"([^\"<]*+)\"|'([^'<]*+)'|([^\x00-\x20\"'<>=`]++)))?+"
+    rb"(?:=(?:\"([^\"]*+)\"|'([^']*+)'|([^\x00-\x20\"'<>=`]++)))?+"
 )
 ATTRIBUTES = re.compile(SPACE + rb"++" + ATTRIBUTE)
 ATTRIBUTE_LIST = rb"(?:" + SPACE + rb"++" + ATTRIBUTE + rb")*+"
@@ -58,8 +60,8 @@ START_TAG = (
 )
 VOID_ATTRIBUTES = rb"(?P<void_attributes>" + ATTRIBUTE_LIST + rb")"
 SELF_CLOSED_TAG = rb"<(?P<void>" + VOID + rb")" + VOID_ATTRIBUTES + SPACE + rb"*+/>"
-# Every match holds exactly one `<`, which is what lets `compact_page` tell a
-# page read in full from one with markup it does not know.
+# A match starts with `<` and can hold more of them only in quoted values. Any
+# other `<` of a page is markup this module does not know (`unread_markup`).
 TAG = re.compile(END_TAG + rb"|" + START_TAG + rb"|" + SELF_CLOSED_TAG)
 # Inside these elements a start tag's slash closes any element, a void one too.
 FOREIGN_CONTENT = re.compile(rb"<(?i:svg|math)(?:" + SPACE + rb"|[/>])")
@@ -170,6 +172,17 @@ class Tags(dict[bytes, bytes]):
         return relative_path(self.directory, target) + suffix
 
 
+def unread_markup(content: bytes) -> int | None:
+    """Return the position of the first `<` outside every known tag, if any."""
+    end = 0
+    for tag in TAG.finditer(content):
+        if (position := content.find(b"<", end, tag.start())) >= 0:
+            return position
+        end = tag.end()
+    position = content.find(b"<", end)
+    return position if position >= 0 else None
+
+
 def compact_page(page: str, content: bytes) -> bytes:
     """Return the shortest spelling of one page.
 
@@ -182,14 +195,12 @@ def compact_page(page: str, content: bytes) -> bytes:
     """
     tags = Tags(page.encode(), bool(FOREIGN_CONTENT.search(content)))
     short, count = TAG.subn(lambda match: tags[match[0]], content)
-    if count != content.count(b"<"):
-        position = next(
-            found.start()
-            for found in re.finditer(b"<", content)
-            if not TAG.match(content, found.start())
-        )
-        excerpt = content[position : position + 80].decode(errors="replace")
-        raise PageError(f"{page}: unknown markup at byte {position}: {excerpt!r}")
+    # As many tags as brackets is a page read in full. Only the few pages with a
+    # bracket in a quoted value need the second look.
+    unread = None if count == content.count(b"<") else unread_markup(content)
+    if unread is not None:
+        excerpt = content[unread : unread + 80].decode(errors="replace")
+        raise PageError(f"{page}: unknown markup at byte {unread}: {excerpt!r}")
     if text := UNREADABLE_TEXT.search(content):
         raise PageError(f"{page}: unknown text in <{text[1].decode()}>")
     if not content.startswith(b"<html") or not content.rstrip().endswith(b"</html>"):
