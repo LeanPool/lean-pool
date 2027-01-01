@@ -19,7 +19,7 @@ open LeanDirac
 noncomputable section
 
 /-- Signed integer triple corresponding to one actual periodic Fourier mode. -/
-def signedIntegerLabel (L : ℕ) [NeZero L]
+def signedIntegerLabel (L : ℕ)
     (label : PeriodicCubicMomentum L) : Fin 3 → ℤ :=
   fun axis => (label axis).valMinAbs
 

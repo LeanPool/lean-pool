@@ -20,14 +20,14 @@ noncomputable section
 
 /-- Physical momentum readout of Mathlib's signed finite Fourier label, in
 a box whose measured length is supplied as an explicit scale convention. -/
-def physicalSignedMomentum (L : ℕ) [NeZero L]
+def physicalSignedMomentum (L : ℕ)
     (boxLength : ℝ) (label : PeriodicCubicMomentum L) : LatticeMomentum :=
   fun axis => 2 * Real.pi * ((label axis).valMinAbs : ℝ) / boxLength
 
 /-- The predicted continuum spatial stiffness of the same signed integer
 label. Its coefficient 12 is the C19 weighted second moment already proved
 in Core, and the finite mode estimate below must approach this quantity. -/
-def continuumBoxStiffness (L : ℕ) [NeZero L]
+def continuumBoxStiffness (L : ℕ)
     (boxLength : ℝ) (label : PeriodicCubicMomentum L) : ℝ :=
   12 * (2 * Real.pi / boxLength) ^ 2 *
     (((label 0).valMinAbs : ℝ) ^ 2 +

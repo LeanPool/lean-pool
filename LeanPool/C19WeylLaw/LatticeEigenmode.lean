@@ -62,6 +62,7 @@ theorem normSq_unit_difference (z : ℂ) (hz : Complex.normSq z = 1) :
     nlinarith
   · simp [Complex.normSq, Complex.mul_im]
 
+/-- Reversal is an involutive equivalence of the weighted C19 bonds. -/
 def reverseEquiv : C19Neighbor ≃ C19Neighbor where
   toFun := c19Reverse
   invFun := c19Reverse

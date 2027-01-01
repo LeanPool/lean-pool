@@ -19,14 +19,14 @@ open LeanDirac
 noncomputable section
 
 /-- Map an integer triple into the finite periodic Fourier label set. -/
-def embeddedIntegerLabel (L : ℕ) [NeZero L]
+def embeddedIntegerLabel (L : ℕ)
     (integerLabel : Fin 3 → ℤ) : PeriodicCubicMomentum L :=
   fun axis => (integerLabel axis : ZMod L)
 
 
 /-- A period more than twice the magnitude of every integer coordinate puts
 the fixed label in the signed principal Fourier chart. -/
-theorem integer_label_chart_of_large_period (L : ℕ) [NeZero L]
+theorem integer_label_chart_of_large_period (L : ℕ)
     (integerLabel : Fin 3 → ℤ)
     (hlarge : ∀ axis, 2 * (integerLabel axis).natAbs < L) :
     ∀ axis, -(L : ℤ) < 2 * integerLabel axis ∧

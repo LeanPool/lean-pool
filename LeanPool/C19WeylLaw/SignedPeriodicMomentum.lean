@@ -20,7 +20,7 @@ open LeanDirac
 noncomputable section
 
 /-- The signed real momentum chart of a finite periodic Fourier label. -/
-def signedPeriodicMomentum (L : ℕ) [NeZero L]
+def signedPeriodicMomentum (L : ℕ)
     (label : PeriodicCubicMomentum L) : LatticeMomentum :=
   fun axis => 2 * Real.pi * ((label axis).valMinAbs : ℝ) / L
 
@@ -50,7 +50,7 @@ theorem signed_periodic_principal (L : ℕ) [NeZero L]
 
 /-- The reciprocal-lattice turn that changes the usual residue chart into
 Mathlib's signed representative, independently in each cube axis. -/
-def signedRepresentativeTurns (L : ℕ) [NeZero L]
+def signedRepresentativeTurns (L : ℕ)
     (label : PeriodicCubicMomentum L) : Fin 3 → ℤ :=
   fun axis => if (label axis).val ≤ L / 2 then 0 else -1
 

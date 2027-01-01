@@ -53,7 +53,7 @@ theorem finite_symbol_zero_label (L : ℕ) [NeZero L]
   simpa using hstd
 
 /-- The zero periodic label has zero exact native stiffness. -/
-theorem finite_zero_label_symbol (L : ℕ) [NeZero L] :
+theorem finite_zero_label_symbol (L : ℕ) :
     c19TransportSymbol
       (periodicQuantizedMomentum L (0 : PeriodicCubicMomentum L)) = 0 := by
   have hmomentum :
