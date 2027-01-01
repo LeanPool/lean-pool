@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Ordered spatial Weyl law for the C19 cubic-lattice symbol
+  description: >-
+    The action-derived finite periodic C19 Fourier count agrees at every fixed
+    off-spectrum threshold with the complete three-dimensional continuum
+    comparison count after sufficient lattice refinement. An ordered
+    large-radius limit gives the spatial coefficient 4 pi/3 for one scalar
+    Fourier character per integer label. The refinement threshold may depend
+    on radius; measured-frequency and simultaneous limits are not established.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 35P20
+  - 81Q20
+sources:
+- title: LeanWeylLawDerivation
+  id: https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572
+  relationship: other
+  note: Original MIT-licensed formalization at owner commit 13063629696e6d0a0c5f9f018037ecb3d1456572.
+related_formalizations:
+- name: LeanPool C19Core
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
+  relationship: other
+  note: Accepted native action, geometry and C19 Fourier symbol.
+- name: LeanPool LatticeDiracDerivation
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/LatticeDiracDerivation
+  relationship: other
+  note: Accepted periodic Hessian and Fourier-label basis used by the count.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WeylC19.arbitrarily_large_off_spectrum_radius
+  - declaration: WeylC19.ordered_native_spatial_weyl
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the investigation and selected the mathematical target.
+review:
+  status: Owner Lean build and axiom audit passed
+  notes: Independent LeanPool review is pending.
