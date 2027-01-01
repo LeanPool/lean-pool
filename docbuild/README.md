@@ -8,7 +8,10 @@ of its own, because GitHub starts this repository's scheduled workflows many hou
 late (20 hours on December 2, 2026).
 Maintainers can also dispatch that workflow manually. Publication never runs on a
 PR, merge group or ordinary push. The independent `Documentation preflight`
-check still validates workspace compatibility and generated indexes.
+check still validates workspace compatibility and generated indexes. On a change
+to the toolchain, a dependency pin, `docbuild/` or the publisher it also compiles
+the pinned doc-gen and publishes one small project with the commands of the daily
+run, from analysis to the validated site (see [Toolchain upgrades](#toolchain-upgrades)).
 
 A missed dispatch creates no workflow run, so it does not show under Actions. It
 shows in three places: `lean-pool-documentation.service` is in the failed state on
@@ -43,8 +46,25 @@ The pinned doc-gen fork implements interproject linking from upstream
 receive full analysis and HTML pages. Mathlib and Lean references link to hosted
 Mathlib documentation; Tau Ceti references link to its own documentation. These
 sites may describe a different dependency revision, so declaration links use
-their name resolver. Toolchain upgrades must select a compatible doc-gen revision
-as well as updating the nested manifest.
+their name resolver.
+
+## Toolchain upgrades
+
+A toolchain upgrade must select a doc-gen revision that compiles under the new
+toolchain, as well as updating the nested manifest: set `rev` in
+[`lakefile.toml`](lakefile.toml) to a commit of the fork's `interproject-linking`
+branch that targets the new Lean version, and run `lake update doc-gen4` here.
+The first publication on Lean 4.37 (January 1, 2027) failed because the
+migration had kept a doc-gen that no longer compiled; the doc-gen that did
+compile wrote its pages and its search link in a spelling the publisher did not
+read.
+
+`Documentation preflight` now finds both in the pull request. It builds the
+pinned doc-gen, then keeps the smallest project that needs Mathlib alone in the
+working tree (`python -m lean_pool.documentation sample` names it) and runs
+`prepare`, `batch` and `render` on that pool of one project. A page or a search
+link that the publisher cannot read fails there as it would in the daily run.
+What the check cannot show is a problem that only a particular module has.
 
 The runtime discovers every local module directly. It never modifies the empty
 production `LeanPool.lean` or loads an import-all Lean environment. After local

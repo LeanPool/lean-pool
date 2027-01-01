@@ -91,10 +91,12 @@ function mergeParts(parts) {
   return data;
 }
 """
+# doc-gen wrote an end tag for the link up to Lean 4.36. Since 4.37 it renders
+# through Lean's HTML printer, which closes the link in its start tag.
 PREFETCH = re.compile(
     r'<link rel="(?:prefetch|preload)" href="[^"<>]*/'
     + re.escape(SEARCH_DATA)
-    + r'" as="image"></link>'
+    + r'" as="image"(?:></link>|/>)'
 )
 REFERENCE = re.compile(r"<[^<>]*" + re.escape(SEARCH_DATA))
 

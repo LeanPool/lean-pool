@@ -83,6 +83,8 @@ ENVIRONMENT = "import json, os; print(json.dumps(dict(os.environ)))"
 TOOLCHAIN_ROOTS = frozenset({"Init", "Std", "Lean", "Lake"})
 COMPILED = Path(".lake/build/lib/lean")
 IR = Path(".lake/build/ir")
+# Import roots that the Mathlib cache does not supply compiled.
+SAMPLE_EXCLUDES = frozenset({"LeanPool", "TauCeti"})
 LINK_POLICY = (
     "DOCGEN_LOCAL_MODULE_ROOTS",
     "DOCGEN_DEPS_DOCS_URL",
@@ -132,6 +134,39 @@ def project_of(module: str) -> str:
     """Group `LeanPool.<Project>...` modules; the empty library root is its own."""
     parts = module.split(".")
     return parts[1] if len(parts) > 1 else ""
+
+
+def sample_project(root: Path) -> str:
+    """Name the smallest project that builds from the Mathlib cache alone.
+
+    `Documentation preflight` documents this one project from analysis to the
+    validated site, with the pinned doc-gen and toolchain of the change under
+    review. A project that imports Tau Ceti or another project would have that
+    compiled first, so such a project is passed over.
+
+    Raises:
+        ValueError: No project imports only Mathlib and the toolchain.
+    """
+    sources = module_sources(root)
+    modules: dict[str, list[str]] = {}
+    for name in sources:
+        if project := project_of(name):
+            modules.setdefault(project, []).append(name)
+    sizes = {
+        project: sum(sources[name].stat().st_size for name in names)
+        for project, names in modules.items()
+    }
+    for project in sorted(sizes, key=lambda project: (sizes[project], project)):
+        imports = {
+            item
+            for name in modules[project]
+            for line in IMPORTS.findall(code_view(sources[name].read_text()))
+            for item in line.split()
+        }
+        outside = imports.difference(modules[project])
+        if not any(item.split(".")[0] in SAMPLE_EXCLUDES for item in outside):
+            return project
+    raise ValueError("no project imports only Mathlib and the toolchain")
 
 
 def local_imports(root: Path, module: str, modules: set[str]) -> set[str] | None:
@@ -877,20 +912,47 @@ def validate_site(root: Path) -> None:
             raise ValueError(f"unexpected dependency documentation: {name}")
 
 
+def require_every_project(root: Path) -> None:
+    """Refuse a site that leaves any project out.
+
+    The daily run may publish without a few projects. `Documentation preflight`
+    publishes a single one: left out, it would leave a site with no module page,
+    and every check of the pages would pass over nothing.
+
+    Raises:
+        ValueError: The checkpoint leaves a project out.
+    """
+    if left_out := undocumented_projects(root):
+        reasons = "; ".join(
+            f"{project}: {record['reason']}"
+            for project, record in sorted(left_out.items())
+        )
+        raise ValueError(f"projects left out of the documentation: {reasons}")
+
+
 def main() -> None:
     """Expose preparation, bounded analysis and complete-site rendering commands."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "batch", "render", "validate"))
+    parser.add_argument(
+        "command", choices=("prepare", "batch", "render", "validate", "sample")
+    )
     parser.add_argument("--repo", type=Path, default=Path("."))
     parser.add_argument("--lake", default="lake")
     parser.add_argument("--seconds", type=float, default=5400)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--workers", type=int, default=ANALYZERS)
+    parser.add_argument(
+        "--every-project",
+        action="store_true",
+        help="with validate: fail if the site leaves a project out",
+    )
     arguments = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     root = arguments.repo.resolve()
     if arguments.command == "prepare":
         prepare(root)
+    elif arguments.command == "sample":
+        print(sample_project(root))
     elif arguments.command == "batch":
         output = os.environ.get("GITHUB_OUTPUT")
         try:
@@ -919,6 +981,8 @@ def main() -> None:
     else:
         require_complete(root)
         validate_site(root)
+        if arguments.every_project:
+            require_every_project(root)
 
 
 if __name__ == "__main__":

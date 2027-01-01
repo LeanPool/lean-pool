@@ -11,7 +11,13 @@ address. Only these spellings change:
 - any other local link takes the shortest path from the page's own directory;
 - an `https:` link leaves out the scheme, which is the site's own;
 - quotes go where HTML does not need them;
-- `</meta>`, `</link>` and `</input>` go: HTML ignores them.
+- `</meta>`, `</link>` and `</input>` go: HTML ignores them;
+- the slash that closes an element without an end tag in its start tag
+  (`<meta charset="UTF-8"/>`) goes: HTML ignores it on those elements. A page with
+  SVG or MathML keeps it, because there the slash does close the element.
+
+Since Lean 4.37 doc-gen renders through Lean's own HTML printer, which writes that
+slash; before, it wrote the end tags. Both spellings are read.
 
 doc-gen's scripts do not depend on them. They build links from the `SITE_ROOT`
 constant, which stays, and otherwise read resolved addresses or follow a link.
@@ -40,12 +46,23 @@ ATTRIBUTE = (
     rb"(?:=(?:\"([^\"<]*+)\"|'([^'<]*+)'|([^\x00-\x20\"'<>=`]++)))?+"
 )
 ATTRIBUTES = re.compile(SPACE + rb"++" + ATTRIBUTE)
+ATTRIBUTE_LIST = rb"(?:" + SPACE + rb"++" + ATTRIBUTE + rb")*+"
+# The elements that have no content, so that HTML ignores a slash at the end of
+# their start tag. On any other element that slash closes nothing, and the tag
+# is not read. This is the list of `Lean.Html.isVoidElement`, whose printer
+# writes the slash on exactly these.
+VOID = rb"(?i:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)"
+END_TAG = rb"</(?P<end>[a-zA-Z][a-zA-Z0-9-]*+)>"
+START_TAG = (
+    rb"<(?P<name>[a-zA-Z][a-zA-Z0-9-]*+)(?P<attributes>" + ATTRIBUTE_LIST + rb")>"
+)
+VOID_ATTRIBUTES = rb"(?P<void_attributes>" + ATTRIBUTE_LIST + rb")"
+SELF_CLOSED_TAG = rb"<(?P<void>" + VOID + rb")" + VOID_ATTRIBUTES + SPACE + rb"*+/>"
 # Every match holds exactly one `<`, which is what lets `compact_page` tell a
 # page read in full from one with markup it does not know.
-TAG = re.compile(
-    rb"</([a-zA-Z][a-zA-Z0-9-]*+)>"
-    rb"|<([a-zA-Z][a-zA-Z0-9-]*+)((?:" + SPACE + rb"++" + ATTRIBUTE + rb")*+)>"
-)
+TAG = re.compile(END_TAG + rb"|" + START_TAG + rb"|" + SELF_CLOSED_TAG)
+# Inside these elements a start tag's slash closes any element, a void one too.
+FOREIGN_CONTENT = re.compile(rb"<(?i:svg|math)(?:" + SPACE + rb"|[/>])")
 # What follows these start tags is text up to their end tag, whatever it looks like.
 UNREADABLE_TEXT = re.compile(
     rb"<(script|style|title|textarea|iframe|xmp|noembed|noframes|noscript|plaintext)"
@@ -96,21 +113,33 @@ def relative_path(directory: list[bytes], target: list[bytes]) -> bytes:
 class Tags(dict[bytes, bytes]):
     """The short form of each tag of one page, worked out when first met."""
 
-    def __init__(self, page: bytes) -> None:
-        """Take the page's path in the site, from which its links are resolved."""
+    def __init__(self, page: bytes, keep_slash: bool = False) -> None:
+        """Take the page's path in the site, from which its links are resolved.
+
+        Args:
+            page: The page's path in the site, with forward slashes.
+            keep_slash: Whether a start tag's closing slash may mean something.
+        """
         super().__init__()
         self.page = page.split(b"/")
         self.directory = self.page[:-1]
+        self.keep_slash = keep_slash
 
     def __missing__(self, tag: bytes) -> bytes:
         """Shorten one tag and remember it."""
-        closing, name, attributes, *_ = TAG.fullmatch(tag).groups()
-        if closing:
+        match = TAG.fullmatch(tag)
+        if closing := match["end"]:
             short = b"" if closing.lower() in NO_END_TAG else tag
         elif SEARCH_DATA_LINK.match(tag):
             short = b""
+        elif match["void"] is None:
+            attributes = ATTRIBUTES.sub(self.attribute, match["attributes"])
+            short = b"<" + match["name"] + attributes + b">"
         else:
-            short = b"<" + name + ATTRIBUTES.sub(self.attribute, attributes) + b">"
+            attributes = ATTRIBUTES.sub(self.attribute, match["void_attributes"])
+            # The space keeps the slash out of an attribute value without quotes.
+            end = b" />" if self.keep_slash else b">"
+            short = b"<" + match["void"] + attributes + end
         self[tag] = short
         return short
 
@@ -151,7 +180,7 @@ def compact_page(page: str, content: bytes) -> bytes:
     Raises:
         PageError: The page has markup this module does not know, or is cut short.
     """
-    tags = Tags(page.encode())
+    tags = Tags(page.encode(), bool(FOREIGN_CONTENT.search(content)))
     short, count = TAG.subn(lambda match: tags[match[0]], content)
     if count != content.count(b"<"):
         position = next(
