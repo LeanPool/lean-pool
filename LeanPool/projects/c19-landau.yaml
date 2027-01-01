@@ -1,0 +1,41 @@
+slug: c19-landau
+title: C19 Landau receiver bands and fixed-medium limit
+summary: >-
+  Spectral receiver signs and crossing bands are derived for specified
+  occupied backgrounds. On one fixed critical medium, the native
+  phase-speed spectrum has greatest lower bound zero.
+branch: mathematical physics
+entry_module: LeanPool.C19Landau
+authors:
+- G. D. Partin
+source:
+  title: LeanLandauDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanLandauDerivation/tree/d8f582ba22f471fa69d6b9102d0a976672d0904a
+  github_repo: gpartin/LeanLandauDerivation
+  commit: d8f582ba22f471fa69d6b9102d0a976672d0904a
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical target and claim scope. Codex
+  implemented the Lean proofs and downstream port.
+main_declarations:
+- C19Landau.critical_native_speed_glb
+main_results:
+- declaration: C19Landau.critical_native_speed_glb
+  informal: >-
+    On the fixed critical occupied medium, the native phase-speed set
+    is nonnegative and has greatest lower bound zero.
+- declaration: C19Landau.receiver_band_trichotomy
+  informal: >-
+    For every receiver speed above the critical speed and every positive
+    pitch, the receiver frequency is negative below its unique crossing,
+    zero at it, and positive above it on the specified medium.
+tags:
+- mathematical-physics
+- spectral-theory
+- difference-equations
+msc:
+- 37M05
