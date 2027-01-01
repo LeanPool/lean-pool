@@ -15,8 +15,6 @@ Source: url:https://github.com/gpartin/LeanWardIdentityDerivation/tree/f49a07138
 Authors: G. D. Partin
 Status: verified
 Main declarations: `C19Ward.full_force_two_phase_ward`
-The action-angle invariance and first Ward identities are supporting
-consequences of the pooled Noether action theorem.
 Tags: mathematical-physics, symmetry, dynamical-systems
 MSC: 70H33
 -/
