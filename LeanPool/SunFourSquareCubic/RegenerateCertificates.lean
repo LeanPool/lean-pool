@@ -1135,12 +1135,23 @@ private def packedProof (parameter : Nat) (name _contents : String) : IO String 
     s!"    show 2 * {parameter} ^ 3 = {2 * parameter ^ 3} from rfl, " ++
     s!"rowMask{previous}_checked, rowMask{parameter}_checked]\n  decide +kernel"
 
+private def requiredRangeStatements : Array String := #[
+  "computed", "packed1_checked", "packed3_checked", "packed5_checked", "packed7_checked",
+  "check0", "check1", "check2", "check3"]
+
+private def validateRangeStatements
+    (source template : Std.HashMap String (Array String)) : IO Unit := do
+  for name in requiredRangeStatements do
+    let some expected := source[name]?
+      | throw (IO.userError s!"Missing pinned range declaration: theorem {name}")
+    let some actual := template[name]?
+      | throw (IO.userError s!"Missing range theorem in templates: {name}")
+    require (statementMatches expected actual)
+      s!"Changed pinned range statement: {name}"
+
 private def rangeFiles (upstream templates output : System.FilePath) : IO Nat := do
   let source ← IO.FS.readFile (upstream / "A273568Data.lean")
   let sourceStatements ← statementMap source
-  let requiredNames := #[
-    "computed", "packed1_checked", "packed3_checked", "packed5_checked", "packed7_checked",
-    "check0", "check1", "check2", "check3"]
   let templateFiles := #[
     templates / "A273568Data.lean",
     templates / "A273568DataPacked1.lean", templates / "A273568DataPacked3.lean",
@@ -1152,19 +1163,17 @@ private def rangeFiles (upstream templates output : System.FilePath) : IO Nat :=
     let statements ← statementMap (← IO.FS.readFile file)
     for (name, statement) in statements.toArray do
       templateStatements := templateStatements.insert name statement
-  for name in requiredNames do
-    let some expected := sourceStatements[name]?
-      | throw (IO.userError s!"Missing pinned range declaration: theorem {name}")
-    let some actual := templateStatements[name]?
-      | throw (IO.userError s!"Missing range theorem in templates: {name}")
-    require (statementMatches expected actual)
-      s!"Changed pinned range statement: {name}"
+  validateRangeStatements sourceStatements templateStatements
   let some packedStatement := templateStatements["packed1_checked"]?
     | throw (IO.userError "Missing packed1_checked for negative replay")
   let some altered := mutateStatement (String.intercalate " " packedStatement.toList)
     | throw (IO.userError "Could not mutate packed1_checked for negative replay")
-  require (!statementMatches packedStatement (statementTokens altered))
-    "Negative range replay accepted an altered theorem statement"
+  let alteredStatements := templateStatements.insert "packed1_checked" (statementTokens altered)
+  let accepted ← try
+    validateRangeStatements sourceStatements alteredStatements
+    pure true
+  catch _ => pure false
+  require (!accepted) "Negative range replay accepted an altered theorem statement"
   let radials := (Array.range 3).map (radialMask · 554)
   let names := #["certifiedRadialZero", "certifiedRadialOne", "certifiedRadialTwo"]
   let radialValues := (Array.range names.size).foldl (fun result index =>
