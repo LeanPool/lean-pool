@@ -361,6 +361,24 @@ private def generatedPrefix (source : String) : Option String :=
 private def cutPartSource (numbers : Array String) : String :=
   "leaf " ++ String.intercalate " " numbers.toList
 
+private def treeLexemes (source : String) : Array String :=
+  Id.run do
+    let mut result := #[]
+    let mut current := ""
+    for character in source do
+      if wordCharacter character then
+        current := current.push character
+      else
+        if !current.isEmpty then
+          result := result.push current
+          current := ""
+        if character == '(' || character == ')' || character == '[' ||
+            character == ']' || character == '⟨' || character == '⟩' ||
+            character == '.' then
+          result := result.push character.toString
+    if !current.isEmpty then result := result.push current
+    result
+
 private def observeGenerated (name source : String) (parts : Array Fragment)
     (hexHelpers : Std.HashMap String Unit) (initial : Std.HashMap String String) :
     IO (Std.HashMap String String) := do
@@ -372,7 +390,8 @@ private def observeGenerated (name source : String) (parts : Array Fragment)
     | .text text =>
       for token in words text do
         if hexHelpers.contains token then
-          discard (takeNumber numbers index name)
+          let value ← takeNumber numbers index name
+          masks := masks.insert token value
           index := index + 1
     | .number layout =>
       let value ← takeNumber numbers index name
@@ -380,7 +399,9 @@ private def observeGenerated (name source : String) (parts : Array Fragment)
       index := index + 1
     | .packed layout =>
       let value ← takeNumber numbers index name
-      discard (renderMask layout value)
+      let rendered ← renderMask layout value
+      let key := String.intercalate " " (treeLexemes rendered).toList
+      masks := masks.insert ("( " ++ key ++ " )") value
       index := index + 1
     | .reference key =>
       let value ← takeNumber numbers index name
@@ -391,6 +412,106 @@ private def observeGenerated (name source : String) (parts : Array Fragment)
   require (index == numbers.size) s!"Missing generated values in {name}: {index}/{numbers.size}"
   return masks
 
+private def payload (tokens : Array String) (index : Nat) :
+    Except String (String × Nat) := do
+  let some first := tokens[index]? | throw "Missing tree leaf payload"
+  if first == "[" || first == "⟨" then
+    let closing := if first == "[" then "]" else "⟩"
+    let mut current := index + 1
+    let mut values := #[]
+    while true do
+      let some token := tokens[current]? | throw "Unclosed tree leaf payload"
+      if token == closing then
+        return (String.intercalate " " values.toList, current + 1)
+      values := values.push token
+      current := current + 1
+    throw "Unclosed tree leaf payload"
+  if first == "(" then
+    let mut current := index
+    let mut depth := 0
+    let mut values := #[]
+    while true do
+      let some token := tokens[current]? | throw "Unclosed parenthesized tree leaf payload"
+      values := values.push token
+      if token == "(" then depth := depth + 1
+      if token == ")" then
+        depth := depth - 1
+        if depth == 0 then
+          return (String.intercalate " " values.toList, current + 1)
+      current := current + 1
+    throw "Unclosed parenthesized tree leaf payload"
+  return (first, index + 1)
+
+private partial def treeFingerprintAt (tokens : Array String) (index : Nat)
+    (helpers : Std.HashMap String String) (masks : Std.HashMap String String) :
+    Except String (Array String × Nat) := do
+  let some first := tokens[index]? | throw s!"Missing tree expression at {index}/{tokens.size}"
+  if first != "(" then
+    let some helper := helpers[first]? | throw s!"Unknown generated tree helper {first}"
+    let helperTokens := treeLexemes helper
+    let (result, after) ← treeFingerprintAt helperTokens 0 helpers masks
+    if after != helperTokens.size then throw "Unparsed generated tree helper"
+    return (result, index + 1)
+  let mut current := index + 1
+  if tokens[current]? == some "." then current := current + 1
+  let some constructor := tokens[current]? | throw "Missing tree constructor"
+  current := current + 1
+  match constructor with
+  | "leaf" =>
+      let (value, next) ← payload tokens current
+      let value := masks[value]?.getD value
+      let some closing := tokens[next]? | throw "Missing tree leaf closing parenthesis"
+      if closing != ")" then
+        throw s!"Malformed tree leaf at {next}: {closing} after {tokens[next - 1]?.getD "?"}"
+      pure (#[("leaf" : String), value], next + 1)
+  | "node" =>
+      let (firstTree, afterFirst) ← treeFingerprintAt tokens current helpers masks
+      let (secondTree, afterSecond) ← treeFingerprintAt tokens afterFirst helpers masks
+      let some closing := tokens[afterSecond]? | throw "Missing tree node closing parenthesis"
+      if closing != ")" then throw "Malformed tree node"
+      pure (#[("node" : String)] ++ firstTree ++ secondTree, afterSecond + 1)
+  | "split" =>
+      let (entries, afterEntries) ← payload tokens current
+      let (firstTree, afterFirst) ← treeFingerprintAt tokens afterEntries helpers masks
+      let (secondTree, afterSecond) ← treeFingerprintAt tokens afterFirst helpers masks
+      let (thirdTree, afterThird) ← treeFingerprintAt tokens afterSecond helpers masks
+      let (fourthTree, afterFourth) ← treeFingerprintAt tokens afterThird helpers masks
+      let some closing := tokens[afterFourth]? | throw "Missing tree split closing parenthesis"
+      if closing != ")" then throw "Malformed tree split"
+      pure (#[("split" : String), entries] ++ firstTree ++ secondTree ++ thirdTree ++ fourthTree,
+        afterFourth + 1)
+  | _ => throw s!"Unknown tree constructor {constructor}"
+
+private def treeFingerprintResult (source : String) (helpers masks : Std.HashMap String String) :
+    Except String (Array String) := do
+  let tokens := treeLexemes source
+  let (result, index) ← treeFingerprintAt tokens 0 helpers masks
+  if index != tokens.size then throw s!"Unparsed tree tokens after {index}/{tokens.size}"
+  pure result
+
+private def treeFingerprint (source : String) (helpers masks : Std.HashMap String String) :
+    IO (Array String) := do
+  IO.ofExcept (treeFingerprintResult source helpers masks)
+
+private def compareGeneratedTree (name source layout : String)
+    (helpers masks : Std.HashMap String String) : IO Unit := do
+  let sourceTokens := treeLexemes source
+  let isTree := match sourceTokens.toList with
+    | "(" :: "." :: constructor :: _ =>
+        constructor == "leaf" || constructor == "node" || constructor == "split"
+    | _ => false
+  if !isTree then
+    return
+  let .ok expected := treeFingerprintResult source {} {} | return
+  let .ok actual := treeFingerprintResult layout helpers masks | return
+  if actual != expected then
+    let mut index := 0
+    while index < min actual.size expected.size && actual[index]! == expected[index]! do
+      index := index + 1
+    let expectedValue := expected[index]?.getD "<end>"
+    let actualValue := actual[index]?.getD "<end>"
+    throw (IO.userError s!"Generated tree order differs in {name} at {index}: expected {expectedValue}, actual {actualValue}")
+
 private def convert (moduleName : String) (templates : Array System.FilePath)
     (bindings : Std.HashMap String String) :
     IO (Array ConvertedModule × Std.HashMap String String) := do
@@ -400,6 +521,13 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
   let mut cutPositions : Std.HashMap String Nat := {}
   let mut helperParts : Std.HashMap String (Array Fragment) := {}
   let mut hexHelpers : Std.HashMap String Unit := {}
+  let mut helperLayouts : Std.HashMap String String := {}
+  for file in templates do
+    for block in sections (← IO.FS.readFile file) do
+      if let .binding name contents := block then
+        if generatedHelper name then
+          let (_, layout) ← bindingParts contents
+          helperLayouts := helperLayouts.insert name layout
   for file in templates do
     let mut updated := #[]
     for block in sections (← IO.FS.readFile file) do
@@ -444,6 +572,7 @@ private def convert (moduleName : String) (templates : Array System.FilePath)
               | throw (IO.userError s!"Missing generated source for {portName}")
             let parts := helperParts[helperPrefix]?.getD #[]
             masks := (← observeGenerated s!"{moduleName}.{name}" source parts hexHelpers masks)
+            compareGeneratedTree s!"{moduleName}.{name}" source layout helperLayouts masks
             seen := seen.insert name ()
           updated := updated.push block
           continue
