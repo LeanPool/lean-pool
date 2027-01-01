@@ -35,7 +35,8 @@ theorem comoving_reference_harmonic_limit {l r s τ : ℝ} {ticks : ℕ → ℕ}
     (hs : IsolatedSlope l r s) (hl : 0 < l)
     (ht : Tendsto (fun n => timeStep * (ticks n : ℝ) * pitch n ^ 3) atTop (𝓝 τ)) (x : ℝ) :
     Tendsto (fun n => (comovingPhase l r s n (ticks n)).re * Real.cos x +
-      (comovingPhase l r s n (ticks n)).im * Real.sin x) atTop (𝓝 (slowReferenceHarmonic s τ x)) := by
+      (comovingPhase l r s n (ticks n)).im * Real.sin x) atTop
+      (𝓝 (slowReferenceHarmonic s τ x)) := by
   have h := comoving_phase_limit hs hl ht
   have hr := Complex.continuous_re.continuousAt.tendsto.comp h
   have hi := Complex.continuous_im.continuousAt.tendsto.comp h
