@@ -68,6 +68,8 @@ lake build LeanPool.YourProject   # builds only your project — minutes, not ho
 # or: make build-project P=YourProject
 ```
 
+On Linux x86_64, `scripts/lake-cache-get.sh LeanPool.YourProject` does both steps and downloads the pool modules that have not changed since the last daily publication from `main`, instead of compiling them. Without a target it downloads the whole pool (about 6 GB), so that `lake build` compiles only what you changed. No account is needed.
+
 The whole-library checks (`lake exe runLinter LeanPool`, `lake exe lint-style LeanPool`, the quality checker) do need the full pool built, but CI runs them on your PR — you don't have to reproduce them locally.
 
 ## Pull requests
