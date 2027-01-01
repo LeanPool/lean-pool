@@ -16,8 +16,8 @@ open WeylC19 Filter Metric
 open scoped Topology
 
 /-- Off-spectrum radii exist arbitrarily far out. -/
-public theorem problem_arbitrarily_large_off_spectrum_radius
-    (boxLength : ℝ) (hbox : 0 < boxLength) (R : ℝ) :
+public theorem problem_arbitrarily_large_off_spectrum_radius :
+    ∀ (boxLength : ℝ) (hbox : 0 < boxLength) (R : ℝ),
     ∃ r : ℝ, R < r ∧
       ∀ label : Fin 3 → ℤ,
         integerBoxStiffness boxLength label ≠
@@ -25,9 +25,9 @@ public theorem problem_arbitrarily_large_off_spectrum_radius
   sorry
 
 /-- Ordered native spatial Weyl law with one scalar character per label. -/
-public theorem problem_ordered_native_spatial_weyl
-    (boxLength : ℝ) (hbox : 0 < boxLength)
-    (site : LeanDirac.InfiniteCubicSite) :
+public theorem problem_ordered_native_spatial_weyl :
+    ∀ (boxLength : ℝ) (hbox : 0 < boxLength)
+      (site : LeanDirac.InfiniteCubicSite),
     ∀ ε : ℝ, 0 < ε →
       ∃ R : ℝ, ∀ r : ℝ, R ≤ r →
         (∀ label : Fin 3 → ℤ,
