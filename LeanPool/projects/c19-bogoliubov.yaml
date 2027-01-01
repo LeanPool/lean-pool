@@ -33,7 +33,9 @@ main_results:
     limiting phase-speed intervals.
 - declaration: C19Bogoliubov.critical_density_unique
   informal: >-
-    The homogeneous radial restoring determinant has a unique admissible zero.
+    If a background is admissible, its homogeneous radial restoring determinant vanishes exactly
+    at `criticalDensity 0`. The lemma `critical_background` separately proves that this density is
+    admissible.
 - declaration: C19Bogoliubov.bogoliubov_coefficients_positive
   informal: >-
     The derived quadratic and quartic coefficients are both strictly positive.

@@ -20,9 +20,12 @@ sources:
   relationship: other
   note: Original MIT-licensed owner formalization.
 - title: Yvan Castin, Bose–Einstein condensates in atomic gases
-  id: https://www.phys.ens.fr/sites/default/files/2024-02/Y_Castin_Houches_1999.pdf#page=74
+  id: https://arxiv.org/pdf/cond-mat/0105058v1#page=74
   relationship: other
-  note: Equations 260–264 give the continuum target form.
+  note: >-
+    Section 6.2.1, equation (261), gives the continuum Bogoliubov energy spectrum. Its square
+    supplies the quadratic-plus-quartic comparison form for the separately derived lattice
+    squared-frequency limit.
 related_formalizations:
 - name: LeanPool C19Core
   id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Core
