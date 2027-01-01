@@ -200,8 +200,6 @@ theorem equivocation_pair_le (X : Ω → α) (Y : Ω → β) (Z : Ω → γ) :
       prob_comp μ (fun ω => (X ω, Y ω, Z ω)) fun p : α × β × γ => (p.2.1, p.1, p.2.2),
       show ({a : α × β × γ | (a.2.1, a.1, a.2.2) = (y, x, z)} : Finset _) = {(x, y, z)} by
         ext ⟨a, b, c⟩; simp; tauto, sum_singleton]
-  have hYZ : ∀ y z, ∑ x, P (x, y, z) = YZ (y, z) := fun y z =>
-    sum_prob_left μ X (fun ω => (Y ω, Z ω)) (y, z)
   have hle1 : ∀ x y z, P (x, y, z) ≤ XZ (x, z) := fun x y z => hXZ x z ▸
     single_le_sum (f := fun y => P (x, y, z)) (fun _ _ => prob_nonneg ..) (mem_univ y)
   have hle2 : ∀ x y z, P (x, y, z) ≤ YZ (y, z) := fun x y z =>

@@ -13,7 +13,7 @@ sources:
 - title: Communication Theory of Secrecy Systems
   authors:
   - Claude E. Shannon
-  id: https://doi.org/10.2307/375657
+  id: https://doi.org/10.1002/j.1538-7305.1949.tb00928.x
   type: article
   location: Theorems 1 through 13 as listed in the repository README
   relationship: formalizes

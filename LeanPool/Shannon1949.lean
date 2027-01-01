@@ -16,7 +16,7 @@ public import LeanPool.Shannon1949.PureEquivocation
 /-!
 # Shannon's Communication Theory of Secrecy Systems
 
-Source: doi:10.2307/375657
+Source: doi:10.1002/j.1538-7305.1949.tb00928.x
 Authors: Rodrigo Nogueira
 Status: verified
 Main declarations: `Shannon1949.SecrecySystem.theorem1`, `Shannon1949.SecrecySystem.theorem2`,
