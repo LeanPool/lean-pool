@@ -11120,6 +11120,7 @@ noncomputable def moves3_part_4093 : MoveTable := (.node moves3_part_3069 moves3
 /-- Generated certificate helper. -/
 noncomputable def moves3_part_4094 : MoveTable := (.node moves3_part_2046 moves3_part_4093)
 
+/-- Generated certificate root. -/
 noncomputable def moves : MoveTable := moves3_part_4094
 private theorem moves_x0 : (List.range 4).all (fun k => (List.range (dirsOf dirs17 dirs29
   k).length).all (fun l => validMove 17 29 dirs17 dirs29 0 k l (moves.get 11 (0 * 128 + k * 32 +

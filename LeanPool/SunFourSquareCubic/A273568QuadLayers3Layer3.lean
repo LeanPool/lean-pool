@@ -1214,6 +1214,7 @@ noncomputable def layer3_3_part_0579 : QuadLayer := (.node layer3_3_part_0577 la
 /-- Generated certificate helper. -/
 noncomputable def layer3_3_part_0580 : QuadLayer := (.node layer3_3_part_0510 layer3_3_part_0579)
 
+/-- Generated certificate root. -/
 noncomputable def L3 : QuadLayer := layer3_3_part_0580
 
 end Sun273568.Quad.Prune3

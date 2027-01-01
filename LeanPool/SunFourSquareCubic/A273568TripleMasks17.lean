@@ -1071,6 +1071,7 @@ noncomputable def masks17_entry_030 : Nat := sunMask% [
       "004002002004010080810422580004000400080020010010020080404082112c00020002",
       "0004001000800801004020204108960001000100020008004004008020101020844b"]
 
+/-- Generated certificate root. -/
 noncomputable def masks17 : MaskTable := ⟨
     #[
       (masks17_entry_000),
