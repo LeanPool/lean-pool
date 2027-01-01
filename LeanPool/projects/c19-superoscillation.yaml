@@ -1,0 +1,36 @@
+slug: c19-superoscillation
+title: Finite-window C19 superoscillation and intensity cost
+summary: >-
+  Bounded action-derived free harmonics approximate a faster phase over
+  a prepared detector window. Native-tick duration and normalized intensity
+  bounds keep the preparation cost explicit.
+branch: mathematical physics
+entry_module: LeanPool.C19Superoscillation
+authors:
+- G. D. Partin
+source:
+  title: LeanSuperoscillationDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanSuperoscillationDerivation/tree/36323ac9fb434f7b49a30c01b11ef4904e3a318a
+  github_repo: gpartin/LeanSuperoscillationDerivation
+  commit: 36323ac9fb434f7b49a30c01b11ef4904e3a318a
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical target and claim scope. Codex
+  implemented the Lean proofs and downstream port.
+main_declarations:
+- Superoscillation.general_intensity_of_error
+main_results:
+- declaration: Superoscillation.general_intensity_of_error
+  informal: >-
+    A uniform complex-amplitude approximation error gives a two-sided
+    bound on normalized detector intensity with preparation cost retained.
+tags:
+- mathematical-physics
+- Fourier-analysis
+- wave-propagation
+msc:
+- 42A05
