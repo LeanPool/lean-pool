@@ -21,6 +21,7 @@ noncomputable def layer6_1_part_0000 : QuadLayer := (.leaf (sunMask% [
     "4z31/1z27/4z206/4z259/80001z12/8z433/8z1758/4z247/2z154/4z2613/1z1531/200000002201z17",
     "/804z28/2z384/1z155/1z170/1z640/2z1898/4z523/2z726/1z14/8z1808/8z24/3z11/8z111/2z18/2",
     "z195/8008z18/az2749/4z53/1008400002z35/2z649/4z673/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0001 : QuadLayer := (.leaf (sunMask% [
     "2z60/284022z15/420010000000010088z25/4z30/1z159/2z216/88z56/1z509/621z11/48z12/28z381",
     "/9z37/4z14/4z81/4z649/101z12/2z20/2z485/8z361/2z217/8z748/2z2612/8004z184/1z582/2z692",
@@ -30,7 +31,9 @@ noncomputable def layer6_1_part_0001 : QuadLayer := (.leaf (sunMask% [
     "217/8z216/2z45/1z290/8cz39/140000000008z20/8z103/1z41/8z175/400040000008z17/1z49/1z16",
     "6/81z24/4z191/44z57/8z792/8z98/2z224/1z237/28z1300/8001z188/8z50/1z169/8z41/8z44/1z33",
     "5/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0002 : QuadLayer := (.node layer6_1_part_0000 layer6_1_part_0001)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0003 : QuadLayer := (.leaf (sunMask% [
     "2z1713/4z240/8z190/1z55/8z84/1z293/814z41/2z525/11z16/4z279/80018z41/1000000000608000",
     "00008z150/20006z1104/1z29/20000000004z184/8004z544/2z1395/1z108/2z45/88804z161/2z54/1",
@@ -46,13 +49,17 @@ noncomputable def layer6_1_part_0003 : QuadLayer := (.leaf (sunMask% [
     "/22z28/8z383/8100008z216/2z125/401z55/2z27/8z21/4z41/2c02004000000002z17/4z32/1185z34",
     "/302z17/48a0014z16/1z136/202z39/1021z103/88z47/1z19/1z19/404z36/8z156/1002z16/4008000",
     "008z80/848z35/8z18/2z76/802382000004z42/8800000001220204008z10/18z41/8008z200/8z179/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0004 : QuadLayer := (.leaf (sunMask% [
     "1z31/4z216/4z155/401808z18/6z37/1z178/108z37/6z157/8z432/1z21/4z144/102z914/8z10/1z22",
     "2/2z326/8z55/4z216/1z279/1z2249/1z202/2z95/8z434/8z205/8z718/2z1268/1z125/2z10/1z12/c",
     "z35/2z156/4004z385/4z48/8z19/12z27/2z59/1z57/2100000004z131/2z76/8z444/2z360/1z423/4z",
     "512/8z40/2z1215/8z134/2z1047/8z357/4z2287/1z999/18z882/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0005 : QuadLayer := (.node layer6_1_part_0003 layer6_1_part_0004)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0006 : QuadLayer := (.node layer6_1_part_0002 layer6_1_part_0005)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0007 : QuadLayer := (.leaf (sunMask% [
     "4z1149/9000001000000001z425/4z77/4z94/28z28/100000000040001z46/1z30/1z135/10001z64/4z",
     "41/40az67/4z25/1z10/60004z63/10002z34/204z38/1z70/2z470/2z31/8z472/4z155/4z212/4z65/4",
@@ -61,40 +68,52 @@ noncomputable def layer6_1_part_0007 : QuadLayer := (.leaf (sunMask% [
     "8/cz35/4z72/2z242/1z300/4z13/a3z29/8000002z12/800004z41/4z35/4z77/1z16/2z800/400008z4",
     "8/809z28/1z176/4z469/101z125/8z513/2z200/4z55/8z255/9z34/102z102/8z76/4z74/8z41/8z27/",
     "81000000001z432/4z594/200200000000021z96/8z10/4z144/81z350/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0008 : QuadLayer := (.leaf (sunMask% [
     "8z218/2z415/1z479/4z147/8z24/4z261/4z108/8z18/4z2343/4z495/8z446/2z344/11z125/az78/8z",
     "3210/1z243/4z55/14z25/az25/8z2318/8001z1094/4z220/4z2535/4z108/a000000002z94/2z97/2z1",
     "0/42020008z2076/2z201/1z74/8z33/2z1208/4z726/1z21/82z10/2z71/2z21/8z440/1z21/10"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0009 : QuadLayer := (.node layer6_1_part_0007 layer6_1_part_0008)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0010 : QuadLayer := (.leaf (sunMask% [
     "8z64/8z325/4z22/2z78/1z270/2z1464/4z131/8z495/8z383/8z74/1z661/22z15/4z123/2z30/2004z",
     "43/8z168/8001z10/2z316/8z2435/5z372/2z2279/104z366/4z282/2z737/2z70/12004200600000000",
     "018z18/4z353/4z485/2z562/8z325/4z1370/2z1073/1z1409/cz921/8z454/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0011 : QuadLayer := (.leaf (sunMask% [
     "491040300000010800018z13/8z36/8z71/8z189/8z224/8088z46/2z198/cz25/2z49/1001z91/150010",
     "042z114/1001z16/1z37/1z82/8z109/1z26/8z271/4z66/1z89/2z46/4z66/1z13/4z41/8z433/2z35/2",
     "z207/8z75/20000040000008z81/220000084000010000000800003z11/4z62/1z21/2z95/2z453/8z103",
     "9/8z47/80004z11/8z107/1z146/4z2491/8z3175/2z35/8008z17/8z527/2z67/8z1044/400004z756/8",
     "z740/1z930/48z792/4048z73/8z541/4z610/1001z26/8z514/1z1360/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0012 : QuadLayer := (.node layer6_1_part_0010 layer6_1_part_0011)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0013 : QuadLayer := (.node layer6_1_part_0009 layer6_1_part_0012)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0014 : QuadLayer := (.node layer6_1_part_0006 layer6_1_part_0013)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0015 : QuadLayer := (.leaf (sunMask% [
     "2z109/1z650/10008z10/4z129/2z986/1z67/4z78/920802c04z19/20000000004000000000cz25/2z19",
     "0/2z35/8z351/440001z20/500004z10/60000000001z46/2z46/20000800001z79/8z463/8z386/4z134",
     "/1z217/4z17/8008z28/2z145/1z212/a8000az20/2z119/4000004z79/8001z51/8z152/2z61/1z30/4z",
     "83/8z81/1z50/1z244/4z50/2z55/8z119/21z19/4z21/1z1964/4z238/2z601/8z50/8z470/100008z15",
     "/2z4344/2z335/19z45/8z1086/24z1546/8z536/10000004z2177/4z105/40004z50/2z128/4z1097/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0016 : QuadLayer := (.leaf (sunMask% [
     "1z25/20001z30/2z215/808z28/4z483/8z307/40008z11/4z1043/2z87/4z138/1z77/1z379/8z677/8z",
     "17/8z367/4z58/8z115/1z855/2z2210/1z286/1004z650/8z2299/5z855/2z2470/8z258/c0060000000",
     "040060008z21/2z978/4z431/1z326/8z301/2z408/4z1209/1z735/6z969/1z399/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0017 : QuadLayer := (.node layer6_1_part_0015 layer6_1_part_0016)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0018 : QuadLayer := (.leaf (sunMask% [
     "4z431/1z308/1z372/8z81/28z122/1001z339/8z2361/8z451/4z360/8z23/1z83/1z151/4z30/1z251/",
     "1z1367/4z223/1z1293/4z14/1z2158/5z50/28z28/1z108/2z187/4z2927/200080088000000002z91/4",
     "z110/28z29/4z77/1z1414/8z33/4z777/1z53/2z493/2z52/400004z27/1z217/4z139/4z48/4z434/4z",
     "570/4z111/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0019 : QuadLayer := (.leaf (sunMask% [
     "900008z38/4z190/1z89/2z325/10400020000000020001z33/2z55/2000004z12/2z33/4z71/1z434/8z",
     "45/4z109/8z262/41000008000000008z57/4z39/1z285/28z24/2z14/2z51/4z272/25z64/4z28/2z11/",
@@ -103,13 +122,17 @@ noncomputable def layer6_1_part_0019 : QuadLayer := (.leaf (sunMask% [
     "1z131/800001z13/8z37/2z368/2z65/44z394/4z202/804z77/c8z13/4z1059/1008z160/1z60/628000",
     "44z309/1z165/2z105/8001z38/4z289/2z1021/408z263/8z12/4z46/204z19/2z93/1z167/2z11/4z24",
     "1/4z71/1z215/204008z10/1z363/2z108/4z273/4002z38/102z477/4z318/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0020 : QuadLayer := (.node layer6_1_part_0018 layer6_1_part_0019)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0021 : QuadLayer := (.node layer6_1_part_0017 layer6_1_part_0020)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0022 : QuadLayer := (.leaf (sunMask% [
     "1z13/1z150/1z11/8z631/2z421/1z402/1z156/8z60/4z245/10000cz23/32z60/4z207/4z163/2z192/",
     "21z76/804z547/8002z22/4z23/1z2082/8z209/1z367/2z385/4z436/1z517/8z21/4z192/6z10/4z11/",
     "8z60/2z281/8z38/2z161/1z55/90000004z18/10008z23/2z24/2z144/1z572/2z1182/1z81/8z657/1z",
     "211/8z389/8z1142/4z309/1z280/2z1123/8z61/8z2565/101z202/4z1219/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0023 : QuadLayer := (.leaf (sunMask% [
     "2z66/1z144/8z64/8000000242z33/1z475/4z128/4z478/4z46/2z28/1z507/8z547/4z19/4z538/4z61",
     "/1z24/2z410/205z33/8z173/2000000000cz207/8000000003z20/c2z10/1z23/8z288/4z13/4z12/1z1",
@@ -126,7 +149,9 @@ noncomputable def layer6_1_part_0023 : QuadLayer := (.leaf (sunMask% [
     "29/2010000002z10/1010028z136/200602z14/201808000000002z40/404z54/22z63/4z19/100000020",
     "02000000c1z47/8000000001z128/9002z10/2004z18/1z53/1z35/41z75/4z13/2z123/40004z31/8z57",
     "/8z122/4008140000008000000000301z52/8004z13/2z115/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0024 : QuadLayer := (.node layer6_1_part_0022 layer6_1_part_0023)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0025 : QuadLayer := (.leaf (sunMask% [
     "1228z14/82020000001z298/8z216/2z1224/8z325/4z60/12z17/104z850/2z577/108000000001z11/4",
     "z551/50091z34/80488000000009z35/1000000004z42/8z771/88z53/4z161/2z377/1z126/504z84/4z",
@@ -136,37 +161,50 @@ noncomputable def layer6_1_part_0025 : QuadLayer := (.leaf (sunMask% [
     "7/2z940/11z54/8z159/804z23/2z375/20002z30/1z15/2000000004z157/8z22/8z88/1z125/8018z31",
     "/5z35/8z269/8z28/4z187/2z217/4z615/2z17/2z1073/1z13/8z73/4z391/4z296/2z15/8z398/2z12/",
     "2z424/2z483/8z200/5z500/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0026 : QuadLayer := (.leaf (sunMask% [
     "1z230/2z166/4z375/1z192/4z31/2z20/4z269/1002z10/4z859/2z3286/4z736/8z1398/224z11/8z27",
     "/2z14/10000000008z478/4z283/1z42/4z449/1z2810/88z54/28z160/2z55/2z28/1z13/a000001z385",
     "/1z1245/80002z905/4z1257/40002000801z32/8z470/8z878/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0027 : QuadLayer := (.node layer6_1_part_0025 layer6_1_part_0026)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0028 : QuadLayer := (.node layer6_1_part_0024 layer6_1_part_0027)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0029 : QuadLayer := (.node layer6_1_part_0021 layer6_1_part_0028)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0030 : QuadLayer := (.node layer6_1_part_0014 layer6_1_part_0029)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0031 : QuadLayer := (.leaf (sunMask% [
     "8z505/4z298/2z26/1z299/104z42/8z364/8000001z258/201z30/1z350/1z761/8z545/1004z829/8z6",
     "50/4z17/2z1075/4z28/8z953/12z15/4z75/1z108/2z952/1z50/2z552/8z114/4000002z1152/1z545/",
     "4z651/1z1205/44z201/8008z1489/1z939/4z100/2z223/1z813/4z1258/1z326/8z143/4z121/8z18/8",
     "z257/1z101/2z404/2z80/2002z24/4z411/8z131/8z240/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0032 : QuadLayer := (.leaf (sunMask% [
     "6z21/8z216/2000004z80/1104z24/8z17/8z1273/3z55/8z378/1z501/2z1576/4z17/4z1287/8z641/1",
     "z22/4z216/1z1148/8z950/4z440/2z395/8z1102/2z347/2z325/1z215/804z58/8z719/84z28/8z187/",
     "10004z50/2z1337/2z271/8z599/4z84/1z586/8z42/8z173/2004z50/2z588/1z436/8002z29/2z176/1",
     "z104/2z58/4z203/4z128/8z1296/2z392/4z58/2z29/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0033 : QuadLayer := (.node layer6_1_part_0031 layer6_1_part_0032)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0034 : QuadLayer := (.leaf (sunMask% [
     "2z815/4z718/104z2019/4z434/6z60/1z1036/441z31/208z48/2z57/4z156/4008z23/2z941/1z759/4",
     "08z84/8z131/2z342/2z39/8z434/8z220/8z1354/4z427/4z713/1z86/4z1069/82z28/4z543/84z25/2",
     "z189/2z26/4z792/2z61/1z605/2z203/4z1243/10004z25/2z196/9z879/2z343/8z47/2001z27/4z405",
     "/1z736/8z84/8z133/2z113/1z204/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0035 : QuadLayer := (.leaf (sunMask% [
     "4z170/4z484/82z826/4z18/8z631/2z266/80001z44/1z161/1z46/1z169/8z542/1z1617/2z45/401z3",
     "3/8z290/2z32/1z329/1z420/24z41/4z607/101z1300/1z122/1z652/4z258/200004z95/1z1474/8z10",
     "7/1z188/1z69/2z1437/1z966/8z210/8z116/2z270/4z18/1z709/4z1350/8z325/5z215/2z159/40004",
     "z53/8z40/4z132/1z368/1z48/8z107/1z978/2z312/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0036 : QuadLayer := (.node layer6_1_part_0034 layer6_1_part_0035)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0037 : QuadLayer := (.node layer6_1_part_0033 layer6_1_part_0036)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0038 : QuadLayer := (.leaf (sunMask% [
     "8z869/8z720/800008z374/8z146/9001z12/8z433/881z47/2z212/4z11/1z50/4z100/2z89/1z274/81",
     "z91/10004z21/10002z539/2z82/2001z13/80000000004008z34/10800az37/400020000000004z40/2z",
@@ -179,6 +217,7 @@ noncomputable def layer6_1_part_0038 : QuadLayer := (.leaf (sunMask% [
     "20000004z68/8z39/8z209/2z49/22z110/20880080088008z32/1001z75/1z202/44z43/8008z18/2z11",
     "/2z429/1z420/2z455/1z253/az292/8z23/191c1z18/4z10/420400000012382010cz13/e1z13/100042",
     "101z201/2z84/8z37/4z392/1z205/10004z38/10008z325/4z26/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0039 : QuadLayer := (.leaf (sunMask% [
     "10002z38/1z11/1z67/12z637/8101z49/808z20/8z699/8z25/4z615/4z15/8z16/1z19/8z18/4z86/1z",
     "139/1z32/2z184/4z21/200040000008z26/2z16/2z22/2000000008z172/4z106/1z52/60002z21/8z15",
@@ -197,7 +236,9 @@ noncomputable def layer6_1_part_0039 : QuadLayer := (.leaf (sunMask% [
     "78/1z16/4z444/2z39/2z155/8z431/4z112/8z181/c0004018z17/100010000024z453/48z697/8z19/1",
     "0000008z11/8z204/4a00000800001z198/4004000002z179/1z21/4z361/2z54/1z35/2z103/80004400",
     "1044z63/8z88/8010000008z16/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0040 : QuadLayer := (.node layer6_1_part_0038 layer6_1_part_0039)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0041 : QuadLayer := (.leaf (sunMask% [
     "4001z38/10000000004z13/8z249/2z408/2z64/cz11/1z10/2z46/4z16/24z19/1z12/2z66/100020000",
     "04z20/22z20/801001z13/1z186/1z70/1z217/4z48/1z499/48z154/4z19/4z140/2z57/2z499/4z43/4",
@@ -216,6 +257,7 @@ noncomputable def layer6_1_part_0041 : QuadLayer := (.leaf (sunMask% [
     "1011z13/1z42/2z61/2z84/2z64/8000000002z126/20004000000008z73/220080800202z50/4z39/2z6",
     "3/4z57/8z83/7z17/100000001z329/8z263/4z491/9000008z57/1z25/10000006z190/18001z21/2402",
     "4008008z698/48z54/2z224/8z172/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0042 : QuadLayer := (.leaf (sunMask% [
     "4z2195/4001z51/8001z93/2z19/4z44/20004z38/2z11/2000000008z103/8z266/2z142/8z17/2z119/",
     "1z165/401z296/80110040000000001002z64/4008z377/200002z304/1z17/10002z10/4z227/2z53/8z",
@@ -228,15 +270,20 @@ noncomputable def layer6_1_part_0042 : QuadLayer := (.leaf (sunMask% [
     "000008z163/44z32/2z144/8z64/2z81/208z174/404110240411z10/2098z41/801z19/1z81/4z560/80",
     "8z14/8z524/8z179/10004z25/80000002z213/1z43/28z829/4z58/8z187/183888z15/41840000e2200",
     "00000008440000000100000000021100442042z15/4z271/2z36/4z112/4z107/2z659/2z136/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0043 : QuadLayer := (.node layer6_1_part_0041 layer6_1_part_0042)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0044 : QuadLayer := (.node layer6_1_part_0040 layer6_1_part_0043)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0045 : QuadLayer := (.node layer6_1_part_0037 layer6_1_part_0044)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0046 : QuadLayer := (.leaf (sunMask% [
     "8400002z1686/2z371/1z1108/1z13/1z123/8z684/8z362/8z35/4z15/2z243/8z211/1z71/8z273/4z3",
     "86/4z29/8z17/401z420/2z21/4z138/2z1087/cz75/1z14/1z100/1z47/8z296/1z1056/44z216/52z58",
     "/4z1456/4z66/1z270/3z323/4z654/4z137/8z1179/4z1497/8z11/8z477/400000001z175/1z41/4000",
     "08z16/8z34/8z530/2z65/8z55/8z263/8z222/1z24/8z377/805z177/2z122/4z81/2z623/2z28/2z25/",
     "2z903/4z283/1z172/4z101/8z60/48z49/102z702/1z108/8z64/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0047 : QuadLayer := (.leaf (sunMask% [
     "20082z68/2z50/2z164/8z147/8z178/2z12/1z22/4020000000004z106/4002z833/2010cz30/862z31/",
     "8z170/2z11/208z30/2z501/4z291/28z86/2z273/2z1432/2z1248/4z23/1z83/1z18/2z233/1z632/2z",
@@ -249,11 +296,14 @@ noncomputable def layer6_1_part_0047 : QuadLayer := (.leaf (sunMask% [
     "/22z42/4z84/80400400004z296/2z43/4z263/2z17/100401z37/a008z30/800004z59/9020000040c01",
     "0000006008z21/900008z113/3z433/8z200/2z407/4z109/4z455/4z21/8z177/208z30/4z179/405z35",
     "/28z10/8z151/1z65/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0048 : QuadLayer := (.node layer6_1_part_0046 layer6_1_part_0047)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0049 : QuadLayer := (.leaf (sunMask% [
     "4z855/8z200/1z98/802z405/1z873/8z260/8z137/1z32/1z144/4z39/4z34/2z182/1z44/4z634/2z44",
     "6/4z13/2z1254/4z1071/4z444/8z1214/1z121/1z3951/4z153/4000002z1547/8z651/2z978/4z537/4",
     "z1000/4z310/6z1157/1z1008/1z250/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0050 : QuadLayer := (.leaf (sunMask% [
     "4z23/8z192/1001z20/2002z112/44z376/2z28/2z946/1z463/4z113/44004z18/1001z13/4z285/4z71",
     "/2000008z29/8z113/8z973/11z22/4z301/29008z11/804z266/4z40/148z13/40000000280200000002",
@@ -265,19 +315,25 @@ noncomputable def layer6_1_part_0050 : QuadLayer := (.leaf (sunMask% [
     "z12/2z240/4z299/4z385/4z116/41z42/8z760/4z35/2006z57/1z12/2z32/4z16/200100000000808z2",
     "0/4z275/2z276/1z12/208z19/20001z12/1z12/2z23/6z286/82z289/20002z249/4z286/2z360/40000",
     "000004z723/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0051 : QuadLayer := (.node layer6_1_part_0049 layer6_1_part_0050)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0052 : QuadLayer := (.node layer6_1_part_0048 layer6_1_part_0051)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0053 : QuadLayer := (.leaf (sunMask% [
     "2z47/8z289/2z1590/144z75/1z139/6z477/2z982/8z703/4z43/8z87/8z46/8z21/8z277/12z431/8z1",
     "10/2z223/2z293/204z20/1z186/1z800/42z242/4z1210/2z685/8z896/8z12/2z183/8z56/1z188/21z",
     "301/8z97/4z51/2z44/1z325/482z514/4z1473/4z44/1z543/2z68/2z150/2z59/10000004z401/1z31/",
     "2z361/402z61/8z44/800000001z252/2z134/1z199/1z129/10014z65/4z325/1z295/2z77/2z685/8z1",
     "54/8z16/4z482/2z137/2z760/4z140/11z36/8000000100000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0054 : QuadLayer := (.leaf (sunMask% [
     "2z1365/1z419/2z395/2z149/2z588/1z674/4z11/2z225/8z1859/1z221/8z311/1z10/1z54/1z42/2z1",
     "3/8z205/4z33/8z44/4z1099/4z80/4z86/20000002z2010/2z459/8z27/1z2138/1z326/8z977/1z1213",
     "/1z610/4z1239/82z329/4z536/8z673/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0055 : QuadLayer := (.node layer6_1_part_0053 layer6_1_part_0054)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0056 : QuadLayer := (.leaf (sunMask% [
     "20000000004z166/1z22/8z107/1z109/4z978/4z198/82z124/3008z54/2z31/2z104/1z24/4z37/2z21",
     "/4z48/1z172/8z140/1z113/8z21/2z533/4z536/2z25/1z27/4z10/1z73/1z23/8z85/8z33/41z41/1z3",
@@ -290,6 +346,7 @@ noncomputable def layer6_1_part_0056 : QuadLayer := (.leaf (sunMask% [
     "27/20001z18/1000000008z408/6z20/4z195/1z21/2z107/8z217/1z380/2z76/18z25/1z490/1050400",
     "00000482z18/141z12/100200001z211/6z147/1000208z13/8104z34/4z16/1z139/8z240/114z51/500",
     "004z92/2z230/1z70/2z27/2z230/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0057 : QuadLayer := (.leaf (sunMask% [
     "4z181/2z544/101z338/68z37/2z178/6002z42/10010008z106/21z107/4z56/d02z36/4000004z172/1",
     "06z10/2z43/3z11/8z40/18z54/80000000006z348/1z126/f02z36/60000000800008z96/8z16/1z50/2",
@@ -301,11 +358,17 @@ noncomputable def layer6_1_part_0057 : QuadLayer := (.leaf (sunMask% [
     "8z18/8z269/1004z45/1z326/8z352/8z29/28080000000004000000002z169/10000000008001z23/2z2",
     "4/6z122/4z140/4z866/1000cz64/4z20/2z84/2z13/20000000004z127/8z632/208z125/401z104/4z3",
     "8/2z271/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0058 : QuadLayer := (.node layer6_1_part_0056 layer6_1_part_0057)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0059 : QuadLayer := (.node layer6_1_part_0055 layer6_1_part_0058)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0060 : QuadLayer := (.node layer6_1_part_0052 layer6_1_part_0059)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0061 : QuadLayer := (.node layer6_1_part_0045 layer6_1_part_0060)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0062 : QuadLayer := (.node layer6_1_part_0030 layer6_1_part_0061)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0063 : QuadLayer := (.leaf (sunMask% [
     "2cz32/2z144/1z38/bz24/1009000008000009z286/1z651/4z222/2z127/1000000008z354/2z153/160",
     "8z30/104z99/1z108/204z79/c0008z20/400080004z185/3z49/4010004z40/2z11/c1z47/10401z164/",
@@ -316,6 +379,7 @@ noncomputable def layer6_1_part_0063 : QuadLayer := (.leaf (sunMask% [
     "8z76/4z162/28z13/1004z25/20000000005z31/4z131/8z73/8z324/8z43/4z127/4z543/1z510/40000",
     "4z10/8z200/100003z10/206z54/1z15/1z279/41z215/1z218/1z72/2008z720/1z13/8z182/2z20/4z1",
     "0/2z205/4z180/8003z13/8z19/4z139/2z29/2001z10/4z16/3z480/800008000000008101z55/4z129/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0064 : QuadLayer := (.leaf (sunMask% [
     "2z169/4z53/40008z216/2z331/8z295/41z83/1z207/2201z50/10004z19/1z33/2z135/2z106/10001z",
     "27/101z298/8z261/1z190/20208z13/4z25/2z154/30000012000002z340/2z87/1z453/2z36/8z45/80",
@@ -328,19 +392,25 @@ noncomputable def layer6_1_part_0064 : QuadLayer := (.leaf (sunMask% [
     "004z88/2z13/420004z428/4z42/105z67/50000002z28/840208z14/104z23/8z26/8z312/8000000000",
     "2z618/1z98/4z158/3z142/2z531/4900000000080a2z43/a2z21/22008z87/18z15/8z40/8z175/8z36/",
     "2004z186/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0065 : QuadLayer := (.node layer6_1_part_0063 layer6_1_part_0064)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0066 : QuadLayer := (.leaf (sunMask% [
     "1z404/2z1780/1z69/1z761/802z634/8z1266/2z421/4z2400/2z109/8z15/1z1883/2z2056/2z89/800",
     "008z35/4z378/2z502/4z79/1z84/4z126/20002z70/2z37/4z69/1z740/1z564/4z869/4z978/8z1392/",
     "2z799/4z1260/104z166/2z420/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0067 : QuadLayer := (.leaf (sunMask% [
     "8z27/2z33/2z16/4008z435/24z593/2z166/2z104/8z400/8z320/2z1193/8z1382/3z216/141z37/8z1",
     "672/8z76/8z597/4z223/1z103/4z23/8z71/8z383/4z354/1z18/2z17/8z289/8z831/42z174/2z60/4z",
     "129/2z64/2z365/108z23/2z1263/8z970/4z191/2z12/8z257/200002z322/1z172/20014z39/2z212/4",
     "z141/8z526/8z64/24z107/cz242/2000008z623/8z27/8z180/2z474/1z68/4z903/22z75/8004z63/2z",
     "368/1z765/2z95/1z181/1z365/1z465/408z215/2z419/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0068 : QuadLayer := (.node layer6_1_part_0066 layer6_1_part_0067)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0069 : QuadLayer := (.node layer6_1_part_0065 layer6_1_part_0068)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0070 : QuadLayer := (.leaf (sunMask% [
     "8z107/11z47/100008z430/2z261/4z123/9z265/4z108/1z800/2z12/94z41/14028z10/28z266/4a8z4",
     "1/2z18/1z155/1z108/402z38/8z120/8z161/128z41/28z11/8z432/2z96/80002z103/1z73/8z48/8z5",
@@ -351,11 +421,14 @@ noncomputable def layer6_1_part_0070 : QuadLayer := (.leaf (sunMask% [
     "34/8z44/8z28/8z264/4z65/4z75/1z74/104z18/82z10/820000008z28/4z282/8z282/402022z11/44z",
     "44/4z22/4z130/1008z13/1z443/8001z162/2z109/1000000008z64/4z34/202z925/1z106/802z105/1",
     "z854/8z18/100000002004z27/cz34/90404z12/8z44/8z77/40006z14/2z33/4000000000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0071 : QuadLayer := (.leaf (sunMask% [
     "8z1113/1z677/8z216/1z436/1z34/8z1931/2z389/4z70/2z119/2z22/1z48/8z168/4z46/1z88/2z312",
     "/1z1049/2z90/2z10/8z161/2z1266/802z96/8z685/1z3414/4z115/4z1621/1z214/2z543/4z978/8z2",
     "177/4z259/8z274/18z1335/1z330/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0072 : QuadLayer := (.node layer6_1_part_0070 layer6_1_part_0071)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0073 : QuadLayer := (.leaf (sunMask% [
     "1z235/2z15/4z662/2z54/20010002z45/4z201/1z287/80002z255/400008z111/1z840/1z21/4z833/1",
     "041z324/1z218/2z359/28z45/1z893/40408z20/1z42/1z152/2z133/4z466/8000002z152/8z64/8200",
@@ -367,15 +440,20 @@ noncomputable def layer6_1_part_0073 : QuadLayer := (.leaf (sunMask% [
     "779/1z511/1z434/1z470/64z11/8z59/800000004000122z21/88z43/88z24/4z14/4z91/10020401z35",
     "7/18z11/3z67/100004z40/2z364/1z16/8z33/2z163/1z135/6z26/15z84/281z90/41000008z140/4z2",
     "14/2038z10/25z54/1cz11/20000cz431/2z21/30005z39/280001z40/8z423/2z464/4008z198/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0074 : QuadLayer := (.leaf (sunMask% [
     "1z343/2z59/2004z756/1z74/8z38/1z58/4z93/18z613/1z314/8z37/4z42/8z277/100002z206/8z298",
     "/20000005z166/1z260/2z319/4010000008z1704/8z79/21z1336/8z737/1z657/1z1138/6z245/2z79/",
     "1z647/1z666/4z53/4z1244/502z53/8z160/11z756/4000000001z214/1z97/4z113/8z257/100000001",
     "4z301/8z361/4z227/8z144/8z118/8z51/8z476/400008z94/1z72/42z215/11z1248/4z107/2z384/8z",
     "584/8z217/5z219/48z60/6z335/4z111/2z407/8z573/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0075 : QuadLayer := (.node layer6_1_part_0073 layer6_1_part_0074)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0076 : QuadLayer := (.node layer6_1_part_0072 layer6_1_part_0075)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0077 : QuadLayer := (.node layer6_1_part_0069 layer6_1_part_0076)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0078 : QuadLayer := (.leaf (sunMask% [
     "108z57/1z31/4020000008z225/2z98/2z67/2z40/4z439/400009z32/200124800012z46/10400012002",
     "z212/14az49/1444z26/8z19/8z107/1z62/24z56/4z115/48z40/421z33/29z11/40000000481z569/1z",
@@ -393,6 +471,7 @@ noncomputable def layer6_1_part_0078 : QuadLayer := (.leaf (sunMask% [
     "z17/8z134/4z83/1z255/10000000008z67/100009z93/2z74/8z40/2z101/8z141/2z70/1z106/1z222/",
     "1z115/12z47/8z52/4101z20/8z122/8z107/1z550/8z278/2z67/1z28/8z11/8z98/2z170/2z10/8z96/",
     "84z45/1z47/8z275/4z136/12z93/4z49/1z22/808z19/4z14/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0079 : QuadLayer := (.leaf (sunMask% [
     "4a918z10/10200004z36/112310000000002040000001100011880000060000008z115/208z156/8z29/2",
     "00000400000004z12/4001z55/240208z17/8z115/1z433/1z301/800002z116/8z249/2z12/2002z53/c",
@@ -406,7 +485,9 @@ noncomputable def layer6_1_part_0079 : QuadLayer := (.leaf (sunMask% [
     "02z236/4z12/20088z542/9z965/1z101/2z28/20008z15/2z125/801z33/1z657/4z218/8z108/1z808/",
     "1z400/1z96/90016000000000800bz17/1z49/8z77/28z251/602z142/7z71/1z311/4z295/208z32/8z6",
     "17/408z621/18z16/1z318/2z51/8z244/1z109/8z155/81z20/2z26/8z222/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0080 : QuadLayer := (.node layer6_1_part_0078 layer6_1_part_0079)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0081 : QuadLayer := (.leaf (sunMask% [
     "1z79/54e2z45/400004020009c48000001010000050000000006244401z12/1002140000214z77/408z22",
     "/90800009z12/4z46/24z29/2000000600140060014z44/4140002800000004z16/14z12/8z490/400040",
@@ -420,6 +501,7 @@ noncomputable def layer6_1_part_0081 : QuadLayer := (.leaf (sunMask% [
     "/c08z177/2000000004z44/24001az20/10004z15/1az48/4z65/4z616/4z742/8z105/1z214/2z612/8z",
     "13/1z21/1000001z16/40008z17/8z76/2z863/1z249/8z15/6z296/21z53/2z20/8z13/1z143/4z26/4z",
     "170/1008z105/1004z42/4z1297/2z373/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0082 : QuadLayer := (.leaf (sunMask% [
     "1z173/204z84/400002000000084000800100900010000002012z68/40900000800000000022004041200",
     "40412z57/1048z24/800000004z231/9z93/2z20/2z308/200090000009z59/24z15/1900020000000528",
@@ -437,8 +519,11 @@ noncomputable def layer6_1_part_0082 : QuadLayer := (.leaf (sunMask% [
     "/8z409/1z395/4z27/4z167/4z42/1002000000002z393/8z398/10020004z319/8z331/1z115/8z52/11",
     "z21/8z14/9z93/2z99/8z40/42z63/4z104/8000042z124/12z17/2z82/4z235/1z12/1z174/2z243/1z5",
     "27/2z96/2z49/1z115/8z325/4z156/1z17/202z48/2z106/4z48/8z117/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0083 : QuadLayer := (.node layer6_1_part_0081 layer6_1_part_0082)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0084 : QuadLayer := (.node layer6_1_part_0080 layer6_1_part_0083)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0085 : QuadLayer := (.leaf (sunMask% [
     "4z47/24z20/4z93/26z13/8z651/2z162/1z97/4z83/4z19/2z266/8z343/4804z153/2001z26/8z625/4",
     "z91/4z259/1z299/1z105/4002z25/1z355/8z135/81z24/2z114/8z136/4z27/1z10/40000084000cz32",
@@ -456,6 +541,7 @@ noncomputable def layer6_1_part_0085 : QuadLayer := (.leaf (sunMask% [
     "z36/22z38/2z446/2z123/8z35/4z222/2z86/1z79/4z93/1z110/1000018z100/4z24/1z104/8z85/4z1",
     "02/4z15/202z30/1z141/8z23/2008z496/8z152/8z109/8z53/2z293/18z23/1z69/4z95/1z120/1z168",
     "/4000102z33/4z58/40000000008z320/2z221/18z39/2z15/cz100/2z109/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0086 : QuadLayer := (.leaf (sunMask% [
     "4z169/4080000408z79/1z124/10000280000028z29/1z20/5z41/8z45/2z18/4000000004z21/8z87/8z",
     "19/4z51/1z378/402004z242/205z30/2000000001z40/az11/1z490/22z40/1z88/40000002z71/2z171",
@@ -469,7 +555,9 @@ noncomputable def layer6_1_part_0086 : QuadLayer := (.leaf (sunMask% [
     "000002z74/43z57/2z62/2z385/900228z27/4008az14/2z49/1z453/2z216/8z213/2z358/1z832/1z27",
     "4/4z28/4z15/2z121/100000000200008z17/8z760/48z23/4z35/1z569/2z56/2z90/8z603/2z131/104",
     "z15/1z94/2008z432/802z36/2z41/4z529/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0087 : QuadLayer := (.node layer6_1_part_0085 layer6_1_part_0086)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0088 : QuadLayer := (.leaf (sunMask% [
     "1z82/4080000408z79/1z134/802z96/801280080128z16/20az40/az10/5000002001z48/8z65/8z14/4",
     "z658/2z55/10000000044z18/8z109/8z130/142z15/201z61/8400008z105/800000004z99/80804z70/",
@@ -483,6 +571,7 @@ noncomputable def layer6_1_part_0088 : QuadLayer := (.leaf (sunMask% [
     "26/401z42/2z113/2z1120/1z298/4z217/1z219/4z312/240051z15/200008z15/288z47/2z375/8z117",
     "/61z49/4z85/28z128/21004z471/2z17/208z403/4z217/4z347/41z38/1z332/1z170/208z231/1z24/",
     "4z67/1008z46/40000000001z664/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0089 : QuadLayer := (.leaf (sunMask% [
     "84z28/4z246/c8z24/8z45/80000002z28/1z36/2010100c010100cz48/2018z28/8z12/2z14/8z88/4z1",
     "13/100000020000002z244/4z30/c42z22/4z126/2z67/8z151/200008z50/1z226/8z29/400020000004",
@@ -500,10 +589,15 @@ noncomputable def layer6_1_part_0089 : QuadLayer := (.leaf (sunMask% [
     "35/2z138/4z545/8z325/4040000000008z107/1z398/6z100/1z326/8z20/1z215/cz80/8z33/4z101/1",
     "z12/8z174/1z110/8z244/2z71/84z12/8z16/18z27/1z65/4z93/4z100/400000008000000001z248/4z",
     "90/101z25/4z393/4z174/4z33/8z68/8z53/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0090 : QuadLayer := (.node layer6_1_part_0088 layer6_1_part_0089)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0091 : QuadLayer := (.node layer6_1_part_0087 layer6_1_part_0090)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0092 : QuadLayer := (.node layer6_1_part_0084 layer6_1_part_0091)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0093 : QuadLayer := (.node layer6_1_part_0077 layer6_1_part_0092)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0094 : QuadLayer := (.leaf (sunMask% [
     "1z78/3z21/8z85/4z91/1z53/108z96/1z67/8z105/9z20/4z34/4z96/4z84/14z38/8z236/1z29/4z51/",
     "1z98/1z308/2z62/1z39/14z21/4a0000000002000004z19/28z29/8z40/8z125/20008z24/1z217/dz37",
@@ -521,6 +615,7 @@ noncomputable def layer6_1_part_0094 : QuadLayer := (.leaf (sunMask% [
     "8z67/4z18/3z14/1080002z714/8z468/8z102/1z37/18z34/26014200004z15/8050002142z36/200000",
     "02z49/8040800000802214z37/3z12/4z293/8z85/10004z135/1z116/1z147/4z141/2z185/1z32/2z94",
     "/4z119/448z11/8z95/1z55/8z49/61082z11/100004z19/1z21/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0095 : QuadLayer := (.leaf (sunMask% [
     "1z15/2z99/20108z50/6z21/820cz354/3z51/8000008z49/6z39/8z76/4z58/4z41/18z37/4001000000",
     "00040020004z160/41z48/100cz15/4000000018z64/4z12/1z65/202z27/8000000004z56/8z44/8z13/",
@@ -536,7 +631,9 @@ noncomputable def layer6_1_part_0095 : QuadLayer := (.leaf (sunMask% [
     "19/1z157/4z712/4z125/8z93/204z11/1z566/5z29/1z108/2z77/1z34/1z182/4z142/88z118/4z62/2",
     "000020800008z22/2z97/14000012000600000000010000000040000cz26/80000008z154/4z76/220000",
     "208z23/84022z31/8z26/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0096 : QuadLayer := (.node layer6_1_part_0094 layer6_1_part_0095)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0097 : QuadLayer := (.leaf (sunMask% [
     "1z71/8z470/82z63/80000001z362/82z70/1z100/2z43/az64/6001000082z31/201cz23/7z40/800000",
     "01z415/2z12/8z41/3z64/110001z63/8z45/1z448/2z23/208z52/1z17/4001z142/4z108/4z106/218z",
@@ -553,6 +650,7 @@ noncomputable def layer6_1_part_0097 : QuadLayer := (.leaf (sunMask% [
     "04z22/d1z38/10422300000400000000802z37/120518c0082z42/4200000cz10/400080000004z241/80",
     "8z218/4z183/8z191/8z24/2z37/1z68/1z16/1z217/4z175/4z24/1408z25/2z121/408z41/210000040",
     "00000008020000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0098 : QuadLayer := (.leaf (sunMask% [
     "108z20/cz504/4z45/4z170/1z255/1z272/4z106/8z325/404z30/108z259/1z761/8z320/1z223/4z11",
     "7/8z206/8z331/2z275/42z22/8z84/8z158/4z40/108z35/22z152/8z64/4z139/41z36/cz38/1z117/2",
@@ -563,8 +661,11 @@ noncomputable def layer6_1_part_0098 : QuadLayer := (.leaf (sunMask% [
     "8z58/8z93/2z461/1z81/4z26/1z120/2z715/1z44/1z70/8z27/2z726/208z41/1z18/2z144/20000000",
     "004000009z12/az45/1z583/1020000048z215/40001z10/8z84/8z84/2z203/2z49/1z430/1z24/1008z",
     "181/1z221/4z28/8z82/80002z141/4z422/4z83/81z23/4z61/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0099 : QuadLayer := (.node layer6_1_part_0097 layer6_1_part_0098)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0100 : QuadLayer := (.node layer6_1_part_0096 layer6_1_part_0099)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0101 : QuadLayer := (.leaf (sunMask% [
     "9004z300/4z26/4z2174/2z731/2z645/1z113/82z11/2z94/1z178/2100000100000208z24/8z178/410",
     "1z34/203z21/2z14/2z69/4z721/801z11/2z165/1z404/8z625/8z287/80000008z30/4z94/8z90/24z7",
@@ -573,6 +674,7 @@ noncomputable def layer6_1_part_0101 : QuadLayer := (.leaf (sunMask% [
     "008z1045/24z215/4z981/4z227/2z215/208z28/4z110/4z205/2000000002z390/2z434/2z231/1z24/",
     "301z21/2004z55/4z104/2z427/402z58/8z24/4z21/a2z43/220000001z141/1z19/104z123/4z238/8z",
     "376/80002z19/8z70/4z301/10010000000002z82/12z41/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0102 : QuadLayer := (.leaf (sunMask% [
     "1111z29/8800000000010000000002000008z266/8008z30/4z312/102z32/a002z34/8z144/4z59/2z54",
     "/1002z22/4z474/4z81/2z46/1z68/1z213/2z39/40008z201/8z116/22000000508z22/52z10/4z74/1z",
@@ -589,7 +691,9 @@ noncomputable def layer6_1_part_0102 : QuadLayer := (.leaf (sunMask% [
     "2z264/8z571/4z108/8800000000020200200800102000000008008z17/2z22/8z42/504z17/418z10/2c",
     "01z34/4z57/81z87/4z216/4001z18/8z106/8z88/4z236/408z45/4z40/202z108/20008z55/4000012z",
     "15/8z85/8z115/1z28/20020100080000000002811z49/6z28/20000006000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0103 : QuadLayer := (.node layer6_1_part_0101 layer6_1_part_0102)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0104 : QuadLayer := (.leaf (sunMask% [
     "2z338/4z364/1z516/18z95/c1z119/20000002z19/8z97/8z1962/1z364/420021z20/4z370/841z11/2",
     "000008z18/2z325/1z652/4004z19/108z13/8z29/21z33/800000008z213/a042z13/100000084z13/4z",
@@ -598,6 +702,7 @@ noncomputable def layer6_1_part_0104 : QuadLayer := (.leaf (sunMask% [
     "/802z48/4z108/1z59/8z577/1z23/1z320/1000008z255/2z236/18z677/40002z38/8002z37/1z56/8z",
     "118/2z26/8z12/1z203/2z364/80020001z68/4z510/1z39/1401z30/20080000004z289/4z256/2z278/",
     "40001z24/1z66/8z112/4z34/4004z19/108z13/8z140/2z187/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0105 : QuadLayer := (.leaf (sunMask% [
     "200002z26/8z126/2z58/88z11/1102z10/206z21/1z215/10000200002z76/90001z27/4z185/4z21/90",
     "0801008z12/2z65/8z215/32z21/4000008z82/1z85/2z19/88z21/2z84/100001z22/4z324/4z42/1z67",
@@ -614,9 +719,13 @@ noncomputable def layer6_1_part_0105 : QuadLayer := (.leaf (sunMask% [
     "4002z62/1z14/30000002z100/8z10/8z315/2z116/408z41/2z13/2z42/4z24/501z24/41c2z10/cz28/",
     "8z38/200008z35/8z107/1008z200/4z13/4z94/8z107/1z13/1z176/1011z29/1000040088z10/41z24/",
     "8z70/8z202/2z298/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0106 : QuadLayer := (.node layer6_1_part_0104 layer6_1_part_0105)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0107 : QuadLayer := (.node layer6_1_part_0103 layer6_1_part_0106)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0108 : QuadLayer := (.node layer6_1_part_0100 layer6_1_part_0107)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0109 : QuadLayer := (.leaf (sunMask% [
     "4z434/4z20/2z855/202z11/8z264/208z106/e104010008z36/800004z132/14000001z64/3z104/8z40",
     "/48z70/60000001z97/8z181/9z38/1z68/8z39/2z175/202801004002z36/2z68/8004z36/4z244/1004",
@@ -633,6 +742,7 @@ noncomputable def layer6_1_part_0109 : QuadLayer := (.leaf (sunMask% [
     "25/4z36/4z181/8004z16/8z14/1003z88/8z16/2z112/2z653/4002z12/8004z20/2z25/1z219/8z12/1",
     "0008z25/1z57/10000001z13/20014z73/4z104/2z172/1z282/4z34/4z34/4z14/8z354/1z10/2402z64",
     "/2z23/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0110 : QuadLayer := (.leaf (sunMask% [
     "2z72/201z231/1z311/4z330/2z26/1z116/1z29/2z488/201z214/4z18/4000081a002z14/1z49/3z21/",
     "8z297/8z65/4z25/2z55/22z12/1z42/1z17/8z40/2800000az11/50108z16/1400000000a00000003250",
@@ -650,7 +760,9 @@ noncomputable def layer6_1_part_0110 : QuadLayer := (.leaf (sunMask% [
     "8z161/4z131/20000000001002z17/8z14/8000000001z23/5001z50/a000204380000a1z275/8z18/4z2",
     "42/c0010000008z51/4z44/4z40/1z24/81003z16/4z21/100000018z21/8z619/408z480/1210004z13/",
     "420008z12/8z21/40008z29/8z158/1z945/2002z64/2z23/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0111 : QuadLayer := (.node layer6_1_part_0109 layer6_1_part_0110)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0112 : QuadLayer := (.leaf (sunMask% [
     "4z90/20004z12/58022z13/20000000004z80/1z108/4z100/10000002z192/1804z20/211000088z87/1",
     "z12/42008010004z21/1z76/8z301/21z22/5404z12/4z10/8z56/102z11/1z36/802z33/8z46/10802z2",
@@ -667,6 +779,7 @@ noncomputable def layer6_1_part_0112 : QuadLayer := (.leaf (sunMask% [
     "/1z24/4z11/10000000008z43/4z42/8z83/21z36/2000a00004z387/4z36/400000000az46/1z162/800",
     "00002z445/4z89/1z628/20004010002z40/2z33/2z46/100400002z22/8z52/8z96/10004z35/12z22/1",
     "z14/4z18/2z218/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0113 : QuadLayer := (.leaf (sunMask% [
     "2081z33/8z232/1z229/2z56/8z27/2z265/4z128/1z233/1z117/4z756/1z18/41z13/4z204/1z113/20",
     "8z18/8z27/az22/282041400014z12/50001452800022d4z15/8z90/12z18/2z27/28z22/8z27/4140000",
@@ -684,8 +797,11 @@ noncomputable def layer6_1_part_0113 : QuadLayer := (.leaf (sunMask% [
     "4z24/80080000004z333/8z62/4z219/1z173/2z38/21000400002z22/8000008z482/1z192/1z161/800",
     "2z22/8z262/302z27/10200201001z26/4002z22/4z112/4z11/800008z25/2000az26/140000008z22/8",
     "z74/2000000008z933/4z130/3000200002z406/2z40/8z257/200008z523/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0114 : QuadLayer := (.node layer6_1_part_0112 layer6_1_part_0113)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0115 : QuadLayer := (.node layer6_1_part_0111 layer6_1_part_0114)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0116 : QuadLayer := (.leaf (sunMask% [
     "2z568/1z286/2z241/4z97/1z654/4z94/2z92/4z198/1004z11/202z200/401z14/8z11/8z24/1z162/1",
     "z77/2z76/8z118/2z148/2z14/4z317/1z101/2z200/20004z19/8z22/4z468/8z104/8z290/1z62/82z7",
@@ -702,6 +818,7 @@ noncomputable def layer6_1_part_0116 : QuadLayer := (.leaf (sunMask% [
     "2z11/14z22/2z10/1z32/10000009004z14/80326z12/12z33/40480000008z52/1z534/21z71/2z146/4",
     "0008z18/6z161/8z224/1z23/2z132/2z28/1z19/1z35/10001z25/101z75/16818614080000000810400",
     "6100000020cz20/8080000020"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0117 : QuadLayer := (.leaf (sunMask% [
     "4z630/4z970/1z31/2z120/8z216/204z26/4z476/400008z20/2z190/1z22/8z107/1008z107/102z40/",
     "8z399/8z107/1z838/80001z21/4z84/1z126/8z32/8z262/2z226/4z19/10101z119/8z105/4z128/8z9",
@@ -712,7 +829,9 @@ noncomputable def layer6_1_part_0117 : QuadLayer := (.leaf (sunMask% [
     "/4084z48/1z217/4z58/4z105/4z22/1z28/1z56/8z125/4z93/4z105/4004z322/2z260/4z77/8z95/24",
     "z20/1z303/1042z106/4z19/8z238/8z176/8z226/4z12/2z83/1z16/40800008z109/8z74/4z242/4z17",
     "0/2z92/2z926/44z11/2z51/4z43/280000400006000000002z42/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0118 : QuadLayer := (.node layer6_1_part_0116 layer6_1_part_0117)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0119 : QuadLayer := (.leaf (sunMask% [
     "8z60/104z27/4z52/2z60/1z13/2z29/981000081z16/4000041z108/a4z26/az10/90002z145/8z222/2",
     "z99/2004000005z49/4z56/cz24/1z225/4z183/4z22/2z244/9z21/8z348/2z882/1z1007/2z243/4000",
@@ -730,6 +849,7 @@ noncomputable def layer6_1_part_0119 : QuadLayer := (.leaf (sunMask% [
     "002z266/100010000012z10/9z50/2z42/106088z22/31z83/1z12/8z91/400cz47/2z43/2z15/1z105/4",
     "z129/4z80/94001014089z12/300241000000008z34/1z54/4z99/2z63/4z90/2z62/2z209/1000910280",
     "000000801z14/9z29/4z310/4z157/4z180/2z272/4z25/6z697/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0120 : QuadLayer := (.leaf (sunMask% [
     "8z438/2z175/80001z37/8000100001z100/1z100/2z289/1z25/cz15/1000008z1007/1z79/9z13/41z9",
     "2/12z67/1z380/1z180/92z20/48z12/2z71/12004z34/4z69/248z19/12z13/8z72/8z218/1z106/4z35",
@@ -744,12 +864,19 @@ noncomputable def layer6_1_part_0120 : QuadLayer := (.leaf (sunMask% [
     "6/4z225/600008z11/8000200002z82/48z20/2z725/4z12/640208z11/80002z18/8z68/c0001z16/400",
     "004z177/24z11/2z108/4z312/6000005000000008006z42/c0000001z14/20004z21/4z108/8z124/82z",
     "313/1z224/200004z282/4z394/84z38/4z386/1z128/8z56/2z49/2040000000001z21/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0121 : QuadLayer := (.node layer6_1_part_0119 layer6_1_part_0120)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0122 : QuadLayer := (.node layer6_1_part_0118 layer6_1_part_0121)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0123 : QuadLayer := (.node layer6_1_part_0115 layer6_1_part_0122)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0124 : QuadLayer := (.node layer6_1_part_0108 layer6_1_part_0123)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0125 : QuadLayer := (.node layer6_1_part_0093 layer6_1_part_0124)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0126 : QuadLayer := (.node layer6_1_part_0062 layer6_1_part_0125)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0127 : QuadLayer := (.leaf (sunMask% [
     "4z35/3z107/22z40/8z359/44z59/4z1008/4002z27/1z154/2z34/8z119/24z99/4z225/2z62/1z36/2z",
     "569/202z64/4z352/10042z54/2z32/8z184/8z541/4008z160/4z52/1002z15/8z439/8z512/82z38/20",
@@ -759,13 +886,16 @@ noncomputable def layer6_1_part_0127 : QuadLayer := (.leaf (sunMask% [
     "99/1z175/2z696/10002z133/2204000000004408z37/102z11/8z477/4z1086/2z791/4400110004z14/",
     "1z138/2z54/10004z19/4z22/8z223/1z78/2z134/104z78/8z1068/2z305/4z39/1z215/42z1111/1000",
     "001z10/8402z12/4000804z43/4z15/4z662/8z31/80004z397/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0128 : QuadLayer := (.leaf (sunMask% [
     "1z1333/1z562/2z108/4z162/4z262/400401z63/2z585/1804z188/8z30/8z167/1z26/6z12/cz54/bz1",
     "5/2z22/40cz67/6z15/4z19/80002z12/4z398/4z253/4z67/2z856/2z108/4z1244/40000000008z375/",
     "30000040000000002z393/2z24/81z11/84z256/2z108/2z29/2z145/1z902/2z1213/22z95/2z52/1z67",
     "/8z544/4z55/1z318/2401z164/2z1751/1z107/1z411/3z54/8000001z562/41z58/2z1932/41z63/2z2",
     "59/2208z52/1z586/1z1315/8z961/8z413/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0129 : QuadLayer := (.node layer6_1_part_0127 layer6_1_part_0128)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0130 : QuadLayer := (.leaf (sunMask% [
     "4z113/4z325/8z542/3000004001004z468/4z477/4000002z10/101z70/40808z36/4241000001z40/48",
     "2z14/2080002z184/8000000000408z18/4z27/100e2480051248z40/30042008002z10/480000080002z",
@@ -791,6 +921,7 @@ noncomputable def layer6_1_part_0130 : QuadLayer := (.leaf (sunMask% [
     "120/8z11/80204z19/2z308/4z12/10000010000008z204/40008000004000004z325/1z120/22z53/2z3",
     "1/2000008080008z73/2z13/404z16/8z38/8z22/8z53/1z286/2z232/64022811001001011z16/500044",
     "z30/50000000004z355/200008z82/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0131 : QuadLayer := (.leaf (sunMask% [
     "1022z49/13z617/2z89/8z22/4z89/4z14/8z204/1z48/6z29/441802z15/20c01z20/7004z24/2z165/2",
     "04z50/2z116/4z48/1z198/8z532/8z133/100c808z47/20040018000000001z149/2z54/2z108/100005",
@@ -805,8 +936,11 @@ noncomputable def layer6_1_part_0131 : QuadLayer := (.leaf (sunMask% [
     "000001z18/8z748/48000008z76/1z214/1z24/8000008z48/8z51/8z52/808z20/8z118/8z215/140880",
     "304008z12/401z35/1002z12/40018z353/2000002z26/8z209/4z53/8z270/2z58/8z110/8z10/2z108/",
     "4z35/1z635/40001z23/104z274/208000000001z219/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0132 : QuadLayer := (.node layer6_1_part_0130 layer6_1_part_0131)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0133 : QuadLayer := (.node layer6_1_part_0129 layer6_1_part_0132)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0134 : QuadLayer := (.leaf (sunMask% [
     "1z86/80000008z18/2z25/4z62/5z51/200008z167/2000200000101z197/100000000200008100000004",
     "08z26/2z48/4z13/8z38/1z162/8108z19/4z27/2z23/40800000108z41/10080000000008008z29/1z68",
@@ -832,6 +966,7 @@ noncomputable def layer6_1_part_0134 : QuadLayer := (.leaf (sunMask% [
     "117/4z131/2z185/8z60/1z174/1z13/8z64/20028062002z13/28002028008000000401400000000az30",
     "/1z157/80000800802z273/8z41/100010000040000000002z278/8z35/10000082z27/1z18/1z16/1z10",
     "6/4102z46/2z315/2z92/8z185/1z38/80001z15/2z85/82z61/2z153/2z39/1z260/2z74/2z406/2z49/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0135 : QuadLayer := (.leaf (sunMask% [
     "1z37/8z38/4z402/4000001z144/2z271/2z77/10000080009z36/10000004z102/808z14/2z15/8z24/8",
     "00001z34/1z40/8z228/8z134/81z64/12z139/2041020008z40/1z26/4z65/802z58/4z388/2z92/8z15",
@@ -846,7 +981,9 @@ noncomputable def layer6_1_part_0135 : QuadLayer := (.leaf (sunMask% [
     "203/4z293/800002000008z25/18z304/4z270/4001z41/802z156/8000800001z108/2z110/101200000",
     "122cz44/208z12/bz11/8004z79/1z15/8z311/8z542/1z17/4z148/4z108/800002z30/1z141/4z27/1z",
     "494/1z26/41z17/4z339/2z35/2z14/2z13/8z35/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0136 : QuadLayer := (.node layer6_1_part_0134 layer6_1_part_0135)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0137 : QuadLayer := (.leaf (sunMask% [
     "2z20/1z44/1z148/1z376/8z417/2z35/1z72/4z300/8z752/4000804z16/201z63/2z368/101z17/8z47",
     "/18z253/204000800000028001z71/4000004z15/822100000001z352/2z27/2z864/4z107/4000000001",
@@ -856,15 +993,20 @@ noncomputable def layer6_1_part_0137 : QuadLayer := (.leaf (sunMask% [
     "/102z31/10cz342/2z71/8z403/4z15/1z554/2008z63/2z153/4z63/1z44/8z61/802z10/8z18/4z184/",
     "30080000000402002z1242/10011000000020022z31/11z28/4z480/4z869/8z1159/1z36/80004z176/4",
     "00008z30/400011010088z20/2z25/4z191/41z932/1z44/1z336/2z455/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0138 : QuadLayer := (.leaf (sunMask% [
     "48z28/80000002z268/9000000000120000000025z28/4z187/1z433/2042z34/80002z538/1z159/1z10",
     "8/1z19/2z184/8008z168/8z55/80080000000001z87/4z443/8z35/4z60/8z219/2z282/18000002z35/",
     "4z65/4z605/8090000000012z28/2z188/8z426/2z1172/8z2416/8z916/8z431/4z701/1z53/8z366/4z",
     "20/11z48/2z115/1z222/4z25/2z237/64z1293/2000000001z2283/888z46/1z58/101z48/2z813/12z3",
     "3/2z26/4z238/1z108/1z860/208z50/1z847/2z977/1z226/8z1038/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0139 : QuadLayer := (.node layer6_1_part_0137 layer6_1_part_0138)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0140 : QuadLayer := (.node layer6_1_part_0136 layer6_1_part_0139)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0141 : QuadLayer := (.node layer6_1_part_0133 layer6_1_part_0140)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0142 : QuadLayer := (.leaf (sunMask% [
     "8z1086/2z966/8z166/1z12/8z95/4z714/8z57/2z11/az25/28z65/8z53/8z309/100018z67/8z33/2z7",
     "6/4000000200008z24/42z108/4z83/340800088000012z17/2z154/az30/1102008z22/802z49/8z136/",
@@ -877,6 +1019,7 @@ noncomputable def layer6_1_part_0142 : QuadLayer := (.leaf (sunMask% [
     "/4z67/404z81/4z259/400004z17/4z71/4040000040000202000001z17/800004z615/10001z267/4z59",
     "6/41z442/4z92/2z129/20004z422/1z111/8008z57/2z477/8z130/21z41/8z325/8z176/80000000001",
     "z185/41z334/8z538/4z213/4z127/8z718/8z732/2z276/8z76/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0143 : QuadLayer := (.leaf (sunMask% [
     "1z111/1z67/8z302/4z565/4z41/2z481/1z143/1z67/8z28/2z53/2z183/4z1091/208z54/2z278/1z10",
     "/2z156/2z163/2z256/4z519/1z57/4z248/814z57/4z159/8z39/2z21/4z14/1z354/2z86/2z205/8z11",
@@ -884,10 +1027,13 @@ noncomputable def layer6_1_part_0143 : QuadLayer := (.leaf (sunMask% [
     "/4z67/2z16/244z123/8z420/8z122/1z588/1z397/4z1618/2z1090/8z453/2z322/2001z36/2z138/1z",
     "161/2z108/400001z10/80001z88/8z277/1z371/4z215/1004z19/12z33/4z906/4z1279/20004z344/2",
     "004z328/1z55/2000004z366/101z64/2z126/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0144 : QuadLayer := (.node layer6_1_part_0142 layer6_1_part_0143)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0145 : QuadLayer := (.leaf (sunMask% [
     "8z869/8z1513/2z1203/1z363/2z463/2z1003/2z652/2z959/1z1090/4z1304/2z590/1z259/2z168/8z",
     "1072/100002z2254/4z917/4z1297/8z77/4z17/2z937/1z1889/2z203/2z893/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0146 : QuadLayer := (.leaf (sunMask% [
     "1z62/8z59/1z19/8001z24/4z46/5z11/8z434/8z325/c1z264/8z265/4z216/1z77/1z356/1z109/2z65",
     "1/8z75/8z192/8z26/2z75/4z170/1z217/4z369/1z28/2z293/1z202/4z155/8z202/1z95/201z10/22z",
@@ -898,14 +1044,18 @@ noncomputable def layer6_1_part_0146 : QuadLayer := (.leaf (sunMask% [
     "0002z13/8z153/1z337/10004z16/200100004z79/1z28/2z643/100000002z588/1z106/1201z82/2z73",
     "/8z312/202z40/8z1465/104000004z317/42000200000001z24/1000400000002z168/80014z35/28z36",
     "/2z246/4z1200/2z184/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0147 : QuadLayer := (.node layer6_1_part_0145 layer6_1_part_0146)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0148 : QuadLayer := (.node layer6_1_part_0144 layer6_1_part_0147)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0149 : QuadLayer := (.leaf (sunMask% [
     "4z320/2z11/4z499/4z318/8z659/800008z25/28z71/2z475/1z217/4z284/4z154/4z70/8z1017/4z75",
     "8/88z214/42z20/8z1058/2z1305/2z343/4z192/8z328/2z208/100008z132/4z305/82z182/4z145/10",
     "1z122/4z857/12z1400/4z2501/8z22/4z302/48z21/2z193/2z108/2z624/2z31/8z65/8z214/84z182/",
     "88z19/8z304/4z21/4z303/2z22/1z53/8z119/2z722/2z88/4z1276/1z19/1z747/1z217/4z282/4z22/",
     "2z237/82z17/8z126/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0150 : QuadLayer := (.leaf (sunMask% [
     "2z104/2z414/2z415/240002z33/20001z65/4z113/8z487/1z93/8z65/40008z53/8z198/8z35/1z729/",
     "1002z27/4z45/1z243/2800008z30/4z76/1z296/8z106/81z24/4z344/4z330/1z216/1z192/1z19/1z1",
@@ -918,27 +1068,36 @@ noncomputable def layer6_1_part_0150 : QuadLayer := (.leaf (sunMask% [
     "1404z10/8001z70/4202z18/809z19/1z176/8z15/2z17/8z115/8z24/410004z43/80000000008z16/1z",
     "183/8z11/2010000228z38/8z156/22z11/8001z95/4z266/4z34/1z47/4z77/1000084z409/102z48/2z",
     "147/8z57/2z173/4z107/80004z39/2z63/1z419/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0151 : QuadLayer := (.node layer6_1_part_0149 layer6_1_part_0150)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0152 : QuadLayer := (.leaf (sunMask% [
     "8z242/1z282/1z125/2z678/4z117/4z189/4z1598/2z675/4az19/1z304/24z15/800004z2204/100000",
     "02z564/2z43/8z31/cz28/8z295/2002z543/4z176/4z68/2008z172/8z24/24z348/8z22/19z14/8z663",
     "/2z54/8z40/8z388/41z18/4z1956/1z22/4z178/8z15/4z648/8z518/1z12/2402z13/8z10/4z591/2z5",
     "22/2z326/8z196/2z1553/4z926/8z16/2z199/4z561/4z55/2z71/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0153 : QuadLayer := (.leaf (sunMask% [
     "4z421/280000d000014z14/2z104/4z152/1z52/220000000001z998/2z3036/8z42/8z69/8z303/8z210",
     "/4000002z80/100008z46/4z56/2z42/20080004z58/4z377/8z2781/2z46/2z198/1z13/4z20/2z739/2",
     "z20/1z173/2z1000/1z39/2z1561/8z216/2001z39/2z21/2z279/4z216/2z17/8z169/8z107/1z11/200",
     "8008024z206/8z113/1z199/200108z15/84z960/1z105/1z346/8z454/1z182/80004z31/4004z16/1z4",
     "5/801z19/2004z208/1001z10/8z323/408z484/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0154 : QuadLayer := (.node layer6_1_part_0152 layer6_1_part_0153)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0155 : QuadLayer := (.node layer6_1_part_0151 layer6_1_part_0154)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0156 : QuadLayer := (.node layer6_1_part_0148 layer6_1_part_0155)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0157 : QuadLayer := (.node layer6_1_part_0141 layer6_1_part_0156)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0158 : QuadLayer := (.leaf (sunMask% [
     "1z1177/800001z191/440004z20/4z408/4z108/8z19/4z1019/8z248/1z18/8z308/2z38/4z89/cz29/4",
     "z566/2z54/2z630/2z41/8z501/4z663/4z2114/1z123/cz141/a0000000010200810001z89/8z14/2z54",
     "7/4z61/2z368/4z1720/10000000001z668/1z277/4z133/80002000000001z137/4z1060/804z24/4z51",
     "1/200000001z696/1z83/8z620/8z202/82z53/20008z1642/4z84/8z329/2z646/1z950/8z41/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0159 : QuadLayer := (.leaf (sunMask% [
     "2z1144/8z64/1000008z534/8z348/100002z11/1z11/1z399/2z29/4z1461/8z312/1z53/8z10/1z58/1",
     "z201/68z11/a008z146/a00002cz54/3000002802z44/8z47/1z257/8z83/2z338/2z346/1z80/2000000",
@@ -953,25 +1112,32 @@ noncomputable def layer6_1_part_0159 : QuadLayer := (.leaf (sunMask% [
     "4z76/21z18/4z138/8z124/1z857/1z125/4z15/2z75/4602z26/10000000602z10/80802z53/14z46/80",
     "1z68/804z17/101z26/10000400001008z48/8z607/4z20/2z323/8z65/18042z52/cz48/1z156/8z21/2",
     "z13/1z367/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0160 : QuadLayer := (.node layer6_1_part_0158 layer6_1_part_0159)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0161 : QuadLayer := (.leaf (sunMask% [
     "2z105/18z35/8z18/8z26/cz40/4z54/2z15/4004z19/2z23/8z408/204z10/4z753/4z866/1z54/20008",
     "000000004z328/4z201/28z303/2008z17/2z17/4z286/1z76/2z336/2z434/1z747/8028z54/8z22/1z1",
     "36/108z32/1z46/8z25/2z1193/4000004z11/2z487/2z1019/2z67/8z120/2z463/4z628/8z240/4z83/",
     "14z46/2z152/8z52/401z214/2z55/c0100804z971/4z446/1z313/24z228/2z317/1z539/8z1127/1z54",
     "/1z664/4z225/4z1174/2z242/2z1292/8z16/28z42/10040000000002z376/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0162 : QuadLayer := (.leaf (sunMask% [
     "8z112/8z25/8z977/1z285/8z869/84z20/2z2750/8z183/2z134/2z469/2z236/1z53/1z115/42z292/8",
     "08z23/4z578/1z24/1004z20/2z23/1z2335/2z43/2z263/802z48/5z23/2z618/4z17/2z782/2z110/4z",
     "53/4z2106/400002z202/800000002z1781/8z2025/8z117/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0163 : QuadLayer := (.node layer6_1_part_0161 layer6_1_part_0162)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0164 : QuadLayer := (.node layer6_1_part_0160 layer6_1_part_0163)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0165 : QuadLayer := (.leaf (sunMask% [
     "2z95/1z25/4z94/1z89/8z557/1z18/4z202/18z120/1z421/1z212/200008z323/204z84/4z784/2z197",
     "0/8z1113/2z288/4cz35/18z387/1008000004z36/1z289/4z57/8z149/2000000008z185/1000000002z",
     "476/8z2953/400000804z208/10008z13/88z524/8z17/1z567/2z720/8z366/8z71/8z760/4z126/4z18",
     "/8z474/2z30/2008z62/6z319/8000000b8004z14/22z21/3808z162/1080000004z30/2z156/1z1153/1",
     "z281/110028z44/1002000000200100000000az741/8z681/4z133/400000001z1296/4z160/1z382/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0166 : QuadLayer := (.leaf (sunMask% [
     "2000008z766/2z78/2z118/8z12/1z420/1z117/800006000001z78/1z118/8z778/4z59/8z156/1z762/",
     "4z57/1z371/1z718/1z150/9z85/8z456/10000004z961/20062z37/2006z17/18z29/442z236/20002z5",
@@ -979,11 +1145,14 @@ noncomputable def layer6_1_part_0166 : QuadLayer := (.leaf (sunMask% [
     "z11/108z591/4z20/8z304/2z219/4z739/4z474/4z187/2z301/25d8z36/3z10/8418z122/2z112/1z65",
     "3/8z74/1z455/1z214/2008z121/16z85/3z679/4z28/9z610/1z36/2z214/8z931/8000010000801z339",
     "/4z167/1z349/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0167 : QuadLayer := (.node layer6_1_part_0165 layer6_1_part_0166)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0168 : QuadLayer := (.leaf (sunMask% [
     "4z2984/8z1128/2z1089/1z327/10008z54/8z411/c00000000608z11/8z14/105040000002z493/1z39/",
     "1z659/2z43/8z25/8z229/8z267/104z22/1z396/2z287/1z3113/1z276/14z806/1z20/9z21/8z157/8z",
     "786/4z36/8z389/82z19/2z42/8z1552/1002z192/4z599/1008z214/2z90/8z25/2z23/2z3048/2z13/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0169 : QuadLayer := (.leaf (sunMask% [
     "8z732/4z136/8z1331/8004z27/8z185/201z435/2z136/8z188/1z224/201z17/4z582/4z664/4z530/2",
     "000020000004z537/4z36/8z552/2z74/8z686/8z382/2z146/20008z27/4z151/5z27/400080000az23/",
@@ -995,9 +1164,13 @@ noncomputable def layer6_1_part_0169 : QuadLayer := (.leaf (sunMask% [
     "155/408z113/2z109/4z141/2z78/4z107/4z96/4000008000001z96/8040010008000002002z42/2z89/",
     "4z183/8z420/8z606/4z59/4z92/1z48/2z827/1z1194/1000000c000001z49/4z28/2000000002z411/1",
     "z132/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0170 : QuadLayer := (.node layer6_1_part_0168 layer6_1_part_0169)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0171 : QuadLayer := (.node layer6_1_part_0167 layer6_1_part_0170)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0172 : QuadLayer := (.node layer6_1_part_0164 layer6_1_part_0171)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0173 : QuadLayer := (.leaf (sunMask% [
     "4z233/888z39/44000000001z473/2z627/2z26/8z73/2z29/4z21/8z214/22z40/1z19/4z31/8z82/200",
     "00080000000200001z12/8z79/208z35/1z34/1z467/8z985/1000c8z28/88z927/2z598/1z333/2z69/8",
@@ -1006,6 +1179,7 @@ noncomputable def layer6_1_part_0173 : QuadLayer := (.leaf (sunMask% [
     "/2z22/8z207/2z181/4008z41/8z28/1z34/801z41/1z738/2z22/8z28/1z360/4808z39/808z13/4z52/",
     "4z59/5z609/8z21/2042z16/1z316/4z57/4z214/9z59/2z288/2z54/8z72/1018z501/8z1365/8z739/9",
     "z18/4z339/4z1902/8z31/4z21/1z350/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0174 : QuadLayer := (.leaf (sunMask% [
     "8z145/4z1739/4z46/2z20/8000004z63/1z161/8z26/8z324/41z126/220000000004z11/4z26/2008z3",
     "4/41z69/4z40/8z182/4z141/1z12/8z346/2z152/2z104/8z76/8z421/2z217/8z20/8z21/2z264/1z64",
@@ -1029,13 +1203,16 @@ noncomputable def layer6_1_part_0174 : QuadLayer := (.leaf (sunMask% [
     "1z32/8018z28/2z21/1z310/1z147/200002z33/4z44/4z263/2z48/12000000000a1z110/2z57/10004z",
     "44/cz67/480000110100000000085z20/c48z272/1z149/4200000a0004z41/2z14/1z73/8z60/4z82/1z",
     "163/4z17/1z34/18z50/1z20/1z89/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0175 : QuadLayer := (.node layer6_1_part_0173 layer6_1_part_0174)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0176 : QuadLayer := (.leaf (sunMask% [
     "400000001z19/4z627/1z84/2z312/8z1784/4z311/2z2845/2z40/1z67/4z17/1z522/8008z17/2z295/",
     "1z57/4z373/2z83/4z28/10000000004z807/4z168/2400028z24/8000004z79/4z33/8z568/6z77/2z27",
     "9/4z51/1z273/2z106/2z29/1z543/44z10/2z97/4z296/8z860/1008z20/2z661/404z19/80001z72/8z",
     "84/104008z17/1202z22/4z390/4z127/4z33/2z267/1z23/28z32/1z60/80000000001z943/4z85/8z18",
     "4/2z1387/4z387/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0177 : QuadLayer := (.leaf (sunMask% [
     "8z1351/8z244/4z360/1z322/10004z37/1z25/18z24/80001z75/40820104z18/2z82/81z148/8010002",
     "0020008z56/1z29/1z114/400002040010488z16/8004z12/244z20/81042208z134/100080041049004z",
@@ -1052,12 +1229,16 @@ noncomputable def layer6_1_part_0177 : QuadLayer := (.leaf (sunMask% [
     "0002z190/1z46/1000000008z70/100000001008z460/1z180/400000002z43/802z46/10000000800000",
     "008002z17/2z20/2z218/402z25/4z17/20208z56/1z179/800000008z426/8000000008z175/1z248/4z",
     "108/1z128/2400048z39/4z240/4z37/1z19/8z593/1z197/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0178 : QuadLayer := (.node layer6_1_part_0176 layer6_1_part_0177)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0179 : QuadLayer := (.node layer6_1_part_0175 layer6_1_part_0178)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0180 : QuadLayer := (.leaf (sunMask% [
     "2z100/2z1179/2z580/1z64/1z1107/1z112/40000040000004z863/20000048000009z86/80000001z88",
     "3/4z212/4z1076/1z13/218z77/6z831/8z52/2z89/10008z70/2z2115/201z90/1z238/8000010020002",
     "z93/4z119/804z532/8z1601/2z1025/8z105/8z475/8z760/5z31/4z361/4z1624/8z658/8z303/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0181 : QuadLayer := (.leaf (sunMask% [
     "4z324/121z54/8400000002z680/20408z37/2z463/6200000010008z959/4z240/1z497/804z20/2z487",
     "/1z12/8z20/2z297/1z258/4z283/8z354/4z12/1z647/2z28/8z153/8z118/401z51/1008z859/2z61/a",
@@ -1068,21 +1249,30 @@ noncomputable def layer6_1_part_0181 : QuadLayer := (.leaf (sunMask% [
     "0/8z872/4z43/218z532/88z676/1001z46/2z31/1z76/4z77/40000041z601/4z377/8z103/1z68/2z75",
     "/1z32/404z38/104040202000000001010000000004000002z405/2z17/8z107/300000004z107/2z34/6",
     "z46/1z59/203041z14/1z36/104z53/8z650/2202z51/a20088080004040000000010000000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0182 : QuadLayer := (.node layer6_1_part_0180 layer6_1_part_0181)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0183 : QuadLayer := (.leaf (sunMask% [
     "8002z265/1z603/2z13/4z501/2z662/8z412/8z189/2z203/2z621/2z392/412z23/1z403/6z95/8z12/",
     "62z29/44z18/4z755/8z582/2z1523/4z431/8z49/8z721/8z235/80000202z956/4z15/10004z39/1z30",
     "45/20200000001z492/8z207/4z46/1z778/4z850/1000080200000001z1960/1z1204/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0184 : QuadLayer := (.leaf (sunMask% [
     "4z834/102z11/2z203/4z2186/8z161/8z691/8004z50/4z860/4z427/1z704/1z114/4z220/4z46/4z27",
     "4/18z1198/1z4685/4z639/8z942/2z102/4z127/2z32/2z46/240000004z216/1z332/1000001z12/2z8",
     "5/4z51/8z16/4z38/48z55/4z593/802z19/8002000002z42/4z494/8z192/800008z35/1z276/2400002",
     "z20/1000008z16/cz56/1z1088/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0185 : QuadLayer := (.node layer6_1_part_0183 layer6_1_part_0184)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0186 : QuadLayer := (.node layer6_1_part_0182 layer6_1_part_0185)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0187 : QuadLayer := (.node layer6_1_part_0179 layer6_1_part_0186)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0188 : QuadLayer := (.node layer6_1_part_0172 layer6_1_part_0187)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0189 : QuadLayer := (.node layer6_1_part_0157 layer6_1_part_0188)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0190 : QuadLayer := (.leaf (sunMask% [
     "4z17/4z108/8z66/9z22/40020000000004z98/1z110/80000004z95/2000001000000200002z24/4z11/",
     "c4002002000002001z13/4z23/4z11/4z22/100080000000002001z43/404z22/2z58/4z37/4z16/1z15/",
@@ -1106,6 +1296,7 @@ noncomputable def layer6_1_part_0190 : QuadLayer := (.leaf (sunMask% [
     "z27/18z155/400041z30/2z31/4z184/4z280/1z443/4z216/1z240/104z36/1800004z148/8200ca0003",
     "08z23/10e5z11/114z10/328402z146/20000000020180000000008z16/3z24/22z110/8z143/2z151/2z",
     "549/8z20/1z275/8z13/2z635/2z27/cz26/2z25/2z199/1z18/8z17/8z171/10000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0191 : QuadLayer := (.leaf (sunMask% [
     "8z108/602z58/4z81/41z52/4000000001z313/1z57/4z73/12z53/2008z12/2z41/8z52/1z38/4z10/1z",
     "89/20000000004z229/208z211/4z108/140014z17/1z12/85000008000008z37/4z11/1z74/4z43/4004",
@@ -1129,7 +1320,9 @@ noncomputable def layer6_1_part_0191 : QuadLayer := (.leaf (sunMask% [
     "/240040008020000000202000004z12/80001z22/1z50/1000004z283/4z27/20001000002z205/4z66/4",
     "z98/2410002z27/2z134/4z28/4z223/1z73/1z72/8z62/4z199/1002z203/8z101/c403000800800012z",
     "19/8z30/4z48/3004z17/4z98/2z20/4z36/1z20/4z18/8088z106/2z66/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0192 : QuadLayer := (.node layer6_1_part_0190 layer6_1_part_0191)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0193 : QuadLayer := (.leaf (sunMask% [
     "200000001008a0000008z32/12z14/8z11/10000004z13/2z17/18008z52/1z121/4z239/201800500000",
     "000032008z37/2000000048028401400001z26/1z24/402z31/184z12/10001z89/4z51/1044z10/100c0",
@@ -1145,6 +1338,7 @@ noncomputable def layer6_1_part_0193 : QuadLayer := (.leaf (sunMask% [
     "0008z15/11212z14/125z19/948z10/280000000002z43/23z17/2z176/1a008008000000100000000801",
     "z10/2002080808z630/12z885/4z763/1z59/2z229/8z1370/8z375/1000000088z17/9z110/1z66/8z21",
     "/904z14/2000008z14/20000000008z11/1z173/18z169/8000000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0194 : QuadLayer := (.leaf (sunMask% [
     "az25/10002z53/2z34/4z128/8z87/2z124/2008202z11/4z53/8z21/4z44/1000001z16/4z17/1000000",
     "02z30/1808z103/14341000000000144020011008000000000804z25/2000000004z206/640001020081z",
@@ -1167,8 +1361,11 @@ noncomputable def layer6_1_part_0194 : QuadLayer := (.leaf (sunMask% [
     "45/1z12/2z65/1z49/4z16/2z392/18z42/34z15/1z53/8z100/1002000008z26/1z16/8z533/4z355/2z",
     "251/5z24/3z112/8z23/2z196/1z11/1004z153/1z134/8z82/82z58/8z90/8z25/2z148/4z20/20804z2",
     "0/100002z24/a0000004z109/8z92/1z123/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0195 : QuadLayer := (.node layer6_1_part_0193 layer6_1_part_0194)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0196 : QuadLayer := (.node layer6_1_part_0192 layer6_1_part_0195)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0197 : QuadLayer := (.leaf (sunMask% [
     "14z38/4z414/8z28/2z119/2002z13/8z995/2z734/8z243/4z221/8z61/4z367/1z69/2000000001z934",
     "/804z38/4z113/2z61/211z19/4z17/11z123/1z82/400000000044z25/1z857/1000008z48/4z51/1020",
@@ -1177,24 +1374,32 @@ noncomputable def layer6_1_part_0197 : QuadLayer := (.leaf (sunMask% [
     "04z49/4z10/2z204/38z51/4z556/1z1219/1z44/1z666/8z65/8201000000001008z26/1z67/4z149/40",
     "000000002z164/8001z11/8z205/1z253/1210042z107/8008000000001z93/4z25/1z624/20044z11/1z",
     "22/82z58/4z10/208z23/1z627/2z29/1z745/208000000020004z631/2z457/1z325/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0198 : QuadLayer := (.leaf (sunMask% [
     "2z131/4z518/108z25/4z339/1z72/4z252/88z12/2z93/11z13/50000000004z1132/2z760/1z1233/4z",
     "172/8z216/2z805/2z733/4z15/4z200/11z27/2z217/8z25/44z394/4z1824/8z3151/1z433/1z434/1z",
     "334/4z105/4z360/8z540/4z560/1z600/1002z92/102000000000100021000084z27/8z23/1z82/40000",
     "8z58/80040800000081z17/4z13/c2z11/1000000000625500001z363/8z99/8z232/8z45/1z59/801z19",
     "/4z26/2z493/2z143/2z604/4z11/1z132/8z25/4z924/3z112/4z1155/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0199 : QuadLayer := (.node layer6_1_part_0197 layer6_1_part_0198)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0200 : QuadLayer := (.leaf (sunMask% [
     "808z2392/8z61/8z1782/8001z32/801cz13/7z18/1cz621/1z132/1z699/4z32/2z18/4z1833/2z614/1",
     "0001z33/8z835/2z84/204z11/2z252/4z145/1z108/6z318/8z77/1z472/4z56/10001z13/4z325/4z27",
     "45/4z294/101z688/8z424/1z1341/4z224/2z148/2z110/8z500/9000002z149/1z1756/1z1206/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0201 : QuadLayer := (.leaf (sunMask% [
     "4z522/2z20/820000002z328/2z15/4z34/1z88/8z659/4z37/1z50/402z83/12z484/2z726/4z129/1z3",
     "15/8000001z98/4z2818/408z609/2z19/2z242/10004z58/3z40/81z268/1z2024/4z23/2z674/2z552/",
     "24z96/8z117/8z651/2z137/4z3561/1z40/4z581/8z3483/4z939/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0202 : QuadLayer := (.node layer6_1_part_0200 layer6_1_part_0201)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0203 : QuadLayer := (.node layer6_1_part_0199 layer6_1_part_0202)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0204 : QuadLayer := (.node layer6_1_part_0196 layer6_1_part_0203)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0205 : QuadLayer := (.leaf (sunMask% [
     "1z108/6z447/2z385/2z701/8z203/2z228/1z516/1z59/2z278/8z97/2z409/4z61/2z173/200000cz44",
     "/1z74/1z264/6z46/2z19/18z11/4z28/1z124/90az48/2z13/8z22/1z107/220204z13/28204z28/2z19",
@@ -1212,6 +1417,7 @@ noncomputable def layer6_1_part_0205 : QuadLayer := (.leaf (sunMask% [
     "8/4z16/2z70/2202002000401z21/1z39/1z34/440000408000a8z315/4z16/4z47/cz411/4z72/2z11/4",
     "z14/28z28/2z31/8z19/4002z53/cz30/1z23/4z213/8001z212/12z99/22000060050418z19/14007z18",
     "/41c00000001z20/8z10/6200"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0206 : QuadLayer := (.leaf (sunMask% [
     "2z107/4z1610/4z13/4z71/2z36/82z73/2z20/1z92/4z531/4z339/1z774/1z58/2z172/4000001z80/2",
     "z135/2z96/10000420000108z73/4z55/1z14/1z281/41z80/2z273/4z78/1z58/5z130/1000002z258/8",
@@ -1223,7 +1429,9 @@ noncomputable def layer6_1_part_0206 : QuadLayer := (.leaf (sunMask% [
     "38/86z36/6z14/2z239/8082z29/41z36/1z396/8z292/4z655/4z102/1z13/4z78/4z241/2z134/104z3",
     "6/404z353/2z146/800000000014z55/2z125/100004z29/4z78/8z102/100001z18/2z243/4z58/80140",
     "8z15/281z26/8z22/4000008z14/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0207 : QuadLayer := (.node layer6_1_part_0205 layer6_1_part_0206)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0208 : QuadLayer := (.leaf (sunMask% [
     "1z255/101z44/1z251/1202z25/2z79/2404z70/1z252/202z26/8z73/120000004z535/2z83/2z56/404",
     "z67/2z122/4z319/cz11/2z194/408z225/8z313/4z434/4z109/40800000000ez12/4z82/4z120/1z120",
@@ -1239,6 +1447,7 @@ noncomputable def layer6_1_part_0208 : QuadLayer := (.leaf (sunMask% [
     "52/12z43/22z13/2z48/21z11/8z10/1204z14/20004800001242z65/90800002800024z56/4z258/1z13",
     "1/8z629/1z67/4z967/8z36/8z179/88z103/8001z20/44z77/4008z26/4801z36/8z67/18z17/1z16/20",
     "000008z62/10042z64/880021z13/8003z20/cz58/44041z20/10004z18/414z39/2400"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0209 : QuadLayer := (.leaf (sunMask% [
     "1z217/4z307/2z487/24z26/4z478/8z390/4z46/400000000032z50/408z152/1z386/8z390/2z46/1z4",
     "78/2100000010000800004z42/1z48/2z148/200004z14/4z94/4z15/8z56/8z93/10022z24/11z35/2z2",
@@ -1257,8 +1466,11 @@ noncomputable def layer6_1_part_0209 : QuadLayer := (.leaf (sunMask% [
     "z73/11z26/300004z423/8z845/8z372/1z787/40009z25/48z40/4z14/4z49/10az32/140000001z18/8",
     "001z41/2011000000002z26/2z15/108001z21/20004z25/2z89/20004100020000000004z104/2002az3",
     "8/80100"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0210 : QuadLayer := (.node layer6_1_part_0208 layer6_1_part_0209)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0211 : QuadLayer := (.node layer6_1_part_0207 layer6_1_part_0210)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0212 : QuadLayer := (.leaf (sunMask% [
     "4z62/2z1267/2002z17/8z106/4z347/1z196/8z20/4z87/8z125/4z86/4z173/8z68/8z104/4z349/12z",
     "69/2z13/1001z100/800002002z141/1z30/2z108/1z107/8z43/4z13/8z17/108z27/4000000004z101/",
@@ -1274,6 +1486,7 @@ noncomputable def layer6_1_part_0212 : QuadLayer := (.leaf (sunMask% [
     "001000000004z317/8z404/4z23/800000801000402z287/2z29/4008002z14/2z27/4z29/6z213/6001z",
     "25/cz107/1002z63/8z14/1z108/228z62/4z153/3z324/65z63/8z504/18002z37/80020002z140/d008",
     "z28/10020008z133/2z113/8a82z15/2z19/4104z30/4z30/422001z37/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0213 : QuadLayer := (.leaf (sunMask% [
     "8z11/4z12/2z132/2z38/1z45/1011z33/1z228/4z1281/1z122/8z71/1z34/21z30/8z186/4z15/11z13",
     "/1z419/1z92/8z77/2z537/2z360/2z56/2000408000000002002z38/4z272/1z194/4z129/11z61/2102",
@@ -1286,7 +1499,9 @@ noncomputable def layer6_1_part_0213 : QuadLayer := (.leaf (sunMask% [
     "/8z17/1000044z129/4z20/44z64/80000002z208/204z19/82z62/1z82/8z112/8z563/4z192/4z107/4",
     "z72/12z647/24z37/28z171/2z255/80102800001z392/100108z61/84z19/2z127/100002z211/1z23/2",
     "z238/1z68/4z62/2z152/8z106/41z63/8z212/4z520/1z394/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0214 : QuadLayer := (.node layer6_1_part_0212 layer6_1_part_0213)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0215 : QuadLayer := (.leaf (sunMask% [
     "4z352/800002z511/cz25/1000004000204z504/102z26/40008z40/8z825/4z604/4z160/2z38/4z286/",
     "1z38/2z57/8z99/4z267/1z285/102z70/210002z136/1z546/81z72/808z29/4z217/8z46/8z48/8z59/",
@@ -1298,16 +1513,22 @@ noncomputable def layer6_1_part_0215 : QuadLayer := (.leaf (sunMask% [
     "00042z51/10000008z10/4z332/2z434/2100008z107/1z445/8z457/2z395/6z32/8z292/200002z32/8",
     "z210/24z72/1z142/2z624/102z62/1z39/2004284z23/221z69/2z132/2z10/2z515/810802z28/c2008",
     "z31/2008z16/2z236/10001z28/6000008z24/400080004z34/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0216 : QuadLayer := (.leaf (sunMask% [
     "6z15/4z95/4z213/22z15/4z142/8z50/2z1792/2z74/1z32/4z42/4z23/8z40/4z55/8z270/44z17/4z3",
     "6/4z621/4z27/8z21/180002z226/1z100/4z108/8z30/1z70/1000000000200008z25/20000001000040",
     "0001z170/8z66/4z152/8z214/8z107/1z584/2z3210/e00018z52/4z2626/1z543/2z182/1z73/508z11",
     "4/4z31/11z42/1008004z18/4z214/8z199/1z488/22z73/8z796/80003000000008038z30/ez62/2z83/",
     "8z231/4z491/1z29/1z214/402002z19/1z52/4z594/8z13/2z183/104z62/2z1674/10001z102/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0217 : QuadLayer := (.node layer6_1_part_0215 layer6_1_part_0216)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0218 : QuadLayer := (.node layer6_1_part_0214 layer6_1_part_0217)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0219 : QuadLayer := (.node layer6_1_part_0211 layer6_1_part_0218)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0220 : QuadLayer := (.node layer6_1_part_0204 layer6_1_part_0219)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0221 : QuadLayer := (.leaf (sunMask% [
     "1z1844/2z199/802z68/90000000001z26/1z36/8z213/8z111/4z445/1z63/1z188/48z37/1z360/4z25",
     "0/10004z25/2z137/2002z97/8z224/1z1405/4z67/4z61/1002z43/82z19/2z99/4z243/8z495/1z22/4",
@@ -1316,6 +1537,7 @@ noncomputable def layer6_1_part_0221 : QuadLayer := (.leaf (sunMask% [
     "5/8z15/8z189/2z671/2z156/4z307/4z219/2z323/123z28/22z14/1z16/4z46/4z64/8z154/1z211/12",
     "z12/4z314/1z327/8z331/2z433/4z28/4z21/1008001z652/4z537/c0008z212/8z194/2z43/1z43/8z5",
     "1/4z32/2z443/8z214/1002z91/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0222 : QuadLayer := (.leaf (sunMask% [
     "8z129/4z24/1z191/1z20/1z224/102z36/4z132/1z82/11z11/1z80/800100001z197/2z741/8z97/1z4",
     "1/1z1086/4z132/1z484/84z53/8z467/8z326/4z356/4z76/4z254/8z174/1z136/2z261/2z72/20001z",
@@ -1323,11 +1545,14 @@ noncomputable def layer6_1_part_0222 : QuadLayer := (.leaf (sunMask% [
     "z42/4z104/4z70/1z77/2002000000cz351/1z33/80110000000002z37/8z368/8z944/4z853/4z924/1z",
     "1169/8z107/2z400/1z67/4z74/2004z1056/1z31/8z298/8z36/2z68/2z351/44z177/8z48/4z92/8z11",
     "4/8z96/2z228/44z119/4z29/8z379/1z364/4z832/4z839/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0223 : QuadLayer := (.node layer6_1_part_0221 layer6_1_part_0222)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0224 : QuadLayer := (.leaf (sunMask% [
     "4z489/10008z212/24z258/4z69/1z75/8z66/40001z11/2z12/1z473/8z1270/8z1215/2z961/82z394/",
     "1004z2017/4z159/4z32/2z4417/2z165/2z529/20000000004z97/44z932/1z400/100822z320/2z2471",
     "/1z73/8z360/1z572/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0225 : QuadLayer := (.leaf (sunMask% [
     "1z236/4z317/800000002z362/1z329/88z47/1z108/2z885/4z761/1z75/8z29/411z74/890000000110",
     "00000048z110/1z336/8z337/200002z252/4z206/2z187/8z1197/2008z52/4z17/4z128/8z678/8z109",
@@ -1335,8 +1560,11 @@ noncomputable def layer6_1_part_0225 : QuadLayer := (.leaf (sunMask% [
     "39/1002000001z59/8z67/8004z205/2z135/8z53/8z16/4z65/2z65/4z582/2z495/1z340/8z748/4108",
     "0000108z349/2z109/8z1119/4z310/24z174/1z36/22z43/22z497/4z439/4z967/40000000001z430/8",
     "z419/8z590/8z574/20000002z1219/2104z615/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0226 : QuadLayer := (.node layer6_1_part_0224 layer6_1_part_0225)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0227 : QuadLayer := (.node layer6_1_part_0223 layer6_1_part_0226)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0228 : QuadLayer := (.leaf (sunMask% [
     "8z141/40000000082z436/80002z36/2z286/12z100/4002z16/2z53/4z189/2z215/8z28/4000az32/14",
     "z21/2z95/1z172/1z33/2z13/8z61/8z41/14001z30/1z236/8z100/1z20/8z480/8z137/4z31/88z75/8",
@@ -1354,6 +1582,7 @@ noncomputable def layer6_1_part_0228 : QuadLayer := (.leaf (sunMask% [
     "7/1z29/8002z46/1z775/2z234/5z90/21z16/9004z19/4z266/400000002z10/8z527/3z143/8z18/2z1",
     "49/48z67/10000008z32/3z80/4z35/8z12/8z40/200004z179/8z196/1z53/2000008024003z46/1z20/",
     "8z11/200"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0229 : QuadLayer := (.leaf (sunMask% [
     "8z52/1z10/8z38/1z33/4z66/1z81/4z285/4z63/1z49/208z44/4z63/1z20/2040000400008z21/20004",
     "z186/2z52/1z19/8z52/4z85/4z144/8z36/2z34/1z22/4z119/2z53/48z172/8z178/1z197/104z19/1z",
@@ -1367,7 +1596,9 @@ noncomputable def layer6_1_part_0229 : QuadLayer := (.leaf (sunMask% [
     "4z55/1408z22/10582002z13/200000000102z314/1z613/1z21/4z35/201z92/201000800001z16/1z29",
     "2/4z74/10000000001z34/8z72/2z32/1201z10/4z67/4z267/80004z13/8z39/2z39/6z97/2z10/4z306",
     "/1z1267/1z1056/8z74/88z360/4z15/8z67/1z456/1z86/1z460/8z596/1z148/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0230 : QuadLayer := (.node layer6_1_part_0228 layer6_1_part_0229)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0231 : QuadLayer := (.leaf (sunMask% [
     "8z15/9000004z24/8z42/10402004z140/281z15/8z55/cz33/8z42/4z132/1z74/1z40/61008z29/5201",
     "z13/400000000082z136/2z85/4000000004z66/1z73/40008z32/1z206/8z50/8z192/8z92/2z283/400",
@@ -1385,6 +1616,7 @@ noncomputable def layer6_1_part_0231 : QuadLayer := (.leaf (sunMask% [
     "1z25/80005z22/14z734/4z240/2z26/2z90/280010000000002000400000008002z209/1z137/8z654/4",
     "z32/400001z70/e000008z25/1800002z86/8z102/1z134/1z131/8z15/2z38/140001z20/10400c40000",
     "010006z34/2z70/400cz27/80000004z44/184007z13/80006010018z20/403z11/8z19/4000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0232 : QuadLayer := (.leaf (sunMask% [
     "4088z25/851z23/42000a000000400000044z237/8z11/4z33/8z25/8z150/42z44/2z20/428z46/1z39/",
     "8z112/8z89/1z13/2b2z18/100000000080004z56/80020000000001z63/40840000a1022z24/10004000",
@@ -1399,21 +1631,28 @@ noncomputable def layer6_1_part_0232 : QuadLayer := (.leaf (sunMask% [
     "2/2z47/4z48/4908z26/100000001z68/1z110/4z311/3z40/2z122/1z772/4z45/1z28/8z298/4800000",
     "0108z34/50000001z16/1z45/20002z12/4z36/1z123/400208z26/4z827/8z171/8z46/1z265/4z11/40",
     "00084z18/4z92/10008z751/8z814/4z85/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0233 : QuadLayer := (.node layer6_1_part_0231 layer6_1_part_0232)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0234 : QuadLayer := (.node layer6_1_part_0230 layer6_1_part_0233)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0235 : QuadLayer := (.node layer6_1_part_0227 layer6_1_part_0234)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0236 : QuadLayer := (.leaf (sunMask% [
     "4z403/2z26/4z467/4z498/2z1342/1z430/4z3352/4z858/8z84/8z442/1z449/2z149/2z618/4z304/2",
     "z863/8z540/1z123/4z982/2z310/2z26/8z179/8z118/1z219/8z1914/4z52/8z122/8z627/8z426/8z1",
     "21/2z670/1z191/80000014z18/41z191/400001z466/1z745/84z464/10001z49/4080000004z16/1z96",
     "0/1z458/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0237 : QuadLayer := (.leaf (sunMask% [
     "1z48/200000400000080000010000004000000002048z17/12z16/8z19/4z163/2z19/8z60/4z95/2z272",
     "/450008z12/20004z393/8z724/8z588/4z57/84z15/2z67/84z21/1z112/408z83/2z355/8z79/4z246/",
     "2z71/1z2044/10008z47/1z107/41z20/1z108/801008z57/208z22/4z274/204z63/800000001z736/4z",
     "451/2z1005/4z172/8z762/4z1363/4z72/4z15/2z1113/2z2394/45z106/1z327/4z978/8z145/1z542/",
     "8z248/4z280/2z99/2z1707/2z672/1z824/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0238 : QuadLayer := (.node layer6_1_part_0236 layer6_1_part_0237)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0239 : QuadLayer := (.leaf (sunMask% [
     "2z213/1z10/8z106/1z220/8z99/800000001z13/2z589/1z179/2z340/2002z197/4z122/804z311/2z5",
     "4/4000000cz60/10010004z377/1z35/cz109/4z288/100004z27/20082z104/4008z883/2002z1917/1z",
@@ -1422,6 +1661,7 @@ noncomputable def layer6_1_part_0239 : QuadLayer := (.leaf (sunMask% [
     "/8z217/4z148/10208z36/82z18/82000001z1239/4z392/2z258/1z610/8z74/8z18/4z164/1z107/4z3",
     "7/1z21/1z480/4z325/2z150/8z183/40004z44/4z11/41z79/42z25/1z81/82z25/1z50/8z162/8008z4",
     "1/11z51/8z95/801z24/8z93/24z12/1z695/208z63/1z39/8z149/2z109/8z153/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0240 : QuadLayer := (.leaf (sunMask% [
     "8z309/2z320/2z129/4z172/24z369/8z100/80000002z217/cz216/1z344/4z184/9z18/200000008z71",
     "/8z240/1z96/1z60/1z48/204z14/4z99/8z216/2z13/1z231/4z78/41001z163/41z41/2z10/4z836/80",
@@ -1433,13 +1673,17 @@ noncomputable def layer6_1_part_0240 : QuadLayer := (.leaf (sunMask% [
     "z145/8z164/4z10/4z822/7az51/2000000008z27/1z68/4z73/1004z20/8b0000000002c0000000003z1",
     "08/4z25/1008z34/4z127/8z83/1z97/4z46/808000500000004z166/1z402/501z16/a10000400001090",
     "0000000048z165/2z68/1z85/4z36/1z453/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0241 : QuadLayer := (.node layer6_1_part_0239 layer6_1_part_0240)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0242 : QuadLayer := (.node layer6_1_part_0238 layer6_1_part_0241)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0243 : QuadLayer := (.leaf (sunMask% [
     "2z111/8z733/4z650/8z646/4z657/2z357/2z54/8z1015/4z12/2z315/2z326/1z10/4z97/2z110/2z31",
     "1/4z967/8z230/1z1586/4z755/1z293/2z740/4z69/8z1472/4z3224/1z240/8z514/8z361/8z389/8z2",
     "5/4z453/8z98/10030000010000000002z177/2z23/4z494/8008z40/201001000008z664/2z199/8z116",
     "/800002z1960/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0244 : QuadLayer := (.leaf (sunMask% [
     "2z230/81z546/1z212/8z237/2z198/8z35/4z57/8z234/2z210/4z18/4z178/4z62/4z409/1z372/8z42",
     "/1z64/10008z36/2002001z945/4z348/4z25/2z106/2z294/8z122/4z314/4z322/4z163/400008z429/",
@@ -1448,13 +1692,16 @@ noncomputable def layer6_1_part_0244 : QuadLayer := (.leaf (sunMask% [
     "73/9004z26/802000000001010000008z87/1004z10/2z501/8z150/1z718/8z1129/8z282/2z28/1z19/",
     "4z281/4z40/2z62/1z107/18z39/2z217/a001z93/4z222/80000004z95/2000800000002z40/4z134/10",
     "04z39/1z41/4004z63/24002z34/2z543/4z381/2008z10/4z311/1z57/4z268/88z10/4z205/4z145/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0245 : QuadLayer := (.node layer6_1_part_0243 layer6_1_part_0244)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0246 : QuadLayer := (.leaf (sunMask% [
     "802z26/2z298/1z1326/1z125/4024z12/48z39/4000000002z58/8001z49/4z720/4z690/8z327/2z84/",
     "102z21/1z420/2z1146/4z13/8z77/1z106/400020000001z236/2z81/1z121/4z1259/4z70/2z55/8400",
     "00000001z78/9z76/88z48/2z69/8z136/2z283/2z338/2z139/8z50/2z49/8000004z22/400000102z23",
     "4/42801z36/10008z265/1z1105/42z80/408z1051/2z2564/205z217/4z694/2z173/4z109/8z1127/1z",
     "89/1z287/8z173/2z76/2z2177/1z824/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0247 : QuadLayer := (.leaf (sunMask% [
     "8z17/8z12/2z114/480000000408z514/84z10/8z21/4z53/1z123/2z137/8z107/1z326/8z113/2z146/",
     "8z298/4z175/8z436/1z18/2z291/800008z336/8z314/2z457/2z448/42000002z1172/8z634/4z108/8",
@@ -1466,13 +1713,21 @@ noncomputable def layer6_1_part_0247 : QuadLayer := (.leaf (sunMask% [
     "z289/1z29/c00000400cz182/8z102/568z28/1000000002z183/2z303/8z47/1z60/804z36/b04000000",
     "00c1000082z245/1z72/4z593/802000002z202/1000000a08z14/344000a000022z223/2z74/4z45/2z1",
     "24/4z342/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0248 : QuadLayer := (.node layer6_1_part_0246 layer6_1_part_0247)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0249 : QuadLayer := (.node layer6_1_part_0245 layer6_1_part_0248)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0250 : QuadLayer := (.node layer6_1_part_0242 layer6_1_part_0249)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0251 : QuadLayer := (.node layer6_1_part_0235 layer6_1_part_0250)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0252 : QuadLayer := (.node layer6_1_part_0220 layer6_1_part_0251)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0253 : QuadLayer := (.node layer6_1_part_0189 layer6_1_part_0252)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0254 : QuadLayer := (.node layer6_1_part_0126 layer6_1_part_0253)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0255 : QuadLayer := (.leaf (sunMask% [
     "1z14/4z97/1z32/8z336/2082z76/82z12/4z17/8z51/4000400020000000002z13/4000001z215/1z96/",
     "82z12/4z100/4z130/4z80/2z90/1z378/202z47/8z25/2z358/2z57/4z497/1z78/1z144/2z102/8z295",
@@ -1483,12 +1738,15 @@ noncomputable def layer6_1_part_0255 : QuadLayer := (.leaf (sunMask% [
     "8z107/1z69/1z23/2z30/8z13/2z78/4z61/2z336/4z143/1z16/2z164/2z220/4z10/2z20/1z469/1z58",
     "/2z13/2z750/1z108/2z21/40001z18/84z109/2z134/2z44/1z11/2z304/8z10/4z201/2z14/1z106/24",
     "004080040000004z18/1z401/2z311/1z241/10008z18/2z59/2z779/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0256 : QuadLayer := (.leaf (sunMask% [
     "8z17/2z216/14z12/4z528/8z113/1z21/4z43/4z21/100000008000000008z325/1z306/24z18/4z281/",
     "8z752/8z340/4z654/2z412/4000008z459/42z32/2z2927/2z409/8z241/2z990/8z242/4z178/11z11/",
     "8z95/2z243/408z77/8011z11/4z854/88z121/1z93/2z14/8z3469/1z23/2048z76/48z74/2000000001",
     "z737/2z157/1z546/4z106/4z542/8z61/8014z54/2z604/1z1626/81z35/1z276/2z69/208z62/4z802/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0257 : QuadLayer := (.node layer6_1_part_0255 layer6_1_part_0256)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0258 : QuadLayer := (.leaf (sunMask% [
     "40004z104/80208z23/1008z20/2z64/4z108/24z20/2z77/41z16/8z27/8z28/1z50/1z245/4z76/4z16",
     "9/2z32/9000000002z114/4z12/2z45/8108z18/4z27/8z406/4z41/8z45/1z33/8z94/1z96/8z24/2000",
@@ -1499,6 +1757,7 @@ noncomputable def layer6_1_part_0258 : QuadLayer := (.leaf (sunMask% [
     "0/8z17/88z53/420000008z122/804z76/4000002z206/82002z230/2z306/8z349/10004z311/2z131/2",
     "z54/11z29/8z52/8z32/4z101/4z101/1z27/2z85/8z35/1z652/4z262/8102z18/4z27/4z188/1z27/1z",
     "309/2z429/4z281/2z472/4z27/4z14/4z111/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0259 : QuadLayer := (.leaf (sunMask% [
     "2z13/8z43/106z70/2z144/cz56/182000000002z39/1z68/4z62/1z219/4z23/808z16/2400602z62/20",
     "04z18/3z81/2z151/8z52/2z61/82z323/2z48/81z44/82z12/482000002z136/104z48/4z21/2z728/4z",
@@ -1516,8 +1775,11 @@ noncomputable def layer6_1_part_0259 : QuadLayer := (.leaf (sunMask% [
     "/81z77/4z37/1z255/2z21/4z46/8z61/8z22/4z19/1001z290/1z11/2000002z19/8z146/8z17/1z81/4",
     "z29/2z10/4z137/81z106/102z14/81z20/4z12/824z12/42z10/1012z151/2z369/2000001z49/8z644/",
     "122z56/4080000400000001z143/408z62/1z149/80102z14/8102z18/4z26/4z127/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0260 : QuadLayer := (.node layer6_1_part_0258 layer6_1_part_0259)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0261 : QuadLayer := (.node layer6_1_part_0257 layer6_1_part_0260)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0262 : QuadLayer := (.leaf (sunMask% [
     "2z50/2z219/1z22/8z30/114z65/40400001z117/8z194/8z130/8z556/2z805/8z11/1z420/4z261/608",
     "z217/1z34/1z72/2z214/184z324/8z141/4z54/1z161/1z17/8z49/2z108/2z216/1z310/1z184/8z47/",
@@ -1528,6 +1790,7 @@ noncomputable def layer6_1_part_0262 : QuadLayer := (.leaf (sunMask% [
     "/8z10/2z108/4z122/4z637/4z11/1z39/1z56/8z57/8z226/8z40/400001z189/400001z74/8z512/1z6",
     "3/1z22/1z429/4z106/8z216/202z92/2z261/8z279/2z17/8z333/8z206/1z118/40002z12/44z139/2z",
     "56/20000080010008000001z200/4002z13/4z66/1z456/308z326/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0263 : QuadLayer := (.leaf (sunMask% [
     "18z59/8z156/6z42/8z16/2z48/2z48/2z10/2z97/6z10/8z640/1z119/4z851/1z126/8z209/208z11/1",
     "z354/4z66/8z63/1z267/1z201/8z559/8z90/4z1828/4z21/4z30/1z19/1z72/4z178/22z41/1z228/1z",
@@ -1538,12 +1801,15 @@ noncomputable def layer6_1_part_0263 : QuadLayer := (.leaf (sunMask% [
     "/2z22/4z87/8z166/4z306/1z90/81z76/2z19/8z97/6z20/408z16/12008z13/1z50/810000002z358/4",
     "z61/8z21/8z10/8z177/8z120/4z20/4z73/12z12/8z202/2z27/4z216/1z285/4z628/2z245/2z13/4z8",
     "55/2z12/4z156/904z45/8z11/1z204/2z12/4z17/8z86/2z28/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0264 : QuadLayer := (.node layer6_1_part_0262 layer6_1_part_0263)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0265 : QuadLayer := (.leaf (sunMask% [
     "8z218/2z359/8z27/1z260/80808z47/1z164/2z14/41z78/2z13/40408z1193/a000000004z515/8z126",
     "/2z3373/4z90/404z106/8z16/4z1154/1z289/8z458/4z109/4z689/1z11/1z211/1z107/1z20/1z34/8",
     "z48/200200000008z108/4z747/9z12/4z1719/102z14/2z2286/2z106/8z220/1z650/8z11/1042z77/8",
     "4z289/8z30/2z271/8z397/2z612/4208z39/2z272/8z96/208z45/4z1883/6z67/1z706/4z84/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0266 : QuadLayer := (.leaf (sunMask% [
     "200008z235/1z42/1z18/1z161/az44/30000000800002z43/887000441z35/872z14/88z11/1109z117/",
     "8z282/2820000004100000008z459/4z131/2z59/2z46/804z17/4z196/2000604z15/604z53/12204z13",
@@ -1562,13 +1828,18 @@ noncomputable def layer6_1_part_0266 : QuadLayer := (.leaf (sunMask% [
     "z276/208z106/41z39/2z175/124z38/18000000801z16/8000001z13/2z149/1z36/8z71/2z20/2z25/4",
     "z13/10008z196/2z459/2z217/9z17/104z27/8z10/210200a000000008000cz137/8241z16/41z27/2z1",
     "1/2z134/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0267 : QuadLayer := (.node layer6_1_part_0265 layer6_1_part_0266)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0268 : QuadLayer := (.node layer6_1_part_0264 layer6_1_part_0267)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0269 : QuadLayer := (.node layer6_1_part_0261 layer6_1_part_0268)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0270 : QuadLayer := (.leaf (sunMask% [
     "1z63/8z163/4z160/24z365/4z252/8z359/8z157/8z21/1z503/2z40/4z573/4z10/8z501/1z253/4z21",
     "59/2z287/4z536/440082z324/4z344/2z161/42000000002z325/8z187/2z329/2z1446/8z2304/2z891",
     "/cz218/4z1363/4z693/4z1504/11z77/1z484/28z62/3z1427/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0271 : QuadLayer := (.leaf (sunMask% [
     "1z245/4z297/2z245/8z141/2z74/2z248/4z253/2z452/1z73/2z34/2z215/4z128/1z33/1z19/1z578/",
     "8z18/24z468/401z803/8z1541/1z1322/2z78/2002001z101/4z254/4z36/8az30/28z11/2z1733/102z",
@@ -1576,7 +1847,9 @@ noncomputable def layer6_1_part_0271 : QuadLayer := (.leaf (sunMask% [
     "1z436/2z15/8z434/1z183/2z139/8z168/4z175/4z43/800000020004z73/4z434/4z213/4z26/1z37/8",
     "z179/4z40/1z108/2z74/1z240/2z453/800002z24/8z295/4z108/8z535/880100010120000000002004",
     "z10/48z178/4z62/2z147/2z522/8z966/2z143/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0272 : QuadLayer := (.node layer6_1_part_0270 layer6_1_part_0271)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0273 : QuadLayer := (.leaf (sunMask% [
     "4z651/1z660/8z48/4z57/81z26/8048z24/2z2524/1z263/4004z29/8z53/8z59/4z46/4z22/12z758/2",
     "z39/1z189/8z211/1008z370/4z108/c02z156/101z230/4z22/2z613/1008z40/4z66/2z152/8z11/8z3",
@@ -1586,6 +1859,7 @@ noncomputable def layer6_1_part_0273 : QuadLayer := (.leaf (sunMask% [
     "/108200000041z586/8z336/182z36/2080002z321/2z162/2z378/20000010000000082z379/88z22/2z",
     "424/1z241/8000002004z14/1z302/400080002z319/cz25/2z78/1z40/4z69/2z13/2z63/8z47/1z596/",
     "248z53/4800000000104z343/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0274 : QuadLayer := (.leaf (sunMask% [
     "2z728/208z230/1z239/2z71/1z16/4z309/8z104/2z490/1z678/8z284/8z1690/2z439/8z252/200000",
     "00004z210/2z962/8z174/2z80/4z70/cz23/8z421/2z361/4z59/418z142/1z90/1z28/204z106/148z7",
@@ -1594,12 +1868,16 @@ noncomputable def layer6_1_part_0274 : QuadLayer := (.leaf (sunMask% [
     "193/2z59/2z165/2z120/1z334/3z42/8z44/4z15/1000010000000200002z27/8z383/1z376/2z145/10",
     "00008z131/2z107/1z541/4z17/88z32/1z107/10000000002z391/1z461/800000002z37/1z491/1z165",
     "/804z84/4z343/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0275 : QuadLayer := (.node layer6_1_part_0273 layer6_1_part_0274)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0276 : QuadLayer := (.node layer6_1_part_0272 layer6_1_part_0275)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0277 : QuadLayer := (.leaf (sunMask% [
     "8z269/1080000002z76/4z11/2z665/1z87/1z115/2z1015/8z336/2z97/8z539/2z322/1801004z119/1",
     "z3132/8z992/8z67/4z133/1z242/8z166/8z29/4z16/4z2360/2z1597/208z171/2z169/8z1448/4z857",
     "/8z703/10000008z543/8z1050/4z220/az73/8000000008z879/402z78/4z1981/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0278 : QuadLayer := (.leaf (sunMask% [
     "8z43/201z52/4z878/1z38/4z610/8z760/4z156/1z11/8z100/10000001z48/2z55/2z596/8z244/4z21",
     "7/4z18/12z250/2z274/4z485/1z54/1z63/2z563/48000004z17/2z66/8z231/1z96/6z10/8404z153/2",
@@ -1609,7 +1887,9 @@ noncomputable def layer6_1_part_0278 : QuadLayer := (.leaf (sunMask% [
     "/118000003z135/cz65/43z10/18z12/1z83/4z37/1z503/20000000010000003z505/4z50/1z60/1z127",
     "/4z14/1z201/21z11/8z64/21z15/2z210/8z28/8020000000004z57/448z23/48z14/201z40/2z49/8z1",
     "199/400200000004z570/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0279 : QuadLayer := (.node layer6_1_part_0277 layer6_1_part_0278)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0280 : QuadLayer := (.leaf (sunMask% [
     "2z64/8008z12/2z294/1z30/1z744/101z1079/4z130/4z83/2z478/4z53/40a000000005z24/4z1193/1",
     "z226/8z369/4z162/2004z15/8z659/az84/2z15/1z325/2z435/8z209/40000008z325/1z427/2z549/4",
@@ -1617,6 +1897,7 @@ noncomputable def layer6_1_part_0280 : QuadLayer := (.leaf (sunMask% [
     "7/8z218/1z323/400000000041z107/8z489/8z383/1z272/8z103/4z103/1000000002z230/2z32/1z33",
     "0/8z117/8z47/80008z21/4z188/8z277/2z217/8z55/4z247/2z642/4z255/4z196/6004z10/80080010",
     "22000011z534/20000010000008z312/1z98/8z67/4z459/2z395/2z152/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0281 : QuadLayer := (.leaf (sunMask% [
     "8z162/1z70/8z730/1z217/4z185/8z406/4z734/2z364/4z33/2088z39/4z91/4z98/4002z162/21z173",
     "/8z42/34z63/1z321/4z106/8z1195/1z1765/4z28/8z103/1z169/1z905/8z627/2z536/1z293/400000",
@@ -1625,10 +1906,15 @@ noncomputable def layer6_1_part_0281 : QuadLayer := (.leaf (sunMask% [
     "73/2z80/1000000001z139/1z60/41z11/8z135/1z120/1000008000000200001z17/8z345/2z760/1z10",
     "/2z25/1z53/8z195/8z265/4000000004z30/8008z70/1z178/2z264/1z12/8z141/8z759/8z20/42z28/",
     "2z462/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0282 : QuadLayer := (.node layer6_1_part_0280 layer6_1_part_0281)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0283 : QuadLayer := (.node layer6_1_part_0279 layer6_1_part_0282)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0284 : QuadLayer := (.node layer6_1_part_0276 layer6_1_part_0283)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0285 : QuadLayer := (.node layer6_1_part_0269 layer6_1_part_0284)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0286 : QuadLayer := (.leaf (sunMask% [
     "3z11/81z125/8z94/8z111/1z209/40004z92/az14/48z103/4z857/1z15/8z414/60188z39/8z29/4z51",
     "/1z215/1040000000006z24/1z42/2020800000000c0098z16/cz22/182418012z11/480000010000601z",
@@ -1648,6 +1934,7 @@ noncomputable def layer6_1_part_0286 : QuadLayer := (.leaf (sunMask% [
     "4z85/2z19/8018z38/118z58/1z108/2z325/1z293/2z166/1z62/1z604/4z311/4z794/1z65/20080004",
     "z41/1z14/1z356/40002z16/1z184/1208z10/4z48/8200000000042z101/4z213/1z116/4z95/40004z3",
     "93/800000004z292/80020080008z66/4z40/1z628/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0287 : QuadLayer := (.leaf (sunMask% [
     "8z61/4z174/8z91/2z320/2z41/8z71/2z133/2z101/4z126/8z654/44z757/1z69/8z295/802z61/4z50",
     "6/8z111/4z38/4z22/4z42/2z83/2z281/102z13/8z264/808z431/88z90/1z64/4z215/4z39/10000040",
@@ -1656,7 +1943,9 @@ noncomputable def layer6_1_part_0287 : QuadLayer := (.leaf (sunMask% [
     "z16/2z653/2z170/2z145/8z1053/1804z38/4z314/1z87/2z82/4z324/8z1553/8z115/4z137/1z177/2",
     "z91/4z149/2401z11/100400000002z85/1z153/4z26/800020000004z392/14z186/1z248/8z119/4z19",
     "51/4z236/11808z36/8z397/4z505/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0288 : QuadLayer := (.node layer6_1_part_0286 layer6_1_part_0287)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0289 : QuadLayer := (.leaf (sunMask% [
     "20000000001z35/1z141/4000001z72/20008z17/20000004z70/40000000001z106/4z69/201z33/2z34",
     "/4z37/4z146/28z137/202z27/4800000000241z33/200b0004z216/1z215/4z27/4z107/48z66/14004z",
@@ -1675,6 +1964,7 @@ noncomputable def layer6_1_part_0289 : QuadLayer := (.leaf (sunMask% [
     "/2z46/28z254/802z263/4z22/1z100/14z177/8z145/802z52/8z171/501800000028000000004040000",
     "0001z109/4z335/8z39/2z99/8z334/4z239/10002z29/c000000az153/2z16/1z38/1z120/8z146/104z",
     "16/88008z27/1010000080080000004z258/108z88/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0290 : QuadLayer := (.leaf (sunMask% [
     "20042z10/1z43/1z267/8z39/2z81/21z43/1z170/20208z22/1z24/1z191/1z124/1z161/1z272/1z57/",
     "8z103/15001z11/8z93/az21/8z15/1z574/1z53/4z217/2z857/2z104/40004z10/2z670/4z731/1z464",
@@ -1683,14 +1973,18 @@ noncomputable def layer6_1_part_0290 : QuadLayer := (.leaf (sunMask% [
     "8z252/2z112/2z21/8z190/1z177/8z121/8z194/1z300/4z20/8z134/2z81/2z12/8z133/1z777/44z30",
     "/8z57/2z56/4z178/22z1466/4z85/1z43/200001z45/1001z35/1z489/4z104/40008z104/28014z17/2",
     "z11/28z181/2z284/1z1023/2z159/4z85/8z139/4z69/1z193/88z398/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0291 : QuadLayer := (.node layer6_1_part_0289 layer6_1_part_0290)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0292 : QuadLayer := (.node layer6_1_part_0288 layer6_1_part_0291)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0293 : QuadLayer := (.leaf (sunMask% [
     "2z181/1z35/4z1086/1z337/44z591/28z107/4z109/1z10/8z794/1z63/1z763/2z108/4z364/4z178/4",
     "z216/2z108/2z108/2z677/4z1288/404z14/18z2279/8z562/1z86/8z408/20001z107/1z272/8z22/8z",
     "44/8z136/101004z170/8z459/18z15/4z146/4z396/8z98/3000000001z175/8z368/1z107/4z131/2z1",
     "48/1001z38/8z40/2z462/4z95/8z10/4z1580/32z324/1z638/4z230/1z642/1z504/143z29/41000018",
     "00000001z2352/8z43/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0294 : QuadLayer := (.leaf (sunMask% [
     "108z15/2z262/4z260/2000000008z37/2z189/1z91/481002z18/40000000004z181/4z281/2z45/1z16",
     "/4z88/4z27/44z17/4z108/8z886/10022z171/104z10/1z108/2z98/2z326/4z39/814z73/4z108/208z",
@@ -1702,13 +1996,16 @@ noncomputable def layer6_1_part_0294 : QuadLayer := (.leaf (sunMask% [
     "8z11/2z203/1208z14/8z315/2z216/1000001z181/80008004z25/40000004z101/8z288/8z23/8z69/4",
     "z50/2z232/4z255/20008z48/2z55/4801000000004z14/401z79/9000200000008z17/1z33/2z282/2z2",
     "4/8z283/8z321/1z26/1z28/8002z233/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0295 : QuadLayer := (.node layer6_1_part_0293 layer6_1_part_0294)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0296 : QuadLayer := (.leaf (sunMask% [
     "1z18/8z216/2z90/8z14/4z156/8z124/1z62/8z32/8z57/4z263/18z19/4z368/1z282/144z245/8z69/",
     "8z420/4z631/2z359/1z378/4z89/1z409/1z38/8z287/8z313/1z54/2z254/18z26/2z423/8z541/204z",
     "545/8z512/4z625/2z217/4z107/2z108/4z526/2z11/1z434/1z396/4z680/8z57/bz883/5z10/1z35/8",
     "0002z25/1z684/8z365/4z720/2z224/1z125/2z347/4z10/2z317/4z1244/2z479/20608z40/208z22/8",
     "2008z2401/100"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0297 : QuadLayer := (.leaf (sunMask% [
     "8z87/804z13/1z1181/2z14/8z325/4204z2653/8z313/2000010000004z21/2z94/8z13/4z47/8z263/4",
     "z108/8z13/4z439/8z372/4z12/12z92/808z216/2z122/8z63/8z33/2z243/8z47/c0003z29/101z103/",
@@ -1720,9 +2017,13 @@ noncomputable def layer6_1_part_0297 : QuadLayer := (.leaf (sunMask% [
     "z45/1z36/100004z17/24z37/20000000002z134/1z447/80000002z34/2z34/8z38/402z10/12z37/100",
     "0000001z190/1z141/8z708/8z92/2z14/1z14/1z311/8z15/4z69/8000000201z11/81z37/1z42/8z51/",
     "1z55/80001z44/8z18/800000004z511/4z39/1z20/1z67/4z88/8z43/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0298 : QuadLayer := (.node layer6_1_part_0296 layer6_1_part_0297)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0299 : QuadLayer := (.node layer6_1_part_0295 layer6_1_part_0298)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0300 : QuadLayer := (.node layer6_1_part_0292 layer6_1_part_0299)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0301 : QuadLayer := (.leaf (sunMask% [
     "8z13/8000000004z98/1z80/100010000000002z14/511z19/8z335/10002z25/48z44/247100008e2000",
     "000100000010020408008z25/2408z37/2z14/11800000008z63/400040000000008z104/1001z16/4z21",
@@ -1740,6 +2041,7 @@ noncomputable def layer6_1_part_0301 : QuadLayer := (.leaf (sunMask% [
     "z529/80000004z176/40021z11/4200004z53/8z48/8z18/2z75/1z72/2z53/8z11/108z40/4z161/4008",
     "z25/4z79/11100002z20/28z10/11z42/900000004z26/201z15/4z11/4z340/42z34/108z60/20000000",
     "004z154/c080c4408084000008z208/218z133/8z262/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0302 : QuadLayer := (.leaf (sunMask% [
     "4z153/8z217/8z30/241000008200000001z14/4z402/241000008220000001z1282/8z10/4z663/4z325",
     "/2z652/8z374/81a4z47/69z14/10902002z220/2z32/8z213/8z406/1000400000081z68/8z132/1z358",
@@ -1748,7 +2050,9 @@ noncomputable def layer6_1_part_0302 : QuadLayer := (.leaf (sunMask% [
     "7/2z69/1z39/1z1910/8z96/2z363/2z77/1808z152/2004z817/4z250/408z23/2z704/1z354/1182000",
     "000000182z10/20002z589/100004z10/2z46/8z324/1z998/1z101/2z1123/304z40/208z10/82008z16",
     "7/1z801/8z37/8z1396/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0303 : QuadLayer := (.node layer6_1_part_0301 layer6_1_part_0302)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0304 : QuadLayer := (.leaf (sunMask% [
     "4z143/1z291/1z46/1000802z37/1z233/2z590/10002z13/4z94/1004z13/8z75/2z81/8z71/8008z51/",
     "3z46/6z80/2z317/8z637/8z48/808z71/4z332/4z134/1z117/1z111/2041z47/1z17/8z20/2001z51/8",
@@ -1766,6 +2070,7 @@ noncomputable def layer6_1_part_0304 : QuadLayer := (.leaf (sunMask% [
     "4z71/201z14/80004z195/1z16/2z86/2018z529/8040000000001z20/8z67/3000004000002021208080",
     "82z105/81z38/8z277/120100080000402z13/1z69/2z16/1101z17/4z16/1000az89/82z186/42z303/4",
     "z16/8z89/64z53/8z254/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0305 : QuadLayer := (.leaf (sunMask% [
     "404z384/8z275/8z107/10000002z417/1z797/1z108/2z883/8z882/1z26/2041000000082z22/4z57/1",
     "01212z11/1212z27/120000004000002z177/200001z69/8z14/4z13/8z29/4z157/2z11/1004z120/102",
@@ -1774,8 +2079,11 @@ noncomputable def layer6_1_part_0305 : QuadLayer := (.leaf (sunMask% [
     "10002z451/8z107/1z652/4z480/1z39/4z10/1z57/200008z10/4z309/101z121/8z244/8z283/4z935/",
     "1z771/8z114/1z583/4z584/8400002z155/8008z10/4z47/4z627/a18z15/8600001000000002z704/86",
     "z21/104z21/1800000001z937/4z423/8z633/1z400/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0306 : QuadLayer := (.node layer6_1_part_0304 layer6_1_part_0305)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0307 : QuadLayer := (.node layer6_1_part_0303 layer6_1_part_0306)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0308 : QuadLayer := (.leaf (sunMask% [
     "2800802z68/1z220/8z48/8z13/8z36/2z153/6z68/4z47/1001z41/8z10/c00006z35/1031z26/8z75/2",
     "z452/1z199/cz31/4z42/8z215/1z109/4z92/8z51/4408z11/8z24/408z68/1z96/48z77/1z24/201z17",
@@ -1793,6 +2101,7 @@ noncomputable def layer6_1_part_0308 : QuadLayer := (.leaf (sunMask% [
     "z18/2z44/6z205/804001z96/800488000002z40/1z20/4z561/1z244/8z216/2z327/1z679/24z753/88",
     "0201004z19/40040000002000005z180/8z100/400000008z19/2z79/20002z19/8z102/4z108/2z47/2z",
     "261/404z141/8z162/20008z37/400c4z141/8z163/8z307/4z20/1z74/5z11/292z44/480000008z126/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0309 : QuadLayer := (.leaf (sunMask% [
     "8z54/1z247/2z179/8z198/2z144/4z90/8z280/802z494/4z63/6z38/2z69/8z1318/2z528/1802z42/4",
     "z64/24z61/4z98/2z55/8z326/8z253/1z177/4z108/808z36/48001z608/10102z42/4z20/4z153/8z27",
@@ -1801,7 +2110,9 @@ noncomputable def layer6_1_part_0309 : QuadLayer := (.leaf (sunMask% [
     "/1z326/8z405/4z48/1z602/1z49/4z1683/8z496/4z39/10000010010002z49/8z212/8z359/1z172/4z",
     "175/2z51/4z38/4z177/1z25/4z123/2z266/22z107/44z27/8z84/2z26/1z978/4z293/88z379/4z40/4",
     "z207/1z241/8z93/8z13/2z342/4z64/1004z22/1az40/5z502/4z157/8z119/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0310 : QuadLayer := (.node layer6_1_part_0308 layer6_1_part_0309)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0311 : QuadLayer := (.leaf (sunMask% [
     "2z279/8z185/2z324/200000004z505/2z355/1z154/2z62/840000001z134/8088z10/840az32/40004z",
     "53/10002000000000234028z30/201z11/9z18/108z38/2001z110/12408z25/9z20/2z54/18064030000",
@@ -1821,6 +2132,7 @@ noncomputable def layer6_1_part_0311 : QuadLayer := (.leaf (sunMask% [
     "/4004z21/1z108/2z304/4z108/8z163/4z37/224z35/244z83/4z194/800000001z1204/2800088z12/4",
     "z221/8z90/4z124/8z10/8z59/4z14/4z87/800080004z31/1z26/1z52/2z10/601z11/10081004z437/1",
     "z101/1z181/1001000002z143/1z248/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0312 : QuadLayer := (.leaf (sunMask% [
     "4z34/1z56/4z651/1z157/4z256/1z108/2z36/4z863/101z150/8z44/8z107/100008z15/808z39/2z39",
     "4/8z154/2z103/8z1068/1z74/104z433/8z254/4z215/1002z408/4z35/1z181/1z976/1208z34/8z617",
@@ -1829,11 +2141,17 @@ noncomputable def layer6_1_part_0312 : QuadLayer := (.leaf (sunMask% [
     "5/4z34/4z18/4z51/8z216/2z562/1z504/1z148/8z431/4z76/8z186/8z25/2000000001z11/8z238/4z",
     "186/1z129/2006z15/18z23/1z147/8z125/1z164/4z163/8z270/28z170/1z344/8z511/2z420/2z94/4",
     "z894/2z860/1z1069/8z23/121z22/4z907/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0313 : QuadLayer := (.node layer6_1_part_0311 layer6_1_part_0312)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0314 : QuadLayer := (.node layer6_1_part_0310 layer6_1_part_0313)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0315 : QuadLayer := (.node layer6_1_part_0307 layer6_1_part_0314)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0316 : QuadLayer := (.node layer6_1_part_0300 layer6_1_part_0315)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0317 : QuadLayer := (.node layer6_1_part_0285 layer6_1_part_0316)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0318 : QuadLayer := (.leaf (sunMask% [
     "8z651/2z272/4z266/2z58/8z164/1z754/43z57/2z164/az50/8080004z153/40000028z46/400100000",
     "102z62/8z38/8z542/1z1138/4z154/8z200/4008z26/1z108/4z105/1z191/4z295/14z56/2z24/1z191",
@@ -1842,38 +2160,48 @@ noncomputable def layer6_1_part_0318 : QuadLayer := (.leaf (sunMask% [
     "/2z190/14z729/1z51/2z160/5000020008z54/8z3258/2z1026/182z80/408z56/4z31/8000004z216/1",
     "1z201/8000020000000004z131/1z12/1z58/4z12/1z144/308z549/4z50/88015000000000a00001z122",
     "/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0319 : QuadLayer := (.leaf (sunMask% [
     "4z1077/8z141/1z217/4z60/2z457/1z322/2z113/2z208/8z304/808z11/20000004z103/8z630/2z74/",
     "1z173/1z3412/2z249/1z1554/4z810/2z359/2z782/2z659/2z720/8z99/1z17/1z27/4z592/8z280/1z",
     "32/4z185/2z19/8z119/2z338/2z212/4z382/1008000000000c0014z51/200000004z43/1008z28/8z26",
     "/4z472/4z1316/2z42/4z14/8144z32/1z230/800802z16/2z36/4004z17/2z683/408z53/2z20/8z181/",
     "1z22/4z2534/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0320 : QuadLayer := (.node layer6_1_part_0318 layer6_1_part_0319)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0321 : QuadLayer := (.leaf (sunMask% [
     "8z142/80cz71/2z1014/2z887/3z54/8z4600/901z33/2z13/8z80/2z213/8z800/2z100/2z1419/2z17/",
     "8z144/8z542/1z705/2z193/2z505/2z132/2z301/22008z54/401z105/4z657/1z19/8z538/a0001z256",
     "2/84z25/201z14/1z145/8z27/1z43/4z413/4z1825/az35/200000008z980/110008z346/208z56/1z68",
     "5/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0322 : QuadLayer := (.leaf (sunMask% [
     "1z153/4z48/801z536/8z175/2z205/200001z28/2z3365/4z54/804z194/4z2599/8z387/a0010800000",
     "04002z10/4z101/1z41/1050000001z38/8008z13/1z16/4z78/4z325/2z108/4z275/4z177/1z1588/20",
     "002z166/4z1204/8z40/1z1377/8z19/1z30/204z21/10004z83/13z104/802z219/8z158/8z167/8z201",
     "/1z34/4z47/2z189/8z336/1z323/1008000004z216/1z16/8z30/4z434/4z815/2z53/4008z51/4z1247",
     "/2002z22/8z626/8000az51/1z217/4z225/1z208/4z224/8z668/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0323 : QuadLayer := (.node layer6_1_part_0321 layer6_1_part_0322)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0324 : QuadLayer := (.node layer6_1_part_0320 layer6_1_part_0323)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0325 : QuadLayer := (.leaf (sunMask% [
     "4z115/1z1570/8z283/8z291/22002z10/1z18/4z52/2z348/2z877/8z230/8z31/1z714/1z989/2z354/",
     "14002z294/2z27/8z544/2z63/1018z41/4z1261/1z1603/3z69/2z1993/1z220/1z315/8004z31/808z2",
     "0/4z547/4z369/4z39/2z46/4z126/2001z53/24z31/1z4016/110008z56/802z29/4z1670/10004z48/1",
     "z37/4z110/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0326 : QuadLayer := (.leaf (sunMask% [
     "2z24/1000000008z374/1z21/80000004z18/4z90/1z77/1400020000000080004z11/82z98/8z32/20cz",
     "32/4z130/8z270/4z83/8z107/1z392/10004z834/1z318/8z3195/2z1185/1z373/2z254/8z803/40002",
     "z39/1z453/8z177/4z54/1z13/2z2898/4z730/1z82/408004z20/2z760/1z327/3008z142/4z541/1z71",
     "/40004z32/2z325/2z18/2z139/4z34/4z48/1z157/1z109/4z140/8z45/2z28/2z352/8z37/4z174/200",
     "0200000001z108/2z1440/1z107/2z843/8z107/1z262/2z27/801z33/8z153/80008z23/2z391/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0327 : QuadLayer := (.node layer6_1_part_0325 layer6_1_part_0326)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0328 : QuadLayer := (.leaf (sunMask% [
     "1z1518/44z15/8z277/40000000008z81/24z45/2z125/1z428/8z65/66108z10/1204z13/80000000001",
     "z190/41z15/41z183/22z217/8z115/4z1304/4z893/8z124/2z502/1z13/4z200/1006z23/8cz14/1000",
@@ -1882,26 +2210,34 @@ noncomputable def layer6_1_part_0328 : QuadLayer := (.leaf (sunMask% [
     "8/8z216/1z186/az29/4000000004z143/28z2426/5020002z13/8z199/1z17/4z2268/8000009014000a",
     "z10/4z18/1z74/8000400000001z78/4802z215/121z43/400002z615/11z52/4z37/2z17/2z15/8z258/",
     "4z50/1000000008z309/4z264/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0329 : QuadLayer := (.leaf (sunMask% [
     "8z760/1z1293/8z542/1z232/8z965/2z1259/2z59/2z711/8z95/2z15/4z589/4z318/1z330/2z297/1z",
     "462/1z356/2z60/4z156/8z1902/4z291/9z38/10008z121/8z169/1z72/1z1122/2z179/1z819/8z12/4",
     "z874/1z38/8z68/12006z71/1001z571/4400008z32/2z21/1001z25/1z20/1z12/4z45/2z26/5080008z",
     "122/8z28/1z442/4z198/2z119/8z497/2z344/21z25/8z58/1z2318/8z45/4z483/801z57/22z262/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0330 : QuadLayer := (.node layer6_1_part_0328 layer6_1_part_0329)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0331 : QuadLayer := (.node layer6_1_part_0327 layer6_1_part_0330)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0332 : QuadLayer := (.node layer6_1_part_0324 layer6_1_part_0331)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0333 : QuadLayer := (.leaf (sunMask% [
     "4z91/1z79/4z365/102z26/8z3415/8z2054/4z2367/4z431/8z380/8z45/2z756/4z275/4z1658/40400",
     "4z62/2z455/200000002z802/1z193/4z78/800400000000010008z56/803z22/8z18/80042z60/40021z",
     "14/80000008z27/1z167/4z40/2z669/2z161/2z381/1z465/8z436/4z122/1z32/1z12/2z17/200001z3",
     "6/2z104/2z32/4z79/8z40/4001z211/280000002z417/4z51/8z461/4z255/1z23/2z151/1z312/1z726",
     "/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0334 : QuadLayer := (.leaf (sunMask% [
     "4z46/8z5673/1z328/2z295/4z54/4z270/2z709/8z243/8z1320/4z988/8z293/4z327/8z88/1z74/400",
     "08z47/22z32/2z243/4z136/1z128/2z14/2z19/1z547/8z1240/8z58/2z74/14z516/2z24/2z33/2z296",
     "/8z406/2z74/1z531/1z754/1z722/8z34/2z465/2z1060/4z18/4z51/8z161/2z304/4z74/az33/4z162",
     "/8z523/1z737/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0335 : QuadLayer := (.node layer6_1_part_0333 layer6_1_part_0334)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0336 : QuadLayer := (.leaf (sunMask% [
     "8z857/4z10/8z144/cz60/180000000002z81/2z53/8z325/4z1687/104z108/8z325/4z106/2z107/801",
     "z28/2z457/4z469/8z20/8z268/8z35/8z17/2z760/1z764/84z29/2z55/4000800000800000004z34/4z",
@@ -1911,6 +2247,7 @@ noncomputable def layer6_1_part_0336 : QuadLayer := (.leaf (sunMask% [
     "32/2z23/8z114/8z107/1z212/1z53/4z335/18z160/4z28/1z34/1000004z86/4z176/8z438/1z352/4z",
     "49/4z367/8000000001z137/8z212/2z644/1z508/4z196/8z245/2z127/4z14/2z257/4z145/4z16/1z5",
     "29/4z10/8z19/1z57/2z41/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0337 : QuadLayer := (.leaf (sunMask% [
     "40002z493/1z617/2z263/40008z30/12z52/c0000001z16/82z94/8z152/9z52/4z19/4z1528/1z105/2",
     "000100008z102/420001z21/80004z179/8z404/2z203/8z25/4z327/1z985/1z83/8z1792/8000008z10",
@@ -1922,8 +2259,11 @@ noncomputable def layer6_1_part_0337 : QuadLayer := (.leaf (sunMask% [
     "8011z20/44z37/1z265/88z59/8z1042/804z13/2z19/8000000001z536/4z19/10000001z107/2z134/1",
     "2z52/800000002z11/80000008081008z20/208z38/8z22/2z17/200201z103/104008z50/1z154/4z210",
     "/8z120/404z436/22z76/2z18/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0338 : QuadLayer := (.node layer6_1_part_0336 layer6_1_part_0337)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0339 : QuadLayer := (.node layer6_1_part_0335 layer6_1_part_0338)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0340 : QuadLayer := (.leaf (sunMask% [
     "12z67/8z17/2z39/1z13/2002z163/4z335/8z43/4z38/8z164/4z282/4z12/8z26/2z339/4z161/2z34/",
     "48000000002z47/8z45/4z47/480000000001z71/42z174/1z54/1z115/4z77/200000004z36/100004z1",
@@ -1934,12 +2274,15 @@ noncomputable def layer6_1_part_0340 : QuadLayer := (.leaf (sunMask% [
     "0008z69/28z23/1z548/4z435/1z358/8z285/c000001z15/1z64/8z15/8z291/2z15/44z24/8z256/8z2",
     "7/4z30/2000000004001z38/20az57/4000000002z365/8004z18/8z500/1z245/1z657/2z468/4z99/40",
     "4z40/2z734/2z799/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0341 : QuadLayer := (.leaf (sunMask% [
     "4z28/8z293/2102001z25/4z514/4z563/4z609/8z361/82z10/8z501/1z29/8z79/2z27/2z232/2z2988",
     "/81z106/1z718/4z504/1z281/1z43/4z246/4z296/4z1645/8z542/8z435/3z1225/4z1327/4z72/8z18",
     "2/10004z10/2z235/8004z291/208z29/4000000001z78/2z111/8z669/4z157/102z1221/a1z28/2004z",
     "1742/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0342 : QuadLayer := (.node layer6_1_part_0340 layer6_1_part_0341)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0343 : QuadLayer := (.leaf (sunMask% [
     "1z108/2z325/1z119/4z186/100008z14/8z665/2000000000100000008z174/1z115/2z33/1200000000",
     "04z621/1z494/4z325/2z654/8z220/4z73/68z52/4000000001000c00000002000000070000008z18/dz",
@@ -1962,15 +2305,21 @@ noncomputable def layer6_1_part_0343 : QuadLayer := (.leaf (sunMask% [
     "4z190/1z111/1z20/1z247/1z229/6z10/4z97/8080000000001z396/600000080000000404z108/82z10",
     "83/24z40/408z50/44z30/4z23/8z336/4z287/2z203/8z54/4z238/2z129/a8z75/8000002z211/2z120",
     "/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0344 : QuadLayer := (.leaf (sunMask% [
     "240022001z2703/82z106/2z17/8z324/22z118/2000000008z69/12z17/8z307/8z18/4z227/8z2706/1",
     "z153/4z433/1401z75/4z1380/4z247/4z434/2z1552/148z54/2400000002z35/1z32/4008z86/4z122/",
     "1z43/41z35/8z233/8z581/4z496/9004z71/500400000002z219/4z609/4z170/2z664/4z49/4z37/1z1",
     "08/24z66/1z49/8z134/4z848/802z3569/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0345 : QuadLayer := (.node layer6_1_part_0343 layer6_1_part_0344)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0346 : QuadLayer := (.node layer6_1_part_0342 layer6_1_part_0345)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0347 : QuadLayer := (.node layer6_1_part_0339 layer6_1_part_0346)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0348 : QuadLayer := (.node layer6_1_part_0332 layer6_1_part_0347)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0349 : QuadLayer := (.leaf (sunMask% [
     "8z90/4z14/449z28/204z31/124z12/900000004z52/8z141/49z21/400002z340/1124z62/4900000000",
     "10002500000014000002z58/8z61/8004z18/1z198/24z29/1z54/1z51/102z10/48z20/12z20/2z64/8z",
@@ -1987,6 +2336,7 @@ noncomputable def layer6_1_part_0349 : QuadLayer := (.leaf (sunMask% [
     "100012000001z65/1z282/2z388/400004z30/2z59/8z91/2z50/1z57/40000000001z20/4z43/8z23/8z",
     "148/8z52/2z981/2z194/9z54/8z107/1z237/4002z51/4z315/98z31/8z10/4z159/2z101/10002z16/8",
     "z232/1z237/4z439/1z383/1z36/1z95/2z388/4z39/80400000001z17/2z17/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0350 : QuadLayer := (.leaf (sunMask% [
     "1z43/1z143/4z26/20000000001z284/2z224/48z273/6z90/4z102/1z34/24cz63/80000000620001108",
     "z556/2z139/2008z941/22z30/1z871/4z113/2z830/cz24/10000800001z36/1z69/1z805/42z155/4z6",
@@ -1995,18 +2345,24 @@ noncomputable def layer6_1_part_0350 : QuadLayer := (.leaf (sunMask% [
     "z651/8z1827/1z139/1024z30/1z306/4z261/802z116/8z177/1001z36/1z72/a0180040000004z565/8",
     "z215/2z648/210048z20/80012008024z24/4z30/2z51/1z59/2z48/3z59/4z153/10004z61/4z84/1004",
     "z280/4040800000000898z31/98000000000600001z1159/8z456/2z85/a0002z15/8z216/2z240/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0351 : QuadLayer := (.node layer6_1_part_0349 layer6_1_part_0350)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0352 : QuadLayer := (.leaf (sunMask% [
     "4z387/8z91/2z218/2z655/8z544/4002z1296/200000002z106/4z1432/4z416/1z3785/4z123/8z70/4",
     "z804/8z857/3z46/1z33/4z149/2z245/3000000002z61/4z1952/900008z46/8z89/2z292/902z30/1z1",
     "168/1z126/1000001z75/2z221/4z33/8z400/5z109/8z1224/2z293/242z29/31z14/2z59/2z557/1z17",
     "/101z1343/4z36/4z643/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0353 : QuadLayer := (.leaf (sunMask% [
     "2z326/80000002z433/4z536/200044z973/2z196/2z868/2z3193/1z1102/2z291/2z2581/4z3246/1z8",
     "7/8002z17/2z54/2z73/1z194/4z499/8z601/2z593/4z88/104z33/4z404/1z110/2z1035/888z326/2z",
     "429/4z10/1048z13/4z21/8z160/2800001z11/2z500/4z30/2z10/100004z998/4z467/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0354 : QuadLayer := (.node layer6_1_part_0352 layer6_1_part_0353)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0355 : QuadLayer := (.node layer6_1_part_0351 layer6_1_part_0354)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0356 : QuadLayer := (.leaf (sunMask% [
     "1001z45/212z23/2z13/4z18/11002z27/8801z12/1002z17/8z190/4400904008z16/2z83/2z204/3140",
     "20000002200402804z16/100000008z155/1z16/8100800400082000002z25/2z172/10402z15/4z71/2z",
@@ -2022,6 +2378,7 @@ noncomputable def layer6_1_part_0356 : QuadLayer := (.leaf (sunMask% [
     "178/1z17/3z15/2z24/400004z76/10400008z24/8z71/4z79/8z17/8z10/8z404/804002402001z44/1z",
     "169/az44/2z526/8z28/1z50/208z44/2z53/4z95/40004z14/100004z21/5z104/20002z707/4z48/2z1",
     "036/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0357 : QuadLayer := (.leaf (sunMask% [
     "42z107/8001z46/1z57/10002z46/2z217/8z325/400008z161/81011z43/10110002z17/2z22/1z120/2",
     "00044z45/44z56/600008z262/22z44/2z905/1z105/4z127/2z91/4z94/84z78/8z23/1z301/4z15/2z4",
@@ -2040,7 +2397,9 @@ noncomputable def layer6_1_part_0357 : QuadLayer := (.leaf (sunMask% [
     "04z25/204z173/200000800110001z45/1z389/2z513/1z195/420108z44/1z21/8z186/1280220082200",
     "0000000200080000011z23/2z31/8z110/18z67/8z181/1z250/1000000008z107/1z71/8z197/8z160/4",
     "0000001200008z27/8z19/18z411/4z234/8z58/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0358 : QuadLayer := (.node layer6_1_part_0356 layer6_1_part_0357)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0359 : QuadLayer := (.leaf (sunMask% [
     "28z56/5z24/2z172/4012z20/1z23/2z22/6z34/2z45/8z22/800004z12/8z238/1z50/2z164/10441104",
     "4z18/8z13/8z11/4z171/1z47/8z124/1z40/1004400001010a00000081z20/10000001z163/801z55/3z",
@@ -2053,6 +2412,7 @@ noncomputable def layer6_1_part_0359 : QuadLayer := (.leaf (sunMask% [
     "08z1353/2z23/8z141/2002z27/2z43/2z135/4z109/100001z268/1z21/4z22/1z79/120000048000024",
     "z101/1z95/1z556/4z144/4z14/4z54/1001z27/80004a02000000001z11/1z48/2000002000001z128/8",
     "02z32/2z415/2z28/101z115/2z160/20004z353/1z59/8z499/2z118/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0360 : QuadLayer := (.leaf (sunMask% [
     "8z60/2z36/8z246/41z28/1z189/8z86/2z49/8z119/1z67/2z196/2z20/90000200000012z27/8z1248/",
     "4z743/1z81/2z43/4z43/4z172/14z54/az278/808z18/4z87/4z30/4z221/az72/208z32/1z183/2z19/",
@@ -2068,9 +2428,13 @@ noncomputable def layer6_1_part_0360 : QuadLayer := (.leaf (sunMask% [
     "00000082020000000004z166/8z45/2z46/1z52/80014000100002z80/4401z49/1z1006/448z24/2z21/",
     "8z30/8z179/2002z93/2z290/1z92/4101z120/401z83/410000000004z237/1z41/1z32/1z19/4000000",
     "4z30/104z10/a00041z44/14z426/1z450/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0361 : QuadLayer := (.node layer6_1_part_0359 layer6_1_part_0360)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0362 : QuadLayer := (.node layer6_1_part_0358 layer6_1_part_0361)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0363 : QuadLayer := (.node layer6_1_part_0355 layer6_1_part_0362)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0364 : QuadLayer := (.leaf (sunMask% [
     "1z586/1z457/8z71/2z359/2001z217/2z35/201z38/4z356/2z683/8z159/8z174/8z213/8z74/8z215/",
     "22z94/88z107/1z44/4z20/2z16/8z347/20001z60/4z293/4z48/2z214/14z298/2z125/2z48/8z603/1",
@@ -2081,6 +2445,7 @@ noncomputable def layer6_1_part_0364 : QuadLayer := (.leaf (sunMask% [
     "8z173/1z12/2z46/8z55/8z251/8z18/8z95/8a00008z26/8z394/40010000000008z112/2z29/1z26/1z",
     "40/2z211/8z79/4z234/4z523/8z79/1z64/10000001z25/4z168/808z30/2z118/4z1215/40008z42/1z",
     "61/8z719/4z584/8z38/4804z217/1z217/4z172/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0365 : QuadLayer := (.leaf (sunMask% [
     "1004002z30/1z43/2z41/100002z30/400000008z437/1z147/2z150/2z46/2z121/1z26/8z96/800001z",
     "31/8z36/8000001z17/1z15/4010002z37/20200400000080004z16/2z133/204000080400080200004z3",
@@ -2093,7 +2458,9 @@ noncomputable def layer6_1_part_0365 : QuadLayer := (.leaf (sunMask% [
     "121/4z340/2z636/4z100/41z217/4z266/2z275/1z82/4z125/4006z74/4z64/2z43/4z359/2z110/400",
     "08z48/2z89/az57/8z231/4z11/2z504/4z141/10c0001z33/1z111/2z69/1z78/8z177/100004z33/1z2",
     "6/88z22/6z14/2z482/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0366 : QuadLayer := (.node layer6_1_part_0364 layer6_1_part_0365)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0367 : QuadLayer := (.leaf (sunMask% [
     "c01z43/200001z154/4z59/4z40/2z13/2z142/1z275/1z51/4z274/2z132/2z67/4z92/2z160/200802z",
     "24/42z14/1004z40/20000002z149/108z65/8z383/3z458/1z195/4z125/102z148/1001z43/6z279/80",
@@ -2105,6 +2472,7 @@ noncomputable def layer6_1_part_0367 : QuadLayer := (.leaf (sunMask% [
     "z559/2z213/10008z378/800008z257/40000020002z27/8z80/4z121/8z193/8z62/4z354/1z202/2002",
     "z199/8z199/1z17/8z147/402z44/20000008z26/8z152/4z492/4z215/11000008z231/8008z42/3z43/",
     "1z135/8z347/1z392/2z593/1z222/2z93/29z28/208200008z28/1z183/8z569/8z84/1z41/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0368 : QuadLayer := (.leaf (sunMask% [
     "2z236/1z260/2z542/4z108/28z390/1z626/4z56/1z48/800c040018z98/100104000208z304/2z17/2z",
     "217/12z43/4z56/412140004z19/1z23/8z44/248z11/420021048z30/c040000000300000002z362/104",
@@ -2114,21 +2482,27 @@ noncomputable def layer6_1_part_0368 : QuadLayer := (.leaf (sunMask% [
     "73/2z667/1z201/2z50/4z82/4z390/8z804/2z98/21z27/1z405/2z28/4z575/8001z29/8z29/2z12/10",
     "8000000040000001z47/108z41/21000000008z162/2z435/8z107/1z103/84z47/21000000008z107/1z",
     "155/4z139/8z356/1z247/108z112/4z690/3z108/4z869/4z434/4z572/2z16/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0369 : QuadLayer := (.node layer6_1_part_0367 layer6_1_part_0368)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0370 : QuadLayer := (.node layer6_1_part_0366 layer6_1_part_0369)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0371 : QuadLayer := (.leaf (sunMask% [
     "8z14/2z419/8z306/8z760/1z108/8z20/8z192/4z24/1z84/2z82/1z45/2z280/9z1394/4z37/220218z",
     "28/104z36/4z14/4z21/40013000004z23/1804z50/80400000008z134/14z11/2z14/40004z17/1z15/8",
     "400002z94/2z240/1z207/4z893/1z214/4z44/8z41/1z46/4z1099/2z97/801z38/1z261/2z12/1z69/1",
     "z262/4z1385/2z973/1z111/2z1339/1z249/1z13/4z20/2z1125/4z1163/8z1225/4z851/44z18/81z21",
     "/4z1497/2z1464/1z785/8z294/8z26/2000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0372 : QuadLayer := (.leaf (sunMask% [
     "80208z104/8z58/8z157/2z385/2z50/104z1278/8000000001z35/1z97/4z135/2z40/1z97/2z229/2z2",
     "8/8z99/2z73/4z52/1z25/4z82/2z36/2z755/8z92/2z127/104z58/1z303/2z71/4z434/4z867/1z40/4",
     "z38/1z353/80400000001z35/cz389/1z79/100001z19/2z432/8z221/408z39/2001z49/108z340/2z43",
     "3/82z61/41z696/4z39/1z286/1z1235/4z1862/2z1251/8z2360/4z542/1z1129/6z52/8z776/2z1001/",
     "6z68/4z870/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0373 : QuadLayer := (.node layer6_1_part_0371 layer6_1_part_0372)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0374 : QuadLayer := (.leaf (sunMask% [
     "1z44/1z373/8z1039/8z59/40004z424/4z334/8z92/2000400000000201z42/801z498/2z544/1z309/4",
     "z56/1z118/11z3643/1z40/1z11/8z97/8z499/2z108/2z66/4z182/8z118/1z282/102z31/1z19/1z25/",
@@ -2137,17 +2511,25 @@ noncomputable def layer6_1_part_0374 : QuadLayer := (.leaf (sunMask% [
     "048z36/24000c000000200001z964/8z3112/2z277/8z591/2z96/4008000004z342/1002z34/2z55/2z5",
     "1/4z325/28z47/cz32/1z24/101z806/4008000004004z51/2z699/2000001z12/2z136/4z659/204z307",
     "/4z22/8z97/1z159/804z228/8z651/4z28/8100000000010004z24/4000000000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0375 : QuadLayer := (.leaf (sunMask% [
     "18z103/22z437/2z102/4z57/2z474/2z16/4z40/4z699/8z492/1z64/2z138/4z3402/1z1245/81z52/8",
     "z379/40008z158/1z18/2z210/2z244/8z14/1001z55/4z946/102z22/104002z42/800000002z101/8z2",
     "576/2z434/2z2860/4z1953/2z1338/304z42/101z168/4081z20/204z20/4z61/8008z21/2z303/1z648",
     "/1z274/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0376 : QuadLayer := (.node layer6_1_part_0374 layer6_1_part_0375)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0377 : QuadLayer := (.node layer6_1_part_0373 layer6_1_part_0376)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0378 : QuadLayer := (.node layer6_1_part_0370 layer6_1_part_0377)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0379 : QuadLayer := (.node layer6_1_part_0363 layer6_1_part_0378)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0380 : QuadLayer := (.node layer6_1_part_0348 layer6_1_part_0379)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0381 : QuadLayer := (.node layer6_1_part_0317 layer6_1_part_0380)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0382 : QuadLayer := (.leaf (sunMask% [
     "8z216/24z350/1z192/2008z543/2z104/2z111/4z128/2z320/102z56/204z28/4z400/2z434/2z487/8",
     "z270/2z222/4z19/c100002880300002z99/40404z10/8z854/41807000000000108z183/cz10/4000001",
@@ -2159,13 +2541,16 @@ noncomputable def layer6_1_part_0382 : QuadLayer := (.leaf (sunMask% [
     "/8z43/2z1134/8z16/4z781/802z51/4z77/2z604/1z297/8z75/2z321/1082z39/c2z15/10801z184/2z",
     "137/110000000004z21/4z124/104z57/108z200/4z14/2z13/1z423/2z341/8z823/8z29/1z45/41z50/",
     "208000004z306/1004z19/2z201/2z33/8z522/8z16/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0383 : QuadLayer := (.leaf (sunMask% [
     "4z141/8z569/1z159/2z57/4z380/4z436/4z100/8z286/2z315/4z158/80000048z41/8001z14/8z149/",
     "804z245/4z60/6z234/80811z98/1z330/2z108/44z25/10002z18/4z21/2z532/2z245/4008z197/8z25",
     "3/2z434/1z308/4z543/8z524/8z647/1008z19/4z434/4z631/2z647/4z397/2z476/8z114/1z274/8z3",
     "6/8z1626/801z184/2z193/8z435/1z88/2z22/44z88/2z37/2z677/1z714/1z318/18z359/4z69/10000",
     "280040008z35/1z1940/8z1173/4z608/1z1021/18z211/2z103/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0384 : QuadLayer := (.node layer6_1_part_0382 layer6_1_part_0383)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0385 : QuadLayer := (.leaf (sunMask% [
     "4z218/8z435/2z84/8z817/1z115/1z204/2z30/1z76/8z795/8z216/2z46/1z13/8z31/1z865/1z78/80",
     "4z19/2z85/11z106/1z15/804000008z69/4z216/1z63/1z77/4000008z133/201z58/8z20/8z66/4z194",
@@ -2177,6 +2562,7 @@ noncomputable def layer6_1_part_0385 : QuadLayer := (.leaf (sunMask% [
     "/1z124/2z18/2z67/8z46/2z60/1z40/2z73/1400001z15/8z102/2z131/808z44/8z11/4z1222/404108",
     "z18/2z39/400002z59/100004z196/1z215/4z18/104z57/2002z61/8z286/1000004z12/2z73/1z88/4z",
     "914/2z54/2z22/8z20/88040008z56/8z107/1z149/1004z23/401z40/10001z477/4z510/2z53/8z76/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0386 : QuadLayer := (.leaf (sunMask% [
     "20000002z759/2z502/8z545/4z103/40022800400000040cz366/2z50/4002z13/4z31/1z344/4z40/40",
     "04z11/408z95/4z156/802000004z52/4z321/4z52/1z32/4z76/4z13/8z152/10400000000904z19/2z1",
@@ -2192,8 +2578,11 @@ noncomputable def layer6_1_part_0386 : QuadLayer := (.leaf (sunMask% [
     "8z77/1008000800000001z377/1008z26/2z34/8z261/8z64/2z85/1z98/8z879/1z433/10008z107/1z2",
     "57/8z66/22z26/2z10/2z67/4604z19/2z21/8z63/1002z80/1z24/2z65/2z42/1z109/4z28/8z116/6z1",
     "81/8z105/2z107/4z74/1z35/1z19/8800000180000000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0387 : QuadLayer := (.node layer6_1_part_0385 layer6_1_part_0386)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0388 : QuadLayer := (.node layer6_1_part_0384 layer6_1_part_0387)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0389 : QuadLayer := (.leaf (sunMask% [
     "4z85/2008z16/4z434/4z129/808z28/6z55/1z20/4z189/8z26/1004z186/2z1199/4z70/4z225/20001",
     "z213/8z318/2z221/2z99/2z129/2z18/2z309/100002z28/20800010020000000002z12/1cz46/4z14/8",
@@ -2212,6 +2601,7 @@ noncomputable def layer6_1_part_0389 : QuadLayer := (.leaf (sunMask% [
     "080041z16/4z362/8008z17/82z31/1z74/1z35/2z22/2z30/8z1019/8z58/40004z31/1z20/84001z24/",
     "4z49/100000104z25/2z108/8z47/11z42/2z15/2z49/48z57/8z103/1z30/4z136/4004z18/1000001z1",
     "00/8z11/1z287/2z822/4z699/8z1087/2z687/4z327/1z68/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0390 : QuadLayer := (.leaf (sunMask% [
     "48z51/804z67/102z178/2z22/2z114/2800004z50/22z26/1z16/9z11/2z27/2z11/1008z267/400042z",
     "10/4z51/2z43/9z15/2z24/4z10/1z143/800001z12/400061000004z54/2z2641/1z15/8z28/4z12/810",
@@ -2228,7 +2618,9 @@ noncomputable def layer6_1_part_0390 : QuadLayer := (.leaf (sunMask% [
     "18/4z190/11408z20/8z130/2002z24/2088z30/54z22/a000004z154/2z26/1z21/4z199/8z125/2z290",
     "/1z321/100008z887/202z22/1z62/10108z62/8z87/1z246/8z32/1z436/2z113/8z653/1z473/8z66/4",
     "z211/4z325/2z542/14z36/4z642/2z406/1z236/2100004z41/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0391 : QuadLayer := (.node layer6_1_part_0389 layer6_1_part_0390)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0392 : QuadLayer := (.leaf (sunMask% [
     "2z108/4041z21/4041000000208z22/8z144/4z30/1010088z191/20051z18/146z11/8z22/8800400200",
     "08z37/4z19/200004z153/2z37/1z24/3z180/2z11/4z259/2z28/2z535/2z250/8z92/8z14/1z20/1z14",
@@ -2247,6 +2639,7 @@ noncomputable def layer6_1_part_0392 : QuadLayer := (.leaf (sunMask% [
     "4/1z121/4z53/104z39/4004z593/1z431/801z81/1z21/44z37/208z19/2z87/1z21/2z22/8z263/8200",
     "000000044z34/41z14/4z159/1000001000002000008z14/8z22/2148z48/8z56/101z168/8z751/4z778",
     "/4z831/1z946/2z246/8z209/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0393 : QuadLayer := (.leaf (sunMask% [
     "4z61/8z26/2000008z107/1008z187/4z27/22z181/1z12/2z204/400420000008z320/2z72/2z781/4z8",
     "5/10000000008z12/1z86/81z20/4z18/cz67/22z46/8001z14/1z41/2z155/4z18/21z37/4008z22/48z",
@@ -2262,9 +2655,13 @@ noncomputable def layer6_1_part_0393 : QuadLayer := (.leaf (sunMask% [
     "1z37/4z156/az43/41z50/2001z48/4z197/104z22/a2z50/1z404/1z27/1z145/2z213/14z22/2z50/10",
     "101z74/4z691/8z319/8z488/2z83/1z70/4z16/2z20/2z163/11z31/8208z18/828z21/14z13/2z903/1",
     "0008z139/3z23/8z159/4z331/2z600/8z806/5z32/8z220/8z71/2z325/1z336/8z69/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0394 : QuadLayer := (.node layer6_1_part_0392 layer6_1_part_0393)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0395 : QuadLayer := (.node layer6_1_part_0391 layer6_1_part_0394)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0396 : QuadLayer := (.node layer6_1_part_0388 layer6_1_part_0395)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0397 : QuadLayer := (.leaf (sunMask% [
     "8z38/2z108/4z1021/4z447/8z143/8z59/1z95/4002z57/2z399/42004z84/20010004z37/1z166/4z18",
     "/62z33/4z181/180001z25/4z41/4z29/8z249/2z190/11002z30/2z19/1z20/1z32/2z101/2z116/8z11",
@@ -2276,12 +2673,15 @@ noncomputable def layer6_1_part_0397 : QuadLayer := (.leaf (sunMask% [
     "z703/20004z37/1z108/8z67/801z48/20081014000012z10/80000008z81/40208080040000000001z28",
     "9/1z31/4z33/4z31/1z300/1z14/4012z19/4z129/8z1095/2z30/4z186/8z95/400000080000000002z1",
     "63/4z574/cz12/1z159/8z39/1z761/4z347/84z122/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0398 : QuadLayer := (.leaf (sunMask% [
     "1z305/8z699/8z434/8001z650/4z72/8z250/1z53/4z430/8z763/4z168/4z430/2z1308/8z602/4z757",
     "/4z1897/2z1336/4z243/8z2155/2z28/2401z618/41z29/1z104/2z85/8z19/8000000008z860/220000",
     "04z537/14z16/4z90/2z434/24z16/4z243/2z541/104z389/1z155/8z214/202z38/2z22/12z648/8z91",
     "8/12z470/1z24/2z218/1z237/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0399 : QuadLayer := (.node layer6_1_part_0397 layer6_1_part_0398)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0400 : QuadLayer := (.leaf (sunMask% [
     "4z805/2z543/4z526/2z280/2z108/4z185/1z98/4z366/1z652/4z434/22000008z37/2z44/2z127/8z8",
     "70/8z324/8z40/2z128/2z387/8z38/4z331/1z12/4z156/10102z11/4z25/8z69/80az33/1014z17/2z5",
@@ -2293,13 +2693,17 @@ noncomputable def layer6_1_part_0400 : QuadLayer := (.leaf (sunMask% [
     "0000081z742/8z279/10cz25/1z28/1z161/22z67/2z82/100a0000000082800005z11/8z67/4z19/8z19",
     "/2z96/1z11/2z78/8040000002z226/8z46/8z60/4z837/1z237/8z179/2z36/4z151/4z403/2z11/4z31",
     "3/1z299/402z15/8z274/4z385/2z404/800000001z21/8z341/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0401 : QuadLayer := (.leaf (sunMask% [
     "2z1502/4002z285/4z1140/2z1722/2z2320/2z1177/4z89/1z329/4z222/1z643/8z1001/8z410/1z25/",
     "1z84/4z37/1z288/1z547/2z784/400000000030000004z501/804z28/4z294/4008z28/8z76/8z604/4z",
     "40/4z325/2z346/1z10/4z16/4z190/20000000040000000001z75/4z759/88z32/1z725/44z109/2z184",
     "1/18z105/1010000804z20/4z97/2z417/2z221/4z45/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0402 : QuadLayer := (.node layer6_1_part_0400 layer6_1_part_0401)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0403 : QuadLayer := (.node layer6_1_part_0399 layer6_1_part_0402)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0404 : QuadLayer := (.leaf (sunMask% [
     "1004z361/22z886/8z294/4z13/8z700/2z334/80002z198/4000004z12/8z1151/2z183/48000000002z",
     "30/4z333/22z88/11008z119/2z38/1008z19/2z196/31z50/1z236/1z99/2z43/1z311/1z321/20004z3",
@@ -2312,6 +2716,7 @@ noncomputable def layer6_1_part_0404 : QuadLayer := (.leaf (sunMask% [
     "000001000000001z105/4z58/2z44/2z47/2z60/4z37/102000004z13/408az11/22z22/4z164/8z890/4",
     "z54/41z29/208z36/8002z353/8z107/2100080000008z64/4z140/802z53/2z36/1z200/4z211/8z196/",
     "8z27/2z24/8z473/2z72/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0405 : QuadLayer := (.leaf (sunMask% [
     "4z23/1z517/119z13/18000000042z331/10002z89/80000000020000000004z73/1z107/444z13/60000",
     "000108z177/8z14/8z14/8z83/108z2390/8z225/1z12/4z155/2z48/c8z21/21z74/1z21/4z58/1z36/1",
@@ -2327,7 +2732,9 @@ noncomputable def layer6_1_part_0405 : QuadLayer := (.leaf (sunMask% [
     "389/200008z17/8z58/2z266/4z28/8z308/8z313/1z287/12z912/4z29/1z15/1800000021z11/24z180",
     "/2z39/1z67/88z14/8z33/2z59/8z326/8z96/1z48/8z55/4z11/221z14/1z93/4z23/8z182/1z10/1z25",
     "7/1z48/4z19/8z388/8z25/4z345/4z433/2z53/1z82/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0406 : QuadLayer := (.node layer6_1_part_0404 layer6_1_part_0405)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0407 : QuadLayer := (.leaf (sunMask% [
     "10000000002z71/21z29/108z141/1z13/10019z23/19z25/11000000242z335/2z346/8z394/2z239/80",
     "8z50/1z94/2z528/4z58/2z225/2z40/20004z63/4z1429/1z61/1z219/8z371/1z53/100000840004z93",
@@ -2339,16 +2746,22 @@ noncomputable def layer6_1_part_0407 : QuadLayer := (.leaf (sunMask% [
     "02z265/4z136/8z27/1z95/2z64/2z495/4z444/8z141/1004z24/408z64/2z149/44z26/4z53/902z22/",
     "1024z10/24z18/2z363/2008z40/8z28/8z879/104z81/4z65/2z786/8z47/8z295/800000004z93/88z2",
     "2/1z98/1z379/2008z22/80800000004z419/4z381/2z710/9z24/2z451/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0408 : QuadLayer := (.leaf (sunMask% [
     "48z22/1z543/2z434/2z628/4z2290/1z322/2z282/2z434/8z36/8z100/4z335/2z326/2z113/1z20/10",
     "00200000020000004004z70/2z276/1z256/10002z26/1008z91/2z51/1z178/4z88/4z342/2z154/2z68",
     "/8z545/8z72/8z32/2z321/1z432/1z188/4z315/2z215/1z35/2z12/2z435/4z686/2z50/40000000004",
     "z118/400002z102/1z108/20020000004z23/10008z36/8z254/485z80/2z772/4z504/4z1678/4z254/8",
     "z1284/4z411/8800100000014z24/4z336/4z69/2001z433/1z208/48z1802/4z262/8z757/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0409 : QuadLayer := (.node layer6_1_part_0407 layer6_1_part_0408)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0410 : QuadLayer := (.node layer6_1_part_0406 layer6_1_part_0409)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0411 : QuadLayer := (.node layer6_1_part_0403 layer6_1_part_0410)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0412 : QuadLayer := (.node layer6_1_part_0396 layer6_1_part_0411)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0413 : QuadLayer := (.leaf (sunMask% [
     "4z166/2z118/100204z104/8z32/8z114/1z179/2z36/2z780/1z187/2000001z65/40000004z29/40010",
     "0000004z69/1z336/2z61/8z25/8z147/2000000004z40/4z819/2z48/1z108/8z59/8z515/2z237/4z12",
@@ -2357,13 +2770,16 @@ noncomputable def layer6_1_part_0413 : QuadLayer := (.leaf (sunMask% [
     "18008z136/1z511/20az26/28z23/1z33/41z13/8z143/2z59/4z129/258z26/2z29/1z1136/2z88/1z19",
     "/4004z54/1z969/1z136/2z290/1008z306/1z732/1z326/8z503/1z860/8z353/2z447/1021z10/8z36/",
     "2z44/44004z21/100104z20/1z40/4z66/8z192/808z536/2z78/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0414 : QuadLayer := (.leaf (sunMask% [
     "8z558/1z19/4z732/8z337/2z105/8z127/4z683/10000000088z32/8z224/1z58/1z87/1009z15/2z33/",
     "4z174/1z10/8z304/2012z14/2404z31/8z40/42z19/4z107/20009z10/8z106/1z294/1z652/4z3826/1",
     "z217/4z417/10000000001z263/4z61/8z94/8z535/4z335/4004z1054/2z786/1z726/8z15/1z128/c00",
     "2z22/8z2396/2z153/1z108/2z282/8z292/32z21/48z188/2z342/4024z15/8z32/1z194/8z97/2z287/",
     "4z107/1z692/2z322/1z310/4z298/1z142/208z614/8z254/4z57/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0415 : QuadLayer := (.node layer6_1_part_0413 layer6_1_part_0414)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0416 : QuadLayer := (.leaf (sunMask% [
     "4z35/2z72/5z33/40001028z20/4z263/4z12/4z203/83z34/1800018z27/8z148/4z60/1z45/448z11/2",
     "z22/4z25/2z440/4z53/6z312/18000008z60/44z141/8800002000008z24/400080000088002z16/1401",
@@ -2376,13 +2792,17 @@ noncomputable def layer6_1_part_0416 : QuadLayer := (.leaf (sunMask% [
     "/14z69/8z105/2811z32/408800000021100000002z18/8z416/1z379/3z44/308z21/80004z137/2z20/",
     "2z106/1z433/2004z40/4z66/2z80/1z67/41z828/1z301/4z675/4z421/4z44/4z22/2z2642/8z183/8z",
     "411/2z155/2z193/8z457/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0417 : QuadLayer := (.leaf (sunMask% [
     "1z69/1z367/1z68/8z36/2z1375/1z52/8z543/4z417/4002z83/8z163/20000000001z45/4z254/1z25/",
     "2z98/8z333/2z112/2z23/1z49/1002z164/4z38/1z10/1z33/1z327/8z73/201z40/1z717/1002z40/2z",
     "1947/1z216/8z326/2z33/4z963/8z106/2z56/4z360/8z73/4z968/2z67/1z326/1z165/2z701/1z110/",
     "2z375/8402z24/1z13/4z410/4z1273/4001z53/2z217/8z89/1z4039/8z1320/8z203/8z469/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0418 : QuadLayer := (.node layer6_1_part_0416 layer6_1_part_0417)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0419 : QuadLayer := (.node layer6_1_part_0415 layer6_1_part_0418)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0420 : QuadLayer := (.leaf (sunMask% [
     "2z2035/1z395/10002z32/8z165/2z108/4z125/8z441/82z67/1z344/2z242/14502z32/28100000004z",
     "16/400000001z62/8z10/2z95/10700080000006z18/8z10/cz42/18z34/8z29/8z149/20204z32/10200",
@@ -2395,13 +2815,16 @@ noncomputable def layer6_1_part_0420 : QuadLayer := (.leaf (sunMask% [
     "8/2z63/1z109/1z85/12z53/2z121/2z258/201002z45/1z185/2z16/1z382/2z47/120002z17/8z194/1",
     "z588/2z504/8z227/4000000000800001z411/1z1480/1z40/2z292/8z56/8z12/1z178/204z36/4z71/2",
     "z610/8z149/4z577/2z217/1z92/2z924/4z537/1z1084/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0421 : QuadLayer := (.leaf (sunMask% [
     "1z83/2z217/82z349/4z13/2z503/4z770/1z90/8000000001z101/8000000001z107/8z326/1z433/4z1",
     "09/2z527/2z208/1z209/20000000001z369/2z62/4z1205/4z78/4z29/8z10/4z90/1z303/2z17/24000",
     "8z20/4z837/2z342/4z11/1z871/2z737/1z92/8z169/8z62/804z36/4z286/408z36/8z1028/4z31/8z4",
     "4/1z465/1000004z120/4z419/4z11/2z57/2z3793/4z46/4z139/10002z25/1z1631/8z959/8z758/1z1",
     "134/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0422 : QuadLayer := (.node layer6_1_part_0420 layer6_1_part_0421)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0423 : QuadLayer := (.leaf (sunMask% [
     "84z58/1z47/1z22/40300000001z93/80004008z107/1z143/4z396/1z97/4z47/8z69/100004z101/400",
     "08z11/1z902/2z1414/402z74/1z211/2z206/1z169/1z67/1z285/8z563/4z305/2z332/2z64/4000000",
@@ -2410,19 +2833,25 @@ noncomputable def layer6_1_part_0423 : QuadLayer := (.leaf (sunMask% [
     "000000002z92/2z1146/2000002z19/1z538/402z1194/2z86/4z216/1z25/4z1383/1z787/1z582/4z17",
     "/4z266/1z543/2z453/2z70/8z37/40001z20/4z767/1z143/1z693/2z419/1z974/2z24/8z63/8z128/8",
     "z23/800000000012z23/2z353/110001z16/800008z21/22z53/2z178/8z461/1z233/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0424 : QuadLayer := (.leaf (sunMask% [
     "2z217/8z1601/4z675/1z12/2z205/2z321/2z112/2z248/1z192/40001z119/4z596/4z14/8z228/1z62",
     "/40200000008z286/2z265/4z122/10004004z20/1z279/8z650/1z548/2z123/8z207/8z536/8z360/4z",
     "1278/8z18/8z102/400008000006z70/1z243/1000001z10/808z93/4z104/80001a00000cz70/2z41/4z",
     "22/41z400/4z11/2z1399/2z423/120200008z19/8z92/1z509/8z107/1z317/4z41/8z103/1000020000",
     "018z70/4z496/2z1914/4z209/2z1102/2z337/2z129/1z79/1z110/4z116/108z668/8z270/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0425 : QuadLayer := (.node layer6_1_part_0423 layer6_1_part_0424)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0426 : QuadLayer := (.node layer6_1_part_0422 layer6_1_part_0425)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0427 : QuadLayer := (.node layer6_1_part_0419 layer6_1_part_0426)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0428 : QuadLayer := (.leaf (sunMask% [
     "4z1594/8z4198/4z651/1z1105/4z323/201z69/802z36/4z71/40000008z71/2z3435/4004z15/2z767/",
     "8z1689/4z26/1z434/1z660/4001z21/8z54/400108z25/42z43/4z470/21z54/84z15/8z484/2082z40/",
     "1z85/2z26/4z168/1z23/4z32/4z174/1z1239/1z315/1z351/2z221/4z33/8z820/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0429 : QuadLayer := (.leaf (sunMask% [
     "4000008z38/1z54/8z42/8z90/4z203/1z107/1z60/10000002z164/402z40/10000000001z40/4z148/1",
     "008z107/8z68/4z10/8z271/1z42/2300400000042z25/304z24/1z43/40008z20/4002z12/8z233/1z19",
@@ -2437,20 +2866,26 @@ noncomputable def layer6_1_part_0429 : QuadLayer := (.leaf (sunMask% [
     "z183/2z42/a04z13/4z278/10000104z23/5080100000084000000002z372/104z34/8z38/82z20/22z22",
     "2/200008z592/8z25/4z188/4z404/8z28/8z223/1z21/8z182/30100084000008z32/100000004000000",
     "0200000008z99/8z209/1z444/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0430 : QuadLayer := (.node layer6_1_part_0428 layer6_1_part_0429)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0431 : QuadLayer := (.leaf (sunMask% [
     "2z1229/1z311/801z29/1z836/26z279/4z516/2z1142/8z1288/1z10/8z537/100008z17/2z79/14002z",
     "14/2000000004z5413/2z347/804z16/1z63/1000000000280001z12/4z92/80001z93/2z2067/4z23/8z",
     "192/2z434/3z62/1z435/1z721/1z148/8z321/4z272/1z15/208z91/8z537/1z84/2z23/80002z536/4z",
     "820/10001z44/2z820/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0432 : QuadLayer := (.leaf (sunMask% [
     "8z31/8z1129/1z652/484z29/21z28/2z111/80az554/2z62/8z46/4z280/1z42/422z38/11z107/24z20",
     "/2z143/8z84/8z10/3z1095/1z218/1008z74/1z22/4z116/4z78/8z113/4z108/8z22/800008z480/810",
     "8z30/108z2247/8z430/8z300/2z28/4z259/5000001z3401/4z760/24z209/4z34/21z22/4z159/80000",
     "02z411/1z158/1z734/1z75/1z276/40008z33/1z290/8z165/4001z75/8z222/8z621/4z618/8z356/8z",
     "21/200041z20/1z819/80400004z30/4z175/4z543/8z872/1z295/8z86/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0433 : QuadLayer := (.node layer6_1_part_0431 layer6_1_part_0432)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0434 : QuadLayer := (.node layer6_1_part_0430 layer6_1_part_0433)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0435 : QuadLayer := (.leaf (sunMask% [
     "4z123/4z1521/1z4040/1z486/8z709/8z216/2z56/8z51/4z16/4z243/1z121/8z325/4z88/2z101/1z1",
     "9/2z13/8z220/1z22/1z126/4z152/8z154/441z15/2z16/1z631/20000004z543/8z161/8z309/1z873/",
@@ -2460,6 +2895,7 @@ noncomputable def layer6_1_part_0435 : QuadLayer := (.leaf (sunMask% [
     "4/4z108/1z108/2z94/800040000000028z48/2z146/8000000014z39/1002z14/8z42/8z15/100a002z4",
     "0/8z48/14005z10/12z40/801000000001z163/401z24/1z70/208400000008z46/1z14/8z142/1000040",
     "000002z29/8z255/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0436 : QuadLayer := (.leaf (sunMask% [
     "c0500040400000a002z33/2z62/4z211/208z13/4z100/12z41/240000008z282/4z58/1z34/4481z156/",
     "1z21/4z33/100006z103/2z12/11z284/145004z21/11141200000000a82z17/200800000001z36/28z25",
@@ -2481,7 +2917,9 @@ noncomputable def layer6_1_part_0436 : QuadLayer := (.leaf (sunMask% [
     "/2z79/8z28/1z524/248z17/8z90/4z11/42302z71/4z20/80040000001z94/102z69/2z54/82z46/4z12",
     "/1z29/251z58/4z12/880004402z79/1z135/4z44/1z508/1z10/81z318/201z10/1208z69/104z23/200",
     "8000000000405z11/az36/2z30/82z37/1008z92/1z14/4z175/1z224/42z29/21z25/1z74/2z293/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0437 : QuadLayer := (.node layer6_1_part_0435 layer6_1_part_0436)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0438 : QuadLayer := (.leaf (sunMask% [
     "4z20/200088z14/3z197/8z75/10084z51/200000008z44/608z46/400004z53/4z328/208z67/8z85/8z",
     "58/800020000001z25/10004000000010004041z205/1000000000404z15/8z471/802z433/8z26/2z24/",
@@ -2490,6 +2928,7 @@ noncomputable def layer6_1_part_0438 : QuadLayer := (.leaf (sunMask% [
     "/800004z18/1z192/2z20/1z13/402z49/8z41/4z11/40008z593/2z192/8z2656/4009002z15/24008z4",
     "8/200400000011cz587/1z270/4z13/8z1031/2z72/2z34/2z43/2z135/2z214/840804z34/2z25/4z26/",
     "8z14/101z38/8z25/8z14/2z66/88z105/1z1635/8z207/1z186/2z731/4z66/4z41/8z107/1z25/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0439 : QuadLayer := (.leaf (sunMask% [
     "8z10/2z55/4z37/8220008000000004001040001z27/8002z15/8z88/10004z13/81z17/4z71/2z18/2z1",
     "08/4z37/8020008z14/4001z46/8z38/44001z45/10004z14/1z37/2088002z12/1010004z26/2z18/2z5",
@@ -2522,11 +2961,17 @@ noncomputable def layer6_1_part_0439 : QuadLayer := (.leaf (sunMask% [
     "0001z31/8002z64/2z82/8z25/4z44/808z22/2z38/8z51/1z55/1z108/2z30/2z31/8z45/4z74/1z33/8",
     "000000008z16/408z11/4z18/9z46/801000000001z49/12004z42/1002000000002z98/44z20/2z87/8z",
     "52/8z54/1z108/2z108/4z58/48z29/9002z12/50080000000080001000000000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0440 : QuadLayer := (.node layer6_1_part_0438 layer6_1_part_0439)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0441 : QuadLayer := (.node layer6_1_part_0437 layer6_1_part_0440)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0442 : QuadLayer := (.node layer6_1_part_0434 layer6_1_part_0441)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0443 : QuadLayer := (.node layer6_1_part_0427 layer6_1_part_0442)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0444 : QuadLayer := (.node layer6_1_part_0412 layer6_1_part_0443)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0445 : QuadLayer := (.leaf (sunMask% [
     "8z870/40200000000208000000000100000004000000090801z66/1z37/2008z64/202z38/4z58/8z11/5",
     "z254/24z66/21z107/4004z107/8z107/1z262/4z785/2z217/8z39/4z151/2z575/40002z28/1z49/8z2",
@@ -2545,13 +2990,16 @@ noncomputable def layer6_1_part_0445 : QuadLayer := (.leaf (sunMask% [
     "29/2z172/8z107/1040000000088004z130/2002z52/1z59/1z79/1001z21/44z18/2z305/2011z80/1z1",
     "8/1z152/2z19/400000000800400000008000400001z20/28z25/az51/10008z25/4z53/5z24/208z94/4",
     "100000002z31/1z108/3z17/2088z16/8z29/41z255/110004z59/8002z12/8z25/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0446 : QuadLayer := (.leaf (sunMask% [
     "209z77/2z84/8z488/2z579/1z105/4z224/2z123/1z412/8z348/8z302/2z3055/8z611/4z112/2z319/",
     "2z570/4z68/8z51/4z78/4z204/4z29/6z1207/18z10/2z1083/1z108/2z228/4z979/8z263/4z44/8z14",
     "/104z47/88z53/4z222/2z200/1z118/1z476/2z242/8z297/600001z11/100020800104z101/4z209/4z",
     "42/8z224/2z248/4z134/1z40/1z470/1000az18/2z44/28z288/1z297/2z616/4z112/8z265/cz51/2z1",
     "63/8z150/4z175/18z281/4z197/8z25/201z143/4z91/4z908/20008z28/1z759/1z18/100000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0447 : QuadLayer := (.node layer6_1_part_0445 layer6_1_part_0446)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0448 : QuadLayer := (.leaf (sunMask% [
     "400002z96/203z233/8z185/4z338/2z217/4z112/1z308/8z80/2z130/208000000001z48/2z162/cz11",
     "/4z68/2z152/1z106/202z117/402z38/4z108/8z500/2z610/8z358/4z107/28z180/8z358/1001z108/",
@@ -2560,6 +3008,7 @@ noncomputable def layer6_1_part_0448 : QuadLayer := (.leaf (sunMask% [
     "85/2z705/4z537/8z216/2z98/4z434/4z397/102z19/22z14/8z66/2z25/1z73/8z47/102z71/8z239/4",
     "z38/2z614/2z269/8z388/1z123/1z97/2044z69/1z21/1z120/40011z37/88z53/4z11/8z19/4z417/2z",
     "71/84z20/4z191/1z707/2z419/44z91/1z123/8z565/1z81/41z651/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0449 : QuadLayer := (.leaf (sunMask% [
     "8z328/4z310/4z81/4z353/1z69/8z507/8z107/1z97/4004z105/84z16/200001z175/4z17/21002z19/",
     "4z24/6z27/8z14/1z25/48z18/81z17/4z71/4z205/31001z19/400004z33/4z52/2z163/1z154/21z22/",
@@ -2579,8 +3028,11 @@ noncomputable def layer6_1_part_0449 : QuadLayer := (.leaf (sunMask% [
     "25/4z34/8z72/2z33/1z170/4z214/4z34/2z48/21z29/21000000008z107/2z11/898z23/23cz16/2000",
     "0b10008z12/1e60080008001z123/4z39/83028z32/1z17/8000004z84/2z141/1z230/4z13/8z475/42z",
     "38/800000002z195/1z703/20c02z19/5008z27/2z51/4z408/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0450 : QuadLayer := (.node layer6_1_part_0448 layer6_1_part_0449)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0451 : QuadLayer := (.node layer6_1_part_0447 layer6_1_part_0450)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0452 : QuadLayer := (.leaf (sunMask% [
     "4200c031006010004z24/4z17/8z16/4z41/9002z29/8z19/8z142/1z18/2006008z30/2z26/1z49/8z96",
     "/402081400000001z26/8001z15/14z25/400000000080008z50/1z294/8z204/20002z104/41z97/4z71",
@@ -2597,12 +3049,15 @@ noncomputable def layer6_1_part_0452 : QuadLayer := (.leaf (sunMask% [
     "/2004z25/1z99/22z92/4z174/18z27/1z121/2z238/101z13/2z36/2z137/40081z24/202z51/2z17/4z",
     "338/2z605/8z167/1z421/82z94/2004z445/1040000008z790/8z60/1z172/24z19/4z241/2z139/4002",
     "z96/8z262/4z150/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0453 : QuadLayer := (.leaf (sunMask% [
     "81z215/2z242/8z85/8z119/4z10/2z1511/2z96/4z214/8z11/8z424/1z109/2z433/2z11/6z12/48z17",
     "43/2z896/88z47/108z11/2z45/2z761/808z60/4z177/2z628/4z58/8z138/2z69/1z333/1z168/2z40/",
     "2z532/8z107/1008400000108z21/2z839/4z1079/4z288/8z43/3z1959/2z574/2z58/108z30/8z224/8",
     "z1522/8z198/10400000004z52/2z192/2z4122/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0454 : QuadLayer := (.node layer6_1_part_0452 layer6_1_part_0453)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0455 : QuadLayer := (.leaf (sunMask% [
     "4z44/4z308/8z82/1z401/22z32/84z38/4z152/4z476/201z29/2z141/4z109/2z64/8z278/8z81/801z",
     "26/4z1129/2z217/8z1748/4z461/1z496/2z47/1z141/8z20/10000008z565/4z216/1z217/4z244/8z8",
@@ -2614,6 +3069,7 @@ noncomputable def layer6_1_part_0455 : QuadLayer := (.leaf (sunMask% [
     "24/2z212/20000200000001144z16/4z28/22z359/404001000000008002z36/2z44/8z32/4000004008z",
     "16/200000405000000004z12/1z42/40008z32/4z114/14z21/4z12/1z25/4z115/4z19/1z96/101z60/9",
     "0100802z62/1z37/10410000082z34/1z55/800000002000020000084z89/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0456 : QuadLayer := (.leaf (sunMask% [
     "21z73/1z51/4z216/10004000002z47/8z23/1z36/4z46/1z51/400002100001z563/401z58/8z787/8z3",
     "65/40020042z25/1z79/18040000002z353/22z89/1z48/4z185/2z89/1z434/1z18/2z451/8z216/2020",
@@ -2623,14 +3079,19 @@ noncomputable def layer6_1_part_0456 : QuadLayer := (.leaf (sunMask% [
     "z54/1z251/8z130/4z57/1az507/4z436/2z727/2z138/8z247/8z381/1z79/8z217/1z20/9z521/22z78",
     "/4z12/4z397/4z189/4z206/802000001z892/4z821/2z481/2z42/8z31/2z553/102z22/8z299/8z440/",
     "2z99/4z101/8z341/1z184/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0457 : QuadLayer := (.node layer6_1_part_0455 layer6_1_part_0456)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0458 : QuadLayer := (.node layer6_1_part_0454 layer6_1_part_0457)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0459 : QuadLayer := (.node layer6_1_part_0451 layer6_1_part_0458)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0460 : QuadLayer := (.leaf (sunMask% [
     "4z1304/4z628/21z510/4z684/2z1315/4z2864/4z2692/4z487/8z79/1z82/1001z38/1808000000002z",
     "188/808z26/8z706/8082z33/82z18/2z50/8z14/8z103/8z185/48z75/8z61/1z1023/1z82/4z103/8z3",
     "6/2z826/2z212/400008z891/14z84/1z34/20201z434/1z273/8z117/8z399/14z141/1z612/8z83/8z2",
     "64/101z56/8z1133/200104z1092/4z58/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0461 : QuadLayer := (.leaf (sunMask% [
     "4z66/8z35/2z311/2z418/4z470/4z36/80004z663/8z14/2800000001z27/2z79/4z195/800000000a00",
     "004000000008z549/1z101/20000002z92/8z201/8z473/1z1962/1z978/2z12/4z3435/1z118/4z434/4",
@@ -2638,7 +3099,9 @@ noncomputable def layer6_1_part_0461 : QuadLayer := (.leaf (sunMask% [
     "1/2z12/8z273/2z1651/1z313/8z433/2z101/40000004z148/8z108/25008z31/4008z2193/4z241/2z3",
     "37/2z517/80000008z97/8z134/4z80/4z106/108000100000000100002z29/2z33/8z14/4z10/1z44/10",
     "001z58/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0462 : QuadLayer := (.node layer6_1_part_0460 layer6_1_part_0461)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0463 : QuadLayer := (.leaf (sunMask% [
     "200000004z70/2z572/208z70/1z671/2z532/4z4005/2z32/1z254/4z117/2z170/2z325/8z761/8z392",
     "/2z25/4z321/1001z92/1z14/1z132/4z108/9z203/1z99/8z81/2z35/4z178/1z33/10101z12/8z166/4",
@@ -2650,6 +3113,7 @@ noncomputable def layer6_1_part_0463 : QuadLayer := (.leaf (sunMask% [
     "/8z60/104z16/1z15/2z199/4z79/1z20/25z20/1000008z57/8z10/1z46/4z108/8z58/2011102000000",
     "01080004z23/1z196/8z71/1z108/2z59/2z15/2z51/2z1031/4z144/2z41/a2z10/24z193/1z10/2z192",
     "/1z43/1021000002z55/108z23/2z15/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0464 : QuadLayer := (.leaf (sunMask% [
     "2z63/4z261/2z168/2z49/4z268/8z86/4z153/8z185/4z441/1z87/8z29/2z249/4z112/44z68/440000",
     "000008z207/1z144/24z75/4z663/14z19/2z11/4z177/8z2384/8z173/8z165/404z91/1z12/804z66/1",
@@ -2660,8 +3124,11 @@ noncomputable def layer6_1_part_0464 : QuadLayer := (.leaf (sunMask% [
     "z98/281000002040008z312/2z36/402z36/1001z24/2000001z21/4z84/8z18/200008z12/1z39/4z31/",
     "1z316/8z142/8z213/4z296/4z16/2z103/4z199/4z346/2z229/8z684/3z129/8z602/8z11/4z59/8z12",
     "/2z143/1z218/8z38/2z40/8z14/8z103/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0465 : QuadLayer := (.node layer6_1_part_0463 layer6_1_part_0464)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0466 : QuadLayer := (.node layer6_1_part_0462 layer6_1_part_0465)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0467 : QuadLayer := (.leaf (sunMask% [
     "2z25/8z674/1z150/4z71/14z49/2000400008z56/8z159/2000000004z32/80000010000001z162/8z15",
     "1/10000010000001z77/1z481/8z15/2z91/14c08z23/110000000008z11/800004z56/8z26/200000010",
@@ -2681,6 +3148,7 @@ noncomputable def layer6_1_part_0467 : QuadLayer := (.leaf (sunMask% [
     "z104/8z190/1z21/1z109/2z74/48z105/202000000000d12z23/12008bd4000005z12/80001800008z45",
     "/19z24/100008z66/9z40/12z10/1z1424/1z351/208z27/2z30/8z18/8z83/4100008z210/1300018z10",
     "/4z243/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0468 : QuadLayer := (.leaf (sunMask% [
     "c0000000008z293/cz20/2z481/2z39/1z179/8z60/2z106/2z436/4z395/4z123/11z107/7z17/c0008z",
     "505/2z14/24000000002z80/2z27/2000000010000000408z64/1z33/4z90/20000000018z11/8z385/40",
@@ -2696,7 +3164,9 @@ noncomputable def layer6_1_part_0468 : QuadLayer := (.leaf (sunMask% [
     "5000a1z15/108z376/2z28/3050104000az16/1z81/208100000102z16/1z310/2z215/1z78/a0a00208z",
     "11/c28000008520108z12/9z80/10480000009z17/8z184/2z99/1z189/1z53/4z1400/63020000460418",
     "z10/20002z553/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0469 : QuadLayer := (.node layer6_1_part_0467 layer6_1_part_0468)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0470 : QuadLayer := (.leaf (sunMask% [
     "1z300/28z31/cz64/2000010010040001004z307/1z32/108004000000010008z24/8z41/1020020002z1",
     "5/2001z45/8z32/1z115/604z24/1z181/1z284/8z191/4z66/200004z22/4z34/2z75/4z156/8z309/8z",
@@ -2717,6 +3187,7 @@ noncomputable def layer6_1_part_0470 : QuadLayer := (.leaf (sunMask% [
     "z85/8z97/2z54/2z37/114z39/102z30/206z17/20c100000000012608z21/8008010002z170/24011z37",
     "/4z13/88z214/8z13/2z161/88z177/4z80/2z469/402z74/2z272/1z350/44z41/2z43/82z18/8004z20",
     "/4z16/3z57/4z23/82000000000404000002z509/2z51/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0471 : QuadLayer := (.leaf (sunMask% [
     "1z108/3044z66/1z361/1z439/4z465/8z216/2z266/22z20/1z30/8z56/4z32/4z18/4z36/400000001z",
     "189/4z18/1z74/1z84/804z21/24z71/1z17/2z12/12az27/8z10/2z57/8z11/5001z33/2000000010000",
@@ -2734,15 +3205,21 @@ noncomputable def layer6_1_part_0471 : QuadLayer := (.leaf (sunMask% [
     "0000004z55/2z208/854002020002z12/10000ca0800az12/1a211040004220000004z91/802z105/3z20",
     "/8z40/4z20/4z92/4z108/8z54/2z52/c40080000001z34/1008z12/200001z479/8z232/8z658/2z18/8",
     "8z31/2z22/204z11/204z97/4z238/1z169/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0472 : QuadLayer := (.node layer6_1_part_0470 layer6_1_part_0471)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0473 : QuadLayer := (.node layer6_1_part_0469 layer6_1_part_0472)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0474 : QuadLayer := (.node layer6_1_part_0466 layer6_1_part_0473)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0475 : QuadLayer := (.node layer6_1_part_0459 layer6_1_part_0474)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0476 : QuadLayer := (.leaf (sunMask% [
     "1z14/8z537/888z27/8800000002z37/8z140/2z420/2z19/8z122/4z174/1z36/400000008z90/8z755/",
     "12z37/8z107/4z504/44z28/4000000008008z216/2z217/8z3370/4z182/2008000a0000000002z519/8",
     "0002z66/8z1020/4000000004z1310/14z17/8z712/1z1423/4z363/4z28/1z187/1z206/az12/4z94/1z",
     "697/8z1054/2z217/8z2404/5z24/8z180/2z192/4z132/1z515/104z25/2z480/8z918/82z12/4z547/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0477 : QuadLayer := (.leaf (sunMask% [
     "202z10/1z37/2z27/8z32/8121001z20/4z29/9z12/800041z23/11041000000006082z13/10000208z22",
     "/4z87/4z70/4z10/18008z17/102z19/2z61/801z55/8z41/1z10/4z24/801082z15/8z89/2084z13/21z",
@@ -2761,7 +3238,9 @@ noncomputable def layer6_1_part_0477 : QuadLayer := (.leaf (sunMask% [
     "4z10/2z31/4z216/1z35/8z93/44z277/4z46/2z12/2z151/2000010038z22/4z34/4z25/180000000060",
     "4z369/4z133/801z92/8z37/4z27/84z21/20011z31/c8z35/32084z436/8z113/4z31/1z161/2z17/4z1",
     "19/8z11/44z22/1z144/4z789/20008z57/1z95/2z15/4z367/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0478 : QuadLayer := (.node layer6_1_part_0476 layer6_1_part_0477)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0479 : QuadLayer := (.leaf (sunMask% [
     "8z66/10001000000004082z15/5z27/4000008z56/204z104/1z220/2z15/4z33/8z206/2z86/2004z18/",
     "4008000000008z41/1001z11/2z49/8z254/8z235/4104z48/1z345/1z57/8z155/8z764/2z213/40008z",
@@ -2773,6 +3252,7 @@ noncomputable def layer6_1_part_0479 : QuadLayer := (.leaf (sunMask% [
     "82/8z59/8z107/1z184/4z103/8z356/4z185/1z148/8z334/1z109/2z214/4z25/9002z31/1000000011",
     "z20/8z744/cz24/8z38/8z68/1z184/4z39/2000408z12/1z204/1z69/1040008008z135/4z433/8z25/2",
     "z83/8z718/400080000001z421/4z148/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0480 : QuadLayer := (.leaf (sunMask% [
     "4z82/1z23/808z48/8z56/1z302/1000002z183/4z462/4z187/4z55/2z157/4z56/828z57/5z50/1z128",
     "/1z279/4z316/2000000004z518/4z132/18z13/4z294/8z101/2z130/8z133/8z61/cz36/204z68/2z46",
@@ -2783,8 +3263,11 @@ noncomputable def layer6_1_part_0480 : QuadLayer := (.leaf (sunMask% [
     "20/18z11/1z108/2z228/8z57/2z593/6z298/4z892/8z194/4z115/4z124/41z58/2z49/3z81/1z494/4",
     "z56/2z55/2z47/4z131/102z84/az10/104z443/8z300/2z132/40002z62/3z24/4z13/800002z59/1z47",
     "/82z27/8z30/1z25/2z398/4z248/8z511/1z35/1z12/100000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0481 : QuadLayer := (.node layer6_1_part_0479 layer6_1_part_0480)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0482 : QuadLayer := (.node layer6_1_part_0478 layer6_1_part_0481)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0483 : QuadLayer := (.leaf (sunMask% [
     "18z34/1z11/4z491/202z85/2z45/2z14/1z180/18z34/18z10/4z144/2z130/4z437/8z83/8z147/8z22",
     "7/4z75/42z27/4z221/2z79/8108z35/8z240/4z48/6z35/600800000001z55/4z106/40004z136/1z217",
@@ -2796,12 +3279,15 @@ noncomputable def layer6_1_part_0483 : QuadLayer := (.leaf (sunMask% [
     "1z81/2020002z13/8z43/8z71/1z161/2z249/8z237/4z103/2z64/4z26/1z124/18z236/80008z23/202",
     "z48/4z190/2z192/2z50/4z20/2z161/1z92/1z12/8z849/624000002z40/201000024000000001001z48",
     "0/4z44/2z233/8z168/12z35/52z16/1z555/8z30/4z484/8z659/8z266/4z48/8010000002z781/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0484 : QuadLayer := (.leaf (sunMask% [
     "2z384/2z1024/20004z630/8z3569/200008z320/104z154/8z10/104z73/2z302/8z223/12z14/200001",
     "z191/1z106/2z40/4z12/20008z47/8004z1191/4z761/2z294/1z723/4z87/8z88/1z3256/2z440/4z92",
     "/4z123/1z34/2z1334/1z101/8z215/12z42/20008z282/8z774/8z21/4z981/1z123/8z93/c00000002z",
     "438/2z52/48z42/8z269/8z12/4z472/10008z552/40001z107/4z30/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0485 : QuadLayer := (.node layer6_1_part_0483 layer6_1_part_0484)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0486 : QuadLayer := (.leaf (sunMask% [
     "102z892/4z657/1z80/4z1694/2z619/4z216/1z448/4z361/4z178/8z790/2z141/4z264/8z278/8z46/",
     "4z544/2z185/4z124/1z233/1z91/1z74/1z125/1z125/8z66/1z22/4z16/8z75/1z33/1z61/24z86/1z3",
@@ -2811,6 +3297,7 @@ noncomputable def layer6_1_part_0486 : QuadLayer := (.leaf (sunMask% [
     "6/808z12/2z92/1z654/4z339/4z54/4z53/8z54/8z52/1z163/2z377/1z529/2z183/2z141/1z652/804",
     "000000002z116/8z491/2z33/4z16/1z51/2z80/1z136/8z273/28z15/4z141/409z60/24z11/4z27/800",
     "000024z84/2z457/4z306/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0487 : QuadLayer := (.leaf (sunMask% [
     "4z64/10004z21/1z311/4z196/88z127/2z63/4z24/2z35/1z71/44z121/1z69/2z397/2200000001z100",
     "/44z20/100000002z238/cz59/1z326/8080008z128/1z735/10001z418/1z60/8040001008z536/8z107",
@@ -2828,20 +3315,27 @@ noncomputable def layer6_1_part_0487 : QuadLayer := (.leaf (sunMask% [
     "0402z12/1z123/8z20/2z40/11z188/4z136/100000008z16/30148z59/430008z37/c80089z13/800002",
     "0002z13/60504z15/400002z17/52z109/1400004z75/4z277/20000000001z64/14z133/58z268/4z219",
     "/4z142/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0488 : QuadLayer := (.node layer6_1_part_0486 layer6_1_part_0487)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0489 : QuadLayer := (.node layer6_1_part_0485 layer6_1_part_0488)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0490 : QuadLayer := (.node layer6_1_part_0482 layer6_1_part_0489)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0491 : QuadLayer := (.leaf (sunMask% [
     "4z119/404z43/5z147/4z543/80az11/400000000202z106/4z693/1z104/2z896/8z81/42z133/1z85/1",
     "z574/2z262/1z31/2z248/4z90/4z638/4z121/2z638/2z243/2000040400008040002z11/1z513/4z13/",
     "8z90/202z83/4z40/8001z576/az12/2z17/2z2482/12z17/8z763/204z496/4z108/8z2351/az12/1000",
     "8z217/204z75/4z134/4z18/8z3492/4z620/4000004z2147/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0492 : QuadLayer := (.leaf (sunMask% [
     "1z320/1z10/1z207/14z508/8z216/2z738/400004z211/100001000001z1837/2000020008z235/1z29/",
     "2z268/1z21/2z440/8z412/1z381/2z325/1z702/8z679/8z134/1z22/4z53/28z35/8z183/2z581/4z39",
     "6/41z1100/12z17/8z1269/2z2562/4z27/8z134/8z80/2204z23/102z16/8z253/84z24/1z347/1z1069",
     "/2z77/6z289/4z272/1z239/5z106/2z742/4z433/4z222/4z15/1z757/2z300/8z148/2z1025/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0493 : QuadLayer := (.node layer6_1_part_0491 layer6_1_part_0492)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0494 : QuadLayer := (.leaf (sunMask% [
     "2z67/800100002z33/4z216/1z70/80000009z29/20az16/2z22/2001z22/804z22/804z14/1z402/1000",
     "8z10/801z15/48z21/8z32/8z17/1z32/88z22/14z353/4z79/1z312/4z41/4z454/4z111/8z431/8z108",
@@ -2854,13 +3348,17 @@ noncomputable def layer6_1_part_0494 : QuadLayer := (.leaf (sunMask% [
     "20/50000002z319/8z287/3z35/2z89/8z158/2z371/4z221/804z624/2004z30/100048z21/8z146/4z4",
     "6/1z15/30000008z136/2z22/4z57/8z187/204z77/2z85/2z54/2z403/8z106/8z144/8z2243/2z307/8",
     "z125/4z607/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0495 : QuadLayer := (.leaf (sunMask% [
     "2z1202/8z256/2408z378/2z52/2z487/3z55/4z1446/2z309/8z431/8z124/8z91/2008z312/2z222/2z",
     "99/5001z222/1z470/1z859/8z45/2z31/8z185/2z36/1z880/1z2018/8z35/4z507/2z732/404z300/4z",
     "405/4z467/4z1121/8z15/108z25/4z266/28z65/8z455/4z18/1z2375/2z524/8z1410/8z73/8z107/1z",
     "389/1z41/1001z16/4z33/10000010000002z43/22z16/8z35/200000040004z44/6z43/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0496 : QuadLayer := (.node layer6_1_part_0494 layer6_1_part_0495)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0497 : QuadLayer := (.node layer6_1_part_0493 layer6_1_part_0496)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0498 : QuadLayer := (.leaf (sunMask% [
     "2z174/az152/2z105/1z136/8z78/4z112/8z46/8z324/1z384/400001z73/4z187/8408000000204z18/",
     "8z221/2z66/1z330/2z41/4z10/2z117/4z44/842z39/20000000002z275/1z54/2z157/400000001z273",
@@ -2880,6 +3378,7 @@ noncomputable def layer6_1_part_0498 : QuadLayer := (.leaf (sunMask% [
     "z15/140228z134/4z22/2080az51/802z23/14z18/4000000484404z51/41z10/1z147/2z217/c00008z4",
     "3/400100001z159/1z108/4z164/8z216/92z107/4z110/4z30/4z235/1608z69/1z253/204z299/2z193",
     "/1z156/400108z102/19z57/2z185/1z188/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0499 : QuadLayer := (.leaf (sunMask% [
     "8z249/2z253/4z49/1z1383/28z54/100002z12/6z48/2z93/208z47/22000004z167/4z42/8800001z28",
     "4/8001z113/1z44/1z163/4z117/8z193/54z72/4z48/40008z212/1z166/2001z11/500000100cz17/8z",
@@ -2894,7 +3393,9 @@ noncomputable def layer6_1_part_0499 : QuadLayer := (.leaf (sunMask% [
     "5/24002z14/4002z15/4z158/820012z15/10008z32/12z41/1z117/8z109/4z300/4z22/4804z214/200",
     "22z50/8z46/40000000004z36/2z72/1z321/c002z45/400280002z42/4z116/30008z44/1400800008z5",
     "5/2z46/106z46/2z446/4z53/4z196/2z1047/10c082z16/6041z25/400200082z89/8z13/4z324/8z55/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0500 : QuadLayer := (.node layer6_1_part_0498 layer6_1_part_0499)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0501 : QuadLayer := (.leaf (sunMask% [
     "4z529/1z883/8z211/1z98/2z413/1z188/1z49/8z711/800004z43/40200402004z33/8z74/8z20/4z27",
     "/2z52/8z55/400002z24/8z23/2z99/2000000002100002z196/2z106/4040000002z78/1z152/8z46/10",
@@ -2907,6 +3408,7 @@ noncomputable def layer6_1_part_0501 : QuadLayer := (.leaf (sunMask% [
     "0040808z46/8z54/80001z48/1z81/2z81/1z110/8z213/248z19/404z15/406404z12/8z33/9z39/2z33",
     "/4z52/28z53/82000000001z43/1z792/8z981/8z79/2004z36/8z387/208z42/1z197/1z82/8ez25/3z2",
     "2/60000204z51/1800008z43/408008000000001z26/8z177/8z32/4z24/9z106/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0502 : QuadLayer := (.leaf (sunMask% [
     "8z895/2200044z30/1z171/2018z13/cz16/1z11/24z234/2080088002z34/1008z13/4z47/4z48/8z28/",
     "1z23/100001z32/44z70/2z29/8z21/2z61/8z325/1400004z97/8z330/1z117/2z10/4z24/1000800000",
@@ -2921,23 +3423,35 @@ noncomputable def layer6_1_part_0502 : QuadLayer := (.leaf (sunMask% [
     "12/4z108/8z39/8z107/4z68/2z37/1z32/2z99/9z64/2z152/4z113/2z78/2040002z21/100008z35/1z",
     "39/40001z26/4z295/1z28/4z295/108z216/4z22/2z743/8z210/8z107/2101002z15/80801z44/4z363",
     "/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0503 : QuadLayer := (.node layer6_1_part_0501 layer6_1_part_0502)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0504 : QuadLayer := (.node layer6_1_part_0500 layer6_1_part_0503)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0505 : QuadLayer := (.node layer6_1_part_0497 layer6_1_part_0504)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0506 : QuadLayer := (.node layer6_1_part_0490 layer6_1_part_0505)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0507 : QuadLayer := (.node layer6_1_part_0475 layer6_1_part_0506)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0508 : QuadLayer := (.node layer6_1_part_0444 layer6_1_part_0507)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0509 : QuadLayer := (.node layer6_1_part_0381 layer6_1_part_0508)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0510 : QuadLayer := (.node layer6_1_part_0254 layer6_1_part_0509)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0511 : QuadLayer := (.leaf (sunMask% [
     "4z543/8z2651/4z252/8z2817/2z1374/1z23/4z108/8001z47/8z137/1z27/2z27/2z165/2z182/10101",
     "z648/4z56/20001z14/1z226/8z83/8z15/8z65/2z1001/10002z19/101040004z1230/1z991/2z134/8z",
     "695/4z533/8z23/1z3378/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0512 : QuadLayer := (.leaf (sunMask% [
     "2z315/2z361/2z2511/2z208/8z1225/4z240/8z280/8z66/1z1196/8z352/4z3141/102z30/1z74/1z64",
     "/20008z38/22008000000002008z11/2z83/1000000008z15/4z177/8z240/8z109/1z505/1z1296/1z30",
     "/100004z645/2z14/200002z303/4z605/cz1038/1z900/8z71/8z2399/1z637/8z372/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0513 : QuadLayer := (.node layer6_1_part_0511 layer6_1_part_0512)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0514 : QuadLayer := (.leaf (sunMask% [
     "8z91/1z1955/800000804z38/4z393/802z38/6z24/4z150/2008z38/8z325/c0018z20/cz372/8001z32",
     "2/4400800002z19/8z301/4z865/8z113/40020000000001z309/41z49/4z54/4z358/8z325/4z135/4z2",
@@ -2949,6 +3463,7 @@ noncomputable def layer6_1_part_0514 : QuadLayer := (.leaf (sunMask% [
     "z246/1z40/403000000018z23/1001z247/8z50/4z107/4z178/4z59/4z81/80008z330/2z87/4z153/4z",
     "78/2018403z22/42z476/2z10/1z55/4z693/1z59/1z48/1z18/2z19/1z150/c02z22/1z34/300c100c00",
     "58z21/2z331/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0515 : QuadLayer := (.leaf (sunMask% [
     "4z77/800400000000022z41/1z15/80044z45/4z217/1z138/2z80/1z27/4z224/410008z11/200400004",
     "z92/1z277/1z30/1z374/884z43/94z12/5000000040004z269/2z108/4z27/2z163/1z36/8z71/8z149/",
@@ -2964,8 +3479,11 @@ noncomputable def layer6_1_part_0515 : QuadLayer := (.leaf (sunMask% [
     "12z62/1z372/4z46/10408z11/204z21/8z10/4z118/802z60/c01000000008001z104/1z13/4z346/8z6",
     "2/3802800104000002z20/2z11/8z64/100000001z616/8z31/200008z59/1z25/3z13/8000495z12/14z",
     "10/2z181/600000001z217/4z142/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0516 : QuadLayer := (.node layer6_1_part_0514 layer6_1_part_0515)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0517 : QuadLayer := (.node layer6_1_part_0513 layer6_1_part_0516)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0518 : QuadLayer := (.leaf (sunMask% [
     "10002z22/8z1411/4z766/182z43/4z18/4z579/80000800008z42/1z18/1z175/1z44/2z253/4z15/8z3",
     "3/2z186/100000002z22/8001z140/1z27/cz108/82z43/4z57/8z540/8z551/4z44/8z380/1001404014",
@@ -2974,6 +3492,7 @@ noncomputable def layer6_1_part_0518 : QuadLayer := (.leaf (sunMask% [
     "4/20008z143/3z264/8z29/202z27/2000000008008z11/1z82/8040000000001z163/8z538/882z12/11",
     "0600208z15/2z651/4004z152/4z150/4z20/2z544/40000008z56/41z61/1z99/8z76/4z242/1z210/2z",
     "12/cz312/1z10/40200000008z208/2z185/8z12/2z65/1z60/1z906/8z11/1z70/180004z424/4z337/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0519 : QuadLayer := (.leaf (sunMask% [
     "8z836/2z51/100021z116/808z319/2z364/4z175/4z44/8z251/400001z112/1z231/811z35/1z292/4z",
     "435/8z549/201z216/44z242/88z58/90000242z39/2z494/8z21/48z757/2z45/2z419/1z185/44z45/4",
@@ -2982,7 +3501,9 @@ noncomputable def layer6_1_part_0519 : QuadLayer := (.leaf (sunMask% [
     "4z52/2z24/20000000001z584/2z1269/100002z98/60480604804z28/8040000001z391/2008z325/4z1",
     "13/88z34/1z934/420008z154/4z258/4z15/41z760/4z358/400000001z75/1z93/8z1732/8z14/1z376",
     "/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0520 : QuadLayer := (.node layer6_1_part_0518 layer6_1_part_0519)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0521 : QuadLayer := (.leaf (sunMask% [
     "8z29/2z75/2z87/80002000002z30/4z621/8z17/9z23/1z219/1z286/1z34/2z20/1z55/1z93/4z16/10",
     "00102082z20/108z18/4001z161/8z51/9z233/2000020000004z39/2z13/8z454/4z86/41z18/2z11/8z",
@@ -3002,6 +3523,7 @@ noncomputable def layer6_1_part_0521 : QuadLayer := (.leaf (sunMask% [
     "18z50/4z90/cz21/2z274/2z27/440888010100001z11/4z18/2z128/1z22/8z21/801z40/4z35/104z25",
     "/2100000008z128/1z346/4z602/28z12/2000400000008z149/100004z34/2z109/12z100/2z175/4z56",
     "9/800210000001001z51/1z326/1z29/48008z29/14010000000008100400000008z150/8z202/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0522 : QuadLayer := (.leaf (sunMask% [
     "80002z14/8z46/8z24/2z114/4z29/2z27/8z30/8z562/101z24/40008z26/2z19/81z712/4z26/1z20/2",
     "z23/1z143/8z205/2z38/2000042z38/210000200002000000004400040000000800008z25/4200004z12",
@@ -3021,9 +3543,13 @@ noncomputable def layer6_1_part_0522 : QuadLayer := (.leaf (sunMask% [
     "2z40/2z90/10082z41/1z34/2z27/80000000002z64/8z99/2z447/4z24/40080009z21/840000008z622",
     "/1z179/4z34/50188z25/1z17/88z132/1z386/8z187/4004z22/d0420008084000008z10/4z1146/1004",
     "z20/21z319/4z597/42000001z137/4z377/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0523 : QuadLayer := (.node layer6_1_part_0521 layer6_1_part_0522)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0524 : QuadLayer := (.node layer6_1_part_0520 layer6_1_part_0523)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0525 : QuadLayer := (.node layer6_1_part_0517 layer6_1_part_0524)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0526 : QuadLayer := (.leaf (sunMask% [
     "1z350/1000808000202z61/4z159/8z175/4z26/1008z47/2z19/4z690/804z49/1z29/8z27/8z99/2z12",
     "9/8z116/8z216/1z45/2z48/808z11/4z47/11z10/400002z26/8z16/cz23/604z17/400102002z13/1z3",
@@ -3038,6 +3564,7 @@ noncomputable def layer6_1_part_0526 : QuadLayer := (.leaf (sunMask% [
     "1z31/8000000004z487/4z26/4z32/12z32/2z109/2z42/2z525/2z134/2z110/22z48/4z328/1z21/400",
     "18000004z64/4z175/8z411/4z193/1z51/8z113/2z63/1z103/2z663/1008000004z127/8z75/2384z47",
     "/6z14/105042002z131/2z67/4z281/1z298/8z107/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0527 : QuadLayer := (.leaf (sunMask% [
     "8z30/cz12/8z45/4z28/1005z16/1z12/18z114/10003z53/4z43/61000000000ez97/828z73/1z39/2z7",
     "0/cz16/2z12/202z74/414z16/1z58/200000001z23/2z138/1z269/8008z22/18001z27/2z73/1004z11",
@@ -3055,7 +3582,9 @@ noncomputable def layer6_1_part_0527 : QuadLayer := (.leaf (sunMask% [
     "1/2z108/2z406/4z108/8z158/4z602/4z53/2z437/8z339/4z189/2z658/200c002001z46/18z30/2z11",
     "9/4004040000808z50/10000000002z102/2z149/4z70/1z145/2z16/8z210/20008z16/8z35/1z176/2z",
     "526/3z61/4z34/2z103/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0528 : QuadLayer := (.node layer6_1_part_0526 layer6_1_part_0527)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0529 : QuadLayer := (.leaf (sunMask% [
     "20008z50/440a0080000000002z14/8z15/4z104/8000002z58/10064z12/1z28/208z61/2158z25/1z13",
     "/204100800800022z18/1dz60/38z11/60604z138/22z29/10004z12/1z28/20004z63/400800000001z2",
@@ -3073,6 +3602,7 @@ noncomputable def layer6_1_part_0529 : QuadLayer := (.leaf (sunMask% [
     "z73/2001z247/42z77/8z89/2z58/2z139/8z206/8z141/1z729/4z532/8z40/4z225/4z596/4z24/4z83",
     "/8z847/100006100001z69/2004z45/5z40/4z96/8z118/2z25/4z79/8z254/8z96/2z85/2z167/81z69/",
     "200000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0530 : QuadLayer := (.leaf (sunMask% [
     "8z83/8z107/1z105/1z66/1z151/2z217/82z77/1z108/2z54/1z379/1z378/882z51/104z13/1z14/4z2",
     "49/2z54/2z22/4z18/1008008002z49/1z54/2z107/22z78/4z191/1z30/8z102/4z187/1z55/4z545/1z",
@@ -3083,8 +3613,11 @@ noncomputable def layer6_1_part_0530 : QuadLayer := (.leaf (sunMask% [
     "08z68/10cz106/22z35/102z70/1z66/1z132/2z167/404z434/8z180/1z108/2z83/4z245/1z528/1z21",
     "6/140040000001z1009/2z549/1z307/8z10/48z79/1z23/1z218/40000018z46/4z78/1z29/800002z38",
     "1/1z808/4z112/4z158/2z57/4z57/8z283/2z324/1480000002z28/8z245/4z79/8z199/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0531 : QuadLayer := (.node layer6_1_part_0529 layer6_1_part_0530)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0532 : QuadLayer := (.node layer6_1_part_0528 layer6_1_part_0531)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0533 : QuadLayer := (.leaf (sunMask% [
     "2z11/404z32/2z73/8080000000001z21/24z15/200000004z35/4080800000000101z33/8z74/2z204/8",
     "00000000044z106/2011z10/2z83/11z10/22z32/4z76/4z79/10002z22/108z42/1z111/2004z90/1z18",
@@ -3099,6 +3632,7 @@ noncomputable def layer6_1_part_0533 : QuadLayer := (.leaf (sunMask% [
     "4/2z19/88z43/42044z10/8z47/18z44/840080000000001z52/8z133/9z33/2z447/2z59/1z610/802z2",
     "4/8z548/1z77/8z149/2z295/4021z10/4z41/8z67/1z122/8z162/4z112/2z435/4z27/4z99/1z92/8z5",
     "2/4z181/1d4z43/d400800020000014z18/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0534 : QuadLayer := (.leaf (sunMask% [
     "100088z27/1046z32/18z17/700000008z233/408z63/4z18/8000000300800000000010000cz29/47z31",
     "/218z16/13000000042z46/85z15/8z16/2z18/5000000002z72/80004z293/8007z24/4z35/2z99/8z16",
@@ -3116,7 +3650,9 @@ noncomputable def layer6_1_part_0534 : QuadLayer := (.leaf (sunMask% [
     "z72/81z229/8z663/8z301/8z779/2z112/4z26/2z204/1z224/1z77/4z243/8z183/1z313/1z10/44z61",
     "/8z44/188z59/11z372/88z60/1z106/1z814/8z617/80001z22/1044z50/4z10/8z459/2z98/4z92/2z2",
     "5/az58/8z301/4z24/8z225/4z251/201z76/4z80/1z37/4z70/4z171/8z54/8z226/1z189/2z47/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0535 : QuadLayer := (.node layer6_1_part_0533 layer6_1_part_0534)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0536 : QuadLayer := (.leaf (sunMask% [
     "104029z14/400004000000000158z27/a4z25/2c002z10/2z35/401z43/2z12/8z51/2z31/2z95/21z11/",
     "40000000001081z10/2000008z13/2az86/2cz48/2z129/20000004z30/3z37/404z44/4z85/2z46/8z47",
@@ -3134,6 +3670,7 @@ noncomputable def layer6_1_part_0536 : QuadLayer := (.leaf (sunMask% [
     "/88z150/1z218/8z175/8z138/1z499/8z105/2z626/8z27/8z132/1z55/4z74/4z1051/2z58/1z224/1z",
     "315/40808z23/202z29/10000004z178/802800000002001z19/14z35/8z29/1z115/208z35/1z71/1002",
     "z19/1z11/1z43/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0537 : QuadLayer := (.leaf (sunMask% [
     "2z98/2z152/24z60/2z110/1z273/41z96/8z62/1z89/8z15/2802z57/8z105/1z97/48z118/4z67/44z2",
     "56/2z108/1z97/8z43/1z16/4z265/1z125/2z88/8008z10/10000042z54/1z412/8z52/2z21/8z435/4z",
@@ -3144,20 +3681,28 @@ noncomputable def layer6_1_part_0537 : QuadLayer := (.leaf (sunMask% [
     "z770/4z219/8z1250/1z133/1z528/8z85/808z266/4z187/1z303/1z159/1z110/8z480/2z1347/2z108",
     "/c0000002000000002z343/2z29/12z67/2z144/4z125/4z239/8z69/2z11/41z20/4z74/4z36/4z193/8",
     "z128/4z293/8z487/a1000000001z274/4z90/8z37/2z24/4z512/8z516/8z161/2z25/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0538 : QuadLayer := (.node layer6_1_part_0536 layer6_1_part_0537)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0539 : QuadLayer := (.node layer6_1_part_0535 layer6_1_part_0538)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0540 : QuadLayer := (.node layer6_1_part_0532 layer6_1_part_0539)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0541 : QuadLayer := (.node layer6_1_part_0525 layer6_1_part_0540)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0542 : QuadLayer := (.leaf (sunMask% [
     "8z30/4z61/8z405/8z189/4z14/4z41/100000004z43/8z18/800000004z213/4z265/8z569/400008000",
     "02z615/4z46/4z136/8z1042/1z15/2z27/2z17/2z5182/4z110/4z72/8z30/801000400008z174/2z253",
     "/844z494/8000004z227/8z305/40010000008z107/1z671/2z48/4z409/4z55/40010000008z67/8z494",
     "/8z47/1z187/2z944/2z217/8z238/8z13/2z616/801z34/11z214/214z26/4z1228/1z157/8z965/8z37",
     "/2z1097/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0543 : QuadLayer := (.leaf (sunMask% [
     "2z709/4z485/1z108/99z104/8001z576/1z545/8z250/1z169/2z25/1z1584/2z10/4z636/4z39/1z301",
     "/8z123/2z5442/8z3432/8z76/4z818/4z1466/8z510/2z331/1z1155/802z789/2z91/4z16/8z699/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0544 : QuadLayer := (.node layer6_1_part_0542 layer6_1_part_0543)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0545 : QuadLayer := (.leaf (sunMask% [
     "8z19/4z90/2z456/800000200400000000100020000000040040000000002001z75/8z193/20000400000",
     "000100428z11/4z25/804z13/90000008z11/2z91/10401z13/2z198/4z23/8z23/1z17/8z132/1000020",
@@ -3173,18 +3718,23 @@ noncomputable def layer6_1_part_0545 : QuadLayer := (.leaf (sunMask% [
     "7/208z19/4z17/4001z15/200028z32/1z11/a810008000000010300100000002z13/cz21/1z10/200200",
     "04z306/2z47/1021z53/1z27/1z279/2002z17/40080002z30/1z158/8z68/20086z14/401001z18/1z19",
     "/4z23/2z14/200000"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0546 : QuadLayer := (.leaf (sunMask% [
     "1z28/2z385/8z1375/1z634/4z420/1z16/402z62/1z1123/4z242/4002z356/4z509/2z46/1z278/3z16",
     "2/1z5015/4z351/8z472/24z233/2z54/4z114/1001z44/1z1146/400000000a8z46/4z1150/4z1754/4z",
     "906/8z1723/8z184/4z757/8z843/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0547 : QuadLayer := (.node layer6_1_part_0545 layer6_1_part_0546)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0548 : QuadLayer := (.node layer6_1_part_0544 layer6_1_part_0547)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0549 : QuadLayer := (.leaf (sunMask% [
     "2z24/8z87/4z321/2z431/8002z24/8z478/8z517/2z126/1z79/2z12/1z14/420000004z507/4z227/40",
     "18z376/8z19/4z76/1z64/1z13/4z33/2z122/4z46/4z19/8000001z86/1z49/1z559/40001z33/2z3208",
     "/8z42/1z245/8z709/8z22/2z27/4z25/2z390/1z33/2z137/10004z23/1z51/8z405/8z103/8z32/1z39",
     "1/1z543/2z211/1z15/2z235/2z1384/400080000000018z213/400cz39/2z481/4z115/4z43/4z2036/8",
     "z478/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0550 : QuadLayer := (.leaf (sunMask% [
     "2z830/42z1091/2z581/1z531/4z273/4z11/4z12/80000402000104000200000200000001z308/1005z1",
     "1/8z18/222z14/1z18/4z41/20000000204210110844z10/10844z13/211z13/11z31/8z52/1z22/2z94/",
@@ -3200,17 +3750,24 @@ noncomputable def layer6_1_part_0550 : QuadLayer := (.leaf (sunMask% [
     "0004z21/6z19/1z28/8100001z11/2z41/20000000408z12/40844z16/700100240000008108000084008",
     "z33/801008z15/2z150/8z435/204z45/4200000004z15/2z487/2z401/1004108z13/800000400000004",
     "08z28/4000004z18/4z81/2z176/1z304/41002z36/4z27/8z53/2z194/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0551 : QuadLayer := (.node layer6_1_part_0549 layer6_1_part_0550)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0552 : QuadLayer := (.leaf (sunMask% [
     "8z2494/8z1183/2z360/8z49/1z30/2z1036/1z173/1z369/88cz432/2z215/4002z1850/80001z543/2z",
     "240/2z75/8z63/1z1363/2z63/4z1453/8z609/2z523/2z812/20008z1236/1z434/2z508/2z43/2z255/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0553 : QuadLayer := (.leaf (sunMask% [
     "1z1394/8z31/8z357/10008z853/8z11/1az20/8z635/1z607/8z436/8z243/81z40/1z82/40000000001",
     "z125/8z573/4z124/1004z67/2z1092/2z16/4z1014/2z1862/4z646/41z262/1z63/8z19/2z850/4z139",
     "2/4z1914/8z689/4z1466/1z189/4z826/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0554 : QuadLayer := (.node layer6_1_part_0552 layer6_1_part_0553)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0555 : QuadLayer := (.node layer6_1_part_0551 layer6_1_part_0554)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0556 : QuadLayer := (.node layer6_1_part_0548 layer6_1_part_0555)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0557 : QuadLayer := (.leaf (sunMask% [
     "4z43/2z253/92z33/12000000002z56/188z31/440008z51/b1z41/21000000008z74/44001z28/800100",
     "011z100/2z75/8z190/10000002000002z36/2z10/1z105/220004z39/1z29/10900002z27/4z16/4z56/",
@@ -3225,12 +3782,15 @@ noncomputable def layer6_1_part_0557 : QuadLayer := (.leaf (sunMask% [
     "3z13/600000001z84/104z13/8z325/4z18/404z30/3008z43/201082z349/4z20/8z49/2z75/4z252/4z",
     "143/8z31/24z36/4z70/4cz36/8z30/808z44/8z34/8z295/1z180/2z39/3z21/a0020008000004z94/1z",
     "275/809z10/1a002z33/a0020008000004z16/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0558 : QuadLayer := (.leaf (sunMask% [
     "e00000000cz187/2z237/8z10/4z77/1z571/2z336/1z208/2z749/208z659/8z2802/40001z17/104z33",
     "/1z134/808z542/1z94/2z1580/8z1041/202z70/8z362/82z46/1z1365/44z1302/28401z39/84000000",
     "02008z15/4z2320/8z268/1z643/2z470/2z163/1z379/8z155/10004z104/8z2094/8z557/4z18/8z875",
     "/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0559 : QuadLayer := (.node layer6_1_part_0557 layer6_1_part_0558)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0560 : QuadLayer := (.leaf (sunMask% [
     "20604z21/181z27/8000428001z103/810002z105/4z110/2z90/8z60/1006001z45/18z11/800004z39/",
     "a084z21/8210000000004200000001z14/8001z58/404000000000808z32/4z73/4z24/4z58/408z10/8z",
@@ -3242,12 +3802,16 @@ noncomputable def layer6_1_part_0560 : QuadLayer := (.leaf (sunMask% [
     "02z31/4z27/408z18/4z89/1z206/4z512/21z215/400001z526/4004z36/8z79/10008z207/200000402",
     "z24/2z276/8z47/2z82/4z316/1z964/1z604/8z105/400000082800000002z11/4z210/4z209/4z645/a",
     "z19/1z195/2z14/1z108/8z190/2z608/4z424/8z60/2z179/8z936/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0561 : QuadLayer := (.leaf (sunMask% [
     "8z109/4z1241/4z708/88z416/4z655/4z382/8z28/2z392/8z322/1z1746/8z377/2z2393/4084z24/4z",
     "19/1z390/1z986/2z281/8z30/4z552/4z391/8z362/8z82/8004z40/1z326/42z114/8z462/8z172/8z2",
     "165/2z1169/1z27/4z1214/2z2133/4z291/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0562 : QuadLayer := (.node layer6_1_part_0560 layer6_1_part_0561)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0563 : QuadLayer := (.node layer6_1_part_0559 layer6_1_part_0562)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0564 : QuadLayer := (.leaf (sunMask% [
     "8z78/1z25/82z18/4002z30/4z279/422z41/22z18/4z215/8z109/2z209/2z591/4z79/8z197/2z157/4",
     "z300/1z63/91z29/1100000004z177/4z55/4z91/30000004z191/8z67/8z67/8z99/2z57/1z118/1z33/",
@@ -3262,6 +3826,7 @@ noncomputable def layer6_1_part_0564 : QuadLayer := (.leaf (sunMask% [
     "8z20/44z42/4z42/101z20/841z56/104z12/28z31/1108z40/1z348/201002z44/2z15/41z18/14008z1",
     "4/2000001z192/1z50/404z46/2z30/2z439/2z53/8z18/8z30/40600cz12/4z111/8z13/1z52/2z53/20",
     "22000008a004z39/a004z14/10000008z291/2z306/8z287/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0565 : QuadLayer := (.leaf (sunMask% [
     "8z94/8z109/2z446/2z748/1z343/84z11/4z205/2z280/1z33/200000000102z11/2z630/1z215/2z171",
     "/1z37/4z82/8z42/8z279/182004041002001002z30/4008z15/8z198/42z35/4z24/4z114/1000841z33",
@@ -3273,27 +3838,42 @@ noncomputable def layer6_1_part_0565 : QuadLayer := (.leaf (sunMask% [
     "4/8z216/a000002z646/8z276/4z88/442z28/10000004z265/1z655/2z299/1z33/2z176/1002z61/8z5",
     "93/102z106/22z27/4z26/2z60/2z47/8z169/8z578/4z281/1z104/1z944/4z99/8z108/100060800000",
     "8002z940/4z76/1z36/2z55/8z946/2z323/820000000008z96/800008z1016/2z84/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0566 : QuadLayer := (.node layer6_1_part_0564 layer6_1_part_0565)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0567 : QuadLayer := (.leaf (sunMask% [
     "404z49/4z185/4z10/8z97/81z629/2008z19/2z1407/8002z20/9z24/2z516/2z1809/14402z33/44000",
     "0008040000000001z1012/1z105/8z18/4z543/804z996/62000800004z643/8z938/8z582/2z115/2z10",
     "1/1z1173/2z288/4z3337/2z777/2z71/8z244/8z172/8z634/802z285/1z363/8z274/1z2943/1000000",
     "1z12/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0568 : QuadLayer := (.leaf (sunMask% [
     "40024z29/4z35/1z919/8z1477/4z52/4z1431/4z99/42z111/1z252/8z151/8z193/80001z45/8z106/1",
     "02z585/4z69/2z324/8z399/1008z864/4z127/2z865/2z873/1z1285/8z620/2z251/2z1050/4z1162/1",
     "z1270/2z1934/8z29/8z2323/2z828/4z715/"]))
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0569 : QuadLayer := (.node layer6_1_part_0567 layer6_1_part_0568)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0570 : QuadLayer := (.node layer6_1_part_0566 layer6_1_part_0569)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0571 : QuadLayer := (.node layer6_1_part_0563 layer6_1_part_0570)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0572 : QuadLayer := (.node layer6_1_part_0556 layer6_1_part_0571)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0573 : QuadLayer := (.node layer6_1_part_0541 layer6_1_part_0572)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0574 : QuadLayer := (.leaf 0)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0575 : QuadLayer := (.node layer6_1_part_0573 layer6_1_part_0574)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0576 : QuadLayer := (.leaf 0)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0577 : QuadLayer := (.node layer6_1_part_0575 layer6_1_part_0576)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0578 : QuadLayer := (.leaf 0)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0579 : QuadLayer := (.node layer6_1_part_0577 layer6_1_part_0578)
+/-- Generated certificate helper. -/
 noncomputable def layer6_1_part_0580 : QuadLayer := (.node layer6_1_part_0510 layer6_1_part_0579)
 
 noncomputable def L1 : QuadLayer := layer6_1_part_0580
