@@ -68,7 +68,7 @@ theorem gaussianReadout_arg (time : ℝ) :
   have hout : Real.arctan time < Real.pi / 2 := Real.arctan_lt_pi_div_two time
   have hp : 0 < Real.pi := Real.pi_pos
   have harg : ((Real.pi : ℂ) / (1 + I * (time : ℂ))).arg = -Real.arctan time := by
-    rw [div_eq_mul_inv, Complex.arg_real_mul _ hp, Complex.arg_inv, gaussianParameter_arg,
+    rw [div_eq_mul_inv, Complex.arg_ofReal_mul hp _, Complex.arg_inv, gaussianParameter_arg,
       ite_eq_right (by linarith : Real.arctan time ≠ Real.pi)]
   rw [gaussianReadout_eq, Complex.cpow_def_of_ne_zero
     (div_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero) (gaussianParameter_ne time)),

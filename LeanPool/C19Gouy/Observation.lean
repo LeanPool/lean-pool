@@ -37,7 +37,7 @@ theorem gaussianRatio_ne_zero (time : ℝ) : gaussianRatio time ≠ 0 :=
 
 theorem gaussianRatio_arg (time : ℝ) : (gaussianRatio time).arg = -Real.arctan time / 2 := by
   rw [gaussianRatio, initial_reference, div_eq_mul_inv,
-    ← Complex.ofReal_inv, mul_comm, Complex.arg_real_mul _ (by positivity), gaussianReadout_arg]
+    ← Complex.ofReal_inv, mul_comm, Complex.arg_ofReal_mul (by positivity) _, gaussianReadout_arg]
 
 /-- The principal phase of the native detector converges with no branch ambiguity. -/
 theorem native_gouy_angle {time : ℝ} (ht : 0 < time) (ht' : time ≤ 1) :
