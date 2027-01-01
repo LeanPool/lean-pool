@@ -1,0 +1,34 @@
+slug: shannon-secrecy-systems
+title: Shannon's Communication Theory of Secrecy Systems
+summary: Formalizes Shannon's theorems on pure ciphers, perfect secrecy, equivocation, and product systems, including a kernel-checked counterexample to the paper's false Theorem 2.
+branch: information theory and cryptography
+entry_module: LeanPool.Shannon1949
+authors:
+- Rodrigo Nogueira
+source:
+  doi: 10.2307/375657
+  github_repo: lean-crypto-proofs/secrecy-systems-lean
+license: Apache-2.0
+status: verified
+provenance: human
+main_declarations:
+- Shannon1949.SecrecySystem.theorem1
+- Shannon1949.SecrecySystem.theorem2
+- Shannon1949.theorem2_counterexample
+- Shannon1949.SecrecySystem.theorem6
+main_results:
+- declaration: Shannon1949.SecrecySystem.theorem1
+  informal: Proves the group structure of transformations of a pure cipher.
+- declaration: Shannon1949.SecrecySystem.theorem2
+  informal: Proves the corrected theorem for commuting pure ciphers.
+- declaration: Shannon1949.theorem2_counterexample
+  informal: Gives a concrete counterexample to Shannon's Theorem 2 as printed.
+- declaration: Shannon1949.SecrecySystem.theorem6
+  informal: Characterizes perfect secrecy in terms of message and cryptogram probabilities.
+tags:
+- information-theory
+- cryptography
+- probability
+msc:
+- 94A60
+- 68P25
