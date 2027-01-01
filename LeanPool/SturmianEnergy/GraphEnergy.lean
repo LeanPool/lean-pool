@@ -66,7 +66,7 @@ lemma sum_exp_two_pi_I_div (M k : ℕ) (hM : 0 < M) :
   have hterm : ∀ y : ℕ,
       Complex.exp (2 * Real.pi * Complex.I * ((k * y : ℕ) : ℂ) / (M : ℂ)) = ζ ^ y := by
     intro y
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -106,7 +106,7 @@ lemma sum_exp_two_pi_I_div (M k : ℕ) (hM : 0 < M) :
       exact hdvd (Int.ofNat_dvd.mp hM_dvd_int)
     have hζM : ζ ^ M = 1 := by
       dsimp only [ζ]
-      rw [← Complex.exp_nat_mul]
+      rw [← Complex.exp_natCast_mul]
       have hM0 : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
       have harg : (M : ℂ) * (2 * Real.pi * Complex.I * (k : ℂ) / (M : ℂ)) =
           (k : ℂ) * (2 * Real.pi * Complex.I) := by

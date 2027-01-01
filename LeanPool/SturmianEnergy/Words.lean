@@ -90,7 +90,7 @@ lemma countA_reverse_middle (u v w : Word) :
 
 /-- Explicit sum formula for `Fz`. -/
 lemma Fz_eq_sum (z : ℝ) (w : Word) :
-    Fz z w = ∑ i : Fin w.length, indA w[i.1] * z ^ (i : ℕ) := by
+    Fz z w = ∑ i : Fin w.length, indA w[i.val] * z ^ (i : ℕ) := by
   induction w with
   | nil => simp [Fz]
   | cons c w ih =>

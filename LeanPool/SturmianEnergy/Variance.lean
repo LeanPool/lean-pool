@@ -400,11 +400,11 @@ private theorem deltaS2_eq_carry {N n t : ℕ} (hn : n < 2 ^ N) (ht : t < 2 ^ N)
 
 /-- Mean of `deltaS2 t` under the uniform distribution on `Fin (2 ^ N)`. -/
 noncomputable def meanN (t N : ℕ) : ℝ :=
-  (∑ n : Fin (2 ^ N), deltaS2 t n.1) / (2 : ℝ) ^ N
+  (∑ n : Fin (2 ^ N), deltaS2 t n.val) / (2 : ℝ) ^ N
 
 /-- Variance of `deltaS2 t` under the uniform distribution on `Fin (2 ^ N)`. -/
 noncomputable def varN (t N : ℕ) : ℝ :=
-  (∑ n : Fin (2 ^ N), (deltaS2 t n.1 - meanN t N) ^ 2) / (2 : ℝ) ^ N
+  (∑ n : Fin (2 ^ N), (deltaS2 t n.val - meanN t N) ^ 2) / (2 : ℝ) ^ N
 
 /-- Exact mean for `t < 2 ^ N`: `meanN t N = t / 2 ^ N`. -/
 lemma meanN_eq_of_lt {t N : ℕ} (ht : t < 2 ^ N) :
