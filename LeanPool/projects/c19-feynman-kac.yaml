@@ -1,0 +1,36 @@
+slug: c19-feynman-kac
+title: Finite C19 Feynman–Kac path formula and killed-kernel bounds
+summary: >-
+  An action-derived finite-periodic imaginary-time generator has a Poisson
+  path expansion and quantitative killed-kernel bounds for a declared
+  nonnegative static potential. The port excludes the owner's separate Tau Ceti bridge.
+branch: mathematical physics
+entry_module: LeanPool.C19FeynmanKac
+authors:
+- G. D. Partin
+source:
+  title: LeanFeynmanKacDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanFeynmanKacDerivation/tree/5bd567e6c142bdd0eca911b4f7ce247c3cb2244d
+  github_repo: gpartin/LeanFeynmanKacDerivation
+  commit: 5bd567e6c142bdd0eca911b4f7ce247c3cb2244d
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical target and claim scope. Codex
+  implemented the Lean proofs and downstream module-system port.
+main_declarations:
+- C19FeynmanKac.nonzero_killing_control
+main_results:
+- declaration: C19FeynmanKac.nonzero_killing_control
+  informal: >-
+    On an actual period-five lattice, a positive unit potential makes
+    every transition row nonnegative with total trial mass exactly two thirds.
+tags:
+- mathematical-physics
+- probability
+- difference-equations
+msc:
+- 60J27
