@@ -22,6 +22,4 @@ public theorem problem_full_force_two_phase_ward :
     (q : VectorLayer Site),
     vectorForce g (twoPhaseRotate zPsi zChi ∘ q) =
       twoPhaseRotate zPsi zChi ∘ vectorForce g q :=
-  by
-    intro Site g zPsi zChi hzPsi hzChi q
-    exact C19Ward.full_force_two_phase_ward g zPsi zChi hzPsi hzChi q
+  C19Ward.full_force_two_phase_ward
