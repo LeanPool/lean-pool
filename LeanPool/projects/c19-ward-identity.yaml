@@ -1,0 +1,35 @@
+slug: c19-ward-identity
+title: Classical C19 Ward identities for two phase rotations
+summary: >-
+  The exact two-field V3.7 action is invariant under independent global
+  phase rotations, with covariant force and occupied-seed responses.
+branch: mathematical physics
+entry_module: LeanPool.C19WardIdentity
+authors:
+- G. D. Partin
+source:
+  title: LeanWardIdentityDerivation
+  authors:
+  - G. D. Partin
+  url: https://github.com/gpartin/LeanWardIdentityDerivation/tree/f49a071383f3e1624d65a6c0f62f0aa3fb6af53b
+  github_repo: gpartin/LeanWardIdentityDerivation
+  commit: f49a071383f3e1624d65a6c0f62f0aa3fb6af53b
+license: MIT
+status: verified
+provenance: AI
+provenance_evidence: >-
+  G. D. Partin directed the mathematical target and claim scope. Codex
+  implemented the Lean proofs and downstream port.
+main_declarations:
+- C19Ward.action_angle_invariant
+main_results:
+- declaration: C19Ward.action_angle_invariant
+  informal: >-
+    The complete native V3.7 Lagrangian is constant on the two-angle
+    orbit for arbitrary state, velocity, and directed C19 bonds.
+tags:
+- mathematical-physics
+- symmetry
+- dynamical-systems
+msc:
+- 70H33

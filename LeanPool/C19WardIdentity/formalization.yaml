@@ -1,0 +1,38 @@
+version: v0.4
+project:
+  name: Classical C19 Ward identities for two global phase rotations
+  description: >-
+    The exact two-field V3.7 action is constant along two independent global
+    phase rotations, and the full force transforms covariantly. Occupied seed
+    responses are proved on a specified rotating background.
+  authors:
+  - G. D. Partin
+  license: MIT
+classification:
+  msc2020:
+  - 70H33
+sources:
+- title: LeanWardIdentityDerivation
+  id: https://github.com/gpartin/LeanWardIdentityDerivation/tree/f49a071383f3e1624d65a6c0f62f0aa3fb6af53b
+  relationship: other
+  note: MIT-licensed owner formalization.
+related_formalizations:
+- name: LeanPool C19Goldstone
+  id: https://github.com/LeanPool/lean-pool/tree/main/LeanPool/C19Goldstone
+  relationship: other
+  note: Imported phase-mode provider; reuses accepted C19Core and Noether modules.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: C19Ward.action_angle_invariant
+  - declaration: C19Ward.action_two_angle_first_ward
+automation:
+  methods:
+  - method: agent
+    models: [OpenAI Codex]
+    framework: Codex
+  notes: G. D. Partin directed the mathematical target and claim scope.
+review:
+  status: Staged Lean 4.37.0 build passed; official LeanPool precheck pending
+  notes: Classical action identities are not quantum Ward–Takahashi identities.
